@@ -564,7 +564,17 @@
     "latestValue": "Dernière : {value}",
     "ratingCurvesTitle": "Ta cote",
     "ratingCurve": "Points de classement · {ladder, select, team {classé équipe} other {classé solo}}",
-    "ratingCurvesEmpty": "Joue quelques parties classées pour voir ta cote évoluer."
+    "ratingCurvesEmpty": "Joue quelques parties classées pour voir ta cote évoluer.",
+    "recapTitle": "Bilan de la semaine",
+    "recapCopy": "Copier le bilan",
+    "recapCopied": "Bilan copié : colle-le sur Discord",
+    "recapGames": "Parties",
+    "recapW": "V",
+    "recapL": "D",
+    "recapRating": "Note 1DIFF moyenne",
+    "recapVsBefore": "vs avant",
+    "recapGoals": "Objectifs",
+    "recapBest": "Meilleure partie : {rating} en {civ} sur {map}"
   },
   "Aoe4UnitSheet": {
     "villagerTimes": "Temps réel d'un villageois",
@@ -1484,7 +1494,12 @@
     "pastSeasonsShort": "Saisons",
     "tabHistory": "Historique de classement",
     "historyOf": "Historique de classement de {name}",
-    "liveOf": "Partie en cours de {name}"
+    "liveOf": "Partie en cours de {name}",
+    "scoutTitle": "Fiche adversaire : comment le jouer",
+    "scoutCivs": "Civs sur ses {n} dernières parties",
+    "scoutOpenings": "Ouvertures repérées sur {n} parties",
+    "scoutHow": "À faire :",
+    "scoutTips": "Conseils des créateurs pour affronter : {civ}"
   },
   "Aoe4Boards": {
     "title": "Classements",
@@ -1604,7 +1619,11 @@
     "civsTitle": "Civilisations",
     "civsHint": "Ton taux de victoire avec chaque civilisation, et contre chaque civilisation adverse.",
     "myCivs": "Mes civs, de la plus jouée à la moins jouée, avec leur part de mes parties",
-    "enemyCivs": "Civs adverses qui me battent le plus"
+    "enemyCivs": "Civs adverses qui me battent le plus",
+    "stackTitle": "Avec {names}",
+    "stackHint": "{games} parties ensemble · {rate} % de victoires",
+    "stackComps": "Meilleures compos (toi en premier)",
+    "stackMaps": "Meilleures cartes"
   },
   "Aoe4Compare": {
     "unranked": "Non classé",

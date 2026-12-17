@@ -564,7 +564,17 @@
     "latestValue": "Latest: {value}",
     "ratingCurvesTitle": "Your rating",
     "ratingCurve": "Ranking points · {ladder, select, team {ranked team} other {ranked solo}}",
-    "ratingCurvesEmpty": "Play a few ranked games to see your rating move."
+    "ratingCurvesEmpty": "Play a few ranked games to see your rating move.",
+    "recapTitle": "Your week",
+    "recapCopy": "Copy the recap",
+    "recapCopied": "Recap copied: paste it on Discord",
+    "recapGames": "Games",
+    "recapW": "W",
+    "recapL": "L",
+    "recapRating": "Average 1DIFF score",
+    "recapVsBefore": "vs before",
+    "recapGoals": "Goals",
+    "recapBest": "Best game: {rating} with {civ} on {map}"
   },
   "Aoe4UnitSheet": {
     "villagerTimes": "Real villager time",
@@ -1484,7 +1494,12 @@
     "pastSeasonsShort": "Seasons",
     "tabHistory": "Rating history",
     "historyOf": "{name}'s rating history",
-    "liveOf": "{name}'s live game"
+    "liveOf": "{name}'s live game",
+    "scoutTitle": "Scouting report: how to play them",
+    "scoutCivs": "Civs in their last {n} games",
+    "scoutOpenings": "Openings spotted in {n} games",
+    "scoutHow": "What to do:",
+    "scoutTips": "Creators' tips for facing {civ}"
   },
   "Aoe4Boards": {
     "title": "Leaderboards",
@@ -1604,7 +1619,11 @@
     "civsTitle": "Civilizations",
     "civsHint": "Your win rate with each civilization, and against each enemy civilization.",
     "myCivs": "My civs, most played to least played, with their share of my games",
-    "enemyCivs": "Enemy civs that beat me most"
+    "enemyCivs": "Enemy civs that beat me most",
+    "stackTitle": "With {names}",
+    "stackHint": "{games} games together · {rate}% wins",
+    "stackComps": "Best line-ups (you first)",
+    "stackMaps": "Best maps"
   },
   "Aoe4Compare": {
     "unranked": "Unranked",

@@ -19,7 +19,7 @@ export function ProfileLivePlan({ id, lang }: { id: number; lang: "fr" | "en" })
     const load = async () => {
       if (document.visibilityState === "visible") {
         try {
-          const res = await fetch(`/api/aoe4/partie-en-cours?ids=${id}`, { cache: "no-store" });
+          const res = await fetch(`/api/aoe4/partie-en-cours?ids=${id}&scout=0`, { cache: "no-store" });
           if (res.ok && !stop) setView((await res.json()) as LiveView);
         } catch {
           // aoe4world is down: try again later.

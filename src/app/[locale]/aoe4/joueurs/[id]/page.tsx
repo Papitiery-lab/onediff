@@ -7,6 +7,7 @@ import { ProfileLivePlan } from "@/games/aoe4/live/profile-live-plan";
 import { ChevronRight, ExternalLink } from "lucide-react";
 import { Aoe4WorldError, getPlayer, getPlayerGames, getSeasonPeaks } from "@/games/aoe4/aoe4world/client";
 import { DigestedRows, GameRows } from "@/games/aoe4/components/player-game-rows";
+import { ScoutSection } from "@/games/aoe4/components/scout-section";
 import { MmrSteps } from "@/games/aoe4/components/mmr-steps";
 import { pointsFromGames } from "@/games/aoe4/aoe4world/rating-history";
 import { isListedMode, modeLabel, modeOrder } from "@/games/aoe4/aoe4world/labels";
@@ -183,6 +184,12 @@ async function Profile({ params, searchParams }: { params: Promise<{ id: string 
           </CardHeader>
         </Card>
       </section>
+
+      {!mine.includes(id) && (
+        <Suspense fallback={null}>
+          <ScoutSection id={id} recent={recent.map(({ g, me }) => ({ g, me: me ?? undefined }))} lang={lang} />
+        </Suspense>
+      )}
 
       <Card data-reveal>
         <CardHeader>

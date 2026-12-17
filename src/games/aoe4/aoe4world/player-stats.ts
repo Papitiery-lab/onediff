@@ -330,3 +330,57 @@ export function bestAndWorst(tallies: Tally[], min = 2, n = 5) {
     bad: enough.filter((t) => t.winRate < 50).sort((a, b) => a.winRate - b.winRate || b.games - a.games).slice(0, n),
   };
 }
+
+export type TeamTally = { key: string; games: number; wins: number; winRate: number };
+export type TeamStack = {
+  /** The usual teammates of this stack (one in 2v2, two in 3v3…), most frequent first. */
+  mates: { profileId: number; name: string }[];
+  games: number;
+  wins: number;
+  winRate: number;
+  /** Civilization line-ups of the whole team (the player first), best record first: "jin_dynasty+scottish+chinese". */
+  comps: TeamTally[];
+  /** Maps played with this stack, best record first. */
+  maps: TeamTally[];
+};
+
+/**
+ * Pages d'équipe (Martin, 17/12): the games played with the same usual teammates (Algea and Drumz
+ * together, or one of them), their record, best civilization line-ups and maps. A teammate counts
+ * from `min` games together; line-ups and maps need two games to be listed.
+ */
+export function teamStacks(games: AccountGame[], ownIds: number[], min = 3, max = 3): TeamStack[] {
+  const usual = new Map(frequentTeammates(games, ownIds, min, 12).map((m) => [m.profileId, m]));
+  if (!usual.size) return [];
+  type Acc = { mates: { profileId: number; name: string }[]; games: number; wins: number; comps: Map<string, [number, number]>; maps: Map<string, [number, number]> };
+  const by = new Map<string, Acc>();
+  const add = (m: Map<string, [number, number]>, k: string, win: boolean) => {
+    const v = m.get(k) ?? [0, 0];
+    m.set(k, [v[0] + 1, v[1] + (win ? 1 : 0)]);
+  };
+  for (const { game, me } of games) {
+    if (!me || me.result === null) continue;
+    const team = game.teams.find((t) => t.some((x) => x.player.profile_id === me.profile_id)) ?? [];
+    const mates = team.map((x) => x.player).filter((p) => usual.has(p.profile_id)).sort((a, b) => usual.get(b.profile_id)!.games - usual.get(a.profile_id)!.games);
+    if (!mates.length) continue;
+    const key = mates.map((p) => p.profile_id).join("+");
+    const acc = by.get(key) ?? { mates: mates.map((p) => ({ profileId: p.profile_id, name: p.name })), games: 0, wins: 0, comps: new Map(), maps: new Map() };
+    const win = me.result === "win";
+    acc.games += 1;
+    if (win) acc.wins += 1;
+    add(acc.comps, [me.civilization, ...mates.map((p) => p.civilization)].join("+"), win);
+    add(acc.maps, game.map, win);
+    by.set(key, acc);
+  }
+  const best = (m: Map<string, [number, number]>) =>
+    [...m]
+      .filter(([, [g]]) => g >= 2)
+      .map(([key, [g, w]]) => ({ key, games: g, wins: w, winRate: rate(w, g) }))
+      .sort((a, b) => b.winRate - a.winRate || b.games - a.games)
+      .slice(0, 3);
+  return [...by.values()]
+    .filter((a) => a.games >= min)
+    .sort((a, b) => b.mates.length - a.mates.length || b.games - a.games)
+    .slice(0, max)
+    .map((a) => ({ mates: a.mates, games: a.games, wins: a.wins, winRate: rate(a.wins, a.games), comps: best(a.comps), maps: best(a.maps) }));
+}

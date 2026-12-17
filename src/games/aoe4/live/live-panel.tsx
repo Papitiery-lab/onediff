@@ -133,6 +133,25 @@ function OpponentCard({ p, t }: { p: LivePlayer; t: LiveTexts }) {
         </p>
       )}
 
+      {p.scout && p.scout.openings.length > 0 && (
+        <div className="space-y-1 border-t border-border pt-3 text-xs">
+          <p className="text-muted-foreground">{t.openingsSeen(p.scout.read)}</p>
+          <p className="flex flex-wrap gap-x-3 gap-y-1">
+            {p.scout.openings.map((o) => (
+              <span key={o.key} className="font-medium">
+                {o.label} <span className="tabular-nums text-muted-foreground">×{o.count}</span>
+              </span>
+            ))}
+          </p>
+          {p.scout.advice && (
+            <p className="text-sm leading-snug">
+              <span className="font-medium text-brand-text">{t.howToPlay} </span>
+              {p.scout.advice}
+            </p>
+          )}
+        </div>
+      )}
+
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
         <Form form={p.form} t={t} />
         {streak && <span className="text-xs text-muted-foreground">{streak}</span>}
@@ -170,7 +189,7 @@ export function LivePanel({ ids, lang = "fr" }: { ids: number[]; lang?: LiveLang
       clearTimeout(timer);
       if (document.visibilityState === "visible") {
         try {
-          const res = await fetch(`/api/aoe4/partie-en-cours?ids=${key}`, { cache: "no-store" });
+          const res = await fetch(`/api/aoe4/partie-en-cours?ids=${key}&lang=${lang}`, { cache: "no-store" });
           if (!res.ok) throw new Error(String(res.status));
           const v = (await res.json()) as LiveView;
           if (stop) return;
@@ -191,7 +210,7 @@ export function LivePanel({ ids, lang = "fr" }: { ids: number[]; lang?: LiveLang
       clearTimeout(timer);
       document.removeEventListener("visibilitychange", onVisible);
     };
-  }, [key]);
+  }, [key, lang]);
 
   // Game clock.
   useEffect(() => {
