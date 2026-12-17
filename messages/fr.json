@@ -3179,6 +3179,7 @@
     "openInBuilder": "Ouvrir dans le constructeur",
     "speedPageTitle": "Vitesses des Pokémon les plus joués",
     "speedPageIntro": "La vitesse de chaque Pokémon au niveau 50 : sans point d'entraînement, avec 32 points, avec 32 points et une nature qui monte la vitesse, et avec un Mouchoir Choix. Tape ta vitesse pour voir qui tu dépasses.",
+    "speedPageDesc": "La vitesse de chaque Pokémon au niveau 50, avec ou sans entraînement, nature et Mouchoir Choix. Tape ta vitesse pour voir qui tu dépasses.",
     "speedColMon": "Pokémon (vitesse de base)",
     "speedCol0": "0 point",
     "speedCol32": "32 points",
