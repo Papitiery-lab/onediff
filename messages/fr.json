@@ -5225,7 +5225,9 @@
     "statInvulnPct": "Invulnérabilité",
     "metabotCredit": "Chiffres : metabot.gg",
     "trailerTitle": "Bande-annonce officielle, {faction}",
-    "trailerPlay": "Lire la bande-annonce"
+    "trailerPlay": "Lire la bande-annonce",
+    "playersK": "Joueurs sur Steam",
+    "playersV": "{now} en ce moment, record du lancement autour de {peak}"
   },
   "LolLive": {
     "back": "Retour au profil",
