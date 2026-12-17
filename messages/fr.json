@@ -1787,9 +1787,11 @@
   },
   "AppManifest": {
     "description": "Progresse sur tes jeux : analyse de parties, builds, encyclopédie et e-sport. Sans pub.",
-    "shortcutAoe4": "Age of Empires IV",
-    "shortcutEsport": "E-sport",
-    "shortcutAccount": "Mon compte"
+    "shortcutLastGame": "Dernière partie",
+    "shortcutLiveGame": "En cours",
+    "shortcutProgress": "Progrès",
+    "shortcutLadder": "Ladder",
+    "shortcutWatch": "Regarder"
   },
   "InstallApp": {
     "install": "Installer l'appli",
