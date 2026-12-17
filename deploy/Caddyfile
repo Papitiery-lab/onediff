@@ -21,7 +21,8 @@ onediff.app {
 		defer
 	}
 
-	reverse_proxy app:3000
+	# `reverse_proxy <live copy>:3000`, rewritten by deploy/release.sh at each release (zero downtime: the new copy is warm before it gets traffic).
+	import /etc/caddy/upstream.caddy
 }
 
 www.onediff.app {
