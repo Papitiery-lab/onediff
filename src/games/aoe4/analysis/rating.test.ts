@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { GameSummary } from "@/games/aoe4/aoe4world/types";
 import summary from "./__fixtures__/game-263557723-summary.json";
-import { oneDiffRating, oneDiffRatings, ratingTone } from "./rating";
+import { oneDiffRating, oneDiffRatings, pressureScore, ratingTone } from "./rating";
 
 const s = summary as unknown as GameSummary;
 
@@ -31,6 +31,19 @@ describe("1DIFF rating", () => {
     expect(me.score).toBe(Math.round(known.reduce((a, b) => a + b, 0) / known.length));
   });
 
+  it("shows the counters axis but leaves it out of the mark", () => {
+    const counters = [{ phase: "castle", sides: [{ players: [{ name: all[0].name, score: 2 }] }] }] as never;
+    const withCounters = oneDiffRatings(s, counters)[0];
+    expect(withCounters.axes.find((a) => a.key === "counters")!.value).toBe(100);
+    expect(withCounters.score).toBe(all[0].score);
+  });
+
+  it("lets early pressure stand in for a paused economy, only when it did damage", () => {
+    expect(pressureScore(30, 20)).toBe(100);
+    expect(pressureScore(20, 20)).toBe(50);
+    expect(pressureScore(7, 2)).toBe(0);
+  });
+
   it("centres the economy on the lobby", () => {
     const eco = all.map((r) => r.axes[0].value as number);
     expect(Math.min(...eco)).toBeLessThanOrEqual(50);
@@ -38,7 +51,7 @@ describe("1DIFF rating", () => {
   });
 
   it("colours the mark like the mockup", () => {
-    expect([ratingTone(65), ratingTone(64), ratingTone(45), ratingTone(44)]).toEqual(["good", "mid", "mid", "low"]);
+    expect([ratingTone(60), ratingTone(59), ratingTone(40), ratingTone(39)]).toEqual(["good", "mid", "mid", "low"]);
   });
 });
 

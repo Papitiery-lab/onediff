@@ -5,6 +5,7 @@ import civAgeMarks from "@/games/aoe4/data/civ-age-marks.json";
 import type { Phase } from "./compositions";
 import { villagerTimeline } from "./villagers";
 import { countedVillagerDeaths } from "./villager-losses";
+import { impactPoints } from "./mvp";
 
 /**
  * The 1DIFF rating: one mark out of 100 for each player of a game, from six axes
@@ -24,7 +25,7 @@ export type Rating = { profileId: number; name: string; score: number; axes: Axi
 export const SHORT_GAME_SECONDS = 6 * 60;
 
 const LABELS: Record<AxisKey, string> = lz(() => ({
-  economy: tl("Économie", "Economy"),
+  economy: tl("Éco / pression", "Eco / pressure"),
   production: tl("Production", "Production"),
   army: tl("Armée", "Army"),
   raids: tl("Raids", "Raids"),
@@ -40,6 +41,9 @@ const under = (x: number, good: number, bad: number) => clamp((100 * (bad - x)) 
 /** Share of a duel won: 100 * a / (a + b), 50 when nothing happened. */
 const share = (a: number, b: number) => (a + b > 0 ? clamp((100 * a) / (a + b)) : 50);
 
+/** Axes shown on the card but left out of the mark. */
+export const UNSCORED: ReadonlySet<AxisKey> = new Set(["counters"]);
+
 const villagersLost = (p: SummaryPlayer) =>
   countedVillagerDeaths(p).length;
 
@@ -48,14 +52,18 @@ const villagersLost = (p: SummaryPlayer) =>
  * 50 is the lobby's average, so a 50 on every axis explains nothing and both lists stay empty.
  */
 export function ratingWhy(axes: Axis[]): { up: Axis[]; down: Axis[] } {
-  const known = axes.filter((a): a is Axis & { value: number } => a.value !== null);
+  const known = axes.filter((a): a is Axis & { value: number } => a.value !== null && !UNSCORED.has(a.key));
   return {
     up: known.filter((a) => a.value >= 55).sort((a, b) => b.value - a.value).slice(0, 2),
     down: known.filter((a) => a.value <= 45).sort((a, b) => a.value - b.value).slice(0, 2),
   };
 }
 
-export const ratingTone = (score: number) => (score >= 65 ? "good" : score >= 45 ? "mid" : "low");
+/**
+ * 50 is the lobby's average, so the colors are read around it: green from 60 (clearly above
+ * the lobby), red under 40. With 65/45 most games won showed amber (audit of 17/12).
+ */
+export const ratingTone = (score: number) => (score >= 60 ? "good" : score >= 40 ? "mid" : "low");
 
 /**
  * @param counters optional army compositions by phase (compositions.ts): the "Contres" axis
@@ -87,11 +95,19 @@ export function ageObjectives(civ: string, f: Pick<GameFacts, "feudalAt" | "cast
   return vals.length ? clamp(vals.reduce((a, b) => a + b, 0) / vals.length) : null;
 }
 
+/** Under this much early pressure an attack did too little damage to stand in for the economy (same floor as the Aggressor title). */
+export const MIN_PRESSURE = 8;
+/** Early pressure against the lobby's average, like the economy; 0 under MIN_PRESSURE. */
+export const pressureScore = (x: number, avg: number) => (x >= MIN_PRESSURE ? vsLobby(x, avg) : 0);
+
 export function oneDiffRatings(summary: GameSummary, counters: Phase[] = []): Rating[] {
   const minutes = Math.max(1, summary.duration / 60);
   const ps = summary.players.map((p) => ({ p, f: computeFacts(p), v: villagerTimeline(p, summary.duration) }));
   const income = (p: SummaryPlayer) => (p.totalResourcesGathered?.total ?? 0) / minutes;
   const avgIncome = ps.reduce((s, x) => s + income(x.p), 0) / ps.length;
+  // Early pressure (MVP's measure: damage done before 14:00, villagers kept from coming out).
+  const pressure = new Map(impactPoints(summary).map((x) => [x.profileId, x.pressure]));
+  const avgPressure = [...pressure.values()].reduce((a, b) => a + b, 0) / Math.max(1, pressure.size);
 
   return ps.map(({ p, f, v }) => {
     const team = Number(p.team);
@@ -110,7 +126,9 @@ export function oneDiffRatings(summary: GameSummary, counters: Phase[] = []): Ra
     const counter = mine.length ? clamp(50 * (mine.reduce((a, b) => a + b, 0) / mine.length)) : null;
 
     const values: Record<AxisKey, number | null> = {
-      economy: vsLobby(income(p), avgIncome),
+      // Eco or pressure (Martin, 17/12): pausing the economy to attack is a plan, not a fault.
+      // The better of the two counts, and pressure only when the attack did damage (MIN_PRESSURE).
+      economy: Math.max(vsLobby(income(p), avgIncome), pressureScore(pressure.get(Number(p.profileId)) ?? 0, avgPressure)),
       production: v.trained === 0 ? 0 : under(v.missing, 0, 25),
       army: share(f.kills, f.losses),
       raids: share(Math.round(raided), villagersLost(p)),
@@ -119,7 +137,9 @@ export function oneDiffRatings(summary: GameSummary, counters: Phase[] = []): Ra
     };
     const axes = (Object.keys(LABELS) as AxisKey[]).map((key) => ({ key, label: LABELS[key], value: values[key] }));
     // Ages only ever raise the mark (Martin, 14/12): the axis joins the average when above it.
-    const base = axes.filter((a) => a.key !== "objectives").map((a) => a.value).filter((x): x is number => x !== null);
+    // Counters stay on show but out of the mark: on 300 games their gap between wins and losses
+    // is 1 point (47 for raids, 23 for economy), so they only pulled every mark toward 50 (17/12).
+    const base = axes.filter((a) => a.key !== "objectives" && !UNSCORED.has(a.key)).map((a) => a.value).filter((x): x is number => x !== null);
     const baseMean = base.length ? base.reduce((a, b) => a + b, 0) / base.length : 0;
     const known = values.objectives !== null && values.objectives > baseMean ? [...base, values.objectives] : base;
     return {
