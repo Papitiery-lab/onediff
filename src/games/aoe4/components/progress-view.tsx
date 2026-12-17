@@ -59,6 +59,8 @@ import { FilterLinks, withParams } from "@/components/common/filter-links";
 import { Card, CardContent } from "@/components/ui/card";
 import { useTranslations } from "next-intl";
 import type { Lang } from "@/i18n/format";
+import { weekRecap } from "@/games/aoe4/gamification/week-recap";
+import { WeekRecapCard } from "./week-recap-card";
 
 
 export type ProgressSearch = { ids?: string; mode?: string; compte?: string; objectif?: string };
@@ -358,6 +360,13 @@ export async function ProgressView({ searchParams, embedded = false, path = "/ao
           </span>
         )}
       </p>
+
+      {week.length > 0 && (
+        <WeekRecapCard
+          r={weekRecap(week, baseline.filter((g) => !week.includes(g)), facts, goals)}
+          lang={lang}
+        />
+      )}
 
       <section id="objectifs-semaine" className="scroll-mt-24 space-y-3">
         <h2 className="no-pixel flex items-center gap-2 text-lg font-semibold">

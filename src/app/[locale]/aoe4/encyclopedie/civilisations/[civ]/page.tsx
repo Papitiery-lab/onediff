@@ -45,8 +45,15 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/aoe4/enc
   const [locale, t] = await Promise.all([getLocale(), getTranslations("Seo")]);
   const path = `${ROOT}/civilisations/${civ}`;
   if (!isCivSlug(civ)) return seoMetadata({ path, locale, title: t("encyclopedia.title"), description: t("encyclopedia.description"), noindex: true });
-  const values = { civ: civLabel(civ, locale as Lang) };
-  return seoMetadata({ path, locale, title: t("civ.title", values), description: t("civ.description", values) });
+  // A figure in the snippet (Search Console 16/12: page 1, almost no clicks): the solo win rate and the number of tips.
+  const solo = await getCivStats("rm_solo").catch(() => null);
+  const row = solo?.data.find((d) => d.civilization === civ);
+  const values = {
+    civ: civLabel(civ, locale as Lang),
+    tips: tipsForCiv(civ).played.length,
+    wr: row && row.games_count >= MIN_GAMES ? pctFmt(row.win_rate, locale as Lang) : "",
+  };
+  return seoMetadata({ path, locale, title: t("civ.title", values), description: t(values.wr ? "civ.descriptionWr" : "civ.descriptionTips", values) });
 }
 
 async function Season({ slug }: { slug: string }) {

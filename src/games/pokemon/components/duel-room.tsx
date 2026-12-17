@@ -10,7 +10,7 @@ import { ITEMS } from "../dex";
 import { reviewBattle } from "../arena/review";
 import type { DuelView } from "../arena/duel";
 import type { FromEngine, ToEngine } from "../arena/types";
-import { CopyButton } from "./copy-button";
+import { CopyButton } from "@/components/common/copy-button";
 import { MODE_PICKS, newId, useBattles, type Mode } from "./my-data";
 import { TeamPicker, type ArenaTeam } from "./team-picker";
 import { BattleStage, baseId, complete, EndPanel, useArenaTeams, type BattleRecord, type Transport } from "./team-battle";

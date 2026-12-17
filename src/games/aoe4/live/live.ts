@@ -1,3 +1,4 @@
+import type { ScoutReport } from "@/games/aoe4/analysis/scout";
 // "Partie en cours": who is in the game the player just launched, and what to know about them.
 // Pure functions; the data comes from aoe4world (games/last, the player profile, the last games).
 
@@ -30,6 +31,8 @@ export type LivePlayer = {
   form: boolean[];
   /** Ranked solo and team ladders this season, solo first, then up to 2 past seasons of each. */
   ladders: LadderLine[];
+  /** Openings seen in their last games and what to do against them (opponents only, filled as digests arrive). */
+  scout?: ScoutReport | null;
 };
 
 export type LadderLine = { ladder: "rm_solo" | "rm_team"; season: number | null; current: boolean; rankLevel: string | null; rating: number | null };

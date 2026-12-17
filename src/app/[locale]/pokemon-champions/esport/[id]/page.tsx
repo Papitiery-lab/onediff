@@ -11,7 +11,7 @@ import { buildTournamentMeta } from "@/games/pokemon/stats/tournament-meta";
 import { topCut } from "@/games/pokemon/limitless/top-cut";
 import { encodeTeam } from "@/games/pokemon/team-check";
 import { exportLimitlessTeam } from "@/games/pokemon/showdown";
-import { CopyButton } from "@/games/pokemon/components/copy-button";
+import { CopyButton } from "@/components/common/copy-button";
 import { MonSprite } from "@/games/pokemon/components/marks";
 import { PokemonSources } from "@/games/pokemon/components/sources";
 import { pokemonPredTournament } from "@/games/pokemon/predictions";

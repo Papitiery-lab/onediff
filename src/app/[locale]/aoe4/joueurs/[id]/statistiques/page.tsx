@@ -19,6 +19,7 @@ import {
   durationTally,
   frequentRivals,
   frequentTeammates,
+  teamStacks,
   mapTally,
   averagePlace,
   bestAndWorst,
@@ -297,6 +298,7 @@ async function Stats({ params, searchParams }: { params: Promise<{ id: string }>
   // Not awaited: the blocks read from the summaries stream in, the rest of the page shows at once.
   const read: Read = digests(wanted).then((list) => new Map(list.map((d) => [d.gameId, d])));
   const mates = frequentTeammates(games, ids);
+  const stacks = teamStacks(games, ids);
   const rivals = frequentRivals(games, ids);
   const civs = civTally(games).sort((a, b) => b.games - a.games || b.winRate - a.winRate).slice(0, 10);
   const civTotal = Math.max(1, civTally(games).reduce((n, c) => n + c.games, 0));
@@ -491,6 +493,37 @@ async function Stats({ params, searchParams }: { params: Promise<{ id: string }>
                 ))}
               </StatBlock>
             )}
+
+            {/* Pages d'équipe (Martin, 17/12): the same usual teammates together, best line-ups and maps. */}
+            {isTeam &&
+              stacks.map((st) => (
+                <StatBlock
+                  key={st.mates.map((m) => m.profileId).join("+")}
+                  title={t("stackTitle", { names: st.mates.map((m) => m.name).join(" + ") })}
+                  hint={t("stackHint", { games: st.games, rate: st.winRate })}
+                >
+                  {st.comps.length > 0 && <p className="text-xs text-muted-foreground">{t("stackComps")}</p>}
+                  {st.comps.map((c) => (
+                    <WinRow
+                      key={c.key}
+                      name={
+                        <span className="flex items-center gap-1">
+                          {c.key.split("+").map((civ, i) => (
+                            <CivSlugFlag key={i} civ={civ} lang={lang} className="h-5" />
+                          ))}
+                        </span>
+                      }
+                      rate={c.winRate}
+                      games={c.games}
+                      wins={c.wins}
+                    />
+                  ))}
+                  {st.maps.length > 0 && <p className="pt-1 text-xs text-muted-foreground">{t("stackMaps")}</p>}
+                  {st.maps.map((m) => (
+                    <WinRow key={m.key} name={m.key} rate={m.winRate} games={m.games} wins={m.wins} />
+                  ))}
+                </StatBlock>
+              ))}
           </div>
 
           <div className="flex flex-col gap-4">

@@ -21,6 +21,7 @@ import { getTranslations, getLocale } from "next-intl/server";
 import { useLocale, useTranslations } from "next-intl";
 import { pick } from "@/i18n/format";
 import type { Lang } from "@/i18n/format";
+import { UnitCompare, UnitPatches, UnitTips } from "./unit-sheet-extras";
 
 const ROOT = "/aoe4/encyclopedie";
 const ROMAN = ["", "I", "II", "III", "IV"];
@@ -126,6 +127,19 @@ async function matchups(unitId: string, age: number, civ: string | undefined, na
   }
   all.sort((a, b) => b.edge - a.edge);
   return { beats: all.filter((m) => m.edge >= 1.25).slice(0, 5), loses: all.filter((m) => m.edge <= 0.8).reverse().slice(0, 5) };
+}
+
+/** What a fighting unit beats and loses to at its first age, for search snippets (null when it does not fight). */
+export async function unitFights(id: string, lang: Lang) {
+  const units = await getCatalog("unites");
+  const me = units.find((u) => u.id === id);
+  if (!me || !FIGHTERS.has(me.group ?? "")) return null;
+  const el = await getElement("unites", id);
+  const age = el ? Math.min(...el.versions.map((v) => v.age)) : 4;
+  // Common units only (in 5 civs or more): a snippet naming two units of one civ answers nobody's search.
+  const common = new Map(units.filter((u) => !u.unique && u.civs.length >= 5).map((u) => [u.id, u.group]));
+  const m = await matchups(id, age, undefined, new Map(units.map((u) => [u.id, lang === "en" ? u.en : u.fr])), common);
+  return m && { beats: m.beats.filter((x) => common.has(x.id)), loses: m.loses.filter((x) => common.has(x.id)) };
 }
 
 function MatchupList({ title, items, good }: { title: string; items: Matchup[]; good: boolean }) {
@@ -262,7 +276,7 @@ async function VillagerTimes({ civs, lang }: { civs: string[]; lang: Lang }) {
   );
 }
 
-export async function UnitSheet({ id, civ: civParam, age: ageParam }: { id: string; civ?: string; age?: string }) {
+export async function UnitSheet({ id, civ: civParam, age: ageParam, vs }: { id: string; civ?: string; age?: string; vs?: string }) {
   const lang = (await getLocale()) as Lang;
   const t = await getTranslations("Aoe4UnitSheet");
   const [el, fr, techs, buildings, units] = await Promise.all([
@@ -356,6 +370,20 @@ export async function UnitSheet({ id, civ: civParam, age: ageParam }: { id: stri
             {t("withEqualResourcesInThe")}{ageName(age, lang).toLowerCase()}{t("basedOnDamageBonusesArmor")}</p>
         </section>
       )}
+      {fights && (
+        <UnitCompare
+          id={id}
+          name={title}
+          age={age}
+          civ={civ}
+          vs={vs}
+          lang={lang}
+          options={units
+            .filter((u) => FIGHTERS.has(u.group ?? ""))
+            .map((u) => ({ id: u.id, name: (lang === "en" ? u.en : u.fr) ?? u.id }))
+            .sort((a, b) => a.name.localeCompare(b.name, lang))}
+        />
+      )}
 
       <div className="grid gap-8 lg:grid-cols-[1.1fr_1fr]">
         <section className="space-y-4">
@@ -410,6 +438,13 @@ export async function UnitSheet({ id, civ: civParam, age: ageParam }: { id: stri
         </section>
       </div>
 
+      <UnitTips names={[unitNames.get(id) ?? "", units.find((u) => u.id === id)?.fr ?? "", el.name].filter(Boolean)} lang={lang} />
+      <UnitPatches
+        names={[el.name]}
+        others={units.map((u) => u.en ?? "").filter((n) => n !== el.name && new RegExp(`(^|\\s)${el.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(\\s|$)`, "i").test(n))}
+        lang={lang}
+      />
+
       {siblings.length > 0 && (
         <section className="space-y-3">
           <h2 className="text-lg">{t("sameRole")}</h2>
@@ -419,7 +454,7 @@ export async function UnitSheet({ id, civ: civParam, age: ageParam }: { id: stri
                 <Link href={`${ROOT}/unites/${u.id}`} className="flex w-24 flex-col items-center gap-1 rounded-xl border border-border bg-card p-2 text-center text-xs hover:border-info/60">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={u.icon} alt="" width={40} height={40} loading="lazy" className="size-10" />
-                  <span className="line-clamp-2">{u.fr}</span>
+                  <span className="line-clamp-2">{lang === "en" ? u.en : u.fr}</span>
                 </Link>
               </li>
             ))}

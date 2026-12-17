@@ -11,7 +11,7 @@ import {
   ITEMS, MOVES, NATURES, natureName, descText, typeName, natureMod, SPECIES, speciesById, speciesName, statValue, STATS, TYPES, effectiveness, itemIconUrl, itemName, moveName, abilityName, type Stat,
 } from "../dex";
 import { emptyPoints, exportTeam, importTeam, MAX_PER_STAT, MAX_POINTS, spentPoints, type SetData } from "../showdown";
-import { CopyButton } from "./copy-button";
+import { CopyButton } from "@/components/common/copy-button";
 import { suggestFor, type Partners } from "../partners";
 import { fetchPreset, useLearnset, useLearnsets } from "./hooks";
 import { checkTeam, encodeTeam, speedBoard } from "../team-check";

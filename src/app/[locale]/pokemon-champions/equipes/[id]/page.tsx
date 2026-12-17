@@ -5,7 +5,7 @@ import { seoMetadata } from "@/core/site/seo";
 import { Link } from "@/i18n/navigation";
 import { gameDay, type Lang } from "@/i18n/format";
 import { speciesById, speciesName } from "@/games/pokemon/dex";
-import { CopyButton } from "@/games/pokemon/components/copy-button";
+import { CopyButton } from "@/components/common/copy-button";
 import { SaveReferenceTeam } from "@/games/pokemon/components/save-reference-team";
 import { MonSprite } from "@/games/pokemon/components/marks";
 import { PokemonSources } from "@/games/pokemon/components/sources";

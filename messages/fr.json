@@ -564,7 +564,17 @@
     "latestValue": "Dernière : {value}",
     "ratingCurvesTitle": "Ta cote",
     "ratingCurve": "Points de classement · {ladder, select, team {classé équipe} other {classé solo}}",
-    "ratingCurvesEmpty": "Joue quelques parties classées pour voir ta cote évoluer."
+    "ratingCurvesEmpty": "Joue quelques parties classées pour voir ta cote évoluer.",
+    "recapTitle": "Bilan de la semaine",
+    "recapCopy": "Copier le bilan",
+    "recapCopied": "Bilan copié : colle-le sur Discord",
+    "recapGames": "Parties",
+    "recapW": "V",
+    "recapL": "D",
+    "recapRating": "Note 1DIFF moyenne",
+    "recapVsBefore": "vs avant",
+    "recapGoals": "Objectifs",
+    "recapBest": "Meilleure partie : {rating} en {civ} sur {map}"
   },
   "Aoe4UnitSheet": {
     "villagerTimes": "Temps réel d'un villageois",
@@ -602,7 +612,26 @@
     "baseValuesPickACivilization": "Valeurs de base. Choisissez une civilisation pour voir sa version.",
     "upgrades": "Améliorations",
     "sortedByResearchBuilding": "Rangées par bâtiment de recherche",
-    "sameRole": "Même rôle"
+    "sameRole": "Même rôle",
+    "unitTips": "Conseils des créateurs sur cette unité",
+    "allTips": "Tous les conseils →",
+    "patchChanges": "Changements récents (patchs)",
+    "patchLoading": "Lecture des derniers patchs…",
+    "patchNone": "Aucun changement sur cette unité dans les {n} derniers patchs.",
+    "effect": {
+      "buff": "Buff",
+      "nerf": "Nerf",
+      "fix": "Correctif",
+      "change": "Changement"
+    },
+    "compareTitle": "Comparer avec une autre unité",
+    "compareWith": "Choisis une unité",
+    "compareButton": "Comparer",
+    "attackInterval": "Intervalle d'attaque",
+    "compareWins": "À ressources égales, {a} gagne l'échange contre {b} (×{x}).",
+    "compareEven": "À ressources égales, l'échange est serré.",
+    "compareSimulate": "Simuler le combat →",
+    "compareBaseNote": "Valeurs de base ({civ}) : choisis une civilisation plus haut pour ses bonus."
   },
   "Aoe4EncEntry": {
     "fandomWikiArticle": "Article du wiki Fandom",
@@ -1465,7 +1494,12 @@
     "pastSeasonsShort": "Saisons",
     "tabHistory": "Historique de classement",
     "historyOf": "Historique de classement de {name}",
-    "liveOf": "Partie en cours de {name}"
+    "liveOf": "Partie en cours de {name}",
+    "scoutTitle": "Fiche adversaire : comment le jouer",
+    "scoutCivs": "Civs sur ses {n} dernières parties",
+    "scoutOpenings": "Ouvertures repérées sur {n} parties",
+    "scoutHow": "À faire :",
+    "scoutTips": "Conseils des créateurs pour affronter : {civ}"
   },
   "Aoe4Boards": {
     "title": "Classements",
@@ -1585,7 +1619,11 @@
     "civsTitle": "Civilisations",
     "civsHint": "Ton taux de victoire avec chaque civilisation, et contre chaque civilisation adverse.",
     "myCivs": "Mes civs, de la plus jouée à la moins jouée, avec leur part de mes parties",
-    "enemyCivs": "Civs adverses qui me battent le plus"
+    "enemyCivs": "Civs adverses qui me battent le plus",
+    "stackTitle": "Avec {names}",
+    "stackHint": "{games} parties ensemble · {rate} % de victoires",
+    "stackComps": "Meilleures compos (toi en premier)",
+    "stackMaps": "Meilleures cartes"
   },
   "Aoe4Compare": {
     "unranked": "Non classé",
@@ -2503,7 +2541,9 @@
     },
     "civ": {
       "title": "{civ} AoE IV : builds, conseils et contres",
-      "description": "Guide {civ} sur AoE IV : build orders, conseils par âge et par unité, comment la jouer et la contrer, vidéos et taux de victoire."
+      "description": "Guide {civ} sur AoE IV : build orders, conseils par âge et par unité, comment la jouer et la contrer, vidéos et taux de victoire.",
+      "descriptionWr": "Guide {civ} AoE IV : {wr} de victoires en solo, {tips} conseils de pros par âge et par unité, builds, matchups et comment la contrer.",
+      "descriptionTips": "Guide {civ} AoE IV : {tips} conseils de pros par âge et par unité, builds, matchups, vidéos et comment la contrer."
     },
     "entry": {
       "title": "{name} · {kind} AoE IV",

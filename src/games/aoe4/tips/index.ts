@@ -1,6 +1,6 @@
 import VIDEO_DATA from "@/games/aoe4/data/video-insights.json";
 import DUPLICATES from "./duplicates.json";
-import { CIV_ALIASES, tagTip, titleOf, type Age, type Theme, type Tip, type TipSource } from "./tags";
+import { CIV_ALIASES, tagTip, titleOf, unitsInText, type Age, type Theme, type Tip, type TipSource } from "./tags";
 
 export { UNIT_FAMILIES } from "./tags";
 export type { Age, Theme, Tip } from "./tags";
@@ -21,6 +21,23 @@ let cache: Tip[] | null = null;
 export function allTips(): Tip[] {
   cache ??= DATA.insights.filter((t) => !(t.id in DUPLICATE_OF)).map(tagTip);
   return cache;
+}
+
+/**
+ * Tips about one unit, for its encyclopedia sheet: those of its family ("Lanciers et piquiers"),
+ * the ones naming the unit itself first. `names` are its French and English names.
+ */
+export function tipsForUnit(names: string[], max = 6): Tip[] {
+  const families = unitsInText(names.join(" "));
+  if (!families.length) return [];
+  const esc = names.filter(Boolean).map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  const named = new RegExp(`(^|[^\\p{L}])(${esc.join("|")})`, "iu");
+  return allTips()
+    .filter((t) => t.units.some((u) => families.includes(u)))
+    .map((t) => ({ t, score: (named.test(t.fr) || named.test(t.en) ? 2 : 0) + (t.units.length === 1 ? 1 : 0) }))
+    .sort((a, b) => b.score - a.score)
+    .slice(0, max)
+    .map((x) => x.t);
 }
 
 /** Tips for playing a civilization, and tips for facing it. */

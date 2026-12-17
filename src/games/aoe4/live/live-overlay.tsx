@@ -306,7 +306,10 @@ function OverlayView({ view, plan, elapsed, t, onClose, onResize, builds }: { vi
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={flagSrc(p.civilization)} alt="" width={104} height={56} className="h-5 w-auto border border-border" />
                 <span className="min-w-0 flex-1 truncate font-medium">{p.name}</span>
-                <span className="text-xs text-muted-foreground">{civLabel(p.civilization)}</span>
+                <span className="text-xs text-muted-foreground">
+                  {civLabel(p.civilization)}
+                  {p.scout?.openings[0] && p.scout.read >= 2 ? ` · ${p.scout.openings[0].label}` : ""}
+                </span>
                 <span className="tabular-nums text-xs">{p.rating ?? "–"}</span>
                 <span className="w-9 text-right tabular-nums text-xs text-muted-foreground">{p.winRate != null ? `${p.winRate} %` : ""}</span>
               </li>
