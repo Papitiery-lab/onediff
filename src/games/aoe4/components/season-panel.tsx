@@ -1,5 +1,6 @@
 import type { ModeStats, Player, SeasonStats } from "@/games/aoe4/aoe4world/types";
 import { levelAtRating, peakRating, rankLevelLabel, rankProgress } from "@/games/aoe4/aoe4world/stats";
+import type { SeasonPeaks } from "@/games/aoe4/aoe4world/season-peaks";
 import { PeakRank } from "./peak-rank";
 import { RankBadge } from "./rank-badge";
 import { useLocale, useTranslations } from "next-intl";
@@ -14,6 +15,32 @@ const LADDERS = [
 /** Best past season of a ladder, by points. */
 function bestPast(m?: ModeStats): SeasonStats | undefined {
   return (m?.previous_seasons ?? []).filter((s) => s.games_count && s.rank_level && s.rank_level !== "unranked").sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0))[0];
+}
+
+/**
+ * A past season, with its card on hover, focus or tap: the highest rank reached that season (aoe4world
+ * page; the final one when unknown), the end of season rank when it differs, world rank, record and last game.
+ */
+function SeasonTip({ x, high, mode, best, align, children }: { x?: SeasonStats; high?: number; mode: string; best: boolean; align: "start" | "end"; children: React.ReactNode }) {
+  const t = useTranslations("Aoe4Player");
+  const lang = useLocale() as Lang;
+  const nf = new Intl.NumberFormat(intlLocale(lang));
+  const final = x?.rating;
+  const top = high && final ? Math.max(high, final) : (final ?? high);
+  const level = top ? levelAtRating(top) : null;
+  if (!x || !top || !level) return <>{children}</>;
+  const lines = [
+    final && top > final ? t("seasonEnd", { rank: rankLevelLabel(x.rank_level, lang) ?? "–", rating: final }) : "",
+    x.rank ? t("worldRank", { rank: nf.format(x.rank) }) : "",
+    t("record", { games: x.games_count, wins: x.wins_count ?? 0, losses: x.losses_count ?? 0, rate: x.win_rate === undefined ? "–" : fmtPct(x.win_rate, lang) }),
+    // Past seasons: the year matters ("29/12/2025", not "29/12").
+    x.last_game_at ? t("lastGame", { date: new Date(x.last_game_at).toLocaleDateString(intlLocale(lang), { day: "2-digit", month: "2-digit", year: "numeric", timeZone: "Europe/Paris" }) }) : "",
+  ].filter(Boolean);
+  return (
+    <PeakRank level={level} rankLabel={rankLevelLabel(level, lang) ?? ""} rating={top} title={`${t("seasonN", { n: x.season })} · ${mode} · ${t("seasonPeak")}`} lines={lines} note={best ? t("bestSeasonNote") : undefined} align={align}>
+      {children}
+    </PeakRank>
+  );
 }
 
 /** "90 points avant Or III", with how much of the current division is done. */
@@ -55,7 +82,7 @@ export function Peak({ m, className, align, children }: { m?: ModeStats; classNa
   );
 }
 
-function LadderCard({ label, m, season }: { label: string; m?: ModeStats; season: number | undefined }) {
+function LadderCard({ label, m, season, high }: { label: string; m?: ModeStats; season: number | undefined; /** Highest rating of each past season. */ high?: Record<number, number> }) {
   const t = useTranslations("Aoe4Player");
   const lang = useLocale() as Lang;
   const nf = new Intl.NumberFormat(intlLocale(lang));
@@ -89,7 +116,9 @@ function LadderCard({ label, m, season }: { label: string; m?: ModeStats; season
         )}
         {!ranked && best && (
           <p className="text-sm text-muted-foreground">
-            {t("bestPast", { rank: rankLevelLabel(best.rank_level, lang) ?? "", rating: best.rating ?? 0, season: best.season })}
+            <SeasonTip x={best} high={high?.[best.season]} mode={label} best align="start">
+              {t("bestPast", { rank: rankLevelLabel(best.rank_level, lang) ?? "", rating: best.rating ?? 0, season: best.season })}
+            </SeasonTip>
           </p>
         )}
       </div>
@@ -98,9 +127,8 @@ function LadderCard({ label, m, season }: { label: string; m?: ModeStats; season
 }
 
 /** Current season of the two ranked ladders, big, then past seasons, small. */
-export function SeasonPanel({ player }: { player: Player }) {
+export function SeasonPanel({ player, peaks }: { player: Player; /** Highest rating of each past season (getSeasonPeaks). */ peaks?: SeasonPeaks }) {
   const t = useTranslations("Aoe4Player");
-  const lang = useLocale() as Lang;
   const season = player.modes.rm_solo?.season ?? player.modes.rm_team?.season;
   const past = new Map<number, Partial<Record<"rm_solo" | "rm_team", SeasonStats>>>();
   for (const { key } of LADDERS) {
@@ -120,7 +148,7 @@ export function SeasonPanel({ player }: { player: Player }) {
           past seasons as one row per season (solo and team columns); stacked on mobile. */}
       <div className={`grid gap-3 sm:grid-cols-2 ${seasons.length > 0 ? "lg:grid-cols-3" : ""}`}>
         {LADDERS.map((l) => (
-          <LadderCard key={l.key} label={t(l.label)} m={player.modes[l.key]} season={season} />
+          <LadderCard key={l.key} label={t(l.label)} m={player.modes[l.key]} season={season} high={peaks?.[l.key]} />
         ))}
         {seasons.length > 0 && (
           // On large screens the list takes the height of the two cards and scrolls inside it.
@@ -139,15 +167,16 @@ export function SeasonPanel({ player }: { player: Player }) {
                   {seasons.map(([n, s]) => (
                     <tr key={n} className="border-t border-border/60">
                       <th scope="row" className="py-1 pr-2 text-left font-semibold text-muted-foreground">S{n}</th>
-                      {LADDERS.map((l) => {
+                      {LADDERS.map((l, i) => {
                         const x = s[l.key];
-                        const label = x ? (rankLevelLabel(x.rank_level, lang) ?? "–") : "–";
                         return (
-                          <td key={l.key} className="py-1" title={`${t("seasonN", { n })} · ${l.label === "solo" ? t("solo") : t("teamShort")} · ${label}${x?.rating ? ` · ${x.rating}` : ""}`}>
-                            <span className="flex items-center gap-1.5">
-                              <RankBadge level={x?.rank_level ?? "unranked"} size={20} label={false} />
-                              <span className="font-mono tabular-nums">{x?.rating ?? "–"}</span>
-                            </span>
+                          <td key={l.key} className="py-1">
+                            <SeasonTip x={x} high={peaks?.[l.key]?.[n]} mode={l.label === "solo" ? t("solo") : t("teamShort")} best={!!x && x === bestPast(player.modes[l.key])} align={i === 0 ? "start" : "end"}>
+                              <span className="flex items-center gap-1.5">
+                                <RankBadge level={x?.rank_level ?? "unranked"} size={20} label={false} />
+                                <span className="font-mono tabular-nums">{x?.rating ?? "–"}</span>
+                              </span>
+                            </SeasonTip>
                           </td>
                         );
                       })}

@@ -5,7 +5,7 @@ import { SharedPlayerHead } from "./shared-player-head";
 import { readSession } from "@/core/auth/cookies";
 import { profileIds } from "@/core/auth/session";
 import { parseProfileIds } from "@/games/aoe4/aoe4world/accounts";
-import { getPlayer } from "@/games/aoe4/aoe4world/client";
+import { getPlayer, getSeasonPeaks } from "@/games/aoe4/aoe4world/client";
 import { getRatingHistory, playedModes, type RatingPoint } from "@/games/aoe4/aoe4world/rating-history";
 import { civLabel } from "@/games/aoe4/aoe4world/labels";
 import { FilterLinks, withParams } from "@/components/common/filter-links";
@@ -88,7 +88,7 @@ async function History({ searchParams, path }: { searchParams: Promise<HistorySe
             }))}
           />
         )}
-        <SeasonPanel player={account} />
+        <SeasonPanel player={account} peaks={await getSeasonPeaks(account.profile_id)} />
       </div>
 
       <section className="space-y-5">
