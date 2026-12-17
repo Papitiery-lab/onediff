@@ -11,7 +11,7 @@ import { getMeta } from "@/games/pokemon/stats/client";
 
 export async function generateMetadata() {
   const [t, locale] = await Promise.all([getTranslations("Pokemon"), getLocale()]);
-  return seoMetadata({ path: "/pokemon-champions/vitesses", locale, title: t("speedPageTitle"), description: t("speedPageIntro") });
+  return seoMetadata({ path: "/pokemon-champions/vitesses", locale, title: t("speedPageTitle"), description: t("speedPageDesc") });
 }
 
 export default function PokemonSpeeds() {
