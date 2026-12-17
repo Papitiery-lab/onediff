@@ -8,6 +8,7 @@ import type { Lang } from "@/i18n/format";
 import { FACTIONS, tx } from "@/games/dow4/data";
 import { entryById, entryHref, type Entry, type FactionId } from "@/games/dow4/codex";
 import { Emblem } from "@/games/dow4/components/emblem";
+import { DOW4_LAUNCH_PEAK, dow4PlayersNow } from "@/games/dow4/steam-players";
 
 /** The unit each faction opens its "top of the tier lists" line with. */
 const FEATURED: Record<FactionId, string> = { sm: "chaplain", ork: "squig-hog-riders", nec: "canoptek-spyder", adm: "kastelan-robots" };
@@ -15,7 +16,8 @@ const FEATURED: Record<FactionId, string> = { sm: "chaplain", ork: "squig-hog-ri
 export const generateMetadata = () => seoPage("dow4", "/dow4");
 
 export default async function Dow4Home() {
-  const [t, n, lang] = await Promise.all([getTranslations("Dow4"), getTranslations("Nav"), getLocale() as Promise<Lang>]);
+  const [t, n, lang, players] = await Promise.all([getTranslations("Dow4"), getTranslations("Nav"), getLocale() as Promise<Lang>, dow4PlayersNow()]);
+  const nf = new Intl.NumberFormat(lang === "fr" ? "fr-FR" : "en-GB");
   const shortcuts = [
     { href: "/dow4/encyclopedie", title: n("encyclopedia"), desc: n("dow4EncyclopediaDesc") },
     { href: "/dow4/tier-lists", title: n("tierList"), desc: n("dow4TierListDesc") },
@@ -23,6 +25,7 @@ export default async function Dow4Home() {
     { href: "/dow4/videos", title: n("videos"), desc: n("videosDesc") },
   ];
   const state = [
+    ...(players != null ? [[t("playersK"), t("playersV", { now: nf.format(players), peak: nf.format(DOW4_LAUNCH_PEAK) })]] : []),
     [t("s1k"), t("s1v")],
     [t("s2k"), t("s2v")],
     [t("s3k"), t("s3v")],

@@ -35,3 +35,13 @@ Pour ouvrir à tout le monde : supprimer la ligne puis `cd /opt/1diff && docker 
 - Le cron LoL (tier list) tourne à 4 h 17 (`/etc/cron.d/1diff`, journal `/var/log/1diff-cron.log`).
 - Le cache `use cache` est en mémoire : il est vidé à chaque redémarrage (première visite plus lente après un déploiement).
 - Rappels OAuth (Steam, Discord, Battle.net) : inchangés, l'adresse reste `https://onediff.app`.
+
+## Mise en ligne sans coupure (blue/green)
+
+Depuis le 17/12, chaque fusion sur `main` lance `deploy/release.sh` sur le serveur : deux copies du site (`app` et `app2`) se relaient.
+La copie au repos démarre sur la nouvelle image, attend d'être saine, lit une fois les pages lentes (route `/api/aoe4/warm` et pages d'accueil), puis reçoit le trafic
+(Caddy relit `upstream.caddy`, sans coupure) ; l'ancienne copie s'arrête en dernier. Si la nouvelle ne démarre pas, l'ancienne reste en ligne et le déploiement échoue.
+
+- Copie en ligne : `cat /opt/1diff/active` (`app` ou `app2`).
+- Retour arrière à la main : `cd /opt/1diff && docker compose up -d <ancienne copie> && echo "reverse_proxy <ancienne copie>:3000" > upstream.caddy && docker compose exec -T caddy caddy reload --config /etc/caddy/Caddyfile --adapter caddyfile`.
+- Le cron LoL appelle `https://onediff.app/api/lol/tier-list` (le port 3000 n'est plus ouvert sur le serveur).

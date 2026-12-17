@@ -1,39 +1,44 @@
-# Runs on the VPS in /opt/1diff. `docker compose pull && docker compose up -d` updates the site.
+# Runs on the VPS in /opt/1diff. Released by deploy/release.sh (blue/green): two copies of the site, `app` and `app2`;
+# only one runs at a time, except for the minute when the new one starts, warms its caches and takes over from the old one.
+x-site: &site
+  image: ghcr.io/papitiery-lab/onediff:latest
+  restart: unless-stopped
+  env_file: .env # secrets live ONLY on the server (see .env.example), never in git
+  environment:
+    - TZ=Europe/Paris
+  mem_limit: 2500m
+  init: true # reaps zombie processes and passes the stop signal to Node
+  stop_grace_period: 30s
+  pids_limit: 512
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: [ALL] # a Node server on port 3000 needs no Linux capability
+  logging:
+    driver: json-file
+    options: { max-size: "10m", max-file: "3" }
+
 services:
   app:
-    image: ghcr.io/papitiery-lab/onediff:latest
-    restart: unless-stopped
-    env_file: .env # secrets live ONLY on the server (see .env.example), never in git
-    environment:
-      - TZ=Europe/Paris
+    <<: *site
     volumes:
       - next-cache:/app/.next/cache
-    mem_limit: 2500m
-    init: true # reaps zombie processes and passes the stop signal to Node
-    stop_grace_period: 30s
-    pids_limit: 512
-    security_opt: ["no-new-privileges:true"]
-    cap_drop: [ALL] # a Node server on port 3000 needs no Linux capability
-    ports:
-      - "127.0.0.1:3000:3000" # only the server itself (the daily cron job) can reach the app directly
-    logging:
-      driver: json-file
-      options: { max-size: "10m", max-file: "3" }
+  app2:
+    <<: *site
+    volumes:
+      - next-cache2:/app/.next/cache
   caddy:
     image: caddy:2
     restart: unless-stopped
-    depends_on:
-      app:
-        condition: service_healthy # waits for the app's health check (Dockerfile): no 502 from Caddy while it starts
     ports:
       - "80:80"
       - "443:443"
       - "443:443/udp"
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./upstream.caddy:/etc/caddy/upstream.caddy:ro # which copy of the site is live, written by deploy/release.sh
       - caddy-data:/data
       - caddy-config:/config
 volumes:
   next-cache:
+  next-cache2:
   caddy-data:
   caddy-config:
