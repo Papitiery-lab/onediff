@@ -6,11 +6,12 @@ import { PageSources } from "@/components/common/page-sources";
 import { Link } from "@/i18n/navigation";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { ageName, getEntry, isKind, KINDS, type Costs, type Stage, type Kind, frenchName } from "@/games/aoe4/data/catalog";
+import { ageName, getEntry, isKind, KINDS, type Costs, type Stage, frenchName } from "@/games/aoe4/data/catalog";
 import { DATA_CIVS } from "@/games/aoe4/data/civs";
 import { civLabel } from "@/games/aoe4/aoe4world/labels";
 import { getFandomPage } from "@/games/aoe4/fandom/client";
-import { UnitSheet } from "@/games/aoe4/components/unit-sheet";
+import { UnitSheet, unitFights } from "@/games/aoe4/components/unit-sheet";
+import { entrySeo } from "@/games/aoe4/data/entry-seo";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { useTranslations } from "next-intl";
@@ -111,21 +112,21 @@ async function Sources({ wiki }: { wiki: Awaited<ReturnType<typeof getFandomPage
   );
 }
 
-const KIND_EN: Record<Kind, string> = { unites: "unit", batiments: "building", technologies: "technology" };
 
 export async function generateMetadata({ params, searchParams }: PageProps<"/[locale]/aoe4/encyclopedie/[kind]/[id]">) {
   const { kind, id } = await params;
   // "?civ=ot" and "?age=3" show the same sheet for one civilization or age: search engines listed each as its own page
   // (Search Console 16/12: 15 to 34 impressions each, split from the main sheet). Only the plain address is indexed.
-  const { civ, age } = await searchParams;
+  const { civ, age, vs } = (await searchParams) as { civ?: string; age?: string; vs?: string };
   const [locale, t] = await Promise.all([getLocale(), getTranslations("Seo")]);
   const path = `/aoe4/encyclopedie/${kind}/${id}`;
-  const e = isKind(kind) ? await getEntry(kind, id).catch(() => null) : null;
+  const e = isKind(kind) ? await getEntry(kind, id, locale === "en" ? "en" : "fr").catch(() => null) : null;
   if (!isKind(kind) || !e) return seoMetadata({ path, locale, title: t("encyclopedia.title"), description: t("encyclopedia.description"), noindex: true });
   const en = locale === "en";
   const name = en ? (e.englishName ?? e.name) : e.name;
-  const kindLabel = en ? KIND_EN[kind] : KINDS[kind].one.charAt(0).toUpperCase() + KINDS[kind].one.slice(1);
-  return seoMetadata({ path, locale, title: t("entry.title", { name, kind: kindLabel }), description: t("entry.description", { name }), noindex: Boolean(civ || age) });
+  const fights = kind === "unites" ? await unitFights(id, en ? "en" : "fr").catch(() => null) : null;
+  const { title, description } = entrySeo(kind, e, name, en ? "en" : "fr", fights);
+  return seoMetadata({ path, locale, title, description, noindex: Boolean(civ || age || vs) });
 }
 
 async function Fiche({ params, searchParams }: { params: Promise<{ kind: string; id: string }>; searchParams: Promise<{ civ?: string; age?: string }> }) {
@@ -135,8 +136,8 @@ async function Fiche({ params, searchParams }: { params: Promise<{ kind: string;
   const { civ } = await searchParams;
   if (!isKind(kind)) notFound();
   if (kind === "unites") {
-    const sp = (await searchParams) as { civ?: string; age?: string };
-    const [sheet, e] = await Promise.all([UnitSheet({ id, civ: sp.civ, age: sp.age }), getEntry(kind, id, lang)]);
+    const sp = (await searchParams) as { civ?: string; age?: string; vs?: string };
+    const [sheet, e] = await Promise.all([UnitSheet({ id, civ: sp.civ, age: sp.age, vs: sp.vs }), getEntry(kind, id, lang)]);
     if (!sheet || !e) notFound();
     return (
       <div className="space-y-6">

@@ -140,3 +140,32 @@ export const civId = (name: string) =>
     .replace(/['’]/g, "")
     .replace(/[^a-z0-9]+/g, "_")
     .replace(/^_|_$/g, "");
+
+export type UnitPatchLine = PatchLine & { patch: string; date: string | null; civs: string[] };
+
+/**
+ * The lines of some patches that change one unit, newest patch first: a line naming it ("Spearman
+ * cost reduced"), or the indented lines under a header naming it ("Spearman:" then "Cost…").
+ * Names are matched as whole words, plural included; `names` are its English names. `others` are
+ * longer names that contain it ("Royal Knight" on the Knight's sheet): they are blanked first.
+ */
+export function unitPatchLines(names: string[], patches: PatchNotes[], max = 8, others: string[] = []): UnitPatchLine[] {
+  const words = names.filter(Boolean).map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/(man)$/i, "m[ae]n").replace(/(?<!m[ae]n)$/, "s?"));
+  if (!words.length) return [];
+  const re = new RegExp(`(^|[^\\p{L}])(${words.join("|")})(?![\\p{L}])`, "iu");
+  const longer = others.filter((o) => o.length > 0).map((o) => new RegExp(o.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "giu"));
+  const test = (text: string) => re.test(longer.reduce((t, r) => t.replace(r, " "), text));
+  const out: UnitPatchLine[] = [];
+  for (const p of patches) {
+    const blocks = [{ civs: [] as string[], lines: p.general }, ...p.civs];
+    for (const b of blocks) {
+      let underHeader = false;
+      for (const l of b.lines) {
+        if (!l.sub) underHeader = Boolean(l.header) && test(l.text);
+        if (l.header) continue;
+        if (test(l.text) || (l.sub && underHeader)) out.push({ ...l, patch: p.title, date: p.date, civs: b.civs });
+      }
+    }
+  }
+  return out.slice(0, max);
+}

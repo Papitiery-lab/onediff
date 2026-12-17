@@ -602,7 +602,26 @@
     "baseValuesPickACivilization": "Valeurs de base. Choisissez une civilisation pour voir sa version.",
     "upgrades": "Améliorations",
     "sortedByResearchBuilding": "Rangées par bâtiment de recherche",
-    "sameRole": "Même rôle"
+    "sameRole": "Même rôle",
+    "unitTips": "Conseils des créateurs sur cette unité",
+    "allTips": "Tous les conseils →",
+    "patchChanges": "Changements récents (patchs)",
+    "patchLoading": "Lecture des derniers patchs…",
+    "patchNone": "Aucun changement sur cette unité dans les {n} derniers patchs.",
+    "effect": {
+      "buff": "Buff",
+      "nerf": "Nerf",
+      "fix": "Correctif",
+      "change": "Changement"
+    },
+    "compareTitle": "Comparer avec une autre unité",
+    "compareWith": "Choisis une unité",
+    "compareButton": "Comparer",
+    "attackInterval": "Intervalle d'attaque",
+    "compareWins": "À ressources égales, {a} gagne l'échange contre {b} (×{x}).",
+    "compareEven": "À ressources égales, l'échange est serré.",
+    "compareSimulate": "Simuler le combat →",
+    "compareBaseNote": "Valeurs de base ({civ}) : choisis une civilisation plus haut pour ses bonus."
   },
   "Aoe4EncEntry": {
     "fandomWikiArticle": "Article du wiki Fandom",
@@ -2503,7 +2522,9 @@
     },
     "civ": {
       "title": "{civ} AoE IV : builds, conseils et contres",
-      "description": "Guide {civ} sur AoE IV : build orders, conseils par âge et par unité, comment la jouer et la contrer, vidéos et taux de victoire."
+      "description": "Guide {civ} sur AoE IV : build orders, conseils par âge et par unité, comment la jouer et la contrer, vidéos et taux de victoire.",
+      "descriptionWr": "Guide {civ} AoE IV : {wr} de victoires en solo, {tips} conseils de pros par âge et par unité, builds, matchups et comment la contrer.",
+      "descriptionTips": "Guide {civ} AoE IV : {tips} conseils de pros par âge et par unité, builds, matchups, vidéos et comment la contrer."
     },
     "entry": {
       "title": "{name} · {kind} AoE IV",

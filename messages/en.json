@@ -602,7 +602,26 @@
     "baseValuesPickACivilization": "Base values. Pick a civilization to see its version.",
     "upgrades": "Upgrades",
     "sortedByResearchBuilding": "Sorted by research building",
-    "sameRole": "Same role"
+    "sameRole": "Same role",
+    "unitTips": "Creators' tips on this unit",
+    "allTips": "All tips →",
+    "patchChanges": "Recent changes (patches)",
+    "patchLoading": "Reading the latest patches…",
+    "patchNone": "No change to this unit in the last {n} patches.",
+    "effect": {
+      "buff": "Buff",
+      "nerf": "Nerf",
+      "fix": "Fix",
+      "change": "Change"
+    },
+    "compareTitle": "Compare with another unit",
+    "compareWith": "Pick a unit",
+    "compareButton": "Compare",
+    "attackInterval": "Attack interval",
+    "compareWins": "At equal resources, {a} wins the trade against {b} (×{x}).",
+    "compareEven": "At equal resources, the trade is close.",
+    "compareSimulate": "Simulate the fight →",
+    "compareBaseNote": "Base values ({civ}): pick a civilization above for its bonuses."
   },
   "Aoe4EncEntry": {
     "fandomWikiArticle": "Fandom wiki article",
@@ -2503,7 +2522,9 @@
     },
     "civ": {
       "title": "{civ} AoE IV: builds, tips and counters",
-      "description": "{civ} guide for Age of Empires IV: build orders, tips by age and unit, how to play and counter it, videos, bonuses and win rates."
+      "description": "{civ} guide for Age of Empires IV: build orders, tips by age and unit, how to play and counter it, videos, bonuses and win rates.",
+      "descriptionWr": "{civ} AoE IV guide: {wr} solo win rate, {tips} pro tips by age and unit, build orders, matchups and how to counter it.",
+      "descriptionTips": "{civ} AoE IV guide: {tips} pro tips by age and unit, build orders, matchups, videos and how to counter it."
     },
     "entry": {
       "title": "{name} · AoE IV {kind}",
