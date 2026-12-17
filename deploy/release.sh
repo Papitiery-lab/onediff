@@ -51,7 +51,7 @@ const base = "http://127.0.0.1:3000";
 const get = async (p, h) => { try { const r = await fetch(base + p, { headers: h }); await r.text(); return r.status; } catch (e) { return "erreur"; } };
 (async () => {
   console.log("warm", await get("/api/aoe4/warm", { authorization: "Bearer " + process.env.CRON_SECRET }));
-  for (const p of ["/", "/en", "/aoe4", "/aoe4/civilisations", "/aoe4/classements", "/wow/pvp", "/wow/pvp?mode=3v3", "/pronostics", "/pokemon-champions", "/dow4", "/dow4/videos", "/lol"]) console.log(p, await get(p));
+  for (const p of ["/", "/en", "/aoe4", "/aoe4/civilisations", "/aoe4/classements", "/wow/pvp", "/wow/pvp?mode=2v2", "/wow/pvp?mode=3v3", "/wow/pvp?mode=rbg", "/wow/pvp?mode=blitz", "/pronostics", "/pokemon-champions", "/dow4", "/dow4/videos", "/lol"]) console.log(p, await get(p));
 })();
 ' || echo "Chauffage incomplet (on continue : la copie est saine)."
 
