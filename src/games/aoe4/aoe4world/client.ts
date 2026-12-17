@@ -2,6 +2,7 @@ import { cacheLife } from "next/cache";
 import { gamesLeaderboard } from "./labels";
 import { AOE4WORLD_HEADERS } from "./user-agent";
 import type { AgeupKind, AgeupStats, CivAgeups, CivMatchup, RankGroup, TimingBucket } from "../analysis/age-benchmark";
+import { SummaryBusy, throughSummaryGate, tripSummaryBreaker } from "./summary-gate";
 import { PLUS_RATINGS, type PlusLevel } from "./stats";
 import type {
   CivStats,
@@ -237,9 +238,10 @@ export async function getGame(profileId: number, gameId: number): Promise<Game> 
  * and pages fetch only the summaries they show.
  */
 export async function getGameSummary(profileId: number, gameId: number): Promise<GameSummary> {
-  const summary = await summaryOrMissing(profileId, gameId);
-  if (!summary) throw new Aoe4WorldError(404, `${BASE}${summaryPath(profileId, gameId)}`);
-  return summary;
+  const result = await summaryResult(profileId, gameId);
+  if (result === "missing") throw new Aoe4WorldError(404, `${BASE}${summaryPath(profileId, gameId)}`);
+  if (result === "busy") throw new Aoe4WorldError(503, `${BASE}${summaryPath(profileId, gameId)}`);
+  return result;
 }
 
 const summaryPath = (profileId: number, gameId: number) => `/players/${profileId}/games/${gameId}/summary?camelize=true`;
@@ -251,18 +253,42 @@ const summaryPath = (profileId: number, gameId: number) => `/players/${profileId
  * this every visit asked aoe4world again for the same missing summaries (139 times in 10 minutes).
  */
 export async function summaryOrMissing(profileId: number, gameId: number): Promise<GameSummary | null> {
+  const result = await summaryResult(profileId, gameId);
+  return typeof result === "string" ? null : result;
+}
+
+/**
+ * Cached answer: the summary, "missing" (aoe4world has none; cached for hours) or "busy"
+ * (aoe4world failed or the request was held back; cached only a few minutes, so a bad moment
+ * is not asked again by every visit but does not stick). Requests go through the summary gate.
+ */
+async function summaryResult(profileId: number, gameId: number): Promise<GameSummary | "missing" | "busy"> {
   "use cache";
   let summary: GameSummary | { error?: string };
   try {
-    summary = await getJson<GameSummary | { error?: string }>(summaryPath(profileId, gameId), SUMMARY_TIMEOUT_MS);
+    summary = await throughSummaryGate(() =>
+      getJson<GameSummary | { error?: string }>(summaryPath(profileId, gameId), SUMMARY_TIMEOUT_MS),
+    );
   } catch (e) {
-    if ((e as Partial<Aoe4WorldError>).status !== 404) throw e;
-    cacheLife("hours");
-    return null;
+    if (e instanceof SummaryBusy) {
+      cacheLife({ stale: 5, revalidate: 5, expire: 30 });
+      return "busy";
+    }
+    const status = (e as Partial<Aoe4WorldError>).status;
+    if (status === 404) {
+      cacheLife("hours");
+      return "missing";
+    }
+    if (status === 429 || (status !== undefined && status >= 500)) {
+      tripSummaryBreaker();
+      cacheLife({ stale: 60, revalidate: 60, expire: 300 });
+      return "busy";
+    }
+    throw e;
   }
   if (!summary || !Array.isArray((summary as GameSummary).players)) {
     cacheLife("hours");
-    return null;
+    return "missing";
   }
   cacheLife("days");
   return summary as GameSummary;

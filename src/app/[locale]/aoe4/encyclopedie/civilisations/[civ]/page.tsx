@@ -302,6 +302,18 @@ async function Builds({ slug }: { slug: string }) {
 }
 
 /** Matchups with tips, with the ranked 1v1 win rate of each when aoe4world has enough games. */
+/** A first batch that shows every age (6 tips each, in the data's order): the rest comes on demand (the page weighed 2.3 MB). */
+function firstTips<T extends { ages: number[] }>(all: T[]): T[] {
+  const taken = new Map<number, number>();
+  return all.filter((t) => {
+    const k = t.ages[0] ?? 0;
+    const n = taken.get(k) ?? 0;
+    if (n >= 6) return false;
+    taken.set(k, n + 1);
+    return true;
+  });
+}
+
 async function Matchups({ slug, matchups }: { slug: string; matchups: ReturnType<typeof civMatchupTips> }) {
   const lang = (await getLocale()) as Lang;
   const t = await getTranslations("Aoe4CivPage");
@@ -409,7 +421,12 @@ export default async function CivPage({ params }: PageProps<"/[locale]/aoe4/ency
               {t("basicsLink")}
             </Link>
           </p>
-          <TipsBrowser tips={tips.played.map((x) => tipView(x, lang, slug))} modes={["age", "unit", "theme"]} labels={labels} />
+          <TipsBrowser
+            tips={firstTips(tips.played).map((x) => tipView(x, lang, slug))}
+            modes={["age", "unit", "theme"]}
+            labels={labels}
+            lazy={{ url: `/api/aoe4/civ-tips?${new URLSearchParams({ civ: slug, lang })}`, total: tips.played.length }}
+          />
         </section>
       )}
 

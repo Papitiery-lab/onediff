@@ -3179,6 +3179,7 @@
     "openInBuilder": "Open in the builder",
     "speedPageTitle": "Speed of the most played Pokémon",
     "speedPageIntro": "Each Pokémon's level 50 Speed: with no training points, with 32 points, with 32 points and a Speed-boosting nature, and with a Choice Scarf. Type your Speed to see who you outrun.",
+    "speedPageDesc": "Each Pokémon's level 50 Speed, with or without training, nature and Choice Scarf. Type your Speed to see who you outrun.",
     "speedColMon": "Pokémon (base Speed)",
     "speedCol0": "0 points",
     "speedCol32": "32 points",
