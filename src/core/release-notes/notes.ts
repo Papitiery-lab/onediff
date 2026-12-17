@@ -35,6 +35,7 @@ export const NOTES: ReleaseNote[] = [
       {
         title: b("Age of Empires IV", "Age of Empires IV"),
         items: [
+          b("Le site tient mieux quand beaucoup de profils de joueurs sont ouverts en même temps : les demandes à aoe4world sont limitées et patientent leur tour.", "The site holds up better when many player profiles are opened at the same time: requests to aoe4world are capped and wait their turn."),
           b("Les pages restent rapides même quand aoe4world est lent : les résumés de parties sont demandés par petits groupes, avec une pause si la source ne répond plus.", "Pages stay fast even when aoe4world is slow: game summaries are requested in small groups, with a pause when the source stops answering."),
           b("Encyclopédie : les variantes d'une même fiche (civilisation, âge) ne sont plus comptées comme des pages à part par Google. Le serveur est aussi un peu plus robuste et mieux surveillé.", "Encyclopedia: variants of the same page (civilization, age) are no longer counted by Google as separate pages. The server is also a bit sturdier and better monitored."),
           b("Les conseils tirés des vidéos de créateurs passent de 2 919 à 3 066, avec de nouvelles vidéos de Jeanne d'Arc et de ves_aoe.", "Tips taken from creator videos grow from 2,919 to 3,066, with new videos from Jeanne d'Arc and ves_aoe."),

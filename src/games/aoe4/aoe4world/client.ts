@@ -3,6 +3,7 @@ import { gamesLeaderboard } from "./labels";
 import { AOE4WORLD_HEADERS } from "./user-agent";
 import { parseSeasonPeaks, type SeasonPeaks } from "./season-peaks";
 import type { AgeupKind, AgeupStats, CivAgeups, CivMatchup, RankGroup, TimingBucket } from "../analysis/age-benchmark";
+import { limitRequests, RequestLimitReached } from "./request-limit";
 import { SummaryBusy, throughSummaryGate, tripSummaryBreaker } from "./summary-gate";
 import { PLUS_RATINGS, type PlusLevel } from "./stats";
 import type {
@@ -39,11 +40,14 @@ async function getJson<T>(path: string, timeoutMs = TIMEOUT_MS): Promise<T> {
   const url = `${BASE}${path}`;
   let res: Response;
   try {
-    res = await fetch(url, {
-      headers: AOE4WORLD_HEADERS,
-      signal: AbortSignal.timeout(timeoutMs),
-    });
+    res = await limitRequests(() =>
+      fetch(url, {
+        headers: AOE4WORLD_HEADERS,
+        signal: AbortSignal.timeout(timeoutMs),
+      }),
+    );
   } catch (e) {
+    if (e instanceof RequestLimitReached) throw new Aoe4WorldError(503, url);
     if (e instanceof Error && (e.name === "TimeoutError" || e.name === "AbortError")) throw new Aoe4WorldError(504, url);
     throw e;
   }
@@ -71,7 +75,9 @@ export async function getSeasonPeaks(profileId: number): Promise<SeasonPeaks> {
   "use cache: remote";
   cacheLife("hours");
   try {
-    const res = await fetch(`${BASE}/players/${profileId}`, { headers: { ...AOE4WORLD_HEADERS, Accept: "text/html" }, signal: AbortSignal.timeout(5000) });
+    const res = await limitRequests(() =>
+      fetch(`${BASE}/players/${profileId}`, { headers: { ...AOE4WORLD_HEADERS, Accept: "text/html" }, signal: AbortSignal.timeout(5000) }),
+    );
     if (!res.ok) return {};
     return parseSeasonPeaks(await res.text());
   } catch {

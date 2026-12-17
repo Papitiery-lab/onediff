@@ -26,6 +26,8 @@ const SECRET = process.env.CRON_SECRET || "";
 const OUT = process.env.OUT_DIR || "recette-out";
 const MAX = Number(process.env.MAX_PAGES || 0);
 const CONC = Math.max(1, Number(process.env.CONCURRENCY || 2));
+/** Temps maximal (minutes) : au-delà on arrête les pages et on écrit quand même le rapport (le lancement GitHub est coupé à 60 min, sans rapport). */
+const BUDGET_MS = Math.max(1, Number(process.env.BUDGET_MIN || 48)) * 60_000;
 const DELAY = Number(process.env.DELAY_MS ?? 1200);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const PASSES = (process.env.PASSES || "fr-desktop,fr-mobile,en-desktop").split(",").map((s) => s.trim()).filter(Boolean);
@@ -181,18 +183,19 @@ const browser = await chromium.launch();
 let paths;
 try { paths = await getPaths(); } catch (e) { add("bloquant", "-", "/sitemap.xml", String(e)); paths = []; }
 if (MAX) paths = paths.slice(0, MAX);
-const stats = { pages: 0, passes: PASSES, closed: false };
+const stats = { pages: 0, passes: PASSES, closed: false, outOfTime: false };
+const overBudget = () => { if (Date.now() - t0 > BUDGET_MS) stats.outOfTime = true; return stats.outOfTime; };
 const allLinks = new Map(); const known = new Set(paths.flatMap((p) => [p, `/en${p === "/" ? "" : p}`]));
 
 for (const pass of PASSES) {
-  if (stats.closed) break;
+  if (stats.closed || overBudget()) break;
   const [lang, dev] = pass.split("-");
   const list = paths.map((p) => (lang === "en" ? `/en${p === "/" ? "" : p}` : p));
   const ctx = await newContext(browser, dev);
   const q = list.slice();
   async function worker() {
     const pg = await ctx.newPage();
-    while (q.length && !stats.closed) {
+    while (q.length && !stats.closed && !overBudget()) {
       const p = q.shift(); const r = await checkPage(pg, pass, dev, p, lang); stats.pages++; await sleep(DELAY);
       if (r.closed) stats.closed = true;
       r.links.forEach((l) => { if (!allLinks.has(l)) allLinks.set(l, p); });
@@ -204,7 +207,7 @@ for (const pass of PASSES) {
   await checkHeader(browser, pass, dev, lang);
 }
 for (const [d, ps] of descSeen) if (ps.length > 2) add("mineur", "-", ps[0], `même description sur ${ps.length} pages (${ps.slice(0, 3).join(", ")}…) : « ${d.slice(0, 60)}… »`);
-if (!stats.closed && paths.length) stats.links = await checkLinks(browser, known, allLinks);
+if (!stats.closed && !overBudget() && paths.length) stats.links = await checkLinks(browser, known, allLinks);
 await browser.close();
 
 // Rapport
@@ -214,6 +217,7 @@ const rows = [...uniq.values()].sort((a, b) => order[a.sev] - order[b.sev] || a.
 const count = (s) => rows.filter((r) => r.sev === s).length;
 const day = new Date().toISOString().slice(0, 10);
 let md = `# Recette nocturne 1DIFF · ${day}\n\nSite : ${BASE} · ${stats.pages} chargements de page (${PASSES.join(", ")}) · ${stats.links ?? 0} liens internes vérifiés · ${Math.round((Date.now() - t0) / 1000)} s\n\n`;
+if (stats.outOfTime) md += `> Arrêtée au bout de ${Math.round(BUDGET_MS / 60000)} min : toutes les pages n'ont pas été testées (site lent ?).\n\n`;
 md += `**Bilan : ${count("bloquant")} bloquant(s), ${count("majeur")} majeur(s), ${count("mineur")} mineur(s)**${count("info") ? `, ${count("info")} info` : ""}.\n`;
 if (!rows.length) md += "\nTout est vert.\n";
 for (const sev of ["bloquant", "majeur", "mineur", "info"]) {
