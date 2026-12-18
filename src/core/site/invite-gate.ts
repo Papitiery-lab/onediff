@@ -30,6 +30,17 @@ export function isMembersPath(pathname: string): boolean {
   return /^(\/en)?\/(lol|tft)(\/|$)/.test(pathname) || /^\/api\/(lol|tft)(\/|$)/.test(pathname);
 }
 
+/**
+ * Heavy pages (one per player, character or guild, or a live analysis): each render calls aoe4world / Raider.io / Blizzard and holds big
+ * answers in memory. 18/12: a crawler opening ~500 of them a minute crashed the server in a loop for hours, so for now they need a sign-in
+ * (same 1diff_sid cookie as LoL and TFT). Lists, guides, encyclopedia and meta pages stay open. To reopen them, return false below.
+ */
+const HEAVY_PAGES_NEED_SIGN_IN = true;
+export function isHeavyPath(pathname: string): boolean {
+  if (!HEAVY_PAGES_NEED_SIGN_IN) return false;
+  return /^(\/en)?\/(aoe4\/(joueurs|recherche|partie-en-cours|encyclopedie\/recherche|outils\/meilleures-parties)|sc2\/joueurs|wow\/(personnage|guilde|forever\/(personnage|guilde|eu|us)))(\/|$)/.test(pathname);
+}
+
 /** Paths that stay reachable without signing in: the account page (to sign in), legal text and sign-in callbacks. */
 export function isOpenPath(pathname: string): boolean {
   return OPEN_PREFIXES.some((p) => pathname === p || pathname.startsWith(`${p}/`));
@@ -58,6 +69,21 @@ const TEXT = {
   },
 };
 
+const HEAVY_TEXT = {
+  fr: {
+    title: "1DIFF : page réservée aux comptes",
+    h1: "Cette page est réservée aux comptes, le temps de la maintenance",
+    p1: "Les fiches de joueurs, de personnages et de guildes demandent un compte gratuit pour le moment : le site a été très sollicité par des robots et on protège les serveurs.",
+    p2: "Connecte-toi en quelques secondes. Tout le reste de 1DIFF (guides, encyclopédie, méta, classements) reste ouvert à tous.",
+  },
+  en: {
+    title: "1DIFF: page for signed-in players",
+    h1: "This page needs an account for now",
+    p1: "Player, character and guild pages need a free account for the moment: the site was hit hard by bots and we are protecting the servers.",
+    p2: "Sign in in a few seconds. Everything else on 1DIFF (guides, encyclopedia, meta, rankings) stays open to everyone.",
+  },
+};
+
 const MEMBERS_TEXT = {
   fr: {
     title: "1DIFF : LoL et TFT sur compte",
@@ -75,10 +101,10 @@ const MEMBERS_TEXT = {
   },
 };
 
-export function closedPage(pathname: string, members = false): string {
+export function closedPage(pathname: string, members = false, heavy = false): string {
   const en = pathname === "/en" || pathname.startsWith("/en/");
   const base = en ? TEXT.en : TEXT.fr;
-  const t = members ? { ...base, ...(en ? MEMBERS_TEXT.en : MEMBERS_TEXT.fr) } : base;
+  const t = heavy ? { ...base, ...MEMBERS_TEXT[en ? "en" : "fr"], ...HEAVY_TEXT[en ? "en" : "fr"] } : members ? { ...base, ...(en ? MEMBERS_TEXT.en : MEMBERS_TEXT.fr) } : base;
   const donate = donateUrl();
   const href = en ? "/en/compte" : "/compte";
   const css =
@@ -96,7 +122,8 @@ export function closedPage(pathname: string, members = false): string {
 export function inviteGate(request: NextRequest): NextResponse | null {
   const { pathname } = request.nextUrl;
   const closed = isSiteClosed();
-  const members = isMembersPath(pathname);
+  const heavy = !closed && isHeavyPath(pathname);
+  const members = isMembersPath(pathname) || heavy;
   if (!closed && !members) return null;
   if (isOpenPath(pathname)) return null;
   // Scheduled jobs (they send the cron secret) and signed-in visitors go through.
@@ -108,7 +135,7 @@ export function inviteGate(request: NextRequest): NextResponse | null {
     // A members' page: depends on the cookie, so never kept by a cache. It answers 200 + noindex rather than 401: every page links
     // to /lol and /tft, and Google Search Console counted those 401s as "blocked by another 4xx problem". A noindex page is a
     // normal, expected exclusion there. The data routes (/api/...) keep their 401.
-    return new NextResponse(closedPage(pathname, true), {
+    return new NextResponse(closedPage(pathname, true, heavy), {
       status: 200,
       headers: { "content-type": "text/html; charset=utf-8", "cache-control": "private, no-store", "x-robots-tag": "noindex, nofollow" },
     });
