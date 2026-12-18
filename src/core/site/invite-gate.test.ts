@@ -42,3 +42,17 @@ describe("closed page and app stores", () => {
     expect(html).toContain("/sw.js");
   });
 });
+
+describe("heavy pages", () => {
+  it("asks anonymous visitors to sign in on player, character and guild pages", async () => {
+    const { isHeavyPath } = await import("./invite-gate");
+    expect(isHeavyPath("/aoe4/joueurs/8916202")).toBe(true);
+    expect(isHeavyPath("/en/wow/personnage/eu/tarren-mill/Lackia")).toBe(true);
+    expect(isHeavyPath("/wow/guilde/eu/x/y")).toBe(true);
+    expect(isHeavyPath("/aoe4")).toBe(false);
+    expect(isHeavyPath("/aoe4/civilisations")).toBe(false);
+    expect(isHeavyPath("/wow/pvp")).toBe(false);
+    expect(isHeavyPath("/wow/forever/guides")).toBe(false);
+    expect(isHeavyPath("/wow/forever/eu/x")).toBe(true);
+  });
+});
