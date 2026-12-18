@@ -2,7 +2,7 @@
 "meta": {
 "generated": "2026-12-18",
 "source": "branche savoir-videos, knowledge/raw/aoe4",
-"count": 3960
+"count": 3973
 },
 "videos": [
 {
@@ -4274,6 +4274,34 @@
 "title": "Valdy",
 "streamed": "",
 "channel": "Valdy"
+},
+{
+"id": "NNNhNhIl-98",
+"url": "https://www.youtube.com/watch?v=NNNhNhIl-98",
+"title": "Jeando Gaming",
+"streamed": "",
+"channel": "Jeando Gaming"
+},
+{
+"id": "230eeHvdqWw",
+"url": "https://www.youtube.com/watch?v=230eeHvdqWw",
+"title": "corvinus1",
+"streamed": "",
+"channel": "corvinus1"
+},
+{
+"id": "ZCYtdpBcCVk",
+"url": "https://www.youtube.com/watch?v=ZCYtdpBcCVk",
+"title": "teamtriangle",
+"streamed": "",
+"channel": "teamtriangle"
+},
+{
+"id": "qopjNhzmL3Q",
+"url": "https://www.youtube.com/watch?v=qopjNhzmL3Q",
+"title": "bad-cat-irl",
+"streamed": "",
+"channel": "bad-cat-irl"
 }
 ],
 "insights": [
@@ -73986,6 +74014,237 @@
 "fr": "Anglais : transition après le rush avec le Palais du roi. Si la partie dure, on fait des fermes puis le Palais du roi sur l'or, très résistant, avant de passer en chevaliers ou en hommes d'armes améliorés. Les unités anglaises sont lentes, il faut se protéger des raids. Construire une à trois rangées de fermes autour des moulins → Passer l'âge III avec le Palais du roi posé sur l'or : 5 000 PV (comme la Tour blanche) contre 2 500 pour un centre-ville → Peu d'hommes d'armes : 2-3 écuries et chevaliers ; beaucoup d'hommes d'armes : les améliorer (jusqu'à 8 d'armure à distance) → Murer un peu, prendre Textiles et poser des tours avec 5 villageois, car l'armée anglaise est lente face aux raids",
 "en": "If the game goes on, farm up, then place the King's Palace on gold, very tanky, before going knights or upgraded men-at-arms. English units are slow, so protect yourself against raids.",
 "level": "mid"
+},
+{
+"id": "NNNhNhIl-98-c01",
+"video": "NNNhNhIl-98",
+"link": "https://www.youtube.com/watch?v=NNNhNhIl-98",
+"who": "Jeando Gaming",
+"kind": "creator",
+"topics": [
+"build"
+],
+"civs": [],
+"vs": [
+"jeanne_darc"
+],
+"map": null,
+"fr": "Ayyubides contre Jeanne d'Arc : pilleurs du désert puis âge III. Contre Jeanne d'Arc, les Ayyubides ont intérêt à sortir quelques pilleurs du désert tôt depuis une écurie, à protéger l'or avec une tour archère, puis à monter l'âge III avec l'aile militaire en profitant de l'écurie pour passer les pilleurs en vétérans. Départ classique, deux villageois à l'or tôt → Poser une écurie assez vite et sortir 2 ou 3 pilleurs du désert dès l'âge II → Mettre une tour archère sur l'or : contre Jeanne d'Arc, qui peut agresser fort, elle est presque obligatoire → Garder les pilleurs en vie et les soigner : ils gardent de la valeur et tiennent Jeanne en respect → Monter l'âge III avec l'aile militaire (renforts) ; l'écurie déjà en place permet de lancer tout de suite l'amélioration vétéran des pilleurs → Si les reliques sont sur les côtés, l'adversaire aura du mal à les protéger une fois l'âge III atteint",
+"en": "Against Jeanne d'Arc, Ayyubids should get a few Desert Raiders early from a stable, protect gold with an archer tower, then reach age III with the military wing and use the existing stable to upgrade the raiders to veteran right away.",
+"level": "mid"
+},
+{
+"id": "NNNhNhIl-98-c02",
+"video": "NNNhNhIl-98",
+"link": "https://www.youtube.com/watch?v=NNNhNhIl-98",
+"who": "Jeando Gaming",
+"kind": "creator",
+"topics": [
+"mistake"
+],
+"civs": [],
+"vs": [
+"jeanne_darc"
+],
+"map": null,
+"fr": "L'adversaire passe tout archers contre tes pilleurs : cavalerie légère. Si l'adversaire répond à tes pilleurs du désert en ne faisant que des archers (plusieurs archeries), l'écurie déjà posée suffit : accumule 3 ou 4 cavaliers légers et fonce dans les archers.",
+"en": "If the opponent answers your Desert Raiders with archers only (several archery ranges), your existing stable is enough: gather 3 or 4 light cavalry and charge into the archers.",
+"level": "low"
+},
+{
+"id": "230eeHvdqWw-c01",
+"video": "230eeHvdqWw",
+"link": "https://www.youtube.com/watch?v=230eeHvdqWw",
+"who": "corvinus1",
+"kind": "creator",
+"topics": [
+"economy"
+],
+"civs": [
+"jeanne_darc"
+],
+"vs": [],
+"map": null,
+"fr": "Jeanne d'Arc : rendre les villageois moins chers au centre-ville. Jeanne d'Arc n'a pas la production de villageois plus rapide des Français. En échange, sa capacité qui améliore un bâtiment (Consecrate), utilisable toutes les deux minutes, rend les villageois du centre-ville moins chers (37 de nourriture) : l'utiliser sur chaque centre-ville l'un après l'autre.",
+"en": "Jeanne d'Arc lacks the French faster villager production. Instead, her building buff ability (Consecrate), usable every two minutes, makes town center villagers cheaper (37 food): use it on each town center one after another.",
+"level": "mid"
+},
+{
+"id": "230eeHvdqWw-c02",
+"video": "230eeHvdqWw",
+"link": "https://www.youtube.com/watch?v=230eeHvdqWw",
+"who": "corvinus1",
+"kind": "creator",
+"topics": [],
+"civs": [
+"jeanne_darc"
+],
+"vs": [],
+"map": null,
+"fr": "Jeanne d'Arc accélère la construction à côté d'elle. Placer Jeanne d'Arc à côté d'un bâtiment en construction, par exemple un nouveau centre-ville, le fait monter environ un tiers plus vite (33 %).",
+"en": "Standing Jeanne d'Arc next to a building under construction, such as a new town center, makes it go up about a third faster (33%).",
+"level": "low"
+},
+{
+"id": "230eeHvdqWw-c03",
+"video": "230eeHvdqWw",
+"link": "https://www.youtube.com/watch?v=230eeHvdqWw",
+"who": "corvinus1",
+"kind": "creator",
+"topics": [
+"scouting"
+],
+"civs": [
+"jeanne_darc"
+],
+"vs": [],
+"map": null,
+"fr": "Tuer les sangliers avec Jeanne sans perdre de vie. Pour gagner l'expérience des sangliers sans abîmer Jeanne d'Arc, faire attirer le sanglier par l'éclaireur et le faire courir : le sanglier suit l'éclaireur pendant que Jeanne le frappe et reste pleine vie.",
+"en": "To earn boar experience without hurting Jeanne d'Arc, have the scout pull the boar and run around: the boar chases the scout while Jeanne hits it and stays at full health.",
+"level": "low"
+},
+{
+"id": "230eeHvdqWw-c04",
+"video": "230eeHvdqWw",
+"link": "https://www.youtube.com/watch?v=230eeHvdqWw",
+"who": "corvinus1",
+"kind": "creator",
+"topics": [
+"build"
+],
+"civs": [
+"jeanne_darc"
+],
+"vs": [],
+"map": null,
+"fr": "Jeanne d'Arc en FFA Nomade : plusieurs centres-villes et économie. En FFA Nomade, Jeanne d'Arc joue très économique : plusieurs centres-villes construits vite grâce à Jeanne, villageois moins chers, fermes et murs de pierre, puis commerce et armée mixte avec siège. Poser le premier centre-ville près d'un or, sur une position qui permettra de commercer avec un marché plus tard → Prendre Brouette et la technologie de chasse, environ 6 villageois sur les cerfs → S'il n'y a pas de joueur proche, construire deux centres-villes de plus, avec Jeanne à côté pour accélérer la construction → Améliorer les centres-villes un par un avec la capacité de Jeanne pour des villageois moins chers → Lancer toutes les améliorations économiques dès le passage d'âge → Caserne et écurie, fermes en masse, puis murs de pierre et une tour pour voir hors des murs → Plus tard : marché et commerçants, atelier de siège, arbalétriers, bombardes et cavaliers",
+"en": "In FFA Nomad, Jeanne d'Arc plays very economically: several town centers built fast thanks to Jeanne, cheaper villagers, farms and stone walls, then trade and a mixed army with siege.",
+"level": "mid"
+},
+{
+"id": "230eeHvdqWw-c05",
+"video": "230eeHvdqWw",
+"link": "https://www.youtube.com/watch?v=230eeHvdqWw",
+"who": "corvinus1",
+"kind": "creator",
+"topics": [
+"siege"
+],
+"civs": [
+"jeanne_darc"
+],
+"vs": [],
+"map": null,
+"fr": "Jeanne d'Arc inspire les bombardes. Garder Jeanne d'Arc près des bombardes et utiliser son inspiration au moment du siège : les unités inspirées tirent plus vite.",
+"en": "Keep Jeanne d'Arc near the bombards and use her inspiration during the siege: inspired units fire faster.",
+"level": "mid"
+},
+{
+"id": "ZCYtdpBcCVk-c01",
+"video": "ZCYtdpBcCVk",
+"link": "https://www.youtube.com/watch?v=ZCYtdpBcCVk",
+"who": "teamtriangle",
+"kind": "creator",
+"topics": [
+"counter"
+],
+"civs": [],
+"vs": [
+"holy_roman_empire",
+"jeanne_darc"
+],
+"map": null,
+"fr": "Saint-Empire contre Jeanne d'Arc : survivre à l'âge II puis monter. Contre Jeanne d'Arc, le Saint-Empire évite les combats en âge II, harcèle avec des cavaliers, monte l'âge III avec des fermes puis prend les améliorations militaires (archers en priorité) avant d'aller au combat. Jouer comme contre les Français en âge II : éviter les combats directs et se servir surtout des cavaliers → Commencer sur les cerfs et prendre la technologie de survie (il faut un peu de bois) → Repérer l'école de cavalerie adverse et se méfier des premiers chevaliers ; poser vite une caserne → Harceler les villageois avec les cavaliers sans faire de all-in → Ajouter des fermes et monter l'âge III dès que possible → À l'âge III, prendre les trois améliorations militaires : archers d'abord, puis lanciers, puis cavaliers → Une fois les améliorations arrivées, combattre : Jeanne et son armée fondent vite",
+"en": "Against Jeanne d'Arc, HRE avoids fights in age II, raids with horsemen, reaches age III on farms, then gets the military upgrades (archers first) before taking fights.",
+"level": "mid"
+},
+{
+"id": "ZCYtdpBcCVk-c02",
+"video": "ZCYtdpBcCVk",
+"link": "https://www.youtube.com/watch?v=ZCYtdpBcCVk",
+"who": "teamtriangle",
+"kind": "creator",
+"topics": [],
+"civs": [],
+"vs": [
+"french",
+"jeanne_darc"
+],
+"map": null,
+"fr": "Démarrer sur les cerfs pour garder le choix de l'âge rapide. Commencer la partie sur les cerfs permet de monter vite l'âge III si on le souhaite. Rester longtemps en âge II est jouable mais moins bon ; contre des civilisations fortes en âge II comme les Français ou Jeanne d'Arc, on y est parfois obligé et on peut prendre du retard en voulant tout faire en même temps.",
+"en": "Starting on deer keeps a fast age III open. A long age II is playable but weaker; against strong age II civs like French or Jeanne d'Arc you sometimes have to, and you can fall behind trying to do everything at once.",
+"level": "mid"
+},
+{
+"id": "qopjNhzmL3Q-c01",
+"video": "qopjNhzmL3Q",
+"link": "https://www.youtube.com/watch?v=qopjNhzmL3Q",
+"who": "bad-cat-irl",
+"kind": "creator",
+"topics": [],
+"civs": [
+"jeanne_darc"
+],
+"vs": [],
+"map": null,
+"fr": "Jeanne d'Arc gère les lanciers en âge II. En âge II, Jeanne d'Arc peut faire sans archers : Jeanne elle-même s'occupe des lanciers adverses, et une masse de lanciers est facile à gérer avec elle.",
+"en": "In age II, Jeanne d'Arc can skip archers: Jeanne herself deals with enemy spearmen, and mass spearmen is easy to handle with her.",
+"level": "mid"
+},
+{
+"id": "qopjNhzmL3Q-c02",
+"video": "qopjNhzmL3Q",
+"link": "https://www.youtube.com/watch?v=qopjNhzmL3Q",
+"who": "bad-cat-irl",
+"kind": "creator",
+"topics": [
+"defense",
+"mistake"
+],
+"civs": [],
+"vs": [
+"jeanne_darc"
+],
+"map": null,
+"fr": "Rush à l'âge sombre contre Jeanne : une tour avant leur arrivée. Jeanne d'Arc est faible contre un rush à l'âge sombre si on ne le voit pas venir. Dès que tu le repères, construis une tour avant l'arrivée des unités : Jeanne construit vite et peut bâtir seule.",
+"en": "Jeanne d'Arc is weak to a dark age rush unless you see it coming. As soon as you spot it, build a tower before the units arrive: Jeanne builds fast and can build on her own.",
+"level": "mid"
+},
+{
+"id": "qopjNhzmL3Q-c03",
+"video": "qopjNhzmL3Q",
+"link": "https://www.youtube.com/watch?v=qopjNhzmL3Q",
+"who": "bad-cat-irl",
+"kind": "creator",
+"topics": [
+"counter"
+],
+"civs": [],
+"vs": [
+"jeanne_darc"
+],
+"map": null,
+"fr": "Jeanne d'Arc contre Ayyubides : lanciers et armure de mêlée. Contre les Ayyubides, Jeanne d'Arc a intérêt à produire des lanciers et à prendre l'amélioration de mêlée tôt : une petite troupe de lanciers améliorés a fait la différence face à un adversaire sans armure. Savoir que les Ayyubides sont dangereux pour les civilisations françaises : leurs chameaux affaiblissent la cavalerie et ils passent vite à l'économie → Éclaireur : vérifier s'ils construisent un deuxième centre-ville → Produire des lanciers dans l'armée → Prendre l'amélioration +2 en mêlée tôt",
+"en": "Against Ayyubids, Jeanne d'Arc should produce spearmen and get the melee upgrade early: a small group of upgraded spearmen made the difference against an opponent with no armor.",
+"level": "mid"
+},
+{
+"id": "qopjNhzmL3Q-c04",
+"video": "qopjNhzmL3Q",
+"link": "https://www.youtube.com/watch?v=qopjNhzmL3Q",
+"who": "bad-cat-irl",
+"kind": "creator",
+"topics": [
+"scouting"
+],
+"civs": [
+"jeanne_darc"
+],
+"vs": [],
+"map": null,
+"fr": "Patrouiller les reliques avec un éclaireur. Quand l'adversaire se renferme dans sa base, garder un éclaireur qui tourne en permanence entre les emplacements de reliques pour ne pas lui laisser de reliques gratuites.",
+"en": "When the opponent turtles in their base, keep a scout constantly circling the relic spots so they get no free relics.",
+"level": "low"
 }
 ]
 }
