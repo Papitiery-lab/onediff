@@ -77,6 +77,8 @@ import { ROLE_LABEL } from "@/games/aoe4/analysis/team";
 import { myMarks, rankRows } from "@/games/aoe4/analysis/rank-marks";
 import { RankMarksView } from "@/games/aoe4/components/rank-marks-view";
 import { TopPriorities } from "@/games/aoe4/components/top-priorities";
+import { endStrip } from "@/games/aoe4/analysis/end-strip";
+import { EndStripView, ReplayGuide } from "@/games/aoe4/components/end-strip";
 import { proInsightsFor } from "@/games/aoe4/analysis/pro-insights";
 import type { Priority } from "@/games/aoe4/analysis/priorities";
 import type { TopItem } from "@/games/aoe4/components/top-priorities";
@@ -376,6 +378,26 @@ async function Analysis({
         </div>
       </header>
 
+      {/* The game on one line, and how to watch it again in AoE IV (Martin, 18/12): on every tab. */}
+      <div className="space-y-2">
+        <EndStripView
+          strip={endStrip({ ages: facts, averageBank: facts.averageBank, fights: matchup?.fights ?? null, villagerDeaths: matchup?.villagerDeaths ?? null })}
+          locale={intlLocale(lang)}
+          labels={{
+            aria: t("strip.aria"), ages: t("strip.ages"), bank: t("strip.bank"), bankHint: t("strip.bankHint"),
+            fights: t("strip.fights"), fightsValue: (won, lost) => t("strip.fightsValue", { won, lost }), fightsHint: t("strip.fightsHint"),
+            villagers: t("strip.villagers"), villagersValue: (mine, theirs) => t("strip.villagersValue", { mine, theirs }), villagersHint: t("strip.villagersHint"),
+          }}
+        />
+        <ReplayGuide
+          gameId={gameId}
+          labels={{
+            summary: t("replay.summary"), intro: t("replay.intro"), steps: t.raw("replay.steps") as [string, string, string],
+            copy: t("replay.copy"), copied: t("replay.copied"), stats: t("replay.stats"), help: t("replay.help"), note: t("replay.note"),
+          }}
+        />
+      </div>
+
       <AnalysisTabs current={view} hrefFor={(v) => href(v)} />
 
       {view === "joueurs" && (
@@ -462,6 +484,11 @@ async function Analysis({
               })()}
               team={teamChips}
               strengths={strengths}
+              goal={{
+                profileId: id,
+                gameId,
+                labels: { keep: t("nextGoal.keep"), kept: t("nextGoal.kept"), keptHelp: t("nextGoal.keptHelp"), previous: t("nextGoal.previous"), done: t("nextGoal.done"), again: t("nextGoal.again"), clear: t("nextGoal.clear") },
+              }}
               href={href}
               lang={lang}
               title={pick(lang, "Ton Top 3 pour progresser", "Your Top 3 to improve")}
