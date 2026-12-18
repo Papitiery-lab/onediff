@@ -7,7 +7,8 @@
     "production": "AoE IV production calculator",
     "matchups": "AoE IV civilization matchups",
     "techTree": "AoE IV technology tree",
-    "me": "Me"
+    "me": "Me",
+    "hotkeys": "AoE IV hotkey training"
   },
   "Aoe4MyStats": {
     "loading": "Loading…"
@@ -1821,6 +1822,10 @@
     "compositions": {
       "title": "Team compositions",
       "text": "Civs that work well together, and the game plan."
+    },
+    "raccourcis": {
+      "title": "Hotkey training",
+      "text": "Set your keys for each civilization, then train against the clock."
     }
   },
   "Aoe4Videos": {
@@ -5615,5 +5620,31 @@
     "intro": "{n} tips that hold whatever your civilization: economy, defense, raids, fights, scouting and mistakes to avoid. They come from players' and creators' videos, sorted by theme, age or unit.",
     "civsHint": "For a civilization's own tips, builds and matchups:",
     "civsLink": "pick your civilization"
+  },
+  "Aoe4Hotkeys": {
+    "title": "Hotkey training",
+    "lead": "Pick your civilization, set your building keys once as in your game, then train against the clock. Everything stays in this browser.",
+    "civilization": "Civilization",
+    "setup": "My keys",
+    "train": "Train",
+    "setupHelp": "Click a building, then press its key, or its 2 keys (menu then building), as in the game. On a phone, tap the grid.",
+    "press": "Press the key for: {name}",
+    "pressHelp": "1 or 2 keys. The 2nd one must follow the 1st within a second.",
+    "ok": "OK",
+    "clear": "Clear",
+    "notSet": "No key",
+    "needMore": "Set at least 3 buildings to start training: click a building, then press its key.",
+    "start": "Start",
+    "again": "Play again",
+    "find": "Build",
+    "right": "Right",
+    "wrong": "Missed, it was:",
+    "score": "{score} / {total}",
+    "avg": "{ms} s on average per right answer",
+    "best": "Your record: {best}",
+    "landmarks": "Landmarks",
+    "layout": "Keyboard",
+    "reset": "Clear all my keys for this civilization",
+    "noData": "This civilization's buildings are not available right now."
   }
 }

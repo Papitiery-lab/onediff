@@ -7,7 +7,8 @@
     "production": "Calculateur de production AoE IV",
     "matchups": "Matchups des civilisations AoE IV",
     "techTree": "Arbre des technologies AoE IV",
-    "me": "Moi"
+    "me": "Moi",
+    "hotkeys": "Entraînement aux raccourcis AoE IV"
   },
   "Aoe4MyStats": {
     "loading": "Chargement…"
@@ -1821,6 +1822,10 @@
     "compositions": {
       "title": "Compositions d'équipe",
       "text": "Les civs qui vont bien ensemble, et le plan de jeu."
+    },
+    "raccourcis": {
+      "title": "Entraînement aux raccourcis",
+      "text": "Règle tes touches par civilisation, puis entraîne-toi contre la montre."
     }
   },
   "Aoe4Videos": {
@@ -5615,5 +5620,31 @@
     "intro": "{n} conseils qui valent quelle que soit ta civilisation : économie, défense, raids, combats, éclairage et erreurs à éviter. Ils viennent des vidéos de joueurs et de créateurs, rangés par thème, par âge ou par unité.",
     "civsHint": "Pour les conseils propres à une civilisation, ses builds et ses matchups :",
     "civsLink": "choisis ta civilisation"
+  },
+  "Aoe4Hotkeys": {
+    "title": "Entraînement aux raccourcis",
+    "lead": "Choisis ta civilisation, règle une fois les touches de tes bâtiments comme dans ton jeu, puis entraîne-toi contre la montre. Tout reste dans ce navigateur.",
+    "civilization": "Civilisation",
+    "setup": "Mes touches",
+    "train": "S'entraîner",
+    "setupHelp": "Clique sur un bâtiment puis appuie sur sa touche, ou ses 2 touches (menu puis bâtiment), comme dans le jeu. Sur téléphone, touche la grille.",
+    "press": "Appuie sur la touche de : {name}",
+    "pressHelp": "1 ou 2 touches. La 2e doit suivre la 1re en moins d'une seconde.",
+    "ok": "OK",
+    "clear": "Effacer",
+    "notSet": "Pas de touche",
+    "needMore": "Règle au moins 3 bâtiments pour lancer l'entraînement : clique sur un bâtiment puis appuie sur sa touche.",
+    "start": "Commencer",
+    "again": "Rejouer",
+    "find": "Construis",
+    "right": "Juste",
+    "wrong": "Raté, c'était :",
+    "score": "{score} / {total}",
+    "avg": "{ms} s en moyenne par bonne réponse",
+    "best": "Ton record : {best}",
+    "landmarks": "Monuments",
+    "layout": "Clavier",
+    "reset": "Effacer toutes mes touches pour cette civilisation",
+    "noData": "Les bâtiments de cette civilisation ne sont pas disponibles pour le moment."
   }
 }
