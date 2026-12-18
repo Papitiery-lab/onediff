@@ -574,7 +574,31 @@
     "recapRating": "Note 1DIFF moyenne",
     "recapVsBefore": "vs avant",
     "recapGoals": "Objectifs",
-    "recapBest": "Meilleure partie : {rating} en {civ} sur {map}"
+    "recapBest": "Meilleure partie : {rating} en {civ} sur {map}",
+    "report": {
+      "title": "Tes {n} dernières parties",
+      "record": "{wins} V / {losses} D",
+      "rating": "note 1DIFF {rating}",
+      "winsTitle": "Ce qui te fait gagner",
+      "inWins": "en victoire : {v}",
+      "inLosses": "en défaite : {v}",
+      "noHabit": "Pas encore d'écart net entre tes victoires et tes défaites : il faut au moins 3 de chaque avec une analyse détaillée.",
+      "habit": {
+        "feudal": "Passage en Féodal",
+        "bank": "Réserve moyenne",
+        "vLost": "Villageois perdus",
+        "pressure": "Villageois adverses tués ou bloqués",
+        "idle": "Centre-ville à l'arrêt avant 10:00",
+        "spent": "Part des ressources dépensée"
+      },
+      "whereTitle": "Où tu gagnes",
+      "civ": "Civilisation",
+      "short": "< 20′",
+      "mid": "20-35′",
+      "long": "> 35′",
+      "total": "Total",
+      "whereNote": "Victoires–défaites selon la durée de la partie, en minutes (tes 5 civilisations les plus jouées)."
+    }
   },
   "Aoe4UnitSheet": {
     "villagerTimes": "Temps réel d'un villageois",

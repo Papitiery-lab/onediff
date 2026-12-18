@@ -574,7 +574,31 @@
     "recapRating": "Average 1DIFF score",
     "recapVsBefore": "vs before",
     "recapGoals": "Goals",
-    "recapBest": "Best game: {rating} with {civ} on {map}"
+    "recapBest": "Best game: {rating} with {civ} on {map}",
+    "report": {
+      "title": "Your last {n} games",
+      "record": "{wins} W / {losses} L",
+      "rating": "1DIFF score {rating}",
+      "winsTitle": "What wins your games",
+      "inWins": "in wins: {v}",
+      "inLosses": "in losses: {v}",
+      "noHabit": "No clear gap between your wins and losses yet: it takes at least 3 of each with a detailed analysis.",
+      "habit": {
+        "feudal": "Feudal Age reached",
+        "bank": "Average bank",
+        "vLost": "Villagers lost",
+        "pressure": "Enemy villagers killed or held back",
+        "idle": "Town center idle before 10:00",
+        "spent": "Share of resources spent"
+      },
+      "whereTitle": "Where you win",
+      "civ": "Civilization",
+      "short": "< 20′",
+      "mid": "20-35′",
+      "long": "> 35′",
+      "total": "Total",
+      "whereNote": "Wins–losses by game length, in minutes (your 5 most played civilizations)."
+    }
   },
   "Aoe4UnitSheet": {
     "villagerTimes": "Real villager time",

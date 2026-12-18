@@ -35,6 +35,7 @@ export const NOTES: ReleaseNote[] = [
       {
         title: b("Age of Empires IV", "Age of Empires IV"),
         items: [
+          b("Ma progression : « Tes 20 dernières parties », ce qui fait gagner tes victoires et où tu gagnes (civilisation × durée de partie).", "My progress: “Your last 20 games”, what wins your games and where you win (civilization × game length)."),
           b("Analyse de partie : la partie en une ligne au-dessus des onglets (âges, réserve moyenne, combats gagnés et perdus, villageois perdus).", "Game analysis: the game on one line above the tabs (ages, average bank, fights won and lost, villagers lost)."),
           b("Analyse de partie : « Revoir la partie dans le jeu », un guide en 3 étapes pour ouvrir le replay officiel dans AoE IV, avec l'option de lancement à copier.", "Game analysis: “Watch the game again in AoE IV”, a 3-step guide to open the official replay in the game, with the launch option ready to copy."),
           b("Top 3 : garde un point comme objectif pour ta prochaine partie. L'overlay te le rappelle en jeu, et l'analyse suivante te dit s'il est réglé.", "Top 3: keep one point as the goal for your next game. The overlay reminds you in game, and the next analysis tells you whether it is fixed."),
