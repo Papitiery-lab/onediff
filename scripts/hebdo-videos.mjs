@@ -63,13 +63,29 @@ for (const c of CHANNELS) {
     found.set(id, { id, date, title, c });
   }
 }
+// Priorité de Martin (18/12/2026) : Jeanne d'Arc. Recherche YouTube en plus des chaînes suivies.
+const jeanne = /jeanne|joan of arc|d.arc/i;
+for (const q of ["jeanne+d%27arc+age+of+empires+4", "joan+of+arc+aoe4+guide", "jeanne+d%27arc+aoe4+build+order"]) {
+  let out = "";
+  try {
+    out = execFileSync("yt-dlp", ["--flat-playlist", "--playlist-end", "40", "--extractor-args", "youtubetab:approximate_date", "--print", "%(id)s\t%(upload_date)s\t%(duration)s\t%(title)s", `https://www.youtube.com/results?search_query=${q}&sp=CAI%253D`], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], maxBuffer: 1 << 24 });
+  } catch { continue; }
+  for (const l of out.split("\n").filter(Boolean)) {
+    const [id, date, dur, ...t] = l.split("\t");
+    const title = t.join(" ");
+    if (seen.has(id) || found.has(id) || !jeanne.test(title) || date === "NA" || date < since || Number(dur) < 300 || offTopic.test(title)) continue;
+    found.set(id, { id, date, title, c: { name: "jeanne-recherche", lang: /jeanne d/i.test(title) && /[éèà]|comment|avec/i.test(title) ? "fr" : "en" } });
+  }
+}
 console.log(`${found.size} nouvelle(s) vidéo(s) depuis le ${since}`);
 for (const v of found.values()) console.log(`- ${v.id} ${v.date} ${v.c.name} : ${v.title.slice(0, 80)}`);
 if (dry || !found.size) process.exit(0);
 
 // Sous-titres, une chaîne/langue à la fois.
 const groups = new Map();
-for (const v of found.values()) { const k = `${v.c.lang}:${v.c.name}`; groups.set(k, [...(groups.get(k) ?? []), v.id]); }
+// Jeanne d'Arc d'abord (téléchargée et listée en tête).
+const ordered = [...found.values()].sort((a, b) => /jeanne|joan|d.arc/i.test(b.title) - /jeanne|joan|d.arc/i.test(a.title));
+for (const v of ordered) { const k = `${v.c.lang}:${v.c.name}`; groups.set(k, [...(groups.get(k) ?? []), v.id]); }
 const ok = [];
 for (const [k, ids] of groups) {
   const [lang, name] = k.split(":");
@@ -79,7 +95,7 @@ for (const [k, ids] of groups) {
 }
 const files = readdirSync(trDir);
 const lines = [];
-for (const v of found.values()) {
+for (const v of ordered) {
   const f = files.find((x) => x.endsWith(`__${v.id}.txt`));
   if (f) { ok.push(v.id); lines.push(`${f}\t${v.c.name}\t${v.date}\t${v.title}`); }
 }
