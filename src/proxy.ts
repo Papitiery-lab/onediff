@@ -2,7 +2,6 @@ import { NextResponse, type NextRequest } from "next/server";
 import createMiddleware from "next-intl/middleware";
 import { routing } from "./i18n/routing";
 import { inviteGate } from "./core/site/invite-gate";
-import { busyResponse, shouldShed } from "./core/site/load-shed";
 
 const intl = createMiddleware(routing);
 
@@ -18,7 +17,6 @@ export default function proxy(request: NextRequest) {
     return new NextResponse(null, { status: 403 });
   }
   const { pathname } = request.nextUrl;
-  if (shouldShed(pathname)) return busyResponse();
   const closed = inviteGate(request);
   if (closed) return closed;
   // The API has no language prefix: it only goes through the gate above.
