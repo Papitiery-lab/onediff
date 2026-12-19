@@ -33,7 +33,6 @@ export const SITEMAP_PATHS = [
   "/aoe4/outils/matchups",
   "/aoe4/outils/meilleures-parties",
   "/aoe4/outils/production",
-  "/aoe4/outils/raccourcis",
   "/aoe4/outils/simulateur",
   "/aoe4/esport",
   "/pronostics",

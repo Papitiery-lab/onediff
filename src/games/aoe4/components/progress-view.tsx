@@ -61,8 +61,6 @@ import { useTranslations } from "next-intl";
 import type { Lang } from "@/i18n/format";
 import { weekRecap } from "@/games/aoe4/gamification/week-recap";
 import { WeekRecapCard } from "./week-recap-card";
-import { TwentyReportCard } from "./twenty-report-card";
-import { REPORT_GAMES, twentyReport } from "@/games/aoe4/gamification/twenty-report";
 
 
 export type ProgressSearch = { ids?: string; mode?: string; compte?: string; objectif?: string };
@@ -251,9 +249,7 @@ export async function ProgressView({ searchParams, embedded = false, path = "/ao
   const week = history.filter((g) => new Date(g.game.started_at) >= since);
   // The week's games, the last 10 and the 15 the goal curves draw.
   const recent = history.slice(0, 15);
-  // The last 20 for « Tes 20 dernières parties » (18/12): 5 more summaries than the goals read, cached.
-  const report20 = history.slice(0, REPORT_GAMES);
-  const facts = await factsFor([...new Map([...week, ...baseline, ...recent, ...report20].map((g) => [g.game.game_id, g])).values()], 40);
+  const facts = await factsFor([...new Map([...week, ...baseline, ...recent].map((g) => [g.game.game_id, g])).values()], 35);
 
   setAnalysisLang(lang);
   const a = assess(baseline, facts);
@@ -371,7 +367,6 @@ export async function ProgressView({ searchParams, embedded = false, path = "/ao
           lang={lang}
         />
       )}
-      <TwentyReportCard r={twentyReport(report20, facts)} lang={lang} />
 
       <section id="objectifs-semaine" className="scroll-mt-24 space-y-3">
         <h2 className="no-pixel flex items-center gap-2 text-lg font-semibold">

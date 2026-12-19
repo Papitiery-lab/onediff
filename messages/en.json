@@ -7,8 +7,7 @@
     "production": "AoE IV production calculator",
     "matchups": "AoE IV civilization matchups",
     "techTree": "AoE IV technology tree",
-    "me": "Me",
-    "hotkeys": "AoE IV hotkey training"
+    "me": "Me"
   },
   "Aoe4MyStats": {
     "loading": "Loading…"
@@ -575,31 +574,7 @@
     "recapRating": "Average 1DIFF score",
     "recapVsBefore": "vs before",
     "recapGoals": "Goals",
-    "recapBest": "Best game: {rating} with {civ} on {map}",
-    "report": {
-      "title": "Your last {n} games",
-      "record": "{wins} W / {losses} L",
-      "rating": "1DIFF score {rating}",
-      "winsTitle": "What wins your games",
-      "inWins": "in wins: {v}",
-      "inLosses": "in losses: {v}",
-      "noHabit": "No clear gap between your wins and losses yet: it takes at least 3 of each with a detailed analysis.",
-      "habit": {
-        "feudal": "Feudal Age reached",
-        "bank": "Average bank",
-        "vLost": "Villagers lost",
-        "pressure": "Enemy villagers killed or held back",
-        "idle": "Town center idle before 10:00",
-        "spent": "Share of resources spent"
-      },
-      "whereTitle": "Where you win",
-      "civ": "Civilization",
-      "short": "< 20′",
-      "mid": "20-35′",
-      "long": "> 35′",
-      "total": "Total",
-      "whereNote": "Wins–losses by game length, in minutes (your 5 most played civilizations)."
-    }
+    "recapBest": "Best game: {rating} with {civ} on {map}"
   },
   "Aoe4UnitSheet": {
     "villagerTimes": "Real villager time",
@@ -1822,10 +1797,6 @@
     "compositions": {
       "title": "Team compositions",
       "text": "Civs that work well together, and the game plan."
-    },
-    "raccourcis": {
-      "title": "Hotkey training",
-      "text": "Set your keys for each civilization, then train against the clock."
     }
   },
   "Aoe4Videos": {
@@ -2233,42 +2204,7 @@
     },
     "ladderSolo": "Solo",
     "ladderTeam": "Team",
-    "howToRead": "How to read this table",
-    "strip": {
-      "aria": "The game on one line",
-      "ages": "Ages",
-      "bank": "Average bank",
-      "bankHint": "Unspent resources on average, weighted by age. Site mark: under 1,000.",
-      "fights": "Fights",
-      "fightsValue": "{won} won · {lost} lost",
-      "fightsHint": "A fight is won when the other side loses clearly more in it (a building counts twice).",
-      "villagers": "Villagers lost",
-      "villagersValue": "{mine} vs {theirs}",
-      "villagersHint": "Before 30:00, your side against the other. After that they are often sacrificed on purpose."
-    },
-    "replay": {
-      "summary": "Watch the game again in AoE IV",
-      "intro": "An AoE IV replay is not a video: it is the list of orders of the game, which only the game can play again (Steam version, same patch as the game).",
-      "steps": [
-        "Download the replay from the official Stats page (film button next to a player who shares their history):",
-        "Unzip the AgeIV_Replay file into",
-        "In Steam, set this AoE IV launch option, then start the game:"
-      ],
-      "copy": "Copy",
-      "copied": "Option copied",
-      "stats": "Official stats",
-      "help": "Official help",
-      "note": "After a patch, old replays no longer open. Remember to remove the option afterwards."
-    },
-    "nextGoal": {
-      "keep": "Goal for my next game",
-      "kept": "Kept for your next game",
-      "keptHelp": "Kept in this browser: the overlay reminds you during your next game, and the next analysis tells you whether it is fixed.",
-      "previous": "Goal from your previous game:",
-      "done": "✓ fixed",
-      "again": "still in your Top 3",
-      "clear": "Clear"
-    }
+    "howToRead": "How to read this table"
   },
   "HeaderSearch": {
     "hotsLabel": "Search for a hero",
@@ -5620,31 +5556,5 @@
     "intro": "{n} tips that hold whatever your civilization: economy, defense, raids, fights, scouting and mistakes to avoid. They come from players' and creators' videos, sorted by theme, age or unit.",
     "civsHint": "For a civilization's own tips, builds and matchups:",
     "civsLink": "pick your civilization"
-  },
-  "Aoe4Hotkeys": {
-    "title": "Hotkey training",
-    "lead": "Pick your civilization, set your building keys once as in your game, then train against the clock. Everything stays in this browser.",
-    "civilization": "Civilization",
-    "setup": "My keys",
-    "train": "Train",
-    "setupHelp": "Click a building, then press its key, or its 2 keys (menu then building), as in the game. On a phone, tap the grid.",
-    "press": "Press the key for: {name}",
-    "pressHelp": "1 or 2 keys. The 2nd one must follow the 1st within a second.",
-    "ok": "OK",
-    "clear": "Clear",
-    "notSet": "No key",
-    "needMore": "Set at least 3 buildings to start training: click a building, then press its key.",
-    "start": "Start",
-    "again": "Play again",
-    "find": "Build",
-    "right": "Right",
-    "wrong": "Missed, it was:",
-    "score": "{score} / {total}",
-    "avg": "{ms} s on average per right answer",
-    "best": "Your record: {best}",
-    "landmarks": "Landmarks",
-    "layout": "Keyboard",
-    "reset": "Clear all my keys for this civilization",
-    "noData": "This civilization's buildings are not available right now."
   }
 }

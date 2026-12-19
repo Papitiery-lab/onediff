@@ -2,7 +2,6 @@ import { Link } from "@/i18n/navigation";
 import { Target } from "lucide-react";
 import { basicsHref, THEME_LABEL, themeForWeakPoint } from "@/games/aoe4/tips/tags";
 import type { Priority } from "@/games/aoe4/analysis/priorities";
-import { NextGoalButton, NextGoalCheck, type NextGoalLabels } from "@/games/aoe4/components/next-goal";
 
 /** The Top 3 of a game, right under the verdict: what to work on, by estimated impact. */
 /** One teammate and the role they held (team.ts), already worded in the page's language. */
@@ -20,15 +19,12 @@ function shortTip(text: string, max = 140) {
   return first.length <= max ? first : `${first.slice(0, max).replace(/\s+\S*$/, "")}…`;
 }
 
-/** A calibrated point keeps its id from game to game; a "one by one" warning is known by its title, figures left out. */
-const goalKey = (p: TopItem) => (p.extra ? `eco:${p.title.replace(/[\d\s\u202f.,:%]+/g, " ").trim()}` : p.id);
-
 export type PriorityTip = { text: string; link: string; who: string };
 
 /** A Top 3 point: a calibrated priority, or (`extra`) a warning of the "Resources one by one" reading. */
 export type TopItem = Omit<Priority, "id" | "metric" | "fix"> & { id: string; fix?: string; metric?: Priority["metric"]; extra?: boolean };
 
-export function TopPriorities({ top, strengths, href, lang, title, sub, more, none, team, watch, tips, goal }: { top: TopItem[]; strengths: string[]; href: (v: string) => string; lang: "fr" | "en"; title: string; sub: string; more: string; none: string; team?: TeamChip[]; watch?: FigureWatch; tips?: Record<string, PriorityTip>; /** "One thing for the next game" (18/12): the viewer's game and the texts. */ goal?: { profileId: number; gameId: number; labels: NextGoalLabels } }) {
+export function TopPriorities({ top, strengths, href, lang, title, sub, more, none, team, watch, tips }: { top: TopItem[]; strengths: string[]; href: (v: string) => string; lang: "fr" | "en"; title: string; sub: string; more: string; none: string; team?: TeamChip[]; watch?: FigureWatch; tips?: Record<string, PriorityTip> }) {
   // Without a personal priority, the team's warnings come first, then the "one by one" resource warnings, 3 points in all.
   const watchShown = top.every((p) => p.extra) && !!watch && watch.items.length > 0;
   const offset = watchShown ? watch!.items.length : 0;
@@ -39,7 +35,6 @@ export function TopPriorities({ top, strengths, href, lang, title, sub, more, no
         <Target className="size-5 text-brand-text" aria-hidden /> {title}
       </h2>
       <p className="mt-0.5 text-xs text-muted-foreground sm:text-sm">{sub}</p>
-      {goal && <NextGoalCheck profileId={goal.profileId} gameId={goal.gameId} topIds={top.map(goalKey)} labels={goal.labels} />}
       {team && team.length > 1 && (
         <div className="mt-2 flex flex-wrap items-center gap-1.5 text-xs">
           <span className="font-semibold text-muted-foreground">{lang === "en" ? "Roles in your team:" : "Rôles dans ton équipe :"}</span>
@@ -105,7 +100,6 @@ export function TopPriorities({ top, strengths, href, lang, title, sub, more, no
                       {THEME_LABEL[themeForWeakPoint(p.id)!][lang].toLowerCase()}
                     </Link>
                   )}
-                  {goal && <NextGoalButton goal={{ id: goalKey(p), title: p.title, fix: p.fix, gameId: goal.gameId, profileId: goal.profileId }} labels={goal.labels} />}
                 </p>
               </div>
               {p.metric && <div className="col-start-2 sm:col-start-3">

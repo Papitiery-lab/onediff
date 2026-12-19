@@ -164,35 +164,3 @@ export async function getEntry(kind: Kind, id: string, lang: "fr" | "en" = "fr")
 
 export const AGE_NAMES = ["", "Âge sombre", "Âge féodal", "Âge des châteaux", "Âge impérial"];
 export { ageName } from "./ages";
-
-/** A building a villager of the civilization can place, for the hotkey trainer (18/12). */
-export type BuildItem = { id: string; name: string; icon: string; landmark: boolean; minAge: number; group: number };
-
-/** Houses and economy first, then military, defence, then research and religion: close to the game's menus. */
-function buildGroup(classes: string[]): number {
-  const c = classes.join(" ");
-  if (/Population|Economy|Food/i.test(c)) return 0;
-  if (/Military/i.test(c)) return 1;
-  if (/Defensive/i.test(c)) return 2;
-  return 3;
-}
-
-/**
- * Everything a villager of `civ` (data code, e.g. "en") can build, in the page's language, landmarks last.
- * One small cached list per civilization and language.
- */
-export async function getVillagerBuildings(civ: string, lang: "fr" | "en" = "fr"): Promise<BuildItem[]> {
-  "use cache: remote";
-  cacheLife("days");
-  const fr = lang === "fr" ? ((await getFrench().catch(() => null))?.buildings ?? {}) : {};
-  const seen = new Set<string>();
-  const out: BuildItem[] = [];
-  for (const r of await raw("batiments")) {
-    // The capital town center is the starting one: it is never built.
-    if (!r.civs.includes(civ) || !(r.producedBy ?? []).includes("villager") || seen.has(r.id) || r.id === "capital-town-center") continue;
-    seen.add(r.id);
-    const landmark = (r.displayClasses ?? []).some((c) => /landmark|wonder/i.test(c));
-    out.push({ id: r.id, name: fr[r.id]?.name ?? r.name, icon: r.icon, landmark, minAge: r.minAge, group: buildGroup(r.displayClasses ?? []) });
-  }
-  return out.sort((a, b) => Number(a.landmark) - Number(b.landmark) || a.group - b.group || a.minAge - b.minAge || a.name.localeCompare(b.name));
-}
