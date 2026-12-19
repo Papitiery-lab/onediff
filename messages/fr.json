@@ -7,7 +7,8 @@
     "production": "Calculateur de production AoE IV",
     "matchups": "Matchups des civilisations AoE IV",
     "techTree": "Arbre des technologies AoE IV",
-    "me": "Moi"
+    "me": "Moi",
+    "hotkeys": "Entraînement aux raccourcis AoE IV"
   },
   "Aoe4MyStats": {
     "loading": "Chargement…"
@@ -574,7 +575,31 @@
     "recapRating": "Note 1DIFF moyenne",
     "recapVsBefore": "vs avant",
     "recapGoals": "Objectifs",
-    "recapBest": "Meilleure partie : {rating} en {civ} sur {map}"
+    "recapBest": "Meilleure partie : {rating} en {civ} sur {map}",
+    "report": {
+      "title": "Tes {n} dernières parties",
+      "record": "{wins} V / {losses} D",
+      "rating": "note 1DIFF {rating}",
+      "winsTitle": "Ce qui te fait gagner",
+      "inWins": "en victoire : {v}",
+      "inLosses": "en défaite : {v}",
+      "noHabit": "Pas encore d'écart net entre tes victoires et tes défaites : il faut au moins 3 de chaque avec une analyse détaillée.",
+      "habit": {
+        "feudal": "Passage en Féodal",
+        "bank": "Réserve moyenne",
+        "vLost": "Villageois perdus",
+        "pressure": "Villageois adverses tués ou bloqués",
+        "idle": "Centre-ville à l'arrêt avant 10:00",
+        "spent": "Part des ressources dépensée"
+      },
+      "whereTitle": "Où tu gagnes",
+      "civ": "Civilisation",
+      "short": "< 20′",
+      "mid": "20-35′",
+      "long": "> 35′",
+      "total": "Total",
+      "whereNote": "Victoires–défaites selon la durée de la partie, en minutes (tes 5 civilisations les plus jouées)."
+    }
   },
   "Aoe4UnitSheet": {
     "villagerTimes": "Temps réel d'un villageois",
@@ -1797,6 +1822,10 @@
     "compositions": {
       "title": "Compositions d'équipe",
       "text": "Les civs qui vont bien ensemble, et le plan de jeu."
+    },
+    "raccourcis": {
+      "title": "Entraînement aux raccourcis",
+      "text": "Règle tes touches par civilisation, puis entraîne-toi contre la montre."
     }
   },
   "Aoe4Videos": {
@@ -2204,7 +2233,42 @@
     },
     "ladderSolo": "Solo",
     "ladderTeam": "Équipe",
-    "howToRead": "Comment lire ce tableau"
+    "howToRead": "Comment lire ce tableau",
+    "strip": {
+      "aria": "La partie en une ligne",
+      "ages": "Âges",
+      "bank": "Réserve moyenne",
+      "bankHint": "Ressources non dépensées, en moyenne, pondérées selon l'âge. Repère du site : sous 1 000.",
+      "fights": "Combats",
+      "fightsValue": "{won, plural, one {# gagné} other {# gagnés}} · {lost, plural, one {# perdu} other {# perdus}}",
+      "fightsHint": "Un combat est gagné quand l'autre camp y perd nettement plus (un bâtiment compte double).",
+      "villagers": "Villageois perdus",
+      "villagersValue": "{mine} contre {theirs}",
+      "villagersHint": "Avant 30:00, ton camp contre l'autre. Après, ils sont souvent sacrifiés exprès."
+    },
+    "replay": {
+      "summary": "Revoir la partie dans le jeu",
+      "intro": "Un replay d'AoE IV n'est pas une vidéo : c'est la liste des ordres de la partie, que seul le jeu sait rejouer (version Steam, même patch que la partie).",
+      "steps": [
+        "Télécharge le replay depuis la page Stats officielle (bouton pellicule à côté d'un joueur qui partage son historique) :",
+        "Dézippe le fichier AgeIV_Replay dans",
+        "Dans Steam, mets cette option de lancement d'AoE IV, puis lance le jeu :"
+      ],
+      "copy": "Copier",
+      "copied": "Option copiée",
+      "stats": "Stats officielles",
+      "help": "Aide officielle",
+      "note": "Après un patch, les anciens replays ne s'ouvrent plus. Pense à retirer l'option ensuite."
+    },
+    "nextGoal": {
+      "keep": "Objectif pour ma prochaine partie",
+      "kept": "Gardé pour ta prochaine partie",
+      "keptHelp": "Gardé dans ce navigateur : l'overlay te le rappelle pendant ta prochaine partie, et l'analyse suivante te dit si c'est réglé.",
+      "previous": "Objectif de ta partie d'avant :",
+      "done": "✓ réglé",
+      "again": "encore dans ton Top 3",
+      "clear": "Effacer"
+    }
   },
   "HeaderSearch": {
     "hotsLabel": "Chercher un héros",
@@ -5556,5 +5620,31 @@
     "intro": "{n} conseils qui valent quelle que soit ta civilisation : économie, défense, raids, combats, éclairage et erreurs à éviter. Ils viennent des vidéos de joueurs et de créateurs, rangés par thème, par âge ou par unité.",
     "civsHint": "Pour les conseils propres à une civilisation, ses builds et ses matchups :",
     "civsLink": "choisis ta civilisation"
+  },
+  "Aoe4Hotkeys": {
+    "title": "Entraînement aux raccourcis",
+    "lead": "Choisis ta civilisation, règle une fois les touches de tes bâtiments comme dans ton jeu, puis entraîne-toi contre la montre. Tout reste dans ce navigateur.",
+    "civilization": "Civilisation",
+    "setup": "Mes touches",
+    "train": "S'entraîner",
+    "setupHelp": "Clique sur un bâtiment puis appuie sur sa touche, ou ses 2 touches (menu puis bâtiment), comme dans le jeu. Sur téléphone, touche la grille.",
+    "press": "Appuie sur la touche de : {name}",
+    "pressHelp": "1 ou 2 touches. La 2e doit suivre la 1re en moins d'une seconde.",
+    "ok": "OK",
+    "clear": "Effacer",
+    "notSet": "Pas de touche",
+    "needMore": "Règle au moins 3 bâtiments pour lancer l'entraînement : clique sur un bâtiment puis appuie sur sa touche.",
+    "start": "Commencer",
+    "again": "Rejouer",
+    "find": "Construis",
+    "right": "Juste",
+    "wrong": "Raté, c'était :",
+    "score": "{score} / {total}",
+    "avg": "{ms} s en moyenne par bonne réponse",
+    "best": "Ton record : {best}",
+    "landmarks": "Monuments",
+    "layout": "Clavier",
+    "reset": "Effacer toutes mes touches pour cette civilisation",
+    "noData": "Les bâtiments de cette civilisation ne sont pas disponibles pour le moment."
   }
 }
