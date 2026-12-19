@@ -12,6 +12,7 @@ import { cn } from "@/lib/utils";
 import { meIndex } from "./live-plan";
 import { AGE_STARTS, ageAt, type LiveView } from "./live";
 import type { LiveTexts } from "./texts";
+import { useNextGoal } from "@/games/aoe4/goals/next-goal";
 
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 
@@ -84,6 +85,14 @@ function OverlayView({ view, plan, elapsed, t, onClose, onResize, builds }: { vi
   // A pro tip as a reminder, changing every 90 s so each one comes back during the game.
   const pros = plan?.pros ?? [];
   const reminder = pros.length ? pros[Math.floor(elapsed / 90) % pros.length] : null;
+  // The one thing kept from an earlier game's Top 3 (18/12), on both sizes of the overlay.
+  const goal = useNextGoal();
+  const goalLine = goal && (
+    <p className="line-clamp-2 rounded border border-brand/50 bg-card px-1.5 py-1 text-xs">
+      <b className="font-pixel uppercase text-brand-text">{t.goal} · </b>
+      {goal.fix || goal.title}
+    </p>
+  );
   const tabs = (
     <div className="flex gap-1" role="group">
       {(["build", "plan"] as const).map((k) => (
@@ -111,6 +120,7 @@ function OverlayView({ view, plan, elapsed, t, onClose, onResize, builds }: { vi
           </span>
         </header>
         {tabs}
+        {goalLine}
         {tab === "build" ? (
           <>
             {builds.length > 1 && (
@@ -198,6 +208,7 @@ function OverlayView({ view, plan, elapsed, t, onClose, onResize, builds }: { vi
       </header>
 
       {tabs}
+      {goalLine}
 
       {tab === "build" && (
         <section className="space-y-2">
