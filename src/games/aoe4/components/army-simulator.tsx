@@ -1,12 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ArrowLeft, ChevronDown, Minus, Pause, Play, Plus, RotateCcw, Swords, Trash2, X } from "lucide-react";
+import { ArrowLeft, Minus, Pause, Play, Plus, RotateCcw, Swords, Trash2, X } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { battle, MAX_UNITS_PER_ARMY, type BattleResult, type Stance } from "@/games/aoe4/tools/army-battle";
 import { toolName } from "@/games/aoe4/tools/unit-name";
-import { timeToKill } from "@/games/aoe4/tools/combat";
-import { raidValue } from "@/games/aoe4/tools/raid";
 import { closestUnit, unitsFor } from "@/games/aoe4/tools/unit-pick";
 import type { ToolUnit } from "@/games/aoe4/tools/units";
 import { cn } from "@/lib/utils";
@@ -355,86 +353,6 @@ function Battlefield({ run, onBack }: { run: Runtime; onBack: () => void }) {
   );
 }
 
-/** One against one, in range: how long each unit of A takes to kill each unit of B, and back (Academix idea, 18/12). */
-function TimeToKill({ a, b, forgeA, forgeB }: { a: ToolUnit[]; b: ToolUnit[]; forgeA: number; forgeB: number }) {
-  const t = useTranslations("Aoe4ArmySim");
-  const lang = useLocale();
-  const nf = (n: number) => n.toLocaleString(lang === "en" ? "en-US" : "fr-FR", { maximumFractionDigits: 1 });
-  const line = (x: ToolUnit, y: ToolUnit, fx: number, fy: number) => {
-    const k = timeToKill(x, y, fx, fy);
-    return k ? t("ttk.line", { who: toolName(x, lang), whom: toolName(y, lang), s: nf(k.seconds), hits: k.hits }) : t("ttk.never", { who: toolName(x, lang), whom: toolName(y, lang) });
-  };
-  const pairs = a.flatMap((x) => b.map((y) => [x, y] as const));
-  if (!pairs.length) return null;
-  return (
-    <details className="group rounded-xl border border-border bg-card/60">
-      <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 px-4 py-2.5 text-sm font-semibold [&::-webkit-details-marker]:hidden">
-        {t("ttk.title")}
-        <ChevronDown className="size-4 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden />
-      </summary>
-      <div className="space-y-2 border-t border-border px-4 py-3 text-sm">
-        <ul className="space-y-1.5">
-          {pairs.slice(0, 12).map(([x, y]) => (
-            <li key={x.id + y.id} className="grid gap-x-4 sm:grid-cols-2">
-              <span style={{ color: COLORS.a }}>{line(x, y, forgeA, forgeB)}</span>
-              <span style={{ color: COLORS.b }}>{line(y, x, forgeB, forgeA)}</span>
-            </li>
-          ))}
-        </ul>
-        <p className="text-xs text-muted-foreground">{t("ttk.note")}</p>
-      </div>
-    </details>
-  );
-}
-
-/** « Ce raid vaut-il le coup ? » with the units of army A as the raiders (tools/raid.ts, Academix idea, 18/12). */
-function RaidCost({ raiders }: { raiders: ToolUnit[] }) {
-  const t = useTranslations("Aoe4ArmySim");
-  const lang = useLocale();
-  const [killed, setKilled] = useState(4);
-  const [idle, setIdle] = useState(6);
-  const [idleSeconds, setIdleSeconds] = useState(30);
-  const [unitId, setUnitId] = useState("");
-  const [lost, setLost] = useState(2);
-  const unit = raiders.find((u) => u.id === unitId) ?? raiders[0];
-  const r = raidValue({ killed, idleVillagers: idle, idleSeconds, lostValue: unit ? unit.costs.total * lost : 0 });
-  const nf = (n: number) => n.toLocaleString(lang === "en" ? "en-US" : "fr-FR");
-  const num = "h-10 w-full min-w-0 rounded-md border border-border bg-card px-2 text-base tabular-nums sm:text-sm";
-  const field = (label: string, value: number, set: (n: number) => void, max: number) => (
-    <label className="space-y-1 text-sm">
-      <span className="block text-muted-foreground">{label}</span>
-      <input type="number" inputMode="numeric" min={0} max={max} value={value} onChange={(e) => set(Math.max(0, Math.min(max, Number(e.target.value) || 0)))} className={num} />
-    </label>
-  );
-  return (
-    <details className="group rounded-xl border border-border bg-card/60">
-      <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 px-4 py-2.5 text-sm font-semibold [&::-webkit-details-marker]:hidden">
-        {t("raid.title")}
-        <ChevronDown className="size-4 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden />
-      </summary>
-      <div className="space-y-3 border-t border-border px-4 py-3">
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
-          {field(t("raid.killed"), killed, setKilled, 100)}
-          {field(t("raid.idle"), idle, setIdle, 100)}
-          {field(t("raid.idleSeconds"), idleSeconds, setIdleSeconds, 600)}
-          <label className="space-y-1 text-sm">
-            <span className="block text-muted-foreground">{t("raid.unit")}</span>
-            <select value={unit?.id ?? ""} onChange={(e) => setUnitId(e.target.value)} className={num}>
-              {raiders.map((u) => <option key={u.id} value={u.id}>{toolName(u, lang)}</option>)}
-            </select>
-          </label>
-          {field(t("raid.lost"), lost, setLost, 100)}
-        </div>
-        <p className={cn("text-base font-semibold", r.verdict === "worth" ? "text-success" : r.verdict === "costly" ? "text-danger" : "")}>
-          {t(`raid.${r.verdict}`, { damage: nf(r.damage), cost: nf(r.cost) })}
-        </p>
-        <p className="text-xs text-muted-foreground">{t("raid.detail", { killed: nf(r.killedValue), idle: nf(r.idleValue), cost: nf(r.cost) })}</p>
-        <p className="text-xs text-muted-foreground">{t("raid.note")}</p>
-      </div>
-    </details>
-  );
-}
-
 const countOf = (r: BattleResult, side: "a" | "b", group: number) => r.units.filter((u) => u.side === side && u.group === group).length;
 
 export function ArmySimulator({ units, civs, ageLabels, initial }: Props) {
@@ -500,8 +418,6 @@ export function ArmySimulator({ units, civs, ageLabels, initial }: Props) {
         <ArmyPanel side="b" army={b} onChange={setB} units={units} civs={civs} ageLabels={ageLabels} />
       </div>
       {!ready && <p className="text-sm text-muted-foreground">{t("needUnits")}</p>}
-      <TimeToKill a={resolve(a).map((g) => g.unit)} b={resolve(b).map((g) => g.unit)} forgeA={a.forge} forgeB={b.forge} />
-      {resolve(a).length > 0 && <RaidCost raiders={resolve(a).map((g) => g.unit)} />}
       <p className="text-xs text-muted-foreground" lang={lang}>{t("note")}</p>
     </div>
   );

@@ -396,9 +396,7 @@
     "openOverlay": "Ouvrir en fenêtre flottante",
     "closeOverlay": "Fermer la fenêtre flottante",
     "overlayHelp": "Une petite fenêtre qui reste au-dessus du jeu. Mets AoE IV en plein écran fenêtré (pas en plein écran exclusif).",
-    "overlayUnsupported": "Ce navigateur ne sait pas garder une fenêtre au-dessus des autres. Ouvre la page dans Chrome ou Edge.",
-    "focus": "Mode focus",
-    "focusClose": "Quitter le focus"
+    "overlayUnsupported": "Ce navigateur ne sait pas garder une fenêtre au-dessus des autres. Ouvre la page dans Chrome ou Edge."
   },
   "Aoe4ArmySim": {
     "title": "Simulateur de combat",
@@ -447,26 +445,7 @@
     "speed": "Vitesse",
     "replay": "Rejouer",
     "finished": "Combat terminé.",
-    "lost": "Pertes : {lost} sur {total}",
-    "ttk": {
-      "title": "Temps pour tuer, un contre un",
-      "line": "1 {who} tue 1 {whom} en {s} s ({hits} coups)",
-      "never": "{who} ne peut pas blesser {whom}",
-      "note": "Seul contre seul, déjà à portée, avec les niveaux de forge choisis. En groupe, c'est le combat simulé qui compte."
-    },
-    "raid": {
-      "title": "Ce raid vaut-il le coup ?",
-      "killed": "Villageois tués",
-      "idle": "Villageois arrêtés",
-      "idleSeconds": "Arrêtés pendant (s)",
-      "unit": "Unité du raid (armée A)",
-      "lost": "Unités perdues",
-      "worth": "Raid rentable : {damage} ressources prises à l'adversaire, pour {cost} perdues.",
-      "even": "Raid à l'équilibre : {damage} ressources prises, pour {cost} perdues.",
-      "costly": "Raid trop cher : {damage} ressources prises, pour {cost} perdues.",
-      "detail": "Villageois tués {killed} · travail perdu {idle} · tes unités perdues {cost}",
-      "note": "Estimation : un villageois tué vaut ses 50 de nourriture plus ce qu'il aurait récolté le temps d'en refaire un (20 s de production et ~15 s de marche), à ~40 ressources par minute ; un villageois arrêté perd ~40 ressources par minute."
-    }
+    "lost": "Pertes : {lost} sur {total}"
   },
   "Aoe4ProdTool": {
     "civilization": "Civilisation",
@@ -2289,24 +2268,6 @@
       "done": "✓ réglé",
       "again": "encore dans ton Top 3",
       "clear": "Effacer"
-    },
-    "fightLine": {
-      "title": "Les combats sur la durée",
-      "intro": "Chaque marque est un combat : vert quand ton camp y perd nettement moins, rouge quand il perd nettement plus. Les traits pointillés sont tes passages d'âge.",
-      "kind": {
-        "raided": "Raid subi",
-        "raiding": "Ton raid",
-        "battle": "Bataille"
-      },
-      "outcome": {
-        "won": "gagné",
-        "lost": "perdu",
-        "even": "égal"
-      },
-      "losses": "{v} vill. · {u} unités{b, plural, =0 {} one { · # bâtiment} other { · # bâtiments}}",
-      "you": "Toi :",
-      "them": "En face :",
-      "note": "Voir chaque combat"
     }
   },
   "HeaderSearch": {

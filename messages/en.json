@@ -396,9 +396,7 @@
     "openOverlay": "Open in a floating window",
     "closeOverlay": "Close the floating window",
     "overlayHelp": "A small window that stays above the game. Run AoE IV in borderless windowed mode (not exclusive full screen).",
-    "overlayUnsupported": "This browser cannot keep a window above the others. Open the page in Chrome or Edge.",
-    "focus": "Focus mode",
-    "focusClose": "Leave focus"
+    "overlayUnsupported": "This browser cannot keep a window above the others. Open the page in Chrome or Edge."
   },
   "Aoe4ArmySim": {
     "title": "Combat simulator",
@@ -447,26 +445,7 @@
     "speed": "Speed",
     "replay": "Replay",
     "finished": "Battle over.",
-    "lost": "Losses: {lost} of {total}",
-    "ttk": {
-      "title": "Time to kill, one against one",
-      "line": "1 {who} kills 1 {whom} in {s} s ({hits} hits)",
-      "never": "{who} cannot hurt {whom}",
-      "note": "One against one, already in range, with the chosen blacksmith levels. In a group, the simulated fight is what counts."
-    },
-    "raid": {
-      "title": "Is this raid worth it?",
-      "killed": "Villagers killed",
-      "idle": "Villagers stopped",
-      "idleSeconds": "Stopped for (s)",
-      "unit": "Raiding unit (army A)",
-      "lost": "Units lost",
-      "worth": "Worth it: {damage} resources taken from the opponent, for {cost} lost.",
-      "even": "Even: {damage} resources taken, for {cost} lost.",
-      "costly": "Too costly: {damage} resources taken, for {cost} lost.",
-      "detail": "Villagers killed {killed} · work lost {idle} · your units lost {cost}",
-      "note": "Estimate: a villager killed is worth its 50 food plus what it would have gathered until a new one works (20 s of training and ~15 s of walking), at ~40 resources a minute; a stopped villager loses ~40 resources a minute."
-    }
+    "lost": "Losses: {lost} of {total}"
   },
   "Aoe4ProdTool": {
     "civilization": "Civilization",
@@ -2289,24 +2268,6 @@
       "done": "✓ fixed",
       "again": "still in your Top 3",
       "clear": "Clear"
-    },
-    "fightLine": {
-      "title": "Fights over time",
-      "intro": "Each mark is a fight: green when your side loses clearly less, red when it loses clearly more. Dashed lines are your age-ups.",
-      "kind": {
-        "raided": "Raided",
-        "raiding": "Your raid",
-        "battle": "Battle"
-      },
-      "outcome": {
-        "won": "won",
-        "lost": "lost",
-        "even": "even"
-      },
-      "losses": "{v} vil. · {u} units{b, plural, =0 {} one { · # building} other { · # buildings}}",
-      "you": "You:",
-      "them": "Them:",
-      "note": "See each fight"
     }
   },
   "HeaderSearch": {

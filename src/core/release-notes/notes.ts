@@ -35,9 +35,6 @@ export const NOTES: ReleaseNote[] = [
       {
         title: b("Age of Empires IV", "Age of Empires IV"),
         items: [
-          b("Analyse de partie, onglet Combats : les combats sur une frise de la partie, gagnés en vert et perdus en rouge, avec le détail des pertes.", "Game analysis, Fights tab: the fights on a time line of the game, won in green and lost in red, with each side's losses."),
-          b("Simulateur : temps pour tuer en un contre un, et « Ce raid vaut-il le coup ? » (ressources prises contre unités perdues).", "Simulator: time to kill one against one, and “Is this raid worth it?” (resources taken against units lost)."),
-          b("Builds : mode focus du minuteur, en plein écran avec seulement l'étape en cours.", "Builds: timer focus mode, full screen with only the step in progress."),
           b("Outils : entraînement aux raccourcis. Choisis ta civilisation, règle tes touches une fois (grille AZERTY ou QWERTY), puis entraîne-toi contre la montre.", "Tools: hotkey training. Pick your civilization, set your keys once (AZERTY or QWERTY grid), then train against the clock."),
           b("Ma progression : « Tes 20 dernières parties », ce qui fait gagner tes victoires et où tu gagnes (civilisation × durée de partie).", "My progress: “Your last 20 games”, what wins your games and where you win (civilization × game length)."),
           b("Analyse de partie : la partie en une ligne au-dessus des onglets (âges, réserve moyenne, combats gagnés et perdus, villageois perdus).", "Game analysis: the game on one line above the tabs (ages, average bank, fights won and lost, villagers lost)."),

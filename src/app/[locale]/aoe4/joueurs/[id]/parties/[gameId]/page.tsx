@@ -79,7 +79,6 @@ import { RankMarksView } from "@/games/aoe4/components/rank-marks-view";
 import { TopPriorities } from "@/games/aoe4/components/top-priorities";
 import { endStrip } from "@/games/aoe4/analysis/end-strip";
 import { EndStripView, ReplayGuide } from "@/games/aoe4/components/end-strip";
-import { FightTimeline } from "@/games/aoe4/components/fight-timeline";
 import { proInsightsFor } from "@/games/aoe4/analysis/pro-insights";
 import type { Priority } from "@/games/aoe4/analysis/priorities";
 import type { TopItem } from "@/games/aoe4/components/top-priorities";
@@ -592,19 +591,6 @@ async function Analysis({
                   <ArmyChart points={matchup.armies} ages={myAges} villagerDeaths={matchup.villagerDeaths} names={{ mine: solo ? t("you") : t("yourTeam"), theirs: t("them") }} />
                 </div>
               </section>
-            )}
-            {matchup && (
-              <FightTimeline
-                fights={matchup.fights}
-                duration={summary.duration}
-                ages={romanAges}
-                labels={{
-                  title: t("fightLine.title"), intro: t("fightLine.intro"), note: t("fightLine.note"), you: t("fightLine.you"), them: t("fightLine.them"),
-                  kind: { raided: t("fightLine.kind.raided"), raiding: t("fightLine.kind.raiding"), battle: t("fightLine.kind.battle") },
-                  outcome: { won: t("fightLine.outcome.won"), lost: t("fightLine.outcome.lost"), even: t("fightLine.outcome.even") },
-                  losses: (v, u, b) => t("fightLine.losses", { v, u, b }),
-                }}
-              />
             )}
             <div id="compositions" className="scroll-mt-32" />
             <Compositions phases={phases} viewer={player.name} />

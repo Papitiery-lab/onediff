@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 
 vi.mock("next/cache", () => ({ cacheLife: () => {} }));
-import { equalCost, hitOf, simulate, timeToKill } from "./combat";
+import { equalCost, hitOf, simulate } from "./combat";
 import { closestUnit, mergeVariations, unitsFor, type ToolUnit } from "./units";
 import { plan } from "./production";
 
@@ -151,17 +151,5 @@ describe("weapons the simulators keep (audit 13/12)", () => {
     expect(hird.weapons.map((w) => w.damage)).toEqual([15]);
     const serjeant = toToolUnit({ ...base, id: "serjeant-3", weapons: [{ id: "throwing-axe", attribName: "weapon_serjeant_2_tem", type: "melee", damage: 10, speed: 2, range: { max: 4 } }] })!;
     expect(serjeant.weapons).toHaveLength(1);
-  });
-});
-
-describe("time to kill", () => {
-  const unit = (over: Partial<ToolUnit>): ToolUnit =>
-    ({ id: "x", baseId: "x", name: "x", age: 2, civs: [], classes: [], hitpoints: 100, armor: { melee: 0, ranged: 0 }, weapons: [], speed: 1, costs: {} as ToolUnit["costs"], producedBy: [], icon: "", combat: true, ...over }) as ToolUnit;
-  it("counts the hits and the time between them", () => {
-    const a = unit({ weapons: [{ type: "melee", damage: 10, speed: 1.5, range: 0, modifiers: [] } as never] });
-    const b = unit({ hitpoints: 95, armor: { melee: 0, ranged: 0 } });
-    // 10 hits of 10: the first at once, then 9 cycles of 1.5 s.
-    expect(timeToKill(a, b)).toEqual({ hits: 10, seconds: 13.5 });
-    expect(timeToKill(b, a)).toBeNull();
   });
 });
