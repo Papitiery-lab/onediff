@@ -145,3 +145,14 @@ export function simulate(a: Side, b: Side): FightResult {
 /** How many B match the cost of `countA` A (at least 1). */
 export const equalCost = (a: ToolUnit, countA: number, b: ToolUnit) =>
   Math.max(1, Math.round((a.costs.total * countA) / b.costs.total));
+
+/**
+ * Time for one `a` to kill one `b`, alone and already in range (Martin, 18/12, idea from Academix): the first hit
+ * lands at once, then one hit per weapon cycle. Null when `a` cannot hurt `b`.
+ */
+export function timeToKill(a: ToolUnit, b: ToolUnit, forgeA = 0, forgeB = 0): { seconds: number; hits: number } | null {
+  const hit = hitOf(a, b, forgeA, forgeB);
+  if (hit.damage <= 0 || hit.dps <= 0) return null;
+  const hits = Math.ceil(b.hitpoints / hit.damage);
+  return { hits, seconds: ((hits - 1) * hit.damage) / hit.dps };
+}

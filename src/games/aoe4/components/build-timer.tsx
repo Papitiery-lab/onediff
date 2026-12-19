@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { ChevronLeft, ChevronRight, PictureInPicture2, Pause, Play, RotateCcw, Volume2, VolumeX } from "lucide-react";
+import { ChevronLeft, ChevronRight, Focus, PictureInPicture2, Pause, Play, RotateCcw, Volume2, VolumeX, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { stepAt, type TimerStep } from "@/games/aoe4/aoe4guides/timer-core";
 import { usePip } from "@/games/aoe4/components/use-pip";
@@ -193,6 +193,18 @@ export function BuildTimer({ steps }: { steps: TimerStep[] }) {
   const t = useTranslations("Aoe4BuildTimer");
   const api = useBuildTimer(steps);
   const { win, open, close, unsupported } = usePip({ width: 380, height: 420 });
+  // Focus mode (Martin, 18/12, idea from Jeando): the page fades away, only the clock and the step in progress stay.
+  const [focus, setFocus] = useState(false);
+  useEffect(() => {
+    if (!focus) return;
+    const esc = (e: KeyboardEvent) => e.key === "Escape" && setFocus(false);
+    document.addEventListener("keydown", esc);
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", esc);
+      document.body.style.overflow = "";
+    };
+  }, [focus]);
   if (!steps.length) return null;
   return (
     <section className="max-w-xl space-y-3 rounded-2xl border border-border bg-card/60 p-4 sm:p-5" aria-label={t("title")}>
@@ -202,15 +214,35 @@ export function BuildTimer({ steps }: { steps: TimerStep[] }) {
         api={api}
         extra={
           <div className="space-y-1 border-t border-border pt-3">
-            <button type="button" onClick={win ? close : open} className="inline-flex h-10 items-center gap-2 rounded-md border border-border px-3 text-sm font-medium hover:bg-muted">
-              <PictureInPicture2 className="size-4" />
-              {win ? t("closeOverlay") : t("openOverlay")}
-            </button>
+            <div className="flex flex-wrap gap-2">
+              <button type="button" onClick={win ? close : open} className="inline-flex h-10 items-center gap-2 rounded-md border border-border px-3 text-sm font-medium hover:bg-muted">
+                <PictureInPicture2 className="size-4" />
+                {win ? t("closeOverlay") : t("openOverlay")}
+              </button>
+              <button type="button" onClick={() => setFocus(true)} className="inline-flex h-10 items-center gap-2 rounded-md border border-border px-3 text-sm font-medium hover:bg-muted">
+                <Focus className="size-4" />
+                {t("focus")}
+              </button>
+            </div>
             <p className="text-xs text-muted-foreground">{unsupported ? t("overlayUnsupported") : t("overlayHelp")}</p>
           </div>
         }
       />
       {win && createPortal(<Body api={api} compact />, win.document.body)}
+      {focus &&
+        createPortal(
+          <div role="dialog" aria-modal="true" aria-label={t("focus")} className="fixed inset-0 z-[100] overflow-y-auto bg-background">
+            <div className="mx-auto max-w-2xl p-4 sm:p-8">
+              <div className="mb-3 flex justify-end">
+                <button type="button" onClick={() => setFocus(false)} className="inline-flex h-10 items-center gap-1.5 rounded-md border border-border px-3 text-sm hover:bg-muted">
+                  <X className="size-4" /> {t("focusClose")}
+                </button>
+              </div>
+              <Body api={api} />
+            </div>
+          </div>,
+          document.body,
+        )}
     </section>
   );
 }
