@@ -19,6 +19,22 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 
 export const NOTES: ReleaseNote[] = [
   {
+    date: "2026-12-20",
+    title: b("Une première équipe de location 1DIFF", "A first 1DIFF rental team"),
+    summary: b(
+      "1DIFF publie maintenant ses propres équipes avec leur code de location : copie-la dans le jeu en un instant.",
+      "1DIFF now publishes its own teams with their rental code: copy one into the game in a moment.",
+    ),
+    groups: [
+      {
+        title: b("Pokémon Champions", "Pokémon Champions"),
+        items: [
+          b("Les équipes de référence comptent désormais des équipes de location 1DIFF, avec leurs vrais sets (points d'entraînement compris) et leur code : la première est une équipe Pluie, Pelipper, Archaludon et Staraptor.", "Reference teams now include 1DIFF rental teams, with their exact sets (training points included) and their code: the first is a Rain team with Pelipper, Archaludon and Staraptor."),
+        ],
+      },
+    ],
+  },
+  {
     date: "2026-12-14",
     title: b("Accueils au même format, menus plus clairs", "Same layout for every home, clearer menus"),
     summary: b(
