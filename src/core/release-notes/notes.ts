@@ -29,7 +29,14 @@ export const NOTES: ReleaseNote[] = [
       {
         title: b("Pokémon Champions", "Pokémon Champions"),
         items: [
+          b("Les fiches d'équipe affichent enfin les vrais textes (nature, catégorie, puissance, précision, priorité) au lieu de codes.", "Team pages now show the real texts (nature, category, power, accuracy, priority) instead of raw codes."),
           b("Les équipes de référence comptent désormais des équipes de location 1DIFF, avec leurs vrais sets (points d'entraînement compris) et leur code : la première est une équipe Pluie, Pelipper, Archaludon et Staraptor.", "Reference teams now include 1DIFF rental teams, with their exact sets (training points included) and their code: the first is a Rain team with Pelipper, Archaludon and Staraptor."),
+        ],
+      },
+      {
+        title: b("WoW Forever · guildes", "WoW Forever · guilds"),
+        items: [
+          b("Sur la page d'une guilde Forever : tri par grade, niveau, nom ou classe, recherche d'un membre, et le nom de famille s'affiche avec chaque pseudo.", "On a Forever guild page: sort by rank, level, name or class, find a member, and every character now shows its surname."),
         ],
       },
     ],
@@ -42,12 +49,6 @@ export const NOTES: ReleaseNote[] = [
       "The homes of the 9 games share the same header, the Pokémon and WoW menus are better sorted, and AoE IV My progress takes less room.",
     ),
     groups: [
-      {
-        title: b("WoW Forever · guildes", "WoW Forever · guilds"),
-        items: [
-          b("Sur la page d'une guilde Forever : tri par grade, niveau, nom ou classe, recherche d'un membre, et le nom de famille s'affiche avec chaque pseudo.", "On a Forever guild page: sort by rank, level, name or class, find a member, and every character now shows its surname."),
-        ],
-      },
       {
         title: b("Téléphone", "Phone"),
         items: [
