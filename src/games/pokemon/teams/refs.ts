@@ -23,9 +23,7 @@ export type RefTeam = {
   sets: SetData[] | null;
   code: string | null;
   paste: string | null;
-  source: "victoryroad" | "limitless" | "1diff";
-  /** The sets are exact (stat points included): the ladder's usual points are not laid over them. */
-  exact?: boolean;
+  source: "victoryroad" | "limitless";
 };
 
 /** Base name of a Pokémon so that two forms of one species do not both count ("Charizard" and "Charizard-Mega-Y"). */
