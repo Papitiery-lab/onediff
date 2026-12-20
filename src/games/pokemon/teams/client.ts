@@ -1,6 +1,7 @@
 import { cacheLife } from "next/cache";
 import { getTournament, getTournaments } from "../limitless/client";
 import { getReplicaTeams } from "../replica/client";
+import { rentalTeams } from "./rental";
 import { fromReplica, fromStanding, mergeRefs, type RefTeam } from "./refs";
 
 /** How many recent tournaments we read for team lists: a few requests, cached for hours (Limitless asks for calm). */
@@ -23,5 +24,5 @@ export async function getRefTeams(): Promise<RefTeam[]> {
   const recent = (current.length >= 3 ? current : sized).slice(0, TOURNAMENTS);
   const pages = await Promise.all(recent.map((t) => getTournament(t.id).catch(() => null)));
   const lt = pages.flatMap((p) => (p?.hasTeams ? p.standings.slice(0, PER_TOURNAMENT).map((s) => fromStanding(p, s)) : [])).filter((x): x is RefTeam => !!x);
-  return mergeRefs([...lt, ...vr]);
+  return mergeRefs([...rentalTeams(), ...lt, ...vr]);
 }
