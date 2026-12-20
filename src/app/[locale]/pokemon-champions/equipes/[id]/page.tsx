@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import { getLocale, getTranslations } from "next-intl/server";
+import { NextIntlClientProvider } from "next-intl";
+import { getLocale, getMessages, getTranslations } from "next-intl/server";
 import { seoMetadata } from "@/core/site/seo";
 import { Link } from "@/i18n/navigation";
 import { gameDay, type Lang } from "@/i18n/format";
@@ -35,7 +36,7 @@ export default function TeamPage({ params }: Props) {
 
 async function Body({ params }: { params: Props["params"] }) {
   const { id } = await params;
-  const [t, ta, tp, lang, teams, meta] = await Promise.all([getTranslations("PokemonTeams"), getTranslations("PokemonArena"), getTranslations("Pokemon"), getLocale() as Promise<Lang>, getRefTeams(), getMeta()]);
+  const [t, ta, tp, lang, teams, meta, messages] = await Promise.all([getTranslations("PokemonTeams"), getTranslations("PokemonArena"), getTranslations("Pokemon"), getLocale() as Promise<Lang>, getRefTeams(), getMeta(), getMessages()]);
   const tm = teams.find((x) => x.id === id);
   if (!tm) notFound();
   const sets = setsForRef(tm, meta);
@@ -99,7 +100,10 @@ async function Body({ params }: { params: Props["params"] }) {
       <section className="space-y-3">
         <h2 className="text-2xl font-bold tracking-tight">{t("setsTitle")}</h2>
         <p className="text-xs text-muted-foreground">{t("setsHint")}</p>
-        <TeamSheet sets={sets} />
+        {/* The sheet is a client component that reads the battle screen's texts: give them to this page only. */}
+        <NextIntlClientProvider messages={{ PokemonArena: messages.PokemonArena }}>
+          <TeamSheet sets={sets} />
+        </NextIntlClientProvider>
       </section>
       <PokemonSources smogon replica />
     </div>
