@@ -27,6 +27,12 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("WoW Forever · guildes", "WoW Forever · guilds"),
+        items: [
+          b("Sur la page d'une guilde Forever : tri par grade, niveau, nom ou classe, recherche d'un membre, et le nom de famille s'affiche avec chaque pseudo.", "On a Forever guild page: sort by rank, level, name or class, find a member, and every character now shows its surname."),
+        ],
+      },
+      {
         title: b("Téléphone", "Phone"),
         items: [
           b("« Mes parties » ne se dézoome plus sur Android quand tu as plusieurs comptes.", "\"My games\" no longer zooms out on Android when you have several accounts."),
