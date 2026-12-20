@@ -32,7 +32,9 @@ export const setsOf = (ids: string[], meta: Meta | null): SetData[] =>
 /** The sets of a reference team: its real ones when the source gave them (points from the ladder), else the usual ones. */
 export function setsForRef(team: RefTeam, meta: Meta | null): SetData[] {
   const usual = setsOf(team.mons, meta);
-  const sets = team.sets
+  const sets = team.sets && team.exact
+    ? team.sets
+    : team.sets
     ? team.sets.map((s) => {
         const u = usual.find((x) => x.species === s.species);
         return { ...s, nature: s.nature || u?.nature || "Adamant", points: u?.points ?? s.points };
