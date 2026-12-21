@@ -4,7 +4,7 @@ const fs=require('fs');
 const [src,mode]=process.argv.slice(2);
 const py=fs.readFileSync('scripts/aoe4-video-insights.py','utf8');
 const dict=n=>eval('('+py.match(new RegExp(n+' = (\\{[\\s\\S]*?\\})\\r?\\n'))[1]+')');
-const CIVS=dict('CIVS'),TOPICS=dict('TOPICS'),KT=dict('KIND_TOPIC');
+const CIVS=Object.assign(dict('CIVS'),{'ayyubides':'ayyubids','ayyubide':'ayyubids','ayyoubide':'ayyubids','ayyubid':'ayyubids'}),TOPICS=dict('TOPICS'),KT=dict('KIND_TOPIC');
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/\p{Mn}/gu,'');
 const civsIn=text=>{const t=' '+norm(text)+' ',o=[];for(const[k,s]of Object.entries(CIVS))if(new RegExp('(?<![a-z])'+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![a-z])').test(t)&&!o.includes(s))o.push(s);return o};
 const titles=JSON.parse(fs.readFileSync('scripts/aoe4-video-titles-en.json','utf8'));
@@ -14,10 +14,11 @@ let raw=[];for(const f of fs.readdirSync(src).filter(f=>f.endsWith('.json')).sor
 const ins=[],videos=new Map(),n={};
 for(const e of raw){
  if(JSON.stringify(e).toLowerCase().includes('incertain')||e.verif==='douteux')continue;
- let target=[];const m=norm(e.title+' '+(e.context??'')).match(/\b(contre|face aux?|face à)\b(.*)/);
- if(m)target=civsIn(m[2]);
+ let target=[],before=[];const cx=norm((e.context&&e.context.trim())?e.context:e.title);const m=cx.match(/\b(contre|face aux?|face a|vs)\b(.*)/);
+ if(m){target=civsIn(m[2].split(/[,;(]/)[0]);before=civsIn(cx.slice(0,m.index));}
  let vs=[],civs=[];
- if(target.length)vs=target;else{civs=civsIn(e.context??'');if(!civs.length)civs=civsIn((e.tags??[]).join(' '))}
+ if(target.length){vs=target;civs=before.filter(c=>!target.includes(c)).slice(0,1);}
+ else{civs=civsIn(e.context??'').slice(0,3);if(!civs.length)civs=civsIn((e.tags??[]).join(' '))}
  const topics=[...new Set([...(e.tags??[]).map(t=>TOPICS[norm(t)]).filter(Boolean),...(KT[e.kind]?[KT[e.kind]]:[])])].sort();
  let fr=e.fr.trim();const en=e.en.trim();if(e.steps?.length)fr+=' '+e.steps.join(' → ');
  const v=e.video;n[v]=(n[v]??0)+1;const id=v+'-c'+String(n[v]).padStart(2,'0');
