@@ -65,6 +65,7 @@ export const NOTES: ReleaseNote[] = [
       {
         title: b("Age of Empires IV", "Age of Empires IV"),
         items: [
+          b("Analyse de partie : sur téléphone, le nom de chaque joueur du tableau de fin de partie mène à son profil (aussi dans Ressources et Villageois).", "Game analysis: on a phone, each player's name in the end-of-game table leads to their profile (also in Resources and Villagers)."),
           b("Analyse de partie, onglet Combats : les combats sur une frise de la partie, gagnés en vert et perdus en rouge, avec le détail des pertes.", "Game analysis, Fights tab: the fights on a time line of the game, won in green and lost in red, with each side's losses."),
           b("Simulateur : temps pour tuer en un contre un, et « Ce raid vaut-il le coup ? » (ressources prises contre unités perdues).", "Simulator: time to kill one against one, and “Is this raid worth it?” (resources taken against units lost)."),
           b("Builds : mode focus du minuteur, en plein écran avec seulement l'étape en cours.", "Builds: timer focus mode, full screen with only the step in progress."),

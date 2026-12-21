@@ -1,3 +1,4 @@
+import { Link } from "@/i18n/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { pick } from "@/i18n/format";
 import type { GameVerdict, Tone } from "@/games/aoe4/analysis/verdict";
@@ -88,7 +89,7 @@ export function VillagerStrips({ rows, viewer }: { rows: VillagerRow[]; viewer: 
               className="grid gap-x-4 gap-y-2 border-t border-border py-3 first:border-t-0 sm:grid-cols-[9rem_minmax(0,1fr)_7.5rem] sm:items-center"
             >
               <span className="min-w-0">
-                <span className={`block truncate ${r.profileId === viewer ? "font-semibold" : ""}`}>{r.name}</span>
+                <Link href={`/aoe4/joueurs/${r.profileId}`} className={`block truncate hover:text-brand-text hover:underline ${r.profileId === viewer ? "font-semibold" : ""}`}>{r.name}</Link>
                 <span className="block text-xs text-muted-foreground">{r.civ}</span>
               </span>
               <div className="min-w-0">
