@@ -1,6 +1,6 @@
 /* eslint-disable @next/next/no-img-element -- Blizzard CDN images */
 import { getTranslations } from "next-intl/server";
-import { Activity, Crosshair, Gauge, Heart, Layers, Shirt, Sparkles, Sword, type LucideIcon } from "lucide-react";
+import { Activity, Crosshair, Gauge, Heart, Layers, Sparkles, Sword, type LucideIcon } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { TalentGrid, type Tone, type Usage } from "@/games/wow/components/talent-grid";
 import { QUALITY_COLOR, type Armory, type ArmoryItem, type TalentNode, type TalentTree } from "@/games/wow/blizzard";
@@ -12,57 +12,45 @@ const STAT_ICON: Record<string, LucideIcon> = { main: Sword, stamina: Heart, cri
 
 type Tr = Awaited<ReturnType<typeof getTranslations<"Wow">>>;
 
-/** Item name and icon, linked to the loot guide on Retail; on Forever the item pages do not exist, so it is a plain tile. */
-function Tile({ item, forever, className, children }: { item: ArmoryItem; forever?: boolean; className: string; children: React.ReactNode }) {
-  return forever ? <div className={className}>{children}</div> : <Link href={`/wow/guides/butin/objet/${item.id}`} className={className}>{children}</Link>;
-}
-
-/** An item without a known icon keeps a visible glyph (never a blank square). */
-const NoIcon = ({ size, color }: { size: string; color: string }) => (
-  <span className={`${size} flex shrink-0 items-center justify-center rounded-md border-2 bg-muted`} style={{ borderColor: color }}>
-    <Shirt className="size-1/2 text-muted-foreground" aria-hidden />
-  </span>
-);
-
-function CompactSlot({ item, forever }: { item: ArmoryItem; forever?: boolean }) {
+function CompactSlot({ item }: { item: ArmoryItem }) {
   const color = QUALITY_COLOR[item.quality];
   return (
-    <Tile item={item} forever={forever} className="flex h-full items-center gap-2 rounded-lg border border-border bg-background/50 p-1.5 transition hover:border-brand">
-      {item.icon ? <img src={item.icon} alt="" width={36} height={36} className="size-9 shrink-0 rounded-md border-2" style={{ borderColor: color }} loading="lazy" /> : <NoIcon size="size-9" color={color} />}
+    <Link href={`/wow/guides/butin/objet/${item.id}`} className="flex h-full items-center gap-2 rounded-lg border border-border bg-background/50 p-1.5 transition hover:border-brand">
+      {item.icon ? <img src={item.icon} alt="" width={36} height={36} className="size-9 shrink-0 rounded-md border-2" style={{ borderColor: color }} loading="lazy" /> : <span className="size-9 shrink-0 rounded-md bg-muted" />}
       <span className="min-w-0 flex-1">
         <span className="line-clamp-2 text-xs leading-tight font-medium break-words" style={{ color }}>
           {item.name}
         </span>
-        <span className="block truncate text-xs text-muted-foreground">{[item.level && `ilvl ${item.level}`, item.enchant && "✦", item.gems > 0 && "◆"].filter(Boolean).join(" ")}</span>
+        <span className="block truncate text-xs text-muted-foreground">{[item.level, item.enchant && "✦", item.gems > 0 && "◆"].filter(Boolean).join(" ")}</span>
       </span>
-    </Tile>
+    </Link>
   );
 }
 
-function Slot({ item, align, t, forever }: { item: ArmoryItem; align: "left" | "right"; t: Tr; forever?: boolean }) {
+function Slot({ item, align, t }: { item: ArmoryItem; align: "left" | "right"; t: Tr }) {
   const color = QUALITY_COLOR[item.quality];
   return (
-    <Tile item={item} forever={forever} className={`flex items-center gap-2.5 rounded-lg border border-border bg-background/50 p-1.5 transition hover:border-brand ${align === "right" ? "md:flex-row-reverse md:text-right" : ""}`}>
-      {item.icon ? <img src={item.icon} alt="" width={44} height={44} className="size-11 shrink-0 rounded-md border-2" style={{ borderColor: color }} loading="lazy" /> : <NoIcon size="size-11" color={color} />}
+    <Link href={`/wow/guides/butin/objet/${item.id}`} className={`flex items-center gap-2.5 rounded-lg border border-border bg-background/50 p-1.5 transition hover:border-brand ${align === "right" ? "md:flex-row-reverse md:text-right" : ""}`}>
+      {item.icon ? <img src={item.icon} alt="" width={44} height={44} className="size-11 shrink-0 rounded-md border-2" style={{ borderColor: color }} loading="lazy" /> : <span className="size-11 shrink-0 rounded-md bg-muted" />}
       <span className="min-w-0 flex-1">
         <span className="block truncate text-sm font-medium" style={{ color }}>
           {item.name}
         </span>
         <span className="block truncate text-xs text-muted-foreground">{[item.level && t("ilvl", { n: item.level }), item.enchant && t("enchanted"), item.gems > 0 && `${item.gems} ◆`].filter(Boolean).join(" · ")}</span>
       </span>
-    </Tile>
+    </Link>
   );
 }
 
 /** The armory block of a character sheet, laid out like the Blizzard armory: equipment on both sides of the render, weapons and jewellery below. */
-export async function ArmorySection({ armory, name, subtitle, ilvl, forever }: { armory: Armory; name: string; subtitle?: string; ilvl?: number | null; forever?: boolean }) {
+export async function ArmorySection({ armory, name, subtitle, ilvl }: { armory: Armory; name: string; subtitle?: string; ilvl?: number | null }) {
   const t = await getTranslations("Wow");
   const bySlot = (slots: string[]) => slots.flatMap((s) => armory.items.filter((i) => i.slotType === s));
   const missing = armory.items.length === 0;
   return (
     <section className="space-y-4 rounded-xl border border-border bg-card p-4">
       <div className="flex flex-col items-center gap-2 md:hidden">
-        {armory.render ? <img src={armory.render} alt={name} className="h-72 w-auto max-w-full object-contain drop-shadow-[0_10px_30px_rgb(0_0_0/0.45)]" loading="lazy" /> : armory.avatar ? <img src={armory.avatar} alt={name} width={96} height={96} className="rounded-xl" loading="lazy" /> : null}
+        {armory.render ? <img src={armory.render} alt={name} className="max-h-72 w-auto object-contain" loading="lazy" /> : armory.avatar ? <img src={armory.avatar} alt={name} width={96} height={96} className="rounded-xl" loading="lazy" /> : null}
         {ilvl ? (
           <p className="score text-3xl font-extrabold">
             {Math.round(ilvl)} <span className="text-sm font-medium text-muted-foreground">{t("itemLevel")}</span>
@@ -72,34 +60,24 @@ export async function ArmorySection({ armory, name, subtitle, ilvl, forever }: {
       <ul className="grid grid-cols-2 gap-1.5 md:hidden">
         {bySlot([...LEFT, ...RIGHT, ...BOTTOM]).map((i) => (
           <li key={i.slotType}>
-            <CompactSlot item={i} forever={forever} />
+            <CompactSlot item={i} />
           </li>
         ))}
       </ul>
       <div className="hidden gap-3 md:grid md:grid-cols-[1fr_minmax(0,280px)_1fr] md:items-start">
-        <ul className="grid gap-2">{bySlot(LEFT).map((i) => <li key={i.slotType}><Slot item={i} align="left" t={t} forever={forever} /></li>)}</ul>
+        <ul className="grid gap-2">{bySlot(LEFT).map((i) => <li key={i.slotType}><Slot item={i} align="left" t={t} /></li>)}</ul>
         <div className="flex flex-col items-center gap-2">
-          {armory.render ? <img src={armory.render} alt={name} className="h-[24rem] w-auto max-w-full object-contain drop-shadow-[0_10px_30px_rgb(0_0_0/0.45)]" loading="lazy" /> : armory.avatar ? <img src={armory.avatar} alt={name} width={128} height={128} className="rounded-xl" loading="lazy" /> : null}
+          {armory.render ? <img src={armory.render} alt={name} className="max-h-[26rem] w-auto object-contain" loading="lazy" /> : armory.avatar ? <img src={armory.avatar} alt={name} width={128} height={128} className="rounded-xl" loading="lazy" /> : null}
           {ilvl ? (
             <p className="score text-3xl font-extrabold">
               {Math.round(ilvl)} <span className="text-sm font-medium text-muted-foreground">{t("itemLevel")}</span>
             </p>
           ) : null}
           {subtitle && <p className="text-center text-sm text-muted-foreground">{subtitle}</p>}
-          {armory.stats.length > 0 && (
-            <ul className="mt-1 grid w-full grid-cols-2 gap-1.5">
-              {armory.stats.map((x) => (
-                <li key={x.label} className="rounded-lg border border-border bg-background/50 px-2.5 py-1.5 text-center">
-                  <span className="block truncate text-[11px] text-muted-foreground">{t(`stat_${x.label}` as "stat_main")}</span>
-                  <span className="score text-sm font-semibold">{x.value.toLocaleString("fr-FR")}</span>
-                </li>
-              ))}
-            </ul>
-          )}
         </div>
-        <ul className="grid gap-2">{bySlot(RIGHT).map((i) => <li key={i.slotType}><Slot item={i} align="right" t={t} forever={forever} /></li>)}</ul>
+        <ul className="grid gap-2">{bySlot(RIGHT).map((i) => <li key={i.slotType}><Slot item={i} align="right" t={t} /></li>)}</ul>
       </div>
-      {bySlot(BOTTOM).length > 0 && <ul className="hidden gap-2 md:grid md:grid-cols-2 lg:grid-cols-3">{bySlot(BOTTOM).map((i) => <li key={i.slotType}><Slot item={i} align="left" t={t} forever={forever} /></li>)}</ul>}
+      {bySlot(BOTTOM).length > 0 && <ul className="hidden gap-2 md:grid md:grid-cols-2 lg:grid-cols-3">{bySlot(BOTTOM).map((i) => <li key={i.slotType}><Slot item={i} align="left" t={t} /></li>)}</ul>}
       {missing && <p className="text-sm text-muted-foreground">{t("noEquipment")}</p>}
       {armory.sets.length > 0 && (
         <ul className="grid gap-2 sm:grid-cols-2">
@@ -120,7 +98,7 @@ export async function ArmorySection({ armory, name, subtitle, ilvl, forever }: {
         </ul>
       )}
       {armory.stats.length > 0 && (
-        <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:hidden">
+        <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
           {armory.stats.map((s) => {
             const Icon = STAT_ICON[s.label] ?? Activity;
             return (
