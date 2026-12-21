@@ -27,6 +27,13 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("WoW Forever · fiche personnage", "WoW Forever · character sheet"),
+        items: [
+          b("Les objets de Forever retrouvent leurs icônes et leur niveau d'objet, un objet sans icône garde un pictogramme au lieu d'une case vide, et les liens vers des pages Retail ont disparu.", "Forever items get their icons and item level back, an item without an icon keeps a glyph instead of a blank box, and links to Retail pages are gone."),
+          b("Le personnage est plus grand au centre, avec ses statistiques juste dessous.", "The character is bigger in the middle, with its stats right below."),
+        ],
+      },
+      {
         title: b("Pokémon Champions", "Pokémon Champions"),
         items: [
           b("Les fiches d'équipe affichent enfin les vrais textes (nature, catégorie, puissance, précision, priorité) au lieu de codes.", "Team pages now show the real texts (nature, category, power, accuracy, priority) instead of raw codes."),

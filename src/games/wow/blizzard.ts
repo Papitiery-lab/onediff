@@ -111,10 +111,10 @@ export async function getForeverCharacter(region: string, name: string, surname:
 
 // Game data (static-{region}): the dungeon journal, which says which boss drops which item. Retail. Cached for days: it changes with patches.
 type Ref = { id?: number; name?: string };
-async function staticGet<T>(path: string, locale: string, region = "eu"): Promise<T | null> {
+async function staticGet<T>(path: string, locale: string, region = "eu", ns = "static"): Promise<T | null> {
   const t = await token();
   if (!t) return null;
-  const res = await wfetch(`https://${region}.api.blizzard.com/data/wow/${path}${path.includes("?") ? "&" : "?"}namespace=static-${region}&locale=${locale}`, { headers: { Authorization: `Bearer ${t}` } });
+  const res = await wfetch(`https://${region}.api.blizzard.com/data/wow/${path}${path.includes("?") ? "&" : "?"}namespace=${ns}-${region}&locale=${locale}`, { headers: { Authorization: `Bearer ${t}` } });
   return res.ok ? ((await res.json()) as T) : null;
 }
 
@@ -194,6 +194,27 @@ export type ItemInfo = {
 /** Quality colours of the game (rare blue, epic purple…), readable on both themes. */
 export const QUALITY_COLOR: Record<string, string> = { POOR: "#9d9d9d", COMMON: "#c8c8c8", UNCOMMON: "#2fbf3a", RARE: "#3d8bff", EPIC: "#b46cff", LEGENDARY: "#ff8f1f", ARTIFACT: "#e6cc80", HEIRLOOM: "#00ccff" };
 
+/** An item of WoW Forever (its own game data, static-forever): name, quality, level and icon. Null when Blizzard does not know it. */
+export async function getForeverItem(id: number, locale = "fr_FR", region = "eu"): Promise<{ name: string; quality: string; level: number | null; icon: string | null } | null> {
+  "use cache";
+  try {
+    const [it, media] = await Promise.all([
+      staticGet<{ name?: string; quality?: { type?: string }; level?: number }>(`item/${id}`, locale, region, "static-forever").catch(() => null),
+      staticGet<{ assets?: { key?: string; value?: string }[] }>(`media/item/${id}`, locale, region, "static-forever").catch(() => null),
+    ]);
+    const icon = media?.assets?.find((a) => a.key === "icon")?.value ?? null;
+    if (!it?.name && !icon) {
+      cacheLife("hours");
+      return null;
+    }
+    cacheLife("days");
+    return { name: it?.name ?? "", quality: it?.quality?.type ?? "COMMON", level: it?.level ?? null, icon };
+  } catch {
+    cacheLife("minutes");
+    return null;
+  }
+}
+
 /**
  * One item from Blizzard's game data (name, level, slot, type, stats, effects) and its icon (item media).
  * Retail. Cached for days. Null without key, for an unknown item, or when Blizzard is down.
@@ -269,10 +290,10 @@ export async function getArmory(region: string, realm: string, name: string, loc
 /** Same armory block for a WoW Forever character (namespace profile-forever, "name-surname" path). Fewer blocks may exist. */
 export async function getForeverArmory(region: string, name: string, surname: string, locale = "fr_FR"): Promise<Armory | null> {
   "use cache";
-  return loadArmory(region, `${encodeURIComponent(name.toLowerCase())}-${encodeURIComponent(surname.toLowerCase())}`, `profile-forever-${region}`, locale);
+  return loadArmory(region, `${encodeURIComponent(name.toLowerCase())}-${encodeURIComponent(surname.toLowerCase())}`, `profile-forever-${region}`, locale, true);
 }
 
-async function loadArmory(region: string, path: string, namespace: string, locale: string): Promise<Armory | null> {
+async function loadArmory(region: string, path: string, namespace: string, locale: string, forever = false): Promise<Armory | null> {
   const t = await token();
   if (!t) return null;
   const base = `https://${region}.api.blizzard.com/profile/wow/character/${path}`;
@@ -298,7 +319,9 @@ async function loadArmory(region: string, path: string, namespace: string, local
   }
   const items = await Promise.all(
     (eq?.equipped_items ?? []).flatMap((i) => (i.item?.id ? [i] : [])).map(async (i): Promise<ArmoryItem> => {
-      const info = await getItem(i.item!.id!, locale);
+      // Forever has its own item data (ids and icons the Retail data may not have): ask it first, then Retail.
+      const fi = forever ? await getForeverItem(i.item!.id!, locale, region) : null;
+      const info = fi?.icon ? fi : await getItem(i.item!.id!, locale);
       return {
         slot: i.slot?.name ?? "",
         slotType: i.slot?.type ?? "",

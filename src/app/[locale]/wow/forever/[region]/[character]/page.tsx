@@ -42,7 +42,7 @@ async function Fiche({ params }: { params: Promise<{ region: string; character: 
       <ForeverVisit label={`${c.name} ${c.surname}`} href={`/wow/forever/${region}/${encodeURIComponent(slug)}`} />
       <FavoriteButton fav={{ href: `/wow/forever/${region}/${encodeURIComponent(slug)}`, label: `${c.name} ${c.surname}`, sub: `Forever · ${region.toUpperCase()}` }} />
       {armory ? (
-        <ArmorySection armory={armory} name={c.name} ilvl={c.ilvl} subtitle={meta} />
+        <ArmorySection armory={armory} name={c.name} ilvl={c.ilvl} subtitle={meta} forever />
       ) : (
         c.items.length > 0 && (
           <ul className="divide-y divide-border rounded-xl border border-border bg-card px-4">
