@@ -1,0 +1,1142 @@
+[
+ {
+  "video": "D8EFbDUo6x8",
+  "channel": "Mao Mao",
+  "kind": "plan",
+  "title": "Tughlaq : deuxième centre-ville sur la pierre, puis forteresses",
+  "context": "Tughlaq contre Saint-Empire, âge II, juin 2026",
+  "steps": [
+   "Poser le deuxième centre-ville loin, sur un gisement de pierre",
+   "Construire une forteresse à côté de ce centre-ville pour qu'il soit impossible à attaquer",
+   "Garder l'emplacement près de l'or pour la deuxième forteresse",
+   "Améliorer les forteresses : bien améliorées, elles rendent toute poussée adverse très coûteuse"
+  ],
+  "fr": "Avec Tughlaq, un deuxième centre-ville posé sur la pierre permet d'enchaîner les forteresses. Chaque forteresse protège un centre-ville ou une mine d'or, et l'adversaire ne trouve plus d'endroit où frapper.",
+  "en": "As Tughlaq, a second town center placed on stone lets you chain fortresses. Each fortress protects a town center or a gold mine, leaving the opponent nowhere to hit.",
+  "tags": [
+   "tughlaq",
+   "deuxième centre-ville",
+   "forteresse",
+   "pierre",
+   "boom"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "D8EFbDUo6x8",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Contre un Tughlaq à deux centres-villes, attaquer à l'âge I",
+  "context": "Saint-Empire contre Tughlaq, âge I, juin 2026",
+  "steps": [],
+  "fr": "Un Tughlaq qui joue deux centres-villes devient presque impossible à punir une fois ses forteresses en place. Si tu veux lui faire mal tôt, il faut le faire à l'âge sombre ; le Saint-Empire s'y prête bien.",
+  "en": "A two town center Tughlaq becomes almost impossible to punish once his fortresses are up. If you want to hurt him early, do it in the Dark Age; the HRE is good at that.",
+  "tags": [
+   "tughlaq",
+   "agression",
+   "âge I",
+   "saint-empire"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "D8EFbDUo6x8",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Saint-Empire : chapelle d'Aix-la-Chapelle sur l'or, champs autour",
+  "context": "Saint-Empire, âge I et II, juin 2026",
+  "steps": [],
+  "fr": "Placer la chapelle d'Aix-la-Chapelle là où elle touche le plus de ressources : l'or, le bois, la nourriture, puis entourer la zone de champs. Le deuxième centre-ville près de la veine d'or protège à la fois la chapelle et les champs.",
+  "en": "Place the Aachen Chapel where it covers the most resources: gold, wood and food, then surround the area with farms. A second town center near the gold vein protects both the chapel and the farms.",
+  "tags": [
+   "saint-empire",
+   "chapelle d'Aix-la-Chapelle",
+   "champs",
+   "placement"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "D8EFbDUo6x8",
+  "channel": "Mao Mao",
+  "kind": "reflex",
+  "title": "Adversaire resté à l'âge II sur deux centres-villes : prendre les reliques",
+  "context": "Saint-Empire contre Tughlaq, âge III, juin 2026",
+  "steps": [],
+  "fr": "Quand tu passes à l'âge III et que l'adversaire reste à l'âge II pour gonfler son économie, profites-en pour ramasser un maximum de reliques, au moins quatre : il ne peut pas te les disputer.",
+  "en": "When you reach the Castle Age while the opponent stays in Feudal to boom, use it to collect as many relics as you can, at least four: he cannot contest them.",
+  "tags": [
+   "reliques",
+   "moine",
+   "âge III",
+   "saint-empire"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "D8EFbDUo6x8",
+  "channel": "Mao Mao",
+  "kind": "counter",
+  "title": "Saint-Empire contre éléphants Tughlaq : lanciers puis canons à main",
+  "context": "Saint-Empire contre Tughlaq, âge III et IV, juin 2026",
+  "steps": [
+   "Raider tôt avec les hommes d'armes, rapides et solides, pour tuer des villageois",
+   "Contre les éléphants pillards et les arbalétriers, produire des lanciers en masse depuis plusieurs casernes",
+   "Quand les éléphants de guerre et les archers arrivent, passer aux canons à main en grand nombre",
+   "Ajouter des couleuvrines, qui font des dégâts bonus aux éléphants, et quelques hommes d'armes devant",
+   "Protéger les couleuvrines et les canons à main : sans renforts, la poussée s'effondre"
+  ],
+  "fr": "Les lanciers en masse gèrent les éléphants pillards et les arbalétriers. Face aux éléphants de guerre appuyés par des archers, la vraie réponse a été une masse de canons à main avec des couleuvrines.",
+  "en": "Mass spearmen handle raider elephants and crossbows. Against war elephants backed by archers, the real answer was mass hand cannoneers with culverins.",
+  "tags": [
+   "saint-empire",
+   "tughlaq",
+   "lancier",
+   "canon à main",
+   "couleuvrine",
+   "éléphant de guerre",
+   "éléphant pillard"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "D8EFbDUo6x8",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Pour garder l'élan, récolter sur la carte plutôt que sur les champs",
+  "context": "Général, juin 2026",
+  "steps": [],
+  "fr": "Les champs sont confortables, mais tant que tu attaques, aller chercher la nourriture sur la carte (cerfs, sangliers) te permet de continuer à produire des unités sans perdre l'élan.",
+  "en": "Farms feel comfortable, but while you are attacking, gathering food on the map (deer, boar) lets you keep producing units without losing momentum.",
+  "tags": [
+   "économie",
+   "nourriture",
+   "contrôle de carte",
+   "pression"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "D8EFbDUo6x8",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Saint-Empire : les réparations d'urgence sauvent les monuments",
+  "context": "Saint-Empire contre Tughlaq, âge IV, juin 2026",
+  "steps": [],
+  "fr": "Contre une tentative de destruction des monuments sans engins de siège, les réparations d'urgence du Saint-Empire permettent souvent de tenir. Il faut en tenir compte avant de tenter cette victoire contre eux.",
+  "en": "Against a landmark snipe without siege, the HRE's emergency repairs often let it hold. Keep it in mind before trying a landmark win against them.",
+  "tags": [
+   "saint-empire",
+   "réparations d'urgence",
+   "monument",
+   "défense"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "phLgjiaaqMY",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Contre l'Ordre du Dragon, toujours l'unité qui contre",
+  "context": "Général, contre Ordre du Dragon, nov. 2026",
+  "steps": [],
+  "fr": "Contre d'autres civilisations, on peut parfois forcer avec des chevaliers dans des lanciers. Contre l'Ordre du Dragon, ses unités dorées frappent trop fort : il faut toujours l'unité qui contre la sienne.",
+  "en": "Against other civs you can sometimes force knights into spearmen. Against the Order of the Dragon, their gilded units hit too hard: you always need the right counter unit.",
+  "tags": [
+   "ordre du dragon",
+   "contre",
+   "chevalier",
+   "lancier"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "phLgjiaaqMY",
+  "channel": "Mao Mao",
+  "kind": "reflex",
+  "title": "Adversaire en âge III rapide : produire sans s'arrêter",
+  "context": "Français contre Ordre du Dragon, âge II, nov. 2026",
+  "steps": [],
+  "fr": "Quand l'adversaire monte vite à l'âge III avec peu d'unités, produis beaucoup plus de chevaliers et ne coupe pas la production pour monter toi aussi : si tu t'arrêtes, son armée d'âge III te submerge.",
+  "en": "When the opponent goes to Castle Age fast with few units, make many more knights and do not stop production to age up yourself: if you stop, his Castle Age army overruns you.",
+  "tags": [
+   "français",
+   "chevalier",
+   "âge III rapide",
+   "production"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "phLgjiaaqMY",
+  "channel": "Mao Mao",
+  "kind": "plan",
+  "title": "Français contre Ordre du Dragon : affamer, puis cavaliers et arbalétriers",
+  "context": "Français contre Ordre du Dragon, âge II à IV, nov. 2026",
+  "steps": [
+   "Rester à l'âge II avec deux écuries et harceler : camper les cerfs et le sanglier adverses pour qu'il n'ait que les baies",
+   "Ajouter des archers et refuser les reliques",
+   "Contre hommes d'armes et arbalétriers, passer à cavaliers et arbalétriers avec les améliorations de l'arbalète française",
+   "Poser un donjon, monter à l'âge IV et prendre un deuxième centre-ville, le Palais rouge près de la grande veine d'or",
+   "Contre une masse de canons à main, des mangonneaux ; en fin de partie, des lanciers contre les cavaliers adverses"
+  ],
+  "fr": "L'Ordre du Dragon manque de nourriture : le Français le prive de cerfs et de sangliers puis répond aux hommes d'armes avec cavaliers et arbalétriers. Il a perdu ici face aux cinq reliques adverses, mais le plan l'a tenu longtemps dans la partie.",
+  "en": "The Order of the Dragon is short on food: the French denies its deer and boar, then answers men-at-arms with horsemen and crossbows. He lost here to five enemy relics, but the plan kept him in the game for a long time.",
+  "tags": [
+   "français",
+   "ordre du dragon",
+   "cavalier",
+   "arbalétrier",
+   "mangonneau",
+   "refus de nourriture"
+  ],
+  "level": "high",
+  "verif": "corrige"
+ },
+ {
+  "video": "phLgjiaaqMY",
+  "channel": "Mao Mao",
+  "kind": "plan",
+  "title": "Ordre du Dragon contre Français : Burgrave, hommes d'armes et arbalétriers",
+  "context": "Ordre du Dragon contre Français, âge III, nov. 2026",
+  "steps": [
+   "Ouvrir avec une caserne et un lancier, prendre les cerfs tôt car la civilisation manque de nourriture",
+   "Monter vite à l'âge III avec le palais du Burgrave et produire des hommes d'armes depuis le palais",
+   "Ajouter des arbalétriers comme dégâts principaux, les hommes d'armes servent de ligne de front",
+   "Ramasser les reliques dès que possible, puis multiplier les avant-postes avec emplacement de springald",
+   "Plus tard, ajouter des canons à main et des cavaliers en ligne de front"
+  ],
+  "fr": "Les hommes d'armes battent les archers et tiennent correctement face aux chevaliers, les arbalétriers apportent les dégâts. L'économie reste faible : il faut les reliques et des avant-postes renforcés.",
+  "en": "Men-at-arms beat archers and hold decently against knights, crossbows bring the damage. The economy stays weak: you need the relics and reinforced outposts.",
+  "tags": [
+   "ordre du dragon",
+   "burgrave",
+   "homme d'armes",
+   "arbalétrier",
+   "reliques",
+   "avant-poste"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "phLgjiaaqMY",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Armée d'infanterie lente : ne pas sortir sans murs",
+  "context": "Général, nov. 2026",
+  "steps": [],
+  "fr": "Une armée d'infanterie est lente. Si elle quitte la base alors que tu n'as pas de murs, la cavalerie adverse raide tes villageois et ton armée est trop loin pour revenir.",
+  "en": "An infantry army is slow. If it leaves the base while you have no walls, enemy cavalry raids your villagers and your army is too far to come back.",
+  "tags": [
+   "infanterie",
+   "murs",
+   "raid",
+   "défense"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "phLgjiaaqMY",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Fin de partie : garder ses canons à main en vie et les accumuler",
+  "context": "Général, âge IV, nov. 2026",
+  "steps": [],
+  "fr": "En âge IV, une masse de 30 à 40 canons à main est très dure à arrêter. Combats prudemment sans les perdre pour les accumuler ; le principal danger est une masse de mangonneaux avec l'amélioration des barres de croisée ajustables.",
+  "en": "In Imperial Age, a mass of 30 to 40 hand cannoneers is very hard to stop. Fight carefully without losing them so they pile up; the main danger is massed mangonels with the adjustable crossbars upgrade.",
+  "tags": [
+   "canon à main",
+   "mangonneau",
+   "âge IV",
+   "fin de partie"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Taq9w2Bu1_I",
+  "channel": "Mao Mao",
+  "kind": "plan",
+  "title": "Lancastre : château de Lancastre avancé sur l'or adverse",
+  "context": "Lancastre contre Templiers, âge II, sept. 2026",
+  "steps": [
+   "Construire le château de Lancastre près de la base adverse, sur sa nourriture et ses deux mines d'or",
+   "Envoyer aussi les levées pour harceler",
+   "Monter à l'âge III ensuite ; la Tour blanche à côté du château avancé n'apporte presque rien, mieux vaut la placer ailleurs",
+   "Garder un deuxième centre-ville pour ne pas prendre de retard d'économie"
+  ],
+  "fr": "Le château de Lancastre posé en avant refuse la nourriture et l'or près de la base adverse. Doubler avec la Tour blanche au même endroit gâche un monument : si le premier tombe, le second tombe aussi.",
+  "en": "A forward Lancaster Castle denies food and gold near the enemy base. Adding the White Tower in the same spot wastes a landmark: if the first falls, the second falls too.",
+  "tags": [
+   "lancastre",
+   "château de Lancastre",
+   "tour blanche",
+   "levée",
+   "refus d'or"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "Taq9w2Bu1_I",
+  "channel": "Mao Mao",
+  "kind": "reflex",
+  "title": "Monument avancé sur ton or : déplacer la mine",
+  "context": "Templiers contre Lancastre, âge II, sept. 2026",
+  "steps": [],
+  "fr": "Si l'adversaire pose un monument défensif sur ton or, ne t'acharne pas : envoie tes mineurs sur une autre mine avec un avant-poste pour la protéger. Le son de passage d'âge adverse et l'éclaireur aident à le voir venir.",
+  "en": "If the opponent drops a defensive landmark on your gold, do not fight it: move your miners to another mine with an outpost to protect it. The enemy age-up sound and your scout help you see it coming.",
+  "tags": [
+   "templiers",
+   "or",
+   "avant-poste",
+   "éclaireur",
+   "monument"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Taq9w2Bu1_I",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Templiers : arbalétriers génois contre l'infanterie de mêlée",
+  "context": "Templiers, âge III et IV, sept. 2026",
+  "steps": [],
+  "fr": "Les arbalétriers génois (république de Gênes) font des dégâts bonus contre l'infanterie de mêlée seulement, pas contre les chevaliers. Avec leurs gros dégâts de base, ils remplacent les canons à main des Templiers et restent utiles en fin de partie, plus que le lancier lourd qui dépend de la cavalerie adverse.",
+  "en": "Genoese crossbowmen (Republic of Genoa) deal bonus damage to melee infantry only, not to knights. With their high base damage they replace the Templars' missing hand cannons and stay useful late, more than the heavy spearman, which depends on enemy cavalry.",
+  "tags": [
+   "templiers",
+   "arbalétrier génois",
+   "république de Gênes",
+   "infanterie"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Taq9w2Bu1_I",
+  "channel": "Mao Mao",
+  "kind": "reflex",
+  "title": "Pendant ton passage d'âge, raider avec des cavaliers",
+  "context": "Templiers contre Lancastre, âge III, sept. 2026",
+  "steps": [],
+  "fr": "Pendant que tu montes d'âge, envoie des cavaliers raider les villageois adverses : l'adversaire s'occupe du raid au lieu de monter d'âge lui aussi.",
+  "en": "While you are aging up, send horsemen to raid enemy villagers: the opponent deals with the raid instead of aging up too.",
+  "tags": [
+   "cavalier",
+   "raid",
+   "passage d'âge"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "Taq9w2Bu1_I",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Unités à distance : ne pas les perdre une fois passé vingt",
+  "context": "Général, sept. 2026",
+  "steps": [],
+  "fr": "À partir d'une vingtaine d'arbalétriers ou d'archers, une armée à distance devient une vraie source de dégâts. Garde une ligne de front devant elle et ne la sacrifie pas.",
+  "en": "From about twenty crossbows or archers, a ranged army becomes a real damage source. Keep a front line in front of it and never throw it away.",
+  "tags": [
+   "arbalétrier",
+   "unités à distance",
+   "ligne de front"
+  ],
+  "level": "low",
+  "verif": "corrige"
+ },
+ {
+  "video": "eHo60ehI6qM",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Atacama : carte ouverte, meilleure en âge III rapide qu'en deux centres-villes",
+  "context": "Général, carte Atacama, nov. 2026",
+  "steps": [],
+  "fr": "Atacama est très ouverte avec beaucoup de points d'entrée, ce qui favorise la cavalerie. Le bois est loin et l'or déjà protégé par le premier centre-ville : l'âge III rapide y est souvent meilleur que deux centres-villes, et les bûcherons éloignés sont une cible.",
+  "en": "Atacama is very open with many entry points, which favors cavalry. Wood is far away and gold is already covered by the first town center: a fast Castle Age is often better than two town centers there, and distant lumberjacks are a target.",
+  "tags": [
+   "Atacama",
+   "carte",
+   "âge III rapide",
+   "cavalerie"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "eHo60ehI6qM",
+  "channel": "Mao Mao",
+  "kind": "reflex",
+  "title": "Deuxième centre-ville sans armée : le poser tout près de la base",
+  "context": "Général, âge II, nov. 2026",
+  "steps": [],
+  "fr": "Si tu prends un deuxième centre-ville sans unités pour le défendre, place-le près de ta base, à portée de ton premier centre-ville, pour qu'il soit protégé.",
+  "en": "If you take a second town center with no units to defend it, place it close to your base, within range of your first town center, so it stays protected.",
+  "tags": [
+   "deuxième centre-ville",
+   "placement",
+   "défense"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "eHo60ehI6qM",
+  "channel": "Mao Mao",
+  "kind": "plan",
+  "title": "Jin : ouverture sur les cerfs et pagodes de fer",
+  "context": "Jin contre Macédoniens, âge I et II, nov. 2026",
+  "steps": [
+   "Ouvrir sur les cerfs avec les villageois montés",
+   "Prendre tôt l'amélioration des techniques de survie si les cerfs sont accessibles",
+   "Avec le grand pâturage, pas besoin d'écurie : sortir directement des pagodes de fer",
+   "Harceler les cerfs et les villageois adverses avec les pagodes, dont les dégâts de zone tuent plusieurs villageois",
+   "Rester sur un centre-ville et monter vite vers l'âge IV"
+  ],
+  "fr": "Les Jin profitent des cerfs proches avec leurs villageois montés et les techniques de survie. Les pagodes de fer font des dégâts de zone qui punissent les villageois regroupés.",
+  "en": "The Jin use nearby deer with mounted villagers and survival techniques. Iron pagodas deal splash damage that punishes clumped villagers.",
+  "tags": [
+   "jin",
+   "pagode de fer",
+   "cerfs",
+   "techniques de survie",
+   "villageois montés"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "eHo60ehI6qM",
+  "channel": "Mao Mao",
+  "kind": "counter",
+  "title": "Jin contre cataphractes : lanciers et éruptors",
+  "context": "Jin contre Macédoniens, âge IV, nov. 2026",
+  "steps": [
+   "Passer les pagodes de fer en élite, puis ouvrir plusieurs ateliers de siège pour les éruptors",
+   "Produire des lanciers en masse depuis de nombreuses casernes et les améliorer en élite",
+   "Prendre la technologie d'université qui fait réduire par les éruptors les dégâts de la cavalerie proche",
+   "Contre les springalds de feu, envoyer des trébuchets améliorés qui les tuent en un coup",
+   "Contre l'infanterie, hommes d'armes d'élite avec boucliers de tour"
+  ],
+  "fr": "Les cataphractes battent les pagodes de fer à nombre égal. Une masse de lanciers d'élite avec des éruptors les arrête, et les trébuchets améliorés ont détruit les springalds de feu.",
+  "en": "Cataphracts beat iron pagodas at equal numbers. A mass of elite spearmen with eruptors stops them, and upgraded trebuchets destroyed the fire springalds.",
+  "tags": [
+   "jin",
+   "macédoniens",
+   "cataphracte",
+   "lancier",
+   "éruptor",
+   "trébuchet",
+   "springald"
+  ],
+  "level": "high",
+  "verif": "corrige"
+ },
+ {
+  "video": "eHo60ehI6qM",
+  "channel": "Mao Mao",
+  "kind": "reflex",
+  "title": "L'adversaire va vite en âge IV : y aller aussi si tu as boomé",
+  "context": "Général, âge III, nov. 2026",
+  "steps": [],
+  "fr": "Si l'adversaire tente un âge IV rapide sur un seul centre-ville et que tu es sur deux depuis longtemps, tu peux monter aussi : il n'aura pas les unités pour punir ton passage.",
+  "en": "If the opponent goes for a fast Imperial on one town center while you have been on two for a long time, you can age up too: he will not have the units to punish you.",
+  "tags": [
+   "âge IV",
+   "deuxième centre-ville",
+   "passage d'âge"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "eHo60ehI6qM",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Macédoniens : de la population libre pour les springalds",
+  "context": "Macédoniens contre Jin, âge IV, nov. 2026",
+  "steps": [],
+  "fr": "Les springalds de feu répondent à une masse de lanciers, mais il faut les sortir à temps. Arrivé à 200 de population avec seulement des cataphractes, le Macédonien n'a pas pu les produire et a perdu le combat décisif.",
+  "en": "Fire springalds answer massed spearmen, but they must come out in time. Stuck at 200 population with only cataphracts, the Macedonian could not build them and lost the deciding fight.",
+  "tags": [
+   "macédoniens",
+   "springald",
+   "population",
+   "cataphracte"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "sEQhu2rGsP8",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Écossais : première tour sur l'or, pas sur les baies",
+  "context": "Écossais contre Templiers, âge I, nov. 2026",
+  "steps": [],
+  "fr": "Mets ta première tour sur l'or. Si tu te fais attaquer à l'âge sombre, tu restes au moins sur ton or ; les vaches coûtent aussi de l'or et ne te défendent pas.",
+  "en": "Put your first tower on gold. If you get Dark Age rushed, you at least keep mining gold; cattle also cost gold and do not defend you.",
+  "tags": [
+   "écossais",
+   "tour",
+   "or",
+   "âge I"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "sEQhu2rGsP8",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Avant-poste avancé : le protéger jusqu'à son amélioration",
+  "context": "Général, âge I, nov. 2026",
+  "steps": [],
+  "fr": "Ne laisse pas une tour avancée sans défense avant qu'elle soit améliorée : l'adversaire peut l'incendier avec ses villageois ou son éclaireur et tu perds tout l'investissement.",
+  "en": "Do not leave a forward tower undefended before it is upgraded: the opponent can torch it with villagers or his scout and you lose the whole investment.",
+  "tags": [
+   "avant-poste",
+   "tour",
+   "torche",
+   "rush de tour"
+  ],
+  "level": "mid",
+  "verif": "douteux"
+ },
+ {
+  "video": "sEQhu2rGsP8",
+  "channel": "Mao Mao",
+  "kind": "reflex",
+  "title": "Rushé à l'âge sombre : prendre un deuxième centre-ville",
+  "context": "Général, âge I et II, nov. 2026",
+  "steps": [],
+  "fr": "Si l'adversaire investit dans des unités à l'âge sombre et que tu arrives quand même à miner la pierre, construis un deuxième centre-ville : il a dépensé dans une armée qui ne peut pas grand-chose.",
+  "en": "If the opponent invests in Dark Age units and you still manage to mine stone, build a second town center: he spent on an army that cannot do much.",
+  "tags": [
+   "deuxième centre-ville",
+   "rush",
+   "âge I",
+   "pierre"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "sEQhu2rGsP8",
+  "channel": "Mao Mao",
+  "kind": "counter",
+  "title": "Templiers contre Écossais : arbalétriers génois et cavaliers",
+  "context": "Templiers contre Écossais, âge III et IV, nov. 2026",
+  "steps": [
+   "Monter à l'âge III avec la république de Gênes pour les arbalétriers génois",
+   "Ne pas faire de cavalerie lourde de front : galloglass et piquiers résistent à la cavalerie",
+   "Utiliser des cavaliers pour raider les villageois et les fermes",
+   "Ajouter des emplacements de trébuchet sur les forteresses pour refuser les sites sacrés et viser le monument",
+   "Ne pas combattre sous le monument défensif écossais à sept canons ; tenir les sites sacrés pour viser la victoire par sites sacrés"
+  ],
+  "fr": "Les arbalétriers génois font très mal à toute l'infanterie de mêlée écossaise. Avec des cavaliers pour raider et des sites sacrés tenus, les Templiers ont écrasé l'économie écossaise.",
+  "en": "Genoese crossbowmen hit all Scottish melee infantry very hard. With horsemen raiding and sacred sites held, the Templars crushed the Scottish economy.",
+  "tags": [
+   "templiers",
+   "écossais",
+   "arbalétrier génois",
+   "cavalier",
+   "sites sacrés"
+  ],
+  "level": "high",
+  "verif": "corrige"
+ },
+ {
+  "video": "sEQhu2rGsP8",
+  "channel": "Mao Mao",
+  "kind": "counter",
+  "title": "Écossais contre arbalétriers génois : des mangonneaux",
+  "context": "Écossais contre Templiers, âge III et IV, nov. 2026",
+  "steps": [
+   "Construire des mangonneaux en nombre contre la masse d'arbalétriers génois",
+   "Garder des piquiers contre les cavaliers qui veulent tuer les mangonneaux",
+   "Ne pas compter sur les galloglass seuls : ils fondent sous les carreaux"
+  ],
+  "fr": "L'infanterie de mêlée écossaise n'a pas de bonne réponse aux arbalétriers génois. Il faut des mangonneaux en nombre, protégés des cavaliers par des piquiers.",
+  "en": "Scottish melee infantry has no good answer to Genoese crossbowmen. You need many mangonels, protected from horsemen by pikemen.",
+  "tags": [
+   "écossais",
+   "mangonneau",
+   "piquier",
+   "arbalétrier génois",
+   "galloglass"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "sEQhu2rGsP8",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Écossais : le cataram pour tuer les villageois",
+  "context": "Écossais, âge II, nov. 2026",
+  "steps": [],
+  "fr": "Le cataram est rapide, fait des dégâts bonus aux villageois et beaucoup de dégâts de torche. Il est fragile, mais sert à punir des villageois exposés.",
+  "en": "The cataram is fast, deals bonus damage to villagers and a lot of torch damage. It is fragile but punishes exposed villagers.",
+  "tags": [
+   "écossais",
+   "cataram",
+   "raid",
+   "villageois"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "vWQY2fjwT_c",
+  "channel": "Mao Mao",
+  "kind": "reflex",
+  "title": "Lanciers de l'Ordre du Dragon à l'âge sombre : tous les villageois sur l'or",
+  "context": "Ottomans contre Ordre du Dragon, âge I, juil. 2026",
+  "steps": [],
+  "fr": "Si tu vois une caserne à l'âge sombre chez l'Ordre du Dragon, mets tout de suite tous tes villageois sur l'or pour avoir ton passage d'âge avant que les lanciers arrivent ; ils frappent très fort et refusent la mine.",
+  "en": "If you see a Dark Age barracks from the Order of the Dragon, put all your villagers on gold right away to secure your age-up before the spearmen arrive; they hit very hard and deny the mine.",
+  "tags": [
+   "ottomans",
+   "ordre du dragon",
+   "lancier",
+   "or",
+   "âge I"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "vWQY2fjwT_c",
+  "channel": "Mao Mao",
+  "kind": "plan",
+  "title": "Ordre du Dragon : lanciers d'âge sombre, avant-poste renforcé, Burgrave",
+  "context": "Ordre du Dragon contre Ottomans, âge I à III, juil. 2026",
+  "steps": [
+   "Ouvrir avec une caserne et des lanciers pour refuser l'or adverse",
+   "Monter à l'âge II avec un avant-poste près de l'or, puis le renforcer avec de la pierre et un emplacement de springald",
+   "Passer vite à l'âge III avec le palais du Burgrave et produire des hommes d'armes",
+   "Garder l'adversaire à l'âge II le plus longtemps possible plutôt que de courir après les reliques",
+   "Ajouter arbalétriers et archers, et des lansquenets pour nettoyer la ligne de front adverse"
+  ],
+  "fr": "L'Ordre du Dragon gagne du temps avec des lanciers d'âge sombre et un avant-poste renforcé, puis met la pression avec le Burgrave pour empêcher l'Ottoman de profiter de ses écoles militaires.",
+  "en": "The Order of the Dragon buys time with Dark Age spearmen and a reinforced outpost, then pressures with the Burgrave so the Ottoman cannot cash in on his military schools.",
+  "tags": [
+   "ordre du dragon",
+   "lancier",
+   "avant-poste",
+   "burgrave",
+   "homme d'armes",
+   "lansquenet"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "vWQY2fjwT_c",
+  "channel": "Mao Mao",
+  "kind": "counter",
+  "title": "Ottomans contre l'infanterie du Burgrave : springalds",
+  "context": "Ottomans contre Ordre du Dragon, âge III, juil. 2026",
+  "steps": [],
+  "fr": "Quand l'adversaire monte avec le palais du Burgrave, il s'engage sur l'infanterie de mêlée : des springalds sont alors un choix sûr pour l'Ottoman, même sans avoir tout éclairé.",
+  "en": "When the opponent ages up with the Burgrave Palace, he is committing to melee infantry: springalds are then a safe pick for the Ottoman, even without full scouting.",
+  "tags": [
+   "ottomans",
+   "springald",
+   "burgrave",
+   "homme d'armes"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "vWQY2fjwT_c",
+  "channel": "Mao Mao",
+  "kind": "counter",
+  "title": "Contre les janissaires : arbalétriers et archers derrière des hommes d'armes",
+  "context": "Ordre du Dragon contre Ottomans, âge III, juil. 2026",
+  "steps": [
+   "Produire des arbalétriers, qui font des dégâts bonus aux janissaires et résistent aux tirs",
+   "Ajouter des archers qui restent immobiles pour tirer à pleine cadence",
+   "Mettre des hommes d'armes et des lanciers en ligne de front",
+   "Finir avec des lansquenets quand l'Ottoman n'a plus de ligne de front"
+  ],
+  "fr": "Les janissaires coûtent cher en or. Une armée d'arbalétriers et d'archers protégée par des hommes d'armes les bat, surtout si l'Ottoman manque de ligne de front.",
+  "en": "Janissaries are gold heavy. An army of crossbows and archers screened by men-at-arms beats them, especially when the Ottoman lacks a front line.",
+  "tags": [
+   "janissaire",
+   "arbalétrier",
+   "archer",
+   "homme d'armes",
+   "lansquenet",
+   "ottomans"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "vWQY2fjwT_c",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Archers de l'Ordre du Dragon : ne pas les faire bouger",
+  "context": "Ordre du Dragon, âge III, juil. 2026",
+  "steps": [],
+  "fr": "Les archers de l'Ordre du Dragon font beaucoup de dégâts tant qu'ils restent sur place ; dès qu'ils se déplacent, ils tirent comme des archers ordinaires. Laisse-les tirer et fais venir l'adversaire à eux.",
+  "en": "Order of the Dragon archers deal heavy damage while they stand still; once they move, they shoot like normal archers. Let them fire and make the enemy come to them.",
+  "tags": [
+   "ordre du dragon",
+   "archer",
+   "micro"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "3Y-MXsyUTw0",
+  "channel": "Mao Mao",
+  "kind": "plan",
+  "title": "Macédoniens : âge IV rapide sans armée, cataphractes puis springalds",
+  "context": "Macédoniens contre Lancastre, âge I à IV, juin 2026",
+  "steps": [
+   "Ouvrir sur les cerfs et prendre l'Hippodrome impérial : ne payer aucune unité, n'utiliser que les unités gratuites",
+   "Âge III rapide, améliorations d'économie, Tour de la Corne d'or posée en avant si l'adversaire est sur deux centres-villes",
+   "Âge IV rapide sans armée ; placer l'école palatine dans une zone sûre",
+   "Vendre de l'or au marché pour la nourriture du passage d'âge",
+   "Sortir une première vague de cataphractes, puis prendre les mines d'or et poser des donjons",
+   "Quand l'adversaire fait beaucoup d'infanterie, passer aux springalds avec l'amélioration de feu, entourés d'infanterie, avec des bombardes"
+  ],
+  "fr": "Le Macédonien atteint l'âge IV sans payer d'unités. Les cataphractes poussent l'adversaire vers l'infanterie, puis une masse de springalds de feu détruit tout. Vidéo d'avant le patch 17.0, qui a affaibli l'Hippodrome, la Tour de la Corne d'or et l'école palatine : garder l'idée, pas le timing.",
+  "en": "The Macedonian reaches Imperial without paying for units. Cataphracts push the opponent into infantry, then a mass of fire springalds wipes everything. Video from before patch 17.0, which weakened the Hippodrome, Golden Horn Tower and Palatine School: keep the idea, not the timing.",
+  "tags": [
+   "macédoniens",
+   "âge IV rapide",
+   "cataphracte",
+   "springald",
+   "bombarde",
+   "hippodrome"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "3Y-MXsyUTw0",
+  "channel": "Mao Mao",
+  "kind": "reflex",
+  "title": "Contre un âge IV rapide sans armée : pousser avant les cataphractes",
+  "context": "Lancastre contre Macédoniens, âge III, juin 2026",
+  "steps": [],
+  "fr": "Si l'adversaire monte à l'âge IV sans produire d'unités, ta grosse armée doit pousser tout de suite et détruire le monument qui produit ses unités d'élite (ici l'école palatine) avant qu'elles sortent. Attendre ton propre âge IV lui laisse le temps.",
+  "en": "If the opponent goes Imperial without making units, your big army must push right away and destroy the landmark that makes his elite units (here the Palatine School) before they come out. Waiting for your own Imperial gives him time.",
+  "tags": [
+   "âge IV rapide",
+   "punir",
+   "macédoniens",
+   "lancastre"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "3Y-MXsyUTw0",
+  "channel": "Mao Mao",
+  "kind": "counter",
+  "title": "Une masse de springalds de feu ne se contre plus",
+  "context": "Lancastre contre Macédoniens, âge IV, juin 2026",
+  "steps": [],
+  "fr": "Une fois seize springalds de feu réunis et entourés d'infanterie, rien ne passe : ni l'infanterie, ni la cavalerie, ni les bombardes qui les abattent un par un. La seule fenêtre était de pousser avant qu'ils arrivent.",
+  "en": "Once sixteen fire springalds are gathered and screened by infantry, nothing gets through: not infantry, not cavalry, not bombards picking them off one by one. The only window was to push before they arrived.",
+  "tags": [
+   "springald",
+   "macédoniens",
+   "couleuvrine",
+   "cavalerie"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "3Y-MXsyUTw0",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Lancastre : champs autour des manoirs",
+  "context": "Lancastre, âge III et IV, juin 2026",
+  "steps": [],
+  "fr": "Construis beaucoup de manoirs et place les champs autour d'eux pour profiter de leur bonus, puis prends l'amélioration qui leur fait produire de l'or : ce revenu passif permet une économie plus petite pour une armée plus grosse.",
+  "en": "Build many manors and place farms around them to get their bonus, then take the upgrade that makes them produce gold: this passive income allows a smaller economy for a bigger army.",
+  "tags": [
+   "lancastre",
+   "manoir",
+   "champs",
+   "or passif"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "3Y-MXsyUTw0",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Placement du centre-ville : protéger la nourriture ou l'or",
+  "context": "Général, âge II, juin 2026",
+  "steps": [],
+  "fr": "Sur la plupart des cartes, ton deuxième centre-ville protège soit la nourriture, soit l'or, et l'autre reste exposé. Sur Hill and Dale, cerfs et or sont proches : le placement y est facile.",
+  "en": "On most maps your second town center protects either food or gold and the other stays exposed. On Hill and Dale, deer and gold are close together, so placement is easy.",
+  "tags": [
+   "deuxième centre-ville",
+   "placement",
+   "Hill and Dale"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "tZTQHZAmXEc",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Deuxième centre-ville sur ses cerfs contre les Rus",
+  "context": "Français contre Rus, âge II, juil. 2026",
+  "steps": [],
+  "fr": "Contre les Rus et leurs éclaireurs professionnels, poser le deuxième centre-ville sur tes propres cerfs protège ta nourriture du vol.",
+  "en": "Against the Rus and their professional scouts, placing your second town center on your own deer protects your food from being stolen.",
+  "tags": [
+   "rus",
+   "éclaireurs professionnels",
+   "cerfs",
+   "deuxième centre-ville"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "tZTQHZAmXEc",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Cerfs lointains : moins de nourriture rapportée",
+  "context": "Général, juil. 2026",
+  "steps": [],
+  "fr": "Un cerf transporté loin perd de la nourriture en route. Prends d'abord les cerfs proches de ta base avant d'aller chercher ceux qui sont éloignés.",
+  "en": "A deer carried a long way loses food on the way. Take the deer near your base first before going for distant ones.",
+  "tags": [
+   "cerfs",
+   "éclaireur",
+   "nourriture"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "tZTQHZAmXEc",
+  "channel": "Mao Mao",
+  "kind": "counter",
+  "title": "Contre Jeanne d'Arc : ne pas lui donner d'expérience",
+  "context": "Rus contre Jeanne d'Arc, âge II et III, juil. 2026",
+  "steps": [
+   "Ne pas envoyer de petits groupes mourir contre elle : chaque unité tuée lui donne de l'expérience",
+   "Attendre une masse d'unités, de préférence à distance, pour la tuer d'un coup",
+   "Ne pas rester trop longtemps sous un centre-ville adverse avec les béliers et chevaliers",
+   "Prendre à temps l'amélioration de PV des chevaliers rus"
+  ],
+  "fr": "Jeanne d'Arc monte en niveau avec chaque unité tuée et devient très dure à abattre, surtout contre les tirs. Les petits combats répétés l'ont fait passer au dernier niveau et ont fait perdre les Rus.",
+  "en": "Joan of Arc levels up with every unit she kills and becomes very hard to kill, especially against ranged attacks. Repeated small fights fed her to her last level and lost the game for the Rus.",
+  "tags": [
+   "jeanne d'arc",
+   "rus",
+   "héros",
+   "expérience",
+   "chevalier"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "tZTQHZAmXEc",
+  "channel": "Mao Mao",
+  "kind": "reflex",
+  "title": "Engagé vers l'âge III : laisser tomber le deuxième centre-ville sans défense",
+  "context": "Jeanne d'Arc contre Rus, âge II, juil. 2026",
+  "steps": [],
+  "fr": "Si tu es déjà engagé dans ton passage à l'âge III et que l'adversaire vient avec béliers et chevaliers sur un deuxième centre-ville sans unités pour le défendre, il vaut parfois mieux le laisser tomber : il t'a déjà rapporté un peu d'avance.",
+  "en": "If you are already committed to Castle Age and the opponent comes with rams and knights on an undefended second town center, it is sometimes better to let it fall: it already gave you a small lead.",
+  "tags": [
+   "deuxième centre-ville",
+   "âge III",
+   "bélier",
+   "défense"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "UBT8ZjBUN5w",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Contre les Vikings, ne pas ouvrir sur les cerfs",
+  "context": "Ordre du Dragon contre Vikings, âge I, déc. 2026",
+  "steps": [],
+  "fr": "Contre la plupart des civilisations, on éclaire une caserne pour savoir s'il y a un rush à l'âge sombre. Les Vikings attaquent souvent à l'âge sombre et on ne peut pas le lire à l'éclaireur : évite d'ouvrir sur un troupeau de cerfs exposé.",
+  "en": "Against most civs you scout for a barracks to know whether a Dark Age rush is coming. The Vikings often rush in the Dark Age and you cannot read it from scouting: avoid opening on an exposed deer pack.",
+  "tags": [
+   "vikings",
+   "cerfs",
+   "âge I",
+   "rush"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "UBT8ZjBUN5w",
+  "channel": "Mao Mao",
+  "kind": "counter",
+  "title": "Ordre du Dragon contre berserkers : cavaliers et lansquenets",
+  "context": "Ordre du Dragon contre Vikings, âge III, déc. 2026",
+  "steps": [
+   "Deux centres-villes et la chapelle d'Aix-la-Chapelle au milieu des champs pour l'économie",
+   "Monter à l'âge III avec le palais du Burgrave et y produire les lansquenets, unités chères",
+   "Mettre des cavaliers devant pour encaisser, ajouter des archers",
+   "Attaquer avec les guerriers inspirés ; garder les lansquenets à l'abri des archers adverses",
+   "Quand le Viking passe à lanciers et archers, ajouter canons à main et couleuvrines"
+  ],
+  "fr": "Contre une masse de berserkers, la combinaison cavaliers devant et lansquenets derrière a écrasé plusieurs armées vikings. Le Viking a dû passer à lanciers et archers pour tenir.",
+  "en": "Against massed berserkers, horsemen in front with landsknechts behind crushed several Viking armies. The Viking had to switch to spearmen and archers to hold.",
+  "tags": [
+   "ordre du dragon",
+   "vikings",
+   "berserker",
+   "lansquenet",
+   "cavalier",
+   "burgrave"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "UBT8ZjBUN5w",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Tour de siège avec lansquenets pour une attaque surprise",
+  "context": "Ordre du Dragon, âge III, déc. 2026",
+  "steps": [],
+  "fr": "Une tour de siège chargée de lansquenets arrive plus vite que des béliers, coûte moins cher et se construit plus vite. Elle permet une attaque surprise ; si la tour tombe, c'est qu'il y a des ennemis autour, et les lansquenets s'en chargent.",
+  "en": "A siege tower loaded with landsknechts arrives faster than rams, costs less and builds faster. It allows a surprise attack; if the tower falls, enemies are nearby and the landsknechts deal with them.",
+  "tags": [
+   "tour de siège",
+   "lansquenet",
+   "ordre du dragon",
+   "surprise"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Y7TQapcHYIc",
+  "channel": "Mao Mao",
+  "kind": "plan",
+  "title": "Templiers : principauté d'Antioche et masse de sergents",
+  "context": "Templiers contre Saint-Empire, âge I à III, oct. 2026",
+  "steps": [
+   "Monter à l'âge II avec la principauté d'Antioche pour plus de dégâts de mêlée",
+   "Ouvrir avec une écurie et des cavaliers pour raider les villageois, même s'il y a un lancier",
+   "Envoyer les pèlerins tôt et mettre des villageois sur les poissons de rive",
+   "Se murer avec une porte et réparer les murs avec des villageois contre les hommes d'armes",
+   "Produire une masse de sergents soignés par le prélat, puis une forteresse et des arbalétriers génois contre les lansquenets"
+  ],
+  "fr": "Contre un Saint-Empire en âge III rapide avec le Burgrave, les Templiers ont tenu derrière leurs murs avec une masse de sergents, avant de prendre les sites sacrés et de gagner.",
+  "en": "Against an HRE fast Castle with the Burgrave, the Templars held behind their walls with a mass of sergeants, then took the sacred sites and won.",
+  "tags": [
+   "templiers",
+   "sergent",
+   "principauté d'Antioche",
+   "cavalier",
+   "pèlerin",
+   "arbalétrier génois"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Y7TQapcHYIc",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "L'âge III rapide coûte l'économie",
+  "context": "Général, âge III, oct. 2026",
+  "steps": [],
+  "fr": "Un âge III rapide donne tôt des unités, un monastère et de la pression, mais sans améliorations d'économie. Celui qui le fait doit faire des dégâts économiques ; s'il n'en fait pas, il perd son avance.",
+  "en": "A fast Castle Age gives early units, a monastery and pressure, but no economic upgrades. The player who does it must deal economic damage; if he does not, he loses his lead.",
+  "tags": [
+   "âge III rapide",
+   "économie",
+   "pression"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Y7TQapcHYIc",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Âge III rapide : garder de la nourriture",
+  "context": "Général, âge II, oct. 2026",
+  "steps": [],
+  "fr": "Avant un âge III rapide, garde une réserve de nourriture (moutons, cerfs) : arriver à l'âge III sans nourriture empêche de produire les unités qui justifient le passage.",
+  "en": "Before a fast Castle, keep a food reserve (sheep, deer): reaching Castle Age with no food stops you from making the units that justify the age-up.",
+  "tags": [
+   "âge III rapide",
+   "nourriture",
+   "moutons"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "Y7TQapcHYIc",
+  "channel": "Mao Mao",
+  "kind": "reflex",
+  "title": "Lancier d'âge sombre : refuser pierre et cerfs",
+  "context": "Saint-Empire contre Templiers, âge I, oct. 2026",
+  "steps": [],
+  "fr": "Avec un lancier d'âge sombre, va camper la pierre et les cerfs du fond adverse : tu empêches un deuxième centre-ville rapide et tu lui retires de la nourriture.",
+  "en": "With a Dark Age spearman, camp the enemy's stone and back deer: you prevent a quick second town center and take food away from him.",
+  "tags": [
+   "lancier",
+   "âge I",
+   "pierre",
+   "cerfs",
+   "refus"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "SzxPs4oDOrw",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Vikings sur l'eau : navires lanceurs de haches et navires de démolition",
+  "context": "Vikings contre Templiers, carte d'eau, âge II, nov. 2026",
+  "steps": [],
+  "fr": "Les navires vikings qui lancent des haches ralentissent les navires ennemis : avec des navires de démolition, plus rapides, la combinaison fait très mal. Prends vite les améliorations de dégâts des navires, sans elles ils ne tuent rien.",
+  "en": "Viking ships that throw axes slow enemy ships: with demolition ships, which are faster, the combo hits very hard. Get the ship damage upgrades quickly, without them they kill nothing.",
+  "tags": [
+   "vikings",
+   "eau",
+   "navire de démolition",
+   "ralentissement",
+   "navires"
+  ],
+  "level": "mid",
+  "verif": "douteux"
+ },
+ {
+  "video": "SzxPs4oDOrw",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Sur l'eau, c'est l'économie de pêche qui gagne",
+  "context": "Vikings contre Templiers, carte d'eau, âge II et III, nov. 2026",
+  "steps": [],
+  "fr": "Gagner quelques combats navals ne suffit pas si l'adversaire récolte bien plus en mer : il remplace ses navires plus vite. Les Templiers, forts sur l'eau, ont gagné au nombre de galères et de navires-springalds face aux Vikings.",
+  "en": "Winning a few naval fights is not enough if the opponent gathers much more at sea: he replaces ships faster. The Templars, strong on water, won through numbers of galleys and springald ships against the Vikings.",
+  "tags": [
+   "eau",
+   "pêche",
+   "templiers",
+   "vikings",
+   "économie"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "nRXxNoY3-BM",
+  "channel": "Mao Mao",
+  "kind": "plan",
+  "title": "Saint-Empire contre Ottomans : âge III rapide avec le Burgrave",
+  "context": "Saint-Empire contre Ottomans, âge II et III, juil. 2026",
+  "steps": [
+   "Mettre les villageois sur la nourriture et prendre les cerfs, sans unités militaires",
+   "Monter vite à l'âge III avec le palais du Burgrave",
+   "Poser une tour avec réparations d'urgence et quelques champs pour tenir la nourriture",
+   "Sortir des hommes d'armes du Burgrave pour prendre le contrôle de la carte et les reliques",
+   "Contre chevaliers et arbalétriers, produire une masse de lanciers vétérans"
+  ],
+  "fr": "Les Ottomans démarrent lentement : un âge III rapide du Saint-Empire avec le Burgrave leur prend la carte et les reliques avant que leurs écoles militaires rapportent.",
+  "en": "The Ottomans start slowly: a fast HRE Castle with the Burgrave takes the map and relics before their military schools pay off.",
+  "tags": [
+   "saint-empire",
+   "ottomans",
+   "burgrave",
+   "homme d'armes",
+   "lancier",
+   "reliques"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "nRXxNoY3-BM",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Ne pas aller en âge III rapide contre une civilisation qui le fait mieux",
+  "context": "Ottomans contre Saint-Empire, âge II, juil. 2026",
+  "steps": [],
+  "fr": "Si tu tentes un âge III rapide contre une civilisation qui le fait mieux, comme le Saint-Empire et sa chapelle, tu fais la même chose en moins bien. Mieux vaut produire des unités et le punir pendant qu'il monte.",
+  "en": "If you go fast Castle against a civ that does it better, like the HRE with its chapel, you do the same thing worse. Better to make units and punish him while he ages up.",
+  "tags": [
+   "âge III rapide",
+   "ottomans",
+   "saint-empire"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "nRXxNoY3-BM",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Lanciers : plus de délai pour se mettre en garde",
+  "context": "Général, juil. 2026",
+  "steps": [],
+  "fr": "Depuis une mise à jour, les lanciers se remettent en garde presque sans délai. L'astuce qui consistait à annuler puis relancer la charge des chevaliers pour empêcher les lanciers de se préparer ne marche plus.",
+  "en": "Since an update, spearmen can brace again almost without delay. The trick of cancelling and restarting knight charges to stop spearmen from bracing no longer works.",
+  "tags": [
+   "lancier",
+   "chevalier",
+   "charge",
+   "patch"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "nRXxNoY3-BM",
+  "channel": "Mao Mao",
+  "kind": "reflex",
+  "title": "Adversaire en âge III rapide : raider ses villageois",
+  "context": "Général, âge III, juil. 2026",
+  "steps": [],
+  "fr": "Celui qui va vite à l'âge III a une économie fragile : quelques chevaliers qui tuent des villageois lui font beaucoup de mal. Quand tu n'as que quelques unités, raide plutôt que de chercher le combat.",
+  "en": "A player who goes fast Castle has a fragile economy: a few knights killing villagers hurt him a lot. When you only have a few units, raid rather than looking for a fight.",
+  "tags": [
+   "raid",
+   "chevalier",
+   "âge III rapide",
+   "villageois"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ }
+]

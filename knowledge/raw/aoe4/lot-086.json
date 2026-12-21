@@ -1,0 +1,1349 @@
+[
+ {
+  "video": "qRDhoKG9kq0",
+  "channel": "mao-mao",
+  "kind": "build",
+  "title": "Ottomans : pierre dès l'âge I pour une deuxième école militaire à l'arrivée en âge II",
+  "context": "Ottomans contre Macédoniens, âges I et II, nov. 2026 (partiel)",
+  "steps": [
+   "Au départ, mettre 1 villageois sur la pierre, 2 sur le bois et 1 sur l'or",
+   "Construire tôt un camp de mineur sur la pierre et ne miner que la pierre nécessaire",
+   "Arriver à l'âge II avec environ 200 pierre",
+   "Poser tout de suite la deuxième école militaire"
+  ],
+  "fr": "Cette ouverture retarde la première école militaire, donc le premier piquier arrive plus tard pour harceler, mais elle donne deux écoles militaires dès l'âge II. C'est la récompense d'un passage d'âge un peu plus lent.",
+  "en": "This opening delays the first military school, so the first spearman harass comes later, but you have two military schools as soon as you reach Feudal. That is the payoff for a slightly slower age-up.",
+  "tags": [
+   "ottomans",
+   "école militaire",
+   "pierre",
+   "âge II",
+   "piquier"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "qRDhoKG9kq0",
+  "channel": "mao-mao",
+  "kind": "tip",
+  "title": "Ottomans : les écoles militaires produisent pour toi",
+  "context": "Ottomans, toutes phases, nov. 2026",
+  "steps": [],
+  "fr": "Beaucoup de débutants oublient de lancer des unités et laissent leurs ressources dormir. Avec les Ottomans, les écoles militaires produisent des unités automatiquement, ce qui rend la civilisation pratique pour apprendre.",
+  "en": "Many beginners forget to queue units and let resources pile up. Ottoman military schools produce units automatically, which makes the civ convenient to learn with.",
+  "tags": [
+   "ottomans",
+   "école militaire",
+   "débutant",
+   "production"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "qRDhoKG9kq0",
+  "channel": "mao-mao",
+  "kind": "reflex",
+  "title": "Pas de renforts visibles ne veut pas dire armée absente",
+  "context": "Macédoniens contre Ottomans, âge II, nov. 2026",
+  "steps": [],
+  "fr": "Le Macédonien a engagé en pensant que l'Ottoman, sans renforts visibles, passait à l'âge III ; une grosse armée l'attendait derrière et il a tout perdu. Avant d'attaquer sur cette impression, éclaire : contre les Ottomans, les écoles militaires remplissent l'armée sans que tu le voies.",
+  "en": "The Macedonian player engaged thinking the Ottoman was aging up because no reinforcements were visible; a large army was waiting behind and he lost the fight. Scout before committing on that impression: Ottoman military schools keep adding units out of sight.",
+  "tags": [
+   "ottomans",
+   "macédoniens",
+   "éclaireur",
+   "engagement"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "qRDhoKG9kq0",
+  "channel": "mao-mao",
+  "kind": "counter",
+  "title": "Ottomans contre Macédoniens : piquiers d'école militaire et engins de siège gratuits",
+  "context": "Ottomans contre Macédoniens, âges II et III, nov. 2026",
+  "steps": [
+   "Rester à l'âge II plus longtemps si besoin : les écoles militaires continuent de produire",
+   "Mettre les écoles militaires sur les piquiers contre les Ridarii et sortir les sipahis des écuries",
+   "Passer à l'âge III avec l'arsenal impérial de Mehmed (Mehmed Imperial Armory) pour des engins de siège gratuits",
+   "Utiliser des mangonneaux contre les unités de front macédoniennes plutôt qu'un simple combat d'unités"
+  ],
+  "fr": "Les unités de front macédoniennes font énormément de dégâts et prennent encore +3 dégâts à l'âge III, donc un combat unité contre unité ne suffit pas. Les mangonneaux marchent très bien contre elles, d'où l'intérêt de l'arsenal impérial de Mehmed.",
+  "en": "Macedonian frontline units deal huge damage and gain +3 more in Castle, so a plain unit-versus-unit fight is not enough. Mangonels work very well against them, which is why the Mehmed Imperial Armory is so useful.",
+  "tags": [
+   "ottomans",
+   "macédoniens",
+   "ridarii",
+   "sipahi",
+   "piquier",
+   "mangonneau",
+   "Mehmed Imperial Armory"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "qRDhoKG9kq0",
+  "channel": "mao-mao",
+  "kind": "tip",
+  "title": "Contre les archers macédoniens, faire les améliorations d'université",
+  "context": "Ottomans contre Macédoniens, âge IV, nov. 2026",
+  "steps": [],
+  "fr": "Les Macédoniens n'ont pas d'université et perdent de leur force à l'âge IV. Leurs archers améliorés restent dangereux tant que tu n'as pas tes propres améliorations d'université, comme les flèches incendiaires pour les arbalétriers ; une fois faites, leurs bonus font beaucoup moins peur.",
+  "en": "Macedonians have no university and lose value in Imperial. Their upgraded archers stay dangerous until you research your own university techs, such as incendiary arrows for crossbows; after that their bonuses are much less scary.",
+  "tags": [
+   "macédoniens",
+   "université",
+   "arbalétrier",
+   "flèches incendiaires",
+   "âge IV"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "qRDhoKG9kq0",
+  "channel": "mao-mao",
+  "kind": "tip",
+  "title": "Ottomans : les janissaires réparent les engins de siège",
+  "context": "Ottomans, âge IV, nov. 2026",
+  "steps": [],
+  "fr": "Les janissaires peuvent réparer les engins de siège, grandes bombardes comprises. Sans janissaire à côté, seuls les villageois peuvent les réparer : garde des janissaires près de tes bombardes.",
+  "en": "Janissaries can repair siege units, great bombards included. Without a janissary nearby only villagers can repair them, so keep janissaries close to your bombards.",
+  "tags": [
+   "ottomans",
+   "janissaire",
+   "grande bombarde",
+   "réparation",
+   "siège"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "qRDhoKG9kq0",
+  "channel": "mao-mao",
+  "kind": "tip",
+  "title": "Plusieurs mangonneaux : rechercher Adjustable Crossbars",
+  "context": "Général, âges III et IV, nov. 2026",
+  "steps": [],
+  "fr": "L'amélioration des mangonneaux coûte cher, mais dès qu'on en a environ quatre sur le terrain, elle vaut probablement le coup.",
+  "en": "The mangonel upgrade is expensive, but once you have around four mangonels on the field it is probably worth it.",
+  "tags": [
+   "mangonneau",
+   "Adjustable Crossbars",
+   "amélioration"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "1Iddjlaqe10",
+  "channel": "mao-mao",
+  "kind": "plan",
+  "title": "Vikings : agression d'âge sombre sur carte hybride pour finir une saga",
+  "context": "Vikings contre Saint-Empire, âges I et II, carte hybride, nov. 2026 (avant 17.1)",
+  "steps": [
+   "Sortir tôt quelques unités de mêlée (berserkers ou bóndi) vers la base adverse",
+   "Brûler le port et le camp de mineur adverses s'ils sont à portée",
+   "Compléter ainsi la saga qui demande de détruire des bâtiments économiques avant même les vrais combats",
+   "Profiter de la récompense pour lancer plus vite les recherches de forge et d'économie"
+  ],
+  "fr": "Sur une carte hybride, l'agression d'âge sombre des Vikings peut viser le port et le camp de mineur pour boucler une saga très tôt. L'adversaire peut sauver un bâtiment avec les réparations d'urgence, donc frapper vite.",
+  "en": "On a hybrid map, Viking Dark Age aggression can target the dock and mining camp to complete a saga very early. The opponent may save a building with emergency repairs, so hit fast.",
+  "tags": [
+   "vikings",
+   "saga",
+   "berserker",
+   "bóndi",
+   "port",
+   "carte hybride",
+   "âge sombre"
+  ],
+  "level": "mid",
+  "verif": "douteux"
+ },
+ {
+  "video": "1Iddjlaqe10",
+  "channel": "mao-mao",
+  "kind": "tip",
+  "title": "Vikings : lancer les améliorations de forge très tôt",
+  "context": "Vikings, âges II et III, nov. 2026",
+  "steps": [],
+  "fr": "Les améliorations de forge des Vikings prennent beaucoup de temps. Il faut les lancer le plus tôt possible et être patient.",
+  "en": "Viking blacksmith upgrades take a long time. Start them as early as possible and be patient.",
+  "tags": [
+   "vikings",
+   "forge",
+   "amélioration"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "1Iddjlaqe10",
+  "channel": "mao-mao",
+  "kind": "reflex",
+  "title": "Vikings : berserkers qui ne rattrapent pas les archers, passer aux cavaliers",
+  "context": "Vikings contre Saint-Empire, âge II, nov. 2026",
+  "steps": [],
+  "fr": "Quand l'adversaire recule ses archers et son infanterie et que tes berserkers ne les rattrapent pas, ajoute une écurie : piquiers et cavaliers prennent le relais.",
+  "en": "When the opponent kites with archers and infantry and your berserkers cannot catch them, add a stable and switch to spearmen and horsemen.",
+  "tags": [
+   "vikings",
+   "berserker",
+   "cavalier",
+   "piquier",
+   "saint-empire"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "1Iddjlaqe10",
+  "channel": "mao-mao",
+  "kind": "tip",
+  "title": "Vikings : pas de villageois à lancer, plus d'attention pour l'eau",
+  "context": "Vikings, carte hybride, nov. 2026",
+  "steps": [],
+  "fr": "Les Vikings n'ont pas à lancer leurs villageois à la main. Sur une carte d'eau ou hybride, cette tâche en moins aide à gérer en même temps les bateaux et la terre.",
+  "en": "Vikings do not need to queue villagers by hand. On water or hybrid maps, that saved task helps you handle ships and land at the same time.",
+  "tags": [
+   "vikings",
+   "villageois",
+   "eau",
+   "carte hybride",
+   "multitâche"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "1Iddjlaqe10",
+  "channel": "mao-mao",
+  "kind": "tip",
+  "title": "Balistes contre les navires",
+  "context": "Général, âge III, carte hybride, nov. 2026",
+  "steps": [],
+  "fr": "Les balistes ont un gros bonus de dégâts contre les navires : sur une carte hybride, elles aident à repousser les bateaux qui longent la côte.",
+  "en": "Springalds have a large damage bonus against ships; on a hybrid map they help push back boats along the shore.",
+  "tags": [
+   "baliste",
+   "navire",
+   "carte hybride"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "xtNZraDiQQg",
+  "channel": "mao-mao",
+  "kind": "tip",
+  "title": "Macédoniens : placer la Golden Horn Tower",
+  "context": "Macédoniens contre Saint-Empire, âge II, sept. 2026 (avant 17.0)",
+  "steps": [],
+  "fr": "Placer la Golden Horn Tower sur un endroit qui couvre des cerfs encore intacts, de l'or et la ligne de bois. Un troupeau déjà en cours de récolte n'a plus grand-chose à protéger.",
+  "en": "Put the Golden Horn Tower where it covers untouched deer, gold and the wood line. A deer pack already being gathered leaves little to protect.",
+  "tags": [
+   "macédoniens",
+   "Golden Horn Tower",
+   "cerfs",
+   "monument"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "xtNZraDiQQg",
+  "channel": "mao-mao",
+  "kind": "plan",
+  "title": "Saint-Empire : château rapide avec le Palais du burgrave et les reliques",
+  "context": "Saint-Empire contre Macédoniens, âge III, sept. 2026",
+  "steps": [
+   "Monter à l'âge III avec la chapelle d'Aix et un avant-poste de défense",
+   "Prendre le Palais du burgrave pour sortir des piquiers presque instantanément et tenir la carte",
+   "Construire tout de suite un monastère et envoyer trois moines chercher toutes les reliques",
+   "Défendre avec des piquiers et des avant-postes, en gardant les réparations d'urgence",
+   "Mettre des emplacements de canon sur les avant-postes"
+  ],
+  "fr": "L'intérêt d'arriver si vite à l'âge III est de rafler les reliques ; le Palais du burgrave produit des piquiers en quelques secondes et donne le contrôle de la carte. Les emplacements de canon sur avant-poste permettent d'être gourmand.",
+  "en": "The point of reaching Castle so fast is to grab the relics; the Burgrave Palace spits out spearmen in a few seconds and gives map control. Cannon emplacements on outposts let you play greedy.",
+  "tags": [
+   "saint-empire",
+   "Palais du burgrave",
+   "reliques",
+   "moine",
+   "piquier",
+   "avant-poste",
+   "château rapide"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "xtNZraDiQQg",
+  "channel": "mao-mao",
+  "kind": "tip",
+  "title": "Emplacement de canon plutôt que de baliste sur l'avant-poste",
+  "context": "Général, âge IV, sept. 2026",
+  "steps": [],
+  "fr": "Un emplacement de baliste sur un avant-poste est bien, un emplacement de canon est encore mieux : un seul suffit à repousser beaucoup d'unités. Pense aussi à fortifier l'avant-poste, sinon il tombe avant de servir.",
+  "en": "A springald emplacement on an outpost is good, a cannon emplacement is better: one can push back many units. Also fortify the outpost, or it falls before it pays off.",
+  "tags": [
+   "avant-poste",
+   "emplacement de canon",
+   "baliste",
+   "défense"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "xtNZraDiQQg",
+  "channel": "mao-mao",
+  "kind": "plan",
+  "title": "Macédoniens : âge IV rapide et balistes de feu en masse",
+  "context": "Macédoniens, âge IV, sept. 2026 (avant 17.0)",
+  "steps": [
+   "Passer à l'âge IV en gardant assez de production",
+   "Rechercher l'amélioration de feu des balistes à l'atelier de siège",
+   "Monter à au moins une dizaine de balistes, une quinzaine idéalement",
+   "Garder les autres unités devant comme bouclier pour les balistes"
+  ],
+  "fr": "Les balistes avec le feu font fondre presque tout, mais six ne suffisent pas : il en faut au moins dix. Le risque de cette stratégie est de manquer d'unités ou d'économie pour remplacer les pertes.",
+  "en": "Fire springalds melt almost everything, but six is not enough: you want at least ten. The risk of this strategy is lacking the units or economy to replace losses.",
+  "tags": [
+   "macédoniens",
+   "baliste",
+   "feu",
+   "âge IV",
+   "siège"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "dix-SoXwspk",
+  "channel": "mao-mao",
+  "kind": "counter",
+  "title": "Ottomans contre Horde d'or : piquiers d'âge sombre contre l'ovoo",
+  "context": "Ottomans contre Horde d'or, âge I, sept. 2026",
+  "steps": [
+   "Ouvrir par une école militaire pour avoir des piquiers dès l'âge sombre",
+   "Envoyer les piquiers à l'endroit où la Horde d'or veut poser son deuxième ovoo",
+   "Tant qu'un piquier reste sur place, l'ovoo ne peut pas être construit",
+   "Deux piquiers d'âge sombre suffisent même à faire reculer le khan"
+  ],
+  "fr": "Il faut sans doute cinq ou six piquiers pour abattre un ovoo, mais une école militaire suffit pour retarder ou empêcher le deuxième. Dans la partie, le khan a perdu le combat contre deux piquiers d'âge sombre et l'ovoo n'a pas pu être fini.",
+  "en": "You probably need five or six spearmen to kill an ovoo, but one military school is enough to delay or deny the second one. In the game, the khan lost the fight against two Dark Age spearmen and the ovoo could not be finished.",
+  "tags": [
+   "ottomans",
+   "horde d'or",
+   "ovoo",
+   "piquier",
+   "khan",
+   "âge sombre"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "dix-SoXwspk",
+  "channel": "mao-mao",
+  "kind": "tip",
+  "title": "Ottomans : école militaire et caserne pour une longue agression d'âge sombre",
+  "context": "Ottomans, âge sombre, sept. 2026",
+  "steps": [],
+  "fr": "Les joueurs ottomans très agressifs ouvrent école militaire et caserne. Le début est lent, mais on a vite beaucoup d'unités à l'âge sombre et c'est difficile à arrêter.",
+  "en": "Very aggressive Ottoman players open military school plus barracks. It starts slow, but you soon have many Dark Age units and it is hard to stop.",
+  "tags": [
+   "ottomans",
+   "école militaire",
+   "caserne",
+   "âge sombre",
+   "agression"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "dix-SoXwspk",
+  "channel": "mao-mao",
+  "kind": "reflex",
+  "title": "Horde d'or : la tente dorée compte comme une écurie de plus",
+  "context": "Contre la Horde d'or, âge II, sept. 2026",
+  "steps": [],
+  "fr": "Contre la Horde d'or, la tente dorée fait apparaître des torguud et vaut une deuxième écurie. Si tu vois deux écuries chez elle, il te faut nettement plus de casernes et de piquiers qu'il n'y paraît.",
+  "en": "Against the Golden Horde, the golden tent spawns torguud and works like a second stable. If you see two stables, you need noticeably more barracks and spearmen than it looks.",
+  "tags": [
+   "horde d'or",
+   "torguud",
+   "écurie",
+   "piquier",
+   "éclaireur"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "dix-SoXwspk",
+  "channel": "mao-mao",
+  "kind": "tip",
+  "title": "Bâtiments de production près des combats",
+  "context": "Général, âge II, sept. 2026",
+  "steps": [],
+  "fr": "Placer les bâtiments de production vers l'or et la zone avancée plutôt qu'au fond de la base. Si les renforts sortent loin du combat, ils arrivent trop tard quand tu défends un raid ou quand tu attaques.",
+  "en": "Put production buildings toward your gold and forward area rather than deep in the base. If reinforcements spawn far from the fight, they arrive too late to defend a raid or to support an attack.",
+  "tags": [
+   "production",
+   "renforts",
+   "placement",
+   "âge II"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "dix-SoXwspk",
+  "channel": "mao-mao",
+  "kind": "tip",
+  "title": "Ottomans : Extensive Fortifications puis deuxième centre-ville",
+  "context": "Ottomans contre Horde d'or, âge III, sept. 2026",
+  "steps": [],
+  "fr": "Extensive Fortifications ajoute aux avant-postes des emplacements d'arbalète forts contre la mêlée et rend donjons et centres-villes moins chers. Après avoir subi un raid, cela permet de poser un deuxième centre-ville et de récupérer avec Pax Ottomana. Contre la Horde d'or, qui a beaucoup d'armure à distance à l'âge III, les emplacements servent moins.",
+  "en": "Extensive Fortifications gives outposts crossbow emplacements that are strong against melee and makes keeps and town centers cheaper. After taking a raid, it lets you add a second town center and recover with Pax Ottomana. Against the Golden Horde, which has a lot of ranged armor in Castle, the emplacements are less useful.",
+  "tags": [
+   "ottomans",
+   "Extensive Fortifications",
+   "Pax Ottomana",
+   "centre-ville",
+   "avant-poste"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "dix-SoXwspk",
+  "channel": "mao-mao",
+  "kind": "tip",
+  "title": "Les avant-postes ne sont pas du gaspillage",
+  "context": "Général, âge II, sept. 2026",
+  "steps": [],
+  "fr": "On croit souvent qu'un avant-poste est perdu puisqu'on a une armée, mais AoE IV est un jeu très défensif : un bâtiment qui tire sur tout ce qui passe a beaucoup de valeur.",
+  "en": "People often think an outpost is wasted when you have an army, but AoE IV is a very defensive game: a building that shoots everything passing by is very valuable.",
+  "tags": [
+   "avant-poste",
+   "défense",
+   "âge II"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "NNQZzKyB1Pk",
+  "channel": "mao-mao",
+  "kind": "counter",
+  "title": "Jin contre Tughlaq : priver de pierre dès l'âge sombre",
+  "context": "Jin contre Tughlaq, âges I et II, nov. 2026",
+  "steps": [
+   "Ouvrir par une caserne et envoyer des piquiers sur la pierre adverse",
+   "Faire quelques villageois montés seulement, la nourriture servant aussi aux unités",
+   "Passer à l'âge II vers la troisième minute avec le Great Pasture",
+   "Doubler ensuite la production de pagodes de fer si l'adversaire a un champ de tir et des éléphants"
+  ],
+  "fr": "Les Tughlaq veulent assez de pierre à l'âge II pour un donjon, après quoi ils sont très durs à arrêter. Leur couper la pierre tôt les force à changer de plan, par exemple vers un champ de tir.",
+  "en": "Tughlaq want enough stone in Feudal for a keep, after which they are very hard to stop. Denying their stone early forces a change of plan, for example into an archery range.",
+  "tags": [
+   "jin",
+   "tughlaq",
+   "pierre",
+   "piquier",
+   "âge sombre",
+   "pagode de fer"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "NNQZzKyB1Pk",
+  "channel": "mao-mao",
+  "kind": "tip",
+  "title": "Jin : pagodes de fer plutôt que piquiers contre archers et éléphants",
+  "context": "Jin contre Tughlaq, âge II, nov. 2026",
+  "steps": [],
+  "fr": "Les archers Mohe sortent bien plus vite que les pagodes de fer, utiles pour avoir tôt des unités. Mais contre un adversaire qui a déjà un champ de tir et des éléphants pillards, doubler les pagodes de fer donne une unité forte contre les archers et correcte contre les éléphants ; quelques piquiers en appoint.",
+  "en": "Mohe archers train much faster than iron pagodas, useful to get units out early. But against an opponent with an archery range and raider elephants, doubling up on iron pagodas gives a unit strong against archers and decent against elephants, with a few spearmen mixed in.",
+  "tags": [
+   "jin",
+   "pagode de fer",
+   "archer Mohe",
+   "éléphant pillard",
+   "tughlaq"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "NNQZzKyB1Pk",
+  "channel": "mao-mao",
+  "kind": "tip",
+  "title": "Tout mettre sur l'objectif suivant",
+  "context": "Général (exemple Tughlaq), âge II, nov. 2026",
+  "steps": [],
+  "fr": "Quand l'objectif est un donjon ou une forteresse, mettre une dizaine de villageois sur la pierre pour l'avoir au plus vite. Les meilleurs joueurs restent prudents : si l'ennemi arrive avant, ils dépensent la pierre en emplacements d'avant-poste.",
+  "en": "When the goal is a keep or fortress, put about ten villagers on stone to get it as soon as possible. Top players stay careful: if the enemy arrives first, they spend the stone on outpost emplacements instead.",
+  "tags": [
+   "tughlaq",
+   "pierre",
+   "donjon",
+   "macro"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "NNQZzKyB1Pk",
+  "channel": "mao-mao",
+  "kind": "reflex",
+  "title": "Ne pas plonger sous un centre-ville sans +1 armure à distance",
+  "context": "Général, âge II, nov. 2026",
+  "steps": [],
+  "fr": "Sans l'amélioration +1 d'armure à distance, une plongée sous un centre-ville ou une tour coûte trop d'unités, surtout des unités qui ne se soignent pas. Attendre l'amélioration avant de plonger.",
+  "en": "Without the +1 ranged armor upgrade, diving under a town center or tower costs too many units, especially units that cannot heal. Wait for the upgrade before diving.",
+  "tags": [
+   "armure à distance",
+   "forge",
+   "centre-ville",
+   "plongée"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "NNQZzKyB1Pk",
+  "channel": "mao-mao",
+  "kind": "tip",
+  "title": "Jin : prairies pour sortir l'unité qu'il faut tout de suite",
+  "context": "Jin, âge III, nov. 2026",
+  "steps": [],
+  "fr": "Les tickets des prairies font apparaître des unités immédiatement : face à une masse de piquiers, le Jin a sorti d'un coup huit archers Mohe. On a l'unité utile au bon moment et on garde l'élan.",
+  "en": "Grassland tickets spawn units instantly: facing a mass of spearmen, the Jin player popped eight Mohe archers at once. You get the right unit at the right time and keep momentum.",
+  "tags": [
+   "jin",
+   "prairie",
+   "archer Mohe",
+   "production"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "NNQZzKyB1Pk",
+  "channel": "mao-mao",
+  "kind": "plan",
+  "title": "Jin : Dragon Pavilion et avant-postes pour tenir à l'âge III",
+  "context": "Jin, âge III, nov. 2026",
+  "steps": [
+   "Poser le Dragon Pavilion près des sangliers et des cerfs",
+   "Garder de la pierre pour couvrir la base d'avant-postes et d'emplacements",
+   "Laisser les défenseurs gratuits repousser les raids",
+   "Quand l'armée perd, construire encore plus d'avant-postes au lieu de reculer"
+  ],
+  "fr": "Une fois à l'âge III avec le Dragon Pavilion, les défenseurs rendent la base presque impossible à raider ; chaque avant-poste agit comme des unités qui ne prennent pas de population. Ce n'est pas suffisant contre une armée énorme d'archers et d'éléphants pillards.",
+  "en": "Once in Castle with the Dragon Pavilion, the defenders make the base almost raid-proof; each outpost acts like units that take no population. It is not enough against a huge army of archers and raider elephants.",
+  "tags": [
+   "jin",
+   "Dragon Pavilion",
+   "avant-poste",
+   "défenseurs",
+   "pierre"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "NNQZzKyB1Pk",
+  "channel": "mao-mao",
+  "kind": "counter",
+  "title": "Contre la masse d'archers et d'éléphants pillards Tughlaq",
+  "context": "Jin contre Tughlaq, âges III et IV, nov. 2026 (avant le nerf des éléphants pillards en 17.1)",
+  "steps": [
+   "Faire des piquiers contre les éléphants pillards",
+   "Ajouter des cavaliers ou des hommes d'armes contre la masse d'archers",
+   "Ne pas rester qu'en piquiers : ils ne répondent pas aux archers"
+  ],
+  "fr": "Le Tughlaq a monté d'un coup une cinquantaine d'archers avec des éléphants pillards. Les piquiers restent nécessaires contre les éléphants, mais il faut une vraie réponse aux archers.",
+  "en": "The Tughlaq player suddenly massed around fifty archers with raider elephants. Spearmen are still needed against the elephants, but you need a real answer to the archers.",
+  "tags": [
+   "tughlaq",
+   "éléphant pillard",
+   "archer",
+   "piquier",
+   "cavalier",
+   "homme d'armes",
+   "jin"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "a3Hkev9MG3A",
+  "channel": "mao-mao",
+  "kind": "tip",
+  "title": "Ottomans : ouvrir l'école militaire contre une ouverture caserne",
+  "context": "Ottomans contre Ordre du Dragon, âge I, sept. 2026",
+  "steps": [],
+  "fr": "Contre une ouverture en caserne, l'Ottoman ouvre par une école militaire. Sans elle, un adversaire qui sort des hommes d'armes tôt (comme les Anglais) peut tout bloquer dans la base.",
+  "en": "Against a barracks opening, the Ottoman opens with a military school. Without it, an opponent making early men-at-arms (like the English) can shut down the whole base.",
+  "tags": [
+   "ottomans",
+   "école militaire",
+   "caserne",
+   "âge sombre"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "a3Hkev9MG3A",
+  "channel": "mao-mao",
+  "kind": "reflex",
+  "title": "Piquier doré qui harcèle : attendre un deuxième piquier",
+  "context": "Ottomans contre Ordre du Dragon, âge I, sept. 2026",
+  "steps": [],
+  "fr": "Un piquier doré a beaucoup de PV : le chasser avec les villageois fait perdre trop de temps de récolte. Mieux vaut l'ignorer jusqu'à avoir un deuxième piquier, puis le tuer.",
+  "en": "A gilded spearman has a lot of HP: chasing it with villagers costs too much gather time. Ignore it until you have a second spearman, then kill it.",
+  "tags": [
+   "ordre du dragon",
+   "piquier",
+   "villageois",
+   "harcèlement",
+   "âge sombre"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "a3Hkev9MG3A",
+  "channel": "mao-mao",
+  "kind": "counter",
+  "title": "Ottomans contre une poussée d'hommes d'armes : Extensive Fortifications",
+  "context": "Ottomans contre Ordre du Dragon, âge III, sept. 2026",
+  "steps": [
+   "Choisir Extensive Fortifications",
+   "Profiter des arbalètes en plus sur centres-villes et avant-postes, fortes contre les unités lourdes",
+   "Laisser les hommes d'armes, lents, s'épuiser sous les tirs avant d'atteindre les villageois"
+  ],
+  "fr": "Les hommes d'armes de l'Ordre du Dragon gênent beaucoup un Ottoman à deux centres-villes en provoquant du temps mort. Extensive Fortifications répond bien à cette poussée.",
+  "en": "Order of the Dragon men-at-arms bother a two-town-center Ottoman a lot by causing idle time. Extensive Fortifications is a good answer to that push.",
+  "tags": [
+   "ottomans",
+   "ordre du dragon",
+   "homme d'armes",
+   "Extensive Fortifications"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "a3Hkev9MG3A",
+  "channel": "mao-mao",
+  "kind": "tip",
+  "title": "Garder son éclaireur au travail",
+  "context": "Général, toutes phases, sept. 2026",
+  "steps": [],
+  "fr": "L'éclaireur montre les unités produites, le nombre de centres-villes et l'endroit où est l'armée, alors qu'il reste souvent oublié au milieu de la carte. Sans éclaireur adverse, l'autre ne te voit pas venir.",
+  "en": "The scout shows what units are being made, how many town centers there are and where the army is, yet it is often left idle mid-map. Without a scout of their own, the opponent does not see you coming.",
+  "tags": [
+   "éclaireur",
+   "information"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "a3Hkev9MG3A",
+  "channel": "mao-mao",
+  "kind": "tip",
+  "title": "Ordre du Dragon : environ 100 villageois suffisent",
+  "context": "Ordre du Dragon, âges III et IV, sept. 2026",
+  "steps": [],
+  "fr": "Avec l'Ordre du Dragon, une centaine de villageois est un bon équilibre. Au-delà, l'armée devient trop petite et perd ses combats.",
+  "en": "With the Order of the Dragon, around a hundred villagers is a good balance. Beyond that the army gets too small and loses fights.",
+  "tags": [
+   "ordre du dragon",
+   "villageois",
+   "économie",
+   "armée"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "a3Hkev9MG3A",
+  "channel": "mao-mao",
+  "kind": "tip",
+  "title": "Ottomans : oser se battre avec ses sipahis et janissaires",
+  "context": "Ottomans contre Ordre du Dragon, âges III et IV, sept. 2026",
+  "steps": [],
+  "fr": "L'Ottoman, en retard d'économie, a gagné presque tous ses combats grâce aux unités des écoles militaires et aux janissaires. La valeur des Ottomans vient des écoles militaires : il faut s'en servir pour attaquer plutôt que rester passif.",
+  "en": "The Ottoman, behind economically, won almost every fight thanks to military school units and janissaries. Ottoman value comes from the military schools, so use them to attack instead of sitting back.",
+  "tags": [
+   "ottomans",
+   "sipahi",
+   "janissaire",
+   "école militaire"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "TgEE8Davwpg",
+  "channel": "mao-mao",
+  "kind": "plan",
+  "title": "Maliens : boom de bétail rapide",
+  "context": "Maliens contre Jin, âges II et III, oct. 2026",
+  "steps": [
+   "Construire deux moulins",
+   "Rechercher la brouette et envoyer du bétail en même temps",
+   "Survivre pendant que le bétail rapporte",
+   "Prendre les reliques dès l'âge III : avec les mines et les reliques, on mine peu d'or"
+  ],
+  "fr": "Le plan malien est simple : produire du bétail et tenir le temps qu'il rapporte. Les Maliens profitent peu de l'âge IV, leur âge III est déjà très fort.",
+  "en": "The Malian plan is simple: make cattle and survive while it pays off. Malians gain little from Imperial; their Castle Age is already very strong.",
+  "tags": [
+   "maliens",
+   "bétail",
+   "moulin",
+   "brouette",
+   "reliques"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "TgEE8Davwpg",
+  "channel": "mao-mao",
+  "kind": "reflex",
+  "title": "Mine attaquée à une minute de l'âge III : passer l'âge",
+  "context": "Maliens contre Jin, âge II, oct. 2026",
+  "steps": [],
+  "fr": "Quand on est à une minute de passer à l'âge III et que l'adversaire attaque une mine, il rapporte souvent plus de finir le passage d'âge avec son boom que de défendre cette mine.",
+  "en": "When you are a minute from reaching Castle and the opponent attacks a pit mine, finishing the age-up with your boom often gives more than defending that mine.",
+  "tags": [
+   "maliens",
+   "mine",
+   "passage d'âge"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "TgEE8Davwpg",
+  "channel": "mao-mao",
+  "kind": "tip",
+  "title": "Jin : villageois montés",
+  "context": "Jin, âges I et II, oct. 2026",
+  "steps": [],
+  "fr": "Les villageois montés Jin sont très rapides et ont des PV en plus : ils perdent peu de temps, rattrapent et tuent un piquier isolé et sont durs à attraper. Ils coûtent cher.",
+  "en": "Jin mounted villagers are very fast and have extra HP: they lose little time, chase down and kill a lone spearman and are hard to catch. They are expensive.",
+  "tags": [
+   "jin",
+   "villageois monté",
+   "économie"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "TgEE8Davwpg",
+  "channel": "mao-mao",
+  "kind": "tip",
+  "title": "Contre les Maliens : hommes d'armes, ils n'ont pas d'arbalétriers",
+  "context": "Jin contre Maliens, âge III, oct. 2026",
+  "steps": [],
+  "fr": "Les Maliens n'ont pas d'arbalétriers ; le Jin a donc misé sur les hommes d'armes, une bonne réponse à leur infanterie.",
+  "en": "Malians have no crossbowmen, so the Jin player went heavy on men-at-arms, a good answer to their infantry.",
+  "tags": [
+   "maliens",
+   "jin",
+   "homme d'armes",
+   "arbalétrier"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "TgEE8Davwpg",
+  "channel": "mao-mao",
+  "kind": "tip",
+  "title": "Jin : ne pas oublier les Nest of Bees",
+  "context": "Jin, âges III et IV, oct. 2026",
+  "steps": [],
+  "fr": "On oublie souvent que les Jin ont les mêmes Nest of Bees que les Chinois, une très bonne unité qui peut aider à revenir dans une partie.",
+  "en": "People often forget the Jin have the same Nest of Bees as the Chinese, a very good unit that can help a comeback.",
+  "tags": [
+   "jin",
+   "Nest of Bees",
+   "siège"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "6gx4MnI-xGw",
+  "channel": "mao-mao",
+  "kind": "build",
+  "title": "Jin : brouette à l'âge sombre et cerfs lointains",
+  "context": "Jin contre Saint-Empire, âge I, déc. 2026 (partiel)",
+  "steps": [
+   "Prendre l'ascendance Mohe tout de suite",
+   "Rechercher la brouette dès l'âge sombre avec l'amélioration de chasse",
+   "Laisser un seul villageois sur le troupeau lointain et ramasser le reste des carcasses",
+   "Construire le moulin et passer à l'âge II avec le Great Pasture"
+  ],
+  "fr": "Comme chez les Français, la brouette à l'âge sombre permet d'exploiter des cerfs lointains et de fuir vite si l'ennemi arrive. Bien éclairer pour trouver le troupeau le plus proche.",
+  "en": "Like the French, Dark Age wheelbarrow lets you work far-away deer and flee quickly if the enemy shows up. Scout well to find the closest deer pack.",
+  "tags": [
+   "jin",
+   "brouette",
+   "cerfs",
+   "Mohe",
+   "Great Pasture",
+   "âge sombre"
+  ],
+  "level": "mid",
+  "verif": "douteux"
+ },
+ {
+  "video": "6gx4MnI-xGw",
+  "channel": "mao-mao",
+  "kind": "counter",
+  "title": "Saint-Empire contre Jin : cavaliers et piquiers",
+  "context": "Saint-Empire contre Jin, âge II, déc. 2026",
+  "steps": [
+   "Prendre le Meinwerk Palace pour l'armure à distance et les dégâts en plus",
+   "Faire cavaliers et piquiers : piquiers contre les pagodes de fer, cavaliers contre les archers Mohe",
+   "Fermer la base par des murs dès que les pagodes de fer sortent",
+   "Tirer les cavaliers dès que les pagodes approchent des piquiers",
+   "Passer ensuite aux cavaliers en masse et faire des champs"
+  ],
+  "fr": "Comme contre les Français, cavaliers et piquiers marchent bien contre les Jin. Le Jin doit micro ses pagodes et ses archers Mohe sans se faire toucher par les piquiers, ce qui est très difficile ; les cavaliers frappent fort les archers Mohe.",
+  "en": "As against the French, horsemen plus spearmen work well against the Jin. The Jin player must micro pagodas and Mohe archers without getting hit by spearmen, which is very hard; horsemen hit Mohe archers hard.",
+  "tags": [
+   "saint-empire",
+   "jin",
+   "cavalier",
+   "piquier",
+   "pagode de fer",
+   "archer Mohe",
+   "Meinwerk Palace"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "6gx4MnI-xGw",
+  "channel": "mao-mao",
+  "kind": "tip",
+  "title": "Jin : protéger ses archers Mohe",
+  "context": "Jin, âge II, déc. 2026",
+  "steps": [],
+  "fr": "Les archers Mohe sont bon marché mais fragiles et plus durs à micro : il faut réagir vite et les faire reculer, sinon on les perd en masse. Les pagodes de fer servent à bloquer pendant qu'ils tirent.",
+  "en": "Mohe archers are cheap but fragile and harder to micro: react fast and pull them back or you lose them in numbers. Iron pagodas are there to block while they shoot.",
+  "tags": [
+   "jin",
+   "archer Mohe",
+   "pagode de fer",
+   "micro"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "6gx4MnI-xGw",
+  "channel": "mao-mao",
+  "kind": "tip",
+  "title": "Archers Mohe : une quarantaine pour abattre un cavalier d'un coup",
+  "context": "Jin contre Saint-Empire, âge II, déc. 2026",
+  "steps": [],
+  "fr": "Chaque archer Mohe fait peu de dégâts à un cavalier : il en faut une quarantaine pour le tuer en une volée. En dessous, il faut deux volées, et les cavaliers ont le temps de frapper.",
+  "en": "Each Mohe archer deals little damage to a horseman: you need about forty to kill one in a single volley. Below that it takes two volleys and the horsemen get time to hit.",
+  "tags": [
+   "jin",
+   "archer Mohe",
+   "cavalier",
+   "masse critique"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "6gx4MnI-xGw",
+  "channel": "mao-mao",
+  "kind": "reflex",
+  "title": "Pagodes de fer en vue : fermer les murs",
+  "context": "Contre les Jin, âge II, déc. 2026",
+  "steps": [],
+  "fr": "Quand tu vois les pagodes de fer sortir, ferme tes murs. Les raids de cavalerie lourde sur des villageois exposés coûtent très cher.",
+  "en": "When you see iron pagodas come out, close your walls. Heavy cavalry raids on exposed villagers are very costly.",
+  "tags": [
+   "jin",
+   "pagode de fer",
+   "murs",
+   "raid"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "htW0XoYkMqw",
+  "channel": "mao-mao",
+  "kind": "build",
+  "title": "Tughlaq : éléphants ouvriers sur les baies",
+  "context": "Tughlaq, âge I, sept. 2026 (partiel)",
+  "steps": [
+   "Envoyer l'éléphant ouvrier sur les baies dès le départ",
+   "Garder moutons et cerfs pour plus tard",
+   "Déplacer l'éléphant vers d'autres ressources quand c'est utile",
+   "Passer à l'âge II vers 2 min 15"
+  ],
+  "fr": "Ouvrir sur les baies est une vraie stratégie avec les Tughlaq : la marche est courte et l'éléphant ouvrier dépose beaucoup de ressources, si bien que le passage d'âge reste rapide.",
+  "en": "Opening on berries is a legit Tughlaq strategy: the walk is short and the worker elephant drops a lot at once, so the age-up stays fast.",
+  "tags": [
+   "tughlaq",
+   "éléphant ouvrier",
+   "baies",
+   "âge I"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "htW0XoYkMqw",
+  "channel": "mao-mao",
+  "kind": "tip",
+  "title": "Pas d'unité adverse, pas de tour",
+  "context": "Général, château rapide, sept. 2026",
+  "steps": [],
+  "fr": "Une erreur courante est de faire une tour juste par sécurité avant l'âge III. Si l'adversaire ne fait aucune unité, la tour ne fait que ralentir : va à l'âge III au plus vite.",
+  "en": "A common mistake is building a tower just to be safe before Castle. If the opponent makes no units, the tower only slows you down; go to Castle as fast as possible.",
+  "tags": [
+   "château rapide",
+   "tour",
+   "âge II"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "htW0XoYkMqw",
+  "channel": "mao-mao",
+  "kind": "plan",
+  "title": "Tughlaq : deux centres-villes et forteresses près des ressources",
+  "context": "Tughlaq contre Ordre du Dragon, âges II et III, sept. 2026",
+  "steps": [
+   "Poser le deuxième centre-ville près de la pierre",
+   "Miner assez de pierre pour une forteresse près de l'or",
+   "Prendre le gouverneur qui accélère la production de villageois des centres-villes",
+   "Continuer à poser des forteresses près de l'or et à produire des villageois"
+  ],
+  "fr": "Si l'adversaire fait un âge III rapide sans unité, le Tughlaq peut répondre par deux centres-villes et pomper des villageois très vite. Il faut tout de même des piquiers dès que des chevaliers apparaissent.",
+  "en": "If the opponent goes fast Castle with no units, the Tughlaq can answer with two town centers and pump villagers very fast. You still need spearmen as soon as knights show up.",
+  "tags": [
+   "tughlaq",
+   "deux centres-villes",
+   "forteresse",
+   "gouverneur",
+   "pierre"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "htW0XoYkMqw",
+  "channel": "mao-mao",
+  "kind": "reflex",
+  "title": "Chevaliers en vue : des piquiers pour garder la nourriture",
+  "context": "Tughlaq contre Ordre du Dragon, âge III, sept. 2026",
+  "steps": [],
+  "fr": "Quand des chevaliers arrivent, il faut au moins quelques piquiers pour défendre la nourriture. Les éléphants pillards fondent face aux chevaliers.",
+  "en": "When knights show up, you need at least a few spearmen to defend your food. Raider elephants melt against knights.",
+  "tags": [
+   "tughlaq",
+   "chevalier",
+   "piquier",
+   "éléphant pillard"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "htW0XoYkMqw",
+  "channel": "mao-mao",
+  "kind": "counter",
+  "title": "Tughlaq contre les couleuvriniers de l'Ordre du Dragon",
+  "context": "Tughlaq contre Ordre du Dragon, âge IV, sept. 2026 (avant le nerf des éléphants pillards en 17.1)",
+  "steps": [
+   "Ne pas répondre aux couleuvriniers par une masse de piquiers",
+   "Utiliser les éléphants pillards, rapides et à forte cadence, contre les couleuvriniers",
+   "Ajouter des archers pour s'occuper des piquiers adverses",
+   "Faire des engins de siège contre les emplacements de canon et les avant-postes"
+  ],
+  "fr": "La masse de piquiers ne servait à rien contre les couleuvriniers de l'Ordre du Dragon, qui ont beaucoup de PV. Les éléphants pillards s'en sortaient bien contre eux ; il fallait des archers en soutien et du siège.",
+  "en": "Massing spearmen did nothing against the high-HP Order of the Dragon hand cannons. Raider elephants did well against them; archers in support and siege were needed.",
+  "tags": [
+   "tughlaq",
+   "ordre du dragon",
+   "couleuvrinier",
+   "éléphant pillard",
+   "archer",
+   "siège"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "htW0XoYkMqw",
+  "channel": "mao-mao",
+  "kind": "tip",
+  "title": "Tughlaq : gouverneur de forge avant les améliorations de l'âge IV",
+  "context": "Tughlaq, âge IV, sept. 2026",
+  "steps": [],
+  "fr": "Les améliorations de l'âge IV coûtent très cher. Le gouverneur de forge au niveau 4 les rend moins chères et très rapides à rechercher : attendre qu'il soit actif avant de les lancer.",
+  "en": "Imperial upgrades are very expensive. The tier 4 blacksmith governor makes them cheaper and very fast to research, so wait for it before starting them.",
+  "tags": [
+   "tughlaq",
+   "gouverneur",
+   "forge",
+   "âge IV",
+   "amélioration"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "htW0XoYkMqw",
+  "channel": "mao-mao",
+  "kind": "reflex",
+  "title": "Adversaire en âge IV rapide : jouer la victoire par sites sacrés",
+  "context": "Général, âges III et IV, sept. 2026",
+  "steps": [],
+  "fr": "Un joueur qui file à l'âge IV perd souvent le contrôle de la carte. Prendre les sites sacrés pour lancer le compte à rebours l'oblige à sortir de sa base.",
+  "en": "A player rushing Imperial often loses map control. Taking the sacred sites to start the countdown forces them out of their base.",
+  "tags": [
+   "site sacré",
+   "âge IV",
+   "contrôle de carte"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "WCFIuvpZxR8",
+  "channel": "mao-mao",
+  "kind": "tip",
+  "title": "Sengoku : bâtiments de production avant la tour",
+  "context": "Sengoku, âge II, juin 2026",
+  "steps": [],
+  "fr": "Avant, on posait la tour près de la source de nourriture suivante puis les bâtiments de production autour. Aujourd'hui les joueurs posent d'abord la production et retardent beaucoup la tour.",
+  "en": "Players used to put the tower by the next food source and then production buildings around it. Now they place production first and delay the tower a lot.",
+  "tags": [
+   "sengoku",
+   "tour",
+   "production",
+   "âge II"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "WCFIuvpZxR8",
+  "channel": "mao-mao",
+  "kind": "reflex",
+  "title": "Cavalerie adverse : murer",
+  "context": "Général, âge II, juin 2026",
+  "steps": [],
+  "fr": "Quand l'adversaire joue la cavalerie, construis des murs ; avec une tour près du bois, de la pierre et de la production, la base devient presque intouchable.",
+  "en": "When the opponent plays cavalry, build walls; with a tower near wood, stone and production, the base becomes almost untouchable.",
+  "tags": [
+   "murs",
+   "cavalerie",
+   "tour",
+   "défense"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "WCFIuvpZxR8",
+  "channel": "mao-mao",
+  "kind": "counter",
+  "title": "Horde d'or contre Sengoku : torguud, kheshigs et armure à distance",
+  "context": "Horde d'or contre Sengoku, âges II et III, juin 2026",
+  "steps": [
+   "Doubler l'écurie et défendre à la cavalerie pour garder le contrôle de la carte",
+   "Mettre des torguud devant : peu de dégâts mais beaucoup de PV et d'armure",
+   "Ajouter des kheshigs, meilleurs que la cavalerie yari",
+   "Empiler l'armure à distance pour que les archers adverses ne fassent qu'un point de dégât",
+   "Ajouter des piquiers contre les samouraïs montés"
+  ],
+  "fr": "Le joueur Sengoku a dû finir par faire des piquiers contre les torguud ; sans eux, ils sont très durs à abattre. Plus la partie dure, plus la Horde d'or est à l'aise grâce à sa production de villageois.",
+  "en": "The Sengoku player eventually needed spearmen against the torguud; without them they are very hard to kill. The longer the game, the better for the Golden Horde thanks to its villager production.",
+  "tags": [
+   "horde d'or",
+   "sengoku",
+   "torguud",
+   "kheshig",
+   "piquier",
+   "armure à distance",
+   "samouraï monté"
+  ],
+  "level": "mid",
+  "verif": "douteux"
+ },
+ {
+  "video": "WCFIuvpZxR8",
+  "channel": "mao-mao",
+  "kind": "tip",
+  "title": "Faire tôt les bons bâtiments de production",
+  "context": "Général, âge II, juin 2026",
+  "steps": [],
+  "fr": "Produire la mauvaise unité au début coûte cher : il faut ensuite un autre bâtiment, qui arrive plus tard et en moins grand nombre. Avoir des cavaliers prêts quand l'ennemi sort des archers met en bonne position.",
+  "en": "Making the wrong unit early is costly: you then need another building, which comes later and in fewer numbers. Having horsemen ready when the enemy makes archers puts you in a good spot.",
+  "tags": [
+   "production",
+   "composition",
+   "éclaireur"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "HWQ7bu4RmNQ",
+  "channel": "mao-mao",
+  "kind": "tip",
+  "title": "Ne pas faire de rush d'âge sombre contre Délhi",
+  "context": "Lancastre contre Délhi, âge I, oct. 2026",
+  "steps": [],
+  "fr": "Les Délhi ont des lettrés qui soignent leurs villageois : un rush d'âge sombre fait des dégâts, mais beaucoup moins qu'ailleurs. Même chose contre une civilisation qui a un prélat dès l'âge sombre.",
+  "en": "Delhi have scholars who heal their villagers: a Dark Age rush does some damage, but much less than elsewhere. Same against a civ with a Dark Age prelate.",
+  "tags": [
+   "délhi",
+   "lettré",
+   "âge sombre",
+   "rush",
+   "prélat"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "HWQ7bu4RmNQ",
+  "channel": "mao-mao",
+  "kind": "plan",
+  "title": "Délhi : plan standard",
+  "context": "Délhi, âges II et III, oct. 2026",
+  "steps": [
+   "Faire quelques unités à l'âge II, en jouant une composition à trois unités",
+   "Prendre les sites sacrés",
+   "Récupérer l'or nécessaire au passage d'âge",
+   "Passer à l'âge III"
+  ],
+  "fr": "Délhi joue ainsi depuis des mois. Les améliorations gratuites leur évitent de miner de l'or en dehors des premiers lettrés, donc presque tout va dans l'armée.",
+  "en": "Delhi has played this way for months. Free upgrades mean they barely need to mine gold beyond the first scholars, so almost everything goes into the army.",
+  "tags": [
+   "délhi",
+   "site sacré",
+   "lettré",
+   "plan"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "HWQ7bu4RmNQ",
+  "channel": "mao-mao",
+  "kind": "reflex",
+  "title": "Deuxième centre-ville contre Délhi : danger",
+  "context": "Contre Délhi, âge II, oct. 2026",
+  "steps": [],
+  "fr": "Un deuxième centre-ville contre Délhi est très risqué : ils produisent beaucoup d'unités à l'âge II sans ralentir et le centre-ville tombera.",
+  "en": "A second town center against Delhi is very risky: they pump lots of Feudal units without slowing down and the town center will fall.",
+  "tags": [
+   "délhi",
+   "deuxième centre-ville",
+   "âge II"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "HWQ7bu4RmNQ",
+  "channel": "mao-mao",
+  "kind": "tip",
+  "title": "Contre une civilisation qui soigne, finir les unités",
+  "context": "Général, oct. 2026",
+  "steps": [],
+  "fr": "Contre une civilisation qui soigne (lettrés, Abbaye des rois), il faut tuer les unités et les villageois touchés, sinon ils repartent soignés et tu perds toute la valeur de l'attaque.",
+  "en": "Against a healing civ (scholars, Abbey of Kings), you must finish off damaged units and villagers, or they heal back and you lose all the value of the attack.",
+  "tags": [
+   "soin",
+   "délhi",
+   "anglais",
+   "abbaye des rois"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "HWQ7bu4RmNQ",
+  "channel": "mao-mao",
+  "kind": "tip",
+  "title": "Long âge II : le nombre d'archers décide",
+  "context": "Général, âge II, oct. 2026",
+  "steps": [],
+  "fr": "Dans un long âge II, il y a peu d'armure à distance, donc celui qui a le plus d'archers gagne souvent les combats, quelle que soit l'armée adverse.",
+  "en": "In a long Feudal Age there is little ranged armor, so whoever has more archers often wins fights, whatever the enemy army.",
+  "tags": [
+   "archer",
+   "âge II",
+   "armure à distance"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "HWQ7bu4RmNQ",
+  "channel": "mao-mao",
+  "kind": "tip",
+  "title": "Se battre sous sa tour",
+  "context": "Général, âge II, oct. 2026",
+  "steps": [],
+  "fr": "Sous ta tour, tu as des dégâts en plus et tes renforts arrivent beaucoup plus vite que ceux de l'attaquant, donc tu as souvent plus d'unités. C'est pour cela qu'attaquer est si dur.",
+  "en": "Under your tower you get extra damage and your reinforcements arrive much faster than the attacker's, so you often have more units. That is why attacking is so hard.",
+  "tags": [
+   "tour",
+   "défense",
+   "renforts"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "HWQ7bu4RmNQ",
+  "channel": "mao-mao",
+  "kind": "reflex",
+  "title": "Archers longs anglais en face : pas de piquiers",
+  "context": "Délhi contre Lancastre, âge II, oct. 2026",
+  "steps": [],
+  "fr": "Quand l'adversaire fait des archers longs (yeomen), ne fais pas de piquiers : ils se font abattre. Tant qu'il n'y a pas de piquiers en face, tes cavaliers raideurs restent efficaces.",
+  "en": "When the opponent makes yeomen, do not make spearmen: they get shot down. As long as there are no enemy spearmen, your raiding cavalry stays effective.",
+  "tags": [
+   "lancastre",
+   "yeoman",
+   "piquier",
+   "délhi"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "HWQ7bu4RmNQ",
+  "channel": "mao-mao",
+  "kind": "tip",
+  "title": "Raider pendant son passage d'âge",
+  "context": "Général, âges II et III, oct. 2026",
+  "steps": [],
+  "fr": "Lancer un raid pendant qu'on passe l'âge occupe l'adversaire dans sa base au lieu de regarder la tienne. Si ses villageois ont laissé un mur ouvert, la cavalerie peut en tuer beaucoup.",
+  "en": "Raiding while you age up keeps the opponent busy at home instead of looking at your base. If their villagers left a wall unfinished, cavalry can kill many of them.",
+  "tags": [
+   "raid",
+   "passage d'âge",
+   "murs"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "HWQ7bu4RmNQ",
+  "channel": "mao-mao",
+  "kind": "tip",
+  "title": "Délhi : un éléphant de guerre change le combat",
+  "context": "Délhi contre Lancastre, âge III, oct. 2026",
+  "steps": [],
+  "fr": "Avec un éléphant de guerre à l'arrivée de l'âge III, on peut engager avec confiance même sans améliorations : ce qui compte est de le garder en vie.",
+  "en": "With a war elephant as you reach Castle you can engage confidently even without upgrades; what matters is keeping it alive.",
+  "tags": [
+   "délhi",
+   "éléphant de guerre",
+   "âge III"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "LZ4VHEKdd38",
+  "channel": "mao-mao",
+  "kind": "build",
+  "title": "Templiers : passer l'âge II à 14 villageois vers un deuxième centre-ville",
+  "context": "Templiers contre Sengoku, âges I et II, juil. 2026 (partiel)",
+  "steps": [
+   "Passer à l'âge II avec 14 villageois",
+   "Choisir les Hospitaliers",
+   "Mettre sept villageois au bois",
+   "Poser le deuxième centre-ville, si possible près d'un troupeau de cerfs bien placé"
+  ],
+  "fr": "Contre Sengoku, mieux vaut un deuxième centre-ville qu'une agression aux chevaliers : à haut niveau, l'adversaire défend bien et l'avantage de l'attaque disparaît.",
+  "en": "Against Sengoku, a second town center beats knight aggression: at high level the opponent defends well and the attacker's advantage fades.",
+  "tags": [
+   "templiers",
+   "sengoku",
+   "deuxième centre-ville",
+   "Hospitaliers",
+   "âge II"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "LZ4VHEKdd38",
+  "channel": "mao-mao",
+  "kind": "reflex",
+  "title": "Contre Sengoku : murer avant l'arrivée des yari",
+  "context": "Templiers contre Sengoku, âge II, juil. 2026",
+  "steps": [],
+  "fr": "Les yari sont une très bonne unité : il fallait une double caserne et un mur simple avant leur arrivée. Une fois qu'ils sont là, murer devient bien plus difficile.",
+  "en": "Yari are a very good unit: double barracks and a simple wall before they arrive were needed. Once they are there, walling gets much harder.",
+  "tags": [
+   "sengoku",
+   "yari",
+   "murs",
+   "caserne"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "LZ4VHEKdd38",
+  "channel": "mao-mao",
+  "kind": "tip",
+  "title": "Templiers contre les couleuvriniers : condottieri",
+  "context": "Templiers contre Sengoku, âge III, juil. 2026",
+  "steps": [],
+  "fr": "Face à beaucoup de couleuvriniers, le Templier passe aux condottieri en masse, avec beaucoup d'or et de casernes, plus des archers ; la cavalerie sert à abattre les balistes.",
+  "en": "Against many hand cannoneers, the Templar player switches to mass condottieri with lots of gold and barracks, plus archers; cavalry is used to snipe springalds.",
+  "tags": [
+   "templiers",
+   "condottiere",
+   "couleuvrinier",
+   "baliste",
+   "sengoku"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ }
+]

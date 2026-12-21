@@ -1,0 +1,1335 @@
+[
+ {
+  "video": "ApqhJZZcNAw",
+  "channel": "Mao Mao",
+  "kind": "plan",
+  "title": "Héritage de Zhu Xi : masse de cavaliers à l'âge II",
+  "context": "Héritage de Zhu Xi contre Ordre du Dragon, âge II, juil. 2026 (partiel)",
+  "steps": [
+   "Construire l'écurie dès l'arrivée à l'âge II et produire des cavaliers sans arrêt",
+   "Faire superviser la production par un fonctionnaire impérial pour sortir les cavaliers plus vite",
+   "Prendre +1 armure à distance à la forge avant de plonger",
+   "Entrer dans la base et brûler les bâtiments avec les cavaliers, sans bélier, tant que l'adversaire n'a pas de lanciers",
+   "Savoir que le plan vit de la chasse : il s'essouffle quand la nourriture de la carte est finie"
+  ],
+  "fr": "Avec l'Héritage de Zhu Xi, une écurie supervisée permet d'aligner très vite une quinzaine de cavaliers à l'âge II. Contre un adversaire sans lanciers, ils brûlent la base sans bélier, mais le plan s'essouffle quand la nourriture de chasse s'épuise.",
+  "en": "As Zhu Xi's Legacy, a supervised stable can field about fifteen horsemen very fast in the Feudal Age. Against an opponent without spearmen they burn the base without a ram, but the plan runs dry once hunt food is gone.",
+  "tags": [
+   "héritage de zhu xi",
+   "cavalier",
+   "fonctionnaire impérial",
+   "écurie",
+   "raid"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "ApqhJZZcNAw",
+  "channel": "Mao Mao",
+  "kind": "counter",
+  "title": "Ordre du Dragon contre la masse de cavaliers de Zhu Xi",
+  "context": "Ordre du Dragon contre Héritage de Zhu Xi, âge II-III, juil. 2026",
+  "steps": [
+   "Sortir des lanciers dès que les cavaliers apparaissent : ceux de l'Ordre du Dragon sont parmi les meilleurs du jeu",
+   "Renforcer l'avant-poste et le réparer pour qu'il ne tombe pas sans bélier",
+   "Ajouter des archers, bonne unité défensive",
+   "Contre les chevaliers qui suivent, garder beaucoup de lanciers ; contre les arbalétriers à répétition (Chu Ko Nu), envoyer des cavaliers"
+  ],
+  "fr": "Contre une vague de cavaliers de Zhu Xi, quelques lanciers de l'Ordre du Dragon suffisent à gagner le combat ; se défendre sans lanciers est risqué. Plus tard, lanciers contre chevaliers et cavaliers contre arbalétriers à répétition font une composition redoutable.",
+  "en": "Against a wave of Zhu Xi horsemen, a few Order of the Dragon spearmen win the fight; defending without spearmen is risky. Later, spearmen against knights and horsemen against repeating crossbowmen make a deadly mix.",
+  "tags": [
+   "ordre du dragon",
+   "lancier",
+   "cavalier",
+   "chu ko nu",
+   "archer"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "ApqhJZZcNAw",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Ordre du Dragon : abriter toute l'économie",
+  "context": "Ordre du Dragon, âge II-III, juil. 2026",
+  "steps": [],
+  "fr": "L'Ordre du Dragon a moins de villageois que les autres civilisations : quelques tours ou bâtiments de garnison suffisent pour mettre toute l'économie à l'abri pendant un raid.",
+  "en": "The Order of the Dragon has fewer villagers than other civilizations: a few towers or garrison buildings are enough to shelter the whole economy during a raid.",
+  "tags": [
+   "ordre du dragon",
+   "garnison",
+   "raid",
+   "tour"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "ApqhJZZcNAw",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Ordre du Dragon : hommes d'armes en masse avec le Palais du Burgrave",
+  "context": "Ordre du Dragon, âge III, juil. 2026",
+  "steps": [],
+  "fr": "Avec le Palais du Burgrave, les hommes d'armes de l'Ordre du Dragon deviennent bon marché. On peut en produire en continu quelle que soit l'armée adverse : leur nombre et leur qualité suffisent.",
+  "en": "With the Palace of the Burgrave, Order of the Dragon men-at-arms become cheap. You can produce them nonstop whatever the enemy army: their numbers and quality are enough.",
+  "tags": [
+   "ordre du dragon",
+   "homme d'armes",
+   "palais du burgrave"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "ApqhJZZcNAw",
+  "channel": "Mao Mao",
+  "kind": "reflex",
+  "title": "Contre Zhu Xi ou les Chinois : raider autour des greniers",
+  "context": "Ordre du Dragon contre Héritage de Zhu Xi, âge III-IV, juil. 2026",
+  "steps": [],
+  "fr": "Contre les Chinois ou l'Héritage de Zhu Xi, toute la nourriture est regroupée autour des greniers. Quand tu cherches un raid, va directement aux champs autour des greniers : les villageois y sont tous au même endroit.",
+  "en": "Against the Chinese or Zhu Xi's Legacy, all food is grouped around granaries. When you look for a raid, go straight to the farms around the granaries: the villagers are all in one place.",
+  "tags": [
+   "héritage de zhu xi",
+   "chinois",
+   "grenier",
+   "raid",
+   "cavalier"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "ApqhJZZcNAw",
+  "channel": "Mao Mao",
+  "kind": "plan",
+  "title": "Carte pauvre en or : reliques et une seule ligne d'unités en âge IV",
+  "context": "Général, carte Sunken Lands, âge III-IV, juil. 2026",
+  "steps": [
+   "Ramasser les reliques tôt : sur une carte pauvre en or elles valent cher en fin de partie",
+   "En âge IV, choisir une ligne d'unités et lui donner toutes les améliorations au lieu de tout améliorer",
+   "Quand l'or va manquer, préférer les archers d'élite avec les flèches incendiaires",
+   "Protéger la dernière mine d'or avec un donjon ou un avant-poste"
+  ],
+  "fr": "Sur une carte où l'or s'épuise vite, les reliques font la différence et il faut s'engager sur une seule unité pour en payer les améliorations. Les archers avec flèches incendiaires restent la meilleure armée quand l'or est fini.",
+  "en": "On a map where gold runs out fast, relics make the difference and you must commit to one unit line to afford its upgrades. Archers with incendiary arrows remain the best army once gold is gone.",
+  "tags": [
+   "or",
+   "relique",
+   "archer",
+   "flèches incendiaires",
+   "âge IV"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "ApqhJZZcNAw",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Contre un joueur qui s'enferme : prendre les sites sacrés",
+  "context": "Général, âge III, juil. 2026",
+  "steps": [],
+  "fr": "Quand l'adversaire joue en tortue derrière ses défenses, capture les sites sacrés : il doit sortir pour les reprendre, sinon il perd la partie au temps.",
+  "en": "When the opponent turtles behind defenses, capture the sacred sites: he must come out to retake them or lose on the timer.",
+  "tags": [
+   "site sacré",
+   "tortue",
+   "pression"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Ws77RC5pHR0",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Roi de la colline : Délhi peut prendre le site sacré à l'âge II",
+  "context": "Délhi, âge II, carte King of the Hill, oct. 2026",
+  "steps": [],
+  "fr": "Sur King of the Hill, Délhi capture le site sacré central dès l'âge II avec ses érudits et peut viser une victoire par site sacré. Revers : un seul site pour le revenu, et passer à l'âge III en réduisant l'armée peut laisser l'adversaire reprendre le site.",
+  "en": "On King of the Hill, Delhi captures the central sacred site in the Feudal Age with its scholars and can aim for a sacred site victory. Downside: only one site for income, and aging up while cutting the army can let the opponent retake it.",
+  "tags": [
+   "délhi",
+   "site sacré",
+   "érudit",
+   "king of the hill"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Ws77RC5pHR0",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Chinois : retirer et soigner les chevaliers blessés",
+  "context": "Chinois contre Délhi, âge II-III, oct. 2026",
+  "steps": [],
+  "fr": "Plutôt que de perdre des chevaliers (lancers) à moitié morts, retire-les du combat pour les soigner puis renvoie-les. Ne perdre presque aucun cavalier finit par donner une armée bien plus grosse que celle de l'adversaire.",
+  "en": "Instead of losing half-dead lancers, pull them out of the fight to heal and send them back. Losing almost no cavalry ends up giving a much bigger army than the opponent's.",
+  "tags": [
+   "chinois",
+   "chevalier",
+   "micro",
+   "soin"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "Ws77RC5pHR0",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Délhi : Tour de la Victoire contre la cavalerie",
+  "context": "Délhi contre Chinois, âge II-III, oct. 2026",
+  "steps": [],
+  "fr": "La Tour de la Victoire donne de la vitesse d'attaque à l'infanterie de Délhi : les lanciers frappent plus vite et tiennent mieux contre les chevaliers.",
+  "en": "The Tower of Victory gives Delhi infantry attack speed: spearmen hit faster and hold better against knights.",
+  "tags": [
+   "délhi",
+   "tour de la victoire",
+   "lancier",
+   "chevalier"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "Ws77RC5pHR0",
+  "channel": "Mao Mao",
+  "kind": "counter",
+  "title": "Chinois contre arbalétriers et lanciers : archers et nids d'abeilles",
+  "context": "Chinois contre Délhi, âge III, oct. 2026",
+  "steps": [
+   "Passer aux archers, la meilleure unité contre une armée d'arbalétriers et de lanciers",
+   "Ajouter des nids d'abeilles, qui détruisent ce genre d'armée",
+   "Garder quelques chevaliers pour finir et harceler",
+   "Sans ligne de front, ne pas engager sous un donjon adverse"
+  ],
+  "fr": "Contre une masse d'arbalétriers et de lanciers de Délhi, les Chinois passent aux archers et aux nids d'abeilles. Sans unités de front, l'armée fond vite si l'on force le combat.",
+  "en": "Against a mass of Delhi crossbowmen and spearmen, the Chinese switch to archers and Nest of Bees. Without frontline units, the army melts fast if you force the fight.",
+  "tags": [
+   "chinois",
+   "archer",
+   "nid d'abeilles",
+   "arbalétrier",
+   "lancier"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Ws77RC5pHR0",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Chinois : Porte de la Grande Muraille sur un goulet",
+  "context": "Chinois contre Délhi, âge III-IV, oct. 2026",
+  "steps": [],
+  "fr": "La Porte de la Grande Muraille avec un donjon à côté ferme un goulet et se répare au bois. Elle est difficile à poser faute de place : construis-la hors de portée des défenses adverses.",
+  "en": "The Great Wall Gatehouse with a keep next to it closes a choke point and is repaired with wood. It is hard to place for lack of space: build it out of range of enemy defenses.",
+  "tags": [
+   "chinois",
+   "porte de la grande muraille",
+   "donjon",
+   "goulet"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "Ws77RC5pHR0",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Délhi : Ghazi Raiders en âge IV",
+  "context": "Délhi contre Chinois, âge IV, oct. 2026",
+  "steps": [],
+  "fr": "En âge IV, passer aux Ghazi Raiders a renversé la partie : ils tuent les trébuchets et les nids d'abeilles, tiennent face aux gardes du palais et raident les villageois.",
+  "en": "In the Imperial Age, switching to Ghazi Raiders turned the game: they kill trebuchets and Nest of Bees, hold against palace guards and raid villagers.",
+  "tags": [
+   "délhi",
+   "ghazi raider",
+   "nid d'abeilles",
+   "trébuchet"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Ws77RC5pHR0",
+  "channel": "Mao Mao",
+  "kind": "reflex",
+  "title": "Contre les Chinois : frapper les champs autour des greniers",
+  "context": "Délhi contre Chinois, âge IV, oct. 2026",
+  "steps": [],
+  "fr": "Contre les Chinois, combattre près des greniers coupe presque toute leur nourriture : les champs tombent, les villageois s'arrêtent et les renforts ne suivent plus.",
+  "en": "Against the Chinese, fighting near the granaries cuts almost all their food: farms fall, villagers go idle and reinforcements stop.",
+  "tags": [
+   "chinois",
+   "grenier",
+   "raid",
+   "nourriture"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Ws77RC5pHR0",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Âge IV : attendre une masse d'unités fortes avant d'engager",
+  "context": "Général, âge IV, oct. 2026",
+  "steps": [],
+  "fr": "Au début de l'âge IV, attends d'avoir une grosse masse d'unités premium (par exemple 30 à 40 couleuvriniers) avant d'attaquer : à ce nombre elles sont presque impossibles à arrêter.",
+  "en": "Early in the Imperial Age, wait until you have a big mass of premium units (for example 30 to 40 handcannoneers) before attacking: at that number they are nearly unstoppable.",
+  "tags": [
+   "âge IV",
+   "couleuvrinier",
+   "timing"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Ws77RC5pHR0",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Pendant une grosse bataille, envoyer un cavalier harceler",
+  "context": "Général, âge III, oct. 2026",
+  "steps": [],
+  "fr": "Pendant qu'une grosse bataille attire l'attention, envoie un seul cavalier dans la base adverse : il tue des villageois que l'adversaire ne voit pas.",
+  "en": "While a big battle draws attention, send a single horseman into the enemy base: it kills villagers the opponent doesn't see.",
+  "tags": [
+   "raid",
+   "multitâche",
+   "cavalier"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "ScvT57FkdYs",
+  "channel": "Mao Mao",
+  "kind": "counter",
+  "title": "Ayyoubides contre Vikings : cavalerie à distance",
+  "context": "Ayyoubides contre Vikings, âge II-III, nov. 2026",
+  "steps": [
+   "Ouvrir sur une écurie et des Desert Raiders pour tenir la carte",
+   "Faire reculer les raiders face aux berserkers et tirer à distance",
+   "Soigner les raiders avec les derviches et ne pas perdre de derviche",
+   "Si les Vikings font beaucoup d'archers, passer aux cavaliers"
+  ],
+  "fr": "Contre les Vikings, les unités montées qui tirent en reculant gagnent face aux berserkers. Les Desert Raiders sont polyvalents ; si l'adversaire passe aux archers, les cavaliers prennent le relais.",
+  "en": "Against the Vikings, mounted units that shoot while retreating beat berserkers. Desert Raiders are versatile; if the opponent switches to archers, horsemen take over.",
+  "tags": [
+   "ayyoubides",
+   "desert raider",
+   "derviche",
+   "berserker",
+   "cavalier"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "ScvT57FkdYs",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Vikings : bosquets sacrés sur les sites sacrés",
+  "context": "Vikings contre Ayyoubides, âge II-III, nov. 2026",
+  "steps": [],
+  "fr": "Poser les bosquets sacrés sur les sites sacrés et près des reliques oblige l'adversaire à venir avec des unités pour les prendre : il ne peut plus ramasser les reliques tranquillement avec ses moines.",
+  "en": "Placing sacred groves on sacred sites and near relics forces the opponent to bring units to take them: he can no longer collect relics quietly with his monks.",
+  "tags": [
+   "vikings",
+   "bosquet sacré",
+   "relique",
+   "site sacré"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "ScvT57FkdYs",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Vikings : mélanger hirdmen et berserkers",
+  "context": "Vikings contre Ayyoubides, âge III-IV, nov. 2026",
+  "steps": [],
+  "fr": "Hirdmen et berserkers se ressemblent : mélangés, ils empêchent l'adversaire de cibler les berserkers, et il doit se contenter d'un ordre d'attaque général. Les hirdmen d'élite poussent même sous les donjons.",
+  "en": "Hirdmen and berserkers look alike: mixed together, they stop the opponent from targeting the berserkers, and he has to settle for an attack-move. Elite hirdmen even push under keeps.",
+  "tags": [
+   "vikings",
+   "hirdman",
+   "berserker"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "ScvT57FkdYs",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Carte sans commerce : tenir l'or central avec des donjons",
+  "context": "Ayyoubides contre Vikings, âge III-IV, nov. 2026",
+  "steps": [],
+  "fr": "Sur une carte sans poste de commerce, les grosses mines d'or du centre décident la fin de partie. Un donjon posé dessus protège tes mineurs ; si tu perds ton or, tu ne peux plus faire de couleuvriniers ni d'engins de siège.",
+  "en": "On a map without trade posts, the big central gold mines decide the late game. A keep placed on them protects your miners; lose your gold and you can no longer make handcannoneers or siege.",
+  "tags": [
+   "donjon",
+   "or",
+   "couleuvrinier",
+   "fin de partie"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "ScvT57FkdYs",
+  "channel": "Mao Mao",
+  "kind": "reflex",
+  "title": "Raser les camps de mineurs adverses",
+  "context": "Général, âge III, nov. 2026",
+  "steps": [],
+  "fr": "Quand ta cavalerie passe près d'une mine adverse, détruis le camp de mineurs : les villageois doivent alors marcher jusqu'au centre-ville ou au dépôt le plus proche, ce qui ralentit leur récolte.",
+  "en": "When your cavalry passes an enemy mine, destroy the mining camp: villagers then have to walk to the town center or nearest drop-off, slowing their gathering.",
+  "tags": [
+   "raid",
+   "camp de mineurs",
+   "économie"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "934hjHUUtQM",
+  "channel": "Mao Mao",
+  "kind": "reflex",
+  "title": "Compter les villageois qui construisent le monument",
+  "context": "Général, âge I-II, juil. 2026",
+  "steps": [],
+  "fr": "Regarde combien de villageois construisent le monument de l'adversaire : un seul villageois annonce souvent un âge III rapide, plusieurs (quatre ou plus) annoncent plutôt un jeu à l'âge II.",
+  "en": "Check how many villagers build the opponent's landmark: a single villager often means a fast Castle Age, several (four or more) rather mean a Feudal Age game.",
+  "tags": [
+   "éclaireur",
+   "monument",
+   "âge III rapide"
+  ],
+  "level": "mid",
+  "verif": "douteux"
+ },
+ {
+  "video": "934hjHUUtQM",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Âge III un peu plus tard mais avec une économie",
+  "context": "Général, âge II-III, juil. 2026",
+  "steps": [],
+  "fr": "Un âge III très rapide laisse une économie faible et une ou deux unités. Le retarder un peu pour prendre les améliorations économiques et les premières fermes rend l'âge III bien plus fort.",
+  "en": "A very fast Castle Age leaves a weak economy and one or two units. Delaying it slightly to get economic upgrades and first farms makes the Castle Age much stronger.",
+  "tags": [
+   "âge III rapide",
+   "économie",
+   "ferme"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "934hjHUUtQM",
+  "channel": "Mao Mao",
+  "kind": "reflex",
+  "title": "Contre les Templiers : chasser les pèlerins",
+  "context": "Japonais contre Templiers, âge II-III, juil. 2026",
+  "steps": [],
+  "fr": "Contre les Templiers, envoie un cavalier ou des unités rapides sur le trajet des pèlerins : chaque pèlerin tué est de l'or que le Templier ne touche pas. C'est la cible la plus sûre quand sa base est fermée.",
+  "en": "Against the Templars, send a horseman or fast units on the pilgrims' path: each pilgrim killed is gold the Templar never gets. It is the safest target when his base is walled.",
+  "tags": [
+   "templiers",
+   "pèlerin",
+   "raid",
+   "onna-bugeisha"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "934hjHUUtQM",
+  "channel": "Mao Mao",
+  "kind": "counter",
+  "title": "Japonais contre lanciers lourds : unités qui tirent en reculant",
+  "context": "Japonais contre Templiers, âge III, juil. 2026",
+  "steps": [
+   "Ne pas répondre aux lanciers lourds par des chevaliers",
+   "Faire des onna-bugeisha, unité unique japonaise",
+   "Ou faire des onna-musha et les faire reculer en tirant"
+  ],
+  "fr": "Quand le Templier sort beaucoup de lanciers lourds, le Japonais évite la cavalerie de mêlée et passe aux onna-bugeisha, ou aux onna-musha à condition de les faire reculer en permanence.",
+  "en": "When the Templar makes many heavy spearmen, the Japanese avoids melee cavalry and goes onna-bugeisha, or onna-musha as long as they keep kiting.",
+  "tags": [
+   "japonais",
+   "onna-bugeisha",
+   "onna-musha",
+   "lancier lourd",
+   "templiers"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "934hjHUUtQM",
+  "channel": "Mao Mao",
+  "kind": "reflex",
+  "title": "Templiers contre onna-bugeisha : forteresse et défenses",
+  "context": "Templiers contre Japonais, âge III, juil. 2026",
+  "steps": [],
+  "fr": "Les onna-bugeisha n'ont pas d'armure à distance : une forteresse ou des tours les repoussent. Les condottieri, eux, perdent contre elles ; finis la forteresse avec assez de villageois même sous la pression.",
+  "en": "Onna-bugeisha have no ranged armor: a fortress or towers push them back. Condottieri, on the other hand, lose to them; finish the fortress with enough villagers even under pressure.",
+  "tags": [
+   "templiers",
+   "onna-bugeisha",
+   "forteresse",
+   "condottiere"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "934hjHUUtQM",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Murs de pierre autour d'un site sacré",
+  "context": "Général, âge III, juil. 2026",
+  "steps": [],
+  "fr": "Un site sacré entouré de murs de pierre (avec une forteresse ou un donjon à côté) devient presque impossible à neutraliser pour l'adversaire.",
+  "en": "A sacred site surrounded by stone walls (with a fortress or keep next to it) becomes nearly impossible for the opponent to decapture.",
+  "tags": [
+   "site sacré",
+   "mur de pierre",
+   "forteresse"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "934hjHUUtQM",
+  "channel": "Mao Mao",
+  "kind": "plan",
+  "title": "Japonais : samouraïs et raid d'onna-bugeisha en âge IV",
+  "context": "Japonais contre Templiers, âge IV, juil. 2026",
+  "steps": [
+   "Mettre les samouraïs, meilleure infanterie de mêlée, en première ligne",
+   "Ajouter des canons et des springalds contre les forteresses",
+   "Pendant le gros combat, envoyer les onna-bugeisha raser les champs et occuper l'économie adverse"
+  ],
+  "fr": "Le Japonais a gagné le combat d'infanterie de fin de partie avec des samouraïs devant, du siège contre les forteresses et un raid d'onna-bugeisha qui a bloqué l'économie adverse en même temps.",
+  "en": "The Japanese won the late infantry fight with samurai in front, siege against fortresses, and an onna-bugeisha raid that stalled the enemy economy at the same time.",
+  "tags": [
+   "japonais",
+   "samouraï",
+   "onna-bugeisha",
+   "springald",
+   "raid"
+  ],
+  "level": "high",
+  "verif": "corrige"
+ },
+ {
+  "video": "idZpPKjuO9c",
+  "channel": "Mao Mao",
+  "kind": "plan",
+  "title": "Ordre du Dragon contre deux centres-villes : âge III rapide et reliques",
+  "context": "Ordre du Dragon contre Lancastre, âge II-III, nov. 2026",
+  "steps": [
+   "Si l'adversaire part sur deux centres-villes, viser un âge III rapide (cathédrale de Regnitz) plutôt qu'une attaque",
+   "Récolter surtout nourriture et or ; peu de bois au début",
+   "Ne pas prendre la brouette avant l'âge III pour ne pas retarder le passage",
+   "Sortir quelques chevaliers dorés pour tenir la carte",
+   "Sortir les prélats tout de suite et ramener au moins quatre reliques, car on reste sur un seul centre-ville"
+  ],
+  "fr": "Contre un boom à deux centres-villes, l'Ordre du Dragon prend l'âge III vite et rafle les reliques : un adversaire à deux centres-villes sans reliques est en difficulté. Chaque détour (bois inutile, brouette) retarde la prise des reliques.",
+  "en": "Against a two town center boom, the Order of the Dragon goes Castle fast and grabs the relics: a two town center opponent without relics is in trouble. Every detour (useless wood, wheelbarrow) delays the relics.",
+  "tags": [
+   "ordre du dragon",
+   "âge III rapide",
+   "relique",
+   "chevalier doré",
+   "regnitz"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "idZpPKjuO9c",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Choisir un plan et l'exécuter à fond",
+  "context": "Général, âge I-III, nov. 2026",
+  "steps": [],
+  "fr": "Faire deux choses à moitié (âge III rapide et améliorations économiques en même temps) donne un résultat moyen partout. Si tu vises l'âge III et que l'adversaire ne fait pas d'unités, vas-y le plus vite possible.",
+  "en": "Doing two things halfway (fast Castle and economic upgrades at once) gives an average result everywhere. If you aim for Castle and the opponent makes no units, get there as fast as possible.",
+  "tags": [
+   "âge III rapide",
+   "plan",
+   "macro"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "idZpPKjuO9c",
+  "channel": "Mao Mao",
+  "kind": "reflex",
+  "title": "Contre l'Ordre du Dragon à cinq reliques : attaquer tout de suite",
+  "context": "Lancastre contre Ordre du Dragon, âge III, nov. 2026",
+  "steps": [],
+  "fr": "Si l'Ordre du Dragon a pris cinq reliques, tu ne gagneras pas la fin de partie : mets tout dans l'armée et pousse immédiatement, par exemple avec hobelars et arbalétriers ou des lanciers contre ses chevaliers.",
+  "en": "If the Order of the Dragon has five relics, you won't win the late game: put everything into army and push immediately, for example with hobelars and crossbowmen or spearmen against his knights.",
+  "tags": [
+   "lancastre",
+   "ordre du dragon",
+   "relique",
+   "hobelar",
+   "arbalétrier"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "idZpPKjuO9c",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Savoir si l'adversaire a des unités avant de prendre la chasse",
+  "context": "Général, âge I-II, nov. 2026",
+  "steps": [],
+  "fr": "Garde ton éclaireur en vie pour savoir si l'adversaire a des unités. S'il n'en a pas, prends les cerfs sans crainte au lieu de faire des champs trop tôt : tu reviendras aux moutons de la base si on te chasse.",
+  "en": "Keep your scout alive to know whether the opponent has units. If he doesn't, take the deer without fear instead of farming too early: you can return to base sheep if pushed off.",
+  "tags": [
+   "éclaireur",
+   "cerf",
+   "ferme",
+   "information"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "idZpPKjuO9c",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Après une bataille gagnée, pousser tout de suite",
+  "context": "Général, âge III-IV, nov. 2026",
+  "steps": [],
+  "fr": "Quand tu gagnes un gros combat avec une armée bien plus grande, avance immédiatement sur les bâtiments adverses : attendre laisse à l'adversaire le temps de reconstruire une armée.",
+  "en": "When you win a big fight with a much larger army, move on the enemy buildings immediately: waiting gives the opponent time to rebuild an army.",
+  "tags": [
+   "timing",
+   "attaque",
+   "fin de partie"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "idZpPKjuO9c",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Ordre du Dragon : couleuvriniers et cavaliers sans améliorations",
+  "context": "Ordre du Dragon, âge III-IV, nov. 2026",
+  "steps": [],
+  "fr": "Beaucoup de joueurs de l'Ordre du Dragon jouent couleuvriniers et cavaliers : les couleuvriniers dorés sont très forts sans avoir besoin d'améliorations à la forge. Les hommes d'armes, avec leurs torches, rasent vite les bâtiments.",
+  "en": "Many Order of the Dragon players go handcannoneers and horsemen: gilded handcannoneers are very strong without needing blacksmith upgrades. Men-at-arms, with their torches, quickly burn buildings.",
+  "tags": [
+   "ordre du dragon",
+   "couleuvrinier",
+   "cavalier",
+   "homme d'armes"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "idZpPKjuO9c",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Âge IV : enchaîner les améliorations premium",
+  "context": "Général, âge IV, nov. 2026",
+  "steps": [],
+  "fr": "En âge IV, lance tout de suite les grosses améliorations (flèches incendiaires, armures, etc.) : elles sont longues, et la fin de partie se gagne par petits avantages accumulés.",
+  "en": "In the Imperial Age, start the big upgrades (incendiary arrows, armor, etc.) right away: they take long, and the late game is won through small accumulated edges.",
+  "tags": [
+   "âge IV",
+   "amélioration",
+   "flèches incendiaires"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "idZpPKjuO9c",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Bas niveau : rester agressif",
+  "context": "Général, âge II, nov. 2026",
+  "steps": [],
+  "fr": "L'âge III rapide et les deux centres-villes demandent beaucoup de précision. Pour progresser au classement, beaucoup conseillent de jouer agressif à l'âge II jusqu'à Conquérant.",
+  "en": "Fast Castle and two town centers demand a lot of precision. To climb the ladder, many advise playing aggressive in the Feudal Age until Conqueror.",
+  "tags": [
+   "classement",
+   "agression",
+   "âge II"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "RGFGCLhcnWs",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Français : deux façons de jouer l'âge II",
+  "context": "Français, âge II, sept. 2026",
+  "steps": [],
+  "fr": "Le Français joue souvent deux écuries (et parfois un champ de tir) pour que les chevaliers tuent tout, ou une écurie et deux champs de tir pour une masse d'archers soutenue par quelques chevaliers. Voir quels bâtiments il pose dit quoi produire.",
+  "en": "The French often play two stables (sometimes plus a range) so knights kill everything, or one stable and two ranges for an archer mass backed by a few knights. Seeing which buildings he places tells you what to make.",
+  "tags": [
+   "français",
+   "chevalier",
+   "archer",
+   "âge II",
+   "éclaireur"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "RGFGCLhcnWs",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Snake River : un seul navire pour refuser l'or et la chasse",
+  "context": "Français contre Japonais, âge II, carte Snake River, sept. 2026",
+  "steps": [],
+  "fr": "Sur Snake River, l'or avancé est au bord de l'eau : une galère suffit à tuer les mineurs, refuser les cerfs et couler les bateaux de pêche. Garde un œil sur l'eau ou réponds avec ton propre navire.",
+  "en": "On Snake River, the forward gold sits by the water: one galley is enough to kill miners, deny deer and sink fishing boats. Watch the water or answer with your own ship.",
+  "tags": [
+   "snake river",
+   "galère",
+   "navire",
+   "or"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "RGFGCLhcnWs",
+  "channel": "Mao Mao",
+  "kind": "reflex",
+  "title": "Français contre samouraïs montés : ne pas engager à nombre égal",
+  "context": "Français contre Japonais, âge II-III, sept. 2026",
+  "steps": [],
+  "fr": "Les samouraïs montés japonais font plus de dégâts que les chevaliers français et ont une armure qui dévie des coups. À nombre égal, ne prends pas le combat : recule, attends tes améliorations et combats sous un donjon.",
+  "en": "Japanese mounted samurai deal more damage than French knights and have deflective armor. At equal numbers, don't take the fight: pull back, wait for your upgrades and fight under a keep.",
+  "tags": [
+   "français",
+   "japonais",
+   "samouraï monté",
+   "chevalier"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "RGFGCLhcnWs",
+  "channel": "Mao Mao",
+  "kind": "reflex",
+  "title": "Quand on te raide, contre-attaquer",
+  "context": "Général, âge II, sept. 2026",
+  "steps": [],
+  "fr": "Quand l'adversaire raide ta base, répondre par une attaque chez lui est souvent la meilleure défense : vise ce qui lui fait le plus mal, par exemple sa seule mine d'or.",
+  "en": "When the opponent raids your base, answering with an attack on his is often the best defense: target what hurts most, for example his only gold mine.",
+  "tags": [
+   "raid",
+   "contre-attaque",
+   "or"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "RGFGCLhcnWs",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Français : Palais rouge contre donjons",
+  "context": "Français contre Japonais, âge IV, sept. 2026",
+  "steps": [],
+  "fr": "Le Palais rouge tire très fort et peut abattre un donjon ou un château voisin, d'autant plus si l'on y met des villageois en garnison. Construis-le avec beaucoup de villageois et protège-le pendant la construction.",
+  "en": "The Red Palace hits very hard and can take down a nearby keep or castle, especially with villagers garrisoned. Build it with many villagers and protect it while it goes up.",
+  "tags": [
+   "français",
+   "palais rouge",
+   "donjon",
+   "garnison"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "RGFGCLhcnWs",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Arbalétriers français : beaucoup d'armure de mêlée",
+  "context": "Français, âge III, sept. 2026",
+  "steps": [],
+  "fr": "Les arbalétriers uniques des Français ont une amélioration qui leur donne beaucoup d'armure de mêlée : ce sont parmi les meilleurs arbalétriers du jeu, à ajouter dès que possible.",
+  "en": "French unique crossbowmen have an upgrade that gives them a lot of melee armor: among the best crossbowmen in the game, add them as soon as possible.",
+  "tags": [
+   "français",
+   "arbalétrier",
+   "armure"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "g34wnwPRdyQ",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Templiers : lanciers lourds surtout contre chevaliers et archers",
+  "context": "Templiers, âge II-III, juin 2026",
+  "steps": [],
+  "fr": "Les lanciers lourds templiers ne font pas de miracle contre des chevaliers seuls, mais ils sont excellents contre chevaliers et archers mélangés : l'adversaire se retrouve avec trop peu de chevaliers et une masse d'archers qui sert peu.",
+  "en": "Templar heavy spearmen do no miracles against knights alone, but they are excellent against mixed knights and archers: the opponent ends up with too few knights and a mass of archers that does little.",
+  "tags": [
+   "templiers",
+   "lancier lourd",
+   "chevalier",
+   "archer"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "g34wnwPRdyQ",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Ottomans : un âge II long joue pour eux",
+  "context": "Ottomans, âge II, juin 2026",
+  "steps": [],
+  "fr": "Les écoles militaires ottomanes produisent des unités gratuites et permettent d'en poser une de plus : plus l'âge II dure, plus l'Ottoman en profite. Sipahis et mamelouks donnent de bonnes raisons de se battre à cet âge.",
+  "en": "Ottoman military schools produce free units and let you add another one: the longer the Feudal Age lasts, the more the Ottoman benefits. Sipahis and mamluks give good reasons to fight in that age.",
+  "tags": [
+   "ottomans",
+   "école militaire",
+   "sipahi"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "g34wnwPRdyQ",
+  "channel": "Mao Mao",
+  "kind": "plan",
+  "title": "Templiers : forteresses jusqu'à un âge IV rapide",
+  "context": "Templiers contre Ottomans, âge II-IV, juin 2026",
+  "steps": [
+   "Poser le deuxième centre-ville près de la pierre",
+   "Bâtir une forteresse qui protège l'or, le bois et le trajet des pèlerins",
+   "Enchaîner les forteresses avec la pierre, sans presque produire d'unités",
+   "Protéger un site sacré par une forteresse et un mur pour que les pèlerins rapportent en sécurité",
+   "Passer à l'âge IV vite, puis République de Venise pour les condottieri"
+  ],
+  "fr": "Le Templier s'entoure de forteresses qui défendent et rapportent en même temps, et file vers l'âge IV presque sans armée. L'adversaire ne trouve plus où attaquer.",
+  "en": "The Templar surrounds himself with fortresses that both defend and bring income, and rushes Imperial with almost no army. The opponent finds nowhere to attack.",
+  "tags": [
+   "templiers",
+   "forteresse",
+   "pierre",
+   "pèlerin",
+   "âge IV rapide"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "g34wnwPRdyQ",
+  "channel": "Mao Mao",
+  "kind": "counter",
+  "title": "Ottomans contre condottieri : arbalétriers, pas janissaires",
+  "context": "Ottomans contre Templiers, âge III-IV, juin 2026",
+  "steps": [
+   "Ne pas produire de janissaires : les condottieri prennent moins de dégâts de la poudre et ont un bonus contre elle",
+   "Faire des arbalétriers, la réponse à cette infanterie lourde de mêlée",
+   "Garder les engins de siège derrière : les condottieri ont aussi un bonus contre le siège et courent vite"
+  ],
+  "fr": "Les condottieri ont un bonus contre les unités à poudre et le siège, et prennent moins de dégâts de la poudre : les janissaires leur font très peu. Contre eux, l'Ottoman doit passer aux arbalétriers.",
+  "en": "Condottieri have a bonus against gunpowder units and siege, and take less gunpowder damage: janissaries barely hurt them. Against them, the Ottoman must switch to crossbowmen.",
+  "tags": [
+   "ottomans",
+   "condottiere",
+   "janissaire",
+   "arbalétrier"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "g34wnwPRdyQ",
+  "channel": "Mao Mao",
+  "kind": "counter",
+  "title": "Templiers contre Ottomans : condottieri contre janissaires et siège",
+  "context": "Templiers contre Ottomans, âge III-IV, juin 2026",
+  "steps": [
+   "Prendre la République de Venise pour débloquer les condottieri",
+   "Multiplier les casernes et produire les condottieri en masse",
+   "Les envoyer sur les janissaires et les engins de siège, qu'ils détruisent",
+   "Utiliser leur vitesse pour attraper les springalds"
+  ],
+  "fr": "Les condottieri répondent à la fois aux janissaires et au siège ottomans, ce qui en fait une bonne stratégie contre les Ottomans. Rapides pour de l'infanterie, ils rattrapent les engins.",
+  "en": "Condottieri answer both Ottoman janissaries and siege, making them a good strategy against the Ottomans. Fast for infantry, they catch siege engines.",
+  "tags": [
+   "templiers",
+   "condottiere",
+   "janissaire",
+   "république de venise"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "g34wnwPRdyQ",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Béliers à l'âge II : risqué",
+  "context": "Général, âge II, juin 2026",
+  "steps": [],
+  "fr": "Depuis leur affaiblissement, les béliers à l'âge II coûtent cher et meurent vite, surtout s'il y a des cavaliers en face : l'attaque de centre-ville à l'âge II est devenue rare.",
+  "en": "Since their nerf, Feudal Age rams are expensive and die quickly, especially against horsemen: Feudal town center attacks have become rare.",
+  "tags": [
+   "bélier",
+   "âge II",
+   "cavalier"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "g5-aMG9x304",
+  "channel": "Mao Mao",
+  "kind": "build",
+  "title": "Ottomans contre Anglais : pas d'école militaire à l'âge I",
+  "context": "Ottomans contre Anglais, âge I-II, sept. 2026 (partiel)",
+  "steps": [
+   "Ouvrir avec un villageois à la pierre, un à l'or, trois au bois",
+   "Ne pas poser d'école militaire à l'âge I : les lanciers n'ont rien à faire contre les arcs anglais",
+   "Passer à l'âge II, puis poser les écoles militaires",
+   "À l'âge II, on a déjà de quoi en poser une autre"
+  ],
+  "fr": "Les Ottomans peuvent agresser presque toutes les civilisations à l'âge I, mais pas les Anglais. Mieux vaut passer à l'âge II et poser les écoles militaires ensuite.",
+  "en": "The Ottomans can harass almost every civilization in the Dark Age, but not the English. Better to age up and place military schools afterwards.",
+  "tags": [
+   "ottomans",
+   "anglais",
+   "école militaire",
+   "ouverture"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "g5-aMG9x304",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Anglais contre Ottomans : hommes d'armes à l'âge I",
+  "context": "Anglais contre Ottomans, âge I, sept. 2026",
+  "steps": [],
+  "fr": "Contre un Ottoman qui pose son école militaire très tôt, une caserne et trois hommes d'armes à l'âge I battent ses lanciers et l'enferment dans sa base.",
+  "en": "Against an Ottoman who places his military school very early, a barracks and three men-at-arms in the Dark Age beat his spearmen and lock him in his base.",
+  "tags": [
+   "anglais",
+   "homme d'armes",
+   "ottomans",
+   "âge I"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "g5-aMG9x304",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Anglais : champs à la maison, sauf double troupeau de cerfs",
+  "context": "Anglais, âge II, sept. 2026",
+  "steps": [],
+  "fr": "Les fermes anglaises sont moins chères : en général mieux vaut faire des champs que sortir chasser avec un moulin et une tour. Avec deux troupeaux de cerfs côte à côte, un moulin protégé par une tour vaut le coup.",
+  "en": "English farms are cheaper: usually farming beats going out to hunt with a mill and a tower. With two deer packs side by side, a tower-protected mill is worth it.",
+  "tags": [
+   "anglais",
+   "ferme",
+   "cerf",
+   "moulin"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "g5-aMG9x304",
+  "channel": "Mao Mao",
+  "kind": "plan",
+  "title": "Anglais : agression d'âge I puis Palais du roi",
+  "context": "Anglais contre Ottomans, âge I-III, sept. 2026",
+  "steps": [
+   "Faire quelques hommes d'armes à l'âge I pour enfermer l'adversaire",
+   "Mettre cinq villageois à l'or pour un âge III rapide",
+   "Poser le Palais du roi près du bois et de l'or",
+   "Le construire avec beaucoup de villageois (une vingtaine) pour qu'il monte vite",
+   "Garder des lanciers pour protéger les villageois des sipahis"
+  ],
+  "fr": "Un peu d'agression d'âge I puis un Palais du roi rapide : l'Ottoman est occupé chez lui pendant que l'Anglais passe à l'âge III.",
+  "en": "A bit of Dark Age aggression into a fast King's Palace: the Ottoman is busy at home while the English reaches the Castle Age.",
+  "tags": [
+   "anglais",
+   "palais du roi",
+   "homme d'armes",
+   "âge III rapide"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "g5-aMG9x304",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Ottomans : plus de villageois à l'or qu'on ne croit",
+  "context": "Ottomans, âge II-III, sept. 2026",
+  "steps": [],
+  "fr": "L'économie ottomane est faible : il faut mettre plus de villageois à l'or que ce qu'on ferait avec une civilisation de boom.",
+  "en": "The Ottoman economy is weak: you need more villagers on gold than you would with a boom civilization.",
+  "tags": [
+   "ottomans",
+   "or",
+   "économie"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "g5-aMG9x304",
+  "channel": "Mao Mao",
+  "kind": "reflex",
+  "title": "Ottomans : garder les mangonneaux contre l'infanterie anglaise",
+  "context": "Ottomans contre Anglais, âge III, sept. 2026",
+  "steps": [],
+  "fr": "Avec l'Arsenal impérial de Mehmed, ne passe pas aux trébuchets tant que l'Anglais a une masse de lanciers et d'arbalétriers : ce sont les mangonneaux qui la détruisent. Le changement trop tôt a coûté la partie.",
+  "en": "With the Mehmed Imperial Armory, don't switch to trebuchets while the English has a mass of spearmen and crossbowmen: mangonels destroy it. Switching too early cost the game.",
+  "tags": [
+   "ottomans",
+   "arsenal impérial de mehmed",
+   "mangonneau",
+   "trébuchet"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "g5-aMG9x304",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Ottomans : poser chaque école militaire dès qu'elle est disponible",
+  "context": "Ottomans, âge II-III, sept. 2026",
+  "steps": [],
+  "fr": "Dès que les points du vizir permettent une école militaire de plus, pose-la : oublier la quatrième est une occasion manquée, car les unités gratuites sont la force des Ottomans.",
+  "en": "As soon as vizier points allow one more military school, build it: forgetting the fourth is a missed opportunity, since free units are the Ottoman strength.",
+  "tags": [
+   "ottomans",
+   "école militaire",
+   "vizir"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "g5-aMG9x304",
+  "channel": "Mao Mao",
+  "kind": "reflex",
+  "title": "Si tu ne vois que ta base, reprends de la vision",
+  "context": "Général, âge III, sept. 2026",
+  "steps": [],
+  "fr": "Si tu ne vois plus que l'intérieur de ta base, tu es en mauvaise posture : renvoie un éclaireur ou des unités pour savoir où sont l'armée et les moines adverses.",
+  "en": "If you only see inside your own base, you are in a bad spot: send a scout or units back out to know where the enemy army and monks are.",
+  "tags": [
+   "vision",
+   "éclaireur",
+   "carte"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "pnPUU9N7bRM",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Écossais : le bétail ne prend pas de population",
+  "context": "Écossais contre Abbassides, âge I-II, nov. 2026",
+  "steps": [],
+  "fr": "Quand les Écossais ne sont pas attaqués tôt, ils produisent du bétail en continu : il ne prend pas de place dans la population, ce qui en fait une source de nourriture très efficace.",
+  "en": "When the Scots aren't attacked early, they produce cattle nonstop: it takes no population space, making it a very efficient food source.",
+  "tags": [
+   "écossais",
+   "bétail",
+   "boom"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "pnPUU9N7bRM",
+  "channel": "Mao Mao",
+  "kind": "counter",
+  "title": "Contre une masse d'archers écossais : pas seulement des archers sur chameau",
+  "context": "Abbassides contre Écossais, âge III, nov. 2026",
+  "steps": [
+   "Ne pas jouer uniquement des archers sur chameau quand l'Écossais masse les archers",
+   "Ajouter des hommes d'armes et des arbalétriers",
+   "Prendre vite les flèches incendiaires puis la biologie"
+  ],
+  "fr": "Face à un Écossais qui fait beaucoup d'archers et d'hommes d'armes, rester sur les seuls archers sur chameau est risqué : ils fondent sous les flèches. Hommes d'armes et arbalétriers conviennent mieux.",
+  "en": "Against a Scot making many archers and men-at-arms, staying on camel archers alone is risky: they melt under arrows. Men-at-arms and crossbowmen fit better.",
+  "tags": [
+   "abbassides",
+   "écossais",
+   "archer sur chameau",
+   "homme d'armes",
+   "arbalétrier"
+  ],
+  "level": "mid",
+  "verif": "douteux"
+ },
+ {
+  "video": "pnPUU9N7bRM",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Après un mur, poser une tour pour voir",
+  "context": "Général, âge II, nov. 2026",
+  "steps": [],
+  "fr": "Un mur sans vision ne dit pas quand l'adversaire arrive : quand les ressources le permettent, pose une tour à côté pour voir venir l'attaque.",
+  "en": "A wall without vision doesn't tell you when the enemy comes: when resources allow, place a tower next to it to see the attack coming.",
+  "tags": [
+   "mur",
+   "tour",
+   "vision"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "9cJxx-tW5V4",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Atacama : bois loin, âge III rapide risqué",
+  "context": "Général, carte Atacama, oct. 2026",
+  "steps": [],
+  "fr": "Sur Atacama, les lignes de bois sont loin du centre-ville et s'épuisent vite : la carte est mauvaise pour les booms et l'âge III rapide est risqué. Une civilisation solide à l'âge II y est à l'aise.",
+  "en": "On Atacama, woodlines are far from the town center and run out fast: the map is bad for booms and a fast Castle Age is risky. A civilization strong in the Feudal Age is comfortable there.",
+  "tags": [
+   "atacama",
+   "carte",
+   "âge III rapide",
+   "âge II"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "9cJxx-tW5V4",
+  "channel": "Mao Mao",
+  "kind": "plan",
+  "title": "Dynastie Jin : âge II à double écurie de Iron Pagodas",
+  "context": "Dynastie Jin contre Chinois, âge II-III, oct. 2026 (partiel)",
+  "steps": [
+   "Ouvrir sur les cerfs",
+   "Construire deux écuries à l'âge II et produire des Iron Pagodas",
+   "Pousser avec la cavalerie pendant que le Chinois, parti sur les améliorations d'éclaireurs, manque d'armée",
+   "Passer à l'âge III en posant le monument près de l'or et du sanglier"
+  ],
+  "fr": "La Dynastie Jin peut rester à l'âge II avec deux écuries de Iron Pagodas et tenir face aux chevaliers chinois, puis passer à l'âge III quand la pression baisse.",
+  "en": "The Jin Dynasty can stay Feudal with two stables of Iron Pagodas and hold against Chinese knights, then go Castle when pressure drops.",
+  "tags": [
+   "dynastie jin",
+   "iron pagoda",
+   "écurie",
+   "âge II"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "9cJxx-tW5V4",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Iron Pagoda contre chevalier",
+  "context": "Dynastie Jin, âge II-III, oct. 2026",
+  "steps": [],
+  "fr": "La Iron Pagoda frappe moins fort qu'un chevalier mais fait des dégâts de zone, surtout à la charge, et a beaucoup de points de vie. Dans les gros combats elle vaut à peu près un chevalier, pour un coût plus élevé.",
+  "en": "The Iron Pagoda hits less hard than a knight but deals area damage, especially on the charge, and has a lot of health. In big fights it is roughly worth a knight, at a higher cost.",
+  "tags": [
+   "dynastie jin",
+   "iron pagoda",
+   "chevalier",
+   "dégâts de zone"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "9cJxx-tW5V4",
+  "channel": "Mao Mao",
+  "kind": "plan",
+  "title": "Contre les Chinois : tenir jusqu'à ce qu'ils manquent de nourriture",
+  "context": "Dynastie Jin contre Chinois, âge II-III, oct. 2026",
+  "steps": [
+   "Tenir les premières minutes : les Chinois prennent toute la nourriture de la carte et sortent une grosse armée",
+   "Ne pas perdre ses unités, se battre près de ses défenses",
+   "Prendre des fermes tôt (les villageois montés Jin rendent plus sur les champs)",
+   "Attendre que la chasse et les baies chinoises s'épuisent, puis gagner la bataille avec plus de renforts"
+  ],
+  "fr": "La pression chinoise est forte au début puis s'essouffle quand la nourriture de la carte est finie. Le Jin a tenu, fait ses champs et l'a emporté au moment où le Chinois n'avait plus de nourriture.",
+  "en": "Chinese pressure is strong early then fades once map food is gone. The Jin held, built farms and won when the Chinese ran out of food.",
+  "tags": [
+   "dynastie jin",
+   "chinois",
+   "nourriture",
+   "ferme",
+   "villageois monté"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "9cJxx-tW5V4",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Chinois : les améliorations d'éclaireurs laissent peu d'armée",
+  "context": "Chinois contre Dynastie Jin, âge II, oct. 2026",
+  "steps": [],
+  "fr": "Prendre tôt les améliorations de chasse des éclaireurs coûte des ressources : le Chinois n'a alors pas l'armée pour défendre et doit rester sur la défensive, avec une tour, face à une civilisation agressive à l'âge II.",
+  "en": "Getting the scout hunting upgrades early costs resources: the Chinese then lacks an army to defend and must stay defensive, with a tower, against a Feudal-aggressive civilization.",
+  "tags": [
+   "chinois",
+   "éclaireur",
+   "chasse",
+   "âge II"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "C1QL5pz1fko",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Refuser l'or au bord de l'eau avec un navire",
+  "context": "Ottomans contre Ordre du Dragon, âge II, sept. 2026",
+  "steps": [],
+  "fr": "Si une mine d'or adverse est au bord de l'eau, un seul navire militaire peut tuer les mineurs et retarder son passage d'âge. L'adversaire doit répondre avec un avant-poste à flèches ou ses propres navires.",
+  "en": "If an enemy gold mine sits by the water, a single warship can kill the miners and delay his age up. The opponent must answer with an arrow-slit outpost or his own ships.",
+  "tags": [
+   "navire",
+   "or",
+   "refus",
+   "ottomans"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "C1QL5pz1fko",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Ordre du Dragon : Palais du Burgrave si les reliques sont perdues d'avance",
+  "context": "Ordre du Dragon contre Ottomans, âge II-III, sept. 2026",
+  "steps": [],
+  "fr": "Sur un seul centre-ville, l'Ordre du Dragon évite en général le Palais du Burgrave. Contre un adversaire très agressif qui empêchera de ramasser les reliques, c'est pourtant le choix le plus sûr.",
+  "en": "On one town center, the Order of the Dragon usually avoids the Palace of the Burgrave. Against a very aggressive opponent who will stop you collecting relics, it is the safer choice.",
+  "tags": [
+   "ordre du dragon",
+   "palais du burgrave",
+   "relique"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "C1QL5pz1fko",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Ordre du Dragon : chevalier doré surprise contre l'Ottoman",
+  "context": "Ordre du Dragon contre Ottomans, âge II, sept. 2026",
+  "steps": [],
+  "fr": "L'Ottoman s'attend aux hommes d'armes et ne fait pas de caserne : une écurie et un chevalier doré surprise lui tuent des villageois et font annuler son passage d'âge. Mais ses sipahis battent les chevaliers dorés.",
+  "en": "The Ottoman expects men-at-arms and builds no barracks: a stable and a surprise gilded knight kill villagers and make him cancel his age up. But his sipahis beat gilded knights.",
+  "tags": [
+   "ordre du dragon",
+   "chevalier doré",
+   "ottomans",
+   "sipahi"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "C1QL5pz1fko",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Ottomans : les écoles militaires sont la condition de victoire",
+  "context": "Ottomans contre Ordre du Dragon, âge II-III, sept. 2026",
+  "steps": [],
+  "fr": "Jouer les Ottomans sans écoles militaires, c'est se priver de leur force. On peut les retarder au début pour garder le rythme, mais face à un adversaire qui boome, il faut les poser.",
+  "en": "Playing Ottomans without military schools throws away their strength. You can delay them early to keep tempo, but against a booming opponent you must build them.",
+  "tags": [
+   "ottomans",
+   "école militaire"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "C1QL5pz1fko",
+  "channel": "Mao Mao",
+  "kind": "plan",
+  "title": "Ordre du Dragon : plan de secours à deux puis trois centres-villes",
+  "context": "Ordre du Dragon contre Ottomans, âge III, sept. 2026",
+  "steps": [
+   "Après l'âge III rapide et une première pression, ne pas tout miser sur l'attaque",
+   "Poser un deuxième puis un troisième centre-ville pendant que l'adversaire est occupé",
+   "Ajouter arbalétriers, lanciers et springalds pour tenir",
+   "Allonger la partie là où l'économie dorée prend le dessus"
+  ],
+  "fr": "Les bons joueurs gardent un plan de secours : quand l'attaque ne suffit pas à finir, l'Ordre du Dragon passe à deux puis trois centres-villes et gagne sur la durée au lieu de tout risquer.",
+  "en": "Good players keep a backup plan: when the attack can't finish, the Order of the Dragon goes to two then three town centers and wins over time instead of risking everything.",
+  "tags": [
+   "ordre du dragon",
+   "deuxième centre-ville",
+   "troisième centre-ville",
+   "plan"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "C1QL5pz1fko",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Ordre du Dragon : cavaliers rarement joués",
+  "context": "Ordre du Dragon, âge II-III, sept. 2026",
+  "steps": [],
+  "fr": "Les cavaliers de l'Ordre du Dragon coûtent cher en nourriture : la transition vers eux est lente, donc on les joue rarement et on préfère les arbalétriers.",
+  "en": "Order of the Dragon horsemen cost a lot of food: transitioning into them is slow, so they are rarely played and crossbowmen are preferred.",
+  "tags": [
+   "ordre du dragon",
+   "cavalier",
+   "arbalétrier"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ }
+]
