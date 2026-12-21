@@ -1,0 +1,1258 @@
+[
+ {
+  "video": "JTThBVo0os8",
+  "channel": "Turin",
+  "kind": "plan",
+  "title": "Anglais à deux centres-villes contre Mongols : Roi, fermes et Tour blanche",
+  "context": "Anglais contre Mongols, âges I à III, déc. 2026",
+  "steps": [
+   "Ouvrir moutons et bois, puis construire l'Abbaye des rois pour obtenir le Roi, qui défend la base pendant que les villageois réparent.",
+   "Récolter 300 de pierre puis le bois pour le deuxième centre-ville.",
+   "Rester à deux centres-villes jusqu'à saturer les fermes : poser deux séries de fermes avant de passer à l'âge III, avec une tour pour les protéger, la brouette et l'amélioration de nourriture.",
+   "Pendant ce temps, harceler avec le Roi pour faire perdre du temps aux villageois adverses.",
+   "À l'âge III, poser la Tour blanche près du réseau de fermes pour parer une attaque de cavalerie, sortir des piquiers puis des archers et lancer la forge.",
+   "Fermer l'arrière de la base avec des murs et des palissades contre les raids, puis avancer vers le centre de la carte avec des tours."
+  ],
+  "fr": "Contre les Mongols, l'Anglais peut ouvrir à deux centres-villes : le Roi de l'Abbaye des rois tient les premières attaques et harcèle, deux séries de fermes et une tour assurent la nourriture, puis la Tour blanche protège les fermes à l'âge III avant une lente avancée vers le centre.",
+  "en": "Against Mongols, English can open two Town Centers: the King from the Abbey of Kings holds early pressure and harasses, two batches of farms and a tower secure food, then the White Tower guards the farms in Castle Age before a slow push to the map centre.",
+  "tags": [
+   "anglais",
+   "mongols",
+   "2 TC",
+   "roi",
+   "abbaye des rois",
+   "tour blanche",
+   "fermes"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "JTThBVo0os8",
+  "channel": "Turin",
+  "kind": "tip",
+  "title": "Anglais : le Roi, harceleur et éclaireur",
+  "context": "Anglais contre Mongols, âges II et III, déc. 2026",
+  "steps": [],
+  "fr": "Le Roi obtenu à l'Abbaye des rois chasse les cavaliers qui plongent sur les villageois et peut aller harceler les ressources adverses pour créer du temps mort. Si ton éclaireur meurt, il fait l'éclaireur. Ramène-le dans une tour quand il est poursuivi : le refaire coûte des ressources.",
+  "en": "The King from the Abbey of Kings chases off horsemen diving villagers and can raid enemy resource spots to cause idle time. If your scout dies, he scouts. Pull him into a tower when chased: rebuilding him costs resources.",
+  "tags": [
+   "anglais",
+   "roi",
+   "harcèlement",
+   "éclaireur"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "JTThBVo0os8",
+  "channel": "Turin",
+  "kind": "tip",
+  "title": "Anglais : toujours se battre près des tours",
+  "context": "Anglais contre Mongols, âges III et IV, déc. 2026",
+  "steps": [],
+  "fr": "Les unités anglaises gagnent de la vitesse d'attaque près de leurs tours et donjons : avant un combat sur la carte, pose des tours là où tu veux te battre. Se battre sans tour avec l'Anglais est une grosse erreur.",
+  "en": "English units gain attack speed near their towers and keeps: before a fight on the map, build towers where you want to fight. Fighting without towers as English is a big mistake.",
+  "tags": [
+   "anglais",
+   "tours",
+   "vitesse d'attaque",
+   "positionnement"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "JTThBVo0os8",
+  "channel": "Turin",
+  "kind": "plan",
+  "title": "Anglais : tenir le centre et étouffer les Mongols en or",
+  "context": "Anglais contre Mongols, âges III et IV, déc. 2026",
+  "steps": [
+   "Tenir le centre de la carte avec des tours, des springalds et des donjons, et y installer des fermes protégées.",
+   "Passer à l'âge IV et poser le Palais de Berkshire au centre ; il tire et produit aussi des engins de siège.",
+   "Armée : hommes d'armes, canonniers et arcs longs, avec des piquiers ; rechercher les tactiques militaires, la poudre et les flèches incendiaires (+20 % de dégâts contre les bâtiments).",
+   "Poser des tours sur les mines d'or adverses pour en priver l'adversaire, et raider ses villageois avec des hommes d'armes pendant que l'armée tient le centre.",
+   "Viser le Kurultai avec les bombardes et les trébuchets, puis monter des trébuchets contre la base."
+  ],
+  "fr": "Les Mongols sont mobiles et durs à achever : l'Anglais gagne en tenant le centre avec tours et Palais de Berkshire, en coupant l'or adverse et en remplaçant ses pertes plus vite grâce à son économie de fermes, avant d'assiéger le Kurultai.",
+  "en": "Mongols are mobile and hard to finish: English wins by holding the centre with towers and Berkshire Palace, cutting off enemy gold and replacing losses faster thanks to its farm economy, before sieging the Kurultai.",
+  "tags": [
+   "anglais",
+   "mongols",
+   "palais de berkshire",
+   "hommes d'armes",
+   "canonniers",
+   "arcs longs",
+   "kurultai",
+   "âge IV"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "JTThBVo0os8",
+  "channel": "Turin",
+  "kind": "tip",
+  "title": "Mongols contre Anglais à deux centres-villes : punir ou prendre la carte",
+  "context": "Mongols contre Anglais, âges II et III, déc. 2026",
+  "steps": [],
+  "fr": "Si l'Anglais ouvre à deux centres-villes, il faut le punir tôt par des raids sérieux ou lui prendre le contrôle de la carte. Le laisser s'installer avec ses fermes et ses tours au centre lui donne une économie bien supérieure en fin de partie.",
+  "en": "If English opens two Town Centers, punish it early with real raids or take map control. Letting it settle with farms and towers in the centre gives it a far better late-game economy.",
+  "tags": [
+   "mongols",
+   "anglais",
+   "2 TC",
+   "raids",
+   "contrôle de carte"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "eohIYyLKfYI",
+  "channel": "GiveUAnxiety",
+  "kind": "tip",
+  "title": "Cartes d'eau : un port sur un petit étang vaut un centre-ville bon marché",
+  "context": "Général, cartes d'eau à petits étangs, déc. 2026",
+  "steps": [],
+  "fr": "Un port coûte 150 de bois et produit des unités économiques, contre environ 700 ressources pour un centre-ville. Même sur un petit étang à trois points de pêche de 600 nourriture, il vaut la peine : n'y mets pas plus de trois bateaux de pêche.",
+  "en": "A dock costs 150 wood and produces economic units, versus about 700 resources for a Town Center. Even on a small pond with three 600-food fishing spots it pays off: put no more than three fishing boats there.",
+  "tags": [
+   "eau",
+   "port",
+   "bateaux de pêche",
+   "économie"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "eohIYyLKfYI",
+  "channel": "GiveUAnxiety",
+  "kind": "tip",
+  "title": "Pierre pour une amélioration de tour sans camp de mineurs",
+  "context": "Général, âge II, déc. 2026",
+  "steps": [],
+  "fr": "Pour juste une amélioration de tour (meurtrières ou canons à main), envoie exactement cinq villageois prendre de la pierre et la rapporter au dépôt le plus proche, sans construire de camp de mineurs : tu économises le bois et le temps de construction du camp.",
+  "en": "To afford just one tower emplacement upgrade, send exactly five villagers to take stone and carry it back without building a mining camp: you save the camp's wood and build time.",
+  "tags": [
+   "pierre",
+   "tour",
+   "meurtrières",
+   "économie"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "eohIYyLKfYI",
+  "channel": "GiveUAnxiety",
+  "kind": "plan",
+  "title": "Jin sur carte d'eau : pêche massive puis cavalerie mobile",
+  "context": "Jin contre Japonais, carte d'eau, âges I à IV, déc. 2026",
+  "steps": [
+   "Envoyer le villageois monté, très rapide, construire les ports, y compris sur des étangs éloignés.",
+   "Multiplier ports et bateaux de pêche (l'écart a été de 15 bateaux contre 8) plutôt que d'investir tôt dans l'armée.",
+   "À l'âge II, poser une tour sur l'or et produire Pagodes de fer et archers à cheval depuis plusieurs écuries de guerre.",
+   "Se battre près de chez soi : la cavalerie arrive entière au combat alors que l'armée japonaise, lente, arrive par morceaux.",
+   "À l'âge III, ajouter un deuxième centre-ville quand les combats s'équilibrent, puis passer à l'âge IV et prendre les améliorations d'élite."
+  ],
+  "fr": "Sur une carte à étangs, le Jin booste avec beaucoup de ports et de bateaux, puis joue Pagodes de fer et archers à cheval : leur mobilité permet de choisir les combats contre l'armée japonaise lente, avant un deuxième centre-ville et l'âge IV.",
+  "en": "On a pond map, Jin booms with many docks and boats, then plays Iron Pagodas and horse archers: their mobility lets them pick fights against the slow Japanese army, before a second Town Center and Imperial Age.",
+  "tags": [
+   "jin",
+   "japonais",
+   "eau",
+   "pagode de fer",
+   "archers à cheval",
+   "villageois monté",
+   "ports"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "eohIYyLKfYI",
+  "channel": "GiveUAnxiety",
+  "kind": "counter",
+  "title": "Japonais contre cavalerie Jin : les Onna-Musha",
+  "context": "Japonais contre Jin, âge III, déc. 2026",
+  "steps": [
+   "Ajouter des Onna-Musha : +9 de dégâts contre les unités lourdes, efficaces contre les Pagodes de fer et les archers à cheval.",
+   "Profiter de leur portée de 5,5 contre 5 pour les archers à cheval Jin.",
+   "Ne pas engager avec la moitié de l'armée encore en route : la cavalerie adverse arrive entière au combat, l'infanterie lente non."
+  ],
+  "fr": "Contre la cavalerie Jin, les Onna-Musha japonaises sont un bon choix : bonus contre les unités lourdes et un peu plus de portée que les archers à cheval adverses.",
+  "en": "Against Jin cavalry, Japanese Onna-Musha are a good pick: bonus damage against heavy units and slightly more range than the enemy horse archers.",
+  "tags": [
+   "japonais",
+   "jin",
+   "onna-musha",
+   "pagode de fer",
+   "archers à cheval"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "eohIYyLKfYI",
+  "channel": "GiveUAnxiety",
+  "kind": "tip",
+  "title": "Japonais : l'amélioration Zen fait produire de l'or aux moines",
+  "context": "Japonais, âges III et IV, déc. 2026",
+  "steps": [],
+  "fr": "Avec le Temple de l'Égalité, l'amélioration Zen fait générer 25 or par minute à chaque moine bouddhiste. Une vingtaine de moines devient une vraie source d'or, tout en soignant l'armée et en prenant reliques et sites sacrés ; ils prennent toutefois de la population.",
+  "en": "With the Temple of Equality, the Zen upgrade makes each Buddhist monk generate 25 gold per minute. Around twenty monks become a real gold source while healing the army and taking relics and sacred sites; they do take population.",
+  "tags": [
+   "japonais",
+   "temple de l'égalité",
+   "zen",
+   "moines",
+   "or"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "eohIYyLKfYI",
+  "channel": "GiveUAnxiety",
+  "kind": "tip",
+  "title": "Jin : le repère d'âge III à karma",
+  "context": "Jin, âges III et IV, déc. 2026",
+  "steps": [],
+  "fr": "Ce repère rend les monastères 50 % moins chers et génère du karma quand les villageois récoltent autour d'un monastère ; perdre des unités en fait perdre. Au maximum, une bénédiction de 60 s : bâtiments qui se régénèrent, fermes récoltées 75 % plus vite, reliques qui rapportent beaucoup plus d'or et défenses qui tirent 50 % plus vite. Pose un monastère au milieu des fermes.",
+  "en": "This landmark makes monasteries 50% cheaper and generates karma when villagers gather around a monastery; losing units costs karma. At maximum, a 60-second blessing: buildings regenerate, farms gathered 75% faster, relics yield much more gold and defenses fire 50% faster. Place a monastery among your farms.",
+  "tags": [
+   "jin",
+   "karma",
+   "monastère",
+   "fermes",
+   "âge III"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "eohIYyLKfYI",
+  "channel": "GiveUAnxiety",
+  "kind": "reflex",
+  "title": "Attaquer un port sans s'exposer aux navires de démolition",
+  "context": "Général, cartes d'eau, déc. 2026",
+  "steps": [],
+  "fr": "Quand tes unités attaquent un port et qu'un navire de démolition adverse peut les atteindre, place-les du côté terre, hors de portée de l'eau : le navire ne peut alors plus les toucher.",
+  "en": "When your units attack a dock and an enemy demolition ship can reach them, put them on the land side, out of reach from the water: the ship can no longer hit them.",
+  "tags": [
+   "eau",
+   "port",
+   "navire de démolition",
+   "micro"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "kg4iMA1Qoac",
+  "channel": "GiveUAnxiety",
+  "kind": "build",
+  "title": "Ottomans : ouverture pierre sans camp pour l'école militaire",
+  "context": "Ottomans contre Japonais, âges I et II, oct. 2026 (partiel)",
+  "steps": [
+   "Envoyer les cinq villageois de départ sur la pierre sans construire de camp de mineurs : chacun porte 10 pierres, ce qui donne juste de quoi payer l'école militaire.",
+   "Dès qu'ils ont déposé, mettre trois villageois sur le bois tout de suite (sinon le passage d'âge est très retardé).",
+   "Ne mettre que deux ou trois villageois sur l'or pour le passage d'âge.",
+   "Revenir chercher juste assez de pierre pour une deuxième école militaire, puis retourner sur l'or.",
+   "Harceler avec les premiers piquiers sans les perdre : les imams les soigneront."
+  ],
+  "fr": "L'Ottoman ouvre en envoyant les cinq villageois de départ chercher de la pierre sans camp pour payer l'école militaire, puis met trois villageois sur le bois et peu sur l'or ; une deuxième école suit avec un nouveau voyage de pierre.",
+  "en": "Ottomans open by sending the five starting villagers to fetch stone without a camp to pay for the Military School, then put three villagers on wood and few on gold; a second school follows with another stone trip.",
+  "tags": [
+   "ottomans",
+   "école militaire",
+   "pierre",
+   "ouverture"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "kg4iMA1Qoac",
+  "channel": "GiveUAnxiety",
+  "kind": "tip",
+  "title": "Erreur de macro : corriger fort et tout de suite",
+  "context": "Général, oct. 2026",
+  "steps": [],
+  "fr": "Quand ta répartition est très fausse (zéro or au moment de passer l'âge, mille de bois en trop), corrige d'un coup et largement, par exemple sept villageois sur l'or au lieu de deux, plutôt que d'en déplacer seulement quelques-uns.",
+  "en": "When your split is badly off (zero gold when you should age, a thousand surplus wood), fix it at once and heavily, e.g. seven villagers on gold instead of two, rather than moving just a few.",
+  "tags": [
+   "macro",
+   "économie",
+   "répartition"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "kg4iMA1Qoac",
+  "channel": "GiveUAnxiety",
+  "kind": "tip",
+  "title": "Ottomans : les imams rendent chaque combat rentable",
+  "context": "Ottomans contre Japonais, âge II, oct. 2026",
+  "steps": [],
+  "fr": "Les imams soignent dès l'âge II : ne perds jamais d'unité, recule les blessées et soigne-les avant le combat suivant. Contre une civilisation sans soin à cet âge, chaque échange te laisse à pleine vie et lui avec des unités abîmées.",
+  "en": "Imams heal from Feudal Age: never lose units, pull back wounded ones and heal them before the next fight. Against a civ with no healing at that age, every trade leaves you at full health and it with damaged units.",
+  "tags": [
+   "ottomans",
+   "imams",
+   "soin",
+   "micro",
+   "âge II"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "kg4iMA1Qoac",
+  "channel": "GiveUAnxiety",
+  "kind": "tip",
+  "title": "Pousser les cerfs vers le centre-ville pour éviter un moulin",
+  "context": "Général, âges I et II, oct. 2026",
+  "steps": [],
+  "fr": "N'importe quelle unité, un piquier par exemple, peut pousser des cerfs jusqu'au centre-ville : tu n'as plus besoin de construire un moulin près du troupeau et tu économises 50 de bois.",
+  "en": "Any unit, a spearman for example, can push deer to your Town Center: you no longer need a mill near the herd and you save 50 wood.",
+  "tags": [
+   "chasse",
+   "cerfs",
+   "moulin",
+   "économie"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "kg4iMA1Qoac",
+  "channel": "GiveUAnxiety",
+  "kind": "tip",
+  "title": "Ottomans : sipahis, attendre l'amélioration",
+  "context": "Ottomans contre Japonais, âges II et III, oct. 2026",
+  "steps": [],
+  "fr": "Active la capacité des sipahis quand ils tombent sur des villageois. Pendant la recherche de leur amélioration, évite de les engager ou de leur faire prendre des dégâts : ils vont devenir bien plus forts, attends qu'elle soit finie.",
+  "en": "Use the Sipahi ability when they reach villagers. While their upgrade is researching, avoid engaging or taking damage with them: they are about to get much stronger, wait until it is done.",
+  "tags": [
+   "ottomans",
+   "sipahis",
+   "amélioration",
+   "timing"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "kg4iMA1Qoac",
+  "channel": "GiveUAnxiety",
+  "kind": "plan",
+  "title": "Ottomans : poussée avec la Compagnie de janissaires",
+  "context": "Ottomans contre Japonais, âge III, oct. 2026",
+  "steps": [
+   "Avant de rechercher la Compagnie de janissaires, avoir le nombre maximal d'écoles militaires : elle donne deux janissaires par repère et par école militaire.",
+   "Lancer l'attaque avec ces unités gratuites (une dizaine dans la partie), les imams pour soigner et des mangonneaux.",
+   "Ajouter un deuxième centre-ville derrière la poussée.",
+   "En combat, faire tirer les mangonneaux en premier sur les archers, puis attaquer avec tout le reste sans trop micro-gérer."
+  ],
+  "fr": "La Compagnie de janissaires donne deux janissaires par repère et par école militaire : avec toutes les écoles construites, c'est une dizaine d'unités gratuites qui forment un moment idéal pour attaquer, les mangonneaux ouvrant le combat sur les archers.",
+  "en": "Janissary Company grants two Janissaries per landmark and Military School: with every school built that is about ten free units, a perfect moment to attack, with mangonels opening the fight on the archers.",
+  "tags": [
+   "ottomans",
+   "janissaires",
+   "compagnie de janissaires",
+   "mangonneaux",
+   "poussée"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "kg4iMA1Qoac",
+  "channel": "GiveUAnxiety",
+  "kind": "tip",
+  "title": "Ressources en trop : dépenser sur n'importe quoi d'utile",
+  "context": "Général, oct. 2026",
+  "steps": [],
+  "fr": "Si tu stockes une ressource sans pouvoir passer l'âge (trop d'or, pas assez de nourriture), dépense-la tout de suite en améliorations, comme la brouette, plutôt que de la laisser dormir.",
+  "en": "If you are floating a resource and cannot age yet (too much gold, not enough food), spend it right away on upgrades such as Wheelbarrow rather than letting it sit.",
+  "tags": [
+   "macro",
+   "ressources",
+   "brouette"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "kg4iMA1Qoac",
+  "channel": "GiveUAnxiety",
+  "kind": "counter",
+  "title": "Cavalerie ottomane contre infanterie japonaise lente",
+  "context": "Ottomans contre Japonais, âges II et III, oct. 2026",
+  "steps": [
+   "Ne pas foncer dans la masse d'infanterie adverse.",
+   "Attaquer à plusieurs endroits à la fois avec la cavalerie pour l'étirer.",
+   "Ne prendre le combat de face que si tu as nettement plus d'unités, même contre des piquiers."
+  ],
+  "fr": "Contre une armée japonaise surtout faite d'infanterie lente, la cavalerie ottomane gagne à frapper à plusieurs endroits et à ne prendre le combat frontal qu'avec une nette supériorité de nombre.",
+  "en": "Against a mostly slow Japanese infantry army, Ottoman cavalry should hit several places at once and only take a head-on fight with a clear numbers advantage.",
+  "tags": [
+   "ottomans",
+   "japonais",
+   "sipahis",
+   "raids",
+   "mobilité"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "H_umDNqd74o",
+  "channel": "GiveUAnxiety",
+  "kind": "plan",
+  "title": "Byzantins : cataphractes avec la Citerne de la Première Colline",
+  "context": "Byzantins contre Lancastre, Dry Arabia, âges II et III, nov. 2026 (patch 17.0)",
+  "steps": [
+   "Âge II avec l'Hippodrome impérial, une seule citerne (pas de citernes au niveau 5).",
+   "Mettre beaucoup de villageois sur les baies pour l'huile d'olive.",
+   "Maison des mercenaires avec le contrat qui donne les arcs longs : payés en huile d'olive, améliorés en vétérans pour pas cher.",
+   "Passage d'âge semi-rapide avec la Citerne de la Première Colline, puis écuries et cataphractes.",
+   "Relier les citernes pour monter leur niveau et chercher un moment pour plonger sur l'économie adverse."
+  ],
+  "fr": "Le patch 17.0 a raccourci la recharge de la Citerne de la Première Colline (de 45 à 30 s), ce qui relance un plan d'âge III rapide : huile d'olive des baies pour les arcs longs mercenaires, puis masse de cataphractes soignés par les fioles.",
+  "en": "Patch 17.0 shortened the Cistern of the First Hill recharge (45 to 30 s), reviving a fast Castle plan: olive oil from berries for mercenary longbows, then a mass of cataphracts healed by flasks.",
+  "tags": [
+   "byzantins",
+   "citerne de la première colline",
+   "cataphractes",
+   "arcs longs",
+   "hippodrome impérial",
+   "huile d'olive"
+  ],
+  "level": "high",
+  "verif": "corrige"
+ },
+ {
+  "video": "H_umDNqd74o",
+  "channel": "GiveUAnxiety",
+  "kind": "tip",
+  "title": "Byzantins : bien utiliser les fioles du pèlerin",
+  "context": "Byzantins, âges III et IV, nov. 2026 (patch 17.0)",
+  "steps": [],
+  "fr": "La Citerne de la Première Colline donne aux unités militaires (hors siège) la fiole du pèlerin, qui accélère leur régénération pendant 6 s ; une fiole revient toutes les 30 s, jusqu'à 20. Garde-la pour une unité déjà basse en vie, et réserve-la aux unités à beaucoup de PV comme les cataphractes : un soin sur un arc long rapporte peu.",
+  "en": "The Cistern of the First Hill gives non-siege military units the Pilgrim Flask, which boosts their regeneration for 6 s; one flask returns every 30 s, up to 20. Save it for a unit already low on health, and use it on high-HP units like cataphracts: healing a longbow is worth little.",
+  "tags": [
+   "byzantins",
+   "fiole du pèlerin",
+   "cataphractes",
+   "soin"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "H_umDNqd74o",
+  "channel": "GiveUAnxiety",
+  "kind": "plan",
+  "title": "Lancastre contre Byzantins : deux centres-villes, manoirs et Tour blanche",
+  "context": "Lancastre contre Byzantins, Dry Arabia, âges I à III, nov. 2026",
+  "steps": [
+   "Pas de rush de piquiers à l'âge I : les villageois byzantins frappent fort grâce au bonus des citernes.",
+   "Âge II avec le château de Lancastre, construit sans se presser, puis pierre pour le premier manoir et le deuxième centre-ville.",
+   "Presque aucune unité : appeler les demi-lanciers pour harceler ; ils sont améliorés automatiquement à l'âge III.",
+   "Âge III avec la Tour blanche qui protège les deux centres-villes, et ses gardes du comte.",
+   "Contre les cataphractes : trois écuries de chevaliers puis beaucoup d'arbalétriers derrière une ligne de mêlée."
+  ],
+  "fr": "Le Lancastre peut booster à deux centres-villes et manoirs contre les Byzantins, harceler avec les demi-lanciers, s'abriter sous la Tour blanche, puis contrer les cataphractes avec chevaliers et arbalétriers.",
+  "en": "House of Lancaster can boom with two Town Centers and manors against Byzantines, harass with Demilancers, shelter under the White Tower, then counter cataphracts with knights and crossbows.",
+  "tags": [
+   "lancastre",
+   "byzantins",
+   "2 TC",
+   "manoir",
+   "demi-lanciers",
+   "tour blanche",
+   "arbalétriers",
+   "cataphractes"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "H_umDNqd74o",
+  "channel": "GiveUAnxiety",
+  "kind": "reflex",
+  "title": "Lancastre : déplacer toute l'économie d'un coup, escortée",
+  "context": "Lancastre, âge III, nov. 2026",
+  "steps": [],
+  "fr": "Quand tu changes de zone de récolte (nouveaux cerfs, nouvel or), déplace tous les villageois en même temps avec l'armée en escorte, et pose les manoirs pour que les villageois travaillent dans leur rayon : ils reçoivent leur bonus.",
+  "en": "When you move to a new gathering area (new deer, new gold), move all villagers at once with the army as escort, and place manors so villagers work inside their radius: they get the bonus.",
+  "tags": [
+   "lancastre",
+   "manoir",
+   "villageois",
+   "escorte"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "H_umDNqd74o",
+  "channel": "GiveUAnxiety",
+  "kind": "tip",
+  "title": "Mettre les bûcherons sous la protection de la Tour blanche",
+  "context": "Lancastre, âge III, nov. 2026",
+  "steps": [],
+  "fr": "Des bûcherons placés loin de la Tour blanche se font sans cesse interrompre par la cavalerie adverse. Fais-les couper le bois sous la tour, qui les protège bien mieux.",
+  "en": "Woodcutters far from the White Tower keep getting interrupted by enemy cavalry. Have them cut wood under the tower, which protects them much better.",
+  "tags": [
+   "lancastre",
+   "tour blanche",
+   "bois",
+   "défense"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "H_umDNqd74o",
+  "channel": "GiveUAnxiety",
+  "kind": "tip",
+  "title": "Repère de production : temps mort des centres-villes",
+  "context": "Général, nov. 2026",
+  "steps": [],
+  "fr": "Un très bon joueur a eu seulement 9 s de temps mort au total sur deux centres-villes à 22 minutes ; 35 s sur un seul centre-ville au même moment reste correct. Regarde ce chiffre dans le résumé de tes parties.",
+  "en": "A top player had only 9 s of total idle time on two Town Centers at 22 minutes; 35 s on a single Town Center at the same point is still decent. Check this figure in your game summary.",
+  "tags": [
+   "macro",
+   "centre-ville",
+   "production de villageois"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "H_umDNqd74o",
+  "channel": "GiveUAnxiety",
+  "kind": "tip",
+  "title": "Cataphractes : piétiner pour atteindre les arbalétriers",
+  "context": "Byzantins contre Lancastre, âge III, nov. 2026",
+  "steps": [],
+  "fr": "Les cataphractes échangent mal s'ils restent bloqués sur la ligne de mêlée. Utilise leur charge piétinante pour passer sur les arbalétriers : une fois sur eux, ils gagnent des combats même en infériorité.",
+  "en": "Cataphracts trade poorly when stuck on the melee line. Use their trample charge to get onto the crossbows: once on them, they win fights even when outnumbered.",
+  "tags": [
+   "byzantins",
+   "cataphractes",
+   "piétinement",
+   "arbalétriers"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "KlZsyx1sBLg",
+  "channel": "Marinelord",
+  "kind": "build",
+  "title": "Jin : deux centres-villes",
+  "context": "Jin, cartes terrestres (Arabia, Lipany), âges I à III, nov. 2026 (avant 17.1)",
+  "steps": [
+   "Produire des villageois montés sans arrêt jusqu'au clic de l'âge II : le premier sur la nourriture, les deux suivants sur l'or ; un seul villageois construit le camp de mineurs, ils bâtissent très vite.",
+   "Tous les autres sur la nourriture (moutons puis cerfs) ; repérer les moutons avec l'éclaireur.",
+   "Passer l'âge II avec le repère pâturage et écurie ; garder un seul villageois monté sur la nourriture et produire des villageois normaux, envoyés sur la pierre ; construire une maison.",
+   "Ne plus rien mettre sur l'or ; à 300 de pierre, passer ces villageois sur le bois et poser le deuxième centre-ville vers 4 min 30, de préférence sur l'or.",
+   "Laisser deux ou trois villageois sur le bois seulement, poser une tour sur les cerfs et y envoyer des villageois montés (jusqu'à une vingtaine), puis viser une moitié nourriture, une moitié or.",
+   "Prendre tôt les améliorations de chasse (deux fois), la brouette et l'amélioration de minage spécialisé, et produire des Pagodes de fer.",
+   "Âge III : repère à karma dans une partie macro, Pavillon du dragon si l'on se fait attaquer ; prendre les chevaux de trait, une forge, les reliques et les postes de commerce."
+  ],
+  "fr": "Le Jin produit des villageois montés jusqu'à l'âge II, coupe l'or pour poser vite un deuxième centre-ville sur l'or, puis bâtit une grosse économie de chasse avec villageois montés et améliorations de chasse avant de produire des Pagodes de fer.",
+  "en": "Jin makes mounted villagers until Feudal, stops gold to drop a second Town Center on gold quickly, then builds a big hunting economy with mounted villagers and hunting upgrades before producing Iron Pagodas.",
+  "tags": [
+   "jin",
+   "2 TC",
+   "villageois monté",
+   "pagode de fer",
+   "chasse",
+   "build order"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "KlZsyx1sBLg",
+  "channel": "Marinelord",
+  "kind": "tip",
+  "title": "Jin : quel repère d'âge II",
+  "context": "Jin, âge II, nov. 2026 (avant 17.1)",
+  "steps": [],
+  "fr": "Le repère économique et défensif semble bon pour un jeu à deux centres-villes, mais l'économie Jin est toujours dispersée (un peu de bois, de nourriture, d'or) et il en profite mal. Le repère qui donne un pâturage et une écurie est plus fort : deux pâturages pour une écurie, de quoi produire beaucoup avec peu de bâtiments.",
+  "en": "The economic-defensive landmark looks good for a two-Town-Center game, but the Jin economy is always spread out (a bit of wood, food, gold) and it benefits poorly. The landmark giving a pasture and a stable is stronger: two pastures for one stable, enough to produce a lot from few buildings.",
+  "tags": [
+   "jin",
+   "âge II",
+   "repère",
+   "pâturage",
+   "écurie"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "KlZsyx1sBLg",
+  "channel": "Marinelord",
+  "kind": "counter",
+  "title": "Jin contre Mongols ou rush de piquiers",
+  "context": "Jin contre Mongols, âges I et II, nov. 2026 (avant 17.1)",
+  "steps": [
+   "Si la pierre est attaquée, retarder la récolte de pierre.",
+   "Produire des archers à cheval pour se débarrasser des piquiers, puis poser le deuxième centre-ville.",
+   "Contre une civilisation aussi agressive que les Mongols, rester souvent à un centre-ville : produire des unités et jouer la guerre comme avec une civilisation classique."
+  ],
+  "fr": "Le deux centres-villes Jin n'est pas automatique : face à une pression précoce, on chasse d'abord les piquiers avec des archers à cheval, et contre les Mongols on reste souvent à un centre-ville.",
+  "en": "The Jin two-Town-Center build is not automatic: under early pressure you first clear the spearmen with horse archers, and against Mongols you often stay on one Town Center.",
+  "tags": [
+   "jin",
+   "mongols",
+   "archers à cheval",
+   "piquiers",
+   "1 TC"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "KlZsyx1sBLg",
+  "channel": "Marinelord",
+  "kind": "tip",
+  "title": "Jin : où placer les villageois montés",
+  "context": "Jin, âges II à IV, nov. 2026 (avant 17.1)",
+  "steps": [],
+  "fr": "Les villageois montés récoltent bien plus vite, et moins bien sur les fermes que sur le reste. Mets-les sur la carte (or, bois, cerfs, baies loin de la base) grâce à leur mobilité, et les villageois normaux sur les fermes faciles à défendre. Attention : villageois montés sur la nourriture et villageois normaux sur l'or donnent une économie déséquilibrée.",
+  "en": "Mounted villagers gather much faster, and less so on farms than elsewhere. Put them on the map (gold, wood, deer, distant berries) thanks to their mobility, and regular villagers on easy-to-defend farms. Beware: mounted villagers on food and regular ones on gold make an unbalanced economy.",
+  "tags": [
+   "jin",
+   "villageois monté",
+   "économie",
+   "fermes"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "KlZsyx1sBLg",
+  "channel": "Marinelord",
+  "kind": "tip",
+  "title": "Jin : monastères et repère à karma",
+  "context": "Jin, âges III et IV, nov. 2026 (avant 17.1)",
+  "steps": [],
+  "fr": "Avec le repère à karma, place le premier monastère là où tu récoltes or, moutons et bois, puis d'autres monastères sur les zones secondaires (baies, deuxième or) et fais la transition vers les fermes autour d'eux.",
+  "en": "With the karma landmark, put the first monastery where you gather gold, sheep and wood, then more monasteries on secondary areas (berries, second gold) and transition to farms around them.",
+  "tags": [
+   "jin",
+   "monastère",
+   "karma",
+   "fermes"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "KlZsyx1sBLg",
+  "channel": "Marinelord",
+  "kind": "tip",
+  "title": "Jin : une écurie et un pâturage de plus à chaque âge",
+  "context": "Jin, âges III et IV, nov. 2026 (avant 17.1)",
+  "steps": [],
+  "fr": "Chaque passage d'âge débloque une écurie supplémentaire : construis-la à chaque fois avec un nouveau pâturage. Avec une grosse réserve, tu peux alors remplir la population très vite.",
+  "en": "Each age-up unlocks an extra stable: build it every time along with a new pasture. With a large bank you can then max out very quickly.",
+  "tags": [
+   "jin",
+   "écurie",
+   "pâturage",
+   "production"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "KlZsyx1sBLg",
+  "channel": "Marinelord",
+  "kind": "counter",
+  "title": "Jin contre chevaliers ou masse de piquiers",
+  "context": "Jin contre Français, âges II et III, nov. 2026 (avant 17.1)",
+  "steps": [
+   "Contre de bons chevaliers (Français par exemple), produire des piquiers avant de s'étendre sur les cerfs.",
+   "Contre une masse de piquiers, éviter les cavaliers et poser plutôt un emplacement d'arbalètes à répétition ou un champ de tir avec des fortifications."
+  ],
+  "fr": "Le Jin adapte sa production : piquiers d'abord face aux chevaliers, défenses et tireurs face aux masses de piquiers qui écrasent la cavalerie.",
+  "en": "Jin adapts its production: spearmen first against knights, defenses and ranged units against spearman masses that crush cavalry.",
+  "tags": [
+   "jin",
+   "français",
+   "chevaliers",
+   "piquiers",
+   "arbalètes à répétition"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "KlZsyx1sBLg",
+  "channel": "Marinelord",
+  "kind": "tip",
+  "title": "Jin : améliorations économiques à ne pas oublier",
+  "context": "Jin, âges II et III, nov. 2026 (avant 17.1)",
+  "steps": [],
+  "fr": "Prends l'amélioration de chasse propre au Jin (deux fois) avec la brouette : cerfs et sangliers sont alors récoltés très vite. Ajoute l'amélioration de minage spécialisé, car la civilisation consomme beaucoup d'or, et les chevaux de trait à l'âge III, bon marché et sans or.",
+  "en": "Take the Jin hunting upgrade (twice) with Wheelbarrow: deer and boar are then gathered very fast. Add the specialized mining upgrade, since the civ burns a lot of gold, and Draft Horses in Castle Age, cheap and gold-free.",
+  "tags": [
+   "jin",
+   "chasse",
+   "brouette",
+   "chevaux de trait",
+   "économie"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "KlZsyx1sBLg",
+  "channel": "Marinelord",
+  "kind": "tip",
+  "title": "Jin : lanciers à feu avec les Pagodes de fer",
+  "context": "Jin, âge IV, nov. 2026 (avant 17.1)",
+  "steps": [],
+  "fr": "Les lanciers à feu coûtent cher et ne sont pas très solides, mais si l'adversaire fait peu d'archers et que tu as beaucoup d'or, les associer à une masse de Pagodes de fer est très fort.",
+  "en": "Fire lancers are expensive and not very sturdy, but if the opponent makes few archers and you have lots of gold, pairing them with a mass of Iron Pagodas is very strong.",
+  "tags": [
+   "jin",
+   "lanciers à feu",
+   "pagode de fer",
+   "âge IV"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "_ehIt5bkr1E",
+  "channel": "FitzBro",
+  "kind": "plan",
+  "title": "Écossais contre Byzantins : raids, archers des Highlands puis hommes d'armes",
+  "context": "Écossais contre Byzantins, âges I à III, nov. 2026 (avant 17.1)",
+  "steps": [
+   "Construire la maison-tour et produire du bétail des Highlands pour de la nourriture passive.",
+   "Âge II avec l'Abbaye des Îles : la relique placée dans un bâtiment militaire accélère production et recherches, et l'abbaye soigne autour d'elle.",
+   "Mettre la relique dans la caserne et sortir l'infanterie de raid rapide, payée en nourriture, pour tenir le Byzantin loin des cerfs.",
+   "Déplacer la relique dans le champ de tir pour produire vite des archers des Highlands, ajouter le hall de rassemblement et des hommes d'armes.",
+   "À l'âge III, prendre l'amélioration des hommes d'armes (+3 de dégâts et dégâts contre la cavalerie) et appeler les Border Reivers au hall de rassemblement.",
+   "Attaquer avec les hommes d'armes devant, archers et Border Reivers derrière."
+  ],
+  "fr": "Les Écossais gênent le boom byzantin avec une infanterie de raid bon marché, puis bâtissent une armée d'archers des Highlands et d'hommes d'armes blindés ; avec les Border Reivers à l'âge III, elle écrase une armée byzantine faite seulement de tireurs.",
+  "en": "Scots disrupt the Byzantine boom with cheap raiding infantry, then build an army of Highland archers and armored men-at-arms; with Border Reivers in Castle Age it crushes a Byzantine army made only of ranged units.",
+  "tags": [
+   "écossais",
+   "byzantins",
+   "abbaye des îles",
+   "archers des highlands",
+   "hommes d'armes",
+   "border reivers",
+   "hall de rassemblement"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "_ehIt5bkr1E",
+  "channel": "FitzBro",
+  "kind": "counter",
+  "title": "Archers des Highlands contre arcs longs",
+  "context": "Écossais contre Byzantins, âges II et III, nov. 2026 (avant 17.1)",
+  "steps": [
+   "Ne pas rester à distance face à un groupe défensif d'archers et d'arcs longs : tu perds des unités à chaque échange.",
+   "Réduire la distance d'un coup : de près, l'archer des Highlands frappe plus fort (8 de base contre 7 pour l'archer classique) malgré une portée plus courte.",
+   "Mettre des hommes d'armes devant pour encaisser les tirs pendant l'approche."
+  ],
+  "fr": "L'archer des Highlands a plus de dégâts mais moins de portée que l'arc long : il gagne au contact et perd à distance.",
+  "en": "The Highland archer has more damage but less range than the longbow: it wins up close and loses at range.",
+  "tags": [
+   "écossais",
+   "archers des highlands",
+   "arcs longs",
+   "byzantins"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "_ehIt5bkr1E",
+  "channel": "FitzBro",
+  "kind": "tip",
+  "title": "Lire la pierre récoltée pour deviner un deuxième centre-ville",
+  "context": "Général, âge II, nov. 2026",
+  "steps": [],
+  "fr": "Envoie l'éclaireur regarder la mine de pierre adverse : la quantité déjà récoltée indique si l'adversaire prépare un deuxième centre-ville ou s'il l'a dépensée ailleurs (citernes byzantines par exemple).",
+  "en": "Send your scout to look at the enemy stone mine: how much has been mined tells you whether the opponent is preparing a second Town Center or spent it elsewhere (e.g. Byzantine cisterns).",
+  "tags": [
+   "éclaireur",
+   "pierre",
+   "2 TC",
+   "information"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "_ehIt5bkr1E",
+  "channel": "FitzBro",
+  "kind": "tip",
+  "title": "Contre un adversaire qui booste chez lui",
+  "context": "Général, âge II, nov. 2026",
+  "steps": [],
+  "fr": "Si l'adversaire reste dans sa base à booster, garde une armée sur la carte pour l'empêcher d'aller sur ses cerfs et sur sa deuxième mine d'or.",
+  "en": "If the opponent sits in base booming, keep an army on the map to stop them from reaching their deer and second gold mine.",
+  "tags": [
+   "contrôle de carte",
+   "boom",
+   "cerfs"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "_ehIt5bkr1E",
+  "channel": "FitzBro",
+  "kind": "counter",
+  "title": "Byzantins contre Écossais : défense et composition",
+  "context": "Byzantins contre Écossais, âges II et III, nov. 2026 (avant 17.1)",
+  "steps": [
+   "Améliorer l'avant-poste et sortir des archers dès que l'infanterie de raid écossaise est repérée.",
+   "Prendre le Domaine viticole pour l'huile d'olive des baies et des oliveraies, et le contrat occidental pour les arcs longs.",
+   "Ne pas jouer que des tireurs : face à une masse d'hommes d'armes blindés, ajouter des arbalétriers et une ligne de mêlée."
+  ],
+  "fr": "Le Byzantin repousse facilement les raids écossais avec un avant-poste amélioré et des archers, mais une armée faite seulement d'archers et d'arcs longs fond face aux hommes d'armes améliorés : il faut des arbalétriers.",
+  "en": "Byzantines easily repel Scots raids with an upgraded outpost and archers, but an army of only archers and longbows melts against upgraded men-at-arms: crossbows are needed.",
+  "tags": [
+   "byzantins",
+   "écossais",
+   "arbalétriers",
+   "arcs longs",
+   "domaine viticole",
+   "hommes d'armes"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "_ehIt5bkr1E",
+  "channel": "FitzBro",
+  "kind": "tip",
+  "title": "Écossais : le bétail sur les baies",
+  "context": "Écossais, âges I et II, nov. 2026 (avant 17.1)",
+  "steps": [],
+  "fr": "Le bétail des Highlands mange les baies sans jamais épuiser le buisson : poste plusieurs têtes sur chaque buisson pour une nourriture qui ne s'arrête pas, et garde un autre buisson pour t'étendre plus tard.",
+  "en": "Highland cattle eat from berry bushes without ever depleting them: station several head on each bush for food that never runs out, and keep another bush to expand to later.",
+  "tags": [
+   "écossais",
+   "bétail",
+   "baies",
+   "économie"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "YE--Iuh6EJI",
+  "channel": "GiveUAnxiety",
+  "kind": "plan",
+  "title": "Jin à un centre-ville : harcèlement puis âge III semi-rapide",
+  "context": "Jin contre Byzantins, Dry Arabia, âges II et III, déc. 2026",
+  "steps": [
+   "Âge II avec le repère pâturage et écurie.",
+   "Aller tôt sur la chasse sans tour : le Byzantin ne sort pas d'unités avant longtemps ; prendre la brouette tôt.",
+   "Produire quelques archers à cheval pour harceler les villageois, avec l'éclaireur pour leur donner la vue.",
+   "Arrêter d'en produire quand les arcs longs byzantins sortent, et améliorer attaque et armure contre les projectiles.",
+   "Passer l'âge III avec le repère à karma si personne ne vous attaque.",
+   "Armée de cavaliers, d'archers à cheval et de Pagodes de fer : prendre les flancs et couper les renforts adverses."
+  ],
+  "fr": "Le Jin joue désormais souvent à un centre-ville : il harcèle avec quelques archers à cheval, booste sur la chasse, passe vite à l'âge III et utilise la mobilité de sa cavalerie pour couper l'armée byzantine de ses renforts.",
+  "en": "Jin now often plays one Town Center: it harasses with a few horse archers, booms on hunt, goes up to Castle quickly and uses its cavalry mobility to cut the Byzantine army off from reinforcements.",
+  "tags": [
+   "jin",
+   "byzantins",
+   "1 TC",
+   "archers à cheval",
+   "pagode de fer",
+   "harcèlement"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "YE--Iuh6EJI",
+  "channel": "GiveUAnxiety",
+  "kind": "tip",
+  "title": "Archers à cheval Jin : fragiles",
+  "context": "Jin, âge II, déc. 2026",
+  "steps": [],
+  "fr": "L'archer à cheval Jin n'a que 61 PV et compte comme cavalerie : un piquier le frappe très fort. Recule les blessés, garde l'éclaireur avec eux pour la vision et ne les fais pas plonger sous les tours.",
+  "en": "The Jin horse archer has only 61 HP and counts as cavalry: a spearman hits it very hard. Pull back wounded ones, keep the scout with them for vision and do not dive them under towers.",
+  "tags": [
+   "jin",
+   "archers à cheval",
+   "piquiers",
+   "micro"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "YE--Iuh6EJI",
+  "channel": "GiveUAnxiety",
+  "kind": "counter",
+  "title": "Byzantins contre harcèlement d'archers à cheval",
+  "context": "Byzantins contre Jin, âge II, déc. 2026",
+  "steps": [
+   "Sortir les arcs longs mercenaires dès que l'huile d'olive le permet : une fois en place, les archers à cheval ne peuvent plus rien faire.",
+   "Poser une tour sur la mine d'or.",
+   "Placer les tours là où les villageois se tiennent naturellement, pour qu'ils puissent s'y réfugier tout de suite.",
+   "Reculer les villageois dès qu'ils sont bas en vie."
+  ],
+  "fr": "Contre le harcèlement Jin, le Byzantin doit sortir ses arcs longs au plus tôt et poser des tours sur l'or, à l'endroit où ses villageois peuvent y entrer immédiatement.",
+  "en": "Against Jin harassment, Byzantines must get longbows out as early as possible and build towers on gold, right where villagers can garrison immediately.",
+  "tags": [
+   "byzantins",
+   "jin",
+   "arcs longs",
+   "tours",
+   "archers à cheval"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "YE--Iuh6EJI",
+  "channel": "GiveUAnxiety",
+  "kind": "tip",
+  "title": "Toujours repérer sa deuxième chasse",
+  "context": "Général, âge II, déc. 2026",
+  "steps": [],
+  "fr": "Repère ta deuxième chasse tôt : sans elle, tes villageois finissent sur des baies alors qu'un bon troupeau de cerfs attendait à côté, et tu peux même renoncer à tort à l'amélioration de chasse.",
+  "en": "Scout your second hunt early: without it your villagers end up on berries while a good deer herd was waiting nearby, and you may wrongly skip the hunting upgrade.",
+  "tags": [
+   "éclaireur",
+   "chasse",
+   "cerfs"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "YE--Iuh6EJI",
+  "channel": "GiveUAnxiety",
+  "kind": "tip",
+  "title": "Byzantins : émissaires selon le repère d'âge II",
+  "context": "Byzantins, âges II et III, déc. 2026",
+  "steps": [],
+  "fr": "Avec le Domaine viticole, les émissaires pour les postes de commerce se produisent au centre-ville, ce qui coûte un villageois. L'autre repère en donne un gratuitement et peut en produire, ce qui permet d'établir le commerce très tôt.",
+  "en": "With the Grand Winery, emissaries for trade posts are trained at the Town Center, costing a villager. The other landmark gives one for free and can train them, allowing very early trade.",
+  "tags": [
+   "byzantins",
+   "émissaires",
+   "commerce",
+   "domaine viticole"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "p_Lumqy-wS4",
+  "channel": "Corvinus1",
+  "kind": "tip",
+  "title": "Japonais : poser les monastères en défense",
+  "context": "Japonais, âges III et IV, sept. 2026 (guide FFA, vaut aussi en 1v1)",
+  "steps": [],
+  "fr": "Chaque monastère japonais applique toutes les 6 s un sutra à l'ennemi le plus proche, qui réduit ses dégâts de 50 % pendant 60 s. Construis tes monastères sur le chemin des attaques, en position défensive, et produis beaucoup de moines.",
+  "en": "Each Japanese monastery applies a sutra every 6 s to the nearest enemy, cutting its damage by 50% for 60 s. Build your monasteries on attack paths, in defensive positions, and make many monks.",
+  "tags": [
+   "japonais",
+   "monastère",
+   "moines",
+   "défense"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "p_Lumqy-wS4",
+  "channel": "Corvinus1",
+  "kind": "plan",
+  "title": "Japonais à un centre-ville : moines et Ozutsu",
+  "context": "Japonais, âges III et IV, sept. 2026 (guide FFA, vaut aussi en 1v1)",
+  "steps": [
+   "Jouer à un seul centre-ville et passer à l'âge III vite, avec des tours sur les baies et l'or si un voisin est agressif.",
+   "Multiplier les monastères et produire des moines sans arrêt pour l'or et les reliques.",
+   "Passer à l'âge IV avec l'armurerie de Tanegashima pour produire des Ozutsu.",
+   "Ajouter des Onna-Bugeisha ou des samouraïs (ou des chevaliers) et garder des moines pour soigner."
+  ],
+  "fr": "Le Japonais peut jouer à un seul centre-ville en finançant son armée par une masse de moines, puis passer à l'âge IV avec l'armurerie de Tanegashima pour les Ozutsu.",
+  "en": "Japanese can play a single Town Center, funding the army with a mass of monks, then go Imperial with the Tanegashima Gunsmith for Ozutsu.",
+  "tags": [
+   "japonais",
+   "moines",
+   "ozutsu",
+   "tanegashima",
+   "onna-bugeisha",
+   "samouraïs"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "nMLTruAw_vg",
+  "channel": "TEAMTRIANGLE",
+  "kind": "plan",
+  "title": "Lancastre : rush du château de Lancastre",
+  "context": "Lancastre contre Maliens, âges I à III, sept. 2026",
+  "steps": [
+   "Caserne à l'âge I et quelques piquiers pour gêner.",
+   "Construire le château de Lancastre en avant, près de la base adverse (surtout sur les cartes à courte distance) ; les unités en garnison ajoutent des flèches.",
+   "Appeler les nobles depuis le château : cinq demi-lanciers ; plus de manoirs les rendent moins chers mais n'en donnent pas plus.",
+   "Passer à l'âge III avec la Tour blanche et ses gardes du comte, poser casernes et champs de tir toujours plus près de l'adversaire.",
+   "Ajouter des yeomen et attaquer avec gardes du comte et yeomen pendant que l'adversaire n'a pas fini son passage d'âge."
+  ],
+  "fr": "Le château de Lancastre, posé en avant comme une Tour blanche à l'âge II, sert de base à des demi-lanciers puis aux gardes du comte et yeomen de l'âge III pour étouffer l'adversaire.",
+  "en": "The Lancaster Castle, dropped forward like a Feudal White Tower, backs up Demilancers, then Castle Age Earl's Guards and Yeomen to choke the opponent.",
+  "tags": [
+   "lancastre",
+   "château de lancastre",
+   "demi-lanciers",
+   "garde du comte",
+   "yeomen",
+   "tour blanche",
+   "rush"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "nMLTruAw_vg",
+  "channel": "TEAMTRIANGLE",
+  "kind": "tip",
+  "title": "Lancastre : garnison dans le château et manoirs bien placés",
+  "context": "Lancastre, âges II et III, sept. 2026",
+  "steps": [],
+  "fr": "Des unités en garnison dans le château de Lancastre ajoutent des flèches : posé sur l'or, il protège les mineurs qui s'y abritent. Un manoir ne profite qu'aux villageois qui travaillent dans son rayon : un manoir mal placé perd une partie du bonus.",
+  "en": "Units garrisoned in the Lancaster Castle add arrows: placed on gold it protects miners who shelter inside. A manor only benefits villagers working within its radius: a badly placed manor loses part of the bonus.",
+  "tags": [
+   "lancastre",
+   "château de lancastre",
+   "garnison",
+   "manoir"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "nMLTruAw_vg",
+  "channel": "TEAMTRIANGLE",
+  "kind": "counter",
+  "title": "Maliens contre agression d'âge I",
+  "context": "Maliens contre Lancastre, âges I et II, sept. 2026",
+  "steps": [
+   "Envoyer deux ou trois villageois poser une tour près de la mine de fosse.",
+   "Y amener un ou deux moutons pour garder le revenu d'or passif sans mettre plus de monde sur l'or.",
+   "Le moulin construit là n'est pas perdu : il servira à produire le bétail et les améliorations."
+  ],
+  "fr": "Contre une agression précoce, le Malien protège sa mine de fosse avec une tour et y amène des moutons ; le moulin posé là resservira pour le bétail.",
+  "en": "Against early aggression, Malians protect their pit mine with a tower and bring sheep there; the mill built there is reused for cattle.",
+  "tags": [
+   "maliens",
+   "mine de fosse",
+   "tour",
+   "défense",
+   "moutons"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "nMLTruAw_vg",
+  "channel": "TEAMTRIANGLE",
+  "kind": "counter",
+  "title": "Maliens contre demi-lanciers et gardes du comte",
+  "context": "Maliens contre Lancastre, âges II et III, sept. 2026",
+  "steps": [
+   "Contre les demi-lanciers (peu de dégâts, 130 PV, 150 une fois améliorés), les javelots des donso font très mal.",
+   "Contre les gardes du comte, ne pas compter sur les donso : produire des guerriers musofadi.",
+   "Finir le passage d'âge et lancer les améliorations, sans le retarder sous la pression."
+  ],
+  "fr": "Les donso maliens repoussent les demi-lanciers, mais face aux gardes du comte il faut des musofadi et ne pas repousser son passage d'âge.",
+  "en": "Malian Donso repel Demilancers, but against Earl's Guards you need Musofadi and must not delay your age-up.",
+  "tags": [
+   "maliens",
+   "lancastre",
+   "donso",
+   "musofadi",
+   "demi-lanciers",
+   "garde du comte"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "zYvIt7AYP1o",
+  "channel": "Corvinus1",
+  "kind": "plan",
+  "title": "Horde d'or sur carte d'eau : pêche puis masse de keshiks",
+  "context": "Horde d'or, carte d'eau, âges I à IV, sept. 2026 (guide FFA, vaut aussi en 1v1)",
+  "steps": [
+   "Ne pas faire d'éclaireur : construire tout de suite un port et produire des bateaux de pêche (sept dans la partie).",
+   "Passer l'âge avec le choix qui donne de l'armure à distance aux keshiks.",
+   "Construire plusieurs écuries et produire des keshiks sans arrêt, avec la nourriture de la pêche.",
+   "Tuer les bateaux de pêche et les transports adverses avec des navires de démolition.",
+   "Prendre la triple production des écuries et viser les repères adverses."
+  ],
+  "fr": "Sur carte d'eau, la Horde d'or finance une masse de keshiks très résistants aux tirs grâce à la pêche, et utilise les navires de démolition contre l'économie navale adverse.",
+  "en": "On water maps, the Golden Horde funds a mass of arrow-resistant keshiks with fishing, and uses demolition ships against the enemy naval economy.",
+  "tags": [
+   "horde d'or",
+   "eau",
+   "keshiks",
+   "bateaux de pêche",
+   "navire de démolition"
+  ],
+  "level": "mid",
+  "verif": "douteux"
+ },
+ {
+  "video": "zYvIt7AYP1o",
+  "channel": "Corvinus1",
+  "kind": "tip",
+  "title": "Navires de démolition : bien choisir la cible",
+  "context": "Général, cartes d'eau, sept. 2026",
+  "steps": [],
+  "fr": "Un navire de démolition rentabilise sa mort sur un groupe de bateaux de pêche ou un transport plein de villageois. Le lancer sur un port à 150 de bois ne vaut pas le coup.",
+  "en": "A demolition ship pays off on a group of fishing boats or a transport full of villagers. Sending it into a 150-wood dock is not worth it.",
+  "tags": [
+   "eau",
+   "navire de démolition",
+   "bateaux de pêche"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "0wyZ0Y2aSjY",
+  "channel": "Bexder",
+  "kind": "build",
+  "title": "Lancastre : deux centres-villes et deux manoirs",
+  "context": "Lancastre, âges I à III, oct. 2026",
+  "steps": [
+   "Trois villageois sur l'or, six sur la nourriture, tous les suivants sur la nourriture ; pas besoin de repérer un rush d'âge I.",
+   "À 200 d'or, envoyer deux villageois construire le château de Lancastre à un endroit défensif (près des premiers cerfs ou de l'or où ira le deuxième centre-ville).",
+   "Pendant le passage d'âge : quatre sur la nourriture, cinq sur le bois tout de suite, puis les suivants sur la pierre jusqu'à quatre, puis le bois.",
+   "Une fois à l'âge II, construire d'abord un manoir, puis le deuxième centre-ville avec environ huit villageois et un deuxième manoir (par exemple sur les cerfs).",
+   "Si l'adversaire joue un âge III rapide : passer tous les bûcherons sur l'or ; à 10-11 sur l'or, renvoyer les nouveaux villageois sur le bois jusqu'au passage à l'âge III, toujours avec la Tour blanche à deux centres-villes.",
+   "Pendant le passage, appeler les demi-lanciers (400 ressources avec deux manoirs) pour disputer les reliques.",
+   "À l'âge III : caserne et champ de tir, monastère construit à deux villageois, gardes du comte et demi-lanciers sur les reliques, plus de manoirs puis transition vers les fermes."
+  ],
+  "fr": "Le Lancastre booste à deux centres-villes et deux manoirs derrière un château de Lancastre défensif, puis passe à l'âge III avec la Tour blanche en appelant des demi-lanciers moins chers pour prendre les reliques.",
+  "en": "House of Lancaster booms on two Town Centers and two manors behind a defensive Lancaster Castle, then goes to Castle Age with the White Tower while calling cheaper Demilancers to take relics.",
+  "tags": [
+   "lancastre",
+   "2 TC",
+   "manoir",
+   "château de lancastre",
+   "demi-lanciers",
+   "tour blanche",
+   "build order"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "0wyZ0Y2aSjY",
+  "channel": "Bexder",
+  "kind": "tip",
+  "title": "Lancastre : le deuxième centre-ville se rembourse",
+  "context": "Lancastre, âge II, oct. 2026",
+  "steps": [],
+  "fr": "Le centre-ville coûte 750 ressources et le Lancastre en récupère 800 en nourriture : le deuxième centre-ville est presque gratuit. Pose aussi un manoir dès l'âge II, qui rapporte des ressources tout de suite.",
+  "en": "The Town Center costs 750 resources and Lancaster gets 800 back as food: the second Town Center is almost free. Also build a manor right at Feudal, which pays out resources immediately.",
+  "tags": [
+   "lancastre",
+   "2 TC",
+   "manoir",
+   "économie"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "0wyZ0Y2aSjY",
+  "channel": "Bexder",
+  "kind": "reflex",
+  "title": "Lancastre : demi-lanciers contre un âge III rapide",
+  "context": "Lancastre contre Saint-Empire ou Ordre du Dragon, âges II et III, oct. 2026",
+  "steps": [],
+  "fr": "Quand l'adversaire joue un âge III rapide (Saint-Empire, Ordre du Dragon), appelle les demi-lanciers pendant ton propre passage d'âge pour contester les reliques. Contre l'Ordre du Dragon qui ouvre sur les cerfs, qui ne peut pas arriver à l'âge III avant environ 6 min 30, tu peux même les appeler avant ton passage.",
+  "en": "When the opponent goes fast Castle (HRE, Order of the Dragon), call the Demilancers during your own age-up to contest relics. Against Order of the Dragon opening on deer, which cannot reach Castle before about 6:30, you can even call them before your age-up.",
+  "tags": [
+   "lancastre",
+   "demi-lanciers",
+   "reliques",
+   "saint-empire",
+   "ordre du dragon"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "0wyZ0Y2aSjY",
+  "channel": "Bexder",
+  "kind": "tip",
+  "title": "Lancastre : ne pas avancer le château contre une civilisation qui produit beaucoup",
+  "context": "Lancastre, âge II, oct. 2026",
+  "steps": [],
+  "fr": "Contre une civilisation qui sort beaucoup d'unités à l'âge II, n'avance pas ton château de Lancastre : un seul repère défensif isolé ne servira à rien. Garde-le près de ta base.",
+  "en": "Against a civ that produces many Feudal units, do not push your Lancaster Castle forward: a single isolated defensive landmark will do nothing. Keep it near your base.",
+  "tags": [
+   "lancastre",
+   "château de lancastre",
+   "placement"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "VrznmtlAyak",
+  "channel": "IncaGames",
+  "kind": "plan",
+  "title": "Mongols contre Vikings : âge II rapide et contrôle de la carte",
+  "context": "Mongols contre Vikings, âges I et II, nov. 2026 (avant 17.1)",
+  "steps": [
+   "Repérer la base viking dès le début : si elle produit des piquiers, retarder un peu le passage d'âge.",
+   "Passer à l'âge II, prendre la brouette et envoyer un villageois poser une tour.",
+   "Poser des avant-postes et des tours avancées pour contrôler la carte, et disputer les reliques.",
+   "Construire plusieurs écuries tôt : en manquer a fait perdre un combat contre des hommes d'armes.",
+   "Multiplier les pâturages et les déplacer vers les mines d'or du fond quand il faut."
+  ],
+  "fr": "Contre les Vikings, le Mongol vérifie d'abord un rush de piquiers, puis prend vite le contrôle de la carte avec avant-postes et tours ; il doit construire ses écuries tôt pour ne pas perdre les combats contre les hommes d'armes.",
+  "en": "Against Vikings, Mongols first check for a spearman rush, then take map control quickly with outposts and towers; they must build stables early so as not to lose fights to men-at-arms.",
+  "tags": [
+   "mongols",
+   "vikings",
+   "âge II",
+   "avant-postes",
+   "écuries",
+   "pâturages"
+  ],
+  "level": "mid",
+  "verif": "douteux"
+ }
+]
