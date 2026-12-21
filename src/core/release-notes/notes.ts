@@ -27,6 +27,13 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("WoW Forever · fiche personnage", "WoW Forever · character sheet"),
+        items: [
+          b("Les objets de Forever retrouvent leurs icônes et leur niveau d'objet, un objet sans icône garde un pictogramme au lieu d'une case vide, et les liens vers des pages Retail ont disparu.", "Forever items get their icons and item level back, an item without an icon keeps a glyph instead of a blank box, and links to Retail pages are gone."),
+          b("Le personnage est plus grand au centre, avec ses statistiques juste dessous.", "The character is bigger in the middle, with its stats right below."),
+        ],
+      },
+      {
         title: b("Pokémon Champions", "Pokémon Champions"),
         items: [
           b("Les fiches d'équipe affichent enfin les vrais textes (nature, catégorie, puissance, précision, priorité) au lieu de codes.", "Team pages now show the real texts (nature, category, power, accuracy, priority) instead of raw codes."),
@@ -110,6 +117,7 @@ export const NOTES: ReleaseNote[] = [
           b("Conseils : 866 nouveaux conseils tirés des guides par civilisation de Beastyqt, Corvinus et Jeando (131 vidéos, dont « 2 jours 1 civ » Rus), classés par civilisation, adversaire, âge, unité et thème.", "Tips: 866 new tips from Beastyqt's, Corvinus's and Jeando's civilization guides (131 videos, including the Rus \"2 days 1 civ\"), sorted by civilization, opponent, age, unit and theme."),
           b("Profil, Statistiques et Ma progression : survole (ou touche, sur téléphone) une saison passée pour voir le rang le plus haut atteint dans cette saison, le rang de fin de saison, le classement mondial, le bilan et la dernière partie ; ta meilleure saison est signalée.", "Profile, Statistics and My progress: hover (or tap, on a phone) a past season to see the highest rank reached that season, the end of season rank, the world rank, the record and the last game; your best season is flagged."),
           b("Conseils : 155 doublons retirés (le même conseil dit dans plusieurs vidéos, comme attirer le sanglier vers sa base) ; on garde le plus complet.", "Tips: 155 duplicates removed (the same tip given in several videos, such as luring the boar to your base); the fullest one is kept."),
+          b("Conseils : 1040 conseils de plus tirés de 216 vidéos récentes (Jeanne d'Arc et presque toutes les civilisations), vérifiés contre les sous-titres et les notes de patch.", "Tips: 1040 more tips from 216 recent videos (Joan of Arc and almost every civilization), checked against the subtitles and the patch notes."),
           b("Les vidéos des conseils et des pros s'ouvrent dans le lecteur 1DIFF ; dans l'appli, elles restent dans la fenêtre au lieu de partir dans un autre navigateur.", "Videos linked from tips and pros open in the 1DIFF player; in the app they stay in its window instead of opening in another browser."),
           b("Une page complète par civilisation, à la même adresse dans l'encyclopédie : en bref, meilleurs builds, conseils tirés des vidéos à ranger par âge, par unité, par adversaire ou par thème, comment la jouer contre elle, et les vidéos qui en parlent le plus. Une barre en haut mène à chaque partie de la page.", "One complete page per civilization, at the same address in the encyclopedia: overview, top builds, tips from videos to sort by age, unit, opponent or theme, how to play against it, and the videos that cover it most. A bar at the top leads to each part of the page."),
           b("Nouvelle page « Les bases » dans l'encyclopédie : les conseils qui valent pour toutes les civs (économie, défense, raids, combats, éclairage, erreurs à éviter). Les points à travailler de l'analyse de partie y mènent directement.", "New \"The basics\" page in the encyclopedia: the tips that hold for every civ (economy, defense, raids, fights, scouting, mistakes to avoid). The points to work on in the game analysis lead straight to it."),
