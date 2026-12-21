@@ -1,0 +1,1339 @@
+[
+ {
+  "video": "bx_TnRjW6uE",
+  "channel": "Strat Hub",
+  "kind": "tip",
+  "title": "Macédoniens : l'argent, la cinquième ressource",
+  "context": "Macédoniens contre Anglais, toutes phases, août 2026",
+  "steps": [],
+  "fr": "Les Macédoniens gagnent de l'argent en plus quand leurs villageois récoltent l'or ou la pierre, et leurs améliorations se paient avec cet argent. L'arsenal, bâtiment unique, ajoute environ 12 % d'argent par minute selon l'argent déjà déposé à la mine située dans son influence.",
+  "en": "Macedonians earn extra silver whenever their villagers mine gold or stone, and their upgrades are paid with that silver. The Arsenal, a unique building, adds about 12% silver per minute based on the silver already deposited at the mine inside its influence.",
+  "tags": [
+   "macédoniens",
+   "argent",
+   "arsenal",
+   "économie"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "bx_TnRjW6uE",
+  "channel": "Strat Hub",
+  "kind": "tip",
+  "title": "Macédoniens : le camp de guerre renvoie des unités gratuites",
+  "context": "Macédoniens contre Anglais, âges II à IV, août 2026",
+  "steps": [],
+  "fr": "Le camp de guerre augmente la population maximale et, une fois assez de soldats perdus au combat, renvoie gratuitement l'unité varangienne choisie ; près de l'eau, il peut aussi renvoyer des navires. Le renfort coûte sept fois sa valeur en guerriers tombés : inutile de le poser avant d'avoir des pertes.",
+  "en": "The War Camp raises max population and, once enough soldiers have died in battle, sends back the chosen Varangian unit for free; near water it can also send ships. A reinforcement costs seven times its value in fallen warriors, so there is no point building it before you take losses.",
+  "tags": [
+   "macédoniens",
+   "camp de guerre",
+   "varangiens",
+   "renforts"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "bx_TnRjW6uE",
+  "channel": "Strat Hub",
+  "kind": "tip",
+  "title": "Macédoniens : de l'argent en détruisant repères et centres-villes",
+  "context": "Macédoniens contre Anglais, âges III et IV, août 2026",
+  "steps": [],
+  "fr": "Chaque unité à distance présente quand un repère ou un centre-ville ennemi est détruit rapporte de l'argent en bonus aux Macédoniens. Amener ses tireurs au siège des bâtiments clés paie donc deux fois.",
+  "en": "Every ranged unit present when an enemy landmark or town center is destroyed gives Macedonians bonus silver. Bringing your ranged units to sieges of key buildings pays twice.",
+  "tags": [
+   "macédoniens",
+   "argent",
+   "unités à distance",
+   "siège"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "bx_TnRjW6uE",
+  "channel": "Strat Hub",
+  "kind": "counter",
+  "title": "Contre l'infanterie lourde anglaise : arbalétriers et trébuchets tôt",
+  "context": "Macédoniens contre Anglais, âges III et IV, août 2026",
+  "steps": [
+   "Repérer les fantassins lourds anglais (beaucoup de points de vie et d'armure perçante)",
+   "Produire des arbalétriers, qui les contrent, avant qu'ils ne soient en masse",
+   "Pour assiéger un repère, amener des trébuchets dès le début de l'assaut plutôt qu'une armée seule",
+   "Ne pas laisser l'armée stationner devant sa base : l'adversaire renforce plus vite près de ses bâtiments"
+  ],
+  "fr": "Face aux fantassins lourds anglais (unités de l'âge IV), il faut des arbalétriers en nombre. Un assaut sans trébuchets laisse l'Anglais se renforcer près de ses bâtiments et coûte l'armée.",
+  "en": "Against heavy English footmen (Age IV units) you need plenty of crossbowmen. An assault without trebuchets lets the English reinforce near their buildings and costs you the army.",
+  "tags": [
+   "anglais",
+   "arbalétrier",
+   "trébuchet",
+   "infanterie lourde"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "bx_TnRjW6uE",
+  "channel": "Strat Hub",
+  "kind": "tip",
+  "title": "Contre les Anglais : l'abbaye des Rois donne un roi gratuit",
+  "context": "Macédoniens contre Anglais, âge II, août 2026",
+  "steps": [],
+  "fr": "Le repère anglais abbaye des Rois soigne les unités hors combat et produit un roi gratuit dès sa construction ; ce cavalier avec une aura de soin peut raider très tôt en âge II. Avoir une unité anti-cavalerie prête pour le chasser.",
+  "en": "The English Abbey of Kings landmark heals units out of combat and queues a free King on completion; this cavalry leader with a healing aura can raid very early in Age II. Have an anti-cavalry unit ready to chase it away.",
+  "tags": [
+   "anglais",
+   "roi",
+   "abbaye des rois",
+   "raid"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "WJ0FRxiHlqM",
+  "channel": "LaSh",
+  "kind": "build",
+  "title": "Ordre du Dragon : château rapide avec palais du burgrave",
+  "context": "Ordre du Dragon, âges I à III, déc. 2026",
+  "steps": [
+   "L'éclaireur ramène les moutons autour du centre-ville puis cherche le cerf proche de la base",
+   "Dès le cerf trouvé, y envoyer les 5 villageois de départ avec un moulin",
+   "Le premier villageois produit construit une maison puis va à l'or ; 3 villageois au total sur l'or",
+   "Sans menace d'âge sombre, prendre Techniques de survie (+15 %) pour rester longtemps sur le cerf",
+   "Les villageois suivants vont sur les moutons ; passer à l'âge II dès que possible avec la chapelle d'Aix (3 villageois), au bord du bois",
+   "Envoyer quelques villageois au bois pour une tour à l'or et 3 sur la pierre pour un seul chargement",
+   "Poser un emplacement sur la tour (20 or, 40 pierre), passer 5 villageois sur l'or, en laisser 1 au bois pour l'écurie, le reste sur la nourriture",
+   "Aucune unité militaire jusqu'à l'âge III ; si l'ennemi vient, les villageois se réfugient dans la tour",
+   "Âge III avec le palais du burgrave et une écurie : chevalier doré, puis production continue au palais"
+  ],
+  "fr": "Château rapide très gourmand mais pas tout-ou-rien : on mange le cerf hors de la base, une tour avec emplacement protège l'or, puis le palais du burgrave et un chevalier doré permettent de frapper fort à l'âge III.",
+  "en": "A greedy but not all-in fast Castle: eat the deer outside the base, a tower with an emplacement guards the gold, then the Burgrave Palace and a gilded knight let you hit hard in Age III.",
+  "tags": [
+   "ordre du dragon",
+   "château rapide",
+   "palais du burgrave",
+   "chapelle d'Aix",
+   "chevalier doré",
+   "tour"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "WJ0FRxiHlqM",
+  "channel": "LaSh",
+  "kind": "tip",
+  "title": "Ordre du Dragon : placer la chapelle d'Aix au bord du bois",
+  "context": "Ordre du Dragon, âge II, déc. 2026",
+  "steps": [],
+  "fr": "La chapelle d'Aix se pose toujours près du bois : son influence, plus large que celle du Saint-Empire, accélère tout le bûcheronnage et couvre encore les moutons. Si possible, l'or doit aussi être dans la zone, quitte à laisser les baies dehors ; plus tard, les fermes se construisent autour d'elle.",
+  "en": "Always place the Aachen Chapel by the woodline: its influence, larger than the Holy Roman Empire's, boosts all wood gathering and still covers the sheep. Include the gold if you can, even if berries end up outside; later, build your farms around it.",
+  "tags": [
+   "ordre du dragon",
+   "chapelle d'Aix",
+   "placement",
+   "économie"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "WJ0FRxiHlqM",
+  "channel": "LaSh",
+  "kind": "reflex",
+  "title": "Ordre du Dragon : pression à l'âge sombre pendant le château rapide",
+  "context": "Ordre du Dragon contre Vikings ou Ottomans, âges I et II, déc. 2026",
+  "steps": [],
+  "fr": "Si l'adversaire peut presser tôt (ex. Vikings, qui sortent des piquiers de leurs maisons longues), ramener les villageois du cerf sous le centre-ville, couper un arbre proche sans camp de bûcheron et poser vite une tour à l'or, avec beaucoup de villageois si des unités sont déjà là. Contre les Ottomans, dont la première unité sort lentement de l'école militaire, on peut rester sur le cerf.",
+  "en": "If the opponent can pressure early (e.g. Vikings, who make spearmen from their longhouses), pull the deer villagers back under the TC, chop a nearby tree without a lumber camp and quickly build a tower at the gold, using many villagers if units are already there. Against Ottomans, whose first unit comes slowly from the Military School, you can stay on the deer.",
+  "tags": [
+   "ordre du dragon",
+   "vikings",
+   "ottomans",
+   "tour",
+   "défense"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "WJ0FRxiHlqM",
+  "channel": "LaSh",
+  "kind": "tip",
+  "title": "Ordre du Dragon : chevalier doré et palais du burgrave",
+  "context": "Ordre du Dragon, âge III, déc. 2026",
+  "steps": [],
+  "fr": "Le chevalier doré (280 nourriture, 200 or, 400 PV) tue un villageois en deux coups et oblige l'ennemi à faire beaucoup de piquiers. Le palais du burgrave produit 35 % plus vite et 35 % moins cher et recherche 35 % plus vite : homme d'armes doré à 116 nourriture et 26 or, piquier à 78 nourriture et 26 bois. En production continue, il rapporte autant que 4 reliques dans la cathédrale de Regnitz.",
+  "en": "The gilded knight (280 food, 200 gold, 400 HP) two-shots villagers and forces lots of spearmen. The Burgrave Palace produces 35% faster and 35% cheaper and researches 35% faster: gilded man-at-arms for 116 food and 26 gold, spearman for 78 food and 26 wood. Producing nonstop, it is worth as much as 4 relics in the Regnitz Cathedral.",
+  "tags": [
+   "ordre du dragon",
+   "chevalier doré",
+   "palais du burgrave",
+   "homme d'armes",
+   "piquier"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "WJ0FRxiHlqM",
+  "channel": "LaSh",
+  "kind": "plan",
+  "title": "Ordre du Dragon : jouer l'âge III après le burgrave",
+  "context": "Ordre du Dragon, âge III, déc. 2026",
+  "steps": [
+   "Avec le chevalier et les hommes d'armes (ou piquiers contre la cavalerie), repousser l'armée d'âge II adverse",
+   "Reprendre la nourriture extérieure avec 5 villageois, une tour et un moulin",
+   "Ramasser les reliques avec des prélats, l'armée les protège",
+   "Mettre plus de villageois au bois et passer aux fermes autour de la chapelle d'Aix",
+   "Rattraper brouette puis hache, prendre Guerriers inspirés (+1 armure, +10 % dégâts) et garder 3 à 5 prélats dans l'armée",
+   "Viser une grosse poussée vers 20 minutes, ou finir plus tôt si l'adversaire n'a pas d'armée"
+  ],
+  "fr": "Après le château rapide, on chasse l'armée adverse, on récupère reliques et nourriture extérieure, puis on bâtit une économie de fermes sous la chapelle d'Aix avant de pousser avec une armée soignée par les prélats.",
+  "en": "After the fast Castle, chase the enemy army off, take relics and outside food, then build a farm economy under the Aachen Chapel before pushing with an army healed by prelates.",
+  "tags": [
+   "ordre du dragon",
+   "prélat",
+   "reliques",
+   "guerriers inspirés",
+   "fermes"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "WJ0FRxiHlqM",
+  "channel": "LaSh",
+  "kind": "tip",
+  "title": "Ordre du Dragon : ne pas perdre les unités chères",
+  "context": "Ordre du Dragon, âge III, déc. 2026",
+  "steps": [],
+  "fr": "Le chevalier doré sert à raider : entrer, tuer un villageois au bois ou à l'or, ressortir, puis rentrer se faire soigner par les prélats plutôt que charger des piquiers. Les hommes d'armes, peu chers pour cette civ, peuvent être engagés plus librement.",
+  "en": "Use the gilded knight to raid: go in, kill a villager at wood or gold, leave, then come back to be healed by prelates instead of charging spearmen. Men-at-arms are cheap for this civ and can be committed more freely.",
+  "tags": [
+   "ordre du dragon",
+   "chevalier doré",
+   "raid",
+   "prélat"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "WJ0FRxiHlqM",
+  "channel": "LaSh",
+  "kind": "tip",
+  "title": "Ordre du Dragon : composition arbalétriers et hommes d'armes",
+  "context": "Ordre du Dragon, âges III et IV, déc. 2026",
+  "steps": [],
+  "fr": "Les arbalétriers de l'Ordre ont une portée accrue : avec les hommes d'armes, c'est la base de l'armée. Ajouter des cavaliers si l'ennemi fait des arbalétriers, des piquiers contre beaucoup de cavalerie légère, des landsknechts dans une grosse armée sauf face à des archers et chevaliers. Contre une masse de tireurs, 2 ou 3 mangonneaux (non dorés) suffisent.",
+  "en": "Order crossbowmen have extra range: with men-at-arms they form the core army. Add horsemen if the enemy makes crossbows, spearmen against lots of light cavalry, landsknechte in a big army except against archers and knights. Against masses of ranged units, 2 or 3 mangonels (not gilded) are enough.",
+  "tags": [
+   "ordre du dragon",
+   "arbalétrier",
+   "homme d'armes",
+   "cavalier",
+   "landsknecht",
+   "mangonneau"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "WJ0FRxiHlqM",
+  "channel": "LaSh",
+  "kind": "plan",
+  "title": "Ordre du Dragon : passage à l'âge IV et armée de fin de partie",
+  "context": "Ordre du Dragon, âge IV, déc. 2026",
+  "steps": [
+   "Sécuriser les mines d'or suivantes avec tours à emplacement d'espringale, murs ou château",
+   "Continuer fermes, améliorations économiques et de forge",
+   "Passer à l'âge IV avec le palais de Souabe pour l'économie",
+   "Produire des canonniers à main dorés, très chers mais très forts, avec cavaliers et hommes d'armes élite (landsknechts en option)",
+   "Ajouter un atelier de siège pour des couleuvrines contre les défenses et le siège ennemis"
+  ],
+  "fr": "En fin de partie, l'Ordre mise sur les canonniers à main dorés soutenus par cavaliers et hommes d'armes élite, avec quelques couleuvrines, après avoir sécurisé l'or par des défenses statiques.",
+  "en": "In the late game the Order relies on gilded handcannoneers backed by elite horsemen and men-at-arms plus a few culverins, after securing gold with static defenses.",
+  "tags": [
+   "ordre du dragon",
+   "canonnier à main",
+   "palais de Souabe",
+   "couleuvrine",
+   "âge IV"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "m_Wt0qDjlAo",
+  "channel": "Swaggy",
+  "kind": "build",
+  "title": "Ordre du Dragon : château rapide au cerf, Regnitz ou burgrave",
+  "context": "Ordre du Dragon, âges I à III, sept. 2026",
+  "steps": [
+   "5 villageois sur les moutons les plus proches ; l'éclaireur ramène les moutons puis cherche le cerf",
+   "Premier villageois produit à l'or, 3 au total sur l'or, puis rallier sur les moutons",
+   "Cerf trouvé : y envoyer les villageois des moutons, le pousser vers eux avec l'éclaireur, moulin puis Techniques de survie",
+   "Rallier sur la nourriture jusqu'à 3 sur les moutons, puis un 4e sur l'or",
+   "Âge II avec un seul villageois constructeur : chapelle d'Aix si elle couvre or, moutons et bois, sinon palais de Meinwerk",
+   "2 villageois sur les arbres isolés ; avec le bois d'une tour, un villageois de nourriture la construit à l'or puis y reste (5 sur l'or)",
+   "Le constructeur du repère rejoint le bois (3 au bois) ; vers 5 min 30, l'âge III est presque prêt",
+   "Âge III : cathédrale de Regnitz si l'adversaire fait 2 TC sans unités, sinon palais du burgrave",
+   "Avec Regnitz, une écurie pour 2 ou 3 chevaliers dorés ; avec le burgrave, un monastère pour les prélats"
+  ],
+  "fr": "Château rapide où l'on mange d'abord le cerf extérieur. Le repère d'âge III dépend du scouting : Regnitz contre un adversaire qui boome sans unités (viser au moins 4 reliques), burgrave si l'on va être attaqué.",
+  "en": "Fast Castle that eats the outside deer first. The Age III landmark depends on scouting: Regnitz against an opponent booming without units (aim for at least 4 relics), Burgrave if you will be attacked.",
+  "tags": [
+   "ordre du dragon",
+   "château rapide",
+   "cathédrale de Regnitz",
+   "palais du burgrave",
+   "palais de Meinwerk",
+   "chevalier doré"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "m_Wt0qDjlAo",
+  "channel": "Swaggy",
+  "kind": "reflex",
+  "title": "Château rapide : toujours la nourriture extérieure d'abord",
+  "context": "Ordre du Dragon, âge I, sept. 2026",
+  "steps": [],
+  "fr": "En château rapide, aller sur le cerf quelle que soit la civ adverse, sauf si le scouting montre à coup sûr un rush d'âge sombre. Si l'ennemi attaque le cerf, rentrer sur les moutons gardés sous le centre-ville : il en reste assez pour atteindre l'âge III. Si une carcasse de cerf occupe l'emplacement du moulin, réassigner les villageois restés immobiles.",
+  "en": "When fast castling, go on the deer whatever the enemy civ, unless scouting shows a sure Dark Age rush. If the enemy attacks the deer, fall back on the sheep kept under the TC: there is enough left to reach Age III. If a deer carcass sits where the mill goes, re-task the villagers left standing idle.",
+  "tags": [
+   "ordre du dragon",
+   "château rapide",
+   "cerf",
+   "moutons"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "m_Wt0qDjlAo",
+  "channel": "Swaggy",
+  "kind": "tip",
+  "title": "Après 12 villageois sur la nourriture, ralliement sur le bois",
+  "context": "Ordre du Dragon, âge III, sept. 2026",
+  "steps": [],
+  "fr": "Une fois 12 villageois sur la nourriture à l'âge III, mettre le point de ralliement du centre-ville sur le bois pour le reste de la partie : le bois sert aux archeries, à la forge et aux fermes de la transition. On retire ensuite des bûcherons vers l'or ou la nourriture selon les besoins.",
+  "en": "Once 12 villagers are on food in Age III, set the TC rally point on wood for the rest of the game: wood pays for archery ranges, blacksmith and the farms of the transition. Then pull woodcutters to gold or food as needed.",
+  "tags": [
+   "ordre du dragon",
+   "économie",
+   "point de ralliement",
+   "bois"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "m_Wt0qDjlAo",
+  "channel": "Swaggy",
+  "kind": "counter",
+  "title": "Contrer le château rapide de l'Ordre du Dragon",
+  "context": "Contre Ordre du Dragon, âges II et III, sept. 2026",
+  "steps": [
+   "Empêcher la récolte de l'or : rush de piquiers sur le cerf ou forcer des tours à son or",
+   "Produire beaucoup d'unités d'âge II pour l'obliger à rester sur la carte, à faire des unités ou à passer tôt aux fermes (civ très gourmande en nourriture)",
+   "S'il atteint l'âge III, attaquer ses sources de nourriture et lui refuser les reliques, même s'il a pris le burgrave",
+   "Préparer une réponse avant qu'il ne masse des arbalétriers dorés"
+  ],
+  "fr": "On contre l'Ordre comme tout château rapide : couper l'or et la nourriture extérieure, garder la pression en âge II, puis refuser reliques et nourriture à l'âge III.",
+  "en": "Counter the Order like any fast Castle: cut gold and outside food, keep Age II pressure, then deny relics and food in Age III.",
+  "tags": [
+   "ordre du dragon",
+   "château rapide",
+   "piquier",
+   "reliques",
+   "arbalétrier doré"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "m_Wt0qDjlAo",
+  "channel": "Swaggy",
+  "kind": "tip",
+  "title": "Escorter les prélats avant de raider avec les chevaliers",
+  "context": "Ordre du Dragon, âge III, sept. 2026",
+  "steps": [],
+  "fr": "Les premiers chevaliers doivent d'abord protéger les prélats qui ramassent les reliques ; on peut les séparer, l'un suivant le raid ennemi, l'autre gardant les prélats. Raider seulement quand les reliques sont prises ou que l'armée adverse est loin, et ne jamais perdre un chevalier : le ramener se faire soigner.",
+  "en": "The first knights should first protect the prelates gathering relics; you can split them, one following the enemy raid and one guarding prelates. Raid only once relics are taken or the enemy army is far away, and never lose a knight: bring it back to be healed.",
+  "tags": [
+   "ordre du dragon",
+   "chevalier doré",
+   "prélat",
+   "reliques"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "m_Wt0qDjlAo",
+  "channel": "Swaggy",
+  "kind": "plan",
+  "title": "Ordre du Dragon : transition archeries à l'âge III",
+  "context": "Ordre du Dragon, âges III et IV, sept. 2026",
+  "steps": [
+   "Après les reliques et les sites sacrés, construire des archeries",
+   "Archers dorés (plus rapides, plus de portée et de dégâts) contre les masses de piquiers, puis arbalétriers dorés",
+   "Ajouter une caserne : hommes d'armes et piquiers pour tenir la ligne, chevaliers pour raider et viser les tireurs",
+   "Prendre Guerriers inspirés et l'amélioration de soin des prélats, garder des prélats avec l'armée",
+   "En combat, viser les piquiers avec les archers et reculer les chevaliers blessés"
+  ],
+  "fr": "Quand l'adversaire répond par des piquiers, l'Ordre passe aux archers puis arbalétriers dorés, avec infanterie devant et chevaliers pour raider, le tout soigné par les prélats : soigner 200 PV d'un chevalier revient à récupérer 200 ressources.",
+  "en": "When the opponent answers with spearmen, the Order switches to gilded archers then crossbows, with infantry in front and knights to raid, all healed by prelates: healing 200 HP on a knight is like getting 200 resources back.",
+  "tags": [
+   "ordre du dragon",
+   "archer doré",
+   "arbalétrier doré",
+   "prélat",
+   "guerriers inspirés"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "m_Wt0qDjlAo",
+  "channel": "Swaggy",
+  "kind": "build",
+  "title": "Ordre du Dragon contre Mongols : rush de piquiers dorés",
+  "context": "Ordre du Dragon contre Mongols, âges I et II, sept. 2026 (partiel, non optimisé)",
+  "steps": [
+   "Commencer par le bois et construire une caserne",
+   "Laisser 2 villageois au bois, les autres sur le cerf",
+   "Envoyer les piquiers dorés tuer des villageois avant que les Mongols n'aient des piquiers",
+   "Garder les piquiers en vie : un piquier doré vaut presque deux piquiers normaux",
+   "Continuer sur le cerf, prendre Techniques de survie et monter à l'âge II puis III (chapelle d'Aix pour couvrir cerf et bois)"
+  ],
+  "fr": "Contre une civ qui aime rusher à l'âge sombre comme les Mongols, l'Ordre peut rusher le premier avec des piquiers dorés : l'adversaire, qui attend un château rapide, doit se défendre au lieu d'attaquer.",
+  "en": "Against a civ that likes to Dark Age rush, like Mongols, the Order can rush first with gilded spearmen: the opponent, expecting a fast Castle, has to defend instead of attacking.",
+  "tags": [
+   "ordre du dragon",
+   "mongols",
+   "piquier doré",
+   "rush",
+   "âge sombre"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "m_Wt0qDjlAo",
+  "channel": "Swaggy",
+  "kind": "tip",
+  "title": "Repère à reliques : vérifier qu'elles sont toutes accessibles",
+  "context": "Général, âge III, sept. 2026",
+  "steps": [],
+  "fr": "Avant de choisir un repère qui rapporte grâce aux reliques, vérifier sur la carte que toutes les reliques et sites sacrés sont accessibles : sur certaines cartes l'un d'eux est hors d'atteinte et le repère perd de sa valeur.",
+  "en": "Before choosing a landmark that pays off through relics, check that every relic and sacred site on the map is reachable: on some maps one is out of reach and the landmark loses value.",
+  "tags": [
+   "reliques",
+   "carte",
+   "repère"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "p4Lqj7mTVwA",
+  "channel": "Mao Mao",
+  "kind": "counter",
+  "title": "Contre le roi anglais : des cavaliers plutôt que des piquiers",
+  "context": "Sengoku contre Anglais, âge II, sept. 2026",
+  "steps": [
+   "Voir le roi anglais arriver en âge II",
+   "Produire des cavaliers (yari montés pour Sengoku) plutôt que des piquiers",
+   "Le poursuivre sans relâche pour qu'il ne puisse pas se soigner",
+   "En profiter pour viser aussi ses unités hors de position"
+  ],
+  "fr": "Le roi se soigne dès qu'il sort du combat : des piquiers ne le rattrapent jamais. Des cavaliers, plus rapides, le suivent et l'empêchent de récupérer jusqu'à le tuer.",
+  "en": "The King heals as soon as it leaves combat, so spearmen never catch it. Faster horsemen follow it and stop it from recovering until it dies.",
+  "tags": [
+   "sengoku",
+   "anglais",
+   "roi",
+   "cavalier",
+   "yari monté"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "p4Lqj7mTVwA",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Plonger sur un centre-ville : +1 armure à distance d'abord",
+  "context": "Sengoku contre Anglais, âge II, sept. 2026",
+  "steps": [],
+  "fr": "Avant d'envoyer ses unités sous un centre-ville ennemi, rechercher l'amélioration +1 armure à distance à la forge. Sengoku et Japonais l'ont vite car leur forge est déjà là.",
+  "en": "Before diving units under an enemy town center, research +1 ranged armor at the blacksmith. Sengoku and Japanese get it quickly since their blacksmith is already there.",
+  "tags": [
+   "sengoku",
+   "forge",
+   "armure",
+   "centre-ville"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "p4Lqj7mTVwA",
+  "channel": "Mao Mao",
+  "kind": "reflex",
+  "title": "L'adversaire fait 2 TC : château, reliques, puis ton 2e TC",
+  "context": "Général, âges II et III, sept. 2026",
+  "steps": [],
+  "fr": "Quand tu vois l'adversaire poser un deuxième centre-ville, inutile de forcer une attaque : quelques unités pour se défendre, monter à l'âge III, ramasser les reliques, puis poser ton propre deuxième centre-ville.",
+  "en": "When you see the opponent drop a second town center, no need to force an attack: a few units to defend, go up to Age III, take the relics, then drop your own second town center.",
+  "tags": [
+   "2 TC",
+   "château",
+   "reliques",
+   "économie"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "p4Lqj7mTVwA",
+  "channel": "Mao Mao",
+  "kind": "counter",
+  "title": "Anglais contre samouraïs et yumi : hommes d'armes et arbalétriers",
+  "context": "Anglais contre Sengoku, âge III, sept. 2026",
+  "steps": [
+   "Défendre sa première mine d'or avec la tour blanche, protéger ou murer la deuxième",
+   "Produire des hommes d'armes, qui encaissent les flèches des yumi",
+   "Ajouter des arbalétriers comme principale source de dégâts"
+  ],
+  "fr": "Face aux samouraïs montés et archers yumi Sengoku, l'Anglais s'appuie sur des hommes d'armes, qui ne prennent presque rien des archers, avec des arbalétriers derrière pour les dégâts.",
+  "en": "Against Sengoku mounted samurai and yumi archers, English rely on men-at-arms, who take almost nothing from archers, with crossbowmen behind for damage.",
+  "tags": [
+   "anglais",
+   "sengoku",
+   "homme d'armes",
+   "arbalétrier",
+   "samouraï monté",
+   "yumi"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "p4Lqj7mTVwA",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Anglais : tour blanche à l'arrière pour protéger les fermes",
+  "context": "Anglais contre Sengoku, âge III, sept. 2026",
+  "steps": [],
+  "fr": "Placer la tour blanche à l'arrière, là où elle couvre fermes et villageois, plutôt qu'en avant ; mal placée, elle laisse les fermes sans défense et tombe vite. L'Anglais peut ensuite s'étendre petit à petit avec murs et tours.",
+  "en": "Place the White Tower at the back, where it covers farms and villagers, rather than forward; badly placed, it leaves farms open and falls quickly. English can then expand step by step with walls and towers.",
+  "tags": [
+   "anglais",
+   "tour blanche",
+   "fermes",
+   "défense"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "p4Lqj7mTVwA",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Ne pas lancer un repère sous la pression avec trop peu de villageois",
+  "context": "Général, âge IV, sept. 2026",
+  "steps": [],
+  "fr": "Un repère d'âge IV construit par sept villageois à portée de l'armée ennemie ne sera pas terminé : soit on le protège avec l'armée, soit on le construit en sécurité avec beaucoup plus de villageois.",
+  "en": "An Age IV landmark built by seven villagers within reach of the enemy army will not finish: either protect it with your army or build it safely with many more villagers.",
+  "tags": [
+   "repère",
+   "passage d'âge",
+   "villageois"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "p4Lqj7mTVwA",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Masse de mêlée : éviter les goulets",
+  "context": "Sengoku contre Anglais, âge IV, sept. 2026",
+  "steps": [],
+  "fr": "Une armée de mêlée (ex. samouraïs montés) coincée dans un passage étroit ne peut pas encercler l'ennemi et se fait tuer sans rien faire. Combattre en terrain ouvert ou attirer l'ennemi hors du goulet.",
+  "en": "A melee army (e.g. mounted samurai) stuck in a narrow passage cannot surround the enemy and dies doing nothing. Fight in open ground or lure the enemy out of the choke.",
+  "tags": [
+   "sengoku",
+   "samouraï monté",
+   "mêlée",
+   "positionnement"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "nMvCL0D5qC4",
+  "channel": "Mao Mao",
+  "kind": "build",
+  "title": "Abbassides : boom de chameaux",
+  "context": "Abbassides, âges I à IV, sept. 2026",
+  "steps": [
+   "5 villageois sur la nourriture, construire la Maison de la Sagesse",
+   "Les 2 premiers villageois produits vont sur l'or avec un camp de mine, puis rallier sur la nourriture",
+   "À l'âge II, prendre l'aile économique (Croissant fertile), mettre 5 villageois au bois et en envoyer jusqu'à 4 sur la pierre",
+   "Poser un 2e centre-ville ; un 3e si l'adversaire fait 2 TC (avec un camp de bûcheron), en rester à 2 s'il reste à 1 TC",
+   "En âge II, ne répondre qu'aux unités adverses (piquiers contre cavaliers, archers) ; pas de chameaux, trop chers à perdre",
+   "À l'âge III, prendre l'aile d'administration, mettre environ 14 villageois au bois, construire des écuries groupées",
+   "Commencer par des chevaliers pour le contrôle de la carte, quelques archers, améliorations de forge",
+   "Prendre l'amélioration des chameaux puis produire chameaux et archers à chameau sans arrêt, avec l'Académie militaire",
+   "Passer aux fermes, sécuriser un deuxième or, âge IV vers 18 minutes avec l'aile culturelle, aile militaire ensuite"
+  ],
+  "fr": "Build de boom à plusieurs centres-villes contre des adversaires passifs (2 TC). Les chameaux, renforcés par l'âge d'or et l'aile d'administration, deviennent la seule unité de l'armée. Risqué contre les civs agressives.",
+  "en": "Multi-TC boom build against passive opponents (2 TC). Camels, boosted by the Golden Age and the administration wing, become the whole army. Risky against aggressive civs.",
+  "tags": [
+   "abbassides",
+   "chameau",
+   "archer à chameau",
+   "chevalier",
+   "3 TC",
+   "âge d'or"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "nMvCL0D5qC4",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Abbassides : pourquoi une armée de chameaux pure",
+  "context": "Abbassides, âges III et IV, sept. 2026",
+  "steps": [],
+  "fr": "Les chameaux ont de gros dégâts de base (13 sans amélioration) et beaucoup de PV ; les archers à chameau font fondre les piquiers. Ils vont aussi plus vite (1,87) que les chevaliers (1,62) : une armée de chameaux sans chevaliers peut refuser un combat et se replier.",
+  "en": "Camels have high base damage (13 without upgrades) and lots of HP; camel archers melt spearmen. They are also faster (1.87) than knights (1.62): a camel army without knights can refuse a fight and retreat.",
+  "tags": [
+   "abbassides",
+   "chameau",
+   "archer à chameau",
+   "vitesse"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "nMvCL0D5qC4",
+  "channel": "Mao Mao",
+  "kind": "reflex",
+  "title": "Abbassides contre Anglais : écurie pour chasser le roi",
+  "context": "Abbassides contre Anglais, âge II, sept. 2026",
+  "steps": [],
+  "fr": "Si l'Anglais fait 2 TC avec un roi, ouvrir une écurie : les cavaliers, plus rapides, suivent le roi pour qu'il ne puisse pas se soigner, et l'écurie servira ensuite aux chameaux contre ses chevaliers d'âge III.",
+  "en": "If the English go 2 TC with a King, open a stable: faster horsemen follow the King so it cannot heal, and the stable later serves for camels against their Age III knights.",
+  "tags": [
+   "abbassides",
+   "anglais",
+   "roi",
+   "cavalier",
+   "écurie"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "nMvCL0D5qC4",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Placer le deuxième centre-ville selon l'agressivité adverse",
+  "context": "Général, âge II, sept. 2026",
+  "steps": [],
+  "fr": "Contre une civ qui détruit bien les centres-villes (ex. Chinois, Horde d'or, Byzantins, Macédoniens), poser le 2e TC en sécurité, à portée du premier, quitte à vivre de fermes. Contre un adversaire passif, le poser près d'un or pour le protéger ; la pierre n'a pas besoin d'être couverte.",
+  "en": "Against a civ that kills town centers well (e.g. Chinese, Golden Horde, Byzantines, Macedonians), place the 2nd TC safely within range of the first, even if you live on farms. Against a passive opponent, put it next to a gold mine to protect it; stone does not need cover.",
+  "tags": [
+   "2 TC",
+   "placement",
+   "horde d'or",
+   "macédoniens",
+   "byzantins"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "nMvCL0D5qC4",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Abbassides : améliorations économiques ou passage d'âge rapide",
+  "context": "Abbassides contre Ordre du Dragon ou Japonais, âges II et III, sept. 2026",
+  "steps": [],
+  "fr": "Contre une civ qui profite beaucoup des reliques comme l'Ordre du Dragon, passer vite à l'âge III et garder les améliorations économiques pour après ; contre l'Anglais, les prendre avant ne coûte presque rien. Contre les Japonais, faire quelques piquiers seulement, car ils passent ensuite à d'autres unités.",
+  "en": "Against a civ that gains a lot from relics like the Order of the Dragon, age up to III quickly and delay economic upgrades; against English, taking them first costs little. Against Japanese, make only a few spearmen, as they later switch to other units.",
+  "tags": [
+   "abbassides",
+   "ordre du dragon",
+   "japonais",
+   "reliques",
+   "améliorations"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "DFyWdDsYw_k",
+  "channel": "GiveUAnxiety",
+  "kind": "build",
+  "title": "Maliens : ouverture mine à ciel ouvert et maisons",
+  "context": "Maliens, âge I, oct. 2026 (partiel)",
+  "steps": [
+   "Un villageois de départ construit une mine à ciel ouvert sur l'or",
+   "Les 5 autres coupent un seul arbre isolé, de quoi bâtir 6 maisons sur la mine",
+   "Avec Maj+clic, les faire déposer le bois au centre-ville puis aller aux moutons",
+   "Le villageois de la mine construit les maisons puis retourne sur la nourriture, lui aussi en ordre enchaîné"
+  ],
+  "fr": "Ouverture malienne standard : une mine à ciel ouvert et 6 maisons financées par un seul arbre isolé, avec des ordres enchaînés pour éviter le temps mort.",
+  "en": "Standard Malian opening: one pit mine and 6 houses paid by a single straggler tree, with queued orders to avoid idle time.",
+  "tags": [
+   "maliens",
+   "mine à ciel ouvert",
+   "maisons",
+   "ouverture"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "DFyWdDsYw_k",
+  "channel": "GiveUAnxiety",
+  "kind": "tip",
+  "title": "Enchaîner les ordres avec Maj+clic",
+  "context": "Général, toutes phases, oct. 2026",
+  "steps": [],
+  "fr": "Donner plusieurs ordres d'un coup avec Maj+clic (construire, déposer, aller récolter) : les villageois enchaînent seuls et on économise beaucoup d'actions par minute pour le reste.",
+  "en": "Give several orders at once with Shift+click (build, drop off, go gather): villagers chain them on their own and you save a lot of APM for everything else.",
+  "tags": [
+   "macro",
+   "maj-clic",
+   "APM"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "DFyWdDsYw_k",
+  "channel": "GiveUAnxiety",
+  "kind": "plan",
+  "title": "Maliens : rester longtemps à l'âge II",
+  "context": "Maliens, âge II, oct. 2026",
+  "steps": [
+   "Sortir une écurie et des unités tôt, harceler avec l'éclaireur et les cavaliers",
+   "Ajouter des vaches progressivement plutôt que de booster sans armée",
+   "Combattre souvent avec les fortes unités d'âge II",
+   "Prendre la brouette quand l'or s'accumule",
+   "Monter à l'âge III seulement une fois la situation stable"
+  ],
+  "fr": "Le château rapide est un piège avec les Maliens : mieux vaut les jouer comme une civ d'âge II, avec des unités tôt et de l'agression, en ajoutant les vaches peu à peu, puis monter quand tout est stable.",
+  "en": "Fast Castle is a trap with Malians: better play them as a Feudal civ, with early units and aggression, adding cows little by little, then age up once things are stable.",
+  "tags": [
+   "maliens",
+   "âge II",
+   "vaches",
+   "agression"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "DFyWdDsYw_k",
+  "channel": "GiveUAnxiety",
+  "kind": "reflex",
+  "title": "Cavalerie en approche : retirer le villageois isolé",
+  "context": "Maliens, âge II, oct. 2026",
+  "steps": [],
+  "fr": "Quand la cavalerie adverse arrive vers le villageois qui construit maisons ou mines loin de la base, le ramener tout de suite plutôt que de vouloir finir. Si elle plonge sur le bois, attaquer avec les villageois pour lui bloquer le passage.",
+  "en": "When enemy cavalry heads for the villager building houses or mines far from base, pull it back at once instead of trying to finish. If cavalry dives the woodline, attack-move with villagers to body-block it.",
+  "tags": [
+   "maliens",
+   "cavalerie",
+   "villageois",
+   "défense"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "DFyWdDsYw_k",
+  "channel": "GiveUAnxiety",
+  "kind": "reflex",
+  "title": "L'armée adverse est d'un côté : frapper de l'autre",
+  "context": "Général, âge II, oct. 2026",
+  "steps": [],
+  "fr": "Quand tu vois beaucoup d'unités ennemies d'un côté de la carte, attaque son autre zone de récolte (ex. le bois), qui est forcément moins défendue.",
+  "en": "When you see many enemy units on one side of the map, hit their other gathering area (e.g. the woodline), which must be less defended.",
+  "tags": [
+   "raid",
+   "lecture de jeu"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "DFyWdDsYw_k",
+  "channel": "GiveUAnxiety",
+  "kind": "reflex",
+  "title": "L'adversaire se barricade : gagner la course économique",
+  "context": "Général, âges III et IV, oct. 2026",
+  "steps": [],
+  "fr": "Si l'adversaire dépense en donjons au lieu d'attaquer, ne pas foncer dedans : passer à 3 centres-villes et viser 120 à 130 villageois avant lui. Si les ressources s'accumulent, les dépenser tout de suite (TC, bâtiments militaires), n'importe quoi plutôt que rien.",
+  "en": "If the opponent spends on keeps instead of attacking, do not run into them: go 3 town centers and aim for 120 to 130 villagers before them. If resources pile up, spend them at once (TC, military buildings), anything rather than nothing.",
+  "tags": [
+   "3 TC",
+   "économie",
+   "donjon",
+   "macro"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "DFyWdDsYw_k",
+  "channel": "GiveUAnxiety",
+  "kind": "plan",
+  "title": "Âge IV : exploiter son avance d'améliorations",
+  "context": "Général, âge IV, oct. 2026",
+  "steps": [
+   "Construire deux universités : chaque amélioration y dure environ une minute et demie",
+   "Fermer sa base avec des murs de pierre courts et des donjons",
+   "Monter un double atelier de siège et produire beaucoup de canons",
+   "Pousser avant que l'adversaire n'ait ses améliorations élite et d'université",
+   "Protéger les canons, les reculer s'ils sont menacés et les faire réparer par des villageois",
+   "Bâtir des bâtiments militaires avancés et forcer les combats sans s'arrêter"
+  ],
+  "fr": "Arrivé à l'âge IV avec une avance, il faut l'exploiter tout de suite avec canons et améliorations d'université, sinon la partie tourne à l'impasse quand les deux joueurs ont tout amélioré.",
+  "en": "When you reach Age IV with a lead, cash it in at once with cannons and university upgrades, otherwise the game turns into a stalemate once both players have everything upgraded.",
+  "tags": [
+   "âge IV",
+   "université",
+   "canon",
+   "atelier de siège",
+   "timing"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "DB6yyPGtJ-8",
+  "channel": "GiveUAnxiety",
+  "kind": "tip",
+  "title": "Maliens contre Français : une maison de plus à l'âge sombre",
+  "context": "Maliens contre Français, âge I, nov. 2026",
+  "steps": [],
+  "fr": "Comme le Français ne fait pas de rush de piquiers, le Malien peut être plus gourmand et bâtir une maison de plus que les 6 habituelles sur sa mine. Ne pas déplacer tous les villageois vers un second arbre pour une seule maison : la marche coûte plus cher.",
+  "en": "Since the French do not spear rush, the Malian can be greedier and build one more house than the usual 6 at the mine. Do not move every villager to a second tree for a single house: the walking costs more.",
+  "tags": [
+   "maliens",
+   "français",
+   "maisons",
+   "ouverture"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "DB6yyPGtJ-8",
+  "channel": "GiveUAnxiety",
+  "kind": "plan",
+  "title": "Français contre Maliens : 2 TC rapide sans chevalier",
+  "context": "Français contre Maliens, âges I et II, nov. 2026",
+  "steps": [
+   "Ne pas faire le premier chevalier : vers 5 minutes il ne fait aucun dégât",
+   "Poser le 2e centre-ville bien plus tôt grâce à ces ressources",
+   "Faire un seul cavalier pour embêter le villageois qui construit les mines maliennes",
+   "Produire archers et cavaliers plutôt que chevaliers",
+   "Garder les deux centres-villes en production pour limiter le temps mort"
+  ],
+  "fr": "Attaquer les Maliens en âge II est très dur pour le Français ; un 2e centre-ville rapide permet au moins de rivaliser en boom et oblige le Malien à attaquer.",
+  "en": "Attacking Malians in Age II is very hard for French; a fast second TC at least lets you match the boom and forces the Malian to attack.",
+  "tags": [
+   "français",
+   "maliens",
+   "2 TC",
+   "cavalier",
+   "archer"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "DB6yyPGtJ-8",
+  "channel": "GiveUAnxiety",
+  "kind": "plan",
+  "title": "Maliens : boom à un centre-ville en âge II",
+  "context": "Maliens contre Français, âges II et III, nov. 2026",
+  "steps": [
+   "Envoyer 5 villageois sur le cerf avec une tour et un moulin",
+   "Construire un bâtiment militaire de chaque type et produire en continu",
+   "Ajouter des élevages de bétail et des vaches progressivement",
+   "Prendre brouette et double hache",
+   "Se défendre de la cavalerie avec les piquiers, qui lancent leur lance à distance",
+   "Monter à l'âge III et ajouter alors un 2e centre-ville"
+  ],
+  "fr": "Avec unités d'âge II et vaches, un seul centre-ville malien suit le boom d'un adversaire à 2 TC. Le 2e TC malien ne coûte que bois et or : il s'ajoute facilement à l'âge III.",
+  "en": "With Age II units and cows, a single Malian town center keeps up with a 2 TC opponent. The Malian second TC costs only wood and gold, so it is easy to add in Age III.",
+  "tags": [
+   "maliens",
+   "élevage",
+   "vaches",
+   "piquier",
+   "2 TC"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "DB6yyPGtJ-8",
+  "channel": "GiveUAnxiety",
+  "kind": "tip",
+  "title": "Sanglier proche ou cerf lointain : attirer le sanglier",
+  "context": "Général, âge II, nov. 2026",
+  "steps": [],
+  "fr": "Si le sanglier est plus proche que le deuxième troupeau de cerfs, le prendre d'abord : il nourrit vite et se défend mieux. L'attirer vers sa base, faire couper du bois aux villageois en attendant, et faire construire le moulin par tous pour qu'ils y déposent leur bois.",
+  "en": "If the boar is closer than the second deer pack, take it first: it gathers fast and is easier to defend. Lure it toward your base, have villagers chop wood while waiting, and have all of them build the mill so they drop their wood there.",
+  "tags": [
+   "sanglier",
+   "cerf",
+   "moulin",
+   "nourriture"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "vK7BsR-SXwI",
+  "channel": "FitzBro",
+  "kind": "plan",
+  "title": "Ordre du Dragon contre Écossais : piquiers dorés et tour à l'âge sombre",
+  "context": "Ordre du Dragon contre Écossais, âges I et II, nov. 2026",
+  "steps": [
+   "Construire une caserne tôt et produire des piquiers dorés (120 nourriture, 40 bois)",
+   "Construire une tour près de la maison-tour écossaise posée sur les baies avec le bétail",
+   "Avec les piquiers, chasser le bétail et les villageois hors de la tour",
+   "Monter à l'âge II avec la chapelle d'Aix près de la pierre et du bois",
+   "Ajouter hommes d'armes, archers dorés, puis Ingénierie de siège pour un bélier"
+  ],
+  "fr": "Les tours punissent le bétail écossais. La pression doit être tenue avec une macro précise, car les unités et villageois de l'Ordre coûtent cher ; dans cette partie, l'Écossais s'en sort et gagne.",
+  "en": "Towers punish Scottish cattle. The pressure needs tight macro, since Order units and villagers are expensive; in this game the Scots survive and win.",
+  "tags": [
+   "ordre du dragon",
+   "écossais",
+   "piquier doré",
+   "tour",
+   "bétail"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "vK7BsR-SXwI",
+  "channel": "FitzBro",
+  "kind": "tip",
+  "title": "Écossais : première maison-tour sur l'or contre une tour",
+  "context": "Écossais contre Ordre du Dragon, âge I, nov. 2026",
+  "steps": [],
+  "fr": "Posée sur les baies, loin du centre-ville, la première maison-tour expose bétail et villageois, et une tour ennemie peut couper l'or. Beaucoup de joueurs la posent sur l'or : on peut se passer des baies un moment, pas de l'or.",
+  "en": "Placed on berries far from the TC, the first tower house exposes cattle and villagers, and an enemy tower can cut the gold. Many players put it on gold: you can go without berries for a while, not without gold.",
+  "tags": [
+   "écossais",
+   "maison-tour",
+   "or",
+   "bétail"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "vK7BsR-SXwI",
+  "channel": "FitzBro",
+  "kind": "counter",
+  "title": "Écossais contre Ordre du Dragon : grignoter et raider",
+  "context": "Écossais contre Ordre du Dragon, âges II et III, nov. 2026",
+  "steps": [
+   "Tuer les unités dorées une par une, sans laisser l'Ordre former une grosse masse",
+   "Monter à l'âge III même sous la pression",
+   "Construire une salle de rassemblement et raider avec les Border Reivers, qui détruisent aussi les fermes",
+   "Ajouter des arbalétriers contre les hommes d'armes",
+   "Viser les villageois de l'Ordre, qui coûtent cher : chaque mort pèse lourd"
+  ],
+  "fr": "Contre l'Ordre, chaque unité perdue lui coûte cher. L'Écossais doit l'empêcher de masser, puis harceler son économie avec des cavaliers rapides jusqu'à le faire abandonner.",
+  "en": "Against the Order, every lost unit is expensive for them. The Scots must stop them from massing, then harass their economy with fast cavalry until they give up.",
+  "tags": [
+   "écossais",
+   "ordre du dragon",
+   "border reivers",
+   "raid",
+   "arbalétrier"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "YVTNJ1lWJYk",
+  "channel": "MrEggoWaffles",
+  "kind": "build",
+  "title": "Abbassides : ouverture à 7 sur la nourriture",
+  "context": "Abbassides, âge I, déc. 2026 (partiel)",
+  "steps": [
+   "7 villageois sur la nourriture, l'un construit le moulin collé aux baies",
+   "Au premier dépôt, le 7e villageois construit une maison",
+   "Les 8e, 9e et 10e villageois construisent la Maison de la Sagesse et le camp de mine, puis vont à l'or"
+  ],
+  "fr": "Ouverture abbasside simple : moulin aux baies, une maison, puis Maison de la Sagesse et camp de mine construits par les villageois suivants.",
+  "en": "Simple Abbasid opening: mill at the berries, one house, then House of Wisdom and mining camp built by the next villagers.",
+  "tags": [
+   "abbassides",
+   "ouverture",
+   "maison de la sagesse",
+   "moulin"
+  ],
+  "level": "low",
+  "verif": "douteux"
+ },
+ {
+  "video": "YVTNJ1lWJYk",
+  "channel": "MrEggoWaffles",
+  "kind": "tip",
+  "title": "Abbassides : bâtir dans l'influence de la Maison de la Sagesse",
+  "context": "Abbassides, toutes phases, déc. 2026",
+  "steps": [],
+  "fr": "Les bonus de l'âge d'or dépendent du nombre de bâtiments dans l'influence de la Maison de la Sagesse ; le premier palier donne déjà le niveau 1 de récolte partout. Coller maisons, moulins et camps dans cette zone, garder l'espace pour les fermes ; construire des moulins en trop compte aussi.",
+  "en": "Golden Age bonuses depend on how many buildings sit in the House of Wisdom's influence; the first tier already grants level 1 gathering everywhere. Pack houses, mills and camps in that area, keep room for farms; extra mills count too.",
+  "tags": [
+   "abbassides",
+   "maison de la sagesse",
+   "âge d'or",
+   "placement"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "YVTNJ1lWJYk",
+  "channel": "MrEggoWaffles",
+  "kind": "tip",
+  "title": "Abbassides : bois protégé et fermes à l'arrière",
+  "context": "Abbassides, âges II et III, déc. 2026",
+  "steps": [],
+  "fr": "Poser le 2e centre-ville là où il protège à la fois l'or et le bois : l'Abbasside a besoin d'un bois sûr. Placer ensuite les fermes à l'arrière, et renouveler les camps de bûcheron. L'Abbasside continue de récolter pendant son passage d'âge.",
+  "en": "Place the second TC where it protects both gold and wood: Abbasids need a safe woodline. Then put farms at the back and keep refreshing lumber camps. Abbasids keep gathering while aging up.",
+  "tags": [
+   "abbassides",
+   "2 TC",
+   "bois",
+   "fermes"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "OiQlXNZmB6E",
+  "channel": "Mao Mao",
+  "kind": "counter",
+  "title": "Saint-Empire contre Sengoku : piquiers tôt sur les yatai",
+  "context": "Saint-Empire contre Sengoku, âges I et II, sept. 2026",
+  "steps": [
+   "Construire une caserne à l'âge sombre",
+   "Chercher les yatai et les attaquer avec les piquiers : depuis leur nerf, ils meurent plus vite et ne se réparent plus aussi vite",
+   "Envoyer aussi les piquiers gêner l'or du Sengoku",
+   "Monter à l'âge II pendant que le Sengoku doit se défendre",
+   "Protéger son or et sa nourriture par des tours"
+  ],
+  "fr": "Les yatai sont l'économie du Sengoku au début : une poignée de piquiers d'âge sombre qui les chasse, avec l'or, retarde fortement son passage d'âge.",
+  "en": "Yatai are the Sengoku's early economy: a few Dark Age spearmen hunting them, plus the gold, heavily delays their age up.",
+  "tags": [
+   "saint-empire",
+   "sengoku",
+   "yatai",
+   "piquier",
+   "rush"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "OiQlXNZmB6E",
+  "channel": "Mao Mao",
+  "kind": "plan",
+  "title": "Sengoku : temple de l'Égalité, moines soigneurs et samouraïs montés",
+  "context": "Sengoku contre Saint-Empire, âges III et IV, sept. 2026",
+  "steps": [
+   "Monter à l'âge III avec le temple de l'Égalité au lieu de la brasserie de saké",
+   "Produire des moines qui soignent les unités proches par une aura et ramassent les reliques",
+   "Prendre leurs améliorations : +33 % de vitesse, plus de points de vie, +2 dégâts de mêlée, aura de soin plus forte",
+   "Les accompagner de samouraïs montés"
+  ],
+  "fr": "Ces moines tanky, ni armure lourde ni infanterie légère, n'ont pas de contre évident et gardent l'armée en vie. Le prix : on renonce à l'or passif de la brasserie de saké, donc il faut gagner la course aux reliques.",
+  "en": "These tanky monks, neither heavy armor nor light infantry, have no obvious counter and keep the army alive. The price: you give up the Sake Brewery's passive gold, so you must win the relic race.",
+  "tags": [
+   "sengoku",
+   "temple de l'égalité",
+   "moine",
+   "samouraï monté",
+   "reliques"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "OiQlXNZmB6E",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Sengoku : arquebusiers et daimyo",
+  "context": "Sengoku contre Saint-Empire, âge III, sept. 2026",
+  "steps": [],
+  "fr": "Les arquebusiers tanegashima ont de gros dégâts de base, contrairement aux arbalétriers : ils restent efficaces même contre les piquiers. Près d'un daimyo, la vitesse d'attaque bonus rend l'armée Sengoku très forte au contact.",
+  "en": "Tanegashima gunners have high base damage, unlike crossbows, so they stay effective even against spearmen. Near a daimyo, the attack speed bonus makes the Sengoku army very strong in fights.",
+  "tags": [
+   "sengoku",
+   "tanegashima",
+   "daimyo",
+   "vitesse d'attaque"
+  ],
+  "level": "mid",
+  "verif": "douteux"
+ },
+ {
+  "video": "UqgpQmAYQ_I",
+  "channel": "Corvinus1",
+  "kind": "plan",
+  "title": "Sengoku : infanterie à distance à deux centres-villes",
+  "context": "Sengoku, âges I à IV, sept. 2026 (guide FFA, points valables en 1v1)",
+  "steps": [
+   "Jouer à 2 TC : l'infanterie Sengoku en a besoin (la version cavalerie se joue à 1 TC mais exige de très bons échanges)",
+   "À l'âge II, le repère fournit 60 de population, soit six maisons : pas besoin de maisons à ce moment",
+   "Poser des matsuri et les remplir de yatai, prendre l'amélioration de récolte des yatai sur les fermes",
+   "Monter à l'âge III avec la brasserie de saké pour l'or",
+   "Construire beaucoup de fermes, priorité absolue, puis plusieurs archeries",
+   "Produire des canons à main d'âge III (1 de population, abattent les murs) et des samouraïs, améliorer les archers",
+   "À l'âge IV, protéger les bâtiments de production par des donjons et prendre toutes les améliorations"
+  ],
+  "fr": "Le Sengoku à infanterie à distance vit de ses fermes et de ses yatai autour des matsuri, avec deux centres-villes, puis noie l'adversaire sous les tireurs soutenus par des canons à main capables de casser les murs.",
+  "en": "Ranged-infantry Sengoku lives off farms and yatai around matsuri on two town centers, then swarms the opponent with ranged units backed by hand cannons able to break walls.",
+  "tags": [
+   "sengoku",
+   "matsuri",
+   "yatai",
+   "brasserie de saké",
+   "2 TC",
+   "infanterie à distance"
+  ],
+  "level": "mid",
+  "verif": "douteux"
+ },
+ {
+  "video": "UqgpQmAYQ_I",
+  "channel": "Corvinus1",
+  "kind": "tip",
+  "title": "Infanterie contre siège : s'étaler",
+  "context": "Général, âge IV, sept. 2026",
+  "steps": [],
+  "fr": "Quand l'adversaire a du siège et toi de l'infanterie, étale ton armée avant le combat pour que chaque tir touche moins d'unités, et cherche le terrain ouvert.",
+  "en": "When the opponent has siege and you have infantry, spread your army before the fight so each shot hits fewer units, and look for open ground.",
+  "tags": [
+   "infanterie",
+   "siège",
+   "formation"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "6iArDt0xmI4",
+  "channel": "NightShift",
+  "kind": "plan",
+  "title": "Ayyoubides contre Byzantins : derviches et chameaux",
+  "context": "Ayyoubides contre Byzantins, âges II et III, août 2026",
+  "steps": [
+   "Après avoir vu le grand repère byzantin et ses unités gratuites, choisir d'abord les derviches",
+   "Prendre ensuite les renforts et les unités gratuites plutôt que les améliorations de forge ou d'industrie",
+   "Protéger l'or avec des tours, prendre des reliques",
+   "Former une armée de pillards du désert, de lanciers à chameau et d'arbalétriers, soignée par plusieurs derviches",
+   "Garder les derviches en vie : leur soin gagne les combats contre cataphractes et archers"
+  ],
+  "fr": "Face aux Byzantins, l'Ayyoubide a gagné avec des unités gratuites et une armée de chameaux soignée en permanence par trois derviches.",
+  "en": "Against Byzantines, the Ayyubid won with free units and a camel army constantly healed by three dervishes.",
+  "tags": [
+   "ayyoubides",
+   "byzantins",
+   "derviche",
+   "lancier à chameau",
+   "pillard du désert"
+  ],
+  "level": "mid",
+  "verif": "douteux"
+ },
+ {
+  "video": "6iArDt0xmI4",
+  "channel": "NightShift",
+  "kind": "tip",
+  "title": "Abbassides à 2 TC : défendre d'abord le bois",
+  "context": "Abbassides, âge II, août 2026",
+  "steps": [],
+  "fr": "Avec deux centres-villes, la priorité est de garder le bois : en être chassé fait perdre la partie, alors que l'or peut être repris plus tard.",
+  "en": "With two town centers, the priority is holding the woodline: being pushed off wood loses the game, while gold can be retaken later.",
+  "tags": [
+   "abbassides",
+   "2 TC",
+   "bois",
+   "défense"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "6iArDt0xmI4",
+  "channel": "NightShift",
+  "kind": "reflex",
+  "title": "Après avoir repoussé une attaque, contre-attaquer",
+  "context": "Général, âge II, août 2026",
+  "steps": [],
+  "fr": "Quand tu as repoussé l'agression, ne reste pas à défendre : attaque à ton tour ses ressources, par le flanc, pour qu'il ne récolte pas tranquillement.",
+  "en": "Once you have pushed back the aggression, do not stay defending: attack their resources in turn, from the flank, so they cannot gather in peace.",
+  "tags": [
+   "contre-attaque",
+   "agression",
+   "raid"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "Hr40z-cDYt4",
+  "channel": "Corvinus1",
+  "kind": "tip",
+  "title": "Maliens : rendement de la mine à ciel ouvert",
+  "context": "Maliens contre Chinois, âge II, déc. 2026",
+  "steps": [],
+  "fr": "La mine à ciel ouvert donne 36 or par minute sans épuiser le gisement, +25 % par maison ou camp de mine voisin, jusqu'à environ 108 or par minute. Ne pas la poser où des baies empêchent les maisons (environ 90 seulement). Avec la carrière de Mansa (75 or par minute), ce revenu passif ne coûte aucune population.",
+  "en": "The pit mine yields 36 gold per minute without depleting the deposit, +25% per nearby house or mining camp, up to about 108 gold per minute. Do not place it where berries block houses (only about 90). With the Mansa Quarry (75 gold per minute), this passive income costs no population.",
+  "tags": [
+   "maliens",
+   "mine à ciel ouvert",
+   "carrière de Mansa",
+   "or passif"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Hr40z-cDYt4",
+  "channel": "Corvinus1",
+  "kind": "tip",
+  "title": "Maliens : le bétail près du repère d'âge III",
+  "context": "Maliens contre Chinois, âge III, déc. 2026",
+  "steps": [],
+  "fr": "Le repère d'âge III malien fait produire 16 nourriture par minute à chaque tête de bétail proche (moins qu'à sa sortie, après plusieurs nerfs). Avec une vingtaine de vaches, cela retarde beaucoup le passage aux fermes.",
+  "en": "The Malian Age III landmark makes each nearby cattle produce 16 food per minute (less than at release, after several nerfs). With about twenty cows it greatly delays the farm transition.",
+  "tags": [
+   "maliens",
+   "bétail",
+   "vaches",
+   "nourriture"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Hr40z-cDYt4",
+  "channel": "Corvinus1",
+  "kind": "counter",
+  "title": "Chinois contre Maliens : ne pas forcer le combat en âge II",
+  "context": "Chinois contre Maliens, âges II et III, déc. 2026",
+  "steps": [
+   "Passer vite à l'âge II avec l'Académie impériale (5 villageois) et sortir l'officiel impérial",
+   "Faire ramasser l'impôt (or) par l'officiel et l'éclaireur",
+   "Ne pas envoyer des cavaliers dans les piquiers et sofas maliens",
+   "Plutôt passer à l'âge III et combattre plus tard"
+  ],
+  "fr": "En âge II, les sofas maliens battent cavaliers et infanterie et les javeliniers tiennent les cavaliers : le Chinois qui y force le combat perd son armée. Mieux vaut monter à l'âge III.",
+  "en": "In Age II, Malian sofas beat horsemen and infantry and javelin throwers hold off horsemen: a Chinese player forcing fights there loses the army. Better to go up to Age III.",
+  "tags": [
+   "chinois",
+   "maliens",
+   "sofa",
+   "académie impériale",
+   "officiel impérial"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "-6s1nySEcL8",
+  "channel": "Bitcousin",
+  "kind": "build",
+  "title": "Héritage de Zhu Xi : ouverture Zhuge Nu à deux archeries",
+  "context": "Héritage de Zhu Xi, âges I et II, juin 2026 (partiel)",
+  "steps": [
+   "Commencer sur les baies (sauf position difficile contre arcs longs), un villageois de plus sur la nourriture",
+   "Envoyer le 7e villageois à l'or, puis 2 sur l'or, rallier sur la nourriture, un de plus à l'or",
+   "Vers 1 min 30, construire un bâtiment ; passer à l'âge II avec la nourriture dès que l'or suffit",
+   "Garder 2 villageois sur l'or pour un autre officiel, ramasser l'impôt",
+   "À l'âge II, envoyer 3 villageois de la nourriture au bois puis poser un camp de bûcheron",
+   "Construire une archerie, puis une deuxième, et produire des Zhuge Nu des deux"
+  ],
+  "fr": "Ouverture agressive en âge II avec des Zhuge Nu produits de deux archeries. Sa force dépend de l'adversaire : très bonne contre un 2 TC, plus prudente contre un 1 TC à chevaliers.",
+  "en": "Aggressive Feudal opening with Zhuge Nu from two archery ranges. Its strength depends on the opponent: very good against 2 TC, more careful against 1 TC with knights.",
+  "tags": [
+   "héritage de zhu xi",
+   "zhuge nu",
+   "archerie",
+   "âge II"
+  ],
+  "level": "mid",
+  "verif": "douteux"
+ },
+ {
+  "video": "-6s1nySEcL8",
+  "channel": "Bitcousin",
+  "kind": "reflex",
+  "title": "Zhuge Nu : adapter la pression à l'adversaire",
+  "context": "Héritage de Zhu Xi, âges II et III, juin 2026",
+  "steps": [],
+  "fr": "Contre un 2 TC, attaquer tout de suite les ressources de devant et, si le 2e TC est en avant, revenir plus tard avec un bélier. Contre un 1 TC à chevaliers, attendre, ajouter deux piquiers. Si l'adversaire passe vite à l'âge III avec de la cavalerie, ajouter arbalétriers et cavaliers.",
+  "en": "Against 2 TC, attack the front resources right away and, if the second TC is forward, come back later with a ram. Against 1 TC with knights, wait and add two spearmen. If the opponent fast castles into cavalry, add crossbows and horsemen.",
+  "tags": [
+   "héritage de zhu xi",
+   "zhuge nu",
+   "2 TC",
+   "bélier",
+   "chevalier"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "zDT8vgtlBkw",
+  "channel": "MalyLibi",
+  "kind": "tip",
+  "title": "Sengoku : combattre près du daimyo",
+  "context": "Sengoku contre Français, âges II et III, juil. 2026",
+  "steps": [],
+  "fr": "Le daimyo donne 20 % de vitesse d'attaque aux unités proches : engager le combat avec lui, pas pendant qu'il traverse la carte. Une composition piquiers et cavalerie Sengoku tient alors bien face au Français.",
+  "en": "The daimyo gives nearby units 20% attack speed: fight with it, not while it is crossing the map. A Sengoku spearman and cavalry composition then holds well against French.",
+  "tags": [
+   "sengoku",
+   "daimyo",
+   "vitesse d'attaque",
+   "piquier",
+   "cavalerie"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ }
+]

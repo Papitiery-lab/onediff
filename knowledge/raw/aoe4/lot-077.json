@@ -1,0 +1,1122 @@
+[
+ {
+  "video": "AuygahJN9uI",
+  "channel": "GiveUAnxiety",
+  "kind": "counter",
+  "title": "Contre les Byzantins : une tour loin du centre-ville sur les baies",
+  "context": "Macédoniens contre Byzantins, âge I-II, Dry Arabia, oct. 2026",
+  "steps": [
+   "Repérer les baies principales du Byzantin : elles comptent énormément pour cette civ",
+   "Construire la tour assez loin de son centre-ville pour que ses villageois ne puissent pas venir l'empêcher",
+   "La placer pour couvrir les baies, et si possible aussi la chasse et l'or proches",
+   "Éviter la tour agressive sur l'or au pied du centre-ville : les villageois byzantins, renforcés par la capacité des citernes, la détruisent pendant la construction"
+  ],
+  "fr": "La tour sur les baies est très forte contre les Byzantins, à condition de la poser loin de leur centre-ville. Trop près, leurs villageois buffés viennent l'empêcher d'être construite.",
+  "en": "A tower over the berries is very strong against Byzantines, as long as it is built far from their town center. Too close, their buffed villagers walk over and deny it.",
+  "tags": [
+   "macédoniens",
+   "byzantins",
+   "rush tour",
+   "tour",
+   "baies",
+   "lancier"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "AuygahJN9uI",
+  "channel": "GiveUAnxiety",
+  "kind": "reflex",
+  "title": "Une tour couvre tes baies : ne pas plonger, changer de baies",
+  "context": "Byzantins contre Macédoniens, âge II, oct. 2026",
+  "steps": [],
+  "fr": "Quand une tour adverse couvre tes baies tôt dans la partie, ne pas l'attaquer avec l'armée ni les villageois : passer aux baies suivantes ou plus loin à l'arrière, et revenir la tuer plus tard avec un seul bélier.",
+  "en": "When an enemy tower covers your berries early, do not dive it with army or villagers: move to the next or back berries, and come back later to kill it with a single ram.",
+  "tags": [
+   "byzantins",
+   "tour",
+   "baies",
+   "bélier"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "AuygahJN9uI",
+  "channel": "GiveUAnxiety",
+  "kind": "tip",
+  "title": "Avoir la brouette vers 15 minutes",
+  "context": "Général, toutes civs, oct. 2026",
+  "steps": [],
+  "fr": "Même si un build retarde la brouette, il faut l'avoir vers la 15e minute avec toutes les civs : c'est l'une des meilleures améliorations économiques du jeu. Passer 18 à 25 minutes sans elle est une erreur.",
+  "en": "Even if a build delays Wheelbarrow, get it around minute 15 with every civ: it is one of the best economic upgrades in the game. Going 18 to 25 minutes without it is a mistake.",
+  "tags": [
+   "économie",
+   "brouette",
+   "général"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "AuygahJN9uI",
+  "channel": "GiveUAnxiety",
+  "kind": "tip",
+  "title": "Dynastie macédonienne : prioriser les améliorations d'or et de pierre",
+  "context": "Macédoniens, âge II-IV, oct. 2026",
+  "steps": [],
+  "fr": "Avec un bâtiment macédonien posé à côté du camp de mineurs, chaque dépôt d'or rapporte aussi de l'argent (6 argent pour 15 or dans l'exemple). Beaucoup de villageois sont donc sur l'or et la pierre : les améliorations de minage valent plus pour les Macédoniens que pour d'autres civs.",
+  "en": "With a Macedonian building next to the mining camp, each gold drop-off also yields silver (6 silver per 15 gold in the example). Many villagers end up on gold and stone, so mining upgrades are worth more for Macedonians than for other civs.",
+  "tags": [
+   "macédoniens",
+   "argent",
+   "or",
+   "pierre",
+   "économie"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "AuygahJN9uI",
+  "channel": "GiveUAnxiety",
+  "kind": "counter",
+  "title": "Byzantins contre Macédoniens tout cavalerie : sortir des archers longs",
+  "context": "Byzantins contre Macédoniens, âge IV, oct. 2026",
+  "steps": [
+   "Surveiller la composition adverse : ridarii et cataphractes d'élite en masse",
+   "Réduire les archers longs, qui prennent beaucoup de population et fondent face à la cavalerie",
+   "Passer à des lanciers d'élite avec l'amélioration d'université, pas des lanciers de l'âge III",
+   "Garder l'armée au centre pour tenir l'or et le site sacré plutôt que raider la base",
+   "Ne pas plonger un donjon que l'adversaire répare : revenir plus tard avec des canons"
+  ],
+  "fr": "Face à une armée macédonienne presque entièrement montée, rester sur une masse d'archers longs fait perdre la partie. Il faut passer aux lanciers pleinement améliorés et garder le contrôle du centre.",
+  "en": "Against an almost all-cavalry Macedonian army, staying on a longbow mass loses the game. Switch to fully upgraded spearmen and keep control of the middle.",
+  "tags": [
+   "byzantins",
+   "macédoniens",
+   "ridarii",
+   "cataphracte",
+   "archer long",
+   "lancier",
+   "donjon"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "AuygahJN9uI",
+  "channel": "GiveUAnxiety",
+  "kind": "reflex",
+  "title": "Contre la Golden Horn Tower : rester hors de portée",
+  "context": "Byzantins contre Macédoniens, âge III, oct. 2026",
+  "steps": [],
+  "fr": "La Golden Horn Tower fait des dégâts énormes : sélectionner le bâtiment pour voir sa portée et combattre juste à l'extérieur, en tuant ce qui dépasse (tour sur la chasse, camp de mineurs).",
+  "en": "The Golden Horn Tower deals huge damage: select it to see its range and fight just outside it, killing what sticks out (tower on the hunt, mining camp).",
+  "tags": [
+   "macédoniens",
+   "golden horn tower",
+   "portée",
+   "byzantins"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "AuygahJN9uI",
+  "channel": "GiveUAnxiety",
+  "kind": "tip",
+  "title": "Partie bloquée au château : ajouter des centres-villes",
+  "context": "Général, âge III, oct. 2026",
+  "steps": [],
+  "fr": "En milieu de partie, les défenses sont si fortes que les armées se neutralisent. Ajouter un deuxième puis un troisième centre-ville à ce moment donne un gros avantage économique vers 30-40 minutes. Le faire en même temps que le passage impérial est risqué pendant deux minutes.",
+  "en": "In the mid game, defenses are so strong that armies stall. Adding a second then third town center then gives a big economic lead around 30-40 minutes. Doing it together with the Imperial age-up is risky for about two minutes.",
+  "tags": [
+   "économie",
+   "centre-ville",
+   "milieu de partie",
+   "général"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "AuygahJN9uI",
+  "channel": "GiveUAnxiety",
+  "kind": "tip",
+  "title": "Cinq villageois perdus comptent même à 50 villageois",
+  "context": "Général, oct. 2026",
+  "steps": [],
+  "fr": "Retirer les villageois dès qu'un raid arrive. Perdre quatre ou cinq villageois paraît peu à 50 villageois, mais ce retard s'accumule et fait perdre la course économique pour le reste de la partie.",
+  "en": "Pull villagers back as soon as a raid arrives. Losing four or five villagers seems small at 50 villagers, but the gap compounds and loses the economic race for the rest of the game.",
+  "tags": [
+   "villageois",
+   "raid",
+   "économie",
+   "général"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "YVsMM_dDus4",
+  "channel": "Jeando Gaming",
+  "kind": "plan",
+  "title": "Sengoku contre Lancastre : archers yumi puis samouraïs",
+  "context": "Sengoku contre Lancastre, âge II-III, juil. 2026",
+  "steps": [
+   "Âge II : masse d'archers yumi ashigaru (bonus de dégâts à distance pour les unités de l'archerie) et lanciers",
+   "Pousser tant que l'adversaire joue 2 centres-villes, refuser son or avancé",
+   "Passer âge III avant lui",
+   "Infanterie : samouraïs en ligne de front, archers derrière, daimyo pour la vitesse d'attaque des unités proches",
+   "Prendre l'amélioration d'armure à distance de l'infanterie de caserne",
+   "Rester sur cette composition : les améliorations sont déjà payées"
+  ],
+  "fr": "Le Sengoku met une pression constante en archers yumi, puis bascule au château sur des samouraïs très résistants aux tirs, soutenus par les archers et le daimyo.",
+  "en": "Sengoku keeps constant pressure with yumi archers, then switches in Castle to samurai that shrug off arrows, backed by archers and the daimyo.",
+  "tags": [
+   "sengoku",
+   "lancastre",
+   "yumi ashigaru",
+   "samouraï",
+   "naginata",
+   "daimyo"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "YVsMM_dDus4",
+  "channel": "Jeando Gaming",
+  "kind": "counter",
+  "title": "Contre les samouraïs Sengoku : hallebardiers et hobelars, pas d'archers",
+  "context": "Lancastre contre Sengoku, âge III, juil. 2026",
+  "steps": [
+   "Ne pas répondre avec des yeomen ou des arbalétriers : l'armure à distance des samouraïs monte jusqu'à 8 au château avec les améliorations",
+   "Faire des hallebardiers contre l'infanterie de mêlée",
+   "Ajouter des hobelars et des arbalétriers contre les archers : les hobelars ne sont pas lourds, les lanciers adverses ne gagnent pas de bonus sur eux",
+   "Garder de l'or pour les hobelars"
+  ],
+  "fr": "Contre une infanterie Sengoku améliorée en armure, les tireurs ne font presque rien. Il faut des hallebardiers et une cavalerie légère pour chasser les archers.",
+  "en": "Against Sengoku infantry upgraded in armor, ranged units barely do anything. Use halberdiers and light cavalry to hunt their archers.",
+  "tags": [
+   "lancastre",
+   "sengoku",
+   "samouraï",
+   "hallebardier",
+   "hobelar",
+   "yeoman",
+   "arbalétrier"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "YVsMM_dDus4",
+  "channel": "Jeando Gaming",
+  "kind": "reflex",
+  "title": "En sous-nombre, contre-attaquer pour couper les renforts",
+  "context": "Général, juil. 2026",
+  "steps": [],
+  "fr": "Quand l'armée adverse est nettement plus nombreuse, partir à l'offensive vers sa base pour tuer ses renforts. Son armée se coupe en deux et tu peux alors combattre la moitié restante.",
+  "en": "When the enemy army clearly outnumbers yours, go on the offensive toward their base to kill reinforcements. Their army splits in two and you can then fight the remaining half.",
+  "tags": [
+   "renforts",
+   "contre-attaque",
+   "général"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "BKG4II8pWZA",
+  "channel": "Fr0stlegend",
+  "kind": "counter",
+  "title": "Jeanne d'Arc contre l'all-in âge II d'Héritage de Zhu Xi",
+  "context": "Jeanne d'Arc contre Héritage de Zhu Xi, âge II-III, nov. 2026",
+  "steps": [
+   "Âge II : chevaliers envoyés dans la base adverse pour tuer des villageois et des renforts plutôt que d'attendre chez soi",
+   "Ne pas prendre de front la masse de lanciers et Zhuge Nu : se replier",
+   "Âge III : produire les champions de Jeanne (hommes d'armes) contre les lanciers et les Zhuge Nu"
+  ],
+  "fr": "Contre un Zhu Xi qui produit sans arrêt à l'âge II, occuper sa base avec des chevaliers pour qu'il reste chez lui, puis le battre au château avec des hommes d'armes.",
+  "en": "Against a Zhu Xi player producing nonstop in Feudal, occupy their base with knights so they stay home, then beat them in Castle with men-at-arms.",
+  "tags": [
+   "jeanne d'arc",
+   "héritage de zhu xi",
+   "chevalier",
+   "homme d'armes",
+   "zhuge nu",
+   "lancier"
+  ],
+  "level": "low",
+  "verif": "corrige"
+ },
+ {
+  "video": "BKG4II8pWZA",
+  "channel": "Fr0stlegend",
+  "kind": "reflex",
+  "title": "Une technologie bloquée derrière la file d'unités",
+  "context": "Général, nov. 2026",
+  "steps": [],
+  "fr": "Avant une technologie urgente (par exemple vétéran au passage d'âge), vérifier la file du bâtiment : si des unités sont déjà en attente, la technologie ne démarre qu'après elles. Éviter de tout produire depuis un raccourci commun à ce moment-là.",
+  "en": "Before an urgent technology (for example Veteran on age-up), check the building queue: if units are already queued, the tech only starts after them. Avoid producing everything from a shared hotkey at that moment.",
+  "tags": [
+   "file de production",
+   "technologie",
+   "raccourci",
+   "général"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "k1Eu8_GpIn8",
+  "channel": "GiveUAnxiety",
+  "kind": "tip",
+  "title": "Dynastie macédonienne : ce que change le patch de novembre",
+  "context": "Macédoniens, âge II-IV, nov. 2026",
+  "steps": [],
+  "fr": "Hippodrome impérial : cavalier gratuit en 130 s au lieu de 120, ridarii 10 s plus lent. Golden Horn Tower : arbalétrier gratuit en 135 s au lieu de 112. Palatine School : lot de cataphractes en 25 s au lieu de 20 et 30 argent de plus. Grand Winery renforcé : +35 % de récolte de nourriture au lieu de 30 %, 100 argent par relique au lieu de 80. L'impérial rapide est nettement affaibli, mais l'Hippodrome reste sans doute le meilleur monument.",
+  "en": "Imperial Hippodrome: free horseman every 130 s instead of 120, ridarii 10 s slower. Golden Horn Tower: free crossbowman every 135 s instead of 112. Palatine School: cataphract batch 25 s instead of 20 and 30 more silver. Grand Winery buffed: +35% food gathering instead of 30%, 100 silver per relic instead of 80. The fast Imperial is clearly weaker, but the Hippodrome probably remains the best landmark.",
+  "tags": [
+   "macédoniens",
+   "patch",
+   "hippodrome impérial",
+   "golden horn tower",
+   "grand winery",
+   "cataphracte",
+   "ridarii"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "k1Eu8_GpIn8",
+  "channel": "GiveUAnxiety",
+  "kind": "tip",
+  "title": "Français : ne pas couper la production pendant la transition de nourriture",
+  "context": "Français contre Macédoniens, âge II, nov. 2026",
+  "steps": [],
+  "fr": "Les baies sont la pire source de nourriture : partir tôt sur le sanglier et les cerfs. Déplacer 15 villageois d'un coup crée une minute sans revenu et sans chevaliers en file ; mieux vaut migrer progressivement et garder la production, puis ajouter une écurie quand la nourriture explose.",
+  "en": "Berries are the worst food source: move early to boar and deer. Moving 15 villagers at once creates a minute with no income and no knights queued; migrate gradually, keep producing, and add a stable when food spikes.",
+  "tags": [
+   "français",
+   "chevalier",
+   "nourriture",
+   "baies",
+   "sanglier",
+   "cerfs"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "k1Eu8_GpIn8",
+  "channel": "GiveUAnxiety",
+  "kind": "reflex",
+  "title": "L'adversaire passe l'âge : frapper son économie",
+  "context": "Français contre Macédoniens, âge II, nov. 2026",
+  "steps": [],
+  "fr": "Quand le Macédonien vide ses ressources pour passer l'âge et que ses cavaliers sont loin, envoyer les chevaliers directement sur les villageois au lieu de courir après son armée. Si le centre-ville est déjà plein, ses villageois n'ont nulle part où se cacher.",
+  "en": "When the Macedonian spends everything on the age-up and their horsemen are away, send knights straight at the villagers instead of chasing their army. If the town center is already full, the villagers have nowhere to hide.",
+  "tags": [
+   "français",
+   "macédoniens",
+   "chevalier",
+   "raid",
+   "passage d'âge"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Gq8mssdOYIc",
+  "channel": "KeanuW1ck",
+  "kind": "build",
+  "title": "Macédoniens : Hippodrome impérial puis château rapide",
+  "context": "Macédoniens contre Anglais, âge I-III, Dry Arabia, déc. 2026 (partiel)",
+  "steps": [
+   "Premier villageois sur les moutons, le suivant à l'or, chaque villageois sur un mouton différent",
+   "L'éclaireur pousse les cerfs vers le camp ; techniques de survie pour les cerfs",
+   "Quatre villageois sur l'or",
+   "À 10 villageois sur la nourriture, rallier le bois ; viser environ 400 nourriture et 200 or en même temps",
+   "Passer âge II avec l'Hippodrome impérial",
+   "Cinq au bois, envoyer les cavaliers harceler pendant le château rapide",
+   "Forge : elle génère de l'argent",
+   "Passer âge III avec la Golden Horn Tower près des ressources : elle protège la zone et donne des arbalétriers gratuits"
+  ],
+  "fr": "Ouverture macédonienne : cerfs, Hippodrome impérial pour harceler avec les cavaliers, puis château rapide avec la Golden Horn Tower posée sur une zone riche.",
+  "en": "Macedonian opening: deer, Imperial Hippodrome to harass with horsemen, then a fast Castle with the Golden Horn Tower placed on a rich area.",
+  "tags": [
+   "macédoniens",
+   "hippodrome impérial",
+   "golden horn tower",
+   "cavalier",
+   "château rapide",
+   "cerfs"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Gq8mssdOYIc",
+  "channel": "KeanuW1ck",
+  "kind": "tip",
+  "title": "Tuer chaque cerf à deux villageois",
+  "context": "Général, âge I, déc. 2026",
+  "steps": [],
+  "fr": "Un cerf demande deux tirs : envoyer les villageois par deux sur chaque cerf pour qu'il meure avant de s'enfuir.",
+  "en": "A deer takes two shots: send villagers in pairs onto each deer so it dies before running away.",
+  "tags": [
+   "cerfs",
+   "chasse",
+   "villageois",
+   "général"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "Gq8mssdOYIc",
+  "channel": "KeanuW1ck",
+  "kind": "plan",
+  "title": "Macédoniens âge III : ridarii, raids puis springalds",
+  "context": "Macédoniens contre Anglais, âge III-IV, déc. 2026",
+  "steps": [
+   "Masser des ridarii pour le pic de puissance du château",
+   "Raider sous plusieurs angles avec un éclaireur pour la vision, en évitant les lanciers",
+   "Profiter du contrôle de la carte pour prendre les reliques avec des moines",
+   "La technologie qui donne de l'argent en détruisant centres-villes et monuments récompense ces raids",
+   "Quand l'adversaire sort les contres (lanciers, arbalétriers), ajouter des springalds et des lanciers pour les protéger",
+   "Passer impérial et mettre l'argent dans les améliorations"
+  ],
+  "fr": "Au château, le Macédonien harcèle en ridarii, prend les reliques, puis répond aux unités anti-cavalerie avec des springalds protégées par des lanciers.",
+  "en": "In Castle, the Macedonian harasses with ridarii, takes relics, then answers anti-cavalry units with springalds protected by spearmen.",
+  "tags": [
+   "macédoniens",
+   "ridarii",
+   "springald",
+   "lancier",
+   "relique",
+   "argent"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Gq8mssdOYIc",
+  "channel": "KeanuW1ck",
+  "kind": "tip",
+  "title": "Garde varangienne : la pierre runique",
+  "context": "Macédoniens, âge IV, déc. 2026",
+  "steps": [],
+  "fr": "La pierre runique se charge quand les Varangiens tuent des unités militaires. Activée, elle donne aux Varangiens des bonus de dégâts de mêlée, de portée et de vitesse de déplacement.",
+  "en": "The runestone charges when Varangians kill military units. Once used, it gives Varangians melee damage, range and movement speed bonuses.",
+  "tags": [
+   "macédoniens",
+   "varangian guard",
+   "pierre runique"
+  ],
+  "level": "mid",
+  "verif": "douteux"
+ },
+ {
+  "video": "W5R7q-t5nvQ",
+  "channel": "FitzBro",
+  "kind": "counter",
+  "title": "Maliens contre lanciers vikings à l'âge I",
+  "context": "Maliens contre Vikings, âge I, nov. 2026",
+  "steps": [
+   "Ouvrir mine à ciel ouvert et maisons comme d'habitude",
+   "Dès qu'un lancier viking traverse la carte, poser un avant-poste près de la mine",
+   "Déplacer le villageois menacé en attendant",
+   "Continuer les maisons pour l'or passif"
+  ],
+  "fr": "Les Vikings mettent presque toujours une pression en lanciers dès l'âge I. Un avant-poste près de la mine à ciel ouvert suffit à la contenir sans casser l'ouverture.",
+  "en": "Vikings almost always pressure with spearmen in Dark Age. An outpost next to the pit mine is enough to hold it without breaking the opening.",
+  "tags": [
+   "maliens",
+   "vikings",
+   "bondi",
+   "avant-poste",
+   "mine à ciel ouvert"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "W5R7q-t5nvQ",
+  "channel": "FitzBro",
+  "kind": "plan",
+  "title": "Maliens contre Vikings en 2 centres-villes : raids de Sofa et boom bétail",
+  "context": "Maliens contre Vikings, âge II-III, nov. 2026",
+  "steps": [
+   "Passer âge II avec la Mansa Quarry pour plus d'or passif",
+   "Écurie et Sofa (120 nourriture, 60 or) pour raider : les Vikings produisent leurs villageois plus lentement, chaque perte compte",
+   "Une archerie pour défendre",
+   "Boom bétail, puis Grand Fulani Corral à l'âge III",
+   "Sofa en ligne de front devant les archers",
+   "Rechercher les flèches empoisonnées : chères et longues, elles remplacent les arbalétriers que les Maliens n'ont pas"
+  ],
+  "fr": "Un Viking en 2 centres-villes laisse le Malien faire son boom bétail. Des raids de Sofa constants et une armée Sofa + archers à flèches empoisonnées gagnent la partie.",
+  "en": "A two-town-center Viking lets the Malian get the cattle boom. Constant Sofa raids and a Sofa + poison-arrow archer army win the game.",
+  "tags": [
+   "maliens",
+   "vikings",
+   "sofa",
+   "archer",
+   "flèches empoisonnées",
+   "bétail"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "ShVWeMJzCOQ",
+  "channel": "RTS_Papercut",
+  "kind": "plan",
+  "title": "Contre les Maliens : pression continue à un centre-ville",
+  "context": "Templiers contre Maliens, âge II, août 2026",
+  "steps": [
+   "Pas de rush âge I risqué, pas de 2 centres-villes, pas de château rapide : le boom passif malien va plus vite",
+   "Passer vite âge II et dépenser à zéro en unités",
+   "Rester près de la base malienne pour l'empêcher de s'étendre",
+   "Tester sans cesse avec la cavalerie pour trouver des villageois exposés",
+   "Ne jamais perdre l'essentiel de l'armée dans un mauvais combat",
+   "Attaquer franchement quand l'armée est nettement plus grosse et avant que le bétail et les mines ne paient"
+  ],
+  "fr": "Le Malien investit beaucoup au départ (enclos 125 bois, mine 150 bois, vache 90 or). C'est pendant cette période qu'il faut le forcer à défendre avec une pression continue à un seul centre-ville.",
+  "en": "The Malian invests heavily early (pen 125 wood, pit mine 150 wood, cow 90 gold). That window is when you must force them to defend with constant one-town-center pressure.",
+  "tags": [
+   "templiers",
+   "maliens",
+   "pression",
+   "âge II",
+   "cavalerie"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "ShVWeMJzCOQ",
+  "channel": "RTS_Papercut",
+  "kind": "tip",
+  "title": "Contre les Maliens : une armée lanciers, archers, cavaliers",
+  "context": "Templiers contre Maliens, âge II, août 2026",
+  "steps": [],
+  "fr": "Produire une unité de chaque type (lanciers, archers, cavalerie). Le Malien doit alors bien répartir javelots sur les archers, donzos sur la cavalerie et Sofa, ce qui demande beaucoup de micro, alors que tes lanciers prennent n'importe quel combat.",
+  "en": "Produce one of each unit type (spearmen, archers, cavalry). The Malian must then send javelins on archers, donsos on cavalry and Sofa correctly, which is heavy micro, while your spearmen can take any fight.",
+  "tags": [
+   "maliens",
+   "lancier",
+   "archer",
+   "cavalerie",
+   "donso",
+   "javelinier",
+   "sofa"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "ShVWeMJzCOQ",
+  "channel": "RTS_Papercut",
+  "kind": "tip",
+  "title": "Contre les Maliens : pas de bélier trop tôt",
+  "context": "Templiers contre Maliens, âge II, août 2026",
+  "steps": [],
+  "fr": "Les mines à ciel ouvert se brûlent avec les unités : un bélier tôt est un piège, sauf contre un Malien qui ne fait aucune unité. Garder la technologie de siège pour l'attaque finale : d'abord les tours, ensuite les béliers sur le bétail.",
+  "en": "Pit mines can be burned with units: an early ram is a trap unless the Malian makes no units. Keep siege engineering for the final push: towers first, then rams on the cattle.",
+  "tags": [
+   "maliens",
+   "bélier",
+   "mine à ciel ouvert",
+   "torche"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "ShVWeMJzCOQ",
+  "channel": "RTS_Papercut",
+  "kind": "tip",
+  "title": "Contre les Maliens : ordre des améliorations militaires",
+  "context": "Templiers contre Maliens, âge II, août 2026",
+  "steps": [],
+  "fr": "Tant que l'armée est petite, prendre l'économie (brouette, techniques de survie). Quand la masse grossit : attaque des flèches pour couper les donzos, puis armure contre les flèches pour pouvoir combattre près des tours et du centre-ville, puis attaque de mêlée et technologie de siège.",
+  "en": "While the army is small, take economy (Wheelbarrow, Survival Techniques). Once the mass grows: arrow damage to cut through donsos, then arrow armor to fight near towers and the town center, then melee damage and siege engineering.",
+  "tags": [
+   "maliens",
+   "forge",
+   "améliorations",
+   "archer",
+   "donso"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "ShVWeMJzCOQ",
+  "channel": "RTS_Papercut",
+  "kind": "reflex",
+  "title": "Les Sofa sortent : protéger les villageois",
+  "context": "Templiers contre Maliens, âge II, août 2026",
+  "steps": [],
+  "fr": "Dès que le Malien produit des Sofa, monter des murs ou une tour là où travaillent les villageois, avec un nombre de villageois que la tour peut abriter : les Sofa font 17 dégâts par coup et tuent les villageois très vite.",
+  "en": "As soon as the Malian makes Sofa, put up walls or a tower where villagers work, with no more villagers than the tower can hold: Sofa hit for 17 and kill villagers very fast.",
+  "tags": [
+   "maliens",
+   "sofa",
+   "raid",
+   "tour",
+   "murs"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "ShVWeMJzCOQ",
+  "channel": "RTS_Papercut",
+  "kind": "tip",
+  "title": "Maliens sous pression : faire des unités, pas des tours",
+  "context": "Maliens contre Templiers, âge II, août 2026",
+  "steps": [],
+  "fr": "Quand l'adversaire s'engage fort, mesurer son armée et produire des unités en réponse plutôt que miner de la pierre pour des tours. Utiliser les Sofa pour raider ses villageois exposés et ses renforts.",
+  "en": "When the opponent commits hard, gauge their army and make units in response rather than mining stone for towers. Use Sofa to raid their exposed villagers and reinforcements.",
+  "tags": [
+   "maliens",
+   "sofa",
+   "défense",
+   "raid"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "HOTDtFN3pdA",
+  "channel": "Mao Mao",
+  "kind": "plan",
+  "title": "Héritage de Zhu Xi contre Tughlaq : éclaireurs professionnels puis château",
+  "context": "Héritage de Zhu Xi contre Tughlaq, âge II-III, oct. 2026 (partiel)",
+  "steps": [
+   "Passer âge II, écurie et éclaireurs professionnels avant de faire des unités",
+   "Ramener les cerfs avec les éclaireurs, en commençant par les plus proches : ils perdent de la nourriture en route",
+   "Ne pas attaquer des forteresses tughlaq améliorées : passer au château",
+   "Au château, chevaliers produits très vite (14 s chacun)",
+   "Monastère, trois reliques, puis dynastie Yuan pour les pagodes"
+  ],
+  "fr": "Contre un Tughlaq protégé par ses forteresses dès l'âge II, l'agression à l'âge II ne sert à rien : le Zhu Xi prend les cerfs avec ses éclaireurs, passe au château et construit son économie de pagodes.",
+  "en": "Against a Tughlaq protected by Feudal fortresses, Feudal aggression is pointless: Zhu Xi takes the deer with scouts, goes to Castle and builds a pagoda economy.",
+  "tags": [
+   "héritage de zhu xi",
+   "tughlaq",
+   "éclaireur",
+   "chevalier",
+   "pagode",
+   "relique"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "HOTDtFN3pdA",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Héritage de Zhu Xi : pagodes avec reliques",
+  "context": "Héritage de Zhu Xi, âge III, oct. 2026",
+  "steps": [],
+  "fr": "Sous la dynastie Yuan, avec des reliques, une pagode rapporte à peu près autant que six villageois sans occuper de population. Trois pagodes valent environ 18 villageois en fin de partie.",
+  "en": "Under the Yuan dynasty, with relics, one pagoda yields about as much as six villagers without using population. Three pagodas are worth about 18 villagers in the late game.",
+  "tags": [
+   "héritage de zhu xi",
+   "pagode",
+   "relique",
+   "dynastie yuan"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "HOTDtFN3pdA",
+  "channel": "Mao Mao",
+  "kind": "counter",
+  "title": "Contre les éléphants pillards tughlaq",
+  "context": "Héritage de Zhu Xi contre Tughlaq, âge II-III, oct. 2026",
+  "steps": [
+   "Les éléphants pillards de l'âge II perdent contre des chevaliers, même tôt",
+   "Ajouter des lanciers contre les éléphants",
+   "Ajouter des cavaliers contre les arbalétriers",
+   "Rester prudent au château : les éléphants deviennent bien meilleurs à chaque âge"
+  ],
+  "fr": "Les éléphants pillards tughlaq gênent tôt, mais chevaliers et lanciers les battent ; les cavaliers s'occupent des arbalétriers qui les accompagnent.",
+  "en": "Tughlaq raider elephants are annoying early, but knights and spearmen beat them; horsemen deal with the crossbows that come with them.",
+  "tags": [
+   "tughlaq",
+   "éléphant pillard",
+   "chevalier",
+   "lancier",
+   "cavalier",
+   "arbalétrier"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "WOjM2a8F1J8",
+  "channel": "Corvinus1",
+  "kind": "tip",
+  "title": "Ordre du Dragon : suivre les adversaires qui multiplient les centres-villes",
+  "context": "Ordre du Dragon, âge II, août 2026",
+  "steps": [],
+  "fr": "Si des adversaires proches peuvent attaquer, choisir le monument militaire plutôt que l'économique. Face à des civs qui montent plusieurs centres-villes, poser aussi un deuxième centre-ville, placé sur sa mine d'or pour la protéger, puis passer au château.",
+  "en": "If nearby opponents can attack, pick the military landmark over the economic one. Against civs that build several town centers, add a second town center too, placed on your gold to protect it, then go Castle.",
+  "tags": [
+   "ordre du dragon",
+   "centre-ville",
+   "monument",
+   "or"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "3n58v2W4cBI",
+  "channel": "muksus",
+  "kind": "build",
+  "title": "Héritage de Zhu Xi : ouverture éclaireurs professionnels",
+  "context": "Héritage de Zhu Xi, âge I-II, déc. 2026",
+  "steps": [
+   "Cinq villageois construisent le moulin et y amènent les moutons ; le fonctionnaire impérial supervise le moulin",
+   "Villageois suivant : camp de mineurs et or",
+   "Suivant : construit un village puis va à l'or (village sur l'or si l'adversaire n'ouvre pas en lanciers, sinon près du moulin)",
+   "Le reste au moulin jusqu'au passage ; collecter la taxe du moulin vers 40 avec le fonctionnaire puis le renvoyer superviser",
+   "Passer âge II à un villageois avec la tour Jiangnan, en laissant 3 cases libres autour pour les bâtiments militaires",
+   "Pendant le passage : 5 au bois, 4 à la nourriture, puis jusqu'à 5 sur l'or",
+   "Deuxième fonctionnaire : supervise le camp de bûcherons et collecte les taxes",
+   "Le bâtisseur du monument fait une écurie (une caserne d'abord contre une civ agressive à hommes d'armes)",
+   "Éclaireurs professionnels (150 bois, 300 or) et techniques de survie",
+   "Puis 2 ou 3 sur l'or, le reste au bois ; superviser l'écurie (éclaireur en 9 s)"
+  ],
+  "fr": "Ouverture Zhu Xi tranquille : moulin supervisé, tour Jiangnan, puis éclaireurs professionnels qui ramènent les cerfs pendant que les fonctionnaires boostent bâtiments et taxes.",
+  "en": "Safe Zhu Xi opening: supervised mill, Jiangnan Tower, then professional scouts bringing deer home while officials boost buildings and collect taxes.",
+  "tags": [
+   "héritage de zhu xi",
+   "éclaireur",
+   "fonctionnaire impérial",
+   "tour jiangnan",
+   "cerfs"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "3n58v2W4cBI",
+  "channel": "muksus",
+  "kind": "counter",
+  "title": "Héritage de Zhu Xi : adapter l'armée de l'âge II",
+  "context": "Héritage de Zhu Xi, âge II, déc. 2026",
+  "steps": [
+   "Contre des hommes d'armes : lanciers supervisés (trois en 18 s), puis lanciers et cavaliers",
+   "Contre des archers longs : écurie ou arbalétriers",
+   "Contre des lanciers : Zhuge Nu",
+   "Contre un harcèlement cavaliers + archers des éclaireurs : lanciers et Zhuge Nu",
+   "Contre une civ sans hommes d'armes : Zhuge Nu et gardes du palais",
+   "Régler l'unité de la tour Jiangnan selon l'adversaire et ne pas sortir loin avant que sa barre soit pleine"
+  ],
+  "fr": "Le Zhu Xi peut superviser n'importe quel bâtiment militaire pour sortir vite le bon contre. On choisit l'armée selon ce que fait l'adversaire, et on attaque une fois les unités gratuites de la tour Jiangnan arrivées.",
+  "en": "Zhu Xi can supervise any military building to pump the right counter fast. Pick the army based on what the opponent does, and attack once the Jiangnan Tower's free units arrive.",
+  "tags": [
+   "héritage de zhu xi",
+   "zhuge nu",
+   "garde du palais",
+   "lancier",
+   "cavalier",
+   "tour jiangnan"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "3n58v2W4cBI",
+  "channel": "muksus",
+  "kind": "plan",
+  "title": "Héritage de Zhu Xi âge III : Académie impériale et supervision à 300 %",
+  "context": "Héritage de Zhu Xi, âge III, déc. 2026",
+  "steps": [
+   "Passer âge III avec l'Académie impériale en défendant dans sa base",
+   "Rechercher la technologie qui fait passer la supervision de 150 % à 300 %",
+   "Superviser d'abord les bâtiments qui font les améliorations (par exemple celle des Zhuge Nu), ensuite la production et l'économie",
+   "Monastère et reliques, en protégeant les moines contre la cavalerie",
+   "Imperial Red Seals : deux fonctionnaires de plus",
+   "Régler la tour Jiangnan sur arbalétriers ou grenadiers",
+   "Gardes du palais et arbalétriers payés par l'or des reliques, puis prendre les sites sacrés"
+  ],
+  "fr": "Au château, la supervision à 300 % fait sortir les unités en quelques secondes : le Zhu Xi déborde un adversaire resté à l'âge II.",
+  "en": "In Castle, 300% supervision pumps units in seconds: Zhu Xi overwhelms an opponent still in Feudal.",
+  "tags": [
+   "héritage de zhu xi",
+   "académie impériale",
+   "fonctionnaire impérial",
+   "garde du palais",
+   "arbalétrier",
+   "relique"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "3n58v2W4cBI",
+  "channel": "muksus",
+  "kind": "tip",
+  "title": "Héritage de Zhu Xi : passer aux greniers avec les Meditation Gardens",
+  "context": "Héritage de Zhu Xi, âge III, déc. 2026",
+  "steps": [],
+  "fr": "Quand la nourriture de carte s'épuise, poser les Meditation Gardens là où il y a le plus de ressources (+6 % de valeur toutes les 30 s, jusqu'à +60 %). La dynastie Song réduit le coût des bâtiments économiques (grenier 105 au lieu de 150, centre-ville 280 bois au lieu de 400). Mettre plus de villageois au bois, et poser un deuxième centre-ville avec 300 pierre quand on respire.",
+  "en": "When map food runs out, place the Meditation Gardens where the most resources are (+6% value every 30 s, up to +60%). The Song dynasty cuts economic building costs (granary 105 instead of 150, town center 280 wood instead of 400). Put more villagers on wood, and add a second town center with 300 stone when safe.",
+  "tags": [
+   "héritage de zhu xi",
+   "grenier",
+   "meditation gardens",
+   "dynastie song",
+   "centre-ville"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "qycKxqzUryI",
+  "channel": "Bexder",
+  "kind": "build",
+  "title": "Maliens 2 centres-villes vers la Farimba",
+  "context": "Maliens contre une civ sans agression à l'âge I (Abbassides, Anglais), âge I-III, sep. 2026",
+  "steps": [
+   "Six villageois sur les moutons ; un seul construit la mine à ciel ouvert et toutes les maisons autour (environ 108 or par minute sur une veine de 4 000)",
+   "Tous les nouveaux villageois sur les moutons ; maisons en file pour éviter les temps morts",
+   "Un villageois reste au bois pour avoir la double hache dès l'âge II",
+   "Passer âge II à cinq villageois au lieu de quatre",
+   "Au clic du passage : 5 villageois des moutons au bois, les nouveaux au bois ; vérifier que l'adversaire mine de la pierre",
+   "À 14 au bois, les nouveaux retournent sur les moutons ; poser le 2e centre-ville à 10 villageois sur un groupe de cerfs",
+   "Contre l'Anglais une caserne ; contre une civ gourmande directement le château",
+   "Moulin et vaches (récolte plus rapide que les moutons), 4 au bois, 2e mine et maisons",
+   "Passer âge III à 10 villageois vers 8 minutes avec la Farimba"
+  ],
+  "fr": "Contre une civ qui joue 2 centres-villes sans agression, le Malien peut lui aussi doubler son centre-ville et arriver tôt au château avec la Farimba.",
+  "en": "Against a civ playing two town centers with no aggression, the Malian can also go two town centers and reach Castle early with the Farimba.",
+  "tags": [
+   "maliens",
+   "farimba",
+   "mine à ciel ouvert",
+   "centre-ville",
+   "vache"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "qycKxqzUryI",
+  "channel": "Bexder",
+  "kind": "plan",
+  "title": "Maliens au château : guerriers Freeborn et Musofadi",
+  "context": "Maliens, âge III, sep. 2026",
+  "steps": [
+   "Environ 10 à 15 villageois sur l'or, ajouter de la production ; la Farimba produit aussi les unités",
+   "Premier déblocage gratuit : guerriers Freeborn (5 d'armure à distance de base) si l'adversaire n'a pas d'unités",
+   "Débloquer aussi les guerriers Musofadi (5 d'armure de mêlée, forts contre les unités lourdes) pour environ 350 ressources",
+   "Attendre une masse d'une dizaine d'unités et l'amélioration de forge avant de plonger",
+   "Plonger le 2e centre-ville et le brûler : ces unités ont de gros dégâts de torche",
+   "Villageois des deux centres-villes sur les vaches et le bois, prendre les reliques"
+  ],
+  "fr": "Depuis un changement récent, toutes les unités de la Farimba se débloquent dès le château. Le mélange Freeborn + Musofadi, très résistant à la fois aux tirs et à la mêlée, est très dur à contrer en masse.",
+  "en": "Since a recent change, every Farimba unit unlocks in Castle. The Freeborn + Musofadi mix, tough against both ranged and melee, is very hard to counter in numbers.",
+  "tags": [
+   "maliens",
+   "farimba",
+   "freeborn warrior",
+   "musofadi warrior",
+   "torche"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "w-7Z3WPVoFY",
+  "channel": "GiveUAnxiety",
+  "kind": "build",
+  "title": "Maliens : ouverture mine à ciel ouvert et six maisons",
+  "context": "Maliens, âge I-II, sep. 2026",
+  "steps": [
+   "Les cinq villageois de départ coupent l'arbre isolé, puis vont à la nourriture",
+   "Un villageois de départ va à l'or et construit la mine à ciel ouvert et six maisons (le bois suffit exactement)",
+   "Passer âge II à cinq villageois avec la Mansa Quarry",
+   "Pendant le passage, 5 au bois, 4 seulement à la nourriture, le reste au bois",
+   "Dès l'âge II : double hache, vaches mises directement dans les enclos (clic droit sur l'enclos)",
+   "Deuxième mine à ciel ouvert, puis remplir les enclos autour du centre-ville"
+  ],
+  "fr": "Toujours la même ouverture pour apprendre la civ : mine à ciel ouvert et six maisons, Mansa Quarry, puis boom bétail à un seul centre-ville.",
+  "en": "Always the same opening to learn the civ: pit mine and six houses, Mansa Quarry, then a one-town-center cattle boom.",
+  "tags": [
+   "maliens",
+   "mine à ciel ouvert",
+   "mansa quarry",
+   "vache",
+   "enclos"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "w-7Z3WPVoFY",
+  "channel": "GiveUAnxiety",
+  "kind": "plan",
+  "title": "Maliens : boom défensif et long âge II",
+  "context": "Maliens, âge II-III, sep. 2026",
+  "steps": [
+   "Un seul centre-ville, boom mines et bétail",
+   "Ajouter archerie, écurie et caserne au besoin, juste assez d'unités pour défendre",
+   "Ne pas traverser la carte avant l'âge III",
+   "Le moulin produit des vaches sans arrêt, comme un centre-ville",
+   "Approcher le maximum de vaches puis poser le Grand Fulani Corral à portée de toutes les vaches",
+   "Passer au château quand les ressources s'accumulent, et garder la pression"
+  ],
+  "fr": "Les Maliens jouent très bien en défense et peuvent rester longtemps à l'âge II grâce à leurs revenus passifs. Le moulin ne doit jamais être inactif.",
+  "en": "Malians defend very well and can stay in Feudal for a long time thanks to passive income. The mill should never be idle.",
+  "tags": [
+   "maliens",
+   "bétail",
+   "grand fulani corral",
+   "boom",
+   "défense"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "w-7Z3WPVoFY",
+  "channel": "GiveUAnxiety",
+  "kind": "reflex",
+  "title": "L'adversaire quitte les sites sacrés : il passe l'âge, attaquer",
+  "context": "Maliens contre Delhi, âge II, sep. 2026",
+  "steps": [],
+  "fr": "Contre Delhi, disputer les sites sacrés. Quand il ramène toute son armée chez lui et laisse les sites, c'est qu'il passe l'âge : envoyer les unités partout sur ses villageois et ses moines à ce moment-là.",
+  "en": "Against Delhi, contest the sacred sites. When they pull the whole army home and leave the sites, they are aging up: spread units onto their villagers and monks right then.",
+  "tags": [
+   "maliens",
+   "delhi",
+   "site sacré",
+   "passage d'âge",
+   "raid"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "w-7Z3WPVoFY",
+  "channel": "GiveUAnxiety",
+  "kind": "reflex",
+  "title": "Écurie adverse précoce : vaches avant la 2e mine avancée",
+  "context": "Maliens contre Delhi, âge II, sep. 2026",
+  "steps": [],
+  "fr": "Si l'adversaire a sans doute une écurie tôt, ne pas poser tout de suite la deuxième mine à ciel ouvert loin sur la carte : lancer d'abord les vaches et une caserne, et ramener l'éclaireur pour surveiller avant de construire la mine.",
+  "en": "If the opponent likely has an early stable, do not drop the second pit mine far out right away: start cows and a barracks first, and bring the scout back to watch before building the mine.",
+  "tags": [
+   "maliens",
+   "delhi",
+   "mine à ciel ouvert",
+   "écurie",
+   "vache",
+   "caserne"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "glyTSV5F4iI",
+  "channel": "KeanuW1ck",
+  "kind": "tip",
+  "title": "Macédoniens : Hippodrome impérial ou Grand Winery",
+  "context": "Macédoniens contre Français, âge I-II, déc. 2026",
+  "steps": [],
+  "fr": "L'Hippodrome impérial donne des cavaliers tôt pour harceler et des unités gratuites. Le Grand Winery produit de l'argent comme un monastère et accélère la récolte de nourriture autour : le poser sur les baies ou au milieu des fermes pour une course économique. Contre les chevaliers français précoces : caserne, lanciers et murs.",
+  "en": "The Imperial Hippodrome gives early horsemen to harass and free units. The Grand Winery generates silver like a monastery and speeds up food gathering around it: place it on berries or among farms for an economic race. Against early French knights: barracks, spearmen and walls.",
+  "tags": [
+   "macédoniens",
+   "hippodrome impérial",
+   "grand winery",
+   "argent",
+   "français",
+   "lancier"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "YcxzkzPYklQ",
+  "channel": "Beastyqt",
+  "kind": "tip",
+  "title": "Abbassides : ouvrir avec l'aile d'administration",
+  "context": "Abbassides, âge I-II, juin 2026",
+  "steps": [],
+  "fr": "L'aile d'administration augmente de 50 % les bonus d'âge d'or : le premier palier donne 22,5 % de récolte au lieu de 15 %. Elle demande un moulin pour la technologie de nourriture, donc une maison et un camp de bûcherons en plus : prévoir ce bois, sinon les centres-villes suivants arrivent en retard.",
+  "en": "The Administration wing raises Golden Age bonuses by 50%: tier one gives 22.5% gathering instead of 15%. It needs a mill for the food technology, so an extra house and lumber camp: plan that wood or the next town centers come late.",
+  "tags": [
+   "abbassides",
+   "aile d'administration",
+   "âge d'or",
+   "économie",
+   "centre-ville"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "YcxzkzPYklQ",
+  "channel": "Beastyqt",
+  "kind": "tip",
+  "title": "Abbassides : dans quel ordre prendre les ailes",
+  "context": "Abbassides, âge II-IV, juin 2026",
+  "steps": [],
+  "fr": "Au château, il faut toujours l'aile militaire (arcs composites, camp d'entraînement). Ordre conseillé : économie, militaire, puis administration, ou administration, militaire, puis économie. Contre un adversaire agressif qui empêche de sortir sur la carte, l'aile économique et ses fermes moins chères (56 bois au lieu de 75) vaut mieux. L'aile culturelle ne sert que dans des cas précis, comme les cartes d'eau.",
+  "en": "In Castle you always need the Military wing (Composite Bows, Boot Camp). Suggested order: Economy, Military, then Administration, or Administration, Military, then Economy. Against an aggressive opponent who keeps you off the map, the Economy wing and its cheaper farms (56 wood instead of 75) is better. The Culture wing only fits specific cases such as water maps.",
+  "tags": [
+   "abbassides",
+   "aile militaire",
+   "aile économique",
+   "aile d'administration",
+   "aile culturelle"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "F_-uC0DljsY",
+  "channel": "Corvinus1",
+  "kind": "build",
+  "title": "Sengoku : ouverture yatai et achat de bois",
+  "context": "Sengoku contre Chinois, âge I-II, déc. 2026 (partiel)",
+  "steps": [
+   "Moulin, camp de mineurs, moutons au moulin",
+   "Quatre villageois à l'or, deux au bois, les autres à la nourriture",
+   "Acheter du bois au matsuri quand 100 bois coûtent 130 ; attendre si le prix est plus haut",
+   "Construire deux puis trois yatai",
+   "Passer âge II avec Koka Township seulement si on utilise sans arrêt ses deux capacités (dont révéler 10 cases de rayon pendant 20 s)"
+  ],
+  "fr": "Ouverture Sengoku de base : beaucoup d'or, achat de bois au matsuri au bon prix et plusieurs yatai pour la nourriture. Koka Township n'a d'intérêt que si on utilise ses capacités en permanence.",
+  "en": "Basic Sengoku opening: heavy gold, buying wood at the matsuri at the right price and several yatai for food. Koka Township is only worth it if its abilities are used constantly.",
+  "tags": [
+   "sengoku",
+   "yatai",
+   "matsuri",
+   "koka township",
+   "bois"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "F_-uC0DljsY",
+  "channel": "Corvinus1",
+  "kind": "tip",
+  "title": "Sengoku : protéger les yatai sans sacrifier de villageois",
+  "context": "Sengoku contre Chinois, âge II, déc. 2026",
+  "steps": [],
+  "fr": "Un yatai coûte 125 et se construit en 15 s ; son marchand de nourriture rapporte 50 nourriture de plus en rentrant au matsuri. Le défendre vaut le coup, mais pas au prix de villageois : un yatai se reconstruit vite.",
+  "en": "A yatai costs 125 and builds in 15 s; its food trader brings back 50 extra food to the matsuri. Defending it is worth it, but not at the cost of villagers: a yatai is quick to rebuild.",
+  "tags": [
+   "sengoku",
+   "yatai",
+   "matsuri",
+   "villageois"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "F_-uC0DljsY",
+  "channel": "Corvinus1",
+  "kind": "counter",
+  "title": "Sengoku contre Chinois : punir un château sans armée",
+  "context": "Sengoku contre Chinois, âge II, déc. 2026",
+  "steps": [
+   "Masser des archers yumi ashigaru avec toutes les améliorations, plus des lanciers",
+   "Les lanciers tuent les cavaliers qui chassent les yatai",
+   "Tuer les éclaireurs qui ramènent les cerfs",
+   "Quand le Chinois passe au château avec une petite armée sans améliorations, pousser et tuer ses villageois"
+  ],
+  "fr": "Contre un Chinois qui raide les yatai puis passe au château sans armée solide, une armée de yumi améliorés et de lanciers le détruit pendant le passage.",
+  "en": "Against a Chinese player who raids yatai then goes to Castle without a solid army, an upgraded yumi and spearman army destroys them during the age-up.",
+  "tags": [
+   "sengoku",
+   "chinois",
+   "yumi ashigaru",
+   "lancier",
+   "cavalier",
+   "yatai"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "5nHnSmMzYh8",
+  "channel": "Beastyqt",
+  "kind": "tip",
+  "title": "Pourquoi les bons joueurs évitent les murs de pierre",
+  "context": "Général, juil. 2026",
+  "steps": [],
+  "fr": "Bien fermer sa base en pierre coûte environ 2 000 pierre. Le temps de la miner, on perd des villageois et on n'a pas d'unités, faute de ressources : on risque de mourir avant que le mur serve.",
+  "en": "Properly walling a base in stone costs about 2,000 stone. While mining it you lose villagers and have no units for lack of resources, so you may die before the wall pays off.",
+  "tags": [
+   "mur de pierre",
+   "pierre",
+   "défense",
+   "général"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "DsO1zOOOHYg",
+  "channel": "GiveUAnxiety",
+  "kind": "counter",
+  "title": "Maliens contre Écossais : raider le bétail",
+  "context": "Maliens contre Écossais, âge II, déc. 2026",
+  "steps": [
+   "Mine à ciel ouvert et maisons au maximum, deuxième mine dès l'âge II",
+   "Guerriers éclaireurs puis Sofa tôt pour tuer le bétail écossais",
+   "Répartir les unités partout autour de sa base",
+   "Rester longtemps à l'âge II plutôt que passer vite au château",
+   "Après avoir rempli ses propres enclos, construire des bâtiments militaires pour protéger son bétail"
+  ],
+  "fr": "L'Écossais doit garder son bétail en vie : le Malien joue un long âge II et le raide avec guerriers éclaireurs et Sofa.",
+  "en": "The Scots player must keep their cattle alive: the Malian plays a long Feudal and raids it with warrior scouts and Sofa.",
+  "tags": [
+   "maliens",
+   "écossais",
+   "sofa",
+   "guerrier éclaireur",
+   "bétail",
+   "raid"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "DsO1zOOOHYg",
+  "channel": "GiveUAnxiety",
+  "kind": "reflex",
+  "title": "Maliens : troisième mine à ciel ouvert dès l'âge III",
+  "context": "Maliens, âge III, déc. 2026",
+  "steps": [],
+  "fr": "Avant d'arriver au château, placer un villageois là où ira la troisième mine à ciel ouvert, pour la lancer dès le passage terminé.",
+  "en": "Before reaching Castle, place a villager where the third pit mine will go, so it starts as soon as the age-up completes.",
+  "tags": [
+   "maliens",
+   "mine à ciel ouvert",
+   "or",
+   "âge III"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ }
+]
