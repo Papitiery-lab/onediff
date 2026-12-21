@@ -1,0 +1,1506 @@
+[
+ {
+  "video": "9XeddYfqwbg",
+  "channel": "Jeando Tutos",
+  "kind": "build",
+  "title": "Delhi : Tour de la victoire et armée d'âge II",
+  "context": "Délhi, âge I à II, 1v1 ou 2v2 sur carte terrestre avec au moins deux lieux sacrés accessibles, déc. 2026",
+  "steps": [
+   "Les 6 villageois de départ vont aux baies ; 2 villageois construisent le moulin, puis l'un d'eux fait une maison",
+   "Lancer la brouette dès le moulin posé (gratuite avec Délhi)",
+   "Point de ralliement du centre-ville sur l'or : les 2 premiers villageois y vont et posent un camp de mineurs",
+   "Ajouter 2 villageois aux baies pour en avoir 8, puis rallier sur les moutons",
+   "Couper l'or à 200 et monter l'âge II avec la Tour de la victoire (4 villageois des baies la construisent)",
+   "Les 2 villageois de l'or et ceux des moutons partent au bois, ralliement sur le bois",
+   "Première construction : une mosquée placée pour couvrir le moulin et le futur camp de bûcherons, puis le camp de bûcherons",
+   "Mosquée terminée : Production efficace ; camp de bûcherons terminé : Gestion forestière ; une maison dès que possible",
+   "Garder le bois pour un bâtiment militaire choisi selon l'adversaire (archerie en général, caserne contre cavalerie lourde)",
+   "Âge II atteint : Flèches en acier dans la Tour de la victoire, Horticulture et Techniques de survie au moulin, Pioche spécialisée au camp de mineurs",
+   "Annuler Gestion forestière pour mettre d'abord l'amélioration de hache, puis remettre Gestion forestière (la progression est gardée)",
+   "Dans la mosquée : Sainteté d'abord, puis Production efficace, Piété et Œil omniscient",
+   "Poser un deuxième moulin près des baies et y lancer Éclaireurs professionnels ; les villageois de l'âge retournent aux baies (8)",
+   "Produire l'armée en continu, surtout de l'infanterie (beaucoup d'archers, des piquiers, un peu de cavalerie légère)"
+  ],
+  "fr": "Build Délhi très offensif : âge II rapide avec la Tour de la victoire (+20 % de vitesse d'attaque pour l'infanterie), économie sur les baies, technologies lancées et réordonnées dans la mosquée pour avoir Sainteté et Flèches en acier en même temps, puis production massive d'archers.",
+  "en": "Very aggressive Delhi build: fast age II with the Tower of Victory (+20% attack speed for infantry), berry-based economy, techs queued and reordered in the mosque so Sanctity and Steeled Arrow land together, then mass archer production.",
+  "tags": [
+   "délhi",
+   "tour de la victoire",
+   "archer",
+   "piquier",
+   "érudit",
+   "mosquée",
+   "sainteté",
+   "flèches en acier"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "9XeddYfqwbg",
+  "channel": "Jeando Tutos",
+  "kind": "plan",
+  "title": "Délhi : prendre un lieu sacré avec l'érudit gratuit",
+  "context": "Délhi, build Tour de la victoire, âge II, déc. 2026",
+  "steps": [
+   "Se préparer pour le moment où Sainteté et Flèches en acier arrivent ensemble",
+   "Finir les murs de la base avant de sortir",
+   "Sortir avec toute l'armée et l'érudit gratuit de la mosquée pour sécuriser un lieu sacré",
+   "Ne jamais perdre cet érudit : sans lui il faut remettre des villageois à l'or pour en refaire un",
+   "Ne pas aller raider avant d'avoir pris le lieu sacré",
+   "Une fois le lieu sacré pris, harceler avec la cavalerie légère pendant que l'érudit capture les lieux sacrés suivants",
+   "Reculer les unités blessées pour les soigner et faire du hit and run avec les archers",
+   "Dans la Tour de la victoire, ajouter l'armure contre les flèches si l'adversaire a des archers, sinon les améliorations de mêlée"
+  ],
+  "fr": "Avec Délhi, toute l'armée escorte l'érudit gratuit jusqu'à un lieu sacré dès que Sainteté est prête ; on ne raide qu'après la capture, et l'érudit ne doit jamais mourir.",
+  "en": "With Delhi, the whole army escorts the free scholar to a sacred site as soon as Sanctity is ready; only raid after the capture, and never lose that scholar.",
+  "tags": [
+   "délhi",
+   "érudit",
+   "lieu sacré",
+   "sainteté",
+   "archer",
+   "cavalerie légère"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "9XeddYfqwbg",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Délhi : faire les palissades avec l'infanterie",
+  "context": "Délhi, âge II, déc. 2026",
+  "steps": [],
+  "fr": "Avec Délhi, l'infanterie (archers, piquiers) peut construire des palissades : murer les accès à la base et aux baies arrière évite d'immobiliser des villageois et peut remplacer un avant-poste, ce qui permet de sortir sur la carte sans crainte des raids.",
+  "en": "Delhi infantry (archers, spearmen) can build palisades: walling base entrances and back berries saves villager time and can replace an outpost, so you can leave for the map without fearing raids.",
+  "tags": [
+   "délhi",
+   "palissade",
+   "archer",
+   "piquier",
+   "défense"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "9XeddYfqwbg",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Délhi : annuler une technologie garde sa progression",
+  "context": "Délhi, toutes phases, déc. 2026",
+  "steps": [],
+  "fr": "Avec Délhi, une technologie annulée garde son avancement : on peut lancer tôt une technologie, puis l'annuler pour faire passer une plus urgente devant et la relancer ensuite sans rien perdre.",
+  "en": "With Delhi, a cancelled technology keeps its progress: start a tech early, cancel it to put a more urgent one first, then restart it later without losing anything.",
+  "tags": [
+   "délhi",
+   "technologie",
+   "mosquée",
+   "érudit"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "9XeddYfqwbg",
+  "channel": "Jeando Tutos",
+  "kind": "plan",
+  "title": "Délhi : spammer les érudits grâce aux lieux sacrés",
+  "context": "Délhi, âge II à III, déc. 2026",
+  "steps": [
+   "Après la prise d'un lieu sacré, construire une deuxième mosquée",
+   "Garder la première mosquée pour les technologies et produire des érudits en continu dans la seconde",
+   "Un lieu sacré rapporte 125 or par minute ; avec deux lieux sacrés on peut produire des érudits sans arrêt",
+   "Garder les érudits en base pour soigner, ne les sortir que pour capturer des lieux sacrés",
+   "Avec assez d'érudits, en mettre dans les bâtiments militaires pour produire deux fois plus vite au lieu d'en construire d'autres"
+  ],
+  "fr": "Avec Délhi, l'or des lieux sacrés sert à produire des érudits en continu dans une deuxième mosquée ; ils accélèrent technologies et production et sont indispensables avant de monter les âges.",
+  "en": "With Delhi, sacred site gold funds non-stop scholar production in a second mosque; scholars speed up techs and production and are essential before aging up.",
+  "tags": [
+   "délhi",
+   "érudit",
+   "mosquée",
+   "lieu sacré"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "9XeddYfqwbg",
+  "channel": "Jeando Tutos",
+  "kind": "plan",
+  "title": "Délhi : passage à l'âge III sans perdre la production",
+  "context": "Délhi, âge III, déc. 2026",
+  "steps": [
+   "Avoir deux archeries, deux écuries et deux casernes",
+   "Mettre au moins un érudit dans une archerie, une écurie et une caserne pour faire les technologies vétéran (5 minutes seules, moitié moins avec un érudit)",
+   "Produire l'armée avec l'autre bâtiment de chaque type pendant ce temps",
+   "Avant de monter, placer un érudit sur chaque relique pour toutes les prendre d'un coup",
+   "Prendre la Maison du savoir et lancer toutes ses technologies ; ajouter une deuxième forge pour l'attaque et l'armure des flèches",
+   "Éviter les combats contre un adversaire déjà en âge III tant que les technologies ne sont pas finies ; laisser les lieux sacrés et temporiser avec l'éléphant de guerre"
+  ],
+  "fr": "En montant l'âge III avec Délhi, on double les bâtiments militaires : un de chaque type fait les technologies vétéran avec un érudit dedans, l'autre produit. On ramasse les reliques avec des érudits pré-placés et on évite les combats tant que les technologies ne sont pas là.",
+  "en": "When Delhi reaches age III, double the military buildings: one of each type researches veteran techs with a scholar inside, the other keeps producing. Grab relics with pre-placed scholars and avoid fights until the techs are done.",
+  "tags": [
+   "délhi",
+   "âge III",
+   "érudit",
+   "relique",
+   "maison du savoir",
+   "éléphant de guerre",
+   "forge"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "9XeddYfqwbg",
+  "channel": "Jeando Tutos",
+  "kind": "reflex",
+  "title": "Délhi : si le lieu sacré ne peut pas être pris",
+  "context": "Délhi, build Tour de la victoire, âge II, déc. 2026",
+  "steps": [],
+  "fr": "Si l'éclaireur montre que l'adversaire a plus d'armée et que le lieu sacré est trop risqué, ne pas forcer : continuer à produire, poser 5 villageois avec un avant-poste et un moulin sur d'autres baies, ajouter des villageois aux moutons, et attendre d'être assez fort pour y aller.",
+  "en": "If scouting shows the opponent has more army and the sacred site is too risky, don't force it: keep producing, put 5 villagers with an outpost and a mill on other berries, add villagers to sheep, and go only once strong enough.",
+  "tags": [
+   "délhi",
+   "lieu sacré",
+   "éclaireur",
+   "baies",
+   "avant-poste"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "9XeddYfqwbg",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Délhi : quel bâtiment militaire ouvrir avec la Tour de la victoire",
+  "context": "Délhi, âge II, déc. 2026",
+  "steps": [],
+  "fr": "Avec la Tour de la victoire, privilégier l'infanterie : archerie en général, caserne et piquiers contre une civilisation à cavalerie lourde comme les Français. L'écurie est moins intéressante car la cavalerie ne profite pas du bonus de vitesse d'attaque. Contre un âge III rapide, l'autre build avec le Dôme de la foi est peut-être meilleur.",
+  "en": "With the Tower of Victory, favour infantry: archery range usually, barracks and spearmen against heavy-cavalry civs like the French. A stable is weaker because cavalry doesn't get the attack-speed bonus. Against a fast age III, the other build with the Dome of Faith may be better.",
+  "tags": [
+   "délhi",
+   "tour de la victoire",
+   "dôme de la foi",
+   "archerie",
+   "caserne",
+   "piquier",
+   "français"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "9XeddYfqwbg",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Délhi : éclaireurs professionnels pour ramener les cerfs",
+  "context": "Délhi, âge II vers 10 minutes, déc. 2026",
+  "steps": [],
+  "fr": "Quand Éclaireurs professionnels arrive vers 10 minutes, faire 3 ou 4 éclaireurs : en garder un avec l'armée pour surveiller l'adversaire, les autres ramènent les cerfs sous le centre-ville.",
+  "en": "When Professional Scouts lands around 10 minutes, make 3 or 4 scouts: keep one with the army to watch the opponent, the others bring deer back under the town center.",
+  "tags": [
+   "délhi",
+   "éclaireur",
+   "éclaireurs professionnels",
+   "cerf"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "8XkFtYglVIs",
+  "channel": "Bexder",
+  "kind": "build",
+  "title": "Écossais : rush catérans avec boom de vaches",
+  "context": "Écossais, âge I à II, 1v1, déc. 2026",
+  "steps": [
+   "6 villageois aux moutons, l'éclaireur explore la base, la vache va aux baies",
+   "Un villageois construit une maison-tour sur l'or ; 3 villageois coupent une fois du bois (50 bois suffisent pour le camp de mineurs) puis retournent aux moutons",
+   "Les 2 villageois suivants vont aider à la maison-tour, puis les 3 partent à l'or",
+   "Tous les villageois suivants vont aux moutons jusqu'au passage d'âge ; produire vaches et villageois en continu",
+   "Préparer 5 villageois pour le passage d'âge ; en lançant l'âge, envoyer 4 villageois des moutons au bois et garder le ralliement sur la nourriture",
+   "À l'âge II, 2 villageois de l'âge construisent le Muster Hall, 1 fait une maison, puis ils vont au bois",
+   "À 600 nourriture, lancer le rassemblement de 8 catérans ; mettre la relique dans le Muster Hall pour les sortir très vite",
+   "Envoyer 8 villageois des moutons sur un groupe de cerfs proche avec une tour pour les protéger",
+   "Finir les vaches sur les gros buissons, lancer l'amélioration des vaches au moulin dès 250 or",
+   "Construire une caserne dans le rayon du Muster Hall, y mettre la relique et produire des catérans en continu ; ajouter forge, maisons et l'armure contre les flèches"
+  ],
+  "fr": "Build écossais où les vaches nourrissent l'économie pendant qu'on sort 8 catérans d'un coup grâce au Muster Hall, puis des catérans en continu depuis une caserne boostée par la relique.",
+  "en": "Scots build where cattle feed the economy while the Muster Hall delivers 8 caterans at once, then non-stop caterans from a relic-boosted barracks.",
+  "tags": [
+   "écossais",
+   "catéran",
+   "vache",
+   "maison-tour",
+   "muster hall",
+   "abbaye des îles",
+   "relique"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "8XkFtYglVIs",
+  "channel": "Bexder",
+  "kind": "reflex",
+  "title": "Écossais : contre un rush d'âge sombre, ne produire que les vaches protégées",
+  "context": "Écossais, âge I, déc. 2026",
+  "steps": [],
+  "fr": "Si l'adversaire peut rusher à l'âge sombre, vérifier combien de buissons de baies sont dans la portée du centre-ville et ne produire que ce nombre de vaches, puis monter l'âge ; produire les autres une fois les baies sécurisées.",
+  "en": "If the opponent may dark-age rush, check how many berry bushes are inside town center range and only produce that many cattle, then age up; make the rest once the berries are safe.",
+  "tags": [
+   "écossais",
+   "vache",
+   "baies",
+   "rush âge sombre",
+   "centre-ville"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "8XkFtYglVIs",
+  "channel": "Bexder",
+  "kind": "tip",
+  "title": "Écossais : l'amélioration des vaches au moulin en priorité",
+  "context": "Écossais, âge II, déc. 2026",
+  "steps": [],
+  "fr": "Lancer l'amélioration unique du moulin dès 250 or : avec l'Abbaye des Îles et les vaches supplémentaires, les vaches rapportent environ 520 nourriture par minute vers 8 minutes, et les fermes récoltent 20 % plus vite. Plus on reste en âge II, plus ce bonus rapporte.",
+  "en": "Research the unique mill upgrade as soon as you have 250 gold: with the Abbey of the Isles and the extra cattle, cows give about 520 food per minute around minute 8, and farms gather 20% faster. The longer you stay in age II, the more it pays.",
+  "tags": [
+   "écossais",
+   "vache",
+   "moulin",
+   "abbaye des îles",
+   "ferme"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "8XkFtYglVIs",
+  "channel": "Bexder",
+  "kind": "plan",
+  "title": "Écossais : jouer les catérans en raids et en défense de tours",
+  "context": "Écossais, catérans, âge II à IV, déc. 2026",
+  "steps": [
+   "Garder 2 ou 3 groupes de catérans qui tournent dans la base adverse pour brûler des bâtiments et tuer des villageois isolés",
+   "Forcer l'adversaire à poursuivre ; ne pas chercher le gros combat frontal",
+   "Si l'adversaire est mal placé, brûler un centre-ville ou un monument grâce aux gros dégâts de torche",
+   "Vers 8-9 minutes, mettre 2 villageois à la pierre pour améliorer les maisons-tours sur les zones de récolte et s'y replier si l'adversaire pousse",
+   "Si l'adversaire a trop d'archers, ajouter des cavaliers grâce à la forte nourriture",
+   "Ajouter des Gallowglass à l'âge III, puis repasser aux catérans à l'âge IV avec leur technologie de caserne (+25 % de vitesse d'attaque) pour abattre des monuments sans armes de siège"
+  ],
+  "fr": "Les catérans servent à raider sur plusieurs fronts et à brûler des bâtiments, jamais à prendre le combat principal ; les maisons-tours améliorées protègent l'économie pendant ce temps.",
+  "en": "Caterans are for multi-pronged raids and burning buildings, never for the main fight; upgraded tower houses protect the economy meanwhile.",
+  "tags": [
+   "écossais",
+   "catéran",
+   "maison-tour",
+   "raid",
+   "cavalier",
+   "gallowglass"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "8XkFtYglVIs",
+  "channel": "Bexder",
+  "kind": "tip",
+  "title": "Écossais : éviter le rush catérans contre les chevaliers d'âge II",
+  "context": "Écossais, catérans, âge II, déc. 2026",
+  "steps": [],
+  "fr": "Ne pas jouer le rush catérans contre une civilisation qui a des chevaliers à l'âge II, comme les Français, ni contre les Mongols avec des keshiks améliorés à l'âge II : ils écrasent les catérans. Contre les autres civilisations, Anglais compris, il marche bien.",
+  "en": "Don't play the cateran rush against civs with age II knights such as the French, nor against Mongols with upgraded age II keshiks: they crush caterans. Against other civs, English included, it works well.",
+  "tags": [
+   "écossais",
+   "catéran",
+   "chevalier",
+   "keshik",
+   "français",
+   "mongols"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "8XkFtYglVIs",
+  "channel": "Bexder",
+  "kind": "tip",
+  "title": "Écossais : armure contre les flèches pour les catérans",
+  "context": "Écossais, catérans, âge II, déc. 2026",
+  "steps": [],
+  "fr": "Contre des catérans, l'adversaire sort presque toujours des archers, car ils comptent comme infanterie légère de mêlée : prendre tôt l'armure contre les flèches à la forge.",
+  "en": "Against caterans the opponent almost always goes archers, since they count as light melee infantry: get ranged armor early at the blacksmith.",
+  "tags": [
+   "écossais",
+   "catéran",
+   "archer",
+   "forge",
+   "armure"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "GijEdnutH74",
+  "channel": "Swaggy",
+  "kind": "build",
+  "title": "Écossais : rush catérans avec six vaches",
+  "context": "Écossais, âge I à II, 1v1, déc. 2026",
+  "steps": [
+   "Tous les villageois aux moutons, la vache aux baies, l'éclaireur cherche les moutons autour de la base",
+   "Un villageois construit la maison-tour en couvrant l'or et si possible les baies",
+   "Ralliement sur la maison-tour : jusqu'à 3 villageois l'aident puis vont à l'or",
+   "3 villageois coupent une fois un arbre isolé pour le camp de mineurs, puis retournent aux moutons",
+   "Dès la maison-tour finie, produire des vaches jusqu'à 6 (moins si rush : seulement celles sous le centre-ville)",
+   "Ralliement du centre-ville sur les moutons jusqu'au passage d'âge ; préparer 5 villageois en groupe de contrôle",
+   "Monter avec l'Abbaye des Îles ; envoyer les 3 de l'or sur un arbre isolé et garder le ralliement sur la nourriture",
+   "Avoir 50 bois au moment où l'âge arrive pour poser tout de suite le Muster Hall",
+   "À 600 nourriture, lancer le rassemblement de 8 catérans, puis envoyer tous les villageois des moutons au bois ; les 6 vaches assurent la nourriture",
+   "Mettre la relique dans le Muster Hall pour sortir les catérans presque instantanément"
+  ],
+  "fr": "Build écossais qui combine 6 vaches pour l'économie et 8 catérans sortis tout de suite par le Muster Hall à l'âge II, pour mettre la pression pendant qu'on prépare la transition.",
+  "en": "Scots build combining 6 cattle for economy and 8 caterans summoned right away from the Muster Hall in age II, to apply pressure while preparing the transition.",
+  "tags": [
+   "écossais",
+   "catéran",
+   "vache",
+   "maison-tour",
+   "muster hall",
+   "abbaye des îles",
+   "relique"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "GijEdnutH74",
+  "channel": "Swaggy",
+  "kind": "tip",
+  "title": "Écossais : où placer la première maison-tour",
+  "context": "Écossais, âge I, déc. 2026",
+  "steps": [],
+  "fr": "Placer la première maison-tour pour couvrir l'or et si possible les baies ; si les baies sont loin, privilégier l'or. Contre une civilisation qui fait des rushs de tours (Japonais, Mongols), on peut la décaler vers l'avant pour couvrir la zone où la tour adverse serait posée.",
+  "en": "Place the first tower house to cover gold and, if possible, berries; if berries are far, prioritise gold. Against tower-rushing civs (Japanese, Mongols) you can shift it forward to cover where an enemy tower would go.",
+  "tags": [
+   "écossais",
+   "maison-tour",
+   "or",
+   "baies",
+   "rush de tours"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "GijEdnutH74",
+  "channel": "Swaggy",
+  "kind": "tip",
+  "title": "Écossais : cacher le Muster Hall et la transition",
+  "context": "Écossais, âge II, déc. 2026",
+  "steps": [],
+  "fr": "Poser le Muster Hall du côté où l'éclaireur adverse n'est pas, puis cacher aussi le bâtiment de transition (au fond de la base) : l'adversaire ne sait ni que les catérans arrivent ni ce qui suit.",
+  "en": "Place the Muster Hall on the side the enemy scout isn't, then hide the transition building too (back of the base): the opponent neither sees the caterans coming nor what follows.",
+  "tags": [
+   "écossais",
+   "muster hall",
+   "catéran",
+   "transition",
+   "éclaireur"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "GijEdnutH74",
+  "channel": "Swaggy",
+  "kind": "reflex",
+  "title": "Écossais : choisir la transition après les catérans",
+  "context": "Écossais, après le rush catérans, âge II, déc. 2026",
+  "steps": [],
+  "fr": "Pendant que les catérans occupent l'adversaire, regarder ce qu'il produit : cavaliers ou chevaliers -> caserne ; hommes d'armes ou infanterie -> archerie ; archers ou archers longs -> écurie. Dès que la relique est disponible, la mettre dans ce nouveau bâtiment, et ne pas en construire un deuxième du même type.",
+  "en": "While caterans keep the opponent busy, check what they build: horsemen or knights -> barracks; men-at-arms or infantry -> archery range; archers or longbows -> stable. As soon as the relic is available, put it in that building, and don't build a second one of the same type.",
+  "tags": [
+   "écossais",
+   "catéran",
+   "transition",
+   "écurie",
+   "caserne",
+   "archerie",
+   "relique"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "GijEdnutH74",
+  "channel": "Swaggy",
+  "kind": "reflex",
+  "title": "Cavaliers contre archers : grouper avant d'attaquer",
+  "context": "Écossais, cavaliers contre archers longs anglais, âge II, déc. 2026",
+  "steps": [],
+  "fr": "Ne pas envoyer les cavaliers un par un contre un groupe d'archers (6 archers tuent un cavalier) : les garder cachés jusqu'à en avoir assez, puis les révéler d'un coup quand l'adversaire est mal placé.",
+  "en": "Don't send horsemen one at a time into a group of archers (6 archers kill one horseman): keep them hidden until you have enough, then reveal them all at once when the opponent is out of position.",
+  "tags": [
+   "écossais",
+   "cavalier",
+   "archer",
+   "archer long",
+   "anglais"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "GijEdnutH74",
+  "channel": "Swaggy",
+  "kind": "tip",
+  "title": "Écossais : garder 2 ou 3 villageois à l'or après le rush",
+  "context": "Écossais, âge II, déc. 2026",
+  "steps": [],
+  "fr": "Après le rush catérans, garder 2 ou 3 villageois à l'or pour payer les améliorations économiques et de forge ; sans or, la forge ne sert à rien. Reculer les vaches quand des archers arrivent sur les baies et les remettre quand ils repartent.",
+  "en": "After the cateran rush, keep 2 or 3 villagers on gold to pay for economy and blacksmith upgrades; without gold the blacksmith is useless. Pull cattle back when archers come to the berries and send them back when they leave.",
+  "tags": [
+   "écossais",
+   "or",
+   "forge",
+   "vache"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "1w1d7Bf-BP8",
+  "channel": "Corvinus1",
+  "kind": "tip",
+  "title": "Écossais : éclaireurs professionnels sans écurie",
+  "context": "Écossais, âge I à II, nov. 2026",
+  "steps": [],
+  "fr": "Les Écossais peuvent produire des éclaireurs depuis la maison-tour, ce qui rend possible un jeu Éclaireurs professionnels sans écurie ; avec l'Abbaye des Îles, la relique mise dans une caserne accélère fortement la production.",
+  "en": "Scots can train scouts from the tower house, which makes a Professional Scouts style possible without a stable; with the Abbey of the Isles, the relic placed in a barracks greatly speeds up production.",
+  "tags": [
+   "écossais",
+   "éclaireur",
+   "éclaireurs professionnels",
+   "maison-tour",
+   "abbaye des îles",
+   "relique",
+   "caserne"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "1w1d7Bf-BP8",
+  "channel": "Corvinus1",
+  "kind": "reflex",
+  "title": "Écossais : protéger les vaches à l'âge sombre",
+  "context": "Écossais, âge I, nov. 2026",
+  "steps": [],
+  "fr": "Si l'adversaire envoie un villageois poser une tour sur vos baies, construire une caserne et des piquiers. Sinon, quelques éclaireurs produits depuis la maison-tour suffisent à protéger les vaches ; si aucun rush ne vient, ne pas faire de piquiers.",
+  "en": "If the opponent sends a villager to tower your berries, build a barracks and spearmen. Otherwise a few scouts from the tower house are enough to protect the cattle; if no rush comes, skip the spearmen.",
+  "tags": [
+   "écossais",
+   "vache",
+   "piquier",
+   "caserne",
+   "éclaireur",
+   "rush de tours"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "1w1d7Bf-BP8",
+  "channel": "Corvinus1",
+  "kind": "tip",
+  "title": "Écossais : la portée des piquiers à l'âge sombre",
+  "context": "Écossais, piquiers, âge I, nov. 2026",
+  "steps": [],
+  "fr": "Les piquiers écossais ont nettement plus de portée que des piquiers normaux (environ 0,8 case contre 0,29) : frapper puis reculer en boucle permet de battre des piquiers adverses sans se faire toucher.",
+  "en": "Scots spearmen have much more range than normal spearmen (about 0.8 tiles versus 0.29): hit and step back repeatedly to beat enemy spearmen without getting hit.",
+  "tags": [
+   "écossais",
+   "piquier",
+   "micro",
+   "rush âge sombre"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "1w1d7Bf-BP8",
+  "channel": "Corvinus1",
+  "kind": "plan",
+  "title": "Écossais : deux centres-villes avec la Pierre de la Destinée",
+  "context": "Écossais, âge I à III, nov. 2026",
+  "steps": [
+   "Faire 6 vaches sur les baies : elles donnent assez de nourriture pour ne plus avoir de villageois sur la nourriture",
+   "Monter avec la Pierre de la Destinée et mettre les villageois au bois et à la pierre",
+   "Construire le deuxième centre-ville : il rapporte 210 or grâce à la Pierre de la Destinée, de quoi produire un Kirkman dès qu'il est fini",
+   "Au moulin, prendre l'amélioration des vaches (+20 % de vitesse) puis construire des bâtiments de production",
+   "Passer ensuite aux fermes, très rapides avec l'amélioration du moulin, Horticulture et le bassin à poissons du Kirkman",
+   "Pour une version défensive, poser la Tower of Sight près de la base comme un donjon (avec emplacement de springald) et construire des fermes derrière"
+  ],
+  "fr": "Version économique écossaise : les vaches remplacent les villageois sur la nourriture, la Pierre de la Destinée rend le deuxième centre-ville rentable en or, puis on bascule sur des fermes très rapides protégées par un monument-donjon.",
+  "en": "Economic Scots version: cattle replace villagers on food, the Stone of Destiny makes the second town center pay back in gold, then switch to very fast farms protected by a keep-like landmark.",
+  "tags": [
+   "écossais",
+   "deux centres-villes",
+   "pierre de la destinée",
+   "vache",
+   "kirkman",
+   "ferme",
+   "bassin à poissons"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "1w1d7Bf-BP8",
+  "channel": "Corvinus1",
+  "kind": "tip",
+  "title": "Écossais : les vaches ne prennent pas de population",
+  "context": "Écossais, toutes phases, nov. 2026",
+  "steps": [],
+  "fr": "Les vaches écossaises ne comptent pas dans la population et chaque monument Highland augmente le nombre maximum de vaches (13 avec un monument d'âge II Highland) : les produire toutes donne une nourriture passive comparable au boom de vaches malien.",
+  "en": "Scots cattle don't count toward population, and each Highland landmark raises the cattle cap (13 with a Highland age II landmark): producing them all gives passive food comparable to the Malian cattle boom.",
+  "tags": [
+   "écossais",
+   "vache",
+   "population",
+   "monument"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "IFVYisBP6AE",
+  "channel": "GiveUAnxiety",
+  "kind": "build",
+  "title": "Écossais : ouverture Pierre de la Destinée et cavaliers",
+  "context": "Écossais contre Abbassides, âge I à II, nov. 2026",
+  "steps": [
+   "Un villageois de départ construit la maison-tour près des baies pour produire et protéger les vaches",
+   "3 villageois au bois pour le camp de mineurs, puis 3 villageois à l'or",
+   "Pousser les moutons vers l'endroit du futur camp de bûcherons pour que le bassin à poissons couvre les deux",
+   "Faire 5 vaches à l'âge I, la sixième pendant le passage d'âge",
+   "Monter avec la Pierre de la Destinée posée près du centre-ville, construite par 5 villageois",
+   "Mettre presque tous les villageois au bois : les vaches donnent assez de nourriture pour produire des villageois en continu",
+   "À l'âge II, produire un Kirkman tout de suite, poser une écurie puis une caserne, lancer l'amélioration de hache",
+   "Faire un deuxième Kirkman dès que possible et retirer des villageois de l'or"
+  ],
+  "fr": "Build écossais où les vaches assurent la nourriture : presque tout le monde au bois, Pierre de la Destinée, Kirkmen et bassins à poissons à l'âge II, puis écurie et caserne.",
+  "en": "Scots build where cattle cover food: almost everyone on wood, Stone of Destiny, Kirkmen and fish ponds in age II, then stable and barracks.",
+  "tags": [
+   "écossais",
+   "pierre de la destinée",
+   "vache",
+   "kirkman",
+   "bassin à poissons",
+   "cavalier",
+   "abbassides"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "IFVYisBP6AE",
+  "channel": "GiveUAnxiety",
+  "kind": "tip",
+  "title": "Écossais : placer le bassin à poissons du Kirkman",
+  "context": "Écossais, âge II, nov. 2026",
+  "steps": [],
+  "fr": "Le bassin à poissons du Kirkman accélère de 10 % les villageois autour de lui et a un grand rayon : le placer pour couvrir à la fois le bois et les moutons (ou plus tard une grosse mine d'or), et le déplacer quand les villageois changent de zone.",
+  "en": "The Kirkman's fish pond speeds up nearby villagers by 10% and has a large radius: place it to cover both wood and sheep (or later a big gold mine), and move it when villagers change area.",
+  "tags": [
+   "écossais",
+   "kirkman",
+   "bassin à poissons",
+   "économie"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "IFVYisBP6AE",
+  "channel": "GiveUAnxiety",
+  "kind": "tip",
+  "title": "Écossais : ne pas accumuler d'or",
+  "context": "Écossais, âge II à III, nov. 2026",
+  "steps": [],
+  "fr": "Avec les Écossais, on accumule facilement trop d'or (Kirkmen qui récoltent, or reçu en construisant autour de la Pierre de la Destinée) : retirer tôt les villageois de l'or et dépenser les ressources en continu.",
+  "en": "With the Scots it's easy to float gold (Kirkmen gathering, gold from building around the Stone of Destiny): pull villagers off gold early and keep spending.",
+  "tags": [
+   "écossais",
+   "or",
+   "kirkman",
+   "pierre de la destinée"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "IFVYisBP6AE",
+  "channel": "GiveUAnxiety",
+  "kind": "counter",
+  "title": "Écossais contre Abbassides en deux centres-villes",
+  "context": "Écossais contre Abbassides, âge II à III, nov. 2026",
+  "steps": [
+   "Repérer la pierre récoltée : elle annonce un deuxième centre-ville rapide",
+   "Rester sur un centre-ville et être agressif pour tuer des villageois",
+   "Éviter les archers à cheval : les Abbassides font peu de piquiers mais beaucoup de cavaliers qui ciblent les archers",
+   "Ouvrir écurie et caserne pour avoir des piquiers contre ces cavaliers",
+   "Plonger sur les villageois quand l'armée adverse est ailleurs, puis ressortir sans prendre le combat complet"
+  ],
+  "fr": "Contre des Abbassides qui font deux centres-villes, les Écossais restent sur un centre-ville et harcèlent avec cavaliers et piquiers plutôt qu'avec des archers à cheval.",
+  "en": "Against Abbasids going two town centers, the Scots stay on one town center and harass with horsemen and spearmen rather than horse archers.",
+  "tags": [
+   "écossais",
+   "abbassides",
+   "cavalier",
+   "piquier",
+   "deux centres-villes"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "IFVYisBP6AE",
+  "channel": "GiveUAnxiety",
+  "kind": "tip",
+  "title": "Écossais : centre-ville et universités rapportent de l'or",
+  "context": "Écossais, âge II à III, nov. 2026",
+  "steps": [],
+  "fr": "Avec la Pierre de la Destinée, un centre-ville ajouté plus tard rapporte 210 or et une université 135 or : ajouter un centre-ville en milieu de partie et construire deux universités à l'âge III est rentable.",
+  "en": "With the Stone of Destiny, a later town center gives 210 gold and a university 135 gold: adding a town center mid-game and building two universities in age III pays off.",
+  "tags": [
+   "écossais",
+   "pierre de la destinée",
+   "centre-ville",
+   "université"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "IFVYisBP6AE",
+  "channel": "GiveUAnxiety",
+  "kind": "plan",
+  "title": "Écossais : timing des améliorations à l'âge III",
+  "context": "Écossais, âge III, nov. 2026",
+  "steps": [
+   "En montant l'âge III, mettre beaucoup de villageois à l'or pour les améliorations",
+   "Construire deux universités et lancer d'abord leurs technologies, plus longues que celles de la forge",
+   "Reculer l'armée et éviter les combats tant que les améliorations ne sont pas finies",
+   "Dès qu'elles arrivent, forcer le combat avant que l'adversaire ait les siennes"
+  ],
+  "fr": "Après le passage à l'âge III, on évite le combat le temps de lancer université et forge, puis on attaque dès que les améliorations tombent, avant celles de l'adversaire.",
+  "en": "After reaching age III, avoid fights while university and blacksmith techs run, then attack as soon as they land, before the opponent's.",
+  "tags": [
+   "écossais",
+   "âge III",
+   "université",
+   "forge",
+   "timing"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "bsj-78hEPHE",
+  "channel": "GiveUAnxiety",
+  "kind": "build",
+  "title": "Écossais : Pierre de la Destinée, cavaliers et archers",
+  "context": "Écossais contre Maliens, âge I à III, nov. 2026",
+  "steps": [
+   "Un villageois de départ construit la maison-tour aux baies (elle donne aussi de la population)",
+   "3 villageois au bois pour le camp de mineurs ; produire villageois et vaches en continu",
+   "5 vaches à l'âge I, ou 6 contre une civilisation peu agressive comme les Maliens",
+   "Monter avec la Pierre de la Destinée, près du centre-ville",
+   "Retirer presque tous les villageois de la nourriture : les vaches la fournissent",
+   "Construire maison et camp de bûcherons pour qu'ils soient finis quand la Pierre de la Destinée se termine, afin de toucher l'or",
+   "Faire un Kirkman, poser une écurie et une archerie, puis un bassin à poissons et un deuxième Kirkman, et l'amélioration de hache",
+   "Retirer les 3 villageois de l'or une fois les deux Kirkmen sortis ; jouer cavaliers et archers"
+  ],
+  "fr": "Build écossais à l'âge II : vaches pour la nourriture, Pierre de la Destinée, deux Kirkmen rapides, puis cavaliers et archers.",
+  "en": "Age II Scots build: cattle for food, Stone of Destiny, two quick Kirkmen, then horsemen and archers.",
+  "tags": [
+   "écossais",
+   "pierre de la destinée",
+   "kirkman",
+   "vache",
+   "cavalier",
+   "archer",
+   "maliens"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "bsj-78hEPHE",
+  "channel": "GiveUAnxiety",
+  "kind": "plan",
+  "title": "Écossais : finir la partie avec les Border Reavers à l'âge III",
+  "context": "Écossais contre Maliens, âge III, nov. 2026",
+  "steps": [
+   "Monter l'âge III quand on hésite entre plus de production et l'âge",
+   "Envoyer les Kirkmen ramasser les reliques pendant que l'adversaire a des unités lentes",
+   "Appeler les Border Reavers (environ 1000 nourriture) et produire des chevaliers",
+   "Garder les Border Reavers derrière l'armée et lancer l'attaque complète"
+  ],
+  "fr": "À l'âge III, les Écossais peuvent appeler les Border Reavers et ajouter des chevaliers pour un gros timing d'attaque, pendant que les Kirkmen ramassent les reliques.",
+  "en": "In age III the Scots can call Border Reavers and add knights for a big attack timing, while Kirkmen collect relics.",
+  "tags": [
+   "écossais",
+   "border reaver",
+   "chevalier",
+   "kirkman",
+   "relique",
+   "âge III"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "bsj-78hEPHE",
+  "channel": "GiveUAnxiety",
+  "kind": "reflex",
+  "title": "Ni assez agressif ni en train de monter : choisir",
+  "context": "Écossais, âge II, nov. 2026",
+  "steps": [],
+  "fr": "Quand on produit un peu d'armée sans vraiment attaquer ni monter l'âge, on est dans la pire situation : soit ajouter beaucoup de bâtiments militaires et attaquer, soit lancer l'âge suivant.",
+  "en": "When you're making some army without really attacking or aging up, you're in the worst spot: either add many military buildings and attack, or go to the next age.",
+  "tags": [
+   "écossais",
+   "âge",
+   "production",
+   "décision"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "bsj-78hEPHE",
+  "channel": "GiveUAnxiety",
+  "kind": "tip",
+  "title": "Tuer le sanglier avec 8 villageois",
+  "context": "Écossais, âge II, nov. 2026",
+  "steps": [],
+  "fr": "Attaquer le sanglier avec 8 villageois placés sur lui, en reculant ceux qui sont visés pour qu'il change de cible, puis construire une maison-tour à côté pour protéger les villageois et donner de la population.",
+  "en": "Attack the boar with 8 villagers on top of it, pulling back the one being hit so it switches target, then build a tower house next to it to protect the villagers and add population.",
+  "tags": [
+   "écossais",
+   "sanglier",
+   "villageois",
+   "maison-tour"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "jBSYhjTKPOQ",
+  "channel": "Corvinus1",
+  "kind": "tip",
+  "title": "Écossais : protéger les vaches, c'est protéger la nourriture",
+  "context": "Écossais contre Sengoku, âge II à III, déc. 2026",
+  "steps": [],
+  "fr": "Toute la nourriture écossaise vient des vaches : les reculer à temps ou les mettre dans la maison-tour face aux raids, prendre l'amélioration des vaches au moulin, et ne pas faire récolter par des villageois les baies que mangent les vaches.",
+  "en": "All Scots food comes from the cattle: pull them back in time or garrison them in the tower house against raids, get the mill cattle upgrade, and don't let villagers gather the berries the cattle use.",
+  "tags": [
+   "écossais",
+   "vache",
+   "maison-tour",
+   "moulin",
+   "baies",
+   "sengoku"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "jBSYhjTKPOQ",
+  "channel": "Corvinus1",
+  "kind": "tip",
+  "title": "Écossais contre archers en masse : armure contre les flèches",
+  "context": "Écossais contre Sengoku, âge II, déc. 2026",
+  "steps": [],
+  "fr": "Face à un adversaire qui ne fait que des archers, l'armure contre les flèches est indispensable, d'autant plus pour des hommes d'armes lents qui se font tirer dessus sans pouvoir rattraper les archers.",
+  "en": "Against an opponent making only archers, ranged armor is essential, especially for slow men-at-arms that get shot without being able to catch the archers.",
+  "tags": [
+   "écossais",
+   "homme d'armes",
+   "archer",
+   "forge",
+   "armure",
+   "sengoku"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "jBSYhjTKPOQ",
+  "channel": "Corvinus1",
+  "kind": "reflex",
+  "title": "Contre une maison-tour écossaise, venir avec plusieurs béliers",
+  "context": "Contre Écossais, âge II, déc. 2026",
+  "steps": [],
+  "fr": "La maison-tour écossaise est très solide (environ 2000 PV) : un seul bélier ne suffit pas, il en faut au moins deux ou trois.",
+  "en": "The Scots tower house is very tanky (about 2000 HP): one ram is not enough, bring at least two or three.",
+  "tags": [
+   "écossais",
+   "maison-tour",
+   "bélier",
+   "siège"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "jBSYhjTKPOQ",
+  "channel": "Corvinus1",
+  "kind": "tip",
+  "title": "Catérans contre les yatai Sengoku",
+  "context": "Écossais contre Sengoku, âge II, déc. 2026",
+  "steps": [],
+  "fr": "Les catérans font des dégâts bonus contre les travailleurs, ce qui inclut les yatai Sengoku : les utiliser pour les raider.",
+  "en": "Caterans deal bonus damage to workers, which includes Sengoku yatai: use them to raid those.",
+  "tags": [
+   "écossais",
+   "catéran",
+   "yatai",
+   "sengoku",
+   "raid"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "jjRP_skEfh0",
+  "channel": "Corvinus1",
+  "kind": "tip",
+  "title": "Vikings : la saga des maisons longues",
+  "context": "Vikings, âge I à II, déc. 2026",
+  "steps": [],
+  "fr": "Améliorer six maisons longues avec des extensions termine une saga qui réduit de 2 secondes le temps de production des villageois et le coût des extensions ; une combinaison citée est quatre extensions qui donnent des villageois et deux de forge.",
+  "en": "Upgrading six longhouses with attachments completes a saga that cuts villager production time by 2 seconds and reduces attachment cost; one combination mentioned is four villager-giving attachments and two blacksmith ones.",
+  "tags": [
+   "vikings",
+   "maison longue",
+   "saga",
+   "villageois"
+  ],
+  "level": "mid",
+  "verif": "douteux"
+ },
+ {
+  "video": "bOWxrrjaKag",
+  "channel": "Bexder",
+  "kind": "build",
+  "title": "Vikings : deux centres-villes avec ouverture bóndi",
+  "context": "Vikings, âge I à II, 1v1, déc. 2026",
+  "steps": [
+   "Un villageois construit une maison longue, les autres déposent du bois ; les 3 villageois suivants vont sur un autre arbre isolé",
+   "Dès que le premier arbre est fini, lancer l'amélioration de la maison longue",
+   "Renvoyer un villageois de plus à la nourriture ; juste avant la fin de l'amélioration, forcer le dépôt pour produire un bóndi tout de suite",
+   "Envoyer l'éclaireur repérer l'or de l'adversaire ; harceler avec les bóndis, se soigner sur les baies hors de portée du centre-ville",
+   "À 400 nourriture au total, envoyer les 7 villageois de la nourriture à la pierre",
+   "Rallier jusqu'à 5 villageois au bois, puis préparer 5 villageois pour le passage d'âge",
+   "Vers 400 bois, envoyer 10 villageois construire le deuxième centre-ville sur un groupe de cerfs sûr ou près du bois, avec une maison longue",
+   "Dès 100 or, lancer la première amélioration de forge dans la deuxième maison longue (5 minutes de recherche)",
+   "Avec des cerfs proches, jouer hirdmen et cavaliers, prendre tôt une amélioration des fermes, ajouter une deuxième écurie puis plus de casernes"
+  ],
+  "fr": "Build viking en deux centres-villes : bóndis à l'âge sombre pour gêner l'or et empêcher un deuxième centre-ville adverse, puis deuxième centre-ville sur des cerfs et armée de hirdmen et cavaliers.",
+  "en": "Two town center Vikings build: dark-age bóndis to disrupt gold and deny an enemy second town center, then a second town center on deer and a hirdmen-plus-horsemen army.",
+  "tags": [
+   "vikings",
+   "bóndi",
+   "deux centres-villes",
+   "maison longue",
+   "hirdman",
+   "cavalier",
+   "forge"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "bOWxrrjaKag",
+  "channel": "Bexder",
+  "kind": "tip",
+  "title": "Vikings : la population vient des maisons longues",
+  "context": "Vikings, toutes phases, déc. 2026",
+  "steps": [],
+  "fr": "Chez les Vikings, un centre-ville ne donne pas de population : il faut construire des maisons longues et surveiller le compteur de population du haut de l'écran. Laisser de la place autour des centres-villes pour ces maisons longues.",
+  "en": "For Vikings a town center gives no population: you must build longhouses and watch the population counter at the top of the screen. Leave room around town centers for those longhouses.",
+  "tags": [
+   "vikings",
+   "maison longue",
+   "population",
+   "centre-ville"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "bOWxrrjaKag",
+  "channel": "Bexder",
+  "kind": "tip",
+  "title": "Vikings : hirdmen et cavaliers seulement avec des cerfs",
+  "context": "Vikings, âge II, déc. 2026",
+  "steps": [],
+  "fr": "Les hirdmen ont une armure de mêlée de plus que les autres hommes d'armes à l'âge II, utile contre piquiers et hommes d'armes, et les cavaliers gèrent les archers ; mais ce mélange demande beaucoup de nourriture, donc ne le jouer qu'avec un groupe de cerfs accessible.",
+  "en": "Hirdmen have one more melee armor than other men-at-arms in age II, good against spearmen and men-at-arms, and horsemen handle archers; but the mix is food-hungry, so only play it with an accessible deer pack.",
+  "tags": [
+   "vikings",
+   "hirdman",
+   "cavalier",
+   "cerf",
+   "nourriture"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "bOWxrrjaKag",
+  "channel": "Bexder",
+  "kind": "reflex",
+  "title": "Vikings : regarder l'or adverse pour décider",
+  "context": "Vikings, fin de l'âge II, déc. 2026",
+  "steps": [],
+  "fr": "Après le build, regarder combien de villageois adverses sont à l'or : beaucoup à l'or signifie qu'il monte l'âge, il faut monter aussi ; peu à l'or annonce plus d'agression, il faut produire ; et s'il a peu d'unités, aller le presser de l'autre côté de la carte.",
+  "en": "After the build, check how many enemy villagers are on gold: many means they are aging up, so age too; few means more aggression, so keep producing; and if they have few units, go pressure them across the map.",
+  "tags": [
+   "vikings",
+   "éclaireur",
+   "or",
+   "âge III"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "bOWxrrjaKag",
+  "channel": "Bexder",
+  "kind": "tip",
+  "title": "Vikings : un bosquet sacré près d'une relique",
+  "context": "Vikings, âge II, déc. 2026",
+  "steps": [],
+  "fr": "Si une relique apparaît près du centre-ville, y construire un bosquet sacré : il donne aussi une armure de mêlée et une armure contre les flèches.",
+  "en": "If a relic spawns near the town center, build a sacred grove there: it also grants one melee and one ranged armor.",
+  "tags": [
+   "vikings",
+   "bosquet sacré",
+   "relique",
+   "armure"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "twutEhcJzq4",
+  "channel": "TeamTriangle",
+  "kind": "plan",
+  "title": "Horde d'or : agression d'âge II et montée en puissance",
+  "context": "Horde d'or, âge II, 1v1, août 2026",
+  "steps": [
+   "Dès l'âge II, construire le deuxième ovoo, puis caserne et archerie",
+   "Jouer torguud, piquiers et archers, sans écurie",
+   "Ne pas commencer par des avant-postes fortifiés, des améliorations économiques, beaucoup de villageois à l'or ou la forge : sortir l'armée d'abord",
+   "Prendre le contrôle de la carte et harceler l'or et la nourriture adverses",
+   "Ensuite seulement : cerfs, améliorations économiques, plus de production et enclos ajoutés petit à petit",
+   "Si on s'engage dans l'agression, la tenir le plus longtemps possible ; sinon arrêter la production, mettre des villageois à l'or et monter l'âge III"
+  ],
+  "fr": "La Horde d'or doit sortir l'armée très tôt à l'âge II (torguud, piquiers, archers) pour prendre la carte, puis bâtir son économie derrière avec cerfs, améliorations et enclos.",
+  "en": "Golden Horde should get army out very early in age II (torguud, spearmen, archers) to take the map, then build the economy behind it with deer, upgrades and stockyards.",
+  "tags": [
+   "horde d'or",
+   "torguud",
+   "piquier",
+   "archer",
+   "ovoo",
+   "enclos"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "twutEhcJzq4",
+  "channel": "TeamTriangle",
+  "kind": "counter",
+  "title": "Horde d'or contre deux centres-villes défensifs",
+  "context": "Horde d'or contre adversaire en deux centres-villes, âge II à III, août 2026",
+  "steps": [
+   "Si l'agression ne cassera pas un adversaire bien défendu en deux centres-villes, viser un âge III rapide avec les ovoos à relique",
+   "Garder les torguud à l'âge II pour harceler de l'autre côté de la carte",
+   "Contre des piquiers, sortir des archers tôt",
+   "Arriver à l'âge III avant l'adversaire et envoyer quelques chamans chercher les reliques",
+   "Transformer les reliques en ovoos près de l'endroit où on les ramasse grâce au contrôle de carte",
+   "Utiliser la pierre pour une amélioration de renforts et des torguud en continu"
+  ],
+  "fr": "Contre deux centres-villes difficiles à casser, la Horde d'or harcèle avec les torguud et vise l'âge III avant l'adversaire pour prendre les reliques et les transformer en ovoos.",
+  "en": "Against hard-to-break two town centers, Golden Horde harasses with torguud and aims for age III before the opponent to grab relics and turn them into ovoos.",
+  "tags": [
+   "horde d'or",
+   "deux centres-villes",
+   "ovoo",
+   "relique",
+   "chaman",
+   "torguud"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "twutEhcJzq4",
+  "channel": "TeamTriangle",
+  "kind": "counter",
+  "title": "Horde d'or contre un rush de piquiers à l'âge sombre",
+  "context": "Horde d'or contre rush de piquiers, âge I à II, août 2026",
+  "steps": [
+   "Repérer le rush",
+   "Récolter 200 or pour l'âge (235 pour avoir aussi l'amélioration des piquiers)",
+   "Retirer les villageois de l'or et laisser l'ovoo mourir sans chercher à le défendre",
+   "Monter l'âge II, poser une archerie et faire quelques archers pour repousser les piquiers",
+   "Reconstruire les deux ovoos",
+   "Partir presser l'adversaire, qui sera plus lent à l'âge II, puis reprendre le plan habituel"
+  ],
+  "fr": "Contre un rush de piquiers, la Horde d'or ne défend pas son ovoo : elle monte l'âge avec juste l'or nécessaire, repousse avec des archers, reconstruit ses ovoos et contre-attaque avec un meilleur timing.",
+  "en": "Against a spearman rush, Golden Horde doesn't defend its ovoo: it ages up with just the gold needed, pushes back with archers, rebuilds its ovoos and counterattacks with a better timing.",
+  "tags": [
+   "horde d'or",
+   "piquier",
+   "rush âge sombre",
+   "ovoo",
+   "archer"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "twutEhcJzq4",
+  "channel": "TeamTriangle",
+  "kind": "tip",
+  "title": "Horde d'or : les keshiks à l'âge II sont un piège",
+  "context": "Horde d'or, âge II, août 2026",
+  "steps": [],
+  "fr": "À l'âge II, les keshiks coûtent trop cher, demandent plus de villageois à l'or et ralentissent l'armée ; les torguud remplissent ce rôle pour moins cher, même contre des chevaliers d'âge II. Exception : contre beaucoup d'hommes d'armes, par exemple un rush du Saint-Empire avant d'atteindre l'âge III.",
+  "en": "In age II keshiks cost too much, need more villagers on gold and slow the army; torguud fill that role cheaper, even against age II knights. Exception: against many men-at-arms, e.g. an HRE rush before you reach age III.",
+  "tags": [
+   "horde d'or",
+   "keshik",
+   "torguud",
+   "homme d'armes",
+   "saint-empire"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "twutEhcJzq4",
+  "channel": "TeamTriangle",
+  "kind": "tip",
+  "title": "Horde d'or : à quoi dépenser la pierre",
+  "context": "Horde d'or, âge II à IV, août 2026",
+  "steps": [],
+  "fr": "Les ovoos sont importants : leur pierre paie d'abord des torguud en continu, puis l'amélioration de niveau 1 des enclos, les renforts (une unité de plus par lot à la caserne, l'écurie ou l'archerie), la Flèche du khan, les avant-postes fortifiés et leurs emplacements (springald à l'âge III) et la charge glorieuse.",
+  "en": "Ovoos matter: their stone first pays for non-stop torguud, then the level 1 stockyard upgrade, reinforcements (one more unit per batch at barracks, stable or archery range), Khan's Arrow, fortified outposts and their emplacements (springald in age III) and Glorious Charge.",
+  "tags": [
+   "horde d'or",
+   "ovoo",
+   "pierre",
+   "torguud",
+   "enclos",
+   "renforts"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "twutEhcJzq4",
+  "channel": "TeamTriangle",
+  "kind": "plan",
+  "title": "Horde d'or : fin de partie à l'âge IV",
+  "context": "Horde d'or, âge IV, août 2026",
+  "steps": [
+   "Prendre le monument d'âge IV qui donne de l'or selon le nombre d'avant-postes fortifiés",
+   "Prendre l'édit qui fait produire de l'or aux enclos proches des avant-postes fortifiés",
+   "Avec beaucoup d'enclos et des ovoos à relique, on a nourriture, or et pierre en continu",
+   "Produire des unités nourriture-or, surtout des canonniers à main en lots de trois avec les renforts",
+   "Placer avec soin avant-postes fortifiés et enclos"
+  ],
+  "fr": "À l'âge IV, la Horde d'or a des revenus passifs énormes (or des avant-postes et enclos, pierre des ovoos à relique) et peut produire en masse des canonniers à main.",
+  "en": "In age IV Golden Horde has huge passive income (gold from outposts and stockyards, stone from relic ovoos) and can mass-produce handcannoneers.",
+  "tags": [
+   "horde d'or",
+   "âge IV",
+   "enclos",
+   "avant-poste fortifié",
+   "canonnier à main",
+   "ovoo"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "SjFrYpES0jw",
+  "channel": "GiveUAnxiety",
+  "kind": "tip",
+  "title": "Horde d'or : un ovoo de plus à chaque âge",
+  "context": "Horde d'or, toutes phases, août 2026",
+  "steps": [],
+  "fr": "La Horde d'or peut construire un nouvel ovoo à chaque âge ; chacun rapporte environ 60 pierre par minute, comme un villageois de plus : le construire dès l'arrivée dans le nouvel âge.",
+  "en": "Golden Horde can build one new ovoo per age; each gives about 60 stone per minute, like an extra villager: build it as soon as you reach the new age.",
+  "tags": [
+   "horde d'or",
+   "ovoo",
+   "pierre"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "SjFrYpES0jw",
+  "channel": "GiveUAnxiety",
+  "kind": "tip",
+  "title": "Horde d'or : choix des monuments d'âge",
+  "context": "Horde d'or, âge II et III, août 2026",
+  "steps": [],
+  "fr": "À l'âge II, les deux choix sont jouables : celui du khan et des torguud (torguud 20 % moins chers et 30 PV de plus) pour agresser tôt, ou les deux chariots qui se transforment en bâtiments militaires. À l'âge III, les ovoos à relique sont nettement meilleurs : un chaman transforme une relique en ovoo hors limite qui récolte plus vite, et tous les ovoos récoltent 20 % plus vite.",
+  "en": "In age II both options are viable: the khan-and-torguud one (torguud 20% cheaper with 30 more HP) for early aggression, or the two carts that turn into military buildings. In age III relic ovoos are clearly better: a shaman turns a relic into an extra ovoo that gathers faster, and all ovoos gather 20% faster.",
+  "tags": [
+   "horde d'or",
+   "monument",
+   "torguud",
+   "ovoo",
+   "relique",
+   "chaman"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "SjFrYpES0jw",
+  "channel": "GiveUAnxiety",
+  "kind": "tip",
+  "title": "Horde d'or : ovoos à relique en lieu sûr",
+  "context": "Horde d'or, âge III, août 2026",
+  "steps": [],
+  "fr": "Ne pas transformer une relique en ovoo au milieu de la carte, où l'adversaire peut le détruire : le faire dans la base ou au moins dans un endroit sûr. La Horde d'or ramasse les reliques lentement (chamans seulement à l'âge III), donc il faut anticiper.",
+  "en": "Don't turn a relic into an ovoo in the middle of the map where the opponent can destroy it: do it in your base or at least somewhere safe. Golden Horde collects relics slowly (shamans only in age III), so plan ahead.",
+  "tags": [
+   "horde d'or",
+   "ovoo",
+   "relique",
+   "chaman"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "SjFrYpES0jw",
+  "channel": "GiveUAnxiety",
+  "kind": "reflex",
+  "title": "Contre un deuxième centre-ville rapide, monter l'âge III et prendre les reliques",
+  "context": "Horde d'or contre Macédoniens, âge II à III, août 2026",
+  "steps": [],
+  "fr": "Quand l'adversaire fait un deuxième centre-ville rapide et joue défensif, rester sur un centre-ville, monter vite l'âge III et prendre quatre ou cinq reliques ; on ajoute un centre-ville plus tard pour ne pas trop perdre en villageois.",
+  "en": "When the opponent goes a fast second town center and plays defensively, stay on one town center, rush age III and take four or five relics; add a town center later so you don't fall too far behind on villagers.",
+  "tags": [
+   "horde d'or",
+   "deux centres-villes",
+   "relique",
+   "âge III",
+   "macédoniens"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "SjFrYpES0jw",
+  "channel": "GiveUAnxiety",
+  "kind": "tip",
+  "title": "Horde d'or : les renforts à l'archerie en priorité",
+  "context": "Horde d'or, âge III à IV, août 2026",
+  "steps": [],
+  "fr": "Les renforts coûtent 1100 pierre par bâtiment et font sortir 3 unités au lieu de 2 par lot. À l'archerie, c'est le meilleur choix car à l'âge IV on reçoit un canonnier à main gratuit à chaque lot ; on peut aussi les prendre à la caserne pour noyer l'adversaire sous les unités.",
+  "en": "Reinforcements cost 1100 stone per building and give 3 units instead of 2 per batch. At the archery range it's the best pick because in age IV you get a free handcannoneer each batch; the barracks version also helps flood units.",
+  "tags": [
+   "horde d'or",
+   "renforts",
+   "archerie",
+   "caserne",
+   "canonnier à main",
+   "pierre"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "a1pY7pHHjeg",
+  "channel": "GiveUAnxiety",
+  "kind": "tip",
+  "title": "Ayyoubides : moulin sur les baies",
+  "context": "Ayyoubides, âge I, juil. 2026",
+  "steps": [],
+  "fr": "Les Ayyoubides récoltent vite les baies et un moulin posé sur les baies augmente leur nourriture (de 250 à 350 par buisson) : toujours ouvrir moulin aux baies, et les choisir sur les cartes riches en baies.",
+  "en": "Ayyubids gather berries fast and a mill on berries raises their food (250 to 350 per bush): always open mill on berries, and pick them on berry-rich maps.",
+  "tags": [
+   "ayyoubides",
+   "baies",
+   "moulin"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "a1pY7pHHjeg",
+  "channel": "GiveUAnxiety",
+  "kind": "tip",
+  "title": "Ayyoubides : bien choisir dans l'aile commerciale",
+  "context": "Ayyoubides, aile commerciale à l'âge III, juil. 2026",
+  "steps": [],
+  "fr": "Avec l'aile commerciale, une caravane propose des échanges toutes les 3 minutes. Les 4 marchands immédiats sont le meilleur choix, à condition de pouvoir les protéger ; le bois vaut mieux que la nourriture, et l'échange contre de la pierre est le pire : prendre plutôt les tirailleurs proposés avec.",
+  "en": "With the trade wing, a caravan offers trades every 3 minutes. The 4 instant traders are the best pick if you can protect them; wood beats food, and the stone trade is the worst: take the skirmishers offered alongside instead.",
+  "tags": [
+   "ayyoubides",
+   "aile commerciale",
+   "marchand",
+   "tirailleur"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "a1pY7pHHjeg",
+  "channel": "GiveUAnxiety",
+  "kind": "reflex",
+  "title": "Marchands sans armée : route courte et sûre",
+  "context": "Ayyoubides, âge III, juil. 2026",
+  "steps": [],
+  "fr": "Si l'adversaire contrôle la carte et qu'on n'a pas l'armée pour escorter les marchands, les envoyer vers un marché proche et sûr même si ça rapporte moins, plutôt que de les perdre sur une route longue.",
+  "en": "If the opponent controls the map and you lack the army to escort traders, send them to a close, safe market even if it pays less, rather than losing them on a long route.",
+  "tags": [
+   "ayyoubides",
+   "marchand",
+   "commerce",
+   "contrôle de carte"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "a1pY7pHHjeg",
+  "channel": "GiveUAnxiety",
+  "kind": "counter",
+  "title": "Ayyoubides contre Abbassides en deux centres-villes",
+  "context": "Ayyoubides contre Abbassides, âge II à III, juil. 2026",
+  "steps": [
+   "Ne pas poser une tour avancée loin dans la base abbasside : leur infanterie construit un bélier sans technologie de siège (200 bois) et la tour meurt",
+   "Rester sur un centre-ville et utiliser les derviches pour soigner l'armée à l'âge II",
+   "Punir la montée lente des Abbassides vers l'âge III avec archers et lanciers à dos de chameau",
+   "Prendre reliques et lieux sacrés grâce aux derviches pour compenser l'écart de villageois",
+   "Plutôt que de forcer dans la base, contenir la carte et chasser l'adversaire de ses ressources"
+  ],
+  "fr": "Contre des Abbassides en deux centres-villes, les Ayyoubides restent sur un centre-ville, soignent avec les derviches, punissent leur montée lente à l'âge III et prennent reliques et lieux sacrés.",
+  "en": "Against two town center Abbasids, Ayyubids stay on one town center, heal with dervishes, punish the slow age III and take relics and sacred sites.",
+  "tags": [
+   "ayyoubides",
+   "abbassides",
+   "derviche",
+   "relique",
+   "lieu sacré",
+   "tour"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "zNPvIkw1ZuM",
+  "channel": "Valdy",
+  "kind": "plan",
+  "title": "Délhi : le plan de jeu standard",
+  "context": "Délhi, 1v1, août 2026",
+  "steps": [
+   "Ouvrir à l'écurie",
+   "Monter avec le Dôme de la foi",
+   "Viser l'âge III vers 12 minutes",
+   "Si l'adversaire fait un all-in, défendre avec un bon timing d'éléphant de guerre",
+   "Sinon, être agressif et prendre le plus de carte possible"
+  ],
+  "fr": "Délhi se joue presque toujours pareil : écurie, Dôme de la foi, âge III vers 12 minutes, défense à l'éléphant de guerre contre un all-in, sinon prise de carte.",
+  "en": "Delhi plays almost the same every game: stable, Dome of Faith, age III around 12 minutes, defend all-ins with a war elephant timing, otherwise take the map.",
+  "tags": [
+   "délhi",
+   "dôme de la foi",
+   "écurie",
+   "éléphant de guerre",
+   "âge III"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "zNPvIkw1ZuM",
+  "channel": "Valdy",
+  "kind": "counter",
+  "title": "Délhi contre Japonais : sauter l'âge II",
+  "context": "Délhi contre Japonais, âge II à III, août 2026",
+  "steps": [
+   "Délhi souffre contre les hommes d'armes et les bons timings d'âge III, et les Japonais combinent les deux avec les samouraïs",
+   "Ne pas rester longtemps à l'âge II contre une masse de samouraïs : monter l'âge III le plus vite possible",
+   "Faire quelques pilleurs ghazis pour gêner les renforts adverses",
+   "À l'âge III, sortir tout de suite un éléphant de guerre et produire des arbalétriers",
+   "Soigner l'éléphant avec les érudits et esquiver les attaques"
+  ],
+  "fr": "Contre les Japonais, Délhi évite un long âge II face aux samouraïs : âge III rapide, éléphant de guerre soigné par les érudits et arbalétriers.",
+  "en": "Against Japanese, Delhi avoids a long age II against samurai: fast age III, a war elephant healed by scholars, and crossbowmen.",
+  "tags": [
+   "délhi",
+   "japonais",
+   "samouraï",
+   "éléphant de guerre",
+   "arbalétrier",
+   "érudit"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "zNPvIkw1ZuM",
+  "channel": "Valdy",
+  "kind": "reflex",
+  "title": "Délhi : piquiers sur l'or à l'âge sombre",
+  "context": "Délhi contre rush de piquiers, âge I à II, août 2026",
+  "steps": [],
+  "fr": "Si deux piquiers viennent gêner l'or, ne pas s'acharner : quitter l'or, laisser brûler le camp de mineurs, garder le Dôme de la foi, prévoir plus de bois pour une archerie et revenir à l'or dès qu'on peut ; un vrai rush aurait aussi besoin d'une tour.",
+  "en": "If two spearmen harass your gold, don't fight it: leave the gold, let the mining camp burn, stick with the Dome of Faith, plan extra wood for an archery range and return to gold when you can; a real rush would also need a tower.",
+  "tags": [
+   "délhi",
+   "piquier",
+   "rush âge sombre",
+   "or",
+   "archerie"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "zNPvIkw1ZuM",
+  "channel": "Valdy",
+  "kind": "tip",
+  "title": "Délhi : pas besoin d'attaquer",
+  "context": "Délhi, âge III à IV, août 2026",
+  "steps": [],
+  "fr": "Délhi devient très fort si on le laisse se développer : murer, prendre les lieux sacrés, garder la partie longue et ne combattre qu'avec avantage. À l'âge IV, mettre les érudits dans les bâtiments pour accélérer les technologies et ajouter des archeries pour les canonniers à main.",
+  "en": "Delhi gets very strong if left alone: wall, take sacred sites, keep the game going and only fight with an advantage. In age IV, put scholars in buildings to speed up techs and add archery ranges for handcannoneers.",
+  "tags": [
+   "délhi",
+   "lieu sacré",
+   "érudit",
+   "mur",
+   "canonnier à main"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Ukp8HoKIplM",
+  "channel": "Beastyqt",
+  "kind": "tip",
+  "title": "Tughlaq : les choix du Compound of the Defender",
+  "context": "Tughlaq, deux centres-villes et forts, âge II à IV, déc. 2026",
+  "steps": [],
+  "fr": "Les améliorations de niveau 4 du Compound of the Defender sont bon marché (50 or et 100 pierre). Options lues en partie : pierre égale à 20 % de la nourriture produite, réduction de 35 % sur certains coûts, villageois produits 75 % plus vite (environ 11 secondes), éléphants soigneurs qui soignent 50 % plus vite et donnent 20 % de dégâts aux unités soignées.",
+  "en": "The level 4 upgrades of the Compound of the Defender are cheap (50 gold and 100 stone). Options read in-game: stone equal to 20% of food generation, a 35% discount on some costs, villagers produced 75% faster (about 11 seconds), healer elephants healing 50% faster and giving healed units 20% damage.",
+  "tags": [
+   "tughlaq",
+   "compound of the defender",
+   "éléphant soigneur",
+   "villageois",
+   "pierre"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "Ukp8HoKIplM",
+  "channel": "Beastyqt",
+  "kind": "tip",
+  "title": "Tughlaq : paniers tressés trop chers au tout début",
+  "context": "Tughlaq, âge I à II, déc. 2026",
+  "steps": [],
+  "fr": "Prendre l'amélioration des paniers tressés très tôt (environ 300 ressources) retarde trop l'ouverture ; mieux vaut la prendre après le passage d'âge.",
+  "en": "Getting the woven baskets upgrade very early (about 300 resources) delays the opening too much; better take it after aging up.",
+  "tags": [
+   "tughlaq",
+   "paniers tressés",
+   "économie"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Ukp8HoKIplM",
+  "channel": "Beastyqt",
+  "kind": "tip",
+  "title": "Tughlaq : éléphants pilleurs affaiblis",
+  "context": "Tughlaq, âge III à IV, déc. 2026",
+  "steps": [],
+  "fr": "Après le patch, les éléphants pilleurs ont perdu des PV et des dégâts à chaque âge : on ne peut plus gagner simplement en les produisant en masse à l'âge IV. Sans le monument de vitesse d'attaque de l'âge III, ils sont encore plus faibles ; envisager plutôt hommes d'armes, piquiers et canonniers à main.",
+  "en": "After the patch, raider elephants lost health and damage in every age: you can no longer win by just massing them in age IV. Without the age III attack-speed landmark they are even weaker; consider men-at-arms, spearmen and handcannoneers instead.",
+  "tags": [
+   "tughlaq",
+   "éléphant pilleur",
+   "patch",
+   "homme d'armes",
+   "canonnier à main"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "iPd7EylXlQw",
+  "channel": "Corvinus1",
+  "kind": "tip",
+  "title": "Mongols : écurie à l'âge sombre pour ramasser les moutons",
+  "context": "Mongols, âge I, guide FFA mais valable en 1v1, sept. 2026",
+  "steps": [],
+  "fr": "Les Mongols peuvent construire une écurie dès l'âge sombre : produire un deuxième éclaireur pour ramasser plus vite les moutons de la carte.",
+  "en": "Mongols can build a stable in the dark age: train a second scout to collect map sheep faster.",
+  "tags": [
+   "mongols",
+   "écurie",
+   "éclaireur",
+   "mouton"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "iPd7EylXlQw",
+  "channel": "Corvinus1",
+  "kind": "tip",
+  "title": "Mongols : brûler les bâtiments rapporte des ressources",
+  "context": "Mongols, âge III à IV, guide FFA mais valable en 1v1, sept. 2026",
+  "steps": [],
+  "fr": "Avec les Mongols, détruire des bâtiments adverses rapporte des ressources : avec l'amélioration de dégâts des torches et des keshiks, raser les bâtiments, surtout les bases avancées, devient une vraie source de revenus.",
+  "en": "With Mongols, destroying enemy buildings gives resources: with the torch damage upgrade and keshiks, razing buildings, especially forward bases, becomes a real income source.",
+  "tags": [
+   "mongols",
+   "keshik",
+   "torche",
+   "raid",
+   "bâtiment"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ }
+]
