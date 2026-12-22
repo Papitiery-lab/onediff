@@ -81,7 +81,7 @@ export function Autocomplete({
   const sc2 = source === "joueurs-sc2";
   const all = source === "tout";
   const accounts = useQuickAccounts((players || sc2 || all) && quick, sc2 ? "sc2" : "aoe4");
-  const sc2Accounts = useQuickAccounts(false, "sc2"); // SC2 is paused (PAUSED_GAMES): no SC2 account in the home search
+  const sc2Accounts = useQuickAccounts(all && quick, "sc2");
   // LoL search: the player's own and favorite Riot IDs, all before typing; on the home search only those that match.
   const riotGame = source === "tft" || source === "joueurs-tft" ? "tft" : "lol";
   const riotOnly = source === "lol" || source === "joueurs-lol" || riotGame === "tft";

@@ -19,28 +19,6 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 
 export const NOTES: ReleaseNote[] = [
   {
-    date: "2026-12-22",
-    title: b("Plus de conseils de créateurs pour LoL", "More creator tips for LoL"),
-    summary: b(
-      "Les fiches champion gagnent 191 conseils tirés de vidéos récentes.",
-      "Champion pages gain 191 tips taken from recent videos.",
-    ),
-    groups: [
-      {
-        title: b("League of Legends", "League of Legends"),
-        items: [
-          b("191 conseils de plus sur les fiches champion (builds, runes, objets, macro et fin de partie), tirés de 35 vidéos récentes et relus contre les sous-titres et les notes de patch.", "191 more tips on champion pages (builds, runes, items, macro and late game), taken from 35 recent videos and checked against the subtitles and patch notes."),
-        ],
-      },
-      {
-        title: b("Jeux en pause", "Games on pause"),
-        items: [
-          b("Heroes of the Storm, StarCraft II, TFT et Dawn of War IV sont mis en pause le temps de trouver des données fiables : leurs pages affichent un message clair, et tout le travail déjà fait est gardé pour leur retour.", "Heroes of the Storm, StarCraft II, TFT and Dawn of War IV are on pause while we look for reliable data: their pages show a clear message, and all the work done so far is kept for their return."),
-        ],
-      },
-    ],
-  },
-  {
     date: "2026-12-20",
     title: b("Une première équipe de location 1DIFF", "A first 1DIFF rental team"),
     summary: b(
@@ -48,13 +26,6 @@ export const NOTES: ReleaseNote[] = [
       "1DIFF now publishes its own teams with their rental code: copy one into the game in a moment.",
     ),
     groups: [
-      {
-        title: b("WoW et WoW Forever · conseils par classe", "WoW and WoW Forever · tips by class"),
-        items: [
-          b("Nouvelle section « Conseils par classe » (menu Guides) : plus de 900 conseils lus dans des vidéos de créateurs, rangés par classe et spécialisation avec leurs icônes : builds et talents, plans de jeu, contres et réflexes. Chaque conseil renvoie vers la vidéo d'origine.", "New \"Tips by class\" section (Guides menu): over 900 tips read in creators' videos, sorted by class and specialization with their icons: builds and talents, game plans, counters and reflexes. Each tip links to the original video."),
-          b("WoW Retail et WoW Forever ont chacun leurs conseils, séparés.", "WoW Retail and WoW Forever each have their own tips, kept apart."),
-        ],
-      },
       {
         title: b("WoW Forever · fiche personnage", "WoW Forever · character sheet"),
         items: [
@@ -94,8 +65,6 @@ export const NOTES: ReleaseNote[] = [
       {
         title: b("Age of Empires IV", "Age of Empires IV"),
         items: [
-          b("Parcours par niveau (menu Apprendre) : débutant, intermédiaire et confirmé, six étapes chacun avec les bons conseils de la base 1DIFF et l'outil pour s'entraîner.", "Paths by level (Learn menu): beginner, intermediate and advanced, six steps each with the right tips from the 1DIFF base and the tool to practise."),
-          b("Nouvel outil « Quelle civ pour moi ? » : 30 questions sur ta façon de jouer, et les civilisations qui te ressemblent avec leurs chiffres du moment dans ton mode.", "New tool, \"Which civ is for me?\": 30 questions about how you play, and the civilizations that fit you with their current numbers in your mode."),
           b("Draft : mode 2v2 et 3v3. Chaque capitaine draft pour son équipe, ses coéquipiers suivent les choix secrets de leur équipe et retrouvent la série sur leur profil.", "Draft: 2v2 and 3v3 mode. Each captain drafts for their team; teammates follow their team's secret picks and get the series on their profile."),
           b("Cartes : un onglet « Toutes les cartes » avec les 70 cartes du jeu, leurs vignettes, un filtre terrestre / hybride / eau et leur fiche au clic. Types de carte (terrestre, hybride, eau) revus avec Martin, et vignettes sans curseur pour 10 cartes de plus.", "Maps: an “All maps” tab with the game's 70 maps, their thumbnails, a land / hybrid / water filter and their sheet on click. Map types (land, hybrid, water) reviewed with Martin, and cursor-free thumbnails for 10 more maps."),
           b("Cartes : les vignettes du jeu et les noms français officiels des 70 cartes. La draft propose toutes les cartes, avec un filtre terrestre / hybride / eau, celles du classé 1v1 cochées par défaut.", "Maps: the game's thumbnails and official French names of all 70 maps. The draft offers every map, with a land / hybrid / water filter and the ranked 1v1 ones ticked by default."),

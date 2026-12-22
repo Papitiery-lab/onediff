@@ -5,7 +5,6 @@ import { usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { useTranslations } from "next-intl";
 import { GameTile } from "./game-tile";
-import { isPausedGame } from "@/core/site/features";
 
 export const RAIL = [
   { id: "aoe4", href: "/aoe4", short: "IV", name: "Age of Empires IV", color: "bg-game-aoe4 text-[#120904]" },
@@ -30,7 +29,7 @@ export function GameRail() {
   if (path === "/") return null;
   return (
     <nav aria-label={t("games")} className="fixed top-24 left-4 z-20 hidden flex-col items-center gap-3 xl:flex">
-      {RAIL.filter((g) => !isPausedGame(g.id)).map((g) => {
+      {RAIL.map((g) => {
         const active = inGame(path, g.href);
         return (
           <Link

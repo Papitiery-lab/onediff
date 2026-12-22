@@ -71,11 +71,14 @@ async function suggestAll(q: string, lang: Lang): Promise<Suggestion[]> {
     safe(suggest("encyclopedie", q, lang)),
     safe(suggest("champions", q, lang)),
     players ? safe(lolPlayers(q)) : Promise.resolve([]),
+    safe(suggest("tft", q, lang)),
+    safe(suggest("hots", q, lang)),
     safe(suggest("pokemon", q, lang)),
     players ? safe(suggest("joueurs-aoe4", q, lang)) : Promise.resolve([]),
+    players ? safe(suggest("joueurs-sc2", q, lang)) : Promise.resolve([]),
     players ? safe(suggest("wow", q, lang)) : Promise.resolve([]),
   ]);
-  const players_ = new Set([2, 4, 5]);
+  const players_ = new Set([2, 6, 7, 8]);
   const tagged = lists.map((list, i) =>
     list.slice(0, players_.has(i) ? 3 : 3).map((h) => ({ ...h, game: gameOf(h.href), group: players_.has(i) ? "Joueur" : h.group })),
   );

@@ -17,20 +17,3 @@ export const OPEN = {
   /** Data readable for WoW Forever (Blizzard does not publish it yet): Forever meta and guides. */
   wowForever: false,
 } as const;
-
-/**
- * Games put on pause (Martin, 22/12): hidden from menus, home, search, sitemap and videos, and their addresses show a clean
- * "paused" page. Nothing is deleted: code, data and linked accounts stay. To bring a game back, remove its id from this list
- * (and put its entry back in the sitemap through `PAUSED_PATHS` being empty for it, which follows automatically).
- * See the project memory note "jeux-en-pause" for what each game still needs (APIs, game logs) and how to reopen it.
- */
-export const PAUSED_GAMES = ["hots", "sc2", "tft", "dow4"] as const;
-export type PausedGame = (typeof PAUSED_GAMES)[number];
-export const isPausedGame = (id: string): boolean => (PAUSED_GAMES as readonly string[]).includes(id);
-
-/** The paused game an address belongs to (with or without the /en prefix), or null. */
-export function pausedGameAt(path: string): PausedGame | null {
-  const segs = path.split("/").filter(Boolean);
-  const first = segs[0] === "en" ? segs[1] : segs[0];
-  return first && isPausedGame(first) ? (first as PausedGame) : null;
-}
