@@ -27,6 +27,13 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("WoW et WoW Forever · conseils par classe", "WoW and WoW Forever · tips by class"),
+        items: [
+          b("Nouvelle section « Conseils par classe » (menu Guides) : plus de 900 conseils lus dans des vidéos de créateurs, rangés par classe et spécialisation avec leurs icônes : builds et talents, plans de jeu, contres et réflexes. Chaque conseil renvoie vers la vidéo d'origine.", "New \"Tips by class\" section (Guides menu): over 900 tips read in creators' videos, sorted by class and specialization with their icons: builds and talents, game plans, counters and reflexes. Each tip links to the original video."),
+          b("WoW Retail et WoW Forever ont chacun leurs conseils, séparés.", "WoW Retail and WoW Forever each have their own tips, kept apart."),
+        ],
+      },
+      {
         title: b("WoW Forever · fiche personnage", "WoW Forever · character sheet"),
         items: [
           b("Les objets de Forever retrouvent leurs icônes et leur niveau d'objet, un objet sans icône garde un pictogramme au lieu d'une case vide, et les liens vers des pages Retail ont disparu.", "Forever items get their icons and item level back, an item without an icon keeps a glyph instead of a blank box, and links to Retail pages are gone."),
