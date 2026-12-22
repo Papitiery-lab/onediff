@@ -35,7 +35,7 @@ export function CoinBalance({ initial, pending }: { initial: number; pending: nu
       title={t("label", { n, pending: w.pending })}
       className="inline-flex h-9 shrink-0 items-center gap-1 rounded-full border border-mustard/60 bg-mustard/10 px-2 max-[360px]:px-1.5 text-xs font-semibold text-foreground tabular-nums transition-colors hover:bg-mustard/20 sm:gap-1.5 sm:px-2.5 sm:text-sm"
     >
-      <Coins className="size-3.5 text-mustard max-[360px]:hidden sm:size-4" aria-hidden />
+      <Coins className="size-3.5 text-mustard-text max-[360px]:hidden sm:size-4" aria-hidden />
       <span className="font-mono">{n}</span>
     </Link>
   );

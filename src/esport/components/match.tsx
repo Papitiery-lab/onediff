@@ -152,7 +152,7 @@ export function MatchCard({
         {(live || (featured && !m.winner)) && <WatchLinks m={m} />}
         {vote}
         {!vote && votable && !detailed && (
-          <Link href={href!} className="flex items-center gap-1 border-t border-foreground/10 px-2 py-1 text-xs font-medium text-mustard hover:underline">
+          <Link href={href!} className="flex items-center gap-1 border-t border-foreground/10 px-2 py-1 text-xs font-medium text-mustard-text hover:underline">
             <span className="truncate">{tx("voteOnThisMatch1coins")}</span>
             <span className="ml-auto" aria-hidden>
               →

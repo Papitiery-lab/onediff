@@ -381,7 +381,7 @@ async function Analysis({
         </div>
         <div className="flex items-center gap-3 sm:mt-6">
           {eloDiff != null && eloDiff !== 0 && (
-            <span className={`rounded-md border px-2 py-1 text-sm font-semibold tabular-nums ${eloDiff > 0 ? "border-teal/60 text-teal" : "border-danger/60 text-danger"}`}>
+            <span className={`rounded-md border px-2 py-1 text-sm font-semibold tabular-nums ${eloDiff > 0 ? "border-teal/60 text-teal-text" : "border-danger/60 text-danger"}`}>
               {eloDiff > 0 ? "▲" : "▼"} {t("synthesis.elo", { diff: `${eloDiff > 0 ? "+" : "−"}${Math.abs(eloDiff)}` })}
             </span>
           )}

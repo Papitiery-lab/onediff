@@ -114,7 +114,7 @@ async function Body({ params }: { params: Promise<{ page: string[] }> }) {
 
       {info?.champion && status === "finished" && (
         <section className="featured-gold flex items-center gap-4 rounded-xl border border-border bg-card p-5">
-          <Trophy className="size-9 text-mustard" aria-hidden />
+          <Trophy className="size-9 text-mustard-text" aria-hidden />
           <div>
             <p className="text-sm font-semibold text-muted-foreground">{t("champion")}</p>
             <Link href={`/sc2/joueurs?q=${encodeURIComponent(info.champion.name)}`} className="flex items-center gap-2 text-2xl font-bold hover:text-brand-text">

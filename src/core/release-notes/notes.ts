@@ -27,6 +27,13 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("Mode jour et WoW", "Day mode and WoW"),
+        items: [
+          b("En mode jour, les notes et les textes moutarde ou turquoise sont plus foncés et se lisent mieux.", "In day mode, scores and mustard or teal texts are darker and easier to read."),
+          b("Le menu de WoW et de WoW Forever reprend les mêmes mots que les autres jeux : Mon profil, Apprendre, Compétition.", "The WoW and WoW Forever menus use the same words as the other games: My profile, Learn, Compete."),
+        ],
+      },
+      {
         title: b("Navigation", "Navigation"),
         items: [
           b("Le fil d'Ariane des profils et des parties affiche « Profil » et « Partie » au lieu d'un numéro.", "The breadcrumb of profiles and games shows \"Profile\" and \"Game\" instead of a number."),

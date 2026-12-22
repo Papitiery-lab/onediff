@@ -33,14 +33,14 @@ export type TipLabels = {
 
 /** One icon and one colour per theme, so a list reads at a glance. */
 const THEME_LOOK: Record<string, { icon: LucideIcon; bar: string; text: string }> = {
-  economy: { icon: Coins, bar: "bg-mustard", text: "text-mustard" },
+  economy: { icon: Coins, bar: "bg-mustard", text: "text-mustard-text" },
   build: { icon: Hammer, bar: "bg-brand", text: "text-brand-text" },
   army: { icon: Swords, bar: "bg-danger", text: "text-danger" },
   pressure: { icon: Flame, bar: "bg-pink", text: "text-pink-text" },
-  defense: { icon: Shield, bar: "bg-teal", text: "text-teal" },
+  defense: { icon: Shield, bar: "bg-teal", text: "text-teal-text" },
   map: { icon: MapIcon, bar: "bg-info", text: "text-info-text" },
   siege: { icon: Flag, bar: "bg-muted-foreground", text: "text-muted-foreground" },
-  mistake: { icon: TriangleAlert, bar: "bg-mustard", text: "text-mustard" },
+  mistake: { icon: TriangleAlert, bar: "bg-mustard", text: "text-mustard-text" },
 };
 const ROMAN = ["", "I", "II", "III", "IV"];
 const LONG = 260;

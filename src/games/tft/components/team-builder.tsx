@@ -227,7 +227,7 @@ export function TeamBuilder({ champions, traits, initial, initialEmblems = [] }:
         )}
         <section className="space-y-2 pt-4">
           <h2 className="text-xl font-bold tracking-tight">{t("simMyTeams")}</h2>
-          {saved.synced && <p className="text-xs text-teal">{t("simSyncOn")}</p>}
+          {saved.synced && <p className="text-xs text-teal-text">{t("simSyncOn")}</p>}
           {saved.teams.length === 0 ? (
             <p className="text-sm text-muted-foreground">{t("simNoTeams")}</p>
           ) : (

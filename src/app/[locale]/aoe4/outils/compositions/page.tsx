@@ -124,7 +124,7 @@ function BestList({ t, model, mode, ours, theirs, map, rank, lang }: { t: T; mod
                 {team.games > 0 && (
                   <span className="hidden text-xs text-muted-foreground sm:inline">{t(solo ? "matchGames" : "pairGames", { n: team.games })}</span>
                 )}
-                <span className={cn("font-mono text-lg font-semibold tabular-nums", team.chance >= 0.5 ? "text-teal" : "text-danger")}>{pct(team.chance * 100, lang)}</span>
+                <span className={cn("font-mono text-lg font-semibold tabular-nums", team.chance >= 0.5 ? "text-teal-text" : "text-danger")}>{pct(team.chance * 100, lang)}</span>
                 <ArrowRight className="size-4 text-muted-foreground group-hover:text-info-text" aria-label={t("openPlan")} />
               </span>
             </Link>

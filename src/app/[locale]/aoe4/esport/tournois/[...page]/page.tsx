@@ -137,7 +137,7 @@ function Overview({ t, now }: { t: TournamentPage; now: number }) {
               <CardContent className="divide-y divide-border">
                 {t.prizes.map((p) => (
                   <div key={p.from} className="flex items-center gap-4 py-2 text-sm">
-                    <span className={cn("w-24 shrink-0 font-pixel text-xs whitespace-nowrap", p.from === 1 && "text-mustard")}>{place(p.from, p.to, lang)}</span>
+                    <span className={cn("w-24 shrink-0 font-pixel text-xs whitespace-nowrap", p.from === 1 && "text-mustard-text")}>{place(p.from, p.to, lang)}</span>
                     <span className="min-w-0 flex-1 truncate">
                       {p.opponents.length ? (
                         p.opponents.map((o, i) => (

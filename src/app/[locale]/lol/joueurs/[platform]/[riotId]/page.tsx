@@ -143,7 +143,7 @@ async function Profile({ params, searchParams }: { params: Promise<{ platform: s
             <input type="hidden" name="tagLine" value={account.tagLine} />
             <input type="hidden" name="on" value={isFav ? "1" : "0"} />
             <button className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border px-3 text-sm hover:border-info" aria-pressed={isFav}>
-              <Star className={cn("size-4", isFav && "fill-mustard text-mustard")} aria-hidden />
+              <Star className={cn("size-4", isFav && "fill-mustard text-mustard-text")} aria-hidden />
               {isFav ? t("unfavorite") : t("favorite")}
             </button>
           </form>

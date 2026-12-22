@@ -8,7 +8,7 @@ const clock = (t: number) => `${Math.floor(t / 60)}:${String(Math.round(t % 60))
 
 const TONE: Record<Reading["tone"], { icon: typeof Info; color: string; ring: string }> = {
   good: { icon: CircleCheck, color: "text-success", ring: "border-success/60" },
-  risky: { icon: TriangleAlert, color: "text-mustard", ring: "border-mustard/70" },
+  risky: { icon: TriangleAlert, color: "text-mustard-text", ring: "border-mustard/70" },
   bad: { icon: CircleAlert, color: "text-danger", ring: "border-danger/60" },
   info: { icon: Info, color: "text-muted-foreground", ring: "border-border" },
 };
