@@ -16,7 +16,7 @@ export async function DraftSeriesSection({ id }: { id: number }) {
   if (!series.length) return null;
   const lang = (await getLocale()) === "en" ? "en" : "fr";
   const t = await getTranslations("Aoe4Draft");
-  const mapName = Object.fromEntries(draftMaps(lang).map((m) => [m.slug, m.name]));
+  const mapName = Object.fromEntries(draftMaps(lang, true).map((m) => [m.slug, m.name]));
   const named = series.filter((s) => s.tournament);
   const friendly = series.filter((s) => !s.tournament);
   const date = (iso: string) => new Date(iso).toLocaleDateString(lang === "en" ? "en-GB" : "fr-FR", { day: "numeric", month: "short", year: "numeric", timeZone: "Europe/Paris" });

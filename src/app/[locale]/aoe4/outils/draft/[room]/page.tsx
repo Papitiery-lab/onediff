@@ -36,7 +36,7 @@ async function Room({ params }: { params: Promise<{ room: string }> }) {
   }
   const labels = Object.fromEntries(LABELS.map((k) => [k, t.raw(k) as string])) as DraftLabels;
   const pool = new Set(view.draft.mapPool);
-  const maps = draftMaps(lang).filter((m) => pool.has(m.slug));
+  const maps = draftMaps(lang, true).filter((m) => pool.has(m.slug));
   // Only someone who may still join needs their profiles (to choose where the result shows).
   const profiles = c && view.canJoin ? await ownDraftProfiles(c.db, c.user.id) : [];
   return <DraftRoom initial={view} maps={maps} civs={draftCivs(lang)} labels={labels} signedIn={!!c} profiles={profiles} />;

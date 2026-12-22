@@ -2866,7 +2866,13 @@
       "highGold": "Beaucoup d'or : les unités chères (chevaliers, hommes d'armes) sont jouables longtemps.",
       "lowWood": "Peu de bois : placez bien les camps et gardez le bois pour l'essentiel."
     },
-    "imagesSource": "Illustrations des cartes : la liste des cartes du jeu, sinon l'Age of Empires Series Wiki (Fandom)."
+    "imagesSource": "Illustrations des cartes : la liste des cartes du jeu, sinon l'Age of Empires Series Wiki (Fandom).",
+    "allMaps": "Toutes les cartes",
+    "allMapsLead": "Les {count} cartes du jeu, classé et partie rapide, avec leurs noms officiels. Clique sur une carte pour sa fiche, quand elle en a une.",
+    "allKinds": "Toutes",
+    "kindPlural": "{kind, select, land {Terrestres} hybrid {Hybrides} other {Eau}}",
+    "inRanked": "Au classé",
+    "closeSheet": "Fermer la fiche"
   },
   "Privacy": {
     "title": "Confidentialité",
