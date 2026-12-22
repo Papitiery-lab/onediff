@@ -94,6 +94,7 @@ export const NOTES: ReleaseNote[] = [
       {
         title: b("Age of Empires IV", "Age of Empires IV"),
         items: [
+          b("Éditeur de builds (menu Apprendre) : écris ton build order étape par étape, ouvre-le avec le minuteur comme les autres builds et partage-le par son lien.", "Build editor (Learn menu): write your build order step by step, open it with the timer like any other build and share it by its link."),
           b("Parcours par niveau (menu Apprendre) : débutant, intermédiaire et confirmé, six étapes chacun avec les bons conseils de la base 1DIFF et l'outil pour s'entraîner.", "Paths by level (Learn menu): beginner, intermediate and advanced, six steps each with the right tips from the 1DIFF base and the tool to practise."),
           b("Nouvel outil « Quelle civ pour moi ? » : 30 questions sur ta façon de jouer, et les civilisations qui te ressemblent avec leurs chiffres du moment dans ton mode.", "New tool, \"Which civ is for me?\": 30 questions about how you play, and the civilizations that fit you with their current numbers in your mode."),
           b("Draft : mode 2v2 et 3v3. Chaque capitaine draft pour son équipe, ses coéquipiers suivent les choix secrets de leur équipe et retrouvent la série sur leur profil.", "Draft: 2v2 and 3v3 mode. Each captain drafts for their team; teammates follow their team's secret picks and get the series on their profile."),

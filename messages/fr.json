@@ -12,7 +12,8 @@
     "quiz": "Quiz AoE IV",
     "draft": "Draft AoE IV : bans, picks et snipe",
     "civMatch": "Quelle civ pour moi ? AoE IV",
-    "paths": "Parcours par niveau AoE IV"
+    "paths": "Parcours par niveau AoE IV",
+    "buildEditor": "Éditeur de builds AoE IV"
   },
   "Aoe4MyStats": {
     "loading": "Chargement…"
@@ -511,7 +512,9 @@
     "theStepsAreWrittenBy": "Les étapes sont écrites par l'auteur du build, souvent en anglais. Les icônes, les âges et les ressources sont en français.",
     "loadingBuild": "Chargement du build…",
     "fromVideo": "Build relevé par 1DIFF dans la vidéo de {creator}.",
-    "localSteps": "Les étapes reprennent ce que dit et montre la vidéo : heures de partie et villageois relevés à l'écran. Une case vide : la vidéo ne donne pas ce chiffre."
+    "localSteps": "Les étapes reprennent ce que dit et montre la vidéo : heures de partie et villageois relevés à l'écran. Une case vide : la vidéo ne donne pas ce chiffre.",
+    "madeOn1diff": "Build écrit sur 1DIFF par son auteur.",
+    "editBuild": "Modifier"
   },
   "Aoe4BuildsPage": {
     "feudal": "Féodal",
@@ -527,7 +530,8 @@
     "builds": "Builds",
     "communityBuildOrdersByCivilization": "Les build orders de la communauté, par civilisation et par style de jeu.",
     "loadingBuilds": "Chargement des builds…",
-    "by": "par {author}"
+    "by": "par {author}",
+    "writeMine": "Écrire mon build"
   },
   "Aoe4Progress": {
     "pickGroup": {
@@ -1350,7 +1354,9 @@
     "civMatch": "Quelle civ pour moi ?",
     "civMatchDesc": "30 questions pour trouver ta civ",
     "paths": "Parcours par niveau",
-    "pathsDesc": "Les conseils dans l'ordre, étape par étape"
+    "pathsDesc": "Les conseils dans l'ordre, étape par étape",
+    "buildEditor": "Éditeur de builds",
+    "buildEditorDesc": "Écris et partage ton build"
   },
   "Lol": {
     "hubSignIn": "Connecte-toi pour retrouver ton profil et tes parties.",
@@ -6114,5 +6120,48 @@
     "confirme_imperial_goal": "Les technologies clés, attendre la bonne masse d'unités, exploiter son avance.",
     "confirme_late_title": "La fin de partie",
     "confirme_late_goal": "Peu de villageois : il faut combattre. Couper l'or et la production adverse."
+  },
+  "Aoe4BuildEditor": {
+    "title": "Éditeur de builds",
+    "lead": "Écris ton propre build order, étape par étape : heure, villageois, répartition, quoi faire. Il s'ouvre ensuite comme n'importe quel build, avec le minuteur, et tu le partages par son lien.",
+    "mine": "Mes builds",
+    "newBuild": "Nouveau build",
+    "edit": "Modifier",
+    "none": "Aucun build enregistré pour l'instant.",
+    "name": "Nom du build",
+    "civ": "Civilisation",
+    "pickCiv": "Choisir…",
+    "style": "Style",
+    "noStyle": "Non précisé",
+    "description": "Description (facultatif)",
+    "video": "Vidéo YouTube (facultatif)",
+    "videoHint": "Un lien youtube.com ou youtu.be : la vidéo s'affiche sur la page du build.",
+    "steps": "Étapes",
+    "age": "Âge",
+    "time": "Heure",
+    "villagers": "Vill.",
+    "food": "Nourr.",
+    "wood": "Bois",
+    "gold": "Or",
+    "stone": "Pierre",
+    "what": "Quoi faire",
+    "whatPlaceholder": "Quoi faire à cette étape",
+    "addStep": "Ajouter une étape",
+    "duplicate": "Dupliquer",
+    "remove": "Supprimer l'étape",
+    "up": "Monter",
+    "down": "Descendre",
+    "save": "Enregistrer",
+    "saved": "Enregistré",
+    "view": "Voir le build",
+    "delete": "Supprimer",
+    "confirmDelete": "Supprimer ce build ? C'est définitif.",
+    "errorInvalid": "Il manque un nom, une civilisation ou une étape.",
+    "errorLimit": "Tu as atteint 30 builds : supprimes-en un pour en créer un autre.",
+    "errorSignin": "Connecte-toi pour enregistrer ton build.",
+    "errorBusy": "Trop d'enregistrements d'un coup, réessaie dans une minute.",
+    "errorNotFound": "Ce build n'existe plus.",
+    "stepN": "Étape {n}",
+    "localDraft": "Ton brouillon reste sur cet appareil en attendant."
   }
 }
