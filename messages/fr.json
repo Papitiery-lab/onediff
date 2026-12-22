@@ -5816,6 +5816,17 @@
     "notFound": "Cette room n'existe pas ou a expiré (30 jours sans activité).",
     "newRoom": "Nouvelle room",
     "error": "Ce choix n'est plus possible, la draft a été mise à jour.",
-    "snipeIt": "Sniper"
+    "snipeIt": "Sniper",
+    "tournament": "Nom du tournoi (facultatif)",
+    "tournamentHint": "Avec un nom, la série s'affiche dans les tournois du profil ; sans nom, dans les séries amicales.",
+    "profile": "Profil AoE IV où afficher le résultat",
+    "profileNone": "Aucun profil",
+    "profileHint": "Le résultat n'apparaît que sur le profil choisi, une fois la série terminée.",
+    "noVerifiedProfile": "Aucun profil AoE IV vérifié sur ton compte : le résultat ne s'affichera sur aucun profil.",
+    "blockTitle": "Tournois 1DIFF",
+    "blockLead": "Séries jouées avec la draft 1DIFF, scores validés par les deux joueurs.",
+    "friendly": "Séries amicales",
+    "win": "Victoire",
+    "loss": "Défaite"
   }
 }
