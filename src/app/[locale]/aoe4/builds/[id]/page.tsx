@@ -153,24 +153,12 @@ async function Build({ params }: { params: Promise<{ id: string }> }) {
             .filter(Boolean)
             .join(" · ")}
         </p>
-        {b.local ? (
-          // Written on 1DIFF from the video: the creator and the video are the source.
-          <p className="text-sm text-muted-foreground">
-            {tr("fromVideo", { creator: b.creatorName ?? "" })}{" "}
-            {videoId && (
-              <a href={watchUrl(videoId)} className="inline-flex items-center gap-1 font-medium text-brand-text hover:underline">
-                {tr("openOnYoutube")}{" "}<ExternalLink className="size-3" />
-              </a>
-            )}
-          </p>
-        ) : (
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-            <SourceCredit href={buildUrl(b.id)} label={tr("thisBuildOnAoe4guidesCom")} />
-            <a href={buildUrl(b.id)} className="inline-flex items-center gap-1 text-sm font-medium text-brand-text hover:underline">
-              {tr("seeTheFullGuide")}{" "}<ExternalLink className="size-3" />
-            </a>
-          </div>
-        )}
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+          <SourceCredit href={buildUrl(b.id)} label={tr("thisBuildOnAoe4guidesCom")} />
+          <a href={buildUrl(b.id)} className="inline-flex items-center gap-1 text-sm font-medium text-brand-text hover:underline">
+            {tr("seeTheFullGuide")}{" "}<ExternalLink className="size-3" />
+          </a>
+        </div>
       </header>
 
       {videoId && (
@@ -202,10 +190,10 @@ async function Build({ params }: { params: Promise<{ id: string }> }) {
       <BuildTimer steps={timerSteps(b)} />
 
       <p className="max-w-2xl text-sm text-muted-foreground">
-        {b.local ? tr("localSteps") : tr("theStepsAreWrittenBy")}</p>
+        {tr("theStepsAreWrittenBy")}</p>
 
       {b.description && (
-        <p lang={b.local ? "fr" : "en"} className="max-w-2xl whitespace-pre-line text-muted-foreground">
+        <p lang="en" className="max-w-2xl whitespace-pre-line text-muted-foreground">
           {b.description}
         </p>
       )}

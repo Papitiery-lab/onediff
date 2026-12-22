@@ -9,8 +9,7 @@
     "techTree": "Arbre des technologies AoE IV",
     "me": "Moi",
     "hotkeys": "Entraînement aux raccourcis AoE IV",
-    "quiz": "Quiz AoE IV",
-    "draft": "Draft AoE IV : bans, picks et snipe"
+    "quiz": "Quiz AoE IV"
   },
   "Aoe4MyStats": {
     "loading": "Chargement…"
@@ -507,9 +506,7 @@
     "openOnYoutube": "Ouvrir sur YouTube",
     "estimated": "estimé",
     "theStepsAreWrittenBy": "Les étapes sont écrites par l'auteur du build, souvent en anglais. Les icônes, les âges et les ressources sont en français.",
-    "loadingBuild": "Chargement du build…",
-    "fromVideo": "Build relevé par 1DIFF dans la vidéo de {creator}.",
-    "localSteps": "Les étapes reprennent ce que dit et montre la vidéo : heures de partie et villageois relevés à l'écran. Une case vide : la vidéo ne donne pas ce chiffre."
+    "loadingBuild": "Chargement du build…"
   },
   "Aoe4BuildsPage": {
     "feudal": "Féodal",
@@ -1340,9 +1337,7 @@
     "quiz": "Quiz",
     "quizDesc": "Deviens incollable, quiz du jour",
     "hotkeys": "Raccourcis",
-    "hotkeysDesc": "Entraîne tes touches par civ",
-    "draft": "Draft",
-    "draftDesc": "Bans, picks et snipe comme en tournoi"
+    "hotkeysDesc": "Entraîne tes touches par civ"
   },
   "Lol": {
     "hubSignIn": "Connecte-toi pour retrouver ton profil et tes parties.",
@@ -1861,10 +1856,6 @@
     "quiz": {
       "title": "Quiz AoE IV",
       "text": "Coûts, dégâts, passages d'âge : deviens incollable, avec un quiz du jour et son classement."
-    },
-    "draft": {
-      "title": "Draft de tournoi",
-      "text": "Bans et picks de cartes et de civs, 2 civs secrètes et snipe, scores du BO1 au BO9, à deux comptes 1DIFF."
     }
   },
   "Aoe4Videos": {
@@ -5747,75 +5738,5 @@
     "rankingEmpty": "Personne n'a encore joué le quiz du jour. Prends la première place !",
     "myRank": "Ta place aujourd'hui : {rank, selectordinal, one {#re} other {#e}} avec {score}/10.",
     "count": "{n, plural, one {# question générée} other {# questions générées}} depuis les données du jeu."
-  },
-  "Aoe4Draft": {
-    "title": "Draft AoE IV",
-    "lead": "Comme en tournoi : bannissez des cartes, choisissez-les, bannissez des civs, puis chacun prend 2 civs en secret par partie et snipe l'une des 2 de l'adversaire. Les scores se valident partie par partie, du BO1 au BO9.",
-    "create": "Créer une room",
-    "format": "Format",
-    "timer": "Temps par choix",
-    "noTimer": "Sans limite",
-    "seconds": "{n} s",
-    "maps": "Cartes en jeu",
-    "mapsHint": "Coche au moins autant de cartes que de parties ; avec 4 de plus, chacun en bannit 2.",
-    "signIn": "Connecte-toi pour créer une room ou rejoindre celle d'un ami : chaque joueur a besoin d'un compte 1DIFF.",
-    "signInLink": "Se connecter",
-    "errorPool": "Pas assez de cartes cochées pour ce format.",
-    "errorBusy": "Trop de rooms créées d'un coup, réessaie dans une minute.",
-    "myRooms": "Mes rooms",
-    "noRooms": "Aucune room pour l'instant.",
-    "vs": "contre {name}",
-    "waitingGuest": "En attente d'un adversaire",
-    "how": "Comment ça marche",
-    "how1": "Crée la room, puis envoie le lien à ton adversaire : il la rejoint avec son compte.",
-    "how2": "Cartes : chacun en bannit, puis vous les choisissez à tour de rôle ; la dernière est tirée au sort parmi celles qui restent.",
-    "how3": "Civs : chacun en bannit, puis à chaque partie vous prenez 2 civs en secret et retirez (snipe) l'une des 2 de l'adversaire. Une civ jouée ne peut plus être reprise par le même joueur.",
-    "how4": "Après chaque partie, les deux joueurs indiquent le gagnant : la partie compte quand les deux sont d'accord.",
-    "roomTitle": "Draft {format}",
-    "share": "Copier le lien",
-    "copied": "Lien copié",
-    "join": "Rejoindre la draft",
-    "spectator": "Tu regardes cette draft en spectateur.",
-    "waiting": "Envoie le lien à ton adversaire : la draft commence dès qu'il rejoint.",
-    "waitingSpectator": "La draft commence dès que l'adversaire rejoint.",
-    "you": "toi",
-    "yourTurn": "À toi",
-    "theirTurn": "Au tour de {name}",
-    "doMapBan": "Bannis une carte",
-    "doMapPick": "Choisis une carte",
-    "doCivBan": "Bannis une civilisation",
-    "doPick2": "Partie {n} : choisis 2 civs en secret",
-    "doSnipe": "Partie {n} : snipe une des 2 civs de l'adversaire",
-    "doReport": "Partie {n} : qui a gagné ?",
-    "waitPick2": "Partie {n} : choix des civs en secret",
-    "waitSnipe": "Partie {n} : snipes en cours",
-    "waitOther": "En attente de {name}",
-    "confirm": "Valider",
-    "picked": "{count}/2",
-    "mapBan": "Bannie par {name}",
-    "mapPick": "Choisie par {name}",
-    "decider": "Tirée au sort",
-    "civBans": "Civs bannies",
-    "mapsTitle": "Cartes",
-    "civsTitle": "Civilisations",
-    "games": "Parties",
-    "game": "Partie {n}",
-    "hidden": "Choix secret",
-    "sniped": "Snipée",
-    "plays": "joue",
-    "iWon": "J'ai gagné",
-    "theyWon": "{name} a gagné",
-    "reported": "Tu as indiqué : {name}. En attente de l'adversaire.",
-    "disagree": "Vous n'êtes pas d'accord sur le gagnant : corrigez l'un ou l'autre.",
-    "won": "Victoire de {name}",
-    "done": "{name} remporte la série {score}",
-    "doneNoWinner": "Draft terminée",
-    "recap": "Copier le récap",
-    "auto": "choix automatique (temps écoulé)",
-    "offline": "Connexion perdue, nouvel essai…",
-    "notFound": "Cette room n'existe pas ou a expiré (30 jours sans activité).",
-    "newRoom": "Nouvelle room",
-    "error": "Ce choix n'est plus possible, la draft a été mise à jour.",
-    "snipeIt": "Sniper"
   }
 }

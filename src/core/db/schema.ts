@@ -178,20 +178,6 @@ export const SCHEMA = [
     PRIMARY KEY (user_id, day)
   )`,
   `CREATE INDEX IF NOT EXISTS quiz_daily_rank ON quiz_daily(day, score DESC, ms ASC)`,
-  // AoE IV draft rooms (maps, bans, secret picks and snipes, scores): the whole state as JSON, saved at each move, with a version
-  // so two moves at the same instant never overwrite each other. Kept 30 days after the last move.
-  `CREATE TABLE IF NOT EXISTS draft_rooms (
-    id text PRIMARY KEY,
-    host_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-    guest_id uuid REFERENCES users(id) ON DELETE CASCADE,
-    state jsonb NOT NULL,
-    version integer NOT NULL DEFAULT 0,
-    created_at timestamptz NOT NULL DEFAULT now(),
-    updated_at timestamptz NOT NULL DEFAULT now()
-  )`,
-  `CREATE INDEX IF NOT EXISTS draft_rooms_host ON draft_rooms(host_id, updated_at DESC)`,
-  `CREATE INDEX IF NOT EXISTS draft_rooms_guest ON draft_rooms(guest_id, updated_at DESC)`,
-  `CREATE INDEX IF NOT EXISTS draft_rooms_updated ON draft_rooms(updated_at)`,
   // End of a pronostics season: the final ranking is copied here before points and 1Coins restart (src/core/predictions/season.ts).
   `CREATE TABLE IF NOT EXISTS prediction_seasons (
     season text NOT NULL,

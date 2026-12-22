@@ -1,6 +1,5 @@
 import { cacheLife } from "next/cache";
 import type { CivCode } from "./civs";
-import { LOCAL_BUILDS } from "./local-builds";
 import type { BuildOrder, BuildSection, BuildStepDetail } from "./types";
 
 // aoe4guides.com proxies only single builds; list endpoints live on the API host.
@@ -42,14 +41,7 @@ export async function listBuilds(civ?: CivCode, orderBy: OrderBy = "score"): Pro
   return (await getJson<BuildOrder[]>(`/builds?${q}`)).map(normalizeBuild);
 }
 
-/** A build written on 1DIFF from a creator's video (Martin, 22/12), or one from aoe4guides. */
 export async function getBuild(id: string): Promise<BuildOrder> {
-  const local = LOCAL_BUILDS.find((b) => b.id === id);
-  if (local) return local;
-  return getRemoteBuild(id);
-}
-
-async function getRemoteBuild(id: string): Promise<BuildOrder> {
   "use cache: remote";
   cacheLife("hours");
   return normalizeBuild(await getJson<BuildOrder>(`/builds/${encodeURIComponent(id)}`));
@@ -81,8 +73,7 @@ export function normalizeBuild(build: BuildOrder): BuildOrder {
 /** Creators whose builds come first, without any mark on the page (Martin, 07/12). */
 const PRIORITY_CREATORS = /valdi|swagg|beast/i;
 export const isPriorityBuild = (b: Pick<BuildOrder, "creatorName" | "author">) => PRIORITY_CREATORS.test(`${b.creatorName ?? ""} ${b.author ?? ""}`);
-export const byPriorityThenScore = (a: BuildOrder, b: BuildOrder) =>
-  Number(!!b.local) - Number(!!a.local) || Number(isPriorityBuild(b)) - Number(isPriorityBuild(a)) || b.score - a.score;
+export const byPriorityThenScore = (a: BuildOrder, b: BuildOrder) => Number(isPriorityBuild(b)) - Number(isPriorityBuild(a)) || b.score - a.score;
 
 /**
  * Up to 30 builds for one civilization (or all): the API returns 10 per ordering and has no
@@ -94,7 +85,5 @@ export async function listBuildsWide(civ?: CivCode): Promise<BuildOrder[]> {
   const lists = await Promise.all(ORDER_BY.map((o) => listBuilds(civ, o).catch(() => [] as BuildOrder[])));
   const byId = new Map<string, BuildOrder>();
   for (const b of lists.flat()) if (!byId.has(b.id)) byId.set(b.id, b);
-  // The builds written on 1DIFF come first (byPriorityThenScore): Martin added them on purpose.
-  for (const b of LOCAL_BUILDS) if (!civ || b.civ === civ) byId.set(b.id, b);
   return [...byId.values()].sort(byPriorityThenScore);
 }
