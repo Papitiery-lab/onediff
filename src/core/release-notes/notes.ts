@@ -29,7 +29,7 @@ export const NOTES: ReleaseNote[] = [
       {
         title: b("Age of Empires IV · conseils", "Age of Empires IV · tips"),
         items: [
-          b("356 conseils de plus tirés de 65 vidéos, dont les Maliens de décembre 2025 à juin 2026, relus contre les sous-titres et remis à jour des patchs sortis depuis (coûts, bonus et capacités changés).", "356 more tips from 65 videos, including the Malians between December 2025 and June 2026, checked against the subtitles and brought up to date with the patches released since (changed costs, bonuses and abilities)."),
+          b("1 003 conseils de plus tirés de 180 vidéos (Rus, Tughlaq, Lancastre, Ottomans, Zhu Xi, Maliens, puis Jin, Horde d’or, Sengoku, Macédoniens et les autres civilisations) de décembre 2025 à juin 2026, relus contre les sous-titres et remis à jour des patchs sortis depuis (coûts, bonus et capacités changés).", "1,003 more tips from 180 videos (Rus, Tughlaq, Lancaster, Ottomans, Zhu Xi, Malians, then Jin, Golden Horde, Sengoku, Macedonians and the other civilizations) between December 2025 and June 2026, checked against the subtitles and brought up to date with the patches released since (changed costs, bonuses and abilities)."),
         ],
       },
     ],
