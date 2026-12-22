@@ -20,24 +20,6 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 export const NOTES: ReleaseNote[] = [
   {
     date: "2026-12-22",
-    title: b("WoW Forever s'ouvre : hôtel des ventes, raids et guides", "WoW Forever opens: auction house, raids and guides"),
-    summary: b(
-      "Les menus Méta et Guides de WoW Forever sont ouverts, avec les prix de l'hôtel des ventes et les classements de raid.",
-      "WoW Forever's Meta and Guides menus are open, with auction house prices and raid rankings.",
-    ),
-    groups: [
-      {
-        title: b("WoW Forever", "WoW Forever"),
-        items: [
-          b("Hôtel des ventes : les objets les plus échangés et les plus chers, par hôtel, ou un objet précis.", "Auction house: the most traded and most expensive items per house, or one specific item."),
-          b("Classements de raid d'après Warcraft Logs : les 20 meilleurs parses par spécialisation et par boss.", "Raid rankings from Warcraft Logs: the top 20 parses per specialization and boss."),
-          b("Guides de montée en niveau, de donjons, d'or et de métiers, et méta JcJ, tirés de vidéos de créateurs.", "Guides for leveling, dungeons, gold and professions, plus PvP meta, taken from creator videos."),
-        ],
-      },
-    ],
-  },
-  {
-    date: "2026-12-22",
     title: b("Plus de conseils de créateurs pour LoL et AoE IV", "More creator tips for LoL and AoE IV"),
     summary: b(
       "Les fiches LoL gagnent 191 conseils et AoE IV 356, tirés de vidéos récentes.",
@@ -60,6 +42,14 @@ export const NOTES: ReleaseNote[] = [
         title: b("Age of Empires IV · conseils", "Age of Empires IV · tips"),
         items: [
           b("1 003 conseils de plus tirés de 180 vidéos (Rus, Tughlaq, Lancastre, Ottomans, Zhu Xi, Maliens, puis Jin, Horde d’or, Sengoku, Macédoniens et les autres civilisations) de décembre 2025 à juin 2026, relus contre les sous-titres et remis à jour des patchs sortis depuis (coûts, bonus et capacités changés).", "1,003 more tips from 180 videos (Rus, Tughlaq, Lancaster, Ottomans, Zhu Xi, Malians, then Jin, Golden Horde, Sengoku, Macedonians and the other civilizations) between December 2025 and June 2026, checked against the subtitles and brought up to date with the patches released since (changed costs, bonuses and abilities)."),
+        ],
+      },
+      {
+        title: b("WoW Forever", "WoW Forever"),
+        items: [
+          b("Hôtel des ventes : les objets les plus échangés et les plus chers, par hôtel, ou un objet précis.", "Auction house: the most traded and most expensive items per house, or one specific item."),
+          b("Classements de raid d'après Warcraft Logs : les 20 meilleurs parses par spécialisation et par boss.", "Raid rankings from Warcraft Logs: the top 20 parses per specialization and boss."),
+          b("Guides de montée en niveau, de donjons, d'or et de métiers, et méta JcJ, tirés de vidéos de créateurs.", "Guides for leveling, dungeons, gold and professions, plus PvP meta, taken from creator videos."),
         ],
       },
     ],
