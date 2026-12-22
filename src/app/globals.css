@@ -26,6 +26,8 @@
   --color-success: var(--success);
   --color-danger: var(--danger);
   --color-mustard: var(--mustard);
+  --color-mustard-text: var(--mustard-text);
+  --color-teal-text: var(--teal-text);
   /* Blue, orange's complement: information and navigation (search, selection, hover). Orange stays for the logo and actions. */
   --color-info: var(--info);
   --color-info-text: var(--info-text);
@@ -125,6 +127,12 @@
   --success: #09716a;
   --danger: #b63722;
   --mustard: #f6b52a;
+  /* Day: the same colours as text, darkened to 4.5:1 on the pale background (audit 22/12). */
+  --mustard-text: #7d5400;
+  --teal-text: #07685f;
+  --score-good: #07685f;
+  --score-mid: #7d5400;
+  --score-low: #b63722;
   --shadow-hard: #c8401c;
   --game-aoe4: #e3a21a;
   --game-aoe4-text: #916711;
@@ -164,6 +172,11 @@
 }
 
 .dark {
+  --mustard-text: #f6b52a;
+  --teal-text: #14c4b4;
+  --score-good: #14c4b4;
+  --score-mid: #f6b52a;
+  --score-low: #ff6a55;
   /* Nuit : arcade ultra moderne (charte du 5 décembre 2026) */
   --background: #120904;
   --foreground: #f7e8c8;

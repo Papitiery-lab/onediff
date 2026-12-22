@@ -312,7 +312,7 @@ async function TournamentsBox() {
         >
           <span className="text-[13px] text-muted-foreground">{dateRange(tour.start, tour.start, lang) ?? tour.dates}</span>
           <span className="truncate">{tour.name}</span>
-          <span title={t("tierHelp")} className={cn("rounded-[5px] bg-muted px-1.5 py-0.5 text-xs font-extrabold", letter(tour.tier) === "S" ? "text-brand-text" : "text-mustard")}>
+          <span title={t("tierHelp")} className={cn("rounded-[5px] bg-muted px-1.5 py-0.5 text-xs font-extrabold", letter(tour.tier) === "S" ? "text-brand-text" : "text-mustard-text")}>
             {letter(tour.tier)}
           </span>
         </Link>

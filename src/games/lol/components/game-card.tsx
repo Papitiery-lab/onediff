@@ -85,7 +85,7 @@ export function GameCard({
                 {remake ? t("remake") : arena ? t("place", { n: p.placement ?? 0 }) : p.win ? t("win") : t("loss")}
               </span>
               <span className="truncate">{queueName(t, m.info.queueId)}</span>
-              {tag && <span className="rounded bg-mustard/20 px-1.5 text-xs font-bold text-mustard">{tag}</span>}
+              {tag && <span className="rounded bg-mustard/20 px-1.5 text-xs font-bold text-mustard-text">{tag}</span>}
             </p>
             {titles.length > 0 && (
               <p className="mt-0.5 flex flex-wrap gap-1">
@@ -149,7 +149,7 @@ export function GameCard({
           <ul className="space-y-1 text-sm">
             {tips.slice(0, 3).map((x) => (
               <li key={x.text} className="flex gap-2">
-                <span aria-hidden className={x.tone === "good" ? "text-success" : "text-mustard"}>{x.tone === "good" ? "▲" : "●"}</span>
+                <span aria-hidden className={x.tone === "good" ? "text-success" : "text-mustard-text"}>{x.tone === "good" ? "▲" : "●"}</span>
                 <span>{x.text}</span>
               </li>
             ))}

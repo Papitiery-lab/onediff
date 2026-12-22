@@ -153,7 +153,7 @@ export function AgeRaceView({ race, teamIndex }: { race: AgeRace; teamIndex: (te
                     <td key={a.age} className="px-2 py-1.5 text-right tabular-nums">
                       {e ? (
                         <>
-                          <span className={top ? "font-semibold text-mustard" : ""}>{clock(e.at)}</span>
+                          <span className={top ? "font-semibold text-mustard-text" : ""}>{clock(e.at)}</span>
                           {!top && <span className="ml-1 text-xs text-muted-foreground">+{clock(e.at - first.at)}</span>}
                         </>
                       ) : (

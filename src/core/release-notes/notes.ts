@@ -56,6 +56,21 @@ export const NOTES: ReleaseNote[] = [
         ],
       },
       {
+        title: b("Mode jour et WoW", "Day mode and WoW"),
+        items: [
+          b("En mode jour, les notes et les textes moutarde ou turquoise sont plus foncés et se lisent mieux.", "In day mode, scores and mustard or teal texts are darker and easier to read."),
+          b("Le menu de WoW et de WoW Forever reprend les mêmes mots que les autres jeux : Mon profil, Apprendre, Compétition.", "The WoW and WoW Forever menus use the same words as the other games: My profile, Learn, Compete."),
+        ],
+      },
+      {
+        title: b("Navigation", "Navigation"),
+        items: [
+          b("Le fil d'Ariane des profils et des parties affiche « Profil » et « Partie » au lieu d'un numéro.", "The breadcrumb of profiles and games shows \"Profile\" and \"Game\" instead of a number."),
+          b("Depuis une analyse de partie, le retour mène à la liste des parties ; la carte et la civilisation du titre sont cliquables.", "From a game analysis, the back link goes to the list of games; the map and the civilization in the title are clickable."),
+          b("Les icônes de spécialisation WoW sont plus grandes sur téléphone.", "WoW specialization icons are bigger on a phone."),
+        ],
+      },
+      {
         title: b("WoW Forever · fiche personnage", "WoW Forever · character sheet"),
         items: [
           b("Les objets de Forever retrouvent leurs icônes et leur niveau d'objet, un objet sans icône garde un pictogramme au lieu d'une case vide, et les liens vers des pages Retail ont disparu.", "Forever items get their icons and item level back, an item without an icon keeps a glyph instead of a blank box, and links to Retail pages are gone."),

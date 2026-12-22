@@ -19,8 +19,8 @@ export async function generateMetadata() {
 const TIERS = [
   { id: "S", min: 20, color: "bg-danger/20 text-danger" },
   { id: "A", min: 10, color: "bg-brand/20 text-brand-text" },
-  { id: "B", min: 5, color: "bg-mustard/20 text-mustard" },
-  { id: "C", min: 2.5, color: "bg-teal/20 text-teal" },
+  { id: "B", min: 5, color: "bg-mustard/20 text-mustard-text" },
+  { id: "C", min: 2.5, color: "bg-teal/20 text-teal-text" },
   { id: "D", min: 1, color: "bg-info/20 text-info-text" },
 ] as const;
 
