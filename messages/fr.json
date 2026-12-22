@@ -1335,6 +1335,8 @@
     "dow4TierListDesc": "Les unités les plus fortes de chaque faction",
     "dow4EncyclopediaDesc": "Unités, commandants et bâtiments, avec coûts, forces et avis",
     "dow4GuidesDesc": "Builds et ouvertures pas à pas",
+    "dow4TipsLabel": "Conseils",
+    "dow4TipsDesc": "Builds, contres et plans tirés des vidéos",
     "profileOverview": "Profil",
     "profileOverviewDesc": "Rangs, Elo et classements de ton compte principal",
     "quiz": "Quiz",
@@ -2757,6 +2759,10 @@
     "dow4Guides": {
       "title": "Builds Dawn of War IV : ouvertures par faction",
       "description": "Les builds et ouvertures des créateurs pour les Space Marines, les Orks, les Necrons et l’Adeptus Mechanicus, pas à pas."
+    },
+    "dow4Tips": {
+      "title": "Conseils Dawn of War IV : builds, contres et plans par faction",
+      "description": "Builds, contres, plans de jeu et réflexes tirés de dizaines de vidéos de Dawn of War IV et vérifiés contre leurs sous-titres, pour les Space Marines, les Orks, les Necrons et l’Adeptus Mechanicus."
     },
     "dow4Videos": {
       "title": "Vidéos Dawn of War IV",
@@ -5289,6 +5295,22 @@
     "goldLeft": "Or restant : {n}",
     "round": "Éliminé au tour {n}",
     "eliminated": "Joueurs éliminés : {n}"
+  },
+  "Dow4Tips": {
+    "title": "Conseils Dawn of War IV",
+    "intro": "{n} conseils tirés de vidéos de joueurs et vérifiés contre leurs sous-titres : builds, contres, plans de jeu, astuces et réflexes, faction par faction. Choisis ta faction, ou celle que tu affrontes.",
+    "general": "Toutes factions",
+    "typeLabel": "Type de conseil",
+    "all": "Tous",
+    "kind": { "build": "Builds", "plan": "Plans de jeu", "counter": "Contres", "tip": "Astuces", "reflex": "Réflexes" },
+    "phase": { "early": "Début de partie", "mid": "Milieu de partie", "late": "Fin de partie" },
+    "versus": "Contre {faction}",
+    "play": "Jouer {faction}",
+    "face": "Affronter {faction}",
+    "more": "Voir les {n} autres",
+    "video": "Voir la vidéo",
+    "empty": "Aucun conseil pour ce choix.",
+    "note": "Certains conseils datent de la bêta ou d’avant le patch 1.0.5 : vérifie en jeu les chiffres et les timings. Les étapes des builds sont rédigées en français."
   },
   "Dow4": {
     "title": "Dawn of War IV",

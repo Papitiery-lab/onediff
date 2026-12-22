@@ -19,6 +19,23 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 
 export const NOTES: ReleaseNote[] = [
   {
+    date: "2026-12-22",
+    title: b("Dawn of War IV : plus de 470 conseils de joueurs", "Dawn of War IV: over 470 player tips"),
+    summary: b(
+      "Une nouvelle page rassemble les builds, contres, plans de jeu et réflexes tirés des vidéos des meilleurs joueurs, faction par faction.",
+      "A new page gathers the builds, counters, game plans and reflexes drawn from top players' videos, faction by faction.",
+    ),
+    groups: [
+      {
+        title: b("Dawn of War IV · conseils", "Dawn of War IV · tips"),
+        items: [
+          b("La page Conseils réunit 477 conseils vérifiés contre les sous-titres des vidéos : choisis ta faction pour voir comment la jouer et comment l'affronter, puis filtre par builds, contres, plans de jeu, astuces ou réflexes.", "The Tips page gathers 477 tips checked against the videos' subtitles: pick your faction to see how to play it and how to face it, then filter by builds, counters, game plans, tricks or reflexes."),
+          b("Chaque conseil renvoie vers la vidéo d'où il vient, avec le moment de la partie concerné (début, milieu, fin).", "Each tip links to the video it comes from, with the stage of the game it applies to (early, mid, late)."),
+        ],
+      },
+    ],
+  },
+  {
     date: "2026-12-20",
     title: b("Une première équipe de location 1DIFF", "A first 1DIFF rental team"),
     summary: b(

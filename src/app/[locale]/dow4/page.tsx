@@ -22,6 +22,7 @@ export default async function Dow4Home() {
     { href: "/dow4/encyclopedie", title: n("encyclopedia"), desc: n("dow4EncyclopediaDesc") },
     { href: "/dow4/tier-lists", title: n("tierList"), desc: n("dow4TierListDesc") },
     { href: "/dow4/guides", title: n("guides"), desc: n("dow4GuidesDesc") },
+    { href: "/dow4/conseils", title: n("dow4TipsLabel"), desc: n("dow4TipsDesc") },
     { href: "/dow4/videos", title: n("videos"), desc: n("videosDesc") },
   ];
   const state = [

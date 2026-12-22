@@ -15,6 +15,7 @@ export const DOW4_NAV: GameNav = {
       links: [
         { href: "/dow4/encyclopedie", label: "encyclopedia", desc: "dow4EncyclopediaDesc" },
         { href: "/dow4/guides", label: "guides", as: "builds", desc: "dow4GuidesDesc" },
+        { href: "/dow4/conseils", label: "dow4TipsLabel", desc: "dow4TipsDesc" },
         { href: "/dow4/videos", label: "videos", desc: "videosDesc" },
       ],
     },
