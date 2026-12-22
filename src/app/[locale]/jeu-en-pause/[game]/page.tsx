@@ -1,13 +1,19 @@
 import { notFound } from "next/navigation";
+import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { routing } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
-import { isPausedGame } from "@/core/site/features";
+import { isPausedGame, PAUSED_GAMES } from "@/core/site/features";
 import { GAME_NAME } from "@/components/common/game-names";
 
 /**
  * Shown by the proxy (src/proxy.ts) for every address of a game on pause (PAUSED_GAMES), in both languages.
  * Not indexed. The game's code and data are kept: see the project memory note "jeux-en-pause".
  */
+export function generateStaticParams() {
+  return PAUSED_GAMES.map((game) => ({ game }));
+}
+
 export async function generateMetadata({ params }: PageProps<"/[locale]/jeu-en-pause/[game]">) {
   const { game } = await params;
   const t = await getTranslations("GamePaused");
@@ -17,7 +23,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/jeu-en-p
 export default async function GamePausedPage({ params }: PageProps<"/[locale]/jeu-en-pause/[game]">) {
   const { locale, game } = await params;
   if (!isPausedGame(game)) notFound();
-  setRequestLocale(locale);
+  if (hasLocale(routing.locales, locale)) setRequestLocale(locale);
   const t = await getTranslations("GamePaused");
   const name = GAME_NAME[game] ?? game;
   return (
