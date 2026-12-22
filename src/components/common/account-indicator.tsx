@@ -9,6 +9,7 @@ import { signOut } from "@/app/[locale]/compte/actions";
 import { Suspense } from "react";
 import { getPlayer } from "@/games/aoe4/aoe4world/client";
 import { rankLevelLabel } from "@/games/aoe4/aoe4world/stats";
+import { isPausedGame } from "@/core/site/features";
 import { platform, type PlatformId } from "@/core/account/platforms";
 import { DismissibleDetails } from "./dismissible-details";
 import { GameTile } from "./game-tile";
@@ -99,8 +100,8 @@ export async function AccountIndicator() {
     display = a.user.name;
     const db = await getDb();
     coins = db ? await wallet(db, a.user.id).catch(() => null) : null;
-    for (const g of a.mine) rows.push({ key: `${g.game}-${g.profileId}`, game: g.game, name: g.name, href: `/${g.game}/joueurs/${g.profileId}`, aoe4Id: g.game === "aoe4" ? g.profileId : undefined, platform: g.platform ?? "steam" });
-    for (const p of a.platforms) for (const game of p.platform === "battlenet" ? ["sc2", "wow"] : p.platform === "riot" ? ["lol", "tft"] : []) rows.push({ key: `${p.platform}-${game}-${p.externalId}`, game, name: p.label, platform: p.platform });
+    for (const g of a.mine.filter((x) => !isPausedGame(x.game))) rows.push({ key: `${g.game}-${g.profileId}`, game: g.game, name: g.name, href: `/${g.game}/joueurs/${g.profileId}`, aoe4Id: g.game === "aoe4" ? g.profileId : undefined, platform: g.platform ?? "steam" });
+    for (const p of a.platforms) for (const game of p.platform === "battlenet" ? ["sc2", "wow"] : p.platform === "riot" ? ["lol", "tft"] : []) if (!isPausedGame(game)) rows.push({ key: `${p.platform}-${game}-${p.externalId}`, game, name: p.label, platform: p.platform });
   } else {
     const session = await readSession();
     accounts = [...session.steam.map((s) => ({ name: s.name, avatar: s.avatar })), ...session.manual.map((m) => ({ name: m.name }))];
