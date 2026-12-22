@@ -32,6 +32,12 @@ export const NOTES: ReleaseNote[] = [
           b("191 conseils de plus sur les fiches champion (builds, runes, objets, macro et fin de partie), tirés de 35 vidéos récentes et relus contre les sous-titres et les notes de patch.", "191 more tips on champion pages (builds, runes, items, macro and late game), taken from 35 recent videos and checked against the subtitles and patch notes."),
         ],
       },
+      {
+        title: b("Jeux en pause", "Games on pause"),
+        items: [
+          b("Heroes of the Storm, StarCraft II, TFT et Dawn of War IV sont mis en pause le temps de trouver des données fiables : leurs pages affichent un message clair, et tout le travail déjà fait est gardé pour leur retour.", "Heroes of the Storm, StarCraft II, TFT and Dawn of War IV are on pause while we look for reliable data: their pages show a clear message, and all the work done so far is kept for their return."),
+        ],
+      },
     ],
   },
   {
