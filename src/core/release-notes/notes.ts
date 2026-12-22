@@ -65,6 +65,7 @@ export const NOTES: ReleaseNote[] = [
       {
         title: b("Age of Empires IV", "Age of Empires IV"),
         items: [
+          b("Le menu Outils montre aussi le quiz et l'entraînement aux raccourcis.", "The Tools menu now also shows the quiz and the hotkey training."),
           b("Outils : quiz AoE IV. Des questions à 4 réponses tirées des données du jeu (coûts, dégâts, points de vie, passages d'âge, contres), 3 niveaux, filtre par civilisation, erreurs qui reviennent, et un quiz du jour avec son classement et des 1Coins.", "Tools: AoE IV quiz. 4-answer questions drawn from the game data (costs, damage, hit points, age-ups, counters), 3 levels, a civilization filter, mistakes that come back, and a daily quiz with its ranking and 1Coins."),
           b("Analyse de partie : sur téléphone, le nom de chaque joueur du tableau de fin de partie mène à son profil (aussi dans Ressources et Villageois).", "Game analysis: on a phone, each player's name in the end-of-game table leads to their profile (also in Resources and Villagers)."),
           b("Analyse de partie, onglet Combats : les combats sur une frise de la partie, gagnés en vert et perdus en rouge, avec le détail des pertes.", "Game analysis, Fights tab: the fights on a time line of the game, won in green and lost in red, with each side's losses."),

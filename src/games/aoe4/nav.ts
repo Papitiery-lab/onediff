@@ -68,6 +68,9 @@ export const AOE4_NAV: GameNav = {
         { href: "/aoe4/outils", label: "allTools", desc: "allToolsDesc" },
         { href: "/aoe4/outils/simulateur", label: "simulator", desc: "simulatorDesc" },
         { href: "/aoe4/outils/production", label: "production", desc: "productionDesc" },
+        // Every tool of the Tools page shows on hover (Martin, 22/12).
+        { href: "/aoe4/outils/quiz", label: "quiz", desc: "quizDesc" },
+        { href: "/aoe4/outils/raccourcis", label: "hotkeys", desc: "hotkeysDesc" },
       ],
     },
     {

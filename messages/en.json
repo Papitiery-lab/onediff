@@ -1333,7 +1333,11 @@
     "dow4EncyclopediaDesc": "Units, commanders and buildings, with costs, strengths and opinions",
     "dow4GuidesDesc": "Step-by-step builds and openers",
     "profileOverview": "Profile",
-    "profileOverviewDesc": "Ranks, Elo and leaderboards of your main account"
+    "profileOverviewDesc": "Ranks, Elo and leaderboards of your main account",
+    "quiz": "Quiz",
+    "quizDesc": "Become unbeatable, daily quiz",
+    "hotkeys": "Hotkeys",
+    "hotkeysDesc": "Train your keys by civ"
   },
   "Lol": {
     "hubSignIn": "Sign in to see your profile and games.",
