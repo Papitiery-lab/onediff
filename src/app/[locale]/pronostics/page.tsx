@@ -13,6 +13,7 @@ import { pandaEnabled, pandaPastByIds, pandaUpcoming, type PandaGame } from "@/e
 import { VoteSlot } from "@/esport/components/vote-slot";
 import { claimBadgeCoins, leaderboard, pendingKeys, pendingTournaments, settleTournament, standingIn, userPredictions, wallet, weeklyClaimed, type Ranking } from "@/core/predictions/store";
 import { matchDate, requestTime, tournamentHref } from "@/esport/components/format";
+import { isPausedGame } from "@/core/site/features";
 import { CALENDAR_ID, isCalendarGame, isPredGame, loadTournament, ongoingTournaments, PRED_GAMES, type PredGame, type PredMatch } from "@/core/predictions/games";
 import { lastSeason, SEASON } from "@/core/predictions/season";
 import { regionOf } from "@/games/lol/esport/region";
@@ -198,8 +199,8 @@ async function Content({ search }: { search: Promise<{ tri?: string; jeu?: strin
   // One table with both columns (Martin, 12/12): the ranking is by points, then 1Coins.
   const by: Ranking = "points";
   const vue = sp.vue === "classement" || sp.vue === "mes" ? sp.vue : "matchs";
-  const game = isPredGame(sp.jeu) && sp.jeu !== "cs2" ? sp.jeu : null;
-  const games = game ? [game] : PRED_GAMES.filter((g) => g !== "cs2" && g !== "valorant");
+  const game = isPredGame(sp.jeu) && sp.jeu !== "cs2" && !isPausedGame(sp.jeu) ? sp.jeu : null;
+  const games = game ? [game] : PRED_GAMES.filter((g) => g !== "cs2" && g !== "valorant" && !isPausedGame(g));
   const top = (
     <>
       <ol className="grid gap-2 text-sm sm:grid-cols-3">
@@ -223,7 +224,7 @@ async function Content({ search }: { search: Promise<{ tri?: string; jeu?: strin
         ))}
       </nav>
       <nav aria-label={t("games")} className="flex flex-wrap gap-1.5 text-xs">
-        {[null, ...PRED_GAMES.filter((g) => g !== "cs2" && g !== "valorant")].map((g) => (
+        {[null, ...PRED_GAMES.filter((g) => g !== "cs2" && g !== "valorant" && !isPausedGame(g))].map((g) => (
           <Link
             key={g ?? "all"}
             href={`/pronostics?${[vue !== "matchs" && `vue=${vue}`, g && `jeu=${g}`].filter(Boolean).join("&")}`}

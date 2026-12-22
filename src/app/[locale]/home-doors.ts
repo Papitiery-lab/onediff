@@ -35,8 +35,8 @@ export const DOOR_PAGES: Record<
   wow: { meta: "/wow/mythique-plus", competition: "/wow/esport", home: "/wow" },
 };
 
-/** Open to everyone: LoL and TFT stay for linked accounts only. */
-const VISITOR_GAMES: DoorGame[] = ["aoe4", "sc2", "pokemon-champions", "dow4"];
+/** Open to everyone: LoL stays for linked accounts only; SC2, TFT and DoW IV are paused (see PAUSED_GAMES). */
+const VISITOR_GAMES: DoorGame[] = ["aoe4", "pokemon-champions", "wow"];
 
 /**
  * Signed in: the first linked game opens with its analysis (the last game page when known),

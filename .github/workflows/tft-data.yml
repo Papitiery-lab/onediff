@@ -5,9 +5,9 @@ name: Données TFT (CommunityDragon)
 # (traits, sorts et stats des champions) ou après un patch. Pas de changement, pas de PR.
 # Réglage requis une fois : Settings > Actions > General > « Allow GitHub Actions to create and approve pull requests ».
 
+# EN PAUSE (22/12, TFT est dans PAUSED_GAMES) : la planification quotidienne est coupée, le lancement à la main reste possible.
+# Pour rallumer TFT : remettre le bloc  schedule: - cron: "17 6 * * *"  sous « on: ».
 on:
-  schedule:
-    - cron: "17 6 * * *"
   workflow_dispatch:
 
 permissions:

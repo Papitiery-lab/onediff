@@ -10006,5 +10006,4128 @@
   "level": "mid",
   "id": "Xq3Hs3ofEwg-k4",
   "titleEn": "Exceptions: when you have to respond"
+ },
+ {
+  "video": "MLch1pD1LYQ",
+  "channel": "SkillCappedChallengerLoLGuides",
+  "kind": "build",
+  "title": "Mordekaiser : Riftmaker, Dusk and Dawn, Rocketbelt",
+  "context": "Mordekaiser top, fin de saison 16",
+  "steps": [
+   "Riftmaker en premier objet",
+   "Dusk and Dawn en deuxième : un A ou un E suivi d'une attaque suffit alors à déclencher le passif",
+   "Hextech Rocketbelt en troisième : sa ruée aide à placer le R sans dépenser le Flash"
+  ],
+  "fr": "Avec Dusk and Dawn, deux actions suffisent au lieu de trois pour activer le passif de Mordekaiser. Les échanges restent rentables même si le A est raté.",
+  "en": "With Dusk and Dawn, two actions instead of three activate Mordekaiser's passive. Trades stay worthwhile even when Q misses.",
+  "tags": [
+   "build",
+   "top",
+   "objets"
+  ],
+  "level": "low",
+  "id": "MLch1pD1LYQ-k1",
+  "titleEn": "Mordekaiser: Riftmaker, Dusk and Dawn, Rocketbelt"
+ },
+ {
+  "video": "MLch1pD1LYQ",
+  "channel": "SkillCappedChallengerLoLGuides",
+  "kind": "plan",
+  "title": "Malphite : être à l'objectif avant tout le monde",
+  "context": "Malphite top, milieu et fin de partie, fin de saison 16",
+  "steps": [
+   "Build par défaut : Sunfire Aegis puis Frozen Heart ; AP seulement contre une équipe fragile et toute magique",
+   "Passer la phase de voie sans chercher les éliminations",
+   "Arriver à l'objectif 30 secondes à 1 minute avant son apparition",
+   "Attendre dans un buisson qu'un support ou un carry vienne vérifier la vision",
+   "Lancer le R sur cette cible isolée",
+   "Prendre l'objectif à 5 contre 4"
+  ],
+  "fr": "Malphite gagne en attrapant une cible avant le combat, pas en se téléportant une fois qu'il a commencé.",
+  "en": "Malphite wins by catching someone before the fight, not by teleporting in once it has started.",
+  "tags": [
+   "macro",
+   "objectif",
+   "top"
+  ],
+  "level": "low",
+  "id": "MLch1pD1LYQ-k2",
+  "titleEn": "Malphite: get to the objective before everyone else"
+ },
+ {
+  "video": "MLch1pD1LYQ",
+  "channel": "SkillCappedChallengerLoLGuides",
+  "kind": "build",
+  "title": "Sion jungle : empiler les PV bonus",
+  "context": "Sion jungle, fin de saison 16, après correctif",
+  "steps": [
+   "Nettoyer les camps dès leur réapparition jusqu'au niveau 6",
+   "Ganker quand le R est prêt, retourner farmer et cumuler le Z quand il ne l'est pas",
+   "Sunfire Aegis en premier",
+   "Unending Despair en deuxième",
+   "Overlord's Bloodmail en troisième, ou Abyssal Mask face à plusieurs menaces magiques"
+  ],
+  "fr": "Les PV cumulés par le Z de Sion renforcent directement ces objets, qui dépendent des PV bonus. Le nettoyage est plus lent depuis le correctif, mais le milieu de partie reste très solide.",
+  "en": "The health Sion stacks with W directly powers these items, which scale on bonus health. Clears are slower since the hotfix, but his mid game remains very strong.",
+  "tags": [
+   "build",
+   "jungle",
+   "tank"
+  ],
+  "level": "low",
+  "id": "MLch1pD1LYQ-k3",
+  "titleEn": "Jungle Sion: stack bonus HP"
+ },
+ {
+  "video": "MLch1pD1LYQ",
+  "channel": "SkillCappedChallengerLoLGuides",
+  "kind": "build",
+  "title": "Cho'Gath jungle : Heartsteel et Z maxé en deuxième",
+  "context": "Cho'Gath jungle tank, fin de saison 16",
+  "steps": [
+   "Rune clé : Hail of Blades",
+   "Maxer le Z en deuxième, pas le A : son silence passe de 1,6 à 2 secondes et son délai de 11 à 9 secondes",
+   "Heartsteel en premier",
+   "Dead Man's Plate en deuxième",
+   "Force of Nature ou Unending Despair en troisième",
+   "Combiner R et Châtiment pour sécuriser les objectifs"
+  ],
+  "fr": "En tank, le A ne sert qu'au contrôle, et sa durée n'augmente pas avec les points. Monter le Z rapporte donc davantage.",
+  "en": "On tank Cho'Gath, Q is only there for crowd control, whose duration doesn't grow with points. Ranking W is worth more.",
+  "tags": [
+   "build",
+   "jungle",
+   "compétences"
+  ],
+  "level": "low",
+  "id": "MLch1pD1LYQ-k4",
+  "titleEn": "Jungle Cho'Gath: Heartsteel and max Q second"
+ },
+ {
+  "video": "MLch1pD1LYQ",
+  "channel": "SkillCappedChallengerLoLGuides",
+  "kind": "build",
+  "title": "Annie : deux builds selon la portée adverse",
+  "context": "Annie mid, fin de saison 16",
+  "steps": [
+   "Contre une majorité de champions de mêlée : Malignance, Stormsurge, Shadowflame",
+   "Contre une équipe à distance : Hextech Rocketbelt en deuxième, Rylai's Crystal Scepter en troisième",
+   "Bannir Syndra ou Lux, qui restent hors de portée"
+  ],
+  "fr": "Les champions de mêlée viennent à Annie, donc place aux dégâts purs. Contre la portée, il faut de quoi les rejoindre et leur coller.",
+  "en": "Melee champions come to Annie, so go pure damage. Into range, build what lets you reach and stick to them.",
+  "tags": [
+   "build",
+   "mid",
+   "objets"
+  ],
+  "level": "low",
+  "id": "MLch1pD1LYQ-k5",
+  "titleEn": "Annie: two builds depending on enemy range"
+ },
+ {
+  "video": "MLch1pD1LYQ",
+  "channel": "SkillCappedChallengerLoLGuides",
+  "kind": "build",
+  "title": "Malzahar : Ghost, Blackfire Torch et Rylai's",
+  "context": "Malzahar mid, saison 16",
+  "steps": [
+   "Prendre Ghost à la place de Téléportation",
+   "Rentrer à la base au rythme des vagues à canon",
+   "Blackfire Torch puis Rylai's Crystal Scepter",
+   "En combat, poser le E : Rylai's ralentit la cible pendant toute sa durée"
+  ],
+  "fr": "Ghost compense la courte portée et l'absence de ruée. Le bonus de vitesse au retour de base rend Téléportation moins utile au mid cette saison.",
+  "en": "Ghost makes up for short range and no dash. The homeguard speed boost makes Teleport less necessary mid this season.",
+  "tags": [
+   "build",
+   "mid",
+   "sorts d'invocateur"
+  ],
+  "level": "low",
+  "id": "MLch1pD1LYQ-k6",
+  "titleEn": "Malzahar: Ghost, Blackfire Torch and Rylai's"
+ },
+ {
+  "video": "MLch1pD1LYQ",
+  "channel": "SkillCappedChallengerLoLGuides",
+  "kind": "plan",
+  "title": "Smolder : attendre 225 cumuls et trois objets",
+  "context": "Smolder ADC, fin de saison 16",
+  "steps": [
+   "Donner la priorité au farm et aux cumuls du A",
+   "Éviter les combats tant que les dégâts manquent",
+   "Viser 225 cumuls du A, premier gros pic",
+   "Prendre la partie en main une fois les trois objets principaux terminés"
+  ],
+  "fr": "Smolder a un objectif clair : 225 cumuls puis trois objets. Avant cela, le farm vaut mieux que le combat.",
+  "en": "Smolder has a clear goal: 225 stacks, then three items. Until then, farming beats fighting.",
+  "tags": [
+   "plan",
+   "adc",
+   "scaling"
+  ],
+  "level": "low",
+  "id": "MLch1pD1LYQ-k7",
+  "titleEn": "Smolder: wait for 225 stacks and three items"
+ },
+ {
+  "video": "MLch1pD1LYQ",
+  "channel": "SkillCappedChallengerLoLGuides",
+  "kind": "build",
+  "title": "Miss Fortune : Hubris ou Bloodthirster, avec Boots of Swiftness",
+  "context": "Miss Fortune ADC, saison 16 (partiel)",
+  "steps": [
+   "Équipe adverse fragile : partir sur Hubris et la létalité",
+   "Équipe adverse plus résistante : partir sur Bloodthirster et le critique",
+   "Prendre Boots of Swiftness plutôt que Berserker's Greaves",
+   "Se battre dans les passages étroits et anticiper le contrôle allié pour lancer le R aussitôt"
+  ],
+  "fr": "L'essentiel de sa valeur vient du R, donc du placement. La vitesse de déplacement compte plus que la vitesse d'attaque.",
+  "en": "Most of her value comes from R, hence from positioning. Movement speed matters more than attack speed.",
+  "tags": [
+   "build",
+   "adc",
+   "objets"
+  ],
+  "level": "low",
+  "id": "MLch1pD1LYQ-k8",
+  "titleEn": "Miss Fortune: Hubris or Bloodthirster, with Boots of Swiftness"
+ },
+ {
+  "video": "MLch1pD1LYQ",
+  "channel": "SkillCappedChallengerLoLGuides",
+  "kind": "build",
+  "title": "Milio : Echoes of Helia, puis Moonstone ou Ardent",
+  "context": "Milio support, fin de saison 16",
+  "steps": [
+   "Echoes of Helia en premier",
+   "Contre une équipe résistante : Ardent Censer pour les dégâts de l'ADC",
+   "Contre une équipe fragile : Moonstone Renewer pour la survie",
+   "Garder le A pour repousser les champions qui plongent",
+   "Utiliser le R pour libérer l'ADC d'un contrôle"
+  ],
+  "fr": "Le deuxième objet dépend de la solidité adverse. Le R de Milio permet à l'ADC de jouer bien plus agressif.",
+  "en": "The second item depends on how tanky the enemy is. Milio's R lets the ADC play far more aggressively.",
+  "tags": [
+   "build",
+   "support",
+   "enchanteur"
+  ],
+  "level": "low",
+  "id": "MLch1pD1LYQ-k9",
+  "titleEn": "Milio: Echoes of Helia, then Moonstone or Ardent"
+ },
+ {
+  "video": "MLch1pD1LYQ",
+  "channel": "SkillCappedChallengerLoLGuides",
+  "kind": "counter",
+  "title": "Braum contre les équipes de mêlée",
+  "context": "Braum support, fin de saison 16",
+  "steps": [
+   "Choisir Braum quand l'une des deux équipes compte beaucoup de champions de mêlée",
+   "Attaquer la cible qui plonge pour préparer l'étourdissement du passif",
+   "Bloquer les dégâts avec le E puis retourner le combat",
+   "Acheter Locket of the Iron Solari puis Knight's Vow",
+   "Prendre Bandlepipes si les alliés dépendent des attaques de base"
+  ],
+  "fr": "Braum punit ceux qui doivent venir au contact, comme Yasuo ou Yone, et tient bien face à Nautilus, Leona et Thresh.",
+  "en": "Braum punishes anyone who must get close, such as Yasuo or Yone, and holds up well into Nautilus, Leona and Thresh.",
+  "tags": [
+   "counter",
+   "support",
+   "build"
+  ],
+  "level": "low",
+  "id": "MLch1pD1LYQ-k10",
+  "titleEn": "Braum against melee teams"
+ },
+ {
+  "video": "3JK41BjXKt8",
+  "channel": "collionLoL",
+  "kind": "build",
+  "title": "Kai'Sa : le build par défaut sur les effets à l'impact",
+  "context": "Kai'Sa ADC, build principal (partiel)",
+  "steps": [
+   "Runes : Lethal Tempo, Triumph, Legend: Alacrity, Cut Down, Cash Back, Biscuit Delivery",
+   "Départ Doran's Blade",
+   "Statikk Shiv puis Guinsoo's Rageblade",
+   "Bottes à omnivampirisme (Gluttonous Greaves)",
+   "Terminus en troisième",
+   "Ensuite selon la partie : Nashor's Tooth, Dusk and Dawn, Zhonya's Hourglass, Banshee's Veil, Rabadon's Deathcap ou Shadowflame"
+  ],
+  "fr": "C'est le build le plus joué. Si des bottes défensives sont nécessaires, Hextech Gunblade compense l'omnivampirisme perdu.",
+  "en": "This is the go-to build. If you need defensive boots, Hextech Gunblade makes up for the lost omnivamp.",
+  "tags": [
+   "build",
+   "adc",
+   "runes"
+  ],
+  "level": "mid",
+  "id": "3JK41BjXKt8-k1",
+  "titleEn": "Kai'Sa: the default build against on-hit effects"
+ },
+ {
+  "video": "3JK41BjXKt8",
+  "channel": "collionLoL",
+  "kind": "build",
+  "title": "Kai'Sa : Nashor's Tooth quand l'attaque de base est risquée",
+  "context": "Kai'Sa ADC, contre des cibles fragiles ou une équipe dangereuse à portée (partiel)",
+  "steps": [
+   "Statikk Shiv puis Guinsoo's Rageblade",
+   "Nashor's Tooth ou Dusk and Dawn en troisième, à la place de Terminus",
+   "Compléter avec des objets AP ou défensifs selon la partie",
+   "Jouer davantage sur les dégâts du Z"
+  ],
+  "fr": "Quand on ne peut pas rester à portée d'attaque, ou que les cibles meurent vite, Terminus n'a pas le temps d'être rentable. Mieux vaut renforcer le Z.",
+  "en": "When you can't stay in auto range, or targets die quickly, Terminus never pays off. Power up W instead.",
+  "tags": [
+   "build",
+   "adc",
+   "AP"
+  ],
+  "level": "mid",
+  "id": "3JK41BjXKt8-k2",
+  "titleEn": "Kai'Sa: Nashor's Tooth when basic attacks are risky"
+ },
+ {
+  "video": "3JK41BjXKt8",
+  "channel": "collionLoL",
+  "kind": "build",
+  "title": "Kai'Sa critique contre trois champions de mêlée ou plus",
+  "context": "Kai'Sa ADC AD, contre une ligne de front de mêlée (partiel)",
+  "steps": [
+   "Kraken Slayer en premier, avec les bottes à omnivampirisme (Gluttonous Greaves)",
+   "Runaan's Hurricane",
+   "Infinity Edge",
+   "Finir par Zhonya's Hourglass, Mercurial Scimitar, ou Bloodthirster si aucune défense n'est nécessaire"
+  ],
+  "fr": "Cette version fait fondre une ligne de front composée d'au moins trois champions de mêlée. Face à un hyper carry à abattre, prendre la version avec Fiend Hunter Bolts.",
+  "en": "This version melts a front line of at least three melee champions. If there is a hypercarry to hunt, use the Fiend Hunter Bolts version.",
+  "tags": [
+   "build",
+   "adc",
+   "critique"
+  ],
+  "level": "mid",
+  "id": "3JK41BjXKt8-k3",
+  "titleEn": "Crit Kai'Sa against three or more melee champions"
+ },
+ {
+  "video": "3JK41BjXKt8",
+  "channel": "collionLoL",
+  "kind": "build",
+  "title": "Kai'Sa critique pour chasser une cible précise",
+  "context": "Kai'Sa ADC AD, contre un hyper carry ou des cibles fragiles (partiel)",
+  "steps": [
+   "Kraken Slayer en premier",
+   "Berserker's Greaves",
+   "Fiend Hunter Bolts pour avoir le R plus souvent",
+   "Lord Dominik's Regards",
+   "Infinity Edge ensuite, rarement avant Lord Dominik's Regards",
+   "Finir par Zhonya's Hourglass, Mercurial Scimitar ou Bloodthirster"
+  ],
+  "fr": "Avoir le R plus souvent aide à éliminer une cible clé dans des combats courts. Infinity Edge trop tôt fait manquer de dégâts contre les tanks.",
+  "en": "More frequent R helps you kill a key target in short fights. Infinity Edge too early leaves you short of damage into tanks.",
+  "tags": [
+   "build",
+   "adc",
+   "critique"
+  ],
+  "level": "mid",
+  "id": "3JK41BjXKt8-k4",
+  "titleEn": "Crit Kai'Sa to hunt a specific target"
+ },
+ {
+  "video": "3JK41BjXKt8",
+  "channel": "collionLoL",
+  "kind": "counter",
+  "title": "Kai'Sa contre une seule grosse cible",
+  "context": "Kai'Sa ADC, contre un bruiser ou un tank trop fort (partiel)",
+  "steps": [
+   "Kraken Slayer, Guinsoo's Rageblade, Terminus",
+   "Ajouter Dusk and Dawn et Blade of the Ruined King, avec Gluttonous Greaves",
+   "Compléter avec Zhonya's Hourglass ou Quicksilver Sash",
+   "Chercher un combat long",
+   "Éviter ce build si l'ennemi a de quoi tuer plus vite que soi"
+  ],
+  "fr": "Les dégâts variés rendent ce build difficile à contrer par la défense, par exemple face à un Olaf en avance. Il ne se prend pas à l'aveugle : les gros dégâts instantanés le battent.",
+  "en": "Its mixed damage is hard to itemize against, for example into a fed Olaf. Don't pick it blindly: heavy burst beats it.",
+  "tags": [
+   "counter",
+   "adc",
+   "tank"
+  ],
+  "level": "mid",
+  "id": "3JK41BjXKt8-k5",
+  "titleEn": "Kai'Sa against a single big target"
+ },
+ {
+  "video": "3JK41BjXKt8",
+  "channel": "collionLoL",
+  "kind": "build",
+  "title": "Kai'Sa Manamune en voie solo",
+  "context": "Kai'Sa en voie solo, matchup où l'on peut grandir tranquillement",
+  "steps": [
+   "Runes : First Strike, Cash Back, Triple Tonic, Jack of All Trades, avec Absolute Focus et Gathering Storm",
+   "Premier retour idéal à 850 or : Cull et Tear of the Goddess",
+   "Manamune puis Luden's Echo",
+   "Sorcerer's Shoes, ou Boots of Swiftness contre Nasus",
+   "Shadowflame, puis Void Staff ou Cryptbloom, et Rabadon's Deathcap",
+   "Maxer le Z"
+  ],
+  "fr": "Un build de Z à distance, réservé aux voies solo où rien n'empêche de farmer.",
+  "en": "A long-range W build, reserved for solo lanes where nothing stops you from farming.",
+  "tags": [
+   "build",
+   "mid",
+   "AP"
+  ],
+  "level": "mid",
+  "id": "3JK41BjXKt8-k6",
+  "titleEn": "Kai'Sa Manamune in solo lane"
+ },
+ {
+  "video": "3JK41BjXKt8",
+  "channel": "collionLoL",
+  "kind": "tip",
+  "title": "Kai'Sa : attendre une seconde entre le R et le Z",
+  "context": "Kai'Sa Manamune, combats",
+  "steps": [],
+  "fr": "Après le R, patienter environ une seconde avant de lancer le Z. La trajectoire de la cible est plus facile à prévoir et le Z touche plus souvent.",
+  "en": "After R, wait about one second before firing W. The target's path is easier to predict, so W lands more often.",
+  "tags": [
+   "mécanique",
+   "combo"
+  ],
+  "level": "mid",
+  "id": "3JK41BjXKt8-k7",
+  "titleEn": "Kai'Sa: wait a second between R and Q"
+ },
+ {
+  "video": "3JK41BjXKt8",
+  "channel": "collionLoL",
+  "kind": "tip",
+  "title": "Kai'Sa : Press the Attack en voie solo",
+  "context": "Kai'Sa en voie solo, runes",
+  "steps": [],
+  "fr": "En voie solo, remplacer Lethal Tempo par Press the Attack : il n'y a qu'un seul adversaire à frapper.",
+  "en": "In a solo lane, swap Lethal Tempo for Press the Attack: there is only one opponent to hit.",
+  "tags": [
+   "runes"
+  ],
+  "level": "mid",
+  "id": "3JK41BjXKt8-k8",
+  "titleEn": "Kai'Sa: Press the Attack in solo lane"
+ },
+ {
+  "video": "9yJstJtU6lA",
+  "channel": "SkillCappedChallengerLoLGuides",
+  "kind": "build",
+  "title": "Fiora : Hail of Blades pour tuer tôt",
+  "context": "Fiora top, matchup où l'élimination est possible, saison 16",
+  "steps": [
+   "Runes : Hail of Blades, Sudden Impact, Deep Ward, Treasure Hunter",
+   "Runes secondaires : Nimbus Cloak et Scorch",
+   "Prendre Ignite",
+   "Au niveau 3, entrer, placer les attaques rapides, puis sortir avec le Z",
+   "Ravenous Hydra, Eclipse, puis Endless Hunger"
+  ],
+  "fr": "Ce build joue Fiora presque comme un assassin. Contre un tank, Press the Attack reste meilleur pour les échanges longs.",
+  "en": "This plays Fiora almost like an assassin. Into tanks, Press the Attack is still better for extended trades.",
+  "tags": [
+   "build",
+   "top",
+   "runes"
+  ],
+  "level": "high",
+  "id": "9yJstJtU6lA-k1",
+  "titleEn": "Fiora: Hail of Blades to kill early"
+ },
+ {
+  "video": "9yJstJtU6lA",
+  "channel": "SkillCappedChallengerLoLGuides",
+  "kind": "build",
+  "title": "Warwick : Kraken Slayer puis Experimental Hexplate",
+  "context": "Warwick top, saison 16 (partiel)",
+  "steps": [
+   "Kraken Slayer en premier pour les dégâts",
+   "Experimental Hexplate en deuxième pour réduire le délai du R",
+   "Chercher des actions dès que le R revient",
+   "S'appuyer sur le E, le A et le passif pour survivre"
+  ],
+  "fr": "Une version plus offensive que Blade of the Ruined King et Stridebreaker, faite pour creuser l'avance et finir tôt.",
+  "en": "A more offensive version than Blade of the Ruined King and Stridebreaker, meant to snowball and finish early.",
+  "tags": [
+   "build",
+   "top",
+   "snowball"
+  ],
+  "level": "high",
+  "id": "9yJstJtU6lA-k2",
+  "titleEn": "Warwick: Kraken Slayer then Experimental Hexplate"
+ },
+ {
+  "video": "9yJstJtU6lA",
+  "channel": "SkillCappedChallengerLoLGuides",
+  "kind": "build",
+  "title": "Elise : Stormraider's Surge, Lich Bane, Shadowflame",
+  "context": "Elise jungle, saison 16 (partiel)",
+  "steps": [
+   "Rune clé : Stormraider's Surge",
+   "Lich Bane puis Shadowflame",
+   "Toucher le E, enchaîner les dégâts pour déclencher la rune",
+   "Utiliser la vitesse gagnée pour poursuivre, ou pour reculer en attendant les délais"
+  ],
+  "fr": "Elise a déjà assez de dégâts instantanés. La vitesse de la rune lui permet d'entrer et de ressortir sans dépendre du E araignée.",
+  "en": "Elise already has enough burst. The rune's speed lets her go in and out without relying on spider E.",
+  "tags": [
+   "build",
+   "jungle",
+   "runes"
+  ],
+  "level": "high",
+  "id": "9yJstJtU6lA-k3",
+  "titleEn": "Elise: Stormraider's Surge, Lich Bane, Shadowflame"
+ },
+ {
+  "video": "9yJstJtU6lA",
+  "channel": "SkillCappedChallengerLoLGuides",
+  "kind": "build",
+  "title": "LeBlanc : Hextech Gunblade en premier",
+  "context": "LeBlanc mid, saison 16 (partiel)",
+  "steps": [
+   "Prendre Manaflow Band, car l'objet ne donne pas de mana",
+   "Hextech Gunblade en premier",
+   "Shadowflame en deuxième",
+   "Entrer, ralentir avec l'actif de Gunblade, puis lancer le E",
+   "Se soigner sur les vagues en voie latérale grâce à l'omnivampirisme"
+  ],
+  "fr": "Le ralentissement rend le E très difficile à rater, donc les prises plus régulières qu'avec Luden's Echo.",
+  "en": "The slow makes E very hard to miss, so catches are more reliable than with Luden's Echo.",
+  "tags": [
+   "build",
+   "mid",
+   "objets"
+  ],
+  "level": "high",
+  "id": "9yJstJtU6lA-k4",
+  "titleEn": "LeBlanc: Hextech Gunblade first"
+ },
+ {
+  "video": "9yJstJtU6lA",
+  "channel": "SkillCappedChallengerLoLGuides",
+  "kind": "build",
+  "title": "Ekko : Stormsurge en premier contre une cible sans RM",
+  "context": "Ekko mid, saison 16 (partiel)",
+  "steps": [
+   "Vérifier que l'adversaire n'achètera sans doute pas de résistance magique",
+   "Stormsurge en premier, avec Sorcerer's Shoes",
+   "Améliorer les bottes : on atteint 35 de pénétration magique fixe",
+   "Ne pas le faire contre Galio ou un adversaire qui prendra Mercury's Treads"
+  ],
+  "fr": "La pénétration fixe est la plus forte quand la cible a peu de résistance magique. Un mid n'en a qu'environ 45 à ce moment-là.",
+  "en": "Flat penetration is strongest when the target has little magic resist. An enemy mid only has about 45 at that point.",
+  "tags": [
+   "build",
+   "mid",
+   "pénétration"
+  ],
+  "level": "high",
+  "id": "9yJstJtU6lA-k5",
+  "titleEn": "Ekko: Stormsurge first against a target with no MR"
+ },
+ {
+  "video": "9yJstJtU6lA",
+  "channel": "SkillCappedChallengerLoLGuides",
+  "kind": "build",
+  "title": "Sylas : Stormraider's Surge quand un combo ne suffit pas",
+  "context": "Sylas mid, contre Anivia, Galio, Yone ou Yasuo, saison 16",
+  "steps": [
+   "Runes : Stormraider's Surge, Manaflow Band, Absolute Focus, Scorch",
+   "Runes secondaires : Second Wind et Overgrowth",
+   "Entrer et lancer le combo complet",
+   "Repartir avec la vitesse gagnée et attendre le retour des sorts",
+   "Si un seul combo tue la cible, garder Electrocute"
+  ],
+  "fr": "Règle simple : deux rotations nécessaires, prendre Stormraider's Surge ; une seule, prendre Electrocute.",
+  "en": "Simple rule: if you need two rotations, take Stormraider's Surge; if one is enough, take Electrocute.",
+  "tags": [
+   "build",
+   "mid",
+   "runes"
+  ],
+  "level": "high",
+  "id": "9yJstJtU6lA-k6",
+  "titleEn": "Sylas: Stormraider's Surge when a combo isn't enough"
+ },
+ {
+  "video": "9yJstJtU6lA",
+  "channel": "SkillCappedChallengerLoLGuides",
+  "kind": "build",
+  "title": "Yasuo et Yone : 100 % critique en deux objets",
+  "context": "Yasuo et Yone, depuis le patch 26.17",
+  "steps": [
+   "Immortal Shieldbow en premier",
+   "Infinity Edge en deuxième pour atteindre 100 % de critique",
+   "Death's Dance en troisième",
+   "Continuer avec de la défense, par exemple Jak'Sho"
+  ],
+  "fr": "Laisser tomber Blade of the Ruined King avance le pic critique et libère plus tôt des places pour la défense.",
+  "en": "Dropping Blade of the Ruined King brings the crit spike forward and frees up slots for defense sooner.",
+  "tags": [
+   "build",
+   "mid",
+   "critique"
+  ],
+  "level": "mid",
+  "id": "9yJstJtU6lA-k7",
+  "titleEn": "Yasuo and Yone: 100% crit in two items"
+ },
+ {
+  "video": "9yJstJtU6lA",
+  "channel": "SkillCappedChallengerLoLGuides",
+  "kind": "build",
+  "title": "Jhin : Phantom Dancer en deuxième",
+  "context": "Jhin ADC, saison 16, avant le patch 26.21 qui affaiblit Hubris pour les champions à distance (partiel)",
+  "steps": [
+   "Rune clé : Deathfire Touch à la place de Fleet Footwork",
+   "Hubris en premier",
+   "Phantom Dancer en deuxième",
+   "Infinity Edge en troisième",
+   "Se servir de la vitesse gagnée sur les critiques pour garder ses distances"
+  ],
+  "fr": "La vitesse d'attaque de Jhin est convertie en AD et renforce sa vitesse sur critique, jusqu'à 43 % avec cet objet. Moins de dégâts qu'avec The Collector, mais bien plus de mobilité. Depuis le patch 26.21, Hubris donne moins d'AD aux tireurs (10 + 2 par cumul au lieu de 12 + 3).",
+  "en": "Jhin converts attack speed into AD and it boosts his speed on crits, up to 43% with this item. Less damage than The Collector, but far more mobility. Since patch 26.21, Hubris gives ranged champions less AD (10 + 2 per stack instead of 12 + 3).",
+  "tags": [
+   "build",
+   "adc",
+   "mobilité"
+  ],
+  "level": "high",
+  "id": "9yJstJtU6lA-k8",
+  "titleEn": "Jhin: Phantom Dancer second"
+ },
+ {
+  "video": "9yJstJtU6lA",
+  "channel": "SkillCappedChallengerLoLGuides",
+  "kind": "build",
+  "title": "Xayah : Stormrazor avec un support qui engage",
+  "context": "Xayah ADC, saison 16 (partiel)",
+  "steps": [
+   "Regarder le type de support allié",
+   "Avec un support de mêlée ou agressif : Stormrazor en premier",
+   "Avec un enchanteur : rester sur Yun Tal Wildarrows",
+   "Utiliser la vitesse de Stormrazor pour se protéger seule quand le support plonge"
+  ],
+  "fr": "Stormrazor est plus fort dès le premier objet, Yun Tal grandit mieux. Le choix dépend surtout du support.",
+  "en": "Stormrazor is stronger at one item, Yun Tal scales better. The choice mostly depends on your support.",
+  "tags": [
+   "build",
+   "adc",
+   "duo"
+  ],
+  "level": "high",
+  "id": "9yJstJtU6lA-k9",
+  "titleEn": "Xayah: Stormrazor with an engage support"
+ },
+ {
+  "video": "9yJstJtU6lA",
+  "channel": "SkillCappedChallengerLoLGuides",
+  "kind": "build",
+  "title": "Bard : Rocketbelt puis Zeke's Convergence",
+  "context": "Bard support, solo queue, saison 16 (partiel)",
+  "steps": [
+   "Hextech Rocketbelt en premier (2650 or)",
+   "Zeke's Convergence en deuxième pour ralentir et coller à la cible",
+   "Multiplier les déplacements et chercher les prises",
+   "Contre une équipe entièrement AD : garder Dead Man's Plate"
+  ],
+  "fr": "Un build pour créer soi-même les occasions, surtout contre des dégâts mixtes ou magiques.",
+  "en": "A build for creating plays yourself, especially into mixed or magic damage.",
+  "tags": [
+   "build",
+   "support",
+   "roam"
+  ],
+  "level": "high",
+  "id": "9yJstJtU6lA-k10",
+  "titleEn": "Bard: Rocketbelt then Zeke's Convergence"
+ },
+ {
+  "video": "38wx7KRNBEo",
+  "channel": "SkillCappedChallengerLoLGuides",
+  "kind": "tip",
+  "title": "Ne pas copier les builds des pros en solo queue",
+  "context": "Général, solo queue, objets",
+  "steps": [],
+  "fr": "Les pros achètent de la survie pour de longs combats coordonnés. En solo queue, les combats sont courts, l'or plus abondant et les erreurs fréquentes : les objets de dégâts rapportent plus. Leurs mécaniques et déplacements restent, eux, bons à imiter.",
+  "en": "Pros buy survivability for long, coordinated fights. In solo queue, fights are short, gold is more plentiful and mistakes are common, so damage items pay off more. Their mechanics and movement are still worth copying.",
+  "tags": [
+   "objets",
+   "solo queue"
+  ],
+  "level": "mid",
+  "id": "38wx7KRNBEo-k1",
+  "titleEn": "Don't copy pro builds in solo queue"
+ },
+ {
+  "video": "38wx7KRNBEo",
+  "channel": "SkillCappedChallengerLoLGuides",
+  "kind": "reflex",
+  "title": "L'ennemi n'a pas de résistance magique : arrêter la pénétration",
+  "context": "Mage, à partir du troisième objet",
+  "steps": [],
+  "fr": "Avec Luden's Echo et Stormsurge, si personne n'achète de résistance magique, les cibles fragiles subissent déjà des dégâts presque bruts. Prendre alors Rabadon's Deathcap plutôt que Void Staff ou Shadowflame.",
+  "en": "With Luden's Echo and Stormsurge, if nobody buys magic resist, squishy targets already take near-true damage. Buy Rabadon's Deathcap then, not Void Staff or Shadowflame.",
+  "tags": [
+   "mage",
+   "pénétration",
+   "objets"
+  ],
+  "level": "mid",
+  "id": "38wx7KRNBEo-k2",
+  "titleEn": "Enemy has no magic resist: stop building penetration"
+ },
+ {
+  "video": "38wx7KRNBEo",
+  "channel": "SkillCappedChallengerLoLGuides",
+  "kind": "tip",
+  "title": "Seraph's Embrace plutôt que Rod of Ages",
+  "context": "Mage, solo queue, objets",
+  "steps": [],
+  "fr": "Rod of Ages demande 10 minutes pour être pleinement rentable. Pour 300 or de plus, Seraph's Embrace donne tout de suite plus d'AP, de l'accélération de compétence et un bouclier. Rod of Ages garde un intérêt si le placement est encore fragile, par exemple sur Ryze.",
+  "en": "Rod of Ages needs 10 minutes to pay off fully. For 300 more gold, Seraph's Embrace instantly gives more AP, ability haste and a shield. Rod of Ages still helps if your positioning is shaky, for example on Ryze.",
+  "tags": [
+   "mage",
+   "objets"
+  ],
+  "level": "mid",
+  "id": "38wx7KRNBEo-k3",
+  "titleEn": "Seraph's Embrace over Rod of Ages"
+ },
+ {
+  "video": "38wx7KRNBEo",
+  "channel": "SkillCappedChallengerLoLGuides",
+  "kind": "tip",
+  "title": "Choisir un objet fort pendant sa construction",
+  "context": "Général, deux premiers objets",
+  "steps": [],
+  "fr": "Un bon premier objet a des composants utiles tout de suite et un vrai pic une fois fini. Au mid, Hextech Alternator est le composant à viser ; en jungle, Serrated Dirk est plus abordable que The Brutalizer.",
+  "en": "A good first item has components that help right away and a real spike on completion. Mid, Hextech Alternator is the component to aim for; in the jungle, Serrated Dirk is more affordable than The Brutalizer.",
+  "tags": [
+   "objets",
+   "tempo"
+  ],
+  "level": "mid",
+  "id": "38wx7KRNBEo-k4",
+  "titleEn": "Pick one strong item while building"
+ },
+ {
+  "video": "38wx7KRNBEo",
+  "channel": "SkillCappedChallengerLoLGuides",
+  "kind": "build",
+  "title": "Premiers objets forts pour chaque rôle",
+  "context": "Général, solo queue, premier objet",
+  "steps": [
+   "Top : Eclipse pour un bruiser à sorts, Trinity Force pour un bruiser à attaques, Spear of Shojin pour un bruiser qui veut des PV tôt",
+   "Jungle AD : Umbral Glaive, ou Profane Hydra pour nettoyer plus vite",
+   "Mid : Luden's Echo, Stormsurge ou Shadowflame",
+   "ADC critique : Hexoptics C44 ou Yun Tal Wildarrows",
+   "Support : Locket of the Iron Solari en tank, Echoes of Helia en enchanteur"
+  ],
+  "fr": "Des objets peu chers, ou avec de bons composants, pour peser sur la partie dès le premier achat.",
+  "en": "Items that are cheap or have good components, so you matter from the first purchase.",
+  "tags": [
+   "build",
+   "objets",
+   "rôles"
+  ],
+  "level": "mid",
+  "id": "38wx7KRNBEo-k5",
+  "titleEn": "Strong first items for each role"
+ },
+ {
+  "video": "38wx7KRNBEo",
+  "channel": "SkillCappedChallengerLoLGuides",
+  "kind": "tip",
+  "title": "ADC critique : éviter Kraken Slayer en premier",
+  "context": "ADC critique (Yunara, Tristana), solo queue",
+  "steps": [],
+  "fr": "Kraken Slayer retarde d'environ 8 minutes le palier de 75 % de critique et demande trois attaques de suite. Yun Tal Wildarrows ou Hexoptics C44 préparent bien mieux la suite. Garder Infinity Edge pour le troisième objet critique.",
+  "en": "Kraken Slayer delays the 75% crit mark by about 8 minutes and needs three attacks in a row. Yun Tal Wildarrows or Hexoptics C44 set you up far better. Save Infinity Edge for your third crit item.",
+  "tags": [
+   "adc",
+   "critique",
+   "objets"
+  ],
+  "level": "mid",
+  "id": "38wx7KRNBEo-k6",
+  "titleEn": "Crit ADC: avoid Kraken Slayer first"
+ },
+ {
+  "video": "38wx7KRNBEo",
+  "channel": "SkillCappedChallengerLoLGuides",
+  "kind": "reflex",
+  "title": "Armure adverse : Mortal Reminder ou Lord Dominik's Regards",
+  "context": "ADC critique, troisième ou quatrième objet",
+  "steps": [],
+  "fr": "Si les ennemis achètent de l'armure mais peu de PV, et qu'ils se soignent, prendre Mortal Reminder, moins cher. S'ils empilent les PV, prendre Lord Dominik's Regards.",
+  "en": "If enemies buy armor but little health, and they heal, take the cheaper Mortal Reminder. If they stack health, take Lord Dominik's Regards.",
+  "tags": [
+   "adc",
+   "pénétration",
+   "anti-soin"
+  ],
+  "level": "mid",
+  "id": "38wx7KRNBEo-k7",
+  "titleEn": "Enemy armor: Mortal Reminder or Lord Dominik's Regards"
+ },
+ {
+  "video": "38wx7KRNBEo",
+  "channel": "SkillCappedChallengerLoLGuides",
+  "kind": "tip",
+  "title": "Support : des objets utiles sans condition",
+  "context": "Support, solo queue, objets",
+  "steps": [],
+  "fr": "Mikael's Blessing suppose un ADC qui joue bien des combats lents. En solo queue, préférer des objets rentables tout seuls : Locket of the Iron Solari ou Knight's Vow en tank ; Echoes of Helia, Moonstone Renewer, Redemption ou Dawncore en enchanteur.",
+  "en": "Mikael's Blessing assumes an ADC who plays slow fights well. In solo queue, prefer items that work on their own: Locket of the Iron Solari or Knight's Vow on tanks; Echoes of Helia, Moonstone Renewer, Redemption or Dawncore on enchanters.",
+  "tags": [
+   "support",
+   "objets"
+  ],
+  "level": "mid",
+  "id": "38wx7KRNBEo-k8",
+  "titleEn": "Support: items that are useful unconditionally"
+ },
+ {
+  "video": "38wx7KRNBEo",
+  "channel": "SkillCappedChallengerLoLGuides",
+  "kind": "reflex",
+  "title": "Combat décisif en vue : acheter un élixir",
+  "context": "Général, fin de partie, Baron, Elder ou âme de dragon",
+  "steps": [],
+  "fr": "Quand un combat décisif arrive dans les 2 minutes, dépenser 500 or dans un élixir. Il dure 3 minutes et couvre donc le combat.",
+  "en": "When a deciding fight is within 2 minutes, spend 500 gold on an elixir. It lasts 3 minutes, so it covers the fight.",
+  "tags": [
+   "fin de partie",
+   "objectif",
+   "or"
+  ],
+  "level": "mid",
+  "id": "38wx7KRNBEo-k9",
+  "titleEn": "Decisive fight ahead: buy an elixir"
+ },
+ {
+  "video": "38wx7KRNBEo",
+  "channel": "SkillCappedChallengerLoLGuides",
+  "kind": "reflex",
+  "title": "Un ennemi trop fort : un seul objet défensif",
+  "context": "Général, milieu et fin de partie",
+  "steps": [],
+  "fr": "Si un adversaire a pris une grosse avance, ajouter un objet défensif : Zhonya's Hourglass ou Banshee's Veil en mage, Guardian Angel en ADC ou bruiser, Maw of Malmortius contre un carry AP.",
+  "en": "If one enemy is very fed, add one defensive item: Zhonya's Hourglass or Banshee's Veil on mages, Guardian Angel on ADCs or bruisers, Maw of Malmortius into an AP carry.",
+  "tags": [
+   "défense",
+   "objets"
+  ],
+  "level": "mid",
+  "id": "38wx7KRNBEo-k10",
+  "titleEn": "One enemy too strong: build just one defensive item"
+ },
+ {
+  "video": "yyLtwsZEw8Q",
+  "channel": "Komari",
+  "kind": "build",
+  "title": "Yasuo : Shieldbow et Infinity Edge par défaut",
+  "context": "Yasuo mid surtout, patch 16.19",
+  "steps": [
+   "Départ Doran's Bow, ou Doran's Shield pour plus de sécurité",
+   "Lethal Tempo dans presque toutes les parties",
+   "Berserker's Greaves",
+   "Immortal Shieldbow puis Infinity Edge : 100 % de critique en deux objets",
+   "Death's Dance en troisième dans la plupart des cas",
+   "Ensuite selon le besoin : Force of Nature ou Kaenic Rookern contre la magie, Guardian Angel, Lord Dominik's Regards ou Bloodthirster"
+  ],
+  "fr": "Le pic critique arrive en deux objets au lieu de trois. Le reste du build peut servir à survivre, ce dont un champion de mêlée a besoin.",
+  "en": "The crit spike comes at two items instead of three. The rest of the build can go into survival, which a melee champion needs.",
+  "tags": [
+   "build",
+   "mid",
+   "critique"
+  ],
+  "level": "mid",
+  "id": "yyLtwsZEw8Q-k1",
+  "titleEn": "Yasuo: Shieldbow and Infinity Edge by default"
+ },
+ {
+  "video": "yyLtwsZEw8Q",
+  "channel": "Komari",
+  "kind": "build",
+  "title": "Yasuo : Blade of the Ruined King dans les voies difficiles",
+  "context": "Yasuo top, ou mid contre Vex, patch 16.19 (partiel)",
+  "steps": [
+   "Repérer un matchup où il sera difficile de tuer",
+   "Blade of the Ruined King en premier pour tenir grâce au vol de vie",
+   "Immortal Shieldbow en deuxième",
+   "Le choisir aussi si l'adversaire de voie achète tôt de l'armure"
+  ],
+  "fr": "L'ancien build reste bon quand il faut survivre à la voie, notamment au top où beaucoup d'adversaires gagnent le duel brut.",
+  "en": "The old build is still good when you must survive lane, notably top where many opponents win the straight-up duel.",
+  "tags": [
+   "build",
+   "top",
+   "survie"
+  ],
+  "level": "mid",
+  "id": "yyLtwsZEw8Q-k2",
+  "titleEn": "Yasuo: Blade of the Ruined King in hard lanes"
+ },
+ {
+  "video": "yyLtwsZEw8Q",
+  "channel": "Komari",
+  "kind": "counter",
+  "title": "Yasuo contre une équipe qui empile l'armure",
+  "context": "Yasuo mid, patch 16.19",
+  "steps": [
+   "Compter les ennemis qui achètent de l'armure",
+   "S'ils sont plusieurs : Immortal Shieldbow puis Lord Dominik's Regards",
+   "S'il n'y a qu'un tank peu menaçant : garder Infinity Edge",
+   "Si ce tank est leur plus gros danger et que personne d'autre ne peut le tuer : Lord Dominik's Regards"
+  ],
+  "fr": "Un seul tank ne justifie pas la pénétration d'armure. Il faut plusieurs acheteurs d'armure, ou un tank qui doit absolument mourir.",
+  "en": "One tank alone doesn't justify armor penetration. You need several armor buyers, or a tank that absolutely must die.",
+  "tags": [
+   "counter",
+   "armure",
+   "objets"
+  ],
+  "level": "mid",
+  "id": "yyLtwsZEw8Q-k3",
+  "titleEn": "Yasuo against a team stacking armor"
+ },
+ {
+  "video": "yyLtwsZEw8Q",
+  "channel": "Komari",
+  "kind": "build",
+  "title": "Yasuo : Stormrazor contre une équipe à distance",
+  "context": "Yasuo, tous rôles, équipe sans projection facile, patch 16.19",
+  "steps": [
+   "Vérifier les deux conditions : ennemis surtout à distance, aucun allié avec une projection facile",
+   "Stormrazor en premier",
+   "Immortal Shieldbow en deuxième",
+   "Infinity Edge à la place si l'on est très en retard et qu'il faut des dégâts",
+   "Lord Dominik's Regards à la place si l'équipe à distance a aussi un tank"
+  ],
+  "fr": "La vitesse de Stormrazor remplace l'engagement qui manque à l'équipe et permet de coller aux cibles qui reculent.",
+  "en": "Stormrazor's speed replaces the engage your team lacks and lets you stick to targets that kite back.",
+  "tags": [
+   "build",
+   "mobilité",
+   "objets"
+  ],
+  "level": "mid",
+  "id": "yyLtwsZEw8Q-k4",
+  "titleEn": "Yasuo: Stormrazor against a ranged team"
+ },
+ {
+  "video": "yyLtwsZEw8Q",
+  "channel": "Komari",
+  "kind": "tip",
+  "title": "Yasuo top : pas de Shieldbow en premier",
+  "context": "Yasuo top, phase de voie, patch 16.19",
+  "steps": [],
+  "fr": "Shieldbow en premier compte sur la vitesse d'attaque des bottes améliorées par la quête du mid. Au top, elle manque et on se fait dominer : préférer Blade of the Ruined King ou Stormrazor. En bot, c'est jouable car on a le temps de farmer.",
+  "en": "Shieldbow first relies on the attack speed from boots upgraded by the mid quest. Top lacks it and you get bullied: prefer Blade of the Ruined King or Stormrazor. Bot can get away with it since you have time to farm.",
+  "tags": [
+   "top",
+   "vitesse d'attaque"
+  ],
+  "level": "mid",
+  "id": "yyLtwsZEw8Q-k5",
+  "titleEn": "Top Yasuo: no Shieldbow first"
+ },
+ {
+  "video": "yyLtwsZEw8Q",
+  "channel": "Komari",
+  "kind": "tip",
+  "title": "Yasuo contre Ekko : ne pas laisser cumuler son passif",
+  "context": "Yasuo mid contre Ekko, phase de voie",
+  "steps": [],
+  "fr": "Punir Ekko entre deux déclenchements de son passif : s'il en enchaîne plusieurs sans réponse, il peut tuer. Garder la vague près de soi et lui barrer l'accès aux sbires.",
+  "en": "Punish Ekko between passive procs: if he chains several unanswered, he can kill you. Keep the wave near you and deny him access to it.",
+  "tags": [
+   "matchup",
+   "mid",
+   "vague"
+  ],
+  "level": "mid",
+  "id": "yyLtwsZEw8Q-k6",
+  "titleEn": "Yasuo against Ekko: don't let his passive stack"
+ },
+ {
+  "video": "7yhnnhDkekU",
+  "channel": "retrad",
+  "kind": "build",
+  "title": "Riven : runes et départ",
+  "context": "Riven top, saison 2026",
+  "steps": [
+   "Conqueror en rune clé",
+   "Inspiration en secondaire : Jack of All Trades et Cash Back",
+   "Prendre Ignite : la quête du top donne une téléportation gratuite",
+   "Départ Doran's Blade, utile pour ses trois statistiques différentes",
+   "Bottes et Glowing Mote suffisent pour cinq cumuls de Jack of All Trades ; Pickaxe puis The Brutalizer marche aussi"
+  ],
+  "fr": "Jack of All Trades donne AD et accélération tôt, Cash Back rend de l'or à chaque objet terminé. Les pics de puissance arrivent plus vite.",
+  "en": "Jack of All Trades gives early AD and haste, Cash Back refunds gold on each finished item. Power spikes come sooner.",
+  "tags": [
+   "build",
+   "top",
+   "runes"
+  ],
+  "level": "mid",
+  "id": "7yhnnhDkekU-k1",
+  "titleEn": "Riven: runes and starting items"
+ },
+ {
+  "video": "7yhnnhDkekU",
+  "channel": "retrad",
+  "kind": "build",
+  "title": "Riven en avance : Axiom Arc, Endless Hunger, Death's Dance",
+  "context": "Riven top, partie où l'on obtient des éliminations, saison 2026",
+  "steps": [
+   "Axiom Arc en premier (2750 or)",
+   "Endless Hunger ensuite, jamais en premier car il dépend de l'AD des autres objets",
+   "Death's Dance",
+   "Ionian Boots of Lucidity, ou Gluttonous Greaves pour plus de soin",
+   "Serylda's Grudge en quatrième ou cinquième si l'on manque de pénétration d'armure"
+  ],
+  "fr": "Les trois objets récompensent la même chose : une élimination réduit l'attente du R, soigne et prolonge le combat.",
+  "en": "All three items reward the same thing: a takedown shortens R's cooldown, heals you and keeps the fight going.",
+  "tags": [
+   "build",
+   "top",
+   "snowball"
+  ],
+  "level": "mid",
+  "id": "7yhnnhDkekU-k2",
+  "titleEn": "Riven ahead: Axiom Arc, Endless Hunger, Death's Dance"
+ },
+ {
+  "video": "7yhnnhDkekU",
+  "channel": "retrad",
+  "kind": "build",
+  "title": "Riven sans avance : partir sur Eclipse",
+  "context": "Riven top, partie difficile, saison 2026 (partiel)",
+  "steps": [
+   "Eclipse en premier pour les échanges et le bouclier",
+   "Face à des tanks : Black Cleaver ensuite, surtout si l'équipe fait des dégâts physiques",
+   "Éviter Endless Hunger tant que les éliminations ne viennent pas"
+  ],
+  "fr": "Eclipse convient à presque toutes les parties et évite de mourir d'un seul enchaînement. La létalité ne suffit pas contre une équipe très résistante.",
+  "en": "Eclipse fits almost every game and keeps you from being burst. Lethality isn't enough into a very tanky team.",
+  "tags": [
+   "build",
+   "top",
+   "tank"
+  ],
+  "level": "mid",
+  "id": "7yhnnhDkekU-k3",
+  "titleEn": "Riven behind: start with Eclipse"
+ },
+ {
+  "video": "7yhnnhDkekU",
+  "channel": "retrad",
+  "kind": "counter",
+  "title": "Riven contre Renekton ou Sett",
+  "context": "Riven top, matchup très difficile",
+  "steps": [
+   "Abandonner les runes secondaires d'Inspiration",
+   "Prendre une page plus solide avec Bone Plating",
+   "Envisager les PV fixes dans les éclats",
+   "Chercher d'abord à survivre du niveau 1 au niveau 6"
+  ],
+  "fr": "Dans ces matchups, l'économie des runes ne sert à rien si l'on meurt au premier échange.",
+  "en": "In these matchups, economy runes are worthless if you die in the first trade.",
+  "tags": [
+   "counter",
+   "top",
+   "runes"
+  ],
+  "level": "mid",
+  "id": "7yhnnhDkekU-k4",
+  "titleEn": "Riven against Renekton or Sett"
+ },
+ {
+  "video": "7yhnnhDkekU",
+  "channel": "retrad",
+  "kind": "plan",
+  "title": "Riven contre un tank : contourner la voie",
+  "context": "Riven top, contre un tank",
+  "steps": [
+   "Garder le build létalité",
+   "Nettoyer vite les vagues, y compris derrière les tours ennemies",
+   "Partir en déplacement sur la carte",
+   "Chercher les éliminations ailleurs que sur le tank"
+  ],
+  "fr": "Le duel contre un tank est presque perdu d'avance. Vider les vagues puis agir ailleurs garde Riven utile.",
+  "en": "The duel into a tank is close to unwinnable. Clearing waves and acting elsewhere keeps Riven useful.",
+  "tags": [
+   "plan",
+   "top",
+   "roam"
+  ],
+  "level": "mid",
+  "id": "7yhnnhDkekU-k5",
+  "titleEn": "Riven against a tank: bypass the lane"
+ },
+ {
+  "video": "7yhnnhDkekU",
+  "channel": "retrad",
+  "kind": "tip",
+  "title": "Top : finir sa quête de rôle en premier",
+  "context": "Top, phase de voie, saison 2026",
+  "steps": [],
+  "fr": "La quête avance en restant dans sa voie, avec les sbires, les plaques et les éliminations. Le premier à la finir gagne plus d'expérience et une téléportation à jouer en bot : trop se déplacer la retarde.",
+  "en": "The quest progresses by staying in lane, with minions, plates and kills. Whoever finishes first gains more experience and a teleport to use bot: roaming too much delays it.",
+  "tags": [
+   "quête",
+   "top",
+   "téléportation"
+  ],
+  "level": "low",
+  "id": "7yhnnhDkekU-k6",
+  "titleEn": "Top: finish your role quest first"
+ },
+ {
+  "video": "82XLb0u821I",
+  "channel": "WayOfTheTempest",
+  "kind": "build",
+  "title": "Locke contre une équipe fragile",
+  "context": "Locke mid, avant sa sortie (serveur de test), avis provisoire",
+  "steps": [
+   "Runes : Electrocute, Sudden Impact, Deep Ward ou Grisly Mementos, puis Relentless Hunter ou Ultimate Hunter",
+   "Runes secondaires : Cut Down et Presence of Mind",
+   "Prendre Ignite",
+   "Sorcerer's Shoes et Lich Bane",
+   "Shadowflame, Rabadon's Deathcap, Void Staff",
+   "Finir par Zhonya's Hourglass ou Banshee's Veil"
+  ],
+  "fr": "Un build de dégâts instantanés. L'AP renforce aussi le soin du Z, donc Locke gagne en solidité en achetant de la puissance.",
+  "en": "A burst build. AP also boosts W's healing, so Locke gets sturdier by buying power.",
+  "tags": [
+   "build",
+   "mid",
+   "assassin"
+  ],
+  "level": "mid",
+  "id": "82XLb0u821I-k1",
+  "titleEn": "Locke against a squishy team"
+ },
+ {
+  "video": "82XLb0u821I",
+  "channel": "WayOfTheTempest",
+  "kind": "build",
+  "title": "Locke contre des bruisers ou des tanks",
+  "context": "Locke mid, avant sa sortie (serveur de test), peu testé",
+  "steps": [
+   "Runes : Conqueror, Presence of Mind, Legend: Alacrity, Cut Down",
+   "Sudden Impact en secondaire",
+   "Éclats : vitesse d'attaque et PV",
+   "Remplacer Lich Bane par Dusk and Dawn",
+   "Garder ensuite la même suite d'objets que dans le build classique"
+  ],
+  "fr": "Conqueror et la vitesse d'attaque profitent aux combats longs. L'auteur de ce conseil le dit lui-même peu éprouvé : à tester avant de le jouer en classé.",
+  "en": "Conqueror and attack speed help in long fights. By its own author's account it is barely tested, so try it before ranked.",
+  "tags": [
+   "build",
+   "mid",
+   "conqueror"
+  ],
+  "level": "mid",
+  "id": "82XLb0u821I-k2",
+  "titleEn": "Locke against bruisers or tanks"
+ },
+ {
+  "video": "82XLb0u821I",
+  "channel": "WayOfTheTempest",
+  "kind": "build",
+  "title": "Locke : ordre des compétences",
+  "context": "Locke mid, avant sa sortie (serveur de test)",
+  "steps": [
+   "Monter le R dès que possible",
+   "Maxer le A en premier : c'est l'essentiel des dégâts",
+   "Maxer le Z en deuxième : délai plus court et plus de soin, surtout contre les champions à distance",
+   "Préférer le E en deuxième seulement en avance et contre un champion de mêlée"
+  ],
+  "fr": "Le Z gagne beaucoup plus par niveau que le E, dont le délai ne baisse pas.",
+  "en": "W gains far more per rank than E, whose cooldown doesn't go down.",
+  "tags": [
+   "compétences",
+   "mid"
+  ],
+  "level": "mid",
+  "id": "82XLb0u821I-k3",
+  "titleEn": "Locke: skill order"
+ },
+ {
+  "video": "82XLb0u821I",
+  "channel": "WayOfTheTempest",
+  "kind": "plan",
+  "title": "Locke : du niveau 1 aux déplacements",
+  "context": "Locke mid, début de partie, avant sa sortie (serveur de test)",
+  "steps": [
+   "Éviter de perdre des PV au niveau 1",
+   "Dès le niveau 2, toucher un A puis entrer avec le E pour un gros échange",
+   "Contre un champion fort très tôt comme Yasuo, attendre le niveau 3 pour garder une sortie",
+   "Au niveau 6, pousser la vague puis partir sur les voies latérales",
+   "Ouvrir la plongée avec le R sur une cible affaiblie, puis ressortir"
+  ],
+  "fr": "Locke doit sortir de la voie avec de l'avance. Le niveau 6 ouvre la période où ses déplacements pèsent le plus.",
+  "en": "Locke needs to leave lane ahead. Level 6 opens the window where his roams hit hardest.",
+  "tags": [
+   "plan",
+   "mid",
+   "roam"
+  ],
+  "level": "mid",
+  "id": "82XLb0u821I-k4",
+  "titleEn": "Locke: from level 1 to movement"
+ },
+ {
+  "video": "82XLb0u821I",
+  "channel": "WayOfTheTempest",
+  "kind": "tip",
+  "title": "Locke : faire dépenser les ruées avant le R",
+  "context": "Locke, combats, avant sa sortie (serveur de test)",
+  "steps": [],
+  "fr": "La zone du R s'évite avec une ruée ou un Flash. Attaquer d'abord avec le A et le E pour forcer ces sorts, puis lancer le R.",
+  "en": "R's zone can be escaped with a dash or Flash. Go in with Q and E first to draw those out, then cast R.",
+  "tags": [
+   "mécanique",
+   "ultime"
+  ],
+  "level": "mid",
+  "id": "82XLb0u821I-k5",
+  "titleEn": "Locke: make them waste dashes before R"
+ },
+ {
+  "video": "82XLb0u821I",
+  "channel": "WayOfTheTempest",
+  "kind": "tip",
+  "title": "Locke : ramasser le R après une exécution",
+  "context": "Locke, combats, avant sa sortie (serveur de test)",
+  "steps": [],
+  "fr": "Après une exécution, marcher sur l'objet laissé au sol. Le délai du R baisse d'environ 20 secondes et la prochaine exécution est plus forte.",
+  "en": "After an execute, walk over the pickup left on the ground. R's cooldown drops by about 20 seconds and the next execute is stronger.",
+  "tags": [
+   "mécanique",
+   "ultime"
+  ],
+  "level": "low",
+  "id": "82XLb0u821I-k6",
+  "titleEn": "Locke: pick up R after an execute"
+ },
+ {
+  "video": "82XLb0u821I",
+  "channel": "WayOfTheTempest",
+  "kind": "tip",
+  "title": "Locke : nettoyer une vague",
+  "context": "Locke mid, phase de voie, avant sa sortie (serveur de test)",
+  "steps": [],
+  "fr": "Attendre que la vague soit complète et alignée, la traverser avec le A, puis poser la première partie du E sur un groupe de sbires et la seconde sur l'autre. La seconde fait plus de dégâts : la garder de préférence pour les sbires de mêlée.",
+  "en": "Wait until the whole wave lines up, fire Q through it, then use E's first part on one group of minions and the second on the other. The second hits harder, so ideally save it for the melee minions.",
+  "tags": [
+   "vague",
+   "mid"
+  ],
+  "level": "mid",
+  "id": "82XLb0u821I-k7",
+  "titleEn": "Locke: clear a wave"
+ },
+ {
+  "video": "LG57t6hIj4c",
+  "channel": "xPugsly",
+  "kind": "build",
+  "title": "Gnar : le build principal",
+  "context": "Gnar top, saison 16",
+  "steps": [
+   "Départ Doran's Helm dans la plupart des matchups",
+   "Bottes améliorées tôt : surtout Plated Steelcaps, sinon Mercury's Treads",
+   "Trinity Force, en commençant par Phage",
+   "Sterak's Gage ou Black Cleaver en deuxième et troisième",
+   "Wit's End contre la magie, Randuin's Omen contre les dégâts physiques et le critique"
+  ],
+  "fr": "Black Cleaver passe avant si les alliés profitent de la réduction d'armure. Sterak's Gage passe avant face aux assassins ou aux mages.",
+  "en": "Black Cleaver comes first if allies benefit from armor shred. Sterak's Gage comes first into assassins or mages.",
+  "tags": [
+   "build",
+   "top",
+   "objets"
+  ],
+  "level": "mid",
+  "id": "LG57t6hIj4c-k1",
+  "titleEn": "Gnar: the main build"
+ },
+ {
+  "video": "LG57t6hIj4c",
+  "channel": "xPugsly",
+  "kind": "build",
+  "title": "Gnar : runes Fleet Footwork",
+  "context": "Gnar top, saison 16",
+  "steps": [
+   "Fleet Footwork, Absorb Life, Legend: Alacrity, Cut Down",
+   "Secondaire Résolution : Bone Plating et Overgrowth",
+   "Second Wind à la place de Bone Plating contre un harcèlement constant comme Gangplank",
+   "Éclats : vitesse d'attaque, force adaptative, PV fixes",
+   "Lethal Tempo à la place si l'équipe adverse a beaucoup de bruisers ou de tanks"
+  ],
+  "fr": "Une page sûre pour la voie, car mini Gnar a peu de PV au début. Absorb Life est plus fiable que Triumph au top, où l'on participe à moins d'éliminations.",
+  "en": "A safe laning page, since mini Gnar has low early health. Absorb Life is more reliable than Triumph top, where you join fewer takedowns.",
+  "tags": [
+   "build",
+   "top",
+   "runes"
+  ],
+  "level": "mid",
+  "id": "LG57t6hIj4c-k2",
+  "titleEn": "Gnar: Fleet Footwork runes"
+ },
+ {
+  "video": "LG57t6hIj4c",
+  "channel": "xPugsly",
+  "kind": "build",
+  "title": "Gnar : le premier retour à la base",
+  "context": "Gnar top, premier retour, saison 16",
+  "steps": [
+   "Avec environ 450 or : bottes simples et Refillable Potion",
+   "Avec plus d'or : bottes, Cloth Armor ou Null-Magic Mantle, et Ruby Crystal",
+   "Terminer les bottes améliorées",
+   "Commencer Trinity Force par Phage, garder Sheen pour la fin",
+   "Prendre Cull si la voie permet de farmer tranquillement"
+  ],
+  "fr": "L'idée est de devenir solide vite. Phage apporte PV et vitesse, bien plus utiles tôt que Sheen.",
+  "en": "The idea is to get sturdy fast. Phage brings health and speed, far more useful early than Sheen.",
+  "tags": [
+   "build",
+   "top",
+   "premier retour"
+  ],
+  "level": "mid",
+  "id": "LG57t6hIj4c-k3",
+  "titleEn": "Gnar: the first back"
+ },
+ {
+  "video": "LG57t6hIj4c",
+  "channel": "xPugsly",
+  "kind": "counter",
+  "title": "Gnar : objets selon l'adversaire",
+  "context": "Gnar top, milieu et fin de partie, saison 16",
+  "steps": [
+   "Tank ou champion à beaucoup de PV comme Dr. Mundo ou Yorick : Blade of the Ruined King, en acceptant d'être fragile",
+   "Un sort précis à éviter comme le R de Karthus : Zhonya's Hourglass",
+   "Beaucoup de soins : Bramble Vest de préférence",
+   "Beaucoup de boucliers et personne d'autre pour s'en charger : Serpent's Fang",
+   "Support enchanteur allié : Spirit Visage, idéalement avec Sterak's Gage"
+  ],
+  "fr": "Après Trinity Force, chaque objet doit répondre à un problème précis de la partie.",
+  "en": "After Trinity Force, each item should answer a specific problem in the game.",
+  "tags": [
+   "counter",
+   "top",
+   "objets"
+  ],
+  "level": "mid",
+  "id": "LG57t6hIj4c-k4",
+  "titleEn": "Gnar: items depending on the opponent"
+ },
+ {
+  "video": "LG57t6hIj4c",
+  "channel": "xPugsly",
+  "kind": "plan",
+  "title": "Gnar : arriver aux objectifs avec la rage presque pleine",
+  "context": "Gnar top, milieu et fin de partie",
+  "steps": [
+   "Rentrer à la base 45 à 60 secondes avant l'objectif",
+   "Rejoindre la zone sans passer dans la vision adverse",
+   "Frapper des camps en chemin pour monter la rage entre 80 et 90",
+   "Être en place 10 à 15 secondes avant l'apparition",
+   "Surgir, se transformer et lancer le R contre un mur"
+  ],
+  "fr": "Mega Gnar décide des combats d'équipe. Arriver en mini Gnar sans rage, c'est risquer de mourir avant la transformation.",
+  "en": "Mega Gnar decides teamfights. Showing up as mini Gnar without rage risks dying before you transform.",
+  "tags": [
+   "plan",
+   "rage",
+   "objectif"
+  ],
+  "level": "mid",
+  "id": "LG57t6hIj4c-k5",
+  "titleEn": "Gnar: reach objectives with nearly full rage"
+ },
+ {
+  "video": "LG57t6hIj4c",
+  "channel": "xPugsly",
+  "kind": "plan",
+  "title": "Geler la vague au top",
+  "context": "Top, phase de voie, utile surtout à partir d'Émeraude",
+  "steps": [
+   "Laisser la vague avancer vers soi",
+   "Garder un peu plus de sbires ennemis que d'alliés, environ quatre",
+   "Si la vague est trop grosse, la réduire légèrement",
+   "Donner seulement les derniers coups, devant sa tour",
+   "Relâcher le gel si l'adversaire quitte la voie : pousser et prendre des plaques"
+  ],
+  "fr": "Une vague gelée près de sa tour protège des ganks et prive l'adversaire de sbires, surtout s'il a dû rentrer.",
+  "en": "A wave frozen near your turret protects you from ganks and denies the opponent minions, especially if they had to recall.",
+  "tags": [
+   "vague",
+   "gel",
+   "top"
+  ],
+  "level": "mid",
+  "id": "LG57t6hIj4c-k6",
+  "titleEn": "Freeze the wave in top lane"
+ },
+ {
+  "video": "LG57t6hIj4c",
+  "channel": "xPugsly",
+  "kind": "tip",
+  "title": "Gnar : une attaque entre chaque sort",
+  "context": "Mega Gnar, combos",
+  "steps": [],
+  "fr": "Les délais de Mega Gnar sont courts : placer une attaque de base entre tous les sorts, quel que soit l'ordre. Travailler les annulations d'animation seulement ensuite.",
+  "en": "Mega Gnar's cooldowns are short: weave a basic attack between every ability, whatever the order. Only then work on animation cancels.",
+  "tags": [
+   "mécanique",
+   "combo"
+  ],
+  "level": "low",
+  "id": "LG57t6hIj4c-k7",
+  "titleEn": "Gnar: one attack between each spell"
+ },
+ {
+  "video": "LG57t6hIj4c",
+  "channel": "xPugsly",
+  "kind": "tip",
+  "title": "Gnar : accepter d'être mené en voie",
+  "context": "Gnar top, matchup difficile",
+  "steps": [],
+  "fr": "Être derrière de 30 ou 40 sbires n'est pas grave. Farmer de loin avec le A sans mourir : un bon R en combat d'équipe suffit à rester utile.",
+  "en": "Being 30 or 40 minions down is fine. Farm from range with Q without dying: one good teamfight R is enough to stay useful.",
+  "tags": [
+   "mentalité",
+   "top",
+   "weak side"
+  ],
+  "level": "low",
+  "id": "LG57t6hIj4c-k8",
+  "titleEn": "Gnar: accept being behind in lane"
+ },
+ {
+  "video": "LG57t6hIj4c",
+  "channel": "xPugsly",
+  "kind": "tip",
+  "title": "Gnar : comparer les délais avant d'utiliser le E",
+  "context": "Gnar top, phase de voie",
+  "steps": [],
+  "fr": "Au niveau 1, le E de Gnar a un délai d'un peu plus de 20 secondes, plus long que les ruées de Renekton, Jax ou Camille. Retenir leurs délais pour savoir quand avancer.",
+  "en": "At level 1, Gnar's E has a cooldown of a bit over 20 seconds, longer than the dashes of Renekton, Jax or Camille. Learn theirs to know when to step up.",
+  "tags": [
+   "matchup",
+   "délais",
+   "top"
+  ],
+  "level": "mid",
+  "id": "LG57t6hIj4c-k9",
+  "titleEn": "Gnar: compare cooldowns before using E"
+ },
+ {
+  "video": "mW2sORKTNVc",
+  "channel": "SawyerJungle",
+  "kind": "build",
+  "title": "Rengar jungle : létalité puis critique",
+  "context": "Rengar jungle, saison 16",
+  "steps": [
+   "Runes : Conqueror, Triumph, Legend: Alacrity, Cut Down, Sudden Impact, Ultimate Hunter",
+   "Umbral Glaive en premier",
+   "Profane Hydra en deuxième pour la vitesse de nettoyage",
+   "Ionian Boots of Lucidity",
+   "Edge of Night en troisième, plus sûr que Lord Dominik's Regards",
+   "Mortal Reminder contre les soins, puis Infinity Edge",
+   "Maxer le A"
+  ],
+  "fr": "Umbral Glaive aide à passer sans être vu, Profane Hydra accélère les camps. Le A renforcé est un critique garanti, d'où Infinity Edge à la fin.",
+  "en": "Umbral Glaive helps you move unseen, Profane Hydra speeds up camps. Empowered Q always crits, hence Infinity Edge at the end.",
+  "tags": [
+   "build",
+   "jungle",
+   "assassin"
+  ],
+  "level": "mid",
+  "id": "mW2sORKTNVc-k1",
+  "titleEn": "Jungle Rengar: lethality then crit"
+ },
+ {
+  "video": "mW2sORKTNVc",
+  "channel": "SawyerJungle",
+  "kind": "plan",
+  "title": "Rengar : la boucle camps, ultime, camps",
+  "context": "Rengar jungle, début et milieu de partie",
+  "steps": [
+   "Nettoyer tous les camps sans en sauter",
+   "Garder quatre charges de férocité avant d'entrer en rivière",
+   "Lancer le R sur une cible isolée dès qu'il est prêt",
+   "Quitter la zone aussitôt après l'élimination",
+   "Reprendre les camps jusqu'au retour du R"
+  ],
+  "fr": "Rengar avance quand il alterne farm et R. Traîner en rivière sans R fait perdre l'avance gagnée.",
+  "en": "Rengar gets ahead by alternating farm and R. Lingering in the river without R wastes the lead.",
+  "tags": [
+   "plan",
+   "jungle",
+   "tempo"
+  ],
+  "level": "low",
+  "id": "mW2sORKTNVc-k2",
+  "titleEn": "Rengar: the camps, ultimate, camps loop"
+ },
+ {
+  "video": "mW2sORKTNVc",
+  "channel": "SawyerJungle",
+  "kind": "tip",
+  "title": "Rengar : lancer le R depuis le côté",
+  "context": "Rengar, ganks et combats",
+  "steps": [],
+  "fr": "La cible voit une marque quand le R approche. Arriver par le côté ou la rivière, et quand elle est déjà engagée, plutôt que de courir derrière elle vers sa tour.",
+  "en": "The target sees a mark as R approaches. Come from the side or river, once they are already committed, rather than chasing them toward their turret.",
+  "tags": [
+   "ultime",
+   "gank"
+  ],
+  "level": "mid",
+  "id": "mW2sORKTNVc-k3",
+  "titleEn": "Rengar: cast R from the side"
+ },
+ {
+  "video": "mW2sORKTNVc",
+  "channel": "SawyerJungle",
+  "kind": "tip",
+  "title": "Rengar : ne pas perdre les charges de férocité",
+  "context": "Rengar jungle, déplacements",
+  "steps": [],
+  "fr": "Frapper une balise, une plante, un camp ou une tour entretient la férocité. Arriver avec le maximum de charges donne tout de suite un sort renforcé.",
+  "en": "Hitting a ward, plant, camp or turret keeps ferocity up. Arriving at max stacks gives you an empowered ability right away.",
+  "tags": [
+   "mécanique",
+   "ressource"
+  ],
+  "level": "mid",
+  "id": "mW2sORKTNVc-k4",
+  "titleEn": "Rengar: don't lose your ferocity stacks"
+ },
+ {
+  "video": "mW2sORKTNVc",
+  "channel": "SawyerJungle",
+  "kind": "reflex",
+  "title": "Rengar : utiliser le E renforcé contre une cible qui fuit",
+  "context": "Rengar, combats en rivière ou en voie",
+  "steps": [],
+  "fr": "Si la cible peut s'enfuir, sauter dessus et utiliser la férocité sur le E pour l'immobiliser. Laisser ensuite les alliés aider à finir.",
+  "en": "If the target can run, jump on them and spend ferocity on E to root them. Then let allies help finish.",
+  "tags": [
+   "combo",
+   "contrôle"
+  ],
+  "level": "mid",
+  "id": "mW2sORKTNVc-k5",
+  "titleEn": "Rengar: use the empowered E against a fleeing target"
+ },
+ {
+  "video": "mW2sORKTNVc",
+  "channel": "SawyerJungle",
+  "kind": "tip",
+  "title": "Assassin en jungle : punir une erreur, ne pas forcer",
+  "context": "Rengar et assassins, jungle",
+  "steps": [],
+  "fr": "Foncer de face sur un ennemi plus solide mène à la mort. Attendre dans l'ombre qu'il s'isole, dépense ses sorts ou s'engage sur un allié.",
+  "en": "Running head-on at a sturdier enemy gets you killed. Wait in the fog until they are isolated, spend their abilities or commit onto an ally.",
+  "tags": [
+   "assassin",
+   "patience"
+  ],
+  "level": "low",
+  "id": "mW2sORKTNVc-k6",
+  "titleEn": "Jungle assassin: punish a mistake, don't force it"
+ },
+ {
+  "video": "mW2sORKTNVc",
+  "channel": "SawyerJungle",
+  "kind": "plan",
+  "title": "Rengar en fin de partie : chercher une prise puis finir",
+  "context": "Rengar jungle, fin de partie, objets terminés",
+  "steps": [
+   "Comprendre que farmer n'apporte presque plus rien",
+   "Entrer dans la jungle adverse avec Umbral Glaive",
+   "Utiliser le R pour repérer une cible seule",
+   "L'éliminer puis enchaîner sur le Baron",
+   "Si les ennemis sont loin de leur base et qu'une voie est ouverte, tenter le Nexus avec le R"
+  ],
+  "fr": "Plus la partie dure, plus les ennemis achètent de quoi survivre. Il faut convertir une prise en Baron ou finir par surprise.",
+  "en": "The longer the game goes, the more survivability enemies buy. Turn a pick into Baron, or end by surprise.",
+  "tags": [
+   "fin de partie",
+   "baron",
+   "backdoor"
+  ],
+  "level": "mid",
+  "id": "mW2sORKTNVc-k7",
+  "titleEn": "Late-game Rengar: look for a pick then finish"
+ },
+ {
+  "video": "XtBarve5uOM",
+  "channel": "SawyerJungle",
+  "kind": "build",
+  "title": "Vi jungle : Trinity Force et Black Cleaver",
+  "context": "Vi jungle, saison 16",
+  "steps": [
+   "Runes : Conqueror, Triumph, Legend: Haste, Coup de Grace, Magical Footwear, Cosmic Insight",
+   "Commencer par le Z",
+   "Trinity Force en premier, via Sheen",
+   "Black Cleaver en deuxième, ou Sundered Sky",
+   "Guardian Angel en troisième",
+   "Sterak's Gage ensuite",
+   "Mercury's Treads tard, si nécessaire"
+  ],
+  "fr": "Trinity Force accélère les camps et les dégâts, Black Cleaver aide toute l'équipe, Guardian Angel permet d'engager sans crainte.",
+  "en": "Trinity Force speeds up camps and damage, Black Cleaver helps the whole team, Guardian Angel lets you engage fearlessly.",
+  "tags": [
+   "build",
+   "jungle",
+   "bruiser"
+  ],
+  "level": "low",
+  "id": "XtBarve5uOM-k1",
+  "titleEn": "Jungle Vi: Trinity Force and Black Cleaver"
+ },
+ {
+  "video": "XtBarve5uOM",
+  "channel": "SawyerJungle",
+  "kind": "build",
+  "title": "Vi : ordre des compétences",
+  "context": "Vi jungle, saison 16",
+  "steps": [
+   "Z au niveau 1, E au niveau 2",
+   "Maxer le A en premier",
+   "Maxer le E en deuxième, surtout contre des cibles fragiles",
+   "Prendre le R aux niveaux 6, 11 et 16"
+  ],
+  "fr": "Le Z assure la vitesse de nettoyage au départ, le A fait le gros des dégâts et le E renforce ensuite les dégâts instantanés.",
+  "en": "W handles early clear speed, Q does the bulk of the damage and E then adds burst.",
+  "tags": [
+   "compétences",
+   "jungle"
+  ],
+  "level": "low",
+  "id": "XtBarve5uOM-k2",
+  "titleEn": "Vi: skill order"
+ },
+ {
+  "video": "XtBarve5uOM",
+  "channel": "SawyerJungle",
+  "kind": "plan",
+  "title": "Vi : farmer jusqu'au niveau 6 puis attaquer",
+  "context": "Vi jungle, début de partie",
+  "steps": [
+   "Nettoyer du haut vers le bas en gardant Châtiment pour le carapateur",
+   "Rentrer si aucun gank n'est facile",
+   "Au deuxième tour, viser le carapateur et les camps adverses laissés libres",
+   "Atteindre le niveau 6 sur un nettoyage complet",
+   "Utiliser le R sur une voie proche, puis prendre le dragon"
+  ],
+  "fr": "Rien n'oblige à agir au premier tour. L'avance en niveau sur un jungler qui gank sans cesse finit par décider des combats.",
+  "en": "Nothing has to happen on the first clear. A level lead over a jungler who keeps ganking ends up deciding fights.",
+  "tags": [
+   "plan",
+   "jungle",
+   "tempo"
+  ],
+  "level": "low",
+  "id": "XtBarve5uOM-k3",
+  "titleEn": "Vi: farm until level 6 then attack"
+ },
+ {
+  "video": "XtBarve5uOM",
+  "channel": "SawyerJungle",
+  "kind": "tip",
+  "title": "Vi : garder le A pour après le R",
+  "context": "Vi, combats et ganks, niveau 6 et plus",
+  "steps": [],
+  "fr": "Engager avec le R en gardant le A, puis lancer le A dès l'atterrissage. La cible enchaîne deux contrôles sans vraie réponse.",
+  "en": "Engage with R while holding Q, then cast Q as soon as you land. The target eats two crowd controls in a row with little answer.",
+  "tags": [
+   "combo",
+   "contrôle"
+  ],
+  "level": "mid",
+  "id": "XtBarve5uOM-k4",
+  "titleEn": "Vi: save Q for after R"
+ },
+ {
+  "video": "XtBarve5uOM",
+  "channel": "SawyerJungle",
+  "kind": "plan",
+  "title": "Vi quand les alliés perdent leurs voies",
+  "context": "Vi jungle, milieu de partie, équipe en retard",
+  "steps": [
+   "Ne pas courir sauver les voies perdues",
+   "Farmer tous les camps disponibles",
+   "Éviter les combats à un objet contre des ennemis plus avancés",
+   "Se battre au pic de deux objets, près de son équipe",
+   "Reprendre le farm et viser le troisième objet avant l'adversaire"
+  ],
+  "fr": "Se battre au bon pic d'objets renverse une partie mal partie. Combattre trop tôt aggrave seulement le retard.",
+  "en": "Fighting on the right item spike turns a bad game around. Fighting too early only deepens the deficit.",
+  "tags": [
+   "plan",
+   "jungle",
+   "retour"
+  ],
+  "level": "mid",
+  "id": "XtBarve5uOM-k5",
+  "titleEn": "Vi when allies lose their lanes"
+ },
+ {
+  "video": "XtBarve5uOM",
+  "channel": "SawyerJungle",
+  "kind": "plan",
+  "title": "Vi avec Guardian Angel : ouvrir le combat",
+  "context": "Vi jungle, milieu et fin de partie",
+  "steps": [
+   "Attendre que Guardian Angel et le R soient prêts",
+   "Entrer par le côté sur un carry",
+   "Absorber les sorts adverses, quitte à déclencher la résurrection",
+   "Laisser les alliés arriver et finir",
+   "Prendre le Baron juste après le combat gagné"
+  ],
+  "fr": "La résurrection laisse le temps aux carrys d'arriver. Vi perd de la force tard : il faut convertir les combats gagnés en Baron.",
+  "en": "The revive buys time for your carries to arrive. Vi falls off late, so turn won fights into Baron.",
+  "tags": [
+   "engage",
+   "baron",
+   "objets"
+  ],
+  "level": "mid",
+  "id": "XtBarve5uOM-k6",
+  "titleEn": "Vi with Guardian Angel: start the fight"
+ },
+ {
+  "video": "XtBarve5uOM",
+  "channel": "SawyerJungle",
+  "kind": "tip",
+  "title": "Vi : obtenir deux boucliers par camp",
+  "context": "Vi jungle, nettoyage",
+  "steps": [],
+  "fr": "Déclencher le bouclier du passif avec un sort, puis continuer à attaquer : chaque série de trois coups du Z réduit son délai. Le E déclenche ensuite un second bouclier.",
+  "en": "Trigger the passive shield with an ability, then keep attacking: every three-hit W proc cuts its cooldown. E then triggers a second shield.",
+  "tags": [
+   "mécanique",
+   "nettoyage"
+  ],
+  "level": "mid",
+  "id": "XtBarve5uOM-k7",
+  "titleEn": "Vi: get two shields per camp"
+ },
+ {
+  "video": "mcvkV235LZI",
+  "channel": "Armasot",
+  "kind": "build",
+  "title": "Yunara : départ, bottes et ordre des sorts",
+  "context": "Yunara ADC, saison 16",
+  "steps": [
+   "Départ Doran's Blade, ou une option plus défensive en voie difficile",
+   "Maxer A, puis Z, puis E",
+   "Gluttonous Greaves dans environ 90 % des parties",
+   "Si les premiers retours donnent de gros composants, garder les bottes simples puis prendre Plated Steelcaps contre une équipe très AD"
+  ],
+  "fr": "Trois ou quatre points dans le Z suffisent à nettoyer les vagues sans Runaan's Hurricane, et donc à se déplacer plus tôt.",
+  "en": "Three or four points in W are enough to clear waves without Runaan's Hurricane, so you can rotate sooner.",
+  "tags": [
+   "build",
+   "adc",
+   "compétences"
+  ],
+  "level": "mid",
+  "id": "mcvkV235LZI-k1",
+  "titleEn": "Yunara: start, boots and skill order"
+ },
+ {
+  "video": "mcvkV235LZI",
+  "channel": "Armasot",
+  "kind": "build",
+  "title": "Yunara : Kraken Slayer et Phantom Dancer",
+  "context": "Yunara ADC, partie rapide, peu de gros PV en face, saison 16 (partiel)",
+  "steps": [
+   "Kraken Slayer en premier",
+   "Phantom Dancer en deuxième, avec le Z maxé en deuxième",
+   "Profiter de ce pic peu cher pour prendre l'avantage",
+   "Compléter avec des objets critiques",
+   "Finir la partie avant que les dégâts ne baissent"
+  ],
+  "fr": "Kraken Slayer seul est faible, mais la vitesse d'attaque de Phantom Dancer le rend rentable. Il perd de sa valeur en fin de partie.",
+  "en": "Kraken Slayer alone is weak, but Phantom Dancer's attack speed makes it pay off. It loses value late.",
+  "tags": [
+   "build",
+   "adc",
+   "snowball"
+  ],
+  "level": "mid",
+  "id": "mcvkV235LZI-k2",
+  "titleEn": "Yunara: Kraken Slayer and Phantom Dancer"
+ },
+ {
+  "video": "mcvkV235LZI",
+  "channel": "Armasot",
+  "kind": "counter",
+  "title": "Yunara contre plusieurs champions à gros PV",
+  "context": "Yunara ADC, combats longs, saison 16",
+  "steps": [
+   "Hexoptics C44 en premier",
+   "Runaan's Hurricane pour les combats de groupe, ou Phantom Dancer pour une seule cible",
+   "Infinity Edge en troisième",
+   "Lord Dominik's Regards en quatrième",
+   "Garder les ennemis à distance maximale avec le ralentissement du Z"
+  ],
+  "fr": "Hexoptics C44 renforce chaque objet acheté ensuite. Ne pas avancer la pénétration d'armure en troisième : l'AD manque encore.",
+  "en": "Hexoptics C44 strengthens every item bought after it. Don't move armor penetration up to third: you still lack AD.",
+  "tags": [
+   "counter",
+   "adc",
+   "tank"
+  ],
+  "level": "mid",
+  "id": "mcvkV235LZI-k3",
+  "titleEn": "Yunara against several high-HP champions"
+ },
+ {
+  "video": "mcvkV235LZI",
+  "channel": "Armasot",
+  "kind": "build",
+  "title": "Yunara : Yun Tal puis Infinity Edge",
+  "context": "Yunara ADC, dégâts maximum, saison 16",
+  "steps": [
+   "Yun Tal Wildarrows en premier",
+   "Infinity Edge en deuxième, sans objet de vitesse d'attaque critique",
+   "Hexoptics C44 en troisième",
+   "Fiend Hunter Bolts en quatrième, pas avant",
+   "Avancer avec le E dès qu'un bon angle s'ouvre"
+  ],
+  "fr": "Le passif de Yun Tal fournit déjà la vitesse d'attaque pendant le combat. Une version plus classique remplace la troisième place par Phantom Dancer ou un objet du même type.",
+  "en": "Yun Tal's passive already provides attack speed during the fight. A more standard version puts Phantom Dancer or a similar item third.",
+  "tags": [
+   "build",
+   "adc",
+   "critique"
+  ],
+  "level": "mid",
+  "id": "mcvkV235LZI-k4",
+  "titleEn": "Yunara: Yun Tal then Infinity Edge"
+ },
+ {
+  "video": "mcvkV235LZI",
+  "channel": "Armasot",
+  "kind": "build",
+  "title": "Yunara : Stormrazor en premier",
+  "context": "Yunara ADC, option prometteuse mais peu de données, saison 16 (partiel)",
+  "steps": [
+   "Accepter d'économiser pour B. F. Sword",
+   "Stormrazor en premier",
+   "Continuer avec un objet de vitesse d'attaque critique ou Infinity Edge",
+   "Avancer, échanger, puis reculer avec la vitesse gagnée"
+  ],
+  "fr": "Les statistiques sont équilibrées et la vitesse aide à échanger sans se faire punir. La suite du build reste libre.",
+  "en": "The stats are balanced and the speed helps you trade without being punished. The rest of the build stays open.",
+  "tags": [
+   "build",
+   "adc",
+   "mobilité"
+  ],
+  "level": "mid",
+  "id": "mcvkV235LZI-k5",
+  "titleEn": "Yunara: Stormrazor first"
+ },
+ {
+  "video": "mcvkV235LZI",
+  "channel": "Armasot",
+  "kind": "tip",
+  "title": "Yunara : Terminus tôt, Lord Dominik's Regards tard",
+  "context": "Yunara ADC, pénétration d'armure, saison 16",
+  "steps": [],
+  "fr": "S'il faut percer l'armure tôt, Terminus est un bon choix. À partir du quatrième objet environ, Lord Dominik's Regards le dépasse.",
+  "en": "If you need to cut through armor early, Terminus is a good choice. From around the fourth item, Lord Dominik's Regards overtakes it.",
+  "tags": [
+   "adc",
+   "pénétration"
+  ],
+  "level": "mid",
+  "id": "mcvkV235LZI-k6",
+  "titleEn": "Yunara: Terminus early, Lord Dominik's Regards late"
+ },
+ {
+  "video": "yXjtkXpkGPA",
+  "channel": "SkillCappedChallengerLoLGuides",
+  "kind": "plan",
+  "title": "Bot : support de mêlée contre support à distance",
+  "context": "Bot, niveaux 1 à 3, avec un support d'engagement, saison 16",
+  "steps": [
+   "Ne pas disputer la première vague, donner seulement les derniers coups",
+   "Laisser la vague venir vers sa tour",
+   "Protéger ses PV et rester à portée d'expérience",
+   "Attendre d'être au même niveau que l'adversaire, au moins 2",
+   "Réduire la vague, puis engager sur la première erreur de placement"
+  ],
+  "fr": "Le duo à distance gagne toujours les tout premiers niveaux. Leur céder la poussée donne ensuite toute la voie pour les poursuivre.",
+  "en": "The ranged duo always wins the very first levels. Giving them the push later gives you the whole lane to run them down.",
+  "tags": [
+   "plan",
+   "bot",
+   "engage"
+  ],
+  "level": "mid",
+  "id": "yXjtkXpkGPA-k1",
+  "titleEn": "Bot: melee support against ranged support"
+ },
+ {
+  "video": "yXjtkXpkGPA",
+  "channel": "SkillCappedChallengerLoLGuides",
+  "kind": "plan",
+  "title": "Bot : support à distance contre support de mêlée",
+  "context": "Bot, début de voie, avec un support à distance, saison 16",
+  "steps": [
+   "Prendre l'avantage en sbires sans pousser trop vite",
+   "Avancer à chaque dernier coup adverse et le punir",
+   "Faire des échanges courts",
+   "Faire grossir la vague jusqu'à la tour adverse",
+   "Rentrer tôt, ou harceler sous la tour et prendre des plaques"
+  ],
+  "fr": "Un engagement au milieu d'une grosse vague coûte cher à l'adversaire. L'erreur la plus courante est de jouer trop loin par peur.",
+  "en": "Engaging into a big wave is costly for the opponent. The most common mistake is playing too far back out of fear.",
+  "tags": [
+   "plan",
+   "bot",
+   "poke"
+  ],
+  "level": "mid",
+  "id": "yXjtkXpkGPA-k2",
+  "titleEn": "Bot: ranged support against melee support"
+ },
+ {
+  "video": "yXjtkXpkGPA",
+  "channel": "SkillCappedChallengerLoLGuides",
+  "kind": "plan",
+  "title": "Bot : distance contre distance",
+  "context": "Bot, deux supports à distance, saison 16",
+  "steps": [
+   "Chercher à avoir la plus grosse vague",
+   "Avancer et reculer en même temps que son partenaire, côte à côte",
+   "Attaquer quand l'ennemi n'a plus de sbires pour se cacher",
+   "Reculer ensemble pour attirer un ennemi seul en avant",
+   "Le frapper à deux"
+  ],
+  "fr": "Cette voie se gagne par petits avantages. Celui qui avance seul se retrouve à un contre deux.",
+  "en": "This lane is won through small advantages. Whoever steps up alone ends up in a one versus two.",
+  "tags": [
+   "plan",
+   "bot",
+   "placement"
+  ],
+  "level": "mid",
+  "id": "yXjtkXpkGPA-k3",
+  "titleEn": "Bot: ranged against ranged"
+ },
+ {
+  "video": "yXjtkXpkGPA",
+  "channel": "SkillCappedChallengerLoLGuides",
+  "kind": "plan",
+  "title": "Bot : mêlée contre mêlée",
+  "context": "Bot, deux supports d'engagement, saison 16",
+  "steps": [
+   "Se battre pour la poussée et le niveau 2",
+   "En passe de l'obtenir en premier, se placer déjà pour engager",
+   "Si la course est perdue, reculer et attendre l'égalité de niveau",
+   "Comparer les runes des ADC avant tout combat long"
+  ],
+  "fr": "Le premier au niveau 2 peut frapper aussitôt. Ensuite, c'est souvent l'ADC et sa rune qui décident.",
+  "en": "The first to level 2 can strike right away. After that, the ADC and their keystone often decide.",
+  "tags": [
+   "plan",
+   "bot",
+   "niveau 2"
+  ],
+  "level": "mid",
+  "id": "yXjtkXpkGPA-k4",
+  "titleEn": "Bot: melee against melee"
+ },
+ {
+  "video": "yXjtkXpkGPA",
+  "channel": "SkillCappedChallengerLoLGuides",
+  "kind": "tip",
+  "title": "Bot : adapter la durée du combat à la rune de l'ADC",
+  "context": "Bot, phase de voie, saison 16",
+  "steps": [],
+  "fr": "Lethal Tempo et Conqueror veulent des combats longs. Press the Attack et Hail of Blades veulent un échange bref, répété. Fleet Footwork, First Strike, Deathfire Touch, Arcane Comet et Dark Harvest préfèrent harceler sans engager à fond.",
+  "en": "Lethal Tempo and Conqueror want long fights. Press the Attack and Hail of Blades want short, repeated trades. Fleet Footwork, First Strike, Deathfire Touch, Arcane Comet and Dark Harvest prefer poking over all-ins.",
+  "tags": [
+   "runes",
+   "bot",
+   "échanges"
+  ],
+  "level": "mid",
+  "id": "yXjtkXpkGPA-k5",
+  "titleEn": "Bot: match fight length to the ADC's rune"
+ },
+ {
+  "video": "yXjtkXpkGPA",
+  "channel": "SkillCappedChallengerLoLGuides",
+  "kind": "reflex",
+  "title": "Partenaire bas en PV, soi-même au maximum : avancer",
+  "context": "Bot, phase de voie",
+  "steps": [],
+  "fr": "Compter les PV du duo entier, pas de chaque joueur. Si votre total dépasse encore celui d'en face, le joueur en bonne santé passe devant et tient les ennemis loin de la vague.",
+  "en": "Count the whole duo's health, not each player's. If your total is still higher than theirs, the healthy player steps up and zones enemies off the wave.",
+  "tags": [
+   "bot",
+   "PV",
+   "échanges"
+  ],
+  "level": "mid",
+  "id": "yXjtkXpkGPA-k6",
+  "titleEn": "Partner low on HP, yourself at full: advance"
+ },
+ {
+  "video": "yXjtkXpkGPA",
+  "channel": "SkillCappedChallengerLoLGuides",
+  "kind": "reflex",
+  "title": "Sbire mage dangereux à prendre : le laisser",
+  "context": "ADC, début de voie, matchup défavorable",
+  "steps": [],
+  "fr": "Un sbire mage ne rapporte que 14 or. S'il faut encaisser des dégâts pour l'avoir, l'abandonner et rester à portée d'expérience.",
+  "en": "A caster minion is worth only 14 gold. If getting it means taking damage, give it up and stay in experience range.",
+  "tags": [
+   "adc",
+   "farm",
+   "PV"
+  ],
+  "level": "low",
+  "id": "yXjtkXpkGPA-k7",
+  "titleEn": "Dangerous caster minion to take: leave it"
+ },
+ {
+  "video": "yXjtkXpkGPA",
+  "channel": "SkillCappedChallengerLoLGuides",
+  "kind": "tip",
+  "title": "Pousser au bot sans se faire ganker",
+  "context": "Bot, phase de voie, avantage de vague",
+  "steps": [],
+  "fr": "Une fois la vague écrasée sur la tour, profiter du temps gagné pour poser des balises profondes, dont une dans le tribush adverse. L'ADC doit aussi en poser.",
+  "en": "Once the wave crashes into the turret, use that time to place deep wards, including one in the enemy tribrush. The ADC should ward too.",
+  "tags": [
+   "vision",
+   "bot",
+   "vague"
+  ],
+  "level": "mid",
+  "id": "yXjtkXpkGPA-k8",
+  "titleEn": "Push bot without getting ganked"
+ },
+ {
+  "video": "z2-L1bq7yiY",
+  "channel": "SawyerJungle",
+  "kind": "build",
+  "title": "Evelynn jungle : Lich Bane, Mejai's, Rabadon's",
+  "context": "Evelynn jungle, saison 16",
+  "steps": [
+   "Runes : Electrocute, Sudden Impact, Grisly Mementos, Relentless Hunter, Triumph, Coup de Grace",
+   "Dark Seal au premier retour",
+   "Lich Bane avant les bottes",
+   "Sorcerer's Shoes et Mejai's Soulstealer",
+   "Rabadon's Deathcap",
+   "Cryptbloom ensuite, ou Banshee's Veil d'abord si l'on a de l'avance"
+  ],
+  "fr": "Lich Bane accélère les camps et les dégâts instantanés. Banshee's Veil est un luxe : avec moins de huit éliminations à 25 minutes, passer directement à Cryptbloom.",
+  "en": "Lich Bane speeds up camps and burst. Banshee's Veil is a luxury: with under eight kills at 25 minutes, go straight to Cryptbloom.",
+  "tags": [
+   "build",
+   "jungle",
+   "AP"
+  ],
+  "level": "mid",
+  "id": "z2-L1bq7yiY-k1",
+  "titleEn": "Jungle Evelynn: Lich Bane, Mejai's, Rabadon's"
+ },
+ {
+  "video": "z2-L1bq7yiY",
+  "channel": "SawyerJungle",
+  "kind": "build",
+  "title": "Evelynn : ordre des compétences",
+  "context": "Evelynn jungle, saison 16",
+  "steps": [
+   "Maxer le A en premier",
+   "Maxer le E en deuxième pour ses dégâts selon les PV max",
+   "Prendre le R aux niveaux 6, 11 et 16",
+   "Utiliser le E en sortant de la furtivité pour plus de dégâts"
+  ],
+  "fr": "Le A fait l'essentiel des dégâts et des nettoyages. Chaque niveau de R ouvre plus d'occasions.",
+  "en": "Q does most of the damage and clearing. Each rank of R opens more opportunities.",
+  "tags": [
+   "compétences",
+   "jungle"
+  ],
+  "level": "low",
+  "id": "z2-L1bq7yiY-k2",
+  "titleEn": "Evelynn: skill order"
+ },
+ {
+  "video": "z2-L1bq7yiY",
+  "channel": "SawyerJungle",
+  "kind": "plan",
+  "title": "Evelynn : farmer jusqu'à la furtivité",
+  "context": "Evelynn jungle, début et milieu de partie",
+  "steps": [
+   "Nettoyer les camps en priorité avant le niveau 6",
+   "Ganker seulement si l'occasion est évidente",
+   "Au niveau 6, passer en furtivité avant d'entrer en rivière pour éviter les balises",
+   "Alterner camps complets et gank",
+   "Garder ce rythme même si les alliés perdent"
+  ],
+  "fr": "Sans furtivité, les ganks sont peu fiables. Ensuite, le même cycle suffit : camps, prise, camps.",
+  "en": "Without stealth, ganks are unreliable. After that, one cycle is enough: camps, pick, camps.",
+  "tags": [
+   "plan",
+   "jungle",
+   "tempo"
+  ],
+  "level": "low",
+  "id": "z2-L1bq7yiY-k3",
+  "titleEn": "Evelynn: farm until stealth"
+ },
+ {
+  "video": "z2-L1bq7yiY",
+  "channel": "SawyerJungle",
+  "kind": "tip",
+  "title": "Evelynn : arriver en deuxième dans le combat",
+  "context": "Evelynn jungle, combats d'équipe",
+  "steps": [],
+  "fr": "Si Evelynn ouvre le combat, elle prend tout et meurt. Attendre que les contrôles soient dépensés et que des cibles soient affaiblies, puis entrer par le côté.",
+  "en": "If Evelynn opens the fight she takes everything and dies. Wait until crowd control is spent and targets are low, then enter from the side.",
+  "tags": [
+   "combat",
+   "placement",
+   "assassin"
+  ],
+  "level": "low",
+  "id": "z2-L1bq7yiY-k4",
+  "titleEn": "Evelynn: arrive second in the fight"
+ },
+ {
+  "video": "z2-L1bq7yiY",
+  "channel": "SawyerJungle",
+  "kind": "tip",
+  "title": "Evelynn : préparer le charme avant de frapper",
+  "context": "Evelynn jungle, ganks",
+  "steps": [],
+  "fr": "Lancer le Z pendant l'approche furtive, laisser le charme se charger, puis le déclencher. La cible est charmée et subit plus de dégâts magiques. En fuite, il sert aussi à se protéger d'un poursuivant.",
+  "en": "Cast W during the stealthed approach, let the charm build up, then trigger it. The target is charmed and takes more magic damage. When fleeing, it also helps against a chaser.",
+  "tags": [
+   "combo",
+   "charme"
+  ],
+  "level": "mid",
+  "id": "z2-L1bq7yiY-k5",
+  "titleEn": "Evelynn: set up the charm before striking"
+ },
+ {
+  "video": "z2-L1bq7yiY",
+  "channel": "SawyerJungle",
+  "kind": "counter",
+  "title": "Evelynn contre les boucliers anti-sort",
+  "context": "Evelynn jungle, fin de partie, ennemis avec Banshee's Veil",
+  "steps": [
+   "Repérer les ennemis qui ont Banshee's Veil",
+   "Acheter Hextech Rocketbelt",
+   "Casser le bouclier avec ses projectiles",
+   "Lancer ensuite le Z et le reste du combo",
+   "Sinon, attendre qu'un allié casse le bouclier"
+  ],
+  "fr": "Le bouclier annule le charme, donc tout l'enchaînement. Rocketbelt le retire et apporte une ruée.",
+  "en": "The spell shield cancels the charm, and with it the whole combo. Rocketbelt removes it and adds a dash.",
+  "tags": [
+   "counter",
+   "objets",
+   "fin de partie"
+  ],
+  "level": "mid",
+  "id": "z2-L1bq7yiY-k6",
+  "titleEn": "Evelynn against spell shields"
+ },
+ {
+  "video": "z2-L1bq7yiY",
+  "channel": "SawyerJungle",
+  "kind": "plan",
+  "title": "Evelynn : convertir les éliminations avant la fin de partie",
+  "context": "Evelynn jungle, milieu et fin de partie",
+  "steps": [
+   "Après un combat gagné, prendre d'abord les camps du jungler mort",
+   "Enchaîner sur l'objectif disponible",
+   "Garder Châtiment pour le dragon ou le Baron",
+   "Prendre le Baron dès que le jungler adverse est mort"
+  ],
+  "fr": "Les éliminations seules ne font pas gagner. Plus tard, Banshee's Veil et Maw of Malmortius réduisent fortement les dégâts d'Evelynn.",
+  "en": "Kills alone don't win. Later on, Banshee's Veil and Maw of Malmortius sharply cut Evelynn's damage.",
+  "tags": [
+   "macro",
+   "baron",
+   "jungle"
+  ],
+  "level": "mid",
+  "id": "z2-L1bq7yiY-k7",
+  "titleEn": "Evelynn: convert kills before the late game"
+ },
+ {
+  "video": "NNkG5xMbCp4",
+  "channel": "XiaoPup",
+  "kind": "build",
+  "title": "Smolder : page de runes par défaut avec Deathfire Touch",
+  "context": "Smolder, bot, phase de lane et mise à l'échelle, patch non précisé",
+  "steps": [
+   "Rune clé : Deathfire Touch, à prendre dans environ 90 % des parties",
+   "Nimbus Cloak et Celerity pour renforcer le E et mieux kiter",
+   "Gathering Storm pour la fin de partie",
+   "Secondaire Inspiration : Magical Footwear et Jack of All Trades",
+   "Fragments : double force adaptative plutôt que vitesse de déplacement"
+  ],
+  "fr": "Le Q et le E de Smolder comptent comme sorts à cible unique : la brûlure dure 4 secondes et profite du bonus de 75 % après 3 secondes. C'est la page la plus régulière.",
+  "en": "Smolder's Q and E count as single-target, so the burn lasts 4 seconds and benefits from the 75% bonus after 3 seconds. This is his most consistent page.",
+  "tags": [
+   "smolder",
+   "runes",
+   "deathfire touch",
+   "adc"
+  ],
+  "level": "low",
+  "id": "NNkG5xMbCp4-k1",
+  "titleEn": "Smolder: default rune page with Deathfire Touch"
+ },
+ {
+  "video": "NNkG5xMbCp4",
+  "channel": "XiaoPup",
+  "kind": "build",
+  "title": "Smolder : Press the Attack pour gagner la lane",
+  "context": "Smolder, bot, début de partie avec un support d'engage, patch non précisé",
+  "steps": [
+   "Rune clé : Press the Attack",
+   "Puis Triumph, Legend: Haste et Cut Down",
+   "Commencer avec Doran's Bow pour déclencher la rune plus vite",
+   "Déclencher les trois charges avec attaque, Q, attaque",
+   "Prendre le fragment de PV fixes si la lane adverse fait peur"
+  ],
+  "fr": "Avec un support d'engage, cette page transforme les échanges agressifs en éliminations grâce aux 8 % de dégâts supplémentaires. Elle est plus risquée : moins de PV, moins de vitesse et pas de Gathering Storm.",
+  "en": "With an engage support, this page turns aggressive trades into kills thanks to the 8% bonus damage. It is riskier: less HP, less speed and no Gathering Storm.",
+  "tags": [
+   "smolder",
+   "runes",
+   "press the attack",
+   "lane"
+  ],
+  "level": "mid",
+  "id": "NNkG5xMbCp4-k2",
+  "titleEn": "Smolder: Press the Attack to win lane"
+ },
+ {
+  "video": "NNkG5xMbCp4",
+  "channel": "XiaoPup",
+  "kind": "tip",
+  "title": "Smolder : Fleet Footwork n'est pas une rune de survie en lane",
+  "context": "Smolder, bot, choix de rune clé, patch non précisé",
+  "steps": [],
+  "fr": "Contre du harcèlement, Smolder ne peut pas s'approcher pour toucher les champions, et le soin sur les sbires est réduit à 15 %. Garder Fleet Footwork, avec Rapid Firecannon, pour les parties sans ligne de front où il faut kiter seul en milieu et fin de partie.",
+  "en": "Against poke, Smolder can't walk up to hit champions, and healing off minions is cut to 15%. Save Fleet Footwork, paired with Rapid Firecannon, for games with no front line where you must kite alone mid to late.",
+  "tags": [
+   "smolder",
+   "runes",
+   "fleet footwork"
+  ],
+  "level": "mid",
+  "id": "NNkG5xMbCp4-k3",
+  "titleEn": "Smolder: Fleet Footwork isn't a survival rune in lane"
+ },
+ {
+  "video": "NNkG5xMbCp4",
+  "channel": "XiaoPup",
+  "kind": "reflex",
+  "title": "Smolder : Cosmic Insight face à un engage comme Malphite",
+  "context": "Smolder, bot, runes secondaires, patch non précisé",
+  "steps": [],
+  "fr": "Si l'équipe adverse a un engage du type Malphite, remplacer Jack of All Trades par Cosmic Insight pour avoir Flash plus souvent.",
+  "en": "If the enemy has an engage like Malphite, swap Jack of All Trades for Cosmic Insight to have Flash up more often.",
+  "tags": [
+   "smolder",
+   "runes",
+   "flash",
+   "malphite"
+  ],
+  "level": "mid",
+  "id": "NNkG5xMbCp4-k4",
+  "titleEn": "Smolder: Cosmic Insight against an engage like Malphite"
+ },
+ {
+  "video": "NNkG5xMbCp4",
+  "channel": "XiaoPup",
+  "kind": "tip",
+  "title": "La vitesse de déplacement a un rendement décroissant",
+  "context": "Général, choix des fragments de runes, patch non précisé",
+  "steps": [],
+  "fr": "Entre 415 et 490 de vitesse, le gain est réduit de 20 %, puis de 50 % au-delà. Si votre page apporte déjà beaucoup de vitesse, un second fragment de force adaptative (environ 5,4 AD) sert davantage en début de lane.",
+  "en": "Between 415 and 490 movement speed gains are cut by 20%, then by 50% above that. If your page already gives plenty of speed, a second adaptive shard (about 5.4 AD) helps more early in lane.",
+  "tags": [
+   "runes",
+   "fragments",
+   "vitesse"
+  ],
+  "level": "mid",
+  "id": "NNkG5xMbCp4-k5",
+  "titleEn": "Movement speed has diminishing returns"
+ },
+ {
+  "video": "yionDQEbs5c",
+  "channel": "L0ganJG",
+  "kind": "build",
+  "title": "Briar jungle : page de runes de référence",
+  "context": "Briar, jungle, patch non précisé",
+  "steps": [
+   "Rune clé : Press the Attack",
+   "Triumph, Legend: Haste, Coup de Grace",
+   "Secondaire Domination : Sudden Impact et Treasure Hunter pour plus de burst",
+   "Ou secondaire Inspiration : Magical Footwear et Cosmic Insight pour un premier objet plus rapide",
+   "Fragments : double force adaptative, puis PV évolutifs le plus souvent, ténacité contre certaines équipes"
+  ],
+  "fr": "Press the Attack est la meilleure rune clé de Briar jungle et Legend: Haste l'aide à disposer de ses sorts. Les deux pages secondaires ont un taux de victoire presque identique.",
+  "en": "Press the Attack is jungle Briar's best keystone and Legend: Haste keeps her spells available. The two secondary pages have nearly identical win rates.",
+  "tags": [
+   "briar",
+   "jungle",
+   "runes"
+  ],
+  "level": "low",
+  "id": "yionDQEbs5c-k1",
+  "titleEn": "Jungle Briar: reference rune page"
+ },
+ {
+  "video": "yionDQEbs5c",
+  "channel": "L0ganJG",
+  "kind": "build",
+  "title": "Briar : choisir ses premiers objets selon la partie",
+  "context": "Briar, jungle, objets (partiel), patch non précisé",
+  "steps": [
+   "À haut niveau : Titanic Hydra en premier, pour avoir des PV et tenir devant",
+   "À plus bas niveau : Blade of the Ruined King puis Black Cleaver, car on place plus d'attaques",
+   "Contre une équipe fragile ou sans contrôle : option létalité et critique, avec Hail of Blades"
+  ],
+  "fr": "Plus les adversaires punissent vite, plus Briar a besoin de PV dès le premier objet. La version létalité et critique ne pardonne pas si vous êtes pris en première ligne.",
+  "en": "The faster opponents punish, the more Briar needs HP on her first item. The lethality and crit version is unforgiving if you get caught on the front line.",
+  "tags": [
+   "briar",
+   "jungle",
+   "objets"
+  ],
+  "level": "mid",
+  "id": "yionDQEbs5c-k2",
+  "titleEn": "Briar: choose your first items based on the game"
+ },
+ {
+  "video": "yionDQEbs5c",
+  "channel": "L0ganJG",
+  "kind": "plan",
+  "title": "Briar : premier passage dans la jungle et ganks",
+  "context": "Briar, jungle, début de partie",
+  "steps": [
+   "Nettoyer toute la jungle avant d'agir, pour que les camps réapparaissent au plus tôt",
+   "Regarder les PV des voies sur la carte pendant le nettoyage",
+   "Ne s'arrêter après trois camps que si une élimination est vraiment disponible",
+   "Pour contester un crabe, signaler l'intention et n'y aller que si un allié commence à bouger",
+   "Sinon, partir vers le crabe ou les camps de l'autre côté"
+  ],
+  "fr": "Ne quittez pas vos camps pour un gank incertain. Un gank est souvent mauvais après un ou deux camps, bien meilleur vers le cinquième.",
+  "en": "Don't leave your camps for an uncertain gank. Ganks are usually bad after one or two camps and much better around the fifth.",
+  "tags": [
+   "jungle",
+   "pathing",
+   "gank",
+   "briar"
+  ],
+  "level": "low",
+  "id": "yionDQEbs5c-k3",
+  "titleEn": "Briar: first jungle pass and ganks"
+ },
+ {
+  "video": "yionDQEbs5c",
+  "channel": "L0ganJG",
+  "kind": "reflex",
+  "title": "Briar : charger le E dès que les dégâts arrivent",
+  "context": "Briar, combat, patch non précisé",
+  "steps": [],
+  "fr": "Dès que vous sentez les dégâts arriver, lancez le E : il coûte 5 % de PV mais réduit les dégâts subis de 35 %. Chargé à fond, il rend 10 % des PV max, donc il sert aussi à se soigner hors combat.",
+  "en": "As soon as damage is incoming, start E: it costs 5% health but gives 35% damage reduction. Fully charged it heals 10% of max health, so it also works as a heal out of combat.",
+  "tags": [
+   "briar",
+   "mécanique",
+   "survie"
+  ],
+  "level": "low",
+  "id": "yionDQEbs5c-k4",
+  "titleEn": "Briar: charge E as soon as damage comes in"
+ },
+ {
+  "video": "yionDQEbs5c",
+  "channel": "L0ganJG",
+  "kind": "plan",
+  "title": "Briar : jouer les combats d'équipe par le flanc",
+  "context": "Briar, combat d'équipe, milieu et fin de partie",
+  "steps": [
+   "Se placer sur le côté plutôt que devant",
+   "Lancer l'ultime depuis le flanc vers un carry",
+   "Utiliser le W puis le Q comme deux ruées pour couvrir la distance",
+   "Projeter le carry avec le E",
+   "Garder le E pour survivre si le combat tourne mal"
+  ],
+  "fr": "Même imparfait, un ultime depuis le flanc attire l'attention et donne du temps à l'équipe. Le Q peut aussi viser alliés, sbires et balises pour se déplacer.",
+  "en": "Even when imperfect, a flank ultimate draws attention and buys your team time. Q can also target allies, minions and wards for movement.",
+  "tags": [
+   "briar",
+   "teamfight",
+   "flanc"
+  ],
+  "level": "mid",
+  "id": "yionDQEbs5c-k5",
+  "titleEn": "Briar: play teamfights from the flank"
+ },
+ {
+  "video": "yionDQEbs5c",
+  "channel": "L0ganJG",
+  "kind": "plan",
+  "title": "Jungler en avance : transformer l'avance en objectifs",
+  "context": "Général, jungle, milieu de partie",
+  "steps": [
+   "Nettoyer le côté opposé au prochain objectif avant son apparition",
+   "Se présenter à l'objectif avec les alliés, en les prévenant par des signaux",
+   "Préférer le héraut à une élimination isolée à 300 or",
+   "Chercher les cibles seules sur les côtés quand l'ennemi se regroupe",
+   "Viser l'âme du dragon, qui donne une très forte chance de victoire"
+  ],
+  "fr": "Un jungler en avance doit se payer en objectifs neutres. Une supériorité numérique trouvée sur un côté vaut souvent un Baron ou un dragon.",
+  "en": "A jungler who is ahead should cash in through neutral objectives. A numbers advantage found on a side often converts into Baron or dragon.",
+  "tags": [
+   "jungle",
+   "macro",
+   "dragon",
+   "baron"
+  ],
+  "level": "mid",
+  "id": "yionDQEbs5c-k6",
+  "titleEn": "Jungler ahead: turn the lead into objectives"
+ },
+ {
+  "video": "yionDQEbs5c",
+  "channel": "L0ganJG",
+  "kind": "reflex",
+  "title": "Ennemis engagés sur le Baron : attaquer pendant qu'ils l'encaissent",
+  "context": "Général, fin de partie, Baron",
+  "steps": [],
+  "fr": "Quand un ennemi vient de mourir et que les autres commencent le Baron, engagez pendant qu'il les frappe : ils se battent à la fois en infériorité et avec des PV en moins.",
+  "en": "When an enemy has just died and the rest start Baron, engage while it is hitting them: they fight outnumbered and with less health.",
+  "tags": [
+   "baron",
+   "teamfight",
+   "macro"
+  ],
+  "level": "mid",
+  "id": "yionDQEbs5c-k7",
+  "titleEn": "Enemies committed to Baron: attack while they're tanking it"
+ },
+ {
+  "video": "FptHBIXpvWk",
+  "channel": "Callamb",
+  "kind": "build",
+  "title": "Lux : choisir sa rune clé selon les deux équipes",
+  "context": "Lux, bot ou mid, choix des runes, patch non précisé",
+  "steps": [
+   "Support agressif (Pyke, Nautilus) ou équipe adverse fragile : Dark Harvest",
+   "Adversaires très résistants et besoin de monter en puissance : First Strike",
+   "Aucun des deux cas : Arcane Comet, fiable pour harceler"
+  ],
+  "fr": "Demandez-vous comment vont se jouer les 3 à 5 premières minutes et quelles sont les menaces adverses, puis choisissez la rune clé.",
+  "en": "Ask how the first 3 to 5 minutes will play out and what the enemy threats are, then pick the keystone.",
+  "tags": [
+   "lux",
+   "runes",
+   "mage"
+  ],
+  "level": "low",
+  "id": "FptHBIXpvWk-k1",
+  "titleEn": "Lux: choose your keystone based on both teams"
+ },
+ {
+  "video": "FptHBIXpvWk",
+  "channel": "Callamb",
+  "kind": "build",
+  "title": "Lux : objets pour dégâts maximum ou pour l'accélération",
+  "context": "Lux, bot ou mid, objets, patch non précisé",
+  "steps": [
+   "Malignance en premier pour avoir l'ultime le plus souvent possible",
+   "Contre une équipe fragile : Stormsurge, Shadowflame, Rabadon's Deathcap, Void Staff",
+   "Version accélération : Horizon Focus, Rabadon's Deathcap, puis Void Staff ou Cryptbloom"
+  ],
+  "fr": "La première version vise les dégâts maximum. La seconde frappe moins fort mais permet de lancer plus de sorts et de contrôles pour l'équipe.",
+  "en": "The first version aims for maximum damage. The second hits softer but gives more frequent spells and crowd control for the team.",
+  "tags": [
+   "lux",
+   "objets",
+   "mage"
+  ],
+  "level": "low",
+  "id": "FptHBIXpvWk-k2",
+  "titleEn": "Lux: items for maximum damage or for haste"
+ },
+ {
+  "video": "FptHBIXpvWk",
+  "channel": "Callamb",
+  "kind": "tip",
+  "title": "Lux : l'ultime sert aussi à pousser la vague",
+  "context": "Lux, milieu de partie, avec Malignance",
+  "steps": [],
+  "fr": "Avec l'accélération d'ultime de Malignance, l'ultime peut nettoyer une vague pour gagner du temps, à condition de l'avoir de nouveau pour les combats importants et les objectifs.",
+  "en": "With Malignance's ultimate haste, you can use the ultimate to clear a wave and gain time, as long as it is back up for key fights and objectives.",
+  "tags": [
+   "lux",
+   "vague",
+   "ultime"
+  ],
+  "level": "low",
+  "id": "FptHBIXpvWk-k3",
+  "titleEn": "Lux: ultimate also pushes the wave"
+ },
+ {
+  "video": "LtmHPJj_hcQ",
+  "channel": "CoachChippys",
+  "kind": "build",
+  "title": "Sett : runes et sorts d'invocateur selon le matchup",
+  "context": "Sett, top, runes et sorts d'invocateur, patch non précisé",
+  "steps": [
+   "Conqueror contre presque tout le monde",
+   "Press the Attack contre les champions à distance ou assimilés (Vayne, Gangplank)",
+   "Toujours Shield Bash",
+   "Bone Plating contre Jax ou Darius, Second Wind contre un harceleur comme Illaoi",
+   "Flash et Ignite par défaut",
+   "Teleport contre un mur comme Tahm Kench",
+   "Ghost et Flash contre un tireur mobile comme Vayne, Quinn ou Kayle"
+  ],
+  "fr": "Les runes changent peu, les sorts d'invocateur beaucoup : Ignite pour prendre l'avance, Teleport si l'all-in ne mène à rien, Ghost pour coller aux champions à distance.",
+  "en": "Runes barely change, summoners do: Ignite to snowball, Teleport when all-ins lead nowhere, Ghost to stick to ranged champions.",
+  "tags": [
+   "sett",
+   "top",
+   "runes",
+   "ghost"
+  ],
+  "level": "low",
+  "id": "LtmHPJj_hcQ-k1",
+  "titleEn": "Sett: runes and summoner spells by matchup"
+ },
+ {
+  "video": "LtmHPJj_hcQ",
+  "channel": "CoachChippys",
+  "kind": "build",
+  "title": "Sett : ordre d'objets complet",
+  "context": "Sett, top, objets, patch non précisé",
+  "steps": [
+   "Départ : Doran's Blade en mêlée, Doran's Shield contre un champion à distance ou très harceleur",
+   "Premier retour : Phage avant Tiamat",
+   "Premier objet : Stridebreaker, toujours",
+   "Deuxième : Black Cleaver, ou Hullbreaker si vous menez et pouvez casser la tour",
+   "Troisième : Overlord's Bloodmail, ou Hullbreaker pour jouer les côtés",
+   "Quatrième par défaut : Spear of Shojin",
+   "Dernier : Death's Dance ou Spirit Visage selon les dégâts adverses"
+  ],
+  "fr": "Stridebreaker est obligatoire. Sterak's Gage reste un choix de repli quand on est très en retard ou qu'il faut de la ténacité.",
+  "en": "Stridebreaker is mandatory. Sterak's Gage is a fallback when far behind or in need of tenacity.",
+  "tags": [
+   "sett",
+   "top",
+   "objets"
+  ],
+  "level": "low",
+  "id": "LtmHPJj_hcQ-k2",
+  "titleEn": "Sett: full item order"
+ },
+ {
+  "video": "LtmHPJj_hcQ",
+  "channel": "CoachChippys",
+  "kind": "plan",
+  "title": "Sett : priver l'adversaire d'expérience dès le niveau 1",
+  "context": "Sett, top, niveaux 1 à 3",
+  "steps": [
+   "Prendre le buisson en premier au niveau 1",
+   "Se placer à portée d'expérience, entre l'adversaire et ses sbires",
+   "S'il avance, faire l'échange, sinon il perd l'expérience",
+   "Quand la vague suivante arrive, la laisser se poser sans toucher aux sbires, puis recommencer",
+   "Profiter du niveau 2 ou 3 atteint en premier pour l'all-in, voire une plongée sous la tour"
+  ],
+  "fr": "Sett est l'un des plus forts du jeu au niveau 1 : l'adversaire doit choisir entre perdre ses PV ou son expérience.",
+  "en": "Sett is one of the strongest level 1 champions: the opponent must choose between losing health or losing experience.",
+  "tags": [
+   "sett",
+   "top",
+   "lane",
+   "zone"
+  ],
+  "level": "mid",
+  "id": "LtmHPJj_hcQ-k3",
+  "titleEn": "Sett: deny the opponent XP from level 1"
+ },
+ {
+  "video": "LtmHPJj_hcQ",
+  "channel": "CoachChippys",
+  "kind": "counter",
+  "title": "Contrer le niveau 1 de Sett",
+  "context": "Contre Sett, top, niveau 1",
+  "steps": [
+   "Entrer en lane en même temps que la vague ou par le buisson",
+   "Accepter le combat uniquement près des sbires mages",
+   "Laisser les sbires le frapper pendant qu'il poursuit"
+  ],
+  "fr": "On perd quand même des PV, mais les sbires réduisent l'échange et on ne perd pas d'expérience.",
+  "en": "You still lose some health, but the minions soften the trade and you don't miss experience.",
+  "tags": [
+   "sett",
+   "top",
+   "lane"
+  ],
+  "level": "mid",
+  "id": "LtmHPJj_hcQ-k4",
+  "titleEn": "Counter Sett's level 1"
+ },
+ {
+  "video": "LtmHPJj_hcQ",
+  "channel": "CoachChippys",
+  "kind": "counter",
+  "title": "Sett contre un tireur en top",
+  "context": "Sett, top, contre un champion à distance (Vayne, Quinn, Teemo)",
+  "steps": [
+   "Prendre Doran's Shield et Second Wind, avec Ghost de préférence",
+   "Tenir le buisson au niveau 1 et forcer un combat loin des sbires",
+   "Accepter des échanges violents : il ne récupère pas ses PV, vous oui",
+   "Feindre un recul puis se retourner au niveau 2",
+   "Échanger Flash contre Flash, puis punir la première erreur de placement avec la vitesse du Q"
+  ],
+  "fr": "Un tireur sans Flash et bas en PV ne peut plus harceler sans risquer la mort. L'important est de rendre la lane instable dès le départ.",
+  "en": "A ranged top with no Flash and low health can't poke without risking death. The key is making the lane volatile from the start.",
+  "tags": [
+   "sett",
+   "top",
+   "ranged"
+  ],
+  "level": "mid",
+  "id": "LtmHPJj_hcQ-k5",
+  "titleEn": "Sett against a ranged top laner"
+ },
+ {
+  "video": "LtmHPJj_hcQ",
+  "channel": "CoachChippys",
+  "kind": "tip",
+  "title": "Sett : les enchaînements à connaître",
+  "context": "Sett, mécanique, lane et combat d'équipe",
+  "steps": [],
+  "fr": "E puis W enchaînés vite placent le centre du W sans réponse possible. Faire deux attaques puis Q plutôt qu'une seule. W puis Flash réoriente les dégâts bruts. En combat : Stridebreaker, R, puis E et W. En lane : E, Flash, R, W pour ramener la cible sous sa tour.",
+  "en": "A fast E into W lands the W center with no counterplay. Weave two autos then Q rather than one. W then Flash redirects the true damage. In fights: Stridebreaker, R, then E and W. In lane: E, Flash, R, W to drag the target under your tower.",
+  "tags": [
+   "sett",
+   "combo",
+   "mécanique"
+  ],
+  "level": "mid",
+  "id": "LtmHPJj_hcQ-k6",
+  "titleEn": "Sett: combos to know"
+ },
+ {
+  "video": "LtmHPJj_hcQ",
+  "channel": "CoachChippys",
+  "kind": "plan",
+  "title": "Top en milieu de partie : côté opposé à l'objectif",
+  "context": "Top, milieu de partie (exemple avec Sett)",
+  "steps": [
+   "Aller sur la voie opposée au prochain objectif, jamais au milieu",
+   "Si vous pouvez tuer l'adversaire ou la tour vite, continuer",
+   "Si rien n'avance, rejoindre l'équipe pour un 5 contre 4 à l'objectif",
+   "Si l'objectif est déjà là en sortant de base : le céder, ou y aller directement"
+  ],
+  "fr": "Une règle simple : progresser seul sur le côté, ou utiliser le temps gagné pour combattre en surnombre.",
+  "en": "A simple rule: make progress alone on the side, or use the tempo to fight with a numbers advantage.",
+  "tags": [
+   "top",
+   "macro",
+   "side lane",
+   "objectif"
+  ],
+  "level": "low",
+  "id": "LtmHPJj_hcQ-k7",
+  "titleEn": "Mid game top: go to the side opposite the objective"
+ },
+ {
+  "video": "LtmHPJj_hcQ",
+  "channel": "CoachChippys",
+  "kind": "plan",
+  "title": "Sett en combat d'équipe : tank sur les carries, ou flanc",
+  "context": "Sett, combat d'équipe",
+  "steps": [
+   "Contre un tank à beaucoup de PV (Sion, Cho'Gath, Nunu) : attendre que ses carries soient à portée de l'ultime",
+   "Projeter le tank sur eux, puis enchaîner E et W",
+   "Contre des champions très mobiles (Kayn, Zeri) : chercher un flanc et ramener le carry vers son équipe"
+  ],
+  "fr": "L'ultime sur le tank n'est pas toujours la bonne réponse. Face à la mobilité, isoler le carry depuis le côté rapporte plus, même en étant en retard.",
+  "en": "Ulting the tank isn't always right. Against mobility, isolating the carry from a flank pays more, even when you're behind.",
+  "tags": [
+   "sett",
+   "teamfight",
+   "flanc"
+  ],
+  "level": "mid",
+  "id": "LtmHPJj_hcQ-k8",
+  "titleEn": "Sett in teamfights: tank on the carries, or flank"
+ },
+ {
+  "video": "6BBtewMz71U",
+  "channel": "SkillCappedChallengerLoLGuides",
+  "kind": "build",
+  "title": "Urgot : Stormraider's Surge pour coller à sa cible",
+  "context": "Urgot, top, saison 16",
+  "steps": [
+   "Rune clé : Stormraider's Surge",
+   "Nimbus Cloak, Celerity, Scorch",
+   "Secondaire Précision : Triumph et Cut Down",
+   "Objets de base inchangés : Black Cleaver et Titanic Hydra"
+  ],
+  "fr": "Une fois son E utilisé, Urgot peine à rester au contact. La vitesse de Stormraider's Surge corrige ce défaut.",
+  "en": "Once E is down, Urgot struggles to stay on target. Stormraider's Surge speed fixes that weakness.",
+  "tags": [
+   "urgot",
+   "top",
+   "runes",
+   "stormraider"
+  ],
+  "level": "mid",
+  "id": "6BBtewMz71U-k1",
+  "titleEn": "Urgot: Stormraider's Surge to stick to your target"
+ },
+ {
+  "video": "6BBtewMz71U",
+  "channel": "SkillCappedChallengerLoLGuides",
+  "kind": "build",
+  "title": "Gragas top : Imperial Mandate en premier",
+  "context": "Gragas, top, saison 16",
+  "steps": [
+   "Rune clé : Stormraider's Surge, avec Transcendence",
+   "Secondaire Inspiration : Triple Tonic et Cosmic Insight",
+   "Premier objet : Imperial Mandate",
+   "Bottes : Ionian Boots of Lucidity",
+   "Deuxième objet : Hextech Rocketbelt"
+  ],
+  "fr": "Le tout donne environ 75 d'accélération sur le E, qui descend à environ 7 secondes au niveau 13, et à près de 4 secondes quand il touche.",
+  "en": "Together this gives about 75 haste on E, bringing it to around 7 seconds at level 13 and close to 4 seconds when it hits.",
+  "tags": [
+   "gragas",
+   "top",
+   "objets",
+   "accélération"
+  ],
+  "level": "mid",
+  "id": "6BBtewMz71U-k2",
+  "titleEn": "Top Gragas: Imperial Mandate first"
+ },
+ {
+  "video": "6BBtewMz71U",
+  "channel": "SkillCappedChallengerLoLGuides",
+  "kind": "build",
+  "title": "Vayne top : Trinity Force en premier",
+  "context": "Vayne, top, saison 16",
+  "steps": [
+   "Premier objet : Trinity Force",
+   "Deuxième : Stormrazor",
+   "Troisième : Fiendhunter Bolts",
+   "Contre une équipe pleine de tanks : garder Blade of the Ruined King et Guinsoo's Rageblade"
+  ],
+  "fr": "Contre des cibles fragiles, le Q déclenche d'un coup les bonus de Trinity Force et de Stormrazor. Trinity Force affiche environ 52 % de victoires contre 48 % pour Hexplate et Blade of the Ruined King.",
+  "en": "Against squishies, Q triggers both Trinity Force and Stormrazor at once. Trinity Force sits around 52% win rate versus 48% for Hexplate and Blade of the Ruined King.",
+  "tags": [
+   "vayne",
+   "top",
+   "objets"
+  ],
+  "level": "mid",
+  "id": "6BBtewMz71U-k3",
+  "titleEn": "Top Vayne: Trinity Force first"
+ },
+ {
+  "video": "6BBtewMz71U",
+  "channel": "SkillCappedChallengerLoLGuides",
+  "kind": "build",
+  "title": "Gangplank : Stormraider's Surge ou Deathfire Touch",
+  "context": "Gangplank, top, saison 16",
+  "steps": [
+   "Contre un champion qui doit vous coller, comme Olaf : Stormraider's Surge",
+   "Contre Garen ou Darius, que l'on kite avec les barils : Deathfire Touch",
+   "Page Stormraider's : Nimbus Cloak, Transcendence, Scorch, puis Alacrity et Cut Down",
+   "Objets : Essence Reaver, The Collector, Infinity Edge"
+  ],
+  "fr": "Stormraider's Surge donne vitesse et 50 % de résistance aux ralentissements, ce qui annule en partie les haches d'Olaf.",
+  "en": "Stormraider's Surge gives speed and 50% slow resistance, which partly negates Olaf's axes.",
+  "tags": [
+   "gangplank",
+   "top",
+   "runes",
+   "olaf"
+  ],
+  "level": "mid",
+  "id": "6BBtewMz71U-k4",
+  "titleEn": "Gangplank: Stormraider's Surge or Deathfire Touch"
+ },
+ {
+  "video": "6BBtewMz71U",
+  "channel": "SkillCappedChallengerLoLGuides",
+  "kind": "build",
+  "title": "Pantheon top : létalité et Stormraider's Surge",
+  "context": "Pantheon, top, saison 16",
+  "steps": [
+   "Rune clé : Stormraider's Surge",
+   "Premier objet : Bastionbreaker",
+   "Deuxième : Voltaic Cyclosword",
+   "Troisième : Lord Dominik's Regards",
+   "Échange type : W, Q, E, puis reculer avec la vitesse de la rune"
+  ],
+  "fr": "L'échange court laisse peu de réponse à l'adversaire, et Bastionbreaker aide à casser les tours plus vite quand on mène.",
+  "en": "The short trade leaves little room to answer, and Bastionbreaker helps you take towers faster when ahead.",
+  "tags": [
+   "pantheon",
+   "top",
+   "létalité"
+  ],
+  "level": "mid",
+  "id": "6BBtewMz71U-k5",
+  "titleEn": "Top Pantheon: lethality and Stormraider's Surge"
+ },
+ {
+  "video": "6BBtewMz71U",
+  "channel": "SkillCappedChallengerLoLGuides",
+  "kind": "build",
+  "title": "Ahri : Blackfire Torch plutôt que Malignance",
+  "context": "Ahri, mid, saison 16",
+  "steps": [
+   "Premier objet : Blackfire Torch",
+   "Bottes : Ionian Boots of Lucidity au lieu de Sorcerer's Shoes",
+   "Deuxième objet : Lich Bane, conseillé à bas niveau, ou Cosmic Drive",
+   "Éviter l'enchaînement Malignance puis Shadowflame"
+  ],
+  "fr": "Ahri tue rarement en un seul enchaînement. L'accélération lui permet de rater un sort sans être punie, et Lich Bane ajoute des dégâts par les attaques.",
+  "en": "Ahri rarely kills in a single rotation. Haste lets her miss a spell without being punished, and Lich Bane adds damage through autos.",
+  "tags": [
+   "ahri",
+   "mid",
+   "objets",
+   "accélération"
+  ],
+  "level": "low",
+  "id": "6BBtewMz71U-k6",
+  "titleEn": "Ahri: Blackfire Torch over Malignance"
+ },
+ {
+  "video": "6BBtewMz71U",
+  "channel": "SkillCappedChallengerLoLGuides",
+  "kind": "build",
+  "title": "Taliyah : Summon Aery plutôt que Deathfire Touch",
+  "context": "Taliyah, mid, saison 16",
+  "steps": [
+   "Rune clé : Summon Aery",
+   "Manaflow Band, Celerity, Scorch",
+   "Secondaire Précision : Legend: Haste et Cut Down",
+   "Fragments : vitesse d'attaque, vitesse de déplacement, PV fixes",
+   "Objets : Blackfire Torch et Ionian Boots of Lucidity, puis Rylai's, Liandry's ou Cosmic Drive selon la partie"
+  ],
+  "fr": "Les sorts de Taliyah sont de zone, donc la brûlure de Deathfire Touch ne dure que 2 secondes. Aery inflige un peu plus par Q et gagne plus souvent (51 % contre 48 %).",
+  "en": "Taliyah's spells are area of effect, so Deathfire Touch only burns 2 seconds. Aery deals slightly more per Q and wins more often (51% versus 48%).",
+  "tags": [
+   "taliyah",
+   "mid",
+   "runes",
+   "aery"
+  ],
+  "level": "mid",
+  "id": "6BBtewMz71U-k7",
+  "titleEn": "Taliyah: Summon Aery over Deathfire Touch"
+ },
+ {
+  "video": "6BBtewMz71U",
+  "channel": "SkillCappedChallengerLoLGuides",
+  "kind": "build",
+  "title": "Vex : Stormraider's Surge et Stormsurge",
+  "context": "Vex, mid, saison 16",
+  "steps": [
+   "Rune clé : Stormraider's Surge, surtout contre un champion à distance",
+   "Garder Electrocute contre Yasuo, Yone ou Sylas",
+   "Premier objet : Stormsurge",
+   "Deuxième objet : Shadowflame"
+  ],
+  "fr": "Après son burst, Vex se retrouve souvent immobile au milieu du combat. La rune lui donne la vitesse pour ressortir, et la pénétration magique compense les dégâts perdus.",
+  "en": "After her burst, Vex is often stuck in the middle of the fight. The rune gives her speed to get out, and magic penetration makes up for the lost damage.",
+  "tags": [
+   "vex",
+   "mid",
+   "runes",
+   "objets"
+  ],
+  "level": "mid",
+  "id": "6BBtewMz71U-k8",
+  "titleEn": "Vex: Stormraider's Surge and Stormsurge"
+ },
+ {
+  "video": "6BBtewMz71U",
+  "channel": "SkillCappedChallengerLoLGuides",
+  "kind": "build",
+  "title": "Anivia : Stormraider's Surge contre les plongeons",
+  "context": "Anivia, mid, saison 16",
+  "steps": [
+   "Contre une équipe mobile qui plonge : Stormraider's Surge",
+   "Contre une équipe peu mobile : Electrocute",
+   "Objets de base : Rod of Ages puis Malignance, sans larme",
+   "Ensuite : Zhonya's Hourglass, Liandry's, Rabadon's Deathcap ou Void Staff"
+  ],
+  "fr": "Anivia contrôle déjà très bien l'espace : son vrai problème est le plongeon, que la vitesse de la rune aide à éviter. L'échantillon de parties reste faible.",
+  "en": "Anivia already controls space well: her real problem is dive, which the rune's speed helps avoid. The sample size is still small.",
+  "tags": [
+   "anivia",
+   "mid",
+   "runes",
+   "objets"
+  ],
+  "level": "mid",
+  "id": "6BBtewMz71U-k9",
+  "titleEn": "Anivia: Stormraider's Surge against dives"
+ },
+ {
+  "video": "6BBtewMz71U",
+  "channel": "SkillCappedChallengerLoLGuides",
+  "kind": "build",
+  "title": "Caitlyn : First Strike et burst AD",
+  "context": "Caitlyn, bot, contre une équipe fragile, saison 16 (partiel : premier objet incertain)",
+  "steps": [
+   "Rune clé : First Strike",
+   "Parmi les trois premiers objets : Infinity Edge, puis Lord Dominik's Regards ou Mortal Reminder",
+   "Ensuite The Collector et Voltaic Cyclosword au lieu de la vitesse d'attaque",
+   "Bottes : Gluttonous Greaves au lieu de Berserker's Greaves",
+   "Sort d'invocateur : Ghost avec Flash"
+  ],
+  "fr": "Le but est de tout infliger sur un piège ou un filet. En fin de partie, l'ultime sur une cible fragile isolée peut l'écarter avant un objectif.",
+  "en": "The goal is to deal everything off one trap or net. Late game, ulting an isolated squishy can take them out before an objective fight.",
+  "tags": [
+   "caitlyn",
+   "adc",
+   "first strike",
+   "ghost"
+  ],
+  "level": "mid",
+  "id": "6BBtewMz71U-k10",
+  "titleEn": "Caitlyn: First Strike and AD burst"
+ },
+ {
+  "video": "2ESc2WQIJ4o",
+  "channel": "Lekslol",
+  "kind": "plan",
+  "title": "Construire sa page de runes en trois étapes",
+  "context": "Général, sélection des champions, patch non précisé",
+  "steps": [
+   "Choisir la rune clé selon la façon de combattre du champion",
+   "Choisir l'arbre secondaire pour régler le matchup : soin contre le harcèlement, défense contre le burst",
+   "Ajuster les runes mineures et les fragments selon l'équipe adverse"
+  ],
+  "fr": "Une page importée automatiquement convient à une partie moyenne. Des runes de fin de partie dans une lane très défavorable vous handicapent dès le départ.",
+  "en": "An auto-imported page suits an average game. Greedy scaling runes in a hard losing lane handicap you from the start.",
+  "tags": [
+   "runes",
+   "draft"
+  ],
+  "level": "low",
+  "id": "2ESc2WQIJ4o-k1",
+  "titleEn": "Build your rune page in three steps"
+ },
+ {
+  "video": "2ESc2WQIJ4o",
+  "channel": "Lekslol",
+  "kind": "reflex",
+  "title": "Résolution : Bone Plating ou Second Wind",
+  "context": "Général, runes secondaires, phase de lane",
+  "steps": [],
+  "fr": "Contre un enchaînement de burst (Renekton, Zed), prendre Bone Plating. Contre un harcèlement continu (Teemo, Jayce), prendre Second Wind. Conditioning si vous visez l'après 12 minutes.",
+  "en": "Against burst combos (Renekton, Zed), take Bone Plating. Against constant poke (Teemo, Jayce), take Second Wind. Conditioning if you're aiming past 12 minutes.",
+  "tags": [
+   "runes",
+   "resolve",
+   "lane"
+  ],
+  "level": "low",
+  "id": "2ESc2WQIJ4o-k2",
+  "titleEn": "Resolve: Bone Plating or Second Wind"
+ },
+ {
+  "video": "2ESc2WQIJ4o",
+  "channel": "Lekslol",
+  "kind": "counter",
+  "title": "Ahri contre Zed : passer en Résolution secondaire",
+  "context": "Ahri, mid, contre Zed",
+  "steps": [
+   "Remplacer Sorcellerie en secondaire par Résolution",
+   "Prendre Bone Plating et Overgrowth",
+   "Au niveau 6, laisser Bone Plating amortir son engagement",
+   "Survivre au burst puis contre-attaquer"
+  ],
+  "fr": "Encaisser l'ultime de Zed avec quelques PV restants suffit pour retourner le duel.",
+  "en": "Surviving Zed's ultimate with a sliver of health is enough to turn the duel around.",
+  "tags": [
+   "ahri",
+   "zed",
+   "mid",
+   "runes"
+  ],
+  "level": "low",
+  "id": "2ESc2WQIJ4o-k3",
+  "titleEn": "Ahri against Zed: switch to secondary Resolve"
+ },
+ {
+  "video": "2ESc2WQIJ4o",
+  "channel": "Lekslol",
+  "kind": "tip",
+  "title": "Fragments de runes : regarder l'adversaire de lane avant de valider",
+  "context": "Général, sélection des champions",
+  "steps": [],
+  "fr": "PV fixes contre le harcèlement ou le burst précoce, PV évolutifs pour la fin de partie, ténacité et résistance aux ralentissements si l'équipe adverse a beaucoup de contrôles.",
+  "en": "Flat health versus poke or early burst, scaling health for late game, tenacity and slow resist when the enemy team has lots of crowd control.",
+  "tags": [
+   "runes",
+   "fragments"
+  ],
+  "level": "low",
+  "id": "2ESc2WQIJ4o-k4",
+  "titleEn": "Rune shards: check your lane opponent before confirming"
+ },
+ {
+  "video": "AyF34ed7CzU",
+  "channel": "evandabank",
+  "kind": "tip",
+  "title": "Mages : Aery ou Comet, la question est la fréquence",
+  "context": "Mages, choix de rune clé, patch non précisé",
+  "steps": [],
+  "fr": "Prendre Summon Aery si vous touchez souvent (échanges agressifs, adversaire en mêlée, boucliers : Karma, Seraphine). Prendre Arcane Comet si vous frappez rarement et de loin (Syndra, Xerath, Orianna, Zoe, Vel'Koz) : ses dégâts doublent avec la distance.",
+  "en": "Take Summon Aery if you hit often (aggressive trades, melee opponent, shields: Karma, Seraphine). Take Arcane Comet if you hit rarely and from afar (Syndra, Xerath, Orianna, Zoe, Vel'Koz): its damage doubles with distance.",
+  "tags": [
+   "mage",
+   "runes",
+   "aery",
+   "comet"
+  ],
+  "level": "mid",
+  "id": "AyF34ed7CzU-k1",
+  "titleEn": "Mages: Aery or Comet, it's a question of frequency"
+ },
+ {
+  "video": "AyF34ed7CzU",
+  "channel": "evandabank",
+  "kind": "tip",
+  "title": "Deathfire Touch : vérifier le type de ses sorts",
+  "context": "Mages et AD à sorts, choix de rune clé, patch non précisé",
+  "steps": [],
+  "fr": "La brûlure dure 4 secondes sur un sort à cible unique, 2 sur un sort de zone, 1 sur des dégâts continus, et augmente de 75 % après 3 secondes. À réserver aux champions qui l'entretiennent (Cassiopeia, Ryze, Brand, Zyra) ; mauvaise sur la plupart des mages classiques.",
+  "en": "The burn lasts 4 seconds on single-target spells, 2 on area spells, 1 on damage over time, and grows by 75% after 3 seconds. Keep it for champions who sustain it (Cassiopeia, Ryze, Brand, Zyra); poor on most classic mages.",
+  "tags": [
+   "runes",
+   "deathfire touch",
+   "mage"
+  ],
+  "level": "mid",
+  "id": "AyF34ed7CzU-k2",
+  "titleEn": "Deathfire Touch: check your spell types"
+ },
+ {
+  "video": "AyF34ed7CzU",
+  "channel": "evandabank",
+  "kind": "tip",
+  "title": "First Strike : très forte si vous frappez en premier",
+  "context": "Mages à longue portée et burst, choix de rune clé, patch non précisé",
+  "steps": [],
+  "fr": "First Strike a le meilleur taux de victoire des runes de mage étudiées (environ 50,7 %). Elle convient aux champions qui ouvrent de loin ou furtifs et veulent de l'or (Xerath, Syndra, Twitch), mais ne donne rien si l'on vous touche d'abord.",
+  "en": "First Strike has the best win rate of the mage keystones studied (about 50.7%). It suits champions who open from range or stealth and want gold (Xerath, Syndra, Twitch), but gives nothing if you're hit first.",
+  "tags": [
+   "runes",
+   "first strike",
+   "mage"
+  ],
+  "level": "mid",
+  "id": "AyF34ed7CzU-k3",
+  "titleEn": "First Strike: very strong if you hit first"
+ },
+ {
+  "video": "AyF34ed7CzU",
+  "channel": "evandabank",
+  "kind": "tip",
+  "title": "Stormraider's Surge : pour les mages de contact, pas les artilleurs",
+  "context": "Mages, choix de rune clé, patch non précisé",
+  "steps": [],
+  "fr": "La rune demande 25 % des PV max adverses en 3 secondes et n'inflige aucun dégât. Bonne sur les mages de combat à courte portée comme Ryze, Vladimir ou Cassiopeia, mauvaise sur les mages à longue portée et ceux qui doivent tuer en un enchaînement.",
+  "en": "The rune needs 25% of the target's max health within 3 seconds and deals no damage. Good on close-range mages like Ryze, Vladimir or Cassiopeia, bad on long-range mages and one-combo killers.",
+  "tags": [
+   "runes",
+   "stormraider",
+   "mage"
+  ],
+  "level": "mid",
+  "id": "AyF34ed7CzU-k4",
+  "titleEn": "Stormraider's Surge: for melee-range mages, not artillery"
+ },
+ {
+  "video": "AyF34ed7CzU",
+  "channel": "evandabank",
+  "kind": "tip",
+  "title": "Katarina : essayer Dark Harvest",
+  "context": "Katarina, mid, choix de rune clé, patch non précisé",
+  "steps": [],
+  "fr": "Dark Harvest est faible sur la plupart des champions, mais convient à ceux qui achèvent des cibles entamées et enchaînent les éliminations. Sur Katarina, son taux de victoire dépasse Electrocute de presque 1 %, alors qu'elle est bien moins jouée.",
+  "en": "Dark Harvest is weak on most champions but fits those who finish low targets and chain takedowns. On Katarina its win rate beats Electrocute by almost 1% despite being played far less.",
+  "tags": [
+   "katarina",
+   "runes",
+   "dark harvest"
+  ],
+  "level": "mid",
+  "id": "AyF34ed7CzU-k5",
+  "titleEn": "Katarina: try Dark Harvest"
+ },
+ {
+  "video": "AyF34ed7CzU",
+  "channel": "evandabank",
+  "kind": "build",
+  "title": "Mages : page Sorcellerie et choix secondaires",
+  "context": "Mages, page de runes complète, patch non précisé",
+  "steps": [
+   "Sorcellerie en principal : Manaflow Band, ou Axiom Arcanist si vous n'avez pas besoin de mana",
+   "Transcendence dans presque tous les cas",
+   "Gathering Storm pour la fin de partie, Scorch dans une lane agressive",
+   "Meilleur secondaire : Précision, avec Legend: Haste et Cut Down, ou Presence of Mind pour le mana",
+   "Deuxième choix : Inspiration, avec Cash Back et Jack of All Trades, ou Triple Tonic si peu de statistiques différentes"
+  ],
+  "fr": "Précision passe devant grâce à Cut Down et à l'accélération de Legend: Haste. Domination est jugé le plus faible arbre secondaire pour un mage.",
+  "en": "Precision comes first thanks to Cut Down and Legend: Haste. Domination is rated the weakest secondary tree for a mage.",
+  "tags": [
+   "mage",
+   "runes",
+   "secondaire"
+  ],
+  "level": "mid",
+  "id": "AyF34ed7CzU-k6",
+  "titleEn": "Mages: Sorcery page and secondary choices"
+ },
+ {
+  "video": "AyF34ed7CzU",
+  "channel": "evandabank",
+  "kind": "tip",
+  "title": "Mages : les fragments les moins pris sont les plus gagnants",
+  "context": "Mages, fragments de runes, patch non précisé",
+  "steps": [],
+  "fr": "Première ligne : accélération de compétence. Deuxième : vitesse de déplacement pour les mages qui entrent et sortent du combat, sinon force adaptative. Troisième : PV fixes le plus souvent, utiles pour passer la lane.",
+  "en": "First row: ability haste. Second: movement speed for mages who weave in and out of fights, otherwise adaptive force. Third: usually flat health, which helps you get through lane.",
+  "tags": [
+   "mage",
+   "runes",
+   "fragments"
+  ],
+  "level": "mid",
+  "id": "AyF34ed7CzU-k7",
+  "titleEn": "Mages: the least-picked shards win the most"
+ },
+ {
+  "video": "AyF34ed7CzU",
+  "channel": "evandabank",
+  "kind": "tip",
+  "title": "Ne pas copier la rune la plus jouée",
+  "context": "Général, choix des runes",
+  "steps": [],
+  "fr": "La page la plus populaire d'un champion n'est pas forcément la meilleure. Comparez les taux de victoire et demandez-vous si la rune correspond à sa façon de combattre, en gardant en tête que les joueurs spécialisés peuvent fausser les chiffres.",
+  "en": "A champion's most popular page isn't necessarily the best. Compare win rates and ask whether the rune fits how they fight, keeping in mind that the numbers can be skewed by who plays it.",
+  "tags": [
+   "runes",
+   "statistiques"
+  ],
+  "level": "mid",
+  "id": "AyF34ed7CzU-k8",
+  "titleEn": "Don't copy the most-played rune"
+ },
+ {
+  "video": "AImLBm4uVx0",
+  "channel": "EternalHero",
+  "kind": "build",
+  "title": "Ashe ADC : objets critiques et survie",
+  "context": "Ashe, bot, patch non précisé (page de runes partielle)",
+  "steps": [
+   "Runes citées : Lethal Tempo, Biscuit Delivery, Approach Velocity",
+   "Monter le W en premier",
+   "Premier objet : Hexoptics C44, ou Kraken Slayer si vous êtes en retard",
+   "Bottes de vitesse d'attaque, ou Boots of Swiftness contre beaucoup de ralentissements",
+   "Deuxième objet : Phantom Dancer, pour traverser les sbires",
+   "Puis Infinity Edge",
+   "Contre des assassins : Immortal Shieldbow, Bloodthirster, puis Guardian Angel"
+  ],
+  "fr": "Les dégâts viennent d'Hexoptics et d'Infinity Edge. Contre une équipe fragile mais explosive, on peut se passer de Lord Dominik's Regards et miser sur la survie.",
+  "en": "Damage comes from Hexoptics and Infinity Edge. Against a squishy but bursty team, you can skip Lord Dominik's Regards and invest in survivability.",
+  "tags": [
+   "ashe",
+   "adc",
+   "objets",
+   "runes"
+  ],
+  "level": "low",
+  "id": "AImLBm4uVx0-k1",
+  "titleEn": "Ashe ADC: crit items and survival"
+ },
+ {
+  "video": "AImLBm4uVx0",
+  "channel": "EternalHero",
+  "kind": "reflex",
+  "title": "ADC : frapper quand l'adversaire va achever un sbire",
+  "context": "Ashe, bot, phase de lane",
+  "steps": [],
+  "fr": "Quand l'ADC adverse s'arrête pour achever un sbire (ou que Draven va ramasser sa hache), frappez à ce moment : il ne peut pas répondre. Reculez ensuite sans lui laisser d'échange.",
+  "en": "When the enemy ADC stops to last hit (or Draven goes to pick up an axe), hit them right then: they can't answer. Then back off without giving a return trade.",
+  "tags": [
+   "adc",
+   "lane",
+   "échange"
+  ],
+  "level": "low",
+  "id": "AImLBm4uVx0-k2",
+  "titleEn": "ADC: hit when the opponent is about to last-hit a minion"
+ },
+ {
+  "video": "AImLBm4uVx0",
+  "channel": "EternalHero",
+  "kind": "tip",
+  "title": "Ashe : bien utiliser le Q",
+  "context": "Ashe, mécanique",
+  "steps": [],
+  "fr": "Le Q demande 4 cumuls, qui tombent vite si l'on cesse d'attaquer pendant 4 secondes. Une fois à 4, placez une attaque puis activez le Q aussitôt : il réinitialise l'attaque de base.",
+  "en": "Q needs 4 stacks, which drop quickly if you stop attacking for 4 seconds. At 4, land an auto then press Q at once: it resets your basic attack.",
+  "tags": [
+   "ashe",
+   "mécanique",
+   "adc"
+  ],
+  "level": "low",
+  "id": "AImLBm4uVx0-k3",
+  "titleEn": "Ashe: use Q well"
+ },
+ {
+  "video": "AImLBm4uVx0",
+  "channel": "EternalHero",
+  "kind": "counter",
+  "title": "Ashe contre un support d'engage",
+  "context": "Ashe, bot, contre Camille, Blitzcrank, Leona ou Nautilus",
+  "steps": [
+   "Si le support adverse a disparu, reculer juste après avoir harcelé",
+   "S'il est vu ailleurs, en profiter pour attaquer l'ADC isolé",
+   "S'il engage votre support, le frapper pour le punir",
+   "Dès que l'ADC adverse arrive à portée, le prendre pour cible en priorité"
+  ],
+  "fr": "Ashe n'a pas de ruée : sa sécurité vient de l'information et de la distance. Un engage raté contre votre support est votre meilleure occasion.",
+  "en": "Ashe has no dash: her safety comes from information and spacing. A failed engage onto your support is your best opening.",
+  "tags": [
+   "ashe",
+   "support",
+   "engage",
+   "lane"
+  ],
+  "level": "mid",
+  "id": "AImLBm4uVx0-k4",
+  "titleEn": "Ashe against an engage support"
+ },
+ {
+  "video": "AImLBm4uVx0",
+  "channel": "EternalHero",
+  "kind": "tip",
+  "title": "Ashe : attaquer ou se protéger avec la flèche",
+  "context": "Ashe, ultime, combat",
+  "steps": [],
+  "fr": "L'étourdissement s'allonge avec la distance, jusqu'à 3,5 secondes : tirer de loin sur une cible fragile pour ouvrir un combat. Contre des assassins, la garder pour arrêter celui qui plonge, même si le contrôle dure alors un peu plus d'une seconde.",
+  "en": "The stun lasts longer with distance, up to 3.5 seconds: fire from afar at a squishy to start a fight. Against assassins, hold it to stop the diver, even though it then lasts just over a second.",
+  "tags": [
+   "ashe",
+   "ultime",
+   "teamfight"
+  ],
+  "level": "mid",
+  "id": "AImLBm4uVx0-k5",
+  "titleEn": "Ashe: attack or protect yourself with the arrow"
+ },
+ {
+  "video": "AImLBm4uVx0",
+  "channel": "EternalHero",
+  "kind": "plan",
+  "title": "ADC en retard : farmer en sécurité et attendre l'ouverture",
+  "context": "ADC sans ruée, milieu de partie, équipe en retard",
+  "steps": [
+   "Ne pas rejoindre un allié déjà pris en infériorité",
+   "Ramasser les vagues sûres sans trop avancer",
+   "Pousser quand la majorité des ennemis est vue ailleurs",
+   "Ne jamais entrer dans un buisson sans vision, utiliser le E d'abord",
+   "Céder un objectif perdu, puis punir une cible isolée ou trop avancée",
+   "Après un combat gagné, prendre la tour ou l'inhibiteur et rentrer avant leur retour"
+  ],
+  "fr": "Refuser les mauvais combats garde l'or et les PV, jusqu'à ce que l'ennemi s'avance trop. Rester trop longtemps après une victoire rend l'avantage.",
+  "en": "Refusing bad fights preserves gold and health until the enemy overextends. Staying too long after a win hands the lead back.",
+  "tags": [
+   "adc",
+   "macro",
+   "comeback"
+  ],
+  "level": "mid",
+  "id": "AImLBm4uVx0-k6",
+  "titleEn": "ADC behind: farm safely and wait for an opening"
+ },
+ {
+  "video": "dHjgZvtV1FY",
+  "channel": "Eagz",
+  "kind": "plan",
+  "title": "Jungler en avance : anticiper le trajet adverse et le punir",
+  "context": "Jungle (exemple avec Shaco contre Bel'Veth), début et milieu de partie",
+  "steps": [
+   "Se demander où le jungler adverse veut aller selon ce qu'il a déjà fait",
+   "Regarder son nombre de sbires pour savoir quels camps il a pris",
+   "Commencer ses camps du côté qui mène vers lui",
+   "L'attaquer sur son prochain camp ou son buff",
+   "Si l'invasion est trop risquée, nettoyer sa jungle plus vite que lui et recommencer"
+  ],
+  "fr": "Le passé du jungler adverse annonce son prochain mouvement. En avance, on cherche son 1 contre 1 plutôt que de courir après chaque voie.",
+  "en": "The enemy jungler's history tells you their next move. When ahead, look for the 1v1 with them instead of chasing every lane.",
+  "tags": [
+   "jungle",
+   "tracking",
+   "invade",
+   "tempo"
+  ],
+  "level": "high",
+  "id": "dHjgZvtV1FY-k1",
+  "titleEn": "Jungler ahead: anticipate the enemy's route and punish it"
+ },
+ {
+  "video": "dHjgZvtV1FY",
+  "channel": "Eagz",
+  "kind": "counter",
+  "title": "Shaco contre un jungler lent au départ comme Bel'Veth",
+  "context": "Shaco, jungle, contre Bel'Veth, niveaux 1 à 3",
+  "steps": [
+   "Commencer aux loups puis envahir son buff",
+   "Placer une boîte dans le buisson d'où elle peut arriver",
+   "Laisser le camp assez haut en PV pour l'attirer sans qu'elle puisse le voler",
+   "Garder la vision sur elle avec Ignite si elle entre dans un buisson",
+   "Finir avec le Q dans le dos"
+  ],
+  "fr": "Bel'Veth nettoie lentement en début de partie : la contester tôt sur son buff peut donner une élimination dès le niveau 3.",
+  "en": "Bel'Veth clears slowly early: contesting her buff early can give a kill as soon as level 3.",
+  "tags": [
+   "shaco",
+   "bel'veth",
+   "jungle",
+   "invade"
+  ],
+  "level": "high",
+  "id": "dHjgZvtV1FY-k2",
+  "titleEn": "Shaco against a slow-starting jungler like Bel'Veth"
+ },
+ {
+  "video": "dHjgZvtV1FY",
+  "channel": "Eagz",
+  "kind": "reflex",
+  "title": "Rappel caché pour tromper le jungler adverse",
+  "context": "Jungle, début de partie après une invasion réussie",
+  "steps": [],
+  "fr": "Après avoir pris un buff adverse, faites semblant de continuer vers le camp suivant, puis rappelez hors de vision (balises et sbires compris). L'adversaire vous croit encore chez lui et part vers votre jungle, où vous l'attendez avec vos objets.",
+  "en": "After taking an enemy buff, pretend to move to the next camp, then recall out of vision (wards and minions included). They think you're still on their side and head to your jungle, where you meet them with items.",
+  "tags": [
+   "jungle",
+   "rappel",
+   "vision"
+  ],
+  "level": "high",
+  "id": "dHjgZvtV1FY-k3",
+  "titleEn": "Hidden recall to fool the enemy jungler"
+ },
+ {
+  "video": "dHjgZvtV1FY",
+  "channel": "Eagz",
+  "kind": "reflex",
+  "title": "Ignorer les demandes de gank sur une voie qui ne change rien",
+  "context": "Jungle, en avance sur le jungler adverse",
+  "steps": [],
+  "fr": "Si un gank ne change pas l'état de la voie, ne lui offrez pas 20 à 30 secondes : l'adversaire en profitera pour se refaire. Restez concentré sur le contrôle de la jungle.",
+  "en": "If a gank won't change the lane, don't spend 20 to 30 seconds on it: the enemy will use them to recover. Stay focused on jungle control.",
+  "tags": [
+   "jungle",
+   "gank",
+   "tempo"
+  ],
+  "level": "mid",
+  "id": "dHjgZvtV1FY-k4",
+  "titleEn": "Ignore gank requests on a lane that changes nothing"
+ },
+ {
+  "video": "dHjgZvtV1FY",
+  "channel": "Eagz",
+  "kind": "tip",
+  "title": "Nettoyage : terminer chaque camp en direction du suivant",
+  "context": "Jungle, optimisation du nettoyage",
+  "steps": [],
+  "fr": "Tirez le camp vers votre prochaine destination pour gagner plusieurs secondes. Sans sort à distance disponible, le Smite peut servir à attirer le camp vers vous.",
+  "en": "Pull the camp toward your next destination to save several seconds. With no ranged spell available, Smite can be used to draw the camp to you.",
+  "tags": [
+   "jungle",
+   "clear"
+  ],
+  "level": "mid",
+  "id": "dHjgZvtV1FY-k5",
+  "titleEn": "Clearing: finish each camp facing the next one"
+ },
+ {
+  "video": "dHjgZvtV1FY",
+  "channel": "Eagz",
+  "kind": "tip",
+  "title": "Rappeler avant un objectif peut être plus rapide que marcher",
+  "context": "Jungle, avant les larves",
+  "steps": [],
+  "fr": "Après le dernier camp, un rappel permet de dépenser son or puis de ressortir vers le camp ou l'objectif suivant plus vite qu'en traversant la carte à pied.",
+  "en": "After the last camp, recalling lets you spend gold and come back out to the next camp or objective faster than walking across the map.",
+  "tags": [
+   "jungle",
+   "rappel",
+   "tempo"
+  ],
+  "level": "mid",
+  "id": "dHjgZvtV1FY-k6",
+  "titleEn": "Recalling before an objective can be faster than walking"
+ },
+ {
+  "video": "kyYGlvy1v50",
+  "channel": "young",
+  "kind": "plan",
+  "title": "Mid : quand quitter sa voie pour roamer",
+  "context": "Mid, début de partie, solo queue",
+  "steps": [
+   "Pousser la vague d'abord pour avoir du temps libre",
+   "Déplacer la caméra et observer la cible : Flash disponible, position, attitude",
+   "Y aller seulement si l'élimination est probable, sinon revenir à la vague",
+   "Accepter de perdre quelques sbires contre une élimination",
+   "Après un gank réussi, pousser la vague de la voie libérée si vous êtes déjà sur place"
+  ],
+  "fr": "Avant chaque déplacement, comparez ce que vous abandonnez et ce que vous gagnez. Une vague perdue pour rien coûte cher.",
+  "en": "Before every move, compare what you give up with what you gain. A wave lost for nothing is expensive.",
+  "tags": [
+   "mid",
+   "roam",
+   "tempo",
+   "vague"
+  ],
+  "level": "low",
+  "id": "kyYGlvy1v50-k1",
+  "titleEn": "Mid: when to leave your lane to roam"
+ },
+ {
+  "video": "kyYGlvy1v50",
+  "channel": "young",
+  "kind": "plan",
+  "title": "Milieu de partie : trois questions sur une voie de côté",
+  "context": "Mid ou solo laner, milieu de partie, solo queue",
+  "steps": [
+   "Suis-je seul sur une vague que je peux prendre ?",
+   "Combien d'ennemis sont visibles, et est-ce que je gagne le 1 contre 1 ?",
+   "Un objectif arrive-t-il bientôt, et ai-je encore mes sorts importants ?",
+   "Si les ennemis manquent sur la carte, s'arrêter avant de dépasser la vision de l'équipe"
+  ],
+  "fr": "Allez sur la voie libre, jouez agressif avec le surnombre et prudemment sans information. Une vague de plus sans vision peut offrir votre prime.",
+  "en": "Go to the open lane, play aggressive with numbers and safe without information. One more wave without vision can hand over your shutdown.",
+  "tags": [
+   "mid",
+   "side lane",
+   "macro",
+   "surnombre"
+  ],
+  "level": "mid",
+  "id": "kyYGlvy1v50-k2",
+  "titleEn": "Mid game: three questions about a side lane"
+ },
+ {
+  "video": "kyYGlvy1v50",
+  "channel": "young",
+  "kind": "reflex",
+  "title": "40 secondes sans farmer : revenir à une vague",
+  "context": "Général, milieu de partie, solo queue",
+  "steps": [],
+  "fr": "Après une suite de combats, si vous n'avez pas touché de vague depuis un moment et qu'aucun objectif n'est en jeu, reprenez la vague disponible la plus proche au lieu de suivre les signaux.",
+  "en": "After a string of fights, if you haven't touched a wave for a while and no objective is up, take the nearest available wave instead of following pings.",
+  "tags": [
+   "farm",
+   "macro"
+  ],
+  "level": "low",
+  "id": "kyYGlvy1v50-k3",
+  "titleEn": "40 seconds without farming: go back to a wave"
+ },
+ {
+  "video": "kyYGlvy1v50",
+  "channel": "young",
+  "kind": "plan",
+  "title": "Préparer un dragon depuis la voie du bas",
+  "context": "Mid ou assassin (exemple Akali), milieu de partie",
+  "steps": [
+   "Farmer jusqu'à la dernière minute sans perdre de PV ni de sorts majeurs",
+   "Pousser la vague proche de l'objectif juste avant son apparition",
+   "Se cacher dans un buisson sans vision ennemie",
+   "Attaquer de flanc si l'équipe adverse conteste"
+  ],
+  "fr": "La vague poussée force une réponse et votre position cachée menace les carries. Même repéré, vous gênez l'approche ennemie.",
+  "en": "The pushed wave demands an answer and your hidden spot threatens the carries. Even if spotted, you disrupt their approach.",
+  "tags": [
+   "dragon",
+   "flanc",
+   "assassin",
+   "macro"
+  ],
+  "level": "mid",
+  "id": "kyYGlvy1v50-k4",
+  "titleEn": "Set up a dragon from bot lane"
+ },
+ {
+  "video": "kyYGlvy1v50",
+  "channel": "young",
+  "kind": "plan",
+  "title": "Avec le Baron : pousser deux voies, ne pas chercher le combat",
+  "context": "Général, fin de partie, Baron obtenu",
+  "steps": [
+   "Se répartir sur deux voies",
+   "Faire arriver les deux vagues renforcées en même temps sous les tours",
+   "Laisser les sbires faire pression au lieu d'entrer dans la jungle",
+   "Rentrer dépenser l'or quand l'ennemi défend bien, puis recommencer"
+  ],
+  "fr": "Le Baron renforce les sbires : l'ennemi doit réagir. Se battre loin d'une vague lui donne justement ce qu'il cherche.",
+  "en": "Baron strengthens minions: the enemy must react. Fighting away from a wave gives them exactly what they want.",
+  "tags": [
+   "baron",
+   "siège",
+   "macro"
+  ],
+  "level": "low",
+  "id": "kyYGlvy1v50-k5",
+  "titleEn": "With Baron: push two lanes, don't look for the fight"
+ },
+ {
+  "video": "kyYGlvy1v50",
+  "channel": "young",
+  "kind": "reflex",
+  "title": "Prédire un ennemi grâce aux vagues",
+  "context": "Mid, milieu de partie",
+  "steps": [],
+  "fr": "Si une grosse vague arrive sur une voie sans personne, un ennemi viendra la chercher. Attendez-le sur son trajet, hors de vision.",
+  "en": "If a big wave is heading into an empty lane, an enemy will come to collect it. Wait along their path, out of vision.",
+  "tags": [
+   "vague",
+   "embuscade",
+   "macro"
+  ],
+  "level": "mid",
+  "id": "kyYGlvy1v50-k6",
+  "titleEn": "Predict an enemy through the waves"
+ },
+ {
+  "video": "kyYGlvy1v50",
+  "channel": "young",
+  "kind": "tip",
+  "title": "Mid en avance : céder le mid à l'ADC et prendre un côté",
+  "context": "Mid, vers 14 minutes, chute des premières tours",
+  "steps": [],
+  "fr": "Quand les tours tombent, demandez l'échange de voie avec la bot lane : elle joue le mid, vous prenez le côté où votre 1 contre 1 est gagnant. Si l'allié refuse, continuez simplement avec la meilleure option restante.",
+  "en": "When towers fall, ask for a lane swap with bot lane: they take mid, you take the side where you win the 1v1. If they refuse, simply move on to the next best option.",
+  "tags": [
+   "mid",
+   "swap",
+   "side lane"
+  ],
+  "level": "mid",
+  "id": "kyYGlvy1v50-k7",
+  "titleEn": "Mid ahead: give mid to the ADC and take a side"
+ },
+ {
+  "video": "kyYGlvy1v50",
+  "channel": "young",
+  "kind": "tip",
+  "title": "Lane perdue : rentrer quand la vague revient vers soi",
+  "context": "Mid, phase de lane en difficulté",
+  "steps": [],
+  "fr": "Quand la vague adverse pousse lentement vers votre tour, un rappel ne coûte qu'un ou deux sbires. Cherchez ces moments, et les combats de rivière où vous arrivez en premier, pour revenir dans la partie.",
+  "en": "When the enemy wave slowly pushes toward your tower, a recall costs only a minion or two. Look for these moments, and river fights where you arrive first, to get back into the game.",
+  "tags": [
+   "mid",
+   "rappel",
+   "lane"
+  ],
+  "level": "mid",
+  "id": "kyYGlvy1v50-k8",
+  "titleEn": "Lost lane: go back when the wave returns to you"
+ },
+ {
+  "video": "0YkNgVnxeW4",
+  "channel": "JonathanSong",
+  "kind": "plan",
+  "title": "Milieu de partie : la formation 1-3-1 souple",
+  "context": "Équipe, milieu de partie, après la chute de la tour du bas",
+  "steps": [
+   "ADC, support et jungler contrôlent le mid et la rivière",
+   "Le mid laner prend le côté fort, avec la vision de l'équipe",
+   "Le top solide prend le côté faible",
+   "Pousser les vagues en même temps pour créer plusieurs problèmes à la fois",
+   "Convertir la première erreur en objectif"
+  ],
+  "fr": "L'ADC va au mid car la voie est courte et centrale, et le support peut baliser des deux côtés. La pression simultanée force l'ennemi à choisir ce qu'il abandonne.",
+  "en": "The ADC goes mid because the lane is short and central, and the support can ward either side. Simultaneous pressure forces the enemy to choose what to give up.",
+  "tags": [
+   "macro",
+   "1-3-1",
+   "side lane",
+   "équipe"
+  ],
+  "level": "mid",
+  "id": "0YkNgVnxeW4-k1",
+  "titleEn": "Mid game: the flexible 1-3-1 formation"
+ },
+ {
+  "video": "0YkNgVnxeW4",
+  "channel": "JonathanSong",
+  "kind": "tip",
+  "title": "Côté faible : survivre est le travail",
+  "context": "Top tank ou solo laner côté faible, milieu de partie (exemple Ornn contre Camille)",
+  "steps": [],
+  "fr": "Votre rôle est de garder vos PV hauts, d'empêcher la prise de la tour, de bloquer les flancs vers le mid et de garder Teleport. Chercher le solo kill contre un split pusher est hors sujet.",
+  "en": "Your job is to stay healthy, protect the tower, block flanks toward mid and hold Teleport. Hunting a solo kill against a split pusher is beside the point.",
+  "tags": [
+   "top",
+   "weak side",
+   "teleport"
+  ],
+  "level": "mid",
+  "id": "0YkNgVnxeW4-k2",
+  "titleEn": "Weak side: surviving is the job"
+ },
+ {
+  "video": "0YkNgVnxeW4",
+  "channel": "JonathanSong",
+  "kind": "reflex",
+  "title": "Un ennemi disparaît d'une voie : reculer tout de suite",
+  "context": "Équipe, milieu de partie",
+  "steps": [],
+  "fr": "Si le laner adverse a poussé sa vague et n'est plus visible, annoncez-le et faites reculer le mid sous la tour. À l'inverse, s'il est vu en train de ramasser une vague, c'est votre moment pour avancer et baliser.",
+  "en": "If the enemy laner has shoved and vanished, call it and have mid back up to tower. Conversely, if they're seen catching a wave, it's your window to move up and ward.",
+  "tags": [
+   "vision",
+   "roam",
+   "communication"
+  ],
+  "level": "mid",
+  "id": "0YkNgVnxeW4-k3",
+  "titleEn": "An enemy disappears from a lane: back off right away"
+ },
+ {
+  "video": "0YkNgVnxeW4",
+  "channel": "JonathanSong",
+  "kind": "tip",
+  "title": "Balises : choisir un quart de carte et le garder",
+  "context": "Équipe, milieu de partie, avant un objectif",
+  "steps": [],
+  "fr": "Placez la vision du côté de l'objectif visé, là où joue votre carry de côté : elle protège son farm et prépare l'objectif. Le support balise juste après une vague poussée, jamais seul sur un mauvais moment.",
+  "en": "Put vision on the side of your target objective, where your side-lane carry plays: it protects their farm and sets up the objective. The support wards right after a shoved wave, never alone on a bad timing.",
+  "tags": [
+   "vision",
+   "support",
+   "objectif"
+  ],
+  "level": "mid",
+  "id": "0YkNgVnxeW4-k4",
+  "titleEn": "Wards: pick a quarter of the map and keep it"
+ },
+ {
+  "video": "0YkNgVnxeW4",
+  "channel": "JonathanSong",
+  "kind": "reflex",
+  "title": "Split push : s'arrêter quand l'équipe rentre en base",
+  "context": "Solo laner, milieu de partie",
+  "steps": [],
+  "fr": "Pousser loin n'est bon que si le reste de l'équipe menace quelque chose en même temps. Si vos alliés rappellent, le jungler adverse est libre de venir : reculez ou rappelez avec eux.",
+  "en": "Pushing deep only works if the rest of the team threatens something at the same time. If your allies recall, the enemy jungler is free to come: back off or reset with them.",
+  "tags": [
+   "split push",
+   "top",
+   "tempo"
+  ],
+  "level": "mid",
+  "id": "0YkNgVnxeW4-k5",
+  "titleEn": "Split push: stop when the team recalls to base"
+ },
+ {
+  "video": "0YkNgVnxeW4",
+  "channel": "JonathanSong",
+  "kind": "counter",
+  "title": "Limiter un ultime global comme Shen ou Twisted Fate",
+  "context": "Contre Shen ou Twisted Fate, milieu de partie",
+  "steps": [
+   "Pousser fort sa voie pour le bloquer sous sa tour",
+   "Garder la menace sur la tour ou l'inhibiteur",
+   "S'il part, prendre les vagues et la tour en échange"
+  ],
+  "fr": "On n'empêche pas toujours l'ultime, mais on le rend coûteux. Un split pusher en retard ne crée pas cette menace et laisse Shen partir librement.",
+  "en": "You can't always stop the ultimate, but you can make it costly. A split pusher who is behind doesn't create that threat and lets Shen leave freely.",
+  "tags": [
+   "shen",
+   "twisted fate",
+   "global",
+   "split push"
+  ],
+  "level": "mid",
+  "id": "0YkNgVnxeW4-k6",
+  "titleEn": "Limit a global ultimate like Shen or Twisted Fate"
+ },
+ {
+  "video": "0YkNgVnxeW4",
+  "channel": "JonathanSong",
+  "kind": "reflex",
+  "title": "Dragon déjà verrouillé par l'ennemi : jouer l'autre côté",
+  "context": "Équipe, milieu de partie, objectif contesté",
+  "steps": [],
+  "fr": "Si l'ennemi est installé bien avant vous avec des mages forts et que la rivière est inaccessible, prenez une ressource de l'autre côté de la carte au lieu de forcer l'entrée.",
+  "en": "If the enemy is set up well before you with strong mages and the river is unsafe, take something on the other side of the map instead of forcing your way in.",
+  "tags": [
+   "dragon",
+   "échange",
+   "macro"
+  ],
+  "level": "mid",
+  "id": "0YkNgVnxeW4-k7",
+  "titleEn": "Dragon already locked by the enemy: play the other side"
+ },
+ {
+  "video": "sKrPbRl0YPg",
+  "channel": "Drututt",
+  "kind": "plan",
+  "title": "Fiora : geler la première vague contre un champion à distance",
+  "context": "Fiora, top, contre Twisted Fate, niveaux 1 et 2, saison 16",
+  "steps": [
+   "Prendre le buisson et ne pas attirer la vague trop tôt",
+   "Une fois les sbires de mêlée morts, attirer les trois sbires mages",
+   "Bloquer avec son corps sa propre vague quand elle arrive au croisement",
+   "Laisser l'adversaire achever ses sbires pour que la vague vienne vers vous",
+   "Prendre E au niveau 2 et le tenir hors de portée d'expérience"
+  ],
+  "fr": "La vague reste de votre côté et l'adversaire à distance doit s'exposer pour chaque sbire. Attention à l'agression des sbires pendant que vous le repoussez.",
+  "en": "The wave stays on your side and the ranged opponent must expose themselves for every minion. Watch minion aggro while zoning.",
+  "tags": [
+   "fiora",
+   "top",
+   "vague",
+   "freeze"
+  ],
+  "level": "high",
+  "id": "sKrPbRl0YPg-k1",
+  "titleEn": "Fiora: freeze the first wave against a ranged champion"
+ },
+ {
+  "video": "sKrPbRl0YPg",
+  "channel": "Drututt",
+  "kind": "build",
+  "title": "Fiora en avance : Endless Hunger et ténacité",
+  "context": "Fiora, top, contre beaucoup de contrôles, saison 16 (partiel)",
+  "steps": [
+   "Tiamat tôt pour gérer les vagues",
+   "Déjà en avance : Endless Hunger à la place de Blade of the Ruined King",
+   "Mercury's Treads pour la ténacité",
+   "Ensuite Death's Dance, ou Hullbreaker à la place avec encore plus d'avance, pour jouer uniquement les côtés"
+  ],
+  "fr": "Quand l'avance est faite, on n'a plus besoin d'un objet pour la créer : la ténacité permet de plonger malgré les contrôles.",
+  "en": "Once you're ahead you no longer need an item to create the lead: tenacity lets you dive through crowd control.",
+  "tags": [
+   "fiora",
+   "top",
+   "objets",
+   "ténacité"
+  ],
+  "level": "high",
+  "id": "sKrPbRl0YPg-k2",
+  "titleEn": "Fiora ahead: Endless Hunger and tenacity"
+ },
+ {
+  "video": "sKrPbRl0YPg",
+  "channel": "Drututt",
+  "kind": "tip",
+  "title": "Fiora : ne pas gaspiller la parade",
+  "context": "Fiora, top, duels",
+  "steps": [],
+  "fr": "Gardez le W pour un sort décisif ou prévisible, par exemple un simple Q de Yone, plutôt que de répondre à la première provocation. Dans les parties où la parade compte beaucoup, monter le W en deuxième est une option.",
+  "en": "Save W for a decisive or predictable spell, such as Yone's basic Q, rather than reacting to the first bait. In games where the parry matters a lot, maxing W second is an option.",
+  "tags": [
+   "fiora",
+   "mécanique",
+   "duel"
+  ],
+  "level": "high",
+  "id": "sKrPbRl0YPg-k3",
+  "titleEn": "Fiora: don't waste the parry"
+ },
+ {
+  "video": "sKrPbRl0YPg",
+  "channel": "Drututt",
+  "kind": "plan",
+  "title": "Split push en avance : fixer les ennemis puis finir",
+  "context": "Fiora ou split pusher en avance, milieu et fin de partie",
+  "steps": [
+   "Pousser le côté quand le reste de l'équipe met aussi la pression",
+   "Compter les ennemis visibles, reculer s'ils arrivent à plusieurs",
+   "S'ils rentrent en base, prendre les autres de flanc",
+   "S'ils se battent ailleurs, courir vers la base au lieu de rejoindre le combat",
+   "Rentrer, puis revenir par Teleport sur une vague avancée"
+  ],
+  "fr": "La menace sur la base oblige l'ennemi à se séparer. Finir la partie est plus sûr que d'ajouter une élimination.",
+  "en": "The threat on their base forces the enemy to split. Ending the game is safer than adding another kill.",
+  "tags": [
+   "split push",
+   "fiora",
+   "teleport",
+   "macro"
+  ],
+  "level": "mid",
+  "id": "sKrPbRl0YPg-k4",
+  "titleEn": "Split push ahead: pin the enemies then finish"
+ },
+ {
+  "video": "sKrPbRl0YPg",
+  "channel": "Drututt",
+  "kind": "tip",
+  "title": "Tour : Tiamat pour les sbires, attaques sur la structure",
+  "context": "Top avec Tiamat, siège de tour",
+  "steps": [],
+  "fr": "Avec Tiamat, laissez les dégâts de zone nettoyer la vague et gardez vos attaques pour la tour : elle tombe plus vite.",
+  "en": "With Tiamat, let area damage clear the wave and keep your autos for the tower: it falls faster.",
+  "tags": [
+   "top",
+   "tour",
+   "tiamat"
+  ],
+  "level": "mid",
+  "id": "sKrPbRl0YPg-k5",
+  "titleEn": "Tower: Tiamat for minions, attacks on the structure"
+ },
+ {
+  "video": "2A_tKRdwPGY",
+  "channel": "Palco",
+  "kind": "build",
+  "title": "Garen : build simple pour toutes les parties",
+  "context": "Garen, top, objets, saison 16",
+  "steps": [
+   "Stridebreaker",
+   "Phantom Dancer",
+   "Mortal Reminder",
+   "Youmuu's Ghostblade",
+   "Spear of Shojin"
+  ],
+  "fr": "Une suite d'objets offensive et facile à retenir quand on débute sur Garen. Les autres builds sont meilleurs dès que l'on sait s'adapter à l'équipe adverse.",
+  "en": "An offensive, easy-to-remember item path for newer Garen players. Other builds are better once you can adapt to the enemy team.",
+  "tags": [
+   "garen",
+   "top",
+   "objets"
+  ],
+  "level": "low",
+  "id": "2A_tKRdwPGY-k1",
+  "titleEn": "Garen: a simple build for every game"
+ },
+ {
+  "video": "2A_tKRdwPGY",
+  "channel": "Palco",
+  "kind": "build",
+  "title": "Garen : bottes et objet de départ selon l'adversaire",
+  "context": "Garen, top, objets de départ et bottes, saison 16, bottes de vitesse d'attaque à jour du patch 26.16",
+  "steps": [
+   "Départ passe-partout : Doran's Shield",
+   "Doran's Blade avec E au niveau 1 et Conqueror contre un niveau 1 faible (Irelia, Nasus)",
+   "Doran's Helm contre des dégâts mixtes en all-in (Jax, Shen)",
+   "Long Sword et potion réutilisable contre une lane sans échange (Singed)",
+   "Boots of Swiftness par défaut, Ionian Boots of Lucidity contre un tank ou pour les sorts d'invocateur",
+   "Plated Steelcaps contre Darius, Irelia ou Tryndamere",
+   "Berserker's Greaves : déconseillées dans la vidéo, mais renforcées depuis (25 à 30 % de vitesse d'attaque au patch 26.16)"
+  ],
+  "fr": "Les bottes de vitesse d'attaque étaient jugées trop faibles en juin ; elles ont été renforcées au patch 26.16. Mercury's Treads servent surtout contre énormément de contrôles, car le W apporte déjà de la ténacité.",
+  "en": "Attack speed boots were considered too weak in June; they were buffed in patch 26.16. Mercury's Treads are mostly for heavy crowd control, since W already gives tenacity.",
+  "tags": [
+   "garen",
+   "top",
+   "bottes",
+   "départ"
+  ],
+  "level": "low",
+  "id": "2A_tKRdwPGY-k2",
+  "titleEn": "Garen: boots and starting item by opponent"
+ },
+ {
+  "video": "2A_tKRdwPGY",
+  "channel": "Palco",
+  "kind": "build",
+  "title": "Garen contre la mêlée : Trinity Force pour le split push",
+  "context": "Garen, top, contre un champion de mêlée, saison 16",
+  "steps": [
+   "Trinity Force en premier dans la plupart des duels",
+   "Phantom Dancer en deuxième s'il n'achète pas d'armure",
+   "Mortal Reminder en deuxième s'il prend Plated Steelcaps",
+   "Contre un tank à PV (Sion, Mundo, Cho'Gath) : Lord Dominik's Regards puis Spear of Shojin",
+   "Contre Yasuo, Yone, Riven ou Ambessa : Serpent's Fang en deuxième",
+   "Garder Stridebreaker contre Darius ou Sett"
+  ],
+  "fr": "Trinity Force est le meilleur objet de duel de Garen. Contre un adversaire qui peut acheter Randuin's Omen, évitez de cumuler Phantom Dancer et un autre objet critique.",
+  "en": "Trinity Force is Garen's best dueling item. Against someone who can buy Randuin's Omen, avoid stacking Phantom Dancer with another crit item.",
+  "tags": [
+   "garen",
+   "top",
+   "split push",
+   "objets"
+  ],
+  "level": "mid",
+  "id": "2A_tKRdwPGY-k3",
+  "titleEn": "Garen against melee: Trinity Force for split pushing"
+ },
+ {
+  "video": "2A_tKRdwPGY",
+  "channel": "Palco",
+  "kind": "build",
+  "title": "Garen contre des champions à distance fragiles",
+  "context": "Garen, top, contre une équipe à distance peu armurée, saison 16",
+  "steps": [
+   "Stridebreaker pour rattraper les cibles",
+   "Youmuu's Ghostblade en deuxième",
+   "Phantom Dancer en troisième, ou Mortal Reminder si besoin de pénétration",
+   "Contre un champion à distance résistant comme Gnar : pénétration d'armure dès le deuxième objet",
+   "Dead Man's Plate ou Force of Nature ensuite"
+  ],
+  "fr": "Contre des cibles sans armure, la vitesse et la létalité suffisent : si vous les attrapez, elles meurent.",
+  "en": "Against targets with no armor, speed and lethality are enough: if you catch them, they die.",
+  "tags": [
+   "garen",
+   "top",
+   "létalité",
+   "ranged"
+  ],
+  "level": "mid",
+  "id": "2A_tKRdwPGY-k4",
+  "titleEn": "Garen against fragile ranged champions"
+ },
+ {
+  "video": "2A_tKRdwPGY",
+  "channel": "Palco",
+  "kind": "build",
+  "title": "Garen en retard : devenir utile à l'équipe",
+  "context": "Garen, top, en retard ou avec des carries AD forts, saison 16",
+  "steps": [
+   "Stridebreaker pour entrer et ressortir des combats",
+   "Black Cleaver pour réduire l'armure au profit des alliés AD",
+   "Serpent's Fang contre les boucliers",
+   "Dead Man's Plate, Force of Nature ou Sterak's Gage pour survivre",
+   "Executioner's Calling si l'ennemi se soigne beaucoup"
+  ],
+  "fr": "Vous absorbez les sorts, silencez et réduisez l'armure, puis achevez avec l'ultime. Poussez seulement la vague de côté avant de rejoindre l'équipe.",
+  "en": "You soak spells, silence and shred armor, then execute with the ultimate. Just push the side wave before joining your team.",
+  "tags": [
+   "garen",
+   "teamfight",
+   "objets"
+  ],
+  "level": "mid",
+  "id": "2A_tKRdwPGY-k5",
+  "titleEn": "Garen behind: become useful to the team"
+ },
+ {
+  "video": "2A_tKRdwPGY",
+  "channel": "Palco",
+  "kind": "build",
+  "title": "Garen très en avance avec Conqueror : Guardian Angel en troisième",
+  "context": "Garen, top, forte avance, saison 16",
+  "steps": [
+   "Stridebreaker",
+   "Phantom Dancer",
+   "Guardian Angel",
+   "Mortal Reminder ou Black Cleaver selon l'armure et les soins",
+   "Sterak's Gage en dernier"
+  ],
+  "fr": "Avec Conqueror, Garen utilise sa vitesse pour entrer et n'a plus d'issue. Guardian Angel protège la prime et laisse à l'équipe le temps d'arriver.",
+  "en": "With Conqueror, Garen uses his speed to go in and has no way out. Guardian Angel protects the shutdown and gives the team time to arrive.",
+  "tags": [
+   "garen",
+   "conqueror",
+   "snowball",
+   "objets"
+  ],
+  "level": "mid",
+  "id": "2A_tKRdwPGY-k6",
+  "titleEn": "Garen far ahead with Conqueror: Guardian Angel third"
+ },
+ {
+  "video": "2A_tKRdwPGY",
+  "channel": "Palco",
+  "kind": "counter",
+  "title": "Garen contre un mage de côté : Hullbreaker pour le retenir",
+  "context": "Garen, top, contre Anivia, Aurora ou Orianna en voie de côté, saison 16",
+  "steps": [
+   "Construire Phantom Dancer pour pousser vite",
+   "Ajouter Hullbreaker en troisième objet",
+   "Pousser sans arrêt la voie de côté",
+   "Prendre la tour s'il part rejoindre un combat"
+  ],
+  "fr": "Un mage gère mal le sbire canon renforcé par Hullbreaker. Le retenir sur le côté l'empêche de peser dans les combats d'équipe où il est plus fort que vous.",
+  "en": "Mages struggle with the cannon minion empowered by Hullbreaker. Holding them in the side lane keeps them out of teamfights where they outclass you.",
+  "tags": [
+   "garen",
+   "anivia",
+   "split push",
+   "hullbreaker"
+  ],
+  "level": "mid",
+  "id": "2A_tKRdwPGY-k7",
+  "titleEn": "Garen against a side-lane mage: Hullbreaker to hold them"
+ },
+ {
+  "video": "2A_tKRdwPGY",
+  "channel": "Palco",
+  "kind": "reflex",
+  "title": "Garen : objets défensifs selon la menace",
+  "context": "Garen, top, milieu et fin de partie, saison 16",
+  "steps": [],
+  "fr": "Un carry critique adverse très en avance : Randuin's Omen. Un mage à burst : Kaenic Rookern. Un allié qui soigne ou protège (Soraka, Milio), surtout avec Sterak's Gage : Spirit Visage plutôt que Force of Nature.",
+  "en": "A very fed enemy crit carry: Randuin's Omen. A burst mage: Kaenic Rookern. A healing or shielding ally (Soraka, Milio), especially with Sterak's Gage: Spirit Visage over Force of Nature.",
+  "tags": [
+   "garen",
+   "objets",
+   "défense"
+  ],
+  "level": "mid",
+  "id": "2A_tKRdwPGY-k8",
+  "titleEn": "Garen: defensive items by threat"
+ },
+ {
+  "video": "Wu3TxEgst4A",
+  "channel": "SkillCappedChallengerLoLGuides",
+  "kind": "tip",
+  "title": "Saison 17 (PBE) : Blade of the Ruined King perdrait son ralentissement",
+  "context": "Champions à l'attaque, aperçu PBE de la saison 17, valeurs susceptibles de changer",
+  "steps": [],
+  "fr": "L'objet infligerait plus de dégâts et donnerait plus de vol de vie, mais ne ralentirait plus. Bon pour ceux qui collent facilement (Yone, Yasuo, Irelia, Bel'Veth, Vayne), mauvais pour Kog'Maw, Trundle ou Warwick.",
+  "en": "The item would deal more damage and give more life steal but no longer slow. Good for those who stick easily (Yone, Yasuo, Irelia, Bel'Veth, Vayne), bad for Kog'Maw, Trundle or Warwick.",
+  "tags": [
+   "saison 17",
+   "pbe",
+   "objets",
+   "botrk"
+  ],
+  "level": "mid",
+  "id": "Wu3TxEgst4A-k1",
+  "titleEn": "Season 17 (PBE): Blade of the Ruined King would lose its slow"
+ },
+ {
+  "video": "Wu3TxEgst4A",
+  "channel": "SkillCappedChallengerLoLGuides",
+  "kind": "tip",
+  "title": "Saison 17 (PBE) : Wit's End redeviendrait intéressant",
+  "context": "Champions à l'attaque contre des dégâts magiques, aperçu PBE de la saison 17, valeurs susceptibles de changer",
+  "steps": [],
+  "fr": "L'objet gagnerait 200 PV et de la vitesse de déplacement quand les PV baissent, contre moins de vitesse d'attaque et la perte de la ténacité. À surveiller sur Irelia, Bel'Veth, Master Yi, et surtout Trundle ou Jax.",
+  "en": "The item would gain 200 health and movement speed as health drops, in exchange for less attack speed and no tenacity. Watch it on Irelia, Bel'Veth, Master Yi, and especially Trundle or Jax.",
+  "tags": [
+   "saison 17",
+   "pbe",
+   "objets",
+   "wit's end"
+  ],
+  "level": "mid",
+  "id": "Wu3TxEgst4A-k2",
+  "titleEn": "Season 17 (PBE): Wit's End would become interesting again"
+ },
+ {
+  "video": "Wu3TxEgst4A",
+  "channel": "SkillCappedChallengerLoLGuides",
+  "kind": "tip",
+  "title": "Saison 17 (PBE) : Terminus sans résistances",
+  "context": "Tireurs à l'impact, aperçu PBE de la saison 17, valeurs susceptibles de changer",
+  "steps": [],
+  "fr": "Terminus atteindrait plus vite sa pénétration maximale de 30 %, mais ne donnerait plus d'armure ni de résistance magique. Les champions qui se battent de près (Kalista, Kai'Sa, Kog'Maw, Vayne) pourraient y perdre.",
+  "en": "Terminus would reach its maximum 30% penetration faster but no longer give armor or magic resist. Champions who fight up close (Kalista, Kai'Sa, Kog'Maw, Vayne) could lose out.",
+  "tags": [
+   "saison 17",
+   "pbe",
+   "objets",
+   "terminus"
+  ],
+  "level": "mid",
+  "id": "Wu3TxEgst4A-k3",
+  "titleEn": "Season 17 (PBE): Terminus without resistances"
+ },
+ {
+  "video": "Wu3TxEgst4A",
+  "channel": "SkillCappedChallengerLoLGuides",
+  "kind": "tip",
+  "title": "Saison 17 (PBE) : retour annoncé de Kleptomancy",
+  "context": "Runes d'Inspiration, aperçu PBE de la saison 17, valeurs susceptibles de changer",
+  "steps": [],
+  "fr": "Après un sort, les deux attaques suivantes sur un champion pourraient donner de l'or ou des récompenses. À tester sur les champions qui enchaînent sorts et attaques, comme Lucian, Akshan ou Zeri, et sur les tireurs du top contre la mêlée.",
+  "en": "After a spell, your next two attacks on a champion could grant gold or rewards. Worth testing on champions who chain spells and autos, like Lucian, Akshan or Zeri, and on ranged tops into melee.",
+  "tags": [
+   "saison 17",
+   "pbe",
+   "runes",
+   "kleptomancy"
+  ],
+  "level": "mid",
+  "id": "Wu3TxEgst4A-k4",
+  "titleEn": "Season 17 (PBE): Kleptomancy announced to return"
+ },
+ {
+  "video": "Wu3TxEgst4A",
+  "channel": "SkillCappedChallengerLoLGuides",
+  "kind": "tip",
+  "title": "Saison 17 (PBE) : Serpent's Fang moins efficace contre les boucliers",
+  "context": "AD contre boucliers, aperçu PBE de la saison 17, valeurs susceptibles de changer",
+  "steps": [],
+  "fr": "L'objet infligerait des dégâts bonus aux boucliers et vous soignerait, mais ne réduirait plus ceux que l'ennemi reçoit. Il resterait un achat de situation.",
+  "en": "The item would deal bonus damage to shields and heal you, but no longer reduce shields the enemy receives. It would remain a situational buy.",
+  "tags": [
+   "saison 17",
+   "pbe",
+   "objets",
+   "boucliers"
+  ],
+  "level": "mid",
+  "id": "Wu3TxEgst4A-k5",
+  "titleEn": "Season 17 (PBE): Serpent's Fang less effective against shields"
  }
 ]

@@ -2,6 +2,7 @@ import { throttled, tooMany } from "@/core/account/rate-limit";
 import { currentUser } from "@/core/account/current";
 import { placePrediction, removePrediction, wallet } from "@/core/predictions/store";
 import { startTime, votingState } from "@/core/predictions/scoring";
+import { isPausedGame } from "@/core/site/features";
 import { isPredGame, loadTournament, type PredGame } from "@/core/predictions/games";
 
 /** Vote (POST) or withdraw a vote (DELETE) for a match of a game with predictions. Everything is checked again here: the page is only a form. */
@@ -21,6 +22,8 @@ export async function POST(req: Request) {
   if (await throttled(c.db, `api:pronostics:${c.user.id}`, 40, 1)) return tooMany();
   const b = await read(req);
   if (!b || !b.pick) return bad("invalid");
+  // A paused game takes no new vote (PAUSED_GAMES); votes already placed are still settled, and can still be withdrawn (DELETE).
+  if (isPausedGame(b.game)) return bad("paused", 409);
   const t = await loadTournament(b.game, b.tournament);
   if (!t) return bad("unavailable", 503);
   const m = t.matches.find((x) => x.key === b.matchKey);

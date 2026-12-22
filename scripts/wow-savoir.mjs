@@ -1,0 +1,113 @@
+// Builds src/games/wow/data/savoir/*.json from the video lots (knowledge/raw/wow/lot-*.json on the savoir-videos branch):
+//   node scripts/wow-savoir.mjs <dir holding lot-*.json>
+// One file per version and class ("retail-rogue.json", "forever-general.json"…), so a class page loads only its own tips.
+// Creators' names are NOT kept (Martin's choice, as on AoE IV): only the video id, to link the source.
+import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+
+const dir = process.argv[2];
+if (!dir) throw new Error("usage: node scripts/wow-savoir.mjs <dir>");
+const out = "src/games/wow/data/savoir";
+rmSync(out, { recursive: true, force: true });
+mkdirSync(out, { recursive: true });
+
+const fold = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9+]+/g, " ");
+// Order matters: "chasseur de demons" before "chasseur".
+const CLASSES = [
+  ["Death Knight", ["chevalier de la mort", "death knight", "dk"]],
+  ["Demon Hunter", ["chasseur de demons", "demon hunter", "dh"]],
+  ["Druid", ["druide", "druid"]],
+  ["Evoker", ["evocateur", "evoker"]],
+  ["Hunter", ["chasseur", "hunter"]],
+  ["Mage", ["mage"]],
+  ["Monk", ["moine", "monk"]],
+  ["Paladin", ["paladin"]],
+  ["Priest", ["pretre", "priest"]],
+  ["Rogue", ["voleur", "rogue"]],
+  ["Shaman", ["chaman", "shaman"]],
+  ["Warlock", ["demoniste", "warlock"]],
+  ["Warrior", ["guerrier", "warrior"]],
+];
+const SPECS = {
+  "Death Knight": { Blood: ["sang", "blood"], Frost: ["givre", "frost"], Unholy: ["impie", "unholy"] },
+  "Demon Hunter": { Havoc: ["havoc", "dévastation"], Vengeance: ["vengeance"], Devourer: ["devourer", "devoreur"] },
+  Druid: { Balance: ["equilibre", "balance"], Feral: ["farouche", "feral"], Guardian: ["gardien", "guardian"], Restoration: ["restauration", "restoration"] },
+  Evoker: { Devastation: ["devastation"], Preservation: ["preservation"], Augmentation: ["augmentation"] },
+  Hunter: { "Beast Mastery": ["maitrise des betes", "beast mastery", "bm"], Marksmanship: ["precision", "marksmanship"], Survival: ["survie", "survival"] },
+  Mage: { Arcane: ["arcane"], Fire: ["feu", "fire"], Frost: ["givre", "frost"] },
+  Monk: { Brewmaster: ["maitre brasseur", "brewmaster", "brasseur"], Windwalker: ["marche vent", "windwalker"], Mistweaver: ["tisse brume", "mistweaver"] },
+  Paladin: { Holy: ["sacre", "holy"], Protection: ["protection"], Retribution: ["vindicte", "retribution"] },
+  Priest: { Discipline: ["discipline"], Holy: ["sacre", "holy"], Shadow: ["ombre", "shadow"] },
+  Rogue: { Assassination: ["assassinat", "assassination"], Outlaw: ["hors la loi", "outlaw"], Subtlety: ["finesse", "subtlety"] },
+  Shaman: { Elemental: ["elementaire", "elemental"], Enhancement: ["amelioration", "enhancement"], Restoration: ["restauration", "restoration"] },
+  Warlock: { Affliction: ["affliction"], Demonology: ["demonologie", "demonology"], Destruction: ["destruction"] },
+  Warrior: { Arms: ["armes", "arms"], Fury: ["fureur", "fury"], Protection: ["protection"] },
+};
+const UNIQUE_SPEC = [
+  [["tisse brume", "mistweaver", "marche vent", "windwalker", "maitre brasseur", "brewmaster"], "Monk"],
+  [["devoreur", "devourer", "havoc"], "Demon Hunter"],
+  [["augmentation", "preservation", "evocateur"], "Evoker"],
+  [["hors la loi", "outlaw", "assassinat", "assassination", "subtlety"], "Rogue"],
+  [["vindicte", "retribution"], "Paladin"],
+  [["impie", "unholy"], "Death Knight"],
+  [["elementaire", "elemental", "amelioration", "enhancement"], "Shaman"],
+  [["demonologie", "demonology", "affliction"], "Warlock"],
+  [["maitrise des betes", "beast mastery", "marksmanship"], "Hunter"],
+  [["farouche", "feral", "guardian"], "Druid"],
+  [["fureur", "fury"], "Warrior"],
+];
+const slug = (s) => s.toLowerCase().replace(/\s+/g, "-");
+const has = (text, kw) => new RegExp(`(^| )${kw.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}( |$)`).test(text);
+const first = (text, kws) => Math.min(...kws.map((k) => (has(text, k) ? text.search(new RegExp(`(^| )${k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}( |$)`)) : Infinity)));
+
+const all = readdirSync(dir).filter((f) => /^lot-.*\.json$/.test(f)).sort().flatMap((f) => JSON.parse(readFileSync(join(dir, f), "utf8")));
+const buckets = new Map();
+const stats = { total: all.length, dropped: 0, byVersion: {} };
+const seen = new Set();
+for (const e of all) {
+  if (e.verif === "douteux" || !e.fr || !e.video) { stats.dropped++; continue; }
+  const key = `${e.video}|${e.title}`;
+  if (seen.has(key)) { stats.dropped++; continue; }
+  seen.add(key);
+  const ctx = fold([e.context, e.title, ...(e.tags ?? [])].join(" "));
+  const version = /forever/.test(ctx) ? "forever" : "retail";
+  // The class named first in the context wins ("Guerrier et Chaman…" is a Warrior tip).
+  const hit = CLASSES.map(([c, kws]) => [c, first(fold(e.context), kws)]).filter(([, p]) => p !== Infinity).sort((a, b) => a[1] - b[1])[0]
+    ?? CLASSES.map(([c, kws]) => [c, first(ctx, kws)]).filter(([, p]) => p !== Infinity).sort((a, b) => a[1] - b[1])[0];
+  // No class named: some specializations are unique to one class ("Tisse-brume", "Dévoreur"…).
+  const cls = hit?.[0] ?? UNIQUE_SPEC.find(([kws]) => kws.some((k) => has(ctx, k)))?.[1] ?? null;
+  let spec = null;
+  if (cls) {
+    const sp = Object.entries(SPECS[cls]).map(([s, kws]) => [s, first(fold(e.context), kws)]).filter(([, p]) => p !== Infinity).sort((a, b) => a[1] - b[1]);
+    const sp2 = sp.length ? sp : Object.entries(SPECS[cls]).map(([s, kws]) => [s, first(ctx, kws)]).filter(([, p]) => p !== Infinity).sort((a, b) => a[1] - b[1]);
+    spec = sp2[0]?.[0] ?? null;
+  }
+  const row = {
+    v: e.video,
+    k: e.kind,
+    t: e.title,
+    ...(e.steps?.length ? { s: e.steps } : {}),
+    f: e.fr,
+    e: e.en,
+    ...(spec ? { sp: spec } : {}),
+    l: e.level ?? "mid",
+    ...(/ptr/i.test(e.context) ? { ptr: 1 } : {}),
+    ...(/partiel|incertain/i.test(`${e.context} ${e.fr}`) ? { u: 1 } : {}),
+  };
+  const file = `${version}-${cls ? slug(cls) : "general"}`;
+  if (!buckets.has(file)) buckets.set(file, []);
+  buckets.get(file).push(row);
+  stats.byVersion[file] = (stats.byVersion[file] ?? 0) + 1;
+}
+// Order inside a class: builds, plans, counters, reflexes, tips.
+const ORDER = { build: 0, plan: 1, counter: 2, reflex: 3, tip: 4 };
+const index = {};
+for (const [file, rows] of buckets) {
+  rows.sort((a, b) => (a.sp ?? "").localeCompare(b.sp ?? "") || ORDER[a.k] - ORDER[b.k]);
+  writeFileSync(join(out, `${file}.json`), JSON.stringify(rows));
+  const bySpec = {};
+  for (const r of rows) bySpec[r.sp ?? "_"] = (bySpec[r.sp ?? "_"] ?? 0) + 1;
+  index[file] = { n: rows.length, specs: bySpec };
+}
+writeFileSync(join(out, "index.json"), JSON.stringify(index));
+console.log(JSON.stringify(stats, null, 1));

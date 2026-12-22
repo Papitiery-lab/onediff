@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 import { seoPage } from "@/core/site/seo";
 import { Link } from "@/i18n/navigation";
-import { ArrowRight, BookOpen, BrainCircuit, Crown, Dices, Factory, GitBranch, Keyboard, Map, Swords, Trophy, Users, type LucideIcon } from "lucide-react";
+import { ArrowRight, BookOpen, BrainCircuit, Compass, Crown, Dices, Factory, GitBranch, Keyboard, Map, Swords, Trophy, Users, type LucideIcon } from "lucide-react";
 import type { Messages } from "next-intl";
 import { getTranslations } from "next-intl/server";
 
@@ -19,6 +19,7 @@ const TOOLS: { href: string; key: Key; icon: LucideIcon; tone: string }[] = [
   { href: "/aoe4/outils/cartes", key: "cartes", icon: Map, tone: "text-info-text bg-info/12" },
   { href: "/aoe4/outils/meilleures-parties", key: "meilleuresParties", icon: Trophy, tone: "text-mustard bg-mustard/12" },
   { href: "/aoe4/outils/raccourcis", key: "raccourcis", icon: Keyboard, tone: "text-pink bg-pink/12" },
+  { href: "/aoe4/outils/quelle-civ", key: "civMatch", icon: Compass, tone: "text-teal bg-teal/12" },
   { href: "/aoe4/outils/quiz", key: "quiz", icon: BrainCircuit, tone: "text-mustard bg-mustard/12" },
   { href: "/aoe4/outils/draft", key: "draft", icon: Dices, tone: "text-brand bg-brand/12" },
 ];
