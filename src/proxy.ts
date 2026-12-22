@@ -1,8 +1,9 @@
-import { NextResponse, type NextRequest } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import createMiddleware from "next-intl/middleware";
 import { routing } from "./i18n/routing";
 import { inviteGate } from "./core/site/invite-gate";
 import { busyResponse, shouldShed } from "./core/site/load-shed";
+import { pausedGameAt } from "./core/site/features";
 
 const intl = createMiddleware(routing);
 
@@ -23,6 +24,14 @@ export default function proxy(request: NextRequest) {
   if (closed) return closed;
   // The API has no language prefix: it only goes through the gate above.
   if (pathname === "/api" || pathname.startsWith("/api/")) return NextResponse.next();
+  // Games on pause: every address of theirs shows the same clean page (see PAUSED_GAMES), whatever the language.
+  const paused = pausedGameAt(pathname);
+  if (paused) {
+    const url = request.nextUrl.clone();
+    url.pathname = `${pathname === "/en" || pathname.startsWith("/en/") ? "/en" : ""}/jeu-en-pause/${paused}`;
+    url.search = "";
+    return intl(new NextRequest(url, request));
+  }
   return intl(request);
 }
 

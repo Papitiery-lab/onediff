@@ -2,7 +2,7 @@ import { cacheLife } from "next/cache";
 import { isMembersPath } from "@/core/site/invite-gate";
 import type { MetadataRoute } from "next";
 import { siteUrl } from "@/core/site/url";
-import { OPEN } from "@/core/site/features";
+import { OPEN, pausedGameAt } from "@/core/site/features";
 import { CIV_GUIDE } from "@/games/aoe4/data/civ-guide";
 import { HEROES } from "@/games/hots/model";
 import { KINDS } from "@/games/aoe4/data/catalog";
@@ -134,7 +134,7 @@ const WAITING: [string, boolean][] = [
   ["/wow/pvp/tier-list", OPEN.blizzard],
 ];
 // LoL and TFT need a sign-in (see isMembersPath): never listed for search engines.
-const isOpen = (path: string) => !isMembersPath(path) && WAITING.every(([p, open]) => p !== path || open);
+const isOpen = (path: string) => !isMembersPath(path) && !pausedGameAt(path) && WAITING.every(([p, open]) => p !== path || open);
 
 // Date of this build: pages change with each deploy, so crawlers know when to come back (audit 14/12).
 const BUILT = new Date();
