@@ -58,6 +58,7 @@ export const PAGE_ROUTES: string[] = [
   "/dow4",
   "/dow4/encyclopedie",
   "/dow4/encyclopedie/[kind]/[id]",
+  "/dow4/conseils",
   "/dow4/guides",
   "/dow4/tier-lists",
   "/dow4/videos",

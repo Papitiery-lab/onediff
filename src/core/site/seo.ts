@@ -75,6 +75,7 @@ type SeoKey =
   | "dow4Encyclopedia"
   | "dow4TierLists"
   | "dow4Guides"
+  | "dow4Tips"
   | "dow4Videos"
   | "wow"
   | "patches";

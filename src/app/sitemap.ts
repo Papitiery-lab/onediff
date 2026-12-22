@@ -105,6 +105,7 @@ export const SITEMAP_PATHS = [
   "/dow4/encyclopedie",
   "/dow4/tier-lists",
   "/dow4/guides",
+  "/dow4/conseils",
   "/dow4/videos",
 ];
 

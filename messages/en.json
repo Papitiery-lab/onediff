@@ -1335,6 +1335,8 @@
     "dow4TierListDesc": "The strongest units of each faction",
     "dow4EncyclopediaDesc": "Units, commanders and buildings, with costs, strengths and opinions",
     "dow4GuidesDesc": "Step-by-step builds and openers",
+    "dow4TipsLabel": "Tips",
+    "dow4TipsDesc": "Builds, counters and plans drawn from videos",
     "profileOverview": "Profile",
     "profileOverviewDesc": "Ranks, Elo and leaderboards of your main account",
     "quiz": "Quiz",
@@ -2757,6 +2759,10 @@
     "dow4Guides": {
       "title": "Dawn of War IV builds: openers per faction",
       "description": "Creator builds and openers for Space Marines, Orks, Necrons and Adeptus Mechanicus, step by step."
+    },
+    "dow4Tips": {
+      "title": "Dawn of War IV tips: builds, counters and plans per faction",
+      "description": "Builds, counters, game plans and reflexes drawn from dozens of Dawn of War IV videos and checked against their subtitles, for Space Marines, Orks, Necrons and Adeptus Mechanicus."
     },
     "dow4Videos": {
       "title": "Dawn of War IV videos",
@@ -5289,6 +5295,22 @@
     "goldLeft": "Gold left: {n}",
     "round": "Out at round {n}",
     "eliminated": "Players eliminated: {n}"
+  },
+  "Dow4Tips": {
+    "title": "Dawn of War IV tips",
+    "intro": "{n} tips drawn from players' videos and checked against their subtitles: builds, counters, game plans, tricks and reflexes, faction by faction. Pick your faction, or the one you face.",
+    "general": "All factions",
+    "typeLabel": "Tip type",
+    "all": "All",
+    "kind": { "build": "Builds", "plan": "Game plans", "counter": "Counters", "tip": "Tricks", "reflex": "Reflexes" },
+    "phase": { "early": "Early game", "mid": "Mid game", "late": "Late game" },
+    "versus": "Versus {faction}",
+    "play": "Play {faction}",
+    "face": "Face {faction}",
+    "more": "Show the other {n}",
+    "video": "Watch the video",
+    "empty": "No tip for this choice.",
+    "note": "Some tips date from the beta or from before patch 1.0.5: check numbers and timings in game. Build steps are written in French."
   },
   "Dow4": {
     "title": "Dawn of War IV",
