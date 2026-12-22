@@ -29,7 +29,7 @@ export const NOTES: ReleaseNote[] = [
       {
         title: b("Age of Empires IV · conseils", "Age of Empires IV · tips"),
         items: [
-          b("312 conseils de plus tirés de 55 vidéos de décembre 2025 à juin 2026, relus contre les sous-titres et remis à jour des patchs sortis depuis (coûts, bonus et capacités changés).", "312 more tips from 55 videos between December 2025 and June 2026, checked against the subtitles and brought up to date with the patches released since (changed costs, bonuses and abilities)."),
+          b("356 conseils de plus tirés de 65 vidéos, dont les Maliens de décembre 2025 à juin 2026, relus contre les sous-titres et remis à jour des patchs sortis depuis (coûts, bonus et capacités changés).", "356 more tips from 65 videos, including the Malians between December 2025 and June 2026, checked against the subtitles and brought up to date with the patches released since (changed costs, bonuses and abilities)."),
         ],
       },
     ],
