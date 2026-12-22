@@ -2866,7 +2866,13 @@
       "highGold": "Lots of gold: expensive units (knights, men-at-arms) stay affordable for long.",
       "lowWood": "Little wood: place camps well and save wood for what matters."
     },
-    "imagesSource": "Map pictures: the game's map list, otherwise the Age of Empires Series Wiki (Fandom)."
+    "imagesSource": "Map pictures: the game's map list, otherwise the Age of Empires Series Wiki (Fandom).",
+    "allMaps": "All maps",
+    "allMapsLead": "The game's {count} maps, ranked and quick match, with their official names. Click a map for its sheet, when it has one.",
+    "allKinds": "All",
+    "kindPlural": "{kind, select, land {Land} hybrid {Hybrid} other {Water}}",
+    "inRanked": "Ranked",
+    "closeSheet": "Close the sheet"
   },
   "Privacy": {
     "title": "Privacy",
@@ -5750,7 +5756,7 @@
   },
   "Aoe4Draft": {
     "title": "AoE IV draft",
-    "lead": "Just like in tournaments: ban maps, pick them, ban civs, then for each game both players take 2 civs in secret and snipe one of the opponent's 2. Scores are confirmed game by game, from BO1 to BO9.",
+    "lead": "Just like in tournaments, in 1v1, 2v2 or 3v3: ban maps, pick them, ban civs, then for each game each side takes one civ more than it has players, in secret, and snipes one of the opponent's. Scores are confirmed game by game, from BO1 to BO9.",
     "create": "Create a room",
     "format": "Format",
     "timer": "Time per choice",
@@ -5769,7 +5775,7 @@
     "how": "How it works",
     "how1": "Create the room, then send the link to your opponent: they join with their account.",
     "how2": "Maps: each player bans some, then you pick them in turn; the last one is drawn at random among those left.",
-    "how3": "Civs: each player bans some, then for each game you both take 2 civs in secret and remove (snipe) one of the opponent's 2. A civ a player has played can't be taken again by that player.",
+    "how3": "Civs: each side bans some, then for each game you take 2 civs in secret in 1v1 (3 in 2v2, 4 in 3v3) and remove (snipe) one of the opponent's. In 1v1, a civ a player has played can't be taken again by that player.",
     "how4": "After each game, both players report the winner: the game counts once both agree.",
     "roomTitle": "{format} draft",
     "share": "Copy link",
@@ -5784,14 +5790,14 @@
     "doMapBan": "Ban a map",
     "doMapPick": "Pick a map",
     "doCivBan": "Ban a civilization",
-    "doPick2": "Game {n}: pick 2 civs in secret",
-    "doSnipe": "Game {n}: snipe one of the opponent's 2 civs",
+    "doPick2": "Game {n}: pick {k} civs in secret",
+    "doSnipe": "Game {n}: snipe one of the opponent's {k} civs",
     "doReport": "Game {n}: who won?",
     "waitPick2": "Game {n}: secret civ picks",
     "waitSnipe": "Game {n}: snipes in progress",
     "waitOther": "Waiting for {name}",
     "confirm": "Confirm",
-    "picked": "{count}/2",
+    "picked": "{count}/{k}",
     "mapBan": "Banned by {name}",
     "mapPick": "Picked by {name}",
     "decider": "Random decider",
@@ -5834,6 +5840,14 @@
     "map_water": "Water",
     "map_checkAll": "Tick all",
     "map_uncheckAll": "Untick all",
-    "map_ranked": "Ranked"
+    "map_ranked": "Ranked",
+    "mode": "Mode",
+    "modeHint": "In 2v2 and 3v3, each captain drafts for their team; teammates join the room with the same link.",
+    "teamName": "Your team name (optional)",
+    "teamNameJoin": "Your team name (optional)",
+    "joinTeam": "Join {name} as a teammate",
+    "joinCaptain": "Join as the opposing captain",
+    "mateInfo": "Your captain {name} makes the choices: you see your team's secret picks.",
+    "weWon": "My team won"
   }
 }

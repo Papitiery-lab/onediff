@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { pageTitle } from "@/i18n/page-title";
 import { Link } from "@/i18n/navigation";
 import { currentUser } from "@/core/account/current";
-import { FORMATS } from "@/games/aoe4/draft/engine";
+import { FORMATS, TEAM_SIZES } from "@/games/aoe4/draft/engine";
 import { DraftMapPicker, type MapPickerLabels } from "@/games/aoe4/components/draft-map-picker";
 import { draftMaps, rankedMaps } from "@/games/aoe4/draft/pools";
 import { ownDraftProfiles } from "@/games/aoe4/draft/profiles";
@@ -61,7 +61,7 @@ async function Create({ error }: { error: Promise<string | undefined> }) {
   const { createDraftRoom } = await import("./actions");
   return (
     <>
-      <form action={createDraftRoom} className="space-y-5 rounded-xl border border-border bg-card p-4 sm:p-5">
+      <form action={createDraftRoom} className="group/draft space-y-5 rounded-xl border border-border bg-card p-4 sm:p-5">
         {err ? <p role="alert" className="rounded-lg bg-danger/12 px-3 py-2 text-sm text-danger">{t(err === "trop" ? "errorBusy" : "errorPool")}</p> : null}
         <label className="block space-y-1.5">
           <span className="text-sm font-semibold">{t("tournament")}</span>
@@ -69,6 +69,23 @@ async function Create({ error }: { error: Promise<string | undefined> }) {
           <span className="block text-xs text-muted-foreground">{t("tournamentHint")}</span>
         </label>
         <ProfileChoice profiles={profiles} t={t} />
+        <fieldset className="space-y-2">
+          <legend className="text-sm font-semibold">{t("mode")}</legend>
+          <div className="flex flex-wrap gap-2">
+            {TEAM_SIZES.map((n) => (
+              <label key={n} className={chip}>
+                <input type="radio" name="team" value={n} defaultChecked={n === 1} className="sr-only" />
+                {n}v{n}
+              </label>
+            ))}
+          </div>
+          <p className="text-xs text-muted-foreground">{t("modeHint")}</p>
+        </fieldset>
+        {/* Shown only for 2v2 and 3v3. */}
+        <label className="hidden space-y-1.5 group-has-[input[name=team][value='2']:checked]/draft:block group-has-[input[name=team][value='3']:checked]/draft:block">
+          <span className="text-sm font-semibold">{t("teamName")}</span>
+          <input type="text" name="teamName" maxLength={40} autoComplete="off" className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm focus-visible:border-info focus-visible:outline-none" />
+        </label>
         <fieldset className="space-y-2">
           <legend className="text-sm font-semibold">{t("format")}</legend>
           <div className="flex flex-wrap gap-2">

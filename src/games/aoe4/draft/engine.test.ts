@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { apply, createDraft, join, phase, tick, viewFor, type DraftState, type Side } from "./engine";
+import { apply, createDraft, join, lineup, phase, tick, viewFor, type DraftState, type Side } from "./engine";
 
 const MAPS = ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n"];
 const CIVS = Array.from({ length: 22 }, (_, i) => `civ${i}`);
@@ -91,5 +91,29 @@ describe("draft engine", () => {
     const s = createDraft({ format: 5, timer: 0, mapPool: MAPS.slice(0, 5), civPool: CIVS });
     expect(s.steps.filter((x) => x.kind === "mapBan")).toHaveLength(0);
     expect(() => createDraft({ format: 7, timer: 0, mapPool: MAPS.slice(0, 5), civPool: CIVS })).toThrow();
+  });
+
+  it("drafts 3v3: 4 secret civs per team, one sniped, the team plays the other 3", () => {
+    let s = playSteps(join(createDraft({ format: 3, timer: 0, mapPool: MAPS, civPool: CIVS, teamSize: 3 }), 0));
+    expect(() => apply(s, 0, { type: "pick2", values: ["civ10", "civ11"] }, 0)).toThrow();
+    s = apply(s, 0, { type: "pick2", values: ["civ10", "civ11", "civ12", "civ13"] }, 0);
+    expect(viewFor(s, 1).games[0].picks[0]).toBe("hidden");
+    s = apply(s, 1, { type: "pick2", values: ["civ10", "civ14", "civ15", "civ16"] }, 0);
+    s = apply(s, 0, { type: "snipe", value: "civ14" }, 0);
+    s = apply(s, 1, { type: "snipe", value: "civ12" }, 0);
+    expect(lineup(s.games[0], 0)).toEqual(["civ10", "civ11", "civ13"]);
+    expect(lineup(s.games[0], 1)).toEqual(["civ10", "civ15", "civ16"]);
+    s = apply(apply(s, 0, { type: "report", winner: 1 }, 0), 1, { type: "report", winner: 1 }, 0);
+    // A team may play a civ again in the next game.
+    s = apply(s, 1, { type: "pick2", values: ["civ10", "civ15", "civ16", "civ17"] }, 0);
+    expect(s.games[1].picks[1]).toHaveLength(4);
+  });
+
+  it("picks a full random lineup for a team when the timer runs out", () => {
+    const s = join(createDraft({ format: 1, timer: 10, mapPool: MAPS.slice(0, 5), civPool: CIVS, teamSize: 2 }), 1000);
+    const later = tick(s, 1000 + 10_000 * 60, r0);
+    expect(phase(later).kind).toBe("report");
+    expect(lineup(later.games[0], 0)).toHaveLength(2);
+    expect(new Set(lineup(later.games[0], 1)).size).toBe(2);
   });
 });
