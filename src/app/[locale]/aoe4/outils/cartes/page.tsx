@@ -8,7 +8,7 @@ import { civLabel, formatTime } from "@/games/aoe4/aoe4world/labels";
 import type { CivStat } from "@/games/aoe4/aoe4world/types";
 import { MIN_GAMES, RANKED_MODES } from "@/games/aoe4/aoe4world/stats";
 import { mapName, mapSheet } from "@/games/aoe4/maps/maps";
-import { mapImage } from "@/games/aoe4/maps/map-images";
+import { MAP_IMAGES } from "@/games/aoe4/maps/map-images";
 import { MapSheetView, MapTags } from "@/games/aoe4/maps/map-sheet-view";
 import { FilterLinks, withParams } from "@/components/common/filter-links";
 import { Card, CardContent } from "@/components/ui/card";
@@ -78,7 +78,6 @@ async function Maps({ searchParams }: { searchParams: Promise<Search> }) {
         {maps.map((m) => {
           const isOpen = open?.map_id === m.map_id;
           const sheet = mapSheet(m.map_id) ?? mapSheet(m.map);
-          const image = mapImage(m.map_id) ?? mapImage(sheet?.slug ?? m.map);
           return (
             <li key={m.map_id} id={`carte-${m.map_id}`} className="scroll-mt-32">
               <Card size="sm" className={cn(isOpen && "border-brand")}>
@@ -90,11 +89,11 @@ async function Maps({ searchParams }: { searchParams: Promise<Search> }) {
                   >
                     <span className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
                       <span className="flex items-center gap-3">
-                        {image ? (
-                          // Map thumbnail from the game's map list, or the wiki icon (see map-images.ts).
+                        {sheet && MAP_IMAGES[sheet.slug] ? (
+                          // Map icon from the Age of Empires Series Wiki (see map-images.ts).
                           // eslint-disable-next-line @next/next/no-img-element
                           <img
-                            src={image}
+                            src={MAP_IMAGES[sheet.slug]}
                             alt=""
                             width={isOpen ? 160 : 56}
                             height={isOpen ? 160 : 56}

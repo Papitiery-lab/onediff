@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react";
-import { Check, Copy, Map as MapIcon, Crosshair, Dices, Link2, Shuffle, Timer, Trophy, X } from "lucide-react";
+import { Check, Copy, Crosshair, Dices, Link2, Shuffle, Timer, Trophy, X } from "lucide-react";
 import { draftMove } from "@/app/[locale]/aoe4/outils/draft/actions";
 import { Link } from "@/i18n/navigation";
 import { flagSrc } from "@/games/aoe4/components/civ-flag";
@@ -460,7 +460,7 @@ export function DraftRoom({
                     // eslint-disable-next-line @next/next/no-img-element -- wiki icon
                     <img src={m.image} alt="" loading="lazy" className="aspect-square w-full object-cover" />
                   ) : (
-                    <span aria-hidden className="grid aspect-square w-full place-items-center bg-info-surface text-info-text"><MapIcon className="size-8" /></span>
+                    <span className="block aspect-square w-full" />
                   )}
                   {st?.game ? (
                     <span className="absolute left-1 top-1 grid size-6 place-items-center rounded-full bg-teal text-xs font-bold text-white">{st.game}</span>
