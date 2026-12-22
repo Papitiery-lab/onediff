@@ -27,6 +27,13 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("Accueil", "Home"),
+        items: [
+          b("Tuiles de jeux sur téléphone : libellé sous le nom du jeu, plus de « 1 » devant, dernière tuile sur toute la largeur.", "Game tiles on phones: label under the game name, no more \"1\" in front, last tile at full width."),
+          b("Nouveaux libellés : Analyse et méta, Équipes et combats, Mythique+ et PvP, Armurerie.", "New labels: Analysis and meta, Teams and battles, Mythic+ and PvP, Armory."),
+        ],
+      },
+      {
         title: b("League of Legends", "League of Legends"),
         items: [
           b("191 conseils de plus sur les fiches champion (builds, runes, objets, macro et fin de partie), tirés de 35 vidéos récentes et relus contre les sous-titres et les notes de patch.", "191 more tips on champion pages (builds, runes, items, macro and late game), taken from 35 recent videos and checked against the subtitles and patch notes."),

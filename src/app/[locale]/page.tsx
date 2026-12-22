@@ -1,5 +1,5 @@
 import { GameHalo } from "@/components/common/game-halo";
-import { HomeDecor, MiniOne, OneSticker } from "@/components/common/home-decor";
+import { HomeDecor, OneSticker } from "@/components/common/home-decor";
 import { HomeScene, type Scene } from "@/components/common/home-scene";
 import { seoPage } from "@/core/site/seo";
 import { siteUrl } from "@/core/site/url";
@@ -63,15 +63,15 @@ function Tile({ g, seed }: { g: Game; seed: number }) {
         "group relative flex h-[150px] flex-col justify-end overflow-hidden rounded-2xl border border-info/25 bg-[#2b160c] p-3.5 text-[#f7e8c8] sm:h-[240px] sm:p-[22px]",
         // Hover and focus: the tile lifts with the logo's stacked shadow.
         "lift-stack hover:border-info focus-visible:border-info focus-visible:outline-none",
+        // Odd number of tiles on two columns: the last one takes the full width.
+        "max-lg:last:odd:col-span-2",
       )}
     >
       <HomeScene scene={g.scene} seed={seed} />
       <span aria-hidden className="absolute inset-0 bg-gradient-to-b from-transparent from-40% to-[#0a080e]/90" />
-      <span className="absolute top-3 left-3 flex max-w-[calc(100%-1.5rem)] items-center gap-1 truncate rounded-full bg-brand px-2 py-0.5 text-xs font-extrabold text-on-brand sm:top-4 sm:left-4 sm:px-2.5 sm:py-1 sm:text-xs">
-        <MiniOne className="h-2.5 w-auto sm:h-3" />
-        {t(`tags.${g.tag}`)}
-      </span>
+      <span className="absolute top-4 left-4 hidden max-w-[60%] truncate rounded-full bg-brand px-2.5 py-1 text-xs font-extrabold text-on-brand sm:block">{t(`tags.${g.tag}`)}</span>
       <span className="relative text-base leading-tight font-bold tracking-tight sm:text-[26px]">{g.name}</span>
+      <span className="relative truncate text-xs opacity-80 sm:hidden">{t(`tags.${g.tag}`)}</span>
     </Link>
   );
 }

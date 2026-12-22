@@ -950,15 +950,15 @@
     "soonRow": "Coming to 1DIFF",
     "soonHint": "Their pages are already here: stats and analysis arrive one game at a time.",
     "tags": {
-      "aoe4": "Match analysis",
+      "aoe4": "Analysis and meta",
       "dow4": "Encyclopedia and tier lists",
       "sc2": "Ladder and profiles",
-      "pokemon": "Battles and meta",
+      "pokemon": "Teams and battles",
       "hots": "Heroes and e-sports",
-      "lol": "Private beta",
+      "lol": "Champions and tier list",
       "tft": "Private beta",
-      "wow": "Characters and M+",
-      "forever": "Characters and guides"
+      "wow": "Mythic+ and PvP",
+      "forever": "Armory"
     },
     "doors": {
       "label": "Where to start",
