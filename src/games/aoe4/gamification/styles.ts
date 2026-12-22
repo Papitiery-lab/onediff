@@ -12,6 +12,8 @@ import { MASTERY_LADDER } from "./mastery";
 export type StyleGame = {
   civilization: string;
   opening: OpeningKey | null;
+  /** Light army at 7:00 then a real one at 10:00 (see setupThenStrike); undefined when the summary could not be read. */
+  setup?: boolean;
   /** Where the game comes from, to count it once in the player's collection (optional in tests). */
   gameId?: number;
   account?: number;
@@ -49,6 +51,8 @@ type Rule = {
   hit: (g: StyleGame) => boolean;
   /** Only games where an opening was detected count (openings), or every game (civs). */
   onOpenings: boolean;
+  /** The games the badge can be read on, when it is neither the openings nor every game. */
+  pool?: (g: StyleGame) => boolean;
 };
 
 const RULES: Rule[] = lz(() => ([
@@ -77,6 +81,15 @@ const RULES: Rule[] = lz(() => ([
     onOpenings: true,
   },
   {
+    key: "setup",
+    name: "Setup & Strike",
+    rule: tl("Tu t'installes avec 6 unités militaires ou moins à 7:00, puis tu en as 15 ou plus à 10:00, dans 40 % de tes parties", "You set up with 6 military units or fewer at 7:00, then have 15 or more at 10:00, in 40% of your games"),
+    share: 0.4,
+    hit: (g) => g.setup === true,
+    onOpenings: false,
+    pool: (g) => g.setup !== undefined,
+  },
+  {
     key: "cav",
     name: "Cav Enjoyer",
     rule: tl("Une civ à cavalerie lourde dès le Féodal (Français, Jeanne d'Arc, Jin, Templiers) dans 60 % de tes parties", "A heavy-cavalry civ from Feudal Age (French, Joan of Arc, Jin, Templars) in 60% of your games"),
@@ -99,11 +112,11 @@ export function styleBadges(games: StyleGame[]): StyleBadge[] {
   const recent = games.slice(0, STYLE_WINDOW);
   const withOpening = recent.filter((g) => g.opening !== null);
   const badges = RULES.map((r): StyleBadge => {
-    const pool = r.onOpenings ? withOpening : recent;
+    const pool = r.pool ? recent.filter(r.pool) : r.onOpenings ? withOpening : recent;
     const hits = pool.filter(r.hit).length;
     const needed = Math.max(1, Math.ceil(r.share * Math.max(pool.length, MIN_GAMES)));
     const earned = pool.length >= MIN_GAMES && hits >= needed;
-    const what = r.onOpenings ? tl("parties analysées", "analyzed games") : tl("dernières parties", "latest games");
+    const what = r.onOpenings || r.pool ? tl("parties analysées", "analyzed games") : tl("dernières parties", "latest games");
     return {
       key: r.key,
       name: r.name,
@@ -142,7 +155,7 @@ export function mainCiv(games: StyleGame[]): string | null {
  * Bronze, Silver… Conqueror, and a tier reached stays. Openings are counted on the analysed games kept
  * in the 1DIFF account; civ families on every game of those civs (aoe4world counts).
  */
-export const TIERED_STYLES = ["boomer", "fast_castle", "rusher", "cav", "cow"] as const;
+export const TIERED_STYLES = ["boomer", "fast_castle", "rusher", "setup", "cav", "cow"] as const;
 export type TieredStyleKey = (typeof TIERED_STYLES)[number];
 export const STYLE_LADDER = MASTERY_LADDER;
 /** Badges counted from the civ played (every game), the others from the opening (analysed games). */
@@ -161,6 +174,7 @@ const UNITS: Record<TieredStyleKey, string> = lz(() => ({
   boomer: tl("partie avec un deuxième centre-ville tôt", "game with an early second Town Center"),
   fast_castle: tl("partie en Château rapide ou semi-rapide", "game with a fast or semi-fast Castle Age"),
   rusher: tl("partie avec un rush ou des tours", "game with a rush or towers"),
+  setup: tl("partie où tu t'installes (6 unités militaires ou moins à 7:00) puis tu frappes (15 ou plus à 10:00)", "game where you set up (6 military units or fewer at 7:00) then strike (15 or more at 10:00)"),
   cav: tl("partie avec une civ à cavalerie lourde (Français, Jeanne d'Arc, Jin, Templiers)", "game with a heavy-cavalry civ (French, Joan of Arc, Jin, Templars)"),
   cow: tl("partie avec une civ à bétail (Maliens, Écossais)", "game with a livestock civ (Malians, Scots)"),
 }));

@@ -195,7 +195,7 @@
     "afterConquerorANewLevel": "After Conqueror, a new level comes every",
     "gamesConquerorIiIiiA": "games (Conqueror II, III…). A mastery you earned is yours forever.",
     "styleBadges": "Style badges",
-    "2TcBoomerFastCastle": "2 TC Boomer, Fast Castle Enjoyer, Rush Enjoyer, Cav Enjoyer and Cow Enjoyer have tiers, like the masteries: Bronze 10 games in that style, Silver 25, Gold 50, Platinum 100, Diamond 250, Conqueror 500, then Conqueror II, III… Cav and Cow Enjoyer count all your games with those civilizations. Openings (boom, fast Castle, rush) are read from your game summaries and added to your collection at each visit. A tier you earned is yours to keep; “Right now” shows whether it is still your style over your last 20 games. One Trick follows your current style.",
+    "2TcBoomerFastCastle": "2 TC Boomer, Fast Castle Enjoyer, Rush Enjoyer, Setup & Strike, Cav Enjoyer and Cow Enjoyer have tiers, like the masteries: Bronze 10 games in that style, Silver 25, Gold 50, Platinum 100, Diamond 250, Conqueror 500, then Conqueror II, III… Cav and Cow Enjoyer count all your games with those civilizations. Openings (boom, fast Castle, rush) and Setup & Strike (6 military units or fewer at 7:00, then 15 or more at 10:00) are read from your game summaries and added to your collection at each visit. A tier you earned is yours to keep; “Right now” shows whether it is still your style over your last 20 games. One Trick follows your current style.",
     "rhythmBadges": "Rhythm badges",
     "theyLookAtWhenAnd": "They look at when and how much you play: No Life (50 games in 7 days), Casual (1 to 10 games in 14 days), Daddy Player (mostly in the evening or early on weekends), Couche-tard (night owl, after midnight) and Weekend Warrior. Hours are Paris time.",
     "badgesOfTheWeek": "Badges of the week",
@@ -630,7 +630,11 @@
       "long": "> 35′",
       "total": "Total",
       "whereNote": "Wins–losses by game length, in minutes (your 5 most played civilizations)."
-    }
+    },
+    "playerBadges": "{name}'s badges",
+    "myBadges": "My badges",
+    "playStyle": "Play style",
+    "rhythm": "Rhythm"
   },
   "Aoe4UnitSheet": {
     "villagerTimes": "Real villager time",
@@ -1363,7 +1367,9 @@
     "paths": "Paths by level",
     "pathsDesc": "Tips in order, step by step",
     "buildEditor": "Build editor",
-    "buildEditorDesc": "Write and share your build"
+    "buildEditorDesc": "Write and share your build",
+    "badges": "Badges",
+    "badgesDesc": "All my badges and titles"
   },
   "Lol": {
     "hubSignIn": "Sign in to see your profile and games.",
@@ -1576,7 +1582,8 @@
     "scoutCivs": "Civs in their last {n} games",
     "scoutOpenings": "Openings spotted in {n} games",
     "scoutHow": "What to do:",
-    "scoutTips": "Creators' tips for facing {civ}"
+    "scoutTips": "Creators' tips for facing {civ}",
+    "tabBadges": "Badges"
   },
   "Aoe4Boards": {
     "title": "Leaderboards",
@@ -1823,7 +1830,7 @@
       },
       "exotic": {
         "name": "Exotic",
-        "rule": "One of your 3 favourite civs is picked by fewer than 2% of players at your level"
+        "rule": "One of your 3 favourite civs is picked by fewer than 3% of players at your level"
       },
       "out_meta": {
         "name": "Out Meta",

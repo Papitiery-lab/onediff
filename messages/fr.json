@@ -195,7 +195,7 @@
     "afterConquerorANewLevel": "Après Conquérant, un nouveau niveau arrive toutes les",
     "gamesConquerorIiIiiA": "parties (Conquérant II, III…). Une maîtrise gagnée reste à toi pour toujours.",
     "styleBadges": "Badges de style",
-    "2TcBoomerFastCastle": "2 TC Boomer, Fast Castle Enjoyer, Rush Enjoyer, Cav Enjoyer et Cow Enjoyer ont des paliers, comme les maîtrises : Bronze 10 parties dans ce style, Argent 25, Or 50, Platine 100, Diamant 250, Conquérant 500, puis Conquérant II, III… Cav et Cow Enjoyer comptent toutes tes parties avec ces civilisations. Les ouvertures (boom, Château rapide, rush) se lisent dans le résumé de tes parties et s'ajoutent à ta collection à chaque visite. Un palier gagné reste à toi ; « En ce moment » montre si c'est encore ton style sur tes 20 dernières parties. One Trick, lui, suit ton style du moment.",
+    "2TcBoomerFastCastle": "2 TC Boomer, Fast Castle Enjoyer, Rush Enjoyer, Setup & Strike, Cav Enjoyer et Cow Enjoyer ont des paliers, comme les maîtrises : Bronze 10 parties dans ce style, Argent 25, Or 50, Platine 100, Diamant 250, Conquérant 500, puis Conquérant II, III… Cav et Cow Enjoyer comptent toutes tes parties avec ces civilisations. Les ouvertures (boom, Château rapide, rush) et Setup & Strike (6 unités militaires ou moins à 7:00, puis 15 ou plus à 10:00) se lisent dans le résumé de tes parties et s'ajoutent à ta collection à chaque visite. Un palier gagné reste à toi ; « En ce moment » montre si c'est encore ton style sur tes 20 dernières parties. One Trick, lui, suit ton style du moment.",
     "rhythmBadges": "Badges de rythme",
     "theyLookAtWhenAnd": "Ils regardent quand et combien tu joues : No Life (50 parties en 7 jours), Casual (1 à 10 parties en 14 jours), Daddy Player (surtout en soirée ou tôt le week-end), Couche-tard (après minuit) et Weekend Warrior. Les heures sont celles de Paris.",
     "badgesOfTheWeek": "Badges de la semaine",
@@ -630,7 +630,11 @@
       "long": "> 35′",
       "total": "Total",
       "whereNote": "Victoires–défaites selon la durée de la partie, en minutes (tes 5 civilisations les plus jouées)."
-    }
+    },
+    "playerBadges": "Badges de {name}",
+    "myBadges": "Mes badges",
+    "playStyle": "Style de jeu",
+    "rhythm": "Rythme"
   },
   "Aoe4UnitSheet": {
     "villagerTimes": "Temps réel d'un villageois",
@@ -1363,7 +1367,9 @@
     "paths": "Parcours par niveau",
     "pathsDesc": "Les conseils dans l'ordre, étape par étape",
     "buildEditor": "Éditeur de builds",
-    "buildEditorDesc": "Écris et partage ton build"
+    "buildEditorDesc": "Écris et partage ton build",
+    "badges": "Badges",
+    "badgesDesc": "Tous mes badges et titres"
   },
   "Lol": {
     "hubSignIn": "Connecte-toi pour retrouver ton profil et tes parties.",
@@ -1576,7 +1582,8 @@
     "scoutCivs": "Civs sur ses {n} dernières parties",
     "scoutOpenings": "Ouvertures repérées sur {n} parties",
     "scoutHow": "À faire :",
-    "scoutTips": "Conseils des créateurs pour affronter : {civ}"
+    "scoutTips": "Conseils des créateurs pour affronter : {civ}",
+    "tabBadges": "Badges"
   },
   "Aoe4Boards": {
     "title": "Classements",
@@ -1823,7 +1830,7 @@
       },
       "exotic": {
         "name": "Exotique",
-        "rule": "Une de tes 3 civs favorites est choisie par moins de 2 % des joueurs de ton niveau"
+        "rule": "Une de tes 3 civs favorites est choisie par moins de 3 % des joueurs de ton niveau"
       },
       "out_meta": {
         "name": "Out Meta",
