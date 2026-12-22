@@ -155,29 +155,12 @@ export const SCHEMA = [
   // 1Coins given outside bets: the weekly bonus and the coins of badge tiers. One row per grant, so none is paid twice.
   `CREATE TABLE IF NOT EXISTS coin_grants (
     user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-    kind text NOT NULL CHECK (kind IN ('weekly', 'badge', 'quiz')),
+    kind text NOT NULL CHECK (kind IN ('weekly', 'badge')),
     ref text NOT NULL,
     amount integer NOT NULL,
     created_at timestamptz NOT NULL DEFAULT now(),
     PRIMARY KEY (user_id, kind, ref)
   )`,
-  // The AoE IV daily quiz pays a few 1Coins (kind 'quiz'): the check of older databases is widened once.
-  `DO $$ BEGIN
-     IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'coin_grants_kind_v2') THEN
-       ALTER TABLE coin_grants DROP CONSTRAINT IF EXISTS coin_grants_kind_check;
-       ALTER TABLE coin_grants ADD CONSTRAINT coin_grants_kind_v2 CHECK (kind IN ('weekly', 'badge', 'quiz'));
-     END IF;
-   END $$`,
-  // AoE IV daily quiz: one score per player and day (the first try counts), for the day's ranking.
-  `CREATE TABLE IF NOT EXISTS quiz_daily (
-    user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-    day date NOT NULL,
-    score integer NOT NULL,
-    ms integer NOT NULL,
-    created_at timestamptz NOT NULL DEFAULT now(),
-    PRIMARY KEY (user_id, day)
-  )`,
-  `CREATE INDEX IF NOT EXISTS quiz_daily_rank ON quiz_daily(day, score DESC, ms ASC)`,
   // End of a pronostics season: the final ranking is copied here before points and 1Coins restart (src/core/predictions/season.ts).
   `CREATE TABLE IF NOT EXISTS prediction_seasons (
     season text NOT NULL,

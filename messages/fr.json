@@ -8,8 +8,7 @@
     "matchups": "Matchups des civilisations AoE IV",
     "techTree": "Arbre des technologies AoE IV",
     "me": "Moi",
-    "hotkeys": "Entraînement aux raccourcis AoE IV",
-    "quiz": "Quiz AoE IV"
+    "hotkeys": "Entraînement aux raccourcis AoE IV"
   },
   "Aoe4MyStats": {
     "loading": "Chargement…"
@@ -1848,10 +1847,6 @@
     "raccourcis": {
       "title": "Entraînement aux raccourcis",
       "text": "Règle tes touches par civilisation, puis entraîne-toi contre la montre."
-    },
-    "quiz": {
-      "title": "Quiz AoE IV",
-      "text": "Coûts, dégâts, passages d'âge : deviens incollable, avec un quiz du jour et son classement."
     }
   },
   "Aoe4Videos": {
@@ -5697,42 +5692,5 @@
     "layout": "Clavier",
     "reset": "Effacer toutes mes touches pour cette civilisation",
     "noData": "Les bâtiments de cette civilisation ne sont pas disponibles pour le moment."
-  },
-  "Aoe4Quiz": {
-    "title": "Quiz AoE IV",
-    "lead": "Des questions à 4 réponses tirées des données du jeu : coûts, dégâts, points de vie, temps de formation, passages d'âge et contres. Elles suivent chaque patch. Deviens incollable.",
-    "daily": "Quiz du jour",
-    "dailyText": "10 questions, les mêmes pour tout le monde, de facile à incollable. Ton premier essai compte pour le classement du jour et rapporte des 1Coins.",
-    "dailyPlayed": "Déjà joué aujourd'hui : {score}/10. Tu peux rejouer, seul le premier essai compte.",
-    "start": "Jouer le quiz du jour",
-    "practice": "Entraînement",
-    "practiceText": "10 questions au choix du niveau et de la civilisation. Tes erreurs reviennent dans les séries suivantes.",
-    "level": "Niveau",
-    "levelAll": "Tous",
-    "level1": "Facile",
-    "level2": "Moyen",
-    "level3": "Incollable",
-    "civ": "Civilisation",
-    "civAll": "Toutes les civilisations",
-    "go": "Lancer une série",
-    "question": "Question {n}/{total}",
-    "next": "Question suivante",
-    "finish": "Voir mon score",
-    "right": "Bonne réponse !",
-    "wrong": "Raté, la bonne réponse est en vert.",
-    "timeout": "Temps écoulé, la bonne réponse est en vert.",
-    "score": "{score}/{total}",
-    "time": "En {time}",
-    "coins": "+{n} 1Coins",
-    "signIn": "Connecte-toi pour entrer au classement du jour et gagner des 1Coins.",
-    "already": "Ton premier essai du jour est déjà au classement : celui-ci ne change rien.",
-    "again": "Nouvelle série",
-    "back": "Retour",
-    "mistakes": "{n} questions à revoir : elles reviendront dans tes prochaines séries.",
-    "error": "Le quiz n'a pas pu se charger. Réessaie dans un instant.",
-    "ranking": "Classement du jour",
-    "rankingEmpty": "Personne n'a encore joué le quiz du jour. Prends la première place !",
-    "myRank": "Ta place aujourd'hui : {rank, selectordinal, one {#re} other {#e}} avec {score}/10.",
-    "count": "{n, plural, one {# question générée} other {# questions générées}} depuis les données du jeu."
   }
 }

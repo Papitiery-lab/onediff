@@ -8,8 +8,7 @@
     "matchups": "AoE IV civilization matchups",
     "techTree": "AoE IV technology tree",
     "me": "Me",
-    "hotkeys": "AoE IV hotkey training",
-    "quiz": "AoE IV quiz"
+    "hotkeys": "AoE IV hotkey training"
   },
   "Aoe4MyStats": {
     "loading": "Loading…"
@@ -1848,10 +1847,6 @@
     "raccourcis": {
       "title": "Hotkey training",
       "text": "Set your keys for each civilization, then train against the clock."
-    },
-    "quiz": {
-      "title": "AoE IV quiz",
-      "text": "Costs, damage, age-ups: become unbeatable, with a daily quiz and its ranking."
     }
   },
   "Aoe4Videos": {
@@ -5697,42 +5692,5 @@
     "layout": "Keyboard",
     "reset": "Clear all my keys for this civilization",
     "noData": "This civilization's buildings are not available right now."
-  },
-  "Aoe4Quiz": {
-    "title": "AoE IV quiz",
-    "lead": "4-answer questions drawn from the game data: costs, damage, hit points, training times, age-ups and counters. They follow every patch. Become unbeatable.",
-    "daily": "Daily quiz",
-    "dailyText": "10 questions, the same for everyone, from easy to expert. Your first try counts for the day's ranking and earns 1Coins.",
-    "dailyPlayed": "Played today: {score}/10. You can play again, only the first try counts.",
-    "start": "Play the daily quiz",
-    "practice": "Practice",
-    "practiceText": "10 questions at the level and civilization you choose. Your mistakes come back in the next series.",
-    "level": "Level",
-    "levelAll": "All",
-    "level1": "Easy",
-    "level2": "Medium",
-    "level3": "Expert",
-    "civ": "Civilization",
-    "civAll": "All civilizations",
-    "go": "Start a series",
-    "question": "Question {n}/{total}",
-    "next": "Next question",
-    "finish": "See my score",
-    "right": "Right answer!",
-    "wrong": "Missed, the right answer is in green.",
-    "timeout": "Time's up, the right answer is in green.",
-    "score": "{score}/{total}",
-    "time": "In {time}",
-    "coins": "+{n} 1Coins",
-    "signIn": "Sign in to enter the day's ranking and earn 1Coins.",
-    "already": "Your first try of the day is already ranked: this one changes nothing.",
-    "again": "New series",
-    "back": "Back",
-    "mistakes": "{n} questions to review: they will come back in your next series.",
-    "error": "The quiz could not load. Try again in a moment.",
-    "ranking": "Today's ranking",
-    "rankingEmpty": "Nobody has played today's quiz yet. Take first place!",
-    "myRank": "Your place today: {rank, selectordinal, one {#st} two {#nd} few {#rd} other {#th}} with {score}/10.",
-    "count": "{n, plural, one {# question} other {# questions}} generated from the game data."
   }
 }
