@@ -9,7 +9,7 @@ import { getChampions, getItems } from "@/games/lol/data/ddragon";
 import { getDb } from "@/core/db";
 import { searchKnown } from "@/games/lol/players/store";
 import { parseRiotId as parseLolId, PLATFORMS as LOL_PLATFORMS, riotIdSlug } from "@/games/lol/riot/regions";
-import { foldText, fuzzyRank } from "@/lib/fuzzy";
+import { foldText, fuzzyRank, matchesAsTyped } from "@/lib/fuzzy";
 import { HEROES, fold, heroPortrait } from "@/games/hots/model";
 import { FACTIONS } from "@/games/dow4/data";
 import { ALL_ENTRIES, entryHref } from "@/games/dow4/codex";
@@ -46,7 +46,9 @@ async function catalog(kind: "unites" | "batiments" | "technologies", q: string,
 
 function civs(q: string, limit: number, lang: Lang): Suggestion[] {
   const list = Object.keys(CIV_GUIDE).map((slug) => ({ slug, label: civLabel(slug, lang), keywords: civGuide(slug, lang).keywords }));
-  return fuzzyRank(q, list, (c) => [c.label, c.slug.replace(/_/g, " "), ...c.keywords], (c) => c.label, limit).map((c) => ({
+  // Typos are forgiven on the civ's name only: on its keywords they put a civ above the real answer ("lancier" is not "bannières").
+  const names = (c: (typeof list)[number]) => [c.label, c.slug.replace(/_/g, " "), ...c.keywords.filter((k) => matchesAsTyped(q, [k]))];
+  return fuzzyRank(q, list, names, (c) => c.label, limit).map((c) => ({
     label: c.label,
     href: `${ENC}/civilisations/${c.slug}`,
     group: "Civilisation",

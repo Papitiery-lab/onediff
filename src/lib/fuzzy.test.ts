@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { foldText, fuzzyRank, matchScore } from "./fuzzy";
+import { foldText, fuzzyRank, matchScore, matchesAsTyped } from "./fuzzy";
 
 describe("fuzzy search", () => {
   it("ignores accents, case and punctuation", () => {
@@ -30,5 +30,12 @@ describe("fuzzy search", () => {
   it("sorts the best matches first", () => {
     const items = ["Chevalier", "Cheval de guerre", "Archer à cheval", "Lancier"];
     expect(fuzzyRank("cheval", items, (s) => [s], (s) => s)).toEqual(["Cheval de guerre", "Chevalier", "Archer à cheval"]);
+  });
+
+  it("matches keywords only as typed", () => {
+    expect(matchesAsTyped("samourai", ["samouraïs"])).toBe(true);
+    expect(matchesAsTyped("lancier", ["bannières"])).toBe(false);
+    expect(matchesAsTyped("ahri", ["agriculture"])).toBe(false);
+    expect(matchesAsTyped("", ["bannières"])).toBe(false);
   });
 });

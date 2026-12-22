@@ -62,6 +62,12 @@ export function matchScore(query: string, names: string[]): number | null {
   return best;
 }
 
+/** True when `query` is found as typed in one of `names` (no typo allowed): for side keywords, where a near miss is noise. */
+export function matchesAsTyped(query: string, names: string[]): boolean {
+  const q = foldText(query);
+  return !!q && names.some((raw) => foldText(raw).includes(q));
+}
+
 /** The items that match, best first, ties in alphabetical order. */
 export function fuzzyRank<T>(query: string, items: T[], names: (item: T) => string[], label: (item: T) => string, limit = 8): T[] {
   return items
