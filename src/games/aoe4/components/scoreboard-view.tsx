@@ -79,7 +79,14 @@ export async function ScoreboardView({ rows, statuses, viewer, ladders }: { rows
                         <p className={cn("flex min-w-0 items-center gap-2 font-medium", r.profileId === viewer && "text-brand-text")}>
                           {/* eslint-disable-next-line @next/next/no-img-element -- tiny static flag */}
                           <img src={flagSrc(r.civ)} alt={civLabel(r.civ, lang)} width={30} height={16} loading="lazy" className="h-4 w-auto shrink-0 rounded-[2px]" />
-                          <span className="truncate">{r.name}</span>
+                          {/* The name leads to the player's profile, as in the table (Martin, 21/12: on a phone it did not). */}
+                          {r.profileId > 0 ? (
+                            <Link href={`/aoe4/joueurs/${r.profileId}`} className="-my-2 min-w-0 truncate py-2 underline decoration-border underline-offset-4 hover:text-info-text hover:decoration-current focus-visible:underline">
+                              {r.name}
+                            </Link>
+                          ) : (
+                            <span className="truncate">{r.name}</span>
+                          )}
                         </p>
                         <p className={cn("shrink-0 text-base tabular-nums", mark(r.scores.total === best.total))}>{n(r.scores.total)}</p>
                       </div>

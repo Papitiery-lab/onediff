@@ -49,7 +49,7 @@ export async function wallet(db: Db, userId: string): Promise<{ balance: number;
 }
 
 /** Pays a grant once; false when it was already paid. */
-async function grantOnce(db: Db, userId: string, kind: "weekly" | "badge", ref: string, amount: number): Promise<boolean> {
+export async function grantOnce(db: Db, userId: string, kind: "weekly" | "badge" | "quiz", ref: string, amount: number): Promise<boolean> {
   const rows = await db.query<{ ref: string }>(
     `INSERT INTO coin_grants (user_id, kind, ref, amount) VALUES ($1, $2, $3, $4) ON CONFLICT DO NOTHING RETURNING ref`,
     [userId, kind, ref, amount],

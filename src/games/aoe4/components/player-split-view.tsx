@@ -1,3 +1,4 @@
+import { Link } from "@/i18n/navigation";
 import { useLocale } from "next-intl";
 import type { PlayerSplit } from "@/games/aoe4/analysis/player-split";
 import { CivSlugFlag } from "@/games/aoe4/components/civ-flag";
@@ -42,7 +43,7 @@ export function PlayerSplitView({ rows, viewer, labels }: { rows: PlayerSplit[];
           <article key={r.profileId} className={cn("space-y-3 rounded-xl border bg-card p-4", r.profileId === viewer ? "border-brand ring-1 ring-brand/40" : "border-border")}>
             <h3 className="flex flex-wrap items-center gap-x-2 text-sm font-semibold">
               {r.civ && <CivSlugFlag civ={r.civ} lang={locale === "en" ? "en" : "fr"} />}
-              <span>{r.name}</span>
+              <Link href={`/aoe4/joueurs/${r.profileId}`} className="hover:text-brand-text hover:underline">{r.name}</Link>
               {r.profileId === viewer && <span className="text-xs font-normal text-primary">{labels.you}</span>}
             </h3>
             <div className="flex h-3 overflow-hidden rounded-full bg-muted" role="img" aria-label={PARTS.map((p) => `${labels[p.key]} ${share(r[p.key], r.total)} %`).join(", ")}>
