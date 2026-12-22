@@ -506,7 +506,9 @@
     "openOnYoutube": "Open on YouTube",
     "estimated": "estimated",
     "theStepsAreWrittenBy": "The steps are written by the build's author, often in English. Icons, ages and resources follow the site's language.",
-    "loadingBuild": "Loading build…"
+    "loadingBuild": "Loading build…",
+    "fromVideo": "Build written down by 1DIFF from {creator}'s video.",
+    "localSteps": "The steps follow what the video says. An empty cell: the video does not give that number."
   },
   "Aoe4BuildsPage": {
     "feudal": "Feudal",

@@ -506,7 +506,9 @@
     "openOnYoutube": "Ouvrir sur YouTube",
     "estimated": "estimé",
     "theStepsAreWrittenBy": "Les étapes sont écrites par l'auteur du build, souvent en anglais. Les icônes, les âges et les ressources sont en français.",
-    "loadingBuild": "Chargement du build…"
+    "loadingBuild": "Chargement du build…",
+    "fromVideo": "Build relevé par 1DIFF dans la vidéo de {creator}.",
+    "localSteps": "Les étapes reprennent ce que dit la vidéo. Une case vide : la vidéo ne donne pas ce chiffre."
   },
   "Aoe4BuildsPage": {
     "feudal": "Féodal",

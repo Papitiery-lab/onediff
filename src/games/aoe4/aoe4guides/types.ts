@@ -48,4 +48,6 @@ export interface BuildOrder {
   score: number;
   ageTimings?: { feudal?: AgeTiming; castle?: AgeTiming; imperial?: AgeTiming };
   steps: BuildSection[];
+  /** Written on 1DIFF from a creator's video (local-builds.ts), not an aoe4guides build. */
+  local?: true;
 }
