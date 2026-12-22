@@ -1,0 +1,25 @@
+# Vérification pokemon lot-021
+
+ok : 32 / corrigé : 15 / douteux : 0 / supprimé : 0
+
+- [TL1TyqaI90g] Terrakium Cœur Noble avec Baston : « Prioparade » -> « Prio-Parade » (nom officiel, Poképédia)
+- [TL1TyqaI90g] Équipe Terrakium, Farfaduvet et Méga-Dracaufeu Y : « Prioparade » -> « Prio-Parade » (nom officiel, Poképédia)
+- [TL1TyqaI90g] Équipe Terrakium, Farfaduvet et Méga-Dracaufeu Y : « Bomb-Beurk » -> « Bombe Beurk » (nom officiel actuel, Poképédia)
+- [TL1TyqaI90g] Battre le combo Baston et Terrakium : « Prioparade » -> « Prio-Parade » (nom officiel, Poképédia)
+- [CEnj8Wm7bg4] Équipe Registeel et double Bluff : « Paragruel Mouchoir Choix : Eau Revoir, Hommage Posthume, Détrempage » -> « Paragruel Mouchoir Choix : Eau Revoir, Détrempage » (Hommage Posthume non dit pour cette équipe)
+- [ZW9Gl1vn9gY] Cobaltium Graine Psychique : « Dracaufeu et Typhlosion » -> « Dracaufeu et Typhlosion de Hisui » (forme précisée dans la vidéo)
+- [ZW9Gl1vn9gY] Cobaltium Graine Psychique : « Charizard and Typhlosion » -> « Charizard and Hisuian Typhlosion » (même correction)
+- [ZW9Gl1vn9gY] Wimessir soigne Cobaltium : « Sous Champ Psychique, Vibra Soin rend 50 % des PV à Cobaltium. » -> « Vibra Soin rend 50 % des PV à Cobaltium. » (le soin n’est pas lié au champ)
+- [JsNxRJpGqK8] Équipe Regidrago et Vent Arrière : « Bomb-Beurk » -> « Bombe Beurk » (nom officiel actuel, Poképédia)
+- [FjXuh2l-v2c] Équipe Regigigas et Méga-Staross : « Aquabrèche » -> « Aqua-Brèche » (nom officiel)
+- [FjXuh2l-v2c] Équipe Regigigas et Méga-Staross : « Vampipoing » -> « Vampi-Poing » (nom officiel)
+- [FjXuh2l-v2c] Arrêter Échange sur Regigigas : « Théffroyable ou Wimessir » -> « Théffroyable, Famignol ou Prismillon » (Pokémon cités dans la vidéo ; Wimessir n’y est pas clairement)
+- [FjXuh2l-v2c] Arrêter Échange sur Regigigas : « Laisse Regigigas coincé avec Début Calme et mets la pression sur son allié » -> « Laisse Regigigas coincé avec Début Calme » (« pression sur son allié » non dit)
+- [qbHYl082bdQ] Heatran sans méga, Clonage et Restes : « Lumicanon » -> « Luminocanon » (nom officiel, Poképédia)
+- [UEns5FXnhQc] Équipe Méga-Nigirigon et Oyacata : « Bomb-Beurk » -> « Bombe Beurk » (nom officiel actuel, Poképédia)
+- [UEns5FXnhQc] Floréclat pose un dilemme à l’adversaire : « Bomb-Beurk » -> « Bombe Beurk » (nom officiel actuel, Poképédia)
+- [UEns5FXnhQc] Vérifier les lanceurs de Bluff avant Vent Arrière : « Vent Arrière devient difficile à poser et à exploiter : ouvre plutôt avec deux Pokémon qui menacent tout de suite. » -> « Vent Arrière devient difficile à exploiter : ne construis pas toute ta partie dessus. » (ouverture conseillée non dite)
+- [UEns5FXnhQc] Vérifier les lanceurs de Bluff avant Vent Arrière : « do not rely on Tailwind; lead with immediate threats instead. » -> « do not build your whole game around Tailwind. » (même correction)
+- [69A6VhI2Ubk] Méga-Heatran Sable Humide : « Lumicanon » -> « Luminocanon » (nom officiel, Poképédia)
+- [69A6VhI2Ubk] Équipe Méga-Heatran et Dimoret : « Lumicanon » -> « Luminocanon » (nom officiel, Poképédia)
+- [69A6VhI2Ubk] Équipe Méga-Heatran et Dimoret : « Griffe Funeste » -> « Griffes Funestes » (nom officiel)

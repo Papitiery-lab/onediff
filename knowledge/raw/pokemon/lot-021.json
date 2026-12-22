@@ -1,0 +1,1066 @@
+[
+ {
+  "video": "TL1TyqaI90g",
+  "channel": "HARI",
+  "kind": "build",
+  "title": "Terrakium Cœur Noble avec Baston",
+  "context": "Pokémon Champions, doubles, régulation M-D, déc. 2026, Set partiel de Terrakium, dans une équipe Méga-Dracaufeu Y",
+  "steps": [
+   "Objet : Baie Ratam, pour encaisser une Gliss’Herbe de Gorythmic",
+   "Attaque et Vitesse au maximum, les 2 derniers points en Défense",
+   "Lame Sainte pour la cible unique, Éboulement pour la zone",
+   "Prio-Parade pour apeurer un adversaire qui lance une attaque prioritaire",
+   "Un allié avec Baston, par exemple Farfaduvet, pour activer Cœur Noble"
+  ],
+  "fr": "Chaque coup de Baston est de type Ténèbres et donne +1 en Attaque à Terrakium grâce à Cœur Noble, pour très peu de dégâts. Avec quatre Pokémon valides, il gagne donc jusqu’à +4 en une seule action. Donne-lui une baie de résistance plutôt qu’un objet de puissance.",
+  "en": "Terrakion with Justified: ally Beat Up gives up to +4 Attack. Run Rindo Berry, Sacred Sword, Rock Slide and Upper Hand, with max Attack and Speed.",
+  "tags": [
+   "terrakium",
+   "farfaduvet",
+   "baston",
+   "cœur noble",
+   "set"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "TL1TyqaI90g",
+  "channel": "HARI",
+  "kind": "build",
+  "title": "Équipe Terrakium, Farfaduvet et Méga-Dracaufeu Y",
+  "context": "Pokémon Champions, doubles, régulation M-D, déc. 2026, Équipe complète, attaques partielles",
+  "steps": [
+   "Farfaduvet Ceinture Force : Baston, Vent Arrière, Pouvoir Lunaire, Abri",
+   "Terrakium Baie Ratam : Lame Sainte, Éboulement, Prio-Parade",
+   "Méga-Dracaufeu Y : Canicule, Ball’Météo, Pouvoir Antique",
+   "Florizarre Orbe Vie, Timide, Chlorophylle : Tempête Verte, Bombe Beurk, Telluriforce",
+   "Dimoret Loupe : Triple Axel, Bluff, Sabotage, Baston",
+   "Courrousinge Baie Yapap, Acharné : Provoc, Close Combat, Poing de Colère"
+  ],
+  "fr": "L’équipe a deux plans : Terrakium boosté par Baston, ou le soleil avec Dracaufeu et Florizarre. Choisis selon l’adversaire au lieu de forcer le combo.",
+  "en": "Full team with two game plans: Beat Up plus Terrakion, or sun with Mega Charizard Y and Chlorophyll Venusaur.",
+  "tags": [
+   "terrakium",
+   "farfaduvet",
+   "dracaufeu",
+   "florizarre",
+   "dimoret",
+   "courrousinge",
+   "soleil",
+   "équipe"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "TL1TyqaI90g",
+  "channel": "HARI",
+  "kind": "tip",
+  "title": "Garder le combo Baston comme menace",
+  "context": "Pokémon Champions, doubles, régulation M-D, déc. 2026, Équipe avec Terrakium et un lanceur de Baston",
+  "steps": [],
+  "fr": "Ne lance pas Baston à tout prix au premier tour. La menace suffit souvent à faire mal jouer l’adversaire. Si Bluff, une attaque prioritaire ou un attaquant plus rapide comme Méga-Ectoplasma te gêne, passe par ton second plan.",
+  "en": "Do not force the Beat Up combo on turn one. Keep it as a threat and use your second plan when Fake Out, priority or faster attackers get in the way.",
+  "tags": [
+   "terrakium",
+   "baston",
+   "équipe"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "TL1TyqaI90g",
+  "channel": "HARI",
+  "kind": "counter",
+  "title": "Courrousinge contre Félinferno et Farigiraf",
+  "context": "Pokémon Champions, doubles, régulation M-D, déc. 2026, Face à une ouverture qui veut poser Distorsion",
+  "steps": [
+   "Envoie Courrousinge avec Acharné et une Baie Yapap",
+   "Utilise Provoc sur Farigiraf pour empêcher Distorsion",
+   "Profite d’Acharné si Félinferno baisse ton Attaque avec Intimidation",
+   "Frappe ensuite Félinferno avec Close Combat"
+  ],
+  "fr": "Courrousinge ne craint pas Bluff, car il est de type Spectre. Il bloque Distorsion avec Provoc, gagne en Attaque sur Intimidation et la Baie Yapap encaisse une attaque Psy.",
+  "en": "Annihilape stops Incineroar plus Farigiraf: it is immune to Fake Out, Taunts Trick Room, and Defiant punishes Intimidate.",
+  "tags": [
+   "courrousinge",
+   "félinferno",
+   "farigiraf",
+   "distorsion",
+   "équipe"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "TL1TyqaI90g",
+  "channel": "HARI",
+  "kind": "counter",
+  "title": "Battre le combo Baston et Terrakium",
+  "context": "Pokémon Champions, doubles, régulation M-D, déc. 2026, Face à Farfaduvet et Terrakium",
+  "steps": [
+   "Repère un lanceur de Baston à côté de Terrakium à l’aperçu d’équipe",
+   "Bloque ou élimine vite Farfaduvet, avec Bluff si possible",
+   "Attention à Prio-Parade de Terrakium, qui punit les attaques prioritaires",
+   "Garde un attaquant plus rapide capable de mettre Terrakium K.O."
+  ],
+  "fr": "Le combo a besoin de deux Pokémon et d’un tour. Empêche Farfaduvet d’agir ou mets Terrakium K.O. avant qu’il frappe avec ses boosts.",
+  "en": "Break the Beat Up combo by stopping Whimsicott early or knocking out Terrakion before it attacks. Watch out for Upper Hand against priority.",
+  "tags": [
+   "terrakium",
+   "farfaduvet",
+   "baston",
+   "équipe"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "CEnj8Wm7bg4",
+  "channel": "HARI",
+  "kind": "build",
+  "title": "Registeel Mur de Fer et Amnésie",
+  "context": "Pokémon Champions, doubles, régulation M-D, déc. 2026, Set jouable, mais Tacle Lourd est souvent conseillé à la place d’Amnésie",
+  "steps": [
+   "Objet : Restes",
+   "Attaques : Mur de Fer, Amnésie, Big Splash, Abri",
+   "Beaucoup de points en Défense",
+   "Ajoute Gorythmic : le Champ Herbu soigne en plus des Restes",
+   "Prévois Tacle Lourd si l’équipe manque de réponses aux Fées et aux Spectres"
+  ],
+  "fr": "Registeel se booste en Défense et en Défense Spéciale, puis frappe avec Big Splash, qui utilise sa Défense. Sans Tacle Lourd, il ne touche pas les Spectres comme Gromago ou Malvalame et fait peu aux Fées.",
+  "en": "Registeel with Leftovers, Iron Defense, Amnesia, Body Press and Protect. Heavy Slam is often better than Amnesia, since Body Press cannot hit Ghosts.",
+  "tags": [
+   "registeel",
+   "gorythmic",
+   "set"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "CEnj8Wm7bg4",
+  "channel": "HARI",
+  "kind": "build",
+  "title": "Équipe Registeel et double Bluff",
+  "context": "Pokémon Champions, doubles, régulation M-D, déc. 2026, Équipe complète, attaques partielles",
+  "steps": [
+   "Registeel Restes : Mur de Fer, Amnésie, Big Splash, Abri",
+   "Gorythmic Veste de Combat : Gliss’Herbe, Cavalerie Lourde, Demi-Tour",
+   "Félinferno : Bluff, Dernier Mot, Boutefeu, Dark Lariat",
+   "Méga-Floette : Plénitude, Pouvoir Lunaire, Vampibaiser",
+   "Méga-Drattak : Mégaphone, Déflagration, Vent Arrière, Abri",
+   "Paragruel Mouchoir Choix : Eau Revoir, Détrempage"
+  ],
+  "fr": "Félinferno et Gorythmic donnent des tours gratuits à Registeel ou à Méga-Floette. Méga-Drattak apporte la vitesse et de quoi toucher Gromago et Sarmuraï avec Déflagration.",
+  "en": "Full team built to buy setup turns for Registeel or Mega Floette with two Fake Out users, plus Mega Salamence and Choice Scarf Basculegion.",
+  "tags": [
+   "registeel",
+   "gorythmic",
+   "félinferno",
+   "floette",
+   "drattak",
+   "paragruel",
+   "équipe"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "CEnj8Wm7bg4",
+  "channel": "HARI",
+  "kind": "plan",
+  "title": "Enchaîner les Bluff pour se booster",
+  "context": "Pokémon Champions, doubles, régulation M-D, déc. 2026, Équipe avec Félinferno, Gorythmic et un Pokémon à booster",
+  "steps": [
+   "Ouvre avec Félinferno à côté de Méga-Floette ou de Registeel",
+   "Utilise Bluff sur la plus grosse menace pendant que l’allié se booste",
+   "Sors avec Dernier Mot ou Demi-Tour",
+   "Fais entrer l’autre lanceur de Bluff et recommence",
+   "Attaque une fois les boosts suffisants"
+  ],
+  "fr": "Deux Pokémon avec Bluff qui se relaient donnent plusieurs tours de boost. Chaque sortie avec Dernier Mot ou Demi-Tour prépare le Bluff suivant.",
+  "en": "Cycle two Fake Out users with Parting Shot and U-turn to give Registeel or Mega Floette repeated setup turns.",
+  "tags": [
+   "félinferno",
+   "gorythmic",
+   "registeel",
+   "floette",
+   "équipe"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "CEnj8Wm7bg4",
+  "channel": "HARI",
+  "kind": "tip",
+  "title": "Détrempage pour changer un type",
+  "context": "Pokémon Champions, doubles, régulation M-D, déc. 2026, Paragruel à côté d’un allié ciblé sur sa faiblesse",
+  "steps": [],
+  "fr": "Détrempage transforme la cible en type Eau. Utilise-le sur ton propre Registeel pour effacer sa faiblesse au Feu, ou sur Méga-Floette pour effacer sa faiblesse à l’Acier.",
+  "en": "Use Soak on your own ally: it turns Registeel or Mega Floette into a Water type and removes a dangerous weakness.",
+  "tags": [
+   "paragruel",
+   "registeel",
+   "floette",
+   "détrempage",
+   "équipe"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "CEnj8Wm7bg4",
+  "channel": "HARI",
+  "kind": "counter",
+  "title": "Gêner un Registeel qui se booste",
+  "context": "Pokémon Champions, doubles, régulation M-D, déc. 2026, Face à Registeel avec Mur de Fer et Big Splash",
+  "steps": [
+   "Bloque ses boosts avec Provoc ou Encore",
+   "Garde un Spectre comme Gromago, immunisé à Big Splash",
+   "Use-le avec Vampigraine ou des attaques spéciales puissantes",
+   "Agis tôt, avant qu’il ait boosté ses deux défenses"
+  ],
+  "fr": "Registeel est dangereux seulement si on le laisse se booster. Provoc, Encore, les Spectres et les équipes pluie le mettent en difficulté.",
+  "en": "Stop Registeel before it sets up: Taunt, Encore, Leech Seed, Ghost types and rain teams all trouble it.",
+  "tags": [
+   "registeel",
+   "gromago",
+   "équipe"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "CEnj8Wm7bg4",
+  "channel": "HARI",
+  "kind": "reflex",
+  "title": "Miser sur la seule erreur possible",
+  "context": "Pokémon Champions, doubles, régulation M-D, déc. 2026, Fin de partie mal engagée",
+  "steps": [],
+  "fr": "Quand le jeu correct de l’adversaire te fait perdre, ne cherche pas le coup le plus sûr. Trouve l’erreur qu’il peut encore faire et joue l’action qui la punit.",
+  "en": "When correct play by the opponent beats you anyway, pick the move that punishes the one mistake they can still make.",
+  "tags": [
+   "équipe",
+   "fin de partie"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "ZW9Gl1vn9gY",
+  "channel": "HARI",
+  "kind": "build",
+  "title": "Cobaltium Graine Psychique",
+  "context": "Pokémon Champions, doubles, régulation M-D, déc. 2026, Set jouable sous Champ Psychique",
+  "steps": [
+   "Objet : Graine Psychique, activée par le Champ Psychique",
+   "Attaques : Mur de Fer, Big Splash, Tête de Fer, Abri",
+   "Repères : 191 PV et 130 en Vitesse",
+   "Partenaire : Wimessir pour poser le champ et soigner avec Vibra Soin"
+  ],
+  "fr": "Cobaltium est solide sur le physique et utilise Big Splash avec sa Défense boostée. Il est bon contre Tyranocif et Minotaupe, mais à éviter contre Carmadura, Oratoria, Dracaufeu et Typhlosion de Hisui.",
+  "en": "Cobalion with Psychic Seed, Iron Defense, Body Press, Iron Head and Protect. Good into sand, poor into Armarouge, Primarina, Charizard and Hisuian Typhlosion.",
+  "tags": [
+   "cobaltium",
+   "wimessir",
+   "champ psychique",
+   "set"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "ZW9Gl1vn9gY",
+  "channel": "HARI",
+  "kind": "plan",
+  "title": "Wimessir soigne Cobaltium",
+  "context": "Pokémon Champions, doubles, régulation M-D, déc. 2026, Équipe Champ Psychique avec Cobaltium",
+  "steps": [
+   "Ouvre avec Wimessir et Cobaltium pour activer la Graine Psychique",
+   "Utilise Mur de Fer avec Cobaltium",
+   "Attaque ensuite avec Big Splash",
+   "Soigne Cobaltium avec Vibra Soin de Wimessir"
+  ],
+  "fr": "Vibra Soin rend 50 % des PV à Cobaltium. Il peut alors rester longtemps sur le terrain et frapper avec Big Splash, même sous Distorsion.",
+  "en": "Lead Indeedee and Cobalion, set up Iron Defense, then use Body Press while Heal Pulse restores half of Cobalion’s HP.",
+  "tags": [
+   "cobaltium",
+   "wimessir",
+   "champ psychique",
+   "équipe"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "ZW9Gl1vn9gY",
+  "channel": "HARI",
+  "kind": "tip",
+  "title": "Goupelin : ne pas toujours méga-évoluer",
+  "context": "Pokémon Champions, doubles, régulation M-D, déc. 2026, Goupelin sous Champ Psychique avec Vaste Pouvoir",
+  "steps": [],
+  "fr": "Méga-Goupelin gagne Lévitation et ne touche donc plus le sol. Il perd alors le bénéfice du Champ Psychique pour Vaste Pouvoir. Garde Goupelin sous sa forme normale si tu comptes sur cette attaque.",
+  "en": "Mega Delphox gains Levitate, so it no longer benefits from Psychic Terrain. Stay in base form if you rely on Expanding Force.",
+  "tags": [
+   "goupelin",
+   "champ psychique",
+   "vaste pouvoir",
+   "équipe"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "ZW9Gl1vn9gY",
+  "channel": "HARI",
+  "kind": "counter",
+  "title": "Feu Envieux contre les boosts",
+  "context": "Pokémon Champions, doubles, régulation M-D, déc. 2026, Chartor en soutien",
+  "steps": [
+   "Repère un adversaire qui va gagner une statistique ce tour",
+   "Vise les cas courants : Danse Lames, graine de Farfurex, Acharné",
+   "Utilise Feu Envieux avec Chartor dans le même tour",
+   "Complète avec Bâillement ou Coup d’Main selon la situation"
+  ],
+  "fr": "Feu Envieux brûle les cibles qui ont gagné une statistique pendant le tour. C’est une bonne punition contre Farfurex et les attaquants physiques qui se boostent.",
+  "en": "Torkoal’s Burning Jealousy burns targets that raised a stat that turn: Swords Dance, Sneasler’s seed or Defiant.",
+  "tags": [
+   "chartor",
+   "farfurex",
+   "feu envieux",
+   "équipe"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "ZW9Gl1vn9gY",
+  "channel": "HARI",
+  "kind": "reflex",
+  "title": "Garder Peau Dure avant de méga-évoluer",
+  "context": "Pokémon Champions, doubles, régulation M-D, déc. 2026, Carchacrok face à un attaquant de contact presque K.O.",
+  "steps": [],
+  "fr": "Si l’adversaire a très peu de PV et qu’un objet Choix le bloque sur une attaque de contact, ne méga-évolue pas Carchacrok. Peau Dure peut l’achever quand il frappe.",
+  "en": "If a nearly fainted opponent is Choice-locked into a contact move, keep Garchomp in base form so Rough Skin can finish it.",
+  "tags": [
+   "carchacrok",
+   "peau dure",
+   "équipe"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "JsNxRJpGqK8",
+  "channel": "HARI",
+  "kind": "build",
+  "title": "Regidrago Orbe Vie",
+  "context": "Pokémon Champions, doubles, régulation M-D, déc. 2026, Set partiel, trois attaques données",
+  "steps": [
+   "Objet : Orbe Vie, préférée au Croc Dragon",
+   "Nature : Timide",
+   "Attaques : Draco-Énergie, Draco-Météore, Telluriforce",
+   "Accompagne-le de Farfaduvet pour Vent Arrière"
+  ],
+  "fr": "L’Orbe Vie augmente toutes ses attaques de 30 %, y compris Telluriforce contre les Acier. Draco-Énergie perd en puissance quand ses PV baissent : utilise-la tôt.",
+  "en": "Timid Life Orb Regidrago with Dragon Energy, Draco Meteor and Earth Power. Life Orb beats Dragon Fang because it boosts everything.",
+  "tags": [
+   "regidrago",
+   "farfaduvet",
+   "vent arrière",
+   "set"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "JsNxRJpGqK8",
+  "channel": "HARI",
+  "kind": "build",
+  "title": "Équipe Regidrago et Vent Arrière",
+  "context": "Pokémon Champions, doubles, régulation M-D, déc. 2026, Équipe complète, attaques partielles",
+  "steps": [
+   "Regidrago Orbe Vie : Draco-Énergie, Draco-Météore, Telluriforce",
+   "Farfaduvet Baie Babiri : Vent Arrière, Pouvoir Lunaire, Charme, Abri",
+   "Gromago Lunettes Choix : Ruée d’Or, Ball’Ombre, Rayon Gemme, Tour de Magie",
+   "Floréclat Ceinture Force, Timide : Bombe Beurk, Telluriforce, Abri",
+   "Méga-Dracaufeu Y Modeste, 152 en Vitesse : Canicule, Lance-Soleil",
+   "Scorvol Orbe Toxique, Soin Poison, 159 en Vitesse : Danse Lames, Cavalerie Lourde, Double Volée, Abri"
+  ],
+  "fr": "Vent Arrière aide Regidrago à frapper avec tous ses PV. Floréclat, Gromago et Dracaufeu gèrent les Fées, Scorvol répond au sable et à Carchacrok.",
+  "en": "Full Regidrago Tailwind team with Whimsicott, Choice Specs Gholdengo, Glimmora, Mega Charizard Y and Poison Heal Gliscor.",
+  "tags": [
+   "regidrago",
+   "farfaduvet",
+   "gromago",
+   "floréclat",
+   "dracaufeu",
+   "scorvol",
+   "vent arrière",
+   "équipe"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "JsNxRJpGqK8",
+  "channel": "HARI",
+  "kind": "plan",
+  "title": "Battre le sable avec Floréclat et Scorvol",
+  "context": "Pokémon Champions, doubles, régulation M-D, déc. 2026, Face à Tyranocif et Minotaupe",
+  "steps": [
+   "Ouvre avec Farfaduvet et Floréclat",
+   "Pose Vent Arrière et frappe avec Telluriforce",
+   "Laisse une attaque physique sur Floréclat poser des Pics Toxik",
+   "Garde Dracaufeu et Scorvol en réserve",
+   "Retarde la méga-évolution de Dracaufeu pour reprendre la météo après Tyranocif"
+  ],
+  "fr": "Celui qui change la météo en dernier garde l’avantage. Si Tyranocif méga-évolue trop tôt, Méga-Dracaufeu Y remet ensuite le soleil.",
+  "en": "Into sand, lead Whimsicott and Glimmora, and hold Mega Charizard Y back so its sun comes after Tyranitar’s sand.",
+  "tags": [
+   "tyranocif",
+   "minotaupe",
+   "floréclat",
+   "dracaufeu",
+   "scorvol",
+   "sable",
+   "équipe"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "JsNxRJpGqK8",
+  "channel": "HARI",
+  "kind": "build",
+  "title": "Farfaduvet Baie Babiri",
+  "context": "Pokémon Champions, doubles, régulation M-D, déc. 2026, Set de soutien orienté survie",
+  "steps": [
+   "Objet : Baie Babiri, contre les attaques Acier",
+   "Investis dans les défenses",
+   "Attaques : Vent Arrière, Pouvoir Lunaire, Charme, Abri"
+  ],
+  "fr": "Avec cette baie et des points en défense, Farfaduvet survit à Ruée d’Or d’un Gromago Modeste Orbe Vie et à Tête de Fer d’un Minotaupe Rigide sous le sable. Il a donc le temps de poser Vent Arrière.",
+  "en": "Bulky Whimsicott with Babiri Berry survives Life Orb Gholdengo’s Make It Rain and Excadrill’s Iron Head in sand.",
+  "tags": [
+   "farfaduvet",
+   "gromago",
+   "minotaupe",
+   "vent arrière",
+   "set"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "JsNxRJpGqK8",
+  "channel": "HARI",
+  "kind": "tip",
+  "title": "Quand laisser Regidrago de côté",
+  "context": "Pokémon Champions, doubles, régulation M-D, déc. 2026, Choix des quatre Pokémon avec une équipe Regidrago",
+  "steps": [],
+  "fr": "Regidrago est difficile à jouer face aux Fées, à Farfaduvet et aux équipes avec Bluff. Dans ces cas, prends plutôt les autres attaquants de l’équipe, même si elle est construite autour de lui.",
+  "en": "Leave Regidrago at home against Fairies, Whimsicott and Fake Out teams, even if the team is built around it.",
+  "tags": [
+   "regidrago",
+   "équipe"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "FjXuh2l-v2c",
+  "channel": "HARI",
+  "kind": "build",
+  "title": "Équipe Regigigas et Méga-Staross",
+  "context": "Pokémon Champions, doubles, régulation M-D, déc. 2026, Combo Échange, amusant mais fragile ; attaques partielles",
+  "steps": [
+   "Méga-Staross : Échange, Aqua-Brèche, Cryo-Pirouette, surtout des points en PV et défenses",
+   "Regigigas Baie Sitrus : Vampi-Poing, Cavalerie Lourde, Tacle Lourd, Abri",
+   "Farfurex Graine Psychique, Délestage, avec Exécu-Son contre Gromago",
+   "Wimessir Casque Brut : redirection et Champ Psychique",
+   "Carmadura Vitesse maximale : dégâts de zone et Garde Large",
+   "Théffroyable avec la baie anti-Ténèbres : redirection de secours"
+  ],
+  "fr": "Méga-Staross donne Coloforce à Regigigas avec Échange et lui retire Début Calme. Les autres protègent ce tour clé. Le combo ne passe pas toujours : prépare aussi un plan sans lui.",
+  "en": "Mega Starmie uses Skill Swap to give Huge Power to Regigigas and remove Slow Start. The rest of the team protects that turn.",
+  "tags": [
+   "regigigas",
+   "staross",
+   "farfurex",
+   "wimessir",
+   "carmadura",
+   "théffroyable",
+   "champ psychique",
+   "équipe"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "FjXuh2l-v2c",
+  "channel": "HARI",
+  "kind": "counter",
+  "title": "Arrêter Échange sur Regigigas",
+  "context": "Pokémon Champions, doubles, régulation M-D, déc. 2026, Face à Regigigas et un allié avec Échange",
+  "steps": [
+   "Repère l’allié capable de lancer Échange",
+   "Utilise la redirection avec Théffroyable, Famignol ou Prismillon",
+   "Récupère ainsi Coloforce à la place de Regigigas",
+   "Laisse Regigigas coincé avec Début Calme"
+  ],
+  "fr": "Un seul Pokémon qui redirige suffit à casser le combo. Regigigas garde alors ses dégâts physiques et sa Vitesse divisés par deux.",
+  "en": "Redirection breaks the Skill Swap combo: your redirector takes the ability and Regigigas stays under Slow Start.",
+  "tags": [
+   "regigigas",
+   "théffroyable",
+   "famignol",
+   "échange",
+   "équipe"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "FjXuh2l-v2c",
+  "channel": "HARI",
+  "kind": "tip",
+  "title": "Compter les cinq tours de Début Calme",
+  "context": "Pokémon Champions, doubles, régulation M-D, déc. 2026, Regigigas sans aide d’Échange",
+  "steps": [],
+  "fr": "Début Calme dure cinq tours à partir de l’entrée de Regigigas et le jeu n’affiche pas le compte. Note le tour d’entrée. Abri, la redirection et la Baie Sitrus peuvent suffire à attendre la fin.",
+  "en": "Slow Start lasts five turns from entry and the game shows no countdown. Track it yourself and stall with Protect, redirection and Sitrus Berry.",
+  "tags": [
+   "regigigas",
+   "début calme",
+   "équipe"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "FjXuh2l-v2c",
+  "channel": "HARI",
+  "kind": "tip",
+  "title": "Échange peut aussi voler un talent",
+  "context": "Pokémon Champions, doubles, régulation M-D, déc. 2026, Pokémon avec Échange dans l’équipe",
+  "steps": [],
+  "fr": "Ne garde pas Échange seulement pour ton combo. Tu peux retirer Griffe Dure à Méga-Métalosse pour réduire ses dégâts, ou gêner un adversaire en lui prenant un talent important.",
+  "en": "Skill Swap is also disruption: taking Tough Claws from Mega Metagross cuts its damage sharply.",
+  "tags": [
+   "staross",
+   "métalosse",
+   "échange",
+   "équipe"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "FjXuh2l-v2c",
+  "channel": "HARI",
+  "kind": "counter",
+  "title": "Théffroyable contre Oyacata",
+  "context": "Pokémon Champions, doubles, régulation M-D, déc. 2026, Face à Oyacata",
+  "steps": [
+   "Prends Théffroyable dans tes quatre Pokémon",
+   "Fais-le entrer face à Oyacata",
+   "Baisse son Attaque et récupère des PV en l’attaquant",
+   "Reste prudent s’il a déjà gagné des boosts d’Attaque"
+  ],
+  "fr": "Théffroyable résiste bien à Oyacata, lui retire de l’Attaque et se soigne sur lui. Sans boost d’Attaque, Oyacata a du mal à le battre.",
+  "en": "Sinistcha walls an unboosted Dondozo: it lowers its Attack and heals back while dealing damage.",
+  "tags": [
+   "théffroyable",
+   "oyacata",
+   "équipe"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "qbHYl082bdQ",
+  "channel": "HARI",
+  "kind": "build",
+  "title": "Registeel Restes et Tacle Lourd",
+  "context": "Pokémon Champions, doubles, régulation M-D, déc. 2026, Set partiel, conseillé parmi les nouveaux Pokémon du règlement",
+  "steps": [
+   "Objet : Restes ; talent : Corps Sain",
+   "Attaques : Mur de Fer, Big Splash, Tacle Lourd",
+   "PV au maximum, nature qui augmente la Défense Spéciale et presque tout le reste dedans",
+   "Assez de Vitesse pour dépasser les Scalpereur sans investissement, soit environ 73"
+  ],
+  "fr": "Mur de Fer s’occupe de la Défense, donc investis plutôt en Défense Spéciale. Tacle Lourd touche les Fées qui résistent à Big Splash. Pour ce rôle, Registeel est en général meilleur que Regirock.",
+  "en": "Leftovers Registeel: Iron Defense, Body Press and Heavy Slam. Invest in HP and Special Defense, since Iron Defense covers Defense.",
+  "tags": [
+   "registeel",
+   "scalpereur",
+   "set"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "qbHYl082bdQ",
+  "channel": "HARI",
+  "kind": "build",
+  "title": "Regice Veste de Combat sous la neige",
+  "context": "Pokémon Champions, doubles, régulation M-D, déc. 2026, Set partiel, conseillé, à jouer avec un poseur de neige",
+  "steps": [
+   "Objet : Veste de Combat ; talent : Corps Gel",
+   "Attaques : Blizzard, Vent Glace, Tonnerre, Big Splash",
+   "PV au maximum et des points en Défense",
+   "Environ 73 en Vitesse pour dépasser les Scalpereur sans investissement"
+  ],
+  "fr": "La neige augmente la Défense des Pokémon Glace, et la Veste de Combat rend Regice énorme sur le spécial. Corps Gel le soigne à chaque fin de tour. Big Splash sert surtout contre Scalpereur.",
+  "en": "Assault Vest Regice in snow: Blizzard, Icy Wind, Thunderbolt and Body Press. Snow raises its Defense and Ice Body heals it.",
+  "tags": [
+   "regice",
+   "scalpereur",
+   "neige",
+   "set"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "qbHYl082bdQ",
+  "channel": "HARI",
+  "kind": "build",
+  "title": "Latias de soutien sans méga",
+  "context": "Pokémon Champions, doubles, régulation M-D, déc. 2026, Set partiel, conseillé, quatrième attaque selon l’équipe",
+  "steps": [
+   "Objet : Baie Lampou, ou une autre baie de résistance",
+   "Attaques : Choc Psy, Draco-Météore, Vent Arrière",
+   "Dernière attaque utile à l’équipe : Zénith ou Coup d’Main",
+   "Vitesse au maximum, le reste surtout en PV et Défense, 1 point en Attaque Spéciale"
+  ],
+  "fr": "Latias vaut surtout pour sa résistance et Vent Arrière. Un seul point en Attaque Spéciale suffit pour que Draco-Météore batte un Carchacrok sans investissement défensif. Pour les dégâts, préfère Latios avec l’Orbe Vie.",
+  "en": "Support Latias: Colbur Berry, Psyshock, Draco Meteor, Tailwind and a utility move. Use Life Orb Latios instead if you want damage.",
+  "tags": [
+   "latias",
+   "latios",
+   "carchacrok",
+   "vent arrière",
+   "set"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "qbHYl082bdQ",
+  "channel": "HARI",
+  "kind": "build",
+  "title": "Heatran sans méga, Clonage et Restes",
+  "context": "Pokémon Champions, doubles, régulation M-D, déc. 2026, Set partiel, conseillé, attaques partielles",
+  "steps": [
+   "Objet : Restes avec Clonage, ou Baie Jouca avec Luminocanon à la place",
+   "Talent : Torche, pas Corps Ardent",
+   "Telluriforce et une attaque Feu comme Lance-Flammes",
+   "Environ 20 points en Attaque Spéciale avec une nature qui l’augmente"
+  ],
+  "fr": "Torche donne une immunité très utile, surtout face à un autre Heatran. Évite le Ballon : Heatran entre souvent sur des coups faibles et le perdrait aussitôt. La Baie Jouca, elle, reste disponible pour une attaque Sol.",
+  "en": "Heatran: Flash Fire with Leftovers and Substitute, or Shuca Berry with Flash Cannon. Avoid Air Balloon, which pops too easily.",
+  "tags": [
+   "heatran",
+   "clonage",
+   "set"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "qbHYl082bdQ",
+  "channel": "HARI",
+  "kind": "build",
+  "title": "Regieleki Ceinture Force",
+  "context": "Pokémon Champions, doubles, régulation M-D, déc. 2026, Set partiel, conseillé, axé sur le soutien",
+  "steps": [
+   "Objet : Ceinture Force",
+   "Nature Modeste, Attaque Spéciale et Vitesse au maximum",
+   "Attaques : Tonnerre, Toile Élek, Change Éclair",
+   "Quatrième attaque à choisir selon l’équipe"
+  ],
+  "fr": "Toile Élek est la vraie raison de jouer Regieleki : elle touche les deux adversaires et baisse leur Vitesse. Sa Vitesse est si haute qu’une nature Modeste suffit. Change Éclair lui permet de sortir avant d’être mis K.O.",
+  "en": "Focus Sash Regieleki, Modest: Thunderbolt, Electroweb and Volt Switch. Electroweb speed control is its main selling point.",
+  "tags": [
+   "regieleki",
+   "toile élek",
+   "set"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "qbHYl082bdQ",
+  "channel": "HARI",
+  "kind": "build",
+  "title": "Amphinobi Synergie Orbe Vie",
+  "context": "Pokémon Champions, doubles, régulation M-D, déc. 2026, Set partiel, conseillé",
+  "steps": [
+   "Talent : Synergie ; objet : Orbe Vie",
+   "Attaques : Vibrobscur, Laser Glace, Hydrocanon",
+   "Mets vite un adversaire K.O. pour activer Synergie",
+   "Vise en priorité Carchacrok et Drattak avec Laser Glace"
+  ],
+  "fr": "Un K.O. augmente son Attaque, son Attaque Spéciale et sa Vitesse. Avant cela, ses dégâts sont décevants : Vibrobscur ne bat pas forcément Gorythmic. Joue-le surtout pour la menace qu’il crée.",
+  "en": "Life Orb Battle Bond Greninja: Dark Pulse, Ice Beam and Hydro Pump. It needs a quick knockout, as its unboosted damage is low.",
+  "tags": [
+   "amphinobi",
+   "carchacrok",
+   "drattak",
+   "set"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "qbHYl082bdQ",
+  "channel": "HARI",
+  "kind": "build",
+  "title": "Mangriff Rage Poison",
+  "context": "Pokémon Champions, doubles, régulation M-D, déc. 2026, Set puissant mais très fragile",
+  "steps": [
+   "Objet : Orbe Toxique ; talent : Rage Poison",
+   "Attaques : Façade, Sabotage, Bluff, Abri",
+   "Utilise Bluff ou Abri au premier tour pour laisser l’Orbe s’activer",
+   "Joue-le avec Vent Arrière"
+  ],
+  "fr": "Empoisonné, Mangriff double ses dégâts physiques et Façade passe à 140 de puissance. Sabotage couvre les Spectres. Sa faible résistance et sa Vitesse moyenne le rendent toutefois difficile à recommander.",
+  "en": "Toxic Orb Zangoose with Toxic Boost: Facade, Knock Off, Fake Out and Protect. Huge damage, but frail and in need of Tailwind.",
+  "tags": [
+   "mangriff",
+   "vent arrière",
+   "set"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "qbHYl082bdQ",
+  "channel": "HARI",
+  "kind": "build",
+  "title": "Flamenroule Querelleur",
+  "context": "Pokémon Champions, doubles, régulation M-D, déc. 2026, Set partiel, conseillé",
+  "steps": [
+   "Objet : Ceinture Force ; talent : Querelleur",
+   "Attaques : Close Combat, Double Volée",
+   "Complète avec Vent Arrière, Garde Large, Provoc ou Prévention selon l’équipe",
+   "Vise Gromago avec Close Combat"
+  ],
+  "fr": "Querelleur permet de toucher les Spectres avec les attaques Combat : Close Combat bat Gromago en un coup. Double Volée frappe deux fois, ce qui aide contre une Ceinture Force.",
+  "en": "Focus Sash Flamigo with Scrappy: Close Combat hits Ghosts and knocks out Gholdengo, while Dual Wingbeat breaks Focus Sash.",
+  "tags": [
+   "flamenroule",
+   "gromago",
+   "farfaduvet",
+   "set"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "UEns5FXnhQc",
+  "channel": "HARI",
+  "kind": "build",
+  "title": "Méga-Nigirigon défensif",
+  "context": "Pokémon Champions, doubles, régulation M-D, déc. 2026, Set partiel, conseillé",
+  "steps": [
+   "Attaques : Draco-Météore, Draco-Choc, Ocroupi",
+   "Nature qui augmente l’Attaque Spéciale, avec seulement 5 points dedans",
+   "144 en Vitesse après méga-évolution, un point devant Paragruel Jovial",
+   "Le reste des points dans les défenses"
+  ],
+  "fr": "Son talent Saveur Spéciale lui donne déjà beaucoup de dégâts. Investis donc en défense : il survit alors à Martobois d’un Gorythmic sans objet de puissance. Draco-Choc sert quand tu ne peux pas risquer un raté.",
+  "en": "Bulky Mega Tatsugiri: Draco Meteor, Dragon Pulse and Muddy Water. It survives an unboosted Rillaboom’s Wood Hammer.",
+  "tags": [
+   "nigirigon",
+   "gorythmic",
+   "paragruel",
+   "set"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "UEns5FXnhQc",
+  "channel": "HARI",
+  "kind": "build",
+  "title": "Oyacata Orbe Vie offensif",
+  "context": "Pokémon Champions, doubles, régulation M-D, déc. 2026, Set partiel, conseillé à côté de Nigirigon",
+  "steps": [
+   "Objet : Orbe Vie ; talent : Benêt, contre Intimidation",
+   "Nature Jovial, Attaque et Vitesse au maximum",
+   "Crocs Givre contre Drattak et Carchacrok",
+   "Tacle Lourd contre les Fées qui gênent Nigirigon",
+   "N’utilise pas Avalanche, qui agit en dernier"
+  ],
+  "fr": "Le talent Commandant est moins fort qu’avant, donc ne compte plus sur un Oyacata qui reste longtemps. Joue-le pour prendre des K.O. rapides. Crocs Givre ne suffit pas toujours contre Gorythmic : affaiblis-le d’abord.",
+  "en": "Offensive Life Orb Dondozo, Jolly with Oblivious: Ice Fang for Dragons, Heavy Slam for Fairies. Avoid Avalanche because it moves last.",
+  "tags": [
+   "oyacata",
+   "nigirigon",
+   "drattak",
+   "carchacrok",
+   "set"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "UEns5FXnhQc",
+  "channel": "HARI",
+  "kind": "build",
+  "title": "Équipe Méga-Nigirigon et Oyacata",
+  "context": "Pokémon Champions, doubles, régulation M-D, déc. 2026, Équipe complète, attaques partielles",
+  "steps": [
+   "Méga-Nigirigon défensif : Draco-Météore, Draco-Choc, Ocroupi",
+   "Oyacata Orbe Vie, Benêt : Crocs Givre, Tacle Lourd",
+   "Floréclat Ceinture Force, Modeste : Bombe Beurk, Telluriforce, Rayon Gemme",
+   "Farfaduvet Baie Babiri : Vent Arrière, Croco Larme",
+   "Pyrax Charbon, Modeste : Lance-Flammes, Giga-Sangsue, une attaque Insecte",
+   "Carchacrok Baie Selro : Trépignement, Direct Toxik, Draco-Griffe"
+  ],
+  "fr": "Méga-Nigirigon est la seule méga et peut jouer sans Oyacata. Farfaduvet et Floréclat donnent un bon début de partie, Pyrax répond aux équipes Champ Psychique et Carchacrok à Regieleki.",
+  "en": "Full Mega Tatsugiri team with Life Orb Dondozo, Glimmora, Whimsicott, Volcarona and Roseli Berry Garchomp.",
+  "tags": [
+   "nigirigon",
+   "oyacata",
+   "floréclat",
+   "farfaduvet",
+   "pyrax",
+   "carchacrok",
+   "vent arrière",
+   "équipe"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "UEns5FXnhQc",
+  "channel": "HARI",
+  "kind": "build",
+  "title": "Carchacrok Baie Selro et Direct Toxik",
+  "context": "Pokémon Champions, doubles, régulation M-D, déc. 2026, Set partiel contre les Fées",
+  "steps": [
+   "Objet : Baie Selro, pour encaisser une attaque Fée",
+   "Direct Toxik contre Floette, Nymphali et Oratoria",
+   "Trépignement plutôt que Séisme",
+   "Draco-Griffe pour les Dragons"
+  ],
+  "fr": "La baie donne un tour de sursis contre une Fée et Direct Toxik la punit. Il vaut mieux que Tête de Fer, car Oratoria craint le Poison mais pas l’Acier. Il touche aussi mieux Gorythmic.",
+  "en": "Garchomp with Roseli Berry and Poison Jab beats Fairies. Poison Jab is better than Iron Head since it also hits Primarina and Rillaboom.",
+  "tags": [
+   "carchacrok",
+   "floette",
+   "nymphali",
+   "oratoria",
+   "set"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "UEns5FXnhQc",
+  "channel": "HARI",
+  "kind": "tip",
+  "title": "Floréclat pose un dilemme à l’adversaire",
+  "context": "Pokémon Champions, doubles, régulation M-D, déc. 2026, Floréclat en ouverture avec Farfaduvet",
+  "steps": [],
+  "fr": "Si l’adversaire frappe Floréclat avec une attaque physique, il reçoit des Pics Toxik. S’il l’évite, Floréclat attaque librement avec Bombe Beurk. Le poison affaiblit ensuite Gorythmic pour Oyacata.",
+  "en": "Glimmora forces a choice: hit it physically and take Toxic Spikes, or ignore it and let it attack freely.",
+  "tags": [
+   "floréclat",
+   "farfaduvet",
+   "gorythmic",
+   "pics toxik",
+   "équipe"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "UEns5FXnhQc",
+  "channel": "HARI",
+  "kind": "reflex",
+  "title": "Vérifier les lanceurs de Bluff avant Vent Arrière",
+  "context": "Pokémon Champions, doubles, régulation M-D, déc. 2026, Aperçu d’équipe avec Farfaduvet",
+  "steps": [],
+  "fr": "Compte les Pokémon adverses qui peuvent utiliser Bluff. S’il y en a plusieurs, Vent Arrière devient difficile à exploiter : ne construis pas toute ta partie dessus.",
+  "en": "Count opposing Fake Out users at team preview. If there are several, do not build your whole game around Tailwind.",
+  "tags": [
+   "farfaduvet",
+   "bluff",
+   "vent arrière",
+   "équipe"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "69A6VhI2Ubk",
+  "channel": "HARI",
+  "kind": "build",
+  "title": "Méga-Heatran Sable Humide",
+  "context": "Pokémon Champions, doubles, régulation M-D, déc. 2026, Set partiel, conseillé avec un allié qui lance Surf",
+  "steps": [
+   "Attaques : Canicule, Luminocanon, Big Splash, Abri",
+   "PV au maximum, 21 points en Défense Spéciale, 5 en Attaque Spéciale avec une nature qui l’augmente",
+   "92 en Vitesse après méga-évolution",
+   "Fais-le toucher par une attaque Eau faible d’un allié"
+  ],
+  "fr": "En méga, Heatran gagne Sable Humide : chaque attaque Eau reçue lui donne +2 en Défense. Big Splash devient alors puissant et ne craint pas la baisse d’Attaque de Dernier Mot. Il survit aussi à Telluriforce d’un Heatran sans objet de puissance.",
+  "en": "Mega Heatran gains Water Compaction: a weak ally Surf gives +2 Defense, which powers Body Press. Run Heat Wave, Flash Cannon and Protect.",
+  "tags": [
+   "heatran",
+   "dimoret",
+   "sable humide",
+   "set"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "69A6VhI2Ubk",
+  "channel": "HARI",
+  "kind": "plan",
+  "title": "Surf de Dimoret sur Méga-Heatran",
+  "context": "Pokémon Champions, doubles, régulation M-D, déc. 2026, Ouverture Dimoret et Heatran",
+  "steps": [
+   "Ouvre avec Dimoret et Heatran",
+   "Méga-évolue Heatran avant que Surf le touche",
+   "Lance Surf avec Dimoret pendant que Heatran utilise Canicule",
+   "Recommence Surf si tu crains une attaque Sol physique",
+   "Frappe ensuite avec Big Splash"
+  ],
+  "fr": "Surf de Dimoret retire environ 10 % des PV de Méga-Heatran et lui donne +2 en Défense. Dimoret est rapide et menace en plus les Dragons comme Drattak et Carchacrok. Attention à Carchacrok Mouchoir Choix, qui peut agir avant.",
+  "en": "Lead Weavile and Heatran, mega evolve, then Surf your own Heatran for +2 Defense at a cost of about 10% HP, and follow with Body Press.",
+  "tags": [
+   "heatran",
+   "dimoret",
+   "drattak",
+   "carchacrok",
+   "équipe"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "69A6VhI2Ubk",
+  "channel": "HARI",
+  "kind": "build",
+  "title": "Équipe Méga-Heatran et Dimoret",
+  "context": "Pokémon Champions, doubles, régulation M-D, déc. 2026, Équipe complète, attaques partielles",
+  "steps": [
+   "Méga-Heatran : Canicule, Luminocanon, Big Splash, Abri",
+   "Dimoret Loupe : Triple Axel, Surf, Bluff, Exécu-Son",
+   "Gorythmic Veste de Combat : Gliss’Herbe, Martobois, Bluff",
+   "Oratoria Baie Sitrus : Mégaphone, Buée Noire",
+   "Farfurex Graine Herbe, Délestage : Close Combat, Griffes Funestes, Acrobatie",
+   "Latias Baie Lampou : Choc Psy, Draco-Météore, Vent Arrière, Zénith"
+  ],
+  "fr": "Heatran, Gorythmic et Oratoria forment un trio Feu, Plante et Eau. Dimoret active Sable Humide et bat les Dragons. Latias apporte la vitesse et reprend la météo contre la pluie.",
+  "en": "Full Mega Heatran team: Weavile with Surf, Assault Vest Rillaboom, Haze Primarina, Grassy Seed Sneasler and Tailwind Latias.",
+  "tags": [
+   "heatran",
+   "dimoret",
+   "gorythmic",
+   "oratoria",
+   "farfurex",
+   "latias",
+   "équipe"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "69A6VhI2Ubk",
+  "channel": "HARI",
+  "kind": "counter",
+  "title": "Buée Noire contre Oyacata et Nigirigon",
+  "context": "Pokémon Champions, doubles, régulation M-D, déc. 2026, Oratoria face au duo Oyacata et Nigirigon",
+  "steps": [
+   "Prends Oratoria avec Buée Noire",
+   "Protège son action avec Bluff de Gorythmic",
+   "Utilise Buée Noire pour effacer les boosts d’Oyacata",
+   "Profite de l’immunité d’Oratoria aux attaques Dragon de Nigirigon"
+  ],
+  "fr": "Buée Noire annule les boosts donnés à Oyacata. Oratoria convient mieux que Milobellus ici, car son type Fée la protège totalement des attaques Dragon.",
+  "en": "Haze Primarina erases Dondozo’s boosts and is immune to Tatsugiri’s Dragon moves, making it better than Milotic for this matchup.",
+  "tags": [
+   "oratoria",
+   "oyacata",
+   "nigirigon",
+   "gorythmic",
+   "équipe"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "69A6VhI2Ubk",
+  "channel": "HARI",
+  "kind": "counter",
+  "title": "Zénith de Latias contre la pluie",
+  "context": "Pokémon Champions, doubles, régulation M-D, déc. 2026, Équipe avec Heatran face à une équipe pluie",
+  "steps": [
+   "Prends Latias avec Zénith",
+   "Remplace la pluie par le soleil dès que possible",
+   "Attaque ensuite avec Heatran, dont les attaques Feu sont renforcées",
+   "Profites-en contre Sarmuraï, difficile à battre sous la pluie"
+  ],
+  "fr": "Sous la pluie, Heatran est en danger. Zénith retourne la situation et reste plus fiable que Tonnerre contre un Bekipan qui porte la Ceinture Force.",
+  "en": "Sunny Day Latias flips rain matchups for Heatran and is more reliable than Thunderbolt into Focus Sash Pelipper.",
+  "tags": [
+   "latias",
+   "heatran",
+   "bekipan",
+   "sarmuraï",
+   "pluie",
+   "équipe"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "69A6VhI2Ubk",
+  "channel": "HARI",
+  "kind": "tip",
+  "title": "Début Calme réduit aussi Big Splash",
+  "context": "Pokémon Champions, doubles, régulation M-D, déc. 2026, Pokémon qui reçoit Début Calme par Échange",
+  "steps": [],
+  "fr": "Début Calme divise les dégâts physiques, pas seulement l’Attaque. Big Splash perd donc aussi sa puissance, même s’il utilise la Défense. Passe sur une attaque spéciale comme Canicule en attendant.",
+  "en": "Slow Start halves physical damage, so Body Press is weakened too even though it uses Defense. Switch to special moves meanwhile.",
+  "tags": [
+   "heatran",
+   "regigigas",
+   "début calme",
+   "équipe"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "69A6VhI2Ubk",
+  "channel": "HARI",
+  "kind": "tip",
+  "title": "Champ Herbu et attaques Sol",
+  "context": "Pokémon Champions, doubles, régulation M-D, déc. 2026, Heatran protégé par Gorythmic",
+  "steps": [],
+  "fr": "Le Champ Herbu réduit Séisme et Piétisol, mais pas Trépignement ni Telluriforce. Ne crois pas ton Heatran à l’abri d’un Carchacrok seulement parce que Gorythmic a posé son champ.",
+  "en": "Grassy Terrain weakens Earthquake and Bulldoze, but not Stomping Tantrum or Earth Power. Heatran is still at risk.",
+  "tags": [
+   "heatran",
+   "gorythmic",
+   "carchacrok",
+   "champ herbu",
+   "équipe"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ }
+]

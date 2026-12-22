@@ -1,0 +1,865 @@
+[
+ {
+  "video": "Wx91ecDzl44",
+  "channel": "SplashPlate",
+  "kind": "build",
+  "title": "Regice Veste de Combat (set)",
+  "context": "Pokémon Champions, simple 3v3, régulation M-D, déc. 2026, partiel : points de résistance non cités",
+  "steps": [
+   "Objet : Veste de Combat",
+   "Talent : Corps Sain",
+   "Nature : Modeste, Attaque Spéciale au maximum",
+   "Attaques : Laser Glace, Tonnerre, Luminocanon, Voile Miroir (à la place d'Exploforce)"
+  ],
+  "fr": "Regice encaisse presque tous les attaquants spéciaux et garde une vraie puissance. Corps Sain bloque aussi les baisses d'Attaque Spéciale.",
+  "en": "Modest Assault Vest Regice with Ice Beam, Thunderbolt, Flash Cannon and Mirror Coat is a strong special wall that still threatens damage.",
+  "tags": [
+   "Regice",
+   "Veste de Combat",
+   "set"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Wx91ecDzl44",
+  "channel": "SplashPlate",
+  "kind": "counter",
+  "title": "Regice contre Méga-Latias Plénitude",
+  "context": "Pokémon Champions, simple 3v3, régulation M-D, déc. 2026",
+  "steps": [
+   "Faire entrer Regice sur une attaque spéciale",
+   "Lancer Laser Glace sans s'arrêter",
+   "Ignorer Feu Ensorcelé : Corps Sain empêche la baisse d'Attaque Spéciale",
+   "Forcer Latias à enchaîner Soin jusqu'au coup critique ou au gel"
+  ],
+  "fr": "Latias fait très peu de dégâts à Regice et doit se soigner à chaque tour. La pression constante finit souvent par passer.",
+  "en": "Regice ignores Mystical Fire drops and pressures Calm Mind Mega Latias with repeated Ice Beams until a crit or freeze.",
+  "tags": [
+   "Regice",
+   "Latias",
+   "Plénitude",
+   "contre"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Wx91ecDzl44",
+  "channel": "SplashPlate",
+  "kind": "counter",
+  "title": "Regice contre Scorvol et Hippodocus",
+  "context": "Pokémon Champions, simple 3v3, régulation M-D, déc. 2026",
+  "steps": [
+   "Ouvrir ou entrer avec Regice",
+   "Lancer Laser Glace, qui met Scorvol K.O. et peut presque éliminer Hippodocus",
+   "Contre Scorvol, attendre un Abri au premier tour",
+   "Changer si Hippodocus prépare Bâillement"
+  ],
+  "fr": "Laser Glace de Regice Modeste oblige les murs Sol à réagir tout de suite. Contre Hippodocus, le calcul montré donne 66 à 79 % : les 99 % vus en combat sont un coup de chance, ne pas compter sur un K.O.",
+  "en": "Modest Regice's Ice Beam KOs Gliscor and heavily damages Hippowdon, but do not count on an OHKO on the latter.",
+  "tags": [
+   "Regice",
+   "Scorvol",
+   "Hippodocus",
+   "contre"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "Wx91ecDzl44",
+  "channel": "SplashPlate",
+  "kind": "reflex",
+  "title": "Ceinture Force : penser au sable",
+  "context": "Pokémon Champions, simple 3v3, régulation M-D, déc. 2026, Pyrobut Ceinture Force face à Tyranocif et Minotaupe",
+  "steps": [],
+  "fr": "Quand Tyranocif est en face, considérer que le sable cassera la Ceinture Force de Pyrobut. Il faut garder une autre réponse à Minotaupe, qui peut porter le Bandeau Choix avec Baigne Sable.",
+  "en": "Against Tyranitar, assume sand breaks Cinderace's Sash; keep another answer to Sand Rush Excadrill, possibly Choice Band.",
+  "tags": [
+   "Pyrobut",
+   "Tyranocif",
+   "Minotaupe",
+   "sable",
+   "Ceinture Force"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Wx91ecDzl44",
+  "channel": "SplashPlate",
+  "kind": "tip",
+  "title": "Ne pas laisser Regice seul face aux attaquants physiques",
+  "context": "Pokémon Champions, simple 3v3, régulation M-D, déc. 2026, limites vues en combat",
+  "steps": [],
+  "fr": "Regice perd contre Sarmuraï, souffre face à Tyranocif Veste de Combat et l'équipe testée craint Méga-Lockpin. L'accompagner de Pyrobut ou d'Heatran Ballon pour couvrir Sarmuraï.",
+  "en": "Regice needs support against physical threats such as Golisopod, Assault Vest Tyranitar and Mega Lopunny.",
+  "tags": [
+   "Regice",
+   "Sarmuraï",
+   "Lockpin",
+   "Pyrobut",
+   "Heatran"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "cfUgz89WvZ4",
+  "channel": "SplashPlate",
+  "kind": "build",
+  "title": "Méga-Latias Plénitude résistante",
+  "context": "Pokémon Champions, simple 3v3, régulation M-D, déc. 2026, partiel : nature et points non cités",
+  "steps": [
+   "Méga-évolution pour gagner en résistance",
+   "Attaques : Plénitude, Soin, Feu Ensorcelé, Psyko",
+   "Privilégier les points défensifs"
+  ],
+  "fr": "Ce set cherche à durer. Psyko est préféré à Ball'Brume pour ses PP, et Feu Ensorcelé assure déjà la baisse d'Attaque Spéciale.",
+  "en": "Bulky Mega Latias with Calm Mind, Recover, Mystical Fire and Psychic, which is preferred to Mist Ball for its PP.",
+  "tags": [
+   "Latias",
+   "Plénitude",
+   "set"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "cfUgz89WvZ4",
+  "channel": "SplashPlate",
+  "kind": "build",
+  "title": "Équipe Méga-Latias, Muplodocus et Regieleki",
+  "context": "Pokémon Champions, simple 3v3, régulation M-D, déc. 2026, partiel : points et natures affichés à l’écran seulement, sauf Muplodocus (Modeste, Attaque Spéciale au maximum) et Glaivodo (Rigide) ; sets de Mangriff et Staross non donnés",
+  "steps": [
+   "Méga-Latias : Plénitude, Soin, Feu Ensorcelé, Psyko",
+   "Glaivodo : Ceinture Force, Charge Glaive, Chute Glace, Éclats Glace, Séisme",
+   "Muplodocus : Veste de Combat, Laser Glace, Lance-Flammes, Tonnerre, Draco-Choc",
+   "Regieleki : Orbe Vie, Tonnerre, Change Éclair, Explosion",
+   "Mangriff et Méga-Staross en options"
+  ],
+  "fr": "Muplodocus et Glaivodo ont été sélectionnés dans trois combats sur quatre, Méga-Latias dans deux. L'équipe craint Farfurex et Miascarade Mouchoir Choix.",
+  "en": "Calm Mind Mega Latias with Sash Baxcalibur, Assault Vest Goodra, Life Orb Regieleki, Zangoose and Mega Starmie.",
+  "tags": [
+   "équipe",
+   "Latias",
+   "Glaivodo",
+   "Muplodocus",
+   "Regieleki",
+   "Mangriff",
+   "Staross"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "cfUgz89WvZ4",
+  "channel": "SplashPlate",
+  "kind": "tip",
+  "title": "Sortir Regieleki contre une équipe sans type Sol",
+  "context": "Pokémon Champions, simple 3v3, régulation M-D, déc. 2026, Regieleki Orbe Vie",
+  "steps": [],
+  "fr": "À l'aperçu, une équipe sans type Sol laisse Regieleki attaquer librement. S'il se retrouve face à Carchacrok sans bon changement, Explosion permet encore d'infliger de gros dégâts.",
+  "en": "Bring Life Orb Regieleki when the opponent has no Ground type; Explosion is a useful exit if Garchomp walls it.",
+  "tags": [
+   "Regieleki",
+   "Carchacrok",
+   "Explosion",
+   "sélection"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "cfUgz89WvZ4",
+  "channel": "SplashPlate",
+  "kind": "reflex",
+  "title": "Change Éclair face à Méga-Ectoplasma",
+  "context": "Pokémon Champions, simple 3v3, régulation M-D, déc. 2026, Lien du Destin possible",
+  "steps": [],
+  "fr": "Quand Tonnerre risque de mettre Ectoplasma K.O. et que Regieleki est important pour la suite, penser à Lien du Destin. Jouer plutôt Change Éclair vers un Pokémon solide comme Muplodocus.",
+  "en": "Do not trade a key Regieleki into Gengar's Destiny Bond; consider Volt Switch to Goodra instead.",
+  "tags": [
+   "Regieleki",
+   "Ectoplasma",
+   "Lien du Destin",
+   "Muplodocus"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "cfUgz89WvZ4",
+  "channel": "SplashPlate",
+  "kind": "counter",
+  "title": "Jouer contre Feunard d'Alola Voile Aurore et Encore",
+  "context": "Pokémon Champions, simple 3v3, régulation M-D, déc. 2026, Feunard avec Lyophilisation et Pouvoir Lunaire (Balance redoutée par le joueur, jamais confirmée)",
+  "steps": [
+   "Baisser son Attaque Spéciale avec Feu Ensorcelé",
+   "Ne pas se booster quand Encore est probable",
+   "Alterner Latias et Muplodocus sur les tours d'Encore",
+   "Laisser passer les tours de Voile Aurore",
+   "Lancer Soin seulement quand un changement adverse est probable"
+  ],
+  "fr": "Feunard est souvent plus rapide et punit Soin ou Plénitude avec Encore. La patience et les changements permettent d'épuiser le voile.",
+  "en": "Against Encore–Aurora Veil Alolan Ninetales, use Mystical Fire, pivot on Encore turns and stall out Veil before setting up.",
+  "tags": [
+   "Feunard d'Alola",
+   "Latias",
+   "Muplodocus",
+   "Voile Aurore",
+   "neige",
+   "contre"
+  ],
+  "level": "high",
+  "verif": "corrige"
+ },
+ {
+  "video": "cfUgz89WvZ4",
+  "channel": "SplashPlate",
+  "kind": "counter",
+  "title": "Méga-Latias contre Métalosse Mur de Fer",
+  "context": "Pokémon Champions, simple 3v3, régulation M-D, déc. 2026, Métalosse avec Big Splash",
+  "steps": [
+   "L'entamer avec Lance-Flammes de Muplodocus",
+   "Profiter de la baisse de Vitesse infligée au contact de Muplodocus",
+   "Faire entrer Latias, qui résiste à Big Splash",
+   "Placer Plénitude ou frapper avec Feu Ensorcelé",
+   "Utiliser Soin si Pisto-Poing n'est pas menaçant"
+  ],
+  "fr": "Ce Métalosse défensif compte sur Big Splash, que Latias supporte bien même après plusieurs Mur de Fer. Une version offensive reste bien plus dangereuse.",
+  "en": "Mega Latias resists Iron Defense Metagross's Body Press and wins with Mystical Fire after Goodra chip and Speed drop.",
+  "tags": [
+   "Latias",
+   "Métalosse",
+   "Muplodocus",
+   "Big Splash",
+   "contre"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "cfUgz89WvZ4",
+  "channel": "SplashPlate",
+  "kind": "reflex",
+  "title": "Éclats Glace sur Miascarade en ouverture",
+  "context": "Pokémon Champions, simple 3v3, régulation M-D, déc. 2026, Glaivodo face à Miascarade plus rapide",
+  "steps": [],
+  "fr": "Quand Miascarade ouvre face à Glaivodo et va probablement jouer Demi-Tour, lancer Éclats Glace. Les dégâts la mettent à portée d'une attaque future, par exemple de Regieleki.",
+  "en": "Ice Shard a leading Meowscarada before it U-turns so another attacker can finish it later.",
+  "tags": [
+   "Glaivodo",
+   "Miascarade",
+   "Éclats Glace"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "010KJHmyQMc",
+  "channel": "SplashPlate",
+  "kind": "build",
+  "title": "Mangriff Orbe Toxique (set)",
+  "context": "Pokémon Champions, simple 3v3, régulation M-D, déc. 2026, partiel : points non cités",
+  "steps": [
+   "Objet : Orbe Toxique",
+   "Talent : Rage Poison",
+   "Nature : Jovial",
+   "Attaques : Bluff, Façade, Vive-Attaque, Close Combat"
+  ],
+  "fr": "Rage Poison double l'Attaque et Façade atteint 140 de puissance sous poison. Vive-Attaque aide un Pokémon assez lent et très fragile.",
+  "en": "Jolly Toxic Orb Zangoose with Fake Out, Facade, Quick Attack and Close Combat; Toxic Boost doubles Attack.",
+  "tags": [
+   "Mangriff",
+   "Orbe Toxique",
+   "Rage Poison",
+   "set"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "010KJHmyQMc",
+  "channel": "SplashPlate",
+  "kind": "plan",
+  "title": "Lancer Mangriff dès le premier tour",
+  "context": "Pokémon Champions, simple 3v3, régulation M-D, déc. 2026",
+  "steps": [
+   "Ouvrir avec Mangriff si l'adversaire n'a pas de type Spectre",
+   "Jouer Bluff pour laisser l'Orbe Toxique s'activer",
+   "Frapper avec Façade, ou Close Combat contre Roche et Acier",
+   "Finir les cibles rapides avec Vive-Attaque",
+   "Le ramener plus tard : Bluff puis Vive-Attaque nettoient les Pokémon affaiblis"
+  ],
+  "fr": "Bluff protège le tour d'activation. Ensuite, peu de Pokémon sans résistance supportent Façade, mais le poison limite le temps passé sur le terrain.",
+  "en": "Fake Out covers the Toxic Orb turn, then spam Facade or Close Combat and clean with Quick Attack.",
+  "tags": [
+   "plan",
+   "Mangriff",
+   "Bluff",
+   "Façade",
+   "lead"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "010KJHmyQMc",
+  "channel": "SplashPlate",
+  "kind": "counter",
+  "title": "Contrer Mangriff",
+  "context": "Pokémon Champions, simple 3v3, régulation M-D, déc. 2026",
+  "steps": [
+   "Sélectionner un type Spectre comme Flâmigator",
+   "Garder une priorité : Mach Punch de Pohmarmotte le met facilement K.O.",
+   "Utiliser Bec-Canon de Bazoucan pour le brûler au contact avant l'Orbe Toxique",
+   "Le forcer à rester ou à revenir pour que le poison l'use"
+  ],
+  "fr": "Mangriff frappe très fort mais n'a presque aucune résistance. Une brûlure reçue en premier l'empêche d'être empoisonné et donc de profiter de Rage Poison.",
+  "en": "Beat Zangoose with Ghost types, Pawmot's Mach Punch, or an early burn that prevents Toxic Orb from activating.",
+  "tags": [
+   "Mangriff",
+   "Flâmigator",
+   "Pohmarmotte",
+   "Bazoucan",
+   "contre"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "010KJHmyQMc",
+  "channel": "SplashPlate",
+  "kind": "build",
+  "title": "Équipe autour de Mangriff",
+  "context": "Pokémon Champions, simple 3v3, régulation M-D, déc. 2026, partiel : points, natures (sauf Mangriff Jovial et Pyrobut Rigide) et quatrièmes attaques de Méganium, Oratoria et Latios non cités ; attaques de Pyrobut non listées",
+  "steps": [
+   "Mangriff : Orbe Toxique",
+   "Méga-Méganium rapide : Ball'Météo, Telluriforce, Éclat Magique",
+   "Oratoria : Veste de Combat, Pouvoir Lunaire, Aqua-Jet, Eau Revoir",
+   "Pyrobut : Ceinture Force, nature Rigide",
+   "Méga-Sarmuraï : Escarmouche, Coup Bas, Tunnelier, Demi-Tour",
+   "Latios : Lunettes Choix, Lumi-Éclat, Aurasphère"
+  ],
+  "fr": "Méganium est assez rapide pour dépasser un Heatran à Vitesse maximale sans nature favorable et le frapper avec Telluriforce. L'équipe a beaucoup de priorités pour compenser la lenteur de Mangriff.",
+  "en": "Zangoose team with fast Mega Meganium, Assault Vest Primarina, Adamant Sash Cinderace, Mega Golisopod and Specs Latios.",
+  "tags": [
+   "équipe",
+   "Mangriff",
+   "Méganium",
+   "Oratoria",
+   "Pyrobut",
+   "Sarmuraï",
+   "Latios"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "010KJHmyQMc",
+  "channel": "SplashPlate",
+  "kind": "counter",
+  "title": "Braségali Orbe Vie : user puis finir en priorité",
+  "context": "Pokémon Champions, simple 3v3, régulation M-D, déc. 2026",
+  "steps": [
+   "Encaisser Close Combat avec Latios et Poing Éclair avec Oratoria",
+   "Laisser l'Orbe Vie réduire ses PV",
+   "Utiliser Eau Revoir avec Oratoria sur un changement",
+   "Ramener Mangriff après activation du poison",
+   "Finir avec Bluff ou Vive-Attaque, sauf si Prio-Parade est possible"
+  ],
+  "fr": "Braségali frappe fort mais se blesse beaucoup. Garder Oratoria en vie permet de répéter le changement jusqu'à ce qu'une priorité suffise.",
+  "en": "Let Life Orb wear Blaziken down while Latios and Primarina absorb hits, then finish with Zangoose priority.",
+  "tags": [
+   "Braségali",
+   "Mangriff",
+   "Oratoria",
+   "Latios",
+   "contre"
+  ],
+  "level": "high",
+  "verif": "corrige"
+ },
+ {
+  "video": "010KJHmyQMc",
+  "channel": "SplashPlate",
+  "kind": "tip",
+  "title": "Vérifier sa sélection : une seule méga-évolution utile",
+  "context": "Pokémon Champions, simple 3v3, régulation M-D, déc. 2026, Méganium et Sarmuraï choisis ensemble",
+  "steps": [],
+  "fr": "Emmener deux Pokémon prévus pour méga-évoluer réduit la force du trio. Sarmuraï reste utilisable sous sa forme de base, mais ce doit être un choix volontaire.",
+  "en": "Avoid accidentally bringing two Mega-dependent Pokémon, since only one can Mega Evolve.",
+  "tags": [
+   "méga",
+   "Méganium",
+   "Sarmuraï",
+   "sélection"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "4jqP9y-QxUM",
+  "channel": "SplashPlate",
+  "kind": "build",
+  "title": "Équipe Méga-Méganium, Latios et Sarmuraï",
+  "context": "Pokémon Champions, simple 3v3, régulation M-D, déc. 2026, montée jusqu’à Master Ball par un autre joueur ; partiel : points et natures affichés à l’écran seulement (Pyrobut est Jovial) ; quatrièmes attaques de Méganium et Latios non citées",
+  "steps": [
+   "Méga-Méganium : Ball'Météo, Éclat Magique, Synthèse",
+   "Latios : Lunettes Choix, Lumi-Éclat, Draco-Météore, Tonnerre",
+   "Méga-Sarmuraï : Escarmouche, Coup Bas, Tunnelier, Vampirisme",
+   "Pyrobut : Ceinture Force, Ballon Brûlant, Pied Voltige, Coup Bas, Demi-Tour",
+   "Oratoria : Veste de Combat, Pouvoir Lunaire, Aria de l'Écume, Aqua-Jet, Eau Revoir",
+   "Cobaltium : Piège de Roc, Mur de Fer, Big Splash, Hurlement"
+  ],
+  "fr": "Le noyau Pyrobut, Sarmuraï, Latios et Oratoria répond à beaucoup d'équipes. Heatran est la principale difficulté de cette version.",
+  "en": "Master Ball team with Mega Meganium, Specs Latios, Mega Golisopod, Sash Cinderace, Assault Vest Primarina and utility Cobalion.",
+  "tags": [
+   "équipe",
+   "Méganium",
+   "Latios",
+   "Sarmuraï",
+   "Pyrobut",
+   "Oratoria",
+   "Cobaltium"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "4jqP9y-QxUM",
+  "channel": "SplashPlate",
+  "kind": "counter",
+  "title": "Battre Momartik Voile Aurore et Glaivodo Vulné-Assurance",
+  "context": "Pokémon Champions, simple 3v3, régulation M-D, déc. 2026, contre une équipe neige",
+  "steps": [
+   "Mettre Oratoria Veste de Combat sur Blizzard",
+   "Attaquer sans arrêt avec Pouvoir Lunaire ou Aria de l'Écume pour épuiser les tours de voile",
+   "Entamer Glaivodo avec Aqua-Jet, en se méfiant de Vulné-Assurance",
+   "Faire entrer Méga-Sarmuraï, capable d'encaisser puis de récupérer avec Vampirisme",
+   "Finir avec Latios Lunettes Choix quand le voile tombe"
+  ],
+  "fr": "Oratoria gagne le temps nécessaire et ouvre la fin de partie de Latios. L'adversaire perd son avantage s'il change trop pendant le Voile Aurore.",
+  "en": "Stall Froslass's Veil with Assault Vest Primarina, use Golisopod into Weakness Policy Baxcalibur, then close with Specs Latios.",
+  "tags": [
+   "Momartik",
+   "Glaivodo",
+   "Oratoria",
+   "Sarmuraï",
+   "Latios",
+   "neige",
+   "contre"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "4jqP9y-QxUM",
+  "channel": "SplashPlate",
+  "kind": "counter",
+  "title": "Sarmuraï contre Méga-Ectoplasma",
+  "context": "Pokémon Champions, simple 3v3, régulation M-D, déc. 2026, Ectoplasma avec Abri et Lien du Destin, soutenu par Noctali et Heatran",
+  "steps": [
+   "Ouvrir avec Sarmuraï et menacer Tunnelier",
+   "Anticiper l'entrée de Noctali ou Heatran après un Abri",
+   "Casser le Ballon d'Heatran avant de compter sur Tunnelier",
+   "Attendre le tour après Lien du Destin, qui ne peut pas réussir deux fois de suite",
+   "Prendre alors le K.O. avec Tunnelier"
+  ],
+  "fr": "Tunnelier menace Ectoplasma et Heatran sans Ballon. Le vrai danger est de prendre le K.O. pendant Lien du Destin.",
+  "en": "Golisopod's Drill Run threatens Mega Gengar; take the KO on the turn after Destiny Bond, which cannot work consecutively.",
+  "tags": [
+   "Sarmuraï",
+   "Ectoplasma",
+   "Heatran",
+   "Noctali",
+   "Lien du Destin",
+   "contre"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "4jqP9y-QxUM",
+  "channel": "SplashPlate",
+  "kind": "tip",
+  "title": "Pyrobut : nature Rigide conseillée",
+  "context": "Pokémon Champions, simple 3v3, régulation M-D, déc. 2026, Pyrobut Ceinture Force",
+  "steps": [],
+  "fr": "La puissance de Rigide aurait transformé un Pied Voltige sur Heatran en K.O. Jovial garde un intérêt dans les duels miroir ou pour un Demi-Tour rapide, mais Rigide est le choix conseillé ici.",
+  "en": "Adamant is recommended on Sash Cinderace for key KOs such as High Jump Kick on Heatran, though Jolly helps mirrors.",
+  "tags": [
+   "Pyrobut",
+   "Heatran",
+   "nature",
+   "set"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "4jqP9y-QxUM",
+  "channel": "SplashPlate",
+  "kind": "tip",
+  "title": "Ajouter de quoi toucher Heatran",
+  "context": "Pokémon Champions, simple 3v3, régulation M-D, déc. 2026, équipe Latios / Méganium",
+  "steps": [],
+  "fr": "Heatran bloque trop facilement Latios et Méganium sans couverture. Mettre Aurasphère sur Latios et envisager Telluriforce sur Méganium, à la place de Synthèse.",
+  "en": "Run Aura Sphere on Latios and consider Earth Power over Synthesis on Mega Meganium to beat Heatran.",
+  "tags": [
+   "Heatran",
+   "Latios",
+   "Méganium",
+   "Aurasphère",
+   "Telluriforce"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "4jqP9y-QxUM",
+  "channel": "SplashPlate",
+  "kind": "tip",
+  "title": "Quelques points de Vitesse sur Oratoria",
+  "context": "Pokémon Champions, simple 3v3, régulation M-D, déc. 2026, duel miroir",
+  "steps": [],
+  "fr": "À Vitesse minimale, le duel entre deux Oratoria se joue à égalité de Vitesse. Déplacer environ trois points des résistances vers la Vitesse peut suffire à frapper en premier.",
+  "en": "Move about three points into Speed on Primarina to win mirror matches instead of relying on a speed tie.",
+  "tags": [
+   "Oratoria",
+   "Vitesse",
+   "miroir"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "4jqP9y-QxUM",
+  "channel": "SplashPlate",
+  "kind": "counter",
+  "title": "Méga-Méganium contre Regidrago et Regieleki",
+  "context": "Pokémon Champions, simple 3v3, régulation M-D, déc. 2026, équipe adverse avec Heatran possible",
+  "steps": [
+   "Ouvrir avec Méga-Méganium, immunisé au Dragon et résistant à l'Électrik",
+   "Lancer Éclat Magique contre Regidrago",
+   "Éviter Ball'Météo si Heatran peut entrer avec Torche",
+   "Changer vers Pyrobut et utiliser Pied Voltige contre Heatran",
+   "Ramener Méganium une fois Heatran éliminé"
+  ],
+  "fr": "Le type Fée obtenu en méga-évoluant bloque Regidrago. Éliminer Heatran suffit ensuite à rendre Méganium très difficile à arrêter.",
+  "en": "Mega Meganium checks Regidrago and Regieleki; remove Heatran with Cinderace's High Jump Kick to free it.",
+  "tags": [
+   "Méganium",
+   "Regidrago",
+   "Regieleki",
+   "Heatran",
+   "Pyrobut",
+   "contre"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "jesTo8cNw1w",
+  "channel": "SplashPlate",
+  "kind": "build",
+  "title": "Équipe Sarmuraï et Latios Lunettes Choix",
+  "context": "Pokémon Champions, simple 3v3, régulation M-D, déc. 2026, invaincue dans la vidéo ; partiel : points et natures affichés à l’écran seulement, sauf ceux indiqués ; attaques d’Oratoria et de Carchacrok non listées",
+  "steps": [
+   "Méga-Sarmuraï : nature Rigide, Attaque au maximum ; Escarmouche, Coup Bas, Tunnelier, Demi-Tour",
+   "Latios : Lunettes Choix",
+   "Oratoria : Veste de Combat, Attaque Spéciale au maximum",
+   "Pyrobut : Ceinture Force, nature Rigide ; Ballon Brûlant, Pied Voltige, Détricanon, Coup Bas",
+   "Carchacrok résistant et Méga-Heatran défensif en options"
+  ],
+  "fr": "Le trio est presque toujours choisi parmi Sarmuraï, Latios, Pyrobut et Oratoria. Carchacrok et Heatran n'ont pas été utilisés et peuvent être remplacés, par exemple par un type Spectre contre Mangriff.",
+  "en": "Undefeated team built on Mega Golisopod, Specs Latios, Sash Cinderace and Assault Vest Primarina; Garchomp and Heatran were unused.",
+  "tags": [
+   "équipe",
+   "Sarmuraï",
+   "Latios",
+   "Oratoria",
+   "Pyrobut",
+   "Heatran",
+   "Carchacrok"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "jesTo8cNw1w",
+  "channel": "SplashPlate",
+  "kind": "build",
+  "title": "Latios Lunettes Choix avec Aurasphère",
+  "context": "Pokémon Champions, simple 3v3, régulation M-D, déc. 2026, partiel : quatrième attaque, nature et points non cités",
+  "steps": [
+   "Objet : Lunettes Choix",
+   "Attaques citées : Lumi-Éclat, Draco-Météore, Aurasphère",
+   "Aurasphère prend la place d'Eau Revoir"
+  ],
+  "fr": "Lumi-Éclat est l'attaque la plus facile à répéter et peut baisser la Défense Spéciale. Aurasphère évite d'être bloqué par Heatran, qui résiste aux attaques Dragon et Psy.",
+  "en": "Specs Latios runs Luster Purge, Draco Meteor and Aura Sphere over Flip Turn to cover Heatran.",
+  "tags": [
+   "Latios",
+   "Lunettes Choix",
+   "Heatran",
+   "set"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "jesTo8cNw1w",
+  "channel": "SplashPlate",
+  "kind": "counter",
+  "title": "Battre la pluie avec Latios et Sarmuraï",
+  "context": "Pokémon Champions, simple 3v3, régulation M-D, déc. 2026, contre Bekipan, Laggron et Pondralugon",
+  "steps": [
+   "Ouvrir avec Latios face à Bekipan",
+   "Lancer Lumi-Éclat, souvent K.O. si Bekipan n'a pas de résistance",
+   "Rester pour entamer Méga-Laggron",
+   "Le finir avec Escarmouche de Sarmuraï",
+   "Frapper Pondralugon avec Escarmouche puis Tunnelier et Coup Bas"
+  ],
+  "fr": "Latios résiste à l'Eau et survit à Poing Glace de Méga-Laggron dans la partie montrée. Sarmuraï finit ensuite les Pokémon rapides avec ses priorités.",
+  "en": "Lead Specs Latios into Pelipper, weaken Swampert with Luster Purge, then clean with Golisopod priority and Drill Run.",
+  "tags": [
+   "pluie",
+   "Bekipan",
+   "Laggron",
+   "Pondralugon",
+   "Latios",
+   "Sarmuraï",
+   "contre"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "jesTo8cNw1w",
+  "channel": "SplashPlate",
+  "kind": "counter",
+  "title": "Méga-Sarmuraï contre Latios et Latias",
+  "context": "Pokémon Champions, simple 3v3, régulation M-D, déc. 2026",
+  "steps": [
+   "Garder Sarmuraï assez haut en PV",
+   "Entamer la cible avec Pyrobut si possible",
+   "Utiliser Escarmouche au premier tour de Sarmuraï sur le terrain",
+   "Prendre Coup Bas ensuite si la cible attaque",
+   "Se méfier de Feu Ensorcelé"
+  ],
+  "fr": "Escarmouche a une priorité de +2 et touche les Lati super efficacement. Face à une version résistante, il faut parfois un peu de dégâts avant.",
+  "en": "Mega Golisopod's +2 priority First Impression is the standard answer to Latios and Latias.",
+  "tags": [
+   "Sarmuraï",
+   "Latios",
+   "Latias",
+   "Escarmouche",
+   "contre"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "jesTo8cNw1w",
+  "channel": "SplashPlate",
+  "kind": "counter",
+  "title": "Contenir Mangriff avec Sarmuraï",
+  "context": "Pokémon Champions, simple 3v3, régulation M-D, déc. 2026",
+  "steps": [
+   "Ne pas compter sur la Ceinture Force de Pyrobut : Bluff la casse",
+   "Accepter Bluff avec un Pokémon peu utile pour la suite",
+   "Laisser le poison réduire ses PV",
+   "Faire entrer Méga-Sarmuraï et utiliser Coup Bas ou Escarmouche"
+  ],
+  "fr": "Mangriff enchaîne Bluff et Vive-Attaque avec des dégâts énormes. Sarmuraï supporte mieux ces coups et possède ses propres priorités.",
+  "en": "Use Mega Golisopod's bulk and priority to beat Zangoose, whose Fake Out breaks Cinderace's Sash.",
+  "tags": [
+   "Mangriff",
+   "Sarmuraï",
+   "Pyrobut",
+   "contre"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "jesTo8cNw1w",
+  "channel": "SplashPlate",
+  "kind": "reflex",
+  "title": "Demi-Tour sans méga-évoluer face à un danger inconnu",
+  "context": "Pokémon Champions, simple 3v3, régulation M-D, déc. 2026, Sarmuraï en ouverture face à Léviator ou Dracolosse",
+  "steps": [],
+  "fr": "Quand Léviator ou Dracolosse peut avoir une attaque Feu, jouer Demi-Tour avec Sarmuraï sous sa forme de base. On casse Multiécaille ou on repère le set, sans dépenser la méga-évolution.",
+  "en": "Against an unknown Gyarados or Dragonite, U-turn with base-form Golisopod to scout and break Multiscale.",
+  "tags": [
+   "Sarmuraï",
+   "Léviator",
+   "Dracolosse",
+   "Demi-Tour"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "jesTo8cNw1w",
+  "channel": "SplashPlate",
+  "kind": "reflex",
+  "title": "Détricanon sur l'entrée prévue d'Oratoria",
+  "context": "Pokémon Champions, simple 3v3, régulation M-D, déc. 2026, Pyrobut face à Latios quand l’adversaire change souvent",
+  "steps": [],
+  "fr": "Quand Coup Bas est évident et que l'adversaire a déjà montré qu'il changeait vers Oratoria, jouer Détricanon à la place. Le garder pour les fins de partie où Sarmuraï peut encore battre Latios.",
+  "en": "If the opponent keeps switching to Primarina on obvious Sucker Punches, predict it with Cinderace's Gunk Shot.",
+  "tags": [
+   "Pyrobut",
+   "Oratoria",
+   "Latios",
+   "Détricanon",
+   "prédiction"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "d3VcnsXA4Qk",
+  "channel": "SplashPlate",
+  "kind": "build",
+  "title": "Méga-Amphinobi Synergie",
+  "context": "Pokémon Champions, simple 3v3, régulation M-D, déc. 2026, premier jour du règlement ; partiel : points et quatrième attaque non cités",
+  "steps": [
+   "Obtenir la forme au talent Synergie",
+   "Attaques citées : Vibrobscur, Hydrocanon, Laser Glace",
+   "Prendre un K.O. sous la forme de base pour gagner +1 en Attaque, Attaque Spéciale et Vitesse",
+   "Méga-évoluer ensuite : les boosts sont conservés"
+  ],
+  "fr": "La combinaison donne une menace rapide, mais demande un premier K.O. Une version Ceinture Force sans méga pourrait être plus sûre, car les dégâts non boostés restent moyens.",
+  "en": "Battle Bond Greninja can score a KO in base form, gain its boosts, then Mega Evolve and keep them; Sash may be more reliable.",
+  "tags": [
+   "Amphinobi",
+   "Synergie",
+   "méga",
+   "set"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "d3VcnsXA4Qk",
+  "channel": "SplashPlate",
+  "kind": "build",
+  "title": "Équipe du premier jour avec Amphinobi Synergie",
+  "context": "Pokémon Champions, simple 3v3, régulation M-D, déc. 2026, équipe d’essai que le joueur juge encore à améliorer ; partiel : points et natures affichés à l’écran seulement, quatrièmes attaques de Gorythmic et Heatran non confirmées",
+  "steps": [
+   "Amphinobi Synergie avec méga-évolution",
+   "Latios : Lunettes Choix, Lumi-Éclat, Draco-Météore, Eau Revoir",
+   "Scorvol : Orbe Toxique, Abri, Clonage, Toxik, Séisme",
+   "Glaivodo : Ceinture Force, Charge Glaive, Séisme, Éclats Glace, Chute Glace",
+   "Gorythmic : Veste de Combat, Martobois, Gliss'Herbe, Cavalerie Lourde",
+   "Heatran : Défense Spéciale au maximum, Piège de Roc, Vortex Magma, Telluriforce"
+  ],
+  "fr": "L'équipe teste les nouveautés avec deux méga possibles, à choisir selon l'adversaire. Elle souffre face à Heatran si Gorythmic ou Glaivodo n'est pas sélectionné.",
+  "en": "Day-one team with Battle Bond Greninja, Specs Latios, Gliscor, Sash Baxcalibur, Assault Vest Rillaboom and Mega Heatran.",
+  "tags": [
+   "équipe",
+   "Amphinobi",
+   "Latios",
+   "Scorvol",
+   "Glaivodo",
+   "Gorythmic",
+   "Heatran"
+  ],
+  "level": "low",
+  "verif": "corrige"
+ },
+ {
+  "video": "d3VcnsXA4Qk",
+  "channel": "SplashPlate",
+  "kind": "counter",
+  "title": "Gorythmic Veste de Combat contre Heatran",
+  "context": "Pokémon Champions, simple 3v3, régulation M-D, déc. 2026",
+  "steps": [
+   "Faire entrer Gorythmic sur un changement prévu",
+   "S'appuyer sur la Veste de Combat pour encaisser une attaque Feu",
+   "Frapper avec Cavalerie Lourde",
+   "Continuer avec Martobois ou Gliss'Herbe sur le Pokémon suivant"
+  ],
+  "fr": "Cavalerie Lourde a mis Méga-Heatran K.O. en un coup. Ce choix surprend, car Heatran semble d'abord favori contre Gorythmic.",
+  "en": "Assault Vest Rillaboom can survive Heatran's attack and KO even its Mega form with High Horsepower.",
+  "tags": [
+   "Gorythmic",
+   "Heatran",
+   "Cavalerie Lourde",
+   "contre"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "d3VcnsXA4Qk",
+  "channel": "SplashPlate",
+  "kind": "counter",
+  "title": "Mettre Scorvol sous pression",
+  "context": "Pokémon Champions, simple 3v3, régulation M-D, déc. 2026, Scorvol à l’Orbe Toxique",
+  "steps": [
+   "Menacer Sabotage avant l'activation de l'Orbe Toxique",
+   "Profiter de son Abri probable pour changer",
+   "Faire entrer Amphinobi et menacer Laser Glace",
+   "Utiliser Lumi-Éclat de Latios Lunettes Choix si Oratoria risque d'entrer",
+   "Prendre le K.O. avec Amphinobi pour activer Synergie"
+  ],
+  "fr": "Scorvol sans orbe perd une grande partie de son intérêt. Attention : certains joueurs posent Piège de Roc au premier tour au lieu de jouer Abri.",
+  "en": "Threaten Knock Off before Toxic Orb activates, then use Ice Beam Greninja or Specs Latios to force Gliscor out.",
+  "tags": [
+   "Scorvol",
+   "Amphinobi",
+   "Latios",
+   "Gorythmic",
+   "contre"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "d3VcnsXA4Qk",
+  "channel": "SplashPlate",
+  "kind": "reflex",
+  "title": "Attaquer Ténéfix librement avec Amphinobi",
+  "context": "Pokémon Champions, simple 3v3, régulation M-D, déc. 2026, Ténéfix avec Entrave et Abri",
+  "steps": [],
+  "fr": "Quand Ténéfix compte sur Entrave avec Farceur, continuer d'attaquer : Amphinobi est de type Ténèbres et y est immunisé. Cela ne vaut plus si Protéen a changé son type.",
+  "en": "Prankster Disable from Sableye does not affect Dark-type Greninja, so keep attacking.",
+  "tags": [
+   "Amphinobi",
+   "Ténéfix",
+   "Farceur",
+   "Entrave"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "d3VcnsXA4Qk",
+  "channel": "SplashPlate",
+  "kind": "counter",
+  "title": "Méga-Heatran défensif contre Gromago",
+  "context": "Pokémon Champions, simple 3v3, régulation M-D, déc. 2026, Gromago sans Ballon",
+  "steps": [
+   "Investir au maximum en Défense Spéciale",
+   "Méga-évoluer pour gagner en résistance",
+   "Encaisser Ball'Ombre",
+   "Lancer Telluriforce plutôt que l'imprécis Vortex Magma"
+  ],
+  "fr": "Même sans investissement offensif, Telluriforce suffit à gagner le duel. Vortex Magma n'a que 75 % de précision et ne doit pas être le choix par défaut.",
+  "en": "Specially defensive Mega Heatran shrugs off Gholdengo's Shadow Ball and wins with Earth Power.",
+  "tags": [
+   "Heatran",
+   "Gromago",
+   "Telluriforce",
+   "contre"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ }
+]

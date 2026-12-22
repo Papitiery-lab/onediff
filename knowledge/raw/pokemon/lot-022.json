@@ -1,0 +1,1105 @@
+[
+ {
+  "video": "ne3usLf5BAY",
+  "channel": "HARI",
+  "kind": "tip",
+  "title": "Veste de Combat : un objet taillé pour Gorythmic",
+  "context": "Pokémon Champions, doubles, régulation M-D, déc. 2026, analyse avant les premiers combats, nouvel objet",
+  "steps": [],
+  "fr": "La Veste de Combat multiplie la Défense Spéciale par 1,5 mais interdit les attaques de statut (Abri, Provoc). Gorythmic la porte bien : il garde Bluff, Gliss'Herbe et Martobois, et craint beaucoup moins les attaques Feu spéciales. Félinferno en profite moins, car il n'a plus Demi-Tour et ne pourrait plus utiliser Dernier Mot.",
+  "en": "Assault Vest gives 1.5x Special Defense but blocks status moves. Rillaboom is the ideal holder; Incineroar loses Parting Shot and has no U-turn.",
+  "tags": [
+   "Gorythmic",
+   "Félinferno",
+   "Veste de Combat",
+   "objet",
+   "set"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "ne3usLf5BAY",
+  "channel": "HARI",
+  "kind": "build",
+  "title": "Carmadura Vulné-Assurance et Ténacité",
+  "context": "Pokémon Champions, doubles, régulation M-D, déc. 2026, analyse avant les premiers combats, partiel : nature, points et set complet non donnés",
+  "steps": [
+   "Objet : Vulné-Assurance",
+   "Talent : Armurouillée (Vitesse en hausse quand une attaque physique touche)",
+   "Attaques citées : Ténacité et Vaste Pouvoir",
+   "Utiliser Ténacité face à une attaque super efficace pour survivre et déclencher l'objet",
+   "Faire entrer Wimessir pour poser le Champ Psychique, puis lancer Vaste Pouvoir"
+  ],
+  "fr": "Ténacité garantit la survie, la Vulné-Assurance donne +2 en Attaque Spéciale et Armurouillée +2 en Vitesse si le coup est physique. Avec le Champ Psychique de Wimessir, Vaste Pouvoir devient alors très dangereux.",
+  "en": "Weakness Policy Armarouge uses Endure to survive a super-effective hit, gaining Special Attack plus Weak Armor Speed on physical hits, then fires Expanding Force in Indeedee's terrain.",
+  "tags": [
+   "Carmadura",
+   "Wimessir",
+   "Vulné-Assurance",
+   "Champ Psychique",
+   "set"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "ne3usLf5BAY",
+  "channel": "HARI",
+  "kind": "counter",
+  "title": "Punir Scalpereur avec Félinferno et la Feuille Copieuse",
+  "context": "Pokémon Champions, doubles, régulation M-D, déc. 2026, analyse avant les premiers combats, contre Scalpereur au talent Acharné",
+  "steps": [
+   "Donner la Feuille Copieuse à Félinferno",
+   "Le faire entrer face à Scalpereur pour déclencher Intimidation",
+   "Copier le +2 en Attaque obtenu par Acharné",
+   "Frapper avec une attaque Feu"
+  ],
+  "fr": "La Feuille Copieuse copie la hausse de stats adverse, pas le résultat final : Félinferno prend donc +2 en Attaque quand son Intimidation active Acharné. Contre un adversaire dont le talent augmente l'Attaque Spéciale, elle sert peu.",
+  "en": "Incineroar holding Mirror Herb copies the +2 Attack from Kingambit's Defiant after Intimidate and can then remove it with a Fire attack.",
+  "tags": [
+   "Félinferno",
+   "Scalpereur",
+   "Feuille Copieuse",
+   "Intimidation",
+   "contre"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "ne3usLf5BAY",
+  "channel": "HARI",
+  "kind": "counter",
+  "title": "Flamenroule contre Gromago",
+  "context": "Pokémon Champions, doubles, régulation M-D, déc. 2026, analyse avant les premiers combats, partiel : objet envisagé, Ceinture Force",
+  "steps": [
+   "Jouer Flamenroule avec le talent Querelleur",
+   "Le faire entrer sans craindre Intimidation, à laquelle il est immunisé",
+   "Frapper Gromago avec Close Combat, qui touche les types Spectre",
+   "Envisager la Ceinture Force : ses défenses sont faibles"
+  ],
+  "fr": "Querelleur permet à Flamenroule de toucher Gromago super efficacement avec une attaque Combat, et bloque Intimidation. Il reste fragile et sert surtout dans des duels précis.",
+  "en": "Scrappy Flamigo hits Gholdengo super effectively with Close Combat and ignores Intimidate, but it is frail and likely wants Focus Sash.",
+  "tags": [
+   "Flamenroule",
+   "Gromago",
+   "Querelleur",
+   "contre"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "ne3usLf5BAY",
+  "channel": "HARI",
+  "kind": "tip",
+  "title": "Mangriff : le doublement d'Attaque n'est pas immédiat",
+  "context": "Pokémon Champions, doubles, régulation M-D, déc. 2026, analyse avant les premiers combats, Rage Poison renforcé",
+  "steps": [],
+  "fr": "Rage Poison double désormais l'Attaque de Mangriff quand il est empoisonné, et l'Orbe Toxique permet de l'activer seul. Le bonus n'est pas là au premier tour et ses défenses sont très faibles.",
+  "en": "Toxic Boost now doubles Zangoose's Attack and Toxic Orb activates it, but not on turn one, and Zangoose is very frail.",
+  "tags": [
+   "Mangriff",
+   "Orbe Toxique",
+   "Rage Poison",
+   "set"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "ne3usLf5BAY",
+  "channel": "HARI",
+  "kind": "build",
+  "title": "Bétochef Cran et Orbe Flamme",
+  "context": "Pokémon Champions, doubles, régulation M-D, déc. 2026, analyse avant les premiers combats, partiel : nature et points non donnés",
+  "steps": [
+   "Objet : Orbe Flamme",
+   "Talent : Cran",
+   "Vampi-Poing pour récupérer les PV perdus par la brûlure",
+   "Mach Punch comme priorité",
+   "Prendre un tour pour activer la brûlure avant d'attaquer"
+  ],
+  "fr": "Cran donne x1,5 en Attaque sur toutes les attaques physiques, contre x1,2 pour Poing de Fer sur les seuls coups de poing. Bétochef convient surtout aux équipes Distorsion, avec une priorité en dehors de celle-ci.",
+  "en": "Flame Orb Guts Conkeldurr gets 1.5x Attack on everything, with Drain Punch to offset burn and Mach Punch for priority; best on Trick Room teams.",
+  "tags": [
+   "Bétochef",
+   "Orbe Flamme",
+   "Cran",
+   "Trick Room",
+   "Distorsion",
+   "set"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "ne3usLf5BAY",
+  "channel": "HARI",
+  "kind": "build",
+  "title": "Registeel mur à Big Splash",
+  "context": "Pokémon Champions, doubles, régulation M-D, déc. 2026, analyse avant les premiers combats, partiel : objet et nature non donnés",
+  "steps": [
+   "Investir massivement en PV",
+   "Mur de Fer ou Malédiction pour monter la Défense",
+   "Big Splash pour convertir la Défense en dégâts",
+   "Amnésie possible pour la Défense Spéciale"
+  ],
+  "fr": "Registeel a une meilleure répartition de stats et un meilleur type que Regirock. Après un ou deux boosts en Défense, ses dégâts deviennent corrects, mais il reste passif et très faible aux équipes Requiem avec piège.",
+  "en": "HP-invested Registeel boosts with Iron Defense or Curse and attacks with Body Press; it is passive and very vulnerable to Perish Trap.",
+  "tags": [
+   "Registeel",
+   "Big Splash",
+   "Mur de Fer",
+   "set"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "ne3usLf5BAY",
+  "channel": "HARI",
+  "kind": "tip",
+  "title": "Regieleki pour la vitesse, Regidrago pour les dégâts",
+  "context": "Pokémon Champions, doubles, régulation M-D, déc. 2026, analyse avant les premiers combats, nouveaux Pokémon",
+  "steps": [],
+  "fr": "Regieleki a 200 de Vitesse de base, la meilleure du jeu, et sert surtout au contrôle de vitesse avec Toile Élek. Regidrago bénéficie du même type de bonus de x1,3 sur ses attaques Dragon et possède une attaque très puissante à pleine vie. Sans Téracristallisation, les cibles ne peuvent plus devenir Fée pour l'annuler.",
+  "en": "Regieleki (base 200 Speed) brings Electroweb speed control; Regidrago hits hard with boosted Dragon moves that can no longer be dodged by a Fairy Tera.",
+  "tags": [
+   "Regieleki",
+   "Regidrago",
+   "contrôle de vitesse"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "krcI4_S07Vw",
+  "channel": "SplashPlate",
+  "kind": "build",
+  "title": "Équipe défensive numéro un du défi mensuel",
+  "context": "Pokémon Champions, simple 3v3, régulation M-D, déc. 2026, Prédastérie / Scorvol / Noctali ; partiel : points et natures affichés à l’écran seulement ; attaques de Scorvol et Noctali et objets de Drattak, Exagide et Noctali non cités",
+  "steps": [
+   "Méga-Floette : Plénitude, Douche Froide, Pouvoir Lunaire",
+   "Prédastérie : Ceinture Force, Harcèlement comme seule attaque, Blockhaus, Buée Noire, Soin",
+   "Méga-Drattak offensif : Clonage, Atterrissage, Mégaphone, Lance-Flammes",
+   "Scorvol : Orbe Toxique, Vitesse presque au maximum",
+   "Exagide : Danse Lames et trois attaques, dont Close Combat, Esprit Frappeur et Ombre Portée",
+   "Noctali : set défensif classique"
+  ],
+  "fr": "L'équipe use l'adversaire avec le poison et les soins, mais Exagide et Drattak peuvent aussi gagner vite. On peut donc sélectionner un mode lent ou un mode offensif.",
+  "en": "Balance/stall team that finished number one in the monthly challenge: Calm Mind Floette, Sash Toxapex, Sub-Roost Salamence, fast Gliscor, Umbreon and Swords Dance Aegislash.",
+  "tags": [
+   "équipe",
+   "Floette",
+   "Prédastérie",
+   "Drattak",
+   "Scorvol",
+   "Exagide",
+   "Noctali",
+   "stall"
+  ],
+  "level": "high",
+  "verif": "corrige"
+ },
+ {
+  "video": "krcI4_S07Vw",
+  "channel": "SplashPlate",
+  "kind": "counter",
+  "title": "Stopper Plénitude + Relais avec Prédastérie",
+  "context": "Pokémon Champions, simple 3v3, régulation M-D, déc. 2026, contre un Noctali Plénitude / Provoc / Relais vers Amphinobi",
+  "steps": [
+   "Piéger Noctali avec Harcèlement, qui continue d'user même sous Provoc",
+   "Faire entrer Scorvol pour poser Toxik",
+   "Revenir avec Prédastérie et lancer Buée Noire quand le Pokémon qui reçoit les boosts arrive",
+   "Se soigner, puis relancer Harcèlement"
+  ],
+  "fr": "Buée Noire annule les boosts transmis et Harcèlement garde l'adversaire sous pression. Attention : Provoc empêche Buée Noire, il faut donc viser le tour où l'adversaire passe le relais.",
+  "en": "Trap with Infestation, spread Toxic, and use Haze as the Baton Pass recipient comes in; beware Taunt.",
+  "tags": [
+   "Prédastérie",
+   "Noctali",
+   "Amphinobi",
+   "Relais",
+   "contre"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "krcI4_S07Vw",
+  "channel": "SplashPlate",
+  "kind": "reflex",
+  "title": "Scorvol : Abri au premier tour",
+  "context": "Pokémon Champions, simple 3v3, régulation M-D, déc. 2026, Scorvol à l’Orbe Toxique face à un possible Laser Glace",
+  "steps": [],
+  "fr": "Quand Scorvol ouvre face à un Pokémon qui peut avoir Laser Glace, jouer Abri : l'Orbe Toxique s'active sans risque, puis on change vers un Pokémon qui encaisse.",
+  "en": "If Gliscor leads into a possible Ice Beam, Protect first to activate Toxic Orb, then switch.",
+  "tags": [
+   "Scorvol",
+   "Abri",
+   "Orbe Toxique"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "krcI4_S07Vw",
+  "channel": "SplashPlate",
+  "kind": "counter",
+  "title": "Exagide contre Oratoria",
+  "context": "Pokémon Champions, simple 3v3, régulation M-D, déc. 2026, Oratoria Veste de Combat ou Baie, peu investie en Vitesse",
+  "steps": [
+   "Faire entrer Exagide physique, plus rapide si Oratoria n'a pas investi en Vitesse",
+   "Frapper avec Esprit Frappeur",
+   "Terminer avec Ombre Portée si elle survit",
+   "Si un changement est probable, placer Danse Lames avant"
+  ],
+  "fr": "Les attaques Spectre physiques d'Exagide passent à travers la Défense Spéciale d'Oratoria. Dans la vidéo, Esprit Frappeur a mis K.O. en un coup une Oratoria Veste de Combat, même sans boost.",
+  "en": "Physical Aegislash beats Primarina with Poltergeist into Shadow Sneak, often outspeeding uninvested ones.",
+  "tags": [
+   "Exagide",
+   "Oratoria",
+   "contre"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "krcI4_S07Vw",
+  "channel": "SplashPlate",
+  "kind": "reflex",
+  "title": "Danse Lames quand Ombre Portée est trop évidente",
+  "context": "Pokémon Champions, simple 3v3, régulation M-D, déc. 2026, Exagide en fin de partie face à un adversaire entamé avec Pondralugon en réserve",
+  "steps": [],
+  "fr": "Quand Ombre Portée est le coup évident et que l'adversaire peut faire entrer un Pokémon solide pour l'encaisser, jouer Danse Lames sur le changement. Exagide garde sa priorité avec un boost pour finir.",
+  "en": "When Shadow Sneak is obvious and a bulky switch-in like Archaludon is likely, Swords Dance on the switch instead.",
+  "tags": [
+   "Exagide",
+   "Pondralugon",
+   "prédiction",
+   "Danse Lames"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "krcI4_S07Vw",
+  "channel": "SplashPlate",
+  "kind": "counter",
+  "title": "Méga-Floette contre Latias et Amphinobi",
+  "context": "Pokémon Champions, simple 3v3, régulation M-D, déc. 2026, sélection face à Méga-Latias",
+  "steps": [
+   "Faire entrer Floette sur une attaque spéciale peu dangereuse",
+   "Placer une Plénitude",
+   "Lancer Pouvoir Lunaire dès le +1",
+   "Vérifier avant qu'Amphinobi n'a pas Cradovague"
+  ],
+  "fr": "À +1, Pouvoir Lunaire fait trop de dégâts à Méga-Latias, même si elle monte aussi avec Plénitude. En revanche, un Méga-Amphinobi avec une attaque Poison peut renverser le duel.",
+  "en": "A +1 Mega Floette overwhelms Mega Latias with Moonblast; watch for Sludge Wave on Mega Greninja.",
+  "tags": [
+   "Floette",
+   "Latias",
+   "Amphinobi",
+   "Plénitude",
+   "contre"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "krcI4_S07Vw",
+  "channel": "SplashPlate",
+  "kind": "tip",
+  "title": "Surveiller le chronomètre avec une équipe d'usure",
+  "context": "Pokémon Champions, simple 3v3, régulation M-D, déc. 2026, combat classé avec Prédastérie et Scorvol",
+  "steps": [],
+  "fr": "Un duel entre équipes défensives peut finir au temps : ici, deux Pokémon de chaque côté ont donné un match nul. Il faut accélérer ou provoquer un échange quand la position est favorable.",
+  "en": "Stall mirrors can hit the battle timer and end in a draw, so convert an advantage before time runs out.",
+  "tags": [
+   "stall",
+   "chronomètre",
+   "Prédastérie"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "j0Sbh72J6uM",
+  "channel": "SplashPlate",
+  "kind": "build",
+  "title": "Milobellus Enroulement (set)",
+  "context": "Pokémon Champions, simple 3v3, régulation M-D, déc. 2026, partiel : points et nature non cités",
+  "steps": [
+   "Objet : Restes",
+   "Talent : Battant",
+   "Attaques : Ébullition, Laser Glace, Enroulement, Soin",
+   "Points réglés pour mettre K.O. un Drattak offensif avec Laser Glace et survivre à son Damoclès à +1"
+  ],
+  "fr": "Milobellus encaisse naturellement les attaques spéciales et compense son côté physique avec Enroulement. Ébullition ajoute une chance de brûlure et Battant punit les baisses de stats.",
+  "en": "Leftovers Competitive Milotic with Scald, Ice Beam, Coil and Recover, tuned to beat offensive Salamence.",
+  "tags": [
+   "Milobellus",
+   "Drattak",
+   "set",
+   "Enroulement"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "j0Sbh72J6uM",
+  "channel": "SplashPlate",
+  "kind": "build",
+  "title": "Équipe Latias, Milobellus et Méga-Mysdibule",
+  "context": "Pokémon Champions, simple 3v3, régulation M-D, déc. 2026, partiel : natures, points, et attaques complètes de Latias, Miascarade et Carchacrok non cités",
+  "steps": [
+   "Latias : Lunettes Choix, Ball'Brume",
+   "Milobellus : Restes, Enroulement, Ébullition, Laser Glace, Soin",
+   "Méga-Mysdibule : Danse Lames, Câlinerie, Crocs Feu, Coup Bas",
+   "Miascarade : Bandeau Choix, avec Balayage et Triple Axel",
+   "Carchacrok : Ceinture Force",
+   "Lucario (Méga) : Machination, Vibrobscur, Luminocanon, Aurasphère"
+  ],
+  "fr": "Mysdibule et Latias se couvrent bien, et Milobellus sert de réponse à Drattak et à Flâmigator. Aurasphère est préférée à Onde Vide sur Lucario.",
+  "en": "Specs Latias, Coil Milotic, Mega Mawile, Band Meowscarada, Sash Garchomp and Nasty Plot Lucario with Aura Sphere.",
+  "tags": [
+   "équipe",
+   "Latias",
+   "Milobellus",
+   "Mysdibule",
+   "Miascarade",
+   "Carchacrok",
+   "Lucario"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "j0Sbh72J6uM",
+  "channel": "SplashPlate",
+  "kind": "counter",
+  "title": "Arrêter Méga-Drattak avec Milobellus",
+  "context": "Pokémon Champions, simple 3v3, régulation M-D, déc. 2026",
+  "steps": [
+   "Garder Milobellus haut en PV, avec Soin si besoin",
+   "Le faire entrer sur une attaque spéciale ou un coup non boosté",
+   "Lancer Laser Glace",
+   "S'il est encore à pleine vie, il peut survivre à un Damoclès offensif"
+  ],
+  "fr": "Drattak spécial ne lui fait presque rien et le Drattak physique ne le met pas K.O. s'il est en bonne santé. Trop entamé, Milobellus perd ce duel : le soigner avant.",
+  "en": "Healthy Milotic takes Mega Salamence's Double-Edge or Draco Meteor and answers with Ice Beam.",
+  "tags": [
+   "Milobellus",
+   "Drattak",
+   "contre"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "j0Sbh72J6uM",
+  "channel": "SplashPlate",
+  "kind": "counter",
+  "title": "User Oratoria Veste de Combat avec Milobellus",
+  "context": "Pokémon Champions, simple 3v3, régulation M-D, déc. 2026",
+  "steps": [
+   "Chercher la brûlure avec Ébullition",
+   "Monter avec Enroulement une fois Oratoria brûlée",
+   "Alterner Soin et Ébullition",
+   "Profiter des baisses d'Attaque Spéciale de Pouvoir Lunaire, qui activent Battant"
+  ],
+  "fr": "La brûlure vide peu à peu Oratoria pendant que Milobellus se soigne. Ses baisses de stats renforcent même Milobellus, qui prépare ainsi le duel contre le Pokémon suivant.",
+  "en": "Burn Assault Vest Primarina with Scald, then Coil and Recover; Moonblast drops even trigger Competitive.",
+  "tags": [
+   "Milobellus",
+   "Oratoria",
+   "Battant",
+   "contre"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "j0Sbh72J6uM",
+  "channel": "SplashPlate",
+  "kind": "counter",
+  "title": "Briser une chaîne de Relais",
+  "context": "Pokémon Champions, simple 3v3, régulation M-D, déc. 2026, contre une équipe Mélodelfe / Cizayox / Méga-Laggron",
+  "steps": [
+   "Placer Danse Lames avec Mysdibule pendant que l'adversaire se booste (Crocs Feu sur Cizayox aurait été mieux, selon le joueur)",
+   "Utiliser Intimidation pour réduire l'Attaque transmise",
+   "Lancer Câlinerie sur le receveur",
+   "Garder Miascarade pour ses coups critiques, qui ignorent les hausses de Défense"
+  ],
+  "fr": "Câlinerie de Méga-Mysdibule a mis K.O. Méga-Laggron malgré ses boosts en Défense. Miascarade était gardée en secours, sans avoir à entrer.",
+  "en": "Beat Baton Pass chains by matching boosts with Mega Mawile's Swords Dance, using Intimidate, then Play Rough; keep Meowscarada's guaranteed crits as backup.",
+  "tags": [
+   "Relais",
+   "Mysdibule",
+   "Miascarade",
+   "Laggron",
+   "contre"
+  ],
+  "level": "high",
+  "verif": "corrige"
+ },
+ {
+  "video": "j0Sbh72J6uM",
+  "channel": "SplashPlate",
+  "kind": "reflex",
+  "title": "Crocs Feu quand Corvaillus veut entrer sur Mysdibule",
+  "context": "Pokémon Champions, simple 3v3, régulation M-D, déc. 2026",
+  "steps": [],
+  "fr": "Quand l'adversaire a Corvaillus pour encaisser Câlinerie, anticiper son entrée avec Crocs Feu ou Danse Lames. À +2, Crocs Feu fait très mal et peut aussi brûler.",
+  "en": "If Corviknight is the expected switch into Mawile, use Fire Fang or Swords Dance.",
+  "tags": [
+   "Mysdibule",
+   "Corvaillus",
+   "Crocs Feu",
+   "prédiction"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "tJKQTeTsCF8",
+  "channel": "SplashPlate",
+  "kind": "build",
+  "title": "Duo Méga-Mysdibule et Latias Lunettes Choix",
+  "context": "Pokémon Champions, simple 3v3, régulation M-D, déc. 2026, équipe japonaise de rang Champion ; partiel : points (sauf Attaque de Mysdibule), nature de Latias et sets complets des quatre autres non cités",
+  "steps": [
+   "Méga-Mysdibule : nature Rigide, Attaque au maximum ; Danse Lames, Câlinerie, Crocs Feu, Coup Bas",
+   "Latias : Lunettes Choix ; Ball'Brume, Draco-Météore, Feu Ensorcelé, Tonnerre",
+   "Compléter avec Milobellus Restes, Miascarade Bandeau Choix, Carchacrok Ceinture Force et Lucario"
+  ],
+  "fr": "Le type Acier/Fée de Mysdibule et la Lévitation de Latias se complètent. Le duo peut être sélectionné dans la plupart des parties, le troisième Pokémon s'adapte à l'adversaire.",
+  "en": "Adamant Mega Mawile plus Specs Latias is a safe default core; pick the third slot by matchup.",
+  "tags": [
+   "équipe",
+   "Mysdibule",
+   "Latias",
+   "Miascarade",
+   "Milobellus"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "tJKQTeTsCF8",
+  "channel": "SplashPlate",
+  "kind": "counter",
+  "title": "Punir Miascarade en ouverture avec Mysdibule",
+  "context": "Pokémon Champions, simple 3v3, régulation M-D, déc. 2026",
+  "steps": [
+   "Ouvrir avec Méga-Mysdibule",
+   "Lancer Câlinerie si aucun Pokémon adverse ne l'encaisse bien",
+   "Si un changement vers Corvaillus est probable, jouer Danse Lames",
+   "Enchaîner avec Crocs Feu sur l'Acier qui entre"
+  ],
+  "fr": "Miascarade ne reste presque jamais face à Mysdibule. Ce changement forcé offre une attaque gratuite ou un tour de boost.",
+  "en": "Lead Mega Mawile into Meowscarada: it usually leaves, giving a free Play Rough or Swords Dance.",
+  "tags": [
+   "Mysdibule",
+   "Miascarade",
+   "Corvaillus",
+   "lead",
+   "contre"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "tJKQTeTsCF8",
+  "channel": "SplashPlate",
+  "kind": "counter",
+  "title": "Contrer Sarmuraï avec Mysdibule",
+  "context": "Pokémon Champions, simple 3v3, régulation M-D, déc. 2026",
+  "steps": [
+   "Faire entrer Mysdibule sur Escarmouche, à laquelle elle résiste fortement",
+   "Lancer Crocs Feu contre Méga-Sarmuraï (75 % de chances de K.O. selon le calcul montré)",
+   "Si Heatran ou Scorvol peut entrer, prévoir le changement",
+   "Garder Milobellus avec Ébullition comme second contre"
+  ],
+  "fr": "Mysdibule encaisse les attaques Insecte et menace un K.O. avec Crocs Feu. Certains adversaires ne s'y attendent pas, d'autres changent tout de suite.",
+  "en": "Mawile walls Golisopod's Bug moves and has a 75% chance to OHKO its Mega form with Fire Fang.",
+  "tags": [
+   "Mysdibule",
+   "Sarmuraï",
+   "Crocs Feu",
+   "contre"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "tJKQTeTsCF8",
+  "channel": "SplashPlate",
+  "kind": "counter",
+  "title": "Casser le duo Scorvol et Sarmuraï",
+  "context": "Pokémon Champions, simple 3v3, régulation M-D, déc. 2026",
+  "steps": [
+   "Mettre Milobellus sur Séisme et menacer Laser Glace",
+   "Brûler Sarmuraï avec Ébullition quand il entre",
+   "Faire entrer Miascarade et menacer Triple Axel pour forcer Scorvol à jouer Abri ou à partir",
+   "Revenir sur Mysdibule quand Sarmuraï entre et placer Danse Lames sur le changement suivant",
+   "Finir Scorvol avec Câlinerie à +2"
+  ],
+  "fr": "L'adversaire alterne toujours entre les deux : lire ce rythme permet de placer Danse Lames gratuitement.",
+  "en": "Exploit the predictable Gliscor–Golisopod switching with Milotic, Meowscarada and a free Mawile Swords Dance.",
+  "tags": [
+   "Scorvol",
+   "Sarmuraï",
+   "Mysdibule",
+   "Milobellus",
+   "contre"
+  ],
+  "level": "high",
+  "verif": "corrige"
+ },
+ {
+  "video": "tJKQTeTsCF8",
+  "channel": "SplashPlate",
+  "kind": "reflex",
+  "title": "Sacrifier un Pokémon sur Damoclès pour finir Drattak",
+  "context": "Pokémon Champions, simple 3v3, régulation M-D, déc. 2026, Drattak déjà entamé, Mysdibule en réserve",
+  "steps": [],
+  "fr": "Quand Drattak est bas en PV et doit attaquer avec Damoclès, laisser tomber un Pokémon moins utile : le recul peut le mettre K.O. et Mysdibule revient sans dégâts.",
+  "en": "If a weakened Salamence must click Double-Edge, sacrifice a less useful Pokémon and let recoil finish it.",
+  "tags": [
+   "Drattak",
+   "Mysdibule",
+   "sacrifice"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "tJKQTeTsCF8",
+  "channel": "SplashPlate",
+  "kind": "tip",
+  "title": "Latias plutôt que Latios pour encaisser",
+  "context": "Pokémon Champions, simple 3v3, régulation M-D, déc. 2026, choix entre les deux avec les Lunettes Choix",
+  "steps": [],
+  "fr": "Latias supporte mieux les entrées répétées, par exemple face à Braségali : Latios y perd plus de la moitié de ses PV sur Close Combat. Latias a aussi des sets plus variés, donc plus difficiles à deviner.",
+  "en": "Latias is the safer switch-in, notably into Blaziken, and its many sets keep opponents guessing.",
+  "tags": [
+   "Latias",
+   "Latios",
+   "Braségali"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Ft-td2hz1iw",
+  "channel": "SplashPlate",
+  "kind": "build",
+  "title": "Farfurex Délestage et Graine Psychique",
+  "context": "Pokémon Champions, simple 3v3, régulation M-D, déc. 2026, partiel : points non cités",
+  "steps": [
+   "Objet : Graine Psychique",
+   "Talent : Délestage",
+   "Nature : Rigide",
+   "Attaques : Danse Lames, Close Combat, Griffes Funestes, Exécu-Son (cette dernière citée une seule fois)",
+   "À jouer avec Wimessir, qui pose le Champ Psychique"
+  ],
+  "fr": "La graine donne un boost de Défense Spéciale, puis Délestage double la Vitesse. Farfurex dépasse alors Miascarade et même Regieleki.",
+  "en": "Adamant Unburden Sneasler with Psychic Seed, Swords Dance, Close Combat, Dire Claw and Throat Chop outspeeds Meowscarada and Regieleki in Indeedee's terrain.",
+  "tags": [
+   "Farfurex",
+   "Wimessir",
+   "Champ Psychique",
+   "Délestage",
+   "set"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "Ft-td2hz1iw",
+  "channel": "SplashPlate",
+  "kind": "plan",
+  "title": "Wimessir en ouverture, Farfurex pour finir",
+  "context": "Pokémon Champions, simple 3v3, régulation M-D, déc. 2026",
+  "steps": [
+   "Ouvrir avec Wimessir pour poser le Champ Psychique",
+   "Attaquer avec Vaste Pouvoir et accepter de perdre Wimessir",
+   "Faire entrer Farfurex pendant que le champ est actif",
+   "Placer Danse Lames sur un changement ou un tour passif",
+   "Nettoyer avec Close Combat ou Griffes Funestes",
+   "Garder Dracolosse ou Tortank comme second finisseur"
+  ],
+  "fr": "Wimessir ne sert qu'à activer Farfurex et à entamer l'équipe. Danse Lames immédiate vaut mieux que d'attaquer quand l'adversaire va changer.",
+  "en": "Lead and sacrifice Indeedee, bring in Sneasler during terrain, then Swords Dance on the predicted switch and sweep.",
+  "tags": [
+   "plan",
+   "Wimessir",
+   "Farfurex",
+   "Dracolosse",
+   "Tortank",
+   "Champ Psychique"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Ft-td2hz1iw",
+  "channel": "SplashPlate",
+  "kind": "build",
+  "title": "Carchacrok tank Casque Brut",
+  "context": "Pokémon Champions, simple 3v3, régulation M-D, déc. 2026, partiel : nature, points et set complet non donnés",
+  "steps": [
+   "Objet : Casque Brut (Baie Sitrus envisagée)",
+   "Talent : Peau Dure",
+   "Attaques vues ou citées : Piège de Roc, Draco-Queue",
+   "Poser les pièges d'abord, puis chasser les Pokémon qui se boostent"
+  ],
+  "fr": "Carchacrok remplace Corvaillus pour donner une immunité Électrik contre Regieleki. Peau Dure et Casque Brut punissent fortement les attaquants physiques comme Gorythmic.",
+  "en": "Bulky Rocky Helmet Garchomp sets Stealth Rock, phazes with Dragon Tail and gives the team an Electric immunity.",
+  "tags": [
+   "Carchacrok",
+   "Casque Brut",
+   "Regieleki",
+   "Gorythmic",
+   "set"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "Ft-td2hz1iw",
+  "channel": "SplashPlate",
+  "kind": "counter",
+  "title": "Retirer la priorité de Gorythmic",
+  "context": "Pokémon Champions, simple 3v3, régulation M-D, déc. 2026, contre Gorythmic Bandeau Choix et Gliss'Herbe",
+  "steps": [
+   "Garder Wimessir en vie pour la fin de partie",
+   "Sacrifier un autre Pokémon si le Champ Herbu vient d'être posé",
+   "Faire entrer Wimessir pour remplacer le champ",
+   "Répondre avec Vaste Pouvoir, si possible en étant plus rapide"
+  ],
+  "fr": "Gliss'Herbe n'a la priorité que sous Champ Herbu. Changer de champ enlève ce danger, mais il faut investir en Vitesse sur Wimessir pour profiter du tour.",
+  "en": "Replace Grassy Terrain with Indeedee so Grassy Glide loses priority, then hit with Expanding Force; run enough Speed.",
+  "tags": [
+   "Gorythmic",
+   "Wimessir",
+   "champ",
+   "Gliss'Herbe",
+   "contre"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Ft-td2hz1iw",
+  "channel": "SplashPlate",
+  "kind": "reflex",
+  "title": "Encore sur un attaquant affaibli",
+  "context": "Pokémon Champions, simple 3v3, régulation M-D, déc. 2026, Wimessir face à Roigada de Galar Veste de Combat",
+  "steps": [],
+  "fr": "Quand Feu Ensorcelé a baissé l'Attaque Spéciale adverse, utiliser Encore pour le bloquer sur une attaque peu dangereuse. Farfurex ou Tortank peut alors entrer et se booster.",
+  "en": "After a Mystical Fire drop, Encore the weakened attack and bring in a setup sweeper.",
+  "tags": [
+   "Wimessir",
+   "Encore",
+   "Roigada",
+   "Farfurex"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "5DTFenmNYl8",
+  "channel": "SplashPlate",
+  "kind": "build",
+  "title": "Équipe Champ Psychique avec Méga-Tortank et Malvalame",
+  "context": "Pokémon Champions, simple 3v3, régulation M-D, déc. 2026, partiel : points et natures non cités (sauf Carchacrok Rigide), sets de Corvaillus et Dracolosse non donnés",
+  "steps": [
+   "Carchacrok : Ceinture Force, Piège de Roc, Rafale Écailles, Séisme",
+   "Wimessir : Vaste Pouvoir, Feu Ensorcelé, Encore",
+   "Méga-Tortank : Exuviation, Champlification, Vibraqua, Laser Glace",
+   "Malvalame : Vulné-Assurance, Ténacité, Esprit Frappeur, Close Combat",
+   "Corvaillus et Dracolosse en options"
+  ],
+  "fr": "Wimessir bloque les priorités et renforce Champlification de Tortank. Après essai, Close Combat remplace Ombre Portée sur Malvalame et Wimessir prend le Champ'Duit.",
+  "en": "Psychic Terrain offense: Sash Garchomp, Indeedee, Shell Smash Mega Blastoise, Weakness Policy Ceruledge, Corviknight and Dragonite.",
+  "tags": [
+   "équipe",
+   "Wimessir",
+   "Tortank",
+   "Malvalame",
+   "Carchacrok",
+   "Champ Psychique"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "5DTFenmNYl8",
+  "channel": "SplashPlate",
+  "kind": "plan",
+  "title": "Pièges, champ, puis Tortank",
+  "context": "Pokémon Champions, simple 3v3, régulation M-D, déc. 2026",
+  "steps": [
+   "Ouvrir avec Carchacrok et poser Piège de Roc pour casser Ceinture Force et Multiécaille",
+   "Faire entrer Wimessir pour poser le Champ Psychique",
+   "Affaiblir la cible avec Vaste Pouvoir ou Feu Ensorcelé",
+   "Faire entrer Tortank sur une attaque à laquelle il résiste",
+   "Méga-évoluer avec Exuviation",
+   "Balayer avec Champlification et garder Wimessir pour reposer le champ"
+  ],
+  "fr": "Le champ empêche Coup Bas et Escarmouche d'arrêter le Pokémon boosté. Compter les tours de champ restants avant de lancer le balayage.",
+  "en": "Garchomp sets rocks, Indeedee sets terrain, then Mega Blastoise uses Shell Smash and sweeps while priority is blocked.",
+  "tags": [
+   "plan",
+   "Tortank",
+   "Wimessir",
+   "Carchacrok",
+   "Champ Psychique"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "5DTFenmNYl8",
+  "channel": "SplashPlate",
+  "kind": "reflex",
+  "title": "Poser Piège de Roc sur le Coup Bas de Sarmuraï",
+  "context": "Pokémon Champions, simple 3v3, régulation M-D, déc. 2026, Carchacrok face à Sarmuraï",
+  "steps": [],
+  "fr": "Quand Sarmuraï risque de jouer Coup Bas, choisir Piège de Roc : Coup Bas échoue face à une attaque de statut. Les priorités varient, Coup Bas étant ici plus fréquent qu'Aqua-Jet (68 % contre 17 %).",
+  "en": "Use Stealth Rock when Golisopod is likely to click Sucker Punch, since it fails against status moves.",
+  "tags": [
+   "Sarmuraï",
+   "Carchacrok",
+   "Piège de Roc",
+   "Coup Bas"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "5DTFenmNYl8",
+  "channel": "SplashPlate",
+  "kind": "counter",
+  "title": "Percer Oyacata, Noctali et Mentali",
+  "context": "Pokémon Champions, simple 3v3, régulation M-D, déc. 2026, contre une équipe presque défensive",
+  "steps": [
+   "Forcer Oyacata avec Champlification de Méga-Tortank : il est fragile en Défense Spéciale",
+   "Placer Exuviation quand Mentali monte avec Plénitude",
+   "Éliminer Noctali avec Close Combat de Malvalame, car il bloque les attaques Psy",
+   "Finir Oyacata avec Vaste Pouvoir de Wimessir",
+   "Ne pas lancer Encore sur Mentali : Miroir Magik le renvoie"
+  ],
+  "fr": "Oyacata ignore les boosts mais ne supporte pas deux grosses attaques spéciales. Une fois Noctali éliminé, le Champ Psychique redevient dominant.",
+  "en": "Pressure Dondozo with special terrain attacks, remove Umbreon with Close Combat, and never Encore a Magic Bounce Espeon.",
+  "tags": [
+   "Oyacata",
+   "Noctali",
+   "Mentali",
+   "Tortank",
+   "Malvalame",
+   "stall",
+   "contre"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "5DTFenmNYl8",
+  "channel": "SplashPlate",
+  "kind": "counter",
+  "title": "Battre l'équipe Champ Psychique",
+  "context": "Pokémon Champions, simple 3v3, régulation M-D, déc. 2026, faiblesses constatées de l’équipe Wimessir / Tortank / Malvalame",
+  "steps": [
+   "Sélectionner Trioxhydre, immunisé aux attaques Psy",
+   "Utiliser Miascarade rapide pour menacer Wimessir et Tortank",
+   "Garder Oratoria Veste de Combat contre Tortank"
+  ],
+  "fr": "Les types Ténèbres gênent toute la structure. Le joueur qui utilise cette équipe doit garder Corvaillus en option contre Miascarade.",
+  "en": "Hydreigon and Meowscarada are the main problems for this Psychic Terrain team; Assault Vest Primarina also troubles Blastoise.",
+  "tags": [
+   "Trioxhydre",
+   "Miascarade",
+   "Wimessir",
+   "Champ Psychique",
+   "contre"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "5DTFenmNYl8",
+  "channel": "SplashPlate",
+  "kind": "counter",
+  "title": "Méga-Tortank contre Méga-Dracaufeu X",
+  "context": "Pokémon Champions, simple 3v3, régulation M-D, déc. 2026, Dracaufeu avec Danse Draco, Draco-Griffe et Poing Éclair",
+  "steps": [
+   "Reposer le Champ Psychique avec Wimessir",
+   "Faire entrer ou garder Méga-Tortank en bonne santé",
+   "Encaisser l'attaque à +1",
+   "Répondre avec Champlification"
+  ],
+  "fr": "Méga-Tortank a survécu à un Poing Éclair boosté et a mis Dracaufeu X K.O. Une attaque Dragon plus puissante comme Colère resterait dangereuse.",
+  "en": "Healthy Mega Blastoise survived a +1 Thunder Punch from Mega Charizard X and won with Terrain Pulse.",
+  "tags": [
+   "Tortank",
+   "Dracaufeu",
+   "Champ Psychique",
+   "contre"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "1FlsIy9K6bw",
+  "channel": "SplashPlate",
+  "kind": "build",
+  "title": "Malvalame Vulné-Assurance (set)",
+  "context": "Pokémon Champions, simple 3v3, régulation M-D, déc. 2026, partiel : quatrième attaque et points non cités",
+  "steps": [
+   "Objet : Vulné-Assurance",
+   "Talent : Armurouillée",
+   "Nature : Rigide",
+   "Attaques : Ténacité, Esprit Frappeur, Lame en Peine",
+   "Vitesse prévue pour dépasser Carchacrok et Latios Mouchoir Choix après Armurouillée"
+  ],
+  "fr": "Ténacité permet de survivre à un coup super efficace et de gagner +2 en Attaque. Si le coup est physique, Armurouillée ajoute +2 en Vitesse.",
+  "en": "Adamant Weakness Policy Ceruledge uses Endure to gain +2 Attack and, on physical hits, Weak Armor Speed.",
+  "tags": [
+   "Malvalame",
+   "Vulné-Assurance",
+   "Armurouillée",
+   "set"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "1FlsIy9K6bw",
+  "channel": "SplashPlate",
+  "kind": "plan",
+  "title": "Activer Malvalame sous Champ Psychique",
+  "context": "Pokémon Champions, simple 3v3, régulation M-D, déc. 2026, avec Wimessir Lunettes Choix",
+  "steps": [
+   "Poser le Champ Psychique avec Wimessir",
+   "Faire entrer Malvalame après un K.O. face à un attaquant physique super efficace",
+   "Jouer Ténacité pour activer Vulné-Assurance et Armurouillée",
+   "Frapper avec Esprit Frappeur",
+   "Se soigner avec Lame en Peine quand la cible le permet"
+  ],
+  "fr": "Le champ bloque Aqua-Jet et Coup Bas, qui finiraient sinon Malvalame à 1 PV. Face à un attaquant spécial, il n'y a pas de gain de Vitesse.",
+  "en": "Set terrain, Endure a physical super-effective hit, then sweep with Poltergeist while priority is blocked.",
+  "tags": [
+   "plan",
+   "Malvalame",
+   "Wimessir",
+   "Champ Psychique"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "1FlsIy9K6bw",
+  "channel": "SplashPlate",
+  "kind": "build",
+  "title": "Dracolosse Ceinture Pro et Danse Draco",
+  "context": "Pokémon Champions, simple 3v3, régulation M-D, déc. 2026, partiel : nature et points non cités",
+  "steps": [
+   "Objet : Ceinture Pro",
+   "Talent : Multiécaille",
+   "Attaques : Danse Draco, Rafale Écailles, Séisme, Poing Éclair"
+  ],
+  "fr": "Multiécaille offre un tour de boost, puis la Ceinture Pro renforce une large couverture. Rafale Écailles augmente aussi la Vitesse, mais dépend du nombre de coups.",
+  "en": "Expert Belt Dragonite with Dragon Dance, Scale Shot, Earthquake and Thunder Punch.",
+  "tags": [
+   "Dracolosse",
+   "Ceinture Pro",
+   "Danse Draco",
+   "set"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "1FlsIy9K6bw",
+  "channel": "SplashPlate",
+  "kind": "reflex",
+  "title": "Éviter Malvalame face à Hippodocus",
+  "context": "Pokémon Champions, simple 3v3, régulation M-D, déc. 2026, aperçu d’équipe",
+  "steps": [],
+  "fr": "Quand Hippodocus est dans l'équipe adverse, ne pas compter sur le plan Ténacité : les dégâts du sable finissent Malvalame à 1 PV. Préférer Dracolosse ou une forte attaque spéciale immédiate.",
+  "en": "Do not rely on Endure Ceruledge against Hippowdon, as sandstorm finishes it off.",
+  "tags": [
+   "Malvalame",
+   "Hippodocus",
+   "sable",
+   "sélection"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "1FlsIy9K6bw",
+  "channel": "SplashPlate",
+  "kind": "reflex",
+  "title": "Se booster quand Exagide va jouer Bouclier Royal",
+  "context": "Pokémon Champions, simple 3v3, régulation M-D, déc. 2026, Dracolosse face à Exagide Restes en Forme Assaut",
+  "steps": [],
+  "fr": "Quand Exagide a intérêt à se protéger pour récupérer des PV ou laisser agir le sable, placer Danse Draco. Risque accepté par le joueur : deux Ombre Portée de suite lui faisaient perdre la partie.",
+  "en": "Dragon Dance on the turn Aegislash is likely to King's Shield for recovery.",
+  "tags": [
+   "Dracolosse",
+   "Exagide",
+   "Bouclier Royal",
+   "Danse Draco"
+  ],
+  "level": "high",
+  "verif": "corrige"
+ },
+ {
+  "video": "C5MeHfussmA",
+  "channel": "SplashPlate",
+  "kind": "build",
+  "title": "Exagide Vulné-Assurance (set)",
+  "context": "Pokémon Champions, simple 3v3, régulation M-D, déc. 2026, partiel : nature et points non cités",
+  "steps": [
+   "Objet : Vulné-Assurance",
+   "Attaques : Danse Lames, Esprit Frappeur, Lame Sainte, Ombre Portée",
+   "Pas de Bouclier Royal"
+  ],
+  "fr": "En Forme Parade, Exagide survit à un coup super efficace, puis frappe à +2. Sans Bouclier Royal, il reste exposé après avoir attaqué.",
+  "en": "Weakness Policy Aegislash with Swords Dance, Poltergeist, Sacred Sword and Shadow Sneak, without King's Shield.",
+  "tags": [
+   "Exagide",
+   "Vulné-Assurance",
+   "set"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "C5MeHfussmA",
+  "channel": "SplashPlate",
+  "kind": "build",
+  "title": "Équipe équilibrée Exagide, Oyacata et Roigada de Galar",
+  "context": "Pokémon Champions, simple 3v3, régulation M-D, déc. 2026, partiel : points, natures (sauf Braségali Rigide) et la plupart des objets non cités ; set de Méganium incomplet",
+  "steps": [
+   "Exagide : Vulné-Assurance et Danse Lames",
+   "Oyacata : Malédiction, Repos, Avalanche, Séisme",
+   "Roigada de Galar : Baie Jouca, Laser Glace, Bombe Beurk, Neigeux de Mots",
+   "Méga-Braségali : Danse Lames, Détection, Boutefeu et une attaque Combat",
+   "Méga-Méganium : Désherbaffe et Éclat Magique",
+   "Drattak : Danse Draco, Damoclès, Séisme, Indignition"
+  ],
+  "fr": "Deux murs couvrent des attaquants puissants, avec plusieurs finisseurs possibles. N'emmener qu'un seul Pokémon destiné à méga-évoluer par combat.",
+  "en": "Balance team with Weakness Policy Aegislash, Curse Dondozo, Shuca Berry Galarian Slowking, Mega Blaziken, Mega Meganium and Salamence.",
+  "tags": [
+   "équipe",
+   "Exagide",
+   "Oyacata",
+   "Roigada",
+   "Braségali",
+   "Méganium",
+   "Drattak"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "C5MeHfussmA",
+  "channel": "SplashPlate",
+  "kind": "counter",
+  "title": "Exagide contre Floréclat en ouverture",
+  "context": "Pokémon Champions, simple 3v3, régulation M-D, déc. 2026, Floréclat Ballon avec Telluriforce",
+  "steps": [
+   "Ouvrir avec Exagide à pleine vie",
+   "Encaisser Telluriforce pour activer la Vulné-Assurance",
+   "Lancer Esprit Frappeur à +2",
+   "Faire entrer Roigada de Galar pour absorber les Pics Toxik",
+   "Garder Ombre Portée pour entamer le Pokémon suivant"
+  ],
+  "fr": "Dans la vidéo, Floréclat a activé elle-même la Vulné-Assurance. Roigada, de type Poison, retire ensuite les Pics Toxik avant l'entrée du finisseur.",
+  "en": "Aegislash takes Glimmora's Earth Power, activates Weakness Policy and KOs back; Galarian Slowking absorbs Toxic Spikes.",
+  "tags": [
+   "Exagide",
+   "Floréclat",
+   "Roigada",
+   "Pics Toxik",
+   "contre"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "C5MeHfussmA",
+  "channel": "SplashPlate",
+  "kind": "counter",
+  "title": "Sortir d'une équipe Malamandre, Oyacata et Ectoplasma",
+  "context": "Pokémon Champions, simple 3v3, régulation M-D, déc. 2026, contre usure au poison ; Malamandre a Corrosion et la Ceinture Force",
+  "steps": [
+   "Ne pas croire Exagide immunisé : Corrosion empoisonne les types Acier",
+   "Casser la Ceinture Force de Malamandre, puis la menacer avec Ombre Portée",
+   "Placer Danse Lames quand Ectoplasma va jouer Abri",
+   "Finir Oyacata et Ectoplasma avec Ombre Portée",
+   "Prévoir Lien du Destin avant de prendre le K.O."
+  ],
+  "fr": "Ces équipes jouent beaucoup d'Abri pour laisser agir le poison. Ces tours prévisibles donnent à Exagide le boost dont il a besoin.",
+  "en": "Against Salazzle–Dondozo–Gengar toxic stall, Swords Dance on predictable Protects and clean with Shadow Sneak; Corrosion can poison Steel types.",
+  "tags": [
+   "Malamandre",
+   "Oyacata",
+   "Ectoplasma",
+   "Exagide",
+   "poison",
+   "contre"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "C5MeHfussmA",
+  "channel": "SplashPlate",
+  "kind": "tip",
+  "title": "Prévoir Dissonance Psy contre Oyacata",
+  "context": "Pokémon Champions, simple 3v3, régulation M-D, déc. 2026, Roigada face à Oyacata Malédiction et Repos",
+  "steps": [],
+  "fr": "Oyacata avec Malédiction et Repos est très dur à passer sans outil dédié : le poison seul ne suffit pas, car Repos le retire. Dissonance Psy sur Roigada serait une bonne option pour empêcher les soins.",
+  "en": "Psychic Noise on Slowking is a suggested answer to Curse–Rest Dondozo, since Rest erases poison.",
+  "tags": [
+   "Oyacata",
+   "Roigada",
+   "Dissonance Psy"
+  ],
+  "level": "high",
+  "verif": "corrige"
+ },
+ {
+  "video": "C5MeHfussmA",
+  "channel": "SplashPlate",
+  "kind": "plan",
+  "title": "Préparer la fin de partie de Méga-Braségali",
+  "context": "Pokémon Champions, simple 3v3, régulation M-D, déc. 2026, nature Rigide avec Turbo",
+  "steps": [
+   "Absorber les Pics Toxik avec Roigada de Galar",
+   "Laisser Roigada tomber après avoir entamé l'équipe",
+   "Faire entrer Braségali sans dégâts",
+   "Mettre le Pokémon affaibli K.O. avec Boutefeu",
+   "Jouer Détection si un tour de Turbo supplémentaire est nécessaire",
+   "Finir les derniers adversaires"
+  ],
+  "fr": "À +1, Braségali Rigide atteint 228 en Vitesse, contre 223 pour Méga-Carchacrok Z Timide selon le calcul montré. Un sacrifice propre vaut mieux qu'un changement qui lui coûte des PV.",
+  "en": "Sacrifice Slowking for a clean Mega Blaziken entry; at +1 Speed, Adamant hits 228 versus Timid Garchomp Z's 223.",
+  "tags": [
+   "plan",
+   "Braségali",
+   "Roigada",
+   "Carchacrok",
+   "Turbo"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ }
+]
