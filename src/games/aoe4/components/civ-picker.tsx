@@ -57,7 +57,7 @@ export function CivPicker({
   return (
     <ScrollRow aria-label={label} className={row}>
       {all && (
-        <Link href={all.href} rel="nofollow" scroll={false} aria-current={all.active ? "page" : undefined} className={cn(TILE, tone(all.active))}>
+        <Link href={all.href} scroll={false} aria-current={all.active ? "page" : undefined} className={cn(TILE, tone(all.active))}>
           {allTile}
         </Link>
       )}
@@ -65,7 +65,6 @@ export function CivPicker({
         <Link
           key={c.key}
           href={c.href}
-          rel="nofollow"
           scroll={false}
           title={c.label}
           aria-current={c.active ? "page" : undefined}

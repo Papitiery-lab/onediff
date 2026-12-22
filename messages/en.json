@@ -5816,17 +5816,6 @@
     "notFound": "This room doesn't exist or has expired (30 days without activity).",
     "newRoom": "New room",
     "error": "That choice is no longer possible, the draft was updated.",
-    "snipeIt": "Snipe",
-    "tournament": "Tournament name (optional)",
-    "tournamentHint": "With a name, the series shows under the profile's tournaments; without one, under friendly series.",
-    "profile": "AoE IV profile to show the result on",
-    "profileNone": "No profile",
-    "profileHint": "The result only shows on the chosen profile, once the series is over.",
-    "noVerifiedProfile": "No verified AoE IV profile on your account: the result won't show on any profile.",
-    "blockTitle": "1DIFF tournaments",
-    "blockLead": "Series played with the 1DIFF draft, scores confirmed by both players.",
-    "friendly": "Friendly series",
-    "win": "Win",
-    "loss": "Loss"
+    "snipeIt": "Snipe"
   }
 }

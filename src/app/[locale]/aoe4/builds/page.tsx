@@ -124,7 +124,6 @@ async function Builds({ searchParams }: { searchParams: Promise<Search> }) {
             <Link
               key={s.id}
               href={href(civ, toggle(styles, s.id), author)}
-              rel="nofollow"
               aria-pressed={on}
               className={cn(
                 "inline-flex h-9 items-center gap-2 rounded-lg border px-3 text-sm transition-colors",
@@ -145,7 +144,6 @@ async function Builds({ searchParams }: { searchParams: Promise<Search> }) {
           <span className="mr-1 text-sm text-muted-foreground">{t("author")}</span>
           <Link
             href={href(civ, styles)}
-            rel="nofollow"
             aria-current={!author ? "page" : undefined}
             className={cn("inline-flex h-8 items-center rounded-lg border px-3 text-sm transition-colors", !author ? "border-info bg-info/10" : "border-border text-muted-foreground hover:text-foreground")}
           >
@@ -155,7 +153,6 @@ async function Builds({ searchParams }: { searchParams: Promise<Search> }) {
             <Link
               key={name}
               href={href(civ, styles, name)}
-              rel="nofollow"
               aria-current={author === name ? "page" : undefined}
               className={cn("inline-flex h-8 items-center gap-1.5 rounded-lg border px-3 text-sm transition-colors", author === name ? "border-info bg-info/10" : "border-border text-muted-foreground hover:text-foreground")}
             >

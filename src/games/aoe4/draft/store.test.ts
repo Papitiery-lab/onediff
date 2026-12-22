@@ -1,7 +1,7 @@
 import { PGlite } from "@electric-sql/pglite";
 import { beforeEach, describe, expect, it } from "vitest";
 import { migrate, type Db } from "@/core/db";
-import { createRoom, move, profileSeries, readRoom } from "./store";
+import { createRoom, move, readRoom } from "./store";
 
 const MAPS = ["a", "b", "c", "d", "e", "f", "g"];
 const CIVS = Array.from({ length: 22 }, (_, i) => `civ${i}`);
@@ -62,30 +62,5 @@ describe("draft rooms", () => {
     expect(res.every((r) => r.ok)).toBe(true);
     const views = await Promise.all(ids.map((id) => readRoom(db, id, guest)));
     expect(views.every((v) => v?.draft.phase.kind === "step" && v.draft.phase.step.side === 1)).toBe(true);
-  });
-
-  it("shows a finished series only on the profile each player chose, with confirmed games only", async () => {
-    const id = await createRoom(db, host, { format: 1, timer: 0, mapPool: MAPS.slice(0, 1), civPool: CIVS, tournament: "  Coupe   1DIFF ", profile: 111 });
-    await move(db, id, guest, { type: "join", profile: 222 });
-    await move(db, id, host, { type: "civBan", value: "civ0" });
-    await move(db, id, guest, { type: "civBan", value: "civ1" });
-    await move(db, id, host, { type: "pick2", values: ["civ2", "civ3"] });
-    await move(db, id, guest, { type: "pick2", values: ["civ4", "civ5"] });
-    await move(db, id, host, { type: "snipe", value: "civ4" });
-    await move(db, id, guest, { type: "snipe", value: "civ2" });
-    await move(db, id, host, { type: "report", winner: 0 });
-    // One report only: not finished, so on no profile.
-    expect(await profileSeries(db, 111)).toEqual([]);
-    await move(db, id, guest, { type: "report", winner: 0 });
-    const [mine] = await profileSeries(db, 111);
-    expect(mine).toMatchObject({ tournament: "Coupe 1DIFF", score: [1, 0], won: true, opponent: { name: "Algea", profile: 222 } });
-    expect(mine.games).toEqual([{ map: "a", civ: "civ3", vsCiv: "civ5", won: true }]);
-    expect((await profileSeries(db, 222))[0]).toMatchObject({ score: [0, 1], won: false });
-    // Any other profile, even of the same accounts, shows nothing.
-    expect(await profileSeries(db, 333)).toEqual([]);
-    // Old unfinished rooms are cleaned, finished series stay.
-    await db.query(`UPDATE draft_rooms SET updated_at = now() - interval '60 days'`);
-    await createRoom(db, host, { format: 1, timer: 0, mapPool: MAPS, civPool: CIVS });
-    expect(await profileSeries(db, 111)).toHaveLength(1);
   });
 });

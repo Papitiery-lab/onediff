@@ -6,7 +6,6 @@ import { currentUser } from "@/core/account/current";
 import { getDb, hasDatabase } from "@/core/db";
 import { DraftRoom, type DraftLabels } from "@/games/aoe4/components/draft-room";
 import { draftCivs, draftMaps } from "@/games/aoe4/draft/pools";
-import { ownDraftProfiles } from "@/games/aoe4/draft/profiles";
 import { isRoomId, readRoom } from "@/games/aoe4/draft/store";
 
 // A room is private to its players and their link: never indexed.
@@ -16,7 +15,7 @@ const LABELS = [
   "roomTitle", "share", "copied", "join", "spectator", "waiting", "waitingSpectator", "you", "yourTurn", "theirTurn", "doMapBan", "doMapPick", "doCivBan",
   "doPick2", "doSnipe", "doReport", "waitPick2", "waitSnipe", "waitOther", "confirm", "picked", "mapBan", "mapPick", "decider", "civBans", "mapsTitle",
   "civsTitle", "games", "game", "hidden", "sniped", "plays", "iWon", "theyWon", "reported", "disagree", "won", "done", "doneNoWinner", "recap", "auto",
-  "offline", "error", "signIn", "signInLink", "snipeIt", "profile", "profileNone", "profileHint", "noVerifiedProfile",
+  "offline", "error", "signIn", "signInLink", "snipeIt",
 ] as const;
 
 async function Room({ params }: { params: Promise<{ room: string }> }) {
@@ -37,9 +36,7 @@ async function Room({ params }: { params: Promise<{ room: string }> }) {
   const labels = Object.fromEntries(LABELS.map((k) => [k, t.raw(k) as string])) as DraftLabels;
   const pool = new Set(view.draft.mapPool);
   const maps = draftMaps(lang).filter((m) => pool.has(m.slug));
-  // Only someone who may still join needs their profiles (to choose where the result shows).
-  const profiles = c && view.canJoin ? await ownDraftProfiles(c.db, c.user.id) : [];
-  return <DraftRoom initial={view} maps={maps} civs={draftCivs(lang)} labels={labels} signedIn={!!c} profiles={profiles} />;
+  return <DraftRoom initial={view} maps={maps} civs={draftCivs(lang)} labels={labels} signedIn={!!c} />;
 }
 
 export default function DraftRoomPage({ params }: { params: Promise<{ room: string }> }) {

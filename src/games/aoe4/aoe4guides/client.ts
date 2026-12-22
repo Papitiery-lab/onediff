@@ -37,10 +37,6 @@ export type OrderBy = (typeof ORDER_BY)[number];
 export async function listBuilds(civ?: CivCode, orderBy: OrderBy = "score"): Promise<BuildOrder[]> {
   "use cache: remote";
   cacheLife("minutes");
-  return fetchList(civ, orderBy);
-}
-
-async function fetchList(civ: CivCode | undefined, orderBy: OrderBy): Promise<BuildOrder[]> {
   const q = new URLSearchParams({ orderBy });
   if (civ) q.set("civ", civ);
   return (await getJson<BuildOrder[]>(`/builds?${q}`)).map(normalizeBuild);
@@ -92,29 +88,10 @@ export const byPriorityThenScore = (a: BuildOrder, b: BuildOrder) =>
  * Up to 30 builds for one civilization (or all): the API returns 10 per ordering and has no
  * pagination, so the three orderings are merged. Each call is cached, so this stays 3 requests per hour at most.
  */
-export function listBuildsWide(civ?: CivCode): Promise<BuildOrder[]> {
-  // Kept in this process for 15 minutes, one load at a time per civilization, NOT in the "use cache" store: the catalogue is
-  // several MB, every filter URL of /aoe4/builds asks for it, and a crawler opening 5 000 of them in 30 minutes (22/12) made the
-  // small cache drop it and refetch it, three aoe4guides calls and a big JSON parse each time.
-  const key = civ ?? "all";
-  const hit = WIDE.get(key);
-  if (hit && Date.now() - hit.at < WIDE_TTL_MS) return hit.promise;
-  const promise = loadWide(civ);
-  WIDE.set(key, { at: Date.now(), promise });
-  // A failed load is not kept; the stale list is not served either (the caller already catches the error).
-  promise.then(
-    // Only the builds written on 1DIFF: aoe4guides did not answer, so ask again at the next visit.
-    (list) => list.some((b) => !b.local) || WIDE.get(key)?.promise !== promise || WIDE.delete(key),
-    () => WIDE.get(key)?.promise === promise && WIDE.delete(key),
-  );
-  return promise;
-}
-
-const WIDE_TTL_MS = 15 * 60 * 1000;
-const WIDE = new Map<string, { at: number; promise: Promise<BuildOrder[]> }>();
-
-async function loadWide(civ?: CivCode): Promise<BuildOrder[]> {
-  const lists = await Promise.all(ORDER_BY.map((o) => fetchList(civ, o).catch(() => [] as BuildOrder[])));
+export async function listBuildsWide(civ?: CivCode): Promise<BuildOrder[]> {
+  "use cache: remote";
+  cacheLife("hours");
+  const lists = await Promise.all(ORDER_BY.map((o) => listBuilds(civ, o).catch(() => [] as BuildOrder[])));
   const byId = new Map<string, BuildOrder>();
   for (const b of lists.flat()) if (!byId.has(b.id)) byId.set(b.id, b);
   // The builds written on 1DIFF come first (byPriorityThenScore): Martin added them on purpose.

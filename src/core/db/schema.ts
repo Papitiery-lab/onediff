@@ -192,14 +192,6 @@ export const SCHEMA = [
   `CREATE INDEX IF NOT EXISTS draft_rooms_host ON draft_rooms(host_id, updated_at DESC)`,
   `CREATE INDEX IF NOT EXISTS draft_rooms_guest ON draft_rooms(guest_id, updated_at DESC)`,
   `CREATE INDEX IF NOT EXISTS draft_rooms_updated ON draft_rooms(updated_at)`,
-  // Tournament results on the AoE IV profile (Martin, 22/12): only series played with the 1DIFF draft. Each player says which of
-  // their own verified profiles they play with; a series shows on that profile only, never on the account's other profiles.
-  `ALTER TABLE draft_rooms ADD COLUMN IF NOT EXISTS tournament text`,
-  `ALTER TABLE draft_rooms ADD COLUMN IF NOT EXISTS host_profile bigint`,
-  `ALTER TABLE draft_rooms ADD COLUMN IF NOT EXISTS guest_profile bigint`,
-  `ALTER TABLE draft_rooms ADD COLUMN IF NOT EXISTS finished_at timestamptz`,
-  `CREATE INDEX IF NOT EXISTS draft_rooms_host_profile ON draft_rooms(host_profile, finished_at DESC) WHERE finished_at IS NOT NULL`,
-  `CREATE INDEX IF NOT EXISTS draft_rooms_guest_profile ON draft_rooms(guest_profile, finished_at DESC) WHERE finished_at IS NOT NULL`,
   // End of a pronostics season: the final ranking is copied here before points and 1Coins restart (src/core/predictions/season.ts).
   `CREATE TABLE IF NOT EXISTS prediction_seasons (
     season text NOT NULL,

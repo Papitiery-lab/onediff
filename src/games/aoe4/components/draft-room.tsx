@@ -14,7 +14,7 @@ export type DraftLabels = Record<
   | "roomTitle" | "share" | "copied" | "join" | "spectator" | "waiting" | "waitingSpectator" | "you" | "yourTurn" | "theirTurn" | "doMapBan" | "doMapPick"
   | "doCivBan" | "doPick2" | "doSnipe" | "doReport" | "waitPick2" | "waitSnipe" | "waitOther" | "confirm" | "picked" | "mapBan" | "mapPick" | "decider"
   | "civBans" | "mapsTitle" | "civsTitle" | "games" | "game" | "hidden" | "sniped" | "plays" | "iWon" | "theyWon" | "reported" | "disagree" | "won"
-  | "done" | "doneNoWinner" | "recap" | "auto" | "offline" | "error" | "signIn" | "signInLink" | "snipeIt" | "profile" | "profileNone" | "profileHint" | "noVerifiedProfile",
+  | "done" | "doneNoWinner" | "recap" | "auto" | "offline" | "error" | "signIn" | "signInLink" | "snipeIt",
   string
 >;
 
@@ -27,9 +27,7 @@ function Flag({ civ, name, className }: { civ: string; name: string; className?:
   return <img src={flagSrc(civ)} alt={name} title={name} width={104} height={56} className={cn("h-6 w-auto shrink-0 rounded-[3px]", className)} />;
 }
 
-export function DraftRoom({
-  initial, maps, civs, labels: L, signedIn, profiles,
-}: { initial: RoomView; maps: DraftMap[]; civs: DraftCiv[]; labels: DraftLabels; signedIn: boolean; profiles: { id: number; name: string }[] }) {
+export function DraftRoom({ initial, maps, civs, labels: L, signedIn }: { initial: RoomView; maps: DraftMap[]; civs: DraftCiv[]; labels: DraftLabels; signedIn: boolean }) {
   const [view, setView] = useState(initial);
   const [offline, setOffline] = useState(false);
   const [error, setError] = useState(false);
@@ -37,8 +35,6 @@ export function DraftRoom({
   // Civs being chosen, tied to the phase they were chosen in: a new phase starts empty.
   const [picking, setPicking] = useState<{ key: string; civs: string[] }>({ key: "", civs: [] });
   const [copied, setCopied] = useState<"link" | "recap" | null>(null);
-  // Profile the guest plays with: none chosen yet (undefined), none (0) or one of their own verified profiles.
-  const [joinProfile, setJoinProfile] = useState<number | undefined>(undefined);
   // Server clock minus ours, from the last answer; clock is the server's time as we estimate it, for the countdown.
   const skew = useRef(0);
   const [clock, setClock] = useState(initial.now);
@@ -99,7 +95,7 @@ export function DraftRoom({
   const chosen = picking.key === phaseKey ? picking.civs : [];
   const setChosen = (f: (cur: string[]) => string[]) => setPicking({ key: phaseKey, civs: f(chosen) });
 
-  const send = (action: Action | { type: "join"; profile?: number | null }) =>
+  const send = (action: Action | { type: "join" }) =>
     start(async () => {
       setError(false);
       const res = await draftMove(view.id, action);
@@ -153,7 +149,7 @@ export function DraftRoom({
     }
   };
   const recapText = () => {
-    const lines = [`${view.tournament ? `${view.tournament} · ` : ""}${fill(L.roomTitle, { format: `BO${draft.format}` })} · ${name(0)} ${draft.wins[0]}-${draft.wins[1]} ${name(1)}`];
+    const lines = [`${fill(L.roomTitle, { format: `BO${draft.format}` })} · ${name(0)} ${draft.wins[0]}-${draft.wins[1]} ${name(1)}`];
     draft.games.forEach((g, i) => {
       if (!g.civs) return;
       const w = g.winner === null ? "" : ` → ${name(g.winner)}`;
@@ -186,10 +182,7 @@ export function DraftRoom({
       {/* Header: both players, the score, the link. */}
       <header className="space-y-3 rounded-xl border border-border bg-gradient-to-b from-muted/50 to-card p-4 sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="min-w-0">
-            <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{fill(L.roomTitle, { format: `BO${draft.format}` })}</h1>
-            {view.tournament ? <p className="truncate text-sm text-muted-foreground">{view.tournament}</p> : null}
-          </div>
+          <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{fill(L.roomTitle, { format: `BO${draft.format}` })}</h1>
           <button type="button" onClick={() => copy("link")} className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-1.5 text-sm font-medium hover:border-info">
             {copied === "link" ? <Check className="size-4 text-teal" aria-hidden /> : <Link2 className="size-4" aria-hidden />}
             {copied === "link" ? L.copied : L.share}
@@ -230,37 +223,9 @@ export function DraftRoom({
       {error ? <p role="alert" className="rounded-lg bg-danger/12 px-3 py-2 text-sm text-danger">{L.error}</p> : null}
 
       {view.canJoin ? (
-        <div className="space-y-3 rounded-xl border border-border bg-card p-4">
-          {profiles.length ? (
-            <fieldset className="space-y-2">
-              <legend className="text-sm font-semibold">{L.profile}</legend>
-              <div className="flex flex-wrap gap-2">
-                {[...profiles, { id: 0, name: L.profileNone }].map((p) => (
-                  <button
-                    key={p.id}
-                    type="button"
-                    aria-pressed={joinProfile === p.id}
-                    onClick={() => setJoinProfile(p.id)}
-                    className={cn("rounded-lg border px-3 py-2 text-sm font-medium", joinProfile === p.id ? "border-brand bg-brand/12" : "border-border hover:border-info")}
-                  >
-                    {p.name}
-                  </button>
-                ))}
-              </div>
-              <p className="text-xs text-muted-foreground">{L.profileHint}</p>
-            </fieldset>
-          ) : (
-            <p className="text-xs text-muted-foreground">{L.noVerifiedProfile}</p>
-          )}
-          <button
-            type="button"
-            disabled={pending || (profiles.length > 0 && joinProfile === undefined)}
-            onClick={() => send({ type: "join", profile: joinProfile || null })}
-            className="w-full rounded-lg bg-brand px-4 py-3 text-base font-semibold text-on-brand hover:opacity-90 disabled:opacity-50"
-          >
-            {L.join}
-          </button>
-        </div>
+        <button type="button" disabled={pending} onClick={() => send({ type: "join" })} className="w-full rounded-lg bg-brand px-4 py-3 text-base font-semibold text-on-brand hover:opacity-90 disabled:opacity-60">
+          {L.join}
+        </button>
       ) : me === null && !signedIn && draft.started === false ? (
         <p className="rounded-xl border border-border bg-card p-4 text-sm">
           {L.signIn} <Link href="/compte" className="font-semibold text-info-text underline underline-offset-4">{L.signInLink}</Link>
