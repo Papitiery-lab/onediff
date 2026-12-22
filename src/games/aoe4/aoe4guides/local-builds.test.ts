@@ -22,3 +22,10 @@ describe("1DIFF builds", () => {
     expect([remote, LOCAL_BUILDS[0]].sort(byPriorityThenScore)[0].id).toBe("1diff-atabeg");
   });
 });
+
+describe("Atabeg in the overlay", () => {
+  it("has enough timed steps for the overlay (at least 3)", () => {
+    const b = LOCAL_BUILDS.find((x) => x.id === "1diff-atabeg")!;
+    expect(timerSteps(b).filter((s) => s.at !== null).length).toBeGreaterThanOrEqual(3);
+  });
+});
