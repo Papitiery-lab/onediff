@@ -19,7 +19,7 @@ const EMPTY_STEP: DraftStep = { age: 1, time: "", villagers: "", food: "", wood:
 const EMPTY: BuildDraft = { title: "", civ: "", strategy: "", description: "", video: "", steps: [{ ...EMPTY_STEP, time: "0:00", villagers: "6", food: "6" }] };
 const input = "w-full rounded-lg border border-border bg-background px-3 py-2 text-base focus-visible:border-info focus-visible:outline-none sm:text-sm";
 const small = "w-full rounded-md border border-border bg-background px-1.5 py-1.5 text-center text-base tabular-nums focus-visible:border-info focus-visible:outline-none sm:text-sm";
-const RES = [["food", "text-danger"], ["wood", "text-teal"], ["gold", "text-mustard"], ["stone", "text-muted-foreground"]] as const;
+const RES = [["food", "text-danger"], ["wood", "text-teal-text"], ["gold", "text-mustard-text"], ["stone", "text-muted-foreground"]] as const;
 
 /** The build editor: the build's card, then one block per step. Saved on the player's account; the page reads it like any build. */
 export function BuildEditor({ id, initial, civs, ages, strategies, labels: L, signedIn }: {
