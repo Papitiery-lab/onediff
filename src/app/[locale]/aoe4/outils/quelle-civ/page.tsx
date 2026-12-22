@@ -5,7 +5,7 @@ import { pageTitle } from "@/i18n/page-title";
 import { getCivStats } from "@/games/aoe4/aoe4world/client";
 import { civLabel } from "@/games/aoe4/aoe4world/labels";
 import { CivMatch, type CivMatchLabels } from "@/games/aoe4/components/civ-match";
-import { CIV_STYLES, MODES, QUESTIONS, type CivNumbers } from "@/games/aoe4/tools/civ-match";
+import { CIV_STYLES, MODES, QUESTIONS, TRAITS, type CivNumbers } from "@/games/aoe4/tools/civ-match";
 
 export const generateMetadata = pageTitle("civMatch", { path: "/aoe4/outils/quelle-civ" });
 
@@ -22,7 +22,7 @@ async function Quiz() {
   const t = await getTranslations("Aoe4CivMatch");
   const keys = [
     "reset", "resultTitle", "missing", "numbers", "open", "others", "how",
-    ...["early", "boom", "late", "cav", "range", "inf", "siege", "def", "mobile", "naval"].map((x) => `trait_${x}`),
+    ...TRAITS.map((x) => `trait_${x}`),
     ...[...QUESTIONS.map((q) => [q.id, q.answers.length] as const), ["complexity", 3] as const, ["level", 3] as const, ["mode", 3] as const, ["popularity", 3] as const].flatMap(
       ([id, n]) => [`q_${id}`, ...Array.from({ length: n }, (_, i) => `q_${id}_${i}`)],
     ),
