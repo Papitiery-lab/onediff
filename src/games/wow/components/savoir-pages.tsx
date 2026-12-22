@@ -35,7 +35,7 @@ export async function SavoirIndex({ version }: { version: SavoirVersion }) {
                   <ClassIcon cls={cls} size={44} />
                 </Suspense>
                 <span className="min-w-0">
-                  <span className="block truncate text-sm font-extrabold tracking-wide uppercase sm:text-base">{cls}</span>
+                  <span className="block text-sm leading-tight font-extrabold tracking-wide break-words uppercase sm:text-base">{cls}</span>
                   <span className="block text-xs text-muted-foreground">{c.n > 0 ? t("count", { n: c.n }) : t("none")}</span>
                 </span>
               </Link>
