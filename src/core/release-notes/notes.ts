@@ -20,6 +20,24 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 export const NOTES: ReleaseNote[] = [
   {
     date: "2026-12-22",
+    title: b("WoW Forever s'ouvre : hôtel des ventes, raids et guides", "WoW Forever opens: auction house, raids and guides"),
+    summary: b(
+      "Les menus Méta et Guides de WoW Forever sont ouverts, avec les prix de l'hôtel des ventes et les classements de raid.",
+      "WoW Forever's Meta and Guides menus are open, with auction house prices and raid rankings.",
+    ),
+    groups: [
+      {
+        title: b("WoW Forever", "WoW Forever"),
+        items: [
+          b("Hôtel des ventes : les objets les plus échangés et les plus chers, par hôtel, ou un objet précis.", "Auction house: the most traded and most expensive items per house, or one specific item."),
+          b("Classements de raid d'après Warcraft Logs : les 20 meilleurs parses par spécialisation et par boss.", "Raid rankings from Warcraft Logs: the top 20 parses per specialization and boss."),
+          b("Guides de montée en niveau, de donjons, d'or et de métiers, et méta JcJ, tirés de vidéos de créateurs.", "Guides for leveling, dungeons, gold and professions, plus PvP meta, taken from creator videos."),
+        ],
+      },
+    ],
+  },
+  {
+    date: "2026-12-22",
     title: b("Plus de conseils de créateurs pour LoL et AoE IV", "More creator tips for LoL and AoE IV"),
     summary: b(
       "Les fiches LoL gagnent 191 conseils et AoE IV 356, tirés de vidéos récentes.",

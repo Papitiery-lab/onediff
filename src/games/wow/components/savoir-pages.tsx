@@ -5,7 +5,7 @@ import { Link } from "@/i18n/navigation";
 import { CreatorEntry } from "@/core/knowledge/creator-entry";
 import { CLASSES, CLASS_SPECS, classFromSlug, classSlug, specFromSlug, specSlug } from "@/games/wow/classes";
 import { ClassIcon } from "@/games/wow/components/class-icon";
-import { KINDS, loadSavoir, savoirCount, type SavoirEntry, type SavoirKind, type SavoirVersion } from "@/games/wow/savoir";
+import { KINDS, loadSavoir, loadTopic, savoirCount, type SavoirEntry, type SavoirKind, type SavoirTopic, type SavoirVersion } from "@/games/wow/savoir";
 
 const base = (v: SavoirVersion) => (v === "forever" ? "/wow/forever/conseils" : "/wow/conseils");
 const KIND_KEY: Record<SavoirKind, "kindBuild" | "kindPlan" | "kindCounter" | "kindReflex" | "kindTip"> = { build: "kindBuild", plan: "kindPlan", counter: "kindCounter", reflex: "kindReflex", tip: "kindTip" };
@@ -129,6 +129,34 @@ export async function SavoirClass({ version, slug, spec }: { version: SavoirVers
           )}
         </section>
       ))}
+      <p className="text-xs text-muted-foreground">{t("note")}</p>
+    </div>
+  );
+}
+
+/** The tips of one topic (leveling, PvP, raids…) of a version, all classes together, class and spec named on each tip. */
+export async function SavoirTopicList({ version, topic, title, intro }: { version: SavoirVersion; topic: SavoirTopic; title: string; intro: string }) {
+  const [t, locale] = await Promise.all([getTranslations("WowAdvice"), getLocale()]);
+  const lang = locale === "en" ? "en" : "fr";
+  const rows = await loadTopic(version, topic);
+  return (
+    <div className="space-y-5">
+      <header className="space-y-2">
+        <h1 className="text-3xl font-semibold tracking-tight">{title}</h1>
+        <p className="max-w-prose text-muted-foreground">{intro}</p>
+        <Link href={base(version)} className="inline-block text-sm font-medium text-brand-text hover:underline">
+          {t("allClasses")} →
+        </Link>
+      </header>
+      {rows.length === 0 ? (
+        <p className="text-muted-foreground">{t("nothingYet")}</p>
+      ) : (
+        <ul className="grid gap-2.5 md:grid-cols-2">
+          {rows.map((r, i) => (
+            <CreatorEntry key={`${r.v}-${i}`} e={{ kind: r.k, title: r.cls ? `${r.sp ? `${r.sp} ` : ""}${r.cls} · ${r.t}` : r.t, steps: r.s, text: lang === "en" ? r.e : r.f, video: r.v, uncertain: Boolean(r.u), test: Boolean(r.ptr) }} />
+          ))}
+        </ul>
+      )}
       <p className="text-xs text-muted-foreground">{t("note")}</p>
     </div>
   );

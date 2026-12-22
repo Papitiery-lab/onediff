@@ -56,6 +56,14 @@ const UNIQUE_SPEC = [
   [["farouche", "feral", "guardian"], "Druid"],
   [["fureur", "fury"], "Warrior"],
 ];
+// Topics the Forever pages group by (tags and titles of the source entries).
+const TOPICS = [
+  ["leveling", /leveling|niveau|monter|quete|quête/i],
+  ["pvp", /pvp|jcj|battleground|honor|honneur|arene|arène/i],
+  ["raid", /raid|boss/i],
+  ["dungeon", /donjon|dungeon/i],
+  ["economy", /\bor\b|gold|metier|métier|profession|monture|farm|enchant|craft/i],
+];
 const slug = (s) => s.toLowerCase().replace(/\s+/g, "-");
 const has = (text, kw) => new RegExp(`(^| )${kw.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}( |$)`).test(text);
 const first = (text, kws) => Math.min(...kws.map((k) => (has(text, k) ? text.search(new RegExp(`(^| )${k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}( |$)`)) : Infinity)));
@@ -90,6 +98,7 @@ for (const e of all) {
     f: e.fr,
     e: e.en,
     ...(spec ? { sp: spec } : {}),
+    g: TOPICS.filter(([, re]) => re.test([e.title, ...(e.tags ?? [])].join(" "))).map(([id]) => id),
     l: e.level ?? "mid",
     ...(/ptr/i.test(e.context) ? { ptr: 1 } : {}),
     ...(/partiel|incertain/i.test(`${e.context} ${e.fr}`) ? { u: 1 } : {}),

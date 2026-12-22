@@ -847,3 +847,87 @@ export async function getItemOrigin(id: number, locale = "fr_FR"): Promise<ItemO
   }
   return null;
 }
+
+// ---------------------------------------------------------------------------------------------------------------
+// WoW Forever auction houses (namespace dynamic-forever, not documented by Blizzard: found by trial, may change).
+// The shapes below were read from the Blizzard forum thread "WoW: Forever API: what works so far"; every read is
+// defensive and answers null / empty when Blizzard answers otherwise.
+// ---------------------------------------------------------------------------------------------------------------
+
+export type ForeverRuleset = { id: number; name: string };
+export type ForeverAuctionIndex = { rulesets: ForeverRuleset[]; houses: number[] };
+export type ForeverPrice = { id: number; min: number; median: number; qty: number; listings: number };
+
+async function dyn<T>(region: string, path: string, locale: string): Promise<T | null> {
+  const t = await token();
+  if (!t) return null;
+  const res = await wfetch(`https://${region}.api.blizzard.com/data/wow/${path}${path.includes("?") ? "&" : "?"}namespace=dynamic-forever-${region}&locale=${locale}`, { headers: { Authorization: `Bearer ${t}` } });
+  return res.ok ? ((await res.json()) as T) : null;
+}
+
+/** Rulesets (the replacement of realms) and the auction houses of the first one. Houses: ids found in the answer, else the known range (110-125). */
+export async function getForeverAuctionIndex(region: string, locale = "fr_FR", ruleset?: number): Promise<ForeverAuctionIndex | null> {
+  "use cache: remote";
+  try {
+    const idx = await dyn<unknown>(region, "ruleset/index", locale);
+    const rulesets: ForeverRuleset[] = [];
+    const walk = (v: unknown) => {
+      if (Array.isArray(v)) v.forEach(walk);
+      else if (v && typeof v === "object") {
+        const o = v as { id?: unknown; name?: unknown };
+        if (typeof o.id === "number" && typeof o.name === "string" && !rulesets.some((r) => r.id === o.id)) rulesets.push({ id: o.id, name: o.name });
+        Object.values(o).forEach(walk);
+      }
+    };
+    walk(idx);
+    if (rulesets.length === 0) {
+      for (const m of JSON.stringify(idx ?? {}).matchAll(/ruleset\/(\d+)/g)) if (!rulesets.some((r) => r.id === Number(m[1]))) rulesets.push({ id: Number(m[1]), name: `Ruleset ${m[1]}` });
+    }
+    if (rulesets.length === 0) throw new Error("Blizzard Forever rulesets unreadable");
+    const rs = ruleset && rulesets.some((r) => r.id === ruleset) ? ruleset : rulesets[0].id;
+    const list = await dyn<unknown>(region, `ruleset/${rs}/auctions/`, locale);
+    const found = [...new Set([...JSON.stringify(list ?? {}).matchAll(/auctions\/(\d+)/g)].map((m) => Number(m[1])))];
+    const houses = found.length ? found : [110, 111, 113, 114, 116, 117, 119, 120, 121, 123, 124, 125];
+    cacheLife("hours");
+    return { rulesets, houses };
+  } catch (e) {
+    console.error(e);
+    cacheLife("minutes");
+    return null;
+  }
+}
+
+/** Prices of one auction house, per item: lowest unit price (copper), median, quantity and number of listings. Commodities and auctions together. */
+export async function getForeverPrices(region: string, ruleset: number, house: number, locale = "fr_FR"): Promise<ForeverPrice[] | null> {
+  "use cache: remote";
+  try {
+    const [c, a] = await Promise.all([dyn<unknown>(region, `ruleset/${ruleset}/auctions/${house}/commodities`, locale).catch(() => null), dyn<unknown>(region, `ruleset/${ruleset}/auctions/${house}`, locale).catch(() => null)]);
+    if (!c && !a) throw new Error("Blizzard Forever auctions unreadable");
+    const byItem = new Map<number, { prices: number[]; qty: number }>();
+    for (const src of [c, a] as ({ auctions?: unknown } | null)[]) {
+      for (const x of (src?.auctions as { item?: { id?: number }; quantity?: number; unit_price?: number; buyout?: number; bid?: number }[] | undefined) ?? []) {
+        const id = x.item?.id;
+        const qty = x.quantity ?? 1;
+        const unit = x.unit_price ?? (x.buyout ? Math.round(x.buyout / qty) : x.bid ? Math.round(x.bid / qty) : 0);
+        if (!id || !unit) continue;
+        const e = byItem.get(id) ?? { prices: [], qty: 0 };
+        e.prices.push(unit);
+        e.qty += qty;
+        byItem.set(id, e);
+      }
+    }
+    if (byItem.size === 0) {
+      cacheLife("minutes");
+      return [];
+    }
+    cacheLife({ stale: 600, revalidate: 3600, expire: 4 * 3600 });
+    return [...byItem.entries()].map(([id, e]) => {
+      const s = [...e.prices].sort((p, q) => p - q);
+      return { id, min: s[0], median: s[Math.floor(s.length / 2)], qty: e.qty, listings: s.length };
+    });
+  } catch (e) {
+    console.error(e);
+    cacheLife("minutes");
+    return null;
+  }
+}
