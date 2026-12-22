@@ -17,6 +17,7 @@ import { readSession } from "@/core/auth/cookies";
 import { profileIds } from "@/core/auth/session";
 import { currentAccount } from "@/core/account/current";
 import { hasDatabase } from "@/core/db";
+import { isPausedGame } from "@/core/site/features";
 import { myProfiles } from "@/games/aoe4/my-profiles";
 import { mergeGames } from "@/games/aoe4/aoe4world/accounts";
 import { getPlayerGames } from "@/games/aoe4/aoe4world/client";
@@ -34,7 +35,7 @@ type Game = {
   preview?: boolean;
 };
 
-const GAMES: Game[] = [
+const ALL_GAMES: Game[] = [
   { name: "Age of Empires IV", href: "/aoe4", tag: "aoe4", scene: { game: "aoe4", top: "#f6b52a", mid: "#c8401c" } },
   { name: "Dawn of War IV", href: "/dow4", tag: "dow4", scene: { game: "dow4", top: "#ff8a5c", mid: "#7a2a14" } },
   { name: "StarCraft II", href: "/sc2", tag: "sc2", scene: { game: "sc2", top: "#8fb8ff", mid: "#2b3f9e" } },
@@ -45,6 +46,7 @@ const GAMES: Game[] = [
   { name: "World of Warcraft", href: "/wow", tag: "wow", scene: { game: "wow", top: "#7fb0ff", mid: "#1f3f8f" } },
   { name: "WoW Forever", href: "/wow/forever", tag: "forever", preview: true, scene: { game: "wow-forever", top: "#7fe0b8", mid: "#1f6f55" } },
 ];
+const GAMES: Game[] = ALL_GAMES.filter((g) => !isPausedGame(g.tag));
 // The games to come are not tiles any more (benchmark 06/12): one discreet row of links under the open games.
 
 const ACCOUNTS = [
@@ -209,7 +211,7 @@ async function AccountsBanner() {
 async function DoorsForPlayer() {
   const a = hasDatabase() ? await currentAccount().catch(() => null) : null;
   const fromPlatforms = (a?.platforms ?? []).flatMap((p) => (p.platform === "battlenet" ? ["sc2", "wow"] : p.platform === "riot" ? ["lol", "tft"] : []));
-  const linked = Array.from(new Set([...(a?.mine ?? []).map((g) => g.game), ...fromPlatforms])).filter((g): g is DoorGame => g in DOOR_PAGES);
+  const linked = Array.from(new Set([...(a?.mine ?? []).map((g) => g.game), ...fromPlatforms])).filter((g): g is DoorGame => g in DOOR_PAGES && !isPausedGame(g));
   const ids = await myProfiles().catch(() => [] as number[]);
   if (linked.length === 0 && ids.length > 0) linked.push("aoe4");
   if (linked.length === 0) {

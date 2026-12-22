@@ -7,9 +7,10 @@ import { SC2_CHANNELS } from "@/games/sc2/youtube/channels";
 import { POKEMON_CHANNELS } from "@/games/pokemon/youtube/channels";
 import { TFT_CHANNELS } from "@/games/tft/youtube/channels";
 import { WOW_CHANNELS } from "@/games/wow/youtube/channels";
+import { isPausedGame } from "@/core/site/features";
 
 /** Every game whose videos come from followed channels, with its videos page. */
-export const FOLLOWED: { game: string; label: string; href: string; channels: CreatorChannel[] }[] = [
+const ALL_FOLLOWED: { game: string; label: string; href: string; channels: CreatorChannel[] }[] = [
   { game: "aoe4", label: "Age of Empires IV", href: "/aoe4/videos", channels: CHANNELS.map((c) => ({ ...c, keep: c.keep === "all" ? undefined : c.keep })) },
   { game: "sc2", label: "StarCraft II", href: "/sc2/videos", channels: SC2_CHANNELS },
   { game: "hots", label: "Heroes of the Storm", href: "/hots/videos", channels: HOTS_CHANNELS },
@@ -19,3 +20,6 @@ export const FOLLOWED: { game: string; label: string; href: string; channels: Cr
   { game: "wow", label: "World of Warcraft", href: "/wow/videos", channels: WOW_CHANNELS },
   { game: "pokemon", label: "Pokémon Champions", href: "/pokemon-champions/videos", channels: POKEMON_CHANNELS },
 ];
+
+/** Games on pause (PAUSED_GAMES) are left out; their channel lists stay in src/games/<id>/youtube. */
+export const FOLLOWED = ALL_FOLLOWED.filter((g) => !isPausedGame(g.game));

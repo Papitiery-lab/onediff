@@ -1,6 +1,7 @@
 import type { AccountView } from "./current";
 import type { PlatformId } from "./platforms";
 import { getPlayer as getAoe4Player } from "@/games/aoe4/aoe4world/client";
+import { isPausedGame } from "@/core/site/features";
 import { getPlayer as getSc2Player } from "@/games/sc2/pulse/client";
 
 /**
@@ -24,7 +25,7 @@ const AOE4_LADDERS = ["rm_solo", "rm_team"] as const;
 
 /** Levels of every game account of a 1DIFF account, one entry each (all accounts of all games and platforms). */
 export async function accountLevels(a: Pick<AccountView, "mine" | "platforms">): Promise<LevelEntry[]> {
-  const fromGames = a.mine.map(async (g): Promise<LevelEntry> => {
+  const fromGames = a.mine.filter((g) => !isPausedGame(g.game)).map(async (g): Promise<LevelEntry> => {
     const base = { platform: g.platform, name: g.name, verified: g.verified, ladders: [] };
     if (g.game === "sc2") {
       const p = await getSc2Player(g.profileId).catch(() => null);

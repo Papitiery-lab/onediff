@@ -2429,6 +2429,14 @@
   "NavSoon": {
     "soon": "Bientôt"
   },
+  "GamePaused": {
+    "badge": "En pause",
+    "title": "{game} (en pause)",
+    "heading": "{game} fait une pause",
+    "body": "Nous mettons {game} de côté pour le moment, le temps de trouver des données de parties fiables (API et journaux de partie). Rien n'est perdu : les pages reviendront dès que ce sera possible. Les jeux ouverts restent Age of Empires IV, League of Legends, Pokémon Champions et World of Warcraft.",
+    "home": "Retour à l'accueil",
+    "aoe4": "Aller sur Age of Empires IV"
+  },
   "ComingSoon": {
     "badge": "Bientôt",
     "note": "On y travaille : cette page s'ouvrira dès que les données sont prêtes. Le reste du jeu est déjà disponible.",
