@@ -1,0 +1,1123 @@
+[
+ {
+  "video": "J_NhRVhOrPs",
+  "channel": "LaSh",
+  "kind": "build",
+  "title": "Tughlaq : forteresse améliorée tôt à l'abri du centre-ville",
+  "context": "Dynastie Tughlaq contre Ottomans, âges I et II, avr. 2026 (partiel)",
+  "steps": [
+   "Mettre 7 villageois à la nourriture, d'abord sur les baies, puis envoyer sur l'or",
+   "Construire la première maison à portée du centre-ville",
+   "Continuer à produire des éléphants de travail pour éviter les longs trajets",
+   "Passer à l'âge II avec le Dôme de la foi, puis envoyer des villageois à la pierre",
+   "Poser un champ de tir pour sortir quelques archers contre les premiers lanciers",
+   "Bâtir la forteresse avec environ 6 villageois, sous la protection du centre-ville, puis l'améliorer aussitôt pour 250 de pierre",
+   "Choisir le gouverneur qui donne de la nourriture passive et entourer la forteresse de maisons"
+  ],
+  "fr": "L'ouverture mise tout sur une forteresse posée tôt et améliorée immédiatement. Elle protège la base, inflige de gros dégâts et rapporte de la nourriture passive selon les maisons et champs voisins.",
+  "en": "The opening is built around an early fort that is upgraded right away. It protects the base, deals heavy damage and gives passive food based on nearby houses and farms.",
+  "tags": [
+   "tughlaq",
+   "forteresse",
+   "gouverneur",
+   "pierre",
+   "ottomans"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "J_NhRVhOrPs",
+  "channel": "LaSh",
+  "kind": "tip",
+  "title": "Tughlaq : ne pas oublier de choisir le gouverneur",
+  "context": "Dynastie Tughlaq, âge II, avr. 2026",
+  "steps": [],
+  "fr": "Une forteresse terminée ne donne tout son intérêt qu'une fois son gouverneur choisi, et l'oubli arrive même en tournoi. Celui de la nourriture passive dépend des maisons et des champs voisins : prévoir leur emplacement avant de bâtir.",
+  "en": "A finished fort only pays off once its governor is picked, and even tournament players forget it. The passive food governor depends on nearby houses and farms, so plan their placement before building.",
+  "tags": [
+   "tughlaq",
+   "gouverneur",
+   "forteresse",
+   "maison"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "J_NhRVhOrPs",
+  "channel": "LaSh",
+  "kind": "tip",
+  "title": "Tughlaq : l'amélioration de forteresse qui dope la récolte",
+  "context": "Dynastie Tughlaq, âge II, avr. 2026",
+  "steps": [],
+  "fr": "La civilisation gagne déjà 5 % de ressources en plus à chaque dépôt. L'amélioration de la forteresse ajoute encore 5 % au dépôt et 5 % de vitesse de récolte : garder assez de pierre pour la prendre tôt.",
+  "en": "The civilization already gets 5% extra resources on every drop-off. The fort upgrade adds another 5% on drop-off and 5% gather rate, so keep enough stone to take it early.",
+  "tags": [
+   "tughlaq",
+   "forteresse",
+   "économie",
+   "pierre"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "J_NhRVhOrPs",
+  "channel": "LaSh",
+  "kind": "counter",
+  "title": "Tughlaq contre une poussée ottomane avec mehter et béliers",
+  "context": "Dynastie Tughlaq contre Ottomans, âges II et III, avr. 2026",
+  "steps": [
+   "Se replier près de la forteresse au lieu de combattre à découvert",
+   "Lancer les améliorations militaires, qui se terminent très vite avec cette civilisation, et ajouter un deuxième champ de tir",
+   "Concentrer les archers sur les lanciers, puis sur les mehters pour retirer le bonus de l'armée, puis sur les imams",
+   "Réparer la forteresse et enchaîner sur le passage à l'âge III",
+   "À l'âge III, si une nouvelle poussée arrive, attaquer les béliers quand l'armée adverse s'en éloigne"
+  ],
+  "fr": "La poussée ottomane perd sa force quand les mehters tombent. Combattre sous la forteresse, viser lanciers, mehters puis imams, et réparer ensuite.",
+  "en": "The Ottoman push loses its strength once the mehters fall. Fight under the fort, focus spearmen, mehters then imams, and repair afterwards.",
+  "tags": [
+   "tughlaq",
+   "ottomans",
+   "mehter",
+   "forteresse",
+   "bélier"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "J_NhRVhOrPs",
+  "channel": "LaSh",
+  "kind": "tip",
+  "title": "Tughlaq : deux éléphants soigneurs avant de pousser",
+  "context": "Dynastie Tughlaq contre Ottomans, âge II, avr. 2026",
+  "steps": [],
+  "fr": "Produire deux éléphants soigneurs permet qu'ils se soignent l'un l'autre en plus de l'armée. Avec des archers derrière, c'est le bon moment pour avancer.",
+  "en": "Making two healer elephants lets them heal each other as well as the army. With archers behind them, that is the right time to move forward.",
+  "tags": [
+   "tughlaq",
+   "éléphant soigneur",
+   "archer",
+   "poussée"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "J_NhRVhOrPs",
+  "channel": "LaSh",
+  "kind": "plan",
+  "title": "Tughlaq : passer à l'âge III et rafler les reliques",
+  "context": "Dynastie Tughlaq contre Ottomans, âge III, avr. 2026",
+  "steps": [
+   "Attendre d'avoir repoussé l'attaque adverse pour lancer le passage d'âge",
+   "Prendre la Maison du savoir et produire en avance des érudits à prix réduit au Dôme de la foi",
+   "Laisser quelques lanciers et un éléphant en défense",
+   "Envoyer les érudits sur les reliques dès l'âge III atteint",
+   "Repartir à l'attaque dès que les améliorations rapides sont finies, avant celles de l'adversaire"
+  ],
+  "fr": "Une défense réussie ouvre la fenêtre pour passer à l'âge III. Des érudits préparés à l'avance prennent les reliques tout de suite, et la recherche très rapide donne un avantage d'améliorations à exploiter.",
+  "en": "A successful defence opens the window to reach Castle Age. Scholars prepared in advance grab relics at once, and very fast research gives an upgrade lead to exploit.",
+  "tags": [
+   "tughlaq",
+   "relique",
+   "érudit",
+   "maison du savoir",
+   "timing"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "UV4Cbyx83ZU",
+  "channel": "7dPlanet",
+  "kind": "build",
+  "title": "Delhi : ouverture mosquée, érudits et pillards ghazi",
+  "context": "Sultanat de Delhi, âges I et II, mars 2026",
+  "steps": [
+   "Bâtir la mosquée avec un villageois ; les cinq autres coupent 50 de bois puis construisent le moulin",
+   "Faire bâtir la maison au premier villageois produit",
+   "Monter à 8 villageois à la nourriture, 3 à l'or, puis 5 au bois",
+   "Lancer Production efficace dès la mosquée finie, puis Piété, ainsi que la brouette au moulin",
+   "Passer à l'âge II vers 2 min 30 avec quatre villageois des baies, en choisissant le Dôme de la foi",
+   "Produire des érudits en continu et remplacer Piété par Sainteté dès que possible",
+   "Construire l'écurie avec deux villageois du bois et y placer un érudit : premier pillard ghazi vers 4 min 45",
+   "Monter à 12 villageois à la nourriture, puis 12 au bois, et ajouter champ de tir puis forge"
+  ],
+  "fr": "Cette ouverture limite le bois à cinq villageois pour produire sans arrêt des pillards ghazi depuis une seule écurie doublée par un érudit. L'économie passe ensuite à parts égales entre nourriture et bois.",
+  "en": "This opening keeps only five villagers on wood so a single scholar-boosted stable can produce Ghazi Raiders nonstop. The economy then moves to an even food and wood split.",
+  "tags": [
+   "delhi",
+   "mosquée",
+   "érudit",
+   "pillard ghazi",
+   "ouverture"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "UV4Cbyx83ZU",
+  "channel": "7dPlanet",
+  "kind": "tip",
+  "title": "Delhi : l'ordre des recherches gratuites",
+  "context": "Sultanat de Delhi, âges I à III, mars 2026",
+  "steps": [],
+  "fr": "Tout est gratuit mais lent : une recherche oubliée coûte cher. À la mosquée, enchaîner Production efficace, Piété, Sainteté puis l'Œil qui voit tout ; à la forge, les améliorations à distance d'abord, armure avant attaque sauf si l'on ouvre aux archers.",
+  "en": "Everything is free but slow, so a forgotten research is costly. At the mosque go Efficient Production, Piety, Sanctity, then All-Seeing Eye; at the blacksmith take ranged upgrades first, armor before attack unless opening archers.",
+  "tags": [
+   "delhi",
+   "recherche",
+   "mosquée",
+   "forge",
+   "production efficace"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "UV4Cbyx83ZU",
+  "channel": "7dPlanet",
+  "kind": "counter",
+  "title": "Delhi contre un rush de lanciers à l'âge I",
+  "context": "Sultanat de Delhi contre Templiers, âges I et II, mars 2026",
+  "steps": [
+   "Garder mosquée et moulin à portée du centre-ville",
+   "Soigner avec l'érudit : il compense les dégâts de deux lanciers",
+   "Ne pas surréagir avec des tours ou des lanciers ; récolter seulement l'or nécessaire au passage d'âge",
+   "Réparer le moulin pour finir la brouette",
+   "À l'âge II, mettre plus de monde au bois et poser le champ de tir avant l'écurie",
+   "Sortir un ou deux archers, reprendre l'or, puis enchaîner pillards ghazi et archers",
+   "Prendre le contrôle de la carte et un site sacré"
+  ],
+  "fr": "Le rush retarde aussi celui qui le lance. Delhi garde donc son plan normal, saute les érudits au début et profite de l'avance en production d'unités pour reprendre la carte.",
+  "en": "The rush delays the attacker too. Delhi therefore keeps its normal plan, skips early scholars and uses its unit production to take back the map.",
+  "tags": [
+   "delhi",
+   "templiers",
+   "rush de lanciers",
+   "archer",
+   "défense"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "UV4Cbyx83ZU",
+  "channel": "7dPlanet",
+  "kind": "reflex",
+  "title": "Delhi : cavalerie adverse supérieure, ajouter des lanciers",
+  "context": "Sultanat de Delhi contre Ottomans, âge II, mars 2026",
+  "steps": [],
+  "fr": "Quand l'adversaire sort une cavalerie meilleure que les pillards ghazi, comme les sipahis, ajouter tout de suite une caserne et des lanciers. Pillards et archers seuls ne suffisent pas.",
+  "en": "When the opponent fields better cavalry than Ghazi Raiders, such as Sipahi, add a barracks and spearmen at once. Raiders and archers alone are not enough.",
+  "tags": [
+   "delhi",
+   "ottomans",
+   "sipahi",
+   "lancier",
+   "composition"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "UV4Cbyx83ZU",
+  "channel": "7dPlanet",
+  "kind": "tip",
+  "title": "Delhi : prendre les sites sacrés un par un",
+  "context": "Sultanat de Delhi, âge II, mars 2026",
+  "steps": [],
+  "fr": "Envoyer des érudits sur les trois sites à la fois les fait souvent tuer. Sécuriser un site avec l'armée, puis le suivant ; dès le premier acquis, retirer des villageois de l'or, car un site équivaut à environ trois villageois sur l'or.",
+  "en": "Sending scholars to all three sites at once often gets them killed. Secure one site with the army, then the next; once the first is yours, pull villagers off gold, as a site equals about three gold villagers.",
+  "tags": [
+   "delhi",
+   "site sacré",
+   "érudit",
+   "or"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "UV4Cbyx83ZU",
+  "channel": "7dPlanet",
+  "kind": "reflex",
+  "title": "Delhi : l'adversaire passe à l'âge III, prendre les trois sites",
+  "context": "Sultanat de Delhi contre Ottomans, âge II, mars 2026",
+  "steps": [],
+  "fr": "Quand l'adversaire a peu d'unités et part à l'âge III, envoyer les érudits sur les deux autres sites sacrés : les trois rapportent 375 d'or par minute. Continuer à produire, battre son armée, puis passer l'âge deux ou trois minutes après lui.",
+  "en": "When the opponent has few units and heads to Castle, send scholars to the other two sacred sites: all three give 375 gold per minute. Keep producing, beat their army, then age up two or three minutes later.",
+  "tags": [
+   "delhi",
+   "site sacré",
+   "ottomans",
+   "âge III"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "UV4Cbyx83ZU",
+  "channel": "7dPlanet",
+  "kind": "plan",
+  "title": "Delhi : transition vers les éléphants à l'âge III",
+  "context": "Sultanat de Delhi contre Ottomans, âge III, mars 2026",
+  "steps": [
+   "Rapporter deux groupes de cerfs avec les éclaireurs professionnels avant de passer l'âge",
+   "Prendre la Maison du savoir et viser au moins 10 érudits à l'arrivée",
+   "Placer les érudits près des reliques avant la fin du passage d'âge",
+   "Mettre un érudit dans l'écurie : l'éléphant sort en 30 secondes au lieu d'une minute",
+   "Ajouter des champs de tir et jouer éléphants et archers, avec quelques arbalétriers et hommes d'armes",
+   "Récolter de la pierre pour un donjon et y rechercher aussitôt la Forteresse villageoise",
+   "Attendre quatre ou cinq éléphants avant la grande bataille et harceler avec les pillards conservés"
+  ],
+  "fr": "Avec ses reliques, ses érudits et une économie nourrie par la chasse, Delhi peut aligner éléphants et tireurs. Il faut temporiser jusqu'à quatre ou cinq éléphants et raider avec la cavalerie pendant le combat principal.",
+  "en": "With relics, scholars and a hunt-fed economy, Delhi can field elephants and ranged units. Stall until four or five elephants are out and raid with cavalry during the main fight.",
+  "tags": [
+   "delhi",
+   "éléphant",
+   "maison du savoir",
+   "relique",
+   "donjon"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "UV4Cbyx83ZU",
+  "channel": "7dPlanet",
+  "kind": "tip",
+  "title": "Delhi : lanciers devant, pillards en retrait",
+  "context": "Sultanat de Delhi contre Ottomans, âge II, mars 2026",
+  "steps": [],
+  "fr": "Quand les lanciers adverses chargent, reculer les pillards ghazi et avancer ses propres lanciers pour encaisser, pendant que les archers tirent. Renvoyer les pillards une fois les lanciers ennemis morts.",
+  "en": "When enemy spearmen charge, pull the Ghazi Raiders back and move your own spearmen up to absorb it while archers shoot. Send the raiders back in once the enemy spears are dead.",
+  "tags": [
+   "delhi",
+   "micro",
+   "lancier",
+   "pillard ghazi",
+   "archer"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "UV4Cbyx83ZU",
+  "channel": "7dPlanet",
+  "kind": "tip",
+  "title": "Des portes pour absorber les attaques",
+  "context": "Général, mars 2026",
+  "steps": [],
+  "fr": "Une armée en attaque-déplacement vise les portes presque comme des unités. Poser des murs et des portes au milieu de la carte détourne donc une partie des dégâts et donne du temps à l'armée.",
+  "en": "An attack-moving army targets gates almost like units. Placing walls and gates in the middle of the map therefore diverts some damage and buys time for your army.",
+  "tags": [
+   "mur",
+   "porte",
+   "micro",
+   "contrôle de carte"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "sEClXpeeAy0",
+  "channel": "BeastyqtSC2",
+  "kind": "build",
+  "title": "Lancastre : un manoir puis masse d'unités à l'âge II",
+  "context": "Maison de Lancastre, âges I et II, janv. 2026",
+  "steps": [
+   "Mettre 6 villageois aux moutons, 3 à l'or, puis revenir à la nourriture",
+   "Passer l'âge avec les villageois de l'or en choisissant l'Abbaye des rois, plutôt vers l'avant de la base",
+   "Garder environ 4 villageois à la nourriture, en mettre 3 à la pierre et les suivants aux arbres isolés",
+   "À 100 de pierre, basculer ces trois villageois au bois",
+   "Vers 3 min 50, poser le manoir sans construire de deuxième maison : il augmente aussi la population",
+   "Renvoyer les bâtisseurs de l'abbaye à l'or et produire les seigneurs",
+   "Monter à 10 à 13 villageois au bois, ajouter deux ou trois bâtiments militaires, puis rallier à la nourriture"
+  ],
+  "fr": "L'objectif est d'obtenir le manoir le plus tôt possible, sans deuxième maison ni camp de bûcherons au départ. L'économie finance ensuite quatre seigneurs et une production continue adaptée à l'adversaire.",
+  "en": "The aim is to get the manor as early as possible, skipping the second house and the lumber camp at first. The economy then funds four lords and constant production tailored to the opponent.",
+  "tags": [
+   "lancastre",
+   "manoir",
+   "abbaye des rois",
+   "seigneur",
+   "ouverture"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "sEClXpeeAy0",
+  "channel": "BeastyqtSC2",
+  "kind": "build",
+  "title": "Lancastre : variante avec caserne et trois lanciers",
+  "context": "Maison de Lancastre contre Chinois, âges I et II, janv. 2026",
+  "steps": [
+   "Bâtir la caserne avec un villageois, en mettre deux au bois et rallier à la nourriture",
+   "Produire trois lanciers et chasser l'adversaire de son or",
+   "Couper 50 de bois pour le camp de mineurs et mettre 4 villageois à l'or",
+   "Passer l'âge vers 3 min 05 avec ces quatre villageois",
+   "Envoyer 7 villageois ou plus au bois, bâtir une deuxième maison, puis un camp de mineurs pour la pierre et un camp de bûcherons",
+   "Poser le manoir et reprendre le plan normal en gardant les lanciers en vie"
+  ],
+  "fr": "Trois lanciers suffisent à gêner l'or ou la pierre sans trop retarder l'âge II. Contrairement à la version sans caserne, il faut ici une deuxième maison et un camp de bûcherons avant le manoir.",
+  "en": "Three spearmen are enough to disrupt gold or stone without delaying Feudal much. Unlike the version without barracks, this one needs a second house and a lumber camp before the manor.",
+  "tags": [
+   "lancastre",
+   "chinois",
+   "rush de lanciers",
+   "manoir",
+   "caserne"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "sEClXpeeAy0",
+  "channel": "BeastyqtSC2",
+  "kind": "reflex",
+  "title": "Lancastre : choisir ses bâtiments selon la réponse adverse",
+  "context": "Maison de Lancastre, âge II, janv. 2026",
+  "steps": [],
+  "fr": "Les seigneurs obligent l'adversaire à répondre. S'il sort de la cavalerie, faire des lanciers ; s'il sort des archers, des hobelars ; s'il ajoute des lanciers, des yeomen.",
+  "en": "Lords force the opponent to respond. If they make cavalry, build spearmen; if they make archers, hobelars; if they add spearmen, yeomen.",
+  "tags": [
+   "lancastre",
+   "seigneur",
+   "hobelar",
+   "yeoman",
+   "composition"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "sEClXpeeAy0",
+  "channel": "BeastyqtSC2",
+  "kind": "tip",
+  "title": "Lancastre : où placer le manoir",
+  "context": "Maison de Lancastre, âge II, janv. 2026",
+  "steps": [],
+  "fr": "Choisir l'endroit qui couvre le plus de ressources, notamment le bois et la nourriture, et préférer l'arrière de la base. Un manoir trop avancé sera exposé, surtout quand les fermes arriveront.",
+  "en": "Pick the spot covering the most resources, especially wood and food, and prefer the back of the base. A forward manor will be exposed, especially once farms come in.",
+  "tags": [
+   "lancastre",
+   "manoir",
+   "placement",
+   "économie"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "sEClXpeeAy0",
+  "channel": "BeastyqtSC2",
+  "kind": "counter",
+  "title": "Lancastre contre Delhi : tenir la carte et affamer",
+  "context": "Maison de Lancastre contre Sultanat de Delhi, âges II et III, janv. 2026",
+  "steps": [
+   "Sans rush de lanciers à l'âge I, commencer l'âge II par une caserne, car Delhi sort en général des pillards ghazi, puis ajouter des hobelars contre les archers",
+   "Empêcher la prise des sites sacrés avec l'infanterie et harceler avec les hobelars",
+   "Chasser les villageois des cerfs sans poursuivre sous le centre-ville",
+   "Attendre que Delhi manque de nourriture et doive sortir",
+   "Passer à l'âge III avec la Tour blanche, placée sur le manoir, le bois et l'or",
+   "Améliorer les lanciers et produire gardes du comte et chevaliers"
+  ],
+  "fr": "Sans sites sacrés ni chasse, Delhi s'étouffe. Lancastre n'a pas besoin d'attaquer sous le centre-ville : le contrôle de la carte lui permet de passer l'âge et de revenir avec de meilleures unités.",
+  "en": "Without sacred sites or hunt, Delhi starves. Lancaster need not dive the town center: map control lets it age up and return with better units.",
+  "tags": [
+   "lancastre",
+   "delhi",
+   "site sacré",
+   "tour blanche",
+   "hobelar"
+  ],
+  "level": "high",
+  "verif": "corrige"
+ },
+ {
+  "video": "sEClXpeeAy0",
+  "channel": "BeastyqtSC2",
+  "kind": "tip",
+  "title": "Lancastre : ramener les blessés à l'abbaye",
+  "context": "Maison de Lancastre, âge II, janv. 2026",
+  "steps": [],
+  "fr": "Renvoyer les unités presque mortes se soigner à l'Abbaye des rois plutôt que de les perdre. Quelques échanges suivis de soins finissent par créer un gros écart de valeur.",
+  "en": "Send nearly dead units back to heal at the Abbey of Kings instead of losing them. A few trades followed by healing build up a large value lead.",
+  "tags": [
+   "lancastre",
+   "abbaye des rois",
+   "soin",
+   "micro"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "sEClXpeeAy0",
+  "channel": "BeastyqtSC2",
+  "kind": "tip",
+  "title": "Quand améliorer une unité à l'âge III",
+  "context": "Général, janv. 2026",
+  "steps": [],
+  "fr": "Payer l'amélioration vétéran si l'on a déjà beaucoup de cette unité et si l'on compte continuer à la produire. Pour une unité que l'on va abandonner, l'argent est souvent mieux placé ailleurs.",
+  "en": "Pay for the veteran upgrade if you already have many of that unit and plan to keep making it. For a unit you are about to drop, the money is often better spent elsewhere.",
+  "tags": [
+   "amélioration",
+   "vétéran",
+   "âge III",
+   "économie"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "XWHfruGPIrM",
+  "channel": "Valdy",
+  "kind": "build",
+  "title": "Lancastre : plongée à 9 minutes avec les hobelars",
+  "context": "Maison de Lancastre, âge II, janv. 2026",
+  "steps": [
+   "Mettre 6 villageois à la nourriture, dont un bâtit la première maison, 3 à l'or, puis rallier à la nourriture",
+   "Passer l'âge avec les trois de l'or et l'Abbaye des rois, puis mettre trois villageois à la pierre et les suivants au bois",
+   "Poser le manoir près du bois et des moutons, sans deuxième maison ni camp de bûcherons",
+   "Construire deux écuries, puis un champ de tir ou une caserne selon l'adversaire",
+   "Produire quatre seigneurs et 15 à 20 hobelars, avec environ 6 villageois à l'or",
+   "Bâtir la forge à temps pour finir l'armure à distance vers 9 minutes",
+   "Plonger alors sur les villageois, revenir se soigner à l'abbaye, puis lancer une seconde plongée vers 11 minutes"
+  ],
+  "fr": "Le plan vise un moment précis : quatre seigneurs, une masse de hobelars et l'armure à distance vers 8 à 9 minutes. L'armée encaisse alors les flèches du centre-ville et tue des villageois.",
+  "en": "The plan targets a precise moment: four lords, a mass of hobelars and ranged armor around 8 to 9 minutes. The army can then soak town center arrows and kill villagers.",
+  "tags": [
+   "lancastre",
+   "hobelar",
+   "timing",
+   "armure à distance",
+   "manoir"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "XWHfruGPIrM",
+  "channel": "Valdy",
+  "kind": "tip",
+  "title": "Lancastre : gagner avant la fin de la nourriture facile",
+  "context": "Maison de Lancastre, âge II, janv. 2026",
+  "steps": [],
+  "fr": "Lancastre faiblit quand les moutons, la chasse et les baies sont épuisés, car le passage aux fermes casse le rythme. Récolter d'abord les moutons et la chasse, et chercher l'avantage décisif avant ce moment.",
+  "en": "Lancaster weakens once sheep, hunt and berries run out, because moving to farms breaks its tempo. Gather sheep and hunt first and look for a decisive lead before then.",
+  "tags": [
+   "lancastre",
+   "nourriture",
+   "ferme",
+   "tempo"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "XWHfruGPIrM",
+  "channel": "Valdy",
+  "kind": "counter",
+  "title": "Lancastre contre Mongols et keshigs",
+  "context": "Maison de Lancastre contre Mongols, âge II, janv. 2026",
+  "steps": [
+   "Bloquer avec l'éclaireur l'emplacement de l'écurie près de l'ovoo",
+   "Produire les quatre seigneurs, puis une caserne et des lanciers, car les hobelars font très peu de dégâts au corps à corps",
+   "Continuer à gêner les constructions avec les seigneurs, très résistants",
+   "Ajouter une écurie, puis monter à deux casernes et deux écuries",
+   "Prendre la forge et l'armure à distance, puis frapper quand l'adversaire tente l'âge III"
+  ],
+  "fr": "Les keshigs battent les hobelars : il faut d'abord des lanciers. Gêner l'écurie près de l'ovoo prive le Mongol de sa double production payée en pierre.",
+  "en": "Keshiks beat hobelars, so spearmen must come first. Disrupting the stable near the ovoo denies the Mongol its stone-paid double production.",
+  "tags": [
+   "lancastre",
+   "mongols",
+   "keshig",
+   "ovoo",
+   "lancier"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "XWHfruGPIrM",
+  "channel": "Valdy",
+  "kind": "build",
+  "title": "Lancastre : rush de deux lanciers à l'âge I",
+  "context": "Maison de Lancastre, âge I, janv. 2026",
+  "steps": [
+   "Mettre deux villageois au bois et deux à la caserne, le reste aux moutons",
+   "Une fois la caserne finie, un bâtisseur fait une maison et l'autre va aux moutons",
+   "Envoyer l'éclaireur repérer l'or ou la ressource exposée de l'adversaire",
+   "Produire deux lanciers et frapper cette ressource",
+   "Récolter juste assez de bois pour la maison et le camp de mineurs, puis mettre trois villageois à l'or",
+   "Passer l'âge avec environ 45 secondes de retard et reprendre le plan manoir"
+  ],
+  "fr": "Grâce aux moutons récoltés plus vite, ce rush coûte peu. Il vaut surtout contre les civilisations qui passent vite à l'âge III ou qui ont besoin de pierre pour un second centre-ville.",
+  "en": "Thanks to faster sheep gathering, this rush costs little. It is best against fast castle civs or those needing stone for a second town center.",
+  "tags": [
+   "lancastre",
+   "rush de lanciers",
+   "or",
+   "âge I"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "XWHfruGPIrM",
+  "channel": "Valdy",
+  "kind": "build",
+  "title": "Lancastre : rush de tour avec cinq lanciers",
+  "context": "Maison de Lancastre, âge I, janv. 2026",
+  "steps": [
+   "Envoyer un villageois avec le premier lancier",
+   "Garder environ 6 villageois aux moutons et rallier les suivants au bois",
+   "Produire trois à cinq lanciers et une maison supplémentaire",
+   "Bâtir la tour à portée de la ressource visée, puis rallier à la nourriture et mettre trois ou quatre villageois à l'or",
+   "Passer l'âge avec les villageois de l'or",
+   "Récolter au moins 250 de pierre pour le manoir et l'amélioration de la tour"
+  ],
+  "fr": "La tour se justifie rarement : seulement si l'adversaire a plusieurs ressources groupées et atteignables. Elle demande plus de bois et ralentit la production d'unités ensuite.",
+  "en": "The tower is rarely worth it: only if the opponent has several reachable resources clustered together. It needs more wood and slows later unit production.",
+  "tags": [
+   "lancastre",
+   "rush de tour",
+   "lancier",
+   "pierre"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "XWHfruGPIrM",
+  "channel": "Valdy",
+  "kind": "tip",
+  "title": "Lancastre : Tour blanche ou King's College",
+  "context": "Maison de Lancastre, âge III, janv. 2026",
+  "steps": [],
+  "fr": "La Tour blanche est le choix sûr et donne trois gardes du comte. Le King's College convient si l'on contrôle déjà la partie avec beaucoup de hobelars à améliorer ; prévoir alors assez d'écuries pour les chevaliers et un monastère pour les reliques.",
+  "en": "The White Tower is the safe pick and gives three Earl's Guards. King's College fits when you already have military control and many hobelars to upgrade; then plan enough stables for knights and a monastery for relics.",
+  "tags": [
+   "lancastre",
+   "tour blanche",
+   "king's college",
+   "âge III"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "nzhwmqM8XwI",
+  "channel": "Marinelord",
+  "kind": "build",
+  "title": "Lancastre : rush de deux lanciers puis manoir",
+  "context": "Maison de Lancastre, âges I et II, après la refonte des manoirs, févr. 2026",
+  "steps": [
+   "Tout le monde aux moutons, puis deux villageois au bois et un à la caserne, qui bâtit ensuite une maison",
+   "Produire exactement deux lanciers et les envoyer sur l'or adverse",
+   "Mettre quatre villageois à l'or, puis passer l'âge avec eux et l'Abbaye des rois",
+   "Laisser trois villageois aux moutons et envoyer le reste au bois, avec deux villageois à la pierre",
+   "Récolter 200 de pierre d'un coup pour préparer deux manoirs",
+   "Bâtir l'écurie, puis le premier manoir près des moutons, du bois et si possible de l'or",
+   "Produire les quatre seigneurs, puis les unités adaptées à l'adversaire"
+  ],
+  "fr": "Depuis la refonte, un manoir rapporte surtout avec des villageois dans sa zone. Deux lanciers gênent l'or adverse pendant que Lancastre installe son premier manoir et prévoit déjà le second.",
+  "en": "Since the rework, a manor mostly pays when villagers stand in its area. Two spearmen disrupt enemy gold while Lancaster sets up its first manor and already plans the second.",
+  "tags": [
+   "lancastre",
+   "rush de lanciers",
+   "manoir",
+   "abbaye des rois",
+   "seigneur"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "nzhwmqM8XwI",
+  "channel": "Marinelord",
+  "kind": "tip",
+  "title": "Rush de lanciers : empêcher l'or suffit",
+  "context": "Maison de Lancastre, âge I, févr. 2026",
+  "steps": [],
+  "fr": "Le but n'est pas de tuer des villageois mais de les empêcher de récolter l'or. Frapper le camp de mineurs, garder les lanciers en vie et les soigner plus tard à l'abbaye.",
+  "en": "The goal is not to kill villagers but to stop them mining gold. Hit the mining camp, keep the spearmen alive and heal them later at the abbey.",
+  "tags": [
+   "lancastre",
+   "rush de lanciers",
+   "or",
+   "harcèlement"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "nzhwmqM8XwI",
+  "channel": "Marinelord",
+  "kind": "tip",
+  "title": "Trouver l'or adverse par élimination",
+  "context": "Général, févr. 2026",
+  "steps": [],
+  "fr": "L'or de départ se trouve toujours dans un rayon autour du centre-ville. Si l'éclaireur a déjà vu un côté vide, envoyer les lanciers contourner l'autre côté, hors de portée du centre-ville, et laisser l'éclaireur chercher des moutons.",
+  "en": "Starting gold always lies within a radius of the town center. If the scout has already seen one side empty, send the spearmen around the other side, out of town center range, and let the scout look for sheep.",
+  "tags": [
+   "éclaireur",
+   "or",
+   "rush de lanciers",
+   "repérage"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "nzhwmqM8XwI",
+  "channel": "Marinelord",
+  "kind": "plan",
+  "title": "Lancastre : pression continue à l'âge II sans plonger",
+  "context": "Maison de Lancastre, âges II et III, févr. 2026",
+  "steps": [
+   "Avancer avec les seigneurs et l'armée, regarder si l'adversaire peut tenir, reculer s'il le peut",
+   "Répondre à la cavalerie par des lanciers et ajouter hobelars ou yeomen selon ses unités",
+   "Poser le second manoir près de la chasse ou du sanglier, derrière un mur",
+   "Garder environ une douzaine de villageois au bois et cinq bâtiments militaires",
+   "Frapper l'or et la nourriture pour retarder son âge III",
+   "Attaquer fort avec l'armure à distance quand il passe l'âge, puis prendre la Tour blanche"
+  ],
+  "fr": "C'est une attaque de longue durée : les seigneurs deviennent plus rentables à mesure que l'armée grandit. La pression sert à bloquer l'âge III adverse pendant que deux ou trois manoirs installent l'économie.",
+  "en": "This is a long-term attack: lords become more valuable as the army grows. The pressure blocks the opponent's Castle Age while two or three manors set up the economy.",
+  "tags": [
+   "lancastre",
+   "pression",
+   "manoir",
+   "tour blanche",
+   "seigneur"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "nzhwmqM8XwI",
+  "channel": "Marinelord",
+  "kind": "tip",
+  "title": "Hobelars : prendre l'attaque au corps à corps",
+  "context": "Maison de Lancastre, âge II, févr. 2026",
+  "steps": [],
+  "fr": "Les hobelars frappent vite mais faiblement, donc chaque point d'attaque au corps à corps compte beaucoup. Avec cette unité, cette amélioration de forge mérite d'être prise, en plus de celles des flèches.",
+  "en": "Hobelars hit fast but weakly, so each point of melee attack matters a lot. With this unit, that blacksmith upgrade is worth taking alongside the arrow ones.",
+  "tags": [
+   "lancastre",
+   "hobelar",
+   "forge",
+   "attaque"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "nzhwmqM8XwI",
+  "channel": "Marinelord",
+  "kind": "tip",
+  "title": "Une porte pour sauver ses villageois",
+  "context": "Général, févr. 2026",
+  "steps": [],
+  "fr": "Sur une zone de chasse exposée, un petit mur avec une porte suffit : les villageois passent de l'autre côté quand un raid arrive et attendent les renforts, sans devoir faire tout le tour.",
+  "en": "On an exposed hunting spot, a short wall with a gate is enough: villagers slip to the other side when a raid comes and wait for reinforcements without walking all the way around.",
+  "tags": [
+   "porte",
+   "mur",
+   "raid",
+   "villageois"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "nzhwmqM8XwI",
+  "channel": "Marinelord",
+  "kind": "tip",
+  "title": "Contre qui éviter le rush de lanciers de Lancastre",
+  "context": "Maison de Lancastre, âge I, févr. 2026",
+  "steps": [],
+  "fr": "Le rush est déconseillé contre les Anglais et en miroir, car ils le défendent bien. Contre les Rus, viser les cabanes de chasse ; contre la Horde d'or, viser l'ovoo et ajouter des lanciers si l'adversaire ne réagit pas.",
+  "en": "The rush is not advised against English or in the mirror, as they defend it well. Against Rus, target hunting cabins; against Golden Horde, target the ovoo and add spearmen if the opponent does not react.",
+  "tags": [
+   "lancastre",
+   "anglais",
+   "rus",
+   "horde d'or",
+   "rush de lanciers"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "-dIesPoxBYc",
+  "channel": "RTSPapercut",
+  "kind": "build",
+  "title": "Lancastre : rush à l'âge I avec tour sur l'or",
+  "context": "Maison de Lancastre, âge I, avr. 2026",
+  "steps": [
+   "Envoyer tous les villageois à la nourriture et l'éclaireur droit vers la base adverse",
+   "Mettre deux villageois aux arbres isolés ; un autre bâtit la caserne puis une maison, aidé par le premier villageois produit",
+   "Rallier jusqu'à 6 à la nourriture, puis 5 au bois, puis de nouveau à la nourriture",
+   "Au troisième lancier, envoyer un villageois bâtir une tour sur l'or adverse",
+   "Chasser les mineurs et brûler le camp sans poursuivre sous le centre-ville",
+   "Laisser le villageois dans la tour pour la réparer",
+   "Si l'adversaire ne réagit pas, arrêter les lanciers, bâtir maison et camp de mineurs, mettre les 5 du bois à l'or et passer l'âge à 4 à 6 villageois"
+  ],
+  "fr": "Les moutons en plus et récoltés plus vite rendent ce rush peu coûteux pour Lancastre. Il doit rendre l'adversaire défensif, sinon la suite vers l'âge III devient impossible.",
+  "en": "Extra, faster-gathered sheep make this rush cheap for Lancaster. It must put the opponent on the defensive, otherwise the follow-up to Castle Age becomes impossible.",
+  "tags": [
+   "lancastre",
+   "rush de tour",
+   "lancier",
+   "or",
+   "âge I"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "-dIesPoxBYc",
+  "channel": "RTSPapercut",
+  "kind": "plan",
+  "title": "Lancastre : feinte à l'âge II puis âge III rapide",
+  "context": "Maison de Lancastre, âges II et III, avr. 2026",
+  "steps": [
+   "Pendant le passage à l'âge II, garder 4 villageois à la nourriture, 2 à la pierre et le reste au bois",
+   "Poser un manoir près du bois ; améliorer d'abord la tour si l'adversaire vient la détruire",
+   "Sortir un à trois hobelars avec le seigneur gratuit pour faire croire à une grosse attaque",
+   "Si l'adversaire ajoute un centre-ville, sauter les hobelars et foncer à l'âge III",
+   "Mettre les villageois à la nourriture et à l'or, puis bâtir la Tour blanche sur ces ressources",
+   "Attaquer avec les trois gardes du comte, les seigneurs et quelques chevaliers",
+   "Pendant ce temps, prendre les reliques et les sites sacrés avec deux monastères près de la Tour blanche"
+  ],
+  "fr": "L'adversaire fabrique trop d'unités en croyant à une attaque totale, tandis que Lancastre passe à l'âge III. Les reliques et la Tour blanche permettent ensuite d'ajouter un second centre-ville et des manoirs en sécurité.",
+  "en": "The opponent overbuilds units expecting an all-in while Lancaster reaches Castle Age. Relics and the White Tower then allow a second town center and manors in safety.",
+  "tags": [
+   "lancastre",
+   "tour blanche",
+   "garde du comte",
+   "relique",
+   "feinte"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "-dIesPoxBYc",
+  "channel": "RTSPapercut",
+  "kind": "tip",
+  "title": "Adapter le rush de Lancastre à la civilisation adverse",
+  "context": "Maison de Lancastre, âge I, avr. 2026",
+  "steps": [],
+  "fr": "Byzantins : tour sur les baies. Sengoku : tour sur l'or le plus proche. Rus : tour sur un bois exposé, ou brûler la cabane de chasse si elle est hors de portée du centre-ville. Anglais : pas de rush ; Tughlaq : quelques lanciers au plus, sans tour.",
+  "en": "Byzantines: tower the berries. Sengoku: tower the closest gold. Rus: tower an exposed woodline, or burn the hunting cabin if it is out of town center range. English: no rush; Tughlaq: a few spearmen at most, no tower.",
+  "tags": [
+   "lancastre",
+   "byzantins",
+   "sengoku",
+   "rus",
+   "rush de tour"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "-dIesPoxBYc",
+  "channel": "RTSPapercut",
+  "kind": "reflex",
+  "title": "Des villageois sortent pour arrêter la tour",
+  "context": "Maison de Lancastre, âge I, avr. 2026",
+  "steps": [],
+  "fr": "Si l'adversaire envoie des villageois contre la tour, annuler le chantier, reculer, viser les villageois avec les lanciers puis recommencer. S'ils sont très nombreux, fuir avec tout : leur temps perdu est déjà un gain.",
+  "en": "If the opponent sends villagers against the tower, cancel it, back off, target villagers with the spearmen, then start again. If there are many, run with everything: their idle time is already a gain.",
+  "tags": [
+   "lancastre",
+   "rush de tour",
+   "villageois",
+   "lancier"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "-dIesPoxBYc",
+  "channel": "RTSPapercut",
+  "kind": "reflex",
+  "title": "L'adversaire ouvre aussi avec une caserne",
+  "context": "Maison de Lancastre, âge I, avr. 2026",
+  "steps": [],
+  "fr": "Accepter le duel de lanciers et continuer d'en produire, en alternant nourriture et bois : l'économie de moutons de Lancastre tient plus longtemps. Dès que 50 de bois sont en trop, partir à l'or pour passer l'âge.",
+  "en": "Accept the spearman duel and keep producing, alternating food and wood: Lancaster's sheep economy lasts longer. As soon as 50 wood is spare, take gold to age up.",
+  "tags": [
+   "lancastre",
+   "caserne",
+   "lancier",
+   "mouton"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "-dIesPoxBYc",
+  "channel": "RTSPapercut",
+  "kind": "tip",
+  "title": "Lancastre en fin de partie : infanterie, siège et yeomen",
+  "context": "Maison de Lancastre, âges III et IV, avr. 2026",
+  "steps": [],
+  "fr": "Les chevaliers servent surtout à raider au début de l'âge III. S'appuyer ensuite sur l'infanterie et le siège, puis en fin d'âge IV sur yeomen, lanciers et gardes du comte améliorés, nourris par des fermes autour des manoirs.",
+  "en": "Knights mainly serve for raids in early Castle Age. Then lean on infantry and siege, and in late Imperial on upgraded yeomen, spearmen and Earl's Guards, fed by farms around manors.",
+  "tags": [
+   "lancastre",
+   "yeoman",
+   "garde du comte",
+   "siège",
+   "fin de partie"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "VjxcgSuINKE",
+  "channel": "SwaggyProfessor",
+  "kind": "build",
+  "title": "Lancastre : un manoir et trois centres-villes",
+  "context": "Maison de Lancastre, âges I à III, janv. 2026",
+  "steps": [
+   "Tous les villageois aux moutons ; les trois premiers produits vont à l'or, dont un bâtit une maison",
+   "Passer l'âge vers 2 min 10 avec les trois de l'or ; mettre cinq villageois à la pierre, trois aux moutons et le reste à un camp de bûcherons",
+   "Poser le manoir pour couvrir l'or et les moutons, sans nouvelle maison",
+   "Manoir fini, envoyer les bûcherons sur les arbres isolés dans sa zone",
+   "Bâtir le deuxième centre-ville avec environ 8 villageois, si possible sur l'or, puis les mettre à l'or",
+   "Peu après 7 minutes, lancer le troisième centre-ville près du premier",
+   "Garder 8 à 10 villageois à l'or et le reste aux moutons, sous le manoir",
+   "Juste avant 9 minutes, bâtir la Tour blanche avec 14 villageois ou plus"
+  ],
+  "fr": "Près de 40 villageois sous un seul manoir rapportent environ 190 de nourriture et 90 de bois par minute. Sans pression adverse, l'âge III arrive vers 9 min 30 malgré trois centres-villes.",
+  "en": "Around 40 villagers under a single manor yield about 190 food and 90 wood per minute. Left alone, Castle Age arrives around 9:30 despite three town centers.",
+  "tags": [
+   "lancastre",
+   "manoir",
+   "centre-ville",
+   "tour blanche",
+   "boom"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "VjxcgSuINKE",
+  "channel": "SwaggyProfessor",
+  "kind": "tip",
+  "title": "Triple centre-ville Lancastre : quel monument à l'âge II",
+  "context": "Maison de Lancastre, âge II, janv. 2026",
+  "steps": [],
+  "fr": "Face à une civilisation agressive comme la Horde d'or ou les Français, prendre le Château de Lancastre pour protéger l'or ou la pierre. Sinon, l'Abbaye des rois convient et soignera les unités plus tard.",
+  "en": "Against an aggressive civ such as Golden Horde or French, take Lancaster Castle to protect gold or stone. Otherwise the Abbey of Kings works and will heal units later.",
+  "tags": [
+   "lancastre",
+   "château de lancastre",
+   "abbaye des rois",
+   "horde d'or",
+   "français"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "VjxcgSuINKE",
+  "channel": "SwaggyProfessor",
+  "kind": "reflex",
+  "title": "Triple centre-ville Lancastre : attaque de cavalerie en vue",
+  "context": "Maison de Lancastre, âge II, janv. 2026",
+  "steps": [],
+  "fr": "Si une grosse attaque de cavalerie se prépare, mettre la plupart des villageois au bois et bâtir des casernes pour des lanciers. Laisser les reliques à l'adversaire : le boom vaut plus, sauf contre le Saint-Empire ou l'Ordre du Dragon.",
+  "en": "If a big cavalry attack is coming, move most villagers to wood and build barracks for spearmen. Let the opponent have the relics: the boom is worth more, except against the Holy Roman Empire or Order of the Dragon.",
+  "tags": [
+   "lancastre",
+   "cavalerie",
+   "lancier",
+   "relique",
+   "défense"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "VjxcgSuINKE",
+  "channel": "SwaggyProfessor",
+  "kind": "plan",
+  "title": "Lancastre : la suite du triple centre-ville à l'âge III",
+  "context": "Maison de Lancastre, âge III, janv. 2026",
+  "steps": [
+   "Renvoyer les bâtisseurs de la Tour blanche à la nourriture et dépenser le bois en casernes",
+   "Produire des gardes du comte sans arrêt et soigner les blessés à l'abbaye",
+   "Utiliser l'or en trop pour les améliorations économiques et de forge",
+   "Bâtir peu à peu des fermes autour du premier manoir",
+   "Sortir avec l'armée pour prendre cerfs et baies avant de manquer de nourriture",
+   "Reprendre de la pierre pour d'autres manoirs, puis ajouter yeomen, arbalétriers et lanciers",
+   "Harceler plusieurs endroits à la fois"
+  ],
+  "fr": "Le point critique est la nourriture, qui s'épuise peu après l'âge III. Une armée de gardes du comte doit ouvrir l'accès aux ressources extérieures pendant que les fermes se mettent en place.",
+  "en": "The critical point is food, which runs out soon after Castle Age. An Earl's Guard army must open access to outer resources while farms are set up.",
+  "tags": [
+   "lancastre",
+   "garde du comte",
+   "ferme",
+   "manoir",
+   "nourriture"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "VjxcgSuINKE",
+  "channel": "SwaggyProfessor",
+  "kind": "counter",
+  "title": "Battre le triple centre-ville de Lancastre",
+  "context": "Général contre Maison de Lancastre, âges II et III, janv. 2026",
+  "steps": [
+   "Avec une civilisation de boom comme les Abbassides, prendre autant ou plus de centres-villes",
+   "Avec les Maliens, rester à un centre-ville, finir le boom de vaches, passer à l'âge III et enfermer Lancastre",
+   "Avec une civilisation agressive, sortir vite de la cavalerie et frapper la pierre, l'or ou le bois : il ne peut pas défendre les trois",
+   "Continuer sur la pierre, qu'il récolte jusque vers 7 minutes",
+   "À l'âge III, lui interdire cerfs et baies et attaquer quand sa nourriture s'épuise"
+  ],
+  "fr": "Ce boom a deux faiblesses : il doit récolter pierre, or et bois en même temps au début, puis il manque vite de nourriture. Frapper l'un de ces deux moments.",
+  "en": "This boom has two weaknesses: it must gather stone, gold and wood at once early on, then it quickly runs short of food. Strike at either moment.",
+  "tags": [
+   "lancastre",
+   "centre-ville",
+   "abbassides",
+   "maliens",
+   "nourriture"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "VjxcgSuINKE",
+  "channel": "SwaggyProfessor",
+  "kind": "counter",
+  "title": "Lancastre contre riddari macédoniens",
+  "context": "Maison de Lancastre contre Dynastie macédonienne, âges III et IV, janv. 2026",
+  "steps": [
+   "Attirer le combat sous la Tour blanche et les centres-villes",
+   "Mêler lanciers et beaucoup d'arbalétriers contre les riddari et la garde varègue",
+   "Ajouter des hobelars pour atteindre archers et arbalétriers à l'arrière",
+   "Raider plusieurs endroits avec des lanciers ou des hobelars pour détourner l'armée adverse",
+   "Prévoir du siège contre la Tour de la Corne d'or, trop solide pour des lanciers seuls"
+  ],
+  "fr": "Les lanciers seuls ne suffisent plus quand des archers soutiennent les riddari. Arbalétriers devant les défenses, hobelars sur l'arrière et raids multiples font basculer la partie.",
+  "en": "Spearmen alone no longer suffice once archers support the riddari. Crossbowmen near defences, hobelars on the backline and multiple raids turn the game.",
+  "tags": [
+   "lancastre",
+   "macédoniens",
+   "riddari",
+   "arbalétrier",
+   "hobelar"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "iGvyzvHic5E",
+  "channel": "TeamRespawn",
+  "kind": "reflex",
+  "title": "Un adversaire pose un deuxième centre-ville : l'interrompre",
+  "context": "Général, 2c2, âge II, janv. 2026",
+  "steps": [],
+  "fr": "Dès que l'éclaireur voit un second centre-ville en chantier, envoyer les premières unités mobiles tuer ou chasser les bâtisseurs. Repartir avant d'être pris, puis revenir sur l'or ou les baies.",
+  "en": "As soon as the scout sees a second town center going up, send the first mobile units to kill or chase off the builders. Leave before getting caught, then return on gold or berries.",
+  "tags": [
+   "2c2",
+   "centre-ville",
+   "harcèlement",
+   "villageois"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "iGvyzvHic5E",
+  "channel": "TeamRespawn",
+  "kind": "tip",
+  "title": "Lancastre : manoirs, fermes et reliques en longue partie",
+  "context": "Maison de Lancastre, 2c2, âges III et IV, janv. 2026",
+  "steps": [],
+  "fr": "Placer les fermes dans la zone des manoirs et prendre les reliques : ce revenu permet de continuer à produire même avec peu de villageois. Il faut donc défendre manoirs et monastères, que l'adversaire cherchera à détruire.",
+  "en": "Place farms inside manor range and take relics: this income keeps production going even with few villagers. Manors and monasteries must therefore be defended, as the opponent will try to destroy them.",
+  "tags": [
+   "lancastre",
+   "manoir",
+   "ferme",
+   "relique",
+   "2c2"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "iGvyzvHic5E",
+  "channel": "TeamRespawn",
+  "kind": "tip",
+  "title": "Yeomen en masse : prévoir de quoi détruire les bâtiments",
+  "context": "Maison de Lancastre, 2c2, âge III, janv. 2026",
+  "steps": [],
+  "fr": "Une masse de yeomen tue bien les unités mais brûle mal les bâtiments. Avant de pousser une base, ajouter des béliers ou compter sur les unités de mêlée de l'allié, sinon l'adversaire se reconstruit.",
+  "en": "Massed yeomen kill units well but burn buildings poorly. Before pushing a base, add rams or rely on the ally's melee units, otherwise the opponent rebuilds.",
+  "tags": [
+   "lancastre",
+   "yeoman",
+   "bélier",
+   "2c2"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "iGvyzvHic5E",
+  "channel": "TeamRespawn",
+  "kind": "reflex",
+  "title": "Masse d'archers en face : gardes du comte",
+  "context": "Maison de Lancastre, 2c2, âges III et IV, janv. 2026",
+  "steps": [],
+  "fr": "Quand l'adversaire ne produit presque que des archers, passer aux gardes du comte : une quarantaine suffit à balayer son armée. Surveiller l'arrivée de mangonneaux, qui renverse le combat.",
+  "en": "When the opponent makes almost only archers, switch to Earl's Guards: about forty can sweep the army. Watch for mangonels, which turn the fight around.",
+  "tags": [
+   "lancastre",
+   "garde du comte",
+   "archer",
+   "mangonneau",
+   "2c2"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "iGvyzvHic5E",
+  "channel": "TeamRespawn",
+  "kind": "tip",
+  "title": "En 2c2, fermer un côté pour se battre sur un seul front",
+  "context": "Général, 2c2, âges III et IV, janv. 2026",
+  "steps": [],
+  "fr": "Courir sans cesse entre deux attaques use l'armée et laisse la base brûler. Murer tôt un des accès, et pas après les premiers raids, pour que l'allié le plus fort puisse se concentrer sur un seul adversaire.",
+  "en": "Running back and forth between two attacks wears down the army and lets the base burn. Wall one approach early, not after the first raids, so the stronger ally can focus on one opponent.",
+  "tags": [
+   "2c2",
+   "mur",
+   "défense",
+   "front"
+  ],
+  "level": "low",
+  "verif": "ok"
+ }
+]

@@ -1,0 +1,872 @@
+[
+ {
+  "video": "Zzx56-Mi8e8",
+  "channel": "TomVerse",
+  "kind": "build",
+  "title": "Rus : masse d'archers sans miner d'or, avec deux forums",
+  "context": "Rus contre Anglais, âge I-II, 4 contre 4, févr. 2026",
+  "steps": [
+   "Poser une cabane de chasse dès le début pour financer le passage à l'âge II, sans mineur d'or",
+   "Ramasser le plus de moutons possible avec l'éclaireur",
+   "Dès que la nourriture suffit pour monter, laisser 4 villageois aux moutons et envoyer les autres au bois",
+   "Monter avec la Porte dorée et acheter la pierre petit à petit pour un second forum",
+   "Construire vite un avant-poste en bois près des coupeurs pour toucher un bonus de bois à chaque dépôt",
+   "Rechercher la double hache, puis la brouette",
+   "Mettre le bois en trop dans d'autres cabanes de chasse",
+   "Construire au moins 3 archeries et beaucoup de maisons, puis produire des archers sans arrêt"
+  ],
+  "fr": "Une ouverture Rus simple pour les parties en équipe : tout sur le bois et la nourriture, l'or vient des cabanes de chasse. La Porte dorée sert à acheter la pierre d'un second forum pendant que trois archeries tournent.",
+  "en": "A simple Rus team-game opener: everything on wood and food, with gold coming from hunting cabins. The Golden Gate buys the stone for a second town center while three archery ranges keep producing.",
+  "tags": [
+   "rus",
+   "archer",
+   "porte dorée",
+   "cabane de chasse",
+   "deux forums",
+   "4v4"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "Zzx56-Mi8e8",
+  "channel": "TomVerse",
+  "kind": "plan",
+  "title": "Rus : pousser avec une masse d'archers et des béliers",
+  "context": "Rus contre Anglais, âge II, 4 contre 4, févr. 2026",
+  "steps": [
+   "Prendre l'amélioration d'attaque à distance de la forge à chaque âge",
+   "Rechercher l'ingénierie de siège pour construire des béliers sur place",
+   "Tirer d'abord sur les villageois au bois, ressource dont l'Anglais a besoin",
+   "Attaquer avec un allié qui joue des hommes d'armes : ils encaissent pendant que les archers tuent",
+   "Se méfier de la Tour blanche, qui abat les archers en quelques flèches",
+   "Après le premier monument détruit, reconstituer l'armée et les améliorations avant l'assaut final"
+  ],
+  "fr": "Les archers se contrent bien à petit nombre, mais une grosse masse tôt dans la partie fait très mal. Il leur faut des béliers pour les bâtiments et une première ligne, ici les hommes d'armes d'un allié.",
+  "en": "Archers are easy to counter in small numbers, but a large early mass hits very hard. They need rams for buildings and a front line, here an ally's men-at-arms.",
+  "tags": [
+   "rus",
+   "archer",
+   "bélier",
+   "anglais",
+   "tour blanche",
+   "4v4"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "Zzx56-Mi8e8",
+  "channel": "TomVerse",
+  "kind": "tip",
+  "title": "Rus : protéger les coupeurs de bois",
+  "context": "Rus, âge II, 4 contre 4, févr. 2026",
+  "steps": [],
+  "fr": "Quand toute l'économie repose sur le bois, entoure les coupeurs de palissades ou de tours avant de lancer la production d'archers : un seul raid à cet endroit arrête tout le plan.",
+  "en": "When your whole economy rests on wood, surround the woodcutters with walls or towers before ramping up archers: a single raid there stops the entire plan.",
+  "tags": [
+   "rus",
+   "bois",
+   "défense",
+   "raid",
+   "palissade"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "BhVh6HLZmjw",
+  "channel": "Corvinus1",
+  "kind": "build",
+  "title": "Rus en chacun pour soi nomade : ouverture vers deux forums",
+  "context": "Rus, chacun pour soi nomade, âge I-III, avr. 2026 (partiel)",
+  "steps": [
+   "Placer le forum près des baies ou du gibier, puis poser deux cabanes de chasse et une maison",
+   "Sortir des éclaireurs en plus pour explorer et ramasser les moutons, qui rapportent aussi de la prime",
+   "Mettre un villageois dans une ruine oubliée proche pour récolter de la pierre très tôt",
+   "Monter à l'âge II avec 4 villageois, en posant le monument à l'écart du forum",
+   "Avec la pierre gagnée, poser le second forum directement sur un groupe de cerfs, en gardant la place pour des fermes",
+   "Monter vite à l'âge III avec l'Abbaye de la Trinité"
+  ],
+  "fr": "En mode nomade, un villageois dans une ruine oubliée donne assez de pierre pour un second forum précoce. Le poser sur les cerfs évite de rapporter le gibier et prépare un passage rapide à l'âge III.",
+  "en": "In nomad, a villager inside a forgotten ruin yields enough stone for an early second town center. Placing it right on the deer avoids hauling them home and sets up a quick Castle Age.",
+  "tags": [
+   "rus",
+   "nomade",
+   "ffa",
+   "ruine oubliée",
+   "deux forums",
+   "cabane de chasse"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "BhVh6HLZmjw",
+  "channel": "Corvinus1",
+  "kind": "plan",
+  "title": "Rus : archers à cheval et moines guerriers avec l'Abbaye de la Trinité",
+  "context": "Rus, chacun pour soi nomade, âge III-IV, avr. 2026",
+  "steps": [
+   "Choisir l'Abbaye de la Trinité pour des moines guerriers moins chers et leurs améliorations uniques",
+   "Produire des archers à cheval et prendre leurs améliorations de dégâts et de portée",
+   "Garder des moines guerriers dans l'armée et les faire frapper pour déclencher le bonus de dégâts",
+   "Ajouter strelets et cavaliers, qui profitent du même bonus",
+   "Compléter avec des bombardes contre les donjons et quelques springalds",
+   "Construire plusieurs monastères pour produire des moines guerriers, moins chers avec ce monument"
+  ],
+  "fr": "Les moines guerriers renforcent toute l'armée quand ils frappent : les archers à cheval deviennent efficaces même contre les unités en armure à l'âge impérial. Il faut donc toujours en avoir quelques-uns avec soi.",
+  "en": "Warrior monks boost the whole army when they strike: horse archers become effective even against armored units in the Imperial Age. So always keep a few of them with you.",
+  "tags": [
+   "rus",
+   "archer à cheval",
+   "moine guerrier",
+   "abbaye de la trinité",
+   "strelets"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "BhVh6HLZmjw",
+  "channel": "Corvinus1",
+  "kind": "reflex",
+  "title": "Rus : faire frapper un moine guerrier avant de brûler un bâtiment",
+  "context": "Rus, âge III-IV, avr. 2026",
+  "steps": [],
+  "fr": "Quand ton armée s'attaque à un bâtiment, fais d'abord frapper un moine guerrier : les dégâts de feu des archers à cheval contre les bâtiments passent de 3 à 6, et les dégâts de torche augmentent aussi.",
+  "en": "When your army attacks a building, have a warrior monk strike first: horse archer fire damage against buildings goes from 3 to 6, and torch damage rises too.",
+  "tags": [
+   "rus",
+   "moine guerrier",
+   "archer à cheval",
+   "torche",
+   "bâtiment"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "BhVh6HLZmjw",
+  "channel": "Corvinus1",
+  "kind": "tip",
+  "title": "Rapporter un cerf ou un mouton au forum fait perdre de la nourriture",
+  "context": "Rus, âge I-II, avr. 2026, à jour du patch 17.1",
+  "steps": [],
+  "fr": "Un animal porté par l'éclaireur perd de la nourriture en route : pour un cerf, 1,2 par seconde depuis le patch 17.1 (1,5 avant). Si le gibier est loin, pose plutôt un second forum dessus.",
+  "en": "An animal carried by a scout loses food along the way: for a deer, 1.2 per second since patch 17.1 (1.5 before). If the hunt is far away, place a second town center on it instead.",
+  "tags": [
+   "rus",
+   "éclaireur",
+   "cerf",
+   "mouton",
+   "nourriture",
+   "deux forums"
+  ],
+  "level": "low",
+  "verif": "corrige"
+ },
+ {
+  "video": "BhVh6HLZmjw",
+  "channel": "Corvinus1",
+  "kind": "tip",
+  "title": "Chacun pour soi : éloigner les monuments et les murer en pierre",
+  "context": "Général, chacun pour soi, avr. 2026",
+  "steps": [],
+  "fr": "Construis les monuments à distance du forum principal et entoure-les d'un mur de pierre. Séparés, ils sont plus simples à murer et l'adversaire ne peut pas tous les abattre d'un coup.",
+  "en": "Build landmarks away from the main town center and surround them with stone walls. Spread out, they are easier to wall and an opponent cannot snipe them all at once.",
+  "tags": [
+   "ffa",
+   "monument",
+   "mur de pierre",
+   "défense"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "BhVh6HLZmjw",
+  "channel": "Corvinus1",
+  "kind": "tip",
+  "title": "Rus : lire le compteur pour savoir s'il faut encore des cabanes",
+  "context": "Rus, toute la partie, avr. 2026",
+  "steps": [],
+  "fr": "Regarde l'or affiché avant de poser une cabane de chasse : à zéro, le maximum de revenu est atteint. Une ou deux cabanes de plus restent utiles pour compenser celles que l'adversaire détruira.",
+  "en": "Check the gold shown before placing a hunting cabin: at zero, the income cap is reached. One or two extra cabins are still useful to make up for those the enemy will destroy.",
+  "tags": [
+   "rus",
+   "cabane de chasse",
+   "or",
+   "économie"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "BhVh6HLZmjw",
+  "channel": "Corvinus1",
+  "kind": "reflex",
+  "title": "Chez l'adversaire : raser d'abord les bâtiments militaires",
+  "context": "Rus, chacun pour soi nomade, âge IV, avr. 2026",
+  "steps": [],
+  "fr": "Dès que l'armée adverse est battue, détruis ses bâtiments de production, en commençant par les ateliers de siège. Sans eux, il ne peut plus se renforcer. Si un troisième joueur arrive, pose un mur de pierre pour le retarder.",
+  "en": "As soon as the enemy army is beaten, destroy the production buildings, siege workshops first. Without them there are no reinforcements. If a third player shows up, drop a stone wall to delay them.",
+  "tags": [
+   "ffa",
+   "atelier de siège",
+   "production",
+   "mur de pierre",
+   "siège"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "HZO6wd9Diic",
+  "channel": "Jeando Gaming",
+  "kind": "plan",
+  "title": "Rus contre Ayyoubides : rester à l'âge II en archers et lanciers",
+  "context": "Rus contre Ayyoubides, âge II, tournoi, mai 2026",
+  "steps": [
+   "Prendre Techniques de survie tôt et vivre de la chasse",
+   "Poser deux cabanes de chasse, mais miner aussi un peu d'or pour ne pas attendre leur revenu",
+   "Monter avec la Porte dorée",
+   "Produire archers et lanciers plutôt que de la cavalerie",
+   "Repousser l'armée adverse, puis prendre le sanglier et poser une cabane de chasse grâce au contrôle de la carte",
+   "Ajouter un bélier et attaquer ses villageois au bois au lieu de courir à l'âge III"
+  ],
+  "fr": "Face aux Ayyoubides, la cavalerie se fait contrer. Une armée d'archers et de lanciers prend le contrôle de la carte à l'âge II, puis un bélier transforme l'avance en poussée décisive, même si l'adversaire est déjà à l'âge III.",
+  "en": "Against the Ayyubids, cavalry gets countered. An archer and spearman army takes map control in Feudal, then a ram turns the lead into a decisive push even if the opponent has already reached Castle Age.",
+  "tags": [
+   "rus",
+   "ayyoubides",
+   "archer",
+   "lancier",
+   "bélier",
+   "techniques de survie"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "HZO6wd9Diic",
+  "channel": "Jeando Gaming",
+  "kind": "counter",
+  "title": "Contrer une poussée d'archers et de lanciers à l'âge III",
+  "context": "Ayyoubides contre Rus, âge III, mai 2026",
+  "steps": [
+   "Ne pas répondre avec de la cavalerie lourde : les lanciers l'arrêtent",
+   "Ne pas compter sur les archers, trop longs à accumuler",
+   "Avec le bois disponible, poser plusieurs casernes d'un coup",
+   "Produire des hommes d'armes en continu, ou des samouraïs avec les Japonais",
+   "Avec assez de bois en réserve, ne pas s'obstiner à défendre la ligne de bois : envoyer ces villageois récolter de l'autre côté de la base"
+  ],
+  "fr": "Un adversaire resté à l'âge II qui pousse avec archers et lanciers n'a presque rien contre l'infanterie en armure. Dès l'âge III, plusieurs casernes d'hommes d'armes retournent la partie, là où la cavalerie lourde échoue.",
+  "en": "An opponent who stays in Feudal and pushes with archers and spearmen has almost nothing against armored infantry. Once in Castle Age, several barracks of men-at-arms turn the game around where heavy cavalry fails.",
+  "tags": [
+   "ayyoubides",
+   "homme d'armes",
+   "archer",
+   "lancier",
+   "caserne",
+   "samouraï"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "HZO6wd9Diic",
+  "channel": "Jeando Gaming",
+  "kind": "reflex",
+  "title": "Ayyoubides : tuer le derviche isolé",
+  "context": "Rus contre Ayyoubides, âge II-III, mai 2026",
+  "steps": [],
+  "fr": "Quand un derviche s'avance avec l'armée ayyoubide, vise-le en premier. Il soigne les unités entre deux combats et doit ramasser les reliques à l'âge III : sa mort ralentit les deux.",
+  "en": "When a dervish moves up with the Ayyubid army, target it first. It heals units between fights and is needed to collect relics in Castle Age: killing it slows down both.",
+  "tags": [
+   "ayyoubides",
+   "derviche",
+   "relique",
+   "soin",
+   "cible prioritaire"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "HZO6wd9Diic",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Rus : ce que rapportent les cabanes de chasse au maximum",
+  "context": "Rus, toute la partie, mai 2026",
+  "steps": [],
+  "fr": "Toutes cabanes réunies, le revenu plafonne à 300 or par minute sans prime et à 420 au rang maximum. Beaucoup de joueurs s'arrêtent aux deux premières : continue d'en poser, elles se remboursent en quelques minutes.",
+  "en": "All cabins combined, income caps at 300 gold per minute with no bounty and 420 at the top rank. Many players stop at their first two: keep adding more, they pay for themselves within minutes.",
+  "tags": [
+   "rus",
+   "cabane de chasse",
+   "or",
+   "prime",
+   "économie"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "HZO6wd9Diic",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Rus : glisser une cabane de chasse entre deux forêts",
+  "context": "Rus, âge II, mai 2026",
+  "steps": [],
+  "fr": "Une cabane de chasse collée à une forêt, ou mieux entre deux forêts, rapporte nettement plus. Après un combat gagné, profite du contrôle de la carte pour prendre ces emplacements.",
+  "en": "A hunting cabin right against a forest, or better between two forests, earns clearly more. After winning a fight, use your map control to claim those spots.",
+  "tags": [
+   "rus",
+   "cabane de chasse",
+   "forêt",
+   "contrôle de la carte"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "p59ntYd0wgc",
+  "channel": "NightShift Gaming",
+  "kind": "build",
+  "title": "Rus : âge III rapide financé par les cabanes de chasse",
+  "context": "Rus et Anglais contre Anglais et Japonais, 2 contre 2, carte boisée, avr. 2026 (partiel)",
+  "steps": [
+   "Envoyer vite des villageois au bois et poser la première cabane de chasse (75 bois)",
+   "Enchaîner plusieurs cabanes aux meilleurs endroits près des forêts, sans mineur d'or",
+   "Pousser les cerfs vers le forum et tout récolter à la chasse pour monter la prime",
+   "Monter à l'âge II avec la Porte dorée",
+   "Mettre une vingtaine de villageois à la nourriture",
+   "Monter à l'âge III avec la Haute maison de commerce, qui fournit régulièrement un cerf",
+   "Passer la majorité des villageois au bois, construire une écurie et produire des chevaliers"
+  ],
+  "fr": "Sur une carte pleine de forêts, cinq ou six cabanes à environ 30 or par minute paient l'âge III et les premiers chevaliers sans un seul mineur. En équipe, l'allié tient pendant ce temps.",
+  "en": "On a forest-heavy map, five or six cabins at about 30 gold per minute each pay for Castle Age and the first knights without a single miner. In team games, the ally holds in the meantime.",
+  "tags": [
+   "rus",
+   "chevalier",
+   "cabane de chasse",
+   "haute maison de commerce",
+   "porte dorée",
+   "2v2"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "p59ntYd0wgc",
+  "channel": "NightShift Gaming",
+  "kind": "plan",
+  "title": "Rus et Anglais en 2 contre 2 : l'un tient, l'autre sort les chevaliers",
+  "context": "Rus et Anglais contre Anglais et Japonais, 2 contre 2, âge II-III, avr. 2026",
+  "steps": [
+   "L'Anglais ouvre avec des fermes et défend sa base avec des archers longs",
+   "Le Rus monte à l'âge III sans se battre, puis envoie ses chevaliers au secours de l'allié",
+   "Détruire l'armée adverse prise sous le forum allié",
+   "Poursuivre chez un adversaire, puis chez l'autre, en tuant les villageois",
+   "Placer les chevaliers entre les deux bases ennemies pour bloquer les renforts",
+   "Ajouter alors des mineurs d'or et passer de trois à six écuries"
+  ],
+  "fr": "Le joueur anglais absorbe la double attaque pendant que le joueur rus prépare ses chevaliers. Arrivés en vague face à deux adversaires restés à l'âge II, ils nettoient la défense puis enchaînent les deux bases.",
+  "en": "The English player absorbs the double attack while the Rus player prepares knights. Arriving in a wave against two opponents still in Feudal, they clear the defense and then roll through both bases.",
+  "tags": [
+   "rus",
+   "anglais",
+   "chevalier",
+   "archer long",
+   "2v2",
+   "synergie"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "p59ntYd0wgc",
+  "channel": "NightShift Gaming",
+  "kind": "reflex",
+  "title": "Ne pas plonger sous le forum avec une armée d'âge II",
+  "context": "Général, 2 contre 2, âge II, avr. 2026",
+  "steps": [],
+  "fr": "Quand l'adversaire se replie sous son forum, ne le poursuis pas avec des archers et des unités d'âge II. Les pertes s'accumulent et l'arrivée de chevaliers alliés condamne toute l'armée.",
+  "en": "When the opponent falls back under the town center, do not chase with archers and Feudal units. Losses pile up, and the arrival of allied knights dooms the whole army.",
+  "tags": [
+   "forum",
+   "plongée",
+   "chevalier",
+   "2v2",
+   "erreur"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "p59ntYd0wgc",
+  "channel": "NightShift Gaming",
+  "kind": "reflex",
+  "title": "2 contre 2 : aller voir ce que fait le joueur discret",
+  "context": "Général, 2 contre 2, âge I-II, avr. 2026",
+  "steps": [],
+  "fr": "Si un des deux adversaires reste silencieux, envoie un éclaireur dans sa base. Un Rus qui aligne les cabanes de chasse sans armée prépare un âge III rapide : attaque-le lui, et prépare lanciers et arbalétriers.",
+  "en": "If one of the two opponents stays quiet, send a scout into that base. A Rus player stacking hunting cabins without an army is preparing a fast Castle Age: hit that player, and get spearmen and crossbowmen ready.",
+  "tags": [
+   "2v2",
+   "éclaireur",
+   "rus",
+   "âge III rapide",
+   "lancier",
+   "arbalétrier"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "dRvmG-HSfz4",
+  "channel": "Valdy",
+  "kind": "build",
+  "title": "Sultanat de Delhi : ouverture standard vers le pillard ghazi",
+  "context": "Sultanat de Delhi, âge I-II, févr. 2026",
+  "steps": [
+   "Construire la mosquée avec le 6e villageois, à portée du forum",
+   "Récolter 50 bois avec les cinq autres, puis poser le moulin",
+   "Faire construire une maison au premier villageois sorti du forum",
+   "Lancer tout de suite Production efficace à la mosquée et la brouette au moulin",
+   "Mettre 8 villageois à la nourriture, 3 à l'or, puis 5 au bois",
+   "Vers 2 min 30, monter avec le Dôme de la foi et 4 villageois pris aux baies",
+   "À l'âge II, produire des érudits sans arrêt et construire l'écurie avec 2 coupeurs de bois",
+   "Lancer le premier pillard ghazi vers 4 min 45, un érudit dans l'écurie",
+   "Monter à 12 villageois à la nourriture, puis 12 au bois"
+  ],
+  "fr": "Seulement cinq villageois au bois au début : c'est ce qui permet de produire des pillards ghazi sans interruption. Mettre plus de bois plus tôt donne des bâtiments, mais l'écurie s'arrête faute de nourriture.",
+  "en": "Only five villagers on wood early: that is what allows nonstop Ghazi Raider production. More wood sooner gives buildings, but the stable stalls for lack of food.",
+  "tags": [
+   "sultanat de delhi",
+   "pillard ghazi",
+   "dôme de la foi",
+   "production efficace",
+   "ouverture"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "dRvmG-HSfz4",
+  "channel": "Valdy",
+  "kind": "tip",
+  "title": "Sultanat de Delhi : l'ordre des améliorations gratuites",
+  "context": "Sultanat de Delhi, âge I-III, févr. 2026",
+  "steps": [],
+  "fr": "À la mosquée : Production efficace d'abord, puis Piété, qu'on annule dès que Sainteté est disponible. Au moulin : brouette puis éclaireurs professionnels. À la forge : armure à distance d'abord, ou attaque à distance si tu ouvres archers. Un bâtiment qui ne recherche rien gaspille la force de la civilisation.",
+  "en": "At the mosque: Efficient Production first, then Piety, cancelled as soon as Sanctity is available. At the mill: wheelbarrow, then professional scouts. At the blacksmith: ranged armor first, or ranged attack if you open archers. A building researching nothing wastes the civilization's strength.",
+  "tags": [
+   "sultanat de delhi",
+   "amélioration",
+   "mosquée",
+   "sainteté",
+   "forge"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "dRvmG-HSfz4",
+  "channel": "Valdy",
+  "kind": "counter",
+  "title": "Sultanat de Delhi contre une attaque de lanciers dès l'âge I",
+  "context": "Sultanat de Delhi contre Templiers, âge I-II, févr. 2026",
+  "steps": [
+   "Garder la mosquée et si possible le moulin à portée du forum pour qu'ils ne brûlent pas",
+   "Se soigner avec l'érudit et ne pas surréagir : ni tours, ni série de lanciers à l'âge I",
+   "Récolter juste l'or nécessaire pour monter, même avec un léger retard",
+   "Réparer le moulin avec un villageois le temps de finir la brouette",
+   "À l'âge II, commencer par une archerie, puis reprendre l'or et ajouter l'écurie",
+   "Produire des unités sans arrêt et harceler son or et ses cerfs",
+   "Prendre les sites sacrés une fois ses lanciers morts"
+  ],
+  "fr": "L'attaque précoce retarde aussi celui qui la lance. Delhi doit passer à l'âge II presque normalement, produire plus d'unités que lui, puis reprendre le plan habituel avec un peu de retard.",
+  "en": "An early rush also delays the player launching it. Delhi should reach Feudal almost as usual, outproduce the opponent, then resume the normal plan slightly late.",
+  "tags": [
+   "sultanat de delhi",
+   "templiers",
+   "lancier",
+   "rush",
+   "archerie"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "dRvmG-HSfz4",
+  "channel": "Valdy",
+  "kind": "plan",
+  "title": "Sultanat de Delhi : prendre les sites sacrés un par un",
+  "context": "Sultanat de Delhi contre Ottomans, âge II, févr. 2026",
+  "steps": [
+   "Attendre Sainteté en gardant les érudits dans les bâtiments de production",
+   "Envoyer un érudit accompagné de l'armée sur un seul site",
+   "Prendre le suivant seulement quand le premier est tenu",
+   "Continuer à miner l'or tant qu'un deuxième site n'est pas pris",
+   "Quand l'adversaire part à l'âge III, prendre les trois sites"
+  ],
+  "fr": "À bon niveau, disperser ses érudits sur trois sites les fait tuer. Un site vaut environ trois villageois à l'or et les trois rapportent 375 or par minute : mieux vaut les gagner un à la fois.",
+  "en": "At a good level, spreading scholars over three sites gets them killed. One site is worth about three villagers on gold and all three bring 375 gold per minute: better to secure them one at a time.",
+  "tags": [
+   "sultanat de delhi",
+   "site sacré",
+   "érudit",
+   "sainteté",
+   "or"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "dRvmG-HSfz4",
+  "channel": "Valdy",
+  "kind": "counter",
+  "title": "Sultanat de Delhi contre sipahis et lanciers ottomans",
+  "context": "Sultanat de Delhi contre Ottomans, âge II, févr. 2026, à jour du patch 17.1",
+  "steps": [
+   "Ne pas rester en pillards ghazi et archers : les sipahis sont meilleurs que les ghazis",
+   "Construire une caserne après l'écurie et l'archerie, avec un érudit dedans",
+   "Avancer ses lanciers pour encaisser la charge et reculer les ghazis",
+   "Viser les lanciers adverses avec les archers groupés",
+   "Renvoyer les ghazis quand les lanciers adverses sont morts",
+   "Poser des murs avec des portes, que les unités ennemies prennent pour cible, en s'y prenant plus tôt : depuis le patch 17.1, l'infanterie construit les murs 50 % plus lentement que les villageois"
+  ],
+  "fr": "Dès que la cavalerie adverse dépasse la tienne, il faut des lanciers. Avec Delhi, le trio lanciers, archers et pillards ghazi bat les sipahis si chaque unité avance ou recule au bon moment.",
+  "en": "As soon as the enemy cavalry outclasses yours, you need spearmen. With Delhi, the trio of spearmen, archers and Ghazi Raiders beats sipahi if each unit steps up or back at the right time.",
+  "tags": [
+   "sultanat de delhi",
+   "ottomans",
+   "sipahi",
+   "lancier",
+   "pillard ghazi",
+   "micro"
+  ],
+  "level": "high",
+  "verif": "corrige"
+ },
+ {
+  "video": "dRvmG-HSfz4",
+  "channel": "Valdy",
+  "kind": "plan",
+  "title": "Sultanat de Delhi : préparer le passage à l'âge III",
+  "context": "Sultanat de Delhi contre Ottomans, âge II-III, févr. 2026",
+  "steps": [
+   "Rester un peu plus longtemps à l'âge II et détruire l'armée adverse avant de monter",
+   "Ramener au moins deux groupes de cerfs avec les éclaireurs professionnels",
+   "Fermer le reste de la carte avec des murs",
+   "Monter avec la Maison du savoir en ayant une dizaine d'érudits ou plus",
+   "Placer les érudits à côté des reliques avant la fin de la montée pour les prendre toutes d'un coup",
+   "Miner la pierre et construire vite un donjon"
+  ],
+  "fr": "Être deuxième à l'âge III n'est pas grave si l'adversaire n'a plus d'armée et si Delhi tient la nourriture et les sites sacrés. Les érudits déjà en place raflent les reliques dès la montée.",
+  "en": "Reaching Castle Age second is fine if the opponent has no army left and Delhi holds the food and sacred sites. Scholars already in position grab the relics the moment the age completes.",
+  "tags": [
+   "sultanat de delhi",
+   "maison du savoir",
+   "relique",
+   "cerf",
+   "donjon",
+   "âge III"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "dRvmG-HSfz4",
+  "channel": "Valdy",
+  "kind": "plan",
+  "title": "Sultanat de Delhi : éléphants, archers et raids à l'âge III",
+  "context": "Sultanat de Delhi contre Ottomans, âge III, févr. 2026",
+  "steps": [
+   "Mettre un érudit dans l'écurie : l'éléphant sort en 30 secondes au lieu d'une minute",
+   "Éviter le combat jusqu'à avoir quatre ou cinq éléphants",
+   "Ajouter des archeries et une masse d'archers, avec quelques arbalétriers",
+   "Compléter avec des hommes d'armes pour que les lanciers n'encerclent pas les éléphants",
+   "Se battre près de sa base, avec les érudits qui soignent",
+   "Pendant le combat, envoyer les pillards ghazi ou des chevaliers sur ses villageois"
+  ],
+  "fr": "Les éléphants tiennent la ligne et battent les chevaliers, mais ils sont trop lents pour harceler. Il faut donc une masse de tireurs derrière eux et une cavalerie séparée pour les raids.",
+  "en": "Elephants hold the line and beat knights, but they are too slow to harass. So you need a mass of ranged units behind them and separate cavalry for raids.",
+  "tags": [
+   "sultanat de delhi",
+   "éléphant",
+   "archer",
+   "érudit",
+   "pillard ghazi",
+   "composition"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "dRvmG-HSfz4",
+  "channel": "Valdy",
+  "kind": "tip",
+  "title": "Ne pas remplir la file pendant une amélioration d'unité",
+  "context": "Général, âge III, févr. 2026",
+  "steps": [],
+  "fr": "Un bâtiment qui recherche une longue amélioration ne produit pas : les unités ajoutées attendent derrière. Construis un autre bâtiment de production ou repousse l'amélioration si tu as besoin de troupes maintenant.",
+  "en": "A building researching a long upgrade does not produce: units queued behind it just wait. Add another production building or postpone the upgrade if you need troops now.",
+  "tags": [
+   "production",
+   "file d'attente",
+   "amélioration",
+   "macro"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "_A0pMQDUnm8",
+  "channel": "Corvinus1",
+  "kind": "build",
+  "title": "Dynastie Tughlaq : deux forts à l'âge II sur la pierre",
+  "context": "Dynastie Tughlaq contre Horde d'or, âge I-II, avr. 2026 (partiel)",
+  "steps": [
+   "Explorer avec l'éléphant ouvrier ; en ajouter un second seulement s'il reste des moutons à trouver",
+   "Monter avec la Tour de la Victoire pour renforcer les éléphants",
+   "Miner le deuxième gisement de pierre, le plus éloigné, et garder le premier pour y poser un fort",
+   "Continuer la pierre jusqu'à pouvoir poser deux forts",
+   "Entourer les forts de maisons et choisir le gouverneur qui donne de la nourriture",
+   "Construire un marché et vendre du bois ou de la nourriture pour payer les améliorations des forts",
+   "Construire une écurie et produire des éléphants de raid"
+  ],
+  "fr": "Deux forts entourés de maisons donnent une économie passive déjà protégée, plus de 300 nourriture par minute pour un seul fort amélioré. L'écurie suit pour prendre la carte avec les éléphants de raid.",
+  "en": "Two forts surrounded by houses give a passive economy that is already protected, over 300 food per minute from a single upgraded fort. The stable follows to take the map with Raider elephants.",
+  "tags": [
+   "dynastie tughlaq",
+   "fort",
+   "pierre",
+   "éléphant de raid",
+   "tour de la victoire",
+   "gouverneur"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "_A0pMQDUnm8",
+  "channel": "Corvinus1",
+  "kind": "reflex",
+  "title": "Dynastie Tughlaq : choisir le moment du premier fort selon l'adversaire",
+  "context": "Dynastie Tughlaq, âge II, avr. 2026",
+  "steps": [],
+  "fr": "Contre une civilisation agressive à l'âge II, comme les Français ou le Sultanat de Delhi, repère l'heure de sa montée, ajoute environ 20 secondes et lance ton fort. Contre un adversaire lent, comme la Horde d'or, continue à miner pour en poser deux.",
+  "en": "Against a civilization that is aggressive in Feudal, such as the French or Delhi, note when they age up, add about 20 seconds and start your fort. Against a slow one, such as the Golden Horde, keep mining to place two.",
+  "tags": [
+   "dynastie tughlaq",
+   "fort",
+   "timing",
+   "français",
+   "sultanat de delhi",
+   "horde d'or"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "_A0pMQDUnm8",
+  "channel": "Corvinus1",
+  "kind": "counter",
+  "title": "Dynastie Tughlaq contre une tour posée sur l'or",
+  "context": "Dynastie Tughlaq contre Horde d'or, âge II, avr. 2026, à jour du patch 16.1",
+  "steps": [
+   "Reculer les villageois menacés pour ne pas en perdre",
+   "Remplacer le gouverneur de production de villageois par celui qui fournit des guerriers Amir",
+   "Accumuler les guerriers dans le fort, puis les sortir d'un coup sur les villageois ennemis et la tour",
+   "Ajouter des éléphants de raid et quelques archers",
+   "Une fois l'or repris, avancer et poser un fort près de sa base"
+  ],
+  "fr": "Face à une tour avancée qui bloque l'or, le fort peut produire sa propre infanterie. Les guerriers Amir, dont l'armure à l'âge II est passée de 5 à 3 au patch 16.1, abattent la tour en groupe pendant que l'économie continue.",
+  "en": "Against a forward tower blocking the gold, the fort can supply its own infantry. Amir warriors, whose Feudal armor went from 5 to 3 in patch 16.1, take down the tower as a group while the economy keeps running.",
+  "tags": [
+   "dynastie tughlaq",
+   "guerriers amir",
+   "tour",
+   "horde d'or",
+   "gouverneur",
+   "fort"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "_A0pMQDUnm8",
+  "channel": "Corvinus1",
+  "kind": "tip",
+  "title": "Dynastie Tughlaq : ramener les guerriers Amir près d'un fort",
+  "context": "Dynastie Tughlaq, âge II, avr. 2026",
+  "steps": [],
+  "fr": "Loin d'un fort, les guerriers Amir perdent peu à peu points de vie et armure. Repasser à côté d'un fort remet tout à zéro : pose un fort avancé pour soutenir l'attaque ou fais-les reculer à temps.",
+  "en": "Away from a fort, Amir warriors gradually lose health and armor. Going back next to a fort resets this: build a forward fort to sustain the attack, or pull them back in time.",
+  "tags": [
+   "dynastie tughlaq",
+   "guerriers amir",
+   "fort",
+   "micro"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "_A0pMQDUnm8",
+  "channel": "Corvinus1",
+  "kind": "plan",
+  "title": "Dynastie Tughlaq : finir à l'âge II avec les éléphants de raid",
+  "context": "Dynastie Tughlaq contre Horde d'or, âge II, avr. 2026",
+  "steps": [
+   "Choisir sur un fort le gouverneur qui donne plus de points de vie aux éléphants de l'écurie",
+   "Produire des éléphants de raid en continu, et davantage d'archers si l'adversaire multiplie les lanciers",
+   "Poursuivre les archers kiptchaks avec les éléphants",
+   "Utiliser la capacité de piétinement sur les villageois et les groupes d'unités",
+   "Poser un nouveau fort près de sa base, puis abattre forum et monuments",
+   "Si la partie dure, passer à la Maison du savoir et ajouter lanciers, archers et éléphants de guerre"
+  ],
+  "fr": "Un gouverneur ajoute 35 points de vie aux éléphants de raid avant même l'amélioration complète du fort. Ils rattrapent les archers, piétinent les villageois et permettent de finir sans passer à l'âge III.",
+  "en": "One governor adds 35 health to Raider elephants even before the fort is fully upgraded. They catch archers, trample villagers and can finish the game without reaching Castle Age.",
+  "tags": [
+   "dynastie tughlaq",
+   "éléphant de raid",
+   "piétinement",
+   "archer kiptchak",
+   "fort",
+   "gouverneur"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "YC8NNcnont0",
+  "channel": "Mao Mao",
+  "kind": "plan",
+  "title": "Dynastie Tughlaq : un seul fort, puis tout dans l'armée",
+  "context": "Dynastie Tughlaq contre Ottomans, âge I-IV, mars 2026",
+  "steps": [
+   "Ouvrir aux baies avec l'éléphant ouvrier et monter vers 2 min 20",
+   "Miner la pierre et poser un fort qui couvre l'or et le forum, avec des maisons autour",
+   "Améliorer ce fort à fond pour la nourriture",
+   "Produire des éléphants de raid et contester les reliques",
+   "Monter avec la Maison du savoir et prendre vitesse et points de vie des éléphants",
+   "Ajouter éléphants de guerre, hommes d'armes, puis archers, et passer aux fermes",
+   "Monter à l'âge IV avec le Palais du sultan et le gouverneur de la forge pour des améliorations moins chères"
+  ],
+  "fr": "Multiplier les forts laisse souvent les Tughlaq sans armée. Un seul fort bien amélioré suffit à nourrir les éléphants, et tout le reste part dans les unités et les améliorations.",
+  "en": "Stacking forts often leaves the Tughlaq without an army. A single well-upgraded fort is enough to feed the elephants, and everything else goes into units and upgrades.",
+  "tags": [
+   "dynastie tughlaq",
+   "ottomans",
+   "fort",
+   "éléphant de raid",
+   "maison du savoir"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "YC8NNcnont0",
+  "channel": "Mao Mao",
+  "kind": "reflex",
+  "title": "Ne pas attaquer un fort Tughlaq à l'âge II",
+  "context": "Ottomans contre Dynastie Tughlaq, âge II, mars 2026",
+  "steps": [],
+  "fr": "Quand tu vois un fort Tughlaq monter, ne tente pas de le raser à l'âge II : il a beaucoup de points de vie et tire fort. Passe plutôt à l'âge III et prends les reliques.",
+  "en": "When you see a Tughlaq fort going up, do not try to tear it down in Feudal: it has a lot of health and hits hard. Go to Castle Age instead and take the relics.",
+  "tags": [
+   "dynastie tughlaq",
+   "ottomans",
+   "fort",
+   "relique",
+   "âge III"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "YC8NNcnont0",
+  "channel": "Mao Mao",
+  "kind": "counter",
+  "title": "Contrer les éléphants de raid Tughlaq",
+  "context": "Ottomans contre Dynastie Tughlaq, âge II-III, mars 2026, à jour du patch 17.1",
+  "steps": [
+   "Ne pas laisser d'archers seuls : les éléphants de raid les tuent en quelques coups, même avec leurs dégâts réduits au patch 17.1",
+   "Préférer les chevaliers aux seuls lanciers : ils battent les éléphants de raid et les archers qui les suivent",
+   "Garder des lanciers en soutien et un imam pour soigner les chevaliers",
+   "Protéger les mangonneaux, que les éléphants atteignent vite par les flancs",
+   "Si des hommes d'armes s'ajoutent, produire des janissaires, corrects contre les deux"
+  ],
+  "fr": "Les éléphants de raid sont rapides et punissent les tireurs isolés. Les chevaliers sont une réponse plus complète que les lanciers, et les janissaires prennent le relais quand l'adversaire ajoute de l'infanterie en armure.",
+  "en": "Raider elephants are fast and punish lone ranged units. Knights are a more complete answer than spearmen, and janissaries take over when the opponent adds armored infantry.",
+  "tags": [
+   "éléphant de raid",
+   "dynastie tughlaq",
+   "chevalier",
+   "janissaire",
+   "ottomans"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "YC8NNcnont0",
+  "channel": "Mao Mao",
+  "kind": "reflex",
+  "title": "Dynastie Tughlaq : passer aux hommes d'armes face à lanciers et mangonneaux",
+  "context": "Dynastie Tughlaq contre Ottomans, âge III, mars 2026",
+  "steps": [],
+  "fr": "Quand l'adversaire empile les lanciers contre tes éléphants et sort des mangonneaux en prévision d'archers, lance des hommes d'armes. Il n'a alors rien pour les arrêter tant qu'il n'a pas d'arbalétriers ou de janissaires.",
+  "en": "When the opponent stacks spearmen against your elephants and makes mangonels expecting archers, switch to men-at-arms. Nothing stops them until crossbowmen or janissaries appear.",
+  "tags": [
+   "dynastie tughlaq",
+   "homme d'armes",
+   "lancier",
+   "mangonneau",
+   "transition"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "YC8NNcnont0",
+  "channel": "Mao Mao",
+  "kind": "reflex",
+  "title": "Ottomans : appeler la compagnie de janissaires après un combat perdu",
+  "context": "Ottomans contre Dynastie Tughlaq, âge III, mars 2026",
+  "steps": [],
+  "fr": "Si l'armée tombe face à des hommes d'armes et des éléphants, dépense le point de vizir pour la compagnie de janissaires. Une vingtaine de janissaires arrive d'un coup et peut stopper la contre-attaque.",
+  "en": "If your army falls to men-at-arms and elephants, spend the vizier point on the janissary company. About twenty janissaries arrive at once and can stop the counterattack.",
+  "tags": [
+   "ottomans",
+   "janissaire",
+   "vizir",
+   "défense",
+   "éléphant"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "YC8NNcnont0",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Contre les Ottomans : finir vite après un combat gagné",
+  "context": "Dynastie Tughlaq contre Ottomans, âge III-IV, mars 2026",
+  "steps": [],
+  "fr": "Les écoles militaires ottomanes reconstituent une armée gratuitement. Après une victoire, garde l'adversaire enfermé dans sa base, raide ses fermes et prends l'avantage d'âge, sinon un combat gagné ne suffit pas.",
+  "en": "Ottoman military schools rebuild an army for free. After a win, keep the opponent locked in their base, raid the farms and get ahead in age, otherwise one won fight is not enough.",
+  "tags": [
+   "ottomans",
+   "école militaire",
+   "pression",
+   "raid"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ }
+]

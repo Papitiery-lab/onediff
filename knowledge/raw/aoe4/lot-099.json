@@ -1,0 +1,921 @@
+[
+ {
+  "video": "m-VnMi2QnAM",
+  "channel": "Valdy",
+  "kind": "build",
+  "title": "Zhu Xi : Tour du Jiangnan, poussée au bélier puis chevaliers",
+  "context": "Héritage de Zhu Xi contre Byzantins, âge II-III, mai 2026 (après la refonte des monuments, partiel)",
+  "steps": [
+   "Passer à l'âge II avec la Tour du Jiangnan et poser les bâtiments militaires dans sa zone",
+   "Écurie d'abord : un cavalier pour gêner, puis éclaireurs professionnels, recherche supervisée par un fonctionnaire impérial",
+   "Ajouter un camp de tir à l'arc et produire Zhuge Nu et cavaliers en ramassant les cerfs",
+   "Régler la tour sur le lot 4 Zhuge Nu et 3 gardes du palais, et produire sans pause pour déclencher un deuxième lot",
+   "Prendre l'ingénierie de siège et avancer avec des béliers pour chasser l'adversaire de son or",
+   "Passer à l'âge III pendant la poussée avec l'Académie du mont Lu, construite par environ 8 villageois",
+   "Lancer des chevaliers dans trois écuries et régler la tour sur 4 arbalétriers et 1 grenadier"
+  ],
+  "fr": "La Tour du Jiangnan récompense la production par des lots d'unités gratuites. On s'en sert pour une poussée au bélier qui prive l'adversaire d'or, puis on passe à l'âge III pendant qu'il se défend et on enchaîne sur des chevaliers.",
+  "en": "The Jiangnan Tower rewards production with free unit batches. Use it for a ram push that denies the opponent's gold, then age to Castle while they defend and follow up with knights.",
+  "tags": [
+   "héritage de zhu xi",
+   "tour du jiangnan",
+   "zhuge nu",
+   "bélier",
+   "byzantins",
+   "éclaireurs professionnels"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "m-VnMi2QnAM",
+  "channel": "Valdy",
+  "kind": "tip",
+  "title": "Tour du Jiangnan : choisir le bon lot gratuit",
+  "context": "Héritage de Zhu Xi, âges II à IV, mai 2026 (après la refonte des monuments)",
+  "steps": [],
+  "fr": "La Tour du Jiangnan donne un lot d'unités au choix selon ta production dans sa zone. Âge II : 4 lanciers et 3 cavaliers, ou 4 Zhuge Nu et 3 gardes du palais ; âge III : 4 arbalétriers et 1 grenadier ; âge IV : 4 cavaliers Yuan et 1 garde impérial. Change le réglage selon l'armée adverse.",
+  "en": "The Jiangnan Tower grants a unit batch of your choice based on what you produce in its area. Feudal: 4 spearmen and 3 horsemen, or 4 Zhuge Nu and 3 palace guards; Castle: 4 crossbowmen and 1 grenadier; Imperial: 4 Yuan Raiders and 1 Imperial Guard. Switch the setting to answer the enemy army.",
+  "tags": [
+   "héritage de zhu xi",
+   "tour du jiangnan",
+   "unités gratuites",
+   "zhuge nu",
+   "grenadier"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "m-VnMi2QnAM",
+  "channel": "Valdy",
+  "kind": "tip",
+  "title": "Construire dans la zone de la Tour du Jiangnan fait aussi monter la jauge",
+  "context": "Héritage de Zhu Xi, âge II-III, mai 2026 (après la refonte des monuments)",
+  "steps": [],
+  "fr": "Les bâtiments militaires posés dans la zone de la tour remplissent aussi la jauge, pas seulement les unités. Place-y toutes tes écuries : tu peux ne produire que des chevaliers et recevoir des arbalétriers gratuits.",
+  "en": "Military buildings placed in the tower's area also fill the gauge, not just units. Put all your stables there: you can produce only knights and still receive free crossbowmen.",
+  "tags": [
+   "héritage de zhu xi",
+   "tour du jiangnan",
+   "écurie",
+   "chevalier",
+   "placement"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "m-VnMi2QnAM",
+  "channel": "Valdy",
+  "kind": "tip",
+  "title": "Jardins de la méditation : surtout pour deux forums",
+  "context": "Héritage de Zhu Xi, âge II, mai 2026 (après la refonte des monuments), à jour du patch 17.1",
+  "steps": [],
+  "fr": "Les Jardins de la méditation augmentent peu à peu les gisements proches (jusqu'à +60 % sur l'or, la pierre et les baies, +30 % sur les arbres) et versent une seule fois une part de ces ressources après 270 secondes. La Tour du Jiangnan est en général préférable, sauf si tu prévois deux forums.",
+  "en": "The Meditation Gardens gradually enlarge nearby deposits (up to +60% on gold, stone and berries, +30% on trees) and pay out a share of them once after 270 seconds. The Jiangnan Tower is generally better, unless you plan on two town centers.",
+  "tags": [
+   "héritage de zhu xi",
+   "jardins de la méditation",
+   "deux forums",
+   "économie"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "m-VnMi2QnAM",
+  "channel": "Valdy",
+  "kind": "build",
+  "title": "Zhu Xi : dynastie Song puis deuxième forum à prix réduit",
+  "context": "Héritage de Zhu Xi contre Dynastie Jin, âge II-III, mai 2026 (partiel)",
+  "steps": [
+   "Passer à l'âge II avec les Jardins de la méditation près d'un groupe de ressources et envoyer des villageois à la pierre",
+   "Construire le second monument de l'âge II pour activer la dynastie Song",
+   "Poser ensuite le deuxième forum, qui coûte 280 de bois au lieu de 400",
+   "Placer les bâtiments militaires autour de la Tour du Jiangnan pour remplir sa jauge à l'avance",
+   "À l'âge III, monastère Shaolin pour les reliques et chevaliers en continu, avec les arbalétriers gratuits de la tour",
+   "Profiter des fermes à bas prix pour faire tôt la transition agricole, puis passer en dynastie Yuan pour les pagodes et les unités moins chères"
+  ],
+  "fr": "La dynastie Song réduit le prix des bâtiments économiques, forum et fermes compris. L'activer avant le deuxième forum permet un départ économique sûr contre la Dynastie Jin, suivi de chevaliers, de reliques puis de pagodes.",
+  "en": "The Song Dynasty discounts economic buildings, including town centers and farms. Activating it before the second town center gives a safe boom against the Jin Dynasty, followed by knights, relics and then pagodas.",
+  "tags": [
+   "héritage de zhu xi",
+   "dynastie song",
+   "deux forums",
+   "dynastie jin",
+   "pagode"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "m-VnMi2QnAM",
+  "channel": "Valdy",
+  "kind": "counter",
+  "title": "Contrer la Dynastie Jin avec lanciers et Zhuge Nu",
+  "context": "Héritage de Zhu Xi contre Dynastie Jin, âge II à IV, mai 2026",
+  "steps": [
+   "Attaquer tôt : la Dynastie Jin n'a pas d'archers à pied",
+   "Associer lanciers contre sa cavalerie et Zhuge Nu contre le reste",
+   "À l'âge IV, prendre la mise à niveau d'élite et les flèches incendiaires, puis l'amélioration de la Bibliothèque de Zhu Xi qui ajoute des carreaux",
+   "Ajouter une bombarde contre les nids d'abeilles",
+   "Envoyer les cavaliers Yuan sur les villageois, avec leur bonus contre les travailleurs, et finir avec les gardes impériaux"
+  ],
+  "fr": "La Dynastie Jin souffre contre une armée lanciers et Zhuge Nu, surtout si on l'agresse tôt. En fin de partie, les Zhuge Nu améliorés, les cavaliers Yuan sur l'économie et les gardes impériaux terminent le travail.",
+  "en": "The Jin Dynasty struggles against spearmen and Zhuge Nu, especially under early aggression. Late game, upgraded Zhuge Nu, Yuan Raiders on the economy and Imperial Guards finish the job.",
+  "tags": [
+   "dynastie jin",
+   "héritage de zhu xi",
+   "zhuge nu",
+   "lancier",
+   "garde impérial"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "m-VnMi2QnAM",
+  "channel": "Valdy",
+  "kind": "reflex",
+  "title": "Archers longs qui reculent : ne pas poursuivre avec les Zhuge Nu",
+  "context": "Héritage de Zhu Xi contre Byzantins, âge II, mai 2026",
+  "steps": [],
+  "fr": "Les Zhuge Nu gagnent un vrai combat de face contre des archers longs, mais perdent si l'adversaire recule en tirant car leur portée est plus courte. Garde-les pour défendre ou pour menacer un point qu'il doit tenir, et raide avec les cavaliers.",
+  "en": "Zhuge Nu win a straight fight against longbowmen but lose to kiting because their range is shorter. Keep them for defense or to threaten a spot the enemy must hold, and raid with horsemen.",
+  "tags": [
+   "zhuge nu",
+   "archer long",
+   "cavalier",
+   "byzantins"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "m-VnMi2QnAM",
+  "channel": "Valdy",
+  "kind": "tip",
+  "title": "Zhu Xi : passer en Yuan dès que les fermes sont finies",
+  "context": "Héritage de Zhu Xi, âge III-IV, mai 2026",
+  "steps": [],
+  "fr": "Avec Zhu Xi, la dynastie Yuan réduit de 10 % le coût de toutes les unités, villageois compris. Contrairement aux Chinois, inutile de rester longtemps en dynastie Song : une fois les fermes posées, passe en Yuan et construis les pagodes pour tes reliques.",
+  "en": "As Zhu Xi, the Yuan Dynasty cuts the cost of all units by 10%, villagers included. Unlike the Chinese, there is no need to stay in Song for long: once farms are down, go Yuan and build pagodas for your relics.",
+  "tags": [
+   "héritage de zhu xi",
+   "dynastie yuan",
+   "pagode",
+   "relique",
+   "dynastie song"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Kf0MPpCOSW0",
+  "channel": "Mao Mao",
+  "kind": "plan",
+  "title": "Zhu Xi à deux forums : reliques, pagodes puis gardes impériaux",
+  "context": "Héritage de Zhu Xi contre Dynastie Jin, âge II à IV, mai 2026 (après la refonte des monuments, partiel)",
+  "steps": [
+   "Âge II avec la Tour du Jiangnan, puis deuxième forum placé pour couvrir en partie l'or",
+   "Garder environ 8 villageois à l'or et ramasser le sanglier très vite, avec un moulin collé",
+   "Âge III avec le monastère Shaolin et envoi immédiat des moines, escortés de chevaliers",
+   "Tenir la carte avec les chevaliers et ajouter Zhuge Nu et arbalétriers gratuits de la tour",
+   "Construire l'Académie du mont Lu pour ouvrir la dynastie Yuan et loger trois reliques dans des pagodes",
+   "À l'âge IV, Bibliothèque de Zhu Xi, université, bombardes contre les nids d'abeilles, puis gardes impériaux",
+   "Couper la route commerciale adverse quand son or est épuisé"
+  ],
+  "fr": "À forums égaux, l'écart se fait sur les reliques. Zhu Xi en prend trois, les convertit en revenu avec les pagodes, puis gagne avec Zhuge Nu améliorés, bombardes et gardes impériaux pendant que l'adversaire manque d'or.",
+  "en": "With equal town centers, relics make the difference. Zhu Xi takes three, turns them into income with pagodas, then wins with upgraded Zhuge Nu, bombards and Imperial Guards while the opponent runs out of gold.",
+  "tags": [
+   "héritage de zhu xi",
+   "dynastie jin",
+   "deux forums",
+   "pagode",
+   "garde impérial",
+   "relique"
+  ],
+  "level": "high",
+  "verif": "corrige"
+ },
+ {
+  "video": "Kf0MPpCOSW0",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Jardins de la méditation : un bonus qui peut servir l'adversaire",
+  "context": "Héritage de Zhu Xi, âge II, mai 2026 (après la refonte des monuments)",
+  "steps": [],
+  "fr": "Les Jardins de la méditation enrichissent les gisements eux-mêmes. Si tu perds l'accès à ce filon, l'adversaire peut le miner à ta place : pose-les seulement là où tu es sûr de tenir.",
+  "en": "The Meditation Gardens enrich the deposits themselves. If you lose access to that vein, the opponent can mine it instead: only place them where you are sure to hold.",
+  "tags": [
+   "héritage de zhu xi",
+   "jardins de la méditation",
+   "or",
+   "placement"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Kf0MPpCOSW0",
+  "channel": "Mao Mao",
+  "kind": "reflex",
+  "title": "Émissaire de la Dynastie Jin repéré : le tuer avant qu'il ait fini",
+  "context": "Héritage de Zhu Xi contre Dynastie Jin, âge III, mai 2026",
+  "steps": [],
+  "fr": "Quand ton éclaireur voit un émissaire de la Dynastie Jin partir sur la carte, envoie un chevalier le tuer tout de suite. S'il termine, il faudra détruire l'État tributaire, ce qui prend bien plus de temps.",
+  "en": "When your scout spots a Jin Dynasty emissary heading out on the map, send a knight to kill it right away. If it finishes, you will have to destroy the tributary state, which takes much longer.",
+  "tags": [
+   "dynastie jin",
+   "émissaire",
+   "chevalier",
+   "éclaireur"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Kf0MPpCOSW0",
+  "channel": "Mao Mao",
+  "kind": "counter",
+  "title": "Contrer les nids d'abeilles de la Dynastie Jin",
+  "context": "Héritage de Zhu Xi contre Dynastie Jin, âge IV, mai 2026",
+  "steps": [
+   "Ne pas laisser les Zhuge Nu groupés sous les tirs : les nids d'abeilles en tuent beaucoup",
+   "Sortir des bombardes tôt et éliminer les nids d'abeilles un par un",
+   "Protéger les bombardes des villageois montés qui viennent les chercher",
+   "Finir avec les gardes impériaux, très résistants, une fois l'artillerie adverse réduite"
+  ],
+  "fr": "L'armée lanciers et nids d'abeilles de la Dynastie Jin tient surtout grâce à son artillerie. Des bombardes protégées la démontent pièce par pièce, puis les gardes impériaux percent.",
+  "en": "The Jin Dynasty spearman and Nest of Bees army mostly holds thanks to its siege. Protected bombards take it apart piece by piece, then Imperial Guards break through.",
+  "tags": [
+   "dynastie jin",
+   "nid d'abeilles",
+   "bombarde",
+   "garde impérial",
+   "héritage de zhu xi"
+  ],
+  "level": "high",
+  "verif": "corrige"
+ },
+ {
+  "video": "Kf0MPpCOSW0",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Prévoir la place du deuxième forum avant de poser le monument",
+  "context": "Dynastie Jin contre Héritage de Zhu Xi, âge II, mai 2026",
+  "steps": [],
+  "fr": "Un monument ou un bâtiment large posé près de l'or peut bloquer la meilleure place du deuxième forum. Si tu prévois deux forums, réserve d'abord l'emplacement côté ennemi, celui qui protège l'or sans laisser de passage.",
+  "en": "A landmark or large building near the gold can block the best spot for the second town center. If you plan on two town centers, first reserve the enemy-facing spot that protects the gold without leaving a gap.",
+  "tags": [
+   "deux forums",
+   "placement",
+   "dynastie jin",
+   "or"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "y5bJxKBhXJs",
+  "channel": "Mao Mao",
+  "kind": "build",
+  "title": "Zhu Xi : âge III rapide, reliques et pagodes",
+  "context": "Héritage de Zhu Xi contre Anglais, âge II à III, mars 2026 (partiel), à jour du patch 16.1",
+  "steps": [
+   "Âge II avec les Jardins de la méditation près de l'or, sans produire d'unités (depuis le patch 16.1, ils agrandissent les gisements proches)",
+   "Poser des avant-postes à l'or et au bois pour tenir face au harcèlement",
+   "Se passer des éclaireurs professionnels pour garder les ressources du passage d'âge",
+   "Âge III avec le monastère Shaolin, puis chevaliers pour tenir la carte",
+   "Ramasser les cinq reliques et prendre le site sacré",
+   "Construire l'Académie du mont Lu pour ouvrir la dynastie Yuan, puis trois pagodes",
+   "Sortir assez d'arbalétriers et de Zhuge Nu avant d'ajouter la Tour du Jiangnan ou un deuxième forum"
+  ],
+  "fr": "Un âge III très rapide donne la carte et toutes les reliques, que les pagodes transforment en revenu. Dans la partie, trop d'investissements d'affilée sans armée ont fini par perdre contre la sortie anglaise.",
+  "en": "A very fast Castle Age gives map control and all the relics, which pagodas turn into income. In this game, too many investments in a row without an army ended up losing to the English push.",
+  "tags": [
+   "héritage de zhu xi",
+   "âge iii rapide",
+   "pagode",
+   "relique",
+   "anglais"
+  ],
+  "level": "high",
+  "verif": "corrige"
+ },
+ {
+  "video": "y5bJxKBhXJs",
+  "channel": "Mao Mao",
+  "kind": "counter",
+  "title": "Punir un Zhu Xi trop gourmand avec les Anglais",
+  "context": "Anglais contre Héritage de Zhu Xi, âge II-III, mars 2026",
+  "steps": [
+   "Deuxième forum en défense, puis lanciers et Tour Blanche qui couvre l'or et les fermes",
+   "Laisser les reliques plutôt que perdre des unités contre ses chevaliers plus nombreux",
+   "Produire arbalétriers, lanciers et hommes d'armes, pas des chevaliers",
+   "Murer et sécuriser le deuxième filon d'or",
+   "Envoyer l'éclaireur : si tu vois pagodes et deuxième forum, sortir tout de suite, avant l'âge IV",
+   "Viser le deuxième forum avec des béliers et renvoyer des renforts sans arrêt"
+  ],
+  "fr": "Zhu Xi investit dans les pagodes et un deuxième forum avec presque uniquement des chevaliers. Une masse de lanciers, d'arbalétriers et d'hommes d'armes sortie à ce moment ne trouve pas de réponse en face.",
+  "en": "Zhu Xi invests in pagodas and a second town center with almost only knights. A mass of spearmen, crossbowmen and men-at-arms moving out at that moment meets no answer.",
+  "tags": [
+   "anglais",
+   "héritage de zhu xi",
+   "lancier",
+   "tour blanche",
+   "pagode",
+   "timing"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "y5bJxKBhXJs",
+  "channel": "Mao Mao",
+  "kind": "reflex",
+  "title": "Lanciers groupés sous un forum anglais : ne pas plonger",
+  "context": "Héritage de Zhu Xi contre Anglais, âge III, mars 2026",
+  "steps": [],
+  "fr": "Après un âge III rapide contre les Anglais, n'essaie pas de finir la partie sous leur forum : les lanciers et les tirs y font trop de dégâts. Garde tes premiers chevaliers en vie et sers-t'en pour les reliques.",
+  "en": "After a fast Castle Age against the English, do not try to end the game under their town center: spearmen and arrow fire deal too much damage there. Keep your first knights alive and use them for relics.",
+  "tags": [
+   "anglais",
+   "chevalier",
+   "relique",
+   "forum"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "y5bJxKBhXJs",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Ajouter des unités à distance contre une infanterie mixte",
+  "context": "Héritage de Zhu Xi contre Anglais, âge III, mars 2026",
+  "steps": [],
+  "fr": "Les chevaliers seuls tiennent la carte mais ne battent pas une masse de lanciers et d'hommes d'armes. Il faut des arbalétriers contre les hommes d'armes et des Zhuge Nu contre les lanciers avant que l'attaque arrive.",
+  "en": "Knights alone hold the map but do not beat a mass of spearmen and men-at-arms. You need crossbowmen against men-at-arms and Zhuge Nu against spearmen before the attack lands.",
+  "tags": [
+   "héritage de zhu xi",
+   "arbalétrier",
+   "zhuge nu",
+   "homme d'armes",
+   "lancier"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "y5bJxKBhXJs",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Anglais : relique perdue, partie pas perdue",
+  "context": "Anglais, âge III-IV, mars 2026",
+  "steps": [],
+  "fr": "Avec les Anglais à deux forums, tu peux céder les reliques si ton économie de fermes grandit à l'abri de la Tour Blanche. L'important est de garder assez d'or, donc de tenir le deuxième filon pour financer l'âge IV.",
+  "en": "With a two town center English, you can give up relics if your farm economy grows safely under the White Tower. What matters is keeping enough gold, so hold the second vein to fund the Imperial Age.",
+  "tags": [
+   "anglais",
+   "tour blanche",
+   "ferme",
+   "or"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "3Uyg20xcEQA",
+  "channel": "Mao Mao",
+  "kind": "plan",
+  "title": "Zhu Xi : âge III rapide avec Tour du Jiangnan et reliques",
+  "context": "Héritage de Zhu Xi contre Daimyos Sengoku, âge II-III, mai 2026 (partiel)",
+  "steps": [
+   "Âge II avec la Tour du Jiangnan, écurie et éclaireurs professionnels",
+   "Âge III avec le monastère Shaolin : le passage coûte peu grâce à la dynastie Tang",
+   "Escorter les moines avec les chevaliers et viser les reliques sûres d'abord",
+   "Régler la tour sur arbalétriers et grenadier et produire sans arrêt dans sa zone",
+   "Garder des lanciers à la maison contre la cavalerie qui raide",
+   "Lancer les fermes autour des greniers avant la fin de la nourriture de chasse"
+  ],
+  "fr": "Le plan donne vite trois reliques et des arbalétriers gratuits, mais il s'effondre si la nourriture manque et si personne ne protège les villageois. Les fermes et quelques lanciers doivent arriver tôt.",
+  "en": "The plan quickly brings three relics and free crossbowmen, but it collapses if food runs out and nobody protects the villagers. Farms and a few spearmen must come early.",
+  "tags": [
+   "héritage de zhu xi",
+   "daimyos sengoku",
+   "tour du jiangnan",
+   "relique",
+   "âge iii rapide"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "3Uyg20xcEQA",
+  "channel": "Mao Mao",
+  "kind": "counter",
+  "title": "Contrer les samouraïs montés des Daimyos Sengoku",
+  "context": "Héritage de Zhu Xi contre Daimyos Sengoku, âge III, mai 2026",
+  "steps": [
+   "Produire des lanciers sans arrêt et accumuler les arbalétriers gratuits de la Tour du Jiangnan",
+   "Déplacer lanciers et arbalétriers ensemble : ne jamais laisser les arbalétriers seuls devant",
+   "Utiliser les grenadiers en soutien et ajouter des nids d'abeilles quand les archers arrivent",
+   "Construire un donjon près du front pour tenir la ligne",
+   "Prendre les améliorations à la forge : une armée sans amélioration perd malgré le nombre"
+  ],
+  "fr": "Les arbalétriers fondent les samouraïs montés, à condition que les lanciers les couvrent. Contre le passage aux archers, les nids d'abeilles font la différence, mais le retard d'améliorations a coûté la partie.",
+  "en": "Crossbowmen melt mounted samurai as long as spearmen cover them. Against the switch to archers, Nests of Bees make the difference, but falling behind on upgrades cost the game.",
+  "tags": [
+   "samouraï monté",
+   "daimyos sengoku",
+   "arbalétrier",
+   "lancier",
+   "nid d'abeilles"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "3Uyg20xcEQA",
+  "channel": "Mao Mao",
+  "kind": "reflex",
+  "title": "Fermes de grenier repérées : raider là",
+  "context": "Daimyos Sengoku contre Héritage de Zhu Xi, âge III, mai 2026",
+  "steps": [],
+  "fr": "Quand tu repères les premières fermes de Zhu Xi ou des Chinois, note la zone : toute leur nourriture y sera, serrée autour des greniers. Attaque pendant la transition, quand ils manquent de nourriture pour produire.",
+  "en": "When you spot the first farms of Zhu Xi or the Chinese, note the area: all their food will be there, packed around the granaries. Attack during the transition, when they lack food to produce.",
+  "tags": [
+   "héritage de zhu xi",
+   "chinois",
+   "grenier",
+   "raid",
+   "ferme"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "3Uyg20xcEQA",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Reliques : en défendre deux plutôt que cinq",
+  "context": "Général, mai 2026",
+  "steps": [],
+  "fr": "Ne disperse pas ton armée pour chaque relique. Choisis celles que tu peux vraiment garder et laisse les autres : à vouloir tout couvrir, tu perds tes unités une par une et tu n'as plus rien pour protéger tes moines.",
+  "en": "Do not spread your army over every relic. Pick those you can really hold and leave the others: trying to cover everything loses your units one by one and leaves nothing to protect your monks.",
+  "tags": [
+   "relique",
+   "moine",
+   "armée",
+   "contrôle de carte"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "3Uyg20xcEQA",
+  "channel": "Mao Mao",
+  "kind": "plan",
+  "title": "Daimyos Sengoku : étouffer Zhu Xi puis gagner aux sites sacrés",
+  "context": "Daimyos Sengoku contre Héritage de Zhu Xi, âge II à IV, mai 2026 (partiel)",
+  "steps": [
+   "Sortir tôt la cavalerie Yari pour chasser les éclaireurs et tuer des villageois",
+   "À l'âge III, passer aux samouraïs montés et raider sans pause tant que l'adversaire n'a pas de lanciers",
+   "Ajouter un deuxième forum, des fermes et des yatai derrière la pression",
+   "Prendre les sites sacrés pour l'obliger à sortir de sa base",
+   "Passer à l'âge IV, prendre les améliorations d'élite et ajouter des ōdachi contre les lanciers"
+  ],
+  "fr": "Les raids de cavalerie privent Zhu Xi de villageois et de nourriture. Les sites sacrés le forcent ensuite à se battre avec une armée moins améliorée, que les unités d'élite et les ōdachi balaient.",
+  "en": "Cavalry raids starve Zhu Xi of villagers and food. Sacred sites then force a fight with a less upgraded army, which elite units and odachi sweep away.",
+  "tags": [
+   "daimyos sengoku",
+   "héritage de zhu xi",
+   "samouraï monté",
+   "site sacré",
+   "raid"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "3Uyg20xcEQA",
+  "channel": "Mao Mao",
+  "kind": "reflex",
+  "title": "Compte à rebours des sites sacrés : préparer la sortie avant la fin",
+  "context": "Général, âge III-IV, mai 2026",
+  "steps": [],
+  "fr": "Si l'adversaire tient les sites sacrés, passe une unité dessus pour interrompre la victoire et gagner du temps. Sers-toi de ce délai pour prendre tes améliorations et regrouper l'armée au lieu de sortir en catastrophe.",
+  "en": "If the opponent holds the sacred sites, step a unit onto one to interrupt the victory and buy time. Use that delay to get upgrades and regroup your army instead of moving out in a panic.",
+  "tags": [
+   "site sacré",
+   "défense",
+   "améliorations"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "TwNXsyKb7ro",
+  "channel": "Jeando Gaming",
+  "kind": "plan",
+  "title": "Zhu Xi : masse de lanciers aguerris dès l'âge II",
+  "context": "Héritage de Zhu Xi contre Ottomans, âge II, mars 2026 (carte Gorge, partiel)",
+  "steps": [
+   "Âge II avec les Jardins de la méditation, puis caserne en premier",
+   "Produire des lanciers en continu et prendre leur version aguerrie pour gagner les premiers combats",
+   "Rechercher les éclaireurs professionnels derrière cette pression",
+   "Ajouter un camp de tir à l'arc pour des Zhuge Nu et une forge",
+   "Harceler l'or adverse, puis reculer si l'armée ennemie est trop grosse et revenir plus nombreux",
+   "Récolter les taxes à la main pour sortir d'autres fonctionnaires impériaux"
+  ],
+  "fr": "L'ouverture surprend en misant sur des lanciers améliorés plutôt que sur la cavalerie. Ils tiennent face aux unités gratuites des écoles militaires ottomanes et laissent les éclaireurs ramasser la chasse.",
+  "en": "The opener surprises by relying on upgraded spearmen instead of cavalry. They hold against the free units from Ottoman military schools and let scouts gather the hunt.",
+  "tags": [
+   "héritage de zhu xi",
+   "ottomans",
+   "lancier",
+   "éclaireurs professionnels",
+   "école militaire"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "TwNXsyKb7ro",
+  "channel": "Jeando Gaming",
+  "kind": "reflex",
+  "title": "Armée adverse partie loin : frapper le deuxième forum",
+  "context": "Héritage de Zhu Xi contre Ottomans, âge II, mars 2026",
+  "steps": [],
+  "fr": "Si tu vois l'armée ennemie courir après tes éclaireurs, attaque aussitôt son deuxième forum. Sans défenseurs, une masse de lanciers peut le brûler sans attendre le bélier.",
+  "en": "If you see the enemy army chasing your scouts, hit their second town center at once. With no defenders, a mass of spearmen can burn it without waiting for a ram.",
+  "tags": [
+   "deux forums",
+   "lancier",
+   "vision",
+   "ottomans"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "TwNXsyKb7ro",
+  "channel": "Jeando Gaming",
+  "kind": "counter",
+  "title": "Punir un Ottoman à deux écoles militaires et deux forums",
+  "context": "Héritage de Zhu Xi contre Ottomans, âge II-III, mars 2026",
+  "steps": [
+   "Repérer tôt les deux écoles militaires et le deuxième forum",
+   "Garder la vision sur son armée pour savoir quand elle quitte sa base",
+   "Regrouper assez de lanciers et de Zhuge Nu avant d'avancer",
+   "Brûler le deuxième forum, puis tuer les villageois autour",
+   "S'il passe à l'âge III, prendre l'armure contre les flèches, passer à l'âge III aussi et finir avec un bélier"
+  ],
+  "fr": "Écoles militaires, deuxième forum et âge III à la suite laissent peu d'armée réelle à l'Ottoman. Une attaque groupée au bon moment fait tomber le forum, et le reste suit.",
+  "en": "Military schools, a second town center and Castle Age in a row leave the Ottoman with little real army. A grouped attack at the right time drops the town center, and the rest follows.",
+  "tags": [
+   "ottomans",
+   "école militaire",
+   "deux forums",
+   "héritage de zhu xi",
+   "timing"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "TwNXsyKb7ro",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Regarder l'armée totale avant de paniquer",
+  "context": "Héritage de Zhu Xi contre Ottomans, mars 2026",
+  "steps": [],
+  "fr": "En combat, l'armée adverse paraît souvent plus grosse qu'elle n'est. Le replay montre ici un joueur déjà en tête, avec des renforts en route : regroupe-les avant d'engager plutôt que de croire la partie perdue.",
+  "en": "In a fight the enemy army often looks bigger than it is. The replay here shows a player already ahead with reinforcements on the way: group them before engaging instead of assuming the game is lost.",
+  "tags": [
+   "replay",
+   "renforts",
+   "armée"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "7BiJqCEEmrc",
+  "channel": "Eddu",
+  "kind": "build",
+  "title": "Zhu Xi : éclaireurs professionnels et assaut total à l'âge II",
+  "context": "Héritage de Zhu Xi, âge I-II, saison 13, mai 2026 (après la refonte des monuments)",
+  "steps": [
+   "Les cinq premiers villageois au bois ; le premier villageois produit pose un moulin près des moutons",
+   "Le deuxième villageois va vers l'or, construit un village puis un camp minier ; le suivant va aussi à l'or, puis retour aux moutons",
+   "Passer à l'âge II avec 2 villageois sur la Tour du Jiangnan, et envoyer 5 villageois de la nourriture au bois avec un camp de bûcherons supervisé",
+   "Ralliement : nourriture jusqu'à 4 villageois, or jusqu'à 4, bois jusqu'à 7, puis de nouveau nourriture",
+   "À l'âge II, écurie collée à la tour et production de 4 éclaireurs ; le fonctionnaire impérial supervise le moulin",
+   "Garder l'or et le bois pour les éclaireurs professionnels (150 bois, 300 or) avant toute autre dépense",
+   "Régler le dépôt des cerfs sur le moulin, pas sur le forum, et ajouter des fonctionnaires impériaux",
+   "Camp de tir à l'arc près de la tour, puis un second, Zhuge Nu en continu et quelques cavaliers, ralliement sur l'or ennemi",
+   "Prendre au fil de l'eau le bois, les techniques de survie, l'attaque puis l'armure à distance, et les béliers"
+  ],
+  "fr": "Tout est investi à l'âge II : les éclaireurs nourrissent la production et la Tour du Jiangnan ajoute des troupes gratuites. Contre des bots, le guide atteint plus de 50 unités vers 11 minutes.",
+  "en": "Everything goes into the Feudal Age: scouts feed production and the Jiangnan Tower adds free troops. Against bots, the guide reaches over 50 units around 11 minutes.",
+  "tags": [
+   "héritage de zhu xi",
+   "éclaireurs professionnels",
+   "tour du jiangnan",
+   "zhuge nu",
+   "assaut total"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "7BiJqCEEmrc",
+  "channel": "Eddu",
+  "kind": "counter",
+  "title": "Zhu Xi contre Français : lanciers et cavaliers",
+  "context": "Héritage de Zhu Xi contre Français, âge II, saison 13, mai 2026",
+  "steps": [
+   "Construire la caserne en premier bâtiment après l'écurie, au lieu du camp de tir à l'arc",
+   "Produire beaucoup de lanciers contre les chevaliers",
+   "Quand les Français répondent avec des archers, produire des cavaliers avec l'écurie déjà en place",
+   "Régler la Tour du Jiangnan sur le lot 4 lanciers et 3 cavaliers"
+  ],
+  "fr": "Contre les Français, la masse de lanciers oblige à sortir des archers, que les cavaliers punissent. Le premier lot gratuit de la Tour du Jiangnan donne exactement cette composition.",
+  "en": "Against the French, massed spearmen force archers, which horsemen then punish. The first free batch of the Jiangnan Tower gives exactly this composition.",
+  "tags": [
+   "français",
+   "héritage de zhu xi",
+   "lancier",
+   "cavalier",
+   "tour du jiangnan"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "7BiJqCEEmrc",
+  "channel": "Eddu",
+  "kind": "tip",
+  "title": "Moulin supervisé : 10 de bois en plus au départ",
+  "context": "Héritage de Zhu Xi, âge I, saison 13, mai 2026",
+  "steps": [],
+  "fr": "Quand les cinq villageois portent leurs 10 de bois, envoie-les aider à finir le moulin et fais-le superviser avant la fin du chantier. Le bois y est déposé avec le bonus du fonctionnaire impérial : 60 au lieu de 50, plus des taxes.",
+  "en": "When the five villagers carry their 10 wood, send them to help finish the mill and have it supervised before it completes. The wood is dropped there with the Imperial Official bonus: 60 instead of 50, plus tax.",
+  "tags": [
+   "héritage de zhu xi",
+   "moulin",
+   "fonctionnaire impérial",
+   "bois",
+   "taxes"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "7BiJqCEEmrc",
+  "channel": "Eddu",
+  "kind": "tip",
+  "title": "Taxes : ramasser l'or à la main vers 30",
+  "context": "Héritage de Zhu Xi et Chinois, âge I-II, saison 13, mai 2026, à jour du patch 17.1",
+  "steps": [],
+  "fr": "Les dépôts de tes villageois laissent de l'or de taxes, y compris au forum depuis le patch 17.1. Tant que tu as peu de fonctionnaires impériaux, fais ramasser cet or à la main vers 30, car chacun en porte 40 au maximum, puis remets-le en supervision.",
+  "en": "Your villagers' drop-offs leave tax gold, including at the town center since patch 17.1. While you have few Imperial Officials, have that gold picked up by hand at around 30, since each carries 40 at most, then put the official back on supervise.",
+  "tags": [
+   "chinois",
+   "héritage de zhu xi",
+   "taxes",
+   "fonctionnaire impérial"
+  ],
+  "level": "low",
+  "verif": "corrige"
+ },
+ {
+  "video": "7BiJqCEEmrc",
+  "channel": "Eddu",
+  "kind": "tip",
+  "title": "Garder des fonctionnaires libres pour les taxes",
+  "context": "Héritage de Zhu Xi et Chinois, âge II, saison 13, mai 2026",
+  "steps": [],
+  "fr": "Ne mets pas tous tes fonctionnaires impériaux en supervision : il en faut de libres pour ramasser les taxes automatiquement. Sans eux, peu de villageois à l'or ne suffisent plus à payer les améliorations.",
+  "en": "Do not put all your Imperial Officials on supervise: some must stay free to collect taxes automatically. Without them, a few villagers on gold are no longer enough to pay for upgrades.",
+  "tags": [
+   "fonctionnaire impérial",
+   "taxes",
+   "chinois",
+   "héritage de zhu xi"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "N5PpJ3fVfbA",
+  "channel": "NightShift Gaming",
+  "kind": "build",
+  "title": "Chinois : ouverture standard aux éclaireurs professionnels",
+  "context": "Chinois, âge I-II, avr. 2026, à jour du patch 17.1",
+  "steps": [
+   "Moulin près des baies et du bois, mais manger d'abord les moutons, posés entre le moulin et le forum",
+   "Deux villageois à l'or avec une maison et un camp minier, puis ralliement aux moutons",
+   "Académie impériale avec 4 villageois de la nourriture, placée pour couvrir moulin et camp de bûcherons",
+   "Envoyer ensuite ces villageois au bois, produire un fonctionnaire impérial, puis un deuxième",
+   "Superviser le moulin et le bois, ramasser l'or des taxes à la main",
+   "Écurie, éclaireurs professionnels, puis 4 éclaireurs (5 avec celui du départ) sur les cerfs",
+   "Ajouter le deuxième bâtiment militaire selon l'adversaire et monter à 12 ou 13 au bois",
+   "Prendre l'amélioration du bois et les techniques de survie, puis viser l'âge III vers 10 minutes"
+  ],
+  "fr": "L'Académie impériale augmente de 50 % les taxes de dépôt du moulin et du camp de bûcherons, ce qui finance les éclaireurs professionnels. On défend avec une petite armée puis on passe à l'âge III vers 10 minutes.",
+  "en": "The Imperial Academy raises drop-off tax from the mill and lumber camp by 50%, which funds professional scouts. Defend with a small army, then age to Castle around 10 minutes.",
+  "tags": [
+   "chinois",
+   "académie impériale",
+   "éclaireurs professionnels",
+   "fonctionnaire impérial",
+   "taxes"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "N5PpJ3fVfbA",
+  "channel": "NightShift Gaming",
+  "kind": "plan",
+  "title": "Chinois : l'ordre des monuments et des dynasties",
+  "context": "Chinois, âge II à IV, avr. 2026 (avant l'extension)",
+  "steps": [
+   "Académie impériale à l'âge II, quel que soit l'adversaire",
+   "Palais impérial vers 10 minutes, puis chevaliers de trois écuries pour prendre les reliques",
+   "Barbacane du Soleil sur le sanglier entre 16 et 18 minutes : 8 villageois à l'abri et dynastie Song active",
+   "Construire les greniers et environ 40 fermes pendant la dynastie Song, sans attaquer en même temps",
+   "Le plus souvent, passer à l'âge IV avec la Porte de la Grande Muraille posée devant les fermes",
+   "Améliorer l'armée déjà en place et prendre un gros filon d'or avec un donjon",
+   "Ajouter ensuite le second monument de l'âge III pour la dynastie Yuan et placer les reliques dans des pagodes",
+   "Finir avec des canonniers à main, accompagnés de chevaliers si l'or le permet, sinon de cavaliers ou de lanciers"
+  ],
+  "fr": "Les monuments ne changent pas selon l'adversaire ; seules la durée de l'âge II et les unités s'adaptent. Le moment faible est la transition vers les fermes : une fois passée, la civilisation devient très forte.",
+  "en": "Landmarks do not change with the opponent; only Feudal length and units adapt. The weak moment is the farm transition: once past it, the civilization becomes very strong.",
+  "tags": [
+   "chinois",
+   "dynastie song",
+   "dynastie yuan",
+   "barbacane du soleil",
+   "canonnier à main"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "N5PpJ3fVfbA",
+  "channel": "NightShift Gaming",
+  "kind": "tip",
+  "title": "Chinois : disposer les greniers pour cumuler leur bonus",
+  "context": "Chinois, âge III, avr. 2026",
+  "steps": [],
+  "fr": "Chaque grenier accélère de 10 % la récolte des fermes proches et les bonus se cumulent. Place trois greniers en triangle, à quatre cases d'écart pour loger deux rangées de fermes : environ 40 fermes profitent alors de l'effet.",
+  "en": "Each granary speeds up nearby farming by 10% and the bonuses stack. Place three granaries in a triangle, four tiles apart to fit two rows of farms: about 40 farms then benefit.",
+  "tags": [
+   "chinois",
+   "grenier",
+   "ferme",
+   "dynastie song"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "N5PpJ3fVfbA",
+  "channel": "NightShift Gaming",
+  "kind": "tip",
+  "title": "Superviser les dépôts, pas les bâtiments militaires",
+  "context": "Chinois et Héritage de Zhu Xi, avr. 2026",
+  "steps": [],
+  "fr": "Un fonctionnaire impérial ajoute 20 % de ressources sur le dépôt qu'il supervise. Laisse-le là et ne le mets sur une forge ou une caserne que pour une urgence, puis remets-le. Pour plus d'unités, construis d'autres bâtiments militaires.",
+  "en": "An Imperial Official adds 20% resources at the drop-off it supervises. Leave it there and only move it to a blacksmith or barracks in an emergency, then put it back. For more units, build more military buildings.",
+  "tags": [
+   "chinois",
+   "fonctionnaire impérial",
+   "supervision",
+   "économie"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "N5PpJ3fVfbA",
+  "channel": "NightShift Gaming",
+  "kind": "tip",
+  "title": "Commencer les fermes avant la fin de la chasse",
+  "context": "Chinois, âge III, avr. 2026",
+  "steps": [],
+  "fr": "Lance les fermes quand les cerfs s'épuisent mais qu'il reste le sanglier et les baies. Si tu attends d'être à court, tu restes longtemps sans nourriture. Pendant cette phase, défends et raide, sans grosse attaque.",
+  "en": "Start farms when the deer run out but the boar and berries remain. If you wait until you are dry, you stay without food for a long time. During this phase, defend and raid, without a big attack.",
+  "tags": [
+   "chinois",
+   "ferme",
+   "transition",
+   "sanglier"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "N5PpJ3fVfbA",
+  "channel": "NightShift Gaming",
+  "kind": "reflex",
+  "title": "Palais impérial : révéler les villageois juste avant de raider",
+  "context": "Chinois, âge III, avr. 2026",
+  "steps": [],
+  "fr": "Quand tes chevaliers sont prêts, active le Palais impérial : il montre pendant 15 secondes tous les villageois adverses et leurs abords. Envoie alors plusieurs groupes en même temps là où personne ne défend.",
+  "en": "When your knights are ready, activate the Imperial Palace: for 15 seconds it shows every enemy villager and their surroundings. Then send several groups at once where nobody is defending.",
+  "tags": [
+   "chinois",
+   "palais impérial",
+   "raid",
+   "chevalier"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "N5PpJ3fVfbA",
+  "channel": "NightShift Gaming",
+  "kind": "counter",
+  "title": "Chinois : choisir la composition selon l'adversaire",
+  "context": "Chinois, âge II-III, avr. 2026",
+  "steps": [
+   "Contre les Français (chevaliers et archers), commencer par des lanciers puis ajouter des cavaliers",
+   "Contre les Byzantins (limitanei et archers longs), jouer cavaliers et archers",
+   "Contre des cataphractes et archers longs, rester sur les chevaliers",
+   "Contre des archers à cheval rus, chevaliers ou cavaliers avec des archers",
+   "Contre une armée mêlant siège, archers et hommes d'armes, jouer lanciers, arbalétriers et cavaliers"
+  ],
+  "fr": "Il n'y a pas de composition unique. Chevaliers et archers forment l'option simple ; lanciers, arbalétriers et cavaliers couvrent une armée mixte et coûtent moins cher après la transition vers les fermes.",
+  "en": "There is no single composition. Knights and archers are the simple option; spearmen, crossbowmen and horsemen cover a mixed army and cost less after the farm transition.",
+  "tags": [
+   "chinois",
+   "composition",
+   "français",
+   "byzantins",
+   "rus"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "N5PpJ3fVfbA",
+  "channel": "NightShift Gaming",
+  "kind": "tip",
+  "title": "Chinois : archers à l'âge II, pas de Zhuge Nu précoces",
+  "context": "Chinois, âge II, avr. 2026",
+  "steps": [],
+  "fr": "Les Zhuge Nu des Chinois demandent la dynastie Song, donc deux monuments de l'âge II, et sont lents. Au début, préfère les archers, plus mobiles et avec un bonus contre l'infanterie légère. Les Zhuge Nu conviennent mieux à Zhu Xi, qui a plus d'améliorations pour eux.",
+  "en": "Chinese Zhuge Nu require the Song Dynasty, so two Feudal landmarks, and are slow. Early on prefer archers, more mobile and with a bonus against light infantry. Zhuge Nu suit Zhu Xi better, who has more upgrades for them.",
+  "tags": [
+   "chinois",
+   "zhuge nu",
+   "archer",
+   "héritage de zhu xi",
+   "dynastie song"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "N5PpJ3fVfbA",
+  "channel": "NightShift Gaming",
+  "kind": "tip",
+  "title": "Canonniers à main : attendre le gros filon d'or",
+  "context": "Chinois, âge IV, avr. 2026",
+  "steps": [],
+  "fr": "Les canonniers à main chinois sont excellents grâce à leur portée supplémentaire, mais ils dévorent l'or. Améliore d'abord tes chevaliers et archers, sécurise un gros filon avec un donjon, puis fais la transition.",
+  "en": "Chinese handcannoneers are excellent thanks to their extra range, but they devour gold. First upgrade your knights and archers, secure a big vein with a keep, then make the transition.",
+  "tags": [
+   "chinois",
+   "canonnier à main",
+   "or",
+   "donjon"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "N5PpJ3fVfbA",
+  "channel": "NightShift Gaming",
+  "kind": "reflex",
+  "title": "Avant de supprimer un camp de bûcherons, vérifier les taxes",
+  "context": "Chinois, âge III, avr. 2026",
+  "steps": [],
+  "fr": "Avant de supprimer un vieux camp de bûcherons ou un moulin, regarde s'il contient encore de l'or des taxes et ramasse-le. Évite aussi le double-clic, qui sélectionne et détruit tous les camps d'un coup.",
+  "en": "Before deleting an old lumber camp or mill, check whether it still holds tax gold and collect it. Also avoid double-clicking, which selects and destroys every camp at once.",
+  "tags": [
+   "chinois",
+   "taxes",
+   "camp de bûcherons",
+   "erreur"
+  ],
+  "level": "low",
+  "verif": "ok"
+ }
+]

@@ -1,0 +1,713 @@
+[
+ {
+  "video": "2314IjtiR5c",
+  "channel": "VortiX",
+  "kind": "build",
+  "title": "Tughlaq sur carte d'eau : double port puis éléphants",
+  "context": "Tughlaq, carte Quatre lacs et cartes hybrides ou d'eau, âges I-II, mars 2026, à jour du patch 16.2",
+  "steps": [
+   "Départ : 5 villageois au bois avec l'éléphant ouvrier comme dépôt, 1 villageois construit le port",
+   "2 villageois suivants à la nourriture, rejoints par celui du port ; le suivant construit la maison puis va au bois",
+   "Tous les suivants au bois, et bateaux de pêche en continu dès que le port est fini",
+   "Après avoir lancé le 3e bateau de pêche, poser le deuxième port, puis la deuxième maison",
+   "Se stabiliser à 11 villageois au bois et 3 à la nourriture, en produisant des bateaux depuis les deux ports",
+   "Produire un second éléphant ouvrier pour l'or et y mettre 3 villageois",
+   "Passer à l'âge II avec 6 villageois par le Dôme de la foi, puis envoyer ces 6 à l'or (9 au total)",
+   "À l'arrivée : écurie immédiate, éléphant soigneur, puis éléphants pillards sans arrêt",
+   "Ajouter une caserne si l'adversaire fait de la cavalerie, sinon un camp de tir à l'arc ; puis l'amélioration économique et la brouette"
+  ],
+  "fr": "Sur l'eau, l'éléphant ouvrier économise les camps de bûcherons et chaque dépôt des villageois rapporte un peu plus (les bateaux de pêche n'ont plus ce bonus). Deux ports très tôt financent ensuite une production continue d'éléphants soigneurs et pillards à l'âge II.",
+  "en": "On water, the worker elephant saves lumber camps and every villager drop-off yields a little more (fishing boats no longer get this bonus). Two very early docks then fund nonstop healer and raider elephants in the Feudal Age.",
+  "tags": [
+   "tughlaq",
+   "carte d'eau",
+   "port",
+   "pêche",
+   "éléphant soigneur",
+   "éléphant pillard",
+   "dôme de la foi"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "2314IjtiR5c",
+  "channel": "VortiX",
+  "kind": "tip",
+  "title": "Trois bateaux de pêche au maximum par banc profond",
+  "context": "Général, cartes d'eau, mars 2026",
+  "steps": [],
+  "fr": "Ne laisse pas plus de trois bateaux de pêche sur un même banc d'eau profonde : il se régénère et dure alors presque toute la partie. Envoie les autres sur le poisson de rive, récolté presque aussi vite, et limite-toi à environ 13 à 15 bateaux par étang.",
+  "en": "Keep no more than three fishing boats on one deep-water shoal: it regenerates and then lasts almost the whole game. Send the others to shoreline fish, gathered nearly as fast, and stop at about 13 to 15 boats per pond.",
+  "tags": [
+   "pêche",
+   "carte d'eau",
+   "économie"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "2314IjtiR5c",
+  "channel": "VortiX",
+  "kind": "tip",
+  "title": "Tughlaq : garder un carré vide entre les maisons pour le fort",
+  "context": "Tughlaq, âges I-II, mars 2026",
+  "steps": [],
+  "fr": "Construis tes premières maisons collées en carré, en laissant au centre la place d'un fort de Tughlaqabad. Quand tu le poseras avec le gouverneur de nourriture, il sera déjà entouré de maisons et rapportera tout de suite.",
+  "en": "Build your first houses side by side in a square, leaving room in the middle for a Tughlaqabad Fort. When you place it with the food governor, it is already surrounded by houses and pays off at once.",
+  "tags": [
+   "tughlaq",
+   "maison",
+   "fort de tughlaqabad",
+   "gouverneur"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "2314IjtiR5c",
+  "channel": "VortiX",
+  "kind": "tip",
+  "title": "Tughlaq : la forge peut attendre",
+  "context": "Tughlaq, âge II, mars 2026",
+  "steps": [],
+  "fr": "Les technologies Tughlaq se recherchent en 5 secondes environ. Inutile de poser la forge tôt : harcèle d'abord, puis construis-la juste avant l'attaque décisive et prends d'un coup les dégâts des archers et l'armure à distance.",
+  "en": "Tughlaq technologies finish in about 5 seconds. No need for an early blacksmith: poke first, then build it just before the decisive attack and take archer damage and ranged armor back to back.",
+  "tags": [
+   "tughlaq",
+   "forge",
+   "améliorations",
+   "timing"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "2314IjtiR5c",
+  "channel": "VortiX",
+  "kind": "reflex",
+  "title": "Expansion sur un second étang : sortir une galère",
+  "context": "Tughlaq, carte Quatre lacs, âge II, mars 2026",
+  "steps": [],
+  "fr": "Quand tu ouvres un port sur l'étang secondaire, produis une galère pour le garder : elle empêche l'adversaire d'y poser son propre port.",
+  "en": "When you open a dock on the secondary pond, build a galley to guard it: it stops the opponent from placing a dock there.",
+  "tags": [
+   "carte d'eau",
+   "galère",
+   "port"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "2314IjtiR5c",
+  "channel": "VortiX",
+  "kind": "tip",
+  "title": "Ne pas sécuriser trop d'étangs à la fois",
+  "context": "Tughlaq, carte Quatre lacs, âge II, mars 2026",
+  "steps": [],
+  "fr": "Chaque nouvel étang met longtemps à se rembourser. Si tu en prends trop pendant que l'adversaire passe vite à l'âge III, tu te fais dépasser : garde un œil sur ses villageois à l'or et sur les reliques.",
+  "en": "Each new pond takes long to pay for itself. If you grab too many while the opponent goes to Castle fast, you get overtaken: watch the villagers on gold and the relics.",
+  "tags": [
+   "carte d'eau",
+   "économie",
+   "reliques",
+   "reconnaissance"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "2314IjtiR5c",
+  "channel": "VortiX",
+  "kind": "tip",
+  "title": "Une avance en améliorations ne gagne pas le combat toute seule",
+  "context": "Tughlaq, âges III-IV, mars 2026",
+  "steps": [],
+  "fr": "Une armée Tughlaq entièrement élite peut perdre nettement contre des unités vétérans si l'engagement est mauvais. Même avec une meilleure économie, soigne le placement au lieu de foncer sur les tours adverses.",
+  "en": "A fully elite Tughlaq army can lose badly to veteran units if the engagement is poor. Even with a better economy, set up your fight instead of charging into enemy towers.",
+  "tags": [
+   "tughlaq",
+   "engagement",
+   "améliorations"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "_KYbv6bxvew",
+  "channel": "Mao Mao",
+  "kind": "plan",
+  "title": "Tughlaq : deux centres-villes puis forts, jusqu'à l'âge IV",
+  "context": "Tughlaq contre Héritage de Zhu Xi, âges II-IV, janv. 2026",
+  "steps": [
+   "Passer à l'âge II par la Tour de la Victoire et continuer à miner la pierre",
+   "Poser le deuxième centre-ville à l'arrière, sur la pierre et l'or",
+   "Construire un fort avec le gouverneur qui accélère la production des centres-villes",
+   "Passer à l'âge III par la Maison du savoir, puis ajouter le fort de nourriture entouré de maisons et de fermes",
+   "Prendre le gouverneur qui réduit le coût des technologies avant d'acheter les grosses améliorations",
+   "Passer à l'âge IV par l'Académie de Hisar, qui rapporte nourriture et or pour chaque gouverneur actif",
+   "Finir avec archers, éléphants pillards, éléphants de guerre, couleuvriniers et bombardes"
+  ],
+  "fr": "Si l'adversaire joue aussi l'économie, deux centres-villes accélérés donnent vite plus de villageois que Zhu Xi. Les forts protègent l'or et les fermes, puis l'armée d'éléphants améliorée à l'âge IV fait la différence.",
+  "en": "If the opponent also plays economy, two sped-up town centers quickly out-produce Zhu Xi in villagers. Forts protect gold and farms, then the upgraded Imperial elephant army makes the difference.",
+  "tags": [
+   "tughlaq",
+   "héritage de zhu xi",
+   "deux centres-villes",
+   "fort de tughlaqabad",
+   "gouverneur",
+   "académie de hisar"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "_KYbv6bxvew",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Tughlaq : le gouverneur des technologies avant les améliorations",
+  "context": "Tughlaq, âges III-IV, janv. 2026",
+  "steps": [],
+  "fr": "Le gouverneur qui réduit le coût des technologies monte de 15 à 20 puis 25 % selon son rang. Installe-le avant d'acheter les améliorations d'élite et de forge, pour qu'il soit rentabilisé.",
+  "en": "The governor that cuts technology cost goes from 15 to 20 then 25% with its rank. Set it up before buying elite and blacksmith upgrades so that it pays off.",
+  "tags": [
+   "tughlaq",
+   "gouverneur",
+   "améliorations"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "_KYbv6bxvew",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Tughlaq : cumuler les bonus sur l'éléphant de guerre",
+  "context": "Tughlaq contre Héritage de Zhu Xi, âge IV, janv. 2026",
+  "steps": [],
+  "fr": "L'éléphant de guerre devient redoutable quand les bonus s'additionnent : vitesse d'attaque de la Tour de la Victoire, points de vie du gouverneur d'éléphants et technologie de vitesse de déplacement. Produis-le dans la zone de la Tour et du fort pour en profiter.",
+  "en": "The war elephant becomes fearsome when bonuses stack: attack speed from the Tower of Victory, health from the elephant governor and the movement speed technology. Produce it within the Tower's and the fort's area to benefit.",
+  "tags": [
+   "tughlaq",
+   "éléphant de guerre",
+   "tour de la victoire",
+   "gouverneur"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "_KYbv6bxvew",
+  "channel": "Mao Mao",
+  "kind": "plan",
+  "title": "Finir Zhu Xi : bombardes, vol de reliques et production détruite",
+  "context": "Tughlaq contre Héritage de Zhu Xi, âge IV, janv. 2026",
+  "steps": [
+   "Avancer avec archers et couleuvriniers derrière les éléphants de guerre, qui encaissent",
+   "Détruire les avant-postes et les défenses aux bombardes",
+   "Poser une mosquée près de sa base et amener des lettrés pour prendre les reliques une fois le bâtiment détruit",
+   "Raser les casernes et camps de tir pour que les renforts n'arrivent plus",
+   "Envoyer un détachement sur sa dernière mine d'or"
+  ],
+  "fr": "Avec cinq reliques, Zhu Xi ne manque pas d'or. Pour conclure, il faut lui prendre ses reliques, raser ses bâtiments militaires et couper sa dernière mine plutôt que chercher seulement les unités.",
+  "en": "With five relics, Zhu Xi does not run out of gold. To close the game, take the relics, raze the military buildings and cut the last mine instead of only chasing units.",
+  "tags": [
+   "tughlaq",
+   "héritage de zhu xi",
+   "reliques",
+   "bombarde",
+   "production"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "_KYbv6bxvew",
+  "channel": "Mao Mao",
+  "kind": "reflex",
+  "title": "Combat à distance en vue : prendre l'attaque à distance d'abord",
+  "context": "Héritage de Zhu Xi contre Tughlaq, âge IV, janv. 2026",
+  "steps": [],
+  "fr": "Avant un gros combat d'arbalétriers et de Chu Ko Nu, vérifie tes améliorations de forge. Sans l'attaque à distance, face à une armure à distance de +3, l'armée de Zhu Xi perd un combat qui était équilibré en nombre.",
+  "en": "Before a big fight with crossbowmen and Zhuge Nu, check your blacksmith upgrades. Without ranged attack, facing +3 ranged armor, the Zhu Xi army loses a fight that was even in numbers.",
+  "tags": [
+   "héritage de zhu xi",
+   "forge",
+   "arbalétrier",
+   "chu ko nu",
+   "améliorations"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "_KYbv6bxvew",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Éviter les arbalétriers contre une armée légère",
+  "context": "Héritage de Zhu Xi contre Tughlaq, âges III-IV, janv. 2026",
+  "steps": [],
+  "fr": "Les arbalétriers n'ont pas de bonus contre des archers ni contre des éléphants pillards, qui sont une cavalerie légère très protégée contre les tirs. Contre ces éléphants, il faut surtout beaucoup de lanciers.",
+  "en": "Crossbowmen have no bonus against archers or raider elephants, which are light cavalry with high ranged armor. Against those elephants you mostly need many spearmen.",
+  "tags": [
+   "héritage de zhu xi",
+   "tughlaq",
+   "arbalétrier",
+   "éléphant pillard",
+   "lancier"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Z-7Fdstpnc0",
+  "channel": "Jeando Gaming",
+  "kind": "plan",
+  "title": "Tughlaq sur l'eau contre Sengoku : pêche massive puis armée d'infanterie et d'éléphants",
+  "context": "Tughlaq contre Sengoku, carte avec eau, âges I-IV, janv. 2026 (partiel), à jour du patch 16.2",
+  "steps": [
+   "Mettre 12 villageois au bois et ouvrir un deuxième port quand l'adversaire ignore l'eau",
+   "Produire des bateaux de pêche sans relâche, puis prendre l'or pour passer l'âge",
+   "Rechercher tôt l'amélioration économique pour les villageois (elle n'aide plus les bateaux de pêche)",
+   "Ouvrir deux casernes et des piquiers en prévision de la cavalerie",
+   "À l'âge III, poser un donjon ou un fort pour tenir la zone d'or, puis ajouter hommes d'armes, archers et éléphants",
+   "Raider les villageois à l'or, puis améliorer les unités en élite dès l'âge IV"
+  ],
+  "fr": "Quand le Sengoku laisse l'eau libre, deux ports donnent au Tughlaq une économie supérieure. Elle permet de survivre aux gros combats et de relancer l'armée jusqu'aux améliorations d'élite.",
+  "en": "When Sengoku leaves the water open, two docks give Tughlaq a stronger economy. It lets you survive the big fights and rebuild the army until elite upgrades.",
+  "tags": [
+   "tughlaq",
+   "sengoku",
+   "pêche",
+   "port",
+   "piquier",
+   "éléphant"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "Z-7Fdstpnc0",
+  "channel": "Jeando Gaming",
+  "kind": "reflex",
+  "title": "Tughlaq : passer en élite pendant que l'adversaire attaque",
+  "context": "Tughlaq contre Sengoku, âge IV, janv. 2026",
+  "steps": [],
+  "fr": "Quand l'adversaire profite de ton passage à l'âge IV pour attaquer, améliore aussitôt tes piquiers et tes archers en élite. La recherche est quasi instantanée et retourne son timing.",
+  "en": "When the opponent uses your Imperial age-up to attack, upgrade your spearmen and archers to elite at once. Research is almost instant and turns the timing around.",
+  "tags": [
+   "tughlaq",
+   "élite",
+   "timing",
+   "âge iv"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Z-7Fdstpnc0",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Tughlaq : placer les écuries près du fort de cavalerie",
+  "context": "Tughlaq, âges III-IV, janv. 2026",
+  "steps": [],
+  "fr": "Le gouverneur qui donne des points de vie à la cavalerie ne vaut que pour les unités produites dans sa zone. Construis tes écuries autour de ce fort, sinon elles n'ont pas le bonus.",
+  "en": "The governor that gives cavalry extra health only works for units produced in its area. Build your stables around that fort, otherwise they get no bonus.",
+  "tags": [
+   "tughlaq",
+   "écurie",
+   "gouverneur",
+   "fort de tughlaqabad"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Z-7Fdstpnc0",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Tughlaq : protéger le fort qui réduit le prix des technologies",
+  "context": "Tughlaq, âges III-IV, janv. 2026",
+  "steps": [],
+  "fr": "Si le fort du gouverneur des technologies tombe, toutes les améliorations suivantes coûtent plus cher. Pose-le loin du front et garde les forts avancés pour tenir l'or.",
+  "en": "If the fort holding the technology governor falls, every later upgrade costs more. Place it away from the front and use forward forts to hold gold.",
+  "tags": [
+   "tughlaq",
+   "gouverneur",
+   "fort de tughlaqabad",
+   "améliorations"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "SAxu2RSF2t0",
+  "channel": "Mao Mao",
+  "kind": "build",
+  "title": "Tughlaq : fort de nourriture près de l'or puis âge III",
+  "context": "Tughlaq contre Sengoku, carte terrestre, âges I-III, févr. 2026 (partiel)",
+  "steps": [
+   "Ouvrir sur le cerf ou les baies avec l'éléphant ouvrier comme dépôt mobile, et garder les moutons pour plus tard",
+   "Passer à l'âge II par la Tour de la Victoire, vers 2:10-2:15",
+   "Mettre 6 villageois à la pierre pour financer le fort",
+   "Poser le fort de Tughlaqabad à côté de l'or avec le gouverneur de nourriture, puis l'améliorer jusqu'au rang 3",
+   "Entourer le fort de maisons et prendre l'amélioration économique unique",
+   "Sortir quelques éléphants pillards contre les archers adverses",
+   "Passer à l'âge III par la Maison du savoir et poser un monastère pour les reliques"
+  ],
+  "fr": "Le fort sécurise l'or et fournit une nourriture passive qui grimpe avec les maisons autour. Il finance les éléphants pillards et le passage à l'âge III contre un Sengoku qui y va directement.",
+  "en": "The fort secures gold and gives passive food that grows with nearby houses. It funds raider elephants and the Castle age-up against a Sengoku going there directly.",
+  "tags": [
+   "tughlaq",
+   "sengoku",
+   "fort de tughlaqabad",
+   "gouverneur",
+   "éléphant pillard",
+   "tour de la victoire"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "SAxu2RSF2t0",
+  "channel": "Mao Mao",
+  "kind": "counter",
+  "title": "Sengoku contre les éléphants pillards : lanciers en masse puis tanegashima",
+  "context": "Sengoku contre Tughlaq, âge III, févr. 2026",
+  "steps": [
+   "Passer directement à l'âge III et prendre les reliques, avec quelques samouraïs montés pour l'escorte",
+   "Dès que les éléphants pillards arrivent, produire une masse de lanciers avec leurs améliorations",
+   "Harceler les villageois avec des shinobi pendant ce temps",
+   "Quand le Tughlaq passe aux hommes d'armes, ajouter des tanegashima",
+   "Attaquer avec l'ensemble une fois les éléphants tombés"
+  ],
+  "fr": "Le Tughlaq attend des samouraïs montés ; une masse de lanciers le prend à contre-pied et détruit ses éléphants. Les tanegashima répondent ensuite aux hommes d'armes et finissent la partie.",
+  "en": "Tughlaq expects mounted samurai; a mass of spearmen catches it off guard and destroys the elephants. Tanegashima then answer men-at-arms and finish the game.",
+  "tags": [
+   "sengoku",
+   "tughlaq",
+   "lancier",
+   "tanegashima",
+   "éléphant pillard",
+   "shinobi"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "SAxu2RSF2t0",
+  "channel": "Mao Mao",
+  "kind": "reflex",
+  "title": "Tughlaq : masse de lanciers en vue, passer aux archers",
+  "context": "Tughlaq contre Sengoku, âge III, févr. 2026",
+  "steps": [],
+  "fr": "Dès que l'éclaireur voit une masse de lanciers, arrête les éléphants pillards et passe aux archers ou aux hommes d'armes. L'amélioration vétéran arrive en 5 secondes si tu as l'or ; attendre coûte toute l'armée d'éléphants.",
+  "en": "As soon as your scout sees massed spearmen, stop raider elephants and switch to archers or men-at-arms. The veteran upgrade takes 5 seconds if you have the gold; waiting costs the whole elephant army.",
+  "tags": [
+   "tughlaq",
+   "lancier",
+   "archer",
+   "homme d'armes",
+   "transition",
+   "reconnaissance"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "SAxu2RSF2t0",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Tughlaq : attaquer juste après le passage d'âge",
+  "context": "Tughlaq, âges II-III, févr. 2026",
+  "steps": [],
+  "fr": "Inutile de replier l'armée en arrivant à l'âge III. Garde de l'or de côté, achète les améliorations d'unités et de forge en quelques secondes, puis pousse avant que l'adversaire ait les siennes.",
+  "en": "No need to pull your army back when you reach Castle. Save some gold, buy unit and blacksmith upgrades within seconds, then push before the opponent has theirs.",
+  "tags": [
+   "tughlaq",
+   "timing",
+   "âge iii",
+   "améliorations"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "M4ZrLbdZiaI",
+  "channel": "BeastyqtSC2",
+  "kind": "tip",
+  "title": "Tughlaq : bloquer les charges avec les éléphants ouvriers",
+  "context": "Tughlaq contre Français, âges III-IV, mars 2026",
+  "steps": [],
+  "fr": "Place des éléphants ouvriers en position fixe devant ton armée : ils font barrage et cassent les charges de cavalerie pendant que tes troupes frappent derrière. C'est une astuce de build pour s'amuser, mais elle a très bien marché en combat.",
+  "en": "Put worker elephants on hold position in front of your army: they body-block and break cavalry charges while your troops hit from behind. It comes from a troll build, but it worked very well in fights.",
+  "tags": [
+   "tughlaq",
+   "français",
+   "éléphant ouvrier",
+   "chevalier",
+   "micro"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "M4ZrLbdZiaI",
+  "channel": "BeastyqtSC2",
+  "kind": "tip",
+  "title": "Pas d'éléphants pillards à l'âge II contre les Français",
+  "context": "Tughlaq contre Français, âge II, mars 2026",
+  "steps": [],
+  "fr": "Le plan fort de nourriture, éléphants pillards puis âge III rapide s'adapte selon l'adversaire. Contre les Français, saute les éléphants pillards à l'âge II : ils n'y sont pas efficaces, garde le fort et le passage à l'âge III.",
+  "en": "The food fort, raider elephants, then fast Castle plan depends on the opponent. Against the French, skip Feudal raider elephants: they do not work there; keep the fort and the Castle age-up.",
+  "tags": [
+   "tughlaq",
+   "français",
+   "éléphant pillard",
+   "fort de tughlaqabad"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "M4ZrLbdZiaI",
+  "channel": "BeastyqtSC2",
+  "kind": "plan",
+  "title": "Tughlaq : gros push unique derrière les forts",
+  "context": "Tughlaq contre Français, âges II-IV, mars 2026 (partiel)",
+  "steps": [
+   "Miner assez de pierre tôt pour ne pas retarder le premier fort",
+   "Si le timing rapide est manqué, jouer la durée et multiplier les forts",
+   "Donner un gouverneur différent à chaque fort, sans se presser de tous les améliorer",
+   "Produire un groupe d'éléphants ouvriers pour servir de barrage",
+   "Remplir la population puis lancer une seule grosse attaque avec des mangonneaux"
+  ],
+  "fr": "Quand le timing d'âge III est raté, le Tughlaq peut se replier sur ses forts et préparer une seule attaque massive, protégée par un mur d'éléphants ouvriers.",
+  "en": "When the Castle timing is missed, Tughlaq can fall back on its forts and prepare a single massive attack, protected by a wall of worker elephants.",
+  "tags": [
+   "tughlaq",
+   "français",
+   "fort de tughlaqabad",
+   "mangonneau",
+   "éléphant ouvrier"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "YBPOMJXnF5g",
+  "channel": "Mao Mao and Swaggy Professor",
+  "kind": "plan",
+  "title": "Tughlaq contre Abbassides : fort avancé pendant le boom",
+  "context": "Tughlaq contre Dynastie abbasside, âges II-III, avr. 2026",
+  "steps": [
+   "Poser un premier fort chez soi pour couvrir l'or et les cerfs, et passer à l'âge II par la Tour de la Victoire",
+   "Ajouter un deuxième centre-ville sur la pierre et continuer à la miner",
+   "Quand l'Abbasside s'étend sans armée, envoyer des villageois construire un fort près de son or et de son nouveau centre-ville",
+   "Y mettre le gouverneur des guerriers émirs et l'améliorer : la portée du fort augmente et les guerriers harcèlent sur place",
+   "Viser le centre-ville avancé avec les guerriers et le génie de siège",
+   "Pendant qu'il se défend, passer à l'âge III et prendre des reliques, même si le fort finit par tomber"
+  ],
+  "fr": "Contre un Abbasside à trois centres-villes sans unités, un fort avancé avec guerriers émirs détruit un centre-ville et l'occupe longtemps. L'économie à deux centres-villes continue derrière : perdre le fort n'est pas grave.",
+  "en": "Against an Abbasid on three town centers with no units, a forward fort with Amir warriors kills a town center and keeps the opponent busy. Your two-town-center economy keeps running, so losing the fort is fine.",
+  "tags": [
+   "tughlaq",
+   "dynastie abbasside",
+   "fort de tughlaqabad",
+   "guerriers émirs",
+   "gouverneur",
+   "deux centres-villes"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "YBPOMJXnF5g",
+  "channel": "Mao Mao and Swaggy Professor",
+  "kind": "counter",
+  "title": "Abbassides contre un fort Tughlaq avancé",
+  "context": "Dynastie abbasside contre Tughlaq, âges II-III, avr. 2026",
+  "steps": [
+   "Garder quelques unités avant d'ouvrir un troisième centre-ville et éclairer les villageois qui sortent de sa base",
+   "Produire lanciers et arbalétriers pour éliminer les guerriers émirs",
+   "Ne pas plonger sous le fort : ses tirs font très mal",
+   "Passer à l'âge III et poser un atelier de siège pour des trébuchets",
+   "Conserver ensuite les trébuchets pour les autres forts"
+  ],
+  "fr": "Un fort amélioré ne se prend pas à l'infanterie. Tiens-toi hors de portée, tue les guerriers émirs aux arbalétriers et fais tomber le fort au trébuchet, puis garde ces engins pour la suite.",
+  "en": "An upgraded fort cannot be taken with infantry. Stay out of range, kill Amir warriors with crossbowmen and drop the fort with trebuchets, then keep that siege for later.",
+  "tags": [
+   "dynastie abbasside",
+   "tughlaq",
+   "trébuchet",
+   "arbalétrier",
+   "fort de tughlaqabad"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "YBPOMJXnF5g",
+  "channel": "Mao Mao and Swaggy Professor",
+  "kind": "plan",
+  "title": "Tughlaq : raids d'éléphants pillards pour gagner l'âge IV",
+  "context": "Tughlaq contre Dynastie abbasside, âges III-IV, avr. 2026",
+  "steps": [
+   "Envoyer des petits groupes d'éléphants pillards sur les villageois sans chercher le combat contre les lanciers",
+   "Prendre à la Maison du savoir les améliorations d'éléphants",
+   "Pendant qu'il empile les lanciers, faire la transition vers les fermes et produire des archers",
+   "Passer à l'âge IV par l'Académie de Hisar et acheter aussitôt les améliorations d'élite",
+   "Ajouter le fort qui donne des points de vie aux éléphants, puis éléphants de guerre, couleuvriniers et bombardes",
+   "Viser d'abord ses bâtiments militaires, puis ses monuments"
+  ],
+  "fr": "Les raids obligent l'Abbasside à rester chez lui et à surproduire des lanciers. Le temps gagné sert à passer aux archers puis à l'âge IV, où les éléphants améliorés et les bombardes détruisent sa production.",
+  "en": "Raids force the Abbasid to stay home and overproduce spearmen. The time gained goes into archers and then Imperial, where upgraded elephants and bombards destroy the opponent's production.",
+  "tags": [
+   "tughlaq",
+   "dynastie abbasside",
+   "éléphant pillard",
+   "éléphant de guerre",
+   "académie de hisar",
+   "bombarde"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "YBPOMJXnF5g",
+  "channel": "Mao Mao and Swaggy Professor",
+  "kind": "tip",
+  "title": "Tughlaq : murer avec l'infanterie",
+  "context": "Tughlaq, âges III-IV, avr. 2026, à jour du patch 17.1",
+  "steps": [],
+  "fr": "L'infanterie Tughlaq peut construire les murs elle-même. Envoie-la plutôt que des villageois : si un raid arrive, elle se défend sur place et ton économie ne s'arrête pas. Prévois de la marge : elle construit les murs 50 % plus lentement que les villageois.",
+  "en": "Tughlaq infantry can build walls itself. Send it instead of villagers: if a raid comes, it fights on the spot and your economy does not stop. Start early: it builds walls 50% slower than villagers.",
+  "tags": [
+   "tughlaq",
+   "mur",
+   "infanterie",
+   "raid"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "YBPOMJXnF5g",
+  "channel": "Mao Mao and Swaggy Professor",
+  "kind": "tip",
+  "title": "Fin de partie : moins de villageois, plus d'éléphants",
+  "context": "Tughlaq contre Dynastie abbasside, âge IV, avr. 2026",
+  "steps": [],
+  "fr": "Avec la nourriture passive des forts et de l'Académie de Hisar, le Tughlaq peut tourner avec environ 85 villageois. La population libérée sert à aligner plus d'éléphants que l'adversaire ne peut en gérer.",
+  "en": "With passive food from forts and the Hisar Academy, Tughlaq can run on around 85 villagers. The freed population fields more elephants than the opponent can handle.",
+  "tags": [
+   "tughlaq",
+   "population",
+   "académie de hisar",
+   "éléphant pillard"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "3oFWzSNGLH8",
+  "channel": "BeastyqtSC2",
+  "kind": "tip",
+  "title": "Tughlaq en équipe : civilisation peu adaptée",
+  "context": "Tughlaq, parties en équipe 2c2, janv. 2026",
+  "steps": [],
+  "fr": "En équipe, les éléphants soigneurs sont trop lents pour suivre les chevaliers d'un allié et les cartes sont trop grandes pour que les forts tiennent un point clé. Pour jouer cavalerie, prends plutôt les Français, Jeanne d'Arc, les Rus ou le Sengoku ; pour l'infanterie, les Anglais ou les Byzantins.",
+  "en": "In team games, healer elephants are too slow to follow an ally's knights and maps are too big for forts to hold a key spot. For cavalry, pick the French, Jeanne d'Arc, Rus or Sengoku instead; for infantry, the English or Byzantines.",
+  "tags": [
+   "tughlaq",
+   "équipe",
+   "2c2",
+   "choix de civilisation"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "3oFWzSNGLH8",
+  "channel": "BeastyqtSC2",
+  "kind": "plan",
+  "title": "Tughlaq en 2c2 : lanciers et éléphants soigneurs vers une base",
+  "context": "Tughlaq avec Français, 2c2, âge II, janv. 2026",
+  "steps": [
+   "Produire deux ou trois éléphants soigneurs et une masse de lanciers",
+   "Avancer tout droit vers la base d'un seul adversaire, sans courir après la cavalerie",
+   "Laisser l'allié français raider l'autre côté avec ses chevaliers au lieu de coller à l'armée lente",
+   "Se replier vers les soigneurs entre deux combats"
+  ],
+  "fr": "La meilleure formule Tughlaq en équipe reste lanciers et éléphants soigneurs en ligne droite vers une base. L'allié à chevaliers rend plus en raidant seul qu'en suivant des éléphants trop lents.",
+  "en": "The best Tughlaq team formula is spearmen and healer elephants marching straight at one base. A knight ally does more by raiding alone than by following elephants that are too slow.",
+  "tags": [
+   "tughlaq",
+   "français",
+   "équipe",
+   "2c2",
+   "éléphant soigneur",
+   "lancier"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "3oFWzSNGLH8",
+  "channel": "BeastyqtSC2",
+  "kind": "reflex",
+  "title": "Allié à chevaliers : ne pas ajouter d'éléphants pillards",
+  "context": "Tughlaq avec Français, équipe, janv. 2026",
+  "steps": [],
+  "fr": "Si ton allié joue des chevaliers, évite les éléphants pillards : une masse de lanciers suffirait à contrer vos deux armées. Prends plutôt des archers pour couvrir ce point faible.",
+  "en": "If your ally plays knights, avoid raider elephants: massed spearmen would counter both of your armies. Go for archers instead to cover that weakness.",
+  "tags": [
+   "tughlaq",
+   "équipe",
+   "composition",
+   "éléphant pillard",
+   "archer"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "3oFWzSNGLH8",
+  "channel": "BeastyqtSC2",
+  "kind": "tip",
+  "title": "Équipe : contre les civilisations à chevaliers, l'infanterie subit",
+  "context": "Tughlaq, parties en équipe, âges II-III, janv. 2026",
+  "steps": [],
+  "fr": "Une armée d'infanterie lente se fait contourner : la cavalerie raide les deux bases pendant que tu avances. Passer vite à l'âge III pour des éléphants de guerre ne règle rien, car ils sont eux aussi trop lents.",
+  "en": "A slow infantry army gets bypassed: cavalry raids both bases while you march. Going fast Castle for war elephants does not fix it, as they are too slow as well.",
+  "tags": [
+   "tughlaq",
+   "équipe",
+   "cavalerie",
+   "mobilité",
+   "éléphant de guerre"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "3oFWzSNGLH8",
+  "channel": "BeastyqtSC2",
+  "kind": "tip",
+  "title": "Horde d'or en équipe : pression immédiate",
+  "context": "Horde d'or, parties en équipe, janv. 2026",
+  "steps": [],
+  "fr": "Parmi les civilisations récentes, la Horde d'or reste solide en équipe : elle met la pression très tôt, puis masse de la cavalerie ou passe aux Kiptchaks pour tirer à cheval. Le Sengoku est jugé meilleur encore.",
+  "en": "Among the recent civilizations, the Golden Horde is solid in team games: it pressures very early, then masses cavalry or goes Kipchaks for mounted ranged fire. Sengoku is rated even better.",
+  "tags": [
+   "horde d'or",
+   "sengoku",
+   "équipe",
+   "choix de civilisation"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ }
+]

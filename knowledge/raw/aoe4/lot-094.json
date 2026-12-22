@@ -1,0 +1,601 @@
+[
+ {
+  "video": "BcVecrVUXMc",
+  "channel": "AmedeoITA - Age of Empires 4",
+  "kind": "reflex",
+  "title": "Raidé dans ta base : des troupes, pas l'âge suivant",
+  "context": "Général, partie en équipe, févr. 2026",
+  "steps": [],
+  "fr": "Quand ta base se fait raider, ne passe pas à l'âge suivant : garde les ressources pour produire des troupes. Monter d'âge à ce moment-là consomme ce qui aurait permis de défendre et aggrave la situation.",
+  "en": "When your base is being raided, do not age up: keep the resources for troops. Aging up at that point burns what you needed to defend and makes things worse.",
+  "tags": [
+   "défense",
+   "raid",
+   "passage d'âge",
+   "équipe"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "BcVecrVUXMc",
+  "channel": "AmedeoITA - Age of Empires 4",
+  "kind": "plan",
+  "title": "Se reconstruire chez un allié après avoir été rasé",
+  "context": "Général, partie en équipe, févr. 2026",
+  "steps": [
+   "Garder en vie les villageois restants et les éloigner de l'attaque",
+   "Rejoindre la base d'un allié encore debout",
+   "Y construire un marché pour échanger les ressources qui manquent",
+   "Y poser des casernes et refaire une armée avant de penser à l'âge suivant"
+  ],
+  "fr": "Si tes bâtiments militaires sont détruits mais qu'il te reste des villageois et des ressources, va reconstruire chez un allié : marché pour équilibrer les ressources, casernes, puis armée.",
+  "en": "If your military buildings are gone but you still have villagers and resources, rebuild at an ally's base: a market to balance resources, barracks, then an army.",
+  "tags": [
+   "équipe",
+   "reconstruction",
+   "marché",
+   "caserne"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "BcVecrVUXMc",
+  "channel": "AmedeoITA - Age of Empires 4",
+  "kind": "tip",
+  "title": "En équipe, demander de l'aide tout de suite",
+  "context": "Général, partie en équipe, févr. 2026",
+  "steps": [],
+  "fr": "Un allié attaqué qui ne dit rien tombe avant que les autres ne le remarquent. Signale l'attaque dès qu'elle commence, surtout si les renforts sont lents.",
+  "en": "An ally under attack who says nothing falls before anyone notices. Call out the attack as soon as it starts, especially when reinforcements are slow.",
+  "tags": [
+   "équipe",
+   "communication",
+   "défense"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "BcVecrVUXMc",
+  "channel": "AmedeoITA - Age of Empires 4",
+  "kind": "tip",
+  "title": "Tughlaq : les éléphants arrivent tard chez un allié",
+  "context": "Tughlaq, partie en équipe, févr. 2026",
+  "steps": [],
+  "fr": "Les éléphants, surtout les éléphants soigneurs, sont trop lents pour courir d'une base alliée à l'autre. Place-les à l'avance du côté menacé au lieu de compter sur eux en secours de dernière minute.",
+  "en": "Elephants, healer elephants above all, are too slow to run from one allied base to another. Position them early on the threatened side instead of relying on them as last-minute help.",
+  "tags": [
+   "tughlaq",
+   "éléphant soigneur",
+   "équipe",
+   "mobilité"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "3zFJOodt77Y",
+  "channel": "AmedeoITA - Age of Empires 4",
+  "kind": "plan",
+  "title": "Tughlaq : début de partie défensif",
+  "context": "Tughlaq, âges I et II, 2v2, mars 2026 (partiel)",
+  "steps": [
+   "Repérer dès le départ quel adversaire est voisin et s'il peut attaquer tôt",
+   "Récolter de la pierre avant le bois",
+   "Jouer la première partie du match en défense, sans chercher l'agression",
+   "Continuer à produire des villageois pendant toute la défense"
+  ],
+  "fr": "Les Tughlaq sont présentés ici comme peu adaptés à l'agression précoce : on prend la pierre tôt et on joue défensif. Cette ouverture reste fragile si le voisin attaque vite.",
+  "en": "Tughlaq is presented here as poorly suited to early aggression: take stone early and play defensively. The opening stays fragile if your neighbor attacks fast.",
+  "tags": [
+   "tughlaq",
+   "pierre",
+   "défense",
+   "2v2"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "3VXjGO621Ic",
+  "channel": "IncaGames",
+  "kind": "counter",
+  "title": "Mongols : repousser la poussée de guerriers émirs",
+  "context": "Mongols contre Tughlaq, âge II, saison 12, avr. 2026",
+  "steps": [
+   "Repérer que le Tughlaq s'engage dans une grosse poussée avec ses guerriers émirs et ses éléphants",
+   "Envoyer les villageois dans plusieurs directions pour réussir quand même à poser ses bâtiments",
+   "Ajouter tout de suite plusieurs écuries et produire sans arrêt",
+   "Profiter de l'attaque pour harceler ses villageois, dont il perd beaucoup"
+  ],
+  "fr": "Face à une poussée engagée du Tughlaq, la clé est d'avoir assez de bâtiments de production à temps : plusieurs écuries d'un coup, puis du harcèlement pendant que son armée est chez toi.",
+  "en": "Against a committed Tughlaq push, the key is having enough production buildings in time: several stables at once, then harassment while the enemy army is at your base.",
+  "tags": [
+   "mongols",
+   "tughlaq",
+   "écurie",
+   "guerrier émir",
+   "production"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "3VXjGO621Ic",
+  "channel": "IncaGames",
+  "kind": "counter",
+  "title": "Faire tomber un fort Tughlaq aux trébuchets",
+  "context": "Mongols contre Tughlaq, saison 12, avr. 2026",
+  "steps": [
+   "Repousser d'abord l'armée adverse",
+   "Construire un atelier de siège",
+   "Sortir un ou deux trébuchets contre le fort",
+   "Ramasser les dernières reliques pendant ce temps",
+   "Garder l'adversaire enfermé dans sa base"
+  ],
+  "fr": "Une fois la poussée du Tughlaq repoussée, un ou deux trébuchets s'occupent du fort. Pendant ce temps, prends les reliques et enferme l'adversaire chez lui.",
+  "en": "Once the Tughlaq push is beaten back, one or two trebuchets deal with the fort. Meanwhile, take the relics and keep the opponent locked in their base.",
+  "tags": [
+   "tughlaq",
+   "trébuchet",
+   "fort",
+   "relique"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "3VXjGO621Ic",
+  "channel": "IncaGames",
+  "kind": "tip",
+  "title": "Tughlaq : le gouverneur de nourriture rend les raids peu rentables",
+  "context": "Mongols contre Tughlaq, saison 12, avr. 2026",
+  "steps": [],
+  "fr": "Le gouverneur qui fait produire de la nourriture aux maisons et aux fermes est un choix fort : les raids de début de partie font peu d'effet et le Tughlaq atteint tranquillement la fin de partie.",
+  "en": "The governor that adds food generation to houses and farms is a strong pick: early raids do little and Tughlaq scales safely into the late game.",
+  "tags": [
+   "tughlaq",
+   "gouverneur",
+   "nourriture",
+   "raid"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "3VXjGO621Ic",
+  "channel": "IncaGames",
+  "kind": "tip",
+  "title": "Ne pas surproduire de bateaux de pêche",
+  "context": "Mongols contre Tughlaq, carte avec pêche, saison 12, avr. 2026",
+  "steps": [],
+  "fr": "La pêche peut te maintenir à flot pendant une attaque, mais seize bateaux, c'est beaucoup trop : le rendement devient mauvais. Mets plutôt ces ressources dans la production militaire.",
+  "en": "Fishing can keep you afloat during an attack, but sixteen boats is far too many and becomes inefficient. Put those resources into military production instead.",
+  "tags": [
+   "pêche",
+   "économie",
+   "mongols"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "3VXjGO621Ic",
+  "channel": "IncaGames",
+  "kind": "reflex",
+  "title": "Port brûlé : en reconstruire un ailleurs, hors de vue",
+  "context": "Mongols contre Tughlaq, carte avec pêche, saison 12, avr. 2026",
+  "steps": [],
+  "fr": "Quand l'adversaire brûle ton port, repose-en un à un autre endroit qu'il ne surveille pas. La pêche reprend sans qu'il s'en rende compte.",
+  "en": "When the opponent burns your dock, place another one somewhere they are not watching. Fishing resumes without them noticing.",
+  "tags": [
+   "port",
+   "pêche",
+   "carte hybride"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "EmoXf-qyiTc",
+  "channel": "Angrade",
+  "kind": "counter",
+  "title": "Anglais : répondre à la masse de lanciers Tughlaq",
+  "context": "Anglais contre Tughlaq, âges II et III, déc. 2025",
+  "steps": [
+   "Regarder la composition : ici surtout des lanciers, puis des archers et des éléphants pillards",
+   "Produire des hommes d'armes plutôt que seulement des chevaliers et prendre leur armure améliorée",
+   "Ajouter des arcs longs derrière, plus adaptés que les arbalétriers contre des lanciers et des archers",
+   "Garder quelques arbalétriers contre les éléphants : ils comptent comme cavalerie lourde et résistent mal aux tirs"
+  ],
+  "fr": "Contre un Tughlaq qui enchaîne les lanciers, les hommes d'armes bien protégés et les arcs longs sont le meilleur mélange. Les arbalétriers restent utilisables, mais les arcs longs font mieux contre des lanciers.",
+  "en": "Against a Tughlaq player chaining spearmen, well-armored men-at-arms and longbowmen are the best mix. Crossbowmen are usable, but longbowmen do better against spearmen.",
+  "tags": [
+   "anglais",
+   "tughlaq",
+   "homme d'armes",
+   "arc long",
+   "lancier"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "EmoXf-qyiTc",
+  "channel": "Angrade",
+  "kind": "tip",
+  "title": "Tughlaq : le Palais du Sultan donne un gouverneur complet",
+  "context": "Tughlaq contre Anglais, âge III, déc. 2025",
+  "steps": [],
+  "fr": "Le Palais du Sultan accueille un gouverneur et donne tout de suite son bonus de niveau 4, sans construire de fort. Choisir celui qui réduit de 35 % le coût des technologies aide à prendre une avance technologique et à changer d'unités.",
+  "en": "The Palace of the Sultan hosts a governor and grants its tier 4 bonus at once, with no fort to build. Picking the one that cuts technology costs by 35% helps you get a tech lead and switch units.",
+  "tags": [
+   "tughlaq",
+   "palais du sultan",
+   "gouverneur",
+   "technologie"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "EmoXf-qyiTc",
+  "channel": "Angrade",
+  "kind": "counter",
+  "title": "Tughlaq : démonter un donjon anglais avancé",
+  "context": "Tughlaq contre Anglais, âges III et IV, déc. 2025",
+  "steps": [
+   "Attaquer les villageois pendant qu'ils essaient de construire le donjon",
+   "S'il est terminé, amener des bombardes et tirer jusqu'à ce qu'il brûle",
+   "Viser aussi les villageois qui viennent le réparer",
+   "Envoyer une vague d'éléphants pillards, efficaces contre les bâtiments",
+   "Tenir le site sacré pour forcer l'adversaire à sortir"
+  ],
+  "fr": "Le donjon anglais tombe sous les bombardes et les éléphants pillards, surtout si l'adversaire n'a plus de pierre. Le compte à rebours du site sacré l'oblige en plus à venir se battre.",
+  "en": "The English keep falls to bombards and raider elephants, especially once the opponent is out of stone. The sacred site countdown also forces them to come out and fight.",
+  "tags": [
+   "tughlaq",
+   "donjon",
+   "bombarde",
+   "éléphant pillard",
+   "site sacré"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "EmoXf-qyiTc",
+  "channel": "Angrade",
+  "kind": "tip",
+  "title": "Tughlaq : un fort près de l'eau accélère les ports",
+  "context": "Tughlaq, carte hybride, déc. 2025, à jour du patch 16.2",
+  "steps": [],
+  "fr": "Une amélioration de fort fait produire 30 % plus vite les ports proches : place le fort près de l'eau. Ne compte plus sur le bonus de ressources déposées des éléphants de travail, les bateaux de pêche n'en profitent plus.",
+  "en": "A fort upgrade makes nearby docks produce 30% faster, so place the fort close to the water. Do not count on the worker elephants' drop-off bonus: fishing boats no longer benefit from it.",
+  "tags": [
+   "tughlaq",
+   "port",
+   "pêche",
+   "fort",
+   "carte hybride"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "EmoXf-qyiTc",
+  "channel": "Angrade",
+  "kind": "tip",
+  "title": "Pêche : un ou deux bateaux par banc",
+  "context": "Général, carte hybride, déc. 2025",
+  "steps": [],
+  "fr": "Prévois un ou deux bateaux par banc de poissons, trois au maximum. Au-delà, le banc s'épuise très vite : envoie les bateaux suivants vers les bancs plus éloignés ou arrête d'en produire.",
+  "en": "Plan one or two boats per fish deposit, three at most. Beyond that it runs out very fast: send extra boats to farther deposits or stop making them.",
+  "tags": [
+   "pêche",
+   "économie",
+   "carte hybride"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "EmoXf-qyiTc",
+  "channel": "Angrade",
+  "kind": "tip",
+  "title": "Anglais : feu de camp, bonus de chasse et de vision",
+  "context": "Anglais, déc. 2025, à jour du patch 17.1",
+  "steps": [],
+  "fr": "Pour environ 25 de bois, un feu de camp d'éclaireur augmente de 15 % la récolte du gibier à proximité et de 30 % la vision des unités proches. Il se cumule avec la technologie de chasse.",
+  "en": "For about 25 wood, a scout's campfire raises nearby huntable gathering by 15% and nearby units' sight by 30%. It stacks with the hunting technology.",
+  "tags": [
+   "anglais",
+   "feu de camp",
+   "éclaireur",
+   "chasse",
+   "vision"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "wS4vOqcAAU8",
+  "channel": "Beastyqt",
+  "kind": "build",
+  "title": "Tughlaq : fort et fermes rapides à l'âge II",
+  "context": "Tughlaq contre Horde d'or, âges I à III, mars 2026 (partiel), à jour du patch 17.1",
+  "steps": [
+   "Mettre neuf villageois sur la pierre dès le début",
+   "Construire un fort et choisir le gouverneur qui fait produire de la nourriture aux fermes et aux maisons",
+   "Améliorer le fort au plus vite : le dernier niveau ne demande plus que 100 de pierre et 50 d'or",
+   "Ajouter des fermes et des maisons autour jusqu'au plafond d'environ 336 de nourriture",
+   "Protéger le tout avec des éléphants, soigneurs compris, et ne sortir l'armée qu'ensuite (vers 8 min ici)",
+   "Passer à l'âge III et choisir plutôt l'option centre-ville qu'un gouverneur de plus"
+  ],
+  "fr": "Le Tughlaq prend beaucoup de pierre, pose un fort à gouverneur de nourriture et vit de ses fermes et maisons. C'est gourmand : très fort contre une civilisation lente, risqué contre une agression dès l'âge sombre.",
+  "en": "Tughlaq takes a lot of stone, drops a food-governor fort and lives off farms and houses. It is greedy: very strong against a slow civilization, risky against Dark Age aggression.",
+  "tags": [
+   "tughlaq",
+   "fort",
+   "gouverneur",
+   "ferme",
+   "pierre"
+  ],
+  "level": "high",
+  "verif": "corrige"
+ },
+ {
+  "video": "wS4vOqcAAU8",
+  "channel": "Beastyqt",
+  "kind": "counter",
+  "title": "Punir le Tughlaq gourmand avant que le fort soit amélioré",
+  "context": "Horde d'or contre Tughlaq, âges I et II, mars 2026",
+  "steps": [
+   "Repérer tôt les nombreux villageois sur la pierre",
+   "Attaquer dès l'âge sombre ou au début de l'âge II, quand il n'a pas encore d'unités",
+   "Prendre les sites sacrés avec des unités si la civilisation le permet, comme Delhi",
+   "Tuer les éléphants soigneurs en priorité",
+   "Ne pas attaquer un fort amélioré au bélier : il a environ 5 000 points de vie et les éléphants détruisent le bélier"
+  ],
+  "fr": "Ce plan ne produit presque pas d'unités pendant longtemps : il faut le punir très tôt. Une fois le fort amélioré et les éléphants sortis, la poussée d'âge II ne passe plus.",
+  "en": "This plan makes almost no units for a long time, so punish it very early. Once the fort is upgraded and elephants are out, a Feudal push no longer works.",
+  "tags": [
+   "tughlaq",
+   "fort",
+   "agression",
+   "éléphant soigneur",
+   "bélier"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "wS4vOqcAAU8",
+  "channel": "Beastyqt",
+  "kind": "tip",
+  "title": "Tughlaq : mauvais match-up pour la Horde d'or",
+  "context": "Horde d'or contre Tughlaq, mars 2026",
+  "steps": [],
+  "fr": "La Horde d'or passe d'âge plus tard et n'a pas de vrais chevaliers : le Tughlaq a le temps de poser son fort et ses éléphants. Byzantins et peut-être Maliens semblent aussi avoir du mal à le punir.",
+  "en": "The Golden Horde ages up later and has no true knights, so Tughlaq has time to set up its fort and elephants. Byzantines and maybe Malians also seem to struggle to punish it.",
+  "tags": [
+   "horde d'or",
+   "tughlaq",
+   "byzantins",
+   "match-up"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "wS4vOqcAAU8",
+  "channel": "Beastyqt",
+  "kind": "reflex",
+  "title": "Villageois tués mais armée adverse intacte : regarder les revenus passifs",
+  "context": "Horde d'or contre Tughlaq, âges II et III, mars 2026",
+  "steps": [],
+  "fr": "Si le Tughlaq continue à produire malgré de lourdes pertes de villageois, son revenu vient du fort, des maisons et des fermes. Avoir une dizaine de villageois de plus ne suffit pas : vise ce fort.",
+  "en": "If Tughlaq keeps producing despite heavy villager losses, the income comes from the fort, houses and farms. Being a dozen villagers ahead is not enough: target that fort.",
+  "tags": [
+   "tughlaq",
+   "revenu passif",
+   "fort",
+   "raid"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "wS4vOqcAAU8",
+  "channel": "Beastyqt",
+  "kind": "tip",
+  "title": "Une masse d'arbalétriers ne suffit pas contre les éléphants Tughlaq",
+  "context": "Horde d'or contre Tughlaq, âge III, mars 2026, à jour du patch 17.1",
+  "steps": [],
+  "fr": "Même une cinquantaine d'arbalétriers peut échouer contre des éléphants de guerre soutenus par des soigneurs. À l'âge II, les hommes d'armes se font aussi faucher par les éléphants pillards (16 de dégâts) : tue d'abord les soigneurs.",
+  "en": "Even around fifty crossbowmen can fail against war elephants backed by healers. In Feudal, men-at-arms also get mowed down by raider elephants (16 damage): kill the healers first.",
+  "tags": [
+   "tughlaq",
+   "éléphant de guerre",
+   "arbalétrier",
+   "éléphant soigneur"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "M0G89gX91zg",
+  "channel": "Mao Mao",
+  "kind": "plan",
+  "title": "Tughlaq : fort avancé sur la deuxième mine malienne",
+  "context": "Tughlaq contre Maliens, âge II, avr. 2026",
+  "steps": [
+   "Repérer l'or proche de la nourriture où le Malien veut sa deuxième mine à ciel ouvert",
+   "Envoyer environ neuf villageois avec des éléphants soigneurs",
+   "Construire le fort à portée de l'or, du bois et du gibier : les soigneurs gardent les bâtisseurs en vie",
+   "Récolter la pierre et améliorer le fort vite, il est peu dangereux au niveau 1",
+   "Ajouter archers et éléphants pillards, puis viser les bovins et leurs enclos plutôt que les maisons"
+  ],
+  "fr": "Le Malien a besoin de sa deuxième mine : un fort posé dessus sous la protection d'éléphants soigneurs le force à s'étendre dans des endroits exposés. Il faut améliorer le fort et prendre le bétail pour en profiter.",
+  "en": "Malians need their second pit mine: a fort dropped on it under healer elephant protection forces them to expand into exposed spots. Upgrade the fort and go for the cattle to cash in.",
+  "tags": [
+   "tughlaq",
+   "maliens",
+   "fort avancé",
+   "éléphant soigneur",
+   "mine à ciel ouvert"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "M0G89gX91zg",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Tughlaq : l'éléphant pillard d'abord pour bloquer l'expansion",
+  "context": "Tughlaq contre Maliens, âge II, avr. 2026",
+  "steps": [],
+  "fr": "Contre les Maliens, un premier éléphant pillard arrive à temps pour bloquer la deuxième mine et la nourriture voisine. L'éléphant soigneur est bien plus lent : la mine est finie avant qu'il ne pèse.",
+  "en": "Against Malians, a first raider elephant arrives in time to deny the second pit mine and nearby food. The healer elephant is much slower: the mine is done before it matters.",
+  "tags": [
+   "tughlaq",
+   "éléphant pillard",
+   "maliens",
+   "mine à ciel ouvert"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "M0G89gX91zg",
+  "channel": "Mao Mao",
+  "kind": "counter",
+  "title": "Maliens : résister au fort avancé Tughlaq",
+  "context": "Maliens contre Tughlaq, âges II et III, avr. 2026",
+  "steps": [
+   "Encercler un éléphant isolé et le tuer, avec des lanciers en renfort",
+   "Ne pas se jeter sous le fort : il inflige plus de 60 dégâts par seconde",
+   "S'il reste au niveau 1, le brûler est possible",
+   "Déplacer mines et maisons hors de portée, une tour sur la nouvelle position",
+   "Poser un deuxième centre-ville hors de vue et passer à l'âge III",
+   "Reprendre la carte avec des sofas améliorés et raider les villageois"
+  ],
+  "fr": "Le Malien ne force pas le fort : il tue les éléphants isolés, s'étend ailleurs, cache un deuxième centre-ville et passe à l'âge III avant le Tughlaq. Ses sofas raident ensuite une armée qui a peu de lanciers.",
+  "en": "The Malian player does not force the fort: they pick off lone elephants, expand elsewhere, hide a second town center and hit Castle before Tughlaq. Sofas then raid an army short on spearmen.",
+  "tags": [
+   "maliens",
+   "tughlaq",
+   "sofa",
+   "deuxième centre-ville",
+   "fort"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "M0G89gX91zg",
+  "channel": "Mao Mao",
+  "kind": "plan",
+  "title": "Maliens : finir un Tughlaq couvert de forts",
+  "context": "Maliens contre Tughlaq, âges III et IV, avr. 2026",
+  "steps": [
+   "Protéger le bétail et les mines avec des donjons",
+   "Raider les villageois, surtout au bois, avec sofas et guerriers musofadis",
+   "Construire un atelier de siège et sortir quatre à six trébuchets",
+   "Détruire d'abord le fort qui rapporte des ressources",
+   "Passer à l'âge impérial, améliorer archers et sofas, et tenir les sites sacrés",
+   "Envoyer une masse d'éclaireurs guerriers d'élite, payés en nourriture, brûler les bâtiments",
+   "Tirer sur les monuments aux trébuchets pour conclure"
+  ],
+  "fr": "Les Maliens gagnent en économie, puis démontent les forts au trébuchet. Les éclaireurs guerriers d'élite ne coûtent que de la nourriture, encaissent les tirs et font 21 dégâts de torche.",
+  "en": "Malians win on economy, then take the forts apart with trebuchets. Elite warrior scouts cost only food, soak up shots and deal 21 torch damage.",
+  "tags": [
+   "maliens",
+   "tughlaq",
+   "trébuchet",
+   "éclaireur guerrier",
+   "âge impérial"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "M0G89gX91zg",
+  "channel": "Mao Mao",
+  "kind": "counter",
+  "title": "Maliens : tuer les éléphants de guerre",
+  "context": "Maliens contre Tughlaq, âges III et IV, avr. 2026",
+  "steps": [
+   "Savoir que les Maliens n'ont pas d'unité spéciale contre eux : compter sur les lanciers et les guerriers musofadis",
+   "Se méfier de leurs dégâts de zone : les musofadis doivent venir au contact",
+   "Concentrer les tirs d'une grosse masse d'archers sur un éléphant à la fois",
+   "Achever les éléphants isolés : chaque perte coûte très cher au Tughlaq"
+  ],
+  "fr": "Sans bonus particulier, les Maliens s'appuient sur les lanciers, les musofadis et une masse d'archers qui abat les éléphants un par un. Perdre deux ou trois éléphants casse l'attaque du Tughlaq.",
+  "en": "With no special bonus, Malians rely on spearmen, musofadis and massed archers dropping elephants one at a time. Losing two or three elephants breaks the Tughlaq attack.",
+  "tags": [
+   "maliens",
+   "éléphant de guerre",
+   "lancier",
+   "musofadi",
+   "archer"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "M0G89gX91zg",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Tughlaq : entourer sa base de forts contre les raids",
+  "context": "Tughlaq contre Maliens, âge III, avr. 2026",
+  "steps": [],
+  "fr": "Face aux sofas, quelques forts autour des zones de récolte rendent la base presque impossible à raider. Ajoute des murs et des lanciers : avec cinq lanciers seulement, les villageois se font tuer.",
+  "en": "Against sofas, a few forts around gathering spots make your base nearly raid-proof. Add walls and spearmen: with only five spearmen, villagers get killed.",
+  "tags": [
+   "tughlaq",
+   "fort",
+   "raid",
+   "sofa",
+   "mur"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "M0G89gX91zg",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Éviter le raccourci « toute l'armée »",
+  "context": "Général, avr. 2026",
+  "steps": [],
+  "fr": "Sélectionner toute l'armée d'une touche annule les ordres des groupes qui raident ou défendent, et l'habitude est dure à perdre. Utilise plutôt la touche qui sélectionne les unités militaires inactives.",
+  "en": "Selecting your whole army with one key cancels the orders of groups that are raiding or defending, and the habit is hard to break. Use the idle military units key instead.",
+  "tags": [
+   "raccourci",
+   "contrôle",
+   "groupe"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "M0G89gX91zg",
+  "channel": "Mao Mao",
+  "kind": "reflex",
+  "title": "Emmener un éclaireur avec l'armée",
+  "context": "Général, avr. 2026",
+  "steps": [],
+  "fr": "Quand ton armée pousse, garde un éclaireur avec elle : sans sa vision, tu peux passer à côté d'un deuxième centre-ville adverse et manquer la meilleure cible.",
+  "en": "When your army pushes, keep a scout with it: without its vision you can walk past an enemy second town center and miss the best target.",
+  "tags": [
+   "éclaireur",
+   "vision",
+   "deuxième centre-ville"
+  ],
+  "level": "low",
+  "verif": "ok"
+ }
+]

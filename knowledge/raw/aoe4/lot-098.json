@@ -1,0 +1,1134 @@
+[
+ {
+  "video": "P0D6fgmt99g",
+  "channel": "RivtalDM",
+  "kind": "tip",
+  "title": "Ottomans : les Collines anatoliennes au deuxième niveau du conseil",
+  "context": "Ottomans, âge I-II, avr. 2026, à jour du patch 16.1",
+  "steps": [],
+  "fr": "Les Collines anatoliennes (12 moutons et 15 % de minage en plus) se prennent maintenant au deuxième niveau du conseil impérial. La vidéo les estimait déjà à environ 675 ressources avec 10 moutons. Elles permettent de rester plus longtemps sur la nourriture de la base.",
+  "en": "Anatolian Hills (12 sheep and 15% faster mining) is now picked at the second Imperial Council level. The video already valued it at about 675 resources with 10 sheep. It lets you stay on food inside your base for longer.",
+  "tags": [
+   "ottomans",
+   "conseil impérial",
+   "mouton",
+   "économie"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "P0D6fgmt99g",
+  "channel": "RivtalDM",
+  "kind": "tip",
+  "title": "Ottomans : imams tôt si la bataille de lanciers dure",
+  "context": "Ottomans, âge I-II, avr. 2026, à jour du patch 17.0",
+  "steps": [],
+  "fr": "Le point des imams vaut peu en ressources, mais il aide dans les longs combats de lanciers, car presque aucune civilisation ne peut soigner toute son armée à l'âge II. Attention, le soin de zone est plus faible depuis le patch 17.0 : 0,5 PV par seconde à l'âge I et 0,8 à l'âge II, au lieu de 1.",
+  "en": "The imam point is worth little in raw resources but helps in long spearman fights, since almost no civilization can heal its whole army in Feudal. Note that the area healing is weaker since patch 17.0: 0.5 HP per second in the Dark Age and 0.8 in Feudal, down from 1.",
+  "tags": [
+   "ottomans",
+   "imam",
+   "soin",
+   "lancier"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "P0D6fgmt99g",
+  "channel": "RivtalDM",
+  "kind": "tip",
+  "title": "Ottomans : quoi produire dans les écoles militaires",
+  "context": "Ottomans, âge II-III, avr. 2026",
+  "steps": [],
+  "fr": "À l'âge II, lancier, archer ou sipahi donnent la même valeur gratuite par école militaire : choisis selon l'ennemi. À l'âge III avec l'Académie avancée, passe aux janissaires, qui rapportent environ 15 à 20 % de plus que les autres unités.",
+  "en": "In Feudal, spearmen, archers and sipahi give the same free value per military school, so pick by what the enemy has. In Castle with Advanced Academy, switch to janissaries, worth roughly 15 to 20% more than other units.",
+  "tags": [
+   "ottomans",
+   "école militaire",
+   "janissaire",
+   "académie avancée"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "P0D6fgmt99g",
+  "channel": "RivtalDM",
+  "kind": "tip",
+  "title": "Janissaires tout de suite ou production à long terme",
+  "context": "Ottomans, troisième niveau du conseil impérial, avr. 2026",
+  "steps": [],
+  "fr": "La Compagnie de janissaires donne deux janissaires par forum et par école militaire, tout de suite. L'Académie avancée met environ dix minutes à la rattraper. Prends la Compagnie si le combat décisif arrive, l'Académie si la partie doit durer.",
+  "en": "The Janissary Company gives two janissaries per town center and per military school at once. Advanced Academy needs around ten minutes to catch up. Take the Company if the deciding fight is coming, the Academy if the game will last.",
+  "tags": [
+   "ottomans",
+   "janissaire",
+   "académie avancée",
+   "conseil impérial"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "P0D6fgmt99g",
+  "channel": "RivtalDM",
+  "kind": "plan",
+  "title": "Ottomans défensifs à deux forums",
+  "context": "Ottomans, âge II, plan théorique peu joué, avr. 2026",
+  "steps": [
+   "Prendre les Fortifications étendues au deuxième niveau du conseil : forums, avant-postes et donjons moins chers, flèches de garnison plus fortes, surtout contre les unités lourdes",
+   "Poser un deuxième forum, appuyé par des avant-postes",
+   "Prendre ensuite Pax Ottomana : villageois produits 75 % plus vite pendant 4 minutes",
+   "Mettre la nourriture dans les villageois pendant ces 4 minutes, puis repasser devant l'adversaire"
+  ],
+  "fr": "Une autre façon de jouer les Ottomans : défendre avec les Fortifications étendues, prendre un deuxième forum puis lancer Pax Ottomana. Si tu joues agressif, évite Pax Ottomana, car toute ta nourriture partirait dans les villageois.",
+  "en": "Another way to play Ottomans: defend with Extensive Fortifications, take a second town center, then trigger Pax Ottomana. If you play aggressively, avoid Pax Ottomana since all your food would go into villagers.",
+  "tags": [
+   "ottomans",
+   "deux forums",
+   "pax ottomana",
+   "défense"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "P0D6fgmt99g",
+  "channel": "RivtalDM",
+  "kind": "tip",
+  "title": "Ottomans : le Palais impérial d'Istanbul est sous-estimé",
+  "context": "Ottomans, monument d'âge III, avr. 2026, à jour du patch 16.1",
+  "steps": [],
+  "fr": "Le Palais impérial d'Istanbul donne quatre points de conseil de plus et accélère le gain d'expérience du conseil sur toute la carte : plus besoin de le coller à ta production. Il devient très rentable après un long âge II.",
+  "en": "The Istanbul Imperial Palace gives four extra council points and speeds up council experience across the whole map, so it no longer has to sit next to your production. It pays off very well after a long Feudal Age.",
+  "tags": [
+   "ottomans",
+   "palais impérial d'istanbul",
+   "monument",
+   "conseil impérial"
+  ],
+  "level": "high",
+  "verif": "corrige"
+ },
+ {
+  "video": "P0D6fgmt99g",
+  "channel": "RivtalDM",
+  "kind": "tip",
+  "title": "Médersa aux Minarets jumeaux ou réseau de Sultanhani",
+  "context": "Ottomans, monument d'âge II, avr. 2026",
+  "steps": [],
+  "fr": "Les Minarets jumeaux ne nourrissent qu'environ quatre villageois à plein temps, mais cette nourriture est dans la base, idéale pour attaquer. Le réseau commercial de Sultanhani a plus de valeur brute et permet de presque ignorer la mine d'or.",
+  "en": "The Twin Minaret Medrese only feeds about four villagers full time, but that food sits in your base, ideal when attacking. The Sultanhani Trade Network has more raw value and lets you almost ignore the gold mine.",
+  "tags": [
+   "ottomans",
+   "minarets jumeaux",
+   "sultanhani",
+   "monument"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "P0D6fgmt99g",
+  "channel": "RivtalDM",
+  "kind": "tip",
+  "title": "Équipes de siège : utiles tôt, sauf pour mangonneaux et bombardes",
+  "context": "Ottomans, âge III-IV, avr. 2026",
+  "steps": [],
+  "fr": "Avec les Équipes de siège, mets tes vieux lanciers en garnison dans les engins à l'âge III. À 200 de population, ne garnis plus que les mangonneaux et les grandes bombardes : pour un espringale ou un trébuchet, un engin de plus vaut mieux.",
+  "en": "With Siege Crews, garrison leftover spearmen in your engines in Castle. At 200 population only man mangonels and great bombards: for springalds or trebuchets, one more engine is better.",
+  "tags": [
+   "ottomans",
+   "siège",
+   "mangonneau",
+   "garnison"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "P0D6fgmt99g",
+  "channel": "RivtalDM",
+  "kind": "tip",
+  "title": "Ottomans : l'Observatoire d'Istanbul en fin de partie",
+  "context": "Ottomans, âge IV, avr. 2026, à jour du patch 16.1",
+  "steps": [],
+  "fr": "L'Observatoire d'Istanbul sert d'université et porte le bonus de production de la forge à 90 %. Avec cinq écoles militaires et quelques bâtiments de production autour des forges, c'est un des monuments les plus rentables de l'âge IV.",
+  "en": "The Istanbul Observatory acts as a university and raises the blacksmith production bonus to 90%. With five military schools and a few production buildings around blacksmiths, it is among the best-value Imperial landmarks.",
+  "tags": [
+   "ottomans",
+   "observatoire d'istanbul",
+   "forge",
+   "production"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "2dRdEmPL7h4",
+  "channel": "BeastyqtSC2",
+  "kind": "build",
+  "title": "Ottomans : akinjis dès le début de l'âge II",
+  "context": "Ottomans, âge I-II, mise à jour de mai 2026 (partiel)",
+  "steps": [
+   "Ouvrir avec une école militaire pour gagner l'expérience du conseil impérial au plus vite",
+   "Si le premier point tarde, produire quelques unités ou poser un bâtiment de production de plus, sans passer par un mehter, trop long à former",
+   "Dépenser le premier point dans les akinjis, désormais au premier niveau : un akinji gratuit arrive aussitôt",
+   "Passer à l'âge II et poser deux camps de tir",
+   "Produire des akinjis dans les camps de tir et les écoles militaires",
+   "Ajouter un mehter avec les tambours de défense et l'attaque à distance à la forge"
+  ],
+  "fr": "Depuis la mise à jour de mai 2026, les akinjis se débloquent au premier niveau du conseil impérial. Ces archers montés arrivent bien plus tôt que les archers à cheval d'autres civilisations et harcèlent très bien.",
+  "en": "Since the May 2026 update, akinji unlock at the first Imperial Council level. These mounted archers arrive far earlier than other civilizations' horse archers and harass very well.",
+  "tags": [
+   "ottomans",
+   "akinji",
+   "école militaire",
+   "conseil impérial"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "2dRdEmPL7h4",
+  "channel": "BeastyqtSC2",
+  "kind": "tip",
+  "title": "Akinjis : l'attaque à distance compte double",
+  "context": "Ottomans, âge II, mai 2026",
+  "steps": [],
+  "fr": "L'akinji tire deux fois par attaque, à 8 dégâts : chaque amélioration d'attaque compte donc deux fois. L'armure à distance adverse aussi : évite les unités bien protégées et vise les cibles peu blindées.",
+  "en": "The akinji shoots twice per attack for 8 damage, so each attack upgrade counts twice. Enemy ranged armor counts twice too: avoid well-protected units and pick lightly armored targets.",
+  "tags": [
+   "ottomans",
+   "akinji",
+   "forge",
+   "armure"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "2dRdEmPL7h4",
+  "channel": "BeastyqtSC2",
+  "kind": "build",
+  "title": "Jeanne d'Arc : commerce rapide avec la Chambre de commerce",
+  "context": "Jeanne d'Arc contre dynastie Jin, âge I-II, mise à jour de mai 2026 (partiel)",
+  "steps": [
+   "Passer à l'âge II au plus vite avec la Chambre de commerce, sans attendre les améliorations économiques",
+   "Ne pas envoyer de villageois à l'autre bout de la carte : construire un marché plus tard au bon endroit",
+   "À l'arrivée à l'âge II, sortir les marchands : ils apparaissent maintenant sans temps de production",
+   "Lancer la brouette puis les améliorations de bois et d'or",
+   "Fermer la base par des murs et produire des chevaliers tout de suite",
+   "Déplacer le trajet des marchands à la main pour éviter les cavaliers ennemis"
+  ],
+  "fr": "La Chambre de commerce des Français et de Jeanne d'Arc sort maintenant ses marchands instantanément, donc l'or arrive bien plus tôt. Des murs et des chevaliers doivent protéger la route.",
+  "en": "The French and Jeanne d'Arc Chamber of Commerce now spawns traders instantly, so gold arrives much sooner. Walls and knights must protect the route.",
+  "tags": [
+   "jeanne d'arc",
+   "français",
+   "chambre de commerce",
+   "marchand"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "2dRdEmPL7h4",
+  "channel": "BeastyqtSC2",
+  "kind": "tip",
+  "title": "Pas de commerce contre une civilisation à chevaliers",
+  "context": "Français ou Jeanne d'Arc, âge II, mai 2026",
+  "steps": [],
+  "fr": "Même avec les marchands instantanés, le commerce à l'âge II reste très risqué contre une civilisation à chevaliers, qui attrape les marchands. Garde-le pour les adversaires plus lents, comme les Anglais ou les Byzantins.",
+  "en": "Even with instant traders, Feudal trade stays very risky against knight civilizations, which run traders down. Keep it for slower opponents such as the English or Byzantines.",
+  "tags": [
+   "français",
+   "jeanne d'arc",
+   "commerce",
+   "chevalier"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "2dRdEmPL7h4",
+  "channel": "BeastyqtSC2",
+  "kind": "tip",
+  "title": "Jeanne d'Arc en archère dans un duel de chevaliers",
+  "context": "Jeanne d'Arc contre dynastie Jin, âge II, mai 2026",
+  "steps": [],
+  "fr": "Quand les deux camps jouent des chevaliers, choisis la voie d'archère pour Jeanne : elle tire derrière tes chevaliers et fait pencher le combat.",
+  "en": "When both sides play knights, pick the archer path for Jeanne: she shoots from behind your knights and tips the fight.",
+  "tags": [
+   "jeanne d'arc",
+   "chevalier",
+   "archer",
+   "héros"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "MZGNVQl0hjo",
+  "channel": "Mao Mao",
+  "kind": "build",
+  "title": "Ottomans : école militaire et caserne dès l'âge I",
+  "context": "Ottomans contre Daimyo Sengoku, âge I, avr. 2026 (partiel)",
+  "steps": [
+   "Construire l'école militaire à l'âge I",
+   "Ajouter une caserne en plus et produire des lanciers dans les deux",
+   "Retarder l'âge II et réunir environ six à neuf lanciers",
+   "Envoyer les lanciers sur les yatai pour forcer l'ennemi à bouger et à produire",
+   "Passer à l'âge II une fois la pression installée",
+   "Enchaîner avec des camps de tir et une écurie pour des archers et des sipahis"
+  ],
+  "fr": "Si tu veux rester à l'âge I pour attaquer, combine école militaire et caserne : la première sort des lanciers gratuits, la seconde grossit le groupe. L'ennemi doit produire à l'âge I et ne peut pas filer tranquillement vers l'âge III.",
+  "en": "If you want to stay in the Dark Age to attack, combine a military school and a barracks: one makes free spearmen, the other grows the group. The enemy has to produce in the Dark Age and cannot go fast castle in peace.",
+  "tags": [
+   "ottomans",
+   "école militaire",
+   "caserne",
+   "lancier",
+   "agression âge i"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "MZGNVQl0hjo",
+  "channel": "Mao Mao",
+  "kind": "counter",
+  "title": "Contrer le Daimyo Sengoku à l'âge I",
+  "context": "Contre Daimyo Sengoku, âge I, avr. 2026, à jour du patch 16.1.10056",
+  "steps": [
+   "Sortir des lanciers tôt et chercher les yatai sur la carte",
+   "Attaquer un yatai ou forcer son départ : même sans le détruire, il rapporte beaucoup moins",
+   "Rester groupé et surveiller les shinobis, qui servent à ralentir ton armée",
+   "Reculer avant l'arrivée du daimyo et de ses archers yumi, plus rapides près de lui"
+  ],
+  "fr": "Les yatai sont moins solides depuis le patch de mai 2026 (320 PV au lieu de 370). Quelques lanciers suffisent à les faire bouger sans arrêt et à réduire leur revenu. Repars avant que le daimyo et ses archers ne rattrapent ton groupe.",
+  "en": "Yatai are less sturdy since the May 2026 patch (320 HP, down from 370). A few spearmen are enough to keep them moving and reduce their income. Leave before the daimyo and his archers catch your group.",
+  "tags": [
+   "daimyo sengoku",
+   "yatai",
+   "lancier",
+   "agression âge i"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "MZGNVQl0hjo",
+  "channel": "Mao Mao",
+  "kind": "counter",
+  "title": "Sipahis contre une masse d'archers yumi",
+  "context": "Ottomans contre Daimyo Sengoku, âge II-III, avr. 2026",
+  "steps": [
+   "Repérer plusieurs camps de tir et peu de casernes chez l'ennemi",
+   "Produire des sipahis, avec des archers derrière",
+   "Garder un mehter en armure à distance",
+   "Ajouter quelques lanciers au cas où la cavalerie yari arrive",
+   "À l'âge III, prendre l'Armurerie impériale de Mehmed et sortir un mangonneau contre la masse",
+   "Éviter d'engager les sipahis dans un passage étroit"
+  ],
+  "fr": "Les sipahis détruisent les archers : contre des yumi en masse, joue sipahis et archers avec un mehter en armure à distance, puis des mangonneaux à l'âge III. À l'inverse, évite les archers quand tu affrontes les Ottomans.",
+  "en": "Sipahi destroy archers: against massed yumi, play sipahi and archers with a mehter on ranged armor, then mangonels in Castle. Conversely, avoid archers when facing Ottomans.",
+  "tags": [
+   "ottomans",
+   "sipahi",
+   "yumi",
+   "mangonneau",
+   "mehter"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "MZGNVQl0hjo",
+  "channel": "Mao Mao",
+  "kind": "reflex",
+  "title": "Ne laisse pas des archers grignoter tes lanciers en retraite",
+  "context": "Ottomans contre Daimyo Sengoku, âge II, avr. 2026",
+  "steps": [],
+  "fr": "Quand des archers te suivent, vérifie que tes lanciers ne tombent pas un par un pendant la retraite. Sans eux, tes archers se retrouvent seuls et l'ennemi peut passer à la cavalerie : engage vraiment ou rentre sous un bâtiment.",
+  "en": "When archers chase you, make sure your spearmen are not dying one by one during the retreat. Without them your archers stand alone and the enemy can switch to cavalry: commit to a fight or get under a building.",
+  "tags": [
+   "lancier",
+   "archer",
+   "retraite",
+   "cavalerie"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "MZGNVQl0hjo",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Mehter en armure à distance pour faire tomber un avant-poste",
+  "context": "Ottomans, âge II, avr. 2026",
+  "steps": [],
+  "fr": "Avec un mehter en armure à distance et les améliorations de forge, tes unités ne prennent que très peu de dégâts d'un avant-poste. C'est le moment d'attaquer celui qui protège l'or et les cerfs de l'ennemi.",
+  "en": "With a mehter on ranged armor plus blacksmith upgrades, your units take very little damage from an outpost. That is the time to hit the one guarding the enemy's gold and deer.",
+  "tags": [
+   "ottomans",
+   "mehter",
+   "avant-poste",
+   "armure"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "MZGNVQl0hjo",
+  "channel": "Mao Mao",
+  "kind": "plan",
+  "title": "Refuser l'or avant de passer à l'âge III",
+  "context": "Ottomans contre Daimyo Sengoku, âge II-III, avr. 2026",
+  "steps": [
+   "Prendre la position qui protège l'or et les cerfs de l'ennemi",
+   "Repérer la mine de repli et y faire passer des unités",
+   "Mettre ses propres villageois sur l'or pendant la pression",
+   "Passer à l'âge III en premier sans relâcher l'armée devant",
+   "Attendre environ une minute les améliorations de forge et de vétéran, puis engager le combat décisif"
+  ],
+  "fr": "Ne passe pas à l'âge III en laissant l'or à l'adversaire : coupe son accès, passe en premier, puis attaque quand tes améliorations sont finies.",
+  "en": "Do not go Castle while leaving gold to the opponent: cut access, age first, then attack once your upgrades finish.",
+  "tags": [
+   "or",
+   "âge iii",
+   "pression",
+   "améliorations"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "j9n8cHl0PUA",
+  "channel": "Jeando Gaming",
+  "kind": "build",
+  "title": "Ottomans : deux forums contre les Maliens",
+  "context": "Ottomans contre Maliens, âge II, carte Trois petits cochons, mai 2026 (partiel)",
+  "steps": [
+   "Passer à l'âge II avec les Minarets jumeaux et seulement deux villageois sur le monument",
+   "Mettre beaucoup de villageois sur la pierre pendant ce temps",
+   "Poser le deuxième forum",
+   "Placer les bâtiments militaires et les écoles entre les deux forums",
+   "Prendre les moutons au conseil impérial, puis l'école militaire supplémentaire",
+   "Ajouter trois ou quatre fermes pour ne pas dépendre de baies exposées"
+  ],
+  "fr": "Les Maliens attaquent rarement tôt et gagnent grâce à leur économie : les Ottomans peuvent donc prendre un deuxième forum et les battre dans la durée. La production entre les deux forums rend la base très dure à attaquer.",
+  "en": "Malians rarely attack early and win through economy, so Ottomans can take a second town center and beat them over time. Production between both town centers makes the base very hard to push.",
+  "tags": [
+   "ottomans",
+   "maliens",
+   "deux forums",
+   "école militaire"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "j9n8cHl0PUA",
+  "channel": "Jeando Gaming",
+  "kind": "counter",
+  "title": "Battre les Maliens avec les Ottomans",
+  "context": "Ottomans contre Maliens, âge III-IV, mai 2026",
+  "steps": [
+   "Éclairer beaucoup pour savoir si les Maliens attaquent ou élèvent du bétail",
+   "Garder les écoles militaires actives et répondre aux archers par des sipahis et des mangonneaux gratuits",
+   "Prendre les janissaires à l'âge III contre les sofas",
+   "Poser un donjon sur l'or avancé avec la pierre",
+   "Attendre une armée nettement supérieure avant de sortir",
+   "Tuer les bovins et prendre les reliques pour couper le revenu passif"
+  ],
+  "fr": "Le temps joue pour les Ottomans : écoles militaires, siège gratuit et points de conseil s'accumulent. Les janissaires répondent aux sofas, et la perte du bétail et des reliques achève l'économie malienne.",
+  "en": "Time favors the Ottomans: military schools, free siege and council points pile up. Janissaries answer sofas, and losing cattle and relics finishes the Malian economy.",
+  "tags": [
+   "ottomans",
+   "maliens",
+   "janissaire",
+   "sofa",
+   "bovins"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "j9n8cHl0PUA",
+  "channel": "Jeando Gaming",
+  "kind": "plan",
+  "title": "Maliens : attaque totale à l'âge II en consommant le bétail",
+  "context": "Maliens contre Ottomans à deux forums, âge II, mai 2026",
+  "steps": [
+   "Voir que l'adversaire prend un deuxième forum que tu ne pourras pas dépasser",
+   "Arrêter d'investir dans les vaches et tout mettre dans la production militaire",
+   "Consommer les bovins pour un gros apport de nourriture d'un coup",
+   "Prendre des avant-postes avancés et bloquer les ressources ennemies",
+   "Attaquer les villageois et le forum le plus exposé, avec des béliers",
+   "Si l'âge III devient accessible, le prendre plutôt que de payer la technologie des béliers trop tard"
+  ],
+  "fr": "Quand les Maliens ne peuvent pas gagner dans la durée, ils peuvent consommer leur bétail pour un pic de nourriture et attaquer à l'âge II. C'est risqué, car l'économie de vaches n'est plus là ensuite.",
+  "en": "When Malians cannot win the long game, they can consume cattle for a food spike and attack in Feudal. It is risky because the cattle economy will not be there afterward.",
+  "tags": [
+   "maliens",
+   "bovins",
+   "bélier",
+   "attaque totale"
+  ],
+  "level": "high",
+  "verif": "corrige"
+ },
+ {
+  "video": "j9n8cHl0PUA",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Maliens : pic de puissance au début de l'âge IV",
+  "context": "Maliens, âge IV, mai 2026",
+  "steps": [],
+  "fr": "À l'arrivée à l'âge IV, lance l'Entraînement de précision à la forge : pour 500 ressources, tes archers gagnent 2 dégâts, sans université. Avec les sofas d'élite, c'est le meilleur moment pour prendre un combat, car l'avantage baisse ensuite.",
+  "en": "On reaching Imperial, get Precision Training at the blacksmith: for 500 resources your archers gain 2 damage, with no university. With elite sofas this is the best moment to take a fight, since the edge fades later.",
+  "tags": [
+   "maliens",
+   "archer",
+   "sofa",
+   "forge"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "j9n8cHl0PUA",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Maliens : l'horticulture sert aux vaches",
+  "context": "Maliens, économie, mai 2026",
+  "steps": [],
+  "fr": "Pour récolter plus vite le bétail, il faut l'horticulture, comme pour les moutons. Les techniques de survie ne concernent que la viande chassée sur la carte.",
+  "en": "To gather cattle faster you need Horticulture, as with sheep. Survival Techniques only affects hunted meat on the map.",
+  "tags": [
+   "maliens",
+   "bovins",
+   "horticulture",
+   "économie"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "j9n8cHl0PUA",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Ottomans : pose tes écoles militaires avant les janissaires",
+  "context": "Ottomans, âge III, mai 2026",
+  "steps": [],
+  "fr": "Le point qui fait apparaître des janissaires en donne deux par école militaire. Construis d'abord toutes les écoles possibles, et ne le garde pas trop longtemps si des écoles risquent d'être détruites.",
+  "en": "The council point that spawns janissaries gives two per military school. Build every school you can first, and do not hold it too long if schools may be destroyed.",
+  "tags": [
+   "ottomans",
+   "janissaire",
+   "école militaire",
+   "conseil impérial"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "j9n8cHl0PUA",
+  "channel": "Jeando Gaming",
+  "kind": "reflex",
+  "title": "Au bord de l'âge III, renonce aux béliers",
+  "context": "Général, âge II-III, mai 2026",
+  "steps": [],
+  "fr": "Quand ton attaque d'âge II s'éternise et que tu as presque de quoi passer à l'âge III, ne paie pas la forge et la technologie des béliers pour un seul bélier. Décide tôt : béliers en nombre pour finir, ou âge III.",
+  "en": "When your Feudal attack drags on and you can almost afford Castle, do not pay for the blacksmith and ram technology just for one ram. Decide early: several rams to finish, or Castle Age.",
+  "tags": [
+   "bélier",
+   "âge iii",
+   "décision"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "hfHUePJSMaM",
+  "channel": "L'Ordre du Wololo",
+  "kind": "build",
+  "title": "Français : ouverture port sur une carte à petits lacs",
+  "context": "Français contre Ottomans, âge I-II, carte Flèches antiques, févr. 2026 (partiel)",
+  "steps": [
+   "Construire un port en premier : celui des Français donne de la population, donc pas de maison au départ",
+   "Produire des bateaux de pêche",
+   "Répondre à une attaque de lanciers par un avant-poste près du port, avec quelques villageois dedans",
+   "Protéger la mine d'or avec un second avant-poste",
+   "Passer à l'âge II avec l'École de cavalerie",
+   "Ajouter d'autres ports sur les autres lacs et la technologie de pêche"
+  ],
+  "fr": "Sur une carte à petits lacs, les Français économisent une maison grâce au port et prennent une grosse avance de villageois. Deux avant-postes suffisent à protéger port et or contre une attaque de lanciers.",
+  "en": "On a map with small lakes, the French save a house thanks to the dock and build a big villager lead. Two outposts are enough to protect dock and gold against a spearman attack.",
+  "tags": [
+   "français",
+   "port",
+   "pêche",
+   "avant-poste",
+   "carte hybride"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "hfHUePJSMaM",
+  "channel": "L'Ordre du Wololo",
+  "kind": "tip",
+  "title": "Carte hybride : un port sur chaque lac",
+  "context": "Général, carte Flèches antiques, févr. 2026",
+  "steps": [],
+  "fr": "Pose des ports sur plusieurs plans d'eau : ils donnent la vision, servent de dépôt de nourriture aux villageois et produisent des pêcheurs, un peu comme plusieurs forums.",
+  "en": "Place docks on several ponds: they give vision, act as a food drop-off for villagers and produce fishing boats, a bit like having several town centers.",
+  "tags": [
+   "port",
+   "pêche",
+   "vision",
+   "carte hybride"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "hfHUePJSMaM",
+  "channel": "L'Ordre du Wololo",
+  "kind": "plan",
+  "title": "Français : chevaliers et archers, puis Guilde vers l'âge IV",
+  "context": "Français contre Ottomans, âge II-IV, févr. 2026",
+  "steps": [
+   "Produire des chevaliers et des archers à l'âge II et les garder en vie",
+   "Passer à l'âge III avec la Guilde, réglée sur la nourriture si elle manque",
+   "Prendre les reliques avec deux monastères et ajouter des arbalétriers",
+   "Construire des écuries et camps de tir près d'un donjon pour des unités moins chères",
+   "Vider la Guilde pour payer l'âge IV",
+   "Poser le Palais rouge au milieu de la carte, puis un atelier de siège à côté pour pousser"
+  ],
+  "fr": "Une armée de chevaliers et d'archers gardée en vie reste solide à l'âge III. La Guilde paie ensuite l'âge IV, et le Palais rouge posé au centre protège l'avancée du siège.",
+  "en": "A knight and archer army kept alive stays strong in Castle. The Guild Hall then pays for Imperial, and a Red Palace placed in the center covers the siege push.",
+  "tags": [
+   "français",
+   "chevalier",
+   "guilde",
+   "palais rouge"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "hfHUePJSMaM",
+  "channel": "L'Ordre du Wololo",
+  "kind": "reflex",
+  "title": "Chevaliers face aux lanciers : charge, recule, recharge",
+  "context": "Français contre Ottomans, âge III, févr. 2026",
+  "steps": [],
+  "fr": "Quand un gros bloc de lanciers défend, ne laisse pas tes chevaliers au contact. Charge, retire-toi, puis recharge pendant que tes archers et arbalétriers tuent les lanciers.",
+  "en": "When a big block of spearmen is defending, do not leave your knights in melee. Charge, pull out, then charge again while your archers and crossbowmen kill the spearmen.",
+  "tags": [
+   "français",
+   "chevalier",
+   "lancier",
+   "micro"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "hfHUePJSMaM",
+  "channel": "L'Ordre du Wololo",
+  "kind": "tip",
+  "title": "N'attaque pas sous un forum plein",
+  "context": "Ottomans contre Français, âge II, févr. 2026",
+  "steps": [],
+  "fr": "Plonger avec ton armée sous un forum rempli de villageois coûte beaucoup d'unités pour peu de dégâts, surtout si l'ennemi a une grosse avance économique. Vise plutôt les villageois et les ports éloignés.",
+  "en": "Diving with your army under a town center full of villagers costs many units for little damage, especially when the enemy is far ahead in economy. Target distant villagers and docks instead.",
+  "tags": [
+   "forum",
+   "garnison",
+   "raid",
+   "ottomans"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "d2J0KlaGbTM",
+  "channel": "ColassTv",
+  "kind": "build",
+  "title": "Ottomans : pierre d'abord pour l'école militaire",
+  "context": "Ottomans contre Jeanne d'Arc, âge I-II, niveau débutant, mai 2026 (partiel)",
+  "steps": [
+   "Envoyer les premiers villageois faire un voyage de pierre et les nouveaux aux moutons",
+   "Construire l'école militaire au plus vite et la mettre sur les lanciers",
+   "Renvoyer le groupe au bois et mettre deux villageois sur l'or",
+   "Passer à l'âge II avec six villageois sur les Minarets jumeaux, posés au bord des baies",
+   "Envoyer les nouveaux villageois au bois et prendre l'horticulture",
+   "Remettre des villageois sur la pierre pour la deuxième école militaire",
+   "Poser la forge puis les écoles militaires autour d'elle"
+  ],
+  "fr": "Une ouverture ottomane simple : l'école militaire dès le début grâce à la pierre, puis beaucoup de bois pour la forge et la deuxième école. Contre une civilisation à chevaliers, ajoute une caserne ou un avant-poste, l'école seule ne suffit pas.",
+  "en": "A simple Ottoman opening: a military school right away thanks to stone, then plenty of wood for the blacksmith and second school. Against a knight civilization add a barracks or an outpost, the school alone is not enough.",
+  "tags": [
+   "ottomans",
+   "école militaire",
+   "pierre",
+   "minarets jumeaux"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "d2J0KlaGbTM",
+  "channel": "ColassTv",
+  "kind": "counter",
+  "title": "Tenir contre l'attaque de chevaliers de Jeanne d'Arc",
+  "context": "Ottomans contre Jeanne d'Arc, âge II, mai 2026",
+  "steps": [
+   "Mettre les villageois à l'abri dès que les chevaliers entrent",
+   "Construire un avant-poste et le remplir",
+   "Reculer les lanciers jusqu'à l'avant-poste, puis combattre sous ses flèches",
+   "Ajouter des casernes pour avoir plus de lanciers que l'ennemi n'a de chevaliers",
+   "Réparer les bâtiments et renvoyer tout le monde au travail dès que l'ennemi part"
+  ],
+  "fr": "Contre une attaque de chevaliers, ne combats pas à découvert : attire-les vers un avant-poste rempli et frappe avec tes lanciers sous ses tirs. L'idéal est de l'avoir construit avant leur arrivée.",
+  "en": "Against a knight attack, do not fight in the open: draw them to a garrisoned outpost and hit with your spearmen under its fire. Ideally it is built before they arrive.",
+  "tags": [
+   "jeanne d'arc",
+   "chevalier",
+   "lancier",
+   "avant-poste"
+  ],
+  "level": "low",
+  "verif": "corrige"
+ },
+ {
+  "video": "d2J0KlaGbTM",
+  "channel": "ColassTv",
+  "kind": "reflex",
+  "title": "Contre les Français, avant-poste avant le premier raid",
+  "context": "Contre Français ou Jeanne d'Arc, âge II, mai 2026",
+  "steps": [],
+  "fr": "Quand tu vois que l'ennemi joue les Français ou Jeanne d'Arc, prépare un avant-poste et quelques lanciers de plus avant les premiers chevaliers. Les villageois arrêtés pendant ce raid coûtent un retard difficile à rattraper.",
+  "en": "When you see the enemy is French or Jeanne d'Arc, prepare an outpost and a few extra spearmen before the first knights. Villagers idled during that raid cost a delay that is hard to recover.",
+  "tags": [
+   "français",
+   "jeanne d'arc",
+   "avant-poste",
+   "raid"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "d2J0KlaGbTM",
+  "channel": "ColassTv",
+  "kind": "tip",
+  "title": "Ne coupe jamais la production de villageois",
+  "context": "Général, niveau débutant, mai 2026",
+  "steps": [],
+  "fr": "Garde le forum dans un groupe de contrôle et relance des villageois en continu, même pendant la défense. Prévois aussi les maisons : être bloqué à la limite de population arrête villageois et armée.",
+  "en": "Keep the town center on a control group and queue villagers nonstop, even while defending. Plan houses too: being population capped stops both villagers and army.",
+  "tags": [
+   "villageois",
+   "maison",
+   "groupe de contrôle",
+   "débutant"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "d2J0KlaGbTM",
+  "channel": "ColassTv",
+  "kind": "tip",
+  "title": "Ottomans : trois écoles militaires, pas une de moins",
+  "context": "Ottomans, âge II-III, mai 2026",
+  "steps": [],
+  "fr": "À chaque âge ou avec le Campus militaire, vérifie si tu peux construire une école militaire de plus. Oublier la troisième, c'est perdre des unités gratuites pendant des minutes ; au besoin, achète la pierre au marché.",
+  "en": "At each age or with Military Campus, check whether you can build another military school. Forgetting the third one loses free units for minutes; if needed, buy stone at the market.",
+  "tags": [
+   "ottomans",
+   "école militaire",
+   "marché",
+   "pierre"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "ypVitx0f-Zk",
+  "channel": "Mao Mao",
+  "kind": "build",
+  "title": "Ottomans : âge III rapide derrière des avant-postes",
+  "context": "Ottomans contre Rus, âge I-III, carte Relic River, janv. 2026 (partiel), à jour du patch 16.1",
+  "steps": [
+   "Ouvrir avec un villageois sur la pierre et deux sur le bois pour une première école militaire",
+   "Passer à l'âge II avec les Minarets jumeaux, puis prendre les Collines anatoliennes (moutons), maintenant au deuxième niveau du conseil",
+   "Poser la deuxième école militaire vers 5:20, à l'abri derrière les autres bâtiments",
+   "Laisser les écoles produire des lanciers, sans payer presque aucune autre unité",
+   "Protéger l'or avec deux avant-postes et y combattre",
+   "Passer à l'âge III avec l'Armurerie impériale de Mehmed et lancer un mangonneau",
+   "Mettre le premier or dans les sipahis vétérans"
+  ],
+  "fr": "Les écoles militaires fournissent seules la défense : on économise pour l'âge III, deux avant-postes sur l'or, puis mangonneaux gratuits et sipahis vétérans retournent la partie contre une armée d'âge II.",
+  "en": "The military schools provide the defense on their own: save for Castle, two outposts on gold, then free mangonels and veteran sipahi turn the game against a Feudal army.",
+  "tags": [
+   "ottomans",
+   "âge iii rapide",
+   "avant-poste",
+   "armurerie impériale de mehmed",
+   "sipahi"
+  ],
+  "level": "high",
+  "verif": "corrige"
+ },
+ {
+  "video": "ypVitx0f-Zk",
+  "channel": "Mao Mao",
+  "kind": "plan",
+  "title": "Ottomans : défendre et accumuler le siège",
+  "context": "Ottomans contre Rus, âge III-IV, janv. 2026",
+  "steps": [
+   "Prendre les Fortifications étendues pour des défenses moins chères",
+   "Récupérer les reliques proches et faire tôt une dizaine de fermes",
+   "Laisser l'Armurerie impériale de Mehmed et les écoles militaires grossir l'armée",
+   "Mettre des hommes d'armes devant les mangonneaux et espringales",
+   "Combattre sous ses bâtiments, puis prendre un deuxième forum après un combat gagné",
+   "Passer à l'âge IV avec l'Observatoire d'Istanbul en retirant l'armée le temps des améliorations"
+  ],
+  "fr": "Même avec une économie plus faible, les Ottomans peuvent tenir en défense : siège et unités gratuits s'accumulent et battent des armées bien plus nombreuses. Le temps joue pour toi.",
+  "en": "Even with a weaker economy, Ottomans can hold on defense: free siege and units pile up and beat far larger armies. Time is on your side.",
+  "tags": [
+   "ottomans",
+   "siège",
+   "défense",
+   "mangonneau",
+   "fortifications étendues"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "ypVitx0f-Zk",
+  "channel": "Mao Mao",
+  "kind": "counter",
+  "title": "Contrer les archers à cheval russes avec les Ottomans",
+  "context": "Ottomans contre Rus, âge IV, janv. 2026",
+  "steps": [
+   "Garder environ six mangonneaux protégés par des janissaires",
+   "Mettre des sipahis et des hommes d'armes devant",
+   "Ajouter les grandes bombardes gratuites de l'Armurerie impériale de Mehmed",
+   "Prendre la biologie et l'amélioration d'université qui rend les mangonneaux plus efficaces",
+   "Fermer la retraite avec les sipahis quand les mangonneaux tirent"
+  ],
+  "fr": "Les archers à cheval sont très mobiles, mais regroupés ils fondent sous les mangonneaux et les bombardes. Protège ce siège avec des sipahis et des janissaires, c'est lui qui gagne le combat.",
+  "en": "Horse archers are very mobile, but when bunched they melt to mangonels and bombards. Protect that siege with sipahi and janissaries, it is what wins the fight.",
+  "tags": [
+   "ottomans",
+   "rus",
+   "archer à cheval",
+   "mangonneau",
+   "bombarde"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "ypVitx0f-Zk",
+  "channel": "Mao Mao",
+  "kind": "counter",
+  "title": "Rus : casser le siège ottoman",
+  "context": "Rus contre Ottomans, âge II-IV, janv. 2026",
+  "steps": [
+   "Attaquer avec des béliers pendant l'âge II, avant que le siège gratuit ne s'accumule",
+   "Ne pas envoyer une masse d'archers dans des mangonneaux protégés, même à deux contre un",
+   "Utiliser des espringales contre les mangonneaux, mais les protéger des sipahis, qui les détruisent très vite",
+   "À l'âge IV, détruire les mangonneaux avec des bombardes avant d'engager les archers à cheval",
+   "Prendre les améliorations d'université avant le grand combat"
+  ],
+  "fr": "Contre les Ottomans, la taille de l'armée ne suffit pas : c'est leur siège qui gagne. Finis tôt avec des béliers ou détruis les engins à distance avant d'engager.",
+  "en": "Against Ottomans army size is not enough: their siege wins fights. Finish early with rams or destroy the engines from range before engaging.",
+  "tags": [
+   "rus",
+   "ottomans",
+   "siège",
+   "bombarde",
+   "bélier"
+  ],
+  "level": "high",
+  "verif": "corrige"
+ },
+ {
+  "video": "ypVitx0f-Zk",
+  "channel": "Mao Mao",
+  "kind": "reflex",
+  "title": "Quand l'ennemi aligne des espringales, produis des sipahis",
+  "context": "Ottomans contre Rus, âge III, janv. 2026",
+  "steps": [],
+  "fr": "Si l'adversaire répond à ton siège par une dizaine d'espringales, passe tes écoles militaires des hommes d'armes aux sipahis. Ils contournent la ligne et détruisent les engins très vite.",
+  "en": "If the opponent answers your siege with a dozen springalds, switch your military schools from men-at-arms to sipahi. They go around the line and destroy the engines very fast.",
+  "tags": [
+   "ottomans",
+   "sipahi",
+   "espringale",
+   "siège"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "ypVitx0f-Zk",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Cache tes écoles militaires",
+  "context": "Ottomans, âge I-II, janv. 2026",
+  "steps": [],
+  "fr": "Une école militaire isolée se fait brûler tôt, et sa perte est très lourde. Place-la derrière le forum ou entre d'autres bâtiments, à portée de tes défenses.",
+  "en": "An isolated military school gets burned early, and losing it hurts a lot. Place it behind the town center or between other buildings, within range of your defenses.",
+  "tags": [
+   "ottomans",
+   "école militaire",
+   "placement",
+   "base"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "tWUA3KKhN0U",
+  "channel": "NightShift Gaming",
+  "kind": "build",
+  "title": "Zhu Xi : éclaireurs professionnels vers 5:45",
+  "context": "Héritage de Zhu Xi, âge I-II, mise à jour de mai 2026",
+  "steps": [
+   "Construire un moulin près des baies, y mener les moutons et le faire superviser par le fonctionnaire impérial",
+   "Monter à sept villageois sur la nourriture, puis trois sur l'or, puis de nouveau la nourriture",
+   "Construire un village entre le moulin et l'or (100 bois, 40 de population)",
+   "Quand le moulin contient environ 40 d'or de taxes, le collecter et passer à l'âge II avec la tour Jiangnan, un seul villageois dessus",
+   "Mettre environ huit villageois sur le bois, avec un camp de bûcherons dès 50 de bois",
+   "Sortir un deuxième fonctionnaire entre 3:20 et 3:40 pour superviser le bois",
+   "Construire une écurie près du dépôt supervisé et former quatre éclaireurs",
+   "Lancer les éclaireurs professionnels, puis camp de tir et caserne",
+   "Ramener deux groupes de cerfs, protégés par des Zhuge Nu et des lanciers, avec les techniques de survie"
+  ],
+  "fr": "Ouverture standard : tour Jiangnan à l'âge II, supervision du moulin puis du bois, et éclaireurs professionnels vers 5:45. Les cerfs rapportent plus de taxes, car chaque dépôt donne maintenant 8 % en or.",
+  "en": "Standard opening: Jiangnan Tower into Feudal, supervising the mill then wood, and Professional Scouts around 5:45. Deer give more tax, since each drop-off now yields 8% in gold.",
+  "tags": [
+   "héritage de zhu xi",
+   "éclaireurs professionnels",
+   "tour jiangnan",
+   "fonctionnaire impérial"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "tWUA3KKhN0U",
+  "channel": "NightShift Gaming",
+  "kind": "counter",
+  "title": "Zhu Xi contre une attaque de lanciers",
+  "context": "Héritage de Zhu Xi, âge I-II, mai 2026",
+  "steps": [
+   "Contre les Mongols, poser le moulin contre le forum plutôt que sur les baies",
+   "Quitter la mine d'or si elle est attaquée et laisser le forum tirer",
+   "Collecter l'or des taxes dans les dépôts",
+   "Construire un camp de tir et sortir des Zhuge Nu (30 nourriture, 30 bois, 20 or)",
+   "Ajouter un avant-poste au besoin, puis reprendre l'or",
+   "Revenir au plan normal avec les éclaireurs professionnels"
+  ],
+  "fr": "Les taxes suffisent à payer les premiers Zhuge Nu, qui tuent facilement les lanciers. Cette défense ne t'écarte pas du plan, car ces unités protègent ensuite tes éclaireurs.",
+  "en": "Taxes are enough to pay for the first Zhuge Nu, which kill spearmen easily. This defense does not derail your plan, since those units then protect your scouts.",
+  "tags": [
+   "héritage de zhu xi",
+   "zhuge nu",
+   "lancier",
+   "agression âge i"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "tWUA3KKhN0U",
+  "channel": "NightShift Gaming",
+  "kind": "counter",
+  "title": "Zhu Xi contre les premiers chevaliers français",
+  "context": "Héritage de Zhu Xi contre Français ou Jeanne d'Arc, âge II, mai 2026",
+  "steps": [
+   "Construire la caserne en premier et former environ cinq lanciers",
+   "Poser ensuite l'écurie et lancer les éclaireurs professionnels, vers 6:16",
+   "Régler la tour Jiangnan sur les quatre lanciers et trois cavaliers gratuits",
+   "Garder les lanciers avec les éclaireurs pendant la chasse",
+   "Passer à l'âge III, puis arbalétriers et lanciers, ou chevaliers"
+  ],
+  "fr": "Contre une civilisation à chevaliers, retarde un peu les éclaireurs : caserne et cinq lanciers d'abord. L'objectif est de ne rien perdre avant l'âge III, où arbalétriers et chevaliers prennent le relais.",
+  "en": "Against a knight civilization, delay scouts slightly: barracks and five spearmen first. The goal is to lose nothing before Castle, where crossbowmen and knights take over.",
+  "tags": [
+   "héritage de zhu xi",
+   "français",
+   "lancier",
+   "chevalier"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "tWUA3KKhN0U",
+  "channel": "NightShift Gaming",
+  "kind": "tip",
+  "title": "Tour Jiangnan : bâtis et produis autour d'elle",
+  "context": "Héritage de Zhu Xi, âge II, mise à jour de mai 2026, à jour du patch 17.1",
+  "steps": [],
+  "fr": "La tour Jiangnan ne se remplit pas avec le temps mais avec les bâtiments construits et les unités produites dans sa zone. Place ta production contre elle : la première vague gratuite, bon moment pour attaquer, demande maintenant 2 500 ressources dépensées. Elle arrive donc un peu après les 9 ou 10 minutes de la vidéo.",
+  "en": "The Jiangnan Tower does not fill over time but through buildings placed and units produced in its area. Put your production next to it: the first free wave, a good moment to attack, now takes 2,500 resources spent, so it comes a little later than the 9 or 10 minutes in the video.",
+  "tags": [
+   "héritage de zhu xi",
+   "tour jiangnan",
+   "unités gratuites",
+   "production"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "tWUA3KKhN0U",
+  "channel": "NightShift Gaming",
+  "kind": "build",
+  "title": "Zhu Xi : âge III vers 10-12 minutes et trois écuries",
+  "context": "Héritage de Zhu Xi, âge II-III, mai 2026",
+  "steps": [
+   "Une fois les cerfs ramenés, retirer les villageois du bois et les mettre sur l'or",
+   "Superviser la nourriture et l'or",
+   "Réunir les ressources et poser l'Académie du mont Lu avec environ quatre villageois",
+   "Revenir au bois et construire trois écuries",
+   "Produire des chevaliers et améliorer les Zhuge Nu",
+   "Attaquer l'économie avec les chevaliers et prendre les reliques avec des moines"
+  ],
+  "fr": "L'attaque de chevaliers à l'âge III est plus forte que celle de l'âge II. L'Académie du mont Lu améliore les fonctionnaires, et trois écuries supervisées sortent vite assez de chevaliers pour harceler et couvrir les moines.",
+  "en": "The Castle knight timing is stronger than the Feudal one. The Mount Lu Academy improves officials, and three supervised stables quickly field enough knights to raid and cover monks.",
+  "tags": [
+   "héritage de zhu xi",
+   "chevalier",
+   "mont lu",
+   "relique"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "tWUA3KKhN0U",
+  "channel": "NightShift Gaming",
+  "kind": "plan",
+  "title": "Zhu Xi : passage aux fermes au milieu de partie",
+  "context": "Héritage de Zhu Xi, âge III, vers 18 minutes, mai 2026, à jour du patch 17.1",
+  "steps": [
+   "Construire les Jardins de méditation près de gros gisements encore pleins, surtout pierre et or",
+   "Obtenir ainsi la dynastie Song : fermes, dépôts, maisons et forums moins chers, et greniers",
+   "Sous pression, poser un seul grenier avec 12 fermes autour",
+   "Au calme, superposer trois greniers pour cumuler 30 % de récolte sur les mêmes fermes",
+   "Prendre et protéger les sites sacrés et la grosse mine d'or avec avant-postes et donjon",
+   "Utiliser la pierre donnée par les Jardins pour un deuxième forum ou un donjon"
+  ],
+  "fr": "Quand cerfs et sanglier s'épuisent, construis le deuxième monument d'âge II pour activer la dynastie Song, puis les greniers. Après 4 min 30 (270 secondes depuis le patch 17.1), les Jardins rendent en plus 5 % des ressources voisines.",
+  "en": "When deer and boar run out, build the second Feudal landmark to activate the Song Dynasty, then granaries. After 4 min 30 (270 seconds since patch 17.1), the Gardens also give back 5% of nearby resources.",
+  "tags": [
+   "héritage de zhu xi",
+   "jardins de méditation",
+   "grenier",
+   "dynastie song",
+   "fermes"
+  ],
+  "level": "high",
+  "verif": "corrige"
+ },
+ {
+  "video": "tWUA3KKhN0U",
+  "channel": "NightShift Gaming",
+  "kind": "plan",
+  "title": "Zhu Xi : déroulé de l'âge IV",
+  "context": "Héritage de Zhu Xi, âge IV, mai 2026",
+  "steps": [
+   "Passer à l'âge IV vers 180 de population avec une grosse mine d'or protégée par un donjon, via la bibliothèque de Zhu Xi",
+   "Améliorer chevaliers et Zhuge Nu en élite, puis prendre les Dix mille carreaux (1 000 ressources)",
+   "Attaquer pendant cet avantage si l'ennemi est encore à l'âge III",
+   "Activer la dynastie Yuan si tu as au moins trois reliques",
+   "Prendre les Protecteurs dynastiques et passer la production aux gardes impériaux",
+   "Construire le temple du Soleil pour la dynastie Ming : unités uniques plus fortes"
+  ],
+  "fr": "Commence par les Zhuge Nu améliorés, puis bascule vers les gardes impériaux, plus solides que les lanciers à cheval. Les dynasties Yuan puis Ming se prennent quand l'économie est sûre, jamais dans la précipitation.",
+  "en": "Start with upgraded Zhuge Nu, then switch to imperial guards, tougher than lancers. Take the Yuan then Ming dynasties once your economy is safe, never in a rush.",
+  "tags": [
+   "héritage de zhu xi",
+   "garde impériale",
+   "zhuge nu",
+   "dynastie ming",
+   "bibliothèque de zhu xi"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "tWUA3KKhN0U",
+  "channel": "NightShift Gaming",
+  "kind": "tip",
+  "title": "Zhu Xi : pagodes seulement avec trois reliques",
+  "context": "Héritage de Zhu Xi, âge III-IV, mai 2026",
+  "steps": [],
+  "fr": "Dans une pagode, une relique donne par minute 100 d'or, 62 de nourriture, 62 de bois et 25 de pierre. N'active la dynastie Yuan qu'avec trois reliques et de préférence après l'âge IV : avant, l'adversaire peut te dépasser.",
+  "en": "In a pagoda, a relic gives 100 gold, 62 food, 62 wood and 25 stone per minute. Only go Yuan Dynasty with three relics and preferably after Imperial: earlier, the opponent can overtake you.",
+  "tags": [
+   "héritage de zhu xi",
+   "pagode",
+   "relique",
+   "dynastie yuan"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "tWUA3KKhN0U",
+  "channel": "NightShift Gaming",
+  "kind": "tip",
+  "title": "Zhuge Nu : forts sans armure en face, faibles contre les lourds",
+  "context": "Héritage de Zhu Xi, âge III-IV, mai 2026",
+  "steps": [],
+  "fr": "Le Zhuge Nu tire plusieurs carreaux et l'armure à distance réduit chacun d'eux. Contre des chevaliers ou unités bien blindées, mélange des arbalétriers ou des chevaliers au lieu d'en produire plus.",
+  "en": "The Zhuge Nu fires several bolts and ranged armor reduces each one. Against knights or well-armored units, mix in crossbowmen or knights instead of making more.",
+  "tags": [
+   "héritage de zhu xi",
+   "zhuge nu",
+   "arbalétrier",
+   "armure"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "tWUA3KKhN0U",
+  "channel": "NightShift Gaming",
+  "kind": "counter",
+  "title": "Zhu Xi contre les Ottomans",
+  "context": "Héritage de Zhu Xi contre Ottomans, mai 2026",
+  "steps": [
+   "Prendre un deuxième forum et passer aux fermes",
+   "Produire beaucoup d'infanterie : lanciers, Zhuge Nu et gardes du palais",
+   "Utiliser leur vitesse pour choisir les combats contre sipahis et janissaires",
+   "À l'âge IV, choisir à la bibliothèque les améliorations d'infanterie si l'armée est surtout à pied"
+  ],
+  "fr": "Les Ottomans sont durs à contrer, mais l'infanterie rapide et bon marché de Zhu Xi s'en sort bien. Joue deux forums, des fermes et une masse de lanciers et de Zhuge Nu.",
+  "en": "Ottomans are hard to counter, but Zhu Xi's fast and cheap infantry does well. Play two town centers, farms and a mass of spearmen and Zhuge Nu.",
+  "tags": [
+   "héritage de zhu xi",
+   "ottomans",
+   "deux forums",
+   "infanterie"
+  ],
+  "level": "high",
+  "verif": "ok"
+ }
+]

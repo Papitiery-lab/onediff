@@ -1,0 +1,550 @@
+[
+ {
+  "video": "x7CW7Gende4",
+  "channel": "Corvinus1",
+  "kind": "build",
+  "title": "Maison de Lancastre : 2 centres-villes et manoirs, puis âge III",
+  "context": "Maison de Lancastre contre Daimyo Sengoku, âge I-III, mars 2026 (partiel), à jour du patch 16.1",
+  "steps": [
+   "Passer à l'âge II avec 3 villageois à l'or et 6 sur les moutons, que la civ récolte plus vite que la plupart des autres",
+   "Choisir l'abbaye des rois (soin et seigneurs) ou le château de Lancastre (défensif), à poser entre deux lignes de bois",
+   "Répartir ensuite les villageois entre le bois et la pierre, avec toujours deux de plus au bois, jusqu'à 400 pierres (300 pour le centre-ville, 100 pour le manoir)",
+   "Poser le deuxième centre-ville en gardant la place d'un manoir entre les deux centres, à portée de l'or et de la nourriture",
+   "Construire ce manoir, puis récolter seulement nourriture et or",
+   "Passer à l'âge III avec la Tour blanche",
+   "Ajouter un manoir sur chaque zone de ressources et des fermes dans leur zone d'influence"
+  ],
+  "fr": "Ouverture économique à deux centres-villes : la pierre d'abord, un manoir entre les deux centres, puis la Tour blanche. Les manoirs et les fermes placées autour portent ensuite toute l'économie.",
+  "en": "Economic two Town Center opening: stone first, a manor between both centers, then the White Tower. Manors and the farms placed around them then carry the whole economy.",
+  "tags": [
+   "maison de lancastre",
+   "2 tc",
+   "manoir",
+   "tour blanche",
+   "build"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "x7CW7Gende4",
+  "channel": "Corvinus1",
+  "kind": "tip",
+  "title": "Un manoir partout où vont les villageois",
+  "context": "Maison de Lancastre, âge II-IV, mars 2026",
+  "steps": [],
+  "fr": "Chaque manoir donne 30 nourriture et 10 bois par minute, plus 4 nourriture et 2 bois par villageois proche, et sert de dépôt. Pose-en un à chaque nouveau point de récolte et mets les fermes dans sa zone ; un manoir sans villageois autour peut être détruit pour être replacé ailleurs.",
+  "en": "Each manor gives 30 food and 10 wood per minute, plus 4 food and 2 wood per nearby villager, and works as a drop-off. Build one at every new gathering spot and put farms in its area; a manor with no villagers around can be deleted and rebuilt elsewhere.",
+  "tags": [
+   "maison de lancastre",
+   "manoir",
+   "économie",
+   "ferme"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "x7CW7Gende4",
+  "channel": "Corvinus1",
+  "kind": "counter",
+  "title": "Maison de Lancastre contre les samouraïs montés et archers Sengoku",
+  "context": "Maison de Lancastre contre Daimyo Sengoku, âge III-IV, mars 2026",
+  "steps": [
+   "Répondre aux samouraïs montés par des lanciers et des arbalétriers",
+   "Prévoir le passage aux archers en face et ajouter ses propres yeomen",
+   "Compléter avec des Earl's Guards pour l'armure",
+   "Échanger les armées même à égalité : si Sengoku n'a pas pris le ryokan, ses cavaliers blessés le restent",
+   "Pendant ce temps, poser fermes et manoirs pour gagner la durée"
+  ],
+  "fr": "Lanciers et arbalétriers contre la cavalerie lourde, yeomen contre les archers qui suivent, Earl's Guards pour l'armure. Sans ryokan, Sengoku ne soigne presque pas ses cavaliers blessés, donc chaque échange compte.",
+  "en": "Spearmen and crossbowmen against the heavy cavalry, yeomen against the archers that follow, Earl's Guards for armor. Without a ryokan, Sengoku can barely heal wounded cavalry, so every trade counts.",
+  "tags": [
+   "maison de lancastre",
+   "sengoku",
+   "samouraï monté",
+   "yeoman",
+   "arbalétrier"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "x7CW7Gende4",
+  "channel": "Corvinus1",
+  "kind": "reflex",
+  "title": "Sengoku à court de chasse : pousser avant ses fermes",
+  "context": "Maison de Lancastre contre Daimyo Sengoku, âge III, mars 2026",
+  "steps": [],
+  "fr": "Quand les cerfs et sangliers sont épuisés, les yatai ne rapportent presque plus rien et Sengoku doit passer aux fermes d'urgence. Si tes fermes sont déjà en place, c'est le moment de prendre l'avantage.",
+  "en": "When deer and boar run out, yatai bring in almost nothing and Sengoku must rush into farms. If your farms are already up, that is the time to take the lead.",
+  "tags": [
+   "maison de lancastre",
+   "sengoku",
+   "yatai",
+   "ferme",
+   "timing"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "x7CW7Gende4",
+  "channel": "Corvinus1",
+  "kind": "tip",
+  "title": "Palais de Berkshire et donjons pour les Earl's Guards",
+  "context": "Maison de Lancastre, âge IV, mars 2026",
+  "steps": [],
+  "fr": "Chaque donjon actif ajoute 1 dégât aux Earl's Guards, jusqu'à 4. Le Palais de Berkshire monte ce plafond à 6 : construis d'autres donjons pour en profiter, au corps à corps comme au lancer.",
+  "en": "Each active keep adds 1 damage to Earl's Guards, up to 4. Berkshire Palace raises that cap to 6: build more keeps to benefit, both in melee and on the throw.",
+  "tags": [
+   "maison de lancastre",
+   "earl's guard",
+   "palais de berkshire",
+   "donjon"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "x7CW7Gende4",
+  "channel": "Corvinus1",
+  "kind": "plan",
+  "title": "Fin de partie : écuage, murs et 11 manoirs",
+  "context": "Maison de Lancastre contre Daimyo Sengoku, âge IV, mars 2026",
+  "steps": [
+   "Poser le Palais de Berkshire sur une zone clé, par exemple une grosse mine d'or",
+   "Rechercher l'écuage : 30 or par minute et par manoir, soit 330 avec 11 manoirs",
+   "Récolter de la pierre pour atteindre 11 manoirs et ajouter des donjons près des fermes et du bois",
+   "Fermer la base avec des murs",
+   "Garder la composition lanciers, arbalétriers, yeomen et Earl's Guards, avec leurs améliorations"
+  ],
+  "fr": "À l'âge IV, l'écuage transforme les manoirs en revenu d'or passif. Avec 11 manoirs, des murs et des donjons, la composition d'infanterie se remplace sans peine.",
+  "en": "In the Imperial Age, Scutage turns manors into passive gold income. With 11 manors, walls and keeps, the infantry composition is easily replaced.",
+  "tags": [
+   "maison de lancastre",
+   "écuage",
+   "manoir",
+   "âge impérial"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "x7CW7Gende4",
+  "channel": "Corvinus1",
+  "kind": "reflex",
+  "title": "Raser le bâtiment qui lance une amélioration",
+  "context": "Maison de Lancastre contre Daimyo Sengoku, âge IV, mars 2026",
+  "steps": [],
+  "fr": "Quand l'adversaire lance ses améliorations impériales, vise les bâtiments de production où elles sont en cours plutôt que l'armée : le bâtiment détruit, l'amélioration ne se termine pas.",
+  "en": "When the opponent starts Imperial upgrades, target the production buildings researching them rather than the army: once the building falls, the upgrade never finishes.",
+  "tags": [
+   "amélioration",
+   "siège",
+   "âge impérial"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "dCFXhH9W78I",
+  "channel": "Mao Mao",
+  "kind": "build",
+  "title": "Maison de Lancastre : 3 centres-villes sous château et Tour blanche",
+  "context": "Maison de Lancastre contre Héritage de Zhu Xi, âge II-III, févr. 2026 (partiel)",
+  "steps": [
+   "Mettre beaucoup de villageois à la pierre et passer à l'âge II avec le château de Lancastre, qui protège la base",
+   "Poser le deuxième centre-ville contre la mine d'or, avec un manoir à côté : les manoirs tirent des flèches grâce au château",
+   "Continuer la pierre pour un centre-ville de plus et un deuxième manoir",
+   "Vivre des moutons offerts par les nouveaux centres-villes",
+   "Passer à l'âge III avec la Tour blanche pour couvrir la base",
+   "Ajouter des manoirs et sortir des chevaliers, puis passer aux fermes"
+  ],
+  "fr": "Un plan très économique : château de Lancastre, manoirs armés et Tour blanche rendent la base difficile à punir pendant que les centres-villes tournent. Zhu Xi a pris les cerfs et cinq reliques, mais s'est retrouvé loin derrière en villageois.",
+  "en": "A very greedy plan: Lancaster Castle, armed manors and the White Tower make the base hard to punish while the Town Centers work. Zhu Xi took the deer and five relics, but fell far behind in villagers.",
+  "tags": [
+   "maison de lancastre",
+   "3 tc",
+   "château de lancastre",
+   "tour blanche",
+   "build"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "dCFXhH9W78I",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Les centres-villes de Lancastre donnent des moutons",
+  "context": "Maison de Lancastre, âge II, févr. 2026",
+  "steps": [],
+  "fr": "Chaque nouveau centre-ville apporte des moutons à la Maison de Lancastre. Avec la nourriture des manoirs, cela permet de retarder les fermes même si l'adversaire prend toute la chasse.",
+  "en": "Every new Town Center brings sheep to the House of Lancaster. With manor food on top, this lets you delay farms even if the opponent takes all the hunt.",
+  "tags": [
+   "maison de lancastre",
+   "mouton",
+   "centre-ville",
+   "économie"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "dCFXhH9W78I",
+  "channel": "Mao Mao",
+  "kind": "plan",
+  "title": "Chevaliers en raid pour couvrir la montée économique",
+  "context": "Maison de Lancastre contre Héritage de Zhu Xi, âge III, févr. 2026",
+  "steps": [
+   "Sortir des chevaliers depuis la base protégée",
+   "Harceler sans accepter de grand combat tant que l'armée adverse est plus grosse",
+   "Reculer dès que l'adversaire se regroupe, pour ne pas perdre d'unités",
+   "Forcer ainsi des lanciers en face",
+   "Finir le passage aux fermes, puis combattre quand le nombre bascule"
+  ],
+  "fr": "En retard en armée mais en avance en économie, les chevaliers servent à gêner et à gagner du temps, pas à se battre. Lance tôt les améliorations de forge : sans elles, il faut plus de coups pour tuer un villageois.",
+  "en": "Behind in army but ahead in economy, knights are there to annoy and buy time, not to fight. Get blacksmith upgrades early: without them each villager takes more hits to kill.",
+  "tags": [
+   "maison de lancastre",
+   "chevalier",
+   "raid",
+   "économie"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "dCFXhH9W78I",
+  "channel": "Mao Mao",
+  "kind": "counter",
+  "title": "Hobelars contre les nids d'abeilles de Zhu Xi",
+  "context": "Maison de Lancastre contre Héritage de Zhu Xi, âge III, févr. 2026",
+  "steps": [
+   "Éviter de tout miser sur les springalds, qui n'ont pas été rentables dans cette partie",
+   "Avoir beaucoup d'écuries (neuf ici) et basculer sur les hobelars",
+   "Plonger d'abord sur les nids d'abeilles",
+   "Nettoyer ensuite le reste de l'armée, en surveillant les chevaliers : c'est ce qui résiste aux hobelars"
+  ],
+  "fr": "Une bascule rapide vers une masse de hobelars détruit les nids d'abeilles puis l'armée de Zhu Xi quand il lui reste peu de chevaliers.",
+  "en": "A quick switch into massed hobelars destroys the nests of bees and then Zhu Xi's army when few knights are left.",
+  "tags": [
+   "maison de lancastre",
+   "héritage de zhu xi",
+   "hobelar",
+   "nid d'abeilles",
+   "siège"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "f_nljZRcDIk",
+  "channel": "Bella Capilla",
+  "kind": "tip",
+  "title": "King's College : canonniers à main dès l'âge III",
+  "context": "Maison de Lancastre, âge III, déc. 2025",
+  "steps": [],
+  "fr": "King's College réduit le coût de toutes les technologies et en ouvre d'uniques : canonniers à main dès l'âge III et moins chers, bonus de dégâts des chevaliers et demi-lanciers contre les unités lourdes, trébuchets avec plus de portée et de points de vie.",
+  "en": "King's College lowers the cost of all technologies and unlocks unique ones: cheaper handcannoneers from the Castle Age, bonus damage for knights and demilancers against heavy units, trebuchets with more range and health.",
+  "tags": [
+   "maison de lancastre",
+   "king's college",
+   "canonnier à main",
+   "trébuchet",
+   "âge III"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "f_nljZRcDIk",
+  "channel": "Bella Capilla",
+  "kind": "tip",
+  "title": "Château de Lancastre : les manoirs réduisent le prix des renforts",
+  "context": "Maison de Lancastre, âge II, déc. 2025",
+  "steps": [],
+  "fr": "Le château de Lancastre fait apparaître des groupes d'unités, et chaque manoir possédé en baisse le coût. Il rend aussi les manoirs plus solides et leur donne des meurtrières : il va donc bien avec un plan à plusieurs manoirs.",
+  "en": "Lancaster Castle spawns batches of units, and every manor you own lowers their cost. It also toughens manors and gives them arrow slits, so it fits a plan with several manors.",
+  "tags": [
+   "maison de lancastre",
+   "château de lancastre",
+   "manoir"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "f_nljZRcDIk",
+  "channel": "Bella Capilla",
+  "kind": "tip",
+  "title": "Demi-lanciers : améliorés gratuitement à chaque âge",
+  "context": "Maison de Lancastre, âge II-IV, déc. 2025",
+  "steps": [],
+  "fr": "Les demi-lanciers sont moins forts que des chevaliers, mais ils s'améliorent seuls et sans coût dès le passage à l'âge suivant. Garde-les en vie jusque-là.",
+  "en": "Demilancers are weaker than knights, but they upgrade automatically and for free as soon as you age up. Keep them alive until then.",
+  "tags": [
+   "maison de lancastre",
+   "demi-lancier",
+   "cavalerie"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "f_nljZRcDIk",
+  "channel": "Bella Capilla",
+  "kind": "tip",
+  "title": "Technologie des lanciers et tir synchronisé des yeomen",
+  "context": "Maison de Lancastre, âge II-III, déc. 2025",
+  "steps": [],
+  "fr": "Dès l'âge II, une technologie permet aux lanciers de baisser l'armure des unités touchées. À l'âge III, recherche le tir synchronisé des yeomen : des dégâts de zone difficiles à esquiver, avec une portée supérieure à celle des archers.",
+  "en": "From the Feudal Age, a technology lets spearmen lower the armor of units they hit. In the Castle Age, research the yeomen's synchronized shot: area damage that is hard to dodge, on top of more range than archers.",
+  "tags": [
+   "maison de lancastre",
+   "yeoman",
+   "lancier",
+   "technologie"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "f_nljZRcDIk",
+  "channel": "Bella Capilla",
+  "kind": "tip",
+  "title": "Chaque donjon offre des Earl's Guards",
+  "context": "Maison de Lancastre, âge III-IV, déc. 2025",
+  "steps": [],
+  "fr": "Chaque donjon terminé, monuments-donjons compris, fait apparaître des Earl's Guards gratuits et augmente les dégâts des Earl's Guards et des demi-lanciers, jusqu'à un plafond que le Palais de Berkshire relève.",
+  "en": "Every finished keep, keep landmarks included, spawns free Earl's Guards and raises the damage of Earl's Guards and demilancers, up to a cap that Berkshire Palace increases.",
+  "tags": [
+   "maison de lancastre",
+   "earl's guard",
+   "donjon",
+   "palais de berkshire"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "aLzG4plRzno",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Manoirs et deuxième centre-ville moins chers : jouer 2 centres-villes",
+  "context": "Maison de Lancastre, patch 16.1, mai 2026",
+  "steps": [],
+  "fr": "Le patch baisse le manoir à 175 bois et 100 pierres et le deuxième centre-ville de 50 pierres, et renforce lanciers et hommes d'armes. Comme un centre-ville donne aussi des moutons, l'ouverture à deux centres-villes devient très solide.",
+  "en": "The patch lowers the manor to 175 wood and 100 stone and the second Town Center by 50 stone, and strengthens spearmen and men-at-arms. Since a Town Center also brings sheep, the two Town Center opening becomes very solid.",
+  "tags": [
+   "maison de lancastre",
+   "2 tc",
+   "manoir",
+   "patch"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "aLzG4plRzno",
+  "channel": "Jeando Gaming",
+  "kind": "build",
+  "title": "Maison de Lancastre : 2 centres-villes, 2 manoirs, Tour blanche",
+  "context": "Maison de Lancastre contre Ayyoubides, âge I-III, mai 2026 (patch 16.1, partiel)",
+  "steps": [
+   "Passer à l'âge II avec l'abbaye des rois",
+   "Laisser 4 villageois à la pierre et sortir un premier seigneur, gardé en défense",
+   "Poser le deuxième centre-ville, puis renvoyer quatre bâtisseurs à la pierre et les autres au bois",
+   "Construire deux manoirs, dont un près de l'or",
+   "Mettre une dizaine de villageois à l'or, pas plus, et passer à l'âge III",
+   "Poser la Tour blanche pour sécuriser une mine d'or",
+   "Enchaîner lanciers améliorés et plusieurs casernes, puis archers et seigneurs"
+  ],
+  "fr": "Deux centres-villes et deux manoirs avant l'âge III, puis la Tour blanche sur l'or et une armée d'infanterie. Les reliques sont laissées à l'adversaire, impossibles à lui disputer à temps.",
+  "en": "Two Town Centers and two manors before the Castle Age, then the White Tower on gold and an infantry army. Relics are left to the opponent, as they cannot be contested in time.",
+  "tags": [
+   "maison de lancastre",
+   "ayyoubides",
+   "2 tc",
+   "manoir",
+   "tour blanche"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "aLzG4plRzno",
+  "channel": "Jeando Gaming",
+  "kind": "plan",
+  "title": "Tenir puis renverser une cavalerie lourde avec l'infanterie",
+  "context": "Maison de Lancastre contre Ayyoubides, âge III, mai 2026",
+  "steps": [
+   "Monter à trois casernes et produire des lanciers en continu, avec leur amélioration et celles de dégâts",
+   "Ajouter une archerie et rechercher la résistance aux flèches",
+   "Éliminer les derviches en priorité pendant les combats",
+   "Envoyer les renforts groupés, jamais un par un",
+   "Dépenser le bois en trop dans une archerie et une caserne de plus",
+   "Avancer avec les seigneurs, puis compléter avec des hobelars"
+  ],
+  "fr": "Même quand l'adversaire tient toutes les reliques et entre dans la base, une production massive de lanciers et d'archers, menée par des seigneurs, finit par retourner la partie.",
+  "en": "Even when the opponent holds every relic and enters the base, massed spearmen and archers led by lords end up turning the game around.",
+  "tags": [
+   "maison de lancastre",
+   "ayyoubides",
+   "lancier",
+   "seigneur",
+   "derviche"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "aLzG4plRzno",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Dépenser son stock avant de disputer un lieu sacré",
+  "context": "Maison de Lancastre contre Dynastie macédonienne, âge III, mai 2026",
+  "steps": [],
+  "fr": "Une partie presque gagnée s'est perdue au centre de la carte avec trop de bois et de nourriture en banque. Si l'adversaire approche de la victoire sacrée, ajoute des bâtiments de production et transforme le stock en unités avant de pousser.",
+  "en": "A nearly won game was lost at the center of the map with too much wood and food banked. If the opponent is close to a sacred victory, add production buildings and turn the bank into units before pushing.",
+  "tags": [
+   "maison de lancastre",
+   "dynastie macédonienne",
+   "lieu sacré",
+   "production"
+  ],
+  "level": "low",
+  "verif": "corrige"
+ },
+ {
+  "video": "QcBeiNnYbq0",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Manoir : le seuil des 10 villageois",
+  "context": "Maison de Lancastre, âge II, janv. 2026",
+  "steps": [],
+  "fr": "Un manoir n'est vraiment rentable qu'avec au moins 10 villageois autour ; avec 15, il donne environ 70 nourriture et 35 bois par minute. Comme il sert aussi de maison et de dépôt, il se rembourse alors en moins de deux minutes.",
+  "en": "A manor only really pays off with at least 10 villagers around it; with 15 it gives about 70 food and 35 wood per minute. As it also replaces a house and a drop-off, it then pays for itself in under two minutes.",
+  "tags": [
+   "maison de lancastre",
+   "manoir",
+   "économie",
+   "villageois"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "QcBeiNnYbq0",
+  "channel": "Jeando Gaming",
+  "kind": "plan",
+  "title": "Seigneurs et archers à l'âge II pour enfermer l'adversaire",
+  "context": "Maison de Lancastre contre Chinois, âge II, janv. 2026 (partiel)",
+  "steps": [
+   "Construire un manoir qui couvre à la fois cerfs, baies et bois",
+   "Ajouter un deuxième manoir et sortir les seigneurs, sans oublier l'amélioration de dégâts des flèches",
+   "Aller devant la base adverse avec les seigneurs et une masse d'archers",
+   "Ne pas forcer le combat : bloquer l'accès aux cerfs, au sanglier et à l'or grâce à la portée",
+   "Ramener les seigneurs blessés se soigner",
+   "Rajouter des manoirs et passer à l'âge III une fois un combat gagné"
+  ],
+  "fr": "Seigneurs et archers gardent le Chinois dans sa base : il n'accède plus aux ressources de la carte pendant que les manoirs prennent l'avantage.",
+  "en": "Lords and archers keep the Chinese player inside the base: map resources are out of reach while the manors build the lead.",
+  "tags": [
+   "maison de lancastre",
+   "chinois",
+   "seigneur",
+   "archer",
+   "contrôle de carte"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "QcBeiNnYbq0",
+  "channel": "Jeando Gaming",
+  "kind": "reflex",
+  "title": "Un seigneur blessé : le renvoyer se soigner",
+  "context": "Maison de Lancastre contre Chinois, âge II, janv. 2026",
+  "steps": [],
+  "fr": "Quand un seigneur est bas en points de vie, retire-le du combat et renvoie-le se soigner au lieu de le laisser mourir : il renforce toutes les unités proches et vaut la peine d'être gardé.",
+  "en": "When a lord is low on health, pull it out and send it back to heal instead of letting it die: it strengthens all nearby units and is worth keeping.",
+  "tags": [
+   "maison de lancastre",
+   "seigneur",
+   "soin",
+   "micro"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "1AFy9mCzhSQ",
+  "channel": "Jeando Gaming",
+  "kind": "build",
+  "title": "Maison de Lancastre : âge III rapide, tout en Earl's Guards",
+  "context": "Maison de Lancastre contre Abbassides, âge I-III, mai 2026 (partiel)",
+  "steps": [
+   "Passer à l'âge II avec l'abbaye des rois et envoyer des villageois chercher de la pierre",
+   "Envoyer un seigneur gêner l'adversaire",
+   "Construire un premier manoir, puis un autre avec la pierre récoltée",
+   "Passer vite à l'âge III avec la Tour blanche posée sur une mine d'or",
+   "Garder environ 5 villageois au bois et le reste sur la nourriture et l'or",
+   "Produire uniquement des Earl's Guards, puis attaquer l'or adverse"
+  ],
+  "fr": "Un âge III rapide suivi d'une armée composée seulement d'Earl's Guards. Le plan marche bien contre un adversaire qui part sur plusieurs centres-villes ; surveille la nourriture, qui manque vite.",
+  "en": "A fast Castle Age followed by an army made only of Earl's Guards. It works well against an opponent going for several Town Centers; watch your food, which runs short quickly.",
+  "tags": [
+   "maison de lancastre",
+   "abbassides",
+   "earl's guard",
+   "fast castle",
+   "build"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "1AFy9mCzhSQ",
+  "channel": "Jeando Gaming",
+  "kind": "plan",
+  "title": "Conclure avec une masse d'Earl's Guards",
+  "context": "Maison de Lancastre contre Abbassides, âge III, mai 2026",
+  "steps": [
+   "Avancer sur la mine d'or adverse et couper l'accès à la nourriture",
+   "Rechercher la résistance aux flèches",
+   "Détruire les archeries en priorité : c'est de là que vient la réponse à l'infanterie lourde",
+   "Profiter du lancer de dague, attaque à distance propre à cette unité"
+  ],
+  "fr": "Une fois la masse d'Earl's Guards prête, prive l'adversaire d'or et de nourriture et rase ses archeries avant qu'il ne sorte de quoi répondre.",
+  "en": "Once the Earl's Guard mass is ready, cut the opponent off from gold and food and raze the archery ranges before an answer comes out.",
+  "tags": [
+   "maison de lancastre",
+   "abbassides",
+   "earl's guard",
+   "archerie",
+   "pression"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "1AFy9mCzhSQ",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Abbaye des rois : la poser du côté de l'attaque",
+  "context": "Maison de Lancastre, âge II, mai 2026",
+  "steps": [],
+  "fr": "L'abbaye des rois soigne les unités proches une fois hors combat. Place-la du côté d'où viendra la pression : tes unités retournent se battre plus vite.",
+  "en": "The Abbey of Kings heals nearby units once they are out of combat. Place it on the side where pressure will come from, so your units get back to the fight sooner.",
+  "tags": [
+   "maison de lancastre",
+   "abbaye des rois",
+   "soin",
+   "placement"
+  ],
+  "level": "low",
+  "verif": "ok"
+ }
+]

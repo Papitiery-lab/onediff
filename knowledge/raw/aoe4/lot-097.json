@@ -1,0 +1,825 @@
+[
+ {
+  "video": "oX0cQYx8OZo",
+  "channel": "Jeando Gaming",
+  "kind": "build",
+  "title": "Lancastre : push âge II avec l'Abbaye des rois",
+  "context": "Maison de Lancastre contre Ayyoubides, âges I-II, mai 2026 (partiel, manoirs moins chers)",
+  "steps": [
+   "Récolter environ 200 de pierre dès le début, puis quitter la pierre",
+   "Poser un manoir qui couvre à la fois pierre, or et bois, et un second près des cerfs et des moutons",
+   "Passer à l'âge II avec l'Abbaye des rois, construite par 4 ou 5 villageois",
+   "Mettre environ 8 villageois au bois, le reste sur l'or et la nourriture",
+   "Ajouter les seigneurs un par un, jusqu'à quatre",
+   "Sortir des hobelars, puis des archers derrière, et prendre la brouette et les améliorations de forge",
+   "Attaquer la zone d'or adverse, puis le centre-ville si la défense est faible"
+  ],
+  "fr": "Depuis la baisse de prix des manoirs, Lancastre s'installe bien plus vite et peut enchaîner sur une agression à l'âge II. Deux manoirs bien placés et quatre seigneurs portent l'économie, les hobelars et les archers font la pression.",
+  "en": "Since manors became cheaper, Lancaster sets up much faster and can move into Feudal aggression. Two well-placed manors and four lords carry the economy while hobelars and archers apply the pressure.",
+  "tags": [
+   "maison de lancastre",
+   "manoir",
+   "abbaye des rois",
+   "hobelar",
+   "push"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "oX0cQYx8OZo",
+  "channel": "Jeando Gaming",
+  "kind": "counter",
+  "title": "Lancastre contre les pillards du désert ayyoubides",
+  "context": "Maison de Lancastre contre Ayyoubides, âge II, mai 2026",
+  "steps": [
+   "Ne pas courir après les pillards du désert avec de la mêlée seule : ils tirent en reculant sans fin",
+   "Construire une archerie tôt et accompagner les hobelars avec des archers",
+   "Prendre d'abord la résistance aux flèches à la forge, puis les dégâts à distance",
+   "Ajouter quelques piquiers"
+  ],
+  "fr": "Les pillards du désert harcèlent en tirant puis en reculant. Des archers derrière les hobelars et la résistance aux flèches en première amélioration permettent d'avancer malgré tout.",
+  "en": "Desert raiders harass by shooting and backing off. Archers behind hobelars, with ranged armor as the first upgrade, let you keep advancing anyway.",
+  "tags": [
+   "ayyoubides",
+   "pillard du désert",
+   "archer",
+   "hobelar",
+   "armure à distance"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "oX0cQYx8OZo",
+  "channel": "Jeando Gaming",
+  "kind": "reflex",
+  "title": "Unité blessée : la ramener se soigner",
+  "context": "Maison de Lancastre contre Ayyoubides, âge II, mai 2026",
+  "steps": [],
+  "fr": "Quand une unité ou un seigneur est bas en vie pendant le push, retire-le et renvoie-le à la base pour le soigner au lieu de le laisser mourir. Les seigneurs oubliés en première ligne se perdent vite.",
+  "en": "When a unit or a lord gets low during the push, pull it back to base to heal instead of letting it die. Lords forgotten on the front line are lost quickly.",
+  "tags": [
+   "maison de lancastre",
+   "soin",
+   "seigneur",
+   "micro"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "oX0cQYx8OZo",
+  "channel": "Jeando Gaming",
+  "kind": "plan",
+  "title": "Lancastre : conclure le push à l'âge III",
+  "context": "Maison de Lancastre contre Ayyoubides, âge III, mai 2026",
+  "steps": [
+   "Passer à l'âge III pendant la pression et poser la Tour blanche pour sécuriser la zone",
+   "Améliorer piquiers et archers, puis ajouter une écurie, une caserne et une arbalétrerie",
+   "Décapturer les lieux sacrés avec une unité isolée",
+   "Quand des manjaniqs ayyoubides apparaissent, reculer et soigner toute l'armée avant de repartir",
+   "Revenir avec des béliers pour user les bâtiments peu à peu, et des moines pour prendre les lieux sacrés"
+  ],
+  "fr": "Si le push de l'âge II ne tue pas, la Tour blanche sécurise le terrain gagné. Une armée soignée à fond, des béliers et les lieux sacrés suffisent ensuite à finir.",
+  "en": "If the Feudal push does not kill, the White Tower secures the ground you gained. A fully healed army, rams and the sacred sites are then enough to finish.",
+  "tags": [
+   "maison de lancastre",
+   "tour blanche",
+   "bélier",
+   "lieu sacré",
+   "manjaniq"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "oX0cQYx8OZo",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Ne pas oublier les bâtiments de production spéciaux",
+  "context": "Maison de Lancastre, général, mai 2026",
+  "steps": [],
+  "fr": "Le raccourci qui sélectionne tous les bâtiments militaires n'inclut pas les bâtiments spéciaux comme l'Abbaye des rois. Pense à les vérifier à part, sinon tu oublies d'y produire.",
+  "en": "The hotkey selecting all military buildings does not include special ones such as the Abbey of Kings. Check them separately, or you will forget to produce from them.",
+  "tags": [
+   "raccourci",
+   "production",
+   "abbaye des rois"
+  ],
+  "level": "low",
+  "verif": "corrige"
+ },
+ {
+  "video": "hQdu_rNUbOI",
+  "channel": "L'Ordre du Wololo",
+  "kind": "plan",
+  "title": "2v2 : attaquer à deux un joueur isolé",
+  "context": "2v2 : Français et Maison de Lancastre contre Ottomans et Sultanat de Delhi, âge II, déc. 2025",
+  "steps": [
+   "Regarder si les alliés adverses sont loin l'un de l'autre sur la carte",
+   "Choisir une seule cible et y envoyer les deux armées en même temps",
+   "Mêler les chevaliers français aux piquiers et hobelars de Lancastre",
+   "Pendant que le partenaire se déplace pour aider, raider ses villageois restés sans défense"
+  ],
+  "fr": "Sur une carte où les alliés sont très éloignés, une attaque à deux contre un seul joueur arrive avant les secours. Si le partenaire vient aider, sa propre base s'ouvre aux raids.",
+  "en": "On a map where allies are far apart, a two-on-one attack lands before help arrives. If the partner comes to help, their own base opens up to raids.",
+  "tags": [
+   "2v2",
+   "français",
+   "maison de lancastre",
+   "pression",
+   "focus"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "hQdu_rNUbOI",
+  "channel": "L'Ordre du Wololo",
+  "kind": "tip",
+  "title": "2v2 : prendre les gros combats ensemble",
+  "context": "2v2 : Français et Maison de Lancastre contre Ottomans et Sultanat de Delhi, âges III-IV, déc. 2025",
+  "steps": [],
+  "fr": "Regroupe ton armée avec celle de ton allié avant chaque grand combat. Dans cette partie, l'équipe qui se battait groupée a renversé le score, alors que les combats pris à un contre deux ont coûté des armées entières.",
+  "en": "Group your army with your ally's before every big fight. In this game the team fighting together turned things around, while one-versus-two fights cost whole armies.",
+  "tags": [
+   "2v2",
+   "combat",
+   "regroupement"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "hQdu_rNUbOI",
+  "channel": "L'Ordre du Wololo",
+  "kind": "counter",
+  "title": "Raids de chevaliers français dans les fermes",
+  "context": "Sultanat de Delhi ou Ottomans contre Français, âge III, 2v2, déc. 2025",
+  "steps": [
+   "Fermer la base avec des murs avant que la masse de chevaliers soit prête",
+   "Ne pas poser une porte au dernier moment sous les coups : un chantier de mur tombe vite à la torche",
+   "Laisser quelques unités près des fermes pour faire tampon, au lieu d'envoyer toute l'armée lente à l'avant",
+   "Répondre par un raid de sipahis ou de ghazis chez l'adversaire pour équilibrer les pertes"
+  ],
+  "fr": "Une armée lente partie devant ne revient pas à temps contre des chevaliers dans les fermes. Il faut des murs finis tôt, quelques unités restées à la base et un raid en réponse.",
+  "en": "A slow army sent forward cannot return in time against knights in the farms. You need early finished walls, a few units left at home and a counter-raid.",
+  "tags": [
+   "français",
+   "chevalier",
+   "raid",
+   "mur",
+   "défense"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "hQdu_rNUbOI",
+  "channel": "L'Ordre du Wololo",
+  "kind": "tip",
+  "title": "Force morale des sipahis : un risque en mêlée",
+  "context": "Ottomans, général, déc. 2025, à jour du patch 16.1",
+  "steps": [],
+  "fr": "La capacité des sipahis augmente leur vitesse d'attaque de 40 %, mais aussi de 50 % les dégâts de mêlée reçus. Active-la dans un groupe d'archers, pas face à des lanciers.",
+  "en": "The sipahi ability raises attack speed by 40%, but melee damage taken by 50%. Use it inside a group of archers, not against spearmen.",
+  "tags": [
+   "ottomans",
+   "sipahi",
+   "force morale",
+   "archer"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "hQdu_rNUbOI",
+  "channel": "L'Ordre du Wololo",
+  "kind": "tip",
+  "title": "Point de vizir des fortifications : ce qu'il apporte",
+  "context": "Ottomans, âges II-III, déc. 2025",
+  "steps": [],
+  "fr": "Ce point de vizir réduit de 20 % le coût des bâtiments défensifs et des centres-villes, et équipe les unités en garnison d'arbalètes, meilleures contre les unités lourdes. Il demande d'abord un point de la première ligne : il arrive donc trop tard pour un deuxième centre-ville très rapide.",
+  "en": "This vizier point cuts the cost of defensive buildings and town centers by 20% and gives garrisoned units crossbows, better against heavy units. It first requires a point from the first row, so it comes too late for a very fast second town center.",
+  "tags": [
+   "ottomans",
+   "point de vizir",
+   "fortifications",
+   "centre-ville"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "hQdu_rNUbOI",
+  "channel": "L'Ordre du Wololo",
+  "kind": "reflex",
+  "title": "Il reste une relique sur la carte : va la chercher",
+  "context": "Général, déc. 2025",
+  "steps": [],
+  "fr": "Quand les combats se calment à l'âge III, vérifie les reliques restantes et construis de quoi les récupérer. Ici, une relique gratuite est restée au sol presque toute la partie dans les deux camps.",
+  "en": "When fighting calms down in the Castle Age, check for leftover relics and build what you need to collect them. Here a free relic lay on the ground almost all game, ignored by both sides.",
+  "tags": [
+   "relique",
+   "or",
+   "monastère"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "hQdu_rNUbOI",
+  "channel": "L'Ordre du Wololo",
+  "kind": "plan",
+  "title": "Français : tenir la fin de partie",
+  "context": "2v2 : Français et Maison de Lancastre contre Ottomans et Sultanat de Delhi, âges III-IV, déc. 2025",
+  "steps": [
+   "Prévoir la transition vers les fermes avant la fin de la chasse, sinon la production de chevaliers s'arrête",
+   "Ajouter un deuxième centre-ville pour compenser les villageois perdus",
+   "Lancer le commerce : l'or des mines s'épuise et c'est ce qui fait la différence",
+   "Passer à l'âge IV avant l'adversaire et sortir des canons pour abattre ses donjons",
+   "Envoyer le surplus de nourriture à l'allié pour l'aider à changer d'âge"
+  ],
+  "fr": "Les Français ont gagné cette longue partie par l'économie : fermes complètes, deuxième centre-ville, commerce et âge IV avant les autres. Les canons ont ensuite fait tomber les donjons défensifs.",
+  "en": "The French won this long game through economy: full farms, a second town center, trade and Imperial Age before everyone else. Cannons then brought down the defensive keeps.",
+  "tags": [
+   "français",
+   "commerce",
+   "ferme",
+   "âge impérial",
+   "canon"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "hQdu_rNUbOI",
+  "channel": "L'Ordre du Wololo",
+  "kind": "tip",
+  "title": "Dépenser ses réserves avant de perdre ses bâtiments",
+  "context": "Général, âge IV, déc. 2025",
+  "steps": [],
+  "fr": "Garde des bâtiments militaires à l'arrière et vide ta banque dès que l'adversaire avance. Le joueur éliminé ici avait encore des milliers de nourriture et d'or, mais plus assez de bâtiments pour les transformer en armée.",
+  "en": "Keep military buildings at the back and empty your bank as soon as the enemy advances. The player beaten here still had thousands of food and gold, but not enough buildings to turn them into an army.",
+  "tags": [
+   "production",
+   "réserve",
+   "bâtiment militaire"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "HdlqFpLRkOk",
+  "channel": "Valdy",
+  "kind": "tip",
+  "title": "Ottomans : choisir entre âge II agressif et âge III rapide",
+  "context": "Ottomans, général, janv. 2026",
+  "steps": [],
+  "fr": "Contre une civ qui prend deux centres-villes, comme les Anglais, passe vite à l'âge III. Contre une civ qui veut t'agresser ou passer vite à l'âge III, joue plutôt l'agression à l'âge II avec écoles militaires et sipahis.",
+  "en": "Against a civ that takes two town centers, such as the English, go fast castle. Against a civ that wants to attack you or fast castle itself, prefer Feudal aggression with military schools and sipahi.",
+  "tags": [
+   "ottomans",
+   "fast castle",
+   "sipahi",
+   "choix"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "HdlqFpLRkOk",
+  "channel": "Valdy",
+  "kind": "build",
+  "title": "Ottomans : âge III rapide derrière une école militaire",
+  "context": "Ottomans contre Anglais, âges I-III, janv. 2026 (carte Gorge)",
+  "steps": [
+   "Au départ, récolter la pierre puis le bois nécessaires à l'école militaire et la construire à l'âge I",
+   "Garder environ 8 villageois à la nourriture et 2 ou 3 à l'or, point de ralliement sur la nourriture",
+   "Lancer l'âge II, puis envoyer 4 ou 5 villageois au bois et éclairer l'adversaire",
+   "S'il est sur la pierre, donc sur un deuxième centre-ville, ne pas faire de deuxième école et viser l'âge III",
+   "Mettre 5 villageois sur les cerfs avec moulin et tour, pousser les cerfs avec les lanciers et prendre les techniques de survie",
+   "Prendre le point de vizir des imams pour les soins et les reliques",
+   "Passer à l'âge III avec l'Arsenal impérial de Mehmed, qui produit des engins de siège gratuits",
+   "Ajouter forge et écurie, puis produire des chevaliers"
+  ],
+  "fr": "L'école militaire donne des lanciers gratuits pour protéger l'or et les cerfs pendant la montée. Les cerfs remplacent les moutons de vizir, ce qui garde les points pour des choix plus forts.",
+  "en": "The military school gives free spearmen to protect gold and deer while aging up. Deer replace the vizier sheep, which saves the points for stronger picks.",
+  "tags": [
+   "ottomans",
+   "fast castle",
+   "école militaire",
+   "cerf",
+   "arsenal impérial"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "HdlqFpLRkOk",
+  "channel": "Valdy",
+  "kind": "reflex",
+  "title": "Lire l'emplacement du deuxième centre-ville adverse",
+  "context": "Général, âge II, janv. 2026",
+  "steps": [],
+  "fr": "Si le deuxième centre-ville est posé sur l'or, l'adversaire vise souvent l'âge III rapide. S'il est posé sur les cerfs ou la nourriture, attends-toi plutôt à des unités : prépare tours ou armée. C'est un indice, pas une certitude.",
+  "en": "If the second town center goes on gold, the opponent is often heading for a fast castle. If it goes on deer or food, expect units instead and prepare towers or an army. It is a hint, not a certainty.",
+  "tags": [
+   "reconnaissance",
+   "deuxième centre-ville",
+   "or",
+   "cerf"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "HdlqFpLRkOk",
+  "channel": "Valdy",
+  "kind": "plan",
+  "title": "Ottomans : ordre des points de vizir",
+  "context": "Ottomans, âges II-III, janv. 2026",
+  "steps": [
+   "Premier point : imams (Field Work), pour soigner l'armée et prendre les reliques tôt",
+   "Deuxième point : campus militaire, pour une école militaire de plus",
+   "Partie longue : prendre ensuite l'académie avancée pour l'âge IV",
+   "Attaque décisive à l'âge III : garder deux points, puis prendre d'un coup la compagnie de janissaires et la grande bombarde"
+  ],
+  "fr": "Les imams et le campus militaire conviennent à presque toutes les parties. Les points suivants dépendent du plan : académie pour durer, janissaires et bombarde pour finir à l'âge III.",
+  "en": "Imams and military campus suit almost every game. The next points depend on the plan: academy for a long game, janissaries and bombard to finish in the Castle Age.",
+  "tags": [
+   "ottomans",
+   "point de vizir",
+   "imam",
+   "campus militaire",
+   "compagnie de janissaires",
+   "grande bombarde"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "HdlqFpLRkOk",
+  "channel": "Valdy",
+  "kind": "counter",
+  "title": "Raider des Anglais à deux centres-villes",
+  "context": "Ottomans contre Anglais, âge III, janv. 2026",
+  "steps": [
+   "Prendre l'armure à distance avant d'entrer dans la base",
+   "Entrer avec les chevaliers là où la Tour blanche ne couvre pas : lignes de bois, cerfs, fermes entre les centres-villes",
+   "Ressortir quand les villageois se mettent en garnison, puis revenir dès qu'ils sortent",
+   "Si les villageois sont protégés, chasser les petits groupes de soldats ou le deuxième filon d'or",
+   "Pendant ce temps, prendre les reliques et les lieux sacrés"
+  ],
+  "fr": "Contre deux centres-villes, il faut rattraper l'écart de villageois. Des chevaliers avec armure à distance tuent et immobilisent les villageois hors de portée de la Tour blanche, pendant que lieux sacrés et écoles militaires font monter le revenu.",
+  "en": "Against two town centers you must close the villager gap. Knights with ranged armor kill and idle villagers outside White Tower range, while sacred sites and military schools raise your income.",
+  "tags": [
+   "ottomans",
+   "anglais",
+   "chevalier",
+   "raid",
+   "tour blanche"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "HdlqFpLRkOk",
+  "channel": "Valdy",
+  "kind": "plan",
+  "title": "Ottomans : assaut de siège à l'âge III",
+  "context": "Ottomans contre Anglais, âge III, janv. 2026",
+  "steps": [
+   "Augmenter la production : deux écuries, une archerie, puis une école militaire tous les 100 de pierre",
+   "Produire chevaliers et arbalétriers ; mangonneaux contre les masses de tireurs, espringales si l'adversaire fait surtout des lanciers",
+   "Construire l'atelier de siège dans la zone de la forge, qui accélère la production de 30 %",
+   "Prendre un bon combat hors de la base adverse pour vider son armée",
+   "Choisir compagnie de janissaires et grande bombarde, puis poser un donjon avancé",
+   "Abattre la Tour blanche avec deux trébuchets et la bombarde, puis les monuments et les bâtiments de production, armée groupée"
+  ],
+  "fr": "L'attaque part après un combat gagné, quand l'adversaire n'a plus d'armée. Donjon avancé, trébuchets et grande bombarde détruisent la Tour blanche, et l'armée reste compacte autour du siège.",
+  "en": "The push starts after a won fight, when the opponent has no army left. A forward keep, trebuchets and the great bombard take down the White Tower while the army stays tight around the siege.",
+  "tags": [
+   "ottomans",
+   "siège",
+   "trébuchet",
+   "grande bombarde",
+   "janissaire",
+   "donjon"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "HdlqFpLRkOk",
+  "channel": "Valdy",
+  "kind": "build",
+  "title": "Ottomans : ouverture agressive en sipahis",
+  "context": "Ottomans, âges I-II, janv. 2026",
+  "steps": [
+   "Mettre 5 villageois à la pierre et 1 au bois, puis ces 5 villageois au bois pour compléter le coût de l'école militaire",
+   "Placer l'école en laissant la place d'une forge et d'autres écoles autour",
+   "Mettre 3 villageois à l'or et rallier les suivants à la nourriture",
+   "Envoyer les lanciers gratuits harceler l'or adverse dès l'âge I",
+   "Passer à l'âge II avec 4 villageois sur les Minarets jumeaux de la médersa",
+   "Une fois l'or réuni, passer les mineurs au bois et mettre 3 villageois à la pierre pour les écoles suivantes",
+   "À l'âge II, laisser 4 villageois sur les baies du monument et monter à environ 10 au bois",
+   "Passer les écoles sur les sipahis, puis ajouter écurie et forge",
+   "Compléter par une archerie, ou une deuxième écurie pour une masse de sipahis"
+  ],
+  "fr": "Cette ouverture harcèle dès l'âge I puis produit des sipahis gratuits et payés. Repère donné vers 10 minutes : 11 sipahis, 9 archers et 6 lanciers, un total que l'on peut dépasser.",
+  "en": "This opening harasses from the Dark Age, then makes both free and paid sipahi. Benchmark given around 10 minutes: 11 sipahi, 9 archers and 6 spearmen, which can be beaten.",
+  "tags": [
+   "ottomans",
+   "sipahi",
+   "école militaire",
+   "minarets jumeaux",
+   "forge"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "HdlqFpLRkOk",
+  "channel": "Valdy",
+  "kind": "tip",
+  "title": "Ottomans : placer la base autour de la forge",
+  "context": "Ottomans, général, janv. 2026",
+  "steps": [],
+  "fr": "La forge ottomane accélère la production des bâtiments proches. Prévois-la dès la première école militaire : la forge au centre, les écoles sur les côtés, écurie, archerie et caserne autour, et de la place pour les fermes près du centre-ville.",
+  "en": "The Ottoman blacksmith speeds up production in nearby buildings. Plan for it from the first military school: blacksmith in the middle, schools on the sides, stable, archery range and barracks around, with room for farms near the town center.",
+  "tags": [
+   "ottomans",
+   "forge",
+   "école militaire",
+   "placement"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "HdlqFpLRkOk",
+  "channel": "Valdy",
+  "kind": "reflex",
+  "title": "Sipahis à moitié de vie : retour aux imams",
+  "context": "Ottomans, âge II, janv. 2026",
+  "steps": [],
+  "fr": "Dès que ton groupe de sipahis est entamé, ramène-le aux imams laissés à la base, puis repars. Le soin est très rapide et évite de perdre des unités entre deux raids.",
+  "en": "As soon as your sipahi group is damaged, bring it back to the imams kept at base, then go again. Healing is very fast and saves units between raids.",
+  "tags": [
+   "ottomans",
+   "imam",
+   "soin",
+   "sipahi"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "gy3cndK80bg",
+  "channel": "Palissade de Ruon",
+  "kind": "build",
+  "title": "Ottomans : école militaire rapide sans déplacer tout le monde",
+  "context": "Ottomans contre Sengoku, âges I-II, mars 2026 (partiel)",
+  "steps": [
+   "Au départ, mettre 3 villageois au bois, 1 à la pierre et le reste aux moutons",
+   "Envoyer les villageois suivants aux moutons et penser à la maison",
+   "Construire l'école militaire dès que les ressources sont là, en gardant de la place pour les suivantes",
+   "Envoyer les premiers lanciers gratuits harceler",
+   "Passer à l'âge II avec les Minarets jumeaux de la médersa pour la nourriture, puis renforcer le bois",
+   "À l'âge II, poser une deuxième école militaire, la forge, une écurie et une caserne"
+  ],
+  "fr": "Au lieu d'envoyer tout le monde à la pierre puis de le ramener, un seul villageois mine pendant que trois coupent du bois. Le début est plus simple, surtout contre les civs qui mettent la pression tôt, et laisse de quoi faire une deuxième école à l'âge II.",
+  "en": "Instead of sending everyone to stone and back, one villager mines while three chop wood. The start is simpler, especially against civs that pressure early, and leaves enough for a second school in the Feudal Age.",
+  "tags": [
+   "ottomans",
+   "école militaire",
+   "minarets jumeaux",
+   "build order"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "gy3cndK80bg",
+  "channel": "Palissade de Ruon",
+  "kind": "plan",
+  "title": "Ottomans : sipahis et lanciers contre les Sengoku",
+  "context": "Ottomans contre Sengoku, âge II, mars 2026",
+  "steps": [
+   "Produire sipahis et lanciers en continu avec écurie, caserne et écoles militaires",
+   "Sortir des mehters pour accompagner l'armée",
+   "Repousser l'adversaire de son bois pour gêner ses archers yumi",
+   "Reculer les sipahis quand des lanciers arrivent et laisser les lanciers amis passer devant",
+   "Se placer devant son or pour retarder les samouraïs montés",
+   "Attaquer à plusieurs endroits à la fois, puis passer à l'âge III"
+  ],
+  "fr": "Le but est d'interdire le bois puis l'or aux Sengoku avec une armée mobile. Les raids à plusieurs endroits empêchent l'adversaire de se concentrer et laissent le temps de passer à l'âge III.",
+  "en": "The aim is to deny the Sengoku wood, then gold, with a mobile army. Raids in several places break the opponent's focus and buy time to reach the Castle Age.",
+  "tags": [
+   "ottomans",
+   "sengoku",
+   "sipahi",
+   "lancier",
+   "mehter",
+   "pression"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "gy3cndK80bg",
+  "channel": "Palissade de Ruon",
+  "kind": "counter",
+  "title": "Masse de yumi : mehters en défense à distance",
+  "context": "Ottomans contre Sengoku, âge II, mars 2026",
+  "steps": [
+   "Prendre la résistance aux flèches à la forge dès que les yumi apparaissent",
+   "Mettre les mehters sur le bonus de défense à distance",
+   "Engager les yumi avec les sipahis, qui sont bien protégés contre leurs faibles dégâts",
+   "Garder des lanciers contre la cavalerie qui les accompagne"
+  ],
+  "fr": "Les yumi frappent peu à chaque tir, donc chaque point d'armure à distance compte beaucoup. Forge et mehters réunis réduisent presque à rien leurs dégâts sur les sipahis.",
+  "en": "Yumi deal little damage per shot, so each point of ranged armor matters a lot. Blacksmith and mehter together cut their damage on sipahi to almost nothing.",
+  "tags": [
+   "ottomans",
+   "sengoku",
+   "yumi",
+   "mehter",
+   "armure à distance"
+  ],
+  "level": "high",
+  "verif": "corrige"
+ },
+ {
+  "video": "gy3cndK80bg",
+  "channel": "Palissade de Ruon",
+  "kind": "reflex",
+  "title": "L'adversaire retire ses villageois de l'or",
+  "context": "Général, âge II, mars 2026",
+  "steps": [],
+  "fr": "Si tu vois l'adversaire quitter l'or au début de l'âge II, il veut se battre à cet âge plutôt que passer vite à l'âge III. Produis des unités tout de suite. Quand il y retourne, va lui interdire la mine.",
+  "en": "If you see the opponent leave gold early in the Feudal Age, they want to fight there rather than fast castle. Make units right away. When they go back to it, deny the mine.",
+  "tags": [
+   "reconnaissance",
+   "or",
+   "âge II"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "r1VyZLJ4xOg",
+  "channel": "Corvinus1",
+  "kind": "build",
+  "title": "Ottomans : agression âge II puis deuxième centre-ville",
+  "context": "Ottomans contre Anglais, âges I-III, mars 2026, à jour du patch 16.1",
+  "steps": [
+   "Mettre 5 villageois à la pierre et 2 au bois, puis construire l'école militaire et renvoyer les 5 à la nourriture",
+   "Envoyer les 2 bûcherons à l'or dès que le camp minier est payé, sans récolter trop de bois",
+   "Harceler avec les lanciers gratuits de l'âge I",
+   "À l'âge II, passer les écoles sur les sipahis et viser 2 archeries et 2 écoles militaires",
+   "Ne payer que des archers : les sipahis viennent gratuitement des écoles, ce qui garde la nourriture pour l'âge III",
+   "Premier point de vizir : imams, pour les reliques ; garder 2 villageois à la pierre",
+   "Deuxième point : fortifications, qui baissent encore le coût du deuxième centre-ville (montant à revérifier depuis les patchs)",
+   "Poser le deuxième centre-ville pendant l'attaque, puis passer à l'âge III"
+  ],
+  "fr": "L'armée d'archers payés et de sipahis gratuits met la pression pendant que l'économie prépare un deuxième centre-ville moins cher. La nourriture économisée sert à passer à l'âge III.",
+  "en": "An army of paid archers and free sipahi keeps up pressure while the economy prepares a cheaper second town center. The food saved goes into reaching the Castle Age.",
+  "tags": [
+   "ottomans",
+   "anglais",
+   "archer",
+   "école militaire",
+   "fortifications",
+   "deuxième centre-ville"
+  ],
+  "level": "high",
+  "verif": "corrige"
+ },
+ {
+  "video": "r1VyZLJ4xOg",
+  "channel": "Corvinus1",
+  "kind": "counter",
+  "title": "Retarder le deuxième centre-ville anglais",
+  "context": "Ottomans contre Anglais, âges I-II, mars 2026",
+  "steps": [
+   "Envoyer les premiers lanciers gratuits sur les villageois adverses dès l'âge I",
+   "Chercher à les faire s'arrêter pour tirer, pas forcément à les tuer",
+   "Reculer avant de perdre le lancier et recommencer ailleurs",
+   "Garder ensuite les lanciers chez soi contre le roi anglais",
+   "À l'âge II, abattre l'avant-poste puis le deuxième centre-ville avec des béliers, seulement si l'adversaire en a un"
+  ],
+  "fr": "Quelques secondes d'arrêt sur plusieurs villageois suffisent à retarder la pierre. Dans cette partie, le deuxième centre-ville anglais ne démarre que vers 5 min 15, ce qui est très tard.",
+  "en": "A few seconds of idle time on several villagers is enough to delay stone. In this game the English second town center only starts around 5:15, which is very late.",
+  "tags": [
+   "ottomans",
+   "anglais",
+   "lancier",
+   "harcèlement",
+   "deuxième centre-ville"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "r1VyZLJ4xOg",
+  "channel": "Corvinus1",
+  "kind": "plan",
+  "title": "Ottomans : finir contre une Tour blanche",
+  "context": "Ottomans contre Anglais, âge III, mars 2026",
+  "steps": [
+   "Ne pas combattre sous la Tour blanche sans une très grosse armée",
+   "Régler l'Arsenal impérial de Mehmed sur les trébuchets plutôt que sur les mangonneaux",
+   "Récupérer les reliques avec les imams et prendre les lieux sacrés",
+   "Poser un donjon avancé, moins cher avec le point des fortifications",
+   "Détruire la Tour blanche, puis les autres monuments",
+   "En cas d'armée trop faible, rester à distance et laisser les trébuchets travailler"
+  ],
+  "fr": "Les mangonneaux aident contre l'armée, mais seuls les trébuchets règlent le problème des bâtiments. Avec un donjon avancé et l'avantage en nombre, la Tour blanche tombe et la partie se termine.",
+  "en": "Mangonels help against the army, but only trebuchets solve the building problem. With a forward keep and superior numbers, the White Tower falls and the game ends.",
+  "tags": [
+   "ottomans",
+   "anglais",
+   "trébuchet",
+   "tour blanche",
+   "donjon",
+   "arsenal impérial"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "r1VyZLJ4xOg",
+  "channel": "Corvinus1",
+  "kind": "tip",
+  "title": "Janissaires : seulement contre la cavalerie",
+  "context": "Ottomans, âge III, mars 2026",
+  "steps": [],
+  "fr": "Les janissaires sont spécialisés contre la cavalerie. Si l'adversaire n'en produit pas, garde plutôt lanciers, arbalétriers, sipahis et lanciers à cheval.",
+  "en": "Janissaries specialise in killing cavalry. If the opponent makes none, stick with spearmen, crossbowmen, sipahi and lancers instead.",
+  "tags": [
+   "ottomans",
+   "janissaire",
+   "cavalerie",
+   "composition"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "r1VyZLJ4xOg",
+  "channel": "Corvinus1",
+  "kind": "tip",
+  "title": "Garder ses imams en vie",
+  "context": "Ottomans, âges II-III, mars 2026",
+  "steps": [],
+  "fr": "Les imams obtenus tôt permettent de prendre les reliques dès l'âge III. Si tu ne peux pas les surveiller en combat, laisse-les loin de la première ligne.",
+  "en": "Early imams let you grab relics as soon as you reach the Castle Age. If you cannot watch them during fights, keep them away from the front line.",
+  "tags": [
+   "ottomans",
+   "imam",
+   "relique"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Vg-ODm48U74",
+  "channel": "RIXER",
+  "kind": "build",
+  "title": "Ottomans pour débuter : école militaire dès l'âge I",
+  "context": "Ottomans contre Anglais, âges I-II, févr. 2026 (partiel), à jour du patch 16.1",
+  "steps": [
+   "Commencer par le bois, puis la pierre, juste assez pour l'école militaire",
+   "Envoyer les nouveaux villageois aux moutons",
+   "Utiliser les lanciers gratuits pour éclairer et tenir la carte",
+   "Passer à l'âge II avec les Minarets jumeaux de la médersa, qui fournissent des baies en continu",
+   "Point de vizir des moutons : 12 moutons pour rester à l'abri dans la base, mais seulement au deuxième palier",
+   "Poser la forge près de l'école militaire pour accélérer la production",
+   "À chaque nouvel âge, ajouter une école militaire"
+  ],
+  "fr": "L'école militaire produit des soldats gratuits sans arrêt, donc plus elle est tôt, plus elle rapporte. Les baies du monument couvrent la nourriture du début, les moutons de vizir prennent le relais au deuxième palier.",
+  "en": "The military school makes free soldiers nonstop, so the earlier it is, the more it pays. The landmark berries cover early food, and the vizier sheep follow from the second tier.",
+  "tags": [
+   "ottomans",
+   "école militaire",
+   "débutant",
+   "minarets jumeaux",
+   "forge"
+  ],
+  "level": "low",
+  "verif": "corrige"
+ },
+ {
+  "video": "Vg-ODm48U74",
+  "channel": "RIXER",
+  "kind": "build",
+  "title": "Ottomans pour débuter : deux centres-villes",
+  "context": "Ottomans, âges I-III, févr. 2026 (partiel), à jour du patch 16.1",
+  "steps": [
+   "Ouvrir au bois puis à la pierre pour l'école militaire",
+   "Mettre des villageois à l'or et à la nourriture, et passer à l'âge II avec les Minarets jumeaux de la médersa",
+   "Aller aussitôt à la pierre : il faut 400 de bois et 300 de pierre pour le deuxième centre-ville",
+   "Le construire, puis ajouter la deuxième école militaire, la forge et la caserne",
+   "Protéger l'or et la nourriture avec des avant-postes",
+   "À l'âge III, prendre l'Arsenal impérial de Mehmed à côté de la forge et une école de plus"
+  ],
+  "fr": "Les soldats gratuits de l'école aident à défendre pendant que l'économie double. Le style est plus défensif au début, puis la production de villageois donne l'avantage du nombre.",
+  "en": "Free soldiers from the school help you defend while the economy doubles. The style is more defensive early, then villager production gives you the advantage in numbers.",
+  "tags": [
+   "ottomans",
+   "deuxième centre-ville",
+   "école militaire",
+   "débutant"
+  ],
+  "level": "low",
+  "verif": "corrige"
+ },
+ {
+  "video": "Vg-ODm48U74",
+  "channel": "RIXER",
+  "kind": "counter",
+  "title": "Sipahis et archers contre les archers longs anglais",
+  "context": "Ottomans contre Anglais, âge II, févr. 2026",
+  "steps": [
+   "Produire des sipahis pour charger les archers longs",
+   "Ajouter des archers contre l'infanterie de mêlée qui les protège",
+   "Viser d'abord les tireurs avec les sipahis, puis traiter la mêlée",
+   "Reculer si l'infanterie de mêlée est trop nombreuse, et ne pas insister sous le centre-ville"
+  ],
+  "fr": "Les sipahis sont très bons contre les archers, mais fragiles face à la mêlée. Des archers derrière eux règlent ce problème et rendent l'armée équilibrée.",
+  "en": "Sipahi are very good against archers but fragile against melee. Archers behind them fix this and make the army balanced.",
+  "tags": [
+   "ottomans",
+   "anglais",
+   "archer long",
+   "sipahi",
+   "archer"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "Vg-ODm48U74",
+  "channel": "RIXER",
+  "kind": "plan",
+  "title": "Gagner par les lieux sacrés et les reliques",
+  "context": "Ottomans contre Anglais, âges III-IV, févr. 2026",
+  "steps": [
+   "À l'âge III, prendre les reliques et les lieux sacrés avec les imams ou religieux",
+   "Placer l'armée au milieu de la carte pour bloquer les religieux adverses",
+   "Se battre près de ses propres renforts et reculer si le combat est mauvais",
+   "Dépenser l'or gagné en améliorations",
+   "Finir au siège, ou laisser tourner le compte à rebours des lieux sacrés"
+  ],
+  "fr": "Tenir tous les lieux sacrés et quatre reliques donne bien plus d'or que l'adversaire. Celui-ci manque vite d'or pour ses unités et ses améliorations, ou doit sortir se battre.",
+  "en": "Holding every sacred site and four relics gives far more gold than the opponent has. They soon lack gold for units and upgrades, or must come out and fight.",
+  "tags": [
+   "ottomans",
+   "lieu sacré",
+   "relique",
+   "imam",
+   "contrôle de carte"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "Vg-ODm48U74",
+  "channel": "RIXER",
+  "kind": "tip",
+  "title": "Un avant-poste sur chaque ressource éloignée",
+  "context": "Général, févr. 2026",
+  "steps": [],
+  "fr": "Quand tes villageois travaillent loin du centre-ville, pose un avant-poste à côté. Il donne la vision des attaques et protège les villageois sans mobiliser l'armée.",
+  "en": "When your villagers work far from the town center, put an outpost next to them. It gives vision of attacks and protects villagers without tying up your army.",
+  "tags": [
+   "avant-poste",
+   "ressource",
+   "vision",
+   "villageois"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "Vg-ODm48U74",
+  "channel": "RIXER",
+  "kind": "tip",
+  "title": "Ordre des points de vizir selon le rythme",
+  "context": "Ottomans, âges II-III, févr. 2026",
+  "steps": [],
+  "fr": "Si tu passes vite à l'âge III, prends les imams avant le campus militaire pour avoir de quoi porter les reliques. Si tu restes te battre à l'âge II, prends d'abord le campus militaire pour une école de plus.",
+  "en": "If you reach the Castle Age fast, take imams before military campus so you can carry relics. If you stay to fight in the Feudal Age, take military campus first for an extra school.",
+  "tags": [
+   "ottomans",
+   "point de vizir",
+   "campus militaire",
+   "imam"
+  ],
+  "level": "low",
+  "verif": "ok"
+ }
+]
