@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, useTransition } from "react";
 import { CalendarDays, Check, Dumbbell, Timer, X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { ScrollRow } from "@/components/common/scroll-row";
 import { answerDaily, drawPractice, finishDaily, startDaily } from "@/app/[locale]/aoe4/outils/quiz/actions";
 import { quizDay } from "@/games/aoe4/quiz/generate";
 import type { QuizCard } from "@/games/aoe4/quiz/types";
@@ -55,7 +56,7 @@ function readDay(): { day: string; score: number } | null {
   }
 }
 
-export function QuizGame({ civs, labels }: { civs: { key: string; label: string }[]; labels: QuizLabels }) {
+export function QuizGame({ civs, labels }: { civs: { key: string; slug: string; label: string }[]; labels: QuizLabels }) {
   const [level, setLevel] = useState(0);
   const [civ, setCiv] = useState("");
   const [run, setRun] = useState<Run | null>(null);
@@ -263,7 +264,7 @@ export function QuizGame({ civs, labels }: { civs: { key: string; label: string 
   }
 
   return (
-    <div ref={topRef} className="grid gap-4 md:grid-cols-2">
+    <div ref={topRef} className="grid gap-4">
       <div className="flex flex-col gap-3 rounded-xl border border-border bg-card p-5">
         <div className="flex items-center gap-3">
           <span className="grid size-10 place-items-center rounded-xl bg-mustard/12 text-mustard">
@@ -301,23 +302,38 @@ export function QuizGame({ civs, labels }: { civs: { key: string; label: string 
             ))}
           </div>
         </fieldset>
-        <label className="space-y-1 text-sm font-medium">
-          <span className="block">{labels.civ}</span>
-          <select value={civ} onChange={(e) => setCiv(e.target.value)} className="w-full rounded-lg border border-input bg-background px-3 py-2 font-normal">
-            <option value="">{labels.civAll}</option>
-            {civs.map((c) => (
-              <option key={c.key} value={c.key}>
-                {c.label}
-              </option>
+        <div className="space-y-2">
+          <p className="text-sm font-medium" id="quiz-civ">{labels.civ}</p>
+          {/* Flags like everywhere else on the site (Martin, 22/12): a row that scrolls on phones, a grid from sm up. */}
+          <ScrollRow aria-labelledby="quiz-civ" className="-mx-5 flex gap-1 px-5 pb-1 sm:flex-wrap">
+            {[{ key: "", slug: "", label: labels.civAll }, ...civs].map((c) => (
+              <button
+                key={c.key || "all"}
+                type="button"
+                aria-pressed={civ === c.key}
+                onClick={() => setCiv(c.key)}
+                className={cn(
+                  "group flex w-[4.75rem] shrink-0 flex-col items-center gap-1 rounded-xl border p-1.5 text-center transition-[border-color,background-color] duration-150",
+                  civ === c.key ? "border-info bg-info/15 text-foreground" : "border-transparent text-muted-foreground hover:border-border hover:bg-muted/60 hover:text-foreground",
+                )}
+              >
+                {c.slug ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={`/aoe4/flags/${c.slug}.png`} alt="" width={104} height={56} loading="lazy" className="h-7 w-auto rounded-[3px] shadow-sm" />
+                ) : (
+                  <span className="grid h-7 place-items-center text-xs font-semibold" aria-hidden>★</span>
+                )}
+                <span className="w-full truncate text-xs leading-tight">{c.label}</span>
+              </button>
             ))}
-          </select>
-        </label>
+          </ScrollRow>
+        </div>
         {mistakeCount ? <p className="text-xs text-muted-foreground">{fill(labels.mistakes, { n: mistakeCount })}</p> : null}
         <button type="button" onClick={() => begin("practice")} disabled={pending} className="self-start rounded-lg bg-brand px-4 py-2 text-sm font-medium text-on-brand disabled:opacity-60">
           {labels.go}
         </button>
       </div>
-      {error ? <p className="text-sm text-danger md:col-span-2">{labels.error}</p> : null}
+      {error ? <p className="text-sm text-danger">{labels.error}</p> : null}
     </div>
   );
 }

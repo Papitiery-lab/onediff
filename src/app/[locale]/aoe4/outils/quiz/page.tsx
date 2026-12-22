@@ -10,7 +10,6 @@ import { DATA_CIVS } from "@/games/aoe4/data/civs";
 import { QuizGameLazy } from "@/games/aoe4/components/quiz-game-lazy";
 import type { QuizLabels } from "@/games/aoe4/components/quiz-game";
 import { quizDay } from "@/games/aoe4/quiz/generate";
-import { getQuizQuestions } from "@/games/aoe4/quiz/questions";
 import { dailyRanking, myDaily } from "@/games/aoe4/quiz/store";
 
 export const generateMetadata = pageTitle("quiz", { path: "/aoe4/outils/quiz" });
@@ -31,17 +30,9 @@ async function Game() {
   const t = await getTranslations("Aoe4Quiz");
   const labels = Object.fromEntries(LABELS.map((k) => [k, t.raw(k) as string])) as QuizLabels;
   const civs = Object.keys(DATA_CIVS)
-    .map((key) => ({ key, label: civLabel(DATA_CIVS[key], lang) }))
+    .map((key) => ({ key, slug: DATA_CIVS[key], label: civLabel(DATA_CIVS[key], lang) }))
     .sort((a, b) => a.label.localeCompare(b.label, lang));
   return <QuizGameLazy civs={civs} labels={labels} />;
-}
-
-/** How many questions the game data gives today (they follow each patch). */
-async function Count() {
-  const lang = (await getLocale()) === "en" ? "en" : "fr";
-  const t = await getTranslations("Aoe4Quiz");
-  const n = (await getQuizQuestions(lang).catch(() => [])).length;
-  return n ? <p className="text-sm text-muted-foreground">{t("count", { n })}</p> : null;
 }
 
 /** The day's ranking, read at each visit (signed-in players only). */
@@ -88,9 +79,6 @@ export default function QuizPage() {
       </Suspense>
       <Suspense fallback={<div className="h-40 animate-pulse rounded-xl bg-muted/30" aria-hidden />}>
         <Ranking />
-      </Suspense>
-      <Suspense fallback={null}>
-        <Count />
       </Suspense>
     </section>
   );

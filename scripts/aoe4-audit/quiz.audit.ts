@@ -1,10 +1,10 @@
 import { it, vi } from "vitest";
 vi.mock("next/cache", () => ({ cacheLife: () => {} }));
-import { getQuizFacts } from "@/games/aoe4/quiz/facts";
+import { loadQuizFacts } from "@/games/aoe4/quiz/facts";
 import { generateQuestions, dailyQuestions, quizDay } from "@/games/aoe4/quiz/generate";
 import { writeFileSync } from "node:fs";
 it("dump", async () => {
-  const f = await getQuizFacts();
+  const f = await loadQuizFacts();
   writeFileSync("/tmp/quizfacts.json", JSON.stringify(f));
   for (const lang of ["fr", "en"] as const) {
     const qs = generateQuestions(f, lang);

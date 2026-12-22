@@ -5713,7 +5713,7 @@
     "level2": "Medium",
     "level3": "Expert",
     "civ": "Civilization",
-    "civAll": "All civilizations",
+    "civAll": "All",
     "go": "Start a series",
     "question": "Question {n}/{total}",
     "next": "Next question",
