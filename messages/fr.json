@@ -6123,7 +6123,7 @@
   },
   "Aoe4BuildEditor": {
     "title": "Éditeur de builds",
-    "lead": "Écris ton propre build order, étape par étape : heure, villageois, répartition, quoi faire. Il s'ouvre ensuite comme n'importe quel build, avec le minuteur, et tu le partages par son lien.",
+    "lead": "Écris ton propre build order, étape par étape : heure, villageois, répartition, quoi faire. Il s'ouvre ensuite comme n'importe quel build, avec le minuteur, il passe en tête des builds de l'overlay quand tu joues cette civilisation, et tu le partages par son lien.",
     "mine": "Mes builds",
     "newBuild": "Nouveau build",
     "edit": "Modifier",

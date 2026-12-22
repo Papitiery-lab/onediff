@@ -6123,7 +6123,7 @@
   },
   "Aoe4BuildEditor": {
     "title": "Build editor",
-    "lead": "Write your own build order, step by step: time, villagers, split, what to do. It then opens like any build, with the timer, and you share it by its link.",
+    "lead": "Write your own build order, step by step: time, villagers, split, what to do. It then opens like any build, with the timer, comes first in the overlay's builds when you play that civilization, and you share it by its link.",
     "mine": "My builds",
     "newBuild": "New build",
     "edit": "Edit",

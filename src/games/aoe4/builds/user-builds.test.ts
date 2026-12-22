@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { migrate, type Db } from "@/core/db";
 import { timerSteps } from "@/games/aoe4/aoe4guides/build-timer";
 import { parseRichText } from "@/games/aoe4/aoe4guides/rich-text";
-import { deleteUserBuild, getUserBuild, MAX_BUILDS, myDraft, myUserBuilds, sanitizeDraft, saveUserBuild } from "./user-builds";
+import { deleteUserBuild, getUserBuild, MAX_BUILDS, myBuildsFor, myDraft, myUserBuilds, sanitizeDraft, saveUserBuild } from "./user-builds";
 
 const draft = {
   title: "  Chevaliers  rapides ", civ: "FRE", strategy: "Rush", description: "Pression en âge II.", video: "https://evil.example/x",
@@ -61,5 +61,15 @@ describe("build editor", () => {
     expect(await saveUserBuild(db, me, draft)).toEqual({ ok: false, error: "limit" });
     expect(await deleteUserBuild(db, me, saved.id)).toBe(true);
     expect(await getUserBuild(db, saved.id)).toBeNull();
+  });
+
+  it("hands the overlay the player's own builds of the civilization they play", async () => {
+    const saved = await saveUserBuild(db, me, draft);
+    await saveUserBuild(db, me, { ...draft, civ: "ENG" });
+    await saveUserBuild(db, other, draft);
+    const mine = await myBuildsFor(db, me, "FRE");
+    expect(mine.map((b) => b.id)).toEqual([saved.ok && saved.id]);
+    expect(timerSteps(mine[0]).length).toBeGreaterThan(0);
+    expect(await myBuildsFor(db, me, "MON")).toEqual([]);
   });
 });

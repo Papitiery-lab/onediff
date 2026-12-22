@@ -134,6 +134,13 @@ export async function myUserBuilds(db: Db, userId: string): Promise<{ id: string
 }
 
 /** The draft of one of the player's own builds, to edit it. */
+/** The player's own builds for one civilization, newest first, in the shape every build reader takes (the overlay). */
+export async function myBuildsFor(db: Db, userId: string, civ: string): Promise<BuildOrder[]> {
+  const rows = await db.query<{ id: string }>(`SELECT id FROM user_builds WHERE user_id = $1 AND civ = $2 ORDER BY updated_at DESC LIMIT $3`, [userId, civ, MAX_BUILDS]);
+  const builds = await Promise.all(rows.map((r) => getUserBuild(db, r.id)));
+  return builds.filter((b): b is BuildOrder => b !== null);
+}
+
 export async function myDraft(db: Db, userId: string, id: string): Promise<BuildDraft | null> {
   if (!isUserBuildId(id)) return null;
   const rows = await db.query<Row>(`SELECT id, user_id, '' AS author, data, updated_at FROM user_builds WHERE id = $1 AND user_id = $2`, [id, userId]);
