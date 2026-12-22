@@ -25,6 +25,7 @@ export const AOE4_NAV: GameNav = {
         // Same sections and order as someone else's profile (Martin, 14/12; see player-tabs.tsx).
         { href: "/aoe4/moi/profil", mineRest: "", label: "profileOverview", desc: "profileOverviewDesc" },
         { href: "/aoe4/progression", mineRest: "/progression", label: "overview", desc: "overviewDesc" },
+        { href: "/aoe4/moi/badges", mineRest: "/badges", label: "badges", desc: "badgesDesc" },
         { href: "/aoe4/moi/parties", mineRest: "/parties", label: "myGames", desc: "myGamesDesc" },
         { href: "/aoe4/partie-en-cours", label: "liveGame", desc: "liveGameDesc" },
         { href: "/aoe4/moi/statistiques", mineRest: "/statistiques", label: "statistics", desc: "statisticsDesc" },

@@ -1,4 +1,5 @@
 import { setAnalysisLang } from "@/i18n/analysis-lang";
+import { setupThenStrike } from "@/games/aoe4/analysis/army";
 import { after } from "next/server";
 import { cache } from "react";
 import { getUnitCosts, getUnits } from "@/games/aoe4/data/counters";
@@ -87,6 +88,7 @@ export async function loadStyleGames(profileIds: number[]): Promise<{ games: Sty
     return {
       civilization: g.me!.civilization,
       opening: opening && opening.confidence >= MIN_CONFIDENCE ? opening.key : null,
+      setup: player ? setupThenStrike(player) : undefined,
       gameId: g.game.game_id,
       account: g.account,
       startedAt: g.game.started_at,
