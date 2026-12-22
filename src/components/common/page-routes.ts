@@ -4,6 +4,7 @@ export const PAGE_ROUTES: string[] = [
   "/aoe4",
   "/aoe4/builds",
   "/aoe4/builds/[id]",
+  "/aoe4/builds/editeur",
   "/aoe4/civilisations",
   "/aoe4/classements",
   "/aoe4/comptes",

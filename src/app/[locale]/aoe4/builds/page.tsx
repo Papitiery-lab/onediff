@@ -202,6 +202,9 @@ export default function BuildsPage({ searchParams }: PageProps<"/[locale]/aoe4/b
         <p className="max-w-prose text-muted-foreground">
           {t("communityBuildOrdersByCivilization")}</p>
         <SourceCredit />
+        <p>
+          <Link href="/aoe4/builds/editeur" className="inline-flex min-h-11 items-center rounded-lg border border-border px-3 text-sm font-semibold hover:border-info">{t("writeMine")}</Link>
+        </p>
       </header>
       <Suspense fallback={<p className="animate-pulse text-muted-foreground">{t("loadingBuilds")}</p>}>
         <Builds searchParams={searchParams as Promise<Search>} />
