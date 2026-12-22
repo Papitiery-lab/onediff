@@ -20,10 +20,10 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 export const NOTES: ReleaseNote[] = [
   {
     date: "2026-12-22",
-    title: b("Plus de conseils de créateurs pour LoL", "More creator tips for LoL"),
+    title: b("Plus de conseils de créateurs pour LoL et AoE IV", "More creator tips for LoL and AoE IV"),
     summary: b(
-      "Les fiches champion gagnent 191 conseils tirés de vidéos récentes.",
-      "Champion pages gain 191 tips taken from recent videos.",
+      "Les fiches LoL gagnent 191 conseils et AoE IV 356, tirés de vidéos récentes.",
+      "LoL pages gain 191 tips and AoE IV 356, taken from recent videos.",
     ),
     groups: [
       {
@@ -36,6 +36,12 @@ export const NOTES: ReleaseNote[] = [
         title: b("Jeux en pause", "Games on pause"),
         items: [
           b("Heroes of the Storm, StarCraft II, TFT et Dawn of War IV sont mis en pause le temps de trouver des données fiables : leurs pages affichent un message clair, et tout le travail déjà fait est gardé pour leur retour.", "Heroes of the Storm, StarCraft II, TFT and Dawn of War IV are on pause while we look for reliable data: their pages show a clear message, and all the work done so far is kept for their return."),
+        ],
+      },
+      {
+        title: b("Age of Empires IV · conseils", "Age of Empires IV · tips"),
+        items: [
+          b("356 conseils de plus tirés de 65 vidéos, dont les Maliens de décembre 2025 à juin 2026, relus contre les sous-titres et remis à jour des patchs sortis depuis (coûts, bonus et capacités changés).", "356 more tips from 65 videos, including the Malians between December 2025 and June 2026, checked against the subtitles and brought up to date with the patches released since (changed costs, bonuses and abilities)."),
         ],
       },
     ],
