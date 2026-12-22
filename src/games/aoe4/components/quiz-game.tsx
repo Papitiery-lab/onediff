@@ -267,7 +267,7 @@ export function QuizGame({ civs, labels }: { civs: { key: string; slug: string; 
     <div ref={topRef} className="grid gap-4">
       <div className="flex flex-col gap-3 rounded-xl border border-border bg-card p-5">
         <div className="flex items-center gap-3">
-          <span className="grid size-10 place-items-center rounded-xl bg-mustard/12 text-mustard">
+          <span className="grid size-10 place-items-center rounded-xl bg-mustard/12 text-mustard-text">
             <CalendarDays className="size-5" aria-hidden />
           </span>
           <h2 className="text-lg font-semibold">{labels.daily}</h2>
@@ -280,7 +280,7 @@ export function QuizGame({ civs, labels }: { civs: { key: string; slug: string; 
       </div>
       <div className="flex flex-col gap-3 rounded-xl border border-border bg-card p-5">
         <div className="flex items-center gap-3">
-          <span className="grid size-10 place-items-center rounded-xl bg-teal/12 text-teal">
+          <span className="grid size-10 place-items-center rounded-xl bg-teal/12 text-teal-text">
             <Dumbbell className="size-5" aria-hidden />
           </span>
           <h2 className="text-lg font-semibold">{labels.practice}</h2>

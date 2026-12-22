@@ -202,6 +202,17 @@ export const SCHEMA = [
   `CREATE INDEX IF NOT EXISTS draft_rooms_guest_profile ON draft_rooms(guest_profile, finished_at DESC) WHERE finished_at IS NOT NULL`,
   // Teams (2v2, 3v3): team names and the teammates who joined each side, with the profile each one plays with.
   `ALTER TABLE draft_rooms ADD COLUMN IF NOT EXISTS teams jsonb`,
+  // Builds written by players in the AoE IV build editor: the editor's lines as JSON, reached by link (not listed, not indexed).
+  `CREATE TABLE IF NOT EXISTS user_builds (
+    id text PRIMARY KEY,
+    user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    civ text NOT NULL,
+    title text NOT NULL,
+    data jsonb NOT NULL,
+    created_at timestamptz NOT NULL DEFAULT now(),
+    updated_at timestamptz NOT NULL DEFAULT now()
+  )`,
+  `CREATE INDEX IF NOT EXISTS user_builds_owner ON user_builds(user_id, updated_at DESC)`,
   // End of a pronostics season: the final ranking is copied here before points and 1Coins restart (src/core/predictions/season.ts).
   `CREATE TABLE IF NOT EXISTS prediction_seasons (
     season text NOT NULL,

@@ -19,8 +19,8 @@ export function ClassCards() {
             {CLASS_SPECS[cls].map((spec) => (
               <li key={spec}>
                 <Link href={specHref(cls, spec)} title={`${spec} ${cls}`} aria-label={`${spec} ${cls}`} className="block rounded-md hover:ring-2 hover:ring-info/60">
-                  <Suspense fallback={<span className="inline-block size-6" />}>
-                    <ClassIcon cls={cls} spec={spec} size={26} />
+                  <Suspense fallback={<span className="inline-block size-10" />}>
+                    <ClassIcon cls={cls} spec={spec} size={40} />
                   </Suspense>
                 </Link>
               </li>

@@ -20,10 +20,10 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 export const NOTES: ReleaseNote[] = [
   {
     date: "2026-12-22",
-    title: b("Plus de conseils de créateurs pour LoL", "More creator tips for LoL"),
+    title: b("Plus de conseils de créateurs pour LoL et AoE IV", "More creator tips for LoL and AoE IV"),
     summary: b(
-      "Les fiches champion gagnent 191 conseils tirés de vidéos récentes.",
-      "Champion pages gain 191 tips taken from recent videos.",
+      "Les fiches LoL gagnent 191 conseils et AoE IV 356, tirés de vidéos récentes.",
+      "LoL pages gain 191 tips and AoE IV 356, taken from recent videos.",
     ),
     groups: [
       {
@@ -36,6 +36,12 @@ export const NOTES: ReleaseNote[] = [
         title: b("Jeux en pause", "Games on pause"),
         items: [
           b("Heroes of the Storm, StarCraft II, TFT et Dawn of War IV sont mis en pause le temps de trouver des données fiables : leurs pages affichent un message clair, et tout le travail déjà fait est gardé pour leur retour.", "Heroes of the Storm, StarCraft II, TFT and Dawn of War IV are on pause while we look for reliable data: their pages show a clear message, and all the work done so far is kept for their return."),
+        ],
+      },
+      {
+        title: b("Age of Empires IV · conseils", "Age of Empires IV · tips"),
+        items: [
+          b("1 003 conseils de plus tirés de 180 vidéos (Rus, Tughlaq, Lancastre, Ottomans, Zhu Xi, Maliens, puis Jin, Horde d’or, Sengoku, Macédoniens et les autres civilisations) de décembre 2025 à juin 2026, relus contre les sous-titres et remis à jour des patchs sortis depuis (coûts, bonus et capacités changés).", "1,003 more tips from 180 videos (Rus, Tughlaq, Lancaster, Ottomans, Zhu Xi, Malians, then Jin, Golden Horde, Sengoku, Macedonians and the other civilizations) between December 2025 and June 2026, checked against the subtitles and brought up to date with the patches released since (changed costs, bonuses and abilities)."),
         ],
       },
     ],
@@ -53,6 +59,21 @@ export const NOTES: ReleaseNote[] = [
         items: [
           b("Nouvelle section « Conseils par classe » (menu Guides) : plus de 900 conseils lus dans des vidéos de créateurs, rangés par classe et spécialisation avec leurs icônes : builds et talents, plans de jeu, contres et réflexes. Chaque conseil renvoie vers la vidéo d'origine.", "New \"Tips by class\" section (Guides menu): over 900 tips read in creators' videos, sorted by class and specialization with their icons: builds and talents, game plans, counters and reflexes. Each tip links to the original video."),
           b("WoW Retail et WoW Forever ont chacun leurs conseils, séparés.", "WoW Retail and WoW Forever each have their own tips, kept apart."),
+        ],
+      },
+      {
+        title: b("Mode jour et WoW", "Day mode and WoW"),
+        items: [
+          b("En mode jour, les notes et les textes moutarde ou turquoise sont plus foncés et se lisent mieux.", "In day mode, scores and mustard or teal texts are darker and easier to read."),
+          b("Le menu de WoW et de WoW Forever reprend les mêmes mots que les autres jeux : Mon profil, Apprendre, Compétition.", "The WoW and WoW Forever menus use the same words as the other games: My profile, Learn, Compete."),
+        ],
+      },
+      {
+        title: b("Navigation", "Navigation"),
+        items: [
+          b("Le fil d'Ariane des profils et des parties affiche « Profil » et « Partie » au lieu d'un numéro.", "The breadcrumb of profiles and games shows \"Profile\" and \"Game\" instead of a number."),
+          b("Depuis une analyse de partie, le retour mène à la liste des parties ; la carte et la civilisation du titre sont cliquables.", "From a game analysis, the back link goes to the list of games; the map and the civilization in the title are clickable."),
+          b("Les icônes de spécialisation WoW sont plus grandes sur téléphone.", "WoW specialization icons are bigger on a phone."),
         ],
       },
       {
@@ -94,6 +115,7 @@ export const NOTES: ReleaseNote[] = [
       {
         title: b("Age of Empires IV", "Age of Empires IV"),
         items: [
+          b("Éditeur de builds (menu Apprendre) : écris ton build order étape par étape, ouvre-le avec le minuteur comme les autres builds, suis-le dans l'overlay en partie (il passe en tête pour sa civilisation) et partage-le par son lien.", "Build editor (Learn menu): write your build order step by step, open it with the timer like any other build, follow it in the in-game overlay (it comes first for its civilization) and share it by its link."),
           b("Parcours par niveau (menu Apprendre) : débutant, intermédiaire et confirmé, six étapes chacun avec les bons conseils de la base 1DIFF et l'outil pour s'entraîner.", "Paths by level (Learn menu): beginner, intermediate and advanced, six steps each with the right tips from the 1DIFF base and the tool to practise."),
           b("Nouvel outil « Quelle civ pour moi ? » : 30 questions sur ta façon de jouer, et les civilisations qui te ressemblent avec leurs chiffres du moment dans ton mode.", "New tool, \"Which civ is for me?\": 30 questions about how you play, and the civilizations that fit you with their current numbers in your mode."),
           b("Draft : mode 2v2 et 3v3. Chaque capitaine draft pour son équipe, ses coéquipiers suivent les choix secrets de leur équipe et retrouvent la série sur leur profil.", "Draft: 2v2 and 3v3 mode. Each captain drafts for their team; teammates follow their team's secret picks and get the series on their profile."),

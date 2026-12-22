@@ -10,8 +10,8 @@ import { cn } from "@/lib/utils";
 const ROLE_TONE: Record<string, string> = {
   rush: "bg-danger/15 text-danger",
   pressure: "bg-brand/15 text-brand-text",
-  fastCastle: "bg-mustard/15 text-mustard",
-  boom: "bg-teal/15 text-teal",
+  fastCastle: "bg-mustard/15 text-mustard-text",
+  boom: "bg-teal/15 text-teal-text",
 };
 
 function Flag({ src, className }: { src: string; className?: string }) {
@@ -231,7 +231,7 @@ export function TeamPlanCard({ view, me, compact = false }: { view: PlanView; me
         <div className="flex items-center gap-5">
           {/* How the chance is computed: on hover only (Martin, 14/12: the text took the room for little). */}
           <p className="text-right" title={labels.chanceHow}>
-            <span className={cn("score block font-mono font-bold tabular-nums", compact ? "text-3xl" : "text-4xl", view.chance >= CHANCE_AHEAD ? "text-teal" : view.chance <= CHANCE_BEHIND ? "text-danger" : "text-foreground")}>{view.chanceText}</span>
+            <span className={cn("score block font-mono font-bold tabular-nums", compact ? "text-3xl" : "text-4xl", view.chance >= CHANCE_AHEAD ? "text-teal-text" : view.chance <= CHANCE_BEHIND ? "text-danger" : "text-foreground")}>{view.chanceText}</span>
             <span className="text-xs text-muted-foreground">{labels.chance}</span>
           </p>
           {compact && (

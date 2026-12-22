@@ -55,6 +55,7 @@ export const AOE4_NAV: GameNav = {
         { href: "/aoe4/videos", label: "videos", desc: "videosDesc" },
         { href: "/aoe4/outils/arbre", label: "techTree", desc: "techTreeDesc" },
         { href: "/aoe4/builds", label: "builds", desc: "buildsDesc" },
+        { href: "/aoe4/builds/editeur", label: "buildEditor", desc: "buildEditorDesc" },
         { href: "/aoe4/encyclopedie", label: "encyclopedia", desc: "encyclopediaDesc" },
         { href: "/aoe4/outils/meilleures-parties", label: "bestGames", desc: "bestGamesDesc" },
         { href: "/aoe4/regarder", label: "watch", desc: "watchDesc" },

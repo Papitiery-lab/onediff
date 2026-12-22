@@ -62,7 +62,7 @@ async function Pros() {
                 <span className="block truncate font-semibold">{p.name}</span>
                 {p.country && <span className="block truncate text-xs text-muted-foreground">{p.country}</span>}
               </span>
-              <span className="shrink-0 font-mono text-sm text-teal">{p.earnings}</span>
+              <span className="shrink-0 font-mono text-sm text-teal-text">{p.earnings}</span>
             </a>
           </li>
         ))}

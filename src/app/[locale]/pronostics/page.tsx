@@ -30,8 +30,8 @@ export async function generateMetadata(): Promise<Metadata> {
 const BADGE_TONE: Record<string, string> = {
   bronze: "border-[#c8401c]/60 text-[#e0764f]",
   silver: "border-foreground/30 text-muted-foreground",
-  gold: "border-mustard/70 text-mustard",
-  platinum: "border-teal/60 text-teal",
+  gold: "border-mustard/70 text-mustard-text",
+  platinum: "border-teal/60 text-teal-text",
   diamond: "border-info/70 text-info-text",
   conqueror: "border-brand/70 text-brand-text",
 };
@@ -297,7 +297,7 @@ async function Content({ search }: { search: Promise<{ tri?: string; jeu?: strin
           </div>
           <div>
             <p className="text-xs text-muted-foreground">{t("coinsBalance")}</p>
-            <p className="font-pixel text-3xl text-mustard tabular-nums">
+            <p className="font-pixel text-3xl text-mustard-text tabular-nums">
               {w.balance} <span className="text-base">{COIN}</span>
             </p>
             <p className="text-xs text-muted-foreground">{t("coinsBreakdown", { start: START_COINS, bets: w.bets, grants: w.grants })}</p>
@@ -411,7 +411,7 @@ async function SeasonNotice() {
   await io();
   if (requestTime() >= SEASON.endsAt) return null;
   const t = await getTranslations("Predictions");
-  return <p className="text-sm font-medium text-mustard">{t("seasonNotice")}</p>;
+  return <p className="text-sm font-medium text-mustard-text">{t("seasonNotice")}</p>;
 }
 
 export default async function PredictionsPage({ searchParams }: { searchParams: Promise<{ tri?: string; jeu?: string; vue?: string; ligue?: string }> }) {

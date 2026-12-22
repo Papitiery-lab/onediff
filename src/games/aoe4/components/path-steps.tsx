@@ -65,7 +65,7 @@ export function PathSteps({ steps, tipLabels, labels }: { steps: PathStepView[];
                   type="button"
                   aria-pressed={isDone}
                   onClick={() => toggle(s.key)}
-                  className={cn("inline-flex min-h-11 items-center gap-1.5 rounded-lg px-3 text-sm font-semibold", isDone ? "bg-teal/15 text-teal" : "bg-brand text-on-brand hover:opacity-90")}
+                  className={cn("inline-flex min-h-11 items-center gap-1.5 rounded-lg px-3 text-sm font-semibold", isDone ? "bg-teal/15 text-teal-text" : "bg-brand text-on-brand hover:opacity-90")}
                 >
                   <Check className="size-4" aria-hidden />
                   {isDone ? labels.done : labels.markDone}

@@ -52,8 +52,8 @@ describe("AoE IV navigation by intention", () => {
 describe("WoW navigation", () => {
   const wow = (path: string) => activeTab(WOW_NAV, path, none)?.label;
   it("lights Me on the own pages, not on someone else's sheet", () => {
-    expect(wow("/wow/personnage")).toBe("me");
-    expect(wow("/wow/guilde")).toBe("me");
+    expect(wow("/wow/personnage")).toBe("myProfile");
+    expect(wow("/wow/guilde")).toBe("myProfile");
     expect(wow("/wow/personnage/eu/hellfire/skivesnulle")).toBeUndefined();
   });
 });

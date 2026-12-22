@@ -29,7 +29,7 @@ export async function PlanCheckView({ check, solo, lang }: { check: PlanCheck; s
               <span className="truncate">{p.name}</span>
             </p>
             <p className="flex items-start gap-2 text-sm">
-              {p.followed ? <Check className="mt-0.5 size-4 shrink-0 text-teal" /> : <X className="mt-0.5 size-4 shrink-0 text-brand-text" />}
+              {p.followed ? <Check className="mt-0.5 size-4 shrink-0 text-teal-text" /> : <X className="mt-0.5 size-4 shrink-0 text-brand-text" />}
               <span>
                 {p.followed
                   ? t("followedLine", { plan: t("role", { role: p.recommended }) })
@@ -50,7 +50,7 @@ export async function PlanCheckView({ check, solo, lang }: { check: PlanCheck; s
                 {a.good === null ? (
                   <span className="mt-0.5 size-4 shrink-0" />
                 ) : a.good ? (
-                  <Check className="mt-0.5 size-4 shrink-0 text-teal" />
+                  <Check className="mt-0.5 size-4 shrink-0 text-teal-text" />
                 ) : (
                   <X className="mt-0.5 size-4 shrink-0 text-brand-text" />
                 )}
