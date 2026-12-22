@@ -10,7 +10,8 @@
     "me": "Moi",
     "hotkeys": "Entraînement aux raccourcis AoE IV",
     "quiz": "Quiz AoE IV",
-    "draft": "Draft AoE IV : bans, picks et snipe"
+    "draft": "Draft AoE IV : bans, picks et snipe",
+    "civMatch": "Quelle civ pour moi ? AoE IV"
   },
   "Aoe4MyStats": {
     "loading": "Chargement…"
@@ -1342,7 +1343,9 @@
     "hotkeys": "Raccourcis",
     "hotkeysDesc": "Entraîne tes touches par civ",
     "draft": "Draft",
-    "draftDesc": "Bans, picks et snipe comme en tournoi"
+    "draftDesc": "Bans, picks et snipe comme en tournoi",
+    "civMatch": "Quelle civ pour moi ?",
+    "civMatchDesc": "11 questions pour trouver ta civ"
   },
   "Lol": {
     "hubSignIn": "Connecte-toi pour retrouver ton profil et tes parties.",
@@ -1865,6 +1868,10 @@
     "draft": {
       "title": "Draft de tournoi",
       "text": "Bans et picks de cartes et de civs, 2 civs secrètes et snipe, scores du BO1 au BO9, à deux comptes 1DIFF."
+    },
+    "civMatch": {
+      "title": "Quelle civ pour moi ?",
+      "text": "11 questions sur ta façon de jouer, et les civilisations qui te ressemblent, avec leurs chiffres du moment."
     }
   },
   "Aoe4Videos": {
@@ -5849,5 +5856,77 @@
     "joinCaptain": "Rejoindre comme capitaine adverse",
     "mateInfo": "Ton capitaine {name} fait les choix : tu vois les choix secrets de ton équipe.",
     "weWon": "Mon équipe a gagné"
+  },
+  "Aoe4CivMatch": {
+    "title": "Quelle civ pour moi ?",
+    "lead": "11 questions sur ta façon de jouer, deux minutes, et 1DIFF te propose les civilisations qui te ressemblent, avec leurs chiffres du moment dans ton mode. Tes réponses restent sur cet appareil.",
+    "reset": "Recommencer",
+    "resultTitle": "Tes civilisations",
+    "missing": "Encore {n} question(s) et ton résultat s'affiche ici.",
+    "numbers": "{mode} : {win} de victoires, choisie dans {pick} des parties",
+    "open": "Voir la civ, ses builds et ses conseils",
+    "others": "Toutes les autres civs",
+    "how": "Le score croise tes réponses avec le style de chaque civ (lecture 1DIFF), la durée réelle de ses parties, sa popularité et ses victoires dans ton mode (aoe4world). Ce n'est pas un verdict : essaie la 1re pendant 10 parties.",
+    "trait_early": "Pression tôt",
+    "trait_boom": "Grosse économie",
+    "trait_late": "Forte en fin de partie",
+    "trait_cav": "Cavalerie",
+    "trait_range": "Unités à distance",
+    "trait_inf": "Infanterie",
+    "trait_siege": "Siège et poudre",
+    "trait_def": "Défense et forts",
+    "trait_mobile": "Raids et mobilité",
+    "trait_naval": "Forte sur l'eau",
+    "q_length": "Ta partie idéale dure…",
+    "q_length_0": "Moins de 15 min",
+    "q_length_1": "15 à 25 min",
+    "q_length_2": "25 à 40 min",
+    "q_length_3": "Le plus longtemps possible",
+    "q_opening": "Les 5 premières minutes, tu préfères…",
+    "q_opening_0": "Déjà déranger l'adversaire",
+    "q_opening_1": "Un build propre et rapide",
+    "q_opening_2": "Préparer une grosse économie",
+    "q_opening_3": "Me mettre à l'abri",
+    "q_unit": "Le type d'unité qui te fait plaisir",
+    "q_unit_0": "Cavalerie",
+    "q_unit_1": "Infanterie",
+    "q_unit_2": "Unités à distance",
+    "q_unit_3": "Siège et poudre",
+    "q_raid": "Les raids sur les villageois adverses",
+    "q_raid_0": "J'adore ça",
+    "q_raid_1": "De temps en temps",
+    "q_raid_2": "Je préfère une grosse armée",
+    "q_raid_3": "Je pense d'abord à me protéger",
+    "q_defense": "Les tours, murs et forts",
+    "q_defense_0": "Presque jamais",
+    "q_defense_1": "En réaction",
+    "q_defense_2": "Régulièrement",
+    "q_defense_3": "C'est une arme pour moi",
+    "q_water": "Les cartes d'eau",
+    "q_water_0": "Je les fuis",
+    "q_water_1": "Si je dois",
+    "q_water_2": "Ça me va",
+    "q_water_3": "J'adore",
+    "q_fight": "Ton plus grand plaisir dans un combat",
+    "q_fight_0": "Tuer des villageois",
+    "q_fight_1": "Briser une défense",
+    "q_fight_2": "Gagner l'échange de ressources",
+    "q_fight_3": "Retourner une partie mal partie",
+    "q_complexity": "Les mécaniques propres à une civ",
+    "q_complexity_0": "Je veux simple",
+    "q_complexity_1": "Quelques-unes, ça va",
+    "q_complexity_2": "Plus il y en a, mieux c'est",
+    "q_level": "Ton niveau",
+    "q_level_0": "Je débute",
+    "q_level_1": "Je connais les bases",
+    "q_level_2": "Je joue en classé depuis longtemps",
+    "q_mode": "Le mode que tu joues le plus",
+    "q_mode_0": "1v1",
+    "q_mode_1": "2v2",
+    "q_mode_2": "3v3",
+    "q_popularity": "Les civs les plus jouées",
+    "q_popularity_0": "Je les évite",
+    "q_popularity_1": "Peu importe",
+    "q_popularity_2": "Je veux la plus forte du moment"
   }
 }

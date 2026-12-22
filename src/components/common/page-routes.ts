@@ -43,6 +43,7 @@ export const PAGE_ROUTES: string[] = [
   "/aoe4/outils/raccourcis",
   "/aoe4/outils/quiz",
   "/aoe4/outils/draft",
+  "/aoe4/outils/quelle-civ",
   "/aoe4/outils/simulateur",
   "/aoe4/partie-en-cours",
   "/aoe4/patchs",

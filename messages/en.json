@@ -10,7 +10,8 @@
     "me": "Me",
     "hotkeys": "AoE IV hotkey training",
     "quiz": "AoE IV quiz",
-    "draft": "AoE IV draft: bans, picks and snipes"
+    "draft": "AoE IV draft: bans, picks and snipes",
+    "civMatch": "Which civ is for me? AoE IV"
   },
   "Aoe4MyStats": {
     "loading": "Loading…"
@@ -1342,7 +1343,9 @@
     "hotkeys": "Hotkeys",
     "hotkeysDesc": "Train your keys by civ",
     "draft": "Draft",
-    "draftDesc": "Bans, picks and snipes like in tournaments"
+    "draftDesc": "Bans, picks and snipes like in tournaments",
+    "civMatch": "Which civ is for me?",
+    "civMatchDesc": "11 questions to find your civ"
   },
   "Lol": {
     "hubSignIn": "Sign in to see your profile and games.",
@@ -1865,6 +1868,10 @@
     "draft": {
       "title": "Tournament draft",
       "text": "Map and civ bans and picks, 2 secret civs and a snipe, scores from BO1 to BO9, between two 1DIFF accounts."
+    },
+    "civMatch": {
+      "title": "Which civ is for me?",
+      "text": "11 questions about how you play, and the civilizations that fit you, with their current numbers."
     }
   },
   "Aoe4Videos": {
@@ -5849,5 +5856,77 @@
     "joinCaptain": "Join as the opposing captain",
     "mateInfo": "Your captain {name} makes the choices: you see your team's secret picks.",
     "weWon": "My team won"
+  },
+  "Aoe4CivMatch": {
+    "title": "Which civ is for me?",
+    "lead": "11 questions about how you play, two minutes, and 1DIFF suggests the civilizations that fit you, with their current numbers in your mode. Your answers stay on this device.",
+    "reset": "Start over",
+    "resultTitle": "Your civilizations",
+    "missing": "{n} question(s) to go and your result shows here.",
+    "numbers": "{mode}: {win} wins, picked in {pick} of games",
+    "open": "See the civ, its builds and tips",
+    "others": "Every other civ",
+    "how": "The score matches your answers with each civ's style (1DIFF's reading), how long its games really last, how popular it is and how often it wins in your mode (aoe4world). It is not a verdict: try the first one for 10 games.",
+    "trait_early": "Early pressure",
+    "trait_boom": "Big economy",
+    "trait_late": "Strong late game",
+    "trait_cav": "Cavalry",
+    "trait_range": "Ranged units",
+    "trait_inf": "Infantry",
+    "trait_siege": "Siege and gunpowder",
+    "trait_def": "Defense and forts",
+    "trait_mobile": "Raids and mobility",
+    "trait_naval": "Strong on water",
+    "q_length": "Your ideal game lasts…",
+    "q_length_0": "Under 15 min",
+    "q_length_1": "15 to 25 min",
+    "q_length_2": "25 to 40 min",
+    "q_length_3": "As long as possible",
+    "q_opening": "In the first 5 minutes, you'd rather…",
+    "q_opening_0": "Already bother the opponent",
+    "q_opening_1": "Play a clean, fast build",
+    "q_opening_2": "Set up a big economy",
+    "q_opening_3": "Stay safe",
+    "q_unit": "The unit type you enjoy",
+    "q_unit_0": "Cavalry",
+    "q_unit_1": "Infantry",
+    "q_unit_2": "Ranged units",
+    "q_unit_3": "Siege and gunpowder",
+    "q_raid": "Raiding enemy villagers",
+    "q_raid_0": "I love it",
+    "q_raid_1": "Now and then",
+    "q_raid_2": "I'd rather build a big army",
+    "q_raid_3": "I think about my own safety first",
+    "q_defense": "Towers, walls and forts",
+    "q_defense_0": "Almost never",
+    "q_defense_1": "When I have to",
+    "q_defense_2": "Regularly",
+    "q_defense_3": "They are a weapon for me",
+    "q_water": "Water maps",
+    "q_water_0": "I avoid them",
+    "q_water_1": "If I must",
+    "q_water_2": "Fine by me",
+    "q_water_3": "I love them",
+    "q_fight": "What you enjoy most in a fight",
+    "q_fight_0": "Killing villagers",
+    "q_fight_1": "Breaking a defense",
+    "q_fight_2": "Winning the resource trade",
+    "q_fight_3": "Turning a lost game around",
+    "q_complexity": "A civ's own mechanics",
+    "q_complexity_0": "Keep it simple",
+    "q_complexity_1": "A few are fine",
+    "q_complexity_2": "The more the better",
+    "q_level": "Your level",
+    "q_level_0": "I'm new",
+    "q_level_1": "I know the basics",
+    "q_level_2": "I've played ranked for a long time",
+    "q_mode": "The mode you play most",
+    "q_mode_0": "1v1",
+    "q_mode_1": "2v2",
+    "q_mode_2": "3v3",
+    "q_popularity": "The most played civs",
+    "q_popularity_0": "I avoid them",
+    "q_popularity_1": "I don't mind",
+    "q_popularity_2": "I want the strongest right now"
   }
 }
