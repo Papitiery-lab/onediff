@@ -8,9 +8,9 @@ import type { Lang, MapKind } from "@/games/aoe4/maps/maps";
 export type DraftMap = { slug: string; name: string; image: string | null; kind: MapKind };
 export type DraftCiv = { slug: string; name: string };
 
-/** The maps a host can choose (retired ones too with `withRetired`, to show older rooms), named in the reader's language, A-Z. */
-export const draftMaps = (lang: Lang, withRetired = false): DraftMap[] =>
-  ALL_MAPS.filter((m) => withRetired || !m.retired).map((m) => ({ slug: m.slug, name: lang === "fr" ? m.fr : m.en, image: mapImage(m.slug), kind: m.kind })).sort((a, b) =>
+/** Every map of the game (70), named in the reader's language, in alphabetical order. */
+export const draftMaps = (lang: Lang): DraftMap[] =>
+  ALL_MAPS.map((m) => ({ slug: m.slug, name: lang === "fr" ? m.fr : m.en, image: mapImage(m.slug), kind: m.kind })).sort((a, b) =>
     a.name.localeCompare(b.name, lang),
   );
 
@@ -35,4 +35,4 @@ export async function rankedMaps(): Promise<string[]> {
 export const draftCivs = (lang: Lang): DraftCiv[] =>
   Object.values(DATA_CIVS).map((slug) => ({ slug, name: civLabel(slug, lang) })).sort((a, b) => a.name.localeCompare(b.name, lang));
 
-export const isDraftMap = (slug: string) => gameMap(slug)?.slug === slug && !gameMap(slug)?.retired;
+export const isDraftMap = (slug: string) => gameMap(slug)?.slug === slug;

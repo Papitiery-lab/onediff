@@ -8,10 +8,6 @@ import { civLabel, formatTime } from "@/games/aoe4/aoe4world/labels";
 import type { CivStat } from "@/games/aoe4/aoe4world/types";
 import { MIN_GAMES, RANKED_MODES } from "@/games/aoe4/aoe4world/stats";
 import { mapName, mapSheet } from "@/games/aoe4/maps/maps";
-import { ALL_MAPS as EVERY_MAP } from "@/games/aoe4/maps/all-maps";
-/** The maps still in the game's choices. */
-const ALL_MAPS = EVERY_MAP.filter((m) => !m.retired);
-import { rankedMaps } from "@/games/aoe4/draft/pools";
 import { mapImage } from "@/games/aoe4/maps/map-images";
 import { MapSheetView, MapTags } from "@/games/aoe4/maps/map-sheet-view";
 import { FilterLinks, withParams } from "@/components/common/filter-links";
@@ -19,9 +15,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { num, pct, type Lang } from "@/i18n/format";
 import { cn } from "@/lib/utils";
 
-type Search = { mode?: string; carte?: string; type?: string };
-const ALL = "toutes";
-const KINDS = ["land", "hybrid", "water"] as const;
+type Search = { mode?: string; carte?: string };
 type T = Awaited<ReturnType<typeof getTranslations<"Aoe4Maps">>>;
 const PATH = "/aoe4/outils/cartes";
 
@@ -56,99 +50,10 @@ async function MapCivs({ t, mode, mapId, lang }: { t: T; mode: string; mapId: nu
   );
 }
 
-/** The mode tabs, with "All maps" last. */
-function ModeTabs({ t, current, lang }: { t: T; current: string; lang: Lang }) {
-  return (
-    <FilterLinks
-      label={t("mode")}
-      current={current}
-      items={[
-        ...RANKED_MODES().map((m) => ({
-          value: m.id,
-          label: lang === "en" ? m.labelEn : m.label,
-          href: withParams(PATH, {}, { mode: m.id === "rm_solo" ? undefined : m.id }),
-        })),
-        { value: ALL, label: t("allMaps"), href: withParams(PATH, {}, { mode: ALL }) },
-      ]}
-    />
-  );
-}
-
-/**
- * Every map of the game (Martin, 22/12: "actualise la partie Cartes"), with the thumbnails of the game's map list, a filter
- * by type, and the sheet of the chosen map when it has one. No call to aoe4world but the ranked pool (cached).
- */
-async function AllMaps({ t, sp, lang }: { t: T; sp: Search; lang: Lang }) {
-  const kind = KINDS.find((k) => k === sp.type);
-  const ranked = new Set(await rankedMaps());
-  const shown = ALL_MAPS.filter((m) => !kind || m.kind === kind);
-  const open = ALL_MAPS.find((m) => String(m.id) === sp.carte);
-  const sheet = open ? mapSheet(open.id) ?? mapSheet(open.en) : null;
-  const href = (extra: Record<string, string | undefined>) => withParams(PATH, { mode: ALL }, { type: kind, ...extra });
-  return (
-    <>
-      <ModeTabs t={t} current={ALL} lang={lang} />
-      <p className="text-sm text-muted-foreground">{t("allMapsLead", { count: ALL_MAPS.length })}</p>
-      <FilterLinks
-        label={t("allKinds")}
-        current={kind ?? "all"}
-        items={[
-          { value: "all", label: `${t("allKinds")} (${ALL_MAPS.length})`, href: withParams(PATH, { mode: ALL }, {}) },
-          ...KINDS.map((k) => ({ value: k, label: `${t("kindPlural", { kind: k })} (${ALL_MAPS.filter((m) => m.kind === k).length})`, href: withParams(PATH, { mode: ALL }, { type: k }) })),
-        ]}
-      />
-      {open ? (
-        <Card size="sm" id="fiche" className="scroll-mt-32 border-brand">
-          <CardContent className="space-y-3">
-            <div className="flex items-center gap-3">
-              {mapImage(open.slug) ? (
-                // eslint-disable-next-line @next/next/no-img-element -- 220 px WebP thumbnail
-                <img src={mapImage(open.slug)!} alt="" width={160} height={160} className="size-32 shrink-0 rounded-md object-cover sm:size-40" />
-              ) : null}
-              <div className="min-w-0 space-y-1">
-                <h2 className="text-xl font-semibold">{lang === "fr" ? open.fr : open.en}</h2>
-                <p className="text-sm text-muted-foreground">{t("kind", { kind: open.kind })}{ranked.has(open.slug) ? ` · ${t("inRanked")}` : ""}</p>
-                <Link href={href({})} className="text-sm text-brand-text hover:underline">{t("closeSheet")}</Link>
-              </div>
-            </div>
-            {sheet ? <MapSheetView t={t} map={sheet} lang={lang} /> : <p className="text-sm text-muted-foreground">{t("noSheet")}</p>}
-          </CardContent>
-        </Card>
-      ) : null}
-      <ul className="grid grid-cols-3 gap-2 sm:grid-cols-5 lg:grid-cols-7">
-        {shown.map((m) => {
-          const image = mapImage(m.slug);
-          return (
-            <li key={m.slug}>
-              <Link
-                href={`${href({ carte: String(m.id) })}#fiche`}
-                aria-current={open?.slug === m.slug ? "true" : undefined}
-                className={cn("relative block overflow-hidden rounded-lg border bg-muted/30 transition-colors hover:border-info", open?.slug === m.slug ? "border-brand" : "border-border")}
-              >
-                {image ? (
-                  // eslint-disable-next-line @next/next/no-img-element -- 220 px WebP thumbnails
-                  <img src={image} alt="" loading="lazy" width={220} height={220} className="aspect-square w-full object-cover" />
-                ) : (
-                  <span aria-hidden className="grid aspect-square w-full place-items-center bg-info-surface text-info-text">
-                    <MapIcon className="size-8" />
-                  </span>
-                )}
-                {ranked.has(m.slug) ? <span className="absolute left-1 top-1 rounded bg-brand/90 px-1.5 text-[10px] font-semibold text-on-brand">{t("inRanked")}</span> : null}
-                <span className="block truncate px-1.5 py-1 text-center text-[11px] font-medium sm:text-xs">{lang === "fr" ? m.fr : m.en}</span>
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
-    </>
-  );
-}
-
 async function Maps({ searchParams }: { searchParams: Promise<Search> }) {
   const lang: Lang = (await getLocale()) === "en" ? "en" : "fr";
   const t = await getTranslations("Aoe4Maps");
   const sp = await searchParams;
-  if (sp.mode === ALL) return <AllMaps t={t} sp={sp} lang={lang} />;
   const mode = RANKED_MODES().some((m) => m.id === sp.mode) ? sp.mode! : "rm_solo";
   const data = await getMapStats(mode);
   const total = data.data.reduce((s, m) => s + m.games_count, 0);
@@ -159,7 +64,15 @@ async function Maps({ searchParams }: { searchParams: Promise<Search> }) {
 
   return (
     <>
-      <ModeTabs t={t} current={mode} lang={lang} />
+      <FilterLinks
+        label={t("mode")}
+        current={mode}
+        items={RANKED_MODES().map((m) => ({
+          value: m.id,
+          label: lang === "en" ? m.labelEn : m.label,
+          href: withParams(PATH, {}, { mode: m.id === "rm_solo" ? undefined : m.id }),
+        }))}
+      />
       <p className="text-sm text-muted-foreground">{t("analysed", { games: num(total, lang), patch: data.patch.split(",").pop() ?? "" })}</p>
       <ul className="space-y-2">
         {maps.map((m) => {

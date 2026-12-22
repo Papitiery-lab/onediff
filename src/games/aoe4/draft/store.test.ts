@@ -79,7 +79,7 @@ describe("draft rooms", () => {
     await move(db, id, guest, { type: "report", winner: 0 });
     const [mine] = await profileSeries(db, 111);
     expect(mine).toMatchObject({ tournament: "Coupe 1DIFF", score: [1, 0], won: true, opponent: { name: "Algea", profile: 222 } });
-    expect(mine.games).toEqual([{ map: "a", civs: ["civ3"], vsCivs: ["civ5"], won: true }]);
+    expect(mine.games).toEqual([{ map: "a", civ: "civ3", vsCiv: "civ5", won: true }]);
     expect((await profileSeries(db, 222))[0]).toMatchObject({ score: [0, 1], won: false });
     // Any other profile, even of the same accounts, shows nothing.
     expect(await profileSeries(db, 333)).toEqual([]);
@@ -87,41 +87,5 @@ describe("draft rooms", () => {
     await db.query(`UPDATE draft_rooms SET updated_at = now() - interval '60 days'`);
     await createRoom(db, host, { format: 1, timer: 0, mapPool: MAPS, civPool: CIVS });
     expect(await profileSeries(db, 111)).toHaveLength(1);
-  });
-
-  it("builds 2v2 teams: a teammate per side, who sees the team's secret picks and gets the series on their profile", async () => {
-    const fourth = (await db.query<{ id: string }>(`INSERT INTO users (name) VALUES ('TripToValhalla') RETURNING id`))[0].id;
-    const id = await createRoom(db, host, { format: 1, timer: 0, mapPool: MAPS.slice(0, 1), civPool: CIVS, teamSize: 2, teamName: "Les Cavaliers", profile: 1 });
-    expect((await move(db, id, third, { type: "joinTeam", side: 0, profile: 3 })).ok).toBe(true);
-    // The side is full, and a teammate cannot join twice or become the guest captain.
-    expect((await move(db, id, fourth, { type: "joinTeam", side: 0 })).ok).toBe(false);
-    expect((await move(db, id, third, { type: "join" })).ok).toBe(false);
-    expect((await move(db, id, guest, { type: "join", teamName: "Les Archers", profile: 2 })).ok).toBe(true);
-    expect((await move(db, id, fourth, { type: "joinTeam", side: 1, profile: 4 })).ok).toBe(true);
-    let v = (await readRoom(db, id, third))!;
-    expect(v.teamNames).toEqual(["Les Cavaliers", "Les Archers"]);
-    expect(v.mates.map((m) => m.map((x) => x.name))).toEqual([["Drumz"], ["TripToValhalla"]]);
-    expect([v.me, v.team]).toEqual([null, 0]);
-    // Only captains draft; civ bans come first, then 3 secret civs each.
-    for (let p = v.draft.phase; p.kind === "step"; p = (await readRoom(db, id, host))!.draft.phase) {
-      const who = p.step.side === 0 ? host : guest;
-      const free = (await readRoom(db, id, who))!.draft.civPool.find((c) => !v.draft.civBans[0].includes(c) && !v.draft.civBans[1].includes(c))!;
-      expect((await move(db, id, third, { type: "civBan", value: free })).ok).toBe(false);
-      const r = await move(db, id, who, { type: "civBan", value: free });
-      expect(r.ok).toBe(true);
-      v = r.ok ? r.view : v;
-    }
-    expect((await move(db, id, host, { type: "pick2", values: ["civ10", "civ11", "civ12"] })).ok).toBe(true);
-    expect((await readRoom(db, id, third))!.draft.games[0].picks[0]).toEqual(["civ10", "civ11", "civ12"]);
-    expect((await readRoom(db, id, fourth))!.draft.games[0].picks[0]).toBe("hidden");
-    await move(db, id, guest, { type: "pick2", values: ["civ13", "civ14", "civ15"] });
-    await move(db, id, host, { type: "snipe", value: "civ13" });
-    await move(db, id, guest, { type: "snipe", value: "civ10" });
-    await move(db, id, host, { type: "report", winner: 0 });
-    await move(db, id, guest, { type: "report", winner: 0 });
-    const mine = await profileSeries(db, 3);
-    expect(mine).toHaveLength(1);
-    expect(mine[0]).toMatchObject({ won: true, teamSize: 2, opponent: { name: "Les Archers" }, games: [{ civs: ["civ11", "civ12"], vsCivs: ["civ14", "civ15"] }] });
-    expect((await profileSeries(db, 4))[0].won).toBe(false);
   });
 });

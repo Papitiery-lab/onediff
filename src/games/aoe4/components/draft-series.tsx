@@ -16,7 +16,7 @@ export async function DraftSeriesSection({ id }: { id: number }) {
   if (!series.length) return null;
   const lang = (await getLocale()) === "en" ? "en" : "fr";
   const t = await getTranslations("Aoe4Draft");
-  const mapName = Object.fromEntries(draftMaps(lang, true).map((m) => [m.slug, m.name]));
+  const mapName = Object.fromEntries(draftMaps(lang).map((m) => [m.slug, m.name]));
   const named = series.filter((s) => s.tournament);
   const friendly = series.filter((s) => !s.tournament);
   const date = (iso: string) => new Date(iso).toLocaleDateString(lang === "en" ? "en-GB" : "fr-FR", { day: "numeric", month: "short", year: "numeric", timeZone: "Europe/Paris" });
@@ -34,14 +34,14 @@ export async function DraftSeriesSection({ id }: { id: number }) {
             t("vs", { name: s.opponent.name })
           )}
         </span>
-        <span className="text-xs text-muted-foreground tabular-nums">{s.teamSize > 1 ? `${s.teamSize}v${s.teamSize} · ` : ""}BO{s.format} · {date(s.finishedAt)}</span>
+        <span className="text-xs text-muted-foreground tabular-nums">BO{s.format} · {date(s.finishedAt)}</span>
       </div>
       <ul className="flex flex-wrap gap-1.5">
         {s.games.map((g, i) => (
           <li key={i} className={cn("flex items-center gap-1 rounded-md border px-1.5 py-1 text-xs", g.won ? "border-success/50" : "border-border")} title={mapName[g.map] ?? g.map}>
-            {g.civs.map((c, j) => <CivSlugFlag key={j} civ={c} lang={lang} />)}
+            <CivSlugFlag civ={g.civ} lang={lang} />
             <span className="text-muted-foreground">vs</span>
-            {g.vsCivs.map((c, j) => <CivSlugFlag key={j} civ={c} lang={lang} />)}
+            <CivSlugFlag civ={g.vsCiv} lang={lang} />
             <span className="max-w-[7rem] truncate pl-0.5 text-muted-foreground">{mapName[g.map] ?? g.map}</span>
           </li>
         ))}
