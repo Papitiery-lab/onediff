@@ -25,9 +25,10 @@ const nextConfig: NextConfig = {
   output: "standalone",
   /* config options here */
   cacheComponents: true,
-  // In-memory cache of "use cache" values (default 50 MB). A game summary weighs ~150 KB: keep the cache small so it never
-  // competes with the pages for the 2 GB heap (18/12: heap out of memory).
-  cacheMaxMemorySize: 24 * 1024 * 1024,
+  // In-memory cache of "use cache" values (default 50 MB). A game summary weighs ~150 KB: keep the cache modest so it never
+  // competes with the pages for the 2 GB heap (18/12: heap out of memory), but not so small that big entries are dropped and
+  // rebuilt at every visit (22/12: /aoe4/builds).
+  cacheMaxMemorySize: 48 * 1024 * 1024,
   // Vercel bills every write to the shared cache ("Runtime Cache Writes": $25 in 4 days on 08/12), and the built-in
   // profiles rewrote each entry every minute (minutes) or hour (hours). Same names, calmer rhythm: a value
   // is rewritten at most every 10 min / 6 h / 3 days. Anything that must stay live sets its own cacheLife({...}).
