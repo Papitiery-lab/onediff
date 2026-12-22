@@ -9,7 +9,8 @@
     "techTree": "AoE IV technology tree",
     "me": "Me",
     "hotkeys": "AoE IV hotkey training",
-    "quiz": "AoE IV quiz"
+    "quiz": "AoE IV quiz",
+    "draft": "AoE IV draft: bans, picks and snipes"
   },
   "Aoe4MyStats": {
     "loading": "Loading…"
@@ -506,7 +507,9 @@
     "openOnYoutube": "Open on YouTube",
     "estimated": "estimated",
     "theStepsAreWrittenBy": "The steps are written by the build's author, often in English. Icons, ages and resources follow the site's language.",
-    "loadingBuild": "Loading build…"
+    "loadingBuild": "Loading build…",
+    "fromVideo": "Build written down by 1DIFF from {creator}'s video.",
+    "localSteps": "The steps follow what the video says and shows: game times and villagers read on screen. An empty cell: the video does not give that number."
   },
   "Aoe4BuildsPage": {
     "feudal": "Feudal",
@@ -1337,7 +1340,9 @@
     "quiz": "Quiz",
     "quizDesc": "Become unbeatable, daily quiz",
     "hotkeys": "Hotkeys",
-    "hotkeysDesc": "Train your keys by civ"
+    "hotkeysDesc": "Train your keys by civ",
+    "draft": "Draft",
+    "draftDesc": "Bans, picks and snipes like in tournaments"
   },
   "Lol": {
     "hubSignIn": "Sign in to see your profile and games.",
@@ -1856,6 +1861,10 @@
     "quiz": {
       "title": "AoE IV quiz",
       "text": "Costs, damage, age-ups: become unbeatable, with a daily quiz and its ranking."
+    },
+    "draft": {
+      "title": "Tournament draft",
+      "text": "Map and civ bans and picks, 2 secret civs and a snipe, scores from BO1 to BO9, between two 1DIFF accounts."
     }
   },
   "Aoe4Videos": {
@@ -5738,5 +5747,75 @@
     "rankingEmpty": "Nobody has played today's quiz yet. Take first place!",
     "myRank": "Your place today: {rank, selectordinal, one {#st} two {#nd} few {#rd} other {#th}} with {score}/10.",
     "count": "{n, plural, one {# question} other {# questions}} generated from the game data."
+  },
+  "Aoe4Draft": {
+    "title": "AoE IV draft",
+    "lead": "Just like in tournaments: ban maps, pick them, ban civs, then for each game both players take 2 civs in secret and snipe one of the opponent's 2. Scores are confirmed game by game, from BO1 to BO9.",
+    "create": "Create a room",
+    "format": "Format",
+    "timer": "Time per choice",
+    "noTimer": "No limit",
+    "seconds": "{n} s",
+    "maps": "Map pool",
+    "mapsHint": "Tick at least as many maps as games; with 4 more, each player bans 2.",
+    "signIn": "Sign in to create a room or join a friend's: each player needs a 1DIFF account.",
+    "signInLink": "Sign in",
+    "errorPool": "Not enough maps ticked for this format.",
+    "errorBusy": "Too many rooms created at once, try again in a minute.",
+    "myRooms": "My rooms",
+    "noRooms": "No room yet.",
+    "vs": "vs {name}",
+    "waitingGuest": "Waiting for an opponent",
+    "how": "How it works",
+    "how1": "Create the room, then send the link to your opponent: they join with their account.",
+    "how2": "Maps: each player bans some, then you pick them in turn; the last one is drawn at random among those left.",
+    "how3": "Civs: each player bans some, then for each game you both take 2 civs in secret and remove (snipe) one of the opponent's 2. A civ a player has played can't be taken again by that player.",
+    "how4": "After each game, both players report the winner: the game counts once both agree.",
+    "roomTitle": "{format} draft",
+    "share": "Copy link",
+    "copied": "Link copied",
+    "join": "Join the draft",
+    "spectator": "You are watching this draft as a spectator.",
+    "waiting": "Send the link to your opponent: the draft starts as soon as they join.",
+    "waitingSpectator": "The draft starts as soon as the opponent joins.",
+    "you": "you",
+    "yourTurn": "Your turn",
+    "theirTurn": "{name}'s turn",
+    "doMapBan": "Ban a map",
+    "doMapPick": "Pick a map",
+    "doCivBan": "Ban a civilization",
+    "doPick2": "Game {n}: pick 2 civs in secret",
+    "doSnipe": "Game {n}: snipe one of the opponent's 2 civs",
+    "doReport": "Game {n}: who won?",
+    "waitPick2": "Game {n}: secret civ picks",
+    "waitSnipe": "Game {n}: snipes in progress",
+    "waitOther": "Waiting for {name}",
+    "confirm": "Confirm",
+    "picked": "{count}/2",
+    "mapBan": "Banned by {name}",
+    "mapPick": "Picked by {name}",
+    "decider": "Random decider",
+    "civBans": "Banned civs",
+    "mapsTitle": "Maps",
+    "civsTitle": "Civilizations",
+    "games": "Games",
+    "game": "Game {n}",
+    "hidden": "Secret pick",
+    "sniped": "Sniped",
+    "plays": "plays",
+    "iWon": "I won",
+    "theyWon": "{name} won",
+    "reported": "You reported: {name}. Waiting for the opponent.",
+    "disagree": "You disagree on the winner: one of you should correct it.",
+    "won": "{name} wins",
+    "done": "{name} wins the series {score}",
+    "doneNoWinner": "Draft over",
+    "recap": "Copy recap",
+    "auto": "automatic choice (time ran out)",
+    "offline": "Connection lost, retrying…",
+    "notFound": "This room doesn't exist or has expired (30 days without activity).",
+    "newRoom": "New room",
+    "error": "That choice is no longer possible, the draft was updated.",
+    "snipeIt": "Snipe"
   }
 }
