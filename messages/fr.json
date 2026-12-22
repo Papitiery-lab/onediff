@@ -11,7 +11,8 @@
     "hotkeys": "Entraînement aux raccourcis AoE IV",
     "quiz": "Quiz AoE IV",
     "draft": "Draft AoE IV : bans, picks et snipe",
-    "civMatch": "Quelle civ pour moi ? AoE IV"
+    "civMatch": "Quelle civ pour moi ? AoE IV",
+    "paths": "Parcours par niveau AoE IV"
   },
   "Aoe4MyStats": {
     "loading": "Chargement…"
@@ -1345,7 +1346,9 @@
     "draft": "Draft",
     "draftDesc": "Bans, picks et snipe comme en tournoi",
     "civMatch": "Quelle civ pour moi ?",
-    "civMatchDesc": "11 questions pour trouver ta civ"
+    "civMatchDesc": "11 questions pour trouver ta civ",
+    "paths": "Parcours par niveau",
+    "pathsDesc": "Les conseils dans l'ordre, étape par étape"
   },
   "Lol": {
     "hubSignIn": "Connecte-toi pour retrouver ton profil et tes parties.",
@@ -5928,5 +5931,56 @@
     "q_popularity_0": "Je les évite",
     "q_popularity_1": "Peu importe",
     "q_popularity_2": "Je veux la plus forte du moment"
+  },
+  "Aoe4Paths": {
+    "title": "Parcours par niveau",
+    "lead": "Les conseils de la base 1DIFF dans l'ordre où les apprendre : six étapes par niveau, chacune avec ses conseils (et la vidéo d'où ils viennent) et l'outil pour t'entraîner. Coche une étape quand tu la maîtrises.",
+    "levels": "Niveaux",
+    "level_debutant": "Débutant",
+    "level_debutant_ranks": "Bronze, Argent",
+    "level_intermediaire": "Intermédiaire",
+    "level_intermediaire_ranks": "Or, Platine",
+    "level_confirme": "Confirmé",
+    "level_confirme_ranks": "Diamant et plus",
+    "done": "Étape maîtrisée",
+    "markDone": "Je maîtrise",
+    "progress": "{n}/{total} étapes",
+    "train": "S'entraîner",
+    "debutant_villagers_title": "Toujours produire des villageois",
+    "debutant_villagers_goal": "Le premier secret pour monter : ne jamais laisser ton centre-ville vide, et ne pas perdre de villageois tôt.",
+    "debutant_build_title": "Un build, et s'y tenir",
+    "debutant_build_goal": "Apprends un seul ordre de construction par cœur avant d'en essayer d'autres.",
+    "debutant_protect_title": "Protéger ses villageois",
+    "debutant_protect_goal": "Rentre-les, tour, palissade : un raid ne doit plus te coûter la partie.",
+    "debutant_counters_title": "Les contres de base",
+    "debutant_counters_goal": "Lanciers contre cavalerie, archers contre infanterie, arbalétriers contre hommes d'armes.",
+    "debutant_army_title": "Améliorations et mouvements d'armée",
+    "debutant_army_goal": "Une armée sans améliorations perd contre une plus petite : forge, puis jamais sans repli.",
+    "debutant_scout_title": "Regarder ce que fait l'adversaire",
+    "debutant_scout_goal": "L'éclaireur et les bâtiments adverses te disent son plan avant qu'il arrive.",
+    "intermediaire_pressure_title": "Mettre la pression en Féodal",
+    "intermediaire_pressure_goal": "Les trois compositions féodales, et quand frapper : au moment où il monte d'âge.",
+    "intermediaire_boom_title": "Monter avec une économie",
+    "intermediaire_boom_goal": "Château plus tard mais avec une vraie économie, 2e centre-ville au bon moment.",
+    "intermediaire_map_title": "Lire et tenir la carte",
+    "intermediaire_map_goal": "Où sont ses mines, où placer tes bâtiments, comment profiter du terrain.",
+    "intermediaire_fights_title": "Gagner les combats",
+    "intermediaire_fights_goal": "Encercler, diviser la cavalerie, tuer les lanciers avant de charger.",
+    "intermediaire_defense_title": "Défendre intelligemment",
+    "intermediaire_defense_goal": "Rester en âge II sous pression, se battre sous ses défenses, brûler le siège adverse.",
+    "intermediaire_read_title": "Lire le plan adverse",
+    "intermediaire_read_goal": "Pierre, forge, casernes : ce que tu vois chez lui annonce la suite.",
+    "confirme_timing_title": "Frapper au bon moment",
+    "confirme_timing_goal": "Arrivé en âge III avant lui ? Presse tout de suite. À 200 de population, attaque.",
+    "confirme_control_title": "Château, reliques et sites sacrés",
+    "confirme_control_goal": "Quand monter sans risque, où poser ton château, comment gagner par la carte.",
+    "confirme_plans_title": "Lire et punir les plans rapides",
+    "confirme_plans_goal": "Âge III rapide, double centre-ville, âge IV rapide : la bonne réponse à chacun.",
+    "confirme_siege_title": "Briser une défense",
+    "confirme_siege_goal": "Vérifier ce que couvre une défense, protéger ses trébuchets, viser le 2e centre-ville.",
+    "confirme_imperial_title": "L'âge impérial",
+    "confirme_imperial_goal": "Les technologies clés, attendre la bonne masse d'unités, exploiter son avance.",
+    "confirme_late_title": "La fin de partie",
+    "confirme_late_goal": "Peu de villageois : il faut combattre. Couper l'or et la production adverse."
   }
 }

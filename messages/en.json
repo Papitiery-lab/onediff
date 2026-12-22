@@ -11,7 +11,8 @@
     "hotkeys": "AoE IV hotkey training",
     "quiz": "AoE IV quiz",
     "draft": "AoE IV draft: bans, picks and snipes",
-    "civMatch": "Which civ is for me? AoE IV"
+    "civMatch": "Which civ is for me? AoE IV",
+    "paths": "AoE IV paths by level"
   },
   "Aoe4MyStats": {
     "loading": "Loading…"
@@ -1345,7 +1346,9 @@
     "draft": "Draft",
     "draftDesc": "Bans, picks and snipes like in tournaments",
     "civMatch": "Which civ is for me?",
-    "civMatchDesc": "11 questions to find your civ"
+    "civMatchDesc": "11 questions to find your civ",
+    "paths": "Paths by level",
+    "pathsDesc": "Tips in order, step by step"
   },
   "Lol": {
     "hubSignIn": "Sign in to see your profile and games.",
@@ -5928,5 +5931,56 @@
     "q_popularity_0": "I avoid them",
     "q_popularity_1": "I don't mind",
     "q_popularity_2": "I want the strongest right now"
+  },
+  "Aoe4Paths": {
+    "title": "Paths by level",
+    "lead": "The tips of the 1DIFF base in the order to learn them: six steps per level, each with its tips (and the video they come from) and the tool to practise. Tick a step once you master it.",
+    "levels": "Levels",
+    "level_debutant": "Beginner",
+    "level_debutant_ranks": "Bronze, Silver",
+    "level_intermediaire": "Intermediate",
+    "level_intermediaire_ranks": "Gold, Platinum",
+    "level_confirme": "Advanced",
+    "level_confirme_ranks": "Diamond and up",
+    "done": "Step mastered",
+    "markDone": "I've got it",
+    "progress": "{n}/{total} steps",
+    "train": "Practise",
+    "debutant_villagers_title": "Always make villagers",
+    "debutant_villagers_goal": "The first secret to climbing: never leave your town center idle, and never lose villagers early.",
+    "debutant_build_title": "One build, and stick to it",
+    "debutant_build_goal": "Learn one build order by heart before trying others.",
+    "debutant_protect_title": "Protect your villagers",
+    "debutant_protect_goal": "Garrison, towers, palisades: a raid should no longer cost you the game.",
+    "debutant_counters_title": "Basic counters",
+    "debutant_counters_goal": "Spears against cavalry, archers against infantry, crossbows against men-at-arms.",
+    "debutant_army_title": "Upgrades and army moves",
+    "debutant_army_goal": "An army without upgrades loses to a smaller one: blacksmith first, and never without a way back.",
+    "debutant_scout_title": "Watch what the opponent does",
+    "debutant_scout_goal": "Your scout and the enemy's buildings tell you their plan before it arrives.",
+    "intermediaire_pressure_title": "Pressure in Feudal",
+    "intermediaire_pressure_goal": "The three feudal compositions, and when to strike: as they age up.",
+    "intermediaire_boom_title": "Age up with an economy",
+    "intermediaire_boom_goal": "Castle a bit later but with a real economy, second town center at the right time.",
+    "intermediaire_map_title": "Read and hold the map",
+    "intermediaire_map_goal": "Where their mines are, where to place your buildings, how to use the terrain.",
+    "intermediaire_fights_title": "Win the fights",
+    "intermediaire_fights_goal": "Surround, split your cavalry, kill the spears before you charge.",
+    "intermediaire_defense_title": "Defend smart",
+    "intermediaire_defense_goal": "Stay in Feudal under pressure, fight under your defenses, burn enemy siege.",
+    "intermediaire_read_title": "Read the opponent's plan",
+    "intermediaire_read_goal": "Stone, blacksmith, barracks: what you see at their base tells what comes next.",
+    "confirme_timing_title": "Strike at the right time",
+    "confirme_timing_goal": "Reached Castle before them? Press at once. At 200 population, attack.",
+    "confirme_control_title": "Castles, relics and sacred sites",
+    "confirme_control_goal": "When to age up safely, where to put your castle, how to win through the map.",
+    "confirme_plans_title": "Read and punish fast plans",
+    "confirme_plans_goal": "Fast Castle, double town center, fast Imperial: the right answer to each.",
+    "confirme_siege_title": "Break a defense",
+    "confirme_siege_goal": "Check what a defense covers, protect your trebuchets, hit the second town center.",
+    "confirme_imperial_title": "Imperial Age",
+    "confirme_imperial_goal": "Key technologies, waiting for the right mass of units, using your lead.",
+    "confirme_late_title": "Late game",
+    "confirme_late_goal": "Few villagers left: you have to fight. Cut the enemy's gold and production."
   }
 }

@@ -51,6 +51,7 @@ export const AOE4_NAV: GameNav = {
       icon: "learn",
       links: [
         { href: "/aoe4/patchs", label: "patches", desc: "patchesDesc" },
+        { href: "/aoe4/parcours", label: "paths", desc: "pathsDesc" },
         { href: "/aoe4/videos", label: "videos", desc: "videosDesc" },
         { href: "/aoe4/outils/arbre", label: "techTree", desc: "techTreeDesc" },
         { href: "/aoe4/builds", label: "builds", desc: "buildsDesc" },
