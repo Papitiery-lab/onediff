@@ -1,3 +1,4 @@
+import { cacheLife } from "next/cache";
 import { AOE4WORLD_HEADERS } from "../aoe4world/user-agent";
 import { getFrench } from "../data/catalog";
 import { applyPatchFixes } from "../data/patch-fixes";
@@ -84,8 +85,9 @@ export function toQuizUnits(units: Awaited<ReturnType<typeof getToolUnits>>): Qu
   }));
 }
 
-/** Downloads and trims the data (called once a day by questions.ts, which keeps the result in memory). */
-export async function loadQuizFacts(): Promise<QuizFacts> {
+export async function getQuizFacts(): Promise<QuizFacts> {
+  "use cache: remote";
+  cacheLife("days");
   const [units, buildings, techs, fr] = await Promise.all([
     getToolUnits(), rawItems("buildings"), rawItems("technologies"), getFrench().catch(() => ({ units: {}, buildings: {}, technologies: {} })),
   ]);
