@@ -7,7 +7,7 @@ import { useTranslations } from "next-intl";
 import { GameTile } from "./game-tile";
 import { isPausedGame } from "@/core/site/features";
 
-const ALL_RAIL = [
+export const RAIL = [
   { id: "aoe4", href: "/aoe4", short: "IV", name: "Age of Empires IV", color: "bg-game-aoe4 text-[#120904]" },
   { id: "dow4", href: "/dow4", short: "DoW", name: "Dawn of War IV", color: "bg-game-dow4 text-white" },
   { id: "sc2", href: "/sc2", short: "SC2", name: "StarCraft II", color: "bg-game-sc2 text-white" },
@@ -18,9 +18,6 @@ const ALL_RAIL = [
   { id: "wow", href: "/wow", short: "WoW", name: "World of Warcraft", color: "bg-game-wow text-white" },
   { id: "wow-forever", href: "/wow/forever", short: "WoW∞", name: "WoW Forever", color: "bg-game-wow text-white" },
 ];
-
-/** The games on pause (PAUSED_GAMES) are left out, for the rail and for the mobile game menu (game-switcher) alike. */
-export const RAIL = ALL_RAIL.filter((g) => !isPausedGame(g.id));
 
 /** WoW and WoW Forever share a path prefix: /wow/forever belongs to Forever only. */
 export const inGame = (path: string, href: string) => (href === "/wow" ? (path === "/wow" || path.startsWith("/wow/")) && !path.startsWith("/wow/forever") : path === href || path.startsWith(`${href}/`));
@@ -33,7 +30,7 @@ export function GameRail() {
   if (path === "/") return null;
   return (
     <nav aria-label={t("games")} className="fixed top-24 left-4 z-20 hidden flex-col items-center gap-3 xl:flex">
-      {RAIL.map((g) => {
+      {RAIL.filter((g) => !isPausedGame(g.id)).map((g) => {
         const active = inGame(path, g.href);
         return (
           <Link

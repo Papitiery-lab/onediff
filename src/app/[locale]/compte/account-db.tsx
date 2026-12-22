@@ -1,4 +1,3 @@
-import { isPausedGame } from "@/core/site/features";
 import { Link } from "@/i18n/navigation";
 import { ArrowRight, BadgeCheck, Check, CircleHelp, Globe, LogOut, Plus, Star } from "lucide-react";
 import { RemoveButton } from "@/components/common/remove-button";
@@ -257,10 +256,7 @@ export async function AccountWithDb() {
       </section>
     );
   }
-  // Games on pause (PAUSED_GAMES) are hidden here, not deleted: their accounts come back when the game is switched on again.
-  const mine = a.mine.filter((g) => !isPausedGame(g.game));
-  const favorites = a.favorites.filter((g) => !isPausedGame(g.game));
-  const ids = mine.map((g) => g.profileId);
+  const ids = a.mine.map((g) => g.profileId);
   const riotIds = a.platforms.filter((x) => x.platform === "riot");
   const otherPlatforms = a.platforms.filter((x) => x.platform !== "riot");
   const db = await getDb();
@@ -274,15 +270,15 @@ export async function AccountWithDb() {
       <section id="mes-comptes" className="scroll-mt-24 space-y-3">
         <h2 className="text-2xl font-bold">{t("myAccounts")}</h2>
         <Platforms identities={a.identities} mine={a.mine} linked={a.platforms} />
-        {mine.length === 0 && a.platforms.length === 0 ? (
+        {a.mine.length === 0 && a.platforms.length === 0 ? (
           <p className="text-sm text-muted-foreground">{t("noAccounts")}</p>
         ) : (
           // One block per game: cumulative stats only under AoE IV; LoL and TFT each open their own profile.
           <div className="space-y-5">
-            {mine.length > 0 && (
+            {a.mine.length > 0 && (
               <div className="space-y-1.5">
                 <GameGroup title="Age of Empires IV">
-                  {mine.map((g) => <AccountRow key={`${g.game}-${g.profileId}`} a={g} />)}
+                  {a.mine.map((g) => <AccountRow key={`${g.game}-${g.profileId}`} a={g} />)}
                 </GameGroup>
                 <p className="text-xs text-muted-foreground">{t("publicProfileHelp")}</p>
                 <p className="flex flex-wrap gap-x-5 gap-y-1 text-sm">
@@ -307,7 +303,7 @@ export async function AccountWithDb() {
                 </p>
               </div>
             )}
-            {riotIds.length > 0 && !isPausedGame("tft") && (
+            {riotIds.length > 0 && (
               <GameGroup title="Teamfight Tactics">
                 {riotIds.map((x) => <PlatformRow key={`tft-${x.externalId}`} x={x} soon={!OPEN.tftPlayers} href={OPEN.tftPlayers ? riotLink("tft", x) : undefined} />)}
               </GameGroup>
@@ -330,12 +326,12 @@ export async function AccountWithDb() {
 
       <section className="space-y-3">
         <h2 id="favoris" className="text-2xl font-bold">{t("favorites")}</h2>
-        {favorites.length === 0 ? (
+        {a.favorites.length === 0 ? (
           <p className="flex items-center gap-1.5 text-sm text-muted-foreground">
             <Star className="size-4" /> {t("noFavorites")}
           </p>
         ) : (
-          <div className="divide-y divide-border border-y border-border">{favorites.map((g) => <AccountRow key={`${g.game}-${g.profileId}`} a={g} />)}</div>
+          <div className="divide-y divide-border border-y border-border">{a.favorites.map((g) => <AccountRow key={`${g.game}-${g.profileId}`} a={g} />)}</div>
         )}
         <AddProfile type="favori" placeholder={t("favoritePlaceholder")} />
       </section>
