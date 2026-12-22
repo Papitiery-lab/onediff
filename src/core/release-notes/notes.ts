@@ -19,6 +19,22 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 
 export const NOTES: ReleaseNote[] = [
   {
+    date: "2026-12-22",
+    title: b("AoE IV : un an de conseils de créateurs", "AoE IV: a year of creator tips"),
+    summary: b(
+      "Les conseils vidéo d'AoE IV remontent maintenant à décembre 2025 pour les Rus, le Sultanat de Delhi, Lancastre, les Ottomans et l'Héritage de Zhu Xi.",
+      "AoE IV video tips now go back to December 2025 for Rus, Delhi Sultanate, Lancaster, Ottomans and Zhu Xi's Legacy.",
+    ),
+    groups: [
+      {
+        title: b("Age of Empires IV · conseils", "Age of Empires IV · tips"),
+        items: [
+          b("312 conseils de plus tirés de 55 vidéos de décembre 2025 à juin 2026, relus contre les sous-titres et remis à jour des patchs sortis depuis (coûts, bonus et capacités changés).", "312 more tips from 55 videos between December 2025 and June 2026, checked against the subtitles and brought up to date with the patches released since (changed costs, bonuses and abilities)."),
+        ],
+      },
+    ],
+  },
+  {
     date: "2026-12-20",
     title: b("Une première équipe de location 1DIFF", "A first 1DIFF rental team"),
     summary: b(
