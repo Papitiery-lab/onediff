@@ -1,0 +1,681 @@
+[
+ {
+  "video": "JsGH60_4P5o",
+  "channel": "JadeWarriorAristotle",
+  "kind": "build",
+  "title": "Macédoniens : Hippodrome, château rapide et Riddari",
+  "context": "Macédoniens contre Ottomans, âge I-III, janv. 2026",
+  "steps": [
+   "Envoyer les 6 premiers villageois aux cerfs proches et rallier à l'or ; construire le camp de guerre varangien puis le camp minier",
+   "Rechercher les techniques de survie au moulin",
+   "Avec 3 villageois à l'or, rallier sur les moutons puis 2 au bois : 8 nourriture, 2 bois, 3 or",
+   "Monter à l'âge II avec 4 villageois sur l'Hippodrome impérial et rallier au bois ; les bâtisseurs y vont aussi",
+   "Prendre la double hache et la pioche spécialisée, puis poser une tour sur l'or avec 5 villageois à côté",
+   "Faire seulement 2 cavaliers et harceler avec les éclaireurs",
+   "Construire une forteresse varangienne et l'arsenal varangien, puis passer à environ 13 nourriture, 5 bois, 5 or",
+   "Lancer la Tour de la Corne d'Or vers 8 minutes",
+   "Au château, produire des Riddari à l'Hippodrome et à la forteresse, avec 10 ou 11 villageois à l'or et un monastère"
+  ],
+  "fr": "On mange la nourriture risquée d'abord et on garde moutons et baies pour la montée au château. Deux bâtiments suffisent ensuite pour produire des Riddari sans arrêt.",
+  "en": "You eat the risky food first and save sheep and berries for the climb to Castle Age. Two buildings are then enough to produce Riddari nonstop.",
+  "tags": [
+   "macédoniens",
+   "château rapide",
+   "riddari",
+   "cerfs",
+   "hippodrome impérial"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "JsGH60_4P5o",
+  "channel": "JadeWarriorAristotle",
+  "kind": "tip",
+  "title": "Macédoniens : armure et vie de la cavalerie avant les dégâts",
+  "context": "Macédoniens, âge III, janv. 2026",
+  "steps": [],
+  "fr": "Dès le château, monte au niveau 2 l'armure et la vie de la cavalerie ; les dégâts viennent après. N'améliore pas les cavaliers légers, sauf si l'adversaire joue des archers.",
+  "en": "As soon as you reach Castle Age, take cavalry armor and health to level 2; damage comes later. Do not upgrade horsemen unless the opponent plays archers.",
+  "tags": [
+   "macédoniens",
+   "riddari",
+   "armure",
+   "arsenal varangien"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "JsGH60_4P5o",
+  "channel": "JadeWarriorAristotle",
+  "kind": "reflex",
+  "title": "Riddari au niveau 2 d'armure : plonge sous le forum",
+  "context": "Macédoniens contre Ottomans, âge III, janv. 2026",
+  "steps": [],
+  "fr": "Avec l'armure de niveau 2, les flèches du forum font très peu de dégâts aux Riddari. Si l'adversaire a peu de lanciers, ou des lanciers non améliorés, ignore-les un moment et poursuis les villageois, puis retire les blessés.",
+  "en": "With level 2 armor, Town Center arrows deal very little damage to Riddari. If the opponent has few or unupgraded spearmen, ignore them for a moment and chase villagers, then pull back the wounded.",
+  "tags": [
+   "macédoniens",
+   "riddari",
+   "plongée",
+   "forum",
+   "raid"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "JsGH60_4P5o",
+  "channel": "JadeWarriorAristotle",
+  "kind": "tip",
+  "title": "Camp de guerre varangien : régler les renforts sur Riddari",
+  "context": "Macédoniens, âge III, janv. 2026, à jour du patch 16.2",
+  "steps": [],
+  "fr": "Au château, change l'unité gratuite du camp de guerre varangien : passe du lancier au Riddari. Les pertes remplissent la réserve, et il faut perdre 7 fois le coût de l'unité pour en recevoir une.",
+  "en": "In the Castle Age, change the free unit at the Varangian War Camp from spearman to Riddari. Losses fill the reserve, and you must lose 7 times the unit's cost to receive one.",
+  "tags": [
+   "macédoniens",
+   "camp de guerre varangien",
+   "renforts",
+   "riddari"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "JsGH60_4P5o",
+  "channel": "JadeWarriorAristotle",
+  "kind": "reflex",
+  "title": "Cavalier champion sorti : attaque groupé",
+  "context": "Macédoniens, âge II-III, janv. 2026",
+  "steps": [],
+  "fr": "Le cavalier champion de l'Hippodrome ajoute 2 dégâts à la cavalerie proche. Garde tes cavaliers et éclaireurs autour de lui : le groupe peut tuer un chevalier isolé, prendre des villageois et gêner la collecte des reliques.",
+  "en": "The Hippodrome's champion horseman adds 2 damage to nearby cavalry. Keep your horsemen and scouts around it: the group can kill a lone knight, pick off villagers and disrupt relic gathering.",
+  "tags": [
+   "macédoniens",
+   "champion",
+   "cavaliers",
+   "reliques",
+   "harcèlement"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "JsGH60_4P5o",
+  "channel": "JadeWarriorAristotle",
+  "kind": "counter",
+  "title": "Macédoniens contre les chevaliers précoces des Rus",
+  "context": "Macédoniens contre Rus, âge II-III, janv. 2026, à jour du patch 15.3",
+  "steps": [
+   "Repérer le Kremlin et l'écurie : quelques chevaliers viendront distraire pendant une montée au château",
+   "Ramener les cavaliers en défense et faire seulement 1 ou 2 lanciers pour éloigner le chevalier",
+   "Encercler et concentrer les coups sur un chevalier isolé, près du cavalier champion",
+   "Poser la Tour de la Corne d'Or sur les ressources exposées, cerfs et baies",
+   "Au château, améliorer la vie et l'armure de la cavalerie et prendre le combat Riddari contre chevaliers",
+   "Une fois ses chevaliers tombés, plonger sous le forum"
+  ],
+  "fr": "Inutile de trop investir en lanciers : les Rus cherchent surtout à te retarder. À l'âge III, les Riddari attaquent plus vite que les chevaliers et profitent du bonus de dégâts du cavalier champion.",
+  "en": "There is no need to over-invest in spearmen: the Rus mostly want to delay you. In the Castle Age, Riddari attack faster than knights and benefit from the champion horseman's damage bonus.",
+  "tags": [
+   "macédoniens",
+   "rus",
+   "chevaliers",
+   "riddari",
+   "kremlin"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "JsGH60_4P5o",
+  "channel": "JadeWarriorAristotle",
+  "kind": "counter",
+  "title": "Macédoniens contre Sengoku : gardes varangiennes avant les Riddari",
+  "context": "Macédoniens contre Daimyo Sengoku, âge II-III, janv. 2026",
+  "steps": [
+   "Si l'adversaire aligne beaucoup de lanciers, ne pas partir directement en Riddari",
+   "Produire des gardes varangiennes, avec les arbalétriers de la Corne d'Or et quelques Riddari pour la mobilité",
+   "Prendre tôt l'armure de mêlée de l'infanterie",
+   "Attaquer au moment où il arrive au château, avant que ses samouraïs montés soient nombreux",
+   "Mettre les gardes face aux lanciers et utiliser les Riddari sur les samouraïs montés puis la ligne arrière",
+   "Revenir aux Riddari quand il reste très peu de lanciers, et ajouter des archers varangiens"
+  ],
+  "fr": "Contre une masse de lanciers, les gardes ouvrent le passage. Une fois les lanciers réduits, les Riddari redeviennent le meilleur choix.",
+  "en": "Against massed spearmen, the guards open the way. Once spearmen are thinned out, Riddari become the best choice again.",
+  "tags": [
+   "macédoniens",
+   "sengoku",
+   "garde varangienne",
+   "riddari",
+   "lanciers"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "JsGH60_4P5o",
+  "channel": "JadeWarriorAristotle",
+  "kind": "tip",
+  "title": "Où poser la Tour de la Corne d'Or",
+  "context": "Macédoniens, âge II-III, janv. 2026",
+  "steps": [],
+  "fr": "Choisis un point qui couvre plusieurs ressources durables, par exemple pierre, or et lisière de bois, avec les cerfs à portée de repli. Évite de la centrer sur un or presque épuisé.",
+  "en": "Pick a spot that covers several lasting resources, for example stone, gold and a woodline, with deer close enough to retreat from. Avoid centering it on a nearly empty gold vein.",
+  "tags": [
+   "macédoniens",
+   "tour de la corne d'or",
+   "placement",
+   "or"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "HXHCrNV7_Qo",
+  "channel": "TEAMTRIANGLE",
+  "kind": "build",
+  "title": "Macédoniens : gardes varangiennes avec les cerfs",
+  "context": "Macédoniens, Général, âge I-II, janv. 2026, à jour des patchs 15.3 et 17.0",
+  "steps": [
+   "Les 2 premiers villageois vont à l'or et construisent le camp de guerre varangien ; rallier ensuite à la nourriture",
+   "Bâtir l'Hippodrome impérial avec 4 villageois, en laisser 5 à la nourriture et rallier au bois jusqu'à 8",
+   "Âge II : cavaliers, arsenal varangien contre le camp minier, brouette dès que possible",
+   "Poser la première forteresse varangienne à l'avant, près des cerfs, et y envoyer 5 villageois",
+   "Prendre l'armure de mêlée de l'infanterie, niveau 1 puis 2, sans autre dépense d'argent",
+   "Ajouter 3 ou 4 villageois à l'or pendant la 2e et la 3e forteresse",
+   "À la 3e forteresse, garder 3 villageois au bois et 8 à l'or : assez pour 3 gardes à la fois",
+   "Attaquer à fond dès que le +2 d'armure et le champion Riddari sont là, avec les pierres runiques"
+  ],
+  "fr": "Version plus rentable du plan débutant : les cerfs remplacent les baies et la forteresse avancée les protège. L'attaque part quand l'armure +2 est prête et que l'adversaire est encore à l'âge II.",
+  "en": "A more efficient version of the beginner plan: deer replace berries and the forward stronghold protects them. The attack starts when +2 armor is ready and the opponent is still in the Feudal Age.",
+  "tags": [
+   "macédoniens",
+   "garde varangienne",
+   "cerfs",
+   "forteresse varangienne",
+   "all-in"
+  ],
+  "level": "low",
+  "verif": "corrige"
+ },
+ {
+  "video": "HXHCrNV7_Qo",
+  "channel": "TEAMTRIANGLE",
+  "kind": "counter",
+  "title": "Macédoniens contre les civilisations à chevaliers précoces",
+  "context": "Macédoniens contre Français, Rus ou Jeanne d'Arc, âge II, janv. 2026",
+  "steps": [
+   "Abandonner les gardes varangiennes : les chevaliers les battent facilement à l'âge II",
+   "Laisser seulement 2 villageois à l'or et mettre le reste sur la nourriture et le bois",
+   "Produire sans arrêt des cavaliers et des lanciers",
+   "Garder les lanciers groupés : chaque unité varangienne proche accélère leurs attaques",
+   "Rester près des champions et dépenser l'argent en armure de cavalerie et d'infanterie si l'âge II dure",
+   "Ne pas plonger dans sa base avec des lanciers ; prendre de bons combats, puis finir au bélier ou monter au château pour les Riddari"
+  ],
+  "fr": "Face aux chevaliers précoces, on garde l'Hippodrome mais on change d'armée : cavaliers et lanciers groupés. Les Riddari reprennent la main à l'âge III.",
+  "en": "Against early knights you keep the Hippodrome but change army: horsemen and grouped spearmen. Riddari take over in the Castle Age.",
+  "tags": [
+   "macédoniens",
+   "français",
+   "rus",
+   "lanciers",
+   "cavaliers",
+   "chevaliers"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "HXHCrNV7_Qo",
+  "channel": "TEAMTRIANGLE",
+  "kind": "tip",
+  "title": "Macédoniens : comment fonctionne l'argent",
+  "context": "Macédoniens, Général, janv. 2026",
+  "steps": [],
+  "fr": "Chaque dépôt d'or ou de pierre rapporte aussi 40 % de sa valeur en argent. Un arsenal varangien posé contre le camp minier redonne en plus 12 % par minute de l'argent déposé là. Refais un arsenal à chaque nouvelle mine.",
+  "en": "Each gold or stone drop-off also gives 40% of its value in silver. A Varangian Arsenal next to the mining camp also returns 12% per minute of the silver deposited there. Build a new arsenal at each new mine.",
+  "tags": [
+   "macédoniens",
+   "argent",
+   "arsenal varangien",
+   "camp minier"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "HXHCrNV7_Qo",
+  "channel": "TEAMTRIANGLE",
+  "kind": "reflex",
+  "title": "Macédoniens sous pression : 50 pierre pour armer les forteresses",
+  "context": "Macédoniens, âge II, janv. 2026",
+  "steps": [],
+  "fr": "Si tu crains une contre-attaque, envoie 4 villageois miner la pierre pour un seul trajet (5 sans la brouette). Avec 50 pierre et 100 or, toutes tes forteresses varangiennes, présentes et futures, tirent des flèches. Renvoie bien les villageois au travail ensuite.",
+  "en": "If you fear a counterattack, send 4 villagers to mine stone for a single trip (5 without Wheelbarrow). For 50 stone and 100 gold, all your Varangian Strongholds, current and future, shoot arrows. Then send the villagers back to work.",
+  "tags": [
+   "macédoniens",
+   "forteresse varangienne",
+   "pierre",
+   "défense"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "HXHCrNV7_Qo",
+  "channel": "TEAMTRIANGLE",
+  "kind": "plan",
+  "title": "Macédoniens : passer de l'attaque féodale au château",
+  "context": "Macédoniens, âge II-III, janv. 2026, à jour du patch 15.3",
+  "steps": [
+   "Arrêter la production de gardes varangiennes et laisser monter la nourriture et l'or jusqu'à 1 200 et 600",
+   "Bâtir la Tour de la Corne d'Or à un endroit défensif qui protège l'or ou la nourriture",
+   "Améliorer les gardes varangiennes si elles sont encore nombreuses",
+   "Produire des Riddari à l'Hippodrome et dans les forteresses déjà construites, sans nouveau bâtiment",
+   "Dépenser l'argent dans l'armure de cavalerie, puis dans la technologie qui renforce gardes et Riddari",
+   "Garder le cavalier champion près des Riddari : il ajoute 2 dégâts à la cavalerie proche"
+  ],
+  "fr": "L'économie du plan féodal est déjà sur la nourriture et l'or, donc la transition est naturelle. Les forteresses produisent directement les Riddari.",
+  "en": "The Feudal plan's economy is already on food and gold, so the transition is natural. The strongholds produce Riddari directly.",
+  "tags": [
+   "macédoniens",
+   "transition",
+   "riddari",
+   "tour de la corne d'or",
+   "château"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "HXHCrNV7_Qo",
+  "channel": "TEAMTRIANGLE",
+  "kind": "reflex",
+  "title": "Adversaire replié à l'âge II : brûle ses tours avec l'éclaireur champion",
+  "context": "Macédoniens, âge II, janv. 2026",
+  "steps": [],
+  "fr": "L'éclaireur champion de l'Hippodrome augmente les dégâts de torche des unités proches. Si l'adversaire se cache derrière ses tours ou ses bâtiments militaires, amène-le avec tes gardes varangiennes et brûle-les.",
+  "en": "The Hippodrome's champion scout raises the torch damage of nearby units. If the opponent hides behind towers or military buildings, bring it along with your Varangian Guards and burn them.",
+  "tags": [
+   "macédoniens",
+   "champion",
+   "torche",
+   "garde varangienne"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "l0RO2uMz6PI",
+  "channel": "Jeando Gaming",
+  "kind": "plan",
+  "title": "Macédoniens : choisir entre plein âge II et château rapide",
+  "context": "Macédoniens, Général, mars 2026",
+  "steps": [
+   "Observer si l'adversaire veut se battre à l'âge II",
+   "S'il est agressif, jouer à fond l'âge II",
+   "S'il joue un double forum ou monte lui aussi au château, partir en château rapide",
+   "Tenir le début : la civilisation met un peu de temps à se lancer"
+  ],
+  "fr": "Les Macédoniens ont deux bons plans : le combat complet à l'âge II contre un joueur agressif, ou le château rapide contre un joueur gourmand. Le début est lent, la suite fait très mal.",
+  "en": "Macedonians have two good plans: a full Feudal fight against an aggressive player, or Fast Castle against a greedy one. The start is slow, but what follows hits very hard.",
+  "tags": [
+   "macédoniens",
+   "plan de jeu",
+   "château rapide",
+   "âge ii"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "l0RO2uMz6PI",
+  "channel": "Jeando Gaming",
+  "kind": "counter",
+  "title": "Macédoniens contre la pression mongole",
+  "context": "Macédoniens contre Mongols, âge I-III, mars 2026 (partiel), à jour du patch 16.2",
+  "steps": [
+   "Prévoir un rush de tour et repérer le villageois adverse tôt",
+   "Poser un avant-poste, puis fermer les accès avec un mur court",
+   "Contre les lanciers et les archers, produire des hommes d'armes et prendre leurs armures avant de se battre",
+   "Mettre devant, pour encaisser, le champion qui se soigne (soin plus lent qu'avant)",
+   "Pousser avec les hommes d'armes pour occuper le Mongol chez lui pendant la montée au château",
+   "Placer la Tour de la Corne d'Or sur l'or, puis ajouter la cavalerie lourde et finir avec des béliers"
+  ],
+  "fr": "Dans cette partie gagnée, un mur court et des hommes d'armes ont permis de passer le début contre les Mongols, puis la pression en avant a couvert la montée à l'âge III.",
+  "en": "In this won game, a short wall and men-at-arms got through the early game against Mongols, then forward pressure covered the climb to the Castle Age.",
+  "tags": [
+   "macédoniens",
+   "mongols",
+   "homme d'armes",
+   "mur",
+   "tour de la corne d'or"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "l0RO2uMz6PI",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Ne pas envoyer ses renforts un par un",
+  "context": "Macédoniens contre Mongols, âge III, mars 2026",
+  "steps": [],
+  "fr": "Après un bon combat, arrête d'alimenter le front unité par unité. Regroupe, prends les améliorations et les reliques, puis repars avec une vraie armée.",
+  "en": "After a good fight, stop feeding the front one unit at a time. Regroup, take upgrades and relics, then move out again with a real army.",
+  "tags": [
+   "renforts",
+   "regroupement",
+   "macédoniens",
+   "reliques"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "IZjuIbpXo64",
+  "channel": "Clumsy Goldfish",
+  "kind": "plan",
+  "title": "Mongols : couper les baies byzantines avec une tour",
+  "context": "Mongols contre Byzantins, âge I-II, janv. 2026 (Relic River)",
+  "steps": [
+   "Manger les cerfs tôt et mettre 3 villageois au bois pour la tour",
+   "Envoyer 5 lanciers accompagner le villageois bâtisseur",
+   "Poser la tour à portée des baies, mais hors de portée du forum",
+   "Laisser les lanciers près de la tour : s'ils partent, elle se fait brûler",
+   "À l'âge II, prendre une écurie pour les keshigs, puis des archers contre une base murée",
+   "Garder la pression : une pause laisse le Byzantin monter au château"
+  ],
+  "fr": "Priver les Byzantins de leurs baies ralentit leurs mercenaires. Dans cette partie, le plan a fonctionné au début, mais la distance et le relâchement de la pression ont fini par coûter la victoire.",
+  "en": "Denying Byzantine berries slows their mercenaries. In this game the plan worked at first, but the distance and the loss of pressure eventually cost the win.",
+  "tags": [
+   "mongols",
+   "byzantins",
+   "rush de tour",
+   "baies",
+   "lanciers"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "IZjuIbpXo64",
+  "channel": "Clumsy Goldfish",
+  "kind": "tip",
+  "title": "Mongols contre Byzantins : escorter la prise des reliques",
+  "context": "Mongols contre Byzantins, âge III, janv. 2026 (Relic River)",
+  "steps": [],
+  "fr": "Si le Byzantin arrive au château avec une grosse armée, il prend toutes les reliques et le retard devient presque impossible à rattraper. Surveille ton moine jusqu'au ramassage et attaque les siens.",
+  "en": "If the Byzantine player reaches the Castle Age with a big army, they take every relic and the gap becomes almost impossible to close. Watch your monk until the pickup and attack theirs.",
+  "tags": [
+   "mongols",
+   "byzantins",
+   "reliques",
+   "moine"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "IZjuIbpXo64",
+  "channel": "Clumsy Goldfish",
+  "kind": "reflex",
+  "title": "Toute l'armée ennemie est loin de sa base : frappe tout de suite",
+  "context": "Mongols contre Byzantins, âge III, janv. 2026",
+  "steps": [],
+  "fr": "Quand tu es derrière et que l'armée adverse est au bout de la carte, lance ton attaque aux béliers à ce moment-là. Attendre quelques instants de plus lui laisse le temps de revenir, et l'occasion disparaît.",
+  "en": "When you are behind and the enemy army is across the map, launch your ram attack right then. Waiting a little longer gives it time to return, and the chance is gone.",
+  "tags": [
+   "béliers",
+   "all-in",
+   "timing",
+   "mongols"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "IZjuIbpXo64",
+  "channel": "Clumsy Goldfish",
+  "kind": "counter",
+  "title": "Mongols contre Macédoniens : harceler l'or dès l'âge sombre",
+  "context": "Mongols contre Macédoniens, âge I-II, janv. 2026 (partiel, partie perdue)",
+  "steps": [
+   "Sortir des cavaliers à l'âge sombre pour tuer des villageois isolés et brûler un bâtiment si possible",
+   "Couper d'abord son or, puis ses sources de nourriture",
+   "Repérer le monument : l'Hippodrome annonce des cavaliers et il faudra des lanciers renforcés",
+   "Protéger son propre or, première cible de la riposte",
+   "Produire des keshigs contre les cavaliers et empêcher la montée au château"
+  ],
+  "fr": "L'attaque précoce force le Macédonien à passer aux fermes, mais elle ne suffit pas seule. Il manquait les lanciers renforcés et de l'or pour les keshigs avant l'arrivée des gardes varangiennes améliorées.",
+  "en": "The early attack forces the Macedonian player into farms, but it is not enough alone. Hardened spearmen and gold for keshigs were missing before upgraded Varangian Guards arrived.",
+  "tags": [
+   "mongols",
+   "macédoniens",
+   "cavaliers",
+   "keshig",
+   "or"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "IZjuIbpXo64",
+  "channel": "Clumsy Goldfish",
+  "kind": "tip",
+  "title": "Les keshigs féodaux ne battent pas les gardes varangiennes améliorées",
+  "context": "Mongols contre Macédoniens, âge II-III, janv. 2026",
+  "steps": [],
+  "fr": "Charger puis reculer avec des keshigs marche contre la plupart des hommes d'armes, pas contre les gardes varangiennes : au château, 5 d'armure de mêlée sans amélioration et 7 avec. Il faut faire la différence avant que ces améliorations arrivent.",
+  "en": "Charging and backing off with keshigs works against most men-at-arms, but not Varangian Guards: in the Castle Age, 5 melee armor unupgraded and 7 with upgrades. You must make the difference before those upgrades arrive.",
+  "tags": [
+   "mongols",
+   "keshig",
+   "garde varangienne",
+   "macédoniens"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "IZjuIbpXo64",
+  "channel": "Clumsy Goldfish",
+  "kind": "counter",
+  "title": "Mongols contre l'aile militaire abbasside",
+  "context": "Mongols contre Abbassides, âge I-II, janv. 2026 (Dry Arabia)",
+  "steps": [
+   "Faire des cavaliers à l'âge sombre et viser la pierre, puis l'or, pour tuer un villageois",
+   "Si l'aile militaire arrive avec des lanciers, s'attendre à une attaque sur l'ovoo et défendre avec des keshigs",
+   "Passer aux mangudaïs et intercepter les renforts pour isoler son armée",
+   "Quand il ajoute des cavaliers, ajouter des keshigs",
+   "Prendre flèches d'acier et rivets en priorité, puis avancer les pierres à cerfs pour être plus rapide que ses cavaliers",
+   "Frapper la ligne de bois et surveiller ses cerfs : sans nourriture, il doit sortir"
+  ],
+  "fr": "Une ouverture abbasside à un seul forum avec des lanciers manque de mobilité face aux mangudaïs. En tuant les renforts un par un, on finit par pouvoir prendre le combat direct.",
+  "en": "A one Town Center Abbasid opening with spearmen lacks mobility against mangudai. Killing reinforcements one by one eventually lets you take the direct fight.",
+  "tags": [
+   "mongols",
+   "abbassides",
+   "mangudaï",
+   "keshig",
+   "ovoo",
+   "pierres à cerfs"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "IZjuIbpXo64",
+  "channel": "Clumsy Goldfish",
+  "kind": "reflex",
+  "title": "Ayyoubides murés et rapides : ne joue pas trois ports",
+  "context": "Mongols contre Ayyoubides, âge I-III, janv. 2026 (Ancient Spires)",
+  "steps": [],
+  "fr": "Sur une carte mixte, un Ayyoubide qui se mure peut sortir très vite des pillards du désert et prendre les reliques derrière. Trois ports sans armée sont trop gourmands : attaque tôt ou garde de quoi défendre et disputer les reliques.",
+  "en": "On a hybrid map, an Ayyubid player who walls up can field Desert Raiders very quickly and take relics behind them. Three docks without an army is too greedy: attack early or keep enough to defend and contest relics.",
+  "tags": [
+   "mongols",
+   "ayyoubides",
+   "ports",
+   "reliques",
+   "pillards du désert"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "IZjuIbpXo64",
+  "channel": "Clumsy Goldfish",
+  "kind": "tip",
+  "title": "Ramener les moutons plus vite",
+  "context": "Général, janv. 2026",
+  "steps": [],
+  "fr": "Un mouton avance lentement si tu lui demandes d'aller à un point au sol. Envoie-le sur le forum, puis replace-le à la main dessous une fois arrivé.",
+  "en": "A sheep walks slowly when ordered to a spot on the ground. Send it to the Town Center, then place it underneath by hand once it arrives.",
+  "tags": [
+   "moutons",
+   "forum",
+   "économie"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "eNWprcbtp2U",
+  "channel": "Clumsy Goldfish",
+  "kind": "plan",
+  "title": "Mongols : masse de lanciers et site sacré contre les Byzantins",
+  "context": "Mongols contre Byzantins, âge III, janv. 2026 (King of the Hill)",
+  "steps": [
+   "Repérer une armée byzantine de javeliniers et de lanciers, sans archers",
+   "Produire une masse de lanciers : les javelots tirent lentement et n'ont pas de bonus contre eux",
+   "Ajouter des arbalétriers contre les cataphractes",
+   "Tenir le site sacré central sous l'effet du Kurultaï et du réseau de yam",
+   "Placer les keshigs sur la ligne arrière adverse et ajouter des springalds au groupe"
+  ],
+  "fr": "Sur une carte à colline centrale, une boule de lanciers soutenue par des arbalétriers devient très dure à déloger. Le Byzantin aurait dû pousser le centre avant ou raider avec ses cataphractes.",
+  "en": "On a central-hill map, a ball of spearmen backed by crossbows becomes very hard to dislodge. The Byzantine player should have pushed the middle earlier or raided with cataphracts.",
+  "tags": [
+   "mongols",
+   "byzantins",
+   "lanciers",
+   "site sacré",
+   "kurultaï",
+   "javeliniers"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "eNWprcbtp2U",
+  "channel": "Clumsy Goldfish",
+  "kind": "tip",
+  "title": "Mongols contre Byzantins : lanciers et archers avant les mangudaïs",
+  "context": "Mongols contre Byzantins, âge II, janv. 2026 (King of the Hill)",
+  "steps": [],
+  "fr": "Ouvrir avec des mangudaïs contre des javeliniers a gâché le début de cette partie. Commence plutôt directement par des lanciers et des archers.",
+  "en": "Opening with mangudai against javelin throwers spoiled the early game here. Go straight for spearmen and archers instead.",
+  "tags": [
+   "mongols",
+   "byzantins",
+   "mangudaï",
+   "lanciers",
+   "archers"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "eNWprcbtp2U",
+  "channel": "Clumsy Goldfish",
+  "kind": "reflex",
+  "title": "Guerre de lanciers gagnée : ne poursuis pas sous le forum",
+  "context": "Mongols contre Ottomans, âge I, janv. 2026",
+  "steps": [],
+  "fr": "Si tu gagnes l'échange de lanciers au milieu de la carte, ne suis pas l'ennemi jusque sous son forum : il y reprend l'avantage. Finis plutôt les cerfs, ramène les moutons et monte d'âge.",
+  "en": "If you win the spearman trade in the middle of the map, do not follow the enemy under their Town Center, where they regain the advantage. Finish the deer, bring sheep home and age up.",
+  "tags": [
+   "lanciers",
+   "forum",
+   "ottomans",
+   "mongols",
+   "âge sombre"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "eNWprcbtp2U",
+  "channel": "Clumsy Goldfish",
+  "kind": "tip",
+  "title": "Hommes d'armes au château : lancer la forge pendant la montée",
+  "context": "Mongols contre Ottomans, âge II-III, janv. 2026",
+  "steps": [],
+  "fr": "Un passage rapide au château pour des hommes d'armes échoue si les améliorations de forge ne sont pas prêtes. Lance-les pendant la montée, sinon l'adversaire a le temps de sortir arbalétriers et chevaliers.",
+  "en": "A quick Castle Age for men-at-arms fails if blacksmith upgrades are not ready. Start them while aging up, or the opponent has time to field crossbows and knights.",
+  "tags": [
+   "mongols",
+   "homme d'armes",
+   "forge",
+   "château rapide",
+   "ottomans"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "eNWprcbtp2U",
+  "channel": "Clumsy Goldfish",
+  "kind": "counter",
+  "title": "Mongols contre la Horde d'or : priver d'ovoo et d'or",
+  "context": "Mongols contre Horde d'or, âge I-II, janv. 2026 (Cliffside)",
+  "steps": [
+   "Attaquer l'ovoo dès l'âge sombre avec des lanciers",
+   "S'il le protège avec un avant-poste fortifié, poser une tour sur son or et son bois",
+   "Faire patrouiller un lancier sur chaque emplacement probable d'un nouvel ovoo",
+   "Contre sa cavalerie lourde et ses archers, préférer keshigs et lanciers aux mangudaïs",
+   "Prendre les améliorations de mêlée de la forge",
+   "Diviser l'armée et frapper sa ligne de bois pour l'obliger à se séparer"
+  ],
+  "fr": "La Horde d'or doit être ralentie tôt. L'ouverture mangudaïs était une erreur contre archers et cavalerie lourde ; le passage aux keshigs et lanciers, avec des attaques séparées, a renversé la partie.",
+  "en": "The Golden Horde must be slowed early. Opening mangudai was a mistake against archers and heavy cavalry; switching to keshigs and spearmen, with split attacks, turned the game around.",
+  "tags": [
+   "mongols",
+   "horde d'or",
+   "ovoo",
+   "keshig",
+   "lanciers",
+   "tour"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "eNWprcbtp2U",
+  "channel": "Clumsy Goldfish",
+  "kind": "counter",
+  "title": "Mongols contre Macédoniens : rush de lanciers à l'âge sombre",
+  "context": "Mongols contre Macédoniens, âge I-II, janv. 2026 (partie perdue)",
+  "steps": [
+   "Attaquer avec des lanciers à l'âge sombre, quand le Macédonien est le plus fragile",
+   "Se retirer dès que ses tours ont des meurtrières",
+   "Installer un ovoo avancé entouré d'écuries pour doubler la production de keshigs",
+   "Dépenser la pierre au lieu de la garder en réserve",
+   "Chercher la fin avant que les gardes varangiennes améliorées soient nombreuses"
+  ],
+  "fr": "Le rush met vraiment le Macédonien en danger, mais il faut enchaîner. Sans double production de keshigs, les gardes varangiennes reprennent l'avantage, car elles coûtent moins cher et résistent mieux.",
+  "en": "The rush puts the Macedonian player in real danger, but it needs a follow-up. Without doubled keshig production, Varangian Guards take over, since they are cheaper and tougher.",
+  "tags": [
+   "mongols",
+   "macédoniens",
+   "lanciers",
+   "keshig",
+   "ovoo",
+   "garde varangienne"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ }
+]

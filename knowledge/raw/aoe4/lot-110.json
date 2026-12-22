@@ -1,0 +1,471 @@
+[
+ {
+  "video": "ZgfxZX8cb1Y",
+  "channel": "TEAMTRIANGLE",
+  "kind": "tip",
+  "title": "Ne pas laisser de production en file avant de changer d'âge",
+  "context": "Horde d'or, tous âges, janv. 2026",
+  "steps": [],
+  "fr": "Une paire de villageois en trop dans la file retarde la montée. Un Torguud en file dans la tente dorée la bloque aussi : le passage d'âge attend qu'il sorte.",
+  "en": "An extra pair of villagers in the queue delays the age-up. A Torguud queued in the Golden Tent also blocks it: the age-up waits until it is done.",
+  "tags": [
+   "horde d'or",
+   "file de production",
+   "torguud",
+   "tente dorée"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "ZgfxZX8cb1Y",
+  "channel": "TEAMTRIANGLE",
+  "kind": "counter",
+  "title": "Horde d'or contre chevaliers d'âge II : caserne d'abord",
+  "context": "Horde d'or contre Français ou Jeanne d'Arc, âge II, janv. 2026",
+  "steps": [
+   "Ouvrir avec une caserne au lieu d'un stand de tir",
+   "Produire des lanciers en plus du Khan et des Torguuds",
+   "S'en tenir là si l'adversaire ne fait que des chevaliers",
+   "Ajouter une écurie et des Keshiks s'il produit beaucoup d'archers",
+   "Resserrer la nourriture à la base et convertir le bois en trop en enclos à bétail",
+   "À l'âge III, jouer plutôt lanciers et arbalétriers"
+  ],
+  "fr": "Les lanciers et les Torguuds tiennent face aux chevaliers, et les Keshiks ne deviennent utiles que contre ses archers. Une économie compacte limite les raids.",
+  "en": "Spearmen and Torguuds hold against knights, and Keshiks only become useful against their archers. A compact economy limits raids.",
+  "tags": [
+   "horde d'or",
+   "français",
+   "jeanne d'arc",
+   "chevalier",
+   "lancier",
+   "torguud"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "ZgfxZX8cb1Y",
+  "channel": "TEAMTRIANGLE",
+  "kind": "counter",
+  "title": "Rush d'âge I contre la Horde d'or : caserne et Kharash",
+  "context": "Horde d'or, âge I, janv. 2026",
+  "steps": [
+   "Envoyer tôt l'éclaireur et le faucon chez l'adversaire pour voir une caserne ou du bois coupé",
+   "Laisser au moins quatre villageois à la nourriture et mettre les autres au bois",
+   "À 150 bois, faire une caserne ; une tour ne convient que si elle couvre l'or et la pierre",
+   "Garder deux villageois au bois et produire surtout des lanciers, avec quelques Kharash",
+   "Repousser l'adversaire sans perdre d'unités, puis aller à l'or avec plus de villageois que d'habitude"
+  ],
+  "fr": "Perdre l'ovoo et l'accès à l'or est très grave pour cette civ. L'avantage du défenseur et la production par deux permettent de rattraper un léger retard.",
+  "en": "Losing the ovoo and gold access is very bad for this civ. Defender's advantage and paired production make up for a small delay.",
+  "tags": [
+   "horde d'or",
+   "rush âge I",
+   "caserne",
+   "kharash",
+   "lancier"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "ZgfxZX8cb1Y",
+  "channel": "TEAMTRIANGLE",
+  "kind": "tip",
+  "title": "Tente dorée : toujours près du centre-ville",
+  "context": "Horde d'or, âge I, janv. 2026, à jour du patch 17.0",
+  "steps": [],
+  "fr": "Construis la tente dorée à côté du centre-ville. Plus loin, elle peut se faire brûler pendant un rush d'âge I, ce qui te retarde.",
+  "en": "Build the Golden Tent next to the town center. Further away it can be torched during a Dark Age rush, which delays you.",
+  "tags": [
+   "horde d'or",
+   "tente dorée",
+   "placement",
+   "rush âge I"
+  ],
+  "level": "low",
+  "verif": "corrige"
+ },
+ {
+  "video": "ZgfxZX8cb1Y",
+  "channel": "TEAMTRIANGLE",
+  "kind": "tip",
+  "title": "Garder la pierre pour les renforts de la caserne",
+  "context": "Horde d'or, âge III-IV, janv. 2026",
+  "steps": [],
+  "fr": "La première grosse dépense de pierre devrait être les renforts, de préférence à la caserne : trois unités pour le prix et le temps de deux. L'amélioration des ovoos est aussi à prendre, car elle ne coûte pas de pierre ; les édits payants viennent après.",
+  "en": "The first big stone purchase should be reinforcements, preferably at the barracks: three units for the price and time of two. The ovoo upgrade is also worth it since it costs no stone; paid edicts come later.",
+  "tags": [
+   "horde d'or",
+   "renforts",
+   "caserne",
+   "ovoo",
+   "pierre"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "ZgfxZX8cb1Y",
+  "channel": "TEAMTRIANGLE",
+  "kind": "tip",
+  "title": "Édits : laisser la production, passer en défense sous attaque",
+  "context": "Horde d'or, tous âges, janv. 2026",
+  "steps": [],
+  "fr": "L'édit de production, actif au départ, convient presque toute la partie si tes bâtiments militaires sont autour d'une tour. Passe à l'édit défensif quand on t'attaque sous une tour, puis pense à revenir en arrière.",
+  "en": "The production edict, active by default, fits almost the whole game if your military buildings sit around a tower. Switch to the defensive edict when attacked near a tower, then remember to switch back.",
+  "tags": [
+   "horde d'or",
+   "édit de production",
+   "édit défensif",
+   "avant-poste fortifié"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "ZgfxZX8cb1Y",
+  "channel": "TEAMTRIANGLE",
+  "kind": "plan",
+  "title": "Horde d'or : survivre d'abord, submerger ensuite",
+  "context": "Horde d'or, âge II-IV, janv. 2026",
+  "steps": [
+   "Jouer vraiment l'âge II avec Torguuds et archers au lieu de le sauter",
+   "Ne pas économiser toute la pierre pour les renforts : sans Torguuds, l'armée est trop faible",
+   "Passer l'âge III quand l'adversaire est en retard ou peu actif",
+   "Attaquer tôt à l'âge III avec les unités renforcées",
+   "Prendre les renforts, puis remplacer sans cesse les pertes"
+  ],
+  "fr": "Les unités ne sont pas très fortes une par une ; la force vient du nombre et de la vitesse de remplacement. Monter trop vite ou trop tard sont les deux façons habituelles de perdre.",
+  "en": "Units are not that strong one by one; the strength is in numbers and replacement speed. Aging up too fast or too late are the two usual ways to lose.",
+  "tags": [
+   "horde d'or",
+   "masse",
+   "renforts",
+   "torguud"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "ZgfxZX8cb1Y",
+  "channel": "TEAMTRIANGLE",
+  "kind": "tip",
+  "title": "Fermer la base avec des murs",
+  "context": "Horde d'or, âge II, janv. 2026",
+  "steps": [],
+  "fr": "Contrairement aux Mongols, la Horde d'or peut construire des murs. Ferme les passages étroits et mets une tour fortifiée sur la zone trop ouverte.",
+  "en": "Unlike the Mongols, the Golden Horde can build walls. Close the narrow gaps and put a fortified outpost on the side that is too open.",
+  "tags": [
+   "horde d'or",
+   "mur",
+   "défense"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "To-R7Az1oe8",
+  "channel": "DeMu",
+  "kind": "plan",
+  "title": "Contre la Horde d'or : gêner à l'âge II avant de monter",
+  "context": "Ayyoubides contre Horde d'or, âge II, avr. 2026 (partiel)",
+  "steps": [
+   "Éviter le château rapide sans unités, facile à harceler pour la Horde d'or",
+   "Mettre une petite pression, sans chercher à finir la partie",
+   "Miner l'or derrière cette pression et passer l'âge III"
+  ],
+  "fr": "Plus l'âge II dure, plus la Horde d'or devient dangereuse, mais un château rapide sans armée se fait bousculer. L'idée, donnée avant la partie, est de lui compliquer la vie juste assez pour monter.",
+  "en": "The longer Feudal lasts, the scarier the Golden Horde gets, but a fast castle with no army gets bullied. The idea, given before the game, is to make its life hard just long enough to age up.",
+  "tags": [
+   "ayyoubides",
+   "horde d'or",
+   "tempo",
+   "âge III"
+  ],
+  "level": "mid",
+  "verif": "douteux"
+ },
+ {
+  "video": "To-R7Az1oe8",
+  "channel": "DeMu",
+  "kind": "tip",
+  "title": "Production avancée : attaquer depuis le bon côté",
+  "context": "Horde d'or contre Horde d'or, âge II, avr. 2026",
+  "steps": [],
+  "fr": "Placer ses bâtiments militaires sur le flanc tourné vers l'adversaire, près d'une ressource à protéger, permet de défendre et de lancer ses attaques depuis le même endroit.",
+  "en": "Placing military buildings on the flank facing the opponent, near a resource to protect, lets you defend and launch attacks from the same spot.",
+  "tags": [
+   "horde d'or",
+   "placement",
+   "production"
+  ],
+  "level": "mid",
+  "verif": "douteux"
+ },
+ {
+  "video": "Aluh03DfMG0",
+  "channel": "PalissadedeRuon",
+  "kind": "counter",
+  "title": "Horde d'or contre un rush d'école militaire ottomane",
+  "context": "Horde d'or contre Ottomans, âge I-II, mars 2026",
+  "steps": [
+   "Reculer de l'or au lieu de se battre quand les premiers lanciers arrivent",
+   "Poser une tour fortifiée pour reprendre l'or",
+   "Monter avec Khan et Torguuds et sortir des archers contre les lanciers",
+   "Attirer les lanciers avec l'éclaireur et les Torguuds",
+   "Faire passer Batu Khan derrière pour tuer les villageois qui construisent sa tour"
+  ],
+  "fr": "La pierre s'accumule toute seule grâce à l'ovoo, donc on peut céder l'or un moment. La riposte à l'âge II empêche ensuite l'adversaire de poser sa tour et de miner la pierre.",
+  "en": "Stone builds up on its own from the ovoo, so you can give up gold for a while. The Feudal counterattack then stops the opponent from placing a tower and mining stone.",
+  "tags": [
+   "horde d'or",
+   "ottomans",
+   "école militaire",
+   "archer",
+   "batu khan"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Aluh03DfMG0",
+  "channel": "PalissadedeRuon",
+  "kind": "build",
+  "title": "Horde d'or : cavaliers dès l'âge I",
+  "context": "Horde d'or, âge I, mars 2026",
+  "steps": [
+   "Construire une écurie à la place de l'ovoo, car le bois ne paie pas les deux",
+   "Construire la tente dorée, qui ne coûte que de l'or",
+   "Couper un arbre pour payer à la fois les premiers cavaliers et la ger de l'or",
+   "Forcer un dépôt de nourriture et lancer deux cavaliers",
+   "Garder l'éclaireur près d'eux, car ils voient très peu",
+   "Une fois l'agression partie, mettre plusieurs villageois à l'or, puis rentrer et monter"
+  ],
+  "fr": "Deux cavaliers rapides tuent des villageois isolés et retardent l'or ou un port. Le prix est réel : la nourriture est très juste et il n'y a pas de pierre pour l'âge II.",
+  "en": "Two fast horsemen kill isolated villagers and delay gold or a dock. The price is real: food is very tight and there is no stone for Feudal.",
+  "tags": [
+   "horde d'or",
+   "cavalier",
+   "écurie",
+   "rush âge I"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Aluh03DfMG0",
+  "channel": "PalissadedeRuon",
+  "kind": "tip",
+  "title": "Sans ovoo, ne pas monter avec Khan et Torguuds",
+  "context": "Horde d'or, âge I-II, mars 2026",
+  "steps": [],
+  "fr": "Si tu as ouvert avec une écurie, tu n'as pas de pierre, donc ni Khan ni Torguuds en arrivant à l'âge II. Pose un ovoo avant la montée ou prends l'autre choix d'âge.",
+  "en": "If you opened with a stable you have no stone, so neither Khan nor Torguuds when you reach Feudal. Place an ovoo before aging up or take the other age-up option.",
+  "tags": [
+   "horde d'or",
+   "ovoo",
+   "khan et torguuds",
+   "erreur"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Aluh03DfMG0",
+  "channel": "PalissadedeRuon",
+  "kind": "counter",
+  "title": "Port adverse mal placé : le brûler à l'âge I",
+  "context": "Horde d'or contre Ottomans, carte avec lac, âge I, mars 2026",
+  "steps": [
+   "Ouvrir écurie et sortir deux cavaliers",
+   "Tuer les villageois qui pêchent ou construisent près du port",
+   "Brûler le port quand il est loin du centre-ville",
+   "Reculer dès que les lanciers sortent",
+   "Poser son propre port et sortir une jonque pour continuer sur l'eau"
+  ],
+  "fr": "Un port hors de portée du centre-ville ne survit pas à deux cavaliers si l'adversaire n'a pas de lancier. La jonque prend le relais une fois les lances arrivées.",
+  "en": "A dock out of town center range does not survive two horsemen if the opponent has no spearman. The junk takes over once the spears arrive.",
+  "tags": [
+   "horde d'or",
+   "ottomans",
+   "port",
+   "cavalier",
+   "jonque"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Aluh03DfMG0",
+  "channel": "PalissadedeRuon",
+  "kind": "counter",
+  "title": "Empêcher la barbacane chinoise avec des cavaliers",
+  "context": "Horde d'or contre Chinois, âge I, mars 2026",
+  "steps": [
+   "Chercher l'or adverse à partir de la position des baies et du centre-ville",
+   "Charger les villageois qui construisent la barbacane avant qu'elle soit finie",
+   "Viser un constructeur après l'autre pour vider le chantier",
+   "Reculer si les villageois passent sous le tir du centre-ville"
+  ],
+  "fr": "Une barbacane finie arrête l'agression, donc le chantier est la cible. Échanger un cavalier contre deux villageois reste un bon échange.",
+  "en": "A finished barbican ends the aggression, so the construction site is the target. Trading one horseman for two villagers is still a good trade.",
+  "tags": [
+   "horde d'or",
+   "chinois",
+   "barbacane",
+   "cavalier",
+   "villageois"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Aluh03DfMG0",
+  "channel": "PalissadedeRuon",
+  "kind": "plan",
+  "title": "Horde d'or contre Chinois : Keshiks en plusieurs groupes",
+  "context": "Horde d'or contre Chinois, âge II, mars 2026",
+  "steps": [
+   "Prendre les cerfs et le sanglier pendant que l'adversaire défend",
+   "Produire des Keshiks, avec l'écurie près d'une tour pour accélérer",
+   "Former deux ou trois groupes et frapper des endroits différents",
+   "Occuper les lanciers avec un groupe pendant qu'un autre tue les villageois",
+   "Brûler le village pour freiner la production de lanciers",
+   "Ne prendre le combat contre les lanciers qu'en nette supériorité"
+  ],
+  "fr": "Même des lanciers ne peuvent pas être partout à la fois. La méthode demande une bonne micro et une production de villageois continue, et une masse de lanciers reste dangereuse.",
+  "en": "Even spearmen cannot be everywhere at once. This takes good micro and constant villager production, and a spearman mass remains dangerous.",
+  "tags": [
+   "horde d'or",
+   "chinois",
+   "keshik",
+   "multi-front",
+   "raid"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "Aluh03DfMG0",
+  "channel": "PalissadedeRuon",
+  "kind": "counter",
+  "title": "Tenir contre une masse de Keshiks",
+  "context": "Toutes civs contre Horde d'or, âge II, mars 2026",
+  "steps": [
+   "Repérer l'absence d'archers et ne produire que des lanciers",
+   "Attendre d'avoir un vrai groupe avant de les avancer, car les Keshiks se soignent sur les petits groupes",
+   "Placer le ralliement en arrière",
+   "Retarder les fermes : cerfs et sanglier d'abord, et le bois pour les unités"
+  ],
+  "fr": "Des lanciers envoyés au compte-gouttes soignent les Keshiks. Des fermes trop tôt coûtent les unités qui manqueront pour défendre.",
+  "en": "Spearmen sent in one by one only heal the Keshiks. Farms too early cost the units you will miss on defense.",
+  "tags": [
+   "horde d'or",
+   "keshik",
+   "lancier",
+   "ferme"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Aluh03DfMG0",
+  "channel": "PalissadedeRuon",
+  "kind": "reflex",
+  "title": "Keshiks blessés : torcher un bâtiment isolé",
+  "context": "Horde d'or, âge II, mars 2026",
+  "steps": [],
+  "fr": "Quand un groupe de Keshiks est mal en point, attaque un bâtiment isolé et sans défense : ils se soignent en frappant. Hors combat, les Torguuds soignent aussi Batu Khan.",
+  "en": "When a Keshik group is hurt, attack an isolated, undefended building: they heal as they strike. Out of combat, Torguuds also heal Batu Khan.",
+  "tags": [
+   "horde d'or",
+   "keshik",
+   "soin",
+   "batu khan"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "_bQjDbeZ38I",
+  "channel": "PalissadedeRuon",
+  "kind": "plan",
+  "title": "Horde d'or contre Tughlaq : bloquer l'or puis pousser",
+  "context": "Horde d'or contre Tughlaq, carte à quatre lacs, âge II-III, avr. 2026",
+  "steps": [
+   "Envoyer le Khan et les Torguuds gêner la pose du fort",
+   "Tenir la zone d'or de l'adversaire et vérifier ses autres filons",
+   "Jouer lanciers et archers avec quelques Kharash, et laisser les Torguuds patrouiller",
+   "Ajouter des béliers pour brûler ses ports",
+   "Passer l'âge III pendant que son or est bloqué",
+   "Améliorer les unités puis pousser par ses lignes de bois"
+  ],
+  "fr": "La pression sur l'or et les ports réduit la production de villageois de l'adversaire, même quand elle tue peu. L'économie de la Horde d'or suit ensuite très bien.",
+  "en": "Pressure on gold and docks cuts the opponent's villager production even when it kills little. The Golden Horde economy then keeps up very well.",
+  "tags": [
+   "horde d'or",
+   "tughlaq",
+   "or",
+   "bélier",
+   "port"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "_bQjDbeZ38I",
+  "channel": "PalissadedeRuon",
+  "kind": "tip",
+  "title": "Attendre ses améliorations avant de se battre",
+  "context": "Horde d'or, âge III, avr. 2026",
+  "steps": [],
+  "fr": "En arrivant à l'âge III, attends la fin des améliorations d'unités avant d'engager. Un combat pris trop tôt a coûté toute l'armée ici, même si les ressources en banque ont permis de la refaire.",
+  "en": "When you reach Castle, wait for unit upgrades to finish before engaging. A fight taken too early cost the whole army here, even though banked resources allowed a rebuild.",
+  "tags": [
+   "horde d'or",
+   "amélioration",
+   "combat",
+   "âge III"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "_bQjDbeZ38I",
+  "channel": "PalissadedeRuon",
+  "kind": "reflex",
+  "title": "Faucon sur la base adverse avant de décider",
+  "context": "Horde d'or, tous âges, avr. 2026",
+  "steps": [],
+  "fr": "Lâche le faucon d'un éclaireur sur la base ou l'or adverse avant de choisir entre attaquer et monter d'âge. Il montre la masse de troupes et les mines cachées sans risquer d'unité.",
+  "en": "Drop a scout's falcon on the enemy base or gold before choosing between attacking and aging up. It shows the army size and hidden mines without risking a unit.",
+  "tags": [
+   "horde d'or",
+   "faucon",
+   "éclaireur",
+   "information"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "_bQjDbeZ38I",
+  "channel": "PalissadedeRuon",
+  "kind": "tip",
+  "title": "Ne pas poursuivre sous le centre-ville adverse",
+  "context": "Horde d'or, âge II, avr. 2026",
+  "steps": [],
+  "fr": "Courir sous le centre-ville sans bélier ni gain clair fait fondre l'armée. Reste sur l'or et le bois de l'adversaire, hors de portée, et laisse les béliers s'occuper des bâtiments.",
+  "en": "Running under the town center without rams or a clear gain melts the army. Stay on the enemy gold and wood, out of range, and let rams handle the buildings.",
+  "tags": [
+   "horde d'or",
+   "centre-ville",
+   "bélier",
+   "pression"
+  ],
+  "level": "low",
+  "verif": "ok"
+ }
+]

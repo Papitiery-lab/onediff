@@ -1,0 +1,620 @@
+[
+ {
+  "video": "Xs6MtoQzhZ0",
+  "channel": "VicentiN",
+  "kind": "build",
+  "title": "Japonais : âge III rapide sans troupes",
+  "context": "Japonais, âges I à III, avr. 2026 (guide débutant contre l'IA)",
+  "steps": [
+   "Départ aux moutons, avec une maison construite tôt ; rechercher Towara dès qu'elle est finie",
+   "Premier villageois produit aux baies (7 à la nourriture en tout), les 4 suivants à l'or, puis ralliement à la nourriture",
+   "Passer à l'âge II avec un seul villageois et l'entrepôt Kura, collé au bois mais pas loin de la base",
+   "Garder 5 villageois à la nourriture, les autres au bois pour une maison et une tour à l'or",
+   "Ensuite 1 ou 2 villageois au bois, les autres à la nourriture (baies)",
+   "Cliquer l'âge III vers 6:40-6:50 avec la Porte flottante et 8 villageois",
+   "Pendant le passage d'âge : maison, écurie, renforts à l'or et manoir du daimyo",
+   "À l'âge III : Yorishiro dans l'écurie, samouraïs montés sans arrêt, Tatara, porte-bannière"
+  ],
+  "fr": "Build simple qui vise les samouraïs montés au plus vite. Le repère : cliquer l'âge III avant 7 minutes.",
+  "en": "A simple build that rushes mounted samurai. The benchmark: click up to the Castle Age before 7 minutes.",
+  "tags": [
+   "japonais",
+   "âge iii rapide",
+   "entrepôt kura",
+   "porte flottante",
+   "samouraï monté"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "Xs6MtoQzhZ0",
+  "channel": "VicentiN",
+  "kind": "reflex",
+  "title": "Contre un Français : la tour à l'or avant 4:40",
+  "context": "Japonais contre Français, âge II, avr. 2026",
+  "steps": [],
+  "fr": "Une tour met une minute à se construire et les raids français arrivent vers 4:40. Lance donc celle de ta mine d'or assez tôt pour qu'elle soit finie à ce moment-là.",
+  "en": "An outpost takes a minute to build and French raids arrive around 4:40. Start the one on your gold early enough for it to be done by then.",
+  "tags": [
+   "japonais",
+   "français",
+   "tour",
+   "or",
+   "raid"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "Xs6MtoQzhZ0",
+  "channel": "VicentiN",
+  "kind": "tip",
+  "title": "Harcèlement attendu : baies d'abord, moutons ensuite",
+  "context": "Japonais, âges I et II, avr. 2026",
+  "steps": [],
+  "fr": "Contre une civilisation qui harcèle tôt, vide d'abord les baies hors de la base et garde les moutons sous le centre-ville. Tu auras encore de la nourriture à l'abri quand les raids commenceront.",
+  "en": "Against a civilization that harasses early, clear the outlying berries first and keep sheep under the town center. You will still have safe food when the raids begin.",
+  "tags": [
+   "japonais",
+   "baies",
+   "moutons",
+   "raid",
+   "centre-ville"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "Xs6MtoQzhZ0",
+  "channel": "VicentiN",
+  "kind": "tip",
+  "title": "Japonais : où placer les Yorishiro",
+  "context": "Japonais, âge III, avr. 2026",
+  "steps": [],
+  "fr": "Le premier Yorishiro va dans l'écurie. Pour le suivant, regarde ce qui te manque : une maison pour la nourriture, la forge pour l'or, le centre-ville pour des villageois plus rapides, une archerie ou une deuxième écurie pour l'armée.",
+  "en": "The first Yorishiro goes in the stable. For the next one, look at what you lack: a house for food, the forge for gold, the town center for faster villagers, an archery range or second stable for army.",
+  "tags": [
+   "japonais",
+   "yorishiro",
+   "écurie",
+   "économie",
+   "âge iii"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "Xs6MtoQzhZ0",
+  "channel": "VicentiN",
+  "kind": "plan",
+  "title": "Japonais : défendre et raider avec les samouraïs montés",
+  "context": "Japonais, âge III, avr. 2026",
+  "steps": [
+   "Si une grosse armée entre chez toi, mettre les villageois à l'abri et ne pas la combattre avec trop peu d'unités",
+   "Grouper les samouraïs montés sous le centre-ville pendant que deux d'entre eux vont raider l'or adverse",
+   "Nettoyer l'armée adverse sous le tir du centre-ville",
+   "Prendre l'armure à distance ; viser +2 avant de plonger dans une base",
+   "Ramasser les reliques lointaines en premier et les poser au sol près de la base si le monastère n'est pas prêt",
+   "En 1v1, ajouter des archers ; en équipe, deux écuries et un seul type d'unité suffisent"
+  ],
+  "fr": "Deux cavaliers en raid font des dégâts pendant que le reste défend sous le centre-ville. Ensuite, reliques, armure à distance et production continue mènent à l'attaque finale.",
+  "en": "Two raiding cavalry do damage while the rest defend under the town center. Then relics, ranged armor and constant production lead to the final attack.",
+  "tags": [
+   "japonais",
+   "samouraï monté",
+   "raid",
+   "reliques",
+   "armure à distance"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "VU5YV38JRGA",
+  "channel": "VortiX",
+  "kind": "build",
+  "title": "Japonais : deux lanciers puis âge III rapide",
+  "context": "Japonais contre Français ou Byzantins, âges I à III, janv. 2026",
+  "steps": [
+   "Départ : 3 villageois à la nourriture, 2 au bois, 1 à la caserne ; ce dernier construit ensuite une maison collée aux baies",
+   "Produire au moins 2 lanciers et envoyer l'éclaireur trouver la ressource clé adverse",
+   "Couper 75 de bois pour le camp de mineurs et Towara, puis placer 3 villageois à l'or et 1 au bois",
+   "Garder ce bûcheron juste assez pour une maison, puis arrêter le bois",
+   "À 400 nourriture et 200 or, passer à l'âge II avec l'entrepôt Kura et 2 villageois, puis monter à 10 à l'or",
+   "Passer à l'âge III avec la Porte flottante et 8 villageois ; envoyer 5 villageois de la nourriture au bois pour une maison et une écurie",
+   "À la fin du passage d'âge : 12 villageois à l'or, 13 à la nourriture, puis ralliement au bois",
+   "Premier Yorishiro dans l'écurie, samouraïs montés, puis archerie avec le deuxième"
+  ],
+  "fr": "Les deux lanciers privent l'adversaire d'or ou de baies pendant que tu montes à l'âge III avant 8 minutes, sans autre armée à l'âge II.",
+  "en": "The two spearmen deny gold or berries while you reach the Castle Age before 8 minutes, with no other Feudal army.",
+  "tags": [
+   "japonais",
+   "ruée de lanciers",
+   "âge iii rapide",
+   "porte flottante",
+   "samouraï monté"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "VU5YV38JRGA",
+  "channel": "VortiX",
+  "kind": "build",
+  "title": "Japonais : âge III rapide sans lanciers",
+  "context": "Japonais contre Anglais, Saint-Empire ou autre civilisation économique, âges I à III, janv. 2026",
+  "steps": [
+   "Départ à la nourriture avec une maison immédiate ; le premier villageois produit pose le camp de mineurs, un deuxième va à l'or",
+   "Rechercher Towara, puis passer 5 villageois des moutons aux baies et un à l'or : 6 aux baies, 3 à l'or, ralliement aux moutons",
+   "Passer à l'âge II avec 4 villageois et l'entrepôt Kura près du centre-ville et du bois",
+   "Mettre 3 villageois au bois, poser la deuxième maison sous le tir du centre-ville, puis une tour à l'or vers 4:15",
+   "Envoyer 3 villageois à la pierre pour le manoir du daimyo",
+   "Construire l'écurie avant l'âge III, puis passer d'âge avec 10 villageois",
+   "Lancer le porte-bannière de l'écurie juste avant la fin du passage d'âge",
+   "Répartition à l'arrivée : 12 à l'or, 13 à la nourriture ; écurie, puis archerie avec le deuxième Yorishiro"
+  ],
+  "fr": "Version plus sûre, conseillée aux niveaux modestes. L'écurie et le porte-bannière sont prêts à l'âge III, la pression commence donc plus tôt.",
+  "en": "A safer version, advised at lower levels. The stable and bannerman are ready when you hit the Castle Age, so pressure starts earlier.",
+  "tags": [
+   "japonais",
+   "âge iii rapide",
+   "entrepôt kura",
+   "porte-bannière",
+   "tour"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "VU5YV38JRGA",
+  "channel": "VortiX",
+  "kind": "build",
+  "title": "Japonais : agression à l'âge II",
+  "context": "Japonais contre Rus ou Maliens, âges I et II, janv. 2026",
+  "steps": [
+   "Même départ avec caserne et 2 lanciers, qui vont gêner la ressource la plus exposée",
+   "Retarder Towara ; placer 2 villageois à l'or et passer à l'âge II avec 4 villageois et l'entrepôt Kura",
+   "Laisser deux espaces autour du Kura pour obtenir plus de fermes",
+   "Viser 4 à la nourriture, 3 à l'or et 6 au bois, rejoints au bois par les 4 bâtisseurs",
+   "Prendre le premier niveau de Towara, puis le deuxième dès l'âge II, et passer des moutons aux baies",
+   "Ouvrir écurie puis archerie, ou l'inverse selon l'adversaire",
+   "Faire porter un chargement de pierre à 5 villageois pour payer le manoir du daimyo",
+   "Sortir le porte-bannière d'archerie et produire archers, cavaliers et lanciers sans arrêt"
+  ],
+  "fr": "Le double niveau de Towara fait exploser la nourriture, et le porte-bannière d'archerie donne +1 dégât aux archers. À réserver aux adversaires qu'il faut étouffer tôt.",
+  "en": "Two levels of Towara make food explode, and the archery bannerman gives archers +1 damage. Keep it for opponents you must choke early.",
+  "tags": [
+   "japonais",
+   "agression",
+   "towara",
+   "porte-bannière",
+   "archer"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "VU5YV38JRGA",
+  "channel": "VortiX",
+  "kind": "reflex",
+  "title": "Double écurie adverse : Flèches en acier avant l'âge III",
+  "context": "Japonais contre une civilisation à cavalerie, âge II, janv. 2026",
+  "steps": [],
+  "fr": "Si tu repères deux écuries, prends Flèches en acier à la forge avant de lancer l'âge III. Le centre-ville et la tour feront bien plus mal aux chevaliers qui plongent au moment du passage d'âge. Ajoute les meurtrières si tu as la pierre.",
+  "en": "If you scout two stables, get Steeled Arrow at the forge before starting the Castle Age. Your town center and outpost will hurt knights far more when they dive during the age-up. Add arrowslits if you have the stone.",
+  "tags": [
+   "japonais",
+   "cavalerie",
+   "forge",
+   "centre-ville",
+   "tour"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "VU5YV38JRGA",
+  "channel": "VortiX",
+  "kind": "tip",
+  "title": "Japonais : Tatara avant d'arriver en raid",
+  "context": "Japonais, âge III, janv. 2026",
+  "steps": [],
+  "fr": "Prends Tatara dès l'arrivée des premiers samouraïs montés chez l'adversaire. Avec ce +1 dégât de mêlée, ils tuent un villageois en deux coups.",
+  "en": "Get Tatara as your first mounted samurai reach the enemy base. With that +1 melee damage they kill a villager in two hits.",
+  "tags": [
+   "japonais",
+   "tatara",
+   "samouraï monté",
+   "raid",
+   "villageois"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "VU5YV38JRGA",
+  "channel": "VortiX",
+  "kind": "tip",
+  "title": "Japonais : choisir son ouverture selon l'adversaire",
+  "context": "Japonais, âge I, janv. 2026",
+  "steps": [],
+  "fr": "Lanciers d'abord contre une civilisation qui dépend d'une ressource (or des Français, baies des Byzantins). Sans lanciers contre une civilisation qui ne presse pas, ou contre les Anglais dont les villageois tirent de loin. À l'âge II contre Rus et Maliens.",
+  "en": "Open spearmen against a civilization that depends on one resource (French gold, Byzantine berries). Skip them against passive civilizations, or the English whose villagers shoot. Stay Feudal against Rus and Malians.",
+  "tags": [
+   "japonais",
+   "ouverture",
+   "ruée de lanciers",
+   "adaptation",
+   "âge i"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "VU5YV38JRGA",
+  "channel": "VortiX",
+  "kind": "tip",
+  "title": "Reliques sans monastère : pose-les près de la base",
+  "context": "Japonais, âge III, janv. 2026",
+  "steps": [],
+  "fr": "Si le bois manque, ramasse les reliques et laisse-les au sol près de ton centre-ville. L'archerie passe avant le monastère : l'important est que l'adversaire n'ait pas les reliques.",
+  "en": "If you are short on wood, collect relics and leave them on the ground near your town center. The archery range comes before the monastery: what matters is that the opponent doesn't get them.",
+  "tags": [
+   "japonais",
+   "reliques",
+   "monastère",
+   "archerie",
+   "âge iii"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "QOv1YahqTJ8",
+  "channel": "Jeando Gaming",
+  "kind": "counter",
+  "title": "Japonais contre Maliens : jouer l'âge II",
+  "context": "Japonais contre Maliens, âges II et III, mars 2026",
+  "steps": [
+   "Ne pas partir en âge III rapide : l'économie malienne prendrait trop d'avance",
+   "Produire de la cavalerie légère et des onna-bugeisha ; ajouter des lanciers seulement si des sofas arrivent",
+   "Prendre les améliorations de dégâts de mêlée, puis presser la mine d'or adverse",
+   "Poser une tour pour protéger tes villageois pendant l'attaque",
+   "Passer à l'âge III, continuer avec samouraïs montés et lanciers",
+   "Ajouter environ 5 onna-musha pour attraper les sofas qui raident ta base"
+  ],
+  "fr": "Contre les Maliens, il faut presser à l'âge II avec cavalerie légère et onna-bugeisha plutôt que jouer l'âge III rapide habituel. L'archerie n'est pas nécessaire avant l'âge III.",
+  "en": "Against the Malians, pressure in Feudal with horsemen and onna-bugeisha instead of the usual fast castle. An archery range isn't needed before the Castle Age.",
+  "tags": [
+   "japonais",
+   "maliens",
+   "onna-bugeisha",
+   "onna-musha",
+   "sofa"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "QOv1YahqTJ8",
+  "channel": "Jeando Gaming",
+  "kind": "reflex",
+  "title": "L'adversaire passe d'âge et tu as la plus grosse armée : attaque",
+  "context": "Japonais contre Maliens, âge II, mars 2026",
+  "steps": [],
+  "fr": "Quand l'adversaire arrive à l'âge III alors que ton armée est plus nombreuse, entre tout de suite et fais un maximum de dégâts. Dès que ses unités seront améliorées, l'avantage disparaît.",
+  "en": "When the opponent reaches the Castle Age while your army is bigger, go in at once and do as much damage as possible. As soon as his units are upgraded, your edge is gone.",
+  "tags": [
+   "timing",
+   "attaque",
+   "âge iii",
+   "japonais",
+   "maliens"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "QOv1YahqTJ8",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Apprendre les bases avant de suivre le méta",
+  "context": "Général, mars 2026",
+  "steps": [],
+  "fr": "À niveau moyen, aucune civilisation n'est trop faible pour gagner. Travaille d'abord ta production et la gestion de plusieurs actions à la fois : l'adversaire a les mêmes difficultés que toi à défendre des raids.",
+  "en": "At average level no civilization is too weak to win with. First work on production and handling several actions at once: your opponent struggles to defend raids just as much as you do.",
+  "tags": [
+   "progression",
+   "méta",
+   "raid",
+   "production",
+   "débutant"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "9dbU3SmioiI",
+  "channel": "Simmo",
+  "kind": "tip",
+  "title": "Chercher aussi les moutons derrière sa base",
+  "context": "Japonais, partie en équipe, âge I, févr. 2026",
+  "steps": [],
+  "fr": "Avant de partir vers le centre, fais passer l'éclaireur derrière ta base et celle de ton allié. Les moutons y sont souvent oubliés, et une bonne réserve aide beaucoup un âge III rapide.",
+  "en": "Before heading to the center, send your scout behind your base and your ally's. Sheep are often missed there, and a good stock greatly helps a fast castle.",
+  "tags": [
+   "moutons",
+   "éclaireur",
+   "équipe",
+   "âge iii rapide",
+   "âge i"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "9dbU3SmioiI",
+  "channel": "Simmo",
+  "kind": "reflex",
+  "title": "Ruée sur ton allié : se battre sous le centre-ville principal",
+  "context": "Partie en équipe, âges I et II, févr. 2026",
+  "steps": [],
+  "fr": "Quand l'équipe adverse plonge tôt sur un allié, abritez les villageois et combattez ensemble sous le tir du centre-ville principal. Perdre le deuxième centre-ville se rattrape, perdre les villageois non.",
+  "en": "When the enemy team dives an ally early, shelter the villagers and fight together under the main town center's fire. Losing the second town center is recoverable, losing the villagers is not.",
+  "tags": [
+   "équipe",
+   "ruée",
+   "centre-ville",
+   "villageois",
+   "défense"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "9dbU3SmioiI",
+  "channel": "Simmo",
+  "kind": "tip",
+  "title": "Pas de grand combat avant les améliorations",
+  "context": "Partie en équipe, âge III, févr. 2026",
+  "steps": [],
+  "fr": "Si tes améliorations d'unités sont en cours, attends qu'elles finissent avant d'engager l'armée. En équipe, dis-le à tes alliés pour attaquer tous le même joueur au même moment.",
+  "en": "If your unit upgrades are in progress, wait for them before committing the army. In team games, tell your allies so you all hit the same player at the same time.",
+  "tags": [
+   "équipe",
+   "améliorations",
+   "timing",
+   "combat",
+   "coordination"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "tk7nqKIrohI",
+  "channel": "BeastyqtSC2",
+  "kind": "build",
+  "title": "Ayyoubides : âge III rapide avec l'aile économique (industrie)",
+  "context": "Ayyoubides contre Horde d'or ou toute civilisation à cavalerie, âges I à III, janv. 2026, saison 12, à jour du patch 16.1",
+  "steps": [
+   "Moulin aux baies et 7 villageois dessus, puis Maison de la Sagesse et camp de mineurs, 4 à l'or",
+   "Les 2 suivants aux baies, passer à l'âge II avec l'aile de la culture (logistique) pour obtenir 2 derviches",
+   "Envoyer le ralliement au bois juste pour 50 de bois et une maison, puis revenir à la nourriture (environ 16 nourriture, 4 or)",
+   "À l'âge II, monter à 7 ou 8 à l'or ; vers 5:30, viser 14 à la nourriture et 8 à l'or",
+   "Placer un derviche près de chaque groupe de villageois ; il remplaçait la tour dans la vidéo, mais son soin a été réduit depuis (patch 16.1)",
+   "Cliquer l'âge III vers 6:10 avec l'aile économique (industrie), sans attendre l'âge d'or",
+   "Pendant le passage d'âge, 5 à 8 villageois au bois pour des maisons et un camp de bûcherons",
+   "À l'arrivée, utiliser les 900 bois et 400 pierre reçus pour 3 ou 4 écuries, une forge, un marché et une mosquée"
+  ],
+  "fr": "Le style le plus joué au haut niveau au moment de la vidéo. Même chassé de ton or, tu reçois de quoi lancer tes bâtiments, construits 40 % plus vite, et produire des lanciers à dos de chameau.",
+  "en": "The most played top-level style when the video came out. Even if you are pushed off gold, you receive enough to start buildings, constructed 40% faster, and train camel lancers.",
+  "tags": [
+   "ayyoubides",
+   "âge iii rapide",
+   "industrie",
+   "derviche",
+   "lanciers à dos de chameau"
+  ],
+  "level": "high",
+  "verif": "corrige"
+ },
+ {
+  "video": "tk7nqKIrohI",
+  "channel": "BeastyqtSC2",
+  "kind": "reflex",
+  "title": "Ayyoubides : attaque en vue, miner l'or en avance",
+  "context": "Ayyoubides, âge II, janv. 2026, saison 12",
+  "steps": [],
+  "fr": "Si ton éclaireur voit une armée arriver, mets jusqu'à 15 villageois à l'or avant l'attaque, puis pars quand elle est là. Tu arrives à l'âge III un peu plus tard, mais avec plusieurs centaines d'or d'avance.",
+  "en": "If your scout sees an army coming, put up to 15 villagers on gold before it hits, then leave when it arrives. You reach the Castle Age slightly later but with several hundred spare gold.",
+  "tags": [
+   "ayyoubides",
+   "or",
+   "éclaireur",
+   "pression",
+   "âge iii rapide"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "tk7nqKIrohI",
+  "channel": "BeastyqtSC2",
+  "kind": "plan",
+  "title": "Ayyoubides : lancer la pression à l'âge III",
+  "context": "Ayyoubides, âge III, janv. 2026, saison 12",
+  "steps": [
+   "Envoyer les derviches près des reliques avant la fin du passage d'âge pour les ramasser aussitôt",
+   "Produire des lanciers à dos de chameau et prendre +1 armure à distance",
+   "Si l'or est bloqué, vendre la pierre au marché, puis du bois si besoin ; sinon garder la pierre pour un centre-ville ou des tours",
+   "Partir en raid dès 3 lanciers à dos de chameau : viser les villageois, éviter les lanciers",
+   "Dès que des lanciers adverses apparaissent, ajouter 2 ou 3 archeries",
+   "Avancer avec une dizaine d'archers et les derviches, sans attendre une énorme armée",
+   "Si les reliques sont inaccessibles, prendre les lieux sacrés"
+  ],
+  "fr": "Tout repose sur l'initiative : des raids immédiats bloquent l'or et le passage d'âge adverse, puis les archers ouvrent la voie contre les lanciers.",
+  "en": "It all rests on initiative: immediate raids block the enemy's gold and age-up, then archers clear the way against spearmen.",
+  "tags": [
+   "ayyoubides",
+   "lanciers à dos de chameau",
+   "raid",
+   "archer",
+   "reliques"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "tk7nqKIrohI",
+  "channel": "BeastyqtSC2",
+  "kind": "counter",
+  "title": "Ayyoubides contre une attaque totale lanciers et archers",
+  "context": "Ayyoubides contre Byzantins, Anglais ou Abbassides, âge III, janv. 2026, saison 12",
+  "steps": [
+   "Ne pas ouvrir 3 ou 4 écuries face à une masse de lanciers",
+   "Construire des casernes et produire des ghulams, moins chers en or",
+   "Prendre +1 armure à distance pour repousser les archers",
+   "Revenir aux lanciers à dos de chameau une fois les lanciers adverses éliminés, avec des archers améliorés"
+  ],
+  "fr": "Contre lanciers et archers en masse, les lanciers à dos de chameau s'épuisent. Des ghulams avec +1 armure à distance repoussent l'attaque pour moins d'or.",
+  "en": "Against massed spearmen and archers, camel lancers are wasted. Ghulams with +1 ranged armor push the attack back for less gold.",
+  "tags": [
+   "ayyoubides",
+   "ghulam",
+   "lanciers",
+   "armure à distance",
+   "défense"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "tk7nqKIrohI",
+  "channel": "BeastyqtSC2",
+  "kind": "tip",
+  "title": "Ayyoubides : un derviche près des villageois harcelés",
+  "context": "Ayyoubides, âge II, janv. 2026, saison 12, à jour du patch 16.1",
+  "steps": [],
+  "fr": "Un derviche placé près des villageois les soigne pendant un harcèlement léger. En janvier, il suffisait à remplacer une tour face à un chevalier français seul. Depuis le patch 16.1, son soin de masse est réduit à l'âge II et les villageois attaqués sont moins soignés : ne compte plus sur lui seul.",
+  "en": "A dervish placed near villagers heals them during light harassment. In January it was enough to replace an outpost against a lone French knight. Since patch 16.1 its mass heal is weaker in Feudal and villagers under attack are healed less, so don't rely on it alone.",
+  "tags": [
+   "ayyoubides",
+   "derviche",
+   "soin",
+   "harcèlement",
+   "français"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "tk7nqKIrohI",
+  "channel": "BeastyqtSC2",
+  "kind": "tip",
+  "title": "Contre seulement de la cavalerie : quatre écuries",
+  "context": "Ayyoubides, âge III, janv. 2026, saison 12",
+  "steps": [],
+  "fr": "Si l'adversaire n'a que de la cavalerie, ouvre quatre écuries et produis des lanciers à dos de chameau en masse. Dès qu'il sort des lanciers, ajoute des archeries. Autre départ possible : deux écuries et deux archeries.",
+  "en": "If the opponent only has cavalry, open four stables and mass camel lancers. As soon as he makes spearmen, add archery ranges. Another possible start: two stables and two archery ranges.",
+  "tags": [
+   "ayyoubides",
+   "écurie",
+   "lanciers à dos de chameau",
+   "cavalerie",
+   "archerie"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "v3tqJ-zBtXQ",
+  "channel": "Corvinus1",
+  "kind": "counter",
+  "title": "Ayyoubides contre l'attaque abbasside à l'âge II",
+  "context": "Ayyoubides contre Abbassides (aile militaire), âges II et III, avr. 2026",
+  "steps": [
+   "Passer à l'âge II avec l'aile de la culture (logistique) pour obtenir 2 derviches",
+   "Prendre vite les baies exposées, puis rentrer sur les moutons avant l'arrivée des premières unités",
+   "Construire une tour à l'or, ajouter les meurtrières et y mettre les derviches plutôt que les villageois",
+   "Brûler à la torche les béliers laissés sans escorte",
+   "Passer à l'âge III avec l'aile économique (industrie) et vendre la pierre au marché",
+   "Ouvrir archeries, écurie et mosquée, avec l'amélioration vétéran des archers en premier"
+  ],
+  "fr": "L'aile militaire abbasside donne tout de suite 2 lanciers et 2 archers. Il faut tenir avec une tour et les derviches, puis renverser la partie avec des archers de l'âge III.",
+  "en": "The Abbasid military wing gives 2 spearmen and 2 archers at once. Hold with an outpost and dervishes, then turn the game with Castle Age archers.",
+  "tags": [
+   "ayyoubides",
+   "abbassides",
+   "aile militaire",
+   "derviche",
+   "tour"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "v3tqJ-zBtXQ",
+  "channel": "Corvinus1",
+  "kind": "plan",
+  "title": "Ayyoubides : archers et lanciers à dos de chameau à l'âge III",
+  "context": "Ayyoubides, âge III, avr. 2026",
+  "steps": [
+   "Produire des archers vétérans sans arrêt, avec quelques lanciers à dos de chameau",
+   "Envoyer les derviches chercher les reliques, puis en garder un avec l'armée pour soigner",
+   "Prendre un lieu sacré pour 100 d'or par minute et ajouter une écurie",
+   "Reprendre les baies puis l'or dès que la zone est sûre",
+   "Entrer dans la base adverse et chercher les villageois cachés avec les lanciers à dos de chameau",
+   "Contre les Ottomans, ou si les reliques sont perdues, remplacer les lanciers à dos de chameau par des ghulams"
+  ],
+  "fr": "Cette composition marche dans la plupart des parties : la charge fait les dégâts, et les archers éliminent les chameaux adverses, qui n'ont pas d'armure à distance.",
+  "en": "This mix works in most games: the charge deals the damage, and archers remove enemy camels, which have no ranged armor.",
+  "tags": [
+   "ayyoubides",
+   "archer",
+   "lanciers à dos de chameau",
+   "reliques",
+   "ghulam"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "v3tqJ-zBtXQ",
+  "channel": "Corvinus1",
+  "kind": "tip",
+  "title": "Ne pas abriter les villageois dans une tour attaquée au bélier",
+  "context": "Ayyoubides contre Abbassides, âge II, avr. 2026",
+  "steps": [],
+  "fr": "Quand un bélier frappe ta tour, y cacher les villageois empêche de la réparer et tu risques de tout perdre. Répare-la à plusieurs, ou abandonne-la assez tôt et envoie tout le monde au bois.",
+  "en": "When a ram hits your outpost, hiding villagers inside stops you from repairing it and you may lose everything. Repair it with several villagers, or give it up early and send everyone to wood.",
+  "tags": [
+   "tour",
+   "bélier",
+   "réparation",
+   "villageois",
+   "ayyoubides"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "v3tqJ-zBtXQ",
+  "channel": "Corvinus1",
+  "kind": "tip",
+  "title": "Abbassides contre Ayyoubides : attaquer dès l'âge II",
+  "context": "Abbassides contre Ayyoubides, âge II, avr. 2026",
+  "steps": [],
+  "fr": "Jouer plusieurs centres-villes contre les Ayyoubides est trop lent, car ils sont redoutables dès l'âge III. Passe d'âge avec l'aile militaire et fais de gros dégâts à l'âge II, en gardant toujours une escorte près des béliers.",
+  "en": "Playing several town centers against the Ayyubids is too slow, since they are deadly from the Castle Age. Age up with the military wing and do heavy Feudal damage, always keeping an escort with your rams.",
+  "tags": [
+   "abbassides",
+   "ayyoubides",
+   "aile militaire",
+   "agression",
+   "bélier"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ }
+]

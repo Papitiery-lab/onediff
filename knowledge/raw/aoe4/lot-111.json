@@ -1,0 +1,479 @@
+[
+ {
+  "video": "kCBDB_gaXkg",
+  "channel": "Angrade",
+  "kind": "reflex",
+  "title": "Lanciers à l'âge I sur l'ovoo : sortir une paire de Kharash",
+  "context": "Horde d'or contre Saint-Empire, âge I, janv. 2026",
+  "steps": [],
+  "fr": "Si l'adversaire envoie des lanciers brûler ton ovoo dès l'âge I, ajoute une paire de Kharash à tes lanciers : ils donnent de l'armure aux unités proches. Mets les lanciers devant pour encaisser et repousse l'attaque.",
+  "en": "If the enemy sends spearmen to burn your ovoo in the Dark Age, add a pair of Kharash to your spearmen: they give armor to nearby units. Put the spearmen in front to soak damage and push the attack back.",
+  "tags": [
+   "horde d'or",
+   "kharash",
+   "ovoo",
+   "lancier",
+   "âge I"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "kCBDB_gaXkg",
+  "channel": "Angrade",
+  "kind": "tip",
+  "title": "Ne pas torcher la Tente dorée",
+  "context": "Saint-Empire contre Horde d'or, âge II, janv. 2026",
+  "steps": [],
+  "fr": "La Tente dorée a environ 10 000 points de vie et 5 d'armure contre le feu : les torches des unités de base perdent une bonne partie de leurs dégâts. Mieux vaut viser les ovoos ou les villageois.",
+  "en": "The Golden Tent has about 10,000 health and 5 fire armor: torches from basic units lose a good part of their damage. Go for ovoos or villagers instead.",
+  "tags": [
+   "horde d'or",
+   "tente dorée",
+   "torches",
+   "ovoo"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "kCBDB_gaXkg",
+  "channel": "Angrade",
+  "kind": "tip",
+  "title": "Ne pas reposer un ovoo en plein combat",
+  "context": "Horde d'or contre Saint-Empire, âge II, janv. 2026",
+  "steps": [],
+  "fr": "Reconstruire un ovoo sur la ligne de front le fait tomber aussitôt et coûte souvent les villageois. Repousse d'abord l'armée adverse ; la pierre restée au sol n'est pas perdue et l'ovoo peut être reposé au même endroit.",
+  "en": "Rebuilding an ovoo on the front line gets it burned at once and often costs the villagers. Push the enemy army away first; the stone left in the ground is not lost and the ovoo can be placed on the same spot again.",
+  "tags": [
+   "horde d'or",
+   "ovoo",
+   "pierre",
+   "villageois"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "kCBDB_gaXkg",
+  "channel": "Angrade",
+  "kind": "counter",
+  "title": "Répondre à une masse de canonniers à main",
+  "context": "Saint-Empire contre Horde d'or, âge IV, janv. 2026",
+  "steps": [
+   "Garder des archers : ils sont efficaces contre la poudre légère comme les canonniers à main",
+   "Les faire tirer sur les canonniers de la ligne arrière, pas sur la première ligne",
+   "Ajouter des mangonneaux pour les dégâts de zone et les viser sur le paquet de canonniers",
+   "Ne pas envoyer cavaliers et lanciers par petits groupes : ils fondent un par un sous les tirs"
+  ],
+  "fr": "Des canonniers à main laissés libres de tirer toute la partie font la différence. Les archers et les mangonneaux doivent les prendre pour cible en priorité, et l'armée doit arriver groupée.",
+  "en": "Hand cannoneers left free to shoot all game decide the match. Archers and mangonels must target them first, and the army has to arrive as one group.",
+  "tags": [
+   "canonnier à main",
+   "archer",
+   "mangonneau",
+   "poudre",
+   "âge IV"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "kCBDB_gaXkg",
+  "channel": "Angrade",
+  "kind": "plan",
+  "title": "Fin de partie de la Horde d'or : tenir l'or et couper le commerce",
+  "context": "Horde d'or contre Saint-Empire, âge IV, janv. 2026",
+  "steps": [
+   "Poser des avant-postes fortifiés sur les ressources et aux endroits où l'on se bat",
+   "Accumuler les canonniers à main et les garder derrière une ligne de lanciers, cavaliers et hommes d'armes",
+   "Lancer la capacité de charge depuis un avant-poste avant un combat : les alliés proches avancent plus vite et subissent moins de dégâts pendant un moment",
+   "Protéger sa propre ligne de commerce : des béliers et cavaliers adverses peuvent la couper",
+   "Frapper les marchands adverses une fois l'or de la carte épuisé"
+  ],
+  "fr": "Dans une longue partie, l'or finit par manquer des deux côtés. La Horde d'or gagne en gardant plus d'or sur sa moitié de carte, en massant les canonniers à main et en détruisant le commerce adverse.",
+  "en": "In a long game both sides run out of gold. The Golden Horde wins by keeping more gold on its half of the map, massing hand cannoneers and destroying enemy trade.",
+  "tags": [
+   "horde d'or",
+   "canonnier à main",
+   "avant-poste fortifié",
+   "commerce",
+   "âge IV"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "L4-Z5wHo6Ts",
+  "channel": "KillerPigeon",
+  "kind": "counter",
+  "title": "Tenir contre les lanciers japonais à l'âge I",
+  "context": "Horde d'or contre Japonais, âge I, févr. 2026",
+  "steps": [
+   "Éloigner les villageois de l'or quand les lanciers arrivent et n'y revenir que pour le compte exact",
+   "Construire un avant-poste fortifié qui couvre l'ovoo, malgré ses 200 ressources",
+   "Poser un ger près des moutons pour déposer la nourriture à côté de l'avant-poste",
+   "Garder une unité en garnison et réparer si l'ovoo ou la tour brûle",
+   "Accepter de passer à l'âge II après l'adversaire"
+  ],
+  "fr": "La Horde d'or est très faible à l'âge I face à une civ de lanciers. Un avant-poste fortifié et un ger regroupés permettent de garder l'ovoo en vie, même si le passage d'âge prend du retard.",
+  "en": "The Golden Horde is very weak in the Dark Age against a spearman civ. A fortified outpost and a ger placed together keep the ovoo alive, even if the age-up is delayed.",
+  "tags": [
+   "horde d'or",
+   "japonais",
+   "lancier",
+   "avant-poste fortifié",
+   "ger",
+   "âge I"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "L4-Z5wHo6Ts",
+  "channel": "KillerPigeon",
+  "kind": "plan",
+  "title": "Punir un passage rapide au château en affamant l'or",
+  "context": "Horde d'or contre Japonais, âge II, févr. 2026",
+  "steps": [
+   "Dès que l'adversaire file vers l'âge III, mettre la pression sans attendre avec Khan, Torguud, lanciers et archers",
+   "Prendre vite les cerfs pour financer une production continue, sous l'édit de production",
+   "Viser les avant-postes qui gardent l'or, avec des archers pour tuer les villageois qui réparent",
+   "Rester sur l'or et laisser quelques gardes sur les flancs",
+   "Garder des lanciers à la maison contre les samouraïs montés",
+   "Ajouter des enclos à bétail derrière l'attaque"
+  ],
+  "fr": "Un adversaire à l'âge III sans or ne peut pas produire ses unités. En occupant ses mines avec une grosse armée féodale, la Horde d'or compense son passage d'âge très lent.",
+  "en": "An opponent in the Castle Age without gold cannot build his units. By sitting on his mines with a big Feudal army, the Golden Horde makes up for its very slow age-up.",
+  "tags": [
+   "horde d'or",
+   "japonais",
+   "fast castle",
+   "or",
+   "torguud",
+   "archer"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "L4-Z5wHo6Ts",
+  "channel": "KillerPigeon",
+  "kind": "reflex",
+  "title": "Il n'a plus d'or mais sort encore des unités chères : cherche la mine cachée",
+  "context": "Horde d'or contre Japonais, âge II-III, févr. 2026",
+  "steps": [],
+  "fr": "Si tu bloques l'or adverse et que des unités coûteuses continuent de sortir, il a une autre source. Envoie un éclaireur ou deux Torguud vérifier les autres filons, les reliques et les bords de carte.",
+  "en": "If you block the enemy gold and expensive units keep coming, he has another source. Send a scout or two Torguud to check the other veins, the relics and the map edges.",
+  "tags": [
+   "or",
+   "éclaireur",
+   "reliques",
+   "contrôle de carte"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "L4-Z5wHo6Ts",
+  "channel": "KillerPigeon",
+  "kind": "tip",
+  "title": "Kharash avec l'armée pour plonger sous le forum",
+  "context": "Horde d'or contre Japonais, âge II-III, févr. 2026",
+  "steps": [],
+  "fr": "L'armure donnée par les Kharash réduit aussi les dégâts des flèches du centre-ville. Avec quelques-uns dans l'armée et des Torguud devant, lanciers et archers peuvent se battre dans la base adverse.",
+  "en": "The armor given by Kharash also reduces damage from Town Center arrows. With a few in the army and Torguud in front, spearmen and archers can fight inside the enemy base.",
+  "tags": [
+   "horde d'or",
+   "kharash",
+   "torguud",
+   "centre-ville"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "L4-Z5wHo6Ts",
+  "channel": "KillerPigeon",
+  "kind": "counter",
+  "title": "Yasak moscovite contre les archers",
+  "context": "Horde d'or contre Japonais, âge III, févr. 2026",
+  "steps": [
+   "Continuer l'agression pendant la recherche de l'âge III au lieu de reculer",
+   "Choisir le Yasak moscovite, qui donne +2 d'armure à distance aux unités lourdes",
+   "Mettre les Torguud devant, puis ajouter des Keshiks pour les dégâts",
+   "Plonger sur les archers adverses pendant que ses propres archers tuent les Yumi"
+  ],
+  "fr": "Quand l'adversaire dépend d'archers comme les Yumi, le Yasak moscovite rend la cavalerie lourde presque insensible à leurs flèches. L'option des reliques est plus gourmande et risquée si l'on passe en second.",
+  "en": "When the opponent relies on archers such as Yumi, the Muscovite Yasak makes heavy cavalry almost immune to their arrows. The relic option is greedier and risky when you age up second.",
+  "tags": [
+   "horde d'or",
+   "yasak moscovite",
+   "yumi",
+   "archer",
+   "keshik",
+   "torguud"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "EGP9ZI06QJ0",
+  "channel": "ClumsyGoldfish",
+  "kind": "counter",
+  "title": "Étouffer les pèlerins templiers à l'âge II",
+  "context": "Horde d'or contre Templiers, âge II, févr. 2026",
+  "steps": [
+   "Réunir l'or de la double hache, puis retirer les villageois de l'or",
+   "Poser un deuxième ovoo dès l'arrivée à l'âge II",
+   "Sortir le Khan et des Torguud tout de suite pour intercepter les premiers pèlerins",
+   "Ajouter des archers contre les sergents, avec lanciers et Kharash contre les cavaliers",
+   "Capturer un avant-poste sur leur route pour voir quand les pèlerins partent",
+   "Enchaîner avec des Keshiks"
+  ],
+  "fr": "Tuer les premiers groupes de pèlerins prive les Templiers de leur retour sur investissement. Khan, Torguud et archers suffisent si l'adversaire ouvre avec des sergents plutôt que des lanciers.",
+  "en": "Killing the first groups of pilgrims denies the Templars their return on investment. Khan, Torguud and archers are enough if the opponent opens with sergeants rather than spearmen.",
+  "tags": [
+   "horde d'or",
+   "templiers",
+   "pèlerins",
+   "torguud",
+   "archer",
+   "sergent"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "EGP9ZI06QJ0",
+  "channel": "ClumsyGoldfish",
+  "kind": "tip",
+  "title": "Regrouper cerfs et sangliers sous des avant-postes",
+  "context": "Horde d'or contre Templiers, âge II, févr. 2026",
+  "steps": [],
+  "fr": "Si deux troupeaux de cerfs, un sanglier et des baies sont proches, défends-les comme un seul point avec des avant-postes fortifiés et ton armée. Tu gagnes longtemps de la nourriture, mais perdre cette zone fait perdre la partie.",
+  "en": "If two deer herds, a boar and berries are close together, defend them as one spot with fortified outposts and your army. It feeds you for a long time, but losing that area loses the game.",
+  "tags": [
+   "horde d'or",
+   "cerfs",
+   "sanglier",
+   "avant-poste fortifié"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "EGP9ZI06QJ0",
+  "channel": "ClumsyGoldfish",
+  "kind": "tip",
+  "title": "Nourriture dispersée : passer tôt aux enclos à bétail",
+  "context": "Horde d'or contre Ordre du Dragon, âge II, févr. 2026, à jour du patch 16.2",
+  "steps": [],
+  "fr": "Quand la nourriture est éparpillée ou les moutons rares, ajoute petit à petit des enclos à bétail au lieu de payer tours et gers partout. Un enclos à 275 bois rapporte mieux que des fermes de début de partie.",
+  "en": "When food is spread out or sheep are scarce, slowly add stockyards instead of paying for towers and gers everywhere. A 275-wood stockyard pays off better than early farms.",
+  "tags": [
+   "horde d'or",
+   "enclos à bétail",
+   "nourriture",
+   "moutons"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "EGP9ZI06QJ0",
+  "channel": "ClumsyGoldfish",
+  "kind": "counter",
+  "title": "Ordre du Dragon qui file au château puis en impérial",
+  "context": "Horde d'or contre Ordre du Dragon, âge II-IV, févr. 2026",
+  "steps": [
+   "Repérer les signes : villageois exposés au sanglier et passage d'âge très tôt",
+   "Placer des lanciers sur les reliques dès le départ et tuer les prélats",
+   "Emmener un éclaireur avec l'armée pour ne pas perdre de vue les chevaliers dorés",
+   "Attaquer avec béliers ou trébuchets avant l'âge impérial, pendant que l'avance militaire est nette",
+   "Prévoir des archers contre les canonniers à main dorés, qui détruisent une armée de mêlée"
+  ],
+  "fr": "Laisser cinq reliques et le Palais de Souabe à l'Ordre du Dragon donne une économie impossible à rattraper. L'avance militaire doit servir avant l'arrivée des canonniers à main dorés.",
+  "en": "Letting the Order of the Dragon have five relics and the Palace of Swabia gives it an economy you cannot catch. Use the military lead before gilded hand cannoneers arrive.",
+  "tags": [
+   "horde d'or",
+   "ordre du dragon",
+   "reliques",
+   "canonnier à main",
+   "bélier",
+   "trébuchet"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "EGP9ZI06QJ0",
+  "channel": "ClumsyGoldfish",
+  "kind": "counter",
+  "title": "Contenir les raids de Ghazis et prendre les lieux sacrés à Délhi",
+  "context": "Horde d'or contre Délhi, âge II, févr. 2026",
+  "steps": [
+   "Faire quelques lanciers dès l'ouverture et les mettre en patrouille près des villageois",
+   "Murer l'arrière de la base pour ne plus craindre les raids",
+   "Laisser des lanciers à la maison et sortir avec Khan, Torguud et Keshiks",
+   "Tuer les érudits et empêcher la capture des lieux sacrés",
+   "Prendre le combat principal près de ton propre centre-ville, qui tire de face, en arrivant dans le dos de l'armée adverse"
+  ],
+  "fr": "Les Ghazis sont trop rapides pour être poursuivis : murs et lanciers les neutralisent. Il faut surtout refuser l'or des lieux sacrés, car il paie le passage de Délhi au château.",
+  "en": "Ghazi raiders are too fast to chase: walls and spearmen neutralize them. The key is to deny sacred site gold, because it pays for Delhi's Castle Age.",
+  "tags": [
+   "horde d'or",
+   "délhi",
+   "ghazi",
+   "lieux sacrés",
+   "érudits",
+   "murs"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "EGP9ZI06QJ0",
+  "channel": "ClumsyGoldfish",
+  "kind": "counter",
+  "title": "Arrêter la poussée d'éléphants de guerre de Délhi",
+  "context": "Horde d'or contre Délhi, âge III-IV, févr. 2026",
+  "steps": [
+   "Passer à une masse d'arbalétriers avec production triple dès que les éléphants apparaissent",
+   "Reculer si l'on n'a pas encore assez d'arbalétriers",
+   "Concentrer tous les arbalétriers sur les éléphants",
+   "Garder de quoi produire des canons une fois en impérial, pour abattre les donjons",
+   "Protéger les reliques tôt : Délhi les ramasse vite"
+  ],
+  "fr": "Un gros groupe d'arbalétriers abat les éléphants presque un par salve. Une fois la poussée tenue, les canons ouvrent la ligne de donjons.",
+  "en": "A large group of crossbowmen drops elephants almost one per volley. Once the push is held, cannons open up the line of keeps.",
+  "tags": [
+   "horde d'or",
+   "délhi",
+   "éléphant",
+   "arbalétrier",
+   "donjon",
+   "canon"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "nC5YN4yTHVE",
+  "channel": "7dPlanet",
+  "kind": "build",
+  "title": "Horde d'or : ouverture Khan, Torguud et Keshiks",
+  "context": "Horde d'or, âge I-II, mars 2026",
+  "steps": [
+   "7 villageois aux moutons ; un villageois pose l'ovoo, la Tente dorée puis un ger près de l'or",
+   "8e villageois à l'or, puis 7 à la nourriture et 2 à l'or ; ralliement à la nourriture",
+   "Passage d'âge avec le Khan et les Torguud vers 2:50, au plus tard à 3:00",
+   "Garder 100 de nourriture pour les villageois suivants avant de déplacer du monde",
+   "Pendant le passage : 8 au bois, 2 à l'or ; ger au bois et ralliement à la nourriture",
+   "Vers 4:25, envoyer un villageois à la pierre pour poser le deuxième ovoo dès l'âge II (150 bois) et une écurie (150 bois)",
+   "Produire le Khan d'abord, puis les Torguud, puis les Keshiks",
+   "Quand l'armée est sortie, 5 villageois aux cerfs avec un avant-poste fortifié"
+  ],
+  "fr": "Ouverture standard sur moutons, sans commencer par les cerfs, trop lents pour l'âge II. Elle donne deux ovoos, un Khan et de la cavalerie lourde pour prendre la carte.",
+  "en": "Standard sheep opener, not starting on deer, which is too slow for the Feudal Age. It gives two ovoos, a Khan and heavy cavalry to take the map.",
+  "tags": [
+   "horde d'or",
+   "build order",
+   "khan",
+   "torguud",
+   "keshik",
+   "ovoo"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "nC5YN4yTHVE",
+  "channel": "7dPlanet",
+  "kind": "counter",
+  "title": "Ovoo menacé par une ruée de lanciers à l'âge I",
+  "context": "Horde d'or, âge I, mars 2026",
+  "steps": [
+   "Si l'or et la pierre sont côte à côte, poser un avant-poste fortifié qui protège les deux",
+   "S'ils sont éloignés, abandonner l'ovoo et laisser l'adversaire le brûler",
+   "Garder l'or et passer directement à l'âge II",
+   "Ajouter un avant-poste pendant le passage ou un champ de tir en féodal",
+   "Reposer les ovoos une fois à l'âge II"
+  ],
+  "fr": "L'adversaire investit souvent quatre ou cinq lanciers pour un seul ovoo. Le sacrifier et passer vite à l'âge II vaut mieux que défendre deux endroits éloignés.",
+  "en": "The opponent often invests four or five spearmen for a single ovoo. Sacrificing it and aging up fast is better than defending two distant spots.",
+  "tags": [
+   "horde d'or",
+   "ovoo",
+   "lancier",
+   "âge I",
+   "avant-poste fortifié"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "nC5YN4yTHVE",
+  "channel": "7dPlanet",
+  "kind": "plan",
+  "title": "Timing âge III avec le Yasak moscovite",
+  "context": "Horde d'or contre Maliens, âge II-III, mars 2026",
+  "steps": [
+   "Prendre cerfs et sanglier avec avant-postes fortifiés et ger",
+   "Brûler la deuxième mine à ciel ouvert et des maisons pour forcer l'adversaire à produire",
+   "Ajouter forge, champ de tir et une douzaine d'archers contre les Donsos",
+   "Vers 11-12 min, retirer presque tous les villageois du bois et lancer l'âge III",
+   "Continuer d'attaquer pour cacher le passage d'âge",
+   "Poser deux casernes à mi-chemin et produire des hommes d'armes dès l'âge III",
+   "Rechercher les améliorations d'archers, de Keshiks et l'armure à distance, puis attaquer",
+   "Frapper pendant que l'adversaire passe lui-même à l'âge III, en envoyant les Keshiks sur un flanc"
+  ],
+  "fr": "Le but est de faire surproduire l'adversaire en féodal puis de l'attaquer avec un âge d'avance et des unités lourdes mieux protégées contre les flèches. L'avantage est maximal pendant son propre passage d'âge.",
+  "en": "The goal is to make the opponent overproduce in Feudal, then hit him an age ahead with heavy units better protected against arrows. The edge is greatest while he is aging up himself.",
+  "tags": [
+   "horde d'or",
+   "maliens",
+   "yasak moscovite",
+   "timing",
+   "keshik",
+   "homme d'armes"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "nC5YN4yTHVE",
+  "channel": "7dPlanet",
+  "kind": "tip",
+  "title": "Ordre des options de passage d'âge de la Horde d'or",
+  "context": "Horde d'or, tous les âges, mars 2026",
+  "steps": [],
+  "fr": "Le trajet conseillé est Khan et Torguud, puis Yasak moscovite, puis le commerce par réseau Yam. Les bâtiments sur chariots servent surtout sur carte hybride ou contre une ruée de lanciers ; l'option des reliques vise la fin de partie.",
+  "en": "The recommended path is Khan and Torguud, then Muscovite Yasak, then Yam network trade. Building carts mostly serve on hybrid maps or against a spearman rush; the relic option aims for the late game.",
+  "tags": [
+   "horde d'or",
+   "passage d'âge",
+   "yasak moscovite",
+   "yam"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "nC5YN4yTHVE",
+  "channel": "7dPlanet",
+  "kind": "tip",
+  "title": "Se battre à côté des avant-postes fortifiés",
+  "context": "Horde d'or, âge II-III, mars 2026",
+  "steps": [],
+  "fr": "Avec l'édit défensif, les unités proches d'un avant-poste fortifié gagnent 10 % de vie. Pose-en près des cerfs, des sangliers et devant la base adverse, là où les combats auront lieu. En fin de partie, l'édit des enclos devient intéressant.",
+  "en": "With the defensive edict, units near a fortified outpost gain 10% health. Place them near deer, boars and in front of the enemy base, where fights will happen. Late game, the stockyard edict becomes attractive.",
+  "tags": [
+   "horde d'or",
+   "avant-poste fortifié",
+   "édit défensif"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ }
+]

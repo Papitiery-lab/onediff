@@ -1,0 +1,604 @@
+[
+ {
+  "video": "Z5jYW_Y8b6c",
+  "channel": "Mao Mao",
+  "kind": "plan",
+  "title": "Sengoku : masse de cavalerie lourde puis âge IV très tôt",
+  "context": "Daimyo Sengoku contre Japonais, âges III et IV, déc. 2025 (partiel), à jour du patch 16.1.10056",
+  "steps": [
+   "Passer vite à l'âge III et produire de la cavalerie lourde sans arrêt depuis plusieurs écuries",
+   "Prendre les améliorations de forge et esquiver les combats tant que l'adversaire a beaucoup de lanciers",
+   "Monter à l'âge IV tôt, avec l'armée encore en vie, et lancer l'amélioration élite de la cavalerie lourde",
+   "Attaquer dès que l'élite est terminée"
+  ],
+  "fr": "Quand l'adversaire répond à la cavalerie lourde par des lanciers, éviter le combat à l'âge III et monter vite à l'âge IV. Avec l'amélioration élite, la masse de cavalerie a balayé dans cette partie une armée japonaise pleine de lanciers. Depuis, les lanciers ont été renforcés et le samouraï monté a perdu un peu de bonus contre l'infanterie : choisir le combat avec plus de prudence.",
+  "en": "When the opponent answers heavy cavalry with spearmen, avoid the Castle Age fight and go Imperial quickly. With the elite upgrade, the cavalry mass wiped out a Japanese army full of spearmen in this game. Since then, spearmen were buffed and the mounted samurai lost some bonus against infantry: pick that fight more carefully.",
+  "tags": [
+   "daimyo sengoku",
+   "japonais",
+   "cavalerie lourde",
+   "âge impérial",
+   "élite"
+  ],
+  "level": "high",
+  "verif": "corrige"
+ },
+ {
+  "video": "Z5jYW_Y8b6c",
+  "channel": "Mao Mao",
+  "kind": "counter",
+  "title": "Japonais contre la cavalerie lourde Sengoku",
+  "context": "Japonais contre Daimyo Sengoku, âge III, déc. 2025, à jour du patch 16.1.10056",
+  "steps": [
+   "Garder ses samouraïs montés groupés au début : en perdre un seul très tôt laisse l'adversaire prendre l'avantage en nombre",
+   "Ajouter des lanciers dès que l'adversaire a plus de cavalerie lourde",
+   "Placer des bâtiments défensifs et les lanciers près de l'or et de la nourriture, ses points d'attaque préférés",
+   "Chercher le combat avec lanciers et cavalerie réunis avant qu'il atteigne l'âge IV"
+  ],
+  "fr": "Contre une armée Sengoku faite seulement de cavalerie lourde, les Japonais tiennent à l'âge III en mêlant lanciers et cavalerie autour de leurs ressources. Chercher à gagner avant l'amélioration élite de l'âge IV, qui a décidé cette partie. Depuis, les lanciers ont été renforcés, ce qui aide cette défense.",
+  "en": "Against a pure heavy cavalry Sengoku army, the Japanese hold in the Castle Age by mixing spearmen and cavalry around their resources. Try to win before the Imperial elite upgrade, which decided this game. Spearmen have been buffed since, which helps this defense.",
+  "tags": [
+   "japonais",
+   "daimyo sengoku",
+   "lancier",
+   "cavalerie lourde",
+   "défense"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "Z5jYW_Y8b6c",
+  "channel": "Mao Mao",
+  "kind": "reflex",
+  "title": "L'armée adverse est loin : détruire un yatai",
+  "context": "Japonais contre Daimyo Sengoku, âge III, déc. 2025, à jour du patch 16.1.10056",
+  "steps": [],
+  "fr": "Quand un yatai Sengoku se retrouve sans protection, envoyer la cavalerie le détruire pour toucher son économie. Depuis le patch 16.1.10056, il a moins de points de vie et se répare plus lentement, mais il récolte aussi moins. Côté Sengoku, ne pas laisser les yatais sans surveillance.",
+  "en": "When a Sengoku yatai is left unprotected, send cavalry to destroy it and hurt their economy. Since patch 16.1.10056 it has less health and repairs more slowly, but it also gathers less. As Sengoku, do not leave yatai unattended.",
+  "tags": [
+   "yatai",
+   "daimyo sengoku",
+   "raid",
+   "économie"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "Z5jYW_Y8b6c",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Shinobi avec la cavalerie : empêcher la fuite",
+  "context": "Daimyo Sengoku contre Japonais, âge III, déc. 2025",
+  "steps": [],
+  "fr": "Accompagner la cavalerie lourde de shinobi, qui ralentissent les unités adverses. Un petit groupe ralenti ne peut plus fuir, et tuer un cavalier lourd très tôt aide à prendre l'avantage en nombre.",
+  "en": "Bring shinobi along with heavy cavalry, since they slow enemy units. A small slowed group can no longer escape, and killing a heavy cavalryman very early helps snowball the numbers.",
+  "tags": [
+   "shinobi",
+   "cavalerie lourde",
+   "ralentissement",
+   "daimyo sengoku"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "Z5jYW_Y8b6c",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Premiers lanciers : repérer et disperser les cerfs",
+  "context": "Japonais contre Daimyo Sengoku, âges I et II, déc. 2025",
+  "steps": [],
+  "fr": "Une caserne précoce et deux lanciers coûtent peu. S'ils tombent sur un avant-poste, ils peuvent encore repousser les cerfs adverses et servir d'éclaireurs, ce qui vaut mieux que de rester inactifs.",
+  "en": "An early barracks and a couple of spearmen cost little. If they run into an outpost, they can still push the enemy deer away and act as scouts, which beats standing idle.",
+  "tags": [
+   "lancier",
+   "caserne",
+   "cerf",
+   "éclaireur"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Z5jYW_Y8b6c",
+  "channel": "Mao Mao",
+  "kind": "reflex",
+  "title": "L'adversaire est passé aux lanciers : ne pas plonger dans sa base",
+  "context": "Daimyo Sengoku contre Japonais, âge III, déc. 2025",
+  "steps": [],
+  "fr": "Quand l'adversaire aligne assez de lanciers près de ses ressources, retirer la cavalerie lourde au lieu de forcer l'entrée. Viser plutôt des villageois isolés sur un autre côté, ou l'amélioration suivante.",
+  "en": "When the opponent has enough spearmen near their resources, pull the heavy cavalry back instead of forcing the entry. Look for isolated villagers on another side, or the next upgrade.",
+  "tags": [
+   "cavalerie lourde",
+   "lancier",
+   "raid",
+   "repli"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "qcUecPjvxlo",
+  "channel": "Swaggy Professor",
+  "kind": "tip",
+  "title": "Jin : produire des villageois à cheval jusqu'à la limite",
+  "context": "Dynastie Jin, économie, mai 2026",
+  "steps": [],
+  "fr": "Un villageois à cheval récolte comme environ 2,2 villageois ordinaires. Tant que l'or le permet, enchaîner les villageois à cheval jusqu'à la limite, et ne revenir aux villageois à pied que si l'or manque.",
+  "en": "A mounted villager gathers like about 2.2 regular villagers. As long as gold allows, chain mounted villagers up to the cap, and only go back to foot villagers when gold is short.",
+  "tags": [
+   "dynastie jin",
+   "villageois à cheval",
+   "économie"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "qcUecPjvxlo",
+  "channel": "Swaggy Professor",
+  "kind": "tip",
+  "title": "Jin : des fermes très tôt avec les villageois à cheval",
+  "context": "Dynastie Jin, âges I à III, mai 2026",
+  "steps": [],
+  "fr": "Une ferme travaillée par un villageois à cheval rapporte bien plus pour le même prix, et elle est construite plus vite. Commencer les fermes tôt permet de rester sous sa base, ce qui aide surtout contre les Français et leurs raids de chevaliers.",
+  "en": "A farm worked by a mounted villager yields far more for the same price, and is built faster. Starting farms early lets you stay under your base, which helps most against the French and their knight raids.",
+  "tags": [
+   "dynastie jin",
+   "ferme",
+   "villageois à cheval",
+   "français"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "qcUecPjvxlo",
+  "channel": "Swaggy Professor",
+  "kind": "plan",
+  "title": "Jin : deuxième forum rapide",
+  "context": "Dynastie Jin contre Français, âge II, mai 2026, à jour du patch 17.0",
+  "steps": [
+   "Produire des villageois à cheval : ils se déplacent et construisent plus vite",
+   "Poser le deuxième forum dès l'âge II avec eux",
+   "Viser la fin du chantier avant l'arrivée du premier chevalier adverse"
+  ],
+  "fr": "Le deuxième forum convient bien aux Jin, car les villageois à cheval atteignent l'emplacement et bâtissent plus vite que les autres. Contre les Français, viser la fin du chantier avant le premier chevalier ; depuis le patch 17.0, un forum est un peu plus long à construire.",
+  "en": "A second town center suits the Jin well, since mounted villagers reach the spot and build faster than others. Against the French, aim to finish it before the first knight; since patch 17.0 a town center takes a bit longer to build.",
+  "tags": [
+   "dynastie jin",
+   "deuxième forum",
+   "villageois à cheval",
+   "français"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "qcUecPjvxlo",
+  "channel": "Swaggy Professor",
+  "kind": "tip",
+  "title": "Jin : vider un sanglier en 90 secondes environ",
+  "context": "Dynastie Jin, âge II, mai 2026",
+  "steps": [],
+  "fr": "Rechercher les deux améliorations de chasse, puis envoyer huit villageois à cheval sur un sanglier : il est vidé en 90 secondes environ. Les cerfs partent aussi très vite avec ces améliorations.",
+  "en": "Research both hunting upgrades, then send eight mounted villagers to a boar: it is gone in about 90 seconds. Deer also go very fast with these upgrades.",
+  "tags": [
+   "dynastie jin",
+   "sanglier",
+   "chasse",
+   "villageois à cheval"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "qcUecPjvxlo",
+  "channel": "Swaggy Professor",
+  "kind": "counter",
+  "title": "Contrer les Jin à l'âge II : lanciers et archers",
+  "context": "Contre la dynastie Jin, âge II, mai 2026",
+  "steps": [
+   "Produire une masse de lanciers contre la cavalerie jin",
+   "Ajouter des archers : des lanciers seuls se font user à distance par les archers à cheval mohe",
+   "Garder les deux groupes ensemble et avancer"
+  ],
+  "fr": "Les Jin jouent surtout la cavalerie et leurs archers à cheval mohe sont fragiles. Lanciers et archers ensemble leur posent un gros problème ; des lanciers seuls peuvent se faire harceler à distance jusqu'à la mort.",
+  "en": "The Jin rely mostly on cavalry and their Mohe horse archers are fragile. Spearmen and archers together give them real trouble; spearmen alone can be kited to death.",
+  "tags": [
+   "dynastie jin",
+   "lancier",
+   "archer",
+   "archer mohe"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "qcUecPjvxlo",
+  "channel": "Swaggy Professor",
+  "kind": "counter",
+  "title": "Faire tomber un pavillon du dragon avancé",
+  "context": "Contre la dynastie Jin, âge III, mai 2026",
+  "steps": [
+   "Repérer le pavillon du dragon posé sur une ressource exposée",
+   "Venir avec un groupe de lanciers, même de l'âge II",
+   "Laisser les défenseurs Meng'an Mouke charger dans les lanciers",
+   "Attaquer le bâtiment et empêcher la récolte autour"
+  ],
+  "fr": "Les défenseurs qui sortent du pavillon du dragon ressemblent à des chevaliers avec moins de points de vie, et ils foncent seuls dans les lanciers. Un groupe de lanciers de l'âge II suffit pour contester la ressource.",
+  "en": "The defenders that come out of the Dragon Pavilion are like knights with less health, and they charge into spearmen on their own. A group of Feudal spearmen is enough to contest the resource.",
+  "tags": [
+   "dynastie jin",
+   "pavillon du dragon",
+   "meng'an mouke",
+   "lancier"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "qcUecPjvxlo",
+  "channel": "Swaggy Professor",
+  "kind": "tip",
+  "title": "Jin : pas d'arbalète à support à l'âge II",
+  "context": "Dynastie Jin, âge II, mai 2026, à jour du patch 17.0",
+  "steps": [],
+  "fr": "L'arbalète à support sert contre de gros groupes d'infanterie de mêlée, ce qu'on voit rarement à l'âge II. À la sortie de la civilisation, le conseil était de ne pas en faire à ce stade. Elle a été renforcée aux patchs 16.1.10056 et 17.0, mais son rôle reste le même : ne la sortir que face à une masse de lanciers.",
+  "en": "The bed crossbow is meant for large groups of melee infantry, which are rare in the Feudal Age. At the civilization's release, the advice was to skip it at that stage. It was buffed in patches 16.1.10056 and 17.0, but its role is the same: only make it against a mass of spearmen.",
+  "tags": [
+   "dynastie jin",
+   "arbalète à support",
+   "âge féodal"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "qcUecPjvxlo",
+  "channel": "Swaggy Professor",
+  "kind": "tip",
+  "title": "Jin : hall de la montagne seulement avec des reliques",
+  "context": "Dynastie Jin, âge III, mai 2026",
+  "steps": [],
+  "fr": "Le hall de la montagne est très rentable avec des reliques et des fermes déjà en place, par exemple après un âge III rapide. Sans relique, on perd la moitié de son intérêt : choisir alors l'autre monument.",
+  "en": "The Mountain Hall pays off well with relics and farms already in place, for example after a fast castle. Without relics you lose half of its value, so pick the other landmark.",
+  "tags": [
+   "dynastie jin",
+   "hall de la montagne",
+   "relique",
+   "ferme"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "qcUecPjvxlo",
+  "channel": "Swaggy Professor",
+  "kind": "tip",
+  "title": "Pagode des fleurs : garder le jardin pour le grand combat",
+  "context": "Dynastie Jin, pagode des fleurs, mai 2026",
+  "steps": [],
+  "fr": "Le bonus de récolte du jardin s'oublie facilement en fin de partie. Son bonus de 25 % en vitesse d'attaque est plus décisif : le poser sous une masse d'arbalétriers ou d'érupteurs au début d'une grosse bataille.",
+  "en": "The garden's gathering bonus is easy to forget late in the game. Its 25% attack speed bonus is more decisive: drop it under a mass of crossbowmen or eruptors at the start of a big battle.",
+  "tags": [
+   "dynastie jin",
+   "pagode des fleurs",
+   "vitesse d'attaque",
+   "combat"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "qcUecPjvxlo",
+  "channel": "Swaggy Professor",
+  "kind": "plan",
+  "title": "Jin : ouverture agressive à l'âge I ou sur l'eau",
+  "context": "Dynastie Jin, âge I, mai 2026",
+  "steps": [
+   "Profiter des trois villageois à cheval du départ, rapides et bons constructeurs",
+   "Sur terre : bâtir une caserne très tôt et sortir des lanciers",
+   "Sur une carte d'eau : envoyer un villageois à cheval au rivage et poser le port avant l'adversaire",
+   "Retarder la première maison : les villageois à cheval sortent plus lentement, la place manque plus tard",
+   "Sur une carte mixte, se rappeler que les unités de l'âge II restent faibles"
+  ],
+  "fr": "Les trois villageois à cheval du départ rendent l'attaque de l'âge I et l'ouverture sur l'eau des Jin très rapides. Ils arrivent et construisent avant l'adversaire, et la première maison peut attendre.",
+  "en": "The three starting mounted villagers make the Jin's Dark Age rush and water opening very fast. They arrive and build before the opponent, and the first house can wait.",
+  "tags": [
+   "dynastie jin",
+   "âge sombre",
+   "caserne",
+   "port",
+   "eau"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "4A0w4Fctg3U",
+  "channel": "Valdy",
+  "kind": "plan",
+  "title": "Jin : raids et défense plutôt que combat frontal",
+  "context": "Dynastie Jin, plan général, mai 2026",
+  "steps": [
+   "Éviter la grande bataille de face à l'âge II : pas d'archers à pied",
+   "Garder la carte avec les archers à cheval mohe et les pagodes de fer, en raids",
+   "Attirer l'adversaire vers les tours, donjons et emplacements Meng'an Mouke",
+   "Récolter sur la carte avec les villageois à cheval",
+   "Si l'on est repoussé, faire apparaître les rennes de la chasse collective sous le forum"
+  ],
+  "fr": "Les Jin gagnent en harcelant et en laissant l'adversaire attaquer leurs défenses, pas en l'affrontant de face. S'il faut se replier, la chasse collective fournit de la nourriture sous le forum.",
+  "en": "The Jin win by harassing and letting the opponent attack their defenses, not by meeting them head-on. If you are pushed back, Collective Hunting provides food under the town center.",
+  "tags": [
+   "dynastie jin",
+   "raid",
+   "défense",
+   "chasse collective"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "4A0w4Fctg3U",
+  "channel": "Valdy",
+  "kind": "tip",
+  "title": "Jin : coller l'écurie de guerre à la prairie",
+  "context": "Dynastie Jin, âge II, mai 2026, à jour du patch 17.1.12388",
+  "steps": [],
+  "fr": "Une prairie ne sert à produire des unités que si l'écurie de guerre est dans sa zone. Depuis le patch 17.1, la prairie se construit librement dès l'âge II : la placer pour que sa zone touche l'écurie, et sortir ainsi de la cavalerie instantanément et un peu moins cher.",
+  "en": "A grassland only helps production if the war stable stands in its area. Since patch 17.1, grasslands can be built freely from the Feudal Age: place it so its area touches the stable, and get cavalry instantly and slightly cheaper.",
+  "tags": [
+   "dynastie jin",
+   "prairie",
+   "écurie de guerre",
+   "placement"
+  ],
+  "level": "low",
+  "verif": "corrige"
+ },
+ {
+  "video": "4A0w4Fctg3U",
+  "channel": "Valdy",
+  "kind": "tip",
+  "title": "Jin : garder ses chevaux pour une vague de cavalerie",
+  "context": "Dynastie Jin, âges II à IV, mai 2026",
+  "steps": [],
+  "fr": "Chaque prairie garde jusqu'à cinq chevaux, qui donnent des points de vie à la cavalerie. Les accumuler avec des ressources en banque permet ensuite de sortir plusieurs cavaliers d'un coup, pour défendre ou pour attaquer au bon moment.",
+  "en": "Each grassland stores up to five horses, which give health to cavalry. Saving them along with banked resources lets you spawn several cavalry at once, to defend or for a timing attack.",
+  "tags": [
+   "dynastie jin",
+   "prairie",
+   "cheval",
+   "cavalerie"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "4A0w4Fctg3U",
+  "channel": "Valdy",
+  "kind": "reflex",
+  "title": "Âge III atteint : envoyer un émissaire au comptoir neutre",
+  "context": "Dynastie Jin, âge III, mai 2026",
+  "steps": [],
+  "fr": "Dès l'âge III, former un émissaire et l'envoyer établir un tributaire au comptoir neutre. Il apporte de la nourriture sans prendre de population et trois villageois à cheval de plus ; protéger les paysans, qui peuvent être tués.",
+  "en": "As soon as you hit the Castle Age, train an emissary and send it to establish a tributary at the neutral trade post. It brings food without using population and three more mounted villagers; protect the peasants, as they can be killed.",
+  "tags": [
+   "dynastie jin",
+   "émissaire",
+   "tributaire",
+   "comptoir neutre"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "4A0w4Fctg3U",
+  "channel": "Valdy",
+  "kind": "tip",
+  "title": "Forêt de pagodes : mettre trois moines avant la conversion",
+  "context": "Dynastie Jin, âge IV, mai 2026",
+  "steps": [],
+  "fr": "Poser la forêt de pagodes là où les combats auront lieu et y mettre trois moines avant de lancer la conversion : la zone grandit avec chaque moine. La capacité met 7 minutes à revenir, donc la garder pour un grand combat.",
+  "en": "Place the Pagoda Forest where fights will happen and garrison three monks before triggering the conversion: the area grows with each monk. It takes 7 minutes to recharge, so save it for a big fight.",
+  "tags": [
+   "dynastie jin",
+   "forêt de pagodes",
+   "moine",
+   "conversion"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "4A0w4Fctg3U",
+  "channel": "Valdy",
+  "kind": "tip",
+  "title": "Jin : ne pas trop investir dans les donjons",
+  "context": "Dynastie Jin, âges III et IV, mai 2026",
+  "steps": [],
+  "fr": "Un donjon jin avec toutes ses améliorations est redoutable mais très cher, et il tombe quand même face aux trébuchets. Choisir quelques emplacements utiles au lieu de tout acheter.",
+  "en": "A fully upgraded Jin keep is fearsome but very expensive, and it still falls to trebuchets. Pick a few useful emplacements instead of buying everything.",
+  "tags": [
+   "dynastie jin",
+   "donjon",
+   "trébuchet"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "4A0w4Fctg3U",
+  "channel": "Valdy",
+  "kind": "tip",
+  "title": "Jin : les améliorations à prendre en priorité",
+  "context": "Dynastie Jin, âges III et IV, mai 2026",
+  "steps": [],
+  "fr": "À l'université, l'armure lamellaire rembourrée donne 25 % de points de vie à la cavalerie et à l'infanterie de mêlée. À la caserne, les grands boucliers ajoutent 3 d'armure à distance aux hommes d'armes. À l'atelier des machines, Pili pao aide trébuchets et nids d'abeilles contre les bâtiments défensifs.",
+  "en": "At the university, Padded Lamellar gives 25% health to cavalry and melee infantry. At the barracks, Tower Shields add 3 ranged armor to men-at-arms. At the machine workshop, Pili Pao helps trebuchets and nests of bees against defensive buildings.",
+  "tags": [
+   "dynastie jin",
+   "université",
+   "armure lamellaire rembourrée",
+   "grands boucliers",
+   "pili pao"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "3lyJB6qOvKM",
+  "channel": "Aussie_Drongo",
+  "kind": "plan",
+  "title": "Jin : pression puis reliques avec le hall de la montagne",
+  "context": "Dynastie Jin, âges II et III, mai 2026 (stratégie théorique, partiel)",
+  "steps": [
+   "Passer à l'âge II avec la grande pâture",
+   "Sortir une pagode de fer, puis des archers à cheval mohe, et utiliser les chevaux pour d'autres pagodes",
+   "Gêner l'or adverse et garder l'adversaire dans sa base",
+   "Passer à l'âge III avec le hall de la montagne et ramasser les reliques",
+   "Choisir la suite : plus d'armée, deuxième forum, ou comptoirs avec des émissaires"
+  ],
+  "fr": "La grande pâture sert d'écurie et permet de mettre la pression sans autre bâtiment militaire. Pendant que l'adversaire reste chez lui, passer à l'âge III avec le hall de la montagne et prendre les reliques.",
+  "en": "The Great Pasture acts as a stable and lets you pressure without another military building. While the opponent stays home, go Castle with the Mountain Hall and take the relics.",
+  "tags": [
+   "dynastie jin",
+   "grande pâture",
+   "hall de la montagne",
+   "relique",
+   "pression"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "3lyJB6qOvKM",
+  "channel": "Aussie_Drongo",
+  "kind": "plan",
+  "title": "Jin : deux forums, pagode des fleurs et pavillon du dragon",
+  "context": "Dynastie Jin, âges II et III, mai 2026 (stratégie théorique, partiel)",
+  "steps": [
+   "Rechercher l'ascendance mohe tôt au moulin",
+   "Passer à l'âge II avec la pagode des fleurs",
+   "Poser le deuxième forum sur l'or",
+   "Y faire apparaître les rennes de la chasse collective",
+   "Placer le jardin de fleurs pour couvrir à la fois l'or et les rennes",
+   "Passer à l'âge III avec le pavillon du dragon, placé pour défendre les deux forums"
+  ],
+  "fr": "Regrouper or, rennes et jardin de fleurs autour du deuxième forum cumule les bonus de récolte. Le pavillon du dragon donne ensuite des défenseurs à chaque forum pour protéger cette économie.",
+  "en": "Grouping gold, reindeer and the flower garden around the second town center stacks the gathering bonuses. The Dragon Pavilion then gives defenders to every town center to protect that economy.",
+  "tags": [
+   "dynastie jin",
+   "deuxième forum",
+   "pagode des fleurs",
+   "pavillon du dragon",
+   "chasse collective"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "3lyJB6qOvKM",
+  "channel": "Aussie_Drongo",
+  "kind": "tip",
+  "title": "Jin : utiliser les chevaux pour les pagodes de fer",
+  "context": "Dynastie Jin, âge II, mai 2026",
+  "steps": [],
+  "fr": "Une pagode de fer demande 40 secondes de production, un archer à cheval mohe 17. Mettre les mohe en file normale et dépenser les chevaux de la prairie pour des pagodes de fer instantanées : une seule écurie suffit plus longtemps.",
+  "en": "An iron pagoda takes 40 seconds to train, a Mohe horse archer 17. Queue the Mohe normally and spend grassland horses on instant iron pagodas: a single stable goes further.",
+  "tags": [
+   "dynastie jin",
+   "pagode de fer",
+   "archer mohe",
+   "prairie",
+   "production"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "3lyJB6qOvKM",
+  "channel": "Aussie_Drongo",
+  "kind": "reflex",
+  "title": "Un émissaire jin accompagne l'armée : le tuer d'abord",
+  "context": "Contre la dynastie Jin, âge III, mai 2026",
+  "steps": [],
+  "fr": "Quand un émissaire arrive avec l'armée jin, le viser en priorité avec les archers. Il peut soudoyer jusqu'à 750 ressources d'unités, qui deviennent neutres et attaquent tout le monde.",
+  "en": "When an emissary comes with the Jin army, focus it first with archers. It can bribe up to 750 resources' worth of units, which turn neutral and attack everyone.",
+  "tags": [
+   "dynastie jin",
+   "émissaire",
+   "soudoyer",
+   "archer"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "3lyJB6qOvKM",
+  "channel": "Aussie_Drongo",
+  "kind": "plan",
+  "title": "Jin : composition d'âge III autour des nids d'abeilles",
+  "context": "Dynastie Jin, âge III, mai 2026 (composition conseillée, peu testée)",
+  "steps": [
+   "Masser des lanciers et rechercher les lances foudroyantes",
+   "Ajouter des arbalétriers",
+   "Ajouter des nids d'abeilles contre les archers, avec la défense de porc-épic contre la mêlée",
+   "Combattre près de l'atelier des machines, qui répare les engins de siège"
+  ],
+  "fr": "Lanciers à lances foudroyantes, arbalétriers et nids d'abeilles se couvrent les uns les autres. L'atelier des machines répare les engins proches, donc se battre à côté est un vrai avantage.",
+  "en": "Spearmen with Storm Lances, crossbowmen and nests of bees cover each other. The machine workshop repairs nearby siege, so fighting next to it is a real advantage.",
+  "tags": [
+   "dynastie jin",
+   "lancier",
+   "arbalétrier",
+   "nid d'abeilles",
+   "atelier des machines"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "3lyJB6qOvKM",
+  "channel": "Aussie_Drongo",
+  "kind": "tip",
+  "title": "Hall de la montagne : attaquer une fois la bénédiction lancée",
+  "context": "Dynastie Jin, âge III, mai 2026",
+  "steps": [],
+  "fr": "Perdre des unités fait baisser le karma. Éviter donc les pertes jusqu'à 1 000 points, puis profiter des 60 secondes de bénédiction pour attaquer, car on ne gagne pas de karma pendant ce temps.",
+  "en": "Losing units lowers karma. So avoid losses until 1,000 points, then use the 60 seconds of blessing to attack, since no karma builds up during that time.",
+  "tags": [
+   "dynastie jin",
+   "hall de la montagne",
+   "karma",
+   "attaque"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "3lyJB6qOvKM",
+  "channel": "Aussie_Drongo",
+  "kind": "counter",
+  "title": "Contrer les fantassins Zhanma",
+  "context": "Contre la dynastie Jin, âge IV, mai 2026",
+  "steps": [
+   "Ne pas envoyer la cavalerie : ces fantassins ont un bonus contre elle",
+   "Produire des arbalétriers et des unités à arme à feu",
+   "Protéger ce groupe, car le joueur jin cherchera à le tuer en premier"
+  ],
+  "fr": "Les fantassins Zhanma ont beaucoup de points de vie, une bonne armure et un bonus contre la cavalerie. Les arbalétriers et les armes à feu sont la réponse la plus sûre.",
+  "en": "Zhanma swordsmen have a lot of health, solid armor and a bonus against cavalry. Crossbowmen and gunpowder units are the safest answer.",
+  "tags": [
+   "dynastie jin",
+   "fantassin zhanma",
+   "arbalétrier",
+   "arme à feu"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ }
+]

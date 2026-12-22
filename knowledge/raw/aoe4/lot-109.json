@@ -1,0 +1,953 @@
+[
+ {
+  "video": "SVGKDIf3qm4",
+  "channel": "RTSPapercut",
+  "kind": "plan",
+  "title": "Horde d'or : tour sur le cerf ou le sanglier dès l'âge II",
+  "context": "Horde d'or, âge I-II, janv. 2026",
+  "steps": [
+   "Pendant la montée à l'âge II, mettre huit villageois au bois et éclairer pour savoir quel cerf ou sanglier est sûr",
+   "Dès que le bois suffit, envoyer ces huit villageois poser une tour fortifiée sur cette nourriture",
+   "Garder quelques villageois au bois à la base pour payer une ger, et ramener le gibier vers elle avec l'éclaireur",
+   "Poser les bâtiments militaires autour de la tour pour profiter de l'édit de production",
+   "Passer à l'édit défensif si l'adversaire vient se battre sous la tour"
+  ],
+  "fr": "La nourriture de la carte relance une économie freinée par le coût des unités doublées. Une tour fortifiée protège les villageois et accélère en même temps la production posée autour.",
+  "en": "Map food restarts an economy slowed by paying for units in pairs. A fortified outpost protects the villagers and speeds up the production built around it.",
+  "tags": [
+   "horde d'or",
+   "cerf",
+   "sanglier",
+   "avant-poste fortifié",
+   "édit de production"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "SVGKDIf3qm4",
+  "channel": "RTSPapercut",
+  "kind": "counter",
+  "title": "Horde d'or contre un château rapide : tout miser sur l'âge II",
+  "context": "Horde d'or contre château rapide, âge II, janv. 2026",
+  "steps": [
+   "Envoyer Batu Khan et l'éclaireur gêner l'adversaire dès la montée",
+   "Ajouter une caserne et un stand de tir, et sortir des Torguuds dès que la pierre le permet",
+   "Poser l'ovoo suivant, puis ajouter archers, Kharash et lanciers",
+   "Prendre l'armure à distance à la forge",
+   "Plonger sur l'or pendant sa montée et chasser les villageois",
+   "S'il tient, ajouter des Keshiks et des béliers et continuer à lui couper les ressources"
+  ],
+  "fr": "Le Khan, les Torguuds et les archers sont assez solides pour plonger sur l'or d'un adversaire qui saute l'âge II. S'il arrive quand même à l'âge III, les lanciers gèrent ses chevaliers et les Keshiks ses hommes d'armes.",
+  "en": "The Khan, Torguuds and archers are tanky enough to dive the gold of an opponent skipping Feudal. If they still reach Castle, spearmen handle knights and Keshiks handle men-at-arms.",
+  "tags": [
+   "horde d'or",
+   "château rapide",
+   "torguud",
+   "archer",
+   "kharash",
+   "plongée"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "SVGKDIf3qm4",
+  "channel": "RTSPapercut",
+  "kind": "counter",
+  "title": "Horde d'or contre une civ à chevaliers : jouer défensif",
+  "context": "Horde d'or contre civ à chevaliers, âge II, janv. 2026",
+  "steps": [
+   "Produire Keshiks, Torguuds et lanciers",
+   "Mettre une tour sur l'or pour payer les Keshiks",
+   "Se battre près de l'or ou de la nourriture, sous l'édit défensif",
+   "Ajouter des enclos à bétail petit à petit",
+   "Sortir sur la carte quand l'adversaire rentre chez lui pour passer l'âge III"
+  ],
+  "fr": "Contre des chevaliers d'âge II, il faut prendre les combats près de ses tours et construire son économie d'enclos derrière. La sortie se fait après un bon combat ou quand l'adversaire se replie.",
+  "en": "Against Feudal knights, take fights near your towers and grow a stockyard economy behind them. Move out after a good fight or when the opponent falls back.",
+  "tags": [
+   "horde d'or",
+   "chevalier",
+   "keshik",
+   "lancier",
+   "édit défensif"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "SVGKDIf3qm4",
+  "channel": "RTSPapercut",
+  "kind": "counter",
+  "title": "Horde d'or contre une civ sans chevaliers : Khan, Torguuds et archers",
+  "context": "Horde d'or contre civ sans chevaliers, âge II, janv. 2026",
+  "steps": [
+   "Harceler avec Batu Khan et les Torguuds",
+   "Monter une masse d'archers à la base pendant ce temps",
+   "Garder la nourriture de la carte sous surveillance et ajouter des enclos à bétail",
+   "Prendre un combat favorable une fois les archers assez nombreux"
+  ],
+  "fr": "Les Torguuds sont si résistants que l'adversaire doit sortir des lanciers, ce qui laisse les archers faire leur travail.",
+  "en": "Torguuds are so tanky that the opponent is forced into spearmen, which lets your archers do their job.",
+  "tags": [
+   "horde d'or",
+   "torguud",
+   "batu khan",
+   "archer",
+   "harcèlement"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "SVGKDIf3qm4",
+  "channel": "RTSPapercut",
+  "kind": "plan",
+  "title": "Horde d'or : dans quel ordre dépenser la pierre à l'âge III",
+  "context": "Horde d'or, âge III, janv. 2026, à jour du patch 16.1",
+  "steps": [
+   "Prendre l'offrande aux ovoos à la ger : elle coûte du bois et de l'or, et augmente la pierre de 20 %",
+   "Si l'or manque, débloquer d'abord l'édit des enclos et regrouper les enclos près de tours",
+   "Si l'or est sûr, prendre d'abord l'approvisionnement amélioré à la forge (production 50 % plus rapide)",
+   "Prendre ensuite les renforts du stand de tir, puis de l'écurie, puis de la caserne",
+   "Arrêter la production de Torguuds en continu pour économiser la pierre"
+  ],
+  "fr": "À l'âge III, on ne paie souvent qu'une ou deux grosses améliorations de pierre, donc l'ordre compte. Sans or, l'édit des enclos passe en premier ; avec de l'or, c'est la vitesse de production.",
+  "en": "In Castle you often afford only one or two big stone upgrades, so order matters. Without gold, the stockyard edict comes first; with gold, it is production speed.",
+  "tags": [
+   "horde d'or",
+   "pierre",
+   "ovoo",
+   "renforts",
+   "édit des enclos",
+   "forge"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "SVGKDIf3qm4",
+  "channel": "RTSPapercut",
+  "kind": "tip",
+  "title": "Yasak moscovite ou Ovoos à reliques",
+  "context": "Horde d'or, passage à l'âge III, janv. 2026",
+  "steps": [],
+  "fr": "Yasak moscovite convient pour attaquer, pour jouer beaucoup d'unités lourdes ou quand on se fait pousser pendant la montée : +2 armure à distance et du bois passif. Les Ovoos à reliques conviennent à une partie plus économique, si l'on contrôle assez la carte pour ramener des reliques.",
+  "en": "Muscovy Yasak suits attacking, heavy-unit armies or being pushed while aging up: +2 ranged armor and passive wood. Relic Ovoos suit a more economic game, if you have enough map control to bring relics home.",
+  "tags": [
+   "horde d'or",
+   "yasak moscovite",
+   "ovoos à reliques",
+   "âge III"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "SVGKDIf3qm4",
+  "channel": "RTSPapercut",
+  "kind": "tip",
+  "title": "Horde d'or : éviter le second centre-ville",
+  "context": "Horde d'or, âge II, janv. 2026",
+  "steps": [],
+  "fr": "Le second centre-ville est le plan le plus faible ici : les villageois sortent par deux et coûtent 200 nourriture d'un coup, ce qui laisse trop peu d'unités contre une attaque ou un château rapide. Mieux vaut investir dans les enclos et la pierre.",
+  "en": "A second town center is the weakest plan here: villagers come in pairs and cost 200 food at once, leaving too few units against an attack or a fast castle. Invest in stockyards and stone instead.",
+  "tags": [
+   "horde d'or",
+   "second centre-ville",
+   "économie"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "SVGKDIf3qm4",
+  "channel": "RTSPapercut",
+  "kind": "tip",
+  "title": "Enclos à bétail : les ajouter dès que du bois traîne",
+  "context": "Horde d'or, âge II-III, janv. 2026",
+  "steps": [],
+  "fr": "Un enclos à bétail coûte cher d'un coup, mais il accueille quatre villageois et rapporte plus que quatre fermes de base. Rallie au bois, puis retire quatre villageois du bois pour poser un enclos à chaque surplus.",
+  "en": "A stockyard is a big upfront cost, but it holds four villagers and out-gathers four basic farms. Rally to wood, then pull four villagers off wood to drop a stockyard with every surplus.",
+  "tags": [
+   "horde d'or",
+   "enclos à bétail",
+   "bois",
+   "économie"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "SVGKDIf3qm4",
+  "channel": "RTSPapercut",
+  "kind": "plan",
+  "title": "Horde d'or : la poussée d'âge IV",
+  "context": "Horde d'or, âge IV, janv. 2026",
+  "steps": [
+   "Avoir les renforts du stand de tir et de l'écurie, et l'amélioration d'armure des cavaliers",
+   "Produire cavaliers, Torguuds et canonniers à main par groupes de trois",
+   "Placer une tour près du futur combat",
+   "Lancer la charge glorieuse de la tour (vitesse +50 %, 15 % de dégâts en moins)",
+   "Laisser le cri de Batu Khan se déclencher et tirer sa flèche d'affaiblissement sur l'ennemi",
+   "Entourer ses enclos de tours à canon contre les raids, faute de murs de pierre"
+  ],
+  "fr": "Une tour avancée, la charge glorieuse et les deux effets du Khan rendent l'armée plus rapide, plus solide et plus dangereuse au même moment. La production par trois remplace ensuite les pertes.",
+  "en": "A forward tower, Glorious Charge and both Khan effects make the army faster, tougher and deadlier at the same time. Batches of three then replace the losses.",
+  "tags": [
+   "horde d'or",
+   "charge glorieuse",
+   "batu khan",
+   "canonnier à main",
+   "cavalier",
+   "âge IV"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "SVGKDIf3qm4",
+  "channel": "RTSPapercut",
+  "kind": "plan",
+  "title": "Horde d'or en 3v3 ou 4v4 : reliques et Kipchaks",
+  "context": "Horde d'or, 3v3 et 4v4, janv. 2026",
+  "steps": [
+   "Passer vite à l'âge III, protégé par la taille de la carte et les alliés",
+   "Choisir les Ovoos à reliques et viser au moins quatre reliques",
+   "Débloquer le triple tir et masser des Kipchaks pour raider et reculer en tirant",
+   "Protéger les Kipchaks avec quelques cavaliers, Keshiks ou Torguuds et le bonus du Khan",
+   "Compléter à l'âge IV avec la dîme aux ovoos et l'édit des enclos"
+  ],
+  "fr": "Les grandes cartes donnent le temps de prendre des reliques et de payer le triple tir. Quatre ovoos à reliques forment une économie d'âge IV énorme, même sans commerce.",
+  "en": "Large maps give time to grab relics and pay for Triple Shot. Four relic ovoos make a huge Imperial economy even without trade.",
+  "tags": [
+   "horde d'or",
+   "kipchak",
+   "relique",
+   "triple tir",
+   "équipe"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "x-8opgPFFWQ",
+  "channel": "BeastyqtSC2",
+  "kind": "build",
+  "title": "Horde d'or : ouverture standard vers la pression d'âge II",
+  "context": "Horde d'or, âge I-II, mars 2026",
+  "steps": [
+   "Mettre quatre villageois sur les moutons ; le cinquième construit l'ovoo, la tente dorée puis la ger de l'or",
+   "Rallier à la nourriture jusqu'à huit, puis en déplacer un sur l'or : sept à la nourriture, deux à l'or",
+   "Rallier à la nourriture jusqu'à la montée",
+   "Lancer la montée Khan et Torguuds et envoyer huit villageois au bois, en en gardant huit à la nourriture",
+   "Envoyer un villageois près de la deuxième pierre pour poser l'ovoo dès l'âge II",
+   "Sortir Batu Khan puis des Torguuds, et poser deux bâtiments militaires selon l'adversaire"
+  ],
+  "fr": "Un seul villageois construit tout au début, les autres nourrissent la production. Le Khan et les Torguuds harcèlent ensuite pendant que l'économie et les archers montent.",
+  "en": "One villager builds everything early while the others feed production. The Khan and Torguuds then harass while economy and archers build up.",
+  "tags": [
+   "horde d'or",
+   "ordre de construction",
+   "ovoo",
+   "tente dorée",
+   "torguud"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "x-8opgPFFWQ",
+  "channel": "BeastyqtSC2",
+  "kind": "counter",
+  "title": "Horde d'or contre un rush d'âge I : prendre l'or et partir",
+  "context": "Horde d'or contre Japonais, âge I, mars 2026",
+  "steps": [
+   "Mettre trois villageois sur l'or très tôt, prendre juste de quoi monter, puis les retirer",
+   "Tout rallier à la nourriture et lancer la montée Khan et Torguuds",
+   "Réparer l'ovoo s'il est à portée du centre-ville ; sinon, le laisser tomber",
+   "Mettre huit villageois au bois et sept à la nourriture",
+   "À 30-40 secondes de l'âge II, reposer un ovoo sur une autre pierre si aucun lancier n'y est",
+   "Faire un stand de tir pour chasser les lanciers et envoyer Khan et Torguuds attaquer chez lui"
+  ],
+  "fr": "L'or de la montée compte plus que l'ovoo. Une fois à l'âge II, les archers nettoient les lanciers et la cavalerie va mettre la pression en face au lieu de charger dans les lances.",
+  "en": "The gold for the age-up matters more than the ovoo. Once in Feudal, archers clear the spearmen while the cavalry pressures the enemy base instead of charging into spears.",
+  "tags": [
+   "horde d'or",
+   "japonais",
+   "rush âge I",
+   "ovoo",
+   "archer"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "x-8opgPFFWQ",
+  "channel": "BeastyqtSC2",
+  "kind": "reflex",
+  "title": "Or et pierre côte à côte et caserne adverse : poser une tour",
+  "context": "Horde d'or, âge I, mars 2026",
+  "steps": [],
+  "fr": "Si l'éclaireur voit une caserne d'âge I et que ton or et ta pierre sont voisins, coupe du bois et pose une tour qui couvre les deux. S'ils sont éloignés, oublie la tour : l'adversaire ira simplement sur l'autre.",
+  "en": "If your scout sees a Dark Age barracks and your gold and stone sit next to each other, chop wood and place a tower covering both. If they are apart, skip the tower: the opponent just goes to the other one.",
+  "tags": [
+   "horde d'or",
+   "rush âge I",
+   "avant-poste fortifié",
+   "éclaireur"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "x-8opgPFFWQ",
+  "channel": "BeastyqtSC2",
+  "kind": "counter",
+  "title": "Couper l'or d'un château rapide avec la Horde d'or",
+  "context": "Horde d'or contre château rapide, âge II, mars 2026",
+  "steps": [
+   "Produire lanciers et archers, avec des Torguuds dès qu'il y a de la pierre",
+   "Toujours ajouter des Kharash pour leur bonus d'armure",
+   "Passer l'armure à distance de la forge avant les améliorations économiques",
+   "Plonger sur les tours de l'or, les brûler et viser lanciers et villageois avec les archers",
+   "Laisser une unité en patrouille sur les autres filons d'or de la carte",
+   "Si les unités d'âge III se multiplient, chercher le filon qu'il mine en cachette"
+  ],
+  "fr": "Avec l'armure des Kharash et de la forge, les tours font très peu de dégâts. Même arrivé à l'âge III, l'adversaire n'a alors ni or ni nourriture pour produire.",
+  "en": "With armor from Kharash and the blacksmith, towers deal very little damage. Even in Castle, the opponent then has neither gold nor food to produce.",
+  "tags": [
+   "horde d'or",
+   "château rapide",
+   "kharash",
+   "forge",
+   "or"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "x-8opgPFFWQ",
+  "channel": "BeastyqtSC2",
+  "kind": "reflex",
+  "title": "Choisir ses bâtiments d'âge II selon la cavalerie adverse",
+  "context": "Horde d'or, âge II, mars 2026",
+  "steps": [],
+  "fr": "Si la civ en face a des chevaliers à l'âge II, ou fonce vers l'âge III, fais caserne et stand de tir. Si elle n'en a pas, fais écurie et stand de tir : tu deviens la civ à chevaliers avec tes Keshiks.",
+  "en": "If the opposing civ has Feudal knights, or is rushing to Castle, build barracks and archery range. If it does not, build stable and archery range: your Keshiks make you the knight civ.",
+  "tags": [
+   "horde d'or",
+   "keshik",
+   "lancier",
+   "archer",
+   "adaptation"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "x-8opgPFFWQ",
+  "channel": "BeastyqtSC2",
+  "kind": "plan",
+  "title": "Horde d'or contre Byzantins : Keshiks et archers",
+  "context": "Horde d'or contre Byzantins, âge II, mars 2026",
+  "steps": [
+   "Ouvrir écurie puis stand de tir, car les lanciers se feraient abattre par les archers longs",
+   "Ajouter deux ou trois paires de villageois à l'or pour payer Keshiks et améliorations économiques",
+   "Harceler avec Khan, Torguuds et Keshiks",
+   "Accumuler des archers à la base contre les Limitanei et les lanciers",
+   "Prendre cerfs, sanglier puis baies grâce au contrôle de la carte"
+  ],
+  "fr": "Contre une civ d'infanterie, les Keshiks tiennent la carte pendant que les archers s'accumulent. Ce contrôle permet d'aller chercher la nourriture extérieure.",
+  "en": "Against an infantry civ, Keshiks hold the map while archers build up. That control lets you take the outside food.",
+  "tags": [
+   "horde d'or",
+   "byzantins",
+   "keshik",
+   "archer",
+   "limitanei"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "x-8opgPFFWQ",
+  "channel": "BeastyqtSC2",
+  "kind": "tip",
+  "title": "Contre la cavalerie, remplacer le gibier par des enclos",
+  "context": "Horde d'or contre civ à chevaliers, âge II, mars 2026",
+  "steps": [],
+  "fr": "Aller sur les cerfs expose les villageois aux raids. Contre une civ de cavalerie, mets douze villageois au bois au lieu de huit et pose un enclos autour du centre-ville à chaque surplus de bois.",
+  "en": "Going to deer exposes villagers to raids. Against a cavalry civ, put twelve villagers on wood instead of eight and drop a stockyard around the town center with each wood surplus.",
+  "tags": [
+   "horde d'or",
+   "enclos à bétail",
+   "raid",
+   "chevalier"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "x-8opgPFFWQ",
+  "channel": "BeastyqtSC2",
+  "kind": "reflex",
+  "title": "Château rapide sans armée : plonger sous le centre-ville",
+  "context": "Horde d'or, âge II, mars 2026",
+  "steps": [],
+  "fr": "Quand l'adversaire n'a presque pas d'unités et beaucoup de villageois inactifs, plonge sous son centre-ville : il ne peut pas tous les abriter. Perdre l'armée est acceptable si elle tue une quinzaine de villageois, puis passe l'âge III.",
+  "en": "When the opponent has almost no units and many idle villagers, dive under the town center: they cannot garrison them all. Losing the army is fine if it kills around fifteen villagers, then age up.",
+  "tags": [
+   "horde d'or",
+   "plongée",
+   "centre-ville",
+   "villageois"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "cm7J0UHfsLg",
+  "channel": "ClumsyGoldfish",
+  "kind": "build",
+  "title": "Horde d'or : huit à la nourriture, trois à l'or",
+  "context": "Horde d'or, âge I, févr. 2026",
+  "steps": [
+   "Envoyer quatre villageois sur les moutons, collés au centre-ville, et un à l'ovoo",
+   "Le constructeur fait ensuite la tente dorée, une ger sur l'or, puis mine",
+   "Rallier à la nourriture jusqu'à huit villageois",
+   "Envoyer la paire suivante à l'or, pour un total de trois",
+   "Envoyer la suivante au bois, ou un villageois au bois et un à la nourriture par sécurité",
+   "Lancer la montée, et forcer un dépôt de nourriture si le centre-ville risque de s'arrêter"
+  ],
+  "fr": "L'ovoo d'âge I donne la pierre pour sortir Batu Khan dès l'âge II. Le point délicat est d'avoir encore 100 nourriture pour les villageois juste après la montée.",
+  "en": "The Dark Age ovoo provides the stone for Batu Khan as soon as you hit Feudal. The tricky part is still having 100 food for villagers right after clicking up.",
+  "tags": [
+   "horde d'or",
+   "ordre de construction",
+   "ovoo",
+   "moutons"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "cm7J0UHfsLg",
+  "channel": "ClumsyGoldfish",
+  "kind": "plan",
+  "title": "Horde d'or : pression d'âge II sans unités en or",
+  "context": "Horde d'or, âge II, févr. 2026",
+  "steps": [
+   "Prendre 100 or pour l'amélioration de bûcheron, puis retirer les villageois de l'or",
+   "Poser le deuxième ovoo dès l'âge II et sortir Batu Khan",
+   "Monter à dix villageois au bois, puis rallier à la nourriture",
+   "Ajouter caserne et stand de tir près d'une tour fortifiée",
+   "Harceler avec Khan et Torguuds devant, archers et lanciers derrière",
+   "Revenir à l'or pour la forge et l'armure à distance"
+  ],
+  "fr": "Le Khan et les Torguuds coûtent de la pierre et de la nourriture, donc l'or peut attendre. Archers contre lanciers, puis lanciers contre cavaliers : on suit ce que l'adversaire sort.",
+  "en": "The Khan and Torguuds cost stone and food, so gold can wait. Archers against spearmen, then spearmen against horsemen: follow what the opponent makes.",
+  "tags": [
+   "horde d'or",
+   "torguud",
+   "batu khan",
+   "archer",
+   "pression"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "cm7J0UHfsLg",
+  "channel": "ClumsyGoldfish",
+  "kind": "counter",
+  "title": "Trois défenses contre un rush d'âge I sur la Horde d'or",
+  "context": "Horde d'or, âge I, févr. 2026",
+  "steps": [
+   "Envoyer l'éclaireur chez l'adversaire et lâcher le faucon pour voir une caserne",
+   "Mettre vite environ cinq villageois à l'or, sans ger si possible, puis rentrer avec de quoi monter",
+   "Option 1 : remettre tout le monde à la nourriture, monter, puis sortir des archers",
+   "Option 2 : pendant la montée, mettre huit villageois au bois et faire une caserne et des lanciers",
+   "Option 3 : poser une tour fortifiée pour protéger l'ovoo",
+   "Si l'ovoo est à portée du centre-ville, le réparer et s'abriter quand les lanciers viennent"
+  ],
+  "fr": "L'or de la montée est la vraie priorité, car l'ovoo a beaucoup de points de vie. Caserne et tour marchent toutes les deux pour repousser quelques lanciers.",
+  "en": "Gold for the age-up is the real priority, since the ovoo has a lot of health. Both the barracks and the tower work to push back a few spearmen.",
+  "tags": [
+   "horde d'or",
+   "rush âge I",
+   "ovoo",
+   "faucon",
+   "lancier"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "cm7J0UHfsLg",
+  "channel": "ClumsyGoldfish",
+  "kind": "plan",
+  "title": "Horde d'or : priorités de recherche, version cavalerie",
+  "context": "Horde d'or, âge II-IV, févr. 2026",
+  "steps": [
+   "Âge II : flèche d'affaiblissement du Khan si de la pierre reste",
+   "Dès l'âge III : amélioration de pierre des ovoos",
+   "Ensuite : renforts de l'écurie, qui comptent aussi pour les Torguuds de la tente dorée",
+   "Puis : soin des Keshiks et Torguuds, ou armure des cavaliers et Torguuds, selon l'armée",
+   "Âge IV : dîme aux ovoos et deuxième amélioration de pierre"
+  ],
+  "fr": "Pour une armée de cavalerie, les renforts de l'écurie sont l'achat le plus rentable : trois Keshiks ou Torguuds pour le prix de deux. Le bélier à flèches et les murs renforcés peuvent attendre.",
+  "en": "For a cavalry army, stable reinforcements are the best buy: three Keshiks or Torguuds for the price of two. The arrow ram and reinforced walls can wait.",
+  "tags": [
+   "horde d'or",
+   "renforts",
+   "écurie",
+   "keshik",
+   "pierre"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "cm7J0UHfsLg",
+  "channel": "ClumsyGoldfish",
+  "kind": "tip",
+  "title": "Batu Khan : ne jamais l'envoyer sans Torguuds",
+  "context": "Horde d'or, âge II-IV, févr. 2026",
+  "steps": [],
+  "fr": "Les Torguuds encaissent les dégâts du Khan quand ils sont à environ quatre cases de lui. Garde-les collés : c'est lui qui déclenche en combat le bonus de dégâts, 10 % à l'âge II, 20 % à l'âge III et 30 % à l'âge IV.",
+  "en": "Torguuds take the Khan's damage when within about four tiles of him. Keep them close: in combat he triggers the damage bonus, 10% in Feudal, 20% in Castle and 30% in Imperial.",
+  "tags": [
+   "horde d'or",
+   "batu khan",
+   "torguud",
+   "bonus de dégâts"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "cm7J0UHfsLg",
+  "channel": "ClumsyGoldfish",
+  "kind": "tip",
+  "title": "Tributs rus : attendre qu'ils sortent gratuitement",
+  "context": "Horde d'or, âge III, févr. 2026",
+  "steps": [],
+  "fr": "Le prix des tributs rus baisse avec le temps, et plus vite avec des bâtiments militaires ; à zéro, ils sortent tout seuls. N'en achète que pour survivre à une urgence, car chaque achat renchérit le suivant.",
+  "en": "The price of Rus tributes drops over time, faster with more military buildings; at zero they deploy by themselves. Only buy them in an emergency, since each purchase makes the next one dearer.",
+  "tags": [
+   "horde d'or",
+   "tributs rus",
+   "pierre",
+   "tente dorée"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "cm7J0UHfsLg",
+  "channel": "ClumsyGoldfish",
+  "kind": "reflex",
+  "title": "En retard sur l'âge III : prendre Yasak moscovite",
+  "context": "Horde d'or, passage à l'âge III, févr. 2026",
+  "steps": [],
+  "fr": "Si l'adversaire arrive à l'âge III avant toi et ramasse déjà les reliques, choisis Yasak moscovite pour l'armure à distance. Garde les Ovoos à reliques pour les parties où tu montes nettement en premier.",
+  "en": "If the opponent hits Castle first and is already taking relics, pick Muscovy Yasak for the ranged armor. Keep Relic Ovoos for games where you age up clearly first.",
+  "tags": [
+   "horde d'or",
+   "yasak moscovite",
+   "relique",
+   "âge III"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "cm7J0UHfsLg",
+  "channel": "ClumsyGoldfish",
+  "kind": "counter",
+  "title": "Horde d'or contre les Ghazis de Delhi",
+  "context": "Horde d'or contre Sultanat de Delhi, âge II-III, févr. 2026",
+  "steps": [
+   "Murer tôt la base et masser des lanciers contre les raids de Ghazis",
+   "Passer aux enclos plutôt qu'aux cerfs si la carte n'est pas tenue",
+   "Tuer les érudits et empêcher la capture des sites sacrés",
+   "Attaquer l'armée quand ses érudits ne sont pas là pour la soigner",
+   "Sortir des arbalétriers contre les éléphants à l'âge III",
+   "Attendre la flèche d'affaiblissement et user les lanciers avant d'engager les Keshiks"
+  ],
+  "fr": "Delhi masse longtemps à l'âge II et soigne ses troupes. Il faut se battre près de ses défenses, viser les érudits et choisir le moment où ils sont absents.",
+  "en": "Delhi masses for a long time in Feudal and heals its troops. Fight near your defenses, target the scholars and pick the moment they are missing.",
+  "tags": [
+   "horde d'or",
+   "delhi",
+   "ghazi",
+   "érudit",
+   "sites sacrés",
+   "éléphant"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "cm7J0UHfsLg",
+  "channel": "ClumsyGoldfish",
+  "kind": "reflex",
+  "title": "Mangonneaux en face : avancer, reculer, puis coller",
+  "context": "Horde d'or, âge IV, févr. 2026",
+  "steps": [],
+  "fr": "Contre des mangonneaux, tire une volée puis recule pour gâcher leurs tirs, et garde les tireurs hors de portée. Quand les lanciers sont assez usés, engage les Keshiks au contact, trop près pour être visés.",
+  "en": "Against mangonels, fire a volley then step back to waste their shots, and keep ranged units out of reach. Once the spearmen are worn down, commit the Keshiks at close range, too near to be hit.",
+  "tags": [
+   "horde d'or",
+   "mangonneau",
+   "keshik",
+   "micro"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "cm7J0UHfsLg",
+  "channel": "ClumsyGoldfish",
+  "kind": "tip",
+  "title": "Raider avec la cavalerie pendant sa propre montée",
+  "context": "Horde d'or, âge II-III, févr. 2026",
+  "steps": [],
+  "fr": "Après un combat gagné à l'âge II, lance l'âge III. Renvoie l'infanterie défendre et laisse la cavalerie menacer les ressources adverses pour acheter du temps.",
+  "en": "After winning a Feudal fight, click up to Castle. Send the infantry home to defend and let the cavalry threaten enemy resources to buy time.",
+  "tags": [
+   "horde d'or",
+   "raid",
+   "âge III",
+   "cavalerie"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "EzMDDUl1ue4",
+  "channel": "CabanedeRuon",
+  "kind": "tip",
+  "title": "Toujours garder quelques Kharash dans l'armée",
+  "context": "Horde d'or, tous âges, févr. 2026",
+  "steps": [],
+  "fr": "Le Kharash est faible et lent, mais il augmente l'armure des unités autour de lui et ne coûte que de la nourriture. Gardes-en toujours, quitte à les abandonner s'ils ralentissent un repli.",
+  "en": "The Kharash is weak and slow, but it raises the armor of units around it and costs only food. Always keep some, even if you abandon them when they slow a retreat.",
+  "tags": [
+   "horde d'or",
+   "kharash",
+   "armure"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "EzMDDUl1ue4",
+  "channel": "CabanedeRuon",
+  "kind": "tip",
+  "title": "Chariots de construction ou Khan et Torguuds",
+  "context": "Horde d'or, passage à l'âge II, févr. 2026",
+  "steps": [],
+  "fr": "Les chariots de construction servent une attaque rapide : deux bâtiments militaires sans payer le bois, puis un chariot par âge, utile en tente de prière pour les reliques. Khan et Torguuds conviennent mieux à une longue partie où on les rappelle souvent.",
+  "en": "Building carts serve a fast attack: two military buildings without paying wood, then one cart per age, useful as a prayer tent for relics. Khan and Torguuds suit a long game where you call them often.",
+  "tags": [
+   "horde d'or",
+   "chariots de construction",
+   "torguud",
+   "âge II"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "EzMDDUl1ue4",
+  "channel": "CabanedeRuon",
+  "kind": "tip",
+  "title": "Ovoos à reliques : pas sans relique, et la relique se récupère",
+  "context": "Horde d'or, âge III-IV, févr. 2026",
+  "steps": [],
+  "fr": "Ne choisis pas les Ovoos à reliques s'il n'y a plus de relique sur la carte. Quand la pierre ne sert plus, détruis l'ovoo pour récupérer la relique et la déposer normalement.",
+  "en": "Do not pick Relic Ovoos if no relics are left on the map. When you no longer need stone, delete the ovoo to get the relic back and store it normally.",
+  "tags": [
+   "horde d'or",
+   "ovoos à reliques",
+   "relique",
+   "pierre"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "EzMDDUl1ue4",
+  "channel": "CabanedeRuon",
+  "kind": "tip",
+  "title": "Enclos à bétail autour des tours fortifiées",
+  "context": "Horde d'or, âge II-IV, févr. 2026",
+  "steps": [],
+  "fr": "Un enclos accueille quatre villageois et reste plus compact que des fermes. Placés autour d'une tour fortifiée, les enclos sont protégés et prêts à produire de l'or avec l'édit des enclos.",
+  "en": "A stockyard holds four villagers and is more compact than farms. Placed around a fortified outpost, stockyards are protected and ready to generate gold with the stockyard edict.",
+  "tags": [
+   "horde d'or",
+   "enclos à bétail",
+   "avant-poste fortifié",
+   "édit des enclos"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "EzMDDUl1ue4",
+  "channel": "CabanedeRuon",
+  "kind": "tip",
+  "title": "Âge IV : Armées de pierre plutôt que le commerce du Yam",
+  "context": "Horde d'or, passage à l'âge IV, févr. 2026",
+  "steps": [],
+  "fr": "Armées de pierre renforce les tributs rus et laisse la tente dorée produire vite toutes les unités uniques contre de la pierre. L'autre choix donne de l'or par tour fortifiée, jusqu'à six, un revenu jugé trop faible ici.",
+  "en": "Stone Armies strengthens Rus tributes and lets the Golden Tent quickly make all unique units for stone. The other option gives gold per fortified outpost, up to six, an income judged too low here.",
+  "tags": [
+   "horde d'or",
+   "armées de pierre",
+   "yam",
+   "âge IV"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "DLMWBGCwDpU",
+  "channel": "Bexder",
+  "kind": "build",
+  "title": "Horde d'or : chariots de construction et pression immédiate",
+  "context": "Horde d'or, âge I-II, avr. 2026",
+  "steps": [
+   "Envoyer quatre villageois aux moutons ; le cinquième fait l'ovoo puis la tente dorée",
+   "Quand la tente est à moitié finie, envoyer un villageois de plus à l'or, pour deux au total",
+   "Rallier aux moutons et monter avec les chariots de construction, vers 2:50-2:55",
+   "Mettre ensuite cinq villageois au bois et un de plus à l'or",
+   "Pendant la montée, repérer la deuxième pierre et régler le point de ralliement des chariots",
+   "À l'âge II, déployer écurie et stand de tir, poser l'ovoo et produire Keshiks et archers",
+   "Rallier les unités chez l'adversaire et utiliser le bois économisé pour une tour sur cerf ou sanglier"
+  ],
+  "fr": "Les chariots évitent de payer les premiers bâtiments militaires et donnent des unités tout de suite. La pression compense une montée d'âge lente, et la caserne s'ajoute ensuite.",
+  "en": "The carts save paying for the first military buildings and give units right away. The pressure makes up for slow age-ups, and the barracks comes later.",
+  "tags": [
+   "horde d'or",
+   "chariots de construction",
+   "keshik",
+   "archer",
+   "ordre de construction"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "DLMWBGCwDpU",
+  "channel": "Bexder",
+  "kind": "counter",
+  "title": "Horde d'or contre un rush de lanciers : tour entre or et pierre",
+  "context": "Horde d'or, âge I, avr. 2026, à jour du patch 16.1",
+  "steps": [
+   "Mettre quatre villageois sur un arbre isolé et un à l'ovoo",
+   "Couper du bois jusqu'à pouvoir payer la tour, puis renvoyer aussitôt les quatre à la nourriture",
+   "Poser une tour qui couvre l'or et la pierre quand ils sont proches",
+   "Garder les deux villageois suivants au bois jusqu'à payer la ger",
+   "Abriter les mineurs dans la tour dès que les lanciers arrivent",
+   "Si le terrain est mauvais, ralentir l'adversaire avec de petites palissades"
+  ],
+  "fr": "La tour rend l'attaque d'âge I inutile et accélérera ensuite la production militaire. La montée est retardée, mais les chariots de construction donnent des unités dès l'âge II.",
+  "en": "The tower makes the Dark Age attack useless and later speeds up military production. The age-up is delayed, but building carts give units as soon as you reach Feudal.",
+  "tags": [
+   "horde d'or",
+   "rush âge I",
+   "avant-poste fortifié",
+   "palissade",
+   "lancier"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "DLMWBGCwDpU",
+  "channel": "Bexder",
+  "kind": "plan",
+  "title": "Horde d'or contre Macédoniens : gagner l'âge II avant l'âge III",
+  "context": "Horde d'or contre Macédoniens, âge II-III, avr. 2026",
+  "steps": [
+   "Poser une tour sur l'or pour envoyer ses unités sur la carte sans crainte",
+   "Produire d'abord des Keshiks, forts contre ses cavaliers d'âge II",
+   "Ajouter tôt une caserne pour jouer lanciers, archers et Keshiks ensemble",
+   "Harceler son or sans arrêt et viser les lanciers avec les archers",
+   "S'il n'ajoute pas d'unités, arrêter la production et passer l'âge III",
+   "À l'âge III, passer aux arbalétriers et lanciers et prendre les reliques proches"
+  ],
+  "fr": "Les Macédoniens ont une bonne poussée d'âge III, et la Horde d'or monte lentement. Il faut leur faire perdre du temps sur l'or à l'âge II pour arriver avant eux ou en même temps.",
+  "en": "The Macedonians have a strong Castle timing and the Golden Horde ages up slowly. Cost them time on gold in Feudal so you arrive before them or at the same time.",
+  "tags": [
+   "horde d'or",
+   "macédoniens",
+   "keshik",
+   "arbalétrier",
+   "relique"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "DLMWBGCwDpU",
+  "channel": "Bexder",
+  "kind": "plan",
+  "title": "Horde d'or : économie de fin de partie avec les ovoos à reliques",
+  "context": "Horde d'or, âge III-IV, avr. 2026",
+  "steps": [
+   "Monter à l'âge III avec les Ovoos à reliques",
+   "Déployer le chariot reçu en tente de prière et sortir des chamans",
+   "Prendre d'abord les reliques proches et en faire des ovoos",
+   "Tenir les autres reliques avec lanciers et arbalétriers",
+   "À l'âge IV, prendre la dîme : chaque ovoo, normal ou à relique, donne nourriture, bois et or"
+  ],
+  "fr": "Même une seule relique rentabilise ce choix, car il augmente aussi la pierre des ovoos normaux de 20 %. Avec plus de reliques que l'adversaire, la fin de partie est presque acquise.",
+  "en": "Even one relic makes this choice worthwhile, since it also raises stone from normal ovoos by 20%. With more relics than the opponent, the late game is nearly won.",
+  "tags": [
+   "horde d'or",
+   "ovoos à reliques",
+   "chaman",
+   "dîme",
+   "pierre"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "DLMWBGCwDpU",
+  "channel": "Bexder",
+  "kind": "tip",
+  "title": "Édit des enclos : prévoir la place de la tour et l'activer",
+  "context": "Horde d'or, âge III-IV, avr. 2026",
+  "steps": [],
+  "fr": "Laisse de la place pour une tour fortifiée au milieu des enclos : chacun donne alors 40 or par minute. Une fois l'édit recherché, il faut encore l'activer dans la tente dorée.",
+  "en": "Leave room for a fortified outpost among your stockyards: each one then gives 40 gold per minute. Once the edict is researched, you still have to activate it in the Golden Tent.",
+  "tags": [
+   "horde d'or",
+   "édit des enclos",
+   "enclos à bétail",
+   "or"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "DLMWBGCwDpU",
+  "channel": "Bexder",
+  "kind": "reflex",
+  "title": "Tour non améliorée sur l'or : plonger avec l'armure à distance",
+  "context": "Horde d'or, âge II, avr. 2026",
+  "steps": [],
+  "fr": "Si l'adversaire se contente d'une tour sur son or sans ajouter d'unités ni de bâtiment militaire, prends la forge et l'armure à distance, puis plonge avec Keshiks et Torguuds.",
+  "en": "If the opponent settles for a tower on gold without adding units or production, get the blacksmith and ranged armor, then dive with Keshiks and Torguuds.",
+  "tags": [
+   "horde d'or",
+   "forge",
+   "torguud",
+   "keshik",
+   "plongée"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "jcaiB7H4aCA",
+  "channel": "TEAMTRIANGLE",
+  "kind": "build",
+  "title": "Horde d'or pour débuter : Torguuds et archers vers l'âge III",
+  "context": "Horde d'or, âge I-II, janv. 2026",
+  "steps": [
+   "Un villageois fait l'ovoo, la tente dorée puis va à l'or ; les autres vont aux moutons",
+   "À huit à la nourriture, envoyer deux villageois à l'or (trois au total), puis rallier à la nourriture",
+   "Monter avec Khan et Torguuds, garder six à la nourriture et trois à l'or, et rallier au bois jusqu'à dix",
+   "Prendre la brouette pendant la montée, puis l'amélioration de bûcheron",
+   "À l'âge II : deuxième ovoo, Khan, tour fortifiée sur l'or, puis Torguuds dès que la pierre suffit",
+   "Rallier à la nourriture jusqu'à douze, puis de nouveau au bois",
+   "Ajouter un stand de tir, puis une caserne quand du bois s'accumule"
+  ],
+  "fr": "Ce build ne vise pas une attaque totale : les Torguuds payés en pierre et les archers tiennent l'âge II pendant que l'économie monte. Il s'adapte ensuite selon ce que fait l'adversaire.",
+  "en": "This build is not an all-in: stone-paid Torguuds and archers hold Feudal while the economy grows. Then adapt it to what the opponent does.",
+  "tags": [
+   "horde d'or",
+   "ordre de construction",
+   "débutant",
+   "torguud",
+   "archer"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "jcaiB7H4aCA",
+  "channel": "TEAMTRIANGLE",
+  "kind": "tip",
+  "title": "Cinq villageois aux cerfs, avec une tour et l'amélioration de chasse",
+  "context": "Horde d'or, âge II, janv. 2026",
+  "steps": [],
+  "fr": "Envoie cinq villageois sur les cerfs avec une tour fortifiée et les techniques de survie. Si tu ne te sens pas à l'aise dehors, prends les baies sous le centre-ville : c'est plus sûr, mais tu produiras un peu moins.",
+  "en": "Send five villagers to deer with a fortified outpost and Survival Techniques. If you are not comfortable outside, take the berries under the town center: safer, but you will produce a bit less.",
+  "tags": [
+   "horde d'or",
+   "cerf",
+   "baies",
+   "avant-poste fortifié"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "jcaiB7H4aCA",
+  "channel": "TEAMTRIANGLE",
+  "kind": "plan",
+  "title": "Horde d'or : préparer le passage à l'âge III",
+  "context": "Horde d'or, âge II-III, janv. 2026",
+  "steps": [
+   "Retirer des villageois du bois pour en avoir six à huit à l'or",
+   "Garder beaucoup de nourriture : cerfs, enclos à bétail, puis baies",
+   "Rassembler 1200 nourriture et 600 or et monter avec Yasak moscovite",
+   "Pendant la montée, prendre l'amélioration des enclos et ajouter des casernes",
+   "Construire la forge et préparer le troisième ovoo"
+  ],
+  "fr": "La montée dure 1 min 50 : ce temps sert à préparer la production, la forge et l'ovoo suivant. La pierre va aux enclos, puisque les Torguuds ne peuvent pas sortir pendant la montée.",
+  "en": "The age-up takes 1:50: use that time to prepare production, the blacksmith and the next ovoo. Stone goes into stockyards, since Torguuds cannot be made while aging up.",
+  "tags": [
+   "horde d'or",
+   "âge III",
+   "yasak moscovite",
+   "enclos à bétail"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "jcaiB7H4aCA",
+  "channel": "TEAMTRIANGLE",
+  "kind": "plan",
+  "title": "Horde d'or : poussée de début d'âge III",
+  "context": "Horde d'or, âge III, janv. 2026",
+  "steps": [
+   "Poser le troisième ovoo dès l'arrivée",
+   "Améliorer les archers en vétérans et prendre les améliorations de forge",
+   "Masser des hommes d'armes, renforcés par Yasak moscovite, avec quelques Kharash",
+   "Ajouter le Khan et les Torguuds, améliorés gratuitement",
+   "Attaquer tout de suite, ou garder la pierre pour les renforts de la caserne si la partie dure"
+  ],
+  "fr": "Le début d'âge III est un bon moment pour attaquer : Khan et Torguuds se renforcent tout seuls, et les hommes d'armes gagnent de l'armure à distance.",
+  "en": "Early Castle is a good moment to attack: the Khan and Torguuds upgrade by themselves and men-at-arms gain ranged armor.",
+  "tags": [
+   "horde d'or",
+   "homme d'armes",
+   "archer",
+   "timing",
+   "yasak moscovite"
+  ],
+  "level": "low",
+  "verif": "ok"
+ }
+]

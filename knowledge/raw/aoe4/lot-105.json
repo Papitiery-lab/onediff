@@ -1,0 +1,798 @@
+[
+ {
+  "video": "sUfAvfJ0CIQ",
+  "channel": "VicentiN",
+  "kind": "build",
+  "title": "Abbassides : deux centres-villes avec l'aile économique",
+  "context": "Abbassides, âges I et II, mai 2026, à jour du patch 16.1",
+  "steps": [
+   "Départ : construire une maison et un moulin aux baies, puis 7 villageois à la nourriture (3 et 4 sur les baies)",
+   "Les 3 villageois suivants vont à l'or ; le troisième construit la Maison de la Sagesse",
+   "Les suivants vont aux moutons jusqu'au passage d'âge ; pendant ce temps, l'éclaireur explore et ramène des moutons",
+   "Passer à l'âge II avec l'aile économique",
+   "Garder 5 villageois à la nourriture : 4 pour produire des villageois sans arrêt, le 5e pour financer les améliorations",
+   "Ramasser 150 d'or pour Croissant fertile et Denrées fraîches, puis libérer les villageois de l'or",
+   "Mettre environ 7 villageois au bois et 7 à la pierre, puis poser le deuxième centre-ville sur des cerfs avec environ 8 villageois"
+  ],
+  "fr": "Ouverture standard des Abbassides : baies d'abord, aile économique, puis deuxième centre-ville à prix réduit (environ 280 bois dans la vidéo ; en pierre, le coût de base est passé depuis de 350 à 300). Denrées fraîches fait tomber le villageois à 30 de nourriture.",
+  "en": "Standard Abbasid opening: berries first, economic wing, then a discounted second town center (about 280 wood in the video; the base stone cost has since dropped from 350 to 300). Fresh Foodstuffs brings villagers down to 30 food.",
+  "tags": [
+   "abbassides",
+   "aile économique",
+   "deuxième centre-ville",
+   "baies",
+   "croissant fertile"
+  ],
+  "level": "low",
+  "verif": "corrige"
+ },
+ {
+  "video": "sUfAvfJ0CIQ",
+  "channel": "VicentiN",
+  "kind": "plan",
+  "title": "Abbassides : quoi faire après le deuxième centre-ville",
+  "context": "Abbassides, âge II, mai 2026",
+  "steps": [
+   "Explorer la base adverse dès que le deuxième centre-ville est lancé",
+   "Si l'adversaire joue l'économie (Maliens, Anglais par exemple), reprendre bois et pierre pour un troisième centre-ville",
+   "S'il ne menace pas, répartir les villageois pour passer à l'âge III",
+   "S'il attaque, produire des unités : archers contre archers et lanciers, cavaliers et lanciers contre chevaliers et archers"
+  ],
+  "fr": "Le deuxième centre-ville fait partie du build, tout le reste est une réponse à l'adversaire. Trois voies : troisième centre-ville, âge III, ou défense avec la bonne composition.",
+  "en": "The second town center is part of the build; everything after that answers the opponent. Three paths: a third town center, Castle Age, or defending with the right unit mix.",
+  "tags": [
+   "abbassides",
+   "éclaireur",
+   "troisième centre-ville",
+   "adaptation",
+   "âge ii"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "sUfAvfJ0CIQ",
+  "channel": "VicentiN",
+  "kind": "tip",
+  "title": "Abbassides : relier les bâtiments pour l'âge d'or",
+  "context": "Abbassides, toutes phases, mai 2026",
+  "steps": [],
+  "fr": "Colle tes bâtiments les uns aux autres pour qu'ils restent reliés à la Maison de la Sagesse. À 10 bâtiments reliés, le premier niveau d'âge d'or donne +15 % de récolte ; ne supprime donc pas tes camps de bûcherons vides.",
+  "en": "Place your buildings side by side so they stay connected to the House of Wisdom. At 10 connected buildings the first Golden Age tier gives +15% gathering, so don't delete your spent lumber camps.",
+  "tags": [
+   "abbassides",
+   "âge d'or",
+   "maison de la sagesse",
+   "bâtiments",
+   "économie"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "sUfAvfJ0CIQ",
+  "channel": "VicentiN",
+  "kind": "tip",
+  "title": "Abbassides : toujours un moulin à côté des baies",
+  "context": "Abbassides, toutes phases, mai 2026",
+  "steps": [],
+  "fr": "Un moulin posé près des baies ajoute 100 de nourriture à chaque buisson (250 au départ). Pose-le même si tu comptes déposer la récolte dans un centre-ville. Et n'attends rien des sangliers : cette civilisation ne les récolte pas.",
+  "en": "A mill next to berries adds 100 food to each bush (250 by default). Build it even if you plan to drop off at a town center. And ignore boars: this civilization cannot gather them.",
+  "tags": [
+   "abbassides",
+   "baies",
+   "moulin",
+   "sanglier",
+   "nourriture"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "sUfAvfJ0CIQ",
+  "channel": "VicentiN",
+  "kind": "plan",
+  "title": "Abbassides : poussée ghulams et archers à l'âge III",
+  "context": "Abbassides, âge III, mai 2026",
+  "steps": [
+   "Avant de passer d'âge, poser assez de bâtiments pour déclencher l'âge d'or",
+   "Passer à l'âge III avec l'aile militaire, qui débloque l'entraînement intensif et donne quelques chameaux",
+   "Rechercher l'entraînement intensif : +15 % de points de vie pour l'infanterie",
+   "Remettre des villageois au bois et à l'or, prendre les améliorations économiques de premier niveau, ouvrir casernes et archeries",
+   "Poser une mosquée pour ramasser les reliques et une forge, avec les dégâts à distance en premier si tu joues archers",
+   "Construire béliers et mangonneaux directement sur le terrain, sans atelier de siège",
+   "Avec la pierre en trop, poser un donjon près d'un lieu sacré ou d'une mine d'or"
+  ],
+  "fr": "L'aile militaire et l'entraînement intensif rendent les ghulams et les archers à pied bien plus solides. La composition reste à adapter : les ghulams craignent les unités anti-armure comme les arbalétriers.",
+  "en": "The military wing and its health upgrade make ghulams and foot archers much sturdier. Still adapt the mix: ghulams fear anti-armor units such as crossbowmen.",
+  "tags": [
+   "abbassides",
+   "ghulam",
+   "archer",
+   "aile militaire",
+   "entraînement intensif"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "sUfAvfJ0CIQ",
+  "channel": "VicentiN",
+  "kind": "reflex",
+  "title": "Des musofadis en face de tes ghulams : ajoute des archers",
+  "context": "Abbassides contre Maliens, âge III, mai 2026",
+  "steps": [],
+  "fr": "Quand un Malien sort des guerriers musofadi contre tes hommes d'armes, ouvre une archerie. Envoie les archers sur les musofadis et garde les ghulams pour le reste de l'armée.",
+  "en": "When a Malian player brings musofadi warriors against your men-at-arms, open an archery range. Aim the archers at the musofadi and keep the ghulams for the rest of the army.",
+  "tags": [
+   "abbassides",
+   "maliens",
+   "musofadi",
+   "archer",
+   "ghulam"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "6k4QB-mI0mE",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Byzantins : sortir la caserne plus tôt",
+  "context": "Byzantins contre Chinois, âge II, mars 2026",
+  "steps": [],
+  "fr": "Si ta nourriture s'accumule au début de l'âge II alors que la caserne n'est pas posée, tu es en retard. Avance la caserne : des lanciers plus tôt évitent d'abandonner les baies et d'avoir des villageois inactifs.",
+  "en": "If food piles up early in the Feudal Age while your barracks isn't down, you are late. Move the barracks up: earlier spearmen spare you from leaving the berries and idling villagers.",
+  "tags": [
+   "byzantins",
+   "caserne",
+   "limitanei",
+   "baies",
+   "âge ii"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "6k4QB-mI0mE",
+  "channel": "Jeando Gaming",
+  "kind": "reflex",
+  "title": "Bois exposé et villageois harcelés : une tour tout de suite",
+  "context": "Byzantins contre Chinois, âge II, mars 2026",
+  "steps": [],
+  "fr": "Quand ta ligne de bois est en avant et que des cavaliers viennent la gratter en boucle, pose une tour et ferme les accès avec quelques murs. Attendre coûte des villageois et retarde l'âge III.",
+  "en": "When your woodline is forward and horsemen keep picking at it, build an outpost and close the gaps with a few walls. Waiting costs villagers and delays the Castle Age.",
+  "tags": [
+   "byzantins",
+   "tour",
+   "murs",
+   "harcèlement",
+   "bois"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "6k4QB-mI0mE",
+  "channel": "Jeando Gaming",
+  "kind": "counter",
+  "title": "Tenir contre un Chinois passé à l'âge III avant toi",
+  "context": "Byzantins contre Chinois, âges II et III, mars 2026 (partie perdue, bilan du joueur)",
+  "steps": [
+   "Réduire la zone à défendre avec des murs et des tours, sans se battre hors de cette zone",
+   "Enchaîner les groupes d'archers à arc long et les sauver à chaque combat",
+   "Prendre à la forge la résistance aux flèches et les dégâts à distance",
+   "Passer à l'âge III puis améliorer les cataphractes avant de les engager",
+   "Envoyer aussitôt des raids pour freiner le Chinois : ici, il avait déjà toutes les reliques et a couvert la carte de donjons"
+  ],
+  "fr": "Des archers à arc long bien préservés et une zone de défense réduite permettent de tenir contre un Chinois en avance. L'erreur est de rester ensuite chez soi : ses donjons finissent par couper l'accès à l'or.",
+  "en": "Well-preserved longbowmen and a smaller defended area let you hold against a Chinese player who is ahead. The mistake is staying home afterwards: his keeps end up cutting your access to gold.",
+  "tags": [
+   "byzantins",
+   "chinois",
+   "archers à arc long",
+   "cataphracte",
+   "raid"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "6k4QB-mI0mE",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Byzantins : améliorer les cataphractes avant de se battre",
+  "context": "Byzantins, âge III, mars 2026",
+  "steps": [],
+  "fr": "Sans leurs améliorations de défense, les cataphractes fondent dès le premier gros combat. Vérifie que la recherche est lancée avant de les engager, et ne laisse pas l'or dormir pendant ce temps.",
+  "en": "Without their defensive upgrades, cataphracts melt in the first big fight. Check the research is under way before committing them, and don't let gold sit idle meanwhile.",
+  "tags": [
+   "byzantins",
+   "cataphracte",
+   "amélioration",
+   "âge iii",
+   "or"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "6k4QB-mI0mE",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Byzantins : régler la citerne avant une recherche",
+  "context": "Byzantins, âges II et III, mars 2026",
+  "steps": [],
+  "fr": "Passe la citerne en Dialecticus quand tu lances une recherche comme la brouette, puis en Conscriptio quand tu produis des troupes. Pense à la rebasculer : un mauvais réglage oublié te coûte toute la partie.",
+  "en": "Switch the cistern to Dialecticus when you start research such as Wheelbarrow, then to Conscriptio when you train troops. Remember to switch back: a forgotten setting costs you all game.",
+  "tags": [
+   "byzantins",
+   "citerne",
+   "dialecticus",
+   "conscriptio",
+   "recherche"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "bvL8PUgWggM",
+  "channel": "Jeando Gaming",
+  "kind": "counter",
+  "title": "Byzantins contre une ouverture aux lanciers japonaise",
+  "context": "Byzantins contre Japonais, âges I et II, mai 2026, à jour du patch 16.1",
+  "steps": [
+   "Commencer directement sur les baies pour en vider une bonne partie avant l'arrivée des lanciers",
+   "Prendre tôt l'or du passage d'âge, puis quitter la mine sans insister",
+   "Passer à l'âge II avec l'Hippodrome",
+   "Sortir le premier groupe d'archers à arc long (4 par groupe depuis le patch 16.1, 5 dans la vidéo)",
+   "Construire aussitôt une caserne : l'adversaire répondra par de la cavalerie légère"
+  ],
+  "fr": "Contre une ouverture aux lanciers, il faut prendre les baies et l'or avant que la pression arrive. L'huile des baies donne ensuite des archers à arc long très tôt, à couvrir avec des lanciers.",
+  "en": "Against a spearman opening, take berries and gold before the pressure lands. The berry oil then gives very early longbowmen, which you cover with spearmen.",
+  "tags": [
+   "byzantins",
+   "japonais",
+   "ruée de lanciers",
+   "baies",
+   "archers à arc long"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "bvL8PUgWggM",
+  "channel": "Jeando Gaming",
+  "kind": "plan",
+  "title": "Byzantins : menacer tôt pour empêcher l'âge III rapide",
+  "context": "Byzantins contre Japonais, âge II, mai 2026",
+  "steps": [
+   "Avancer avec lanciers, archers à arc long et quelques cavaliers dès que la triplette est prête",
+   "Rester devant la base sans prendre de combat risqué : le but est d'obliger l'adversaire à produire",
+   "Quand il a ouvert plusieurs bâtiments militaires, rentrer et poser citernes et fermes",
+   "Protéger les baies avec une tour et un mur",
+   "Passer à l'âge III et jouer cataphractes et archers à arc long"
+  ],
+  "fr": "La simple menace d'une armée force le Japonais à rester à l'âge II, là où il est moins à l'aise. Chaque minute gagnée profite aux Byzantins, dont l'économie est lente à installer mais très forte ensuite.",
+  "en": "The mere threat of an army forces the Japanese player to stay in Feudal, where they are less comfortable. Every minute gained favors the Byzantines, whose economy is slow to set up but very strong later.",
+  "tags": [
+   "byzantins",
+   "japonais",
+   "pression",
+   "citerne",
+   "âge iii"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "bvL8PUgWggM",
+  "channel": "Jeando Gaming",
+  "kind": "counter",
+  "title": "Japonais contre Byzantins : frapper avant leur installation",
+  "context": "Japonais contre Byzantins, âges I à III, mai 2026 (avis des commentateurs)",
+  "steps": [
+   "Repérer la mine d'or byzantine : si la deuxième est loin, poser une tour qui bloque la première",
+   "Enchaîner sur un âge III rapide pendant que l'or est bloqué",
+   "Sinon, à l'âge II, jouer surtout la cavalerie légère avec son porte-bannière pour attraper les archers à arc long",
+   "Éviter les lanciers en nombre, peu utiles ici",
+   "Ne pas laisser la partie durer : une fois les citernes, les fermes et la Tour de la Corne d'Or en place, le combat de face est perdu"
+  ],
+  "fr": "La faiblesse des Byzantins est le début de l'âge II : une seule citerne et peu d'huile. Le Japonais doit gagner du temps là, par une tour sur l'or ou des raids de cavalerie, avant l'arrivée des cataphractes.",
+  "en": "The Byzantine weak spot is early Feudal: a single cistern and little oil. The Japanese player must gain time there, with a tower on gold or horseman raids, before cataphracts arrive.",
+  "tags": [
+   "japonais",
+   "byzantins",
+   "tour",
+   "cavalerie légère",
+   "âge iii rapide"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "bvL8PUgWggM",
+  "channel": "Jeando Gaming",
+  "kind": "reflex",
+  "title": "Triomphe activé en face : recule sous tes tours",
+  "context": "Japonais contre Byzantins, âge II, mai 2026",
+  "steps": [],
+  "fr": "Quand un Byzantin active le triomphe de l'Hippodrome avec des lanciers en mur de boucliers devant, ne prends pas le combat. Recule sous tes tours et mets-y quelques archers, surtout si ton passage d'âge est en cours.",
+  "en": "When a Byzantine player triggers the Hippodrome's Triumph with shield-walled spearmen in front, don't take the fight. Fall back under your outposts and garrison a few archers, especially while you are aging up.",
+  "tags": [
+   "byzantins",
+   "triomphe",
+   "hippodrome",
+   "tour",
+   "repli"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "bvL8PUgWggM",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Byzantins : la Tour de la Corne d'Or, source de mercenaires",
+  "context": "Byzantins, âge III, mai 2026, à jour du patch 17.0",
+  "steps": [],
+  "fr": "À l'âge III, la Tour de la Corne d'Or donne régulièrement des archers à arc long gratuits. Elle a été ralentie deux fois depuis la vidéo (patchs 16.1 et 17.0) : raison de plus pour ne pas perdre ces groupes un par un. Garde-les en vie, leur nombre fait gagner la partie.",
+  "en": "In the Castle Age, the Golden Horn Tower regularly gives free longbowmen. It has been slowed twice since the video (patches 16.1 and 17.0), one more reason not to lose those groups piecemeal. Keep them alive, their numbers win the game.",
+  "tags": [
+   "byzantins",
+   "corne d'or",
+   "archers à arc long",
+   "mercenaires",
+   "âge iii"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "bvL8PUgWggM",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Byzantins : poser les fermes tôt et peu à peu",
+  "context": "Byzantins, âges II et III, mai 2026, à jour du patch 16.2",
+  "steps": [],
+  "fr": "Les fermes donnent aussi de l'huile (15 % de la récolte), moins que les baies mais sans fin. Pose-les au fil de la partie avec le bois en trop, même avec l'Hippodrome comme bâtiment d'âge II.",
+  "en": "Farms also give oil (15% of the food gathered), less than berries but endlessly. Add them gradually with spare wood, even with the Hippodrome as your Feudal landmark.",
+  "tags": [
+   "byzantins",
+   "fermes",
+   "huile d'olive",
+   "citerne",
+   "économie"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "C17BMjKRbJg",
+  "channel": "VortiX",
+  "kind": "build",
+  "title": "Byzantins : baies d'abord et Hippodrome",
+  "context": "Byzantins contre une ouverture aux lanciers (valable aussi en général), âges I et II, févr. 2026",
+  "steps": [
+   "Départ : 4 villageois aux baies ; les deux autres construisent une maison et un camp de mineurs (le moulin est posé aux baies)",
+   "Le bâtisseur de la maison va aux baies ; celui du camp de mineurs pose la première citerne, qui couvre baies et or",
+   "Monter à 8 villageois aux baies, 2 à l'or, puis ralliement aux moutons",
+   "Passer à l'âge II avec l'Hippodrome, construit par les 4 villageois des moutons dans la zone de la citerne",
+   "Retirer les 2 villageois de l'or et envoyer les nouveaux au bois ; garder 8 aux baies pour l'huile",
+   "Produire 4 ou 5 cavaliers et poser la maison des mercenaires, puis 3 villageois à l'or et 2 à la pierre pour les citernes",
+   "Lancer le premier groupe d'archers à arc long, poser une caserne et monter à 5 à l'or",
+   "Quand les baies sont finies, passer tout de suite aux baies secondaires pour payer le deuxième groupe"
+  ],
+  "fr": "En partant directement sur les baies, les Byzantins ont l'huile de leurs mercenaires avant que les lanciers adverses ne bloquent la récolte. L'Hippodrome remplace le Grand Vignoble, inutile quand les baies sont presque vides.",
+  "en": "By going straight to berries, the Byzantines get their mercenary oil before enemy spearmen can deny them. The Hippodrome replaces the Grand Winery, which is pointless once the berries are nearly gone.",
+  "tags": [
+   "byzantins",
+   "hippodrome",
+   "baies",
+   "citerne",
+   "archers à arc long"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "C17BMjKRbJg",
+  "channel": "VortiX",
+  "kind": "plan",
+  "title": "Byzantins Hippodrome : passer vite à l'âge III",
+  "context": "Byzantins, âges II et III, févr. 2026",
+  "steps": [
+   "Rester défensif à l'âge II : quelques cavaliers, quelques lanciers, deux groupes d'archers à arc long",
+   "Dès le clic de l'âge III, poser la forge ; prendre +1 dégâts à distance si l'adversaire vient",
+   "Passer à l'âge III avec la Tour de la Corne d'Or et 10 à 13 villageois",
+   "À l'arrivée, mettre environ 14 villageois à l'or et chercher l'amélioration vétéran des archers à arc long",
+   "Avec 200 de bois, construire un monastère pour les reliques, puisqu'il n'y a pas de Grand Vignoble",
+   "Produire des cataphractes, puis rattraper les améliorations économiques quand l'or déborde"
+  ],
+  "fr": "Ce style ne cherche pas à finir la partie à l'âge II. Il vise l'âge III, où la Tour de la Corne d'Or, les cataphractes et le triomphe forment une armée très dure à battre.",
+  "en": "This style doesn't try to end the game in Feudal. It aims for the Castle Age, where the Golden Horn Tower, cataphracts and Triumph form an army that is very hard to beat.",
+  "tags": [
+   "byzantins",
+   "corne d'or",
+   "cataphracte",
+   "triomphe",
+   "âge iii"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "C17BMjKRbJg",
+  "channel": "VortiX",
+  "kind": "tip",
+  "title": "Byzantins : attendre le deuxième groupe d'archers à arc long pour sortir",
+  "context": "Byzantins, âge II, févr. 2026, à jour du patch 16.1",
+  "steps": [],
+  "fr": "Avec un seul groupe (4 archers à arc long depuis le patch 16.1, 5 dans la vidéo), tu ne tues pas un lancier en une salve et une charge de cavalerie peut tout te prendre. Garde-les sur les baies ou l'or, puis sors avec le deuxième groupe et quelques lanciers.",
+  "en": "With a single group (4 longbowmen since patch 16.1, 5 in the video) you can't one-volley a spearman, and a cavalry charge can wipe them out. Keep them on berries or gold, then move out with the second group and some spearmen.",
+  "tags": [
+   "byzantins",
+   "archers à arc long",
+   "cavalerie",
+   "mercenaires",
+   "âge ii"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "C17BMjKRbJg",
+  "channel": "VortiX",
+  "kind": "counter",
+  "title": "Byzantins contre les civilisations à cavalerie lourde",
+  "context": "Byzantins contre Français, Jeanne d'Arc, Horde d'or ou Mongols, âge II, févr. 2026",
+  "steps": [
+   "Produire des limitanei pour arrêter la cavalerie lourde",
+   "Choisir le contrat des lanceurs de javelot à la maison des mercenaires",
+   "Viser avec eux les archers adverses, avant que ceux-ci n'éliminent tes lanciers",
+   "Contre les autres civilisations, garder les archers à arc long"
+  ],
+  "fr": "Contre la cavalerie lourde tu dois sortir des lanciers, et l'adversaire répond par des archers. Les lanceurs de javelot tuent ces archers plus vite qu'ils ne tuent tes lanciers.",
+  "en": "Against heavy cavalry you must make spearmen, and the opponent answers with archers. Javelin mercenaries kill those archers faster than they kill your spearmen.",
+  "tags": [
+   "byzantins",
+   "lanceurs de javelot",
+   "cavalerie lourde",
+   "limitanei",
+   "mercenaires"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "C17BMjKRbJg",
+  "channel": "VortiX",
+  "kind": "tip",
+  "title": "Byzantins : bien utiliser le triomphe",
+  "context": "Byzantins avec l'Hippodrome, âges II et III, févr. 2026",
+  "steps": [],
+  "fr": "Le triomphe soigne les cavaliers : ose des échanges qui les blessent, tant qu'aucun ne meurt. Mais ne gaspille pas ses charges à l'âge II, il t'en faudra le plus possible pour le grand combat avec les cataphractes.",
+  "en": "Triumph heals your horsemen: take trades that hurt them, as long as none die. But don't waste its charges in Feudal; you want as many as possible for the big cataphract fight.",
+  "tags": [
+   "byzantins",
+   "triomphe",
+   "hippodrome",
+   "cavalier",
+   "cataphracte"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "C17BMjKRbJg",
+  "channel": "VortiX",
+  "kind": "tip",
+  "title": "Baies menacées : récolter d'abord les plus exposées",
+  "context": "Byzantins contre une ouverture aux lanciers, âge I, févr. 2026",
+  "steps": [],
+  "fr": "Regarde le rayon de tir de ton centre-ville. Commence par les buissons hors de portée ; quand les lanciers arrivent, il te reste ceux que le centre-ville protège.",
+  "en": "Check your town center's firing radius. Start with the bushes outside it; when the spearmen arrive, you still have the ones the town center protects.",
+  "tags": [
+   "byzantins",
+   "baies",
+   "centre-ville",
+   "ruée de lanciers",
+   "âge i"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "jH4IFPF305w",
+  "channel": "BeastyqtSC2",
+  "kind": "tip",
+  "title": "Byzantins : regarder les mercenaires des comptoirs neutres",
+  "context": "Byzantins, âges I et II, avr. 2026",
+  "steps": [],
+  "fr": "Envoie l'éclaireur voir quels mercenaires proposent les comptoirs neutres avant de choisir ton contrat. Des sipahis soutenus par des limitanei ont suffi ici à gagner dès l'âge II.",
+  "en": "Send your scout to see which mercenaries the neutral trade posts offer before picking your contract. Here sipahi backed by limitanei were enough to win in Feudal.",
+  "tags": [
+   "byzantins",
+   "mercenaires",
+   "comptoir",
+   "sipahi",
+   "limitanei"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "jH4IFPF305w",
+  "channel": "BeastyqtSC2",
+  "kind": "tip",
+  "title": "Commerce : seulement avec des cerfs pris tôt",
+  "context": "Général, avr. 2026",
+  "steps": [],
+  "fr": "Ne pars au commerce que si tu as des cerfs dès le début, car ils rapportent plus vite que les moutons. Sur les baies seules, ton économie ne suit pas et tu n'as pas d'armée pour te défendre.",
+  "en": "Only go trade if you have early deer, since they pay faster than sheep. On berries alone your economy lags and you have no army to defend with.",
+  "tags": [
+   "commerce",
+   "cerfs",
+   "nourriture",
+   "économie",
+   "âge ii"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Czk05ePhR9g",
+  "channel": "VicentiN",
+  "kind": "build",
+  "title": "Byzantins : ouverture citernes et Grand Vignoble",
+  "context": "Byzantins, âges I et II, avr. 2026 (guide débutant contre l'IA), à jour du patch 17.0",
+  "steps": [
+   "Départ : 3 villageois à la pierre, 1 à l'or, les autres à la nourriture ; l'un d'eux construit une maison",
+   "Poser la première citerne (100 pierre) là où elle couvre le plus de ressources : nourriture, or et pierre",
+   "Relier les citernes suivantes par des aqueducs droits, car chaque pilier d'angle coûte plus de pierre",
+   "Passer à l'âge II avec le Grand Vignoble, posé sur les baies ; vérifier que l'aqueduc ne gêne pas son emplacement",
+   "Déplacer tous les villageois des moutons vers les baies pour produire de l'huile",
+   "Continuer jusqu'à 4 citernes, la 5e près de la base, puis libérer les villageois de la pierre",
+   "Ouvrir une caserne pour les limitanei et une maison des mercenaires pour les archers à arc long"
+  ],
+  "fr": "Ouverture classique : la pierre finance les citernes, qui montent jusqu'à +24 % de récolte au niveau 5, et le Grand Vignoble transforme la nourriture des baies en huile pour les mercenaires.",
+  "en": "Classic opening: stone pays for cisterns, which reach +24% gathering at level 5, and the Grand Winery turns berry food into oil for mercenaries.",
+  "tags": [
+   "byzantins",
+   "citerne",
+   "grand vignoble",
+   "baies",
+   "huile d'olive"
+  ],
+  "level": "low",
+  "verif": "corrige"
+ },
+ {
+  "video": "Czk05ePhR9g",
+  "channel": "VicentiN",
+  "kind": "plan",
+  "title": "Byzantins : tenir l'âge II puis cataphractes et archers à arc long",
+  "context": "Byzantins, âges II et III, avr. 2026",
+  "steps": [
+   "À l'âge II, produire limitanei et archers à arc long sans arrêt, juste assez pour ne pas mourir",
+   "Contre une civilisation agressive comme les Français, mettre une tour à l'or et une aux baies, avec meurtrières",
+   "Dès que la base est sûre, passer à l'âge III avec la Tour de la Corne d'Or, construite par les villageois de la nourriture",
+   "Garder les villageois de l'or au travail pour payer aussitôt les améliorations",
+   "Produire des cataphractes sans arrêt et améliorer les archers à arc long ; dégâts des flèches en premier à la forge",
+   "Placer le ralliement de la Tour de la Corne d'Or près de l'armée",
+   "Si les ressources s'accumulent, ajouter des écuries ou une deuxième maison des mercenaires"
+  ],
+  "fr": "Les Byzantins survivent à l'âge II puis explosent à l'âge III. Les cataphractes encaissent, les archers à arc long font les dégâts ; les limitanei ne restent utiles que contre la cavalerie.",
+  "en": "The Byzantines survive Feudal, then explode in the Castle Age. Cataphracts soak damage while longbowmen deal it; limitanei stay useful only against cavalry.",
+  "tags": [
+   "byzantins",
+   "cataphracte",
+   "archers à arc long",
+   "corne d'or",
+   "tour"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "Czk05ePhR9g",
+  "channel": "VicentiN",
+  "kind": "tip",
+  "title": "Byzantins : fermes autour du Grand Vignoble",
+  "context": "Byzantins, âges II et III, avr. 2026",
+  "steps": [],
+  "fr": "Quand les baies s'épuisent, pose tes premières fermes autour du Grand Vignoble : l'huile y augmente de 60 %. Les moutons et les cerfs ne donnent pas d'huile, garde-les pour les urgences de nourriture.",
+  "en": "When berries run out, place your first farms around the Grand Winery: oil there goes up 60%. Sheep and deer give no oil, so keep them for food emergencies.",
+  "tags": [
+   "byzantins",
+   "fermes",
+   "grand vignoble",
+   "huile d'olive",
+   "cerfs"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "Czk05ePhR9g",
+  "channel": "VicentiN",
+  "kind": "tip",
+  "title": "Byzantins : les reliques au Grand Vignoble donnent de l'huile",
+  "context": "Byzantins, âge III, avr. 2026",
+  "steps": [],
+  "fr": "À l'âge III, le Grand Vignoble forme des moines et peut garder les reliques. Elles y produisent de l'huile à la place de l'or : un bon choix si tu veux plus de mercenaires.",
+  "en": "In the Castle Age the Grand Winery trains monks and can hold relics. There they produce oil instead of gold: a good choice if you want more mercenaries.",
+  "tags": [
+   "byzantins",
+   "reliques",
+   "grand vignoble",
+   "huile d'olive",
+   "mercenaires"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "Czk05ePhR9g",
+  "channel": "VicentiN",
+  "kind": "reflex",
+  "title": "Plus de reliques : prends les lieux sacrés",
+  "context": "Général, âge III, avr. 2026",
+  "steps": [],
+  "fr": "Si l'adversaire a pris toutes les reliques, forme quand même un moine. Un lieu sacré rapporte 100 d'or, contre 80 pour une relique, et met la victoire sacrée à ta portée.",
+  "en": "If the opponent has taken every relic, still train a monk. A sacred site yields 100 gold, against 80 for a relic, and puts a sacred victory within reach.",
+  "tags": [
+   "reliques",
+   "lieu sacré",
+   "moine",
+   "or",
+   "âge iii"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "Czk05ePhR9g",
+  "channel": "VicentiN",
+  "kind": "tip",
+  "title": "Byzantins : une citerne sur chaque nouvelle mine",
+  "context": "Byzantins, âge III, avr. 2026",
+  "steps": [],
+  "fr": "Quand tu vas chercher de l'or loin de la base, prolonge l'aqueduc et pose une citerne près de la mine. Pose aussi la forge dans la zone d'une citerne réglée sur Dialecticus pour chercher plus vite.",
+  "en": "When you go for gold away from base, extend the aqueduct and place a cistern by the mine. Also put the blacksmith within a cistern set to Dialecticus to research faster.",
+  "tags": [
+   "byzantins",
+   "citerne",
+   "or",
+   "dialecticus",
+   "forge"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "qrmcwHKuYvU",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Byzantins : archers à arc long par 4, moins chers",
+  "context": "Byzantins, âge II, mai 2026 (après changement d'équilibrage)",
+  "steps": [],
+  "fr": "Le contrat donne désormais 4 archers à arc long au lieu de 5, pour 420 d'huile au lieu de 500. Le premier groupe arrive plus tôt (vers 7 min ici) : sers-t'en pour défendre plus vite, mais ne compte pas sur la même salve.",
+  "en": "The contract now gives 4 longbowmen instead of 5, for 420 oil instead of 500. The first group comes sooner (around 7:00 here): use it to defend earlier, but don't expect the same volley.",
+  "tags": [
+   "byzantins",
+   "archers à arc long",
+   "huile d'olive",
+   "mercenaires",
+   "équilibrage"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "qrmcwHKuYvU",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Byzantins : choisir le mode de la citerne pendant sa construction",
+  "context": "Byzantins, mai 2026 (après changement d'équilibrage), à jour du patch 17.0",
+  "steps": [],
+  "fr": "Tu peux maintenant choisir le mode de la citerne avant qu'elle soit finie. Règle-le dès la pose, pour que la recherche ou la production en profite tout de suite. En revanche, la Tour de la Corne d'Or produit 15 % moins vite depuis le patch 16.1, et le 17.0 l'a encore ralentie de 10 %.",
+  "en": "You can now pick a cistern's mode before it finishes. Set it as you place it so research or production benefits at once. On the other hand, the Golden Horn Tower produces 15% slower since patch 16.1, and 17.0 slowed it by another 10%.",
+  "tags": [
+   "byzantins",
+   "citerne",
+   "corne d'or",
+   "équilibrage",
+   "dialecticus"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "qrmcwHKuYvU",
+  "channel": "Mao Mao",
+  "kind": "counter",
+  "title": "Byzantins contre une poussée d'hommes d'armes à l'âge III",
+  "context": "Byzantins contre Dynastie Jin, âges II et III, mai 2026, Hill and Dale",
+  "steps": [
+   "Lancer +1 armure à distance et garder les archers à arc long en vie avec des limitanei devant",
+   "Passer à l'âge III dès que possible, même sous la menace",
+   "Chercher aussitôt l'amélioration vétéran des archers à arc long",
+   "Combattre sous le centre-ville : les hommes d'armes sans armure à distance y tombent vite",
+   "Contre-attaquer ensuite avec le nombre"
+  ],
+  "fr": "Une trentaine d'hommes d'armes arrivés par un âge III rapide se brisent sur des archers à arc long vétérans et un centre-ville, surtout sans amélioration d'armure à distance.",
+  "en": "About thirty men-at-arms from a fast castle break against veteran longbowmen and a town center, especially without a ranged armor upgrade.",
+  "tags": [
+   "byzantins",
+   "dynastie jin",
+   "homme d'armes",
+   "archers à arc long",
+   "centre-ville"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "qrmcwHKuYvU",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Plonger sous un centre-ville : armure à distance d'abord",
+  "context": "Dynastie Jin contre Byzantins, âge III, mai 2026",
+  "steps": [],
+  "fr": "Avant d'entrer dans une base avec des hommes d'armes, prends au moins +1 armure à distance, +2 si possible. Sans elle, le centre-ville et les archers effacent ton armée pour quelques villageois.",
+  "en": "Before diving a base with men-at-arms, get at least +1 ranged armor, +2 if you can. Without it the town center and archers erase your army for a few villagers.",
+  "tags": [
+   "dynastie jin",
+   "homme d'armes",
+   "armure à distance",
+   "centre-ville",
+   "forge"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "qrmcwHKuYvU",
+  "channel": "Mao Mao",
+  "kind": "plan",
+  "title": "Hill and Dale : sortir de sa colline avant de manquer d'or",
+  "context": "Général, Hill and Dale, mai 2026",
+  "steps": [
+   "Profiter du relief : quelques murs rapides ferment la base, les cerfs et un deuxième centre-ville sont à portée",
+   "Ne pas en abuser : les grosses ressources sont au milieu",
+   "Sortir tôt prendre la grande mine d'or et la protéger",
+   "Si l'adversaire campe devant ta base, garder un accès à l'or avant tout"
+  ],
+  "fr": "Cette carte invite à s'enfermer, mais elle punit ceux qui y restent. Sans l'or du centre, tu finis avec des unités bon marché et sans améliorations.",
+  "en": "This map invites you to wall in but punishes those who stay. Without the central gold you end up with cheap units and no upgrades.",
+  "tags": [
+   "hill and dale",
+   "or",
+   "murs",
+   "contrôle de carte",
+   "deuxième centre-ville"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "qrmcwHKuYvU",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Dynastie Jin : compter double les villageois montés",
+  "context": "Contre Dynastie Jin, âges I et II, mai 2026",
+  "steps": [],
+  "fr": "En éclaireur contre les Jin, chaque villageois monté travaille à peu près comme deux. Quatre à l'or, c'est l'équivalent de huit : attends-toi à un âge III rapide.",
+  "en": "When scouting the Jin, each mounted villager works roughly like two. Four on gold equals about eight: expect a fast castle.",
+  "tags": [
+   "dynastie jin",
+   "villageois monté",
+   "éclaireur",
+   "or",
+   "âge iii rapide"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ }
+]

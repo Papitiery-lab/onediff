@@ -1,0 +1,965 @@
+[
+ {
+  "video": "5zEfBC9c_Rw",
+  "channel": "BeastyqtSC2",
+  "kind": "reflex",
+  "title": "Un lancier vient harceler : le chasser avec les villageois montés",
+  "context": "Dynastie Jin, âge I-II, mai 2026",
+  "steps": [],
+  "fr": "Quand un lancier isolé vient gêner la récolte, ne fuis pas : les villageois montés (vitesse 1,42) courent plus vite que lui (1,31). À plusieurs, ils le rattrapent et le tuent ; mets à l'abri ceux qui ont peu de vie.",
+  "en": "When a lone spearman comes to disrupt your gathering, don't run: mounted villagers (1.42 speed) are faster than he is (1.31). As a group they catch and kill him; garrison the ones that get low.",
+  "tags": [
+   "dynastie jin",
+   "villageois monté",
+   "lancier",
+   "défense"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "5zEfBC9c_Rw",
+  "channel": "BeastyqtSC2",
+  "kind": "counter",
+  "title": "Battre la Dynastie Jin : attaquer dès l'âge II",
+  "context": "Contre Dynastie Jin, âge II, mai 2026",
+  "steps": [
+   "Repérer si le Jin prend un second forum ou vise l'âge III au plus vite",
+   "Attaquer dès l'âge II : il n'a pas d'archers à pied, seulement des archers montés",
+   "Viser l'or, indispensable à ses villageois montés",
+   "Ne pas lui laisser le temps d'installer ses fermes de villageois montés"
+  ],
+  "fr": "La Dynastie Jin est fragile à l'âge II : pas d'archers à pied et une économie qui met du temps à payer. Une agression tôt, surtout sur l'or, l'empêche d'atteindre la phase où ses villageois montés sur fermes deviennent très rentables.",
+  "en": "The Jin Dynasty is fragile in Feudal: no foot archers and an economy that takes time to pay off. Early aggression, especially on gold, stops it from reaching the stage where mounted villagers on farms become very strong.",
+  "tags": [
+   "dynastie jin",
+   "contre",
+   "agression",
+   "âge ii",
+   "or"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "5zEfBC9c_Rw",
+  "channel": "BeastyqtSC2",
+  "kind": "plan",
+  "title": "Contre une civ qui boome : deux forums puis âge III",
+  "context": "Dynastie Jin contre Maliens, âge II-III, mai 2026 (partiel)",
+  "steps": [
+   "Si l'adversaire mise sur son économie, poser un second forum",
+   "Sortir seulement quelques lanciers pour le gêner",
+   "Passer à l'âge III dès que possible, l'âge II offrant peu d'options offensives",
+   "À l'âge III, choisir entre lanciers et pagodes de fer ou une ligne d'arbalétriers"
+  ],
+  "fr": "Le Jin attaque mal à l'âge II faute d'archers à pied. Contre un adversaire qui boome, deux forums puis un passage rapide à l'âge III semblent plus sûrs qu'une agression féodale.",
+  "en": "Jin attacks poorly in Feudal without foot archers. Against a booming opponent, two town centers followed by a quick Castle Age looks safer than Feudal aggression.",
+  "tags": [
+   "dynastie jin",
+   "deux forums",
+   "âge iii",
+   "maliens"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "5zEfBC9c_Rw",
+  "channel": "BeastyqtSC2",
+  "kind": "tip",
+  "title": "Protéger l'or : sans lui, plus de villageois montés",
+  "context": "Dynastie Jin, âge I-II, mai 2026",
+  "steps": [],
+  "fr": "Chaque villageois monté coûte de l'or. Si la mine est exposée ou perdue, la production s'arrête et l'économie décroche : garde toujours une source d'or sûre avant de miser sur eux.",
+  "en": "Every mounted villager costs gold. If your mine is exposed or lost, production stops and the economy falls behind: always keep a safe gold source before relying on them.",
+  "tags": [
+   "dynastie jin",
+   "villageois monté",
+   "or",
+   "économie"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "5zEfBC9c_Rw",
+  "channel": "BeastyqtSC2",
+  "kind": "tip",
+  "title": "L'objectif économique : des villageois montés sur fermes",
+  "context": "Dynastie Jin, âge III, mai 2026",
+  "steps": [],
+  "fr": "L'économie Jin devient vraiment forte une fois une trentaine de fermes posées et travaillées par des villageois montés. Toute la difficulté est d'y arriver vivant : défends d'abord, étends ensuite.",
+  "en": "Jin's economy gets really strong once about thirty farms are down and worked by mounted villagers. The hard part is getting there alive: defend first, expand second.",
+  "tags": [
+   "dynastie jin",
+   "fermes",
+   "villageois monté",
+   "économie"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "4KEedlmSluI",
+  "channel": "Corvinus1",
+  "kind": "build",
+  "title": "Deux forums avec villageois montés en continu",
+  "context": "Dynastie Jin, âge I-II, mai 2026 (partiel)",
+  "steps": [
+   "Envoyer deux villageois à l'or et ne pas en mettre plus",
+   "Produire des villageois montés sans arrêt, avec 20 comme objectif le plus tôt possible",
+   "Construire le monument avec un villageois de la nourriture, jamais avec un de l'or",
+   "Choisir la pagode fleurie",
+   "Poser le second forum à l'âge II",
+   "Produire des unités et les faire combattre dans la zone de la pagode fleurie, près du second forum"
+  ],
+  "fr": "Deux villageois à l'or suffisent à financer des villageois montés en continu. En retirer un pour bâtir le monument force à produire des villageois normaux. Le second forum doit être défendu par une armée dès l'âge II.",
+  "en": "Two villagers on gold are enough to fund constant mounted villagers. Pulling one off to build the landmark forces you into regular villagers. The second town center must be defended by an army from Feudal.",
+  "tags": [
+   "dynastie jin",
+   "build",
+   "deux forums",
+   "villageois monté",
+   "pagode fleurie"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "4KEedlmSluI",
+  "channel": "Corvinus1",
+  "kind": "reflex",
+  "title": "Rush de tour à l'âge I : riposter avec les villageois montés",
+  "context": "Dynastie Jin, âge I, mai 2026",
+  "steps": [],
+  "fr": "Si l'adversaire vient poser une tour tôt, attaque son villageois avec tes villageois montés : ils ont 85 points de vie et gagnent ce duel. Contre des lanciers précoces, utilise ton bois de départ pour une tour sur l'or.",
+  "en": "If the opponent comes for an early tower, attack the villager with your mounted villagers: they have 85 HP and win that fight. Against early spearmen, spend your spare wood on a tower at your gold.",
+  "tags": [
+   "dynastie jin",
+   "rush de tour",
+   "villageois monté",
+   "défense"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "4KEedlmSluI",
+  "channel": "Corvinus1",
+  "kind": "plan",
+  "title": "Tenir le second forum avec la pagode fleurie",
+  "context": "Dynastie Jin contre Horde d'Or, âge II, mai 2026",
+  "steps": [
+   "Ne pas filer à l'âge III en laissant le second forum sans armée",
+   "Placer le jardin de la pagode fleurie sur la zone du second forum",
+   "Y combattre avec lanciers, cavaliers et archers montés selon l'attaque adverse",
+   "Éviter les pagodes de fer à l'âge II ; contre des hommes d'armes, préférer les grandes arbalètes à deux traits (Bed Crossbow) de l'atelier de machines",
+   "Passer à l'âge III une fois l'attaque contenue"
+  ],
+  "fr": "L'adversaire doit venir jusqu'au second forum pour le détruire : c'est là qu'il faut se battre. Le jardin de la pagode fleurie y donne 25 % de vitesse d'attaque aux unités, en plus de la récolte.",
+  "en": "The opponent has to come to your second town center to destroy it, so fight there. The Flower Pagoda garden gives units 25% attack speed on top of the gathering bonus.",
+  "tags": [
+   "dynastie jin",
+   "pagode fleurie",
+   "deux forums",
+   "défense",
+   "horde d'or"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "4KEedlmSluI",
+  "channel": "Corvinus1",
+  "kind": "tip",
+  "title": "Défenseurs Meng'an Mouke : les mettre dans des avant-postes",
+  "context": "Dynastie Jin, âge III, mai 2026",
+  "steps": [],
+  "fr": "Sur un avant-poste, l'emplacement Meng'an Mouke coûte 100 or et 50 pierre, contre 100 or et 200 pierre sur un État tributaire. Chaque emplacement ajoute un défenseur gratuit toutes les 120 secondes à une réserve commune à toute la base.",
+  "en": "On an outpost, the Meng'an Mouke emplacement costs 100 gold and 50 stone, against 100 gold and 200 stone on a tributary state. Each one adds a free defender every 120 seconds to a pool shared by your whole base.",
+  "tags": [
+   "dynastie jin",
+   "meng'an mouke",
+   "avant-poste",
+   "défense"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "4KEedlmSluI",
+  "channel": "Corvinus1",
+  "kind": "counter",
+  "title": "Contre une masse d'arbalétriers : hommes d'armes blindés à distance",
+  "context": "Dynastie Jin contre Horde d'Or, âge III-IV, mai 2026",
+  "steps": [
+   "Produire des hommes d'armes et prendre l'armure à distance à la forge",
+   "À l'âge IV, prendre l'amélioration des grands boucliers (+3 armure à distance)",
+   "Ajouter des nids d'abeilles et des Eruptors (canonniers à main) derrière cette ligne",
+   "Garder un émissaire pour corrompre une partie des tireurs groupés",
+   "Occuper les filons d'or avec des donjons pour couper son financement"
+  ],
+  "fr": "Avec toutes les améliorations, les hommes d'armes Jin montent à 12 d'armure à distance et encaissent bien les arbalétriers. Les nids d'abeilles derrière eux et la corruption de l'émissaire font basculer le combat.",
+  "en": "Fully upgraded, Jin men-at-arms reach 12 ranged armor and absorb crossbow fire well. Nests of bees behind them and the emissary's bribe swing the fight.",
+  "tags": [
+   "dynastie jin",
+   "hommes d'armes",
+   "arbalétrier",
+   "nid d'abeilles",
+   "émissaire"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "4KEedlmSluI",
+  "channel": "Corvinus1",
+  "kind": "tip",
+  "title": "La chasse collective pour relancer la nourriture",
+  "context": "Dynastie Jin, âge III, mai 2026",
+  "steps": [],
+  "fr": "Quand la carte est trop dangereuse, la chasse collective fait apparaître des rennes sous le forum : une nourriture sûre et rapide, qui peut financer le passage à l'âge IV.",
+  "en": "When the map is too dangerous, Collective Hunting spawns reindeer at your town center: safe, fast food that can fund the move to Imperial.",
+  "tags": [
+   "dynastie jin",
+   "chasse collective",
+   "nourriture",
+   "âge iv"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "lATQu0Cnx_M",
+  "channel": "RivtalDM",
+  "kind": "plan",
+  "title": "Villageois montés d'abord, normaux ensuite",
+  "context": "Dynastie Jin, âge I-III, mai 2026, à jour du patch 17.1",
+  "steps": [
+   "Partir des 3 villageois montés de départ",
+   "Enchaîner les 17 suivants au forum, ce qui prend un peu moins de 10 minutes",
+   "Passer aux villageois normaux une fois la limite de 20 atteinte"
+  ],
+  "fr": "Un villageois monté coûte 70 nourriture et 50 or, contre 50 nourriture pour un normal, mais récolte 2,2 fois plus pour 1,75 fois le temps de production : c'est le meilleur usage du forum. À 10 minutes, cela donne environ 1 496 ressources par minute contre 1 200 pour 30 villageois normaux.",
+  "en": "A mounted villager costs 70 food and 50 gold, against 50 food for a regular one, but gathers 2.2 times as much for 1.75 times the production time: it is the best use of the town center. At 10 minutes that gives about 1,496 resources per minute versus 1,200 for 30 regular villagers.",
+  "tags": [
+   "dynastie jin",
+   "villageois monté",
+   "économie",
+   "chiffres"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "lATQu0Cnx_M",
+  "channel": "RivtalDM",
+  "kind": "tip",
+  "title": "Faire construire les villageois normaux",
+  "context": "Dynastie Jin, mai 2026",
+  "steps": [],
+  "fr": "Un villageois monté récolte 2,2 fois plus vite mais ne construit que 2 fois plus vite, et 1,75 fois pour un monument. Si les deux types sont disponibles, laisse les montés récolter et fais bâtir les normaux.",
+  "en": "A mounted villager gathers 2.2 times faster but only builds twice as fast, and 1.75 times for landmarks. When both types are around, keep the mounted ones gathering and let regular villagers build.",
+  "tags": [
+   "dynastie jin",
+   "villageois monté",
+   "construction",
+   "monument"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "lATQu0Cnx_M",
+  "channel": "RivtalDM",
+  "kind": "tip",
+  "title": "Âge II : la pagode fleurie plutôt que le grand pâturage",
+  "context": "Dynastie Jin, âge II, version de sortie, mai 2026",
+  "steps": [],
+  "fr": "La pagode fleurie donne 25 % de récolte dans une zone déplaçable toutes les 60 secondes. Quatre villageois montés ou huit normaux suffisent à la rentabiliser. Le grand pâturage (Great Pasture) n'offre qu'une écurie et une prairie, soit environ 300 ressources de valeur.",
+  "en": "The Flower Pagoda gives 25% gathering in an area you can move every 60 seconds. Four mounted or eight regular villagers are enough to make it worthwhile. The Great Pasture is only a stable plus a grassland, about 300 resources of value.",
+  "tags": [
+   "dynastie jin",
+   "pagode fleurie",
+   "grand pâturage",
+   "monument"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "lATQu0Cnx_M",
+  "channel": "RivtalDM",
+  "kind": "tip",
+  "title": "Âge III : le pavillon du dragon gagne avec deux forums",
+  "context": "Dynastie Jin, âge III, mai 2026, à jour du patch 17.1",
+  "steps": [],
+  "fr": "Le pavillon du dragon équipe chaque forum d'un emplacement Meng'an Mouke gratuit et offre des places de garnison ; il ne donne plus d'émissaire gratuit. Correct avec un seul forum, il devient très rentable avec deux. C'est le choix sûr de l'âge III.",
+  "en": "The Dragon Pavilion gives every town center a free Meng'an Mouke emplacement and offers garrison slots; it no longer comes with a free emissary. It is fair with one town center and very good value with two. It is the safe Castle Age pick.",
+  "tags": [
+   "dynastie jin",
+   "pavillon du dragon",
+   "deux forums",
+   "monument"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "lATQu0Cnx_M",
+  "channel": "RivtalDM",
+  "kind": "plan",
+  "title": "Rentabiliser la salle de la montagne et son karma",
+  "context": "Dynastie Jin, âge III-IV, mai 2026, à jour du patch 17.1",
+  "steps": [
+   "La choisir surtout contre un adversaire passif, ou en chacun pour soi",
+   "Placer des monastères autour des villageois : seule la récolte dans leur rayon crée du karma",
+   "Bâtir vite des fermes et monter le nombre de villageois",
+   "Ramasser des reliques, qui rapportent beaucoup plus pendant la bénédiction",
+   "Éviter les échanges : chaque unité perdue retire 3 points de karma, donc préférer peu d'unités mais chères"
+  ],
+  "fr": "La salle de la montagne (Mountain Hall) part avec 300 points de karma. À 1 000 points, elle donne 60 secondes de bénédiction (fermes +65 %, reliques +250 %). Le karma monte lentement avec peu de villageois : c'est un monument de fin de partie, qui punit les armées qui meurent beaucoup.",
+  "en": "The Mountain Hall starts with 300 karma. At 1,000 points it grants a 60-second blessing (farms +65%, relics +250%). Karma builds slowly with few villagers: it is a late-game landmark that punishes armies that die a lot.",
+  "tags": [
+   "dynastie jin",
+   "karma",
+   "monastère",
+   "relique",
+   "fermes"
+  ],
+  "level": "high",
+  "verif": "corrige"
+ },
+ {
+  "video": "lATQu0Cnx_M",
+  "channel": "RivtalDM",
+  "kind": "tip",
+  "title": "Âge IV : forêt de pagodes plutôt que bastion",
+  "context": "Dynastie Jin, âge IV, mai 2026, à jour du patch 16.1.10056",
+  "steps": [],
+  "fr": "La forêt de pagodes atteint environ 600 ressources par minute en 7 minutes, ralentit les ennemis et permet une conversion de zone. Le bastion de la grande muraille (Great Wall Bastion) était jugé trop faible à la sortie : il vaut surtout un donjon. Ses propres arbalètes sont passées de 14 à 28 dégâts depuis.",
+  "en": "The Pagoda Forest reaches about 600 resources per minute after 7 minutes, slows enemies and allows an area conversion. The Great Wall Bastion was judged too weak at release: it is mostly a keep. Its own bed crossbows have since gone from 14 to 28 damage.",
+  "tags": [
+   "dynastie jin",
+   "forêt de pagodes",
+   "bastion",
+   "monument"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "lATQu0Cnx_M",
+  "channel": "RivtalDM",
+  "kind": "tip",
+  "title": "Emplacement Bed Crossbow : trop cher pour ses dégâts",
+  "context": "Dynastie Jin, version de sortie, mai 2026",
+  "steps": [],
+  "fr": "Cet emplacement de grande arbalète coûte 175 ressources comme celui du springald, mais répartit ses dégâts en deux tirs : l'armure de la cible compte donc deux fois. N'en fais pas la base de ta défense, surtout contre des unités blindées.",
+  "en": "This emplacement costs 175 resources like the springald one, but splits its damage into two shots, so target armor applies twice. Don't build your defense around it, especially against armored units.",
+  "tags": [
+   "dynastie jin",
+   "emplacement",
+   "bed crossbow",
+   "défense"
+  ],
+  "level": "high",
+  "verif": "corrige"
+ },
+ {
+  "video": "N7S5T4_TJtM",
+  "channel": "Mao Mao",
+  "kind": "build",
+  "title": "Uniquement des villageois montés, puis grand pâturage (Great Pasture)",
+  "context": "Dynastie Jin contre Français, âge I-II, mai 2026 (partiel)",
+  "steps": [
+   "Envoyer les deux premiers villageois montés produits à l'or",
+   "Ne produire que des villageois montés",
+   "Ouvrir avec une ferme pour ne pas dépendre de la chasse",
+   "Lancer le grand pâturage vers 2:40",
+   "Arriver à l'âge II vers 4 minutes et sortir aussitôt une pagode de fer",
+   "Ajouter une seconde écurie et un avant-poste sur l'or"
+  ],
+  "fr": "Ne faire que des villageois montés permet malgré tout un âge II vers 4 minutes. Le grand pâturage sert d'écurie et de prairie : la première pagode de fer sort tout de suite et tient les chevaliers français à distance.",
+  "en": "Making only mounted villagers still allows Feudal at around 4 minutes. The Great Pasture acts as both stable and grassland: the first iron pagoda comes out right away and keeps French knights in check.",
+  "tags": [
+   "dynastie jin",
+   "build",
+   "villageois monté",
+   "grand pâturage",
+   "pagode de fer",
+   "français"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "N7S5T4_TJtM",
+  "channel": "Mao Mao",
+  "kind": "plan",
+  "title": "Survivre aux chevaliers français jusqu'à l'âge III",
+  "context": "Dynastie Jin contre Français, âge II-III, mai 2026",
+  "steps": [
+   "Protéger l'or par un avant-poste et fermer la base avec un mur",
+   "Passer tôt aux fermes si la carte est tenue par les chevaliers",
+   "Garder des chevaux dans les prairies pour sortir des renforts immédiats",
+   "Bâtir le pavillon du dragon près de l'or et du forum pour profiter de ses défenseurs",
+   "Combattre près des tours et du monument, puis contre-attaquer"
+  ],
+  "fr": "Le Jin prend du retard économique au début contre les Français. Un mur, des fermes et des renforts instantanés permettent d'atteindre le pavillon du dragon, où un combat sous les tours peut décider la partie.",
+  "en": "Jin falls behind economically early against the French. A wall, farms and instant reinforcements let it reach the Dragon Pavilion, where a fight under towers can decide the game.",
+  "tags": [
+   "dynastie jin",
+   "français",
+   "pavillon du dragon",
+   "mur",
+   "prairie"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "N7S5T4_TJtM",
+  "channel": "Mao Mao",
+  "kind": "counter",
+  "title": "Français contre pagodes de fer : user et se soigner",
+  "context": "Français contre Dynastie Jin, âge II, mai 2026",
+  "steps": [
+   "Charger puis repartir au lieu de rester au corps à corps",
+   "Renvoyer les chevaliers blessés se soigner, les pagodes de fer ne récupèrent pas leur vie",
+   "Garder l'armée groupée : une troupe divisée perd le combat",
+   "Envoyer quelques chevaliers tuer des villageois montés, longs et chers à remplacer",
+   "Ne pas poursuivre sous le forum, les tours ou le pavillon du dragon"
+  ],
+  "fr": "Le chevalier royal se soigne, pas la pagode de fer : chaque petit échange suivi d'un repli favorise le Français. La partie se perd en divisant l'armée ou en se battant sous les défenses du Jin.",
+  "en": "Royal knights heal and iron pagodas do not, so every short trade followed by a retreat favors the French. The game is lost by splitting the army or fighting under Jin defenses.",
+  "tags": [
+   "dynastie jin",
+   "français",
+   "chevalier royal",
+   "pagode de fer",
+   "raid"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "N7S5T4_TJtM",
+  "channel": "Mao Mao",
+  "kind": "reflex",
+  "title": "Des pagodes de fer arrivent : mettre les villageois à l'abri",
+  "context": "Contre Dynastie Jin, âge II, mai 2026",
+  "steps": [],
+  "fr": "Les pagodes de fer frappent en zone : deux suffisent à abîmer tout un groupe de villageois. Dès qu'elles approchent, mets les villageois à l'abri au lieu de les laisser groupés sur la ressource.",
+  "en": "Iron pagodas deal splash damage: two are enough to hurt a whole group of villagers. As soon as they approach, garrison your villagers rather than leaving them clumped on the resource.",
+  "tags": [
+   "dynastie jin",
+   "pagode de fer",
+   "raid",
+   "villageois"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "N7S5T4_TJtM",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Emmener l'éclaireur dans les raids",
+  "context": "Général, mai 2026",
+  "steps": [],
+  "fr": "Garde l'éclaireur avec ta cavalerie de raid : sa vision montre où fuient les villageois, que tu perdrais de vue sans lui.",
+  "en": "Keep your scout with your raiding cavalry: its vision shows where villagers flee, which you would otherwise lose track of.",
+  "tags": [
+   "dynastie jin",
+   "éclaireur",
+   "raid",
+   "vision"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "LBSCLv2aQww",
+  "channel": "Clumsy Goldfish",
+  "kind": "build",
+  "title": "Âge II rapide pour harceler avec les archers montés",
+  "context": "Dynastie Jin, âge I-II, mai 2026",
+  "steps": [
+   "2 villageois sur les rennes ; le 3e bâtit maison et camp minier puis mine l'or",
+   "1er villageois monté produit à l'or, 2e à la nourriture, 3e et 4e à l'or : 3 à la nourriture, 4 à l'or",
+   "Rallier les suivants au bois",
+   "Bâtir le grand pâturage (Great Pasture) avec 2 villageois de l'or",
+   "À l'âge II (vers 4 minutes), sortir des archers montés Mohe, puis une pagode de fer",
+   "Poser une prairie, puis une seconde écurie, une forge ou une caserne selon l'adversaire"
+  ],
+  "fr": "Ce build ne produit que des villageois montés et donne deux archers montés Mohe et une pagode de fer vers 5 minutes. Les chevaux des prairies permettent de sortir des renforts tout de suite et moins cher.",
+  "en": "This build makes only mounted villagers and fields two Mohe tribesmen and an iron pagoda at around 5 minutes. Horses from the grasslands let you add cheaper reinforcements instantly.",
+  "tags": [
+   "dynastie jin",
+   "build",
+   "âge ii rapide",
+   "grand pâturage",
+   "mohe"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "LBSCLv2aQww",
+  "channel": "Clumsy Goldfish",
+  "kind": "build",
+  "title": "Deux forums avec pagode fleurie",
+  "context": "Dynastie Jin, âge I-II, mai 2026",
+  "steps": [
+   "2 villageois sur les rennes ; le 3e bâtit maison et camp minier puis mine l'or",
+   "Monter à 3 à la nourriture et 3 à l'or en villageois montés",
+   "Rallier tous les suivants à la pierre",
+   "Bâtir la pagode fleurie avec un villageois de l'or et passer un villageois de la nourriture au bois",
+   "À l'âge II, poser le jardin sur le bois et la nourriture, puis rallier au bois",
+   "Poser le second forum, puis choisir : unités à l'âge II ou âge III avec le pavillon du dragon"
+  ],
+  "fr": "La pagode fleurie accélère le bois au moment où il en faut pour le second forum. Avec deux forums, la limite de 20 villageois montés est atteinte vers 8 minutes.",
+  "en": "The Flower Pagoda speeds up wood exactly when you need it for the second town center. With two town centers, the 20 mounted villager cap is reached at around 8 minutes.",
+  "tags": [
+   "dynastie jin",
+   "build",
+   "deux forums",
+   "pagode fleurie",
+   "pierre"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "LBSCLv2aQww",
+  "channel": "Clumsy Goldfish",
+  "kind": "build",
+  "title": "Âge III direct vers 5:40",
+  "context": "Dynastie Jin, âge I-III, mai 2026, à jour du patch 17.1",
+  "steps": [
+   "2 villageois sur les rennes ; le 3e bâtit maison et camp minier puis mine l'or",
+   "Monter à 3 à la nourriture et 3 à l'or, puis un 4e à l'or",
+   "Bâtir la pagode fleurie avec ce 4e villageois, qui retourne ensuite à l'or",
+   "Rallier tous les suivants à la nourriture",
+   "À l'âge II, poser le jardin sur la nourriture",
+   "Lancer le pavillon du dragon vers 5:40 et rallier au bois pour l'écurie et le monastère",
+   "Former un émissaire (il n'est plus gratuit) et l'envoyer au poste de commerce neutre"
+  ],
+  "fr": "Quatre villageois à l'or et tout le reste à la nourriture suffisent pour lancer l'âge III vers 5:40. À réserver aux adversaires qui n'attaquent pas tôt : contre Français ou Mongols, ce build ne tient pas.",
+  "en": "Four villagers on gold and everyone else on food is enough to start Castle Age at around 5:40. Keep it for opponents who don't attack early: it doesn't hold against French or Mongols.",
+  "tags": [
+   "dynastie jin",
+   "build",
+   "âge iii rapide",
+   "pavillon du dragon",
+   "pagode fleurie"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "LBSCLv2aQww",
+  "channel": "Clumsy Goldfish",
+  "kind": "reflex",
+  "title": "Attaqué pendant un build économique : changer de plan",
+  "context": "Dynastie Jin, âge I-II, mai 2026",
+  "steps": [],
+  "fr": "Si l'adversaire arrive pendant ton second forum ou ton âge III rapide, n'insiste pas. Déplace des villageois au bois, pose une tour sur l'or et une caserne pour des lanciers, puis reprends le plan une fois l'attaque tenue.",
+  "en": "If the opponent shows up during your second town center or fast Castle, don't force it. Move villagers to wood, add a tower on gold and a barracks for spearmen, then resume once the attack is held.",
+  "tags": [
+   "dynastie jin",
+   "adaptation",
+   "défense",
+   "lancier"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "LBSCLv2aQww",
+  "channel": "Clumsy Goldfish",
+  "kind": "tip",
+  "title": "Archers montés Mohe : raider, pas tenir une ligne",
+  "context": "Dynastie Jin, âge II, mai 2026",
+  "steps": [],
+  "fr": "Les Mohe servent à harceler et à éliminer les lanciers pour ouvrir la voie aux pagodes de fer. Ne les laisse pas affronter une armée de face.",
+  "en": "Mohe tribesmen are for harassing and picking off spearmen so iron pagodas can finish the rest. Don't let them fight an army head-on.",
+  "tags": [
+   "dynastie jin",
+   "mohe",
+   "raid",
+   "pagode de fer"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "LBSCLv2aQww",
+  "channel": "Clumsy Goldfish",
+  "kind": "tip",
+  "title": "Un émissaire au poste de commerce dès l'âge III",
+  "context": "Dynastie Jin, âge III, mai 2026, à jour du patch 17.1",
+  "steps": [],
+  "fr": "Repère le poste de commerce neutre avant l'âge III, puis forme un émissaire (le pavillon du dragon n'en offre plus) et envoie-le là-bas. L'État tributaire fait apparaître des paysans qui cultivent pour toi et relève la limite de villageois montés.",
+  "en": "Scout the neutral trade post before Castle Age, then train an emissary (the Dragon Pavilion no longer gives a free one) and send it there. The tributary state spawns peasants who farm for you and raises the mounted villager limit.",
+  "tags": [
+   "dynastie jin",
+   "émissaire",
+   "état tributaire",
+   "nourriture"
+  ],
+  "level": "low",
+  "verif": "corrige"
+ },
+ {
+  "video": "EbfZtzgKSTw",
+  "channel": "Mao Mao",
+  "kind": "build",
+  "title": "Grand pâturage puis second forum rapide",
+  "context": "Dynastie Jin contre Ordre du Dragon, âge II, mai 2026 (partiel)",
+  "steps": [
+   "Produire surtout des villageois montés, une dizaine vers l'arrivée à l'âge II",
+   "Bâtir le grand pâturage (Great Pasture), qui sert déjà d'écurie",
+   "Poser aussitôt le second forum (300 pierre, 400 bois) avec un groupe de villageois montés",
+   "Harceler avec quelques cavaliers pendant la construction",
+   "Ajouter une caserne pour des lanciers et des avant-postes sur les ressources"
+  ],
+  "fr": "Les villageois montés bâtissent si vite que le second forum est prêt tôt. Quelques cavaliers du grand pâturage gênent l'adversaire pendant que l'économie se met en place.",
+  "en": "Mounted villagers build so fast that the second town center is ready early. A few horsemen from the Great Pasture bother the opponent while the economy gets going.",
+  "tags": [
+   "dynastie jin",
+   "build",
+   "deux forums",
+   "grand pâturage",
+   "cavalier"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "EbfZtzgKSTw",
+  "channel": "Mao Mao",
+  "kind": "counter",
+  "title": "Contre une masse de lansquenets : Bed Crossbows, pas arbalétriers",
+  "context": "Dynastie Jin contre Ordre du Dragon, âge III-IV, mai 2026",
+  "steps": [
+   "Ne pas les affronter avec des lanciers seuls : leurs dégâts de zone les fauchent",
+   "Ne pas compter sur les arbalétriers, sans bonus contre eux",
+   "Produire plusieurs grandes arbalètes à deux traits (Bed Crossbow) à l'atelier de machines, leurs deux traits traversent les groupes",
+   "Se battre dans un passage étroit, près des monuments et des défenseurs Meng'an Mouke",
+   "À l'âge IV, ajouter des Eruptors (canonniers à main)"
+  ],
+  "fr": "Les lansquenets écrasent les lanciers et résistent aux arbalétriers. Les Bed Crossbows en nombre, protégées par les défenseurs gratuits de la base, ont renversé le combat.",
+  "en": "Landsknechts crush spearmen and shrug off crossbows. Massed bed crossbows, protected by the base's free defenders, turned the fight around.",
+  "tags": [
+   "dynastie jin",
+   "lansquenet",
+   "bed crossbow",
+   "ordre du dragon",
+   "meng'an mouke"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "EbfZtzgKSTw",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Emplacements Meng'an Mouke contre les raids de cavalerie",
+  "context": "Dynastie Jin, âge III-IV, mai 2026",
+  "steps": [],
+  "fr": "Des avant-postes équipés de cet emplacement font sortir des défenseurs dès qu'un ennemi approche. Ils ont repoussé une vingtaine de cavaliers sans que l'armée ait à revenir. Prends ensuite l'amélioration au donjon, qui ajoute des grenadiers montés et 10 défenseurs.",
+  "en": "Outposts with this emplacement send out defenders as soon as an enemy approaches. They repelled about twenty horsemen without the army coming back. Then take the keep upgrade, which adds mounted grenadiers and 10 more defenders.",
+  "tags": [
+   "dynastie jin",
+   "meng'an mouke",
+   "avant-poste",
+   "raid"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "EbfZtzgKSTw",
+  "channel": "Mao Mao",
+  "kind": "reflex",
+  "title": "Des lanciers en masse en face : sortir des lansquenets",
+  "context": "Ordre du Dragon contre Dynastie Jin, âge III, mai 2026",
+  "steps": [],
+  "fr": "Quand le Jin mise sur les lanciers, réponds par des lansquenets : une dizaine suffit à raser le groupe. Surveille l'arrivée des grandes arbalètes à deux traits (Bed Crossbow) et ne reste pas dans un passage étroit face à elles.",
+  "en": "When Jin commits to spearmen, answer with landsknechts: about ten are enough to wipe the group. Watch for bed crossbows and don't stay in a choke point against them.",
+  "tags": [
+   "dynastie jin",
+   "ordre du dragon",
+   "lansquenet",
+   "lancier"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "EbfZtzgKSTw",
+  "channel": "Mao Mao",
+  "kind": "counter",
+  "title": "Affaiblir l'économie tributaire du Jin",
+  "context": "Contre Dynastie Jin, âge III, mai 2026",
+  "steps": [
+   "Repérer le poste de commerce occupé par un émissaire",
+   "Y tuer les paysans qui cultivent",
+   "Attaquer l'État tributaire lui-même, qui est un bâtiment destructible",
+   "Se retirer si des défenseurs Meng'an Mouke en sortent"
+  ],
+  "fr": "Les paysans et l'État tributaire peuvent être attaqués. Les détruire retire au Jin une nourriture gratuite et des places de villageois montés.",
+  "en": "Both the peasants and the tributary state can be attacked. Destroying them takes away Jin's free food and extra mounted villager slots.",
+  "tags": [
+   "dynastie jin",
+   "contre",
+   "état tributaire",
+   "raid"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "VvKrEnxkjxo",
+  "channel": "GKS",
+  "kind": "build",
+  "title": "Deux forums vers 4:35, puis âge III",
+  "context": "Dynastie Jin, âge I-III, mai 2026",
+  "steps": [
+   "Lancer un villageois monté, tuer un renne avec les trois villageois, puis en envoyer deux à l'or",
+   "Tuer les autres rennes avec l'éclaireur, les villageois montés étant lents à chasser",
+   "Rallier à la nourriture jusqu'au passage d'âge",
+   "Bâtir la pagode fleurie, passer les villageois de l'or à la pierre, en laisser deux à la nourriture et le reste au bois",
+   "Poser le second forum vers 4:35 et le bâtir à plusieurs",
+   "Placer le jardin sur la nourriture, puis sur le bois quand elle s'épuise",
+   "Produire des deux forums et lancer le pavillon du dragon vers 7:15 avec 10 à 12 villageois"
+  ],
+  "fr": "Un build économique qui saute l'âge II : second forum vers 4:35 et passage à l'âge III vers 7:15. Bon contre un adversaire qui boome ou vise lui-même l'âge III, risqué contre une agression féodale.",
+  "en": "An economic build that skips Feudal play: second town center around 4:35 and Castle Age around 7:15. Good against a booming or fast-castling opponent, risky against Feudal aggression.",
+  "tags": [
+   "dynastie jin",
+   "build",
+   "deux forums",
+   "pagode fleurie",
+   "pavillon du dragon"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "VvKrEnxkjxo",
+  "channel": "GKS",
+  "kind": "build",
+  "title": "Un forum, cerfs et cavalerie à l'âge II",
+  "context": "Dynastie Jin, âge I-II, mai 2026",
+  "steps": [
+   "Même départ, en produisant des villageois montés sans arrêt",
+   "Bâtir le grand pâturage (Great Pasture) avec un villageois",
+   "Laisser deux villageois à l'or en permanence et rallier au bois",
+   "Vers 3:30, envoyer trois villageois aux cerfs proches avec une tour et un moulin",
+   "Tuer les cerfs avec l'éclaireur",
+   "Produire pagodes de fer et archers montés, poser une prairie et une seconde écurie",
+   "Prendre la première amélioration de chasse, puis passer à l'âge III si l'adversaire tient bien"
+  ],
+  "fr": "Plutôt que de poser un second forum, on prend la carte : cerfs protégés par des tours et cavalerie en continu. Si les dégâts restent limités, l'âge III vaut mieux que d'insister.",
+  "en": "Instead of a second town center, take the map: deer protected by towers and constant cavalry. If damage stays limited, Castle Age is better than forcing it.",
+  "tags": [
+   "dynastie jin",
+   "build",
+   "grand pâturage",
+   "cerfs",
+   "cavalerie"
+  ],
+  "level": "low",
+  "verif": "corrige"
+ },
+ {
+  "video": "VvKrEnxkjxo",
+  "channel": "GKS",
+  "kind": "tip",
+  "title": "Tuer les rennes avec l'éclaireur",
+  "context": "Dynastie Jin, âge I, mai 2026",
+  "steps": [],
+  "fr": "Les villageois montés ont une animation de tir très lente. Utilise l'éclaireur pour abattre rennes et cerfs, et laisse les villageois récolter.",
+  "en": "Mounted villagers have a very slow attack animation. Use the scout to kill reindeer and deer, and let the villagers gather.",
+  "tags": [
+   "dynastie jin",
+   "éclaireur",
+   "rennes",
+   "villageois monté"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "VvKrEnxkjxo",
+  "channel": "GKS",
+  "kind": "reflex",
+  "title": "Choisir son passage à l'âge III selon l'adversaire",
+  "context": "Dynastie Jin, âge II, mai 2026",
+  "steps": [],
+  "fr": "L'adversaire prend un second forum ou vise l'âge III : passe toi aussi à l'âge III. Il attaque avec chevaliers, archers et béliers : reste te défendre à l'âge II, ou pose le pavillon du dragon dans ta base.",
+  "en": "If the opponent takes a second town center or goes Castle, go Castle too. If they attack with knights, archers and rams, stay and defend in Feudal, or place the Dragon Pavilion inside your base.",
+  "tags": [
+   "dynastie jin",
+   "repérage",
+   "âge iii",
+   "pavillon du dragon"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "qT9qrcO5lzM",
+  "channel": "LaSh",
+  "kind": "tip",
+  "title": "Les chevaux des prairies : vie ou production",
+  "context": "Dynastie Jin, mai 2026",
+  "steps": [],
+  "fr": "Chaque cheval gardé dans une prairie donne +2 points de vie à la cavalerie de mêlée et +1 à celle de tir, jusqu'à cinq chevaux par prairie. Tu peux aussi les dépenser pour sortir une unité montée plus vite et moins cher, mais tu perds alors ce bonus.",
+  "en": "Each horse kept in a grassland gives +2 HP to melee cavalry and +1 to ranged cavalry, up to five horses per grassland. You can also spend them to get a mounted unit faster and cheaper, but you then lose that bonus.",
+  "tags": [
+   "dynastie jin",
+   "prairie",
+   "cavalerie",
+   "chevaux"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "qT9qrcO5lzM",
+  "channel": "LaSh",
+  "kind": "tip",
+  "title": "Poser une nouvelle prairie à chaque âge",
+  "context": "Dynastie Jin, mai 2026, à jour du patch 17.1",
+  "steps": [],
+  "fr": "Tu peux poser une prairie (100 bois) où tu veux dès l'âge II, et la limite augmente d'une prairie à l'âge III puis d'une autre à l'âge IV. Pose-la dès le passage d'âge : les chevaux arrivent toutes les 75, 60 puis 45 secondes selon l'âge.",
+  "en": "You can place a grassland (100 wood) anywhere from Feudal, and the limit goes up by one in Castle Age and one more in Imperial. Place it as soon as you age up: horses arrive every 75, 60 then 45 seconds depending on the age.",
+  "tags": [
+   "dynastie jin",
+   "prairie",
+   "passage d'âge",
+   "chevaux"
+  ],
+  "level": "low",
+  "verif": "corrige"
+ },
+ {
+  "video": "qT9qrcO5lzM",
+  "channel": "LaSh",
+  "kind": "tip",
+  "title": "Prendre l'amélioration de bois à l'âge III",
+  "context": "Dynastie Jin, âge III, mai 2026",
+  "steps": [],
+  "fr": "Une technologie propre au Jin ajoute 15 % de récolte de bois et 10 de capacité de transport pour 125 nourriture et 25 bois. À prendre dès l'âge III si plusieurs villageois coupent du bois.",
+  "en": "A Jin-only technology adds 15% wood gathering and 10 carry capacity for 125 food and 25 wood. Take it early in Castle Age if several villagers are on wood.",
+  "tags": [
+   "dynastie jin",
+   "bois",
+   "technologie",
+   "économie"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "qT9qrcO5lzM",
+  "channel": "LaSh",
+  "kind": "tip",
+  "title": "Chasser tôt : l'amélioration Jin donne 20 %",
+  "context": "Dynastie Jin, âge I-II, mai 2026",
+  "steps": [],
+  "fr": "L'amélioration de chasse du Jin donne +20 % de récolte au lieu de +15 %. Les cerfs de la carte sont donc une bonne source de nourriture en début de partie.",
+  "en": "Jin's hunting upgrade gives +20% gathering instead of +15%. Deer on the map are therefore a good early food source.",
+  "tags": [
+   "dynastie jin",
+   "chasse",
+   "nourriture",
+   "technologie"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "qT9qrcO5lzM",
+  "channel": "LaSh",
+  "kind": "tip",
+  "title": "Réduire le bonus des lanciers contre les archers montés Mohe",
+  "context": "Dynastie Jin, mai 2026",
+  "steps": [],
+  "fr": "Une amélioration réduit de 50 % les dégâts bonus subis par les archers montés Mohe. Utile quand l'adversaire répond avec beaucoup de lanciers ; elle ne change rien aux dégâts de base.",
+  "en": "An upgrade halves the bonus damage taken by Mohe tribesmen. It is useful when the opponent answers with many spearmen; it does not affect base damage.",
+  "tags": [
+   "dynastie jin",
+   "mohe",
+   "lancier",
+   "technologie"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "qT9qrcO5lzM",
+  "channel": "LaSh",
+  "kind": "counter",
+  "title": "Contre la cavalerie à l'âge IV : épéistes Zhanma",
+  "context": "Dynastie Jin contre une civ de cavalerie, âge IV, mai 2026",
+  "steps": [
+   "Produire des épéistes Zhanma (Zhanma Swordsman) à la caserne (90 nourriture, 80 or)",
+   "Prendre à l'université l'armure qui ajoute 25 % de vie à la cavalerie et à l'infanterie de mêlée",
+   "Prendre l'amélioration où Eruptors et lances explosives réduisent de 20 % les dégâts de la cavalerie proche",
+   "Garder des troupes contre les arbalétriers, qui contrent les Zhanma"
+  ],
+  "fr": "Les épéistes Zhanma ont un bonus de 12 dégâts contre la cavalerie et beaucoup de résistance. Avec les Eruptors et l'amélioration de l'université, ils font une bonne réponse aux masses de chevaliers.",
+  "en": "Zhanma swordsmen have +12 damage against cavalry and are very sturdy. With eruptors and the university upgrade, they are a strong answer to massed knights.",
+  "tags": [
+   "dynastie jin",
+   "zhanma",
+   "cavalerie",
+   "eruptor",
+   "université"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "qT9qrcO5lzM",
+  "channel": "LaSh",
+  "kind": "tip",
+  "title": "Forêt de pagodes : y mettre trois moines",
+  "context": "Dynastie Jin, âge IV, mai 2026",
+  "steps": [],
+  "fr": "Chaque moine en garnison agrandit la zone de conversion, jusqu'à trois. Le temps de recharge est de 7 minutes : attends que l'ennemi soit engagé dans les petites forêts, qui le ralentissent de 20 %.",
+  "en": "Each garrisoned monk widens the conversion area, up to three. The cooldown is 7 minutes, so wait until the enemy is committed inside the small forests, which slow them by 20%.",
+  "tags": [
+   "dynastie jin",
+   "forêt de pagodes",
+   "moine",
+   "conversion"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "qT9qrcO5lzM",
+  "channel": "LaSh",
+  "kind": "tip",
+  "title": "La corruption de l'émissaire sur les groupes serrés",
+  "context": "Dynastie Jin, âge III-IV, mai 2026",
+  "steps": [],
+  "fr": "Pour 125 or, l'émissaire rend neutres les unités ennemies d'une petite zone, qui attaquent alors tout le monde. L'effet met un moment à partir : vise un groupe serré ou occupé à se battre, et tiens tes troupes à distance.",
+  "en": "For 125 gold, the emissary turns enemy units in a small area neutral, and they then attack everyone. It takes a moment to go off: aim at a tight or busy group and keep your own troops away.",
+  "tags": [
+   "dynastie jin",
+   "émissaire",
+   "corruption",
+   "combat"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ }
+]

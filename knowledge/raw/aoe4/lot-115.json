@@ -1,0 +1,726 @@
+[
+ {
+  "video": "MHI9qKc72ro",
+  "channel": "BeastyqtSC2",
+  "kind": "build",
+  "title": "Sengoku : matsuri sur l'or et trois yatai",
+  "context": "Daimyos Sengoku, âge I-II, janv. 2026",
+  "steps": [
+   "Mettre 2 villageois sur l'arbre le plus proche et 4 sur l'or ; un seul des 4 construit le matsuri, collé à l'or (idéalement or et bois)",
+   "Quand chaque mineur a 10 d'or, l'envoyer finir le matsuri : l'or se dépose tout seul à la fin du chantier",
+   "Avec 130 d'or, acheter 100 de bois et lancer aussitôt le premier yatai, à envoyer sur le sanglier",
+   "Rallier tous les nouveaux villageois à la nourriture ; en envoyer un bâtir une maison près des baies",
+   "Refaire l'achat de bois à 130 d'or pour le deuxième yatai (cerfs, ou cerfs et baies), puis pour le troisième (entre baies et moutons)",
+   "Garder 75 à 80 de bois pour le futur camp de bûcherons, puis passer les 2 villageois du bois à l'or : 7 à la nourriture, 6 à l'or",
+   "Passer l'âge II avec 4 villageois (3 de l'or, 1 de la nourriture)"
+  ],
+  "fr": "Ouvrir sur l'or permet d'acheter le bois des yatai et de les sortir le plus tôt possible. Les trois yatai donnent ensuite une grosse avance de nourriture passive.",
+  "en": "Opening on gold lets you buy the wood for yatai and get them out as early as possible. The three yatai then give a big passive food lead.",
+  "tags": [
+   "sengoku",
+   "matsuri",
+   "yatai",
+   "ouverture",
+   "marché"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "MHI9qKc72ro",
+  "channel": "BeastyqtSC2",
+  "kind": "build",
+  "title": "Sengoku : enchaîner l'âge II en yumi et cavalerie yari",
+  "context": "Daimyos Sengoku, âge II, janv. 2026 (suite de l'ouverture à trois yatai)",
+  "steps": [
+   "Dès le clic de l'âge II, garder 3 villageois à l'or et 1 aux baies, envoyer les 8 autres et le ralliement au bois, poser un camp de bûcherons",
+   "Viser 13 au bois pour yumi et cavalerie yari, ou 10 au bois pour deux écuries",
+   "À l'arrivée en âge II, poser écurie et camp de tir à l'arc, lancer la double hache et le deuxième niveau de brouette",
+   "Ajouter un quatrième yatai",
+   "Poser un domaine : clan Oda pour les archers, clan Takeda pour la cavalerie, puis produire le daimyo tout de suite",
+   "Rallier ensuite longtemps à la nourriture et poser une forge sur la pierre pour les améliorations militaires",
+   "Vers 18 villageois à la nourriture, rallier à l'or pour l'âge III, ou au bois pour plus de bâtiments de production"
+  ],
+  "fr": "Les yatai nourrissent la production de villageois, donc presque tout le monde peut partir au bois. Le daimyo arrive tôt et accélère les attaques de toute l'armée.",
+  "en": "Yatai feed villager production, so almost everyone can go to wood. The daimyo arrives early and speeds up the whole army's attacks.",
+  "tags": [
+   "sengoku",
+   "yumi",
+   "cavalerie yari",
+   "daimyo",
+   "âge féodal"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "MHI9qKc72ro",
+  "channel": "BeastyqtSC2",
+  "kind": "tip",
+  "title": "Sengoku : écuries ou camp de tir selon l'adversaire",
+  "context": "Daimyos Sengoku, âge II, janv. 2026",
+  "steps": [],
+  "fr": "Contre une civ à chevaliers, double écurie de cavalerie yari et clan Takeda pour la vitesse : tu les dépasses en nombre et tu les rattrapes. Contre une civ à archers et lanciers (Anglais, Byzantins), écurie plus camp de tir à l'arc et clan Oda.",
+  "en": "Against a knight civ, go double stable yari cavalry with the Takeda clan for speed: you outnumber and catch them. Against an archer and spearman civ (English, Byzantines), go stable plus archery range with the Oda clan.",
+  "tags": [
+   "sengoku",
+   "clan takeda",
+   "clan oda",
+   "composition"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "MHI9qKc72ro",
+  "channel": "BeastyqtSC2",
+  "kind": "counter",
+  "title": "Sengoku contre un rush lanciers ou tour en âge I",
+  "context": "Daimyos Sengoku contre rush d'âge sombre, âge I, janv. 2026",
+  "steps": [
+   "Envoyer l'éclaireur voir la base adverse et chercher une caserne ou des lanciers",
+   "Sortir le premier yatai comme d'habitude, sur le sanglier",
+   "Remplacer le deuxième yatai par un avant-poste près de l'or et du matsuri",
+   "Si un villageois adverse vient poser une tour, utiliser les 100 de bois suivants pour un second avant-poste un peu en avant et y abriter un ou deux villageois",
+   "Reprendre ensuite les yatai et passer l'âge ; avec deux tours déjà posées, un âge III rapide devient aussi possible"
+  ],
+  "fr": "Un avant-poste à la place du deuxième yatai arrête le rush : les lanciers ne peuvent plus empêcher la récolte. L'adversaire a investi pour rien et tu reprends ton plan.",
+  "en": "An outpost instead of the second yatai stops the rush: spearmen can no longer deny gathering. The opponent invested for nothing and you resume your plan.",
+  "tags": [
+   "sengoku",
+   "rush",
+   "avant-poste",
+   "lancier",
+   "défense"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "MHI9qKc72ro",
+  "channel": "BeastyqtSC2",
+  "kind": "counter",
+  "title": "Sengoku contre Byzantins : casser les mercenaires d'âge II",
+  "context": "Daimyos Sengoku contre Byzantins, âge II-III, janv. 2026",
+  "steps": [
+   "Ouvrir écurie et camp de tir à l'arc, utiliser la vision de la commune de Koka pour lire ses bâtiments",
+   "Murer court autour du matsuri, de l'or et des baies pour gagner du temps",
+   "Prendre +1 attaque et +1 armure à distance, domaine Oda puis daimyo",
+   "Au combat, faire sortir les shinobi derrière lui et répartir leurs attaques sur plusieurs unités",
+   "Archers sur les limitanei, cavalerie yari sur les unités à distance",
+   "Le voir passer l'âge III : retirer du bois et suivre avec la brasserie de saké, puis samouraïs montés"
+  ],
+  "fr": "L'économie Sengoku dépasse la sienne si tu tiens jusqu'au daimyo et aux améliorations. Un seul bon combat contre ses mercenaires suffit à prendre toute la carte.",
+  "en": "The Sengoku economy outgrows his if you hold until the daimyo and upgrades. One good fight against his mercenaries is enough to take the whole map.",
+  "tags": [
+   "sengoku",
+   "byzantins",
+   "limitanei",
+   "shinobi",
+   "yumi"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "MHI9qKc72ro",
+  "channel": "BeastyqtSC2",
+  "kind": "reflex",
+  "title": "Lancastre sans bois et gros or : prévoir la Tour Blanche",
+  "context": "Daimyos Sengoku contre Lancastre, âge II, janv. 2026",
+  "steps": [],
+  "fr": "Si tu vois Lancastre avec six villageois à l'or, le reste à la nourriture et personne au bois, attends-toi à une Tour Blanche offensive. Pose deux écuries, sors la cavalerie yari et tue les villageois bâtisseurs avec l'aide des shinobi.",
+  "en": "If you see Lancaster with six villagers on gold, the rest on food and nobody on wood, expect an offensive White Tower. Drop two stables, make yari cavalry and kill the building villagers with shinobi help.",
+  "tags": [
+   "sengoku",
+   "lancastre",
+   "tour blanche",
+   "cavalerie yari",
+   "éclaireur"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "MHI9qKc72ro",
+  "channel": "BeastyqtSC2",
+  "kind": "tip",
+  "title": "Sengoku : le sanglier ne riposte pas près d'un yatai",
+  "context": "Daimyos Sengoku, général, janv. 2026",
+  "steps": [],
+  "fr": "Un sanglier à portée d'un de tes yatai ne se défend pas. Même un seul villageois peut le tuer sans risque.",
+  "en": "A boar within range of one of your yatai does not fight back. Even a single villager can kill it safely.",
+  "tags": [
+   "sengoku",
+   "sanglier",
+   "yatai"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "MHI9qKc72ro",
+  "channel": "BeastyqtSC2",
+  "kind": "plan",
+  "title": "Sengoku : quoi produire à partir de l'âge III",
+  "context": "Daimyos Sengoku, âge III, janv. 2026",
+  "steps": [
+   "Passer l'âge III avec la brasserie de saké à portée du matsuri et y laisser des villageois pour l'or",
+   "Faire des samouraïs montés presque contre tout",
+   "Monter le clan Takeda au niveau 3 pour leur armure déflectrice",
+   "Ajouter des yumi si l'adversaire fait lanciers et arbalétriers",
+   "Remplacer les yumi par des tanegashima ashigaru contre les unités en armure lourde",
+   "Prendre reliques et sites sacrés avec le contrôle de carte"
+  ],
+  "fr": "Les samouraïs montés forment la base de l'armée. L'unité à distance change selon l'adversaire : yumi contre lanciers et arbalétriers, tanegashima contre l'armure lourde.",
+  "en": "Mounted samurai are the army core. The ranged unit changes with the opponent: yumi against spearmen and crossbowmen, tanegashima against heavy armor.",
+  "tags": [
+   "sengoku",
+   "samouraï monté",
+   "tanegashima ashigaru",
+   "yumi",
+   "brasserie de saké"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "p7Q4qPQOk6k",
+  "channel": "Swaggy Professor",
+  "kind": "build",
+  "title": "Sengoku : âge III rapide avec le Ryokan",
+  "context": "Daimyos Sengoku, âge I-III, févr. 2026 (soin du Ryokan un peu réduit depuis, à jour du patch 16.1.10056)",
+  "steps": [
+   "4 villageois construisent le matsuri, 2 vont au bois ; ensuite 3 des bâtisseurs partent à l'or et reviennent finir le matsuri avec 10 d'or chacun",
+   "Acheter du bois : premier yatai au sanglier ; deuxième villageois du forum pour une maison près des baies",
+   "À 130 d'or, racheter du bois pour un deuxième yatai (sanglier adverse, ou cerfs près de baies)",
+   "Rechercher la première amélioration de récolte, puis passer les villageois des moutons aux baies pour garder les moutons sûrs",
+   "Vers 3:30, poser le Ryokan avec 2 villageois, à l'avant de la base ; ajouter un avant-poste sur l'or, 5 villageois à l'or et une maison",
+   "Monter à 14 villageois à la nourriture, puis rallier au bois",
+   "À l'âge II, vendre 100 de pierre ; vers 6:15, poser la brasserie de saké avec 10 villageois",
+   "Poser deux écuries dans l'aura du Ryokan, 5 villageois à l'or, et produire des samouraïs montés sans arrêt"
+  ],
+  "fr": "Ce build saute presque tout l'âge II pour sortir tôt des samouraïs montés qui se soignent hors combat. Il se joue contre les civs lentes, pas contre celles qui agressent très tôt.",
+  "en": "This build skips most of Feudal to get early mounted samurai that heal out of combat. Play it against slow civs, not against those that attack very early.",
+  "tags": [
+   "sengoku",
+   "fast castle",
+   "ryokan",
+   "samouraï monté",
+   "brasserie de saké"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "p7Q4qPQOk6k",
+  "channel": "Swaggy Professor",
+  "kind": "tip",
+  "title": "Sengoku : quand oser l'âge III rapide",
+  "context": "Daimyos Sengoku, âge II, févr. 2026",
+  "steps": [],
+  "fr": "Regarde ce que fait l'adversaire en arrivant à l'âge II. Contre une civ très agressive (Français, Jeanne d'Arc, Delhi), fais des unités ou reste en âge II ; contre une civ lente ou qui vise aussi l'âge III (Rus', Ayyoubides), file à l'âge III.",
+  "en": "Check what the opponent is doing when you hit Feudal. Against a very aggressive civ (French, Jeanne d'Arc, Delhi), make units or stay Feudal; against a slow civ or one that also goes Castle (Rus, Ayyubids), go straight to Castle.",
+  "tags": [
+   "sengoku",
+   "fast castle",
+   "éclaireur"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "p7Q4qPQOk6k",
+  "channel": "Swaggy Professor",
+  "kind": "tip",
+  "title": "Ryokan : faire passer toute l'armée dans son aura",
+  "context": "Daimyos Sengoku, âge II-III, févr. 2026, à jour du patch 16.1.10056",
+  "steps": [],
+  "fr": "Le Ryokan rend 4 points de vie toutes les 6 secondes aux unités passées dans sa zone, villageois compris. Place-le à l'avant de la base, avec les écuries à côté ou derrière, pour que chaque renfort le traverse.",
+  "en": "The Ryokan restores 4 health every 6 seconds to units that went through its area, villagers included. Put it at the front of the base, with stables beside or behind it, so every reinforcement walks through.",
+  "tags": [
+   "sengoku",
+   "ryokan",
+   "soin",
+   "placement"
+  ],
+  "level": "low",
+  "verif": "corrige"
+ },
+ {
+  "video": "p7Q4qPQOk6k",
+  "channel": "Swaggy Professor",
+  "kind": "counter",
+  "title": "Contrer l'âge III rapide des Sengoku",
+  "context": "Contre Daimyos Sengoku, âge II-III, févr. 2026",
+  "steps": [
+   "Rester en âge II et attaquer leur or le plus tôt possible",
+   "Tuer les yatai, ou les forcer à rester dans leur base",
+   "Avec une civ à chevaliers, en produire sans arrêt : le nombre bat les premiers samouraïs montés",
+   "Sinon, faire beaucoup de lanciers et passer l'âge III lentement derrière",
+   "Prendre les ressources extérieures : or, cerfs, sanglier",
+   "À l'âge III, jouer lanciers et arbalétriers"
+  ],
+  "fr": "Enfermés dans leur base, les Sengoku finissent par manquer de nourriture même avec le marché. Le contrôle de la carte et la masse de lanciers ou de chevaliers font le reste.",
+  "en": "Locked in their base, the Sengoku eventually run out of food even with the market. Map control and massed spearmen or knights do the rest.",
+  "tags": [
+   "contre sengoku",
+   "samouraï monté",
+   "yatai",
+   "lancier",
+   "arbalétrier"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "p7Q4qPQOk6k",
+  "channel": "Swaggy Professor",
+  "kind": "counter",
+  "title": "Sengoku contre Français : encaisser puis frapper avant ses améliorations",
+  "context": "Daimyos Sengoku contre Français, âge II-III, févr. 2026",
+  "steps": [
+   "Rappeler les yatai avancés quand les chevaliers arrivent, vers la 4e minute",
+   "Avant-poste couvrant l'or et les baies",
+   "Mettre l'éclaireur sur le trajet du chevalier pour absorber sa charge à la place des villageois",
+   "Passer vite à l'âge III, puis échanger des coups avec les samouraïs montés et retirer les blessés pour les soigner",
+   "Quand il arrête les chevaliers ou passe l'âge, entrer avec toute l'armée avant ses améliorations vétéran et viser son or"
+  ],
+  "fr": "Avec le soin du Ryokan, les samouraïs montés échangent bien contre les chevaliers royaux. Le meilleur moment pour finir est son passage à l'âge III.",
+  "en": "With Ryokan healing, mounted samurai trade well against royal knights. The best time to finish is while he ages up to Castle.",
+  "tags": [
+   "sengoku",
+   "français",
+   "chevalier royal",
+   "samouraï monté",
+   "timing"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "p7Q4qPQOk6k",
+  "channel": "Swaggy Professor",
+  "kind": "reflex",
+  "title": "Personne à l'or, tout le monde au bois : rush en vue",
+  "context": "Daimyos Sengoku, âge I, févr. 2026",
+  "steps": [],
+  "fr": "Si l'adversaire n'a aucun villageois à l'or et beaucoup au bois au départ, attends une caserne ou une tour avancée. Suis son villageois avec l'éclaireur, attaque-le avec quelques villageois et pose une tour sur l'or à la place du deuxième yatai si la civ arrive vite.",
+  "en": "If the opponent has no villagers on gold and many on wood at the start, expect a forward barracks or tower. Follow the villager with your scout, attack it with a few villagers and build a tower on gold instead of the second yatai if the civ arrives fast.",
+  "tags": [
+   "rush",
+   "caserne avancée",
+   "éclaireur",
+   "sengoku"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "p7Q4qPQOk6k",
+  "channel": "Swaggy Professor",
+  "kind": "counter",
+  "title": "Sengoku contre Rus' : raids puis yumi",
+  "context": "Daimyos Sengoku contre Rus', âge III, févr. 2026",
+  "steps": [
+   "Garder l'avant-poste sur l'or : il arrête lanciers et archers montés envoyés tôt",
+   "Ramener les yatai si les cerfs disparaissent de la carte, signe d'éclaireurs professionnels",
+   "Sortir des samouraïs montés de deux écuries et chercher la cabane de chasse, où sont ses villageois",
+   "Quand il masse les lanciers, ajouter des yumi sans les montrer",
+   "Occuper son armée devant avec le gros des troupes et raider derrière avec quelques samouraïs montés",
+   "Ajouter des engins de siège pour les forteresses en bois"
+  ],
+  "fr": "Il répond aux samouraïs montés par des lanciers : les yumi cachés puis le raid par derrière cassent sa défense. Ne perds pas de samouraïs montés dans des charges au milieu des lanciers.",
+  "en": "He answers mounted samurai with spearmen: hidden yumi and a raid from behind break his defense. Do not lose mounted samurai by charging into spearmen.",
+  "tags": [
+   "sengoku",
+   "rus'",
+   "yumi",
+   "raid",
+   "forteresse en bois"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "p7Q4qPQOk6k",
+  "channel": "Swaggy Professor",
+  "kind": "reflex",
+  "title": "Samouraïs montés blessés : les poster sur une ressource",
+  "context": "Daimyos Sengoku avec Ryokan, âge III, févr. 2026",
+  "steps": [],
+  "fr": "Dès qu'un samouraï monté est bas en vie, retire-le et envoie-le garder des cerfs ou un or exposé. Il se soigne tout seul et protège tes villageois des raids en attendant.",
+  "en": "As soon as a mounted samurai is low on health, pull it out and send it to guard deer or an exposed gold mine. It heals on its own and protects your villagers from raids meanwhile.",
+  "tags": [
+   "sengoku",
+   "samouraï monté",
+   "ryokan",
+   "micro"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "CSB7nfZptbo",
+  "channel": "TEAMTRIANGLE",
+  "kind": "build",
+  "title": "Sengoku débutant : matsuri au bois, deux yatai, yari et yumi",
+  "context": "Daimyos Sengoku, âge I-II, déc. 2025, à jour du patch 17.1",
+  "steps": [
+   "Les 6 villageois construisent le matsuri au bord du bois puis coupent ; l'un fait une maison et revient au bois ; ralliement sur les moutons",
+   "Rechercher Tawara, puis sortir deux yatai : sanglier d'abord, puis cerfs et baies",
+   "Poser une forge sur l'or et y mettre 5 villageois ; le sixième va à la nourriture",
+   "Passer l'âge II avec 4 villageois de la nourriture (Ryokan le plus simple)",
+   "N'en laisser que 2 à la nourriture, envoyer le reste au bois et rallier au bois jusqu'à 12 ; ajouter un troisième yatai",
+   "À l'âge II : écurie, deuxième brouette, domaine Oda (100 bois et 100 pierre), camp de tir à l'arc",
+   "Produire daimyo, amélioration des yumi, +1 armure et +1 attaque à distance ; quatrième yatai, puis double hache",
+   "Rallier à la nourriture et produire cavalerie yari et yumi sans arrêt"
+  ],
+  "fr": "Un build pas optimal mais régulier, qui marche sur la plupart des cartes et des adversaires. Il pose la base économique avec deux yatai puis attaque avec cavalerie yari et archers.",
+  "en": "Not an optimal build but a consistent one that works on most maps and matchups. It sets the economy with two yatai, then attacks with yari cavalry and archers.",
+  "tags": [
+   "sengoku",
+   "débutant",
+   "yumi",
+   "cavalerie yari",
+   "matsuri"
+  ],
+  "level": "low",
+  "verif": "corrige"
+ },
+ {
+  "video": "CSB7nfZptbo",
+  "channel": "TEAMTRIANGLE",
+  "kind": "plan",
+  "title": "Sengoku : finir en âge II ou passer à l'âge III",
+  "context": "Daimyos Sengoku, âge II-III, déc. 2025, à jour du patch 17.1",
+  "steps": [
+   "Harceler d'abord avec la cavalerie yari, puis attaquer quand l'amélioration des yumi est prête",
+   "Ajouter un second camp de tir à l'arc, puis le domaine Takeda dès que la pierre suffit pour accélérer la cavalerie",
+   "Pour finir en âge II : ingénierie de siège, arrêter les archers le temps d'économiser le bois, puis environ trois béliers",
+   "Pour l'âge III : passer des villageois du bois vers l'or et la nourriture, poser la brasserie de saké à portée du matsuri et faire des samouraïs montés"
+  ],
+  "fr": "Après la première vague, choisis : béliers et tout pour l'attaque en âge II, ou passage à l'âge III pour les samouraïs montés. Les deux partent de la même économie.",
+  "en": "After the first wave, choose: rams and an all-in in Feudal, or Castle Age for mounted samurai. Both start from the same economy.",
+  "tags": [
+   "sengoku",
+   "bélier",
+   "timing",
+   "samouraï monté"
+  ],
+  "level": "low",
+  "verif": "corrige"
+ },
+ {
+  "video": "CSB7nfZptbo",
+  "channel": "TEAMTRIANGLE",
+  "kind": "tip",
+  "title": "Sengoku : acheter le bois avec l'or en trop",
+  "context": "Daimyos Sengoku, âge II, déc. 2025",
+  "steps": [],
+  "fr": "Le matsuri sert aussi de marché. Si l'or s'accumule et que le bois manque, achète du bois au lieu de déplacer tes mineurs.",
+  "en": "The matsuri is also a market. If gold piles up and wood is short, buy wood instead of moving your miners.",
+  "tags": [
+   "sengoku",
+   "matsuri",
+   "marché",
+   "économie"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "Rpou0CJ80hA",
+  "channel": "LaSh",
+  "kind": "build",
+  "title": "Sengoku : ouverture 3 à l'or, 3 au bois",
+  "context": "Daimyos Sengoku, âge I-II, févr. 2026, à jour du patch 17.1",
+  "steps": [
+   "À jouer quand l'or est plutôt derrière et proche du bois",
+   "3 villageois construisent le matsuri sur l'or puis minent ; 3 vont au bois ; les nouveaux vont à la nourriture",
+   "Avec les 30 premiers d'or déposés, acheter du bois : premier yatai au sanglier, puis une maison",
+   "Deuxième yatai sur cerfs et baies, troisième en base sur baies et moutons",
+   "Après le troisième yatai, passer 2 villageois du bois à l'or (5 à l'or) et le dernier à la nourriture",
+   "Dès le passage d'âge : 3 à l'or, 3 ou 4 à la nourriture, tout le reste au bois pour les bâtiments militaires",
+   "Avec la pierre passive des mineurs, poser le premier domaine à 100 de bois et 100 de pierre"
+  ],
+  "fr": "La répartition trois à l'or, trois au bois finance trois yatai et une maison sans blocage. Les trois mineurs gardés à l'or rapportent aussi la pierre du premier domaine.",
+  "en": "Three on gold and three on wood pays for three yatai and a house without getting blocked. The three miners kept on gold also bring the stone for the first estate.",
+  "tags": [
+   "sengoku",
+   "ouverture",
+   "yatai",
+   "matsuri",
+   "or"
+  ],
+  "level": "low",
+  "verif": "corrige"
+ },
+ {
+  "video": "Rpou0CJ80hA",
+  "channel": "LaSh",
+  "kind": "counter",
+  "title": "Sengoku contre Français : lanciers et cavalerie yari",
+  "context": "Daimyos Sengoku contre Français, âge II, févr. 2026",
+  "steps": [
+   "Ouvrir par une caserne et des lanciers : ses chevaliers sont dehors avant toi",
+   "Ajouter une écurie de cavalerie yari pour chasser ses archers et raider",
+   "Poser le domaine Takeda et sortir tout de suite un daimyo",
+   "Prendre d'abord l'armure à distance à la forge",
+   "Fermer les passages courts par des murs et mettre un avant-poste sur l'or",
+   "Garder les lanciers à côté des villageois, sans poursuivre les chevaliers, et raider seulement avec la cavalerie",
+   "Quand il est hors de position, attaquer en déplacement offensif : ses archers ne peuvent pas s'enfuir, puis ses chevaliers tombent face aux lanciers"
+  ],
+  "fr": "Les lanciers bloquent les chevaliers et la cavalerie yari mange les archers. Reste défensif avec les lanciers jusqu'à avoir la bonne armée pour le combat décisif.",
+  "en": "Spearmen stop the knights and yari cavalry eats the archers. Stay defensive with the spearmen until you have the right army for the decisive fight.",
+  "tags": [
+   "sengoku",
+   "français",
+   "lancier",
+   "cavalerie yari",
+   "chevalier royal"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "Rpou0CJ80hA",
+  "channel": "LaSh",
+  "kind": "counter",
+  "title": "Sengoku contre Anglais à deux forums et Tour Blanche",
+  "context": "Daimyos Sengoku contre Anglais, âge II-III, févr. 2026",
+  "steps": [
+   "Vérifier sa pierre avec l'éclaireur : s'il en mine tôt, il joue deux forums avec le roi",
+   "Ouvrir écurie, puis seconde écurie ; avant-poste sur l'or",
+   "S'il fait des lanciers, ajouter un camp de tir à l'arc et le domaine Oda",
+   "S'il a peu d'unités et beaucoup d'or, plonger dans sa base avant la fin de la Tour Blanche",
+   "Si la tour est finie, attaquer partout où elle ne couvre pas : or, second forum, nourriture",
+   "Passer ensuite à l'âge III avec la brasserie de saké et les samouraïs montés"
+  ],
+  "fr": "Peu d'unités chez l'Anglais veut dire qu'il économise pour l'âge III. Frappe pendant le chantier de la Tour Blanche, ou contourne-la et tue le second forum.",
+  "en": "Few English units means he is saving for Castle. Hit while the White Tower is being built, or go around it and kill the second town center.",
+  "tags": [
+   "sengoku",
+   "anglais",
+   "tour blanche",
+   "deux forums",
+   "yumi"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Rpou0CJ80hA",
+  "channel": "LaSh",
+  "kind": "tip",
+  "title": "Ryokan ou commune de Koka selon ton plan",
+  "context": "Daimyos Sengoku, âge II, févr. 2026",
+  "steps": [],
+  "fr": "Prends le Ryokan pour une partie longue avec des samouraïs montés : soin hors combat et 60 de population. Prends la commune de Koka si tu veux tuer dès l'âge II, à condition d'utiliser vraiment les shinobi.",
+  "en": "Take the Ryokan for a longer game with mounted samurai: out-of-combat healing and 60 population. Take Koka Township if you want to kill in Feudal, as long as you really use the shinobi.",
+  "tags": [
+   "sengoku",
+   "ryokan",
+   "commune de koka",
+   "shinobi"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "Rpou0CJ80hA",
+  "channel": "LaSh",
+  "kind": "tip",
+  "title": "Ressource hors base : une tour et cinq villageois",
+  "context": "Général, févr. 2026",
+  "steps": [],
+  "fr": "Pour récolter loin de ta base, pose un avant-poste et mets exactement cinq villageois dessus : ils peuvent tous s'y réfugier. Escorte le chantier avec quelques unités jusqu'à la fin.",
+  "en": "To gather away from your base, build an outpost and put exactly five villagers there: they can all hide inside. Escort the construction with a few units until it is finished.",
+  "tags": [
+   "avant-poste",
+   "villageois",
+   "cerfs",
+   "baies",
+   "défense"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "Rpou0CJ80hA",
+  "channel": "LaSh",
+  "kind": "tip",
+  "title": "Ralliement des casernes là où il faut défendre",
+  "context": "Général, févr. 2026",
+  "steps": [],
+  "fr": "Place le point de ralliement de tes bâtiments militaires sur les villageois exposés, là où tu n'as ni mur ni tour. Chaque nouvelle unité devient une défense sans action de ta part.",
+  "en": "Set your military buildings' rally point on exposed villagers, where you have no wall or tower. Every new unit becomes defense with no extra action.",
+  "tags": [
+   "point de ralliement",
+   "défense",
+   "raid"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "LCNqZaBLtXU",
+  "channel": "Corvinus1",
+  "kind": "counter",
+  "title": "Sengoku contre Maliens : détruire les enclos à bétail",
+  "context": "Daimyos Sengoku contre Maliens, âge II-III, mars 2026",
+  "steps": [
+   "Âge II en cavalerie yari et yumi, domaines Oda et Takeda, échanger des unités en visant les donsos avec les archers",
+   "Passer à l'âge III avec la brasserie de saké et remplacer la cavalerie yari par des samouraïs montés",
+   "Ajouter des tanegashima ashigaru contre ses unités lourdes et ramasser les reliques",
+   "Laisser son armée venir près de ton forum et la prendre avec les shinobi",
+   "Quand il raide un côté, entrer dans sa base et casser ses enclos à bétail",
+   "Combattre ensuite dans un passage étroit s'il revient défendre"
+  ],
+  "fr": "L'économie malienne vit de ses vaches. Une fois les enclos détruits, sa nourriture s'effondre et il ne peut plus remplacer son armée.",
+  "en": "The Malian economy lives off its cows. Once the cattle ranches are destroyed, his food collapses and he can no longer replace his army.",
+  "tags": [
+   "sengoku",
+   "maliens",
+   "enclos à bétail",
+   "donso",
+   "shinobi"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "LCNqZaBLtXU",
+  "channel": "Corvinus1",
+  "kind": "reflex",
+  "title": "Âge II avec Koka : regarder tout de suite sa base",
+  "context": "Daimyos Sengoku, âge II, mars 2026",
+  "steps": [],
+  "fr": "Dès l'arrivée à l'âge II avec la commune de Koka, utilise la vision sur la base adverse pour voir ses bâtiments militaires. Si tu oublies souvent les capacités, prends plutôt le Ryokan.",
+  "en": "As soon as you reach Feudal with Koka Township, use the vision ability on the enemy base to see his military buildings. If you often forget abilities, take the Ryokan instead.",
+  "tags": [
+   "sengoku",
+   "commune de koka",
+   "vision",
+   "shinobi"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "LCNqZaBLtXU",
+  "channel": "Corvinus1",
+  "kind": "reflex",
+  "title": "Combat engagé : lancer les shinobi sur son armée",
+  "context": "Daimyos Sengoku, âge II-III, mars 2026",
+  "steps": [],
+  "fr": "Quand le combat commence, surtout près de ton forum, fais sortir les shinobi sur l'armée adverse. Leurs grenades la ralentissent et lui font subir environ 40 % de dégâts en plus ; elles servent aussi à ralentir des villageois en fuite.",
+  "en": "When a fight starts, especially near your town center, drop shinobi on the enemy army. Their grenades slow it and make it take about 40% more damage; they also slow fleeing villagers.",
+  "tags": [
+   "sengoku",
+   "shinobi",
+   "combat",
+   "ralentissement"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "LCNqZaBLtXU",
+  "channel": "Corvinus1",
+  "kind": "tip",
+  "title": "Yatai : le sanglier avant les cerfs",
+  "context": "Daimyos Sengoku, âge I, mars 2026, à jour du patch 16.1.10056",
+  "steps": [],
+  "fr": "Un yatai rapporte 10 de nourriture par minute de base, et bien plus près d'un sanglier. Envoie le premier sur le sanglier et évite de récolter toi-même les cerfs dont un yatai profite.",
+  "en": "A yatai brings 10 food per minute as a base, and much more next to a boar. Send the first one to the boar and avoid gathering the deer a yatai is using.",
+  "tags": [
+   "sengoku",
+   "yatai",
+   "sanglier",
+   "cerfs"
+  ],
+  "level": "low",
+  "verif": "corrige"
+ },
+ {
+  "video": "LCNqZaBLtXU",
+  "channel": "Corvinus1",
+  "kind": "plan",
+  "title": "Sengoku : faire grossir l'économie en âge III",
+  "context": "Daimyos Sengoku, âge III, mars 2026",
+  "steps": [
+   "Garder les yatai sur la carte et remplacer ceux qui tombent",
+   "Rechercher l'amélioration des yatai pour les fermes",
+   "Poser un second forum et des fermes autour du matsuri",
+   "Construire un second matsuri pour y accueillir d'autres marchands",
+   "Transformer la pierre en trop en avant-postes à springald pour couvrir les fermes",
+   "Attaquer quand la production de nourriture permet de remplacer les pertes"
+  ],
+  "fr": "Une fois l'âge III atteint et l'adversaire affaibli par les raids, investis dans la nourriture. Les tours à springald protègent les fermes pendant que l'armée est dehors.",
+  "en": "Once in Castle and with the opponent weakened by raids, invest in food. Springald outposts protect the farms while the army is out.",
+  "tags": [
+   "sengoku",
+   "matsuri",
+   "fermes",
+   "second forum",
+   "springald"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "tJWbi1Qqz0A",
+  "channel": "Valdy",
+  "kind": "reflex",
+  "title": "Or adverse exposé ou protégé : choisir âge II ou âge III",
+  "context": "Daimyos Sengoku, âge II, mai 2026",
+  "steps": [],
+  "fr": "Regarde où est l'or de l'adversaire. S'il est à l'avant, reste en âge II pour le presser ; s'il est derrière avec son bois, l'agression rapporte peu : passe vite à l'âge III.",
+  "en": "Check where the opponent's gold is. If it is in front, stay Feudal and pressure it; if it is in the back with his wood, aggression pays little: go to Castle fast.",
+  "tags": [
+   "sengoku",
+   "or",
+   "fast castle",
+   "éclaireur"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "tJWbi1Qqz0A",
+  "channel": "Valdy",
+  "kind": "tip",
+  "title": "Âge III rapide : peu de villageois sur le premier monument",
+  "context": "Daimyos Sengoku, âge I-II, mai 2026",
+  "steps": [],
+  "fr": "Si tu enchaînes vers l'âge III, un ou deux villageois suffisent pour le monument d'âge II. Le finir plus tôt ne sert à rien si tu dois ensuite attendre les ressources du suivant.",
+  "en": "If you are going straight to Castle, one or two villagers are enough on the Feudal landmark. Finishing it sooner is pointless if you then wait for the next age's resources.",
+  "tags": [
+   "sengoku",
+   "fast castle",
+   "monument",
+   "villageois"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "tJWbi1Qqz0A",
+  "channel": "Valdy",
+  "kind": "tip",
+  "title": "Maliens : ne pas jouer tout en mêlée",
+  "context": "Maliens contre Daimyos Sengoku, âge III, mai 2026",
+  "steps": [],
+  "fr": "Une armée malienne faite seulement d'unités de mêlée, comme une masse de guerriers musofadi, se fait détruire par une armée Sengoku mixte, même avec plus de ressources récoltées. Ajoute toujours des unités à distance.",
+  "en": "A Malian army made only of melee units, such as massed Musofadi warriors, gets destroyed by a mixed Sengoku army, even with more resources gathered. Always add ranged units.",
+  "tags": [
+   "maliens",
+   "musofadi",
+   "composition",
+   "sengoku"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ }
+]

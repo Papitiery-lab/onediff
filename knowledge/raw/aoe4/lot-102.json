@@ -1,0 +1,499 @@
+[
+ {
+  "video": "6ZboFqYVIAM",
+  "channel": "Jeando Gaming",
+  "kind": "plan",
+  "title": "2c2 Français et Anglais : enfermer deux adversaires",
+  "context": "2c2, Français et Anglais, âge II-III, janv. 2026",
+  "steps": [
+   "Regrouper les deux armées avant tout combat",
+   "Tenir l'extérieur des bases et empêcher l'accès à l'or, surtout quand le premier filon est presque vide",
+   "Punir l'armée adverse seulement quand elle s'avance loin de ses tours",
+   "Laisser des cavaliers cachés pour surveiller l'or restant et les reliques",
+   "Ajouter des lanciers contre la cavalerie lourde possible",
+   "Monter à l'âge III derrière ce contrôle plutôt que d'attaquer sous les tours"
+  ],
+  "fr": "Avec les chevaliers français et les arcs longs anglais, le contrôle de la carte suffit : l'adversaire privé d'or ne sort plus. Montez à l'âge III au lieu de forcer sous les tours.",
+  "en": "With French knights and English longbows, map control is enough: gold-starved opponents never come out. Go up to Castle Age instead of forcing fights under towers.",
+  "tags": [
+   "2c2",
+   "français",
+   "anglais",
+   "contrôle de carte",
+   "or"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "6ZboFqYVIAM",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Des béliers inutiles quand on contrôle déjà la carte",
+  "context": "2c2, Français et Anglais, âge II, janv. 2026",
+  "steps": [],
+  "fr": "Attaquer sous les tours avec des béliers à l'âge II a coûté plus d'unités que gagné de villageois. Si l'adversaire est déjà enfermé, gardez l'armée dehors et passez à l'âge III.",
+  "en": "Attacking under towers with rams in Feudal cost more units than it won villagers. If the opponent is already locked in, keep the army outside and go to Castle Age.",
+  "tags": [
+   "bélier",
+   "contrôle de carte",
+   "tour",
+   "2c2"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "6ZboFqYVIAM",
+  "channel": "Jeando Gaming",
+  "kind": "reflex",
+  "title": "L'armée adverse sort trop loin : l'attaquer à deux",
+  "context": "2c2, âge II-III, janv. 2026",
+  "steps": [],
+  "fr": "Quand l'armée ennemie quitte la protection de ses tours, regroupez-vous avec votre allié et frappez aussitôt, en visant la cavalerie lourde, puis arrêtez la poursuite avant ses forums.",
+  "en": "When the enemy army leaves the cover of its towers, group with your ally and strike at once, focusing the heavy cavalry, then stop the chase before reaching their town centers.",
+  "tags": [
+   "2c2",
+   "regroupement",
+   "positionnement",
+   "combat"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "6ZboFqYVIAM",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Bateaux à distance : garder la cavalerie loin de la rive",
+  "context": "Carte avec lac, 2c2, âge II-III, janv. 2026",
+  "steps": [],
+  "fr": "Un navire à espringale posté sur le lac abîme vos chevaliers à chaque passage. Faites un détour loin de la rive pour les renforts et les raids.",
+  "en": "A springald ship on the lake wears your knights down every time they pass. Route reinforcements and raids away from the shore.",
+  "tags": [
+   "eau",
+   "navire",
+   "espringale",
+   "cavalerie"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "nL3NdPjPxUQ",
+  "channel": "Mucca",
+  "kind": "build",
+  "title": "Français débutant : premier chevalier royal sur l'or",
+  "context": "Français, âge I-II, mai 2026",
+  "steps": [
+   "Villageois de départ à la nourriture, une maison avec le premier produit",
+   "Mettre les suivants à l'or jusqu'à 4, puis la nourriture jusqu'à 8 à 10",
+   "Bâtir un moulin et rechercher la brouette dès l'âge I",
+   "Envoyer l'éclaireur voir si l'or adverse est hors de portée du forum",
+   "Vers 3:00, lancer l'École de cavalerie avec 4 villageois",
+   "Garder des mineurs, commencer le bois pour les maisons",
+   "Rallier le premier chevalier royal vers l'or ennemi avec Maj, sans passer sous le forum, et en lancer un deuxième aussitôt"
+  ],
+  "fr": "Une ouverture simple pour débuter : âge II rapide avec l'École de cavalerie, puis un premier chevalier directement sur les mineurs adverses.",
+  "en": "A simple beginner opening: a quick Feudal Age with the School of Cavalry, then the first knight straight onto the enemy gold miners.",
+  "tags": [
+   "français",
+   "école de cavalerie",
+   "chevalier royal",
+   "brouette",
+   "or"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "nL3NdPjPxUQ",
+  "channel": "Mucca",
+  "kind": "plan",
+  "title": "Français débutant : gagner avec les chevaliers royaux",
+  "context": "Français, âge II-III, mai 2026",
+  "steps": [
+   "Harceler l'or puis revenir gérer sa base ; mettre les chevaliers dans un groupe de contrôle",
+   "Prendre Chevalerie pour qu'ils se soignent hors combat",
+   "Améliorer d'abord l'or, puis le bois, et ajouter des écuries avec le bois en trop",
+   "Poser une forge dès l'âge II",
+   "Si l'agression a réussi, prendre l'Institut royal et Lignée royale (+35 % de vie pour la cavalerie) ; si l'or manque, le Hall de guilde",
+   "Revenir en masse, brûler d'abord les casernes, puis tuer les bûcherons",
+   "Produire chevaliers et villageois sans arrêt"
+  ],
+  "fr": "Le plan de base des Français : harceler tôt, multiplier les écuries, améliorer les chevaliers royaux et finir à l'âge II ou III sans armes de siège.",
+  "en": "The basic French plan: harass early, add stables, upgrade royal knights and finish in Feudal or Castle Age without siege.",
+  "tags": [
+   "français",
+   "chevalier royal",
+   "chevalerie",
+   "lignée royale",
+   "institut royal"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "nL3NdPjPxUQ",
+  "channel": "Mucca",
+  "kind": "tip",
+  "title": "Contre la dynastie Jin : viser les villageois à cheval",
+  "context": "Français contre Dynastie Jin, âge II, mai 2026",
+  "steps": [],
+  "fr": "Les villageois à cheval des Jin récoltent plus vite et davantage. Quand ils sont à l'or, faites-en la première cible de votre premier chevalier.",
+  "en": "Jin mounted villagers gather faster and more. When they are on gold, make them the first target of your first knight.",
+  "tags": [
+   "français",
+   "dynastie jin",
+   "villageois",
+   "raid"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "nL3NdPjPxUQ",
+  "channel": "Mucca",
+  "kind": "reflex",
+  "title": "Paquet de lanciers sous un forum : reculer",
+  "context": "Français, âge II, mai 2026",
+  "steps": [],
+  "fr": "Quand des lanciers arrivent alors que vos chevaliers sont sous le forum adverse, partez tout de suite. Revenez avec plus de chevaliers et les améliorations de forge.",
+  "en": "When spearmen arrive while your knights are under the enemy town center, leave at once. Come back with more knights and blacksmith upgrades.",
+  "tags": [
+   "français",
+   "chevalier royal",
+   "lancier",
+   "forum"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "nL3NdPjPxUQ",
+  "channel": "Mucca",
+  "kind": "tip",
+  "title": "Combien de villageois pour passer d'âge",
+  "context": "Débutants, tous âges, mai 2026",
+  "steps": [],
+  "fr": "Un repère facile à retenir : 4 villageois sur le monument de l'âge II, 8 pour l'âge III et 16 pour l'âge IV.",
+  "en": "An easy rule of thumb: 4 villagers on the Feudal landmark, 8 for Castle and 16 for Imperial.",
+  "tags": [
+   "monument",
+   "villageois",
+   "passage d'âge",
+   "débutant"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "nL3NdPjPxUQ",
+  "channel": "Mucca",
+  "kind": "tip",
+  "title": "Commerce français : rester sur l'or",
+  "context": "Français, âge II-III, mai 2026",
+  "steps": [],
+  "fr": "Les Français voient les comptoirs dès le début et peuvent choisir la ressource rapportée par les marchands. Gardez l'or : c'est lui qui manque le plus aux chevaliers.",
+  "en": "The French see trade posts from the start and can choose what traders bring back. Keep it on gold: it is what knights run short of most.",
+  "tags": [
+   "français",
+   "commerce",
+   "marché",
+   "or"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "ZjkpS1clndY",
+  "channel": "BeastyqtGaming",
+  "kind": "tip",
+  "title": "Deux forums français contre Anglais",
+  "context": "Français contre Anglais, âge II, mars 2026",
+  "steps": [],
+  "fr": "Deux forums français sont très difficiles à gérer pour l'Anglais : il ne lui reste que ses propres deux forums ou un all-in, dur à réussir à haut niveau. S'il tente trois forums, attaquez-le.",
+  "en": "A French two-TC build is very hard for the English to handle: they are left with their own two TCs or an all-in, which is hard to pull off at high level. If they try three TCs, attack.",
+  "tags": [
+   "français",
+   "anglais",
+   "deux forums",
+   "matchup"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "ZjkpS1clndY",
+  "channel": "BeastyqtGaming",
+  "kind": "tip",
+  "title": "Améliorations tôt ou unités tôt",
+  "context": "Général, âge II, mars 2026",
+  "steps": [],
+  "fr": "Prendre tôt les améliorations économiques donne moins d'unités au début. En défense, le temps de trajet adverse compense : défendez d'abord proprement, et ne dispersez pas vos unités en raids trop précoces.",
+  "en": "Early economic upgrades mean fewer units at first. On defense, the enemy's travel time makes up for it: defend cleanly first and do not scatter units on raids too early.",
+  "tags": [
+   "amélioration",
+   "défense",
+   "raid",
+   "macro"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "ZjkpS1clndY",
+  "channel": "BeastyqtGaming",
+  "kind": "plan",
+  "title": "Français deux forums : avance économique puis âge III",
+  "context": "Français contre Anglais, âge II-III, mars 2026",
+  "steps": [
+   "Poser le deuxième forum et défendre près de chez soi avec chevaliers et archers",
+   "Prendre les améliorations économiques tôt",
+   "Rechercher +1 armure avant de plonger ou de chasser le roi",
+   "Passer calmement aux fermes entre 12 et 14 minutes",
+   "Choisir le Hall de guilde pour une partie longue",
+   "Attirer l'armée devant et raider ailleurs avec les chevaliers"
+  ],
+  "fr": "Avec deux forums et une bonne défense, les Français prennent une large avance de villageois, passent aux fermes puis stockent de l'or au Hall de guilde.",
+  "en": "With two town centers and solid defense, the French build a big villager lead, move to farms, then bank gold with the Guild Hall.",
+  "tags": [
+   "français",
+   "anglais",
+   "deux forums",
+   "hall de guilde",
+   "ferme"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "ZjkpS1clndY",
+  "channel": "BeastyqtGaming",
+  "kind": "tip",
+  "title": "Ne pas poser un Palais rouge trop avancé",
+  "context": "Français contre Anglais, âge IV, mars 2026",
+  "steps": [],
+  "fr": "Tenter un Palais rouge en position risquée a coûté beaucoup de villageois et presque relancé l'adversaire. Quand vous menez largement, construisez le monument en lieu sûr.",
+  "en": "Trying a Red Palace in a risky spot cost many villagers and nearly let the opponent back in. When far ahead, build the landmark somewhere safe.",
+  "tags": [
+   "français",
+   "palais rouge",
+   "monument",
+   "surextension"
+  ],
+  "level": "mid",
+  "verif": "douteux"
+ },
+ {
+  "video": "VwghsqX_EN8",
+  "channel": "Disbearity",
+  "kind": "counter",
+  "title": "Japonais contre la cavalerie française",
+  "context": "Japonais contre Français, âge II-III, mars 2026",
+  "steps": [
+   "Repérer l'École de cavalerie avec l'éclaireur",
+   "Profiter des casernes japonaises moins chères pour en ajouter plusieurs",
+   "Protéger l'or exposé, par exemple avec un avant-poste à meurtrières",
+   "Continuer les villageois quand l'adversaire arrête les siens",
+   "Attaquer quand il passe à l'âge III, puis lui interdire l'or et chercher ses autres sources de nourriture",
+   "Prendre les reliques"
+  ],
+  "fr": "Une production continue de casernes use les chevaliers français. L'attaque décisive vient pendant son passage à l'âge III, puis le refus de l'or l'empêche de refaire sa cavalerie.",
+  "en": "Constant barracks production grinds down French knights. The decisive attack comes while he ages to Castle, then gold denial stops him from rebuilding cavalry.",
+  "tags": [
+   "japonais",
+   "français",
+   "caserne",
+   "chevalier",
+   "or"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "VwghsqX_EN8",
+  "channel": "Disbearity",
+  "kind": "tip",
+  "title": "Cavalerie seule contre infanterie : ajouter des tireurs",
+  "context": "Français contre Japonais, âge II-III, mars 2026",
+  "steps": [],
+  "fr": "Le Français a perdu en restant sur la seule cavalerie face à une masse d'infanterie. Quelques archers ou arbalétriers dans l'armée étaient indispensables.",
+  "en": "The French player lost by staying on pure cavalry against massed infantry. Adding some archers or crossbowmen was essential.",
+  "tags": [
+   "français",
+   "japonais",
+   "arbalétrier",
+   "composition"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "VwghsqX_EN8",
+  "channel": "Disbearity",
+  "kind": "tip",
+  "title": "À bas niveau, deux oublis coûtent la partie",
+  "context": "Général, niveau débutant à intermédiaire, mars 2026",
+  "steps": [],
+  "fr": "Continuez les villageois au-delà de 55 et murez les ressources exposées : un mur coûte peu face à un raid. Ces deux habitudes suffisent souvent à prendre l'avantage.",
+  "en": "Keep making villagers past 55 and wall exposed resources: a wall is cheap next to a raid. These two habits are often enough to get ahead.",
+  "tags": [
+   "villageois",
+   "mur",
+   "macro",
+   "débutant"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "VwghsqX_EN8",
+  "channel": "Disbearity",
+  "kind": "reflex",
+  "title": "Adversaire en plein passage d'âge : attaquer",
+  "context": "Japonais contre Français, âge II-III, mars 2026",
+  "steps": [],
+  "fr": "Quand l'adversaire vient de dépenser pour passer à l'âge III, son armée est à son plus bas : continuez la production et poussez à ce moment précis.",
+  "en": "When the opponent has just spent on reaching Castle Age, their army is at its weakest: keep producing and push at that exact moment.",
+  "tags": [
+   "timing",
+   "passage d'âge",
+   "attaque",
+   "japonais"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "-_wAtnCY9eA",
+  "channel": "Seven",
+  "kind": "build",
+  "title": "Ottomans : ouverture agressive aux sipahis",
+  "context": "Ottomans contre Français, âge I-II, mai 2026 (partiel)",
+  "steps": [
+   "Envoyer 5 villageois à la pierre, puis ces 5 au bois",
+   "Mettre 2 villageois à l'or et le ralliement à la nourriture",
+   "Envoyer les premiers lanciers gêner les cerfs et l'or adverses",
+   "Passer à l'âge II vers 3:00 avec la Médersa aux Minarets jumeaux",
+   "Produire des sipahis pour raider et garder des lanciers à la base"
+  ],
+  "fr": "Une ouverture ottomane tournée vers l'attaque : l'école militaire donne des unités tôt pour gêner nourriture et or, puis les sipahis prennent le relais.",
+  "en": "An attack-minded Ottoman opening: the military school gives early units to disturb food and gold, then sipahis take over.",
+  "tags": [
+   "ottomans",
+   "sipahi",
+   "école militaire",
+   "médersa",
+   "français"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "-_wAtnCY9eA",
+  "channel": "Seven",
+  "kind": "counter",
+  "title": "Ottomans contre chevaliers et archers français",
+  "context": "Ottomans contre Français, âge II-III, mai 2026",
+  "steps": [
+   "Garder beaucoup de lanciers à la base contre les chevaliers",
+   "Raider sans cesse avec les sipahis, efficaces contre ses archers, pour obliger son armée à rentrer",
+   "Attaquer par plusieurs côtés et renvoyer les blessés se soigner",
+   "S'il mure tout, arrêter les raids et passer au siège : béliers et trébuchets",
+   "Ajouter janissaires et hommes d'armes pour le combat final"
+  ],
+  "fr": "Des lanciers à la maison, des sipahis chez l'adversaire : il doit sans cesse faire demi-tour. Quand il se mure, janissaires, hommes d'armes et siège terminent le travail.",
+  "en": "Spearmen at home, sipahis at the enemy base: he keeps having to turn back. Once he walls, janissaries, men-at-arms and siege finish the job.",
+  "tags": [
+   "ottomans",
+   "français",
+   "sipahi",
+   "lancier",
+   "janissaire"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "-_wAtnCY9eA",
+  "channel": "Seven",
+  "kind": "reflex",
+  "title": "L'armée adverse part vers vous : raider sa base",
+  "context": "Ottomans contre Français, âge II, mai 2026",
+  "steps": [],
+  "fr": "Quand l'armée adverse se met en route, lancez un raid par l'arrière de sa base : elle fait souvent demi-tour, même si vous perdez une partie des cavaliers.",
+  "en": "When the enemy army sets off, raid the back of their base: it often turns around, even if you lose some of the horsemen.",
+  "tags": [
+   "raid",
+   "sipahi",
+   "contre-attaque",
+   "ottomans"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "nx4KlhOzoGQ",
+  "channel": "Disbearity | Multi",
+  "kind": "counter",
+  "title": "Templiers contre la ruée de chevaliers français",
+  "context": "Templiers contre Français, âge I-II, mars 2026",
+  "steps": [
+   "Repérer beaucoup d'or et l'École de cavalerie : la ruée arrive",
+   "Renoncer au deuxième forum pour ce matchup",
+   "Passer à l'âge II avec les Chevaliers hospitaliers pour avoir tôt une infanterie solide",
+   "Pendant le passage, ramasser beaucoup de bois pour poser vite les bâtiments militaires, puis remettre ces villageois à la nourriture",
+   "Murer l'or exposé et réparer le mur",
+   "Produire des lanciers et prévoir des archers et des écuries, car le Français ajoutera des archers"
+  ],
+  "fr": "Contre la ruée française, les Templiers choisissent les Hospitaliers, stockent du bois pendant le passage d'âge et sortent vite assez d'infanterie pour bloquer les chevaliers puis contre-attaquer.",
+  "en": "Against the French rush, the Templars pick the Hospitallers, stockpile wood while aging up and quickly field enough infantry to stop the knights and counterattack.",
+  "tags": [
+   "templiers",
+   "français",
+   "hospitaliers",
+   "chevalier",
+   "défense",
+   "mur"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "nx4KlhOzoGQ",
+  "channel": "Disbearity | Multi",
+  "kind": "tip",
+  "title": "Ruée française : le premier chevalier doit partir aussitôt",
+  "context": "Français, âge II, mars 2026",
+  "steps": [],
+  "fr": "Un Français qui passe à l'âge II lentement et n'envoie pas de chevalier tout de suite laisse l'adversaire préparer ses lanciers. Repérez sa base et attaquez dès la première unité.",
+  "en": "A French player who ages slowly and does not send a knight at once lets the opponent prepare spearmen. Scout the base and attack with the very first unit.",
+  "tags": [
+   "français",
+   "chevalier royal",
+   "timing",
+   "scouting"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "nx4KlhOzoGQ",
+  "channel": "Disbearity | Multi",
+  "kind": "reflex",
+  "title": "Vous avez des lanciers contre un Français : attendez les archers",
+  "context": "Contre Français, âge II, mars 2026",
+  "steps": [],
+  "fr": "Quand vos lanciers bloquent les chevaliers français, préparez déjà la suite : l'adversaire passe d'ordinaire aux archers. Prévoyez écurie et champ de tir.",
+  "en": "Once your spearmen stop the French knights, prepare the next step: the opponent usually moves to archers. Plan a stable and an archery range.",
+  "tags": [
+   "français",
+   "lancier",
+   "archer",
+   "anticipation"
+  ],
+  "level": "low",
+  "verif": "ok"
+ }
+]

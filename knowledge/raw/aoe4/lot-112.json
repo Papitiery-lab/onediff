@@ -1,0 +1,720 @@
+[
+ {
+  "video": "Xbt6GZg2I14",
+  "channel": "Corvinus1",
+  "kind": "build",
+  "title": "Templiers : deux forums avec 15 villageois",
+  "context": "Templiers contre Ordre du Dragon, âge I-II, mars 2026",
+  "steps": [
+   "6 ou 7 villageois aux moutons sous le forum, 2 à l'or",
+   "Envoyer les suivants au bois, un villageois par arbre isolé, sans camp de bûcherons",
+   "Quand l'or est récolté, envoyer ces villageois à la pierre si elle est proche, sinon au bois",
+   "À 15 villageois, passer à l'âge II avec les Chevaliers hospitaliers",
+   "Construire le deuxième forum sur l'or",
+   "Prendre les améliorations de pèlerins au forum"
+  ],
+  "fr": "Les Templiers gagnent de la nourriture en coupant du bois et n'ont pas besoin de camp. Les Hospitaliers donnent vie et vitesse aux villageois et pèlerins, comme une petite brouette.",
+  "en": "The Templars gain food while chopping wood and need no camp. The Hospitallers give health and speed to villagers and pilgrims, like a small wheelbarrow.",
+  "tags": [
+   "templiers",
+   "build order",
+   "2 TC",
+   "hospitaliers",
+   "pèlerins"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Xbt6GZg2I14",
+  "channel": "Corvinus1",
+  "kind": "reflex",
+  "title": "L'adversaire pose un second forum : va aux cerfs avec une caserne",
+  "context": "Templiers contre Ordre du Dragon, âge II, mars 2026",
+  "steps": [],
+  "fr": "Si l'adversaire construit un second forum sans bâtiment militaire, envoie tes villageois aux cerfs les plus proches. Pose quand même une caserne et quelques lanciers : il ajoutera sans doute une écurie pour te gêner.",
+  "en": "If the opponent builds a second Town Center without military buildings, send villagers to the nearest deer. Still add a barracks and a few spearmen: he will likely add a stable to harass you.",
+  "tags": [
+   "templiers",
+   "cerfs",
+   "caserne",
+   "lancier",
+   "2 TC"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Xbt6GZg2I14",
+  "channel": "Corvinus1",
+  "kind": "counter",
+  "title": "Arbalétriers génois contre les unités dorées",
+  "context": "Templiers contre Ordre du Dragon, âge III, mars 2026",
+  "steps": [
+   "Passer à l'âge III avec la République de Gênes",
+   "Construire des champs de tir avant la fin du passage et produire des arbalétriers génois",
+   "Poser une forteresse sur un gros filon d'or ou un lieu sacré",
+   "Prendre les reliques du côté tenu par la forteresse",
+   "Envoyer les pèlerins au lieu sacré protégé"
+  ],
+  "fr": "Les unités dorées ont beaucoup de vie : les gros tirs des arbalétriers génois y sont rentables et peu gaspillés. Gênes augmente aussi l'or rapporté par les pèlerins.",
+  "en": "Gilded units have a lot of health: the heavy shots of Genoese crossbowmen are efficient and rarely wasted on them. Genoa also raises the gold brought by pilgrims.",
+  "tags": [
+   "templiers",
+   "ordre du dragon",
+   "arbalétrier génois",
+   "forteresse",
+   "pèlerins"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Xbt6GZg2I14",
+  "channel": "Corvinus1",
+  "kind": "counter",
+  "title": "Condottieri contre les canonniers à main",
+  "context": "Templiers contre Ordre du Dragon, âge IV, mars 2026, à jour du patch 16.1",
+  "steps": [
+   "Sécuriser l'or avec forteresses, reliques et pèlerins",
+   "Pendant que l'adversaire passe en impérial avec peu d'armée, attaquer sa nourriture",
+   "Passer en impérial avec la République de Venise",
+   "Avoir plusieurs casernes prêtes et lancer d'un coup une grosse file de Condottieri (120 or chacun)",
+   "Les envoyer sur les canonniers et les engins de siège, soutenus par des arbalétriers génois",
+   "Rechercher les améliorations d'élite"
+  ],
+  "fr": "Les Condottieri ne coûtent que de l'or, subissent moitié moins de dégâts de la poudre et ont un bonus contre elle et contre le siège. Ils répondent très bien aux canonniers à main dorés.",
+  "en": "Condottieri cost only gold, take 50% less damage from gunpowder and have a bonus against it and against siege. They are a great answer to gilded hand cannoneers.",
+  "tags": [
+   "templiers",
+   "condottiere",
+   "canonnier à main",
+   "venise",
+   "âge IV"
+  ],
+  "level": "high",
+  "verif": "corrige"
+ },
+ {
+  "video": "Xbt6GZg2I14",
+  "channel": "Corvinus1",
+  "kind": "reflex",
+  "title": "Réparation d'urgence utilisée : brûle le bâtiment suivant",
+  "context": "Templiers contre Ordre du Dragon, âge IV, mars 2026",
+  "steps": [],
+  "fr": "Force l'adversaire à dépenser sa réparation d'urgence sur une tour, puis va brûler tout de suite un autre avant-poste ou le forum. Contre la cathédrale de Regnitz, vise en priorité les bâtiments qui contiennent des reliques.",
+  "en": "Force the opponent to spend emergency repair on one tower, then immediately burn another outpost or the Town Center. Against Regnitz Cathedral, go first for buildings that hold relics.",
+  "tags": [
+   "ordre du dragon",
+   "réparation d'urgence",
+   "reliques",
+   "torches"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "Xbt6GZg2I14",
+  "channel": "Corvinus1",
+  "kind": "tip",
+  "title": "Multiplier les forteresses pour l'or des pèlerins",
+  "context": "Templiers, âge III-IV, mars 2026",
+  "steps": [],
+  "fr": "Chaque forteresse ajoute un pèlerin, et l'amélioration des tours au trésor augmente encore de 20 % les revenus des pèlerins et des reliques. Plus tu poses de forteresses sur la carte tenue, plus tu peux vivre d'unités payées en or.",
+  "en": "Each fortress adds a pilgrim, and the treasure towers upgrade adds another 20% to pilgrim and relic income. The more fortresses you place on the map you hold, the more you can rely on gold units.",
+  "tags": [
+   "templiers",
+   "forteresse",
+   "pèlerins",
+   "or"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "BStCQ_-elao",
+  "channel": "SwaggyProfessor",
+  "kind": "build",
+  "title": "Templiers : lanciers à l'âge I puis sergents et cavaliers",
+  "context": "Templiers, âge I-II, févr. 2026",
+  "steps": [
+   "4 villageois sur un arbre isolé, 2 aux moutons, ralliement aux moutons ; éclaireur vers l'or adverse",
+   "À 150 bois, une caserne ; à 50 bois, une maison ; produire 2 lanciers contre la ressource clé adverse",
+   "2 ou 3 villageois construisent un camp de mineurs à l'or",
+   "Vers 3:30, passer à l'âge II avec la Principauté d'Antioche ; tout le monde au bois, dont 4 sur l'arbre isolé",
+   "Juste avant l'âge II, 5 villageois aux cerfs, avec les 2 lanciers en garde",
+   "Écurie dès l'âge II, première amélioration de pèlerin, 2 cavaliers, puis seconde amélioration de pèlerin",
+   "Techniques de survie et brouette, puis sergents en continu ; 5 villageois de plus aux cerfs",
+   "Ajouter caserne ou écurie selon l'adversaire, puis la forge (+1 dégâts de mêlée et armures)"
+  ],
+  "fr": "Antioche débloque les sergents et donne 15 % de dégâts aux unités de mêlée. Les cavaliers raident pendant que les sergents défendent, jusqu'à pouvoir attaquer ou passer au château.",
+  "en": "Antioch unlocks sergeants and gives melee units 15% more damage. Horsemen raid while sergeants defend, until you can attack or go Castle.",
+  "tags": [
+   "templiers",
+   "build order",
+   "sergent",
+   "cavalier",
+   "antioche",
+   "pèlerins"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "BStCQ_-elao",
+  "channel": "SwaggyProfessor",
+  "kind": "plan",
+  "title": "Suite des sergents à l'âge III",
+  "context": "Templiers, âge III, févr. 2026",
+  "steps": [
+   "Pour passer d'âge, déplacer les villageois du bois vers l'or et la nourriture",
+   "Choisir l'Empire angevin pour les lanciers lourds",
+   "Améliorer cavaliers et sergents, puis ajouter lanciers lourds et frères templiers selon le besoin",
+   "Construire un monastère et prendre les reliques",
+   "Envoyer un groupe à la pierre : forteresses défensives d'abord, puis vers les lieux sacrés pour couvrir les pèlerins",
+   "Utiliser les sergents pour abattre les bâtiments à distance"
+  ],
+  "fr": "À l'âge III, cavaliers, sergents et lanciers lourds se complètent. Les forteresses avancent peu à peu pour protéger la route des pèlerins.",
+  "en": "In the Castle Age, horsemen, sergeants and heavy spearmen complement each other. Fortresses creep forward to protect the pilgrim route.",
+  "tags": [
+   "templiers",
+   "sergent",
+   "lancier lourd",
+   "empire angevin",
+   "forteresse"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "BStCQ_-elao",
+  "channel": "SwaggyProfessor",
+  "kind": "counter",
+  "title": "Battre les sergents templiers",
+  "context": "Contre Templiers, âge II-III, févr. 2026",
+  "steps": [
+   "S'attendre à une ruée de lanciers à l'âge I et s'y préparer",
+   "Masser des archers et cibler les sergents : ils n'ont aucune armure à distance",
+   "Ajouter des lanciers pour arrêter les cavaliers qui viendront sur les archers",
+   "Ou faire des chevaliers ou une cavalerie solide (Sipahi, Ghazi) si la civ le permet",
+   "Intercepter les pèlerins à chaque trajet"
+  ],
+  "fr": "Le sergent coûte bien plus cher qu'un archer et tombe vite sous les flèches. Bloquer les pèlerins annule en plus un investissement comparable à un second forum.",
+  "en": "A sergeant costs far more than an archer and dies fast to arrows. Denying pilgrims also cancels an investment comparable to a second Town Center.",
+  "tags": [
+   "templiers",
+   "sergent",
+   "archer",
+   "chevalier",
+   "pèlerins"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "BStCQ_-elao",
+  "channel": "SwaggyProfessor",
+  "kind": "reflex",
+  "title": "Village chinois exposé : fais cinq lanciers au lieu de deux",
+  "context": "Templiers contre Chinois, âge I, févr. 2026",
+  "steps": [],
+  "fr": "Si le village chinois est posé loin et sans protection, sors cinq lanciers et brûle-le. L'adversaire perd du bois et reste bloqué en population, ce qui compense ton passage d'âge un peu plus tardif.",
+  "en": "If the Chinese village is placed far out and unprotected, make five spearmen and burn it. The opponent loses wood and gets population-blocked, which makes up for your slightly later age-up.",
+  "tags": [
+   "templiers",
+   "chinois",
+   "village",
+   "lancier",
+   "âge I"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "BStCQ_-elao",
+  "channel": "SwaggyProfessor",
+  "kind": "reflex",
+  "title": "Son armée est loin de chez lui : raide ses villageois",
+  "context": "Templiers contre Chinois, âge II-III, févr. 2026",
+  "steps": [],
+  "fr": "Quand l'armée adverse est repérée hors position, contourne ses défenses avec les cavaliers et va droit sur les villageois au sanglier ou aux cerfs. N'attaque pas de front une barbacane ou une ligne d'archers.",
+  "en": "When the enemy army is spotted out of position, go around his defenses with horsemen and hit the villagers on boar or deer. Do not attack a barbican or an archer line head-on.",
+  "tags": [
+   "cavalier",
+   "raid",
+   "barbacane",
+   "sanglier"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "BStCQ_-elao",
+  "channel": "SwaggyProfessor",
+  "kind": "counter",
+  "title": "Affronter l'armée féodale ottomane avec imams",
+  "context": "Templiers contre Ottomans, âge II-III, févr. 2026",
+  "steps": [
+   "À l'âge I, envoyer 2 lanciers sur l'or ; s'il en a déjà assez, aller gêner la pierre",
+   "Éviter les petits échanges : les imams soignent tout ce qui n'est pas tué",
+   "Raider avec les cavaliers, surtout ses villageois à la nourriture quand son armée est sortie",
+   "Accepter de perdre une écurie ou un avant-poste et passer au château",
+   "Tenir sous le forum avec sergents et lanciers lourds, cavaliers dans le dos des archers",
+   "Contre-attaquer aussitôt après la bataille gagnée"
+  ],
+  "fr": "La production ottomane en féodal est trop forte pour un combat direct. Le raid fait gagner du temps, et les améliorations de l'âge III permettent de tenir la grande attaque puis de conclure.",
+  "en": "Ottoman Feudal production is too strong for a straight fight. Raiding buys time, and Castle Age upgrades let you hold the big attack and then finish.",
+  "tags": [
+   "templiers",
+   "ottomans",
+   "imam",
+   "sipahi",
+   "raid",
+   "sergent"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "rIRYfXWzwSg",
+  "channel": "BeastyqtSC2",
+  "kind": "counter",
+  "title": "Genitours contre une armée à distance",
+  "context": "Templiers, âge III, févr. 2026",
+  "steps": [
+   "Ouvrir sur deux forums avec les Chevaliers hospitaliers",
+   "À l'âge III, prendre l'option qui débloque les Genitours si l'adversaire part sur des archers",
+   "Produire quelques Genitours"
+  ],
+  "fr": "Les Genitours sont une unité de situation : à éviter en général, mais ils contrent très bien les unités à distance.",
+  "en": "Genitours are a situational unit: best avoided in general, but they counter ranged units very well.",
+  "tags": [
+   "templiers",
+   "genitour",
+   "archer"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "geCmaB6FMMg",
+  "channel": "TEAMTRIANGLE",
+  "kind": "tip",
+  "title": "Choisir et protéger la destination des pèlerins",
+  "context": "Templiers, âge II, mars 2026",
+  "steps": [],
+  "fr": "Les pèlerins partent chaque minute, même vers une mort certaine. Vise le lieu sacré le plus éloigné pour toucher jusqu'à 130 or, surtout pour le premier trajet, puis change pour un lieu plus proche dès que la route devient dangereuse.",
+  "en": "Pilgrims leave every minute, even to certain death. Target the farthest sacred site to earn up to 130 gold, especially for the first trip, then switch to a closer one as soon as the route becomes dangerous.",
+  "tags": [
+   "templiers",
+   "pèlerins",
+   "lieu sacré",
+   "or"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "geCmaB6FMMg",
+  "channel": "TEAMTRIANGLE",
+  "kind": "counter",
+  "title": "Sergents face aux archers : ajouter des cavaliers",
+  "context": "Templiers, âge II, mars 2026",
+  "steps": [
+   "Continuer les sergents tant que l'adversaire a peu d'archers",
+   "Ajouter une écurie et des cavaliers dès que les archers s'accumulent",
+   "Prendre +1 dégâts de mêlée à la forge : il profite aux sergents et aux cavaliers",
+   "Éviter de basculer soi-même sur les archers en retard",
+   "N'ajouter des lanciers que contre des chevaliers ou si les pèlerins sont perdus"
+  ],
+  "fr": "Les archers sont le vrai contre des sergents. Avec Antioche, les cavaliers reçoivent aussi le bonus de dégâts et règlent ce problème sans changer de plan.",
+  "en": "Archers are the real counter to sergeants. With Antioch, horsemen also get the damage bonus and solve the problem without changing plans.",
+  "tags": [
+   "templiers",
+   "sergent",
+   "archer",
+   "cavalier",
+   "antioche"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "geCmaB6FMMg",
+  "channel": "TEAMTRIANGLE",
+  "kind": "counter",
+  "title": "Templiers contre la masse d'archers longs anglais",
+  "context": "Templiers contre Anglais, âge II, mars 2026",
+  "steps": [
+   "Repérer le choix anglais : salle du conseil ou abbaye des rois",
+   "Contre la salle du conseil, faire des cavaliers plus tôt et en plus grand nombre",
+   "Ne pas chercher à tout finir en féodal : garder les archers longs dans leur base et loin des pèlerins",
+   "Passer au château derrière cette pression",
+   "Contre l'abbaye des rois, rester sur les sergents et attaquer fort"
+  ],
+  "fr": "Les archers longs dominent les sergents. Contre la salle du conseil, les cavaliers servent à gagner du temps jusqu'au château ; contre l'abbaye, les sergents restent très bons.",
+  "en": "Longbowmen beat sergeants. Against Council Hall, horsemen buy time until the Castle Age; against Abbey of Kings, sergeants stay very good.",
+  "tags": [
+   "templiers",
+   "anglais",
+   "archer long",
+   "salle du conseil",
+   "cavalier"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "geCmaB6FMMg",
+  "channel": "TEAMTRIANGLE",
+  "kind": "plan",
+  "title": "Sergents en féodal : tout donner ou passer au château",
+  "context": "Templiers, âge II-III, mars 2026",
+  "steps": [
+   "Pour finir en féodal : ajouter des casernes, sécuriser la nourriture et viser tours, mines et maisons avec les sergents, sans bélier",
+   "Pour passer au château : mettre environ 5 villageois à l'or et arrêter un moment la production",
+   "Choisir l'Empire angevin et sortir lanciers lourds et sergents, avec quelques cavaliers",
+   "Prendre les reliques, puis la pierre et des forteresses sur sa moitié de carte",
+   "Garder les frères templiers pour plus tard : 140 or et 38 secondes de production"
+  ],
+  "fr": "Les lanciers lourds forcent l'adversaire à faire des arbalétriers, que sergents et cavaliers gèrent bien. Les frères templiers sont trop chers pour démarrer l'âge III.",
+  "en": "Heavy spearmen force the opponent into crossbowmen, which sergeants and horsemen handle well. Templar Brothers are too expensive to start the Castle Age.",
+  "tags": [
+   "templiers",
+   "sergent",
+   "lancier lourd",
+   "empire angevin",
+   "all-in"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "geCmaB6FMMg",
+  "channel": "TEAMTRIANGLE",
+  "kind": "tip",
+  "title": "Quel choix templier à l'âge III",
+  "context": "Templiers, âge III, mars 2026",
+  "steps": [],
+  "fr": "L'Empire angevin est le choix sûr grâce aux lanciers lourds. Prends Gênes si un lieu sacré est très facile à protéger, et la Castille seulement si les combats tournent autour d'un lieu sacré central ou contre des archers montés.",
+  "en": "The Angevin Empire is the safe pick thanks to heavy spearmen. Take Genoa if a sacred site is very easy to protect, and Castile only if fights revolve around a central sacred site or against horse archers.",
+  "tags": [
+   "templiers",
+   "empire angevin",
+   "gênes",
+   "castille",
+   "passage d'âge"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "geCmaB6FMMg",
+  "channel": "TEAMTRIANGLE",
+  "kind": "tip",
+  "title": "Fermes progressives avec le bois templier",
+  "context": "Templiers, âge II, mars 2026",
+  "steps": [],
+  "fr": "Les Templiers coupent le bois plus vite et gagnent 20 % de ce bois en nourriture. Prends l'horticulture et ajoute quelques fermes à chaque surplus : tu évites la grosse transition risquée quand la nourriture de la carte est finie.",
+  "en": "The Templars chop wood faster and gain 20% of it as food. Get Horticulture and add a few farms with each surplus: you avoid the big risky transition when map food runs out.",
+  "tags": [
+   "templiers",
+   "fermes",
+   "horticulture",
+   "bois"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "7XPhwEVkeAo",
+  "channel": "Corvinus1",
+  "kind": "build",
+  "title": "Templiers : deux forums avec 14 villageois",
+  "context": "Templiers contre Maliens, âge I-II, mai 2026",
+  "steps": [
+   "7 villageois à la nourriture, 2 à l'or",
+   "Les suivants au bois, répartis à gauche et à droite sur les arbres isolés",
+   "Quand l'or suffit, envoyer les 2 villageois à la pierre si elle est proche, sinon au bois",
+   "Passer à l'âge II à 14 villageois avec les Chevaliers hospitaliers",
+   "Pendant le passage : 7 à la pierre et 7 au bois",
+   "Poser le second forum sur l'or, ou sur les cerfs seulement s'ils sont proches",
+   "Murer les côtés si la carte s'y prête et poser une caserne par précaution"
+  ],
+  "fr": "Variante qui passe d'âge un villageois plus tôt que l'ouverture habituelle à 15, pour un second forum très rapide.",
+  "en": "A variant that ages up one villager earlier than the usual 15-villager opener, for a very fast second Town Center.",
+  "tags": [
+   "templiers",
+   "build order",
+   "2 TC",
+   "hospitaliers",
+   "14 villageois"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "7XPhwEVkeAo",
+  "channel": "Corvinus1",
+  "kind": "counter",
+  "title": "Ruée de tours mongole contre les Templiers",
+  "context": "Templiers contre Mongols, âge I-II, mai 2026",
+  "steps": [
+   "Dès que la ruée est repérée, mettre 9 villageois à la nourriture et 2 à l'or",
+   "Passer à l'âge II au plus vite avec les Chevaliers hospitaliers",
+   "Pendant le passage, récolter du bois en masse",
+   "Poser un champ de tir dès l'âge II et sortir des archers",
+   "Revenir ensuite au plan à deux forums"
+  ],
+  "fr": "Un passage d'âge très rapide suivi d'un champ de tir suffit à repousser la ruée de tours. Ne change l'ouverture que si la ruée est confirmée.",
+  "en": "A very fast age-up followed by an archery range is enough to repel the tower rush. Only change the opener if the rush is confirmed.",
+  "tags": [
+   "templiers",
+   "mongols",
+   "tower rush",
+   "archer"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "7XPhwEVkeAo",
+  "channel": "Corvinus1",
+  "kind": "counter",
+  "title": "Lanciers lourds et archers contre les Maliens",
+  "context": "Templiers contre Maliens, âge III, mai 2026",
+  "steps": [
+   "Passer à l'âge III avec l'Empire angevin",
+   "Produire sans arrêt lanciers lourds et archers",
+   "Prendre l'armure à distance en priorité contre les archers maliens",
+   "Tuer les Musofadi avec les archers",
+   "Brûler les mines à ciel ouvert et les maisons autour : l'adversaire doit sortir se battre",
+   "Poser une forteresse sur le gros filon d'or et ramasser les reliques"
+  ],
+  "fr": "Les Maliens n'ont pas d'arbalétriers pour percer les lanciers lourds. Leurs archers font peu de dégâts une fois l'armure améliorée, et perdre les mines à ciel ouvert coupe leur or.",
+  "en": "The Malians have no crossbowmen to break heavy spearmen. Their archers do little damage once armor is upgraded, and losing pit mines cuts their gold.",
+  "tags": [
+   "templiers",
+   "maliens",
+   "lancier lourd",
+   "archer",
+   "mine à ciel ouvert"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "7XPhwEVkeAo",
+  "channel": "Corvinus1",
+  "kind": "counter",
+  "title": "Templiers contre Français : lanciers et archers",
+  "context": "Templiers contre Français, âge II-III, mai 2026",
+  "steps": [
+   "Faire des lanciers avec des archers ou des cavaliers",
+   "S'il ajoute des lanciers, poser un ou deux champs de tir et les tuer à distance",
+   "Raider avec quelques cavaliers sans les perdre, puis les ramener se soigner grâce aux Hospitaliers",
+   "Éviter l'Empire angevin à l'âge III : les arbalétriers français sont trop forts contre les lanciers lourds"
+  ],
+  "fr": "Contre les Français, des unités simples suffisent en féodal. À l'âge III, leurs arbalétriers rendent les lanciers lourds peu rentables ; la Castille peut alors servir à atteindre leurs tireurs.",
+  "en": "Against the French, simple units are enough in Feudal. In the Castle Age their crossbowmen make heavy spearmen a poor investment; Castile can then help reach their ranged units.",
+  "tags": [
+   "templiers",
+   "français",
+   "lancier",
+   "archer",
+   "arbalétrier"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "7XPhwEVkeAo",
+  "channel": "Corvinus1",
+  "kind": "tip",
+  "title": "Castille avec les Hospitaliers sur un bon lieu sacré",
+  "context": "Templiers contre Mongols, âge III, mai 2026",
+  "steps": [],
+  "fr": "Prends la Castille si les lieux sacrés sont bien placés et force les combats autour. Le soin s'ajoute au bonus des Hospitaliers, ce qui permet de tenir tête au soin mongol dans les longs combats.",
+  "en": "Take Castile if the sacred sites are well placed and force fights around them. The healing stacks with the Hospitaller bonus, which lets you match Mongol healing in long fights.",
+  "tags": [
+   "templiers",
+   "mongols",
+   "castille",
+   "hospitaliers",
+   "lieu sacré"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "WMZ3aHZChV0",
+  "channel": "TEAMTRIANGLE",
+  "kind": "build",
+  "title": "Templiers débutant : sergents sur deux casernes",
+  "context": "Templiers, âge I-II, mars 2026",
+  "steps": [
+   "6 villageois aux moutons ; les 2 suivants font une maison et un camp de mineurs, puis minent l'or",
+   "Ralliement aux moutons jusqu'à 8, puis 3 au bois",
+   "À 13 villageois, passer à l'âge II avec la Principauté d'Antioche ; laisser 2 à la nourriture et mettre 11 au bois",
+   "À l'âge II : première amélioration de pèlerin, 2 villageois, puis seconde amélioration de pèlerin",
+   "Remettre 2 villageois à l'or et 2 à la nourriture, garder 7 au bois ; ralliement à la nourriture",
+   "À 150 bois une caserne, puis une seconde ; sergents en continu",
+   "Moulin aux baies et horticulture, puis forge : armure à distance, puis attaque de mêlée",
+   "Ajouter des fermes avec le bois ; 2 ou 3 villageois de plus à l'or si besoin"
+  ],
+  "fr": "Ouverture simple sur un seul forum. Deux pèlerins précoces paient une production continue de sergents, à utiliser agressivement ou avant un passage au château.",
+  "en": "Simple one-Town-Center opener. Two early pilgrims pay for nonstop sergeants, to be used aggressively or before going Castle.",
+  "tags": [
+   "templiers",
+   "build order",
+   "sergent",
+   "antioche",
+   "pèlerins",
+   "débutant"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "WMZ3aHZChV0",
+  "channel": "TEAMTRIANGLE",
+  "kind": "tip",
+  "title": "Deux villageois entre les deux pèlerins",
+  "context": "Templiers, âge II, mars 2026",
+  "steps": [],
+  "fr": "À l'arrivée à l'âge II, lance la première amélioration de pèlerin, exactement deux villageois, puis la seconde. Elle se termine à temps pour que deux pèlerins partent au trajet suivant.",
+  "en": "On reaching the Feudal Age, start the first pilgrim upgrade, exactly two villagers, then the second one. It finishes in time for two pilgrims to leave on the next trip.",
+  "tags": [
+   "templiers",
+   "pèlerins",
+   "timing",
+   "centre-ville"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "WMZ3aHZChV0",
+  "channel": "TEAMTRIANGLE",
+  "kind": "tip",
+  "title": "Où envoyer les sergents",
+  "context": "Templiers, âge II, mars 2026",
+  "steps": [],
+  "fr": "Les sergents font beaucoup de dégâts aux bâtiments à distance. Vise les tours et les villageois à l'or, les camps de mineurs et les maisons isolées ; si tu ne peux pas attaquer, sers-t'en pour escorter les pèlerins.",
+  "en": "Sergeants deal heavy damage to buildings from range. Hit towers and villagers on gold, mining camps and isolated houses; if you cannot attack, use them to escort pilgrims.",
+  "tags": [
+   "templiers",
+   "sergent",
+   "bâtiments",
+   "pèlerins"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "29z1Rxta6Jo",
+  "channel": "KillerPigeon",
+  "kind": "plan",
+  "title": "Deux forums, défense de lanciers, puis château rapide",
+  "context": "Templiers contre Français, âge II-III, avr. 2026",
+  "steps": [
+   "Passer à l'âge II avec les Chevaliers hospitaliers et poser le second forum sur les cerfs avant l'arrivée des chevaliers",
+   "Caserne et lanciers, puis quelques archers ; murer les accès",
+   "Ne garder qu'environ 8 villageois au forum exposé et renvoyer les autres",
+   "Repousser l'armée adverse loin de la base, puis lancer l'âge III, qui ne prend que 45 secondes",
+   "Accepter de perdre le second forum si nécessaire",
+   "Avec l'Empire angevin, produire des lanciers lourds en masse et contre-attaquer"
+  ],
+  "fr": "Le second forum peut être sacrifié : il sert à prendre de l'avance en villageois et à atteindre l'âge III en premier. Les lanciers lourds renversent ensuite la partie contre des chevaliers.",
+  "en": "The second Town Center can be sacrificed: it serves to get ahead in villagers and reach the Castle Age first. Heavy spearmen then turn the game around against knights.",
+  "tags": [
+   "templiers",
+   "français",
+   "2 TC",
+   "lancier lourd",
+   "empire angevin"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "29z1Rxta6Jo",
+  "channel": "KillerPigeon",
+  "kind": "counter",
+  "title": "Français contre les deux forums templiers",
+  "context": "Français contre Templiers, âge II-III, avr. 2026",
+  "steps": [
+   "Mettre la pression avec les chevaliers sur le second forum et gêner la coupe de bois",
+   "Ajouter des archers dès que les lanciers arrivent : les chevaliers seuls ne suffisent plus",
+   "Tuer l'éclaireur adverse pour cacher ses mouvements",
+   "Prendre l'âge III sans trop tarder et sortir des arbalétriers contre les lanciers lourds",
+   "Garder le contrôle de la carte pour les reliques, car les lanciers sont lents"
+  ],
+  "fr": "Une masse de chevaliers seule échoue contre lanciers et villageois hospitaliers. Les arbalétriers battent tout ce que les Templiers angevins produisent, à condition d'arriver à temps.",
+  "en": "Knights alone fail against spearmen and Hospitaller villagers. Crossbowmen beat everything the Angevin Templars build, provided they come in time.",
+  "tags": [
+   "français",
+   "templiers",
+   "chevalier",
+   "arbalétrier",
+   "lancier lourd"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "29z1Rxta6Jo",
+  "channel": "KillerPigeon",
+  "kind": "reflex",
+  "title": "Raid sur ton bois : replante les villageois dans un coin",
+  "context": "Templiers contre Français, âge II-III, avr. 2026",
+  "steps": [],
+  "fr": "Les villageois templiers coupent du bois sans camp. Si des chevaliers arrivent, déplace-les vers des arbres dans un coin caché de la carte : ils continuent de produire pendant que l'adversaire les cherche.",
+  "en": "Templar villagers chop wood without a camp. If knights show up, move them to trees in a hidden corner of the map: they keep working while the opponent looks for them.",
+  "tags": [
+   "templiers",
+   "bois",
+   "raid",
+   "villageois"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "29z1Rxta6Jo",
+  "channel": "KillerPigeon",
+  "kind": "tip",
+  "title": "Pas de forteresse avancée sans armée autour",
+  "context": "Templiers contre Français, âge III, avr. 2026",
+  "steps": [],
+  "fr": "Une forteresse posée au centre pendant que l'armée se replie peut être perdue avec toute sa pierre. Garde les lanciers lourds sur le chantier jusqu'à la fin de la construction.",
+  "en": "A fortress placed in the center while the army pulls back can be lost with all its stone. Keep heavy spearmen on the site until construction is finished.",
+  "tags": [
+   "templiers",
+   "forteresse",
+   "pierre",
+   "lancier lourd"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "29z1Rxta6Jo",
+  "channel": "KillerPigeon",
+  "kind": "reflex",
+  "title": "Grande attaque lancée : laisse une défense chez toi",
+  "context": "Templiers contre Français, âge III-IV, avr. 2026",
+  "steps": [],
+  "fr": "Quand toute l'armée de lanciers part assiéger, les chevaliers en profitent pour raider tes villageois. Laisse quelques lanciers à la maison (un mur posé au dernier moment ne suffit pas), ou finis vite avec des engins de siège déjà prêts.",
+  "en": "When the whole spearman army leaves to siege, knights use it to raid your villagers. Leave some spearmen at home (a last-second wall is not enough), or finish fast with siege already prepared.",
+  "tags": [
+   "templiers",
+   "français",
+   "raid",
+   "chevalier",
+   "siège"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ }
+]

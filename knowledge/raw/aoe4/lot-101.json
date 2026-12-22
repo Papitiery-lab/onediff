@@ -1,0 +1,1029 @@
+[
+ {
+  "video": "__fQqUOBpoA",
+  "channel": "Swaggy Professor",
+  "kind": "build",
+  "title": "Anglais : château rapide sur cerfs, chevaliers puis hommes d'armes",
+  "context": "Anglais, âge I-III, all-in sur un forum, janv. 2026, à jour du patch 17.1",
+  "steps": [
+   "Tous les villageois sur les moutons, l'un d'eux bâtit une maison ; l'éclaireur cherche d'abord les cerfs proches de la base",
+   "Envoyer 6 villageois sur les cerfs, poser le moulin et rechercher Techniques de survie dès qu'il est fini",
+   "Mettre 4 villageois à l'or, les suivants aux moutons",
+   "Juste avant 3:00, lancer l'Abbaye des rois avec 4 villageois",
+   "Pendant le passage : 2 villageois prennent 50 bois sur un arbre isolé puis retournent aux moutons, 1 de plus va à l'or (5 au total)",
+   "À l'âge II, poser un feu de camp près des cerfs (récolte 15 % plus rapide) et une maison ; occuper l'adversaire avec le roi et l'éclaireur",
+   "Bâtir la Tour blanche avec 11 villageois, près de l'or et d'une autre ressource ; garder 5 à l'or, 6 aux cerfs, 2 aux moutons, le reste au bois",
+   "À l'âge III, passer à 8 à l'or et poser une caserne",
+   "Sortir 3 ou 4 chevaliers de la Tour blanche pour provoquer des lanciers, prendre les améliorations d'armure, puis attaquer avec une masse d'hommes d'armes"
+  ],
+  "fr": "Une attaque de château sur un seul forum : quelques chevaliers forcent l'adversaire à faire des lanciers, puis des hommes d'armes bien blindés les écrasent. C'est un all-in : pas de monastère, il faut finir la partie.",
+  "en": "A one-TC Castle Age attack: a few knights force the opponent into spearmen, then heavily armored men-at-arms crush them. It is an all-in: no monastery, you must end the game.",
+  "tags": [
+   "anglais",
+   "tour blanche",
+   "chevalier",
+   "homme d'armes",
+   "all-in",
+   "abbaye des rois",
+   "cerfs"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "__fQqUOBpoA",
+  "channel": "Swaggy Professor",
+  "kind": "tip",
+  "title": "Ne tenter le château rapide sur cerfs que contre une civ lente",
+  "context": "Anglais, choix de matchup, âge II, janv. 2026",
+  "steps": [],
+  "fr": "Les cerfs et l'or sont exposés pendant le passage à l'âge III. Les Français et Jeanne d'Arc attaquent les deux à la fois et bloquent le plan : il vaut mieux le garder contre des civs peu agressives, comme les Byzantins ou les Rus.",
+  "en": "Deer and gold are exposed while you go for Castle Age. The French and Jeanne d'Arc hit both at once and shut the plan down, so keep it for less aggressive civs such as the Byzantines or the Rus.",
+  "tags": [
+   "anglais",
+   "château rapide",
+   "matchup",
+   "français",
+   "jeanne d'arc"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "__fQqUOBpoA",
+  "channel": "Swaggy Professor",
+  "kind": "counter",
+  "title": "Stopper le château rapide anglais",
+  "context": "Toutes civs contre Anglais, âge II-III, janv. 2026",
+  "steps": [
+   "Surveiller l'or et la pierre avec l'éclaireur : pas de pierre et 5 villageois ou plus à l'or annoncent un château rapide",
+   "Éviter la ruée à l'âge I : les villageois anglais tirent",
+   "Dès l'âge II, produire beaucoup d'unités (archers et cavaliers, ou chevaliers) et chasser les villageois des cerfs, puis de l'or",
+   "Si l'Anglais atteint l'âge III, faire quelques lanciers contre les premiers chevaliers",
+   "Une fois à l'âge III, passer aux arbalétriers, efficaces contre les chevaliers et les hommes d'armes, et tenir : son économie sur un forum est faible"
+  ],
+  "fr": "Le plan anglais repose sur la surprise. Repérez l'absence de pierre et les villageois à l'or, harcelez cerfs et or à l'âge II, puis défendez avec des arbalétriers : s'il ne fait pas de dégâts, il est en retard.",
+  "en": "The English plan relies on surprise. Spot the missing stone miners and the heavy gold count, harass deer and gold in Feudal, then defend with crossbowmen: if he deals no damage, he falls behind.",
+  "tags": [
+   "anglais",
+   "château rapide",
+   "arbalétrier",
+   "scouting",
+   "contre"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "__fQqUOBpoA",
+  "channel": "Swaggy Professor",
+  "kind": "reflex",
+  "title": "Beaucoup de villageois à l'or et aucun à la pierre : château rapide",
+  "context": "Contre Anglais, âge II, janv. 2026",
+  "steps": [],
+  "fr": "Quand un Anglais a au moins 5 villageois à l'or à l'âge II et personne à la pierre, comprenez qu'il ne fait pas de deuxième forum mais un château rapide : attaquez tout de suite ses cerfs et son or.",
+  "en": "When an English player has five or more villagers on gold in Feudal and none on stone, read it as a fast castle rather than a second town center: hit the deer and gold right away.",
+  "tags": [
+   "anglais",
+   "scouting",
+   "château rapide",
+   "or"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "__fQqUOBpoA",
+  "channel": "Swaggy Professor",
+  "kind": "reflex",
+  "title": "Cavalerie sur vos cerfs : rentrer aux moutons",
+  "context": "Anglais, âge II, janv. 2026",
+  "steps": [],
+  "fr": "Quand l'ennemi attaque votre groupe de cerfs, renvoyez les villageois sur les moutons gardés sous le forum. Commencer par les cerfs sert justement à garder cette réserve sûre.",
+  "en": "When the enemy attacks your deer, send the villagers back to the sheep saved under the town center. Starting on deer is precisely what keeps that safe reserve available.",
+  "tags": [
+   "anglais",
+   "cerfs",
+   "moutons",
+   "défense"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "__fQqUOBpoA",
+  "channel": "Swaggy Professor",
+  "kind": "tip",
+  "title": "Envoyer le roi sur la ressource exposée",
+  "context": "Anglais, âge II, janv. 2026",
+  "steps": [],
+  "fr": "Repérez tôt l'or ou les baies exposés de l'adversaire et envoyez-y le roi dès sa sortie : l'adversaire passe son temps à le chasser au lieu d'attaquer vos cerfs. Ne le perdez pas et soignez-le à l'Abbaye des rois.",
+  "en": "Locate the opponent's exposed gold or berries early and send the king there as soon as he spawns: they spend their time chasing him instead of hitting your deer. Do not lose him, and heal him at the Abbey of Kings.",
+  "tags": [
+   "anglais",
+   "roi",
+   "harcèlement",
+   "abbaye des rois"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "__fQqUOBpoA",
+  "channel": "Swaggy Professor",
+  "kind": "plan",
+  "title": "Byzantins privés d'or : chevaliers, hommes d'armes puis arbalétriers",
+  "context": "Anglais contre Byzantins, âge III, janv. 2026",
+  "steps": [
+   "Harceler avec 3 chevaliers pour que le Byzantin produise des limitanei",
+   "Avancer avec les hommes d'armes améliorés et occuper son or",
+   "Tuer les rares cataphractes avec les chevaliers soignés à l'abbaye",
+   "Ajouter des arbalétriers si les cataphractes continuent, pendant que les hommes d'armes encaissent",
+   "Le garder enfermé sous son forum, loin des baies et du bois"
+  ],
+  "fr": "Contre un Byzantin parti sur l'hippodrome, le plus rentable est de lui interdire l'or à l'âge III : il ne peut plus financer que quelques cataphractes, que chevaliers et arbalétriers éliminent.",
+  "en": "Against a Byzantine player on a Hippodrome build, the best payoff is denying gold in Castle Age: they can only afford a few cataphracts, which knights and crossbowmen clean up.",
+  "tags": [
+   "anglais",
+   "byzantins",
+   "cataphracte",
+   "arbalétrier",
+   "or"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "__fQqUOBpoA",
+  "channel": "Swaggy Professor",
+  "kind": "reflex",
+  "title": "Or muré : sortir une unité à distance",
+  "context": "Anglais contre Horde d'or, âge III, janv. 2026",
+  "steps": [],
+  "fr": "Quand l'adversaire mure son or, produisez au moins un arbalétrier : il tire par-dessus le mur et chasse les mineurs, là où des chevaliers seuls resteraient bloqués.",
+  "en": "When the opponent walls in their gold, produce at least one crossbowman: he shoots over the wall and drives the miners off, where knights alone would be stuck outside.",
+  "tags": [
+   "horde d'or",
+   "arbalétrier",
+   "mur",
+   "or",
+   "harcèlement"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "qywYdgbBtZg",
+  "channel": "Corvinus1",
+  "kind": "build",
+  "title": "Anglais : deux forums défensifs vers l'impérial",
+  "context": "Anglais, âge I-IV, mars 2026 (partiel)",
+  "steps": [
+   "Ouvrir avec 2 villageois à l'or et 6 aux moutons ; le deuxième mineur construit une maison",
+   "Couper les arbres isolés pour financer le deuxième forum",
+   "Construire l'Abbaye des rois avec au moins 2 villageois, 3 ou 4 si l'adversaire attaque tôt",
+   "Ramasser la pierre et poser le deuxième forum sur l'or",
+   "Harceler avec le roi, mettre des villageois au bois et ajouter moulin et fermes",
+   "Passer à l'âge III avec la Tour blanche placée pour couvrir nourriture, or et bois",
+   "Prendre brouette et horticulture, bâtir le monastère, sortir quelques chevaliers pour les reliques et la carte",
+   "Passer à l'âge IV avec le Palais de Wynguard, puis Enclosures"
+  ],
+  "fr": "Un plan passif qui monte l'économie sur deux forums, protégé par la Tour blanche et les arcs des villageois, puis finit à l'âge IV avec le Palais de Wynguard.",
+  "en": "A passive plan that grows the economy on two town centers, protected by the White Tower and the villagers' bows, then finishes in Imperial with the Wynguard Palace.",
+  "tags": [
+   "anglais",
+   "deux forums",
+   "tour blanche",
+   "wynguard",
+   "enclosures"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "qywYdgbBtZg",
+  "channel": "Corvinus1",
+  "kind": "tip",
+  "title": "Plus de villageois sur l'Abbaye des rois contre une civ agressive",
+  "context": "Anglais, âge I-II, mars 2026",
+  "steps": [],
+  "fr": "Le roi met environ une minute à sortir. Contre une civ à chevaliers ou à cavaliers rapides, montez l'Abbaye des rois avec 3 ou 4 villageois pour qu'il arrive à temps et intercepte la première attaque.",
+  "en": "The king takes about a minute to come out. Against a civ with early knights or horsemen, build the Abbey of Kings with three or four villagers so he arrives in time to intercept the first attack.",
+  "tags": [
+   "anglais",
+   "abbaye des rois",
+   "roi",
+   "défense"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "qywYdgbBtZg",
+  "channel": "Corvinus1",
+  "kind": "tip",
+  "title": "Ne pas coller les fermes loin de l'entrée du forum",
+  "context": "Anglais, âge II, mars 2026",
+  "steps": [],
+  "fr": "Placez bâtiments et maisons de façon à garder les bons emplacements de fermes près du forum : un fermier trop éloigné met longtemps à se mettre à l'abri et meurt au premier raid.",
+  "en": "Place buildings and houses so that the good farm spots next to the town center stay free: a farmer who is too far takes long to garrison and dies in the first raid.",
+  "tags": [
+   "anglais",
+   "ferme",
+   "placement",
+   "garnison"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "qywYdgbBtZg",
+  "channel": "Corvinus1",
+  "kind": "tip",
+  "title": "Choisir la Tour blanche pour ce qu'elle couvre",
+  "context": "Anglais, âge II-III, mars 2026",
+  "steps": [],
+  "fr": "Le meilleur emplacement de la Tour blanche protège à la fois l'or, le bois et les fermes. Deux forums et une tour qui se recouvrent rendent l'économie très difficile à raider.",
+  "en": "The best White Tower spot covers gold, wood and farms at once. Two town centers and a tower with overlapping coverage make the economy very hard to raid.",
+  "tags": [
+   "anglais",
+   "tour blanche",
+   "placement",
+   "raid"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "qywYdgbBtZg",
+  "channel": "Corvinus1",
+  "kind": "plan",
+  "title": "Âge IV anglais : masse de cavalerie au Palais de Wynguard",
+  "context": "Anglais, âge IV, mars 2026",
+  "steps": [
+   "Garder 6 à 10 chevaliers au plus à l'âge III pour conserver l'or du passage",
+   "Passer à l'âge IV avec le Palais de Wynguard et rechercher Enclosures",
+   "Construire un marché et une masse de fermes pour nourrir le palais",
+   "Produire sans arrêt le groupe de cavalerie du palais (650 nourriture et 200 or), bien moins cher que les mêmes unités à l'écurie",
+   "Si les ressources manquent, lancer les fantassins ou les rôdeurs du palais",
+   "Rechercher l'Académie militaire pour passer le groupe de 25 à 19 secondes, puis améliorer cavaliers et chevaliers",
+   "Compléter avec la Tour blanche, qui produit très vite"
+  ],
+  "fr": "À l'âge IV, le Palais de Wynguard livre un groupe de six cavaliers et chevaliers à prix très réduit. Avec Enclosures et beaucoup de fermes, la production ne s'arrête plus.",
+  "en": "In Imperial, the Wynguard Palace delivers a batch of six horsemen and knights at a steep discount. With Enclosures and many farms, production never stops.",
+  "tags": [
+   "anglais",
+   "palais de wynguard",
+   "enclosures",
+   "cavalerie",
+   "académie militaire"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "qywYdgbBtZg",
+  "channel": "Corvinus1",
+  "kind": "reflex",
+  "title": "Chevalier presque mort : le retirer et le soigner",
+  "context": "Anglais, âge III, mars 2026",
+  "steps": [],
+  "fr": "Quand un chevalier tombe bas en vie pendant un raid ou un combat, sortez-le d'un clic et renvoyez-le à l'Abbaye des rois : il revient soigné au lieu d'être à repayer.",
+  "en": "When a knight gets low during a raid or fight, pull him out with one click and send him back to the Abbey of Kings: he returns healed instead of having to be bought again.",
+  "tags": [
+   "anglais",
+   "chevalier",
+   "soin",
+   "abbaye des rois",
+   "micro"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "bnhqetcFmkU",
+  "channel": "Swaggy Professor",
+  "kind": "build",
+  "title": "Anglais : deux forums défensifs, pas à pas",
+  "context": "Anglais, âge I-III, mars 2026, à jour du patch 16.1",
+  "steps": [
+   "Tous les villageois de départ et le premier produit aux moutons, une maison dès que possible, les 3 suivants à l'or",
+   "Vers 2:10, après 100 or récolté, déplacer les 3 mineurs vers un arbre isolé",
+   "Bâtir l'Abbaye des rois avec 2 villageois, loin du filon d'or",
+   "Envoyer 5 villageois à la pierre et en garder toujours 4 aux moutons",
+   "Monter à 8 villageois sur les arbres isolés, sans camp de bûcherons, puis renvoyer le point de ralliement aux moutons",
+   "Vers 4:40, à la fin de l'Abbaye des rois, avec les 300 pierre du forum, envoyer les 2 bâtisseurs et les 5 carriers à l'or",
+   "Construire le deuxième forum près de l'or avec les 8 bûcherons, et un camp de bûcherons avec les 50 bois restants",
+   "Garder 3 villageois à l'or, mettre le reste et le ralliement au bois",
+   "Attaqué : casernes, champs de tir ou écuries selon ce que voit le roi ; tranquille : fermes, 7 ou 8 à l'or et Tour blanche directement"
+  ],
+  "fr": "L'ouverture défensive classique des Anglais : un deuxième forum financé par les arbres isolés et 5 villageois à la pierre, puis défense ou château direct selon l'adversaire.",
+  "en": "The classic defensive English opening: a second town center funded by straggler trees and five stone miners, then defense or a direct Castle Age depending on the opponent.",
+  "tags": [
+   "anglais",
+   "deux forums",
+   "abbaye des rois",
+   "défense",
+   "pierre"
+  ],
+  "level": "low",
+  "verif": "corrige"
+ },
+ {
+  "video": "bnhqetcFmkU",
+  "channel": "Swaggy Professor",
+  "kind": "reflex",
+  "title": "Choisir ses bâtiments selon ce que voit le roi",
+  "context": "Anglais, âge II, mars 2026",
+  "steps": [],
+  "fr": "Écuries en face : faites des casernes. Casernes : des champs de tir. Champs de tir : des écuries. Dans le doute, lanciers et arcs longs suffisent à défendre presque tout à l'âge II.",
+  "en": "Stables on the other side: build barracks. Barracks: archery ranges. Archery ranges: stables. When unsure, spearmen and longbowmen hold almost anything in Feudal.",
+  "tags": [
+   "anglais",
+   "scouting",
+   "lancier",
+   "arc long",
+   "composition"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "bnhqetcFmkU",
+  "channel": "Swaggy Professor",
+  "kind": "tip",
+  "title": "Ordre des améliorations en défense à deux forums",
+  "context": "Anglais, âge II, mars 2026",
+  "steps": [],
+  "fr": "Avec seulement 3 villageois à l'or, prenez d'abord brouette, première amélioration du bois et horticulture, puis à la forge l'attaque à distance : elle renforce aussi les flèches des forums.",
+  "en": "With only three villagers on gold, get wheelbarrow, the first wood upgrade and horticulture first, then ranged attack at the blacksmith: it also boosts town center arrows.",
+  "tags": [
+   "anglais",
+   "amélioration",
+   "forge",
+   "horticulture"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "bnhqetcFmkU",
+  "channel": "Swaggy Professor",
+  "kind": "plan",
+  "title": "Anglais deux forums : de l'âge III à la victoire",
+  "context": "Anglais, âge III-IV, mars 2026",
+  "steps": [
+   "Poser la Tour blanche près de l'or pour couvrir aussi fermes et bois",
+   "Passer les unités en vétéran et produire des hommes d'armes devant les archers, puis des arbalétriers si l'ennemi est blindé",
+   "Murer les accès et laisser l'armée devant la seule ouverture",
+   "Ajouter fermes, améliorations et un monastère pour au moins une relique",
+   "Mettre 30 à 40 villageois à l'or ou vendre au marché pour passer à l'âge IV",
+   "Avec le contrôle de la carte, choisir le Palais de Wynguard ; sinon un Palais de Berkshire sur un gros filon d'or",
+   "Prendre Enclosures et les améliorations d'élite, avancer de donjon en donjon vers les ressources"
+  ],
+  "fr": "Une fois défendu, l'Anglais avance lentement : économie murée, hommes d'armes et tireurs, puis âge IV avec Enclosures et des donjons posés sur chaque gros filon.",
+  "en": "Once safe, the English creep forward: walled economy, men-at-arms and ranged units, then Imperial with Enclosures and keeps on every big gold vein.",
+  "tags": [
+   "anglais",
+   "tour blanche",
+   "enclosures",
+   "donjon",
+   "homme d'armes"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "bnhqetcFmkU",
+  "channel": "Swaggy Professor",
+  "kind": "counter",
+  "title": "Battre les deux forums anglais",
+  "context": "Toutes civs contre Anglais deux forums, âge II-III, mars 2026",
+  "steps": [
+   "Avec une forte économie sur un forum (Rus, Sengoku, Japonais, Maliens) : château rapide, toutes les reliques et les sites sacrés",
+   "Avec Abbassides ou Maliens : dépasser son économie, par exemple troupeau malien ou troisième forum abbasside",
+   "Avec Français, Templiers ou Lancastre : attaque très rapide à l'âge II avec béliers, seulement si le deuxième forum est exposé",
+   "Contre la Tour blanche : avant-postes tout près et trébuchets, l'armée devant, ou raids dans son dos"
+  ],
+  "fr": "Trois réponses aux deux forums anglais : château rapide avec toutes les reliques, économie encore plus grande, ou attaque à béliers très tôt si son forum est mal protégé.",
+  "en": "Three answers to the English two-TC build: fast castle with all the relics, an even bigger economy, or a very early ram push if the second town center is poorly protected.",
+  "tags": [
+   "anglais",
+   "deux forums",
+   "contre",
+   "château rapide",
+   "reliques",
+   "trébuchet"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "bnhqetcFmkU",
+  "channel": "Swaggy Professor",
+  "kind": "reflex",
+  "title": "Chevalier français pendant le deuxième forum",
+  "context": "Anglais contre Français, âge II, mars 2026",
+  "steps": [],
+  "fr": "Si un chevalier français approche pendant la construction du deuxième forum, gardez éclaireur et roi près des bâtisseurs, l'éclaireur absorbant la charge. Construisez depuis le côté proche du premier forum pour que ses flèches touchent le chevalier.",
+  "en": "If a French knight approaches while you build the second town center, keep scout and king next to the builders, with the scout absorbing the charge. Build from the side nearest the first town center so its arrows hit the knight.",
+  "tags": [
+   "anglais",
+   "français",
+   "chevalier",
+   "deux forums",
+   "éclaireur"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "bnhqetcFmkU",
+  "channel": "Swaggy Professor",
+  "kind": "counter",
+  "title": "Chasser le roi anglais",
+  "context": "Toutes civs contre Anglais, âge II, mars 2026",
+  "steps": [
+   "Produire quelques cavaliers dès que le roi harcèle",
+   "Le poursuivre sans arrêt : ils sont plus rapides que lui",
+   "Continuer à le toucher, car un roi en combat ne se soigne pas"
+  ],
+  "fr": "Murer contre le roi coûte du temps et du bois. Quelques cavaliers le rattrapent, l'empêchent de se soigner et finissent par le tuer.",
+  "en": "Walling against the king costs time and wood. A few horsemen catch him, stop him from healing and eventually kill him.",
+  "tags": [
+   "anglais",
+   "roi",
+   "cavalier",
+   "harcèlement"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "bnhqetcFmkU",
+  "channel": "Swaggy Professor",
+  "kind": "counter",
+  "title": "Lanciers et arcs longs contre hobelars et yeomen",
+  "context": "Anglais contre Maison de Lancastre, âge II, mars 2026",
+  "steps": [
+   "Mettre lanciers et arcs longs dans deux groupes de contrôle",
+   "Garder les lanciers sur la même ligne que les arcs longs",
+   "Quand les hobelars chargent, faire avancer les lanciers en attaque-déplacement",
+   "Quand ils reculent, ramener aussitôt les lanciers",
+   "Laisser les arcs longs tirer sur les yeomen, avec une portée de 7 contre 6",
+   "Se battre près du forum et engager les lanciers quand il reste très peu de tireurs"
+  ],
+  "fr": "Lancés sans contrôle, les lanciers courent mourir sous les yeomen. Ramenez-les après chaque charge et laissez la portée supérieure des arcs longs gagner l'échange.",
+  "en": "Left alone, spearmen run off and die to the yeomen. Pull them back after each charge and let the longbows' longer range win the trade.",
+  "tags": [
+   "anglais",
+   "maison de lancastre",
+   "arc long",
+   "lancier",
+   "hobelar",
+   "yeoman",
+   "micro"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "bnhqetcFmkU",
+  "channel": "Swaggy Professor",
+  "kind": "tip",
+  "title": "Tour blanche : des chevaliers sans écurie",
+  "context": "Anglais, âge III, mars 2026",
+  "steps": [],
+  "fr": "La Tour blanche produit des chevaliers même sans écurie. Quand l'adversaire ne vous a vu que de l'infanterie, envoyez-en deux avec le roi dans son économie pendant que l'armée attire son attention devant.",
+  "en": "The White Tower trains knights even without a stable. When the opponent has only seen infantry, send two with the king into their economy while your army draws attention at the front.",
+  "tags": [
+   "anglais",
+   "tour blanche",
+   "chevalier",
+   "raid",
+   "diversion"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "3fsny9rTJjQ",
+  "channel": "BeastyqtSC2",
+  "kind": "tip",
+  "title": "Deuxième forum trop loin : la Tour blanche ne couvre pas tout",
+  "context": "Anglais contre Sengoku, âge II-III, févr. 2026",
+  "steps": [],
+  "fr": "Un deuxième forum éloigné oblige à choisir : si la Tour blanche protège l'un des forums, l'adversaire attaque l'autre. Gardez les deux forums assez proches pour les défendre ensemble.",
+  "en": "A distant second town center forces a choice: if the White Tower protects one, the opponent attacks the other. Keep both close enough to be defended together.",
+  "tags": [
+   "anglais",
+   "deux forums",
+   "tour blanche",
+   "placement"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "3fsny9rTJjQ",
+  "channel": "BeastyqtSC2",
+  "kind": "plan",
+  "title": "Anglais deux forums : survivre puis noyer l'adversaire",
+  "context": "Anglais, âge II-III, févr. 2026",
+  "steps": [
+   "Poser le deuxième forum et déplacer les villageois menacés plutôt que de les perdre",
+   "Éviter les dégâts : chaque minute calme augmente votre avance",
+   "Monter jusqu'à une quarantaine de fermiers",
+   "Accepter des échanges d'unités moyens et relancer aussitôt la production",
+   "Pousser avec des renforts continus, idéalement dans la zone d'un donjon ou d'une citadelle"
+  ],
+  "fr": "Avec deux forums et des fermes bon marché, l'Anglais n'a pas besoin de gagner chaque combat : il remplace ses pertes alors que l'adversaire, à court de nourriture, ne le peut plus.",
+  "en": "With two town centers and cheap farms, the English need not win every fight: they replace losses while a food-starved opponent cannot.",
+  "tags": [
+   "anglais",
+   "deux forums",
+   "ferme",
+   "économie"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "3fsny9rTJjQ",
+  "channel": "BeastyqtSC2",
+  "kind": "tip",
+  "title": "À court de nourriture : carte ou fermes",
+  "context": "Général (question sur les Ottomans), févr. 2026",
+  "steps": [],
+  "fr": "Si vous manquez de nourriture alors qu'il en reste sur la carte, le problème est le contrôle de la carte. Si tout est mangé, il est simplement temps de passer aux fermes.",
+  "en": "If you run out of food while some is left on the map, the problem is map control. If it is all eaten, it is simply time to move to farms.",
+  "tags": [
+   "nourriture",
+   "ferme",
+   "contrôle de carte",
+   "ottomans"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "3fsny9rTJjQ",
+  "channel": "BeastyqtSC2",
+  "kind": "reflex",
+  "title": "Armée ennemie qui glisse sur le côté : ne pas la suivre",
+  "context": "Anglais, âge II, févr. 2026",
+  "steps": [],
+  "fr": "Quand l'armée adverse se décale sans attaquer, demandez-vous ce qu'elle veut vous faire quitter. Restez sur la ressource que vous défendez, comme un groupe de cerfs, au lieu de la suivre.",
+  "en": "When the enemy army drifts sideways without attacking, ask what it wants you to leave. Stay on the resource you are defending, such as a deer pack, instead of following.",
+  "tags": [
+   "positionnement",
+   "cerfs",
+   "diversion",
+   "défense"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "3fsny9rTJjQ",
+  "channel": "BeastyqtSC2",
+  "kind": "counter",
+  "title": "Hommes d'armes à l'âge II : masse d'arcs longs",
+  "context": "Anglais contre hommes d'armes, âge II, févr. 2026",
+  "steps": [
+   "Continuer à produire des arcs longs jusqu'à une très grosse masse",
+   "Garder l'avantage de nourriture grâce aux fermes"
+  ],
+  "fr": "Contre des hommes d'armes à l'âge II, la réponse donnée est le nombre : une masse d'arcs longs, portée par une meilleure économie, finit par les abattre.",
+  "en": "Against Feudal men-at-arms the answer given is numbers: a mass of longbowmen, backed by a better economy, eventually takes them down.",
+  "tags": [
+   "anglais",
+   "arc long",
+   "homme d'armes",
+   "masse"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "dQoCfT3nVJQ",
+  "channel": "Aussie_Drongo",
+  "kind": "build",
+  "title": "Anglais : ruée d'hommes d'armes puis château rapide",
+  "context": "Anglais contre Abbassides, âge I-III, avr. 2026 (partiel)",
+  "steps": [
+   "Poser une caserne avancée très tôt à l'âge I",
+   "Envoyer 2 hommes d'armes gêner l'or et la pierre de l'Abbasside",
+   "Pendant ce temps, mettre beaucoup de villageois à l'or et passer à l'âge II",
+   "Défendre l'or avec les arcs des villageois et accepter une ou deux pertes",
+   "Passer à l'âge III avec la Tour blanche et produire des hommes d'armes vétérans",
+   "Attaquer sous le forum adverse, prendre les reliques avec un monastère, puis ajouter un deuxième forum"
+  ],
+  "fr": "La pression des premiers hommes d'armes couvre un château rapide. Les vétérans frappent avant les arbalétriers adverses, et un monastère puis un deuxième forum évitent l'all-in.",
+  "en": "Early men-at-arms pressure covers a fast castle. Veterans strike before enemy crossbowmen are out, and a monastery followed by a second town center keeps it from being an all-in.",
+  "tags": [
+   "anglais",
+   "abbassides",
+   "homme d'armes",
+   "château rapide",
+   "tour blanche",
+   "ruée"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "dQoCfT3nVJQ",
+  "channel": "Aussie_Drongo",
+  "kind": "counter",
+  "title": "Abbassides contre la ruée d'hommes d'armes",
+  "context": "Abbassides contre Anglais, âge I-II, avr. 2026",
+  "steps": [
+   "Repérer la caserne avancée avec l'éclaireur",
+   "Murer tôt l'or exposé avec une palissade et la réparer avec quelques villageois",
+   "Vivre de fermes et passer sur la pierre plutôt que sur l'or menacé",
+   "Choisir l'aile militaire, puis envoyer lanciers, cavaliers et archers sur son or",
+   "Poser le deuxième forum avant 8 minutes"
+  ],
+  "fr": "Une palissade autour de l'or, quelques fermes et l'aile militaire suffisent à absorber deux hommes d'armes, puis à attaquer l'or anglais et poser un deuxième forum.",
+  "en": "A palisade around the gold, a few farms and the Military Wing absorb two men-at-arms, then let you attack the English gold and drop a second town center.",
+  "tags": [
+   "abbassides",
+   "anglais",
+   "palissade",
+   "aile militaire",
+   "deux forums"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "dQoCfT3nVJQ",
+  "channel": "Aussie_Drongo",
+  "kind": "tip",
+  "title": "Hommes d'armes ou chevaliers sous un forum",
+  "context": "Anglais, âge III, avr. 2026",
+  "steps": [],
+  "fr": "Un groupe d'une dizaine d'hommes d'armes vétérans peut rester sous un forum et y faire des dégâts. Les chevaliers envoyés un à un sont repoussés, mais ils se retirent plus facilement et engagent moins.",
+  "en": "A group of about ten veteran men-at-arms can stay under a town center and deal damage. Knights trickling in one by one get repelled, though they disengage more easily and commit you less.",
+  "tags": [
+   "homme d'armes",
+   "chevalier",
+   "forum",
+   "âge iii"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "dQoCfT3nVJQ",
+  "channel": "Aussie_Drongo",
+  "kind": "tip",
+  "title": "Duel de trébuchets : attaquer le bâtiment en pierre",
+  "context": "Siège, âge III, avr. 2026",
+  "steps": [],
+  "fr": "Un donjon se répare avec de la pierre, un forum avec du bois. Dans un échange de trébuchets, le défenseur est donc avantagé : évitez d'avancer un donjon que vous n'avez pas la pierre de réparer.",
+  "en": "A keep is repaired with stone, a town center with wood. In a trebuchet exchange the defender is therefore favored: avoid a forward keep you lack the stone to repair.",
+  "tags": [
+   "trébuchet",
+   "donjon",
+   "réparation",
+   "pierre",
+   "siège"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "dQoCfT3nVJQ",
+  "channel": "Aussie_Drongo",
+  "kind": "plan",
+  "title": "Après une grosse défense : consolider avant de contre-attaquer",
+  "context": "Abbassides contre Anglais, âge III, avr. 2026",
+  "steps": [
+   "Détruire le donjon avancé avec ses propres trébuchets",
+   "Rester près de ses bâtiments tant que l'ennemi a beaucoup de cavaliers",
+   "À 200 de population, passer à l'âge IV et prendre les améliorations d'élite",
+   "Ajouter un ou deux donjons, puis seulement avancer avec les mangonneaux protégés"
+  ],
+  "fr": "Avec le double de valeur d'armée, l'Abbasside a perdu en avançant trop tôt : une grande partie était en trébuchets, inutiles contre des unités. Après une défense réussie, prenez l'âge IV avant d'attaquer.",
+  "en": "With double the army value, the Abbasid player lost by moving out too soon: much of it was trebuchets, useless against units. After a successful defense, take Imperial before attacking.",
+  "tags": [
+   "abbassides",
+   "anglais",
+   "surextension",
+   "trébuchet",
+   "âge iv"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "dQoCfT3nVJQ",
+  "channel": "Aussie_Drongo",
+  "kind": "reflex",
+  "title": "Archers et arbalétriers en face : masse d'arcs longs",
+  "context": "Anglais contre Abbassides, âge III, avr. 2026",
+  "steps": [],
+  "fr": "Quand l'adversaire passe à une armée d'archers et d'arbalétriers, répondez par une masse d'arcs longs améliorés plutôt que par des mangonneaux, vulnérables à la cavalerie : leur portée use la ligne arrière.",
+  "en": "When the opponent moves to archers and crossbowmen, answer with a mass of upgraded longbowmen rather than mangonels, which are vulnerable to cavalry: their range wears down the back line.",
+  "tags": [
+   "anglais",
+   "abbassides",
+   "arc long",
+   "arbalétrier",
+   "mangonneau"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Prr8SoI2Wd0",
+  "channel": "Dilan & Dean Gaming",
+  "kind": "build",
+  "title": "Templiers : Royaume de France et masse de chevaliers confrères",
+  "context": "Templiers contre Anglais, âge I-II, avr. 2026",
+  "steps": [
+   "6 premiers villageois à la nourriture, 2 à l'or, puis ralliement à la nourriture",
+   "Passer à l'âge II à 14 villageois avec le Royaume de France",
+   "Prendre aussitôt Passage sûr et remettre les 2 mineurs à la nourriture",
+   "Placer le sanctuaire et lancer les pèlerins avant l'écurie",
+   "Poser l'écurie, puis la forge avec l'armure à distance",
+   "Aller sur les cerfs et produire des chevaliers confrères sans arrêt",
+   "Attaquer dès 5 chevaliers et ajouter un champ de tir contre les lanciers"
+  ],
+  "fr": "Avec le Royaume de France, les unités terrestres sortent 15 % plus vite et coûtent 5 or de moins. L'or des pèlerins et la nourriture des cerfs financent une masse de cavalerie dès l'âge II.",
+  "en": "With the Kingdom of France, land military units train 15% faster and cost 5 less gold. Pilgrim gold and deer food fund a cavalry mass from Feudal onward.",
+  "tags": [
+   "templiers",
+   "royaume de france",
+   "chevalier confrère",
+   "pèlerin",
+   "cerfs"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Prr8SoI2Wd0",
+  "channel": "Dilan & Dean Gaming",
+  "kind": "counter",
+  "title": "Templiers : punir les deux forums anglais",
+  "context": "Templiers contre Anglais, âge II-III, avr. 2026",
+  "steps": [
+   "Repérer la pierre et le deuxième forum avec l'éclaireur",
+   "Arriver tôt en cavalerie et rester devant sa base pour lui interdire la carte",
+   "Quand les lanciers sortent, reculer et tourner autour pendant que les archers les tuent",
+   "Foncer avec la cavalerie sur ses archers dès qu'ils sont isolés",
+   "Passer à l'âge III avec les lanciers lourds, que ses archers blessent à peine",
+   "Finir avec atelier de siège, trébuchets et forteresses en avançant pas à pas"
+  ],
+  "fr": "L'Anglais à deux forums a deux fois plus de villageois, mais aucune armée au début. Enfermez-le, changez de composition quand il fait des lanciers, puis démontez sa base au trébuchet.",
+  "en": "The two-TC English player has twice the villagers but no early army. Lock him in, switch composition when spearmen appear, then take the base apart with trebuchets.",
+  "tags": [
+   "templiers",
+   "anglais",
+   "deux forums",
+   "lancier lourd",
+   "trébuchet"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Prr8SoI2Wd0",
+  "channel": "Dilan & Dean Gaming",
+  "kind": "reflex",
+  "title": "Lanciers en face de la cavalerie : reculer vers ses archers",
+  "context": "Templiers contre Anglais, âge II, avr. 2026",
+  "steps": [],
+  "fr": "Quand un paquet de lanciers sort contre votre cavalerie, n'engagez pas : tournez autour, laissez vos archers les user, puis chargez une fois leur nombre réduit.",
+  "en": "When a pack of spearmen comes out against your cavalry, do not engage: circle around, let your archers wear them down, then charge once their numbers have dropped.",
+  "tags": [
+   "cavalerie",
+   "lancier",
+   "archer",
+   "micro",
+   "templiers"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Prr8SoI2Wd0",
+  "channel": "Dilan & Dean Gaming",
+  "kind": "tip",
+  "title": "Cavalerie en masse : ne pas oublier le bois",
+  "context": "Templiers, âge II, avr. 2026",
+  "steps": [],
+  "fr": "Tout miser sur la nourriture et l'or bloque vite le plan : sans bois, plus de maisons, d'archers ni de siège. Remettez des villageois au bois avant de lancer la masse.",
+  "en": "Going all food and gold soon stalls the plan: without wood there are no houses, archers or siege. Move villagers back to wood before starting the mass.",
+  "tags": [
+   "templiers",
+   "bois",
+   "maison",
+   "économie"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "Prr8SoI2Wd0",
+  "channel": "Dilan & Dean Gaming",
+  "kind": "tip",
+  "title": "Un raid dans le dos pendant le siège",
+  "context": "Templiers contre Anglais, âge III, avr. 2026",
+  "steps": [],
+  "fr": "Quand l'adversaire est enfermé et concentré sur vos trébuchets, envoyez quelques chevaliers dans son économie. Oublier ce raid laisse des dizaines de villageois travailler tranquilles et rallonge la partie.",
+  "en": "When the opponent is locked in and focused on your trebuchets, send a few knights into their economy. Skipping that raid leaves dozens of villagers working in peace and drags the game out.",
+  "tags": [
+   "raid",
+   "chevalier",
+   "siège",
+   "templiers"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Prr8SoI2Wd0",
+  "channel": "Dilan & Dean Gaming",
+  "kind": "counter",
+  "title": "Anglais contre lanciers lourds templiers",
+  "context": "Anglais contre Templiers, âge III, avr. 2026",
+  "steps": [
+   "Reconnaître les lanciers lourds : leur armure annule presque les archers",
+   "Passer aux arbalétriers au lieu de continuer les arcs",
+   "Garder des lanciers pour la cavalerie qui les accompagne",
+   "Défendre près de la Tour blanche et réparer les bâtiments attaqués",
+   "Raider les villageois adverses, moins nombreux, pour desserrer le siège"
+  ],
+  "fr": "L'Anglais a perdu en restant sur les archers face à des lanciers lourds. Il fallait des arbalétriers, et des raids pour profiter de sa grosse avance de villageois.",
+  "en": "The English player lost by staying on archers against heavy spearmen. Crossbowmen were needed, plus raids to use the large villager lead.",
+  "tags": [
+   "anglais",
+   "templiers",
+   "lancier lourd",
+   "arbalétrier"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "11my4evLHSY",
+  "channel": "Corvinus1",
+  "kind": "build",
+  "title": "Français : deux forums avec contrôle de la carte",
+  "context": "Français, âge I-II, mars 2026",
+  "steps": [
+   "8 villageois à la nourriture, 2 à l'or",
+   "Construire l'École de cavalerie avec au moins 3 villageois",
+   "Répartir les nouveaux villageois entre bois et pierre, avec toujours 2 de plus au bois",
+   "Poser le deuxième forum, puis un camp de bûcherons ; garder les bûcherons pour les bâtiments",
+   "Mettre environ 8 villageois à l'or, ajouter un champ de tir et la forge (première amélioration d'attaque gratuite)",
+   "Produire chevaliers et archers, prendre Chevalerie",
+   "Aller aux cerfs une fois la carte contrôlée ; si l'on est bloqué, faire des fermes autour du forum avec horticulture"
+  ],
+  "fr": "Les chevaliers royaux dès l'âge II permettent de poser un deuxième forum sans perdre la carte. On prend les cerfs quand on domine, des fermes quand on est enfermé.",
+  "en": "Royal knights in Feudal let the French add a second town center without giving up the map. Take the deer when ahead, farms when pinned in.",
+  "tags": [
+   "français",
+   "deux forums",
+   "école de cavalerie",
+   "chevalier royal",
+   "chevalerie"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "11my4evLHSY",
+  "channel": "Corvinus1",
+  "kind": "tip",
+  "title": "Français : quand ajouter un troisième forum",
+  "context": "Français contre civs passives, âge II, mars 2026",
+  "steps": [],
+  "fr": "Contre une civ passive comme les Maliens, ou contre un Anglais dont le roi arrive tard, un troisième forum est rentable. Contre une agression, restez à deux et investissez dans l'armée.",
+  "en": "Against a passive civ such as the Malians, or an English player whose king arrives late, a third town center pays off. Against aggression, stay on two and invest in army.",
+  "tags": [
+   "français",
+   "trois forums",
+   "maliens",
+   "anglais"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "11my4evLHSY",
+  "channel": "Corvinus1",
+  "kind": "plan",
+  "title": "Français : long âge III avec l'Institut royal",
+  "context": "Français, âge III, mars 2026",
+  "steps": [
+   "Passer à l'âge III avec l'Institut royal si l'on veut y rester longtemps ; choisir le Hall de guilde pour viser l'âge IV",
+   "Envoyer des villageois à la pierre et bâtir un donjon au centre des bâtiments, avec écuries et champs de tir autour pour réduire le coût",
+   "Rechercher d'abord Lignée royale, puis une amélioration de production ou d'arbalétriers",
+   "Remplacer les archers par des arbalétriers, continuer les chevaliers",
+   "Prendre reliques et or avec de nouveaux donjons, ajouter des fermes",
+   "Pour préparer l'âge IV, stopper les chevaliers et produire des cavaliers, qui ne coûtent pas d'or"
+  ],
+  "fr": "L'Institut royal donne à l'âge III des améliorations impériales comme Lignée royale. Autour d'un donjon, chevaliers et arbalétriers coûtent moins cher et tiennent la carte longtemps.",
+  "en": "The Royal Institute gives Imperial upgrades such as Royal Bloodlines in Castle Age. Around a keep, knights and arbalétriers cost less and hold the map for a long time.",
+  "tags": [
+   "français",
+   "institut royal",
+   "lignée royale",
+   "donjon",
+   "arbalétrier"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "11my4evLHSY",
+  "channel": "Corvinus1",
+  "kind": "tip",
+  "title": "Laisser la place d'un donjon entre ses bâtiments",
+  "context": "Français, âge II-III, mars 2026",
+  "steps": [],
+  "fr": "Dès l'âge II, disposez écuries et champs de tir en laissant un grand vide au milieu : le donjon posé là à l'âge III réduira le coût de toutes les unités produites autour.",
+  "en": "From Feudal onward, lay out stables and archery ranges with a large gap in the middle: the keep dropped there in Castle Age will discount every unit trained around it.",
+  "tags": [
+   "français",
+   "donjon",
+   "placement",
+   "écurie"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "11my4evLHSY",
+  "channel": "Corvinus1",
+  "kind": "counter",
+  "title": "Chevaliers français contre lanciers",
+  "context": "Français, âge II-III, mars 2026",
+  "steps": [
+   "Ajouter des archers à l'âge II, des arbalétriers à l'âge III",
+   "Faire viser les lanciers en priorité par les tireurs",
+   "Attirer les lanciers avec les chevaliers sans les charger",
+   "Charger les autres unités de façon répétée, puis finir quand les lanciers sont morts"
+  ],
+  "fr": "Les chevaliers ne doivent jamais foncer dans les lanciers : ils les attirent pendant que les tireurs les éliminent, puis chargent le reste de l'armée.",
+  "en": "Knights should never plow into spearmen: they bait them while ranged units pick them off, then charge the rest of the army.",
+  "tags": [
+   "français",
+   "chevalier royal",
+   "lancier",
+   "archer",
+   "micro"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "11my4evLHSY",
+  "channel": "Corvinus1",
+  "kind": "reflex",
+  "title": "Arbalétriers sous les flèches : poser le pavois",
+  "context": "Français, âge III, mars 2026",
+  "steps": [],
+  "fr": "Quand des archers ennemis visent vos arbalétriers, activez le pavois : il ajoute 5 d'armure à distance et 1 de portée, et vos tireurs gagnent l'échange.",
+  "en": "When enemy archers target your arbalétriers, activate the pavise: it adds 5 ranged armor and 1 range, and your shooters win the exchange.",
+  "tags": [
+   "français",
+   "arbalétrier",
+   "pavois",
+   "micro"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "11my4evLHSY",
+  "channel": "Corvinus1",
+  "kind": "plan",
+  "title": "Français à l'âge IV : canonniers à main et cavaliers",
+  "context": "Français, âge IV, mars 2026",
+  "steps": [
+   "Passer à l'âge IV avec le Palais rouge",
+   "Produire tout de suite des canonniers à main au rabais : ils n'ont pas besoin des améliorations d'archerie",
+   "Améliorer les cavaliers et en faire une masse devant",
+   "Si l'or manque, prendre les améliorations d'université et revenir aux arbalétriers et archers",
+   "Garder écuries et champs de tir autour du Palais rouge ou d'un donjon",
+   "Ajouter des bombardes françaises contre murs et portes"
+  ],
+  "fr": "À l'arrivée à l'âge IV, améliorer toute l'archerie coûte trop cher. Des canonniers à main bon marché et des cavaliers améliorés donnent une armée forte immédiatement.",
+  "en": "On reaching Imperial, upgrading all ranged units costs too much. Cheap handcannoneers and upgraded horsemen give a strong army right away.",
+  "tags": [
+   "français",
+   "canonnier à main",
+   "cavalier",
+   "palais rouge",
+   "bombarde"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ }
+]

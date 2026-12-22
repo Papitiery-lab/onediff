@@ -1,0 +1,468 @@
+[
+ {
+  "video": "_qYIoSFqBGc",
+  "channel": "Jeando Gaming",
+  "kind": "plan",
+  "title": "Épreuve : Jeanne d'Arc et commerce en masse",
+  "context": "Jeanne d'Arc, mode Épreuve (Crucible), carte des steppes, difficulté Scandaleux, janv. 2026, à jour du patch 17.1",
+  "steps": [
+   "Mettre ses points de l'arbre permanent dans le commerce",
+   "Passer vite à l'âge II avec la Chambre de commerce et rechercher la brouette et les autres améliorations économiques, qui donnent ici des marchands gratuits",
+   "Poser des avant-postes et un deuxième centre-ville avec Jeanne",
+   "Produire des chevaliers, puis des arbalétriers",
+   "Passer à l'âge III avec le Hall de guilde, puis à l'âge IV avec le Palais rouge",
+   "Basculer les marchands sur la nourriture et les villageois sur l'or pour retarder les fermes (depuis le patch 17.1, la ressource des marchands se choisit au marché, et on peut en activer plusieurs)"
+  ],
+  "fr": "Le commerce rend l'or presque inutile à miner et finance chevaliers, arbalétriers et améliorations. Avec Jeanne d'Arc, la difficulté Scandaleux est passée sans grande peine.",
+  "en": "Trade makes mining gold almost unnecessary and pays for knights, crossbowmen and upgrades. With Jeanne d'Arc, this difficulty was cleared without much trouble.",
+  "tags": [
+   "épreuve",
+   "crucible",
+   "jeanne d'arc",
+   "commerce",
+   "chambre de commerce",
+   "chevalier"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "_qYIoSFqBGc",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Épreuve : bonus à prendre avec des arbalétriers",
+  "context": "Jeanne d'Arc, mode Épreuve (Crucible), carte des steppes, difficulté Scandaleux, janv. 2026",
+  "steps": [],
+  "fr": "Avec une armée d'arbalétriers, choisis en priorité le bonus qui leur fait ignorer l'armure : ils tuent alors tout, même le siège. Le bonus de vitesse d'attaque pour toute l'armée vient ensuite.",
+  "en": "With a crossbow army, prioritize the bonus that makes them ignore armor: they then kill everything, even siege. The army-wide attack speed bonus comes next.",
+  "tags": [
+   "épreuve",
+   "crucible",
+   "arbalétrier",
+   "bonus"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "_qYIoSFqBGc",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Épreuve : deux armées, une rapide et une lente",
+  "context": "Jeanne d'Arc, mode Épreuve (Crucible), carte des steppes, difficulté Scandaleux, janv. 2026",
+  "steps": [],
+  "fr": "Laisse les arbalétriers et le siège défendre la base, et envoie seulement Jeanne et les chevaliers nettoyer les camps, prendre les reliques et les coffres. Rentre avant la vague suivante.",
+  "en": "Leave crossbowmen and siege to defend the base, and send only Jeanne and the knights to clear camps and collect relics and treasures. Be back before the next wave.",
+  "tags": [
+   "épreuve",
+   "crucible",
+   "chevalier",
+   "reliques",
+   "défense"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "_qYIoSFqBGc",
+  "channel": "Jeando Gaming",
+  "kind": "reflex",
+  "title": "Épreuve : gisement d'or exposé, le miner en premier",
+  "context": "Jeanne d'Arc, mode Épreuve (Crucible), carte des steppes, difficulté Scandaleux, janv. 2026",
+  "steps": [],
+  "fr": "Quand tu as le choix entre deux gisements, vide d'abord le moins protégé tant que les vagues sont faibles : plus tard, tu ne pourras plus y aller. Garde l'or abrité pour la fin.",
+  "en": "When you can choose between two gold veins, empty the less protected one first while waves are weak: later you will not be able to go there. Save the sheltered gold for the end.",
+  "tags": [
+   "épreuve",
+   "crucible",
+   "or",
+   "villageois"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "_qYIoSFqBGc",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Épreuve : ne pas oublier la forge",
+  "context": "Jeanne d'Arc, mode Épreuve (Crucible), carte des steppes, difficulté Scandaleux, janv. 2026",
+  "steps": [],
+  "fr": "L'argent du commerce pousse à empiler les bâtiments, mais à l'âge IV l'armée ne peut pas rester sans améliorations de forge. Pose une forge tôt, puis une deuxième pour chercher attaque et armure en parallèle.",
+  "en": "Trade income tempts you to stack buildings, but by Imperial the army cannot go without blacksmith upgrades. Build a blacksmith early, then a second one to research attack and armor in parallel.",
+  "tags": [
+   "épreuve",
+   "crucible",
+   "forge",
+   "améliorations"
+  ],
+  "level": "low",
+  "verif": "corrige"
+ },
+ {
+  "video": "_qYIoSFqBGc",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Jeanne d'Arc : consacrer l'atelier de siège",
+  "context": "Jeanne d'Arc, mode Épreuve (Crucible), âges III-IV, janv. 2026",
+  "steps": [],
+  "fr": "La consécration marche aussi sur l'atelier de siège : si tu veux finir la partie avec du siège en masse, pose-la dessus pour payer 25 % moins cher.",
+  "en": "Consecration also works on the siege workshop: if you want to finish with massed siege, place it there to pay 25% less.",
+  "tags": [
+   "jeanne d'arc",
+   "consécration",
+   "siège"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Z1xzxSR3ypo",
+  "channel": "RexRonny",
+  "kind": "plan",
+  "title": "Daimyo Sengoku contre Jeanne d'Arc : bloquer son or puis casser la production",
+  "context": "Daimyo Sengoku contre Jeanne d'Arc, âges II à IV, Dry Arabia, févr. 2026",
+  "steps": [
+   "Ouvrir avec des lanciers, comme contre les Français, et protéger la base avec des avant-postes",
+   "Faire des raids courts sur ses villageois et repartir quand toute l'armée revient",
+   "Ramener des reliques et finir les améliorations de forge pendant qu'elle défend son or",
+   "Quand elle masse des arbalétriers, produire beaucoup de cavaliers et l'encercler",
+   "Après le combat gagné, détruire les bâtiments militaires au siège avant de plonger sur le centre-ville"
+  ],
+  "fr": "Un début raté a été rattrapé avec des échanges rentables et des cavaliers contre les arbalétriers. Une fois l'armée battue, casser d'abord la production empêche Jeanne de revenir.",
+  "en": "A failed start was recovered through efficient trades and horsemen against crossbowmen. Once the army is beaten, breaking production first stops Jeanne from coming back.",
+  "tags": [
+   "daimyo sengoku",
+   "jeanne d'arc",
+   "cavalier",
+   "arbalétrier",
+   "production"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Z1xzxSR3ypo",
+  "channel": "RexRonny",
+  "kind": "reflex",
+  "title": "Jeanne d'Arc sur un combat perdu d'avance : ne pas la nourrir",
+  "context": "Contre Jeanne d'Arc, âges II-III, févr. 2026",
+  "steps": [],
+  "fr": "Chaque petit combat près de Jeanne lui donne de l'expérience. Si tu ne peux pas gagner, retire-toi vite ; si elle est seule, par exemple sur un lieu sacré, saute dessus.",
+  "en": "Every small fight near Jeanne gives her experience. If you cannot win, leave quickly; if she is alone, for example on a sacred site, jump on her.",
+  "tags": [
+   "jeanne d'arc",
+   "expérience",
+   "lieu sacré",
+   "héros"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Z1xzxSR3ypo",
+  "channel": "RexRonny",
+  "kind": "reflex",
+  "title": "Toute l'armée adverse revient défendre : se retirer à temps",
+  "context": "Contre Jeanne d'Arc, âge III, févr. 2026",
+  "steps": [],
+  "fr": "Quand un raid force l'adversaire à rappeler toute son armée, il a déjà réussi : repars sans attendre les arbalétriers et dépense pendant ce temps à la maison.",
+  "en": "When a raid forces the opponent to recall the whole army, it has already worked: leave before the crossbowmen arrive and spend at home in the meantime.",
+  "tags": [
+   "raid",
+   "retraite",
+   "arbalétrier"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "2G9ba5W2PNg",
+  "channel": "Swaggy Professor",
+  "kind": "build",
+  "title": "Ordre du Dragon : cerfs d'abord, puis âge III rapide",
+  "context": "Ordre du Dragon contre Horde d'or ou Tughlaq, âges I à III, déc. 2025 (partiel)",
+  "steps": [
+   "Repérer le troupeau de cerfs proche et y envoyer les cinq premiers villageois",
+   "Pendant ce temps, l'éclaireur ramène les moutons derrière le centre-ville, qui servent de réserve",
+   "Poser la Chapelle d'Aix-la-Chapelle à l'arrière, pour couvrir la nourriture et si possible l'or et le bois",
+   "Protéger l'or avec un avant-poste",
+   "Se rabattre sur les moutons quand les raids commencent",
+   "Passer à l'âge III avec la Cathédrale de Regnitz si quatre reliques sont accessibles"
+  ],
+  "fr": "Les unités et villageois dorés coûtent cher en nourriture, le point faible de la civ. Manger les cerfs avant toute pression garde les moutons à l'abri pour financer l'âge III rapide.",
+  "en": "Gilded units and villagers cost a lot of food, the civ's weak spot. Eating the deer before any pressure keeps the sheep safe to fund the fast Castle Age.",
+  "tags": [
+   "ordre du dragon",
+   "cerfs",
+   "moutons",
+   "chapelle d'aix-la-chapelle",
+   "regnitz",
+   "âge III rapide"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "2G9ba5W2PNg",
+  "channel": "Swaggy Professor",
+  "kind": "plan",
+  "title": "Ordre du Dragon : de l'âge III au Palais de Souabe",
+  "context": "Ordre du Dragon contre Horde d'or, âges III-IV, déc. 2025",
+  "steps": [
+   "Sortir un chevalier doré dès l'âge III pour chasser le harcèlement, puis raider",
+   "Former des prélats et rapporter les reliques, en en gardant un prêt à remplacer celui qui meurt",
+   "Rester à environ quatre chevaliers, les retirer avant qu'ils meurent et les soigner avec les prélats",
+   "Poser des fermes autour de la Chapelle et vendre le trop-plein d'or au marché",
+   "Passer à l'âge IV avec le Palais de Souabe pour rattraper le nombre de villageois",
+   "Améliorer les lansquenets contre des lanciers, garder les chevaliers contre les tireurs, puis bloquer les gros gisements avec des donjons"
+  ],
+  "fr": "Quatre chevaliers dorés soignés suffisent à occuper toute l'armée d'un adversaire en deux centres-villes. Ce temps gagné finance un âge IV pris alors que l'autre est encore à l'âge II.",
+  "en": "Four gilded knights kept healed are enough to tie up the whole army of a two town center opponent. The time gained funds an Imperial Age while the other player is still in Feudal.",
+  "tags": [
+   "ordre du dragon",
+   "chevalier doré",
+   "prélat",
+   "reliques",
+   "palais de souabe",
+   "lansquenet"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "2G9ba5W2PNg",
+  "channel": "Swaggy Professor",
+  "kind": "tip",
+  "title": "Chapelle d'Aix-la-Chapelle : toujours à l'arrière",
+  "context": "Ordre du Dragon ou Saint-Empire romain, âges I-II, déc. 2025",
+  "steps": [],
+  "fr": "Déplace les moutons derrière le centre-ville et pose la Chapelle là, même si elle ne couvre pas l'or. Tes futures fermes seront autour : placées devant, elles tomberaient à la première attaque.",
+  "en": "Move the sheep behind the town center and place the Chapel there, even if it misses the gold. Your future farms go around it: in front, they would fall to the first attack.",
+  "tags": [
+   "ordre du dragon",
+   "saint-empire romain",
+   "chapelle d'aix-la-chapelle",
+   "ferme",
+   "placement"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "2G9ba5W2PNg",
+  "channel": "Swaggy Professor",
+  "kind": "counter",
+  "title": "Ordre du Dragon : survivre à une attaque totale tughlaq à l'âge II",
+  "context": "Ordre du Dragon contre Tughlaq, âges II-III, déc. 2025",
+  "steps": [
+   "Voir la Tour de la Victoire et l'écurie à l'éclaireur, et prendre un peu de pierre pour les meurtrières de l'avant-poste",
+   "Rechercher la brouette pour que les villageois s'abritent plus vite",
+   "Poser une caserne et sortir des lanciers dès que les éléphants apparaissent",
+   "Ramasser les reliques du côté opposé à l'armée adverse",
+   "Faire tirer le centre-ville sur les archers et les lanciers, pas sur les éléphants",
+   "Ajouter deux avant-postes près des fermes et y placer des reliques",
+   "Garder un chevalier en raid sur les villageois adverses et utiliser l'inspiration des prélats pour le combat final"
+  ],
+  "fr": "L'attaque s'essouffle si l'Ordre du Dragon tient : lanciers dorés contre éléphants, avant-postes chargés de reliques et fermes à l'arrière. Un seul chevalier en raid a fait plus de dégâts que toute la plongée adverse.",
+  "en": "The all-in runs dry if the Order of the Dragon holds: gilded spearmen against elephants, outposts filled with relics and farms at the back. A single raiding knight did more damage than the whole enemy dive.",
+  "tags": [
+   "ordre du dragon",
+   "tughlaq",
+   "éléphant",
+   "lancier doré",
+   "reliques",
+   "avant-poste"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "2G9ba5W2PNg",
+  "channel": "Swaggy Professor",
+  "kind": "tip",
+  "title": "Prélats : inspirer une petite armée dorée",
+  "context": "Ordre du Dragon, âges III-IV, déc. 2025, à jour du patch 16.2",
+  "steps": [],
+  "fr": "Recherche l'inspiration militaire des prélats : elle ajoute 10 % de dégâts (15 % avant le patch 16.2) et de l'armure, et touche aussi les unités collées à la cible. L'Ordre du Dragon a peu d'unités, donc un ou deux prélats suffisent à toucher toute l'armée avant le combat.",
+  "en": "Research the prelates' military inspiration: it adds 10% damage (15% before patch 16.2) plus armor, and also reaches units right next to the target. The Order of the Dragon fields few units, so one or two prelates are enough to cover the whole army before a fight.",
+  "tags": [
+   "ordre du dragon",
+   "prélat",
+   "inspiration",
+   "armure"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "2G9ba5W2PNg",
+  "channel": "Swaggy Professor",
+  "kind": "counter",
+  "title": "Ordre du Dragon contre Chinois : raider la transition vers les fermes",
+  "context": "Ordre du Dragon contre Chinois, âges II à IV, déc. 2025",
+  "steps": [
+   "Tuer avec un cavalier doré les éclaireurs qui rapportent les cerfs",
+   "Se défendre avec des avant-postes à springald et des reliques, et replier son économie derrière la base",
+   "Envoyer deux ou trois cavaliers tuer les trébuchets isolés et les villageois près des greniers",
+   "Attaquer quand le Chinois investit son bois dans les fermes et produit peu",
+   "Passer à l'âge IV avec le Palais de Souabe et prendre les gros gisements d'or",
+   "Contre des arbalétriers en masse, remplacer hommes d'armes et couleuvriniers par archers, lanciers et cavaliers"
+  ],
+  "fr": "Les Chinois dominent tant que les éclaireurs rapportent des cerfs, puis marquent un creux au passage aux fermes. Trois cavaliers dorés en raid à ce moment ont renversé une partie presque perdue.",
+  "en": "The Chinese dominate while scouts bring in deer, then dip when they switch to farms. Three gilded horsemen raiding at that moment turned around a nearly lost game.",
+  "tags": [
+   "ordre du dragon",
+   "chinois",
+   "cavalier",
+   "grenier",
+   "raid",
+   "palais de souabe"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "2G9ba5W2PNg",
+  "channel": "Swaggy Professor",
+  "kind": "counter",
+  "title": "Affronter l'Ordre du Dragon : contrer l'unité vue et ne pas lui laisser le temps",
+  "context": "Contre Ordre du Dragon, âges II à IV, déc. 2025",
+  "steps": [
+   "À l'âge II, repérer quel bâtiment militaire il construit et produire l'unité qui le contre",
+   "Attaquer sa nourriture : ses unités et villageois coûtent cher",
+   "Tuer des villageois tôt, chaque perte lui coûte plus qu'à une autre civ",
+   "Conclure ou prendre l'avantage avant l'âge IV : à population égale, ses unités dorées gagnent"
+  ],
+  "fr": "L'Ordre du Dragon a peu d'unités chères, donc faciles à contrer au début, et manque vite de nourriture. Laissé tranquille jusqu'à la population maximale, il devient le plus fort.",
+  "en": "The Order of the Dragon has few, expensive units that are easy to counter early, and it runs short of food quickly. Left alone until maximum population, it becomes the stronger side.",
+  "tags": [
+   "ordre du dragon",
+   "nourriture",
+   "contre",
+   "âge II"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "2G9ba5W2PNg",
+  "channel": "Swaggy Professor",
+  "kind": "reflex",
+  "title": "Trébuchets adverses contre tes avant-postes : cavaliers dessus",
+  "context": "Ordre du Dragon contre Chinois, âge III, déc. 2025",
+  "steps": [],
+  "fr": "Quand l'adversaire sort des trébuchets pour casser tes avant-postes garnis de reliques, garde des cavaliers prêts et tue chaque trébuchet dès que son armée regarde ailleurs. Répare les bâtiments entre deux tirs.",
+  "en": "When the opponent brings trebuchets to break your relic-filled outposts, keep horsemen ready and kill each trebuchet as soon as the army looks elsewhere. Repair buildings between shots.",
+  "tags": [
+   "trébuchet",
+   "cavalier",
+   "avant-poste",
+   "reliques"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "aSQ6UTN4kf0",
+  "channel": "RivtalDM",
+  "kind": "tip",
+  "title": "Âge II : Chapelle d'Aix-la-Chapelle avec au moins 10 villageois",
+  "context": "Ordre du Dragon, âge II, mai 2026",
+  "steps": [],
+  "fr": "La Chapelle donne 15 % de récolte aux villageois autour, sans prélat. Dix villageois dorés suffisent à la rentabiliser, ce qui se tient toute la partie avec dix fermes ; évite-la seulement si l'endroit ne couvre qu'une petite ressource.",
+  "en": "The Chapel gives villagers around it 15% gathering, with no prelate needed. Ten gilded villagers are enough to make it pay, which ten farms can sustain all game; skip it only if the spot covers a single small resource.",
+  "tags": [
+   "ordre du dragon",
+   "chapelle d'aix-la-chapelle",
+   "âge II",
+   "monument"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "aSQ6UTN4kf0",
+  "channel": "RivtalDM",
+  "kind": "plan",
+  "title": "Palais de Meinwerk : seulement pour les hommes d'armes de l'âge II",
+  "context": "Ordre du Dragon, âge II, mai 2026",
+  "steps": [
+   "Choisir le Palais de Meinwerk quand on veut attaquer à l'âge II avec des hommes d'armes dorés",
+   "Prendre sa recherche d'armure exclusive aux hommes d'armes, indispensable à ce plan",
+   "Enchaîner les améliorations de forge à prix réduit",
+   "Dans tous les autres cas, préférer la Chapelle d'Aix-la-Chapelle"
+  ],
+  "fr": "Meinwerk rembourse environ 700 ressources d'améliorations à l'âge II, puis davantage aux âges suivants. Mais la Chapelle rapporte plus, sauf si tu mises tout sur des hommes d'armes précoces.",
+  "en": "Meinwerk saves about 700 resources on Feudal upgrades, then more in later ages. The Chapel still pays more, unless you commit to early men-at-arms.",
+  "tags": [
+   "ordre du dragon",
+   "palais de meinwerk",
+   "homme d'armes",
+   "forge"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "aSQ6UTN4kf0",
+  "channel": "RivtalDM",
+  "kind": "tip",
+  "title": "Âge III : Regnitz à partir de quatre reliques, sinon Burgrave",
+  "context": "Ordre du Dragon, âge III, mai 2026",
+  "steps": [],
+  "fr": "Avec trois reliques ou moins, le Palais du Burgrave rapporte plus, à condition d'y produire de l'infanterie sans arrêt grâce à ses 35 % de réduction. Prends Regnitz si tu contrôles assez la carte pour ramener quatre reliques ou plus.",
+  "en": "With three relics or fewer, the Burgrave Palace pays more, provided you keep producing infantry from it with its 35% discount. Take Regnitz if you control enough of the map to bring home four relics or more.",
+  "tags": [
+   "ordre du dragon",
+   "burgrave",
+   "regnitz",
+   "reliques",
+   "infanterie"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "aSQ6UTN4kf0",
+  "channel": "RivtalDM",
+  "kind": "tip",
+  "title": "Âge IV : Palais de Souabe, sauf près de 100 villageois",
+  "context": "Ordre du Dragon, âge IV, mai 2026",
+  "steps": [],
+  "fr": "Le Palais de Souabe produit des villageois vite et pour presque rien, et remplace aussi ceux perdus dans les raids. Elzbach ne se défend que si tu as déjà une centaine de villageois, l'équivalent de 120 pour une autre civ.",
+  "en": "The Palace of Swabia produces villagers fast and almost for free, and also replaces those lost to raids. Elzbach only makes sense if you already have about 100 villagers, equal to 120 for another civ.",
+  "tags": [
+   "ordre du dragon",
+   "palais de souabe",
+   "elzbach",
+   "villageois",
+   "âge IV"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "aSQ6UTN4kf0",
+  "channel": "RivtalDM",
+  "kind": "counter",
+  "title": "Ordre du Dragon : lanciers et arbalétriers sont ses contres les plus durs",
+  "context": "Pour ou contre Ordre du Dragon, âges II à IV, mai 2026",
+  "steps": [
+   "En jouant l'Ordre du Dragon : répondre à la cavalerie par des lanciers dorés et aux unités en armure par des arbalétriers dorés",
+   "Ne pas attendre autant des archers et des cavaliers dorés, dont le bonus n'est pas doublé",
+   "En jouant contre lui : ne jamais envoyer de cavalerie sur ses lanciers ni d'unités lourdes sur ses arbalétriers"
+  ],
+  "fr": "Les unités dorées ont le double de vie mais pas le double d'attaque. Exception : lanciers et arbalétriers ont un bonus de dégâts doublé, +34 contre la cavalerie pour le lancier au lieu de +17.",
+  "en": "Gilded units have double health but not double attack. The exception: spearmen and crossbowmen get doubled bonus damage, +34 against cavalry for the spearman instead of +17.",
+  "tags": [
+   "ordre du dragon",
+   "lancier doré",
+   "arbalétrier",
+   "cavalerie",
+   "bonus de dégâts"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ }
+]

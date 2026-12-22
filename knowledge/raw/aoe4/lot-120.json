@@ -1,0 +1,308 @@
+[
+ {
+  "video": "H6cQQMaa9nE",
+  "channel": "BeastyqtGaming",
+  "kind": "counter",
+  "title": "Exploiter l'absence d'archers à pied du Jin",
+  "context": "Templiers contre Dynastie Jin, âge II-III, mai 2026",
+  "steps": [
+   "Sortir des sergents à l'âge II : leur contre naturel est l'archer, que le Jin n'a qu'à cheval",
+   "Garder l'avantage au combat, ses archers montés faisant peu de dégâts",
+   "S'il passe aux pagodes de fer ou aux hommes d'armes, répondre par des arbalétriers",
+   "Maintenir la pression jusqu'à l'âge III"
+  ],
+  "fr": "Le Jin n'a pas d'archers à pied, et ses archers montés ne tuent pas les sergents des Templiers. Les faire en nombre l'empêche de trouver une bonne réponse à l'âge II.",
+  "en": "Jin has no foot archers, and its horse archers fail to kill Templar sergeants. Massing them leaves it without a good answer in Feudal.",
+  "tags": [
+   "dynastie jin",
+   "templiers",
+   "sergent",
+   "contre",
+   "âge ii"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "H6cQQMaa9nE",
+  "channel": "BeastyqtGaming",
+  "kind": "counter",
+  "title": "Lanciers et chameaux contre la Dynastie Jin",
+  "context": "Abbassides contre Dynastie Jin, âge II, mai 2026",
+  "steps": [
+   "Produire une masse de lanciers contre les pagodes de fer et les cavaliers",
+   "Ajouter une dizaine de chameaux, qui affaiblissent la cavalerie, archers montés compris",
+   "Rester groupé pour garder l'effet des chameaux sur le combat"
+  ],
+  "fr": "L'archer à pied est la réponse habituelle aux lanciers accompagnés de chameaux. Le Jin n'a que des archers à cheval, eux-mêmes affaiblis par les chameaux.",
+  "en": "Foot archers are the usual answer to spearmen backed by camels. Jin only has horse archers, which are weakened by the camels too.",
+  "tags": [
+   "dynastie jin",
+   "abbassides",
+   "chameau",
+   "lancier",
+   "contre"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "H6cQQMaa9nE",
+  "channel": "BeastyqtGaming",
+  "kind": "counter",
+  "title": "Pillards du désert contre la Dynastie Jin",
+  "context": "Ayyoubides contre Dynastie Jin, âge II-III, mai 2026",
+  "steps": [
+   "Produire uniquement des pillards du désert",
+   "S'en servir contre lanciers, hommes d'armes, cavaliers et cavalerie lourde du Jin",
+   "Continuer même s'il passe aux arbalétriers, contre lesquels ils s'échangent bien"
+  ],
+  "fr": "Sans archers à pied, le Jin n'a presque aucune unité qui batte une masse de pillards du désert. C'est une composition simple et difficile à contrer pour lui.",
+  "en": "Without foot archers, Jin has almost no unit that beats massed desert raiders. It is a simple composition that Jin struggles to counter.",
+  "tags": [
+   "dynastie jin",
+   "ayyoubides",
+   "pillard du désert",
+   "contre"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "H6cQQMaa9nE",
+  "channel": "BeastyqtGaming",
+  "kind": "tip",
+  "title": "Ne pas miser sur les archers montés seuls à l'âge II",
+  "context": "Dynastie Jin contre Templiers, âge II, mai 2026",
+  "steps": [],
+  "fr": "Les archers montés du Jin font trop peu de dégâts pour tuer une infanterie solide à l'âge II. Ne t'engage pas dans un combat long avec eux : garde-les pour gêner la récolte.",
+  "en": "Jin horse archers deal too little damage to kill sturdy infantry in Feudal. Don't commit to a long fight with them: keep them for disrupting gathering.",
+  "tags": [
+   "dynastie jin",
+   "archer monté",
+   "templiers",
+   "âge ii"
+  ],
+  "level": "mid",
+  "verif": "douteux"
+ },
+ {
+  "video": "UZKnLDDS7RA",
+  "channel": "Aussie_Drongo",
+  "kind": "plan",
+  "title": "Âge IV rapide avec forêt de pagodes",
+  "context": "Dynastie Jin contre Rus, âge I-IV, Four Lakes, mai 2026, à jour du patch 17.1",
+  "steps": [
+   "Ouvrir avec cinq bateaux de pêche et rester économe en villageois montés",
+   "Bâtir la pagode fleurie et poser le jardin sur l'or pour préparer l'âge III",
+   "Lancer le pavillon du dragon vers 8 minutes et former un émissaire (il n'est plus gratuit) à envoyer au poste de commerce",
+   "Poser plusieurs écuries et une prairie pour tenir avec cavalerie et archers montés",
+   "Lancer la forêt de pagodes vers 13 minutes, devant la base",
+   "Y mettre trois moines et se battre à côté"
+  ],
+  "fr": "Sur une carte d'eau peu contestée, la pêche et les États tributaires financent un âge IV vers 13 minutes. La forêt de pagodes placée devant la base gêne ensuite chaque attaque.",
+  "en": "On a map with uncontested water, fishing and tributary states fund an Imperial Age at around 13 minutes. A Pagoda Forest placed in front of the base then hampers every attack.",
+  "tags": [
+   "dynastie jin",
+   "forêt de pagodes",
+   "pêche",
+   "rus",
+   "âge iv"
+  ],
+  "level": "high",
+  "verif": "corrige"
+ },
+ {
+  "video": "UZKnLDDS7RA",
+  "channel": "Aussie_Drongo",
+  "kind": "counter",
+  "title": "Jouer autour de la conversion de la forêt de pagodes",
+  "context": "Rus contre Dynastie Jin, âge IV, mai 2026",
+  "steps": [
+   "Envoyer un éclaireur avec l'armée pour repérer la forêt de pagodes",
+   "Avancer puis reculer pour pousser l'adversaire à utiliser la conversion",
+   "Sortir de la zone dès qu'elle se lance, avant le dernier cercle",
+   "Attaquer juste après : son temps de recharge est très long"
+  ],
+  "fr": "La conversion part en cercles successifs : on peut en sortir si l'on réagit au premier. Une fois utilisée, l'attaquant a une longue fenêtre pour pousser.",
+  "en": "The conversion goes off in successive rings, so you can leave if you react to the first one. Once used, the attacker has a long window to push.",
+  "tags": [
+   "dynastie jin",
+   "forêt de pagodes",
+   "conversion",
+   "rus",
+   "contre"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "UZKnLDDS7RA",
+  "channel": "Aussie_Drongo",
+  "kind": "plan",
+  "title": "Provoquer un échange de bases puis revenir défendre",
+  "context": "Dynastie Jin contre Rus, âge IV, mai 2026",
+  "steps": [
+   "Quand l'ennemi assiège la base, envoyer la cavalerie détruire un de ses monuments",
+   "Le laisser s'acharner sur les monuments de la base",
+   "Produire Eruptors (canonniers à main) et nids d'abeilles derrière lui",
+   "Revenir avec la cavalerie et enfermer son armée entre les deux groupes"
+  ],
+  "fr": "Il ne s'agit pas de raser tous les monuments adverses, mais de pousser l'ennemi à s'engager trop loin. Son armée, occupée à détruire des bâtiments, se fait tuer par les Eruptors et les nids d'abeilles.",
+  "en": "The goal is not to raze every enemy landmark, but to make the opponent overcommit. Their army, busy destroying buildings, gets killed by eruptors and nests of bees.",
+  "tags": [
+   "dynastie jin",
+   "échange de bases",
+   "eruptor",
+   "nid d'abeilles",
+   "rus"
+  ],
+  "level": "high",
+  "verif": "corrige"
+ },
+ {
+  "video": "UZKnLDDS7RA",
+  "channel": "Aussie_Drongo",
+  "kind": "counter",
+  "title": "Contre les streltsy : cavaliers et Eruptors",
+  "context": "Dynastie Jin contre Rus, âge IV, mai 2026",
+  "steps": [
+   "Prendre l'amélioration de l'université qui donne 25 % de vie à la cavalerie et à l'infanterie de mêlée",
+   "Améliorer les cavaliers jusqu'au niveau d'élite",
+   "Lancer les cavaliers sur les streltsy pendant que les Eruptors (canonniers à main) tirent",
+   "Abattre la tour Spasskaïa avec des bombardes avant de contre-attaquer"
+  ],
+  "fr": "Les cavaliers d'élite occupent les streltsy pendant que les Eruptors les achèvent. Une fois la tour Spasskaïa détruite, la voie est libre pour finir la partie.",
+  "en": "Elite horsemen tie up the streltsy while eruptors finish them. Once the Spasskaya Tower is down, the way is clear to end the game.",
+  "tags": [
+   "dynastie jin",
+   "streltsy",
+   "cavalier",
+   "eruptor",
+   "rus"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "UZKnLDDS7RA",
+  "channel": "Aussie_Drongo",
+  "kind": "reflex",
+  "title": "État tributaire en construction ou sans défense : l'attaquer",
+  "context": "Contre Dynastie Jin, âge III, mai 2026",
+  "steps": [],
+  "fr": "Un émissaire qui établit un tribut reste exposé un moment : tue-le si tu passes par là. Une fois l'État tributaire détruit, ses paysans et ses fermes disparaissent avec lui.",
+  "en": "An emissary setting up a tribute is exposed for a moment: kill it if you are nearby. Once the tributary state is destroyed, its peasants and farms disappear with it.",
+  "tags": [
+   "dynastie jin",
+   "émissaire",
+   "état tributaire",
+   "raid"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "UZKnLDDS7RA",
+  "channel": "Aussie_Drongo",
+  "kind": "tip",
+  "title": "Défendre ses reliques avant de défier l'ennemi",
+  "context": "Général, âge IV, mai 2026",
+  "steps": [],
+  "fr": "Un monastère posé à l'avant de la base se fait voler ses reliques dès que l'armée s'éloigne. Place-le derrière tes défenses, ou garde des troupes à côté.",
+  "en": "A monastery at the front of your base loses its relics as soon as your army moves away. Put it behind your defenses, or keep troops next to it.",
+  "tags": [
+   "dynastie jin",
+   "relique",
+   "monastère",
+   "défense"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Jv2UUrHbTLc",
+  "channel": "Jeando Gaming",
+  "kind": "plan",
+  "title": "Timing de cavalerie lourde avec les chevaux des prairies",
+  "context": "Dynastie Jin contre Dynastie Jin, âge II, mai 2026 (partiel)",
+  "steps": [
+   "Mettre des villageois à l'or très tôt et passer vite à l'âge II avec le grand pâturage (Great Pasture)",
+   "Produire une pagode de fer tout de suite et poser la prairie sans l'oublier",
+   "Dépenser les chevaux pour sortir des pagodes de fer immédiates au moment du combat",
+   "Empêcher l'adversaire de sortir prendre la carte",
+   "Faire des dégâts à l'économie avant que ses propres chevaux ne s'accumulent"
+  ],
+  "fr": "Dépenser les chevaux donne plus d'unités tout de suite, mais l'adversaire qui les garde aura une cavalerie plus résistante. Cette attaque doit donc faire des dégâts rapidement, sinon elle se retourne contre toi.",
+  "en": "Spending horses gives more units right away, but an opponent who keeps them will have tougher cavalry. This attack must do damage quickly or it turns against you.",
+  "tags": [
+   "dynastie jin",
+   "prairie",
+   "pagode de fer",
+   "timing",
+   "miroir"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "Jv2UUrHbTLc",
+  "channel": "Jeando Gaming",
+  "kind": "counter",
+  "title": "Miroir Jin : garder ses chevaux face à l'agression",
+  "context": "Dynastie Jin contre Dynastie Jin, âge II, mai 2026",
+  "steps": [
+   "Produire surtout des villageois montés et protéger l'or",
+   "Laisser les chevaux dans les prairies pour le bonus de points de vie",
+   "Tenir sur la défensive tant que l'agresseur a plus d'unités",
+   "Engager le combat une fois le bonus accumulé, puis viser son or"
+  ],
+  "fr": "Dans ce miroir, le joueur qui a gardé ses chevaux avait 20 points de vie de plus par cavalier lourd. Il a tenu les premières attaques, puis gagné les combats et la partie.",
+  "en": "In this mirror, the player who kept the horses had 20 extra HP per heavy cavalry unit. They held the first attacks, then won the fights and the game.",
+  "tags": [
+   "dynastie jin",
+   "miroir",
+   "prairie",
+   "pagode de fer",
+   "défense"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Jv2UUrHbTLc",
+  "channel": "Jeando Gaming",
+  "kind": "reflex",
+  "title": "Un villageois monté isolé : le tuer en priorité",
+  "context": "Contre Dynastie Jin, âge II, mai 2026",
+  "steps": [],
+  "fr": "Un villageois monté coûte cher et demande 35 secondes de production. En tuer un ou deux freine nettement le Jin : vise-les avant tout le reste lors d'un raid.",
+  "en": "A mounted villager is expensive and takes 35 seconds to train. Killing one or two clearly slows Jin down: target them first when raiding.",
+  "tags": [
+   "dynastie jin",
+   "villageois monté",
+   "raid",
+   "économie"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "Jv2UUrHbTLc",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Aller sur les cerfs dès le début",
+  "context": "Dynastie Jin, âge I-II, mai 2026",
+  "steps": [],
+  "fr": "Le Jin récolte la chasse plus facilement que d'autres civilisations. Envoie des villageois sur les cerfs dès le début et prends vite l'amélioration de chasse, sinon la nourriture manque pour les pagodes de fer.",
+  "en": "Jin gathers hunted food more easily than other civilizations. Send villagers to deer early and take the hunting upgrade quickly, or you will run short of food for iron pagodas.",
+  "tags": [
+   "dynastie jin",
+   "chasse",
+   "cerfs",
+   "nourriture"
+  ],
+  "level": "low",
+  "verif": "ok"
+ }
+]

@@ -1,0 +1,733 @@
+[
+ {
+  "video": "BOhfav1rgoE",
+  "channel": "TEAMTRIANGLE",
+  "kind": "build",
+  "title": "Chinois : Académie impériale puis masse d'archers et cavaliers",
+  "context": "Chinois, âge I-II, janv. 2026",
+  "steps": [
+   "Moulin près des moutons, sous la protection du forum mais à quelques cases de lui ; 2 villageois à l'or, les autres sur les moutons",
+   "À 400 nourriture et 200 or, construire l'Académie impériale avec 3 villageois, de façon à couvrir le moulin et le futur camp de bûcherons",
+   "Pendant le passage d'âge, laisser 8 villageois à la nourriture et envoyer ceux de l'or au bois ; les 3 bâtisseurs suivent, pour environ 8 au bois",
+   "Avec 100 de bois, camp de bûcherons et maison, puis remettre le point de ralliement sur la nourriture",
+   "Premier fonctionnaire impérial : déposer les taxes puis superviser le moulin ; deuxième : taxes puis camp de bûcherons ; un autre supervise l'écurie et le dernier collecte les taxes",
+   "Monter à 14-15 villageois à la nourriture, puis renforcer le bois",
+   "Rechercher Horticulture, puis Double hache, puis Brouette et Examens impériaux au fil de l'or des taxes",
+   "Ajouter un camp de tir à l'arc et y déplacer la supervision : les archers passent avant les cavaliers",
+   "Poser la forge, prendre les améliorations d'attaque et d'armure, et attaquer avant la 9e minute"
+  ],
+  "fr": "Ouverture chinoise simplifiée : tout l'or vient des taxes, les fonctionnaires supervisent moulin et bois, puis le camp de tir à l'arc. Le but est de noyer l'adversaire sous les archers accompagnés de cavaliers dès l'âge II.",
+  "en": "Simplified Chinese opener: all gold comes from taxes, officials supervise mill and wood, then the archery range. The goal is to flood the opponent with archers backed by horsemen in the Feudal Age.",
+  "tags": [
+   "chinois",
+   "académie impériale",
+   "fonctionnaire impérial",
+   "archer",
+   "taxes"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "BOhfav1rgoE",
+  "channel": "TEAMTRIANGLE",
+  "kind": "plan",
+  "title": "Chinois : cerfs sécurisés par un village et une tour",
+  "context": "Chinois, âge II, janv. 2026",
+  "steps": [
+   "Quand les moutons s'épuisent, envoyer 9 à 13 villageois d'un coup sur les cerfs",
+   "Emmener un fonctionnaire impérial pour superviser le nouveau moulin",
+   "Construire sur place un village (8 places) et une tour (5 places) pour abriter les villageois",
+   "Rechercher Techniques de survie avec l'or suivant",
+   "Garder l'armée de ce côté de la carte"
+  ],
+  "fr": "Plutôt que les éclaireurs professionnels, plus exigeants à gérer, les Chinois peuvent déplacer tout le groupe de nourriture sur les cerfs. Le village et la tour abritent les villageois et tout se défend au même endroit.",
+  "en": "Instead of professional scouts, which need more control, the Chinese can move the whole food group onto deer. The village and tower shelter the villagers and everything is defended in one place.",
+  "tags": [
+   "chinois",
+   "cerf",
+   "village",
+   "techniques de survie"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "BOhfav1rgoE",
+  "channel": "TEAMTRIANGLE",
+  "kind": "counter",
+  "title": "Chinois contre les civs à chevaliers de l'âge II",
+  "context": "Chinois contre Français, Rus, Jeanne d'Arc ou Mongols, âge II, janv. 2026",
+  "steps": [
+   "Ouvrir par une caserne au lieu d'une écurie et placer des lanciers sur le bois et la nourriture",
+   "Ajouter une écurie, pas un camp de tir à l'arc : la composition est lanciers et cavaliers",
+   "Superviser en permanence l'un des deux bâtiments, selon l'unité qui manque",
+   "Mettre moins de villageois au bois et plus à la nourriture",
+   "Protéger les points de nourriture avec des murs, des avant-postes et quelques lanciers",
+   "S'il ajoute des archers, envoyer les cavaliers sur les archers et les lanciers sur les chevaliers"
+  ],
+  "fr": "Face aux chevaliers précoces, la masse d'archers chinoise ne marche pas. Passe aux lanciers et cavaliers produits sans arrêt, avec des tours et des murs autour de la nourriture.",
+  "en": "Against early knights the Chinese archer mass does not work. Switch to nonstop spearmen and horsemen, with towers and walls around the food.",
+  "tags": [
+   "chinois",
+   "chevalier",
+   "lancier",
+   "cavalier",
+   "français"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "BOhfav1rgoE",
+  "channel": "TEAMTRIANGLE",
+  "kind": "tip",
+  "title": "Chinois : placer le moulin et l'Académie impériale",
+  "context": "Chinois, âge I-II, janv. 2026, à jour du patch 17.1",
+  "steps": [],
+  "fr": "Laisse quelques cases entre le moulin et le forum, sinon les villageois déposent au forum et tu perds le bonus de ressources du moulin supervisé. Place l'Académie impériale pour couvrir le moulin et le camp de bûcherons ; la mine est un bonus secondaire.",
+  "en": "Leave a few tiles between the mill and the town center, otherwise villagers drop off at the town center and you lose the resource bonus of the supervised mill. Place the Imperial Academy to cover the mill and lumber camp; the mining camp is only a bonus.",
+  "tags": [
+   "chinois",
+   "académie impériale",
+   "taxes",
+   "moulin"
+  ],
+  "level": "low",
+  "verif": "corrige"
+ },
+ {
+  "video": "BOhfav1rgoE",
+  "channel": "TEAMTRIANGLE",
+  "kind": "tip",
+  "title": "Chinois : déplacer le fonctionnaire avec les villageois",
+  "context": "Chinois, âge II, janv. 2026",
+  "steps": [],
+  "fr": "Quand tu refais un camp ou un moulin, le fonctionnaire ne suit pas tout seul. Sélectionne villageois et fonctionnaire ensemble, pose le bâtiment, puis passe au fonctionnaire avec Tab pour lui ordonner de superviser. Évite deux camps côte à côte, dont un non supervisé.",
+  "en": "When you rebuild a camp or mill, the official does not follow by itself. Select villagers and official together, place the building, then Tab to the official and order the supervision. Avoid two adjacent camps with one unsupervised.",
+  "tags": [
+   "chinois",
+   "fonctionnaire impérial",
+   "supervision",
+   "raccourci"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "BOhfav1rgoE",
+  "channel": "TEAMTRIANGLE",
+  "kind": "reflex",
+  "title": "Chinois : l'adversaire tente l'âge III, tu plonges",
+  "context": "Chinois, âge II, janv. 2026",
+  "steps": [],
+  "fr": "Quand tu vois l'adversaire construire son monument dans sa base, il a coupé sa production : c'est le moment d'attaquer. S'il reste à l'âge II, tu peux au contraire passer l'âge III quand tu veux grâce à l'or des taxes.",
+  "en": "When you see the opponent building the landmark in base, production has been cut: that is the time to attack. If the opponent stays in Feudal, you can go Castle whenever you like thanks to tax gold.",
+  "tags": [
+   "chinois",
+   "âge iii",
+   "timing",
+   "agression"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "BOhfav1rgoE",
+  "channel": "TEAMTRIANGLE",
+  "kind": "plan",
+  "title": "Chinois : all-in à l'âge II ou bascule à l'âge III",
+  "context": "Chinois, âge II-III, janv. 2026",
+  "steps": [
+   "All-in : rechercher l'ingénierie de siège, ajouter des camps de tir à l'arc et pousser avec des béliers",
+   "Si le combat dure, couper brièvement la production pour la barbacane de la dynastie Song (400 nourriture, 200 or) et la poser sur le sanglier ou les cerfs",
+   "Pour passer l'âge III, déplacer les villageois du bois vers la nourriture et l'or",
+   "Construire le Palais impérial à l'avant de la base : sa vision et sa capacité montrent les villageois ennemis",
+   "Avec deux écuries dont une supervisée, produire des lanciers montés sans arrêt et raider"
+  ],
+  "fr": "Une fois l'armée lancée, choisis entre béliers et passage d'âge. La barbacane Song protège la nourriture et accélère de 33 % la production de villageois, et le Palais impérial guide les raids de cavalerie lourde.",
+  "en": "Once the army is rolling, choose between rams and aging up. The Song barbican protects food and speeds villager production by 33%, and the Imperial Palace guides heavy cavalry raids.",
+  "tags": [
+   "chinois",
+   "dynastie song",
+   "barbacane",
+   "palais impérial",
+   "bélier"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "YFuPkOpH2ic",
+  "channel": "Jeando Gaming",
+  "kind": "plan",
+  "title": "Chinois en miroir : éclaireurs professionnels et contrôle de la carte",
+  "context": "Chinois contre Chinois, âge II-III, mars 2026",
+  "steps": [
+   "Placer l'Académie impériale pour couvrir l'or, le bois et le moulin, puis collecter les taxes avec les fonctionnaires",
+   "Poser l'écurie dès l'âge II et rapporter le gibier de toute la carte avec des éclaireurs",
+   "Superviser le moulin et prendre Horticulture tôt",
+   "Protéger la récolte avec des lanciers, puis des archers",
+   "Refaire des éclaireurs pour garder la cadence",
+   "Passer l'âge III dès que possible, puis ajouter de la cavalerie lourde et une forge"
+  ],
+  "fr": "En miroir chinois, les éclaireurs professionnels donnent une avance de ressources nette. Celui qui les prend finit avec plus de nourriture et peut échanger ses unités en boucle.",
+  "en": "In the Chinese mirror, professional scouts give a clear resource lead. Whoever takes them ends up with more food and can keep trading units.",
+  "tags": [
+   "chinois",
+   "éclaireurs professionnels",
+   "miroir",
+   "taxes"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "YFuPkOpH2ic",
+  "channel": "Jeando Gaming",
+  "kind": "reflex",
+  "title": "Miroir chinois : il ne ramène pas le gibier, prends toute la carte",
+  "context": "Chinois contre Chinois, âge II, mars 2026",
+  "steps": [],
+  "fr": "Si l'adversaire chinois pose une barbacane tôt sans prendre les éclaireurs professionnels, envoie les tiens sur tous les gibiers de la carte. Il manquera de nourriture plus tard.",
+  "en": "If the Chinese opponent drops an early barbican without taking professional scouts, send yours to every deer pack on the map. The opponent will run short of food later.",
+  "tags": [
+   "chinois",
+   "éclaireurs professionnels",
+   "barbacane",
+   "gibier"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "YFuPkOpH2ic",
+  "channel": "Jeando Gaming",
+  "kind": "plan",
+  "title": "Finir un Chinois à court de nourriture",
+  "context": "Chinois contre Chinois, âge III, mars 2026",
+  "steps": [
+   "Repérer ses dernières sources de nourriture et y envoyer archers et cavalerie lourde",
+   "Éliminer d'abord les lanciers pour libérer ta cavalerie lourde",
+   "Prendre reliques et lieux sacrés avec les moines pendant qu'il défend",
+   "Ajouter des nids d'abeilles pour les gros combats",
+   "Finir avec des béliers sur la barbacane et la base, pendant que la cavalerie lourde raide les fermes"
+  ],
+  "fr": "À long terme, l'adversaire à la barbacane a plus de villageois : il faut le frapper sur la nourriture. Une fois la carte prise, les béliers et la cavalerie dans les fermes terminent la partie.",
+  "en": "In the long run the barbican opponent has more villagers, so hit the food. Once the map is yours, rams plus cavalry in the farms end the game.",
+  "tags": [
+   "chinois",
+   "nid d'abeilles",
+   "bélier",
+   "cavalerie lourde",
+   "nourriture"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "M961c97ctU4",
+  "channel": "Valdy",
+  "kind": "build",
+  "title": "Saint-Empire : ouverture Palais de Meinwerk",
+  "context": "Saint-Empire romain germanique contre Ayyoubides, âge I-II, mars 2026",
+  "steps": [
+   "3 villageois sur la nourriture, 3 à l'or ; le prélat inspire une fois ceux de l'or puis revient aux moutons",
+   "Rallier le forum sur les moutons",
+   "Vers 2:10-2:15, construire le Palais de Meinwerk avec les 3 villageois de l'or",
+   "Envoyer 7 villageois au bois, puis 5 vers les cerfs avec une tour pour les abriter, le reste aux moutons",
+   "Laisser 3 villageois inspirés à la nourriture sous le forum : ils suffisent pour produire des villageois sans arrêt",
+   "Arriver à l'âge II vers 4:00 et poser caserne et camp de tir à l'arc",
+   "L'or sert ensuite à un second prélat, aux améliorations d'unités, puis à Techniques de survie, Double hache et Brouette"
+  ],
+  "fr": "Ouverture d'agression du Saint-Empire : âge II vers 4 minutes avec Meinwerk, cerfs protégés par une tour, puis caserne et camp de tir à l'arc. La même base sert contre un âge III rapide et contre un jeu d'âge II.",
+  "en": "Aggressive Holy Roman Empire opener: Feudal around 4 minutes with Meinwerk, deer guarded by a tower, then barracks and archery range. The same base works against a fast castle and a feudal game.",
+  "tags": [
+   "saint-empire",
+   "palais de meinwerk",
+   "prélat",
+   "cerf",
+   "inspiration"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "M961c97ctU4",
+  "channel": "Valdy",
+  "kind": "counter",
+  "title": "Saint-Empire contre un passage rapide à l'âge III",
+  "context": "Saint-Empire romain germanique contre Ayyoubides, âge II-III, mars 2026",
+  "steps": [
+   "Dès l'âge II, caserne et camp de tir à l'arc : lanciers et archers, pas d'hommes d'armes",
+   "Aller et venir sur son or pour lui faire perdre du temps de récolte et l'obliger à produire des unités",
+   "Ne pas chercher à empêcher son âge III : le but est qu'il n'ait pas de production gratuite",
+   "À l'apparition des ghulams, mettre environ 12 villageois à l'or et passer l'âge III, vers 10 minutes",
+   "Poser deux écuries et jouer chevaliers, lanciers et archers"
+  ],
+  "fr": "On n'empêche pas toujours l'âge III rapide, surtout avec de l'or à l'arrière. La pression lanciers et archers ralentit son économie, puis tu suis à l'âge III avec des chevaliers pour battre les ghulams.",
+  "en": "You cannot always stop a fast castle, especially with back gold. Spearman and archer pressure slows the economy, then you follow into Castle with knights to beat ghulams.",
+  "tags": [
+   "saint-empire",
+   "ayyoubides",
+   "âge iii rapide",
+   "lancier",
+   "archer",
+   "ghulam"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "M961c97ctU4",
+  "channel": "Valdy",
+  "kind": "counter",
+  "title": "Saint-Empire contre archers et cavaliers à l'âge II",
+  "context": "Saint-Empire romain germanique contre Ayyoubides, âge II, mars 2026",
+  "steps": [
+   "Éclairer sa base : un camp de tir à l'arc annonce un jeu d'âge II",
+   "Remplacer les lanciers par des hommes d'armes, avec des archers et seulement quelques lanciers",
+   "Prendre très tôt +1 attaque à distance",
+   "En combat, avancer les hommes d'armes en attaque-déplacement et concentrer les archers sur les archers ennemis",
+   "Garder les lanciers derrière et ne les avancer que si les cavaliers chargent",
+   "Ajouter une seconde caserne et un second camp de tir à l'arc"
+  ],
+  "fr": "Contre archers et cavaliers, les hommes d'armes rapides du Saint-Empire encaissent pendant que tes archers améliorés tuent les siens. Les lanciers seuls se font battre par les archers.",
+  "en": "Against archers and horsemen, fast Holy Roman Empire men-at-arms soak damage while your upgraded archers kill theirs. Spearmen alone lose to archers.",
+  "tags": [
+   "saint-empire",
+   "homme d'armes",
+   "archer",
+   "cavalier",
+   "forge"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "M961c97ctU4",
+  "channel": "Valdy",
+  "kind": "plan",
+  "title": "Saint-Empire : chevaliers, lanciers et archers à l'âge III",
+  "context": "Saint-Empire romain germanique, âge III, mars 2026",
+  "steps": [
+   "Utiliser les archers contre lanciers, arbalétriers et unités légères, les lanciers contre la cavalerie, les chevaliers contre les unités lourdes",
+   "Garder lanciers et archers en défense chez toi et raider avec les chevaliers",
+   "Quand son armée part défendre un raid, attaquer l'autre flanc ou la prendre en étau",
+   "Après un gros combat gagné, prendre les lieux sacrés, rechercher Guerriers inspirés et avancer les prélats",
+   "Finir avec des béliers"
+  ],
+  "fr": "Cette composition répond à presque tout sans unités lentes. La cavalerie attire l'armée ennemie pendant que le reste défend, puis tout se regroupe pour le combat décisif.",
+  "en": "This composition answers almost everything without slow units. The cavalry draws the enemy army while the rest defends, then everything regroups for the decisive fight.",
+  "tags": [
+   "saint-empire",
+   "chevalier",
+   "lancier",
+   "archer",
+   "raid"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "M961c97ctU4",
+  "channel": "Valdy",
+  "kind": "tip",
+  "title": "Saint-Empire : Meinwerk ou Chapelle d'Aix-la-Chapelle",
+  "context": "Saint-Empire romain germanique, âge I-II, mars 2026",
+  "steps": [],
+  "fr": "Prends la Chapelle d'Aix-la-Chapelle si tu vises un âge III rapide, surtout contre un second forum. Prends le Palais de Meinwerk pour te battre à l'âge II ou gêner un passage d'âge : améliorations rapides et uniques pour tes unités.",
+  "en": "Take the Aachen Chapel if you aim for a fast castle, especially against a second town center. Take Meinwerk Palace to fight in Feudal or disrupt an age-up: fast and unique unit upgrades.",
+  "tags": [
+   "saint-empire",
+   "palais de meinwerk",
+   "chapelle d'aix-la-chapelle",
+   "monument"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "M961c97ctU4",
+  "channel": "Valdy",
+  "kind": "tip",
+  "title": "Saint-Empire : la cathédrale de Regnitz même avec une relique",
+  "context": "Saint-Empire romain germanique, âge III, mars 2026",
+  "steps": [],
+  "fr": "La cathédrale de Regnitz brille avec trois reliques ou plus, mais elle reste utile avec une ou deux. Elle permet de produire tout de suite d'autres prélats et d'inspirer plus de villageois, sans construire de monastère.",
+  "en": "Regnitz Cathedral shines with three or more relics, but stays useful with one or two. It lets you produce more prelates right away and inspire more villagers without building a monastery.",
+  "tags": [
+   "saint-empire",
+   "cathédrale de regnitz",
+   "prélat",
+   "relique"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "M961c97ctU4",
+  "channel": "Valdy",
+  "kind": "tip",
+  "title": "Saint-Empire : reliques dans les avant-postes",
+  "context": "Saint-Empire romain germanique, âge III, mars 2026",
+  "steps": [],
+  "fr": "Une relique rapporte le même or dans une tour, un donjon ou un monastère. Dans un avant-poste avancé, elle ajoute vision et dégâts et aide à tenir une zone de récolte.",
+  "en": "A relic gives the same gold in a tower, keep or monastery. In a forward outpost it adds vision and damage and helps hold a gathering area.",
+  "tags": [
+   "saint-empire",
+   "relique",
+   "avant-poste",
+   "or"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "M961c97ctU4",
+  "channel": "Valdy",
+  "kind": "reflex",
+  "title": "Compter les cerfs dans le brouillard pour trouver les villageois",
+  "context": "Général, mars 2026",
+  "steps": [],
+  "fr": "Si un troupeau de cerfs vu plus tôt a perdu des bêtes, des villageois y travaillent. Envoie ta cavalerie dessus.",
+  "en": "If a deer pack you saw earlier has lost animals, villagers are working there. Send your cavalry.",
+  "tags": [
+   "raid",
+   "cerf",
+   "éclairage",
+   "cavalerie"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "M961c97ctU4",
+  "channel": "Valdy",
+  "kind": "tip",
+  "title": "Ne pas passer l'âge III par réflexe",
+  "context": "Saint-Empire romain germanique, âge II, mars 2026",
+  "steps": [],
+  "fr": "Tant que ton agression de l'âge II donne de bons échanges, continue : ajoute des bâtiments de production, prends la nourriture de la carte et bloque son or. Changer de plan n'est utile que si ça ne marche plus.",
+  "en": "As long as your feudal aggression trades well, keep going: add production, take map food and block the gold. Changing plan only helps when it stops working.",
+  "tags": [
+   "saint-empire",
+   "agression",
+   "contrôle de la carte"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "M961c97ctU4",
+  "channel": "Valdy",
+  "kind": "reflex",
+  "title": "Soins ennemis à l'âge II : tuer ou se retirer",
+  "context": "Saint-Empire romain germanique contre Ayyoubides, âge II, mars 2026",
+  "steps": [],
+  "fr": "Si l'adversaire a un derviche qui soigne dès l'âge II, les longs échanges te désavantagent. N'engage que si tu peux tuer des unités tout de suite, sinon recule et attends plus d'archers.",
+  "en": "If the opponent has a dervish healing in Feudal, long skirmishes cost you. Only engage if you can kill units right away, otherwise back off and wait for more archers.",
+  "tags": [
+   "ayyoubides",
+   "derviche",
+   "soin",
+   "archer"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "VetsrjJT-cI",
+  "channel": "Corvinus1",
+  "kind": "plan",
+  "title": "Saint-Empire : fermes autour de la chapelle puis âge IV rapide",
+  "context": "Saint-Empire romain germanique contre Maliens, âge II-IV, mars 2026",
+  "steps": [
+   "Après la Chapelle d'Aix-la-Chapelle, envoyer des villageois au bois pour une tour et des fermes dans le rayon de la chapelle",
+   "Mettre quelques villageois à la pierre pour les tours",
+   "Passer l'âge III avec la cathédrale de Regnitz, à quelques cases de la chapelle, et l'entourer aussi de fermes",
+   "Pendant le passage, envoyer les prélats vers les reliques",
+   "Placer les reliques dans des tours améliorées avec espringale et fortification",
+   "Envoyer des villageois sur les cerfs pour accélérer, puis passer l'âge IV vers 12:25"
+  ],
+  "fr": "Contre un adversaire qui développe son économie, sécurise ta nourriture avec des fermes inspirées sous le forum. L'âge III arrive un peu plus tard, mais l'âge IV vient très tôt.",
+  "en": "Against an opponent who booms, secure your food with inspired farms near the town center. Castle comes slightly later, but Imperial arrives very early.",
+  "tags": [
+   "saint-empire",
+   "ferme",
+   "chapelle d'aix-la-chapelle",
+   "cathédrale de regnitz",
+   "âge iv"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "VetsrjJT-cI",
+  "channel": "Corvinus1",
+  "kind": "counter",
+  "title": "Saint-Empire contre l'économie de vaches malienne",
+  "context": "Saint-Empire romain germanique contre Maliens, âge III-IV, mars 2026",
+  "steps": [
+   "Constater tôt l'absence d'écurie et le développement économique, puis jouer fermes et reliques",
+   "Contre les sofas, commencer par des lanciers puis ajouter des chevaliers",
+   "Tenir avec des tours à relique et un emplacement de canon",
+   "À l'âge IV, ajouter couleuvriniers, hommes d'armes et lansquenets",
+   "Occuper son armée au front et envoyer deux couleuvriniers sur sa mine d'or"
+  ],
+  "fr": "Les Maliens qui empilent les vaches laissent le temps de prendre toutes les reliques. À l'âge IV, tours à canon et couleuvriniers tiennent le front pendant qu'un petit groupe tue les villageois à l'or.",
+  "en": "Malians stacking cattle leave you time to take all the relics. In Imperial, cannon towers and handcannoneers hold the front while a tiny group kills the gold villagers.",
+  "tags": [
+   "saint-empire",
+   "maliens",
+   "sofa",
+   "couleuvrinier",
+   "raid"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "VetsrjJT-cI",
+  "channel": "Corvinus1",
+  "kind": "tip",
+  "title": "Saint-Empire : une relique renforce le bâtiment qui l'abrite",
+  "context": "Saint-Empire romain germanique, âge III-IV, mars 2026",
+  "steps": [],
+  "fr": "Une relique dans une tour augmente sa portée et ses dégâts en plus de l'or. Sur une carte d'eau, une relique dans un port accélère l'attaque des navires.",
+  "en": "A relic in a tower increases its range and damage on top of the gold. On water maps, a relic in a dock speeds up ship attacks.",
+  "tags": [
+   "saint-empire",
+   "relique",
+   "tour",
+   "port"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "VetsrjJT-cI",
+  "channel": "Corvinus1",
+  "kind": "tip",
+  "title": "Saint-Empire : prélats dans Regnitz et les monastères",
+  "context": "Saint-Empire romain germanique, âge III-IV, mars 2026",
+  "steps": [],
+  "fr": "La cathédrale de Regnitz peut inspirer comme la chapelle si un prélat s'y trouve. Plus tard, construis un monastère, mets un prélat dedans et entoure-le de fermes pour une zone de plus.",
+  "en": "Regnitz Cathedral can inspire like the chapel when a prelate is inside. Later, build a monastery, put a prelate in it and surround it with farms for one more zone.",
+  "tags": [
+   "saint-empire",
+   "prélat",
+   "monastère",
+   "ferme",
+   "inspiration"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "VetsrjJT-cI",
+  "channel": "Corvinus1",
+  "kind": "reflex",
+  "title": "Tour du Saint-Empire attaquée : réparations d'urgence",
+  "context": "Saint-Empire romain germanique, mars 2026",
+  "steps": [],
+  "fr": "Quand un avant-poste important est attaqué, active les réparations d'urgence : 150 points de vie par seconde pendant 20 secondes. C'est souvent assez pour le sauver.",
+  "en": "When a key outpost is attacked, trigger emergency repairs: 150 hit points per second for 20 seconds. It is often enough to save it.",
+  "tags": [
+   "saint-empire",
+   "avant-poste",
+   "réparations d'urgence",
+   "défense"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "VetsrjJT-cI",
+  "channel": "Corvinus1",
+  "kind": "reflex",
+  "title": "Il se concentre sur le combat : raide son or",
+  "context": "Général, mars 2026",
+  "steps": [],
+  "fr": "Pendant un gros combat, beaucoup de joueurs oublient la minicarte. Envoie alors un petit groupe d'unités à distance sur sa mine d'or : dans cette partie, deux couleuvriniers ont tué environ 19 villageois.",
+  "en": "During a big fight, many players forget the minimap. Send a small ranged group to the gold mine then: in this game two handcannoneers killed about 19 villagers.",
+  "tags": [
+   "raid",
+   "minicarte",
+   "couleuvrinier",
+   "or"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "yz5Rye1v9C4",
+  "channel": "Alfonso Empires AOE4",
+  "kind": "counter",
+  "title": "Battre l'IA difficile anglaise avec le Saint-Empire",
+  "context": "Saint-Empire romain germanique contre Anglais (IA difficile), avr. 2026",
+  "steps": [
+   "Prévoir tôt de la pierre et deux avant-postes : l'IA arrive vite avec des archers longs et des hommes d'armes",
+   "Abriter les villageois pendant les premières vagues",
+   "Ajouter une écurie contre les archers, puis passer l'âge III avec le Palais de Burgrave",
+   "Produire des hommes d'armes en masse et garder des cavaliers pour prendre à revers",
+   "Murer les accès et installer un donjon avancé près de sa base",
+   "Finir aux trébuchets sur ses châteaux, protégés par le donjon"
+  ],
+  "fr": "Le début est le moment le plus dur : l'IA attaque tôt, puis développe peu. Survis avec des tours, prends l'avantage avec le Palais de Burgrave, puis casse sa base aux trébuchets.",
+  "en": "The start is the hardest part: the AI attacks early, then develops little. Survive with towers, take the lead with Burgrave Palace, then break the base with trebuchets.",
+  "tags": [
+   "saint-empire",
+   "ia",
+   "anglais",
+   "palais de burgrave",
+   "trébuchet"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "yz5Rye1v9C4",
+  "channel": "Alfonso Empires AOE4",
+  "kind": "reflex",
+  "title": "Trop de nourriture en stock et pas de bois : rééquilibre",
+  "context": "Général, avr. 2026",
+  "steps": [],
+  "fr": "Si la nourriture s'accumule alors que tu ne peux payer ni maison ni avant-poste, déplace des villageois au bois tout de suite. Sinon tu te retrouves bloqué en population pendant l'attaque.",
+  "en": "If food piles up while you cannot afford a house or outpost, move villagers to wood right away. Otherwise you end up population capped during the attack.",
+  "tags": [
+   "économie",
+   "bois",
+   "population",
+   "débutant"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "yz5Rye1v9C4",
+  "channel": "Alfonso Empires AOE4",
+  "kind": "tip",
+  "title": "Éclairer la base de l'IA avant sa première vague",
+  "context": "Général (contre l'IA), avr. 2026",
+  "steps": [],
+  "fr": "Même contre l'IA, envoie l'éclaireur voir sa base dès le début. Sans information, tu ne sais ni quand poser les tours ni quelle unité produire, et la première attaque te surprend.",
+  "en": "Even against the AI, send the scout to its base early. Without information you know neither when to build towers nor what to produce, and the first attack catches you out.",
+  "tags": [
+   "ia",
+   "éclaireur",
+   "tour",
+   "débutant"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "RHWmowxT-8c",
+  "channel": "TCOY",
+  "kind": "build",
+  "title": "Saint-Empire : âge III lancé à 7:30 avec le Palais de Burgrave",
+  "context": "Saint-Empire romain germanique contre Saint-Empire, âge I-III, mars 2026",
+  "steps": [
+   "6 villageois à la nourriture et second éclaireur ; 1 villageois fait la maison, puis 3 à 4 à l'or",
+   "Rallier à la nourriture jusqu'à 8-9 et garder 4 à l'or",
+   "Construire la Chapelle d'Aix-la-Chapelle avec 6 villageois, à un endroit où elle sert de dépôt, en laissant 4 à la nourriture",
+   "Envoyer les 6 bâtisseurs au bois et passer à 5 villageois à l'or",
+   "Après environ 300 de bois, retirer le bois : 16 à la nourriture, 5 à l'or ; moulin aux cerfs et Brouette au plus vite",
+   "Poser une écurie et sortir 3 cavaliers vers les reliques les plus éloignées",
+   "Vers 7:30, avec 20-21 villageois, construire le Palais de Burgrave à 11 en gardant 4 à la nourriture",
+   "Produire des prélats pendant la construction et rallier les nouveaux villageois au bois"
+  ],
+  "fr": "Âge III rapide du Saint-Empire : chapelle à 6 villageois, bois seulement le temps nécessaire, puis nourriture et 5 à l'or. Le passage à l'âge III se lance vers 7:30, avec des cavaliers déjà en route vers les reliques.",
+  "en": "Holy Roman Empire fast castle: chapel with 6 villagers, wood only as long as needed, then food and 5 on gold. The Castle age-up starts around 7:30, with horsemen already heading to the relics.",
+  "tags": [
+   "saint-empire",
+   "palais de burgrave",
+   "chapelle d'aix-la-chapelle",
+   "âge iii rapide",
+   "relique"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "RHWmowxT-8c",
+  "channel": "TCOY",
+  "kind": "plan",
+  "title": "Miroir Saint-Empire : gagner la course aux reliques",
+  "context": "Saint-Empire romain germanique contre Saint-Empire, âge III, mars 2026",
+  "steps": [
+   "Placer les cavaliers sur les reliques éloignées et prendre d'abord les reliques proches",
+   "Suivre le prélat adverse avec un éclaireur et l'attaquer dès qu'il sort",
+   "Placer le Palais de Burgrave près d'une relique sûre et produire des hommes d'armes",
+   "Rechercher l'amélioration des masses contre la cavalerie lourde, et ajouter des lanciers vétérans",
+   "Mettre des villageois à la pierre avant 10 minutes et préparer un avant-poste par relique",
+   "Garder un prélat dans la chapelle pour l'économie"
+  ],
+  "fr": "En miroir, la partie se joue sur les reliques. Cavaliers et éclaireur chassent les prélats adverses pendant que les hommes d'armes du Palais de Burgrave tiennent face à la cavalerie lourde.",
+  "en": "In the mirror the game is decided by relics. Horsemen and scout hunt enemy prelates while Burgrave Palace men-at-arms hold against heavy cavalry.",
+  "tags": [
+   "saint-empire",
+   "relique",
+   "prélat",
+   "homme d'armes",
+   "palais de burgrave"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "RHWmowxT-8c",
+  "channel": "TCOY",
+  "kind": "reflex",
+  "title": "Prélat avec relique attaqué : convertir",
+  "context": "Saint-Empire romain germanique, âge III, mars 2026",
+  "steps": [],
+  "fr": "Dès qu'un prélat porte une relique et que des ennemis approchent, lance la conversion. Elle peut retourner les unités qui te chassent ou les forcer à reculer.",
+  "en": "As soon as a prelate carries a relic and enemies approach, start the conversion. It can turn the units chasing you or force them to back off.",
+  "tags": [
+   "saint-empire",
+   "prélat",
+   "relique",
+   "conversion"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "RHWmowxT-8c",
+  "channel": "TCOY",
+  "kind": "tip",
+  "title": "Saint-Empire : la chapelle comme dépôt",
+  "context": "Saint-Empire romain germanique, âge I-II, mars 2026",
+  "steps": [],
+  "fr": "Place la Chapelle d'Aix-la-Chapelle là où elle sert de dépôt pour le bois et la nourriture. Mal placée, elle t'oblige à payer un moulin et un camp de bûcherons, soit 100 de bois qui retardent la suite.",
+  "en": "Place the Aachen Chapel where it works as a drop-off for wood and food. Badly placed, it forces you to pay for a mill and lumber camp, 100 wood that delays the rest.",
+  "tags": [
+   "saint-empire",
+   "chapelle d'aix-la-chapelle",
+   "dépôt",
+   "bois"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "RHWmowxT-8c",
+  "channel": "TCOY",
+  "kind": "tip",
+  "title": "Garder l'armée groupée autour du porteur de relique",
+  "context": "Saint-Empire romain germanique, âge III, mars 2026",
+  "steps": [],
+  "fr": "Ne laisse pas tes lanciers derrière quand tes hommes d'armes escortent un prélat. Face à la cavalerie lourde, l'absence des lanciers suffit à perdre le porteur.",
+  "en": "Do not leave spearmen behind while men-at-arms escort a prelate. Against heavy cavalry, missing spearmen is enough to lose the carrier.",
+  "tags": [
+   "saint-empire",
+   "lancier",
+   "escorte",
+   "relique"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ }
+]

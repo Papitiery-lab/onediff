@@ -1,0 +1,797 @@
+[
+ {
+  "video": "DYAuEnq25L8",
+  "channel": "Marinelord",
+  "kind": "build",
+  "title": "Ayyoubides : derviches puis Aile économique (industrie)",
+  "context": "Ayyoubides, âges I à III, contre un adversaire passif, févr. 2026",
+  "steps": [
+   "Départ : 3 villageois à l'or et 3 aux baies, avec un moulin ; ne couper que les 50 de bois nécessaires",
+   "Rechercher la brouette tout de suite, poser une maison et la Maison de la Sagesse",
+   "Monter à 8 villageois aux baies, puis envoyer tous les suivants sur les moutons",
+   "Passer à l'âge II avec l'aile qui donne deux derviches gratuits",
+   "Pendant la montée, aller à 5 villageois sur l'or et faire un aller-retour au bois pour une maison ; tout le reste à la nourriture",
+   "Lancer l'âge III vers 6 min avec l'Aile économique, option industrie, qui rend du bois et de la pierre",
+   "Pendant la montée, mettre des villageois au bois, poser une tour sur l'or et une écurie",
+   "Envoyer les derviches vers les reliques à 7 min 40, pour un âge III vers 8 min"
+  ],
+  "fr": "Ce build enchaîne deux derviches gratuits et un âge III très rapide presque sans armée. L'aile industrie rend environ 1 300 ressources sur les 1 800 payées, et les derviches prennent les reliques dès l'arrivée à l'âge III.",
+  "en": "This build chains two free dervishes into a very fast Castle Age with almost no army. The Industry wing gives back about 1,300 of the 1,800 resources paid, and the dervishes grab relics as soon as Castle Age lands.",
+  "tags": [
+   "ayyoubides",
+   "derviche",
+   "aile économique",
+   "âge III rapide",
+   "reliques",
+   "brouette"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "DYAuEnq25L8",
+  "channel": "Marinelord",
+  "kind": "plan",
+  "title": "Après l'Aile industrie : choisir selon l'adversaire",
+  "context": "Ayyoubides, âge III, févr. 2026",
+  "steps": [
+   "Adversaire en âge III rapide et passif : deux monastères pour les reliques, ou un deuxième centre-ville",
+   "Adversaire défensif sans pression : trois ou quatre bâtiments entre écuries et monastères, beaucoup de nourriture et d'or, peu de bois",
+   "Adversaire en lanciers et archers : trois camps de tir à l'arc, une forge et une seule écurie qui sort les lanciers à dos de chameau un par un",
+   "Avec beaucoup d'archers, mettre 10 à 15 villageois au bois ; sans archers, 5 ou 6 suffisent",
+   "Prendre toutes les reliques possibles pendant ce temps"
+  ],
+  "fr": "Le bois et la pierre de l'aile industrie s'utilisent selon ce que fait l'adversaire : reliques et deuxième centre-ville contre un joueur passif, cavalerie en masse contre un joueur défensif, archers en masse contre lanciers et archers.",
+  "en": "The wood and stone from the Industry wing are spent according to the opponent: relics and a second town center against a passive player, mass cavalry against a defensive one, mass archers against spearmen and archers.",
+  "tags": [
+   "ayyoubides",
+   "aile économique",
+   "âge III",
+   "reliques",
+   "archer",
+   "lancier à dos de chameau"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "DYAuEnq25L8",
+  "channel": "Marinelord",
+  "kind": "counter",
+  "title": "Ayyoubides contre Français ou Jeanne d'Arc",
+  "context": "Ayyoubides contre Français ou Jeanne d'Arc, âges II-III, févr. 2026",
+  "steps": [
+   "Jouer la même ouverture derviches jusqu'à l'âge II",
+   "Prendre un peu d'or en avance : les chevaliers arrivent sur l'or vers 4 min 40 à 4 min 50",
+   "Placer les derviches sur les villageois attaqués pour encaisser la charge",
+   "Prendre ensuite l'aile militaire de renfort plutôt que l'aile industrie, pour obtenir des pillards du désert"
+  ],
+  "fr": "Contre une civilisation à chevaliers, l'ouverture reste la même mais la suite change : l'aile militaire donne des pillards du désert, très forts contre les chevaliers. Les derviches défendent contre un chevalier, pas contre deux.",
+  "en": "Against a knight civilization the opening stays the same but the follow-up changes: the military wing gives desert raiders, which are very strong against knights. The dervishes can hold off one knight, not two.",
+  "tags": [
+   "ayyoubides",
+   "français",
+   "jeanne d'arc",
+   "chevalier",
+   "pillard du désert",
+   "derviche"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "DYAuEnq25L8",
+  "channel": "Marinelord",
+  "kind": "counter",
+  "title": "Ayyoubides : adapter l'ouverture à un rush de lanciers ou de tours",
+  "context": "Ayyoubides contre une civ agressive (Japonais, Mongols), âges I-II, févr. 2026",
+  "steps": [
+   "Contre un rush de lanciers : départ classique, 6 à la nourriture et 2 à l'or, sans brouette, pour avoir les derviches plus tôt",
+   "Contre une tour isolée sur l'or : derviches, quelques archers, un bélier pour tuer la tour, puis reprendre le plan avec sa propre tour",
+   "Contre une grosse poussée de tours et d'archers mongole : abandonner ce build et prendre l'aile économique des trois villageois à l'âge II",
+   "Produire de quoi se défendre à l'âge II puis jouer une partie d'économie normale"
+  ],
+  "fr": "La version avec brouette suppose qu'il n'y a pas de pression. Contre des lanciers précoces, il faut l'abandonner, et contre un gros rush de tours mongol il vaut mieux changer d'aile.",
+  "en": "The wheelbarrow version assumes no early pressure. Against early spearmen drop it, and against a heavy Mongol tower rush it is better to pick a different wing.",
+  "tags": [
+   "ayyoubides",
+   "rush",
+   "lancier",
+   "mongols",
+   "tour",
+   "derviche"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "DYAuEnq25L8",
+  "channel": "Marinelord",
+  "kind": "reflex",
+  "title": "Attaqué pendant la montée à l'âge III : vendre de la pierre et fortifier",
+  "context": "Ayyoubides, arrivée à l'âge III, févr. 2026",
+  "steps": [],
+  "fr": "Si l'adversaire attaque ton or au moment du passage, fortifie d'abord l'avant-poste avec la pierre de l'aile industrie, puis ajoute le springald. Un marché permet aussi de vendre 100 à 200 de pierre contre de l'or, au tout début du cours.",
+  "en": "If the opponent attacks your gold as you age up, first fortify the outpost with the stone from the Industry wing, then add the springald. A market also lets you sell 100 to 200 stone for gold while the rate is still high.",
+  "tags": [
+   "ayyoubides",
+   "avant-poste",
+   "springald",
+   "marché",
+   "pierre"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "DYAuEnq25L8",
+  "channel": "Marinelord",
+  "kind": "reflex",
+  "title": "Tour sur l'or condamnée : partir avec les villageois",
+  "context": "Ayyoubides, âge III, févr. 2026",
+  "steps": [],
+  "fr": "Le bélier adverse arrive souvent vers 8 min 30 contre ce build. Si la tour va tomber, laisse-la, va miner un or secondaire ailleurs et utilise ce temps pour produire archers et lanciers à dos de chameau et prendre +1.",
+  "en": "The enemy ram often arrives around 8:30 against this build. If the tower is going to fall, leave it, mine a secondary gold elsewhere and use that time to build archers and camel lancers and get +1.",
+  "tags": [
+   "ayyoubides",
+   "avant-poste",
+   "or",
+   "bélier"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "xDfEHerQpXA",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Port : trois bateaux de pêche si la rive est exposée",
+  "context": "Ayyoubides avec un allié français, miroir en 2c2, janv. 2026",
+  "steps": [],
+  "fr": "Quand l'adversaire peut venir attaquer par l'eau, reste à trois bateaux de pêche pour pouvoir tous les abriter dans le port. N'en fais plus que si tu es sûr de ne pas être attaqué.",
+  "en": "When the opponent can attack from the water, stay at three fishing boats so they can all garrison in the dock. Only build more if you are sure you will not be attacked.",
+  "tags": [
+   "bateau de pêche",
+   "port",
+   "ayyoubides",
+   "2c2"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "xDfEHerQpXA",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "2c2 : jouer groupés derrière un mur commun",
+  "context": "Ayyoubides avec un allié français, miroir en 2c2, janv. 2026",
+  "steps": [],
+  "fr": "En 2c2, concentrez-vous sur une zone qui réunit baies et or, fermez-la par des murs et restez-y tous les deux. S'étaler chacun de son côté a coûté beaucoup de villageois sur l'or.",
+  "en": "In 2v2, focus on one area that holds both berries and gold, wall it off and stay there together. Spreading out on separate sides cost many villagers on the gold.",
+  "tags": [
+   "2c2",
+   "mur",
+   "position",
+   "villageois"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "xDfEHerQpXA",
+  "channel": "Jeando Gaming",
+  "kind": "reflex",
+  "title": "Allié attaqué : envoyer les derviches le soigner",
+  "context": "Ayyoubides avec un allié français, miroir en 2c2, janv. 2026",
+  "steps": [],
+  "fr": "Les derviches obtenus à l'âge II ne servent pas qu'aux reliques : dès que ton allié se fait raider, envoie-les soigner son armée et ses villageois, sans les perdre.",
+  "en": "Dervishes gained in the Feudal Age are not just for relics: as soon as your ally is raided, send them to heal the ally's army and villagers, without losing them.",
+  "tags": [
+   "derviche",
+   "2c2",
+   "soin",
+   "ayyoubides"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "xDfEHerQpXA",
+  "channel": "Jeando Gaming",
+  "kind": "counter",
+  "title": "Pillards du désert en miroir : gagner grâce à l'âge III",
+  "context": "Ayyoubides contre Ayyoubides et Français, 2c2, âges II-III, janv. 2026",
+  "steps": [
+   "Survivre à l'âge II près du centre-ville, sans chercher le combat",
+   "Monter à l'âge III avec l'aile militaire et des pillards du désert plutôt que l'aile industrie",
+   "Prendre alors le combat contre les pillards encore à l'âge II",
+   "Couper la retraite de l'armée adverse en l'encerclant"
+  ],
+  "fr": "Des pillards du désert de l'âge II ne tiennent pas contre ceux de l'âge III. Si l'adversaire reste en arrière, encaisse la pression puis force le combat dès que ton âge est passé.",
+  "en": "Feudal desert raiders cannot stand up to Castle Age ones. If the opponent lags behind, absorb the pressure and force the fight as soon as you have aged up.",
+  "tags": [
+   "pillard du désert",
+   "ayyoubides",
+   "âge III",
+   "miroir",
+   "2c2"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "-OrKlZYHQA0",
+  "channel": "Mao Mao",
+  "kind": "plan",
+  "title": "Ayyoubides : âge IV rapide avec reliques et pillards du désert",
+  "context": "Ayyoubides contre Dynastie Jin, âges II à IV, mai 2026",
+  "steps": [
+   "Prendre les derviches à l'âge II et harceler un peu pour retarder l'adversaire",
+   "Passer à l'âge III avec l'Aile économique, option industrie",
+   "Construire un marché et vendre la pierre pour de l'or",
+   "Ajouter une mosquée et ramener quatre reliques",
+   "Enchaîner directement vers l'âge IV, avec l'aile militaire de renfort pour des pillards du désert gratuits",
+   "Raider et bloquer la chasse adverse pendant qu'il est coincé à l'âge III",
+   "Lancer tout de suite l'université et les flèches incendiaires si l'armée est faite d'archers, et ajouter une vraie ligne de front"
+  ],
+  "fr": "L'industrie et quatre reliques financent un âge IV très tôt, qui étouffe un adversaire en deux centres-villes. La partie a pourtant été perdue : sans flèches incendiaires ni unités de mêlée devant, l'avance s'est évaporée contre une masse de lanciers.",
+  "en": "Industry plus four relics pay for a very early Imperial Age that smothers a two town center opponent. The game was still lost: without incendiary arrows or melee units in front, the lead evaporated against massed spearmen.",
+  "tags": [
+   "ayyoubides",
+   "âge IV rapide",
+   "aile économique",
+   "reliques",
+   "pillard du désert"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "-OrKlZYHQA0",
+  "channel": "Mao Mao",
+  "kind": "counter",
+  "title": "Dynastie Jin : tenir contre les pillards du désert",
+  "context": "Dynastie Jin contre Ayyoubides, âges III-IV, mai 2026",
+  "steps": [
+   "Produire des lanciers en masse depuis plusieurs casernes : ceux de la Dynastie Jin frappent à distance et coûtent peu",
+   "Placer des nids d'abeilles derrière eux et les faire réparer par des villageois",
+   "Combattre près de ses bâtiments pour profiter des défenseurs Meng'an Mouke",
+   "Ajouter des cavaliers pour rattraper les archers et tuer la couleuvrine qui vise les nids d'abeilles",
+   "Continuer à remplacer les lanciers perdus jusqu'à submerger l'armée adverse"
+  ],
+  "fr": "Les pillards du désert usent les lanciers en reculant, mais ceux de la Dynastie Jin ont de l'allonge et se remplacent vite. Avec des nids d'abeilles réparés et quelques cavaliers, ils finissent par renverser une armée ayyoubide pourtant à l'âge IV.",
+  "en": "Desert raiders wear spearmen down while retreating, but Jin spearmen have reach and are quickly replaced. With repaired nests of bees and a few horsemen, they end up overrunning an Ayyubid army that was already Imperial.",
+  "tags": [
+   "dynastie jin",
+   "ayyoubides",
+   "lancier",
+   "nid d'abeilles",
+   "pillard du désert",
+   "cavalier"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "-OrKlZYHQA0",
+  "channel": "Mao Mao",
+  "kind": "reflex",
+  "title": "Défenseurs Meng'an Mouke de la Dynastie Jin : entrer puis ressortir",
+  "context": "Contre Dynastie Jin, âges III-IV, mai 2026",
+  "steps": [],
+  "fr": "Quand des défenseurs Meng'an Mouke apparaissent près des bâtiments de la Dynastie Jin, ne te bats pas sur place : avec une unité rapide, déclenche-les, ressors tout de suite et reviens une fois leur effet passé.",
+  "en": "When Meng'an Mouke defenders appear near Jin buildings, do not fight on the spot: with a fast unit, trigger them, step out at once and come back when the effect is spent.",
+  "tags": [
+   "dynastie jin",
+   "raid",
+   "mobilité"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "-OrKlZYHQA0",
+  "channel": "Mao Mao",
+  "kind": "reflex",
+  "title": "Monument adverse en construction : l'abattre avant la fin",
+  "context": "Ayyoubides contre Dynastie Jin, âge III, mai 2026",
+  "steps": [],
+  "fr": "Si l'adversaire pose son monument d'âge IV à portée de ton armée, attaque le chantier tout de suite. Ici, le détruire a fait perdre la moitié des ressources de la montée.",
+  "en": "If the opponent places the Imperial landmark within reach of your army, attack the construction at once. Here, destroying it wasted half of the resources spent on aging up.",
+  "tags": [
+   "monument",
+   "âge IV",
+   "timing"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "-OrKlZYHQA0",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Armée d'archers à l'âge IV : université en premier",
+  "context": "Général, âge IV, mai 2026",
+  "steps": [],
+  "fr": "Si ton armée repose sur les archers, construis l'université et lance les flèches incendiaires dès l'âge IV, avant les autres améliorations. Prévois aussi des unités devant, sinon les archers passent le combat à fuir.",
+  "en": "If your army relies on archers, build the university and start incendiary arrows as soon as you reach Imperial, before other upgrades. Also bring units in front, or the archers spend the fight running away.",
+  "tags": [
+   "archer",
+   "flèches incendiaires",
+   "université",
+   "ligne de front"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "-OrKlZYHQA0",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Pavillon du dragon près du comptoir : fermes et commerce protégés",
+  "context": "Dynastie Jin, âge III, mai 2026",
+  "steps": [],
+  "fr": "Poser le Pavillon du dragon à côté du comptoir protège à la fois les marchands et une huitaine de fermes placées autour. Près d'un point de nourriture qui s'épuise, il finirait inutile et exposé.",
+  "en": "Placing the Dragon Pavilion next to the trade post protects both traders and about eight farms around it. Next to food that will run out, it would end up useless and exposed.",
+  "tags": [
+   "dynastie jin",
+   "pavillon du dragon",
+   "ferme",
+   "commerce"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "uSNFf3VM5yU",
+  "channel": "Sholtzi",
+  "kind": "build",
+  "title": "Ayyoubides : âge II à 3 min, deuxième centre-ville vers 5 min",
+  "context": "Ayyoubides, âges I à III, janv. 2026, à jour des patchs 16.1, 16.2 et 17.0",
+  "steps": [
+   "Départ : 3 villageois à l'or sans camp minier ni maison, 3 aux moutons, ralliement sur les moutons",
+   "Dès 30 d'or au total, ces 3 villageois construisent maison et Maison de la Sagesse, déposent l'or et vont aux moutons",
+   "Vers 11 villageois, à 200 de nourriture, lancer l'aile culturelle, option avancement",
+   "Déplacer 7 villageois sur la pierre avec un camp minier, garder 4 à la nourriture, rallier les nouveaux au bois sans camp, éparpillés sur les arbres",
+   "À 300 de pierre, envoyer les mineurs au bois jusqu'à 13 bûcherons, puis rallier à la nourriture",
+   "Poser le deuxième centre-ville sur l'or avec les 13 bûcherons, terminé vers 5 min dans la vidéo (sa construction est un peu plus longue depuis le patch 17.0)",
+   "Avec 50 de bois, construire le camp de bûcherons ; rallier un centre-ville à l'or, l'autre à la nourriture",
+   "Vers 6 min, choisir caserne, camp de tir à l'arc, écurie ou forge ; âge III un peu avant 10 min"
+  ],
+  "fr": "Seuls 30 d'or sont pris au départ, ce qui donne un âge II à 3 min et un deuxième centre-ville vers 5 min. Les 13 bûcherons financent ensuite les bâtiments militaires et la transition vers les fermes.",
+  "en": "Only 30 gold is taken at the start, giving a 3:00 Feudal Age and a second town center around 5:00. The 13 woodcutters then pay for military buildings and the farm transition.",
+  "tags": [
+   "ayyoubides",
+   "deuxième centre-ville",
+   "aile culturelle",
+   "pierre",
+   "build"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "uSNFf3VM5yU",
+  "channel": "Sholtzi",
+  "kind": "tip",
+  "title": "Deux centres-villes : ramener des moutons avant 5 minutes",
+  "context": "Ayyoubides, âges I-II, janv. 2026",
+  "steps": [],
+  "fr": "Dans ce build, les moutons de départ s'épuisent au moment où le deuxième centre-ville se termine. Fais revenir l'éclaireur avec les moutons trouvés pendant la récolte de pierre.",
+  "en": "In this build the starting sheep run out just as the second town center finishes. Bring the scout back with the sheep it found while you are mining stone.",
+  "tags": [
+   "mouton",
+   "éclaireur",
+   "deuxième centre-ville"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "uSNFf3VM5yU",
+  "channel": "Sholtzi",
+  "kind": "tip",
+  "title": "Âge III freiné par la nourriture : deux réglages",
+  "context": "Ayyoubides, âge II, janv. 2026",
+  "steps": [],
+  "fr": "Avec 13 villageois au bois, l'or de l'âge III est prêt vers 9 min mais la nourriture traîne. Profites-en pour une ou deux améliorations économiques, ou garde moins de bûcherons pour monter plus vite.",
+  "en": "With 13 villagers on wood, the Castle Age gold is ready around 9:00 but food lags. Use the wait for one or two economy upgrades, or keep fewer woodcutters to age up faster.",
+  "tags": [
+   "âge III",
+   "nourriture",
+   "bois",
+   "équilibre"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "PbR0KF19HEY",
+  "channel": "TeamRespawn",
+  "kind": "plan",
+  "title": "2c2 : hommes d'armes et unités à distance dès l'âge II",
+  "context": "2c2 contre Byzantins, âge II, févr. 2026",
+  "steps": [
+   "Un joueur ouvre trois casernes et masse des hommes d'armes, l'autre apporte des unités à distance",
+   "Rechercher la première armure à distance avant de partir, contre les archers adverses",
+   "Attendre une dizaine d'hommes d'armes puis marcher ensemble",
+   "Tuer les cavaliers et les archers dehors, puis brûler les bâtiments",
+   "Envoyer l'un des deux joueurs sur les villageois pour les bloquer à l'intérieur du centre-ville"
+  ],
+  "fr": "Une poussée commune à l'âge II, hommes d'armes devant et tireurs derrière, a suffi : l'adversaire a rentré tous ses villageois et arrêté son économie.",
+  "en": "A joint Feudal push with men-at-arms in front and ranged units behind was enough: the opponent garrisoned every villager and stopped the economy.",
+  "tags": [
+   "2c2",
+   "homme d'armes",
+   "armure à distance",
+   "push",
+   "byzantins"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "PbR0KF19HEY",
+  "channel": "TeamRespawn",
+  "kind": "reflex",
+  "title": "2c2 : attaquer à deux l'adversaire qui a le moins de production",
+  "context": "2c2, âge III, févr. 2026",
+  "steps": [],
+  "fr": "En 2c2, compare vite les deux adversaires : même si l'un vient de perdre son armée, attaquez ensemble celui qui a le moins de bâtiments militaires, car l'autre peut refaire ses troupes. Venez avec des béliers et brûlez vite la production.",
+  "en": "In 2v2, quickly compare both opponents: even if one just lost an army, attack together the one with fewer military buildings, because the other can rebuild. Bring rams and burn production quickly.",
+  "tags": [
+   "2c2",
+   "ciblage",
+   "bélier",
+   "production"
+  ],
+  "level": "low",
+  "verif": "corrige"
+ },
+ {
+  "video": "PbR0KF19HEY",
+  "channel": "TeamRespawn",
+  "kind": "plan",
+  "title": "Ayyoubides en 2c2 : derviches, reliques et pillards du désert",
+  "context": "Ayyoubides, 2c2, âge III, févr. 2026",
+  "steps": [
+   "Enchaîner âge II puis âge III rapidement",
+   "Former des derviches et ramasser les reliques",
+   "Masser les pillards du désert et attendre +1 avant le premier vrai combat",
+   "Prendre les lieux sacrés pour ajouter de l'or et la pression du compte à rebours",
+   "Pousser avec l'allié et ses béliers"
+  ],
+  "fr": "Reliques et lieux sacrés ont donné environ mille d'or par minute avec trois villageois à l'or, de quoi produire des pillards du désert sans arrêt.",
+  "en": "Relics and sacred sites gave about a thousand gold per minute with only three villagers on gold, enough to produce desert raiders nonstop.",
+  "tags": [
+   "ayyoubides",
+   "derviche",
+   "reliques",
+   "lieu sacré",
+   "pillard du désert",
+   "2c2"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "PbR0KF19HEY",
+  "channel": "TeamRespawn",
+  "kind": "reflex",
+  "title": "Unités à poudre en face : se replier et envoyer des cavaliers",
+  "context": "2c2, âge III, févr. 2026",
+  "steps": [],
+  "fr": "Si des tireurs à poudre arrivent pendant ton siège, recule, regroupe-toi avec ton allié, puis reviens avec des cavaliers pour les atteindre au contact.",
+  "en": "If gunpowder units show up during your siege, back off, regroup with your ally, then return with horsemen to reach them in melee.",
+  "tags": [
+   "poudre",
+   "cavalier",
+   "regroupement",
+   "2c2"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "0h2m7B5dfOM",
+  "channel": "Mao Mao",
+  "kind": "plan",
+  "title": "Ayyoubides contre Rus : derviches, industrie puis trois écuries",
+  "context": "Ayyoubides contre Rus, âges II-III, déc. 2025",
+  "steps": [
+   "Passer à l'âge II avec l'aile qui donne des derviches, puis sortir quelques pillards du désert pour gêner les éclaireurs qui rapportent les cerfs",
+   "Protéger son propre troupeau de cerfs, que les éclaireurs adverses peuvent venir prendre",
+   "Passer à l'âge III avec l'aile économique, option industrie : 900 de bois et 400 de pierre",
+   "Construire tout de suite trois écuries et un marché, et vendre la pierre contre de l'or",
+   "Produire des lanciers à dos de chameau en continu et ramasser les cinq reliques",
+   "Ajouter des archers, puis un deuxième centre-ville sur des baies",
+   "Sortir un ou deux manjaniqs quand l'adversaire se tasse en arbalétriers"
+  ],
+  "fr": "L'aile industrie paie d'un coup trois écuries : huit lanciers à dos de chameau peuvent sortir en une minute. Avec cinq reliques derrière, l'avance économique devient trop grande pour les Rus.",
+  "en": "The Industry wing pays for three stables at once: eight camel lancers can come out within a minute. With five relics on top, the economic lead becomes too big for the Rus.",
+  "tags": [
+   "ayyoubides",
+   "rus",
+   "aile économique",
+   "lancier à dos de chameau",
+   "reliques",
+   "manjaniq"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "0h2m7B5dfOM",
+  "channel": "Mao Mao",
+  "kind": "reflex",
+  "title": "Chevalier sur l'or : laisser les derviches soigner",
+  "context": "Ayyoubides contre une civ à chevaliers, âge II, déc. 2025, à jour du patch 16.1",
+  "steps": [],
+  "fr": "Garde les derviches près de l'or : quand un chevalier isolé charge les villageois, ils les soignent aussitôt, même sans autre armée. Depuis le patch 16.1, ce soin de masse est plus faible à l'âge II (1,5 PV par seconde au lieu de 2) : il protège donc moins bien qu'avant.",
+  "en": "Keep the dervishes near your gold: when a lone knight charges the villagers, they heal them at once, even without any other army. Since patch 16.1 this mass heal is weaker in Feudal (1.5 health per second instead of 2), so it protects less than before.",
+  "tags": [
+   "ayyoubides",
+   "derviche",
+   "chevalier",
+   "or",
+   "soin"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "0h2m7B5dfOM",
+  "channel": "Mao Mao",
+  "kind": "counter",
+  "title": "Rus : résister à la vague de lanciers à dos de chameau",
+  "context": "Rus contre Ayyoubides, âge III, déc. 2025",
+  "steps": [
+   "Sortir des archers contre les premiers pillards du désert et concentrer le tir : une unité seulement blessée est aussitôt soignée",
+   "Passer aux arbalétriers dès l'âge III contre les lanciers à dos de chameau",
+   "Mettre des hommes d'armes devant pour encaisser les archers",
+   "Ajouter des lanciers, absents ici alors que l'adversaire était surtout en cavalerie",
+   "Murer pour bloquer les raids et contester les lieux sacrés"
+  ],
+  "fr": "Hommes d'armes et arbalétriers gagnent les combats du début d'âge III, mais il faut punir avant que les cinq reliques paient. Contre le manjaniq, une armée lente d'arbalétriers ne peut plus reculer sans être rattrapée.",
+  "en": "Men-at-arms and crossbowmen win the early Castle fights, but you must punish before the five relics pay off. Against the manjaniq, a slow crossbow army can no longer retreat without being run down.",
+  "tags": [
+   "rus",
+   "ayyoubides",
+   "arbalétrier",
+   "homme d'armes",
+   "lancier à dos de chameau"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "0h2m7B5dfOM",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Beaucoup de cerfs sur la carte : défendre celui de devant",
+  "context": "Rus contre Ayyoubides, âges I-II, déc. 2025",
+  "steps": [],
+  "fr": "Quand le troupeau le plus riche est devant ta base, sécurise-le tôt avec une forteresse de bois et des éclaireurs groupés. C'est là que se joue l'âge II, et devoir renforcer l'avant-poste retarde l'âge III.",
+  "en": "When the richest deer pack sits in front of your base, secure it early with a wooden fortress and grouped scouts. The Feudal Age is decided there, and having to reinforce the outpost delays Castle Age.",
+  "tags": [
+   "rus",
+   "cerfs",
+   "forteresse de bois",
+   "éclaireur"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "xz-FWVwKv40",
+  "channel": "ClearMan Aoe4",
+  "kind": "build",
+  "title": "Jeanne d'Arc : ouverture standard à deux écuries",
+  "context": "Jeanne d'Arc contre Chinois, âges I-II, mars 2026",
+  "steps": [
+   "Mettre les premiers villageois aux moutons et confier toutes les constructions à Jeanne, qui gagne ainsi plus d'expérience qu'en récoltant",
+   "À 8 villageois à la nourriture, envoyer les 3 suivants à l'or avec Jeanne ; rallier les nouveaux à la nourriture",
+   "Lancer le monument d'âge II avec Jeanne seule",
+   "Garder 6 villageois à la nourriture, en déplacer 3 au bois puis en ajouter 2",
+   "Le villageois suivant pose le moulin aux baies et on recherche la brouette",
+   "Monter l'or à 8 et poser l'écurie pendant la montée",
+   "À l'âge II : premier chevalier, amélioration de minage d'or, puis deuxième écurie",
+   "Rechercher la chevalerie dans une écurie pendant que l'autre produit sans arrêt"
+  ],
+  "fr": "L'économie de Jeanne est un peu plus lente que celle des Français, donc le premier chevalier aussi. On compense avec les améliorations et une Jeanne de niveau 2 dès l'arrivée à l'âge II.",
+  "en": "Jeanne's economy is a little slower than the French one, and so is the first knight. You make up for it with upgrades and a level 2 Jeanne right as you reach Feudal.",
+  "tags": [
+   "jeanne d'arc",
+   "chevalier",
+   "écurie",
+   "chevalerie",
+   "brouette",
+   "build"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "xz-FWVwKv40",
+  "channel": "ClearMan Aoe4",
+  "kind": "tip",
+  "title": "Consécration : écurie, puis centre-ville, puis unité dominante",
+  "context": "Jeanne d'Arc, âge II, mars 2026",
+  "steps": [],
+  "fr": "Utilise chaque consécration dès qu'elle est prête : la première sur une écurie, la deuxième sur le centre-ville car les villageois sortent en continu, la troisième sur le bâtiment de l'unité dont tu as le plus besoin. Le coût en nourriture baisse de 25 %.",
+  "en": "Use each consecration as soon as it is ready: the first on a stable, the second on the town center since villagers are always in production, the third on the building of the unit you need most. Food cost drops by 25%.",
+  "tags": [
+   "jeanne d'arc",
+   "consécration",
+   "écurie",
+   "centre-ville"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "xz-FWVwKv40",
+  "channel": "ClearMan Aoe4",
+  "kind": "plan",
+  "title": "Jeanne d'Arc : raids de chevaliers puis combat avec archers",
+  "context": "Jeanne d'Arc, âge II, mars 2026",
+  "steps": [
+   "Harceler avec les chevaliers seuls, pour la pression plus que pour les morts, et bloquer cerfs et baies",
+   "Rechercher la chevalerie avant d'intensifier les raids, afin que les chevaliers se soignent",
+   "Quand l'adversaire a beaucoup de lanciers, passer à 12 ou 13 villageois au bois et produire des archers",
+   "Viser environ deux archers pour un chevalier, et garder une ou deux unités à la maison",
+   "Combattre avec Jeanne en soutien, puis murer après le combat et ajouter un camp de tir à l'arc"
+  ],
+  "fr": "Des archers trop tôt cassent les raids, car il faut les escorter. On les ajoute quand l'adversaire est enfermé et doit sortir chercher sa nourriture.",
+  "en": "Archers too early kill the raids because they need an escort. Add them once the opponent is contained and has to leave the base for food.",
+  "tags": [
+   "jeanne d'arc",
+   "chevalier",
+   "archer",
+   "raid",
+   "chevalerie"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "xz-FWVwKv40",
+  "channel": "ClearMan Aoe4",
+  "kind": "reflex",
+  "title": "Soin de zone de Jeanne : attendre 5 à 7 secondes de combat",
+  "context": "Jeanne d'Arc, âges II-III, mars 2026",
+  "steps": [],
+  "fr": "Le soin rend 30 % de la vie déjà perdue. Lancé au premier contact, il ne sert presque à rien : attends quelques secondes que l'armée soit entamée, et n'accepte un combat équilibré que s'il est disponible.",
+  "en": "The heal restores 30% of health already lost. Cast on first contact it does almost nothing: wait a few seconds until the army is hurt, and only take an even fight when it is available.",
+  "tags": [
+   "jeanne d'arc",
+   "soin",
+   "combat",
+   "micro"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "xz-FWVwKv40",
+  "channel": "ClearMan Aoe4",
+  "kind": "tip",
+  "title": "Jeanne dans son propre groupe, derrière la ligne",
+  "context": "Jeanne d'Arc, âge II, mars 2026",
+  "steps": [],
+  "fr": "Fais trois groupes : chevaliers, archers, Jeanne. Avant l'âge III elle est fragile et reste un soutien ; garde-la au milieu ou derrière, à portée d'expérience mais hors de danger, et ordonne aux archers de viser les lanciers.",
+  "en": "Make three groups: knights, archers, Jeanne. Before Castle Age she is fragile and only a support; keep her in the middle or behind, close enough for experience but safe, and queue the archers onto the spearmen.",
+  "tags": [
+   "jeanne d'arc",
+   "groupe de contrôle",
+   "archer",
+   "lancier"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "xz-FWVwKv40",
+  "channel": "ClearMan Aoe4",
+  "kind": "tip",
+  "title": "Jeanne archère ou épéiste au niveau 2",
+  "context": "Jeanne d'Arc, âge II, mars 2026",
+  "steps": [],
+  "fr": "Prends l'arc contre la cavalerie ou un adversaire qui se défend avec des tours pour monter à l'âge III. Prends l'épée contre une armée de lanciers : son attaque de zone rapporte beaucoup d'expérience même sans tuer.",
+  "en": "Pick the bow against cavalry or an opponent defending with towers on the way to Castle. Pick the sword against a spearman army: its area attack earns a lot of experience even without kills.",
+  "tags": [
+   "jeanne d'arc",
+   "niveau 2",
+   "archer",
+   "lancier",
+   "expérience"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "xz-FWVwKv40",
+  "channel": "ClearMan Aoe4",
+  "kind": "plan",
+  "title": "Jeanne niveau 3 d'abord, âge III ensuite",
+  "context": "Jeanne d'Arc, âges II-III, mars 2026",
+  "steps": [
+   "Après un combat gagné ou équilibré où Jeanne survit, continuer à l'accompagner jusqu'au niveau 3",
+   "Choisir les compagnons de mêlée contre les lanciers, les compagnons à cheval contre les tireurs",
+   "Reprendre les combats pendant que l'adversaire est encore à l'âge II",
+   "Monter à l'âge III une fois l'armée stable",
+   "Prendre l'Institut royal si la partie peut se finir avec la cavalerie, le Hall de guilde si elle doit durer jusqu'à l'âge IV"
+  ],
+  "fr": "Une Jeanne de niveau 3 contre une armée d'âge II vaut mieux qu'un âge III plus rapide. Elle encaisse très bien les tirs et ses trois compagnons font basculer le combat.",
+  "en": "A level 3 Jeanne against a Feudal army is worth more than a faster Castle Age. She takes ranged fire very well and her three companions swing the fight.",
+  "tags": [
+   "jeanne d'arc",
+   "niveau 3",
+   "compagnons",
+   "institut royal",
+   "hall de guilde"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "xz-FWVwKv40",
+  "channel": "ClearMan Aoe4",
+  "kind": "counter",
+  "title": "Contrer Jeanne d'Arc à l'âge II : la viser à distance",
+  "context": "Contre Jeanne d'Arc, âge II, mars 2026",
+  "steps": [
+   "Éviter les combats équilibrés : même une égalité lui donne presque un niveau",
+   "Préférer des tireurs aux lanciers, qui n'arrivent pas à la rattraper",
+   "Viser Jeanne avec une salve : une trentaine d'archers, ou 15 à 20 archers longs anglais",
+   "Tirer juste après une capacité, car elle reste immobile environ 2 secondes",
+   "Le faire avant le niveau 3, après quoi les archers ne suffisent plus"
+  ],
+  "fr": "À l'âge II, Jeanne est encore fragile et se tue d'une salve ciblée, surtout quand elle lance une consécration ou un soin. Passé le niveau 3, cette fenêtre se ferme.",
+  "en": "In the Feudal Age Jeanne is still fragile and dies to one focused volley, especially while casting a consecration or a heal. Once she reaches level 3 that window closes.",
+  "tags": [
+   "jeanne d'arc",
+   "archer",
+   "archer long",
+   "ciblage",
+   "héros"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "xz-FWVwKv40",
+  "channel": "ClearMan Aoe4",
+  "kind": "tip",
+  "title": "Forge de Jeanne d'Arc : armure à distance en premier",
+  "context": "Jeanne d'Arc, âges II-III, mars 2026",
+  "steps": [],
+  "fr": "À l'âge II, prends d'abord l'armure à distance pour raider sous les tours, puis l'attaque à distance si tu joues archers. À l'âge III, ajoute la recherche qui étend la réduction de 25 % des bâtiments consacrés au bois et à l'or, pour 150 de nourriture et 350 d'or.",
+  "en": "In Feudal, take ranged armor first so you can raid under towers, then ranged attack if you play archers. In Castle, add the research that extends the 25% discount of consecrated buildings to wood and gold, for 150 food and 350 gold.",
+  "tags": [
+   "jeanne d'arc",
+   "forge",
+   "armure à distance",
+   "consécration"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "xz-FWVwKv40",
+  "channel": "ClearMan Aoe4",
+  "kind": "tip",
+  "title": "Construire à côté de Jeanne",
+  "context": "Jeanne d'Arc, âges I-II, mars 2026",
+  "steps": [],
+  "fr": "Les villageois proches de Jeanne construisent 33 % plus vite. Quand elle est à la maison, place-la près du chantier du bâtiment militaire, du moulin ou de l'avant-poste.",
+  "en": "Villagers near Jeanne build 33% faster. When she is home, stand her next to the military building, mill or outpost being built.",
+  "tags": [
+   "jeanne d'arc",
+   "construction",
+   "villageois"
+  ],
+  "level": "low",
+  "verif": "ok"
+ }
+]

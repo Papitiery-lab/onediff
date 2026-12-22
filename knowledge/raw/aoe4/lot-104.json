@@ -1,0 +1,896 @@
+[
+ {
+  "video": "rQeRYRAoYbw",
+  "channel": "Jeando Gaming",
+  "kind": "counter",
+  "title": "Abbassides contre le rush de lanciers mongol : pas de port précoce",
+  "context": "Abbassides contre Mongols, carte à lacs, âge I-II, mai 2026",
+  "steps": [
+   "Éviter le port à l'âge I si le Mongol arrive avec des lanciers : il brûle le port et touche une prime",
+   "Jouer l'ouverture normale vers deux forums, moins chers pour les Abbassides",
+   "N'ajouter des ports qu'après le second forum, si l'adversaire pêche",
+   "Viser l'âge III avec cette économie, puis masse d'archers et béliers"
+  ],
+  "fr": "Contre un rush mongol, un port posé tôt donne des ressources à l'adversaire et ne se rentabilise pas sur un petit lac. L'économie à deux forums puis les archers de l'âge III sont une voie plus sûre.",
+  "en": "Against a Mongol rush, an early dock hands resources to the opponent and does not pay off on a small lake. A two town center economy into Castle archers is the safer path.",
+  "tags": [
+   "abbassides",
+   "mongols",
+   "port",
+   "deux forums",
+   "rush"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "rQeRYRAoYbw",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Mongols : brûler un bâtiment rapporte une prime",
+  "context": "Mongols contre Abbassides, âge I, mai 2026",
+  "steps": [],
+  "fr": "Chaque bâtiment brûlé rapporte des ressources aux Mongols : ici 25 de nourriture et 25 d'or pour un port à l'âge I. Un port isolé est une cible idéale pour tes premiers lanciers, et la prime aide à passer l'âge II.",
+  "en": "Each burned building pays the Mongols resources: here 25 food and 25 gold for a dock in the Dark Age. An isolated dock is an ideal target for your first spearmen, and the bounty helps you age up.",
+  "tags": [
+   "mongols",
+   "prime",
+   "port",
+   "lancier"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "rQeRYRAoYbw",
+  "channel": "Jeando Gaming",
+  "kind": "reflex",
+  "title": "Mongols : archers à portée, flèche de vitesse du Khan",
+  "context": "Mongols contre Abbassides, âge II, mai 2026",
+  "steps": [],
+  "fr": "Quand des archers ennemis s'éloignent de leurs défenses, active la flèche de vitesse du Khan et lance tes lanciers dessus : ils comblent l'écart avant que les archers ne s'échappent.",
+  "en": "When enemy archers stray from their defenses, use the Khan's speed arrow and send your spearmen in: they close the gap before the archers escape.",
+  "tags": [
+   "mongols",
+   "khan",
+   "lancier",
+   "archer"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "rQeRYRAoYbw",
+  "channel": "Jeando Gaming",
+  "kind": "plan",
+  "title": "Mongols : Kurultai pour stopper une masse de chevaliers",
+  "context": "Mongols contre Abbassides, âge III, mai 2026",
+  "steps": [
+   "Sur une carte en ligne droite avec peu de raids possibles, choisir le Kurultai",
+   "Lancer tout de suite les améliorations de vétéran des archers et des keshiks",
+   "Garder des lanciers dans la masse d'archers contre les chevaliers",
+   "Se battre près du Kurultai pour le soin et le bonus de dégâts",
+   "Avancer le Kurultai vers la base ennemie et finir la partie"
+  ],
+  "fr": "Le Kurultai soigne l'armée et augmente ses dégâts. Il transforme une défense difficile contre quatre écuries en une poussée que l'adversaire ne peut plus repousser.",
+  "en": "The Kurultai heals the army and raises its damage. It turns a hard defense against four stables into a push the opponent can no longer repel.",
+  "tags": [
+   "mongols",
+   "kurultai",
+   "keshik",
+   "archer",
+   "chevalier"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "rQeRYRAoYbw",
+  "channel": "Jeando Gaming",
+  "kind": "reflex",
+  "title": "Tu coules beaucoup de bateaux : pense à Piraterie",
+  "context": "Carte à lacs, mai 2026",
+  "steps": [],
+  "fr": "Si l'adversaire multiplie les ports et les navires, recherche Piraterie au port : chaque navire coulé donne 25 de bois et 25 d'or. La technologie est vite remboursée.",
+  "en": "If the opponent spams docks and ships, research Piracy at the dock: each sunk ship gives 25 wood and 25 gold. The technology quickly pays for itself.",
+  "tags": [
+   "piraterie",
+   "port",
+   "navire",
+   "économie"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "rQeRYRAoYbw",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Ne pas compter les navires dans la force au sol",
+  "context": "Carte à lacs, âge II, mai 2026",
+  "steps": [],
+  "fr": "Des navires de guerre répartis sur de petits lacs gênent l'adversaire et ses renforts, mais ils gonflent la valeur d'armée sans suivre tes troupes. Contre eux, il suffit de refuser le combat près de l'eau.",
+  "en": "Warships spread over small lakes annoy the opponent and reinforcements, but they inflate army value without following your troops. Against them, simply refuse to fight near the water.",
+  "tags": [
+   "navire",
+   "lac",
+   "valeur d'armée",
+   "positionnement"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "rQeRYRAoYbw",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Abbassides : les archers de l'âge III",
+  "context": "Abbassides, âge III, mai 2026",
+  "steps": [],
+  "fr": "À l'âge III, les archers abbassides comptent parmi les meilleurs du jeu grâce à leurs bonus de santé et de vitesse d'attaque. Construis une grosse masse d'archers, avec de l'infanterie devant pour encaisser.",
+  "en": "In Castle Age, Abbasid archers are among the best in the game thanks to health and attack speed bonuses. Build a large archer mass with infantry in front to soak.",
+  "tags": [
+   "abbassides",
+   "archer",
+   "âge iii",
+   "infanterie"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "0UFxXl4z0OQ",
+  "channel": "Clumsy Goldfish",
+  "kind": "plan",
+  "title": "Mongols : tour avancée, commerce et armée à l'âge II",
+  "context": "Mongols contre Japonais, âge I-III, mars 2026",
+  "steps": [
+   "Caserne à l'âge I, lanciers et tour avancée qui bloque l'or et les baies",
+   "Passer l'âge II avec l'Arbre d'argent, placé dans un coin sûr pour commercer",
+   "Prendre tôt Double hache et Brouette, et poser des pâturages si la nourriture de la carte est loin",
+   "Ajouter camp de tir à l'arc, caserne et écurie, avec des keshiks en première ligne",
+   "Produire des commerçants sans interruption",
+   "Raider l'or et les villageois, disputer les reliques, puis passer l'âge III une fois l'avance prise",
+   "Poser le Kurultai devant sa base et ajouter les améliorations de torche"
+  ],
+  "fr": "Le Mongol accepte d'arriver plus tard à l'âge III. Le commerce finance une armée de l'âge II qui empêche l'adversaire de profiter de son avance technologique.",
+  "en": "The Mongol accepts a later Castle Age. Trade funds a feudal army that stops the opponent from using the tech lead.",
+  "tags": [
+   "mongols",
+   "arbre d'argent",
+   "commerce",
+   "keshik",
+   "japonais"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "0UFxXl4z0OQ",
+  "channel": "Clumsy Goldfish",
+  "kind": "counter",
+  "title": "Mongols contre l'âge III rapide des Japonais",
+  "context": "Mongols contre Japonais, âge II-III, mars 2026",
+  "steps": [
+   "Prendre +1 armure à distance avant de plonger sous les tours",
+   "Attaquer sa mine d'or avec keshiks et lanciers pendant que peu de samouraïs montés sont sortis",
+   "Mettre les keshiks devant et laisser les lanciers tuer les samouraïs montés",
+   "Bloquer ensuite baies, bois et or pour affamer la base",
+   "Refuser les reliques et patrouiller sur la route commerciale"
+  ],
+  "fr": "Un âge III rapide avec presque aucune unité à l'âge II est punissable. Keshiks et lanciers, bien améliorés, chassent les villageois de l'or avant que les samouraïs montés ne soient assez nombreux.",
+  "en": "A fast castle with almost no feudal units can be punished. Upgraded keshiks and spearmen drive villagers off gold before there are enough mounted samurai.",
+  "tags": [
+   "mongols",
+   "japonais",
+   "keshik",
+   "lancier",
+   "samouraï monté"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "0UFxXl4z0OQ",
+  "channel": "Clumsy Goldfish",
+  "kind": "counter",
+  "title": "Japonais contre le commerce mongol",
+  "context": "Japonais contre Mongols, âge II-III, mars 2026",
+  "steps": [
+   "Fortifier l'or de secours avec deux tours et prendre les meurtrières",
+   "Brûler la tour avancée dès qu'elle n'est plus défendue pour récupérer or et baies",
+   "Produire assez d'unités à l'âge II : deux archers yumi ne suffisent pas",
+   "Raider les commerçants avec des samouraïs montés plutôt qu'avec des cavaliers, trop lents à tuer",
+   "Sous les tours et le forum, viser d'abord les lanciers pour libérer les samouraïs montés"
+  ],
+  "fr": "Contre le Mongol commerçant, un âge III trop gourmand s'écroule. Il faut des défenseurs dès l'âge II, des tirs concentrés sur les lanciers et des raids rapides sur la route commerciale.",
+  "en": "Against a trading Mongol, an overly greedy castle collapses. You need feudal defenders, focused fire on spearmen and fast raids on the trade route.",
+  "tags": [
+   "japonais",
+   "mongols",
+   "commerçant",
+   "samouraï monté",
+   "yumi"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "0UFxXl4z0OQ",
+  "channel": "Clumsy Goldfish",
+  "kind": "tip",
+  "title": "Mongols : commerçants en continu",
+  "context": "Mongols, âge II-III, mars 2026",
+  "steps": [],
+  "fr": "Avec l'Arbre d'argent, un commerçant se rembourse en environ deux trajets. Produis-en sans pause : si l'adversaire perd un cavalier pour en tuer un, l'échange est en ta faveur.",
+  "en": "With the Silver Tree, a trader pays for itself in about two trips. Produce them nonstop: if the opponent loses a horseman to kill one, the trade favors you.",
+  "tags": [
+   "mongols",
+   "commerçant",
+   "arbre d'argent",
+   "économie"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "0UFxXl4z0OQ",
+  "channel": "Clumsy Goldfish",
+  "kind": "reflex",
+  "title": "Commerce mongol raidé : unités sur la route",
+  "context": "Mongols, âge II-III, mars 2026",
+  "steps": [],
+  "fr": "Dès les premiers raids sur tes commerçants, laisse quelques unités le long de la route. Si le marché choisi est harcelé, redirige les commerçants vers l'autre marché neutre.",
+  "en": "At the first raids on your traders, leave a few units along the route. If your market is harassed, redirect traders to the other neutral market.",
+  "tags": [
+   "mongols",
+   "commerce",
+   "raid",
+   "patrouille"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "0UFxXl4z0OQ",
+  "channel": "Clumsy Goldfish",
+  "kind": "tip",
+  "title": "Tour avancée mongole : le villageois part avant les lanciers",
+  "context": "Mongols, âge I, mars 2026",
+  "steps": [],
+  "fr": "Le villageois marche moins vite que les lanciers : fais-le partir en premier pour la tour avancée. Ne la pose pas trop près du forum ennemi et n'éloigne pas tes lanciers avant qu'elle soit finie.",
+  "en": "The villager walks slower than spearmen: send it first for the forward tower. Do not place it too close to the enemy town center, and keep your spearmen nearby until it is done.",
+  "tags": [
+   "mongols",
+   "tour avancée",
+   "villageois",
+   "lancier"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "0UFxXl4z0OQ",
+  "channel": "Clumsy Goldfish",
+  "kind": "reflex",
+  "title": "Kurultai replié : tire dessus",
+  "context": "Contre Mongols, âge III, mars 2026",
+  "steps": [],
+  "fr": "Un Kurultai replié n'a aucune armure à distance. Quand tu le vois se déplacer, concentre archers et yumi dessus ; côté mongol, ne le laisse jamais encerclé.",
+  "en": "A packed Kurultai has no ranged armor. When you see it moving, focus archers and yumi on it; as the Mongols, never let it get trapped.",
+  "tags": [
+   "mongols",
+   "kurultai",
+   "archer",
+   "yumi"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "DN8i1mcPhVc",
+  "channel": "Corvinus1",
+  "kind": "plan",
+  "title": "Abbassides : deux forums puis masse d'archers",
+  "context": "Abbassides contre Templiers, âge I-III, mars 2026",
+  "steps": [
+   "Moulin aux baies puis quelques villageois à l'or, en éclairant sa base",
+   "Passer l'âge II avec l'aile économique et récolter la pierre",
+   "Poser le second forum tout près du premier pour que les deux se protègent",
+   "Alterner bâtiments de production et fermes, en visant l'âge d'or de rang 1 avant les améliorations de récolte",
+   "Produire surtout des archers, avec quelques archers à dos de chameau et cavaliers",
+   "Après un combat gagné, arrêter la production et accumuler pour l'âge III",
+   "Prendre l'aile militaire pour les arcs composites, ou l'aile culturelle pour un âge IV plus rapide"
+  ],
+  "fr": "Le second forum collé au premier rend l'économie abbasside difficile à punir. Les archers tiennent l'âge II, puis l'aile militaire en fait une force redoutable à l'âge III.",
+  "en": "The second town center right next to the first makes the Abbasid economy hard to punish. Archers hold Feudal, then the military wing makes them a strong Castle Age force.",
+  "tags": [
+   "abbassides",
+   "deux forums",
+   "archer",
+   "aile militaire",
+   "ferme"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "DN8i1mcPhVc",
+  "channel": "Corvinus1",
+  "kind": "counter",
+  "title": "Archers abbassides contre chevaliers hospitaliers et hommes d'armes",
+  "context": "Abbassides contre Templiers, âge II, mars 2026",
+  "steps": [
+   "Produire des archers sans arrêt et ne combattre qu'à nombre suffisant",
+   "Reculer face à un gros groupe et éliminer les unités isolées",
+   "Ajouter quelques archers à dos de chameau, qui tuent vite les hommes d'armes laissés sans archers",
+   "Sortir des cavaliers contre ses archers",
+   "Vérifier l'absence d'écurie avant d'envoyer des archers raider ses villageois"
+  ],
+  "fr": "Les hommes d'armes de l'âge II se contrent avec une vraie masse d'archers. Quelques archers à dos de chameau accélèrent le travail, et les cavaliers s'occupent des archers adverses.",
+  "en": "Feudal men-at-arms are countered by a proper archer mass. A few camel archers speed things up, and horsemen handle the enemy archers.",
+  "tags": [
+   "abbassides",
+   "templiers",
+   "chevalier hospitalier",
+   "archer",
+   "archer à dos de chameau"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "DN8i1mcPhVc",
+  "channel": "Corvinus1",
+  "kind": "counter",
+  "title": "Abbassides contre un rush à l'âge I",
+  "context": "Abbassides contre Japonais, Ottomans, Saint-Empire, Mongols ou Maison de Lancastre, âge I, mars 2026",
+  "steps": [
+   "Éclairer sa base : pas de villageois à l'or ou un villageois qui vient vers toi annonce un rush",
+   "Sauter le moulin des baies pour garder 100 de bois",
+   "Construire une tour sur ton or",
+   "Ramasser ensuite 50 de bois et poser la Maison de la sagesse"
+  ],
+  "fr": "Contre les civs qui attaquent souvent à l'âge I, renonce au moulin et pose une tour sur l'or. La Maison de la sagesse suit dès que tu as repris un peu de bois.",
+  "en": "Against civs that often attack in the Dark Age, skip the mill and place a tower on your gold. The House of Wisdom follows once you gather a little wood.",
+  "tags": [
+   "abbassides",
+   "rush",
+   "tour",
+   "maison de la sagesse"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "DN8i1mcPhVc",
+  "channel": "Corvinus1",
+  "kind": "reflex",
+  "title": "Il met la pression chez toi : raide ses villageois sortis",
+  "context": "Abbassides contre Templiers, âge II, mars 2026",
+  "steps": [],
+  "fr": "Un adversaire agressif croit la carte libre et récolte à découvert. Envoie un petit groupe d'archers ou de cavaliers sur ses villageois pendant que ses troupes sont devant ta base.",
+  "en": "An aggressive opponent thinks the map is free and gathers in the open. Send a small group of archers or horsemen at the villagers while the troops sit at your base.",
+  "tags": [
+   "raid",
+   "archer",
+   "villageois",
+   "templiers"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "DN8i1mcPhVc",
+  "channel": "Corvinus1",
+  "kind": "tip",
+  "title": "Montrer des unités pour cacher un passage d'âge",
+  "context": "Général, mars 2026",
+  "steps": [],
+  "fr": "Si tu disparais d'un coup, l'adversaire devine que tu passes l'âge. Continue de montrer quelques cavaliers autour de sa base sans t'engager : il garde son armée chez lui pendant que tu accumules.",
+  "en": "If you suddenly vanish, the opponent guesses you are aging up. Keep showing a few horsemen around the base without committing: the army stays home while you bank.",
+  "tags": [
+   "passage d'âge",
+   "bluff",
+   "cavalier"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "DN8i1mcPhVc",
+  "channel": "Corvinus1",
+  "kind": "reflex",
+  "title": "Or principal bloqué par une tour : or secondaire en cachette",
+  "context": "Abbassides contre Templiers, âge II, mars 2026",
+  "steps": [],
+  "fr": "Quand une tour ennemie bloque ton premier or, envoie discrètement des villageois sur un autre gisement pendant que l'armée adverse est au centre. Il pensera que tu n'as pas d'or. Plus tard, détruis la tour avec un bélier.",
+  "en": "When an enemy tower blocks your first gold, quietly send villagers to another vein while the enemy army is in the middle. The opponent will think you have no gold. Later, destroy the tower with a ram.",
+  "tags": [
+   "or",
+   "tour",
+   "bélier",
+   "abbassides"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "i1eiasNaXr8",
+  "channel": "Jeando Tutos",
+  "kind": "build",
+  "title": "Abbassides : deux forums avec l'aile économique",
+  "context": "Abbassides, âge I-II, janv. 2026",
+  "steps": [
+   "6 premiers villageois aux baies : moulin, un fait la Maison de la sagesse, un autre l'habitation",
+   "Les 2 suivants à l'or, puis tous les autres aux moutons",
+   "À 400 nourriture et 200 or, lancer l'aile économique ; garder 4 villageois à la nourriture, 2 à l'or, le reste au bois",
+   "Avec 50 de bois, 5 villageois construisent le camp de mineurs et récoltent la pierre ; 5 autres restent au bois",
+   "À la fin de l'aile, rechercher Croissant fertile puis Aliments frais, en forçant le dépôt de la nourriture si besoin",
+   "Dès Croissant fertile terminé, vers 4:50-5:00, poser le second forum près du bois et de l'or",
+   "Rallier un forum à la nourriture et l'autre au bois, garder 2 villageois à l'or pour Brouette, puis produire des unités"
+  ],
+  "fr": "Croissant fertile réduit de 30 % le coût des bâtiments économiques et Aliments frais de 40 % celui des villageois. Le second forum arrive vers 5 minutes et se place pour protéger le bois, qui finance les fermes si tu es enfermé.",
+  "en": "Fertile Crescent cuts economic building costs by 30% and Fresh Foodstuffs cuts villager costs by 40%. The second town center lands around 5 minutes and should protect wood, which funds farms if you get boxed in.",
+  "tags": [
+   "abbassides",
+   "aile économique",
+   "deux forums",
+   "croissant fertile",
+   "aliments frais"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "i1eiasNaXr8",
+  "channel": "Jeando Tutos",
+  "kind": "build",
+  "title": "Abbassides : variante à trois forums",
+  "context": "Abbassides, âge II, janv. 2026 (suite de l'ouverture aile économique)",
+  "steps": [
+   "Suivre l'ouverture à deux forums jusqu'à Croissant fertile",
+   "Placer le second forum sur la pierre au lieu du bois",
+   "Ajouter 2 villageois du bois à sa construction, puis les laisser à la pierre",
+   "Rallier les villageois à la nourriture pour que tous les forums produisent sans arrêt",
+   "Garder 2 villageois à l'or pour prendre Brouette tôt",
+   "Poser le troisième forum dès que la pierre et le bois suffisent"
+  ],
+  "fr": "À choisir si l'adversaire joue lui aussi l'économie, ou en partie par équipes. Trois forums n'ont d'intérêt que si la nourriture permet de produire des villageois en continu.",
+  "en": "Choose it if the opponent also plays economy, or in team games. Three town centers only make sense if food lets you produce villagers nonstop.",
+  "tags": [
+   "abbassides",
+   "trois forums",
+   "pierre",
+   "brouette"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "i1eiasNaXr8",
+  "channel": "Jeando Tutos",
+  "kind": "reflex",
+  "title": "Abbassides : deux ou trois forums selon l'éclairage",
+  "context": "Abbassides, âge II, janv. 2026",
+  "steps": [],
+  "fr": "S'il prend de la pierre pour un second forum, ou si un Malien ouvre une deuxième mine à ciel ouvert, fais trois forums. S'il attaque, comme un Français avec sa cavalerie lourde, reste à deux et produis des unités.",
+  "en": "If the opponent takes stone for a second town center, or a Malian opens a second pit mine, go to three town centers. If the opponent attacks, like a French player with heavy cavalry, stay on two and make units.",
+  "tags": [
+   "abbassides",
+   "éclairage",
+   "trois forums",
+   "adaptation"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "i1eiasNaXr8",
+  "channel": "Jeando Tutos",
+  "kind": "counter",
+  "title": "Abbassides contre un passage rapide à l'âge III",
+  "context": "Abbassides, âge II-III, janv. 2026, à jour du patch 15.3",
+  "steps": [
+   "S'arrêter à deux forums",
+   "Mettre tous les villageois à la nourriture (environ deux tiers) et à l'or (environ un tiers), aucun au bois",
+   "Lancer l'âge III à 1200 nourriture et 600 or avant toute production militaire",
+   "Une fois l'âge lancé, retourner au bois pour des bâtiments militaires",
+   "Produire des lanciers contre la cavalerie lourde, des archers à dos de chameau contre les hommes d'armes"
+  ],
+  "fr": "Le passage à l'âge III des Abbassides dure 100 secondes et ne peut pas être accéléré, mais tous les villageois continuent à travailler. Il faut donc le lancer au plus vite, puis utiliser ce temps pour se défendre.",
+  "en": "The Abbasid Castle age-up takes 100 seconds and cannot be sped up, but every villager keeps working. So start it as early as possible, then use that time to defend.",
+  "tags": [
+   "abbassides",
+   "âge iii rapide",
+   "passage d'âge",
+   "archer à dos de chameau"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "i1eiasNaXr8",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Abbassides : 10 structures au plus vite pour l'âge d'or",
+  "context": "Abbassides, âge II, janv. 2026",
+  "steps": [],
+  "fr": "Avec 10 structures reliées à la Maison de la sagesse, tous les villageois récoltent 15 % plus vite. Place les maisons pour étendre la zone jusqu'aux camps, et ajoute une maison de plus s'il t'en manque une seule.",
+  "en": "With 10 structures linked to the House of Wisdom, all villagers gather 15% faster. Place houses to extend the zone to your camps, and add an extra house if you are one short.",
+  "tags": [
+   "abbassides",
+   "âge d'or",
+   "maison de la sagesse",
+   "habitation"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "i1eiasNaXr8",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Abbassides : un ou deux chameaux suffisent contre la cavalerie",
+  "context": "Abbassides, âge II, janv. 2026",
+  "steps": [],
+  "fr": "Les chameaux affaiblissent la cavalerie proche. Un ou deux archers à dos de chameau suffisent contre la cavalerie lourde car ils coûtent cher ; il en faut beaucoup plus contre des hommes d'armes de l'âge III.",
+  "en": "Camels weaken nearby cavalry. One or two camel archers are enough against heavy cavalry because they are expensive; you need many more against Castle Age men-at-arms.",
+  "tags": [
+   "abbassides",
+   "archer à dos de chameau",
+   "cavalerie lourde",
+   "homme d'armes"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "i1eiasNaXr8",
+  "channel": "Jeando Tutos",
+  "kind": "tip",
+  "title": "Répartir bâtisseurs et récolteurs au départ",
+  "context": "Général, âge I, janv. 2026",
+  "steps": [],
+  "fr": "Chaque bâtisseur de plus accélère de moins en moins la construction. Sur le premier moulin, laisse deux villageois construire et envoie les autres récolter tout de suite.",
+  "en": "Each extra builder speeds up construction less and less. On the first mill, let two villagers build and send the others to gather right away.",
+  "tags": [
+   "construction",
+   "villageois",
+   "optimisation"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "ZaE_BRG1Tys",
+  "channel": "KillerPigeon",
+  "kind": "plan",
+  "title": "Abbassides à trois forums contre la Horde d'or",
+  "context": "Abbassides contre Horde d'or, âge II-III, janv. 2026",
+  "steps": [
+   "Aile économique, puis trois forums disposés en triangle pour qu'ils se couvrent avec l'or",
+   "Profiter du rabais sur les villageois : trois forums coûtent moins de nourriture que deux d'une civ normale",
+   "Lanciers et archers avec avant-postes en défense, en tirant d'abord sur les archers ennemis sous le forum",
+   "Envoyer de petits groupes de cavaliers raider ses fermes et ses enclos",
+   "Récolter la nourriture de la forêt furtive et les cerfs cachés pendant qu'il campe les baies",
+   "Passer l'âge III avec l'aile militaire, puis avancer avec ghulams, arbalétriers et chevaliers"
+  ],
+  "fr": "La production lente de la Horde d'or laisse passer les trois forums. Le triangle de forums et les avant-postes usent ses assauts, puis l'avance en villageois décide la partie.",
+  "en": "The Golden Horde's slow production lets three town centers through. The town center triangle and outposts wear down the attacks, then the villager lead decides the game.",
+  "tags": [
+   "abbassides",
+   "trois forums",
+   "horde d'or",
+   "raid",
+   "ghulam"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "ZaE_BRG1Tys",
+  "channel": "KillerPigeon",
+  "kind": "counter",
+  "title": "Horde d'or contre les trois forums abbassides",
+  "context": "Horde d'or contre Abbassides, âge II-III, janv. 2026",
+  "steps": [
+   "Vérifier toutes ses sources de nourriture, surtout cerfs et forêt furtive, quitte à perdre un ou deux cavaliers",
+   "Bloquer l'accès au bois et à la nourriture plutôt que plonger sans cesse sous les forums",
+   "Ajouter des keshiks aux torguuds, qui font peu de dégâts seuls",
+   "Amener au moins deux béliers dès les premiers assauts : ses avant-postes résistent aux torches",
+   "Si l'ovoo des reliques est choisi, ramasser les reliques tout de suite et les déployer sur place"
+  ],
+  "fr": "Les plongeons répétés sous trois forums épuisent l'attaquant. Il faut affamer l'Abbasside, venir avec des béliers et utiliser vite les reliques pour la pierre qui débloque la production par lots.",
+  "en": "Repeated dives under three town centers wear out the attacker. Starve the Abbasid, bring rams, and use relics quickly for the stone that unlocks batch production.",
+  "tags": [
+   "horde d'or",
+   "abbassides",
+   "torguud",
+   "keshik",
+   "bélier",
+   "ovoo"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "ZaE_BRG1Tys",
+  "channel": "KillerPigeon",
+  "kind": "tip",
+  "title": "Horde d'or : enclos précoce",
+  "context": "Horde d'or, âge II, janv. 2026, à jour du patch 16.2",
+  "steps": [],
+  "fr": "Un enclos coûte 275 de bois, contre 300 pour quatre fermes, et ses villageois ne marchent presque pas pour déposer. Il faut par contre aller chercher ce bois, et mettre les villageois à l'abri pendant un raid car l'enclos ne les protège pas.",
+  "en": "A stockyard costs 275 wood versus 300 for four farms, and its villagers barely walk to drop off. You do need to go out for that wood, and to garrison villagers during a raid since the pen does not protect them.",
+  "tags": [
+   "horde d'or",
+   "enclos",
+   "nourriture",
+   "économie"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "ZaE_BRG1Tys",
+  "channel": "KillerPigeon",
+  "kind": "tip",
+  "title": "Horde d'or : ovoos sur la pierre arrière",
+  "context": "Horde d'or, âge I-II, janv. 2026",
+  "steps": [],
+  "fr": "Contre une civ agressive, des ovoos placés à l'arrière de la base sont un gros avantage. La pierre générée tôt et en sécurité ouvre les technologies qui rendent la Horde d'or forte.",
+  "en": "Against an aggressive civ, ovoos at the back of your base are a big advantage. Early, safe stone generation opens the technologies that make the Golden Horde strong.",
+  "tags": [
+   "horde d'or",
+   "ovoo",
+   "pierre"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "ZaE_BRG1Tys",
+  "channel": "KillerPigeon",
+  "kind": "reflex",
+  "title": "Hommes d'armes en approche : archers à dos de chameau",
+  "context": "Abbassides contre Horde d'or, âge II-III, janv. 2026",
+  "steps": [],
+  "fr": "Quand la Horde d'or passe aux hommes d'armes, ajoute des archers à dos de chameau : leurs dégâts de base percent bien l'armure. Côté Horde d'or, c'est le cas où le choix qui renforce l'armure vaut mieux que l'ovoo des reliques.",
+  "en": "When the Golden Horde switches to men-at-arms, add camel archers: their base damage goes through armor well. As the Golden Horde, this is when the armor choice beats the relic ovoo.",
+  "tags": [
+   "abbassides",
+   "archer à dos de chameau",
+   "homme d'armes",
+   "horde d'or"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "ZaE_BRG1Tys",
+  "channel": "KillerPigeon",
+  "kind": "tip",
+  "title": "Abbassides : avant-postes difficiles à brûler",
+  "context": "Contre Abbassides, âge II, janv. 2026",
+  "steps": [],
+  "fr": "La Maison de la sagesse renforce l'armure contre le feu des avant-postes abbassides : les brûler aux torches prend trop de temps. Viens avec des béliers ou contourne-les.",
+  "en": "The House of Wisdom boosts the fire armor of Abbasid outposts: burning them with torches takes too long. Bring rams or go around them.",
+  "tags": [
+   "abbassides",
+   "avant-poste",
+   "bélier",
+   "maison de la sagesse"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Mf-9LIBckKc",
+  "channel": "Mao Mao",
+  "kind": "plan",
+  "title": "Abbassides : tenir deux forums contre les Sengoku",
+  "context": "Abbassides contre Daimyos Sengoku, âge II-III, mai 2026",
+  "steps": [
+   "Aile économique, second forum, et une tour sur l'or situé derrière lui",
+   "Défendre avec des lanciers et des cavaliers, en réparant et en abritant les villageois",
+   "Raider avec quelques cavaliers dès que son armée est chez toi",
+   "Remplacer la nourriture perdue par des fermes bon marché",
+   "Surveiller son or pour lancer l'âge III en même temps que lui",
+   "Prendre l'aile militaire, puis les améliorations de vétéran et +2 armure à distance",
+   "Contre-attaquer avec lanciers, cavaliers, chameaux et cavalerie lourde sur plusieurs fronts"
+  ],
+  "fr": "Même avec plus de 20 villageois perdus, les fermes et la production continue permettent de tenir. Une fois les améliorations de l'âge III prêtes, l'adversaire sans fermes n'a plus la nourriture pour suivre.",
+  "en": "Even after losing more than 20 villagers, farms and nonstop production let you hold. Once the Castle upgrades are in, an opponent without farms lacks the food to keep up.",
+  "tags": [
+   "abbassides",
+   "daimyos sengoku",
+   "deux forums",
+   "lancier",
+   "cavalier"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "Mf-9LIBckKc",
+  "channel": "Mao Mao",
+  "kind": "counter",
+  "title": "Sengoku contre le second forum abbasside",
+  "context": "Daimyos Sengoku contre Abbassides, âge II-III, mai 2026",
+  "steps": [
+   "Attaquer tôt le second forum s'il est posé loin de la base, avec lanciers et archers yumi",
+   "Prendre +1 attaque à distance et amener des béliers",
+   "Bloquer cerfs et baies, et garder un éclaireur pour voir dans la forêt furtive",
+   "Ne pas engager de combat inutile pendant l'accumulation pour l'âge III",
+   "À l'âge III, frapper pendant la minute où ses améliorations ne sont pas finies",
+   "Poser des fermes avant que la nourriture de la carte manque"
+  ],
+  "fr": "Les Sengoku mènent à l'âge II grâce aux yatai et aux yumi peu coûteux. La fenêtre se ferme quand les fermes et les améliorations abbassides arrivent, donc il faut frapper avec du siège et préparer ses propres fermes.",
+  "en": "The Sengoku lead in Feudal thanks to yatai and cheap yumi. The window closes once Abbasid farms and upgrades arrive, so strike with siege and prepare your own farms.",
+  "tags": [
+   "daimyos sengoku",
+   "abbassides",
+   "yumi",
+   "yatai",
+   "bélier"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "Mf-9LIBckKc",
+  "channel": "Mao Mao",
+  "kind": "reflex",
+  "title": "Tour adverse sur l'or : prépare ton âge III",
+  "context": "Abbassides contre Daimyos Sengoku, âge II, mai 2026",
+  "steps": [],
+  "fr": "Une tour neuve sur une mine d'or annonce souvent un passage à l'âge III. Comme celui des Abbassides est lent, mets tout de suite des villageois à l'or pour ne pas affronter des unités améliorées à l'âge II.",
+  "en": "A new tower on a gold mine often signals a Castle age-up. As the Abbasid one is slow, put villagers on gold right away so you do not face upgraded units while still in Feudal.",
+  "tags": [
+   "abbassides",
+   "âge iii",
+   "or",
+   "éclairage"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Mf-9LIBckKc",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Abbassides : l'aile économique permet de jouer enfermé",
+  "context": "Abbassides, âge II, mai 2026",
+  "steps": [],
+  "fr": "Si une cavalerie comme celle des Français te prend la carte, les fermes à prix réduit te sauvent. Elles coûtent plus que les fermes anglaises, mais la récolte plus rapide compense.",
+  "en": "If cavalry such as the French takes the map from you, discounted farms save you. They cost more than English farms, but the faster gathering makes up for it.",
+  "tags": [
+   "abbassides",
+   "aile économique",
+   "ferme",
+   "contrôle de la carte"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "Mf-9LIBckKc",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Placer le second forum : prudence ou accès aux ressources",
+  "context": "Général, âge II, mai 2026",
+  "steps": [],
+  "fr": "Un second forum près de la base est presque impossible à détruire, mais donne moins d'accès à la nourriture. Plus loin, il faut assez d'unités très tôt pour le défendre, surtout sans réparation rapide.",
+  "en": "A second town center close to base is almost impossible to take down but gives less access to food. Further out, you need enough units very early to defend it, especially without fast repairs.",
+  "tags": [
+   "second forum",
+   "placement",
+   "défense"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Mf-9LIBckKc",
+  "channel": "Mao Mao",
+  "kind": "tip",
+  "title": "Garder l'éclaireur avec l'armée en forêt furtive",
+  "context": "Général, mai 2026",
+  "steps": [],
+  "fr": "Sur les cartes à forêt furtive, combattre sans éclaireur fait perdre la vision et laisse filer les villageois cachés. Déplace-le avec ton armée.",
+  "en": "On stealth forest maps, fighting without a scout costs you vision and lets hidden villagers slip away. Move it along with your army.",
+  "tags": [
+   "éclaireur",
+   "forêt furtive",
+   "vision"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "wyWNp43frtw",
+  "channel": "Jeando Gaming",
+  "kind": "plan",
+  "title": "Abbassides : tours avancées avec l'aile militaire contre les Sengoku",
+  "context": "Abbassides contre Daimyos Sengoku, âge I-II, mars 2026",
+  "steps": [
+   "Passer l'âge II avec l'aile militaire, qui donne quatre unités gratuites ; prévoir une habitation à l'avance",
+   "Éclairer sa base pour trouver l'or, le bois et le matsuri",
+   "Envoyer un ou deux villageois poser une tour avancée près de son bois ; éviter d'en faire deux",
+   "Mettre un villageois à la pierre et rechercher Aliments frais",
+   "Ajouter des archers et quelques chameaux, sans combattre sous son forum",
+   "Amener des béliers et brûler le matsuri"
+  ],
+  "fr": "Laisser les Sengoku développer leurs yatai est perdant sur la durée. L'aile militaire et une tour avancée mettent la pression dès le début et gardent les économies à égalité jusqu'à la poussée finale.",
+  "en": "Letting the Sengoku develop their yatai loses in the long run. The military wing and a forward tower apply pressure from the start and keep the economies even until the final push.",
+  "tags": [
+   "abbassides",
+   "daimyos sengoku",
+   "aile militaire",
+   "tour avancée",
+   "matsuri"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "wyWNp43frtw",
+  "channel": "Jeando Gaming",
+  "kind": "counter",
+  "title": "Contrer l'économie de yatai des Sengoku",
+  "context": "Abbassides contre Daimyos Sengoku, âge II, mars 2026",
+  "steps": [
+   "Chercher les yatai partout sur la carte avec un éclaireur",
+   "Un marchand isolé indique un yatai proche : aller le détruire",
+   "Garder la pression sur sa base pour l'empêcher de prendre la carte",
+   "Finir par le matsuri avec des béliers"
+  ],
+  "fr": "Les yatai fournissent des ressources même quand la base est sous pression. Traque-les en suivant les marchands, sinon ta pression ne suffit pas.",
+  "en": "Yatai provide resources even when the base is under pressure. Hunt them by following merchants, otherwise your pressure is not enough.",
+  "tags": [
+   "daimyos sengoku",
+   "yatai",
+   "matsuri",
+   "éclaireur"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "wyWNp43frtw",
+  "channel": "Jeando Gaming",
+  "kind": "reflex",
+  "title": "Il assiège ta tour avancée : prends son armée à revers",
+  "context": "Abbassides contre Daimyos Sengoku, âge II, mars 2026",
+  "steps": [],
+  "fr": "Quand archers et hommes d'armes ennemis se collent à ta tour pour la brûler, envoie toute ton armée tout de suite. Ils combattent sous le tir de la tour, c'est le meilleur moment pour gagner le combat décisif.",
+  "en": "When enemy archers and men-at-arms bunch up to burn your tower, send your whole army at once. They fight under tower fire, the best moment to win the decisive battle.",
+  "tags": [
+   "tour avancée",
+   "archer",
+   "homme d'armes",
+   "combat"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "wyWNp43frtw",
+  "channel": "Jeando Gaming",
+  "kind": "tip",
+  "title": "Résistance corps à corps contre les hommes d'armes",
+  "context": "Abbassides contre Daimyos Sengoku, âge II, mars 2026",
+  "steps": [],
+  "fr": "Si l'adversaire mise sur les hommes d'armes à l'âge II, prends l'amélioration d'armure au corps à corps à la forge, puis les dégâts de flèches pour tes archers.",
+  "en": "If the opponent relies on feudal men-at-arms, take the melee armor upgrade at the blacksmith, then arrow damage for your archers.",
+  "tags": [
+   "forge",
+   "homme d'armes",
+   "armure",
+   "archer"
+  ],
+  "level": "low",
+  "verif": "ok"
+ }
+]
