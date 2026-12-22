@@ -6,7 +6,8 @@ import { pageTitle } from "@/i18n/page-title";
 import { Link } from "@/i18n/navigation";
 import { currentUser } from "@/core/account/current";
 import { FORMATS } from "@/games/aoe4/draft/engine";
-import { draftMaps, rankedMaps, type DraftMap } from "@/games/aoe4/draft/pools";
+import { DraftMapPicker, type MapPickerLabels } from "@/games/aoe4/components/draft-map-picker";
+import { draftMaps, rankedMaps } from "@/games/aoe4/draft/pools";
 import { ownDraftProfiles } from "@/games/aoe4/draft/profiles";
 import { myRooms } from "@/games/aoe4/draft/store";
 
@@ -15,26 +16,6 @@ export const generateMetadata = pageTitle("draft", { path: "/aoe4/outils/draft" 
 const TIMERS = [0, 30, 60, 90, 120];
 const chip =
   "cursor-pointer rounded-lg border border-border bg-card px-3 py-2 text-sm font-medium tabular-nums transition-colors hover:border-info has-[:checked]:border-brand has-[:checked]:bg-brand/12 has-[:checked]:text-foreground has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-info";
-
-/** Map tiles to tick, with the game's thumbnail. */
-function MapGrid({ maps, checked }: { maps: DraftMap[]; checked: boolean }) {
-  return (
-    <div className="grid grid-cols-3 gap-2 sm:grid-cols-5 lg:grid-cols-7">
-      {maps.map((m) => (
-        <label key={m.slug} className="group relative cursor-pointer overflow-hidden rounded-lg border border-border bg-muted/30 opacity-55 transition has-[:checked]:border-brand has-[:checked]:opacity-100 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-info">
-          <input type="checkbox" name="map" value={m.slug} defaultChecked={checked} className="peer sr-only" />
-          {m.image ? (
-            // eslint-disable-next-line @next/next/no-img-element -- 220 px WebP thumbnails
-            <img src={m.image} alt="" loading="lazy" width={220} height={220} className="aspect-square w-full object-cover" />
-          ) : (
-            <span className="block aspect-square w-full" />
-          )}
-          <span className="block truncate px-1.5 py-1 text-center text-[11px] font-medium sm:text-xs">{m.name}</span>
-        </label>
-      ))}
-    </div>
-  );
-}
 
 /**
  * Which of the player's own verified profiles shows the result. Nothing is ticked by default: the player picks it each
@@ -75,8 +56,7 @@ async function Create({ error }: { error: Promise<string | undefined> }) {
     );
   }
   const [maps, ranked] = [draftMaps(lang === "en" ? "en" : "fr"), new Set(await rankedMaps())];
-  const inRanked = maps.filter((m) => ranked.has(m.slug));
-  const others = maps.filter((m) => !ranked.has(m.slug));
+  const mapLabels = Object.fromEntries((["all", "land", "hybrid", "water", "checkAll", "uncheckAll", "ranked"] as const).map((k) => [k, t(`map_${k}`)])) as MapPickerLabels;
   const [rooms, profiles] = await Promise.all([myRooms(c.db, c.user.id).catch(() => []), ownDraftProfiles(c.db, c.user.id)]);
   const { createDraftRoom } = await import("./actions");
   return (
@@ -114,14 +94,7 @@ async function Create({ error }: { error: Promise<string | undefined> }) {
         <fieldset className="space-y-2">
           <legend className="text-sm font-semibold">{t("maps")}</legend>
           <p className="text-xs text-muted-foreground">{t("mapsHint")}</p>
-          <p className="text-xs font-semibold text-muted-foreground">{t("rankedMaps")}</p>
-          <MapGrid maps={inRanked} checked />
-          <details className="group rounded-lg border border-border">
-            <summary className="cursor-pointer px-3 py-2 text-sm font-medium">{t("otherMaps", { count: others.length })}</summary>
-            <div className="p-2">
-              <MapGrid maps={others} checked={false} />
-            </div>
-          </details>
+          <DraftMapPicker maps={maps} ranked={[...ranked]} labels={mapLabels} />
         </fieldset>
         <button type="submit" className="w-full rounded-lg bg-brand px-4 py-2.5 text-sm font-semibold text-on-brand transition-opacity hover:opacity-90 sm:w-auto">
           {t("create")}

@@ -5828,7 +5828,12 @@
     "friendly": "Friendly series",
     "win": "Win",
     "loss": "Loss",
-    "rankedMaps": "Ranked 1v1 maps (ticked)",
-    "otherMaps": "All other maps ({count})"
+    "map_all": "All",
+    "map_land": "Land",
+    "map_hybrid": "Hybrid",
+    "map_water": "Water",
+    "map_checkAll": "Tick all",
+    "map_uncheckAll": "Untick all",
+    "map_ranked": "Ranked"
   }
 }

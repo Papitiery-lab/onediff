@@ -1,7 +1,8 @@
 /**
  * Every AoE IV map of the game's map list (Martin's captures of 22/12: 70 maps), with the game's own French name, aoe4world's
  * English name and id, and whether 1DIFF serves its thumbnail (public/aoe4/maps/<slug>.webp, cut from those captures).
- * Thumbnails hidden by the cursor or a tooltip in the captures are left out (thumb absent) until new captures come.
+ * Some thumbnails were partly hidden by the cursor in the captures (Martin will send better ones: re-cut them with
+ * scripts/aoe4-maps/cut-thumbnails.py). Without thumb, the wiki icon shows, or a neutral tile (Ascension: hidden by a tooltip).
  * Kept free of imports so maps.ts can read the names from here.
  */
 export type MapKindAll = "land" | "hybrid" | "water";
@@ -39,7 +40,7 @@ export const ALL_MAPS: GameMap[] = [
   { slug: "ancient-spires", en: "Ancient Spires", fr: "Flèches antiques", id: 176990, kind: "land", thumb: true },
   { slug: "forts", en: "Forts", fr: "Forteresses", id: 2144484, kind: "land", thumb: true },
   { slug: "black-forest", en: "Black Forest", fr: "Forêt noire", id: 131388, kind: "land", thumb: true },
-  { slug: "thickets", en: "Thickets", fr: "Fourrés", id: 2064642, kind: "hybrid", thumb: true },
+  { slug: "thickets", en: "Thickets", fr: "Fourrés", id: 2064642, kind: "land", thumb: true },
   { slug: "gorge", en: "Gorge", fr: "Gorge", id: 2135363, kind: "land", thumb: true },
   { slug: "highwoods", en: "Highwoods", fr: "Haut-bois", id: 9000134, kind: "land", thumb: true },
   { slug: "golden-heights", en: "Golden Heights", fr: "Hauteurs d'or", id: 2144958, kind: "hybrid", thumb: true },
@@ -54,7 +55,7 @@ export const ALL_MAPS: GameMap[] = [
   { slug: "danube-river", en: "Danube River", fr: "Le Danube", id: 201383, kind: "hybrid" },
   { slug: "lipany", en: "Lipany", fr: "Lipany", id: 187793, kind: "land" },
   { slug: "marshland", en: "Marshland", fr: "Marais", id: 2074335, kind: "land" },
-  { slug: "michi", en: "Michi", fr: "Michi", id: 9001986, kind: "land" },
+  { slug: "michi", en: "Michi", fr: "Michi", id: 9001986, kind: "land", thumb: true },
   { slug: "migration", en: "Migration", fr: "Migration", id: 2059808, kind: "water", thumb: true },
   { slug: "megarandom", en: "MegaRandom", fr: "Méga aléatoire", id: 180448, kind: "land", thumb: true },
   { slug: "land-megarandom", en: "Land MegaRandom", fr: "Méga aléatoire (terrestre)", id: 2161651, kind: "land", thumb: true },
@@ -66,10 +67,10 @@ export const ALL_MAPS: GameMap[] = [
   { slug: "four-lakes", en: "Four Lakes", fr: "Quatre lacs", id: 2122003, kind: "hybrid", thumb: true },
   { slug: "relic-river", en: "Relic River", fr: "Rivière aux reliques", id: 5015032, kind: "hybrid", thumb: true },
   { slug: "rocky-river", en: "Rocky River", fr: "Rivière rocheuse", id: 2141179, kind: "hybrid", thumb: true },
-  { slug: "rugged", en: "Rugged", fr: "Rocheux", id: 2072042, kind: "land" },
+  { slug: "rugged", en: "Rugged", fr: "Rocheux", id: 2072042, kind: "land", thumb: true },
   { slug: "king-of-the-hill", en: "King of the Hill", fr: "Roi de la colline", id: 177556, kind: "land" },
-  { slug: "socotra", en: "Socotra", fr: "Socotra", id: 5010004, kind: "water" },
-  { slug: "wasteland", en: "Wasteland", fr: "Terre en friche", id: 9000242, kind: "land" },
+  { slug: "socotra", en: "Socotra", fr: "Socotra", id: 5010004, kind: "hybrid", thumb: true },
+  { slug: "wasteland", en: "Wasteland", fr: "Terre en friche", id: 9000242, kind: "land", thumb: true },
   { slug: "sunkenlands", en: "Sunkenlands", fr: "Terres englouties", id: 2145747, kind: "land" },
   { slug: "hidden-valley", en: "Hidden Valley", fr: "Vallée cachée", id: 2144600, kind: "land", thumb: true },
   { slug: "waterlanes", en: "Waterlanes", fr: "Voies de l'eau", id: 2145701, kind: "hybrid", thumb: true },

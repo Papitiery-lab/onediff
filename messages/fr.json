@@ -5828,7 +5828,12 @@
     "friendly": "Séries amicales",
     "win": "Victoire",
     "loss": "Défaite",
-    "rankedMaps": "Cartes du classé 1v1 (cochées)",
-    "otherMaps": "Toutes les autres cartes ({count})"
+    "map_all": "Toutes",
+    "map_land": "Terrestres",
+    "map_hybrid": "Hybrides",
+    "map_water": "Eau",
+    "map_checkAll": "Tout cocher",
+    "map_uncheckAll": "Tout décocher",
+    "map_ranked": "Classé"
   }
 }

@@ -916,7 +916,10 @@ const MAP_FR: Record<string, string> = {
   Mediterranean: "Méditerranée",
 };
 const KIND_NO_SHEET: Record<string, MapKind> = {
-  ...Object.fromEntries(ALL_MAPS.map((m) => [m.en, m.kind])), "West Lake": "hybrid", Nagari: "land", Thickets: "land", "Mongolian Heights": "land", "Boulder Bay": "hybrid", "Four Lakes": "hybrid", Mediterranean: "water", Migration: "water", "Forest Ponds": "land", "French Pass": "land", "Rocky River": "hybrid", Prairie: "land" };
+  // Every map of the game (all-maps.ts), and one that left the list.
+  ...Object.fromEntries(ALL_MAPS.map((m) => [m.en, m.kind])),
+  Mediterranean: "water",
+};
 
 /** A map name in the reader's language (aoe4world's English name otherwise). */
 export const mapName = (name: string, lang: Lang) => (lang === "fr" ? (MAP_FR[name] ?? name) : name);
