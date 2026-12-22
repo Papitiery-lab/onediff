@@ -1,3 +1,4 @@
+import { ALL_MAPS } from "./all-maps";
 // How each ranked AoE IV map is built, for strategy: open or closed, where the gold and stone lie and
 // how exposed they are, water, hills, sacred sites, trade posts, and the game plans it rewards.
 //
@@ -910,40 +911,12 @@ export const txt = (t: Txt, lang: Lang) => t[lang];
  * and the type of the maps that have no sheet yet. Keys are aoe4world's spelling.
  */
 const MAP_FR: Record<string, string> = {
-  "Dry Arabia": "Arabie aride",
-  Cliffside: "Falaises",
-  Fangs: "Crocs",
-  "Golden Pit": "Fosse dorée",
-  Highwoods: "Hauts-Bois",
-  Marshland: "Marécages",
-  "King of the Hill": "Roi de la colline",
-  Waterholes: "Points d'eau",
-  Archipelago: "Archipel",
-  "The Pit": "La Fosse",
-  Flankwoods: "Bois des flancs",
-  "Golden Heights": "Hauteurs dorées",
-  Baltic: "Baltique",
-  "Hill and Dale": "Monts et vallées",
-  Sunkenlands: "Terres englouties",
-  "Relic River": "Rivière des reliques",
-  "Snake River": "Rivière du serpent",
-  Waterlanes: "Voies d'eau",
-  "Mountain Clearing": "Clairière de montagne",
-  "Danube River": "Danube",
-  Altai: "Altaï",
-  "West Lake": "Lac de l'Ouest",
-  Thickets: "Fourrés",
-  "Mongolian Heights": "Hauteurs mongoles",
-  "Boulder Bay": "Baie des rochers",
-  "French Pass": "Col français",
-  "Forest Ponds": "Étangs de la forêt",
-  "Rocky River": "Rivière rocheuse",
-  "Four Lakes": "Quatre lacs",
-  Prairie: "Prairie",
-  Migration: "Migration",
+  // The game's own French names (Martin's captures of the map list, 22/12), for every map of the game.
+  ...Object.fromEntries(ALL_MAPS.map((m) => [m.en, m.fr])),
   Mediterranean: "Méditerranée",
 };
-const KIND_NO_SHEET: Record<string, MapKind> = { "West Lake": "hybrid", Nagari: "land", Thickets: "land", "Mongolian Heights": "land", "Boulder Bay": "hybrid", "Four Lakes": "hybrid", Mediterranean: "water", Migration: "water", "Forest Ponds": "land", "French Pass": "land", "Rocky River": "hybrid", Prairie: "land" };
+const KIND_NO_SHEET: Record<string, MapKind> = {
+  ...Object.fromEntries(ALL_MAPS.map((m) => [m.en, m.kind])), "West Lake": "hybrid", Nagari: "land", Thickets: "land", "Mongolian Heights": "land", "Boulder Bay": "hybrid", "Four Lakes": "hybrid", Mediterranean: "water", Migration: "water", "Forest Ponds": "land", "French Pass": "land", "Rocky River": "hybrid", Prairie: "land" };
 
 /** A map name in the reader's language (aoe4world's English name otherwise). */
 export const mapName = (name: string, lang: Lang) => (lang === "fr" ? (MAP_FR[name] ?? name) : name);

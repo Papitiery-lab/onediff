@@ -2866,7 +2866,7 @@
       "highGold": "Lots of gold: expensive units (knights, men-at-arms) stay affordable for long.",
       "lowWood": "Little wood: place camps well and save wood for what matters."
     },
-    "imagesSource": "Map pictures: Age of Empires Series Wiki (Fandom)."
+    "imagesSource": "Map pictures: the game's map list, otherwise the Age of Empires Series Wiki (Fandom)."
   },
   "Privacy": {
     "title": "Privacy",
@@ -5827,6 +5827,8 @@
     "blockLead": "Series played with the 1DIFF draft, scores confirmed by both players.",
     "friendly": "Friendly series",
     "win": "Win",
-    "loss": "Loss"
+    "loss": "Loss",
+    "rankedMaps": "Ranked 1v1 maps (ticked)",
+    "otherMaps": "All other maps ({count})"
   }
 }

@@ -2866,7 +2866,7 @@
       "highGold": "Beaucoup d'or : les unités chères (chevaliers, hommes d'armes) sont jouables longtemps.",
       "lowWood": "Peu de bois : placez bien les camps et gardez le bois pour l'essentiel."
     },
-    "imagesSource": "Illustrations des cartes : Age of Empires Series Wiki (Fandom)."
+    "imagesSource": "Illustrations des cartes : la liste des cartes du jeu, sinon l'Age of Empires Series Wiki (Fandom)."
   },
   "Privacy": {
     "title": "Confidentialité",
@@ -5827,6 +5827,8 @@
     "blockLead": "Séries jouées avec la draft 1DIFF, scores validés par les deux joueurs.",
     "friendly": "Séries amicales",
     "win": "Victoire",
-    "loss": "Défaite"
+    "loss": "Défaite",
+    "rankedMaps": "Cartes du classé 1v1 (cochées)",
+    "otherMaps": "Toutes les autres cartes ({count})"
   }
 }

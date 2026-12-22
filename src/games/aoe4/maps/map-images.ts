@@ -1,3 +1,5 @@
+import { gameMap, mapThumb } from "./all-maps";
+
 // Map icons from the Age of Empires Series Wiki (ageofempires.fandom.com), read on 06/12/2026:
 // the "Image" of each map's infobox, served by the wiki's image host at 320 px wide.
 export const MAP_IMAGES: Record<string, string> = {
@@ -29,3 +31,13 @@ export const MAP_IMAGES: Record<string, string> = {
   "altai": "https://static.wikia.nocookie.net/ageofempires/images/f/f7/Altai_icon_AoE4.png/revision/latest/scale-to-width-down/320?cb=20220214170140",
   "canal": "https://static.wikia.nocookie.net/ageofempires/images/1/11/Canal_icon_AoE4.png/revision/latest?cb=20240523125528",
 };
+
+
+/**
+ * The picture of a map (slug, aoe4world name or id): 1DIFF's own thumbnail cut from the game's map list first, the wiki icon
+ * otherwise (for the few thumbnails still hidden in the captures), null when there is neither.
+ */
+export function mapImage(key: string | number | null | undefined): string | null {
+  const slug = gameMap(key)?.slug ?? (typeof key === "string" ? key : null);
+  return mapThumb(key) ?? (slug ? MAP_IMAGES[slug] ?? null : null);
+}
