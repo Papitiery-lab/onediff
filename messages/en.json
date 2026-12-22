@@ -12,8 +12,7 @@
     "quiz": "AoE IV quiz",
     "draft": "AoE IV draft: bans, picks and snipes",
     "civMatch": "Which civ is for me? AoE IV",
-    "paths": "AoE IV paths by level",
-    "buildEditor": "AoE IV build editor"
+    "paths": "AoE IV paths by level"
   },
   "Aoe4MyStats": {
     "loading": "Loading…"
@@ -512,9 +511,7 @@
     "theStepsAreWrittenBy": "The steps are written by the build's author, often in English. Icons, ages and resources follow the site's language.",
     "loadingBuild": "Loading build…",
     "fromVideo": "Build written down by 1DIFF from {creator}'s video.",
-    "localSteps": "The steps follow what the video says and shows: game times and villagers read on screen. An empty cell: the video does not give that number.",
-    "madeOn1diff": "Build written on 1DIFF by its author.",
-    "editBuild": "Edit"
+    "localSteps": "The steps follow what the video says and shows: game times and villagers read on screen. An empty cell: the video does not give that number."
   },
   "Aoe4BuildsPage": {
     "feudal": "Feudal",
@@ -530,8 +527,7 @@
     "builds": "Builds",
     "communityBuildOrdersByCivilization": "Community build orders, by civilization and play style.",
     "loadingBuilds": "Loading builds…",
-    "by": "by {author}",
-    "writeMine": "Write my build"
+    "by": "by {author}"
   },
   "Aoe4Progress": {
     "pickGroup": {
@@ -1354,9 +1350,7 @@
     "civMatch": "Which civ is for me?",
     "civMatchDesc": "30 questions to find your civ",
     "paths": "Paths by level",
-    "pathsDesc": "Tips in order, step by step",
-    "buildEditor": "Build editor",
-    "buildEditorDesc": "Write and share your build"
+    "pathsDesc": "Tips in order, step by step"
   },
   "Lol": {
     "hubSignIn": "Sign in to see your profile and games.",
@@ -6120,48 +6114,5 @@
     "confirme_imperial_goal": "Key technologies, waiting for the right mass of units, using your lead.",
     "confirme_late_title": "Late game",
     "confirme_late_goal": "Few villagers left: you have to fight. Cut the enemy's gold and production."
-  },
-  "Aoe4BuildEditor": {
-    "title": "Build editor",
-    "lead": "Write your own build order, step by step: time, villagers, split, what to do. It then opens like any build, with the timer, comes first in the overlay's builds when you play that civilization, and you share it by its link.",
-    "mine": "My builds",
-    "newBuild": "New build",
-    "edit": "Edit",
-    "none": "No build saved yet.",
-    "name": "Build name",
-    "civ": "Civilization",
-    "pickCiv": "Choose…",
-    "style": "Style",
-    "noStyle": "Not set",
-    "description": "Description (optional)",
-    "video": "YouTube video (optional)",
-    "videoHint": "A youtube.com or youtu.be link: the video shows on the build's page.",
-    "steps": "Steps",
-    "age": "Age",
-    "time": "Time",
-    "villagers": "Vill.",
-    "food": "Food",
-    "wood": "Wood",
-    "gold": "Gold",
-    "stone": "Stone",
-    "what": "What to do",
-    "whatPlaceholder": "What to do at this step",
-    "addStep": "Add a step",
-    "duplicate": "Duplicate",
-    "remove": "Remove the step",
-    "up": "Move up",
-    "down": "Move down",
-    "save": "Save",
-    "saved": "Saved",
-    "view": "See the build",
-    "delete": "Delete",
-    "confirmDelete": "Delete this build? This cannot be undone.",
-    "errorInvalid": "A name, a civilization or a step is missing.",
-    "errorLimit": "You have reached 30 builds: delete one to create another.",
-    "errorSignin": "Sign in to save your build.",
-    "errorBusy": "Too many saves at once, try again in a minute.",
-    "errorNotFound": "This build no longer exists.",
-    "stepN": "Step {n}",
-    "localDraft": "Your draft stays on this device in the meantime."
   }
 }

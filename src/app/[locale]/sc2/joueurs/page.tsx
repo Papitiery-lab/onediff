@@ -71,7 +71,7 @@ async function Results({ searchParams }: { searchParams: Promise<{ q?: string }>
               {mine.map((g) => (
                 <li key={g.profileId}>
                   <Link href={`/sc2/joueurs/${g.profileId}`} className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3.5 py-1.5 text-sm font-medium transition-colors hover:border-mustard/60">
-                    <Star className="size-3.5 fill-current text-mustard-text" aria-hidden /> {g.name}
+                    <Star className="size-3.5 fill-current text-mustard" aria-hidden /> {g.name}
                   </Link>
                 </li>
               ))}

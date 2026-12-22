@@ -71,7 +71,7 @@ async function DungeonFilter({ searchParams }: { searchParams: SP }) {
   if (!season || season.dungeons.length === 0) return null;
   const on = one(sp.donjon);
   const href = (slug: string) => `/wow/mythique-plus${slug ? `?donjon=${slug}` : ""}`;
-  const tile = "relative flex h-16 min-w-24 items-end justify-center overflow-hidden rounded-lg border-2 bg-muted text-sm font-extrabold tracking-wide text-foreground transition";
+  const tile = "relative flex h-16 min-w-24 items-end justify-center overflow-hidden rounded-lg border-2 bg-muted text-sm font-extrabold tracking-wide text-white [text-shadow:0_1px_4px_#000] transition";
   return (
     <ul className="flex gap-2 overflow-x-auto pb-1" aria-label={t("dungeonsSeason", { season: season.name })}>
       <li className="shrink-0">
@@ -84,7 +84,7 @@ async function DungeonFilter({ searchParams }: { searchParams: SP }) {
           <Link href={href(d.slug)} title={d.name} aria-label={d.name} className={`${tile} ${on === d.slug ? "border-info" : "border-border opacity-80 hover:opacity-100"}`}>
             {(d.image ?? d.icon) && <img src={(d.image ?? d.icon)!} alt="" className="absolute inset-0 size-full object-cover" loading="lazy" />}
             <span className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" aria-hidden />
-            <span className="relative mb-1.5 text-white [text-shadow:0_1px_4px_#000]">{d.short}</span>
+            <span className="relative mb-1.5">{d.short}</span>
           </Link>
         </li>
       ))}

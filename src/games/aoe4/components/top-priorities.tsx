@@ -76,7 +76,7 @@ export function TopPriorities({ top, strengths, href, lang, title, sub, more, no
         </div>
       )}
       {top.length === 0 && !(watch && watch.items.length > 0) ? (
-        <p className="mt-2 text-sm font-medium text-teal-text">{none}</p>
+        <p className="mt-2 text-sm font-medium text-teal">{none}</p>
       ) : shown.length > 0 && (
         <ol className="mt-2 divide-y divide-border">
           {shown.map((p, i) => (
@@ -85,7 +85,7 @@ export function TopPriorities({ top, strengths, href, lang, title, sub, more, no
               <div className="min-w-0">
                 <h3 className="font-semibold leading-snug">{p.title}</h3>
                 <p className="mt-0.5 text-sm text-muted-foreground">{p.why}</p>
-                {p.fix && <p className="mt-1 text-sm font-medium text-teal-text">{p.fix}</p>}
+                {p.fix && <p className="mt-1 text-sm font-medium text-teal">{p.fix}</p>}
                 {tips?.[p.id] && (
                   <p className="mt-1 text-xs text-muted-foreground">
                     <span className="font-medium text-foreground">{lang === "en" ? "Pros say: " : "Les pros : "}</span>
@@ -124,7 +124,7 @@ export function TopPriorities({ top, strengths, href, lang, title, sub, more, no
       )}
       {strengths.length > 0 && (
         <div className="mt-2 border-t border-border pt-2 text-sm">
-          <p className="font-semibold text-teal-text">{strengths.length > 1 ? (lang === "en" ? "Your strengths" : "Tes points forts") : lang === "en" ? "Your strength" : "Ton point fort"}</p>
+          <p className="font-semibold text-teal">{strengths.length > 1 ? (lang === "en" ? "Your strengths" : "Tes points forts") : lang === "en" ? "Your strength" : "Ton point fort"}</p>
           <ul className="mt-1 list-disc space-y-0.5 pl-5">
             {strengths.map((t) => (
               <li key={t}>{t}</li>

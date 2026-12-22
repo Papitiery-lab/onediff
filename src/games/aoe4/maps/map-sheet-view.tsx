@@ -15,7 +15,7 @@ export function mapNoteText(t: T, note: MapNote, lang: Lang): string {
   return t(`notes.${note.key}`, { civs });
 }
 
-const TONE = { good: "bg-teal/15 text-teal-text", mid: "bg-mustard/15 text-mustard-text", bad: "bg-danger/15 text-danger", plain: "bg-muted text-muted-foreground" };
+const TONE = { good: "bg-teal/15 text-teal", mid: "bg-mustard/15 text-mustard", bad: "bg-danger/15 text-danger", plain: "bg-muted text-muted-foreground" };
 
 function Tag({ tone = "plain", children }: { tone?: keyof typeof TONE; children: React.ReactNode }) {
   return <span className={cn("rounded-md px-2 py-0.5 text-xs font-medium", TONE[tone])}>{children}</span>;

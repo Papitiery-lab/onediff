@@ -5,10 +5,6 @@ import { seoMetadata } from "@/core/site/seo";
 import { getLocale, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { connection } from "next/server";
-import { getDb, hasDatabase } from "@/core/db";
-import { currentUser } from "@/core/account/current";
-import { getUserBuild, isUserBuildId } from "@/games/aoe4/builds/user-builds";
 import { ExternalLink } from "lucide-react";
 import { buildUrl, getBuild, type Aoe4GuidesError } from "@/games/aoe4/aoe4guides/client";
 import { ageName } from "@/games/aoe4/data/catalog";
@@ -112,27 +108,13 @@ function StepsTable({ steps, pills }: { steps: BuildStepDetail[]; pills: (typeof
   );
 }
 
-/** A build written in the 1DIFF editor, read at each visit (its author may have just changed it). */
-async function userBuild(id: string) {
-  await connection();
-  const db = hasDatabase() ? await getDb() : null;
-  return db ? getUserBuild(db, id).catch(() => null) : null;
-}
-
 async function Build({ params }: { params: Promise<{ id: string }> }) {
   const lang = (await getLocale()) as Lang;
   const tr = await getTranslations("Aoe4BuildPage");
   const { id } = await params;
   let b;
-  // Its author sees an "edit" link.
-  let mine = false;
   try {
-    if (isUserBuildId(id)) {
-      const own = await userBuild(id);
-      if (!own) notFound();
-      b = own;
-      mine = (await currentUser())?.user.id === own.authorUid;
-    } else b = await getBuild(id);
+    b = await getBuild(id);
   } catch (e) {
     // The error crosses the cache boundary, so check its status rather than its class.
     const status = (e as Partial<Aoe4GuidesError>).status;
@@ -171,14 +153,7 @@ async function Build({ params }: { params: Promise<{ id: string }> }) {
             .filter(Boolean)
             .join(" · ")}
         </p>
-        {isUserBuildId(b.id) ? (
-          <p className="text-sm text-muted-foreground">
-            {tr("madeOn1diff")}{" "}
-            {mine ? (
-              <Link href={`/aoe4/builds/editeur?id=${b.id}`} className="font-medium text-brand-text hover:underline">{tr("editBuild")}</Link>
-            ) : null}
-          </p>
-        ) : b.local ? (
+        {b.local ? (
           // Written on 1DIFF from the video: the creator and the video are the source.
           <p className="text-sm text-muted-foreground">
             {tr("fromVideo", { creator: b.creatorName ?? "" })}{" "}
@@ -259,11 +234,8 @@ async function Build({ params }: { params: Promise<{ id: string }> }) {
 export async function generateMetadata({ params }: PageProps<"/[locale]/aoe4/builds/[id]">) {
   const lang = (await getLocale()) as Lang;
   const { id } = await params;
-  const [locale, t] = await Promise.all([getLocale(), getTranslations("Seo")]);
+  const [locale, t, b] = await Promise.all([getLocale(), getTranslations("Seo"), getBuild(id).catch(() => null)]);
   const path = `/aoe4/builds/${id}`;
-  // Players' own builds are reached by link only: never indexed, and no database read for the title.
-  if (isUserBuildId(id)) return seoMetadata({ path, locale, title: t("builds.title"), description: t("builds.description"), noindex: true });
-  const b = await getBuild(id).catch(() => null);
   if (!b) return seoMetadata({ path, locale, title: t("builds.title"), description: t("builds.description"), noindex: true });
   const values = { title: b.title, civ: civCodeLabel(b.civ, lang) };
   return seoMetadata({ path, locale, title: t("build.title", values), description: t("build.description", values) });

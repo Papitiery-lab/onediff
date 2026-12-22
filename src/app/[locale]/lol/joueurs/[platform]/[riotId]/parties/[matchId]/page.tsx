@@ -117,7 +117,7 @@ async function Analysis({ params }: { params: Promise<{ platform: string; riotId
             <ul className="space-y-1.5 text-sm">
               {tips.map((x) => (
                 <li key={x.text} className="flex gap-2">
-                  <span aria-hidden className={x.tone === "good" ? "text-success" : "text-mustard-text"}>{x.tone === "good" ? "▲" : "●"}</span>
+                  <span aria-hidden className={x.tone === "good" ? "text-success" : "text-mustard"}>{x.tone === "good" ? "▲" : "●"}</span>
                   <span>{x.text}</span>
                 </li>
               ))}

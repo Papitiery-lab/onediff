@@ -4,7 +4,7 @@ import type { League, Race } from "@/games/sc2/pulse/model";
 /** Race colours: Terran blue, Protoss gold, Zerg pink (site tokens, readable day and night). */
 export const RACE_TEXT: Record<Race, string> = {
   terran: "text-info-text",
-  protoss: "text-mustard-text",
+  protoss: "text-mustard",
   zerg: "text-pink-text",
   random: "text-muted-foreground",
 };

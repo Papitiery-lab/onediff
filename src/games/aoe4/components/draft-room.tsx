@@ -203,7 +203,7 @@ export function DraftRoom({
             {view.tournament ? <p className="truncate text-sm text-muted-foreground">{view.tournament}</p> : null}
           </div>
           <button type="button" onClick={() => copy("link")} className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-1.5 text-sm font-medium hover:border-info">
-            {copied === "link" ? <Check className="size-4 text-teal-text" aria-hidden /> : <Link2 className="size-4" aria-hidden />}
+            {copied === "link" ? <Check className="size-4 text-teal" aria-hidden /> : <Link2 className="size-4" aria-hidden />}
             {copied === "link" ? L.copied : L.share}
           </button>
         </div>
@@ -232,7 +232,7 @@ export function DraftRoom({
           mine ? "border-brand bg-brand/15" : "border-border bg-card/95",
         )}
       >
-        {done ? <Trophy className="size-5 shrink-0 text-mustard-text" aria-hidden /> : mine ? <Crosshair className="size-5 shrink-0 text-brand" aria-hidden /> : <Dices className="size-5 shrink-0 text-muted-foreground" aria-hidden />}
+        {done ? <Trophy className="size-5 shrink-0 text-mustard" aria-hidden /> : mine ? <Crosshair className="size-5 shrink-0 text-brand" aria-hidden /> : <Dices className="size-5 shrink-0 text-muted-foreground" aria-hidden />}
         <span className="min-w-0 flex-1">{mine ? <span className="mr-1.5 text-brand-text">{L.yourTurn} ·</span> : null}{status}</span>
         {left !== null ? (
           <span className={cn("inline-flex items-center gap-1 tabular-nums", left <= 10 && "text-danger")}>
@@ -448,7 +448,7 @@ export function DraftRoom({
                     </div>
                     {g.winner !== null ? (
                       <span className="inline-flex max-w-[45%] items-center gap-1 truncate rounded-md bg-mustard/15 px-2 py-1 text-xs font-semibold">
-                        <Trophy className="size-3.5 shrink-0 text-mustard-text" aria-hidden />
+                        <Trophy className="size-3.5 shrink-0 text-mustard" aria-hidden />
                         <span className="truncate">{name(g.winner)}</span>
                       </span>
                     ) : null}
@@ -525,7 +525,7 @@ export function DraftRoom({
 
       {done ? (
         <button type="button" onClick={() => copy("recap")} className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-2 text-sm font-medium hover:border-info">
-          {copied === "recap" ? <Check className="size-4 text-teal-text" aria-hidden /> : <Copy className="size-4" aria-hidden />}
+          {copied === "recap" ? <Check className="size-4 text-teal" aria-hidden /> : <Copy className="size-4" aria-hidden />}
           {copied === "recap" ? L.copied : L.recap}
         </button>
       ) : null}

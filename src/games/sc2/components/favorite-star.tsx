@@ -17,7 +17,7 @@ export function FavoriteStar({ id, favorite, addLabel, removeLabel, className }:
       title={label}
       aria-label={label}
       aria-pressed={on}
-      className={cn(className, on && "border-mustard/60 text-mustard-text")}
+      className={cn(className, on && "border-mustard/60 text-mustard")}
       onClick={() => {
         const next = !on;
         setOn(next);

@@ -135,7 +135,7 @@ async function Content() {
                   <TeamLogo name={x.winner} teams={o.teams} size={56} />
                   <span className="min-w-0 flex-1">
                     <span className="flex items-center gap-1 text-sm font-semibold">
-                      <Trophy className="size-3.5 shrink-0 text-mustard-text" aria-hidden />
+                      <Trophy className="size-3.5 shrink-0 text-mustard" aria-hidden />
                       <span className="truncate">{x.winner}</span>
                     </span>
                     <span className="block truncate text-xs text-muted-foreground">{x.name}</span>

@@ -27,8 +27,8 @@ export async function Sc2FavoriteButton({
 }) {
   const t = await getTranslations("Sc2");
   const cls = cn(
-    "grid size-9 place-items-center rounded-full border border-border bg-card transition-all hover:scale-110 hover:border-mustard/60 hover:text-mustard-text active:scale-95",
-    favorite && "border-mustard/60 text-mustard-text",
+    "grid size-9 place-items-center rounded-full border border-border bg-card transition-all hover:scale-110 hover:border-mustard/60 hover:text-mustard active:scale-95",
+    favorite && "border-mustard/60 text-mustard",
     className,
   );
   const star = <Star className={cn("size-4 transition-transform", favorite && "fill-current")} aria-hidden />;

@@ -68,8 +68,8 @@ export function Scoreboard({
                         <PlayerLink p={p} platform={platform} className="block max-w-36 text-sm" />
                         {queueId !== 1700 && <RankTag platform={platform} puuid={p.puuid} flex={queueId === 440} />}
                         <p className="text-xs text-muted-foreground">
-                          {p.puuid === mvp && <span className="mr-1 font-bold text-mustard-text">MVP</span>}
-                          {p.puuid === ace && <span className="mr-1 font-bold text-mustard-text">ACE</span>}
+                          {p.puuid === mvp && <span className="mr-1 font-bold text-mustard">MVP</span>}
+                          {p.puuid === ace && <span className="mr-1 font-bold text-mustard">ACE</span>}
                           {p.teamPosition ? t(`pos${p.teamPosition}` as "posTOP") : ""}
                         </p>
                       </div>

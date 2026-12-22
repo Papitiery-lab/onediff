@@ -378,7 +378,7 @@ export function Simulator({
         <div className="flex gap-1" role="group" aria-label={t("simStars")}>
           {([1, 2, 3] as const).map((n) => (
             <button key={n} type="button" aria-pressed={sel.star === n} onClick={() => patchSel((u) => ({ ...u, star: n }))} className={cn("flex h-9 flex-1 items-center justify-center gap-0.5 rounded-md border", sel.star === n ? "border-info/60 bg-info/15" : "border-border hover:bg-muted")}>
-              {Array.from({ length: n }, (_, k) => <Star key={k} className="size-3.5 fill-current text-mustard-text" aria-hidden />)}
+              {Array.from({ length: n }, (_, k) => <Star key={k} className="size-3.5 fill-current text-mustard" aria-hidden />)}
             </button>
           ))}
         </div>
@@ -479,7 +479,7 @@ export function Simulator({
                       })}
                     </span>
                     {unit.star > 1 && (
-                      <span className="absolute -top-1 left-1/2 flex -translate-x-1/2 text-mustard-text" aria-label={`${unit.star}`}>
+                      <span className="absolute -top-1 left-1/2 flex -translate-x-1/2 text-mustard" aria-label={`${unit.star}`}>
                         {Array.from({ length: unit.star }, (_, k) => <Star key={k} className="size-2.5 fill-current sm:size-3" aria-hidden />)}
                       </span>
                     )}
@@ -638,7 +638,7 @@ export function Simulator({
                 </button>
               ))}
             </div>
-            {saved.synced && <p className="mb-2 text-xs text-teal-text">{t("simSyncOn")}</p>}
+            {saved.synced && <p className="mb-2 text-xs text-teal">{t("simSyncOn")}</p>}
             {saved.teams.length === 0 ? (
               <p className="text-sm text-muted-foreground">{t("simNoTeams")}</p>
             ) : (

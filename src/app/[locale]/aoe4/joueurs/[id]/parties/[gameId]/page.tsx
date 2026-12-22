@@ -1,6 +1,5 @@
 import { mapName } from "@/games/aoe4/maps/maps";
 import { pick } from "@/i18n/format";
-import { myProfiles } from "@/games/aoe4/my-profiles";
 import { Link } from "@/i18n/navigation";
 import { gamePageMetadata } from "@/games/aoe4/seo";
 import { notFound } from "next/navigation";
@@ -229,8 +228,6 @@ async function Analysis({
   const sideEnd = Math.min(summary.duration, Math.max(0, ...refSteps.map((s) => s.t)) + 60);
 
   const lang = (await getLocale()) === "en" ? "en" : "fr";
-  const mineIds = await myProfiles().catch(() => [] as number[]);
-  const ownGames = mineIds.length > 1 && mineIds.includes(routeId);
   const comparePlayers = report.teams.flat().map((r) => ({
     profileId: r.profileId,
     name: r.player.name,
@@ -337,9 +334,8 @@ async function Analysis({
     <Reveal className="space-y-8">
       <header data-reveal className="flex flex-wrap items-start justify-between gap-4">
         <div className="min-w-0">
-          {/* Back to where the player came from: the list of games, not the profile (audit 22/12). */}
-          <Link href={ownGames ? "/aoe4/moi/parties" : `/aoe4/joueurs/${routeId}/parties`} className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
-            <ArrowLeft className="size-3.5" /> {ownGames ? pick(lang, "Mes parties", "My games") : pick(lang, `Parties de ${routeName}`, `${routeName}'s games`)}
+          <Link href={`/aoe4/joueurs/${routeId}`} className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
+            <ArrowLeft className="size-3.5" /> {routeName}
           </Link>
           {id !== routeId && (
             <p className="mt-2 flex flex-wrap items-center gap-2 text-sm">
@@ -351,37 +347,22 @@ async function Analysis({
           )}
           <h1 className="h1-sm mt-3">
             <span className={player.result === "win" ? "text-success" : "text-danger"}>{player.result === "win" ? t("board.win") : t("board.loss")}</span>{" "}
-            {lang === "en" ? "as" : "en"}{" "}
-            <Link href={`/aoe4/encyclopedie/civilisations/${player.civilization}`} className="hover:underline">
-              {civLabel(player.civilization, lang)}
-            </Link>
+            {lang === "en" ? "as" : "en"} {civLabel(player.civilization, lang)}
           </h1>
           {/* No win reason: nearly every game ends on a surrender (Martin, 06/12). */}
           <ul className="mt-2 flex flex-wrap gap-1.5 text-xs text-muted-foreground">
-            {[
-              { label: modeLabel(summary.leaderboard, lang), href: null },
-              // The map opens its page in the tools (audit 22/12).
-              { label: mapName(summary.mapName, lang), href: "/aoe4/outils/cartes" },
-              { label: startedAt, href: null },
-              { label: formatTime(summary.duration), href: null },
-            ]
-              .filter((c): c is { label: string; href: string | null } => Boolean(c.label))
+            {[modeLabel(summary.leaderboard, lang), mapName(summary.mapName, lang), startedAt, formatTime(summary.duration)]
+              .filter((c): c is string => Boolean(c))
               .map((c) => (
-                <li key={c.label} className="rounded-md border border-border px-2 py-0.5">
-                  {c.href ? (
-                    <Link href={c.href} className="hover:text-foreground hover:underline">
-                      {c.label}
-                    </Link>
-                  ) : (
-                    c.label
-                  )}
+                <li key={c} className="rounded-md border border-border px-2 py-0.5">
+                  {c}
                 </li>
               ))}
           </ul>
         </div>
         <div className="flex items-center gap-3 sm:mt-6">
           {eloDiff != null && eloDiff !== 0 && (
-            <span className={`rounded-md border px-2 py-1 text-sm font-semibold tabular-nums ${eloDiff > 0 ? "border-teal/60 text-teal-text" : "border-danger/60 text-danger"}`}>
+            <span className={`rounded-md border px-2 py-1 text-sm font-semibold tabular-nums ${eloDiff > 0 ? "border-teal/60 text-teal" : "border-danger/60 text-danger"}`}>
               {eloDiff > 0 ? "▲" : "▼"} {t("synthesis.elo", { diff: `${eloDiff > 0 ? "+" : "−"}${Math.abs(eloDiff)}` })}
             </span>
           )}

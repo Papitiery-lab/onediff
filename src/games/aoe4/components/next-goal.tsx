@@ -15,7 +15,7 @@ export function NextGoalButton({ goal, labels }: { goal: Omit<NextGoal, "savedAt
       aria-pressed={kept}
       title={labels.keptHelp}
       onClick={() => saveNextGoal(kept ? null : { ...goal, savedAt: Date.now() })}
-      className={`inline-flex items-center gap-1 underline-offset-4 hover:underline ${kept ? "text-teal-text" : "text-brand-text"}`}
+      className={`inline-flex items-center gap-1 underline-offset-4 hover:underline ${kept ? "text-teal" : "text-brand-text"}`}
     >
       {kept ? <Check className="size-3.5" aria-hidden /> : <Crosshair className="size-3.5" aria-hidden />}
       {kept ? labels.kept : labels.keep}

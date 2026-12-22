@@ -31,9 +31,9 @@ export const SUB_KEY: Record<Sub, string> = {
 };
 export const SUB_TEXT: Record<Sub, string> = {
   Tank: "text-info-text",
-  Bruiser: "text-mustard-text",
+  Bruiser: "text-mustard",
   Healer: "text-success",
-  Support: "text-teal-text",
+  Support: "text-teal",
   "Ranged Assassin": "text-danger",
   "Melee Assassin": "text-pink",
 };

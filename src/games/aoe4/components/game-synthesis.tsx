@@ -10,7 +10,7 @@ const clock = (t: number) => `${Math.floor(t / 60)}:${String(Math.round(t % 60))
 // Your side in orange, the other in blue (mockup 05/12); teal and coral say good or bad.
 const SIDE = { mine: "bg-brand", theirs: "bg-info" } as const;
 const SIDE_TEXT = { mine: "text-brand-text", theirs: "text-info" } as const;
-const TONE = { good: "text-teal-text", even: "text-muted-foreground", bad: "text-danger" } as const;
+const TONE = { good: "text-teal", even: "text-muted-foreground", bad: "text-danger" } as const;
 
 /** Both sides' age-ups on two tracks over the length of the game. */
 export async function AgeTracks({ tracks, duration, solo }: { tracks: AgeTrack[]; duration: number; solo: boolean }) {
@@ -82,7 +82,7 @@ export async function Takeaways({ worked, improve, practiseHref }: { worked: Fin
   return (
     <div className="grid items-start gap-3 md:grid-cols-2">
       <div className="rounded-xl border border-border border-l-4 border-l-teal bg-card p-4">
-        <p className="text-xs font-medium text-teal-text">{t("worked")}</p>
+        <p className="text-xs font-medium text-teal">{t("worked")}</p>
         <p className="mt-1 text-sm font-semibold">{worked?.title ?? t("workedNone")}</p>
         {worked && firstSentence(worked.detail) && <p className="mt-1 text-sm text-muted-foreground">{firstSentence(worked.detail)}</p>}
       </div>

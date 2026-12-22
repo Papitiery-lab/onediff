@@ -45,7 +45,7 @@ export function RecapBlock({ recap, count }: { recap: Recap; count: number }) {
       {focus ? (
         <div className="space-y-1 border-l-[3px] border-mustard bg-muted/60 p-3 text-sm leading-relaxed">
           <p className="inline-flex items-center gap-1.5 font-medium">
-            <Flag className="size-4 text-mustard-text" aria-hidden />
+            <Flag className="size-4 text-mustard" aria-hidden />
             {t("challenge", { axis: t(`axis.${focus}`) })}
           </p>
           <p>{t(`tip.${focus}`)}</p>

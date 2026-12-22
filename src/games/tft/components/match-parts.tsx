@@ -37,7 +37,7 @@ export function UnitIcon({ u, lk, size = 40 }: { u: TftUnit; lk: Lookup; size?: 
   const name = c?.name ?? plainName(u.character_id);
   return (
     <li className="flex w-11 shrink-0 flex-col items-center gap-0.5" title={name}>
-      <span className="flex h-3 items-center text-mustard-text" aria-label={`${u.tier}★`}>
+      <span className="flex h-3 items-center text-mustard" aria-label={`${u.tier}★`}>
         {Array.from({ length: Math.min(u.tier, 3) }, (_, i) => (
           <Star key={i} className="size-2.5 fill-current" aria-hidden />
         ))}

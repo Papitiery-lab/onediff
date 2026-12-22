@@ -10,7 +10,7 @@ const TONE: Record<Tone, string> = {
   even: "text-muted-foreground",
   ahead: "text-success",
   won: "text-success",
-  behind: "text-mustard-text",
+  behind: "text-mustard",
   lost: "text-danger",
 };
 

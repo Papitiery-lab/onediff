@@ -43,7 +43,7 @@ export async function ScoreboardView({ rows, statuses, viewer, ladders }: { rows
     impact: Math.max(...rows.map((r) => r.impact)),
     ratio: Math.max(...rows.map((r) => ratio(r))),
   };
-  const mark = (on: boolean) => (on ? "font-semibold text-mustard-text" : "");
+  const mark = (on: boolean) => (on ? "font-semibold text-mustard" : "");
   const ratioText = (r: ScoreRow) => ratio(r).toLocaleString(lang === "en" ? "en-GB" : "fr-FR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   const detail = (s: EndStatus) => ts(`${s.id}.detail`, { value: s.id === "pioneer" || s.id === "scout" ? clock(s.value) : n(s.value) });
   // The best of the game, a strong point (closest to the best), or plain support.
@@ -223,7 +223,7 @@ export async function ScoreboardView({ rows, statuses, viewer, ladders }: { rows
                       <td className="px-3 py-2.5 text-right tabular-nums">
                         <p className={mark(r.kills === best.kills)}>{t("killed", { n: n(r.kills) })}</p>
                         <p className="text-xs text-muted-foreground">{t("lost", { n: n(r.losses) })}</p>
-                        <p className={cn("text-xs", ratio(r) === best.ratio ? "font-semibold text-mustard-text" : "text-muted-foreground")}>{ratioText(r)}</p>
+                        <p className={cn("text-xs", ratio(r) === best.ratio ? "font-semibold text-mustard" : "text-muted-foreground")}>{ratioText(r)}</p>
                       </td>
                       <td className="px-3 py-2.5 text-right tabular-nums">
                         <p className={mark(r.villagers === best.villagers)}>{t("trained", { n: n(r.villagers) })}</p>

@@ -149,7 +149,7 @@ function Preview({ data, viewer, href }: { data: GamePreview; viewer: number; hr
                     ).map((c) => (
                       <div key={c.k} className="min-w-0">
                         <dt className="truncate text-muted-foreground">{c.label}</dt>
-                        <dd className={cn("font-mono text-sm font-semibold tabular-nums", c.top && "text-mustard-text")}>{c.v}</dd>
+                        <dd className={cn("font-mono text-sm font-semibold tabular-nums", c.top && "text-mustard")}>{c.v}</dd>
                       </div>
                     ))}
                   </dl>
@@ -194,11 +194,11 @@ function Preview({ data, viewer, href }: { data: GamePreview; viewer: number; hr
                     return (
                       <td
                         key={c.k}
-                        className={cn("whitespace-nowrap py-2 pl-3 text-right font-mono tabular-nums", "cls" in c && c.cls, c.k !== "kills" && v === best(c.k) && "text-mustard-text")}
+                        className={cn("whitespace-nowrap py-2 pl-3 text-right font-mono tabular-nums", "cls" in c && c.cls, c.k !== "kills" && v === best(c.k) && "text-mustard")}
                       >
                         {c.k === "kills" ? (
                           <>
-                            <span className={r.kills === best("kills") ? "text-mustard-text" : undefined}>{fmt(r.kills)}</span>
+                            <span className={r.kills === best("kills") ? "text-mustard" : undefined}>{fmt(r.kills)}</span>
                             <span className="text-muted-foreground"> / {fmt(r.deaths)}</span>
                           </>
                         ) : (

@@ -69,7 +69,7 @@ async function Body({ params }: { params: Promise<{ page: string[] }> }) {
         <section className="flex items-center gap-4 rounded-xl border border-mustard/60 bg-mustard/10 p-4">
           <TeamLogo name={x.winner} teams={teams} size={64} />
           <div className="min-w-0">
-            <p className="flex items-center gap-1.5 text-xs font-bold text-mustard-text uppercase">
+            <p className="flex items-center gap-1.5 text-xs font-bold text-mustard uppercase">
               <Trophy className="size-3.5" aria-hidden /> {t("champion")}
             </p>
             <p className="truncate text-2xl font-semibold">{x.winner}</p>

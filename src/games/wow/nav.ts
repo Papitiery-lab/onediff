@@ -1,7 +1,7 @@
 import { OPEN } from "@/core/site/features";
 import type { GameNav } from "@/components/common/game-tabs";
 
-/** WoW (Retail) tabs. Labels are keys of the "Nav" messages. Home, My profile, Meta (PvE and PvP), Learn (PvE and PvP), Competition: same words and order as the other games (14/12). */
+/** WoW (Retail) tabs. Labels are keys of the "Nav" messages. Home, Me, Meta (PvE and PvP), Guides (PvE and PvP), Esport: same order as the other games (14/12). */
 export const WOW_NAV: GameNav = {
   game: "World of Warcraft",
   short: "WoW",
@@ -9,7 +9,7 @@ export const WOW_NAV: GameNav = {
   tabs: [
     { label: "home", href: "/wow", exact: true, icon: "home" },
     {
-      label: "myProfile",
+      label: "me",
       href: "/wow/personnage",
       icon: "me",
       also: ["/wow/guilde"],
@@ -36,9 +36,9 @@ export const WOW_NAV: GameNav = {
       ],
     },
     {
-      label: "learn",
+      label: "guides",
       href: "/wow/guides",
-      icon: "learn",
+      icon: "guides",
       links: [
         { href: "/wow/guides", label: "wowPve", desc: "wowPveDesc" },
         { href: "/wow/guides/builds", label: "wowBuilds", desc: "wowBuildsDesc", soon: !OPEN.warcraftlogs },
@@ -48,7 +48,7 @@ export const WOW_NAV: GameNav = {
         { href: "/wow/guides/pvp", label: "wowPvp", desc: "wowPvpDesc", soon: !OPEN.blizzard },
       ],
     },
-    { label: "competition", href: "/wow/esport", icon: "competition" },
+    { label: "esport", href: "/wow/esport", icon: "esport" },
   ],
 };
 
@@ -60,7 +60,7 @@ export const WOW_FOREVER_NAV: GameNav = {
   tabs: [
     { label: "home", href: "/wow/forever", exact: true, icon: "home" },
     {
-      label: "myProfile",
+      label: "me",
       href: "/wow/forever/personnage",
       icon: "me",
       also: ["/wow/forever/eu", "/wow/forever/us", "/wow/forever/kr", "/wow/forever/tw", "/wow/forever/guilde"],
@@ -82,9 +82,9 @@ export const WOW_FOREVER_NAV: GameNav = {
       ],
     },
     {
-      label: "learn",
+      label: "guides",
       href: "/wow/forever/guides",
-      icon: "learn",
+      icon: "guides",
       links: [
         { href: "/wow/forever/guides", label: "wowPve", desc: "wowForeverGuidesDesc" },
         { href: "/wow/forever/conseils", label: "wowAdvice", desc: "wowAdviceDesc" },

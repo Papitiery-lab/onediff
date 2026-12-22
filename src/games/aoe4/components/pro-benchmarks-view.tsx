@@ -147,7 +147,7 @@ export function ProBenchmarksView({
                 <td className="px-3 py-2 tabular-nums text-muted-foreground">
                   {fmt(r.key, r.range.med, lang)} <span className="text-xs">({fmtRange(r.key, r.range, lang)})</span>
                 </td>
-                <td className={cn("px-3 py-2 text-xs", r.place === "within" ? "text-teal-text" : toWorkOn(r) ? "text-brand-text" : "text-muted-foreground")}>{placeText(r, lang)}</td>
+                <td className={cn("px-3 py-2 text-xs", r.place === "within" ? "text-teal" : toWorkOn(r) ? "text-brand-text" : "text-muted-foreground")}>{placeText(r, lang)}</td>
               </tr>
             ))}
           </tbody>

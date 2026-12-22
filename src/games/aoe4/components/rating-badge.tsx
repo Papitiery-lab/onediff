@@ -6,9 +6,10 @@ import { useLocale, useTranslations } from "next-intl";
 import { pick } from "@/i18n/format";
 
 /**
- * Arcade counter of the 1DIFF rating. Its colours follow the theme: bright by night, darkened by day to stay readable (audit 22/12).
+ * Arcade counter of the 1DIFF rating. The box stays dark in both themes, like a
+ * score display: its colours are fixed, not theme tokens.
  */
-const TONE = { good: "var(--score-good)", mid: "var(--score-mid)", low: "var(--score-low)" } as const;
+const TONE = { good: "#14c4b4", mid: "#f6b52a", low: "#ff6a55" } as const;
 export const toneColor = (v: number) => TONE[ratingTone(v)];
 
 export function RatingBadge({ score, size = "sm", className, short = false }: { score: number; size?: "sm" | "lg"; className?: string; short?: boolean }) {
