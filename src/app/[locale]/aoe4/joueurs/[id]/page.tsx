@@ -3,6 +3,7 @@ import { Link, redirect } from "@/i18n/navigation";
 import { FollowButtons } from "@/games/aoe4/components/follow-buttons";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { DraftSeriesSection } from "@/games/aoe4/components/draft-series";
 import { ProfileLivePlan } from "@/games/aoe4/live/profile-live-plan";
 import { ChevronRight, ExternalLink } from "lucide-react";
 import { Aoe4WorldError, getPlayer, getPlayerGames, getSeasonPeaks } from "@/games/aoe4/aoe4world/client";
@@ -184,6 +185,10 @@ async function Profile({ params, searchParams }: { params: Promise<{ id: string 
           </CardHeader>
         </Card>
       </section>
+
+      <Suspense fallback={null}>
+        <DraftSeriesSection id={id} />
+      </Suspense>
 
       {!mine.includes(id) && (
         <Suspense fallback={null}>

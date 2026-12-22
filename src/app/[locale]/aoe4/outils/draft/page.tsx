@@ -7,6 +7,7 @@ import { Link } from "@/i18n/navigation";
 import { currentUser } from "@/core/account/current";
 import { FORMATS } from "@/games/aoe4/draft/engine";
 import { DEFAULT_MAPS, draftMaps } from "@/games/aoe4/draft/pools";
+import { ownDraftProfiles } from "@/games/aoe4/draft/profiles";
 import { myRooms } from "@/games/aoe4/draft/store";
 
 export const generateMetadata = pageTitle("draft", { path: "/aoe4/outils/draft" });
@@ -14,6 +15,32 @@ export const generateMetadata = pageTitle("draft", { path: "/aoe4/outils/draft" 
 const TIMERS = [0, 30, 60, 90, 120];
 const chip =
   "cursor-pointer rounded-lg border border-border bg-card px-3 py-2 text-sm font-medium tabular-nums transition-colors hover:border-info has-[:checked]:border-brand has-[:checked]:bg-brand/12 has-[:checked]:text-foreground has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-info";
+
+/**
+ * Which of the player's own verified profiles shows the result. Nothing is ticked by default: the player picks it each
+ * time, so a series never lands on a profile they did not choose.
+ */
+function ProfileChoice({ profiles, t }: { profiles: { id: number; name: string }[]; t: (k: "profile" | "profileNone" | "profileHint" | "noVerifiedProfile") => string }) {
+  if (!profiles.length) return <p className="text-xs text-muted-foreground">{t("noVerifiedProfile")}</p>;
+  return (
+    <fieldset className="space-y-2">
+      <legend className="text-sm font-semibold">{t("profile")}</legend>
+      <div className="flex flex-wrap gap-2">
+        {profiles.map((p) => (
+          <label key={p.id} className={chip}>
+            <input type="radio" name="profile" value={p.id} required className="sr-only" />
+            {p.name}
+          </label>
+        ))}
+        <label className={chip}>
+          <input type="radio" name="profile" value="0" required className="sr-only" />
+          {t("profileNone")}
+        </label>
+      </div>
+      <p className="text-xs text-muted-foreground">{t("profileHint")}</p>
+    </fieldset>
+  );
+}
 
 /** The form, or the sign-in prompt; then the player's last rooms. Read per request (it depends on the account). */
 async function Create({ error }: { error: Promise<string | undefined> }) {
@@ -28,12 +55,18 @@ async function Create({ error }: { error: Promise<string | undefined> }) {
     );
   }
   const maps = draftMaps(lang === "en" ? "en" : "fr");
-  const rooms = await myRooms(c.db, c.user.id).catch(() => []);
+  const [rooms, profiles] = await Promise.all([myRooms(c.db, c.user.id).catch(() => []), ownDraftProfiles(c.db, c.user.id)]);
   const { createDraftRoom } = await import("./actions");
   return (
     <>
       <form action={createDraftRoom} className="space-y-5 rounded-xl border border-border bg-card p-4 sm:p-5">
         {err ? <p role="alert" className="rounded-lg bg-danger/12 px-3 py-2 text-sm text-danger">{t(err === "trop" ? "errorBusy" : "errorPool")}</p> : null}
+        <label className="block space-y-1.5">
+          <span className="text-sm font-semibold">{t("tournament")}</span>
+          <input type="text" name="tournament" maxLength={60} autoComplete="off" className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm focus-visible:border-info focus-visible:outline-none" />
+          <span className="block text-xs text-muted-foreground">{t("tournamentHint")}</span>
+        </label>
+        <ProfileChoice profiles={profiles} t={t} />
         <fieldset className="space-y-2">
           <legend className="text-sm font-semibold">{t("format")}</legend>
           <div className="flex flex-wrap gap-2">
