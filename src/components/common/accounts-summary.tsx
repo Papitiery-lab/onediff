@@ -2,6 +2,7 @@ import { Link } from "@/i18n/navigation";
 import { BadgeCheck } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { currentAccount } from "@/core/account/current";
+import { isPausedGame } from "@/core/site/features";
 import { platform, type PlatformId } from "@/core/account/platforms";
 import { getPlayer } from "@/games/aoe4/aoe4world/client";
 import { rankLevelLabel } from "@/games/aoe4/aoe4world/stats";
@@ -38,7 +39,8 @@ export async function accountRows(acc: NonNullable<Awaited<ReturnType<typeof cur
         : undefined,
     ),
   );
-  const rows: AccountRow[] = acc.mine.map((g, i) => {
+  const open = acc.mine.map((g, i) => ({ g, i })).filter(({ g }) => !isPausedGame(g.game));
+  const rows: AccountRow[] = open.map(({ g, i }) => {
     const m = ranks[i];
     return {
       key: `${g.game}-${g.profileId}`,
@@ -53,6 +55,7 @@ export async function accountRows(acc: NonNullable<Awaited<ReturnType<typeof cur
   });
   for (const p of acc.platforms) {
     for (const game of PLATFORM_GAMES[p.platform] ?? []) {
+      if (isPausedGame(game)) continue;
       rows.push({
         key: `${p.platform}-${game}-${p.externalId}`,
         game,
