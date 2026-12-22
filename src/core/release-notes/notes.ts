@@ -19,6 +19,22 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 
 export const NOTES: ReleaseNote[] = [
   {
+    date: "2026-12-22",
+    title: b("Plus de conseils de créateurs pour LoL", "More creator tips for LoL"),
+    summary: b(
+      "Les fiches champion gagnent 191 conseils tirés de vidéos récentes.",
+      "Champion pages gain 191 tips taken from recent videos.",
+    ),
+    groups: [
+      {
+        title: b("League of Legends", "League of Legends"),
+        items: [
+          b("191 conseils de plus sur les fiches champion (builds, runes, objets, macro et fin de partie), tirés de 35 vidéos récentes et relus contre les sous-titres et les notes de patch.", "191 more tips on champion pages (builds, runes, items, macro and late game), taken from 35 recent videos and checked against the subtitles and patch notes."),
+        ],
+      },
+    ],
+  },
+  {
     date: "2026-12-20",
     title: b("Une première équipe de location 1DIFF", "A first 1DIFF rental team"),
     summary: b(
