@@ -1,0 +1,39 @@
+import INDEX from "./data/savoir/index.json";
+import { CLASSES, classFromSlug, classSlug, specSlug } from "./classes";
+
+/** What creators teach in their videos, sorted by version, class and specialization (built by scripts/wow-savoir.mjs). Opinions with a link to the video, never measures; no creator names. */
+export type SavoirKind = "build" | "plan" | "counter" | "reflex" | "tip";
+export type SavoirEntry = {
+  /** YouTube video id: the source link. */
+  v: string;
+  k: SavoirKind;
+  t: string;
+  s?: string[];
+  f: string;
+  e: string;
+  /** Specialization (English name), absent for the whole class. */
+  sp?: string;
+  l: "low" | "mid" | "high";
+  /** Learned on the test realm: may change. */
+  ptr?: 1;
+  /** Partial or uncertain in the source. */
+  u?: 1;
+};
+export type SavoirVersion = "retail" | "forever";
+export const KINDS: SavoirKind[] = ["build", "plan", "counter", "reflex", "tip"];
+
+const COUNTS = INDEX as Record<string, { n: number; specs: Record<string, number> }>;
+
+/** Number of tips of a class (null = the ones for everybody) and, per spec, how many. */
+export const savoirCount = (version: SavoirVersion, cls: string | null) => COUNTS[`${version}-${cls ? classSlug(cls) : "general"}`] ?? { n: 0, specs: {} };
+
+/** The tips of one class (or the general ones), loaded on demand: one small file per version and class. */
+export async function loadSavoir(version: SavoirVersion, cls: string | null): Promise<SavoirEntry[]> {
+  const name = cls ? classSlug(cls) : "general";
+  if (cls && !CLASSES.includes(cls)) return [];
+  if (!COUNTS[`${version}-${name}`]) return [];
+  const mod = (await import(`./data/savoir/${version}-${name}.json`)) as { default: SavoirEntry[] };
+  return mod.default;
+}
+
+export { classFromSlug, specSlug };

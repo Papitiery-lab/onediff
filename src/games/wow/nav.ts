@@ -44,6 +44,7 @@ export const WOW_NAV: GameNav = {
         { href: "/wow/guides/builds", label: "wowBuilds", desc: "wowBuildsDesc", soon: !OPEN.warcraftlogs },
         { href: "/wow/guides/butin", label: "wowLoot", desc: "wowLootDesc", soon: !OPEN.blizzard },
         { href: "/wow/talents", label: "wowTalents", desc: "wowTalentsDesc" },
+        { href: "/wow/conseils", label: "wowAdvice", desc: "wowAdviceDesc" },
         { href: "/wow/guides/pvp", label: "wowPvp", desc: "wowPvpDesc", soon: !OPEN.blizzard },
       ],
     },
@@ -86,6 +87,7 @@ export const WOW_FOREVER_NAV: GameNav = {
       icon: "guides",
       links: [
         { href: "/wow/forever/guides", label: "wowPve", desc: "wowForeverGuidesDesc" },
+        { href: "/wow/forever/conseils", label: "wowAdvice", desc: "wowAdviceDesc" },
         { href: "/wow/forever/guides/pvp", label: "wowPvp", desc: "wowForeverGuidesDesc" },
       ],
     },
