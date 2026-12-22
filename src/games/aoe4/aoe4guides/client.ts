@@ -98,11 +98,9 @@ export function listBuildsWide(civ?: CivCode): Promise<BuildOrder[]> {
   // small cache drop it and refetch it, three aoe4guides calls and a big JSON parse each time.
   const key = civ ?? "all";
   const hit = WIDE.get(key);
-  if (hit) return hit.promise;
+  if (hit && Date.now() - hit.at < WIDE_TTL_MS) return hit.promise;
   const promise = loadWide(civ);
-  WIDE.set(key, { promise });
-  // Expiry by timer, not by comparing Date.now(): Next refuses a clock read while it prerenders pages (the build failed on it).
-  setTimeout(() => WIDE.get(key)?.promise === promise && WIDE.delete(key), WIDE_TTL_MS).unref();
+  WIDE.set(key, { at: Date.now(), promise });
   // A failed load is not kept; the stale list is not served either (the caller already catches the error).
   promise.then(
     // Only the builds written on 1DIFF: aoe4guides did not answer, so ask again at the next visit.
@@ -113,7 +111,7 @@ export function listBuildsWide(civ?: CivCode): Promise<BuildOrder[]> {
 }
 
 const WIDE_TTL_MS = 15 * 60 * 1000;
-const WIDE = new Map<string, { promise: Promise<BuildOrder[]> }>();
+const WIDE = new Map<string, { at: number; promise: Promise<BuildOrder[]> }>();
 
 async function loadWide(civ?: CivCode): Promise<BuildOrder[]> {
   const lists = await Promise.all(ORDER_BY.map((o) => fetchList(civ, o).catch(() => [] as BuildOrder[])));
