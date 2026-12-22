@@ -19,6 +19,23 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 
 export const NOTES: ReleaseNote[] = [
   {
+    date: "2026-12-23",
+    title: b("Pokémon Champions : les plus apportés et le test de ton équipe", "Pokémon Champions: most brought and a team test"),
+    summary: b(
+      "La méta montre les Pokémon réellement apportés au combat, et le constructeur teste ton équipe contre les plus joués.",
+      "The meta shows the Pokémon actually brought to battle, and the builder tests your team against the most played.",
+    ),
+    groups: [
+      {
+        title: b("Pokémon Champions", "Pokémon Champions"),
+        items: [
+          b("Méta : les plus apportés, avec leur taux de victoire, lus dans les replays publics du règlement M-D.", "Meta: the most brought Pokémon with their win rate, read from public Reg M-D replays."),
+          b("Constructeur : pour chaque Pokémon de ton équipe, quelles menaces peuvent le mettre K.O.", "Builder: for each Pokémon on your team, which threats can knock it out."),
+        ],
+      },
+    ],
+  },
+  {
     date: "2026-12-22",
     title: b("Plus de conseils de créateurs pour LoL et AoE IV", "More creator tips for LoL and AoE IV"),
     summary: b(
