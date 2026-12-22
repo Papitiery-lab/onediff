@@ -5,16 +5,17 @@ import { Check, Copy, Map as MapIcon, Crosshair, Dices, Link2, Shuffle, Timer, T
 import { draftMove } from "@/app/[locale]/aoe4/outils/draft/actions";
 import { Link } from "@/i18n/navigation";
 import { flagSrc } from "@/games/aoe4/components/civ-flag";
-import { other, type Action, type GameView, type Side } from "@/games/aoe4/draft/engine";
+import { lineup, other, type Action, type GameView, type Side } from "@/games/aoe4/draft/engine";
 import type { DraftCiv, DraftMap } from "@/games/aoe4/draft/pools";
-import type { RoomView } from "@/games/aoe4/draft/store";
+import type { JoinAction, RoomView } from "@/games/aoe4/draft/store";
 import { cn } from "@/lib/utils";
 
 export type DraftLabels = Record<
   | "roomTitle" | "share" | "copied" | "join" | "spectator" | "waiting" | "waitingSpectator" | "you" | "yourTurn" | "theirTurn" | "doMapBan" | "doMapPick"
   | "doCivBan" | "doPick2" | "doSnipe" | "doReport" | "waitPick2" | "waitSnipe" | "waitOther" | "confirm" | "picked" | "mapBan" | "mapPick" | "decider"
   | "civBans" | "mapsTitle" | "civsTitle" | "games" | "game" | "hidden" | "sniped" | "plays" | "iWon" | "theyWon" | "reported" | "disagree" | "won"
-  | "done" | "doneNoWinner" | "recap" | "auto" | "offline" | "error" | "signIn" | "signInLink" | "snipeIt" | "profile" | "profileNone" | "profileHint" | "noVerifiedProfile",
+  | "done" | "doneNoWinner" | "recap" | "auto" | "offline" | "error" | "signIn" | "signInLink" | "snipeIt" | "profile" | "profileNone" | "profileHint" | "noVerifiedProfile"
+  | "teamNameJoin" | "joinTeam" | "joinCaptain" | "mateInfo" | "weWon",
   string
 >;
 
@@ -47,8 +48,17 @@ export function DraftRoom({
   }, [initial.now]);
 
   const { draft, me, names } = view;
+  // Rooms read before teams existed have none of these fields.
+  const teamSize = view.teamSize ?? 1;
+  const teamNames = view.teamNames ?? [null, null];
+  const mates = view.mates ?? [[], []];
+  const myTeam = view.team ?? me;
+  const picks = teamSize + 1;
+  const [teamName, setTeamName] = useState("");
+  const canTeam = (view.canJoinTeam ?? [false, false]).some((ok, s) => ok && names[s as Side]);
   const ph = draft.phase;
-  const name = (s: Side) => names[s] ?? "…";
+  /** A side's name: its team name in 2v2/3v3, else its captain. */
+  const name = (s: Side) => teamNames[s] ?? names[s] ?? "…";
   const civName = useMemo(() => Object.fromEntries(civs.map((c) => [c.slug, c.name])), [civs]);
   const mapBy = useMemo(() => Object.fromEntries(maps.map((m) => [m.slug, m])), [maps]);
 
@@ -99,7 +109,7 @@ export function DraftRoom({
   const chosen = picking.key === phaseKey ? picking.civs : [];
   const setChosen = (f: (cur: string[]) => string[]) => setPicking({ key: phaseKey, civs: f(chosen) });
 
-  const send = (action: Action | { type: "join"; profile?: number | null }) =>
+  const send = (action: Action | JoinAction) =>
     start(async () => {
       setError(false);
       const res = await draftMove(view.id, action);
@@ -117,7 +127,8 @@ export function DraftRoom({
   const canReport = ph.kind === "report" && me !== null;
 
   const bannedCivs = new Set([...draft.civBans[0], ...draft.civBans[1]]);
-  const played = (s: Side) => new Set(draft.games.filter((g) => g.civs && g.winner !== null).map((g) => g.civs![s]));
+  // 1v1: a civ played cannot be picked again by the same player; teams may replay one.
+  const played = (s: Side) => new Set(teamSize > 1 ? [] : draft.games.filter((g) => g.winner !== null).flatMap((g) => lineup(g, s)));
   const pickable = me !== null ? civs.filter((c) => !bannedCivs.has(c.slug) && !played(me).has(c.slug)) : [];
 
   // ---------- The status line ----------
@@ -130,10 +141,10 @@ export function DraftRoom({
     status = mine ? what : `${fill(L.theirTurn, { name: name(ph.step.side) })} · ${what.toLowerCase()}`;
   } else if (ph.kind === "pick2") {
     mine = canPick2;
-    status = canPick2 ? fill(L.doPick2, { n: gameNo }) : me !== null ? fill(L.waitOther, { name: name(other(me)) }) : fill(L.waitPick2, { n: gameNo });
+    status = canPick2 ? fill(L.doPick2, { n: gameNo, k: picks }) : me !== null ? fill(L.waitOther, { name: name(other(me)) }) : fill(L.waitPick2, { n: gameNo });
   } else if (ph.kind === "snipe") {
     mine = canSnipe;
-    status = canSnipe ? fill(L.doSnipe, { n: gameNo }) : me !== null ? fill(L.waitOther, { name: name(other(me)) }) : fill(L.waitSnipe, { n: gameNo });
+    status = canSnipe ? fill(L.doSnipe, { n: gameNo, k: picks }) : me !== null ? fill(L.waitOther, { name: name(other(me)) }) : fill(L.waitSnipe, { n: gameNo });
   } else if (ph.kind === "report") {
     mine = canReport && game?.reports[me!] === null;
     status = fill(L.doReport, { n: gameNo });
@@ -155,9 +166,10 @@ export function DraftRoom({
   const recapText = () => {
     const lines = [`${view.tournament ? `${view.tournament} · ` : ""}${fill(L.roomTitle, { format: `BO${draft.format}` })} · ${name(0)} ${draft.wins[0]}-${draft.wins[1]} ${name(1)}`];
     draft.games.forEach((g, i) => {
-      if (!g.civs) return;
+      if (!lineup(g, 0).length) return;
       const w = g.winner === null ? "" : ` → ${name(g.winner)}`;
-      lines.push(`${fill(L.game, { n: i + 1 })} · ${mapBy[g.map]?.name ?? g.map} · ${civName[g.civs[0]]} vs ${civName[g.civs[1]]}${w}`);
+      const civsOf = (s: Side) => lineup(g, s).map((c) => civName[c] ?? c).join(" + ");
+      lines.push(`${fill(L.game, { n: i + 1 })} · ${mapBy[g.map]?.name ?? g.map} · ${civsOf(0)} vs ${civsOf(1)}${w}`);
     });
     lines.push(window.location.href);
     return lines.join("\n");
@@ -177,7 +189,7 @@ export function DraftRoom({
     !pending && ((myStep?.kind === "civBan" && !bannedCivs.has(slug)) || (canPick2 && pickable.some((c) => c.slug === slug)));
   const onCiv = (slug: string) => {
     if (myStep?.kind === "civBan") return send({ type: "civBan", value: slug });
-    if (canPick2) setChosen((cur) => (cur.includes(slug) ? cur.filter((c) => c !== slug) : cur.length < 2 ? [...cur, slug] : [cur[1], slug]));
+    if (canPick2) setChosen((cur) => (cur.includes(slug) ? cur.filter((c) => c !== slug) : cur.length < picks ? [...cur, slug] : [...cur.slice(1), slug]));
   };
   const showCivGrid = step?.kind === "civBan" || canPick2;
 
@@ -198,8 +210,11 @@ export function DraftRoom({
         <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3">
           {([0, 1] as Side[]).map((s) => (
             <div key={s} className={cn("min-w-0", s === 0 ? "order-1" : "order-3 text-right")}>
-              <p className={cn("truncate text-base font-semibold sm:text-lg", s === 0 ? "text-brand-text" : "text-info-text")}>{names[s] ?? "…"}</p>
-              {me === s ? <p className="text-xs text-muted-foreground">({L.you})</p> : null}
+              <p className={cn("truncate text-base font-semibold sm:text-lg", s === 0 ? "text-brand-text" : "text-info-text")}>{teamSize > 1 ? teamNames[s] ?? names[s] ?? "…" : names[s] ?? "…"}</p>
+              {teamSize > 1 ? (
+                <p className="truncate text-xs text-muted-foreground">{[names[s], ...mates[s].map((m) => m.name)].filter(Boolean).join(" · ") || "…"}</p>
+              ) : null}
+              {myTeam === s ? <p className="text-xs text-muted-foreground">({L.you})</p> : null}
             </div>
           ))}
           <p className="order-2 rounded-lg bg-card px-3 py-1 text-2xl font-bold tabular-nums" aria-label={`${draft.wins[0]} - ${draft.wins[1]}`}>
@@ -229,7 +244,7 @@ export function DraftRoom({
       {offline ? <p className="text-xs text-muted-foreground">{L.offline}</p> : null}
       {error ? <p role="alert" className="rounded-lg bg-danger/12 px-3 py-2 text-sm text-danger">{L.error}</p> : null}
 
-      {view.canJoin ? (
+      {view.canJoin || canTeam ? (
         <div className="space-y-3 rounded-xl border border-border bg-card p-4">
           {profiles.length ? (
             <fieldset className="space-y-2">
@@ -252,19 +267,51 @@ export function DraftRoom({
           ) : (
             <p className="text-xs text-muted-foreground">{L.noVerifiedProfile}</p>
           )}
-          <button
-            type="button"
-            disabled={pending || (profiles.length > 0 && joinProfile === undefined)}
-            onClick={() => send({ type: "join", profile: joinProfile || null })}
-            className="w-full rounded-lg bg-brand px-4 py-3 text-base font-semibold text-on-brand hover:opacity-90 disabled:opacity-50"
-          >
-            {L.join}
-          </button>
+          {view.canJoin && teamSize > 1 ? (
+            <label className="block space-y-1.5">
+              <span className="text-sm font-semibold">{L.teamNameJoin}</span>
+              <input
+                type="text"
+                value={teamName}
+                maxLength={40}
+                onChange={(e) => setTeamName(e.target.value)}
+                className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm focus-visible:border-info focus-visible:outline-none"
+              />
+            </label>
+          ) : null}
+          {view.canJoin ? (
+            <button
+              type="button"
+              disabled={pending || (profiles.length > 0 && joinProfile === undefined)}
+              onClick={() => send({ type: "join", profile: joinProfile || null, teamName })}
+              className="w-full rounded-lg bg-brand px-4 py-3 text-base font-semibold text-on-brand hover:opacity-90 disabled:opacity-50"
+            >
+              {teamSize > 1 ? L.joinCaptain : L.join}
+            </button>
+          ) : null}
+          {/* Teammates (2v2, 3v3): join a side whose captain is in. */}
+          {canTeam ? (
+            <div className="flex flex-col gap-2 sm:flex-row">
+              {([0, 1] as Side[]).filter((s) => view.canJoinTeam[s] && names[s]).map((s) => (
+                <button
+                  key={s}
+                  type="button"
+                  disabled={pending || (profiles.length > 0 && joinProfile === undefined)}
+                  onClick={() => send({ type: "joinTeam", side: s, profile: joinProfile || null })}
+                  className="flex-1 rounded-lg border-2 border-border bg-card px-4 py-2.5 text-sm font-semibold hover:border-info disabled:opacity-50"
+                >
+                  {fill(L.joinTeam, { name: name(s) })}
+                </button>
+              ))}
+            </div>
+          ) : null}
         </div>
       ) : me === null && !signedIn && draft.started === false ? (
         <p className="rounded-xl border border-border bg-card p-4 text-sm">
           {L.signIn} <Link href="/compte" className="font-semibold text-info-text underline underline-offset-4">{L.signInLink}</Link>
         </p>
+      ) : me === null && myTeam !== null ? (
+        <p className="text-sm text-muted-foreground">{fill(L.mateInfo, { name: names[myTeam] ?? "…" })}</p>
       ) : me === null ? (
         <p className="text-sm text-muted-foreground">{L.spectator}</p>
       ) : null}
@@ -303,7 +350,7 @@ export function DraftRoom({
                   game.reports[me] === s ? "border-brand bg-brand/15" : "border-border hover:border-info",
                 )}
               >
-                {s === me ? L.iWon : fill(L.theyWon, { name: name(s) })}
+                {s === me ? (teamSize > 1 ? L.weWon : L.iWon) : fill(L.theyWon, { name: name(s) })}
               </button>
             ))}
           </div>
@@ -323,11 +370,11 @@ export function DraftRoom({
             {canPick2 ? (
               <button
                 type="button"
-                disabled={chosen.length !== 2 || pending}
+                disabled={chosen.length !== picks || pending}
                 onClick={() => send({ type: "pick2", values: chosen })}
                 className="rounded-lg bg-brand px-4 py-1.5 text-sm font-semibold text-on-brand disabled:opacity-50"
               >
-                {L.confirm} · {fill(L.picked, { count: chosen.length })}
+                {L.confirm} · {fill(L.picked, { count: chosen.length, k: picks })}
               </button>
             ) : null}
           </div>
@@ -415,7 +462,7 @@ export function DraftRoom({
                           ) : Array.isArray(g.picks[s]) ? (
                             (g.picks[s] as string[]).map((c) => {
                               const sniped = g.snipes[other(s)] === c;
-                              const plays = g.civs?.[s] === c;
+                              const plays = lineup(g, s).includes(c);
                               return (
                                 <span key={c} className={cn("relative inline-flex items-center gap-1 rounded-md px-1 py-0.5", plays && "bg-teal/15 ring-1 ring-teal")}>
                                   <Flag civ={c} name={civName[c] ?? c} className={cn(sniped && "opacity-40 grayscale")} />

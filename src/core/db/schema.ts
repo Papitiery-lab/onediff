@@ -200,6 +200,8 @@ export const SCHEMA = [
   `ALTER TABLE draft_rooms ADD COLUMN IF NOT EXISTS finished_at timestamptz`,
   `CREATE INDEX IF NOT EXISTS draft_rooms_host_profile ON draft_rooms(host_profile, finished_at DESC) WHERE finished_at IS NOT NULL`,
   `CREATE INDEX IF NOT EXISTS draft_rooms_guest_profile ON draft_rooms(guest_profile, finished_at DESC) WHERE finished_at IS NOT NULL`,
+  // Teams (2v2, 3v3): team names and the teammates who joined each side, with the profile each one plays with.
+  `ALTER TABLE draft_rooms ADD COLUMN IF NOT EXISTS teams jsonb`,
   // End of a pronostics season: the final ranking is copied here before points and 1Coins restart (src/core/predictions/season.ts).
   `CREATE TABLE IF NOT EXISTS prediction_seasons (
     season text NOT NULL,
