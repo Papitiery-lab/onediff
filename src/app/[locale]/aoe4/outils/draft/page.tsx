@@ -6,7 +6,8 @@ import { pageTitle } from "@/i18n/page-title";
 import { Link } from "@/i18n/navigation";
 import { currentUser } from "@/core/account/current";
 import { FORMATS } from "@/games/aoe4/draft/engine";
-import { DEFAULT_MAPS, draftMaps } from "@/games/aoe4/draft/pools";
+import { DraftMapPicker, type MapPickerLabels } from "@/games/aoe4/components/draft-map-picker";
+import { draftMaps, rankedMaps } from "@/games/aoe4/draft/pools";
 import { ownDraftProfiles } from "@/games/aoe4/draft/profiles";
 import { myRooms } from "@/games/aoe4/draft/store";
 
@@ -54,7 +55,8 @@ async function Create({ error }: { error: Promise<string | undefined> }) {
       </p>
     );
   }
-  const maps = draftMaps(lang === "en" ? "en" : "fr");
+  const [maps, ranked] = [draftMaps(lang === "en" ? "en" : "fr"), new Set(await rankedMaps())];
+  const mapLabels = Object.fromEntries((["all", "land", "hybrid", "water", "checkAll", "uncheckAll", "ranked"] as const).map((k) => [k, t(`map_${k}`)])) as MapPickerLabels;
   const [rooms, profiles] = await Promise.all([myRooms(c.db, c.user.id).catch(() => []), ownDraftProfiles(c.db, c.user.id)]);
   const { createDraftRoom } = await import("./actions");
   return (
@@ -92,20 +94,7 @@ async function Create({ error }: { error: Promise<string | undefined> }) {
         <fieldset className="space-y-2">
           <legend className="text-sm font-semibold">{t("maps")}</legend>
           <p className="text-xs text-muted-foreground">{t("mapsHint")}</p>
-          <div className="grid grid-cols-3 gap-2 sm:grid-cols-5 lg:grid-cols-7">
-            {maps.map((m) => (
-              <label key={m.slug} className="group relative cursor-pointer overflow-hidden rounded-lg border border-border bg-muted/30 opacity-55 transition has-[:checked]:border-brand has-[:checked]:opacity-100 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-info">
-                <input type="checkbox" name="map" value={m.slug} defaultChecked={DEFAULT_MAPS.includes(m.slug)} className="peer sr-only" />
-                {m.image ? (
-                  // eslint-disable-next-line @next/next/no-img-element -- wiki icons, already 320 px
-                  <img src={m.image} alt="" loading="lazy" className="aspect-square w-full object-cover" />
-                ) : (
-                  <span className="block aspect-square w-full" />
-                )}
-                <span className="block truncate px-1.5 py-1 text-center text-[11px] font-medium sm:text-xs">{m.name}</span>
-              </label>
-            ))}
-          </div>
+          <DraftMapPicker maps={maps} ranked={[...ranked]} labels={mapLabels} />
         </fieldset>
         <button type="submit" className="w-full rounded-lg bg-brand px-4 py-2.5 text-sm font-semibold text-on-brand transition-opacity hover:opacity-90 sm:w-auto">
           {t("create")}
