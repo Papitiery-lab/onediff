@@ -862,8 +862,15 @@ async function dyn<T>(region: string, path: string, locale: string): Promise<T |
   const t = await token();
   if (!t) return null;
   const res = await wfetch(`https://${region}.api.blizzard.com/data/wow/${path}${path.includes("?") ? "&" : "?"}namespace=dynamic-forever-${region}&locale=${locale}`, { headers: { Authorization: `Bearer ${t}` } });
-  return res.ok ? ((await res.json()) as T) : null;
+  if (!res.ok) return null;
+  // An auction house answer can weigh tens of MB once unzipped: refuse the huge ones before parsing (the heap is shared with the whole site).
+  if (Number(res.headers.get("content-length") ?? 0) > MAX_DYN_BYTES) {
+    await res.body?.cancel();
+    throw new Error("Blizzard Forever answer too large");
+  }
+  return (await res.json()) as T;
 }
+const MAX_DYN_BYTES = 12 * 1024 * 1024;
 
 /** Rulesets (the replacement of realms) and the auction houses of the first one. Houses: ids found in the answer, else the known range (110-125). */
 export async function getForeverAuctionIndex(region: string, locale = "fr_FR", ruleset?: number): Promise<ForeverAuctionIndex | null> {
@@ -898,8 +905,29 @@ export async function getForeverAuctionIndex(region: string, locale = "fr_FR", r
 }
 
 /** Prices of one auction house, per item: lowest unit price (copper), median, quantity and number of listings. Commodities and auctions together. */
-export async function getForeverPrices(region: string, ruleset: number, house: number, locale = "fr_FR"): Promise<ForeverPrice[] | null> {
-  "use cache: remote";
+export function getForeverPrices(region: string, ruleset: number, house: number): Promise<ForeverPrice[] | null> {
+  // Kept in this process (4 houses at most, one hour, ONE download at a time for the whole site), NOT in the "use cache" store: a house is a
+  // list of thousands of items, and ~50 of them (houses x rulesets x regions) would flush the small cache and download tens of MB each time.
+  const key = `${region}/${ruleset}/${house}`;
+  const hit = AH.get(key);
+  if (hit) {
+    AH.delete(key);
+    AH.set(key, hit);
+    return hit;
+  }
+  const run = AH_QUEUE.then(() => loadForeverPrices(region, ruleset, house));
+  AH_QUEUE = run.then(() => undefined, () => undefined);
+  AH.set(key, run);
+  while (AH.size > 4) AH.delete(AH.keys().next().value as string);
+  const forget = () => AH.get(key) === run && AH.delete(key);
+  // A failed or empty answer is not kept (ask again at the next visit); a good one for an hour.
+  run.then((list) => (list && list.length ? void setTimeout(forget, 60 * 60 * 1000).unref() : forget()), forget);
+  return run;
+}
+const AH = new Map<string, Promise<ForeverPrice[] | null>>();
+let AH_QUEUE: Promise<void> = Promise.resolve();
+
+async function loadForeverPrices(region: string, ruleset: number, house: number, locale = "fr_FR"): Promise<ForeverPrice[] | null> {
   try {
     const [c, a] = await Promise.all([dyn<unknown>(region, `ruleset/${ruleset}/auctions/${house}/commodities`, locale).catch(() => null), dyn<unknown>(region, `ruleset/${ruleset}/auctions/${house}`, locale).catch(() => null)]);
     if (!c && !a) throw new Error("Blizzard Forever auctions unreadable");
@@ -916,18 +944,13 @@ export async function getForeverPrices(region: string, ruleset: number, house: n
         byItem.set(id, e);
       }
     }
-    if (byItem.size === 0) {
-      cacheLife("minutes");
-      return [];
-    }
-    cacheLife({ stale: 600, revalidate: 3600, expire: 4 * 3600 });
+    if (byItem.size === 0) return [];
     return [...byItem.entries()].map(([id, e]) => {
       const s = [...e.prices].sort((p, q) => p - q);
       return { id, min: s[0], median: s[Math.floor(s.length / 2)], qty: e.qty, listings: s.length };
     });
   } catch (e) {
     console.error(e);
-    cacheLife("minutes");
     return null;
   }
 }

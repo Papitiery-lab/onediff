@@ -28,7 +28,7 @@ export async function ForeverAuctions({ searchParams }: { searchParams: Promise<
   const house = index.houses.includes(Number(one(sp.house))) ? Number(one(sp.house)) : index.houses[0];
   const sort = one(sp.tri) === "valeur" ? "valeur" : "echanges";
   const lookup = Number(one(sp.objet)) || 0;
-  const all = await getForeverPrices(region, ruleset, house, loc);
+  const all = await getForeverPrices(region, ruleset, house);
   const href = (patch: Record<string, string | number>) => {
     const q = new URLSearchParams({ region, ruleset: String(ruleset), house: String(house), tri: sort, ...(lookup ? { objet: String(lookup) } : {}), ...Object.fromEntries(Object.entries(patch).map(([k, v]) => [k, String(v)])) });
     return `/wow/forever/hotel-des-ventes?${q}`;
