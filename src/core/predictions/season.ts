@@ -46,10 +46,13 @@ export function endedSeasons(now = Date.now()): Season[] {
   return out;
 }
 
+/** 1Coins paid at the end of a season to the top 10 (only players with points): 1st 300, 2nd 200, 3rd 150, 4th to 10th 75. Kept after the reset. */
+export const seasonReward = (rank: number): number => (rank === 1 ? 300 : rank === 2 ? 200 : rank === 3 ? 150 : rank <= 10 ? 75 : 0);
+
 export type SeasonRow = { rank: number; name: string; points: number; coins: number; won: number; lost: number };
 
 /**
- * Closes a season once its end date has passed: copies the overall ranking to prediction_seasons, then deletes every
+ * Closes a season once its end date has passed: copies the overall ranking to prediction_seasons, pays the top 10 their 1Coins (kind 'season', kept), then deletes every
  * vote (settled or pending, a pending stake is simply never taken) and the weekly bonuses. Badge coins are kept:
  * they come from badges earned in the games and are paid again anyway. Safe to call again: it does nothing the
  * second time. Returns the number of players archived, or null when the season is not over or is already closed.
@@ -63,6 +66,10 @@ export async function closeSeason(db: Db, season: string, endsAt: number, now = 
       `INSERT INTO prediction_seasons (season, user_id, name, rank, points, coins, won, lost) VALUES ($1, $2, $3, $4, $5, $6, $7, $8) ON CONFLICT DO NOTHING`,
       [season, s.userId, s.name, i + 1, s.points, s.coins, s.won, s.lost],
     );
+  }
+  for (const [i, s] of all.entries()) {
+    const reward = s.points > 0 ? seasonReward(i + 1) : 0;
+    if (reward > 0) await db.query(`INSERT INTO coin_grants (user_id, kind, ref, amount) VALUES ($1, 'season', $2, $3) ON CONFLICT DO NOTHING`, [s.userId, season, reward]);
   }
   await db.query(`DELETE FROM predictions`);
   await db.query(`DELETE FROM coin_grants WHERE kind = 'weekly'`);

@@ -15,7 +15,7 @@ import { claimBadgeCoins, leaderboard, pendingKeys, pendingTournaments, settleTo
 import { matchDate, requestTime, tournamentHref } from "@/esport/components/format";
 import { isPausedGame } from "@/core/site/features";
 import { CALENDAR_ID, isCalendarGame, isPredGame, loadTournament, ongoingTournaments, PRED_GAMES, type PredGame, type PredMatch } from "@/core/predictions/games";
-import { lastSeason, seasonAt } from "@/core/predictions/season";
+import { lastSeason, seasonAt, seasonReward } from "@/core/predictions/season";
 import { regionOf } from "@/games/lol/esport/region";
 import { WeeklyClaim } from "@/esport/components/weekly-claim";
 import { Link } from "@/i18n/navigation";
@@ -375,6 +375,7 @@ async function Content({ search }: { search: Promise<{ tri?: string; jeu?: strin
                   <li key={r.rank} className="flex gap-3 py-0.5">
                     <span className="w-6 tabular-nums">{r.rank}</span>
                     <span className="min-w-0 flex-1 truncate">{r.name}</span>
+                    {seasonReward(r.rank) > 0 && <span className="text-xs text-mustard-text">{r.rank <= 3 ? ["🥇", "🥈", "🥉"][r.rank - 1] : t("seasonTop10")} +{seasonReward(r.rank)}</span>}
                     <span className="tabular-nums">{r.points}</span>
                   </li>
                 ))}

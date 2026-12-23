@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { migrate, type Db } from "@/core/db";
 import { signInWith } from "@/core/account/store";
 import { claimWeekly, leaderboard, placePrediction, settleTournament, wallet } from "./store";
-import { closeSeason, endedSeasons, FIRST_SEASON, lastSeason, parisMonthStart, seasonAt } from "./season";
+import { closeSeason, endedSeasons, seasonReward, FIRST_SEASON, lastSeason, parisMonthStart, seasonAt } from "./season";
 
 let db: Db;
 beforeEach(async () => {
@@ -26,7 +26,8 @@ describe("season reset", () => {
 
     expect(await closeSeason(db, "2026", 2000, 3000)).toBe(1);
     expect(await leaderboard(db, null)).toHaveLength(0);
-    expect((await wallet(db, a)).balance).toBe(1000);
+    // Coins restart from 1 000, plus the season reward of the winner (kept after the reset).
+    expect((await wallet(db, a)).balance).toBe(1000 + seasonReward(1));
     const last = await lastSeason(db);
     expect(last?.season).toBe("2026");
     expect(last?.rows[0]).toMatchObject({ rank: 1, name: "a", points: 10, coins: before.balance });

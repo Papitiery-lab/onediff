@@ -168,6 +168,14 @@ export const SCHEMA = [
        ALTER TABLE coin_grants ADD CONSTRAINT coin_grants_kind_v2 CHECK (kind IN ('weekly', 'badge', 'quiz'));
      END IF;
    END $$`,
+  // Season rewards (kind 'season', one per player and season, 23/12): the check is widened once more.
+  `DO $$ BEGIN
+     IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'coin_grants_kind_v3') THEN
+       ALTER TABLE coin_grants DROP CONSTRAINT IF EXISTS coin_grants_kind_check;
+       ALTER TABLE coin_grants DROP CONSTRAINT IF EXISTS coin_grants_kind_v2;
+       ALTER TABLE coin_grants ADD CONSTRAINT coin_grants_kind_v3 CHECK (kind IN ('weekly', 'badge', 'quiz', 'season'));
+     END IF;
+   END $$`,
   // AoE IV daily quiz: one score per player and day (the first try counts), for the day's ranking.
   `CREATE TABLE IF NOT EXISTS quiz_daily (
     user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
