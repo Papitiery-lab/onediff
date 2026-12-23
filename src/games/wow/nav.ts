@@ -93,9 +93,16 @@ export const WOW_FOREVER_NAV: GameNav = {
         { href: "/wow/forever/conseils", label: "wowAdvice", desc: "wowAdviceDesc" },
         { href: "/wow/forever/guides/niveau", label: "wowLeveling", desc: "wowLevelingDesc" },
         { href: "/wow/forever/guides/boss", label: "wowBoss", desc: "wowBossDesc" },
-        { href: "/wow/forever/hotel-des-ventes", label: "wowAh", desc: "wowAhDesc" },
         { href: "/wow/forever/guides/pvp", label: "wowPvp", desc: "wowForeverGuidesDesc" },
       ],
+    },
+    {
+      // The auction house is a tool, not a lesson (Martin, 23/12). One entry only: the tab leads straight to it.
+      label: "tools",
+      since: "2026-12-23",
+      href: "/wow/forever/hotel-des-ventes",
+      icon: "tools",
+      links: [{ href: "/wow/forever/hotel-des-ventes", label: "wowAh", desc: "wowAhDesc" }],
     },
   ],
 };

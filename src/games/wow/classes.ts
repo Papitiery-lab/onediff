@@ -43,3 +43,23 @@ const SPEC_IDS: Record<string, number> = {
 /** Every spec id the site knows. */
 export const SPEC_ID_LIST: number[] = Object.values(SPEC_IDS);
 export const specIdOf = (cls: string, spec: string): number | null => SPEC_IDS[`${cls}|${spec}`] ?? null;
+
+const CLASS_FR: Record<string, string> = {
+  "Death Knight": "Chevalier de la mort",
+  "Demon Hunter": "Chasseur de démons",
+  Druid: "Druide",
+  Evoker: "Évocateur",
+  Hunter: "Chasseur",
+  Mage: "Mage",
+  Monk: "Moine",
+  Paladin: "Paladin",
+  Priest: "Prêtre",
+  Rogue: "Voleur",
+  Shaman: "Chaman",
+  Warlock: "Démoniste",
+  Warrior: "Guerrier",
+};
+/** Class name for display: French on the French site (audit 23/12), the English one elsewhere. Data and links keep the English name. */
+export const classLabel = (cls: string, lang: string): string => (lang === "fr" ? CLASS_FR[cls] ?? cls : cls);
+/** "hyjal" or "ysondre" shown with capitals ("Hyjal", "Aggra (Português)" untouched when already capitalised). */
+export const realmLabel = (realm: string): string => realm.replace(/(^|[\s-])(\p{Ll})/gu, (_, a: string, b: string) => a + b.toUpperCase());

@@ -15,8 +15,9 @@ import { claimBadgeCoins, leaderboard, pendingKeys, pendingTournaments, settleTo
 import { matchDate, requestTime, tournamentHref } from "@/esport/components/format";
 import { isPausedGame } from "@/core/site/features";
 import { CALENDAR_ID, isCalendarGame, isPredGame, loadTournament, ongoingTournaments, PRED_GAMES, type PredGame, type PredMatch } from "@/core/predictions/games";
-import { lastSeason, SEASON } from "@/core/predictions/season";
+import { lastSeason, seasonAt, seasonReward } from "@/core/predictions/season";
 import { regionOf } from "@/games/lol/esport/region";
+import { HowItWorks } from "@/esport/components/how-it-works";
 import { WeeklyClaim } from "@/esport/components/weekly-claim";
 import { Link } from "@/i18n/navigation";
 import { GameTile } from "@/components/common/game-tile";
@@ -201,16 +202,18 @@ async function Content({ search }: { search: Promise<{ tri?: string; jeu?: strin
   const vue = sp.vue === "classement" || sp.vue === "mes" ? sp.vue : "matchs";
   const game = isPredGame(sp.jeu) && sp.jeu !== "cs2" && !isPausedGame(sp.jeu) ? sp.jeu : null;
   const games = game ? [game] : PRED_GAMES.filter((g) => g !== "cs2" && g !== "valorant" && !isPausedGame(g));
-  const top = (
+  const topOf = (voted: boolean) => (
     <>
+      <HowItWorks voted={voted}>
       <ol className="grid gap-2 text-sm sm:grid-cols-3">
         {(["how1", "how2", "how3"] as const).map((k, i) => (
-          <li key={k} className="flex gap-3 rounded-lg border border-border p-3">
+          <li key={k} className="flex gap-3 rounded-lg border border-border p-3 max-sm:gap-2 max-sm:p-2 max-sm:text-xs">
             <span className="font-pixel text-brand-text">{i + 1}</span>
             <span>{t(k)}</span>
           </li>
         ))}
       </ol>
+      </HowItWorks>
       <nav aria-label={t("title")} className="flex flex-wrap gap-1.5 border-b border-border pb-2 text-sm">
         {(["matchs", "classement", "mes"] as const).map((v) => (
           <Link
@@ -253,7 +256,7 @@ async function Content({ search }: { search: Promise<{ tri?: string; jeu?: strin
   if (!c)
     return (
       <>
-        {top}
+        {topOf(false)}
         <p className="text-muted-foreground">{hasDatabase() ? t("pitch") : t("unavailable")}</p>
         {hasDatabase() && (
           <Link href="/compte" className="inline-flex h-10 items-center rounded-lg bg-brand px-4 text-sm font-medium text-brand-foreground">
@@ -288,8 +291,8 @@ async function Content({ search }: { search: Promise<{ tri?: string; jeu?: strin
   const past = vue === "classement" ? await lastSeason(c.db).catch(() => null) : null;
   return (
     <>
-      {top}
-      <Card size="sm" className="featured-gold">
+      {topOf(Boolean(me))}
+      <Card size="sm" className="featured-gold max-sm:order-5">
         <CardContent className="flex flex-wrap items-center gap-x-6 gap-y-2">
           <div>
             <p className="text-xs text-muted-foreground">{t("yourPoints")}</p>
@@ -314,7 +317,7 @@ async function Content({ search }: { search: Promise<{ tri?: string; jeu?: strin
         </CardContent>
       </Card>
 
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm max-sm:order-5">
         {claimed ? <p className="text-muted-foreground">{t("weeklyClaimed")}</p> : <WeeklyClaim amount={WEEKLY_COINS} />}
         {badgeCoins > 0 && <p className="font-medium text-success">{t("badgeCoins", { n: badgeCoins })}</p>}
         <p className="text-xs text-muted-foreground">{t("earnHelp")}</p>
@@ -375,6 +378,7 @@ async function Content({ search }: { search: Promise<{ tri?: string; jeu?: strin
                   <li key={r.rank} className="flex gap-3 py-0.5">
                     <span className="w-6 tabular-nums">{r.rank}</span>
                     <span className="min-w-0 flex-1 truncate">{r.name}</span>
+                    {seasonReward(r.rank) > 0 && <span className="text-xs text-mustard-text">{r.rank <= 3 ? ["🥇", "🥈", "🥉"][r.rank - 1] : t("seasonTop10")} +{seasonReward(r.rank)}</span>}
                     <span className="tabular-nums">{r.points}</span>
                   </li>
                 ))}
@@ -406,18 +410,20 @@ async function Content({ search }: { search: Promise<{ tri?: string; jeu?: strin
   );
 }
 
-/** Announces the 1 January reset until it has happened. */
+/** Tells when the running season ends: points and 1Coins restart then (seasons last a quarter, from 2027). */
 async function SeasonNotice() {
   await io();
-  if (requestTime() >= SEASON.endsAt) return null;
+  const season = seasonAt(requestTime());
   const t = await getTranslations("Predictions");
-  return <p className="text-sm font-medium text-mustard-text">{t("seasonNotice")}</p>;
+  const locale = await getLocale();
+  const date = new Date(season.endsAt).toLocaleDateString(locale === "en" ? "en-GB" : "fr-FR", { timeZone: "Europe/Paris", day: "numeric", month: "long", year: "numeric" });
+  return <p className="text-sm font-medium text-mustard-text">{t("seasonNotice", { date })}</p>;
 }
 
 export default async function PredictionsPage({ searchParams }: { searchParams: Promise<{ tri?: string; jeu?: string; vue?: string; ligue?: string }> }) {
   const t = await getTranslations("Predictions");
   return (
-    <div className="space-y-8">
+    <div className="flex flex-col gap-8">
       <div className="space-y-2">
         <h1 className="font-pixel text-3xl">{t("title")}</h1>
         <p className="text-sm text-muted-foreground">{t("rules")}</p>

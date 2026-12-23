@@ -5,8 +5,13 @@ export type PvpPlayer = { name: string; realmSlug: string; rating: number; rank:
 /** games and winRate: season matches of the sampled players (winRate null under MIN_GAMES matches); horde: share of Horde players, null when the ladder gives no faction. */
 export type PvpSpec = { cls: string; spec: string; n: number; share: number; tier: "S" | "A" | "B" | "C"; players: PvpPlayer[]; games: number; winRate: number | null; horde: number | null };
 export const MIN_GAMES = 100;
-/** Rating floors offered as filters. */
-export const PVP_FLOORS = [0, 1800, 2150, 2400] as const;
+/** Rating floors that can be asked for. */
+export const PVP_FLOORS = [0, 1400, 1800, 2000, 2150, 2400, 2600, 2800] as const;
+/** The floors worth offering for a sample: only those above its lowest rating (the sample is the top of the ladder, so a low floor changes nothing) and still leaving at least `keep` players. Pure. */
+export function offeredFloors(u: { minRating: number; specs: PvpSpec[] }, keep = 20): number[] {
+  const ratings = u.specs.flatMap((s) => s.players.map((p) => p.rating));
+  return PVP_FLOORS.filter((f) => f > 0 && f > u.minRating && ratings.filter((r) => r >= f).length >= keep);
+}
 type Known = PvpEntry & { cls: string; spec: string };
 
 /** Spec usage among the top of a ladder, with a tier by rank (top 15 % S, next 25 % A, next 30 % B, the rest C). It shows what the best play, not raw power. Pure. */

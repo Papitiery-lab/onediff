@@ -20,7 +20,6 @@ export default async function Page() {
           ["/wow/forever/guides/boss", "bossTile", "bossTileDesc"],
           ["/wow/forever/guides/donjons", "dungeonTitle", "dungeonIntro"],
           ["/wow/forever/guides/or-metiers", "economyTitle", "economyIntro"],
-          ["/wow/forever/hotel-des-ventes", "ahTile", "ahTileDesc"],
         ] as const).map(([href, title, desc]) => (
           <li key={href}>
             <Link href={href} className="block h-full rounded-xl border border-border bg-card p-4 transition hover:border-brand">

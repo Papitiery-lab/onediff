@@ -17,7 +17,8 @@ export const generateMetadata = () => seoPage("encyclopedia", "/aoe4/encyclopedi
 
 const PATH = "/aoe4/encyclopedie";
 
-const TOOLS: { key: "tier" | "builds" | "patches" | "matchups" | "sim" | "prod" | "compare" | "maps"; href?: string }[] = [
+const TOOLS: { key: "tier" | "builds" | "patches" | "matchups" | "sim" | "prod" | "compare" | "maps" | "tree"; href?: string }[] = [
+  { key: "tree", href: "/aoe4/outils/arbre" },
   { key: "tier", href: "/aoe4/civilisations" },
   { key: "builds", href: "/aoe4/builds" },
   { key: "patches", href: "/aoe4/patchs" },

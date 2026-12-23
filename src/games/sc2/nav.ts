@@ -31,7 +31,7 @@ export const SC2_NAV: GameNav = {
       links: [
         { href: "/sc2/classements", label: "leaderboards", desc: "sc2LeaderboardsDesc" },
         { href: "/sc2/esport", label: "tournaments", desc: "tournamentsDesc" },
-        { href: "/pronostics", label: "predictions", desc: "predictionsDesc" },
+        { href: "/pronostics?jeu=sc2", label: "predictions", desc: "predictionsDesc" },
       ],
     },
   ],

@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { OwnProgressTabs } from "@/games/aoe4/components/own-progress-tabs";
 import { getLocale, getTranslations } from "next-intl/server";
 import { seoMetadata } from "@/core/site/seo";
 import { localRedirect } from "@/i18n/local-redirect";
@@ -25,6 +26,7 @@ export default async function MyBadges() {
   return (
     <section className="space-y-6">
       <h1 className="text-4xl font-semibold tracking-tight">{t("myBadges")}</h1>
+      <OwnProgressTabs current="badges" />
       <Suspense fallback={<p className="animate-pulse text-muted-foreground">{t("computingYourBadges")}</p>}>
         <Mine />
       </Suspense>

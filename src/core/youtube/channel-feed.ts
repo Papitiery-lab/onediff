@@ -101,7 +101,8 @@ let feedBlockedUntil = 0;
 /** The channel's latest uploads read from its public "videos" page: the way round when the RSS feed is refused (503). */
 async function pageVideos(id: string): Promise<{ channel: string; videos: Video[] }> {
   "use cache: remote";
-  const res = await politeFetch(`https://www.youtube.com/channel/${id}/videos`);
+  // hl and gl ask for the English page whatever the server's country: the ages ("2 days ago") are read from it.
+  const res = await politeFetch(`https://www.youtube.com/channel/${id}/videos?hl=en&gl=US&persist_hl=1`);
   const page = res.ok ? parseChannelPage(await res.text()) : { channel: "", videos: [] };
   cacheLife(page.videos.length ? FEED_LIFE : DOWN);
   return page;
@@ -199,14 +200,29 @@ async function channelVideos(channel: CreatorChannel): Promise<Video[]> {
     }));
 }
 
-/** Latest uploads of every channel of a list, one copy of each video. A channel whose feed fails is left out. */
+// What each channel last answered, in this process: when YouTube refuses a channel for a while its last known videos stay
+// on the page instead of the channel vanishing (Martin, 23/12). A few hundred short lists at most.
+const LAST_GOOD = new Map<string, Video[]>();
+const channelKey = (c: CreatorChannel) => `${c.id ?? `@${c.handle}`}|${c.only ?? ""}|${c.skip ?? ""}|${c.keep ?? ""}`;
+
+/** A channel's fresh list, or the last one it gave; a date read earlier is kept when the new read has none. */
+export function withLastGood(key: string, fresh: Video[], memory: Map<string, Video[]> = LAST_GOOD): Video[] {
+  const before = memory.get(key);
+  if (fresh.length === 0) return before ?? [];
+  const dates = new Map((before ?? []).map((v) => [v.id, v.published]));
+  const merged = fresh.map((v) => (v.published ? v : { ...v, published: dates.get(v.id) }));
+  memory.set(key, merged);
+  return merged;
+}
+
+/** Latest uploads of every channel of a list, one copy of each video. A channel whose feed fails keeps its last known videos; one never read is left out. */
 export async function creatorVideos(channels: CreatorChannel[]): Promise<Video[]> {
-  const lists = await Promise.all(channels.map((c) => channelVideos(c)));
+  const lists = await Promise.all(channels.map(async (c) => withLastGood(channelKey(c), await channelVideos(c))));
   const byId = new Map<string, Video>();
   for (const v of lists.flat()) {
     const seen = byId.get(v.id);
     // The same video on two channels (a stream and its rebroadcast): keep one, with every section it belongs to.
-    if (!seen) byId.set(v.id, v);
+    if (!seen) byId.set(v.id, { ...v });
     else if (v.groups) seen.groups = [...new Set([...(seen.groups ?? []), ...v.groups])];
   }
   return [...byId.values()];

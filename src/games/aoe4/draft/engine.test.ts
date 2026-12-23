@@ -116,4 +116,14 @@ describe("draft engine", () => {
     expect(lineup(later.games[0], 0)).toHaveLength(2);
     expect(new Set(lineup(later.games[0], 1)).size).toBe(2);
   });
+  it("lets the host choose the civilization bans", () => {
+    const bans = (civBans?: number | null) => createDraft({ format: 5, timer: 0, mapPool: MAPS, civPool: CIVS, civBans }).steps.filter((x) => x.kind === "civBan").length;
+    expect(bans()).toBe(4);
+    expect(bans(0)).toBe(0);
+    expect(bans(3)).toBe(6);
+    // Anything out of the list falls back to the usual rule.
+    expect(bans(9)).toBe(4);
+    const noBan = playSteps(join(createDraft({ format: 3, timer: 0, mapPool: MAPS, civPool: CIVS, civBans: 0 }), 0, r0));
+    expect(phase(noBan).kind).toBe("pick2");
+  });
 });

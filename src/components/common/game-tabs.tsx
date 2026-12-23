@@ -2,12 +2,18 @@
 
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { Fragment, Suspense, useEffect, useRef, useState } from "react";
-import { BookOpen, ChartColumn, GraduationCap, House, Trophy, UserRound, Wrench, type LucideIcon } from "lucide-react";
+import { BookOpen, ChartColumn, Ellipsis, GraduationCap, House, ScrollText, Trophy, UserRound, Wrench, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useTranslations } from "next-intl";
 import { ScrollRow } from "./scroll-row";
 import { useQuickAccounts } from "./use-quick-accounts";
 import { activeLink, activeTab, profileIn } from "./nav-match";
+import { NewTag } from "./new-tag";
+import { taggable } from "@/core/site/is-new";
+
+/** The most recent day among a tab and its tagged pages: what its own tag stands for. */
+const tabSince = (t: GameTab) =>
+  [t.since, ...[...taggable(t.links ?? [])].map((l) => l.since)].filter((d): d is string => !!d).sort().at(-1);
 
 export type GameLink = {
   href: string;
@@ -20,13 +26,19 @@ export type GameLink = {
   match?: string[];
   /** On the player's own profile (the tab's `mine` prefix + an own id), the rest of the path that is this page: "" for the profile itself. */
   mineRest?: string;
+  /** Other sub-pages of the player's own profile that light this line (inner tabs of the page). */
+  mineAlso?: string[];
   /** The label of the AoE IV menu line this page fills, when its own label differs (see completeNav). */
   as?: string;
+  /** Day this page went live (YYYY-MM-DD): it carries a "New" tag for two weeks (see NewTag). */
+  since?: string;
   /** Waiting for a key or for data: greyed out, not a link (the page itself says "Bientôt"). */
   soon?: boolean;
 };
 
 export type GameTab = {
+  /** Day this tab went live (YYYY-MM-DD): a "New" tag for two weeks. */
+  since?: string;
   label: string;
   href: string;
   /** Only this exact path (the game's home). */
@@ -61,6 +73,7 @@ const ICONS: Record<string, LucideIcon> = {
   meta: ChartColumn,
   learn: GraduationCap,
   guides: BookOpen,
+  builds: ScrollText,
   tools: Wrench,
   competition: Trophy,
   esport: Trophy,
@@ -72,6 +85,7 @@ const ICONS: Record<string, LucideIcon> = {
  */
 function TabMenu({ tab, link, left, onPick }: { tab: GameTab; link?: GameLink; left: number; onPick: () => void }) {
   const soon = useTranslations("NavSoon")("soon");
+  const fresh = taggable(tab.links ?? []);
   return (
     <div className="absolute top-full z-40 hidden pt-1 md:block" style={{ left }}>
       <ul
@@ -96,7 +110,7 @@ function TabMenu({ tab, link, left, onPick }: { tab: GameTab; link?: GameLink; l
               aria-current={l === link ? "page" : undefined}
               className={cn("block rounded-lg px-2.5 py-1.5 transition-colors", l === link ? "bg-info/15" : "hover:bg-muted focus-visible:bg-muted")}
             >
-              <span className={cn("block text-sm font-medium", l === link && "text-info-text")}>{l.label}</span>
+              <span className={cn("block text-sm font-medium", l === link && "text-info-text")}>{l.label}{fresh.has(l) && <NewTag since={l.since} />}</span>
               {l.desc && <span className="block truncate text-xs text-muted-foreground">{l.desc}</span>}
             </Link>
             )}
@@ -107,56 +121,88 @@ function TabMenu({ tab, link, left, onPick }: { tab: GameTab; link?: GameLink; l
   );
 }
 
-/** Phones: the tabs live in a bar fixed at the bottom, within reach of the thumb. */
-function BottomBar({ nav, tab }: { nav: GameNav; tab?: GameTab }) {
-  const soon = useTranslations("NavSoon")("soon");
+const BAR_MAX = 5;
+
+/**
+ * Phones: the tabs live in a bar fixed at the bottom, within reach of the thumb. Five slots at most (audit 23/12): with more
+ * tabs, the first four stay and a "More" slot opens a sheet with the others; "More" lights up when one of them is open.
+ */
+function BottomBar({ nav, tab, path }: { nav: GameNav; tab?: GameTab; path: string }) {
+  const t = useTranslations("Nav");
+  const [sheet, setSheet] = useState(false);
+  const all = nav.tabs.filter((x) => !x.soon);
+  const folded = all.length > BAR_MAX;
+  const shown = folded ? all.slice(0, BAR_MAX - 1) : all;
+  const rest = folded ? all.slice(BAR_MAX - 1) : [];
+  const moreOn = rest.some((x) => x === tab);
+  // A new page closes the sheet.
+  const [sheetPath, setSheetPath] = useState(path);
+  if (sheetPath !== path) {
+    setSheetPath(path);
+    setSheet(false);
+  }
+  const cell = (on: boolean) => cn("flex w-full flex-col items-center gap-0.5 px-0.5 pt-2 pb-1.5 text-[11px] leading-tight tracking-tight", on ? "text-info-text" : "text-muted-foreground");
+  const bubble = (on: boolean) => cn("grid h-7 w-11 place-items-center rounded-full transition-colors", on && "bg-info/15");
   return (
-    <nav
-      aria-label={nav.game}
-      className="game-bottom-bar fixed inset-x-0 bottom-0 z-40 border-t border-border/70 bg-background/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden"
-    >
-      <ul
-        className="grid"
-        style={{
-          gridTemplateColumns: `repeat(${nav.tabs.filter((t) => !t.soon).length}, minmax(0, 1fr))`,
-        }}
+    <>
+      {sheet && (
+        <div className="fixed inset-0 z-40 md:hidden" onClick={() => setSheet(false)}>
+          <ul
+            role="menu"
+            aria-label={t("more")}
+            onClick={(e) => e.stopPropagation()}
+            className="absolute inset-x-2 bottom-[calc(4.25rem+env(safe-area-inset-bottom))] space-y-0.5 rounded-2xl border border-info/30 bg-popover p-2 shadow-[0_24px_60px_rgb(0_0_0/0.35)]"
+          >
+            {rest.map((x) => {
+              const Icon = x.icon ? ICONS[x.icon] : undefined;
+              return (
+                <li key={x.href}>
+                  <Link href={x.href} aria-current={x === tab ? "page" : undefined} className={cn("flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm font-medium", x === tab ? "bg-info/15 text-info-text" : "hover:bg-muted")}>
+                    {Icon && <Icon className="size-5" aria-hidden />}
+                    {x.label}
+                    <NewTag since={tabSince(x)} mode="dot" />
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      )}
+      <nav
+        aria-label={nav.game}
+        className="game-bottom-bar fixed inset-x-0 bottom-0 z-50 border-t border-border/70 bg-background/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden"
       >
-        {nav.tabs.filter((t) => !t.soon).map((t) => {
-          const Icon = t.icon ? ICONS[t.icon] : undefined;
-          const on = t === tab;
-          return (
-            <li key={t.href}>
-              {t.soon ? (
-                <span
-                  aria-disabled="true"
-                  aria-label={`${t.label} (${soon})`}
-                  className="flex flex-col items-center gap-0.5 px-0.5 pt-2 pb-1.5 text-xs leading-tight text-muted-foreground/55"
-                >
-                  <span className="grid h-7 w-11 place-items-center rounded-full">{Icon && <Icon className="size-5" aria-hidden />}</span>
-                  <span className="w-full truncate text-center max-[359px]:hidden">{t.label}</span>
+        <ul className="grid" style={{ gridTemplateColumns: `repeat(${shown.length + (folded ? 1 : 0)}, minmax(0, 1fr))` }}>
+          {shown.map((x) => {
+            const Icon = x.icon ? ICONS[x.icon] : undefined;
+            const on = x === tab;
+            return (
+              <li key={x.href}>
+                <Link href={x.href} aria-current={on ? "page" : undefined} aria-label={x.label} className={cell(on)}>
+                  <span className={cn(bubble(on), "relative")}>
+                    {Icon && <Icon className="size-5" aria-hidden />}
+                    <NewTag since={tabSince(x)} mode="dot" className="absolute top-0.5 right-1" />
+                  </span>
+                  {/* Very narrow phones: icons only, the name stays in aria-label. */}
+                  <span className="w-full truncate text-center max-[359px]:hidden">{x.label}</span>
+                </Link>
+              </li>
+            );
+          })}
+          {folded && (
+            <li>
+              <button type="button" aria-expanded={sheet} aria-haspopup="menu" aria-label={t("more")} onClick={() => setSheet((o) => !o)} className={cell(moreOn || sheet)}>
+                <span className={cn(bubble(moreOn || sheet), "relative")}>
+                  <Ellipsis className="size-5" aria-hidden />
+                  {rest.map((x) => <NewTag key={x.href} since={tabSince(x)} mode="dot" className="absolute top-0.5 right-1" />)}
                 </span>
-              ) : (
-              <Link
-                href={t.href}
-                aria-current={on ? "page" : undefined}
-                aria-label={t.label}
-                className={cn(
-                  "flex flex-col items-center gap-0.5 px-0.5 pt-2 pb-1.5 text-[11px] leading-tight tracking-tight",
-                  on ? "text-info-text" : "text-muted-foreground",
-                )}
-              >
-                <span className={cn("grid h-7 w-11 place-items-center rounded-full transition-colors", on && "bg-info/15")}>
-                  {Icon && <Icon className="size-5" aria-hidden />}
-                </span>
-                {/* Very narrow phones: icons only, the name stays in aria-label. */}
-                <span className="w-full truncate text-center max-[359px]:hidden">{t.label}</span>
-              </Link>
-              )}
+                <span className="w-full truncate text-center max-[359px]:hidden">{t("more")}</span>
+              </button>
             </li>
-          );
-        })}
-      </ul>
-    </nav>
+          )}
+        </ul>
+      </nav>
+    </>
   );
 }
 
@@ -249,6 +295,7 @@ function Tabs({ nav, path }: { nav: GameNav; path: string }) {
               )}
             >
               {t.label}
+              <NewTag since={tabSince(t)} mode="dot" className="mb-2 ml-1 align-top" />
             </Link>
           ))}
         </ScrollRow>
@@ -274,13 +321,14 @@ function Tabs({ nav, path }: { nav: GameNav; path: string }) {
               )}
             >
               {l.label}
+              {taggable(tab.links ?? []).has(l) && <NewTag since={l.since} mode="dot" className="mb-2 ml-1 align-top" />}
             </Link>
           )}
             </Fragment>
           ))}
         </ScrollRow>
       )}
-      <BottomBar nav={nav} tab={tab} />
+      <BottomBar nav={nav} tab={tab} path={path} />
     </div>
   );
 }
