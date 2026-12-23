@@ -795,3 +795,19 @@ main h1.text-center:not(.no-bar)::after {
     margin-block: -0.7rem;
   }
 }
+
+/* "Voir la vidéo" links: a 40 px target on every touch screen (up to 1024 px), compact above. */
+@utility video-link {
+  display: inline-flex;
+  min-height: 2.5rem;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--info-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  @media (min-width: 1024px) {
+    min-height: 0;
+  }
+}

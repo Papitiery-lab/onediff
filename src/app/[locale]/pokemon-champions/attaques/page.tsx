@@ -94,7 +94,7 @@ async function MoveTable({ rows, head }: { rows: [string, (typeof MOVES)[string]
         <tbody className="max-sm:block">
           {rows.map(([id, m]) => (
             <tr key={id} className="border-t border-border first:border-t-0 max-sm:flex max-sm:flex-wrap max-sm:items-center max-sm:gap-x-3 max-sm:gap-y-1 max-sm:px-3 max-sm:py-2.5 sm:first:border-t">
-              <td className="px-3 py-2 font-medium whitespace-nowrap max-sm:min-w-0 max-sm:flex-1 max-sm:p-0 max-sm:text-base max-sm:whitespace-normal">{lang === "fr" ? m.fr : m.name}</td>
+              <td className="px-3 py-2 font-medium whitespace-nowrap max-sm:w-full max-sm:p-0 max-sm:text-base max-sm:whitespace-normal">{lang === "fr" ? m.fr : m.name}</td>
               <td className="px-3 py-2 max-sm:p-0"><TypeBadgeView type={m.type} lang={lang} /></td>
               <td className="px-3 py-2 whitespace-nowrap text-muted-foreground max-sm:p-0 max-sm:text-xs">{t(`cat.${m.cat}`)}</td>
               <td className="px-3 py-2 text-right font-mono tabular-nums max-sm:p-0 max-sm:text-xs"><span className="text-muted-foreground sm:hidden">{t("power")} </span>{m.bp || "–"}</td>
