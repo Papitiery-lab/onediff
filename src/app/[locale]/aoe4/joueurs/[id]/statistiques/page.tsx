@@ -24,7 +24,6 @@ import {
   mapTally,
   averagePlace,
   bestAndWorst,
-  topAndBottom,
   byWinRate,
   enemyCivTally,
   enemyOpeningTally,
@@ -48,8 +47,6 @@ type Search = { mode?: string; saison?: string; avec?: string; seul?: string };
 
 /** Game summaries read for the age times (cached for days once read). */
 const SUMMARIES = 25;
-/** Games a map needs to enter the best and worst tops: enough for its win rate to mean something, less on a short list. */
-const mapMinGames = (games: number) => (games >= 100 ? 10 : games >= 30 ? 5 : 3);
 /** Summaries read for the strategies, across seasons (most overlap with the ones above). */
 const STRATEGY_SUMMARIES = 30;
 
@@ -307,9 +304,7 @@ async function Stats({ params, searchParams }: { params: Promise<{ id: string }>
   const civs = civTally(games).sort((a, b) => b.games - a.games || b.winRate - a.winRate).slice(0, 10);
   const civTotal = Math.max(1, civTally(games).reduce((n, c) => n + c.games, 0));
   const enemyCivs = byWinRate(enemyCivTally(games), 2).reverse().slice(0, 10);
-  // Two tops by win rate (Martin, 23/12), over maps played enough for the rate to mean something.
-  const mapMin = mapMinGames(games.length);
-  const maps = topAndBottom(mapTally(games), mapMin);
+  const maps = mapTally(games).slice(0, 8);
   const durations = durationTally(games);
   const isTeam = filter.key !== "rm_solo" && filter.key !== "qm_1v1";
   // Matchups need many games: every season read, ranked only (Martin, 07/12), 1v1 apart from team games.
@@ -561,14 +556,8 @@ async function Stats({ params, searchParams }: { params: Promise<{ id: string }>
           </div>
 
           <div className="flex flex-col gap-4">
-            <StatBlock fold title={t("maps")} hint={t("mapsHint", { min: mapMin })}>
-              {maps.best.length === 0 && <p className="text-[13px] text-muted-foreground">{t("notEnough")}</p>}
-              {maps.best.length > 0 && <p className="text-xs text-muted-foreground">{t("mapsBest")}</p>}
-              {maps.best.map((m) => (
-                <WinRow key={m.key} name={m.key} rate={m.winRate} games={m.games} wins={m.wins} />
-              ))}
-              {maps.worst.length > 0 && <p className="pt-1 text-xs text-muted-foreground">{t("mapsWorst")}</p>}
-              {maps.worst.map((m) => (
+            <StatBlock fold title={t("maps")}>
+              {maps.map((m) => (
                 <WinRow key={m.key} name={m.key} rate={m.winRate} games={m.games} wins={m.wins} />
               ))}
             </StatBlock>

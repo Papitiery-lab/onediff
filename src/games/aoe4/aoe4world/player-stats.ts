@@ -331,16 +331,6 @@ export function bestAndWorst(tallies: Tally[], min = 2, n = 5) {
   };
 }
 
-/**
- * Two tops by win rate over the lines with at least `min` games (Martin, 23/12, maps): the best ones, and the worst ones
- * among the rest, so that no line sits in both. A 100 % over a handful of games stays out.
- */
-export function topAndBottom<T extends { games: number; winRate: number }>(tallies: T[], min: number, n = 5): { best: T[]; worst: T[] } {
-  const ranked = tallies.filter((t) => t.games >= min).sort((a, b) => b.winRate - a.winRate || b.games - a.games);
-  const best = ranked.slice(0, n);
-  return { best, worst: ranked.slice(n).sort((a, b) => a.winRate - b.winRate || b.games - a.games).slice(0, n) };
-}
-
 export type TeamTally = { key: string; games: number; wins: number; winRate: number };
 export type TeamStack = {
   /** The usual teammates of this stack (one in 2v2, two in 3v3…), most frequent first. */
@@ -348,15 +338,15 @@ export type TeamStack = {
   games: number;
   wins: number;
   winRate: number;
-  /** Civilization line-ups of the whole team (the player first), most played first: "jin_dynasty+scottish+chinese". */
+  /** Civilization line-ups of the whole team (the player first), best record first: "jin_dynasty+scottish+chinese". */
   comps: TeamTally[];
-  /** Maps played with this stack, most played first. */
+  /** Maps played with this stack, best record first. */
   maps: TeamTally[];
 };
 
 /**
  * Pages d'équipe (Martin, 17/12): the games played with the same usual teammates (Algea and Drumz
- * together, or one of them), their record, most played civilization line-ups and maps. A teammate counts
+ * together, or one of them), their record, best civilization line-ups and maps. A teammate counts
  * from `min` games together; line-ups and maps need two games to be listed.
  */
 export function teamStacks(games: AccountGame[], ownIds: number[], min = 3, max = 3): TeamStack[] {
@@ -382,16 +372,15 @@ export function teamStacks(games: AccountGame[], ownIds: number[], min = 3, max 
     add(acc.maps, game.map, win);
     by.set(key, acc);
   }
-  const most = (m: Map<string, [number, number]>) =>
+  const best = (m: Map<string, [number, number]>) =>
     [...m]
       .filter(([, [g]]) => g >= 2)
       .map(([key, [g, w]]) => ({ key, games: g, wins: w, winRate: rate(w, g) }))
-      // Most played first (Martin, 23/12): sorted by win rate, a 100 % over two or three games hid the line-ups really played.
-      .sort((a, b) => b.games - a.games || b.winRate - a.winRate)
-      .slice(0, 5);
+      .sort((a, b) => b.winRate - a.winRate || b.games - a.games)
+      .slice(0, 3);
   return [...by.values()]
     .filter((a) => a.games >= min)
     .sort((a, b) => b.mates.length - a.mates.length || b.games - a.games)
     .slice(0, max)
-    .map((a) => ({ mates: a.mates, games: a.games, wins: a.wins, winRate: rate(a.wins, a.games), comps: most(a.comps), maps: most(a.maps) }));
+    .map((a) => ({ mates: a.mates, games: a.games, wins: a.wins, winRate: rate(a.wins, a.games), comps: best(a.comps), maps: best(a.maps) }));
 }

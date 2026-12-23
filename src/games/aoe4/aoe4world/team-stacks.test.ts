@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { teamStacks, topAndBottom } from "./player-stats";
+import { teamStacks } from "./player-stats";
 import type { AccountGame } from "./accounts";
 
 const p = (id: number, civ: string, result: "win" | "loss") => ({ player: { profile_id: id, name: `P${id}`, civilization: civ, result } });
@@ -17,30 +17,5 @@ describe("team stacks", () => {
     expect(trio.comps[0]).toEqual({ key: "jin_dynasty+scottish+chinese", games: 3, wins: 2, winRate: 67 });
     expect(trio.maps).toEqual([{ key: "Dry Arabia", games: 2, wins: 2, winRate: 100 }]);
     expect(duo).toMatchObject({ games: 3, wins: 2 });
-  });
-
-  it("lists the most played maps first, not a perfect record over two games", () => {
-    const games = [
-      ...[1, 2, 3, 4, 5, 6].map((n) => g(n, [2], n <= 3 ? "win" : "loss", "Lipany")),
-      g(7, [2], "win", "The Pit"),
-      g(8, [2], "win", "The Pit"),
-      g(9, [2], "win", "Altai"),
-    ];
-    const [duo] = teamStacks(games, [1]);
-    expect(duo.maps).toEqual([
-      { key: "Lipany", games: 6, wins: 3, winRate: 50 },
-      { key: "The Pit", games: 2, wins: 2, winRate: 100 },
-    ]);
-  });
-});
-
-describe("top and bottom by win rate", () => {
-  const line = (key: string, games: number, winRate: number) => ({ key, games, winRate });
-  it("keeps lines played enough, best first then the worst of the rest, none in both", () => {
-    const lines = [line("a", 199, 52), line("b", 5, 100), line("c", 36, 33), line("d", 64, 66), line("e", 20, 40), line("f", 10, 60)];
-    const { best, worst } = topAndBottom(lines, 10, 2);
-    expect(best.map((l) => l.key)).toEqual(["d", "f"]);
-    expect(worst.map((l) => l.key)).toEqual(["c", "e"]);
-    expect(topAndBottom(lines, 10, 5)).toMatchObject({ best: { length: 5 }, worst: [] });
   });
 });

@@ -1760,11 +1760,8 @@
     "enemyCivs": "Civs adverses qui me battent le plus",
     "stackTitle": "Avec {names}",
     "stackHint": "{games} parties ensemble · {rate} % de victoires",
-    "stackComps": "Compos les plus jouées (toi en premier)",
-    "stackMaps": "Cartes les plus jouées",
-    "mapsBest": "Meilleures cartes",
-    "mapsWorst": "Cartes à travailler",
-    "mapsHint": "Par taux de victoire, sur les cartes jouées au moins {min} fois."
+    "stackComps": "Meilleures compos (toi en premier)",
+    "stackMaps": "Meilleures cartes"
   },
   "Aoe4Compare": {
     "unranked": "Non classé",
