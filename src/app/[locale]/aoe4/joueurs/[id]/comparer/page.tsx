@@ -12,6 +12,9 @@ import { civLabel, formatTime, modeLabel } from "@/games/aoe4/aoe4world/labels";
 import { civTally, frequentTeammates, headToHead, mapTally } from "@/games/aoe4/aoe4world/player-stats";
 import { rankLevelLabel } from "@/games/aoe4/aoe4world/stats";
 import type { Game, ModeStats, Player } from "@/games/aoe4/aoe4world/types";
+import { CustomGameRow } from "@/games/aoe4/components/custom-games";
+import { getCustomGames } from "@/games/aoe4/relic/client";
+import { trainings } from "@/games/aoe4/relic/custom-games";
 import { PlayerTabs } from "@/games/aoe4/components/player-tabs";
 import { RankBadge } from "@/games/aoe4/components/rank-badge";
 import { StatBlock, WinRow } from "@/games/aoe4/components/stat-blocks";
@@ -176,11 +179,14 @@ async function Compare({ params, searchParams }: { params: Promise<{ id: string 
     );
   }
 
-  const [shared, gamesB] = await Promise.all([
+  const [shared, gamesB, custom] = await Promise.all([
     getPlayerGames(id, { limit: 50, withPlayer: b.profile_id }).catch(() => ({ games: [] as Game[], total_count: 0 })),
     recentGames(b.profile_id),
+    getCustomGames(id),
   ]);
   const h = headToHead(shared.games, id, b.profile_id);
+  // Custom games between the two, kept apart from the ranked head to head above.
+  const tr = trainings(custom, id, b.profile_id);
 
   return (
     <div className="space-y-6">
@@ -230,6 +236,24 @@ async function Compare({ params, searchParams }: { params: Promise<{ id: string 
             : t("shared", { count: shared.games.length })}
         </p>
       </section>
+
+      {tr.games > 0 && (
+        <section aria-labelledby="entrainements" className="space-y-3">
+          <StatBlock title={t("trainings")} hint={t("trainingsHint", { name: a.name })}>
+            <p id="entrainements" className="tabular-nums">
+              <span className="score text-3xl">
+                {tr.wins} – {tr.games - tr.wins}
+              </span>
+              <span className="text-sm text-muted-foreground"> · {t("games", { count: tr.games })}</span>
+            </p>
+          </StatBlock>
+          <ul className="divide-y divide-border rounded-xl border border-border bg-card px-4">
+            {tr.latest.slice(0, 10).map(({ game }) => (
+              <CustomGameRow key={game.id} game={game} id={id} lang={lang} vs="vs" />
+            ))}
+          </ul>
+        </section>
+      )}
 
       <section aria-label={t("sideBySide")} className="grid gap-6 md:grid-cols-2">
         <Side p={a} games={gamesA} />

@@ -1636,7 +1636,10 @@
     "scoutOpenings": "Openings spotted in {n} games",
     "scoutHow": "What to do:",
     "scoutTips": "Creators' tips for facing {civ}",
-    "tabBadges": "Badges"
+    "tabBadges": "Badges",
+    "customTitle": "Custom games",
+    "customHint": "Your training games between players, read from the game. They count neither in ranked stats nor in My progress, and have no detailed analysis.",
+    "customVs": "vs"
   },
   "Aoe4Boards": {
     "title": "Leaderboards",
@@ -1790,7 +1793,9 @@
     "sideBySide": "Side by side",
     "loading": "Loading the comparison…",
     "ariaA": "First player",
-    "vs": "vs"
+    "vs": "vs",
+    "trainings": "One against one trainings",
+    "trainingsHint": "Custom games, outside ranked · wins of {name}"
   },
   "Aoe4Chart": {
     "notEnough": "Not enough games to draw a curve.",
