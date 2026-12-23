@@ -1030,6 +1030,7 @@ let AH_QUEUE: Promise<void> = Promise.resolve();
 const AH_AT = new Map<string, number>();
 export const getForeverPricesAt = (region: string, house: number): number | null => AH_AT.get(`${region}/${house}`) ?? null;
 const REFRESHING = new Set<string>();
+const REFRESH_TRY = new Map<string, number>();
 
 /**
  * The prices of a house, from the database whenever it holds a copy, even an old one: it is shown at once with its time
@@ -1054,12 +1055,19 @@ async function loadPricesKept(region: string, ruleset: number, house: number): P
       const row = rows[0];
       if (row && Array.isArray(row.data) && row.data.length > 0) {
         AH_AT.set(key, new Date(row.at).getTime());
-        if (!row.fresh && !REFRESHING.has(key)) {
+        // A refresh that failed is not tried again for 10 minutes (else every visit would start a 12 MB download that fails the same way).
+        if (!row.fresh && !REFRESHING.has(key) && Date.now() - (REFRESH_TRY.get(key) ?? 0) > 10 * 60_000) {
           REFRESHING.add(key);
+          REFRESH_TRY.set(key, Date.now());
           after(async () => {
             try {
-              await download();
-              AH.delete(key); // the next visit reads the new copy
+              // Through the same queue as the visitors' downloads: still one download at a time for the whole site.
+              const run = AH_QUEUE.then(download);
+              AH_QUEUE = run.then(() => undefined, () => undefined);
+              const list = await run;
+              if (list && list.length > 0) AH.delete(`${region}/${ruleset}/${house}`); // the next visit reads the new copy
+            } catch (e) {
+              console.error(e);
             } finally {
               REFRESHING.delete(key);
             }
