@@ -67,7 +67,7 @@ export function TeamPicker({ teams, value, onChange, random, onRemove }: { teams
   const list = teams.filter((x) => (arch === "all" ? true : arch === "mine" ? x.mine : x.arch === arch) && (!q || (!!mon && x.sets.some((s) => baseOf(s.species) === mon.id))));
   // The picked team stays visible even when it is past the first six.
   const shown = open ? list : [...list.slice(0, PAGE), ...list.slice(PAGE).filter((x) => x.id === value)];
-  const chip = (on: boolean) => cn("rounded-full border px-3 py-1 text-xs font-semibold transition-colors", on ? "border-brand bg-brand text-on-brand" : "border-border text-muted-foreground hover:text-foreground");
+  const chip = (on: boolean) => cn("inline-flex min-h-10 items-center rounded-full border px-3 text-xs font-semibold transition-colors", on ? "border-brand bg-brand text-on-brand" : "border-border text-muted-foreground hover:text-foreground");
 
   return (
     <div className="space-y-3">

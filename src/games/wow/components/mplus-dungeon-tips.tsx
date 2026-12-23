@@ -27,7 +27,7 @@ export async function MplusDungeonTips({ picked }: { picked: string }) {
           <summary className="flex min-h-11 cursor-pointer items-center gap-2 font-medium">
             {d.name} <span className="text-sm font-normal text-muted-foreground">{rows.filter((r) => lang === "fr" || r.te).length}</span>
           </summary>
-          <ul className="mt-2.5 grid gap-2.5 md:grid-cols-2">
+          <ul className="mt-2.5 grid items-start gap-2.5 md:grid-cols-2">
             {rows
               .filter((r) => lang === "fr" || r.te)
               .map((r, i) => (

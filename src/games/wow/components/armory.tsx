@@ -97,7 +97,7 @@ export async function ArmorySection({ armory, name, subtitle, ilvl, forever }: {
             <ul className="mt-1 grid w-full grid-cols-2 gap-1.5">
               {armory.stats.map((x) => (
                 <li key={x.label} className="rounded-lg border border-border bg-background/50 px-2.5 py-1.5 text-center">
-                  <span className="block truncate text-[11px] text-muted-foreground">{t(`stat_${x.label}` as "stat_main")}</span>
+                  <span className="block truncate text-xs text-muted-foreground">{t(`stat_${x.label}` as "stat_main")}</span>
                   <span className="score text-sm font-semibold">{x.value.toLocaleString("fr-FR")}</span>
                 </li>
               ))}

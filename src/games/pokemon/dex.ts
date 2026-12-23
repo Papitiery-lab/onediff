@@ -114,6 +114,17 @@ export const TYPE_COLOR: Record<PType, string> = {
   Steel: "#7a8aa0", Fairy: "#c8629e",
 };
 
+const lum = (hex: string) => {
+  const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+};
+/** Style of a type pill: the better of dark or white text on the fill, so the contrast is at least 4.5 on every type (audit 23/12). */
+export const typePillStyle = (type: string): { backgroundColor: string; color: string } => {
+  const bg = TYPE_COLOR[type as PType] ?? "#777777";
+  const l = lum(bg);
+  return { backgroundColor: bg, color: 1.05 / (l + 0.05) >= (l + 0.05) / (0.006 + 0.05) ? "#ffffff" : "#14110d" };
+};
+
 export const speciesName = (s: Species, lang: Lang) => (lang === "fr" ? s.fr : s.name);
 export const moveName = (id: string, lang: Lang) => (lang === "fr" ? (MOVES[id]?.fr ?? id) : (MOVES[id]?.name ?? id));
 export const itemName = (id: string, lang: Lang) => (lang === "fr" ? (ITEMS[id]?.fr ?? id) : (ITEMS[id]?.name ?? id));

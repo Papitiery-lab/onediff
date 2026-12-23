@@ -73,7 +73,7 @@ export function GameRow({
       {me && (
         <img src={flagSrc(me.civilization)} alt={civLabel(me.civilization, lang)} title={civLabel(me.civilization, lang)} width={104} height={56} loading="lazy" className="h-7 w-auto shrink-0" />
       )}
-      <span className="w-40 min-w-0">
+      <span className="min-w-40 max-w-full flex-1 sm:w-40 sm:flex-none">
         <span className="mt-0.5 flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground">
           {mode.size && (
             <span className={cn("shrink-0 rounded px-1.5 py-px font-mono text-xs font-bold", mode.ranked ? "bg-info/20 text-info-text" : "bg-muted text-foreground")}>
@@ -84,10 +84,10 @@ export function GameRow({
           <span className="truncate">· {game.map}</span>
         </span>
         {accountName && (
-          <span className="mt-0.5 flex items-center gap-1 truncate text-xs text-muted-foreground">
-            <UserRound aria-hidden className="size-3 shrink-0" />
+          <span className="mt-0.5 flex items-start gap-1 text-xs break-words text-muted-foreground">
+            <UserRound aria-hidden className="mt-0.5 size-3 shrink-0" />
             <span className="sr-only">{tm("account")}</span>
-            {accountName}
+            <span className="min-w-0">{accountName}</span>
           </span>
         )}
       </span>

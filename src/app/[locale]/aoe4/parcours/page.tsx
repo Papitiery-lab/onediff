@@ -35,7 +35,7 @@ async function Path({ searchParams }: { searchParams: Promise<{ niveau?: string 
             className={cn("rounded-xl border px-2 py-2.5 text-center transition-colors", lv === level ? "border-brand bg-brand/12" : "border-border bg-card hover:border-info")}
           >
             <span className="block text-sm font-semibold">{t(`level_${lv}` as never)}</span>
-            <span className="block text-[11px] text-muted-foreground sm:text-xs">{t(`level_${lv}_ranks` as never)}</span>
+            <span className="block text-xs text-muted-foreground sm:text-xs">{t(`level_${lv}_ranks` as never)}</span>
           </Link>
         ))}
       </nav>

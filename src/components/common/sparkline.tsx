@@ -57,7 +57,7 @@ export function Sparkline({
   return (
     <div className="space-y-1">
       <div className="flex gap-2">
-        <div className="flex w-10 shrink-0 flex-col justify-between py-1 text-right text-[11px] leading-none text-muted-foreground tabular-nums" aria-hidden>
+        <div className="flex w-10 shrink-0 flex-col justify-between py-1 text-right text-xs leading-none text-muted-foreground tabular-nums" aria-hidden>
           <span>{format(best)}</span>
           <span>{format(worst)}</span>
         </div>
@@ -83,7 +83,7 @@ export function Sparkline({
           />
           {target != null && targetLabel && (
             <span
-              className="pointer-events-none absolute left-1 -translate-y-full rounded bg-card/80 px-1 text-[11px] leading-tight text-info-text"
+              className="pointer-events-none absolute left-1 -translate-y-full rounded bg-card/80 px-1 text-xs leading-tight text-info-text"
               style={{ top: `${(100 * y(target)) / height}%` }}
               aria-hidden
             >
@@ -93,7 +93,7 @@ export function Sparkline({
         </div>
       </div>
       {dates && (
-        <div className="flex justify-between pl-12 text-[11px] text-muted-foreground" aria-hidden>
+        <div className="flex justify-between pl-12 text-xs text-muted-foreground" aria-hidden>
           <span>{dates[0]}</span>
           <span>{dates[1]}</span>
         </div>

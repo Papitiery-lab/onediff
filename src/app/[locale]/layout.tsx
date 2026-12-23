@@ -104,7 +104,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
           <nav className="mx-auto flex max-w-5xl xl:max-w-6xl 2xl:max-w-7xl items-center gap-3 px-4 py-2 max-[340px]:gap-2 sm:gap-6">
             {/* The games button, at the top left of every page; on phones it also holds language and theme. */}
             <GameSwitcher extras={<><LanguageSwitcher /><ThemeToggle /></>} />
-            <Link href="/" aria-label={t("home")} className="shrink-0">
+            <Link href="/" aria-label={t("home")} className="shrink-0 max-sm:-mx-2 max-sm:px-2">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/brand/1diff-logo-jour.svg" alt="1DIFF" width={110} height={62} className="h-auto w-[110px] max-sm:hidden dark:hidden" />
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -158,10 +158,10 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
             <div className="max-w-md space-y-3">
               <p>{t("footerAbout")}</p>
               <nav aria-label={t("footerLinks")} className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
-                <Link href="/confidentialite" className="inline-flex min-h-6 items-center underline underline-offset-2 hover:text-foreground">
+                <Link href="/confidentialite" className="inline-flex min-h-10 items-center underline underline-offset-2 hover:text-foreground">
                   {tPrivacy("link")}
                 </Link>
-                <Link href="/notes-de-version" className="inline-flex min-h-6 items-center underline underline-offset-2 hover:text-foreground">
+                <Link href="/notes-de-version" className="inline-flex min-h-10 items-center underline underline-offset-2 hover:text-foreground">
                   {tNotes("link")}
                 </Link>
               </nav>

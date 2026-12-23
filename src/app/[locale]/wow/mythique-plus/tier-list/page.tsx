@@ -82,9 +82,9 @@ async function Tiers({ searchParams }: { searchParams: SP }) {
                     <span className="score flex w-12 shrink-0 items-center justify-center rounded-lg text-2xl font-extrabold text-black" style={{ background: TIER_COLOR[tier] }}>
                       {tier}
                     </span>
-                    <ul className="flex flex-1 flex-wrap gap-2">
+                    <ul className="flex min-w-0 flex-1 flex-wrap gap-2">
                       {row.map((s) => (
-                        <li key={s.cls + s.spec} className="flex items-center gap-2 rounded-lg border border-border bg-background/50 px-2.5 py-1.5 text-sm" style={{ borderLeft: `4px solid ${CLASS_COLOR[s.cls] ?? "#888"}` }}>
+                        <li key={s.cls + s.spec} className="flex min-w-0 max-w-full flex-wrap items-center gap-x-2 rounded-lg border border-border bg-background/50 px-2.5 py-1.5 text-sm" style={{ borderLeft: `4px solid ${CLASS_COLOR[s.cls] ?? "#888"}` }}>
                           <Suspense fallback={null}><ClassIcon cls={s.cls} spec={s.spec} size={28} /></Suspense>
                           <span className="font-semibold">{specLabel(s.spec, lang)}</span> <span className="text-muted-foreground">{classLabel(s.cls, lang)}</span>
                           <span className="score ml-2 text-xs text-muted-foreground">{t("tierShare", { pct: Math.round(s.share * 100) })}</span>

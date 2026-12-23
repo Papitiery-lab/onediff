@@ -1,6 +1,8 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { CreatorEntry } from "@/core/knowledge/creator-entry";
+import { ScrollRow } from "@/components/common/scroll-row";
+import { TipSearch } from "@/components/common/tip-search";
 import { ENCOUNTER_GROUPS, PROFESSIONS, hasMoney, prefixOf, professionOf, videoDate, type EncounterGroup } from "@/games/wow/forever-encounters";
 import { classLabel, specLabel } from "@/games/wow/classes";
 import { foreverSpecName } from "@/games/wow/forever-classes";
@@ -45,7 +47,7 @@ async function Cards({ rows, lang, price }: { rows: Row[]; lang: "fr" | "en"; pr
   const t = await getTranslations("WowAdvice");
   const order = (a: Row, b: Row) => KINDS.indexOf(a.k) - KINDS.indexOf(b.k);
   return (
-    <ul className="grid gap-2.5 md:grid-cols-2">
+    <ul className="grid items-start gap-2.5 md:grid-cols-2">
       {[...rows].sort(order).map((r, i) => {
         const notes = tipNotes(r, lang, t, Boolean(price));
         const name = lang === "en" ? (r.te ?? r.t) : r.t;
@@ -72,9 +74,23 @@ export async function EncounterTips({ kind, groups }: { kind: "raid" | "dungeon"
         </h2>
         <p className="max-w-prose text-sm text-muted-foreground">{t(kind === "raid" ? "raidTipsIntro" : "dungeonTipsIntro")}</p>
       </div>
-      {blocks.map(({ g, rows }) => (
-        <GroupBlock key={g.id} g={g} rows={rows} lang={lang} />
-      ))}
+      <div className="sticky top-[var(--page-bar-top)] z-[var(--z-sticky)] -mx-4 space-y-2 border-b border-border/60 bg-background/95 px-4 py-2 backdrop-blur">
+        {blocks.length > 1 && (
+          <ScrollRow aria-label={t("sectionsNav")} className="flex gap-1.5 overflow-x-auto pb-0.5">
+            {blocks.map(({ g, rows }) => (
+              <a key={g.id} href={`#${g.id}`} className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border border-border bg-card px-3 text-sm font-medium whitespace-nowrap hover:border-info">
+                {g.name[lang]} <span className="text-xs text-muted-foreground">{rows.length}</span>
+              </a>
+            ))}
+          </ScrollRow>
+        )}
+        <TipSearch targetId={`enc-list-${kind}`} label={t("searchTips")} placeholder={t("searchTips")} />
+      </div>
+      <div id={`enc-list-${kind}`} className="space-y-6">
+        {blocks.map(({ g, rows }) => (
+          <GroupBlock key={g.id} g={g} rows={rows} lang={lang} />
+        ))}
+      </div>
     </section>
   );
 }
@@ -90,7 +106,7 @@ async function GroupBlock({ g, rows, lang }: { g: EncounterGroup; rows: Row[]; l
       </h3>
       <Cards rows={sorted.slice(0, FIRST)} lang={lang} />
       {sorted.length > FIRST && (
-        <details>
+        <details data-more>
           <summary className="inline-flex min-h-11 cursor-pointer items-center text-sm font-medium text-brand-text hover:underline">{t("showMore", { n: sorted.length - FIRST })}</summary>
           <div className="mt-2.5">
             <Cards rows={sorted.slice(FIRST)} lang={lang} />

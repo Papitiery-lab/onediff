@@ -195,7 +195,13 @@ async function Fiche({ params, searchParams }: { params: Promise<{ region: strin
   const loc = lang === "fr" ? "fr_FR" : "en_GB";
   const [rioRaw, bliz] = await Promise.all([getCharacter(region, realm, name, lang), getBlizzardCharacter(region, realm, name, loc)]);
   const rio = rioRaw && rioRaw !== "missing" ? rioRaw : null;
-  if (!rio && !bliz) return rioRaw === null ? <EmptyState>{t("rioDown")}</EmptyState> : <NotFoundHelp message={t("notFound", { name, realm, region: region.toUpperCase() })} name={name} />;
+  if (!rio && !bliz)
+    return (
+      <>
+        <h1 className="sr-only">{`${name} (${realm}, ${region.toUpperCase()})`}</h1>
+        {rioRaw === null ? <EmptyState>{t("rioDown")}</EmptyState> : <NotFoundHelp message={t("notFound", { name, realm, region: region.toUpperCase() })} name={name} />}
+      </>
+    );
 
   const title = rio?.name ?? bliz!.name;
   const cls = rio?.cls ?? bliz?.cls ?? "";

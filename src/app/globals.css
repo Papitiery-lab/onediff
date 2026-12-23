@@ -122,7 +122,7 @@
   --on-brand: #2b160c;
   --brand-text: #a8330f;
   --pink: #ff2f7d;
-  --pink-text: #dc0053;
+  --pink-text: #ca004c;
   --teal: #14c4b4;
   --success: #09716a;
   --danger: #b63722;
@@ -135,7 +135,7 @@
   --score-low: #b63722;
   --shadow-hard: #c8401c;
   --game-aoe4: #e3a21a;
-  --game-aoe4-text: #916711;
+  --game-aoe4-text: #855e0f;
   --info: #1d63c8;
   --info-text: #1a56ab;
   --info-surface: #e4ecf8;
@@ -155,7 +155,7 @@
   --game-wow-text: #234fa8;
   --res-food: #c0261b;
   --res-wood: #8a5a12;
-  --res-gold: #916711;
+  --res-gold: #855e0f;
   --res-stone: #6b5a4c;
   --sidebar: #eef3fa;
   --sidebar-foreground: #1b2a44;
@@ -707,6 +707,7 @@ main h1.text-center:not(.no-bar)::after {
   --tabs-h: 94px;
   --page-bar-top: var(--header-h);
   scroll-padding-top: calc(var(--page-bar-top) + 0.5rem);
+  scroll-padding-bottom: 9rem; /* the sticky save bar of the build editor and the phone bottom bar never hide the focused field */
 }
 @media (min-width: 40rem) {
   :root {
@@ -741,8 +742,8 @@ main h1.text-center:not(.no-bar)::after {
   }
 }
 
-/* Deep pages (profile, games, statistics, sheets) on wide screens: two tab rows stay, but the tinted game band and the halo (the logo's four-colour stripe stays) and the loose margins go, about 100 px gained before the title (audit 22/12). Game homes are untouched. */
-@media (min-width: 1024px) {
+/* Deep pages (profile, games, statistics, sheets) from tablet width up (768 px, same look as 1024, audit 23/12): two tab rows stay, but the tinted game band and the halo (the logo's four-colour stripe stays) and the loose margins go, about 100 px gained before the title (audit 22/12). Game homes are untouched. */
+@media (min-width: 768px) {
   body:has([data-deep]:not([style*="display: none"]):not([style*="display: none"] *)) .site-header > nav {
     padding-block: 0.25rem;
   }
@@ -765,11 +766,48 @@ main h1.text-center:not(.no-bar)::after {
   }
 }
 
-/* Phones, on the homes: links and buttons of the lists are at least 40 px tall (audit 23/12: 71 elements under 32 px on the LoL home). */
-@media (max-width: 639px) {
-  body:has([data-gamehome]:not([style*="display: none"]):not([style*="display: none"] *)) main li > a:not(.crumb),
-  body:has([data-gamehome]:not([style*="display: none"]):not([style*="display: none"] *)) main li > button,
-  body:has([data-gamehome]:not([style*="display: none"]):not([style*="display: none"] *)) main section > a {
-    min-height: 2.5rem;
+/* Phones, everywhere: links and buttons of the lists are at least 40 px tall (audit 23/12: 71 elements under 32 px on the LoL home, 70 more across the other pages).
+   In the components layer so a link's own display class (block, flex, hidden…) still wins. */
+@layer components {
+  @media (max-width: 639px) {
+    main li > a:not(.crumb),
+    main li > button,
+    main section > a,
+    main details > summary,
+    main td > a:not(.crumb),
+    main [data-tap] {
+      min-height: 2.5rem;
+      display: inline-flex;
+      align-items: center;
+    }
+    /* Free-standing links (inline or inline-block, no height or padding of their own): a 40 px touch area made of padding and a matching negative margin, no layout shift. */
+    :is(main, footer) a:not(.crumb, .block, .flex, .grid, .sr-only, [class^="p-"], [class*=" p-"], [class*=":p-"], [class^="py-"], [class*=" py-"], [class*=":py-"], [class^="h-"], [class*=" h-"], [class*=":h-"], [class^="min-h-"], [class*=" min-h-"], [class*=":min-h-"], [class^="size-"], [class*=" size-"], [class*=":size-"]) {
+      padding-block: 0.65rem;
+      margin-block: -0.65rem;
+    }
+  }
+}
+/* Breadcrumb links: 40 px to touch without taller rows (padding and a matching negative margin). */
+@media (max-width: 1023px) {
+  main .crumb {
+    display: inline-block;
+    padding-block: 0.7rem;
+    margin-block: -0.7rem;
+  }
+}
+
+/* "Voir la vidéo" links: a 40 px target on every touch screen (up to 1024 px), compact above. */
+@utility video-link {
+  display: inline-flex;
+  min-height: 2.5rem;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--info-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  @media (min-width: 1024px) {
+    min-height: 0;
   }
 }

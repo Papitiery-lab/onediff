@@ -54,6 +54,7 @@ export function BuildEditor({ id, initial, civs, ages, strategies, labels: L, si
       /* nothing saved */
     }
   }, [initial]);
+  const [needsOpen, setNeedsOpen] = useState(false);
   const [state, setState] = useState<{ kind: "idle" } | { kind: "saved"; id: string } | { kind: "error"; error: string }>({ kind: "idle" });
   const [pending, start] = useTransition();
   const router = useRouter();
@@ -264,7 +265,7 @@ export function BuildEditor({ id, initial, civs, ages, strategies, labels: L, si
       ) : null}
 
       <div className="rounded-xl border border-border bg-card p-2 sm:p-3">
-        <div className={cn(ROW, "hidden px-1 pb-1 text-center text-[11px] text-muted-foreground sm:grid")} aria-hidden>
+        <div className={cn(ROW, "hidden px-1 pb-1 text-center text-xs text-muted-foreground sm:grid")} aria-hidden>
           <span>{L.time}</span>
           <span>{L.villagers}</span>
           {RES.map(([k, tone]) => <span key={k} className={cn("font-semibold", tone)}>{L[k]}</span>)}
@@ -374,8 +375,12 @@ export function BuildEditor({ id, initial, civs, ages, strategies, labels: L, si
           </p>
         ) : (
           <div className="flex flex-wrap items-center gap-2">
-            {missing ? <p className="w-full text-sm text-muted-foreground">{L.needs.replace("{what}", missing)}</p> : null}
-            <button type="button" disabled={!ready || pending} onClick={save} className="inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-lg bg-brand px-4 text-sm font-semibold text-on-brand hover:opacity-90 disabled:opacity-50 sm:flex-none">
+            {missing ? (
+              <button type="button" onClick={() => setNeedsOpen((o) => !o)} aria-expanded={needsOpen} className={`min-w-0 flex-1 basis-40 text-left text-xs text-muted-foreground ${needsOpen ? "" : "truncate"}`}>
+                {L.needs.replace("{what}", missing)}
+              </button>
+            ) : null}
+            <button type="button" disabled={!ready || pending} onClick={save} className={`inline-flex min-h-11 ${missing ? "flex-none" : "flex-1"} items-center justify-center gap-1.5 rounded-lg bg-brand px-4 text-sm font-semibold text-on-brand hover:opacity-90 disabled:opacity-50 sm:${missing ? "flex-none" : "flex-1"}`}>
               {state.kind === "saved" ? <Check className="size-4" aria-hidden /> : null}
               {state.kind === "saved" ? L.saved : L.save}
             </button>

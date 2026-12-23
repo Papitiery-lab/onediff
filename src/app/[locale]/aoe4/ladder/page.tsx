@@ -68,7 +68,7 @@ function Trend({ series, brackets, color, fmt }: { series: (number | null)[]; br
           <circle key={p.x} cx={p.x} cy={y(p.v)} r="2.5" fill={color} />
         ))}
       </svg>
-      <div className="flex justify-between text-[11px] text-muted-foreground tabular-nums">
+      <div className="flex justify-between text-xs text-muted-foreground tabular-nums">
         <span>{bracketLabel(brackets[0])}</span>
         <span>{fmt(lo)} – {fmt(hi)}</span>
         <span>{bracketLabel(brackets[series.length - 1])}</span>

@@ -1,7 +1,7 @@
 import { getLocale } from "next-intl/server";
 import { type Lang } from "@/i18n/format";
 import { cn } from "@/lib/utils";
-import { typeName, TYPE_COLOR, type PType } from "../dex";
+import { typeName, typePillStyle } from "../dex";
 import { ItemIcon } from "./item-icon";
 import { MonSprite } from "./mon-sprite";
 
@@ -9,8 +9,8 @@ import { MonSprite } from "./mon-sprite";
 export function TypeBadgeView({ type, lang, className }: { type: string; lang: Lang; className?: string }) {
   return (
     <span
-      className={cn("inline-flex items-center rounded-full px-2 py-0.5 text-xs leading-4 font-bold tracking-wide text-white uppercase", className)}
-      style={{ backgroundColor: TYPE_COLOR[type as PType] ?? "#777", textShadow: "0 1px 1px rgb(0 0 0 / .35)" }}
+      className={cn("inline-flex items-center rounded-full px-2 py-0.5 text-xs leading-4 font-bold", className)}
+      style={typePillStyle(type)}
     >
       {typeName(type, lang)}
     </span>
