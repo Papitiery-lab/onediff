@@ -100,15 +100,9 @@ export function ForeverInput({ label, placeholder, guildPlaceholder, recentLabel
     .slice(0, 10);
   return (
     <div ref={box} className={`relative ${className ?? ""}`}>
-<<<<<<< HEAD
       <input ref={field} name="q" type="text" required value={q} onChange={(e) => { setQ(e.target.value); setOpen(true); }} onFocus={() => { setRecent(read()); setOpen(true); }} autoComplete="off" role="combobox" aria-expanded={open && list.length > 0} aria-controls={id} aria-label={label} placeholder={guild ? guildPlaceholder : placeholder} className={inputClassName} />
       {open && !guild && list.length > 0 && (
-        <ul id={id} role="listbox" aria-label={recentLabel} className="absolute inset-x-0 top-full z-40 mt-1.5 max-h-96 overflow-auto rounded-xl border border-info/25 bg-info-surface p-1 text-left text-sm shadow-lg">
-=======
-      <input ref={field} name="q" type="text" required value={q} onChange={(e) => { setQ(e.target.value); setOpen(true); }} onFocus={() => { setRecent(read()); setOpen(true); }} autoComplete="off" role="combobox" aria-expanded={open && list.length > 0} aria-controls={id} aria-label={label} placeholder={placeholder} className={inputClassName} />
-      {open && list.length > 0 && (
         <ul id={id} role="listbox" aria-label={recentLabel} className="absolute inset-x-0 top-full z-[var(--z-popover)] mt-1.5 max-h-96 overflow-auto rounded-xl border border-info/25 bg-info-surface p-1 text-left text-sm shadow-lg">
->>>>>>> origin/fix/menus-opaques-2312
           <li className="px-3 pt-1.5 pb-1 text-xs font-semibold text-muted-foreground">{favs.length ? `${favLabel} · ${recentLabel}` : recentLabel}</li>
           {list.map((r) => (
             <li key={r.label} role="option" aria-selected={false}>
