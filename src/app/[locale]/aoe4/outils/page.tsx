@@ -1,6 +1,6 @@
 import { CardGrid } from "@/components/common/card-grid";
 import { seoPage } from "@/core/site/seo";
-import { BookOpen, BrainCircuit, Compass, Crown, Dices, Factory, GitBranch, Keyboard, Map, Swords, Trophy, Users, type LucideIcon } from "lucide-react";
+import { BookOpen, BrainCircuit, Compass, Crown, Dices, Factory, GitBranch, Keyboard, Map, Network, Swords, Trophy, Users, type LucideIcon } from "lucide-react";
 import type { Messages } from "next-intl";
 import { getTranslations } from "next-intl/server";
 
@@ -21,6 +21,7 @@ const TOOLS: { href: string; key: Key; icon: LucideIcon; tone: string }[] = [
   { href: "/aoe4/outils/quelle-civ", key: "civMatch", icon: Compass, tone: "text-teal-text bg-teal/12" },
   { href: "/aoe4/outils/quiz", key: "quiz", icon: BrainCircuit, tone: "text-mustard-text bg-mustard/12" },
   { href: "/aoe4/outils/draft", key: "draft", icon: Dices, tone: "text-brand bg-brand/12" },
+  { href: "/aoe4/outils/tournoi", key: "tournament", icon: Network, tone: "text-mustard-text bg-mustard/12" },
 ];
 
 export const generateMetadata = () => seoPage("tools", "/aoe4/outils");

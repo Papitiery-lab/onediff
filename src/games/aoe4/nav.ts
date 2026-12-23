@@ -77,6 +77,7 @@ export const AOE4_NAV: GameNav = {
         { href: "/aoe4/outils/quiz", label: "quiz", desc: "quizDesc" },
         { href: "/aoe4/outils/raccourcis", label: "hotkeys", desc: "hotkeysDesc" },
         { href: "/aoe4/outils/draft", label: "draft", desc: "draftDesc" },
+        { href: "/aoe4/outils/tournoi", label: "tournament", desc: "tournamentDesc" },
       ],
     },
     {

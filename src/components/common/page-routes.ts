@@ -51,6 +51,8 @@ export const PAGE_ROUTES: string[] = [
   "/aoe4/outils/quiz",
   "/aoe4/outils/raccourcis",
   "/aoe4/outils/simulateur",
+  "/aoe4/outils/tournoi",
+  "/aoe4/outils/tournoi/[id]",
   "/aoe4/parcours",
   "/aoe4/partie-en-cours",
   "/aoe4/patchs",
