@@ -157,7 +157,7 @@ export function TechTreeView({ tree }: { tree: TechTree }) {
         </span>
       </div>
 
-      <div className="sticky top-[var(--page-bar-top)] z-20 -mx-4 flex min-h-16 items-center border-b border-border bg-background/95 px-4 py-2 backdrop-blur">
+      <div className="sticky top-0 z-30 -mx-4 flex min-h-16 items-center border-b border-border bg-background/95 px-4 py-2 backdrop-blur">
         <Details item={shown} />
       </div>
 

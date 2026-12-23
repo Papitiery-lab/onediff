@@ -237,36 +237,6 @@ export async function getForeverItemClass(id: number, region = "eu"): Promise<nu
   }
 }
 
-/**
- * Class, subclass and slot of a Forever item, in one small read (no cache: the caller keeps the answer in the database, an item's
- * class almost never changes). cls -1 = Blizzard knows no such item. Null = the read failed (try again later).
- */
-export async function readItemMeta(id: number, region = "eu"): Promise<{ cls: number; sub: number; inv: string } | null> {
-  type R = { item_class?: { id?: number }; item_subclass?: { id?: number }; inventory_type?: { type?: string } };
-  try {
-    // ~43% of the ids Forever lists are unknown to static-forever: retail's item of the same id stands in.
-    // Only a real "not found" (404) from both marks an item unknown for good; a refusal (429), an outage (5xx) or a missing key
-    // answers null, so nothing wrong is stored and the item is tried again later.
-    const got = await limitedRead(`meta/${region}/${id}`, async () => {
-      const one = async (ns: string): Promise<{ status: number; body: R | null }> => {
-        const t = await token();
-        if (!t) return { status: 0, body: null };
-        const res = await wfetch(`https://${region}.api.blizzard.com/data/wow/item/${id}?namespace=${ns}-${region}&locale=en_GB`, { headers: { Authorization: `Bearer ${t}` } });
-        return { status: res.status, body: res.ok ? ((await res.json()) as R) : null };
-      };
-      const a = await one("static-forever").catch(() => ({ status: 0, body: null as R | null }));
-      if (a.body) return a;
-      const b = await one("static").catch(() => ({ status: 0, body: null as R | null }));
-      return b.body ? b : { status: a.status === 404 && b.status === 404 ? 404 : 0, body: null };
-    });
-    if (!got.body) return got.status === 404 ? { cls: -1, sub: 0, inv: "" } : null;
-    const it = got.body;
-    return { cls: it.item_class?.id ?? -1, sub: it.item_subclass?.id ?? 0, inv: it.inventory_type?.type ?? "" };
-  } catch {
-    return null;
-  }
-}
-
 /** Name, quality and icon of a retail item (stand-in for the Forever items static-forever does not know). Null when unknown. */
 export async function getRetailItemLite(id: number, locale = "fr_FR", region = "eu"): Promise<{ name: string; quality: string; level: number | null; icon: string | null } | null> {
   "use cache";

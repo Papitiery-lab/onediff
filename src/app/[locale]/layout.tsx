@@ -11,7 +11,6 @@ import { cn } from "@/lib/utils";
 import { Breadcrumbs } from "@/components/common/breadcrumbs";
 import { ThemeToggle, themeScript } from "@/components/common/theme-toggle";
 import { GameSwitcher } from "@/components/common/game-switcher";
-import { StickyVars } from "@/components/common/sticky-vars";
 import { GameRail } from "@/components/common/game-rail";
 import { LanguageSwitcher } from "@/components/common/language-switcher";
 import { Toaster } from "@/components/common/toaster";
@@ -100,7 +99,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
         </a>
         <div aria-hidden className="site-halo fixed inset-0 -z-10" />
         <div aria-hidden className="site-dots pixel-dots pointer-events-none fixed inset-x-0 top-0 -z-10 h-[75vh]" />
-        <header className="site-header stripes-below sticky top-0 z-[var(--z-menu)] bg-background/75 backdrop-blur-md">
+        <header className="site-header stripes-below sticky top-0 z-30 bg-background/75 backdrop-blur-md">
           <nav className="mx-auto flex max-w-5xl xl:max-w-6xl 2xl:max-w-7xl items-center gap-3 px-4 py-2 max-[340px]:gap-2 sm:gap-6">
             {/* The games button, at the top left of every page; on phones it also holds language and theme. */}
             <GameSwitcher extras={<><LanguageSwitcher /><ThemeToggle /></>} />
@@ -129,7 +128,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
           </nav>
         </header>
         {/* The home page keeps only this light bar: its logo, search and games sit in the page (see [data-home] in globals.css). */}
-        <div className="home-bar relative z-[var(--z-menu)] hidden items-center justify-end gap-3 px-4 py-4 sm:px-8">
+        <div className="home-bar relative z-30 hidden items-center justify-end gap-3 px-4 py-4 sm:px-8">
           <GameSwitcher extras={<><LanguageSwitcher /><ThemeToggle /></>} />
           <div className="ml-auto flex items-center gap-2 sm:gap-3">
             <HeaderSearch />
@@ -219,7 +218,6 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
           <Toaster />
           <ExternalLinks />
           <MotionLayer />
-          <StickyVars />
         </NextIntlClientProvider>
         {/* Visits and page speed, counted by Cloudflare Web Analytics without cookies (no consent banner needed). The token is public. */}
         {process.env.NODE_ENV === "production" && (

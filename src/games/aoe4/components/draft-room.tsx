@@ -35,6 +35,8 @@ export function DraftRoom({
   const [offline, setOffline] = useState(false);
   const [error, setError] = useState(false);
   const [pending, start] = useTransition();
+  // Civs being chosen, tied to the phase they were chosen in: a new phase starts empty.
+  const [picking, setPicking] = useState<{ key: string; civs: string[] }>({ key: "", civs: [] });
   const [copied, setCopied] = useState<"link" | "recap" | null>(null);
   // Profile the guest plays with: none chosen yet (undefined), none (0) or one of their own verified profiles.
   const [joinProfile, setJoinProfile] = useState<number | undefined>(undefined);
@@ -103,6 +105,10 @@ export function DraftRoom({
   }, [draft.deadline]);
   const left = draft.deadline === null ? null : Math.max(0, Math.ceil((draft.deadline - clock) / 1000));
 
+  const phaseKey = JSON.stringify(ph);
+  const chosen = picking.key === phaseKey ? picking.civs : [];
+  const setChosen = (f: (cur: string[]) => string[]) => setPicking({ key: phaseKey, civs: f(chosen) });
+
   const send = (action: Action | JoinAction) =>
     start(async () => {
       setError(false);
@@ -116,20 +122,14 @@ export function DraftRoom({
   const myStep = step && me !== null && step.side === me ? step : null;
   const game: GameView | null = ph.kind === "pick2" || ph.kind === "snipe" || ph.kind === "report" ? draft.games[ph.game] : null;
   const gameNo = ph.kind === "pick2" || ph.kind === "snipe" || ph.kind === "report" ? ph.game + 1 : 0;
-  // Picks are made in turn and in the open: a civilization taken in this game is gone for the other side (Martin, 23/12).
-  const canPick2 = ph.kind === "pick2" && me !== null && ph.turn === me;
-  const myPicks = me !== null && Array.isArray(game?.picks[me]) ? (game!.picks[me] as string[]).length : 0;
+  const canPick2 = ph.kind === "pick2" && me !== null && game?.picks[me] === null;
   const canSnipe = ph.kind === "snipe" && me !== null && game?.snipes[me] === null;
   const canReport = ph.kind === "report" && me !== null;
 
-  // A ban is a player's own and only takes the civilization from the opponent: what is struck out for the viewer is what
-  // they banned (while banning) or what was banned against them (while picking); a spectator sees every ban.
-  const banning = step?.kind === "civBan";
-  const bannedCivs = new Set(me === null ? [...draft.civBans[0], ...draft.civBans[1]] : banning ? draft.civBans[me] : draft.civBans[other(me)]);
-  const takenNow = new Set(ph.kind === "pick2" && game ? ([0, 1] as Side[]).flatMap((s) => (Array.isArray(game.picks[s]) ? (game.picks[s] as string[]) : [])) : []);
+  const bannedCivs = new Set([...draft.civBans[0], ...draft.civBans[1]]);
   // 1v1: a civ played cannot be picked again by the same player; teams may replay one.
   const played = (s: Side) => new Set(teamSize > 1 ? [] : draft.games.filter((g) => g.winner !== null).flatMap((g) => lineup(g, s)));
-  const pickable = me !== null ? civs.filter((c) => !draft.civBans[other(me)].includes(c.slug) && !played(me).has(c.slug) && !takenNow.has(c.slug)) : [];
+  const pickable = me !== null ? civs.filter((c) => !bannedCivs.has(c.slug) && !played(me).has(c.slug)) : [];
 
   // ---------- The status line ----------
   let status: string;
@@ -141,7 +141,7 @@ export function DraftRoom({
     status = mine ? what : `${fill(L.theirTurn, { name: name(ph.step.side) })} · ${what.toLowerCase()}`;
   } else if (ph.kind === "pick2") {
     mine = canPick2;
-    status = canPick2 ? fill(L.doPick2, { n: gameNo, k: picks, i: myPicks + 1 }) : `${fill(L.theirTurn, { name: name(ph.turn) })} · ${fill(L.waitPick2, { n: gameNo })}`;
+    status = canPick2 ? fill(L.doPick2, { n: gameNo, k: picks }) : me !== null ? fill(L.waitOther, { name: name(other(me)) }) : fill(L.waitPick2, { n: gameNo });
   } else if (ph.kind === "snipe") {
     mine = canSnipe;
     status = canSnipe ? fill(L.doSnipe, { n: gameNo, k: picks }) : me !== null ? fill(L.waitOther, { name: name(other(me)) }) : fill(L.waitSnipe, { n: gameNo });
@@ -189,9 +189,9 @@ export function DraftRoom({
     !pending && ((myStep?.kind === "civBan" && !bannedCivs.has(slug)) || (canPick2 && pickable.some((c) => c.slug === slug)));
   const onCiv = (slug: string) => {
     if (myStep?.kind === "civBan") return send({ type: "civBan", value: slug });
-    if (canPick2) send({ type: "pick", value: slug });
+    if (canPick2) setChosen((cur) => (cur.includes(slug) ? cur.filter((c) => c !== slug) : cur.length < picks ? [...cur, slug] : [...cur.slice(1), slug]));
   };
-  const showCivGrid = step?.kind === "civBan" || ph.kind === "pick2";
+  const showCivGrid = step?.kind === "civBan" || canPick2;
 
   return (
     <div className="space-y-4">
@@ -228,7 +228,7 @@ export function DraftRoom({
         role="status"
         aria-live="polite"
         className={cn(
-          "sticky top-[calc(var(--page-bar-top)+0.5rem)] z-10 flex items-center gap-3 rounded-xl border px-4 py-3 text-sm font-semibold shadow-sm backdrop-blur",
+          "sticky top-2 z-10 flex items-center gap-3 rounded-xl border px-4 py-3 text-sm font-semibold shadow-sm backdrop-blur",
           mine ? "border-brand bg-brand/15" : "border-border bg-card/95",
         )}
       >
@@ -362,23 +362,33 @@ export function DraftRoom({
         </div>
       ) : null}
 
-      {/* Civilizations: bans, then the picks in turn. */}
+      {/* Civilizations: bans, then the secret picks. */}
       {showCivGrid ? (
         <section className="space-y-2 rounded-xl border border-border bg-card p-3 sm:p-4" aria-labelledby="draft-civs">
           <div className="flex items-center justify-between gap-2">
             <h2 id="draft-civs" className="text-base font-semibold">{L.civsTitle}</h2>
+            {canPick2 ? (
+              <button
+                type="button"
+                disabled={chosen.length !== picks || pending}
+                onClick={() => send({ type: "pick2", values: chosen })}
+                className="rounded-lg bg-brand px-4 py-1.5 text-sm font-semibold text-on-brand disabled:opacity-50"
+              >
+                {L.confirm} · {fill(L.picked, { count: chosen.length, k: picks })}
+              </button>
+            ) : null}
           </div>
           <ul className="grid grid-cols-3 gap-1.5 sm:grid-cols-5 lg:grid-cols-7">
             {civs.map((c) => {
               const banned = bannedCivs.has(c.slug);
-              const on = takenNow.has(c.slug);
+              const on = chosen.includes(c.slug);
               const ok = civClickable(c.slug);
               return (
                 <li key={c.slug}>
                   <button
                     type="button"
                     disabled={!ok}
-                    aria-pressed={ph.kind === "pick2" ? on : undefined}
+                    aria-pressed={canPick2 ? on : undefined}
                     onClick={() => onCiv(c.slug)}
                     className={cn(
                       "flex w-full flex-col items-center gap-1 rounded-lg border px-1 py-2 text-center text-[11px] leading-tight transition sm:text-xs",
@@ -403,7 +413,7 @@ export function DraftRoom({
         <section className="grid grid-cols-2 gap-3 rounded-xl border border-border bg-card p-3 text-sm" aria-label={L.civBans}>
           {([0, 1] as Side[]).map((s) => (
             <div key={s} className={cn("min-w-0 space-y-1.5", s === 1 && "text-right")}>
-              <p className="truncate text-xs text-muted-foreground">{L.civBans} · {name(s)} → {name(other(s))}</p>
+              <p className="truncate text-xs text-muted-foreground">{L.civBans} · {name(s)}</p>
               <div className={cn("flex flex-wrap gap-1.5", s === 1 && "justify-end")}>
                 {draft.civBans[s].map((c) => (
                   <span key={c} className="relative">

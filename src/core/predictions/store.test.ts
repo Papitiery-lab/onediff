@@ -97,7 +97,6 @@ describe("scoring", () => {
     expect(outcome(1, "Hera", 1, ["Hera", "Viper"])).toEqual({ status: "won", points: 10 });
     expect(outcome(1, "Hera", 2, ["Hera", "Viper"])).toEqual({ status: "lost", points: 0 });
     expect(outcome(1, "Hera", 1, ["TheViper", "Viper"]).status).toBe("void");
-    expect(outcome(2, "Jiglypuf62 + Mokomi", 2, ["A + B", "jiglypuf62 + mokomi"])).toEqual({ status: "won", points: 10 });
   });
   it("opens voting only before the start of a known match", () => {
     const m = { date: "2026-12-10T10:00:00.000Z", opponents: ["A", "B"] as [string, string], winner: 0 as const, games: [] };

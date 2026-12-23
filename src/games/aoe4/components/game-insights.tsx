@@ -23,7 +23,7 @@ export function AnalysisTabs({ current, hrefFor }: { current: AnalysisView; href
   return (
     <ScrollRow
       aria-label={t("label")}
-      className="sticky top-[var(--page-bar-top)] z-20 -mx-4 overflow-x-auto border-b border-border bg-background/90 px-4 backdrop-blur [scrollbar-width:none]"
+      className="sticky top-[72px] z-20 -mx-4 overflow-x-auto border-b border-border bg-background/90 px-4 backdrop-blur [scrollbar-width:none]"
     >
       <ul className="flex gap-1 whitespace-nowrap text-sm">
         {ANALYSIS_VIEWS.map((v) => (

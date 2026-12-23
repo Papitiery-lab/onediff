@@ -32,7 +32,7 @@ export function CardGrid({ items, featured = 0 }: { items: CardGridItem[]; featu
               </span>
               <h2 className="flex-1 text-lg font-semibold">
                 {title}
-                {fresh.has(item) && <NewTag since={item.since} mode="card" />}
+                {fresh.has(item) && <NewTag since={item.since} />}
               </h2>
               <ArrowRight className="size-4 shrink-0 text-muted-foreground group-hover:text-info-text" />
             </div>

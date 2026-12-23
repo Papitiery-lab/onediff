@@ -83,25 +83,11 @@ describe("Menus lot (audit 23/12)", () => {
   });
   it("puts the Forever auction house under Tools", () => {
     expect(activeTab(WOW_FOREVER_NAV, "/wow/forever/hotel-des-ventes", none)?.label).toBe("tools");
-    expect(WOW_FOREVER_NAV.tabs.find((t) => t.label === "tools")?.href).toBe("/wow/forever/outils");
+    expect(WOW_FOREVER_NAV.tabs.find((t) => t.label === "tools")?.href).toBe("/wow/forever/hotel-des-ventes");
     expect(WOW_FOREVER_NAV.tabs.find((t) => t.label === "learn")?.links?.some((l) => l.href.includes("hotel-des-ventes"))).toBe(false);
   });
   it("links the predictions filtered on the game", () => {
     expect(links("competition").find((l) => l.label === "predictions")?.href).toBe("/pronostics?jeu=aoe4");
     expect(activeTab(AOE4_NAV, "/pronostics", none)?.label).toBe("competition");
-  });
-});
-
-describe("WoW Forever navigation (lot 60)", () => {
-  const f = (path: string) => activeTab(WOW_FOREVER_NAV, path, none)?.label;
-  it("keeps the armory under Tools and Me for the player's own page", () => {
-    expect(f("/wow/forever/moi")).toBe("myProfile");
-    for (const p of ["/wow/forever/personnage", "/wow/forever/guilde", "/wow/forever/guilde/eu/x", "/wow/forever/eu/realm/name", "/wow/forever/outils"]) expect(f(p)).toBe("tools");
-    expect(activeLink(activeTab(WOW_FOREVER_NAV, "/wow/forever/eu/r/n", none), "/wow/forever/eu/r/n")?.label).toBe("wowArmory");
-  });
-  it("orders PvE then PvP in Learn and Meta", () => {
-    const labels = (tab: string) => WOW_FOREVER_NAV.tabs.find((t) => t.label === tab)?.links?.map((l) => l.label);
-    expect(labels("learn")).toEqual(["wowPve", "wowPvp", "wowLeveling", "wowBoss", "wowAdvice"]);
-    expect(labels("meta")).toEqual(["wowMetaPve", "wowRaidTier", "wowRaidRank", "wowMetaPvp"]);
   });
 });

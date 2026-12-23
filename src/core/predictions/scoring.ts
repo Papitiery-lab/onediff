@@ -31,9 +31,7 @@ export const startTime = (date: string) => Date.parse(date.length === 10 ? `${da
 
 /** Outcome of a vote once the match has a winner. A changed draw (another player on that side) voids it. */
 export function outcome(pick: Pick, pickName: string, winner: 1 | 2, sides: [string | null, string | null]): { status: "won" | "lost" | "void"; points: number } {
-  // Same side if same players, whatever the case or the order of a team's members (stored names are already sorted).
-  const same = (a: string | null, b: string) => a !== null && a.toLowerCase() === b.toLowerCase();
-  if (!same(sides[pick - 1], pickName)) return { status: "void", points: 0 };
+  if (sides[pick - 1] !== pickName) return { status: "void", points: 0 };
   return pick === winner ? { status: "won", points: POINTS_PER_WIN } : { status: "lost", points: 0 };
 }
 

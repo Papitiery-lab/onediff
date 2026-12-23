@@ -1,4 +1,3 @@
-import { withSeat } from "@/games/aoe4/tourney/store";
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -27,8 +26,7 @@ async function Room({ params }: { params: Promise<{ room: string }> }) {
   const lang = locale === "en" ? "en" : "fr";
   const c = await currentUser();
   const db = c?.db ?? (hasDatabase() ? await getDb() : null);
-  const read = db && isRoomId(room) ? await readRoom(db, room, c?.user.id ?? null).catch(() => null) : null;
-  const view = db && read ? await withSeat(db, read, c?.user.id ?? null) : null;
+  const view = db && isRoomId(room) ? await readRoom(db, room, c?.user.id ?? null).catch(() => null) : null;
   if (!view) {
     return (
       <div className="space-y-3 rounded-xl border border-border bg-card p-5 text-sm">

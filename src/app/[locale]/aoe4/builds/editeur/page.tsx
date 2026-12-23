@@ -23,7 +23,7 @@ const LABELS = [
   "what", "whatPlaceholder", "addStep", "addBelow", "duplicate", "remove", "up", "down", "more", "nextAge", "prevAge", "save", "saved", "view", "delete",
   "confirmDelete", "errorInvalid", "errorLimit", "errorSignin", "errorBusy", "errorNotFound", "stepN", "localDraft", "icons", "iconsSearch", "iconsPickCiv",
   "iconsNone", "iconsResources", "iconsLandmarks", "iconsUnits", "iconsBuildings", "iconsTechnologies", "iconsLoading", "import", "importFile", "importPaste", "importPasteGo", "importBad",
-  "importReplace", "export", "keys", "copyOf", "needs", "needName", "needCiv", "needStep",
+  "importReplace", "export", "keys", "copyOf",
 ] as const;
 
 /** The lines of a build to copy: a build of the editor keeps its pictures, any other gives its words. */

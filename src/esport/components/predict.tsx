@@ -100,7 +100,7 @@ export function PredictButtons({
               )}
             >
               {on && <Check className="size-4 text-brand-text" aria-hidden />}
-              <span className="min-w-0 break-words text-center leading-tight">{sides[side - 1]}</span>
+              <span className="truncate">{sides[side - 1]}</span>
             </button>
           );
         })}

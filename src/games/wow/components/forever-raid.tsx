@@ -3,9 +3,6 @@ import { EmptyState } from "@/components/common/empty-state";
 import { Link } from "@/i18n/navigation";
 import { FOREVER_CLASSES, foreverIconSpec, foreverSpecs } from "@/games/wow/forever-classes";
 import { ClassIcon } from "@/games/wow/components/class-icon";
-import { getForeverCharacter } from "@/games/wow/blizzard";
-import { foreverPath, parseCharacter, isRegion } from "@/games/wow/model";
-import type { ForeverRank } from "@/games/wow/forever-logs";
 import { FOREVER_LOGS, getForeverTop, getForeverZones } from "@/games/wow/forever-logs";
 import { Suspense } from "react";
 
@@ -80,7 +77,21 @@ export async function ForeverRaid({ searchParams }: { searchParams: Promise<Sear
       ) : (
         <ol className="space-y-1.5">
           {rows.map((r, i) => (
-            <RankRow key={`${r.name}-${i}`} r={r} i={i} cls={cls} spec={spec} metric={metric} />
+            <li key={`${r.name}-${i}`}>
+              <Link href={`/wow/forever/personnage?${new URLSearchParams({ q: r.name, region: "eu" })}`} className="flex min-h-14 items-center gap-3 rounded-lg border border-border bg-card px-3 py-2 text-sm transition hover:border-brand">
+              <span className="score w-6 shrink-0 text-right text-muted-foreground">{i + 1}</span>
+              <Suspense fallback={<span className="size-7 shrink-0" />}>
+                <ClassIcon cls={cls} spec={foreverIconSpec(spec)} size={28} />
+              </Suspense>
+              <span className="min-w-0 flex-1">
+                <span className="block truncate font-medium">{r.name}</span>
+                <span className="block truncate text-xs text-muted-foreground">{[r.guild && `<${r.guild}>`, r.server].filter(Boolean).join(" · ")}</span>
+              </span>
+              <span className="score shrink-0 font-semibold">
+                {num(r.amount)} <span className="text-xs font-normal text-muted-foreground">{metric === "hps" ? "HPS" : "DPS"}</span>
+              </span>
+              </Link>
+            </li>
           ))}
         </ol>
       )}
@@ -88,64 +99,5 @@ export async function ForeverRaid({ searchParams }: { searchParams: Promise<Sear
         {t("credit")} {link}
       </p>
     </div>
-  );
-}
-
-const ROW = "flex min-h-14 items-center gap-3 rounded-lg border border-border bg-card px-3 py-2 text-sm";
-
-function RowBody({ r, i, cls, spec, metric, nameLink, guildLink }: { r: ForeverRank; i: number; cls: string; spec: string; metric: string; nameLink?: string; guildLink?: string }) {
-  const guild = r.guild ? `<${r.guild}>` : null;
-  return (
-    <div className={ROW}>
-      <span className="score w-6 shrink-0 text-right text-muted-foreground">{i + 1}</span>
-      <Suspense fallback={<span className="size-7 shrink-0" />}>
-        <ClassIcon cls={cls} spec={foreverIconSpec(spec)} size={28} />
-      </Suspense>
-      <span className="min-w-0 flex-1">
-        {nameLink ? (
-          <Link href={nameLink} className="block truncate font-medium hover:text-brand-text hover:underline">
-            {r.name}
-          </Link>
-        ) : (
-          <span className="block truncate font-medium">{r.name}</span>
-        )}
-        <span className="block truncate text-xs text-muted-foreground">
-          {guild &&
-            (guildLink ? (
-              <Link href={guildLink} className="hover:text-brand-text hover:underline">
-                {guild}
-              </Link>
-            ) : (
-              guild
-            ))}
-          {guild && r.server && " · "}
-          {r.server}
-        </span>
-      </span>
-      <span className="score shrink-0 font-semibold">
-        {num(r.amount)} <span className="text-xs font-normal text-muted-foreground">{metric === "hps" ? "HPS" : "DPS"}</span>
-      </span>
-    </div>
-  );
-}
-
-/** One ranking row. The player links to the sheet only when Blizzard has that character (no dead link); the guild links to its roster. */
-async function CheckedRow(props: { r: ForeverRank; i: number; cls: string; spec: string; metric: string }) {
-  const { r } = props;
-  const region = r.region && isRegion(r.region) ? r.region : "eu";
-  const ref = parseCharacter(r.name, region);
-  const found = ref ? await getForeverCharacter(ref.region, ref.name, ref.realm) : null;
-  const nameLink = found && ref ? foreverPath(ref) : undefined;
-  const guildLink = r.guild ? `/wow/forever/guilde/${region}/${encodeURIComponent(r.guild)}` : undefined;
-  return <RowBody {...props} nameLink={nameLink} guildLink={guildLink} />;
-}
-
-function RankRow(props: { r: ForeverRank; i: number; cls: string; spec: string; metric: string }) {
-  return (
-    <li>
-      <Suspense fallback={<RowBody {...props} />}>
-        <CheckedRow {...props} />
-      </Suspense>
-    </li>
   );
 }

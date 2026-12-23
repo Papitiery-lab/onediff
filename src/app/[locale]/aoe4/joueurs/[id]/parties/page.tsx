@@ -6,7 +6,6 @@ import { playerPageMetadata } from "@/games/aoe4/seo";
 import { Aoe4WorldError, getPlayer, getPlayerGames } from "@/games/aoe4/aoe4world/client";
 import { isListedMode, modeLabel, modeOrder } from "@/games/aoe4/aoe4world/labels";
 import { DigestedRows, GameRows } from "@/games/aoe4/components/player-game-rows";
-import { CustomGamesCard } from "@/games/aoe4/components/custom-games";
 import { PlayerHead } from "@/games/aoe4/components/player-head";
 import { FilterLinks, withParams } from "@/components/common/filter-links";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -81,13 +80,6 @@ async function History({ params, searchParams }: { params: Promise<{ id: string 
   );
 }
 
-/** Custom games sit under the first page of the full history only: they have no mode and no pages of their own. */
-async function Custom({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<Search> }) {
-  const [id, sp] = [Number((await params).id), await searchParams];
-  if (!Number.isInteger(id) || sp.mode || (Number(sp.page) || 1) > 1) return null;
-  return <CustomGamesCard id={id} />;
-}
-
 async function Head({ params }: { params: Promise<{ id: string }> }) {
   const id = Number((await params).id);
   if (!Number.isInteger(id)) notFound();
@@ -102,9 +94,6 @@ export default function PlayerGamesPage({ params, searchParams }: PageProps<"/[l
       </Suspense>
       <Suspense fallback={<div className="h-96 animate-pulse rounded-xl bg-muted/30" aria-hidden />}>
         <History params={params} searchParams={searchParams as Promise<Search>} />
-      </Suspense>
-      <Suspense fallback={null}>
-        <Custom params={params} searchParams={searchParams as Promise<Search>} />
       </Suspense>
     </div>
   );

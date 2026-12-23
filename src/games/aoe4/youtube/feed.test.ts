@@ -90,12 +90,10 @@ describe("latest and mostViewed", () => {
     // One channel only: it fills the row.
     expect(latest(list.slice(0, 4), 3).map((x) => x.id)).toEqual(["a1", "a2", "a3"]);
   });
-  it("places an undated video by its rank in its channel, among the dated ones", () => {
+  it("deals undated videos out channel by channel, after the dated ones", () => {
     const u = (id: string, channel: string) => ({ id, title: "", channel });
-    // c1 is three weeks old: the newest undated videos of A and B come before it, and no channel takes more than two places.
-    const list = [u("a1", "A"), u("a2", "A"), u("a3", "A"), u("b1", "B"), u("b2", "B"), { ...u("c1", "C"), published: "2026-12-01T00:00:00Z" }, { ...u("d1", "D"), published: "2026-12-23T00:00:00Z" }];
-    expect(latest(list, 5).map((x) => x.id)).toEqual(["d1", "a1", "b1", "a2", "b2"]);
-    expect(latest(list, 7).at(-1)?.id).toBe("c1");
+    const list = [u("a1", "A"), u("a2", "A"), u("a3", "A"), u("b1", "B"), u("b2", "B"), { ...u("c1", "C"), published: "2026-12-01T00:00:00Z" }];
+    expect(latest(list, 4).map((x) => x.id)).toEqual(["c1", "a1", "b1", "a2"]);
   });
   it("ranks views within the window only", () => expect(mostViewed(vids, 5, now).map((v) => v.id)).toEqual(["a", "b"]));
 });

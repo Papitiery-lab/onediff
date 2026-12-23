@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { isPausedGame } from "@/core/site/features";
 import { getLocale, getTranslations } from "next-intl/server";
 
 /**
@@ -81,28 +80,9 @@ type SeoKey =
   | "patches";
 
 /** Metadata of a page whose title and description live in the "Seo" messages (FR and EN). */
-/** The games on the home page's title, in order, with their short names: built from the games that are not paused, never typed by hand. */
-const HOME_GAMES: [id: string, name: string][] = [
-  ["aoe4", "AoE IV"],
-  ["dow4", "DoW IV"],
-  ["sc2", "StarCraft II"],
-  ["pokemon-champions", "Pokémon"],
-  ["hots", "HotS"],
-  ["lol", "LoL"],
-  ["tft", "TFT"],
-  ["wow", "WoW"],
-];
-export const activeHomeGames = () => HOME_GAMES.filter(([id]) => !isPausedGame(id)).map(([, name]) => name);
-
-const list = (names: string[], lang: string) => new Intl.ListFormat(lang, { style: "narrow", type: "conjunction" }).format(names);
-
 export async function seoPage(key: SeoKey, path: string): Promise<Metadata> {
   const [locale, t] = await Promise.all([getLocale(), getTranslations("Seo")]);
-  if (key === "home") {
-    const games = activeHomeGames();
-    return seoMetadata({ path, locale, title: t("home.title", { games: list(games, locale) }), description: t("home.description", { others: list(games.slice(1), locale) }), absoluteTitle: true });
-  }
-  return seoMetadata({ path, locale, title: t(`${key}.title`), description: t(`${key}.description`), absoluteTitle: false });
+  return seoMetadata({ path, locale, title: t(`${key}.title`), description: t(`${key}.description`), absoluteTitle: key === "home" });
 }
 
 const GAME_BLURB: Record<string, { fr: string; en: string }> = {

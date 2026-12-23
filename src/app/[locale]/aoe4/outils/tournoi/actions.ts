@@ -7,7 +7,7 @@ import { redirect } from "@/i18n/navigation";
 import { draftCivs, isDraftMap } from "@/games/aoe4/draft/pools";
 import { ownDraftProfiles } from "@/games/aoe4/draft/profiles";
 import type { Kind } from "@/games/aoe4/tourney/engine";
-import { createTourney, deleteTourney, isTourneyId, openRoom, ownerAction, register, report, unregister, type Outcome } from "@/games/aoe4/tourney/store";
+import { createTourney, isTourneyId, openRoom, ownerAction, register, report, unregister, type Outcome } from "@/games/aoe4/tourney/store";
 
 const HOME = "/aoe4/outils/tournoi";
 const num = (v: FormDataEntryValue | null) => (v === null || v === "" ? undefined : Number(v));
@@ -49,11 +49,6 @@ export async function tournamentAction(form: FormData): Promise<void> {
   const what = String(form.get("do") ?? "");
   const index = Number(form.get("index"));
   const match = String(form.get("match") ?? "").slice(0, 20);
-  if (what === "delete") {
-    // The store checks that the caller is the organizer.
-    const gone = await deleteTourney(c.db, id, c.user.id);
-    return redirect({ href: gone.ok ? HOME : `${page}?erreur=${gone.error}`, locale });
-  }
   let out: Outcome<unknown>;
   if (what === "register") {
     const profile = Number(form.get("profile"));

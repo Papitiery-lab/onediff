@@ -1216,10 +1216,6 @@
     "sortOldest": "Oldest"
   },
   "Nav": {
-    "wowArmory": "Armory",
-    "wowArmoryDesc": "Characters and guilds",
-    "wowPveShort": "PvE",
-    "wowPvpShort": "PvP",
     "new": "New",
     "videosTabLatest": "Latest videos",
     "videosTabGames": "Games to watch",
@@ -1362,10 +1358,6 @@
     "wowForeverMetaDesc": "Creators' tips",
     "wowPvpAdvice": "PvP tips",
     "wowPvpAdviceDesc": "Arena and battlegrounds, by class",
-    "wowRaidTier": "Raid tier list",
-    "wowRaidTierDesc": "Specs ranked per boss",
-    "wowBoss": "Raid bosses",
-    "wowBossDesc": "Abilities and hotfixes",
     "wowBuildsDesc": "Talents and gear of the best players",
     "wowMythic": "Mythic+",
     "wowMythicDesc": "Affixes, scores and best keys",
@@ -1636,10 +1628,7 @@
     "scoutOpenings": "Openings spotted in {n} games",
     "scoutHow": "What to do:",
     "scoutTips": "Creators' tips for facing {civ}",
-    "tabBadges": "Badges",
-    "customTitle": "Custom games",
-    "customHint": "Your training games between players, read from the game. They count neither in ranked stats nor in My progress, and have no detailed analysis.",
-    "customVs": "vs"
+    "tabBadges": "Badges"
   },
   "Aoe4Boards": {
     "title": "Leaderboards",
@@ -1793,9 +1782,7 @@
     "sideBySide": "Side by side",
     "loading": "Loading the comparison…",
     "ariaA": "First player",
-    "vs": "vs",
-    "trainings": "One against one trainings",
-    "trainingsHint": "Custom games, outside ranked · wins of {name}"
+    "vs": "vs"
   },
   "Aoe4Chart": {
     "notEnough": "Not enough games to draw a curve.",
@@ -2697,8 +2684,8 @@
   },
   "Seo": {
     "home": {
-      "title": "1DIFF · {games} analysis",
-      "description": "Analyze your Age of Empires IV games: score out of 100, MVP, tips. Encyclopedias, tier lists and esports for {others}. Free, no ads."
+      "title": "1DIFF · AoE IV, StarCraft II, Pokémon and WoW analysis",
+      "description": "Analyze your Age of Empires IV games: score out of 100, MVP, tips. Encyclopedias, tier lists and esports for StarCraft II, Pokémon and WoW. Free, no ads."
     },
     "aoe4": {
       "title": "Age of Empires IV: game analysis and meta",
@@ -3407,7 +3394,6 @@
     "noVotesYet": "Vote on a match to join the ranking.",
     "nextStep": "{left} more points to the next badge",
     "toPredict": "Open for predictions",
-    "undatedNote": "The teams of {names} are known, but Liquipedia has not published the match times yet: voting opens as soon as a time is listed, until the match starts.",
     "waitingNote": "No votes yet for {names}: the matches are still \"to be determined\". Each match opens for votes as soon as the time and both players are published on Liquipedia, until the match starts.",
     "sourcesDown": "The tournament calendars aren't answering right now. Try again in a few minutes.",
     "noneOpen": "No match is open for votes right now. Come back when the next matches are announced.",
@@ -4355,7 +4341,6 @@
     "soonLevel": "Level coming soon"
   },
   "Wow": {
-    "foreverMineEmpty": "You have no WoW Forever favourite yet. Search a character or a guild, then add it with the star.",
     "title": "World of Warcraft",
     "searchLabel": "Search a character",
     "searchPlaceholder": "Name, Name-Realm or address",
@@ -5645,32 +5630,11 @@
     "raidRankingsDesc": "The best parses of each specialization on every boss, from Warcraft Logs.",
     "ahTile": "Auction house",
     "ahTileDesc": "Prices of the most traded items, per auction house.",
-    "pvpRetailIntro": "Creators' tips for arena and battlegrounds, sorted by class and specialization.",
-    "filterClass": "Filter by class",
-    "everyClass": "All",
-    "raidTier": "Raid tier list",
-    "raidTierDesc": "Specs ranked boss by boss, from the best parses.",
-    "classLead": "{n} tips taken from {videos} creator videos, checked and summarised.",
-    "filterTopic": "Filter by topic",
-    "everyTopic": "All",
-    "topic_leveling": "Leveling",
-    "topic_dungeon": "Dungeons",
-    "topic_raid": "Raids",
-    "topic_pvp": "PvP",
-    "topic_economy": "Gold and professions",
-    "levelStats": "{n} tips taken from {videos} creator videos.",
-    "level_start": "Getting started",
-    "level_questsDungeons": "Quests and dungeons",
-    "level_gold": "Gold and mounts",
-    "levelByClass": "Level your class",
-    "levelClassCount": "{n, plural, =0 {No tip yet} one {# tip} other {# tips}}",
-    "bossTile": "Raid bosses",
-    "bossTileDesc": "Abilities and hotfixes, boss by boss.",
-    "videosHeading": "Videos to go further"
+    "pvpRetailIntro": "Creators' tips for arena and battlegrounds, sorted by class and specialization."
   },
   "WowAh": {
     "title": "WoW Forever auction house",
-    "intro": "WoW Forever auction house prices, read from Blizzard: pick your faction and a category, and sort by price or number of offers.",
+    "intro": "WoW Forever auction house prices, read from Blizzard: the most traded items, the most expensive ones, or one item by its name.",
     "unavailable": "Blizzard is not answering for the WoW Forever auction house right now. Try again in a few minutes.",
     "housesDown": "This auction house is empty or unreadable right now.",
     "rulesets": "Rulesets",
@@ -5711,25 +5675,7 @@
     "zones": "Raids",
     "bosses": "Bosses",
     "classes": "Classes",
-    "specs": "Specializations",
-    "role": "Role",
-    "roleDps": "Damage",
-    "roleHeal": "Healing",
-    "tierTitle": "WoW Forever raid tier list",
-    "tierIntro": "Specializations ranked boss by boss from what their best players achieve, according to Warcraft Logs.",
-    "tierBasis": "Ranked by the median of each specialization's top 20 parses against the best one (S from 95%, A from 85%, B from 70%). It shows what the best players achieve, so it favours specs that are played a lot at the top. A spec with fewer than 5 parses is left out. Tap a spec to see its parses."
-  },
-  "WowBoss": {
-    "title": "WoW Forever raid boss guide",
-    "intro": "The bosses of Forever's raids and their abilities, rewritten by 1DIFF from the Warcraft Wiki. The wiki describes little strategy: we do not make any up, videos will complete it.",
-    "warn": "Abilities change often with hotfixes, especially since launch: each sheet shows its check date and the last known hotfix. When in doubt, trust what you see in game.",
-    "raidMeta": "{players} players · level {level}",
-    "parses": "Best parses",
-    "hotfix": "Last hotfix noted: {text}",
-    "source": "Source: Warcraft Wiki (CC BY-SA 4.0), text adapted by 1DIFF, checked on {date}.",
-    "openWiki": "See the wiki page",
-    "more": "Onyxia and the dungeons come next. Texts under CC BY-SA 4.0, adapted from the Warcraft Wiki.",
-    "otherBosses": "Other bosses: best parses"
+    "specs": "Specializations"
   },
   "LolKnowledge": {
     "title": "What creators say",
@@ -6026,7 +5972,7 @@
   },
   "Aoe4Draft": {
     "title": "AoE IV draft",
-    "lead": "Just like in tournaments, in 1v1, 2v2 or 3v3: ban maps, pick them, ban civs from the opponent, then for each game each side takes in turn one civ more than it has players and snipes one of the opponent's. Scores are confirmed game by game, from BO1 to BO9.",
+    "lead": "Just like in tournaments, in 1v1, 2v2 or 3v3: ban maps, pick them, ban civs, then for each game each side takes one civ more than it has players, in secret, and snipes one of the opponent's. Scores are confirmed game by game, from BO1 to BO9.",
     "create": "Create a room",
     "format": "Format",
     "timer": "Time per choice",
@@ -6045,7 +5991,7 @@
     "how": "How it works",
     "how1": "Create the room, then send the link to your opponent: they join with their account.",
     "how2": "Maps: each player bans some, then you pick them in turn; the last one is drawn at random among those left.",
-    "how3": "Civs: each player bans civs from their opponent (the one who banned may still play them). For each game you take in turn 2 civs in 1v1 (3 in 2v2, 4 in 3v3): a civ taken is no longer free for the other side. Then each removes (snipes) one of the opponent's. In 1v1, a civ a player has already played can't be taken again by that player.",
+    "how3": "Civs: each side bans some, then for each game you take 2 civs in secret in 1v1 (3 in 2v2, 4 in 3v3) and remove (snipe) one of the opponent's. In 1v1, a civ a player has played can't be taken again by that player.",
     "how4": "After each game, both players report the winner: the game counts once both agree.",
     "roomTitle": "{format} draft",
     "share": "Copy link",
@@ -6059,11 +6005,11 @@
     "theirTurn": "{name}'s turn",
     "doMapBan": "Ban a map",
     "doMapPick": "Pick a map",
-    "doCivBan": "Ban a civilization from your opponent",
-    "doPick2": "Game {n}: pick your civ {i} of {k}",
+    "doCivBan": "Ban a civilization",
+    "doPick2": "Game {n}: pick {k} civs in secret",
     "doSnipe": "Game {n}: snipe one of the opponent's {k} civs",
     "doReport": "Game {n}: who won?",
-    "waitPick2": "game {n}, civ picks",
+    "waitPick2": "Game {n}: secret civ picks",
     "waitSnipe": "Game {n}: snipes in progress",
     "waitOther": "Waiting for {name}",
     "confirm": "Confirm",
@@ -6071,7 +6017,7 @@
     "mapBan": "Banned by {name}",
     "mapPick": "Picked by {name}",
     "decider": "Random decider",
-    "civBans": "Bans",
+    "civBans": "Banned civs",
     "mapsTitle": "Maps",
     "civsTitle": "Civilizations",
     "games": "Games",
@@ -6117,11 +6063,11 @@
     "teamNameJoin": "Your team name (optional)",
     "joinTeam": "Join {name} as a teammate",
     "joinCaptain": "Join as the opposing captain",
-    "mateInfo": "Your captain {name} makes the choices for your team.",
+    "mateInfo": "Your captain {name} makes the choices: you see your team's secret picks.",
     "weWon": "My team won",
     "civBansChoice": "Civilization bans per player",
     "civBansAuto": "Auto",
-    "civBansHint": "Each player bans civs from their opponent only. Auto: 1 ban each up to BO3, 2 beyond. 0 for a series without bans."
+    "civBansHint": "Auto: 1 ban each up to BO3, 2 beyond. 0 for a series without bans."
   },
   "Aoe4CivMatch": {
     "title": "Which civ is for me?",
@@ -6416,11 +6362,7 @@
     "copyOf": "Copy of “{title}”: the source will be named on your build's page.",
     "copySuffix": "(copy)",
     "iconsResources": "Resources",
-    "iconsLandmarks": "Landmarks",
-    "needs": "To save, still missing: {what}.",
-    "needName": "a name",
-    "needCiv": "the civilization",
-    "needStep": "a step"
+    "iconsLandmarks": "Landmarks"
   },
   "Aoe4Tourney": {
     "title": "Tournament maker",
@@ -6559,12 +6501,7 @@
       "champion": "{name} wins the tournament!",
       "toPlay": "Matches to play: {n}",
       "waiting": "Waiting for the next matches."
-    },
-    "bansFact": "{n, plural, =0 {No civilization ban} one {# civilization ban per side} other {# civilization bans per side}}",
-    "bansAuto": "Automatic civilization bans",
-    "deleteTitle": "Delete the tournament",
-    "deleteWarn": "The tournament, its bracket and its draft rooms in progress are deleted for everyone. This cannot be undone. Series already finished stay on the players' profiles.",
-    "deleteConfirm": "Yes, delete this tournament"
+    }
   },
   "Aoe4BuildFavorites": {
     "title": "My favourite builds",

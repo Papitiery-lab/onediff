@@ -62,9 +62,15 @@ export const WOW_FOREVER_NAV: GameNav = {
     { label: "home", href: "/wow/forever", exact: true, icon: "home" },
     {
       label: "myProfile",
-      // Only the player's own characters and favourites; searching lives in Tools > Armory (Martin, 23/12).
-      href: "/wow/forever/moi",
+      href: "/wow/forever/personnage",
       icon: "me",
+      also: ["/wow/forever/eu", "/wow/forever/us", "/wow/forever/kr", "/wow/forever/tw", "/wow/forever/guilde"],
+      // Another player's sheet or guild stays where it was found, never "Me".
+      except: ["/wow/forever/eu", "/wow/forever/us", "/wow/forever/kr", "/wow/forever/tw"],
+      links: [
+        { href: "/wow/forever/personnage", label: "wowMe", desc: "wowMeDesc" },
+        { href: "/wow/forever/guilde", label: "wowGuilds", desc: "wowGuildsDesc" },
+      ],
     },
     {
       label: "meta",
@@ -73,7 +79,6 @@ export const WOW_FOREVER_NAV: GameNav = {
       soon: !OPEN.wowForever,
       links: [
         { href: "/wow/forever/meta", label: "wowMetaPve", desc: "wowForeverMetaDesc", soon: !OPEN.wowForever },
-        { href: "/wow/forever/meta/tier-list", label: "wowRaidTier", desc: "wowRaidTierDesc", soon: !OPEN.wowForever },
         { href: "/wow/forever/meta/raid", label: "wowRaidRank", desc: "wowRaidRankDesc", soon: !OPEN.wowForever },
         { href: "/wow/forever/meta/pvp", label: "wowMetaPvp", desc: "wowForeverMetaDesc", soon: !OPEN.wowForever },
       ],
@@ -84,29 +89,18 @@ export const WOW_FOREVER_NAV: GameNav = {
       icon: "learn",
       links: [
         { href: "/wow/forever/guides", label: "wowPve", desc: "wowForeverGuidesDesc" },
-        { href: "/wow/forever/guides/pvp", label: "wowPvp", desc: "wowForeverGuidesDesc" },
-        { href: "/wow/forever/guides/niveau", label: "wowLeveling", desc: "wowLevelingDesc" },
-        { href: "/wow/forever/guides/boss", label: "wowBoss", desc: "wowBossDesc" },
         { href: "/wow/forever/conseils", label: "wowAdvice", desc: "wowAdviceDesc" },
+        { href: "/wow/forever/guides/niveau", label: "wowLeveling", desc: "wowLevelingDesc" },
+        { href: "/wow/forever/guides/pvp", label: "wowPvp", desc: "wowForeverGuidesDesc" },
       ],
     },
     {
-      // Armory (characters and guilds) and the auction house are tools (Martin, 23/12); the tab opens the cards page.
+      // The auction house is a tool, not a lesson (Martin, 23/12). One entry only: the tab leads straight to it.
       label: "tools",
       since: "2026-12-23",
-      href: "/wow/forever/outils",
+      href: "/wow/forever/hotel-des-ventes",
       icon: "tools",
-      links: [
-        {
-          href: "/wow/forever/personnage",
-          since: "2026-12-23",
-          label: "wowArmory",
-          desc: "wowArmoryDesc",
-          // A character or guild found by search is read from the armory.
-          match: ["/wow/forever/guilde", "/wow/forever/eu", "/wow/forever/us", "/wow/forever/kr", "/wow/forever/tw"],
-        },
-        { href: "/wow/forever/hotel-des-ventes", label: "wowAh", desc: "wowAhDesc" },
-      ],
+      links: [{ href: "/wow/forever/hotel-des-ventes", label: "wowAh", desc: "wowAhDesc" }],
     },
   ],
 };

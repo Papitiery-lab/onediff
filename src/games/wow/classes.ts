@@ -61,21 +61,5 @@ const CLASS_FR: Record<string, string> = {
 };
 /** Class name for display: French on the French site (audit 23/12), the English one elsewhere. Data and links keep the English name. */
 export const classLabel = (cls: string, lang: string): string => (lang === "fr" ? CLASS_FR[cls] ?? cls : cls);
-const SPEC_FR: Record<string, string> = {
-  Blood: "Sang", Frost: "Givre", Unholy: "Impie", Havoc: "Dévastation", Vengeance: "Vengeance", Devourer: "Dévoreur",
-  Balance: "Équilibre", Feral: "Farouche", Guardian: "Gardien", Restoration: "Restauration",
-  Devastation: "Dévastation", Preservation: "Préservation", Augmentation: "Augmentation",
-  "Beast Mastery": "Maîtrise des bêtes", Marksmanship: "Précision", Survival: "Survie",
-  Arcane: "Arcanes", Fire: "Feu",
-  Brewmaster: "Maître brasseur", Windwalker: "Marche-vent", Mistweaver: "Tisse-brume",
-  Holy: "Sacré", Protection: "Protection", Retribution: "Vindicte",
-  Discipline: "Discipline", Shadow: "Ombre",
-  Assassination: "Assassinat", Outlaw: "Hors-la-loi", Subtlety: "Finesse",
-  Elemental: "Élémentaire", Enhancement: "Amélioration",
-  Affliction: "Affliction", Demonology: "Démonologie", Destruction: "Destruction",
-  Arms: "Armes", Fury: "Fureur",
-};
-/** Spec name for display: French on the French site, the English one elsewhere. */
-export const specLabel = (spec: string, lang: string): string => (lang === "fr" ? SPEC_FR[spec] ?? spec : spec);
 /** "hyjal" or "ysondre" shown with capitals ("Hyjal", "Aggra (Português)" untouched when already capitalised). */
 export const realmLabel = (realm: string): string => realm.replace(/(^|[\s-])(\p{Ll})/gu, (_, a: string, b: string) => a + b.toUpperCase());

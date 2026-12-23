@@ -69,11 +69,8 @@ describe("draft rooms", () => {
     await move(db, id, guest, { type: "join", profile: 222 });
     await move(db, id, host, { type: "civBan", value: "civ0" });
     await move(db, id, guest, { type: "civBan", value: "civ1" });
-    // Picks in turn: host, guest, guest, host.
-    await move(db, id, host, { type: "pick", value: "civ2" });
-    await move(db, id, guest, { type: "pick", value: "civ4" });
-    await move(db, id, guest, { type: "pick", value: "civ5" });
-    await move(db, id, host, { type: "pick", value: "civ3" });
+    await move(db, id, host, { type: "pick2", values: ["civ2", "civ3"] });
+    await move(db, id, guest, { type: "pick2", values: ["civ4", "civ5"] });
     await move(db, id, host, { type: "snipe", value: "civ4" });
     await move(db, id, guest, { type: "snipe", value: "civ2" });
     await move(db, id, host, { type: "report", winner: 0 });
@@ -105,7 +102,7 @@ describe("draft rooms", () => {
     expect(v.teamNames).toEqual(["Les Cavaliers", "Les Archers"]);
     expect(v.mates.map((m) => m.map((x) => x.name))).toEqual([["Drumz"], ["TripToValhalla"]]);
     expect([v.me, v.team]).toEqual([null, 0]);
-    // Only captains draft; civ bans come first, then 3 civs each in turn.
+    // Only captains draft; civ bans come first, then 3 secret civs each.
     for (let p = v.draft.phase; p.kind === "step"; p = (await readRoom(db, id, host))!.draft.phase) {
       const who = p.step.side === 0 ? host : guest;
       const free = (await readRoom(db, id, who))!.draft.civPool.find((c) => !v.draft.civBans[0].includes(c) && !v.draft.civBans[1].includes(c))!;
@@ -114,10 +111,10 @@ describe("draft rooms", () => {
       expect(r.ok).toBe(true);
       v = r.ok ? r.view : v;
     }
-    // Picks in turn, seen by everyone: host, guest, guest, host, host, guest.
-    for (const [who, civ] of [[host, "civ10"], [guest, "civ13"], [guest, "civ14"], [host, "civ11"], [host, "civ12"], [guest, "civ15"]]) expect((await move(db, id, who, { type: "pick", value: civ })).ok).toBe(true);
+    expect((await move(db, id, host, { type: "pick2", values: ["civ10", "civ11", "civ12"] })).ok).toBe(true);
     expect((await readRoom(db, id, third))!.draft.games[0].picks[0]).toEqual(["civ10", "civ11", "civ12"]);
-    expect((await readRoom(db, id, fourth))!.draft.games[0].picks[0]).toEqual(["civ10", "civ11", "civ12"]);
+    expect((await readRoom(db, id, fourth))!.draft.games[0].picks[0]).toBe("hidden");
+    await move(db, id, guest, { type: "pick2", values: ["civ13", "civ14", "civ15"] });
     await move(db, id, host, { type: "snipe", value: "civ13" });
     await move(db, id, guest, { type: "snipe", value: "civ10" });
     await move(db, id, host, { type: "report", winner: 0 });

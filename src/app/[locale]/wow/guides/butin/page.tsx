@@ -2,7 +2,6 @@ import { SoonPage } from "@/components/common/soon-page";
 import { autoSeo } from "@/core/site/seo";
 import { OPEN } from "@/core/site/features";
 import { Suspense } from "react";
-import { connection } from "next/server";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { EmptyState } from "@/components/common/empty-state";
@@ -15,8 +14,6 @@ export async function generateMetadata() {
 }
 
 async function List() {
-  // The key is read when the page is asked for: without this the build, which has no key, froze "key not configured" into the HTML shell.
-  await connection();
   const [t, lang] = await Promise.all([getTranslations("Wow"), getLocale() as Promise<Lang>]);
   if (!hasBlizzardKey()) return <EmptyState>{t("lootNoKey")}</EmptyState>;
   const x = await getCurrentExpansion(lang === "fr" ? "fr_FR" : "en_GB");

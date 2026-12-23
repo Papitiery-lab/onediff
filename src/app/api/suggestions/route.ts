@@ -10,7 +10,6 @@ import { getDb } from "@/core/db";
 import { searchKnown } from "@/games/lol/players/store";
 import { parseRiotId as parseLolId, PLATFORMS as LOL_PLATFORMS, riotIdSlug } from "@/games/lol/riot/regions";
 import { foldText, fuzzyRank, matchesAsTyped } from "@/lib/fuzzy";
-import { rankMixed } from "@/lib/mixed-rank";
 import { HEROES, fold, heroPortrait } from "@/games/hots/model";
 import { FACTIONS } from "@/games/dow4/data";
 import { ALL_ENTRIES, entryHref } from "@/games/dow4/codex";
@@ -67,7 +66,7 @@ function gameOf(href: string): string {
  * (encyclopedia, champions, heroes, Pokémon...) answered together; each game gets its turn in the list.
  * Local lists are free; the three player searches are short remote calls (waiting, not computing).
  */
-async function suggestAll(q: string, lang: Lang, currentGame?: string): Promise<Suggestion[]> {
+async function suggestAll(q: string, lang: Lang): Promise<Suggestion[]> {
   const safe = (p: Promise<Suggestion[]>) => p.catch(() => [] as Suggestion[]);
   const players = q.length >= 3;
   const lists = await Promise.all([
@@ -82,8 +81,10 @@ async function suggestAll(q: string, lang: Lang, currentGame?: string): Promise<
   const tagged = lists.map((list, i) =>
     list.slice(0, players_.has(i) ? 3 : 3).map((h) => ({ ...h, game: gameOf(h.href), group: players_.has(i) ? "Joueur" : h.group })),
   );
-  // Best match first (exact, start of name, start of word), then the page's game, then the games in turn so a common name does not fill the list with one game.
-  return rankMixed(q, tagged, currentGame);
+  // Round-robin, so a common name does not fill the list with one game.
+  const out: Suggestion[] = [];
+  for (let n = 0; out.length < 12 && n < 3; n++) for (const l of tagged) if (l[n] && out.length < 12) out.push(l[n]);
+  return out;
 }
 
 /**
@@ -105,7 +106,7 @@ async function lolPlayers(q: string, game: "lol" | "tft" = "lol"): Promise<Sugge
   return out;
 }
 
-async function suggest(source: Source, q: string, lang: Lang, currentGame?: string): Promise<Suggestion[]> {
+async function suggest(source: Source, q: string, lang: Lang): Promise<Suggestion[]> {
   switch (source) {
     case "joueurs-lol":
       return lolPlayers(q);
@@ -116,7 +117,7 @@ async function suggest(source: Source, q: string, lang: Lang, currentGame?: stri
       return [...players.slice(0, 6), ...champs.slice(0, 5), ...items.slice(0, 3)];
     }
     case "tout":
-      return suggestAll(q, lang, currentGame);
+      return suggestAll(q, lang);
     case "aoe4": {
       // The header search: players first (a name of 3 letters or more), then the encyclopedia.
       const [players, wiki] = await Promise.all([
@@ -230,13 +231,7 @@ export async function GET(req: Request) {
   if (limited) return limited;
   try {
     const lang: Lang = sp.get("lang") === "en" ? "en" : "fr";
-    // The page the search is typed on gives its game the edge at equal rank (referer: path only is used).
-    let page = "";
-    try {
-      page = new URL(req.headers.get("referer") ?? "", "http://x").pathname.replace(/^\/en(?=\/)/, "");
-    } catch {}
-    const here = page.startsWith("/wow/forever") ? "wow" : page.split("/")[1] || undefined;
-    const hits = await suggest(source, q, lang, here);
+    const hits = await suggest(source, q, lang);
     // Group names are written in French in the code: translate them for the English site.
     return Response.json({ hits: lang === "en" ? hits.map((h) => ({ ...h, group: h.group && GROUP_EN[h.group] ? GROUP_EN[h.group] : h.group })) : hits });
   } catch (e) {

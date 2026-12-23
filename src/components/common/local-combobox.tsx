@@ -148,7 +148,7 @@ export function LocalCombobox({
           id={id}
           role="listbox"
           aria-label={label}
-          className="absolute inset-x-0 top-full z-[var(--z-popover)] mt-1.5 max-h-80 min-w-56 animate-in overflow-auto rounded-xl border border-info/25 bg-info-surface p-1 text-left text-sm shadow-[0_18px_48px_rgb(0_0_0/0.3)] fade-in slide-in-from-top-1 duration-150"
+          className="absolute inset-x-0 top-full z-40 mt-1.5 max-h-80 min-w-56 animate-in overflow-auto rounded-xl border border-info/25 bg-info-surface p-1 text-left text-sm shadow-[0_18px_48px_rgb(0_0_0/0.3)] fade-in slide-in-from-top-1 duration-150"
         >
           {hits.length === 0 ? (
             <li className="px-3 py-2.5 text-muted-foreground">{t("empty", { query: text.trim() })}</li>

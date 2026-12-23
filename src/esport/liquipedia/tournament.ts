@@ -15,8 +15,6 @@ export type Match = {
   /** ISO date-time in UTC, or a date alone (YYYY-MM-DD) when no hour is given. */
   date: string | null;
   opponents: [string | null, string | null];
-  /** Members of each side when it is a team (2v2, 3v3, 4v4); one name for a solo player. Same order as `opponents`. */
-  players: [string[], string[]];
   score: [number | null, number | null];
   winner: 0 | 1 | 2;
   games: Game[];
@@ -82,33 +80,12 @@ export function parseMatchDate(raw: string | undefined): string | null {
   return new Date(Date.UTC(y, month, d, Number(m[4]) - offset, Number(m[5]))).toISOString();
 }
 
-const TEAM_TEMPLATE = /^(?:duo|trio|quad|quartet|team|[2-8])opponent$/i;
-
-/** Team members, in the order Liquipedia lists them, for a {{DuoOpponent|A|B}} / {{TrioOpponent|A|B|C}} / {{Opponent|type=team|p1=A|p2=B}}. */
-function teamMembers(t: Template): string[] {
-  const positional = t.positional.map((p) => plain(p)).filter(Boolean);
-  const named = [1, 2, 3, 4, 5, 6, 7, 8].map((i) => plain(t.named[`p${i}`])).filter(Boolean);
-  const list = TEAM_TEMPLATE.test(t.name) ? [...positional, ...named] : /^(duo|trio|quad|team)$/i.test(plain(t.named.type)) ? named : [];
-  return list.filter((n) => n.toLowerCase() !== "tbd");
-}
-
-/** One key per team whatever the order or the case Liquipedia writes its players in ("Mokomi + Jiglypuf62" = "jiglypuf62 + MOKOMI"). */
-export function teamName(members: string[]): string {
-  return [...members].sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()) || a.localeCompare(b)).join(" + ");
-}
-
-/** Name of a {{SoloOpponent|X}} / {{1Opponent|p1=X}} / {{Opponent|X}}, or of a team ("A + B", sorted), or null for TBD. */
-function opponentName(value: string | undefined): { name: string | null; players: string[]; score: number | null } {
+/** Name of a {{SoloOpponent|X}} / {{1Opponent|p1=X}} / {{Opponent|X}}, or null for TBD. */
+function opponentName(value: string | undefined): { name: string | null; score: number | null } {
   const t = value ? parseTemplate(value) : null;
-  if (!t) {
-    const n = orNull(value);
-    return { name: n, players: n ? [n] : [], score: null };
-  }
-  const members = teamMembers(t);
-  if (members.length > 1) return { name: teamName(members), players: members, score: num(t.named.score) };
+  if (!t) return { name: orNull(value), score: null };
   const name = plain(t.positional[0] ?? t.named.p1 ?? t.named["1"] ?? t.named.name ?? t.named.template);
-  const ok = name && name.toLowerCase() !== "tbd" ? name : null;
-  return { name: ok, players: ok ? [ok] : [], score: num(t.named.score) };
+  return { name: name && name.toLowerCase() !== "tbd" ? name : null, score: num(t.named.score) };
 }
 
 function parseGame(value: string): Game | null {
@@ -156,7 +133,6 @@ export function parseMatch(id: string, value: string, label: string | null, roun
     bestOf,
     date: parseMatchDate(t.named.date),
     opponents: [o1.name, o2.name],
-    players: [o1.players, o2.players],
     score,
     winner,
     games,

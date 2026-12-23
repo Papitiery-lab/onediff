@@ -33,8 +33,6 @@ async function token(): Promise<string | null> {
 async function gql<T>(query: string): Promise<T> {
   const t = await token();
   if (!t) throw new Error("Warcraft Logs Forever: no token");
-  // The hourly budget is asked in the same request (it costs no point) and written to the server log, never anything secret.
-  query = query.replace(/\}\s*$/, " rateLimitData { limitPerHour pointsSpentThisHour pointsResetIn } }");
   // The Forever host first; the main host is the documented public one, tried when Forever refuses (a 401 on Forever with
   // "the API key must be opted into the new API rate limits" means the key must be opted in at forever.warcraftlogs.com/profile).
   let res = await wfetch(`${FOREVER_LOGS}/api/v2/client`, { method: "POST", headers: { Authorization: `Bearer ${t}`, "Content-Type": "application/json" }, body: JSON.stringify({ query }) });
@@ -43,9 +41,7 @@ async function gql<T>(query: string): Promise<T> {
     res = await wfetch("https://www.warcraftlogs.com/api/v2/client", { method: "POST", headers: { Authorization: `Bearer ${t}`, "Content-Type": "application/json" }, body: JSON.stringify({ query }) });
     if (!res.ok) throw new Error(`Warcraft Logs Forever ${res.status}: ${why}`);
   }
-  const j = (await res.json()) as { data?: T & { rateLimitData?: { limitPerHour?: number; pointsSpentThisHour?: number; pointsResetIn?: number } }; errors?: { message: string }[] };
-  const rl = j.data?.rateLimitData;
-  if (rl) console.info(`[wcl-quota] spent ${rl.pointsSpentThisHour}/${rl.limitPerHour} points this hour, reset in ${rl.pointsResetIn}s`);
+  const j = (await res.json()) as { data?: T; errors?: { message: string }[] };
   if (!j.data) throw new Error(`Warcraft Logs Forever: ${j.errors?.[0]?.message ?? "no data"}`);
   return j.data;
 }
@@ -69,7 +65,7 @@ export async function getForeverZones(): Promise<ForeverZone[] | null> {
   }
 }
 
-export type ForeverRank = { name: string; amount: number; guild: string | null; server: string | null; region: string | null; ilvl: number | null };
+export type ForeverRank = { name: string; amount: number; guild: string | null; server: string | null; ilvl: number | null };
 
 /** The best parses of one spec on one Forever boss (top 20). Null when unreachable. */
 export async function getForeverTop(encounter: number, className: string, specName: string, metric: "dps" | "hps"): Promise<ForeverRank[] | null> {
@@ -79,9 +75,9 @@ export async function getForeverTop(encounter: number, className: string, specNa
     const d = await gql<{ worldData: { encounter: { characterRankings: unknown } } }>(
       `{ worldData { encounter(id: ${Math.trunc(encounter)}) { characterRankings(className: "${safe(className)}", specName: "${safe(wclSpecName(specName))}", metric: ${metric}) } } }`,
     );
-    const r = (d.worldData.encounter.characterRankings as { rankings?: { name?: string; amount?: number; guild?: { name?: string }; server?: { name?: string; region?: string }; bracketData?: number }[] } | null)?.rankings ?? [];
+    const r = (d.worldData.encounter.characterRankings as { rankings?: { name?: string; amount?: number; guild?: { name?: string }; server?: { name?: string }; bracketData?: number }[] } | null)?.rankings ?? [];
     cacheLife({ stale: 600, revalidate: 6 * 3600, expire: 24 * 3600 });
-    return r.slice(0, 20).flatMap((x) => (x.name && typeof x.amount === "number" ? [{ name: x.name, amount: Math.round(x.amount), guild: x.guild?.name ?? null, server: x.server?.name ?? null, region: x.server?.region?.toLowerCase() ?? null, ilvl: typeof x.bracketData === "number" ? x.bracketData : null }] : []));
+    return r.slice(0, 20).flatMap((x) => (x.name && typeof x.amount === "number" ? [{ name: x.name, amount: Math.round(x.amount), guild: x.guild?.name ?? null, server: x.server?.name ?? null, ilvl: typeof x.bracketData === "number" ? x.bracketData : null }] : []));
   } catch (e) {
     console.error(e);
     cacheLife("minutes");

@@ -48,11 +48,12 @@ export async function createDraftRoom(form: FormData): Promise<void> {
 export async function draftMove(room: string, action: Action | JoinAction): Promise<MoveResult> {
   const c = await currentUser();
   if (!c) return { ok: false, error: "signin", view: null };
-  const types = ["join", "joinTeam", "map", "civBan", "pick", "snipe", "report"];
+  const types = ["join", "joinTeam", "map", "civBan", "pick2", "snipe", "report"];
   if (!action || !types.includes(action.type)) return { ok: false, error: "action", view: null };
   // Only the fields each move uses go on: nothing else from the browser reaches the state.
   const clean: Action | JoinAction =
-    action.type === "report" ? { type: "report", winner: action.winner === 1 ? 1 : 0 }
+    action.type === "pick2" ? { type: "pick2", values: (Array.isArray(action.values) ? action.values : []).slice(0, 4).map(String) }
+    : action.type === "report" ? { type: "report", winner: action.winner === 1 ? 1 : 0 }
     : action.type === "join" ? { type: "join", profile: await chosenProfile(c.db, c.user.id, action.profile), teamName: String(action.teamName ?? "").slice(0, 60) }
     : action.type === "joinTeam" ? { type: "joinTeam", side: action.side === 1 ? 1 : 0, profile: await chosenProfile(c.db, c.user.id, action.profile) }
     : { type: action.type, value: String(action.value ?? "").slice(0, 40) };
