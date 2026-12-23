@@ -3214,6 +3214,7 @@
     "seeVideos": "Toutes les vidéos"
   },
   "Aoe4Preview": {
+    "shownOfItems": "{shown} sur {total}",
     "showMore": "Voir plus",
     "shownOf": "{shown} parties sur {total}",
     "mapLink": "Carte {map}",

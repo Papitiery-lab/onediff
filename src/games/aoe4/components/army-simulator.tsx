@@ -16,6 +16,7 @@ type Row = { baseId: string; count: number; key: number };
 type Army = { civ: string; age: number; stance: Stance; forge: number; rows: Row[] };
 
 type Props = {
+  /** The units of the two starting civs; others come from /api/aoe4/unites-simulateur when a civ is picked. */
   units: ToolUnit[];
   civs: SimCiv[];
   ageLabels: string[];
@@ -38,11 +39,13 @@ function remap(army: Army, units: ToolUnit[], civ: string, age: number): Army {
   return { ...army, civ, age, rows };
 }
 
-function ArmyPanel({ side, army, onChange, units, civs, ageLabels }: {
+function ArmyPanel({ side, army, onChange, units, load, civs, ageLabels }: {
   side: "a" | "b";
   army: Army;
   onChange: (a: Army) => void;
   units: ToolUnit[];
+  /** Makes sure the units of a civ are loaded and returns the whole pool. */
+  load: (civ: string) => Promise<ToolUnit[]>;
   civs: SimCiv[];
   ageLabels: string[];
 }) {
@@ -61,7 +64,10 @@ function ArmyPanel({ side, army, onChange, units, civs, ageLabels }: {
       </div>
       <label className="block space-y-1 text-sm">
         <span className="text-muted-foreground">{t("civilization")}</span>
-        <select value={army.civ} onChange={(e) => onChange(remap(army, units, e.target.value, army.age))} className={cn(field, "w-full")}>
+        <select value={army.civ} onChange={async (e) => {
+            const civ = e.target.value;
+            onChange(remap(army, await load(civ), civ, army.age));
+          }} className={cn(field, "w-full")}>
           {civs.map((c) => (
             <option key={c.code} value={c.code}>{c.label}</option>
           ))}
@@ -438,8 +444,23 @@ function RaidCost({ raiders }: { raiders: ToolUnit[] }) {
 
 const countOf = (r: BattleResult, side: "a" | "b", group: number) => r.units.filter((u) => u.side === side && u.group === group).length;
 
-export function ArmySimulator({ units, civs, ageLabels, initial }: Props) {
+export function ArmySimulator({ units: firstUnits, civs, ageLabels, initial }: Props) {
   const t = useTranslations("Aoe4ArmySim");
+  const [units, setUnits] = useState(firstUnits);
+  const loaded = useRef(new Set([initial.a.civ, initial.b.civ]));
+  const load = async (civ: string): Promise<ToolUnit[]> => {
+    if (loaded.current.has(civ)) return units;
+    try {
+      const more = (await (await fetch(`/api/aoe4/unites-simulateur?civ=${civ}`)).json()) as ToolUnit[];
+      const have = new Set(units.map((u) => u.id));
+      const next = [...units, ...more.filter((u) => !have.has(u.id))];
+      loaded.current.add(civ);
+      setUnits(next);
+      return next;
+    } catch {
+      return units;
+    }
+  };
   const lang = useLocale();
   const [a, setA] = useState(initial.a);
   const [b, setB] = useState(initial.b);
@@ -481,7 +502,7 @@ export function ArmySimulator({ units, civs, ageLabels, initial }: Props) {
   return (
     <div className="space-y-5">
       <div className="grid gap-4 lg:grid-cols-[1fr_auto_1fr]">
-        <ArmyPanel side="a" army={a} onChange={setA} units={units} civs={civs} ageLabels={ageLabels} />
+        <ArmyPanel side="a" army={a} onChange={setA} units={units} load={load} civs={civs} ageLabels={ageLabels} />
         <div className="flex flex-col items-stretch justify-center gap-3 lg:w-56">
           <div className="grid size-12 place-items-center self-center rounded-full border border-border bg-card font-pixel text-xs">VS</div>
           <label className="space-y-1 text-sm">
@@ -498,7 +519,7 @@ export function ArmySimulator({ units, civs, ageLabels, initial }: Props) {
           </div>
           <p className="text-center text-xs text-muted-foreground">{t("eachArmy")}</p>
         </div>
-        <ArmyPanel side="b" army={b} onChange={setB} units={units} civs={civs} ageLabels={ageLabels} />
+        <ArmyPanel side="b" army={b} onChange={setB} units={units} load={load} civs={civs} ageLabels={ageLabels} />
       </div>
       {!ready && <p className="text-sm text-muted-foreground">{t("needUnits")}</p>}
       <TimeToKill a={resolve(a).map((g) => g.unit)} b={resolve(b).map((g) => g.unit)} forgeA={a.forge} forgeB={b.forge} />

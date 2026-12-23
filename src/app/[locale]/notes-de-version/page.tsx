@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { seoMetadata } from "@/core/site/seo";
+import { Link } from "@/i18n/navigation";
 import { NOTES } from "@/core/release-notes/notes";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -9,8 +10,10 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /** Release notes: one card per important merge, written for players (data in src/core/release-notes/notes.ts). */
-export default async function Page({ params }: PageProps<"/[locale]/notes-de-version">) {
-  const { locale } = await params;
+export default async function Page({ params, searchParams }: PageProps<"/[locale]/notes-de-version">) {
+  const [{ locale }, sp] = await Promise.all([params, searchParams]);
+  // The 10 latest, then "Show more" adds 10 (the page weighed 0.8 MB, audit 23/12).
+  const shown = Math.min(Math.max(Math.floor(Number(typeof sp.n === "string" ? sp.n : 10)) || 10, 10), NOTES.length);
   const lang = locale === "en" ? "en" : "fr";
   const fmt = new Intl.DateTimeFormat(locale, { dateStyle: "long" });
   return (
@@ -21,7 +24,7 @@ export default async function Page({ params }: PageProps<"/[locale]/notes-de-ver
         </h1>
         <p className="text-lg text-muted-foreground">{(await getTranslations("ReleaseNotes"))("intro")}</p>
       </header>
-      {NOTES.map((n) => (
+      {NOTES.slice(0, shown).map((n) => (
         <section key={n.date} className="space-y-4" aria-labelledby={`n-${n.date}`}>
           <div className="space-y-1">
             <time dateTime={n.date} className="text-sm font-medium text-muted-foreground">
@@ -44,6 +47,13 @@ export default async function Page({ params }: PageProps<"/[locale]/notes-de-ver
           ))}
         </section>
       ))}
+      {shown < NOTES.length && (
+        <p className="text-center">
+          <Link href={`/notes-de-version?n=${shown + 10}`} scroll={false} className="inline-flex min-h-11 items-center rounded-lg border border-border bg-card px-5 text-sm font-semibold hover:border-info">
+            {lang === "en" ? "Show more" : "Voir plus"}
+          </Link>
+        </p>
+      )}
     </article>
   );
 }

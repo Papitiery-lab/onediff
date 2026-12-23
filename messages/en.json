@@ -3214,6 +3214,7 @@
     "building": "Building"
   },
   "Aoe4Preview": {
+    "shownOfItems": "{shown} of {total}",
     "showMore": "Show more",
     "shownOf": "{shown} of {total} games",
     "mapLink": "Map {map}",
