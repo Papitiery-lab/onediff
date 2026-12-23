@@ -4,6 +4,7 @@ import { loadDungeonTips } from "@/games/wow/savoir";
 import { getSeason } from "@/games/wow/raiderio";
 import { tipNotes } from "@/games/wow/components/forever-tips-groups";
 import { KINDS } from "@/games/wow/savoir";
+import { seasonLabel } from "@/games/wow/season-label";
 
 /** What creators say about each dungeon of the current Mythic+ season, one fold per dungeon (the one picked in the filter opens). */
 export async function MplusDungeonTips({ picked }: { picked: string }) {
@@ -17,7 +18,7 @@ export async function MplusDungeonTips({ picked }: { picked: string }) {
     <section className="space-y-3" aria-labelledby="dg-tips">
       <div className="space-y-1">
         <h2 id="dg-tips" className="text-lg font-semibold">
-          {t("dungeonTipsMplusTitle", { season: season.name })}
+          {t("dungeonTipsMplusTitle", { season: seasonLabel(season.name, lang) })}
         </h2>
         <p className="max-w-prose text-sm text-muted-foreground">{t("dungeonTipsMplusIntro")}</p>
       </div>
