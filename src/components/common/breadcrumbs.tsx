@@ -63,14 +63,15 @@ export function Breadcrumbs() {
       <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
         {items.map((it, i) => (
           <li key={it.href} className="flex items-center gap-1.5">
-            {i > 0 && <span aria-hidden>›</span>}
             {i === items.length - 1 ? (
               <span aria-current="page" className="truncate font-medium text-foreground/80">{it.name}</span>
             ) : !hasPage(it.href) ? (
               <span>{it.name}</span>
             ) : (
-              <Link href={it.href} className="hover:text-foreground hover:underline">{it.name}</Link>
+              <Link href={it.href} className="crumb hover:text-foreground hover:underline">{it.name}</Link>
             )}
+            {/* The separator ends the item before it, so a wrapped line never starts with "›". */}
+            {i < items.length - 1 && <span aria-hidden>›</span>}
           </li>
         ))}
       </ol>
