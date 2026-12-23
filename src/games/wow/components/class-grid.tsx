@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { useLocale } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { CLASSES, CLASS_SPECS, classLabel } from "@/games/wow/classes";
+import { CLASSES, CLASS_SPECS, classLabel, specLabel } from "@/games/wow/classes";
 import { ClassIcon } from "@/games/wow/components/class-icon";
 
 /** The 13 classes as cards, each with its specializations as tappable rows (icon and name), like the class grid of the sites players know. Two columns on a phone. */
@@ -22,7 +22,7 @@ export function ClassGrid({ href, intro }: { href: (cls: string, spec: string) =
                 <li key={spec}>
                   <Link href={href(cls, spec)} className="flex min-h-11 items-center gap-2 rounded-lg px-1.5 text-sm text-muted-foreground transition hover:bg-info/10 hover:text-foreground">
                     <Suspense fallback={<span className="size-6" />}><ClassIcon cls={cls} spec={spec} size={26} /></Suspense>
-                    <span className="truncate">{spec}</span>
+                    <span className="truncate">{specLabel(spec, lang)}</span>
                   </Link>
                 </li>
               ))}

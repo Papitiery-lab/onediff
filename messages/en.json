@@ -4720,7 +4720,11 @@
     "helpSpelling": "Check the spelling of the name, accents and Cyrillic letters included.",
     "helpLogin": "A character only shows up after logging in to the game since the latest expansion, or if it is level 10 or higher.",
     "helpPaste": "Paste its murlok.io, raider.io or Blizzard address: we read the region, realm and name for you.",
-    "similarTitle": "Characters with a similar name"
+    "similarTitle": "Characters with a similar name",
+    "consumablesNone": "Not enough readable Warcraft Logs fights for this specialization: its consumables aren't shown rather than guessed.",
+    "stamp": "{season} · data from {date}",
+    "stampDate": "Data from {date}",
+    "pvpSeason": "PvP season {n}"
   },
   "PokemonArena": {
     "builderTeam": "My team from the builder",

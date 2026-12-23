@@ -1,7 +1,9 @@
+import { classLabel, specLabel } from "@/games/wow/classes";
+import { DataStamp } from "@/games/wow/components/data-stamp";
 import { Suspense } from "react";
 import { autoSeo } from "@/core/site/seo";
 import { GameDayTip, CreatorOpinions } from "@/core/tips/creator-tips";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { EmptyState } from "@/components/common/empty-state";
 import { Link } from "@/i18n/navigation";
 import { getSeason, getSpecUsage, type Comp, type SpecUse } from "@/games/wow/raiderio";
@@ -46,7 +48,7 @@ async function Comps({ comps }: { comps: Comp[] }) {
 }
 
 async function Tiers({ searchParams }: { searchParams: SP }) {
-  const [t, season, sp] = await Promise.all([getTranslations("Wow"), getSeason(), searchParams]);
+  const [t, season, sp, lang] = await Promise.all([getTranslations("Wow"), getSeason(), searchParams, getLocale()]);
   const raw = sp.donjon;
   const wanted = (Array.isArray(raw) ? raw[0] : raw) ?? "";
   const dungeon = season?.dungeons.find((d) => d.slug === wanted);
@@ -63,6 +65,7 @@ async function Tiers({ searchParams }: { searchParams: SP }) {
           ))}
         </div>
       )}
+      <DataStamp season={season?.name ?? ""} at={data.at} />
       <p className="text-sm text-muted-foreground">{dungeon ? t("tierBasisDungeon", { n: data.runs, dungeon: dungeon.name }) : t("tierBasis", { n: data.runs })}</p>
       <Comps comps={data.comps} />
       {(["tank", "healer", "dps"] as const).map((role) => {
@@ -83,7 +86,7 @@ async function Tiers({ searchParams }: { searchParams: SP }) {
                       {row.map((s) => (
                         <li key={s.cls + s.spec} className="flex items-center gap-2 rounded-lg border border-border bg-background/50 px-2.5 py-1.5 text-sm" style={{ borderLeft: `4px solid ${CLASS_COLOR[s.cls] ?? "#888"}` }}>
                           <Suspense fallback={null}><ClassIcon cls={s.cls} spec={s.spec} size={28} /></Suspense>
-                          <span className="font-semibold">{s.spec}</span> <span className="text-muted-foreground">{s.cls}</span>
+                          <span className="font-semibold">{specLabel(s.spec, lang)}</span> <span className="text-muted-foreground">{classLabel(s.cls, lang)}</span>
                           <span className="score ml-2 text-xs text-muted-foreground">{t("tierShare", { pct: Math.round(s.share * 100) })}</span>
                         </li>
                       ))}

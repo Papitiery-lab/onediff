@@ -3,7 +3,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Link } from "@/i18n/navigation";
 import { CreatorEntry } from "@/core/knowledge/creator-entry";
-import { CLASSES, CLASS_SPECS, classFromSlug, classSlug, specFromSlug, specSlug } from "@/games/wow/classes";
+import { CLASSES, CLASS_SPECS, classFromSlug, classLabel, specLabel, classSlug, specFromSlug, specSlug } from "@/games/wow/classes";
 import { FOREVER_CLASSES, foreverIconSpec, foreverSpecName, foreverSpecs } from "@/games/wow/forever-classes";
 import { ClassIcon } from "@/games/wow/components/class-icon";
 import { CLASS_COLOR } from "@/games/wow/components/pvp-tiers";
@@ -208,7 +208,7 @@ export async function SavoirTopicList({ version, topic, title, intro, searchPara
           </h2>
           <ul className="grid gap-2.5 md:grid-cols-2">
             {list.slice(0, FIRST * 2).map((r, i) => (
-              <CreatorEntry key={`${r.v}-${i}`} e={{ kind: r.k, title: r.cls ? `${r.sp ? `${version === "forever" ? foreverSpecName(r.sp) : r.sp} ` : ""}${r.cls} · ${lang === "en" ? (r.te ?? r.t) : r.t}` : lang === "en" ? (r.te ?? r.t) : r.t, steps: lang === "en" ? (r.se ?? r.s) : r.s, text: lang === "en" ? r.e : r.f, video: r.v, uncertain: Boolean(r.u), test: Boolean(r.ptr), notes: version === "forever" ? tipNotes(r, lang, t, topic === "economy") : undefined }} />
+              <CreatorEntry key={`${r.v}-${i}`} e={{ kind: r.k, title: r.cls ? `${r.sp ? `${version === "forever" ? foreverSpecName(r.sp) : specLabel(r.sp, lang)} ` : ""}${classLabel(r.cls, lang)} · ${lang === "en" ? (r.te ?? r.t) : r.t}` : lang === "en" ? (r.te ?? r.t) : r.t, steps: lang === "en" ? (r.se ?? r.s) : r.s, text: lang === "en" ? r.e : r.f, video: r.v, uncertain: Boolean(r.u), test: Boolean(r.ptr), notes: version === "forever" ? tipNotes(r, lang, t, topic === "economy") : undefined }} />
             ))}
           </ul>
           {list.length > FIRST * 2 && (
@@ -216,7 +216,7 @@ export async function SavoirTopicList({ version, topic, title, intro, searchPara
               <summary className="cursor-pointer text-sm font-medium text-brand-text hover:underline">{t("showMore", { n: list.length - FIRST * 2 })}</summary>
               <ul className="mt-2.5 grid gap-2.5 md:grid-cols-2">
                 {list.slice(FIRST * 2).map((r, i) => (
-                  <CreatorEntry key={`${r.v}-m${i}`} e={{ kind: r.k, title: r.cls ? `${r.sp ? `${version === "forever" ? foreverSpecName(r.sp) : r.sp} ` : ""}${r.cls} · ${lang === "en" ? (r.te ?? r.t) : r.t}` : lang === "en" ? (r.te ?? r.t) : r.t, steps: lang === "en" ? (r.se ?? r.s) : r.s, text: lang === "en" ? r.e : r.f, video: r.v, uncertain: Boolean(r.u), test: Boolean(r.ptr), notes: version === "forever" ? tipNotes(r, lang, t, topic === "economy") : undefined }} />
+                  <CreatorEntry key={`${r.v}-m${i}`} e={{ kind: r.k, title: r.cls ? `${r.sp ? `${version === "forever" ? foreverSpecName(r.sp) : specLabel(r.sp, lang)} ` : ""}${classLabel(r.cls, lang)} · ${lang === "en" ? (r.te ?? r.t) : r.t}` : lang === "en" ? (r.te ?? r.t) : r.t, steps: lang === "en" ? (r.se ?? r.s) : r.s, text: lang === "en" ? r.e : r.f, video: r.v, uncertain: Boolean(r.u), test: Boolean(r.ptr), notes: version === "forever" ? tipNotes(r, lang, t, topic === "economy") : undefined }} />
                 ))}
               </ul>
             </details>

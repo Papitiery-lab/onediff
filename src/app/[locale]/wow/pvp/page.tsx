@@ -10,6 +10,7 @@ import { ClassIcon } from "@/games/wow/components/class-icon";
 import { TopBuildView } from "@/games/wow/components/top-build-view";
 import { WowSources } from "@/games/wow/components/wow-parts";
 import { getPvpSpecLadder, getPvpSpecUsage } from "@/games/wow/pvp";
+import { DataStamp } from "@/games/wow/components/data-stamp";
 import { getPvpSpecBuild } from "@/games/wow/pvp-builds";
 
 export async function generateMetadata() {
@@ -167,6 +168,7 @@ async function Build({ bracket, cls, spec, lang }: { bracket: PvpBracketId; cls:
   if (!build) return <EmptyState>{t("pvpBuildsDown")}</EmptyState>;
   return (
     <>
+      <DataStamp season={build.season ? t("pvpSeason", { n: build.season }) : ""} at={build.at} />
       <p className="text-sm text-muted-foreground">{t("pvpBuildsBasis", { n: build.players })}</p>
       <TopBuildView stats={build.stats[lang === "fr" ? "fr" : "en"]} cls={cls} spec={spec} />
     </>

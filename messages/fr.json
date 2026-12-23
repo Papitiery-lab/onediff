@@ -4720,7 +4720,11 @@
     "helpSpelling": "Vérifie l'orthographe du pseudo, accents et lettres cyrilliques compris.",
     "helpLogin": "Un personnage n'apparaît qu'après s'être connecté en jeu depuis la dernière extension, ou s'il est de niveau 10 ou plus.",
     "helpPaste": "Colle directement son adresse murlok.io, raider.io ou Blizzard : on lit la région, le royaume et le pseudo pour toi.",
-    "similarTitle": "Personnages au pseudo proche"
+    "similarTitle": "Personnages au pseudo proche",
+    "consumablesNone": "Pas assez de combats lisibles sur Warcraft Logs pour cette spécialisation : ses consommables ne sont pas affichés plutôt que d'être devinés.",
+    "stamp": "{season} · données du {date}",
+    "stampDate": "Données du {date}",
+    "pvpSeason": "Saison JcJ {n}"
   },
   "PokemonArena": {
     "builderTeam": "Mon équipe du constructeur",

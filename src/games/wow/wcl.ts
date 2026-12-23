@@ -61,14 +61,14 @@ export async function getClasses(): Promise<WclClass[] | null> {
 
 export type WclZone = { id: number; name: string; encounters: { id: number; name: string }[] };
 
-/** The zones of the newest expansion (raids and Mythic+ seasons), newest first. */
+/** The zones of the newest expansion (raids and Mythic+ seasons), newest first. Test-realm zones ("(PTR)") are left out: they are not on the live game. */
 export async function getZones(): Promise<WclZone[] | null> {
   "use cache: remote";
   try {
     const d = await gql<{ worldData: { expansions: { id: number; zones: WclZone[] }[] } }>("{ worldData { expansions { id zones { id name encounters { id name } } } } }");
     const latest = [...d.worldData.expansions].sort((a, b) => b.id - a.id)[0];
     cacheLife("days");
-    return [...(latest?.zones ?? [])].filter((z) => z.encounters.length > 0).sort((a, b) => b.id - a.id);
+    return [...(latest?.zones ?? [])].filter((z) => z.encounters.length > 0 && !/\bPTR\b|\btest\b/i.test(z.name)).sort((a, b) => b.id - a.id);
   } catch (e) {
     console.error(e);
     cacheLife("minutes");
