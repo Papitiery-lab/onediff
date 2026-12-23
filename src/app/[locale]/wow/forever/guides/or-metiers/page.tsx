@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import { ForeverGuideVideos } from "@/games/wow/components/forever-guide-videos";
 import { getTranslations } from "next-intl/server";
 import { autoSeo } from "@/core/site/seo";
 import { SavoirTopicList } from "@/games/wow/components/savoir-pages";
@@ -8,5 +10,12 @@ export async function generateMetadata() {
 
 export default async function Page({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const t = await getTranslations("WowAdvice");
-  return <SavoirTopicList version="forever" topic="economy" title={t("economyTitle")} intro={t("economyIntro")} searchParams={searchParams} />;
+  return (
+    <div className="space-y-10">
+      <SavoirTopicList version="forever" topic="economy" title={t("economyTitle")} intro={t("economyIntro")} searchParams={searchParams} />
+      <Suspense fallback={null}>
+        <ForeverGuideVideos topic="economy" limit={8} />
+      </Suspense>
+    </div>
+  );
 }

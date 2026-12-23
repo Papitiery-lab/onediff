@@ -5601,7 +5601,8 @@
     "levelByClass": "Monter ta classe",
     "levelClassCount": "{n, plural, =0 {Pas encore de conseil} one {# conseil} other {# conseils}}",
     "bossTile": "Boss de raid",
-    "bossTileDesc": "Capacités et correctifs, boss par boss."
+    "bossTileDesc": "Capacités et correctifs, boss par boss.",
+    "videosHeading": "Vidéos pour aller plus loin"
   },
   "WowAh": {
     "title": "Hôtel des ventes WoW Forever",

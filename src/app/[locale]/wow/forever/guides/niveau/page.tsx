@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import { ForeverGuideVideos } from "@/games/wow/components/forever-guide-videos";
 import { getTranslations } from "next-intl/server";
 import { autoSeo } from "@/core/site/seo";
 import { LevelingGuide } from "@/games/wow/components/savoir-pages";
@@ -8,5 +10,12 @@ export async function generateMetadata() {
 
 export default async function Page({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const t = await getTranslations("WowAdvice");
-  return <LevelingGuide version="forever" title={t("levelingTitle")} intro={t("levelingIntro")} searchParams={searchParams} />;
+  return (
+    <div className="space-y-10">
+      <LevelingGuide version="forever" title={t("levelingTitle")} intro={t("levelingIntro")} searchParams={searchParams} />
+      <Suspense fallback={null}>
+        <ForeverGuideVideos topic="leveling" limit={8} />
+      </Suspense>
+    </div>
+  );
 }

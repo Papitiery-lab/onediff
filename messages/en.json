@@ -5601,7 +5601,8 @@
     "levelByClass": "Level your class",
     "levelClassCount": "{n, plural, =0 {No tip yet} one {# tip} other {# tips}}",
     "bossTile": "Raid bosses",
-    "bossTileDesc": "Abilities and hotfixes, boss by boss."
+    "bossTileDesc": "Abilities and hotfixes, boss by boss.",
+    "videosHeading": "Videos to go further"
   },
   "WowAh": {
     "title": "WoW Forever auction house",

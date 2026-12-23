@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { autoSeo } from "@/core/site/seo";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { ForeverVideos } from "@/games/wow/components/forever-videos";
+import { ForeverGuideVideos } from "@/games/wow/components/forever-guide-videos";
 
 export async function generateMetadata() {
   return autoSeo("/wow/forever/guides", (await getTranslations("Wow"))("foreverSoonPve"));
@@ -31,7 +31,7 @@ export default async function Page() {
         ))}
       </ul>
       <Suspense fallback={<div className="h-48 animate-pulse rounded-xl bg-muted/60" />}>
-        <ForeverVideos topics={["dungeons", "raids"]} limit={8} />
+        <ForeverGuideVideos topic="pve" limit={8} />
       </Suspense>
       <Link href="/wow/forever/personnage" className="inline-block text-sm font-medium text-brand-text hover:underline">
         {t("foreverGoSheet")}

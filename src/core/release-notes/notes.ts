@@ -47,6 +47,7 @@ export const NOTES: ReleaseNote[] = [
         items: [
           b("Tier list de raid Forever, boss par boss, d'après les meilleurs parses de Warcraft Logs.", "Forever raid tier list, boss by boss, from Warcraft Logs' best parses."),
           b("Guides de niveau, donjons, or et JcJ : filtre par classe avec icônes, conseils rangés par type.", "Leveling, dungeons, gold and PvP guides: class filter with icons, tips sorted by type."),
+          b("WoW Forever : vidéos de guides choisies à la main (montée en niveau, raids et boss, métiers et or, PvP), dans la langue de la page d'abord.", "WoW Forever: hand-picked guide videos (leveling, raids and bosses, professions and gold, PvP), in the page language first."),
           b("Guide des boss de raid : Barrow Deeps, toutes les fiches, boss secret compris, avec capacités, dernier correctif et source.", "Raid boss guide: Barrow Deeps, every sheet, secret boss included, with abilities, last hotfix and source."),
           b("Montée en niveau refaite : trois étapes (démarrer, quêtes et donjons, or et montures) puis une carte par classe ; pages de classe avec filtre par sujet.", "Leveling reworked: three steps (getting started, quests and dungeons, gold and mounts) then one card per class; class pages with a topic filter."),
           b("Seules les 9 classes de Forever apparaissent, avec leurs vraies spécialisations (Combat chez le voleur, Maîtrise des bêtes chez le chasseur).", "Only Forever's 9 classes show, with their real specializations (Combat for the rogue, Beast Mastery for the hunter)."),
