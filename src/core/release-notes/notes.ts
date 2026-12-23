@@ -43,6 +43,13 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("WoW", "WoW"),
+        items: [
+          b("Tier list JcJ : le filtre de cote ne propose que des paliers qui changent vraiment la liste.", "PvP tier list: the rating filter only offers floors that really change the list."),
+          b("Hôtel des ventes Forever : les catégories (armes, armures, recettes, sacs) fouillent plus d'objets, et les objets sans fiche Forever affichent leur nom.", "Forever auction house: categories (weapons, armor, recipes, bags) search more items, and items without a Forever entry show their name."),
+        ],
+      },
+      {
         title: b("WoW Forever", "WoW Forever"),
         items: [
           b("Hôtel des ventes : des noms clairs (Alliance, Horde, Blackwater) à la place des numéros, un filtre par catégorie comme en jeu, et la recherche par nom d'objet.", "Auction house: clear names (Alliance, Horde, Blackwater) instead of numbers, a category filter like in game, and search by item name."),
