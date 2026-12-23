@@ -1,0 +1,358 @@
+{
+ "0": {
+  "t": "Warsong Gulch: your flag must be at your base to score"
+ },
+ "1": {
+  "t": "Warsong Gulch: what makes you drop the flag"
+ },
+ "2": {
+  "t": "Warsong Gulch: split the team into three roles",
+  "s": [
+   "Leave 2 or 3 players defending in the flag room",
+   "Send 3 players to take the flag: a carrier and one or two escorts, with a healer if possible",
+   "Place everyone else in the middle to open the road for your carrier and catch the enemy one",
+   "Leave through the tunnel, it is the fastest; if it is blocked, take the ramp, the graveyard or the side",
+   "Bring the flag back through the middle, protected by your team"
+  ]
+ },
+ "3": {
+  "t": "Warsong Gulch: unlocking a game where both flags are taken",
+  "s": [
+   "Keep your carrier alive, hidden near your base",
+   "Send most players after the enemy carrier",
+   "Kill their healers first: without heals, they fall quickly",
+   "Click your dropped flag to return it to base, then score"
+  ]
+ },
+ "4": {
+  "t": "Warsong Gulch: using the buffs on the ground well"
+ },
+ "5": {
+  "t": "Warsong Gulch: trapping the flag on defense"
+ },
+ "6": {
+  "t": "Warsong Gulch: who carries the flag, who defends"
+ },
+ "7": {
+  "t": "Warsong Gulch: a group composition that works",
+  "s": [
+   "Take 2 or 3 healers among Priest, Paladin, Druid and Shaman",
+   "Add a main carrier: Feral Druid or Warrior",
+   "Keep a stealthed player and a Hunter for defense",
+   "Complete with damage for the middle: Mage, Warlock, Shaman, Warrior"
+  ]
+ },
+ "8": {
+  "t": "Arathi: only bases give points"
+ },
+ "9": {
+  "t": "Arathi: defend on the flag"
+ },
+ "10": {
+  "t": "Arathi: the 5-5-5 opening",
+  "s": [
+   "Have a single player take your starting base (stable or farm) as you leave",
+   "Send 5 players to the lumber mill, 5 to the blacksmith and 5 to the gold mine",
+   "Put a healer, a stealthed player or scout, and damage with control in each group",
+   "If you hold 4 bases early, stop attacking and defend"
+  ]
+ },
+ "11": {
+  "t": "Arathi: winning with three bases",
+  "s": [
+   "Hold your starting base, the blacksmith and only one of the other two: lumber mill or mine",
+   "Do not go for the fourth if it empties a base",
+   "Keep a few mobile players near the middle to help quickly",
+   "Do not chase the enemies toward their start",
+   "Near 2,000 points, everyone stays on the flags"
+  ]
+ },
+ "12": {
+  "t": "Arathi: the blacksmith is the key base"
+ },
+ "13": {
+  "t": "Arathi: coming back when you are losing",
+  "s": [
+   "Do not each leave for a different base",
+   "Open the map (M) and find the least guarded base, often the gold mine",
+   "Attack it all together",
+   "Send one or two stealthed players to their starting base to draw defenders",
+   "Fake an attack on a base, then take the one they just left",
+   "If the gap is very large, aim for four bases"
+  ]
+ },
+ "14": {
+  "t": "Arathi: useful class tools"
+ },
+ "15": {
+  "t": "Honor and rank points are two different things"
+ },
+ "16": {
+  "t": "PvP gear: from blue to epic",
+  "s": [
+   "From level 55, buy the blue set with honor and marks, no rank required",
+   "Keep Warsong Gulch marks for legs, gloves and bracers",
+   "Keep Arathi marks for chest, shoulders and belt",
+   "At rank 8, upgrade bracers and belt; at rank 9, boots; at rank 10, gloves",
+   "At rank 12, legs and shoulders; at rank 13, chest and head",
+   "At rank 14, take the epic weapons"
+  ]
+ },
+ "17": {
+  "t": "Rank points: play the battleground of the week"
+ },
+ "18": {
+  "t": "Alterac Valley gives no rank points"
+ },
+ "19": {
+  "t": "Weekly PvP quest: catch up on the old ones"
+ },
+ "20": {
+  "t": "You can start ranking late"
+ },
+ "21": {
+  "t": "Choosing your healer in a battleground"
+ },
+ "22": {
+  "t": "Healer: dispel your controlled warrior first"
+ },
+ "23": {
+  "t": "Dispel the enemy's Free Action Potion"
+ },
+ "24": {
+  "t": "Retribution Paladin: seal-swapping version",
+  "s": [
+   "In Retribution, take the damage talents, Unsealed Wrath (seal copies) and Repentance",
+   "In Protection, take the 3% hit",
+   "In Holy, take the 10% Strength, the seal and judgement improvement, then the mana reduction",
+   "Reach 5% hit in total before any other stat"
+  ]
+ },
+ "25": {
+  "t": "Shock Paladin: immediate damage",
+  "s": [
+   "Keep the same Retribution part, but without Unsealed Wrath",
+   "Go down the Holy tree to Holy Shock",
+   "Pick up hit and Divine Favor on the way",
+   "Add spell power on your gear"
+  ]
+ },
+ "26": {
+  "t": "Paladin: swapping seals for the big hit",
+  "s": [
+   "Activate Seal of Command",
+   "Use Judgement and Holy Strike as soon as they are ready",
+   "Carry three auto-attacks to get three copies",
+   "Switch to Seal of Righteousness and carry a single attack: the three copies go off together",
+   "Go back to Seal of Command and start again"
+  ]
+ },
+ "27": {
+  "t": "Paladin: damage priority order"
+ },
+ "28": {
+  "t": "Shock Paladin: killing during the stun",
+  "s": [
+   "Activate Seal of Command before entering",
+   "Stun with Hammer of Justice",
+   "Cast auto-attack, Judgement and Holy Strike at the same time: Judgement is off the global cooldown",
+   "Cast Divine Favor then Holy Shock, the critical hit is guaranteed",
+   "Finish with Hammer of Wrath as soon as the target is low enough"
+  ]
+ },
+ "29": {
+  "t": "PvP Paladin: gear and stats",
+  "s": [
+   "Reach 5% hit first",
+   "Take the PvP gear from the vendor, then upgrade it to epic with your rank",
+   "Complete with Alterac reputation, including the weapon The Unstoppable Force",
+   "Wear the PvP trinket, even as a Human",
+   "Then look for Strength, Intellect, spell power and Stamina"
+  ]
+ },
+ "30": {
+  "t": "PvP Paladin: enchants",
+  "s": [
+   "Cloak: +5 Agility",
+   "Chest: +4 to all stats",
+   "Wrists: +16 spell power",
+   "Hands: +15 Strength",
+   "Feet: +7 Agility",
+   "Weapon: Spell Blasting, or Crusader if it is too expensive"
+  ]
+ },
+ "31": {
+  "t": "Engineering: the best profession for PvP"
+ },
+ "32": {
+  "t": "Reckoning Paladin: Blessing of Sacrifice charges your hits"
+ },
+ "33": {
+  "t": "Reckoning Paladin: unloading on one target",
+  "s": [
+   "Place Blessing of Sacrifice on an ally who is being hit",
+   "Let the Reckoning charges build up (4 at most)",
+   "Switch to Seal of Righteousness, the best seal for this according to the author",
+   "Stun the target and hit to release everything"
+  ]
+ },
+ "34": {
+  "t": "Destruction Warlock: the damage rotation",
+  "s": [
+   "Apply Curse of the Elements",
+   "Apply Immolate",
+   "Cast Incinerate",
+   "Before Incinerate lands, cast Shadow Burn to raise your Fire damage by 20%",
+   "Follow with Conflagrate, which raises your Shadow damage by 20%"
+  ]
+ },
+ "35": {
+  "t": "Rogue: controlling is better than killing"
+ },
+ "36": {
+  "t": "Rogue: opener to kill fast",
+  "s": [
+   "Open with Cheap Shot",
+   "Follow with Ghostly Strike and Garrote",
+   "Place a full Deadly Poison",
+   "Cast Premeditation, Shank, then Death Mark",
+   "Put out as much damage as possible: Death Mark explodes near the end of the stun"
+  ]
+ },
+ "37": {
+  "t": "Rogue: think before using Death Mark"
+ },
+ "38": {
+  "t": "Countering a flag-carrying Druid as a Rogue",
+  "s": [
+   "Put Wound Poison, which reduces healing, in the main hand",
+   "Put Crippling Poison, which slows, in the off hand",
+   "Keep a second weapon with Wound Poison to stack faster",
+   "Stack the charges before they cast Frenzied Regeneration"
+  ]
+ },
+ "39": {
+  "t": "Rogue: gear to carry the flag",
+  "s": [
+   "Mostly wear PvP pieces for Stamina",
+   "Accept a weaker weapon if it gives Stamina",
+   "Take the Arena Grandmaster trinket (Gurubashi Arena, 12 chest trinkets to collect): its absorb exceeds 1,000 damage",
+   "Plan for a Free Action Potion"
+  ]
+ },
+ "40": {
+  "t": "Gnomish Poultryizer: taking a caster out of the fight"
+ },
+ "41": {
+  "t": "Battlegrounds: experience comes from the marks"
+ },
+ "42": {
+  "t": "Hand in your marks at the start of the next bracket"
+ },
+ "43": {
+  "t": "Levels 40 to 49: keep your marks until 50",
+  "s": [
+   "At 39, hand in your marks only if you plan to play a lot between 40 and 49",
+   "Between 40 and 49, hand in none: they no longer give experience",
+   "Still do the one-time quests: four bases in Arathi (3,900) and a win at Stormspike (4,550)",
+   "Arrive at 50 with 30 Warsong Gulch marks and 30 Arathi marks",
+   "Hand everything in at level 50"
+  ]
+ },
+ "44": {
+  "t": "Level 20: the first win in Arathi",
+  "s": [
+   "Take the quest \"The Battle for Arathi Basin\" before entering: Refuge Pointe (Alliance) or Hammerfall (Horde)",
+   "Attack the four requested bases when they belong to the enemy: mine, lumber mill, blacksmith, and farm (Alliance) or stable (Horde)",
+   "Win the game to get three marks",
+   "Hand in your marks and the quest"
+  ]
+ },
+ "45": {
+  "t": "Level 30: a win at the Stormspike Islands",
+  "s": [
+   "Take the quest \"The Battle for the Stormspike Islands\" in the Barrens",
+   "Win a game",
+   "Hand in the quest (3,000 points) and your three marks (1,500 points)",
+   "After that, come back only for fun or reputation"
+  ]
+ },
+ "46": {
+  "t": "Stormspike Islands: a base before the flag"
+ },
+ "47": {
+  "t": "More health: a single stun is no longer enough"
+ },
+ "48": {
+  "t": "Retribution Paladin: the burst in five steps",
+  "s": [
+   "Hit with Seal of Command up to three copies; they last 15 seconds",
+   "Stun for 6 seconds with Hammer of Justice, without having used Judgement before",
+   "Cast Judgement: its base damage doubles on a stunned target; add Swift Judgement if you have it",
+   "Switch to Seal of Righteousness and use Holy Strike to release the three copies",
+   "Under 20% health, finish with Hammer of Wrath at 30 yards"
+  ]
+ },
+ "49": {
+  "t": "Your target uses their trinket: stop your burst"
+ },
+ "50": {
+  "t": "Paladin: Divine Shield early, Lay on Hands after"
+ },
+ "51": {
+  "t": "Potions against controls: which one and when"
+ },
+ "52": {
+  "t": "Take the new PvP trinket at rank 2"
+ },
+ "53": {
+  "t": "Paladin against Warlock",
+  "s": [
+   "Attack them when they are alone",
+   "Keep Blessing of Freedom for their slows",
+   "Keep your stun to interrupt the cast of Fear or Seduction",
+   "Stun, burst, then finish with Hammer of Wrath if they run"
+  ]
+ },
+ "54": {
+  "t": "Paladin against Mage",
+  "s": [
+   "Wait for them to use Blink",
+   "Stun them right after",
+   "If they go into Ice Block, switch target immediately"
+  ]
+ },
+ "55": {
+  "t": "Paladin against Rogue",
+  "s": [
+   "Remove their poisons with Cleanse",
+   "When they cast Evasion, stop hitting",
+   "Use that moment to heal yourself",
+   "Resume the attack when Evasion ends"
+  ]
+ },
+ "56": {
+  "t": "Paladin against Druid or Shaman",
+  "s": [
+   "Against a Druid, use Hammer of Justice: shapeshifting removes slows and roots, not the stun according to the tooltip",
+   "If they are already fleeing in cat form, let them go",
+   "Against a Shaman, do not count on Blessing of Freedom: Purge removes it",
+   "Use the hammer to get close to them then"
+  ]
+ },
+ "57": {
+  "t": "Lone Paladin: the fights to refuse"
+ },
+ "58": {
+  "t": "Retribution Paladin: talent points in PvP",
+  "s": [
+   "Battleground: 20 points in Protection and 31 in Retribution",
+   "You get Swift Judgement, a longer Blessing of Freedom, Templar's Bulwark and a hammer every 45 seconds",
+   "Duel or open world: 9 in Holy, 11 in Protection and 31 in Retribution",
+   "You get more Strength, better seals and hit, but less defense"
+  ]
+ },
+ "59": {
+  "t": "Paladin: bodyguard in battlegrounds"
+ }
+}
