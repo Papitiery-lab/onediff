@@ -28,15 +28,15 @@ export const CAMP_LABEL: Record<Camp, Bi> = {
   neutral: { fr: "Neutre", en: "Neutral" },
 };
 export const CAMP_CITIES: Record<Camp, Bi> = {
-  alliance: { fr: "Hurlevent, Forgefer, Darnassus", en: "Stormwind, Ironforge, Darnassus" },
-  horde: { fr: "Orgrimmar, Les Pitons du Tonnerre, Fossoyeuse", en: "Orgrimmar, Thunder Bluff, Undercity" },
-  neutral: { fr: "Baie-du-Butin, Gadgetzan, Everlook (ouvert aux deux camps)", en: "Booty Bay, Gadgetzan, Everlook (open to both factions)" },
+  alliance: { fr: "Hurlevent · Forgefer · Darnassus", en: "Stormwind · Ironforge · Darnassus" },
+  horde: { fr: "Orgrimmar · Pitons du Tonnerre · Fossoyeuse", en: "Orgrimmar · Thunder Bluff · Undercity" },
+  neutral: { fr: "Baie-du-Butin · Gadgetzan · Everlook", en: "Booty Bay · Gadgetzan · Everlook" },
 };
 export const MODE_LABEL: Record<Mode, Bi> = {
   normal: { fr: "Normal", en: "Normal" },
-  pvp: { fr: "JcJ", en: "PvP" },
+  pvp: { fr: "PvP", en: "PvP" },
   rp: { fr: "Jeu de rôle", en: "Roleplay" },
-  rppvp: { fr: "Jeu de rôle JcJ", en: "Roleplay PvP" },
+  rppvp: { fr: "Jeu de rôle PvP", en: "Roleplay PvP" },
 };
 
 /** What the page needs to know about an item to file it. inv = Blizzard inventory type ("HEAD", "ROBE"…), "" when none. */

@@ -24,6 +24,7 @@ import {
   type SortKey,
 } from "@/games/wow/forever-ah-model";
 import { getItemMetas } from "@/games/wow/forever-item-meta";
+import { AhRemember } from "@/games/wow/components/ah-remember";
 import { isRegion, type WowRegion } from "@/games/wow/model";
 
 const TEXT = {
@@ -54,8 +55,8 @@ type Params = { region: WowRegion; camp: Camp; mode: Mode; cat: string; sub: str
 function href(p: Params, patch: Partial<Params>): string {
   const q: Params = { ...p, ...patch };
   const u = new URLSearchParams();
-  if (q.camp !== "alliance") u.set("camp", q.camp);
-  if (q.mode !== "normal") u.set("mode", q.mode);
+  u.set("camp", q.camp);
+  u.set("mode", q.mode);
   if (q.cat) u.set("cat", q.cat);
   if (q.sub) u.set("sub", q.sub);
   if (q.slot) u.set("slot", q.slot);
@@ -87,8 +88,6 @@ export function Coins({ copper }: { copper: number }) {
     </span>
   );
 }
-
-const pill = (active: boolean) => `inline-flex min-h-11 shrink-0 items-center rounded-full border px-4 text-sm font-medium ${active ? "border-brand bg-brand/15 text-brand-text" : "border-border bg-card text-muted-foreground hover:border-brand"}`;
 
 function Tree({ p, counts, total, lang }: { p: Params; counts: Map<string, number>; total: number; lang: Lang }) {
   const row = (active: boolean, depth: 0 | 1) => `flex min-h-10 items-center justify-between gap-2 rounded-lg px-3 text-sm ${depth ? "pl-6" : ""} ${active ? "bg-brand/15 font-semibold text-brand-text" : "text-foreground hover:bg-muted/60"}`;
@@ -170,15 +169,16 @@ export async function ForeverAuctions({ searchParams }: { searchParams: Promise<
     <div className="space-y-5">
       <nav aria-label={TEXT.camp[lang]} className="flex flex-wrap gap-2">
         {CAMPS.map((c) => (
-          <Link key={c} href={href(p, { camp: c, n: PAGE })} className={pill(c === p.camp)} title={CAMP_CITIES[c][lang]}>
-            {CAMP_LABEL[c][lang]}
+          <Link key={c} href={href(p, { camp: c, n: PAGE })} className={`flex min-h-12 flex-col justify-center rounded-2xl border px-4 py-1.5 ${c === p.camp ? "border-brand bg-brand/15 text-brand-text" : "border-border bg-card text-muted-foreground hover:border-brand"}`}>
+            <span className="text-sm font-medium">{CAMP_LABEL[c][lang]}</span>
+            <span className="text-[11px] leading-tight opacity-80">{CAMP_CITIES[c][lang]}</span>
           </Link>
         ))}
       </nav>
-      <p className="-mt-3 text-xs text-muted-foreground">{CAMP_CITIES[p.camp][lang]}</p>
+      <AhRemember camp={p.camp} mode={p.mode} explicit={one(sp.camp) !== "" || one(sp.mode) !== ""} />
       <form action="/wow/forever/hotel-des-ventes" className="flex gap-2">
-        {p.camp !== "alliance" && <input type="hidden" name="camp" value={p.camp} />}
-        {p.mode !== "normal" && <input type="hidden" name="mode" value={p.mode} />}
+        <input type="hidden" name="camp" value={p.camp} />
+        <input type="hidden" name="mode" value={p.mode} />
         {p.cat && <input type="hidden" name="cat" value={p.cat} />}
         <input name="objet" defaultValue={p.objet} aria-label={t("lookup")} placeholder={t("lookup")} className="h-11 min-w-0 flex-1 rounded-xl border border-border bg-card px-3 text-sm focus:border-info focus:outline-none" />
         <button className="btn-press h-11 rounded-xl bg-brand px-4 text-sm font-bold text-on-brand">{t("search")}</button>
