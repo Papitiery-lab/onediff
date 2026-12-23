@@ -11,7 +11,6 @@ const RAW: CreatorChannel[] = [
   { id: "UCw1DsweY9b2AKGjV4kGJP1A", name: "LCK", lang: "en", category: "competition" },
   { id: "UCOFiUtKui6-x4T-J7_DgCag", name: "Caedrel", lang: "en" },
   { id: "UCcoZq8yFAAX7TtdRaHhJlZg", name: "Coach Curtis", lang: "en" },
-  { id: "UC8dFL-V-R34S-Appj1o7vWA", name: "Tolkin", lang: "en" },
   // Added 07/12 from Martin's subscriptions: guides, tier lists and patches.
   { id: "UCFl1mGlf5j0Qno1Kxnyv6FA", name: "Skill Capped Challenger LoL Guides", expect: "skillcapped", lang: "en" },
   { id: "UCLrwY-46wPor7pjCaDz2NgA", name: "Coach Kirei", lang: "en" },

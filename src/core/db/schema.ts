@@ -137,6 +137,15 @@ export const SCHEMA = [
     sub smallint NOT NULL,
     inv text NOT NULL DEFAULT ''
   )`,
+  // Name, quality and icon of the items shown on the auction house page, per language (read once, then kept).
+  `CREATE TABLE IF NOT EXISTS wow_item_label (
+    id integer NOT NULL,
+    lang text NOT NULL,
+    name text NOT NULL,
+    quality text NOT NULL DEFAULT 'COMMON',
+    icon text,
+    PRIMARY KEY (id, lang)
+  )`,
   // E-sport predictions (pronostics): one vote per user per match, for every game. pick = side (1 or 2)
   // of the match, pick_name = the player or team picked, kept to void the vote if the draw changes.
   `CREATE TABLE IF NOT EXISTS predictions (
@@ -337,4 +346,20 @@ export const SCHEMA = [
     saved_at timestamptz NOT NULL DEFAULT now()
   )`,
   `CREATE INDEX IF NOT EXISTS aoe4_custom_games_profiles ON aoe4_custom_games USING gin (profile_ids)`,
+  // AoE IV "My progress": the few figures kept of one finished game of one player (review facts, habits, style), computed
+  // once from the aoe4world summary. `version` is the version of the calculations: rows of an older one are read again.
+  `CREATE TABLE IF NOT EXISTS aoe4_game_reads (
+    profile_id bigint NOT NULL,
+    game_id bigint NOT NULL,
+    version integer NOT NULL,
+    data jsonb NOT NULL,
+    saved_at timestamptz NOT NULL DEFAULT now(),
+    PRIMARY KEY (profile_id, game_id)
+  )`,
+  // AoE IV masteries: a player's games per civilization at `as_of` ([[civ, count], …]), topped up with the games played since.
+  `CREATE TABLE IF NOT EXISTS aoe4_civ_counts (
+    profile_id bigint PRIMARY KEY,
+    as_of timestamptz NOT NULL,
+    counts jsonb NOT NULL
+  )`,
 ];

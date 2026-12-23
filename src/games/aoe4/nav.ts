@@ -52,7 +52,8 @@ export const AOE4_NAV: GameNav = {
       links: [
         { href: "/aoe4/apprendre", since: "2026-12-23", label: "learnAll", desc: "learnAllDesc" },
         { href: "/aoe4/patchs", label: "patches", desc: "patchesDesc" },
-        { href: "/aoe4/parcours", label: "paths", desc: "pathsDesc" },
+        // The advice library is what the paths by level point into: it lights this line, not the encyclopedia.
+        { href: "/aoe4/parcours", label: "paths", desc: "pathsDesc", match: ["/aoe4/encyclopedie/conseils"] },
         { href: "/aoe4/videos", label: "videos", desc: "videosDesc", match: ["/aoe4/regarder"] },
         // The tech tree is read from the encyclopedia (audit 23/12); its address stays.
         { href: "/aoe4/encyclopedie", label: "encyclopedia", desc: "encyclopediaDesc", match: ["/aoe4/outils/arbre"] },

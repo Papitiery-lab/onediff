@@ -6,6 +6,7 @@ import { Link } from "@/i18n/navigation";
 import type { Lang } from "@/i18n/format";
 import { getForeverGuild, getRaceNames } from "@/games/wow/blizzard";
 import { isRegion } from "@/games/wow/model";
+import { classLabel } from "@/games/wow/classes";
 import { ClassIcon } from "@/games/wow/components/class-icon";
 import { FavoriteButton } from "@/games/wow/components/favorites";
 import { ForeverRoster } from "@/games/wow/components/forever-roster";
@@ -51,6 +52,7 @@ async function GuildPage({ params }: { params: Promise<{ region: string; name: s
               level: m.level,
               rank: m.rank,
               cls: m.cls,
+              clsLabel: m.cls ? classLabel(m.cls, lang) : null,
               race: m.raceId ? races[m.raceId] : null,
               faction: m.faction ? m.faction.charAt(0) + m.faction.slice(1).toLowerCase() : null,
               gradeLabel: t("guildGrade", { n: m.rank }),
