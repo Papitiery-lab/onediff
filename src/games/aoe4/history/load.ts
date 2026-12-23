@@ -37,7 +37,8 @@ export async function loadHistory(accounts: number[], filter: HistoryFilter, pag
         return { account, games: pages.flat(), full: pages.some((p) => p.length === PER_PAGE) };
       }),
     ),
-    customOf(accounts),
+    // Ranked or quick games alone: no custom game in the list, and the game's own service is not worth up to 2 s.
+    filter.type === "rm" || filter.type === "qm" ? [] : customOf(accounts),
   ]);
   const games = mergeGames(lists);
   const more = lists.some((l) => l.full);
