@@ -1,3 +1,4 @@
+import { SectionTitle } from "@/components/common/section-title";
 import { PageBand } from "@/components/common/page-band";
 import { TierBlock, TierCard } from "@/components/common/tier-block";
 import { classLabel, specLabel } from "@/games/wow/classes";
@@ -27,7 +28,7 @@ async function Comps({ comps }: { comps: Comp[] }) {
   if (comps.length === 0) return null;
   return (
     <section className="space-y-3">
-      <h2 className="text-lg font-semibold">{t("compsTitle")}</h2>
+      <SectionTitle>{t("compsTitle")}</SectionTitle>
       <p className="text-sm text-muted-foreground">{t("compsIntro")}</p>
       <ol className="grid gap-2 sm:grid-cols-2">
         {comps.map((c, i) => (
@@ -58,6 +59,7 @@ async function Tiers({ searchParams }: { searchParams: SP }) {
   if (!data) return <EmptyState>{t("tierDown")}</EmptyState>;
   return (
     <div className="space-y-8">
+      <PageBand tone="wow" title={t("tierTitle")} text={t("tierIntro")} stats={[{ value: season?.name ?? "–", label: t("tierSeason") }, { value: String(data.runs), label: dungeon ? dungeon.name : t("tierRuns") }]} />
       {season && (
         <div className="flex flex-wrap gap-2">
           <Link href="/wow/mythique-plus/tier-list" className={chip(!dungeon)}>{t("allDungeons")}</Link>
@@ -67,13 +69,12 @@ async function Tiers({ searchParams }: { searchParams: SP }) {
         </div>
       )}
       <DataStamp season={season?.name ?? ""} at={data.at} />
-      <p className="text-sm text-muted-foreground">{dungeon ? t("tierBasisDungeon", { n: data.runs, dungeon: dungeon.name }) : t("tierBasis", { n: data.runs })}</p>
       <Comps comps={data.comps} />
       {(["tank", "healer", "dps"] as const).map((role) => {
         const list = data.specs.filter((s) => s.role === role);
         return (
           <section key={role} className="space-y-3">
-            <h2 className="text-lg font-semibold">{t(`tierRole_${role}` as "tierRole_tank")}</h2>
+            <SectionTitle>{t(`tierRole_${role}` as "tierRole_tank")}</SectionTitle>
             <div className="space-y-3">
               {(["S", "A", "B", "C"] as const).map((tier, ti) => {
                 const row = list.filter((s) => s.tier === tier);
@@ -106,8 +107,7 @@ export default async function Page({ searchParams }: PageProps<"/[locale]/wow/my
   const t = await getTranslations("Wow");
   return (
     <div className="space-y-6">
-      <PageBand tone="wow" title={t("tierTitle")} text={t("tierIntro")} />
-      <Suspense fallback={<div className="h-64 animate-pulse rounded-xl bg-muted/60" />}>
+      <Suspense fallback={<><PageBand tone="wow" title={t("tierTitle")} text={t("tierIntro")} /><div className="h-64 animate-pulse rounded-xl bg-muted/60" /></>}>
         <Tiers searchParams={searchParams} />
       </Suspense>
       <CreatorOpinions game="wow" tags={["mythic-plus","raid","retail"]} limit={6} />

@@ -35,11 +35,11 @@ export function PathSteps({ steps, tipLabels, labels }: { steps: PathStepView[];
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center gap-3 text-sm">
+      <div className="flex items-center gap-4 rounded-2xl border border-border bg-card px-4 py-3">
+        <span className="font-mono text-2xl font-bold tabular-nums">{labels.progress.replace("{n}", String(count)).replace("{total}", String(steps.length))}</span>
         <div className="h-2 flex-1 overflow-hidden rounded-full bg-muted" aria-hidden>
           <div className="h-full rounded-full bg-teal transition-[width]" style={{ width: `${(100 * count) / steps.length}%` }} />
         </div>
-        <span className="font-semibold tabular-nums">{labels.progress.replace("{n}", String(count)).replace("{total}", String(steps.length))}</span>
       </div>
       <ol className="space-y-4">
         {steps.map((s, i) => {

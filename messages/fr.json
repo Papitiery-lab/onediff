@@ -1664,7 +1664,7 @@
   "Aoe4Civs": {
     "plus": "{rank} +",
     "allRanksPlus": "Bronze +",
-    "title": "Civilisations",
+    "title": "Tier list des civilisations",
     "metaTitle": "Tier list des civilisations AoE IV",
     "mode": "Mode",
     "elo": "Elo",
@@ -3266,7 +3266,15 @@
     "presence": "Présence",
     "games": "Parties",
     "proSources": "Matchs pros : Leaguepedia, mis à jour toutes les quelques heures.",
-    "soloSources": "Solo queue : parties classées lues par 1DIFF via l’API Riot Games."
+    "soloSources": "Solo queue : parties classées lues par 1DIFF via l’API Riot Games.",
+    "tierMeaning": {
+      "S+": "Les meilleurs choix du moment",
+      "S": "Très forts",
+      "A": "Solides",
+      "B": "Corrects",
+      "C": "En retrait",
+      "D": "À éviter"
+    }
   },
   "ProTier": {
     "mapsPlayed": "Cartes jouées dans ces tournois (parties)",
@@ -4735,7 +4743,9 @@
     "stamp": "{season} · données du {date}",
     "stampDate": "Données du {date}",
     "pvpSeason": "Saison JcJ {n}",
-    "tier": "Palier"
+    "tier": "Palier",
+    "tierSeason": "Saison",
+    "tierRuns": "Clés analysées"
   },
   "PokemonArena": {
     "builderTeam": "Mon équipe du constructeur",

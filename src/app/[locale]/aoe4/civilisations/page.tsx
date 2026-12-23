@@ -51,6 +51,7 @@ async function Stats({ searchParams }: { searchParams: Promise<Search> }) {
 
   return (
     <>
+      <PageBand tone="aoe4" title={t("title")} text={t("bandText")} stats={[{ value: nf.format(total), label: t("totalGames") }, { value: stats.patch.split(",").pop() ?? "", label: t("patchLabel") }]} />
       <div className="flex flex-wrap items-center gap-2">
         <TierSourceTabs current="ladder" />
         <FilterLinks
@@ -79,17 +80,6 @@ async function Stats({ searchParams }: { searchParams: Promise<Search> }) {
           <noscript><button className="h-10 rounded-full border border-border px-4 text-sm hover:bg-muted">{t("show")}</button></noscript>
         </form>
       </div>
-
-      <dl className="flex flex-wrap gap-2" title={t("rule", { min: MIN_GAMES })}>
-        <div className="rounded-xl border border-border bg-card px-4 py-2">
-          <dd className="font-mono text-lg font-bold tabular-nums">{nf.format(total)}</dd>
-          <dt className="text-xs text-muted-foreground">{t("totalGames")}</dt>
-        </div>
-        <div className="rounded-xl border border-border bg-card px-4 py-2">
-          <dd className="font-mono text-lg font-bold tabular-nums">{stats.patch.split(",").pop() ?? ""}</dd>
-          <dt className="text-xs text-muted-foreground">{t("patchLabel")}</dt>
-        </div>
-      </dl>
 
       <div className="space-y-4">
         {tiers.map(({ tier, civs }) => (
@@ -127,8 +117,7 @@ export default async function CivsPage({ searchParams }: PageProps<"/[locale]/ao
   const t = await getTranslations("Aoe4Civs");
   return (
     <section className="space-y-5">
-      <PageBand tone="aoe4" title={t("title")} text={t("bandText")} />
-      <Suspense fallback={<div aria-busy className="min-h-[60svh]" />}>
+      <Suspense fallback={<><PageBand tone="aoe4" title={t("title")} text={t("bandText")} /><div aria-busy className="min-h-[60svh]" /></>}>
         <Stats searchParams={searchParams as Promise<Search>} />
       </Suspense>
     </section>

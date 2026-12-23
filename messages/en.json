@@ -1664,7 +1664,7 @@
   "Aoe4Civs": {
     "plus": "{rank} +",
     "allRanksPlus": "Bronze +",
-    "title": "Civilizations",
+    "title": "Civilization tier list",
     "metaTitle": "AoE IV civilization tier list",
     "mode": "Mode",
     "elo": "Elo",
@@ -3266,7 +3266,15 @@
     "presence": "Presence",
     "games": "Games",
     "proSources": "Pro games: Leaguepedia, refreshed every few hours.",
-    "soloSources": "Solo queue: ranked games read by 1DIFF through the Riot Games API."
+    "soloSources": "Solo queue: ranked games read by 1DIFF through the Riot Games API.",
+    "tierMeaning": {
+      "S+": "The best picks right now",
+      "S": "Very strong",
+      "A": "Solid",
+      "B": "Decent",
+      "C": "Behind",
+      "D": "Avoid"
+    }
   },
   "ProTier": {
     "mapsPlayed": "Maps played in these tournaments (games)",
@@ -4735,7 +4743,9 @@
     "stamp": "{season} · data from {date}",
     "stampDate": "Data from {date}",
     "pvpSeason": "PvP season {n}",
-    "tier": "Tier"
+    "tier": "Tier",
+    "tierSeason": "Season",
+    "tierRuns": "Runs analysed"
   },
   "PokemonArena": {
     "builderTeam": "My team from the builder",

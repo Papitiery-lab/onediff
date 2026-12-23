@@ -3,6 +3,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { pct as pctFmt } from "@/i18n/format";
 import { seoMetadata } from "@/core/site/seo";
 import type { Lang } from "@/i18n/format";
+import { SectionTabs } from "@/components/common/section-tabs";
 import { BarList } from "@/components/common/bar-list";
 import { FoldedIntro, PageBand } from "@/components/common/page-band";
 import { SectionTitle } from "@/components/common/section-title";
@@ -269,19 +270,7 @@ const SECTIONS = [
 /** The page's sections, one tap away: a row that stays under the site header and scrolls sideways on phones. */
 function SectionNav({ hide }: { hide: string[] }) {
   const t = useTranslations("Aoe4CivPage");
-  return (
-    <nav aria-label={t("sectionsOfThePage")} className="sticky top-[var(--page-bar-top)] z-10 -mx-4 border-b border-border bg-background/95 px-4">
-      <ul className="flex gap-1 overflow-x-auto py-1 [scrollbar-width:none]">
-        {SECTIONS.filter((s) => !hide.includes(s.id)).map((s) => (
-          <li key={s.id} className="shrink-0">
-            <a href={`#${s.id}`} className="flex min-h-11 items-center border-b-2 border-transparent px-3 text-sm text-muted-foreground hover:border-current hover:text-foreground md:min-h-9">
-              {t(s.label)}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
-  );
+  return <SectionTabs label={t("sectionsOfThePage")} items={SECTIONS.filter((s) => !hide.includes(s.id)).map((s) => ({ id: s.id, label: t(s.label) }))} />;
 }
 
 async function Builds({ slug }: { slug: string }) {

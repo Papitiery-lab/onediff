@@ -41,7 +41,7 @@ async function Table({ lines, pro }: { lines: Line[]; pro: boolean }) {
       {order.map((tier, i) => {
         const group = lines.filter((l) => l.tier === tier);
         return (
-          <TierBlock key={tier} tier={tier} label={t("tier")} count={group.length} featured={i === 0}>
+          <TierBlock key={tier} tier={tier} label={t(`tierMeaning.${tier}`)} featured={i === 0}>
             {group.map((r) => (
               <TierCard
                 key={r.key}
