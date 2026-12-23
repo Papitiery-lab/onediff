@@ -3,7 +3,7 @@ import type { AccountGame } from "@/games/aoe4/aoe4world/accounts";
 import type { GameSummary } from "@/games/aoe4/aoe4world/types";
 import summaryJson from "@/games/aoe4/analysis/__fixtures__/game-263552145-summary.json";
 import { computeFacts } from "@/games/aoe4/analysis/aoe4";
-import { readGame } from "./game-read";
+import { isFinal, readGame } from "./game-read";
 import { habitGame } from "./habits";
 
 const summary = summaryJson as unknown as GameSummary;
@@ -29,4 +29,25 @@ describe("readGame", () => {
     expect(readGame(summary, game(), {})!.facts.rank).toBeUndefined();
     expect(readGame(summary, { ...game(1200), account: 1 } as AccountGame, {})).toBeNull();
   });
+
+describe("isFinal", () => {
+  const done = (over: Record<string, unknown> = {}, me: Record<string, unknown> = {}) =>
+    ({ account, game: { game_id: 263552145, started_at: "2026-12-01T20:00:00.000Z", duration: 2928, kind: "rm_2v2", ...over }, me: { result: "win", rating: 1200, ...me } }) as unknown as AccountGame;
+
+  it("accepts a finished ranked game with its rating", () => expect(isFinal(summary, done())).toBe(true));
+
+  it("refuses a game still running, without result or without length", () => {
+    expect(isFinal(summary, done({}, { result: null }))).toBe(false);
+    expect(isFinal(summary, done({ duration: 0 }))).toBe(false);
+    expect(isFinal({ ...summary, duration: 0 }, done())).toBe(false);
+    expect(isFinal({ ...summary, players: summary.players.map((p) => ({ ...p, result: undefined as never })) }, done())).toBe(false);
+    expect(isFinal(summary, { ...done(), account: 1 } as AccountGame)).toBe(false);
+  });
+
+  it("waits for the rating of a ranked game, not of a quick match", () => {
+    expect(isFinal(summary, done({}, { rating: null, mmr: null }))).toBe(false);
+    expect(isFinal(summary, done({}, { rating: null, mmr: 1100 }))).toBe(true);
+    expect(isFinal(summary, done({ kind: "qm_2v2" }, { rating: null, mmr: null }))).toBe(true);
+  });
+});
 });

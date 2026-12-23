@@ -80,3 +80,17 @@ export function readGame(summary: GameSummary, g: AccountGame, data: { units?: D
   const opening = detectOpening(player);
   return { facts, habit, opening: opening && opening.confidence >= MIN_CONFIDENCE ? opening.key : null, setup: setupThenStrike(player) };
 }
+
+/**
+ * Whether a read may be kept for good: the game is over for aoe4world (a result in the games list and in the summary, a
+ * length), and a ranked game has the rating its marks are read against (it can come a moment after the game). Anything
+ * else is computed again on the next visit: a game still running or a half-filled summary is never stored as final.
+ */
+export function isFinal(summary: GameSummary, g: AccountGame): boolean {
+  const mine = summary.players.find((p) => Number(p.profileId) === g.account);
+  const decided = (r: unknown) => r === "win" || r === "loss";
+  if (!mine || !decided(mine.result) || !decided(g.me?.result)) return false;
+  if (!(summary.duration > 0) || !(g.game.duration > 0)) return false;
+  if (g.game.kind?.startsWith("rm_") && typeof (g.me?.rating ?? g.me?.mmr) !== "number") return false;
+  return true;
+}

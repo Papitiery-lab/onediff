@@ -11,6 +11,8 @@ import { currentUser } from "@/core/account/current";
 import { countHits, recordHits, type BadgeHit } from "@/core/gamification/hits";
 import type { HabitGame } from "./habits";
 import { gameReads } from "./game-reads";
+import { countIsStale, saveCivCount, storedCivCount, type CivCount } from "./civ-count-store";
+import { getDb, type Db } from "@/core/db";
 import { bracketOf, civMeta, statsModeOf, type MetaByMode, type MetaGame } from "./meta";
 
 /** Waits for `p` at most `ms`, then gives null; the work goes on in the background and fills the cache. */
@@ -18,12 +20,40 @@ function within<T>(p: Promise<T>, ms: number): Promise<T | null> {
   return Promise.race([p.catch(() => null), new Promise<null>((resolve) => setTimeout(() => resolve(null), ms))]);
 }
 
-/** Counts of one account: the cached count by civ, plus the games started since it was taken. */
+/** Counting again, in the background: at most one per account at a time. */
+const counting = new Map<number, Promise<CivCount | null>>();
+function countAgain(id: number, db: Db | null): Promise<CivCount | null> {
+  const known = counting.get(id);
+  if (known) return known;
+  const work = getCivGameCounts(id, CIV_IDS)
+    .then(async (fresh) => {
+      if (db) await saveCivCount(db, id, fresh).catch(() => undefined);
+      return fresh as CivCount;
+    })
+    .catch(() => null)
+    .finally(() => counting.delete(id));
+  counting.set(id, work);
+  return work;
+}
+
+/**
+ * Counts of one account: the stored count by civ (database, else a fresh one from aoe4world, then stored), plus the games
+ * started since it was taken. A stored count that the latest games no longer reach back to is used once more and taken
+ * again in the background.
+ */
 async function accountCounts(id: number): Promise<Map<string, number>> {
-  const [base, recent] = await Promise.all([
-    getCivGameCounts(id, CIV_IDS),
+  const db = await getDb().catch(() => null);
+  const [stored, recent] = await Promise.all([
+    db ? storedCivCount(db, id).catch(() => null) : null,
     getPlayerGames(id, { limit: 50 }).catch(() => ({ games: [] })),
   ]);
+  let base = stored;
+  if (!base) {
+    base = await countAgain(id, db);
+    if (!base) throw new Error("civ counts unavailable");
+  } else if (countIsStale(base.asOf, recent.games.map((g) => g.started_at), 50, Date.now())) {
+    void countAgain(id, db);
+  }
   const counts = new Map(base.counts);
   const asOf = new Date(base.asOf).getTime();
   for (const g of mergeGames([{ account: id, games: recent.games }])) {

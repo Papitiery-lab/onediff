@@ -3,7 +3,7 @@ import type { AccountGame } from "@/games/aoe4/aoe4world/accounts";
 import { summaryOrMissing } from "@/games/aoe4/aoe4world/client";
 import { unitCosts } from "@/games/aoe4/analysis/economy";
 import { getUnitCosts, getUnits } from "@/games/aoe4/data/counters";
-import { READ_VERSION, readGame, type GameRead } from "./game-read";
+import { isFinal, READ_VERSION, readGame, type GameRead } from "./game-read";
 import { readKey, saveRead, storedReads } from "./game-read-store";
 
 /** Reads being computed right now, so the three blocks of the page that want the same game share one computation. */
@@ -23,8 +23,9 @@ function compute(g: AccountGame, data: ReturnType<typeof unitData>): Promise<Gam
     const [summary, d] = await Promise.all([summaryOrMissing(g.account, g.game.game_id), data]);
     if (!summary) return null;
     const read = readGame(summary, g, d);
-    // Stored only when computed with the unit data: a read without it has no rating, and would stay so for good.
-    if (read && d.units && d.costOf) {
+    // Stored only when the game is over and complete (isFinal), and computed with the unit data: a read without it has
+    // no rating, and would stay so for good.
+    if (read && d.units && d.costOf && isFinal(summary, g)) {
       const db = await getDb().catch(() => null);
       if (db) await saveRead(db, g.account, g.game.game_id, READ_VERSION, read).catch(() => undefined);
     }

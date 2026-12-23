@@ -347,4 +347,10 @@ export const SCHEMA = [
     saved_at timestamptz NOT NULL DEFAULT now(),
     PRIMARY KEY (profile_id, game_id)
   )`,
+  // AoE IV masteries: a player's games per civilization at `as_of` ([[civ, count], …]), topped up with the games played since.
+  `CREATE TABLE IF NOT EXISTS aoe4_civ_counts (
+    profile_id bigint PRIMARY KEY,
+    as_of timestamptz NOT NULL,
+    counts jsonb NOT NULL
+  )`,
 ];
