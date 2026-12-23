@@ -114,15 +114,6 @@ export async function getLastGame(profileId: number): Promise<LastGame | null> {
   }
 }
 
-/** The first page of 50, unfiltered: the request every shorter first page is cut from. */
-const FIRST_PAGE = 50;
-const gamesInFlight = new Map<string, Promise<GamesPage>>();
-
-/**
- * A page of a player's games. A first page of fewer than 50 games, unfiltered, is cut from the first page of 50: the
- * blocks of a page ask for 3, 6, 10, 20 and 50 games of the same player, and each was its own request to aoe4world.
- * Identical requests made at the same instant share one call (the cache only fills once the first has answered).
- */
 export async function getPlayerGames(
   profileId: number,
   {
@@ -132,23 +123,10 @@ export async function getPlayerGames(
     withPlayer,
   }: { limit?: number; page?: number; leaderboard?: string; /** Only games where this player also played, on either side. */ withPlayer?: number } = {},
 ): Promise<GamesPage> {
-  const lb = gamesLeaderboard(leaderboard) ?? "";
-  const cut = page === 1 && limit < FIRST_PAGE && !lb && !withPlayer;
-  const asked = cut ? FIRST_PAGE : limit;
-  const key = `${profileId}:${asked}:${page}:${lb}:${withPlayer ?? ""}`;
-  let call = gamesInFlight.get(key);
-  if (!call) {
-    call = gamesPage(profileId, asked, page, lb, withPlayer ?? 0).finally(() => gamesInFlight.delete(key));
-    gamesInFlight.set(key, call);
-  }
-  const got = await call;
-  return cut ? { ...got, games: got.games.slice(0, limit), per_page: limit } : got;
-}
-
-async function gamesPage(profileId: number, limit: number, page: number, lb: string, withPlayer: number): Promise<GamesPage> {
   "use cache";
   cacheLife("minutes");
   const q = new URLSearchParams({ limit: String(limit), page: String(page) });
+  const lb = gamesLeaderboard(leaderboard);
   if (lb) q.set("leaderboard", lb);
   if (withPlayer) q.set("opponent_profile_id", String(withPlayer));
   return getJson(`/api/v0/players/${profileId}/games?${q}`);
@@ -300,11 +278,6 @@ const summaryPath = (profileId: number, gameId: number) => `/players/${profileId
 export async function summaryOrMissing(profileId: number, gameId: number): Promise<GameSummary | null> {
   const result = await summaryResult(profileId, gameId);
   return typeof result === "string" ? null : result;
-}
-
-/** The summary, or why there is none: "missing" (aoe4world has none) or "busy" (try again later). */
-export async function summaryState(profileId: number, gameId: number): Promise<GameSummary | "missing" | "busy"> {
-  return summaryResult(profileId, gameId);
 }
 
 /**

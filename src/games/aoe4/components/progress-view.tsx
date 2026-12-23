@@ -1,5 +1,4 @@
 import { pick } from "@/i18n/format";
-import { timed } from "@/core/site/perf";
 import { setAnalysisLang } from "@/i18n/analysis-lang";
 import { getTranslations, getLocale } from "next-intl/server";
 import { useLocale } from "next-intl";
@@ -183,7 +182,7 @@ export async function ProgressView({ searchParams, embedded = false, path = "/ao
 
   // The slow part (the games and their summaries) is read apart: the header, the seasons and the blocks that only need the
   // accounts show at once, and the review arrives when it is ready (first visit after a release: 16 s of blank, 23/12).
-  const body = timed("progress.review", async () => {
+  const body = (async () => {
     const lists = await Promise.all(
       ids.map(async (id) => ({ account: id, games: (await getPlayerGames(id, { limit: 50 }).catch(() => ({ games: [] }))).games })),
     );
@@ -393,7 +392,7 @@ export async function ProgressView({ searchParams, embedded = false, path = "/ao
           </section>
       ),
     };
-  });
+  })();
   // Both places below wait for it: a failure is reported there, not as an unhandled rejection here.
   body.catch(() => {});
 

@@ -69,13 +69,16 @@ export function Sparkline({
               <line x1={0} x2={width} y1={y(target)} y2={y(target)} stroke="var(--info)" strokeWidth={1.5} strokeDasharray="5 4" vectorEffect="non-scaling-stroke" />
             )}
             <path d={line} fill="none" stroke="var(--brand)" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
-            {/* One game = one dot: a zero-length stroke with round ends stays round when the curve stretches with the card.
-                One path per colour, not one element per game (a season is hundreds of them). */}
-            {[true, false, null].map((won) => {
-              const d = points.map((p, i) => ((p.won ?? null) === won ? `M${x(i).toFixed(1)} ${y(p.value).toFixed(1)}h.01` : "")).join("");
-              return d && <path key={String(won)} d={d} fill="none" stroke={dot(won)} strokeWidth={6} strokeLinecap="round" opacity={0.7} vectorEffect="non-scaling-stroke" aria-hidden />;
-            })}
           </svg>
+          {/* Dots in HTML so they stay round when the curve stretches with the card. */}
+          {points.map((p, i) => (
+            <span
+              key={i}
+              className="pointer-events-none absolute size-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full opacity-70"
+              style={{ left: `${(100 * x(i)) / width}%`, top: `${(100 * y(p.value)) / height}%`, background: dot(p.won) }}
+              aria-hidden
+            />
+          ))}
           <span
             className="pointer-events-none absolute size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand ring-2 ring-card"
             style={{ left: `${(100 * x(points.length - 1)) / width}%`, top: `${(100 * y(points[points.length - 1].average)) / height}%` }}

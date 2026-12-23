@@ -94,15 +94,3 @@ export function isFinal(summary: GameSummary, g: AccountGame): boolean {
   if (g.game.kind?.startsWith("rm_") && typeof (g.me?.rating ?? g.me?.mmr) !== "number") return false;
   return true;
 }
-
-/** After this long, a game's summary, result and rating at aoe4world no longer change. */
-export const SETTLED_AFTER_MS = 24 * 3600 * 1000;
-
-/**
- * Is this game old enough that what aoe4world says of it is its last word? Then a read without a rating is stored as
- * it is, and a game without a summary is remembered as having none, instead of being asked again at every visit.
- */
-export function isSettled(g: AccountGame, now: number): boolean {
-  const end = new Date(g.game.started_at).getTime() + (g.game.duration ?? 0) * 1000;
-  return Number.isFinite(end) && now - end > SETTLED_AFTER_MS;
-}

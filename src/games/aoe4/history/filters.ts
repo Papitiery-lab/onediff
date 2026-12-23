@@ -47,27 +47,6 @@ export function customFits(g: CustomGame, format: GameFormat): boolean {
 }
 
 /**
- * Games per ladder as the games lists name them, from aoe4world's modes of one or several accounts added up. Its modes
- * count a team size under "rm_2v2_elo" where the lists filter on "rm_2v2", and "rm_solo" / "rm_team" only count the
- * running season while the lists go back further: any ranked 1v1 or team game ever played opens those two.
- */
-export function ladderCounts(modes: Record<string, { games_count: number }>[]): Record<string, number> {
-  const counts: Record<string, number> = {};
-  const add = (key: string, n: number) => (counts[key] = (counts[key] ?? 0) + n);
-  for (const m of modes)
-    for (const [key, { games_count: n }] of Object.entries(m)) {
-      const size = /^rm_(\dv\d)_elo$/.exec(key)?.[1];
-      if (!size) add(key, n);
-      else if (size === "1v1") add("rm_solo", n);
-      else {
-        add(`rm_${size}`, n);
-        add("rm_team", n);
-      }
-    }
-  return counts;
-}
-
-/**
  * Does a choice hold at least one game? `counts` are the games per ladder (a player's modes, accounts added up). Used to
  * grey a button rather than lead to an empty list.
  */

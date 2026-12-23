@@ -24,9 +24,7 @@ export async function HistoryFilters({ path, keep = {}, filter, counts, custom }
         wrap="always"
         label={t("typeLabel")}
         current={filter.type}
-        items={TYPES.map((type) => ({ value: type, label: t(`type.${type}`), short: type === "custom" ? t("customShort") : undefined, href: href({ type, format: hasGames({ type, format: filter.format }, counts, custom) ? filter.format : "all" }), // Custom games never grey: the game's own service can be late, and the empty list says since when they are kept.
-          disabled: type !== "custom" && !hasGames({ type, format: "all" }, counts, custom),
-        }))}
+        items={TYPES.map((type) => ({ value: type, label: t(`type.${type}`), short: type === "custom" ? t("customShort") : undefined, href: href({ type, format: hasGames({ type, format: filter.format }, counts, custom) ? filter.format : "all" }), disabled: !hasGames({ type, format: "all" }, counts, custom) }))}
       />
       <FilterLinks
         wrap="always"
@@ -42,7 +40,7 @@ export async function HistoryFilters({ path, keep = {}, filter, counts, custom }
  * The rows of a history: ranked and quick games with their analysis link, custom games as plain lines. `digests` reads
  * each game's units and title (small, cached for days); without it the rows show at once, as a first paint.
  */
-export async function HistoryRows({ rows, digests = true, names, initial = 10, customOnly = false }: { rows: HistoryRow[]; digests?: boolean; /** The choice is custom games alone: an empty list says since when they are kept. */ customOnly?: boolean; /** Several accounts in one list: the account's name on each row. */ names?: Map<number, string>; initial?: number }) {
+export async function HistoryRows({ rows, digests = true, names, initial = 10 }: { rows: HistoryRow[]; digests?: boolean; /** Several accounts in one list: the account's name on each row. */ names?: Map<number, string>; initial?: number }) {
   const [lang, t, tp, tg, icons, read] = await Promise.all([
     getLocale() as Promise<Lang>,
     getTranslations("Aoe4GamesList"),
@@ -51,12 +49,7 @@ export async function HistoryRows({ rows, digests = true, names, initial = 10, c
     digests ? unitIconMap() : new Map<string, string>(),
     Promise.all(rows.map((r) => (digests && r.kind === "game" ? digestOrNull(r.account, r.game.game_id) : null))),
   ]);
-  if (rows.length === 0)
-    return (
-      <p className="py-4 text-sm text-muted-foreground">
-        {t("none")} {customOnly && t("customNote")}
-      </p>
-    );
+  if (rows.length === 0) return <p className="py-4 text-sm text-muted-foreground">{t("none")}</p>;
   const labels = { tag: t("customTag"), vs: tp("customVs"), win: tg("win"), loss: tg("loss"), winShort: tg("winShort"), lossShort: tg("lossShort") };
   const hasCustom = rows.some((r) => r.kind === "custom");
   return (

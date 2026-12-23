@@ -3,7 +3,7 @@ import type { AccountGame } from "@/games/aoe4/aoe4world/accounts";
 import type { GameSummary } from "@/games/aoe4/aoe4world/types";
 import summaryJson from "@/games/aoe4/analysis/__fixtures__/game-263552145-summary.json";
 import { computeFacts } from "@/games/aoe4/analysis/aoe4";
-import { isFinal, isSettled, readGame } from "./game-read";
+import { isFinal, readGame } from "./game-read";
 import { habitGame } from "./habits";
 
 const summary = summaryJson as unknown as GameSummary;
@@ -50,18 +50,4 @@ describe("isFinal", () => {
     expect(isFinal(summary, done({ kind: "qm_2v2" }, { rating: null, mmr: null }))).toBe(true);
   });
 });
-});
-
-describe("isSettled", () => {
-  const at = (started: string, duration: number | null) => ({ account, game: { game_id: 1, started_at: started, duration }, me: {} }) as unknown as AccountGame;
-  const now = Date.parse("2026-12-23T12:00:00.000Z");
-  it("waits a day after the end of the game", () => {
-    expect(isSettled(at("2026-12-23T10:00:00.000Z", 1200), now)).toBe(false);
-    expect(isSettled(at("2026-12-22T11:50:00.000Z", 1200), now)).toBe(false);
-    expect(isSettled(at("2026-12-22T11:30:00.000Z", 1200), now)).toBe(true);
-  });
-  it("settles a game never closed, a day after its start", () => {
-    expect(isSettled(at("2026-12-23T11:00:00.000Z", null), now)).toBe(false);
-    expect(isSettled(at("2026-12-20T11:00:00.000Z", null), now)).toBe(true);
-  });
 });

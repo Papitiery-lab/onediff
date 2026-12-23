@@ -1,4 +1,3 @@
-import { timed } from "@/core/site/perf";
 import { setAnalysisLang } from "@/i18n/analysis-lang";
 import { after } from "next/server";
 import { cache } from "react";
@@ -68,7 +67,7 @@ async function accountCounts(id: number): Promise<Map<string, number>> {
  * (see getCivGameCounts) and topped up with the latest games. Null while a first count is still
  * running (it keeps filling the cache in the background): the page says to come back shortly.
  */
-async function loadMasteriesRaw(profileIds: number[], waitMs = 4000): Promise<{ list: CivMastery[]; unplayed: string[] } | null> {
+export async function loadMasteries(profileIds: number[], waitMs = 4000): Promise<{ list: CivMastery[]; unplayed: string[] } | null> {
   const work = Promise.all(profileIds.map(accountCounts));
   // Keeps the serverless function alive until a slow first count is done, so it reaches the cache.
   after(work.catch(() => undefined));
@@ -84,7 +83,7 @@ async function loadMasteriesRaw(profileIds: number[], waitMs = 4000): Promise<{ 
  * `complete` is false when a list or a summary was missing (slow or rate-limited aoe4world): the badges
  * then show, but are not saved, so a missing summary never takes a badge away.
  */
-async function loadStyleGamesRaw(profileIds: number[]): Promise<{ games: StyleGame[]; complete: boolean }> {
+export async function loadStyleGames(profileIds: number[]): Promise<{ games: StyleGame[]; complete: boolean }> {
   let complete = true;
   const lists = await Promise.all(
     profileIds.map(async (id) => ({
@@ -118,7 +117,7 @@ async function loadStyleGamesRaw(profileIds: number[]): Promise<{ games: StyleGa
 }
 
 /** Start times of the last 100 games of each account (two cached pages), for the rhythm badges. */
-async function loadStartTimesRaw(profileIds: number[]): Promise<{ times: Date[]; complete: boolean }> {
+export async function loadStartTimes(profileIds: number[]): Promise<{ times: Date[]; complete: boolean }> {
   let complete = true;
   const lists = await Promise.all(
     profileIds.map(async (id) => {
@@ -149,7 +148,7 @@ function ratingFor(player: Player | null, kind: string): number | undefined {
  * the player in that queue ("rm_2v2@1000-1199"), so every game is read against the tier list of the
  * player's own level. One cached stats request per queue and bracket (only queues with 3 games or more).
  */
-async function loadMetaGamesRaw(profileIds: number[]): Promise<{ games: MetaGame[]; meta: MetaByMode; complete: boolean }> {
+export async function loadMetaGames(profileIds: number[]): Promise<{ games: MetaGame[]; meta: MetaByMode; complete: boolean }> {
   let complete = true;
   const [lists, players] = await Promise.all([
     Promise.all(
@@ -199,7 +198,7 @@ async function loadMetaGamesRaw(profileIds: number[]): Promise<{ games: MetaGame
  * count. Civ families: every game of those civs, from the cached aoe4world counts of the masteries.
  * `complete` is false while the civ counts are still loading: the tiers then show, but are not saved.
  */
-async function loadStyleProgressRaw(
+export async function loadStyleProgress(
   profileIds: number[],
   own: boolean,
   lang?: string,
@@ -247,7 +246,7 @@ const HABIT_SUMMARY_WAIT_MS = 1500;
  * summary was missing: the habits then show but are not saved. Games without a summary are left out.
  * Wrapped in cache(): the badges, their saving and the habit cards read it in the same request.
  */
-const loadHabitGamesRaw = async (profileIds: number[]): Promise<{ games: HabitGame[]; complete: boolean; season: number | null }> => {
+export const loadHabitGames = cache(async (profileIds: number[]): Promise<{ games: HabitGame[]; complete: boolean; season: number | null }> => {
   let complete = true;
   const lists = await Promise.all(
     profileIds.map(async (id) => {
@@ -272,17 +271,4 @@ const loadHabitGamesRaw = async (profileIds: number[]): Promise<{ games: HabitGa
   if (!allRead) complete = false;
   const read = recent.map((g) => reads.get(g.game.game_id)?.habit ?? null);
   return { games: read.filter((x): x is HabitGame => x !== null), complete, season };
-};
-
-// ---------- Timed entry points ----------
-// Each block of "Ma progression" reads through one of these: a slow one leaves a line in the server's log (core/site/perf).
-const done = (r: { complete: boolean } | null) => (r === null ? "pending" : r.complete ? "complete" : "partial");
-const n = (ids: number[]) => `accounts=${ids.length}`;
-
-export const loadMasteries = (profileIds: number[], waitMs = 4000) => timed("progress.masteries", () => loadMasteriesRaw(profileIds, waitMs), (r) => `${n(profileIds)} ${r ? "ready" : "pending"}`);
-export const loadStyleGames = (profileIds: number[]) => timed("progress.styleGames", () => loadStyleGamesRaw(profileIds), (r) => `${n(profileIds)} games=${r.games.length} ${done(r)}`);
-export const loadStartTimes = (profileIds: number[]) => timed("progress.startTimes", () => loadStartTimesRaw(profileIds), (r) => `${n(profileIds)} ${done(r)}`);
-export const loadMetaGames = (profileIds: number[]) => timed("progress.metaGames", () => loadMetaGamesRaw(profileIds), (r) => `${n(profileIds)} games=${r.games.length} ${done(r)}`);
-export const loadStyleProgress = (profileIds: number[], own: boolean, lang?: string) => timed("progress.styleProgress", () => loadStyleProgressRaw(profileIds, own, lang), (r) => `${n(profileIds)} ${done(r)}`);
-/** Wrapped in cache(): the badges, their saving and the habit cards read it in the same request. */
-export const loadHabitGames = cache((profileIds: number[]) => timed("progress.habitGames", () => loadHabitGamesRaw(profileIds), (r) => `${n(profileIds)} games=${r.games.length} ${done(r)}`));
+});
