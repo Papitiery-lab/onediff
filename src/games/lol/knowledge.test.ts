@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isUncertain, knowledgeFor, metaOpinions, tipOfTheDay } from "./knowledge";
+import { isUncertain, knowledgeFor, metaOpinions, patchesBehind, tipOfTheDay } from "./knowledge";
 
 describe("LoL creator knowledge", () => {
   it("finds entries that name a champion, short names only as whole words", () => {
@@ -15,5 +15,11 @@ describe("LoL creator knowledge", () => {
     expect(tipOfTheDay(20000).id).toBe(tipOfTheDay(20000).id);
     expect(tipOfTheDay(-1).fr.length).toBeGreaterThan(10);
     expect(metaOpinions().length).toBeGreaterThan(0);
+  });
+  it("counts how many patches behind an entry is, in either numbering", () => {
+    const k = { context: "Jungle, patch 26.22" } as Parameters<typeof patchesBehind>[0];
+    expect(patchesBehind(k, "16.24")).toBe(2);
+    expect(patchesBehind(k, "26.24")).toBe(2);
+    expect(patchesBehind({ context: "Jungle" } as typeof k, "16.24")).toBeNull();
   });
 });

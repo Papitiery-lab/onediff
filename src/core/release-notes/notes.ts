@@ -27,6 +27,12 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("League of Legends · numéro de patch", "League of Legends · patch number"),
+        items: [
+          b("Le patch LoL s'affiche comme les joueurs le disent (26.24 et non 16.24), et les conseils de vidéos d'un ancien patch sont signalés « à revérifier ».", "The LoL patch shows as players say it (26.24, not 16.24), and tips from videos on an older patch are flagged \"check again\"."),
+        ],
+      },
+      {
         title: b("Menus plus courts", "Shorter menus"),
         items: [
           b("AoE IV : Apprendre passe à 5 entrées (Vidéos réunit les chaînes et les parties à regarder, l'arbre des technologies est dans l'Encyclopédie, les meilleures parties sont dans Compétition) et Mon profil à 5 (Badges et Historique de classement sont des onglets de Progression).", "AoE IV: Learn drops to 5 entries (Videos merges the channels and the games to watch, the tech tree lives in the Encyclopedia, best games sit in Competition) and My profile to 5 (Badges and Rank history are tabs of Progress)."),

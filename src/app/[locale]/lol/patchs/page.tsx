@@ -1,6 +1,7 @@
 import { pageTitle } from "@/i18n/page-title";
 import { Link } from "@/i18n/navigation";
 import { Suspense } from "react";
+import { patchLabel } from "@/games/lol/data/ddragon";
 import { getPatchChanges, getPatches, type ChampionChanges } from "@/games/lol/data/patch";
 import type { ValueChange } from "@/games/lol/data/patch-diff";
 import { FilterLinks } from "@/components/common/filter-links";
@@ -43,7 +44,7 @@ async function Changes({ searchParams }: { searchParams: Promise<{ patch?: strin
         current={current ?? ""}
         items={patches.slice(0, 10).map((p, i) => ({
           value: p.name,
-          label: p.name,
+          label: patchLabel(p.name),
           href: i === 0 ? "/lol/patchs" : `/lol/patchs?patch=${p.name}`,
         }))}
       />

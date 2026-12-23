@@ -5645,6 +5645,7 @@
     "otherBosses": "Other bosses: best parses"
   },
   "LolKnowledge": {
+    "oldPatch": "Patch {patch}: check again",
     "title": "What creators say",
     "note": "Tips read in coaches' videos, reworded: opinions, not 1DIFF measurements.",
     "build": "Builds",
