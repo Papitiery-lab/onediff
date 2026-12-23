@@ -65,7 +65,7 @@ export async function getForeverZones(): Promise<ForeverZone[] | null> {
   }
 }
 
-export type ForeverRank = { name: string; amount: number; guild: string | null; server: string | null; ilvl: number | null };
+export type ForeverRank = { name: string; amount: number; guild: string | null; server: string | null; region: string | null; ilvl: number | null };
 
 /** The best parses of one spec on one Forever boss (top 20). Null when unreachable. */
 export async function getForeverTop(encounter: number, className: string, specName: string, metric: "dps" | "hps"): Promise<ForeverRank[] | null> {
@@ -75,9 +75,9 @@ export async function getForeverTop(encounter: number, className: string, specNa
     const d = await gql<{ worldData: { encounter: { characterRankings: unknown } } }>(
       `{ worldData { encounter(id: ${Math.trunc(encounter)}) { characterRankings(className: "${safe(className)}", specName: "${safe(wclSpecName(specName))}", metric: ${metric}) } } }`,
     );
-    const r = (d.worldData.encounter.characterRankings as { rankings?: { name?: string; amount?: number; guild?: { name?: string }; server?: { name?: string }; bracketData?: number }[] } | null)?.rankings ?? [];
+    const r = (d.worldData.encounter.characterRankings as { rankings?: { name?: string; amount?: number; guild?: { name?: string }; server?: { name?: string; region?: string }; bracketData?: number }[] } | null)?.rankings ?? [];
     cacheLife({ stale: 600, revalidate: 6 * 3600, expire: 24 * 3600 });
-    return r.slice(0, 20).flatMap((x) => (x.name && typeof x.amount === "number" ? [{ name: x.name, amount: Math.round(x.amount), guild: x.guild?.name ?? null, server: x.server?.name ?? null, ilvl: typeof x.bracketData === "number" ? x.bracketData : null }] : []));
+    return r.slice(0, 20).flatMap((x) => (x.name && typeof x.amount === "number" ? [{ name: x.name, amount: Math.round(x.amount), guild: x.guild?.name ?? null, server: x.server?.name ?? null, region: x.server?.region?.toLowerCase() ?? null, ilvl: typeof x.bracketData === "number" ? x.bracketData : null }] : []));
   } catch (e) {
     console.error(e);
     cacheLife("minutes");

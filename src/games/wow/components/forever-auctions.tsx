@@ -37,7 +37,10 @@ export function houseLabels(houses: ForeverHouse[], t: (k: "houseAlliance" | "ho
   return new Map(
     houses.map((h) => {
       const k = kind(h);
-      if (!k) return [h.id, t("house", { n: h.id })];
+      if (!k) {
+        const own = h.name.replace(/auction house|hôtel des ventes/gi, "").trim();
+        return [h.id, /\p{L}/u.test(own) ? own : t("house", { n: h.id })];
+      }
       const n = (seen.get(k) ?? 0) + 1;
       seen.set(k, n);
       return [h.id, (total.get(k) ?? 1) > 1 ? `${t(k)} ${n}` : t(k)];
@@ -84,9 +87,13 @@ export async function ForeverAuctions({ searchParams }: { searchParams: Promise<
         });
       }
       rows = kept;
-    } else rows = sorted.slice(0, SHOWN);
+    } else rows = sorted.slice(0, lookup ? SHOWN : SHOWN + 30);
   }
-  const items = await Promise.all(rows.map(async (r) => (await getForeverItem(r.id, loc, region)) ?? (await getRetailItemLite(r.id, loc, region))));
+  const fetched = await Promise.all(rows.map(async (r) => (await getForeverItem(r.id, loc, region)) ?? (await getRetailItemLite(r.id, loc, region))));
+  // An item Blizzard gives no name for is hidden (a bare number helps nobody), unless it was looked up by its number.
+  const named = rows.map((r, i) => ({ r, it: fetched[i] })).filter((x) => lookup || x.it?.name).slice(0, SHOWN);
+  rows = named.map((x) => x.r);
+  const items = named.map((x) => x.it);
   return (
     <div className="space-y-5">
       <nav aria-label={t("houses")} className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
