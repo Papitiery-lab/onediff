@@ -60,8 +60,9 @@ function Switcher({ path, extras }: { path: string; extras?: ReactNode }) {
       active && "bg-info/15 font-semibold text-foreground shadow-[inset_2px_0_0_var(--info)]",
     );
 
+  // One selector at a time (audit 23/12): from xl up the left rail stands for it, except on the home page where the rail is absent.
   return (
-    <div ref={box} className="relative">
+    <div ref={box} className={cn("relative", path !== "/" && "xl:hidden")}>
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}

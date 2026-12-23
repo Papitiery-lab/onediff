@@ -1,4 +1,4 @@
-import { BookOpen, FileText, GitBranch, PlayCircle, Route, Tv, Trophy, type LucideIcon } from "lucide-react";
+import { BookOpen, FileText, PlayCircle, Route, type LucideIcon } from "lucide-react";
 import type { Messages } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { CardGrid } from "@/components/common/card-grid";
@@ -12,10 +12,7 @@ const LOOK: Record<string, { icon: LucideIcon; tone: string }> = {
   patches: { icon: FileText, tone: "text-info-text bg-info/12" },
   paths: { icon: Route, tone: "text-brand bg-brand/12" },
   videos: { icon: PlayCircle, tone: "text-pink bg-pink/12" },
-  techTree: { icon: GitBranch, tone: "text-mustard-text bg-mustard/12" },
   encyclopedia: { icon: BookOpen, tone: "text-brand bg-brand/12" },
-  bestGames: { icon: Trophy, tone: "text-mustard-text bg-mustard/12" },
-  watch: { icon: Tv, tone: "text-teal-text bg-teal/12" },
 };
 
 export const generateMetadata = pageTitle("learn", { path: "/aoe4/apprendre" });

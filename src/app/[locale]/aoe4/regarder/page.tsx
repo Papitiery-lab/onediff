@@ -1,4 +1,5 @@
 import { mapName } from "@/games/aoe4/maps/maps";
+import { VideosTabs } from "@/games/aoe4/components/videos-tabs";
 import { autoSeo } from "@/core/site/seo";
 import { LevelFilter } from "@/games/aoe4/components/level-filter";
 import { PLUS_FLOOR, plusLevel } from "@/games/aoe4/aoe4world/stats";
@@ -162,6 +163,7 @@ export default async function WatchPage({ searchParams }: { searchParams: Promis
   const t = await getTranslations("Aoe4Watch");
   return (
     <section className="space-y-5">
+      <VideosTabs current="regarder" />
       <h1 className="text-4xl font-semibold tracking-tight">{t("title")}</h1>
       <p className="max-w-2xl text-muted-foreground">{t("intro")}</p>
       <Suspense fallback={<p className="animate-pulse text-muted-foreground">{t("loading")}</p>}>

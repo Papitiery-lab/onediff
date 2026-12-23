@@ -39,7 +39,7 @@ export const POKEMON_NAV: GameNav = {
     },
     { label: "competition", href: "/pokemon-champions/esport", icon: "competition", links: [
         { href: "/pokemon-champions/esport", label: "tournaments", desc: "pkmTournamentsDesc" },
-        { href: "/pronostics", label: "predictions", desc: "predictionsDesc" },
+        { href: "/pronostics?jeu=pokemon-champions", label: "predictions", desc: "predictionsDesc" },
       ],
     },
   ],

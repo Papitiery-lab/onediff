@@ -58,7 +58,7 @@ export const LOL_NAV: GameNav = {
         { href: "/lol/esport", label: "tournaments", desc: "tournamentsDesc" },
         { href: "/lol/esport/joueurs", label: "proPlayers", desc: "proPlayersDesc" },
         { href: "/lol/tier-list?source=pro", label: "proTierList", desc: "proTierListDesc" },
-        { href: "/pronostics", label: "predictions", desc: "predictionsDesc" },
+        { href: "/pronostics?jeu=lol", label: "predictions", desc: "predictionsDesc" },
       ],
     },
   ],
