@@ -317,4 +317,17 @@ export const SCHEMA = [
     updated_at timestamptz NOT NULL DEFAULT now(),
     PRIMARY KEY (user_id, game)
   )`,
+  // AoE IV custom games (lobbies between players): aoe4world does not keep them and the game's service lists about the last
+  // 10 only, so each one read is kept. players = [{ profileId, name, civ, team, won }]. Never counted in ranked figures.
+  `CREATE TABLE IF NOT EXISTS aoe4_custom_games (
+    id bigint PRIMARY KEY,
+    started_at timestamptz NOT NULL,
+    duration integer NOT NULL,
+    map text,
+    map_name text NOT NULL DEFAULT '',
+    profile_ids bigint[] NOT NULL,
+    players jsonb NOT NULL,
+    saved_at timestamptz NOT NULL DEFAULT now()
+  )`,
+  `CREATE INDEX IF NOT EXISTS aoe4_custom_games_profiles ON aoe4_custom_games USING gin (profile_ids)`,
 ];

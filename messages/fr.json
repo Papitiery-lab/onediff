@@ -1628,7 +1628,10 @@
     "scoutOpenings": "Ouvertures repérées sur {n} parties",
     "scoutHow": "À faire :",
     "scoutTips": "Conseils des créateurs pour affronter : {civ}",
-    "tabBadges": "Badges"
+    "tabBadges": "Badges",
+    "customTitle": "Parties personnalisées",
+    "customHint": "Tes entraînements entre joueurs, lus dans le jeu. Ils ne comptent ni dans les stats classées ni dans Ma progression, et n'ont pas d'analyse détaillée.",
+    "customVs": "contre"
   },
   "Aoe4Boards": {
     "title": "Classements",
@@ -1782,7 +1785,9 @@
     "sideBySide": "Côte à côte",
     "loading": "Chargement de la comparaison…",
     "ariaA": "Premier joueur",
-    "vs": "contre"
+    "vs": "contre",
+    "trainings": "Entraînements en 1 contre 1",
+    "trainingsHint": "Parties personnalisées, hors classé · victoires de {name}"
   },
   "Aoe4Chart": {
     "notEnough": "Pas assez de parties pour tracer une courbe.",
