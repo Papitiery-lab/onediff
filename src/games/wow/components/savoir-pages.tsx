@@ -6,6 +6,7 @@ import { CreatorEntry } from "@/core/knowledge/creator-entry";
 import { CLASSES, CLASS_SPECS, classFromSlug, classSlug, specFromSlug, specSlug } from "@/games/wow/classes";
 import { FOREVER_CLASSES, foreverIconSpec, foreverSpecName, foreverSpecs } from "@/games/wow/forever-classes";
 import { ClassIcon } from "@/games/wow/components/class-icon";
+import { CLASS_COLOR } from "@/games/wow/components/pvp-tiers";
 import { KINDS, loadSavoir, loadTopic, savoirCount, type SavoirEntry, type SavoirKind, type SavoirTopic, type SavoirVersion } from "@/games/wow/savoir";
 
 const base = (v: SavoirVersion) => (v === "forever" ? "/wow/forever/conseils" : "/wow/conseils");
@@ -70,8 +71,9 @@ async function Entries({ rows, lang }: { rows: SavoirEntry[]; lang: "fr" | "en" 
 }
 
 /** Advice of one class (or of everybody) grouped by kind, with the specializations as tappable icons. */
-export async function SavoirClass({ version, slug, spec }: { version: SavoirVersion; slug: string; spec?: string }) {
+export async function SavoirClass({ version, slug, spec, sujet }: { version: SavoirVersion; slug: string; spec?: string; sujet?: string }) {
   const [t, locale] = await Promise.all([getTranslations("WowAdvice"), getLocale()]);
+  const sp = { sujet };
   const lang = locale === "en" ? "en" : "fr";
   const everybody = slug === "pour-tous";
   const cls = everybody ? null : classFromSlug(slug);
@@ -83,7 +85,10 @@ export async function SavoirClass({ version, slug, spec }: { version: SavoirVers
   // Forever: the tips keep the spec names of their source, mapped to the Forever trees (Outlaw is Combat, Guardian is Feral).
   const specOf = (r: SavoirEntry) => (r.sp ? (version === "forever" ? foreverSpecName(r.sp) : r.sp) : undefined);
   const counts: Record<string, number> = version === "forever" ? all.reduce<Record<string, number>>((m, r) => { const s = specOf(r); if (s) m[s] = (m[s] ?? 0) + 1; return m; }, {}) : savoirCount(version, cls).specs;
-  const shown = specName ? all.filter((r) => specOf(r) === specName || !r.sp) : all;
+  const TOPICS = ["leveling", "dungeon", "raid", "pvp", "economy"] as const;
+  const topic = TOPICS.find((x) => x === (typeof sp.sujet === "string" ? sp.sujet : "")) ?? null;
+  const bySpec = specName ? all.filter((r) => specOf(r) === specName || !r.sp) : all;
+  const shown = topic ? bySpec.filter((r) => r.g?.includes(topic)) : bySpec;
   const iconSpec = (s: string) => (version === "forever" ? foreverIconSpec(s) : s);
   const kinds = KINDS.map((k) => ({ k, rows: shown.filter((r) => r.k === k) })).filter((g) => g.rows.length > 0);
   return (
@@ -92,7 +97,7 @@ export async function SavoirClass({ version, slug, spec }: { version: SavoirVers
         <Link href={base(version)} className="text-sm font-medium text-brand-text hover:underline">
           ← {t("allClasses")}
         </Link>
-        <h1 className="flex items-center gap-3 text-3xl font-semibold tracking-tight">
+        <h1 className="flex items-center gap-3 border-l-4 pl-3 text-3xl font-semibold tracking-tight" style={{ borderColor: cls ? (CLASS_COLOR[cls] ?? "#888") : "transparent" }}>
           {cls && (
             <Suspense fallback={<span className="size-12" />}>
               <ClassIcon cls={cls} spec={specName ? iconSpec(specName) : specName} size={48} />
@@ -101,6 +106,23 @@ export async function SavoirClass({ version, slug, spec }: { version: SavoirVers
           <span>{cls ? (specName ? `${specName} ${cls}` : cls) : t("generalTitle")}</span>
           <span className="rounded-full border border-border px-2.5 py-0.5 text-xs font-medium text-muted-foreground">{version === "forever" ? "Forever" : "Retail"}</span>
         </h1>
+        {cls && (
+          <p className="max-w-prose text-sm text-muted-foreground">{t("classLead", { n: all.length, videos: new Set(all.map((r) => r.v)).size })}</p>
+        )}
+        {cls && (
+          <nav aria-label={t("filterTopic")} className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
+            {[null, ...TOPICS].map((x) => {
+              const n = x ? bySpec.filter((r) => r.g?.includes(x)).length : bySpec.length;
+              if (x && n === 0) return null;
+              const q = new URLSearchParams({ ...(specName ? { spec: specSlug(specName) } : {}), ...(x ? { sujet: x } : {}) }).toString();
+              return (
+                <Link key={x ?? "all"} href={`${base(version)}/${slug}${q ? `?${q}` : ""}`} aria-current={topic === x ? "page" : undefined} className={`inline-flex min-h-11 shrink-0 items-center gap-2 rounded-lg border px-3 text-sm font-medium ${topic === x ? "border-brand bg-brand/15 text-brand-text" : "border-border bg-card text-muted-foreground hover:border-brand"}`}>
+                  {x ? t(`topic_${x}` as "topic_leveling") : t("everyTopic")} <span className="text-xs opacity-70">{n}</span>
+                </Link>
+              );
+            })}
+          </nav>
+        )}
         {cls && (
           <nav aria-label={t("specs")} className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
             <Link href={`${base(version)}/${slug}`} aria-current={!specName ? "page" : undefined} className={`inline-flex min-h-11 shrink-0 items-center rounded-full border px-4 text-sm font-medium ${!specName ? "border-brand bg-brand/15 text-brand-text" : "border-border bg-card text-muted-foreground hover:border-brand"}`}>
@@ -141,11 +163,18 @@ export async function SavoirClass({ version, slug, spec }: { version: SavoirVers
   );
 }
 
-/** The tips of one topic (leveling, PvP, raids…) of a version, all classes together, class and spec named on each tip. */
-export async function SavoirTopicList({ version, topic, title, intro }: { version: SavoirVersion; topic: SavoirTopic; title: string; intro: string }) {
-  const [t, locale] = await Promise.all([getTranslations("WowAdvice"), getLocale()]);
+/** The tips of one topic (leveling, PvP, raids…) of a version: a class filter (icons, with counts), then the tips grouped by kind, class and spec named on each. */
+export async function SavoirTopicList({ version, topic, title, intro, searchParams }: { version: SavoirVersion; topic: SavoirTopic; title: string; intro: string; searchParams?: Promise<Record<string, string | string[] | undefined>> }) {
+  const [t, locale, sp] = await Promise.all([getTranslations("WowAdvice"), getLocale(), searchParams ?? Promise.resolve({} as Record<string, string | string[] | undefined>)]);
   const lang = locale === "en" ? "en" : "fr";
-  const rows = await loadTopic(version, topic);
+  const all = await loadTopic(version, topic);
+  const classes = version === "forever" ? FOREVER_CLASSES : CLASSES;
+  const want = typeof sp.classe === "string" ? sp.classe : "";
+  const cls = classes.find((c) => classSlug(c) === want) ?? null;
+  const rows = cls ? all.filter((r) => r.cls === cls || r.cls === null) : all;
+  const kinds = KINDS.map((k) => ({ k, rows: rows.filter((r) => r.k === k) })).filter((g) => g.rows.length > 0);
+  const here = (c: string | null) => `?${c ? `classe=${classSlug(c)}` : ""}`;
+  const chip = (active: boolean) => `inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border px-3.5 text-sm font-medium ${active ? "border-brand bg-brand/15 text-brand-text" : "border-border bg-card text-muted-foreground hover:border-brand"}`;
   return (
     <div className="space-y-5">
       <header className="space-y-2">
@@ -155,15 +184,113 @@ export async function SavoirTopicList({ version, topic, title, intro }: { versio
           {t("allClasses")} →
         </Link>
       </header>
-      {rows.length === 0 ? (
-        <p className="text-muted-foreground">{t("nothingYet")}</p>
-      ) : (
-        <ul className="grid gap-2.5 md:grid-cols-2">
-          {rows.map((r, i) => (
-            <CreatorEntry key={`${r.v}-${i}`} e={{ kind: r.k, title: r.cls ? `${r.sp ? `${r.sp} ` : ""}${r.cls} · ${r.t}` : r.t, steps: r.s, text: lang === "en" ? r.e : r.f, video: r.v, uncertain: Boolean(r.u), test: Boolean(r.ptr) }} />
-          ))}
-        </ul>
+      <nav aria-label={t("filterClass")} className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
+        <Link href={here(null)} className={chip(!cls)} aria-current={!cls ? "page" : undefined}>
+          {t("everyClass")} <span className="text-xs opacity-70">{all.length}</span>
+        </Link>
+        {classes.map((c) => (
+          <Link key={c} href={here(c)} className={chip(cls === c)} aria-label={c} aria-current={cls === c ? "page" : undefined}>
+            <Suspense fallback={<span className="size-6" />}>
+              <ClassIcon cls={c} size={24} />
+            </Suspense>
+            <span className="hidden sm:inline">{c}</span>
+            <span className="text-xs opacity-70">{all.filter((r) => r.cls === c).length}</span>
+          </Link>
+        ))}
+      </nav>
+      {kinds.length === 0 && <p className="text-muted-foreground">{t("nothingYet")}</p>}
+      {kinds.map(({ k, rows: list }) => (
+        <section key={k} className="space-y-2.5" aria-labelledby={`tk-${k}`}>
+          <h2 id={`tk-${k}`} className="text-lg font-semibold">
+            {t(KIND_KEY[k])} <span className="text-sm font-normal text-muted-foreground">{list.length}</span>
+          </h2>
+          <ul className="grid gap-2.5 md:grid-cols-2">
+            {list.slice(0, FIRST * 2).map((r, i) => (
+              <CreatorEntry key={`${r.v}-${i}`} e={{ kind: r.k, title: r.cls ? `${r.sp ? `${version === "forever" ? foreverSpecName(r.sp) : r.sp} ` : ""}${r.cls} · ${r.t}` : r.t, steps: r.s, text: lang === "en" ? r.e : r.f, video: r.v, uncertain: Boolean(r.u), test: Boolean(r.ptr) }} />
+            ))}
+          </ul>
+          {list.length > FIRST * 2 && (
+            <details>
+              <summary className="cursor-pointer text-sm font-medium text-brand-text hover:underline">{t("showMore", { n: list.length - FIRST * 2 })}</summary>
+              <ul className="mt-2.5 grid gap-2.5 md:grid-cols-2">
+                {list.slice(FIRST * 2).map((r, i) => (
+                  <CreatorEntry key={`${r.v}-m${i}`} e={{ kind: r.k, title: r.cls ? `${r.sp ? `${version === "forever" ? foreverSpecName(r.sp) : r.sp} ` : ""}${r.cls} · ${r.t}` : r.t, steps: r.s, text: lang === "en" ? r.e : r.f, video: r.v, uncertain: Boolean(r.u), test: Boolean(r.ptr) }} />
+                ))}
+              </ul>
+            </details>
+          )}
+        </section>
+      ))}
+      <p className="text-xs text-muted-foreground">{t("note")}</p>
+    </div>
+  );
+}
+
+const LEVEL_SECTIONS: { key: "start" | "questsDungeons" | "gold"; re: RegExp }[] = [
+  { key: "gold", re: /\bor\b|monture|vend|économ|budget/i },
+  { key: "questsDungeons", re: /donjon|quête|zone|tranche|layer|groupe|plusieurs/i },
+  { key: "start", re: /./ },
+];
+
+/**
+ * Leveling guide of WoW Forever: the tips that hold for every class in three steps (start, quests and dungeons, gold and mounts), then the
+ * nine classes as cards (icon, tips, builds) that open their own leveling tips. With ?classe= it shows that class's tips instead.
+ */
+export async function LevelingGuide({ version, title, intro, searchParams }: { version: SavoirVersion; title: string; intro: string; searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  const [t, locale, sp] = await Promise.all([getTranslations("WowAdvice"), getLocale(), searchParams]);
+  if (typeof sp.classe === "string" && sp.classe) return <SavoirTopicList version={version} topic="leveling" title={title} intro={intro} searchParams={searchParams} />;
+  const lang = locale === "en" ? "en" : "fr";
+  const all = await loadTopic(version, "leveling");
+  const general = all.filter((r) => r.cls === null);
+  const classes = version === "forever" ? FOREVER_CLASSES : CLASSES;
+  const sections = LEVEL_SECTIONS.map((x) => ({ ...x, rows: [] as typeof general }));
+  for (const r of general) (sections.find((x) => x.re.test(r.t)) ?? sections[2]).rows.push(r);
+  const ordered = [sections[2], sections[1], sections[0]];
+  return (
+    <div className="space-y-8">
+      <header className="space-y-2">
+        <h1 className="text-3xl font-semibold tracking-tight">{title}</h1>
+        <p className="max-w-prose text-muted-foreground">{intro}</p>
+        <p className="text-sm text-muted-foreground">{t("levelStats", { n: all.length, videos: new Set(all.map((r) => r.v)).size })}</p>
+      </header>
+      {ordered.map((sec, i) =>
+        sec.rows.length === 0 ? null : (
+          <section key={sec.key} className="space-y-3" aria-labelledby={`lv-${sec.key}`}>
+            <h2 id={`lv-${sec.key}`} className="flex items-center gap-3 text-xl font-semibold">
+              <span className="score flex size-8 items-center justify-center rounded-full bg-brand/15 text-sm font-bold text-brand-text">{i + 1}</span>
+              {t(`level_${sec.key}` as "level_start")}
+            </h2>
+            <ul className="grid gap-2.5 md:grid-cols-2">
+              {sec.rows.map((r, j) => (
+                <CreatorEntry key={`${r.v}-${j}`} e={{ kind: r.k, title: r.t, steps: r.s, text: lang === "en" ? r.e : r.f, video: r.v, uncertain: Boolean(r.u), test: Boolean(r.ptr) }} />
+              ))}
+            </ul>
+          </section>
+        ),
       )}
+      <section className="space-y-3" aria-labelledby="lv-classes">
+        <h2 id="lv-classes" className="text-xl font-semibold">
+          {t("levelByClass")}
+        </h2>
+        <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+          {classes.map((c) => {
+            const rows = all.filter((r) => r.cls === c);
+            return (
+              <li key={c}>
+                <Link href={`?classe=${classSlug(c)}`} className={`flex h-full items-center gap-3 rounded-xl border border-border bg-card p-3 transition hover:border-brand ${rows.length === 0 ? "opacity-60" : ""}`} style={{ borderLeft: `4px solid ${CLASS_COLOR[c] ?? "#888"}` }}>
+                  <Suspense fallback={<span className="size-10" />}>
+                    <ClassIcon cls={c} size={40} />
+                  </Suspense>
+                  <span className="min-w-0">
+                    <span className="block truncate font-semibold">{c}</span>
+                    <span className="block text-xs text-muted-foreground">{t("levelClassCount", { n: rows.length })}</span>
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
       <p className="text-xs text-muted-foreground">{t("note")}</p>
     </div>
   );

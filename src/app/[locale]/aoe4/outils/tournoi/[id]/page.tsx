@@ -73,6 +73,7 @@ async function Tournament({ params, searchParams }: { params: Promise<{ id: stri
   const kind = s.config.kind;
   const facts = [
     t(`kinds.${kind}.name`), `${s.teamSize}v${s.teamSize}`, `BO${s.bestOf}${s.finalBestOf !== s.bestOf ? ` (${t("finalShort")} BO${s.finalBestOf})` : ""}`,
+    s.civBans === null ? t("bansAuto") : t("bansFact", { n: s.civBans }),
     t("entrantCount", { n: s.entrants.length }), t("by", { name: tourney.ownerName }),
   ];
   return (
@@ -162,6 +163,16 @@ async function Tournament({ params, searchParams }: { params: Promise<{ id: stri
           ) : null}
         </>
       )}
+      {owner ? (
+        <details className="rounded-xl border border-border bg-card p-4 text-sm">
+          <summary className="cursor-pointer font-semibold text-danger">{t("deleteTitle")}</summary>
+          <form action={tournamentAction} className="mt-3 space-y-3">
+            <input type="hidden" name="id" value={tourney.id} />
+            <p className="text-muted-foreground">{t("deleteWarn")}</p>
+            <button name="do" value="delete" className="inline-flex min-h-10 items-center rounded-lg bg-danger px-4 font-semibold text-white hover:opacity-90">{t("deleteConfirm")}</button>
+          </form>
+        </details>
+      ) : null}
     </>
   );
 }

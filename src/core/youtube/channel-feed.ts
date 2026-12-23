@@ -68,6 +68,7 @@ async function politeFetch(url: string, accept?: string): Promise<Response> {
 // any other: stored for a short while (YouTube busy) or for a long while (the channel does not exist).
 const DOWN = { stale: 60, revalidate: 1800, expire: 3600 } as const;
 const GONE = { stale: 3600, revalidate: 86400, expire: 7 * 86400 } as const;
+const UNDATED = { stale: 600, revalidate: 3600, expire: 2 * 86400 } as const;
 const FEED_LIFE = { stale: 600, revalidate: 6 * 3600, expire: 2 * 86400 } as const;
 
 /**
@@ -104,7 +105,8 @@ async function pageVideos(id: string): Promise<{ channel: string; videos: Video[
   // hl and gl ask for the English page whatever the server's country: the ages ("2 days ago") are read from it.
   const res = await politeFetch(`https://www.youtube.com/channel/${id}/videos?hl=en&gl=US&persist_hl=1`);
   const page = res.ok ? parseChannelPage(await res.text()) : { channel: "", videos: [] };
-  cacheLife(page.videos.length ? FEED_LIFE : DOWN);
+  // A read with no date at all is a page we did not understand: asked again within the hour, not kept six.
+  cacheLife(page.videos.length === 0 ? DOWN : page.videos.some((v) => v.published) ? FEED_LIFE : UNDATED);
   return page;
 }
 
@@ -170,6 +172,7 @@ async function channelVideos(channel: CreatorChannel): Promise<Video[]> {
       cacheLife(DOWN);
       return [];
     }
+    if (!videos.some((v) => v.published)) cacheLife(UNDATED);
   } else {
     cacheLife(GONE);
     return [];

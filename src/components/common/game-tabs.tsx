@@ -87,7 +87,7 @@ function TabMenu({ tab, link, left, onPick }: { tab: GameTab; link?: GameLink; l
   const soon = useTranslations("NavSoon")("soon");
   const fresh = taggable(tab.links ?? []);
   return (
-    <div className="absolute top-full z-40 hidden pt-1 md:block" style={{ left }}>
+    <div className="absolute top-full z-[var(--z-menu)] hidden pt-1 md:block" style={{ left }}>
       <ul
         id={`menu-${tab.icon ?? tab.href}`}
         className="w-64 space-y-0.5 rounded-2xl border border-info/25 bg-popover p-2 shadow-[0_18px_40px_rgb(0_0_0/0.25)] animate-in fade-in slide-in-from-top-1 duration-150"
@@ -146,7 +146,7 @@ function BottomBar({ nav, tab, path }: { nav: GameNav; tab?: GameTab; path: stri
   return (
     <>
       {sheet && (
-        <div className="fixed inset-0 z-40 md:hidden" onClick={() => setSheet(false)}>
+        <div className="fixed inset-0 z-[var(--z-menu)] md:hidden" onClick={() => setSheet(false)}>
           <ul
             role="menu"
             aria-label={t("more")}
@@ -170,7 +170,7 @@ function BottomBar({ nav, tab, path }: { nav: GameNav; tab?: GameTab; path: stri
       )}
       <nav
         aria-label={nav.game}
-        className="game-bottom-bar fixed inset-x-0 bottom-0 z-50 border-t border-border/70 bg-background/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden"
+        className="game-bottom-bar fixed inset-x-0 bottom-0 z-[var(--z-modal)] border-t border-border/70 bg-background/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden"
       >
         <ul className="grid" style={{ gridTemplateColumns: `repeat(${shown.length + (folded ? 1 : 0)}, minmax(0, 1fr))` }}>
           {shown.map((x) => {
@@ -321,7 +321,7 @@ function Tabs({ nav, path }: { nav: GameNav; path: string }) {
               )}
             >
               {l.label}
-              {taggable(tab.links ?? []).has(l) && <NewTag since={l.since} mode="dot" className="mb-2 ml-1 align-top" />}
+              {taggable(tab.links ?? []).has(l) && <NewTag since={l.since} />}
             </Link>
           )}
             </Fragment>
@@ -340,7 +340,7 @@ function CurrentTabs({ nav }: { nav: GameNav }) {
 export function GameTabs({ nav }: { nav: GameNav }) {
   return (
     // Large screens: the tabs stay under the header while the page scrolls (UI/UX review, 13/12).
-    <div className="-mt-10 mb-8 mx-[calc(50%-50vw)] max-md:-mt-6 max-md:mb-6 md:sticky md:top-[81px] md:z-20 md:bg-background/90 md:backdrop-blur-md">
+    <div data-game-tabs className="-mt-10 mb-8 mx-[calc(50%-50vw)] max-md:-mt-6 max-md:mb-6 md:sticky md:top-[var(--header-h)] md:z-[var(--z-bar)] md:bg-background md:shadow-[0_-1px_0_var(--background)]">
       <Suspense fallback={<Tabs nav={nav} path="" />}>
         <CurrentTabs nav={nav} />
       </Suspense>

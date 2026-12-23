@@ -275,7 +275,7 @@ export async function AccountWithDb() {
   return (
     <div className="lg:grid lg:grid-cols-[13rem_1fr] lg:gap-10">
       {/* Table of contents: sticky under the header on phones (sideways row), a column on the left on desktop. */}
-      <nav aria-label={t("toc")} className="sticky top-12 z-20 -mx-4 mb-6 border-b border-border bg-background/90 px-4 backdrop-blur lg:top-24 lg:mx-0 lg:mb-0 lg:self-start lg:border-0 lg:bg-transparent lg:px-0 lg:backdrop-blur-none">
+      <nav aria-label={t("toc")} className="sticky top-[var(--header-h)] z-20 -mx-4 mb-6 border-b border-border bg-background px-4 lg:top-[calc(var(--header-h)+1rem)] lg:mx-0 lg:mb-0 lg:self-start lg:border-0 lg:bg-transparent lg:px-0 lg:backdrop-blur-none">
         <ScrollRow className="flex gap-1 overflow-x-auto py-2 lg:flex-col lg:overflow-visible lg:py-0">
           {groups.map((g) => (
             <a key={g.id} href={`#${g.id}`} className="shrink-0 rounded-lg px-3 py-2 text-sm font-medium whitespace-nowrap text-muted-foreground hover:bg-muted hover:text-foreground">

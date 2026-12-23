@@ -236,63 +236,221 @@ export async function ProgressView({ searchParams, embedded = false, path = "/ao
     );
   }
 
-  const lists = await Promise.all(
-    ids.map(async (id) => ({ account: id, games: (await getPlayerGames(id, { limit: 50 }).catch(() => ({ games: [] }))).games })),
-  );
-  const all = mergeGames(lists);
-  // The game kind (rm_2v2, qm_3v3…) tells 1v1 to 4v4 apart; the leaderboard merges team games.
-  const modes = [...new Set(all.map((g) => g.game.kind))].filter(isListedMode).sort(byModeOrder);
-  const mode = sp.mode && modes.includes(sp.mode) ? sp.mode : undefined;
-  const history = mode ? all.filter((g) => g.game.kind === mode) : all;
+  // The slow part (the games and their summaries) is read apart: the header, the seasons and the blocks that only need the
+  // accounts show at once, and the review arrives when it is ready (first visit after a release: 16 s of blank, 23/12).
+  const body = (async () => {
+    const lists = await Promise.all(
+      ids.map(async (id) => ({ account: id, games: (await getPlayerGames(id, { limit: 50 }).catch(() => ({ games: [] }))).games })),
+    );
+    const all = mergeGames(lists);
+    // The game kind (rm_2v2, qm_3v3…) tells 1v1 to 4v4 apart; the leaderboard merges team games.
+    const modes = [...new Set(all.map((g) => g.game.kind))].filter(isListedMode).sort(byModeOrder);
+    const mode = sp.mode && modes.includes(sp.mode) ? sp.mode : undefined;
+    const history = mode ? all.filter((g) => g.game.kind === mode) : all;
 
-  const baseline = history.slice(0, BASELINE);
-  // "This week" depends on the current time: read it at request time, not while prerendering.
-  await io();
-  const since = weekStart(new Date());
-  const week = history.filter((g) => new Date(g.game.started_at) >= since);
-  // The week's games, the last 10 and the 15 the goal curves draw.
-  const recent = history.slice(0, 15);
-  // The last 20 for « Tes 20 dernières parties » (18/12): 5 more summaries than the goals read, cached.
-  const report20 = history.slice(0, REPORT_GAMES);
-  // The signed-in player's goal picks are read while the summaries load.
-  const meP = !embedded && !sp.ids ? currentUser() : null;
-  const facts = await factsFor([...new Map([...week, ...baseline, ...recent, ...report20].map((g) => [g.game.game_id, g])).values()], 40, data);
+    const baseline = history.slice(0, BASELINE);
+    // "This week" depends on the current time: read it at request time, not while prerendering.
+    await io();
+    const since = weekStart(new Date());
+    const week = history.filter((g) => new Date(g.game.started_at) >= since);
+    // The week's games, the last 10 and the 15 the goal curves draw.
+    const recent = history.slice(0, 15);
+    // The last 20 for « Tes 20 dernières parties » (18/12): 5 more summaries than the goals read, cached.
+    const report20 = history.slice(0, REPORT_GAMES);
+    // The signed-in player's goal picks are read while the summaries load.
+    const meP = !embedded && !sp.ids ? currentUser() : null;
+    const facts = await factsFor([...new Map([...week, ...baseline, ...recent, ...report20].map((g) => [g.game.game_id, g])).values()], 40, data);
 
-  setAnalysisLang(lang);
-  const a = assess(baseline, facts);
-  const challenge = civChallenge(history);
-  // The player's own picks replace the automatic goals (Martin, 14/12), on their own page only.
-  const me = meP ? await meP : null;
-  const picks = me ? await getGoalPicks(me.db, me.user.id).catch(() => []) : [];
-  const slots = weeklyGoals(a, week, facts, recent, picks);
-  const goals = slots.filter((g): g is Goal => g !== null);
-  const catalog = me ? goalCatalog(a, facts, recent) : [];
-  const customised = picks.some((p) => p !== "auto");
-  const s = streaks(history);
-  // One pro tip per skill goal, picked for the civilization played the most (knowledge base).
-  const topCiv = a.topCivs[0]?.civilization;
-  const goalTips = new Map(
-    goals.flatMap((g) => {
-      const tip = topCiv && FOCUS_TOPICS[g.key] ? proInsightsFor({ civ: topCiv, opponents: [], map: "", focus: [g.key] }, "fr", 1)[0] : undefined;
-      return tip ? [[g.key, tip] as const] : [];
-    }),
-  );
-  // Averages of the last games that have a summary (the rating needs a long enough game).
-  const extras = baseline.map((g) => facts.get(g.game.game_id)?.extra).filter((x) => !!x);
-  const mean = (xs: (number | null | undefined)[]) => {
-    const v = xs.filter((x): x is number => typeof x === "number");
-    return v.length ? v.reduce((p, q) => p + q, 0) / v.length : null;
-  };
-  const r1 = mean(extras.map((x) => x!.rating));
-  const i1 = mean(extras.map((x) => x!.impact));
-  const s1 = mean(extras.filter((x) => (x!.impactShare ?? 1) < 1).map((x) => x!.impactShare));
-  const lineStats = { rating: r1 === null ? null : Math.round(r1), impact: i1 === null ? null : Math.round(i1), share: s1 === null ? null : Math.round(100 * s1) };
-  const weekProgress = {
-    games: week.length,
-    ratingGain: week.some((g) => typeof g.me?.rating_diff === "number") ? week.reduce((n, g) => n + (g.me?.rating_diff ?? 0), 0) : null,
-    goalsDone: goals.filter((g) => g.done).length,
-    goalsTotal: goals.length,
-  };
+    setAnalysisLang(lang);
+    const a = assess(baseline, facts);
+    const challenge = civChallenge(history);
+    // The player's own picks replace the automatic goals (Martin, 14/12), on their own page only.
+    const me = meP ? await meP : null;
+    const picks = me ? await getGoalPicks(me.db, me.user.id).catch(() => []) : [];
+    const slots = weeklyGoals(a, week, facts, recent, picks);
+    const goals = slots.filter((g): g is Goal => g !== null);
+    const catalog = me ? goalCatalog(a, facts, recent) : [];
+    const customised = picks.some((p) => p !== "auto");
+    const s = streaks(history);
+    // One pro tip per skill goal, picked for the civilization played the most (knowledge base).
+    const topCiv = a.topCivs[0]?.civilization;
+    const goalTips = new Map(
+      goals.flatMap((g) => {
+        const tip = topCiv && FOCUS_TOPICS[g.key] ? proInsightsFor({ civ: topCiv, opponents: [], map: "", focus: [g.key] }, "fr", 1)[0] : undefined;
+        return tip ? [[g.key, tip] as const] : [];
+      }),
+    );
+    // Averages of the last games that have a summary (the rating needs a long enough game).
+    const extras = baseline.map((g) => facts.get(g.game.game_id)?.extra).filter((x) => !!x);
+    const mean = (xs: (number | null | undefined)[]) => {
+      const v = xs.filter((x): x is number => typeof x === "number");
+      return v.length ? v.reduce((p, q) => p + q, 0) / v.length : null;
+    };
+    const r1 = mean(extras.map((x) => x!.rating));
+    const i1 = mean(extras.map((x) => x!.impact));
+    const s1 = mean(extras.filter((x) => (x!.impactShare ?? 1) < 1).map((x) => x!.impactShare));
+    const lineStats = { rating: r1 === null ? null : Math.round(r1), impact: i1 === null ? null : Math.round(i1), share: s1 === null ? null : Math.round(100 * s1) };
+    const weekProgress = {
+      games: week.length,
+      ratingGain: week.some((g) => typeof g.me?.rating_diff === "number") ? week.reduce((n, g) => n + (g.me?.rating_diff ?? 0), 0) : null,
+      goalsDone: goals.filter((g) => g.done).length,
+      goalsTotal: goals.length,
+    };
+    return {
+      top: (
+        <>
+            <FilterLinks
+              label={t("mode")}
+              current={mode ?? "all"}
+              items={[
+                { value: "all", label: t("allModes"), href: withParams(PATH, keep, { mode: undefined }) },
+                ...modes.map((m) => ({ value: m, label: modeLabel(m, lang), href: withParams(PATH, keep, { mode: m }) })),
+              ]}
+            />
+
+            {/* Badges are saved for the signed-in player's accounts added up, not for one account alone or a profile opened by link. */}
+            {!sp.ids && !one && (
+              <Suspense fallback={null}>
+                <BadgeSync profileIds={ids} week={weekProgress} weekId={since.toISOString().slice(0, 10)} />
+              </Suspense>
+            )}
+
+            <p className="rounded-xl border border-info/30 bg-info/10 px-4 py-3 text-sm font-medium">{coachLine(a, s, goals)}</p>
+
+            {/* One quiet line instead of four cards (Martin, 14/12): wins, average 1DIFF rating and average impact of the last games. */}
+            <p className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground">
+              <span>
+                {pick(lang, `${a.games} dernières parties : `, `Last ${a.games} games: `)}
+                <span className="font-medium text-foreground tabular-nums">
+                  {a.winRate === null ? "—" : `${lang === "en" ? `${a.winRate}%` : `${String(a.winRate).replace(".", ",")} %`}`}
+                </span>{" "}
+                <span className="tabular-nums">{pick(lang, `(${a.wins} V / ${a.games - a.wins} D)`, `(${a.wins} W / ${a.games - a.wins} L)`)}</span>
+              </span>
+              {lineStats.rating !== null && (
+                <span>
+                  {pick(lang, "Note 1DIFF moyenne : ", "Average 1DIFF rating: ")}
+                  <span className="font-medium text-foreground tabular-nums">{lineStats.rating}</span>
+                </span>
+              )}
+              {lineStats.impact !== null && (
+                <span>
+                  {pick(lang, "Impact moyen : ", "Average impact: ")}
+                  <span className="font-medium text-foreground tabular-nums">{lineStats.impact}</span>
+                  {lineStats.share !== null && <span className="tabular-nums">{pick(lang, ` (${lineStats.share} % de l'équipe)`, ` (${lineStats.share}% of the team)`)}</span>}
+                </span>
+              )}
+            </p>
+
+            {week.length > 0 && (
+              <WeekRecapCard
+                r={weekRecap(week, baseline.filter((g) => !week.includes(g)), facts, goals)}
+                lang={lang}
+              />
+            )}
+            <TwentyReportCard r={twentyReport(report20, facts)} lang={lang} />
+
+            <section id="objectifs-semaine" className="scroll-mt-24 space-y-3">
+              <h2 className="no-pixel flex items-center gap-2 text-lg font-semibold">
+                <Target className="size-5 text-brand-text" /> {t("thisWeekSGoals")}</h2>
+              <p className="text-sm text-muted-foreground">
+                {customised ? t("picksLead", { hits: GOAL_HITS }) : t("goalsLead", { hits: GOAL_HITS })}
+                {me && <> {t("slotsHint")}</>}</p>
+              <div className="grid gap-3 md:grid-cols-3">
+                {slots.map((g, i) =>
+                  me ? (
+                    <GoalSlot
+                      key={i}
+                      index={i}
+                      current={picks[i] ?? "auto"}
+                      choices={catalog}
+                      groups={(["eco", "safety", "onediff"] as const).map((k) => ({ key: k, label: t(`pickGroup.${k}`) }))}
+                      labels={{ choose: t("slotChoose"), change: t("slotChange"), auto: t("slotAuto"), autoHelp: t("slotAutoHelp"), none: t("slotNone"), saving: t("slotSaving") }}
+                    >
+                      {g && <GoalCard g={g} tip={goalTips.get(g.key)} />}
+                    </GoalSlot>
+                  ) : (
+                    g && <GoalCard key={g.key} g={g} tip={goalTips.get(g.key)} />
+                  ),
+                )}
+              </div>
+            </section>
+
+            {/* Goals the player picks (Martin, 14/12), on their own page only: all their accounts added up. */}
+            {!embedded && !sp.ids && (
+              <Suspense fallback={<p className="animate-pulse text-sm text-muted-foreground">{t("readingYourLatestGames")}</p>}>
+                <PersonalGoals profileIds={mine} path={PATH} status={sp.objectif} />
+              </Suspense>
+            )}
+
+            <section className="space-y-3">
+              <h2 className="text-lg font-semibold">{t("reviewOfYour")}{" "}{a.games} {t("lastGames")}</h2>
+              {a.axes.length === 0 ? (
+                <p className="text-sm text-muted-foreground">
+                  {t("aoe4worldDoesnTHaveA")}</p>
+              ) : (
+                <Card>
+                  <CardContent className="space-y-4">
+                    {a.axes.map((x) => (
+                      <div key={x.key} className="space-y-1.5">
+                        <div className="flex flex-col gap-x-3 text-sm sm:flex-row sm:justify-between">
+                          <span className="font-medium">{x.label}</span>
+                          <span className="text-muted-foreground">{x.display}</span>
+                        </div>
+                        <Bar value={x.score} max={100} tone={axisTone(x)} />
+                      </div>
+                    ))}
+                  </CardContent>
+                </Card>
+              )}
+            </section>
+
+            <section className="grid gap-3 sm:grid-cols-3">
+              <Card size="sm">
+                <CardContent className="flex gap-3">
+                  <Flame className={`size-6 shrink-0 ${s.currentKind === "win" ? "text-brand-text" : "text-muted-foreground"}`} />
+                  <div>
+                    <p className="font-medium">
+                      {s.currentKind === "win" ? pick(lang, `${s.current} victoire${s.current > 1 ? "s" : ""} d'affilée`, `${s.current} win${s.current > 1 ? "s" : ""} in a row`) : s.currentKind === "loss" ? pick(lang, `${s.current} défaite${s.current > 1 ? "s" : ""} de suite`, `${s.current} loss${s.current > 1 ? "es" : ""} in a row`) : pick(lang, "Pas encore de série", "No streak yet")}
+                    </p>
+                    <p className="text-sm text-muted-foreground">{t("currentStreak")}</p>
+                  </div>
+                </CardContent>
+              </Card>
+              <Card size="sm">
+                <CardContent className="flex gap-3">
+                  <Trophy className="size-6 shrink-0 text-brand-text" />
+                  <div>
+                    <p className="font-medium">{s.bestWin} {t("wins")}</p>
+                    <p className="text-sm text-muted-foreground">{t("bestStreakOverYour")}{" "}{history.length} {t("lastGames")}</p>
+                  </div>
+                </CardContent>
+              </Card>
+              <Card size="sm">
+                <CardContent className="flex gap-3">
+                  <Medal className="size-6 shrink-0 text-brand-text" />
+                  <div className="min-w-0 flex-1 space-y-1.5">
+                    <p className="font-medium">
+                      {challenge ? t("challengeLine", { civ: civLabel(challenge.civilization, lang), games: challenge.games, next: challenge.next }) : t("noChallenge")}
+                    </p>
+                    {challenge && <Bar value={challenge.games - challenge.previous} max={challenge.next - challenge.previous} />}
+                  </div>
+                </CardContent>
+              </Card>
+            </section>
+        </>
+      ),
+      badges: (
+          <section id="badges" className="scroll-mt-24 space-y-3">
+            <h2 className="text-lg font-semibold">{t("badgesOfTheWeek")}</h2>
+            <Suspense fallback={<p className="text-sm text-muted-foreground">{t("computingYourBadges")}</p>}>
+              <MomentBadges profileIds={ids} week={weekProgress} />
+            </Suspense>
+          </section>
+      ),
+    };
+  })();
+  // Both places below wait for it: a failure is reported there, not as an unhandled rejection here.
+  body.catch(() => {});
 
   return (
     <>
@@ -307,8 +465,8 @@ export async function ProgressView({ searchParams, embedded = false, path = "/ao
                   inline
                   accounts={mine}
                   current={one ?? "all"}
-                  allHref={withParams(PATH, { mode }, {})}
-                  accountHref={(id) => withParams(PATH, { mode }, { compte: String(id) })}
+                  allHref={withParams(PATH, { mode: sp.mode }, {})}
+                  accountHref={(id) => withParams(PATH, { mode: sp.mode }, { compte: String(id) })}
                 />
               ) : undefined
             }
@@ -326,144 +484,18 @@ export async function ProgressView({ searchParams, embedded = false, path = "/ao
         <BadgeShowcase profileIds={ids} own={!sp.ids} />
       </Suspense>
 
-      <FilterLinks
-        label={t("mode")}
-        current={mode ?? "all"}
-        items={[
-          { value: "all", label: t("allModes"), href: withParams(PATH, keep, { mode: undefined }) },
-          ...modes.map((m) => ({ value: m, label: modeLabel(m, lang), href: withParams(PATH, keep, { mode: m }) })),
-        ]}
-      />
-
-      {/* Badges are saved for the signed-in player's accounts added up, not for one account alone or a profile opened by link. */}
-      {!sp.ids && !one && (
-        <Suspense fallback={null}>
-          <BadgeSync profileIds={ids} week={weekProgress} weekId={since.toISOString().slice(0, 10)} />
-        </Suspense>
-      )}
-
-      <p className="rounded-xl border border-info/30 bg-info/10 px-4 py-3 text-sm font-medium">{coachLine(a, s, goals)}</p>
-
-      {/* One quiet line instead of four cards (Martin, 14/12): wins, average 1DIFF rating and average impact of the last games. */}
-      <p className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground">
-        <span>
-          {pick(lang, `${a.games} dernières parties : `, `Last ${a.games} games: `)}
-          <span className="font-medium text-foreground tabular-nums">
-            {a.winRate === null ? "—" : `${lang === "en" ? `${a.winRate}%` : `${String(a.winRate).replace(".", ",")} %`}`}
-          </span>{" "}
-          <span className="tabular-nums">{pick(lang, `(${a.wins} V / ${a.games - a.wins} D)`, `(${a.wins} W / ${a.games - a.wins} L)`)}</span>
-        </span>
-        {lineStats.rating !== null && (
-          <span>
-            {pick(lang, "Note 1DIFF moyenne : ", "Average 1DIFF rating: ")}
-            <span className="font-medium text-foreground tabular-nums">{lineStats.rating}</span>
-          </span>
-        )}
-        {lineStats.impact !== null && (
-          <span>
-            {pick(lang, "Impact moyen : ", "Average impact: ")}
-            <span className="font-medium text-foreground tabular-nums">{lineStats.impact}</span>
-            {lineStats.share !== null && <span className="tabular-nums">{pick(lang, ` (${lineStats.share} % de l'équipe)`, ` (${lineStats.share}% of the team)`)}</span>}
-          </span>
-        )}
-      </p>
-
-      {week.length > 0 && (
-        <WeekRecapCard
-          r={weekRecap(week, baseline.filter((g) => !week.includes(g)), facts, goals)}
-          lang={lang}
-        />
-      )}
-      <TwentyReportCard r={twentyReport(report20, facts)} lang={lang} />
-
-      <section id="objectifs-semaine" className="scroll-mt-24 space-y-3">
-        <h2 className="no-pixel flex items-center gap-2 text-lg font-semibold">
-          <Target className="size-5 text-brand-text" /> {t("thisWeekSGoals")}</h2>
-        <p className="text-sm text-muted-foreground">
-          {customised ? t("picksLead", { hits: GOAL_HITS }) : t("goalsLead", { hits: GOAL_HITS })}
-          {me && <> {t("slotsHint")}</>}</p>
-        <div className="grid gap-3 md:grid-cols-3">
-          {slots.map((g, i) =>
-            me ? (
-              <GoalSlot
-                key={i}
-                index={i}
-                current={picks[i] ?? "auto"}
-                choices={catalog}
-                groups={(["eco", "safety", "onediff"] as const).map((k) => ({ key: k, label: t(`pickGroup.${k}`) }))}
-                labels={{ choose: t("slotChoose"), change: t("slotChange"), auto: t("slotAuto"), autoHelp: t("slotAutoHelp"), none: t("slotNone"), saving: t("slotSaving") }}
-              >
-                {g && <GoalCard g={g} tip={goalTips.get(g.key)} />}
-              </GoalSlot>
-            ) : (
-              g && <GoalCard key={g.key} g={g} tip={goalTips.get(g.key)} />
-            ),
-          )}
-        </div>
-      </section>
-
-      {/* Goals the player picks (Martin, 14/12), on their own page only: all their accounts added up. */}
-      {!embedded && !sp.ids && (
-        <Suspense fallback={<p className="animate-pulse text-sm text-muted-foreground">{t("readingYourLatestGames")}</p>}>
-          <PersonalGoals profileIds={mine} path={PATH} status={sp.objectif} />
-        </Suspense>
-      )}
-
-      <section className="space-y-3">
-        <h2 className="text-lg font-semibold">{t("reviewOfYour")}{" "}{a.games} {t("lastGames")}</h2>
-        {a.axes.length === 0 ? (
-          <p className="text-sm text-muted-foreground">
-            {t("aoe4worldDoesnTHaveA")}</p>
-        ) : (
-          <Card>
-            <CardContent className="space-y-4">
-              {a.axes.map((x) => (
-                <div key={x.key} className="space-y-1.5">
-                  <div className="flex flex-col gap-x-3 text-sm sm:flex-row sm:justify-between">
-                    <span className="font-medium">{x.label}</span>
-                    <span className="text-muted-foreground">{x.display}</span>
-                  </div>
-                  <Bar value={x.score} max={100} tone={axisTone(x)} />
-                </div>
-              ))}
-            </CardContent>
-          </Card>
-        )}
-      </section>
-
-      <section className="grid gap-3 sm:grid-cols-3">
-        <Card size="sm">
-          <CardContent className="flex gap-3">
-            <Flame className={`size-6 shrink-0 ${s.currentKind === "win" ? "text-brand-text" : "text-muted-foreground"}`} />
-            <div>
-              <p className="font-medium">
-                {s.currentKind === "win" ? pick(lang, `${s.current} victoire${s.current > 1 ? "s" : ""} d'affilée`, `${s.current} win${s.current > 1 ? "s" : ""} in a row`) : s.currentKind === "loss" ? pick(lang, `${s.current} défaite${s.current > 1 ? "s" : ""} de suite`, `${s.current} loss${s.current > 1 ? "es" : ""} in a row`) : pick(lang, "Pas encore de série", "No streak yet")}
-              </p>
-              <p className="text-sm text-muted-foreground">{t("currentStreak")}</p>
-            </div>
-          </CardContent>
-        </Card>
-        <Card size="sm">
-          <CardContent className="flex gap-3">
-            <Trophy className="size-6 shrink-0 text-brand-text" />
-            <div>
-              <p className="font-medium">{s.bestWin} {t("wins")}</p>
-              <p className="text-sm text-muted-foreground">{t("bestStreakOverYour")}{" "}{history.length} {t("lastGames")}</p>
-            </div>
-          </CardContent>
-        </Card>
-        <Card size="sm">
-          <CardContent className="flex gap-3">
-            <Medal className="size-6 shrink-0 text-brand-text" />
-            <div className="min-w-0 flex-1 space-y-1.5">
-              <p className="font-medium">
-                {challenge ? t("challengeLine", { civ: civLabel(challenge.civilization, lang), games: challenge.games, next: challenge.next }) : t("noChallenge")}
-              </p>
-              {challenge && <Bar value={challenge.games - challenge.previous} max={challenge.next - challenge.previous} />}
-            </div>
-          </CardContent>
-        </Card>
-      </section>
+      <Suspense
+        fallback={
+          <div className="space-y-3">
+            <p className="animate-pulse text-sm text-muted-foreground">{t("computingYourReview")}</p>
+            <div className="h-12 animate-pulse rounded-xl bg-muted/30" aria-hidden />
+            <div className="h-44 animate-pulse rounded-xl bg-muted/30" aria-hidden />
+            <div className="h-44 animate-pulse rounded-xl bg-muted/30" aria-hidden />
+          </div>
+        }
+      >
+        {body.then((b) => b.top)}
+      </Suspense>
 
       <section id="ligues" className="scroll-mt-24 space-y-3">
         <h2 className="text-lg font-semibold">{th("leaguesTitle")}</h2>
@@ -486,12 +518,7 @@ export async function ProgressView({ searchParams, embedded = false, path = "/ao
         </Suspense>
       </section>
 
-      <section id="badges" className="scroll-mt-24 space-y-3">
-        <h2 className="text-lg font-semibold">{t("badgesOfTheWeek")}</h2>
-        <Suspense fallback={<p className="text-sm text-muted-foreground">{t("computingYourBadges")}</p>}>
-          <MomentBadges profileIds={ids} week={weekProgress} />
-        </Suspense>
-      </section>
+      <Suspense fallback={null}>{body.then((b) => b.badges)}</Suspense>
 
       <section className="space-y-3">
         <h2 className="text-lg font-semibold">{t("civilizationMasteries")}</h2>

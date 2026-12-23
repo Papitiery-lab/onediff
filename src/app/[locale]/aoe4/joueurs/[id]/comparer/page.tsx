@@ -12,6 +12,9 @@ import { civLabel, formatTime, modeLabel } from "@/games/aoe4/aoe4world/labels";
 import { civTally, frequentTeammates, headToHead, mapTally } from "@/games/aoe4/aoe4world/player-stats";
 import { rankLevelLabel } from "@/games/aoe4/aoe4world/stats";
 import type { Game, ModeStats, Player } from "@/games/aoe4/aoe4world/types";
+import { CustomGameRow } from "@/games/aoe4/components/custom-games";
+import { getCustomGames } from "@/games/aoe4/relic/client";
+import { trainings } from "@/games/aoe4/relic/custom-games";
 import { PlayerTabs } from "@/games/aoe4/components/player-tabs";
 import { RankBadge } from "@/games/aoe4/components/rank-badge";
 import { StatBlock, WinRow } from "@/games/aoe4/components/stat-blocks";
@@ -105,6 +108,30 @@ function Side({ p, games }: { p: Player; games: Game[] }) {
         ))}
       </StatBlock>
     </div>
+  );
+}
+
+/** Custom games between the two players, kept apart from the ranked head to head. Empty when there is none or the service is silent. */
+async function Trainings({ id, bId, aName, lang }: { id: number; bId: number; aName: string; lang: Lang }) {
+  const [custom, t] = await Promise.all([getCustomGames(id), getTranslations("Aoe4Compare")]);
+  const tr = trainings(custom, id, bId);
+  if (tr.games === 0) return null;
+  return (
+    <section aria-labelledby="entrainements" className="space-y-3">
+      <StatBlock title={t("trainings")} hint={t("trainingsHint", { name: aName })}>
+        <p id="entrainements" className="tabular-nums">
+          <span className="score text-3xl">
+            {tr.wins} – {tr.games - tr.wins}
+          </span>
+          <span className="text-sm text-muted-foreground"> · {t("games", { count: tr.games })}</span>
+        </p>
+      </StatBlock>
+      <ul className="divide-y divide-border rounded-xl border border-border bg-card px-4">
+        {tr.latest.slice(0, 10).map(({ game }) => (
+          <CustomGameRow key={game.id} game={game} id={id} lang={lang} vs="vs" />
+        ))}
+      </ul>
+    </section>
   );
 }
 
@@ -230,6 +257,11 @@ async function Compare({ params, searchParams }: { params: Promise<{ id: string 
             : t("shared", { count: shared.games.length })}
         </p>
       </section>
+
+      {/* Custom games come from another service: they never hold the page (own Suspense, nothing while they load). */}
+      <Suspense fallback={null}>
+        <Trainings id={id} bId={b.profile_id} aName={a.name} lang={lang} />
+      </Suspense>
 
       <section aria-label={t("sideBySide")} className="grid gap-6 md:grid-cols-2">
         <Side p={a} games={gamesA} />

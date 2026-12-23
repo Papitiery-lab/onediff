@@ -128,7 +128,7 @@ export async function AccountIndicator() {
         {/* Signed in: a teal dot. */}
         <span aria-hidden className="absolute -right-0.5 -bottom-0.5 size-3 rounded-full border-2 border-background bg-teal shadow-[0_0_8px_var(--teal)]" />
       </summary>
-      <div className="absolute right-0 z-40 mt-2 w-72 animate-in overflow-hidden rounded-xl border border-border bg-popover p-1 text-sm shadow-xl fade-in slide-in-from-top-1 duration-150">
+      <div className="absolute right-0 z-[var(--z-menu)] mt-2 w-72 animate-in overflow-hidden rounded-xl border border-border bg-popover p-1 text-sm shadow-xl fade-in slide-in-from-top-1 duration-150">
         <p className="border-b border-border px-3 pt-1 pb-2 text-xs text-muted-foreground">
           {via && <span className="block">{t("via", { provider: via })}</span>}
           {/* The accounts by name (Martin, 06/12), not a count. */}

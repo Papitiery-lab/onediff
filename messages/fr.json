@@ -1216,6 +1216,10 @@
     "sortOldest": "Plus anciennes"
   },
   "Nav": {
+    "wowArmory": "Armurerie",
+    "wowArmoryDesc": "Personnages et guildes",
+    "wowPveShort": "PvE",
+    "wowPvpShort": "PvP",
     "new": "Nouveau",
     "videosTabLatest": "Dernières vidéos",
     "videosTabGames": "Parties à regarder",
@@ -1358,6 +1362,10 @@
     "wowForeverMetaDesc": "Conseils des créateurs",
     "wowPvpAdvice": "Conseils JcJ",
     "wowPvpAdviceDesc": "Arène et champs de bataille, par classe",
+    "wowRaidTier": "Tier list de raid",
+    "wowRaidTierDesc": "Les spés rangées par boss",
+    "wowBoss": "Boss de raid",
+    "wowBossDesc": "Capacités et correctifs",
     "wowBuildsDesc": "Talents et équipement des meilleurs joueurs",
     "wowMythic": "Mythique+",
     "wowMythicDesc": "Affixes, scores et meilleures clés",
@@ -1628,7 +1636,10 @@
     "scoutOpenings": "Ouvertures repérées sur {n} parties",
     "scoutHow": "À faire :",
     "scoutTips": "Conseils des créateurs pour affronter : {civ}",
-    "tabBadges": "Badges"
+    "tabBadges": "Badges",
+    "customTitle": "Parties personnalisées",
+    "customHint": "Tes entraînements entre joueurs, lus dans le jeu. Ils ne comptent ni dans les stats classées ni dans Ma progression, et n'ont pas d'analyse détaillée.",
+    "customVs": "contre"
   },
   "Aoe4Boards": {
     "title": "Classements",
@@ -1782,7 +1793,9 @@
     "sideBySide": "Côte à côte",
     "loading": "Chargement de la comparaison…",
     "ariaA": "Premier joueur",
-    "vs": "contre"
+    "vs": "contre",
+    "trainings": "Entraînements en 1 contre 1",
+    "trainingsHint": "Parties personnalisées, hors classé · victoires de {name}"
   },
   "Aoe4Chart": {
     "notEnough": "Pas assez de parties pour tracer une courbe.",
@@ -2684,8 +2697,8 @@
   },
   "Seo": {
     "home": {
-      "title": "1DIFF · Analyse AoE IV, StarCraft II, Pokémon, WoW",
-      "description": "Analyse tes parties d'Age of Empires IV : note sur 100, MVP, conseils. Encyclopédies, tier lists et e-sport pour StarCraft II, Pokémon, WoW. Gratuit, sans pub."
+      "title": "1DIFF · Analyse {games}",
+      "description": "Analyse tes parties d'Age of Empires IV : note sur 100, MVP, conseils. Encyclopédies, tier lists et e-sport pour {others}. Gratuit, sans pub."
     },
     "aoe4": {
       "title": "Age of Empires IV : analyse de parties et méta",
@@ -3394,6 +3407,7 @@
     "noVotesYet": "Vote sur un match pour entrer au classement.",
     "nextStep": "Encore {left} points pour le prochain badge",
     "toPredict": "À pronostiquer",
+    "undatedNote": "Les équipes de {names} sont connues, mais Liquipedia n'a pas encore publié l'horaire de leurs matchs : le vote s'ouvre dès que l'horaire est affiché, jusqu'au début du match.",
     "waitingNote": "Pas encore de vote pour {names} : les matchs sont encore « à déterminer ». Chaque match s'ouvre au vote dès que l'horaire et les deux joueurs sont publiés sur Liquipedia, jusqu'au début du match.",
     "sourcesDown": "Les calendriers de tournois ne répondent pas pour l'instant. Réessaie dans quelques minutes.",
     "noneOpen": "Aucun match ouvert aux votes pour l'instant. Reviens quand les prochains matchs sont annoncés.",
@@ -4341,6 +4355,7 @@
     "soonLevel": "Niveau bientôt"
   },
   "Wow": {
+    "foreverMineEmpty": "Tu n'as pas encore de favori sur WoW Forever. Cherche un personnage ou une guilde, puis ajoute-le avec l'étoile.",
     "title": "World of Warcraft",
     "searchLabel": "Chercher un personnage",
     "searchPlaceholder": "Pseudo, Pseudo-Royaume ou adresse",
@@ -5630,11 +5645,32 @@
     "raidRankingsDesc": "Les meilleurs parses de chaque spécialisation sur chaque boss, d'après Warcraft Logs.",
     "ahTile": "Hôtel des ventes",
     "ahTileDesc": "Les prix des objets les plus échangés, par hôtel des ventes.",
-    "pvpRetailIntro": "Les conseils des créateurs pour l'arène et les champs de bataille, classés par classe et par spécialisation."
+    "pvpRetailIntro": "Les conseils des créateurs pour l'arène et les champs de bataille, classés par classe et par spécialisation.",
+    "filterClass": "Filtrer par classe",
+    "everyClass": "Toutes",
+    "raidTier": "Tier list de raid",
+    "raidTierDesc": "Les spés rangées boss par boss, d'après les meilleurs parses.",
+    "classLead": "{n} conseils tirés de {videos} vidéos de créateurs, relus et résumés.",
+    "filterTopic": "Filtrer par sujet",
+    "everyTopic": "Tout",
+    "topic_leveling": "Niveau",
+    "topic_dungeon": "Donjons",
+    "topic_raid": "Raids",
+    "topic_pvp": "JcJ",
+    "topic_economy": "Or et métiers",
+    "levelStats": "{n} conseils tirés de {videos} vidéos de créateurs.",
+    "level_start": "Bien démarrer",
+    "level_questsDungeons": "Quêtes et donjons",
+    "level_gold": "Or et montures",
+    "levelByClass": "Monter ta classe",
+    "levelClassCount": "{n, plural, =0 {Pas encore de conseil} one {# conseil} other {# conseils}}",
+    "bossTile": "Boss de raid",
+    "bossTileDesc": "Capacités et correctifs, boss par boss.",
+    "videosHeading": "Vidéos pour aller plus loin"
   },
   "WowAh": {
     "title": "Hôtel des ventes WoW Forever",
-    "intro": "Les prix de l'hôtel des ventes de WoW Forever, lus chez Blizzard : les objets les plus échangés, les plus chers, ou un objet précis par son nom.",
+    "intro": "Les prix de l'hôtel des ventes de WoW Forever, lus chez Blizzard : choisis ton camp, une catégorie, et trie par prix ou par nombre d'offres.",
     "unavailable": "Blizzard ne répond pas pour l'hôtel des ventes de WoW Forever pour le moment. Réessaie dans quelques minutes.",
     "housesDown": "Cet hôtel des ventes est vide ou illisible pour le moment.",
     "rulesets": "Règles de jeu",
@@ -5675,7 +5711,25 @@
     "zones": "Raids",
     "bosses": "Boss",
     "classes": "Classes",
-    "specs": "Spécialisations"
+    "specs": "Spécialisations",
+    "role": "Rôle",
+    "roleDps": "Dégâts",
+    "roleHeal": "Soins",
+    "tierTitle": "Tier list de raid WoW Forever",
+    "tierIntro": "Les spécialisations rangées boss par boss selon ce que font leurs meilleurs joueurs, d'après Warcraft Logs.",
+    "tierBasis": "Classement par médiane des 20 meilleurs parses de chaque spécialisation, comparée à la meilleure (S dès 95 %, A dès 85 %, B dès 70 %). Elle montre ce que réussissent les meilleurs joueurs, donc elle favorise les spés très jouées au sommet. Une spé avec moins de 5 parses n'apparaît pas. Touche une spé pour voir ses parses."
+  },
+  "WowBoss": {
+    "title": "Guide des boss de raid WoW Forever",
+    "intro": "Les boss des raids de Forever et leurs capacités, réécrits par 1DIFF à partir du Warcraft Wiki. Le wiki décrit peu de stratégie : nous n'en inventons pas, les vidéos viendront la compléter.",
+    "warn": "Les capacités changent souvent avec les correctifs, surtout depuis la sortie : chaque fiche indique la date de vérification et le dernier correctif connu. En cas de doute, fie-toi à ce que tu vois en jeu.",
+    "raidMeta": "{players} joueurs · niveau {level}",
+    "parses": "Meilleurs parses",
+    "hotfix": "Dernier correctif noté : {text}",
+    "source": "Source : Warcraft Wiki (CC BY-SA 4.0), texte adapté par 1DIFF, vérifié le {date}.",
+    "openWiki": "Voir la page du wiki",
+    "more": "Onyxia et les donjons arrivent ensuite. Textes sous licence CC BY-SA 4.0, adaptés du Warcraft Wiki.",
+    "otherBosses": "Autres boss : meilleurs parses"
   },
   "LolKnowledge": {
     "title": "Ce que disent les créateurs",
@@ -5972,7 +6026,7 @@
   },
   "Aoe4Draft": {
     "title": "Draft AoE IV",
-    "lead": "Comme en tournoi, en 1v1, 2v2 ou 3v3 : bannissez des cartes, choisissez-les, bannissez des civs, puis à chaque partie chaque camp prend une civ de plus que de joueurs en secret et snipe l'une de celles de l'adversaire. Les scores se valident partie par partie, du BO1 au BO9.",
+    "lead": "Comme en tournoi, en 1v1, 2v2 ou 3v3 : bannissez des cartes, choisissez-les, bannissez des civs à l'adversaire, puis à chaque partie chaque camp prend à tour de rôle une civ de plus que de joueurs et snipe l'une de celles de l'adversaire. Les scores se valident partie par partie, du BO1 au BO9.",
     "create": "Créer une room",
     "format": "Format",
     "timer": "Temps par choix",
@@ -5991,7 +6045,7 @@
     "how": "Comment ça marche",
     "how1": "Crée la room, puis envoie le lien à ton adversaire : il la rejoint avec son compte.",
     "how2": "Cartes : chacun en bannit, puis vous les choisissez à tour de rôle ; la dernière est tirée au sort parmi celles qui restent.",
-    "how3": "Civs : chacun en bannit, puis à chaque partie vous prenez en secret 2 civs en 1v1 (3 en 2v2, 4 en 3v3) et retirez (snipe) l'une de celles de l'adversaire. En 1v1, une civ jouée ne peut plus être reprise par le même joueur.",
+    "how3": "Civs : chacun bannit des civs à son adversaire (lui-même peut encore les jouer). À chaque partie, vous prenez à tour de rôle 2 civs en 1v1 (3 en 2v2, 4 en 3v3) : une civ prise n'est plus disponible pour l'autre. Puis chacun retire (snipe) l'une de celles de l'adversaire. En 1v1, une civ déjà jouée ne peut plus être reprise par le même joueur.",
     "how4": "Après chaque partie, les deux joueurs indiquent le gagnant : la partie compte quand les deux sont d'accord.",
     "roomTitle": "Draft {format}",
     "share": "Copier le lien",
@@ -6005,11 +6059,11 @@
     "theirTurn": "Au tour de {name}",
     "doMapBan": "Bannis une carte",
     "doMapPick": "Choisis une carte",
-    "doCivBan": "Bannis une civilisation",
-    "doPick2": "Partie {n} : choisis {k} civs en secret",
+    "doCivBan": "Bannis une civilisation à ton adversaire",
+    "doPick2": "Partie {n} : choisis ta civ {i} sur {k}",
     "doSnipe": "Partie {n} : snipe une des {k} civs de l'adversaire",
     "doReport": "Partie {n} : qui a gagné ?",
-    "waitPick2": "Partie {n} : choix des civs en secret",
+    "waitPick2": "partie {n}, choix des civs",
     "waitSnipe": "Partie {n} : snipes en cours",
     "waitOther": "En attente de {name}",
     "confirm": "Valider",
@@ -6017,7 +6071,7 @@
     "mapBan": "Bannie par {name}",
     "mapPick": "Choisie par {name}",
     "decider": "Tirée au sort",
-    "civBans": "Civs bannies",
+    "civBans": "Bans",
     "mapsTitle": "Cartes",
     "civsTitle": "Civilisations",
     "games": "Parties",
@@ -6063,11 +6117,11 @@
     "teamNameJoin": "Nom de ton équipe (facultatif)",
     "joinTeam": "Rejoindre {name} comme coéquipier",
     "joinCaptain": "Rejoindre comme capitaine adverse",
-    "mateInfo": "Ton capitaine {name} fait les choix : tu vois les choix secrets de ton équipe.",
+    "mateInfo": "Ton capitaine {name} fait les choix pour ton équipe.",
     "weWon": "Mon équipe a gagné",
     "civBansChoice": "Civilisations bannies par joueur",
     "civBansAuto": "Auto",
-    "civBansHint": "Auto : 1 ban chacun jusqu'au BO3, 2 au-delà. 0 pour une série sans ban."
+    "civBansHint": "Chaque joueur bannit des civs à son adversaire seulement. Auto : 1 ban chacun jusqu'au BO3, 2 au-delà. 0 pour une série sans ban."
   },
   "Aoe4CivMatch": {
     "title": "Quelle civ pour moi ?",
@@ -6362,7 +6416,11 @@
     "copyOf": "Copie de « {title} » : la source sera citée sur la page de ton build.",
     "copySuffix": "(copie)",
     "iconsResources": "Ressources",
-    "iconsLandmarks": "Monuments"
+    "iconsLandmarks": "Monuments",
+    "needs": "Pour enregistrer, il manque : {what}.",
+    "needName": "un nom",
+    "needCiv": "la civilisation",
+    "needStep": "une étape"
   },
   "Aoe4Tourney": {
     "title": "Créateur de tournoi",
@@ -6501,7 +6559,12 @@
       "champion": "{name} remporte le tournoi !",
       "toPlay": "Matchs à jouer : {n}",
       "waiting": "En attente des prochains matchs."
-    }
+    },
+    "bansFact": "{n, plural, =0 {Sans ban de civilisation} one {# ban de civilisation par camp} other {# bans de civilisation par camp}}",
+    "bansAuto": "Bans de civilisation automatiques",
+    "deleteTitle": "Supprimer le tournoi",
+    "deleteWarn": "Le tournoi, son tableau et ses rooms de draft en cours sont supprimés pour tout le monde. C'est définitif. Les séries déjà terminées restent sur les profils des joueurs.",
+    "deleteConfirm": "Oui, supprimer ce tournoi"
   },
   "Aoe4BuildFavorites": {
     "title": "Mes builds favoris",
