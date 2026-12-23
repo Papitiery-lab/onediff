@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { tierList } from "./forever-tier";
 
-const ranks = (n: number, amount: number) => Array.from({ length: n }, () => ({ name: "x", amount, guild: null, server: null, ilvl: null }));
+const ranks = (n: number, amount: number) => Array.from({ length: n }, () => ({ name: "x", amount, guild: null, server: null, region: null, ilvl: null }));
 
 describe("tierList", () => {
   it("tiers specs by their median against the best one", () => {
