@@ -692,16 +692,19 @@ main h1.text-center:not(.no-bar)::after {
 /* Where a page's own sticky bar sits (civilization pages): under the site header, and from md up
    also under the game tabs, which stick there too (game-tabs.tsx: top 81px, 94px high). */
 :root {
-  --page-bar-top: 57px;
+  --header-h: 57px;
+  --tabs-h: 94px;
+  --page-bar-top: var(--header-h);
+  scroll-padding-top: calc(var(--page-bar-top) + 0.5rem);
 }
 @media (min-width: 40rem) {
   :root {
-    --page-bar-top: 81px;
+    --header-h: 81px;
   }
 }
 @media (min-width: 48rem) {
   :root {
-    --page-bar-top: 175px;
+    --page-bar-top: calc(var(--header-h) + var(--tabs-h));
   }
 }
 
