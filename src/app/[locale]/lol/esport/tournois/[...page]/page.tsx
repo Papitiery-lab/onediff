@@ -34,13 +34,7 @@ async function Body({ params }: { params: Promise<{ page: string[] }> }) {
   const [{ page }, t, lang] = await Promise.all([params, getTranslations("LolEsport"), getLocale() as Promise<Lang>]);
   const data = await getTournament(pageOf(page));
   if (data === "missing") notFound();
-  if (!data)
-    return (
-      <>
-        <h1 className="sr-only">{pageOf(page)}</h1>
-        <EmptyState>{t("unavailable")}</EmptyState>
-      </>
-    );
+  if (!data) return <EmptyState>{t("unavailable")}</EmptyState>;
   await io();
   const now = requestTime();
   const { tournament: x, matches, teams } = data;

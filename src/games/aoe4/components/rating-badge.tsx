@@ -72,7 +72,7 @@ export function RatingPanel({ ratings, viewer }: { ratings: Rating[]; viewer: nu
             >
               <span className="text-sm leading-tight">
                 {a.label}
-                {UNSCORED.has(a.key) && <span className="block text-xs text-muted-foreground">{tx("notScoredShort")}</span>}
+                {UNSCORED.has(a.key) && <span className="block text-[11px] text-muted-foreground">{tx("notScoredShort")}</span>}
               </span>
               <AxisCells value={a.value} />
               <span className="score text-right tabular-nums">{a.value ?? "—"}</span>

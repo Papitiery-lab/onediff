@@ -50,7 +50,7 @@ export async function AccountSwitch({
               aria-label={active ? t("backToAll", { name }) : t("showOnly", { name })}
               style={{ animationDelay: `${i * 70}ms` }}
               className={cn(
-                "min-w-44 max-w-[85vw]",
+                inline ? "w-48" : "w-56",
                 "group relative flex shrink-0 snap-start items-center gap-2.5 rounded-xl border bg-card px-3 py-2 transition-[transform,border-color,background-color] duration-200 animate-in fade-in slide-in-from-right-6 fill-mode-both hover:-translate-y-0.5 active:scale-[0.97]",
                 active ? "border-info bg-info/10 shadow-[inset_0_-2px_0_var(--info)] [animation:settle_320ms_cubic-bezier(0.3,1.5,0.5,1)]" : "border-border hover:border-info/60",
               )}
@@ -63,7 +63,7 @@ export async function AccountSwitch({
                 </span>
               )}
               <span className="min-w-0 flex-1">
-                <span className="block font-semibold break-words">{name}</span>
+                <span className="block truncate font-semibold">{name}</span>
                 <span className="mt-0.5 flex items-center gap-3 text-xs text-muted-foreground">
                   {(["rm_solo", "rm_team"] as const).map((k) => (
                     <span key={k} className="flex items-center gap-1">

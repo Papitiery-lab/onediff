@@ -1409,10 +1409,7 @@
     "buildFavorites": "My favourites",
     "buildFavoritesDesc": "The builds you kept",
     "myTournaments": "My tournaments",
-    "myTournamentsDesc": "Matches to play and results",
-    "myResultsDesc": "Your record and your battles",
-    "myTeamsDesc": "Your saved teams",
-    "myTeams": "My teams"
+    "myTournamentsDesc": "Matches to play and results"
   },
   "Lol": {
     "hubSignIn": "Sign in to see your profile and games.",
@@ -3527,8 +3524,7 @@
     "clearFilter": "Clear all",
     "oftenWith": "Often with:",
     "mostSeen": "Most seen:",
-    "noTeamWith": "No reference team has all these Pokémon. Remove one to widen the search.",
-    "showMore": "Show the other {n}"
+    "noTeamWith": "No reference team has all these Pokémon. Remove one to widen the search."
   },
   "PokemonBuilder": {
     "stat": {
@@ -5606,9 +5602,7 @@
     "otherTips": "Other tips",
     "oldPatch": "Tip from an older patch (12.1): check it in game.",
     "dungeonTipsMplusTitle": "Tips from videos, dungeon by dungeon · {season}",
-    "dungeonTipsMplusIntro": "How to approach each dungeon of the season: positioning, interrupts, dispels and moments not to miss, from creators' videos.",
-    "searchTips": "Search a word in the tips",
-    "sectionsNav": "Jump to a section"
+    "dungeonTipsMplusIntro": "How to approach each dungeon of the season: positioning, interrupts, dispels and moments not to miss, from creators' videos."
   },
   "WowAh": {
     "title": "WoW Forever auction house",

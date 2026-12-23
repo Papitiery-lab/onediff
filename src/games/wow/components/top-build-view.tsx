@@ -106,9 +106,9 @@ export async function TopBuildView({ stats, cls, spec }: { stats: BuildStats; cl
                       <span className="flex flex-wrap items-center gap-1.5 text-xs">
                         <span className="score font-bold text-brand-text">{pct(main.share)}</span>
                         {main.ilvl ? <span className="score text-muted-foreground">ilvl {main.ilvl}</span> : null}
-                        {main.set && <span className="rounded bg-purple-500/20 px-1.5 text-xs font-semibold uppercase" title={main.set}>{t("badgeSet")}</span>}
-                        {main.craft && <span className="rounded bg-brand/20 px-1.5 text-xs font-semibold uppercase">{t("badgeCraft")}</span>}
-                        {main.embellished && <span className="rounded bg-info/20 px-1.5 text-xs font-semibold uppercase">{t("badgeEmbellished")}</span>}
+                        {main.set && <span className="rounded bg-purple-500/20 px-1.5 text-[10px] font-semibold uppercase" title={main.set}>{t("badgeSet")}</span>}
+                        {main.craft && <span className="rounded bg-brand/20 px-1.5 text-[10px] font-semibold uppercase">{t("badgeCraft")}</span>}
+                        {main.embellished && <span className="rounded bg-info/20 px-1.5 text-[10px] font-semibold uppercase">{t("badgeEmbellished")}</span>}
                       </span>
                     </span>
                   </Link>

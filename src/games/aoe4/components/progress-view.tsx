@@ -1,4 +1,3 @@
-import { FoldSection } from "@/components/common/fold-section";
 import { pick } from "@/i18n/format";
 import { timed } from "@/core/site/perf";
 import { setAnalysisLang } from "@/i18n/analysis-lang";
@@ -328,7 +327,8 @@ export async function ProgressView({ searchParams, embedded = false, path = "/ao
               </Suspense>
             )}
 
-            <FoldSection title={<>{t("reviewOfYour")}{" "}{a.games} {t("lastGames")}</>}>
+            <section className="space-y-3">
+              <h2 className="text-lg font-semibold">{t("reviewOfYour")}{" "}{a.games} {t("lastGames")}</h2>
               {a.axes.length === 0 ? (
                 <p className="text-sm text-muted-foreground">
                   {t("aoe4worldDoesnTHaveA")}</p>
@@ -347,7 +347,7 @@ export async function ProgressView({ searchParams, embedded = false, path = "/ao
                   </CardContent>
                 </Card>
               )}
-            </FoldSection>
+            </section>
 
             <section className="grid gap-3 sm:grid-cols-3">
               <Card size="sm">
@@ -385,11 +385,12 @@ export async function ProgressView({ searchParams, embedded = false, path = "/ao
         </>
       ),
       badges: (
-          <FoldSection id="badges" title={<>{t("badgesOfTheWeek")}</>}>
+          <section id="badges" className="scroll-mt-24 space-y-3">
+            <h2 className="text-lg font-semibold">{t("badgesOfTheWeek")}</h2>
             <Suspense fallback={<p className="text-sm text-muted-foreground">{t("computingYourBadges")}</p>}>
               <MomentBadges profileIds={ids} week={weekProgress} />
             </Suspense>
-          </FoldSection>
+          </section>
       ),
     };
   });
@@ -441,43 +442,49 @@ export async function ProgressView({ searchParams, embedded = false, path = "/ao
         {body.then((b) => b.top)}
       </Suspense>
 
-      <FoldSection id="ligues" title={<>{th("leaguesTitle")}</>}>
+      <section id="ligues" className="scroll-mt-24 space-y-3">
+        <h2 className="text-lg font-semibold">{th("leaguesTitle")}</h2>
         <Suspense fallback={<p className="text-sm text-muted-foreground">…</p>}>
           <LeagueCards profileIds={ids} />
         </Suspense>
-      </FoldSection>
+      </section>
 
-      <FoldSection id="cote" title={<>{t("ratingCurvesTitle")}</>}>
+      <section id="cote" className="scroll-mt-24 space-y-3">
+        <h2 className="text-lg font-semibold">{t("ratingCurvesTitle")}</h2>
         <Suspense fallback={<div className="aspect-[720/150] w-full animate-pulse rounded-xl bg-muted/40" aria-hidden />}>
           <RatingCurves id={ids[0]} />
         </Suspense>
-      </FoldSection>
+      </section>
 
-      <FoldSection id="habitudes" title={<>{th("habitsTitle")}</>}>
+      <section id="habitudes" className="scroll-mt-24 space-y-3">
+        <h2 className="text-lg font-semibold">{th("habitsTitle")}</h2>
         <Suspense fallback={<p className="animate-pulse text-sm text-muted-foreground">{t("readingYourLatestGames")}</p>}>
           <HabitCards profileIds={ids} />
         </Suspense>
-      </FoldSection>
+      </section>
 
       <Suspense fallback={null}>{body.then((b) => b.badges)}</Suspense>
 
-      <FoldSection title={<>{t("civilizationMasteries")}</>}>
+      <section className="space-y-3">
+        <h2 className="text-lg font-semibold">{t("civilizationMasteries")}</h2>
         <Suspense fallback={<p className="text-sm text-muted-foreground">{t("computingYourMasteries")}</p>}>
           <CivMasteries profileIds={ids} />
         </Suspense>
-      </FoldSection>
+      </section>
 
-      <FoldSection title={<>{t("yourPlayStyle")}</>}>
+      <section className="space-y-3">
+        <h2 className="text-lg font-semibold">{t("yourPlayStyle")}</h2>
         <Suspense fallback={<p className="text-sm text-muted-foreground">{t("readingYourLatestGames")}</p>}>
           <StyleBadges profileIds={ids} own={!sp.ids} />
         </Suspense>
-      </FoldSection>
+      </section>
 
-      <FoldSection title={<>{t("yourRhythm")}</>}>
+      <section className="space-y-3">
+        <h2 className="text-lg font-semibold">{t("yourRhythm")}</h2>
         <Suspense fallback={<p className="text-sm text-muted-foreground">{t("readingYourPlaySchedule")}</p>}>
           <RhythmBadges profileIds={ids} />
         </Suspense>
-      </FoldSection>
+      </section>
 
       <Suspense fallback={null}>
         <MetaBadges profileIds={ids} />

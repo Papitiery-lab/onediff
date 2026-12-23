@@ -86,7 +86,7 @@ function SideEditor({ side, set, label, accent }: { side: Side; set: (patch: Par
         </label>
         <label className="space-y-1 text-sm">
           <span className="font-semibold">{t("hp", { pct: side.hpPct })}</span>
-          <input type="range" min={1} max={100} value={side.hpPct} onChange={(e) => set({ hpPct: Number(e.target.value) })} className="h-10 w-full accent-[var(--color-brand)]" />
+          <input type="range" min={1} max={100} value={side.hpPct} onChange={(e) => set({ hpPct: Number(e.target.value) })} className="w-full accent-[var(--color-brand)]" />
           <label className="flex items-center gap-2 text-xs"><input type="checkbox" checked={side.burned} onChange={(e) => set({ burned: e.target.checked })} /> {t("burned")}</label>
         </label>
       </div>
@@ -102,7 +102,7 @@ function SideEditor({ side, set, label, accent }: { side: Side; set: (patch: Par
             return (
               <li key={k} className="grid grid-cols-[4.2rem_1fr_1.6rem_2.4rem] items-center gap-2 text-sm whitespace-nowrap">
                 <span className="text-muted-foreground">{t(`stat.${k}`)}</span>
-                <input type="range" min={0} max={MAX_PER_STAT} value={side.points[k]} onChange={(e) => setPoints(k, Number(e.target.value))} aria-label={t(`stat.${k}`)} className="h-10 accent-[var(--color-brand)]" />
+                <input type="range" min={0} max={MAX_PER_STAT} value={side.points[k]} onChange={(e) => setPoints(k, Number(e.target.value))} aria-label={t(`stat.${k}`)} className="accent-[var(--color-brand)]" />
                 <span className="text-right font-mono text-xs tabular-nums">{side.points[k]}</span>
                 <span className="text-right font-mono font-semibold tabular-nums">{k === "hp" ? maxHp(c) : statOf(c, k)}</span>
               </li>
@@ -117,7 +117,7 @@ function SideEditor({ side, set, label, accent }: { side: Side; set: (patch: Par
           {BOOSTS.map((k) => (
             <label key={k} className="flex items-center gap-1 text-xs">
               <span className="text-muted-foreground">{t(`stat.${k}`)}</span>
-              <select value={side.boosts[k]} onChange={(e) => set({ boosts: { ...side.boosts, [k]: Number(e.target.value) } })} className="h-10 rounded-md border border-border bg-background px-1 font-mono">
+              <select value={side.boosts[k]} onChange={(e) => set({ boosts: { ...side.boosts, [k]: Number(e.target.value) } })} className="h-8 rounded-md border border-border bg-background px-1 font-mono">
                 {Array.from({ length: 13 }, (_, i) => i - 6).map((v) => <option key={v} value={v}>{v > 0 ? `+${v}` : v}</option>)}
               </select>
             </label>
@@ -218,7 +218,7 @@ function JumpToResults({ target, label }: { target: RefObject<HTMLDivElement | n
   }, [target]);
   if (visible) return null;
   return (
-    <button type="button" onClick={() => target.current?.scrollIntoView({ behavior: "smooth", block: "start" })} className="inline-flex h-10 items-center gap-2 self-start rounded-lg bg-brand px-4 text-sm font-semibold text-on-brand lg:hidden">
+    <button type="button" onClick={() => target.current?.scrollIntoView({ behavior: "smooth", block: "start" })} className="fixed right-4 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] z-30 inline-flex items-center gap-2 rounded-full bg-brand px-4 py-2.5 text-sm font-semibold text-on-brand shadow-xl lg:hidden">
       <ArrowDown className="size-4" aria-hidden /> {label}
     </button>
   );
@@ -266,14 +266,13 @@ export function BattleSimulator({ initial }: { initial: [string, string] }) {
     </label>
   );
   const sel = (value: string, onChange: (v: string) => void, options: string[], label: (o: string) => string) => (
-    <select value={value} onChange={(e) => onChange(e.target.value)} className="h-10 rounded-md border border-border bg-background px-2 text-sm">
+    <select value={value} onChange={(e) => onChange(e.target.value)} className="h-9 rounded-md border border-border bg-background px-2 text-sm">
       {options.map((o) => <option key={o} value={o}>{label(o)}</option>)}
     </select>
   );
 
   return (
     <div className="space-y-6">
-      {ca && cb && <JumpToResults target={results} label={t("seeDamage")} />}
       <div className="grid items-start gap-4 lg:grid-cols-[1fr_auto_1fr]">
         <SideEditor side={a} set={pick("a")} label={t("sideA")} accent="border-info/50" />
         <button type="button" onClick={swap} aria-label={t("swap")} title={t("swap")} className="mx-auto grid size-11 place-items-center rounded-full border border-border bg-card hover:border-info max-lg:rotate-90 lg:mt-24">
@@ -296,6 +295,7 @@ export function BattleSimulator({ initial }: { initial: [string, string] }) {
         <p className="text-xs text-muted-foreground">{t("fieldHint")}</p>
       </section>
 
+      {ca && cb && <JumpToResults target={results} label={t("seeDamage")} />}
       {ca && cb && (
         <div ref={results} className="grid scroll-mt-20 gap-4 lg:grid-cols-2">
           {([["a", ca, cb, a], ["b", cb, ca, b]] as const).map(([side, att, def, s]) => (

@@ -1,4 +1,3 @@
-import { FoldSection } from "@/components/common/fold-section";
 import { isPausedGame } from "@/core/site/features";
 import { Link } from "@/i18n/navigation";
 import { ArrowRight, BadgeCheck, Check, CircleHelp, Globe, LogOut, Plus, Star } from "lucide-react";
@@ -278,7 +277,8 @@ export async function AccountWithDb() {
         </ScrollRow>
       </nav>
       <div className="min-w-0 space-y-12">
-      <FoldSection id="profil" open={true} titleClassName="text-2xl font-bold" title={t("groupProfile")} className="scroll-mt-40 space-y-6">
+      <section id="profil" aria-labelledby="profil-titre" className="scroll-mt-40 space-y-6">
+        <h2 id="profil-titre" className="border-b border-border pb-2 text-2xl font-bold">{t("groupProfile")}</h2>
       <p className="text-muted-foreground">
         {t.rich("signedInAs", { name: a.user.name, b: (chunks) => <span className="font-medium text-foreground">{chunks}</span> })}
       </p>
@@ -287,8 +287,9 @@ export async function AccountWithDb() {
         <LevelsSummary account={a} />
       </Suspense>
 
-      </FoldSection>
-      <FoldSection id="connexion" open={false} titleClassName="text-2xl font-bold" title={t("groupSecurity")} className="scroll-mt-40 space-y-6">
+      </section>
+      <section id="connexion" aria-labelledby="connexion-titre" className="scroll-mt-40 space-y-6">
+        <h2 id="connexion-titre" className="border-b border-border pb-2 text-2xl font-bold">{t("groupSecurity")}</h2>
       <ProfileSecurity username={a.user.username} hasPassword={pw} hasEmail={a.identities.some((i) => i.provider === "email")} />
 
       <section className="space-y-3">
@@ -313,8 +314,9 @@ export async function AccountWithDb() {
         <p className="text-xs text-muted-foreground">{t("steamLinkHint")}</p>
       </section>
 
-      </FoldSection>
-      <FoldSection id="comptes-jeu" open={false} titleClassName="text-2xl font-bold" title={t("groupGames")} className="scroll-mt-40 space-y-6">
+      </section>
+      <section id="comptes-jeu" aria-labelledby="comptes-jeu-titre" className="scroll-mt-40 space-y-6">
+        <h2 id="comptes-jeu-titre" className="border-b border-border pb-2 text-2xl font-bold">{t("groupGames")}</h2>
       <section id="mes-comptes" className="scroll-mt-24 space-y-3">
         <h3 className="text-xl font-bold">{t("myAccounts")}</h3>
         <Platforms identities={a.identities} mine={a.mine} linked={a.platforms} />
@@ -380,14 +382,15 @@ export async function AccountWithDb() {
         <AddProfile type="favori" placeholder={t("favoritePlaceholder")} />
       </section>
 
-      </FoldSection>
-      <FoldSection id="preferences" open={false} titleClassName="text-2xl font-bold" title={t("groupPrefs")} className="scroll-mt-40 space-y-6">
+      </section>
+      <section id="preferences" aria-labelledby="preferences-titre" className="scroll-mt-40 space-y-6">
+        <h2 id="preferences-titre" className="border-b border-border pb-2 text-2xl font-bold">{t("groupPrefs")}</h2>
       <form action={signOut}>
         <button className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
           <LogOut className="size-4" /> {t("signOut")}
         </button>
       </form>
-      </FoldSection>
+      </section>
       </div>
     </div>
   );

@@ -173,7 +173,7 @@ export async function ForeverAuctions({ searchParams }: { searchParams: Promise<
         {CAMPS.map((c) => (
           <Link key={c} href={href(p, { camp: c, n: PAGE })} className={`flex min-h-12 flex-col justify-center rounded-2xl border px-4 py-1.5 ${c === p.camp ? "border-brand bg-brand/15 text-brand-text" : "border-border bg-card text-muted-foreground hover:border-brand"}`}>
             <span className="text-sm font-medium">{CAMP_LABEL[c][lang]}</span>
-            <span className="text-xs leading-tight opacity-80">{CAMP_CITIES[c][lang]}</span>
+            <span className="text-[11px] leading-tight opacity-80">{CAMP_CITIES[c][lang]}</span>
           </Link>
         ))}
       </nav>

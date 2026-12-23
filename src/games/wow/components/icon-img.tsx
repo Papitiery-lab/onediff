@@ -7,7 +7,7 @@ export function IconImg({ src, label, short, size, className = "" }: { src: stri
   const [failed, setFailed] = useState(false);
   if (!src || failed)
     return (
-      <span title={label} aria-label={label} role="img" style={{ width: size, height: size, fontSize: Math.max(12, size * 0.36) }} className={`inline-flex shrink-0 items-center justify-center rounded-md border border-border bg-muted font-bold text-muted-foreground ${className}`}>
+      <span title={label} aria-label={label} role="img" style={{ width: size, height: size, fontSize: Math.max(9, size * 0.36) }} className={`inline-flex shrink-0 items-center justify-center rounded-md border border-border bg-muted font-bold text-muted-foreground ${className}`}>
         {short}
       </span>
     );

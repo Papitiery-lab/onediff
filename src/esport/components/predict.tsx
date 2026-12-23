@@ -1,8 +1,8 @@
 "use client";
 
-import { Check, ChevronDown } from "lucide-react";
+import { Check } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useState, type ReactNode } from "react";
+import { useState } from "react";
 import { toast } from "@/components/common/toaster";
 import { notifyCoinsChanged } from "@/components/common/coin-balance";
 import { Link } from "@/i18n/navigation";
@@ -95,7 +95,7 @@ export function PredictButtons({
               disabled={busy}
               onClick={() => send(on ? null : side, on ? 0 : stake)}
               className={cn(
-                compact ? "flex min-h-10 items-center justify-center gap-1.5 rounded-lg border px-2 py-1 text-xs font-medium transition-colors" : "flex min-h-11 items-center justify-center gap-1.5 rounded-lg border px-3 py-2 text-sm font-medium transition-colors",
+                compact ? "flex min-h-9 items-center justify-center gap-1.5 rounded-lg border px-2 py-1 text-xs font-medium transition-colors" : "flex min-h-11 items-center justify-center gap-1.5 rounded-lg border px-3 py-2 text-sm font-medium transition-colors",
                 on ? "border-brand bg-brand/15 text-foreground" : "border-border hover:border-info hover:bg-info/10",
               )}
             >
@@ -106,11 +106,10 @@ export function PredictButtons({
         })}
       </div>
       {pick ? (
-        <button type="button" disabled={busy} onClick={() => send(null, 0)} className="inline-flex min-h-10 items-center rounded-md border border-border px-3 text-xs font-medium text-muted-foreground hover:border-danger hover:text-danger disabled:opacity-50">
+        <button type="button" disabled={busy} onClick={() => send(null, 0)} className="inline-flex min-h-9 items-center rounded-md border border-border px-3 text-xs font-medium text-muted-foreground hover:border-danger hover:text-danger disabled:opacity-50">
           {t("withdraw")}
         </button>
       ) : null}
-      <StakeFold fold={Boolean(compact)} open={stake > 0} label={t("stakeLabel")} amount={stake > 0 ? String(stake) : ""}>
       <div className="flex flex-wrap items-center gap-2 text-sm">
         <span className="text-muted-foreground">{t("stakeLabel")}</span>
         {chips.map((c) => (
@@ -120,7 +119,7 @@ export function PredictButtons({
             disabled={busy || (!pick && c > 0)}
             onClick={() => (pick ? send(pick, c) : setStake(c))}
             aria-pressed={stake === c}
-            className={cn("h-10 rounded-md border px-2.5 text-xs tabular-nums transition-colors disabled:opacity-50", stake === c ? "border-mustard bg-mustard/15" : "border-border hover:border-mustard")}
+            className={cn("h-8 rounded-md border px-2.5 text-xs tabular-nums transition-colors disabled:opacity-50", stake === c ? "border-mustard bg-mustard/15" : "border-border hover:border-mustard")}
           >
             {c === 0 ? t("noStake") : c === max && c > 250 ? t("allIn", { n: c }) : c}
           </button>
@@ -152,29 +151,13 @@ export function PredictButtons({
           onChange={(e) => setTyped(e.target.value)}
           placeholder={String(stake || "")}
           disabled={busy}
-          className="h-10 w-28 rounded-md border border-border bg-background px-2 text-sm tabular-nums"
+          className="h-9 w-28 rounded-md border border-border bg-background px-2 text-sm tabular-nums"
         />
-        <button type="submit" disabled={busy || typed.trim() === ""} className="h-10 rounded-md border border-mustard px-3 text-xs font-medium hover:bg-mustard/15 disabled:opacity-50">
+        <button type="submit" disabled={busy || typed.trim() === ""} className="h-9 rounded-md border border-mustard px-3 text-xs font-medium hover:bg-mustard/15 disabled:opacity-50">
           {t("stakeApply")}
         </button>
         {pick === null && stake > 0 && <span className="text-xs text-muted-foreground">{t("stakeReady", { n: stake })}</span>}
       </form>
-      </StakeFold>
     </div>
-  );
-}
-
-/** In a list of matches the stake controls start folded (a match was 270 px tall): one line "Stake" that opens them. Always in the page, folded or not. */
-function StakeFold({ fold, open, label, amount, children }: { fold: boolean; open: boolean; label: string; amount: string; children: ReactNode }) {
-  if (!fold) return <>{children}</>;
-  return (
-    <details open={open} className="group space-y-2">
-      <summary className="flex min-h-10 cursor-pointer list-none items-center gap-2 text-xs text-muted-foreground hover:text-foreground [&::-webkit-details-marker]:hidden">
-        <ChevronDown aria-hidden className="size-4 transition-transform group-open:rotate-180" />
-        {label}
-        {amount && <span className="font-medium text-mustard-text tabular-nums">{amount}</span>}
-      </summary>
-      <div className="space-y-2">{children}</div>
-    </details>
   );
 }

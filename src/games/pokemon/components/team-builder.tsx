@@ -233,11 +233,11 @@ export function TeamBuilder({ initialAdd, initialTeam, partners, popular }: { in
                       title={`${speciesName(spc, lang)} · ${x.usage.toFixed(1)} %`}
                       className={cn("group relative flex w-full flex-col items-center rounded-lg border border-border p-1 text-center text-xs transition-colors", used ? "opacity-40" : "cursor-grab hover:border-brand/60 active:cursor-grabbing")}
                     >
-                      <span className="absolute top-0.5 left-1 font-mono text-xs text-muted-foreground tabular-nums">{i + 1}</span>
+                      <span className="absolute top-0.5 left-1 font-mono text-[10px] text-muted-foreground tabular-nums">{i + 1}</span>
                       <GripVertical className="absolute top-0.5 right-0.5 size-3 text-muted-foreground opacity-0 group-hover:opacity-100" aria-hidden />
                       <MonSprite species={spc} size={44} />
                       <span className="w-full truncate font-medium">{speciesName(spc, lang)}</span>
-                      <span className="font-mono text-xs text-muted-foreground tabular-nums">{x.usage.toFixed(1)} %</span>
+                      <span className="font-mono text-[10px] text-muted-foreground tabular-nums">{x.usage.toFixed(1)} %</span>
                     </button>
                   </li>
                 );
@@ -457,7 +457,7 @@ export function TeamBuilder({ initialAdd, initialTeam, partners, popular }: { in
         </div>
       </section>
 
-      <section id="mes-equipes" className="scroll-mt-28 space-y-4 rounded-xl border border-border bg-card p-5">
+      <section className="space-y-4 rounded-xl border border-border bg-card p-5">
         <h2 className="text-xl font-bold">{t("myTeams")}</h2>
         <div className="flex flex-wrap items-center gap-2">
           <input value={name} onChange={(e) => setName(e.target.value)} maxLength={50} placeholder={t("teamName")} aria-label={t("teamName")} className="h-10 min-w-0 flex-1 rounded-lg border border-border bg-background px-3 text-sm sm:max-w-xs" />

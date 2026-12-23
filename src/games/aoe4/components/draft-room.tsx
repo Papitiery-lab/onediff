@@ -1,6 +1,5 @@
 "use client";
 
-import { FoldSection } from "@/components/common/fold-section";
 import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { Check, Copy, Map as MapIcon, Crosshair, Dices, Link2, Shuffle, Timer, Trophy, X } from "lucide-react";
 import { draftMove } from "@/app/[locale]/aoe4/outils/draft/actions";
@@ -385,7 +384,7 @@ export function DraftRoom({
                     aria-pressed={ph.kind === "pick2" ? on : undefined}
                     onClick={() => onCiv(c.slug)}
                     className={cn(
-                      "flex w-full flex-col items-center gap-1 rounded-lg border px-1 py-2 text-center text-xs leading-tight transition sm:text-xs",
+                      "flex w-full flex-col items-center gap-1 rounded-lg border px-1 py-2 text-center text-[11px] leading-tight transition sm:text-xs",
                       on ? "border-brand bg-brand/15 font-semibold" : "border-border",
                       ok && !on && "hover:border-info",
                       !ok && !on && "opacity-40",
@@ -423,7 +422,8 @@ export function DraftRoom({
 
       {/* Games: map, both sides' picks and snipes, the civ played, the winner. */}
       {draft.games.length ? (
-        <FoldSection id="draft-games" open titleClassName="text-base" title={L.games} className="space-y-2">
+        <section className="space-y-2" aria-labelledby="draft-games">
+          <h2 id="draft-games" className="text-base font-semibold">{L.games}</h2>
           <ol className="space-y-2">
             {draft.games.map((g, i) => {
               const m = mapBy[g.map];
@@ -473,11 +473,12 @@ export function DraftRoom({
               );
             })}
           </ol>
-        </FoldSection>
+        </section>
       ) : null}
 
       {/* Maps: the pool and what became of each map. */}
-      <FoldSection id="draft-maps" titleClassName="text-base" title={L.mapsTitle} className="space-y-2">
+      <section className="space-y-2" aria-labelledby="draft-maps">
+        <h2 id="draft-maps" className="text-base font-semibold">{L.mapsTitle}</h2>
         <ul className="grid grid-cols-3 gap-2 sm:grid-cols-5 lg:grid-cols-7">
           {maps.map((m) => {
             const st = mapState(m.slug);
@@ -506,14 +507,14 @@ export function DraftRoom({
                   ) : null}
                   {st?.tone === "ban" ? <X className="absolute right-1 top-1 size-6 rounded-full bg-danger p-0.5 text-white" aria-hidden /> : null}
                   {st?.tone === "decider" ? <Shuffle className="absolute right-1 top-1 size-6 rounded-full bg-mustard p-1 text-white" aria-hidden /> : null}
-                  <span className="block truncate px-1.5 pt-1 text-xs font-medium sm:text-xs">{m.name}</span>
-                  <span className={cn("block truncate px-1.5 pb-1 text-xs", st?.tone === "ban" ? "text-danger" : "text-muted-foreground")}>{st?.label ?? "\u00a0"}</span>
+                  <span className="block truncate px-1.5 pt-1 text-[11px] font-medium sm:text-xs">{m.name}</span>
+                  <span className={cn("block truncate px-1.5 pb-1 text-[10px] sm:text-[11px]", st?.tone === "ban" ? "text-danger" : "text-muted-foreground")}>{st?.label ?? "\u00a0"}</span>
                 </button>
               </li>
             );
           })}
         </ul>
-      </FoldSection>
+      </section>
 
       {done ? (
         <button type="button" onClick={() => copy("recap")} className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-2 text-sm font-medium hover:border-info">

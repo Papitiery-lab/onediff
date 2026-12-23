@@ -1,5 +1,4 @@
 import { Suspense } from "react";
-import { FoldedList } from "@/components/common/folded-list";
 import { getLocale, getTranslations } from "next-intl/server";
 import { FilterLinks, withParams } from "@/components/common/filter-links";
 import { seoMetadata } from "@/core/site/seo";
@@ -38,7 +37,6 @@ async function Body({ searchParams }: { searchParams: PageProps<"/[locale]/pokem
         <h1 className="text-4xl font-semibold tracking-tight">{t("itemsTitle")}</h1>
         <p className="text-muted-foreground">{t("itemsIntro", { n: list.length })}</p>
       </header>
-      <div className="space-y-3 md:sticky md:top-[var(--page-bar-top)] md:z-[var(--z-sticky)] md:-mx-4 md:bg-background/95 md:px-4 md:py-2 md:backdrop-blur">
       <form action="/pokemon-champions/objets" className="flex flex-wrap gap-2" role="search">
         {kind && <input type="hidden" name="kind" value={kind} />}
         <input name="q" defaultValue={qRaw} placeholder={t("searchItem")} aria-label={t("searchItem")} className="h-10 min-w-0 flex-1 rounded-lg border border-border bg-card px-3 text-sm outline-none focus:border-info sm:max-w-sm" />
@@ -53,15 +51,11 @@ async function Body({ searchParams }: { searchParams: PageProps<"/[locale]/pokem
           { value: "mega", label: t("megaStones"), href: href("mega") },
         ]}
       />
-      </div>
       {list.length === 0 ? (
         <p className="text-muted-foreground">{t("noResult")}</p>
       ) : (
-        <FoldedList
-          className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3"
-          first={30}
-          more={(n) => t("showMore", { n })}
-          items={list.map(([id, i]) => (
+        <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+          {list.map(([id, i]) => (
             <li key={id} className="flex items-start gap-3 rounded-xl border border-border bg-card px-3.5 py-3">
               <ItemIcon name={i.name} size={36} />
               <div className="min-w-0">
@@ -70,7 +64,7 @@ async function Body({ searchParams }: { searchParams: PageProps<"/[locale]/pokem
               </div>
             </li>
           ))}
-        />
+        </ul>
       )}
       <PokemonSources />
     </div>

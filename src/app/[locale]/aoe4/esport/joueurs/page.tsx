@@ -48,7 +48,7 @@ async function Ranking({ searchParams }: { searchParams: Promise<{ page?: string
                   <td className="py-2">
                     <span className="flex min-w-0 items-center gap-2">
                       <CountryFlag code={r.country} />
-                      <Link href={playerHref(r.liquipediaName ?? r.name)} className="flex min-h-10 min-w-0 items-center truncate font-medium hover:text-brand-text hover:underline">
+                      <Link href={playerHref(r.liquipediaName ?? r.name)} className="truncate font-medium hover:text-brand-text hover:underline">
                         {r.liquipediaName ?? r.name}
                       </Link>
                       {!r.active && <span className="text-xs">({t("inactive")})</span>}
@@ -59,7 +59,7 @@ async function Ranking({ searchParams }: { searchParams: Promise<{ page?: string
                   <td className="py-2 text-right tabular-nums">{r.winRate === null ? "–" : pct(r.winRate, lang)}</td>
                   <td className="py-2 text-right">
                     {r.profileId && (
-                      <Link href={`/aoe4/joueurs/${r.profileId}`} className="inline-flex min-h-10 items-center text-xs text-brand-text hover:underline">
+                      <Link href={`/aoe4/joueurs/${r.profileId}`} className="text-xs text-brand-text hover:underline">
                         {t("ladderGames")} →
                       </Link>
                     )}

@@ -133,8 +133,8 @@ async function AllMaps({ t, sp, lang }: { t: T; sp: Search; lang: Lang }) {
                     <MapIcon className="size-8" />
                   </span>
                 )}
-                {ranked.has(m.slug) ? <span className="absolute left-1 top-1 rounded bg-brand/90 px-1.5 text-xs font-semibold text-on-brand">{t("inRanked")}</span> : null}
-                <span className="block truncate px-1.5 py-1 text-center text-xs font-medium sm:text-xs">{lang === "fr" ? m.fr : m.en}</span>
+                {ranked.has(m.slug) ? <span className="absolute left-1 top-1 rounded bg-brand/90 px-1.5 text-[10px] font-semibold text-on-brand">{t("inRanked")}</span> : null}
+                <span className="block truncate px-1.5 py-1 text-center text-[11px] font-medium sm:text-xs">{lang === "fr" ? m.fr : m.en}</span>
               </Link>
             </li>
           );

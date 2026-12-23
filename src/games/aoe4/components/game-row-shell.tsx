@@ -64,12 +64,12 @@ export function GameRowShell({
           aria-controls={panelId}
           onClick={toggle}
           className={cn(
-            "group relative flex min-w-0 flex-1 flex-wrap items-center gap-x-3 gap-y-2 py-2.5 pr-2 pl-3 text-left transition-colors",
+            "group relative flex min-w-0 flex-1 flex-wrap items-center gap-x-3 gap-y-2 py-2.5 pr-8 pl-3 text-left transition-colors",
             tone === "win" ? "hover:bg-success/5" : tone === "loss" ? "hover:bg-danger/5" : "hover:bg-muted/40",
           )}
         >
           {children}
-          <ChevronDown aria-hidden className={cn("ml-auto size-4 shrink-0 self-center text-muted-foreground transition-transform duration-200", open && "rotate-180")} />
+          <ChevronDown aria-hidden className={cn("absolute top-1/2 right-2.5 size-4 -translate-y-1/2 text-muted-foreground transition-transform duration-200", open && "rotate-180")} />
           <span className="sr-only">{open ? t("fold") : t("unfold")}</span>
         </button>
         <Link

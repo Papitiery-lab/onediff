@@ -60,9 +60,9 @@ export function Breadcrumbs() {
   };
   return (
     <nav aria-label={lang === "en" ? "Breadcrumb" : "Fil d'Ariane"} className="mb-4 text-xs text-muted-foreground">
-      <ol className="flex items-center gap-x-1.5 gap-y-1 overflow-x-auto whitespace-nowrap [scrollbar-width:none] max-sm:-my-3 max-sm:flex-nowrap max-sm:py-3 sm:flex-wrap sm:overflow-visible">
+      <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
         {items.map((it, i) => (
-          <li key={it.href} className="flex shrink-0 items-center gap-1.5">
+          <li key={it.href} className="flex items-center gap-1.5">
             {i === items.length - 1 ? (
               <span aria-current="page" className="truncate font-medium text-foreground/80">{it.name}</span>
             ) : !hasPage(it.href) ? (

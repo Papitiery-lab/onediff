@@ -58,7 +58,7 @@ function TipItem({ tip, labels }: { tip: TipView; labels: TipLabels }) {
           <p className="font-medium leading-snug">{tip.title}</p>
           <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
             {tip.ages.map((a) => (
-              <span key={a} title={labels.ages[a]} className="rounded-md border border-border px-1.5 font-pixel text-xs leading-5 text-muted-foreground">
+              <span key={a} title={labels.ages[a]} className="rounded-md border border-border px-1.5 font-pixel text-[11px] leading-5 text-muted-foreground">
                 {ROMAN[a]}
                 <span className="sr-only"> {labels.ages[a]}</span>
               </span>

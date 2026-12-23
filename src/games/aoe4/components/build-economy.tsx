@@ -42,16 +42,16 @@ export function BuildEconomy({ points, ages, labels, title }: {
         {[0, top / 2, top].map((v) => (
           <g key={v}>
             <line x1={PAD.l} x2={W - PAD.r} y1={y(v)} y2={y(v)} className="stroke-border" strokeWidth={1} />
-            <text x={PAD.l - 6} y={y(v) + 4} textAnchor="end" className="fill-muted-foreground text-xs tabular-nums">{Math.round(v)}</text>
+            <text x={PAD.l - 6} y={y(v) + 4} textAnchor="end" className="fill-muted-foreground text-[11px] tabular-nums">{Math.round(v)}</text>
           </g>
         ))}
         {ticks.map((t) => (
-          <text key={t} x={x(t)} y={H - 6} textAnchor={t === 0 ? "start" : t >= end ? "end" : "middle"} className="fill-muted-foreground text-xs tabular-nums">{formatSeconds(t)}</text>
+          <text key={t} x={x(t)} y={H - 6} textAnchor={t === 0 ? "start" : t >= end ? "end" : "middle"} className="fill-muted-foreground text-[11px] tabular-nums">{formatSeconds(t)}</text>
         ))}
         {ages.map((a) => (
           <g key={a.label}>
             <line x1={x(a.t)} x2={x(a.t)} y1={PAD.t - 2} y2={H - PAD.b} className="stroke-brand" strokeWidth={1.5} strokeDasharray="4 3" />
-            <text x={x(a.t)} y={10} textAnchor={x(a.t) > W - 60 ? "end" : "middle"} className="fill-brand-text text-xs font-semibold">{a.label}</text>
+            <text x={x(a.t)} y={10} textAnchor={x(a.t) > W - 60 ? "end" : "middle"} className="fill-brand-text text-[11px] font-semibold">{a.label}</text>
           </g>
         ))}
         {used.map(([k, stroke]) => (

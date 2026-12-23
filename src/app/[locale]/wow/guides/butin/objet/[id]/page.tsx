@@ -33,7 +33,7 @@ async function Item({ params }: { params: Promise<{ id: string }> }) {
           <h1 className="text-3xl font-semibold tracking-tight" style={{ color }}>
             {x.name}
           </h1>
-          <p className="flex flex-wrap gap-1.5 text-xs font-semibold uppercase">
+          <p className="flex flex-wrap gap-1.5 text-[11px] font-semibold uppercase">
             {x.set && <span className="rounded bg-purple-500/20 px-2 py-0.5">{t("badgeSet")}</span>}
             {x.crafted && <span className="rounded bg-brand/20 px-2 py-0.5">{t("badgeCraft")}</span>}
             {origin && <span className="rounded bg-info/20 px-2 py-0.5">{t(origin.kind === "raid" ? "originRaid" : "originDungeon")}</span>}

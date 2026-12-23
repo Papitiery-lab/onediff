@@ -22,10 +22,10 @@ export function NewTag({ since, mode = "word", className }: { since?: string; mo
   const dot = <span role="img" aria-label={t("new")} className={cn("inline-block size-1.5 shrink-0 rounded-full bg-pink", className)} />;
   if (mode === "dot") return dot;
   // Cards: the word on every screen.
-  if (mode === "card") return <span className={cn("ml-2 inline-block shrink-0 rounded-full bg-pink/15 px-2 py-px align-middle text-xs leading-4 font-bold text-pink-text", className)}>{t("new")}</span>;
+  if (mode === "card") return <span className={cn("ml-2 inline-block shrink-0 rounded-full bg-pink/15 px-2 py-px align-middle text-[11px] leading-4 font-bold text-pink-text", className)}>{t("new")}</span>;
   return (
     <>
-      <span className={cn("ml-1.5 hidden shrink-0 rounded-full bg-pink/15 px-1.5 py-px text-xs leading-4 font-bold text-pink-text sm:inline-block", className)}>{t("new")}</span>
+      <span className={cn("ml-1.5 hidden shrink-0 rounded-full bg-pink/15 px-1.5 py-px text-[11px] leading-4 font-bold text-pink-text sm:inline-block", className)}>{t("new")}</span>
       <span className="ml-1.5 inline-flex sm:hidden">{dot}</span>
     </>
   );

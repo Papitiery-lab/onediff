@@ -61,11 +61,11 @@ async function Table({ lines, pro }: { lines: Line[]; pro: boolean }) {
         </thead>
         <tbody className="font-mono tabular-nums">
           {lines.map((r, i) => (
-            <tr key={r.key} className="h-10 border-b border-border/60">
+            <tr key={r.key} className="border-b border-border/60">
               <td className="py-2 pr-2 text-muted-foreground max-sm:hidden">{i + 1}</td>
               <td className="py-2 pr-2 font-sans">
                 {r.champion ? (
-                  <Link href={`/lol/champions/${r.champion.id}`} className="flex min-h-10 items-center gap-2 font-medium hover:underline">
+                  <Link href={`/lol/champions/${r.champion.id}`} className="flex items-center gap-2 font-medium hover:underline">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={r.champion.icon} alt="" width={32} height={32} loading="lazy" className="size-8 rounded-md" />
                     {r.champion.name}
