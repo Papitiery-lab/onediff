@@ -5,7 +5,7 @@ import { EmptyState } from "@/components/common/empty-state";
 import { Link } from "@/i18n/navigation";
 import type { Lang } from "@/i18n/format";
 import { PVP_BRACKETS, isSpecBracket, type PvpBracketId } from "@/games/wow/blizzard";
-import { CLASSES, CLASS_SPECS, classLabel, specLabel } from "@/games/wow/classes";
+import { CLASSES, CLASS_SPECS } from "@/games/wow/classes";
 import { ClassIcon } from "@/games/wow/components/class-icon";
 import { TopBuildView } from "@/games/wow/components/top-build-view";
 import { WowSources } from "@/games/wow/components/wow-parts";
@@ -125,7 +125,7 @@ async function Results({ bracket, cls, spec, all }: { bracket: PvpBracketId; cls
 
   return (
     <div className="space-y-6">
-      {fallback && <p className="rounded-lg border border-info/30 bg-info/10 px-3 py-2 text-sm">{t("pvpFallback", { spec: `${specLabel(pick.spec, lang)} ${classLabel(pick.cls, lang)}`, ladder: t(`bracket_${bracket}` as "bracket_2v2") })}</p>}
+      {fallback && <p className="rounded-lg border border-info/30 bg-info/10 px-3 py-2 text-sm">{t("pvpFallback", { spec: `${pick.spec} ${pick.cls}`, ladder: t(`bracket_${bracket}` as "bracket_2v2") })}</p>}
       {rows.length === 0 ? (
         <p className="text-sm text-muted-foreground">{t("pvpNoPlayers")}</p>
       ) : (
@@ -136,7 +136,7 @@ async function Results({ bracket, cls, spec, all }: { bracket: PvpBracketId; cls
                 <span className="score w-9 shrink-0 text-muted-foreground">#{e.rank}</span>
                 <Suspense fallback={<span className="size-7" />}><ClassIcon cls={e.cls} spec={e.spec} size={28} /></Suspense>
                 <span className="min-w-0 flex-1 truncate font-medium">
-                  {e.name} <span className="text-xs font-normal text-muted-foreground">{specLabel(e.spec, lang)} {classLabel(e.cls, lang)} · {e.realmSlug}</span>
+                  {e.name} <span className="text-xs font-normal text-muted-foreground">{e.spec} {e.cls} · {e.realmSlug}</span>
                 </span>
                 <span className="score w-14 shrink-0 text-right text-lg font-bold">{e.rating}</span>
               </Link>
@@ -152,7 +152,7 @@ async function Results({ bracket, cls, spec, all }: { bracket: PvpBracketId; cls
       <section className="space-y-4">
         <div className="flex items-center gap-3">
           <Suspense fallback={null}><ClassIcon cls={pick.cls} spec={pick.spec} size={44} /></Suspense>
-          <h2 className="text-2xl font-semibold">{specLabel(pick.spec, lang)} {classLabel(pick.cls, lang)} <span className="text-base font-normal text-muted-foreground">· {t(`bracket_${eff}` as "bracket_2v2")}</span></h2>
+          <h2 className="text-2xl font-semibold">{pick.spec} {pick.cls} <span className="text-base font-normal text-muted-foreground">· {t(`bracket_${eff}` as "bracket_2v2")}</span></h2>
         </div>
         <Suspense fallback={<div className="h-96 animate-pulse rounded-xl bg-muted/60" />}>
           <Build bracket={eff} cls={pick.cls} spec={pick.spec} lang={lang} />

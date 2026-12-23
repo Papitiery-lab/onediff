@@ -11,7 +11,7 @@ import { popularGear, popularTalents, type RankedPlayer } from "@/games/wow/buil
 import { LoadoutSection, realmSlug } from "@/games/wow/components/loadout-section";
 import { IconImg } from "@/games/wow/components/icon-img";
 import { blizzardLocale } from "@/games/wow/blizzard-locale";
-import { WCL, getClasses, getEncounterTop, getSpecConsumables, getZones, hasWclKey, zoneHasRankings, type WclClass, type WclZone } from "@/games/wow/wcl";
+import { WCL, getClasses, getEncounterTop, getSpecConsumables, getZones, hasWclKey, type WclClass, type WclZone } from "@/games/wow/wcl";
 
 export async function generateMetadata() {
   return autoSeo("/wow/guides/builds", (await getTranslations("Wow"))("buildsTitle"));
@@ -28,8 +28,6 @@ async function Loadout({ who }: { who: { region: string; realmSlug: string; name
 }
 
 async function ConsumablesBlock({ cls, spec, zone, metric }: { cls: WclClass; spec: WclClass["specs"][number]; zone: WclZone; metric: "dps" | "hps" }) {
-  // Reading the fights' auras does not work online yet (always "too few readable fights"): hidden until WCL_CONSUMABLES=1 is set to test it (the reason is logged as [wcl-consumables]).
-  if (process.env.WCL_CONSUMABLES !== "1") return null;
   const t = await getTranslations("Wow");
   // The first boss may have too few readable logs for a spec (tanks especially): try the next two before giving up, and say so.
   let c = null;
@@ -148,12 +146,8 @@ async function Builder({ searchParams }: { searchParams: SP }) {
   const sp = await searchParams;
   const [t, lang] = await Promise.all([getTranslations("Wow"), getLocale()]);
   if (!hasWclKey()) return <EmptyState>{t("wclNoKey")}</EmptyState>;
-  const [classes, allZones] = await Promise.all([getClasses(), getZones()]);
-  if (!classes || !allZones || allZones.length === 0) return <EmptyState>{t("wclDown")}</EmptyState>;
-  // Only the zones that already have rankings: the newest one is often announced and empty.
-  const filled = await Promise.all(allZones.slice(0, 6).map((z) => zoneHasRankings(z.encounters[0].id)));
-  const zones = allZones.slice(0, 6).filter((_, i) => filled[i]);
-  if (zones.length === 0) return <EmptyState>{t("buildsNone")}</EmptyState>;
+  const [classes, zones] = await Promise.all([getClasses(), getZones()]);
+  if (!classes || !zones || zones.length === 0) return <EmptyState>{t("wclDown")}</EmptyState>;
   const cls = classes.find((c) => c.slug === one(sp.classe)) ?? null;
   const spec = cls?.specs.find((s) => s.slug === one(sp.spec)) ?? cls?.specs[0] ?? null;
   const zone = zones.find((z) => String(z.id) === one(sp.zone)) ?? zones[0];
@@ -178,7 +172,7 @@ async function Builder({ searchParams }: { searchParams: SP }) {
           </div>
         )}
         <div className="flex flex-wrap gap-2" role="group" aria-label={t("buildsZone")}>
-          {zones.map((z) => (
+          {zones.slice(0, 6).map((z) => (
             <Link key={z.id} href={href({ zone: String(z.id) })} className={chip(z.id === zone.id)}>
               {z.name}
             </Link>

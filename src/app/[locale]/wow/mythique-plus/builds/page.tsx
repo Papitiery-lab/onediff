@@ -27,13 +27,7 @@ async function Top({ searchParams }: { searchParams: SP }) {
   const cls = CLASSES.find((c) => c === one(sp.classe)) ?? null;
   const spec = cls && CLASS_SPECS[cls]?.includes(one(sp.spec)) ? one(sp.spec) : null;
   // Nothing picked: the class grid is the page.
-  if (!cls || !spec)
-    return (
-      <div className="space-y-4">
-        {season && <DataStamp season={season.name} at={null} />}
-        <ClassGrid href={(c, s) => `/wow/mythique-plus/builds?${new URLSearchParams({ classe: c, spec: s })}`} intro={t("topGridIntro")} />
-      </div>
-    );
+  if (!cls || !spec) return <ClassGrid href={(c, s) => `/wow/mythique-plus/builds?${new URLSearchParams({ classe: c, spec: s })}`} intro={t("topGridIntro")} />;
   if (!season) return <EmptyState>{t("tierDown")}</EmptyState>;
   const data = await getTopBuilds(season.slug, cls, spec);
   return (
