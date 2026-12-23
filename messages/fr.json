@@ -1326,6 +1326,8 @@
     "wowPvpAdviceDesc": "Arène et champs de bataille, par classe",
     "wowRaidTier": "Tier list de raid",
     "wowRaidTierDesc": "Les spés rangées par boss",
+    "wowBoss": "Boss de raid",
+    "wowBossDesc": "Capacités et correctifs",
     "wowBuildsDesc": "Talents et équipement des meilleurs joueurs",
     "wowMythic": "Mythique+",
     "wowMythicDesc": "Affixes, scores et meilleures clés",
@@ -5597,7 +5599,9 @@
     "level_questsDungeons": "Quêtes et donjons",
     "level_gold": "Or et montures",
     "levelByClass": "Monter ta classe",
-    "levelClassCount": "{n, plural, =0 {Pas encore de conseil} one {# conseil} other {# conseils}}"
+    "levelClassCount": "{n, plural, =0 {Pas encore de conseil} one {# conseil} other {# conseils}}",
+    "bossTile": "Boss de raid",
+    "bossTileDesc": "Capacités et correctifs, boss par boss."
   },
   "WowAh": {
     "title": "Hôtel des ventes WoW Forever",
@@ -5649,6 +5653,18 @@
     "tierTitle": "Tier list de raid WoW Forever",
     "tierIntro": "Les spécialisations rangées boss par boss selon ce que font leurs meilleurs joueurs, d'après Warcraft Logs.",
     "tierBasis": "Classement par médiane des 20 meilleurs parses de chaque spécialisation, comparée à la meilleure (S dès 95 %, A dès 85 %, B dès 70 %). Elle montre ce que réussissent les meilleurs joueurs, donc elle favorise les spés très jouées au sommet. Une spé avec moins de 5 parses n'apparaît pas. Touche une spé pour voir ses parses."
+  },
+  "WowBoss": {
+    "title": "Guide des boss de raid WoW Forever",
+    "intro": "Les boss des raids de Forever et leurs capacités, réécrits par 1DIFF à partir du Warcraft Wiki. Quelques fiches complètes pour commencer, les autres boss sont listés et arrivent.",
+    "warn": "Les capacités changent souvent avec les correctifs, surtout depuis la sortie : chaque fiche indique la date de vérification et le dernier correctif connu. En cas de doute, fie-toi à ce que tu vois en jeu.",
+    "raidMeta": "{players} joueurs · niveau {level}",
+    "noSheet": "Fiche à venir",
+    "parses": "Meilleurs parses",
+    "hotfix": "Dernier correctif noté : {text}",
+    "source": "Source : Warcraft Wiki (CC BY-SA 4.0), texte adapté par 1DIFF, vérifié le {date}.",
+    "openWiki": "Voir la page du wiki",
+    "more": "Les raids Hyjal Summit et Onyxia's Lair et les donjons arrivent ensuite."
   },
   "LolKnowledge": {
     "title": "Ce que disent les créateurs",

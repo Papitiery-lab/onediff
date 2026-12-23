@@ -1326,6 +1326,8 @@
     "wowPvpAdviceDesc": "Arena and battlegrounds, by class",
     "wowRaidTier": "Raid tier list",
     "wowRaidTierDesc": "Specs ranked per boss",
+    "wowBoss": "Raid bosses",
+    "wowBossDesc": "Abilities and hotfixes",
     "wowBuildsDesc": "Talents and gear of the best players",
     "wowMythic": "Mythic+",
     "wowMythicDesc": "Affixes, scores and best keys",
@@ -5597,7 +5599,9 @@
     "level_questsDungeons": "Quests and dungeons",
     "level_gold": "Gold and mounts",
     "levelByClass": "Level your class",
-    "levelClassCount": "{n, plural, =0 {No tip yet} one {# tip} other {# tips}}"
+    "levelClassCount": "{n, plural, =0 {No tip yet} one {# tip} other {# tips}}",
+    "bossTile": "Raid bosses",
+    "bossTileDesc": "Abilities and hotfixes, boss by boss."
   },
   "WowAh": {
     "title": "WoW Forever auction house",
@@ -5649,6 +5653,18 @@
     "tierTitle": "WoW Forever raid tier list",
     "tierIntro": "Specializations ranked boss by boss from what their best players achieve, according to Warcraft Logs.",
     "tierBasis": "Ranked by the median of each specialization's top 20 parses against the best one (S from 95%, A from 85%, B from 70%). It shows what the best players achieve, so it favours specs that are played a lot at the top. A spec with fewer than 5 parses is left out. Tap a spec to see its parses."
+  },
+  "WowBoss": {
+    "title": "WoW Forever raid boss guide",
+    "intro": "The bosses of Forever's raids and their abilities, rewritten by 1DIFF from the Warcraft Wiki. A few complete sheets to start, the other bosses are listed and coming.",
+    "warn": "Abilities change often with hotfixes, especially since launch: each sheet shows its check date and the last known hotfix. When in doubt, trust what you see in game.",
+    "raidMeta": "{players} players · level {level}",
+    "noSheet": "Sheet coming",
+    "parses": "Best parses",
+    "hotfix": "Last hotfix noted: {text}",
+    "source": "Source: Warcraft Wiki (CC BY-SA 4.0), text adapted by 1DIFF, checked on {date}.",
+    "openWiki": "See the wiki page",
+    "more": "The Hyjal Summit and Onyxia's Lair raids and the dungeons come next."
   },
   "LolKnowledge": {
     "title": "What creators say",

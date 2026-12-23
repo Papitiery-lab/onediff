@@ -1,0 +1,100 @@
+import { getLocale, getTranslations } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
+import { FOREVER_RAIDS, type BossSheet } from "@/games/wow/forever-bosses";
+import { getForeverZones, type ForeverZone } from "@/games/wow/forever-logs";
+
+const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+
+/** The Warcraft Logs encounter of a boss (by name), to link its best parses. Null when Warcraft Logs does not list it. Pure. */
+export function matchEncounter(zones: ForeverZone[] | null, boss: string): { zone: number; boss: number } | null {
+  if (!zones) return null;
+  const n = norm(boss);
+  for (const z of zones) {
+    const e = z.encounters.find((x) => norm(x.name) === n || norm(x.name).includes(n) || n.includes(norm(x.name)));
+    if (e) return { zone: z.id, boss: e.id };
+  }
+  return null;
+}
+
+/**
+ * Boss guide of WoW Forever raids: for each raid its bosses, and for the bosses that have a sheet their abilities (rewritten from the
+ * Warcraft Wiki, CC BY-SA 4.0, with the link and the check date), the last hotfix, and the link to the best parses.
+ */
+export async function ForeverBossGuide() {
+  const [t, locale, zones] = await Promise.all([getTranslations("WowBoss"), getLocale(), getForeverZones()]);
+  const lang = locale === "en" ? "en" : "fr";
+  return (
+    <div className="space-y-10">
+      <header className="space-y-2">
+        <h1 className="text-3xl font-semibold tracking-tight">{t("title")}</h1>
+        <p className="max-w-prose text-muted-foreground">{t("intro")}</p>
+        <p className="max-w-prose rounded-lg border border-border bg-card/60 p-3 text-sm text-muted-foreground">{t("warn")}</p>
+      </header>
+      {FOREVER_RAIDS.map((raid) => (
+        <section key={raid.slug} className="space-y-4" aria-labelledby={`raid-${raid.slug}`}>
+          <div className="space-y-1">
+            <h2 id={`raid-${raid.slug}`} className="text-2xl font-semibold">
+              {raid.name[lang]}
+            </h2>
+            <p className="text-sm text-muted-foreground">{t("raidMeta", { players: raid.players, level: raid.level })}</p>
+            <p className="max-w-prose text-muted-foreground">{raid.intro[lang]}</p>
+          </div>
+          <ul className="grid gap-3 lg:grid-cols-2">
+            {raid.bosses.map((b) => {
+              const name = typeof b === "string" ? b : b.name;
+              const enc = matchEncounter(zones, name);
+              const parses = enc ? `/wow/forever/meta/raid?${new URLSearchParams({ zone: String(enc.zone), boss: String(enc.boss) })}` : null;
+              if (typeof b === "string") {
+                return (
+                  <li key={name} className="flex items-center justify-between gap-3 rounded-xl border border-dashed border-border bg-card/40 p-4">
+                    <span className="font-medium">{name}</span>
+                    <span className="text-xs text-muted-foreground">{t("noSheet")}</span>
+                  </li>
+                );
+              }
+              return <BossCard key={name} b={b} lang={lang} parses={parses} t={t} />;
+            })}
+          </ul>
+        </section>
+      ))}
+      <p className="text-xs text-muted-foreground">{t("more")}</p>
+    </div>
+  );
+}
+
+type Tr = Awaited<ReturnType<typeof getTranslations<"WowBoss">>>;
+
+function BossCard({ b, lang, parses, t }: { b: BossSheet; lang: "fr" | "en"; parses: string | null; t: Tr }) {
+  return (
+    <li className="space-y-3 rounded-xl border border-border bg-card p-4 lg:col-span-2">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h3 className="text-xl font-semibold">{b.name}</h3>
+        {parses && (
+          <Link href={parses} className="inline-flex min-h-11 items-center text-sm font-medium text-brand-text hover:underline">
+            {t("parses")} →
+          </Link>
+        )}
+      </div>
+      {b.notes?.map((n) => (
+        <p key={n.fr} className="rounded-lg bg-muted/50 p-2.5 text-sm">
+          {n[lang]}
+        </p>
+      ))}
+      <dl className="grid gap-x-6 gap-y-2 text-sm md:grid-cols-2">
+        {b.abilities.map((a) => (
+          <div key={a.name}>
+            <dt className="font-semibold">{a.name}</dt>
+            <dd className="text-muted-foreground">{a[lang]}</dd>
+          </div>
+        ))}
+      </dl>
+      {b.hotfix && <p className="text-xs text-muted-foreground">{t("hotfix", { text: b.hotfix[lang] })}</p>}
+      <p className="text-xs text-muted-foreground">
+        {t("source", { date: b.checked })}{" "}
+        <a href={b.wiki} target="_blank" rel="noopener noreferrer" className="font-medium text-brand-text hover:underline">
+          {t("openWiki")} ↗
+        </a>
+      </p>
+    </li>
+  );
+}

@@ -92,6 +92,7 @@ export const WOW_FOREVER_NAV: GameNav = {
         { href: "/wow/forever/guides", label: "wowPve", desc: "wowForeverGuidesDesc" },
         { href: "/wow/forever/conseils", label: "wowAdvice", desc: "wowAdviceDesc" },
         { href: "/wow/forever/guides/niveau", label: "wowLeveling", desc: "wowLevelingDesc" },
+        { href: "/wow/forever/guides/boss", label: "wowBoss", desc: "wowBossDesc" },
         { href: "/wow/forever/hotel-des-ventes", label: "wowAh", desc: "wowAhDesc" },
         { href: "/wow/forever/guides/pvp", label: "wowPvp", desc: "wowForeverGuidesDesc" },
       ],

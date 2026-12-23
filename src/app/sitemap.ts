@@ -82,6 +82,7 @@ export const SITEMAP_PATHS = [
   "/wow/forever/meta/tier-list",
   "/wow/forever/guides/niveau",
   "/wow/forever/guides/donjons",
+  "/wow/forever/guides/boss",
   "/wow/forever/guides/or-metiers",
   "/wow/pvp/tier-list",
   "/wow/guides/builds",

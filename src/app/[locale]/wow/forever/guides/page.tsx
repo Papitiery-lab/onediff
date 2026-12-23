@@ -17,6 +17,7 @@ export default async function Page() {
       <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         {([
           ["/wow/forever/guides/niveau", "levelingTitle", "levelingIntro"],
+          ["/wow/forever/guides/boss", "bossTile", "bossTileDesc"],
           ["/wow/forever/guides/donjons", "dungeonTitle", "dungeonIntro"],
           ["/wow/forever/guides/or-metiers", "economyTitle", "economyIntro"],
           ["/wow/forever/hotel-des-ventes", "ahTile", "ahTileDesc"],
