@@ -65,7 +65,9 @@ describe("Menus lot (audit 23/12)", () => {
   const links = (label: string) => AOE4_NAV.tabs.find((t) => t.label === label)?.links ?? [];
   it("keeps Learn at six entries at most and Me at five", () => {
     expect(links("learn").length).toBeLessThanOrEqual(6);
-    expect(links("myProfile").length).toBeLessThanOrEqual(5);
+    // Six since "Mes tournois" (asked by Martin, 23/12).
+    expect(links("myProfile").length).toBeLessThanOrEqual(6);
+    expect(links("myProfile").at(-1)?.label).toBe("myTournaments");
   });
   it("keeps every moved or merged address under a tab and a line", () => {
     const line = (path: string, tabLabel: string) => activeLink(activeTab(AOE4_NAV, path, none)?.label === tabLabel ? activeTab(AOE4_NAV, path, none) : undefined, path)?.label;

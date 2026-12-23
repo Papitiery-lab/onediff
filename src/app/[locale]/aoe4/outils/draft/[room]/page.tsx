@@ -16,7 +16,7 @@ export const metadata = { robots: { index: false, follow: false } };
 const LABELS = [
   "roomTitle", "share", "copied", "join", "spectator", "waiting", "waitingSpectator", "you", "yourTurn", "theirTurn", "doMapBan", "doMapPick", "doCivBan",
   "doPick2", "doSnipe", "doReport", "waitPick2", "waitSnipe", "waitOther", "confirm", "picked", "mapBan", "mapPick", "decider", "civBans", "mapsTitle",
-  "civsTitle", "games", "game", "hidden", "sniped", "plays", "iWon", "theyWon", "reported", "disagree", "won", "done", "doneNoWinner", "recap", "auto",
+  "civsTitle", "playedHint", "games", "game", "hidden", "sniped", "plays", "iWon", "theyWon", "reported", "disagree", "won", "done", "doneNoWinner", "recap", "auto",
   "offline", "error", "signIn", "signInLink", "snipeIt", "profile", "profileNone", "profileHint", "noVerifiedProfile",
   "teamNameJoin", "joinTeam", "joinCaptain", "mateInfo", "weWon",
 ] as const;

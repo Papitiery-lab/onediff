@@ -303,3 +303,23 @@ export async function myTourneys(db: Db, userId: string, limit = 10): Promise<{ 
   );
   return rows.map(toTourney).map((t) => ({ id: t.id, name: t.name, kind: t.state.config.kind, entrants: t.state.entrants.length, started: t.state.started, mine: t.ownerId === userId }));
 }
+
+/**
+ * Whole tournaments for the "Tournois" page of a profile: those an account plays in or organizes, or those one aoe4world
+ * profile is registered in. Newest first.
+ */
+export async function tourneysOf(db: Db, who: { userId: string } | { profile: number }, limit = 30): Promise<Tourney[]> {
+  const rows =
+    "userId" in who
+      ? await db.query<Row>(
+          `SELECT t.id, t.owner_id, u.name AS owner_name, t.name, t.state, t.version FROM tournaments t JOIN users u ON u.id = t.owner_id
+           WHERE t.owner_id = $1 OR t.state->'entrants' @> $2::jsonb ORDER BY t.updated_at DESC LIMIT $3`,
+          [who.userId, JSON.stringify([{ userId: who.userId }]), limit],
+        )
+      : await db.query<Row>(
+          `SELECT t.id, t.owner_id, u.name AS owner_name, t.name, t.state, t.version FROM tournaments t JOIN users u ON u.id = t.owner_id
+           WHERE t.state->'entrants' @> $1::jsonb ORDER BY t.updated_at DESC LIMIT $2`,
+          [JSON.stringify([{ profile: who.profile }]), limit],
+        );
+  return rows.map(toTourney);
+}
