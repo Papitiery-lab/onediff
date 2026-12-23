@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element -- Raider.io avatars */
+import { classLabel, realmLabel } from "@/games/wow/classes";
 import { autoSeo } from "@/core/site/seo";
 import { Suspense } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -44,7 +45,7 @@ async function Search({ searchParams }: { searchParams: Promise<Record<string, s
               <span className="min-w-0">
                 <span className="block truncate font-medium">{h.name}</span>
                 <span className="block truncate text-sm text-muted-foreground">
-                  {h.realm} · {h.region.toUpperCase()} · {h.cls}
+                  {realmLabel(h.realm)} · {h.region.toUpperCase()} · {classLabel(h.cls, locale)}
                 </span>
               </span>
             </Link>

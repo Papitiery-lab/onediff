@@ -69,9 +69,10 @@ function ArmyPanel({ side, army, onChange, units, civs, ageLabels }: {
       </label>
       <div className="space-y-1 text-sm">
         <span className="text-muted-foreground">{t("age")}</span>
-        <div className="flex divide-x divide-border overflow-hidden rounded-md border border-border" role="group" aria-label={t("age")}>
+        <div className="grid grid-cols-2 gap-px overflow-hidden rounded-md border border-border bg-border sm:grid-cols-4" role="group" aria-label={t("age")}>
+          {/* Two by two on a phone: the age names are never cut (audit 23/12). */}
           {[1, 2, 3, 4].map((a) => (
-            <button key={a} type="button" aria-pressed={army.age === a} onClick={() => onChange(remap(army, units, army.civ, a))} className={seg(army.age === a)}>{ageLabels[a - 1]}</button>
+            <button key={a} type="button" aria-pressed={army.age === a} onClick={() => onChange(remap(army, units, army.civ, a))} className={cn(seg(army.age === a), "h-auto min-h-11 py-1.5 leading-tight")}>{ageLabels[a - 1]}</button>
           ))}
         </div>
       </div>

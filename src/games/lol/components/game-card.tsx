@@ -155,7 +155,7 @@ export function GameCard({
             ))}
           </ul>
         )}
-        <Link href={analysis} className="inline-flex items-center gap-1 text-sm font-medium text-brand-text hover:underline">
+        <Link href={analysis} className="inline-flex min-h-10 items-center gap-1 text-sm font-medium text-brand-text hover:underline">
           {t("fullAnalysis")} <ArrowRight className="size-3.5" aria-hidden />
         </Link>
       </div>

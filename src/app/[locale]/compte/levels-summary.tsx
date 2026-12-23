@@ -16,7 +16,7 @@ export async function LevelsSummary({ account }: { account: Pick<AccountView, "m
   const games = [...new Set([...entries.map((e) => e.game), "wow" as const])];
   return (
     <section className="space-y-6">
-      <h2 id="niveaux" className="text-2xl font-bold">{t("title")}</h2>
+      <h3 id="niveaux" className="text-xl font-bold">{t("title")}</h3>
       {games.map((game) => (
         <div key={game} className="space-y-2">
           <h3 className="flex items-center gap-3 text-sm font-semibold tracking-wide text-info-text uppercase">

@@ -982,7 +982,7 @@
   },
   "CoinBalance": {
     "locale": "fr-FR",
-    "label": "{n} 1Coins, dont {pending} en jeu sur tes pronostics. Voir les pronostics"
+    "label": "{n} 1Coins disponibles, dont {pending} en jeu sur tes pronostics. Voir les pronostics"
   },
   "AccountMenu": {
     "signIn": "Se connecter",
@@ -997,6 +997,11 @@
     "levels": "Mes niveaux"
   },
   "Account": {
+    "groupProfile": "Profil",
+    "groupSecurity": "Connexion et sécurité",
+    "groupGames": "Comptes de jeu",
+    "groupPrefs": "Préférences et données",
+    "toc": "Sommaire de la page",
     "lolStats": "Statistiques cumulées de mes comptes LoL",
     "otherAccounts": "Autres comptes",
     "title": "Mon compte",
@@ -1854,6 +1859,7 @@
     "helpMeta": "Ces badges comparent tes parties à la tier list de ton niveau dans chaque file (1v1, 2v2, 3v3, 4v4, classé ou rapide) : Metaslave Killer si tu bats plus souvent que tu ne perds les civs S-tier, Metaslave si tu joues presque toujours une civ S-tier, Exotique si une de tes civs favorites est rarement choisie, Out Meta si l'une d'elles est en tier D. Ils suivent la meta : un patch peut les faire bouger."
   },
   "Aoe4Tools": {
+    "alsoUseful": "Aussi utile, dans les autres onglets :",
     "title": "Outils",
     "encyclopedia": {
       "title": "Encyclopédie",
@@ -2639,8 +2645,8 @@
   },
   "Seo": {
     "home": {
-      "title": "1DIFF · Analyse de parties AoE IV, DoW IV, SC2, HotS",
-      "description": "Analyse tes parties d'Age of Empires IV : note sur 100, MVP, conseils. Encyclopédies, tier lists et e-sport pour DoW IV, SC2, HotS. Gratuit, sans pub."
+      "title": "1DIFF · Analyse AoE IV, StarCraft II, Pokémon, WoW",
+      "description": "Analyse tes parties d'Age of Empires IV : note sur 100, MVP, conseils. Encyclopédies, tier lists et e-sport pour StarCraft II, Pokémon, WoW. Gratuit, sans pub."
     },
     "aoe4": {
       "title": "Age of Empires IV : analyse de parties et méta",
@@ -2730,6 +2736,10 @@
     "tftPlayer": {
       "title": "{name} · Profil TFT",
       "description": "Profil Teamfight Tactics de {name}."
+    },
+    "lolGame": {
+      "title": "Partie de {name} · LoL",
+      "description": "Analyse d'une partie League of Legends de {name}."
     },
     "lolPlayer": {
       "title": "{name} · Profil LoL",
@@ -3319,6 +3329,8 @@
     "playersSource": "Classement Elo des tournois d'aoe4world, mis à jour toutes les quelques heures."
   },
   "Predictions": {
+    "withdraw": "Retirer mon vote",
+    "howTitle": "Comment ça marche",
     "league": "Ligue",
     "allLeagues": "Toutes",
     "pokemonHint": "Pronostique les matchs de la phase finale avant qu'ils commencent. Dès qu'un match du tour a un résultat, les votes du tour se ferment.",
