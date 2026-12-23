@@ -34,7 +34,7 @@ export function RatingWhy({
         id={id}
         role="tooltip"
         className={cn(
-          "pointer-events-none absolute z-40 hidden max-w-[calc(100vw-2rem)] rounded-lg border border-border bg-popover p-3 text-left text-xs leading-relaxed font-normal text-popover-foreground normal-case opacity-0 shadow-lg transition-opacity",
+          "pointer-events-none absolute z-[var(--z-popover)] hidden max-w-[calc(100vw-2rem)] rounded-lg border border-border bg-popover p-3 text-left text-xs leading-relaxed font-normal text-popover-foreground normal-case opacity-0 shadow-lg transition-opacity",
           // Hidden rather than invisible: an invisible card still widened the page on a phone (08/12 audit).
           "group-hover/why:block group-hover/why:opacity-100 group-focus/why:block group-focus/why:opacity-100",
           compact ? "w-56" : "w-64",

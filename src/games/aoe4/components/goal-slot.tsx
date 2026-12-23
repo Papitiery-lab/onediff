@@ -111,7 +111,7 @@ export function GoalSlot({
         </button>
       )}
       {open && (
-        <div role="menu" className="absolute inset-x-0 top-full z-30 mt-1 max-h-[22rem] min-w-64 overflow-y-auto rounded-xl border bg-popover p-1.5 text-popover-foreground shadow-lg">
+        <div role="menu" className="absolute inset-x-0 top-full z-[var(--z-popover)] mt-1 max-h-[22rem] min-w-64 overflow-y-auto rounded-xl border bg-popover p-1.5 text-popover-foreground shadow-lg">
           <ul>
             {item("auto", labels.auto, labels.autoHelp)}
             {item("none", labels.none)}
