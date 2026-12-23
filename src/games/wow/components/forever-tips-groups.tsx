@@ -10,9 +10,11 @@ const FIRST = 4;
 const TOPICS: SavoirTopic[] = ["raid", "dungeon", "economy"];
 
 /** Every Forever tip of the three topics, once (a tip can belong to two topics). */
-async function allTips(): Promise<Row[]> {
+async function allTips(lang: "fr" | "en"): Promise<Row[]> {
   const seen = new Set<string>();
+  // The English site shows no French text: a tip without an English title waits for its translation.
   return (await Promise.all(TOPICS.map((t) => loadTopic("forever", t)))).flat().filter((r) => {
+    if (lang === "en" && !r.te) return false;
     const k = `${r.v}|${r.t}`;
     if (seen.has(k)) return false;
     seen.add(k);
@@ -21,7 +23,7 @@ async function allTips(): Promise<Row[]> {
 }
 
 /** The reserves shown under a tip: dated prices, seen before/after the 16 December cuts. */
-export function tipNotes(r: SavoirEntry, lang: "fr" | "en", t: (k: "priceDated" | "priceDatedLoose" | "beforeCuts" | "afterCuts", v?: { date: string }) => string, price: boolean): string[] {
+export function tipNotes(r: SavoirEntry, lang: "fr" | "en", t: (k: "priceDated" | "priceDatedLoose" | "beforeCuts" | "afterCuts" | "oldPatch", v?: { date: string }) => string, price: boolean): string[] {
   const notes: string[] = [];
   if (price && hasMoney(r)) {
     const date = videoDate(r.v, lang);
@@ -29,6 +31,7 @@ export function tipNotes(r: SavoirEntry, lang: "fr" | "en", t: (k: "priceDated" 
   }
   if (r.p === 1) notes.push(t("beforeCuts"));
   if (r.p === 2) notes.push(t("afterCuts"));
+  if (r.p === 3) notes.push(t("oldPatch"));
   return notes;
 }
 
@@ -39,8 +42,9 @@ async function Cards({ rows, lang, price }: { rows: Row[]; lang: "fr" | "en"; pr
     <ul className="grid gap-2.5 md:grid-cols-2">
       {[...rows].sort(order).map((r, i) => {
         const notes = tipNotes(r, lang, t, Boolean(price));
-        const title = r.cls ? `${r.sp ? `${foreverSpecName(r.sp)} ` : ""}${r.cls} · ${r.t}` : r.t;
-        return <CreatorEntry key={`${r.v}-${i}`} e={{ kind: r.k, title, steps: r.s, text: lang === "en" ? r.e : r.f, video: r.v, uncertain: Boolean(r.u), test: Boolean(r.ptr), notes }} />;
+        const name = lang === "en" ? (r.te ?? r.t) : r.t;
+        const title = r.cls ? `${r.sp ? `${foreverSpecName(r.sp)} ` : ""}${r.cls} · ${name}` : name;
+        return <CreatorEntry key={`${r.v}-${i}`} e={{ kind: r.k, title, steps: lang === "en" ? (r.se ?? r.s) : r.s, text: lang === "en" ? r.e : r.f, video: r.v, uncertain: Boolean(r.u), test: Boolean(r.ptr), notes }} />;
       })}
     </ul>
   );
@@ -48,8 +52,9 @@ async function Cards({ rows, lang, price }: { rows: Row[]; lang: "fr" | "en"; pr
 
 /** Raid or dungeon tips from the videos, one block per instance (and boss), each block folding after a few tips. */
 export async function EncounterTips({ kind, groups }: { kind: "raid" | "dungeon"; groups?: string[] }) {
-  const [t, locale, all] = await Promise.all([getTranslations("WowAdvice"), getLocale(), allTips()]);
+  const [t, locale] = await Promise.all([getTranslations("WowAdvice"), getLocale()]);
   const lang = locale === "en" ? "en" : "fr";
+  const all = await allTips(lang);
   const list = ENCOUNTER_GROUPS.filter((g) => g.kind === kind && (!groups || groups.includes(g.id)));
   const blocks = list.map((g) => ({ g, rows: all.filter((r) => g.names.includes(prefixOf(r.t))) })).filter((b) => b.rows.length > 0);
   if (blocks.length === 0) return null;
@@ -92,8 +97,9 @@ async function GroupBlock({ g, rows, lang }: { g: EncounterGroup; rows: Row[]; l
 
 /** Gold and professions: a chip per profession (gold first), the tips of the chosen one. Prices carry the date of their video. */
 export async function ProfessionTips({ searchParams }: { searchParams?: Promise<Record<string, string | string[] | undefined>> }) {
-  const [t, locale, all, sp] = await Promise.all([getTranslations("WowAdvice"), getLocale(), allTips(), searchParams ?? Promise.resolve({} as Record<string, string | string[] | undefined>)]);
+  const [t, locale, sp] = await Promise.all([getTranslations("WowAdvice"), getLocale(), searchParams ?? Promise.resolve({} as Record<string, string | string[] | undefined>)]);
   const lang = locale === "en" ? "en" : "fr";
+  const all = await allTips(lang);
   const counts = new Map<string, number>();
   const byProf = new Map<string, Row[]>();
   for (const r of all) {

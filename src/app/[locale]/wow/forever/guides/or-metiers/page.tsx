@@ -18,7 +18,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
         <ProfessionTips searchParams={searchParams} />
       </Suspense>
       <Suspense fallback={<div className="h-64 animate-pulse rounded-xl bg-muted/60" />}>
-        <SavoirTopicList version="forever" topic="economy" title={t("economyTitle")} intro={t("economyIntro")} searchParams={searchParams} exclude={(e) => professionOf(e) !== null} />
+        <SavoirTopicList version="forever" topic="economy" title={t("economyTitle")} intro={t("economyIntro")} searchParams={searchParams} exclude={(e) => professionOf(e) !== null} translatedOnly />
       </Suspense>
       <Suspense fallback={null}>
         <ForeverGuideVideos topic="economy" limit={8} />

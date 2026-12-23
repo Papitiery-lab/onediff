@@ -5591,7 +5591,8 @@
     "priceDatedLoose": "Prices and gains from a November or December 2026 video, not today's.",
     "beforeCuts": "Fight seen before the 16 December difficulty cuts: some numbers may have changed.",
     "afterCuts": "Seen after the 16 December 2026 difficulty cuts.",
-    "otherTips": "Other tips"
+    "otherTips": "Other tips",
+    "oldPatch": "Tip from an older patch (12.1): check it in game."
   },
   "WowAh": {
     "title": "WoW Forever auction house",

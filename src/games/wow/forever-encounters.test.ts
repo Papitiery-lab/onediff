@@ -1,6 +1,6 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { ENCOUNTER_GROUPS, hasMoney, prefixOf, professionOf, videoDate } from "@/games/wow/forever-encounters";
+import { ENCOUNTER_GROUPS, ENCOUNTER_NAMES, hasMoney, prefixOf, professionOf, videoDate } from "@/games/wow/forever-encounters";
 import type { SavoirEntry } from "@/games/wow/savoir";
 
 const dir = "src/games/wow/data/savoir";
@@ -29,6 +29,14 @@ describe("forever encounters", () => {
     expect(hasMoney({ f: "Garde la gangrepeau pour plus tard." })).toBe(false);
     expect(videoDate("JHYlSuO_dJI", "fr")).toBe("16/11/2026");
     expect(videoDate("zzzz", "fr")).toBeNull();
+  });
+  it("translates the title and the steps of every boss, dungeon and profession tip", () => {
+    const shown = forever.filter((e) => ENCOUNTER_NAMES.has(prefixOf(e.t)) || professionOf(e));
+    expect(shown.length).toBeGreaterThan(200);
+    const missing = shown.filter((e) => !e.te || (e.s && e.s.length !== e.se?.length));
+    // Older tips (before the December videos) are still in French only: the English pages hide them.
+    expect(missing.filter((e) => ["Scholomance", "Onyxia", "Sonya Sanctombre", "Forge", "Or"].includes(prefixOf(e.t))).map((e) => e.t)).toEqual([]);
+    for (const e of shown.filter((x) => x.te)) expect(e.te, e.t).not.toMatch(/[àâçéèêëîïôûùœ]/i);
   });
   it("keeps the 16 December reserve on Onyxia tips", () => {
     expect(forever.filter((e) => prefixOf(e.t) === "Onyxia" && e.p === 1).length).toBeGreaterThan(0);

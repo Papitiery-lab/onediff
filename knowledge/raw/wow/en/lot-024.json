@@ -1,0 +1,309 @@
+{
+"0": {
+"t": "Shadow Priest (Forever): talents for leveling",
+"s": [
+"Wand Specialization",
+"Spirit Tap and Shadow Word: Pain improved",
+"Mental Strength, Martyrdom and Meditation",
+"At level 40, put everything into Shadow: Shadowform, Improved Mind Blast, Mind Flay, Vampiric Embrace, Shadow Weaving and Darkness"
+]
+},
+"1": {
+"t": "Shadow Priest (Forever): leveling rotation",
+"s": [
+"Power Word: Shield before the fight",
+"Mind Blast",
+"Shadow Word: Pain",
+"Shadow Word: Death to finish",
+"Mind Flay between the other spells",
+"Before level 40, finish with the wand to benefit from Spirit Tap"
+]
+},
+"2": {
+"t": "Priest (Forever): upgrade your wand before your armor"
+},
+"3": {
+"t": "Shadow Priest (Forever): Shadow Word: Death without killing yourself"
+},
+"4": {
+"t": "Holy Priest (Forever): which heal to use",
+"s": [
+"Renew on the tank",
+"Flash Heal for emergencies",
+"Greater Heal for big damage",
+"Prayer of Healing when a whole group is hurt",
+"Change spell and rank to spare mana"
+]
+},
+"5": {
+"t": "Discipline Priest (Forever): playing the shields",
+"s": [
+"Shield on the tank before every fight",
+"Penance for big damage: 2-second channel, 12-second cooldown",
+"Fill in with direct heals",
+"Give Power Infusion to an ally during their big moment"
+]
+},
+"6": {
+"t": "Healing Priest (Forever): an enemy charges you"
+},
+"7": {
+"t": "Barrow Deeps (Forever): where to enter"
+},
+"8": {
+"t": "Barrow Deeps (Forever): enemies before the bosses"
+},
+"9": {
+"t": "Chillhowl (Forever): a single tank swap",
+"s": [
+"The first tank holds the boss up to 10 to 15 cold stacks",
+"The second takes him and keeps him until the end",
+"Each tank saves their defensive spells for the end of their turn",
+"After every leap, move the boss to ground without snow"
+]
+},
+"10": {
+"t": "Chillhowl (Forever): shadow on the ground and hurricane"
+},
+"11": {
+"t": "Amethrax (Forever): hug the wall and clean up beside it"
+},
+"12": {
+"t": "Khalith (Forever): kite the small spider",
+"s": [
+"The tank keeps the big spider in the middle, without moving",
+"One player only slows Khalith",
+"The chased player, for about twenty seconds, circles around the big spider",
+"Melee thus hit both at once",
+"Mostly hit the big one, which has far more health, watching both bars"
+]
+},
+"13": {
+"t": "Khalith (Forever): survive the poison and the pierce"
+},
+"14": {
+"t": "Elder Tangleclaw (Forever): positioning and the 30% phase",
+"s": [
+"One tank holds the boss in the middle, away from the walls",
+"Melee behind, the others in a half circle",
+"Hit one totem at a time: area damage doesn't touch them",
+"Save the tank's defensives for the wind totem",
+"Save potions, healthstones and big spells for the four totems at 30%",
+"If everything goes wrong, run to the entrance to reset the fight"
+]
+},
+"15": {
+"t": "Well of Sorrow (Forever): handle the puddles and the clock",
+"s": [
+"Kill the oozes far from each other to spread the green puddles",
+"The carriers, three at a time, step into them in turn",
+"Top the raid up before every flood",
+"At 30%, ignore the puddles and use every big spell"
+]
+},
+"16": {
+"t": "Barrow Deeps (Forever): useful resistances"
+},
+"17": {
+"t": "Shadowfang Keep (Forever): open the courtyard",
+"s": [
+"At the entrance, go to the cell room, on the left",
+"Go straight down and kill the wolves then Rethilgore",
+"Pull the lever of the friendly prisoner's cell (green name)",
+"Talk to him and follow him: he opens the courtyard door",
+"In the courtyard, hug the left wall toward the stables, without crossing the middle"
+]
+},
+"18": {
+"t": "Shadowfang Keep (Forever): Commander Springvale's room",
+"s": [
+"Check behind you: worgen patrol the stairs",
+"Don't engage the boss first, he pulls the whole room",
+"Bring the guards one at a time, two at most",
+"Kill the boss once the room is empty"
+]
+},
+"19": {
+"t": "Shadowfang Keep (Forever): curses on the ramparts"
+},
+"20": {
+"t": "Shadowfang Keep (Forever): from Fenrus to Arugal",
+"s": [
+"Kill Fenrus the Devourer",
+"Take the Book of Ur from the library before leaving, if you have the quest",
+"In the next pen, advance slowly: the wolves wake as soon as you enter",
+"Kill the wolves then wolf master Nandos, which opens the door",
+"Kill the enemies around Arugal, then engage him",
+"When he teleports to the other side, join him at once"
+]
+},
+"21": {
+"t": "City of Dalaran (Forever): the entry key"
+},
+"22": {
+"t": "Atrexis the Gravekeeper (Forever): clear then engage",
+"s": [
+"Take the quest behind the grate to the right of the entrance",
+"Follow the sewers to the last pipe, where a staircase goes down",
+"Pull the necromancers out of sight, away from the central circle",
+"Interrupt their fear and skeleton summons",
+"Engage the boss when the area is empty"
+]
+},
+"23": {
+"t": "City of Dalaran (Forever): a route without detours",
+"s": [
+"Leave the sewers into the city, at the bottom right of the map",
+"Go up to Krasus' Landing for the city's first boss",
+"Go back down toward the Violet Hold for the Mana Devourer",
+"Go back up the right-hand street to the Arcane Conundrum, in the top corner",
+"Go behind the upper buildings (Magus Commerce Exchange) for the Unstable Sentinel",
+"Continue to the Silver Enclave and take the quest book from the library",
+"Go to the center for the Corrupted Ancient: talk to the character there to lift the barriers",
+"Talk to the archmage in front of the citadel to open the final boss, the Archmage's Shade (access blocked by a bug in the video)"
+]
+},
+"24": {
+"t": "Arcane Anomaly (Forever): the Krasus' Landing boss",
+"s": [
+"Kill all the elemental patrols first",
+"Pull the boss toward you instead of going to him",
+"When he announces Focal Blast, cast a defensive spell"
+]
+},
+"25": {
+"t": "Arcane Conundrum (Forever): silence and small elementals",
+"s": [
+"Clear the path to him",
+"Engage him and focus damage to finish fast",
+"Pick up the small elementals running at the healer"
+]
+},
+"26": {
+"t": "Unstable Sentinel and Corrupted Ancient (Forever): main dangers"
+},
+"27": {
+"t": "City of Dalaran (Forever): the Arcane mage to avoid"
+},
+"28": {
+"t": "Lyn the Forgotten (Forever): summon the rare boss",
+"s": [
+"Take the Dark Tome from Shadowfang Keep, in Arugal's room, then change it into a Dalaran Tome at Ambermill",
+"At the end of the dungeon, jump into the well at the top right of the city to return to the sewers",
+"Go to the small room at the far right of the sewers",
+"Kill the group of necromancers and skeleton mages, who all arrive together",
+"Use the tome in the summoning circle"
+]
+},
+"29": {
+"t": "Onyxia (Forever): build the raid",
+"s": [
+"3 tanks, the warrior being handy as main tank thanks to Berserker Rage",
+"About one healer per group, with priests for Fear Ward",
+"For damage, 60 to 70% ranged players",
+"Shamans for the Tremor Totem",
+"Fire resistance aura or totem"
+]
+},
+"30": {
+"t": "Onyxia (Forever): phase 1 on the ground",
+"s": [
+"Stay near the entrance while the raid isn't ready: she spots you from very far",
+"The tank takes her to the north wall and puts their back to the wall",
+"The raid stands on her sides, melee between the front and back legs",
+"Let the tank build a few seconds of threat",
+"The second tank watches threat: Knock Away reduces the first tank's"
+]
+},
+"31": {
+"t": "Onyxia (Forever): phase 2 in the air",
+"s": [
+"One tank on each side picks up the whelps, then fast area damage",
+"Around 15 seconds, if two guards appear near the entrance, each secondary tank takes one",
+"Melee on the guards, moving away at every Blast Nova",
+"Ranged players on Onyxia, spread 8 to 10 yards apart",
+"On the signal of the big breath, spot Onyxia and leave her flight lane"
+]
+},
+"32": {
+"t": "Onyxia (Forever): phase 3 and the fear",
+"s": [
+"Stop damage when she lands",
+"Let the tank retake threat and bring her back to the north wall",
+"Secondary tanks and melee finish the remaining enemies",
+"Alternate Fear Ward on the main tank, keep the Tremor Totems up",
+"Top everyone up before every fear",
+"Move away from the cracks where the lava comes out, then return to your place"
+]
+},
+"33": {
+"t": "Shaper's Terrace (Forever): gold farm as a solo mage",
+"s": [
+"Cast Ice Barrier and Mana Shield right before leaving",
+"Wait for the big dragon to move away",
+"Gather the raptors and small enemies on your mount",
+"Avoid the enemies that give essence of life: they cast poison",
+"Circle to the spot chosen to kill them",
+"Slow and kill the group with Blizzard",
+"Loot everything fast, before the enemies come back"
+]
+},
+"34": {
+"t": "Shaper's Terrace (Forever): save mana as a mage"
+},
+"35": {
+"t": "Shaper's Terrace (Forever): you lose your mount"
+},
+"36": {
+"t": "Shaper's Terrace (Forever): speed enchants"
+},
+"37": {
+"t": "Shadow Priest (Forever): raid talents",
+"s": [
+"Discipline: Twin Disciplines, Silent Resolve, Meditation and Improved Focus",
+"Holy: only Twilight Focus, against cast pushback",
+"Shadow: Shadow Focus (5% spell hit) and Shadow Reach (20% range)",
+"Shadow, new talents: Improved Mind Flay, Dark Inspiration and Devouring Contagion",
+"Variant: drop Silence and Improved Focus for Mental Strength"
+]
+},
+"38": {
+"t": "Shadow Priest (Forever): raid rotation",
+"s": [
+"Fade just before the pull",
+"Mind Blast so it lands at the start of the fight",
+"Apply Shadow Word: Pain and Devouring Plague, without letting them drop",
+"Mind Blast and Shadow Word: Death as soon as they're ready",
+"Mind Flay the rest of the time, up to the last tick",
+"On secondary enemies, Pain only if they'll live a while"
+]
+},
+"39": {
+"t": "Shadow Priest (Forever): stats to aim for in raids"
+},
+"40": {
+"t": "Shadow Priest (Forever): raid consumables"
+},
+"41": {
+"t": "Hyjal Summit (Forever): the priest's dispels",
+"s": [
+"Bandalar: quickly dispel the roots (Entangling Roots)",
+"Ancient of Decay: the sick player moves away first, then you remove the disease",
+"Time-Lost Battalion: Arcane Bloom explodes on dispel, so the player leaves the group first",
+"Anara Chillwind: the marked players go to the edge of the room, dispel them there",
+"Elder Minderel: remove the Wither disease"
+]
+},
+"42": {
+"t": "Kathris (Forever): interrupt every scream",
+"s": [
+"Set an interrupt order before the fight",
+"Interrupt every scream without exception",
+"The Shadow priest can take one with Silence",
+"Keep Fear Ward on the main tank"
+]
+},
+"43": {
+"t": "Council of Thorns and Wild King (Forever): don't miss this"
+}
+}
