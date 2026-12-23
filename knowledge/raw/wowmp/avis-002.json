@@ -1,0 +1,77 @@
+[
+ {
+  "video": "yUEHEfDocG8",
+  "channel": "Sorgol97",
+  "date": "2026-11-25",
+  "statut": "saison 2",
+  "role": "DPS",
+  "avis": [
+   {
+    "spec": "Chaman Élémentaire",
+    "rang_ou_palier": "aucun rang donné",
+    "remarque_courte": "les guildes le demandent à la place d'Amélioration car jugé meilleur (contexte raid mythique)"
+   },
+   {
+    "spec": "Chaman Amélioration",
+    "rang_ou_palier": "aucun rang donné",
+    "remarque_courte": "moins demandé que Élémentaire en raid ; joué en +19"
+   }
+  ],
+  "methode": "ressenti"
+ },
+ {
+  "video": "YtsLdK0Tc18",
+  "channel": "Sorgol97",
+  "date": "2026-12-15",
+  "statut": "PTR 12.2",
+  "role": "DPS et tank",
+  "avis": [
+   {
+    "spec": "Mage Givre",
+    "rang_ou_palier": "aucun rang donné",
+    "remarque_courte": "très gros dégâts dans le groupe, sans certitude que ce soit trop fort"
+   },
+   {
+    "spec": "Démoniste Démonologie",
+    "rang_ou_palier": "aucun rang donné",
+    "remarque_courte": "très gros dégâts dans le groupe"
+   },
+   {
+    "spec": "Chevalier de la mort Sang",
+    "rang_ou_palier": "aucun rang donné",
+    "remarque_courte": "ne perdait presque pas de points de vie"
+   },
+   {
+    "spec": "Chaman Amélioration (Totémique)",
+    "rang_ou_palier": "aucun rang donné",
+    "remarque_courte": "essayé sur mannequins seulement : fonctionne, mais trop faible"
+   }
+  ],
+  "methode": "ressenti, une clé +15 sur le PTR"
+ },
+ {
+  "video": "DBA_Bnu1Erc",
+  "channel": "Sorgol97",
+  "date": "2026-12-17",
+  "statut": "PTR 12.2",
+  "role": "DPS",
+  "avis": [
+   {
+    "spec": "Démoniste",
+    "rang_ou_palier": "aucun rang donné",
+    "remarque_courte": "paraît très fort (spécialisation non précisée)"
+   },
+   {
+    "spec": "Mage Givre",
+    "rang_ou_palier": "aucun rang donné",
+    "remarque_courte": "paraît très fort"
+   },
+   {
+    "spec": "Chaman Amélioration",
+    "rang_ou_palier": "aucun rang donné",
+    "remarque_courte": "pas trop fort selon le joueur, aucun changement dans les dernières notes de test"
+   }
+  ],
+  "methode": "ressenti, une clé +15 sur le PTR"
+ }
+]
