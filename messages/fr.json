@@ -14,7 +14,9 @@
     "draft": "Draft AoE IV : bans, picks et snipe",
     "civMatch": "Quelle civ pour moi ? AoE IV",
     "paths": "Parcours par niveau AoE IV",
-    "buildEditor": "Éditeur de builds AoE IV"
+    "buildEditor": "Éditeur de builds AoE IV",
+    "tournament": "Créateur de tournoi AoE IV : arbres, poules, rondes suisses",
+    "buildFavorites": "Mes builds favoris AoE IV"
   },
   "Aoe4MyStats": {
     "loading": "Chargement…"
@@ -515,7 +517,17 @@
     "fromVideo": "Build relevé par 1DIFF dans la vidéo de {creator}.",
     "localSteps": "Les étapes reprennent ce que dit et montre la vidéo : heures de partie et villageois relevés à l'écran. Une case vide : la vidéo ne donne pas ce chiffre.",
     "madeOn1diff": "Build écrit sur 1DIFF par son auteur.",
-    "editBuild": "Modifier"
+    "editBuild": "Modifier",
+    "favAdd": "Favori",
+    "favRemove": "Dans tes favoris",
+    "favSignin": "Connecte-toi pour garder ce build",
+    "favLimit": "Tu as atteint 100 favoris.",
+    "favError": "Impossible pour l'instant, réessaie.",
+    "remix": "Copier pour modifier",
+    "remixOf": "D'après le build",
+    "economy": "Villageois par ressource",
+    "send": "Envoyer",
+    "sendCopied": "Lien copié : ouvre-le sur ton téléphone."
   },
   "Aoe4BuildsPage": {
     "feudal": "Féodal",
@@ -532,7 +544,16 @@
     "communityBuildOrdersByCivilization": "Les build orders de la communauté, par civilisation et par style de jeu.",
     "loadingBuilds": "Chargement des builds…",
     "by": "par {author}",
-    "writeMine": "Écrire mon build"
+    "writeMine": "Écrire mon build",
+    "sort": "Trier",
+    "sorts": {
+      "recommandes": "Recommandés",
+      "vus": "Les plus vus",
+      "recents": "Nouveautés"
+    },
+    "moreFilters": "Saison et carte",
+    "season": "Saison",
+    "map": "Carte"
   },
   "Aoe4Progress": {
     "pickGroup": {
@@ -1222,7 +1243,7 @@
     "statistics": "Statistiques",
     "myAccounts": "Mes comptes",
     "learnAll": "Tout apprendre",
-    "learnAllDesc": "Patchs, parcours, builds, encyclopédie…",
+    "learnAllDesc": "Patchs, parcours, vidéos, encyclopédie…",
     "allTools": "Tous les outils",
     "techTree": "Arbre des technologies",
     "teams": "Compositions",
@@ -1374,7 +1395,12 @@
     "buildEditor": "Éditeur de builds",
     "buildEditorDesc": "Écris et partage ton build",
     "badges": "Badges",
-    "badgesDesc": "Tous mes badges et titres"
+    "badgesDesc": "Tous mes badges et titres",
+    "tournament": "Tournois",
+    "tournamentDesc": "Arbres, poules et rondes suisses",
+    "buildsAll": "Tous les builds",
+    "buildFavorites": "Mes favoris",
+    "buildFavoritesDesc": "Les builds que tu as gardés"
   },
   "Lol": {
     "hubSignIn": "Connecte-toi pour retrouver ton profil et tes parties.",
@@ -1902,6 +1928,10 @@
     "civMatch": {
       "title": "Quelle civ pour moi ?",
       "text": "30 questions sur ta façon de jouer, et les civilisations qui te ressemblent, avec leurs chiffres du moment."
+    },
+    "tournament": {
+      "title": "Créateur de tournoi",
+      "text": "Élimination simple ou double, poules, rondes suisses : les inscrits jouent leurs matchs en room de draft et l'arbre se remplit tout seul."
     }
   },
   "Aoe4Videos": {
@@ -6010,7 +6040,10 @@
     "joinTeam": "Rejoindre {name} comme coéquipier",
     "joinCaptain": "Rejoindre comme capitaine adverse",
     "mateInfo": "Ton capitaine {name} fait les choix : tu vois les choix secrets de ton équipe.",
-    "weWon": "Mon équipe a gagné"
+    "weWon": "Mon équipe a gagné",
+    "civBansChoice": "Civilisations bannies par joueur",
+    "civBansAuto": "Auto",
+    "civBansHint": "Auto : 1 ban chacun jusqu'au BO3, 2 au-delà. 0 pour une série sans ban."
   },
   "Aoe4CivMatch": {
     "title": "Quelle civ pour moi ?",
@@ -6243,7 +6276,7 @@
   },
   "Aoe4BuildEditor": {
     "title": "Éditeur de builds",
-    "lead": "Écris ton propre build order, étape par étape : heure, villageois, répartition, quoi faire. Il s'ouvre ensuite comme n'importe quel build, avec le minuteur, il passe en tête des builds de l'overlay quand tu joues cette civilisation, et tu le partages par son lien.",
+    "lead": "Écris ton build order ligne par ligne : heure, villageois, répartition, quoi faire. Ajoute des images du jeu, importe un build ou pars d'un build existant. Il s'ouvre ensuite comme n'importe quel build, avec le minuteur, il passe en tête des builds de l'overlay quand tu joues cette civilisation, et tu le partages par son lien.",
     "mine": "Mes builds",
     "newBuild": "Nouveau build",
     "edit": "Modifier",
@@ -6257,7 +6290,6 @@
     "video": "Vidéo YouTube (facultatif)",
     "videoHint": "Un lien youtube.com ou youtu.be : la vidéo s'affiche sur la page du build.",
     "steps": "Étapes",
-    "age": "Âge",
     "time": "Heure",
     "villagers": "Vill.",
     "food": "Nourr.",
@@ -6282,6 +6314,182 @@
     "errorBusy": "Trop d'enregistrements d'un coup, réessaie dans une minute.",
     "errorNotFound": "Ce build n'existe plus.",
     "stepN": "Étape {n}",
-    "localDraft": "Ton brouillon reste sur cet appareil en attendant."
+    "localDraft": "Ton brouillon reste sur cet appareil en attendant.",
+    "addBelow": "Ajouter une étape en dessous",
+    "more": "Autres actions",
+    "nextAge": "Âge suivant à partir d'ici",
+    "prevAge": "Âge précédent à partir d'ici",
+    "icons": "Images du jeu",
+    "iconsSearch": "Chercher une image…",
+    "iconsPickCiv": "Choisis d'abord la civilisation du build.",
+    "iconsNone": "Aucune image trouvée.",
+    "iconsUnits": "Unités",
+    "iconsBuildings": "Bâtiments",
+    "iconsTechnologies": "Technologies",
+    "iconsLoading": "Chargement…",
+    "import": "Importer",
+    "importFile": "Un fichier .json ou .bo (export d'un overlay ou d'aoe4guides)",
+    "importPaste": "Ou colle le contenu du fichier",
+    "importPasteGo": "Lire ce texte",
+    "importBad": "Ce fichier n'est pas un build que l'éditeur sait lire.",
+    "importReplace": "Remplacer le build en cours par celui importé ?",
+    "export": "Exporter (.bo)",
+    "keys": "Au clavier : Entrée passe au champ suivant, Alt+Entrée ajoute une étape en dessous, Alt+Maj+Entrée la duplique, Alt+↑ et Alt+↓ la déplacent.",
+    "copyOf": "Copie de « {title} » : la source sera citée sur la page de ton build.",
+    "copySuffix": "(copie)",
+    "iconsResources": "Ressources",
+    "iconsLandmarks": "Monuments"
+  },
+  "Aoe4Tourney": {
+    "title": "Créateur de tournoi",
+    "lead": "Choisis un format, envoie le lien, et l'arbre se remplit tout seul : chaque match se joue dans une room de draft, et son score arrive dans le tournoi.",
+    "signIn": "Connecte-toi pour créer un tournoi.",
+    "name": "Nom du tournoi",
+    "kind": "Format",
+    "kinds": {
+      "single": {
+        "name": "Élimination directe",
+        "text": "Une défaite et c'est fini. 8es, quarts, demies, finale selon le nombre d'inscrits."
+      },
+      "double": {
+        "name": "Double élimination",
+        "text": "Arbre des vainqueurs et arbre des perdants : il faut perdre deux fois pour sortir."
+      },
+      "groups": {
+        "name": "Poules puis arbre",
+        "text": "Des poules où tout le monde se rencontre, puis les meilleurs en élimination directe."
+      },
+      "swiss": {
+        "name": "Rondes suisses",
+        "text": "À chaque ronde, tu affrontes un joueur au même bilan. Personne n'est éliminé."
+      },
+      "roundrobin": {
+        "name": "Toutes rondes",
+        "text": "Tout le monde rencontre tout le monde. Pour 3 à 12 inscrits."
+      }
+    },
+    "thirdPlace": "Jouer la petite finale (3e place)",
+    "groupCount": "Nombre de poules",
+    "groupCountHint": "Vide : des poules d'environ 4.",
+    "qualify": "Qualifiés par poule",
+    "swissRounds": "Nombre de rondes",
+    "swissRoundsHint": "Vide : assez de rondes pour qu'il ne reste qu'un invaincu (3 rondes pour 8, 4 pour 16).",
+    "auto": "Auto",
+    "matchFormat": "Format des matchs",
+    "finalFormat": "Format de la finale",
+    "same": "Comme les autres",
+    "finalFormatHint": "Pour une finale plus longue que les autres matchs.",
+    "mapsHint": "Les cartes de toutes les rooms du tournoi. Il en faut au moins autant que de parties dans le match le plus long.",
+    "create": "Créer le tournoi",
+    "mine": "Mes tournois",
+    "noneMine": "Aucun tournoi pour l'instant.",
+    "entrantCount": "{n, plural, =0 {aucun inscrit} one {# inscrit} other {# inscrits}}",
+    "running": "en cours",
+    "open": "inscriptions ouvertes",
+    "errorTooMany": "Tu as créé beaucoup de tournois aujourd'hui. Réessaie demain.",
+    "errorOptions": "Il manque un nom ou des cartes : il en faut au moins autant que de parties dans le match le plus long.",
+    "how": "Comment ça marche",
+    "how1": "Crée le tournoi : format, 1v1 ou équipes, longueur des matchs, bans, cartes.",
+    "how2": "Envoie le lien. Chaque joueur s'inscrit avec son compte 1DIFF ; tu peux aussi ajouter un nom à la main.",
+    "how3": "Range les têtes de série (ou mélange), puis lance. L'arbre, les poules ou la première ronde se créent.",
+    "how4": "Les deux joueurs d'un match ouvrent sa room de draft. Quand la série est finie, le score remplit le tournoi. Tu peux aussi saisir un score toi-même.",
+    "notFound": "Ce tournoi n'existe pas ou plus.",
+    "newOne": "Créer un tournoi",
+    "finalShort": "finale",
+    "by": "organisé par {name}",
+    "share": "Copier le lien du tournoi",
+    "copied": "Lien copié",
+    "entrants": "Inscrits",
+    "entrantsHint": "De {min} à {max} inscrits pour ce format. L'ordre de la liste donne les têtes de série.",
+    "noEntrants": "Personne pour l'instant. Envoie le lien du tournoi.",
+    "up": "Monter",
+    "down": "Descendre",
+    "remove": "Retirer",
+    "you": "toi",
+    "byHand": "ajouté à la main",
+    "signInToRegister": "Connecte-toi pour t'inscrire.",
+    "signInLink": "Se connecter",
+    "registered": "Tu es inscrit. Reviens ici quand le tournoi est lancé.",
+    "unregister": "Me désinscrire",
+    "registerTitle": "S'inscrire",
+    "teamName": "Nom de l'équipe",
+    "teamHint": "Tu inscris ton équipe en tant que capitaine. Tes coéquipiers rejoindront les rooms avec leur compte.",
+    "register": "M'inscrire",
+    "profile": "Sur quel profil afficher mes résultats ?",
+    "profileNone": "Aucun",
+    "profileHint": "Tes séries apparaîtront sur ce profil AoE IV, et sur lui seulement.",
+    "organizer": "Organisation",
+    "addName": "Ajouter un inscrit à la main",
+    "add": "Ajouter",
+    "addHint": "Pour un joueur sans compte 1DIFF : tu saisiras ses scores toi-même.",
+    "shuffle": "Mélanger",
+    "start": "Lancer le tournoi",
+    "startHint": "Une fois lancé, la liste des inscrits ne change plus.",
+    "ownerHint": "Tu es l'organisateur : « Score » sous un match te permet de le saisir ou de le corriger, tant que le match suivant n'est pas joué.",
+    "errors": {
+      "forbidden": "Seul l'organisateur peut faire ça.",
+      "started": "Le tournoi est déjà lancé.",
+      "notStarted": "Le tournoi n'est pas encore lancé.",
+      "full": "Le tournoi est complet.",
+      "already": "Tu es déjà inscrit.",
+      "name": "Il manque un nom.",
+      "few": "Il n'y a pas encore assez d'inscrits pour ce format.",
+      "match": "Ce match n'existe pas.",
+      "locked": "Ce score ne peut plus changer : un match qui en dépend est déjà joué. Corrige d'abord le match suivant.",
+      "score": "Ce score n'est pas possible pour ce format de match.",
+      "busy": "Trop d'actions d'un coup, réessaie dans un instant.",
+      "notYou": "Seuls les deux joueurs du match peuvent ouvrir sa room."
+    },
+    "board": {
+      "final": "Finale",
+      "semi": "Demi-finales",
+      "quarter": "Quarts de finale",
+      "round": "Tour {n}",
+      "roundOf": "{n}es de finale",
+      "grandFinal": "Grande finale",
+      "thirdPlace": "Petite finale",
+      "winners": "Arbre des vainqueurs",
+      "losers": "Arbre des perdants",
+      "bracket": "Arbre final",
+      "group": "Poule {group}",
+      "groups": "Poules",
+      "swiss": "Rondes suisses ({n} rondes)",
+      "roundRobin": "Toutes rondes",
+      "table": "Classement",
+      "winnerOf": "Vainqueur du match {n}",
+      "loserOf": "Perdant du match {n}",
+      "placeOf": "{rank}e de la poule {group}",
+      "bye": "Exempt",
+      "matchN": "Match {n}",
+      "bo": "BO{n}",
+      "openRoom": "Ouvrir la room de draft",
+      "joinRoom": "Aller à la room",
+      "seeRoom": "Voir la draft",
+      "enterScore": "Score",
+      "save": "Valider",
+      "clear": "Effacer",
+      "locked": "Score verrouillé",
+      "played": "matchs",
+      "wins": "V",
+      "losses": "D",
+      "games": "Parties",
+      "buchholz": "Départage",
+      "champion": "{name} remporte le tournoi !",
+      "toPlay": "Matchs à jouer : {n}",
+      "waiting": "En attente des prochains matchs."
+    }
+  },
+  "Aoe4BuildFavorites": {
+    "title": "Mes builds favoris",
+    "lead": "Un cœur sur un build le range ici. Quand tu joues une civilisation, ses favoris passent en tête des builds de l'overlay.",
+    "signin": "Connecte-toi pour garder des builds en favoris.",
+    "signinLink": "Se connecter",
+    "none": "Aucun favori pour l'instant. Ouvre un build et touche le cœur.",
+    "remove": "Retirer {title} des favoris",
+    "importTitle": "Ramener des favoris d'ailleurs",
+    "importHint": "Colle les liens de tes builds aoe4guides.com ou 1DIFF, un par ligne ({max} à la fois).",
+    "importGo": "Ajouter à mes favoris",
+    "imported": "{added, plural, =0 {Aucun build ajouté} one {# build ajouté} other {# builds ajoutés}} sur {read, plural, =0 {aucun lien lu} one {# lien lu} other {# liens lus}}.",
+    "tooMany": "Trop d'imports d'un coup, réessaie dans une heure."
   }
 }

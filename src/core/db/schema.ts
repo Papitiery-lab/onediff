@@ -221,6 +221,29 @@ export const SCHEMA = [
     updated_at timestamptz NOT NULL DEFAULT now()
   )`,
   `CREATE INDEX IF NOT EXISTS user_builds_owner ON user_builds(user_id, updated_at DESC)`,
+  // Favourite builds of a player (aoe4guides ids, 1DIFF video builds, editor builds), with the civ and title shown in the list.
+  `CREATE TABLE IF NOT EXISTS build_favorites (
+    user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    build_id text NOT NULL,
+    civ text NOT NULL,
+    title text NOT NULL,
+    created_at timestamptz NOT NULL DEFAULT now(),
+    PRIMARY KEY (user_id, build_id)
+  )`,
+  // AoE IV tournaments: the organizer's settings, the entrants and the scores entered as JSON; the tree is computed from them.
+  // A draft room opened for a match carries the tournament and the match, so its final score fills the tree.
+  `CREATE TABLE IF NOT EXISTS tournaments (
+    id text PRIMARY KEY,
+    owner_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    name text NOT NULL,
+    state jsonb NOT NULL,
+    version integer NOT NULL DEFAULT 0,
+    created_at timestamptz NOT NULL DEFAULT now(),
+    updated_at timestamptz NOT NULL DEFAULT now()
+  )`,
+  `CREATE INDEX IF NOT EXISTS tournaments_owner ON tournaments(owner_id, updated_at DESC)`,
+  `ALTER TABLE draft_rooms ADD COLUMN IF NOT EXISTS tourney text`,
+  `ALTER TABLE draft_rooms ADD COLUMN IF NOT EXISTS tourney_match text`,
   // End of a pronostics season: the final ranking is copied here before points and 1Coins restart (src/core/predictions/season.ts).
   `CREATE TABLE IF NOT EXISTS prediction_seasons (
     season text NOT NULL,

@@ -56,11 +56,20 @@ export const AOE4_NAV: GameNav = {
         { href: "/aoe4/parcours", label: "paths", desc: "pathsDesc" },
         { href: "/aoe4/videos", label: "videos", desc: "videosDesc" },
         { href: "/aoe4/outils/arbre", label: "techTree", desc: "techTreeDesc" },
-        { href: "/aoe4/builds", label: "builds", desc: "buildsDesc" },
-        { href: "/aoe4/builds/editeur", label: "buildEditor", desc: "buildEditorDesc" },
         { href: "/aoe4/encyclopedie", label: "encyclopedia", desc: "encyclopediaDesc" },
         { href: "/aoe4/outils/meilleures-parties", label: "bestGames", desc: "bestGamesDesc" },
         { href: "/aoe4/regarder", label: "watch", desc: "watchDesc" },
+      ],
+    },
+    {
+      // Build orders have their own tab (Martin, 23/12): the list, the editor, and what comes next (favourites, my builds).
+      label: "builds",
+      href: "/aoe4/builds",
+      icon: "builds",
+      links: [
+        { href: "/aoe4/builds", label: "buildsAll", desc: "buildsDesc" },
+        { href: "/aoe4/builds/editeur", label: "buildEditor", desc: "buildEditorDesc" },
+        { href: "/aoe4/builds/favoris", label: "buildFavorites", desc: "buildFavoritesDesc" },
       ],
     },
     {
@@ -77,6 +86,7 @@ export const AOE4_NAV: GameNav = {
         { href: "/aoe4/outils/quiz", label: "quiz", desc: "quizDesc" },
         { href: "/aoe4/outils/raccourcis", label: "hotkeys", desc: "hotkeysDesc" },
         { href: "/aoe4/outils/draft", label: "draft", desc: "draftDesc" },
+        { href: "/aoe4/outils/tournoi", label: "tournament", desc: "tournamentDesc" },
       ],
     },
     {

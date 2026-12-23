@@ -1,4 +1,4 @@
-import { BookOpen, FileText, GitBranch, Hammer, Map, PlayCircle, Route, Tv, Trophy, type LucideIcon } from "lucide-react";
+import { BookOpen, FileText, GitBranch, PlayCircle, Route, Tv, Trophy, type LucideIcon } from "lucide-react";
 import type { Messages } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { CardGrid } from "@/components/common/card-grid";
@@ -13,8 +13,6 @@ const LOOK: Record<string, { icon: LucideIcon; tone: string }> = {
   paths: { icon: Route, tone: "text-brand bg-brand/12" },
   videos: { icon: PlayCircle, tone: "text-pink bg-pink/12" },
   techTree: { icon: GitBranch, tone: "text-mustard-text bg-mustard/12" },
-  builds: { icon: Map, tone: "text-teal-text bg-teal/12" },
-  buildEditor: { icon: Hammer, tone: "text-danger bg-danger/12" },
   encyclopedia: { icon: BookOpen, tone: "text-brand bg-brand/12" },
   bestGames: { icon: Trophy, tone: "text-mustard-text bg-mustard/12" },
   watch: { icon: Tv, tone: "text-teal-text bg-teal/12" },

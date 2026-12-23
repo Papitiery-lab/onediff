@@ -2,7 +2,7 @@
 
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { Fragment, Suspense, useEffect, useRef, useState } from "react";
-import { BookOpen, ChartColumn, GraduationCap, House, Trophy, UserRound, Wrench, type LucideIcon } from "lucide-react";
+import { BookOpen, ChartColumn, GraduationCap, House, ScrollText, Trophy, UserRound, Wrench, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useTranslations } from "next-intl";
 import { ScrollRow } from "./scroll-row";
@@ -61,6 +61,7 @@ const ICONS: Record<string, LucideIcon> = {
   meta: ChartColumn,
   learn: GraduationCap,
   guides: BookOpen,
+  builds: ScrollText,
   tools: Wrench,
   competition: Trophy,
   esport: Trophy,
