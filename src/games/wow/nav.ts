@@ -97,6 +97,7 @@ export const WOW_FOREVER_NAV: GameNav = {
     {
       // The auction house is a tool, not a lesson (Martin, 23/12). One entry only: the tab leads straight to it.
       label: "tools",
+      since: "2026-12-23",
       href: "/wow/forever/hotel-des-ventes",
       icon: "tools",
       links: [{ href: "/wow/forever/hotel-des-ventes", label: "wowAh", desc: "wowAhDesc" }],
