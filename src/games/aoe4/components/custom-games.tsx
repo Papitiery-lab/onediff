@@ -51,8 +51,15 @@ export function CustomGameRow({ game, id, lang, vs }: { game: CustomGame; id: nu
  * The player's custom games, under the history. They stay apart: nothing here feeds ranked figures, tiers or progress.
  * Renders nothing when there is none or when the game's service does not answer.
  */
-export async function CustomGamesCard({ id }: { id: number }) {
-  const [games, lang, t] = await Promise.all([getCustomGames(id), getLocale() as Promise<Lang>, getTranslations("Aoe4Player")]);
+export async function CustomGamesCard({ id }: { id: number | number[] }) {
+  // "My games" covers every account of the player: one list, a game two of them played counted once.
+  const ids = Array.isArray(id) ? id : [id];
+  const [lists, lang, t] = await Promise.all([Promise.all(ids.map((x) => getCustomGames(x))), getLocale() as Promise<Lang>, getTranslations("Aoe4Player")]);
+  const seen = new Set<number>();
+  const games = lists
+    .flatMap((list, i) => list.map((game) => ({ game, account: ids[i] })))
+    .filter((x) => !seen.has(x.game.id) && seen.add(x.game.id))
+    .sort((a, b) => b.game.startedAt - a.game.startedAt);
   if (games.length === 0) return null;
   return (
     <Card>
@@ -62,8 +69,8 @@ export async function CustomGamesCard({ id }: { id: number }) {
       </CardHeader>
       <CardContent>
         <ul className="divide-y divide-border">
-          {games.slice(0, 20).map((g) => (
-            <CustomGameRow key={g.id} game={g} id={id} lang={lang} vs={t("customVs")} />
+          {games.slice(0, 20).map(({ game, account }) => (
+            <CustomGameRow key={game.id} game={game} id={account} lang={lang} vs={t("customVs")} />
           ))}
         </ul>
       </CardContent>

@@ -41,6 +41,8 @@ export const CHANNELS: Channel[] = [
   { id: "UCz3evO094jn96uz8aGAw53Q", name: "Jeando Gaming", lang: "fr", keep: "aoe4" },
   { id: "UCidjrp1fZd8TehYD2eYYPvg", name: "Age of Empires", lang: "en", keep: "aoe4" },
   // 08/12: the rest of Martin's list. Handles are guesses, checked against the channel name at runtime.
+  // 23/12: the real EGC channel ("Elite Gaming Channel", @EGCTV_Official), id read on YouTube. The guessed @EGCTV was a gymnastics club.
+  { id: "UCXqhz7YTCzJYm9j_doz60Nw", name: "EGC", lang: "en", keep: "notOther", category: "competition" },
   { handle: "AgeofNoob", name: "Age of Noob", lang: "en", keep: "notOther" },
   { id: "UCK-Nza0xGWLcU3ryXrpk5_A", name: "Farm Man Official", lang: "en", keep: "notOther" },
   { handle: "MisterF", name: "MisterF", lang: "fr", keep: "notOther" },
@@ -68,4 +70,4 @@ export function isAoe4Video(channel: Channel, title: string): boolean {
  * The game's names, its civilizations that are no everyday word, and the vocabulary of its videos.
  */
 export const AOE4_TOPIC =
-  "\\b(?:aoe ?(?:4|iv)|aoe4\\w*|age of empires|abbasids?|abbassides?|ayyubids?|ayyoubides?|delhi|mongols?|malians?|maliens?|ottomans?|byzantin\\w*|\\brus\\b|\\bhre\\b|zhu xi|templars?|templiers?|lancaster|lancastre|sengoku|tughlaq|golden horde|horde d'or|macedonian|macédonien\\w*|jin dynasty|dynastie jin|vikings?|scots|écossais|jeanne d'arc|joan of arc|build order|bo ?[13579]|jeando|beastyqt|conqueror|conquérant|landmarks?|villagers?|villageois|feudal|féodal|civs?|civilizations?|tier ?list)\\b";
+  "\\b(?:aoe ?(?:4|iv)|aoe4\\w*|age of empires|abbasids?|abbassides?|ayyubids?|ayyoubides?|delhi|mongols?|malians?|maliens?|ottomans?|byzantin\\w*|\\brus\\b|\\bhre\\b|zhu xi|templars?|templiers?|lancaster|lancastre|sengoku|tughlaq|golden horde|horde d'or|macedonian|macédonien\\w*|jin dynasty|dynastie jin|vikings?|scots|écossais|jeanne d'arc|joan of arc|build order|bo ?[13579]|jeando|beastyqt|marinelord|vortix|puppypaw|lucifron|conqueror|conquérant|landmarks?|villagers?|villageois|feudal|féodal|civs?|civilizations?|tier ?list)\\b";

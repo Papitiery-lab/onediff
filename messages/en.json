@@ -6421,7 +6421,9 @@
     "needs": "To save, still missing: {what}.",
     "needName": "a name",
     "needCiv": "the civilization",
-    "needStep": "a step"
+    "needStep": "a step",
+    "noneFor": "No build saved on the account {name}. A build that was not saved only stays on the device where you wrote it.",
+    "listError": "Your builds could not be read right now. Reload the page: they are not lost."
   },
   "Aoe4Tourney": {
     "title": "Tournament maker",

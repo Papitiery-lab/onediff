@@ -6421,7 +6421,9 @@
     "needs": "Pour enregistrer, il manque : {what}.",
     "needName": "un nom",
     "needCiv": "la civilisation",
-    "needStep": "une étape"
+    "needStep": "une étape",
+    "noneFor": "Aucun build enregistré sur le compte {name}. Un build non enregistré reste seulement sur l'appareil où tu l'as écrit.",
+    "listError": "Tes builds n'ont pas pu être lus pour le moment. Recharge la page : ils ne sont pas perdus."
   },
   "Aoe4Tourney": {
     "title": "Créateur de tournoi",
