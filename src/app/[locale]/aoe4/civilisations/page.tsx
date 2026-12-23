@@ -6,7 +6,7 @@ import { Suspense } from "react";
 import { getMapStats } from "@/games/aoe4/aoe4world/client";
 import { civLabel } from "@/games/aoe4/aoe4world/labels";
 import { civStatsFrom } from "@/games/aoe4/aoe4world/cumulative";
-import { cumulativeFilter, MIN_GAMES, modeOptionLabel, RANKED_MODES, tierList, type Tier } from "@/games/aoe4/aoe4world/stats";
+import { cumulativeFilter, MIN_GAMES, modeOptionLabel, RANKED_MODES, tierList } from "@/games/aoe4/aoe4world/stats";
 import { mapKind, mapName, type MapKind } from "@/games/aoe4/maps/maps";
 
 const KINDS: MapKind[] = ["land", "hybrid", "water"];
@@ -15,8 +15,8 @@ import { intlLocale, pct, type Lang } from "@/i18n/format";
 import type { Metadata } from "next";
 import { flagSrc } from "@/games/aoe4/components/civ-flag";
 import { FilterLinks, withParams } from "@/components/common/filter-links";
-import { Card, CardContent } from "@/components/ui/card";
-import { cn } from "@/lib/utils";
+import { PageBand } from "@/components/common/page-band";
+import { TierBlock, TierCard } from "@/components/common/tier-block";
 import { TierSourceTabs } from "@/games/aoe4/components/tier-source-tabs";
 
 export const generateMetadata = (): Promise<Metadata> => seoPage("civs", PATH);
@@ -24,13 +24,6 @@ export const generateMetadata = (): Promise<Metadata> => seoPage("civs", PATH);
 type Search = { mode?: string; elo?: string; rang?: string; carte?: string; type?: string };
 const PATH = "/aoe4/civilisations";
 
-const TIER_STYLE: Record<Tier, string> = {
-  S: "bg-brand text-on-brand",
-  A: "bg-mustard text-on-brand",
-  B: "bg-teal text-on-brand",
-  C: "bg-secondary text-foreground",
-  D: "bg-muted text-muted-foreground",
-};
 const TIER_TEXT = { S: "tierS", A: "tierA", B: "tierB", C: "tierC", D: "tierD" } as const;
 
 async function Stats({ searchParams }: { searchParams: Promise<Search> }) {
@@ -84,9 +77,9 @@ async function Stats({ searchParams }: { searchParams: Promise<Search> }) {
               ...maps.map((m) => ({ value: String(m.map_id), label: mapName(m.map, lang), detail: t("mapGamesCount", { count: nf.format(m.games_count) }) })),
             ]}
             className="w-64"
-            inputClassName="h-10 rounded-md border border-border bg-card px-3 text-base sm:text-sm"
+            inputClassName="h-10 rounded-full border border-border bg-card px-3 text-base sm:text-sm"
           />
-          <button className="h-10 rounded-md border border-border px-4 text-sm hover:bg-muted">{t("show")}</button>
+          <noscript><button className="h-10 rounded-full border border-border px-4 text-sm hover:bg-muted">{t("show")}</button></noscript>
         </form>
       </div>
 
@@ -94,45 +87,26 @@ async function Stats({ searchParams }: { searchParams: Promise<Search> }) {
         {t("intro", { count: nf.format(total), patch: stats.patch.split(",").pop() ?? "" })}
       </p>
 
-      <div className="space-y-3">
-        {tiers.map(({ tier, civs }, i) => (
-          // The top tier carries the logo's stacked shadow: the one highlighted block of the page.
-          <Card key={tier} size="sm" className={i === 0 ? "shadow-stack mr-2.5 mb-5" : undefined}>
-            <CardContent className="flex gap-4">
-              <h2 className="sr-only">{`${tier} · ${t(TIER_TEXT[tier])}`}</h2>
-              <div className="flex w-14 shrink-0 flex-col items-center gap-1">
-                <span className={cn("flex size-10 items-center justify-center rounded-md text-lg font-bold", TIER_STYLE[tier])}>
-                  {tier}
-                </span>
-                <span className="text-center text-xs leading-tight text-muted-foreground">{t(TIER_TEXT[tier])}</span>
-              </div>
-              {civs.length === 0 ? (
-                <p className="self-center text-sm text-muted-foreground">{t("noCiv")}</p>
-              ) : (
-                <ul className="grid flex-1 gap-x-6 gap-y-1 sm:grid-cols-2">
-                  {civs.map((c) => {
-                    return (
-                      <li key={c.civilization} className="flex items-center justify-between gap-3 py-1 text-sm">
-                        <span className="flex min-w-0 items-center gap-2">
-                          {/* Flag on every screen size, as on the AoE IV home tier list. */}
-                          {/* eslint-disable-next-line @next/next/no-img-element -- tiny static flag */}
-                          <img src={flagSrc(c.civilization)} alt="" width={30} height={20} loading="lazy" className="h-5 w-[30px] shrink-0 rounded-[2px] object-cover" />
-                          <Link href={`/aoe4/encyclopedie/civilisations/${c.civilization}`} className="font-medium hover:text-brand-text" title={t("seeCivPage")}>
-                            {civLabel(c.civilization, lang)}
-                          </Link>
-                        </span>
-                        <span className="flex gap-3 text-xs text-muted-foreground tabular-nums">
-                          <span className="font-medium text-foreground">{pct(c.win_rate, lang)}</span>
-                          {c.pick_rate !== undefined && <span>{t("picked", { rate: pct(c.pick_rate, lang) })}</span>}
-                          <span className="hidden sm:inline">{t("games", { count: nf.format(c.games_count) })}</span>
-                        </span>
-                      </li>
-                    );
-                  })}
-                </ul>
-              )}
-            </CardContent>
-          </Card>
+      <div className="space-y-4">
+        {tiers.map(({ tier, civs }) => (
+          <TierBlock key={tier} tier={tier} label={t(TIER_TEXT[tier])} count={t("tierCount", { count: civs.length })} empty={t("noCiv")}>
+            {civs.length > 0 &&
+              civs.map((c) => (
+                <TierCard
+                  key={c.civilization}
+                  title={t("games", { count: nf.format(c.games_count) })}
+                  // eslint-disable-next-line @next/next/no-img-element -- tiny static flag
+                  icon={<img src={flagSrc(c.civilization)} alt="" width={30} height={20} loading="lazy" className="h-5 w-[30px] rounded-[2px] object-cover" />}
+                  name={
+                    <Link href={`/aoe4/encyclopedie/civilisations/${c.civilization}`} className="hover:text-brand-text" title={t("seeCivPage")}>
+                      {civLabel(c.civilization, lang)}
+                    </Link>
+                  }
+                  sub={c.pick_rate !== undefined ? t("picked", { rate: pct(c.pick_rate, lang) }) : undefined}
+                  figure={pct(c.win_rate, lang)}
+                />
+              ))}
+          </TierBlock>
         ))}
       </div>
 
@@ -149,7 +123,7 @@ export default async function CivsPage({ searchParams }: PageProps<"/[locale]/ao
   const t = await getTranslations("Aoe4Civs");
   return (
     <section className="space-y-5">
-      <h1 className="text-4xl font-semibold tracking-tight">{t("title")}</h1>
+      <PageBand tone="aoe4" title={t("title")} text={t("bandText")} />
       <TierSourceTabs current="ladder" />
       <Suspense fallback={<div aria-busy className="min-h-[60svh]" />}>
         <Stats searchParams={searchParams as Promise<Search>} />

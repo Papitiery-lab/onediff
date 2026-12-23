@@ -1,13 +1,13 @@
 import { Suspense } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { useTranslations } from "next-intl";
-import { Link } from "@/i18n/navigation";
+import { PageBand } from "@/components/common/page-band";
+import { Segmented } from "@/components/common/segmented";
 import { pageTitle } from "@/i18n/page-title";
 import { tipView } from "@/games/aoe4/tips";
 import { tipLabels } from "@/games/aoe4/tips/labels";
 import { LEVELS, PATHS, pathTips, type Level } from "@/games/aoe4/tips/paths";
 import { PathSteps } from "@/games/aoe4/components/path-steps";
-import { cn } from "@/lib/utils";
 
 export const generateMetadata = pageTitle("paths", { path: "/aoe4/parcours" });
 
@@ -26,19 +26,12 @@ async function Path({ searchParams }: { searchParams: Promise<{ niveau?: string 
   }));
   return (
     <>
-      <nav aria-label={t("levels")} className="grid grid-cols-3 gap-2">
-        {LEVELS.map((lv) => (
-          <Link
-            key={lv}
-            href={lv === "debutant" ? "/aoe4/parcours" : `/aoe4/parcours?niveau=${lv}`}
-            aria-current={lv === level ? "page" : undefined}
-            className={cn("rounded-xl border px-2 py-2.5 text-center transition-colors", lv === level ? "border-brand bg-brand/12" : "border-border bg-card hover:border-info")}
-          >
-            <span className="block text-sm font-semibold">{t(`level_${lv}` as never)}</span>
-            <span className="block text-xs text-muted-foreground sm:text-xs">{t(`level_${lv}_ranks` as never)}</span>
-          </Link>
-        ))}
-      </nav>
+      <Segmented
+        label={t("levels")}
+        current={level}
+        items={LEVELS.map((lv) => ({ id: lv, href: lv === "debutant" ? "/aoe4/parcours" : `/aoe4/parcours?niveau=${lv}`, label: t(`level_${lv}` as never), title: t(`level_${lv}_ranks` as never) }))}
+      />
+      <p className="text-sm text-muted-foreground">{t(`level_${level}_ranks` as never)}</p>
       <PathSteps
         key={level}
         steps={steps}
@@ -54,8 +47,7 @@ export default function PathsPage({ searchParams }: { searchParams: Promise<{ ni
   const t = useTranslations("Aoe4Paths");
   return (
     <section className="mx-auto max-w-3xl space-y-5">
-      <h1 className="text-4xl font-semibold tracking-tight">{t("title")}</h1>
-      <p className="text-muted-foreground">{t("lead")}</p>
+      <PageBand tone="aoe4" title={t("title")} text={t("lead")} />
       <Suspense fallback={<div className="h-[40rem] animate-pulse rounded-xl bg-muted/30" aria-hidden />}>
         <Path searchParams={searchParams} />
       </Suspense>

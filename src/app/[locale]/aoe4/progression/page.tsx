@@ -1,4 +1,5 @@
 import { pageTitle } from "@/i18n/page-title";
+import { PageBand } from "@/components/common/page-band";
 import { OwnProgressTabs } from "@/games/aoe4/components/own-progress-tabs";
 import { Suspense } from "react";
 import { useTranslations } from "next-intl";
@@ -10,7 +11,7 @@ export default function ProgressPage({ searchParams }: PageProps<"/[locale]/aoe4
   const t = useTranslations("Aoe4Progress");
   return (
     <section className="space-y-6">
-      <h1 className="text-4xl font-semibold tracking-tight">{t("myProgress")}</h1>
+      <PageBand tone="aoe4" title={t("myProgress")} />
       <OwnProgressTabs current="progression" />
       <Suspense fallback={<p className="animate-pulse text-muted-foreground">{t("computingYourReview")}</p>}>
         <ProgressView searchParams={searchParams as Promise<ProgressSearch>} />

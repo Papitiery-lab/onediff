@@ -1,4 +1,5 @@
 import { playerPageMetadata } from "@/games/aoe4/seo";
+import { PageBand } from "@/components/common/page-band";
 import { PageSources } from "@/components/common/page-sources";
 import { Link } from "@/i18n/navigation";
 import { notFound } from "next/navigation";
@@ -253,7 +254,7 @@ async function Stats({ params, searchParams }: { params: Promise<{ id: string }>
 
   const header = (
     <header className="space-y-1">
-      <h1 className="text-4xl font-semibold tracking-tight">{player.name}</h1>
+      <PageBand tone="aoe4" title={player.name} />
       <p className="text-sm text-muted-foreground">
         {ids.length > 1 ? (
           <>

@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { PageBand } from "@/components/common/page-band";
 import { OwnProgressTabs } from "@/games/aoe4/components/own-progress-tabs";
 import { getLocale, getTranslations } from "next-intl/server";
 import { seoMetadata } from "@/core/site/seo";
@@ -25,7 +26,7 @@ export default async function MyBadges() {
   const t = await getTranslations("Aoe4Progress");
   return (
     <section className="space-y-6">
-      <h1 className="text-4xl font-semibold tracking-tight">{t("myBadges")}</h1>
+      <PageBand tone="aoe4" title={t("myBadges")} />
       <OwnProgressTabs current="badges" />
       <Suspense fallback={<p className="animate-pulse text-muted-foreground">{t("computingYourBadges")}</p>}>
         <Mine />

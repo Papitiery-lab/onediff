@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { PageBand } from "@/components/common/page-band";
 import { getLocale, getTranslations } from "next-intl/server";
 import { useTranslations } from "next-intl";
 import { pageTitle } from "@/i18n/page-title";
@@ -44,7 +45,7 @@ export default function HotkeysPage({ searchParams }: PageProps<"/[locale]/aoe4/
   const t = useTranslations("Aoe4Hotkeys");
   return (
     <section className="space-y-5">
-      <h1 className="text-4xl font-semibold tracking-tight">{t("title")}</h1>
+      <PageBand tone="aoe4" title={t("title")} />
       <p className="max-w-2xl text-muted-foreground">{t("lead")}</p>
       <Suspense fallback={<div className="h-72 animate-pulse rounded-xl bg-muted/30" aria-hidden />}>
         <Trainer searchParams={searchParams as Promise<Search>} />

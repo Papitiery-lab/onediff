@@ -1,4 +1,5 @@
 import { Link } from "@/i18n/navigation";
+import { PageBand } from "@/components/common/page-band";
 import { autoSeo } from "@/core/site/seo";
 import { Map as MapIcon } from "lucide-react";
 import { Suspense } from "react";
@@ -235,7 +236,7 @@ export default async function MapsPage({ searchParams }: PageProps<"/[locale]/ao
   const t = await getTranslations("Aoe4Maps");
   return (
     <section className="space-y-5">
-      <h1 className="text-4xl font-semibold tracking-tight">{t("title")}</h1>
+      <PageBand tone="aoe4" title={t("title")} />
       <p className="max-w-3xl text-muted-foreground">{t("intro")}</p>
       <p className="text-xs text-muted-foreground">{t("imagesSource")}</p>
       <Suspense fallback={<p className="animate-pulse text-muted-foreground">{t("loading")}</p>}>

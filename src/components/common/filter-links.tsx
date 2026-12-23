@@ -1,3 +1,4 @@
+import { ChevronDown } from "lucide-react";
 import type { ReactNode } from "react";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
@@ -16,8 +17,38 @@ export function FilterLinks({
   /** true: on wide screens only; "always": on phones too, so every choice shows without scrolling. */
   wrap?: boolean | "always";
 }) {
+  // One shape for filters (lot D): outlined chips; beyond 4 values on a wide screen, or 3 on a phone, a "Label  Value ▾" menu.
+  const many = items.length > 4;
+  const some = items.length > 3;
+  const current_ = items.find((i) => i.value === current);
   return (
-    <ScrollRow aria-label={label} className={cn("-mx-4 flex gap-1 overflow-x-auto px-4 pb-1", wrap === "always" ? "flex-wrap gap-0.5 sm:gap-1" : wrap && "sm:flex-wrap")}>
+    <>
+      {some && (
+        <details className={cn("group relative", many ? "" : "sm:hidden")}>
+          <summary className="inline-flex min-h-10 cursor-pointer list-none items-center gap-2 rounded-full border border-border px-3 text-sm hover:border-info/60 [&::-webkit-details-marker]:hidden">
+            <span className="text-muted-foreground">{label}</span>
+            <span className="inline-flex items-center gap-1.5 font-medium">
+              {current_?.icon}
+              {current_?.label ?? ""}
+            </span>
+            <ChevronDown aria-hidden className="size-4 text-muted-foreground transition-transform group-open:rotate-180" />
+          </summary>
+          <div className="absolute top-full left-0 z-[var(--z-popover)] mt-1 max-h-80 min-w-48 overflow-y-auto rounded-xl border border-border bg-popover p-1 shadow-lg">
+            {items.map((i) => (
+              <Link
+                key={i.value}
+                href={i.href}
+                aria-current={i.value === current ? "page" : undefined}
+                className={cn("flex min-h-10 items-center gap-2 rounded-lg px-3 text-sm whitespace-nowrap", i.value === current ? "bg-info/12 font-medium text-info-text" : "hover:bg-muted")}
+              >
+                {i.icon}
+                {i.label}
+              </Link>
+            ))}
+          </div>
+        </details>
+      )}
+    <ScrollRow aria-label={label} className={cn("-mx-4 flex gap-1.5 overflow-x-auto px-4 pb-1", many ? "hidden" : some ? "max-sm:hidden" : "", wrap === "always" ? "flex-wrap gap-1.5" : wrap && "sm:flex-wrap")}>
       {items.map((i) => {
         const active = i.value === current;
         if (i.disabled && !active)
@@ -33,12 +64,12 @@ export function FilterLinks({
             aria-current={active ? "page" : undefined}
             title={i.iconOnly ? i.label : undefined}
             className={cn(
-              "flex min-h-11 shrink-0 items-center gap-1.5 rounded-md border py-2 text-sm whitespace-nowrap sm:min-h-0 transition-colors",
+              "flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border py-2 text-sm whitespace-nowrap transition-colors",
               // Wrapped rows are short choices that must all fit a phone's width.
               wrap === "always" ? "px-1.5 sm:px-3" : "px-3",
               active
-                ? "border-info/60 bg-info/15 text-foreground"
-                : "border-transparent text-muted-foreground hover:text-foreground",
+                ? "border-info bg-info/12 font-medium text-info-text"
+                : "border-border text-muted-foreground hover:border-info/60 hover:text-foreground",
             )}
           >
             {i.icon}
@@ -54,6 +85,7 @@ export function FilterLinks({
         );
       })}
     </ScrollRow>
+    </>
   );
 }
 
