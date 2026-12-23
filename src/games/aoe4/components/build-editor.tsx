@@ -1,10 +1,11 @@
 "use client";
 
-import { Fragment, useEffect, useRef, useState, useTransition, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, useTransition, type KeyboardEvent } from "react";
 import { Check, Download, ImagePlus, MoreHorizontal, Plus, Trash2, Upload } from "lucide-react";
 import { deleteBuild, saveBuild } from "@/app/[locale]/aoe4/builds/editeur/actions";
 import { Link, useRouter } from "@/i18n/navigation";
 import { iconUrl } from "@/games/aoe4/aoe4guides/hosts";
+import { StepText, type StepTextHandle } from "./step-text";
 import { parseImport, toOverlayFile } from "@/games/aoe4/builds/import";
 import { MAX_STEPS, STRATEGIES, type BuildDraft, type DraftStep } from "@/games/aoe4/builds/user-builds";
 import { cn } from "@/lib/utils";
@@ -22,6 +23,7 @@ const GROUPS = ["resources", "units", "buildings", "landmarks", "technologies"] 
 type Icon = { name: string; path: string; group: (typeof GROUPS)[number] };
 
 const KEY = "1diff.aoe4.editeur";
+const NO_ICONS: Record<string, string> = {};
 const EMPTY_STEP: DraftStep = { age: 1, time: "", villagers: "", food: "", wood: "", gold: "", stone: "", text: "" };
 const EMPTY: BuildDraft = { title: "", civ: "", strategy: "", description: "", video: "", steps: [{ ...EMPTY_STEP, time: "0:00", villagers: "6", food: "6" }] };
 const input = "w-full rounded-lg border border-border bg-background px-3 py-2 text-base focus-visible:border-info focus-visible:outline-none sm:text-sm";
@@ -31,21 +33,6 @@ const RES = [["food", "text-danger"], ["wood", "text-teal-text"], ["gold", "text
 const FIELDS = ["time", "villagers", "food", "wood", "gold", "stone", "text"] as const;
 // One line per step from tablets up: six small numbers, the text, the buttons. On a phone the text and the buttons wrap under the numbers.
 const ROW = "grid grid-cols-6 items-start gap-1.5 sm:grid-cols-[3.5rem_repeat(5,2.75rem)_minmax(0,1fr)_auto]";
-
-/** The words of a step with its pictures, as the build page will show them. */
-function Preview({ text, icons }: { text: string; icons: Record<string, string> }) {
-  const parts = text.split(/(\{[^{}\n]{1,80}\})/);
-  if (!parts.some((p) => icons[p.slice(1, -1)])) return null;
-  return (
-    <p className="mt-1 whitespace-pre-line text-sm leading-7 text-muted-foreground" aria-hidden>
-      {parts.map((p, i) => {
-        const path = p.startsWith("{") ? icons[p.slice(1, -1)] : undefined;
-        // eslint-disable-next-line @next/next/no-img-element -- 24 px game pictures, same as the build page
-        return path ? <img key={i} src={iconUrl(path)} alt="" title={p.slice(1, -1)} width={24} height={24} className="mx-0.5 inline-block size-6 align-middle" /> : <Fragment key={i}>{p}</Fragment>;
-      })}
-    </p>
-  );
-}
 
 /**
  * The build editor (Martin, 23/12): the build's card, then one line per step. Adding a step is one visible button under
@@ -71,6 +58,7 @@ export function BuildEditor({ id, initial, civs, ages, strategies, labels: L, si
   const [pending, start] = useTransition();
   const router = useRouter();
   const list = useRef<HTMLOListElement>(null);
+  const fields = useRef<(StepTextHandle | null)[]>([]);
   const [focus, setFocus] = useState<{ step: number; field: (typeof FIELDS)[number] } | null>(null);
   useEffect(() => {
     if (!focus) return;
@@ -142,16 +130,15 @@ export function BuildEditor({ id, initial, civs, ages, strategies, labels: L, si
     };
   }, [picker, d.civ, icons?.civ, lang]);
   const insert = (i: number, icon: Icon) => {
-    const area = list.current?.querySelector<HTMLTextAreaElement>(`[data-step="${i}"] [data-field="text"]`);
-    const at = area?.selectionStart ?? d.steps[i].text.length;
-    const before = d.steps[i].text.slice(0, at);
+    const field = fields.current[i];
+    const at = field?.caret() ?? { start: d.steps[i].text.length, end: d.steps[i].text.length };
+    const before = d.steps[i].text.slice(0, at.start);
     const token = `${before && !/\s$/.test(before) ? " " : ""}{${icon.name}} `;
-    const text = (before + token + d.steps[i].text.slice(area?.selectionEnd ?? at)).slice(0, 500);
+    const text = (before + token + d.steps[i].text.slice(at.end)).slice(0, 500);
     update({ ...d, icons: { ...d.icons, [icon.name]: icon.path }, steps: d.steps.map((s, j) => (j === i ? { ...s, text } : s)) });
-    requestAnimationFrame(() => {
-      area?.focus();
-      area?.setSelectionRange(before.length + token.length, before.length + token.length);
-    });
+    // On a phone the keyboard stays down while pictures are picked: the caret is only remembered for the next one.
+    const next = Math.min(before.length + token.length, text.length);
+    requestAnimationFrame(() => (window.matchMedia("(pointer: coarse)").matches ? field?.remember(next) : field?.focusAt(next)));
   };
   const q = query.trim().toLowerCase();
   const shown = (icons?.civ === d.civ ? icons.list : []).filter((x) => (q ? x.name.toLowerCase().includes(q) : x.group === group));
@@ -293,8 +280,19 @@ export function BuildEditor({ id, initial, civs, ages, strategies, labels: L, si
                   <input key={k} aria-label={L[k]} data-field={k} className={cn(small, s[k] && tone, s[k] && "font-semibold")} inputMode="numeric" placeholder={L[k]} value={s[k]} maxLength={3} onKeyDown={onKey(i, k)} onChange={(e) => setStep(i, { [k]: e.target.value.replace(/\D/g, "") })} />
                 ))}
                 <div className="col-span-6 min-w-0 sm:col-span-1">
-                  <textarea aria-label={L.what} data-field="text" placeholder={L.whatPlaceholder} rows={1} className={cn(input, "min-h-10 py-1.5 [field-sizing:content]")} value={s.text} maxLength={500} onKeyDown={onKey(i, "text")} onChange={(e) => setStep(i, { text: e.target.value })} />
-                  <Preview text={s.text} icons={d.icons ?? {}} />
+                  <StepText
+                    handle={(h) => {
+                      fields.current[i] = h;
+                    }}
+                    label={L.what}
+                    placeholder={L.whatPlaceholder}
+                    className={cn(input, "py-1.5 leading-7")}
+                    value={s.text}
+                    icons={d.icons ?? NO_ICONS}
+                    maxLength={500}
+                    onKeyDown={onKey(i, "text")}
+                    onChange={(text) => setStep(i, { text })}
+                  />
                 </div>
                 <div className="col-span-6 flex items-center justify-end sm:col-span-1">
                   <button type="button" aria-label={L.icons} title={L.icons} aria-expanded={picker === i} onClick={() => setPicker(picker === i ? null : i)} className={cn(iconBtn, picker === i && "bg-muted text-foreground")}>
