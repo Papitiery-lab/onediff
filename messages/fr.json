@@ -3342,6 +3342,7 @@
     "noVotesYet": "Vote sur un match pour entrer au classement.",
     "nextStep": "Encore {left} points pour le prochain badge",
     "toPredict": "À pronostiquer",
+    "undatedNote": "Les équipes de {names} sont connues, mais Liquipedia n'a pas encore publié l'horaire de leurs matchs : le vote s'ouvre dès que l'horaire est affiché, jusqu'au début du match.",
     "waitingNote": "Pas encore de vote pour {names} : les matchs sont encore « à déterminer ». Chaque match s'ouvre au vote dès que l'horaire et les deux joueurs sont publiés sur Liquipedia, jusqu'au début du match.",
     "sourcesDown": "Les calendriers de tournois ne répondent pas pour l'instant. Réessaie dans quelques minutes.",
     "noneOpen": "Aucun match ouvert aux votes pour l'instant. Reviens quand les prochains matchs sont annoncés.",

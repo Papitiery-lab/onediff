@@ -30,6 +30,21 @@ export const vodUrl = (v: string | null | undefined) => (v && /^https:\/\//.test
 export function PlayerName({ name, className }: { name: string | null; className?: string }) {
   const t = useTranslations("EsportMatch");
   if (!name) return <span className={cn("italic text-muted-foreground", className)}>{t("toBeDecided")}</span>;
+  // A team of a 2v2, 3v3 or 4v4 is one name "A + B": each player keeps their own link.
+  const members = name.split(" + ");
+  if (members.length > 1)
+    return (
+      <span className={cn("flex min-w-0 flex-wrap items-baseline gap-x-1", className)}>
+        {members.map((n, i) => (
+          <span key={n} className="min-w-0">
+            {i > 0 && <span className="mr-1 text-muted-foreground">+</span>}
+            <Link href={playerHref(n)} className="hover:text-brand-text hover:underline">
+              {n}
+            </Link>
+          </span>
+        ))}
+      </span>
+    );
   return (
     <Link href={playerHref(name)} className={cn("truncate hover:text-brand-text hover:underline", className)}>
       {name}
