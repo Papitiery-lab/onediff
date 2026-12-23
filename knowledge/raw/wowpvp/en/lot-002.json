@@ -1,0 +1,180 @@
+{
+ "0": {
+  "t": "Deephaul Ravine: feint at the crystal then double capture",
+  "s": [
+   "Notice that both carts are advancing and the enemy is betting everything on the crystal",
+   "Stay in the middle and disrupt the crystal capture, as if you wanted it too",
+   "Watch the enemy cart's progress",
+   "When it is almost at the end, leave the middle and invade it",
+   "Stun and kill the weakened defenders, then capture to score with both carts"
+  ]
+ },
+ "1": {
+  "t": "Deephaul Ravine: steal the cart even for a few seconds"
+ },
+ "2": {
+  "t": "Subtlety Rogue (PvP S2): harass the enemy cart at the start",
+  "s": [
+   "Let the team contest the middle and head for the enemy cart",
+   "Stun a first defender (here the Druid)",
+   "Open on the other with Cheap Shot and Shadow Dance",
+   "Follow with Backstab, then another Shadow Dance",
+   "If reinforcements arrive, dodge, survive and come back to pressure later"
+  ]
+ },
+ "3": {
+  "t": "Deephaul Ravine: alternate carts and crystal"
+ },
+ "4": {
+  "t": "Deephaul Ravine: the enemy crystal is already taken"
+ },
+ "5": {
+  "t": "Subtlety Rogue (PvP S2): a bleed prevents stealth"
+ },
+ "6": {
+  "t": "Deephaul Ravine: nobody follows you onto the second cart"
+ },
+ "7": {
+  "t": "Deephaul Ravine: no double or nothing after a lost crystal"
+ },
+ "8": {
+  "t": "Deephaul Ravine: crystal capture interrupted"
+ },
+ "9": {
+  "t": "Deephaul Ravine: two low targets at the same time"
+ },
+ "10": {
+  "t": "Enhancement Shaman (PvP S2): first fight in the middle",
+  "s": [
+   "Place the healing totem safely behind a pillar",
+   "Place the stun totem",
+   "Follow with Ascendance",
+   "Aim for the healer and interrupt their heals",
+   "If you are pulled into the melee, switch target for a moment and reposition"
+  ]
+ },
+ "11": {
+  "t": "Deepwind Gorge: holding two bases with two players",
+  "s": [
+   "Leave as a pair, for example a mobile healer and an Arms Warrior, toward the ruins",
+   "Secure the ruins and the shrine",
+   "Leave a base as soon as it is captured to go to the other",
+   "Signal attacks with pings",
+   "Let the rest of the team take a third base"
+  ]
+ },
+ "12": {
+  "t": "Deepwind Gorge: move at 20 seconds"
+ },
+ "13": {
+  "t": "Deepwind Gorge: two enemies invade at the start"
+ },
+ "14": {
+  "t": "Deepwind Gorge: keep a control ability to finish the capture"
+ },
+ "16": {
+  "t": "Silvershard Mines: do not camp the upper cart at the start"
+ },
+ "17": {
+  "t": "Silvershard Mines: always three on the secondary carts"
+ },
+ "18": {
+  "t": "Silvershard Mines: the main cart is lost"
+ },
+ "19": {
+  "t": "Silvershard Mines: do not fight on the paths"
+ },
+ "20": {
+  "t": "Silvershard Mines: regroup before attacking"
+ },
+ "21": {
+  "t": "Enhancement Shaman (PvP S2): defending a secondary cart",
+  "s": [
+   "Intercept the enemies with Earthgrab Totem",
+   "Place Earthen Totem and a healing totem to reduce the pressure",
+   "Wait for them to enter the cart zone",
+   "Place the stun totem, then cast Ascendance",
+   "Heal an ally in danger before going back to damage"
+  ]
+ },
+ "22": {
+  "t": "Silvershard Mines: the Hunter has used their defensives"
+ },
+ "23": {
+  "t": "Eye of the Storm: block a tower entrance"
+ },
+ "24": {
+  "t": "Eye of the Storm: hide near the entrance to retake a tower"
+ },
+ "25": {
+  "t": "Eye of the Storm: an Elemental Shaman waits for you near the void"
+ },
+ "26": {
+  "t": "Mistweaver Monk (PvP S2): the rotation healer"
+ },
+ "27": {
+  "t": "Mistweaver Monk (PvP S2): saving a base fight",
+  "s": [
+   "Stun the most dangerous enemy as you arrive",
+   "Heal the whole group",
+   "Place Ring of Peace to disrupt the attackers",
+   "Use Life Cocoon on the nearly dead ally, then bring them back up",
+   "When the enemy healer falls, move on to the next objective"
+  ]
+ },
+ "28": {
+  "t": "RMP (3v3): sharing the trinkets",
+  "s": [
+   "Before each attack, know who still has their trinket",
+   "Never use it in advance",
+   "A single player breaks out of the control to save the targeted ally",
+   "On the next attack, another player uses theirs",
+   "Always keep at least one trinket ready on the team"
+  ]
+ },
+ "29": {
+  "t": "Enhancement Shaman (PvP S2): the Fire Mage's Combustion"
+ },
+ "30": {
+  "t": "RMP (3v3): chasing the Fire Mage",
+  "s": [
+   "Stay on the Mage from the start",
+   "Force Cauterize",
+   "Then force Ice Block",
+   "Save your burst for when they have no defensive left",
+   "Place a control ability on their healer to finish"
+  ]
+ },
+ "31": {
+  "t": "RMP (3v3): the Rogue has already used Cloak of Shadows"
+ },
+ "32": {
+  "t": "RMP (3v3): stay spread out"
+ },
+ "33": {
+  "t": "RMP (3v3): do not neglect the small attacks"
+ },
+ "34": {
+  "t": "RMP (3v3): your ally can save themselves"
+ },
+ "35": {
+  "t": "RMP (3v3): Smoke Bomb and Ice Wall"
+ },
+ "36": {
+  "t": "Affliction, Windwalker and Restoration Druid (3v3): target the Warlock",
+  "s": [
+   "Stay on the Warlock from the start",
+   "Spot where their teleport and portal are",
+   "Force them to use them at the wrong time",
+   "Take advantage of the moment the Druid has to advance or loses line of sight",
+   "Root the Monk if separated from the Warlock",
+   "Watch for Cyclone and keep an interrupt for that spell"
+  ]
+ },
+ "37": {
+  "t": "Redemption Priest (3v3): stay close to them"
+ },
+ "38": {
+  "t": "Healer (3v3): do not advance too far when things go well"
+ }
+}

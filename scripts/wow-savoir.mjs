@@ -7,7 +7,7 @@ import { join } from "node:path";
 
 const dir = process.argv[2];
 // Optional 2nd directory: the Retail Mythique+ lots (knowledge/raw/wowmp). Their PTR 12.2 tips are not shown: they go to pending-retail.json (see PENDING_RELEASE in savoir.ts).
-const mpDir = process.argv[3];
+const extraDirs = process.argv.slice(3);
 if (!dir) throw new Error("usage: node scripts/wow-savoir.mjs <dir>");
 const out = "src/games/wow/data/savoir";
 rmSync(out, { recursive: true, force: true });
@@ -85,10 +85,12 @@ const enOf = (f, i) => { try { return JSON.parse(readFileSync(join(dir, "en", f)
 // Tips written for a season that is over (Midnight season 1 ended on 19/08/2026): not shown any more.
 const OUTDATED = new Set(["OHKZWw5EbhI|Chaman Restauration : talents Mythique+ de la saison 1"]);
 
-const enOfMp = (f, i) => { try { return JSON.parse(readFileSync(join(mpDir, "en", f), "utf8"))[String(i)]; } catch { return undefined; } };
+const enOfMp = (d, f, i) => { try { return JSON.parse(readFileSync(join(d, "en", f), "utf8"))[String(i)]; } catch { return undefined; } };
+// Held back on purpose (uncertain details flagged by the verification): Silvershard secondary carts (water/lava side) and the end of the Devourer combo.
+const HELD = new Set(["1DR8uAt_btM|Silvershard Mines : départ des chariots secondaires", "QqpjrRTcDQ0|Chasseur de démons Dévoreur (PvP S2) : combo de Métamorphose"]);
 const all = [
   ...readdirSync(dir).filter((f) => /^lot-.*\.json$/.test(f)).sort().flatMap((f) => JSON.parse(readFileSync(join(dir, f), "utf8")).map((e, i) => ({ ...e, _en: enOf(f, i) }))),
-  ...(mpDir ? readdirSync(mpDir).filter((f) => /^lot-.*\.json$/.test(f)).sort().flatMap((f) => JSON.parse(readFileSync(join(mpDir, f), "utf8")).map((e, i) => ({ ...e, _mp: f, _en: enOfMp(f, i) }))) : []),
+  ...extraDirs.flatMap((d) => readdirSync(d).filter((f) => /^lot-.*\.json$/.test(f)).sort().flatMap((f) => JSON.parse(readFileSync(join(d, f), "utf8")).map((e, i) => ({ ...e, _mp: f, _dir: d, _en: enOfMp(d, f, i) })))),
 ];
 // Mythique+ season 2 dungeons (Raider.io slugs): a tip whose title starts with one is about the dungeon, not a class.
 const DUNGEONS = { "altar of fangs": "altar-of-fangs", "den of nalorakk": "den-of-nalorakk", "kings rest": "kings-rest", "king s rest": "kings-rest", "murder row": "murder-row", "ruby life pools": "ruby-life-pools", "temple of sethraliss": "temple-of-sethraliss", "the blinding vale": "the-blinding-vale", "voidscar arena": "voidscar-arena" };
@@ -97,7 +99,7 @@ const buckets = new Map();
 const stats = { total: all.length, dropped: 0, byVersion: {} };
 const seen = new Set();
 for (const e of all) {
-  if (e.verif === "douteux" || !e.fr || !e.video || OUTDATED.has(`${e.video}|${e.title}`)) { stats.dropped++; continue; }
+  if (e.verif === "douteux" || !e.fr || !e.video || OUTDATED.has(`${e.video}|${e.title}`) || HELD.has(`${e.video}|${e.title}`)) { stats.dropped++; continue; }
   const key = `${e.video}|${e.title}`;
   if (seen.has(key)) { stats.dropped++; continue; }
   seen.add(key);
@@ -135,7 +137,7 @@ for (const e of all) {
     ...patchNote(e.context, e),
   };
   // Not in the game yet (PTR 12.2, test of season 3): kept apart, shown only when PENDING_RELEASE is turned on.
-  if (e._mp && ((e.tags ?? []).includes("ptr-12-2") || /PTR 12\.2/i.test(`${e.context} ${e.title}`) || e._mp === "lot-003.json")) { pending.push({ ...row, c: cls }); continue; }
+  if (e._mp && ((e.tags ?? []).includes("ptr-12-2") || /PTR 12\.2/i.test(`${e.context} ${e.title}`) || (e._dir.endsWith("wowmp") && e._mp === "lot-003.json"))) { pending.push({ ...row, c: cls }); continue; }
   const file = `${version}-${cls ? slug(cls) : "general"}`;
   if (!buckets.has(file)) buckets.set(file, []);
   buckets.get(file).push(row);

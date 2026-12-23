@@ -1,0 +1,289 @@
+{
+ "0": {
+  "t": "Arms Warrior (PvP S2): stats and gear",
+  "s": [
+   "Raise Versatility to 36-40%",
+   "Then stack Haste, which shortens the global cooldown",
+   "Then Mastery; Critical Strike comes last because its bonus is reduced in PvP",
+   "Wear the 4-piece set",
+   "Use engineering helm and boots with Versatility",
+   "Speed enchants wherever possible, Versatility on both rings, Strength on legs and chest",
+   "Arcanoweave Insight embellishment on the crafted cloak and bracers"
+  ]
+ },
+ "1": {
+  "t": "PvP S2 gear: the 4-piece set keeps your stats"
+ },
+ "2": {
+  "t": "Arms Warrior (PvP S2): PvP talents by opponent",
+  "s": [
+   "Always: Sharpen Blade, so Mortal Strike reduces healing received by 50% for 4 seconds after Colossus Smash",
+   "Against Marksmanship Hunter, Enhancement Shaman or Subtlety Rogue: Disarm",
+   "Against casters: Rebound, the next 2 reflected spells deal 100% more damage, but Spell Reflection gets a 10-second longer cooldown",
+   "With a Warlock on your team: Safeguard to protect them with Intervene",
+   "Against Rogue Mage Priest or Mage Warlock: Berserker Roar, the next crowd control on your group lasts 50% less"
+  ]
+ },
+ "3": {
+  "t": "Arms Warrior (PvP S2): base Slayer talents",
+  "s": [
+   "Play Slayer in almost every game",
+   "Start with Shattering Throw and drop it only if nobody on the enemy team has an immunity to break",
+   "Take Berserker Shout instead of Fearless",
+   "Take Vicious Agility instead of Relentless Pursuit",
+   "Strengthen Bladestorm with Culling Cyclone",
+   "Leave out Thunderclap, which no longer applies Rend to everyone, and Piercing Howl, which has a 1.5-minute cooldown"
+  ]
+ },
+ "4": {
+  "t": "Arms Warrior (PvP S2): anti-pet variant",
+  "s": [
+   "Remove Bloodsurge, Overpowering Finish and Martial Prowess",
+   "Take Fervor of Battle, Whirlwind and Powerful Momentum",
+   "Keep Rend in the tree, because Whirlwind only applies it that way",
+   "Take Barbaric Training instead of Crushing Force",
+   "Cast Whirlwind on every cooldown, about every 4 seconds with Haste"
+  ]
+ },
+ "5": {
+  "t": "Arms Warrior (PvP S2): opener and spell priority",
+  "s": [
+   "Charge then Rend (put Charge and Hamstring on the same key)",
+   "Avatar and Colossus Smash together, with the offensive racial if you are an Orc",
+   "Free Execute granted by Colossus Smash",
+   "Mortal Strike to apply the healing reduction from Sharpen Blade",
+   "Bladestorm, which then gives a Haste bonus",
+   "After that: free Execute, then Heroic Strike, then Overpower if Opportunist is active, then Mortal Strike, then Overpower and Mortal Strike again"
+  ]
+ },
+ "6": {
+  "t": "Arms Warrior (PvP S2): no offensive cooldown, defensive stance"
+ },
+ "7": {
+  "t": "Arms Warrior (PvP S2): focus the second DPS, not the healer"
+ },
+ "8": {
+  "t": "Arms Warrior (PvP S2): Intervene to save an ally"
+ },
+ "9": {
+  "t": "Double melee (PvP S2): pick a mobile healer"
+ },
+ "10": {
+  "t": "Fury Warrior (PvP S2): the wall works even while stunned"
+ },
+ "11": {
+  "t": "Against an Enhancement Shaman (PvP S2)",
+  "s": [
+   "Watch for Doom Winds and Ascendance being cast",
+   "Disarm them immediately",
+   "If they break free with their trinket, chain a stun or a fear",
+   "Go defensive until their window ends"
+  ]
+ },
+ "12": {
+  "t": "Against an Affliction Warlock (PvP S2)",
+  "s": [
+   "Stay on them: left alone, they apply their afflictions and someone ends up dead",
+   "Interrupt Haunt first",
+   "As a Warrior, reflect Haunt with Spell Reflection",
+   "Chain stuns, their real weak point"
+  ]
+ },
+ "13": {
+  "t": "Arena targeting (PvP S2): who to hit first"
+ },
+ "14": {
+  "t": "Arena targeting (PvP S2): the target runs, hit the closest one"
+ },
+ "15": {
+  "t": "Havoc Demon Hunter + Warrior (PvP S2): target by composition",
+  "s": [
+   "Retribution Paladin and Warrior: the Warrior",
+   "Death Knight with Warrior, Hunter or Demon Hunter: the Death Knight",
+   "Warlock with Mage, Rogue or Hunter: the Warlock, except on a multi-level map where they jump and teleport constantly (then hit their partner)",
+   "Rogue and Shadow Priest: the Shadow Priest",
+   "Rogue Mage Priest: the Mage, or the Rogue if the Mage is too far",
+   "Rogue and Balance Druid: always the Druid",
+   "Warrior and Enhancement Shaman: the Warrior, controlling the Shaman during their cooldowns",
+   "Retribution Paladin and Hunter: chase Marksmanship; on a big map against Beast Mastery, hit the Paladin"
+  ]
+ },
+ "16": {
+  "t": "Havoc Demon Hunter + Balance Druid (PvP S2): target by composition",
+  "s": [
+   "Retribution Paladin and Hunter: the Hunter",
+   "Warrior with Retribution, Death Knight or Enhancement Shaman: the Warrior",
+   "Warlock and Mage: the Warlock",
+   "Rogue and Balance Druid: the enemy Druid",
+   "Rogue and Devastation Evoker: the Evoker",
+   "Rogue Mage Priest: the Mage, otherwise the Rogue",
+   "Warlock and Hunter: play defensively, pull them away from the portals and hit the closest"
+  ]
+ },
+ "17": {
+  "t": "Affliction + Hunter (PvP S2): target by composition",
+  "s": [
+   "Retribution Paladin and Warrior: the Paladin, weaker against magic",
+   "Death Knight and Warrior: the Warrior",
+   "Death Knight and Demon Hunter: the Demon Hunter",
+   "Death Knight and Hunter: the Hunter",
+   "Rogue Mage Priest: the Mage",
+   "Rogue with Balance Druid or Devastation Evoker: the Druid or the Evoker",
+   "Warlock and Mage: afflictions on everyone, long game, play the mana"
+  ]
+ },
+ "18": {
+  "t": "Against a Restoration Druid (PvP S2)",
+  "s": [
+   "Do not stay on a single target all game",
+   "Hit the Druid just after they put their heals over time on the others",
+   "Go back to the first target when they put their heals on themselves",
+   "At the very least, one of the two DPS switches target"
+  ]
+ },
+ "19": {
+  "t": "Healers (PvP S2): which ones to hit"
+ },
+ "20": {
+  "t": "Affliction Warlock (PvP S2): gear and talents",
+  "s": [
+   "Soul Harvester hero tree",
+   "Haste and Versatility everywhere, no Mastery",
+   "4-piece set: shoulders, chest, gloves, legs",
+   "Grimoire: effect triggered by afflictions, then Haste, rather than movement speed",
+   "Howl of Terror by default, Shadowfury if an ally already shares the fear diminishing returns",
+   "Apply at least three afflictions before Drain Soul, which then deals more damage"
+  ]
+ },
+ "21": {
+  "t": "Affliction Warlock (PvP S2): PvP talents by opponent",
+  "s": [
+   "Always Jinx: a curse also applies Agony and Corruption",
+   "Against melee: Soul Rip and Impish Instincts",
+   "Against ranged: Nether Ward, which reflects spells for 3 seconds, and Rot and Decay",
+   "Gateway Mastery for a longer gateway, except on a small map like Dalaran Sewers"
+  ]
+ },
+ "22": {
+  "t": "Affliction Warlock (PvP S2): which demon, and where to place it"
+ },
+ "23": {
+  "t": "Affliction Warlock (PvP S2): macros and keybinds"
+ },
+ "24": {
+  "t": "Affliction Warlock (PvP S2): who to play with"
+ },
+ "25": {
+  "t": "Affliction Warlock (PvP S2): base or flag attacked, call it out"
+ },
+ "26": {
+  "t": "Devourer Demon Hunter (PvP S2): building Fury and souls",
+  "s": [
+   "Reap, then Consume once it becomes instant thanks to the Beckon PvP talent",
+   "Repeat Reap and Consume",
+   "Void Ray at 100 Fury, to fill the gaps",
+   "Let Reap pick up the souls on the ground, without walking over them",
+   "Outside Void Metamorphosis, spend the instant Consumes first; during Metamorphosis, prefer Reap"
+  ]
+ },
+ "28": {
+  "t": "Devourer Demon Hunter (PvP S2): souls before the gates open"
+ },
+ "29": {
+  "t": "Devourer Demon Hunter (PvP S2): talents and stats",
+  "s": [
+   "Play the 35-soul version, simpler and faster than the 50-soul one",
+   "Inevitable End PvP talent, which prevents Collapsing Star from being interrupted",
+   "Against two melee or Rogue Mage Priest: Armor of Souls instead",
+   "Reach 20% Haste in PvP combat",
+   "Put the rest in Mastery for damage, or Versatility to survive",
+   "4-piece set: shoulders, chest, gloves, legs",
+   "Race: Night Elf for Shadowmeld"
+  ]
+ },
+ "30": {
+  "t": "Havoc Demon Hunter (PvP S2): do not stick to the Warrior"
+ },
+ "31": {
+  "t": "Havoc Demon Hunter (PvP S2): send the Hunter's trap back"
+ },
+ "32": {
+  "t": "Havoc Demon Hunter (PvP S2): save your fear with a Balance Druid"
+ },
+ "33": {
+  "t": "Havoc Demon Hunter (PvP S2): against a Rogue",
+  "s": [
+   "Do not use Vengeful Retreat on the opener: keep it to defend",
+   "Wait behind a wall until the healer can no longer be stunned",
+   "Keep the trinket for the stun inside the smoke bomb, not before",
+   "Against Cloak of Shadows, use Blade Dance, which is physical",
+   "Against Evasion, use Crushing Rays, which cannot be dodged"
+  ]
+ },
+ "34": {
+  "t": "Havoc Demon Hunter (PvP S2): away from the Warlock's portals"
+ },
+ "35": {
+  "t": "Balance + Subtlety + Discipline (PvP S2): game plan",
+  "s": [
+   "The Rogue stuns the healer, the Druid stays stealthed and ready to strike",
+   "Against a Restoration Druid, switch to them before they have their heals over time",
+   "All the burst on the main target to force out their defensives",
+   "Run and hide until the stun diminishing returns end, with Cyclone on the next target if possible to block the heals in advance",
+   "The Rogue controls the healer, the Druid Cyclones the other DPS",
+   "New burst on the stunned target, then repeat"
+  ]
+ },
+ "36": {
+  "t": "Balance Druid (PvP S2): surviving between two bursts"
+ },
+ "37": {
+  "t": "Devastation Evoker (PvP S2): talents and gear",
+  "s": [
+   "Scalecommander hero tree",
+   "A single point in the apex talent, the rest in Deep Breath",
+   "PvP talents: Time Stop, Scouring Flame and Unburdened Flight, against slows during Hover",
+   "Mastery as high as possible",
+   "Neck and rings in Haste and Mastery, the rest in Versatility and Mastery",
+   "Badge of Ferocity trinket to widen the Dragonrage window",
+   "Speed enchants on the head and shoulders"
+  ]
+ },
+ "38": {
+  "t": "Devastation Evoker (PvP S2): opener",
+  "s": [
+   "Advance on the mount to the middle of the arena, then Hover",
+   "Deep Breath toward the healer, stunning as many people as possible",
+   "Sleep Walk on the healer, or burst them directly if they can die",
+   "Second Deep Breath toward the DPS",
+   "Dragonrage and trinket in the same macro",
+   "Tip the Scales, Fire Breath, then Eternity Surge",
+   "Chain Disintegrate"
+  ]
+ },
+ "39": {
+  "t": "Devastation Evoker (PvP S2): recast Disintegrate without finishing the channel"
+ },
+ "40": {
+  "t": "Devastation Evoker (PvP S2): Deep Breath as a defensive"
+ },
+ "41": {
+  "t": "Devastation Evoker (PvP S2): Time Stop and Rescue for your healer"
+ },
+ "42": {
+  "t": "Devastation Evoker (PvP S2): positioning and partners"
+ },
+ "43": {
+  "t": "Arathi Basin (PvP S2): arrive before the countdown ends",
+  "s": [
+   "Look at which base activates next and its countdown",
+   "Leave as soon as the current base is secured, without waiting for the countdown to end",
+   "Too many enemies there and less than 15 seconds left: go to the next base",
+   "Alternate between two nearby bases, like mines and farm",
+   "Help an attacked ally only if the bases are held"
+  ]
+ },
+ "44": {
+  "t": "Arathi Basin (PvP S2): avoid the base held by a healer"
+ }
+}
