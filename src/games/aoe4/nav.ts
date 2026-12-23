@@ -50,7 +50,7 @@ export const AOE4_NAV: GameNav = {
       href: "/aoe4/apprendre",
       icon: "learn",
       links: [
-        { href: "/aoe4/apprendre", label: "learnAll", desc: "learnAllDesc" },
+        { href: "/aoe4/apprendre", since: "2026-12-23", label: "learnAll", desc: "learnAllDesc" },
         { href: "/aoe4/patchs", label: "patches", desc: "patchesDesc" },
         { href: "/aoe4/parcours", label: "paths", desc: "pathsDesc" },
         { href: "/aoe4/videos", label: "videos", desc: "videosDesc", match: ["/aoe4/regarder"] },
@@ -61,12 +61,13 @@ export const AOE4_NAV: GameNav = {
     {
       // Build orders have their own tab (Martin, 23/12): the list, the editor, and what comes next (favourites, my builds).
       label: "builds",
+      since: "2026-12-23",
       href: "/aoe4/builds",
       icon: "builds",
       links: [
         { href: "/aoe4/builds", label: "buildsAll", desc: "buildsDesc" },
-        { href: "/aoe4/builds/editeur", label: "buildEditor", desc: "buildEditorDesc" },
-        { href: "/aoe4/builds/favoris", label: "buildFavorites", desc: "buildFavoritesDesc" },
+        { href: "/aoe4/builds/editeur", since: "2026-12-23", label: "buildEditor", desc: "buildEditorDesc" },
+        { href: "/aoe4/builds/favoris", since: "2026-12-23", label: "buildFavorites", desc: "buildFavoritesDesc" },
       ],
     },
     {
@@ -81,11 +82,11 @@ export const AOE4_NAV: GameNav = {
         { href: "/aoe4/outils/simulateur", label: "simulator", desc: "simulatorDesc" },
         { href: "/aoe4/outils/production", label: "production", desc: "productionDesc" },
         // Every tool of the Tools page shows on hover (Martin, 22/12).
-        { href: "/aoe4/outils/quelle-civ", label: "civMatch", desc: "civMatchDesc" },
+        { href: "/aoe4/outils/quelle-civ", since: "2026-12-22", label: "civMatch", desc: "civMatchDesc" },
         { href: "/aoe4/outils/quiz", label: "quiz", desc: "quizDesc" },
         { href: "/aoe4/outils/raccourcis", label: "hotkeys", desc: "hotkeysDesc" },
         { href: "/aoe4/outils/draft", label: "draft", desc: "draftDesc" },
-        { href: "/aoe4/outils/tournoi", label: "tournament", desc: "tournamentDesc" },
+        { href: "/aoe4/outils/tournoi", since: "2026-12-23", label: "tournament", desc: "tournamentDesc" },
       ],
     },
     {

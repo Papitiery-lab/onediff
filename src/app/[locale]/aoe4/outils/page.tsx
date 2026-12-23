@@ -1,4 +1,5 @@
 import { Link } from "@/i18n/navigation";
+import { AOE4_NAV } from "@/games/aoe4/nav";
 import { CardGrid } from "@/components/common/card-grid";
 import { seoPage } from "@/core/site/seo";
 import { BrainCircuit, Compass, Dices, Factory, Keyboard, Network, Swords, type LucideIcon } from "lucide-react";
@@ -6,6 +7,8 @@ import type { Messages } from "next-intl";
 import { getTranslations } from "next-intl/server";
 
 type Key = Exclude<keyof Messages["Aoe4Tools"], "title" | "alsoUseful">;
+
+const NAV_TOOLS = AOE4_NAV.tabs.find((x) => x.label === "tools")?.links ?? [];
 
 // Each tool has its icon and one of the brand colours (mockup « Gabarit commun »: tiles, not a list of links).
 const TOOLS: { href: string; key: Key; icon: LucideIcon; tone: string }[] = [
@@ -35,7 +38,7 @@ export default async function ToolsPage() {
   return (
     <section className="space-y-6">
       <h1 className="text-4xl font-semibold tracking-tight">{t("title")}</h1>
-      <CardGrid items={TOOLS.map(({ href, key, icon, tone }) => ({ href, icon, tone, title: t(`${key}.title`), text: t(`${key}.text`) }))} />
+      <CardGrid items={TOOLS.map(({ href, key, icon, tone }) => ({ href, icon, tone, since: NAV_TOOLS.find((l) => l.href === href)?.since, title: t(`${key}.title`), text: t(`${key}.text`) }))} />
       <p className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm text-muted-foreground">
         <span className="font-medium text-foreground">{t("alsoUseful")}</span>
         {ELSEWHERE.map(({ href, key }) => (
