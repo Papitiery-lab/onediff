@@ -1,0 +1,134 @@
+[
+ {
+  "video": "LztHuJ_3wcY",
+  "channel": "Nizar GG",
+  "date": "2026-12-14",
+  "statut": "WoW Forever, montée en niveau 1-60",
+  "role": "dps",
+  "avis": [
+   {
+    "spec": "Chaman Amélioration",
+    "rang_ou_palier": "« insane leveler » (pas de palier)",
+    "remarque_courte": "Très rapide : Loup fantôme, Furie-des-vents, Éclair instantané ; jugé bien meilleur que les deux autres spécialisations du Chaman pour monter"
+   },
+   {
+    "spec": "Chaman (choix de race)",
+    "rang_ou_palier": "Orc et Skyborn en tête",
+    "remarque_courte": "Orc jugé meilleur choix global ; Skyborn noté S pour la montée en niveau et le PvE ; Nain sans atout particulier pour monter"
+   }
+  ],
+  "methode": "ressenti sur son propre Chaman, sans temps mesuré ni comparaison chiffrée",
+  "fiabilite": "moyenne : après le renfort d’Arme du Maelström ; l’auteur joue la classe et a un lien commercial avec un guide payant"
+ },
+ {
+  "video": "7eNwhYsqYa8",
+  "channel": "Treymanblok",
+  "date": "2026-12-05",
+  "statut": "WoW Forever, montée en niveau 1-60",
+  "role": "dps",
+  "avis": [
+   {
+    "spec": "Mage (farm de zone)",
+    "rang_ou_palier": "« much faster » que les quêtes",
+    "remarque_courte": "Ralentit à haut niveau : réapparition plus lente et endroits disputés"
+   },
+   {
+    "spec": "Mage Givre",
+    "rang_ou_palier": "faible au début, très fort au niveau 40",
+    "remarque_courte": "Arcanes conseillé au moins jusqu’au niveau 26"
+   }
+  ],
+  "methode": "temps personnels annoncés : 14 à 20 en 2 h 30, 20 à 30 en 8 à 9 h",
+  "fiabilite": "moyenne : temps donnés mais non vérifiés, une partie des images date d’avant les derniers changements de vie et de récupération"
+ },
+ {
+  "video": "DaiJ0QMowGo",
+  "channel": "We Ding Again",
+  "date": "2026-11-10",
+  "statut": "WoW Forever, montée en niveau 1-60",
+  "role": "dps",
+  "avis": [
+   {
+    "spec": "Paladin Vindicte",
+    "rang_ou_palier": "aucun rang donné",
+    "remarque_courte": "S’arrête très peu pour boire ; faible contre les lanceurs de sorts et les fuyards, faute d’interruption et de ralentissement"
+   }
+  ],
+  "methode": "ressenti, sans temps mesuré",
+  "fiabilite": "faible à moyenne : première semaine du jeu, aucune comparaison avec d’autres classes"
+ },
+ {
+  "video": "HWk8evpu0o4",
+  "channel": "Mobalytics",
+  "date": "2026-11-14",
+  "statut": "WoW Forever, montée en niveau 1-60",
+  "role": "tank",
+  "avis": [
+   {
+    "spec": "Paladin Protection",
+    "rang_ou_palier": "aucun rang donné",
+    "remarque_courte": "Peut combattre plusieurs ennemis et trouver facilement un groupe ; peu mobile et court en mana dans les premiers niveaux"
+   }
+  ],
+  "methode": "résumé du guide écrit d’un joueur niveau 60",
+  "fiabilite": "moyenne : guide de spécialisation, aucune mesure de vitesse"
+ },
+ {
+  "video": "NIek6aa8ECA",
+  "channel": "Raxxanterax",
+  "date": "2026-11-25",
+  "statut": "WoW Forever, montée en niveau 1-60",
+  "role": "dps",
+  "avis": [
+   {
+    "spec": "Démoniste Démonologie",
+    "rang_ou_palier": "aucun rang donné",
+    "remarque_courte": "Enchaîne les combats presque sans boire grâce au démon, à la baguette et à Connexion"
+   }
+  ],
+  "methode": "expérience personnelle : Démoniste niveau 58 et Chaman niveau 22 en environ deux semaines",
+  "fiabilite": "moyenne : un seul joueur, temps de jeu total non précisé"
+ },
+ {
+  "video": "88d4Etzi9t4",
+  "channel": "DoubleZug",
+  "date": "2026-11-06",
+  "statut": "WoW Forever, montée en niveau 1-60",
+  "role": "soigneur",
+  "avis": [
+   {
+    "spec": "Prêtre",
+    "rang_ou_palier": "soigneur le plus polyvalent, pas de palier",
+    "remarque_courte": "La plus grande boîte à outils, mais la plus complexe à jouer avec plusieurs rangs"
+   },
+   {
+    "spec": "Chaman Restauration",
+    "rang_ou_palier": "aucun rang donné",
+    "remarque_courte": "Un seul vrai soin jusqu’au niveau 40, puis le jeu change avec Salve de guérison et Remous"
+   },
+   {
+    "spec": "Paladin Sacré",
+    "rang_ou_palier": "aucun rang donné",
+    "remarque_courte": "Très simple : deux boutons presque tout du long"
+   }
+  ],
+  "methode": "calculs de l’auteur et donjons jusqu’au niveau 30 environ",
+  "fiabilite": "moyenne : tout début du jeu, l’auteur s’attendait à une correction ; ne parle pas de vitesse de montée"
+ },
+ {
+  "video": "-nogxfmwU-I",
+  "channel": "Zygor Guides",
+  "date": "2026-11-11",
+  "statut": "WoW Forever, montée en niveau 1-60",
+  "role": "toutes",
+  "avis": [
+   {
+    "spec": "Chaman Amélioration",
+    "rang_ou_palier": "aucun rang donné",
+    "remarque_courte": "Coûte cher en sorts chez l’entraîneur, à cause de ses nombreux sorts utilitaires"
+   }
+  ],
+  "methode": "ressenti en montant un personnage jusqu’au niveau 40 environ",
+  "fiabilite": "faible : simple remarque ; la chaîne vend un guide de montée"
+ }
+]

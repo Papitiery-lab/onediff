@@ -265,7 +265,7 @@ export async function LevelingGuide({ version, title, intro, searchParams }: { v
             </h2>
             <ul className="grid gap-2.5 md:grid-cols-2">
               {sec.rows.map((r, j) => (
-                <CreatorEntry key={`${r.v}-${j}`} e={{ kind: r.k, title: r.t, steps: r.s, text: lang === "en" ? r.e : r.f, video: r.v, uncertain: Boolean(r.u), test: Boolean(r.ptr) }} />
+                <CreatorEntry key={`${r.v}-${j}`} e={{ kind: r.k, title: lang === "en" ? (r.te ?? r.t) : r.t, steps: lang === "en" ? (r.se ?? r.s) : r.s, text: lang === "en" ? r.e : r.f, video: r.v, uncertain: Boolean(r.u), test: Boolean(r.ptr), notes: version === "forever" ? tipNotes(r, lang, t, false) : undefined }} />
               ))}
             </ul>
           </section>
