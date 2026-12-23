@@ -1686,7 +1686,9 @@
     "rule": "Ranked by win rate, from {min} games.",
     "rank": "Rank",
     "allRanks": "All ranks",
-    "seeCivPage": "Builds, tips and counters"
+    "seeCivPage": "Builds, tips and counters",
+    "tierCount": "{count, plural, one {# civilization} other {# civilizations}}",
+    "bandText": "Civilizations ranked by win rate over everyone's ranked games."
   },
   "Aoe4Stats": {
     "filter": "{key, select, rm_1v1 {Ranked 1v1} rm_solo {Ranked solo} rm_team {Ranked team} rm_2v2 {Ranked 2v2} rm_3v3 {Ranked 3v3} rm_4v4 {Ranked 4v4} qm_1v1 {Quick Match 1v1} qm_2v2 {Quick Match 2v2} qm_3v3 {Quick Match 3v3} qm_4v4 {Quick Match 4v4} other {{key}}}",

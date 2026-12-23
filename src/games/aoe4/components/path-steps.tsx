@@ -47,17 +47,17 @@ export function PathSteps({ steps, tipLabels, labels }: { steps: PathStepView[];
           return (
             <li key={s.key} data-motion="1" className={cn("space-y-3 rounded-xl border bg-card p-4 sm:p-5", isDone ? "border-teal/60" : "border-border")}>
               <div className="flex items-start gap-3">
-                <span className={cn("grid size-9 shrink-0 place-items-center rounded-full text-sm font-bold tabular-nums", isDone ? "bg-teal text-white" : "bg-brand/15 text-brand-text")}>
-                  {isDone ? <Check className="size-5" aria-hidden /> : i + 1}
+                <span className={cn("grid size-12 shrink-0 place-items-center rounded-xl font-mono text-xl font-bold tabular-nums", isDone ? "bg-teal text-on-brand" : "bg-game-aoe4 text-on-brand")}>
+                  {isDone ? <Check className="size-6" aria-hidden /> : i + 1}
                 </span>
                 <div className="min-w-0 flex-1 space-y-1">
-                  <h2 className="text-lg font-semibold leading-snug">{s.title}</h2>
+                  <h2 className="text-[22px] font-bold leading-snug tracking-tight">{s.title}</h2>
                   <p className="text-sm text-muted-foreground">{s.goal}</p>
                 </div>
               </div>
-              <TipList tips={s.tips} labels={tipLabels} shown={3} />
+              <TipList tips={s.tips} labels={tipLabels} shown={2} />
               <div className="flex flex-wrap items-center gap-2 pt-1">
-                <Link href={s.href} className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-border px-3 text-sm font-semibold hover:border-info">
+                <Link href={s.href} className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-border px-4 text-sm font-semibold hover:border-info">
                   {labels.train}
                   <ArrowRight className="size-4" aria-hidden />
                 </Link>
@@ -65,7 +65,7 @@ export function PathSteps({ steps, tipLabels, labels }: { steps: PathStepView[];
                   type="button"
                   aria-pressed={isDone}
                   onClick={() => toggle(s.key)}
-                  className={cn("inline-flex min-h-11 items-center gap-1.5 rounded-lg px-3 text-sm font-semibold", isDone ? "bg-teal/15 text-teal-text" : "bg-brand text-on-brand hover:opacity-90")}
+                  className={cn("inline-flex min-h-11 items-center gap-1.5 rounded-full px-4 text-sm font-semibold", isDone ? "bg-teal/15 text-teal-text" : "bg-brand text-on-brand hover:opacity-90")}
                 >
                   <Check className="size-4" aria-hidden />
                   {isDone ? labels.done : labels.markDone}

@@ -282,8 +282,8 @@ function Tabs({ nav, path }: { nav: GameNav; path: string }) {
               }}
               onClick={close}
               className={cn(
-                "-mb-px shrink-0 rounded-t-lg border-b-2 px-3.5 py-3 transition-colors",
-                t === tab ? "border-info bg-info/15 font-semibold text-foreground" : "border-transparent text-muted-foreground hover:text-foreground",
+                "-mb-px shrink-0 border-b-2 px-3.5 py-3 transition-colors",
+                t === tab ? cn("border-current font-bold", nav.colorClass) : "border-transparent text-muted-foreground hover:text-foreground",
               )}
             >
               {t.label}
@@ -309,7 +309,7 @@ function Tabs({ nav, path }: { nav: GameNav; path: string }) {
               aria-current={l === link ? "page" : undefined}
               className={cn(
                 "shrink-0 rounded-lg px-3 py-1.5 text-sm",
-                l === link ? "bg-info/15 text-foreground shadow-[inset_0_-2px_0_var(--info)]" : "text-muted-foreground hover:bg-muted hover:text-foreground",
+                l === link ? cn("font-bold", nav.colorClass) : "text-muted-foreground hover:text-foreground",
               )}
             >
               {l.label}

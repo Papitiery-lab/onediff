@@ -1,4 +1,5 @@
 import { Link } from "@/i18n/navigation";
+import { PageBand } from "@/components/common/page-band";
 import { autoSeo } from "@/core/site/seo";
 import { Suspense } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -92,7 +93,7 @@ export default async function ProPlayersPage({ searchParams }: PageProps<"/[loca
   const t = await getTranslations("ProTier");
   return (
     <section className="space-y-5">
-      <h1 className="text-4xl font-semibold tracking-tight">{t("playersTitle")}</h1>
+      <PageBand tone="aoe4" title={t("playersTitle")} />
       <p className="max-w-3xl text-sm text-muted-foreground">{t("playersIntro")}</p>
       <Suspense fallback={<p className="animate-pulse text-muted-foreground">{t("loading")}</p>}>
         <Ranking searchParams={searchParams as Promise<{ page?: string }>} />

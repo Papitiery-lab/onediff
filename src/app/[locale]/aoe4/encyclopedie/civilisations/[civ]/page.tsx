@@ -3,6 +3,9 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { pct as pctFmt } from "@/i18n/format";
 import { seoMetadata } from "@/core/site/seo";
 import type { Lang } from "@/i18n/format";
+import { BarList } from "@/components/common/bar-list";
+import { PageBand } from "@/components/common/page-band";
+import { SectionTitle } from "@/components/common/section-title";
 import { SubjectBackdrop } from "@/components/common/subject-backdrop";
 import { flagSrc } from "@/games/aoe4/components/civ-flag";
 import { Link } from "@/i18n/navigation";
@@ -147,21 +150,20 @@ function MatchupList({ title, items, good }: { title: string; items: { other_civ
   const lang = useLocale() as Lang;
   const t = useTranslations("Aoe4CivPage");
   return (
-    <div className="space-y-2">
-      <p className={cn("text-sm font-medium", good ? "text-success" : "text-danger")}>{title}</p>
-      <ul className="divide-y divide-border border border-border">
-        {items.map((m) => (
-          <li key={m.other_civilization}>
-            <Link href={`${ROOT}/civilisations/${m.other_civilization}`} className="flex items-baseline justify-between gap-3 px-3 py-2 text-sm hover:bg-muted">
-              <span>{t("vs")}{" "}{civLabel(m.other_civilization, lang)}</span>
-              <span className="flex gap-3 tabular-nums">
-                <span className="text-xs text-muted-foreground">{m.games_count.toLocaleString(intlLocale(lang))} {t("games")}</span>
-                <span className="score">{pctFmt(m.win_rate, lang, 1)}</span>
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ul>
+    <div className="space-y-3 rounded-2xl border border-border bg-card p-4">
+      <p className={cn("font-semibold", good ? "text-success" : "text-danger")}>{title}</p>
+      <BarList
+        tone={good ? "good" : "bad"}
+        items={items.map((m) => ({
+          key: m.other_civilization,
+          // eslint-disable-next-line @next/next/no-img-element -- tiny static flag
+          icon: <img src={flagSrc(m.other_civilization)} alt="" width={30} height={20} loading="lazy" className="h-5 w-[30px] rounded-[2px] object-cover" />,
+          name: <Link href={`${ROOT}/civilisations/${m.other_civilization}`} className="hover:text-brand-text">{t("vs")}{" "}{civLabel(m.other_civilization, lang)}</Link>,
+          sub: `${m.games_count.toLocaleString(intlLocale(lang))} ${t("games")}`,
+          value: m.win_rate,
+          display: pctFmt(m.win_rate, lang, 1),
+        }))}
+      />
     </div>
   );
 }
@@ -367,17 +369,15 @@ export default async function CivPage({ params }: PageProps<"/[locale]/aoe4/ency
 
   return (
     <article className="space-y-8">
+      <Link href={`${ROOT}#civilisations`} className="inline-block text-sm text-muted-foreground hover:text-foreground">
+        {t("civilizations")}</Link>
+      <PageBand
+        tone="aoe4"
+        icon={/* eslint-disable-next-line @next/next/no-img-element -- tiny static flag */ <img src={flagSrc(slug)} alt="" width={54} height={36} className="h-9 w-[54px] object-cover" />}
+        title={civLabel(slug, lang)}
+        text={guide.keywords.join(" · ")}
+      />
       <header className="space-y-3">
-        <Link href={`${ROOT}#civilisations`} className="text-sm text-muted-foreground hover:text-foreground">
-          {t("civilizations")}</Link>
-        <h1>{civLabel(slug, lang)}</h1>
-        <p className="flex flex-wrap gap-1.5">
-          {guide.keywords.map((k) => (
-            <span key={k} className="rounded-xl border border-border px-2 py-0.5 text-xs">
-              {k}
-            </span>
-          ))}
-        </p>
         {(guide.variantOf || variants.length > 0) && (
           <p className="text-sm text-muted-foreground">
             {guide.variantOf ? (
@@ -417,7 +417,7 @@ export default async function CivPage({ params }: PageProps<"/[locale]/aoe4/ency
       <SectionNav hide={[...(tips.played.length ? [] : ["conseils"]), ...(matchups.length ? [] : ["matchups"]), ...(tips.faced.length ? [] : ["jouer-contre"]), ...(videos.length ? [] : ["videos"]), ...(guides ? [] : ["builds"])]} />
 
       <section id="en-bref" aria-labelledby="en-bref-titre" className="scroll-mt-[calc(var(--page-bar-top)+4rem)] space-y-4">
-        <h2 id="en-bref-titre" className="text-lg">{t("navOverview")}</h2>
+        <SectionTitle id="en-bref-titre">{t("navOverview")}</SectionTitle>
         <Suspense fallback={<p className="animate-pulse text-muted-foreground">{t("loadingStats")}</p>}>
           <Season slug={slug} />
         </Suspense>
@@ -425,7 +425,7 @@ export default async function CivPage({ params }: PageProps<"/[locale]/aoe4/ency
 
       {guides && (
         <section id="builds" aria-labelledby="builds-titre" className="scroll-mt-[calc(var(--page-bar-top)+4rem)] space-y-3">
-          <h2 id="builds-titre" className="text-lg">{t("buildsTitle", { civ: name })}</h2>
+          <SectionTitle id="builds-titre">{t("buildsTitle", { civ: name })}</SectionTitle>
           <Suspense fallback={<p className="animate-pulse text-muted-foreground">{t("loading")}</p>}>
             <Builds slug={slug} />
           </Suspense>
@@ -435,7 +435,7 @@ export default async function CivPage({ params }: PageProps<"/[locale]/aoe4/ency
       {tips.played.length > 0 && (
         <details id="conseils" className="group scroll-mt-[calc(var(--page-bar-top)+4rem)]">
           <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 border-b border-border pb-2 [&::-webkit-details-marker]:hidden">
-            <h2 id="conseils-titre" className="text-lg">{t("tipsTitle", { civ: name })}</h2>
+            <SectionTitle id="conseils-titre">{t("tipsTitle", { civ: name })}</SectionTitle>
             <ChevronDown aria-hidden className="size-5 text-muted-foreground transition-transform group-open:rotate-180" />
           </summary>
           <div className="space-y-3 pt-3">
@@ -458,7 +458,7 @@ export default async function CivPage({ params }: PageProps<"/[locale]/aoe4/ency
       {matchups.length > 0 && (
         <details id="matchups" className="group scroll-mt-[calc(var(--page-bar-top)+4rem)]">
           <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 border-b border-border pb-2 [&::-webkit-details-marker]:hidden">
-            <h2 id="matchups-titre" className="text-lg">{t("matchupsTitle", { civ: name })}</h2>
+            <SectionTitle id="matchups-titre">{t("matchupsTitle", { civ: name })}</SectionTitle>
             <ChevronDown aria-hidden className="size-5 text-muted-foreground transition-transform group-open:rotate-180" />
           </summary>
           <div className="space-y-3 pt-3">
@@ -473,7 +473,7 @@ export default async function CivPage({ params }: PageProps<"/[locale]/aoe4/ency
       {tips.faced.length > 0 && (
         <details id="jouer-contre" className="group scroll-mt-[calc(var(--page-bar-top)+4rem)]">
           <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 border-b border-border pb-2 [&::-webkit-details-marker]:hidden">
-            <h2 id="jouer-contre-titre" className="text-lg">{t("counterTitle", { civ: name })}</h2>
+            <SectionTitle id="jouer-contre-titre">{t("counterTitle", { civ: name })}</SectionTitle>
             <ChevronDown aria-hidden className="size-5 text-muted-foreground transition-transform group-open:rotate-180" />
           </summary>
           <div className="space-y-3 pt-3">
@@ -492,7 +492,7 @@ export default async function CivPage({ params }: PageProps<"/[locale]/aoe4/ency
       {videos.length > 0 && (
         <details id="videos" className="group scroll-mt-[calc(var(--page-bar-top)+4rem)]">
           <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 border-b border-border pb-2 [&::-webkit-details-marker]:hidden">
-            <h2 id="videos-titre" className="text-lg">{t("videosTitle", { civ: name })}</h2>
+            <SectionTitle id="videos-titre">{t("videosTitle", { civ: name })}</SectionTitle>
             <ChevronDown aria-hidden className="size-5 text-muted-foreground transition-transform group-open:rotate-180" />
           </summary>
           <div className="space-y-3 pt-3">
@@ -512,7 +512,7 @@ export default async function CivPage({ params }: PageProps<"/[locale]/aoe4/ency
 
       <details id="encyclopedie" className="group scroll-mt-[calc(var(--page-bar-top)+4rem)]">
         <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 border-b border-border pb-2 [&::-webkit-details-marker]:hidden">
-          <h2 id="encyclopedie-titre" className="text-lg">{t("navEncyclopedia")}</h2>
+          <SectionTitle id="encyclopedie-titre">{t("navEncyclopedia")}</SectionTitle>
           <ChevronDown aria-hidden className="size-5 text-muted-foreground transition-transform group-open:rotate-180" />
         </summary>
         <div className="space-y-8 pt-3">

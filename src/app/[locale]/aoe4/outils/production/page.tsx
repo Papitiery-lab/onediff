@@ -1,4 +1,5 @@
 import { pick } from "@/i18n/format";
+import { PageBand } from "@/components/common/page-band";
 import { toolName } from "@/games/aoe4/tools/unit-name";
 import { pageTitle } from "@/i18n/page-title";
 import { Suspense } from "react";
@@ -331,7 +332,7 @@ export default function ProductionPage({ searchParams }: PageProps<"/[locale]/ao
   const t = useTranslations("Aoe4ProdTool");
   return (
     <section className="space-y-5">
-      <h1 className="text-4xl font-semibold tracking-tight">{t("productionCalculator")}</h1>
+      <PageBand tone="aoe4" title={t("productionCalculator")} />
       <p className="text-muted-foreground">{t("pickWhatYouProduceNonstop")}</p>
       <Suspense fallback={<p className="animate-pulse text-muted-foreground">{t("loading")}</p>}>
         <Calculator searchParams={searchParams as Promise<Search>} />

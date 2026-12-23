@@ -10,6 +10,7 @@ import type { ProCivRow } from "@/esport/pro-meta";
 import { tournamentHref } from "@/esport/components/format";
 import { civLabel } from "@/games/aoe4/aoe4world/labels";
 import { flagSrc } from "@/games/aoe4/components/civ-flag";
+import { PageBand } from "@/components/common/page-band";
 import { TierSourceTabs } from "@/games/aoe4/components/tier-source-tabs";
 import { pct, type Lang } from "@/i18n/format";
 import { FilterLinks } from "@/components/common/filter-links";
@@ -117,7 +118,7 @@ export default async function ProTierListPage({ searchParams }: { searchParams: 
   const t = await getTranslations("ProTier");
   return (
     <section className="space-y-5">
-      <h1 className="text-4xl font-semibold tracking-tight">{t("title")}</h1>
+      <PageBand tone="aoe4" title={t("title")} />
       <TierSourceTabs current="pro" />
       <Suspense fallback={<p className="animate-pulse text-muted-foreground">{t("loading")}</p>}>
         <ProTiers searchParams={searchParams} />

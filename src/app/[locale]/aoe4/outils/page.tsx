@@ -1,4 +1,5 @@
 import { Link } from "@/i18n/navigation";
+import { PageBand } from "@/components/common/page-band";
 import { AOE4_NAV } from "@/games/aoe4/nav";
 import { CardGrid } from "@/components/common/card-grid";
 import { seoPage } from "@/core/site/seo";
@@ -37,7 +38,7 @@ export default async function ToolsPage() {
   const t = await getTranslations("Aoe4Tools");
   return (
     <section className="space-y-6">
-      <h1 className="text-4xl font-semibold tracking-tight">{t("title")}</h1>
+      <PageBand tone="aoe4" title={t("title")} />
       <CardGrid items={TOOLS.map(({ href, key, icon, tone }) => ({ href, icon, tone, since: NAV_TOOLS.find((l) => l.href === href)?.since, title: t(`${key}.title`), text: t(`${key}.text`) }))} />
       <p className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm text-muted-foreground">
         <span className="font-medium text-foreground">{t("alsoUseful")}</span>

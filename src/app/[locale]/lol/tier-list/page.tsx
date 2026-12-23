@@ -1,4 +1,5 @@
 import { EmptyState } from "@/components/common/empty-state";
+import { PageBand } from "@/components/common/page-band";
 import { Link } from "@/i18n/navigation";
 import { Suspense } from "react";
 import { after } from "next/server";
@@ -196,7 +197,7 @@ export default async function TierListPage({ searchParams }: PageProps<"/[locale
   const t = await getTranslations("LolTierList");
   return (
     <section className="space-y-5">
-      <h1 className="text-4xl font-semibold tracking-tight">{t("title")}</h1>
+      <PageBand tone="lol" title={t("title")} />
       <Suspense fallback={<p className="animate-pulse text-muted-foreground">{t("loading")}</p>}>
         <Content searchParams={searchParams as Promise<Search>} />
       </Suspense>
