@@ -233,6 +233,7 @@ export const NOTES: ReleaseNote[] = [
       {
         title: b("Age of Empires IV", "Age of Empires IV"),
         items: [
+          b("Ma progression s'affiche plus vite : l'en-tête, la saison et la vitrine arrivent tout de suite, le bilan suit dès qu'il est prêt.", "My progress shows faster: the header, the season and the showcase come at once, the review follows as soon as it is ready."),
           b("Vidéos de tous les jeux : les dernières sorties ne passent plus derrière de vieilles vidéos quand YouTube ne donne pas leur date.", "Videos of every game: the latest uploads no longer come after old videos when YouTube gives no date for them."),
           b("Dernières sorties vidéo : toutes les chaînes suivies y passent à tour de rôle, une chaîne ne prend plus toute la rangée, et une chaîne que YouTube refuse un moment garde ses dernières vidéos (valable pour tous les jeux).", "Latest videos: every followed channel takes its turn, one channel no longer fills the row, and a channel YouTube refuses for a while keeps its last videos (true for every game)."),
           b("La tier list de l'accueil suit ton classement : le mode où tu es classé (en équipe si tu n'as pas de rang solo) et ta ligue, avec son logo.", "The home tier list follows your rank: the mode where you are ranked (team when you have no solo rank) and your league, with its logo."),
