@@ -1216,6 +1216,10 @@
     "sortOldest": "Plus anciennes"
   },
   "Nav": {
+    "wowArmory": "Armurerie",
+    "wowArmoryDesc": "Personnages et guildes",
+    "wowPveShort": "PvE",
+    "wowPvpShort": "PvP",
     "new": "Nouveau",
     "videosTabLatest": "Dernières vidéos",
     "videosTabGames": "Parties à regarder",
@@ -4346,6 +4350,7 @@
     "soonLevel": "Niveau bientôt"
   },
   "Wow": {
+    "foreverMineEmpty": "Tu n'as pas encore de favori sur WoW Forever. Cherche un personnage ou une guilde, puis ajoute-le avec l'étoile.",
     "title": "World of Warcraft",
     "searchLabel": "Chercher un personnage",
     "searchPlaceholder": "Pseudo, Pseudo-Royaume ou adresse",
