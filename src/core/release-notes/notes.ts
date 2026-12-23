@@ -27,6 +27,15 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("Historique de parties et pages profondes", "Game history and deep pages"),
+        items: [
+          b("Dans une partie dépliée, le drapeau de chaque civ mène à sa fiche et la carte à sa page.", "In an unfolded game, each civ's flag opens its page and the map opens its page."),
+          b("Dix parties d'abord, puis « Voir plus » en ajoute dix, sans perdre ta place.", "Ten games first, then \"Show more\" adds ten, without losing your place."),
+          b("Statistiques sur téléphone : les blocs secondaires sont repliés.", "Statistics on phones: secondary blocks are folded."),
+          b("Sur ordinateur, le haut des pages de profil, de parties et de fiches est resserré : le titre arrive plus vite.", "On desktop, the top of profile, games and sheet pages is tighter: the title comes sooner."),
+        ],
+      },
+      {
         title: b("Accueil", "Home"),
         items: [
           b("Tuiles de jeux sur téléphone : libellé sous le nom du jeu, plus de « 1 » devant, dernière tuile sur toute la largeur.", "Game tiles on phones: label under the game name, no more \"1\" in front, last tile at full width."),

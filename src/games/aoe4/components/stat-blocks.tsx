@@ -1,9 +1,11 @@
 import type { ReactNode } from "react";
 import { useLocale, useTranslations } from "next-intl";
+import { FoldedBlock } from "./folded-block";
 import { cn } from "@/lib/utils";
 
 /** A flat block of the statistics tab. */
-export function StatBlock({ title, hint, children, className }: { title: string; hint?: string; children: ReactNode; className?: string }) {
+export function StatBlock({ title, hint, children, className, fold }: { title: string; hint?: string; children: ReactNode; className?: string; /** Folded by default on phones (audit 22/12): a secondary block. */ fold?: boolean }) {
+  if (fold) return <FoldedBlock title={title} hint={hint} className={className}>{children}</FoldedBlock>;
   return (
     <section className={cn("flex min-w-0 flex-col gap-3 rounded-xl border border-border bg-card p-4 sm:p-5", className)}>
       <div>

@@ -4,7 +4,8 @@
 import { LadderLine } from "./ladder-line";
 import { useState, type ReactNode } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { ArrowRight, ChevronDown } from "lucide-react";
+import { ArrowRight, ChevronDown, MapPin } from "lucide-react";
+import { civLabel } from "@/games/aoe4/aoe4world/labels";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import type { GamePreview } from "@/games/aoe4/analysis/preview";
@@ -22,12 +23,15 @@ export function GameRowShell({
   profileId,
   gameId,
   tone,
+  map,
   children,
 }: {
   href: string;
   profileId: number;
   gameId: number;
   tone: "win" | "loss" | "none";
+  /** Name of the map, linked to the maps page in the unfolded panel (the folded row is one link: no link inside a link). */
+  map?: string;
   children: ReactNode;
 }) {
   const t = useTranslations("Aoe4Preview");
@@ -80,7 +84,7 @@ export function GameRowShell({
       {open && (
         <div id={panelId} className="min-w-0 space-y-4 overflow-hidden border-t border-border/60 bg-background/40 px-3 py-4 animate-in fade-in slide-in-from-top-1">
           {state.status === "ready" ? (
-            <Preview data={state.data} viewer={profileId} href={href} />
+            <Preview data={state.data} viewer={profileId} href={href} map={map} />
           ) : state.status === "error" ? (
             <p className="text-muted-foreground">{t("missing")}</p>
           ) : (
@@ -92,7 +96,7 @@ export function GameRowShell({
   );
 }
 
-function Preview({ data, viewer, href }: { data: GamePreview; viewer: number; href: string }) {
+function Preview({ data, viewer, href, map }: { data: GamePreview; viewer: number; href: string; map?: string }) {
   const t = useTranslations("Aoe4Preview");
   const lang = useLocale() === "en" ? "en" : "fr";
   const fmt = (n: number) => n.toLocaleString(lang === "en" ? "en-GB" : "fr-FR");
@@ -105,8 +109,22 @@ function Preview({ data, viewer, href }: { data: GamePreview; viewer: number; hr
     { k: "workers", label: t("workers") },
     { k: "kills", label: t("kd") },
   ] as const;
+  const civFlag = (civ: string, cls: string) => {
+    const name = civLabel(civ, lang);
+    return (
+      <Link href={`/aoe4/encyclopedie/civilisations/${civ}`} aria-label={t("civLink", { civ: name })} title={name} className="shrink-0">
+        <img src={`/aoe4/flags/${civ}.png`} alt="" width={36} height={20} className={cn("w-auto", cls)} />
+      </Link>
+    );
+  };
   return (
     <>
+      {map ? (
+        <Link href="/aoe4/outils/cartes" className="inline-flex items-center gap-1.5 text-sm font-medium text-info-text hover:underline">
+          <MapPin className="size-4" aria-hidden />
+          {t("mapLink", { map })}
+        </Link>
+      ) : null}
       <ScoreChart
         curves={data.curves}
         viewer={viewer}
@@ -129,7 +147,7 @@ function Preview({ data, viewer, href }: { data: GamePreview; viewer: number; hr
                 <li key={r.profileId} className={cn("space-y-1.5 p-2.5", r.profileId === viewer && "bg-muted/30 font-semibold")}>
                   <span className="flex min-w-0 items-center gap-2">
                     <span aria-hidden className={cn("h-5 w-1 shrink-0 rounded-full", r.won ? "bg-success" : "bg-danger")} />
-                    <img src={`/aoe4/flags/${r.civ}.png`} alt="" width={36} height={20} className="h-4 w-auto shrink-0" />
+                    {civFlag(r.civ, "h-4")}
                     {r.profileId > 0 ? (
                       <Link href={`/aoe4/joueurs/${r.profileId}`} className="min-w-0 break-words hover:text-info-text hover:underline">
                         {r.name}
@@ -178,7 +196,7 @@ function Preview({ data, viewer, href }: { data: GamePreview; viewer: number; hr
                   <td className="py-2">
                     <span className="flex min-w-0 items-center gap-2">
                       <span aria-hidden className={cn("h-5 w-1 shrink-0 rounded-full", r.won ? "bg-success" : "bg-danger")} />
-                      <img src={`/aoe4/flags/${r.civ}.png`} alt="" width={36} height={20} className="h-4 w-auto shrink-0" />
+                      {civFlag(r.civ, "h-4")}
                       {r.profileId > 0 ? (
                         <Link href={`/aoe4/joueurs/${r.profileId}`} className="max-w-[7.5rem] truncate hover:text-info-text hover:underline sm:max-w-none">
                           {r.name}
