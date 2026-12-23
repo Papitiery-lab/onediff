@@ -237,6 +237,22 @@ export async function getForeverItemClass(id: number, region = "eu"): Promise<nu
   }
 }
 
+/**
+ * Class, subclass and slot of a Forever item, in one small read (no cache: the caller keeps the answer in the database, an item's
+ * class almost never changes). cls -1 = Blizzard knows no such item. Null = the read failed (try again later).
+ */
+export async function readItemMeta(id: number, region = "eu"): Promise<{ cls: number; sub: number; inv: string } | null> {
+  type R = { item_class?: { id?: number }; item_subclass?: { id?: number }; inventory_type?: { type?: string } };
+  try {
+    // ~43% of the ids Forever lists are unknown to static-forever: retail's item of the same id stands in.
+    const it = await limitedRead(`meta/${region}/${id}`, async () => (await staticGet<R>(`item/${id}`, "en_GB", region, "static-forever").catch(() => null)) ?? (await staticGet<R>(`item/${id}`, "en_GB", region).catch(() => null)));
+    if (!it) return { cls: -1, sub: 0, inv: "" };
+    return { cls: it.item_class?.id ?? -1, sub: it.item_subclass?.id ?? 0, inv: it.inventory_type?.type ?? "" };
+  } catch {
+    return null;
+  }
+}
+
 /** Name, quality and icon of a retail item (stand-in for the Forever items static-forever does not know). Null when unknown. */
 export async function getRetailItemLite(id: number, locale = "fr_FR", region = "eu"): Promise<{ name: string; quality: string; level: number | null; icon: string | null } | null> {
   "use cache";
