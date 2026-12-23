@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element -- Blizzard CDN icons */
+import { after } from "next/server";
 import { getLocale, getTranslations } from "next-intl/server";
 import { EmptyState } from "@/components/common/empty-state";
 import { Link } from "@/i18n/navigation";
@@ -16,6 +17,16 @@ export const money = (c: number) => {
 const SHOWN = 40;
 /** How many of the best-sorted items get their category read when a category is picked (40 reads at a time, stopping as soon as 40 items match; each read cached for days). */
 const CANDIDATES = 1200;
+const WARMED = new Set<string>();
+/** Reads the item class of the top candidates of a house in the background, once per process and house. */
+function warmClasses(region: string, house: number, ids: number[]) {
+  const key = `${region}/${house}`;
+  if (WARMED.has(key)) return;
+  WARMED.add(key);
+  after(async () => {
+    for (let i = 0; i < ids.length; i += 24) await Promise.all(ids.slice(i, i + 24).map((id) => getForeverItemClass(id, region)));
+  });
+}
 /** Categories as the game's auction house offers them, with the item class ids (Classic era) each one gathers. */
 export const AH_CATEGORIES: { key: string; classes: number[] }[] = [
   { key: "weapon", classes: [2] },
@@ -87,7 +98,12 @@ export async function ForeverAuctions({ searchParams }: { searchParams: Promise<
         });
       }
       rows = kept;
-    } else rows = sorted.slice(0, lookup ? SHOWN : SHOWN + 30);
+    } else {
+      rows = sorted.slice(0, lookup ? SHOWN : SHOWN + 30);
+      // Opening a category scans item classes: warm them (once per house per process, kept for days) after this page is sent,
+      // so the first click on a category finds them already read. Reads stay under the 24 parallel ones.
+      if (!lookup && !byName) warmClasses(region, house, sorted.slice(0, CANDIDATES).map((p) => p.id));
+    }
   }
   const fetched = await Promise.all(rows.map(async (r) => (await getForeverItem(r.id, loc, region)) ?? (await getRetailItemLite(r.id, loc, region))));
   // An item Blizzard gives no name for is hidden (a bare number helps nobody), unless it was looked up by its number.

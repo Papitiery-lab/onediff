@@ -33,6 +33,8 @@ async function token(): Promise<string | null> {
 async function gql<T>(query: string): Promise<T> {
   const t = await token();
   if (!t) throw new Error("Warcraft Logs Forever: no token");
+  // The hourly budget is asked in the same request (it costs no point) and written to the server log, never anything secret.
+  query = query.replace(/\}\s*$/, " rateLimitData { limitPerHour pointsSpentThisHour pointsResetIn } }");
   // The Forever host first; the main host is the documented public one, tried when Forever refuses (a 401 on Forever with
   // "the API key must be opted into the new API rate limits" means the key must be opted in at forever.warcraftlogs.com/profile).
   let res = await wfetch(`${FOREVER_LOGS}/api/v2/client`, { method: "POST", headers: { Authorization: `Bearer ${t}`, "Content-Type": "application/json" }, body: JSON.stringify({ query }) });
@@ -41,7 +43,9 @@ async function gql<T>(query: string): Promise<T> {
     res = await wfetch("https://www.warcraftlogs.com/api/v2/client", { method: "POST", headers: { Authorization: `Bearer ${t}`, "Content-Type": "application/json" }, body: JSON.stringify({ query }) });
     if (!res.ok) throw new Error(`Warcraft Logs Forever ${res.status}: ${why}`);
   }
-  const j = (await res.json()) as { data?: T; errors?: { message: string }[] };
+  const j = (await res.json()) as { data?: T & { rateLimitData?: { limitPerHour?: number; pointsSpentThisHour?: number; pointsResetIn?: number } }; errors?: { message: string }[] };
+  const rl = j.data?.rateLimitData;
+  if (rl) console.info(`[wcl-quota] spent ${rl.pointsSpentThisHour}/${rl.limitPerHour} points this hour, reset in ${rl.pointsResetIn}s`);
   if (!j.data) throw new Error(`Warcraft Logs Forever: ${j.errors?.[0]?.message ?? "no data"}`);
   return j.data;
 }
