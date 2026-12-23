@@ -41,8 +41,10 @@ async function playRoom(room: string, host: string, guest: string, joins = true)
       const free = draft.mapPool.find((m) => !draft.mapBans.flat().includes(m) && !draft.maps.includes(m))!;
       expect((await move(db, room, who, { type: "map", value: free })).ok).toBe(true);
     } else if (p.kind === "pick2") {
-      await move(db, room, host, { type: "pick2", values: ["civ0", "civ1"] });
-      await move(db, room, guest, { type: "pick2", values: ["civ2", "civ3"] });
+      // In turn: each side takes the next of its two civilizations.
+      const mine = p.turn === 0 ? ["civ0", "civ1"] : ["civ2", "civ3"];
+      const have = draft.games[p.game].picks[p.turn]?.length ?? 0;
+      expect((await move(db, room, p.turn === 0 ? host : guest, { type: "pick", value: mine[have] })).ok).toBe(true);
     } else if (p.kind === "snipe") {
       await move(db, room, host, { type: "snipe", value: "civ2" });
       await move(db, room, guest, { type: "snipe", value: "civ0" });
