@@ -50,3 +50,17 @@ export function tipOfTheDay(day: number): Tip {
 
 /** Today's tip (UTC day). */
 export const tipToday = (): Tip => tipOfTheDay(Math.floor(Date.now() / 86_400_000));
+
+/** The patch an entry says it was made on ("patch 26.24" in its context), as [26, 24], or null when the video gave none. */
+export function patchOf(k: Knowledge): [number, number] | null {
+  const m = /patch\s*(\d{2})\.(\d{1,2})/i.exec(k.context);
+  return m ? [Number(m[1]), Number(m[2])] : null;
+}
+
+/** How many patches behind `current` ("16.24" or "26.24") an entry is; null when unknown. A season change counts as 12. */
+export function patchesBehind(k: Knowledge, current: string): number | null {
+  const p = patchOf(k);
+  const c = /^(\d{2})\.(\d{1,2})/.exec(current.replace(/^1(\d)\./, "2$1."));
+  if (!p || !c) return null;
+  return (Number(c[1]) - p[0]) * 24 + (Number(c[2]) - p[1]);
+}

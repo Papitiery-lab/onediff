@@ -5,7 +5,7 @@ import { Link } from "@/i18n/navigation";
 import { requestTime } from "@/esport/components/format";
 import { VideoCard } from "@/games/aoe4/components/video-card";
 import { latest } from "@/games/aoe4/youtube/feed";
-import { getChampions, getItems, getRunes, type Lang } from "@/games/lol/data/ddragon";
+import { getChampions, getItems, getRunes, patchLabel, type Lang } from "@/games/lol/data/ddragon";
 import { getPatchChanges, getPatches } from "@/games/lol/data/patch";
 import { regionOf } from "@/games/lol/esport/region";
 import { MatchRow, TeamLogo, tournamentHref } from "@/games/lol/esport/components";
@@ -159,7 +159,7 @@ export async function MetaBlock() {
       )}
       {changes && patches[0] && (
         <section className="min-w-0 space-y-3">
-          <Heading title={t("patchTitle", { patch: patches[0].name })} href="/lol/patchs" more={t("seeAll")} />
+          <Heading title={t("patchTitle", { patch: patchLabel(patches[0].name) })} href="/lol/patchs" more={t("seeAll")} />
           <div className="space-y-3 rounded-xl border border-border bg-card p-4">
             <p className="text-sm text-muted-foreground">{t("patchCount", { champions: changes.champions.length, items: changes.items.length })}</p>
             <ul className="flex flex-wrap gap-2">

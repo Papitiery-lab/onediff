@@ -5662,6 +5662,7 @@
     "otherBosses": "Autres boss : meilleurs parses"
   },
   "LolKnowledge": {
+    "oldPatch": "Patch {patch} : à revérifier",
     "title": "Ce que disent les créateurs",
     "note": "Des conseils lus dans des vidéos de coachs, reformulés : ce sont des avis, pas des mesures de 1DIFF.",
     "build": "Builds",
