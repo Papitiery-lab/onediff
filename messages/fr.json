@@ -1544,7 +1544,8 @@
     "allLevels": "Tous niveaux",
     "patch": "Patch {patch}",
     "patchCurrent": "Patch actuel",
-    "tierHelp": "S, A, B : niveau du tournoi selon Liquipedia (S = le plus grand)"
+    "tierHelp": "S, A, B : niveau du tournoi selon Liquipedia (S = le plus grand)",
+    "tierWidened": "Trop peu de parties en {rank} + dans ce mode : la ligue du dessous est ajoutée."
   },
   "Aoe4Game": {
     "win": "Victoire",

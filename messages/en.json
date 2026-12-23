@@ -1544,7 +1544,8 @@
     "allLevels": "All levels",
     "patch": "Patch {patch}",
     "patchCurrent": "Current patch",
-    "tierHelp": "S, A, B: tournament tier on Liquipedia (S = the biggest)"
+    "tierHelp": "S, A, B: tournament tier on Liquipedia (S = the biggest)",
+    "tierWidened": "Too few games at {rank} + in this mode: the league below is added."
   },
   "Aoe4Game": {
     "win": "Win",
