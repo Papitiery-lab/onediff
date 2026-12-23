@@ -16,10 +16,11 @@ const FIRST = 6;
 
 /** Home of the creators' advice: the 13 classes (icons, number of tips), then what holds for every class. */
 export async function SavoirIndex({ version }: { version: SavoirVersion }) {
-  const t = await getTranslations("WowAdvice");
-  const general = savoirCount(version, null).n;
+  const [t, locale] = await Promise.all([getTranslations("WowAdvice"), getLocale()]);
+  const lang = locale === "en" ? "en" : "fr";
+  const general = savoirCount(version, null, lang).n;
   const classes = version === "forever" ? FOREVER_CLASSES : CLASSES;
-  const total = classes.reduce((n, c) => n + savoirCount(version, c).n, 0) + general;
+  const total = classes.reduce((n, c) => n + savoirCount(version, c, lang).n, 0) + general;
   return (
     <div className="space-y-6">
       <header className="space-y-2">
@@ -31,7 +32,7 @@ export async function SavoirIndex({ version }: { version: SavoirVersion }) {
       </header>
       <ul className="grid grid-cols-2 gap-3 lg:grid-cols-3">
         {classes.map((cls) => {
-          const c = savoirCount(version, cls);
+          const c = savoirCount(version, cls, lang);
           return (
             <li key={cls}>
               <Link href={`${base(version)}/${classSlug(cls)}`} className={`flex min-h-20 items-center gap-3 rounded-xl border border-border bg-gradient-to-br from-muted/70 via-card to-card p-3 transition hover:border-brand ${c.n === 0 ? "opacity-60" : ""}`}>
@@ -39,7 +40,7 @@ export async function SavoirIndex({ version }: { version: SavoirVersion }) {
                   <ClassIcon cls={cls} size={44} />
                 </Suspense>
                 <span className="min-w-0">
-                  <span className="block text-sm leading-tight font-extrabold tracking-wide break-words uppercase sm:text-base">{cls}</span>
+                  <span className="block text-sm leading-tight font-extrabold tracking-wide break-words uppercase sm:text-base">{classLabel(cls, lang)}</span>
                   <span className="block text-xs text-muted-foreground">{c.n > 0 ? t("count", { n: c.n }) : null}</span>
                 </span>
               </Link>
@@ -83,10 +84,10 @@ export async function SavoirClass({ version, slug, spec, sujet }: { version: Sav
   if (cls && version === "forever" && !FOREVER_CLASSES.includes(cls)) notFound();
   const specs = cls ? (version === "forever" ? foreverSpecs(cls) : CLASS_SPECS[cls]) : [];
   const specName = cls && spec ? (specs.find((s) => specSlug(s) === spec) ?? (version === "forever" ? null : specFromSlug(cls, spec))) : null;
-  const all = await loadSavoir(version, cls);
+  const all = await loadSavoir(version, cls, lang);
   // Forever: the tips keep the spec names of their source, mapped to the Forever trees (Outlaw is Combat, Guardian is Feral).
   const specOf = (r: SavoirEntry) => (r.sp ? (version === "forever" ? foreverSpecName(r.sp) : r.sp) : undefined);
-  const counts: Record<string, number> = version === "forever" ? all.reduce<Record<string, number>>((m, r) => { const s = specOf(r); if (s) m[s] = (m[s] ?? 0) + 1; return m; }, {}) : savoirCount(version, cls).specs;
+  const counts: Record<string, number> = version === "forever" ? all.reduce<Record<string, number>>((m, r) => { const s = specOf(r); if (s) m[s] = (m[s] ?? 0) + 1; return m; }, {}) : savoirCount(version, cls, lang).specs;
   const TOPICS = ["leveling", "dungeon", "raid", "pvp", "economy"] as const;
   const topic = TOPICS.find((x) => x === (typeof sp.sujet === "string" ? sp.sujet : "")) ?? null;
   const bySpec = specName ? all.filter((r) => specOf(r) === specName || !r.sp) : all;
@@ -169,7 +170,7 @@ export async function SavoirClass({ version, slug, spec, sujet }: { version: Sav
 export async function SavoirTopicList({ version, topic, title, intro, searchParams, exclude, translatedOnly }: { version: SavoirVersion; topic: SavoirTopic; title: string; intro: string; searchParams?: Promise<Record<string, string | string[] | undefined>>; exclude?: (e: SavoirEntry) => boolean; translatedOnly?: boolean }) {
   const [t, locale, sp] = await Promise.all([getTranslations("WowAdvice"), getLocale(), searchParams ?? Promise.resolve({} as Record<string, string | string[] | undefined>)]);
   const lang = locale === "en" ? "en" : "fr";
-  const all = (await loadTopic(version, topic)).filter((e) => !exclude?.(e) && !(translatedOnly && lang === "en" && !e.te));
+  const all = (await loadTopic(version, topic, lang)).filter((e) => !exclude?.(e) && !(translatedOnly && lang === "en" && !e.te));
   const classes = version === "forever" ? FOREVER_CLASSES : CLASSES;
   const want = typeof sp.classe === "string" ? sp.classe : "";
   const cls = classes.find((c) => classSlug(c) === want) ?? null;
@@ -242,7 +243,7 @@ export async function LevelingGuide({ version, title, intro, searchParams }: { v
   const [t, locale, sp] = await Promise.all([getTranslations("WowAdvice"), getLocale(), searchParams]);
   if (typeof sp.classe === "string" && sp.classe) return <SavoirTopicList version={version} topic="leveling" title={title} intro={intro} searchParams={searchParams} />;
   const lang = locale === "en" ? "en" : "fr";
-  const all = await loadTopic(version, "leveling");
+  const all = await loadTopic(version, "leveling", lang);
   const general = all.filter((r) => r.cls === null);
   const classes = version === "forever" ? FOREVER_CLASSES : CLASSES;
   const sections = LEVEL_SECTIONS.map((x) => ({ ...x, rows: [] as typeof general }));

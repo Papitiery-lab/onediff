@@ -3,7 +3,10 @@ import { autoSeo } from "@/core/site/seo";
 import { getTranslations } from "next-intl/server";
 import { EmptyState } from "@/components/common/empty-state";
 import { Link } from "@/i18n/navigation";
+import { getLocale } from "next-intl/server";
 import { getPvpSpecUsage } from "@/games/wow/pvp";
+import { classLabel, specLabel } from "@/games/wow/classes";
+import { DataStamp } from "@/games/wow/components/data-stamp";
 import { BracketTabs, parseBracket } from "@/games/wow/components/pvp-tiers";
 import { LoadoutSection } from "@/games/wow/components/loadout-section";
 import { blizzardLocale } from "@/games/wow/blizzard-locale";
@@ -16,7 +19,7 @@ export async function generateMetadata() {
 const one = (v: string | string[] | undefined) => ((Array.isArray(v) ? v[0] : v) ?? "").slice(0, 40);
 
 async function Build({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
-  const [sp, t, loc] = await Promise.all([searchParams, getTranslations("Wow"), blizzardLocale()]);
+  const [sp, t, loc, lang] = await Promise.all([searchParams, getTranslations("Wow"), blizzardLocale(), getLocale()]);
   const bracket = parseBracket(sp.mode);
   const data = await getPvpSpecUsage(bracket);
   const spec = data?.specs.find((s) => s.cls === one(sp.classe) && s.spec === one(sp.spec));
@@ -29,9 +32,10 @@ async function Build({ searchParams }: { searchParams: Promise<Record<string, st
           {t("pvpBackGuide")}
         </Link>
         <h1 className="text-3xl font-semibold tracking-tight">
-          {spec.spec} {spec.cls}
+          {specLabel(spec.spec, lang)} {classLabel(spec.cls, lang)}
         </h1>
         <p className="text-sm text-muted-foreground">{t(`bracket_${bracket}` as "bracket_2v2")}</p>
+        <DataStamp season={data.season ? t("pvpSeason", { n: data.season }) : ""} at={data.at} />
       </header>
       <Suspense fallback={<div className="h-48 animate-pulse rounded-xl bg-muted/60" />}>
         <LoadoutSection who={spec.players.map((p) => ({ region: "eu", realmSlug: p.realmSlug, name: p.name }))} locale={loc} />
