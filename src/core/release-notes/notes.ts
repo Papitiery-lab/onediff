@@ -244,6 +244,7 @@ export const NOTES: ReleaseNote[] = [
       {
         title: b("Age of Empires IV", "Age of Empires IV"),
         items: [
+          b("Ma progression s'ouvre plus vite : les chiffres de chaque partie finie sont gardés une fois pour toutes, donc ton bilan et tes habitudes de jeu n'attendent plus la relecture de toute ta saison, même juste après une mise à jour du site.", "My progress opens faster: the figures of each finished game are kept once and for all, so your review and your play habits no longer wait for your whole season to be read again, even right after a site update."),
           b("Parties personnalisées : la carte apparaît aussi dans « Mes parties » quand tu as plusieurs comptes reliés.", "Custom games: the card also shows in \"My games\" when you have several linked accounts."),
           b("Vidéos : la vraie chaîne des tournois EGC (Elite Gaming Channel) est de retour dans les vidéos AoE IV.", "Videos: the real EGC tournament channel (Elite Gaming Channel) is back in the AoE IV videos."),
           b("Recherche : le nom exact d'un champion, d'une unité ou d'un Pokémon passe avant les joueurs qui portent ce nom.", "Search: the exact name of a champion, a unit or a Pokémon comes before the players who took that name."),

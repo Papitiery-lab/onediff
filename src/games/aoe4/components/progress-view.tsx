@@ -10,20 +10,9 @@ import { GoalSlot } from "@/games/aoe4/components/goal-slot";
 import { myProfiles } from "@/games/aoe4/my-profiles";
 import { MyProfileHeader } from "@/games/aoe4/components/my-profile-header";
 import { mergeGames, parseProfileIds, type AccountGame } from "@/games/aoe4/aoe4world/accounts";
-import { summaryOrNull, getPlayer, getSeasonPeaks, getPlayerGames } from "@/games/aoe4/aoe4world/client";
+import { getPlayer, getSeasonPeaks, getPlayerGames } from "@/games/aoe4/aoe4world/client";
 import { byModeOrder, civLabel, isListedMode, modeLabel } from "@/games/aoe4/aoe4world/labels";
-import { computeFacts, type GameFacts } from "@/games/aoe4/analysis/aoe4";
-import { ageupKind, rankGroup } from "@/games/aoe4/analysis/age-benchmark";
-import { bracketOf, myMarks } from "@/games/aoe4/analysis/rank-marks";
-import { income10Of, unitCosts } from "@/games/aoe4/analysis/economy";
-import { oneDiffRating } from "@/games/aoe4/analysis/rating";
-import { compositionsByPhase } from "@/games/aoe4/analysis/compositions";
-import { impactPoints } from "@/games/aoe4/analysis/mvp";
-import { endStatuses } from "@/games/aoe4/analysis/scoreboard";
-import { townCenterIdle } from "@/games/aoe4/analysis/missed";
-import { playerSplits } from "@/games/aoe4/analysis/player-split";
-import { countedVillagerDeaths } from "@/games/aoe4/analysis/villager-losses";
-import { getUnitCosts, getUnits } from "@/games/aoe4/data/counters";
+import { gameReads } from "@/games/aoe4/gamification/game-reads";
 import { Sparkline } from "@/components/common/sparkline";
 import {
   assess,
@@ -70,54 +59,10 @@ type Search = ProgressSearch;
 const BASELINE = 10;
 const SUMMARY_WAIT_MS = 1500;
 
-/** Detailed facts for the games we may analyse (aoe4world summaries), at most `limit`. */
-/** The same unit data as the game page, so the 1DIFF rating and the impact read the same here (cached for days). Started early, with the games list. */
-const unitData = () => Promise.all([getUnits().catch(() => null), getUnitCosts().catch(() => null)]);
-
-async function factsFor(games: AccountGame[], limit: number, data: ReturnType<typeof unitData>): Promise<FactsById> {
-  const allowed = games.slice(0, limit);
-  const out: FactsById = new Map();
-  const [units, costs] = await data;
-  const costOf = costs ? unitCosts(costs) : undefined;
-  await Promise.all(
-    allowed.map(async (g) => {
-      // A summary not cached yet is waited for a moment only (Martin, 06/12: switching modes was slow);
-      // its read goes on and fills the cache for the next visit.
-      const summary = await Promise.race([summaryOrNull(g.account, g.game.game_id), new Promise<null>((r) => setTimeout(() => r(null), SUMMARY_WAIT_MS))]);
-      const player = summary?.players.find((p) => Number(p.profileId) === g.account);
-      if (!player) return;
-      const facts = computeFacts(player) as GameFacts;
-      // Ranked games are also read against the winners of the same mode and rank (coach axes).
-      const bracket = bracketOf(rankGroup(g.me?.rating ?? g.me?.mmr));
-      if (bracket && summary) {
-        const kind = ageupKind(summary.leaderboard, summary.players.filter((p) => Number(p.team) === Number(player.team)).length);
-        facts.rank = { kind, bracket, marks: myMarks(player, summary, income10Of(player, summary.duration), facts.averageBank) };
-      }
-      if (summary) {
-        const rated = oneDiffRating(summary, g.account, units ? compositionsByPhase(summary, units, g.account) : []);
-        const impact = impactPoints(summary, costOf).find((x) => x.profileId === g.account);
-        const statuses = (endStatuses(summary, costOf).get(g.account) ?? []).map((x) => x.id);
-        const idle = townCenterIdle(player, summary.duration);
-        const split = costOf ? playerSplits(summary, costOf).find((x) => x.profileId === g.account) : undefined;
-        const villagerDeaths = countedVillagerDeaths(player);
-        facts.extra = {
-          rating: rated && !rated.short ? rated.score : null,
-          impact: impact ? impact.points : null,
-          impactShare: impact ? impact.teamShare : null,
-          pressure: impact ? impact.villagersKilled + impact.villagersDenied : null,
-          teamGame: summary.players.filter((p) => Number(p.team) === Number(player.team)).length > 1,
-          mvp: statuses.includes("mvp"),
-          aggressor: statuses.includes("aggressor"),
-          idle: idle ? Math.round((100 * idle.idle) / idle.window) : null,
-          vLost10: summary.duration >= 600 ? villagerDeaths.filter((t) => t <= 600).length : null,
-          vLost: impact ? impact.villagersLost : null,
-          spent: split && split.total > 0 ? Math.round(100 * (1 - split.unspent / split.total)) : null,
-        };
-      }
-      out.set(g.game.game_id, facts);
-    }),
-  );
-  return out;
+/** Detailed facts for the games we may analyse, at most `limit`: stored reads first, the others from their aoe4world summary (game-reads.ts). */
+async function factsFor(games: AccountGame[], limit: number): Promise<FactsById> {
+  const { reads } = await gameReads(games.slice(0, limit), SUMMARY_WAIT_MS);
+  return new Map([...reads].map(([id, r]) => [id, r.facts]));
 }
 
 function Bar({ value, max, tone = "bg-brand" }: { value: number; max: number; tone?: string }) {
@@ -220,7 +165,6 @@ export async function ProgressView({ searchParams, embedded = false, path = "/ao
   const PATH = path;
   // Independent reads together (they used to run one after the other).
   const [lang, t, sp, th] = await Promise.all([getLocale() as Promise<Lang>, getTranslations("Aoe4Progress"), searchParams, getTranslations("Aoe4Habits")]);
-  const data = unitData();
   // By default all the player's own accounts added up; ?compte= narrows to one of them.
   const mine = sp.ids ? [] : await myProfiles();
   const one = mine.find((id) => String(id) === sp.compte);
@@ -259,7 +203,7 @@ export async function ProgressView({ searchParams, embedded = false, path = "/ao
     const report20 = history.slice(0, REPORT_GAMES);
     // The signed-in player's goal picks are read while the summaries load.
     const meP = !embedded && !sp.ids ? currentUser() : null;
-    const facts = await factsFor([...new Map([...week, ...baseline, ...recent, ...report20].map((g) => [g.game.game_id, g])).values()], 40, data);
+    const facts = await factsFor([...new Map([...week, ...baseline, ...recent, ...report20].map((g) => [g.game.game_id, g])).values()], 40);
 
     setAnalysisLang(lang);
     const a = assess(baseline, facts);

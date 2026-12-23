@@ -337,4 +337,14 @@ export const SCHEMA = [
     saved_at timestamptz NOT NULL DEFAULT now()
   )`,
   `CREATE INDEX IF NOT EXISTS aoe4_custom_games_profiles ON aoe4_custom_games USING gin (profile_ids)`,
+  // AoE IV "My progress": the few figures kept of one finished game of one player (review facts, habits, style), computed
+  // once from the aoe4world summary. `version` is the version of the calculations: rows of an older one are read again.
+  `CREATE TABLE IF NOT EXISTS aoe4_game_reads (
+    profile_id bigint NOT NULL,
+    game_id bigint NOT NULL,
+    version integer NOT NULL,
+    data jsonb NOT NULL,
+    saved_at timestamptz NOT NULL DEFAULT now(),
+    PRIMARY KEY (profile_id, game_id)
+  )`,
 ];

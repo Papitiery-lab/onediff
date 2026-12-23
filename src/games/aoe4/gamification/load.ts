@@ -1,28 +1,17 @@
 import { setAnalysisLang } from "@/i18n/analysis-lang";
-import { setupThenStrike } from "@/games/aoe4/analysis/army";
 import { after } from "next/server";
 import { cache } from "react";
-import { getUnitCosts, getUnits } from "@/games/aoe4/data/counters";
-import { unitCosts } from "@/games/aoe4/analysis/economy";
 import { mergeGames } from "@/games/aoe4/aoe4world/accounts";
-import { getCivGameCounts, getCivStats, getPlayer, summaryOrNull, getPlayerGames } from "@/games/aoe4/aoe4world/client";
+import { getCivGameCounts, getCivStats, getPlayer, getPlayerGames } from "@/games/aoe4/aoe4world/client";
 import type { Player } from "@/games/aoe4/aoe4world/types";
-import { MIN_CONFIDENCE } from "@/games/aoe4/analysis/game-digest";
-import { detectOpening } from "@/games/aoe4/analysis/insights";
 import { CIV_IDS, isListedMode } from "@/games/aoe4/aoe4world/labels";
 import { masteries, sumCounts, type CivMastery } from "./mastery";
 import { CIV_FAMILY, familyCounts, STYLE_WINDOW, styleHit, TIERED_STYLES, tieredStyles, type StyleGame, type TieredStyle } from "./styles";
 import { currentUser } from "@/core/account/current";
 import { countHits, recordHits, type BadgeHit } from "@/core/gamification/hits";
-import { habitGame, type HabitGame } from "./habits";
+import type { HabitGame } from "./habits";
+import { gameReads } from "./game-reads";
 import { bracketOf, civMeta, statsModeOf, type MetaByMode, type MetaGame } from "./meta";
-
-/** Runs `fn` over `items` a few at a time, to stay gentle with aoe4world. */
-async function inBatches<T, R>(items: T[], size: number, fn: (item: T) => Promise<R>): Promise<R[]> {
-  const out: R[] = [];
-  for (let i = 0; i < items.length; i += size) out.push(...(await Promise.all(items.slice(i, i + size).map(fn))));
-  return out;
-}
 
 /** Waits for `p` at most `ms`, then gives null; the work goes on in the background and fills the cache. */
 function within<T>(p: Promise<T>, ms: number): Promise<T | null> {
@@ -80,15 +69,15 @@ export async function loadStyleGames(profileIds: number[]): Promise<{ games: Sty
   const recent = mergeGames(lists)
     .filter((g) => g.me)
     .slice(0, STYLE_WINDOW);
-  const games = await inBatches(recent, 4, async (g) => {
-    const summary = await summaryOrNull(g.account, g.game.game_id);
-    if (!summary) complete = false;
-    const player = summary?.players.find((p) => Number(p.profileId) === g.account);
-    const opening = player ? detectOpening(player) : null;
+  // Stored reads first; a game never read is read from its aoe4world summary (game-reads.ts).
+  const { reads, complete: all } = await gameReads(recent, STYLE_WAIT_MS);
+  if (!all) complete = false;
+  const games = recent.map((g) => {
+    const read = reads.get(g.game.game_id);
     return {
       civilization: g.me!.civilization,
-      opening: opening && opening.confidence >= MIN_CONFIDENCE ? opening.key : null,
-      setup: player ? setupThenStrike(player) : undefined,
+      opening: (read?.opening ?? null) as StyleGame["opening"],
+      setup: read ? read.setup : undefined,
       gameId: g.game.game_id,
       account: g.account,
       startedAt: g.game.started_at,
@@ -212,6 +201,9 @@ export async function loadStyleProgress(
   return { recent: style.games, styles: tieredStyles(counts, style.games), complete: style.complete && civ !== null };
 }
 
+/** A style game not stored yet is waited for this long, all games together. */
+const STYLE_WAIT_MS = 2500;
+
 /** At most this many games of the season are read (two pages of the games list). */
 export const HABIT_GAMES = 100;
 /** A summary not cached yet is waited for this long only; its read goes on and fills the cache for the next visit. */
@@ -243,19 +235,10 @@ export const loadHabitGames = cache(async (profileIds: number[]): Promise<{ game
   const season = Math.max(0, ...all.map((g) => g.game.season ?? 0)) || null;
   const firstOfSeason = season ? Math.min(...all.filter((g) => g.game.season === season).map((g) => new Date(g.game.started_at).getTime())) : 0;
   const recent = all.filter((g) => new Date(g.game.started_at).getTime() >= firstOfSeason).slice(0, HABIT_GAMES);
-  const [units, costs] = await Promise.all([getUnits().catch(() => null), getUnitCosts().catch(() => null)]);
-  const costOf = costs ? unitCosts(costs) : undefined;
-  const read = await inBatches(recent, 10, async (g) => {
-    const summary = await summaryOrNull(g.account, g.game.game_id, HABIT_SUMMARY_WAIT_MS);
-    if (!summary) {
-      complete = false;
-      return null;
-    }
-    try {
-      return habitGame(summary, g.account, { gameId: g.game.game_id, account: g.account, at: g.game.started_at }, { units, costOf });
-    } catch {
-      return null;
-    }
-  });
+  // Stored reads first (one query for the season); a game never read is read from its aoe4world summary, and one not
+  // ready in time is left out of this visit and stored for the next (game-reads.ts).
+  const { reads, complete: allRead } = await gameReads(recent, HABIT_SUMMARY_WAIT_MS);
+  if (!allRead) complete = false;
+  const read = recent.map((g) => reads.get(g.game.game_id)?.habit ?? null);
   return { games: read.filter((x): x is HabitGame => x !== null), complete, season };
 });
