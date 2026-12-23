@@ -1,7 +1,7 @@
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import type { Lang } from "@/i18n/format";
-import { TYPE_COLOR, typeName, TYPES } from "../dex";
+import { typePillStyle, typeName, TYPES } from "../dex";
 
 /**
  * The type filter as coloured badges (the type's colour, white text), like the badges on the cards. The chosen ones are
@@ -14,7 +14,7 @@ export function TypeFilter({ current, href, allLabel, label, lang, max = 1 }: { 
       <Link
         href={href([])}
         aria-current={!current.length ? "page" : undefined}
-        className={cn("rounded-full border px-3 py-1 text-xs font-bold tracking-wide uppercase transition-colors", !current.length ? "border-foreground bg-foreground text-background" : "border-border text-muted-foreground hover:text-foreground")}
+        className={cn("inline-flex min-h-10 items-center rounded-full border px-3 text-xs font-bold transition-colors", !current.length ? "border-foreground bg-foreground text-background" : "border-border text-muted-foreground hover:text-foreground")}
       >
         {allLabel}
       </Link>
@@ -25,8 +25,8 @@ export function TypeFilter({ current, href, allLabel, label, lang, max = 1 }: { 
             key={x}
             href={href(toggle(x))}
             aria-current={on ? "page" : undefined}
-            className={cn("rounded-full px-3 py-1 text-xs font-bold tracking-wide text-white uppercase transition-[opacity,box-shadow,transform] hover:-translate-y-px hover:opacity-100", on ? "opacity-100 ring-2 ring-foreground ring-offset-2 ring-offset-background" : current.length ? "opacity-45" : "opacity-90")}
-            style={{ backgroundColor: TYPE_COLOR[x], textShadow: "0 1px 1px rgb(0 0 0 / .35)" }}
+            className={cn("inline-flex min-h-10 items-center rounded-full px-3 text-xs font-bold transition-[opacity,box-shadow,transform] hover:-translate-y-px hover:opacity-100", on ? "opacity-100 ring-2 ring-foreground ring-offset-2 ring-offset-background" : current.length ? "opacity-45" : "opacity-90")}
+            style={typePillStyle(x)}
           >
             {typeName(x, lang)}
           </Link>

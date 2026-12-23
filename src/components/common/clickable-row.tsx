@@ -9,7 +9,7 @@ export function ClickableRow({ href, className, children }: { href: string; clas
   const router = useRouter();
   return (
     <tr
-      className={cn("cursor-pointer", className)}
+      className={cn("h-10 cursor-pointer", className)}
       onClick={(e) => {
         if ((e.target as HTMLElement).closest("a,button")) return;
         router.push(href);

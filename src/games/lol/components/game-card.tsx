@@ -90,7 +90,7 @@ export function GameCard({
             {titles.length > 0 && (
               <p className="mt-0.5 flex flex-wrap gap-1">
                 {titles.slice(0, 2).map((x) => (
-                  <span key={x.id} title={x.hint} className="rounded-full border border-border px-2 text-[11px] text-muted-foreground">
+                  <span key={x.id} title={x.hint} className="rounded-full border border-border px-2 text-xs text-muted-foreground">
                     {x.label}
                   </span>
                 ))}

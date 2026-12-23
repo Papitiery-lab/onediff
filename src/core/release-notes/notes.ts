@@ -27,6 +27,15 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("Confort et lisibilité", "Comfort and legibility"),
+        items: [
+          b("Les liens vidéo, les lignes de classement et la plupart des liens se touchent au pouce (40 px), sans changer la mise en page.", "Video links, ranking rows and most links are easy to tap (40 px), without changing the layout."),
+          b("La bande vide sous l'en-tête a disparu sur tablette, le fil d'Ariane tient sur une ligne sur téléphone, le tier list Mythic+ ne déborde plus à 360 px.", "The empty band under the header is gone on tablets, the breadcrumb fits on one line on phones, the Mythic+ tier list no longer overflows at 360 px."),
+          b("Éditeur de builds : la barre « Pour enregistrer » ne tient plus qu'une ligne ; Mes parties montre le nom du joueur en entier.", "Build editor: the save bar is now one line; My games shows the full player name."),
+          b("Tous les textes font au moins 12 px, les pastilles de type Pokémon et les couleurs du mode jour respectent le contraste AA.", "All text is at least 12 px, Pokémon type pills and the day-mode colours meet AA contrast."),
+        ],
+      },
+      {
         title: b("Pokémon Champions", "Pokémon Champions"),
         items: [
           b("Plus de sets, de contres et de plans d'équipe tirés de vidéos de décembre 2026 (doubles), avec le lien vers la vidéo.", "More sets, counters and team plans from December 2026 videos (doubles), with a link to the video."),

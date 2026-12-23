@@ -323,9 +323,9 @@ function Battlefield({ run, onBack }: { run: Runtime; onBack: () => void }) {
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between gap-2 text-sm font-semibold">
-        <span style={{ color: COLORS.a }}>{t("armyA")} · {shown.a}</span>
+        <span className="text-info-text">{t("armyA")} · {shown.a}</span>
         <span className="tabular-nums text-muted-foreground">{shown.t.toFixed(0)} s</span>
-        <span style={{ color: COLORS.b }}>{shown.b} · {t("armyB")}</span>
+        <span className="text-danger">{shown.b} · {t("armyB")}</span>
       </div>
       <canvas ref={canvas} className="h-72 w-full rounded-lg border border-border bg-muted/30 sm:h-80" role="img" aria-label={t("battlefield")} />
       <div className="flex flex-wrap items-center gap-2">
@@ -352,7 +352,7 @@ function Battlefield({ run, onBack }: { run: Runtime; onBack: () => void }) {
       <div className="grid gap-3 border-t border-border pt-3 text-sm sm:grid-cols-2">
         {(["a", "b"] as const).map((side) => (
           <div key={side} className="space-y-1">
-            <p className="font-medium" style={{ color: COLORS[side] }}>{side === "a" ? t("armyA") : t("armyB")}</p>
+            <p className={side === "a" ? "font-medium text-info-text" : "font-medium text-danger"}>{side === "a" ? t("armyA") : t("armyB")}</p>
             {names(side).map((n) => <p key={n} className="tabular-nums text-muted-foreground">{n}</p>)}
             <p className="tabular-nums">{t("lost", { lost: result.lost[side].toLocaleString(lang === "en" ? "en-US" : "fr-FR"), total: result.total[side].toLocaleString(lang === "en" ? "en-US" : "fr-FR") })}</p>
           </div>
@@ -383,8 +383,8 @@ function TimeToKill({ a, b, forgeA, forgeB }: { a: ToolUnit[]; b: ToolUnit[]; fo
         <ul className="space-y-1.5">
           {pairs.slice(0, 12).map(([x, y]) => (
             <li key={x.id + y.id} className="grid gap-x-4 sm:grid-cols-2">
-              <span style={{ color: COLORS.a }}>{line(x, y, forgeA, forgeB)}</span>
-              <span style={{ color: COLORS.b }}>{line(y, x, forgeB, forgeA)}</span>
+              <span className="text-info-text">{line(x, y, forgeA, forgeB)}</span>
+              <span className="text-danger">{line(y, x, forgeB, forgeA)}</span>
             </li>
           ))}
         </ul>

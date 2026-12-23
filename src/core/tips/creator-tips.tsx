@@ -15,7 +15,7 @@ const pickToday = (pool: Tip[]) => pool[wrap(Math.floor(Date.now() / 86_400_000)
 
 function Source({ tip, label }: { tip: Tip; label: string }) {
   return (
-    <a href={`https://youtu.be/${tip.video}`} target="_blank" rel="noopener noreferrer" className="font-medium whitespace-nowrap text-info-text hover:underline">
+    <a href={`https://youtu.be/${tip.video}`} target="_blank" rel="noopener noreferrer" className="video-link">
       ▶ {label}
     </a>
   );

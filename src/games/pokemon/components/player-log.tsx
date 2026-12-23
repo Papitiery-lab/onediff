@@ -221,7 +221,7 @@ export function PlayerLog({ refTeams = [] }: { refTeams?: { name: string; specie
         </div>
 
         <div className="flex gap-2">
-          <button type="button" onClick={() => add(true)} className="btn-press h-10 rounded-lg bg-success px-5 text-sm font-semibold text-[#120904]">{t("win")}</button>
+          <button type="button" onClick={() => add(true)} className="btn-press h-10 rounded-lg bg-success px-5 text-sm font-semibold text-white dark:text-[#120904]">{t("win")}</button>
           <button type="button" onClick={() => add(false)} className="h-10 rounded-lg border border-danger/60 px-5 text-sm font-semibold text-danger hover:bg-danger/10">{t("loss")}</button>
         </div>
       </section>

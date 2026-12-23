@@ -39,7 +39,7 @@ export async function CreatorEntry({ e }: { e: CreatorEntryData }) {
         </ol>
       )}
       {e.date && <p className="text-xs text-muted-foreground">{t("videoDate", { date: format.dateTime(new Date(`${e.date}T12:00:00Z`), { dateStyle: "medium", timeZone: "UTC" }) })}</p>}
-      <a href={`https://youtu.be/${e.video}`} target="_blank" rel="noopener noreferrer" className="inline-block text-xs font-medium text-info-text hover:underline">
+      <a href={`https://youtu.be/${e.video}`} target="_blank" rel="noopener noreferrer" className="video-link">
         ▶ {t("watch")}
       </a>
     </li>

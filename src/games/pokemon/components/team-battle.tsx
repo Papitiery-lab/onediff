@@ -7,7 +7,7 @@ import { toast } from "@/components/common/toaster";
 import { Link, useRouter } from "@/i18n/navigation";
 import type { Lang } from "@/i18n/format";
 import { cn } from "@/lib/utils";
-import { effectiveness, ITEMS, MOVES, moveName, speciesById, speciesByName, speciesName, TYPE_COLOR, type PType, abilityName, itemName, descText } from "../dex";
+import { effectiveness, ITEMS, MOVES, moveName, speciesById, speciesByName, speciesName, TYPE_COLOR, typePillStyle, type PType, abilityName, itemName, descText } from "../dex";
 import type { SetData } from "../showdown";
 import { LogReader, type LogEntry } from "../arena/log";
 import { reviewBattle } from "../arena/review";
@@ -694,8 +694,8 @@ function MoveBanner({ fx, lang }: { fx: Fx; lang: Lang }) {
       {fx.move && (
         <span
           key={fx.n}
-          className="pkm-pop inline-flex max-w-full items-center gap-2 truncate rounded-full px-3 py-1 text-xs font-bold sm:px-4 sm:py-1.5 sm:text-sm text-white shadow-lg"
-          style={{ backgroundColor: TYPE_COLOR[(mv?.type ?? "Normal") as PType] ?? "#777", textShadow: "0 1px 1px rgb(0 0 0 / .4)" }}
+          className="pkm-pop inline-flex max-w-full items-center gap-2 truncate rounded-full px-3 py-1 text-xs font-bold sm:px-4 sm:py-1.5 sm:text-sm shadow-lg"
+          style={typePillStyle(mv?.type ?? "Normal")}
         >
           {sp && <MonSprite species={sp} size={28} />}
           {t("uses", { mon: sp ? speciesName(sp, lang) : fx.move.mon, move: moveName(fx.move.id, lang) })}
@@ -758,7 +758,7 @@ function MonCard({ mon, foe, lang, fx, side, lit, onAim }: { mon: MonView; foe?:
         onAim && "pkm-aim cursor-crosshair border-danger ring-2 ring-danger hover:scale-[1.02]",
       )}
     >
-      {lit && <span className="absolute -top-2.5 left-3 rounded-full bg-brand px-2 text-[10px] font-bold tracking-wide text-on-brand uppercase">{t("yourTurn")}</span>}
+      {lit && <span className="absolute -top-2.5 left-3 rounded-full bg-brand px-2 text-xs font-bold tracking-wide text-on-brand uppercase">{t("yourTurn")}</span>}
       {onAim && <Crosshair className="absolute top-1.5 right-1.5 size-4 text-danger" aria-hidden />}
       {pop && (
         <span key={pop.n} className={cn("pkm-float pointer-events-none absolute top-1 left-1/2 z-10 -translate-x-1/2 rounded-md bg-card/95 px-2 font-mono text-sm font-bold whitespace-nowrap shadow", pop.tone === "bad" ? "text-danger" : pop.tone === "good" ? "text-success" : "text-muted-foreground")}>

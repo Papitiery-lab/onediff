@@ -73,7 +73,7 @@ function Ladders({ p, t }: { p: LivePlayer; t: LiveTexts }) {
             {r.past.map((l) => (
               <span key={`${l.ladder}-${l.season}`} className="flex w-5 shrink-0 flex-col items-center leading-none text-muted-foreground" title={`${l.season != null ? t.season(l.season) : ""} · ${league(l.rankLevel)}`}>
                 <RankBadge level={l.rankLevel ?? "unranked"} size={16} label={false} />
-                <span className="text-[9px] tabular-nums">{l.season != null ? t.season(l.season) : ""}</span>
+                <span className="text-xs tabular-nums">{l.season != null ? t.season(l.season) : ""}</span>
               </span>
             ))}
           </span>
@@ -113,7 +113,7 @@ function OpponentCard({ p, t }: { p: LivePlayer; t: LiveTexts }) {
         {p.mmr != null && (
           <p className="shrink-0 text-right leading-tight">
             <span className="block font-pixel text-lg tabular-nums">{p.mmr}</span>
-            <span className="text-[10px] uppercase text-muted-foreground">{t.mmr}</span>
+            <span className="text-xs uppercase text-muted-foreground">{t.mmr}</span>
           </p>
         )}
       </div>

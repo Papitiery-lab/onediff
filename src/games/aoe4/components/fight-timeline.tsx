@@ -33,7 +33,7 @@ export function FightTimeline({ fights, duration, ages, labels }: { fights: Figh
           <div className="absolute inset-x-0 top-1/2 h-px bg-border" />
           {ages.map((a) => (
             <span key={a.label} className="absolute top-0 h-full border-l border-dashed border-info/60" style={{ left: pct(a.at) }}>
-              <span className="absolute -top-0.5 left-1 font-pixel text-[10px] text-info-text">{a.label}</span>
+              <span className="absolute -top-0.5 left-1 font-pixel text-xs text-info-text">{a.label}</span>
             </span>
           ))}
           {fights.map((f) => {

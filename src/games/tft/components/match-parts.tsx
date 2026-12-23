@@ -45,7 +45,7 @@ export function UnitIcon({ u, lk, size = 40 }: { u: TftUnit; lk: Lookup; size?: 
       {c ? (
         <img src={c.icon} alt={name} width={size} height={size} loading="lazy" className={cn("rounded-md border-2", COST_BORDER[Math.min(c.cost, 5)])} style={{ width: size, height: size }} />
       ) : (
-        <span className="grid place-items-center rounded-md border-2 border-border bg-muted text-[10px]" style={{ width: size, height: size }}>
+        <span className="grid place-items-center rounded-md border-2 border-border bg-muted text-xs" style={{ width: size, height: size }}>
           {name.slice(0, 3)}
         </span>
       )}

@@ -138,7 +138,7 @@ async function Open({ now, games }: { now: number; games: PredGame[] }) {
         <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
           <span>{t("followed")}</span>
           {followed.map((f) => (
-            <Link key={`${f.game}:${f.id}`} href={f.game === "aoe4" ? tournamentHref(f.id) : f.game === "pokemon-champions" ? `/pokemon-champions/esport/${f.id}` : `/${f.game}/esport/tournois/${f.id}`} className="rounded-md border border-border px-2 py-0.5 hover:border-info">
+            <Link key={`${f.game}:${f.id}`} href={f.game === "aoe4" ? tournamentHref(f.id) : f.game === "pokemon-champions" ? `/pokemon-champions/esport/${f.id}` : `/${f.game}/esport/tournois/${f.id}`} className="inline-flex min-h-10 items-center rounded-md border border-border px-2 hover:border-info">
               {f.name}
             </Link>
           ))}
@@ -175,7 +175,7 @@ async function Calendar({ game, now, league, alone, vue }: { game: PredGame; now
               href={`/pronostics?${[vue !== "matchs" && `vue=${vue}`, `jeu=${game}`, l && `ligue=${encodeURIComponent(l)}`].filter(Boolean).join("&")}`}
               aria-current={(league ?? null) === l ? "true" : undefined}
               title={l ? (regionOf(l, lang) ?? undefined) : undefined}
-              className={cn("rounded-md border px-2 py-1", (league ?? null) === l ? "border-info bg-info/15" : "border-border text-muted-foreground hover:text-foreground")}
+              className={cn("inline-flex min-h-10 items-center rounded-md border px-2", (league ?? null) === l ? "border-info bg-info/15" : "border-border text-muted-foreground hover:text-foreground")}
             >
               {l ?? t("allLeagues")}
             </Link>

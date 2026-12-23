@@ -384,7 +384,7 @@ export function DraftRoom({
                     aria-pressed={ph.kind === "pick2" ? on : undefined}
                     onClick={() => onCiv(c.slug)}
                     className={cn(
-                      "flex w-full flex-col items-center gap-1 rounded-lg border px-1 py-2 text-center text-[11px] leading-tight transition sm:text-xs",
+                      "flex w-full flex-col items-center gap-1 rounded-lg border px-1 py-2 text-center text-xs leading-tight transition sm:text-xs",
                       on ? "border-brand bg-brand/15 font-semibold" : "border-border",
                       ok && !on && "hover:border-info",
                       !ok && !on && "opacity-40",
@@ -507,8 +507,8 @@ export function DraftRoom({
                   ) : null}
                   {st?.tone === "ban" ? <X className="absolute right-1 top-1 size-6 rounded-full bg-danger p-0.5 text-white" aria-hidden /> : null}
                   {st?.tone === "decider" ? <Shuffle className="absolute right-1 top-1 size-6 rounded-full bg-mustard p-1 text-white" aria-hidden /> : null}
-                  <span className="block truncate px-1.5 pt-1 text-[11px] font-medium sm:text-xs">{m.name}</span>
-                  <span className={cn("block truncate px-1.5 pb-1 text-[10px] sm:text-[11px]", st?.tone === "ban" ? "text-danger" : "text-muted-foreground")}>{st?.label ?? "\u00a0"}</span>
+                  <span className="block truncate px-1.5 pt-1 text-xs font-medium sm:text-xs">{m.name}</span>
+                  <span className={cn("block truncate px-1.5 pb-1 text-xs", st?.tone === "ban" ? "text-danger" : "text-muted-foreground")}>{st?.label ?? "\u00a0"}</span>
                 </button>
               </li>
             );
