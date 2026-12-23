@@ -8,7 +8,6 @@ import { mergeGames } from "@/games/aoe4/aoe4world/accounts";
 import { getPlayer, getPlayerGames } from "@/games/aoe4/aoe4world/client";
 import { digestOrNull } from "@/games/aoe4/aoe4world/digest-cache";
 import { unitIconMap } from "@/games/aoe4/data/unit-icons";
-import { CustomGamesCard } from "@/games/aoe4/components/custom-games";
 import { GameRow } from "@/games/aoe4/components/game-row";
 import { ShowMore } from "@/components/common/show-more";
 import { GameLegend } from "@/games/aoe4/components/game-meta";
@@ -120,14 +119,6 @@ async function Games({ searchParams }: { searchParams: Promise<{ page?: string; 
 }
 
 /** "Moi" tab: the games of all the signed-in player's accounts in one list, or their only account's page. */
-/** Custom games of the player's accounts, under the first page of the full history (they have no ladder and no pages). */
-async function Custom({ searchParams }: { searchParams: Promise<{ page?: string; compte?: string; file?: string }> }) {
-  const [mine, sp] = await Promise.all([myProfiles(), searchParams]);
-  if (mine.length < 2 || sp.file || (Number(sp.page) || 1) > 1) return null;
-  const only = mine.find((id) => String(id) === sp.compte);
-  return <CustomGamesCard id={only ?? mine} />;
-}
-
 export default async function MyGames({ searchParams }: PageProps<"/[locale]/aoe4/moi/parties">) {
   const t = await getTranslations("Aoe4MyAccounts");
   return (
@@ -135,9 +126,6 @@ export default async function MyGames({ searchParams }: PageProps<"/[locale]/aoe
       <h1 className="text-4xl font-semibold tracking-tight">{t("gamesTitle")}</h1>
       <Suspense fallback={<p className="animate-pulse text-muted-foreground">{t("loading")}</p>}>
         <Games searchParams={searchParams as Promise<{ page?: string; compte?: string; file?: string }>} />
-      </Suspense>
-      <Suspense fallback={null}>
-        <Custom searchParams={searchParams as Promise<{ page?: string; compte?: string; file?: string }>} />
       </Suspense>
     </section>
   );

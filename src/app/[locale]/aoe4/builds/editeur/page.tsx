@@ -41,9 +41,7 @@ async function Editor({ searchParams }: { searchParams: Promise<{ id?: string; d
   await connection();
   const [{ id, depuis }, locale, t, c] = await Promise.all([searchParams, getLocale(), getTranslations("Aoe4BuildEditor"), currentUser()]);
   const lang = locale === "en" ? "en" : "fr";
-  const [own, list] = c ? await Promise.all([id ? myDraft(c.db, c.user.id, id).catch(() => null) : null, myUserBuilds(c.db, c.user.id).catch(() => null)]) : [null, []];
-  // A list that could not be read is said so: an empty list read as "my builds are gone" (23/12).
-  const mine = list ?? [];
+  const [own, mine] = c ? await Promise.all([id ? myDraft(c.db, c.user.id, id).catch(() => null) : null, myUserBuilds(c.db, c.user.id).catch(() => [])]) : [null, []];
   // ?depuis= starts a new build from an existing one (a copy to change): its lines, and the build it comes from.
   const from = !own && depuis && buildIdFrom(depuis) ? await copyOf(buildIdFrom(depuis)!, t("copySuffix")) : null;
   const initial = own ?? from;
@@ -82,7 +80,7 @@ async function Editor({ searchParams }: { searchParams: Promise<{ id?: string; d
               ))}
             </ul>
           ) : (
-            <p className="text-sm text-muted-foreground">{list ? t("noneFor", { name: c.user.name }) : t("listError")}</p>
+            <p className="text-sm text-muted-foreground">{t("none")}</p>
           )}
         </section>
       ) : null}

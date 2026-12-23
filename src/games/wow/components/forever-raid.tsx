@@ -1,5 +1,4 @@
-import { getLocale, getTranslations } from "next-intl/server";
-import { classLabel, specLabel } from "@/games/wow/classes";
+import { getTranslations } from "next-intl/server";
 import { EmptyState } from "@/components/common/empty-state";
 import { Link } from "@/i18n/navigation";
 import { FOREVER_CLASSES, foreverIconSpec, foreverSpecs } from "@/games/wow/forever-classes";
@@ -17,7 +16,7 @@ const num = (n: number) => n.toLocaleString("fr-FR");
 
 /** Best parses of a Forever spec on a boss, from Warcraft Logs (public logs). Without data from Warcraft Logs, a link to its Forever rankings. */
 export async function ForeverRaid({ searchParams }: { searchParams: Promise<Search> }) {
-  const [sp, t, locale] = await Promise.all([searchParams, getTranslations("WowRaid"), getLocale()]);
+  const [sp, t] = await Promise.all([searchParams, getTranslations("WowRaid")]);
   const zones = await getForeverZones();
   const link = (
     <a href={`${FOREVER_LOGS}/zone/rankings`} target="_blank" rel="noopener noreferrer" className="text-sm font-medium text-brand-text hover:underline">
@@ -58,11 +57,11 @@ export async function ForeverRaid({ searchParams }: { searchParams: Promise<Sear
       </nav>
       <nav aria-label={t("classes")} className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
         {FOREVER_CLASSES.map((c) => (
-          <Link key={c} href={href({ classe: c, spec: foreverSpecs(c)[0] })} className={pill(c === cls)} aria-label={classLabel(c, locale)}>
+          <Link key={c} href={href({ classe: c, spec: foreverSpecs(c)[0] })} className={pill(c === cls)} aria-label={c}>
             <Suspense fallback={<span className="size-6" />}>
               <ClassIcon cls={c} size={24} />
             </Suspense>
-            <span className="hidden sm:inline">{classLabel(c, locale)}</span>
+            <span className="hidden sm:inline">{c}</span>
           </Link>
         ))}
       </nav>
@@ -72,7 +71,7 @@ export async function ForeverRaid({ searchParams }: { searchParams: Promise<Sear
             <Suspense fallback={<span className="size-6" />}>
               <ClassIcon cls={cls} spec={foreverIconSpec(s)} size={24} />
             </Suspense>
-            {specLabel(s, locale)}
+            {s}
           </Link>
         ))}
       </nav>

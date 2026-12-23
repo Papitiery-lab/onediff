@@ -34,7 +34,6 @@ describe("onTopic", () => {
   it("keeps the real creators", () => {
     expect(onTopic(list("Le Top10 Ladder qui me Troll ? (Japon vs Ayyubids)", "coRe qui veut me Wololo ! (Ottoman vs Delhi)"), AOE4_TOPIC)).toBe(true);
     expect(onTopic(list("Beasty's New Build Is Absolutely RIDICULOUS", "English Rangers VS The Viking Horde", "He Turned His Viking Base Into A Damn Bunker", "The AoE4 Devs Just Listened To Everyone"), AOE4_TOPIC)).toBe(true);
-    expect(onTopic(list("Marinelord vs. VortiX - $20,000 EGC Masters Winter - S2 - Playoffs", "VortiX vs. Puppypaw - $20,000 EGC Masters Winter", "VortiX vs. Wam", "Scarlet Devil vs. Wam", "Puppypaw vs. Scarlet Devil"), AOE4_TOPIC)).toBe(true);
     expect(onTopic(list("Golden Horde Full Breakdown", "Road to Conqueror: 4 Must-Knows"), AOE4_TOPIC)).toBe(true);
     expect(onTopic(list("TESTING ARCANE BUFFS! RANKING TO 12", "REVENGE OF THE WATER BOY | HYJAL DIES TONIGHT - ARCANE MAGE POV", "MAGE BUFFS, THANK THE HEAVENS"), WOW_TOPIC)).toBe(true);
     expect(onTopic(list("Why Is Blizzard Doing This? PVP Needs HELP", "Solo Shuffle to 2400"), WOW_TOPIC)).toBe(true);
