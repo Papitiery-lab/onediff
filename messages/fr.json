@@ -5504,6 +5504,14 @@
     "games": "Parties",
     "winRate": "Victoires"
   },
+  "PokemonAdvice": {
+    "title": "Ce que disent les créateurs",
+    "note": "Conseils lus dans des vidéos de créateurs du règlement M-D (décembre 2026) : des avis, pas des mesures de 1DIFF. Compare avec les chiffres de la page.",
+    "build": "Sets",
+    "counter": "Contres",
+    "reflex": "Réflexes et conseils",
+    "plan": "Plans d'équipe"
+  },
   "CreatorTips": {
     "dayTitle": "Conseil du jour",
     "dayNote": "Résumé d'une vidéo de créateur :",

@@ -5504,6 +5504,14 @@
     "games": "Games",
     "winRate": "Win rate"
   },
+  "PokemonAdvice": {
+    "title": "What creators say",
+    "note": "Tips read in creator videos of Reg M-D (December 2026): opinions, not 1DIFF measurements. Compare with the numbers on the page.",
+    "build": "Sets",
+    "counter": "Counters",
+    "reflex": "Reflexes and tips",
+    "plan": "Team plans"
+  },
   "CreatorTips": {
     "dayTitle": "Tip of the day",
     "dayNote": "Summary of a creator's video:",

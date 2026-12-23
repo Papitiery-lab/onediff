@@ -19,6 +19,22 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 
 export const NOTES: ReleaseNote[] = [
   {
+    date: "2026-12-24",
+    title: b("Pokémon Champions : ce que disent les créateurs", "Pokémon Champions: what creators say"),
+    summary: b(
+      "Les fiches Pokémon gagnent des sets, des contres et des plans d'équipe tirés de vidéos du règlement M-D.",
+      "Pokémon pages gain sets, counters and team plans taken from Reg M-D videos.",
+    ),
+    groups: [
+      {
+        title: b("Pokémon Champions", "Pokémon Champions"),
+        items: [
+          b("Fiche d'un Pokémon : 196 conseils de créateurs (doubles, décembre 2026), avec le lien vers la vidéo.", "Pokémon page: 196 creator tips (doubles, December 2026), with a link to the video."),
+        ],
+      },
+    ],
+  },
+  {
     date: "2026-12-23",
     title: b("Pokémon Champions : les plus apportés et le test de ton équipe", "Pokémon Champions: most brought and a team test"),
     summary: b(
