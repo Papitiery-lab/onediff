@@ -5713,12 +5713,12 @@
     "intro": "Les boss des raids de Forever et leurs capacités, réécrits par 1DIFF à partir du Warcraft Wiki. Le wiki décrit peu de stratégie : nous n'en inventons pas, les vidéos viendront la compléter.",
     "warn": "Les capacités changent souvent avec les correctifs, surtout depuis la sortie : chaque fiche indique la date de vérification et le dernier correctif connu. En cas de doute, fie-toi à ce que tu vois en jeu.",
     "raidMeta": "{players} joueurs · niveau {level}",
-    "noSheet": "Fiche à venir",
     "parses": "Meilleurs parses",
     "hotfix": "Dernier correctif noté : {text}",
     "source": "Source : Warcraft Wiki (CC BY-SA 4.0), texte adapté par 1DIFF, vérifié le {date}.",
     "openWiki": "Voir la page du wiki",
-    "more": "Onyxia et les donjons arrivent ensuite. Textes sous licence CC BY-SA 4.0, adaptés du Warcraft Wiki."
+    "more": "Onyxia et les donjons arrivent ensuite. Textes sous licence CC BY-SA 4.0, adaptés du Warcraft Wiki.",
+    "otherBosses": "Autres boss : meilleurs parses"
   },
   "LolKnowledge": {
     "title": "Ce que disent les créateurs",

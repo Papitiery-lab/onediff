@@ -39,22 +39,38 @@ export async function ForeverBossGuide() {
             <p className="text-sm text-muted-foreground">{t("raidMeta", { players: raid.players, level: raid.level })}</p>
             <p className="max-w-prose text-muted-foreground">{raid.intro[lang]}</p>
           </div>
-          <ul className="grid gap-3 lg:grid-cols-2">
-            {raid.bosses.map((b) => {
-              const name = typeof b === "string" ? b : b.name;
-              const enc = matchEncounter(zones, name);
-              const parses = enc ? `/wow/forever/meta/raid?${new URLSearchParams({ zone: String(enc.zone), boss: String(enc.boss) })}` : null;
-              if (typeof b === "string") {
-                return (
-                  <li key={name} className="flex items-center justify-between gap-3 rounded-xl border border-dashed border-border bg-card/40 p-4">
-                    <span className="font-medium">{name}</span>
-                    <span className="text-xs text-muted-foreground">{t("noSheet")}</span>
-                  </li>
-                );
-              }
-              return <BossCard key={name} b={b} lang={lang} parses={parses} t={t} />;
-            })}
-          </ul>
+          {raid.bosses.some((b) => typeof b !== "string") && (
+            <ul className="grid gap-3 lg:grid-cols-2">
+              {raid.bosses.map((b) => {
+                if (typeof b === "string") return null;
+                const enc = matchEncounter(zones, b.name);
+                const parses = enc ? `/wow/forever/meta/raid?${new URLSearchParams({ zone: String(enc.zone), boss: String(enc.boss) })}` : null;
+                return <BossCard key={b.name} b={b} lang={lang} parses={parses} t={t} />;
+              })}
+            </ul>
+          )}
+          {raid.bosses.some((b) => typeof b === "string") && (
+            <div className="space-y-2">
+              {raid.bosses.some((b) => typeof b !== "string") && <h3 className="text-sm font-semibold text-muted-foreground">{t("otherBosses")}</h3>}
+              <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                {raid.bosses.map((b) => {
+                  if (typeof b !== "string") return null;
+                  const enc = matchEncounter(zones, b);
+                  const parses = enc ? `/wow/forever/meta/raid?${new URLSearchParams({ zone: String(enc.zone), boss: String(enc.boss) })}` : null;
+                  return (
+                    <li key={b} className="flex min-h-11 items-center justify-between gap-3 rounded-lg border border-border bg-card px-3 py-2">
+                      <span className="text-sm font-medium">{b}</span>
+                      {parses && (
+                        <Link href={parses} className="shrink-0 text-xs font-medium text-brand-text hover:underline">
+                          {t("parses")} →
+                        </Link>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          )}
         </section>
       ))}
       <p className="text-xs text-muted-foreground">{t("more")}</p>

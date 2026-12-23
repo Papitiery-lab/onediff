@@ -5713,12 +5713,12 @@
     "intro": "The bosses of Forever's raids and their abilities, rewritten by 1DIFF from the Warcraft Wiki. The wiki describes little strategy: we do not make any up, videos will complete it.",
     "warn": "Abilities change often with hotfixes, especially since launch: each sheet shows its check date and the last known hotfix. When in doubt, trust what you see in game.",
     "raidMeta": "{players} players · level {level}",
-    "noSheet": "Sheet coming",
     "parses": "Best parses",
     "hotfix": "Last hotfix noted: {text}",
     "source": "Source: Warcraft Wiki (CC BY-SA 4.0), text adapted by 1DIFF, checked on {date}.",
     "openWiki": "See the wiki page",
-    "more": "Onyxia and the dungeons come next. Texts under CC BY-SA 4.0, adapted from the Warcraft Wiki."
+    "more": "Onyxia and the dungeons come next. Texts under CC BY-SA 4.0, adapted from the Warcraft Wiki.",
+    "otherBosses": "Other bosses: best parses"
   },
   "LolKnowledge": {
     "title": "What creators say",

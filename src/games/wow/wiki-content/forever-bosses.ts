@@ -175,8 +175,8 @@ export const FOREVER_RAIDS: ForeverRaid[] = [
     level: 60,
     wiki: `${WIKI}Hyjal_Summit_(instance)`,
     intro: {
-      fr: "Raid à 20 joueurs, nouveau dans Forever : treize rencontres, jusqu'au Wild King. Les pages du wiki sont presque vides pour l'instant : les boss sont listés, leurs fiches arrivent quand le wiki (ou les vidéos) les détaillera.",
-      en: "A 20-player raid, new in Forever: thirteen encounters, up to the Wild King. The wiki pages are nearly empty for now: the bosses are listed, their sheets come once the wiki (or videos) detail them.",
+      fr: "Raid à 20 joueurs, nouveau dans Forever : treize rencontres, jusqu'au Wild King. Le wiki ne détaille pas encore ses boss : en attendant, voici leurs meilleurs parses.",
+      en: "A 20-player raid, new in Forever: thirteen encounters, up to the Wild King. The wiki does not detail its bosses yet: meanwhile, here are their best parses.",
     },
     bosses: [
       "Bandalar, Summit Guardian",
