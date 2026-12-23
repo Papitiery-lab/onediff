@@ -15,7 +15,7 @@ import { claimBadgeCoins, leaderboard, pendingKeys, pendingTournaments, settleTo
 import { matchDate, requestTime, tournamentHref } from "@/esport/components/format";
 import { isPausedGame } from "@/core/site/features";
 import { CALENDAR_ID, isCalendarGame, isPredGame, loadTournament, ongoingTournaments, PRED_GAMES, type PredGame, type PredMatch } from "@/core/predictions/games";
-import { lastSeason, SEASON } from "@/core/predictions/season";
+import { lastSeason, seasonAt, seasonReward } from "@/core/predictions/season";
 import { regionOf } from "@/games/lol/esport/region";
 import { WeeklyClaim } from "@/esport/components/weekly-claim";
 import { Link } from "@/i18n/navigation";
@@ -375,6 +375,7 @@ async function Content({ search }: { search: Promise<{ tri?: string; jeu?: strin
                   <li key={r.rank} className="flex gap-3 py-0.5">
                     <span className="w-6 tabular-nums">{r.rank}</span>
                     <span className="min-w-0 flex-1 truncate">{r.name}</span>
+                    {seasonReward(r.rank) > 0 && <span className="text-xs text-mustard-text">{r.rank <= 3 ? ["🥇", "🥈", "🥉"][r.rank - 1] : t("seasonTop10")} +{seasonReward(r.rank)}</span>}
                     <span className="tabular-nums">{r.points}</span>
                   </li>
                 ))}
@@ -406,12 +407,14 @@ async function Content({ search }: { search: Promise<{ tri?: string; jeu?: strin
   );
 }
 
-/** Announces the 1 January reset until it has happened. */
+/** Tells when the running season ends: points and 1Coins restart then (seasons last a quarter, from 2027). */
 async function SeasonNotice() {
   await io();
-  if (requestTime() >= SEASON.endsAt) return null;
+  const season = seasonAt(requestTime());
   const t = await getTranslations("Predictions");
-  return <p className="text-sm font-medium text-mustard-text">{t("seasonNotice")}</p>;
+  const locale = await getLocale();
+  const date = new Date(season.endsAt).toLocaleDateString(locale === "en" ? "en-GB" : "fr-FR", { timeZone: "Europe/Paris", day: "numeric", month: "long", year: "numeric" });
+  return <p className="text-sm font-medium text-mustard-text">{t("seasonNotice", { date })}</p>;
 }
 
 export default async function PredictionsPage({ searchParams }: { searchParams: Promise<{ tri?: string; jeu?: string; vue?: string; ligue?: string }> }) {
