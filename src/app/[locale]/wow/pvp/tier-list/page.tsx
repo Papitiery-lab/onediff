@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { autoSeo } from "@/core/site/seo";
 import { GameDayTip, CreatorOpinions } from "@/core/tips/creator-tips";
 import { getTranslations } from "next-intl/server";
-import { BracketTabs, parseBracket, PvpTiers } from "@/games/wow/components/pvp-tiers";
+import { BracketTabs, FloorTabs, parseBracket, parseFloor, PvpTiers } from "@/games/wow/components/pvp-tiers";
 import { WowSources } from "@/games/wow/components/wow-parts";
 
 export async function generateMetadata() {
@@ -12,6 +12,7 @@ export async function generateMetadata() {
 async function Body({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const [t, sp] = await Promise.all([getTranslations("Wow"), searchParams]);
   const bracket = parseBracket(sp.mode);
+  const floor = parseFloor(sp.min);
   return (
     <div className="space-y-6">
       <header className="space-y-1">
@@ -19,8 +20,9 @@ async function Body({ searchParams }: { searchParams: Promise<Record<string, str
         <p className="max-w-prose text-muted-foreground">{t("pvpTierIntro")}</p>
       </header>
       <BracketTabs base="/wow/pvp/tier-list" bracket={bracket} />
+      <FloorTabs base="/wow/pvp/tier-list" bracket={bracket} floor={floor} />
       <Suspense fallback={<div className="h-64 animate-pulse rounded-xl bg-muted/60" />}>
-        <PvpTiers bracket={bracket} />
+        <PvpTiers bracket={bracket} floor={floor} />
       </Suspense>
       <CreatorOpinions game="wow" tags={["pvp"]} limit={6} />
       <WowSources />

@@ -171,7 +171,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/lol/joue
   const { platform, riotId, matchId } = await params;
   const [locale, t] = await Promise.all([getLocale(), getTranslations("Seo")]);
   const name = decodeURIComponent(riotId).replace(/-([^-]*)$/, "#$1");
-  return seoMetadata({ path: `/lol/joueurs/${platform}/${riotId}/parties/${matchId}`, locale, title: t("lolPlayer.title", { name }), description: t("lolPlayer.description", { name }), noindex: true });
+  return seoMetadata({ path: `/lol/joueurs/${platform}/${riotId}/parties/${matchId}`, locale, title: t("lolGame.title", { name }), description: t("lolGame.description", { name }), noindex: true });
 }
 
 export default function LolGameAnalysis({ params }: PageProps<"/[locale]/lol/joueurs/[platform]/[riotId]/parties/[matchId]">) {

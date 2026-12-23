@@ -15,11 +15,16 @@ const HOMES = new Set(["/", "/aoe4", "/lol", "/sc2", "/pokemon-champions", "/tft
  */
 function Backdrop() {
   const path = usePathname();
-  if (HOMES.has(path)) return null;
+  // The homes carry their own marker: on phones the list links and buttons get a 40 px touch target there (globals.css, audit 23/12).
+  if (HOMES.has(path)) return <span data-gamehome hidden />;
   return (
-    <div aria-hidden className="pointer-events-none absolute inset-x-[calc(50%-50vw)] top-0 -z-10 h-[170px] overflow-hidden">
-      <GameHalo path={path} />
-    </div>
+    <>
+      {/* Marks a deep page: on wide screens the header band, the halo and the vertical margins shrink (globals.css, audit 22/12). */}
+      <span data-deep hidden />
+      <div aria-hidden className="deep-halo pointer-events-none absolute inset-x-[calc(50%-50vw)] top-0 -z-10 h-[170px] overflow-hidden">
+        <GameHalo path={path} />
+      </div>
+    </>
   );
 }
 

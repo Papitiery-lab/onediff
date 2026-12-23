@@ -75,6 +75,15 @@ export function latest(videos: Video[], n: number): Video[] {
   return [...videos].sort((a, b) => (b.published ?? "").localeCompare(a.published ?? "")).slice(0, n);
 }
 
+/** The latest videos in the page's language (FR on /, EN on /en); filled up with English ones when that language has too few (audit 23/12). */
+export function latestInLang(videos: Video[], n: number, lang: "fr" | "en"): Video[] {
+  const own = latest(videos.filter((v) => v.lang === lang), n);
+  if (own.length >= n) return own;
+  const ids = new Set(own.map((v) => v.id));
+  const fill = latest(videos.filter((v) => !ids.has(v.id) && (v.lang === "en" || !v.lang)), n - own.length);
+  return latest([...own, ...fill], n);
+}
+
 /** Most viewed among the videos published in the last `days` days before `now`. */
 export function mostViewed(videos: Video[], n: number, now: number, days = 30): Video[] {
   const since = now - days * 86_400_000;

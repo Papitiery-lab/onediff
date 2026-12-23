@@ -33,6 +33,7 @@ export const WOW_NAV: GameNav = {
         { href: "/wow/pvp", label: "wowMetaPvp", desc: "wowMetaPvpDesc", group: "wowGroupPvp", soon: !OPEN.blizzard },
         { href: "/wow/pvp/specs", label: "wowTopPvp", desc: "wowTopPvpDesc", group: "wowGroupPvp", soon: !OPEN.blizzard },
         { href: "/wow/pvp/tier-list", label: "wowPvpTier", desc: "wowPvpTierDesc", group: "wowGroupPvp", soon: !OPEN.blizzard },
+        { href: "/wow/conseils/pvp", label: "wowPvpAdvice", desc: "wowPvpAdviceDesc", group: "wowGroupPvp" },
       ],
     },
     {

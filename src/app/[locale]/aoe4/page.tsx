@@ -27,7 +27,7 @@ import { tierRank } from "@/esport/liquipedia/tournaments";
 import { dateRange, tournamentHref } from "@/esport/components/format";
 import { Autocomplete } from "@/components/common/autocomplete";
 import { aoe4Videos } from "@/games/aoe4/youtube/client";
-import { latest } from "@/games/aoe4/youtube/feed";
+import { latestInLang } from "@/games/aoe4/youtube/feed";
 import { VideoCard } from "@/games/aoe4/components/video-card";
 import { cn } from "@/lib/utils";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -41,7 +41,7 @@ function Head({ title, href, more }: { title: string; href: string; more: string
   return (
     <div className="mb-4 flex items-baseline justify-between gap-4">
       <h2 className="text-[26px] font-bold tracking-tight">{title}</h2>
-      <Link href={href} className="inline-flex items-center gap-1 text-sm font-medium text-brand-text hover:underline">
+      <Link href={href} className="inline-flex min-h-10 items-center gap-1 text-sm font-medium text-brand-text hover:underline">
         {more} <ArrowRight className="size-3.5" aria-hidden />
       </Link>
     </div>
@@ -325,9 +325,9 @@ async function TournamentsBox() {
 
 /** The 4 latest videos of the followed creators. Nothing when YouTube does not answer. */
 async function LatestVideos() {
-  const videos = latest(await aoe4Videos(), 4);
-  if (videos.length === 0) return null;
   const lang = (await getLocale()) as Lang;
+  const videos = latestInLang(await aoe4Videos(), 4, lang === "en" ? "en" : "fr");
+  if (videos.length === 0) return null;
   const [t, tv] = await Promise.all([getTranslations("Aoe4Home"), getTranslations("Aoe4Videos")]);
   return (
     <section>

@@ -1003,7 +1003,7 @@
   },
   "CoinBalance": {
     "locale": "en-US",
-    "label": "{n} 1Coins, {pending} at stake on your predictions. Open predictions"
+    "label": "{n} 1Coins available, {pending} more at stake on your predictions. Open predictions"
   },
   "AccountMenu": {
     "signIn": "Sign in",
@@ -1018,6 +1018,11 @@
     "levels": "My levels"
   },
   "Account": {
+    "groupProfile": "Profile",
+    "groupSecurity": "Sign-in and security",
+    "groupGames": "Game accounts",
+    "groupPrefs": "Preferences and data",
+    "toc": "Page contents",
     "lolStats": "Combined stats of my LoL accounts",
     "otherAccounts": "Other accounts",
     "title": "My account",
@@ -1343,6 +1348,8 @@
     "wowRaidRank": "Raid rankings",
     "wowRaidRankDesc": "Best parses per boss",
     "wowForeverMetaDesc": "Creators' tips",
+    "wowPvpAdvice": "PvP tips",
+    "wowPvpAdviceDesc": "Arena and battlegrounds, by class",
     "wowBuildsDesc": "Talents and gear of the best players",
     "wowMythic": "Mythic+",
     "wowMythicDesc": "Affixes, scores and best keys",
@@ -1878,6 +1885,7 @@
     "helpMeta": "These badges compare your games with the tier list of your level in each queue (1v1, 2v2, 3v3, 4v4, ranked or quick match): Metaslave Killer if you beat S-tier civs more often than you lose to them, Metaslave if you nearly always play an S-tier civ, Exotic if one of your favourite civs is a rare pick, Out Meta if one of them is D-tier. They follow the meta: a patch can move them."
   },
   "Aoe4Tools": {
+    "alsoUseful": "Also useful, in the other tabs:",
     "title": "Tools",
     "encyclopedia": {
       "title": "Encyclopedia",
@@ -2667,8 +2675,8 @@
   },
   "Seo": {
     "home": {
-      "title": "1DIFF · AoE IV, DoW IV, SC2 and HotS game analysis",
-      "description": "Analyze your Age of Empires IV games: score out of 100, MVP, tips. Encyclopedias, tier lists and esports for DoW IV, StarCraft II, HotS. Free, no ads."
+      "title": "1DIFF · AoE IV, StarCraft II, Pokémon and WoW analysis",
+      "description": "Analyze your Age of Empires IV games: score out of 100, MVP, tips. Encyclopedias, tier lists and esports for StarCraft II, Pokémon and WoW. Free, no ads."
     },
     "aoe4": {
       "title": "Age of Empires IV: game analysis and meta",
@@ -2758,6 +2766,10 @@
     "tftPlayer": {
       "title": "{name} · TFT profile",
       "description": "Teamfight Tactics profile of {name}."
+    },
+    "lolGame": {
+      "title": "{name}'s game · LoL",
+      "description": "League of Legends game analysis for {name}."
     },
     "lolPlayer": {
       "title": "{name} · LoL profile",
@@ -3232,6 +3244,11 @@
     "building": "Building"
   },
   "Aoe4Preview": {
+    "shownOfItems": "{shown} of {total}",
+    "showMore": "Show more",
+    "shownOf": "{shown} of {total} games",
+    "mapLink": "Map {map}",
+    "civLink": "{civ} civilization page",
     "unfold": "Unfold the game",
     "fold": "Fold the game",
     "full": "See the full analysis",
@@ -3343,6 +3360,8 @@
     "playersSource": "aoe4world's tournament Elo ranking, refreshed every few hours."
   },
   "Predictions": {
+    "withdraw": "Withdraw my vote",
+    "howTitle": "How it works",
     "league": "League",
     "allLeagues": "All",
     "pokemonHint": "Predict the top-cut matches before they start. As soon as one match of a round has a result, votes for that round close.",
@@ -4720,6 +4739,17 @@
     "esportFollowTierHint": "The specializations most played at the top of keys",
     "creditRaiderio": "Scores and keys:",
     "creditLogs": "Parses:",
+    "pvpFloorLabel": "Minimum rating",
+    "pvpFloorAll": "All",
+    "pvpFloorEmpty": "Nobody at {floor}+ in the sample for this mode.",
+    "pvpWinRate": "{pct}% wins",
+    "pvpHorde": "{pct}% Horde",
+    "pvpFactionTitle": "Share of Horde players in the sample (the rest is Alliance)",
+    "pvpDetail": "See PvP details →",
+    "pvpBackToSheet": "← Back to the sheet",
+    "pvpSheetIntro": "Ratings and results of the current season on {realm}, with where the specialization stands in the tier list.",
+    "pvpSpecStand": "{pct}% of the best players",
+    "pvpSeeTierList": "See the PvP tier list",
     "pvpTierShare": "{pct}% of players",
     "ratingsTitle": "Ratings",
     "ratingMplus": "Mythic+ rating",
@@ -5534,6 +5564,14 @@
     "games": "Games",
     "winRate": "Win rate"
   },
+  "PokemonAdvice": {
+    "title": "What creators say",
+    "note": "Tips read in creator videos of Reg M-D (December 2026): opinions, not 1DIFF measurements. Compare with the numbers on the page.",
+    "build": "Sets",
+    "counter": "Counters",
+    "reflex": "Reflexes and tips",
+    "plan": "Team plans"
+  },
   "CreatorTips": {
     "dayTitle": "Tip of the day",
     "dayNote": "Summary of a creator's video:",
@@ -5579,11 +5617,12 @@
     "raidRankings": "Raid rankings",
     "raidRankingsDesc": "The best parses of each specialization on every boss, from Warcraft Logs.",
     "ahTile": "Auction house",
-    "ahTileDesc": "Prices of the most traded items, per auction house."
+    "ahTileDesc": "Prices of the most traded items, per auction house.",
+    "pvpRetailIntro": "Creators' tips for arena and battlegrounds, sorted by class and specialization."
   },
   "WowAh": {
     "title": "WoW Forever auction house",
-    "intro": "WoW Forever auction house prices, read from Blizzard: the most traded items, the most expensive ones, or one item by its number.",
+    "intro": "WoW Forever auction house prices, read from Blizzard: the most traded items, the most expensive ones, or one item by its name.",
     "unavailable": "Blizzard is not answering for the WoW Forever auction house right now. Try again in a few minutes.",
     "housesDown": "This auction house is empty or unreadable right now.",
     "rulesets": "Rulesets",
@@ -5591,14 +5630,28 @@
     "house": "House {n}",
     "sortTraded": "Most traded",
     "sortValue": "Most expensive",
-    "lookup": "Item number",
+    "lookup": "Item name or number",
     "search": "Search",
     "empty": "No listing for now.",
     "noItem": "This item is not for sale in this auction house.",
     "itemN": "Item #{n}",
     "stock": "{qty} for sale · {listings} listings",
     "median": "median {price}",
-    "note": "Unit prices in gold (g), silver (s) and copper (c), refreshed about every hour. Item names Blizzard does not provide for Forever show as their number."
+    "note": "Unit prices in gold (g), silver (s) and copper (c), refreshed about every hour. Forever has no realms: Blizzard returns the same auction houses for every server type (PvP, normal, roleplay), so there is nothing to choose. There are 5 houses per side, with no city in the data. Search by name goes through WoW Retail's item base: a few names may be missing. Names Blizzard does not provide show as their number.",
+    "houseAlliance": "Alliance",
+    "houseHorde": "Horde",
+    "houseBlackwater": "Blackwater (neutral)",
+    "categories": "Categories",
+    "catAll": "All",
+    "cat_weapon": "Weapons",
+    "cat_armor": "Armor",
+    "cat_consumable": "Consumables",
+    "cat_tradegoods": "Trade goods",
+    "cat_recipe": "Recipes",
+    "cat_container": "Containers",
+    "cat_projectile": "Projectiles",
+    "cat_misc": "Miscellaneous",
+    "catEmpty": "No item of this category among this house's most traded or most expensive."
   },
   "WowRaid": {
     "title": "WoW Forever raid rankings",

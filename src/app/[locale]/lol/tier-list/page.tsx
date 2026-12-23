@@ -49,20 +49,20 @@ async function Table({ lines, pro }: { lines: Line[]; pro: boolean }) {
       <table className="w-full min-w-[36rem] text-sm">
         <thead className="text-left text-xs text-muted-foreground">
           <tr className="border-b border-border">
-            <th className="py-2 pr-2 font-normal">#</th>
+            <th className="py-2 pr-2 font-normal max-sm:hidden">#</th>
             <th className="py-2 pr-2 font-normal">{t("champion")}</th>
             <th className="py-2 pr-2 font-normal">{t("tier")}</th>
             {pro && <th className={th}>{t("presence")}</th>}
             <th className={th}>{t("winRate")}</th>
-            <th className={th}>{t("pickRate")}</th>
-            <th className={th}>{t("banRate")}</th>
-            <th className="py-2 text-right font-normal">{t("games")}</th>
+            <th className={cn(th, "max-sm:hidden")}>{t("pickRate")}</th>
+            <th className={cn(th, "max-sm:hidden")}>{t("banRate")}</th>
+            <th className="py-2 text-right font-normal max-sm:hidden">{t("games")}</th>
           </tr>
         </thead>
         <tbody className="font-mono tabular-nums">
           {lines.map((r, i) => (
             <tr key={r.key} className="border-b border-border/60">
-              <td className="py-2 pr-2 text-muted-foreground">{i + 1}</td>
+              <td className="py-2 pr-2 text-muted-foreground max-sm:hidden">{i + 1}</td>
               <td className="py-2 pr-2 font-sans">
                 {r.champion ? (
                   <Link href={`/lol/champions/${r.champion.id}`} className="flex items-center gap-2 font-medium hover:underline">
@@ -83,9 +83,9 @@ async function Table({ lines, pro }: { lines: Line[]; pro: boolean }) {
               <td className={cn("py-2 pr-2 text-right", r.games === 0 ? "text-muted-foreground" : r.winRate >= 0.5 ? "text-success" : "text-danger")}>
                 {r.games === 0 ? "–" : pct(r.winRate * 100, lang)}
               </td>
-              <td className="py-2 pr-2 text-right">{pct(r.pickRate * 100, lang)}</td>
-              <td className="py-2 pr-2 text-right">{pct(r.banRate * 100, lang)}</td>
-              <td className="py-2 text-right text-muted-foreground">{num(r.games, lang)}</td>
+              <td className="py-2 pr-2 text-right max-sm:hidden">{pct(r.pickRate * 100, lang)}</td>
+              <td className="py-2 pr-2 text-right max-sm:hidden">{pct(r.banRate * 100, lang)}</td>
+              <td className="py-2 text-right text-muted-foreground max-sm:hidden">{num(r.games, lang)}</td>
             </tr>
           ))}
         </tbody>
