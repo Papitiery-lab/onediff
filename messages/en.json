@@ -1315,6 +1315,8 @@
     "wowRaidRank": "Raid rankings",
     "wowRaidRankDesc": "Best parses per boss",
     "wowForeverMetaDesc": "Creators' tips",
+    "wowPvpAdvice": "PvP tips",
+    "wowPvpAdviceDesc": "Arena and battlegrounds, by class",
     "wowBuildsDesc": "Talents and gear of the best players",
     "wowMythic": "Mythic+",
     "wowMythicDesc": "Affixes, scores and best keys",
@@ -4673,6 +4675,12 @@
     "esportFollowTierHint": "The specializations most played at the top of keys",
     "creditRaiderio": "Scores and keys:",
     "creditLogs": "Parses:",
+    "pvpFloorLabel": "Minimum rating",
+    "pvpFloorAll": "All",
+    "pvpFloorEmpty": "Nobody at {floor}+ in the sample for this mode.",
+    "pvpWinRate": "{pct}% wins",
+    "pvpHorde": "{pct}% Horde",
+    "pvpFactionTitle": "Share of Horde players in the sample (the rest is Alliance)",
     "pvpTierShare": "{pct}% of players",
     "ratingsTitle": "Ratings",
     "ratingMplus": "Mythic+ rating",
@@ -5532,7 +5540,8 @@
     "raidRankings": "Raid rankings",
     "raidRankingsDesc": "The best parses of each specialization on every boss, from Warcraft Logs.",
     "ahTile": "Auction house",
-    "ahTileDesc": "Prices of the most traded items, per auction house."
+    "ahTileDesc": "Prices of the most traded items, per auction house.",
+    "pvpRetailIntro": "Creators' tips for arena and battlegrounds, sorted by class and specialization."
   },
   "WowAh": {
     "title": "WoW Forever auction house",

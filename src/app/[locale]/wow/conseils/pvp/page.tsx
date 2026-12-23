@@ -1,0 +1,12 @@
+import { getTranslations } from "next-intl/server";
+import { autoSeo } from "@/core/site/seo";
+import { SavoirTopicList } from "@/games/wow/components/savoir-pages";
+
+export async function generateMetadata() {
+  return autoSeo("/wow/conseils/pvp", (await getTranslations("WowAdvice"))("pvpTitle"));
+}
+
+export default async function Page() {
+  const t = await getTranslations("WowAdvice");
+  return <SavoirTopicList version="retail" topic="pvp" title={t("pvpTitle")} intro={t("pvpRetailIntro")} />;
+}

@@ -82,7 +82,11 @@ export async function PvpBlock({ extras }: { extras: Extras }) {
             <li key={b.label} className="rounded-lg border border-border bg-background/50 px-3 py-2">
               <p className="text-xs text-muted-foreground">{[t(`bracket_${b.kind}` as "bracket_2v2"), b.spec].filter(Boolean).join(" · ")}</p>
               <p className="score text-2xl font-bold">{b.rating}</p>
-              {b.played > 0 && <p className="text-xs text-muted-foreground">{t("record", { won: b.won, played: b.played })}</p>}
+              {b.played > 0 && (
+                <p className="text-xs text-muted-foreground">
+                  {t("record", { won: b.won, played: b.played })} · <span className="score font-semibold">{t("pvpWinRate", { pct: Math.round((b.won / b.played) * 100) })}</span>
+                </p>
+              )}
             </li>
           ))}
         </ul>

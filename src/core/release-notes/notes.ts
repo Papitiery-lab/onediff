@@ -19,6 +19,25 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 
 export const NOTES: ReleaseNote[] = [
   {
+    date: "2026-12-23",
+    title: b("WoW : le JcJ gagne taux de victoire et filtres de cote", "WoW: PvP gets win rates and rating filters"),
+    summary: b(
+      "La tier list JcJ montre le taux de victoire de chaque spécialisation et se filtre par cote.",
+      "The PvP tier list shows each specialization's win rate and can be filtered by rating.",
+    ),
+    groups: [
+      {
+        title: b("World of Warcraft", "World of Warcraft"),
+        items: [
+          b("Taux de victoire et part Horde pour chaque spécialisation, d'après les matchs de la saison.", "Win rate and Horde share for each specialization, from the season's matches."),
+          b("Filtre de cote minimum : toutes, 1800+, 2150+ ou 2400+.", "Minimum rating filter: all, 1800+, 2150+ or 2400+."),
+          b("Fiche personnage : taux de victoire de chaque classement JcJ.", "Character sheet: win rate for each PvP bracket."),
+          b("Nouvelle page Conseils JcJ : 96 conseils de créateurs par classe.", "New PvP tips page: 96 creator tips by class."),
+        ],
+      },
+    ],
+  },
+  {
     date: "2026-12-22",
     title: b("WoW Forever s'ouvre : hôtel des ventes, raids et guides", "WoW Forever opens: auction house, raids and guides"),
     summary: b(

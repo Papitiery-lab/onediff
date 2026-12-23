@@ -3,7 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { EmptyState } from "@/components/common/empty-state";
 import { Link } from "@/i18n/navigation";
 import { PVP_BRACKETS, type PvpBracketId } from "@/games/wow/blizzard";
-import { getPvpSpecUsage, type PvpSpec } from "@/games/wow/pvp";
+import { getPvpSpecUsage, PVP_FLOORS, withFloor, type PvpSpec } from "@/games/wow/pvp";
 import { ClassIcon } from "@/games/wow/components/class-icon";
 
 export const TIER_COLOR: Record<PvpSpec["tier"], string> = { S: "#ff8f1f", A: "#f6b52a", B: "#14c4b4", C: "#3d8bff" };
@@ -29,10 +29,32 @@ export async function BracketTabs({ base, bracket }: { base: string; bracket: Pv
   );
 }
 
-/** The spec tier list of a ladder: S to C, with class and spec icons and the share of the sample playing each. */
-export async function PvpTiers({ bracket }: { bracket: PvpBracketId }) {
-  const [t, data] = await Promise.all([getTranslations("Wow"), getPvpSpecUsage(bracket)]);
-  if (!data) return <EmptyState>{t("pvpDown")}</EmptyState>;
+export const parseFloor = (v: string | string[] | undefined): number => {
+  const n = Number(Array.isArray(v) ? v[0] : v);
+  return (PVP_FLOORS as readonly number[]).includes(n) ? n : 0;
+};
+
+/** Rating floor pills (all, 1800+, 2150+, 2400+): the usage and win rate are recomputed on the players above it. */
+export async function FloorTabs({ base, bracket, floor }: { base: string; bracket: PvpBracketId; floor: number }) {
+  const t = await getTranslations("Wow");
+  return (
+    <nav className="flex flex-wrap items-center gap-2" aria-label={t("pvpFloorLabel")}>
+      <span className="text-sm text-muted-foreground">{t("pvpFloorLabel")}</span>
+      {PVP_FLOORS.map((x) => (
+        <Link key={x} href={`${base}?mode=${bracket}${x ? `&min=${x}` : ""}`} className={`inline-flex min-h-11 items-center rounded-lg border px-3 text-sm font-medium transition ${x === floor ? "border-info bg-info/15 text-foreground" : "border-border bg-card hover:border-info"}`}>
+          {x ? `${x}+` : t("pvpFloorAll")}
+        </Link>
+      ))}
+    </nav>
+  );
+}
+
+/** The spec tier list of a ladder: S to C, with class and spec icons, the share of the sample playing each, win rate and faction split. */
+export async function PvpTiers({ bracket, floor = 0 }: { bracket: PvpBracketId; floor?: number }) {
+  const [t, raw] = await Promise.all([getTranslations("Wow"), getPvpSpecUsage(bracket)]);
+  if (!raw) return <EmptyState>{t("pvpDown")}</EmptyState>;
+  const data = withFloor(raw, floor);
+  if (data.specs.length === 0) return <EmptyState>{t("pvpFloorEmpty", { floor })}</EmptyState>;
   return (
     <div className="space-y-3">
       <p className="text-sm text-muted-foreground">{t("pvpTierBasis", { n: data.players, min: data.minRating })}</p>
@@ -52,6 +74,8 @@ export async function PvpTiers({ bracket }: { bracket: PvpBracketId }) {
                   </Suspense>
                   <span className="font-semibold">{s.spec}</span> <span className="text-muted-foreground">{s.cls}</span>
                   <span className="score ml-1 text-xs text-muted-foreground">{t("pvpTierShare", { pct: Math.round(s.share * 100) })}</span>
+                  {s.winRate !== null && <span className={`score text-xs font-semibold ${s.winRate >= 0.55 ? "text-success" : s.winRate < 0.48 ? "text-danger" : "text-muted-foreground"}`}>{t("pvpWinRate", { pct: Math.round(s.winRate * 100) })}</span>}
+                  {s.horde !== null && <span className="score text-xs text-muted-foreground" title={t("pvpFactionTitle")}>{t("pvpHorde", { pct: Math.round(s.horde * 100) })}</span>}
                 </li>
               ))}
             </ul>

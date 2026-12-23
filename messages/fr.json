@@ -1315,6 +1315,8 @@
     "wowRaidRank": "Classements de raid",
     "wowRaidRankDesc": "Meilleurs parses par boss",
     "wowForeverMetaDesc": "Conseils des créateurs",
+    "wowPvpAdvice": "Conseils JcJ",
+    "wowPvpAdviceDesc": "Arène et champs de bataille, par classe",
     "wowBuildsDesc": "Talents et équipement des meilleurs joueurs",
     "wowMythic": "Mythique+",
     "wowMythicDesc": "Affixes, scores et meilleures clés",
@@ -4673,6 +4675,12 @@
     "esportFollowTierHint": "Les spécialisations les plus jouées en haut des clés",
     "creditRaiderio": "Scores et clés :",
     "creditLogs": "Parses :",
+    "pvpFloorLabel": "Cote minimum",
+    "pvpFloorAll": "Toutes",
+    "pvpFloorEmpty": "Personne à {floor}+ dans l'échantillon pour ce mode.",
+    "pvpWinRate": "{pct} % de victoires",
+    "pvpHorde": "{pct} % Horde",
+    "pvpFactionTitle": "Part de joueurs Horde dans l'échantillon (le reste est Alliance)",
     "pvpTierShare": "{pct} % des joueurs",
     "ratingsTitle": "Cotes",
     "ratingMplus": "Cote Mythique+",
@@ -5532,7 +5540,8 @@
     "raidRankings": "Classements de raid",
     "raidRankingsDesc": "Les meilleurs parses de chaque spécialisation sur chaque boss, d'après Warcraft Logs.",
     "ahTile": "Hôtel des ventes",
-    "ahTileDesc": "Les prix des objets les plus échangés, par hôtel des ventes."
+    "ahTileDesc": "Les prix des objets les plus échangés, par hôtel des ventes.",
+    "pvpRetailIntro": "Les conseils des créateurs pour l'arène et les champs de bataille, classés par classe et par spécialisation."
   },
   "WowAh": {
     "title": "Hôtel des ventes WoW Forever",
