@@ -111,6 +111,30 @@ function Side({ p, games }: { p: Player; games: Game[] }) {
   );
 }
 
+/** Custom games between the two players, kept apart from the ranked head to head. Empty when there is none or the service is silent. */
+async function Trainings({ id, bId, aName, lang }: { id: number; bId: number; aName: string; lang: Lang }) {
+  const [custom, t] = await Promise.all([getCustomGames(id), getTranslations("Aoe4Compare")]);
+  const tr = trainings(custom, id, bId);
+  if (tr.games === 0) return null;
+  return (
+    <section aria-labelledby="entrainements" className="space-y-3">
+      <StatBlock title={t("trainings")} hint={t("trainingsHint", { name: aName })}>
+        <p id="entrainements" className="tabular-nums">
+          <span className="score text-3xl">
+            {tr.wins} – {tr.games - tr.wins}
+          </span>
+          <span className="text-sm text-muted-foreground"> · {t("games", { count: tr.games })}</span>
+        </p>
+      </StatBlock>
+      <ul className="divide-y divide-border rounded-xl border border-border bg-card px-4">
+        {tr.latest.slice(0, 10).map(({ game }) => (
+          <CustomGameRow key={game.id} game={game} id={id} lang={lang} vs="vs" />
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 async function Compare({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<Search> }) {
   const id = Number((await params).id);
   if (!Number.isInteger(id)) notFound();
@@ -179,14 +203,11 @@ async function Compare({ params, searchParams }: { params: Promise<{ id: string 
     );
   }
 
-  const [shared, gamesB, custom] = await Promise.all([
+  const [shared, gamesB] = await Promise.all([
     getPlayerGames(id, { limit: 50, withPlayer: b.profile_id }).catch(() => ({ games: [] as Game[], total_count: 0 })),
     recentGames(b.profile_id),
-    getCustomGames(id),
   ]);
   const h = headToHead(shared.games, id, b.profile_id);
-  // Custom games between the two, kept apart from the ranked head to head above.
-  const tr = trainings(custom, id, b.profile_id);
 
   return (
     <div className="space-y-6">
@@ -237,23 +258,10 @@ async function Compare({ params, searchParams }: { params: Promise<{ id: string 
         </p>
       </section>
 
-      {tr.games > 0 && (
-        <section aria-labelledby="entrainements" className="space-y-3">
-          <StatBlock title={t("trainings")} hint={t("trainingsHint", { name: a.name })}>
-            <p id="entrainements" className="tabular-nums">
-              <span className="score text-3xl">
-                {tr.wins} – {tr.games - tr.wins}
-              </span>
-              <span className="text-sm text-muted-foreground"> · {t("games", { count: tr.games })}</span>
-            </p>
-          </StatBlock>
-          <ul className="divide-y divide-border rounded-xl border border-border bg-card px-4">
-            {tr.latest.slice(0, 10).map(({ game }) => (
-              <CustomGameRow key={game.id} game={game} id={id} lang={lang} vs="vs" />
-            ))}
-          </ul>
-        </section>
-      )}
+      {/* Custom games come from another service: they never hold the page (own Suspense, nothing while they load). */}
+      <Suspense fallback={null}>
+        <Trainings id={id} bId={b.profile_id} aName={a.name} lang={lang} />
+      </Suspense>
 
       <section aria-label={t("sideBySide")} className="grid gap-6 md:grid-cols-2">
         <Side p={a} games={gamesA} />

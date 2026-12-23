@@ -8,16 +8,20 @@ const URL = "https://aoe-api.worldsedgelink.com/community/leaderboard/getRecentM
 /** The block is a bonus under the history: it never holds the page long. */
 const TIMEOUT_MS = 4000;
 
-/** One read per player every few minutes. A failure throws, so it is not kept. */
+/** One read per player every few minutes. A failure is kept too (empty, a few minutes): a silent service must not be asked again on every visit. */
 async function recentCustomGames(profileId: number): Promise<CustomGame[]> {
   "use cache";
   cacheLife("minutes");
-  const res = await fetch(`${URL}${encodeURIComponent(`[${profileId}]`)}`, {
-    headers: { "User-Agent": AOE4WORLD_HEADERS["User-Agent"], Accept: "application/json" },
-    signal: AbortSignal.timeout(TIMEOUT_MS),
-  });
-  if (!res.ok) throw new Error(`relic ${res.status}`);
-  return customGames((await res.json()) as RelicHistory);
+  try {
+    const res = await fetch(`${URL}${encodeURIComponent(`[${profileId}]`)}`, {
+      headers: { "User-Agent": AOE4WORLD_HEADERS["User-Agent"], Accept: "application/json" },
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+    });
+    if (!res.ok) return [];
+    return customGames((await res.json()) as RelicHistory);
+  } catch {
+    return [];
+  }
 }
 
 /**
