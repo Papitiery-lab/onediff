@@ -61,3 +61,37 @@ describe("a card whose texts moved", () => {
   });
 });
 
+describe("the short card of December 2026", () => {
+  const NOW3 = Date.parse("2026-12-23T12:00:00Z");
+  const card = (id: string, rows: { text: string; label?: string }[][]) => ({
+    lockupViewModel: {
+      contentId: id,
+      contentType: "LOCKUP_CONTENT_TYPE_VIDEO",
+      metadata: { lockupMetadataViewModel: { title: { content: "T " + id }, metadata: { contentMetadataViewModel: { metadataRows: rows.map((r) => ({ metadataParts: r.map((p) => ({ text: { content: p.text }, accessibilityLabel: p.label })) })) } } } },
+    },
+  });
+  const html = (cards: unknown[]) => `<script>var ytInitialData = ${JSON.stringify({ grid: cards })};</script>`;
+  it("reads the spoken label, then the short text", () => {
+    const { videos } = parseChannelPage(
+      html([
+        card("a", [[{ text: "13 k", label: "13 mille vues" }, { text: "il y a 19 h", label: "il y a 19 heures" }]]),
+        card("b", [[{ text: "il y a 2 j" }], []]),
+        card("c", [[{ text: "7,2 k" }, { text: "il y a 3 sem." }]]),
+        card("d", [[{ text: "1.2M", label: "1.2 million views" }, { text: "2mo ago", label: "2 months ago" }]]),
+      ]),
+      NOW3,
+    );
+    expect(videos.map((v) => [v.id, v.views, v.published?.slice(0, 13)])).toEqual([
+      ["a", 13000, "2026-12-22T17"],
+      ["b", undefined, "2026-12-21T12"],
+      ["c", 7200, "2026-12-02T12"],
+      ["d", 1200000, new Date(NOW3 - 2 * 2629800000).toISOString().slice(0, 13)],
+    ]);
+  });
+  it("reads short ages", () => {
+    expect(ageToDate("5d ago", NOW3)?.slice(0, 10)).toBe("2026-12-18");
+    expect(ageToDate("il y a 2 m.", NOW3)).toBe(new Date(NOW3 - 2 * 2629800000).toISOString());
+    expect(ageToDate("1y ago", NOW3)?.slice(0, 4)).toBe("2025");
+  });
+});
+
