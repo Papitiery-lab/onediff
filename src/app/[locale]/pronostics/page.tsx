@@ -93,13 +93,19 @@ async function Open({ now, games }: { now: number; games: PredGame[] }) {
   const followed: { game: PredGame; id: string; name: string }[] = [];
   /** Followed tournaments whose matches are all still "to be determined": no vote can open yet. */
   const waiting: string[] = [];
+  /** Followed tournaments with matches between two known sides but no published date: voting stays closed (a vote needs a start time). */
+  const undated: string[] = [];
   await Promise.all(
     games.map(async (game) => {
       if (isCalendarGame(game)) return;
       const ids = await ongoingTournaments(game).catch(() => []);
       const loaded = await Promise.all(ids.map((id) => loadTournament(game, id).catch(() => null)));
       for (const tp of loaded) if (tp) followed.push({ game, id: tp.id, name: tp.name });
-      for (const tp of loaded) if (tp && !tp.matches.some((m) => votingState(m, now) === "open" || m.winner)) waiting.push(tp.name);
+      for (const tp of loaded) {
+        if (!tp || tp.matches.some((m) => votingState(m, now) === "open" || m.winner)) continue;
+        if (tp.matches.some((m) => !m.date && m.opponents[0] && m.opponents[1])) undated.push(tp.name);
+        else waiting.push(tp.name);
+      }
       for (const tp of loaded) if (tp) for (const m of tp.matches) if (votingState(m, now) === "open") open.push({ game, id: tp.id, name: tp.name, m });
     }),
   );
@@ -126,6 +132,7 @@ async function Open({ now, games }: { now: number; games: PredGame[] }) {
           ))}
         </ul>
       )}
+      {undated.length > 0 && <p className="rounded-lg border border-info/40 bg-info/10 p-3 text-sm">{t("undatedNote", { names: undated.join(", ") })}</p>}
       {waiting.length > 0 && <p className="rounded-lg border border-info/40 bg-info/10 p-3 text-sm">{t("waitingNote", { names: waiting.join(", ") })}</p>}
       {followed.length > 0 && (
         <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">

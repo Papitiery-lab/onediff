@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { parseMatchDate, parseTournamentPage } from "./tournament";
+import { parseMatch, parseMatchDate, parseTournamentPage } from "./tournament";
 import { parseTemplate, plain } from "./wikitext";
 
 const wiki = readFileSync(join(__dirname, "__fixtures__/egc-masters-2026-winter.wiki"), "utf8");
@@ -53,6 +53,28 @@ describe("parseTournamentPage (EGC Masters Winter 2026)", () => {
   it("reads the broadcasters", () => {
     expect(t.broadcasts[0]).toMatchObject({ kind: "main", lang: "English" });
     expect(t.broadcasts[0].people.map((p) => p.name)).toContain("Whamen");
+  });
+});
+
+describe("team opponents", () => {
+  const raw = (a: string, b: string) => `{{Match|opponent1=${a}|opponent2=${b}|date=December 19, 2026 - 18:00 {{abbr/UTC}}|bestof=3|winner=1|map1={{Map|winner=1}}}}`;
+  it("keeps both players of a duo and sorts them", () => {
+    const m = parseMatch("M1", raw("{{DuoOpponent|Nuggify|Rh1sky}}", "{{DuoOpponent|Mokomi|Jiglypuf62}}"), null, 1)!;
+    expect(m.opponents).toEqual(["Nuggify + Rh1sky", "Jiglypuf62 + Mokomi"]);
+    expect(m.players).toEqual([["Nuggify", "Rh1sky"], ["Mokomi", "Jiglypuf62"]]);
+  });
+  it("gives the same name whatever the order or the case", () => {
+    const a = parseMatch("M1", raw("{{DuoOpponent|Mokomi|Jiglypuf62}}", "{{DuoOpponent|kiljardi|X}}"), null, 1)!;
+    const b = parseMatch("M2", raw("{{DuoOpponent|jiglypuf62|Mokomi}}", "{{DuoOpponent|X|Kiljardi}}"), null, 1)!;
+    expect(a.opponents[0]!.toLowerCase()).toBe(b.opponents[0]!.toLowerCase());
+    expect(a.opponents[1]!.toLowerCase()).toBe(b.opponents[1]!.toLowerCase());
+  });
+  it("reads trios, quads and the generic template, and still reads a solo player", () => {
+    expect(parseMatch("M", raw("{{TrioOpponent|Myriad|Xevrae|Bjorn}}", "{{QuadOpponent|D|C|B|A}}"), null, 1)!.opponents).toEqual(["Bjorn + Myriad + Xevrae", "A + B + C + D"]);
+    expect(parseMatch("M", raw("{{Opponent|type=team|p1=Zed|p2=Amy}}", "{{SoloOpponent|Solo}}"), null, 1)!.opponents).toEqual(["Amy + Zed", "Solo"]);
+  });
+  it("leaves an empty side as to be decided", () => {
+    expect(parseMatch("M", raw("{{DuoOpponent||}}", "{{TBD}}"), null, 1)!.opponents).toEqual([null, null]);
   });
 });
 
