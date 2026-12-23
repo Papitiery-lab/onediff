@@ -16,6 +16,7 @@ import { getTranslations } from "next-intl/server";
 import { hasPassword } from "@/core/account/credentials";
 import { LevelsSummary } from "./levels-summary";
 import { Suspense } from "react";
+import { ScrollRow } from "@/components/common/scroll-row";
 import { PasswordSignIn, ProfileSecurity } from "./password-forms";
 import { addManualAccount, removeLinkedAccount, removeSignInMethod, sendEmailLink, signOut, unlinkPlatformAccount, addRiotId, togglePublicProfile } from "./actions";
 
@@ -265,14 +266,67 @@ export async function AccountWithDb() {
   const otherPlatforms = a.platforms.filter((x) => x.platform !== "riot");
   const db = await getDb();
   const pw = db ? await hasPassword(db, a.user.id) : false;
+  const groups = [
+    { id: "profil", label: t("groupProfile") },
+    { id: "connexion", label: t("groupSecurity") },
+    { id: "comptes-jeu", label: t("groupGames") },
+    { id: "preferences", label: t("groupPrefs") },
+  ];
   return (
-    <div className="space-y-10">
+    <div className="lg:grid lg:grid-cols-[13rem_1fr] lg:gap-10">
+      {/* Table of contents: sticky under the header on phones (sideways row), a column on the left on desktop. */}
+      <nav aria-label={t("toc")} className="sticky top-12 z-20 -mx-4 mb-6 border-b border-border bg-background/90 px-4 backdrop-blur lg:top-24 lg:mx-0 lg:mb-0 lg:self-start lg:border-0 lg:bg-transparent lg:px-0 lg:backdrop-blur-none">
+        <ScrollRow className="flex gap-1 overflow-x-auto py-2 lg:flex-col lg:overflow-visible lg:py-0">
+          {groups.map((g) => (
+            <a key={g.id} href={`#${g.id}`} className="shrink-0 rounded-lg px-3 py-2 text-sm font-medium whitespace-nowrap text-muted-foreground hover:bg-muted hover:text-foreground">
+              {g.label}
+            </a>
+          ))}
+        </ScrollRow>
+      </nav>
+      <div className="min-w-0 space-y-12">
+      <section id="profil" aria-labelledby="profil-titre" className="scroll-mt-40 space-y-6">
+        <h2 id="profil-titre" className="border-b border-border pb-2 text-2xl font-bold">{t("groupProfile")}</h2>
       <p className="text-muted-foreground">
         {t.rich("signedInAs", { name: a.user.name, b: (chunks) => <span className="font-medium text-foreground">{chunks}</span> })}
       </p>
 
+      <Suspense fallback={<p className="animate-pulse text-sm text-muted-foreground">…</p>}>
+        <LevelsSummary account={a} />
+      </Suspense>
+
+      </section>
+      <section id="connexion" aria-labelledby="connexion-titre" className="scroll-mt-40 space-y-6">
+        <h2 id="connexion-titre" className="border-b border-border pb-2 text-2xl font-bold">{t("groupSecurity")}</h2>
+      <ProfileSecurity username={a.user.username} hasPassword={pw} hasEmail={a.identities.some((i) => i.provider === "email")} />
+
+      <section className="space-y-3">
+        <h3 className="text-xl font-bold">{t("signIn")}</h3>
+        <p className="text-sm text-muted-foreground">{t("signInMethods")}</p>
+        <ul className="divide-y divide-border border-y border-border text-sm">
+          {a.identities.map((i) => (
+            <li key={`${i.provider}:${i.subject}`} data-removable className="flex items-center gap-3 py-2.5">
+              <span className="w-20 font-pixel text-xs uppercase text-muted-foreground">{providers[i.provider]}</span>
+              <span className="flex-1 truncate">{i.label}</span>
+              {a.identities.length > 1 && (
+                <form action={removeSignInMethod}>
+                  <input type="hidden" name="provider" value={i.provider} />
+                  <input type="hidden" name="subject" value={i.subject} />
+                  <RemoveButton label={t("remove", { name: `${providers[i.provider]} ${i.label}` })} done={t("removed", { name: providers[i.provider] })} />
+                </form>
+              )}
+            </li>
+          ))}
+        </ul>
+        <SignInButtons linking />
+        <p className="text-xs text-muted-foreground">{t("steamLinkHint")}</p>
+      </section>
+
+      </section>
+      <section id="comptes-jeu" aria-labelledby="comptes-jeu-titre" className="scroll-mt-40 space-y-6">
+        <h2 id="comptes-jeu-titre" className="border-b border-border pb-2 text-2xl font-bold">{t("groupGames")}</h2>
       <section id="mes-comptes" className="scroll-mt-24 space-y-3">
-        <h2 className="text-2xl font-bold">{t("myAccounts")}</h2>
+        <h3 className="text-xl font-bold">{t("myAccounts")}</h3>
         <Platforms identities={a.identities} mine={a.mine} linked={a.platforms} />
         {mine.length === 0 && a.platforms.length === 0 ? (
           <p className="text-sm text-muted-foreground">{t("noAccounts")}</p>
@@ -324,12 +378,8 @@ export async function AccountWithDb() {
         <p className="text-xs text-muted-foreground">{t("severalHint")}</p>
       </section>
 
-      <Suspense fallback={<p className="animate-pulse text-sm text-muted-foreground">…</p>}>
-        <LevelsSummary account={a} />
-      </Suspense>
-
       <section className="space-y-3">
-        <h2 id="favoris" className="text-2xl font-bold">{t("favorites")}</h2>
+        <h3 id="favoris" className="scroll-mt-40 text-xl font-bold">{t("favorites")}</h3>
         {favorites.length === 0 ? (
           <p className="flex items-center gap-1.5 text-sm text-muted-foreground">
             <Star className="size-4" /> {t("noFavorites")}
@@ -340,35 +390,16 @@ export async function AccountWithDb() {
         <AddProfile type="favori" placeholder={t("favoritePlaceholder")} />
       </section>
 
-      <ProfileSecurity username={a.user.username} hasPassword={pw} hasEmail={a.identities.some((i) => i.provider === "email")} />
-
-      <section className="space-y-3">
-        <h2 className="text-2xl font-bold">{t("signIn")}</h2>
-        <p className="text-sm text-muted-foreground">{t("signInMethods")}</p>
-        <ul className="divide-y divide-border border-y border-border text-sm">
-          {a.identities.map((i) => (
-            <li key={`${i.provider}:${i.subject}`} data-removable className="flex items-center gap-3 py-2.5">
-              <span className="w-20 font-pixel text-xs uppercase text-muted-foreground">{providers[i.provider]}</span>
-              <span className="flex-1 truncate">{i.label}</span>
-              {a.identities.length > 1 && (
-                <form action={removeSignInMethod}>
-                  <input type="hidden" name="provider" value={i.provider} />
-                  <input type="hidden" name="subject" value={i.subject} />
-                  <RemoveButton label={t("remove", { name: `${providers[i.provider]} ${i.label}` })} done={t("removed", { name: providers[i.provider] })} />
-                </form>
-              )}
-            </li>
-          ))}
-        </ul>
-        <SignInButtons linking />
-        <p className="text-xs text-muted-foreground">{t("steamLinkHint")}</p>
       </section>
-
+      <section id="preferences" aria-labelledby="preferences-titre" className="scroll-mt-40 space-y-6">
+        <h2 id="preferences-titre" className="border-b border-border pb-2 text-2xl font-bold">{t("groupPrefs")}</h2>
       <form action={signOut}>
         <button className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
           <LogOut className="size-4" /> {t("signOut")}
         </button>
       </form>
+      </section>
+      </div>
     </div>
   );
 }

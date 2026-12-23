@@ -46,8 +46,12 @@ export interface BuildOrder {
   views: number;
   likes?: number;
   score: number;
+  /** When aoe4guides received it (builds written on 1DIFF carry none). */
+  timeCreated?: { _seconds: number };
   ageTimings?: { feudal?: AgeTiming; castle?: AgeTiming; imperial?: AgeTiming };
   steps: BuildSection[];
+  /** A build of the 1DIFF editor started from another build: the build it copies, named on its page. */
+  remixOf?: { id: string; title: string; author?: string };
   /** Written on 1DIFF from a creator's video (local-builds.ts), not an aoe4guides build. */
   local?: true;
 }

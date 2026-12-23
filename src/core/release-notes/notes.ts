@@ -27,6 +27,28 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("Menus plus courts", "Shorter menus"),
+        items: [
+          b("AoE IV : Apprendre passe à 5 entrées (Vidéos réunit les chaînes et les parties à regarder, l'arbre des technologies est dans l'Encyclopédie, les meilleures parties sont dans Compétition) et Mon profil à 5 (Badges et Historique de classement sont des onglets de Progression).", "AoE IV: Learn drops to 5 entries (Videos merges the channels and the games to watch, the tech tree lives in the Encyclopedia, best games sit in Competition) and My profile to 5 (Badges and Rank history are tabs of Progress)."),
+          b("Téléphone : la barre du bas garde 5 places au plus, les autres onglets s'ouvrent derrière « Plus ».", "Phones: the bottom bar keeps five slots at most, other tabs open behind \"More\"."),
+          b("Grand écran : un seul sélecteur de jeux, la colonne de gauche ; le bouton « Jeux » reste en dessous.", "Large screens: a single game selector, the left column; the \"Games\" button stays below that width."),
+          b("Compétition : les pronostics s'ouvrent déjà filtrés sur le jeu.", "Competition: predictions open already filtered on the game."),
+          b("WoW Forever : l'hôtel des ventes passe d'Apprendre à un onglet Outils.", "WoW Forever: the auction house moves from Learn to a Tools tab."),
+          b("Une étiquette « Nouveau » pendant deux semaines sur les entrées de menu et les cartes récentes (un simple point sur téléphone).", "A \"New\" tag for two weeks on recent menu entries and cards (a simple dot on phones)."),
+        ],
+      },
+      {
+        title: b("Recette du 23 décembre", "December 23 review fixes"),
+        items: [
+          b("Pronostics : les étapes se replient après ton premier vote, un bouton « Retirer mon vote » est visible, et le solde de l'en-tête montre ce qui est disponible.", "Predictions: the steps fold after your first vote, a visible \"Withdraw my vote\" button, and the header balance shows what is available."),
+          b("Mon compte : un sommaire et quatre groupes (Profil, Connexion et sécurité, Comptes de jeu, Préférences et données).", "My account: a table of contents and four groups (Profile, Sign-in and security, Game accounts, Preferences and data)."),
+          b("WoW en français : noms de classes traduits et royaumes avec une majuscule.", "WoW in French: class names translated and realm names capitalised."),
+          b("Accueil : titre sans DoW IV, SC2, HotS ; dernières vidéos AoE IV dans la langue de la page.", "Home: title without DoW IV, SC2, HotS; latest AoE IV videos in the page's language."),
+          b("Pages plus légères : conseils, simulateur et notes de version s'affichent par tranches ; tier list Mythique+ plus rapide.", "Lighter pages: tips, simulator and release notes load in slices; faster Mythic+ tier list."),
+          b("Mobile : tier list LoL lisible, âges du simulateur entiers, zones tactiles de 40 px sur les accueils.", "Mobile: readable LoL tier list, whole age names in the simulator, 40 px touch targets on the homes."),
+        ],
+      },
+      {
         title: b("Pokémon Champions", "Pokémon Champions"),
         items: [
           b("Fiche d'un Pokémon : 196 conseils de créateurs (doubles, décembre 2026), avec le lien vers la vidéo.", "Pokémon page: 196 creator tips (doubles, December 2026), with a link to the video."),
@@ -42,6 +64,22 @@ export const NOTES: ReleaseNote[] = [
       "The meta shows the Pokémon actually brought to battle, and the builder tests your team against the most played.",
     ),
     groups: [
+      {
+        title: b("WoW", "WoW"),
+        items: [
+          b("Tier list JcJ : le filtre de cote ne propose que des paliers qui changent vraiment la liste.", "PvP tier list: the rating filter only offers floors that really change the list."),
+          b("Hôtel des ventes Forever : les catégories (armes, armures, recettes, sacs) fouillent plus d'objets, et les objets sans fiche Forever affichent leur nom.", "Forever auction house: categories (weapons, armor, recipes, bags) search more items, and items without a Forever entry show their name."),
+        ],
+      },
+      {
+        title: b("WoW Forever", "WoW Forever"),
+        items: [
+          b("Seules les 9 classes de Forever apparaissent, avec leurs vraies spécialisations (Combat chez le voleur, Maîtrise des bêtes chez le chasseur).", "Only Forever's 9 classes show, with their real specializations (Combat for the rogue, Beast Mastery for the hunter)."),
+          b("Recherche : nom puis espace, plus de choix EU/US, texte adapté quand on cherche une guilde.", "Search: name then space, no more EU/US choice, text adapted when looking for a guild."),
+          b("Fiche personnage : la guilde est cliquable, 6 emplacements à gauche et à droite, armes et bijoux dessous.", "Character sheet: the guild is clickable, 6 slots on each side, weapons and trinkets below."),
+          b("Classements de raid : icône de classe et lien vers la recherche de chaque joueur.", "Raid rankings: class icon and a link to each player's search."),
+        ],
+      },
       {
         title: b("WoW Forever", "WoW Forever"),
         items: [
@@ -195,6 +233,14 @@ export const NOTES: ReleaseNote[] = [
       {
         title: b("Age of Empires IV", "Age of Empires IV"),
         items: [
+          b("Dernières sorties vidéo : toutes les chaînes suivies y passent à tour de rôle, une chaîne ne prend plus toute la rangée, et une chaîne que YouTube refuse un moment garde ses dernières vidéos (valable pour tous les jeux).", "Latest videos: every followed channel takes its turn, one channel no longer fills the row, and a channel YouTube refuses for a while keeps its last videos (true for every game)."),
+          b("La tier list de l'accueil suit ton classement : le mode où tu es classé (en équipe si tu n'as pas de rang solo) et ta ligue, avec son logo.", "The home tier list follows your rank: the mode where you are ranked (team when you have no solo rank) and your league, with its logo."),
+          b("Les builds ont leur propre menu : tous les builds, l'éditeur et tes favoris.", "Builds have their own menu: all builds, the editor and your favourites."),
+          b("Favoris : un cœur sur un build le garde sur ton compte, et tes favoris passent en tête des builds de l'overlay. Tu peux ramener ceux d'aoe4guides en collant leurs liens.", "Favourites: a heart on a build keeps it on your account, and your favourites come first among the overlay's builds. You can bring those of aoe4guides by pasting their links."),
+          b("Éditeur de builds refait : une ligne par étape, ajout d'une étape en un clic ou avec Alt+Entrée, images du jeu à insérer, import et export de fichiers d'overlay, et copie d'un build existant pour le modifier.", "Build editor redone: one line per step, a step added in one click or with Alt+Enter, game pictures to insert, import and export of overlay files, and a copy of an existing build to edit."),
+          b("Page d'un build : courbe des villageois par ressource avec les passages d'âge, envoi vers ton téléphone, et tri de la liste par recommandés, plus vus ou nouveautés.", "Build page: villagers per resource curve with the age ups, send to your phone, and the list sorted by recommended, most viewed or newest."),
+          b("Créateur de tournoi (menu Outils) : élimination simple ou double, poules puis arbre, rondes suisses ou toutes rondes, en 1v1, 2v2 ou 3v3. Les joueurs s'inscrivent avec le lien, chaque match ouvre sa room de draft, et le score de la room remplit l'arbre tout seul.", "Tournament maker (Tools menu): single or double elimination, groups then bracket, Swiss rounds or round robin, in 1v1, 2v2 or 3v3. Players register with the link, each match opens its draft room, and the room's score fills the bracket by itself."),
+          b("Draft : l'hôte choisit le nombre de civilisations bannies par joueur, de 0 à 4.", "Draft: the host chooses how many civilizations each player bans, from 0 to 4."),
           b("Badges : un onglet « Badges » sur chaque profil (et dans Mon profil) réunit tous les badges du joueur. Nouveau badge de style « Setup & Strike » pour ceux qui s'installent puis frappent, et Exotique se gagne maintenant avec une civ choisie par moins de 3 % des joueurs.", "Badges: a “Badges” tab on every profile (and in My profile) gathers all of the player's badges. New style badge “Setup & Strike” for those who set up then strike, and Exotic is now earned with a civ picked by fewer than 3% of players."),
           b("Éditeur de builds (menu Apprendre) : écris ton build order étape par étape, ouvre-le avec le minuteur comme les autres builds, suis-le dans l'overlay en partie (il passe en tête pour sa civilisation) et partage-le par son lien.", "Build editor (Learn menu): write your build order step by step, open it with the timer like any other build, follow it in the in-game overlay (it comes first for its civilization) and share it by its link."),
           b("Parcours par niveau (menu Apprendre) : débutant, intermédiaire et confirmé, six étapes chacun avec les bons conseils de la base 1DIFF et l'outil pour s'entraîner.", "Paths by level (Learn menu): beginner, intermediate and advanced, six steps each with the right tips from the 1DIFF base and the tool to practise."),

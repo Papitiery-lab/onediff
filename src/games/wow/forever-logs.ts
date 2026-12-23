@@ -1,6 +1,7 @@
 import { cacheLife } from "next/cache";
 import { wfetch } from "@/games/wow/http";
 import { hasWclKey } from "@/games/wow/wcl";
+import { wclSpecName } from "@/games/wow/forever-classes";
 
 // Warcraft Logs for WoW Forever lives on its own host. Same API v2 (GraphQL) and the same client credentials, if the
 // site exposes the API there: every call is defensive and returns null when it does not (pages then link to the site).
@@ -72,7 +73,7 @@ export async function getForeverTop(encounter: number, className: string, specNa
   const safe = (s: string) => s.replace(/[^A-Za-z0-9_ -]/g, "");
   try {
     const d = await gql<{ worldData: { encounter: { characterRankings: unknown } } }>(
-      `{ worldData { encounter(id: ${Math.trunc(encounter)}) { characterRankings(className: "${safe(className)}", specName: "${safe(specName)}", metric: ${metric}) } } }`,
+      `{ worldData { encounter(id: ${Math.trunc(encounter)}) { characterRankings(className: "${safe(className)}", specName: "${safe(wclSpecName(specName))}", metric: ${metric}) } } }`,
     );
     const r = (d.worldData.encounter.characterRankings as { rankings?: { name?: string; amount?: number; guild?: { name?: string }; server?: { name?: string }; bracketData?: number }[] } | null)?.rankings ?? [];
     cacheLife({ stale: 600, revalidate: 6 * 3600, expire: 24 * 3600 });

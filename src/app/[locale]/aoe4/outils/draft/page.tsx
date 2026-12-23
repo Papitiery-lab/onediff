@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { pageTitle } from "@/i18n/page-title";
 import { Link } from "@/i18n/navigation";
 import { currentUser } from "@/core/account/current";
-import { FORMATS, TEAM_SIZES } from "@/games/aoe4/draft/engine";
+import { CIV_BAN_CHOICES, FORMATS, TEAM_SIZES } from "@/games/aoe4/draft/engine";
 import { DraftMapPicker, type MapPickerLabels } from "@/games/aoe4/components/draft-map-picker";
 import { draftMaps, rankedMaps } from "@/games/aoe4/draft/pools";
 import { ownDraftProfiles } from "@/games/aoe4/draft/profiles";
@@ -96,6 +96,22 @@ async function Create({ error }: { error: Promise<string | undefined> }) {
               </label>
             ))}
           </div>
+        </fieldset>
+        <fieldset className="space-y-2">
+          <legend className="text-sm font-semibold">{t("civBansChoice")}</legend>
+          <div className="flex flex-wrap gap-2">
+            <label className={chip}>
+              <input type="radio" name="civBans" value="auto" defaultChecked className="sr-only" />
+              {t("civBansAuto")}
+            </label>
+            {CIV_BAN_CHOICES.map((n) => (
+              <label key={n} className={chip}>
+                <input type="radio" name="civBans" value={n} className="sr-only" />
+                {n}
+              </label>
+            ))}
+          </div>
+          <p className="text-xs text-muted-foreground">{t("civBansHint")}</p>
         </fieldset>
         <fieldset className="space-y-2">
           <legend className="text-sm font-semibold">{t("timer")}</legend>

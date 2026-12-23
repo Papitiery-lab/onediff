@@ -63,7 +63,7 @@ export const cleanTournament = (name: string | null | undefined) => name?.replac
 export async function createRoom(
   db: Db,
   hostId: string,
-  opts: { format: Format; timer: number; mapPool: string[]; civPool: string[]; teamSize?: TeamSize; teamName?: string | null; tournament?: string | null; profile?: number | null },
+  opts: { format: Format; timer: number; mapPool: string[]; civPool: string[]; teamSize?: TeamSize; civBans?: number | null; teamName?: string | null; tournament?: string | null; profile?: number | null },
 ): Promise<string> {
   const state = createDraft(opts);
   // Unfinished rooms are kept 30 days after their last move (cleaned here, at no extra cost the rest of the time). Finished

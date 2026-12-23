@@ -1,6 +1,7 @@
 import { randomBytes } from "node:crypto";
 import type { Db } from "@/core/db";
 import { isCivCode } from "@/games/aoe4/aoe4guides/civs";
+import { ICON_PATH, iconUrl } from "@/games/aoe4/aoe4guides/hosts";
 import type { BuildOrder, BuildSection } from "@/games/aoe4/aoe4guides/types";
 
 /**
@@ -20,7 +21,15 @@ export const STRATEGIES = ["Rush", "Timing Attack", "Fast Castle", "Boom"] as co
 
 /** One line of the editor: an age, a time, where villagers work, what to do. */
 export type DraftStep = { age: number; time: string; villagers: string; food: string; wood: string; gold: string; stone: string; text: string };
-export type BuildDraft = { title: string; civ: string; strategy: string; description: string; video: string; steps: DraftStep[] };
+export type BuildDraft = {
+  title: string; civ: string; strategy: string; description: string; video: string; steps: DraftStep[];
+  /** Pictures used in the steps: a step writes `{Name}`, this gives the picture of that name (a path under data.aoe4world's images). */
+  icons?: Record<string, string>;
+  /** The build this one was copied from, named on its page (aoe4guides asked for the source to be cited). */
+  remixOf?: { id: string; title: string; author?: string };
+};
+export const MAX_ICONS = 80;
+const BUILD_ID = /^[A-Za-z0-9_-]{6,40}$/;
 
 const clean = (v: unknown, max: number) => String(v ?? "").replace(/\s+/g, " ").trim().slice(0, max);
 const lines = (v: unknown, max: number) => String(v ?? "").replace(/\r/g, "").replace(/[ \t]+/g, " ").replace(/\n{3,}/g, "\n\n").trim().slice(0, max);
@@ -52,12 +61,31 @@ export function sanitizeDraft(raw: unknown): BuildDraft | null {
   }).filter((s) => s.text || s.villagers || s.time);
   if (!title || !isCivCode(civ) || !steps.length) return null;
   const strategy = (STRATEGIES as readonly string[]).includes(String(r.strategy)) ? String(r.strategy) : "";
-  return { title, civ, strategy, description: lines(r.description, 600), video: video(r.video), steps };
+  // Only the pictures a step really names are kept.
+  const text = steps.map((x) => x.text).join("\n");
+  const icons: Record<string, string> = {};
+  for (const [name, path] of Object.entries((r.icons ?? {}) as Record<string, unknown>).slice(0, 400)) {
+    if (Object.keys(icons).length >= MAX_ICONS) break;
+    if (/^[^{}<>\n]{1,60}$/.test(name) && typeof path === "string" && ICON_PATH.test(path) && text.includes(`{${name}}`)) icons[name] = path;
+  }
+  const from = (r.remixOf ?? null) as Record<string, unknown> | null;
+  const remixOf = from && BUILD_ID.test(String(from.id)) && clean(from.title, 120)
+    ? { id: String(from.id), title: clean(from.title, 120), ...(clean(from.author, 60) ? { author: clean(from.author, 60) } : {}) }
+    : undefined;
+  return {
+    title, civ, strategy, description: lines(r.description, 600), video: video(r.video), steps,
+    ...(Object.keys(icons).length ? { icons } : {}), ...(remixOf ? { remixOf } : {}),
+  };
 }
 
 // The build page reads descriptions as author HTML (text, <br>, aoe4guides icons): the player's text goes in as plain text.
-const toHtml = (text: string) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\n/g, "<br>");
-const fromHtml = (html = "") => html.replace(/<br>/g, "\n").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+const esc = (text: string) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+// `{Name}` becomes the picture of that name when the build holds one (its name stays as the picture's title, which the timer and the overlay read).
+const toHtml = (text: string, icons: Record<string, string> = {}) =>
+  esc(text).replace(/\n/g, "<br>").replace(/\{([^{}<>]{1,80})\}/g, (m, name: string) => {
+    const path = icons[name.replace(/&quot;/g, '"').replace(/&amp;/g, "&")];
+    return path ? `<img src="${iconUrl(path)}" title="${name}">` : m;
+  });
 const seconds = (t: string) => {
   const [m, s] = t.split(":").map(Number);
   return m * 60 + s;
@@ -69,7 +97,7 @@ export function toBuild(id: string, d: BuildDraft, author: { id: string; name: s
   for (const s of d.steps) {
     let last = sections.at(-1);
     if (!last || last.age !== s.age) sections.push((last = { type: "age", age: s.age, steps: [] }));
-    last.steps.push({ time: s.time, villagers: s.villagers, food: s.food, wood: s.wood, gold: s.gold, stone: s.stone, description: toHtml(s.text) });
+    last.steps.push({ time: s.time, villagers: s.villagers, food: s.food, wood: s.wood, gold: s.gold, stone: s.stone, description: toHtml(s.text, d.icons) });
   }
   const reached = (age: number) => {
     const first = d.steps.find((s) => s.age === age && s.time);
@@ -78,18 +106,8 @@ export function toBuild(id: string, d: BuildDraft, author: { id: string; name: s
   const ageTimings = { feudal: reached(2), castle: reached(3), imperial: reached(4) };
   return {
     id, title: d.title, description: d.description, civ: d.civ, strategy: d.strategy || undefined, video: d.video || undefined,
-    author: author.name, authorUid: author.id, views: 0, score: 0, steps: sections,
+    author: author.name, authorUid: author.id, views: 0, score: 0, steps: sections, ...(d.remixOf ? { remixOf: d.remixOf } : {}),
     ...(ageTimings.feudal || ageTimings.castle || ageTimings.imperial ? { ageTimings } : {}),
-  };
-}
-
-/** A saved build back as editor lines. */
-export function toDraft(b: BuildOrder): BuildDraft {
-  return {
-    title: b.title, civ: b.civ ?? "", strategy: b.strategy ?? "", description: b.description ?? "", video: b.video ?? "",
-    steps: b.steps.flatMap((sec) => sec.steps.map((s) => ({
-      age: sec.age ?? 1, time: s.time ?? "", villagers: s.villagers ?? "", food: s.food ?? "", wood: s.wood ?? "", gold: s.gold ?? "", stone: s.stone ?? "", text: fromHtml(s.description),
-    }))),
   };
 }
 
@@ -133,7 +151,6 @@ export async function myUserBuilds(db: Db, userId: string): Promise<{ id: string
   return rows.map((r) => ({ id: r.id, title: r.title, civ: r.civ, updatedAt: String(r.updated_at) }));
 }
 
-/** The draft of one of the player's own builds, to edit it. */
 /** The player's own builds for one civilization, newest first, in the shape every build reader takes (the overlay). */
 export async function myBuildsFor(db: Db, userId: string, civ: string): Promise<BuildOrder[]> {
   const rows = await db.query<{ id: string }>(`SELECT id FROM user_builds WHERE user_id = $1 AND civ = $2 ORDER BY updated_at DESC LIMIT $3`, [userId, civ, MAX_BUILDS]);
@@ -141,6 +158,15 @@ export async function myBuildsFor(db: Db, userId: string, civ: string): Promise<
   return builds.filter((b): b is BuildOrder => b !== null);
 }
 
+/** The editor lines of any build of the editor, to start a copy from it (a build is public to whoever has its link). */
+export async function publicDraft(db: Db, id: string): Promise<BuildDraft | null> {
+  if (!isUserBuildId(id)) return null;
+  const rows = await db.query<Row>(`SELECT id, user_id, '' AS author, data, updated_at FROM user_builds WHERE id = $1`, [id]);
+  // The copy names the build it comes from, not that build's own source.
+  return rows[0] ? { ...draftOf(rows[0]), remixOf: undefined } : null;
+}
+
+/** The draft of one of the player's own builds, to edit it. */
 export async function myDraft(db: Db, userId: string, id: string): Promise<BuildDraft | null> {
   if (!isUserBuildId(id)) return null;
   const rows = await db.query<Row>(`SELECT id, user_id, '' AS author, data, updated_at FROM user_builds WHERE id = $1 AND user_id = $2`, [id, userId]);

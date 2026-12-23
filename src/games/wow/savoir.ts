@@ -1,5 +1,6 @@
 import INDEX from "./data/savoir/index.json";
 import { CLASSES, classFromSlug, classSlug, specSlug } from "./classes";
+import { FOREVER_CLASSES } from "./forever-classes";
 
 /** What creators teach in their videos, sorted by version, class and specialization (built by scripts/wow-savoir.mjs). Opinions with a link to the video, never measures; no creator names. */
 export type SavoirKind = "build" | "plan" | "counter" | "reflex" | "tip";
@@ -32,7 +33,7 @@ export const savoirCount = (version: SavoirVersion, cls: string | null) => COUNT
 /** The tips of one class (or the general ones), loaded on demand: one small file per version and class. */
 export async function loadSavoir(version: SavoirVersion, cls: string | null): Promise<SavoirEntry[]> {
   const name = cls ? classSlug(cls) : "general";
-  if (cls && !CLASSES.includes(cls)) return [];
+  if (cls && !(version === "forever" ? FOREVER_CLASSES : CLASSES).includes(cls)) return [];
   if (!COUNTS[`${version}-${name}`]) return [];
   const mod = (await import(`./data/savoir/${version}-${name}.json`)) as { default: SavoirEntry[] };
   return mod.default;
@@ -44,7 +45,7 @@ export type SavoirTopic = "leveling" | "pvp" | "raid" | "dungeon" | "economy";
 
 /** Every tip of a version about one topic, across classes (the specialization is kept: "Warrior · Fury"). Few files, read on the server. */
 export async function loadTopic(version: SavoirVersion, topic: SavoirTopic): Promise<(SavoirEntry & { cls: string | null })[]> {
-  const files: (string | null)[] = [null, ...CLASSES];
+  const files: (string | null)[] = [null, ...(version === "forever" ? FOREVER_CLASSES : CLASSES)];
   const lists = await Promise.all(files.map(async (c) => (await loadSavoir(version, c)).map((e) => ({ ...e, cls: c }))));
   return lists.flat().filter((e) => e.g?.includes(topic));
 }
