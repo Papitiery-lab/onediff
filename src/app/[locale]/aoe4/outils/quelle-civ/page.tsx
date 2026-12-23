@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { PageBand } from "@/components/common/page-band";
 import { getLocale, getTranslations } from "next-intl/server";
 import { useTranslations } from "next-intl";
 import { pageTitle } from "@/i18n/page-title";
@@ -46,7 +47,7 @@ export default function CivMatchPage() {
   const t = useTranslations("Aoe4CivMatch");
   return (
     <section className="mx-auto max-w-3xl space-y-5">
-      <h1 className="text-4xl font-semibold tracking-tight">{t("title")}</h1>
+      <PageBand tone="aoe4" title={t("title")} />
       <p className="text-muted-foreground">{t("lead")}</p>
       <Suspense fallback={<div className="h-[40rem] animate-pulse rounded-xl bg-muted/30" aria-hidden />}>
         <Quiz />

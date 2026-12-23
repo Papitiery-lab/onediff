@@ -1,4 +1,5 @@
 import { LocalCombobox } from "@/components/common/local-combobox";
+import { PageBand } from "@/components/common/page-band";
 import { autoSeo } from "@/core/site/seo";
 import { mapName } from "@/games/aoe4/maps/maps";
 import { Suspense } from "react";
@@ -174,7 +175,7 @@ export default async function TeamsPage({ searchParams }: PageProps<"/[locale]/a
   const t = await getTranslations("Aoe4Teams");
   return (
     <section className="space-y-6">
-      <h1 className="text-4xl font-semibold tracking-tight">{t("title")}</h1>
+      <PageBand tone="aoe4" title={t("title")} />
       <Suspense fallback={<div className="h-64 animate-pulse rounded-xl bg-muted" />}>
         <Teams searchParams={searchParams as Promise<Search>} />
       </Suspense>

@@ -796,6 +796,27 @@ main h1.text-center:not(.no-bar)::after {
   }
 }
 
+/* Lot D: one h2 bar, the page band halo and the segmented control accent. */
+.section-bar {
+  display: inline-block;
+  width: 22px;
+  height: 6px;
+  flex: none;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--brand) 0 34%, var(--mustard, #f6b52a) 34% 67%, var(--pink) 67% 100%);
+}
+.page-band {
+  --band-accent: var(--game-aoe4);
+  background: radial-gradient(120% 140% at 0% 0%, color-mix(in oklab, var(--band-accent) 18%, transparent), transparent 62%);
+}
+.page-band[data-band="lol"] { --band-accent: var(--game-lol); }
+.page-band[data-band="pkm"] { --band-accent: var(--game-pkm); }
+.page-band[data-band="wow"] { --band-accent: var(--game-wow); }
+.page-band[data-band="forever"] { --band-accent: var(--success); }
+.page-band .band-tile {
+  box-shadow: 3px 3px 0 var(--mustard, #f6b52a);
+}
+
 /* "Voir la vidéo" links: a 40 px target on every touch screen (up to 1024 px), compact above. */
 @utility video-link {
   display: inline-flex;

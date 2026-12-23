@@ -1,4 +1,5 @@
 import { mapName } from "@/games/aoe4/maps/maps";
+import { PageBand } from "@/components/common/page-band";
 import { pageTitle } from "@/i18n/page-title";
 import { Link } from "@/i18n/navigation";
 import { Suspense } from "react";
@@ -134,7 +135,7 @@ export default function BestGamesPage() {
   const t = useTranslations("Aoe4BestGames");
   return (
     <section className="space-y-5">
-      <h1 className="text-4xl font-semibold tracking-tight">{t("bestGames")}</h1>
+      <PageBand tone="aoe4" title={t("bestGames")} />
       <Suspense fallback={<p className="animate-pulse text-muted-foreground">{t("loadingGames")}</p>}>
         <Content />
       </Suspense>

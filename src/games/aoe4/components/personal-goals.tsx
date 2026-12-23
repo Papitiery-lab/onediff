@@ -1,3 +1,4 @@
+import { FoldSection } from "@/components/common/fold-section";
 import { getLocale, getTranslations } from "next-intl/server";
 import { io } from "next/cache";
 import { Target, Trash2 } from "lucide-react";
@@ -63,10 +64,7 @@ export async function PersonalGoalsBody({ goals, progress, back, status }: { goa
   const civs = [...CIV_IDS].sort((a, b) => civLabel(a, lang).localeCompare(civLabel(b, lang), lang));
 
   return (
-    <section id="objectifs-perso" className="scroll-mt-24 space-y-3">
-      <h2 className="no-pixel flex items-center gap-2 text-lg font-semibold">
-        <Target className="size-5 text-brand-text" /> {t("title")}
-      </h2>
+    <FoldSection id="objectifs-perso" title={<span className="inline-flex items-center gap-2"><Target className="size-5 text-brand-text" /> {t("title")}</span>}>
       <p className="text-sm text-muted-foreground">{t("lead")}</p>
       {status === "erreur" && <p className="text-sm text-danger">{t("invalid")}</p>}
       {status === "max" && <p className="text-sm text-danger">{t("tooMany", { max: GOALS_MAX })}</p>}
@@ -160,6 +158,6 @@ export async function PersonalGoalsBody({ goals, progress, back, status }: { goa
           </button>
         </form>
       )}
-    </section>
+    </FoldSection>
   );
 }

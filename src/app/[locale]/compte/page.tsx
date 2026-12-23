@@ -169,7 +169,7 @@ async function Account({ searchParams }: { searchParams: Promise<Search> }) {
           </section>
 
           <form action={signOut}>
-            <button className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
+            <button className="inline-flex min-h-10 items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
               <LogOut className="size-4" /> {t("signOutForget")}
             </button>
           </form>

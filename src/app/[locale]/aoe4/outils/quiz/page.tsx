@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { PageBand } from "@/components/common/page-band";
 import { connection } from "next/server";
 import { getLocale, getTranslations } from "next-intl/server";
 import { useTranslations } from "next-intl";
@@ -72,7 +73,7 @@ export default function QuizPage() {
   const t = useTranslations("Aoe4Quiz");
   return (
     <section className="space-y-5">
-      <h1 className="text-4xl font-semibold tracking-tight">{t("title")}</h1>
+      <PageBand tone="aoe4" title={t("title")} />
       <p className="max-w-2xl text-muted-foreground">{t("lead")}</p>
       <Suspense fallback={<div className="h-72 animate-pulse rounded-xl bg-muted/30" aria-hidden />}>
         <Game />

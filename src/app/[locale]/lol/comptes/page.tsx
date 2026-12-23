@@ -1,4 +1,5 @@
 import { getLocale, getTranslations } from "next-intl/server";
+import { PageBand } from "@/components/common/page-band";
 import { Suspense } from "react";
 import { currentUser } from "@/core/account/current";
 import { num, type Lang } from "@/i18n/format";
@@ -149,7 +150,7 @@ export default async function LolAccounts() {
   const t = await getTranslations("LolAccounts");
   return (
     <section className="space-y-6">
-      <h1 className="text-4xl font-semibold tracking-tight">{t("title")}</h1>
+      <PageBand tone="lol" title={t("title")} />
       <Suspense fallback={<p className="animate-pulse text-muted-foreground">{t("loading")}</p>}>
         <Cumul />
       </Suspense>

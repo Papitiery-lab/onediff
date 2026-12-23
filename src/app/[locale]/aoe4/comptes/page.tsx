@@ -1,4 +1,5 @@
 import { mapName } from "@/games/aoe4/maps/maps";
+import { PageBand } from "@/components/common/page-band";
 import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -306,7 +307,7 @@ export default async function AccountsPage({ searchParams }: PageProps<"/[locale
   const t = await getTranslations("Aoe4Accounts");
   return (
     <section className="space-y-6">
-      <h1 className="text-4xl font-semibold tracking-tight">{t("title")}</h1>
+      <PageBand tone="aoe4" title={t("title")} />
       <Suspense fallback={<p className="animate-pulse text-muted-foreground">{t("loading")}</p>}>
         <Accounts searchParams={searchParams as Promise<Search>} />
       </Suspense>
