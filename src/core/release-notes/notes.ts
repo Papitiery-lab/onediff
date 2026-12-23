@@ -35,6 +35,7 @@ export const NOTES: ReleaseNote[] = [
           b("Compétition : les pronostics s'ouvrent déjà filtrés sur le jeu.", "Competition: predictions open already filtered on the game."),
           b("WoW Forever : l'hôtel des ventes passe d'Apprendre à un onglet Outils.", "WoW Forever: the auction house moves from Learn to a Tools tab."),
           b("WoW Forever : PvE et PvP côte à côte (bascule en haut des guides et de la méta), Armurerie dans Outils (personnages et guildes), et Mon profil ne garde que tes favoris.", "WoW Forever: PvE and PvP side by side (a switch at the top of guides and meta), Armory under Tools (characters and guilds), and My profile keeps only your favourites."),
+          b("Les menus déroulants passent toujours au-dessus du contenu, sans transparence, même sur l'éditeur de builds ou le draft.", "Dropdown menus always sit above the content, fully opaque, even on the build editor or the draft."),
           b("La barre d'onglets du jeu se colle exactement sous l'en-tête (plus de ligne de texte qui passe entre les deux).", "The game tabs bar now sticks exactly under the header (no more text line showing between them)."),
           b("Recherche générale : le nom exact passe avant, puis le début du nom, puis le reste ; à rang égal, le jeu de la page.", "General search: the exact name comes first, then the start of the name, then the rest; at equal rank, the page's game."),
           b("Titre de l'accueil construit à partir des jeux actifs.", "Home title built from the active games."),
