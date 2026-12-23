@@ -20,12 +20,19 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 export const NOTES: ReleaseNote[] = [
   {
     date: "2026-12-23",
-    title: b("WoW : le JcJ gagne taux de victoire et filtres de cote", "WoW: PvP gets win rates and rating filters"),
+    title: b("Pokémon Champions : les plus apportés et le test de ton équipe", "Pokémon Champions: most brought and a team test"),
     summary: b(
-      "La tier list JcJ montre le taux de victoire de chaque spécialisation et se filtre par cote.",
-      "The PvP tier list shows each specialization's win rate and can be filtered by rating.",
+      "La méta montre les Pokémon réellement apportés au combat, et le constructeur teste ton équipe contre les plus joués.",
+      "The meta shows the Pokémon actually brought to battle, and the builder tests your team against the most played.",
     ),
     groups: [
+      {
+        title: b("Pokémon Champions", "Pokémon Champions"),
+        items: [
+          b("Méta : les plus apportés, avec leur taux de victoire, lus dans les replays publics du règlement M-D.", "Meta: the most brought Pokémon with their win rate, read from public Reg M-D replays."),
+          b("Constructeur : pour chaque Pokémon de ton équipe, quelles menaces peuvent le mettre K.O.", "Builder: for each Pokémon on your team, which threats can knock it out."),
+        ],
+      },
       {
         title: b("World of Warcraft", "World of Warcraft"),
         items: [
@@ -46,11 +53,17 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
-        title: b("WoW Forever", "WoW Forever"),
+        title: b("Quelle civ pour moi et Apprendre", "Which civ for me and Learn"),
         items: [
-          b("Hôtel des ventes : les objets les plus échangés et les plus chers, par hôtel, ou un objet précis.", "Auction house: the most traded and most expensive items per house, or one specific item."),
-          b("Classements de raid d'après Warcraft Logs : les 20 meilleurs parses par spécialisation et par boss.", "Raid rankings from Warcraft Logs: the top 20 parses per specialization and boss."),
-          b("Guides de montée en niveau, de donjons, d'or et de métiers, et méta JcJ, tirés de vidéos de créateurs.", "Guides for leveling, dungeons, gold and professions, plus PvP meta, taken from creator videos."),
+          b("« Quelle civ pour moi ? » pose une question par écran, puis révèle ta civ sur une roue aux couleurs du logo, avec son setup, son plan et un podium.", "\"Which civ for me?\" asks one question per screen, then reveals your civ on a wheel in the logo's colours, with its set-up, its plan and a podium."),
+          b("L'onglet Apprendre a sa page d'accueil, comme Outils : toutes les pages à apprendre en un coup d'œil.", "The Learn tab has its own landing page, like Tools: every page to learn from at a glance."),
+        ],
+      },
+      {
+        title: b("Accueil", "Home"),
+        items: [
+          b("Tuiles de jeux sur téléphone : libellé sous le nom du jeu, plus de « 1 » devant, dernière tuile sur toute la largeur.", "Game tiles on phones: label under the game name, no more \"1\" in front, last tile at full width."),
+          b("Nouveaux libellés : Analyse et méta, Équipes et combats, Mythique+ et PvP, Armurerie.", "New labels: Analysis and meta, Teams and battles, Mythic+ and PvP, Armory."),
         ],
       },
       {
@@ -69,6 +82,14 @@ export const NOTES: ReleaseNote[] = [
         title: b("Age of Empires IV · conseils", "Age of Empires IV · tips"),
         items: [
           b("1 003 conseils de plus tirés de 180 vidéos (Rus, Tughlaq, Lancastre, Ottomans, Zhu Xi, Maliens, puis Jin, Horde d’or, Sengoku, Macédoniens et les autres civilisations) de décembre 2025 à juin 2026, relus contre les sous-titres et remis à jour des patchs sortis depuis (coûts, bonus et capacités changés).", "1,003 more tips from 180 videos (Rus, Tughlaq, Lancaster, Ottomans, Zhu Xi, Malians, then Jin, Golden Horde, Sengoku, Macedonians and the other civilizations) between December 2025 and June 2026, checked against the subtitles and brought up to date with the patches released since (changed costs, bonuses and abilities)."),
+        ],
+      },
+      {
+        title: b("WoW Forever", "WoW Forever"),
+        items: [
+          b("Hôtel des ventes : les objets les plus échangés et les plus chers, par hôtel, ou un objet précis.", "Auction house: the most traded and most expensive items per house, or one specific item."),
+          b("Classements de raid d'après Warcraft Logs : les 20 meilleurs parses par spécialisation et par boss.", "Raid rankings from Warcraft Logs: the top 20 parses per specialization and boss."),
+          b("Guides de montée en niveau, de donjons, d'or et de métiers, et méta JcJ, tirés de vidéos de créateurs.", "Guides for leveling, dungeons, gold and professions, plus PvP meta, taken from creator videos."),
         ],
       },
     ],
@@ -142,6 +163,7 @@ export const NOTES: ReleaseNote[] = [
       {
         title: b("Age of Empires IV", "Age of Empires IV"),
         items: [
+          b("Badges : un onglet « Badges » sur chaque profil (et dans Mon profil) réunit tous les badges du joueur. Nouveau badge de style « Setup & Strike » pour ceux qui s'installent puis frappent, et Exotique se gagne maintenant avec une civ choisie par moins de 3 % des joueurs.", "Badges: a “Badges” tab on every profile (and in My profile) gathers all of the player's badges. New style badge “Setup & Strike” for those who set up then strike, and Exotic is now earned with a civ picked by fewer than 3% of players."),
           b("Éditeur de builds (menu Apprendre) : écris ton build order étape par étape, ouvre-le avec le minuteur comme les autres builds, suis-le dans l'overlay en partie (il passe en tête pour sa civilisation) et partage-le par son lien.", "Build editor (Learn menu): write your build order step by step, open it with the timer like any other build, follow it in the in-game overlay (it comes first for its civilization) and share it by its link."),
           b("Parcours par niveau (menu Apprendre) : débutant, intermédiaire et confirmé, six étapes chacun avec les bons conseils de la base 1DIFF et l'outil pour s'entraîner.", "Paths by level (Learn menu): beginner, intermediate and advanced, six steps each with the right tips from the 1DIFF base and the tool to practise."),
           b("Nouvel outil « Quelle civ pour moi ? » : 30 questions sur ta façon de jouer, et les civilisations qui te ressemblent avec leurs chiffres du moment dans ton mode.", "New tool, \"Which civ is for me?\": 30 questions about how you play, and the civilizations that fit you with their current numbers in your mode."),

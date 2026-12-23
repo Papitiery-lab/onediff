@@ -11,6 +11,7 @@ import { useTranslations } from "next-intl";
 const VIEWS = [
   { key: "profil", label: "tabProfile", href: (id: number) => `/aoe4/joueurs/${id}`, keep: true },
   { key: "progression", label: "tabProgress", href: (id: number) => `/aoe4/joueurs/${id}/progression`, keep: true },
+  { key: "badges", label: "tabBadges", href: (id: number) => `/aoe4/joueurs/${id}/badges`, keep: false },
   { key: "parties", label: "tabGames", href: (id: number) => `/aoe4/joueurs/${id}/parties`, keep: true },
   { key: "en-cours", label: "liveGame", href: (id: number) => `/aoe4/joueurs/${id}/partie-en-cours`, keep: false },
   { key: "statistiques", label: "tabStats", href: (id: number) => `/aoe4/joueurs/${id}/statistiques`, keep: true },

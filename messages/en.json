@@ -1,5 +1,6 @@
 {
   "PageTitles": {
+    "learn": "Learn",
     "lolPatches": "League of Legends patch changes",
     "progress": "My progress",
     "simulator": "AoE IV combat simulator",
@@ -195,7 +196,7 @@
     "afterConquerorANewLevel": "After Conqueror, a new level comes every",
     "gamesConquerorIiIiiA": "games (Conqueror II, III…). A mastery you earned is yours forever.",
     "styleBadges": "Style badges",
-    "2TcBoomerFastCastle": "2 TC Boomer, Fast Castle Enjoyer, Rush Enjoyer, Cav Enjoyer and Cow Enjoyer have tiers, like the masteries: Bronze 10 games in that style, Silver 25, Gold 50, Platinum 100, Diamond 250, Conqueror 500, then Conqueror II, III… Cav and Cow Enjoyer count all your games with those civilizations. Openings (boom, fast Castle, rush) are read from your game summaries and added to your collection at each visit. A tier you earned is yours to keep; “Right now” shows whether it is still your style over your last 20 games. One Trick follows your current style.",
+    "2TcBoomerFastCastle": "2 TC Boomer, Fast Castle Enjoyer, Rush Enjoyer, Setup & Strike, Cav Enjoyer and Cow Enjoyer have tiers, like the masteries: Bronze 10 games in that style, Silver 25, Gold 50, Platinum 100, Diamond 250, Conqueror 500, then Conqueror II, III… Cav and Cow Enjoyer count all your games with those civilizations. Openings (boom, fast Castle, rush) and Setup & Strike (6 military units or fewer at 7:00, then 15 or more at 10:00) are read from your game summaries and added to your collection at each visit. A tier you earned is yours to keep; “Right now” shows whether it is still your style over your last 20 games. One Trick follows your current style.",
     "rhythmBadges": "Rhythm badges",
     "theyLookAtWhenAnd": "They look at when and how much you play: No Life (50 games in 7 days), Casual (1 to 10 games in 14 days), Daddy Player (mostly in the evening or early on weekends), Couche-tard (night owl, after midnight) and Weekend Warrior. Hours are Paris time.",
     "badgesOfTheWeek": "Badges of the week",
@@ -630,7 +631,11 @@
       "long": "> 35′",
       "total": "Total",
       "whereNote": "Wins–losses by game length, in minutes (your 5 most played civilizations)."
-    }
+    },
+    "playerBadges": "{name}'s badges",
+    "myBadges": "My badges",
+    "playStyle": "Play style",
+    "rhythm": "Rhythm"
   },
   "Aoe4UnitSheet": {
     "villagerTimes": "Real villager time",
@@ -950,15 +955,15 @@
     "soonRow": "Coming to 1DIFF",
     "soonHint": "Their pages are already here: stats and analysis arrive one game at a time.",
     "tags": {
-      "aoe4": "Match analysis",
+      "aoe4": "Analysis and meta",
       "dow4": "Encyclopedia and tier lists",
       "sc2": "Ladder and profiles",
-      "pokemon": "Battles and meta",
+      "pokemon": "Teams and battles",
       "hots": "Heroes and e-sports",
-      "lol": "Private beta",
+      "lol": "Champions and tier list",
       "tft": "Private beta",
-      "wow": "Characters and M+",
-      "forever": "Characters and guides"
+      "wow": "Mythic+ and PvP",
+      "forever": "Armory"
     },
     "doors": {
       "label": "Where to start",
@@ -1216,6 +1221,8 @@
     "myGames": "My games",
     "statistics": "Statistics",
     "myAccounts": "My accounts",
+    "learnAll": "Learn everything",
+    "learnAllDesc": "Patches, paths, builds, encyclopedia…",
     "allTools": "All tools",
     "techTree": "Tech tree",
     "teams": "Team comps",
@@ -1365,7 +1372,9 @@
     "paths": "Paths by level",
     "pathsDesc": "Tips in order, step by step",
     "buildEditor": "Build editor",
-    "buildEditorDesc": "Write and share your build"
+    "buildEditorDesc": "Write and share your build",
+    "badges": "Badges",
+    "badgesDesc": "All my badges and titles"
   },
   "Lol": {
     "hubSignIn": "Sign in to see your profile and games.",
@@ -1578,7 +1587,8 @@
     "scoutCivs": "Civs in their last {n} games",
     "scoutOpenings": "Openings spotted in {n} games",
     "scoutHow": "What to do:",
-    "scoutTips": "Creators' tips for facing {civ}"
+    "scoutTips": "Creators' tips for facing {civ}",
+    "tabBadges": "Badges"
   },
   "Aoe4Boards": {
     "title": "Leaderboards",
@@ -1825,7 +1835,7 @@
       },
       "exotic": {
         "name": "Exotic",
-        "rule": "One of your 3 favourite civs is picked by fewer than 2% of players at your level"
+        "rule": "One of your 3 favourite civs is picked by fewer than 3% of players at your level"
       },
       "out_meta": {
         "name": "Out Meta",
@@ -3404,6 +3414,8 @@
     "metaHintTournaments": "Most played in the teams of {tournaments} recent tournaments, over {battles} teams (online tournament sample), with their players' win rate.",
     "leadsTitle": "Most played leads",
     "leadsHint": "Read from {games} recent public Showdown replays of Reg M-D: the two Pokémon sent first, their share of openings and win rate.",
+    "broughtTitle": "Most brought",
+    "broughtHint": "From {games} public Showdown replays of Reg M-D: share of teams that actually brought this Pokémon to battle, and win rate when brought.",
     "metaWin": "wins",
     "metaHint": "Most used in ranked battles in {month}, over {battles} battles.",
     "seeAllPokemon": "All Pokémon",
@@ -3577,6 +3589,11 @@
     "copyLink": "Copy team link",
     "linkCopied": "Link copied: the team opens in your friend's builder.",
     "balanceHint": "In red, the types that hit at least 3 Pokémon hard. Each box: Pokémon hit hard (−) and Pokémon that resist (+).",
+    "threatsTitle": "Does it hold against the most played?",
+    "threatsHint": "Each Pokémon is tested against the {n} most played with their usual set (best attack, no critical hit). No spread moves, Protect or speed: a guide, not a verdict.",
+    "threatsKo": "{n, plural, one {1 threat can knock it out} other {# threats can knock it out}}: {names}",
+    "threatsWorst": "Worst hit: {name}, up to {pct}% of its HP",
+    "threatsNone": "No serious threat",
     "itemClause": "Each Pokémon must hold a different item.",
     "export": "Export",
     "copyShowdown": "Copy for Showdown",
@@ -5966,8 +5983,18 @@
   "Aoe4CivMatch": {
     "title": "Which civ is for me?",
     "lead": "30 questions about how you play, about five minutes, and 1DIFF suggests the civilizations that fit you, with their current numbers in your mode. Your answers stay on this device.",
+    "progress": "Question {n} of {total}",
+    "previous": "Previous question",
+    "setup": "Its set-up",
+    "plan": "Its plan",
+    "podium": "The podium",
+    "build": "See a {civ} build",
+    "retake": "Retake the test",
+    "copy": "Copy my result",
+    "copied": "Result copied",
+    "shareText": "My AoE IV civ according to 1DIFF: {civ}.",
     "reset": "Start over",
-    "resultTitle": "Your civilizations",
+    "resultTitle": "Your civilization",
     "missing": "{n} question(s) to go and your result shows here.",
     "numbers": "{mode}: {win} wins, picked in {pick} of games",
     "open": "See the civ, its builds and tips",
