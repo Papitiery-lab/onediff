@@ -3,7 +3,7 @@ import { autoSeo } from "@/core/site/seo";
 import { getLocale, getTranslations } from "next-intl/server";
 import { EmptyState } from "@/components/common/empty-state";
 import { redirect } from "@/i18n/navigation";
-import { FavoriteList } from "@/games/wow/components/favorites";
+import { ForeverMine } from "@/games/wow/components/forever-mine";
 import { CharacterSearch, WowSources } from "@/games/wow/components/wow-parts";
 import { foreverPath, isRegion, parseCharacter } from "@/games/wow/model";
 
@@ -30,11 +30,11 @@ export default async function Page({ searchParams }: PageProps<"/[locale]/wow/fo
   return (
     <div className="space-y-6">
       <h1 className="text-3xl font-semibold tracking-tight">{t("foreverGoSheet")}</h1>
+      <ForeverMine empty={t("foreverMineEmpty")} />
       <CharacterSearch forever />
       <Suspense fallback={<div className="h-16 animate-pulse rounded-xl bg-muted/60" />}>
         <Search searchParams={searchParams} />
       </Suspense>
-      <FavoriteList only="/wow/forever/" />
       <WowSources />
     </div>
   );

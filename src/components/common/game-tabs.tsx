@@ -84,7 +84,6 @@ const ICONS: Record<string, LucideIcon> = {
  * `left`: where the tab starts in the row, the row itself scrolls so the list cannot live inside it.
  */
 function TabMenu({ tab, link, left, onPick }: { tab: GameTab; link?: GameLink; left: number; onPick: () => void }) {
-  const soon = useTranslations("NavSoon")("soon");
   const fresh = taggable(tab.links ?? []);
   return (
     <div className="absolute top-full z-[var(--z-menu)] hidden pt-1 md:block" style={{ left }}>
@@ -97,13 +96,6 @@ function TabMenu({ tab, link, left, onPick }: { tab: GameTab; link?: GameLink; l
             {l.group && l.group !== tab.links![i - 1]?.group && (
               <p className={cn("px-2.5 pb-1 text-xs font-semibold tracking-wide text-info-text uppercase", i > 0 && "mt-2 border-t border-border/60 pt-2")}>{l.group}</p>
             )}
-            {l.soon ? (
-              <span aria-disabled="true" className="block rounded-lg px-2.5 py-1.5 text-muted-foreground/75">
-                <span className="block text-sm font-medium">
-                  {l.label} <span className="ml-1 rounded-full bg-muted px-1.5 py-0.5 text-xs font-semibold">{soon}</span>
-                </span>
-              </span>
-            ) : (
             <Link
               href={l.href}
               onClick={onPick}
@@ -113,7 +105,6 @@ function TabMenu({ tab, link, left, onPick }: { tab: GameTab; link?: GameLink; l
               <span className={cn("block text-sm font-medium", l === link && "text-info-text")}>{l.label}{fresh.has(l) && <NewTag since={l.since} />}</span>
               {l.desc && <span className="block truncate text-xs text-muted-foreground">{l.desc}</span>}
             </Link>
-            )}
           </li>
         ))}
       </ul>
@@ -230,7 +221,8 @@ function Tabs({ nav, path }: { nav: GameNav; path: string }) {
   const timer = useRef<number | undefined>(undefined);
   const show = (t: GameTab, el: HTMLElement) => {
     window.clearTimeout(timer.current);
-    if (!t.links?.length) return setMenu(null);
+    // A tab with one page only goes straight to it: no list to open.
+    if (!t.links || t.links.length < 2) return setMenu(null);
     const box = row.current?.getBoundingClientRect();
     const r = el.getBoundingClientRect();
     setMenu({ href: t.href, left: r.left - (box?.left ?? 0), path });
@@ -311,7 +303,7 @@ function Tabs({ nav, path }: { nav: GameNav; path: string }) {
               {l.group && l.group !== tab.links![i - 1]?.group && (
                 <span className={cn("shrink-0 self-center py-1.5 text-xs font-semibold tracking-wide text-info-text uppercase", i > 0 && "ml-2 border-l border-border pl-3")}>{l.group}</span>
               )}
-              {l.soon ? null : (
+              {(
             <Link
               href={l.href}
               aria-current={l === link ? "page" : undefined}
@@ -337,7 +329,23 @@ function CurrentTabs({ nav }: { nav: GameNav }) {
   return <Tabs nav={nav} path={usePathname()} />;
 }
 
-export function GameTabs({ nav }: { nav: GameNav }) {
+/** What waits for a key or for data is not shown at all (Martin, 23/12: no "Bientôt" on the site); a tab left without page goes too. */
+export function openOnly(nav: GameNav): GameNav {
+  const tabs: GameTab[] = [];
+  for (const t of nav.tabs) {
+    if (t.soon) continue;
+    if (!t.links) {
+      tabs.push(t);
+      continue;
+    }
+    const links = t.links.filter((l) => !l.soon);
+    if (links.length) tabs.push({ ...t, links });
+  }
+  return { ...nav, tabs };
+}
+
+export function GameTabs({ nav: full }: { nav: GameNav }) {
+  const nav = openOnly(full);
   return (
     // Large screens: the tabs stay under the header while the page scrolls (UI/UX review, 13/12).
     <div data-game-tabs className="-mt-10 mb-8 mx-[calc(50%-50vw)] max-md:-mt-6 max-md:mb-6 md:sticky md:top-[var(--header-h)] md:z-[var(--z-bar)] md:bg-background md:shadow-[0_-1px_0_var(--background)]">

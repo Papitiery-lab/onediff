@@ -42,7 +42,7 @@ export const WOW_NAV: GameNav = {
       icon: "learn",
       links: [
         { href: "/wow/guides", label: "wowPve", desc: "wowPveDesc" },
-        { href: "/wow/guides/builds", label: "wowBuilds", desc: "wowBuildsDesc", soon: !OPEN.warcraftlogs },
+        { href: "/wow/guides/builds", label: "wowBuilds", desc: "wowBuildsDesc" },
         { href: "/wow/guides/butin", label: "wowLoot", desc: "wowLootDesc", soon: !OPEN.blizzard },
         { href: "/wow/talents", label: "wowTalents", desc: "wowTalentsDesc" },
         { href: "/wow/conseils", label: "wowAdvice", desc: "wowAdviceDesc" },
@@ -61,10 +61,13 @@ export const WOW_FOREVER_NAV: GameNav = {
   tabs: [
     { label: "home", href: "/wow/forever", exact: true, icon: "home" },
     {
-      label: "myProfile",
-      // Only the player's own characters and favourites; searching lives in Tools > Armory (Martin, 23/12).
-      href: "/wow/forever/moi",
+      // "Armory" takes the place of "My profile" (Martin, 23/12): Blizzard gives no list of a player's Forever characters, so the page is
+      // a search with the favourites on top. A character or guild found by search is read from the armory.
+      label: "wowArmory",
+      since: "2026-12-23",
+      href: "/wow/forever/personnage",
       icon: "me",
+      also: ["/wow/forever/guilde", "/wow/forever/eu", "/wow/forever/us", "/wow/forever/kr", "/wow/forever/tw"],
     },
     {
       label: "meta",
@@ -91,22 +94,12 @@ export const WOW_FOREVER_NAV: GameNav = {
       ],
     },
     {
-      // Armory (characters and guilds) and the auction house are tools (Martin, 23/12); the tab opens the cards page.
+      // The auction house is a tool, not a lesson (Martin, 23/12); the tab opens the cards page.
       label: "tools",
       since: "2026-12-23",
       href: "/wow/forever/outils",
       icon: "tools",
-      links: [
-        {
-          href: "/wow/forever/personnage",
-          since: "2026-12-23",
-          label: "wowArmory",
-          desc: "wowArmoryDesc",
-          // A character or guild found by search is read from the armory.
-          match: ["/wow/forever/guilde", "/wow/forever/eu", "/wow/forever/us", "/wow/forever/kr", "/wow/forever/tw"],
-        },
-        { href: "/wow/forever/hotel-des-ventes", label: "wowAh", desc: "wowAhDesc" },
-      ],
+      links: [{ href: "/wow/forever/hotel-des-ventes", label: "wowAh", desc: "wowAhDesc" }],
     },
   ],
 };

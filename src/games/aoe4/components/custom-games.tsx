@@ -1,11 +1,9 @@
-import { getLocale, getTranslations } from "next-intl/server";
 import { ResultMark } from "@/components/common/result-mark";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Link } from "@/i18n/navigation";
 import { intlLocale, type Lang } from "@/i18n/format";
 import { civLabel, formatTime } from "@/games/aoe4/aoe4world/labels";
 import { gameMap } from "@/games/aoe4/maps/all-maps";
-import { getCustomGames } from "@/games/aoe4/relic/client";
+import { cn } from "@/lib/utils";
 import type { CustomGame, CustomPlayer } from "@/games/aoe4/relic/custom-games";
 
 const mapLabel = (g: CustomGame, lang: Lang) => {
@@ -48,32 +46,42 @@ export function CustomGameRow({ game, id, lang, vs }: { game: CustomGame; id: nu
 }
 
 /**
- * The player's custom games, under the history. They stay apart: nothing here feeds ranked figures, tiers or progress.
- * Renders nothing when there is none or when the game's service does not answer.
+ * A custom game inside a games history, at its date (Martin 23/12): the same shape as the other rows, with a
+ * "Personnalisée" tag in place of the mode, and neither 1DIFF grade nor Elo. Nothing here feeds ranked figures, tiers or
+ * progress, and there is no analysis to open.
  */
-export async function CustomGamesCard({ id }: { id: number | number[] }) {
-  // "My games" covers every account of the player: one list, a game two of them played counted once.
-  const ids = Array.isArray(id) ? id : [id];
-  const [lists, lang, t] = await Promise.all([Promise.all(ids.map((x) => getCustomGames(x))), getLocale() as Promise<Lang>, getTranslations("Aoe4Player")]);
-  const seen = new Set<number>();
-  const games = lists
-    .flatMap((list, i) => list.map((game) => ({ game, account: ids[i] })))
-    .filter((x) => !seen.has(x.game.id) && seen.add(x.game.id))
-    .sort((a, b) => b.game.startedAt - a.game.startedAt);
-  if (games.length === 0) return null;
+export function CustomGameLine({ game, id, lang, labels }: { game: CustomGame; id: number; lang: Lang; labels: { tag: string; vs: string; win: string; loss: string; winShort: string; lossShort: string } }) {
+  const me = game.players.find((p) => p.profileId === id);
+  const mine = game.players.filter((p) => p.team === me?.team);
+  const others = game.players.filter((p) => p.team !== me?.team);
+  const size = Math.max(mine.length, others.length);
+  const date = new Date(game.startedAt * 1000);
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>{t("customTitle")}</CardTitle>
-        <p className="text-sm text-muted-foreground">{t("customHint")}</p>
-      </CardHeader>
-      <CardContent>
-        <ul className="divide-y divide-border">
-          {games.slice(0, 20).map(({ game, account }) => (
-            <CustomGameRow key={game.id} game={game} id={account} lang={lang} vs={t("customVs")} />
-          ))}
-        </ul>
-      </CardContent>
-    </Card>
+    <div data-motion="1" className={cn("flex flex-wrap items-center gap-x-3 gap-y-2 border-l-4 px-3 py-2 text-sm", me?.won ? "border-success bg-success/10" : me ? "border-danger bg-danger/10" : "border-border bg-card")}>
+      <span
+        aria-label={me ? (me.won ? labels.win : labels.loss) : undefined}
+        className={cn("flex size-10 shrink-0 items-center justify-center font-pixel text-base text-background", me?.won ? "bg-success" : me ? "bg-danger" : "border border-border text-muted-foreground")}
+      >
+        {me ? (me.won ? labels.winShort : labels.lossShort) : "–"}
+      </span>
+      <span className="min-w-0 flex-1 basis-56 space-y-1">
+        <span className="flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground">
+          <span className="shrink-0 rounded bg-muted px-1.5 py-px font-mono text-xs font-bold text-foreground">{size}v{size}</span>
+          <span className="shrink-0 rounded bg-brand/15 px-1.5 py-px font-medium text-brand-text">{labels.tag}</span>
+          <span className="truncate">· {mapLabel(game, lang)}</span>
+        </span>
+        <span className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
+          <Side players={mine} lang={lang} />
+          <span className="text-xs text-muted-foreground">{labels.vs}</span>
+          <Side players={others} lang={lang} />
+        </span>
+      </span>
+      {/* One line under the players on a phone, two lines on the right on a wide screen. */}
+      <span className="w-full pl-[3.25rem] text-xs text-muted-foreground tabular-nums sm:ml-auto sm:w-auto sm:pl-0 sm:text-right">
+        <span className="sm:block">{date.toLocaleDateString(intlLocale(lang), { weekday: "short", day: "numeric", month: "short", timeZone: "Europe/Paris" })}</span>
+        <span className="sm:hidden"> · </span>
+        <span className="sm:block">{date.toLocaleTimeString(intlLocale(lang), { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Paris" })} · {formatTime(game.duration, lang)}</span>
+      </span>
+    </div>
   );
 }
