@@ -14,6 +14,7 @@ describe("AoE IV navigation by intention", () => {
     expect(tab("/aoe4/outils/matchups")).toBe("meta");
     expect(tab("/aoe4/outils/compositions")).toBe("meta");
     expect(tab("/aoe4/encyclopedie/unites/knight")).toBe("learn");
+    expect(activeLink(activeTab(AOE4_NAV, "/aoe4/encyclopedie/conseils", none), "/aoe4/encyclopedie/conseils")?.label).toBe("paths");
     expect(tab("/aoe4/outils/arbre")).toBe("learn");
     expect(tab("/aoe4/builds/editeur")).toBe("builds");
     expect(tab("/aoe4/builds/u-abc")).toBe("builds");
