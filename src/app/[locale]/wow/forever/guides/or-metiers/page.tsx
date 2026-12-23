@@ -12,7 +12,9 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
   const t = await getTranslations("WowAdvice");
   return (
     <div className="space-y-10">
-      <SavoirTopicList version="forever" topic="economy" title={t("economyTitle")} intro={t("economyIntro")} searchParams={searchParams} />
+      <Suspense fallback={<div className="h-64 animate-pulse rounded-xl bg-muted/60" />}>
+        <SavoirTopicList version="forever" topic="economy" title={t("economyTitle")} intro={t("economyIntro")} searchParams={searchParams} />
+      </Suspense>
       <Suspense fallback={null}>
         <ForeverGuideVideos topic="economy" limit={8} />
       </Suspense>
