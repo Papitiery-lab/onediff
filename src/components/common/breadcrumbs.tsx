@@ -8,6 +8,25 @@ import { hasPage } from "@/components/common/has-page";
 
 const SITE = "https://onediff.app";
 
+/** Words that read badly from the address (acronyms, "moi"), by language: [fr, en]. The rest is the address itself, capitalised. */
+const WORDS: Record<string, [string, string]> = {
+  moi: ["Mon profil", "My profile"],
+  pvp: ["PvP", "PvP"],
+  pve: ["PvE", "PvE"],
+  forever: ["Forever", "Forever"],
+  niveau: ["Montée en niveau", "Leveling"],
+  conseils: ["Conseils", "Advice"],
+  "hotel-des-ventes": ["Hôtel des ventes", "Auction house"],
+  "or-metiers": ["Or et métiers", "Gold and professions"],
+  donjons: ["Donjons", "Dungeons"],
+  personnage: ["Personnage", "Character"],
+  guilde: ["Guilde", "Guild"],
+  outils: ["Outils", "Tools"],
+  meta: ["Méta", "Meta"],
+  "mythique-plus": ["Mythique+", "Mythic+"],
+  esport: ["E-sport", "Esports"],
+};
+
 /** "mythique-plus" → "Mythique plus": pages carry no title table, the address is the label. */
 const label = (seg: string, prev?: string, lang = "fr") => {
   // A raw id never shows: the player's profile and a game are named by what they are (audit 22/12).
@@ -15,6 +34,8 @@ const label = (seg: string, prev?: string, lang = "fr") => {
   // Server codes read as codes: "euw1" → "EUW", "eu" → "EU" (audit 23/12).
   if (/^(eu|us|kr|tw|cn|na|ru|jp)$/.test(seg)) return seg.toUpperCase();
   if (/^(euw|eun|na|br|la|oc|tr|jp|me|sg|tw|vn|ph|th|kr)\d$/.test(seg)) return seg.slice(0, -1).toUpperCase();
+  const word = WORDS[seg];
+  if (word) return word[lang === "en" ? 1 : 0];
   const s = decodeURIComponent(seg).replace(/-/g, " ");
   return s.charAt(0).toUpperCase() + s.slice(1);
 };
