@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { FoldedList } from "@/components/common/folded-list";
 import { getLocale, getTranslations } from "next-intl/server";
 import { FilterLinks, withParams } from "@/components/common/filter-links";
 import { Link } from "@/i18n/navigation";
@@ -50,6 +51,7 @@ async function Body({ searchParams }: { searchParams: Params }) {
         <h1 className="text-4xl font-semibold tracking-tight">{t("listTitle")}</h1>
         <p className="text-muted-foreground">{t("listIntro", { n: SPECIES.length })}</p>
       </header>
+      <div className="space-y-3 md:sticky md:top-[var(--page-bar-top)] md:z-[var(--z-sticky)] md:-mx-4 md:bg-background/95 md:px-4 md:py-2 md:backdrop-blur">
       <form action="/pokemon-champions/pokemon" className="flex flex-wrap gap-2" role="search">
         {types.length > 0 && <input type="hidden" name="type" value={types.join(",")} />}
         {sort === "az" && <input type="hidden" name="tri" value="az" />}
@@ -77,11 +79,15 @@ async function Body({ searchParams }: { searchParams: Params }) {
           ]}
         />
       </div>
+      </div>
       {list.length === 0 ? (
         <p className="text-muted-foreground">{t("noResult")}</p>
       ) : (
-        <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
-          {list.map((s) => {
+        <FoldedList
+          className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5"
+          first={30}
+          more={(n) => t("showMore", { n })}
+          items={list.map((s) => {
             const u = usage.get(s.id);
             return (
               <li key={s.id}>
@@ -102,7 +108,7 @@ async function Body({ searchParams }: { searchParams: Params }) {
               </li>
             );
           })}
-        </ul>
+        />
       )}
       <PokemonSources smogon />
     </div>

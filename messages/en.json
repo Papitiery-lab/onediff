@@ -3524,7 +3524,8 @@
     "clearFilter": "Clear all",
     "oftenWith": "Often with:",
     "mostSeen": "Most seen:",
-    "noTeamWith": "No reference team has all these Pokémon. Remove one to widen the search."
+    "noTeamWith": "No reference team has all these Pokémon. Remove one to widen the search.",
+    "showMore": "Show the other {n}"
   },
   "PokemonBuilder": {
     "stat": {
@@ -5602,7 +5603,9 @@
     "otherTips": "Other tips",
     "oldPatch": "Tip from an older patch (12.1): check it in game.",
     "dungeonTipsMplusTitle": "Tips from videos, dungeon by dungeon · {season}",
-    "dungeonTipsMplusIntro": "How to approach each dungeon of the season: positioning, interrupts, dispels and moments not to miss, from creators' videos."
+    "dungeonTipsMplusIntro": "How to approach each dungeon of the season: positioning, interrupts, dispels and moments not to miss, from creators' videos.",
+    "searchTips": "Search a word in the tips",
+    "sectionsNav": "Jump to a section"
   },
   "WowAh": {
     "title": "WoW Forever auction house",
