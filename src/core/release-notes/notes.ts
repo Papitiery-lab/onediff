@@ -43,6 +43,12 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("WoW Forever", "WoW Forever"),
+        items: [
+          b("Hôtel des ventes : des noms clairs (Alliance, Horde, Blackwater) à la place des numéros, un filtre par catégorie comme en jeu, et la recherche par nom d'objet.", "Auction house: clear names (Alliance, Horde, Blackwater) instead of numbers, a category filter like in game, and search by item name."),
+        ],
+      },
+      {
         title: b("Pokémon Champions", "Pokémon Champions"),
         items: [
           b("Méta : les plus apportés, avec leur taux de victoire, lus dans les replays publics du règlement M-D.", "Meta: the most brought Pokémon with their win rate, read from public Reg M-D replays."),
