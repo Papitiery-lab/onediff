@@ -27,6 +27,7 @@ export default async function LearnPage() {
     tone: LOOK[l.label].tone,
     title: t(l.label as NavKey),
     text: t(l.desc as NavKey),
+    since: l.since,
   }));
   const featured = Math.max(0, links.findIndex((l) => l.label === "paths"));
   return (
