@@ -21,6 +21,8 @@ export type SavoirEntry = {
   ptr?: 1;
   /** Partial or uncertain in the source. */
   u?: 1;
+  /** Seen before (1) or after (2) the difficulty cuts of 16 December 2026: the numbers may have changed. */
+  p?: 1 | 2;
 };
 export type SavoirVersion = "retail" | "forever";
 export const KINDS: SavoirKind[] = ["build", "plan", "counter", "reflex", "tip"];

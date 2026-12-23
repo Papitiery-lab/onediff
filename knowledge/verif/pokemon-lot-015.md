@@ -1,0 +1,10 @@
+# Vérification pokemon lot-015
+
+ok : 45 · corrigé : 6 · douteux : 0 · supprimé : 0
+
+- [j4VL86uL99U] Contrer pluie et piège Requiem (Tarpaud, Ectoplasma) : Utiliser Méga-Étouraptor : attaque Combat sur Pondralugon, Intimidation sur Méga-Laggron, immunité au Sol -> Utiliser Étouraptor : Intimidation à l'entrée sur Méga-Laggron, puis, méga-évolué, attaque Combat sur Pondralugon ; immunité au Sol (Méga-Étouraptor a Contestation, pas Intimidation)
+- [hKW7vM3ZJ54] Méga-Heatran spécial Modeste : 28 pour passer aussi un Tyranocif Jovial non méga-évolué -> 28 pour qu'un Heatran non méga-évolué passe aussi un Tyranocif Jovial non méga-évolué
+- [bKZWeg-BMnY] Seuils de survie utiles : Dracaufeu : PV max, 22 Défense, nature Assuré pour survivre à Éboulement de Carchacrok Jovial Orbe Vie -> Dracaufeu : PV max, 22 Défense, nature Assuré pour survivre à Éboulement de Carchacrok Jovial Orbe Vie touchant les deux cibles ; Félinferno : 32 PV et 21 Défense contre Wave Crash de Paragruel Rigide Mouchoir Choix -> Félinferno : 32 PV et 21 Défense contre Wave Crash de Paragruel Rigide Mouchoir Choix à -1 en Attaque ; Paragruel : au moins 14 Défense contre Coup Bas de Scalpereur Rigide à Attaque max -> Paragruel : au moins 14 Défense contre Coup Bas de Scalpereur Rigide à Attaque max sans objet offensif (Baie Pomroz)
+- [Z9X76nbnd50] Méga-Raichu Y rapide : Assez de PV et de Défense pour encaisser le Coup Bas d'un Scalpereur à +1 -> Assez de PV et de Défense pour encaisser le Coup Bas d'un Scalpereur à +1, sans Lunettes Noires ni Orbe Vie ; base 120 « Drattak, Momartik » -> « Méga-Drattak, Méga-Momartik »
+- [Z9X76nbnd50] Passer Carchacrok avec un base 120 : base 120 « Drattak » -> « Méga-Drattak »
+- [Z9X76nbnd50] Lanssorien contre Méga-Carchacrok Z : Un Lanssorien Naïf avec 24 points de Vitesse dépasse Carchacrok Z et le met KO avec Draco-Météore. -> Un Lanssorien Naïf avec 24 points de Vitesse dépasse un Méga-Carchacrok Z Modeste à Vitesse max (203) et le met KO avec Draco-Météore. (un Jovial serait plus rapide ; en aligné)

@@ -68,6 +68,15 @@ const slug = (s) => s.toLowerCase().replace(/\s+/g, "-");
 const has = (text, kw) => new RegExp(`(^| )${kw.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}( |$)`).test(text);
 const first = (text, kws) => Math.min(...kws.map((k) => (has(text, k) ? text.search(new RegExp(`(^| )${k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}( |$)`)) : Infinity)));
 
+/** The video's reserve about the difficulty cuts of 16 December 2026: 1 = seen before them (numbers may have changed), 2 = seen after them. */
+function patchNote(context) {
+  const c = fold(context ?? "");
+  if (!/forever/.test(c)) return {};
+  if (/(avant|vu avant)( les| la)? (baisses?|nerfs?)/.test(c)) return { p: 1 };
+  if (/apres les (baisses|nerfs)|baisses? du 16|nerfs? du 16/.test(c)) return { p: 2 };
+  return {};
+}
+
 const all = readdirSync(dir).filter((f) => /^lot-.*\.json$/.test(f)).sort().flatMap((f) => JSON.parse(readFileSync(join(dir, f), "utf8")));
 const buckets = new Map();
 const stats = { total: all.length, dropped: 0, byVersion: {} };
@@ -102,6 +111,7 @@ for (const e of all) {
     l: e.level ?? "mid",
     ...(/ptr/i.test(e.context) ? { ptr: 1 } : {}),
     ...(/partiel|incertain/i.test(`${e.context} ${e.fr}`) ? { u: 1 } : {}),
+    ...patchNote(e.context),
   };
   const file = `${version}-${cls ? slug(cls) : "general"}`;
   if (!buckets.has(file)) buckets.set(file, []);
