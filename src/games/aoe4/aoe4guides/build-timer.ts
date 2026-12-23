@@ -9,7 +9,8 @@ export const plainText = (html?: string) =>
     .map((t) => (t.kind === "text" ? t.text : t.kind === "icon" ? ` ${t.alt} ` : ". "))
     .join("")
     .replace(/\s+/g, " ")
-    .replace(/\s+([.,;:!?])/g, "$1")
+    // Only the full stop and the comma are pulled back: French keeps its space before ":", ";", "!" and "?" (23/12).
+    .replace(/\s+([.,])/g, "$1")
     .trim();
 
 /** The steps of a build in order, ready for the timer: steps without text and without time are dropped. */

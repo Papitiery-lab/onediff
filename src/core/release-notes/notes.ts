@@ -233,6 +233,9 @@ export const NOTES: ReleaseNote[] = [
       {
         title: b("Age of Empires IV", "Age of Empires IV"),
         items: [
+          b("Tournois : l'organisateur peut supprimer son tournoi, et le nombre de bans de civilisation choisi s'affiche sur la page. Dans la room d'un match, seuls ses deux joueurs voient le bouton pour rejoindre.", "Tournaments: the organizer can delete their tournament, and the chosen number of civilization bans shows on the page. In a match room, only its two players see the join button."),
+          b("Accueil : ta tier list reste celle du 1v1 classé, au palier de ton rang solo, ou de ton rang en équipe si tu n'es pas classé en solo.", "Home: your tier list stays the ranked 1v1 one, at the league of your solo rank, or of your team rank when you have no solo rank."),
+          b("Éditeur de builds : un message dit ce qui manque quand le bouton Enregistrer est grisé.", "Build editor: a message says what is missing when the Save button is greyed out."),
           b("Éditeur de builds : les images s'affichent directement dans la ligne de l'étape, à la place des noms entre accolades et de l'aperçu en double.", "Build editor: pictures show right in the step's line, instead of names in braces and a second preview line."),
           b("Ma progression s'affiche plus vite : l'en-tête, la saison et la vitrine arrivent tout de suite, le bilan suit dès qu'il est prêt.", "My progress shows faster: the header, the season and the showcase come at once, the review follows as soon as it is ready."),
           b("Vidéos de tous les jeux : les dernières sorties ne passent plus derrière de vieilles vidéos quand YouTube ne donne pas leur date.", "Videos of every game: the latest uploads no longer come after old videos when YouTube gives no date for them."),

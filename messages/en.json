@@ -6362,7 +6362,11 @@
     "copyOf": "Copy of “{title}”: the source will be named on your build's page.",
     "copySuffix": "(copy)",
     "iconsResources": "Resources",
-    "iconsLandmarks": "Landmarks"
+    "iconsLandmarks": "Landmarks",
+    "needs": "To save, still missing: {what}.",
+    "needName": "a name",
+    "needCiv": "the civilization",
+    "needStep": "a step"
   },
   "Aoe4Tourney": {
     "title": "Tournament maker",
@@ -6501,7 +6505,12 @@
       "champion": "{name} wins the tournament!",
       "toPlay": "Matches to play: {n}",
       "waiting": "Waiting for the next matches."
-    }
+    },
+    "bansFact": "{n, plural, =0 {No civilization ban} one {# civilization ban per side} other {# civilization bans per side}}",
+    "bansAuto": "Automatic civilization bans",
+    "deleteTitle": "Delete the tournament",
+    "deleteWarn": "The tournament, its bracket and its draft rooms in progress are deleted for everyone. This cannot be undone. Series already finished stay on the players' profiles.",
+    "deleteConfirm": "Yes, delete this tournament"
   },
   "Aoe4BuildFavorites": {
     "title": "My favourite builds",

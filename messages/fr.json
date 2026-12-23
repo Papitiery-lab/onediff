@@ -6362,7 +6362,11 @@
     "copyOf": "Copie de « {title} » : la source sera citée sur la page de ton build.",
     "copySuffix": "(copie)",
     "iconsResources": "Ressources",
-    "iconsLandmarks": "Monuments"
+    "iconsLandmarks": "Monuments",
+    "needs": "Pour enregistrer, il manque : {what}.",
+    "needName": "un nom",
+    "needCiv": "la civilisation",
+    "needStep": "une étape"
   },
   "Aoe4Tourney": {
     "title": "Créateur de tournoi",
@@ -6501,7 +6505,12 @@
       "champion": "{name} remporte le tournoi !",
       "toPlay": "Matchs à jouer : {n}",
       "waiting": "En attente des prochains matchs."
-    }
+    },
+    "bansFact": "{n, plural, =0 {Sans ban de civilisation} one {# ban de civilisation par camp} other {# bans de civilisation par camp}}",
+    "bansAuto": "Bans de civilisation automatiques",
+    "deleteTitle": "Supprimer le tournoi",
+    "deleteWarn": "Le tournoi, son tableau et ses rooms de draft en cours sont supprimés pour tout le monde. C'est définitif. Les séries déjà terminées restent sur les profils des joueurs.",
+    "deleteConfirm": "Oui, supprimer ce tournoi"
   },
   "Aoe4BuildFavorites": {
     "title": "Mes builds favoris",

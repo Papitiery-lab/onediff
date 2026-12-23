@@ -15,7 +15,7 @@ export type BuildEditorLabels = Record<
   | "stone" | "what" | "whatPlaceholder" | "addStep" | "addBelow" | "duplicate" | "remove" | "up" | "down" | "more" | "nextAge" | "prevAge" | "save" | "saved"
   | "view" | "delete" | "confirmDelete" | "errorInvalid" | "errorLimit" | "errorSignin" | "errorBusy" | "errorNotFound" | "stepN" | "localDraft" | "icons"
   | "iconsSearch" | "iconsPickCiv" | "iconsNone" | "iconsResources" | "iconsLandmarks" | "iconsUnits" | "iconsBuildings" | "iconsTechnologies" | "iconsLoading" | "import" | "importFile"
-  | "importPaste" | "importPasteGo" | "importBad" | "importReplace" | "export" | "keys" | "copyOf",
+  | "importPaste" | "importPasteGo" | "importBad" | "importReplace" | "export" | "keys" | "copyOf" | "needs" | "needName" | "needCiv" | "needStep",
   string
 >;
 
@@ -189,6 +189,8 @@ export function BuildEditor({ id, initial, civs, ages, strategies, labels: L, si
   };
   const error = state.kind === "error" ? L[`error${state.error[0].toUpperCase()}${state.error.slice(1)}` as keyof BuildEditorLabels] ?? L.errorInvalid : null;
   const ready = d.title.trim() && d.civ && d.steps.some((s) => s.text.trim() || s.villagers);
+  // Why "Save" is off, said next to it (the button was greyed with no word, 23/12).
+  const missing = [!d.title.trim() && L.needName, !d.civ && L.needCiv, !d.steps.some((s) => s.text.trim() || s.villagers) && L.needStep].filter(Boolean).join(", ");
   const menuItem = "flex min-h-10 w-full items-center px-3 text-left text-sm hover:bg-muted disabled:opacity-40";
 
   return (
@@ -372,6 +374,7 @@ export function BuildEditor({ id, initial, civs, ages, strategies, labels: L, si
           </p>
         ) : (
           <div className="flex flex-wrap items-center gap-2">
+            {missing ? <p className="w-full text-sm text-muted-foreground">{L.needs.replace("{what}", missing)}</p> : null}
             <button type="button" disabled={!ready || pending} onClick={save} className="inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-lg bg-brand px-4 text-sm font-semibold text-on-brand hover:opacity-90 disabled:opacity-50 sm:flex-none">
               {state.kind === "saved" ? <Check className="size-4" aria-hidden /> : null}
               {state.kind === "saved" ? L.saved : L.save}

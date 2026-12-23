@@ -15,7 +15,7 @@ import { digestOrNull } from "@/games/aoe4/aoe4world/digest-cache";
 import { civLabel, modeLabel } from "@/games/aoe4/aoe4world/labels";
 import { digestLabel, titleHelp } from "@/games/aoe4/analysis/digest-labels";
 import { civStatsFrom } from "@/games/aoe4/aoe4world/cumulative";
-import { modeOptionLabel, plusBadge, rankLevelLabel, STATS_MODES, tierList } from "@/games/aoe4/aoe4world/stats";
+import { plusBadge, rankLevelLabel, tierList } from "@/games/aoe4/aoe4world/stats";
 import { DEFAULT_CHOICE, tierChoice, widerRank, type TierChoice } from "@/games/aoe4/home/tier-choice";
 import { RankBadge } from "@/games/aoe4/components/rank-badge";
 import { flagSrc } from "@/games/aoe4/components/civ-flag";
@@ -176,7 +176,7 @@ const placingRating = (players: ({ modes: Record<string, { rating?: number | nul
   return best("rm_solo") || best("rm_1v1_elo") || best("rm_team");
 };
 
-/** The tier list of the signed-in player: the mode where they are ranked and their league (see tierChoice); 1v1 Platinum and above otherwise. */
+/** The league of the signed-in player's tier list (see tierChoice); Platinum and above otherwise. */
 async function homeChoice(): Promise<TierChoice> {
   try {
     const ids = await myProfiles();
@@ -239,11 +239,11 @@ async function DailyTip() {
 async function TierPreview() {
   const lang = (await getLocale()) as Lang;
   const t = await getTranslations("Aoe4Civs");
-  // "This league and above", in the mode where the signed-in player is ranked (Martin, 06/12 and 23/12).
+  // Ranked 1v1 figures, "this league and above" from the signed-in player's solo rank, else their team rank (Martin, 06/12 and 23/12).
   const choice = await homeChoice();
   let rank = choice.rank;
   let stats = await civStatsFrom(choice.mode, rank);
-  // Few people play at the top of the team ladders: the league below joins until enough civilizations have their games.
+  // A league with too few games: the league below joins until enough civilizations have their games.
   for (let i = 0; i < 2 && tierList(stats.data).tiers.reduce((n, x) => n + x.civs.length, 0) < ENOUGH_CIVS; i++) {
     const wider = widerRank(rank);
     if (!wider) break;
@@ -252,12 +252,11 @@ async function TierPreview() {
   }
   const { tiers } = tierList(stats.data);
   const th = await getTranslations("Aoe4Home");
-  const mode = STATS_MODES.find((m) => m.id === choice.mode);
   return (
     <>
     <TierContext
       patch={stats.patch.split(",").pop()?.trim() ?? ""}
-      mode={mode && choice.mode !== "rm_solo" ? modeOptionLabel(mode, lang) : th("ranked1v1")}
+      mode={th("ranked1v1")}
       badge={plusBadge(rank)}
       level={t("plus", { rank: rankLevelLabel(rank, lang) ?? "" })}
       widened={rank !== choice.rank ? th("tierWidened", { rank: rankLevelLabel(choice.rank, lang) ?? "" }) : undefined}
