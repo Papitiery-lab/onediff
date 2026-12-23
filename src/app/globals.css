@@ -705,13 +705,8 @@ main h1.text-center:not(.no-bar)::after {
   }
 }
 
-/* Deep pages (profile, games, statistics, sheets) on wide screens: two tab rows stay, but the decorative band under the
-   header, the halo and the loose margins go, about 100 px gained before the title (audit 22/12). Game homes are untouched. */
+/* Deep pages (profile, games, statistics, sheets) on wide screens: two tab rows stay, but the tinted game band and the halo (the logo's four-colour stripe stays) and the loose margins go, about 100 px gained before the title (audit 22/12). Game homes are untouched. */
 @media (min-width: 1024px) {
-  body:has([data-deep]:not([style*="display: none"]):not([style*="display: none"] *)) .site-header {
-    border-bottom: 0;
-    border-image: none;
-  }
   body:has([data-deep]:not([style*="display: none"]):not([style*="display: none"] *)) .site-header > nav {
     padding-block: 0.25rem;
   }
