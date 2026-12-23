@@ -27,6 +27,16 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("Menus plus courts", "Shorter menus"),
+        items: [
+          b("AoE IV : Apprendre passe à 5 entrées (Vidéos réunit les chaînes et les parties à regarder, l'arbre des technologies est dans l'Encyclopédie, les meilleures parties sont dans Compétition) et Mon profil à 5 (Badges et Historique de classement sont des onglets de Progression).", "AoE IV: Learn drops to 5 entries (Videos merges the channels and the games to watch, the tech tree lives in the Encyclopedia, best games sit in Competition) and My profile to 5 (Badges and Rank history are tabs of Progress)."),
+          b("Téléphone : la barre du bas garde 5 places au plus, les autres onglets s'ouvrent derrière « Plus ».", "Phones: the bottom bar keeps five slots at most, other tabs open behind \"More\"."),
+          b("Grand écran : un seul sélecteur de jeux, la colonne de gauche ; le bouton « Jeux » reste en dessous.", "Large screens: a single game selector, the left column; the \"Games\" button stays below that width."),
+          b("Compétition : les pronostics s'ouvrent déjà filtrés sur le jeu.", "Competition: predictions open already filtered on the game."),
+          b("WoW Forever : l'hôtel des ventes passe d'Apprendre à un onglet Outils.", "WoW Forever: the auction house moves from Learn to a Tools tab."),
+        ],
+      },
+      {
         title: b("Recette du 23 décembre", "December 23 review fixes"),
         items: [
           b("Pronostics : les étapes se replient après ton premier vote, un bouton « Retirer mon vote » est visible, et le solde de l'en-tête montre ce qui est disponible.", "Predictions: the steps fold after your first vote, a visible \"Withdraw my vote\" button, and the header balance shows what is available."),

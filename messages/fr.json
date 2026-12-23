@@ -828,6 +828,10 @@
     "techLabel": "Technologies",
     "techText": "Effet, coût et âge.",
     "tool": {
+      "tree": {
+        "label": "Arbre des technologies",
+        "text": "Les technologies de chaque civ et ce qu'elles débloquent."
+      },
       "tier": {
         "label": "Tier list des civs",
         "text": "Taux de victoire par mode, Elo et carte."
@@ -1212,6 +1216,9 @@
     "sortOldest": "Plus anciennes"
   },
   "Nav": {
+    "videosTabLatest": "Dernières vidéos",
+    "videosTabGames": "Parties à regarder",
+    "more": "Plus",
     "hotsHeroes": "Héros",
     "hotsHeroesDesc": "Talents et capacités des 90 héros",
     "hotsMaps": "Cartes",

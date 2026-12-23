@@ -24,12 +24,11 @@ export const AOE4_NAV: GameNav = {
       links: [
         // Same sections and order as someone else's profile (Martin, 14/12; see player-tabs.tsx).
         { href: "/aoe4/moi/profil", mineRest: "", label: "profileOverview", desc: "profileOverviewDesc" },
-        { href: "/aoe4/progression", mineRest: "/progression", label: "overview", desc: "overviewDesc" },
-        { href: "/aoe4/moi/badges", mineRest: "/badges", label: "badges", desc: "badgesDesc" },
+        // Progression holds Badges and Rank history as inner tabs (audit 23/12): the addresses stay, the menu has five entries.
+        { href: "/aoe4/progression", mineRest: "/progression", mineAlso: ["/badges", "/historique"], label: "overview", desc: "overviewDesc", match: ["/aoe4/moi/badges", "/aoe4/historique"] },
         { href: "/aoe4/moi/parties", mineRest: "/parties", label: "myGames", desc: "myGamesDesc" },
         { href: "/aoe4/partie-en-cours", label: "liveGame", desc: "liveGameDesc" },
         { href: "/aoe4/moi/statistiques", mineRest: "/statistiques", label: "statistics", desc: "statisticsDesc" },
-        { href: "/aoe4/historique", label: "eloHistory", desc: "eloHistoryDesc" },
       ],
     },
     {
@@ -54,11 +53,9 @@ export const AOE4_NAV: GameNav = {
         { href: "/aoe4/apprendre", label: "learnAll", desc: "learnAllDesc" },
         { href: "/aoe4/patchs", label: "patches", desc: "patchesDesc" },
         { href: "/aoe4/parcours", label: "paths", desc: "pathsDesc" },
-        { href: "/aoe4/videos", label: "videos", desc: "videosDesc" },
-        { href: "/aoe4/outils/arbre", label: "techTree", desc: "techTreeDesc" },
-        { href: "/aoe4/encyclopedie", label: "encyclopedia", desc: "encyclopediaDesc" },
-        { href: "/aoe4/outils/meilleures-parties", label: "bestGames", desc: "bestGamesDesc" },
-        { href: "/aoe4/regarder", label: "watch", desc: "watchDesc" },
+        { href: "/aoe4/videos", label: "videos", desc: "videosDesc", match: ["/aoe4/regarder"] },
+        // The tech tree is read from the encyclopedia (audit 23/12); its address stays.
+        { href: "/aoe4/encyclopedie", label: "encyclopedia", desc: "encyclopediaDesc", match: ["/aoe4/outils/arbre"] },
       ],
     },
     {
@@ -77,6 +74,8 @@ export const AOE4_NAV: GameNav = {
       // The tab opens the page that lists every tool (Martin, 10/12), on the web and on phones.
       href: "/aoe4/outils",
       icon: "tools",
+      // Best games is read from Competition (audit 23/12), though its address sits under /outils.
+      except: ["/aoe4/outils/meilleures-parties"],
       links: [
         { href: "/aoe4/outils", label: "allTools", desc: "allToolsDesc" },
         { href: "/aoe4/outils/simulateur", label: "simulator", desc: "simulatorDesc" },
@@ -97,8 +96,9 @@ export const AOE4_NAV: GameNav = {
         { href: "/aoe4/classements", label: "leaderboards", desc: "leaderboardsDesc" },
         { href: "/aoe4/esport", label: "tournaments", desc: "tournamentsDesc" },
         { href: "/aoe4/esport/joueurs", label: "proPlayers", desc: "proPlayersDesc" },
+        { href: "/aoe4/outils/meilleures-parties", label: "bestGames", desc: "bestGamesDesc" },
         { href: "/aoe4/esport/tier-list", label: "proTierList", desc: "proTierListDesc" },
-        { href: "/pronostics", label: "predictions", desc: "predictionsDesc" },
+        { href: "/pronostics?jeu=aoe4", label: "predictions", desc: "predictionsDesc" },
       ],
     },
   ],

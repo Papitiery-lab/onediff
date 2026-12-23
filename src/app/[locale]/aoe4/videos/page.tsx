@@ -1,4 +1,5 @@
 import { EmptyState } from "@/components/common/empty-state";
+import { VideosTabs } from "@/games/aoe4/components/videos-tabs";
 import { seoPage } from "@/core/site/seo";
 import { Suspense } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -190,6 +191,7 @@ export default async function VideosPage({ searchParams }: PageProps<"/[locale]/
   return (
     <div className="space-y-12">
       <header className="space-y-2">
+        <VideosTabs current="videos" />
         <h1>{t("title")}</h1>
         <p className="max-w-prose text-muted-foreground">{t("intro")}</p>
         <PageSources>
