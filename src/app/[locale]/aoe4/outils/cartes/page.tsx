@@ -135,7 +135,7 @@ async function AllMaps({ t, sp, lang }: { t: T; sp: Search; lang: Lang }) {
                   </span>
                 )}
                 {ranked.has(m.slug) ? <span className="absolute left-1 top-1 rounded bg-brand/90 px-1.5 text-xs font-semibold text-on-brand">{t("inRanked")}</span> : null}
-                <span className="block truncate px-1.5 py-1 text-center text-xs font-medium sm:text-xs">{lang === "fr" ? m.fr : m.en}</span>
+                <span className="block px-1.5 py-1 text-center text-xs leading-tight font-medium break-words">{lang === "fr" ? m.fr : m.en}</span>
               </Link>
             </li>
           );
