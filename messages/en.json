@@ -5525,6 +5525,7 @@
     "source": "Video by {channel}",
     "uncertain": "To confirm",
     "test": "Test realm",
+    "videoDate": "Video from {date}",
     "watch": "Watch the video"
   },
   "WowAdvice": {

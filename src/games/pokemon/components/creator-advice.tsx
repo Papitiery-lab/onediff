@@ -29,7 +29,7 @@ export async function CreatorAdvice({ names }: { names: string[] }) {
             <h3 className="text-sm font-semibold tracking-wide text-info-text uppercase">{t(g.key)}</h3>
             <ul className="grid gap-2 md:grid-cols-2">
               {rows.map((k) => (
-                <CreatorEntry key={k.id} e={{ kind: k.kind, title: en ? "" : k.title, steps: en ? [] : k.steps, text: en ? k.en : k.fr, video: k.video, uncertain: isUncertain(k) }} />
+                <CreatorEntry key={k.id} e={{ kind: k.kind, title: en ? "" : k.title, steps: en ? [] : k.steps, text: en ? k.en : k.fr, video: k.video, date: k.date, uncertain: isUncertain(k) }} />
               ))}
             </ul>
           </div>

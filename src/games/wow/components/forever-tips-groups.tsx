@@ -14,7 +14,7 @@ const TOPICS: SavoirTopic[] = ["raid", "dungeon", "economy"];
 async function allTips(lang: "fr" | "en"): Promise<Row[]> {
   const seen = new Set<string>();
   // The English site shows no French text: a tip without an English title waits for its translation.
-  return (await Promise.all(TOPICS.map((t) => loadTopic("forever", t)))).flat().filter((r) => {
+  return (await Promise.all(TOPICS.map((t) => loadTopic("forever", t, lang)))).flat().filter((r) => {
     if (lang === "en" && !r.te) return false;
     const k = `${r.v}|${r.t}`;
     if (seen.has(k)) return false;
