@@ -6,6 +6,7 @@ import { EmptyState } from "@/components/common/empty-state";
 import { Link } from "@/i18n/navigation";
 import { PVP_BRACKETS, type PvpBracketId } from "@/games/wow/blizzard";
 import { getPvpSpecUsage, offeredFloors, PVP_FLOORS, withFloor, type PvpSpec } from "@/games/wow/pvp";
+import { DataStamp } from "@/games/wow/components/data-stamp";
 import { ClassIcon } from "@/games/wow/components/class-icon";
 
 export const TIER_COLOR: Record<PvpSpec["tier"], string> = { S: "#ff8f1f", A: "#f6b52a", B: "#14c4b4", C: "#3d8bff" };
@@ -62,6 +63,7 @@ export async function PvpTiers({ bracket, floor = 0 }: { bracket: PvpBracketId; 
   if (data.specs.length === 0) return <EmptyState>{t("pvpFloorEmpty", { floor })}</EmptyState>;
   return (
     <div className="space-y-3">
+      <DataStamp season={raw.season ? t("pvpSeason", { n: raw.season }) : ""} at={raw.at} />
       <p className="text-sm text-muted-foreground">{t("pvpTierBasis", { n: data.players, min: data.minRating })}</p>
       {(["S", "A", "B", "C"] as const).map((tier) => {
         const row = data.specs.filter((s) => s.tier === tier);

@@ -92,6 +92,7 @@ export const NOTES: ReleaseNote[] = [
           b("Recherche : nom puis espace, plus de choix EU/US, texte adapté quand on cherche une guilde.", "Search: name then space, no more EU/US choice, text adapted when looking for a guild."),
           b("Fiche personnage : la guilde est cliquable, 6 emplacements à gauche et à droite, armes et bijoux dessous.", "Character sheet: the guild is clickable, 6 slots on each side, weapons and trinkets below."),
           b("Classements de raid : icône de classe et lien vers la recherche de chaque joueur.", "Raid rankings: class icon and a link to each player's search."),
+          b("Nouveaux conseils de créateurs : stratégies boss par boss (raids et donjons, par rôle) sur les pages Boss et Donjons, et un conseil par métier (avec l'or) sur Or et métiers. Les prix portent la date de leur vidéo.", "New creator tips: boss-by-boss strategies (raids and dungeons, by role) on the Boss and Dungeons pages, and tips per profession (gold included) on Gold and professions. Prices carry the date of their video."),
         ],
       },
       {

@@ -1,3 +1,4 @@
+import { DataStamp } from "@/games/wow/components/data-stamp";
 import { Suspense } from "react";
 import { autoSeo } from "@/core/site/seo";
 import { getTranslations } from "next-intl/server";
@@ -5,7 +6,7 @@ import { ChevronLeft } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { EmptyState } from "@/components/common/empty-state";
 import { getSeason, getTopBuilds } from "@/games/wow/raiderio";
-import { CLASSES, CLASS_SPECS } from "@/games/wow/classes";
+import { CLASSES, CLASS_SPECS, classLabel, specLabel } from "@/games/wow/classes";
 import { characterPath, isRegion } from "@/games/wow/model";
 import { ClassGrid } from "@/games/wow/components/class-grid";
 import { ClassIcon } from "@/games/wow/components/class-icon";
@@ -36,14 +37,15 @@ async function Top({ searchParams }: { searchParams: SP }) {
       </Link>
       <div className="flex items-center gap-3">
         <Suspense fallback={null}><ClassIcon cls={cls} spec={spec} size={48} /></Suspense>
-        <h2 className="text-2xl font-semibold">{spec} {cls}</h2>
+        <h2 className="text-2xl font-semibold">{specLabel(spec, lang)} {classLabel(cls, lang)}</h2>
       </div>
+      <DataStamp season={season.name} at={data?.at} />
       <ul className="flex flex-wrap gap-2" aria-label={t("topPick")}>
         {(CLASS_SPECS[cls] ?? []).map((s) => (
           <li key={s}>
-            <Link href={`/wow/mythique-plus/builds?${new URLSearchParams({ classe: cls, spec: s })}`} className={chip(s === spec)} aria-label={s}>
+            <Link href={`/wow/mythique-plus/builds?${new URLSearchParams({ classe: cls, spec: s })}`} className={chip(s === spec)} aria-label={specLabel(s, lang)}>
               <Suspense fallback={null}><ClassIcon cls={cls} spec={s} size={28} /></Suspense>
-              <span>{s}</span>
+              <span>{specLabel(s, lang)}</span>
             </Link>
           </li>
         ))}

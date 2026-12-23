@@ -1,0 +1,8 @@
+# Vérification pokemon lot-005
+
+Totaux : ok 33, corrigé 4, douteux 0, supprimé 0 (sur 37).
+
+- [gos6wG3cxg8] Ouverture Wimessir + Farfurex : "Cibler à deux la menace qui peut se booster ou le Wimessir adverse" -> "Concentrer la menace qui peut se booster ; contre un Wimessir adverse, l'Exécu-Son de Farfurex le met KO en un coup (sauf gros investissement défensif)"
+- [SR7hWM49wy4] Clonage sur Méga-Ectoplasma : "Pose Clonage devant un Pokémon passif ou bloqué : si l'adversaire cible l'autre, Ectoplasma reste derrière son clone, et sinon le partenaire agit librement." -> "Pose Clonage devant un Pokémon passif, ou pour piéger un adversaire offensif : s'il concentre ses deux attaques sur le partenaire, Ectoplasma se retrouve derrière son clone à côté d'un nouveau Pokémon ; s'il répartit ses cibles, le partenaire agit librement." (en aligné)
+- [_wSEBk_RByM] Vent Arrière via Farceur change aussitôt les priorités : titre "Vent Arrière via Farceur change aussitôt les priorités" -> "Vent Arrière via Farceur change l'ordre d'action dès le même tour" (la priorité des attaques ne change pas, seul l'ordre lié à la vitesse)
+- [_wSEBk_RByM] Empêcher le plan Vent Arrière + Méga-Floette : titre "Méga-Floette" -> "Floette" (Méga non mentionnée) ; "Se servir de Multiécaille de Dracolosse pour encaisser et changer de cible" -> "Faire entrer Dracolosse sur le slot visé : il encaisse l'attaque grâce à Multiécaille" ; "Ruse bat le double Abri ; Bluff plus Tête de Fer sur la même cible bat plusieurs autres lignes" -> "Ruse plus Tête de Fer bat le double Abri ; Bluff plus Tête de Fer sur la même cible bat plusieurs autres lignes"
