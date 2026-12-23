@@ -2,7 +2,7 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { EmptyState } from "@/components/common/empty-state";
 import { Link } from "@/i18n/navigation";
-import { getForeverAuctionIndex, getForeverPrices, QUALITY_COLOR, searchItemIds, type ForeverPrice } from "@/games/wow/blizzard";
+import { getForeverAuctionIndex, getForeverPrices, getForeverPricesAt, QUALITY_COLOR, searchItemIds, type ForeverPrice } from "@/games/wow/blizzard";
 import {
   CAMP_CITIES,
   CAMP_LABEL,
@@ -40,6 +40,7 @@ const TEXT = {
   more: { fr: "Afficher plus", en: "Show more" },
   preparing: { fr: "Classement des objets en préparation ({pct} %) : les nombres grandissent à chaque visite.", en: "Sorting the items ({pct}%): the numbers grow with each visit." },
   empty: { fr: "Aucun objet ne correspond à ces filtres.", en: "No item matches these filters." },
+  pricesAt: { fr: "Prix relevés à {time}.", en: "Prices read at {time}." },
   note: {
     fr: "Prix à l'unité, mis à jour environ toutes les heures. Chaque camp a son propre marché ; l'hôtel neutre sert les deux camps, avec une taxe plus élevée. Le type de serveur (normal, JcJ, jeu de rôle) a lui aussi son marché : si tu ne sais pas, garde « Normal ».",
     en: "Per-unit prices, updated about every hour. Each faction has its own market; the neutral house serves both factions, with a higher cut. The server type (normal, PvP, roleplay) also has its own market: if unsure, keep \"Normal\".",
@@ -147,6 +148,7 @@ export async function ForeverAuctions({ searchParams }: { searchParams: Promise<
   if (!index) return <EmptyState>{t("unavailable")}</EmptyState>;
   const house = houseId(p.camp, p.mode);
   const all = await getForeverPrices(region, index.rulesets[0].id, house);
+  const at = getForeverPricesAt(region, house);
   const lookup = /^\d+$/.test(p.objet) ? Number(p.objet) : 0;
   const byName = p.objet && !lookup ? new Set(await searchItemIds(p.objet, loc, region)) : null;
 
@@ -264,7 +266,10 @@ export async function ForeverAuctions({ searchParams }: { searchParams: Promise<
           </section>
         </div>
       )}
-      <p className="text-xs text-muted-foreground">{TEXT.note[lang]}</p>
+      <p className="text-xs text-muted-foreground">
+        {at && `${fill(TEXT.pricesAt[lang], { time: new Intl.DateTimeFormat(lang === "en" ? "en-GB" : "fr-FR", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Paris" }).format(at).replace(":", lang === "en" ? ":" : " h ")})} `}
+        {TEXT.note[lang]}
+      </p>
     </div>
   );
 }

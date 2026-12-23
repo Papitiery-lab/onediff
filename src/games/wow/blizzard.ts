@@ -2,6 +2,7 @@ import { getDb } from "@/core/db";
 import { saveSnapshot } from "@/core/db/gate";
 import { wfetch } from "@/games/wow/http";
 import { cacheLife } from "next/cache";
+import { after } from "next/server";
 
 // Blizzard Game Data / Profile API, Retail only: namespace profile-{region}. Client credentials flow with the 1DIFF client
 // (BLIZZARD_CLIENT_ID / BLIZZARD_CLIENT_SECRET). WoW Forever has no namespace yet (checked 07/12): nothing to read there.
@@ -1023,28 +1024,55 @@ export function getForeverPrices(region: string, ruleset: number, house: number)
   return run;
 }
 const AH = new Map<string, Promise<ForeverPrice[] | null>>();
+let AH_QUEUE: Promise<void> = Promise.resolve();
+
+/** When (ms since epoch) the prices of a house were read from Blizzard, as far as this process knows. */
+const AH_AT = new Map<string, number>();
+export const getForeverPricesAt = (region: string, house: number): number | null => AH_AT.get(`${region}/${house}`) ?? null;
+const REFRESHING = new Set<string>();
 
 /**
- * The prices of a house, from the database when it holds a copy under an hour old (a restart or a second server then needs no
- * download from Blizzard), else downloaded and kept there. Rows are stored as plain arrays [id, min, median, qty, listings].
+ * The prices of a house, from the database whenever it holds a copy, even an old one: it is shown at once with its time
+ * (see getForeverPricesAt) and, when over an hour old, a download from Blizzard replaces it in the background. Only the very first
+ * visitor of a house never read before waits for the download. Rows are stored as plain arrays [id, min, median, qty, listings].
  */
 async function loadPricesKept(region: string, ruleset: number, house: number): Promise<ForeverPrice[] | null> {
   const name = `wow-forever-ah/${region}/${house}`;
+  const key = `${region}/${house}`;
   const db = await getDb().catch(() => null);
+  const download = async () => {
+    const list = await loadForeverPrices(region, ruleset, house);
+    if (list && list.length > 0) {
+      AH_AT.set(key, Date.now());
+      if (db) await saveSnapshot(db, name, list.map((r) => [r.id, r.min, r.median, r.qty, r.listings])).catch((e) => console.error(e));
+    }
+    return list;
+  };
   if (db) {
     try {
-      const rows = await db.query<{ data: number[][]; fresh: boolean }>(`SELECT data, saved_at > now() - interval '55 minutes' AS fresh FROM api_snapshot WHERE name = $1`, [name]);
-      if (rows[0]?.fresh && Array.isArray(rows[0].data)) return rows[0].data.map(([id, min, median, qty, listings]) => ({ id, min, median, qty, listings }));
+      const rows = await db.query<{ data: number[][]; fresh: boolean; at: string }>(`SELECT data, saved_at > now() - interval '55 minutes' AS fresh, saved_at AS at FROM api_snapshot WHERE name = $1`, [name]);
+      const row = rows[0];
+      if (row && Array.isArray(row.data) && row.data.length > 0) {
+        AH_AT.set(key, new Date(row.at).getTime());
+        if (!row.fresh && !REFRESHING.has(key)) {
+          REFRESHING.add(key);
+          after(async () => {
+            try {
+              await download();
+              AH.delete(key); // the next visit reads the new copy
+            } finally {
+              REFRESHING.delete(key);
+            }
+          });
+        }
+        return row.data.map(([id, min, median, qty, listings]) => ({ id, min, median, qty, listings }));
+      }
     } catch (e) {
       console.error(e);
     }
   }
-  const list = await loadForeverPrices(region, ruleset, house);
-  if (db && list && list.length > 0) await saveSnapshot(db, name, list.map((r) => [r.id, r.min, r.median, r.qty, r.listings])).catch((e) => console.error(e));
-  return list;
+  return download();
 }
-let AH_QUEUE: Promise<void> = Promise.resolve();
-
 async function loadForeverPrices(region: string, ruleset: number, house: number, locale = "fr_FR"): Promise<ForeverPrice[] | null> {
   try {
     const [c, a] = await Promise.all([dyn<unknown>(region, `ruleset/${ruleset}/auctions/${house}/commodities`, locale).catch(() => null), dyn<unknown>(region, `ruleset/${ruleset}/auctions/${house}`, locale).catch(() => null)]);
