@@ -163,7 +163,7 @@ export const SCHEMA = [
   )`,
   // The AoE IV daily quiz pays a few 1Coins (kind 'quiz'): the check of older databases is widened once.
   `DO $$ BEGIN
-     IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'coin_grants_kind_v2') THEN
+     IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname IN ('coin_grants_kind_v2', 'coin_grants_kind_v3')) THEN
        ALTER TABLE coin_grants DROP CONSTRAINT IF EXISTS coin_grants_kind_check;
        ALTER TABLE coin_grants ADD CONSTRAINT coin_grants_kind_v2 CHECK (kind IN ('weekly', 'badge', 'quiz'));
      END IF;
