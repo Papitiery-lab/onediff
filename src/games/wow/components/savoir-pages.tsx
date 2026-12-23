@@ -66,7 +66,7 @@ async function Entries({ rows, lang }: { rows: SavoirEntry[]; lang: "fr" | "en" 
   return (
     <ul className="grid gap-2.5 md:grid-cols-2">
       {rows.map((r, i) => (
-        <CreatorEntry key={`${r.v}-${i}`} e={{ kind: r.k, title: r.t, steps: r.s, text: lang === "en" ? r.e : r.f, video: r.v, uncertain: Boolean(r.u), test: Boolean(r.ptr), notes: tipNotes(r, lang, t, false) }} />
+        <CreatorEntry key={`${r.v}-${i}`} e={{ kind: r.k, title: lang === "en" ? (r.te ?? r.t) : r.t, steps: lang === "en" ? (r.se ?? r.s) : r.s, text: lang === "en" ? r.e : r.f, video: r.v, uncertain: Boolean(r.u), test: Boolean(r.ptr), notes: tipNotes(r, lang, t, false) }} />
       ))}
     </ul>
   );
@@ -105,7 +105,7 @@ export async function SavoirClass({ version, slug, spec, sujet }: { version: Sav
               <ClassIcon cls={cls} spec={specName ? iconSpec(specName) : specName} size={48} />
             </Suspense>
           )}
-          <span>{cls ? (specName ? `${specName} ${cls}` : cls) : t("generalTitle")}</span>
+          <span>{cls ? (specName ? `${specLabel(specName, lang)} ${classLabel(cls, lang)}` : classLabel(cls, lang)) : t("generalTitle")}</span>
           <span className="rounded-full border border-border px-2.5 py-0.5 text-xs font-medium text-muted-foreground">{version === "forever" ? "Forever" : "Retail"}</span>
         </h1>
         {cls && (
@@ -135,7 +135,7 @@ export async function SavoirClass({ version, slug, spec, sujet }: { version: Sav
                 <Suspense fallback={<span className="size-6" />}>
                   <ClassIcon cls={cls} spec={iconSpec(s)} size={24} />
                 </Suspense>
-                {s}
+                {specLabel(s, lang)}
                 <span className="text-xs opacity-70">{counts[s] ?? 0}</span>
               </Link>
             ))}
@@ -191,11 +191,11 @@ export async function SavoirTopicList({ version, topic, title, intro, searchPara
           {t("everyClass")} <span className="text-xs opacity-70">{all.length}</span>
         </Link>
         {classes.map((c) => (
-          <Link key={c} href={here(c)} className={chip(cls === c)} aria-label={c} aria-current={cls === c ? "page" : undefined}>
+          <Link key={c} href={here(c)} className={chip(cls === c)} aria-label={classLabel(c, lang)} aria-current={cls === c ? "page" : undefined}>
             <Suspense fallback={<span className="size-6" />}>
               <ClassIcon cls={c} size={24} />
             </Suspense>
-            <span className="hidden sm:inline">{c}</span>
+            <span className="hidden sm:inline">{classLabel(c, lang)}</span>
             <span className="text-xs opacity-70">{all.filter((r) => r.cls === c).length}</span>
           </Link>
         ))}
@@ -208,7 +208,7 @@ export async function SavoirTopicList({ version, topic, title, intro, searchPara
           </h2>
           <ul className="grid gap-2.5 md:grid-cols-2">
             {list.slice(0, FIRST * 2).map((r, i) => (
-              <CreatorEntry key={`${r.v}-${i}`} e={{ kind: r.k, title: r.cls ? `${r.sp ? `${version === "forever" ? foreverSpecName(r.sp) : specLabel(r.sp, lang)} ` : ""}${classLabel(r.cls, lang)} · ${lang === "en" ? (r.te ?? r.t) : r.t}` : lang === "en" ? (r.te ?? r.t) : r.t, steps: lang === "en" ? (r.se ?? r.s) : r.s, text: lang === "en" ? r.e : r.f, video: r.v, uncertain: Boolean(r.u), test: Boolean(r.ptr), notes: version === "forever" ? tipNotes(r, lang, t, topic === "economy") : undefined }} />
+              <CreatorEntry key={`${r.v}-${i}`} e={{ kind: r.k, title: r.cls ? `${r.sp ? `${specLabel(version === "forever" ? foreverSpecName(r.sp) : r.sp, lang)} ` : ""}${classLabel(r.cls, lang)} · ${lang === "en" ? (r.te ?? r.t) : r.t}` : lang === "en" ? (r.te ?? r.t) : r.t, steps: lang === "en" ? (r.se ?? r.s) : r.s, text: lang === "en" ? r.e : r.f, video: r.v, uncertain: Boolean(r.u), test: Boolean(r.ptr), notes: version === "forever" ? tipNotes(r, lang, t, topic === "economy") : undefined }} />
             ))}
           </ul>
           {list.length > FIRST * 2 && (
@@ -216,7 +216,7 @@ export async function SavoirTopicList({ version, topic, title, intro, searchPara
               <summary className="cursor-pointer text-sm font-medium text-brand-text hover:underline">{t("showMore", { n: list.length - FIRST * 2 })}</summary>
               <ul className="mt-2.5 grid gap-2.5 md:grid-cols-2">
                 {list.slice(FIRST * 2).map((r, i) => (
-                  <CreatorEntry key={`${r.v}-m${i}`} e={{ kind: r.k, title: r.cls ? `${r.sp ? `${version === "forever" ? foreverSpecName(r.sp) : specLabel(r.sp, lang)} ` : ""}${classLabel(r.cls, lang)} · ${lang === "en" ? (r.te ?? r.t) : r.t}` : lang === "en" ? (r.te ?? r.t) : r.t, steps: lang === "en" ? (r.se ?? r.s) : r.s, text: lang === "en" ? r.e : r.f, video: r.v, uncertain: Boolean(r.u), test: Boolean(r.ptr), notes: version === "forever" ? tipNotes(r, lang, t, topic === "economy") : undefined }} />
+                  <CreatorEntry key={`${r.v}-m${i}`} e={{ kind: r.k, title: r.cls ? `${r.sp ? `${specLabel(version === "forever" ? foreverSpecName(r.sp) : r.sp, lang)} ` : ""}${classLabel(r.cls, lang)} · ${lang === "en" ? (r.te ?? r.t) : r.t}` : lang === "en" ? (r.te ?? r.t) : r.t, steps: lang === "en" ? (r.se ?? r.s) : r.s, text: lang === "en" ? r.e : r.f, video: r.v, uncertain: Boolean(r.u), test: Boolean(r.ptr), notes: version === "forever" ? tipNotes(r, lang, t, topic === "economy") : undefined }} />
                 ))}
               </ul>
             </details>
@@ -284,7 +284,7 @@ export async function LevelingGuide({ version, title, intro, searchParams }: { v
                     <ClassIcon cls={c} size={40} />
                   </Suspense>
                   <span className="min-w-0">
-                    <span className="block truncate font-semibold">{c}</span>
+                    <span className="block truncate font-semibold">{classLabel(c, lang)}</span>
                     <span className="block text-xs text-muted-foreground">{t("levelClassCount", { n: rows.length })}</span>
                   </span>
                 </Link>

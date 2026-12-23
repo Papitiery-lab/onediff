@@ -73,7 +73,7 @@ const SPEC_FR: Record<string, string> = {
   Assassination: "Assassinat", Outlaw: "Hors-la-loi", Subtlety: "Finesse",
   Elemental: "Élémentaire", Enhancement: "Amélioration",
   Affliction: "Affliction", Demonology: "Démonologie", Destruction: "Destruction",
-  Arms: "Armes", Fury: "Fureur",
+  Arms: "Armes", Fury: "Fureur", Combat: "Combat",
 };
 /** Spec name for display: French on the French site, the English one elsewhere. */
 export const specLabel = (spec: string, lang: string): string => (lang === "fr" ? SPEC_FR[spec] ?? spec : spec);

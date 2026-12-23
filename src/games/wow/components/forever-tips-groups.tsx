@@ -2,7 +2,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { CreatorEntry } from "@/core/knowledge/creator-entry";
 import { ENCOUNTER_GROUPS, PROFESSIONS, hasMoney, prefixOf, professionOf, videoDate, type EncounterGroup } from "@/games/wow/forever-encounters";
-import { classLabel } from "@/games/wow/classes";
+import { classLabel, specLabel } from "@/games/wow/classes";
 import { foreverSpecName } from "@/games/wow/forever-classes";
 import { KINDS, loadTopic, type SavoirEntry, type SavoirTopic } from "@/games/wow/savoir";
 
@@ -44,7 +44,7 @@ async function Cards({ rows, lang, price }: { rows: Row[]; lang: "fr" | "en"; pr
       {[...rows].sort(order).map((r, i) => {
         const notes = tipNotes(r, lang, t, Boolean(price));
         const name = lang === "en" ? (r.te ?? r.t) : r.t;
-        const title = r.cls ? `${r.sp ? `${foreverSpecName(r.sp)} ` : ""}${classLabel(r.cls, lang)} · ${name}` : name;
+        const title = r.cls ? `${r.sp ? `${specLabel(foreverSpecName(r.sp), lang)} ` : ""}${classLabel(r.cls, lang)} · ${name}` : name;
         return <CreatorEntry key={`${r.v}-${i}`} e={{ kind: r.k, title, steps: lang === "en" ? (r.se ?? r.s) : r.s, text: lang === "en" ? r.e : r.f, video: r.v, uncertain: Boolean(r.u), test: Boolean(r.ptr), notes }} />;
       })}
     </ul>

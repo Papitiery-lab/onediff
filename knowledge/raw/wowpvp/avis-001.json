@@ -1,0 +1,297 @@
+[
+ {
+  "video": "l-g9oPYZnDQ",
+  "channel": "Brynjulf",
+  "date": "2026-12-01",
+  "statut": "saison 2",
+  "mode": "3v3",
+  "avis": [
+   {
+    "spec_ou_comp": "Tanks (toutes spécialisations)",
+    "rang_ou_palier": "F",
+    "remarque_courte": "Pas sérieux en 3v3, quelques compositions Paladin Protection"
+   },
+   {
+    "spec_ou_comp": "Chevalier de la mort Givre",
+    "rang_ou_palier": "B",
+    "remarque_courte": "Burst énorme mais très visible, fort en changement sur le soigneur"
+   },
+   {
+    "spec_ou_comp": "Chevalier de la mort Impie",
+    "rang_ou_palier": "non dit à voix haute",
+    "remarque_courte": "À respecter en 3v3, outils très forts"
+   },
+   {
+    "spec_ou_comp": "Chasseur de démons Dévoreur",
+    "rang_ou_palier": "non dit à voix haute",
+    "remarque_courte": "Dangereux, mais fragile contre RMP"
+   },
+   {
+    "spec_ou_comp": "Chasseur de démons Dévastation",
+    "rang_ou_palier": "A+",
+    "remarque_courte": "Pression et mobilité, défensifs sous la moyenne"
+   },
+   {
+    "spec_ou_comp": "Druide Équilibre",
+    "rang_ou_palier": "S+",
+    "remarque_courte": "Burst insoignable, fuite et Cyclone, surtout avec Voleur Finesse"
+   },
+   {
+    "spec_ou_comp": "Druide Farouche",
+    "rang_ou_palier": "non dit à voix haute",
+    "remarque_courte": "Choix solide, demande beaucoup d’effort"
+   },
+   {
+    "spec_ou_comp": "Druide Restauration",
+    "rang_ou_palier": "non dit à voix haute",
+    "remarque_courte": "Soins énormes, se bat en changeant de cible"
+   },
+   {
+    "spec_ou_comp": "Évocateur Augmentation",
+    "rang_ou_palier": "A",
+    "remarque_courte": "Gros burst, très peu joué"
+   },
+   {
+    "spec_ou_comp": "Évocateur Dévastation",
+    "rang_ou_palier": "A",
+    "remarque_courte": "Gros dégâts immédiats, souffre contre les Voleurs"
+   },
+   {
+    "spec_ou_comp": "Évocateur Préservation",
+    "rang_ou_palier": "non dit à voix haute",
+    "remarque_courte": "Le soigneur avec lequel l’auteur se sent le plus en sécurité"
+   },
+   {
+    "spec_ou_comp": "Chasseur Maîtrise des bêtes",
+    "rang_ou_palier": "non dit à voix haute",
+    "remarque_courte": "Bonne pression continue, choix solide"
+   },
+   {
+    "spec_ou_comp": "Chasseur Précision",
+    "rang_ou_palier": "A+",
+    "remarque_courte": "Burst et dégâts continus très forts, un peu limité en défense"
+   },
+   {
+    "spec_ou_comp": "Chasseur Survie",
+    "rang_ou_palier": "B",
+    "remarque_courte": "Facile à lire et à contrôler"
+   },
+   {
+    "spec_ou_comp": "Mage Arcanes",
+    "rang_ou_palier": "non dit à voix haute",
+    "remarque_courte": "Fragile, moins intéressant que les deux autres"
+   },
+   {
+    "spec_ou_comp": "Mage Feu",
+    "rang_ou_palier": "S+",
+    "remarque_courte": "Combustion très simple et mortelle, idéal avec un Voleur"
+   },
+   {
+    "spec_ou_comp": "Mage Givre",
+    "rang_ou_palier": "non dit à voix haute",
+    "remarque_courte": "Choix solide, plus résistant que Feu, joue l’usure"
+   },
+   {
+    "spec_ou_comp": "Moine Tisse-brume",
+    "rang_ou_palier": "A+",
+    "remarque_courte": "Palier entendu « a plus » ; très fort, renforce les dégâts de ses alliés"
+   },
+   {
+    "spec_ou_comp": "Moine Marche-vent",
+    "rang_ou_palier": "non dit à voix haute",
+    "remarque_courte": "Dégâts effrayants, faible en défense"
+   },
+   {
+    "spec_ou_comp": "Paladin Sacré",
+    "rang_ou_palier": "C",
+    "remarque_courte": "Palier C déduit (entendu « see ») ; ne soigne pas assez"
+   },
+   {
+    "spec_ou_comp": "Paladin Vindicte",
+    "rang_ou_palier": "A+",
+    "remarque_courte": "Fort par son soutien, pas par ses dégâts"
+   },
+   {
+    "spec_ou_comp": "Prêtre Discipline",
+    "rang_ou_palier": "non dit à voix haute",
+    "remarque_courte": "Très fort et très représenté"
+   },
+   {
+    "spec_ou_comp": "Prêtre Sacré",
+    "rang_ou_palier": "B",
+    "remarque_courte": "Simple soigneur, faible en partie longue"
+   },
+   {
+    "spec_ou_comp": "Prêtre Ombre",
+    "rang_ou_palier": "A",
+    "remarque_courte": "Très dépendant de la composition"
+   },
+   {
+    "spec_ou_comp": "Voleur Assassinat",
+    "rang_ou_palier": "A+",
+    "remarque_courte": "Encore redoutable, surtout avec Mage Feu ou Équilibre"
+   },
+   {
+    "spec_ou_comp": "Voleur Hors-la-loi",
+    "rang_ou_palier": "non dit à voix haute",
+    "remarque_courte": "Pression constante, difficile à jouer, rare"
+   },
+   {
+    "spec_ou_comp": "Voleur Finesse",
+    "rang_ou_palier": "S",
+    "remarque_courte": "Impose le rythme de la partie"
+   },
+   {
+    "spec_ou_comp": "Chaman Élémentaire",
+    "rang_ou_palier": "non dit à voix haute",
+    "remarque_courte": "Peu de dégâts hors de ses recharges"
+   },
+   {
+    "spec_ou_comp": "Chaman Amélioration",
+    "rang_ou_palier": "non dit à voix haute",
+    "remarque_courte": "Trop prévisible, inutile face à un désarmement"
+   },
+   {
+    "spec_ou_comp": "Chaman Restauration",
+    "rang_ou_palier": "non dit à voix haute",
+    "remarque_courte": "Soins insuffisants, presque tout est à incanter"
+   },
+   {
+    "spec_ou_comp": "Démoniste Affliction",
+    "rang_ou_palier": "S",
+    "remarque_courte": "Gagne si on le laisse libre, étonnamment résistant"
+   },
+   {
+    "spec_ou_comp": "Démoniste Démonologie",
+    "rang_ou_palier": "non dit à voix haute",
+    "remarque_courte": "Presque un tank, mais pas assez de dégâts"
+   },
+   {
+    "spec_ou_comp": "Démoniste Destruction",
+    "rang_ou_palier": "S+",
+    "remarque_courte": "Placé devant Affliction et Mage Feu"
+   },
+   {
+    "spec_ou_comp": "Guerrier Armes",
+    "rang_ou_palier": "A",
+    "remarque_courte": "Pression forte, meurt contre les équipes à enchaînement"
+   },
+   {
+    "spec_ou_comp": "Guerrier Fureur",
+    "rang_ou_palier": "A+",
+    "remarque_courte": "Placé devant Armes, peu joué mais plus de victoires selon l’auteur"
+   }
+  ],
+  "methode": "Avis personnel d’un Guerrier Armes, Gladiateur pour la première fois, qui se dit peu expérimenté : à prendre avec prudence. Pas de statistiques montrées. 15 paliers sur 35 ne sont pas prononcés (visibles seulement à l’écran) : ils sont notés « non dit à voix haute ». Le palier C du Paladin Sacré est une déduction.",
+  "verif": "corrige"
+ },
+ {
+  "video": "GlTwSBb-T8A",
+  "channel": "Brynjulf",
+  "date": "2026-12-03",
+  "statut": "saison 2",
+  "mode": "3v3",
+  "avis": [
+   {
+    "spec_ou_comp": "Guerrier Armes Tueur (Slayer)",
+    "rang_ou_palier": "non dit à voix haute",
+    "remarque_courte": "Nettement devant Colosse, presque toujours joué"
+   },
+   {
+    "spec_ou_comp": "Guerrier Armes avec Vindicte, TSG ou turbo",
+    "rang_ou_palier": "non dit à voix haute",
+    "remarque_courte": "Toutes ces compositions fonctionnent"
+   }
+  ],
+  "methode": "Expérience personnelle de montée jusqu’à Gladiateur en Guerrier Armes.",
+  "verif": "corrige"
+ },
+ {
+  "video": "p_xv6Q1Gbe0",
+  "channel": "Illidari_Gaming",
+  "date": "2026-11-22",
+  "statut": "saison 2",
+  "mode": "3v3",
+  "avis": [
+   {
+    "spec_ou_comp": "Affliction + Chasseur (Précision ou Maîtrise des bêtes)",
+    "rang_ou_palier": "non dit à voix haute",
+    "remarque_courte": "Composition préférée de l’auteur"
+   },
+   {
+    "spec_ou_comp": "Affliction + Mage",
+    "rang_ou_palier": "non dit à voix haute",
+    "remarque_courte": "Très bon si les contrôles sont coordonnés"
+   },
+   {
+    "spec_ou_comp": "Affliction + Voleur",
+    "rang_ou_palier": "non dit à voix haute",
+    "remarque_courte": "Assez bon, seulement avec un très bon Voleur"
+   },
+   {
+    "spec_ou_comp": "Affliction + Guerrier ou Marche-vent",
+    "rang_ou_palier": "non dit à voix haute",
+    "remarque_courte": "Dégâts énormes, peu de protection"
+   },
+   {
+    "spec_ou_comp": "Affliction + Évocateur Préservation",
+    "rang_ou_palier": "non dit à voix haute",
+    "remarque_courte": "Peu de réussite pour l’auteur"
+   }
+  ],
+  "methode": "Expérience personnelle d’un joueur Gladiateur en Affliction la saison précédente.",
+  "verif": "ok"
+ },
+ {
+  "video": "4dOKZb_VrFk",
+  "channel": "Illidari_Gaming",
+  "date": "2026-12-20",
+  "statut": "saison 2",
+  "mode": "3v3",
+  "avis": [
+   {
+    "spec_ou_comp": "Druide Équilibre + Voleur Finesse + Prêtre Discipline (Voidweaver)",
+    "rang_ou_palier": "meilleure composition pour Gladiateur",
+    "remarque_courte": "Jugée meilleure que RMP jusqu’à Gladiateur, peut-être pas au niveau rang 1"
+   }
+  ],
+  "methode": "Montée d’environ 1700 à 2600 de cote en 3 sessions, environ 9 heures.",
+  "verif": "corrige"
+ },
+ {
+  "video": "awyGOIQtSic",
+  "channel": "DemonTimeGregory",
+  "date": "2026-12-18",
+  "statut": "saison 2",
+  "mode": "3v3",
+  "avis": [
+   {
+    "spec_ou_comp": "Évocateur Dévastation + Chevalier de la mort, Chasseur ou Guerrier",
+    "rang_ou_palier": "meilleures compositions",
+    "remarque_courte": "Impie et Précision cités en premier"
+   },
+   {
+    "spec_ou_comp": "Évocateur Dévastation + Chevalier de la mort Givre",
+    "rang_ou_palier": "non dit à voix haute",
+    "remarque_courte": "Très fort si tout le monde connaît l’enchaînement"
+   },
+   {
+    "spec_ou_comp": "Évocateur Dévastation + Mage Givre",
+    "rang_ou_palier": "non dit à voix haute",
+    "remarque_courte": "Jugé très bon"
+   },
+   {
+    "spec_ou_comp": "TSG",
+    "rang_ou_palier": "non dit à voix haute",
+    "remarque_courte": "Composition la plus gênante pour l’Évocateur Dévastation"
+   },
+   {
+    "spec_ou_comp": "Chasseur de démons + Chevalier de la mort",
+    "rang_ou_palier": "non dit à voix haute",
+    "remarque_courte": "Gênante aussi, si elle est bien jouée"
+   }
+  ],
+  "methode": "Expérience personnelle de l’auteur, sans statistiques.",
+  "verif": "ok"
+ }
+]

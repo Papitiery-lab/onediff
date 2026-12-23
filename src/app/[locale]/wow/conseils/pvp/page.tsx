@@ -11,7 +11,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
   const t = await getTranslations("WowAdvice");
   return (
     <Suspense fallback={<div className="h-64 animate-pulse rounded-xl bg-muted/60" />}>
-      <SavoirTopicList version="retail" topic="pvp" title={t("pvpTitle")} intro={t("pvpRetailIntro")} searchParams={searchParams} />
+      <SavoirTopicList version="retail" topic="pvp" title={t("pvpTitle")} intro={t("pvpRetailIntro")} searchParams={searchParams} translatedOnly />
     </Suspense>
   );
 }

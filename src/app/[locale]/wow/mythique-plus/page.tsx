@@ -1,7 +1,9 @@
 /* eslint-disable @next/next/no-img-element -- Raider.io dungeon icons */
+import { MplusDungeonTips } from "@/games/wow/components/mplus-dungeon-tips";
 import { autoSeo } from "@/core/site/seo";
 import { Suspense } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
+import { seasonLabel } from "@/games/wow/season-label";
 import { Link } from "@/i18n/navigation";
 import { EmptyState } from "@/components/common/empty-state";
 import { clock, shortDate, type Lang } from "@/i18n/format";
@@ -67,13 +69,13 @@ async function Levels({ region }: { region: WowRegion }) {
 }
 
 async function DungeonFilter({ searchParams }: { searchParams: SP }) {
-  const [t, season, sp] = await Promise.all([getTranslations("Wow"), getSeason(), searchParams]);
+  const [t, season, sp, lang] = await Promise.all([getTranslations("Wow"), getSeason(), searchParams, getLocale()]);
   if (!season || season.dungeons.length === 0) return null;
   const on = one(sp.donjon);
   const href = (slug: string) => `/wow/mythique-plus${slug ? `?donjon=${slug}` : ""}`;
   const tile = "relative flex h-16 min-w-24 items-end justify-center overflow-hidden rounded-lg border-2 bg-muted text-sm font-extrabold tracking-wide text-foreground transition";
   return (
-    <ul className="flex gap-2 overflow-x-auto pb-1" aria-label={t("dungeonsSeason", { season: season.name })}>
+    <ul className="flex gap-2 overflow-x-auto pb-1" aria-label={t("dungeonsSeason", { season: seasonLabel(season.name, lang) })}>
       <li className="shrink-0">
         <Link href={href("")} className={`${tile} ${!on ? "border-info" : "border-border opacity-80 hover:opacity-100"}`}>
           <span className="mb-1.5">{t("allDungeons")}</span>
@@ -90,6 +92,10 @@ async function DungeonFilter({ searchParams }: { searchParams: SP }) {
       ))}
     </ul>
   );
+}
+
+async function DungeonTips({ searchParams }: { searchParams: SP }) {
+  return <MplusDungeonTips picked={one((await searchParams).donjon)} />;
 }
 
 /** The region comes from the address: read inside the Suspense so the rest of the page can be prepared in advance. */
@@ -171,6 +177,9 @@ export default async function Page({ searchParams }: PageProps<"/[locale]/wow/my
       </Suspense>
       <Suspense fallback={<div className="h-64 animate-pulse rounded-xl bg-muted/60" />}>
         <Runs searchParams={searchParams} />
+      </Suspense>
+      <Suspense fallback={null}>
+        <DungeonTips searchParams={searchParams} />
       </Suspense>
       <section className="space-y-2">
         <h2 className="text-sm font-semibold text-muted-foreground">{t("affixesTitle")}</h2>

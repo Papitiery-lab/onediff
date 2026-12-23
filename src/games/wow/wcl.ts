@@ -76,6 +76,25 @@ export async function getZones(): Promise<WclZone[] | null> {
   }
 }
 
+/**
+ * Whether Warcraft Logs has rankings in a zone yet: a probe on its first boss with one common spec, no combatant info (cheap). Zones that are
+ * just announced (a new raid, a coming Mythic+ season) have none, and must not be offered. True when unreachable, so a failure hides nothing.
+ */
+export async function zoneHasRankings(encounter: number): Promise<boolean> {
+  "use cache: remote";
+  try {
+    const d = await gql<{ worldData: { encounter: { characterRankings: { rankings?: unknown[] } | null } } }>(
+      `{ worldData { encounter(id: ${Math.trunc(encounter)}) { characterRankings(className: "Mage", specName: "Fire", metric: dps) } } }`,
+    );
+    cacheLife("hours");
+    return (d.worldData.encounter.characterRankings?.rankings?.length ?? 0) > 0;
+  } catch (e) {
+    console.error(e);
+    cacheLife("minutes");
+    return true;
+  }
+}
+
 /** The best players of a spec on one encounter, with their talents and gear. Null when unreachable. */
 export async function getEncounterTop(encounter: number, className: string, specName: string, metric: "dps" | "hps"): Promise<RankedPlayer[] | null> {
   "use cache: remote";
@@ -142,7 +161,7 @@ export async function getSpecConsumables(encounter: number, className: string, s
       const mine = toPlayerAuras(r?.reportData.report).find((p) => p.name === ref.name);
       if (mine) players.push(mine);
     }
-    if (players.length < 3) throw new Error("Warcraft Logs: too few readable fights");
+    if (players.length < 3) throw new Error(`[wcl-consumables] encounter ${encounter} ${className} ${specName}: ${refs.length} fights listed, ${players.length} readable`);
     cacheLife({ stale: 600, revalidate: 24 * 3600, expire: 48 * 3600 });
     return aggregateConsumables(players);
   } catch (e) {
