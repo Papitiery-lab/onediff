@@ -1,11 +1,14 @@
 import { getTranslations } from "next-intl/server";
 import { EmptyState } from "@/components/common/empty-state";
 import { Link } from "@/i18n/navigation";
-import { FOREVER_CLASSES, foreverIconSpec, foreverSpecs } from "@/games/wow/forever-classes";
+import { CLASS_SPECS } from "@/games/wow/classes";
 import { ClassIcon } from "@/games/wow/components/class-icon";
 import { FOREVER_LOGS, getForeverTop, getForeverZones } from "@/games/wow/forever-logs";
 import { Suspense } from "react";
 
+/** The nine classes of WoW Forever and their three specializations (Feral absorbs Guardian). */
+export const FOREVER_CLASSES = ["Druid", "Hunter", "Mage", "Paladin", "Priest", "Rogue", "Shaman", "Warlock", "Warrior"] as const;
+export const foreverSpecs = (cls: string) => (CLASS_SPECS[cls] ?? []).filter((s) => s !== "Guardian");
 const HEALERS = new Set(["Restoration|Druid", "Holy|Paladin", "Holy|Priest", "Discipline|Priest", "Restoration|Shaman"]);
 type Search = Record<string, string | string[] | undefined>;
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? "";
@@ -30,7 +33,7 @@ export async function ForeverRaid({ searchParams }: { searchParams: Promise<Sear
   }
   const zone = zones.find((z) => String(z.id) === one(sp.zone)) ?? zones[0];
   const boss = zone.encounters.find((e) => String(e.id) === one(sp.boss)) ?? zone.encounters[0];
-  const cls = FOREVER_CLASSES.includes(one(sp.classe)) ? one(sp.classe) : "Warrior";
+  const cls = (FOREVER_CLASSES as readonly string[]).includes(one(sp.classe)) ? one(sp.classe) : "Warrior";
   const spec = foreverSpecs(cls).includes(one(sp.spec)) ? one(sp.spec) : foreverSpecs(cls)[0];
   const metric = HEALERS.has(`${spec}|${cls}`) ? "hps" : "dps";
   const href = (patch: Record<string, string | number>) => `/wow/forever/meta/raid?${new URLSearchParams({ zone: String(zone.id), boss: String(boss.id), classe: cls, spec, ...Object.fromEntries(Object.entries(patch).map(([k, v]) => [k, String(v)])) })}`;
@@ -66,7 +69,7 @@ export async function ForeverRaid({ searchParams }: { searchParams: Promise<Sear
         {foreverSpecs(cls).map((s) => (
           <Link key={s} href={href({ spec: s })} className={pill(s === spec)}>
             <Suspense fallback={<span className="size-6" />}>
-              <ClassIcon cls={cls} spec={foreverIconSpec(s)} size={24} />
+              <ClassIcon cls={cls} spec={s} size={24} />
             </Suspense>
             {s}
           </Link>
@@ -77,12 +80,8 @@ export async function ForeverRaid({ searchParams }: { searchParams: Promise<Sear
       ) : (
         <ol className="space-y-1.5">
           {rows.map((r, i) => (
-            <li key={`${r.name}-${i}`}>
-              <Link href={`/wow/forever/personnage?${new URLSearchParams({ q: r.name, region: "eu" })}`} className="flex min-h-14 items-center gap-3 rounded-lg border border-border bg-card px-3 py-2 text-sm transition hover:border-brand">
+            <li key={`${r.name}-${i}`} className="flex items-center gap-3 rounded-lg border border-border bg-card px-3 py-2 text-sm">
               <span className="score w-6 shrink-0 text-right text-muted-foreground">{i + 1}</span>
-              <Suspense fallback={<span className="size-7 shrink-0" />}>
-                <ClassIcon cls={cls} spec={foreverIconSpec(spec)} size={28} />
-              </Suspense>
               <span className="min-w-0 flex-1">
                 <span className="block truncate font-medium">{r.name}</span>
                 <span className="block truncate text-xs text-muted-foreground">{[r.guild && `<${r.guild}>`, r.server].filter(Boolean).join(" · ")}</span>
@@ -90,7 +89,6 @@ export async function ForeverRaid({ searchParams }: { searchParams: Promise<Sear
               <span className="score shrink-0 font-semibold">
                 {num(r.amount)} <span className="text-xs font-normal text-muted-foreground">{metric === "hps" ? "HPS" : "DPS"}</span>
               </span>
-              </Link>
             </li>
           ))}
         </ol>

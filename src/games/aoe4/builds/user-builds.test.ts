@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { migrate, type Db } from "@/core/db";
 import { timerSteps } from "@/games/aoe4/aoe4guides/build-timer";
 import { parseRichText } from "@/games/aoe4/aoe4guides/rich-text";
-import { deleteUserBuild, getUserBuild, MAX_BUILDS, myBuildsFor, myDraft, myUserBuilds, publicDraft, sanitizeDraft, saveUserBuild } from "./user-builds";
+import { deleteUserBuild, getUserBuild, MAX_BUILDS, myBuildsFor, myDraft, myUserBuilds, sanitizeDraft, saveUserBuild } from "./user-builds";
 
 const draft = {
   title: "  Chevaliers  rapides ", civ: "FRE", strategy: "Rush", description: "Pression en âge II.", video: "https://evil.example/x",
@@ -71,26 +71,5 @@ describe("build editor", () => {
     expect(mine.map((b) => b.id)).toEqual([saved.ok && saved.id]);
     expect(timerSteps(mine[0]).length).toBeGreaterThan(0);
     expect(await myBuildsFor(db, me, "MON")).toEqual([]);
-  });
-
-  it("turns {Name} into the game picture it names, and keeps only pictures that are used and safe", async () => {
-    const raw = {
-      ...draft,
-      steps: [{ age: 1, time: "0:00", villagers: "6", food: "6", wood: "", gold: "", stone: "", text: "6 {Villageois} aux {Moutons} puis {Inconnu}" }],
-      icons: { Villageois: "units/villager-1.png", Moutons: "https://evil.example/x.png", "Pas utilisé": "units/scout-1.png", Inconnu: "../secret.png" },
-      remixOf: { id: "3j9fiuhUJIXVPvYmjHnP", title: " Longbow  rush ", author: "Valdemar" },
-    };
-    const d = sanitizeDraft(raw);
-    expect(d?.icons).toEqual({ Villageois: "units/villager-1.png" });
-    expect(d?.remixOf).toEqual({ id: "3j9fiuhUJIXVPvYmjHnP", title: "Longbow rush", author: "Valdemar" });
-    const saved = await saveUserBuild(db, me, raw);
-    if (!saved.ok) throw new Error("not saved");
-    const b = await getUserBuild(db, saved.id);
-    const html = b?.steps[0].steps[0].description ?? "";
-    expect(parseRichText(html).filter((t) => t.kind === "icon")).toEqual([{ kind: "icon", src: "https://data.aoe4world.com/images/units/villager-1.png", alt: "Villageois" }]);
-    // The timer and the overlay read the picture as its name.
-    expect(timerSteps(b!)[0].text).toContain("6 Villageois aux {Moutons}");
-    expect(b?.remixOf?.id).toBe("3j9fiuhUJIXVPvYmjHnP");
-    expect((await publicDraft(db, saved.id))?.remixOf).toBeUndefined();
   });
 });

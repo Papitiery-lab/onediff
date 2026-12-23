@@ -15,9 +15,7 @@ import { digestOrNull } from "@/games/aoe4/aoe4world/digest-cache";
 import { civLabel, modeLabel } from "@/games/aoe4/aoe4world/labels";
 import { digestLabel, titleHelp } from "@/games/aoe4/analysis/digest-labels";
 import { civStatsFrom } from "@/games/aoe4/aoe4world/cumulative";
-import { modeOptionLabel, plusBadge, rankLevelLabel, STATS_MODES, tierList } from "@/games/aoe4/aoe4world/stats";
-import { DEFAULT_CHOICE, tierChoice, widerRank, type TierChoice } from "@/games/aoe4/home/tier-choice";
-import { RankBadge } from "@/games/aoe4/components/rank-badge";
+import { RANK_TIERS, RANKS, rankLevelLabel, tierList, type Rank } from "@/games/aoe4/aoe4world/stats";
 import { flagSrc } from "@/games/aoe4/components/civ-flag";
 import { TitleTag } from "@/games/aoe4/components/stat-blocks";
 import { EloPill, GameLegend, GameWhen, ScoreBox } from "@/games/aoe4/components/game-meta";
@@ -29,7 +27,7 @@ import { tierRank } from "@/esport/liquipedia/tournaments";
 import { dateRange, tournamentHref } from "@/esport/components/format";
 import { Autocomplete } from "@/components/common/autocomplete";
 import { aoe4Videos } from "@/games/aoe4/youtube/client";
-import { latestInLang } from "@/games/aoe4/youtube/feed";
+import { latest } from "@/games/aoe4/youtube/feed";
 import { VideoCard } from "@/games/aoe4/components/video-card";
 import { cn } from "@/lib/utils";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -43,7 +41,7 @@ function Head({ title, href, more }: { title: string; href: string; more: string
   return (
     <div className="mb-4 flex items-baseline justify-between gap-4">
       <h2 className="text-[26px] font-bold tracking-tight">{title}</h2>
-      <Link href={href} className="inline-flex min-h-10 items-center gap-1 text-sm font-medium text-brand-text hover:underline">
+      <Link href={href} className="inline-flex items-center gap-1 text-sm font-medium text-brand-text hover:underline">
         {more} <ArrowRight className="size-3.5" aria-hidden />
       </Link>
     </div>
@@ -150,22 +148,17 @@ async function LastGames() {
 
 const TIER_BG: Record<string, string> = { S: "bg-brand", A: "bg-mustard", B: "bg-[#cdb597]" };
 
-/** Which tier list this is (Martin, 06/12): mode, level (with the league's logo) and patch, as blue tags under the title. */
-function TierContext({ patch, level, mode, badge, widened }: { patch: string; level: string; mode: string; badge: string; widened?: string }) {
+/** Which tier list this is (Martin, 06/12): mode, level and patch, as blue tags under the title. */
+function TierContext({ patch, level }: { patch: string; level: string }) {
   const t = useTranslations("Aoe4Home");
-  const tag = "inline-flex items-center gap-1 rounded-md bg-info/12 px-2 py-0.5 text-xs font-semibold text-info-text";
   return (
-    <div className="space-y-1.5 px-5 pb-2">
-      <div className="flex flex-wrap gap-1.5">
-        <span className={tag}>{mode}</span>
-        <span className={tag}>
-          <RankBadge level={badge} size={16} label={false} />
-          {level}
+    <div className="flex flex-wrap gap-1.5 px-5 pb-2">
+      {/* The build number (12465) means nothing to a player: the stats are always the current patch. */}
+      {[t("ranked1v1"), level, patch ? t("patchCurrent") : ""].filter(Boolean).map((x) => (
+        <span key={x} className="rounded-md bg-info/12 px-2 py-0.5 text-xs font-semibold text-info-text">
+          {x}
         </span>
-        {/* The build number (12465) means nothing to a player: the stats are always the current patch. */}
-        {patch ? <span className={tag}>{t("patchCurrent")}</span> : null}
-      </div>
-      {widened ? <p className="text-xs text-muted-foreground">{widened}</p> : null}
+      ))}
     </div>
   );
 }
@@ -176,19 +169,21 @@ const placingRating = (players: ({ modes: Record<string, { rating?: number | nul
   return best("rm_solo") || best("rm_1v1_elo") || best("rm_team");
 };
 
-/** The tier list of the signed-in player: the mode where they are ranked and their league (see tierChoice); 1v1 Platinum and above otherwise. */
-async function homeChoice(): Promise<TierChoice> {
+/** League of the player's best rated account (solo first), kept between Silver and Diamond (below or above, the lists are too wide or too thin). */
+async function homeRank(): Promise<Rank> {
   try {
     const ids = await myProfiles();
-    if (ids.length === 0) return DEFAULT_CHOICE;
-    return tierChoice(await Promise.all(ids.slice(0, 5).map((id) => getPlayer(id).catch(() => null))));
+    if (ids.length === 0) return "platinum";
+    const players = await Promise.all(ids.slice(0, 5).map((id) => getPlayer(id).catch(() => null)));
+    const best = placingRating(players);
+    if (best === 0) return "platinum";
+    const tier = [...RANK_TIERS].reverse().find((x) => best >= x.min)?.level.split("_")[0] as Rank | undefined;
+    const order = RANKS.indexOf(tier ?? "platinum");
+    return RANKS[Math.min(Math.max(order, 1), 4)];
   } catch {
-    return DEFAULT_CHOICE;
+    return "platinum";
   }
 }
-
-/** Civilizations a list needs with enough games to be a tier list; under it the league below is added. */
-const ENOUGH_CIVS = 15;
 
 /** Days since 1970: read after the player's cookies, so never in the prerendered shell. */
 const today = () => Math.floor(Date.now() / 86_400_000);
@@ -239,29 +234,13 @@ async function DailyTip() {
 async function TierPreview() {
   const lang = (await getLocale()) as Lang;
   const t = await getTranslations("Aoe4Civs");
-  // "This league and above", in the mode where the signed-in player is ranked (Martin, 06/12 and 23/12).
-  const choice = await homeChoice();
-  let rank = choice.rank;
-  let stats = await civStatsFrom(choice.mode, rank);
-  // Few people play at the top of the team ladders: the league below joins until enough civilizations have their games.
-  for (let i = 0; i < 2 && tierList(stats.data).tiers.reduce((n, x) => n + x.civs.length, 0) < ENOUGH_CIVS; i++) {
-    const wider = widerRank(rank);
-    if (!wider) break;
-    rank = wider;
-    stats = await civStatsFrom(choice.mode, rank);
-  }
+  // "This league and above", from the signed-in player's best account (Martin, 06/12); Platinum and above otherwise.
+  const rank = await homeRank();
+  const stats = await civStatsFrom("rm_solo", rank);
   const { tiers } = tierList(stats.data);
-  const th = await getTranslations("Aoe4Home");
-  const mode = STATS_MODES.find((m) => m.id === choice.mode);
   return (
     <>
-    <TierContext
-      patch={stats.patch.split(",").pop()?.trim() ?? ""}
-      mode={mode && choice.mode !== "rm_solo" ? modeOptionLabel(mode, lang) : th("ranked1v1")}
-      badge={plusBadge(rank)}
-      level={t("plus", { rank: rankLevelLabel(rank, lang) ?? "" })}
-      widened={rank !== choice.rank ? th("tierWidened", { rank: rankLevelLabel(choice.rank, lang) ?? "" }) : undefined}
-    />
+    <TierContext patch={stats.patch.split(",").pop()?.trim() ?? ""} level={t("plus", { rank: rankLevelLabel(rank, lang) ?? "" })} />
     <div className="divide-y divide-border px-5 pb-3.5">
       {tiers
         .filter((t) => ["S", "A", "B"].includes(t.tier) && t.civs.length > 0)
@@ -346,9 +325,9 @@ async function TournamentsBox() {
 
 /** The 4 latest videos of the followed creators. Nothing when YouTube does not answer. */
 async function LatestVideos() {
-  const lang = (await getLocale()) as Lang;
-  const videos = latestInLang(await aoe4Videos(), 4, lang === "en" ? "en" : "fr");
+  const videos = latest(await aoe4Videos(), 4);
   if (videos.length === 0) return null;
+  const lang = (await getLocale()) as Lang;
   const [t, tv] = await Promise.all([getTranslations("Aoe4Home"), getTranslations("Aoe4Videos")]);
   return (
     <section>

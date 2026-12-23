@@ -7,7 +7,7 @@ import { useTranslations } from "next-intl";
  * Long lists (audit 22/12): the first `initial` items, then a button that adds `step` more in place, so the page keeps
  * its scroll position. The count under the button is the visible feedback.
  */
-export function ShowMore({ items, initial = 10, step = 10, className, kind = "games" }: { items: ReactNode[]; initial?: number; step?: number; className?: string; /** What the list holds, for the counter under the button. */ kind?: "games" | "items" }) {
+export function ShowMore({ items, initial = 10, step = 10, className }: { items: ReactNode[]; initial?: number; step?: number; className?: string }) {
   const t = useTranslations("Aoe4Preview");
   const [shown, setShown] = useState(initial);
   const visible = items.slice(0, shown);
@@ -23,7 +23,7 @@ export function ShowMore({ items, initial = 10, step = 10, className, kind = "ga
           >
             {t("showMore")}
           </button>
-          <p aria-live="polite" className="text-xs text-muted-foreground tabular-nums">{t(kind === "games" ? "shownOf" : "shownOfItems", { shown: visible.length, total: items.length })}</p>
+          <p aria-live="polite" className="text-xs text-muted-foreground tabular-nums">{t("shownOf", { shown: visible.length, total: items.length })}</p>
         </div>
       )}
     </>

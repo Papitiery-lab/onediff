@@ -5,9 +5,7 @@ import type { BuildOrder, BuildSection, BuildStepDetail } from "./types";
 
 // aoe4guides.com proxies only single builds; list endpoints live on the API host.
 const API = "https://aoe4-guides-api-7h2vti5ckq-ey.a.run.app";
-import { SITE } from "./hosts";
-
-export { SITE };
+export const SITE = "https://aoe4guides.com";
 export const buildUrl = (id: string) => `${SITE}/builds/${id}`;
 
 const USER_AGENT =

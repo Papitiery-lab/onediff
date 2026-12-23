@@ -12,9 +12,6 @@ const SITE = "https://onediff.app";
 const label = (seg: string, prev?: string, lang = "fr") => {
   // A raw id never shows: the player's profile and a game are named by what they are (audit 22/12).
   if (/^\d+$/.test(seg)) return prev === "parties" ? (lang === "en" ? "Game" : "Partie") : lang === "en" ? "Profile" : "Profil";
-  // Server codes read as codes: "euw1" → "EUW", "eu" → "EU" (audit 23/12).
-  if (/^(eu|us|kr|tw|cn|na|ru|jp)$/.test(seg)) return seg.toUpperCase();
-  if (/^(euw|eun|na|br|la|oc|tr|jp|me|sg|tw|vn|ph|th|kr)\d$/.test(seg)) return seg.slice(0, -1).toUpperCase();
   const s = decodeURIComponent(seg).replace(/-/g, " ");
   return s.charAt(0).toUpperCase() + s.slice(1);
 };

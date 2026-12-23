@@ -8,18 +8,6 @@ import { TipsBrowser } from "@/games/aoe4/components/tips-browser";
 
 export const generateMetadata = () => seoPage("aoe4Basics", "/aoe4/encyclopedie/conseils");
 
-/** A first batch that shows every age (6 tips each): the rest comes on demand with "Show more" (the page weighed 1.4 MB). */
-function firstTips<T extends { ages: number[] }>(all: T[]): T[] {
-  const taken = new Map<number, number>();
-  return all.filter((t) => {
-    const k = t.ages[0] ?? 0;
-    const n = taken.get(k) ?? 0;
-    if (n >= 6) return false;
-    taken.set(k, n + 1);
-    return true;
-  });
-}
-
 /**
  * "Les bases" (Martin, 16/12): the creators' tips that hold for every civilization, grouped by
  * theme, age or unit. The step before the civilization pages, reached from the encyclopedia,
@@ -42,12 +30,7 @@ export default async function BasicsPage() {
           </Link>
         </p>
       </header>
-      <TipsBrowser
-        tips={firstTips(tips.map((x) => tipView(x, lang)))}
-        modes={["theme", "age", "unit"]}
-        labels={labels}
-        lazy={{ url: `/api/aoe4/civ-tips?${new URLSearchParams({ part: "general", lang })}`, total: tips.length }}
-      />
+      <TipsBrowser tips={tips.map((x) => tipView(x, lang))} modes={["theme", "age", "unit"]} labels={labels} />
     </article>
   );
 }

@@ -7,38 +7,23 @@ import type { Video } from "@/games/aoe4/youtube/feed";
  * to sort and to show "il y a 2 jours". Shorts are not in the grid with the same shape, so they are left out.
  */
 const UNIT_MS: Record<string, number> = { second: 1e3, minute: 6e4, hour: 36e5, day: 864e5, week: 6048e5, month: 2629800000, year: 31557600000 };
-// YouTube sometimes answers in the language of the server's country whatever is asked (the VPS is in France): the ages of
-// the four languages it may pick are read, or every video came out undated and one channel filled "Dernières sorties" (23/12).
-const UNITS: [RegExp, keyof typeof UNIT_MS][] = [
-  [/^(second|seconde|segundo|sekunde)/i, "second"], [/^(minut|min\b)/i, "minute"], [/^(hour|heure|hora|stunde)/i, "hour"],
-  [/^(day|jour|d[ií]a|tag)/i, "day"], [/^(week|semaine|semana|woche)/i, "week"], [/^(month|mois|mes|monat)/i, "month"], [/^(year|an|a[ñn]o|jahr)/i, "year"],
-];
 
-/** "2 days ago", "il y a 2 jours", "hace 2 días", "vor 2 Tagen" → the ISO date that long before `now`; undefined when the text is not an age. */
+/** "2 days ago" → the ISO date that long before `now`; undefined when the text is not an age. */
 export function ageToDate(text: string | undefined, now: number): string | undefined {
-  if (!text || !/\bago\b|il y a|\bhace\b|\bvor\b/i.test(text)) return undefined;
-  const m = text.match(/(\d+)\s*([\p{L}]+)/u);
-  const unit = m && UNITS.find(([re]) => re.test(m[2]))?.[1];
-  if (!m || !unit) return undefined;
-  return new Date(now - Number(m[1]) * UNIT_MS[unit]).toISOString();
+  const m = text?.match(/(\d+)\s*(second|minute|hour|day|week|month|year)s?\s+ago/i);
+  if (!m) return undefined;
+  return new Date(now - Number(m[1]) * UNIT_MS[m[2].toLowerCase()]).toISOString();
 }
 
-/** "8.8K views", "1,234 views", "2M views", "No views", "8,8 k vues", "1 234 vues", "2 M de vues" → a number. */
+/** "8.8K views", "1,234 views", "2M views", "No views" → a number. */
 export function viewsToNumber(text: string | undefined): number | undefined {
   if (!text) return undefined;
-  if (/^(no views|aucune vue)/i.test(text.trim())) return 0;
-  const en = text.match(/([\d.,]+)\s*([KMB])?\s*views?/i);
-  if (en) {
-    const n = Number(en[1].replace(/,/g, en[2] ? "." : ""));
-    if (!Number.isFinite(n)) return undefined;
-    return Math.round(n * ({ K: 1e3, M: 1e6, B: 1e9 }[(en[2] ?? "").toUpperCase() as "K"] ?? 1));
-  }
-  // French: a comma for decimals, spaces between thousands, "k", "M" or "Md" before "vues".
-  const fr = text.match(/([\d\s\u00a0\u202f.,]+?)\s*(k|M|Md)?\s*(?:de\s+)?vues?/i);
-  if (!fr) return undefined;
-  const n = Number(fr[1].replace(/[\s\u00a0\u202f]/g, "").replace(",", "."));
+  if (/^no views/i.test(text.trim())) return 0;
+  const m = text.match(/([\d.,]+)\s*([KMB])?\s*views?/i);
+  if (!m) return undefined;
+  const n = Number(m[1].replace(/,/g, m[2] ? "." : ""));
   if (!Number.isFinite(n)) return undefined;
-  return Math.round(n * ({ k: 1e3, m: 1e6, md: 1e9 }[(fr[2] ?? "").toLowerCase() as "k"] ?? 1));
+  return Math.round(n * ({ K: 1e3, M: 1e6, B: 1e9 }[(m[2] ?? "").toUpperCase() as "K"] ?? 1));
 }
 
 type Lockup = {

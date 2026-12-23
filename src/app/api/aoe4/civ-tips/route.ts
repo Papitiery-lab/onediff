@@ -1,5 +1,5 @@
 import { isCivSlug } from "@/games/aoe4/data/civ-guide";
-import { civMatchupTips, generalTips, tipsForCiv, tipView } from "@/games/aoe4/tips";
+import { civMatchupTips, tipsForCiv, tipView } from "@/games/aoe4/tips";
 
 // What a civilization page does not ship up front (the HTML weighed 2.3 MB, audit 17/12): the rest of the tips it plays
 // (part=played), the tips to beat it (part=faced), or one opponent's matchup tips (part=vs&vs=<civ>).
@@ -8,8 +8,6 @@ export function GET(req: Request) {
   const civ = url.searchParams.get("civ") ?? "";
   const lang = url.searchParams.get("lang") === "en" ? "en" : "fr";
   const part = url.searchParams.get("part") ?? "played";
-  // The "basics" page (tips that hold for every civ) loads its tail from here too (audit 23/12: 1.4 MB page).
-  if (part === "general") return Response.json(generalTips().map((x) => tipView(x, lang)), { headers: { "cache-control": "public, max-age=3600, s-maxage=3600" } });
   if (!isCivSlug(civ)) return new Response("Civilisation inconnue", { status: 404 });
   const headers = { "cache-control": "public, max-age=3600, s-maxage=3600" };
   if (part === "faced") return Response.json(tipsForCiv(civ).faced.map((x) => ({ ...tipView(x, lang), vs: [] })), { headers });

@@ -71,13 +71,11 @@ const BASELINE = 10;
 const SUMMARY_WAIT_MS = 1500;
 
 /** Detailed facts for the games we may analyse (aoe4world summaries), at most `limit`. */
-/** The same unit data as the game page, so the 1DIFF rating and the impact read the same here (cached for days). Started early, with the games list. */
-const unitData = () => Promise.all([getUnits().catch(() => null), getUnitCosts().catch(() => null)]);
-
-async function factsFor(games: AccountGame[], limit: number, data: ReturnType<typeof unitData>): Promise<FactsById> {
+async function factsFor(games: AccountGame[], limit: number): Promise<FactsById> {
   const allowed = games.slice(0, limit);
   const out: FactsById = new Map();
-  const [units, costs] = await data;
+  // The same unit data as the game page, so the 1DIFF rating and the impact read the same here (cached for days).
+  const [units, costs] = await Promise.all([getUnits().catch(() => null), getUnitCosts().catch(() => null)]);
   const costOf = costs ? unitCosts(costs) : undefined;
   await Promise.all(
     allowed.map(async (g) => {
@@ -218,9 +216,10 @@ async function Seasons({ id }: { id: number }) {
 /** `embedded`: on someone's profile tab, where the profile head already says whose it is. `path` is the page the filters link back to. */
 export async function ProgressView({ searchParams, embedded = false, path = "/aoe4/progression" }: { searchParams: Promise<Search>; embedded?: boolean; path?: string }) {
   const PATH = path;
-  // Independent reads together (they used to run one after the other).
-  const [lang, t, sp, th] = await Promise.all([getLocale() as Promise<Lang>, getTranslations("Aoe4Progress"), searchParams, getTranslations("Aoe4Habits")]);
-  const data = unitData();
+  const lang = (await getLocale()) as Lang;
+  const t = await getTranslations("Aoe4Progress");
+  const sp = await searchParams;
+  const th = await getTranslations("Aoe4Habits");
   // By default all the player's own accounts added up; ?compte= narrows to one of them.
   const mine = sp.ids ? [] : await myProfiles();
   const one = mine.find((id) => String(id) === sp.compte);
@@ -254,15 +253,13 @@ export async function ProgressView({ searchParams, embedded = false, path = "/ao
   const recent = history.slice(0, 15);
   // The last 20 for « Tes 20 dernières parties » (18/12): 5 more summaries than the goals read, cached.
   const report20 = history.slice(0, REPORT_GAMES);
-  // The signed-in player's goal picks are read while the summaries load.
-  const meP = !embedded && !sp.ids ? currentUser() : null;
-  const facts = await factsFor([...new Map([...week, ...baseline, ...recent, ...report20].map((g) => [g.game.game_id, g])).values()], 40, data);
+  const facts = await factsFor([...new Map([...week, ...baseline, ...recent, ...report20].map((g) => [g.game.game_id, g])).values()], 40);
 
   setAnalysisLang(lang);
   const a = assess(baseline, facts);
   const challenge = civChallenge(history);
   // The player's own picks replace the automatic goals (Martin, 14/12), on their own page only.
-  const me = meP ? await meP : null;
+  const me = !embedded && !sp.ids ? await currentUser() : null;
   const picks = me ? await getGoalPicks(me.db, me.user.id).catch(() => []) : [];
   const slots = weeklyGoals(a, week, facts, recent, picks);
   const goals = slots.filter((g): g is Goal => g !== null);

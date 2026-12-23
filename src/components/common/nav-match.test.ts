@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { AOE4_NAV } from "@/games/aoe4/nav";
-import { WOW_FOREVER_NAV, WOW_NAV } from "@/games/wow/nav";
+import { WOW_NAV } from "@/games/wow/nav";
 import { activeLink, activeTab } from "./nav-match";
 
 const none = new Set<string>();
@@ -15,8 +15,6 @@ describe("AoE IV navigation by intention", () => {
     expect(tab("/aoe4/outils/compositions")).toBe("meta");
     expect(tab("/aoe4/encyclopedie/unites/knight")).toBe("learn");
     expect(tab("/aoe4/outils/arbre")).toBe("learn");
-    expect(tab("/aoe4/builds/editeur")).toBe("builds");
-    expect(tab("/aoe4/builds/u-abc")).toBe("builds");
     expect(tab("/aoe4/outils/simulateur")).toBe("tools");
     expect(tab("/aoe4/outils")).toBe("tools");
     expect(tab("/aoe4/classements")).toBe("competition");
@@ -57,37 +55,5 @@ describe("WoW navigation", () => {
     expect(wow("/wow/personnage")).toBe("myProfile");
     expect(wow("/wow/guilde")).toBe("myProfile");
     expect(wow("/wow/personnage/eu/hellfire/skivesnulle")).toBeUndefined();
-  });
-});
-
-describe("Menus lot (audit 23/12)", () => {
-  const links = (label: string) => AOE4_NAV.tabs.find((t) => t.label === label)?.links ?? [];
-  it("keeps Learn at six entries at most and Me at five", () => {
-    expect(links("learn").length).toBeLessThanOrEqual(6);
-    expect(links("myProfile").length).toBeLessThanOrEqual(5);
-  });
-  it("keeps every moved or merged address under a tab and a line", () => {
-    const line = (path: string, tabLabel: string) => activeLink(activeTab(AOE4_NAV, path, none)?.label === tabLabel ? activeTab(AOE4_NAV, path, none) : undefined, path)?.label;
-    expect(tab("/aoe4/regarder")).toBe("learn");
-    expect(line("/aoe4/regarder", "learn")).toBe("videos");
-    expect(tab("/aoe4/outils/arbre")).toBe("learn");
-    expect(line("/aoe4/outils/arbre", "learn")).toBe("encyclopedia");
-    expect(tab("/aoe4/outils/meilleures-parties")).toBe("competition");
-    expect(tab("/aoe4/moi/badges")).toBe("myProfile");
-    expect(tab("/aoe4/historique")).toBe("myProfile");
-    const mine = new Set(["1"]);
-    expect(activeLink(activeTab(AOE4_NAV, "/aoe4/joueurs/1/badges", mine), "/aoe4/joueurs/1/badges")?.label).toBe("overview");
-  });
-  it("lists the same tools in the menu and on the Tools page", () => {
-    expect(links("tools").map((l) => l.label)).toContain("tournament");
-  });
-  it("puts the Forever auction house under Tools", () => {
-    expect(activeTab(WOW_FOREVER_NAV, "/wow/forever/hotel-des-ventes", none)?.label).toBe("tools");
-    expect(WOW_FOREVER_NAV.tabs.find((t) => t.label === "tools")?.href).toBe("/wow/forever/hotel-des-ventes");
-    expect(WOW_FOREVER_NAV.tabs.find((t) => t.label === "learn")?.links?.some((l) => l.href.includes("hotel-des-ventes"))).toBe(false);
-  });
-  it("links the predictions filtered on the game", () => {
-    expect(links("competition").find((l) => l.label === "predictions")?.href).toBe("/pronostics?jeu=aoe4");
-    expect(activeTab(AOE4_NAV, "/pronostics", none)?.label).toBe("competition");
   });
 });

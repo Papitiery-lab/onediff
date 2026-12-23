@@ -3,7 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { EmptyState } from "@/components/common/empty-state";
 import { Link } from "@/i18n/navigation";
 import { PVP_BRACKETS, type PvpBracketId } from "@/games/wow/blizzard";
-import { getPvpSpecUsage, offeredFloors, PVP_FLOORS, withFloor, type PvpSpec } from "@/games/wow/pvp";
+import { getPvpSpecUsage, PVP_FLOORS, withFloor, type PvpSpec } from "@/games/wow/pvp";
 import { ClassIcon } from "@/games/wow/components/class-icon";
 
 export const TIER_COLOR: Record<PvpSpec["tier"], string> = { S: "#ff8f1f", A: "#f6b52a", B: "#14c4b4", C: "#3d8bff" };
@@ -36,13 +36,11 @@ export const parseFloor = (v: string | string[] | undefined): number => {
 
 /** Rating floor pills (all, 1800+, 2150+, 2400+): the usage and win rate are recomputed on the players above it. */
 export async function FloorTabs({ base, bracket, floor }: { base: string; bracket: PvpBracketId; floor: number }) {
-  const [t, raw] = await Promise.all([getTranslations("Wow"), getPvpSpecUsage(bracket)]);
-  const floors = [0, ...(raw ? offeredFloors(raw) : []), ...(floor && !(raw && offeredFloors(raw).includes(floor)) ? [floor] : [])];
-  if (floors.length < 2) return null;
+  const t = await getTranslations("Wow");
   return (
     <nav className="flex flex-wrap items-center gap-2" aria-label={t("pvpFloorLabel")}>
       <span className="text-sm text-muted-foreground">{t("pvpFloorLabel")}</span>
-      {floors.map((x) => (
+      {PVP_FLOORS.map((x) => (
         <Link key={x} href={`${base}?mode=${bracket}${x ? `&min=${x}` : ""}`} className={`inline-flex min-h-11 items-center rounded-lg border px-3 text-sm font-medium transition ${x === floor ? "border-info bg-info/15 text-foreground" : "border-border bg-card hover:border-info"}`}>
           {x ? `${x}+` : t("pvpFloorAll")}
         </Link>

@@ -14,9 +14,7 @@
     "draft": "AoE IV draft: bans, picks and snipes",
     "civMatch": "Which civ is for me? AoE IV",
     "paths": "AoE IV paths by level",
-    "buildEditor": "AoE IV build editor",
-    "tournament": "AoE IV tournament maker: brackets, groups, Swiss rounds",
-    "buildFavorites": "My favourite AoE IV builds"
+    "buildEditor": "AoE IV build editor"
   },
   "Aoe4MyStats": {
     "loading": "Loading…"
@@ -517,17 +515,7 @@
     "fromVideo": "Build written down by 1DIFF from {creator}'s video.",
     "localSteps": "The steps follow what the video says and shows: game times and villagers read on screen. An empty cell: the video does not give that number.",
     "madeOn1diff": "Build written on 1DIFF by its author.",
-    "editBuild": "Edit",
-    "favAdd": "Favourite",
-    "favRemove": "In your favourites",
-    "favSignin": "Sign in to keep this build",
-    "favLimit": "You reached 100 favourites.",
-    "favError": "Not possible right now, try again.",
-    "remix": "Copy and edit",
-    "remixOf": "Based on the build",
-    "economy": "Villagers per resource",
-    "send": "Send",
-    "sendCopied": "Link copied: open it on your phone."
+    "editBuild": "Edit"
   },
   "Aoe4BuildsPage": {
     "feudal": "Feudal",
@@ -544,16 +532,7 @@
     "communityBuildOrdersByCivilization": "Community build orders, by civilization and play style.",
     "loadingBuilds": "Loading builds…",
     "by": "by {author}",
-    "writeMine": "Write my build",
-    "sort": "Sort",
-    "sorts": {
-      "recommandes": "Recommended",
-      "vus": "Most viewed",
-      "recents": "Newest"
-    },
-    "moreFilters": "Season and map",
-    "season": "Season",
-    "map": "Map"
+    "writeMine": "Write my build"
   },
   "Aoe4Progress": {
     "pickGroup": {
@@ -828,10 +807,6 @@
     "techLabel": "Technologies",
     "techText": "Effect, cost and age.",
     "tool": {
-      "tree": {
-        "label": "Technology tree",
-        "text": "Every civ's technologies and what they unlock."
-      },
       "tier": {
         "label": "Civ tier list",
         "text": "Win rate by mode, Elo and map."
@@ -1007,7 +982,7 @@
   },
   "CoinBalance": {
     "locale": "en-US",
-    "label": "{n} 1Coins available, {pending} more at stake on your predictions. Open predictions"
+    "label": "{n} 1Coins, {pending} at stake on your predictions. Open predictions"
   },
   "AccountMenu": {
     "signIn": "Sign in",
@@ -1022,11 +997,6 @@
     "levels": "My levels"
   },
   "Account": {
-    "groupProfile": "Profile",
-    "groupSecurity": "Sign-in and security",
-    "groupGames": "Game accounts",
-    "groupPrefs": "Preferences and data",
-    "toc": "Page contents",
     "lolStats": "Combined stats of my LoL accounts",
     "otherAccounts": "Other accounts",
     "title": "My account",
@@ -1216,10 +1186,6 @@
     "sortOldest": "Oldest"
   },
   "Nav": {
-    "new": "New",
-    "videosTabLatest": "Latest videos",
-    "videosTabGames": "Games to watch",
-    "more": "More",
     "hotsHeroes": "Heroes",
     "hotsHeroesDesc": "Talents and abilities of all 90 heroes",
     "hotsMaps": "Maps",
@@ -1256,7 +1222,7 @@
     "statistics": "Statistics",
     "myAccounts": "My accounts",
     "learnAll": "Learn everything",
-    "learnAllDesc": "Patches, paths, videos, encyclopedia…",
+    "learnAllDesc": "Patches, paths, builds, encyclopedia…",
     "allTools": "All tools",
     "techTree": "Tech tree",
     "teams": "Team comps",
@@ -1408,12 +1374,7 @@
     "buildEditor": "Build editor",
     "buildEditorDesc": "Write and share your build",
     "badges": "Badges",
-    "badgesDesc": "All my badges and titles",
-    "tournament": "Tournaments",
-    "tournamentDesc": "Brackets, groups and Swiss rounds",
-    "buildsAll": "All builds",
-    "buildFavorites": "My favourites",
-    "buildFavoritesDesc": "The builds you kept"
+    "badgesDesc": "All my badges and titles"
   },
   "Lol": {
     "hubSignIn": "Sign in to see your profile and games.",
@@ -1545,8 +1506,7 @@
     "allLevels": "All levels",
     "patch": "Patch {patch}",
     "patchCurrent": "Current patch",
-    "tierHelp": "S, A, B: tournament tier on Liquipedia (S = the biggest)",
-    "tierWidened": "Too few games at {rank} + in this mode: the league below is added."
+    "tierHelp": "S, A, B: tournament tier on Liquipedia (S = the biggest)"
   },
   "Aoe4Game": {
     "win": "Win",
@@ -1894,7 +1854,6 @@
     "helpMeta": "These badges compare your games with the tier list of your level in each queue (1v1, 2v2, 3v3, 4v4, ranked or quick match): Metaslave Killer if you beat S-tier civs more often than you lose to them, Metaslave if you nearly always play an S-tier civ, Exotic if one of your favourite civs is a rare pick, Out Meta if one of them is D-tier. They follow the meta: a patch can move them."
   },
   "Aoe4Tools": {
-    "alsoUseful": "Also useful, in the other tabs:",
     "title": "Tools",
     "encyclopedia": {
       "title": "Encyclopedia",
@@ -1943,10 +1902,6 @@
     "civMatch": {
       "title": "Which civ is for me?",
       "text": "30 questions about how you play, and the civilizations that fit you, with their current numbers."
-    },
-    "tournament": {
-      "title": "Tournament maker",
-      "text": "Single or double elimination, groups, Swiss rounds: entrants play their matches in a draft room and the bracket fills itself."
     }
   },
   "Aoe4Videos": {
@@ -2684,8 +2639,8 @@
   },
   "Seo": {
     "home": {
-      "title": "1DIFF · AoE IV, StarCraft II, Pokémon and WoW analysis",
-      "description": "Analyze your Age of Empires IV games: score out of 100, MVP, tips. Encyclopedias, tier lists and esports for StarCraft II, Pokémon and WoW. Free, no ads."
+      "title": "1DIFF · AoE IV, DoW IV, SC2 and HotS game analysis",
+      "description": "Analyze your Age of Empires IV games: score out of 100, MVP, tips. Encyclopedias, tier lists and esports for DoW IV, StarCraft II, HotS. Free, no ads."
     },
     "aoe4": {
       "title": "Age of Empires IV: game analysis and meta",
@@ -2775,10 +2730,6 @@
     "tftPlayer": {
       "title": "{name} · TFT profile",
       "description": "Teamfight Tactics profile of {name}."
-    },
-    "lolGame": {
-      "title": "{name}'s game · LoL",
-      "description": "League of Legends game analysis for {name}."
     },
     "lolPlayer": {
       "title": "{name} · LoL profile",
@@ -3253,7 +3204,6 @@
     "building": "Building"
   },
   "Aoe4Preview": {
-    "shownOfItems": "{shown} of {total}",
     "showMore": "Show more",
     "shownOf": "{shown} of {total} games",
     "mapLink": "Map {map}",
@@ -3369,8 +3319,6 @@
     "playersSource": "aoe4world's tournament Elo ranking, refreshed every few hours."
   },
   "Predictions": {
-    "withdraw": "Withdraw my vote",
-    "howTitle": "How it works",
     "league": "League",
     "allLeagues": "All",
     "pokemonHint": "Predict the top-cut matches before they start. As soon as one match of a round has a result, votes for that round close.",
@@ -3398,8 +3346,7 @@
     "sourcesDown": "The tournament calendars aren't answering right now. Try again in a few minutes.",
     "noneOpen": "No match is open for votes right now. Come back when the next matches are announced.",
     "leaderboard": "1DIFF ranking",
-    "seasonTop10": "Top 10",
-    "seasonNotice": "The current season ends on {date}: points and 1Coins then restart from zero (a season lasts three months) and the final ranking is kept. Your badges and their 1Coins stay. The top 10 earn reward 1Coins (300, 200, 150, then 75).",
+    "seasonNotice": "On 1 January 2027, points and 1Coins restart from zero for a new season: the final 2026 ranking is kept. Your badges and their 1Coins stay.",
     "pastSeason": "Final {season} ranking (points)",
     "emptyBoard": "The ranking fills up as soon as the first results are in.",
     "history": "Your latest predictions",
@@ -4622,9 +4569,7 @@
     "foreverVideosEmpty": "No video on this topic yet: they show up here as soon as the followed channels post some.",
     "foreverGuidesIntro": "WoW Forever guide videos from the channels 1DIFF follows, refreshed every day.",
     "foreverRecent": "Already looked up on this device",
-    "foreverPlaceholder": "Name Surname",
-    "slotEmpty": "Empty",
-    "foreverGuildPlaceholder": "Guild name",
+    "foreverPlaceholder": "Name-Surname",
     "foreverHomeTitle": "WoW Forever",
     "foreverHomeIntro": "The game of twenty years ago, back. Find your character with its name and surname.",
     "foreverSoonTitle": "Coming soon",
@@ -6064,10 +6009,7 @@
     "joinTeam": "Join {name} as a teammate",
     "joinCaptain": "Join as the opposing captain",
     "mateInfo": "Your captain {name} makes the choices: you see your team's secret picks.",
-    "weWon": "My team won",
-    "civBansChoice": "Civilization bans per player",
-    "civBansAuto": "Auto",
-    "civBansHint": "Auto: 1 ban each up to BO3, 2 beyond. 0 for a series without bans."
+    "weWon": "My team won"
   },
   "Aoe4CivMatch": {
     "title": "Which civ is for me?",
@@ -6300,7 +6242,7 @@
   },
   "Aoe4BuildEditor": {
     "title": "Build editor",
-    "lead": "Write your build order line by line: time, villagers, split, what to do. Add game pictures, import a build or start from an existing one. It then opens like any build, with the timer, comes first among the overlay's builds when you play that civilization, and you share it by its link.",
+    "lead": "Write your own build order, step by step: time, villagers, split, what to do. It then opens like any build, with the timer, comes first in the overlay's builds when you play that civilization, and you share it by its link.",
     "mine": "My builds",
     "newBuild": "New build",
     "edit": "Edit",
@@ -6314,6 +6256,7 @@
     "video": "YouTube video (optional)",
     "videoHint": "A youtube.com or youtu.be link: the video shows on the build's page.",
     "steps": "Steps",
+    "age": "Age",
     "time": "Time",
     "villagers": "Vill.",
     "food": "Food",
@@ -6338,182 +6281,6 @@
     "errorBusy": "Too many saves at once, try again in a minute.",
     "errorNotFound": "This build no longer exists.",
     "stepN": "Step {n}",
-    "localDraft": "Your draft stays on this device in the meantime.",
-    "addBelow": "Add a step below",
-    "more": "More actions",
-    "nextAge": "Next age from here",
-    "prevAge": "Previous age from here",
-    "icons": "Game pictures",
-    "iconsSearch": "Search a picture…",
-    "iconsPickCiv": "Pick the build's civilization first.",
-    "iconsNone": "No picture found.",
-    "iconsUnits": "Units",
-    "iconsBuildings": "Buildings",
-    "iconsTechnologies": "Technologies",
-    "iconsLoading": "Loading…",
-    "import": "Import",
-    "importFile": "A .json or .bo file (an overlay or aoe4guides export)",
-    "importPaste": "Or paste the file's content",
-    "importPasteGo": "Read this text",
-    "importBad": "This file is not a build the editor can read.",
-    "importReplace": "Replace the current build with the imported one?",
-    "export": "Export (.bo)",
-    "keys": "Keyboard: Enter goes to the next field, Alt+Enter adds a step below, Alt+Shift+Enter duplicates it, Alt+↑ and Alt+↓ move it.",
-    "copyOf": "Copy of “{title}”: the source will be named on your build's page.",
-    "copySuffix": "(copy)",
-    "iconsResources": "Resources",
-    "iconsLandmarks": "Landmarks"
-  },
-  "Aoe4Tourney": {
-    "title": "Tournament maker",
-    "lead": "Pick a format, send the link, and the bracket fills itself: each match is played in a draft room, and its score lands in the tournament.",
-    "signIn": "Sign in to create a tournament.",
-    "name": "Tournament name",
-    "kind": "Format",
-    "kinds": {
-      "single": {
-        "name": "Single elimination",
-        "text": "One loss and you are out. Round of 16, quarters, semis, final, depending on the entrants."
-      },
-      "double": {
-        "name": "Double elimination",
-        "text": "A winners bracket and a losers bracket: you must lose twice to go out."
-      },
-      "groups": {
-        "name": "Groups then bracket",
-        "text": "Groups where everyone meets, then the best in single elimination."
-      },
-      "swiss": {
-        "name": "Swiss rounds",
-        "text": "Each round you meet a player on the same record. Nobody is knocked out."
-      },
-      "roundrobin": {
-        "name": "Round robin",
-        "text": "Everyone meets everyone. For 3 to 12 entrants."
-      }
-    },
-    "thirdPlace": "Play a third-place match",
-    "groupCount": "Number of groups",
-    "groupCountHint": "Empty: groups of about 4.",
-    "qualify": "Qualified per group",
-    "swissRounds": "Number of rounds",
-    "swissRoundsHint": "Empty: enough rounds to leave one unbeaten player (3 rounds for 8, 4 for 16).",
-    "auto": "Auto",
-    "matchFormat": "Match format",
-    "finalFormat": "Final format",
-    "same": "Same as the others",
-    "finalFormatHint": "For a final longer than the other matches.",
-    "mapsHint": "The maps of every room of the tournament. At least as many as games in the longest match.",
-    "create": "Create the tournament",
-    "mine": "My tournaments",
-    "noneMine": "No tournament yet.",
-    "entrantCount": "{n, plural, =0 {no entrant} one {# entrant} other {# entrants}}",
-    "running": "running",
-    "open": "registration open",
-    "errorTooMany": "You created many tournaments today. Try again tomorrow.",
-    "errorOptions": "A name or maps are missing: at least as many maps as games in the longest match.",
-    "how": "How it works",
-    "how1": "Create the tournament: format, 1v1 or teams, match length, bans, maps.",
-    "how2": "Send the link. Each player registers with their 1DIFF account; you can also add a name by hand.",
-    "how3": "Order the seeds (or shuffle), then start. The bracket, the groups or the first round are created.",
-    "how4": "The two players of a match open its draft room. When the series ends, the score fills the tournament. You can also enter a score yourself.",
-    "notFound": "This tournament does not exist, or no longer.",
-    "newOne": "Create a tournament",
-    "finalShort": "final",
-    "by": "run by {name}",
-    "share": "Copy the tournament link",
-    "copied": "Link copied",
-    "entrants": "Entrants",
-    "entrantsHint": "From {min} to {max} entrants for this format. The order of the list sets the seeds.",
-    "noEntrants": "Nobody yet. Send the tournament link.",
-    "up": "Move up",
-    "down": "Move down",
-    "remove": "Remove",
-    "you": "you",
-    "byHand": "added by hand",
-    "signInToRegister": "Sign in to register.",
-    "signInLink": "Sign in",
-    "registered": "You are registered. Come back here when the tournament starts.",
-    "unregister": "Unregister",
-    "registerTitle": "Register",
-    "teamName": "Team name",
-    "teamHint": "You register your team as its captain. Your teammates will join the rooms with their accounts.",
-    "register": "Register",
-    "profile": "Which profile should show my results?",
-    "profileNone": "None",
-    "profileHint": "Your series will show on this AoE IV profile, and on it only.",
-    "organizer": "Organizer",
-    "addName": "Add an entrant by hand",
-    "add": "Add",
-    "addHint": "For a player without a 1DIFF account: you will enter their scores yourself.",
-    "shuffle": "Shuffle",
-    "start": "Start the tournament",
-    "startHint": "Once started, the list of entrants no longer changes.",
-    "ownerHint": "You are the organizer: “Score” under a match lets you enter or correct it, as long as the next match has not been played.",
-    "errors": {
-      "forbidden": "Only the organizer can do that.",
-      "started": "The tournament has already started.",
-      "notStarted": "The tournament has not started yet.",
-      "full": "The tournament is full.",
-      "already": "You are already registered.",
-      "name": "A name is missing.",
-      "few": "Not enough entrants yet for this format.",
-      "match": "This match does not exist.",
-      "locked": "This score can no longer change: a match that depends on it has been played. Correct the next match first.",
-      "score": "This score is not possible for this match format.",
-      "busy": "Too many actions at once, try again in a moment.",
-      "notYou": "Only the two players of the match can open its room."
-    },
-    "board": {
-      "final": "Final",
-      "semi": "Semi-finals",
-      "quarter": "Quarter-finals",
-      "round": "Round {n}",
-      "roundOf": "Round of {players}",
-      "grandFinal": "Grand final",
-      "thirdPlace": "Third place",
-      "winners": "Winners bracket",
-      "losers": "Losers bracket",
-      "bracket": "Final bracket",
-      "group": "Group {group}",
-      "groups": "Groups",
-      "swiss": "Swiss rounds ({n} rounds)",
-      "roundRobin": "Round robin",
-      "table": "Standings",
-      "winnerOf": "Winner of match {n}",
-      "loserOf": "Loser of match {n}",
-      "placeOf": "Place {rank} of group {group}",
-      "bye": "Bye",
-      "matchN": "Match {n}",
-      "bo": "BO{n}",
-      "openRoom": "Open the draft room",
-      "joinRoom": "Go to the room",
-      "seeRoom": "See the draft",
-      "enterScore": "Score",
-      "save": "Save",
-      "clear": "Clear",
-      "locked": "Score locked",
-      "played": "matches",
-      "wins": "W",
-      "losses": "L",
-      "games": "Games",
-      "buchholz": "Tie-break",
-      "champion": "{name} wins the tournament!",
-      "toPlay": "Matches to play: {n}",
-      "waiting": "Waiting for the next matches."
-    }
-  },
-  "Aoe4BuildFavorites": {
-    "title": "My favourite builds",
-    "lead": "A heart on a build keeps it here. When you play a civilization, its favourites come first among the overlay's builds.",
-    "signin": "Sign in to keep favourite builds.",
-    "signinLink": "Sign in",
-    "none": "No favourite yet. Open a build and tap the heart.",
-    "remove": "Remove {title} from favourites",
-    "importTitle": "Bring favourites from elsewhere",
-    "importHint": "Paste the links of your aoe4guides.com or 1DIFF builds, one per line ({max} at a time).",
-    "importGo": "Add to my favourites",
-    "imported": "{added, plural, =0 {No build added} one {# build added} other {# builds added}} out of {read, plural, =0 {no link read} one {# link read} other {# links read}}.",
-    "tooMany": "Too many imports at once, try again in an hour."
+    "localDraft": "Your draft stays on this device in the meantime."
   }
 }

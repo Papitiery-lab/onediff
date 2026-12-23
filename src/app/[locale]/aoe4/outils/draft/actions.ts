@@ -9,7 +9,6 @@ import { FORMATS, TEAM_SIZES, type Action, type Format, type TeamSize } from "@/
 import { draftCivs, isDraftMap } from "@/games/aoe4/draft/pools";
 import { ownDraftProfiles } from "@/games/aoe4/draft/profiles";
 import { createRoom, move, type JoinAction, type MoveResult } from "@/games/aoe4/draft/store";
-import { mayJoinRoom, syncRoom } from "@/games/aoe4/tourney/store";
 
 const TIMERS = [0, 30, 60, 90, 120];
 
@@ -35,12 +34,9 @@ export async function createDraftRoom(form: FormData): Promise<void> {
   // 20 rooms an hour per account is plenty for a tournament night, and keeps a script from filling the table.
   if (await throttled(c.db, `draft:${c.user.id}`, 20, 60)) return redirect({ href: "/aoe4/outils/draft?erreur=trop", locale });
   const profile = await chosenProfile(c.db, c.user.id, form.get("profile"));
-  // "auto" (or anything else) keeps the usual rule; a number from the list is the host's choice.
-  const bans = form.get("civBans");
-  const civBans = bans !== null && /^[0-4]$/.test(String(bans)) ? Number(bans) : null;
   const tournament = String(form.get("tournament") ?? "");
   const teamName = teamSize > 1 ? String(form.get("teamName") ?? "") : null;
-  const id = await createRoom(c.db, c.user.id, { format: format as Format, timer, mapPool: maps, civPool: draftCivs("en").map((x) => x.slug), tournament, profile, teamSize, teamName, civBans });
+  const id = await createRoom(c.db, c.user.id, { format: format as Format, timer, mapPool: maps, civPool: draftCivs("en").map((x) => x.slug), tournament, profile, teamSize, teamName });
   redirect({ href: `/aoe4/outils/draft/${id}`, locale });
 }
 
@@ -57,10 +53,5 @@ export async function draftMove(room: string, action: Action | JoinAction): Prom
     : action.type === "join" ? { type: "join", profile: await chosenProfile(c.db, c.user.id, action.profile), teamName: String(action.teamName ?? "").slice(0, 60) }
     : action.type === "joinTeam" ? { type: "joinTeam", side: action.side === 1 ? 1 : 0, profile: await chosenProfile(c.db, c.user.id, action.profile) }
     : { type: action.type, value: String(action.value ?? "").slice(0, 40) };
-  // The room of a tournament match seats that match's two entrants only.
-  if (clean.type === "join" && !(await mayJoinRoom(c.db, String(room), c.user.id).catch(() => true))) return { ok: false, error: "notEntrant", view: null };
-  const result = await move(c.db, String(room), c.user.id, clean);
-  // A confirmed result may end the series: the tournament's tree follows at once.
-  if (result.ok && clean.type === "report") await syncRoom(c.db, String(room)).catch(() => undefined);
-  return result;
+  return move(c.db, String(room), c.user.id, clean);
 }

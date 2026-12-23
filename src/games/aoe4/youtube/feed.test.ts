@@ -81,19 +81,5 @@ describe("latest and mostViewed", () => {
   const now = Date.parse("2026-12-05T00:00:00Z");
 
   it("sorts newest first", () => expect(latest(vids, 2).map((v) => v.id)).toEqual(["b", "a"]));
-  it("lets no channel take the whole row", () => {
-    const v = (id: string, channel: string, day?: number) => ({ id, title: "", channel, published: day ? `2026-12-${String(day).padStart(2, "0")}T00:00:00Z` : undefined });
-    const list = [v("a1", "A", 20), v("a2", "A", 19), v("a3", "A", 18), v("a4", "A", 17), v("b1", "B", 10), v("c1", "C", 5)];
-    expect(latest(list, 4).map((x) => x.id)).toEqual(["a1", "a2", "b1", "c1"]);
-    // Everything asked: plain date order.
-    expect(latest(list, 10).map((x) => x.id)).toEqual(["a1", "a2", "a3", "a4", "b1", "c1"]);
-    // One channel only: it fills the row.
-    expect(latest(list.slice(0, 4), 3).map((x) => x.id)).toEqual(["a1", "a2", "a3"]);
-  });
-  it("deals undated videos out channel by channel, after the dated ones", () => {
-    const u = (id: string, channel: string) => ({ id, title: "", channel });
-    const list = [u("a1", "A"), u("a2", "A"), u("a3", "A"), u("b1", "B"), u("b2", "B"), { ...u("c1", "C"), published: "2026-12-01T00:00:00Z" }];
-    expect(latest(list, 4).map((x) => x.id)).toEqual(["c1", "a1", "b1", "a2"]);
-  });
   it("ranks views within the window only", () => expect(mostViewed(vids, 5, now).map((v) => v.id)).toEqual(["a", "b"]));
 });

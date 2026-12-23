@@ -9,12 +9,7 @@ import { connection } from "next/server";
 import { getDb, hasDatabase } from "@/core/db";
 import { currentUser } from "@/core/account/current";
 import { getUserBuild, isUserBuildId } from "@/games/aoe4/builds/user-builds";
-import { CopyPlus, ExternalLink } from "lucide-react";
-import { isFavorite } from "@/games/aoe4/builds/favorites";
-import { economyPoints } from "@/games/aoe4/builds/economy";
-import { BuildEconomy } from "@/games/aoe4/components/build-economy";
-import { SendBuild } from "@/games/aoe4/components/send-build";
-import { FavoriteButton, type FavoriteLabels } from "@/games/aoe4/components/favorite-button";
+import { ExternalLink } from "lucide-react";
 import { buildUrl, getBuild, type Aoe4GuidesError } from "@/games/aoe4/aoe4guides/client";
 import { ageName } from "@/games/aoe4/data/catalog";
 import { AGES, CIVS, civCodeLabel, isCivCode, mapLabel } from "@/games/aoe4/aoe4guides/civs";
@@ -124,15 +119,6 @@ async function userBuild(id: string) {
   return db ? getUserBuild(db, id).catch(() => null) : null;
 }
 
-/** The heart, read for the visitor alone: the build itself stays cached for everyone. */
-async function FavoriteSlot({ id }: { id: string }) {
-  await connection();
-  const [c, t] = await Promise.all([currentUser().catch(() => null), getTranslations("Aoe4BuildPage")]);
-  const on = c ? await isFavorite(c.db, c.user.id, id).catch(() => false) : false;
-  const labels: FavoriteLabels = { add: t("favAdd"), remove: t("favRemove"), signin: t("favSignin"), limit: t("favLimit"), error: t("favError") };
-  return <FavoriteButton id={id} on={on} signedIn={!!c} labels={labels} />;
-}
-
 async function Build({ params }: { params: Promise<{ id: string }> }) {
   const lang = (await getLocale()) as Lang;
   const tr = await getTranslations("Aoe4BuildPage");
@@ -191,14 +177,6 @@ async function Build({ params }: { params: Promise<{ id: string }> }) {
             {mine ? (
               <Link href={`/aoe4/builds/editeur?id=${b.id}`} className="font-medium text-brand-text hover:underline">{tr("editBuild")}</Link>
             ) : null}
-            {b.remixOf ? (
-              // The build it was copied from is named and linked (asked by aoe4guides for theirs).
-              <span className="block">
-                {tr("remixOf")}{" "}
-                <Link href={`/aoe4/builds/${b.remixOf.id}`} className="font-medium text-brand-text hover:underline">{b.remixOf.title}</Link>
-                {b.remixOf.author ? ` (${b.remixOf.author})` : ""}
-              </span>
-            ) : null}
           </p>
         ) : b.local ? (
           // Written on 1DIFF from the video: the creator and the video are the source.
@@ -218,16 +196,6 @@ async function Build({ params }: { params: Promise<{ id: string }> }) {
             </a>
           </div>
         )}
-        <div className="flex flex-wrap items-center gap-2 pt-1">
-          <Suspense fallback={<span className="inline-block h-11 w-28 animate-pulse rounded-lg bg-muted/40" aria-hidden />}>
-            <FavoriteSlot id={b.id} />
-          </Suspense>
-          <Link href={`/aoe4/builds/editeur?depuis=${b.id}`} rel="nofollow" className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-border px-3 text-sm font-semibold hover:border-info">
-            <CopyPlus className="size-4" aria-hidden />
-            {tr("remix")}
-          </Link>
-          <SendBuild title={b.title} label={tr("send")} copied={tr("sendCopied")} />
-        </div>
       </header>
 
       {videoId && (
@@ -255,13 +223,6 @@ async function Build({ params }: { params: Promise<{ id: string }> }) {
           ))}
         </dl>
       )}
-
-      <BuildEconomy
-        points={economyPoints(b)}
-        ages={timings.map(([label, v]) => ({ label, t: v.t }))}
-        labels={{ food: pick(lang, "Nourriture", "Food"), wood: pick(lang, "Bois", "Wood"), gold: pick(lang, "Or", "Gold"), stone: pick(lang, "Pierre", "Stone") }}
-        title={tr("economy")}
-      />
 
       <BuildTimer steps={timerSteps(b)} />
 

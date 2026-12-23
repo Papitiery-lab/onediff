@@ -76,7 +76,7 @@ export function ProfileSecurity({ username, hasPassword, hasEmail }: { username:
   return (
     <>
       <section className="space-y-3">
-        <h3 className="text-xl font-bold">{t("usernameTitle")}</h3>
+        <h2 className="text-2xl font-bold">{t("usernameTitle")}</h2>
         <p className="text-sm text-muted-foreground">{username ? t("usernameChange") : t("usernameCreate")}</p>
         <form action={changeUsername} className="flex max-w-xl flex-wrap items-end gap-2">
           <div className="min-w-0 flex-1">
@@ -87,7 +87,7 @@ export function ProfileSecurity({ username, hasPassword, hasEmail }: { username:
         <p className="text-xs text-muted-foreground">{t("usernameHint")}</p>
       </section>
       <section className="space-y-3">
-        <h3 className="text-xl font-bold">{t("passwordTitle")}</h3>
+        <h2 className="text-2xl font-bold">{t("passwordTitle")}</h2>
         {!hasEmail ? (
           <p className="text-sm text-muted-foreground">{t("needEmail")}</p>
         ) : (

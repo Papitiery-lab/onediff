@@ -2,7 +2,7 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { EmptyState } from "@/components/common/empty-state";
 import { Link } from "@/i18n/navigation";
-import { getForeverAuctionIndex, getForeverItem, getForeverItemClass, getForeverPrices, getRetailItemLite, QUALITY_COLOR, searchItemIds, type ForeverHouse, type ForeverPrice } from "@/games/wow/blizzard";
+import { getForeverAuctionIndex, getForeverItem, getForeverItemClass, getForeverPrices, QUALITY_COLOR, searchItemIds, type ForeverHouse, type ForeverPrice } from "@/games/wow/blizzard";
 import { isRegion, type WowRegion } from "@/games/wow/model";
 
 /** Copper to "12g 34s 56c". */
@@ -14,8 +14,8 @@ export const money = (c: number) => {
 };
 
 const SHOWN = 40;
-/** How many of the best-sorted items get their category read when a category is picked (40 reads at a time, stopping as soon as 40 items match; each read cached for days). */
-const CANDIDATES = 1200;
+/** How many of the best-sorted items get their category read when a category is picked (24 reads at a time, each cached for days). */
+const CANDIDATES = 240;
 /** Categories as the game's auction house offers them, with the item class ids (Classic era) each one gathers. */
 export const AH_CATEGORIES: { key: string; classes: number[] }[] = [
   { key: "weapon", classes: [2] },
@@ -75,8 +75,8 @@ export async function ForeverAuctions({ searchParams }: { searchParams: Promise<
     if (cat && !lookup) {
       const pool = sorted.slice(0, CANDIDATES);
       const kept: ForeverPrice[] = [];
-      for (let i = 0; i < pool.length && kept.length < SHOWN; i += 40) {
-        const chunk = pool.slice(i, i + 40);
+      for (let i = 0; i < pool.length && kept.length < SHOWN; i += 24) {
+        const chunk = pool.slice(i, i + 24);
         const classes = await Promise.all(chunk.map((p) => getForeverItemClass(p.id, region)));
         chunk.forEach((p, k) => {
           const c = classes[k];
@@ -86,7 +86,7 @@ export async function ForeverAuctions({ searchParams }: { searchParams: Promise<
       rows = kept;
     } else rows = sorted.slice(0, SHOWN);
   }
-  const items = await Promise.all(rows.map(async (r) => (await getForeverItem(r.id, loc, region)) ?? (await getRetailItemLite(r.id, loc, region))));
+  const items = await Promise.all(rows.map((r) => getForeverItem(r.id, loc, region)));
   return (
     <div className="space-y-5">
       <nav aria-label={t("houses")} className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">

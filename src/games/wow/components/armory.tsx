@@ -6,9 +6,8 @@ import { TalentGrid, type Tone, type Usage } from "@/games/wow/components/talent
 import { QUALITY_COLOR, type Armory, type ArmoryItem, type TalentNode, type TalentTree } from "@/games/wow/blizzard";
 
 const LEFT = ["HEAD", "NECK", "SHOULDER", "BACK", "CHEST", "WRIST"];
-// Six slots on each side of the render (rings on the right), weapons then trinkets below: the same count left and right whatever is worn.
-const RIGHT = ["HANDS", "WAIST", "LEGS", "FEET", "FINGER_1", "FINGER_2"];
-const BOTTOM = ["MAIN_HAND", "OFF_HAND", "RANGED", "TRINKET_1", "TRINKET_2"];
+const RIGHT = ["HANDS", "WAIST", "LEGS", "FEET"];
+const BOTTOM = ["MAIN_HAND", "OFF_HAND", "FINGER_1", "FINGER_2", "TRINKET_1", "TRINKET_2"];
 const STAT_ICON: Record<string, LucideIcon> = { main: Sword, stamina: Heart, crit: Crosshair, haste: Gauge, mastery: Sparkles, versatility: Layers };
 
 type Tr = Awaited<ReturnType<typeof getTranslations<"Wow">>>;
@@ -60,12 +59,6 @@ export async function ArmorySection({ armory, name, subtitle, ilvl, forever }: {
   const t = await getTranslations("Wow");
   const bySlot = (slots: string[]) => slots.flatMap((s) => armory.items.filter((i) => i.slotType === s));
   const missing = armory.items.length === 0;
-  // A side column keeps its six places: an empty slot (nothing worn, or an item Blizzard does not list) shows as a dashed tile.
-  const side = (slots: string[], align: "left" | "right") =>
-    slots.map((s) => {
-      const i = armory.items.find((x) => x.slotType === s);
-      return <li key={s}>{i ? <Slot item={i} align={align} t={t} forever={forever} /> : <div className="flex min-h-[58px] items-center justify-center rounded-lg border border-dashed border-border text-xs text-muted-foreground">{t("slotEmpty")}</div>}</li>;
-    });
   return (
     <section className="space-y-4 rounded-xl border border-border bg-card p-4">
       <div className="flex flex-col items-center gap-2 md:hidden">
@@ -84,7 +77,7 @@ export async function ArmorySection({ armory, name, subtitle, ilvl, forever }: {
         ))}
       </ul>
       <div className="hidden gap-3 md:grid md:grid-cols-[1fr_minmax(0,280px)_1fr] md:items-start">
-        <ul className="grid gap-2">{side(LEFT, "left")}</ul>
+        <ul className="grid gap-2">{bySlot(LEFT).map((i) => <li key={i.slotType}><Slot item={i} align="left" t={t} forever={forever} /></li>)}</ul>
         <div className="flex flex-col items-center gap-2">
           {armory.render ? <img src={armory.render} alt={name} className="h-[24rem] w-auto max-w-full object-contain drop-shadow-[0_10px_30px_rgb(0_0_0/0.45)]" loading="lazy" /> : armory.avatar ? <img src={armory.avatar} alt={name} width={128} height={128} className="rounded-xl" loading="lazy" /> : null}
           {ilvl ? (
@@ -104,18 +97,9 @@ export async function ArmorySection({ armory, name, subtitle, ilvl, forever }: {
             </ul>
           )}
         </div>
-        <ul className="grid gap-2">{side(RIGHT, "right")}</ul>
+        <ul className="grid gap-2">{bySlot(RIGHT).map((i) => <li key={i.slotType}><Slot item={i} align="right" t={t} forever={forever} /></li>)}</ul>
       </div>
-      {bySlot(BOTTOM).length > 0 && (
-        // Weapons (one, two, shield, off-hand, ranged) then the two trinkets, centred in rows of three.
-        <ul className="hidden flex-wrap justify-center gap-2 md:flex">
-          {bySlot(BOTTOM).map((i) => (
-            <li key={i.slotType} className="md:w-[calc(50%-0.25rem)] lg:w-[calc(33.333%-0.34rem)]">
-              <Slot item={i} align="left" t={t} forever={forever} />
-            </li>
-          ))}
-        </ul>
-      )}
+      {bySlot(BOTTOM).length > 0 && <ul className="hidden gap-2 md:grid md:grid-cols-2 lg:grid-cols-3">{bySlot(BOTTOM).map((i) => <li key={i.slotType}><Slot item={i} align="left" t={t} forever={forever} /></li>)}</ul>}
       {missing && <p className="text-sm text-muted-foreground">{t("noEquipment")}</p>}
       {armory.sets.length > 0 && (
         <ul className="grid gap-2 sm:grid-cols-2">

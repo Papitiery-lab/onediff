@@ -163,17 +163,9 @@ export const SCHEMA = [
   )`,
   // The AoE IV daily quiz pays a few 1Coins (kind 'quiz'): the check of older databases is widened once.
   `DO $$ BEGIN
-     IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname IN ('coin_grants_kind_v2', 'coin_grants_kind_v3')) THEN
+     IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'coin_grants_kind_v2') THEN
        ALTER TABLE coin_grants DROP CONSTRAINT IF EXISTS coin_grants_kind_check;
        ALTER TABLE coin_grants ADD CONSTRAINT coin_grants_kind_v2 CHECK (kind IN ('weekly', 'badge', 'quiz'));
-     END IF;
-   END $$`,
-  // Season rewards (kind 'season', one per player and season, 23/12): the check is widened once more.
-  `DO $$ BEGIN
-     IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'coin_grants_kind_v3') THEN
-       ALTER TABLE coin_grants DROP CONSTRAINT IF EXISTS coin_grants_kind_check;
-       ALTER TABLE coin_grants DROP CONSTRAINT IF EXISTS coin_grants_kind_v2;
-       ALTER TABLE coin_grants ADD CONSTRAINT coin_grants_kind_v3 CHECK (kind IN ('weekly', 'badge', 'quiz', 'season'));
      END IF;
    END $$`,
   // AoE IV daily quiz: one score per player and day (the first try counts), for the day's ranking.
@@ -221,29 +213,6 @@ export const SCHEMA = [
     updated_at timestamptz NOT NULL DEFAULT now()
   )`,
   `CREATE INDEX IF NOT EXISTS user_builds_owner ON user_builds(user_id, updated_at DESC)`,
-  // Favourite builds of a player (aoe4guides ids, 1DIFF video builds, editor builds), with the civ and title shown in the list.
-  `CREATE TABLE IF NOT EXISTS build_favorites (
-    user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-    build_id text NOT NULL,
-    civ text NOT NULL,
-    title text NOT NULL,
-    created_at timestamptz NOT NULL DEFAULT now(),
-    PRIMARY KEY (user_id, build_id)
-  )`,
-  // AoE IV tournaments: the organizer's settings, the entrants and the scores entered as JSON; the tree is computed from them.
-  // A draft room opened for a match carries the tournament and the match, so its final score fills the tree.
-  `CREATE TABLE IF NOT EXISTS tournaments (
-    id text PRIMARY KEY,
-    owner_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-    name text NOT NULL,
-    state jsonb NOT NULL,
-    version integer NOT NULL DEFAULT 0,
-    created_at timestamptz NOT NULL DEFAULT now(),
-    updated_at timestamptz NOT NULL DEFAULT now()
-  )`,
-  `CREATE INDEX IF NOT EXISTS tournaments_owner ON tournaments(owner_id, updated_at DESC)`,
-  `ALTER TABLE draft_rooms ADD COLUMN IF NOT EXISTS tourney text`,
-  `ALTER TABLE draft_rooms ADD COLUMN IF NOT EXISTS tourney_match text`,
   // End of a pronostics season: the final ranking is copied here before points and 1Coins restart (src/core/predictions/season.ts).
   `CREATE TABLE IF NOT EXISTS prediction_seasons (
     season text NOT NULL,

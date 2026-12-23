@@ -27,8 +27,7 @@ export function CoinBalance({ initial, pending }: { initial: number; pending: nu
       window.removeEventListener(COINS_CHANGED, reload);
     };
   }, []);
-  // The header shows what is free to bet; what is at stake shows in the label (audit 23/12).
-  const n = new Intl.NumberFormat(t("locale")).format(Math.max(w.balance - w.pending, 0));
+  const n = new Intl.NumberFormat(t("locale")).format(w.balance);
   return (
     <Link
       href="/pronostics"

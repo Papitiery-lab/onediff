@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 
 const CHIPS = [0, 50, 100, 250];
 
-/** The two buttons to vote for a match, with an optional 1Coins stake. A visible "Withdraw my vote" button (and pressing the picked side again) removes it. */
+/** The two buttons to vote for a match, with an optional 1Coins stake. Press the picked side again to withdraw. */
 export function PredictButtons({
   game = "aoe4",
   compact = false,
@@ -105,11 +105,6 @@ export function PredictButtons({
           );
         })}
       </div>
-      {pick ? (
-        <button type="button" disabled={busy} onClick={() => send(null, 0)} className="inline-flex min-h-9 items-center rounded-md border border-border px-3 text-xs font-medium text-muted-foreground hover:border-danger hover:text-danger disabled:opacity-50">
-          {t("withdraw")}
-        </button>
-      ) : null}
       <div className="flex flex-wrap items-center gap-2 text-sm">
         <span className="text-muted-foreground">{t("stakeLabel")}</span>
         {chips.map((c) => (

@@ -25,7 +25,7 @@ function Head({ title, href, more }: { title: string; href: string; more: string
   return (
     <div className="mb-4 flex items-baseline justify-between gap-4">
       <h2 className="text-[26px] font-bold tracking-tight">{title}</h2>
-      <Link href={href} className="inline-flex min-h-10 items-center gap-1 text-sm font-medium text-brand-text hover:underline">
+      <Link href={href} className="inline-flex items-center gap-1 text-sm font-medium text-brand-text hover:underline">
         {more} <ArrowRight className="size-3.5" aria-hidden />
       </Link>
     </div>

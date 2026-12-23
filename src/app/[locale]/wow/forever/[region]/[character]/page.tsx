@@ -9,7 +9,6 @@ import { ArmorySection } from "@/games/wow/components/armory";
 import { AchievementsBlock, ProfessionsBlock, PvpBlock } from "@/games/wow/components/sheet-parts";
 import { ForeverVisit } from "@/games/wow/components/forever-input";
 import { FavoriteButton } from "@/games/wow/components/favorites";
-import { Link } from "@/i18n/navigation";
 import { WowSources } from "@/games/wow/components/wow-parts";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/wow/forever/[region]/[character]">) {
@@ -30,7 +29,6 @@ async function Fiche({ params }: { params: Promise<{ region: string; character: 
   const [c, armory, extras] = await Promise.all([getForeverCharacter(region, name, surname, loc), getForeverArmory(region, name, surname, loc), getForeverExtras(region, name, surname, loc)]);
   if (!c) return <EmptyState>{t("foreverNotFound", { name, surname })}</EmptyState>;
   const meta = [`${c.cls} ${t("level", { n: c.level })}`, c.race, c.ilvl && t("ilvl", { n: Math.round(c.ilvl) }), c.guild && `<${c.guild}>`, c.ruleset].filter(Boolean).join(" · ");
-  const metaNoGuild = [`${c.cls} ${t("level", { n: c.level })}`, c.race, c.ilvl && t("ilvl", { n: Math.round(c.ilvl) }), c.ruleset].filter(Boolean).join(" · ");
   return (
     <div className="space-y-8">
       <header>
@@ -38,15 +36,7 @@ async function Fiche({ params }: { params: Promise<{ region: string; character: 
           {c.name} <span className="text-muted-foreground">{c.surname}</span>
         </h1>
         <p className="text-muted-foreground">
-          Forever · {metaNoGuild}
-          {c.guild && (
-            <>
-              {" · "}
-              <Link href={`/wow/forever/guilde/${region}/${encodeURIComponent(c.guild)}`} className="font-medium text-brand-text underline-offset-2 hover:underline">
-                {`<${c.guild}>`}
-              </Link>
-            </>
-          )}
+          {region.toUpperCase()} · Forever · {meta}
         </p>
       </header>
       <ForeverVisit label={`${c.name} ${c.surname}`} href={`/wow/forever/${region}/${encodeURIComponent(slug)}`} />

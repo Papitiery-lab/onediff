@@ -1,6 +1,5 @@
 import { Suspense } from "react";
-import { getLocale, getTranslations } from "next-intl/server";
-import { classLabel, realmLabel } from "@/games/wow/classes";
+import { getTranslations } from "next-intl/server";
 import { currentUser } from "@/core/account/current";
 import { wowCharacters } from "@/core/account/store";
 import { Link } from "@/i18n/navigation";
@@ -37,7 +36,6 @@ async function List() {
       </p>
     );
   }
-  const lang = await getLocale();
   const list = await wowCharacters(c.db, c.user.id);
   const maxLevel = list[0]?.level ?? 0;
   return (
@@ -55,7 +53,7 @@ async function List() {
                 <span className="min-w-0 flex-1">
                   <span className="block truncate font-medium">{x.name}</span>
                   <span className="block truncate text-xs text-muted-foreground">
-                    {classLabel(x.cls, lang)} · {realmLabel(x.realmSlug)} · {x.region.toUpperCase()}
+                    {x.cls} · {x.realmSlug} · {x.region.toUpperCase()}
                   </span>
                   {i < RICH && x.level >= maxLevel && (
                     <Suspense fallback={<span className="mt-1 block h-4 w-24 animate-pulse rounded bg-muted/60" />}>

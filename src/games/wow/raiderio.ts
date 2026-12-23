@@ -357,7 +357,7 @@ export function compositions(runs: Pick<TopRun, "roster">[], limit = 8): Comp[] 
 }
 
 /** How many pages of 20 runs make the tier list sample: 500 runs overall, 100 for one dungeon, read 5 pages at a time to stay polite with Raider.io. */
-const USAGE_PAGES = 15;
+const USAGE_PAGES = 25;
 const DUNGEON_PAGES = 5;
 
 /** Spec usage and group compositions in the best runs of the season (all dungeons, or one dungeon slug; a region or "world"). Null when unreachable. */

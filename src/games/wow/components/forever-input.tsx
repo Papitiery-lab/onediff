@@ -62,7 +62,7 @@ function remember(value: string) {
  * WoW Forever search. Blizzard offers no character search for Forever, so suggestions come from the characters this
  * visitor already looked up (kept on this device): same list under the field as the Retail search, honest about its source.
  */
-export function ForeverInput({ label, placeholder, guildPlaceholder, recentLabel, favLabel, className, inputClassName }: { label: string; placeholder: string; guildPlaceholder: string; recentLabel: string; favLabel: string; className?: string; inputClassName?: string }) {
+export function ForeverInput({ label, placeholder, recentLabel, favLabel, className, inputClassName }: { label: string; placeholder: string; recentLabel: string; favLabel: string; className?: string; inputClassName?: string }) {
   const router = useRouter();
   const id = useId();
   const box = useRef<HTMLDivElement>(null);
@@ -72,16 +72,6 @@ export function ForeverInput({ label, placeholder, guildPlaceholder, recentLabel
   // Favourites first (Forever ones only), then what was opened or typed before.
   const favs = useFavs(false).filter((f) => f.href.startsWith("/wow/forever/")).map((f): Recent => ({ label: f.label, q: f.label, href: f.href, fav: true }));
   const [open, setOpen] = useState(false);
-  // The search type (character or guild) is a select of the form: a guild is typed by its name alone, with no suggestions of characters.
-  const [guild, setGuild] = useState(false);
-  useEffect(() => {
-    const sel = field.current?.form?.elements.namedItem("type") as HTMLSelectElement | null;
-    if (!sel) return;
-    const sync = () => setGuild(sel.value === "guilde");
-    sync();
-    sel.addEventListener("change", sync);
-    return () => sel.removeEventListener("change", sync);
-  }, []);
   // The form lives in the server component: remember what was typed when it is submitted.
   useEffect(() => {
     const form = field.current?.form;
@@ -100,8 +90,8 @@ export function ForeverInput({ label, placeholder, guildPlaceholder, recentLabel
     .slice(0, 10);
   return (
     <div ref={box} className={`relative ${className ?? ""}`}>
-      <input ref={field} name="q" type="text" required value={q} onChange={(e) => { setQ(e.target.value); setOpen(true); }} onFocus={() => { setRecent(read()); setOpen(true); }} autoComplete="off" role="combobox" aria-expanded={open && list.length > 0} aria-controls={id} aria-label={label} placeholder={guild ? guildPlaceholder : placeholder} className={inputClassName} />
-      {open && !guild && list.length > 0 && (
+      <input ref={field} name="q" type="text" required value={q} onChange={(e) => { setQ(e.target.value); setOpen(true); }} onFocus={() => { setRecent(read()); setOpen(true); }} autoComplete="off" role="combobox" aria-expanded={open && list.length > 0} aria-controls={id} aria-label={label} placeholder={placeholder} className={inputClassName} />
+      {open && list.length > 0 && (
         <ul id={id} role="listbox" aria-label={recentLabel} className="absolute inset-x-0 top-full z-40 mt-1.5 max-h-96 overflow-auto rounded-xl border border-info/25 bg-info-surface p-1 text-left text-sm shadow-lg">
           <li className="px-3 pt-1.5 pb-1 text-xs font-semibold text-muted-foreground">{favs.length ? `${favLabel} · ${recentLabel}` : recentLabel}</li>
           {list.map((r) => (

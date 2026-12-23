@@ -70,45 +70,9 @@ export const watchUrl = (id: string) => `https://www.youtube.com/watch?v=${id}`;
 /** 320×180, no black bars. */
 export const thumbUrl = (id: string) => `https://i.ytimg.com/vi/${id}/mqdefault.jpg`;
 
-const byDate = (a: Video, b: Video) => (b.published ?? "").localeCompare(a.published ?? "");
-
-/**
- * Newest first, and no channel takes the whole row (Martin, 23/12: four videos of the same channel on the home page).
- * When `n` cuts the list, a channel gets two places at most as long as other channels have something to show; the videos
- * without a date (a feed read from the channel page) come after the dated ones, one channel after the other.
- */
+/** Newest first. */
 export function latest(videos: Video[], n: number): Video[] {
-  const dated = videos.filter((v) => v.published).sort(byDate);
-  // Undated: each channel's own order is YouTube's (newest first), so deal them out in turns.
-  const queues = new Map<string, Video[]>();
-  for (const v of videos) if (!v.published) queues.set(v.channel, [...(queues.get(v.channel) ?? []), v]);
-  const undated: Video[] = [];
-  for (let i = 0; undated.length < videos.length - dated.length; i++) for (const q of queues.values()) if (q[i]) undated.push(q[i]);
-  const all = [...dated, ...undated];
-  if (n >= all.length) return all;
-  const channels = new Set(all.map((v) => v.channel)).size;
-  const cap = Math.max(2, Math.ceil(n / channels));
-  const count = new Map<string, number>();
-  const picked = new Set<Video>();
-  for (const v of all) {
-    if (picked.size >= n) break;
-    const c = count.get(v.channel) ?? 0;
-    if (c >= cap) continue;
-    count.set(v.channel, c + 1);
-    picked.add(v);
-  }
-  // Fewer channels than places: the rest goes to the newest left.
-  for (const v of all) if (picked.size < n) picked.add(v);
-  return all.filter((v) => picked.has(v));
-}
-
-/** The latest videos in the page's language (FR on /, EN on /en); filled up with English ones when that language has too few (audit 23/12). */
-export function latestInLang(videos: Video[], n: number, lang: "fr" | "en"): Video[] {
-  const own = latest(videos.filter((v) => v.lang === lang), n);
-  if (own.length >= n) return own;
-  const ids = new Set(own.map((v) => v.id));
-  const fill = latest(videos.filter((v) => !ids.has(v.id) && (v.lang === "en" || !v.lang)), n - own.length);
-  return latest([...own, ...fill], n);
+  return [...videos].sort((a, b) => (b.published ?? "").localeCompare(a.published ?? "")).slice(0, n);
 }
 
 /** Most viewed among the videos published in the last `days` days before `now`. */

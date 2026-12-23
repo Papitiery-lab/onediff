@@ -1,5 +1,4 @@
 import { EmptyState } from "@/components/common/empty-state";
-import { OwnProgressTabs } from "./own-progress-tabs";
 import { Link } from "@/i18n/navigation";
 import { Suspense, type ReactNode } from "react";
 import { SharedPlayerHead } from "./shared-player-head";
@@ -183,7 +182,6 @@ export async function RatingHistoryView({ searchParams, path }: { searchParams: 
     <header className="space-y-2">
       <h1 className="text-4xl font-bold tracking-tight">{t("title")}</h1>
       <p className="max-w-2xl text-muted-foreground">{t("intro")}</p>
-      <OwnProgressTabs current="historique" />
     </header>
   );
   return (

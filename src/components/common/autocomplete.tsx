@@ -255,9 +255,11 @@ export function Autocomplete({
                     <span className="font-medium">{h.label}</span>
                     {h.detail && <span className="ml-2 text-xs text-muted-foreground">{h.detail}</span>}
                   </span>
-                  {/* The game's name shows even when the result has no group (LoL champions, audit 23/12). */}
-                  {(h.group || (all && h.game && GAME_NAME[h.game])) && (
-                    <span className="shrink-0 text-xs text-info-text">{[h.group, all && h.game ? GAME_NAME[h.game] : ""].filter(Boolean).join(" · ")}</span>
+                  {h.group && (
+                    <span className="shrink-0 text-xs text-info-text">
+                      {h.group}
+                      {all && h.game && GAME_NAME[h.game] ? ` · ${GAME_NAME[h.game]}` : ""}
+                    </span>
                   )}
                 </a>
               </li>

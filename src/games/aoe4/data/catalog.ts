@@ -196,39 +196,3 @@ export async function getVillagerBuildings(civ: string, lang: "fr" | "en" = "fr"
   }
   return out.sort((a, b) => Number(a.landmark) - Number(b.landmark) || a.group - b.group || a.minAge - b.minAge || a.name.localeCompare(b.name));
 }
-
-/** A picture a build author can drop into a step (Martin, 23/12): its name in the page's language and its path under data.aoe4world's images. */
-export type BuildIcon = { name: string; path: string; group: "resources" | "units" | "buildings" | "landmarks" | "technologies" };
-
-// Resources, animals and ages have no picture on data.aoe4world: these are aoe4guides' own (allowed with the source cited).
-const BASE_ICONS: [string, string, string][] = [
-  ["resource/resource_food", "Nourriture", "Food"], ["resource/resource_wood", "Bois", "Wood"], ["resource/resource_gold", "Or", "Gold"],
-  ["resource/resource_stone", "Pierre", "Stone"], ["resource/oliveoil", "Huile d'olive", "Olive oil"], ["resource/sheep", "Moutons", "Sheep"],
-  ["resource/deer", "Cerfs", "Deer"], ["resource/boar", "Sanglier", "Boar"], ["resource/berrybush", "Baies", "Berries"], ["resource/fish", "Poisson", "Fish"],
-  ["resource/wolf", "Loups", "Wolves"], ["resource/relics", "Reliques", "Relics"], ["resource/bounty", "Prime", "Bounty"], ["resource/rally", "Ralliement", "Rally point"],
-  ["resource/repair", "Réparer", "Repair"], ["resource/time", "Temps", "Time"], ["age/age_1", "Âge sombre", "Dark Age"], ["age/age_2", "Âge féodal", "Feudal Age"],
-  ["age/age_3", "Âge des châteaux", "Castle Age"], ["age/age_4", "Âge impérial", "Imperial Age"],
-];
-
-/** Units, buildings and technologies of `civ` (data code, e.g. "en"), each name once. One small cached list per civilization and language. */
-export async function getBuildIcons(civ: string, lang: "fr" | "en" = "fr"): Promise<BuildIcon[]> {
-  "use cache: remote";
-  cacheLife("days");
-  const fr = lang === "fr" ? await getFrench().catch(() => null) : null;
-  const out: BuildIcon[] = BASE_ICONS.map(([file, nameFr, nameEn]) => ({ name: lang === "fr" ? nameFr : nameEn, path: `guides/${file}.webp`, group: "resources" as const }));
-  const ORDER = ["resources", "units", "buildings", "landmarks", "technologies"];
-  for (const [kind, group] of [["unites", "units"], ["batiments", "buildings"], ["technologies", "technologies"]] as const) {
-    const names = fr?.[KINDS[kind].file] ?? {};
-    const seen = new Set<string>();
-    for (const r of await raw(kind)) {
-      const path = r.icon?.split("/images/")[1];
-      const name = (names[r.id]?.name ?? r.name).replace(/[{}]/g, "").trim();
-      if (!r.civs.includes(civ) || !path || !name || seen.has(name)) continue;
-      seen.add(name);
-      const landmark = kind === "batiments" && (r.displayClasses ?? []).some((c) => /landmark|wonder/i.test(c));
-      out.push({ name, path, group: landmark ? "landmarks" : group });
-    }
-  }
-  // The resources keep the order written above (the four resources first).
-  return out.sort((a, b) => ORDER.indexOf(a.group) - ORDER.indexOf(b.group) || (a.group === "resources" ? 0 : a.name.localeCompare(b.name, lang)));
-}

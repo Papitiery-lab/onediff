@@ -67,15 +67,13 @@ export const other = (s: Side): Side => (s === 0 ? 1 : 0);
 /** Map bans per player: up to 2, fewer when the pool is small. */
 export const mapBansEach = (pool: number, format: Format) => Math.max(0, Math.min(2, Math.floor((pool - format) / 2)));
 export const civBansEach = (format: Format) => (format <= 3 ? 1 : 2);
-/** Civilization bans a host may choose for each side (Martin, 23/12), instead of the rule above. */
-export const CIV_BAN_CHOICES = [0, 1, 2, 3, 4] as const;
 export const teamSizeOf = (s: Pick<DraftState, "teamSize">): TeamSize => s.teamSize ?? 1;
 /** Civilizations a side picks in secret per game: one more than its players. */
 export const pickCount = (s: Pick<DraftState, "teamSize">) => teamSizeOf(s) + 1;
 /** What a side plays in a game, once both snipes are in (empty before). */
 export const lineup = (g: Pick<Game, "civs" | "lineups">, side: Side): string[] => g.lineups?.[side] ?? (g.civs ? [g.civs[side]] : []);
 
-export function createDraft(opts: { format: Format; timer: number; mapPool: string[]; civPool: string[]; teamSize?: TeamSize; civBans?: number | null }): DraftState {
+export function createDraft(opts: { format: Format; timer: number; mapPool: string[]; civPool: string[]; teamSize?: TeamSize }): DraftState {
   const { format } = opts;
   const teamSize: TeamSize = (TEAM_SIZES as readonly number[]).includes(opts.teamSize ?? 1) ? (opts.teamSize ?? 1) : 1;
   const mapPool = [...new Set(opts.mapPool)];
@@ -84,9 +82,7 @@ export function createDraft(opts: { format: Format; timer: number; mapPool: stri
   const mb = mapBansEach(mapPool.length, format);
   for (let i = 0; i < mb * 2; i++) steps.push({ kind: "mapBan", side: (i % 2) as Side });
   for (let i = 0; i < format - 1; i++) steps.push({ kind: "mapPick", side: (i % 2) as Side });
-  // The host's choice, or 1 each up to BO3 and 2 each beyond.
-  const cb = (CIV_BAN_CHOICES as readonly number[]).includes(opts.civBans ?? -1) ? opts.civBans! : civBansEach(format);
-  for (let i = 0; i < cb * 2; i++) steps.push({ kind: "civBan", side: (i % 2) as Side });
+  for (let i = 0; i < civBansEach(format) * 2; i++) steps.push({ kind: "civBan", side: (i % 2) as Side });
   return {
     v: 1, format, ...(teamSize > 1 ? { teamSize } : {}), timer: Math.max(0, Math.min(300, Math.round(opts.timer))), mapPool, civPool: [...new Set(opts.civPool)], steps, stepIndex: 0,
     mapBans: [[], []], maps: [], civBans: [[], []], games: [], started: false, deadline: null, log: [],

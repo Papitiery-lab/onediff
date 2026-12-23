@@ -46,8 +46,7 @@ async function Simulator({ searchParams }: { searchParams: Promise<Search> }) {
   };
   return (
     <ArmySimulator
-      // Only the two starting civs are sent; another civ is fetched when picked (a 1 MB page before).
-      units={all.filter((u) => u.civs.includes(initial.a.civ) || u.civs.includes(initial.b.civ))}
+      units={all}
       civs={CIVS.map((c) => ({ code: c, label: civLabel(DATA_CIVS[c], lang) }))}
       ageLabels={[1, 2, 3, 4].map((a) => ageName(a, lang))}
       initial={initial}

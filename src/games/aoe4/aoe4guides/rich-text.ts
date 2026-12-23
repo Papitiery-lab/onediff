@@ -1,7 +1,7 @@
 // Build step descriptions are author-written HTML. We never inject it: we keep
 // plain text, <br> and icons hosted on aoe4guides.com, and drop everything else.
 
-import { DATA_IMAGES, SITE } from "./hosts";
+import { SITE } from "./client";
 
 export type RichToken =
   | { kind: "text"; text: string }
@@ -24,8 +24,7 @@ function iconFrom(tag: string): RichToken | null {
   const raw = attr(tag, "src");
   if (!raw) return null;
   const src = raw.startsWith("/") ? `${SITE}${raw}` : raw;
-  // aoe4guides' own icons, and the game pictures of data.aoe4world placed by the 1DIFF build editor.
-  if (!src.startsWith(`${SITE}/assets/`) && !src.startsWith(`${DATA_IMAGES}/`)) return null;
+  if (!src.startsWith(`${SITE}/assets/`)) return null;
   const file = src.split("/").pop()?.replace(/\.\w+$/, "") ?? "";
   const alt = decode(attr(tag, "title") ?? attr(tag, "alt") ?? file.replace(/[-_]/g, " "));
   return { kind: "icon", src, alt };

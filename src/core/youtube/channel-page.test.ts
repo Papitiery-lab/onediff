@@ -28,17 +28,4 @@ describe("channel page", () => {
     expect(viewsToNumber("2M views")).toBe(2_000_000);
     expect(viewsToNumber("No views")).toBe(0);
   });
-  it("reads a page answered in French, Spanish or German", () => {
-    expect(ageToDate("il y a 2 jours", NOW)).toBe("2026-12-10T12:00:00.000Z");
-    expect(ageToDate("Diffusé il y a 11 heures", NOW)).toBe("2026-12-12T01:00:00.000Z");
-    expect(ageToDate("hace 3 semanas", NOW)).toBe(ageToDate("3 weeks ago", NOW));
-    expect(ageToDate("vor 1 Monat", NOW)).toBe(ageToDate("1 month ago", NOW));
-    expect(ageToDate("il y a 1 an", NOW)).toBe(ageToDate("1 year ago", NOW));
-    expect(ageToDate("12 analyses", NOW)).toBeUndefined();
-    expect(viewsToNumber("8,8 k vues")).toBe(8800);
-    expect(viewsToNumber("1 234 vues")).toBe(1234);
-    expect(viewsToNumber("2 M de vues")).toBe(2_000_000);
-    const { videos } = parseChannelPage(page([lock("aaaaaaaaaaa", "Un guide", ["8,8 k vues", "il y a 11 heures"])]), NOW);
-    expect([videos[0].views, videos[0].published]).toEqual([8800, "2026-12-12T01:00:00.000Z"]);
-  });
 });
