@@ -11,7 +11,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
   const t = await getTranslations("WowAdvice");
   return (
     <Suspense fallback={<div className="h-64 animate-pulse rounded-xl bg-muted/60" />}>
-      <SavoirTopicList version="forever" topic="pvp" title={t("pvpTitle")} intro={t("pvpIntro")} searchParams={searchParams} />
+      <SavoirTopicList version="forever" topic="pvp" title={t("pvpTitle")} intro={t("pvpIntro")} searchParams={searchParams} toggle={{ pve: "/wow/forever/meta", pvp: "/wow/forever/meta/pvp" }} />
     </Suspense>
   );
 }

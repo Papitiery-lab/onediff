@@ -3,6 +3,10 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Link } from "@/i18n/navigation";
 import { CreatorEntry } from "@/core/knowledge/creator-entry";
+import { TipSearch } from "@/components/common/tip-search";
+import { ScrollRow } from "@/components/common/scroll-row";
+import { PvePvpToggle } from "@/games/wow/components/pve-pvp-toggle";
+import type { ReactNode } from "react";
 import { CLASSES, CLASS_SPECS, classFromSlug, classLabel, specLabel, classSlug, specFromSlug, specSlug } from "@/games/wow/classes";
 import { FOREVER_CLASSES, foreverIconSpec, foreverSpecName, foreverSpecs } from "@/games/wow/forever-classes";
 import { ClassIcon } from "@/games/wow/components/class-icon";
@@ -13,6 +17,8 @@ import { KINDS, loadSavoir, loadTopic, savoirCount, type SavoirEntry, type Savoi
 const base = (v: SavoirVersion) => (v === "forever" ? "/wow/forever/conseils" : "/wow/conseils");
 const KIND_KEY: Record<SavoirKind, "kindBuild" | "kindPlan" | "kindCounter" | "kindReflex" | "kindTip"> = { build: "kindBuild", plan: "kindPlan", counter: "kindCounter", reflex: "kindReflex", tip: "kindTip" };
 const FIRST = 6;
+/** Tips shown per section before the "see more" fold (the rest stays in the page, folded). */
+const VISIBLE = 6;
 
 /** Home of the creators' advice: the 13 classes (icons, number of tips), then what holds for every class. */
 export async function SavoirIndex({ version }: { version: SavoirVersion }) {
@@ -167,7 +173,7 @@ export async function SavoirClass({ version, slug, spec, sujet }: { version: Sav
 }
 
 /** The tips of one topic (leveling, PvP, raids…) of a version: a class filter (icons, with counts), then the tips grouped by kind, class and spec named on each. */
-export async function SavoirTopicList({ version, topic, title, intro, searchParams, exclude, translatedOnly }: { version: SavoirVersion; topic: SavoirTopic; title: string; intro: string; searchParams?: Promise<Record<string, string | string[] | undefined>>; exclude?: (e: SavoirEntry) => boolean; translatedOnly?: boolean }) {
+export async function SavoirTopicList({ version, topic, title, intro, searchParams, exclude, translatedOnly, toggle, before }: { toggle?: { pve: string; pvp: string }; before?: ReactNode; version: SavoirVersion; topic: SavoirTopic; title: string; intro: string; searchParams?: Promise<Record<string, string | string[] | undefined>>; exclude?: (e: SavoirEntry) => boolean; translatedOnly?: boolean }) {
   const [t, locale, sp] = await Promise.all([getTranslations("WowAdvice"), getLocale(), searchParams ?? Promise.resolve({} as Record<string, string | string[] | undefined>)]);
   const lang = locale === "en" ? "en" : "fr";
   const all = (await loadTopic(version, topic, lang)).filter((e) => !exclude?.(e) && !(translatedOnly && lang === "en" && !e.te));
@@ -187,6 +193,12 @@ export async function SavoirTopicList({ version, topic, title, intro, searchPara
           {t("allClasses")} →
         </Link>
       </header>
+      {toggle && (
+        <Suspense>
+          <PvePvpToggle pve={toggle.pve} pvp={toggle.pvp} />
+        </Suspense>
+      )}
+      {before}
       <nav aria-label={t("filterClass")} className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
         <Link href={here(null)} className={chip(!cls)} aria-current={!cls ? "page" : undefined}>
           {t("everyClass")} <span className="text-xs opacity-70">{all.length}</span>
@@ -202,21 +214,36 @@ export async function SavoirTopicList({ version, topic, title, intro, searchPara
         ))}
       </nav>
       {kinds.length === 0 && <p className="text-muted-foreground">{t("nothingYet")}</p>}
+      {kinds.length > 0 && (
+        <div className="sticky top-[var(--page-bar-top)] z-[var(--z-sticky)] -mx-4 space-y-2 border-b border-border/60 bg-background/95 px-4 py-2 backdrop-blur">
+          {kinds.length > 1 && (
+            <ScrollRow aria-label={t("sectionsNav")} className="flex gap-1.5 overflow-x-auto pb-0.5">
+              {kinds.map(({ k, rows: list }) => (
+                <a key={k} href={`#tk-${k}`} className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border border-border bg-card px-3 text-sm font-medium hover:border-info">
+                  {t(KIND_KEY[k])} <span className="text-xs text-muted-foreground">{list.length}</span>
+                </a>
+              ))}
+            </ScrollRow>
+          )}
+          <TipSearch targetId="tips-list" label={t("searchTips")} placeholder={t("searchTips")} />
+        </div>
+      )}
+      <div id="tips-list" className="space-y-5">
       {kinds.map(({ k, rows: list }) => (
         <section key={k} className="space-y-2.5" aria-labelledby={`tk-${k}`}>
           <h2 id={`tk-${k}`} className="text-lg font-semibold">
             {t(KIND_KEY[k])} <span className="text-sm font-normal text-muted-foreground">{list.length}</span>
           </h2>
-          <ul className="grid gap-2.5 md:grid-cols-2">
-            {list.slice(0, FIRST * 2).map((r, i) => (
+          <ul className="grid items-start gap-2.5 md:grid-cols-2">
+            {list.slice(0, VISIBLE).map((r, i) => (
               <CreatorEntry key={`${r.v}-${i}`} e={{ kind: r.k, title: r.cls ? `${r.sp ? `${specLabel(version === "forever" ? foreverSpecName(r.sp) : r.sp, lang)} ` : ""}${classLabel(r.cls, lang)} · ${lang === "en" ? (r.te ?? r.t) : r.t}` : lang === "en" ? (r.te ?? r.t) : r.t, steps: lang === "en" ? (r.se ?? r.s) : r.s, text: lang === "en" ? r.e : r.f, video: r.v, uncertain: Boolean(r.u), test: Boolean(r.ptr), notes: version === "forever" ? tipNotes(r, lang, t, topic === "economy") : undefined }} />
             ))}
           </ul>
-          {list.length > FIRST * 2 && (
-            <details>
-              <summary className="cursor-pointer text-sm font-medium text-brand-text hover:underline">{t("showMore", { n: list.length - FIRST * 2 })}</summary>
-              <ul className="mt-2.5 grid gap-2.5 md:grid-cols-2">
-                {list.slice(FIRST * 2).map((r, i) => (
+          {list.length > VISIBLE && (
+            <details data-more>
+              <summary className="inline-flex min-h-10 cursor-pointer items-center text-sm font-medium text-brand-text hover:underline">{t("showMore", { n: list.length - VISIBLE })}</summary>
+              <ul className="mt-2.5 grid items-start gap-2.5 md:grid-cols-2">
+                {list.slice(VISIBLE).map((r, i) => (
                   <CreatorEntry key={`${r.v}-m${i}`} e={{ kind: r.k, title: r.cls ? `${r.sp ? `${specLabel(version === "forever" ? foreverSpecName(r.sp) : r.sp, lang)} ` : ""}${classLabel(r.cls, lang)} · ${lang === "en" ? (r.te ?? r.t) : r.t}` : lang === "en" ? (r.te ?? r.t) : r.t, steps: lang === "en" ? (r.se ?? r.s) : r.s, text: lang === "en" ? r.e : r.f, video: r.v, uncertain: Boolean(r.u), test: Boolean(r.ptr), notes: version === "forever" ? tipNotes(r, lang, t, topic === "economy") : undefined }} />
                 ))}
               </ul>
@@ -224,6 +251,7 @@ export async function SavoirTopicList({ version, topic, title, intro, searchPara
           )}
         </section>
       ))}
+      </div>
       <p className="text-xs text-muted-foreground">{t("note")}</p>
     </div>
   );
@@ -256,6 +284,18 @@ export async function LevelingGuide({ version, title, intro, searchParams }: { v
         <p className="max-w-prose text-muted-foreground">{intro}</p>
         <p className="text-sm text-muted-foreground">{t("levelStats", { n: all.length, videos: new Set(all.map((r) => r.v)).size })}</p>
       </header>
+      <div className="sticky top-[var(--page-bar-top)] z-[var(--z-sticky)] -mx-4 space-y-2 border-b border-border/60 bg-background/95 px-4 py-2 backdrop-blur">
+        <ScrollRow aria-label={t("sectionsNav")} className="flex gap-1.5 overflow-x-auto pb-0.5">
+          {ordered.filter((sec) => sec.rows.length > 0).map((sec) => (
+            <a key={sec.key} href={`#lv-${sec.key}`} className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border border-border bg-card px-3 text-sm font-medium whitespace-nowrap hover:border-info">
+              {t(`level_${sec.key}` as "level_start")} <span className="text-xs text-muted-foreground">{sec.rows.length}</span>
+            </a>
+          ))}
+          <a href="#lv-classes" className="inline-flex min-h-10 shrink-0 items-center rounded-full border border-border bg-card px-3 text-sm font-medium whitespace-nowrap hover:border-info">{t("levelByClass")}</a>
+        </ScrollRow>
+        <TipSearch targetId="level-list" label={t("searchTips")} placeholder={t("searchTips")} />
+      </div>
+      <div id="level-list" className="space-y-8">
       {ordered.map((sec, i) =>
         sec.rows.length === 0 ? null : (
           <section key={sec.key} className="space-y-3" aria-labelledby={`lv-${sec.key}`}>
@@ -263,14 +303,25 @@ export async function LevelingGuide({ version, title, intro, searchParams }: { v
               <span className="score flex size-8 items-center justify-center rounded-full bg-brand/15 text-sm font-bold text-brand-text">{i + 1}</span>
               {t(`level_${sec.key}` as "level_start")}
             </h2>
-            <ul className="grid gap-2.5 md:grid-cols-2">
-              {sec.rows.map((r, j) => (
+            <ul className="grid items-start gap-2.5 md:grid-cols-2">
+              {sec.rows.slice(0, VISIBLE).map((r, j) => (
                 <CreatorEntry key={`${r.v}-${j}`} e={{ kind: r.k, title: lang === "en" ? (r.te ?? r.t) : r.t, steps: lang === "en" ? (r.se ?? r.s) : r.s, text: lang === "en" ? r.e : r.f, video: r.v, uncertain: Boolean(r.u), test: Boolean(r.ptr), notes: version === "forever" ? tipNotes(r, lang, t, false) : undefined }} />
               ))}
             </ul>
+            {sec.rows.length > VISIBLE && (
+              <details data-more>
+                <summary className="inline-flex min-h-10 cursor-pointer items-center text-sm font-medium text-brand-text hover:underline">{t("showMore", { n: sec.rows.length - VISIBLE })}</summary>
+                <ul className="mt-2.5 grid items-start gap-2.5 md:grid-cols-2">
+              {sec.rows.slice(VISIBLE).map((r, j) => (
+                <CreatorEntry key={`${r.v}-m${j}`} e={{ kind: r.k, title: lang === "en" ? (r.te ?? r.t) : r.t, steps: lang === "en" ? (r.se ?? r.s) : r.s, text: lang === "en" ? r.e : r.f, video: r.v, uncertain: Boolean(r.u), test: Boolean(r.ptr), notes: version === "forever" ? tipNotes(r, lang, t, false) : undefined }} />
+              ))}
+                </ul>
+              </details>
+            )}
           </section>
         ),
       )}
+      </div>
       <section className="space-y-3" aria-labelledby="lv-classes">
         <h2 id="lv-classes" className="text-xl font-semibold">
           {t("levelByClass")}

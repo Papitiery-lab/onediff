@@ -1409,7 +1409,10 @@
     "buildFavorites": "Mes favoris",
     "buildFavoritesDesc": "Les builds que tu as gardés",
     "myTournaments": "Mes tournois",
-    "myTournamentsDesc": "Matchs à jouer et résultats"
+    "myTournamentsDesc": "Matchs à jouer et résultats",
+    "myResultsDesc": "Ton bilan et tes combats",
+    "myTeamsDesc": "Tes équipes enregistrées",
+    "myTeams": "Mes équipes"
   },
   "Lol": {
     "hubSignIn": "Connecte-toi pour retrouver ton profil et tes parties.",
@@ -3524,7 +3527,8 @@
     "clearFilter": "Tout effacer",
     "oftenWith": "Souvent avec :",
     "mostSeen": "Les plus vus :",
-    "noTeamWith": "Aucune équipe de référence avec tous ces Pokémon. Retire-en un pour élargir."
+    "noTeamWith": "Aucune équipe de référence avec tous ces Pokémon. Retire-en un pour élargir.",
+    "showMore": "Voir les {n} autres"
   },
   "PokemonBuilder": {
     "stat": {
@@ -5602,7 +5606,9 @@
     "otherTips": "Autres conseils",
     "oldPatch": "Conseil d'un ancien patch (12.1) : à vérifier en jeu.",
     "dungeonTipsMplusTitle": "Conseils des vidéos, donjon par donjon · {season}",
-    "dungeonTipsMplusIntro": "Comment aborder chaque donjon de la saison : placement, interruptions, dissipations et moments à ne pas rater, d'après des vidéos de créateurs."
+    "dungeonTipsMplusIntro": "Comment aborder chaque donjon de la saison : placement, interruptions, dissipations et moments à ne pas rater, d'après des vidéos de créateurs.",
+    "searchTips": "Chercher un mot dans les conseils",
+    "sectionsNav": "Aller à une section"
   },
   "WowAh": {
     "title": "Hôtel des ventes WoW Forever",

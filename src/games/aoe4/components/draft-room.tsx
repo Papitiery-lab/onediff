@@ -1,5 +1,6 @@
 "use client";
 
+import { FoldSection } from "@/components/common/fold-section";
 import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { Check, Copy, Map as MapIcon, Crosshair, Dices, Link2, Shuffle, Timer, Trophy, X } from "lucide-react";
 import { draftMove } from "@/app/[locale]/aoe4/outils/draft/actions";
@@ -422,8 +423,7 @@ export function DraftRoom({
 
       {/* Games: map, both sides' picks and snipes, the civ played, the winner. */}
       {draft.games.length ? (
-        <section className="space-y-2" aria-labelledby="draft-games">
-          <h2 id="draft-games" className="text-base font-semibold">{L.games}</h2>
+        <FoldSection id="draft-games" open titleClassName="text-base" title={L.games} className="space-y-2">
           <ol className="space-y-2">
             {draft.games.map((g, i) => {
               const m = mapBy[g.map];
@@ -473,12 +473,11 @@ export function DraftRoom({
               );
             })}
           </ol>
-        </section>
+        </FoldSection>
       ) : null}
 
       {/* Maps: the pool and what became of each map. */}
-      <section className="space-y-2" aria-labelledby="draft-maps">
-        <h2 id="draft-maps" className="text-base font-semibold">{L.mapsTitle}</h2>
+      <FoldSection id="draft-maps" titleClassName="text-base" title={L.mapsTitle} className="space-y-2">
         <ul className="grid grid-cols-3 gap-2 sm:grid-cols-5 lg:grid-cols-7">
           {maps.map((m) => {
             const st = mapState(m.slug);
@@ -514,7 +513,7 @@ export function DraftRoom({
             );
           })}
         </ul>
-      </section>
+      </FoldSection>
 
       {done ? (
         <button type="button" onClick={() => copy("recap")} className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-2 text-sm font-medium hover:border-info">

@@ -41,6 +41,7 @@ async function Body({ searchParams }: { searchParams: PageProps<"/[locale]/pokem
         <h1 className="text-4xl font-semibold tracking-tight">{t("attacksTitle")}</h1>
         <p className="text-muted-foreground">{t("attacksIntro", { n: list.length })}</p>
       </header>
+      <div className="space-y-3 md:sticky md:top-[var(--page-bar-top)] md:z-[var(--z-sticky)] md:-mx-4 md:bg-background/95 md:px-4 md:py-2 md:backdrop-blur">
       <form action="/pokemon-champions/attaques" className="flex flex-wrap gap-2" role="search">
         {type && <input type="hidden" name="type" value={type} />}
         {cat && <input type="hidden" name="cat" value={cat} />}
@@ -49,37 +50,60 @@ async function Body({ searchParams }: { searchParams: PageProps<"/[locale]/pokem
       </form>
       <TypeFilter label={t("type")} current={type ? [type] : []} lang={lang} allLabel={t("allTypes")} href={(x) => href({ type: x[0] })} />
       <FilterLinks label={t("category")} current={cat} items={[{ value: "", label: t("allCategories"), href: href({ cat: undefined }) }, ...CATS.map((c) => ({ value: c, label: t(`cat.${c}`), href: href({ cat: c }) }))]} />
+      </div>
       {list.length === 0 ? (
         <p className="text-muted-foreground">{t("noResult")}</p>
       ) : (
-        <div className="overflow-x-auto rounded-xl border border-border">
-          <table className="w-full min-w-[40rem] text-sm">
-            <thead className="bg-muted/50 text-left text-xs text-muted-foreground uppercase">
-              <tr>
-                <th className="px-3 py-2">{t("attack")}</th>
-                <th className="px-3 py-2">{t("type")}</th>
-                <th className="px-3 py-2">{t("category")}</th>
-                <th className="px-3 py-2 text-right">{t("power")}</th>
-                <th className="px-3 py-2 text-right">{t("accuracy")}</th>
-                <th className="px-3 py-2">{t("effect")}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {list.map(([id, m]) => (
-                <tr key={id} className="border-t border-border">
-                  <td className="px-3 py-2 font-medium whitespace-nowrap">{lang === "fr" ? m.fr : m.name}</td>
-                  <td className="px-3 py-2"><TypeBadgeView type={m.type} lang={lang} /></td>
-                  <td className="px-3 py-2 whitespace-nowrap text-muted-foreground">{t(`cat.${m.cat}`)}</td>
-                  <td className="px-3 py-2 text-right font-mono tabular-nums">{m.bp || "–"}</td>
-                  <td className="px-3 py-2 text-right font-mono tabular-nums">{m.acc || "–"}</td>
-                  <td className="px-3 py-2 text-muted-foreground">{descText(m, lang)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <>
+          <MoveTable rows={list.slice(0, FIRST)} head />
+          {list.length > FIRST && (
+            <details data-more className="mt-2">
+              <summary className="inline-flex min-h-10 cursor-pointer items-center rounded-lg px-1 text-sm font-medium text-brand-text hover:underline">{t("showMore", { n: list.length - FIRST })}</summary>
+              <div className="mt-2">
+                <MoveTable rows={list.slice(FIRST)} />
+              </div>
+            </details>
+          )}
+        </>
       )}
       <PokemonSources />
+    </div>
+  );
+}
+
+const FIRST = 30;
+
+/** The moves as a table on wide screens and as cards on phones (same markup, the cells just stack): no sideways scrolling. */
+async function MoveTable({ rows, head }: { rows: [string, (typeof MOVES)[string]][]; head?: boolean }) {
+  const [t, lang] = await Promise.all([getTranslations("Pokemon"), getLocale() as Promise<Lang>]);
+  return (
+    <div className="rounded-xl border border-border sm:overflow-x-auto">
+      <table className="w-full text-sm max-sm:block sm:min-w-[40rem]">
+        {head && (
+          <thead className="bg-muted/50 text-left text-xs text-muted-foreground uppercase max-sm:hidden">
+            <tr>
+              <th className="px-3 py-2">{t("attack")}</th>
+              <th className="px-3 py-2">{t("type")}</th>
+              <th className="px-3 py-2">{t("category")}</th>
+              <th className="px-3 py-2 text-right">{t("power")}</th>
+              <th className="px-3 py-2 text-right">{t("accuracy")}</th>
+              <th className="px-3 py-2">{t("effect")}</th>
+            </tr>
+          </thead>
+        )}
+        <tbody className="max-sm:block">
+          {rows.map(([id, m]) => (
+            <tr key={id} className="border-t border-border first:border-t-0 max-sm:flex max-sm:flex-wrap max-sm:items-center max-sm:gap-x-3 max-sm:gap-y-1 max-sm:px-3 max-sm:py-2.5 sm:first:border-t">
+              <td className="px-3 py-2 font-medium whitespace-nowrap max-sm:min-w-0 max-sm:flex-1 max-sm:p-0 max-sm:text-base max-sm:whitespace-normal">{lang === "fr" ? m.fr : m.name}</td>
+              <td className="px-3 py-2 max-sm:p-0"><TypeBadgeView type={m.type} lang={lang} /></td>
+              <td className="px-3 py-2 whitespace-nowrap text-muted-foreground max-sm:p-0 max-sm:text-xs">{t(`cat.${m.cat}`)}</td>
+              <td className="px-3 py-2 text-right font-mono tabular-nums max-sm:p-0 max-sm:text-xs"><span className="text-muted-foreground sm:hidden">{t("power")} </span>{m.bp || "–"}</td>
+              <td className="px-3 py-2 text-right font-mono tabular-nums max-sm:p-0 max-sm:text-xs"><span className="text-muted-foreground sm:hidden">{t("accuracy")} </span>{m.acc || "–"}</td>
+              <td className="px-3 py-2 text-muted-foreground max-sm:w-full max-sm:p-0 max-sm:text-xs">{descText(m, lang)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   );
 }

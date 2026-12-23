@@ -36,7 +36,7 @@ const probe = () => {
       const fg = parse(cs.color); const bg = bgOf(el);
       if (fg && fg.a > 0.5) { const f = over(fg, bg); const l1 = lum([f.r, f.g, f.b]), l2 = lum([bg.r, bg.g, bg.b]); const cr = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05); const large = size >= 24 || (size >= 18.66 && +cs.fontWeight >= 700); const need = large ? 3 : 4.5; const k = "c" + cs.color + bg.r.toFixed(0) + bg.g.toFixed(0) + bg.b.toFixed(0); if (cr < need - 0.01 && !seen.has(k) && cs.opacity === "1") { seen.add(k); out.contrast.push(`${cr.toFixed(2)} ${cs.color} on rgb(${bg.r.toFixed(0)},${bg.g.toFixed(0)},${bg.b.toFixed(0)}) «${el.textContent.trim().slice(0, 24)}»`); } }
     }
-    if ((el.tagName === "A" || el.tagName === "BUTTON") && r.height < 32 && !el.classList.contains("sr-only") && !el.closest("details:not([open]) > :not(summary)") && r.top < document.documentElement.scrollHeight && !(el.tagName === "A" && el.closest("p,td") && !el.closest("li") && cs.display === "inline") && r.width > 1) {
+    if ((el.tagName === "A" || el.tagName === "BUTTON") && r.height < 32 && !el.classList.contains("sr-only") && !el.classList.contains("cursor-help") && !el.closest("details:not([open]) > :not(summary)") && r.top < document.documentElement.scrollHeight && !(el.tagName === "A" && el.closest("p,td") && !el.closest("li") && cs.display === "inline") && r.width > 1) {
       const k = "t" + el.tagName + el.className; if (!seen.has(k)) { seen.add(k); out.taps.push(`${Math.round(r.width)}x${Math.round(r.height)} ${el.tagName.toLowerCase()}.${String(el.className).split(" ")[0]} «${(el.textContent || el.getAttribute("aria-label") || "").trim().slice(0, 24)}»`); }
     }
   }

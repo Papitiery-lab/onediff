@@ -27,6 +27,15 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("Pages longues, plus rapides à parcourir", "Long pages, quicker to scan"),
+        items: [
+          b("Les conseils des créateurs (WoW, WoW Forever, Pokémon, M+) sont repliés sur leur titre et leur première ligne, avec un sommaire collant et une recherche par mot ; aucun conseil n'est retiré.", "Creator tips (WoW, WoW Forever, Pokémon, M+) fold on their title and first line, with a sticky contents bar and a word search; no tip is removed."),
+          b("Attaques, Pokémon et Objets : 30 lignes puis « Voir les autres », en cartes sur téléphone, filtres collants ; fiche de civilisation AoE IV et pages de progression en sections repliables.", "Moves, Pokémon and items: 30 rows then \"Show the other\", cards on phones, sticky filters; AoE IV civilization pages and progress pages in foldable sections."),
+          b("Pronostics : une phrase d'accroche, « Comment ça marche » replié, mises repliées dans les matchs.", "Predictions: one hook sentence, \"How it works\" folded, stakes folded in each match."),
+          b("Pokémon : nouvel onglet Mon profil (Mes résultats et Mes équipes), simulateur sans bouton flottant sur le texte.", "Pokémon: new My profile tab (My results and My teams), simulator without a floating button over the text."),
+        ],
+      },
+      {
         title: b("Confort et lisibilité", "Comfort and legibility"),
         items: [
           b("Les liens vidéo, les lignes de classement et la plupart des liens se touchent au pouce (40 px), sans changer la mise en page.", "Video links, ranking rows and most links are easy to tap (40 px), without changing the layout."),
