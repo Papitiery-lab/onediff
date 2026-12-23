@@ -1,0 +1,1698 @@
+[
+ {
+  "video": "7in67yj-Lzw",
+  "channel": "Arsyn",
+  "kind": "tip",
+  "title": "Priorité des statistiques Affliction",
+  "context": "WoW Retail Midnight saison 2 (guide réalisé sur le PTR), Démoniste Affliction",
+  "steps": [],
+  "fr": "Monte la hâte jusqu'à environ 30 %, puis le critique, puis la maîtrise. La maîtrise profite plus à l'AoE, le critique au mono-cible.",
+  "en": "Stack haste up to about 30%, then crit, then mastery. Mastery favours AoE, crit favours single target.",
+  "tags": [
+   "démoniste",
+   "affliction",
+   "stats"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "7in67yj-Lzw",
+  "channel": "Arsyn",
+  "kind": "build",
+  "title": "Talents Moissonneur d'âmes en Mythique+ (partiel)",
+  "context": "WoW Retail Midnight saison 2 (guide réalisé sur le PTR), Démoniste Affliction, talent de héros Moissonneur d'âmes (Soul Harvester), Mythique+, partiel",
+  "steps": [
+   "Prendre Shadow Bolt plutôt que Drain Soul",
+   "Prendre Feast of Souls dans l'arbre héroïque",
+   "Prendre par défaut Curse of Tongues ; Curse of Weakness seulement si le tank le demande",
+   "Prendre Siphon Life avec le nouveau talent qui renforce Corruption",
+   "Garder Shadowfury par défaut"
+  ],
+  "fr": "En Mythique+, l'auteur joue Shadow Bolt, Feast of Souls et Curse of Tongues.",
+  "en": "In Mythic+ the author plays Shadow Bolt, Feast of Souls and Curse of Tongues.",
+  "tags": [
+   "démoniste",
+   "affliction",
+   "talents",
+   "mythic+"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "7in67yj-Lzw",
+  "channel": "Arsyn",
+  "kind": "build",
+  "title": "Talents Moissonneur d'âmes en mono-cible / raid (partiel)",
+  "context": "WoW Retail Midnight saison 2 (guide réalisé sur le PTR), Démoniste Affliction, talent de héros Moissonneur d'âmes (Soul Harvester), raid, partiel",
+  "steps": [
+   "Prendre Shared Fate à la place de Feast of Souls (sauf combats avec des adds qui meurent)",
+   "Jouer Cascading Calamity et Malefic Grasp",
+   "Drain Soul si longue phase d'exécution et peu de mouvement",
+   "Shadow Bolt s'il y a beaucoup de mouvement",
+   "Prendre le nouveau talent qui augmente Shadow Bolt et Dark Harvest sur la cible sous Haunt"
+  ],
+  "fr": "En mono-cible : Shared Fate, et Drain Soul ou Shadow Bolt selon l'exécution et le mouvement.",
+  "en": "Single target: Shared Fate, and Drain Soul or Shadow Bolt depending on execute time and movement.",
+  "tags": [
+   "démoniste",
+   "affliction",
+   "talents",
+   "raid"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "7in67yj-Lzw",
+  "channel": "Arsyn",
+  "kind": "plan",
+  "title": "Rotation mono-cible Moissonneur d'âmes",
+  "context": "WoW Retail Midnight saison 2 (guide réalisé sur le PTR), Démoniste Affliction, talent de héros Moissonneur d'âmes (Soul Harvester)",
+  "steps": [
+   "Mettre la cible en focus puis ouvrir Haunt, Agony, Corruption",
+   "Lancer deux Unstable Affliction puis Dark Harvest",
+   "Potion, bijou, Summon Darkglare, puis enchaîner les Unstable Affliction",
+   "Entretenir Agony, Corruption et Haunt, dépenser les procs Nightfall avec Shadow Bolt ou Drain Soul",
+   "Garder environ un fragment pour avoir toujours une Unstable Affliction active",
+   "Si Darkglare est à environ 20 s, garder Dark Harvest ; à 30-40 s, lancer Dark Harvest et retarder un peu Darkglare"
+  ],
+  "fr": "Entretiens les dots, ne perds aucun proc Nightfall et aligne Dark Harvest avec Darkglare.",
+  "en": "Maintain dots, never waste Nightfall procs and line up Dark Harvest with Darkglare.",
+  "tags": [
+   "démoniste",
+   "affliction",
+   "rotation",
+   "mono-cible"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "7in67yj-Lzw",
+  "channel": "Arsyn",
+  "kind": "plan",
+  "title": "Rotation AoE Moissonneur d'âmes",
+  "context": "WoW Retail Midnight saison 2 (guide réalisé sur le PTR), Démoniste Affliction, talent de héros Moissonneur d'âmes (Soul Harvester), Mythique+",
+  "steps": [
+   "Pendant que le tank regroupe, mettre la cible prioritaire en focus et poser des Agony",
+   "Haunt, puis Seed of Corruption sur la cible, puis Dark Harvest",
+   "Bijou, potion, Darkglare, puis enchaîner les Seed of Corruption",
+   "Lancer Seed dès qu'elle peut toucher au moins deux cibles",
+   "Garder environ 6 à 8 Agony, à rafraîchir de préférence en se déplaçant",
+   "Glisser les procs Nightfall en Shadow Bolt ou Drain Soul sans les laisser expirer",
+   "Ne pas lancer Darkglare si le pack est vers 20 à 30 % de vie ; Dark Harvest reste rentable"
+  ],
+  "fr": "En AoE, Seed of Corruption est la priorité, avec 6 à 8 Agony et les procs Nightfall glissés entre.",
+  "en": "In AoE, Seed of Corruption comes first, with 6-8 Agonies and Nightfall procs woven in.",
+  "tags": [
+   "démoniste",
+   "affliction",
+   "rotation",
+   "aoe"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "7in67yj-Lzw",
+  "channel": "Arsyn",
+  "kind": "tip",
+  "title": "Set 4 pièces : une Unstable Affliction sur deux cibles",
+  "context": "WoW Retail Midnight saison 2 (guide réalisé sur le PTR), Démoniste Affliction, talent de héros Moissonneur d'âmes (Soul Harvester), deux cibles proches",
+  "steps": [],
+  "fr": "Avec le 4 pièces, mettre une Unstable Affliction sur chacune des deux cibles avant Dark Harvest rentabilise mieux les dégâts de Demonic Soul.",
+  "en": "With the 4-piece, put an Unstable Affliction on each of the two targets before Dark Harvest to get more from Demonic Soul.",
+  "tags": [
+   "démoniste",
+   "affliction",
+   "tier set"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "7in67yj-Lzw",
+  "channel": "Arsyn",
+  "kind": "plan",
+  "title": "Rotation mono-cible Hellcaller",
+  "context": "WoW Retail Midnight saison 2 (guide réalisé sur le PTR), Démoniste Affliction, talent de héros Hellcaller",
+  "steps": [
+   "Focus, puis Haunt, Agony, Wither",
+   "Dark Harvest, potion, Malevolence, Darkglare, puis dépenser en Unstable Affliction",
+   "Entretenir Wither et Agony, glisser les procs Nightfall, rafraîchir Haunt",
+   "Hors Malevolence, économiser les fragments tout en gardant toujours une Unstable Affliction active",
+   "Pendant Malevolence ou sur proc, dépenser le maximum",
+   "Toujours synchroniser Malevolence (1 min) avec Darkglare (2 min) ; éviter Dark Harvest pendant Malevolence"
+  ],
+  "fr": "Synchronise Malevolence avec Darkglare et garde tes fragments pour ces fenêtres.",
+  "en": "Sync Malevolence with Darkglare and save shards for those windows.",
+  "tags": [
+   "démoniste",
+   "affliction",
+   "hellcaller",
+   "rotation"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "7in67yj-Lzw",
+  "channel": "Arsyn",
+  "kind": "plan",
+  "title": "Rotation AoE Hellcaller",
+  "context": "WoW Retail Midnight saison 2 (guide réalisé sur le PTR), Démoniste Affliction, talent de héros Hellcaller, Mythique+",
+  "steps": [
+   "Focus sur la cible prioritaire et poser des Agony pendant le regroupement",
+   "Haunt, une Seed, Dark Harvest, potion, Malevolence, rafraîchir Agony, Darkglare",
+   "Enchaîner les Seed of Corruption dès que deux cibles peuvent être touchées",
+   "Garder 6 à 8 Agony",
+   "Remplir avec les procs Nightfall ou Shadow Bolt quand les fragments manquent",
+   "Relancer Malevolence dès qu'elle revient, sauf si un gros pack arrive"
+  ],
+  "fr": "Même base que le Moissonneur d'âmes, avec Malevolence utilisée dès son retour.",
+  "en": "Same base as Soul Harvester, using Malevolence as soon as it is back.",
+  "tags": [
+   "démoniste",
+   "affliction",
+   "hellcaller",
+   "aoe"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "7in67yj-Lzw",
+  "channel": "Arsyn",
+  "kind": "reflex",
+  "title": "Téléporte-toi pour retirer un ralentissement",
+  "context": "WoW Retail Midnight saison 2 (guide réalisé sur le PTR), Démoniste Affliction",
+  "steps": [],
+  "fr": "Quand un debuff compte comme un enracinement ou un ralentissement, la téléportation du Démoniste le retire ; avec le talent Abyss Walker, tu gagnes aussi un peu de réduction de dégâts.",
+  "en": "When a debuff counts as a root or snare, teleporting removes it; with the Abyss Walker talent you also get some damage reduction.",
+  "tags": [
+   "démoniste",
+   "survie",
+   "mythic+"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "7in67yj-Lzw",
+  "channel": "Arsyn",
+  "kind": "tip",
+  "title": "Focus et macro Agony au survol",
+  "context": "WoW Retail Midnight saison 2 (guide réalisé sur le PTR), Démoniste Affliction",
+  "steps": [],
+  "fr": "Garde la cible prioritaire en focus et utilise une macro Agony au survol de la souris pour rafraîchir les autres sans changer de cible.",
+  "en": "Keep the priority target as focus and use a mouseover Agony macro to refresh others without switching target.",
+  "tags": [
+   "démoniste",
+   "interface",
+   "macro"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "BSQRXoCC4No",
+  "channel": "Autre",
+  "kind": "plan",
+  "title": "Rotation mono-cible Guerrier Fury",
+  "context": "WoW Forever, Guerrier Fury",
+  "steps": [
+   "Entretenir Battle Shout, et Sunder Armor si le groupe l'utilise",
+   "Execute en priorité sous 20 % de vie",
+   "Bloodthirst dès que disponible",
+   "Whirlwind dès que disponible",
+   "Overpower quand la rage est sous 30",
+   "Heroic Strike au-delà d'environ 65 de rage",
+   "Hamstring au-delà d'environ 85 de rage pour ne pas gaspiller"
+  ],
+  "fr": "Bloodthirst et Whirlwind à chaque rechargement, l'excédent de rage en Heroic Strike, Execute sous 20 %.",
+  "en": "Bloodthirst and Whirlwind on cooldown, dump spare rage with Heroic Strike, Execute below 20%.",
+  "tags": [
+   "guerrier",
+   "fury",
+   "forever",
+   "rotation"
+  ],
+  "level": "low",
+  "verif": "corrige"
+ },
+ {
+  "video": "BSQRXoCC4No",
+  "channel": "Autre",
+  "kind": "plan",
+  "title": "Rotation multi-cibles Guerrier Fury",
+  "context": "WoW Forever, Guerrier Fury",
+  "steps": [
+   "Entretenir Battle Shout et Sunder Armor sur la cible principale",
+   "Whirlwind dès que disponible",
+   "Execute sur la cible dangereuse sous 20 %",
+   "Bloodthirst dès que disponible",
+   "Overpower quand la rage est sous 30",
+   "Cleave à la place de Heroic Strike au-delà d'environ 60 de rage"
+  ],
+  "fr": "Contre un groupe, Whirlwind d'abord et Cleave remplace Heroic Strike.",
+  "en": "Against packs, Whirlwind first and Cleave replaces Heroic Strike.",
+  "tags": [
+   "guerrier",
+   "fury",
+   "forever",
+   "aoe"
+  ],
+  "level": "low",
+  "verif": "corrige"
+ },
+ {
+  "video": "BSQRXoCC4No",
+  "channel": "Autre",
+  "kind": "tip",
+  "title": "Utiliser Death Wish et Recklessness",
+  "context": "WoW Forever, Guerrier Fury",
+  "steps": [],
+  "fr": "Death Wish (+20 % de dégâts, 30 s, 3 min de recharge) se garde pour la phase d'exécution ou un gros cleave ; combine-le avec Recklessness pour le meilleur burst.",
+  "en": "Keep Death Wish (+20% damage, 30s, 3 min cooldown) for execute or a big cleave, and pair it with Recklessness.",
+  "tags": [
+   "guerrier",
+   "fury",
+   "forever",
+   "cooldowns"
+  ],
+  "level": "low",
+  "verif": "corrige"
+ },
+ {
+  "video": "iI2O02l_tE4",
+  "channel": "Autre",
+  "kind": "tip",
+  "title": "Comprendre le set 4 pièces Élémentaire",
+  "context": "WoW Retail 12.1 (Midnight), Chaman Élémentaire, set 4 pièces",
+  "steps": [],
+  "fr": "Quand Stormkeeper ou Ascendance seul se termine, tu reçois 2 charges Flowing Elements ; combinés, 4 charges à la fin d'Ascendance. Chaque Lightning Bolt, Chain Lightning ou Lava Burst qui consomme une charge est renforcé et rend le prochain dépensier gratuit.",
+  "en": "Stormkeeper or Ascendance alone grants 2 Flowing Elements stacks when it ends; combined, 4 stacks at the end of Ascendance. Each consumed stack empowers the generator and makes your next spender free.",
+  "tags": [
+   "chaman",
+   "élémentaire",
+   "tier set"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "iI2O02l_tE4",
+  "channel": "Autre",
+  "kind": "reflex",
+  "title": "Alterne générateur et dépensier gratuit",
+  "context": "WoW Retail 12.1 (Midnight), Chaman Élémentaire, set 4 pièces",
+  "steps": [],
+  "fr": "Après un sort qui consomme une charge Flowing Elements, lance Elemental Blast, Earth Shock ou Earthquake avant le générateur suivant : le buff de gratuité ne se cumule pas.",
+  "en": "After consuming a Flowing Elements stack, cast a spender before the next generator: the free-spender buff does not stack.",
+  "tags": [
+   "chaman",
+   "élémentaire",
+   "rotation"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "iI2O02l_tE4",
+  "channel": "Autre",
+  "kind": "reflex",
+  "title": "Fin d'Ascendance : ne gaspille pas un proc",
+  "context": "WoW Retail 12.1 (Midnight), Chaman Élémentaire, set 4 pièces",
+  "steps": [],
+  "fr": "Quand Ascendance va expirer pendant une incantation, n'enchaîne pas tout de suite un Lava Burst instantané : si le premier sort part après la fin, deux charges seraient consommées et un dépensier perdu.",
+  "en": "When Ascendance is about to fade mid-cast, do not queue an instant Lava Burst right behind it: you would burn two stacks and lose a free spender.",
+  "tags": [
+   "chaman",
+   "élémentaire",
+   "proc"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "iI2O02l_tE4",
+  "channel": "Autre",
+  "kind": "tip",
+  "title": "Suivre le set dans le Cooldown Manager",
+  "context": "WoW Retail 12.1 (Midnight), Chaman Élémentaire, set 4 pièces",
+  "steps": [],
+  "fr": "Tape /cdm, déplace Flowing Elements et le buff de dépensier gratuit dans les buffs affichés et ajoute une alerte sonore.",
+  "en": "Type /cdm, move the tier buffs to displayed buffs and add a sound alert.",
+  "tags": [
+   "chaman",
+   "interface",
+   "cooldown manager"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "iI2O02l_tE4",
+  "channel": "Autre",
+  "kind": "plan",
+  "title": "AoE Élémentaire avec le set",
+  "context": "WoW Retail 12.1 (Midnight), Chaman Élémentaire, set 4 pièces, AoE Mythique+",
+  "steps": [
+   "Lancer Voltaic Blaze avant les CD pour garder un Lava Burst de zone pendant Ascendance",
+   "Combiner Stormkeeper et Ascendance",
+   "Placer un Elemental Blast pour son buff puis les Chain Lightning de Stormkeeper",
+   "Consommer Purging Flames avec un Lava Burst de zone instantané et dépenser Master of the Elements sur Earthquake",
+   "Relancer Voltaic Blaze à chaque rechargement",
+   "Après Ascendance, alterner Chain Lightning ou Lava Burst avec Earthquake pour vider les 4 charges"
+  ],
+  "fr": "En AoE, combine Stormkeeper et Ascendance, puis alterne générateur et Earthquake.",
+  "en": "In AoE, combine Stormkeeper with Ascendance, then alternate generators and Earthquake.",
+  "tags": [
+   "chaman",
+   "élémentaire",
+   "aoe"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "iI2O02l_tE4",
+  "channel": "Autre",
+  "kind": "plan",
+  "title": "Stormkeeper avant Ascendance sur phase de vulnérabilité",
+  "context": "WoW Retail 12.1 (Midnight), Chaman Élémentaire, set 4 pièces, mono-cible, boss avec phase de dégâts augmentés",
+  "steps": [
+   "Poser Flame Shock avant",
+   "Lancer Stormkeeper et utiliser ses deux charges : 2 charges Flowing Elements",
+   "Lancer Ascendance, Nature's Swiftness sur un Lava Burst, puis alterner Elemental Blast et Lava Burst",
+   "À la fin d'Ascendance, veiller à ne pas gaspiller puis vider les 2 nouvelles charges"
+  ],
+  "fr": "Séparer Stormkeeper d'Ascendance n'est qu'un petit gain mono-cible, surtout utile quand le boss subit plus de dégâts.",
+  "en": "Splitting Stormkeeper from Ascendance is a small single-target gain, mostly worth it in vulnerability phases.",
+  "tags": [
+   "chaman",
+   "élémentaire",
+   "boss"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "JqCJSN4oAyo",
+  "channel": "BiteSize_WoW",
+  "kind": "build",
+  "title": "Leveling Ombre : prendre Shadowform au niveau 40 (partiel)",
+  "context": "WoW Forever (version Classic remaniée), Prêtre Ombre, leveling, partiel",
+  "steps": [
+   "Monter en Ombre en remplissant à la baguette pour économiser le mana avant le niveau 40",
+   "Au niveau 40, respécialiser : retirer les points investis dans le talent de baguette (Wand Specialization)",
+   "Prendre Shadowform",
+   "Utiliser Power Word: Shield, Devouring Plague et Vampiric Embrace pour survivre"
+  ],
+  "fr": "Au niveau 40, Shadowform (coût en mana des sorts d'Ombre réduit de 50 %, plus de dégâts et de résistance) change totalement le leveling.",
+  "en": "At level 40, Shadowform (50% cheaper shadow spells, more damage and toughness) transforms leveling.",
+  "tags": [
+   "prêtre",
+   "ombre",
+   "forever",
+   "leveling"
+  ],
+  "level": "low",
+  "verif": "corrige"
+ },
+ {
+  "video": "JqCJSN4oAyo",
+  "channel": "BiteSize_WoW",
+  "kind": "tip",
+  "title": "Limite de l'Ombre : pas de burst de zone",
+  "context": "WoW Forever (version Classic remaniée), Prêtre Ombre, leveling, donjons",
+  "steps": [],
+  "fr": "Contre des packs à tuer vite, le Prêtre Ombre contribue peu : ses dégâts de zone passent par des dots. Vampiric Embrace, dispels, Fear Ward et Mind Soothe restent utiles au groupe.",
+  "en": "Shadow has no burst AoE, only damage over time; its value in packs comes from utility such as Vampiric Embrace, dispels, Fear Ward and Mind Soothe.",
+  "tags": [
+   "prêtre",
+   "ombre",
+   "forever",
+   "donjon"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "JqCJSN4oAyo",
+  "channel": "BiteSize_WoW",
+  "kind": "reflex",
+  "title": "Soin direct : tu sors de Shadowform",
+  "context": "WoW Forever (version Classic remaniée), Prêtre Ombre, leveling",
+  "steps": [],
+  "fr": "Si le groupe a besoin d'un soin direct, sors de Shadowform pour le lancer, puis reprends la forme.",
+  "en": "If the group needs a direct heal, drop Shadowform to cast it, then shift back.",
+  "tags": [
+   "prêtre",
+   "ombre",
+   "forever"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "ZNI9rdgc3r0",
+  "channel": "Cliptis",
+  "kind": "build",
+  "title": "Talents de leveling Guerrier Protection (partiel)",
+  "context": "WoW Forever (version Classic remaniée), Guerrier Protection, leveling, partiel, jusqu'à environ niveau 29",
+  "steps": [
+   "Shield Specialization",
+   "Improved Bloodrage (2 points)",
+   "Improved Revenge",
+   "Improved Thunder Clap",
+   "Last Stand",
+   "Master of Defense",
+   "Improved Sunder Armor",
+   "Vanguard (permet Charge en posture défensive, vers le niveau 25)"
+  ],
+  "fr": "Départ orienté Revenge et blocage, puis Thunder Clap moins cher et Vanguard pour charger en posture défensive.",
+  "en": "Start with Revenge and block, then cheaper Thunder Clap and Vanguard to Charge in Defensive Stance.",
+  "tags": [
+   "guerrier",
+   "protection",
+   "forever",
+   "leveling",
+   "talents"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "ZNI9rdgc3r0",
+  "channel": "Cliptis",
+  "kind": "plan",
+  "title": "Rotation de leveling Protection après le niveau 25",
+  "context": "WoW Forever (version Classic remaniée), Guerrier Protection, leveling",
+  "steps": [
+   "Rester en posture défensive",
+   "Ouvrir avec Charge (Vanguard)",
+   "Shield Block puis Revenge en continu",
+   "Selon la rage : Rend, Thunder Clap, Demoralizing Shout, Sunder Armor",
+   "Changer de cible avec Tab et garder les ennemis devant soi"
+  ],
+  "fr": "Shield Block puis Revenge font l'essentiel des dégâts ; le reste selon la rage.",
+  "en": "Shield Block into Revenge is the main damage; use the rest as rage allows.",
+  "tags": [
+   "guerrier",
+   "protection",
+   "forever",
+   "rotation"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "ZNI9rdgc3r0",
+  "channel": "Cliptis",
+  "kind": "reflex",
+  "title": "Lanceur de sorts : Shield Bash",
+  "context": "WoW Forever (version Classic remaniée), Guerrier Protection, leveling",
+  "steps": [],
+  "fr": "Face à un lanceur de sorts, utilise Shield Bash : il est forcé d'attaquer au corps à corps, ce qui réactive Revenge.",
+  "en": "Against a caster, Shield Bash so it has to melee you, which lets Revenge proc again.",
+  "tags": [
+   "guerrier",
+   "protection",
+   "forever"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "ZNI9rdgc3r0",
+  "channel": "Cliptis",
+  "kind": "tip",
+  "title": "Charger puis passer en défense sans gaspiller la rage",
+  "context": "WoW Forever (version Classic remaniée), Guerrier Protection, leveling, avant Vanguard (niveaux 10 à 25)",
+  "steps": [],
+  "fr": "Charge en posture de combat puis passe en défense, seulement si tu as peu de rage : changer de posture en fait perdre.",
+  "en": "Charge in Battle Stance then swap to Defensive, only when low on rage since swapping loses rage.",
+  "tags": [
+   "guerrier",
+   "protection",
+   "forever",
+   "macro"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "ZNI9rdgc3r0",
+  "channel": "Cliptis",
+  "kind": "tip",
+  "title": "Arme rapide pour tanker, arme lourde en solo",
+  "context": "WoW Forever (version Classic remaniée), Guerrier Protection, leveling",
+  "steps": [],
+  "fr": "En tank, une arme rapide génère la rage plus vite ; en solo, une arme à gros dégâts convient mieux.",
+  "en": "As tank, a fast weapon builds rage faster; solo, a high-damage weapon works better.",
+  "tags": [
+   "guerrier",
+   "protection",
+   "forever",
+   "équipement"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "ZNI9rdgc3r0",
+  "channel": "Cliptis",
+  "kind": "tip",
+  "title": "Tirer les packs à l'arme de jet",
+  "context": "WoW Forever (version Classic remaniée), Guerrier Protection, leveling, solo",
+  "steps": [],
+  "fr": "Apprends le jet et achète une arme de jet bon marché pour tirer les ennemis un par un sans en prendre trop.",
+  "en": "Train Thrown and buy a cheap throwing weapon to pull enemies without grabbing too many.",
+  "tags": [
+   "guerrier",
+   "forever",
+   "leveling"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "ZNI9rdgc3r0",
+  "channel": "Cliptis",
+  "kind": "tip",
+  "title": "Garde ton or : pas de respécialisation",
+  "context": "WoW Forever (version Classic remaniée), Guerrier Protection, leveling",
+  "steps": [],
+  "fr": "Évite de payer des respécialisations ; garde l'or pour la double spécialisation (50 or) et la monture (100 or).",
+  "en": "Avoid paying for respecs; save gold for dual spec (50g) and the mount (100g).",
+  "tags": [
+   "forever",
+   "or",
+   "leveling"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "rKjGaAE1k3w",
+  "channel": "Dalaran_Gaming",
+  "kind": "build",
+  "title": "Talents Outlaw raid et donjon (partiel)",
+  "context": "WoW Retail 12.1 (Midnight saison 2), Voleur Hors-la-loi (Outlaw), Trickster, partiel",
+  "steps": [
+   "Jouer Trickster",
+   "Raid : garder Deeper Stratagem et prendre Fast Action ; laisser Blade Rush si la hâte est suffisante",
+   "Donjon : reprendre Blade Rush (recommandé en AoE) et les talents de zone",
+   "Garder Preparation, Keep It Rolling et Killing Spree",
+   "Arbre de classe : Gouge plutôt que Blind de zone (au choix) et prendre Shiv"
+  ],
+  "fr": "Base commune, avec Blade Rush surtout en donjon.",
+  "en": "Shared core, with Blade Rush mainly for dungeons.",
+  "tags": [
+   "voleur",
+   "outlaw",
+   "talents"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "rKjGaAE1k3w",
+  "channel": "Dalaran_Gaming",
+  "kind": "plan",
+  "title": "Priorités de rotation Outlaw",
+  "context": "WoW Retail 12.1 (Midnight saison 2), Voleur Hors-la-loi (Outlaw), Trickster",
+  "steps": [
+   "Roll the Bones à chaque rechargement, relancer si le buff est au niveau 1",
+   "Keep It Rolling quand le buff est au niveau 3 ou plus",
+   "Adrenaline Rush à chaque rechargement ; Blade Flurry dès qu'il y a plus d'une cible",
+   "Finisher à 6 points de combo ou plus : Between the Eyes d'abord, puis Coup de Grace, puis Dispatch",
+   "Générer avec Pistol Shot sur proc Opportunity, sinon Sinister Strike",
+   "Preparation quand les gros cooldowns sont tous en recharge"
+  ],
+  "fr": "Finir à 6+ points, Between the Eyes en priorité, sans gaspiller les procs Opportunity.",
+  "en": "Finish at 6+ combo points, Between the Eyes first, and do not waste Opportunity procs.",
+  "tags": [
+   "voleur",
+   "outlaw",
+   "rotation"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "rKjGaAE1k3w",
+  "channel": "Dalaran_Gaming",
+  "kind": "plan",
+  "title": "Ouverture Outlaw",
+  "context": "WoW Retail 12.1 (Midnight saison 2), Voleur Hors-la-loi (Outlaw), Trickster",
+  "steps": [
+   "Depuis le camouflage : Adrenaline Rush",
+   "Roll the Bones puis Slice and Dice (ne consomme pas les points surchargés)",
+   "Blade Flurry et Blade Rush si plusieurs ennemis",
+   "Construire puis Between the Eyes",
+   "Reconstruire à 6+ puis Killing Spree",
+   "Preparation pour réinitialiser, continuer à dépenser jusqu'à la fin d'Adrenaline Rush, puis le relancer avec Between the Eyes et un second Killing Spree"
+  ],
+  "fr": "Preparation permet un second Adrenaline Rush avec un nouveau Between the Eyes et un second Killing Spree.",
+  "en": "Preparation resets cooldowns for a second Adrenaline Rush with another Between the Eyes and Killing Spree.",
+  "tags": [
+   "voleur",
+   "outlaw",
+   "opener"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "rKjGaAE1k3w",
+  "channel": "Dalaran_Gaming",
+  "kind": "tip",
+  "title": "Killing Spree dans la fenêtre d'Adrenaline Rush",
+  "context": "WoW Retail 12.1 (Midnight saison 2), Voleur Hors-la-loi (Outlaw), Trickster",
+  "steps": [],
+  "fr": "Traite Killing Spree comme un cooldown : lance-le pendant Adrenaline Rush avec des points surchargés, sans le mettre dans la même macro.",
+  "en": "Treat Killing Spree as a cooldown used inside Adrenaline Rush with supercharged points, not macroed together.",
+  "tags": [
+   "voleur",
+   "outlaw",
+   "cooldowns"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "rKjGaAE1k3w",
+  "channel": "Dalaran_Gaming",
+  "kind": "reflex",
+  "title": "Adrenaline Rush revient dans 30 s : garde Between the Eyes",
+  "context": "WoW Retail 12.1 (Midnight saison 2), Voleur Hors-la-loi (Outlaw), Trickster",
+  "steps": [],
+  "fr": "Quand Adrenaline Rush est à environ 30 secondes, arrête Between the Eyes et dépense en Dispatch pour le replacer dans la fenêtre avec des points surchargés.",
+  "en": "When Adrenaline Rush is about 30s away, hold Between the Eyes and spend on Dispatch instead.",
+  "tags": [
+   "voleur",
+   "outlaw",
+   "cooldowns"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "rKjGaAE1k3w",
+  "channel": "Dalaran_Gaming",
+  "kind": "tip",
+  "title": "Priorité des statistiques Outlaw",
+  "context": "WoW Retail 12.1 (Midnight saison 2), Voleur Hors-la-loi (Outlaw), Trickster",
+  "steps": [],
+  "fr": "Agilité, puis hâte (23-25 % au minimum, 30 % idéal), critique jusqu'à environ 40 %, puis polyvalence ; la maîtrise est la moins utile.",
+  "en": "Agility, then haste (23-25%, ideally 30%), crit up to about 40%, then versatility; mastery is weakest.",
+  "tags": [
+   "voleur",
+   "outlaw",
+   "stats"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "PwYkac7VUz0",
+  "channel": "KaidGames2",
+  "kind": "build",
+  "title": "Talents Givre Spellslinger (partiel)",
+  "context": "WoW Retail Midnight, Mage Givre, Spellslinger, partiel",
+  "steps": [
+   "Jouer Spellslinger plutôt que Frostfire",
+   "Raid : build mono-cible, déplacer des points vers Splitting Ice et Fractured Frost s'il faut un peu de cleave",
+   "Mythique+ : prendre Freezing Rain, Splitting Ice, Fractured Frost et Splintering Ray"
+  ],
+  "fr": "Spellslinger est jugé plus fort et plus fluide ; on ajoute les talents de zone en Mythique+.",
+  "en": "Spellslinger is considered stronger and smoother; add AoE talents for Mythic+.",
+  "tags": [
+   "mage",
+   "givre",
+   "talents"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "PwYkac7VUz0",
+  "channel": "KaidGames2",
+  "kind": "plan",
+  "title": "Ouverture et mono-cible Givre",
+  "context": "WoW Retail Midnight, Mage Givre, Spellslinger",
+  "steps": [
+   "Avant le combat : Arcane Intellect, élémentaire d'eau si pris, Ice Barrier",
+   "Glacial Spike puis Flurry pour profiter du Shatter",
+   "Frozen Orb puis Ray of Frost",
+   "Ensuite : réagir à Brain Freeze avec Flurry et dépenser Fingers of Frost avec Ice Lance",
+   "Garder Frozen Orb, Ray of Frost et Glacial Spike en rotation"
+  ],
+  "fr": "Jeu à priorités : exploiter Shatter, ne pas laisser dormir les procs ni les gros sorts.",
+  "en": "Priority play: cash in on Shatter and do not sit on procs or big buttons.",
+  "tags": [
+   "mage",
+   "givre",
+   "rotation"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "PwYkac7VUz0",
+  "channel": "KaidGames2",
+  "kind": "plan",
+  "title": "AoE Givre",
+  "context": "WoW Retail Midnight, Mage Givre, Spellslinger, AoE",
+  "steps": [
+   "Frozen Orb pour toucher le plus de cibles",
+   "Blizzard, surtout avec Freezing Rain",
+   "Continuer Flurry et Ice Lance sur les procs",
+   "Ne pas retarder les gros cooldowns"
+  ],
+  "fr": "Même logique qu'en mono-cible, avec Blizzard au cœur de la rotation.",
+  "en": "Same logic as single target, with Blizzard central.",
+  "tags": [
+   "mage",
+   "givre",
+   "aoe"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "PwYkac7VUz0",
+  "channel": "KaidGames2",
+  "kind": "reflex",
+  "title": "Deux charges de Fingers of Frost : dépense-les",
+  "context": "WoW Retail Midnight, Mage Givre, Spellslinger",
+  "steps": [],
+  "fr": "Quand tu as 2 charges de Fingers of Frost, lance Ice Lance pour ne pas perdre de proc.",
+  "en": "At two Fingers of Frost stacks, cast Ice Lance so no proc is wasted.",
+  "tags": [
+   "mage",
+   "givre",
+   "proc"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "PwYkac7VUz0",
+  "channel": "KaidGames2",
+  "kind": "tip",
+  "title": "Priorité des statistiques Givre Spellslinger",
+  "context": "WoW Retail Midnight, Mage Givre, Spellslinger",
+  "steps": [],
+  "fr": "Intelligence, maîtrise, critique, hâte, puis polyvalence ; simule ton personnage pour confirmer.",
+  "en": "Intellect, mastery, crit, haste, then versatility; sim your character to confirm.",
+  "tags": [
+   "mage",
+   "givre",
+   "stats"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "PwYkac7VUz0",
+  "channel": "KaidGames2",
+  "kind": "tip",
+  "title": "Macros utiles du mage",
+  "context": "WoW Retail Midnight, Mage Givre, Spellslinger",
+  "steps": [],
+  "fr": "Macros focus pour Counterspell, Polymorph ou Remove Curse, macro pour annuler Alter Time ou Slow Fall, et Blizzard au curseur.",
+  "en": "Focus macros for Counterspell, Polymorph or Remove Curse, cancel macros for Alter Time and Slow Fall, and a cursor Blizzard macro.",
+  "tags": [
+   "mage",
+   "macro",
+   "mythic+"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "Vl3wRNQThtQ",
+  "channel": "Lassitude",
+  "kind": "plan",
+  "title": "Ouverture Assassinat",
+  "context": "WoW Retail 12.1, Voleur Assassinat, Fatebound",
+  "steps": [
+   "Depuis le camouflage : Garrote (Improved Garrote)",
+   "Mutilate jusqu'à au moins 5 points de combo puis Rupture",
+   "Reconstruire à 5+ puis Envenom",
+   "Deathmark puis Kingsbane",
+   "Envenom avec les points de l'apex",
+   "Vanish et Garrote à nouveau pour prolonger Improved Garrote dans Deathmark",
+   "Construire et lancer Envenom sans économiser l'énergie pendant Deathmark"
+  ],
+  "fr": "Saignements posés avant Deathmark, puis toute l'énergie dépensée dans la fenêtre.",
+  "en": "Get bleeds up before Deathmark, then spend all energy inside it.",
+  "tags": [
+   "voleur",
+   "assassinat",
+   "opener"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Vl3wRNQThtQ",
+  "channel": "Lassitude",
+  "kind": "plan",
+  "title": "Entretien mono-cible Assassinat",
+  "context": "WoW Retail 12.1, Voleur Assassinat, Fatebound",
+  "steps": [
+   "Garder Garrote et Rupture actifs en permanence",
+   "Rupture prioritaire sur Envenom si elle manque",
+   "Envenom : attendre la dernière seconde du buff avant de le relancer",
+   "Rafraîchir les saignements en avance (pandémie, jusqu'à 30 % de leur durée)",
+   "Lancer Kingsbane à chaque recharge pour le garder synchro avec Deathmark",
+   "Hors Deathmark, économiser l'énergie"
+  ],
+  "fr": "Saignements à 100 % et buff Envenom maximal, en acceptant d'attendre.",
+  "en": "Keep bleeds at full uptime and Envenom uptime high, even if it means waiting.",
+  "tags": [
+   "voleur",
+   "assassinat",
+   "rotation"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Vl3wRNQThtQ",
+  "channel": "Lassitude",
+  "kind": "plan",
+  "title": "AoE Assassinat en Mythique+",
+  "context": "WoW Retail 12.1, Voleur Assassinat, Fatebound, Mythique+",
+  "steps": [
+   "Crimson Tempest comme générateur principal pour étendre Garrote et Rupture",
+   "Quand tout saigne, passer à Fan of Knives",
+   "Surveiller l'énergie et en garder pour rafraîchir et pour le pack suivant"
+  ],
+  "fr": "Crimson Tempest pour répandre les saignements, Fan of Knives ensuite.",
+  "en": "Crimson Tempest to spread bleeds, then Fan of Knives.",
+  "tags": [
+   "voleur",
+   "assassinat",
+   "aoe"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Vl3wRNQThtQ",
+  "channel": "Lassitude",
+  "kind": "tip",
+  "title": "Poisons Assassinat",
+  "context": "WoW Retail 12.1, Voleur Assassinat, Fatebound",
+  "steps": [],
+  "fr": "Deux poisons mortels (Amplifying et Deadly), Wound Poison contre les ennemis qui se soignent beaucoup, Atrophic en non mortel ; évite Crippling en Mythique+.",
+  "en": "Run Amplifying and Deadly, Wound against heavy healers, Atrophic as non-lethal; avoid Crippling in Mythic+.",
+  "tags": [
+   "voleur",
+   "assassinat",
+   "poisons"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Vl3wRNQThtQ",
+  "channel": "Lassitude",
+  "kind": "tip",
+  "title": "Priorité des statistiques Assassinat",
+  "context": "WoW Retail 12.1, Voleur Assassinat, Fatebound",
+  "steps": [],
+  "fr": "Critique, hâte, maîtrise, puis polyvalence ; sans critique, la génération de points de combo souffre.",
+  "en": "Crit, haste, mastery, then versatility; low crit starves combo points.",
+  "tags": [
+   "voleur",
+   "assassinat",
+   "stats"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Vl3wRNQThtQ",
+  "channel": "Lassitude",
+  "kind": "tip",
+  "title": "Rester au contact",
+  "context": "WoW Retail 12.1, Voleur Assassinat, Fatebound",
+  "steps": [],
+  "fr": "Les auto-attaques font jusqu'à 15 % des dégâts mono-cible : garde le plus de présence possible sur le boss.",
+  "en": "Auto attacks are up to 15% of single-target damage, so keep boss uptime.",
+  "tags": [
+   "voleur",
+   "assassinat",
+   "uptime"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "UC7VzjyPxTM",
+  "channel": "leak",
+  "kind": "build",
+  "title": "Talents Survie raid (partiel)",
+  "context": "WoW Forever (version Classic remaniée), Chasseur Survie, avant le premier raid, raid, partiel",
+  "steps": [
+   "31 points en Survie, sans le talent de piège",
+   "Dans Précision : Lone Wolf, Trueshot Aura et Mortal Shots"
+  ],
+  "fr": "Build raid : 31 points en Survie, le reste en Précision.",
+  "en": "Raid build: 31 points in Survival, the rest in Marksmanship.",
+  "tags": [
+   "chasseur",
+   "survie",
+   "forever",
+   "talents"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "UC7VzjyPxTM",
+  "channel": "leak",
+  "kind": "build",
+  "title": "Talents Survie pur corps à corps (partiel)",
+  "context": "WoW Forever (version Classic remaniée), Chasseur Survie, avant le premier raid, sans tissage, partiel",
+  "steps": [
+   "25 points en Survie",
+   "10 points en Précision, sans Lone Wolf",
+   "Le reste en Maîtrise des bêtes avec le familier : dégâts du familier puis Summon Hawk"
+  ],
+  "fr": "En pur corps à corps, on garde le familier et on prend Summon Hawk, lançable au contact.",
+  "en": "Pure melee keeps the pet and takes Summon Hawk, usable in melee.",
+  "tags": [
+   "chasseur",
+   "survie",
+   "forever",
+   "talents"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "UC7VzjyPxTM",
+  "channel": "leak",
+  "kind": "build",
+  "title": "Talents Survie donjon AoE (partiel)",
+  "context": "WoW Forever (version Classic remaniée), Chasseur Survie, avant le premier raid, donjons, partiel",
+  "steps": [
+   "26 points en Précision et 25 en Survie",
+   "Précision : dégâts à distance, talent de mana, Barrage pour Multi-Shot et Volley",
+   "Survie : talents de pièges améliorés"
+  ],
+  "fr": "Hybride pour maximiser Explosive Trap et Volley en donjon.",
+  "en": "Hybrid to maximise Explosive Trap and Volley in dungeons.",
+  "tags": [
+   "chasseur",
+   "survie",
+   "forever",
+   "donjon"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "UC7VzjyPxTM",
+  "channel": "leak",
+  "kind": "plan",
+  "title": "Tissage de base (mêlée et distance)",
+  "context": "WoW Forever (version Classic remaniée), Chasseur Survie, avant le premier raid, mono-cible",
+  "steps": [
+   "Hunter's Mark avant le pull, Aspect of the Hawk",
+   "Cooldowns puis Aimed Shot (lançable avant le pull), Serpent Sting, Arcane Shot",
+   "Attendre le tir automatique puis courir au contact",
+   "Raptor Strike, Strider Kick, Mongoose Bite si proc, Immolation Trap",
+   "Revenir à distance et recommencer"
+  ],
+  "fr": "Vider les sorts à distance puis ceux de mêlée ; le tissage vaut 15 à 20 % de plus que le pur corps à corps, et cette version simple n'est qu'environ 2 % sous la version avancée.",
+  "en": "Dump ranged spells then melee ones; weaving is 15-20% ahead of pure melee, and this basic version is only about 2% behind advanced weaving.",
+  "tags": [
+   "chasseur",
+   "survie",
+   "forever",
+   "weaving"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "UC7VzjyPxTM",
+  "channel": "leak",
+  "kind": "plan",
+  "title": "Tissage avancé",
+  "context": "WoW Forever (version Classic remaniée), Chasseur Survie, avant le premier raid, mono-cible",
+  "steps": [
+   "Hunter's Mark et Aspect of the Hawk",
+   "Un seul sort à distance puis un tir automatique",
+   "Courir au contact : un seul sort de mêlée puis une attaque automatique",
+   "Utiliser Multi-Shot au lieu d'Aimed Shot",
+   "Recommencer en alternant sans enchaîner deux sorts"
+  ],
+  "fr": "Environ 2 % de mieux que le tissage de base, mais bien plus exigeant.",
+  "en": "About 2% better than basic weaving but much harder.",
+  "tags": [
+   "chasseur",
+   "survie",
+   "forever",
+   "weaving"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "UC7VzjyPxTM",
+  "channel": "leak",
+  "kind": "reflex",
+  "title": "Pars au contact juste après le tir automatique",
+  "context": "WoW Forever (version Classic remaniée), Chasseur Survie, avant le premier raid",
+  "steps": [],
+  "fr": "Surveille la barre de tir : dès que le tir automatique part, cours au contact ; en mêlée, un Wing Clip peut faire patienter jusqu'au prochain coup.",
+  "en": "Watch the swing timer: move to melee right after Auto Shot; in melee a Wing Clip can buy time for your swing.",
+  "tags": [
+   "chasseur",
+   "forever",
+   "swing timer"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "UC7VzjyPxTM",
+  "channel": "leak",
+  "kind": "plan",
+  "title": "Rotation pur corps à corps",
+  "context": "WoW Forever (version Classic remaniée), Chasseur Survie, avant le premier raid, sans tissage",
+  "steps": [
+   "Hunter's Mark, Serpent Sting et Arcane Shot en approchant, Aspect of the Beast",
+   "Raptor Strike à chaque recharge (hors temps de recharge global)",
+   "Serpent Sting s'il manque, en profitant de la vitesse de Strider Kick pour sortir",
+   "Immolation Trap, Mongoose Bite sur proc, Strider Kick, Summon Hawk",
+   "Wing Clip quand il n'y a rien d'autre"
+  ],
+  "fr": "Simple : tout au rechargement et Wing Clip pour combler.",
+  "en": "Simple: use everything on cooldown and Wing Clip as filler.",
+  "tags": [
+   "chasseur",
+   "survie",
+   "forever",
+   "rotation"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "UC7VzjyPxTM",
+  "channel": "leak",
+  "kind": "plan",
+  "title": "AoE Survie en donjon niveau 60",
+  "context": "WoW Forever (version Classic remaniée), Chasseur Survie, avant le premier raid, donjons niveau 60",
+  "steps": [
+   "Hunter's Mark sur la cible la plus forte",
+   "Multi-Shot (à sauter si le mana manque)",
+   "Explosive Trap dès deux ennemis",
+   "Volley",
+   "Feign Death pour perdre la menace puis Volley à nouveau",
+   "Reposer Explosive Trap à sa recharge"
+  ],
+  "fr": "Explosive Trap et Volley, avec Feign Death pour la menace.",
+  "en": "Explosive Trap and Volley, with Feign Death to drop threat.",
+  "tags": [
+   "chasseur",
+   "forever",
+   "aoe"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "R5jz5YjVEC8",
+  "channel": "Obli",
+  "kind": "build",
+  "title": "Talents Givre 12.1 (partiel)",
+  "context": "WoW Retail 12.1, Chevalier de la mort Givre, partiel",
+  "steps": [
+   "Garder la branche Remorseless Winter avec Frostscythe et Icy Death Torrent dans tous les builds",
+   "Frostreaper pour le mono-cible, ou le remplacer par Northwinds pour renforcer Howling Blast",
+   "Rider of the Apocalypse en mono-cible ; Deathbringer correct en clés (plus de burst toutes les 45 s)",
+   "Jouer en deux armes à une main, pas en arme à deux mains"
+  ],
+  "fr": "Branche Remorseless Winter obligatoire avec le set ; Rider en mono, Deathbringer intéressant en clés.",
+  "en": "The Remorseless Winter branch is mandatory with the tier set; Rider for single target, Deathbringer works well in keys.",
+  "tags": [
+   "chevalier de la mort",
+   "givre",
+   "talents"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "R5jz5YjVEC8",
+  "channel": "Obli",
+  "kind": "plan",
+  "title": "Priorités de rotation Givre",
+  "context": "WoW Retail 12.1, Chevalier de la mort Givre, Rider et Deathbringer",
+  "steps": [
+   "Dépenser immédiatement à 2 procs Killing Machine",
+   "Empower Rune Weapon s'il est à 2 charges",
+   "Dépenser 1 proc Killing Machine",
+   "Lancer Howling Blast seulement sur proc Rime",
+   "Frost Strike (1-2 cibles) ou Glacial Advance (3+), sauf si Rime est déjà actif",
+   "Sans rien d'autre, Empower Rune Weapon puis dépenser les runes",
+   "Obliterate en mono-cible, Frostscythe dès 2 cibles"
+  ],
+  "fr": "Killing Machine d'abord, jamais de Howling Blast sans Rime, Frostscythe à 2 cibles et Glacial Advance à 3.",
+  "en": "Killing Machine first, never Howling Blast without Rime, Frostscythe at 2 targets, Glacial Advance at 3.",
+  "tags": [
+   "chevalier de la mort",
+   "givre",
+   "rotation"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "R5jz5YjVEC8",
+  "channel": "Obli",
+  "kind": "plan",
+  "title": "Ouverture Rider of the Apocalypse",
+  "context": "WoW Retail 12.1, Chevalier de la mort Givre, Rider",
+  "steps": [
+   "Empower Rune Weapon puis dépenser le Killing Machine (60 de puissance runique)",
+   "Macro de burst : Breath of Sindragosa, Pillar of Frost, Frostwyrm's Fury",
+   "Empower Rune Weapon à nouveau",
+   "Dépenser les Killing Machine jusqu'à 5 charges de Bonegrinder",
+   "Rappeler alors le wyrm"
+  ],
+  "fr": "Burst groupé puis rappel du wyrm à 5 charges de Bonegrinder.",
+  "en": "Stack the burst, then recall the wyrm at five Bonegrinder stacks.",
+  "tags": [
+   "chevalier de la mort",
+   "givre",
+   "opener"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "R5jz5YjVEC8",
+  "channel": "Obli",
+  "kind": "plan",
+  "title": "Ouverture Deathbringer",
+  "context": "WoW Retail 12.1, Chevalier de la mort Givre, Deathbringer",
+  "steps": [
+   "Empower Rune Weapon puis Reaper's Mark",
+   "Macro de burst : Breath, Pillar of Frost et Obliterate (Frostscythe en multi-cible)",
+   "Lancer Frostwyrm au global suivant (5 charges de Bonegrinder) et le rappeler dans la même fenêtre",
+   "Dépenser les Killing Machine, garder Empower Rune Weapon pour après les Exterminate"
+  ],
+  "fr": "Reaper's Mark avant Pillar pour que le premier sort boosté soit un gros coup.",
+  "en": "Cast Reaper's Mark before Pillar so a big hit gets buffed first.",
+  "tags": [
+   "chevalier de la mort",
+   "givre",
+   "deathbringer",
+   "opener"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "R5jz5YjVEC8",
+  "channel": "Obli",
+  "kind": "reflex",
+  "title": "Exterminate : seulement avec Killing Machine",
+  "context": "WoW Retail 12.1, Chevalier de la mort Givre, Deathbringer",
+  "steps": [],
+  "fr": "Quand Obliterate brille à cause d'Exterminate sans Killing Machine, ne le lance pas ; attends un Killing Machine, chaque Exterminate en redonne un.",
+  "en": "When Obliterate glows from Exterminate without Killing Machine, wait; each consumed Exterminate grants another Killing Machine.",
+  "tags": [
+   "chevalier de la mort",
+   "givre",
+   "proc"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "R5jz5YjVEC8",
+  "channel": "Obli",
+  "kind": "tip",
+  "title": "Priorité des statistiques Givre",
+  "context": "WoW Retail 12.1, Chevalier de la mort Givre",
+  "steps": [],
+  "fr": "Rider : critique jusqu'aux rendements décroissants, puis maîtrise et hâte à égalité, polyvalence en dernier. Deathbringer : critique, maîtrise, hâte, polyvalence.",
+  "en": "Rider: crit to diminishing returns, then mastery and haste equally, versatility last. Deathbringer: crit, mastery, haste, versatility.",
+  "tags": [
+   "chevalier de la mort",
+   "givre",
+   "stats"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "pEItWKQMcgw",
+  "channel": "Realm_Gaming_TV",
+  "kind": "build",
+  "title": "Talents Restauration leveling 10/41 (partiel)",
+  "context": "WoW Forever, Chaman Restauration, leveling, partiel",
+  "steps": [
+   "41 points en Restauration, 10 en Amélioration",
+   "Prendre tôt Tidal Focus, Mindfulness et Water Shield",
+   "Ensuite les améliorations de soin : Restorative Totems (Healing Stream Totem) et Ancestral Healing"
+  ],
+  "fr": "D'abord les talents de mana, ensuite les soins ; pour monter seul, Amélioration est meilleure.",
+  "en": "Mana talents first, then healing; Enhancement is better for solo leveling.",
+  "tags": [
+   "chaman",
+   "restauration",
+   "leveling",
+   "talents"
+  ],
+  "level": "low",
+  "verif": "corrige"
+ },
+ {
+  "video": "pEItWKQMcgw",
+  "channel": "Realm_Gaming_TV",
+  "kind": "plan",
+  "title": "Soin en donjon",
+  "context": "WoW Forever, Chaman Restauration, leveling, donjons",
+  "steps": [
+   "Maintenir Flametongue Weapon et Lightning Shield ou Water Shield",
+   "Poser Strength of Earth, Windfury et Searing Totem",
+   "Riptide sur le blessé, puis Healing Wave",
+   "Lesser Healing Wave en urgence",
+   "Chain Heal quand plusieurs alliés sont touchés"
+  ],
+  "fr": "Riptide puis Healing Wave sur une cible, Chain Heal sur le groupe.",
+  "en": "Riptide then Healing Wave on one target, Chain Heal for the group.",
+  "tags": [
+   "chaman",
+   "restauration",
+   "rotation",
+   "donjon"
+  ],
+  "level": "low",
+  "verif": "corrige"
+ },
+ {
+  "video": "pEItWKQMcgw",
+  "channel": "Realm_Gaming_TV",
+  "kind": "tip",
+  "title": "Économiser le mana",
+  "context": "WoW Forever, Chaman Restauration, leveling",
+  "steps": [],
+  "fr": "Utilise des rangs de soin plus bas, laisse passer les 5 secondes sans dépense pour régénérer et ne repose pas tous les totems à chaque pack.",
+  "en": "Downrank heals, respect the five-second mana regen rule and do not replace every totem for every pull.",
+  "tags": [
+   "chaman",
+   "restauration",
+   "mana"
+  ],
+  "level": "low",
+  "verif": "corrige"
+ },
+ {
+  "video": "pEItWKQMcgw",
+  "channel": "Realm_Gaming_TV",
+  "kind": "plan",
+  "title": "Survie en solo",
+  "context": "WoW Forever, Chaman Restauration, leveling, solo",
+  "steps": [
+   "Tirer avec Lightning Bolt et laisser Searing Totem faire des dégâts",
+   "Frost Shock pour créer de la distance, Earth Shock pour interrompre",
+   "Contre plusieurs ennemis : Earthbind Totem pour ralentir, Stoneclaw pour détourner, Grounding contre les sorts",
+   "Limiter Fire Nova et Magma Totem, coûteux en mana"
+  ],
+  "fr": "Totems défensifs et chocs pour survivre seul.",
+  "en": "Use defensive totems and shocks to survive solo.",
+  "tags": [
+   "chaman",
+   "leveling",
+   "solo"
+  ],
+  "level": "low",
+  "verif": "corrige"
+ },
+ {
+  "video": "pEItWKQMcgw",
+  "channel": "Realm_Gaming_TV",
+  "kind": "tip",
+  "title": "Nourriture pour l'expérience",
+  "context": "WoW Forever, Chaman Restauration, leveling",
+  "steps": [],
+  "fr": "Garde toujours un buff de nourriture : 5 % d'expérience en plus sur les monstres ; la cuisine est donc très rentable.",
+  "en": "Keep a food buff up for 5% extra kill experience; cooking pays off.",
+  "tags": [
+   "forever",
+   "leveling",
+   "cuisine"
+  ],
+  "level": "low",
+  "verif": "corrige"
+ },
+ {
+  "video": "rN7aNV5-MNM",
+  "channel": "TheKephas",
+  "kind": "plan",
+  "title": "Rotation de base Paladin Protection",
+  "context": "WoW Retail Midnight, Paladin Protection (guide débutant)",
+  "steps": [
+   "Ouvrir avec Consecration et se tenir dedans",
+   "Avenger's Shield pour la menace",
+   "Générer la puissance sacrée avec Judgment, Blessed Hammer ou Hammer of the Righteous et Divine Toll",
+   "En Templar, lancer Hammer of Light (5 de puissance sacrée) quand Divine Toll le débloque",
+   "Sinon dépenser en Shield of the Righteous entre 3 et 5 pour maintenir le buff d'armure",
+   "Avenging Wrath dès qu'il est disponible"
+  ],
+  "fr": "Maintenir Shield of the Righteous sans déborder à 5 de puissance sacrée.",
+  "en": "Keep Shield of the Righteous up and never overcap holy power.",
+  "tags": [
+   "paladin",
+   "protection",
+   "rotation",
+   "tank"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "rN7aNV5-MNM",
+  "channel": "TheKephas",
+  "kind": "reflex",
+  "title": "Word of Glory seulement avec Shining Light",
+  "context": "WoW Retail Midnight, Paladin Protection (guide débutant)",
+  "steps": [],
+  "fr": "Quand Shining Light est actif, utilise Word of Glory gratuit ; sinon, ne dépense de la puissance sacrée en soin que si ta vie est très basse.",
+  "en": "Use Word of Glory when Shining Light makes it free; otherwise only when health is very low.",
+  "tags": [
+   "paladin",
+   "protection",
+   "survie"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "rN7aNV5-MNM",
+  "channel": "TheKephas",
+  "kind": "tip",
+  "title": "Alterner les cooldowns défensifs",
+  "context": "WoW Retail Midnight, Paladin Protection (guide débutant)",
+  "steps": [],
+  "fr": "Utilise souvent Ardent Defender pour lisser les dégâts et garde Guardian of Ancient Kings pour les gros coups.",
+  "en": "Use Ardent Defender often and save Guardian of Ancient Kings for big hits.",
+  "tags": [
+   "paladin",
+   "protection",
+   "défensifs"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "bVyBmGn97pE",
+  "channel": "Vatts",
+  "kind": "plan",
+  "title": "Ouverture et rotation Sang",
+  "context": "WoW Retail Midnight saison 2, Chevalier de la mort Sang, San'layn, Mythique+",
+  "steps": [
+   "Sans Bone Shield : Death's Caress en approchant puis Marrowrend (5 charges)",
+   "Blood Boil au pull, puis sur proc Boiling Point ou avant de plafonner à 2 charges",
+   "Death and Decay une fois les ennemis regroupés et rester dedans",
+   "Heart Strike comme dépensier de runes (jusqu'à 5 cibles dans Death and Decay)",
+   "Death Strike pour se soigner et ne pas plafonner la puissance runique"
+  ],
+  "fr": "Bone Shield d'abord, puis Death and Decay, Heart Strike et Death Strike.",
+  "en": "Bone Shield first, then Death and Decay, Heart Strike and Death Strike.",
+  "tags": [
+   "chevalier de la mort",
+   "sang",
+   "rotation",
+   "tank"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "bVyBmGn97pE",
+  "channel": "Vatts",
+  "kind": "reflex",
+  "title": "Bone Shield vers 6-7 charges : Marrowrend",
+  "context": "WoW Retail Midnight saison 2, Chevalier de la mort Sang, San'layn",
+  "steps": [],
+  "fr": "Vers 6-7 charges ou quand il va expirer, rafraîchis Bone Shield avec Marrowrend ; sous 5 charges tu perds Ossuary.",
+  "en": "At around 6-7 stacks or near expiry, refresh Bone Shield with Marrowrend; below 5 you lose Ossuary.",
+  "tags": [
+   "chevalier de la mort",
+   "sang",
+   "survie"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "bVyBmGn97pE",
+  "channel": "Vatts",
+  "kind": "reflex",
+  "title": "Set 2 pièces : n'appuie pas juste parce que ça brille",
+  "context": "WoW Retail Midnight saison 2, Chevalier de la mort Sang, San'layn, bonus de set",
+  "steps": [],
+  "fr": "À 10 charges du buff de set, n'utilise Marrowrend que si Bone Shield en a besoin, sauf phase de burst ou de dégâts augmentés.",
+  "en": "At 10 tier stacks, only Marrowrend when Bone Shield needs it, unless there is a burst or damage-amp window.",
+  "tags": [
+   "chevalier de la mort",
+   "sang",
+   "tier set"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "bVyBmGn97pE",
+  "channel": "Vatts",
+  "kind": "tip",
+  "title": "Dancing Rune Weapon, fenêtre de puissance",
+  "context": "WoW Retail Midnight saison 2, Chevalier de la mort Sang, San'layn",
+  "steps": [],
+  "fr": "Dancing Rune Weapon est le gros cooldown offensif et défensif (30 % de parade ; chaque Heart Strike devient Vampiric Strike en San'layn).",
+  "en": "Dancing Rune Weapon is both offence and defence (30% parry; every Heart Strike becomes Vampiric Strike as San'layn).",
+  "tags": [
+   "chevalier de la mort",
+   "sang",
+   "cooldowns"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "bVyBmGn97pE",
+  "channel": "Vatts",
+  "kind": "tip",
+  "title": "Choisir le bon défensif",
+  "context": "WoW Retail Midnight saison 2, Chevalier de la mort Sang, San'layn",
+  "steps": [],
+  "fr": "Vampiric Blood pour les gros dégâts soutenus, Icebound Fortitude avant un gros coup, Anti-Magic Shell souvent contre la magie, Anti-Magic Zone avant de gros dégâts magiques sur le groupe.",
+  "en": "Vampiric Blood for heavy damage, Icebound Fortitude before big hits, Anti-Magic Shell often against magic, Anti-Magic Zone before the group takes heavy magic damage.",
+  "tags": [
+   "chevalier de la mort",
+   "sang",
+   "défensifs"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "bVyBmGn97pE",
+  "channel": "Vatts",
+  "kind": "tip",
+  "title": "Gestion des runes et de la puissance runique",
+  "context": "WoW Retail Midnight saison 2, Chevalier de la mort Sang, San'layn",
+  "steps": [],
+  "fr": "Seules 3 runes se régénèrent à la fois : ne reste pas à 6 runes, garde une réserve et ne déborde pas la puissance runique.",
+  "en": "Only 3 runes recharge at once: do not sit on 6, keep a reserve and do not overcap runic power.",
+  "tags": [
+   "chevalier de la mort",
+   "sang",
+   "ressources"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "bVyBmGn97pE",
+  "channel": "Vatts",
+  "kind": "tip",
+  "title": "Statistiques Sang en Mythique+",
+  "context": "WoW Retail Midnight saison 2, Chevalier de la mort Sang, San'layn",
+  "steps": [],
+  "fr": "Polyvalence et hâte par défaut ; hâte et critique pour plus de dégâts quand la survie n'est plus un problème. Ne sacrifie pas un gros écart de niveau d'objet.",
+  "en": "Versatility and haste by default; haste and crit for damage once survival is safe. Do not give up much item level for stats.",
+  "tags": [
+   "chevalier de la mort",
+   "sang",
+   "stats"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "bVyBmGn97pE",
+  "channel": "Vatts",
+  "kind": "counter",
+  "title": "Contrer les lanceurs et ennemis à distance",
+  "context": "WoW Retail Midnight saison 2, Chevalier de la mort Sang, San'layn, Mythique+",
+  "steps": [
+   "Death Grip pour amener un ennemi à distance dans le pack",
+   "Gorefiend's Grasp pour regrouper plusieurs lanceurs",
+   "Mind Freeze sur les incantations dangereuses",
+   "Asphyxiate sur une cible, Blinding Sleet (devant soi) sur plusieurs"
+  ],
+  "fr": "Attirer, regrouper puis interrompre ou contrôler.",
+  "en": "Pull them in, group them, then interrupt or control.",
+  "tags": [
+   "chevalier de la mort",
+   "contrôle",
+   "mythic+"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "5YI2V_9ktvo",
+  "channel": "WoW_Made_Simple",
+  "kind": "plan",
+  "title": "Priorités de rotation Augmentation",
+  "context": "WoW Retail Midnight, Évocateur Augmentation, Mythique+",
+  "steps": [
+   "Prescience (2 charges, cible les DPS automatiquement)",
+   "Ebon Might",
+   "Breath of Eons sur le pack",
+   "Tip the Scales puis Fire Breath",
+   "Upheaval (cible requise)",
+   "Eruption sur deux cibles différentes pour poser Bombardments, puis spam",
+   "Sans Essence : Living Flame, ou Azure Strike en mouvement"
+  ],
+  "fr": "Prolonge Ebon Might au maximum : empowers puis Eruption en boucle.",
+  "en": "Keep Ebon Might rolling: empowers, then Eruption spam.",
+  "tags": [
+   "évocateur",
+   "augmentation",
+   "rotation"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "5YI2V_9ktvo",
+  "channel": "WoW_Made_Simple",
+  "kind": "tip",
+  "title": "Tout tourne autour d'Ebon Might",
+  "context": "WoW Retail Midnight, Évocateur Augmentation",
+  "steps": [],
+  "fr": "Empowers et Eruption prolongent Ebon Might, ce qui prolonge aussi le double et Inferno's Blessing : concentre-toi sur ce buff.",
+  "en": "Empowers and Eruption extend Ebon Might, which also extends your duplicate and Inferno's Blessing: focus on that buff.",
+  "tags": [
+   "évocateur",
+   "augmentation"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "5YI2V_9ktvo",
+  "channel": "WoW_Made_Simple",
+  "kind": "tip",
+  "title": "Fire Breath au rang maximum",
+  "context": "WoW Retail Midnight, Évocateur Augmentation",
+  "steps": [],
+  "fr": "Charge Fire Breath au maximum presque toujours : plus de dégâts immédiats et des Living Flame sur plus de cibles, donc plus de chances d'Essence Burst.",
+  "en": "Max-rank Fire Breath almost always: more upfront damage and Living Flame hits more targets, so more Essence Burst chances.",
+  "tags": [
+   "évocateur",
+   "augmentation",
+   "empower"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "5YI2V_9ktvo",
+  "channel": "WoW_Made_Simple",
+  "kind": "reflex",
+  "title": "Répartir Bombardments sur les cibles résistantes",
+  "context": "WoW Retail Midnight, Évocateur Augmentation",
+  "steps": [],
+  "fr": "Avec deux ennemis à beaucoup de vie, mets une marque sur chacun ; avec un seul (ou un boss), mets les deux dessus ; évite les petits ennemis prêts à mourir.",
+  "en": "With two tough enemies, mark both; with one (or a boss), put both stacks on it; avoid low-health mobs.",
+  "tags": [
+   "évocateur",
+   "augmentation",
+   "bombardments"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "5YI2V_9ktvo",
+  "channel": "WoW_Made_Simple",
+  "kind": "tip",
+  "title": "Buffs longs avant le combat",
+  "context": "WoW Retail Midnight, Évocateur Augmentation",
+  "steps": [],
+  "fr": "Blessing of the Bronze au groupe, Blistering Scales sur le tank et Source of Magic sur le soigneur.",
+  "en": "Blessing of the Bronze on the party, Blistering Scales on the tank and Source of Magic on the healer.",
+  "tags": [
+   "évocateur",
+   "augmentation",
+   "buffs"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "5YI2V_9ktvo",
+  "channel": "WoW_Made_Simple",
+  "kind": "tip",
+  "title": "Breath of Eons : réappuyer pour atterrir",
+  "context": "WoW Retail Midnight, Évocateur Augmentation",
+  "steps": [],
+  "fr": "Avec le talent de héros, Breath of Eons te fait voler jusqu'à ce que tu réappuies : arrête-toi avant de tirer d'autres packs.",
+  "en": "With the hero talent, Breath of Eons keeps you flying until pressed again: land before pulling more packs.",
+  "tags": [
+   "évocateur",
+   "augmentation",
+   "mobilité"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "5YI2V_9ktvo",
+  "channel": "WoW_Made_Simple",
+  "kind": "reflex",
+  "title": "Lancer en bougeant avec Hover",
+  "context": "WoW Retail Midnight, Évocateur Augmentation",
+  "steps": [],
+  "fr": "Quand tu dois bouger, utilise Hover pour continuer à incanter, ou Azure Strike instantané si tu veux garder Hover.",
+  "en": "When you must move, Hover to keep casting, or use instant Azure Strike to save Hover.",
+  "tags": [
+   "évocateur",
+   "mobilité"
+  ],
+  "level": "low",
+  "verif": "ok"
+ }
+]

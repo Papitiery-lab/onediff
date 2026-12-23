@@ -5,7 +5,7 @@ import { after } from "next/server";
 import { kickCollection } from "@/games/lol/tierlist/run";
 import { getLocale, getTranslations } from "next-intl/server";
 import { seoPage } from "@/core/site/seo";
-import { getChampions, type ChampionSummary, type Lang } from "@/games/lol/data/ddragon";
+import { getChampions, patchLabel, type ChampionSummary, type Lang } from "@/games/lol/data/ddragon";
 import { getTierList } from "@/games/lol/tierlist/data";
 import { MetaOpinions } from "@/games/lol/components/creator-advice";
 import { getProTierList } from "@/games/lol/tierlist/leaguepedia";
@@ -146,7 +146,7 @@ async function Content({ searchParams }: { searchParams: Promise<Search> }) {
         {sourceTabs}
         {rankTabs}
         {roleTabs}
-        <p className="text-sm text-muted-foreground">{t("soloSummary", { patch: solo.patch, count: num(solo.matches, lang), rank: t(`ranks.${rank}`) })}</p>
+        <p className="text-sm text-muted-foreground">{t("soloSummary", { patch: patchLabel(solo.patch), count: num(solo.matches, lang), rank: t(`ranks.${rank}`) })}</p>
         <Table lines={lines} pro={false} />
         <PageSources>{t("soloSources")}</PageSources>
       </>

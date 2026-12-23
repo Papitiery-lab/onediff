@@ -4720,7 +4720,11 @@
     "helpSpelling": "Check the spelling of the name, accents and Cyrillic letters included.",
     "helpLogin": "A character only shows up after logging in to the game since the latest expansion, or if it is level 10 or higher.",
     "helpPaste": "Paste its murlok.io, raider.io or Blizzard address: we read the region, realm and name for you.",
-    "similarTitle": "Characters with a similar name"
+    "similarTitle": "Characters with a similar name",
+    "consumablesNone": "Not enough readable Warcraft Logs fights for this specialization: its consumables aren't shown rather than guessed.",
+    "stamp": "{season} · data from {date}",
+    "stampDate": "Data from {date}",
+    "pvpSeason": "PvP season {n}"
   },
   "PokemonArena": {
     "builderTeam": "My team from the builder",
@@ -5579,7 +5583,20 @@
     "levelClassCount": "{n, plural, =0 {No tip yet} one {# tip} other {# tips}}",
     "bossTile": "Raid bosses",
     "bossTileDesc": "Abilities and hotfixes, boss by boss.",
-    "videosHeading": "Videos to go further"
+    "videosHeading": "Videos to go further",
+    "raidTipsTitle": "Tips from videos, raid by raid",
+    "raidTipsIntro": "Boss strategies by role (tank, healer, damage): what creators say, reworded. Fights seen before the 16 December difficulty cuts are flagged.",
+    "dungeonTipsTitle": "Tips from videos, dungeon by dungeon",
+    "dungeonTipsIntro": "How to approach each dungeon and its bosses: roles, positioning, interrupts and traps to avoid.",
+    "professionTipsTitle": "Tips by profession",
+    "professionTipsIntro": "Levelling a profession, what really sells and how to make gold, from creators' videos. Prices and gold gains are the video's, at its date, not today's: check the auction house before you start.",
+    "filterProfession": "Choose a profession",
+    "priceDated": "Prices and gains from the video of {date}, not today's.",
+    "priceDatedLoose": "Prices and gains from a November or December 2026 video, not today's.",
+    "beforeCuts": "Fight seen before the 16 December difficulty cuts: some numbers may have changed.",
+    "afterCuts": "Seen after the 16 December 2026 difficulty cuts.",
+    "otherTips": "Other tips",
+    "oldPatch": "Tip from an older patch (12.1): check it in game."
   },
   "WowAh": {
     "title": "WoW Forever auction house",
@@ -5645,6 +5662,7 @@
     "otherBosses": "Other bosses: best parses"
   },
   "LolKnowledge": {
+    "oldPatch": "Patch {patch}: check again",
     "title": "What creators say",
     "note": "Tips read in coaches' videos, reworded: opinions, not 1DIFF measurements.",
     "build": "Builds",

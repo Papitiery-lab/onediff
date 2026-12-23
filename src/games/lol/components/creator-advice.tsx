@@ -1,6 +1,7 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { cn } from "@/lib/utils";
-import { isUncertain, knowledgeFor, metaOpinions, type Knowledge } from "../knowledge";
+import { getVersion, patchName } from "../data/ddragon";
+import { isUncertain, knowledgeFor, metaOpinions, patchesBehind, patchOf, type Knowledge } from "../knowledge";
 
 const GROUPS: { key: "build" | "counter" | "reflex" | "plan"; kinds: Knowledge["kind"][] }[] = [
   { key: "build", kinds: ["build"] },
@@ -9,12 +10,17 @@ const GROUPS: { key: "build" | "counter" | "reflex" | "plan"; kinds: Knowledge["
   { key: "plan", kinds: ["plan"] },
 ];
 
-async function Entry({ k, lang }: { k: Knowledge; lang: "fr" | "en" }) {
+async function Entry({ k, lang, current }: { k: Knowledge; lang: "fr" | "en"; current: string }) {
   const t = await getTranslations("LolKnowledge");
+  const behind = patchesBehind(k, current);
+  const patch = patchOf(k);
   return (
     <li className="space-y-1 rounded-xl border border-border bg-card p-3">
       <p className="flex flex-wrap items-center gap-2 font-medium">
         {lang === "en" ? k.titleEn : k.title}
+        {patch && behind !== null && behind >= 2 && (
+          <span className="rounded-full border border-border px-2 py-0.5 text-xs font-normal text-muted-foreground">{t("oldPatch", { patch: `${patch[0]}.${patch[1]}` })}</span>
+        )}
         {isUncertain(k) && <span className="rounded-full border border-warning/50 px-2 py-0.5 text-xs font-normal text-warning-text">{t("uncertain")}</span>}
       </p>
       <p className="text-sm text-muted-foreground">{lang === "en" ? k.en : k.fr}</p>
@@ -37,7 +43,8 @@ async function Entry({ k, lang }: { k: Knowledge; lang: "fr" | "en" }) {
 
 /** "What creators say" on a champion page: builds, counters, reflexes and game plans read in their videos. Hidden when no video names the champion. */
 export async function CreatorAdvice({ names }: { names: string[] }) {
-  const [t, locale] = await Promise.all([getTranslations("LolKnowledge"), getLocale()]);
+  const [t, locale, version] = await Promise.all([getTranslations("LolKnowledge"), getLocale(), getVersion()]);
+  const current = patchName(version);
   const lang = locale === "en" ? "en" : "fr";
   const found = knowledgeFor(names);
   if (found.length === 0) return null;
@@ -55,7 +62,7 @@ export async function CreatorAdvice({ names }: { names: string[] }) {
             <h3 className={cn("text-sm font-semibold tracking-wide text-info-text uppercase")}>{t(g.key)}</h3>
             <ul className="grid gap-2 md:grid-cols-2">
               {rows.map((k) => (
-                <Entry key={k.id} k={k} lang={lang} />
+                <Entry key={k.id} k={k} lang={lang} current={current} />
               ))}
             </ul>
           </div>
@@ -67,7 +74,8 @@ export async function CreatorAdvice({ names }: { names: string[] }) {
 
 /** Under the tier list: what creators think of the meta, as opinions with their source. */
 export async function MetaOpinions() {
-  const [t, locale] = await Promise.all([getTranslations("LolKnowledge"), getLocale()]);
+  const [t, locale, version] = await Promise.all([getTranslations("LolKnowledge"), getLocale(), getVersion()]);
+  const current = patchName(version);
   const lang = locale === "en" ? "en" : "fr";
   const rows = metaOpinions();
   if (rows.length === 0) return null;
@@ -79,7 +87,7 @@ export async function MetaOpinions() {
       </div>
       <ul className="grid gap-2 md:grid-cols-2">
         {rows.map((k) => (
-          <Entry key={k.id} k={k} lang={lang} />
+          <Entry key={k.id} k={k} lang={lang} current={current} />
         ))}
       </ul>
     </section>

@@ -19,6 +19,23 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 
 export const NOTES: ReleaseNote[] = [
   {
+    date: "2026-12-25",
+    title: b("Pokémon Champions : méta et équipes remises au règlement M-D", "Pokémon Champions: meta and teams back on Reg M-D"),
+    summary: b(
+      "La méta suit les tournois M-D récents tant que les stats Smogon sont celles de l'ancien règlement.",
+      "The meta follows recent Reg M-D tournaments while Smogon's stats are still from the old regulation.",
+    ),
+    groups: [
+      {
+        title: b("Pokémon Champions", "Pokémon Champions"),
+        items: [
+          b("Méta et tier list : lues dans les tournois M-D récents au lieu du mois Smogon de l'ancien règlement.", "Meta and tier list: read from recent Reg M-D tournaments instead of Smogon's month of the old regulation."),
+          b("Équipes de référence : celles de Victory Road (règlement M-C) sont masquées jusqu'à leur mise à jour.", "Reference teams: Victory Road's (Reg M-C) are hidden until they are updated."),
+        ],
+      },
+    ],
+  },
+  {
     date: "2026-12-24",
     title: b("Pokémon Champions : ce que disent les créateurs", "Pokémon Champions: what creators say"),
     summary: b(
@@ -26,6 +43,12 @@ export const NOTES: ReleaseNote[] = [
       "Pokémon pages gain sets, counters and team plans taken from Reg M-D videos.",
     ),
     groups: [
+      {
+        title: b("League of Legends · numéro de patch", "League of Legends · patch number"),
+        items: [
+          b("Le patch LoL s'affiche comme les joueurs le disent (26.24 et non 16.24), et les conseils de vidéos d'un ancien patch sont signalés « à revérifier ».", "The LoL patch shows as players say it (26.24, not 16.24), and tips from videos on an older patch are flagged \"check again\"."),
+        ],
+      },
       {
         title: b("Menus plus courts", "Shorter menus"),
         items: [
@@ -92,6 +115,7 @@ export const NOTES: ReleaseNote[] = [
           b("Recherche : nom puis espace, plus de choix EU/US, texte adapté quand on cherche une guilde.", "Search: name then space, no more EU/US choice, text adapted when looking for a guild."),
           b("Fiche personnage : la guilde est cliquable, 6 emplacements à gauche et à droite, armes et bijoux dessous.", "Character sheet: the guild is clickable, 6 slots on each side, weapons and trinkets below."),
           b("Classements de raid : icône de classe et lien vers la recherche de chaque joueur.", "Raid rankings: class icon and a link to each player's search."),
+          b("Nouveaux conseils de créateurs : stratégies boss par boss (raids et donjons, par rôle) sur les pages Boss et Donjons, et un conseil par métier (avec l'or) sur Or et métiers. Les prix portent la date de leur vidéo.", "New creator tips: boss-by-boss strategies (raids and dungeons, by role) on the Boss and Dungeons pages, and tips per profession (gold included) on Gold and professions. Prices carry the date of their video."),
         ],
       },
       {
@@ -247,6 +271,7 @@ export const NOTES: ReleaseNote[] = [
       {
         title: b("Age of Empires IV", "Age of Empires IV"),
         items: [
+          b("Builds : chaque ligne indique la saison pour laquelle le build a été écrit. Les mieux notés ont parfois plusieurs saisons de retard.", "Builds: each line shows the season the build was written for. The best rated ones can be several seasons old."),
           b("Parties personnalisées : avec le filtre « Personnalisées » de l'historique, un bilan de tes victoires et défaites, par adversaire, par civilisation jouée et par carte. Il indique sur combien de parties il porte et reste à part des statistiques classées.", "Custom games: with the \"Custom\" filter of the history, a record of your wins and losses, by opponent, by civilization played and by map. It says how many games it covers and stays apart from ranked statistics."),
           b("Historique des parties : les filtres Classées et Rapides répondent plus vite au premier clic (la liste n'attend plus les parties personnalisées, et les unités de chaque ligne s'affichent au plus tard après 2 secondes).", "Games history: the Ranked and Quick filters answer faster on the first click (the list no longer waits for custom games, and each row's units show after 2 seconds at most)."),
           b("Ma progression s'ouvre plus vite avec plusieurs comptes : les listes de parties ne sont plus demandées plusieurs fois, les parties déjà lues ne sont plus relues à chaque visite, et la page pèse presque deux fois moins lourd.", "My progress opens faster with several accounts: game lists are no longer requested several times, games already read are not read again on each visit, and the page is almost half as heavy."),

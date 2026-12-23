@@ -1,0 +1,304 @@
+{
+"0": {
+"t": "Gold (Forever): check the sale rate before crafting"
+},
+"1": {
+"t": "Gold (Forever): buy off-peak, sell around 5-6 pm"
+},
+"2": {
+"t": "Gold (Forever): plan the cost of mounts and spells",
+"s": [
+"Level 40: save up 100 g, first mount provided",
+"Level 60: save up 1,000 g, first epic mount provided",
+"Class spells from level 1 to 60: about 207 g",
+"Dual specialization: 50 g",
+"Total: about 1,360 g"
+]
+},
+"3": {
+"t": "Gold (Forever): post well at the auction house",
+"s": [
+"At the same price, the last listing posted sells first",
+"The auction house takes 5% of the sale",
+"The deposit grows with the duration and is only refunded if the item sells",
+"The gold arrives by mail about an hour later",
+"Neutral auction house: 15% cut and a deposit five times higher"
+]
+},
+"4": {
+"t": "Gold (Forever): pick a dungeon to farm solo",
+"s": [
+"Almost every class: Maraudon, about 45 to 65 g an hour, mostly from items sold to the vendor",
+"Rogue: Blackrock Depths, pickpocketing, about 42 to 55 g an hour",
+"Casters: Dire Maul East",
+"Hunter: Dire Maul North tribute",
+"Paladin and Druid: Zul'Farrak"
+]
+},
+"5": {
+"t": "Gold (Forever): do the weekly quest in Booty Bay"
+},
+"6": {
+"t": "Gold (Forever): buy before an event, sell during it",
+"s": [
+"Spot what the event will consume",
+"Buy about two weeks ahead",
+"Sell during the event, without waiting",
+"Don't count on the vendor price as a safety net"
+]
+},
+"7": {
+"t": "Gold (Forever): what to do depending on your play time",
+"s": [
+"A few minutes a day: cooldown crafts, the weekly quest on every level 60, reposting your sales",
+"An hour with no capital: a solo dungeon suited to your class or a gathering round, about 40 to 60 g an hour",
+"A few hundred gold in reserve: add reselling and buying before events"
+]
+},
+"8": {
+"t": "Gold (Forever): fund your mount while leveling"
+},
+"9": {
+"t": "Gold (Forever): compare the cost of leveling each profession",
+"s": [
+"Alchemy: about 30 g in late November, 100 g in mid-December",
+"Engineering: about 65 g",
+"Enchanting: about 100 g",
+"Leatherworking: about 230 g",
+"Tailoring: about 300 g in late November, 440 g in mid-December (US)",
+"Blacksmithing: about 400 g in late November, 490 g in mid-December (US)",
+"Gathering profession: about 5.5 g of training",
+"Cooking: a few gold"
+]
+},
+"10": {
+"t": "Alchemy (Forever): transmute arcanite as soon as it's ready",
+"s": [
+"Craft a philosopher's stone",
+"Level alchemy to 275",
+"Buy the arcanite recipe in Gadgetzan for 5 g",
+"Combine 1 thorium bar and 1 arcane crystal (about 11 g)",
+"Sell the arcanite bar (about 43 g)",
+"Repeat every 47 hours"
+]
+},
+"11": {
+"t": "Alchemy (Forever): where to learn and which station to place",
+"s": [
+"Artisan, Alliance: Feathermoon Stronghold, in Feralas",
+"Artisan, Horde: Swamp of Sorrows",
+"Artisan, both factions: new trainer in Felwood",
+"Alchemy lab plan: Scholomance"
+]
+},
+"12": {
+"t": "Alchemy (Forever): beware of potions with no margin"
+},
+"13": {
+"t": "Herbalism (Forever): level from 1 to 300 zone by zone",
+"s": [
+"1 to 70: starting zone",
+"70 to 115: Darkshore, Loch Modan or Silverpine Forest",
+"115 to 170: Hillsbrad Foothills, Wetlands or Stonetalon Mountains",
+"170 to 205: Stranglethorn or Arathi Highlands",
+"205 to 225: Tanaris or Searing Gorge",
+"225 to 300: high-level zones, then Mount Hyjal"
+]
+},
+"14": {
+"t": "Herbalism (Forever): bonuses to use to gather more",
+"s": [
+"Goldthorn tea (cooking): +15 herbalism",
+"Tauren: grows a copy of a nearby herb every 15 minutes",
+"Camp greenhouse: grows herbs from seeds",
+"Greenhouse plan: the Excavation Site dungeon, in the Wetlands",
+"Mount Hyjal herbs: 300 herbalism"
+]
+},
+"15": {
+"t": "Mining (Forever): level from 1 to 300 zone by zone",
+"s": [
+"1 to 65: starting zone",
+"65 to 125: Ashenvale, Redridge, Barrens or Thousand Needles",
+"125 to 175: Arathi Highlands, Desolace or Stranglethorn",
+"175 to 225: Azshara, Tanaris or the Hinterlands",
+"225 to 300: Winterspring, Eastern Plaguelands, Burning Steppes, Un'Goro Crater or Mount Hyjal"
+]
+},
+"16": {
+"t": "Mining (Forever): aim for the rich veins of Mount Hyjal"
+},
+"17": {
+"t": "Mining (Forever): turn copper and tin into bronze bars"
+},
+"18": {
+"t": "Mining (Forever): test a Thousand Needles cave",
+"s": [
+"Pick a spot that mixes veins and humanoid enemies, for cloth",
+"Farm 20 to 30 minutes with an addon that counts your gains",
+"Keep the spot only if the total is good and it's not crowded",
+"Centaur cave: 7 to 10 g an hour",
+"Harpy cave, heavily contested: 2 to 5 g an hour",
+"Wyvern area, too spread out: about 2 g an hour"
+]
+},
+"19": {
+"t": "Blacksmithing (Forever): resell heavy weightstones"
+},
+"20": {
+"t": "Blacksmithing (Forever): the rare items that pay off",
+"s": [
+"Arcanite rod: sells for 150 to 160 g, 3 arcanite bars, 12 to 20 g profit",
+"Master forge station: sells for 8 to 10 g, 3 to 5 g profit",
+"Thorium shield spikes: sell for 10 to 12 g, small margin"
+]
+},
+"21": {
+"t": "Blacksmithing (Forever): specialization and stations to pick up",
+"s": [
+"At 200 in blacksmithing and level 40: a quest to choose armorsmith or weaponsmith",
+"Camp anvil plan: Deadmines",
+"Master forge plan: Blackrock Depths"
+]
+},
+"22": {
+"t": "Blacksmithing (Forever): avoid two crafting professions at high level"
+},
+"23": {
+"t": "Engineering (Forever): wait for level 60 to take it up"
+},
+"24": {
+"t": "Engineering (Forever): sell salt shakers and sandpaper at the right time"
+},
+"25": {
+"t": "Engineering (Forever): useful camp stations and specialization",
+"s": [
+"At 200: a quest to choose gnomish or goblin engineering, not required to reach 300",
+"Camp vendor robot: empty your bags without going back to town",
+"Repair robot: plan in the Deadmines",
+"Anarchist's workbench: plan in Stratholme, required by 19 recipes"
+]
+},
+"26": {
+"t": "Skinning (Forever): level from 1 to 300 zone by zone",
+"s": [
+"1 to 50: The Barrens, Durotar, Darkshore or Dun Morogh",
+"50 to 100: The Barrens, Redridge, Westfall or Darkshore",
+"100 to 150: Wetlands, Duskwood, Hillsbrad Foothills or Thousand Needles",
+"150 to 200: Stranglethorn or Hillsbrad Foothills",
+"200 to 250: Feralas, Stranglethorn or the Hinterlands",
+"250 to 300: Winterspring, Silithus, Un'Goro Crater or Eastern Plaguelands"
+]
+},
+"27": {
+"t": "Leatherworking (Forever): take it with skinning, even on mail"
+},
+"28": {
+"t": "Leatherworking (Forever): use the salt shaker every 71 hours",
+"s": [
+"Buy a salt shaker from an engineer: 3 to 5 g",
+"Turn a deeprock salt into refined deeprock salt",
+"Compare: sell the salt (53 to 57 g) or combine it with a rugged hide on a tanning rack to get 2 cured rugged hides (29 to 31 g each)",
+"Repeat every 71 hours"
+]
+},
+"29": {
+"t": "Tailoring (Forever): pair it with enchanting"
+},
+"30": {
+"t": "Tailoring (Forever): buy cloth, sell bolts"
+},
+"31": {
+"t": "Tailoring (Forever): craft mooncloth every 95 hours",
+"s": [
+"Level tailoring to 230",
+"Buy the pattern in Feathermoon (bound when picked up, not on the auction house)",
+"Buy 2 felcloth (50 to 60 s each)",
+"Turn them into 1 mooncloth at a moonwell",
+"Sell the mooncloth (40 to 47 g)",
+"Repeat every 95 hours"
+]
+},
+"32": {
+"t": "Tailoring (Forever): pick up the spinning wheel and the loom"
+},
+"33": {
+"t": "Enchanting (Forever): a green item to sell: compare before disenchanting"
+},
+"34": {
+"t": "Enchanting (Forever): level up cheaply at the start"
+},
+"36": {
+"t": "Enchanting (Forever): learn the boots speed enchant",
+"s": [
+"Earn 180 merchant favors",
+"Reach Honored with the vendor: Redridge for the Alliance, The Barrens for the Horde",
+"Buy the formula yourself, it has been bound when picked up since 16 November",
+"Offer the service in the Trade (services) channel"
+]
+},
+"37": {
+"t": "Enchanting (Forever): disenchant useless raid loot"
+},
+"38": {
+"t": "Cooking (Forever): go through the ranks up to 300",
+"s": [
+"Apprentice and journeyman: any cooking trainer",
+"At 125: expert book, in Ashenvale for the Alliance or Desolace for the Horde",
+"At 225 and level 35: artisan quest in Gadgetzan",
+"Bring 12 giant eggs, 10 zesty clam meat and 20 Alterac swiss"
+]
+},
+"39": {
+"t": "Cooking (Forever): upgrade your campfire",
+"s": [
+"Basic fire: 3 camp items",
+"Companion campfire: 5 items, plan in the Wailing Caverns",
+"Specialist campfire: 10 items, to place from 220 in cooking",
+"Iron oven: required by 19 recipes, plan at Blackrock Spire"
+]
+},
+"40": {
+"t": "Cooking (Forever): cook for the vendor while barely active",
+"s": [
+"Take the legacy talent that gives extra dishes (\"Master Chef\", up to 50% chance)",
+"Buy the ingredients of a dish whose vendor price covers the cost",
+"Cook in bulk",
+"Sell the dishes to the vendor"
+]
+},
+"41": {
+"t": "First Aid (Forever): go through the ranks and make healing potions",
+"s": [
+"Apprentice and journeyman: first aid trainer",
+"At 125: expert book for 1 g, Arathi Highlands for the Alliance, Swamp of Sorrows for the Horde",
+"At 220 and level 35: artisan quest",
+"At 275: major healing potion manual for 8 g, from a rare vendor who moves around Mount Hyjal"
+]
+},
+"42": {
+"t": "First Aid (Forever): turn silk into bandages during a break"
+},
+"43": {
+"t": "Fishing (Forever): level from 1 to 300",
+"s": [
+"1 to 75: starting zone",
+"75 to 150: capitals",
+"At 125 and level 20: expert book for 1 g, in Booty Bay",
+"150 to 225: Swamp of Sorrows for the Alliance, Stranglethorn for the Horde",
+"At 225 and level 35: artisan quest in the Swamp of Sorrows, catch four different fish",
+"225 to 300: Tanaris"
+]
+},
+"44": {
+"t": "Fishing (Forever): place the right camp item",
+"s": [
+"Fish jar: +8% to stats for the whole camp",
+"Fishing rack: uncommon fish for an hour and bait, plan in Blackfathom Deeps",
+"Fishing hut: rare fish for an hour, plan in the Sunken Temple"
+]
+},
+"45": {
+"t": "Fishing (Forever): fish the Tanaris wrecks rather than fish"
+}
+}

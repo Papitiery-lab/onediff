@@ -188,7 +188,7 @@ export function buildEntries(loadouts: Loadout[]): Map<number, string[]> {
   return out;
 }
 
-export type PvpBuild = { players: number; season: number; stats: Record<Lang, BuildStats> };
+export type PvpBuild = { players: number; season: number; /** When it was read (ms). */ at: number; stats: Record<Lang, BuildStats> };
 
 async function bget<T>(url: string, t: string): Promise<T | null> {
   try {
@@ -268,7 +268,7 @@ export async function getPvpSpecBuild(bracket: PvpBracketId, cls: string, spec: 
     // Icons missing: tried again soon, not kept for a day.
     if (complete) cacheLife({ stale: 3600, revalidate: 24 * 3600, expire: 48 * 3600 });
     else cacheLife({ stale: 0, revalidate: 120, expire: 600 });
-    return { players, season, stats };
+    return { players, season, stats, at: Date.now() };
   } catch (e) {
     console.error(e);
     cacheLife("minutes");
