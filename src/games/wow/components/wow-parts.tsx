@@ -6,7 +6,7 @@ import type { Tournament } from "@/esport/liquipedia/tournaments";
 import { intlLocale, type Lang } from "@/i18n/format";
 import { Autocomplete } from "@/components/common/autocomplete";
 import { ForeverInput } from "@/games/wow/components/forever-input";
-import { characterPath, WOW_REGIONS, type WowRegion } from "@/games/wow/model";
+import { characterPath, type WowRegion } from "@/games/wow/model";
 import { searchCharacters } from "@/games/wow/raiderio";
 
 const INPUT = "h-14 w-full rounded-[14px] border border-info bg-info-surface px-5 text-lg placeholder:text-muted-foreground focus:outline-none sm:h-[72px] sm:px-6 sm:text-xl shadow-[0_0_0_6px_color-mix(in_srgb,var(--info)_12%,transparent),0_20px_60px_rgb(0_0_0/0.3)] focus:shadow-[0_0_0_6px_color-mix(in_srgb,var(--info)_28%,transparent),0_20px_60px_rgb(0_0_0/0.3)]";
@@ -17,20 +17,12 @@ export async function CharacterSearch({ forever = false }: { forever?: boolean }
   return (
     <form action={forever ? "/wow/forever/personnage" : "/wow/personnage"} role="search" className="mx-auto flex max-w-[1040px] flex-col items-stretch gap-2.5 sm:flex-row sm:flex-wrap sm:items-center lg:flex-nowrap">
       {forever ? (
-        <ForeverInput label={t("searchLabel")} placeholder={t("foreverPlaceholder")} recentLabel={t("foreverRecent")} favLabel={t("foreverFavs")} className="min-w-0 flex-1" inputClassName={INPUT} />
+        <ForeverInput label={t("searchLabel")} placeholder={t("foreverPlaceholder")} guildPlaceholder={t("foreverGuildPlaceholder")} recentLabel={t("foreverRecent")} favLabel={t("foreverFavs")} className="min-w-0 flex-1" inputClassName={INPUT} />
       ) : (
         <Autocomplete source="wow" type="text" label={t("searchLabel")} placeholder={t("searchPlaceholder")} className="min-w-0 flex-1" inputClassName={INPUT} />
       )}
       <input type="hidden" name="version" value={forever ? "forever" : "retail"} />
-      {forever && (
-        <select name="region" aria-label={t("region")} defaultValue="eu" className="h-14 rounded-[14px] border border-border bg-card px-4 text-sm sm:h-[72px]">
-          {WOW_REGIONS.map((r) => (
-            <option key={r} value={r}>
-              {r.toUpperCase()}
-            </option>
-          ))}
-        </select>
-      )}
+      {forever && <input type="hidden" name="region" value="eu" />}
       {forever && (
         <select name="type" aria-label={t("foreverSearchType")} defaultValue="personnage" className="h-14 rounded-[14px] border border-border bg-card px-4 text-sm sm:h-[72px]">
           <option value="personnage">{t("foreverTypeCharacter")}</option>

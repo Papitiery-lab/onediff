@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Link } from "@/i18n/navigation";
 import { CreatorEntry } from "@/core/knowledge/creator-entry";
 import { CLASSES, CLASS_SPECS, classFromSlug, classSlug, specFromSlug, specSlug } from "@/games/wow/classes";
+import { FOREVER_CLASSES, foreverIconSpec, foreverSpecName, foreverSpecs } from "@/games/wow/forever-classes";
 import { ClassIcon } from "@/games/wow/components/class-icon";
 import { KINDS, loadSavoir, loadTopic, savoirCount, type SavoirEntry, type SavoirKind, type SavoirTopic, type SavoirVersion } from "@/games/wow/savoir";
 
@@ -15,7 +16,8 @@ const FIRST = 6;
 export async function SavoirIndex({ version }: { version: SavoirVersion }) {
   const t = await getTranslations("WowAdvice");
   const general = savoirCount(version, null).n;
-  const total = CLASSES.reduce((n, c) => n + savoirCount(version, c).n, 0) + general;
+  const classes = version === "forever" ? FOREVER_CLASSES : CLASSES;
+  const total = classes.reduce((n, c) => n + savoirCount(version, c).n, 0) + general;
   return (
     <div className="space-y-6">
       <header className="space-y-2">
@@ -26,7 +28,7 @@ export async function SavoirIndex({ version }: { version: SavoirVersion }) {
         </Link>
       </header>
       <ul className="grid grid-cols-2 gap-3 lg:grid-cols-3">
-        {CLASSES.map((cls) => {
+        {classes.map((cls) => {
           const c = savoirCount(version, cls);
           return (
             <li key={cls}>
@@ -74,10 +76,15 @@ export async function SavoirClass({ version, slug, spec }: { version: SavoirVers
   const everybody = slug === "pour-tous";
   const cls = everybody ? null : classFromSlug(slug);
   if (!everybody && !cls) notFound();
-  const specName = cls && spec ? specFromSlug(cls, spec) : null;
+  if (cls && version === "forever" && !FOREVER_CLASSES.includes(cls)) notFound();
+  const specs = cls ? (version === "forever" ? foreverSpecs(cls) : CLASS_SPECS[cls]) : [];
+  const specName = cls && spec ? (specs.find((s) => specSlug(s) === spec) ?? (version === "forever" ? null : specFromSlug(cls, spec))) : null;
   const all = await loadSavoir(version, cls);
-  const counts = savoirCount(version, cls).specs;
-  const shown = specName ? all.filter((r) => r.sp === specName || !r.sp) : all;
+  // Forever: the tips keep the spec names of their source, mapped to the Forever trees (Outlaw is Combat, Guardian is Feral).
+  const specOf = (r: SavoirEntry) => (r.sp ? (version === "forever" ? foreverSpecName(r.sp) : r.sp) : undefined);
+  const counts: Record<string, number> = version === "forever" ? all.reduce<Record<string, number>>((m, r) => { const s = specOf(r); if (s) m[s] = (m[s] ?? 0) + 1; return m; }, {}) : savoirCount(version, cls).specs;
+  const shown = specName ? all.filter((r) => specOf(r) === specName || !r.sp) : all;
+  const iconSpec = (s: string) => (version === "forever" ? foreverIconSpec(s) : s);
   const kinds = KINDS.map((k) => ({ k, rows: shown.filter((r) => r.k === k) })).filter((g) => g.rows.length > 0);
   return (
     <div className="space-y-6">
@@ -88,7 +95,7 @@ export async function SavoirClass({ version, slug, spec }: { version: SavoirVers
         <h1 className="flex items-center gap-3 text-3xl font-semibold tracking-tight">
           {cls && (
             <Suspense fallback={<span className="size-12" />}>
-              <ClassIcon cls={cls} spec={specName} size={48} />
+              <ClassIcon cls={cls} spec={specName ? iconSpec(specName) : specName} size={48} />
             </Suspense>
           )}
           <span>{cls ? (specName ? `${specName} ${cls}` : cls) : t("generalTitle")}</span>
@@ -99,10 +106,10 @@ export async function SavoirClass({ version, slug, spec }: { version: SavoirVers
             <Link href={`${base(version)}/${slug}`} aria-current={!specName ? "page" : undefined} className={`inline-flex min-h-11 shrink-0 items-center rounded-full border px-4 text-sm font-medium ${!specName ? "border-brand bg-brand/15 text-brand-text" : "border-border bg-card text-muted-foreground hover:border-brand"}`}>
               {t("everySpec")}
             </Link>
-            {CLASS_SPECS[cls].map((s) => (
+            {specs.map((s) => (
               <Link key={s} href={`${base(version)}/${slug}?spec=${specSlug(s)}`} aria-current={specName === s ? "page" : undefined} className={`inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border px-3 text-sm font-medium ${specName === s ? "border-brand bg-brand/15 text-brand-text" : "border-border bg-card text-muted-foreground hover:border-brand"}`}>
                 <Suspense fallback={<span className="size-6" />}>
-                  <ClassIcon cls={cls} spec={s} size={24} />
+                  <ClassIcon cls={cls} spec={iconSpec(s)} size={24} />
                 </Suspense>
                 {s}
                 <span className="text-xs opacity-70">{counts[s] ?? 0}</span>
