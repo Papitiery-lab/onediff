@@ -18,28 +18,32 @@ export function localizeNav(nav: GameNav, t: (key: NavKey) => string): GameNav {
 }
 
 /**
- * Every game shows the same tabs and the same lines as AoE IV (Martin, 11/12): what a game does not have yet is greyed "Bientôt".
- * The game's own pages keep their order inside each tab, after the lines they fill (a line fills AoE IV's one of the same label, or `as`).
+ * Every game orders its tabs and lines like AoE IV (Martin, 11/12). What a game does not have is simply not shown:
+ * no greyed placeholder, no "Bientôt" (Martin, 23/12). The game's own pages keep their order inside each tab, after the
+ * lines they fill (a line fills AoE IV's one of the same label, or `as`).
  */
 export function completeNav(nav: GameNav): GameNav {
-  const tabs: GameTab[] = AOE4_NAV.tabs.map((model) => {
+  const tabs: GameTab[] = [];
+  for (const model of AOE4_NAV.tabs) {
     const own = nav.tabs.find((t) => t.label === model.label);
-    const ownLinks = own?.links ?? [];
+    if (!own) continue;
+    if (!model.links) {
+      tabs.push(own);
+      continue;
+    }
+    const ownLinks = own.links ?? [];
     const used = new Set<GameLink>();
-    const links: GameLink[] = (model.links ?? []).filter((m) => !nav.hide?.includes(m.label)).map((m) => {
+    const links: GameLink[] = [];
+    for (const m of model.links) {
+      if (nav.hide?.includes(m.label)) continue;
       const hit = ownLinks.find((l) => !used.has(l) && (l.as ?? l.label) === m.label);
       if (hit) {
         used.add(hit);
-        return hit;
+        links.push(hit);
       }
-      // A greyed line is not a link: the "#" keeps it from ever matching a path.
-      return { href: `${own?.href ?? model.href}#soon-${m.label}`, label: m.label, desc: m.desc, soon: true };
-    });
+    }
     for (const l of ownLinks) if (!used.has(l)) links.push(l);
-    if (!model.links) return own ?? { ...model, soon: true };
-    // The tab keeps its own page; only the lines it has no page for are greyed.
-    if (own) return { ...own, links };
-    return { label: model.label, href: `${model.href}#soon`, icon: model.icon, links, soon: true };
-  });
+    tabs.push({ ...own, links });
+  }
   return { ...nav, tabs };
 }

@@ -40,7 +40,6 @@
   "LolPlayerPage": {
     "lp": "LP ·",
     "unrankedThisSeason": "Unranked this season.",
-    "availableAsSoonAsRiot": "Available as soon as Riot gives us access to its API.",
     "noPlayer": "No player",
     "on": "on",
     "checkTheTagAndThe": ". Check the tag and the server.",
@@ -206,9 +205,7 @@
     "leagues": "Leagues",
     "everyNewLeagueReachedIn": "Every new league reached in ranked solo or team, and every new division, earns you 1Coins once. If you drop back down you lose nothing, and climbing again does not pay again what was already paid.",
     "playHabits": "Play habits",
-    "gapFreeProductionVillagersOn": "Gap-free production, villagers on time at 10:00, protected villagers, pressure on the opponent and a fast start are read from the summaries of your analysed games this season. Each habit has its tiers, from Bronze to Conqueror, and a curve to see whether you are improving. A tier reached is yours to keep.",
-    "andComparedWithOtherPlayers": "And compared with other players?",
-    "soonEachMasteryWillAlso": "Soon, each mastery will also tell where you stand, for example “in the top 5% of players who played Byzantines the most”. The tiers will not move: they only depend on your games."
+    "gapFreeProductionVillagersOn": "Gap-free production, villagers on time at 10:00, protected villagers, pressure on the opponent and a fast start are read from the summaries of your analysed games this season. Each habit has its tiers, from Bronze to Conqueror, and a curve to see whether you are improving. A tier reached is yours to keep."
   },
   "Aoe4BuildCompare": {
     "compareToABuild": "Compare to a build",
@@ -816,7 +813,6 @@
   "Aoe4Enc": {
     "title": "Encyclopedia",
     "loading": "Loading…",
-    "soon": "Soon",
     "civsTitle": "Civilizations",
     "variant": "variant",
     "toolsTitle": "Tools",
@@ -974,11 +970,8 @@
     },
     "games": "Games",
     "open": "Live",
-    "soon": "Coming soon",
     "accounts": "Link your accounts once, we find your games everywhere.",
     "preview": "Preview",
-    "soonRow": "Coming to 1DIFF",
-    "soonHint": "Their pages are already here: stats and analysis arrive one game at a time.",
     "tags": {
       "aoe4": "Analysis and meta",
       "dow4": "Encyclopedia and tier lists",
@@ -1031,7 +1024,7 @@
     "otherAccounts": "Other accounts",
     "title": "My account",
     "loading": "Loading…",
-    "soon": "Sign-in is coming to this site soon.",
+    "soon": "Sign-in is not available right now.",
     "steamIntro": "Sign in with Steam: your Age of Empires IV profile is found automatically.",
     "steamSignIn": "Sign in with Steam",
     "xboxHint": "Playing on Xbox? Add your aoe4world profile:",
@@ -1122,7 +1115,6 @@
     "publicProfileHelp": "A public profile can show up on Google and other search engines, with your games and statistics. Only your verified accounts (Steam) can be made public, and you can turn it off at any time.",
     "unverifiedOn": "{platform}, not verified",
     "platforms": "Platforms",
-    "platformSoon": "Soon",
     "platformLinked": "Linked",
     "unlink": "Unlink",
     "platformLink": "Link",
@@ -1165,8 +1157,6 @@
     "levels": {
       "title": "My levels",
       "down": "Unavailable right now, try again later.",
-      "soonRiot": "LoL and TFT levels soon (waiting for the Riot key).",
-      "soonWow": "WoW level soon.",
       "game": {
         "aoe4": "Age of Empires IV",
         "sc2": "StarCraft II",
@@ -1254,7 +1244,6 @@
     "items": "Items",
     "runes": "Runes",
     "games": "Games",
-    "soon": "{game}: coming soon",
     "liveGame": "Live game",
     "myGames": "My games",
     "statistics": "Statistics",
@@ -1271,7 +1260,6 @@
     "openGames": "Open the game list",
     "closeGames": "Close the game list",
     "home1diff": "1DIFF home",
-    "soonBadge": "Soon",
     "learn": "Learn",
     "competition": "Compete",
     "proPlayers": "Pro players",
@@ -1390,9 +1378,7 @@
     "wowGuildsDesc": "Find a guild and its members",
     "wowMe": "Me",
     "wowForeverHome": "Home",
-    "wowForeverSoon": "Coming soon",
     "wowForeverGuidesDesc": "Guide videos, refreshed daily",
-    "wowForeverSoonDesc": "This part is coming",
     "wowMeDesc": "Find a character",
     "wowTalents": "Talents",
     "wowTalentsDesc": "Compare two profiles and simulate a tree",
@@ -2524,9 +2510,6 @@
     "showcaseOther": "Showcase",
     "allBadgesOther": "All badges"
   },
-  "NavSoon": {
-    "soon": "Coming soon"
-  },
   "GamePaused": {
     "badge": "Paused",
     "title": "{game} (paused)",
@@ -2534,35 +2517,6 @@
     "body": "We are setting {game} aside for now, until we find reliable game data (APIs and match logs). Nothing is lost: the pages will come back as soon as that is possible. The open games are Age of Empires IV, League of Legends, Pokémon Champions and World of Warcraft.",
     "home": "Back to home",
     "aoe4": "Go to Age of Empires IV"
-  },
-  "ComingSoon": {
-    "badge": "Coming soon",
-    "note": "We're on it: this page opens as soon as the data is ready. The rest of the game is already available.",
-    "back": "Back to {game}",
-    "pages": {
-      "lolPlayers": "LoL players and profiles",
-      "tftMeta": "TFT meta",
-      "tftPlayers": "TFT players",
-      "wowBuilds": "Top player builds",
-      "wowLoot": "Dungeon and raid loot",
-      "wowPvp": "PvP meta",
-      "wowPvpTier": "PvP tier list",
-      "wowPvpGuides": "PvP guides",
-      "wowForeverMeta": "WoW Forever meta",
-      "wowForeverGuides": "WoW Forever guides"
-    },
-    "texts": {
-      "lolPlayers": "Look up a player, see their rank, their games and tips to climb.",
-      "tftMeta": "The rising comps, the best augments and the items to take, patch after patch.",
-      "tftPlayers": "Your profile, your latest games and tips to climb the ladder.",
-      "wowBuilds": "The talents and gear most played by the best players of each specialization.",
-      "wowLoot": "Which boss drops which item, to gear up faster.",
-      "wowPvp": "The top of the PvP ladder, by mode and specialization.",
-      "wowPvpTier": "The most played specializations in the best teams, by arena format.",
-      "wowPvpGuides": "The best PvP builds, mode by mode.",
-      "wowForeverMeta": "The rankings and tier lists of WoW Forever.",
-      "wowForeverGuides": "The competitive guides of WoW Forever."
-    }
   },
   "SoonGame": {
     "badge": "Coming soon",
@@ -3421,7 +3375,6 @@
     "emptyBoard": "The ranking fills up as soon as the first results are in.",
     "history": "Your latest predictions",
     "loading": "Loading…",
-    "unavailable": "Predictions are coming soon.",
     "source": "Matches and results: Liquipedia (AoE IV, StarCraft II), Leaguepedia (LoL) and PandaScore (CS2, Valorant, Rocket League), refreshed every few minutes during tournaments.",
     "savedBet": "Prediction saved: {name}, {stake} 1Coins staked",
     "notEnough": "Not enough 1Coins for that stake.",
@@ -3447,7 +3400,6 @@
     "how3": "A right pick earns points and a share of the pot, which move you up the ranking.",
     "games": "Games",
     "allGames": "All games",
-    "soon": "soon",
     "guide": "How it works",
     "coinsBalance": "Your balance",
     "coinsBreakdown": "{start} to start, {bets} from bets, {grants} from bonuses and badges",
@@ -3458,7 +3410,8 @@
     "tabMine": "My predictions",
     "colPlayer": "Player",
     "colPoints": "Points",
-    "colRecord": "Won"
+    "colRecord": "Won",
+    "unavailable": "Predictions are not available right now."
   },
   "Pokemon": {
     "homeTitle": "Pokémon Champions",
@@ -4355,8 +4308,7 @@
     "latest": "Latest update"
   },
   "AccountsSummary": {
-    "title": "My levels",
-    "soonLevel": "Level coming soon"
+    "title": "My levels"
   },
   "Wow": {
     "foreverMineEmpty": "You have no WoW Forever favourite yet. Search a character or a guild, then add it with the star.",
@@ -4464,13 +4416,11 @@
     "pveIntro": "Mythic+ and raids: what to play and where to find your gear.",
     "pvpTitle": "PvP guides",
     "pvpIntro": "For each specialization, the best arena ladder players: open their sheet to see gear and talents.",
-    "soonBadge": "Soon",
     "planned": "Planned",
     "pveLoot": "Items and drop sources",
     "pveLootText": "For each item: the boss, dungeon or raid that drops it. Source: Blizzard's game data.",
     "pveBuilds": "Builds by specialisation",
     "pveBuildsText": "Talents and gear of the best players of each spec. Source still being chosen (Warcraft Logs or an agreement with an existing site).",
-    "pvpSoon": "Ratings, arena builds and PvP tier lists come after PvE. Meanwhile:",
     "linkMurlok": "Murlok.io",
     "linkMurlokHint": "Builds, talents and gear by spec",
     "site_skillcapped": "Skill-Capped WoW PvP",
@@ -4646,8 +4596,6 @@
     "foreverGuildPlaceholder": "Guild name",
     "foreverHomeTitle": "WoW Forever",
     "foreverHomeIntro": "The game of twenty years ago, back. Find your character with its name and surname.",
-    "foreverSoonTitle": "Coming soon",
-    "foreverSoonText": "Blizzard does not open this data for WoW Forever yet: rankings, tier lists and guides come as soon as it is readable. Meanwhile, character sheets work.",
     "foreverSoonPve": "PvE meta and guides",
     "foreverSoonPvp": "PvP meta and guides",
     "foreverGoSheet": "Find a character",
@@ -4712,7 +4660,6 @@
     "consumable_oil": "Weapon oil and stone",
     "routesTitle": "Mythic+ routes",
     "routesIntro": "The season's dungeons with their routes.",
-    "routesSoon": "Routes coming, with Keystone.guru's agreement.",
     "routesCredit": "Routes and dungeon data: Keystone.guru",
     "myCharsMythic": "M+ score",
     "myCharsPvp": "PvP rating",
@@ -5620,7 +5567,6 @@
     "goForever": "See WoW Forever tips →",
     "goRetail": "See WoW Retail tips →",
     "count": "{n} tips",
-    "none": "Soon",
     "generalTitle": "For every class",
     "generalDesc": "Dungeons, raids, gear and good habits that hold for everybody.",
     "note": "Opinions read in videos and reworded, not 1DIFF measures. A tip marked \"To confirm\" comes from a partial source.",

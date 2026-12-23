@@ -48,7 +48,6 @@ export async function LevelsSummary({ account }: { account: Pick<AccountView, "m
 }
 
 function Levels({ e, t }: { e: LevelEntry; t: Awaited<ReturnType<typeof getTranslations<"Account.levels">>> }) {
-  if (e.status === "soon") return <span className="text-sm text-muted-foreground">{t(e.game === "wow" ? "soonWow" : "soonRiot")}</span>;
   if (e.status === "down") return <span className="text-sm text-muted-foreground">{t("down")}</span>;
   return (
     <div className="flex gap-6">
