@@ -77,8 +77,9 @@ export const WOW_FOREVER_NAV: GameNav = {
       icon: "meta",
       soon: !OPEN.wowForever,
       links: [
-        { href: "/wow/forever/meta", label: "wowMetaPve", desc: "wowForeverSoonDesc", soon: !OPEN.wowForever },
-        { href: "/wow/forever/meta/pvp", label: "wowMetaPvp", desc: "wowForeverSoonDesc", soon: !OPEN.wowForever },
+        { href: "/wow/forever/meta", label: "wowMetaPve", desc: "wowForeverMetaDesc", soon: !OPEN.wowForever },
+        { href: "/wow/forever/meta/raid", label: "wowRaidRank", desc: "wowRaidRankDesc", soon: !OPEN.wowForever },
+        { href: "/wow/forever/meta/pvp", label: "wowMetaPvp", desc: "wowForeverMetaDesc", soon: !OPEN.wowForever },
       ],
     },
     {
@@ -88,6 +89,8 @@ export const WOW_FOREVER_NAV: GameNav = {
       links: [
         { href: "/wow/forever/guides", label: "wowPve", desc: "wowForeverGuidesDesc" },
         { href: "/wow/forever/conseils", label: "wowAdvice", desc: "wowAdviceDesc" },
+        { href: "/wow/forever/guides/niveau", label: "wowLeveling", desc: "wowLevelingDesc" },
+        { href: "/wow/forever/hotel-des-ventes", label: "wowAh", desc: "wowAhDesc" },
         { href: "/wow/forever/guides/pvp", label: "wowPvp", desc: "wowForeverGuidesDesc" },
       ],
     },

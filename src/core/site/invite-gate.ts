@@ -38,7 +38,7 @@ export function isMembersPath(pathname: string): boolean {
 const HEAVY_PAGES_NEED_SIGN_IN = true;
 export function isHeavyPath(pathname: string): boolean {
   if (!HEAVY_PAGES_NEED_SIGN_IN) return false;
-  return /^(\/en)?\/(aoe4\/(joueurs|recherche|partie-en-cours|encyclopedie\/recherche|outils\/meilleures-parties)|sc2\/joueurs|wow\/(personnage|guilde|forever\/(personnage|guilde|eu|us)))(\/|$)/.test(pathname);
+  return /^(\/en)?\/(aoe4\/(joueurs|recherche|partie-en-cours|encyclopedie\/recherche|outils\/meilleures-parties)|sc2\/joueurs|wow\/(personnage|guilde|forever\/(personnage|guilde|eu|us|hotel-des-ventes)))(\/|$)/.test(pathname);
 }
 
 /** Paths that stay reachable without signing in: the account page (to sign in), legal text and sign-in callbacks. */

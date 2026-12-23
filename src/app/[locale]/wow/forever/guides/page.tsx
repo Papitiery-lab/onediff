@@ -9,11 +9,26 @@ export async function generateMetadata() {
 }
 
 export default async function Page() {
-  const t = await getTranslations("Wow");
+  const [t, ta] = await Promise.all([getTranslations("Wow"), getTranslations("WowAdvice")]);
   return (
     <div className="space-y-6">
       <h1 className="text-3xl font-semibold tracking-tight">{t("foreverSoonPve")}</h1>
       <p className="text-muted-foreground">{t("foreverGuidesIntro")}</p>
+      <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        {([
+          ["/wow/forever/guides/niveau", "levelingTitle", "levelingIntro"],
+          ["/wow/forever/guides/donjons", "dungeonTitle", "dungeonIntro"],
+          ["/wow/forever/guides/or-metiers", "economyTitle", "economyIntro"],
+          ["/wow/forever/hotel-des-ventes", "ahTile", "ahTileDesc"],
+        ] as const).map(([href, title, desc]) => (
+          <li key={href}>
+            <Link href={href} className="block h-full rounded-xl border border-border bg-card p-4 transition hover:border-brand">
+              <span className="block font-semibold">{ta(title)}</span>
+              <span className="mt-1 block text-sm text-muted-foreground">{ta(desc)}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
       <Suspense fallback={<div className="h-48 animate-pulse rounded-xl bg-muted/60" />}>
         <ForeverVideos topics={["dungeons", "raids"]} limit={8} />
       </Suspense>
