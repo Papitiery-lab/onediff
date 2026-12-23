@@ -19,6 +19,23 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 
 export const NOTES: ReleaseNote[] = [
   {
+    date: "2026-12-25",
+    title: b("Pokémon Champions : méta et équipes remises au règlement M-D", "Pokémon Champions: meta and teams back on Reg M-D"),
+    summary: b(
+      "La méta suit les tournois M-D récents tant que les stats Smogon sont celles de l'ancien règlement.",
+      "The meta follows recent Reg M-D tournaments while Smogon's stats are still from the old regulation.",
+    ),
+    groups: [
+      {
+        title: b("Pokémon Champions", "Pokémon Champions"),
+        items: [
+          b("Méta et tier list : lues dans les tournois M-D récents au lieu du mois Smogon de l'ancien règlement.", "Meta and tier list: read from recent Reg M-D tournaments instead of Smogon's month of the old regulation."),
+          b("Équipes de référence : celles de Victory Road (règlement M-C) sont masquées jusqu'à leur mise à jour.", "Reference teams: Victory Road's (Reg M-C) are hidden until they are updated."),
+        ],
+      },
+    ],
+  },
+  {
     date: "2026-12-24",
     title: b("Pokémon Champions : ce que disent les créateurs", "Pokémon Champions: what creators say"),
     summary: b(

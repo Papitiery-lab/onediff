@@ -1,5 +1,5 @@
 import { cacheLife } from "next/cache";
-import { FORMATS, isCurrentRegulationName } from "../regulation";
+import { FORMATS, REGULATION, isCurrentRegulationName } from "../regulation";
 import { getTournament, getTournaments } from "../limitless/client";
 import { buildMeta, pickFormat, type Meta } from "./smogon";
 import { buildTournamentMeta } from "./tournament-meta";
@@ -44,6 +44,12 @@ export async function getMeta(): Promise<Meta | null> {
   const [ladder, tour] = await Promise.all([getLadderMeta(), getTournamentMeta().catch(() => null)]);
   if (!ladder) return tour;
   if (!tour) return ladder;
+  // The newest ranked month may still be the previous regulation (Smogon publishes a month after it ends). Then the
+  // current regulation's tournaments lead, and the old ladder only lends the spreads they do not give.
+  if (!ladder.format.endsWith(REGULATION.suffix) && (tour.sample?.teams ?? 0) >= 30) {
+    const spreads = new Map(ladder.mons.map((m) => [m.name, m.spreads]));
+    return { ...tour, mons: tour.mons.map((m) => ({ ...m, spreads: m.spreads.length ? m.spreads : (spreads.get(m.name) ?? []) })) };
+  }
   const win = new Map(tour.mons.map((m) => [m.name, m.win]));
   return { ...ladder, mons: ladder.mons.map((m) => ({ ...m, win: win.get(m.name) })) };
 }
