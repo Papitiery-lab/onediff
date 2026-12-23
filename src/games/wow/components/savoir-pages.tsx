@@ -66,7 +66,7 @@ async function Entries({ rows, lang }: { rows: SavoirEntry[]; lang: "fr" | "en" 
   return (
     <ul className="grid gap-2.5 md:grid-cols-2">
       {rows.map((r, i) => (
-        <CreatorEntry key={`${r.v}-${i}`} e={{ kind: r.k, title: r.t, steps: r.s, text: lang === "en" ? r.e : r.f, video: r.v, uncertain: Boolean(r.u), test: Boolean(r.ptr), notes: tipNotes(r, lang, t, false) }} />
+        <CreatorEntry key={`${r.v}-${i}`} e={{ kind: r.k, title: lang === "en" ? (r.te ?? r.t) : r.t, steps: lang === "en" ? (r.se ?? r.s) : r.s, text: lang === "en" ? r.e : r.f, video: r.v, uncertain: Boolean(r.u), test: Boolean(r.ptr), notes: tipNotes(r, lang, t, false) }} />
       ))}
     </ul>
   );

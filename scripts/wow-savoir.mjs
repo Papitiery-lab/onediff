@@ -6,6 +6,8 @@ import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "nod
 import { join } from "node:path";
 
 const dir = process.argv[2];
+// Optional 2nd directory: the Retail Mythique+ lots (knowledge/raw/wowmp). Their PTR 12.2 tips are not shown: they go to pending-retail.json (see PENDING_RELEASE in savoir.ts).
+const mpDir = process.argv[3];
 if (!dir) throw new Error("usage: node scripts/wow-savoir.mjs <dir>");
 const out = "src/games/wow/data/savoir";
 rmSync(out, { recursive: true, force: true });
@@ -83,7 +85,14 @@ const enOf = (f, i) => { try { return JSON.parse(readFileSync(join(dir, "en", f)
 // Tips written for a season that is over (Midnight season 1 ended on 19/08/2026): not shown any more.
 const OUTDATED = new Set(["OHKZWw5EbhI|Chaman Restauration : talents Mythique+ de la saison 1"]);
 
-const all = readdirSync(dir).filter((f) => /^lot-.*\.json$/.test(f)).sort().flatMap((f) => JSON.parse(readFileSync(join(dir, f), "utf8")).map((e, i) => ({ ...e, _en: enOf(f, i) })));
+const enOfMp = (f, i) => { try { return JSON.parse(readFileSync(join(mpDir, "en", f), "utf8"))[String(i)]; } catch { return undefined; } };
+const all = [
+  ...readdirSync(dir).filter((f) => /^lot-.*\.json$/.test(f)).sort().flatMap((f) => JSON.parse(readFileSync(join(dir, f), "utf8")).map((e, i) => ({ ...e, _en: enOf(f, i) }))),
+  ...(mpDir ? readdirSync(mpDir).filter((f) => /^lot-.*\.json$/.test(f)).sort().flatMap((f) => JSON.parse(readFileSync(join(mpDir, f), "utf8")).map((e, i) => ({ ...e, _mp: f, _en: enOfMp(f, i) }))) : []),
+];
+// Mythique+ season 2 dungeons (Raider.io slugs): a tip whose title starts with one is about the dungeon, not a class.
+const DUNGEONS = { "altar of fangs": "altar-of-fangs", "den of nalorakk": "den-of-nalorakk", "kings rest": "kings-rest", "king s rest": "kings-rest", "murder row": "murder-row", "ruby life pools": "ruby-life-pools", "temple of sethraliss": "temple-of-sethraliss", "the blinding vale": "the-blinding-vale", "voidscar arena": "voidscar-arena" };
+const pending = [];
 const buckets = new Map();
 const stats = { total: all.length, dropped: 0, byVersion: {} };
 const seen = new Set();
@@ -98,13 +107,16 @@ for (const e of all) {
   const hit = CLASSES.map(([c, kws]) => [c, first(fold(e.context), kws)]).filter(([, p]) => p !== Infinity).sort((a, b) => a[1] - b[1])[0]
     ?? CLASSES.map(([c, kws]) => [c, first(ctx, kws)]).filter(([, p]) => p !== Infinity).sort((a, b) => a[1] - b[1])[0];
   // No class named: some specializations are unique to one class ("Tisse-brume", "Dévoreur"…).
-  const cls = hit?.[0] ?? UNIQUE_SPEC.find(([kws]) => kws.some((k) => has(ctx, k)))?.[1] ?? null;
+  const cls0 = hit?.[0] ?? UNIQUE_SPEC.find(([kws]) => kws.some((k) => has(ctx, k)))?.[1] ?? null;
+  const dungeonTip = e._mp && (DUNGEONS[fold(e.title.split(" (")[0].split(" : ")[0]).trim()] ?? null);
+  const cls = dungeonTip ? null : cls0;
   let spec = null;
   if (cls) {
     const sp = Object.entries(SPECS[cls]).map(([s, kws]) => [s, first(fold(e.context), kws)]).filter(([, p]) => p !== Infinity).sort((a, b) => a[1] - b[1]);
     const sp2 = sp.length ? sp : Object.entries(SPECS[cls]).map(([s, kws]) => [s, first(ctx, kws)]).filter(([, p]) => p !== Infinity).sort((a, b) => a[1] - b[1]);
     spec = sp2[0]?.[0] ?? null;
   }
+  const dg = DUNGEONS[fold(e.title.split(" (")[0].split(" : ")[0]).trim()] ?? null;
   const row = {
     v: e.video,
     k: e.kind,
@@ -115,12 +127,15 @@ for (const e of all) {
     f: e.fr,
     e: e.en,
     ...(spec ? { sp: spec } : {}),
+    ...(dungeonTip ? { dg: dungeonTip } : {}),
     g: TOPICS.filter(([, re]) => re.test([e.title, ...(e.tags ?? [])].join(" "))).map(([id]) => id),
     l: e.level ?? "mid",
     ...(/ptr/i.test(e.context) ? { ptr: 1 } : {}),
     ...(/partiel|incertain/i.test(`${e.context} ${e.fr}`) ? { u: 1 } : {}),
     ...patchNote(e.context, e),
   };
+  // Not in the game yet (PTR 12.2, test of season 3): kept apart, shown only when PENDING_RELEASE is turned on.
+  if (e._mp && ((e.tags ?? []).includes("ptr-12-2") || /PTR 12\.2/i.test(`${e.context} ${e.title}`) || e._mp === "lot-003.json")) { pending.push({ ...row, c: cls }); continue; }
   const file = `${version}-${cls ? slug(cls) : "general"}`;
   if (!buckets.has(file)) buckets.set(file, []);
   buckets.get(file).push(row);
@@ -137,4 +152,5 @@ for (const [file, rows] of buckets) {
   index[file] = { n: rows.length, specs: bySpec };
 }
 writeFileSync(join(out, "index.json"), JSON.stringify(index));
+writeFileSync(join(out, "pending-retail.json"), JSON.stringify(pending));
 console.log(JSON.stringify(stats, null, 1));

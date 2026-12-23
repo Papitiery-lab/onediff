@@ -1,4 +1,5 @@
 import INDEX from "./data/savoir/index.json";
+import PENDING from "./data/savoir/pending-retail.json";
 import { CLASSES, classFromSlug, classSlug, specSlug } from "./classes";
 import { FOREVER_CLASSES } from "./forever-classes";
 
@@ -26,6 +27,8 @@ export type SavoirEntry = {
   u?: 1;
   /** Seen before (1) or after (2) the difficulty cuts of 16 December 2026: the numbers may have changed; 3 = Retail tip of an older patch (12.1), to check in game. */
   p?: 1 | 2 | 3;
+  /** Mythic+ dungeon the tip is about (Raider.io slug), for the tips written about a dungeon rather than a class. */
+  dg?: string;
 };
 export type SavoirVersion = "retail" | "forever";
 export const KINDS: SavoirKind[] = ["build", "plan", "counter", "reflex", "tip"];
@@ -33,15 +36,32 @@ export const KINDS: SavoirKind[] = ["build", "plan", "counter", "reflex", "tip"]
 const COUNTS = INDEX as Record<string, { n: number; specs: Record<string, number> }>;
 
 /** Number of tips of a class (null = the ones for everybody) and, per spec, how many. */
-export const savoirCount = (version: SavoirVersion, cls: string | null) => COUNTS[`${version}-${cls ? classSlug(cls) : "general"}`] ?? { n: 0, specs: {} };
+/**
+ * Retail tips learned on the test realm (patch 12.2, season 3): not in the game yet, so NOT shown. When 12.2 is out, turn this on:
+ * they then join their class page and the dungeon list, with the "test" badge (set it back off, or drop the flag and badge, once the
+ * tips are confirmed). One switch, nothing else to touch.
+ */
+export const PENDING_RELEASE = false;
+type Pending = SavoirEntry & { c: string | null };
+const pendingFor = (cls: string | null): SavoirEntry[] => (PENDING_RELEASE ? (PENDING as Pending[]).filter((e) => e.c === cls).map((e) => ({ ...e, ptr: 1 as const })) : []);
+
+export const savoirCount = (version: SavoirVersion, cls: string | null) => {
+  const base = COUNTS[`${version}-${cls ? classSlug(cls) : "general"}`] ?? { n: 0, specs: {} };
+  const extra = version === "retail" ? pendingFor(cls) : [];
+  if (extra.length === 0) return base;
+  const specs = { ...base.specs };
+  for (const e of extra) specs[e.sp ?? "_"] = (specs[e.sp ?? "_"] ?? 0) + 1;
+  return { n: base.n + extra.length, specs };
+};
 
 /** The tips of one class (or the general ones), loaded on demand: one small file per version and class. */
 export async function loadSavoir(version: SavoirVersion, cls: string | null): Promise<SavoirEntry[]> {
   const name = cls ? classSlug(cls) : "general";
   if (cls && !(version === "forever" ? FOREVER_CLASSES : CLASSES).includes(cls)) return [];
-  if (!COUNTS[`${version}-${name}`]) return [];
+  const extra = version === "retail" ? pendingFor(cls) : [];
+  if (!COUNTS[`${version}-${name}`]) return extra;
   const mod = (await import(`./data/savoir/${version}-${name}.json`)) as { default: SavoirEntry[] };
-  return mod.default;
+  return extra.length ? [...mod.default, ...extra] : mod.default;
 }
 
 export { classFromSlug, specSlug };
@@ -53,4 +73,14 @@ export async function loadTopic(version: SavoirVersion, topic: SavoirTopic): Pro
   const files: (string | null)[] = [null, ...(version === "forever" ? FOREVER_CLASSES : CLASSES)];
   const lists = await Promise.all(files.map(async (c) => (await loadSavoir(version, c)).map((e) => ({ ...e, cls: c }))));
   return lists.flat().filter((e) => e.g?.includes(topic));
+}
+
+/** The Retail tips written about a Mythic+ dungeon (by Raider.io slug). Few, read on the server. */
+export async function loadDungeonTips(): Promise<Map<string, SavoirEntry[]>> {
+  const out = new Map<string, SavoirEntry[]>();
+  for (const e of await loadSavoir("retail", null)) {
+    if (!e.dg) continue;
+    out.set(e.dg, [...(out.get(e.dg) ?? []), e]);
+  }
+  return out;
 }

@@ -5596,7 +5596,9 @@
     "beforeCuts": "Fight seen before the 16 December difficulty cuts: some numbers may have changed.",
     "afterCuts": "Seen after the 16 December 2026 difficulty cuts.",
     "otherTips": "Other tips",
-    "oldPatch": "Tip from an older patch (12.1): check it in game."
+    "oldPatch": "Tip from an older patch (12.1): check it in game.",
+    "dungeonTipsMplusTitle": "Tips from videos, dungeon by dungeon · {season}",
+    "dungeonTipsMplusIntro": "How to approach each dungeon of the season: positioning, interrupts, dispels and moments not to miss, from creators' videos."
   },
   "WowAh": {
     "title": "WoW Forever auction house",

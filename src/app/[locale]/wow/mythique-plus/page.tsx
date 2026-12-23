@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element -- Raider.io dungeon icons */
+import { MplusDungeonTips } from "@/games/wow/components/mplus-dungeon-tips";
 import { autoSeo } from "@/core/site/seo";
 import { Suspense } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -92,6 +93,10 @@ async function DungeonFilter({ searchParams }: { searchParams: SP }) {
   );
 }
 
+async function DungeonTips({ searchParams }: { searchParams: SP }) {
+  return <MplusDungeonTips picked={one((await searchParams).donjon)} />;
+}
+
 /** The region comes from the address: read inside the Suspense so the rest of the page can be prepared in advance. */
 async function LevelsFor({ searchParams }: { searchParams: SP }) {
   const r = one((await searchParams).region).toLowerCase();
@@ -171,6 +176,9 @@ export default async function Page({ searchParams }: PageProps<"/[locale]/wow/my
       </Suspense>
       <Suspense fallback={<div className="h-64 animate-pulse rounded-xl bg-muted/60" />}>
         <Runs searchParams={searchParams} />
+      </Suspense>
+      <Suspense fallback={null}>
+        <DungeonTips searchParams={searchParams} />
       </Suspense>
       <section className="space-y-2">
         <h2 className="text-sm font-semibold text-muted-foreground">{t("affixesTitle")}</h2>
