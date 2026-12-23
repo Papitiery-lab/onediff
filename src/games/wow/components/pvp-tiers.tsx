@@ -1,6 +1,5 @@
 import { Suspense } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
-import { recordPvpDay } from "@/games/wow/pvp-history";
 import { classLabel, specLabel } from "@/games/wow/classes";
 import { EmptyState } from "@/components/common/empty-state";
 import { Link } from "@/i18n/navigation";
@@ -57,7 +56,6 @@ export async function FloorTabs({ base, bracket, floor }: { base: string; bracke
 export async function PvpTiers({ bracket, floor = 0 }: { bracket: PvpBracketId; floor?: number }) {
   const [t, raw, lang] = await Promise.all([getTranslations("Wow"), getPvpSpecUsage(bracket), getLocale()]);
   if (!raw) return <EmptyState>{t("pvpDown")}</EmptyState>;
-  recordPvpDay();
   const data = withFloor(raw, floor);
   if (data.specs.length === 0) return <EmptyState>{t("pvpFloorEmpty", { floor })}</EmptyState>;
   return (

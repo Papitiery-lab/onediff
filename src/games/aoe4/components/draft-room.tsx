@@ -5,7 +5,7 @@ import { Check, Copy, Map as MapIcon, Crosshair, Dices, Link2, Shuffle, Timer, T
 import { draftMove } from "@/app/[locale]/aoe4/outils/draft/actions";
 import { Link } from "@/i18n/navigation";
 import { flagSrc } from "@/games/aoe4/components/civ-flag";
-import { lineup, lockedCivs, other, type Action, type GameView, type Side } from "@/games/aoe4/draft/engine";
+import { lineup, other, type Action, type GameView, type Side } from "@/games/aoe4/draft/engine";
 import type { DraftCiv, DraftMap } from "@/games/aoe4/draft/pools";
 import type { JoinAction, RoomView } from "@/games/aoe4/draft/store";
 import { cn } from "@/lib/utils";
@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
 export type DraftLabels = Record<
   | "roomTitle" | "share" | "copied" | "join" | "spectator" | "waiting" | "waitingSpectator" | "you" | "yourTurn" | "theirTurn" | "doMapBan" | "doMapPick"
   | "doCivBan" | "doPick2" | "doSnipe" | "doReport" | "waitPick2" | "waitSnipe" | "waitOther" | "confirm" | "picked" | "mapBan" | "mapPick" | "decider"
-  | "civBans" | "mapsTitle" | "civsTitle" | "playedHint" | "games" | "game" | "hidden" | "sniped" | "plays" | "iWon" | "theyWon" | "reported" | "disagree" | "won"
+  | "civBans" | "mapsTitle" | "civsTitle" | "games" | "game" | "hidden" | "sniped" | "plays" | "iWon" | "theyWon" | "reported" | "disagree" | "won"
   | "done" | "doneNoWinner" | "recap" | "auto" | "offline" | "error" | "signIn" | "signInLink" | "snipeIt" | "profile" | "profileNone" | "profileHint" | "noVerifiedProfile"
   | "teamNameJoin" | "joinTeam" | "joinCaptain" | "mateInfo" | "weWon",
   string
@@ -127,10 +127,8 @@ export function DraftRoom({
   const banning = step?.kind === "civBan";
   const bannedCivs = new Set(me === null ? [...draft.civBans[0], ...draft.civBans[1]] : banning ? draft.civBans[me] : draft.civBans[other(me)]);
   const takenNow = new Set(ph.kind === "pick2" && game ? ([0, 1] as Side[]).flatMap((s) => (Array.isArray(game.picks[s]) ? (game.picks[s] as string[]) : [])) : []);
-  // A civ a side already played cannot be picked again by that side, in 1v1 and in teams (the engine frees the oldest
-  // games again when a long team series runs short).
-  const played = (s: Side) => lockedCivs(draft, s);
-  const lockedMine = me !== null && ph.kind === "pick2" ? played(me).size : 0;
+  // 1v1: a civ played cannot be picked again by the same player; teams may replay one.
+  const played = (s: Side) => new Set(teamSize > 1 ? [] : draft.games.filter((g) => g.winner !== null).flatMap((g) => lineup(g, s)));
   const pickable = me !== null ? civs.filter((c) => !draft.civBans[other(me)].includes(c.slug) && !played(me).has(c.slug) && !takenNow.has(c.slug)) : [];
 
   // ---------- The status line ----------
@@ -370,7 +368,6 @@ export function DraftRoom({
           <div className="flex items-center justify-between gap-2">
             <h2 id="draft-civs" className="text-base font-semibold">{L.civsTitle}</h2>
           </div>
-          {lockedMine > 0 ? <p className="text-xs text-muted-foreground">{L.playedHint}</p> : null}
           <ul className="grid grid-cols-3 gap-1.5 sm:grid-cols-5 lg:grid-cols-7">
             {civs.map((c) => {
               const banned = bannedCivs.has(c.slug);

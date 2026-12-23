@@ -127,32 +127,4 @@ describe("draft rooms", () => {
     expect(mine[0]).toMatchObject({ won: true, teamSize: 2, opponent: { name: "Les Archers" }, games: [{ civs: ["civ11", "civ12"], vsCivs: ["civ14", "civ15"] }] });
     expect((await profileSeries(db, 4))[0].won).toBe(false);
   });
-
-  it("refuses on the server a civ a 2v2 team already played, and keeps the room as it was", async () => {
-    const id = await createRoom(db, host, { format: 3, timer: 0, mapPool: MAPS, civPool: CIVS, teamSize: 2, civBans: 0 });
-    await move(db, id, guest, { type: "join" });
-    const who = (side: number) => (side === 0 ? host : guest);
-    // Plays the map steps, then game 1: picks in turn, snipes, a win for the host.
-    for (let v = (await readRoom(db, id, host))!; v.draft.phase.kind !== "report"; v = (await readRoom(db, id, host))!) {
-      const p = v.draft.phase;
-      if (p.kind === "step") await move(db, id, who(p.step.side), { type: "map", value: MAPS.find((m) => !v.draft.maps.includes(m) && !v.draft.mapBans.flat().includes(m))! });
-      else if (p.kind === "pick2") {
-        const taken = v.draft.games[p.game].picks.flatMap((x) => (Array.isArray(x) ? x : []));
-        await move(db, id, who(p.turn), { type: "pick", value: CIVS.find((c) => !taken.includes(c))! });
-      } else if (p.kind === "snipe") {
-        for (const side of [0, 1]) await move(db, id, who(side), { type: "snipe", value: (v.draft.games[p.game].picks[1 - side] as string[])[0] });
-      }
-    }
-    await move(db, id, host, { type: "report", winner: 0 });
-    await move(db, id, guest, { type: "report", winner: 0 });
-    const before = (await readRoom(db, id, guest))!;
-    const mine = before.draft.games[0].lineups![1];
-    expect(mine).toHaveLength(2);
-    // The guest opens game 2 and tries a civ their team just played.
-    expect(before.draft.phase).toMatchObject({ kind: "pick2", game: 1, turn: 1 });
-    expect((await move(db, id, guest, { type: "pick", value: mine[0] })).ok).toBe(false);
-    expect((await readRoom(db, id, guest))!.draft.games[1].picks[1]).toBeNull();
-    // A civ the other team played is fine.
-    expect((await move(db, id, guest, { type: "pick", value: before.draft.games[0].lineups![0][0] })).ok).toBe(true);
-  });
 });

@@ -187,7 +187,7 @@ async function Profile({ params, searchParams }: { params: Promise<{ id: string 
       </section>
 
       <Suspense fallback={null}>
-        <DraftSeriesSection id={id} summary />
+        <DraftSeriesSection id={id} />
       </Suspense>
 
       {!mine.includes(id) && (

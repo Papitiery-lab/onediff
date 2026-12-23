@@ -133,7 +133,7 @@ export const ENCYCLOPEDIA_PATHS = [
 ];
 
 /** Pages showing "Bientôt" (see src/core/site/features.ts) stay out of the sitemap until their switch is on. */
-const waiting = (): [string, boolean][] => [
+const WAITING: [string, boolean][] = [
   ["/tft/meta", OPEN.tft],
   ["/tft/joueurs", OPEN.tftPlayers],
   ["/wow/guides/builds", OPEN.warcraftlogs],
@@ -143,7 +143,7 @@ const waiting = (): [string, boolean][] => [
   ["/wow/pvp/tier-list", OPEN.blizzard],
 ];
 // LoL and TFT need a sign-in (see isMembersPath): never listed for search engines.
-const isOpen = (path: string) => !isMembersPath(path) && !pausedGameAt(path) && waiting().every(([p, open]) => p !== path || open);
+const isOpen = (path: string) => !isMembersPath(path) && !pausedGameAt(path) && WAITING.every(([p, open]) => p !== path || open);
 
 // Date of this build: pages change with each deploy, so crawlers know when to come back (audit 14/12).
 const BUILT = new Date();

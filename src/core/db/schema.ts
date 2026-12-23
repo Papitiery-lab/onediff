@@ -146,14 +146,6 @@ export const SCHEMA = [
     icon text,
     PRIMARY KEY (id, lang)
   )`,
-  // One snapshot per day of the WoW PvP meta (spec shares, win rates, tiers per ladder), a few KB: days not recorded cannot be recovered.
-  `CREATE TABLE IF NOT EXISTS wow_pvp_history (
-    day date NOT NULL,
-    bracket text NOT NULL,
-    region text NOT NULL,
-    data jsonb NOT NULL,
-    PRIMARY KEY (day, bracket, region)
-  )`,
   // E-sport predictions (pronostics): one vote per user per match, for every game. pick = side (1 or 2)
   // of the match, pick_name = the player or team picked, kept to void the vote if the draw changes.
   `CREATE TABLE IF NOT EXISTS predictions (

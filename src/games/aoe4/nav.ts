@@ -24,13 +24,11 @@ export const AOE4_NAV: GameNav = {
       links: [
         // Same sections and order as someone else's profile (Martin, 14/12; see player-tabs.tsx).
         { href: "/aoe4/moi/profil", mineRest: "", label: "profileOverview", desc: "profileOverviewDesc" },
-        // Progression holds Badges and Rank history as inner tabs (audit 23/12): the addresses stay, the menu stays short.
+        // Progression holds Badges and Rank history as inner tabs (audit 23/12): the addresses stay, the menu has five entries.
         { href: "/aoe4/progression", mineRest: "/progression", mineAlso: ["/badges", "/historique"], label: "overview", desc: "overviewDesc", match: ["/aoe4/moi/badges", "/aoe4/historique"] },
         { href: "/aoe4/moi/parties", mineRest: "/parties", label: "myGames", desc: "myGamesDesc" },
         { href: "/aoe4/partie-en-cours", label: "liveGame", desc: "liveGameDesc" },
         { href: "/aoe4/moi/statistiques", mineRest: "/statistiques", label: "statistics", desc: "statisticsDesc" },
-        // Martin 23/12: his 1DIFF tournaments as a section of the profile, after Statistics.
-        { href: "/aoe4/moi/tournois", mineRest: "/tournois", since: "2026-12-23", label: "myTournaments", desc: "myTournamentsDesc" },
       ],
     },
     {

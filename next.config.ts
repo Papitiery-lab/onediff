@@ -57,11 +57,6 @@ const nextConfig: NextConfig = {
       // The PvP builds moved under the PvP meta page (query kept).
       { source: "/wow/pvp/builds", destination: "/wow/pvp", permanent: true },
       { source: "/en/wow/pvp/builds", destination: "/en/wow/pvp", permanent: true },
-      // CS2 and Valorant "coming soon" pages removed (Martin, 23/12): back to the site home.
-      { source: "/cs2/:path*", destination: "/", permanent: true },
-      { source: "/valorant/:path*", destination: "/", permanent: true },
-      { source: "/en/cs2/:path*", destination: "/en", permanent: true },
-      { source: "/en/valorant/:path*", destination: "/en", permanent: true },
       {
         source: "/:path((?!api/|connexion/).*)",
         has: [{ type: "host", value: "replay-lab-phi.vercel.app" }],

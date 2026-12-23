@@ -15,7 +15,6 @@ const VIEWS = [
   { key: "parties", label: "tabGames", href: (id: number) => `/aoe4/joueurs/${id}/parties`, keep: true },
   { key: "en-cours", label: "liveGame", href: (id: number) => `/aoe4/joueurs/${id}/partie-en-cours`, keep: false },
   { key: "statistiques", label: "tabStats", href: (id: number) => `/aoe4/joueurs/${id}/statistiques`, keep: true },
-  { key: "tournois", label: "tabTournaments", href: (id: number) => `/aoe4/joueurs/${id}/tournois`, keep: false },
   { key: "historique", label: "tabHistory", href: (id: number) => `/aoe4/joueurs/${id}/historique`, keep: false },
 ] as const;
 

@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { migrate, type Db } from "@/core/db";
 import { createRoom, move, readRoom } from "@/games/aoe4/draft/store";
 import { phase, type DraftState } from "@/games/aoe4/draft/engine";
-import { boardOf, createTourney, loadTourney, deleteTourney, mayJoinRoom, myTourneys, openRoom, ownerAction, register, report, syncRoom, tourneysOf, unregister, type CreateOptions } from "./store";
+import { boardOf, createTourney, loadTourney, deleteTourney, mayJoinRoom, myTourneys, openRoom, ownerAction, register, report, syncRoom, unregister, type CreateOptions } from "./store";
 
 const MAPS = ["dry-arabia", "gorge", "cliffside", "himeyama", "altai"];
 const CIVS = Array.from({ length: 22 }, (_, i) => `civ${i}`);
@@ -185,18 +185,5 @@ describe("tournaments", () => {
     expect(rooms.some((r) => r.id === openRoomId)).toBe(false);
     expect(await deleteTourney(db, id, orga)).toEqual({ ok: false, error: "notFound" });
     expect(await myTourneys(db, orga)).toEqual([]);
-  });
-
-  it("lists a profile's tournaments, and an account's with those it only organizes", async () => {
-    const [orga, alice, bob] = users;
-    const id = (await createTourney(db, orga, options))!;
-    await register(db, id, { id: alice, name: "Alice" }, { profile: 111 });
-    await register(db, id, { id: bob, name: "Bob" });
-    expect((await tourneysOf(db, { profile: 111 })).map((t) => t.id)).toEqual([id]);
-    expect(await tourneysOf(db, { profile: 222 })).toEqual([]);
-    expect((await tourneysOf(db, { userId: bob })).map((t) => t.id)).toEqual([id]);
-    const mine = await tourneysOf(db, { userId: orga });
-    expect(mine.map((t) => t.id)).toEqual([id]);
-    expect(mine[0].state.entrants.findIndex((e) => e.userId === orga)).toBe(-1);
   });
 });

@@ -134,7 +134,7 @@ function AddProfile({ type, placeholder }: { type: "mien" | "favori"; placeholde
 }
 
 /** Accounts that are not an aoe4world profile (BattleTags, Riot IDs), in the same rows as the game accounts. */
-function PlatformRow({ x, href }: { x: PlatformAccount; href?: string }) {
+function PlatformRow({ x, href, soon }: { x: PlatformAccount; href?: string; soon?: boolean }) {
   const t = useTranslations("Account");
   const p = platform(x.platform);
   return (
@@ -148,6 +148,7 @@ function PlatformRow({ x, href }: { x: PlatformAccount; href?: string }) {
         ) : (
           <span className="font-medium">{x.label}</span>
         )}
+        {soon && <span className="ml-2 rounded bg-muted px-1.5 py-0.5 text-xs text-muted-foreground">{t("soon")}</span>}
         <span className={`flex items-center gap-1 text-xs ${x.verified ? "text-success" : "text-muted-foreground"}`}>
           {x.verified ? <BadgeCheck className="size-3.5" /> : <CircleHelp className="size-3.5" />}
           {x.verified ? t("verifiedBy", { platform: p?.name ?? x.platform }) : t("unverifiedOn", { platform: p?.name ?? x.platform })}
@@ -208,6 +209,13 @@ function Platforms({ identities, mine, linked: accounts }: { identities: Identit
         const dot = <span aria-hidden className="size-2.5 rounded-full" style={{ background: p.color }} />;
         const linked =
           p.id === "steam" ? identities.some((i) => i.provider === "steam") : mine.some((g) => g.platform === p.id) || accounts.some((x) => x.platform === p.id);
+        if (p.status === "soon") {
+          return (
+            <li key={p.id} className={`${pill} border-border text-muted-foreground`}>
+              {dot} {p.name} <span className="text-xs">{t("platformSoon")}</span>
+            </li>
+          );
+        }
         const href = p.id === "steam" ? "/connexion/steam" : p.id === "battlenet" ? "/connexion/battlenet" : p.id === "riot" ? "#ajout-riot" : "#ajout-profil";
         // Battle.net can be linked again for another BattleTag; Riot IDs are typed below, several allowed.
         const several = p.id === "battlenet" || p.id === "riot";
@@ -355,7 +363,7 @@ export async function AccountWithDb() {
             )}
             {riotIds.length > 0 && !isPausedGame("tft") && (
               <GameGroup title="Teamfight Tactics">
-                {riotIds.map((x) => <PlatformRow key={`tft-${x.externalId}`} x={x} href={OPEN.tftPlayers ? riotLink("tft", x) : undefined} />)}
+                {riotIds.map((x) => <PlatformRow key={`tft-${x.externalId}`} x={x} soon={!OPEN.tftPlayers} href={OPEN.tftPlayers ? riotLink("tft", x) : undefined} />)}
               </GameGroup>
             )}
             {otherPlatforms.length > 0 && (

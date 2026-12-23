@@ -10,10 +10,8 @@ export const OPEN = {
   tft: false,
   /** TFT player profiles and game analysis (tft-league-v1, tft-match-v1): written 11/12. */
   tftPlayers: true,
-  /** Warcraft Logs key: WoW builds of the best players. Open as soon as the server has the key (WCL_CLIENT_ID + WCL_CLIENT_SECRET). Server side only. */
-  get warcraftlogs(): boolean {
-    return Boolean(process.env.WCL_CLIENT_ID && process.env.WCL_CLIENT_SECRET);
-  },
+  /** Warcraft Logs key: WoW builds of the best players. */
+  warcraftlogs: false,
   /** Blizzard key: WoW loot and PvP (ladder, PvP tier list, PvP guides). */
   blizzard: true,
   /** Data readable for WoW Forever (Blizzard does not publish it yet): Forever meta and guides. */

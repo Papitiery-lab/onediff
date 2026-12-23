@@ -6,8 +6,7 @@
  *
  * Martin's rules (23/12): a ban is a player's own and only takes the civilization from the OPPONENT (the one who banned
  * may still play it); a civilization picked by one side in a game is no longer free for the other in that game (so picks
- * are made in turn, not in secret); a side never picks again a civilization it already played in the series, in 1v1 and
- * in teams (in a long team series the oldest games' civilizations come back when the pool runs short).
+ * are made in turn, not in secret); in 1v1 a player never picks again a civilization they already played in the series.
  *
  * Teams (2v2, 3v3, Martin 22/12): each side is a team drafted by its captain. Per game a team picks one civ more than it
  * has players, the other team snipes one, and the team plays the rest (one civ per player).
@@ -149,29 +148,13 @@ export const availableMaps = (s: DraftState) => s.mapPool.filter((m) => !s.mapBa
 /** Civilizations a side may still ban: any it has not banned itself (both players may ban the same one). */
 export const availableBans = (s: DraftState, side: Side) => s.civPool.filter((c) => !s.civBans[side].includes(c));
 /**
- * Civilizations a side may not pick again because it already played them in the series, won or lost (Martin 23/12: the
- * same rule in 1v1 and in teams). A long team series would empty the pool (3 civs a game over a BO9), so when too few
- * civilizations would be left for a full round of picks, the oldest games' civilizations are free again, one game at a
- * time. Counted on the worst case (every ban against this side, the other side picking first), so the answer does not
- * move while a game is being picked.
- */
-export function lockedCivs(s: Pick<DraftState, "civPool" | "civBans" | "teamSize"> & { games: Pick<Game, "civs" | "lineups" | "winner">[] }, side: Side): Set<string> {
-  const need = pickCount(s);
-  const banned = new Set(s.civBans[other(side)]);
-  const past = s.games.filter((g) => g.winner !== null).map((g) => lineup(g, side));
-  for (let from = 0; from <= past.length; from++) {
-    const locked = new Set(past.slice(from).flat());
-    const free = s.civPool.filter((c) => !banned.has(c) && !locked.has(c)).length;
-    if (free - need >= need) return locked;
-  }
-  return new Set();
-}
-/**
- * Civilizations a side may pick for a game: not banned by the OPPONENT, not picked by either side in that game, and not
- * one this side already played in the series (see lockedCivs).
+ * Civilizations a side may pick for a game: not banned by the OPPONENT, not picked by either side in that game, and in
+ * 1v1 not one this side already played in the series, won or lost. Teams may play a civ again (3 civs a game over a BO9
+ * would empty the pool).
  */
 export function availablePicks(s: DraftState, side: Side, game = s.games.findIndex((g) => g.winner === null)): string[] {
-  const taken = new Set([...s.civBans[other(side)], ...(s.games[game] ? [...picked(s.games[game], 0), ...picked(s.games[game], 1)] : []), ...lockedCivs(s, side)]);
+  const taken = new Set([...s.civBans[other(side)], ...(s.games[game] ? [...picked(s.games[game], 0), ...picked(s.games[game], 1)] : [])]);
+  if (teamSizeOf(s) === 1) for (const g of s.games) if (g.winner !== null) for (const c of lineup(g, side)) taken.add(c);
   return s.civPool.filter((c) => !taken.has(c));
 }
 

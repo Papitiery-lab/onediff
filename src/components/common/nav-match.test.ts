@@ -65,9 +65,7 @@ describe("Menus lot (audit 23/12)", () => {
   const links = (label: string) => AOE4_NAV.tabs.find((t) => t.label === label)?.links ?? [];
   it("keeps Learn at six entries at most and Me at five", () => {
     expect(links("learn").length).toBeLessThanOrEqual(6);
-    // Six since "Mes tournois" (asked by Martin, 23/12).
-    expect(links("myProfile").length).toBeLessThanOrEqual(6);
-    expect(links("myProfile").at(-1)?.label).toBe("myTournaments");
+    expect(links("myProfile").length).toBeLessThanOrEqual(5);
   });
   it("keeps every moved or merged address under a tab and a line", () => {
     const line = (path: string, tabLabel: string) => activeLink(activeTab(AOE4_NAV, path, none)?.label === tabLabel ? activeTab(AOE4_NAV, path, none) : undefined, path)?.label;
@@ -97,10 +95,10 @@ describe("Menus lot (audit 23/12)", () => {
 
 describe("WoW Forever navigation (lot 60)", () => {
   const f = (path: string) => activeTab(WOW_FOREVER_NAV, path, none)?.label;
-  it("puts the armory in the place of My profile, and the auction house under Tools", () => {
-    expect(WOW_FOREVER_NAV.tabs.some((x) => x.label === "myProfile")).toBe(false);
-    for (const p of ["/wow/forever/personnage", "/wow/forever/guilde", "/wow/forever/guilde/eu/x", "/wow/forever/eu/realm/name"]) expect(f(p)).toBe("wowArmory");
-    expect(f("/wow/forever/hotel-des-ventes")).toBe("tools");
+  it("keeps the armory under Tools and Me for the player's own page", () => {
+    expect(f("/wow/forever/moi")).toBe("myProfile");
+    for (const p of ["/wow/forever/personnage", "/wow/forever/guilde", "/wow/forever/guilde/eu/x", "/wow/forever/eu/realm/name", "/wow/forever/outils"]) expect(f(p)).toBe("tools");
+    expect(activeLink(activeTab(WOW_FOREVER_NAV, "/wow/forever/eu/r/n", none), "/wow/forever/eu/r/n")?.label).toBe("wowArmory");
   });
   it("orders PvE then PvP in Learn and Meta", () => {
     const labels = (tab: string) => WOW_FOREVER_NAV.tabs.find((t) => t.label === tab)?.links?.map((l) => l.label);

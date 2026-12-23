@@ -208,7 +208,7 @@ async function Content({ search }: { search: Promise<{ tri?: string; jeu?: strin
   const by: Ranking = "points";
   const vue = sp.vue === "classement" || sp.vue === "mes" ? sp.vue : "matchs";
   const game = isPredGame(sp.jeu) && sp.jeu !== "cs2" && !isPausedGame(sp.jeu) ? sp.jeu : null;
-  const games = game ? [game] : PRED_GAMES.filter((g) => g !== "cs2" && g !== "valorant" && !isPausedGame(g) && (!isCalendarGame(g) || pandaEnabled()));
+  const games = game ? [game] : PRED_GAMES.filter((g) => g !== "cs2" && g !== "valorant" && !isPausedGame(g));
   const topOf = (voted: boolean) => (
     <>
       <HowItWorks voted={voted}>
@@ -246,6 +246,7 @@ async function Content({ search }: { search: Promise<{ tri?: string; jeu?: strin
               <>
                 <GameTile game={g} className="size-6 rounded-md" />
                 <span className="sr-only">{GAME_NAME[g]}</span>
+                {isCalendarGame(g) && !pandaEnabled() && <span>{t("soon")}</span>}
               </>
             ) : (
               t("allGames")
