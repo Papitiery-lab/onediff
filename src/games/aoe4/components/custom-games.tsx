@@ -4,7 +4,8 @@ import { intlLocale, type Lang } from "@/i18n/format";
 import { civLabel, formatTime } from "@/games/aoe4/aoe4world/labels";
 import { gameMap } from "@/games/aoe4/maps/all-maps";
 import { cn } from "@/lib/utils";
-import type { CustomGame, CustomPlayer } from "@/games/aoe4/relic/custom-games";
+import { getLocale, getTranslations } from "next-intl/server";
+import { customRecord, type CustomGame, type CustomPlayer, type RecordLine } from "@/games/aoe4/relic/custom-games";
 
 const mapLabel = (g: CustomGame, lang: Lang) => {
   const m = gameMap(g.map);
@@ -83,5 +84,81 @@ export function CustomGameLine({ game, id, lang, labels }: { game: CustomGame; i
         <span className="sm:block">{date.toLocaleTimeString(intlLocale(lang), { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Paris" })} · {formatTime(game.duration, lang)}</span>
       </span>
     </div>
+  );
+}
+
+/** Lines of a record shown per list; the rest are games played once or twice that would only lengthen the block. */
+const RECORD_LINES = 6;
+
+function RecordList({ title, lines, score }: { title: string; lines: { line: RecordLine; label: React.ReactNode }[]; score: (l: RecordLine) => string }) {
+  if (lines.length === 0) return null;
+  return (
+    <div className="min-w-0">
+      <p className="pb-1 text-xs text-muted-foreground">{title}</p>
+      <ul className="space-y-1">
+        {lines.slice(0, RECORD_LINES).map(({ line, label }) => (
+          <li key={line.key} className="flex items-center justify-between gap-3">
+            <span className="flex min-w-0 items-center gap-1.5">{label}</span>
+            <span className="shrink-0 tabular-nums">{score(line)}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/**
+ * Wins and losses over the custom games on record, under the "Custom" choice of a history (Martin 23/12): in total,
+ * by opponent, by civilization played and by map. It says how many games it covers: the game's service only gives the
+ * last ten or so, so the record grows from the day they started being kept.
+ */
+export async function CustomRecordCard({ played }: { played: { game: CustomGame; account: number }[] }) {
+  const record = customRecord(played);
+  if (record.games === 0) return null;
+  const [t, lang] = await Promise.all([getTranslations("Aoe4GamesList"), getLocale() as Promise<Lang>]);
+  const score = (l: { games: number; wins: number }) => t("recordScore", { wins: l.wins, losses: l.games - l.wins });
+  return (
+    <section data-motion="1" aria-label={t("recordTitle")} className="space-y-3 border border-border bg-card/60 p-3 text-sm">
+      <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+        <span className="font-medium">{t("recordTitle")}</span>
+        <span className="font-pixel text-base tabular-nums">{score(record)}</span>
+        <span className="text-xs text-muted-foreground">{t("recordCount", { n: record.games })}</span>
+      </p>
+      <div className="grid gap-x-6 gap-y-3 sm:grid-cols-3">
+        <RecordList
+          title={t("recordOpponents")}
+          score={score}
+          lines={record.opponents.map((o) => ({
+            line: o,
+            label: (
+              <Link href={`/aoe4/joueurs/${o.profileId}`} className="truncate hover:text-brand-text hover:underline">
+                {o.name}
+              </Link>
+            ),
+          }))}
+        />
+        <RecordList
+          title={t("recordCivs")}
+          score={score}
+          lines={record.civs.map((c) => ({
+            line: c,
+            label: (
+              <>
+                <img src={`/aoe4/flags/${c.key}.png`} alt="" width={36} height={20} className="h-4 w-auto shrink-0" />
+                <span className="truncate">{civLabel(c.key, lang)}</span>
+              </>
+            ),
+          }))}
+        />
+        <RecordList
+          title={t("recordMaps")}
+          score={score}
+          lines={record.maps.map((m) => {
+            const known = gameMap(m.map);
+            return { line: m, label: <span className="truncate">{known ? (lang === "en" ? known.en : known.fr) : m.name}</span> };
+          })}
+        />
+      </div>
+    </section>
   );
 }
