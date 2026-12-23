@@ -196,3 +196,26 @@ export async function getVillagerBuildings(civ: string, lang: "fr" | "en" = "fr"
   }
   return out.sort((a, b) => Number(a.landmark) - Number(b.landmark) || a.group - b.group || a.minAge - b.minAge || a.name.localeCompare(b.name));
 }
+
+/** A picture a build author can drop into a step (Martin, 23/12): its name in the page's language and its path under data.aoe4world's images. */
+export type BuildIcon = { name: string; path: string; group: "units" | "buildings" | "technologies" };
+
+/** Units, buildings and technologies of `civ` (data code, e.g. "en"), each name once. One small cached list per civilization and language. */
+export async function getBuildIcons(civ: string, lang: "fr" | "en" = "fr"): Promise<BuildIcon[]> {
+  "use cache: remote";
+  cacheLife("days");
+  const fr = lang === "fr" ? await getFrench().catch(() => null) : null;
+  const out: BuildIcon[] = [];
+  for (const [kind, group] of [["unites", "units"], ["batiments", "buildings"], ["technologies", "technologies"]] as const) {
+    const names = fr?.[KINDS[kind].file] ?? {};
+    const seen = new Set<string>();
+    for (const r of await raw(kind)) {
+      const path = r.icon?.split("/images/")[1];
+      const name = (names[r.id]?.name ?? r.name).replace(/[{}]/g, "").trim();
+      if (!r.civs.includes(civ) || !path || !name || seen.has(name)) continue;
+      seen.add(name);
+      out.push({ name, path, group });
+    }
+  }
+  return out.sort((a, b) => a.group.localeCompare(b.group) || a.name.localeCompare(b.name, lang));
+}

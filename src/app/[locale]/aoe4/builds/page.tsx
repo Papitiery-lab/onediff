@@ -23,12 +23,17 @@ export const generateMetadata = () => seoPage("builds", "/aoe4/builds");
 
 const VISIBLE = 12;
 
-type Search = { civ?: string; style?: string; auteur?: string };
+type Search = { civ?: string; style?: string; auteur?: string; tri?: string };
+// The three orders aoe4guides offers (Martin, 23/12): ours first by default, then the most opened, then the newest.
+const SORTS = ["recommandes", "vus", "recents"] as const;
+type Sort = (typeof SORTS)[number];
+const isSort = (v: unknown): v is Sort => (SORTS as readonly string[]).includes(v as string);
 
 const authorOf = (b: BuildOrder) => (b.creatorName ?? b.author ?? "").trim();
 
-function href(civ: CivCode | undefined, styles: StyleId[], author?: string) {
+function href(civ: CivCode | undefined, styles: StyleId[], author?: string, sort: Sort = "recommandes") {
   const q = new URLSearchParams();
+  if (sort !== "recommandes") q.set("tri", sort);
   if (civ) q.set("civ", civ);
   if (styles.length) q.set("style", styles.join(","));
   if (author) q.set("auteur", author);
@@ -88,7 +93,11 @@ async function Builds({ searchParams }: { searchParams: Promise<Search> }) {
   const authors = [...authorCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 16);
   const author = sp.auteur && authorCounts.has(sp.auteur) ? sp.auteur : undefined;
   const byStyle = styles.length ? all.filter((b) => styles.includes(buildStyle(b))) : all;
-  const builds = author ? byStyle.filter((b) => authorOf(b) === author) : byStyle;
+  const sort = isSort(sp.tri) ? sp.tri : "recommandes";
+  const filtered = author ? byStyle.filter((b) => authorOf(b) === author) : byStyle;
+  const builds = sort === "vus" ? [...filtered].sort((a, b) => b.views - a.views)
+    : sort === "recents" ? [...filtered].sort((a, b) => (b.timeCreated?._seconds ?? 0) - (a.timeCreated?._seconds ?? 0))
+    : filtered;
   const counts = new Map<StyleId, number>();
   for (const b of all) counts.set(buildStyle(b), (counts.get(buildStyle(b)) ?? 0) + 1);
   const civs = (Object.keys(CIVS) as CivCode[]).sort((a, b) => civCodeLabel(a, lang).localeCompare(civCodeLabel(b, lang), lang));
@@ -112,8 +121,8 @@ async function Builds({ searchParams }: { searchParams: Promise<Search> }) {
       />
       <CivPicker
         label={tr("civilization")}
-        all={{ label: "Toutes", href: href(undefined, styles, author), active: !civ }}
-        choices={civs.map((c) => ({ key: c, slug: CIVS[c].slug, label: civCodeLabel(c, lang), href: href(c, styles, author), active: civ === c }))}
+        all={{ label: "Toutes", href: href(undefined, styles, author, sort), active: !civ }}
+        choices={civs.map((c) => ({ key: c, slug: CIVS[c].slug, label: civCodeLabel(c, lang), href: href(c, styles, author, sort), active: civ === c }))}
       />
 
       <nav aria-label={tr("style")} className="flex flex-wrap gap-1.5">
@@ -123,7 +132,7 @@ async function Builds({ searchParams }: { searchParams: Promise<Search> }) {
           return (
             <Link
               key={s.id}
-              href={href(civ, toggle(styles, s.id), author)}
+              href={href(civ, toggle(styles, s.id), author, sort)}
               rel="nofollow"
               aria-pressed={on}
               className={cn(
@@ -144,7 +153,7 @@ async function Builds({ searchParams }: { searchParams: Promise<Search> }) {
         <nav aria-label={t("author")} className="flex flex-wrap items-center gap-1.5">
           <span className="mr-1 text-sm text-muted-foreground">{t("author")}</span>
           <Link
-            href={href(civ, styles)}
+            href={href(civ, styles, undefined, sort)}
             rel="nofollow"
             aria-current={!author ? "page" : undefined}
             className={cn("inline-flex h-8 items-center rounded-lg border px-3 text-sm transition-colors", !author ? "border-info bg-info/10" : "border-border text-muted-foreground hover:text-foreground")}
@@ -154,7 +163,7 @@ async function Builds({ searchParams }: { searchParams: Promise<Search> }) {
           {authors.map(([name, n]) => (
             <Link
               key={name}
-              href={href(civ, styles, name)}
+              href={href(civ, styles, name, sort)}
               rel="nofollow"
               aria-current={author === name ? "page" : undefined}
               className={cn("inline-flex h-8 items-center gap-1.5 rounded-lg border px-3 text-sm transition-colors", author === name ? "border-info bg-info/10" : "border-border text-muted-foreground hover:text-foreground")}
@@ -165,6 +174,21 @@ async function Builds({ searchParams }: { searchParams: Promise<Search> }) {
           ))}
         </nav>
       )}
+
+      <nav aria-label={tr("sort")} className="flex flex-wrap items-center gap-1.5">
+        <span className="mr-1 text-sm text-muted-foreground">{tr("sort")}</span>
+        {SORTS.map((x) => (
+          <Link
+            key={x}
+            href={href(civ, styles, author, x)}
+            rel="nofollow"
+            aria-current={sort === x ? "page" : undefined}
+            className={cn("inline-flex h-8 items-center rounded-lg border px-3 text-sm transition-colors", sort === x ? "border-info bg-info/10" : "border-border text-muted-foreground hover:text-foreground")}
+          >
+            {tr(`sorts.${x}`)}
+          </Link>
+        ))}
+      </nav>
 
       {builds.length === 0 ? (
         <p className="text-muted-foreground">

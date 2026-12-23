@@ -213,6 +213,15 @@ export const SCHEMA = [
     updated_at timestamptz NOT NULL DEFAULT now()
   )`,
   `CREATE INDEX IF NOT EXISTS user_builds_owner ON user_builds(user_id, updated_at DESC)`,
+  // Favourite builds of a player (aoe4guides ids, 1DIFF video builds, editor builds), with the civ and title shown in the list.
+  `CREATE TABLE IF NOT EXISTS build_favorites (
+    user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    build_id text NOT NULL,
+    civ text NOT NULL,
+    title text NOT NULL,
+    created_at timestamptz NOT NULL DEFAULT now(),
+    PRIMARY KEY (user_id, build_id)
+  )`,
   // AoE IV tournaments: the organizer's settings, the entrants and the scores entered as JSON; the tree is computed from them.
   // A draft room opened for a match carries the tournament and the match, so its final score fills the tree.
   `CREATE TABLE IF NOT EXISTS tournaments (

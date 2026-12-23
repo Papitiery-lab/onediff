@@ -15,7 +15,8 @@
     "civMatch": "Quelle civ pour moi ? AoE IV",
     "paths": "Parcours par niveau AoE IV",
     "buildEditor": "Éditeur de builds AoE IV",
-    "tournament": "Créateur de tournoi AoE IV : arbres, poules, rondes suisses"
+    "tournament": "Créateur de tournoi AoE IV : arbres, poules, rondes suisses",
+    "buildFavorites": "Mes builds favoris AoE IV"
   },
   "Aoe4MyStats": {
     "loading": "Chargement…"
@@ -516,7 +517,17 @@
     "fromVideo": "Build relevé par 1DIFF dans la vidéo de {creator}.",
     "localSteps": "Les étapes reprennent ce que dit et montre la vidéo : heures de partie et villageois relevés à l'écran. Une case vide : la vidéo ne donne pas ce chiffre.",
     "madeOn1diff": "Build écrit sur 1DIFF par son auteur.",
-    "editBuild": "Modifier"
+    "editBuild": "Modifier",
+    "favAdd": "Favori",
+    "favRemove": "Dans tes favoris",
+    "favSignin": "Connecte-toi pour garder ce build",
+    "favLimit": "Tu as atteint 100 favoris.",
+    "favError": "Impossible pour l'instant, réessaie.",
+    "remix": "Copier pour modifier",
+    "remixOf": "D'après le build",
+    "economy": "Villageois par ressource",
+    "send": "Envoyer",
+    "sendCopied": "Lien copié : ouvre-le sur ton téléphone."
   },
   "Aoe4BuildsPage": {
     "feudal": "Féodal",
@@ -533,7 +544,13 @@
     "communityBuildOrdersByCivilization": "Les build orders de la communauté, par civilisation et par style de jeu.",
     "loadingBuilds": "Chargement des builds…",
     "by": "par {author}",
-    "writeMine": "Écrire mon build"
+    "writeMine": "Écrire mon build",
+    "sort": "Trier",
+    "sorts": {
+      "recommandes": "Recommandés",
+      "vus": "Les plus vus",
+      "recents": "Nouveautés"
+    }
   },
   "Aoe4Progress": {
     "pickGroup": {
@@ -1223,7 +1240,7 @@
     "statistics": "Statistiques",
     "myAccounts": "Mes comptes",
     "learnAll": "Tout apprendre",
-    "learnAllDesc": "Patchs, parcours, builds, encyclopédie…",
+    "learnAllDesc": "Patchs, parcours, vidéos, encyclopédie…",
     "allTools": "Tous les outils",
     "techTree": "Arbre des technologies",
     "teams": "Compositions",
@@ -1375,7 +1392,10 @@
     "badges": "Badges",
     "badgesDesc": "Tous mes badges et titres",
     "tournament": "Tournois",
-    "tournamentDesc": "Arbres, poules et rondes suisses"
+    "tournamentDesc": "Arbres, poules et rondes suisses",
+    "buildsAll": "Tous les builds",
+    "buildFavorites": "Mes favoris",
+    "buildFavoritesDesc": "Les builds que tu as gardés"
   },
   "Lol": {
     "hubSignIn": "Connecte-toi pour retrouver ton profil et tes parties.",
@@ -6212,7 +6232,7 @@
   },
   "Aoe4BuildEditor": {
     "title": "Éditeur de builds",
-    "lead": "Écris ton propre build order, étape par étape : heure, villageois, répartition, quoi faire. Il s'ouvre ensuite comme n'importe quel build, avec le minuteur, il passe en tête des builds de l'overlay quand tu joues cette civilisation, et tu le partages par son lien.",
+    "lead": "Écris ton build order ligne par ligne : heure, villageois, répartition, quoi faire. Ajoute des images du jeu, importe un build ou pars d'un build existant. Il s'ouvre ensuite comme n'importe quel build, avec le minuteur, il passe en tête des builds de l'overlay quand tu joues cette civilisation, et tu le partages par son lien.",
     "mine": "Mes builds",
     "newBuild": "Nouveau build",
     "edit": "Modifier",
@@ -6226,7 +6246,6 @@
     "video": "Vidéo YouTube (facultatif)",
     "videoHint": "Un lien youtube.com ou youtu.be : la vidéo s'affiche sur la page du build.",
     "steps": "Étapes",
-    "age": "Âge",
     "time": "Heure",
     "villagers": "Vill.",
     "food": "Nourr.",
@@ -6251,7 +6270,29 @@
     "errorBusy": "Trop d'enregistrements d'un coup, réessaie dans une minute.",
     "errorNotFound": "Ce build n'existe plus.",
     "stepN": "Étape {n}",
-    "localDraft": "Ton brouillon reste sur cet appareil en attendant."
+    "localDraft": "Ton brouillon reste sur cet appareil en attendant.",
+    "addBelow": "Ajouter une étape en dessous",
+    "more": "Autres actions",
+    "nextAge": "Âge suivant à partir d'ici",
+    "prevAge": "Âge précédent à partir d'ici",
+    "icons": "Images du jeu",
+    "iconsSearch": "Chercher une image…",
+    "iconsPickCiv": "Choisis d'abord la civilisation du build.",
+    "iconsNone": "Aucune image trouvée.",
+    "iconsUnits": "Unités",
+    "iconsBuildings": "Bâtiments",
+    "iconsTechnologies": "Technologies",
+    "iconsLoading": "Chargement…",
+    "import": "Importer",
+    "importFile": "Un fichier .json ou .bo (export d'un overlay ou d'aoe4guides)",
+    "importPaste": "Ou colle le contenu du fichier",
+    "importPasteGo": "Lire ce texte",
+    "importBad": "Ce fichier n'est pas un build que l'éditeur sait lire.",
+    "importReplace": "Remplacer le build en cours par celui importé ?",
+    "export": "Exporter (.bo)",
+    "keys": "Au clavier : Entrée passe au champ suivant, Alt+Entrée ajoute une étape en dessous, Alt+Maj+Entrée la duplique, Alt+↑ et Alt+↓ la déplacent.",
+    "copyOf": "Copie de « {title} » : la source sera citée sur la page de ton build.",
+    "copySuffix": "(copie)"
   },
   "Aoe4Tourney": {
     "title": "Créateur de tournoi",
@@ -6391,5 +6432,18 @@
       "toPlay": "Matchs à jouer : {n}",
       "waiting": "En attente des prochains matchs."
     }
+  },
+  "Aoe4BuildFavorites": {
+    "title": "Mes builds favoris",
+    "lead": "Un cœur sur un build le range ici. Quand tu joues une civilisation, ses favoris passent en tête des builds de l'overlay.",
+    "signin": "Connecte-toi pour garder des builds en favoris.",
+    "signinLink": "Se connecter",
+    "none": "Aucun favori pour l'instant. Ouvre un build et touche le cœur.",
+    "remove": "Retirer {title} des favoris",
+    "importTitle": "Ramener des favoris d'ailleurs",
+    "importHint": "Colle les liens de tes builds aoe4guides.com ou 1DIFF, un par ligne ({max} à la fois).",
+    "importGo": "Ajouter à mes favoris",
+    "imported": "{added, plural, =0 {Aucun build ajouté} one {# build ajouté} other {# builds ajoutés}} sur {read, plural, =0 {aucun lien lu} one {# lien lu} other {# liens lus}}.",
+    "tooMany": "Trop d'imports d'un coup, réessaie dans une heure."
   }
 }

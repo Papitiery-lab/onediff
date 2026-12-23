@@ -10,31 +10,50 @@ import { buildStyle, styleLabel } from "@/games/aoe4/aoe4guides/styles";
 import { ageName } from "@/games/aoe4/data/catalog";
 import { BuildEditor, type BuildEditorLabels } from "@/games/aoe4/components/build-editor";
 import { CivFlag } from "@/games/aoe4/components/civ-flag";
-import { myDraft, myUserBuilds, STRATEGIES } from "@/games/aoe4/builds/user-builds";
+import { isUserBuildId, myDraft, myUserBuilds, publicDraft, STRATEGIES, type BuildDraft } from "@/games/aoe4/builds/user-builds";
+import { anyBuild } from "@/games/aoe4/builds/any-build";
+import { buildIdFrom } from "@/games/aoe4/builds/favorites";
+import { draftFromBuild } from "@/games/aoe4/builds/import";
+import { getDb, hasDatabase } from "@/core/db";
 
 export const generateMetadata = pageTitle("buildEditor", { path: "/aoe4/builds/editeur" });
 
 const LABELS = [
-  "name", "civ", "pickCiv", "style", "noStyle", "description", "video", "videoHint", "steps", "age", "time", "villagers", "food", "wood", "gold", "stone",
-  "what", "whatPlaceholder", "addStep", "duplicate", "remove", "up", "down", "save", "saved", "view", "delete", "confirmDelete", "errorInvalid", "errorLimit",
-  "errorSignin", "errorBusy", "errorNotFound", "stepN", "localDraft",
+  "name", "civ", "pickCiv", "style", "noStyle", "description", "video", "videoHint", "steps", "time", "villagers", "food", "wood", "gold", "stone",
+  "what", "whatPlaceholder", "addStep", "addBelow", "duplicate", "remove", "up", "down", "more", "nextAge", "prevAge", "save", "saved", "view", "delete",
+  "confirmDelete", "errorInvalid", "errorLimit", "errorSignin", "errorBusy", "errorNotFound", "stepN", "localDraft", "icons", "iconsSearch", "iconsPickCiv",
+  "iconsNone", "iconsUnits", "iconsBuildings", "iconsTechnologies", "iconsLoading", "import", "importFile", "importPaste", "importPasteGo", "importBad",
+  "importReplace", "export", "keys", "copyOf",
 ] as const;
 
+/** The lines of a build to copy: a build of the editor keeps its pictures, any other gives its words. */
+async function copyOf(id: string, suffix: string): Promise<BuildDraft | null> {
+  const db = hasDatabase() ? await getDb().catch(() => null) : null;
+  const b = await anyBuild(db, id);
+  if (!b) return null;
+  const stored = db && isUserBuildId(id) ? await publicDraft(db, id).catch(() => null) : null;
+  const d = stored ?? draftFromBuild(b);
+  return { ...d, title: `${d.title} ${suffix}`.slice(0, 80), remixOf: { id, title: b.title, ...(b.author ? { author: b.author } : {}) } };
+}
+
 /** The editor (a new build, or one of the player's own with ?id=) and the player's builds. Read per request. */
-async function Editor({ searchParams }: { searchParams: Promise<{ id?: string }> }) {
+async function Editor({ searchParams }: { searchParams: Promise<{ id?: string; depuis?: string }> }) {
   await connection();
-  const [{ id }, locale, t, c] = await Promise.all([searchParams, getLocale(), getTranslations("Aoe4BuildEditor"), currentUser()]);
+  const [{ id, depuis }, locale, t, c] = await Promise.all([searchParams, getLocale(), getTranslations("Aoe4BuildEditor"), currentUser()]);
   const lang = locale === "en" ? "en" : "fr";
-  const [initial, mine] = c ? await Promise.all([id ? myDraft(c.db, c.user.id, id).catch(() => null) : null, myUserBuilds(c.db, c.user.id).catch(() => [])]) : [null, []];
+  const [own, mine] = c ? await Promise.all([id ? myDraft(c.db, c.user.id, id).catch(() => null) : null, myUserBuilds(c.db, c.user.id).catch(() => [])]) : [null, []];
+  // ?depuis= starts a new build from an existing one (a copy to change): its lines, and the build it comes from.
+  const from = !own && depuis && buildIdFrom(depuis) ? await copyOf(buildIdFrom(depuis)!, t("copySuffix")) : null;
+  const initial = own ?? from;
   const labels = Object.fromEntries(LABELS.map((k) => [k, t.raw(k) as string])) as BuildEditorLabels;
   const civs = (Object.keys(CIVS) as CivCode[]).map((code) => ({ code, label: civCodeLabel(code, lang) })).sort((a, b) => a.label.localeCompare(b.label, lang));
   // The editor's styles carry the names the builds page shows for them.
   const strategies = Object.fromEntries(STRATEGIES.map((x) => [x, styleLabel(buildStyle({ strategy: x }), lang)]));
-  const editing = initial && id ? id : null;
+  const editing = own && id ? id : null;
   return (
     <>
       <BuildEditor
-        key={editing ?? "new"}
+        key={editing ?? (from ? `from-${from.remixOf?.id}` : "new")}
         id={editing}
         initial={initial}
         civs={civs}
@@ -42,6 +61,7 @@ async function Editor({ searchParams }: { searchParams: Promise<{ id?: string }>
         strategies={strategies}
         labels={labels}
         signedIn={!!c}
+        lang={lang}
       />
       {c ? (
         <section className="space-y-2" aria-labelledby="my-builds">
@@ -69,7 +89,7 @@ async function Editor({ searchParams }: { searchParams: Promise<{ id?: string }>
 }
 
 /** AoE IV build editor (benchmark 22/12, Martin). */
-export default function BuildEditorPage({ searchParams }: { searchParams: Promise<{ id?: string }> }) {
+export default function BuildEditorPage({ searchParams }: { searchParams: Promise<{ id?: string; depuis?: string }> }) {
   const t = useTranslations("Aoe4BuildEditor");
   return (
     <section className="mx-auto max-w-3xl space-y-5">
