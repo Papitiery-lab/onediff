@@ -132,33 +132,3 @@ export function trainings(games: CustomGame[], a: number, b: number): Training {
   const latest = duels.map((game) => ({ game, won: game.players.find((p) => p.profileId === a)!.won }));
   return { games: latest.length, wins: latest.filter((x) => x.won).length, latest };
 }
-
-export type RecordLine = { key: string; /** Shown name (an opponent's alias, a map's name as the service gives it). */ name: string; games: number; wins: number };
-export type CustomRecord = { games: number; wins: number; opponents: (RecordLine & { profileId: number })[]; civs: RecordLine[]; maps: (RecordLine & { map: string | null })[] };
-
-/**
- * Wins and losses over custom games, each seen from the account that played it: in total, against each opponent, with
- * each civilization played and on each map. Lines sorted by games played, then by name. Kept apart from ranked figures.
- */
-export function customRecord(played: { game: CustomGame; account: number }[]): CustomRecord {
-  const out: CustomRecord = { games: 0, wins: 0, opponents: [], civs: [], maps: [] };
-  const add = <T extends RecordLine>(list: T[], line: T, won: boolean) => {
-    const at = list.find((l) => l.key === line.key) ?? (list.push(line), line);
-    at.games++;
-    if (won) at.wins++;
-  };
-  for (const { game, account } of played) {
-    const me = game.players.find((p) => p.profileId === account);
-    if (!me) continue;
-    out.games++;
-    if (me.won) out.wins++;
-    for (const p of game.players) if (p.team !== me.team) add(out.opponents, { key: String(p.profileId), name: p.name, profileId: p.profileId, games: 0, wins: 0 }, me.won);
-    if (me.civ) add(out.civs, { key: me.civ, name: me.civ, games: 0, wins: 0 }, me.won);
-    add(out.maps, { key: game.map ?? game.mapName, name: game.mapName, map: game.map, games: 0, wins: 0 }, me.won);
-  }
-  const order = (a: RecordLine, b: RecordLine) => b.games - a.games || a.name.localeCompare(b.name);
-  out.opponents.sort(order);
-  out.civs.sort(order);
-  out.maps.sort(order);
-  return out;
-}

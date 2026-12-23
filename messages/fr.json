@@ -6543,12 +6543,6 @@
     "customTag": "Personnalisée",
     "none": "Aucune partie pour ce choix.",
     "customNote": "Les parties personnalisées ne comptent ni dans les statistiques ni dans le classement. Elles sont enregistrées depuis le 23 décembre, à chaque visite du profil.",
-    "customShort": "Perso",
-    "recordTitle": "Bilan des parties personnalisées",
-    "recordCount": "{n, plural, one {Sur # partie enregistrée} other {Sur # parties enregistrées}}",
-    "recordScore": "{wins} V · {losses} D",
-    "recordOpponents": "Par adversaire",
-    "recordCivs": "Par civilisation jouée",
-    "recordMaps": "Par carte"
+    "customShort": "Perso"
   }
 }

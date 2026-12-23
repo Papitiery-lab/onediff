@@ -2,7 +2,7 @@ import { deflateSync } from "node:zlib";
 import { PGlite } from "@electric-sql/pglite";
 import { describe, expect, it } from "vitest";
 import { migrate, type Db } from "@/core/db";
-import { customGames, customRecord, trainings, type CustomGame, type RelicHistory } from "./custom-games";
+import { customGames, trainings, type RelicHistory } from "./custom-games";
 import { listCustomGames, saveCustomGames } from "./store";
 
 const pack = (text: string) => deflateSync(Buffer.concat([Buffer.from([4, 0, 0, 0]), Buffer.from(text)])).toString("base64");
@@ -84,27 +84,5 @@ describe("saved custom games", () => {
     expect(mine[0].startedAt).toBe(1003);
     expect((await listCustomGames(db, 8708795)).length).toBe(3);
     expect(await listCustomGames(db, 1)).toEqual([]);
-  });
-});
-
-describe("custom games record", () => {
-  const game = (id: number, map: string | null, mine: string, won: boolean, foes: number[] = [2]): CustomGame => ({
-    id, startedAt: id, duration: 600, map, mapName: map ?? "Carte maison",
-    players: [{ profileId: 1, name: "moi", civ: mine, team: 0, won }, ...foes.map((f) => ({ profileId: f, name: `p${f}`, civ: "french", team: 1, won: !won }))],
-  });
-
-  it("counts wins and losses in total, by opponent, by civilization played and by map", () => {
-    const played = [game(1, "dry_arabia", "rus", true), game(2, "dry_arabia", "rus", false), game(3, null, "english", true, [3]), game(4, "gorge", "rus", true, [2, 3])].map((g) => ({ game: g, account: 1 }));
-    const r = customRecord(played);
-    expect([r.games, r.wins]).toEqual([4, 3]);
-    expect(r.opponents.map((o) => [o.profileId, o.games, o.wins])).toEqual([[2, 3, 2], [3, 2, 2]]);
-    expect(r.civs.map((c) => [c.key, c.games, c.wins])).toEqual([["rus", 3, 2], ["english", 1, 1]]);
-    expect(r.maps.map((m) => [m.key, m.games, m.wins])).toEqual([["dry_arabia", 2, 1], ["Carte maison", 1, 1], ["gorge", 1, 1]]);
-  });
-
-  it("reads each game from the account that played it and skips a game the account is not in", () => {
-    const g = game(1, "gorge", "rus", true);
-    expect(customRecord([{ game: g, account: 2 }])).toMatchObject({ games: 1, wins: 0, civs: [{ key: "french" }], opponents: [{ profileId: 1 }] });
-    expect(customRecord([{ game: g, account: 9 }]).games).toBe(0);
   });
 });

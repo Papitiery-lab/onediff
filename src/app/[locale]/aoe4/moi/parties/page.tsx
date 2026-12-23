@@ -5,7 +5,6 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { myProfiles } from "@/games/aoe4/my-profiles";
 import { getPlayer } from "@/games/aoe4/aoe4world/client";
-import { CustomRecordCard } from "@/games/aoe4/components/custom-games";
 import { HistoryFilters, HistoryRows } from "@/games/aoe4/components/history-list";
 import { filterParams, ladderCounts, readFilter } from "@/games/aoe4/history/filters";
 import { loadHistory } from "@/games/aoe4/history/load";
@@ -47,7 +46,6 @@ async function Games({ searchParams }: { searchParams: Promise<Search> }) {
         <AccountChips accounts={mine} current={only ?? "all"} href={(id) => withParams(PATH, keep, { compte: id ? String(id) : undefined, page: undefined })} />
         <HistoryFilters path={PATH} keep={{ compte: keep.compte }} filter={filter} counts={counts} custom={history.custom} />
       </div>
-      {filter.type === "custom" && <CustomRecordCard played={history.played} />}
       <Suspense fallback={<HistoryRows customOnly={filter.type === "custom"} rows={history.rows} digests={false} names={only ? undefined : nameOf} />}>
         <HistoryRows customOnly={filter.type === "custom"} rows={history.rows} names={only ? undefined : nameOf} />
       </Suspense>

@@ -39,14 +39,6 @@ export async function HistoryFilters({ path, keep = {}, filter, counts, custom }
 }
 
 /**
- * Rows that get their units and title. Several accounts and several ladders merge into one long list (up to 30 games of
- * each), and each digest not yet known is a 130 KB summary asked from aoe4world: only the top of the list reads them.
- */
-const DIGESTED = 30;
-/** Past this the rows show without their units; the reads go on and the next visit has them. */
-const DIGEST_WAIT_MS = 2000;
-
-/**
  * The rows of a history: ranked and quick games with their analysis link, custom games as plain lines. `digests` reads
  * each game's units and title (small, cached for days); without it the rows show at once, as a first paint.
  */
@@ -57,7 +49,7 @@ export async function HistoryRows({ rows, digests = true, names, initial = 10, c
     getTranslations("Aoe4Player"),
     getTranslations("Aoe4Game"),
     digests ? unitIconMap() : new Map<string, string>(),
-    Promise.all(rows.map((r, i) => (digests && r.kind === "game" && i < DIGESTED ? digestOrNull(r.account, r.game.game_id, DIGEST_WAIT_MS) : null))),
+    Promise.all(rows.map((r) => (digests && r.kind === "game" ? digestOrNull(r.account, r.game.game_id) : null))),
   ]);
   if (rows.length === 0)
     return (

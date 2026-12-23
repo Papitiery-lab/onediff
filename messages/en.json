@@ -6543,12 +6543,6 @@
     "customTag": "Custom",
     "none": "No game for this choice.",
     "customNote": "Custom games count neither in statistics nor in rankings. They are saved since 23 December, at each visit of the profile.",
-    "customShort": "Custom",
-    "recordTitle": "Custom games record",
-    "recordCount": "{n, plural, one {Over # recorded game} other {Over # recorded games}}",
-    "recordScore": "{wins} W · {losses} L",
-    "recordOpponents": "By opponent",
-    "recordCivs": "By civilization played",
-    "recordMaps": "By map"
+    "customShort": "Custom"
   }
 }
