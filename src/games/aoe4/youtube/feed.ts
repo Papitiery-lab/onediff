@@ -75,6 +75,8 @@ export const thumbUrl = (id: string) => `https://i.ytimg.com/vi/${id}/mqdefault.
  * When `n` cuts the list, a channel gets two places at most as long as other channels have something to show; a video
  * without a date (a feed read from the channel page) is placed by its rank in its own channel.
  */
+export const RECENT_DAYS = 45;
+
 export function latest(videos: Video[], n: number): Video[] {
   // An undated video (channel page not understood) is placed by its rank in its own channel, which YouTube gives newest
   // first: the 1st two days before the newest dated video, the 2nd four… A guess used to sort only, never shown, so a channel's newest video
@@ -91,8 +93,11 @@ export function latest(videos: Video[], n: number): Video[] {
       when.set(v, now - (r + 1) * 2 * 86_400_000);
     }
   }
-  const all = [...videos].sort((a, b) => (when.get(b) ?? 0) - (when.get(a) ?? 0));
-  if (n >= all.length) return all;
+  const sorted = [...videos].sort((a, b) => (when.get(b) ?? 0) - (when.get(a) ?? 0));
+  if (n >= sorted.length) return sorted;
+  // A cut list is "the latest releases": nothing older than RECENT_DAYS before the newest video, even to fill the row
+  // (Martin, 23/12: videos of January and April among the latest, pushed in by the two places per channel).
+  const all = sorted.filter((v) => (when.get(v) ?? 0) >= now - RECENT_DAYS * 86_400_000);
   const channels = new Set(all.map((v) => v.channel)).size;
   const cap = Math.max(2, Math.ceil(n / channels));
   const count = new Map<string, number>();

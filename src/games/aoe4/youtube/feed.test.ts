@@ -73,6 +73,17 @@ describe("isAoe4Video", () => {
 });
 
 describe("latest and mostViewed", () => {
+  it("keeps a cut list to recent videos, even with places left", () => {
+    const day = (n: number) => new Date(Date.UTC(2026, 11, 23) - n * 86_400_000).toISOString();
+    const v = (id: string, channel: string, age: number) => ({ id, title: id, channel, published: day(age) });
+    const list = [v("a1", "A", 0), v("a2", "A", 3), v("a3", "A", 5), v("old1", "B", 330), v("old2", "B", 260), v("c1", "C", 44)];
+    // B's videos of January and April no longer take the two places of their channel.
+    expect(latest(list, 4).map((x) => x.id)).toEqual(["a1", "a2", "a3", "c1"]);
+    expect(latest(list, 5).map((x) => x.id)).toEqual(["a1", "a2", "a3", "c1"]);
+    // The full list (nothing cut) keeps everything, newest first.
+    expect(latest(list, 100).map((x) => x.id)).toEqual(["a1", "a2", "a3", "c1", "old2", "old1"]);
+  });
+
   const vids = [
     { id: "a", title: "", channel: "", published: "2026-12-01T00:00:00Z", views: 10 },
     { id: "b", title: "", channel: "", published: "2026-12-04T00:00:00Z", views: 5 },

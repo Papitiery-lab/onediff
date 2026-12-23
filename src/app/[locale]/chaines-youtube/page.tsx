@@ -16,12 +16,14 @@ const TONE: Record<ChannelState, string> = {
   silent: "border-warning/50 bg-warning/10 text-foreground",
   "no-id": "border-border text-muted-foreground",
   "wrong-name": "border-border text-muted-foreground",
+  "off-topic": "border-border text-muted-foreground",
 };
-const LABEL: Record<ChannelState, "found" | "silent" | "noId" | "wrongName"> = {
+const LABEL: Record<ChannelState, "found" | "silent" | "noId" | "wrongName" | "offTopic"> = {
   ok: "found",
   silent: "silent",
   "no-id": "noId",
   "wrong-name": "wrongName",
+  "off-topic": "offTopic",
 };
 
 async function Row({ channel }: { channel: CreatorChannel }) {

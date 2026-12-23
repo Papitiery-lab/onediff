@@ -4260,7 +4260,8 @@
     "summary": "{found} chaînes actives sur {total}.",
     "lang": "{l, select, fr {Français} es {Espagnol} other {Anglais}}",
     "seeVideos": "Voir les vidéos",
-    "note": "Les vidéos sont triées automatiquement (compétition, replay, analyse, guide, méta, actualité) d’après leur titre. Les shorts et les réactions sont écartés."
+    "note": "Les vidéos sont triées automatiquement (compétition, replay, analyse, guide, méta, actualité) d’après leur titre. Les shorts et les réactions sont écartés.",
+    "offTopic": "Ne parle pas du jeu, écartée"
   },
   "GameVideos": {
     "title": "Vidéos",

@@ -4,7 +4,7 @@ import type { CreatorChannel } from "@/core/youtube/channel-feed";
  * LoL channels whose latest videos 1DIFF shows (public RSS feeds, no key). Channel ids read on each
  * channel's YouTube page on 2026-12-07. French channels come first, then the official and coaching ones.
  */
-export const LOL_CHANNELS: CreatorChannel[] = [
+const RAW: CreatorChannel[] = [
   { id: "UCU-l1ajszDLFd6lWyCs1_GA", name: "League of Legends France", lang: "fr" },
   { id: "UCSNDRe79IQ9zm_kJjyBEWNA", name: "Drututt", lang: "fr" },
   { id: "UCvqRdlKsE5Q8mf8YXbdIJLw", name: "LoL Esports", lang: "en", category: "competition" },
@@ -46,3 +46,10 @@ export const LOL_CHANNELS: CreatorChannel[] = [
   { id: "UCQHwykOqDhJbsGz8S5epMIg", name: "Chap", lang: "fr" },
   { id: "UCsv-MIc7OAGbl6PbOtSz_1A", name: "Hiro lol", lang: "fr" },
 ];
+
+/** LoL's own words: a followed channel none of whose recent uploads uses one is not shown (a wrong id or handle). */
+export const LOL_TOPIC =
+  "\\b(?:league of legends|lol|soloq|solo ?queue|jungle|junglers?|toplane|midlane|botlane|adc|support|unranked|emerald|diamond|master|challenger|grandmaster|lck|lec|lpl|lfl|worlds|msi|faker|runes?|patch|champions?|gank\\w*|smurf\\w*|elo|ranked|riot|rift|faille|laning|lane)\\b";
+
+export const LOL_CHANNELS: CreatorChannel[] = RAW.map((c) => ({ topic: LOL_TOPIC, ...c }));
+
