@@ -4260,8 +4260,7 @@
     "summary": "{found} active channels out of {total}.",
     "lang": "{l, select, fr {French} es {Spanish} other {English}}",
     "seeVideos": "See the videos",
-    "note": "Videos are sorted automatically (competition, replay, analysis, guide, meta, news) from their title. Shorts and reaction videos are left out.",
-    "offTopic": "Not about the game, left out"
+    "note": "Videos are sorted automatically (competition, replay, analysis, guide, meta, news) from their title. Shorts and reaction videos are left out."
   },
   "GameVideos": {
     "title": "Videos",

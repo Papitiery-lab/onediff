@@ -13,12 +13,6 @@ export interface CreatorChannel {
   lang: "fr" | "en" | "es";
   /** What the channel's name must contain once the handle is resolved (letters and digits only, any case). Defaults to `name`. A wrong handle then leaves the channel out instead of showing someone else's videos. */
   expect?: string;
-  /**
-   * Regex source: the game's own words. A channel none of whose recent uploads speaks of the game (title or description)
-   * is left out whole: a wrong id or handle then shows nothing instead of someone else's videos (23/12: a gymnastics club
-   * shown as the AoE IV tournament channel).
-   */
-  topic?: string;
   /** Regex source: only titles matching it are kept (channels that cover several games). */
   only?: string;
   /** Regex source: titles matching it are dropped. */
@@ -151,16 +145,6 @@ export const sameChannelName = (author: string, expected: string) => {
   return e.length <= 4 ? a.startsWith(e) : a.includes(e) || e.includes(a);
 };
 
-/**
- * Whether a channel's recent uploads speak of the game: at least two of them (one when it has fewer than five) name it in
- * the title or the description. Always true without a `topic`.
- */
-export function onTopic(videos: Pick<Video, "title" | "description">[], topic: string | undefined): boolean {
-  if (!topic || videos.length === 0) return true;
-  const re = new RegExp(topic, "i");
-  return videos.filter((v) => re.test(v.title) || re.test(v.description ?? "")).length >= (videos.length < 5 ? 1 : 2);
-}
-
 /** The channel's feed address id: the given one, or the one read from its handle. */
 async function resolveId(channel: CreatorChannel): Promise<string | null> {
   return channel.id ?? (channel.handle ? await handleId(channel.handle) : "");
@@ -198,7 +182,6 @@ async function channelVideos(channel: CreatorChannel): Promise<Video[]> {
     cacheLife(GONE);
     return [];
   }
-  if (!onTopic(videos, channel.topic)) return [];
   const only = channel.only ? new RegExp(channel.only, "i") : null;
   const skip = channel.skip ? new RegExp(channel.skip, "i") : null;
   return videos
@@ -223,7 +206,7 @@ async function channelVideos(channel: CreatorChannel): Promise<Video[]> {
 // What each channel last answered, in this process: when YouTube refuses a channel for a while its last known videos stay
 // on the page instead of the channel vanishing (Martin, 23/12). A few hundred short lists at most.
 const LAST_GOOD = new Map<string, Video[]>();
-const channelKey = (c: CreatorChannel) => `${c.id ?? `@${c.handle}`}|${c.only ?? ""}|${c.skip ?? ""}|${c.keep ?? ""}|${c.topic ? "t" : ""}`;
+const channelKey = (c: CreatorChannel) => `${c.id ?? `@${c.handle}`}|${c.only ?? ""}|${c.skip ?? ""}|${c.keep ?? ""}`;
 
 /** A channel's fresh list, or the last one it gave; a date read earlier is kept when the new read has none. */
 export function withLastGood(key: string, fresh: Video[], memory: Map<string, Video[]> = LAST_GOOD): Video[] {
@@ -248,7 +231,7 @@ export async function creatorVideos(channels: CreatorChannel[]): Promise<Video[]
   return [...byId.values()];
 }
 
-export type ChannelState = "ok" | "no-id" | "wrong-name" | "off-topic" | "silent";
+export type ChannelState = "ok" | "no-id" | "wrong-name" | "silent";
 export interface ChannelStatus {
   state: ChannelState;
   id?: string;
@@ -273,7 +256,6 @@ export async function inspectChannel(channel: CreatorChannel): Promise<ChannelSt
   if (feed.xml == null) return { state: "no-id", id, total: 0, kept: 0 };
   const all = parseFeed(feed.xml);
   if (!channel.id && all[0] && !sameChannelName(all[0].channel, channel.expect ?? channel.name)) return { state: "wrong-name", id, total: all.length, kept: 0 };
-  if (!onTopic(all, channel.topic)) return { state: "off-topic", id, total: all.length, kept: 0 };
   const kept = (await channelVideos(channel)).length;
   const lastUpload = all.map((v) => v.published ?? "").sort().at(-1) || undefined;
   return { state: all.length ? "ok" : "silent", id, total: all.length, kept, lastUpload };

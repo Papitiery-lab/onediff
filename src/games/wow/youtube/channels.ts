@@ -13,14 +13,8 @@ import type { CreatorChannel } from "@/core/youtube/channel-feed";
 const NOT_RETAIL = "classic|forever|\\bsod\\b|season of discovery|hardcore|\\bera\\b|\\bhc\\b|cataclysm|\\bmop\\b|mists of pandaria|wotlk|wrath|\\btbc\\b|burning crusade|anniversary|vanilla";
 const FOREVER = "wow forever|wowforever|\\bforever\\b";
 
-/** Other games WoW creators also play (23/12: Path of Exile and Dawn of War IV videos in the WoW lists). */
-const OTHER_GAME = "path of exile|\\bpoe ?2?\\b|mageblood|dawn of war|\\bdow ?(?:4|iv)\\b|diablo|hearthstone|overwatch";
-/** WoW's own words: a followed channel none of whose recent uploads uses one is not shown (a wrong id or handle). */
-export const WOW_TOPIC =
-  "\\b(?:wow|world of warcraft|warcraft|blizzard|midnight|mythic|mythique|m\\+|raids?|arena|arène|awc|mdi|shuffle|pvp|pve|dungeons?|donjons?|talents?|tier sets?|paladins?|shamans?|chamans?|mages?|warlocks?|démonistes?|rogues?|voleurs?|druids?|druides?|priests?|prêtres?|hunters?|chasseurs?|warriors?|guerriers?|monks?|moines?|evokers?|évocateurs?|death knights?|demon hunters?|forever|classic|azeroth|hyjal|ptr|great vault|saison \\d|season \\d)\\b";
-
-const retail = (c: CreatorChannel): CreatorChannel => ({ version: "retail", skip: `${NOT_RETAIL}|${OTHER_GAME}`, topic: WOW_TOPIC, ...c });
-const forever = (c: CreatorChannel): CreatorChannel => ({ version: "forever", only: FOREVER, skip: OTHER_GAME, topic: WOW_TOPIC, ...c });
+const retail = (c: CreatorChannel): CreatorChannel => ({ version: "retail", skip: NOT_RETAIL, ...c });
+const forever = (c: CreatorChannel): CreatorChannel => ({ version: "forever", only: FOREVER, ...c });
 
 export const WOW_CHANNELS: CreatorChannel[] = [
   // Retail, both modes or unspecified.
@@ -48,6 +42,7 @@ export const WOW_CHANNELS: CreatorChannel[] = [
   retail({ handle: "Dorki", name: "Dorki", lang: "en", groups: ["mplus"] }),
   retail({ handle: "Dratnos", name: "Dratnos", lang: "en", groups: ["mplus"] }),
   retail({ handle: "Naowh", name: "Naowh", lang: "en", groups: ["mplus"] }),
+  retail({ id: "UC7A8VmA5lkJXp6j48SsYXxA", name: "Growl", lang: "en", groups: ["mplus"] }),
   retail({ handle: "Yumytv", name: "Yumytv", lang: "en", groups: ["mplus"] }),
   retail({ handle: "Tettles", name: "Tettles", lang: "en", groups: ["mplus"] }),
   retail({ handle: "Jdotb", name: "Jdotb", lang: "en", groups: ["mplus"] }),
@@ -56,8 +51,10 @@ export const WOW_CHANNELS: CreatorChannel[] = [
   retail({ handle: "EchoEsports", name: "Echo Esports", lang: "en", groups: ["raid"], category: "competition", expect: "echo" }),
   retail({ id: "UCB1XBuXDQkOLEIvvYTh0SEg", name: "Ready Check Pull", lang: "en", groups: ["raid"] }),
   retail({ handle: "Hazelnuttygames", name: "Hazelnuttygames", lang: "en", groups: ["raid"] }),
+  retail({ handle: "Maximum", name: "Maximum", lang: "en", groups: ["raid"] }),
   retail({ id: "UCXJL3ST-O0J3nqzQyPJtpNg", name: "Preach Gaming", lang: "en", groups: ["raid", "mplus"] }),
   // Retail PvE, French.
+  retail({ handle: "Yuki", name: "Yuki", lang: "fr", groups: ["pvp", "mplus", "raid"] }),
   retail({ id: "UCjxfoYq1vAEGU7KD_C3I48g", name: "Mamytwink", lang: "fr", groups: ["mplus", "raid"] }),
   // WoW Forever: English only for now (no reliable French catalogue found). Only titles naming Forever are kept.
   forever({ handle: "Baltha", name: "Baltha", lang: "en", groups: ["pvp", "pve"] }),
