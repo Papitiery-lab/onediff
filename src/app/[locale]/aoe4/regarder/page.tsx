@@ -1,4 +1,5 @@
 import { mapName } from "@/games/aoe4/maps/maps";
+import { PageBand } from "@/components/common/page-band";
 import { VideosTabs } from "@/games/aoe4/components/videos-tabs";
 import { autoSeo } from "@/core/site/seo";
 import { LevelFilter } from "@/games/aoe4/components/level-filter";
@@ -164,7 +165,7 @@ export default async function WatchPage({ searchParams }: { searchParams: Promis
   return (
     <section className="space-y-5">
       <VideosTabs current="regarder" />
-      <h1 className="text-4xl font-semibold tracking-tight">{t("title")}</h1>
+      <PageBand tone="aoe4" title={t("title")} />
       <p className="max-w-2xl text-muted-foreground">{t("intro")}</p>
       <Suspense fallback={<p className="animate-pulse text-muted-foreground">{t("loading")}</p>}>
         <Games searchParams={searchParams} />

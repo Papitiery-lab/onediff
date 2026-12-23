@@ -1,4 +1,5 @@
 import { io } from "next/cache";
+import { PageBand } from "@/components/common/page-band";
 import { Suspense } from "react";
 import { Trophy } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -159,7 +160,7 @@ export default async function LolEsportPage() {
   const t = await getTranslations("LolEsport");
   return (
     <div className="space-y-8">
-      <h1 className="text-4xl font-semibold tracking-tight">{t("title")}</h1>
+      <PageBand tone="lol" title={t("title")} />
       <Suspense fallback={<div className="h-64 animate-pulse rounded-xl bg-muted/60" />}>
         <Content />
       </Suspense>

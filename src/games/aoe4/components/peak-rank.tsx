@@ -66,7 +66,7 @@ export function PeakRank({
         onClick={show}
         onBlur={hide}
         onKeyDown={(e) => e.key === "Escape" && hide()}
-        className="inline-flex cursor-help items-center rounded-md text-left underline decoration-dotted decoration-muted-foreground/60 underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-info"
+        className="-my-2.5 inline-flex cursor-help items-center rounded-md py-2.5 text-left underline decoration-dotted decoration-muted-foreground/60 underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-info"
       >
         {children}
       </button>
