@@ -198,11 +198,33 @@ export const QUALITY_COLOR: Record<string, string> = { POOR: "#9d9d9d", COMMON: 
 export async function getForeverItemClass(id: number, region = "eu"): Promise<number | null> {
   "use cache";
   try {
-    const it = await staticGet<{ item_class?: { id?: number } }>(`item/${id}`, "en_GB", region, "static-forever");
+    type R = { item_class?: { id?: number } };
+    // ~43% of the ids Forever lists are unknown to static-forever: retail's item of the same id stands in.
+    const it = (await staticGet<R>(`item/${id}`, "en_GB", region, "static-forever").catch(() => null)) ?? (await staticGet<R>(`item/${id}`, "en_GB", region).catch(() => null));
     const c = it?.item_class?.id;
     if (typeof c === "number") cacheLife("days");
     else cacheLife("hours");
     return typeof c === "number" ? c : null;
+  } catch {
+    cacheLife("minutes");
+    return null;
+  }
+}
+
+/** Name, quality and icon of a retail item (stand-in for the Forever items static-forever does not know). Null when unknown. */
+export async function getRetailItemLite(id: number, locale = "fr_FR", region = "eu"): Promise<{ name: string; quality: string; level: number | null; icon: string | null } | null> {
+  "use cache";
+  try {
+    const [it, media] = await Promise.all([
+      staticGet<{ name?: string; quality?: { type?: string }; level?: number }>(`item/${id}`, locale, region).catch(() => null),
+      staticGet<{ assets?: { key?: string; value?: string }[] }>(`media/item/${id}`, locale, region).catch(() => null),
+    ]);
+    if (!it?.name) {
+      cacheLife("hours");
+      return null;
+    }
+    cacheLife("days");
+    return { name: it.name, quality: it.quality?.type ?? "COMMON", level: it.level ?? null, icon: media?.assets?.find((a) => a.key === "icon")?.value ?? null };
   } catch {
     cacheLife("minutes");
     return null;

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { pvpUsage, withFloor } from "./pvp";
+import { offeredFloors, pvpUsage, withFloor } from "./pvp";
 
 const e = (rank: number, cls: string, spec: string) => ({ rank, name: `p${rank}`, realmSlug: "r", faction: rank % 2 ? "HORDE" : "ALLIANCE", rating: 2800 - rank, played: 100, won: 60, cls, spec });
 
@@ -27,5 +27,11 @@ describe("pvpUsage", () => {
     const f = withFloor({ players: 2, minRating: 2300, specs: u }, 2500);
     expect(f.specs.map((s) => s.spec)).toEqual(["Fire"]);
     expect(f.players).toBe(1);
+  });
+  it("offers only floors that cut the sample", () => {
+    const list = Array.from({ length: 60 }, (_, i) => ({ ...e(i + 1, "Mage", "Fire"), rating: 2500 + i * 10 }));
+    const specs = pvpUsage(list);
+    // sample from 2500 to 3090: nothing at or under 2500 is offered, and a floor must keep 20 players
+    expect(offeredFloors({ minRating: 2500, specs })).toEqual([2600, 2800]);
   });
 });
