@@ -9,7 +9,6 @@ import en from "../../../messages/en.json";
  * Exceptions: message namespaces that may still carry the word, each with its reason. The list is short on purpose.
  */
 const EXCEPTIONS: Record<string, string> = {
-  SoonGame: "pages CS2 et Valorant (jeux à venir) : à trancher par Martin, proposition dans /mnt/project-files/bientot-2312/liste.md (23/12)",
   Tft: "TFT est en pause (PAUSED_GAMES), masqué partout : inchangé, consigne du lot 64 (23/12)",
 };
 
