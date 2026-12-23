@@ -5583,7 +5583,21 @@
     "filterClass": "Filtrer par classe",
     "everyClass": "Toutes",
     "raidTier": "Tier list de raid",
-    "raidTierDesc": "Les spés rangées boss par boss, d'après les meilleurs parses."
+    "raidTierDesc": "Les spés rangées boss par boss, d'après les meilleurs parses.",
+    "classLead": "{n} conseils tirés de {videos} vidéos de créateurs, relus et résumés.",
+    "filterTopic": "Filtrer par sujet",
+    "everyTopic": "Tout",
+    "topic_leveling": "Niveau",
+    "topic_dungeon": "Donjons",
+    "topic_raid": "Raids",
+    "topic_pvp": "JcJ",
+    "topic_economy": "Or et métiers",
+    "levelStats": "{n} conseils tirés de {videos} vidéos de créateurs.",
+    "level_start": "Bien démarrer",
+    "level_questsDungeons": "Quêtes et donjons",
+    "level_gold": "Or et montures",
+    "levelByClass": "Monter ta classe",
+    "levelClassCount": "{n, plural, =0 {Pas encore de conseil} one {# conseil} other {# conseils}}"
   },
   "WowAh": {
     "title": "Hôtel des ventes WoW Forever",

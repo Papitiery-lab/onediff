@@ -5583,7 +5583,21 @@
     "filterClass": "Filter by class",
     "everyClass": "All",
     "raidTier": "Raid tier list",
-    "raidTierDesc": "Specs ranked boss by boss, from the best parses."
+    "raidTierDesc": "Specs ranked boss by boss, from the best parses.",
+    "classLead": "{n} tips taken from {videos} creator videos, checked and summarised.",
+    "filterTopic": "Filter by topic",
+    "everyTopic": "All",
+    "topic_leveling": "Leveling",
+    "topic_dungeon": "Dungeons",
+    "topic_raid": "Raids",
+    "topic_pvp": "PvP",
+    "topic_economy": "Gold and professions",
+    "levelStats": "{n} tips taken from {videos} creator videos.",
+    "level_start": "Getting started",
+    "level_questsDungeons": "Quests and dungeons",
+    "level_gold": "Gold and mounts",
+    "levelByClass": "Level your class",
+    "levelClassCount": "{n, plural, =0 {No tip yet} one {# tip} other {# tips}}"
   },
   "WowAh": {
     "title": "WoW Forever auction house",
