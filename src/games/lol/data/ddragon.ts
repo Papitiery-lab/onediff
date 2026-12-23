@@ -29,8 +29,6 @@ export async function getVersion(): Promise<string> {
 }
 
 /** "16.23.1" → "16.23", the patch number players use. */
-/** The patch number as players say it: Data Dragon and the match data still say "16.24", the game and Riot's notes say "26.24" (season 2026). Display only: stored keys keep the Data Dragon form. */
-export const patchLabel = (patch: string) => patch.replace(/^1(\d)\./, "2$1.");
 export const patchName = (version: string) => version.split(".").slice(0, 2).join(".");
 
 const img = (version: string, group: string, file: string) => `${DDRAGON}/cdn/${version}/img/${group}/${file}`;

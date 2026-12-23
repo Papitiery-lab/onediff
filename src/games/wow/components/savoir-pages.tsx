@@ -3,11 +3,10 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Link } from "@/i18n/navigation";
 import { CreatorEntry } from "@/core/knowledge/creator-entry";
-import { CLASSES, CLASS_SPECS, classFromSlug, classLabel, specLabel, classSlug, specFromSlug, specSlug } from "@/games/wow/classes";
+import { CLASSES, CLASS_SPECS, classFromSlug, classSlug, specFromSlug, specSlug } from "@/games/wow/classes";
 import { FOREVER_CLASSES, foreverIconSpec, foreverSpecName, foreverSpecs } from "@/games/wow/forever-classes";
 import { ClassIcon } from "@/games/wow/components/class-icon";
 import { CLASS_COLOR } from "@/games/wow/components/pvp-tiers";
-import { tipNotes } from "@/games/wow/components/forever-tips-groups";
 import { KINDS, loadSavoir, loadTopic, savoirCount, type SavoirEntry, type SavoirKind, type SavoirTopic, type SavoirVersion } from "@/games/wow/savoir";
 
 const base = (v: SavoirVersion) => (v === "forever" ? "/wow/forever/conseils" : "/wow/conseils");
@@ -62,11 +61,10 @@ export async function SavoirIndex({ version }: { version: SavoirVersion }) {
 }
 
 async function Entries({ rows, lang }: { rows: SavoirEntry[]; lang: "fr" | "en" }) {
-  const t = await getTranslations("WowAdvice");
   return (
     <ul className="grid gap-2.5 md:grid-cols-2">
       {rows.map((r, i) => (
-        <CreatorEntry key={`${r.v}-${i}`} e={{ kind: r.k, title: r.t, steps: r.s, text: lang === "en" ? r.e : r.f, video: r.v, uncertain: Boolean(r.u), test: Boolean(r.ptr), notes: tipNotes(r, lang, t, false) }} />
+        <CreatorEntry key={`${r.v}-${i}`} e={{ kind: r.k, title: r.t, steps: r.s, text: lang === "en" ? r.e : r.f, video: r.v, uncertain: Boolean(r.u), test: Boolean(r.ptr) }} />
       ))}
     </ul>
   );
@@ -166,10 +164,10 @@ export async function SavoirClass({ version, slug, spec, sujet }: { version: Sav
 }
 
 /** The tips of one topic (leveling, PvP, raids…) of a version: a class filter (icons, with counts), then the tips grouped by kind, class and spec named on each. */
-export async function SavoirTopicList({ version, topic, title, intro, searchParams, exclude, translatedOnly }: { version: SavoirVersion; topic: SavoirTopic; title: string; intro: string; searchParams?: Promise<Record<string, string | string[] | undefined>>; exclude?: (e: SavoirEntry) => boolean; translatedOnly?: boolean }) {
+export async function SavoirTopicList({ version, topic, title, intro, searchParams }: { version: SavoirVersion; topic: SavoirTopic; title: string; intro: string; searchParams?: Promise<Record<string, string | string[] | undefined>> }) {
   const [t, locale, sp] = await Promise.all([getTranslations("WowAdvice"), getLocale(), searchParams ?? Promise.resolve({} as Record<string, string | string[] | undefined>)]);
   const lang = locale === "en" ? "en" : "fr";
-  const all = (await loadTopic(version, topic)).filter((e) => !exclude?.(e) && !(translatedOnly && lang === "en" && !e.te));
+  const all = await loadTopic(version, topic);
   const classes = version === "forever" ? FOREVER_CLASSES : CLASSES;
   const want = typeof sp.classe === "string" ? sp.classe : "";
   const cls = classes.find((c) => classSlug(c) === want) ?? null;
@@ -208,7 +206,7 @@ export async function SavoirTopicList({ version, topic, title, intro, searchPara
           </h2>
           <ul className="grid gap-2.5 md:grid-cols-2">
             {list.slice(0, FIRST * 2).map((r, i) => (
-              <CreatorEntry key={`${r.v}-${i}`} e={{ kind: r.k, title: r.cls ? `${r.sp ? `${version === "forever" ? foreverSpecName(r.sp) : specLabel(r.sp, lang)} ` : ""}${classLabel(r.cls, lang)} · ${lang === "en" ? (r.te ?? r.t) : r.t}` : lang === "en" ? (r.te ?? r.t) : r.t, steps: lang === "en" ? (r.se ?? r.s) : r.s, text: lang === "en" ? r.e : r.f, video: r.v, uncertain: Boolean(r.u), test: Boolean(r.ptr), notes: version === "forever" ? tipNotes(r, lang, t, topic === "economy") : undefined }} />
+              <CreatorEntry key={`${r.v}-${i}`} e={{ kind: r.k, title: r.cls ? `${r.sp ? `${version === "forever" ? foreverSpecName(r.sp) : r.sp} ` : ""}${r.cls} · ${r.t}` : r.t, steps: r.s, text: lang === "en" ? r.e : r.f, video: r.v, uncertain: Boolean(r.u), test: Boolean(r.ptr) }} />
             ))}
           </ul>
           {list.length > FIRST * 2 && (
@@ -216,7 +214,7 @@ export async function SavoirTopicList({ version, topic, title, intro, searchPara
               <summary className="cursor-pointer text-sm font-medium text-brand-text hover:underline">{t("showMore", { n: list.length - FIRST * 2 })}</summary>
               <ul className="mt-2.5 grid gap-2.5 md:grid-cols-2">
                 {list.slice(FIRST * 2).map((r, i) => (
-                  <CreatorEntry key={`${r.v}-m${i}`} e={{ kind: r.k, title: r.cls ? `${r.sp ? `${version === "forever" ? foreverSpecName(r.sp) : specLabel(r.sp, lang)} ` : ""}${classLabel(r.cls, lang)} · ${lang === "en" ? (r.te ?? r.t) : r.t}` : lang === "en" ? (r.te ?? r.t) : r.t, steps: lang === "en" ? (r.se ?? r.s) : r.s, text: lang === "en" ? r.e : r.f, video: r.v, uncertain: Boolean(r.u), test: Boolean(r.ptr), notes: version === "forever" ? tipNotes(r, lang, t, topic === "economy") : undefined }} />
+                  <CreatorEntry key={`${r.v}-m${i}`} e={{ kind: r.k, title: r.cls ? `${r.sp ? `${version === "forever" ? foreverSpecName(r.sp) : r.sp} ` : ""}${r.cls} · ${r.t}` : r.t, steps: r.s, text: lang === "en" ? r.e : r.f, video: r.v, uncertain: Boolean(r.u), test: Boolean(r.ptr) }} />
                 ))}
               </ul>
             </details>

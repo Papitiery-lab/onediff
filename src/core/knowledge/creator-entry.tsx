@@ -9,8 +9,6 @@ export type CreatorEntryData = {
   video: string;
   uncertain?: boolean;
   test?: boolean;
-  /** Small reserve under the text (date of the video for prices, difficulty cuts…). */
-  notes?: string[];
 };
 
 /** One tip learned from a creator's video: title, steps, the short summary and a link to the video. Shared by the games' "what creators say" pages. */
@@ -24,11 +22,6 @@ export async function CreatorEntry({ e }: { e: CreatorEntryData }) {
         {e.test && <span className="rounded-full border border-info/50 px-2 py-0.5 text-xs font-normal text-info-text">{t("test")}</span>}
       </p>
       <p className="text-sm text-muted-foreground">{e.text}</p>
-      {e.notes?.map((n) => (
-        <p key={n} className="text-xs text-warning-text">
-          {n}
-        </p>
-      ))}
       {e.steps && e.steps.length > 0 && (
         <ol className="list-decimal space-y-0.5 pl-5 text-sm">
           {e.steps.map((s, i) => (

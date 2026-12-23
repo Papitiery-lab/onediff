@@ -1,7 +1,5 @@
-import { DataStamp } from "@/games/wow/components/data-stamp";
 import { Suspense } from "react";
-import { getLocale, getTranslations } from "next-intl/server";
-import { classLabel, specLabel } from "@/games/wow/classes";
+import { getTranslations } from "next-intl/server";
 import { EmptyState } from "@/components/common/empty-state";
 import { Link } from "@/i18n/navigation";
 import { FOREVER_CLASSES, foreverIconSpec, foreverSpecs } from "@/games/wow/forever-classes";
@@ -17,7 +15,7 @@ const num = (n: number) => Math.round(n).toLocaleString("fr-FR");
 
 /** The Forever tier list of one boss, built from the best parses of every spec (cached by Warcraft Logs reads of 6 hours: 4 at a time, one role at a time, to spare the hourly quota). */
 export async function ForeverTierList({ searchParams }: { searchParams: Promise<Search> }) {
-  const [sp, t, locale] = await Promise.all([searchParams, getTranslations("WowRaid"), getLocale()]);
+  const [sp, t] = await Promise.all([searchParams, getTranslations("WowRaid")]);
   const zones = await getForeverZones();
   const link = (
     <a href={`${FOREVER_LOGS}/zone/rankings`} target="_blank" rel="noopener noreferrer" className="text-sm font-medium text-brand-text hover:underline">
@@ -67,7 +65,6 @@ export async function ForeverTierList({ searchParams }: { searchParams: Promise<
           {t("roleHeal")}
         </Link>
       </nav>
-      {rows.length > 0 && <DataStamp season={zone.name} at={Math.max(0, ...specs.flatMap((s) => (s.ranks ?? []).map((r) => r.at ?? 0))) || null} />}
       {rows.length === 0 ? (
         <EmptyState>{t("noRows")}</EmptyState>
       ) : (
@@ -87,7 +84,7 @@ export async function ForeverTierList({ searchParams }: { searchParams: Promise<
                         <Suspense fallback={<span className="size-7" />}>
                           <ClassIcon cls={r.cls} spec={foreverIconSpec(r.spec)} size={28} />
                         </Suspense>
-                        <span className="font-semibold">{specLabel(r.spec, locale)}</span> <span className="text-muted-foreground">{classLabel(r.cls, locale)}</span>
+                        <span className="font-semibold">{r.spec}</span> <span className="text-muted-foreground">{r.cls}</span>
                       </Link>
                       <span className="score text-xs text-muted-foreground">{num(r.median)}</span>
                     </li>

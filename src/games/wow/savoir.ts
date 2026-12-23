@@ -10,9 +10,6 @@ export type SavoirEntry = {
   k: SavoirKind;
   t: string;
   s?: string[];
-  /** English title and steps, when translated (the video lots are in French). */
-  te?: string;
-  se?: string[];
   f: string;
   e: string;
   /** Specialization (English name), absent for the whole class. */
@@ -24,8 +21,6 @@ export type SavoirEntry = {
   ptr?: 1;
   /** Partial or uncertain in the source. */
   u?: 1;
-  /** Seen before (1) or after (2) the difficulty cuts of 16 December 2026: the numbers may have changed; 3 = Retail tip of an older patch (12.1), to check in game. */
-  p?: 1 | 2 | 3;
 };
 export type SavoirVersion = "retail" | "forever";
 export const KINDS: SavoirKind[] = ["build", "plan", "counter", "reflex", "tip"];

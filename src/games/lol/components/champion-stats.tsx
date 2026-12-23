@@ -2,7 +2,7 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
-import { getChampions, getItems, getRunes, patchLabel, type Lang } from "../data/ddragon";
+import { getChampions, getItems, getRunes, type Lang } from "../data/ddragon";
 import { getChampionStats } from "../tierlist/data";
 import type { BuildChoice } from "../tierlist/store";
 
@@ -37,7 +37,7 @@ export async function ChampionStats({ championId, role }: { championId: number; 
     <section className="space-y-4" aria-labelledby="champ-stats">
       <div className="space-y-1">
         <h2 id="champ-stats">{t("title")}</h2>
-        <p className="text-xs text-muted-foreground">{t("scope", { n: total, patch: patchLabel(stats.patch) })}</p>
+        <p className="text-xs text-muted-foreground">{t("scope", { n: total, patch: stats.patch })}</p>
       </div>
       {roles.length > 1 && (
         <nav aria-label={t("roles")} className="-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1">

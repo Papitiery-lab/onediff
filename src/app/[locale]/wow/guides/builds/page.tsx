@@ -6,7 +6,6 @@ import { EmptyState } from "@/components/common/empty-state";
 import { PageSources } from "@/components/common/page-sources";
 import { num } from "@/i18n/format";
 import { getLocale } from "next-intl/server";
-import { classLabel, specLabel } from "@/games/wow/classes";
 import { popularGear, popularTalents, type RankedPlayer } from "@/games/wow/builds";
 import { LoadoutSection, realmSlug } from "@/games/wow/components/loadout-section";
 import { IconImg } from "@/games/wow/components/icon-img";
@@ -29,20 +28,8 @@ async function Loadout({ who }: { who: { region: string; realmSlug: string; name
 
 async function ConsumablesBlock({ cls, spec, zone, metric }: { cls: WclClass; spec: WclClass["specs"][number]; zone: WclZone; metric: "dps" | "hps" }) {
   const t = await getTranslations("Wow");
-  // The first boss may have too few readable logs for a spec (tanks especially): try the next two before giving up, and say so.
-  let c = null;
-  for (const e of zone.encounters.slice(0, 3)) {
-    c = await getSpecConsumables(e.id, cls.slug, spec.slug, metric);
-    if (c && c.kinds.length > 0) break;
-  }
-  if (!c || c.kinds.length === 0) {
-    return (
-      <section className="space-y-1">
-        <h2 className="text-lg font-semibold">{t("consumablesTitle")}</h2>
-        <p className="text-sm text-muted-foreground">{t("consumablesNone")}</p>
-      </section>
-    );
-  }
+  const c = await getSpecConsumables(zone.encounters[0].id, cls.slug, spec.slug, metric);
+  if (!c || c.kinds.length === 0) return null;
   return (
     <section className="space-y-2">
       <h2 className="text-lg font-semibold">{t("consumablesTitle")}</h2>
@@ -144,7 +131,7 @@ async function Results({ cls, spec, zone }: { cls: WclClass; spec: WclClass["spe
 
 async function Builder({ searchParams }: { searchParams: SP }) {
   const sp = await searchParams;
-  const [t, lang] = await Promise.all([getTranslations("Wow"), getLocale()]);
+  const t = await getTranslations("Wow");
   if (!hasWclKey()) return <EmptyState>{t("wclNoKey")}</EmptyState>;
   const [classes, zones] = await Promise.all([getClasses(), getZones()]);
   if (!classes || !zones || zones.length === 0) return <EmptyState>{t("wclDown")}</EmptyState>;
@@ -158,7 +145,7 @@ async function Builder({ searchParams }: { searchParams: SP }) {
         <div className="flex flex-wrap gap-2" role="group" aria-label={t("buildsClass")}>
           {classes.map((c) => (
             <Link key={c.slug} href={`/wow/guides/builds?${new URLSearchParams({ classe: c.slug, zone: String(zone.id) })}`} className={chip(c.slug === cls?.slug)}>
-              {classLabel(c.name, lang)}
+              {c.name}
             </Link>
           ))}
         </div>
@@ -166,7 +153,7 @@ async function Builder({ searchParams }: { searchParams: SP }) {
           <div className="flex flex-wrap gap-2" role="group" aria-label={t("buildsSpec")}>
             {cls.specs.map((s) => (
               <Link key={s.slug} href={href({ spec: s.slug })} className={chip(s.slug === spec?.slug)}>
-                {specLabel(s.name, lang)}
+                {s.name}
               </Link>
             ))}
           </div>

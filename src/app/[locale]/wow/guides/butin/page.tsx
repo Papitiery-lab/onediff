@@ -1,5 +1,3 @@
-import { DataStamp } from "@/games/wow/components/data-stamp";
-import { getSeason } from "@/games/wow/raiderio";
 import { SoonPage } from "@/components/common/soon-page";
 import { autoSeo } from "@/core/site/seo";
 import { OPEN } from "@/core/site/features";
@@ -21,7 +19,7 @@ async function List() {
   await connection();
   const [t, lang] = await Promise.all([getTranslations("Wow"), getLocale() as Promise<Lang>]);
   if (!hasBlizzardKey()) return <EmptyState>{t("lootNoKey")}</EmptyState>;
-  const [x, season] = await Promise.all([getCurrentExpansion(lang === "fr" ? "fr_FR" : "en_GB"), getSeason()]);
+  const x = await getCurrentExpansion(lang === "fr" ? "fr_FR" : "en_GB");
   if (!x) return <EmptyState>{t("lootDown")}</EmptyState>;
   const groups = [
     { title: t("raidsTitle"), list: x.raids },
@@ -29,7 +27,7 @@ async function List() {
   ];
   return (
     <div className="space-y-8">
-      <DataStamp season={season ? `${x.name} · ${season.name}` : x.name} at={x.at} className="text-sm" />
+      <p className="text-sm text-muted-foreground">{x.name}</p>
       {groups.map((g) => (
         <section key={g.title} className="space-y-3">
           <h2 className="text-lg font-semibold">{g.title}</h2>

@@ -361,7 +361,7 @@ const USAGE_PAGES = 15;
 const DUNGEON_PAGES = 5;
 
 /** Spec usage and group compositions in the best runs of the season (all dungeons, or one dungeon slug; a region or "world"). Null when unreachable. */
-export async function getSpecUsage(season: string, region = "world", dungeon = ""): Promise<{ runs: number; specs: SpecUse[]; comps: Comp[]; at: number } | null> {
+export async function getSpecUsage(season: string, region = "world", dungeon = ""): Promise<{ runs: number; specs: SpecUse[]; comps: Comp[] } | null> {
   "use cache: remote";
   const runs: TopRun[] = [];
   const max = dungeon ? DUNGEON_PAGES : USAGE_PAGES;
@@ -376,7 +376,7 @@ export async function getSpecUsage(season: string, region = "world", dungeon = "
     return null;
   }
   cacheLife({ stale: 3600, revalidate: 43200, expire: 86400 });
-  return { runs: runs.length, specs: specUsage(runs), comps: compositions(runs), at: Date.now() };
+  return { runs: runs.length, specs: specUsage(runs), comps: compositions(runs) };
 }
 
 /** One character as a build (gear with enchants and gems, talent string). Raider.io's `talents` field is tried first; a refusal falls back to gear alone. Null when unknown or unreachable. No cache entry: a character is read at most once per visit to its own sheet. */
@@ -397,7 +397,7 @@ export async function getBuildProfile(region: string, realm: string, name: strin
 const TOP_PLAYERS = 30;
 
 export type TopPlayer = { name: string; realmSlug: string; region: string; rank: number; score: number; level: number; dungeon: string; short: string; timed: boolean };
-export type TopSpec = { players: number; /** When it was read (ms). */ at: number; stats: Record<"fr" | "en", BuildStats>; top: TopPlayer[] };
+export type TopSpec = { players: number; stats: Record<"fr" | "en", BuildStats>; top: TopPlayer[] };
 
 /**
  * What the best Mythic+ players of a spec wear and pick, and who they are. The players come from the best runs of the season in Europe
@@ -454,7 +454,7 @@ export async function getTopBuilds(season: string, cls: string, spec: string): P
     // Icons missing: tried again soon, not kept for a day.
     if (complete) cacheLife({ stale: 3600, revalidate: 86400, expire: 172800 });
     else cacheLife({ stale: 0, revalidate: 120, expire: 600 });
-    return { players, at: Date.now(), stats, top: top.slice(0, 10) };
+    return { players, stats, top: top.slice(0, 10) };
   } catch (e) {
     console.error(e);
     // A failed or thin read is remembered for half an hour: no retry storm from every visit.

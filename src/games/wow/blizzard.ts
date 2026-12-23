@@ -122,7 +122,7 @@ async function staticGet<T>(path: string, locale: string, region = "eu", ns = "s
 }
 
 export type JournalInstance = { id: number; name: string };
-export type Expansion = { id: number; name: string; dungeons: JournalInstance[]; raids: JournalInstance[]; /** When the journal was read (ms). */ at: number };
+export type Expansion = { id: number; name: string; dungeons: JournalInstance[]; raids: JournalInstance[] };
 
 const refs = (v: Ref[] | undefined): JournalInstance[] => (v ?? []).flatMap((r) => (r.id && r.name ? [{ id: r.id, name: r.name }] : []));
 
@@ -136,7 +136,7 @@ export async function getCurrentExpansion(locale = "fr_FR"): Promise<Expansion |
     const e = await staticGet<{ id: number; name?: string; dungeons?: Ref[]; raids?: Ref[] }>(`journal-expansion/${last.id}`, locale);
     if (!e) throw new Error("Blizzard journal: expansion unreadable");
     cacheLife("days");
-    return { id: e.id, name: e.name ?? last.name ?? "", dungeons: refs(e.dungeons), raids: refs(e.raids), at: Date.now() };
+    return { id: e.id, name: e.name ?? last.name ?? "", dungeons: refs(e.dungeons), raids: refs(e.raids) };
   } catch (err) {
     console.error(err);
     cacheLife("minutes");
@@ -817,9 +817,9 @@ const toEntries = (lb: RawBoard, spec?: { cls: string; spec: string }): PvpEntry
  * with class and spec. Null when unreachable.
  */
 /** The last ladder read for each bracket: served when a later read fails, so one bad minute never empties the PvP pages. Per server process. */
-const lastLadder = new Map<string, { season: number; entries: PvpEntry[]; at: number }>();
+const lastLadder = new Map<string, { season: number; entries: PvpEntry[] }>();
 
-export async function getPvpLeaderboard(bracket: PvpBracketId, region = "eu", locale = "fr_FR", limit = 100): Promise<{ season: number; entries: PvpEntry[]; at: number } | null> {
+export async function getPvpLeaderboard(bracket: PvpBracketId, region = "eu", locale = "fr_FR", limit = 100): Promise<{ season: number; entries: PvpEntry[] } | null> {
   "use cache: remote";
   const memo = `${bracket}|${region}`;
   const t = await token();
@@ -849,7 +849,7 @@ export async function getPvpLeaderboard(bracket: PvpBracketId, region = "eu", lo
       entries = toEntries(lb);
     }
     if (entries.length === 0) throw new Error(`Blizzard ${bracket} ladder is empty`);
-    const done = { season: id, entries: entries.slice(0, limit), at: Date.now() };
+    const done = { season: id, entries: entries.slice(0, limit) };
     lastLadder.set(`${memo}|${limit}`, done);
     cacheLife("hours");
     return done;

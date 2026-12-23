@@ -4720,11 +4720,7 @@
     "helpSpelling": "Vérifie l'orthographe du pseudo, accents et lettres cyrilliques compris.",
     "helpLogin": "Un personnage n'apparaît qu'après s'être connecté en jeu depuis la dernière extension, ou s'il est de niveau 10 ou plus.",
     "helpPaste": "Colle directement son adresse murlok.io, raider.io ou Blizzard : on lit la région, le royaume et le pseudo pour toi.",
-    "similarTitle": "Personnages au pseudo proche",
-    "consumablesNone": "Pas assez de combats lisibles sur Warcraft Logs pour cette spécialisation : ses consommables ne sont pas affichés plutôt que d'être devinés.",
-    "stamp": "{season} · données du {date}",
-    "stampDate": "Données du {date}",
-    "pvpSeason": "Saison JcJ {n}"
+    "similarTitle": "Personnages au pseudo proche"
   },
   "PokemonArena": {
     "builderTeam": "Mon équipe du constructeur",
@@ -5583,20 +5579,7 @@
     "levelClassCount": "{n, plural, =0 {Pas encore de conseil} one {# conseil} other {# conseils}}",
     "bossTile": "Boss de raid",
     "bossTileDesc": "Capacités et correctifs, boss par boss.",
-    "videosHeading": "Vidéos pour aller plus loin",
-    "raidTipsTitle": "Conseils des vidéos, raid par raid",
-    "raidTipsIntro": "Stratégies par boss, par rôle (tank, soigneur, dégâts) : ce que disent les créateurs, reformulé. Les combats vus avant les baisses du 16 décembre sont signalés.",
-    "dungeonTipsTitle": "Conseils des vidéos, donjon par donjon",
-    "dungeonTipsIntro": "Comment aborder chaque donjon et ses boss : rôles, placement, interruptions et pièges à éviter.",
-    "professionTipsTitle": "Conseils par métier",
-    "professionTipsIntro": "Monter un métier, ce qui se vend vraiment et comment gagner de l'or, d'après des vidéos de créateurs. Les prix et les gains en or sont ceux de la vidéo à sa date, pas ceux d'aujourd'hui : regarde l'hôtel des ventes avant de te lancer.",
-    "filterProfession": "Choisir un métier",
-    "priceDated": "Prix et gains de la vidéo du {date}, pas d'aujourd'hui.",
-    "priceDatedLoose": "Prix et gains d'une vidéo de novembre ou décembre 2026, pas d'aujourd'hui.",
-    "beforeCuts": "Combat vu avant les baisses de difficulté du 16 décembre : certains chiffres ont pu changer.",
-    "afterCuts": "Vu après les baisses de difficulté du 16 décembre 2026.",
-    "otherTips": "Autres conseils",
-    "oldPatch": "Conseil d'un ancien patch (12.1) : à vérifier en jeu."
+    "videosHeading": "Vidéos pour aller plus loin"
   },
   "WowAh": {
     "title": "Hôtel des ventes WoW Forever",
@@ -5662,7 +5645,6 @@
     "otherBosses": "Autres boss : meilleurs parses"
   },
   "LolKnowledge": {
-    "oldPatch": "Patch {patch} : à revérifier",
     "title": "Ce que disent les créateurs",
     "note": "Des conseils lus dans des vidéos de coachs, reformulés : ce sont des avis, pas des mesures de 1DIFF.",
     "build": "Builds",

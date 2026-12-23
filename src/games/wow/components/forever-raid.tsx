@@ -1,4 +1,3 @@
-import { DataStamp } from "@/games/wow/components/data-stamp";
 import { getLocale, getTranslations } from "next-intl/server";
 import { classLabel, specLabel } from "@/games/wow/classes";
 import { EmptyState } from "@/components/common/empty-state";
@@ -77,7 +76,6 @@ export async function ForeverRaid({ searchParams }: { searchParams: Promise<Sear
           </Link>
         ))}
       </nav>
-      {rows && rows.length > 0 && <DataStamp season={zone.name} at={Math.max(0, ...rows.map((r) => r.at ?? 0)) || null} />}
       {!rows || rows.length === 0 ? (
         <EmptyState>{t("noRows")}</EmptyState>
       ) : (

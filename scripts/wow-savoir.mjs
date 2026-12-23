@@ -68,27 +68,12 @@ const slug = (s) => s.toLowerCase().replace(/\s+/g, "-");
 const has = (text, kw) => new RegExp(`(^| )${kw.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}( |$)`).test(text);
 const first = (text, kws) => Math.min(...kws.map((k) => (has(text, k) ? text.search(new RegExp(`(^| )${k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}( |$)`)) : Infinity)));
 
-/** The video's reserve about the difficulty cuts of 16 December 2026: 1 = seen before them (numbers may have changed), 2 = seen after them. */
-function patchNote(context, e) {
-  const c = fold(context ?? "");
-  // Retail: Midnight season 2 is the current one (Raider.io, 23/12/2026); tips of patch 12.1 are flagged, season 1 ones are dropped (see OUTDATED).
-  if (!/forever/.test(c)) return /(^| )12 1(?! \d)( |$)/.test(fold(`${e.title} ${e.fr}`)) ? { p: 3 } : {};
-  if (/(avant|vu avant)( les| la)? (baisses?|nerfs?)/.test(c)) return { p: 1 };
-  if (/apres les (baisses|nerfs)|baisses? du 16|nerfs? du 16/.test(c)) return { p: 2 };
-  return {};
-}
-
-// English titles and steps (the lots only carry them in French): en/lot-NNN.json = { "<index in the lot>": { t, s? } }.
-const enOf = (f, i) => { try { return JSON.parse(readFileSync(join(dir, "en", f), "utf8"))[String(i)]; } catch { return undefined; } };
-// Tips written for a season that is over (Midnight season 1 ended on 19/08/2026): not shown any more.
-const OUTDATED = new Set(["OHKZWw5EbhI|Chaman Restauration : talents Mythique+ de la saison 1"]);
-
-const all = readdirSync(dir).filter((f) => /^lot-.*\.json$/.test(f)).sort().flatMap((f) => JSON.parse(readFileSync(join(dir, f), "utf8")).map((e, i) => ({ ...e, _en: enOf(f, i) })));
+const all = readdirSync(dir).filter((f) => /^lot-.*\.json$/.test(f)).sort().flatMap((f) => JSON.parse(readFileSync(join(dir, f), "utf8")));
 const buckets = new Map();
 const stats = { total: all.length, dropped: 0, byVersion: {} };
 const seen = new Set();
 for (const e of all) {
-  if (e.verif === "douteux" || !e.fr || !e.video || OUTDATED.has(`${e.video}|${e.title}`)) { stats.dropped++; continue; }
+  if (e.verif === "douteux" || !e.fr || !e.video) { stats.dropped++; continue; }
   const key = `${e.video}|${e.title}`;
   if (seen.has(key)) { stats.dropped++; continue; }
   seen.add(key);
@@ -110,8 +95,6 @@ for (const e of all) {
     k: e.kind,
     t: e.title,
     ...(e.steps?.length ? { s: e.steps } : {}),
-    ...(e._en?.t ? { te: e._en.t } : {}),
-    ...(e._en?.s?.length ? { se: e._en.s } : {}),
     f: e.fr,
     e: e.en,
     ...(spec ? { sp: spec } : {}),
@@ -119,7 +102,6 @@ for (const e of all) {
     l: e.level ?? "mid",
     ...(/ptr/i.test(e.context) ? { ptr: 1 } : {}),
     ...(/partiel|incertain/i.test(`${e.context} ${e.fr}`) ? { u: 1 } : {}),
-    ...patchNote(e.context, e),
   };
   const file = `${version}-${cls ? slug(cls) : "general"}`;
   if (!buckets.has(file)) buckets.set(file, []);

@@ -68,8 +68,7 @@ function BuildRow({ b }: { b: BuildOrder }) {
           <span className="block truncate font-medium">{b.title}</span>
           <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
             <Swatch id={style} />
-            {/* The season a build was written for: the best rated ones can be several seasons old. */}
-            {[styleLabel(style, lang), mapLabel(b.map), b.author && t("by", { author: b.author }), /\d+/.test(b.season ?? "") && `${t("season")} ${b.season!.match(/\d+/)![0]}`].filter(Boolean).join(" · ")}
+            {[styleLabel(style, lang), mapLabel(b.map), b.author && t("by", { author: b.author })].filter(Boolean).join(" · ")}
           </span>
         </span>
       </span>

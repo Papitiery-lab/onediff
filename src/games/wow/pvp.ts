@@ -55,7 +55,7 @@ export const PVP_SAMPLE_SPEC = 500;
  * each entry (top 500 by rating). The others have no class: each of the top 300 gets its public summary read, 20 at a
  * time (cached for hours). English names, the ones the icons are keyed by. Null when the ladder is unreachable.
  */
-type Usage = { players: number; minRating: number; specs: PvpSpec[]; /** Blizzard PvP season and when the ladder was read (ms). */ season: number; at: number };
+type Usage = { players: number; minRating: number; specs: PvpSpec[] };
 /** Last good result per ladder, served when a later read fails. Per server process. */
 const lastUsage = new Map<string, Usage>();
 
@@ -82,7 +82,7 @@ export async function getPvpSpecUsage(bracket: PvpBracketId, region = "eu"): Pro
     return lastUsage.get(`${bracket}|${region}`) ?? null;
   }
   cacheLife("hours");
-  const done = { players: known.length, minRating: Math.min(...known.map((k) => k.rating)), specs: pvpUsage(known), season: lb.season, at: lb.at };
+  const done = { players: known.length, minRating: Math.min(...known.map((k) => k.rating)), specs: pvpUsage(known) };
   lastUsage.set(`${bracket}|${region}`, done);
   return done;
 }
