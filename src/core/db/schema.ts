@@ -130,6 +130,13 @@ export const SCHEMA = [
     data jsonb NOT NULL,
     saved_at timestamptz NOT NULL DEFAULT now()
   )`,
+  // WoW Forever items filed by class, subclass and slot (read once from Blizzard, they almost never change). cls -1 = unknown to Blizzard.
+  `CREATE TABLE IF NOT EXISTS wow_item_meta (
+    id integer PRIMARY KEY,
+    cls smallint NOT NULL,
+    sub smallint NOT NULL,
+    inv text NOT NULL DEFAULT ''
+  )`,
   // E-sport predictions (pronostics): one vote per user per match, for every game. pick = side (1 or 2)
   // of the match, pick_name = the player or team picked, kept to void the vote if the draw changes.
   `CREATE TABLE IF NOT EXISTS predictions (
