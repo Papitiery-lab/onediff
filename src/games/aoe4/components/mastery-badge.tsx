@@ -1,4 +1,5 @@
 import { METALS } from "./rank-badge";
+import { PixelBars } from "@/components/common/pixel-bars";
 
 /** Round medal on a 16 × 20 pixel grid: [first column, last column] for each row, under a 5-row ribbon. */
 const MEDAL: [number, number][] = [
@@ -33,25 +34,10 @@ export function MasteryBadge({ tier, level = 1, size = 48, title }: { tier: stri
       {/* ribbon: two bands in the logo's rust and pink, crossing above the medal */}
       <rect x={4} y={0} width={3} height={RIBBON} fill={reached ? "#c8401c" : "#b8a58c"} />
       <rect x={9} y={0} width={3} height={RIBBON} fill={reached ? "#ff2f7d" : "#d8c8b0"} />
-      {level > 1 &&
-        Array.from({ length: Math.min(4, level - 1) }, (_, i) => (
-          <rect key={i} x={5} y={i + 0.25} width={6} height={0.5} fill="#f6b52a" />
-        ))}
-      {MEDAL.map(([a, b], y) => (
-        <rect key={`e${y}`} x={a} y={y + RIBBON} width={b - a + 1} height={1} fill={edge} />
-      ))}
-      {MEDAL.slice(1, -1).map(([a, b], i) => (
-        <rect key={`b${i}`} x={a + 1} y={i + 1 + RIBBON} width={b - a - 1} height={1} fill={reached ? body : "#e6d8c0"} />
-      ))}
-      {reached && (
-        <>
-          <rect x={3} y={2 + RIBBON} width={2} height={1} fill={light} />
-          <rect x={2} y={3 + RIBBON} width={1} height={3} fill={light} />
-          {STAR.map(([x, y, w]) => (
-            <rect key={`s${y}${x}`} x={x} y={y + RIBBON} width={w} height={1} fill={light} />
-          ))}
-        </>
-      )}
+      {level > 1 && <PixelBars fill="#f6b52a" bars={Array.from({ length: Math.min(4, level - 1) }, (_, i) => [5, i + 0.25, 6, 0.5])} />}
+      <PixelBars fill={edge} bars={MEDAL.map(([a, b], y) => [a, y + RIBBON, b - a + 1])} />
+      <PixelBars fill={reached ? body : "#e6d8c0"} bars={MEDAL.slice(1, -1).map(([a, b], i) => [a + 1, i + 1 + RIBBON, b - a - 1])} />
+      {reached && <PixelBars fill={light} bars={[[3, 2 + RIBBON, 2], [2, 3 + RIBBON, 1, 3], ...STAR.map(([x, y, w]) => [x, y + RIBBON, w] as const)]} />}
     </svg>
   );
 }

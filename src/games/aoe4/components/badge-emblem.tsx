@@ -1,4 +1,5 @@
 import { METALS } from "./rank-badge";
+import { PixelBars } from "@/components/common/pixel-bars";
 
 /**
  * Pixel emblems of the 1DIFF badges (Martin, 05/12: "des logos ultra distinctifs"), in the modern pixel
@@ -74,23 +75,13 @@ export function BadgeEmblem({
       aria-hidden={title ? undefined : true}
       className={`shrink-0 ${earned ? "" : "opacity-55"}`}
     >
-      {OCTAGON.map(([a, b], y) => (
-        <rect key={`e${y}`} x={a} y={y} width={b - a + 1} height={1} fill={edge} />
-      ))}
-      {OCTAGON.slice(1, -1).map(([a, b], i) => (
-        <rect key={`b${i}`} x={a + 1} y={i + 1} width={b - a - 1} height={1} fill={body} />
-      ))}
+      <PixelBars fill={edge} bars={OCTAGON.map(([a, b], y) => [a, y, b - a + 1])} />
+      <PixelBars fill={body} bars={OCTAGON.slice(1, -1).map(([a, b], i) => [a + 1, i + 1, b - a - 1])} />
       {/* highlight on the top left, as on the rank badges */}
-      <rect x={3} y={2} width={3} height={1} fill={light} />
-      <rect x={2} y={3} width={1} height={3} fill={light} />
-      {rows.flatMap((row, y) =>
-        [...row].map((c, x) => (c === "#" ? <rect key={`g${x}-${y}`} x={x + 3} y={y + top} width={1} height={1} fill={edge} /> : null)),
-      )}
+      <PixelBars fill={light} bars={[[3, 2, 3], [2, 3, 1, 3]]} />
+      <PixelBars fill={edge} bars={rows.flatMap((row, y) => [...row].flatMap((c, x) => (c === "#" ? [[x + 3, y + top, 1] as const] : [])))} />
       {/* extra Conqueror levels: small bars at the bottom */}
-      {level > 1 &&
-        Array.from({ length: Math.min(4, level - 1) }, (_, i) => (
-          <rect key={`l${i}`} x={5 + i * 2} y={14} width={1} height={1} fill={light} />
-        ))}
+      {level > 1 && <PixelBars fill={light} bars={Array.from({ length: Math.min(4, level - 1) }, (_, i) => [5 + i * 2, 14, 1])} />}
     </svg>
   );
 }

@@ -5,7 +5,7 @@ import { Link } from "@/i18n/navigation";
 import { playerPageMetadata } from "@/games/aoe4/seo";
 import { Aoe4WorldError, getPlayer } from "@/games/aoe4/aoe4world/client";
 import { HistoryFilters, HistoryRows } from "@/games/aoe4/components/history-list";
-import { filterParams, readFilter } from "@/games/aoe4/history/filters";
+import { filterParams, ladderCounts, readFilter } from "@/games/aoe4/history/filters";
 import { loadHistory } from "@/games/aoe4/history/load";
 import { PlayerHead } from "@/games/aoe4/components/player-head";
 import { withParams } from "@/components/common/filter-links";
@@ -33,7 +33,7 @@ async function History({ params, searchParams }: { params: Promise<{ id: string 
     if (e instanceof Aoe4WorldError && e.status === 404) notFound();
     throw e;
   }
-  const counts = Object.fromEntries(Object.entries(player.modes).map(([key, m]) => [key, m.games_count]));
+  const counts = ladderCounts([player.modes]);
   const path = `/aoe4/joueurs/${id}/parties`;
   const keep = filterParams(filter);
 
@@ -44,8 +44,8 @@ async function History({ params, searchParams }: { params: Promise<{ id: string 
       </CardHeader>
       <CardContent className="space-y-3">
         <HistoryFilters path={path} filter={filter} counts={counts} custom={history.custom} />
-        <Suspense fallback={<HistoryRows rows={history.rows} digests={false} />}>
-          <HistoryRows rows={history.rows} />
+        <Suspense fallback={<HistoryRows customOnly={filter.type === "custom"} rows={history.rows} digests={false} />}>
+          <HistoryRows customOnly={filter.type === "custom"} rows={history.rows} />
         </Suspense>
         <nav aria-label={t("pages")} className="flex items-center justify-between pt-2 text-sm">
           {page > 1 ? (
