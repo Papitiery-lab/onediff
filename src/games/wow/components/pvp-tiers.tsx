@@ -1,5 +1,6 @@
 import { Suspense } from "react";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import { classLabel, specLabel } from "@/games/wow/classes";
 import { EmptyState } from "@/components/common/empty-state";
 import { Link } from "@/i18n/navigation";
 import { PVP_BRACKETS, type PvpBracketId } from "@/games/wow/blizzard";
@@ -53,7 +54,7 @@ export async function FloorTabs({ base, bracket, floor }: { base: string; bracke
 
 /** The spec tier list of a ladder: S to C, with class and spec icons, the share of the sample playing each, win rate and faction split. */
 export async function PvpTiers({ bracket, floor = 0 }: { bracket: PvpBracketId; floor?: number }) {
-  const [t, raw] = await Promise.all([getTranslations("Wow"), getPvpSpecUsage(bracket)]);
+  const [t, raw, lang] = await Promise.all([getTranslations("Wow"), getPvpSpecUsage(bracket), getLocale()]);
   if (!raw) return <EmptyState>{t("pvpDown")}</EmptyState>;
   const data = withFloor(raw, floor);
   if (data.specs.length === 0) return <EmptyState>{t("pvpFloorEmpty", { floor })}</EmptyState>;
@@ -74,7 +75,7 @@ export async function PvpTiers({ bracket, floor = 0 }: { bracket: PvpBracketId; 
                   <Suspense fallback={null}>
                     <ClassIcon cls={s.cls} spec={s.spec} size={28} />
                   </Suspense>
-                  <span className="font-semibold">{s.spec}</span> <span className="text-muted-foreground">{s.cls}</span>
+                  <span className="font-semibold">{specLabel(s.spec, lang)}</span> <span className="text-muted-foreground">{classLabel(s.cls, lang)}</span>
                   <span className="score ml-1 text-xs text-muted-foreground">{t("pvpTierShare", { pct: Math.round(s.share * 100) })}</span>
                   {s.winRate !== null && <span className={`score text-xs font-semibold ${s.winRate >= 0.55 ? "text-success" : s.winRate < 0.48 ? "text-danger" : "text-muted-foreground"}`}>{t("pvpWinRate", { pct: Math.round(s.winRate * 100) })}</span>}
                   {s.horde !== null && <span className="score text-xs text-muted-foreground" title={t("pvpFactionTitle")}>{t("pvpHorde", { pct: Math.round(s.horde * 100) })}</span>}
@@ -90,7 +91,7 @@ export async function PvpTiers({ bracket, floor = 0 }: { bracket: PvpBracketId; 
 
 /** The PvP guide: per spec, the best players who play it (to open their sheet) and a link to compare the talents of the two best. */
 export async function PvpGuide({ bracket }: { bracket: PvpBracketId }) {
-  const [t, data] = await Promise.all([getTranslations("Wow"), getPvpSpecUsage(bracket)]);
+  const [t, data, lang] = await Promise.all([getTranslations("Wow"), getPvpSpecUsage(bracket), getLocale()]);
   if (!data) return <EmptyState>{t("pvpDown")}</EmptyState>;
   return (
     <ul className="grid gap-3 md:grid-cols-2">
@@ -104,7 +105,7 @@ export async function PvpGuide({ bracket }: { bracket: PvpBracketId }) {
                 <ClassIcon cls={s.cls} spec={s.spec} size={32} />
               </Suspense>
               <h2 className="min-w-0 flex-1 truncate font-semibold">
-                {s.spec} <span className="font-normal text-muted-foreground">{s.cls}</span>
+                {specLabel(s.spec, lang)} <span className="font-normal text-muted-foreground">{classLabel(s.cls, lang)}</span>
               </h2>
               <span className="score rounded-md px-2 py-0.5 text-sm font-extrabold text-black" style={{ background: TIER_COLOR[s.tier] }}>
                 {s.tier}
