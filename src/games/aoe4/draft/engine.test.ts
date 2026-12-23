@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { apply, availableBans, availablePicks, createDraft, join, lineup, phase, pickTurn, tick, viewFor, type DraftState, type Side } from "./engine";
+import { apply, availableBans, availablePicks, createDraft, join, lineup, lockedCivs, phase, pickTurn, tick, viewFor, type DraftState, type Side } from "./engine";
 
 const MAPS = ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n"];
 const CIVS = Array.from({ length: 22 }, (_, i) => `civ${i}`);
@@ -174,9 +174,61 @@ describe("draft engine", () => {
     expect(lineup(s.games[0], 0)).toEqual(["civ10", "civ11", "civ13"]);
     expect(lineup(s.games[0], 1)).toEqual(["civ15", "civ16", "civ17"]);
     s = apply(apply(s, 0, { type: "report", winner: 1 }, 0), 1, { type: "report", winner: 1 }, 0);
-    // A team may play a civ again in the next game (the guest opens game 2).
-    s = apply(s, 1, { type: "pick", value: "civ15" }, 0);
-    expect(s.games[1].picks[1]).toEqual(["civ15"]);
+    // Like in 1v1, a team never picks again what it played, and the server refuses it (the guest opens game 2).
+    expect(() => apply(s, 1, { type: "pick", value: "civ15" }, 0)).toThrow();
+    expect(availablePicks(s, 1)).not.toContain("civ16");
+    // What the other team played, and what was sniped (never played), stay free.
+    s = apply(s, 1, { type: "pick", value: "civ10" }, 0);
+    s = apply(s, 0, { type: "pick", value: "civ12" }, 0);
+    expect(s.games[1].picks).toEqual([["civ12"], ["civ10"]]);
+  });
+
+  it("gives the oldest games' civilizations back when a long team series runs short", () => {
+    // Every size, format and number of bans on the real pool of 25: a whole series can always be picked, with random
+    // choices on both sides, and a team never replays a civ while enough are left.
+    const pool = Array.from({ length: 25 }, (_, i) => `civ${i}`);
+    let n = 7;
+    const rand = () => ((n = (n * 1103515245 + 12345) % 2147483648) / 2147483648);
+    for (const teamSize of [1, 2, 3] as const)
+      for (const format of [1, 3, 5, 7, 9] as const)
+        for (const civBans of [0, 2, 4]) {
+          let s = playSteps(join(createDraft({ format, timer: 0, mapPool: MAPS, civPool: pool, teamSize, civBans }), 0));
+          for (let p = phase(s), guard = 0; p.kind !== "done" && guard < 500; p = phase(s), guard++) {
+            if (p.kind === "pick2") {
+              const free = availablePicks(s, p.turn, p.game);
+              expect(free.length).toBeGreaterThan(0);
+              s = apply(s, p.turn, { type: "pick", value: free[Math.floor(rand() * free.length)] }, 0);
+            } else if (p.kind === "snipe") {
+              for (const side of [0, 1] as Side[]) s = apply(s, side, { type: "snipe", value: s.games[p.game].picks[side === 0 ? 1 : 0]![0] }, 0);
+            } else if (p.kind === "report") {
+              // Alternate winners so the series goes to its last game.
+              const w = (p.game % 2) as Side;
+              s = apply(apply(s, 0, { type: "report", winner: w }, 0), 1, { type: "report", winner: w }, 0);
+            }
+          }
+          expect(phase(s).kind).toBe("done");
+          expect(s.games.filter((g) => g.winner !== null)).toHaveLength(format);
+        }
+    // 1v1 and 2v2 with the usual 2 bans never need it: no civ twice for a side over a whole BO9.
+    for (const teamSize of [1, 2] as const) {
+      let s = playSteps(join(createDraft({ format: 9, timer: 0, mapPool: MAPS, civPool: pool, teamSize }), 0));
+      for (let p = phase(s); p.kind !== "done"; p = phase(s)) {
+        if (p.kind === "pick2") s = apply(s, p.turn, { type: "pick", value: availablePicks(s, p.turn, p.game)[0] }, 0);
+        else if (p.kind === "snipe") for (const side of [0, 1] as Side[]) s = apply(s, side, { type: "snipe", value: s.games[p.game].picks[side === 0 ? 1 : 0]![0] }, 0);
+        else if (p.kind === "report") { const w = (p.game % 2) as Side; s = apply(apply(s, 0, { type: "report", winner: w }, 0), 1, { type: "report", winner: w }, 0); }
+      }
+      for (const side of [0, 1] as Side[]) { const all = s.games.flatMap((g) => lineup(g, side)); expect(new Set(all).size).toBe(all.length); }
+    }
+    // 3v3 in BO9: by game 6 the first game's civilizations are free again, the latest ones are not.
+    let s = playSteps(join(createDraft({ format: 9, timer: 0, mapPool: MAPS, civPool: pool, teamSize: 3 }), 0));
+    for (let p = phase(s); !(p.kind === "pick2" && p.game === 6); p = phase(s)) {
+      if (p.kind === "pick2") s = apply(s, p.turn, { type: "pick", value: availablePicks(s, p.turn, p.game)[0] }, 0);
+      else if (p.kind === "snipe") for (const side of [0, 1] as Side[]) s = apply(s, side, { type: "snipe", value: s.games[p.game].picks[side === 0 ? 1 : 0]![0] }, 0);
+      else if (p.kind === "report") { const w = (p.game % 2) as Side; s = apply(apply(s, 0, { type: "report", winner: w }, 0), 1, { type: "report", winner: w }, 0); }
+    }
+    const locked = lockedCivs(s, 0);
+    expect(lineup(s.games[5], 0).every((c) => locked.has(c))).toBe(true);
+    expect(lineup(s.games[0], 0).some((c) => locked.has(c))).toBe(false);
   });
 
   it("picks a full random lineup for a team when the timer runs out", () => {

@@ -4,16 +4,17 @@ import { getDb, hasDatabase } from "@/core/db";
 import { CivSlugFlag } from "@/games/aoe4/components/civ-flag";
 import { draftMaps } from "@/games/aoe4/draft/pools";
 import { profileSeries, type ProfileSeries } from "@/games/aoe4/draft/store";
+import { tourneysOf } from "@/games/aoe4/tourney/store";
 import { cn } from "@/lib/utils";
 
 /**
  * Tournament results on an AoE IV profile (Martin, 22/12): only series played with the 1DIFF draft, finished, on the profile
  * the player chose for them. Named tournaments first, then friendly series. Nothing at all when there is none.
  */
-export async function DraftSeriesSection({ id }: { id: number }) {
+export async function DraftSeriesSection({ id, summary = false }: { id: number; /** On the profile: the count, the 3 latest series and a link to the Tournaments page. */ summary?: boolean }) {
   const db = hasDatabase() ? await getDb() : null;
-  const series = db ? await profileSeries(db, id).catch(() => []) : [];
-  if (!series.length) return null;
+  const [series, tourneys] = db ? await Promise.all([profileSeries(db, id).catch(() => []), summary ? tourneysOf(db, { profile: id }).catch(() => []) : []]) : [[], []];
+  if (!series.length && !tourneys.length) return null;
   const lang = (await getLocale()) === "en" ? "en" : "fr";
   const t = await getTranslations("Aoe4Draft");
   const mapName = Object.fromEntries(draftMaps(lang, true).map((m) => [m.slug, m.name]));
@@ -48,6 +49,20 @@ export async function DraftSeriesSection({ id }: { id: number }) {
       </ul>
     </li>
   );
+
+  if (summary) {
+    const tm = await getTranslations("Aoe4MyTourneys");
+    return (
+      <section className="space-y-2 rounded-xl border border-border bg-card p-4 sm:p-5" aria-labelledby="draft-series">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+          <h2 id="draft-series" className="text-lg font-semibold">{t("blockTitle")}</h2>
+          <Link href={`/aoe4/joueurs/${id}/tournois`} className="text-sm font-semibold text-info-text underline underline-offset-4">{tm("seeAll")}</Link>
+        </div>
+        <p className="text-xs text-muted-foreground">{tm("summary", { n: tourneys.length, s: series.length })}</p>
+        {series.length ? <ul className="divide-y divide-border">{series.slice(0, 3).map((x) => <Row key={x.id} s={x} />)}</ul> : null}
+      </section>
+    );
+  }
 
   return (
     <section className="space-y-2 rounded-xl border border-border bg-card p-4 sm:p-5" aria-labelledby="draft-series">

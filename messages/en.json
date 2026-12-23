@@ -1421,7 +1421,9 @@
     "tournamentDesc": "Brackets, groups and Swiss rounds",
     "buildsAll": "All builds",
     "buildFavorites": "My favourites",
-    "buildFavoritesDesc": "The builds you kept"
+    "buildFavoritesDesc": "The builds you kept",
+    "myTournaments": "My tournaments",
+    "myTournamentsDesc": "Matches to play and results"
   },
   "Lol": {
     "hubSignIn": "Sign in to see your profile and games.",
@@ -1639,7 +1641,8 @@
     "tabBadges": "Badges",
     "customTitle": "Custom games",
     "customHint": "Your training games between players, read from the game. They count neither in ranked stats nor in My progress, and have no detailed analysis.",
-    "customVs": "vs"
+    "customVs": "vs",
+    "tabTournaments": "Tournaments"
   },
   "Aoe4Boards": {
     "title": "Leaderboards",
@@ -6046,7 +6049,7 @@
     "how": "How it works",
     "how1": "Create the room, then send the link to your opponent: they join with their account.",
     "how2": "Maps: each player bans some, then you pick them in turn; the last one is drawn at random among those left.",
-    "how3": "Civs: each player bans civs from their opponent (the one who banned may still play them). For each game you take in turn 2 civs in 1v1 (3 in 2v2, 4 in 3v3): a civ taken is no longer free for the other side. Then each removes (snipes) one of the opponent's. In 1v1, a civ a player has already played can't be taken again by that player.",
+    "how3": "Civs: each player bans civs from their opponent (the one who banned may still play them). For each game you take in turn 2 civs in 1v1 (3 in 2v2, 4 in 3v3): a civ taken is no longer free for the other side. Then each removes (snipes) one of the opponent's. A civ a side has already played can't be taken again by that side, in 1v1 and in teams. In a long team series, the first games' civs come back when too few are left.",
     "how4": "After each game, both players report the winner: the game counts once both agree.",
     "roomTitle": "{format} draft",
     "share": "Copy link",
@@ -6122,7 +6125,8 @@
     "weWon": "My team won",
     "civBansChoice": "Civilization bans per player",
     "civBansAuto": "Auto",
-    "civBansHint": "Each player bans civs from their opponent only. Auto: 1 ban each up to BO3, 2 beyond. 0 for a series without bans."
+    "civBansHint": "Each player bans civs from their opponent only. Auto: 1 ban each up to BO3, 2 beyond. 0 for a series without bans.",
+    "playedHint": "Civs your side already played in this series are greyed out: you can't pick them again."
   },
   "Aoe4CivMatch": {
     "title": "Which civ is for me?",
@@ -6581,5 +6585,33 @@
     "importGo": "Add to my favourites",
     "imported": "{added, plural, =0 {No build added} one {# build added} other {# builds added}} out of {read, plural, =0 {no link read} one {# link read} other {# links read}}.",
     "tooMany": "Too many imports at once, try again in an hour."
+  },
+  "Aoe4MyTourneys": {
+    "title": "My tournaments",
+    "playerTitle": "{name}'s tournaments",
+    "lead": "Your 1DIFF tournaments: the match to play, those to come and your results.",
+    "live": "In progress",
+    "upcoming": "Upcoming",
+    "done": "Finished",
+    "organized": "The ones I organize",
+    "notStarted": "Registered, the tournament hasn't started.",
+    "nextMatch": "Your turn: against {name}",
+    "nextMatchPlayer": "Next match: against {name}",
+    "nextMatchOpen": "A match is ready to be played.",
+    "waitingNext": "Waiting for the next opponent.",
+    "out": "Eliminated · {wins} W, {losses} L",
+    "place": "{place, selectordinal, =1 {Tournament winner} =2 {Finalist} one {#st place} two {#nd place} few {#rd place} other {#th place}}",
+    "record": "Finished · {wins} W, {losses} L",
+    "organizerTag": "Organizer",
+    "goRoom": "Open the room",
+    "goMatch": "See my match",
+    "see": "View",
+    "emptyTitle": "No tournament yet.",
+    "emptyPlayer": "This player has no 1DIFF tournament yet.",
+    "emptyText": "Create yours in two minutes, or join one with the link the organizer sends you.",
+    "joinHint": "To join a tournament, open the link the organizer sends you.",
+    "summary": "{n, plural, =0 {No tournament} one {# tournament} other {# tournaments}} · {s, plural, =0 {no series played} one {# series played} other {# series played}}",
+    "seeAll": "See all tournaments",
+    "finished": "finished"
   }
 }

@@ -1421,7 +1421,9 @@
     "tournamentDesc": "Arbres, poules et rondes suisses",
     "buildsAll": "Tous les builds",
     "buildFavorites": "Mes favoris",
-    "buildFavoritesDesc": "Les builds que tu as gardés"
+    "buildFavoritesDesc": "Les builds que tu as gardés",
+    "myTournaments": "Mes tournois",
+    "myTournamentsDesc": "Matchs à jouer et résultats"
   },
   "Lol": {
     "hubSignIn": "Connecte-toi pour retrouver ton profil et tes parties.",
@@ -1639,7 +1641,8 @@
     "tabBadges": "Badges",
     "customTitle": "Parties personnalisées",
     "customHint": "Tes entraînements entre joueurs, lus dans le jeu. Ils ne comptent ni dans les stats classées ni dans Ma progression, et n'ont pas d'analyse détaillée.",
-    "customVs": "contre"
+    "customVs": "contre",
+    "tabTournaments": "Tournois"
   },
   "Aoe4Boards": {
     "title": "Classements",
@@ -6046,7 +6049,7 @@
     "how": "Comment ça marche",
     "how1": "Crée la room, puis envoie le lien à ton adversaire : il la rejoint avec son compte.",
     "how2": "Cartes : chacun en bannit, puis vous les choisissez à tour de rôle ; la dernière est tirée au sort parmi celles qui restent.",
-    "how3": "Civs : chacun bannit des civs à son adversaire (lui-même peut encore les jouer). À chaque partie, vous prenez à tour de rôle 2 civs en 1v1 (3 en 2v2, 4 en 3v3) : une civ prise n'est plus disponible pour l'autre. Puis chacun retire (snipe) l'une de celles de l'adversaire. En 1v1, une civ déjà jouée ne peut plus être reprise par le même joueur.",
+    "how3": "Civs : chacun bannit des civs à son adversaire (lui-même peut encore les jouer). À chaque partie, vous prenez à tour de rôle 2 civs en 1v1 (3 en 2v2, 4 en 3v3) : une civ prise n'est plus disponible pour l'autre. Puis chacun retire (snipe) l'une de celles de l'adversaire. Une civ déjà jouée ne peut plus être reprise par le même camp, en 1v1 comme en équipe. Dans une longue série en équipe, les civs des premières parties reviennent quand il n'en reste plus assez.",
     "how4": "Après chaque partie, les deux joueurs indiquent le gagnant : la partie compte quand les deux sont d'accord.",
     "roomTitle": "Draft {format}",
     "share": "Copier le lien",
@@ -6122,7 +6125,8 @@
     "weWon": "Mon équipe a gagné",
     "civBansChoice": "Civilisations bannies par joueur",
     "civBansAuto": "Auto",
-    "civBansHint": "Chaque joueur bannit des civs à son adversaire seulement. Auto : 1 ban chacun jusqu'au BO3, 2 au-delà. 0 pour une série sans ban."
+    "civBansHint": "Chaque joueur bannit des civs à son adversaire seulement. Auto : 1 ban chacun jusqu'au BO3, 2 au-delà. 0 pour une série sans ban.",
+    "playedHint": "Les civs déjà jouées par ton camp dans cette série sont grisées : tu ne peux pas les reprendre."
   },
   "Aoe4CivMatch": {
     "title": "Quelle civ pour moi ?",
@@ -6581,5 +6585,33 @@
     "importGo": "Ajouter à mes favoris",
     "imported": "{added, plural, =0 {Aucun build ajouté} one {# build ajouté} other {# builds ajoutés}} sur {read, plural, =0 {aucun lien lu} one {# lien lu} other {# liens lus}}.",
     "tooMany": "Trop d'imports d'un coup, réessaie dans une heure."
+  },
+  "Aoe4MyTourneys": {
+    "title": "Mes tournois",
+    "playerTitle": "Tournois de {name}",
+    "lead": "Tes tournois 1DIFF : le match à jouer, ceux à venir et tes résultats.",
+    "live": "En cours",
+    "upcoming": "À venir",
+    "done": "Terminés",
+    "organized": "Ceux que j'organise",
+    "notStarted": "Inscrit, le tournoi n'a pas commencé.",
+    "nextMatch": "À toi de jouer : contre {name}",
+    "nextMatchPlayer": "Prochain match : contre {name}",
+    "nextMatchOpen": "Un match est prêt à être joué.",
+    "waitingNext": "En attente du prochain adversaire.",
+    "out": "Éliminé · {wins} V, {losses} D",
+    "place": "{place, plural, =1 {Vainqueur du tournoi} =2 {Finaliste} other {#e place}}",
+    "record": "Terminé · {wins} V, {losses} D",
+    "organizerTag": "Organisateur",
+    "goRoom": "Ouvrir la room",
+    "goMatch": "Voir mon match",
+    "see": "Voir",
+    "emptyTitle": "Aucun tournoi pour l'instant.",
+    "emptyPlayer": "Ce joueur n'a pas encore de tournoi 1DIFF.",
+    "emptyText": "Crée le tien en deux minutes, ou rejoins-en un avec le lien que l'organisateur t'envoie.",
+    "joinHint": "Pour rejoindre un tournoi, ouvre le lien que l'organisateur t'envoie.",
+    "summary": "{n, plural, =0 {Aucun tournoi} one {# tournoi} other {# tournois}} · {s, plural, =0 {aucune série jouée} one {# série jouée} other {# séries jouées}}",
+    "seeAll": "Voir tous les tournois",
+    "finished": "terminé"
   }
 }
