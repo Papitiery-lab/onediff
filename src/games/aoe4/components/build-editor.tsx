@@ -307,7 +307,7 @@ export function BuildEditor({ id, initial, civs, ages, strategies, labels: L, si
                     <summary aria-label={L.more} title={L.more} className={cn(iconBtn, "cursor-pointer list-none [&::-webkit-details-marker]:hidden")}>
                       <MoreHorizontal className="size-4" aria-hidden />
                     </summary>
-                    <div className="absolute right-0 z-20 mt-1 w-56 overflow-hidden rounded-lg border border-border bg-popover py-1 shadow-md" onClick={(e) => (e.currentTarget.parentElement as HTMLDetailsElement).removeAttribute("open")}>
+                    <div className="absolute right-0 z-[var(--z-popover)] mt-1 w-56 overflow-hidden rounded-lg border border-border bg-popover py-1 shadow-md" onClick={(e) => (e.currentTarget.parentElement as HTMLDetailsElement).removeAttribute("open")}>
                       <button type="button" className={menuItem} disabled={s.age >= 4} onClick={() => shiftAge(i, 1)}>{L.nextAge}</button>
                       <button type="button" className={menuItem} disabled={s.age <= 1} onClick={() => shiftAge(i, -1)}>{L.prevAge}</button>
                       <button type="button" className={menuItem} disabled={d.steps.length >= MAX_STEPS} onClick={() => add(i, true)}>{L.duplicate}</button>

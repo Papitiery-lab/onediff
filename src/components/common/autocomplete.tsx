@@ -217,7 +217,7 @@ export function Autocomplete({
           role="listbox"
           aria-label={label}
           className={cn(
-            "absolute inset-x-0 top-full z-40 mt-1.5 max-h-96 min-w-64 animate-in overflow-auto rounded-xl border border-info/25 bg-info-surface p-1 text-left text-sm shadow-[0_18px_48px_rgb(0_0_0/0.3)] fade-in slide-in-from-top-1 duration-150",
+            "absolute inset-x-0 top-full z-[var(--z-popover)] mt-1.5 max-h-96 min-w-64 animate-in overflow-auto rounded-xl border border-info/25 bg-info-surface p-1 text-left text-sm shadow-[0_18px_48px_rgb(0_0_0/0.3)] fade-in slide-in-from-top-1 duration-150",
             listClassName,
           )}
         >

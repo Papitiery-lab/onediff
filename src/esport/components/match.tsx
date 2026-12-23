@@ -95,7 +95,7 @@ function CivPreview({ m }: { m: Match }) {
   return (
     <div
       role="tooltip"
-      className="pointer-events-none invisible absolute top-full left-0 z-30 mt-1 w-80 max-w-[92vw] max-sm:hidden max-sm:group-focus-within/match:block max-sm:group-hover/match:block rounded-lg border border-foreground/20 bg-popover p-2 text-xs opacity-0 shadow-lg transition-opacity group-focus-within/match:visible group-focus-within/match:opacity-100 group-hover/match:visible group-hover/match:opacity-100"
+      className="pointer-events-none invisible absolute top-full left-0 z-[var(--z-popover)] mt-1 w-80 max-w-[92vw] max-sm:hidden max-sm:group-focus-within/match:block max-sm:group-hover/match:block rounded-lg border border-foreground/20 bg-popover p-2 text-xs opacity-0 shadow-lg transition-opacity group-focus-within/match:visible group-focus-within/match:opacity-100 group-hover/match:visible group-hover/match:opacity-100"
     >
       <p className="mb-1 font-semibold text-muted-foreground">{t("civilizationsPlayed")}</p>
       <ul className="space-y-1.5">

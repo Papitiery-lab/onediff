@@ -691,6 +691,17 @@ main h1.text-center:not(.no-bar)::after {
 
 /* Where a page's own sticky bar sits (civilization pages): under the site header, and from md up
    also under the game tabs, which stick there too (game-tabs.tsx: top 81px, 94px high). */
+/* Layers, from the page up (audit 23/12: a page element at z-20 painted over the open tab menu). Pages never go above
+   --z-popover; the site's own bars and menus sit above them. Use these, not loose numbers. */
+:root {
+  --z-content: 10;
+  --z-sticky: 20; /* a page's own sticky bars */
+  --z-popover: 25; /* dropdowns and tooltips inside a page */
+  --z-bar: 30; /* the game tabs bar and its menu */
+  --z-menu: 40; /* site header and its menus */
+  --z-modal: 50; /* bottom bar, sheets, dialogs */
+  --z-toast: 60;
+}
 :root {
   --header-h: 57px;
   --tabs-h: 94px;
