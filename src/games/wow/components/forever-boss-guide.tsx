@@ -1,6 +1,6 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { FOREVER_RAIDS, type BossSheet } from "@/games/wow/forever-bosses";
+import { FOREVER_RAIDS, type BossSheet } from "@/games/wow/wiki-content/forever-bosses";
 import { getForeverZones, type ForeverZone } from "@/games/wow/forever-logs";
 
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
