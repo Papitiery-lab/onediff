@@ -223,17 +223,17 @@ export async function ForeverAuctions({ searchParams }: { searchParams: Promise<
                   <table className="w-full text-sm">
                     <thead className="bg-muted/50 text-left text-xs text-muted-foreground">
                       <tr>
-                        <th scope="col" className="px-3 py-2 font-semibold">
+                        <th scope="col" className="w-full px-3 py-2 font-semibold">
                           {TEXT.item[lang]}
                         </th>
                         <th scope="col" className="px-3 py-2 text-right font-semibold" aria-sort={p.tri === "prix" ? (p.dir === "asc" ? "ascending" : "descending") : "none"}>
-                          <Link href={sortLink("prix")} className="inline-flex min-h-9 items-center hover:text-foreground">
+                          <Link href={sortLink("prix")} className="inline-flex min-h-9 items-center whitespace-nowrap hover:text-foreground">
                             {TEXT.price[lang]}
                             {arrow("prix")}
                           </Link>
                         </th>
                         <th scope="col" className="px-3 py-2 text-right font-semibold" aria-sort={p.tri === "offres" ? (p.dir === "asc" ? "ascending" : "descending") : "none"}>
-                          <Link href={sortLink("offres")} className="inline-flex min-h-9 items-center hover:text-foreground">
+                          <Link href={sortLink("offres")} className="inline-flex min-h-9 items-center whitespace-nowrap hover:text-foreground">
                             {TEXT.offers[lang]}
                             {arrow("offres")}
                           </Link>
@@ -286,7 +286,7 @@ function ItemRow({ r, it }: { r: ForeverPrice; it: { name: string; quality: stri
   const color = it && it.quality !== "COMMON" && it.quality !== "POOR" ? QUALITY_COLOR[it.quality] : undefined;
   return (
     <tr>
-      <td className="max-w-0 px-3 py-2">
+      <td className="w-full max-w-0 px-3 py-2">
         <span className="flex items-center gap-2.5">
           {it?.icon ? <img src={it.icon} alt="" width={32} height={32} className="size-8 shrink-0 rounded-md border-2" style={{ borderColor: color ?? (it ? QUALITY_COLOR[it.quality] : undefined) }} loading="lazy" /> : <span className="size-8 shrink-0 rounded-md bg-muted" />}
           <span className="truncate font-medium" style={{ color }}>
