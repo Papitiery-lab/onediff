@@ -79,6 +79,7 @@ export const WOW_FOREVER_NAV: GameNav = {
       soon: !OPEN.wowForever,
       links: [
         { href: "/wow/forever/meta", label: "wowMetaPve", desc: "wowForeverMetaDesc", soon: !OPEN.wowForever },
+        { href: "/wow/forever/meta/tier-list", label: "wowRaidTier", desc: "wowRaidTierDesc", soon: !OPEN.wowForever },
         { href: "/wow/forever/meta/raid", label: "wowRaidRank", desc: "wowRaidRankDesc", soon: !OPEN.wowForever },
         { href: "/wow/forever/meta/pvp", label: "wowMetaPvp", desc: "wowForeverMetaDesc", soon: !OPEN.wowForever },
       ],

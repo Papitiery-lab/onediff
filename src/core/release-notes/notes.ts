@@ -45,6 +45,8 @@ export const NOTES: ReleaseNote[] = [
       {
         title: b("WoW Forever", "WoW Forever"),
         items: [
+          b("Tier list de raid Forever, boss par boss, d'après les meilleurs parses de Warcraft Logs.", "Forever raid tier list, boss by boss, from Warcraft Logs' best parses."),
+          b("Guides de niveau, donjons, or et JcJ : filtre par classe avec icônes, conseils rangés par type.", "Leveling, dungeons, gold and PvP guides: class filter with icons, tips sorted by type."),
           b("Seules les 9 classes de Forever apparaissent, avec leurs vraies spécialisations (Combat chez le voleur, Maîtrise des bêtes chez le chasseur).", "Only Forever's 9 classes show, with their real specializations (Combat for the rogue, Beast Mastery for the hunter)."),
           b("Recherche : nom puis espace, plus de choix EU/US, texte adapté quand on cherche une guilde.", "Search: name then space, no more EU/US choice, text adapted when looking for a guild."),
           b("Fiche personnage : la guilde est cliquable, 6 emplacements à gauche et à droite, armes et bijoux dessous.", "Character sheet: the guild is clickable, 6 slots on each side, weapons and trinkets below."),

@@ -1324,6 +1324,8 @@
     "wowForeverMetaDesc": "Creators' tips",
     "wowPvpAdvice": "PvP tips",
     "wowPvpAdviceDesc": "Arena and battlegrounds, by class",
+    "wowRaidTier": "Raid tier list",
+    "wowRaidTierDesc": "Specs ranked per boss",
     "wowBuildsDesc": "Talents and gear of the best players",
     "wowMythic": "Mythic+",
     "wowMythicDesc": "Affixes, scores and best keys",
@@ -5577,7 +5579,11 @@
     "raidRankingsDesc": "The best parses of each specialization on every boss, from Warcraft Logs.",
     "ahTile": "Auction house",
     "ahTileDesc": "Prices of the most traded items, per auction house.",
-    "pvpRetailIntro": "Creators' tips for arena and battlegrounds, sorted by class and specialization."
+    "pvpRetailIntro": "Creators' tips for arena and battlegrounds, sorted by class and specialization.",
+    "filterClass": "Filter by class",
+    "everyClass": "All",
+    "raidTier": "Raid tier list",
+    "raidTierDesc": "Specs ranked boss by boss, from the best parses."
   },
   "WowAh": {
     "title": "WoW Forever auction house",
@@ -5622,7 +5628,13 @@
     "zones": "Raids",
     "bosses": "Bosses",
     "classes": "Classes",
-    "specs": "Specializations"
+    "specs": "Specializations",
+    "role": "Role",
+    "roleDps": "Damage",
+    "roleHeal": "Healing",
+    "tierTitle": "WoW Forever raid tier list",
+    "tierIntro": "Specializations ranked boss by boss from what their best players achieve, according to Warcraft Logs.",
+    "tierBasis": "Ranked by the median of each specialization's top 20 parses against the best one (S from 95%, A from 85%, B from 70%). It shows what the best players achieve, so it favours specs that are played a lot at the top. A spec with fewer than 5 parses is left out. Tap a spec to see its parses."
   },
   "LolKnowledge": {
     "title": "What creators say",

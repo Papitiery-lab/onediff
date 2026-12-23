@@ -1324,6 +1324,8 @@
     "wowForeverMetaDesc": "Conseils des créateurs",
     "wowPvpAdvice": "Conseils JcJ",
     "wowPvpAdviceDesc": "Arène et champs de bataille, par classe",
+    "wowRaidTier": "Tier list de raid",
+    "wowRaidTierDesc": "Les spés rangées par boss",
     "wowBuildsDesc": "Talents et équipement des meilleurs joueurs",
     "wowMythic": "Mythique+",
     "wowMythicDesc": "Affixes, scores et meilleures clés",
@@ -5577,7 +5579,11 @@
     "raidRankingsDesc": "Les meilleurs parses de chaque spécialisation sur chaque boss, d'après Warcraft Logs.",
     "ahTile": "Hôtel des ventes",
     "ahTileDesc": "Les prix des objets les plus échangés, par hôtel des ventes.",
-    "pvpRetailIntro": "Les conseils des créateurs pour l'arène et les champs de bataille, classés par classe et par spécialisation."
+    "pvpRetailIntro": "Les conseils des créateurs pour l'arène et les champs de bataille, classés par classe et par spécialisation.",
+    "filterClass": "Filtrer par classe",
+    "everyClass": "Toutes",
+    "raidTier": "Tier list de raid",
+    "raidTierDesc": "Les spés rangées boss par boss, d'après les meilleurs parses."
   },
   "WowAh": {
     "title": "Hôtel des ventes WoW Forever",
@@ -5622,7 +5628,13 @@
     "zones": "Raids",
     "bosses": "Boss",
     "classes": "Classes",
-    "specs": "Spécialisations"
+    "specs": "Spécialisations",
+    "role": "Rôle",
+    "roleDps": "Dégâts",
+    "roleHeal": "Soins",
+    "tierTitle": "Tier list de raid WoW Forever",
+    "tierIntro": "Les spécialisations rangées boss par boss selon ce que font leurs meilleurs joueurs, d'après Warcraft Logs.",
+    "tierBasis": "Classement par médiane des 20 meilleurs parses de chaque spécialisation, comparée à la meilleure (S dès 95 %, A dès 85 %, B dès 70 %). Elle montre ce que réussissent les meilleurs joueurs, donc elle favorise les spés très jouées au sommet. Une spé avec moins de 5 parses n'apparaît pas. Touche une spé pour voir ses parses."
   },
   "LolKnowledge": {
     "title": "Ce que disent les créateurs",

@@ -6,7 +6,7 @@ export async function generateMetadata() {
   return autoSeo("/wow/conseils/pvp", (await getTranslations("WowAdvice"))("pvpTitle"));
 }
 
-export default async function Page() {
+export default async function Page({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const t = await getTranslations("WowAdvice");
-  return <SavoirTopicList version="retail" topic="pvp" title={t("pvpTitle")} intro={t("pvpRetailIntro")} />;
+  return <SavoirTopicList version="retail" topic="pvp" title={t("pvpTitle")} intro={t("pvpRetailIntro")} searchParams={searchParams} />;
 }
