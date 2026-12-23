@@ -10,16 +10,19 @@ export function FilterLinks({
   items,
   current,
   wrap = false,
+  menu = false,
 }: {
   label: string;
   items: { value: string; label: string; href: string; icon?: ReactNode; /** Show only the icon (the label stays for screen readers and the tooltip). */ iconOnly?: boolean; /** A shorter label for phones. */ short?: string; /** A choice that leads nowhere (no game): shown greyed, not a link. */ disabled?: boolean }[];
   current: string;
   /** true: on wide screens only; "always": on phones too, so every choice shows without scrolling. */
   wrap?: boolean | "always";
+  /** Always a "Label Value ▾" menu, whatever the number of values (the tier lists put Mode, Rank and Map side by side). */
+  menu?: boolean;
 }) {
   // One shape for filters (lot D): outlined chips; beyond 4 values on a wide screen, or 3 on a phone, a "Label  Value ▾" menu.
-  const many = items.length > 4;
-  const some = items.length > 3;
+  const many = menu || items.length > 4;
+  const some = menu || items.length > 3;
   const current_ = items.find((i) => i.value === current);
   return (
     <>

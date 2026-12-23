@@ -383,7 +383,7 @@ export async function AccountWithDb() {
       </FoldSection>
       <FoldSection id="preferences" open={false} titleClassName="text-2xl font-bold" title={t("groupPrefs")} className="scroll-mt-40 space-y-6">
       <form action={signOut}>
-        <button className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
+        <button className="inline-flex min-h-10 items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
           <LogOut className="size-4" /> {t("signOut")}
         </button>
       </form>

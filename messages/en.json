@@ -808,7 +808,9 @@
     "generalVs": "Beating {civ}, whatever you play",
     "matchupWinRate": "{rate} win rate in ranked 1v1",
     "youPlay": "You play",
-    "counterPick": "Filter by the civilization you play"
+    "counterPick": "Filter by the civilization you play",
+    "storyTitle": "The story of {civ}",
+    "read": "Read"
   },
   "Aoe4Enc": {
     "title": "Encyclopedia",
@@ -1662,7 +1664,7 @@
   "Aoe4Civs": {
     "plus": "{rank} +",
     "allRanksPlus": "Bronze +",
-    "title": "Civilizations",
+    "title": "Civilization tier list",
     "metaTitle": "AoE IV civilization tier list",
     "mode": "Mode",
     "elo": "Elo",
@@ -1688,7 +1690,9 @@
     "allRanks": "All ranks",
     "seeCivPage": "Builds, tips and counters",
     "tierCount": "{count, plural, one {# civilization} other {# civilizations}}",
-    "bandText": "Civilizations ranked by win rate over everyone's ranked games."
+    "bandText": "Civilizations ranked by win rate over everyone's ranked games.",
+    "totalGames": "Games analysed",
+    "patchLabel": "Patch"
   },
   "Aoe4Stats": {
     "filter": "{key, select, rm_1v1 {Ranked 1v1} rm_solo {Ranked solo} rm_team {Ranked team} rm_2v2 {Ranked 2v2} rm_3v3 {Ranked 3v3} rm_4v4 {Ranked 4v4} qm_1v1 {Quick Match 1v1} qm_2v2 {Quick Match 2v2} qm_3v3 {Quick Match 3v3} qm_4v4 {Quick Match 4v4} other {{key}}}",
@@ -3262,7 +3266,15 @@
     "presence": "Presence",
     "games": "Games",
     "proSources": "Pro games: Leaguepedia, refreshed every few hours.",
-    "soloSources": "Solo queue: ranked games read by 1DIFF through the Riot Games API."
+    "soloSources": "Solo queue: ranked games read by 1DIFF through the Riot Games API.",
+    "tierMeaning": {
+      "S+": "The best picks right now",
+      "S": "Very strong",
+      "A": "Solid",
+      "B": "Decent",
+      "C": "Behind",
+      "D": "Avoid"
+    }
   },
   "ProTier": {
     "mapsPlayed": "Maps played in these tournaments (games)",
@@ -4730,7 +4742,10 @@
     "consumablesNone": "Not enough readable Warcraft Logs fights for this specialization: its consumables aren't shown rather than guessed.",
     "stamp": "{season} · data from {date}",
     "stampDate": "Data from {date}",
-    "pvpSeason": "PvP season {n}"
+    "pvpSeason": "PvP season {n}",
+    "tier": "Tier",
+    "tierSeason": "Season",
+    "tierRuns": "Runs analysed"
   },
   "PokemonArena": {
     "builderTeam": "My team from the builder",
@@ -6249,7 +6264,7 @@
   },
   "Aoe4Paths": {
     "title": "Paths by level",
-    "lead": "The tips of the 1DIFF base in the order to learn them: six steps per level, each with its tips (and the video they come from) and the tool to practise. Tick a step once you master it.",
+    "lead": "Six steps per level, in the order to learn them.",
     "levels": "Levels",
     "level_debutant": "Beginner",
     "level_debutant_ranks": "Bronze, Silver",

@@ -1,3 +1,4 @@
+import { FoldSection } from "@/components/common/fold-section";
 import { getLocale, getTranslations } from "next-intl/server";
 import { civLabel, modeLabel } from "@/games/aoe4/aoe4world/labels";
 import { loadMetaGames } from "@/games/aoe4/gamification/load";
@@ -9,13 +10,12 @@ import { BadgeGrid } from "./badge-grid";
 export async function MetaBadges({ profileIds }: { profileIds: number[] }) {
   const [t, locale, { games, meta }] = await Promise.all([getTranslations("Aoe4Gamification"), getLocale(), loadMetaGames(profileIds)]);
   const lang = locale === "en" ? "en" : "fr";
-  const title = <h2 className="text-lg font-semibold">{t("metaTitle")}</h2>;
+  const title = t("metaTitle");
   if (meta.size === 0)
     return (
-      <section className="space-y-3">
-        {title}
+      <FoldSection title={title}>
         <p className="text-sm text-muted-foreground">{t("metaPending")}</p>
-      </section>
+      </FoldSection>
     );
   const badges = metaBadges(games, meta).map((b) => {
     const v = { ...b.detail.values };
@@ -32,10 +32,9 @@ export async function MetaBadges({ profileIds }: { profileIds: number[] }) {
     };
   });
   return (
-    <section className="space-y-3">
-      {title}
+    <FoldSection title={title}>
       <p className="text-sm text-muted-foreground">{t("metaLead")}</p>
       <BadgeGrid badges={badges} />
-    </section>
+    </FoldSection>
   );
 }
