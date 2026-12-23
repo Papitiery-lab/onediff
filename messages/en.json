@@ -6613,5 +6613,27 @@
     "summary": "{n, plural, =0 {No tournament} one {# tournament} other {# tournaments}} · {s, plural, =0 {no series played} one {# series played} other {# series played}}",
     "seeAll": "See all tournaments",
     "finished": "finished"
+  },
+  "Aoe4GamesList": {
+    "typeLabel": "Kind of game",
+    "formatLabel": "Format",
+    "type": {
+      "all": "All",
+      "rm": "Ranked",
+      "qm": "Quick",
+      "custom": "Custom"
+    },
+    "format": {
+      "all": "All",
+      "1v1": "1v1",
+      "team": "Team",
+      "2v2": "2v2",
+      "3v3": "3v3",
+      "4v4": "4v4"
+    },
+    "customTag": "Custom",
+    "none": "No game for this choice.",
+    "customNote": "Custom games count neither in statistics nor in rankings. They are saved since 23 December, at each visit of the profile.",
+    "customShort": "Custom"
   }
 }

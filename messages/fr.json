@@ -6613,5 +6613,27 @@
     "summary": "{n, plural, =0 {Aucun tournoi} one {# tournoi} other {# tournois}} · {s, plural, =0 {aucune série jouée} one {# série jouée} other {# séries jouées}}",
     "seeAll": "Voir tous les tournois",
     "finished": "terminé"
+  },
+  "Aoe4GamesList": {
+    "typeLabel": "Type de partie",
+    "formatLabel": "Format",
+    "type": {
+      "all": "Toutes",
+      "rm": "Classées",
+      "qm": "Rapides",
+      "custom": "Personnalisées"
+    },
+    "format": {
+      "all": "Tous",
+      "1v1": "1v1",
+      "team": "Équipe",
+      "2v2": "2v2",
+      "3v3": "3v3",
+      "4v4": "4v4"
+    },
+    "customTag": "Personnalisée",
+    "none": "Aucune partie pour ce choix.",
+    "customNote": "Les parties personnalisées ne comptent ni dans les statistiques ni dans le classement. Elles sont enregistrées depuis le 23 décembre, à chaque visite du profil.",
+    "customShort": "Perso"
   }
 }
