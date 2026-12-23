@@ -53,7 +53,7 @@ async function Changes({ searchParams }: { searchParams: Promise<{ patch?: strin
       ) : (
         <>
           <p className="text-sm text-muted-foreground">
-            {data.champions.length} {tx("championsAnd")}{" "}{data.items.length} {tx("itemsChangedSince")}{" "}{data.previous}.
+            {data.champions.length} {tx("championsAnd")}{" "}{data.items.length} {tx("itemsChangedSince")}{" "}{patchLabel(data.previous)}.
           </p>
           <ul className="space-y-4">
             {data.champions.map((ch) => (
