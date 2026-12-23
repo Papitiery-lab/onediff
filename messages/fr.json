@@ -1,5 +1,6 @@
 {
   "PageTitles": {
+    "learn": "Apprendre",
     "lolPatches": "Changements de patch League of Legends",
     "progress": "Ma progression",
     "simulator": "Simulateur de combat AoE IV",
@@ -1216,6 +1217,8 @@
     "myGames": "Mes parties",
     "statistics": "Statistiques",
     "myAccounts": "Mes comptes",
+    "learnAll": "Tout apprendre",
+    "learnAllDesc": "Patchs, parcours, builds, encyclopédie…",
     "allTools": "Tous les outils",
     "techTree": "Arbre des technologies",
     "teams": "Compositions",
@@ -5905,6 +5908,16 @@
   "Aoe4CivMatch": {
     "title": "Quelle civ pour moi ?",
     "lead": "30 questions sur ta façon de jouer, environ cinq minutes, et 1DIFF te propose les civilisations qui te ressemblent, avec leurs chiffres du moment dans ton mode. Tes réponses restent sur cet appareil.",
+    "progress": "Question {n} sur {total}",
+    "previous": "Question précédente",
+    "setup": "Son setup",
+    "plan": "Son plan",
+    "podium": "Le podium",
+    "build": "Voir un build {civ}",
+    "retake": "Refaire le test",
+    "copy": "Copier mon résultat",
+    "copied": "Résultat copié",
+    "shareText": "Ma civ AoE IV selon 1DIFF : {civ}.",
     "reset": "Recommencer",
     "resultTitle": "Tes civilisations",
     "missing": "Encore {n} question(s) et ton résultat s'affiche ici.",

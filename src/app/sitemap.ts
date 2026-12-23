@@ -26,6 +26,7 @@ export const SITEMAP_PATHS = [
   "/aoe4/patchs",
   "/aoe4/encyclopedie",
   "/aoe4/encyclopedie/conseils",
+  "/aoe4/apprendre",
   "/aoe4/outils",
   "/aoe4/outils/arbre",
   "/aoe4/outils/cartes",

@@ -1,7 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { seoMetadata } from "@/core/site/seo";
 
-type Key = "lolPatches" | "progress" | "simulator" | "bestGames" | "production" | "matchups" | "techTree" | "me" | "hotkeys" | "quiz" | "draft" | "civMatch" | "paths" | "buildEditor";
+type Key = "lolPatches" | "progress" | "simulator" | "bestGames" | "production" | "matchups" | "techTree" | "me" | "hotkeys" | "quiz" | "draft" | "learn" | "civMatch" | "paths" | "buildEditor";
 
 /** `generateMetadata` for a page whose tab title is in the "PageTitles" messages (the language of the URL). */
 export const pageTitle =
