@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { Link } from "@/i18n/navigation";
 import { foreverFullName } from "../forever-surname";
 
-export type RosterRow = { name: string; slug: string; level: number; rank: number; cls: string | null; race: string | null; faction: string | null; gradeLabel: string; icon: React.ReactNode };
+export type RosterRow = { name: string; slug: string; level: number; rank: number; cls: string | null; clsLabel?: string | null; race: string | null; faction: string | null; gradeLabel: string; icon: React.ReactNode };
 type Sort = "rank" | "level" | "name" | "cls";
 
 /** A Forever guild roster with sorts (rank, level, name, class), a name filter and the surname of every character. */
@@ -44,7 +44,7 @@ export function ForeverRoster({ rows, region, labels }: { rows: RosterRow[]; reg
               {m.icon}
               <span className="min-w-0 flex-1">
                 <span className="block truncate font-medium">{foreverFullName(m.name, m.slug)}</span>
-                <span className="block truncate text-xs text-muted-foreground">{[m.cls, m.race, m.faction].filter(Boolean).join(" · ")}</span>
+                <span className="block truncate text-xs text-muted-foreground">{[m.clsLabel ?? m.cls, m.race, m.faction].filter(Boolean).join(" · ")}</span>
               </span>
               <span className="shrink-0 text-right text-xs text-muted-foreground">
                 <span className="block">{m.rank === 0 ? `★ ${labels.master}` : m.gradeLabel}</span>

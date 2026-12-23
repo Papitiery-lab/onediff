@@ -137,6 +137,15 @@ export const SCHEMA = [
     sub smallint NOT NULL,
     inv text NOT NULL DEFAULT ''
   )`,
+  // Name, quality and icon of the items shown on the auction house page, per language (read once, then kept).
+  `CREATE TABLE IF NOT EXISTS wow_item_label (
+    id integer NOT NULL,
+    lang text NOT NULL,
+    name text NOT NULL,
+    quality text NOT NULL DEFAULT 'COMMON',
+    icon text,
+    PRIMARY KEY (id, lang)
+  )`,
   // E-sport predictions (pronostics): one vote per user per match, for every game. pick = side (1 or 2)
   // of the match, pick_name = the player or team picked, kept to void the vote if the draw changes.
   `CREATE TABLE IF NOT EXISTS predictions (
