@@ -125,7 +125,11 @@ function BottomBar({ nav, tab, path }: { nav: GameNav; tab?: GameTab; path: stri
   const rest = folded ? all.slice(BAR_MAX - 1) : [];
   const moreOn = rest.some((x) => x === tab);
   // A new page closes the sheet.
-  useEffect(() => setSheet(false), [path]);
+  const [sheetPath, setSheetPath] = useState(path);
+  if (sheetPath !== path) {
+    setSheetPath(path);
+    setSheet(false);
+  }
   const cell = (on: boolean) => cn("flex w-full flex-col items-center gap-0.5 px-0.5 pt-2 pb-1.5 text-[11px] leading-tight tracking-tight", on ? "text-info-text" : "text-muted-foreground");
   const bubble = (on: boolean) => cn("grid h-7 w-11 place-items-center rounded-full transition-colors", on && "bg-info/15");
   return (
