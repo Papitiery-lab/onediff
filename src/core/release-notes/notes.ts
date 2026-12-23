@@ -63,6 +63,15 @@ export const NOTES: ReleaseNote[] = [
       {
         title: b("WoW Forever", "WoW Forever"),
         items: [
+          b("Seules les 9 classes de Forever apparaissent, avec leurs vraies spécialisations (Combat chez le voleur, Maîtrise des bêtes chez le chasseur).", "Only Forever's 9 classes show, with their real specializations (Combat for the rogue, Beast Mastery for the hunter)."),
+          b("Recherche : nom puis espace, plus de choix EU/US, texte adapté quand on cherche une guilde.", "Search: name then space, no more EU/US choice, text adapted when looking for a guild."),
+          b("Fiche personnage : la guilde est cliquable, 6 emplacements à gauche et à droite, armes et bijoux dessous.", "Character sheet: the guild is clickable, 6 slots on each side, weapons and trinkets below."),
+          b("Classements de raid : icône de classe et lien vers la recherche de chaque joueur.", "Raid rankings: class icon and a link to each player's search."),
+        ],
+      },
+      {
+        title: b("WoW Forever", "WoW Forever"),
+        items: [
           b("Hôtel des ventes : des noms clairs (Alliance, Horde, Blackwater) à la place des numéros, un filtre par catégorie comme en jeu, et la recherche par nom d'objet.", "Auction house: clear names (Alliance, Horde, Blackwater) instead of numbers, a category filter like in game, and search by item name."),
         ],
       },

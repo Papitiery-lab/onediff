@@ -192,7 +192,7 @@ export type ItemInfo = {
 };
 
 /** Quality colours of the game (rare blue, epic purple…), readable on both themes. */
-export const QUALITY_COLOR: Record<string, string> = { POOR: "#9d9d9d", COMMON: "#c8c8c8", UNCOMMON: "#2fbf3a", RARE: "#3d8bff", EPIC: "#b46cff", LEGENDARY: "#ff8f1f", ARTIFACT: "#e6cc80", HEIRLOOM: "#00ccff" };
+export const QUALITY_COLOR: Record<string, string> = { POOR: "#9d9d9d", COMMON: "currentColor", UNCOMMON: "#2fbf3a", RARE: "#3d8bff", EPIC: "#b46cff", LEGENDARY: "#ff8f1f", ARTIFACT: "#e6cc80", HEIRLOOM: "#00ccff" };
 
 /** Item class id of a Forever item (2 weapon, 4 armor, 0 consumable, 7 trade goods…): one small read, cached for days. Null when Blizzard does not know the item. */
 export async function getForeverItemClass(id: number, region = "eu"): Promise<number | null> {
