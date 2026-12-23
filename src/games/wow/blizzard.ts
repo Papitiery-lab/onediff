@@ -1,3 +1,5 @@
+import { getDb } from "@/core/db";
+import { saveSnapshot } from "@/core/db/gate";
 import { wfetch } from "@/games/wow/http";
 import { cacheLife } from "next/cache";
 
@@ -1011,7 +1013,7 @@ export function getForeverPrices(region: string, ruleset: number, house: number)
     AH.set(key, hit);
     return hit;
   }
-  const run = AH_QUEUE.then(() => loadForeverPrices(region, ruleset, house));
+  const run = AH_QUEUE.then(() => loadPricesKept(region, ruleset, house));
   AH_QUEUE = run.then(() => undefined, () => undefined);
   AH.set(key, run);
   while (AH.size > 4) AH.delete(AH.keys().next().value as string);
@@ -1021,6 +1023,26 @@ export function getForeverPrices(region: string, ruleset: number, house: number)
   return run;
 }
 const AH = new Map<string, Promise<ForeverPrice[] | null>>();
+
+/**
+ * The prices of a house, from the database when it holds a copy under an hour old (a restart or a second server then needs no
+ * download from Blizzard), else downloaded and kept there. Rows are stored as plain arrays [id, min, median, qty, listings].
+ */
+async function loadPricesKept(region: string, ruleset: number, house: number): Promise<ForeverPrice[] | null> {
+  const name = `wow-forever-ah/${region}/${house}`;
+  const db = await getDb().catch(() => null);
+  if (db) {
+    try {
+      const rows = await db.query<{ data: number[][]; fresh: boolean }>(`SELECT data, saved_at > now() - interval '55 minutes' AS fresh FROM api_snapshot WHERE name = $1`, [name]);
+      if (rows[0]?.fresh && Array.isArray(rows[0].data)) return rows[0].data.map(([id, min, median, qty, listings]) => ({ id, min, median, qty, listings }));
+    } catch (e) {
+      console.error(e);
+    }
+  }
+  const list = await loadForeverPrices(region, ruleset, house);
+  if (db && list && list.length > 0) await saveSnapshot(db, name, list.map((r) => [r.id, r.min, r.median, r.qty, r.listings])).catch((e) => console.error(e));
+  return list;
+}
 let AH_QUEUE: Promise<void> = Promise.resolve();
 
 async function loadForeverPrices(region: string, ruleset: number, house: number, locale = "fr_FR"): Promise<ForeverPrice[] | null> {

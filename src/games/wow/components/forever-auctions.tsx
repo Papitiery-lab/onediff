@@ -2,7 +2,7 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { EmptyState } from "@/components/common/empty-state";
 import { Link } from "@/i18n/navigation";
-import { getForeverAuctionIndex, getForeverItem, getForeverPrices, getRetailItemLite, QUALITY_COLOR, searchItemIds, type ForeverPrice } from "@/games/wow/blizzard";
+import { getForeverAuctionIndex, getForeverPrices, QUALITY_COLOR, searchItemIds, type ForeverPrice } from "@/games/wow/blizzard";
 import {
   CAMP_CITIES,
   CAMP_LABEL,
@@ -23,7 +23,7 @@ import {
   type Mode,
   type SortKey,
 } from "@/games/wow/forever-ah-model";
-import { getItemMetas } from "@/games/wow/forever-item-meta";
+import { getItemLabels, getItemMetas, type ItemLabel } from "@/games/wow/forever-item-meta";
 import { AhRemember } from "@/games/wow/components/ah-remember";
 import { isRegion, type WowRegion } from "@/games/wow/model";
 
@@ -47,7 +47,7 @@ const TEXT = {
 } satisfies Record<string, Record<Lang, string>>;
 const fill = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k: string) => String(v[k] ?? ""));
 
-const PAGE = 100;
+const PAGE = 60;
 type Search = Record<string, string | string[] | undefined>;
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? "";
 
@@ -157,10 +157,10 @@ export async function ForeverAuctions({ searchParams }: { searchParams: Promise<
   const pool = byDemand.filter((r) => matches(metas.get(r.id), p));
   const sorted = sortRows(pool, p.tri, p.dir);
 
-  const wanted = sorted.slice(0, p.n + 40);
-  const items = await Promise.all(wanted.map(async (r) => (await getForeverItem(r.id, loc, region)) ?? (await getRetailItemLite(r.id, loc, region))));
+  const wanted = sorted.slice(0, p.n + 20);
+  const labels = await getItemLabels(region, wanted.map((r) => r.id), lang);
   // An item Blizzard gives no name for is hidden (a bare number helps nobody), unless it was looked up by its number.
-  const named = wanted.map((r, i) => ({ r, it: items[i] })).filter((x) => lookup || x.it?.name).slice(0, p.n);
+  const named = wanted.map((r) => ({ r, it: labels.get(r.id) ?? null })).filter((x) => lookup || x.it?.name).slice(0, p.n);
   const armor = CATEGORIES.find((c) => c.key === "armor");
   const sortLink = (key: SortKey) => href(p, { tri: key, dir: p.tri === key && p.dir === "desc" ? "asc" : "desc", n: PAGE });
   const arrow = (key: SortKey) => (p.tri === key ? (p.dir === "desc" ? " ↓" : " ↑") : "");
@@ -281,7 +281,7 @@ function ServerType({ p, lang }: { p: Params; lang: Lang }) {
   );
 }
 
-function ItemRow({ r, it }: { r: ForeverPrice; it: { name: string; quality: string; icon: string | null } | null }) {
+function ItemRow({ r, it }: { r: ForeverPrice; it: ItemLabel | null }) {
   // Grey and white names vanish on the light theme: common items keep the text colour.
   const color = it && it.quality !== "COMMON" && it.quality !== "POOR" ? QUALITY_COLOR[it.quality] : undefined;
   return (
