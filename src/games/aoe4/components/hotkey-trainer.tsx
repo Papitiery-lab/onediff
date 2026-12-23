@@ -245,7 +245,7 @@ export function HotkeyTrainer({ civ, items, labels, lang }: { civ: string; items
         <>
           <p className="text-sm text-muted-foreground">{set.length < 3 ? labels.needMore : labels.setupHelp}</p>
           {editing && (
-            <div className="sticky top-16 z-10 space-y-2 rounded-xl border border-info/60 bg-card p-3 shadow-lg">
+            <div className="sticky top-[calc(var(--page-bar-top)+0.5rem)] z-10 space-y-2 rounded-xl border border-info/60 bg-card p-3 shadow-lg">
               <p className="flex items-center gap-2 text-sm font-medium">
                 <Icon item={items.find((i) => i.id === editing)!} size={32} />
                 {labels.press.replace("{name}", items.find((i) => i.id === editing)!.name)}

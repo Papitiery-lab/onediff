@@ -617,7 +617,7 @@ function Setup(p: {
 
     </section>
     {/* Always in view: beside the choices on a big screen, stuck to the bottom of the screen on a phone. */}
-    <aside className="sticky bottom-[4.5rem] z-20 space-y-2 rounded-xl border border-brand/50 bg-card/95 p-3 shadow-lg backdrop-blur lg:top-24 lg:bottom-auto lg:space-y-3 lg:p-4">
+    <aside className="sticky bottom-[4.5rem] z-20 space-y-2 rounded-xl border border-brand/50 bg-card/95 p-3 shadow-lg backdrop-blur lg:top-[calc(var(--header-h)+1rem)] lg:bottom-auto lg:space-y-3 lg:p-4">
       {p.my && <p className="hidden text-sm font-medium lg:block">{t("youPlay", { team: p.my.title })}</p>}
       <div className="flex flex-wrap gap-2 lg:flex-col">
         <button type="button" onClick={p.onStart} disabled={!p.my || p.loading || !p.references.length} className={cn(btn, "min-w-0 flex-1 justify-center bg-brand px-3 py-2 text-sm text-on-brand hover:opacity-90 lg:px-5 lg:py-2.5 lg:text-base")}>
@@ -1087,7 +1087,7 @@ function Log({ entries }: { entries: LogEntry[] }) {
   }, [entries.length, open]);
   const last = [...entries].reverse().find((e) => e.kind !== "turn");
   return (
-    <aside className="flex max-h-[36rem] flex-col rounded-xl border border-border bg-card lg:sticky lg:top-20" aria-label={t("log.title")}>
+    <aside className="flex max-h-[36rem] flex-col rounded-xl border border-border bg-card lg:sticky lg:top-[calc(var(--header-h)+1rem)]" aria-label={t("log.title")}>
       <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="flex items-center gap-2 border-b border-border px-4 py-2 text-left text-sm font-semibold lg:pointer-events-none">
         <span className="shrink-0">{t("log.title")}</span>
         {!open && last && <span className="min-w-0 flex-1 truncate text-xs font-normal text-muted-foreground lg:hidden">{last.text}</span>}

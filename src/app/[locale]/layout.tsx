@@ -11,6 +11,7 @@ import { cn } from "@/lib/utils";
 import { Breadcrumbs } from "@/components/common/breadcrumbs";
 import { ThemeToggle, themeScript } from "@/components/common/theme-toggle";
 import { GameSwitcher } from "@/components/common/game-switcher";
+import { StickyVars } from "@/components/common/sticky-vars";
 import { GameRail } from "@/components/common/game-rail";
 import { LanguageSwitcher } from "@/components/common/language-switcher";
 import { Toaster } from "@/components/common/toaster";
@@ -218,6 +219,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
           <Toaster />
           <ExternalLinks />
           <MotionLayer />
+          <StickyVars />
         </NextIntlClientProvider>
         {/* Visits and page speed, counted by Cloudflare Web Analytics without cookies (no consent banner needed). The token is public. */}
         {process.env.NODE_ENV === "production" && (

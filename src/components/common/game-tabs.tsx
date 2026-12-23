@@ -317,7 +317,7 @@ function Tabs({ nav, path }: { nav: GameNav; path: string }) {
               )}
             >
               {l.label}
-              {taggable(tab.links ?? []).has(l) && <NewTag since={l.since} mode="dot" className="mb-2 ml-1 align-top" />}
+              {taggable(tab.links ?? []).has(l) && <NewTag since={l.since} />}
             </Link>
           )}
             </Fragment>
@@ -336,7 +336,7 @@ function CurrentTabs({ nav }: { nav: GameNav }) {
 export function GameTabs({ nav }: { nav: GameNav }) {
   return (
     // Large screens: the tabs stay under the header while the page scrolls (UI/UX review, 13/12).
-    <div className="-mt-10 mb-8 mx-[calc(50%-50vw)] max-md:-mt-6 max-md:mb-6 md:sticky md:top-[81px] md:z-20 md:bg-background/90 md:backdrop-blur-md">
+    <div data-game-tabs className="-mt-10 mb-8 mx-[calc(50%-50vw)] max-md:-mt-6 max-md:mb-6 md:sticky md:top-[var(--header-h)] md:z-20 md:bg-background md:shadow-[0_-1px_0_var(--background)]">
       <Suspense fallback={<Tabs nav={nav} path="" />}>
         <CurrentTabs nav={nav} />
       </Suspense>

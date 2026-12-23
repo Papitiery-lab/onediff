@@ -426,7 +426,7 @@ export function Simulator({
             <span className="rounded-md bg-success/15 px-2 py-1 text-success">{t("simTeamA")} · {teams.a.length}/{MAX_SIDE}</span>
           </div>
 
-          <div className={cn("relative mx-auto w-full max-w-3xl overflow-hidden rounded-xl border border-border bg-card", running && "max-lg:sticky max-lg:top-16 max-lg:z-10 max-lg:shadow-lg")} style={{ aspectRatio: `1 / ${TOTAL_H}` }}>
+          <div className={cn("relative mx-auto w-full max-w-3xl overflow-hidden rounded-xl border border-border bg-card", running && "max-lg:sticky max-lg:top-[calc(var(--header-h)+0.5rem)] max-lg:z-10 max-lg:shadow-lg")} style={{ aspectRatio: `1 / ${TOTAL_H}` }}>
             {Array.from({ length: ROWS }, (_, row) =>
               Array.from({ length: COLS }, (_, col) => {
                 const { side, r, c } = toLocal(row, col);
