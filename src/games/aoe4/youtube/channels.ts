@@ -41,7 +41,6 @@ export const CHANNELS: Channel[] = [
   { id: "UCz3evO094jn96uz8aGAw53Q", name: "Jeando Gaming", lang: "fr", keep: "aoe4" },
   { id: "UCidjrp1fZd8TehYD2eYYPvg", name: "Age of Empires", lang: "en", keep: "aoe4" },
   // 08/12: the rest of Martin's list. Handles are guesses, checked against the channel name at runtime.
-  { handle: "EGCTV", name: "EGCTV", lang: "en", keep: "notOther", category: "competition" },
   { handle: "AgeofNoob", name: "Age of Noob", lang: "en", keep: "notOther" },
   { id: "UCK-Nza0xGWLcU3ryXrpk5_A", name: "Farm Man Official", lang: "en", keep: "notOther" },
   { handle: "MisterF", name: "MisterF", lang: "fr", keep: "notOther" },
