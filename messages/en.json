@@ -3204,6 +3204,10 @@
     "building": "Building"
   },
   "Aoe4Preview": {
+    "showMore": "Show more",
+    "shownOf": "{shown} of {total} games",
+    "mapLink": "Map {map}",
+    "civLink": "{civ} civilization page",
     "unfold": "Unfold the game",
     "fold": "Fold the game",
     "full": "See the full analysis",

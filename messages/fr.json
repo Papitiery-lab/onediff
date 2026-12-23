@@ -3204,6 +3204,10 @@
     "seeVideos": "Toutes les vidéos"
   },
   "Aoe4Preview": {
+    "showMore": "Voir plus",
+    "shownOf": "{shown} parties sur {total}",
+    "mapLink": "Carte {map}",
+    "civLink": "Fiche de la civilisation {civ}",
     "unfold": "Déplier la partie",
     "fold": "Replier la partie",
     "full": "Voir l'analyse complète",
