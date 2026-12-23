@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { CustomGame } from "@/games/aoe4/relic/custom-games";
-import { customFits, customOnPage, FORMATS, hasGames, laddersFor, readFilter, TYPES } from "./filters";
+import { customFits, customOnPage, FORMATS, hasGames, ladderCounts, laddersFor, readFilter, TYPES } from "./filters";
 
 const custom = (id: number, startedAt: number, size = 1): CustomGame => ({
   id, startedAt, duration: 600, map: null, mapName: "x",
@@ -40,6 +40,17 @@ describe("history filters", () => {
     expect(hasGames({ type: "custom", format: "team" }, counts, [custom(1, 10)])).toBe(false);
     expect(hasGames({ type: "all", format: "4v4" }, counts, [custom(1, 10, 4)])).toBe(true);
     expect(customFits(custom(1, 10, 2), "2v2")).toBe(true);
+  });
+
+  it("counts games under the names the lists filter on", () => {
+    const n = (games_count: number) => ({ games_count });
+    // aoe4world: season counters at 0, all-time counters per size under "_elo".
+    const counts = ladderCounts([{ rm_solo: n(0), rm_team: n(0), rm_1v1_elo: n(5), rm_2v2_elo: n(7), qm_3v3: n(2) }, { rm_2v2_elo: n(1), rm_4v4_elo: n(0) }]);
+    expect(counts).toMatchObject({ rm_solo: 5, rm_team: 8, rm_2v2: 8, rm_4v4: 0, qm_3v3: 2 });
+    expect(hasGames({ type: "rm", format: "2v2" }, counts, [])).toBe(true);
+    expect(hasGames({ type: "rm", format: "1v1" }, counts, [])).toBe(true);
+    expect(hasGames({ type: "rm", format: "4v4" }, counts, [])).toBe(false);
+    expect(hasGames({ type: "qm", format: "team" }, counts, [])).toBe(true);
   });
 
   it("puts custom games on the page that holds their date", () => {

@@ -6,7 +6,7 @@ import { Link } from "@/i18n/navigation";
 import { myProfiles } from "@/games/aoe4/my-profiles";
 import { getPlayer } from "@/games/aoe4/aoe4world/client";
 import { HistoryFilters, HistoryRows } from "@/games/aoe4/components/history-list";
-import { filterParams, readFilter } from "@/games/aoe4/history/filters";
+import { filterParams, ladderCounts, readFilter } from "@/games/aoe4/history/filters";
 import { loadHistory } from "@/games/aoe4/history/load";
 import { AccountChips } from "@/games/aoe4/components/account-chips";
 import { withParams } from "@/components/common/filter-links";
@@ -37,11 +37,7 @@ async function Games({ searchParams }: { searchParams: Promise<Search> }) {
   const [history, players] = await Promise.all([loadHistory(only ? [only] : mine, filter, page), Promise.all(mine.map((id) => getPlayer(id).catch(() => null)))]);
   const nameOf = new Map(mine.map((id, i) => [id, players[i]?.name ?? String(id)]));
   // Games per ladder, the shown accounts added up: a choice none of them has a game in is greyed.
-  const counts: Record<string, number> = {};
-  players.forEach((p, i) => {
-    if (!p || (only && mine[i] !== only)) return;
-    for (const [key, m] of Object.entries(p.modes)) counts[key] = (counts[key] ?? 0) + m.games_count;
-  });
+  const counts = ladderCounts(players.flatMap((p, i) => (p && (!only || mine[i] === only) ? [p.modes] : [])));
   const keep = { compte: only ? String(only) : undefined, ...choice };
 
   return (
@@ -50,8 +46,8 @@ async function Games({ searchParams }: { searchParams: Promise<Search> }) {
         <AccountChips accounts={mine} current={only ?? "all"} href={(id) => withParams(PATH, keep, { compte: id ? String(id) : undefined, page: undefined })} />
         <HistoryFilters path={PATH} keep={{ compte: keep.compte }} filter={filter} counts={counts} custom={history.custom} />
       </div>
-      <Suspense fallback={<HistoryRows rows={history.rows} digests={false} names={only ? undefined : nameOf} />}>
-        <HistoryRows rows={history.rows} names={only ? undefined : nameOf} />
+      <Suspense fallback={<HistoryRows customOnly={filter.type === "custom"} rows={history.rows} digests={false} names={only ? undefined : nameOf} />}>
+        <HistoryRows customOnly={filter.type === "custom"} rows={history.rows} names={only ? undefined : nameOf} />
       </Suspense>
       <nav aria-label={t("pages")} className="flex items-center justify-between pt-2 text-sm">
         {page > 1 ? (

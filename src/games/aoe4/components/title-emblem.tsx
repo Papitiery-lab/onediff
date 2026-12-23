@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { cn } from "@/lib/utils";
+import { PixelBars } from "@/components/common/pixel-bars";
 
 /**
  * Pixel icons of the end-of-game titles (Martin, 06/12: cumulative titles shown as icons, the name on
@@ -73,15 +74,9 @@ function Emblem({ id, hollow, size }: { id: string; hollow: boolean; size: numbe
   const rows = GLYPHS[id] ?? GLYPHS.support;
   return (
     <svg viewBox="0 0 12 12" width={size} height={size} shapeRendering="crispEdges" aria-hidden="true" className="block">
-      {TILE.map(([a, b], y) => (
-        <rect key={`e${y}`} x={a} y={y} width={b - a + 1} height={1} fill={edge} />
-      ))}
-      {TILE.slice(1, -1).map(([a, b], i) => (
-        <rect key={`b${i}`} x={a + 1} y={i + 1} width={b - a - 1} height={1} fill={hollow ? "transparent" : body} />
-      ))}
-      {rows.flatMap((row, y) =>
-        [...row].map((c, x) => (c === "#" ? <rect key={`g${x}-${y}`} x={x + 2} y={y + 2} width={1} height={1} fill={hollow ? body : edge} /> : null)),
-      )}
+      <PixelBars fill={edge} bars={TILE.map(([a, b], y) => [a, y, b - a + 1])} />
+      <PixelBars fill={hollow ? "transparent" : body} bars={TILE.slice(1, -1).map(([a, b], i) => [a + 1, i + 1, b - a - 1])} />
+      <PixelBars fill={hollow ? body : edge} bars={rows.flatMap((row, y) => [...row].flatMap((c, x) => (c === "#" ? [[x + 2, y + 2, 1] as const] : [])))} />
     </svg>
   );
 }
