@@ -1,18 +1,7 @@
-import { seoMetadata } from "@/core/site/seo";
-import { getLocale, getTranslations } from "next-intl/server";
-import { ForeverMine } from "@/games/wow/components/forever-mine";
+import { redirect } from "@/i18n/navigation";
+import { getLocale } from "next-intl/server";
 
-export async function generateMetadata() {
-  const title = (await getTranslations("Nav"))("myProfile");
-  return seoMetadata({ path: "/wow/forever/moi", locale: await getLocale(), title, description: title, noindex: true });
-}
-
+/** The old "My profile" of WoW Forever: favourites now show at the top of the armory (Tools). Saved favourites are untouched. */
 export default async function Page() {
-  const [t, w] = await Promise.all([getTranslations("Nav"), getTranslations("Wow")]);
-  return (
-    <div className="space-y-6">
-      <h1 className="text-3xl font-semibold tracking-tight">{t("myProfile")}</h1>
-      <ForeverMine empty={w("foreverMineEmpty")} cta={w("foreverGoSheet")} />
-    </div>
-  );
+  redirect({ href: "/wow/forever/personnage", locale: await getLocale() });
 }
