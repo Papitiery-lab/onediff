@@ -10,7 +10,7 @@ export const PER_PAGE = 30;
 const CUSTOM_WAIT_MS = 2000;
 
 export type HistoryRow = ({ kind: "game" } & AccountGame) | { kind: "custom"; game: CustomGame; account: number };
-export type History = { rows: HistoryRow[]; more: boolean; /** Every custom game known for these accounts, to grey the empty choices. */ custom: CustomGame[] };
+export type History = { rows: HistoryRow[]; more: boolean; /** Every custom game known for these accounts, to grey the empty choices. */ custom: CustomGame[]; /** The custom games of the chosen format with the account that played each, for their record. */ played: { game: CustomGame; account: number }[] };
 
 /** Custom games of several accounts, one copy of each, with the account that played it. */
 async function customOf(accounts: number[]): Promise<{ game: CustomGame; account: number }[]> {
@@ -46,5 +46,5 @@ export async function loadHistory(accounts: number[], filter: HistoryFilter, pag
   const onPage = new Set(customOnPage(wanted.map((c) => c.game), games.map((g) => g.game.started_at), page, more).map((g) => g.id));
   const rows: HistoryRow[] = [...games.map((g) => ({ kind: "game" as const, ...g })), ...wanted.filter((c) => onPage.has(c.game.id)).map((c) => ({ kind: "custom" as const, ...c }))];
   const at = (r: HistoryRow) => (r.kind === "game" ? Date.parse(r.game.started_at) / 1000 : r.game.startedAt);
-  return { rows: rows.sort((a, b) => at(b) - at(a)), more, custom: custom.map((c) => c.game) };
+  return { rows: rows.sort((a, b) => at(b) - at(a)), more, custom: custom.map((c) => c.game), played: wanted };
 }

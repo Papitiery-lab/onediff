@@ -4,6 +4,7 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { playerPageMetadata } from "@/games/aoe4/seo";
 import { Aoe4WorldError, getPlayer } from "@/games/aoe4/aoe4world/client";
+import { CustomRecordCard } from "@/games/aoe4/components/custom-games";
 import { HistoryFilters, HistoryRows } from "@/games/aoe4/components/history-list";
 import { filterParams, ladderCounts, readFilter } from "@/games/aoe4/history/filters";
 import { loadHistory } from "@/games/aoe4/history/load";
@@ -44,6 +45,7 @@ async function History({ params, searchParams }: { params: Promise<{ id: string 
       </CardHeader>
       <CardContent className="space-y-3">
         <HistoryFilters path={path} filter={filter} counts={counts} custom={history.custom} />
+        {filter.type === "custom" && <CustomRecordCard played={history.played} />}
         <Suspense fallback={<HistoryRows customOnly={filter.type === "custom"} rows={history.rows} digests={false} />}>
           <HistoryRows customOnly={filter.type === "custom"} rows={history.rows} />
         </Suspense>
