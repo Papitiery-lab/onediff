@@ -304,10 +304,20 @@ export async function LevelingGuide({ version, title, intro, searchParams }: { v
               {t(`level_${sec.key}` as "level_start")}
             </h2>
             <ul className="grid items-start gap-2.5 md:grid-cols-2">
-              {sec.rows.map((r, j) => (
+              {sec.rows.slice(0, VISIBLE).map((r, j) => (
                 <CreatorEntry key={`${r.v}-${j}`} e={{ kind: r.k, title: lang === "en" ? (r.te ?? r.t) : r.t, steps: lang === "en" ? (r.se ?? r.s) : r.s, text: lang === "en" ? r.e : r.f, video: r.v, uncertain: Boolean(r.u), test: Boolean(r.ptr), notes: version === "forever" ? tipNotes(r, lang, t, false) : undefined }} />
               ))}
             </ul>
+            {sec.rows.length > VISIBLE && (
+              <details data-more>
+                <summary className="inline-flex min-h-10 cursor-pointer items-center text-sm font-medium text-brand-text hover:underline">{t("showMore", { n: sec.rows.length - VISIBLE })}</summary>
+                <ul className="mt-2.5 grid items-start gap-2.5 md:grid-cols-2">
+              {sec.rows.slice(VISIBLE).map((r, j) => (
+                <CreatorEntry key={`${r.v}-m${j}`} e={{ kind: r.k, title: lang === "en" ? (r.te ?? r.t) : r.t, steps: lang === "en" ? (r.se ?? r.s) : r.s, text: lang === "en" ? r.e : r.f, video: r.v, uncertain: Boolean(r.u), test: Boolean(r.ptr), notes: version === "forever" ? tipNotes(r, lang, t, false) : undefined }} />
+              ))}
+                </ul>
+              </details>
+            )}
           </section>
         ),
       )}
