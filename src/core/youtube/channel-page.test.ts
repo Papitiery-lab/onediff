@@ -42,3 +42,22 @@ describe("channel page", () => {
     expect([videos[0].views, videos[0].published]).toEqual([8800, "2026-12-12T01:00:00.000Z"]);
   });
 });
+
+describe("a card whose texts moved", () => {
+  const NOW2 = Date.parse("2026-12-23T00:00:00Z");
+  const page = (lockup: unknown) => `<script>var ytInitialData = ${JSON.stringify({ a: [{ lockupViewModel: lockup }] })};</script>`;
+  it("finds the age after other numbers", () => expect(ageToDate("9,300 views 2 days ago", NOW2)).toBe("2026-12-21T00:00:00.000Z"));
+  it("reads the date and the views from another place of the card", () => {
+    const { videos } = parseChannelPage(
+      page({
+        contentId: "abc",
+        contentType: "LOCKUP_CONTENT_TYPE_VIDEO",
+        metadata: { lockupMetadataViewModel: { title: { content: "My 3 days ago build with 5 views" }, metadata: { other: { rows: [{ label: "9.3K views" }, { label: "2 days ago" }] } } } },
+        url: "https://www.youtube.com/watch?v=abc 4 days ago",
+      }),
+      NOW2,
+    );
+    expect(videos[0]).toMatchObject({ id: "abc", published: "2026-12-21T00:00:00.000Z", views: 9300 });
+  });
+});
+

@@ -70,21 +70,26 @@ export const watchUrl = (id: string) => `https://www.youtube.com/watch?v=${id}`;
 /** 320×180, no black bars. */
 export const thumbUrl = (id: string) => `https://i.ytimg.com/vi/${id}/mqdefault.jpg`;
 
-const byDate = (a: Video, b: Video) => (b.published ?? "").localeCompare(a.published ?? "");
-
 /**
  * Newest first, and no channel takes the whole row (Martin, 23/12: four videos of the same channel on the home page).
- * When `n` cuts the list, a channel gets two places at most as long as other channels have something to show; the videos
- * without a date (a feed read from the channel page) come after the dated ones, one channel after the other.
+ * When `n` cuts the list, a channel gets two places at most as long as other channels have something to show; a video
+ * without a date (a feed read from the channel page) is placed by its rank in its own channel.
  */
-export function latest(videos: Video[], n: number): Video[] {
-  const dated = videos.filter((v) => v.published).sort(byDate);
-  // Undated: each channel's own order is YouTube's (newest first), so deal them out in turns.
-  const queues = new Map<string, Video[]>();
-  for (const v of videos) if (!v.published) queues.set(v.channel, [...(queues.get(v.channel) ?? []), v]);
-  const undated: Video[] = [];
-  for (let i = 0; undated.length < videos.length - dated.length; i++) for (const q of queues.values()) if (q[i]) undated.push(q[i]);
-  const all = [...dated, ...undated];
+export function latest(videos: Video[], n: number, now = Date.now()): Video[] {
+  // An undated video (channel page not understood) is placed by its rank in its own channel, which YouTube gives newest
+  // first: the 1st as two days old, the 2nd four… A guess used to sort only, never shown, so a channel's newest video
+  // no longer goes behind every dated one, however old (23/12).
+  const rank = new Map<string, number>();
+  const when = new Map<Video, number>();
+  for (const v of videos) {
+    if (v.published) when.set(v, Date.parse(v.published));
+    else {
+      const r = rank.get(v.channel) ?? 0;
+      rank.set(v.channel, r + 1);
+      when.set(v, now - (r + 1) * 2 * 86_400_000);
+    }
+  }
+  const all = [...videos].sort((a, b) => (when.get(b) ?? 0) - (when.get(a) ?? 0));
   if (n >= all.length) return all;
   const channels = new Set(all.map((v) => v.channel)).size;
   const cap = Math.max(2, Math.ceil(n / channels));
