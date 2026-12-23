@@ -151,10 +151,7 @@ for (const [file, rows] of buckets) {
   writeFileSync(join(out, `${file}.json`), JSON.stringify(rows));
   const bySpec = {};
   for (const r of rows) bySpec[r.sp ?? "_"] = (bySpec[r.sp ?? "_"] ?? 0) + 1;
-  const enRows = rows.filter((r) => r.te && (r.s?.length ?? 0) === (r.se?.length ?? 0));
-  const bySpecEn = {};
-  for (const r of enRows) bySpecEn[r.sp ?? "_"] = (bySpecEn[r.sp ?? "_"] ?? 0) + 1;
-  index[file] = { n: rows.length, specs: bySpec, en: { n: enRows.length, specs: bySpecEn } };
+  index[file] = { n: rows.length, specs: bySpec };
 }
 writeFileSync(join(out, "index.json"), JSON.stringify(index));
 writeFileSync(join(out, "pending-retail.json"), JSON.stringify(pending));

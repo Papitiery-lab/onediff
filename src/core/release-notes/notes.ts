@@ -19,23 +19,6 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 
 export const NOTES: ReleaseNote[] = [
   {
-    date: "2026-12-26",
-    title: b("Pokémon Champions : plus de conseils, avec la date des vidéos", "Pokémon Champions: more tips, with the video dates"),
-    summary: b(
-      "Les fiches Pokémon gagnent des conseils de créateurs sur le règlement M-D, datés quand la méta compte.",
-      "Pokémon pages gain creator tips on Reg M-D, dated when the meta matters.",
-    ),
-    groups: [
-      {
-        title: b("Pokémon Champions", "Pokémon Champions"),
-        items: [
-          b("Plus de sets, de contres et de plans d'équipe tirés de vidéos de décembre 2026 (doubles), avec le lien vers la vidéo.", "More sets, counters and team plans from December 2026 videos (doubles), with a link to the video."),
-          b("Les bonus de Regidrago (x1,5) et de Regieleki (x1,3) sont corrigés dans les conseils.", "Regidrago's (x1.5) and Regieleki's (x1.3) boosts are corrected in the tips."),
-        ],
-      },
-    ],
-  },
-  {
     date: "2026-12-25",
     title: b("Pokémon Champions : méta et équipes remises au règlement M-D", "Pokémon Champions: meta and teams back on Reg M-D"),
     summary: b(

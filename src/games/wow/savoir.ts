@@ -33,10 +33,7 @@ export type SavoirEntry = {
 export type SavoirVersion = "retail" | "forever";
 export const KINDS: SavoirKind[] = ["build", "plan", "counter", "reflex", "tip"];
 
-type Count = { n: number; specs: Record<string, number> };
-const COUNTS = INDEX as Record<string, Count & { en?: Count }>;
-/** A tip that can be shown in English: its title and every step are translated (the video lots are in French, so an untranslated one would show French). Pure. */
-export const englishReady = (e: Pick<SavoirEntry, "te" | "s" | "se">): boolean => Boolean(e.te) && (e.s?.length ?? 0) === (e.se?.length ?? 0);
+const COUNTS = INDEX as Record<string, { n: number; specs: Record<string, number> }>;
 
 /** Number of tips of a class (null = the ones for everybody) and, per spec, how many. */
 /**
@@ -48,10 +45,9 @@ export const PENDING_RELEASE = false;
 type Pending = SavoirEntry & { c: string | null };
 const pendingFor = (cls: string | null): SavoirEntry[] => (PENDING_RELEASE ? (PENDING as Pending[]).filter((e) => e.c === cls).map((e) => ({ ...e, ptr: 1 as const })) : []);
 
-export const savoirCount = (version: SavoirVersion, cls: string | null, lang: "fr" | "en" = "fr") => {
-  const raw = COUNTS[`${version}-${cls ? classSlug(cls) : "general"}`];
-  const base = (lang === "en" ? raw?.en : raw) ?? { n: 0, specs: {} };
-  const extra = (version === "retail" ? pendingFor(cls) : []).filter((e) => lang === "fr" || englishReady(e));
+export const savoirCount = (version: SavoirVersion, cls: string | null) => {
+  const base = COUNTS[`${version}-${cls ? classSlug(cls) : "general"}`] ?? { n: 0, specs: {} };
+  const extra = version === "retail" ? pendingFor(cls) : [];
   if (extra.length === 0) return base;
   const specs = { ...base.specs };
   for (const e of extra) specs[e.sp ?? "_"] = (specs[e.sp ?? "_"] ?? 0) + 1;
@@ -59,12 +55,7 @@ export const savoirCount = (version: SavoirVersion, cls: string | null, lang: "f
 };
 
 /** The tips of one class (or the general ones), loaded on demand: one small file per version and class. */
-export async function loadSavoir(version: SavoirVersion, cls: string | null, lang: "fr" | "en" = "fr"): Promise<SavoirEntry[]> {
-  const rows = await loadAll(version, cls);
-  return lang === "en" ? rows.filter(englishReady) : rows;
-}
-
-async function loadAll(version: SavoirVersion, cls: string | null): Promise<SavoirEntry[]> {
+export async function loadSavoir(version: SavoirVersion, cls: string | null): Promise<SavoirEntry[]> {
   const name = cls ? classSlug(cls) : "general";
   if (cls && !(version === "forever" ? FOREVER_CLASSES : CLASSES).includes(cls)) return [];
   const extra = version === "retail" ? pendingFor(cls) : [];
@@ -78,9 +69,9 @@ export { classFromSlug, specSlug };
 export type SavoirTopic = "leveling" | "pvp" | "raid" | "dungeon" | "economy";
 
 /** Every tip of a version about one topic, across classes (the specialization is kept: "Warrior · Fury"). Few files, read on the server. */
-export async function loadTopic(version: SavoirVersion, topic: SavoirTopic, lang: "fr" | "en" = "fr"): Promise<(SavoirEntry & { cls: string | null })[]> {
+export async function loadTopic(version: SavoirVersion, topic: SavoirTopic): Promise<(SavoirEntry & { cls: string | null })[]> {
   const files: (string | null)[] = [null, ...(version === "forever" ? FOREVER_CLASSES : CLASSES)];
-  const lists = await Promise.all(files.map(async (c) => (await loadSavoir(version, c, lang)).map((e) => ({ ...e, cls: c }))));
+  const lists = await Promise.all(files.map(async (c) => (await loadSavoir(version, c)).map((e) => ({ ...e, cls: c }))));
   return lists.flat().filter((e) => e.g?.includes(topic));
 }
 

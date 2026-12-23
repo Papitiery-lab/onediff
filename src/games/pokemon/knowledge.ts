@@ -17,8 +17,6 @@ export type Knowledge = {
   en: string;
   tags: string[];
   level: "low" | "mid" | "high";
-  /** ISO date of the video, when it says so. */
-  date?: string;
 };
 
 const ALL = knowledge as Knowledge[];

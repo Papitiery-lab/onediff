@@ -1,4 +1,4 @@
-import { getFormatter, getTranslations } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 
 export type CreatorEntryData = {
   kind: "build" | "plan" | "counter" | "reflex" | "tip";
@@ -7,8 +7,6 @@ export type CreatorEntryData = {
   text: string;
   /** YouTube video id. The creator's name is not shown (Martin's choice), the link is. */
   video: string;
-  /** ISO date of the video, shown for advice that depends on the meta of the moment. */
-  date?: string;
   uncertain?: boolean;
   test?: boolean;
   /** Small reserve under the text (date of the video for prices, difficulty cuts…). */
@@ -17,7 +15,7 @@ export type CreatorEntryData = {
 
 /** One tip learned from a creator's video: title, steps, the short summary and a link to the video. Shared by the games' "what creators say" pages. */
 export async function CreatorEntry({ e }: { e: CreatorEntryData }) {
-  const [t, format] = await Promise.all([getTranslations("CreatorTips"), getFormatter()]);
+  const t = await getTranslations("CreatorTips");
   return (
     <li className="space-y-1.5 rounded-xl border border-border bg-card p-3.5">
       <p className="flex flex-wrap items-center gap-2 font-medium empty:hidden">
@@ -38,7 +36,6 @@ export async function CreatorEntry({ e }: { e: CreatorEntryData }) {
           ))}
         </ol>
       )}
-      {e.date && <p className="text-xs text-muted-foreground">{t("videoDate", { date: format.dateTime(new Date(`${e.date}T12:00:00Z`), { dateStyle: "medium", timeZone: "UTC" }) })}</p>}
       <a href={`https://youtu.be/${e.video}`} target="_blank" rel="noopener noreferrer" className="inline-block text-xs font-medium text-info-text hover:underline">
         ▶ {t("watch")}
       </a>
