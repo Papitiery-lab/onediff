@@ -101,7 +101,7 @@ describe("WoW Forever navigation (lot 60)", () => {
   });
   it("orders PvE then PvP in Learn and Meta", () => {
     const labels = (tab: string) => WOW_FOREVER_NAV.tabs.find((t) => t.label === tab)?.links?.map((l) => l.label);
-    expect(labels("learn")).toEqual(["wowPve", "wowPvp", "wowLeveling", "wowAdvice"]);
-    expect(labels("meta")).toEqual(["wowMetaPve", "wowMetaPvp", "wowRaidRank"]);
+    expect(labels("learn")).toEqual(["wowPve", "wowPvp", "wowLeveling", "wowBoss", "wowAdvice"]);
+    expect(labels("meta")).toEqual(["wowMetaPve", "wowRaidTier", "wowRaidRank", "wowMetaPvp"]);
   });
 });
