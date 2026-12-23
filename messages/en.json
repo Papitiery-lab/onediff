@@ -2692,8 +2692,8 @@
   },
   "Seo": {
     "home": {
-      "title": "1DIFF · AoE IV, StarCraft II, Pokémon and WoW analysis",
-      "description": "Analyze your Age of Empires IV games: score out of 100, MVP, tips. Encyclopedias, tier lists and esports for StarCraft II, Pokémon and WoW. Free, no ads."
+      "title": "1DIFF · {games} analysis",
+      "description": "Analyze your Age of Empires IV games: score out of 100, MVP, tips. Encyclopedias, tier lists and esports for {others}. Free, no ads."
     },
     "aoe4": {
       "title": "Age of Empires IV: game analysis and meta",

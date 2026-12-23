@@ -228,7 +228,7 @@ export function DraftRoom({
         role="status"
         aria-live="polite"
         className={cn(
-          "sticky top-2 z-10 flex items-center gap-3 rounded-xl border px-4 py-3 text-sm font-semibold shadow-sm backdrop-blur",
+          "sticky top-[calc(var(--page-bar-top)+0.5rem)] z-10 flex items-center gap-3 rounded-xl border px-4 py-3 text-sm font-semibold shadow-sm backdrop-blur",
           mine ? "border-brand bg-brand/15" : "border-border bg-card/95",
         )}
       >
