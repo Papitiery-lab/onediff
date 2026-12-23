@@ -1,5 +1,4 @@
 import { Suspense } from "react";
-import { PageBand } from "@/components/common/page-band";
 import { connection } from "next/server";
 import { getTranslations } from "next-intl/server";
 import { useTranslations } from "next-intl";
@@ -66,7 +65,7 @@ export default function BuildFavoritesPage({ searchParams }: { searchParams: Pro
   const t = useTranslations("Aoe4BuildFavorites");
   return (
     <section className="mx-auto max-w-3xl space-y-5">
-      <PageBand tone="aoe4" title={t("title")} />
+      <h1 className="text-4xl font-semibold tracking-tight">{t("title")}</h1>
       <p className="text-muted-foreground">{t("lead")}</p>
       <Suspense fallback={<div className="h-40 animate-pulse rounded-xl bg-muted/30" aria-hidden />}>
         <Favorites searchParams={searchParams} />

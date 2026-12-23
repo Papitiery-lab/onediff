@@ -1,5 +1,4 @@
 import { pageTitle } from "@/i18n/page-title";
-import { PageBand } from "@/components/common/page-band";
 import { Link } from "@/i18n/navigation";
 import { Suspense } from "react";
 import { patchLabel } from "@/games/lol/data/ddragon";
@@ -138,7 +137,7 @@ export default function PatchPage({ searchParams }: PageProps<"/[locale]/lol/pat
   const t = useTranslations("LolPatchesPage");
   return (
     <section className="space-y-5">
-      <PageBand tone="lol" title={t("patches")} />
+      <h1 className="text-4xl font-semibold tracking-tight">{t("patches")}</h1>
       <Suspense fallback={<p className="animate-pulse text-muted-foreground">{t("comparingTheGameFiles")}</p>}>
         <Changes searchParams={searchParams as Promise<{ patch?: string }>} />
       </Suspense>

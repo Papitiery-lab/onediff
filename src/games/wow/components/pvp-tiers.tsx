@@ -1,4 +1,3 @@
-import { TierBlock, TierCard } from "@/components/common/tier-block";
 import { Suspense } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { recordPvpDay } from "@/games/wow/pvp-history";
@@ -70,18 +69,24 @@ export async function PvpTiers({ bracket, floor = 0 }: { bracket: PvpBracketId; 
         const row = data.specs.filter((s) => s.tier === tier);
         if (row.length === 0) return null;
         return (
-          <TierBlock key={tier} tier={tier} label={t("tier")} featured={tier === "S"}>
-            {row.map((s) => (
-              <TierCard
-                key={s.cls + s.spec}
-                icon={<Suspense fallback={null}><ClassIcon cls={s.cls} spec={s.spec} size={32} /></Suspense>}
-                name={specLabel(s.spec, lang)}
-                sub={[classLabel(s.cls, lang), s.winRate !== null ? t("pvpWinRate", { pct: Math.round(s.winRate * 100) }) : null, s.horde !== null ? t("pvpHorde", { pct: Math.round(s.horde * 100) }) : null].filter(Boolean).join(" · ")}
-                figure={`${Math.round(s.share * 100)} %`}
-                title={t("pvpTierShare", { pct: Math.round(s.share * 100) })}
-              />
-            ))}
-          </TierBlock>
+          <div key={tier} className="flex items-stretch gap-3 rounded-xl border border-border bg-card p-2">
+            <span className="score flex w-11 shrink-0 items-center justify-center rounded-lg text-2xl font-extrabold text-black sm:w-12" style={{ background: TIER_COLOR[tier] }}>
+              {tier}
+            </span>
+            <ul className="flex min-w-0 flex-1 flex-wrap gap-2">
+              {row.map((s) => (
+                <li key={s.cls + s.spec} className="flex min-w-0 items-center gap-2 rounded-lg border border-border bg-background/50 px-2.5 py-1.5 text-sm" style={{ borderLeft: `4px solid ${CLASS_COLOR[s.cls] ?? "#888"}` }}>
+                  <Suspense fallback={null}>
+                    <ClassIcon cls={s.cls} spec={s.spec} size={28} />
+                  </Suspense>
+                  <span className="font-semibold">{specLabel(s.spec, lang)}</span> <span className="text-muted-foreground">{classLabel(s.cls, lang)}</span>
+                  <span className="score ml-1 text-xs text-muted-foreground">{t("pvpTierShare", { pct: Math.round(s.share * 100) })}</span>
+                  {s.winRate !== null && <span className={`score text-xs font-semibold ${s.winRate >= 0.55 ? "text-success" : s.winRate < 0.48 ? "text-danger" : "text-muted-foreground"}`}>{t("pvpWinRate", { pct: Math.round(s.winRate * 100) })}</span>}
+                  {s.horde !== null && <span className="score text-xs text-muted-foreground" title={t("pvpFactionTitle")}>{t("pvpHorde", { pct: Math.round(s.horde * 100) })}</span>}
+                </li>
+              ))}
+            </ul>
+          </div>
         );
       })}
     </div>

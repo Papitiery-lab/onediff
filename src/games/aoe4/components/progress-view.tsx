@@ -295,7 +295,9 @@ export async function ProgressView({ searchParams, embedded = false, path = "/ao
             )}
             <TwentyReportCard r={twentyReport(report20, facts)} lang={lang} />
 
-            <FoldSection id="objectifs-semaine" title={<span className="inline-flex items-center gap-2"><Target className="size-5 text-brand-text" /> {t("thisWeekSGoals")}</span>}>
+            <section id="objectifs-semaine" className="scroll-mt-24 space-y-3">
+              <h2 className="no-pixel flex items-center gap-2 text-lg font-semibold">
+                <Target className="size-5 text-brand-text" /> {t("thisWeekSGoals")}</h2>
               <p className="text-sm text-muted-foreground">
                 {customised ? t("picksLead", { hits: GOAL_HITS }) : t("goalsLead", { hits: GOAL_HITS })}
                 {me && <> {t("slotsHint")}</>}</p>
@@ -317,7 +319,7 @@ export async function ProgressView({ searchParams, embedded = false, path = "/ao
                   ),
                 )}
               </div>
-            </FoldSection>
+            </section>
 
             {/* Goals the player picks (Martin, 14/12), on their own page only: all their accounts added up. */}
             {!embedded && !sp.ids && (

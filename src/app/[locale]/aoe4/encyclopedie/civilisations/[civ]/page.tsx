@@ -3,10 +3,6 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { pct as pctFmt } from "@/i18n/format";
 import { seoMetadata } from "@/core/site/seo";
 import type { Lang } from "@/i18n/format";
-import { SectionTabs } from "@/components/common/section-tabs";
-import { BarList } from "@/components/common/bar-list";
-import { FoldedIntro, PageBand } from "@/components/common/page-band";
-import { SectionTitle } from "@/components/common/section-title";
 import { SubjectBackdrop } from "@/components/common/subject-backdrop";
 import { flagSrc } from "@/games/aoe4/components/civ-flag";
 import { Link } from "@/i18n/navigation";
@@ -61,36 +57,6 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/aoe4/enc
   return seoMetadata({ path, locale, title: t("civ.title", values), description: t(values.wr ? "civ.descriptionWr" : "civ.descriptionTips", values) });
 }
 
-/** The band of the sheet: name, the keywords, and the three figures of the season (1v1 win rate, rank among the civilizations, share of games). */
-async function CivBand({ slug, keywords }: { slug: string; keywords: string[] }) {
-  const lang = (await getLocale()) as Lang;
-  const t = await getTranslations("Aoe4CivPage");
-  const s = await getCivStats("rm_solo").catch(() => null);
-  const ranked = [...(s?.data ?? [])].sort((a, b) => b.win_rate - a.win_rate);
-  const i = ranked.findIndex((c) => c.civilization === slug);
-  const me = ranked[i];
-  return (
-    <CivBandView
-      slug={slug}
-      keywords={keywords}
-      stats={me ? [{ value: pctFmt(me.win_rate, lang, 1), label: t("winRate") }, { value: `${i + 1}/${ranked.length}`, label: t("civRank") }, { value: pctFmt(me.pick_rate ?? 0, lang, 1), label: t("pickedIn") }] : undefined}
-    />
-  );
-}
-
-function CivBandView({ slug, keywords, stats }: { slug: string; keywords: string[]; stats?: { value: string; label: string }[] }) {
-  const lang = useLocale() as Lang;
-  return (
-    <PageBand
-      tone="aoe4"
-      icon={/* eslint-disable-next-line @next/next/no-img-element -- tiny static flag */ <img src={flagSrc(slug)} alt="" width={54} height={36} className="h-9 w-[54px] object-cover" />}
-      title={civLabel(slug, lang)}
-      text={keywords.join(" · ")}
-      stats={stats}
-    />
-  );
-}
-
 async function Season({ slug }: { slug: string }) {
   const lang = (await getLocale()) as Lang;
   const t = await getTranslations("Aoe4CivPage");
@@ -115,7 +81,26 @@ async function Season({ slug }: { slug: string }) {
   return (
     <div className="space-y-4">
       <h3 className="text-base">{t("thisSeason")}</h3>
-      <div>
+      <div className="grid gap-6 lg:grid-cols-[1fr_1.2fr]">
+        <div className="featured-gold space-y-4 p-5">
+          <p className="text-sm font-medium">{t("ranked1v1AllLevels")}</p>
+          <div className="flex flex-wrap gap-x-8 gap-y-3">
+            <div>
+              <p className="score text-4xl tabular-nums">{pctFmt(solo.me.win_rate, lang, 1)}</p>
+              <p className="text-sm opacity-80">{t("winRate")}</p>
+            </div>
+            <div>
+              <p className="score text-4xl tabular-nums">
+                {solo.rank}
+                <span className="text-xl">/{solo.of}</span>
+              </p>
+              <p className="text-sm opacity-80">{t("civRank")}</p>
+            </div>
+          </div>
+          <p className="text-sm tabular-nums">
+            {t("pickedIn")}{" "}{pctFmt(solo.me.pick_rate ?? 0, lang, 1)} {t("ofGames")}{" "}{solo.me.games_count.toLocaleString(intlLocale(lang))} {t("games")}{solo.me.duration_median ? ` · ${t("medianDuration")} ${formatTime(solo.me.duration_median, lang)}` : ""}
+          </p>
+        </div>
         <table className="w-full self-start text-sm">
           <thead>
             <tr className="border-b border-border text-left">
@@ -162,20 +147,21 @@ function MatchupList({ title, items, good }: { title: string; items: { other_civ
   const lang = useLocale() as Lang;
   const t = useTranslations("Aoe4CivPage");
   return (
-    <div className="space-y-3 rounded-2xl border border-border bg-card p-4">
-      <p className={cn("font-semibold", good ? "text-success" : "text-danger")}>{title}</p>
-      <BarList
-        tone={good ? "good" : "bad"}
-        items={items.map((m) => ({
-          key: m.other_civilization,
-          // eslint-disable-next-line @next/next/no-img-element -- tiny static flag
-          icon: <img src={flagSrc(m.other_civilization)} alt="" width={30} height={20} loading="lazy" className="h-5 w-[30px] rounded-[2px] object-cover" />,
-          name: <Link href={`${ROOT}/civilisations/${m.other_civilization}`} className="hover:text-brand-text">{t("vs")}{" "}{civLabel(m.other_civilization, lang)}</Link>,
-          sub: `${m.games_count.toLocaleString(intlLocale(lang))} ${t("games")}`,
-          value: m.win_rate,
-          display: pctFmt(m.win_rate, lang, 1),
-        }))}
-      />
+    <div className="space-y-2">
+      <p className={cn("text-sm font-medium", good ? "text-success" : "text-danger")}>{title}</p>
+      <ul className="divide-y divide-border border border-border">
+        {items.map((m) => (
+          <li key={m.other_civilization}>
+            <Link href={`${ROOT}/civilisations/${m.other_civilization}`} className="flex items-baseline justify-between gap-3 px-3 py-2 text-sm hover:bg-muted">
+              <span>{t("vs")}{" "}{civLabel(m.other_civilization, lang)}</span>
+              <span className="flex gap-3 tabular-nums">
+                <span className="text-xs text-muted-foreground">{m.games_count.toLocaleString(intlLocale(lang))} {t("games")}</span>
+                <span className="score">{pctFmt(m.win_rate, lang, 1)}</span>
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
@@ -270,7 +256,19 @@ const SECTIONS = [
 /** The page's sections, one tap away: a row that stays under the site header and scrolls sideways on phones. */
 function SectionNav({ hide }: { hide: string[] }) {
   const t = useTranslations("Aoe4CivPage");
-  return <SectionTabs label={t("sectionsOfThePage")} items={SECTIONS.filter((s) => !hide.includes(s.id)).map((s) => ({ id: s.id, label: t(s.label) }))} />;
+  return (
+    <nav aria-label={t("sectionsOfThePage")} className="sticky top-[var(--page-bar-top)] z-10 -mx-4 border-b border-border bg-background/90 px-4 backdrop-blur-md">
+      <ul className="flex gap-1 overflow-x-auto py-1 [scrollbar-width:none]">
+        {SECTIONS.filter((s) => !hide.includes(s.id)).map((s) => (
+          <li key={s.id} className="shrink-0">
+            <a href={`#${s.id}`} className="flex min-h-11 items-center rounded-lg px-3 text-sm text-muted-foreground hover:bg-muted hover:text-foreground md:min-h-9">
+              {t(s.label)}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
 }
 
 async function Builds({ slug }: { slug: string }) {
@@ -369,12 +367,17 @@ export default async function CivPage({ params }: PageProps<"/[locale]/aoe4/ency
 
   return (
     <article className="space-y-8">
-      <Link href={`${ROOT}#civilisations`} className="inline-block text-sm text-muted-foreground hover:text-foreground">
-        {t("civilizations")}</Link>
-      <Suspense fallback={<CivBandView slug={slug} keywords={guide.keywords} />}>
-        <CivBand slug={slug} keywords={guide.keywords} />
-      </Suspense>
       <header className="space-y-3">
+        <Link href={`${ROOT}#civilisations`} className="text-sm text-muted-foreground hover:text-foreground">
+          {t("civilizations")}</Link>
+        <h1>{civLabel(slug, lang)}</h1>
+        <p className="flex flex-wrap gap-1.5">
+          {guide.keywords.map((k) => (
+            <span key={k} className="rounded-xl border border-border px-2 py-0.5 text-xs">
+              {k}
+            </span>
+          ))}
+        </p>
         {(guide.variantOf || variants.length > 0) && (
           <p className="text-sm text-muted-foreground">
             {guide.variantOf ? (
@@ -400,7 +403,7 @@ export default async function CivPage({ params }: PageProps<"/[locale]/aoe4/ency
             )}
           </p>
         )}
-        {guide.description && <FoldedIntro label={`${t("storyTitle", { civ: civLabel(slug, lang) })} · ${t("read")}`}><p className="max-w-3xl leading-relaxed">{guide.description}</p></FoldedIntro>}
+        {guide.description && <p className="max-w-3xl leading-relaxed">{guide.description}</p>}
         <nav className="flex flex-wrap gap-2 text-sm">
           <Link href={`${ROOT}/unites?civ=${guide.code}`} className="rounded-lg border border-border px-3 py-1.5 hover:border-brand/60">
             {t("units")}</Link>
@@ -414,7 +417,7 @@ export default async function CivPage({ params }: PageProps<"/[locale]/aoe4/ency
       <SectionNav hide={[...(tips.played.length ? [] : ["conseils"]), ...(matchups.length ? [] : ["matchups"]), ...(tips.faced.length ? [] : ["jouer-contre"]), ...(videos.length ? [] : ["videos"]), ...(guides ? [] : ["builds"])]} />
 
       <section id="en-bref" aria-labelledby="en-bref-titre" className="scroll-mt-[calc(var(--page-bar-top)+4rem)] space-y-4">
-        <SectionTitle id="en-bref-titre">{t("navOverview")}</SectionTitle>
+        <h2 id="en-bref-titre" className="text-lg">{t("navOverview")}</h2>
         <Suspense fallback={<p className="animate-pulse text-muted-foreground">{t("loadingStats")}</p>}>
           <Season slug={slug} />
         </Suspense>
@@ -422,7 +425,7 @@ export default async function CivPage({ params }: PageProps<"/[locale]/aoe4/ency
 
       {guides && (
         <section id="builds" aria-labelledby="builds-titre" className="scroll-mt-[calc(var(--page-bar-top)+4rem)] space-y-3">
-          <SectionTitle id="builds-titre">{t("buildsTitle", { civ: name })}</SectionTitle>
+          <h2 id="builds-titre" className="text-lg">{t("buildsTitle", { civ: name })}</h2>
           <Suspense fallback={<p className="animate-pulse text-muted-foreground">{t("loading")}</p>}>
             <Builds slug={slug} />
           </Suspense>
@@ -432,7 +435,7 @@ export default async function CivPage({ params }: PageProps<"/[locale]/aoe4/ency
       {tips.played.length > 0 && (
         <details id="conseils" className="group scroll-mt-[calc(var(--page-bar-top)+4rem)]">
           <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 border-b border-border pb-2 [&::-webkit-details-marker]:hidden">
-            <SectionTitle id="conseils-titre">{t("tipsTitle", { civ: name })}</SectionTitle>
+            <h2 id="conseils-titre" className="text-lg">{t("tipsTitle", { civ: name })}</h2>
             <ChevronDown aria-hidden className="size-5 text-muted-foreground transition-transform group-open:rotate-180" />
           </summary>
           <div className="space-y-3 pt-3">
@@ -455,7 +458,7 @@ export default async function CivPage({ params }: PageProps<"/[locale]/aoe4/ency
       {matchups.length > 0 && (
         <details id="matchups" className="group scroll-mt-[calc(var(--page-bar-top)+4rem)]">
           <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 border-b border-border pb-2 [&::-webkit-details-marker]:hidden">
-            <SectionTitle id="matchups-titre">{t("matchupsTitle", { civ: name })}</SectionTitle>
+            <h2 id="matchups-titre" className="text-lg">{t("matchupsTitle", { civ: name })}</h2>
             <ChevronDown aria-hidden className="size-5 text-muted-foreground transition-transform group-open:rotate-180" />
           </summary>
           <div className="space-y-3 pt-3">
@@ -470,7 +473,7 @@ export default async function CivPage({ params }: PageProps<"/[locale]/aoe4/ency
       {tips.faced.length > 0 && (
         <details id="jouer-contre" className="group scroll-mt-[calc(var(--page-bar-top)+4rem)]">
           <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 border-b border-border pb-2 [&::-webkit-details-marker]:hidden">
-            <SectionTitle id="jouer-contre-titre">{t("counterTitle", { civ: name })}</SectionTitle>
+            <h2 id="jouer-contre-titre" className="text-lg">{t("counterTitle", { civ: name })}</h2>
             <ChevronDown aria-hidden className="size-5 text-muted-foreground transition-transform group-open:rotate-180" />
           </summary>
           <div className="space-y-3 pt-3">
@@ -489,7 +492,7 @@ export default async function CivPage({ params }: PageProps<"/[locale]/aoe4/ency
       {videos.length > 0 && (
         <details id="videos" className="group scroll-mt-[calc(var(--page-bar-top)+4rem)]">
           <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 border-b border-border pb-2 [&::-webkit-details-marker]:hidden">
-            <SectionTitle id="videos-titre">{t("videosTitle", { civ: name })}</SectionTitle>
+            <h2 id="videos-titre" className="text-lg">{t("videosTitle", { civ: name })}</h2>
             <ChevronDown aria-hidden className="size-5 text-muted-foreground transition-transform group-open:rotate-180" />
           </summary>
           <div className="space-y-3 pt-3">
@@ -509,7 +512,7 @@ export default async function CivPage({ params }: PageProps<"/[locale]/aoe4/ency
 
       <details id="encyclopedie" className="group scroll-mt-[calc(var(--page-bar-top)+4rem)]">
         <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 border-b border-border pb-2 [&::-webkit-details-marker]:hidden">
-          <SectionTitle id="encyclopedie-titre">{t("navEncyclopedia")}</SectionTitle>
+          <h2 id="encyclopedie-titre" className="text-lg">{t("navEncyclopedia")}</h2>
           <ChevronDown aria-hidden className="size-5 text-muted-foreground transition-transform group-open:rotate-180" />
         </summary>
         <div className="space-y-8 pt-3">

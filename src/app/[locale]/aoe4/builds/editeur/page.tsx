@@ -1,5 +1,4 @@
 import { Suspense } from "react";
-import { PageBand } from "@/components/common/page-band";
 import { connection } from "next/server";
 import { getLocale, getTranslations } from "next-intl/server";
 import { useTranslations } from "next-intl";
@@ -96,7 +95,7 @@ export default function BuildEditorPage({ searchParams }: { searchParams: Promis
   const t = useTranslations("Aoe4BuildEditor");
   return (
     <section className="mx-auto max-w-3xl space-y-5">
-      <PageBand tone="aoe4" title={t("title")} />
+      <h1 className="text-4xl font-semibold tracking-tight">{t("title")}</h1>
       <p className="text-muted-foreground">{t("lead")}</p>
       <Suspense fallback={<div className="h-[40rem] animate-pulse rounded-xl bg-muted/30" aria-hidden />}>
         <Editor searchParams={searchParams} />

@@ -1,5 +1,4 @@
 import { getLocale, getTranslations } from "next-intl/server";
-import { PageBand } from "@/components/common/page-band";
 import { Suspense } from "react";
 import { Link } from "@/i18n/navigation";
 import { seoMetadata } from "@/core/site/seo";
@@ -28,7 +27,7 @@ async function Header() {
   const t = await getTranslations("Pokemon");
   return (
     <header className="space-y-2">
-      <PageBand tone="pkm" title={t("esportTitle")} />
+      <h1 className="text-4xl font-semibold tracking-tight">{t("esportTitle")}</h1>
       <p className="text-muted-foreground">{t("esportIntro")}</p>
     </header>
   );

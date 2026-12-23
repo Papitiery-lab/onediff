@@ -1,5 +1,4 @@
 import { seoMetadata } from "@/core/site/seo";
-import { PageBand } from "@/components/common/page-band";
 import { localRedirect } from "@/i18n/local-redirect";
 import { Suspense } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -78,7 +77,7 @@ export default async function MyGames({ searchParams }: PageProps<"/[locale]/aoe
   const t = await getTranslations("Aoe4MyAccounts");
   return (
     <section className="space-y-6">
-      <PageBand tone="aoe4" title={t("gamesTitle")} />
+      <h1 className="text-4xl font-semibold tracking-tight">{t("gamesTitle")}</h1>
       <Suspense fallback={<p className="animate-pulse text-muted-foreground">{t("loading")}</p>}>
         <Games searchParams={searchParams as Promise<Search>} />
       </Suspense>

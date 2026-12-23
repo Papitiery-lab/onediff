@@ -56,7 +56,7 @@ export function RemoveButton({ label, done, className }: { label: string; done: 
       aria-label={label}
       disabled={pending}
       className={cn(
-        "-m-1.5 grid size-10 place-items-center rounded text-muted-foreground transition-[color,background-color,transform] hover:bg-danger/10 hover:text-danger active:scale-90",
+        "rounded p-1.5 text-muted-foreground transition-[color,background-color,transform] hover:bg-danger/10 hover:text-danger active:scale-90",
         className,
       )}
     >

@@ -1,4 +1,3 @@
-import { SectionTitle } from "@/components/common/section-title";
 import { Link } from "@/i18n/navigation";
 import { seoMetadata } from "@/core/site/seo";
 import { notFound } from "next/navigation";
@@ -109,7 +108,7 @@ async function Fiche({ params, searchParams }: { params: Promise<{ id: string }>
       </Suspense>
 
       <section className="space-y-2">
-        <SectionTitle>{t("abilities")}</SectionTitle>
+        <h2>{t("abilities")}</h2>
         <ul>
           <SpellBlock s={c.passive} />
           {c.spells.map((s) => (
@@ -119,7 +118,7 @@ async function Fiche({ params, searchParams }: { params: Promise<{ id: string }>
       </section>
 
       <section className="space-y-2">
-        <SectionTitle>{t("stats")}</SectionTitle>
+        <h2>{t("stats")}</h2>
         <Table>
           <TableHeader>
             <TableRow>
@@ -152,7 +151,7 @@ async function Fiche({ params, searchParams }: { params: Promise<{ id: string }>
         <section className="grid gap-6 sm:grid-cols-2">
           {c.allyTips.length > 0 && (
             <div className="space-y-2">
-              <SectionTitle>{t("playTips")}</SectionTitle>
+              <h2>{t("playTips")}</h2>
               <ul className="list-disc space-y-1 pl-5 text-sm leading-relaxed">
                 {c.allyTips.map((tip, i) => (
                   <li key={i}>{tip}</li>
@@ -162,7 +161,7 @@ async function Fiche({ params, searchParams }: { params: Promise<{ id: string }>
           )}
           {c.enemyTips.length > 0 && (
             <div className="space-y-2">
-              <SectionTitle>{t("counterTips")}</SectionTitle>
+              <h2>{t("counterTips")}</h2>
               <ul className="list-disc space-y-1 pl-5 text-sm leading-relaxed">
                 {c.enemyTips.map((tip, i) => (
                   <li key={i}>{tip}</li>
@@ -174,7 +173,7 @@ async function Fiche({ params, searchParams }: { params: Promise<{ id: string }>
       )}
 
       <section className="max-w-3xl space-y-2">
-        <SectionTitle>{t("lore")}</SectionTitle>
+        <h2>{t("lore")}</h2>
         <p className="text-sm leading-relaxed whitespace-pre-line text-muted-foreground">{c.lore}</p>
       </section>
     </article>

@@ -1,5 +1,4 @@
 import { EmptyState } from "@/components/common/empty-state";
-import { PageBand } from "@/components/common/page-band";
 import { CountryFlag } from "@/components/common/country-flag";
 import { seoPage } from "@/core/site/seo";
 import { Link } from "@/i18n/navigation";
@@ -132,7 +131,7 @@ export default async function LeaderboardPage({ searchParams }: PageProps<"/[loc
   const t = await getTranslations("Aoe4Boards");
   return (
     <section className="space-y-5">
-      <PageBand tone="aoe4" title={t("title")} />
+      <h1 className="text-4xl font-semibold tracking-tight">{t("title")}</h1>
       <Suspense fallback={<p className="animate-pulse text-muted-foreground">{t("loading")}</p>}>
         <Board searchParams={searchParams as Promise<Search>} />
       </Suspense>

@@ -27,15 +27,6 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
-        title: b("Un même style sur toutes les pages des jeux", "One look across every game page"),
-        items: [
-          b("Chaque page s'ouvre sur un bandeau : titre, une phrase, et les chiffres clés quand il y en a.", "Every page opens with a band: title, one sentence and key figures when there are some."),
-          b("Onglets soulignés, filtres en pastilles (un menu déroulant quand il y a beaucoup de choix), bascule Ladder / Joueurs pro en bouton segmenté, plus de bouton « Afficher ».", "Underlined tabs, chip filters (a dropdown when there are many choices), a segmented Ladder / Pro players switch, no more \"Show\" button."),
-          b("Tier list AoE IV : un bloc par palier, lettre en grand, cartes avec taux de victoire ; seul le palier S est mis en avant.", "AoE IV tier list: one block per tier, big letter, cards with win rate; only tier S is highlighted."),
-          b("Parcours AoE IV : étapes numérotées, deux conseils visibles puis « Voir les autres » ; fiche de civilisation avec ses meilleurs et pires matchups en barres.", "AoE IV paths: numbered steps, two tips shown then \"See more\"; civilization sheet with best and worst matchups as bars."),
-        ],
-      },
-      {
         title: b("Pages longues, plus rapides à parcourir", "Long pages, quicker to scan"),
         items: [
           b("Les conseils des créateurs (WoW, WoW Forever, Pokémon, M+) sont repliés sur leur titre et leur première ligne, avec un sommaire collant et une recherche par mot ; aucun conseil n'est retiré.", "Creator tips (WoW, WoW Forever, Pokémon, M+) fold on their title and first line, with a sticky contents bar and a word search; no tip is removed."),

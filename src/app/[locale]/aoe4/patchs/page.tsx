@@ -1,5 +1,4 @@
 import { Suspense } from "react";
-import { PageBand } from "@/components/common/page-band";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { seoPage } from "@/core/site/seo";
@@ -148,7 +147,7 @@ export default async function PatchesPage({ searchParams }: PageProps<"/[locale]
   const t = await getTranslations("Aoe4Patches");
   return (
     <section className="space-y-5">
-      <PageBand tone="aoe4" title={t("title")} />
+      <h1 className="text-4xl font-semibold tracking-tight">{t("title")}</h1>
       <p className="max-w-2xl text-muted-foreground">{t("intro")}</p>
       <Suspense fallback={<p className="animate-pulse text-muted-foreground">{t("loading")}</p>}>
         <Notes searchParams={searchParams as Promise<{ patch?: string }>} />

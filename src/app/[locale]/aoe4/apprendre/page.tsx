@@ -1,5 +1,4 @@
 import { BookOpen, FileText, PlayCircle, Route, type LucideIcon } from "lucide-react";
-import { PageBand } from "@/components/common/page-band";
 import type { Messages } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { CardGrid } from "@/components/common/card-grid";
@@ -33,7 +32,7 @@ export default async function LearnPage() {
   const featured = Math.max(0, links.findIndex((l) => l.label === "paths"));
   return (
     <section className="space-y-6">
-      <PageBand tone="aoe4" title={t("learn")} />
+      <h1 className="text-4xl font-semibold tracking-tight">{t("learn")}</h1>
       <CardGrid items={items} featured={featured} />
     </section>
   );

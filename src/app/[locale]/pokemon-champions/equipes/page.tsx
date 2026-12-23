@@ -1,5 +1,4 @@
 import { Suspense } from "react";
-import { PageBand } from "@/components/common/page-band";
 import { getLocale, getTranslations } from "next-intl/server";
 import { seoMetadata } from "@/core/site/seo";
 import { Link } from "@/i18n/navigation";
@@ -35,7 +34,7 @@ async function Header() {
   const t = await getTranslations("Pokemon");
   return (
     <header className="space-y-2">
-      <PageBand tone="pkm" title={t("replicaTitle")} />
+      <h1 className="text-4xl font-semibold tracking-tight">{t("replicaTitle")}</h1>
       <p className="text-muted-foreground">{t("replicaIntro")}</p>
       <p className="text-sm text-muted-foreground">{t("replicaHow")}</p>
     </header>

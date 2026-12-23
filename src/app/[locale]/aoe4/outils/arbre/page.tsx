@@ -1,5 +1,4 @@
 import { pageTitle } from "@/i18n/page-title";
-import { PageBand } from "@/components/common/page-band";
 import { Suspense } from "react";
 import { civLabel } from "@/games/aoe4/aoe4world/labels";
 import { DATA_CIVS } from "@/games/aoe4/data/civs";
@@ -36,7 +35,7 @@ export default function TechTreePage({ searchParams }: PageProps<"/[locale]/aoe4
   const t = useTranslations("Aoe4TreeTool");
   return (
     <section className="space-y-5">
-      <PageBand tone="aoe4" title={t("technologyTree")} />
+      <h1 className="text-4xl font-semibold tracking-tight">{t("technologyTree")}</h1>
       <Suspense fallback={<p className="animate-pulse text-muted-foreground">{t("loadingTheTree")}</p>}>
         <Tree searchParams={searchParams as Promise<Search>} />
       </Suspense>

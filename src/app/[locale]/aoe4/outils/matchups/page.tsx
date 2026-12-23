@@ -1,5 +1,4 @@
 import { pick } from "@/i18n/format";
-import { PageBand } from "@/components/common/page-band";
 import { pageTitle } from "@/i18n/page-title";
 import { Link } from "@/i18n/navigation";
 import { Suspense } from "react";
@@ -250,7 +249,7 @@ export default function MatchupsPage({ searchParams }: PageProps<"/[locale]/aoe4
   const t = useTranslations("Aoe4MatchupsTool");
   return (
     <section className="space-y-5">
-      <PageBand tone="aoe4" title={t("matchups")} />
+      <h1 className="text-4xl font-semibold tracking-tight">{t("matchups")}</h1>
       <Suspense fallback={<p className="animate-pulse text-muted-foreground">{t("loadingMatchups")}</p>}>
         <Matchups searchParams={searchParams as Promise<Search>} />
       </Suspense>

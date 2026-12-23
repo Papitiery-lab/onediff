@@ -1,6 +1,3 @@
-import { SectionTitle } from "@/components/common/section-title";
-import { PageBand } from "@/components/common/page-band";
-import { TierBlock, TierCard } from "@/components/common/tier-block";
 import { classLabel, specLabel } from "@/games/wow/classes";
 import { DataStamp } from "@/games/wow/components/data-stamp";
 import { Suspense } from "react";
@@ -17,6 +14,7 @@ export async function generateMetadata() {
   return autoSeo("/wow/mythique-plus/tier-list", (await getTranslations("Wow"))("tierTitle"));
 }
 
+const TIER_COLOR: Record<SpecUse["tier"], string> = { S: "#ff8f1f", A: "#f6b52a", B: "#14c4b4", C: "#3d8bff" };
 const CLASS_COLOR: Record<string, string> = {
   "Death Knight": "#C41E3A", "Demon Hunter": "#A330C9", Druid: "#FF7C0A", Evoker: "#33937F", Hunter: "#AAD372", Mage: "#3FC7EB", Monk: "#00FF98", Paladin: "#F48CBA", Priest: "#FFFFFF", Rogue: "#FFF468", Shaman: "#0070DD", Warlock: "#8788EE", Warrior: "#C69B6D",
 };
@@ -28,7 +26,7 @@ async function Comps({ comps }: { comps: Comp[] }) {
   if (comps.length === 0) return null;
   return (
     <section className="space-y-3">
-      <SectionTitle>{t("compsTitle")}</SectionTitle>
+      <h2 className="text-lg font-semibold">{t("compsTitle")}</h2>
       <p className="text-sm text-muted-foreground">{t("compsIntro")}</p>
       <ol className="grid gap-2 sm:grid-cols-2">
         {comps.map((c, i) => (
@@ -59,7 +57,6 @@ async function Tiers({ searchParams }: { searchParams: SP }) {
   if (!data) return <EmptyState>{t("tierDown")}</EmptyState>;
   return (
     <div className="space-y-8">
-      <PageBand tone="wow" title={t("tierTitle")} text={t("tierIntro")} stats={[{ value: season?.name ?? "–", label: t("tierSeason") }, { value: String(data.runs), label: dungeon ? dungeon.name : t("tierRuns") }]} />
       {season && (
         <div className="flex flex-wrap gap-2">
           <Link href="/wow/mythique-plus/tier-list" className={chip(!dungeon)}>{t("allDungeons")}</Link>
@@ -69,30 +66,32 @@ async function Tiers({ searchParams }: { searchParams: SP }) {
         </div>
       )}
       <DataStamp season={season?.name ?? ""} at={data.at} />
+      <p className="text-sm text-muted-foreground">{dungeon ? t("tierBasisDungeon", { n: data.runs, dungeon: dungeon.name }) : t("tierBasis", { n: data.runs })}</p>
       <Comps comps={data.comps} />
       {(["tank", "healer", "dps"] as const).map((role) => {
         const list = data.specs.filter((s) => s.role === role);
         return (
           <section key={role} className="space-y-3">
-            <SectionTitle>{t(`tierRole_${role}` as "tierRole_tank")}</SectionTitle>
-            <div className="space-y-3">
-              {(["S", "A", "B", "C"] as const).map((tier, ti) => {
+            <h2 className="text-lg font-semibold">{t(`tierRole_${role}` as "tierRole_tank")}</h2>
+            <div className="space-y-2">
+              {(["S", "A", "B", "C"] as const).map((tier) => {
                 const row = list.filter((s) => s.tier === tier);
                 if (row.length === 0) return null;
                 return (
-                  <TierBlock key={tier} tier={tier} label={t("tier")} featured={tier === "S"}>
-                    {row.map((s) => (
-                      <TierCard
-                        key={s.cls + s.spec}
-                       
-                        icon={<Suspense fallback={null}><ClassIcon cls={s.cls} spec={s.spec} size={32} /></Suspense>}
-                        name={specLabel(s.spec, lang)}
-                        sub={classLabel(s.cls, lang)}
-                        figure={`${Math.round(s.share * 100)} %`}
-                        title={t("tierShare", { pct: Math.round(s.share * 100) })}
-                      />
-                    ))}
-                  </TierBlock>
+                  <div key={tier} className="flex items-stretch gap-3 rounded-xl border border-border bg-card p-2">
+                    <span className="score flex w-12 shrink-0 items-center justify-center rounded-lg text-2xl font-extrabold text-black" style={{ background: TIER_COLOR[tier] }}>
+                      {tier}
+                    </span>
+                    <ul className="flex min-w-0 flex-1 flex-wrap gap-2">
+                      {row.map((s) => (
+                        <li key={s.cls + s.spec} className="flex min-w-0 max-w-full flex-wrap items-center gap-x-2 rounded-lg border border-border bg-background/50 px-2.5 py-1.5 text-sm" style={{ borderLeft: `4px solid ${CLASS_COLOR[s.cls] ?? "#888"}` }}>
+                          <Suspense fallback={null}><ClassIcon cls={s.cls} spec={s.spec} size={28} /></Suspense>
+                          <span className="font-semibold">{specLabel(s.spec, lang)}</span> <span className="text-muted-foreground">{classLabel(s.cls, lang)}</span>
+                          <span className="score ml-2 text-xs text-muted-foreground">{t("tierShare", { pct: Math.round(s.share * 100) })}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 );
               })}
             </div>
@@ -107,7 +106,11 @@ export default async function Page({ searchParams }: PageProps<"/[locale]/wow/my
   const t = await getTranslations("Wow");
   return (
     <div className="space-y-6">
-      <Suspense fallback={<><PageBand tone="wow" title={t("tierTitle")} text={t("tierIntro")} /><div className="h-64 animate-pulse rounded-xl bg-muted/60" /></>}>
+      <header className="space-y-1">
+        <h1 className="text-3xl font-semibold tracking-tight">{t("tierTitle")}</h1>
+        <p className="text-muted-foreground">{t("tierIntro")}</p>
+      </header>
+      <Suspense fallback={<div className="h-64 animate-pulse rounded-xl bg-muted/60" />}>
         <Tiers searchParams={searchParams} />
       </Suspense>
       <CreatorOpinions game="wow" tags={["mythic-plus","raid","retail"]} limit={6} />

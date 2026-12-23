@@ -1,5 +1,4 @@
 import { Coins, Search } from "lucide-react";
-import { PageBand } from "@/components/common/page-band";
 import { getTranslations } from "next-intl/server";
 import { CardGrid } from "@/components/common/card-grid";
 import { autoSeo } from "@/core/site/seo";
@@ -27,7 +26,7 @@ export default async function Page() {
   }));
   return (
     <section className="space-y-6">
-      <PageBand tone="forever" title={t("tools")} />
+      <h1 className="text-4xl font-semibold tracking-tight">{t("tools")}</h1>
       <CardGrid items={items} />
     </section>
   );

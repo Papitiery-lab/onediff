@@ -1,5 +1,3 @@
-import { SectionTitle } from "@/components/common/section-title";
-import { BarList } from "@/components/common/bar-list";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -40,12 +38,17 @@ export default function PokemonPage({ params }: PageProps<"/[locale]/pokemon-cha
 
 function Shares({ list, label, lang, render }: { list: Share[]; label: string; lang: Lang; render: (name: string) => React.ReactNode }) {
   if (list.length === 0) return null;
-  const top = list.slice(0, 6);
-  const max = Math.max(...top.map(([, p]) => p), 1);
   return (
-    <div className="space-y-3 rounded-2xl border border-border bg-background/40 p-4">
-      <h3 className="text-sm font-semibold">{label}</h3>
-      <BarList tone="good" min={0} max={max} items={top.map(([name, p]) => ({ key: name, name: render(name), value: p, display: pct(p, lang, 1) }))} />
+    <div>
+      <h3 className="mb-2 text-sm font-semibold">{label}</h3>
+      <ul className="space-y-1.5">
+        {list.slice(0, 6).map(([name, p]) => (
+          <li key={name} className="flex items-center gap-2 text-sm">
+            <span className="flex min-w-0 flex-1 items-center gap-2 truncate">{render(name)}</span>
+            <span className="font-mono text-xs tabular-nums text-muted-foreground">{pct(p, lang, 1)}</span>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
@@ -121,7 +124,7 @@ async function Body({ params }: { params: PageProps<"/[locale]/pokemon-champions
               </li>
             ))}
           </ul>
-          <SectionTitle className="pt-2">{t("matchups")}</SectionTitle>
+          <h2 className="pt-2 text-xl font-bold">{t("matchups")}</h2>
           <ul className="space-y-1.5 text-sm">
             {groups.map(([label, f]) => {
               const list = matchups.filter((x) => f(x.mult));
@@ -142,7 +145,7 @@ async function Body({ params }: { params: PageProps<"/[locale]/pokemon-champions
       {m && (
         <section className="space-y-4 rounded-xl border border-border bg-card p-5">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <SectionTitle>{t("inMeta")}</SectionTitle>
+            <h2 className="text-xl font-bold">{t("inMeta")}</h2>
             <p className="text-sm text-muted-foreground">
               {t("metaRank", { rank: m.rank, usage: pct(m.usage, lang, 1) })} · {meta?.month}
             </p>
@@ -167,7 +170,7 @@ async function Body({ params }: { params: PageProps<"/[locale]/pokemon-champions
       )}
 
       <section className="space-y-3">
-        <SectionTitle>{t("learnset", { n: moves.length })}</SectionTitle>
+        <h2 className="text-xl font-bold">{t("learnset", { n: moves.length })}</h2>
         {/* One compact block per attack: nothing is cut on a phone, the effect goes under the line. */}
         <ul className="divide-y divide-border overflow-hidden rounded-xl border border-border text-sm">
           {moves.map((mid) => {

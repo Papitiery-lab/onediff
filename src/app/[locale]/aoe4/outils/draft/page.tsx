@@ -1,5 +1,4 @@
 import { Suspense } from "react";
-import { PageBand } from "@/components/common/page-band";
 import { connection } from "next/server";
 import { getLocale, getTranslations } from "next-intl/server";
 import { useTranslations } from "next-intl";
@@ -161,7 +160,7 @@ export default function DraftPage({ searchParams }: { searchParams: Promise<{ er
   const error = searchParams.then((s) => s.erreur);
   return (
     <section className="space-y-5">
-      <PageBand tone="aoe4" title={t("title")} />
+      <h1 className="text-4xl font-semibold tracking-tight">{t("title")}</h1>
       <p className="max-w-2xl text-muted-foreground">{t("lead")}</p>
       <Suspense fallback={<div className="h-96 animate-pulse rounded-xl bg-muted/30" aria-hidden />}>
         <Create error={error} />

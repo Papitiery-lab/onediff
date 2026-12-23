@@ -74,7 +74,7 @@ export function DraftMapPicker({ maps, ranked, labels: L }: { maps: DraftMap[]; 
               ) : (
                 <span aria-hidden className="grid aspect-square w-full place-items-center bg-info-surface text-info-text"><MapIcon className="size-8" /></span>
               )}
-              <span className="block px-1.5 py-1 text-center text-xs leading-tight font-medium break-words">{m.name}</span>
+              <span className="block truncate px-1.5 py-1 text-center text-xs font-medium sm:text-xs">{m.name}</span>
               {rankedSet.has(m.slug) ? <span className="absolute left-1 top-1 rounded bg-brand/90 px-1.5 text-xs font-semibold text-on-brand">{L.ranked}</span> : null}
             </label>
           );
