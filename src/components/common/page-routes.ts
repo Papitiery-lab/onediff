@@ -37,6 +37,7 @@ export const PAGE_ROUTES: string[] = [
   "/aoe4/moi/parties",
   "/aoe4/moi/profil",
   "/aoe4/moi/statistiques",
+  "/aoe4/apprendre",
   "/aoe4/outils",
   "/aoe4/outils/arbre",
   "/aoe4/outils/cartes",

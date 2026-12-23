@@ -44,6 +44,13 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("Quelle civ pour moi et Apprendre", "Which civ for me and Learn"),
+        items: [
+          b("« Quelle civ pour moi ? » pose une question par écran, puis révèle ta civ sur une roue aux couleurs du logo, avec son setup, son plan et un podium.", "\"Which civ for me?\" asks one question per screen, then reveals your civ on a wheel in the logo's colours, with its set-up, its plan and a podium."),
+          b("L'onglet Apprendre a sa page d'accueil, comme Outils : toutes les pages à apprendre en un coup d'œil.", "The Learn tab has its own landing page, like Tools: every page to learn from at a glance."),
+        ],
+      },
+      {
         title: b("Accueil", "Home"),
         items: [
           b("Tuiles de jeux sur téléphone : libellé sous le nom du jeu, plus de « 1 » devant, dernière tuile sur toute la largeur.", "Game tiles on phones: label under the game name, no more \"1\" in front, last tile at full width."),

@@ -704,3 +704,25 @@ main h1.text-center:not(.no-bar)::after {
     --page-bar-top: 175px;
   }
 }
+
+/* « Quelle civ pour moi ? »: the ring in the logo's colours turns once while the civ is revealed (none with reduced motion). */
+.civ-wheel-ring {
+  background: conic-gradient(from 0deg, #ff8f1f, #f6b52a, #c8401c, #ff2f7d, #ff8f1f);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .civ-wheel-ring {
+    animation: civ-wheel-spin 2s ease-out both;
+  }
+  .civ-wheel-disk {
+    animation: civ-wheel-pop 2s ease-out both;
+  }
+  @keyframes civ-wheel-spin {
+    from { transform: rotate(-360deg) scale(0.6); }
+    to { transform: rotate(0) scale(1); }
+  }
+  @keyframes civ-wheel-pop {
+    from { opacity: 0; transform: scale(0.6); }
+    40% { opacity: 0; }
+    to { opacity: 1; transform: scale(1); }
+  }
+}

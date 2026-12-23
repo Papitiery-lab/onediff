@@ -47,10 +47,11 @@ export const AOE4_NAV: GameNav = {
     },
     {
       label: "learn",
-      // Patch notes first (Martin, 10/12): the tab opens on them.
-      href: "/aoe4/patchs",
+      // The tab opens its landing page (Martin, 23/12), like Tools; patch notes come right after.
+      href: "/aoe4/apprendre",
       icon: "learn",
       links: [
+        { href: "/aoe4/apprendre", label: "learnAll", desc: "learnAllDesc" },
         { href: "/aoe4/patchs", label: "patches", desc: "patchesDesc" },
         { href: "/aoe4/parcours", label: "paths", desc: "pathsDesc" },
         { href: "/aoe4/videos", label: "videos", desc: "videosDesc" },
