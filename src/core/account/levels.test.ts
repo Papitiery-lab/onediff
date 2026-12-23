@@ -27,9 +27,6 @@ describe("accountLevels", () => {
     expect(out.map((e) => [e.game, e.name, e.status])).toEqual([
       ["aoe4", "Papitiery", "ok"],
       ["aoe4", "Autre", "down"],
-      ["lol", "A#EUW", "soon"],
-      ["lol", "B#EUW", "soon"],
-      ["wow", "Papi#1234", "soon"],
     ]);
     expect(out[0].ladders).toEqual([
       { id: "rm_solo", rankLevel: "gold_2", rating: 1500 },

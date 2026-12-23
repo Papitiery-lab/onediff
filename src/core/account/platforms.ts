@@ -4,10 +4,9 @@
  *
  * - "active": works today and is verified by the platform.
  * - "manual": works today, added by hand and shown as "not verified".
- * - "soon": planned, shown as "Bientôt" until its game or its key is ready.
  */
-export type PlatformId = "steam" | "xbox" | "riot" | "battlenet" | "faceit";
-export type PlatformStatus = "active" | "manual" | "soon";
+export type PlatformId = "steam" | "xbox" | "riot" | "battlenet";
+export type PlatformStatus = "active" | "manual";
 
 export type Platform = {
   id: PlatformId;
@@ -27,7 +26,6 @@ export const PLATFORMS: Platform[] = [
   { id: "riot", name: "Riot ID", status: "manual", games: ["lol", "tft"], color: "#ff4655" },
   // Battle.net OAuth (BLIZZARD_CLIENT_ID/SECRET): verified BattleTag, for StarCraft II and WoW.
   { id: "battlenet", name: "Battle.net", status: "active", games: ["sc2", "wow"], color: "#3d8bff" },
-  { id: "faceit", name: "FACEIT", status: "soon", games: ["cs"], color: "#ff5500" },
 ];
 
 /** Most accounts of one platform a player can link (BattleTags, Riot IDs…). */

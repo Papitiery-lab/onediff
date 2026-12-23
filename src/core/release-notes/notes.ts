@@ -36,6 +36,9 @@ export const NOTES: ReleaseNote[] = [
           b("Hôtel des ventes WoW Forever repensé : choix du camp (Alliance, Horde, Neutre), catégories et sous-catégories avec nombre d'objets, tableau triable par prix ou nombre d'offres.", "WoW Forever auction house rebuilt: pick your faction (Alliance, Horde, Neutral), categories and subcategories with item counts, table sortable by price or number of offers."),
           b("WoW Forever : l'hôtel des ventes passe d'Apprendre à un onglet Outils.", "WoW Forever: the auction house moves from Learn to a Tools tab."),
           b("WoW Forever : PvE et PvP côte à côte (bascule en haut des guides et de la méta), Armurerie dans Outils (personnages et guildes), et Mon profil ne garde que tes favoris.", "WoW Forever: PvE and PvP side by side (a switch at the top of guides and meta), Armory under Tools (characters and guilds), and My profile keeps only your favourites."),
+          b("Ce qui n'existe pas encore n'est plus annoncé : plus de lignes grisées dans les menus (Pokémon, LoL, WoW), plus de tuile vide dans l'encyclopédie, plus de niveaux ni de plateformes « en attente » dans Mon compte.", "What does not exist yet is no longer announced: no greyed lines in the menus (Pokémon, LoL, WoW), no empty tile in the encyclopedia, no \"waiting\" levels or platforms in My account."),
+          b("Les pages qui attendent une clé ou des données renvoient vers l'accueil du jeu ; elles reviendront quand elles marcheront.", "Pages waiting for a key or data now go back to the game's home; they come back when they work."),
+          b("Un onglet qui n'a qu'une page y mène directement.", "A tab with a single page goes straight to it."),
           b("Les menus déroulants passent toujours au-dessus du contenu, sans transparence, même sur l'éditeur de builds ou le draft.", "Dropdown menus always sit above the content, fully opaque, even on the build editor or the draft."),
           b("La barre d'onglets du jeu se colle exactement sous l'en-tête (plus de ligne de texte qui passe entre les deux).", "The game tabs bar now sticks exactly under the header (no more text line showing between them)."),
           b("Recherche générale : le nom exact passe avant, puis le début du nom, puis le reste ; à rang égal, le jeu de la page.", "General search: the exact name comes first, then the start of the name, then the rest; at equal rank, the page's game."),
@@ -568,7 +571,7 @@ export const NOTES: ReleaseNote[] = [
       {
         title: b("Menus", "Menus"),
         items: [
-          b("Tous les jeux ont maintenant les mêmes onglets et sous-menus qu'Age of Empires IV (Mon profil, Méta, Apprendre, Outils, Compétition). Ce qui n'existe pas encore pour un jeu est grisé avec « Bientôt ».", "Every game now has the same tabs and sub-menus as Age of Empires IV (My profile, Meta, Learn, Tools, Competition). What a game does not have yet is greyed out with \"Soon\"."),
+          b("Tous les jeux ont maintenant les mêmes onglets et sous-menus qu'Age of Empires IV (Mon profil, Méta, Apprendre, Outils, Compétition).", "Every game now has the same tabs and sub-menus as Age of Empires IV (My profile, Meta, Learn, Tools, Competition)."),
         ],
       },
       {
@@ -889,7 +892,7 @@ export const NOTES: ReleaseNote[] = [
           b("Vidéos : le filtre par civilisation ne garde que les vidéos vraiment consacrées à cette civ, le filtre « tier list » reconnaît plus de titres, et les patch notes et analyses de patch passent dans « Actualité ».", "Videos: the civilization filter keeps only videos really about that civ, the “tier list” filter recognises more titles, and patch notes and patch analyses now sit under “News”."),
           b("Sur téléphone, un bouton rond de recherche reste accessible en bas à droite de chaque page.", "On phones, a round search button stays within reach at the bottom right of every page."),
           b("Changer de langue (FR/EN) garde maintenant le mode jour ou nuit choisi.", "Switching language (FR/EN) now keeps the day or night mode you chose."),
-          b("Pronostics : plus de jeux « bientôt » dans la liste.", "Predictions: no more “soon” games in the list."),
+          b("Pronostics : la liste ne montre plus que les jeux disponibles.", "Predictions: the list only shows available games."),
           b("Adresse de contact dans le pied de page et sur la page d'accueil fermée.", "Contact address in the footer and on the closed page."),
           b("Une page de remerciement pour les donateurs.", "A thank-you page for donors."),
           b("Lien « Soutenir 1DIFF » : un don libre, sans contrepartie, qui aide à couvrir les frais.", "A “Support 1DIFF” link: a free donation, nothing in return, that helps cover the costs."),
@@ -1061,7 +1064,7 @@ export const NOTES: ReleaseNote[] = [
       {
         title: b("Pages en préparation : LoL, TFT et WoW", "Pages on the way: LoL, TFT and WoW"),
         items: [
-          b("Ce qui attend encore des données passe en « Bientôt » et apparaît grisé dans les menus : recherche et profils LoL, méta et joueurs TFT, builds, butin et PvP de WoW, méta et guides de WoW Forever.", "What still waits for data now says \"Coming soon\" and is greyed out in the menus: LoL search and profiles, TFT meta and players, WoW builds, loot and PvP, WoW Forever meta and guides."),
+          b("Ce qui attend encore des données apparaît grisé dans les menus : recherche et profils LoL, méta et joueurs TFT, builds, butin et PvP de WoW, méta et guides de WoW Forever.", "What still waits for data is greyed out in the menus: LoL search and profiles, TFT meta and players, WoW builds, loot and PvP, WoW Forever meta and guides."),
           b("Tout le reste reste ouvert : encyclopédies, e-sport, talents, fiche de personnage.", "Everything else stays open: encyclopedias, esports, talents, character sheet."),
         ],
       },
@@ -1142,8 +1145,8 @@ export const NOTES: ReleaseNote[] = [
       {
         title: b("Pronostics, profil et StarCraft II", "Predictions, profile and StarCraft II"),
         items: [
-          b("Pronostics : les jeux se choisissent par leur logo. Rocket League est retiré, Counter-Strike 2 passe en « bientôt » tant que son calendrier n'est pas là.", "Predictions: games are picked by their logo. Rocket League is gone, and Counter-Strike 2 is marked \"soon\" until its calendar is ready."),
-          b("Menu du profil : tes comptes Age of Empires IV Steam affichent leur rang (solo, sinon équipe) au lieu d'un tiret. Plus de « Niveau bientôt » ni de « Mes niveaux ».", "Profile menu: your Steam Age of Empires IV accounts show their rank (solo, else team) instead of a dash. No more \"Level soon\" or \"My levels\"."),
+          b("Pronostics : les jeux se choisissent par leur logo. Rocket League est retiré, Counter-Strike 2 est mis de côté tant que son calendrier n'est pas là.", "Predictions: games are picked by their logo. Rocket League is gone, and Counter-Strike 2 is set aside until its calendar is ready."),
+          b("Menu du profil : tes comptes Age of Empires IV Steam affichent leur rang (solo, sinon équipe) au lieu d'un tiret. Plus de « Mes niveaux ».", "Profile menu: your Steam Age of Empires IV accounts show their rank (solo, else team) instead of a dash. No more \"My levels\"."),
           b("La progression Age of Empires IV ne montre plus StarCraft II ni Battle.net.", "Age of Empires IV progression no longer lists StarCraft II or Battle.net."),
           b("StarCraft II : les dernières vidéos et les plus vues sont mises en avant sur l'accueil.", "StarCraft II: the latest and most viewed videos are featured on the home page."),
         ],

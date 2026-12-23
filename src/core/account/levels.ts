@@ -16,7 +16,7 @@ export type LevelEntry = {
   verified: boolean;
   /** Page of the account on 1DIFF, when there is one. */
   href: string | null;
-  status: "ok" | "soon" | "down";
+  status: "ok" | "down";
   /** Ladders with a level: solo first, then team, as everywhere on the site. */
   ladders: { id: string; rankLevel: string | null; rating: number | null }[];
 };
@@ -49,19 +49,6 @@ export async function accountLevels(a: Pick<AccountView, "mine" | "platforms">):
       ladders: AOE4_LADDERS.map((id) => ({ id, rankLevel: p.modes[id]?.rank_level ?? null, rating: p.modes[id]?.rating ?? null })),
     };
   });
-  // Riot IDs and BattleTags: no level source without a Riot key / a linked character, so they wait as "soon".
-  const fromPlatforms = a.platforms
-    .filter((x) => x.platform === "riot" || x.platform === "battlenet")
-    .map(
-      (x): LevelEntry => ({
-        game: x.platform === "riot" ? "lol" : "wow",
-        platform: x.platform,
-        name: x.label,
-        verified: x.verified,
-        href: null,
-        status: "soon",
-        ladders: [],
-      }),
-    );
-  return [...(await Promise.all(fromGames)), ...fromPlatforms];
+  // Riot IDs and BattleTags have no level source: they are not listed (no placeholder).
+  return Promise.all(fromGames);
 }

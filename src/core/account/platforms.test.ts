@@ -3,7 +3,7 @@ import { isPlatformId, parseRiotId, platform, PLATFORMS } from "./platforms";
 
 describe("platforms", () => {
   it("has Steam and Battle.net (verified), Xbox and Riot ID (by hand) working today", () => {
-    expect(PLATFORMS.filter((p) => p.status !== "soon").map((p) => [p.id, p.status, p.games])).toEqual([
+    expect(PLATFORMS.map((p) => [p.id, p.status, p.games])).toEqual([
       ["steam", "active", ["aoe4"]],
       ["xbox", "manual", ["aoe4"]],
       ["riot", "manual", ["lol", "tft"]],

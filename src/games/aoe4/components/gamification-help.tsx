@@ -55,11 +55,6 @@ export async function GamificationHelp() {
           <p className="font-medium text-foreground">{t("helpMetaTitle")}</p>
           <p>{t("helpMeta")}</p>
         </div>
-        <div className="space-y-2">
-          <p className="font-medium text-foreground">{tx("andComparedWithOtherPlayers")}</p>
-          <p>
-            {tx("soonEachMasteryWillAlso")}</p>
-        </div>
       </div>
     </details>
   );

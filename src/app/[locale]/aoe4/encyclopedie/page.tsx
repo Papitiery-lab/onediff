@@ -17,7 +17,7 @@ export const generateMetadata = () => seoPage("encyclopedia", "/aoe4/encyclopedi
 
 const PATH = "/aoe4/encyclopedie";
 
-const TOOLS: { key: "tier" | "builds" | "patches" | "matchups" | "sim" | "prod" | "compare" | "maps" | "tree"; href?: string }[] = [
+const TOOLS: { key: "tier" | "builds" | "patches" | "matchups" | "sim" | "prod" | "maps" | "tree"; href: string }[] = [
   { key: "tree", href: "/aoe4/outils/arbre" },
   { key: "tier", href: "/aoe4/civilisations" },
   { key: "builds", href: "/aoe4/builds" },
@@ -25,7 +25,6 @@ const TOOLS: { key: "tier" | "builds" | "patches" | "matchups" | "sim" | "prod" 
   { key: "matchups", href: "/aoe4/outils/matchups" },
   { key: "sim", href: "/aoe4/outils/simulateur" },
   { key: "prod", href: "/aoe4/outils/production" },
-  { key: "compare" },
   { key: "maps", href: "/aoe4/outils/cartes" },
 ];
 
@@ -108,20 +107,10 @@ async function Tools() {
       <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {TOOLS.map((tool) => (
           <li key={tool.key}>
-            {tool.href ? (
-              <Link href={tool.href} className="block h-full rounded-xl border border-border bg-card p-3 hover:border-brand/60">
-                <span className="block font-medium">{t(`tool.${tool.key}.label`)}</span>
-                <span className="block text-sm text-muted-foreground">{t(`tool.${tool.key}.text`)}</span>
-              </Link>
-            ) : (
-              <div className="rounded-xl h-full border border-dashed border-border p-3 text-muted-foreground">
-                <span className="flex items-baseline justify-between gap-2">
-                  <span className="font-medium">{t(`tool.${tool.key}.label`)}</span>
-                  <span className="font-pixel text-xs uppercase">{t("soon")}</span>
-                </span>
-                <span className="block text-sm">{t(`tool.${tool.key}.text`)}</span>
-              </div>
-            )}
+            <Link href={tool.href} className="block h-full rounded-xl border border-border bg-card p-3 hover:border-brand/60">
+              <span className="block font-medium">{t(`tool.${tool.key}.label`)}</span>
+              <span className="block text-sm text-muted-foreground">{t(`tool.${tool.key}.text`)}</span>
+            </Link>
           </li>
         ))}
       </ul>
