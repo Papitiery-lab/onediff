@@ -1,8 +1,12 @@
 import { cacheLife } from "next/cache";
 import { getBlizzardCharacter, getPvpLeaderboard, isSpecBracket, token, type PvpBracketId, type PvpEntry } from "@/games/wow/blizzard";
 
-export type PvpPlayer = { name: string; realmSlug: string; rating: number; rank: number };
-export type PvpSpec = { cls: string; spec: string; n: number; share: number; tier: "S" | "A" | "B" | "C"; players: PvpPlayer[] };
+export type PvpPlayer = { name: string; realmSlug: string; rating: number; rank: number; played: number; won: number; faction: string };
+/** games and winRate: season matches of the sampled players (winRate null under MIN_GAMES matches); horde: share of Horde players, null when the ladder gives no faction. */
+export type PvpSpec = { cls: string; spec: string; n: number; share: number; tier: "S" | "A" | "B" | "C"; players: PvpPlayer[]; games: number; winRate: number | null; horde: number | null };
+export const MIN_GAMES = 100;
+/** Rating floors offered as filters. */
+export const PVP_FLOORS = [0, 1800, 2150, 2400] as const;
 type Known = PvpEntry & { cls: string; spec: string };
 
 /** Spec usage among the top of a ladder, with a tier by rank (top 15 % S, next 25 % A, next 30 % B, the rest C). It shows what the best play, not raw power. Pure. */
@@ -11,14 +15,29 @@ export function pvpUsage(list: Known[]): PvpSpec[] {
   for (const e of list) {
     const k = `${e.cls}|${e.spec}`;
     const cur = by.get(k) ?? { cls: e.cls, spec: e.spec, players: [] };
-    cur.players.push({ name: e.name, realmSlug: e.realmSlug, rating: e.rating, rank: e.rank });
+    cur.players.push({ name: e.name, realmSlug: e.realmSlug, rating: e.rating, rank: e.rank, played: e.played, won: e.won, faction: e.faction });
     by.set(k, cur);
   }
   const all = [...by.values()].sort((a, b) => b.players.length - a.players.length || Math.min(...a.players.map((p) => p.rank)) - Math.min(...b.players.map((p) => p.rank)));
   return all.map((x, i) => {
     const f = all.length > 1 ? i / all.length : 0;
-    return { cls: x.cls, spec: x.spec, n: x.players.length, share: list.length ? x.players.length / list.length : 0, tier: f < 0.15 ? "S" : f < 0.4 ? "A" : f < 0.7 ? "B" : "C", players: x.players.sort((a, b) => a.rank - b.rank) };
+    const games = x.players.reduce((s, p) => s + p.played, 0);
+    const won = x.players.reduce((s, p) => s + p.won, 0);
+    const sided = x.players.filter((p) => p.faction === "HORDE" || p.faction === "ALLIANCE");
+    return {
+      cls: x.cls, spec: x.spec, n: x.players.length, share: list.length ? x.players.length / list.length : 0, tier: f < 0.15 ? "S" : f < 0.4 ? "A" : f < 0.7 ? "B" : "C",
+      players: x.players.sort((a, b) => a.rank - b.rank), games, winRate: games >= MIN_GAMES ? won / games : null,
+      horde: sided.length ? sided.filter((p) => p.faction === "HORDE").length / sided.length : null,
+    };
   });
+}
+
+/** The same usage restricted to players at or above a rating floor (recomputed from the cached sample, no new read). Pure. */
+export function withFloor(u: { players: number; minRating: number; specs: PvpSpec[] }, floor: number): { players: number; minRating: number; specs: PvpSpec[] } {
+  if (floor <= 0) return u;
+  const list = u.specs.flatMap((s) => s.players.filter((p) => p.rating >= floor).map((p) => ({ ...p, cls: s.cls, spec: s.spec })));
+  if (list.length === 0) return { players: 0, minRating: floor, specs: [] };
+  return { players: list.length, minRating: Math.min(...list.map((p) => p.rating)), specs: pvpUsage(list) };
 }
 
 /** How many of the best players a tier list reads: the whole top of the ladder, not only the first few. */

@@ -194,6 +194,21 @@ export type ItemInfo = {
 /** Quality colours of the game (rare blue, epic purple…), readable on both themes. */
 export const QUALITY_COLOR: Record<string, string> = { POOR: "#9d9d9d", COMMON: "#c8c8c8", UNCOMMON: "#2fbf3a", RARE: "#3d8bff", EPIC: "#b46cff", LEGENDARY: "#ff8f1f", ARTIFACT: "#e6cc80", HEIRLOOM: "#00ccff" };
 
+/** Item class id of a Forever item (2 weapon, 4 armor, 0 consumable, 7 trade goods…): one small read, cached for days. Null when Blizzard does not know the item. */
+export async function getForeverItemClass(id: number, region = "eu"): Promise<number | null> {
+  "use cache";
+  try {
+    const it = await staticGet<{ item_class?: { id?: number } }>(`item/${id}`, "en_GB", region, "static-forever");
+    const c = it?.item_class?.id;
+    if (typeof c === "number") cacheLife("days");
+    else cacheLife("hours");
+    return typeof c === "number" ? c : null;
+  } catch {
+    cacheLife("minutes");
+    return null;
+  }
+}
+
 /** An item of WoW Forever (its own game data, static-forever): name, quality, level and icon. Null when Blizzard does not know it. */
 export async function getForeverItem(id: number, locale = "fr_FR", region = "eu"): Promise<{ name: string; quality: string; level: number | null; icon: string | null } | null> {
   "use cache";
@@ -855,7 +870,8 @@ export async function getItemOrigin(id: number, locale = "fr_FR"): Promise<ItemO
 // ---------------------------------------------------------------------------------------------------------------
 
 export type ForeverRuleset = { id: number; name: string };
-export type ForeverAuctionIndex = { rulesets: ForeverRuleset[]; houses: number[] };
+export type ForeverHouse = { id: number; name: string };
+export type ForeverAuctionIndex = { rulesets: ForeverRuleset[]; houses: ForeverHouse[] };
 export type ForeverPrice = { id: number; min: number; median: number; qty: number; listings: number };
 
 async function dyn<T>(region: string, path: string, locale: string): Promise<T | null> {
@@ -893,8 +909,10 @@ export async function getForeverAuctionIndex(region: string, locale = "fr_FR", r
     if (rulesets.length === 0) throw new Error("Blizzard Forever rulesets unreadable");
     const rs = ruleset && rulesets.some((r) => r.id === ruleset) ? ruleset : rulesets[0].id;
     const list = await dyn<unknown>(region, `ruleset/${rs}/auctions/`, locale);
-    const found = [...new Set([...JSON.stringify(list ?? {}).matchAll(/auctions\/(\d+)/g)].map((m) => Number(m[1])))];
-    const houses = found.length ? found : [110, 111, 113, 114, 116, 117, 119, 120, 121, 123, 124, 125];
+    // The list is { auctions: [{ key, name, id }] }; the names are "Alliance Auction House", "Horde…", "Blackwater…" (five of each).
+    const named = ((list as { auctions?: { id?: number; name?: unknown }[] } | null)?.auctions ?? []).flatMap((h) => (typeof h.id === "number" ? [{ id: h.id, name: typeof h.name === "string" ? h.name : "" }] : []));
+    const ids = [...new Set([...JSON.stringify(list ?? {}).matchAll(/auctions\/(\d+)/g)].map((m) => Number(m[1])))];
+    const houses: ForeverHouse[] = named.length ? named : (ids.length ? ids : [110, 111, 113, 114, 116, 117, 119, 120, 121, 123, 124, 125]).map((id) => ({ id, name: "" }));
     cacheLife("hours");
     return { rulesets, houses };
   } catch (e) {
@@ -952,5 +970,24 @@ async function loadForeverPrices(region: string, ruleset: number, house: number,
   } catch (e) {
     console.error(e);
     return null;
+  }
+}
+
+
+/** Ids of the items whose name contains `name` (retail item search: Forever's own search is broken). At most 40, empty when nothing matches or Blizzard does not answer. */
+export async function searchItemIds(name: string, locale = "fr_FR", region = "eu"): Promise<number[]> {
+  "use cache";
+  const t = await token();
+  const q = name.trim().slice(0, 60);
+  if (!t || q.length < 2) return [];
+  try {
+    const res = await wfetch(`https://${region}.api.blizzard.com/data/wow/search/item?namespace=static-${region}&name.${locale}=${encodeURIComponent(q)}&orderby=id&_pageSize=40`, { headers: { Authorization: `Bearer ${t}` } });
+    if (!res.ok) return [];
+    const j = (await res.json()) as { results?: { data?: { id?: number } }[] };
+    cacheLife("days");
+    return (j.results ?? []).flatMap((r) => (typeof r.data?.id === "number" ? [r.data.id] : []));
+  } catch {
+    cacheLife("minutes");
+    return [];
   }
 }

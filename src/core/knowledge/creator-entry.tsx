@@ -16,7 +16,7 @@ export async function CreatorEntry({ e }: { e: CreatorEntryData }) {
   const t = await getTranslations("CreatorTips");
   return (
     <li className="space-y-1.5 rounded-xl border border-border bg-card p-3.5">
-      <p className="flex flex-wrap items-center gap-2 font-medium">
+      <p className="flex flex-wrap items-center gap-2 font-medium empty:hidden">
         {e.title}
         {e.uncertain && <span className="rounded-full border border-warning/50 px-2 py-0.5 text-xs font-normal text-warning-text">{t("uncertain")}</span>}
         {e.test && <span className="rounded-full border border-info/50 px-2 py-0.5 text-xs font-normal text-info-text">{t("test")}</span>}

@@ -12,6 +12,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import type { Lang } from "@/i18n/format";
 
 type Search = { mode?: string; page?: string };
+/** Games fetched per page; 10 show first, then "Show more" adds 10 (audit 22/12). */
+const PER_PAGE = 30;
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/aoe4/joueurs/[id]/parties">) {
   return playerPageMetadata("player", (await params).id);
@@ -27,7 +29,7 @@ async function History({ params, searchParams }: { params: Promise<{ id: string 
 
   let player, games;
   try {
-    [player, games] = await Promise.all([getPlayer(id), getPlayerGames(id, { limit: 20, page, leaderboard: filter })]);
+    [player, games] = await Promise.all([getPlayer(id), getPlayerGames(id, { limit: PER_PAGE, page, leaderboard: filter })]);
   } catch (e) {
     if (e instanceof Aoe4WorldError && e.status === 404) notFound();
     throw e;
@@ -53,8 +55,8 @@ async function History({ params, searchParams }: { params: Promise<{ id: string 
           ]}
         />
         {recent.length === 0 && <p className="py-4 text-sm text-muted-foreground">{t("noGames")}</p>}
-        <Suspense fallback={<GameRows id={id} recent={recent} />}>
-          <DigestedRows id={id} recent={recent} />
+        <Suspense fallback={<GameRows id={id} recent={recent} initial={10} />}>
+          <DigestedRows id={id} recent={recent} initial={10} />
         </Suspense>
         <nav aria-label={t("pages")} className="flex items-center justify-between pt-2 text-sm">
           {page > 1 ? (
@@ -65,7 +67,7 @@ async function History({ params, searchParams }: { params: Promise<{ id: string 
             <span />
           )}
           <span className="text-muted-foreground">{t("page", { n: page })}</span>
-          {recent.length === 20 ? (
+          {recent.length === PER_PAGE ? (
             <Link className="text-brand-text hover:underline" href={withParams(path, { mode: filter }, { page: String(page + 1) })}>
               {t("older")}
             </Link>
