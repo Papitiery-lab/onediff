@@ -11,7 +11,6 @@ const RAW: CreatorChannel[] = [
   { id: "UCYoTO-akZCsiusTe4rBxfhA", name: "CybertronVGC", lang: "en" },
   { id: "UCV1aAmztXWk-uM-nw57hFLQ", name: "HARI", lang: "fr" },
   { id: "UCAEhlJXdFkR9V5Sqeu-vptg", name: "RedEmption", lang: "fr" },
-  { handle: "hybradge", name: "Hybradge", lang: "fr", expect: "hybradge" },
   // @CTVGC and @AaronZhengVGC do not exist (404 in production); Aaron Zheng is CybertronVGC, already above.
   { handle: "JamesWBaek", name: "James Baek", lang: "en" },
   { id: "UCimuIKQp7_Wlk9lcoSgtaFA", name: "Play! Pokémon", lang: "en", only: "vgc|video game|champions", category: "competition" },
@@ -38,8 +37,12 @@ const RAW: CreatorChannel[] = [
 export const COMPETITIVE = "\\b(?:vgc|champions|doubles?|duo|regulation|r[ée]glementation|reg(?:ulation)? ?[a-z]|worlds|regionals?|internationals?|ladder|tournament|tournoi|team ?(?:report|building)?|top ?(?:cut|\\d+)|rental|code de location|[ée]quipe|bring|lead|meta|play! ?pok[ée]mon|ranked|ranked battles?|masters?|mondial|comp[ée]titi[fv]e?)\\b";
 export const NOT_COMPETITIVE = "\\b(?:singles?|solo|1v1|ou|ubers?|smogon|nuzlocke|shiny|shinies|living dex|draw(?:ing|n)?|dessin[ée]?|151|tcg|cards?|cartes?|booster|opening|unboxing|plush|anime|lore|theory|th[ée]orie|history|histoire|speedrun|let'?s play|league of legends|lol|valorant|tft|wow|minecraft|zelda|scarlet|violet|sword|shield|legends|go)\\b";
 
+/** Pokémon's own words: a followed channel none of whose recent uploads uses one is not shown (a wrong id or handle). */
+export const POKEMON_TOPIC = "pok[eé]mon|\\bvgc\\b|pokeball|pok[eé] ball|\\bmega\\b|méga|\\bregulation\\b|\\breg ?[a-z]\\b|distorsion|trick room";
+
 export const POKEMON_CHANNELS: CreatorChannel[] = RAW.map((c) => ({
   ...c,
+  topic: POKEMON_TOPIC,
   only: c.only ? `(?=.*(?:${c.only}))(?=.*(?:${COMPETITIVE}))` : COMPETITIVE,
   skip: c.skip ? `${c.skip}|${NOT_COMPETITIVE}` : NOT_COMPETITIVE,
 }));

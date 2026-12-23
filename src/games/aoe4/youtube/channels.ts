@@ -54,7 +54,7 @@ export const CHANNELS: Channel[] = [
 
 const AOE4 = /\b(aoe ?(4|iv)|age of empires (4|iv))\b/i;
 const OTHER_GAME =
-  /\b(dawn of war|dow ?(4|iv)|space marines?|marines|warhammer|ad ?mech|adeptus|orks?|orkos?|necron(e)?s|eldars?|aeldari|tyranids?|tiránidos|starcraft|sc ?2|aoe ?(2|ii|3|iii)|age of empires (2|ii|3|iii)|age of mythology|aom|stormgate|tempest rising|civilization|civ ?(6|7|vi|vii))\b/i;
+  /\b(dawn of war|dow ?(4|iv)|space marines?|marines|warhammer|ad ?mech|adeptus|orks?|orkos?|necron(e)?s?|eldars?|aeldari|tyranids?|tiránidos|starcraft|warcraft|w3c|wc3|sc ?2|aoe ?(2|ii|3|iii)|age of empires (2|ii|3|iii)|age of mythology|aom|stormgate|tempest rising|civilization|civ ?(6|7|vi|vii))\b/i;
 
 /** Whether a video of this channel is about AoE IV, judged from its title. */
 export function isAoe4Video(channel: Channel, title: string): boolean {
@@ -62,3 +62,10 @@ export function isAoe4Video(channel: Channel, title: string): boolean {
   if (channel.keep === "notOther") return AOE4.test(title) || !OTHER_GAME.test(title);
   return true;
 }
+
+/**
+ * AoE IV's own words: a followed channel none of whose recent uploads uses one is not shown (a wrong id or handle).
+ * The game's names, its civilizations that are no everyday word, and the vocabulary of its videos.
+ */
+export const AOE4_TOPIC =
+  "\\b(?:aoe ?(?:4|iv)|aoe4\\w*|age of empires|abbasids?|abbassides?|ayyubids?|ayyoubides?|delhi|mongols?|malians?|maliens?|ottomans?|byzantin\\w*|\\brus\\b|\\bhre\\b|zhu xi|templars?|templiers?|lancaster|lancastre|sengoku|tughlaq|golden horde|horde d'or|macedonian|macédonien\\w*|jin dynasty|dynastie jin|vikings?|scots|écossais|jeanne d'arc|joan of arc|build order|bo ?[13579]|jeando|beastyqt|conqueror|conquérant|landmarks?|villagers?|villageois|feudal|féodal|civs?|civilizations?|tier ?list)\\b";
