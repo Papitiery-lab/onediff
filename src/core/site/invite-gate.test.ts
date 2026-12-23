@@ -54,7 +54,5 @@ describe("heavy pages", () => {
     expect(isHeavyPath("/wow/pvp")).toBe(false);
     expect(isHeavyPath("/wow/forever/guides")).toBe(false);
     expect(isHeavyPath("/wow/forever/eu/x")).toBe(true);
-    expect(isHeavyPath("/wow/forever/hotel-des-ventes")).toBe(true);
-    expect(isHeavyPath("/en/wow/forever/hotel-des-ventes")).toBe(true);
   });
 });

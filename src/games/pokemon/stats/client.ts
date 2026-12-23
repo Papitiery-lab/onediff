@@ -1,5 +1,4 @@
 import { cacheLife } from "next/cache";
-import { FORMATS, isCurrentRegulationName } from "../regulation";
 import { getTournament, getTournaments } from "../limitless/client";
 import { buildMeta, pickFormat, type Meta } from "./smogon";
 import { buildTournamentMeta } from "./tournament-meta";
@@ -26,7 +25,7 @@ export async function getTournamentMeta(): Promise<Meta | null> {
     const list = (await getTournaments(60)) ?? [];
     // Limitless's "format" field is unreliable ("M-C" or "CUSTOM" for Reg M-D events): the regulation is in the name.
     const sized = list.filter((t) => t.players >= 16).sort((a, b) => b.date.localeCompare(a.date));
-    const current = sized.filter((t) => isCurrentRegulationName(t.name));
+    const current = sized.filter((t) => /\bM-?D\b/i.test(t.name));
     const recent = (current.length >= 5 ? current : sized).slice(0, TOURNAMENTS);
     const pages = await Promise.all(recent.map((t) => getTournament(t.id).catch(() => null)));
     return buildTournamentMeta(pages.flatMap((p) => (p?.hasTeams ? [{ tour: p, standings: p.standings }] : [])));
@@ -77,7 +76,7 @@ async function getLadderMeta(): Promise<Meta | null> {
 
 const REPLAYS = "https://replay.pokemonshowdown.com";
 /** Showdown format of the current regulation (Reg M-D): to change with the regulation, like the engine formats. */
-const REPLAY_FORMAT = FORMATS.double;
+const REPLAY_FORMAT = "gen9championsvgc2026regmd";
 const REPLAY_COUNT = 40;
 
 /** The leads of the latest public replays of the current regulation: two small requests per replay at most, cached. */

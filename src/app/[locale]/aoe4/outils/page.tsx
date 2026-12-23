@@ -1,6 +1,7 @@
-import { CardGrid } from "@/components/common/card-grid";
+import { cn } from "@/lib/utils";
 import { seoPage } from "@/core/site/seo";
-import { BookOpen, BrainCircuit, Compass, Crown, Dices, Factory, GitBranch, Keyboard, Map, Swords, Trophy, Users, type LucideIcon } from "lucide-react";
+import { Link } from "@/i18n/navigation";
+import { ArrowRight, BookOpen, BrainCircuit, Compass, Crown, Dices, Factory, GitBranch, Keyboard, Map, Swords, Trophy, Users, type LucideIcon } from "lucide-react";
 import type { Messages } from "next-intl";
 import { getTranslations } from "next-intl/server";
 
@@ -30,7 +31,28 @@ export default async function ToolsPage() {
   return (
     <section className="space-y-6">
       <h1 className="text-4xl font-semibold tracking-tight">{t("title")}</h1>
-      <CardGrid items={TOOLS.map(({ href, key, icon, tone }) => ({ href, icon, tone, title: t(`${key}.title`), text: t(`${key}.text`) }))} />
+      <ul className="grid gap-4 sm:grid-cols-2">
+        {TOOLS.map(({ href, key, icon: Icon, tone }, i) => (
+          <li key={href}>
+            <Link
+              href={href}
+              className={cn(
+                "group block h-full rounded-xl border border-border bg-gradient-to-b from-muted/50 to-card p-5 transition-[border-color,transform] duration-150 hover:-translate-y-0.5 hover:border-info motion-reduce:hover:translate-y-0",
+                i === 0 && "shadow-stack mr-2.5 mb-2.5",
+              )}
+            >
+              <div className="flex items-center gap-3">
+                <span className={cn("grid size-11 shrink-0 place-items-center rounded-xl", tone)}>
+                  <Icon className="size-5" aria-hidden />
+                </span>
+                <h2 className="flex-1 text-lg font-semibold">{t(`${key}.title`)}</h2>
+                <ArrowRight className="size-4 shrink-0 text-muted-foreground group-hover:text-info-text" />
+              </div>
+              <p className="mt-2 text-sm text-muted-foreground">{t(`${key}.text`)}</p>
+            </Link>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

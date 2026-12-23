@@ -15,7 +15,6 @@ import { CopyButton } from "@/components/common/copy-button";
 import { suggestFor, type Partners } from "../partners";
 import { fetchPreset, useLearnset, useLearnsets } from "./hooks";
 import { checkTeam, encodeTeam, speedBoard } from "../team-check";
-import { threatReport, type Threat } from "../threat-check";
 import { newId, useTeams } from "./my-data";
 import { ItemIcon } from "./item-icon";
 import { MonSprite, TypeBadgeView } from "./marks";
@@ -156,17 +155,6 @@ export function TeamBuilder({ initialAdd, initialTeam, partners, popular }: { in
   const text = exportTeam(team);
   const learnsets = useLearnsets(team.map((s) => s.species));
   const issues = useMemo(() => checkTeam(team, learnsets), [team, learnsets]);
-  // The most played Pokémon with their usual set, loaded once (cached) to test the team against them.
-  const [threats, setThreats] = useState<Threat[]>([]);
-  const topKey = popular ? popular.list.slice(0, 10).map((p) => p.id).join(",") : "";
-  useEffect(() => {
-    let live = true;
-    Promise.all((topKey ? topKey.split(",") : []).map(async (id) => ({ id, preset: await fetchPreset(id) }))).then((all) => {
-      if (live) setThreats(all.filter((x): x is Threat => !!x.preset));
-    });
-    return () => { live = false; };
-  }, [topKey]);
-  const survive = useMemo(() => (team.length > 0 && threats.length > 0 ? threatReport(team, threats) : []), [team, threats]);
   const speed = useMemo(() => (cur && popular ? speedBoard(cur, popular.list.slice(0, 24)) : null), [cur, popular]);
   const shareUrl = typeof window === "undefined" || team.length === 0 ? "" : `${window.location.origin}${window.location.pathname}?team=${encodeTeam(text)}`;
   const monName = (id?: string) => { const x = id ? speciesById(id) : undefined; return x ? speciesName(x, lang) : (id ?? ""); };
@@ -334,25 +322,6 @@ export function TeamBuilder({ initialAdd, initialTeam, partners, popular }: { in
               ))}
             </ul>
           </div>
-        </section>
-      )}
-
-      {survive.length > 0 && (
-        <section className="space-y-3 rounded-xl border border-border bg-card p-5">
-          <h2 className="text-xl font-bold">{t("threatsTitle")}</h2>
-          <p className="text-xs text-muted-foreground">{t("threatsHint", { n: threats.length })}</p>
-          <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-            {survive.map((m) => (
-              <li key={m.species} className={cn("flex items-center gap-2 rounded-lg border px-3 py-2 text-sm", m.ko.length ? "border-danger/60 bg-danger/10" : "border-border")}>
-                <span className="min-w-0 flex-1">
-                  <span className="block truncate font-semibold">{monName(m.species)}</span>
-                  <span className="block text-xs text-muted-foreground">
-                    {m.ko.length ? t("threatsKo", { n: m.ko.length, names: m.ko.slice(0, 3).map((h) => monName(h.threat)).join(", ") }) : m.worst ? t("threatsWorst", { name: monName(m.worst.threat), pct: m.worst.maxPct }) : t("threatsNone")}
-                  </span>
-                </span>
-              </li>
-            ))}
-          </ul>
         </section>
       )}
 

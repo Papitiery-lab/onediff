@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildLeads, buildMons, searchIds } from "./leads";
+import { buildLeads, searchIds } from "./leads";
 
 const log = (winner: string, p1: [string, string], p2: [string, string]) =>
   [
@@ -51,16 +51,5 @@ describe("searchIds", () => {
       { id: "bad id", uploadtime: 40 },
     ];
     expect(searchIds(rows, 5)).toEqual(["gen9championsvgc2026regmd-2", "gen9championsvgc2026regmd-1"]);
-  });
-});
-
-describe("buildMons", () => {
-  it("counts brought, lead and wins per Pokémon", () => {
-    const m = buildMons([
-      log("Ann", ["Incineroar", "Rillaboom"], ["Sneasler", "Basculegion"]),
-      log("Bob", ["Incineroar", "Rillaboom"], ["Sneasler", "Basculegion"]),
-    ]);
-    const inci = m.find((x) => x.name === "Incineroar");
-    expect(inci).toMatchObject({ brought: 2, lead: 2, wins: 1, broughtShare: 50, winRate: 50 });
   });
 });

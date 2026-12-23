@@ -55,7 +55,6 @@ const NAMES: Record<string, string> = lz(() => ({
   "style:boomer": "2 TC Boomer",
   "style:fast_castle": "Fast Castle Enjoyer",
   "style:rusher": "Rush Enjoyer",
-  "style:setup": "Setup & Strike",
   "style:cav": "Cav Enjoyer",
   "style:cow": "Cow Enjoyer",
   "rhythm:no_life": "No Life",

@@ -15,7 +15,7 @@ export const OPEN = {
   /** Blizzard key: WoW loot and PvP (ladder, PvP tier list, PvP guides). */
   blizzard: true,
   /** Data readable for WoW Forever (Blizzard does not publish it yet): Forever meta and guides. */
-  wowForever: true,
+  wowForever: false,
 } as const;
 
 /**

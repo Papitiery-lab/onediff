@@ -1,6 +1,5 @@
 {
   "PageTitles": {
-    "learn": "Apprendre",
     "lolPatches": "Changements de patch League of Legends",
     "progress": "Ma progression",
     "simulator": "Simulateur de combat AoE IV",
@@ -196,7 +195,7 @@
     "afterConquerorANewLevel": "Après Conquérant, un nouveau niveau arrive toutes les",
     "gamesConquerorIiIiiA": "parties (Conquérant II, III…). Une maîtrise gagnée reste à toi pour toujours.",
     "styleBadges": "Badges de style",
-    "2TcBoomerFastCastle": "2 TC Boomer, Fast Castle Enjoyer, Rush Enjoyer, Setup & Strike, Cav Enjoyer et Cow Enjoyer ont des paliers, comme les maîtrises : Bronze 10 parties dans ce style, Argent 25, Or 50, Platine 100, Diamant 250, Conquérant 500, puis Conquérant II, III… Cav et Cow Enjoyer comptent toutes tes parties avec ces civilisations. Les ouvertures (boom, Château rapide, rush) et Setup & Strike (6 unités militaires ou moins à 7:00, puis 15 ou plus à 10:00) se lisent dans le résumé de tes parties et s'ajoutent à ta collection à chaque visite. Un palier gagné reste à toi ; « En ce moment » montre si c'est encore ton style sur tes 20 dernières parties. One Trick, lui, suit ton style du moment.",
+    "2TcBoomerFastCastle": "2 TC Boomer, Fast Castle Enjoyer, Rush Enjoyer, Cav Enjoyer et Cow Enjoyer ont des paliers, comme les maîtrises : Bronze 10 parties dans ce style, Argent 25, Or 50, Platine 100, Diamant 250, Conquérant 500, puis Conquérant II, III… Cav et Cow Enjoyer comptent toutes tes parties avec ces civilisations. Les ouvertures (boom, Château rapide, rush) se lisent dans le résumé de tes parties et s'ajoutent à ta collection à chaque visite. Un palier gagné reste à toi ; « En ce moment » montre si c'est encore ton style sur tes 20 dernières parties. One Trick, lui, suit ton style du moment.",
     "rhythmBadges": "Badges de rythme",
     "theyLookAtWhenAnd": "Ils regardent quand et combien tu joues : No Life (50 parties en 7 jours), Casual (1 à 10 parties en 14 jours), Daddy Player (surtout en soirée ou tôt le week-end), Couche-tard (après minuit) et Weekend Warrior. Les heures sont celles de Paris.",
     "badgesOfTheWeek": "Badges de la semaine",
@@ -631,11 +630,7 @@
       "long": "> 35′",
       "total": "Total",
       "whereNote": "Victoires–défaites selon la durée de la partie, en minutes (tes 5 civilisations les plus jouées)."
-    },
-    "playerBadges": "Badges de {name}",
-    "myBadges": "Mes badges",
-    "playStyle": "Style de jeu",
-    "rhythm": "Rythme"
+    }
   },
   "Aoe4UnitSheet": {
     "villagerTimes": "Temps réel d'un villageois",
@@ -1221,8 +1216,6 @@
     "myGames": "Mes parties",
     "statistics": "Statistiques",
     "myAccounts": "Mes comptes",
-    "learnAll": "Tout apprendre",
-    "learnAllDesc": "Patchs, parcours, builds, encyclopédie…",
     "allTools": "Tous les outils",
     "techTree": "Arbre des technologies",
     "teams": "Compositions",
@@ -1315,13 +1308,6 @@
     "wowBuilds": "Builds",
     "wowAdvice": "Conseils par classe",
     "wowAdviceDesc": "Builds, plans et réflexes tirés de vidéos",
-    "wowLeveling": "Montée en niveau",
-    "wowLevelingDesc": "Conseils pour monter vite",
-    "wowAh": "Hôtel des ventes",
-    "wowAhDesc": "Les prix des objets",
-    "wowRaidRank": "Classements de raid",
-    "wowRaidRankDesc": "Meilleurs parses par boss",
-    "wowForeverMetaDesc": "Conseils des créateurs",
     "wowBuildsDesc": "Talents et équipement des meilleurs joueurs",
     "wowMythic": "Mythique+",
     "wowMythicDesc": "Affixes, scores et meilleures clés",
@@ -1370,9 +1356,7 @@
     "paths": "Parcours par niveau",
     "pathsDesc": "Les conseils dans l'ordre, étape par étape",
     "buildEditor": "Éditeur de builds",
-    "buildEditorDesc": "Écris et partage ton build",
-    "badges": "Badges",
-    "badgesDesc": "Tous mes badges et titres"
+    "buildEditorDesc": "Écris et partage ton build"
   },
   "Lol": {
     "hubSignIn": "Connecte-toi pour retrouver ton profil et tes parties.",
@@ -1585,8 +1569,7 @@
     "scoutCivs": "Civs sur ses {n} dernières parties",
     "scoutOpenings": "Ouvertures repérées sur {n} parties",
     "scoutHow": "À faire :",
-    "scoutTips": "Conseils des créateurs pour affronter : {civ}",
-    "tabBadges": "Badges"
+    "scoutTips": "Conseils des créateurs pour affronter : {civ}"
   },
   "Aoe4Boards": {
     "title": "Classements",
@@ -1833,7 +1816,7 @@
       },
       "exotic": {
         "name": "Exotique",
-        "rule": "Une de tes 3 civs favorites est choisie par moins de 3 % des joueurs de ton niveau"
+        "rule": "Une de tes 3 civs favorites est choisie par moins de 2 % des joueurs de ton niveau"
       },
       "out_meta": {
         "name": "Out Meta",
@@ -3412,8 +3395,6 @@
     "metaHintTournaments": "Les plus joués dans les équipes de {tournaments} tournois récents, sur {battles} équipes (échantillon de tournois en ligne), avec le taux de victoire de leurs joueurs.",
     "leadsTitle": "Les ouvertures (leads) les plus jouées",
     "leadsHint": "Lues dans {games} replays publics Showdown récents du règlement M-D : les deux Pokémon envoyés en premier, la part des ouvertures et le taux de victoire.",
-    "broughtTitle": "Les plus apportés",
-    "broughtHint": "Sur {games} replays publics Showdown du règlement M-D : part des équipes qui ont réellement apporté ce Pokémon au combat et taux de victoire quand il est apporté.",
     "metaWin": "victoires",
     "metaHint": "Les plus utilisés en combat classé en {month}, sur {battles} combats.",
     "seeAllPokemon": "Tous les Pokémon",
@@ -3587,11 +3568,6 @@
     "copyLink": "Copier le lien de l'équipe",
     "linkCopied": "Lien copié : l'équipe s'ouvre dans le constructeur de ton ami.",
     "balanceHint": "En rouge, les types qui touchent fort au moins 3 Pokémon. Chaque case : nombre de Pokémon touchés fort (−) et qui résistent (+).",
-    "threatsTitle": "Résiste-t-elle aux plus joués ?",
-    "threatsHint": "Chaque Pokémon est testé contre les {n} plus joués avec leur set habituel (meilleure attaque, sans coup critique). Ni attaques de zone, ni Protection, ni vitesse : un repère, pas un verdict.",
-    "threatsKo": "{n, plural, one {1 menace peut le mettre K.O.} other {# menaces peuvent le mettre K.O.}} : {names}",
-    "threatsWorst": "Pire coup : {name}, jusqu’à {pct} % de ses PV",
-    "threatsNone": "Aucune menace sérieuse",
     "itemClause": "Chaque Pokémon doit porter un objet différent.",
     "export": "Exporter",
     "copyShowdown": "Copier pour Showdown",
@@ -5535,52 +5511,7 @@
     "kindPlan": "Plans de jeu",
     "kindCounter": "Comment les contrer",
     "kindReflex": "Réflexes",
-    "kindTip": "Conseils",
-    "levelingTitle": "Montée en niveau",
-    "levelingIntro": "Conseils de créateurs pour monter vite et bien sur WoW Forever : quêtes, donjons, talents et erreurs à éviter, toutes classes confondues.",
-    "dungeonTitle": "Donjons",
-    "dungeonIntro": "Ce que disent les créateurs des donjons de WoW Forever : rôles, ordre des pulls, contrôles.",
-    "economyTitle": "Or et métiers",
-    "economyIntro": "Gagner de l'or, monter ses métiers et profiter de l'hôtel des ventes sur WoW Forever, d'après des vidéos de créateurs.",
-    "pvpTitle": "Méta JcJ",
-    "pvpIntro": "Pas de classement JcJ chez Blizzard pour WoW Forever : voici ce que disent les créateurs des champs de bataille et de l'arène, par classe.",
-    "pveTitle": "Méta et guides PvE",
-    "pveIntro": "Les conseils de créateurs sur les raids de WoW Forever, toutes classes confondues.",
-    "raidRankings": "Classements de raid",
-    "raidRankingsDesc": "Les meilleurs parses de chaque spécialisation sur chaque boss, d'après Warcraft Logs.",
-    "ahTile": "Hôtel des ventes",
-    "ahTileDesc": "Les prix des objets les plus échangés, par hôtel des ventes."
-  },
-  "WowAh": {
-    "title": "Hôtel des ventes WoW Forever",
-    "intro": "Les prix de l'hôtel des ventes de WoW Forever, lus chez Blizzard : les objets les plus échangés, les plus chers, ou un objet précis par son numéro.",
-    "unavailable": "Blizzard ne répond pas pour l'hôtel des ventes de WoW Forever pour le moment. Réessaie dans quelques minutes.",
-    "housesDown": "Cet hôtel des ventes est vide ou illisible pour le moment.",
-    "rulesets": "Règles de jeu",
-    "houses": "Hôtels des ventes",
-    "house": "Hôtel {n}",
-    "sortTraded": "Les plus échangés",
-    "sortValue": "Les plus chers",
-    "lookup": "Numéro d'objet",
-    "search": "Chercher",
-    "empty": "Aucune offre pour le moment.",
-    "noItem": "Cet objet n'est pas en vente dans cet hôtel.",
-    "itemN": "Objet n°{n}",
-    "stock": "{qty} en vente · {listings} offres",
-    "median": "médiane {price}",
-    "note": "Prix par unité en or (g), argent (s) et cuivre (c), mis à jour environ toutes les heures. Les noms d'objets que Blizzard ne fournit pas pour Forever s'affichent par leur numéro."
-  },
-  "WowRaid": {
-    "title": "Classements de raid WoW Forever",
-    "intro": "Les 20 meilleurs parses d'une spécialisation sur un boss de WoW Forever, d'après les journaux publics de Warcraft Logs.",
-    "unavailable": "Les classements de Warcraft Logs ne sont pas lisibles pour WoW Forever pour le moment.",
-    "noRows": "Aucun parse pour cette spécialisation sur ce boss.",
-    "openLogs": "Voir les classements sur Warcraft Logs",
-    "credit": "Données : Warcraft Logs, journaux publics.",
-    "zones": "Raids",
-    "bosses": "Boss",
-    "classes": "Classes",
-    "specs": "Spécialisations"
+    "kindTip": "Conseils"
   },
   "LolKnowledge": {
     "title": "Ce que disent les créateurs",
@@ -5974,18 +5905,8 @@
   "Aoe4CivMatch": {
     "title": "Quelle civ pour moi ?",
     "lead": "30 questions sur ta façon de jouer, environ cinq minutes, et 1DIFF te propose les civilisations qui te ressemblent, avec leurs chiffres du moment dans ton mode. Tes réponses restent sur cet appareil.",
-    "progress": "Question {n} sur {total}",
-    "previous": "Question précédente",
-    "setup": "Son setup",
-    "plan": "Son plan",
-    "podium": "Le podium",
-    "build": "Voir un build {civ}",
-    "retake": "Refaire le test",
-    "copy": "Copier mon résultat",
-    "copied": "Résultat copié",
-    "shareText": "Ma civ AoE IV selon 1DIFF : {civ}.",
     "reset": "Recommencer",
-    "resultTitle": "Ta civilisation",
+    "resultTitle": "Tes civilisations",
     "missing": "Encore {n} question(s) et ton résultat s'affiche ici.",
     "numbers": "{mode} : {win} de victoires, choisie dans {pick} des parties",
     "open": "Voir la civ, ses builds et ses conseils",

@@ -1,6 +1,5 @@
 import { Battle, Dex, PRNG, toID, type PokemonSet } from "@pkmn/sim";
 import * as champions from "@pkmn/mods/champions";
-import { FORMATS } from "../regulation";
 import { chooseFor } from "./ai";
 import { ARENA_VERSION, type ArenaRequest, type ArenaSet, type ArenaStart, type FromEngine, type MonView, type SideView, type Snapshot } from "./types";
 
@@ -9,7 +8,7 @@ import { ARENA_VERSION, type ArenaRequest, type ArenaSet, type ArenaStart, type 
  * (@pkmn/mods): the real damage, abilities, items and turn order of the game's current rules (Regulation M-D).
  * The player is p1 and answers each request from the screen; p2 is the scripted opponent of ai.ts.
  */
-export const FORMAT = FORMATS;
+export const FORMAT = { double: "gen9championsvgc2026regmd", solo: "gen9championsbssregmd" } as const;
 
 let loaded = false;
 export function championsDex() {

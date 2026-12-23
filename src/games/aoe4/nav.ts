@@ -25,7 +25,6 @@ export const AOE4_NAV: GameNav = {
         // Same sections and order as someone else's profile (Martin, 14/12; see player-tabs.tsx).
         { href: "/aoe4/moi/profil", mineRest: "", label: "profileOverview", desc: "profileOverviewDesc" },
         { href: "/aoe4/progression", mineRest: "/progression", label: "overview", desc: "overviewDesc" },
-        { href: "/aoe4/moi/badges", mineRest: "/badges", label: "badges", desc: "badgesDesc" },
         { href: "/aoe4/moi/parties", mineRest: "/parties", label: "myGames", desc: "myGamesDesc" },
         { href: "/aoe4/partie-en-cours", label: "liveGame", desc: "liveGameDesc" },
         { href: "/aoe4/moi/statistiques", mineRest: "/statistiques", label: "statistics", desc: "statisticsDesc" },
@@ -47,11 +46,10 @@ export const AOE4_NAV: GameNav = {
     },
     {
       label: "learn",
-      // The tab opens its landing page (Martin, 23/12), like Tools; patch notes come right after.
-      href: "/aoe4/apprendre",
+      // Patch notes first (Martin, 10/12): the tab opens on them.
+      href: "/aoe4/patchs",
       icon: "learn",
       links: [
-        { href: "/aoe4/apprendre", label: "learnAll", desc: "learnAllDesc" },
         { href: "/aoe4/patchs", label: "patches", desc: "patchesDesc" },
         { href: "/aoe4/parcours", label: "paths", desc: "pathsDesc" },
         { href: "/aoe4/videos", label: "videos", desc: "videosDesc" },

@@ -23,11 +23,4 @@ describe("style badges", () => {
     expect(by(b, "cow").earned).toBe(false);
     expect(mainCiv(games)).toBe("jin_dynasty");
   });
-  it("earns Setup & Strike on the games whose summary was read", () => {
-    const s = (setup?: boolean): StyleGame => ({ civilization: "ottomans", opening: null, setup });
-    const b = styleBadges([s(true), s(true), s(false), s(false), s(false), s(), s()]);
-    expect(by(b, "setup").earned).toBe(true);
-    expect(by(b, "setup").detail).toBe("2 de tes 5 parties analysées");
-    expect(by(styleBadges([s(true), s(), s(), s(), s(), s()]), "setup").earned).toBe(false);
-  });
 });

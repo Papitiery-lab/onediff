@@ -31,8 +31,7 @@ export type MetaBadge = {
 export const KILLER_MIN_GAMES = 5;
 export const SLAVE_MIN_GAMES = 10;
 export const SLAVE_SHARE = 0.8;
-/** Under 3 % of the picks at the player's level (Martin, 22/12: 2 % left almost no civ). */
-export const EXOTIC_PICK_RATE = 3;
+export const EXOTIC_PICK_RATE = 2;
 export const FAVOURITES = 3;
 export const FAVOURITE_MIN_GAMES = 5;
 

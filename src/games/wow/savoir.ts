@@ -14,8 +14,6 @@ export type SavoirEntry = {
   /** Specialization (English name), absent for the whole class. */
   sp?: string;
   l: "low" | "mid" | "high";
-  /** Topics: leveling, pvp, raid, dungeon, economy. */
-  g?: string[];
   /** Learned on the test realm: may change. */
   ptr?: 1;
   /** Partial or uncertain in the source. */
@@ -39,12 +37,3 @@ export async function loadSavoir(version: SavoirVersion, cls: string | null): Pr
 }
 
 export { classFromSlug, specSlug };
-
-export type SavoirTopic = "leveling" | "pvp" | "raid" | "dungeon" | "economy";
-
-/** Every tip of a version about one topic, across classes (the specialization is kept: "Warrior · Fury"). Few files, read on the server. */
-export async function loadTopic(version: SavoirVersion, topic: SavoirTopic): Promise<(SavoirEntry & { cls: string | null })[]> {
-  const files: (string | null)[] = [null, ...CLASSES];
-  const lists = await Promise.all(files.map(async (c) => (await loadSavoir(version, c)).map((e) => ({ ...e, cls: c }))));
-  return lists.flat().filter((e) => e.g?.includes(topic));
-}

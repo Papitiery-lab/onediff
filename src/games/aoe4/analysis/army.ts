@@ -25,18 +25,4 @@ export function militaryLives(p: SummaryPlayer): Life[] {
   return out;
 }
 
-/** Military units trained by a game time (seconds), whether they are still alive or not. */
-export const trainedBy = (lives: Life[], t: number) => lives.filter((l) => l.born <= t).length;
-
-/**
- * "Sets up, then strikes" (Martin, 22/12): a light military presence while the civ's engine goes up, then a real
- * army. Measured on the audit of 9 166 games: 6 military units or fewer trained by 7:00, then 15 or more by 10:00.
- */
-export const SETUP_MAX_AT_7 = 6;
-export const STRIKE_MIN_AT_10 = 15;
-export function setupThenStrike(p: SummaryPlayer): boolean {
-  const lives = militaryLives(p);
-  return trainedBy(lives, 7 * 60) <= SETUP_MAX_AT_7 && trainedBy(lives, 10 * 60) >= STRIKE_MIN_AT_10;
-}
-
 export const aliveAt = (lives: Life[], t: number) => lives.filter((l) => l.born <= t && (l.died === null || l.died > t)).length;

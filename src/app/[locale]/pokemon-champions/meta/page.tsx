@@ -41,27 +41,6 @@ async function Body() {
               ? t("metaHintTournaments", { tournaments: meta.sample?.tournaments ?? 0, battles: num(meta.battles, lang) })
               : t("metaHint", { month: meta.month, battles: num(meta.battles, lang) })}
           </p>
-          {leads && leads.mons.length > 0 && (
-            <section className="space-y-2">
-              <h2 className="text-xl font-semibold">{t("broughtTitle")}</h2>
-              <p className="text-sm text-muted-foreground">{t("broughtHint", { games: leads.games })}</p>
-              <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-                {leads.mons.slice(0, 12).map((m) => {
-                  const sp = speciesByName(m.name);
-                  return (
-                    <li key={m.name} className="flex items-center gap-2 rounded-xl border border-border bg-card px-3 py-2">
-                      {sp && <MonSprite species={sp} size={40} />}
-                      <span className="min-w-0 flex-1 truncate text-sm font-semibold">{sp ? speciesName(sp, lang) : m.name}</span>
-                      <span className="text-right text-xs text-muted-foreground tabular-nums">
-                        <span className="block font-mono text-base font-bold text-foreground">{pct(m.broughtShare, lang, 1)}</span>
-                        {pct(m.winRate, lang, 0)} {t("metaWin")}
-                      </span>
-                    </li>
-                  );
-                })}
-              </ul>
-            </section>
-          )}
           {leads && (
             <section className="space-y-2">
               <h2 className="text-xl font-semibold">{t("leadsTitle")}</h2>
