@@ -94,9 +94,6 @@ const all = [
 ];
 // Mythique+ season 2 dungeons (Raider.io slugs): a tip whose title starts with one is about the dungeon, not a class.
 const DUNGEONS = { "altar of fangs": "altar-of-fangs", "den of nalorakk": "den-of-nalorakk", "kings rest": "kings-rest", "king s rest": "kings-rest", "murder row": "murder-row", "ruby life pools": "ruby-life-pools", "temple of sethraliss": "temple-of-sethraliss", "the blinding vale": "the-blinding-vale", "voidscar arena": "voidscar-arena" };
-// Date of each video (from the creators' opinion files): shown on Forever tips that carry numbers or depend on a patch.
-const dateOf = new Map();
-for (const d of [dir, ...extraDirs]) for (const f of readdirSync(d).filter((x) => /^avis-.*\.json$/.test(x))) for (const a of JSON.parse(readFileSync(join(d, f), "utf8"))) if (a.video && /^\d{4}-\d\d-\d\d$/.test(a.date ?? "")) dateOf.set(a.video, a.date);
 const pending = [];
 const buckets = new Map();
 const stats = { total: all.length, dropped: 0, byVersion: {} };
@@ -135,7 +132,6 @@ for (const e of all) {
     ...(dungeonTip ? { dg: dungeonTip } : {}),
     g: TOPICS.filter(([, re]) => re.test([e.title, ...(e.tags ?? [])].join(" "))).map(([id]) => id),
     l: e.level ?? "mid",
-    ...(version === "forever" && dateOf.has(e.video) ? { d: dateOf.get(e.video) } : {}),
     ...(/ptr/i.test(e.context) ? { ptr: 1 } : {}),
     ...(/partiel|incertain/i.test(`${e.context} ${e.fr}`) ? { u: 1 } : {}),
     ...patchNote(e.context, e),

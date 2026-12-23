@@ -27,8 +27,6 @@ export type SavoirEntry = {
   u?: 1;
   /** Seen before (1) or after (2) the difficulty cuts of 16 December 2026: the numbers may have changed; 3 = Retail tip of an older patch (12.1), to check in game. */
   p?: 1 | 2 | 3;
-  /** Date of the video (YYYY-MM-DD), kept on Forever tips: shown when the tip carries numbers or depends on a patch. */
-  d?: string;
   /** Mythic+ dungeon the tip is about (Raider.io slug), for the tips written about a dungeon rather than a class. */
   dg?: string;
 };
