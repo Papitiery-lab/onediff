@@ -5634,7 +5634,7 @@
   },
   "WowAh": {
     "title": "WoW Forever auction house",
-    "intro": "WoW Forever auction house prices, read from Blizzard: the most traded items, the most expensive ones, or one item by its name.",
+    "intro": "WoW Forever auction house prices, read from Blizzard: pick your faction and a category, and sort by price or number of offers.",
     "unavailable": "Blizzard is not answering for the WoW Forever auction house right now. Try again in a few minutes.",
     "housesDown": "This auction house is empty or unreadable right now.",
     "rulesets": "Rulesets",
