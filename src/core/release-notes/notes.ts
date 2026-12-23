@@ -27,6 +27,17 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
+        title: b("Recette du 23 décembre", "December 23 review fixes"),
+        items: [
+          b("Pronostics : les étapes se replient après ton premier vote, un bouton « Retirer mon vote » est visible, et le solde de l'en-tête montre ce qui est disponible.", "Predictions: the steps fold after your first vote, a visible \"Withdraw my vote\" button, and the header balance shows what is available."),
+          b("Mon compte : un sommaire et quatre groupes (Profil, Connexion et sécurité, Comptes de jeu, Préférences et données).", "My account: a table of contents and four groups (Profile, Sign-in and security, Game accounts, Preferences and data)."),
+          b("WoW en français : noms de classes traduits et royaumes avec une majuscule.", "WoW in French: class names translated and realm names capitalised."),
+          b("Accueil : titre sans DoW IV, SC2, HotS ; dernières vidéos AoE IV dans la langue de la page.", "Home: title without DoW IV, SC2, HotS; latest AoE IV videos in the page's language."),
+          b("Pages plus légères : conseils, simulateur et notes de version s'affichent par tranches ; tier list Mythique+ plus rapide.", "Lighter pages: tips, simulator and release notes load in slices; faster Mythic+ tier list."),
+          b("Mobile : tier list LoL lisible, âges du simulateur entiers, zones tactiles de 40 px sur les accueils.", "Mobile: readable LoL tier list, whole age names in the simulator, 40 px touch targets on the homes."),
+        ],
+      },
+      {
         title: b("Pokémon Champions", "Pokémon Champions"),
         items: [
           b("Fiche d'un Pokémon : 196 conseils de créateurs (doubles, décembre 2026), avec le lien vers la vidéo.", "Pokémon page: 196 creator tips (doubles, December 2026), with a link to the video."),
