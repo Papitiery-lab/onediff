@@ -9,21 +9,13 @@ export async function generateMetadata(): Promise<Metadata> {
   return seoMetadata({ path: "/notes-de-version", locale: await getLocale(), title: t("title"), description: t("intro").slice(0, 155) });
 }
 
-/** Release notes: one card per important merge, written for players (data in src/core/release-notes/notes.ts). */
-export default async function Page({ params, searchParams }: PageProps<"/[locale]/notes-de-version">) {
-  const [{ locale }, sp] = await Promise.all([params, searchParams]);
-  // The 10 latest, then "Show more" adds 10 (the page weighed 0.8 MB, audit 23/12).
-  const shown = Math.min(Math.max(Math.floor(Number(typeof sp.n === "string" ? sp.n : 10)) || 10, 10), NOTES.length);
+import { Suspense } from "react";
+
+function List({ shown, locale }: { shown: number; locale: string }) {
   const lang = locale === "en" ? "en" : "fr";
   const fmt = new Intl.DateTimeFormat(locale, { dateStyle: "long" });
   return (
-    <article className="mx-auto max-w-2xl space-y-10">
-      <header className="space-y-3">
-        <h1 className="text-3xl font-bold tracking-tight">
-          {(await getTranslations("ReleaseNotes"))("title")}
-        </h1>
-        <p className="text-lg text-muted-foreground">{(await getTranslations("ReleaseNotes"))("intro")}</p>
-      </header>
+    <>
       {NOTES.slice(0, shown).map((n) => (
         <section key={n.date} className="space-y-4" aria-labelledby={`n-${n.date}`}>
           <div className="space-y-1">
@@ -54,6 +46,29 @@ export default async function Page({ params, searchParams }: PageProps<"/[locale
           </Link>
         </p>
       )}
+    </>
+  );
+}
+
+/** The 10 latest by default (searchParams are read inside Suspense so the page stays prerendered). */
+async function Shown({ searchParams, locale }: { searchParams: Promise<Record<string, string | string[] | undefined>>; locale: string }) {
+  const sp = await searchParams;
+  const n = Math.floor(Number(typeof sp.n === "string" ? sp.n : 10)) || 10;
+  return <List shown={Math.min(Math.max(n, 10), NOTES.length)} locale={locale} />;
+}
+
+/** Release notes: one card per important merge, written for players (data in src/core/release-notes/notes.ts). */
+export default async function Page({ params, searchParams }: PageProps<"/[locale]/notes-de-version">) {
+  const [{ locale }, t] = await Promise.all([params, getTranslations("ReleaseNotes")]);
+  return (
+    <article className="mx-auto max-w-2xl space-y-10">
+      <header className="space-y-3">
+        <h1 className="text-3xl font-bold tracking-tight">{t("title")}</h1>
+        <p className="text-lg text-muted-foreground">{t("intro")}</p>
+      </header>
+      <Suspense fallback={<List shown={10} locale={locale} />}>
+        <Shown searchParams={searchParams} locale={locale} />
+      </Suspense>
     </article>
   );
 }
