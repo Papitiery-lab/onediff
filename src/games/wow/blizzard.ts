@@ -194,13 +194,39 @@ export type ItemInfo = {
 /** Quality colours of the game (rare blue, epic purple…), readable on both themes. */
 export const QUALITY_COLOR: Record<string, string> = { POOR: "#9d9d9d", COMMON: "currentColor", UNCOMMON: "#2fbf3a", RARE: "#3d8bff", EPIC: "#b46cff", LEGENDARY: "#ff8f1f", ARTIFACT: "#e6cc80", HEIRLOOM: "#00ccff" };
 
+/**
+ * Reads of item categories, for the whole site: the same item asked twice at once is read once, and at most 24 reads run at a time
+ * (a category pick can ask for up to 1 200 items; two visitors must not double the calls to Blizzard or pile up in memory).
+ */
+const READS = new Map<string, Promise<unknown>>();
+const READ_WAIT: (() => void)[] = [];
+let reading = 0;
+function limitedRead<T>(key: string, fn: () => Promise<T>): Promise<T> {
+  const hit = READS.get(key) as Promise<T> | undefined;
+  if (hit) return hit;
+  const run = (async () => {
+    while (reading >= 24) await new Promise<void>((r) => READ_WAIT.push(r));
+    reading++;
+    try {
+      return await fn();
+    } finally {
+      reading--;
+      READ_WAIT.shift()?.();
+    }
+  })();
+  READS.set(key, run);
+  const forget = () => READS.delete(key);
+  run.then(forget, forget);
+  return run;
+}
+
 /** Item class id of a Forever item (2 weapon, 4 armor, 0 consumable, 7 trade goods…): one small read, cached for days. Null when Blizzard does not know the item. */
 export async function getForeverItemClass(id: number, region = "eu"): Promise<number | null> {
   "use cache";
   try {
     type R = { item_class?: { id?: number } };
     // ~43% of the ids Forever lists are unknown to static-forever: retail's item of the same id stands in.
-    const it = (await staticGet<R>(`item/${id}`, "en_GB", region, "static-forever").catch(() => null)) ?? (await staticGet<R>(`item/${id}`, "en_GB", region).catch(() => null));
+    const it = await limitedRead(`cls/${region}/${id}`, async () => (await staticGet<R>(`item/${id}`, "en_GB", region, "static-forever").catch(() => null)) ?? (await staticGet<R>(`item/${id}`, "en_GB", region).catch(() => null)));
     const c = it?.item_class?.id;
     if (typeof c === "number") cacheLife("days");
     else cacheLife("hours");
