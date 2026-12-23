@@ -1760,8 +1760,11 @@
     "enemyCivs": "Enemy civs that beat me most",
     "stackTitle": "With {names}",
     "stackHint": "{games} games together · {rate}% wins",
-    "stackComps": "Best line-ups (you first)",
-    "stackMaps": "Best maps"
+    "stackComps": "Most played line-ups (you first)",
+    "stackMaps": "Most played maps",
+    "mapsBest": "Best maps",
+    "mapsWorst": "Maps to work on",
+    "mapsHint": "By win rate, over maps played at least {min} times."
   },
   "Aoe4Compare": {
     "unranked": "Unranked",
