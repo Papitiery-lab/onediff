@@ -39,6 +39,7 @@ export const NOTES: ReleaseNote[] = [
           b("Taux de victoire et part Horde pour chaque spécialisation, d'après les matchs de la saison.", "Win rate and Horde share for each specialization, from the season's matches."),
           b("Filtre de cote minimum : toutes, 1800+, 2150+ ou 2400+.", "Minimum rating filter: all, 1800+, 2150+ or 2400+."),
           b("Fiche personnage : taux de victoire de chaque classement JcJ.", "Character sheet: win rate for each PvP bracket."),
+          b("Fiche personnage : une page JcJ détaillée (cote, palier, résultats et place de ta spé dans la tier list).", "Character sheet: a detailed PvP page (rating, tier, results and where your spec stands in the tier list)."),
           b("Nouvelle page Conseils JcJ : 96 conseils de créateurs par classe.", "New PvP tips page: 96 creator tips by class."),
         ],
       },

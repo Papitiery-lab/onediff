@@ -64,7 +64,7 @@ export async function RatingsStrip({ mplus, season, extras }: { mplus: number | 
   );
 }
 
-export async function PvpBlock({ extras }: { extras: Extras }) {
+export async function PvpBlock({ extras, detailHref }: { extras: Extras; detailHref?: string }) {
   const t = await getTranslations("Wow");
   const order = (k: PvpBracket["kind"]) => KINDS.indexOf(k);
   const list = [...extras.pvp].sort((a, b) => order(a.kind) - order(b.kind) || b.rating - a.rating);
@@ -91,7 +91,12 @@ export async function PvpBlock({ extras }: { extras: Extras }) {
           ))}
         </ul>
       )}
-      <p className="mt-3 text-xs text-muted-foreground">{t("pvpPast")}</p>
+      {detailHref && (
+        <Link href={detailHref} className="mt-3 inline-flex min-h-11 items-center text-sm font-medium text-brand-text hover:underline">
+          {t("pvpDetail")}
+        </Link>
+      )}
+      <p className="mt-1 text-xs text-muted-foreground">{t("pvpPast")}</p>
     </section>
   );
 }
