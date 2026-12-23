@@ -1,3 +1,4 @@
+import { SectionTitle } from "@/components/common/section-title";
 import { GameHero } from "@/components/common/game-hero";
 import { autoSeo } from "@/core/site/seo";
 import { Suspense } from "react";
@@ -23,7 +24,7 @@ export default async function Page() {
       <ForeverHistory title={t("foreverRecent")} empty={t("foreverHistoryEmpty")} />
       <section className="space-y-3">
         <div className="flex items-baseline justify-between gap-3">
-          <h2 className="text-xl font-semibold">{t("foreverVideosTitle")}</h2>
+          <SectionTitle>{t("foreverVideosTitle")}</SectionTitle>
           <Link href="/wow/forever/guides" className="text-sm font-medium text-brand-text hover:underline">{t("foreverVideosAll")}</Link>
         </div>
         <Suspense fallback={<div className="h-40 animate-pulse rounded-xl bg-muted/60" />}>

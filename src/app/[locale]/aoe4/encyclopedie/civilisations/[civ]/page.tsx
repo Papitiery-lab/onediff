@@ -4,7 +4,7 @@ import { pct as pctFmt } from "@/i18n/format";
 import { seoMetadata } from "@/core/site/seo";
 import type { Lang } from "@/i18n/format";
 import { BarList } from "@/components/common/bar-list";
-import { PageBand } from "@/components/common/page-band";
+import { FoldedIntro, PageBand } from "@/components/common/page-band";
 import { SectionTitle } from "@/components/common/section-title";
 import { SubjectBackdrop } from "@/components/common/subject-backdrop";
 import { flagSrc } from "@/games/aoe4/components/civ-flag";
@@ -60,6 +60,36 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/aoe4/enc
   return seoMetadata({ path, locale, title: t("civ.title", values), description: t(values.wr ? "civ.descriptionWr" : "civ.descriptionTips", values) });
 }
 
+/** The band of the sheet: name, the keywords, and the three figures of the season (1v1 win rate, rank among the civilizations, share of games). */
+async function CivBand({ slug, keywords }: { slug: string; keywords: string[] }) {
+  const lang = (await getLocale()) as Lang;
+  const t = await getTranslations("Aoe4CivPage");
+  const s = await getCivStats("rm_solo").catch(() => null);
+  const ranked = [...(s?.data ?? [])].sort((a, b) => b.win_rate - a.win_rate);
+  const i = ranked.findIndex((c) => c.civilization === slug);
+  const me = ranked[i];
+  return (
+    <CivBandView
+      slug={slug}
+      keywords={keywords}
+      stats={me ? [{ value: pctFmt(me.win_rate, lang, 1), label: t("winRate") }, { value: `${i + 1}/${ranked.length}`, label: t("civRank") }, { value: pctFmt(me.pick_rate ?? 0, lang, 1), label: t("pickedIn") }] : undefined}
+    />
+  );
+}
+
+function CivBandView({ slug, keywords, stats }: { slug: string; keywords: string[]; stats?: { value: string; label: string }[] }) {
+  const lang = useLocale() as Lang;
+  return (
+    <PageBand
+      tone="aoe4"
+      icon={/* eslint-disable-next-line @next/next/no-img-element -- tiny static flag */ <img src={flagSrc(slug)} alt="" width={54} height={36} className="h-9 w-[54px] object-cover" />}
+      title={civLabel(slug, lang)}
+      text={keywords.join(" · ")}
+      stats={stats}
+    />
+  );
+}
+
 async function Season({ slug }: { slug: string }) {
   const lang = (await getLocale()) as Lang;
   const t = await getTranslations("Aoe4CivPage");
@@ -84,26 +114,7 @@ async function Season({ slug }: { slug: string }) {
   return (
     <div className="space-y-4">
       <h3 className="text-base">{t("thisSeason")}</h3>
-      <div className="grid gap-6 lg:grid-cols-[1fr_1.2fr]">
-        <div className="featured-gold space-y-4 p-5">
-          <p className="text-sm font-medium">{t("ranked1v1AllLevels")}</p>
-          <div className="flex flex-wrap gap-x-8 gap-y-3">
-            <div>
-              <p className="score text-4xl tabular-nums">{pctFmt(solo.me.win_rate, lang, 1)}</p>
-              <p className="text-sm opacity-80">{t("winRate")}</p>
-            </div>
-            <div>
-              <p className="score text-4xl tabular-nums">
-                {solo.rank}
-                <span className="text-xl">/{solo.of}</span>
-              </p>
-              <p className="text-sm opacity-80">{t("civRank")}</p>
-            </div>
-          </div>
-          <p className="text-sm tabular-nums">
-            {t("pickedIn")}{" "}{pctFmt(solo.me.pick_rate ?? 0, lang, 1)} {t("ofGames")}{" "}{solo.me.games_count.toLocaleString(intlLocale(lang))} {t("games")}{solo.me.duration_median ? ` · ${t("medianDuration")} ${formatTime(solo.me.duration_median, lang)}` : ""}
-          </p>
-        </div>
+      <div>
         <table className="w-full self-start text-sm">
           <thead>
             <tr className="border-b border-border text-left">
@@ -259,11 +270,11 @@ const SECTIONS = [
 function SectionNav({ hide }: { hide: string[] }) {
   const t = useTranslations("Aoe4CivPage");
   return (
-    <nav aria-label={t("sectionsOfThePage")} className="sticky top-[var(--page-bar-top)] z-10 -mx-4 border-b border-border bg-background/90 px-4 backdrop-blur-md">
+    <nav aria-label={t("sectionsOfThePage")} className="sticky top-[var(--page-bar-top)] z-10 -mx-4 border-b border-border bg-background/95 px-4">
       <ul className="flex gap-1 overflow-x-auto py-1 [scrollbar-width:none]">
         {SECTIONS.filter((s) => !hide.includes(s.id)).map((s) => (
           <li key={s.id} className="shrink-0">
-            <a href={`#${s.id}`} className="flex min-h-11 items-center rounded-lg px-3 text-sm text-muted-foreground hover:bg-muted hover:text-foreground md:min-h-9">
+            <a href={`#${s.id}`} className="flex min-h-11 items-center border-b-2 border-transparent px-3 text-sm text-muted-foreground hover:border-current hover:text-foreground md:min-h-9">
               {t(s.label)}
             </a>
           </li>
@@ -371,12 +382,9 @@ export default async function CivPage({ params }: PageProps<"/[locale]/aoe4/ency
     <article className="space-y-8">
       <Link href={`${ROOT}#civilisations`} className="inline-block text-sm text-muted-foreground hover:text-foreground">
         {t("civilizations")}</Link>
-      <PageBand
-        tone="aoe4"
-        icon={/* eslint-disable-next-line @next/next/no-img-element -- tiny static flag */ <img src={flagSrc(slug)} alt="" width={54} height={36} className="h-9 w-[54px] object-cover" />}
-        title={civLabel(slug, lang)}
-        text={guide.keywords.join(" · ")}
-      />
+      <Suspense fallback={<CivBandView slug={slug} keywords={guide.keywords} />}>
+        <CivBand slug={slug} keywords={guide.keywords} />
+      </Suspense>
       <header className="space-y-3">
         {(guide.variantOf || variants.length > 0) && (
           <p className="text-sm text-muted-foreground">
@@ -403,7 +411,7 @@ export default async function CivPage({ params }: PageProps<"/[locale]/aoe4/ency
             )}
           </p>
         )}
-        {guide.description && <p className="max-w-3xl leading-relaxed">{guide.description}</p>}
+        {guide.description && <FoldedIntro label={`${t("storyTitle", { civ: civLabel(slug, lang) })} · ${t("read")}`}><p className="max-w-3xl leading-relaxed">{guide.description}</p></FoldedIntro>}
         <nav className="flex flex-wrap gap-2 text-sm">
           <Link href={`${ROOT}/unites?civ=${guide.code}`} className="rounded-lg border border-border px-3 py-1.5 hover:border-brand/60">
             {t("units")}</Link>

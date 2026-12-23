@@ -15,20 +15,11 @@ import { BRACKETS, isRank, isRole, ROLES, type Rank, type Role, type Tier } from
 import { FilterLinks, withParams } from "@/components/common/filter-links";
 import { PageSources } from "@/components/common/page-sources";
 import { num, pct } from "@/i18n/format";
-import { cn } from "@/lib/utils";
+import { TierBlock, TierCard } from "@/components/common/tier-block";
 
 export const generateMetadata = () => seoPage("lolTierList", "/lol/tier-list");
 
 const PATH = "/lol/tier-list";
-const TIER_CLS: Record<Tier, string> = {
-  "S+": "bg-brand text-background",
-  S: "bg-mustard text-background",
-  A: "bg-teal text-background",
-  B: "border border-border text-foreground",
-  C: "border border-border text-muted-foreground",
-  D: "border border-danger/60 text-danger",
-};
-
 type Search = { role?: string; patch?: string; source?: string; rang?: string };
 type Line = {
   key: string;
@@ -44,53 +35,26 @@ type Line = {
 
 async function Table({ lines, pro }: { lines: Line[]; pro: boolean }) {
   const [t, lang] = await Promise.all([getTranslations("LolTierList"), getLocale() as Promise<Lang>]);
-  const th = "py-2 pr-2 text-right font-normal";
+  const order = (["S+", "S", "A", "B", "C", "D"] as const).filter((x) => lines.some((l) => l.tier === x));
   return (
-    <div className="overflow-x-auto">
-      <table className="w-full min-w-[36rem] text-sm">
-        <thead className="text-left text-xs text-muted-foreground">
-          <tr className="border-b border-border">
-            <th className="py-2 pr-2 font-normal max-sm:hidden">#</th>
-            <th className="py-2 pr-2 font-normal">{t("champion")}</th>
-            <th className="py-2 pr-2 font-normal">{t("tier")}</th>
-            {pro && <th className={th}>{t("presence")}</th>}
-            <th className={th}>{t("winRate")}</th>
-            <th className={cn(th, "max-sm:hidden")}>{t("pickRate")}</th>
-            <th className={cn(th, "max-sm:hidden")}>{t("banRate")}</th>
-            <th className="py-2 text-right font-normal max-sm:hidden">{t("games")}</th>
-          </tr>
-        </thead>
-        <tbody className="font-mono tabular-nums">
-          {lines.map((r, i) => (
-            <tr key={r.key} className="h-10 border-b border-border/60">
-              <td className="py-2 pr-2 text-muted-foreground max-sm:hidden">{i + 1}</td>
-              <td className="py-2 pr-2 font-sans">
-                {r.champion ? (
-                  <Link href={`/lol/champions/${r.champion.id}`} className="flex min-h-10 items-center gap-2 font-medium hover:underline">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={r.champion.icon} alt="" width={32} height={32} loading="lazy" className="size-8 rounded-md" />
-                    {r.champion.name}
-                  </Link>
-                ) : (
-                  r.fallback
-                )}
-              </td>
-              <td className="py-2 pr-2">
-                <span className={cn("inline-block min-w-8 rounded-md px-1.5 py-0.5 text-center text-xs font-semibold", TIER_CLS[r.tier])}>
-                  {r.tier}
-                </span>
-              </td>
-              {pro && <td className="py-2 pr-2 text-right font-semibold">{pct((r.presence ?? 0) * 100, lang)}</td>}
-              <td className={cn("py-2 pr-2 text-right", r.games === 0 ? "text-muted-foreground" : r.winRate >= 0.5 ? "text-success" : "text-danger")}>
-                {r.games === 0 ? "–" : pct(r.winRate * 100, lang)}
-              </td>
-              <td className="py-2 pr-2 text-right max-sm:hidden">{pct(r.pickRate * 100, lang)}</td>
-              <td className="py-2 pr-2 text-right max-sm:hidden">{pct(r.banRate * 100, lang)}</td>
-              <td className="py-2 text-right text-muted-foreground max-sm:hidden">{num(r.games, lang)}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+    <div className="space-y-4">
+      {order.map((tier, i) => {
+        const group = lines.filter((l) => l.tier === tier);
+        return (
+          <TierBlock key={tier} tier={tier} label={t("tier")} count={group.length} featured={i === 0}>
+            {group.map((r) => (
+              <TierCard
+                key={r.key}
+                title={`${t("games")} : ${num(r.games, lang)}`}
+                icon={r.champion ? /* eslint-disable-next-line @next/next/no-img-element */ <img src={r.champion.icon} alt="" width={36} height={36} loading="lazy" className="size-9 rounded-md" /> : undefined}
+                name={r.champion ? <Link href={`/lol/champions/${r.champion.id}`} className="hover:underline">{r.champion.name}</Link> : r.fallback}
+                sub={`${t("pickRate")} ${pct(r.pickRate * 100, lang)} · ${t("banRate")} ${pct(r.banRate * 100, lang)}`}
+                figure={pro ? pct((r.presence ?? 0) * 100, lang) : r.games === 0 ? "–" : pct(r.winRate * 100, lang)}
+              />
+            ))}
+          </TierBlock>
+        );
+      })}
     </div>
   );
 }

@@ -1,3 +1,5 @@
+import { PageBand } from "@/components/common/page-band";
+import { TierBlock } from "@/components/common/tier-block";
 import { Suspense } from "react";
 import { GameDayTip, CreatorOpinions } from "@/core/tips/creator-tips";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -40,10 +42,7 @@ async function Body() {
   const [t, lang, meta] = await Promise.all([getTranslations("Pokemon"), getLocale() as Promise<Lang>, getMeta()]);
   return (
     <>
-      <header className="space-y-2">
-        <h1 className="text-4xl font-semibold tracking-tight">{t("tierTitle")}</h1>
-        <p className="text-muted-foreground">{t("tierIntro")}</p>
-      </header>
+      <PageBand tone="pkm" title={t("tierTitle")} text={t("tierIntro")} />
       {!meta ? (
         <p className="text-muted-foreground">{t("smogonDown")}</p>
       ) : (
@@ -55,12 +54,7 @@ async function Body() {
               const mons = meta.mons.filter((m) => m.usage >= tier.min && m.usage < max);
               if (!mons.length) return null;
               return (
-                <section key={tier.id} className="flex overflow-hidden rounded-xl border border-border bg-card">
-                  <h2 className={cn("flex w-14 shrink-0 flex-col items-center justify-center text-3xl font-black sm:w-20", tier.color)}>
-                    {tier.id}
-                    <span className="text-xs font-semibold">{`≥ ${tier.min} %`}</span>
-                  </h2>
-                  <ul className="flex flex-1 flex-wrap gap-1.5 p-2">
+                <TierBlock key={tier.id} tier={tier.id} label={`≥ ${tier.min} %`} compact>
                     {mons.map((m) => {
                       const sp = speciesByName(m.name);
                       if (!sp) return null;
@@ -74,8 +68,7 @@ async function Body() {
                         </li>
                       );
                     })}
-                  </ul>
-                </section>
+                  </TierBlock>
               );
             })}
           </div>
