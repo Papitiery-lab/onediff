@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { pvpUsage, withFloor } from "./pvp";
+import { pvpUsage } from "./pvp";
 
-const e = (rank: number, cls: string, spec: string) => ({ rank, name: `p${rank}`, realmSlug: "r", faction: rank % 2 ? "HORDE" : "ALLIANCE", rating: 2800 - rank, played: 100, won: 60, cls, spec });
+const e = (rank: number, cls: string, spec: string) => ({ rank, name: `p${rank}`, realmSlug: "r", faction: "", rating: 2800 - rank, played: 0, won: 0, cls, spec });
 
 describe("pvpUsage", () => {
   it("counts specs, orders by use and tiers by rank", () => {
@@ -12,20 +12,4 @@ describe("pvpUsage", () => {
     expect(r[0].players[0].rank).toBe(1);
   });
   it("handles an empty ladder", () => expect(pvpUsage([])).toEqual([]));
-  it("computes win rate and faction split", () => {
-    const [m] = pvpUsage([e(1, "Mage", "Fire"), e(2, "Mage", "Fire")]);
-    expect(m.games).toBe(200);
-    expect(m.winRate).toBeCloseTo(0.6);
-    expect(m.horde).toBeCloseTo(0.5);
-  });
-  it("hides a win rate built on too few games", () => {
-    const [m] = pvpUsage([{ ...e(1, "Mage", "Fire"), played: 10, won: 9 }]);
-    expect(m.winRate).toBeNull();
-  });
-  it("filters by rating floor", () => {
-    const u = pvpUsage([e(1, "Mage", "Fire"), e(500, "Priest", "Holy")]);
-    const f = withFloor({ players: 2, minRating: 2300, specs: u }, 2500);
-    expect(f.specs.map((s) => s.spec)).toEqual(["Fire"]);
-    expect(f.players).toBe(1);
-  });
 });

@@ -73,7 +73,7 @@ async function TailAsync({ region, realm, name, loc, lang }: CharKey & { lang: L
   return (
     <>
       {logs && logs.bosses.length > 0 && <LogsBlock logs={logs} url={`${WCL}/character/${region}/${realm}/${encodeURIComponent(name)}`} />}
-      {extras && <PvpBlock extras={extras} detailHref={`/wow/personnage/${region}/${realm}/${encodeURIComponent(name)}/pvp`} />}
+      {extras && <PvpBlock extras={extras} />}
       <div className="grid gap-4 lg:grid-cols-2">
         {extras && <ProfessionsBlock extras={extras} />}
         {extras && <AchievementsBlock extras={extras} lang={lang} />}

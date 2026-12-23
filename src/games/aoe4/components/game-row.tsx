@@ -60,7 +60,7 @@ export function GameRow({
     <img key={p.profile_id} src={flagSrc(p.civilization)} alt={civLabel(p.civilization, lang)} title={`${p.name} · ${civLabel(p.civilization, lang)}`} width={30} height={16} loading="lazy" className="h-3.5 w-auto rounded-[2px]" />
   );
   return (
-    <GameRowShell href={href} profileId={account} gameId={game.game_id} tone={win ? "win" : loss ? "loss" : "none"} map={game.map}>
+    <GameRowShell href={href} profileId={account} gameId={game.game_id} tone={win ? "win" : loss ? "loss" : "none"}>
       <span
         aria-label={win ? t("win") : loss ? t("loss") : t("unknown")}
         className={cn(

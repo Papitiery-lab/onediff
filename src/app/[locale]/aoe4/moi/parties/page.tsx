@@ -9,13 +9,12 @@ import { getPlayer, getPlayerGames } from "@/games/aoe4/aoe4world/client";
 import { digestOrNull } from "@/games/aoe4/aoe4world/digest-cache";
 import { unitIconMap } from "@/games/aoe4/data/unit-icons";
 import { GameRow } from "@/games/aoe4/components/game-row";
-import { ShowMore } from "@/components/common/show-more";
 import { GameLegend } from "@/games/aoe4/components/game-meta";
 import { AccountChips } from "@/games/aoe4/components/account-chips";
 import { FilterLinks, withParams } from "@/components/common/filter-links";
 
 const PATH = "/aoe4/moi/parties";
-const PER_PAGE = 30;
+const PER_PAGE = 20;
 const FILES = ["rm_solo", "rm_team", "rm_2v2", "rm_3v3", "rm_4v4"] as const;
 
 export async function generateMetadata() {
@@ -81,10 +80,8 @@ async function Games({ searchParams }: { searchParams: Promise<{ page?: string; 
       </div>
       {games.length === 0 && <p className="py-4 text-sm text-muted-foreground">{t("noGames")}</p>}
       {games.length > 0 && <GameLegend />}
-      <ShowMore
-        initial={10}
-        className="flex flex-col gap-1.5"
-        items={games.map((g, i) => (
+      <div className="flex flex-col gap-1.5">
+        {games.map((g, i) => (
           <GameRow
             key={g.game.game_id}
             href={`/aoe4/joueurs/${g.account}/parties/${g.game.game_id}`}
@@ -96,7 +93,7 @@ async function Games({ searchParams }: { searchParams: Promise<{ page?: string; 
             accountName={withGames.length > 1 && !only ? nameOf.get(g.account) : undefined}
           />
         ))}
-      />
+      </div>
       <nav aria-label={t("pages")} className="flex items-center justify-between pt-2 text-sm">
         {page > 1 ? (
           <Link className="text-brand-text hover:underline" href={withParams(PATH, {}, { ...keep, page: page > 2 ? String(page - 1) : undefined })}>

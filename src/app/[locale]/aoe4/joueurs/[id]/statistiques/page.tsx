@@ -104,7 +104,7 @@ async function StrategiesBlock({ read, games }: { read: Read; games: AccountGame
   const myOpenings = bestAndWorst(openingTally(strategySamples));
   const theirs = bestAndWorst(enemyOpeningTally(strategySamples));
   return (
-          <StatBlock fold title={t("strategies")} hint={t("strategiesHint", { count: strategySamples.length })}>
+          <StatBlock title={t("strategies")} hint={t("strategiesHint", { count: strategySamples.length })}>
             <div className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
               <div className="flex flex-col gap-3">
                 <p className="font-pixel text-xs uppercase text-success">{t("myWinning")}</p>
@@ -131,7 +131,7 @@ async function AgesBlock({ read, games, season, lang }: { read: Read; games: Acc
   const ages = ageTimes(samples);
   const advice = ageAdvice(ages, lang);
   return (
-            <StatBlock fold
+            <StatBlock
               title={t("ages")}
               hint={season ? t("agesHintSeason", { count: samples.length, season }) : t("agesHint", { count: samples.length })}
             >
@@ -168,7 +168,7 @@ async function OpeningsBlock({ read, games }: { read: Read; games: AccountGame[]
   const lang = (await getLocale()) as Lang;
   const openings = openingTally(pick(await read, games));
   return (
-            <StatBlock fold title={t("openings")} hint={openings.length ? t("openingsHint") : t("noOpenings")}>
+            <StatBlock title={t("openings")} hint={openings.length ? t("openingsHint") : t("noOpenings")}>
               {openings.map((o) => (
                 <WinRow key={o.key} name={digestLabel(o.key, lang)} rate={o.winRate} games={o.games} wins={o.wins} />
               ))}
@@ -184,7 +184,7 @@ async function TitlesBlock({ read, games, lang }: { read: Read; games: AccountGa
   return (
     <>
             {titles.length > 0 && (
-              <StatBlock fold
+              <StatBlock
                 title={t("titles")}
                 hint={place ? t("avgPlace", { place: lang === "en" ? String(place.place) : String(place.place).replace(".", ","), size: lang === "en" ? String(place.size) : String(place.size).replace(".", ",") }) : undefined}
               >
@@ -397,7 +397,7 @@ async function Stats({ params, searchParams }: { params: Promise<{ id: string }>
       {all.length > 0 && (
         <div className="grid items-start gap-4">
           {matchupBlocks.map((m) => (
-            <StatBlock fold key={m.id} title={m.title} hint={m.hint}>
+            <StatBlock key={m.id} title={m.title} hint={m.hint}>
               <div className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
                 {(["good", "bad"] as const).map((side) => (
                   <div key={side} className="flex flex-col gap-3">
@@ -423,7 +423,7 @@ async function Stats({ params, searchParams }: { params: Promise<{ id: string }>
       ) : (
         <div className="grid items-start gap-4 lg:grid-cols-3">
           <div className="flex flex-col gap-4">
-            <StatBlock fold title={t("form")} hint={t("formHint")}>
+            <StatBlock title={t("form")} hint={t("formHint")}>
               <ol className="flex flex-wrap gap-1.5">
                 {form.map((f) => (
                   <li key={f.gameId}>
@@ -453,7 +453,7 @@ async function Stats({ params, searchParams }: { params: Promise<{ id: string }>
             </Suspense>
 
             {rivals.length > 0 && (
-              <StatBlock fold title={t("rivals")} hint={t("rivalsHint")}>
+              <StatBlock title={t("rivals")} hint={t("rivalsHint")}>
                 {rivals.map((r) => (
                   <WinRow
                     key={r.profileId}
@@ -477,7 +477,7 @@ async function Stats({ params, searchParams }: { params: Promise<{ id: string }>
             )}
 
             {isTeam && (
-              <StatBlock fold title={t("mates")} hint={mates.length ? undefined : t("noMates")}>
+              <StatBlock title={t("mates")} hint={mates.length ? undefined : t("noMates")}>
                 {mates.map((m) => (
                   <WinRow
                     key={m.profileId}
@@ -497,7 +497,7 @@ async function Stats({ params, searchParams }: { params: Promise<{ id: string }>
             {/* Pages d'équipe (Martin, 17/12): the same usual teammates together, best line-ups and maps. */}
             {isTeam &&
               stacks.map((st) => (
-                <StatBlock fold
+                <StatBlock
                   key={st.mates.map((m) => m.profileId).join("+")}
                   title={t("stackTitle", { names: st.mates.map((m) => m.name).join(" + ") })}
                   hint={t("stackHint", { games: st.games, rate: st.winRate })}
@@ -531,7 +531,7 @@ async function Stats({ params, searchParams }: { params: Promise<{ id: string }>
               <OpeningsBlock read={read} games={games.slice(0, SUMMARIES)} />
             </Suspense>
 
-            <StatBlock fold title={t("durations")}>
+            <StatBlock title={t("durations")}>
               <div className="grid grid-cols-4 items-end gap-2">
                 {durations.map((d) => {
                   const lit = d.games ? Math.max(1, Math.round(d.winRate / 10)) : 0;
@@ -555,7 +555,7 @@ async function Stats({ params, searchParams }: { params: Promise<{ id: string }>
           </div>
 
           <div className="flex flex-col gap-4">
-            <StatBlock fold title={t("maps")}>
+            <StatBlock title={t("maps")}>
               {maps.map((m) => (
                 <WinRow key={m.key} name={m.key} rate={m.winRate} games={m.games} wins={m.wins} />
               ))}

@@ -19,22 +19,6 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 
 export const NOTES: ReleaseNote[] = [
   {
-    date: "2026-12-24",
-    title: b("Pokémon Champions : ce que disent les créateurs", "Pokémon Champions: what creators say"),
-    summary: b(
-      "Les fiches Pokémon gagnent des sets, des contres et des plans d'équipe tirés de vidéos du règlement M-D.",
-      "Pokémon pages gain sets, counters and team plans taken from Reg M-D videos.",
-    ),
-    groups: [
-      {
-        title: b("Pokémon Champions", "Pokémon Champions"),
-        items: [
-          b("Fiche d'un Pokémon : 196 conseils de créateurs (doubles, décembre 2026), avec le lien vers la vidéo.", "Pokémon page: 196 creator tips (doubles, December 2026), with a link to the video."),
-        ],
-      },
-    ],
-  },
-  {
     date: "2026-12-23",
     title: b("Pokémon Champions : les plus apportés et le test de ton équipe", "Pokémon Champions: most brought and a team test"),
     summary: b(
@@ -43,26 +27,10 @@ export const NOTES: ReleaseNote[] = [
     ),
     groups: [
       {
-        title: b("WoW Forever", "WoW Forever"),
-        items: [
-          b("Hôtel des ventes : des noms clairs (Alliance, Horde, Blackwater) à la place des numéros, un filtre par catégorie comme en jeu, et la recherche par nom d'objet.", "Auction house: clear names (Alliance, Horde, Blackwater) instead of numbers, a category filter like in game, and search by item name."),
-        ],
-      },
-      {
         title: b("Pokémon Champions", "Pokémon Champions"),
         items: [
           b("Méta : les plus apportés, avec leur taux de victoire, lus dans les replays publics du règlement M-D.", "Meta: the most brought Pokémon with their win rate, read from public Reg M-D replays."),
           b("Constructeur : pour chaque Pokémon de ton équipe, quelles menaces peuvent le mettre K.O.", "Builder: for each Pokémon on your team, which threats can knock it out."),
-        ],
-      },
-      {
-        title: b("World of Warcraft", "World of Warcraft"),
-        items: [
-          b("Taux de victoire et part Horde pour chaque spécialisation, d'après les matchs de la saison.", "Win rate and Horde share for each specialization, from the season's matches."),
-          b("Filtre de cote minimum : toutes, 1800+, 2150+ ou 2400+.", "Minimum rating filter: all, 1800+, 2150+ or 2400+."),
-          b("Fiche personnage : taux de victoire de chaque classement JcJ.", "Character sheet: win rate for each PvP bracket."),
-          b("Fiche personnage : une page JcJ détaillée (cote, palier, résultats et place de ta spé dans la tier list).", "Character sheet: a detailed PvP page (rating, tier, results and where your spec stands in the tier list)."),
-          b("Nouvelle page Conseils JcJ : 96 conseils de créateurs par classe.", "New PvP tips page: 96 creator tips by class."),
         ],
       },
     ],
@@ -80,15 +48,6 @@ export const NOTES: ReleaseNote[] = [
         items: [
           b("« Quelle civ pour moi ? » pose une question par écran, puis révèle ta civ sur une roue aux couleurs du logo, avec son setup, son plan et un podium.", "\"Which civ for me?\" asks one question per screen, then reveals your civ on a wheel in the logo's colours, with its set-up, its plan and a podium."),
           b("L'onglet Apprendre a sa page d'accueil, comme Outils : toutes les pages à apprendre en un coup d'œil.", "The Learn tab has its own landing page, like Tools: every page to learn from at a glance."),
-        ],
-      },
-      {
-        title: b("Historique de parties et pages profondes", "Game history and deep pages"),
-        items: [
-          b("Dans une partie dépliée, le drapeau de chaque civ mène à sa fiche et la carte à sa page.", "In an unfolded game, each civ's flag opens its page and the map opens its page."),
-          b("Dix parties d'abord, puis « Voir plus » en ajoute dix, sans perdre ta place.", "Ten games first, then \"Show more\" adds ten, without losing your place."),
-          b("Statistiques sur téléphone : les blocs secondaires sont repliés.", "Statistics on phones: secondary blocks are folded."),
-          b("Sur ordinateur, le haut des pages de profil, de parties et de fiches est resserré : le titre arrive plus vite.", "On desktop, the top of profile, games and sheet pages is tighter: the title comes sooner."),
         ],
       },
       {

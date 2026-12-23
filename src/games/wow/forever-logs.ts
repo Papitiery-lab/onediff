@@ -32,14 +32,8 @@ async function token(): Promise<string | null> {
 async function gql<T>(query: string): Promise<T> {
   const t = await token();
   if (!t) throw new Error("Warcraft Logs Forever: no token");
-  // The Forever host first; the main host is the documented public one, tried when Forever refuses (a 401 on Forever with
-  // "the API key must be opted into the new API rate limits" means the key must be opted in at forever.warcraftlogs.com/profile).
-  let res = await wfetch(`${FOREVER_LOGS}/api/v2/client`, { method: "POST", headers: { Authorization: `Bearer ${t}`, "Content-Type": "application/json" }, body: JSON.stringify({ query }) });
-  if (!res.ok) {
-    const why = (await res.text().catch(() => "")).slice(0, 200);
-    res = await wfetch("https://www.warcraftlogs.com/api/v2/client", { method: "POST", headers: { Authorization: `Bearer ${t}`, "Content-Type": "application/json" }, body: JSON.stringify({ query }) });
-    if (!res.ok) throw new Error(`Warcraft Logs Forever ${res.status}: ${why}`);
-  }
+  const res = await wfetch(`${FOREVER_LOGS}/api/v2/client`, { method: "POST", headers: { Authorization: `Bearer ${t}`, "Content-Type": "application/json" }, body: JSON.stringify({ query }) });
+  if (!res.ok) throw new Error(`Warcraft Logs Forever ${res.status}`);
   const j = (await res.json()) as { data?: T; errors?: { message: string }[] };
   if (!j.data) throw new Error(`Warcraft Logs Forever: ${j.errors?.[0]?.message ?? "no data"}`);
   return j.data;

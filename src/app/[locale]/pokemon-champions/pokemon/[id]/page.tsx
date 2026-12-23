@@ -9,7 +9,6 @@ import {
   abilityName, ABILITIES, bst, descText, itemName, MOVES, moveName, SPECIES, speciesById, speciesByName, speciesName, statValue, STATS, toId, typeMatchups,
 } from "@/games/pokemon/dex";
 import { ItemIcon, MonSprite, TypeBadgeView } from "@/games/pokemon/components/marks";
-import { CreatorAdvice } from "@/games/pokemon/components/creator-advice";
 import { PokemonSources } from "@/games/pokemon/components/sources";
 import { getMeta } from "@/games/pokemon/stats/client";
 import type { Share } from "@/games/pokemon/stats/smogon";
@@ -189,7 +188,6 @@ async function Body({ params }: { params: PageProps<"/[locale]/pokemon-champions
           })}
         </ul>
       </section>
-      <CreatorAdvice names={[speciesName(s, "fr"), speciesName(s, "en")]} />
       <PokemonSources smogon />
     </div>
   );
