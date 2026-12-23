@@ -750,3 +750,12 @@ main h1.text-center:not(.no-bar)::after {
     display: none;
   }
 }
+
+/* Phones, on the homes: links and buttons of the lists are at least 40 px tall (audit 23/12: 71 elements under 32 px on the LoL home). */
+@media (max-width: 639px) {
+  body:has([data-gamehome]:not([style*="display: none"]):not([style*="display: none"] *)) main li > a,
+  body:has([data-gamehome]:not([style*="display: none"]):not([style*="display: none"] *)) main li > button,
+  body:has([data-gamehome]:not([style*="display: none"]):not([style*="display: none"] *)) main section > a {
+    min-height: 2.5rem;
+  }
+}

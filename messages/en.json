@@ -1003,7 +1003,7 @@
   },
   "CoinBalance": {
     "locale": "en-US",
-    "label": "{n} 1Coins, {pending} at stake on your predictions. Open predictions"
+    "label": "{n} 1Coins available, {pending} more at stake on your predictions. Open predictions"
   },
   "AccountMenu": {
     "signIn": "Sign in",
@@ -1018,6 +1018,11 @@
     "levels": "My levels"
   },
   "Account": {
+    "groupProfile": "Profile",
+    "groupSecurity": "Sign-in and security",
+    "groupGames": "Game accounts",
+    "groupPrefs": "Preferences and data",
+    "toc": "Page contents",
     "lolStats": "Combined stats of my LoL accounts",
     "otherAccounts": "Other accounts",
     "title": "My account",
@@ -1880,6 +1885,7 @@
     "helpMeta": "These badges compare your games with the tier list of your level in each queue (1v1, 2v2, 3v3, 4v4, ranked or quick match): Metaslave Killer if you beat S-tier civs more often than you lose to them, Metaslave if you nearly always play an S-tier civ, Exotic if one of your favourite civs is a rare pick, Out Meta if one of them is D-tier. They follow the meta: a patch can move them."
   },
   "Aoe4Tools": {
+    "alsoUseful": "Also useful, in the other tabs:",
     "title": "Tools",
     "encyclopedia": {
       "title": "Encyclopedia",
@@ -2669,8 +2675,8 @@
   },
   "Seo": {
     "home": {
-      "title": "1DIFF · AoE IV, DoW IV, SC2 and HotS game analysis",
-      "description": "Analyze your Age of Empires IV games: score out of 100, MVP, tips. Encyclopedias, tier lists and esports for DoW IV, StarCraft II, HotS. Free, no ads."
+      "title": "1DIFF · AoE IV, StarCraft II, Pokémon and WoW analysis",
+      "description": "Analyze your Age of Empires IV games: score out of 100, MVP, tips. Encyclopedias, tier lists and esports for StarCraft II, Pokémon and WoW. Free, no ads."
     },
     "aoe4": {
       "title": "Age of Empires IV: game analysis and meta",
@@ -2760,6 +2766,10 @@
     "tftPlayer": {
       "title": "{name} · TFT profile",
       "description": "Teamfight Tactics profile of {name}."
+    },
+    "lolGame": {
+      "title": "{name}'s game · LoL",
+      "description": "League of Legends game analysis for {name}."
     },
     "lolPlayer": {
       "title": "{name} · LoL profile",
@@ -3234,6 +3244,7 @@
     "building": "Building"
   },
   "Aoe4Preview": {
+    "shownOfItems": "{shown} of {total}",
     "showMore": "Show more",
     "shownOf": "{shown} of {total} games",
     "mapLink": "Map {map}",
@@ -3349,6 +3360,8 @@
     "playersSource": "aoe4world's tournament Elo ranking, refreshed every few hours."
   },
   "Predictions": {
+    "withdraw": "Withdraw my vote",
+    "howTitle": "How it works",
     "league": "League",
     "allLeagues": "All",
     "pokemonHint": "Predict the top-cut matches before they start. As soon as one match of a round has a result, votes for that round close.",
