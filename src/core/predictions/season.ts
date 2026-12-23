@@ -2,10 +2,49 @@ import type { Db } from "@/core/db";
 import { leaderboard } from "./store";
 
 /**
- * Pronostics seasons (Martin, 13/12/2026): points and 1Coins restart on 1 January 2027 (Paris).
- * The final ranking is archived first, so nothing is erased without a trace.
+ * Pronostics seasons (Martin, 13/12/2026, then 23/12/2026): the first season ("2026") ends on 1 January 2027 (Paris);
+ * after it, a season lasts one quarter (2027-T1 ends on 1 April, T2 on 1 July, T3 on 1 October, T4 on 1 January 2028…).
+ * At the end of each one points and 1Coins restart; the final ranking is archived first, so nothing is erased without a trace.
  */
-export const SEASON = { id: "2026", endsAt: Date.parse("2026-12-31T23:00:00Z"), next: "2027" } as const;
+export type Season = { id: string; endsAt: number };
+export const FIRST_SEASON: Season = { id: "2026", endsAt: Date.parse("2026-12-31T23:00:00Z") };
+
+const PARIS = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Paris", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", hourCycle: "h23" });
+const parisParts = (t: number) => {
+  const p = Object.fromEntries(PARIS.formatToParts(t).map((x) => [x.type, Number(x.value)]));
+  return { year: p.year, month: p.month - 1, day: p.day, hour: p.hour };
+};
+
+/** The instant (UTC ms) when Paris reaches midnight on the 1st of this month (month 0-11, may overflow into the next year). */
+export function parisMonthStart(year: number, month: number): number {
+  const base = Date.UTC(year, month, 1);
+  for (const offsetHours of [1, 2]) {
+    const t = base - offsetHours * 3_600_000;
+    const p = parisParts(t);
+    if (p.day === 1 && p.hour === 0) return t;
+  }
+  return base - 3_600_000;
+}
+
+const quarter = (year: number, q: number): Season => ({ id: `${year}-T${q + 1}`, endsAt: parisMonthStart(year, (q + 1) * 3) });
+
+/** The season running at this moment. */
+export function seasonAt(now = Date.now()): Season {
+  if (now < FIRST_SEASON.endsAt) return FIRST_SEASON;
+  const p = parisParts(now);
+  return quarter(p.year, Math.floor(p.month / 3));
+}
+
+/** Every season whose end has passed, oldest first (the cron closes the ones not closed yet). */
+export function endedSeasons(now = Date.now()): Season[] {
+  const out: Season[] = now >= FIRST_SEASON.endsAt ? [FIRST_SEASON] : [];
+  for (let year = 2027; year <= parisParts(now).year; year++)
+    for (let q = 0; q < 4; q++) {
+      const s = quarter(year, q);
+      if (s.endsAt <= now) out.push(s);
+    }
+  return out;
+}
 
 export type SeasonRow = { rank: number; name: string; points: number; coins: number; won: number; lost: number };
 

@@ -3340,7 +3340,7 @@
     "sourcesDown": "Les calendriers de tournois ne répondent pas pour l'instant. Réessaie dans quelques minutes.",
     "noneOpen": "Aucun match ouvert aux votes pour l'instant. Reviens quand les prochains matchs sont annoncés.",
     "leaderboard": "Classement 1DIFF",
-    "seasonNotice": "Le 1er janvier 2027, les points et les 1Coins repartent à zéro pour une nouvelle saison : le classement final de 2026 est gardé. Tes badges et leurs 1Coins ne changent pas.",
+    "seasonNotice": "Fin de la saison en cours le {date} : les points et les 1Coins repartent alors à zéro (une saison dure trois mois) et le classement final est gardé. Tes badges et leurs 1Coins ne changent pas.",
     "pastSeason": "Classement final {season} (points)",
     "emptyBoard": "Le classement se remplit dès les premiers résultats.",
     "history": "Tes derniers pronostics",
