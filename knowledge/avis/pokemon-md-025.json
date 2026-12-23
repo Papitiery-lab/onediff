@@ -1,0 +1,642 @@
+[
+ {
+  "video": "mB-_gG1pch8",
+  "channel": "TheBattleRoom",
+  "date": "2026-12-04",
+  "semaine_meta": "semaine 1 (tournois des premiers jours)",
+  "avis": [
+   {
+    "pokemon_ou_archetype": "Gorythmic",
+    "rang_ou_palier": "n° 1",
+    "remarque_courte": "meilleur ou plus utilisé dans les trois tournois"
+   },
+   {
+    "pokemon_ou_archetype": "Heatran",
+    "rang_ou_palier": "top 5",
+    "remarque_courte": "un des meilleurs défensifs, facile à placer"
+   },
+   {
+    "pokemon_ou_archetype": "Farfurex",
+    "rang_ou_palier": "top 5",
+    "remarque_courte": "couverture Poison et Combat"
+   },
+   {
+    "pokemon_ou_archetype": "Farfaduvet",
+    "rang_ou_palier": "top 5",
+    "remarque_courte": "duo « ennemi public n° 1 » avec Regidrago"
+   },
+   {
+    "pokemon_ou_archetype": "Regidrago",
+    "rang_ou_palier": "top 5",
+    "remarque_courte": "un des meilleurs du jeu"
+   },
+   {
+    "pokemon_ou_archetype": "Momartik + Regieleki + Heatran",
+    "rang_ou_palier": "un des meilleurs noyaux",
+    "remarque_courte": "17 à près de 20 % d’utilisation pour Momartik"
+   },
+   {
+    "pokemon_ou_archetype": "Raichu Y",
+    "rang_ou_palier": "gagnant",
+    "remarque_courte": "Méga dominante attendue"
+   },
+   {
+    "pokemon_ou_archetype": "Oratoria",
+    "rang_ou_palier": "gagnant",
+    "remarque_courte": "montée la plus surprenante"
+   },
+   {
+    "pokemon_ou_archetype": "Carchacrok",
+    "rang_ou_palier": "solide",
+    "remarque_courte": "un des rares bons types Sol, va remonter"
+   },
+   {
+    "pokemon_ou_archetype": "Méga-Métalosse",
+    "rang_ou_palier": "bien placé",
+    "remarque_courte": "bon contre Dragons et Regidrago"
+   },
+   {
+    "pokemon_ou_archetype": "Lanssorien",
+    "rang_ou_palier": "sous-exploité",
+    "remarque_courte": ""
+   },
+   {
+    "pokemon_ou_archetype": "Feunard d’Alola",
+    "rang_ou_palier": "sous-estimé",
+    "remarque_courte": ""
+   },
+   {
+    "pokemon_ou_archetype": "Floette",
+    "rang_ou_palier": "en baisse",
+    "remarque_courte": "forte au premier tournoi, chute ensuite"
+   },
+   {
+    "pokemon_ou_archetype": "Dracaufeu",
+    "rang_ou_palier": "en attente",
+    "remarque_courte": "remontée prévue"
+   }
+  ],
+  "methode": "Tops 8 de trois tournois en ligne (150 et 116 joueurs cités pour deux) et taux d’utilisation, commentés.",
+  "fiabilite": "moyenne : utilisation et tops 8 réels, mais premiers jours du règlement et troisième tournoi sans phase finale"
+ },
+ {
+  "video": "d5WgMm6Ij38",
+  "channel": "PokeGiuseppe",
+  "date": "2026-12-05",
+  "semaine_meta": "semaine 1",
+  "avis": [
+   {
+    "pokemon_ou_archetype": "Méga-Heatran, Floette, Paragruel, Scalpereur, Farfaduvet, Regidrago",
+    "rang_ou_palier": "top 5 des équipes",
+    "remarque_courte": "« nouveau Big Six »"
+   },
+   {
+    "pokemon_ou_archetype": "Oyacata + Méga-Nigirigon",
+    "rang_ou_palier": "top 5 des équipes",
+    "remarque_courte": "résistante mais lente"
+   },
+   {
+    "pokemon_ou_archetype": "Méga-Drattak + Raichu Y + Heatran Orbe Vie",
+    "rang_ou_palier": "top 5 des équipes",
+    "remarque_courte": "la plus équilibrée"
+   },
+   {
+    "pokemon_ou_archetype": "Méga-Heatran + Amphinobi Synergie + Latias + Mangriff",
+    "rang_ou_palier": "top 5 des équipes",
+    "remarque_courte": "jugée peut-être la meilleure"
+   },
+   {
+    "pokemon_ou_archetype": "Méga-Momartik + Regieleki",
+    "rang_ou_palier": "top 5 des équipes",
+    "remarque_courte": "la plus vue"
+   },
+   {
+    "pokemon_ou_archetype": "Dracaufeu Y",
+    "rang_ou_palier": "peu joué",
+    "remarque_courte": "pourtant plus grosse menace pour l’équipe Momartik selon le simulateur"
+   }
+  ],
+  "methode": "Sélection de cinq équipes, sans ordre de rang ; scores d’un simulateur dont le site parraine la vidéo : à pondérer.",
+  "fiabilite": "faible : choix personnel sans rang, appuyé sur le simulateur du sponsor, pas sur des résultats de tournoi"
+ },
+ {
+  "video": "RdERkZnoIUE",
+  "channel": "JoeUX9",
+  "date": "2026-12-10",
+  "semaine_meta": "semaine 1 (dite dans le titre)",
+  "avis": [
+   {
+    "pokemon_ou_archetype": "Raichu Y",
+    "rang_ou_palier": "S",
+    "remarque_courte": "seul Pokémon placé en S par l’auteur ; « Raichu » dit clairement, forme Y déduite"
+   },
+   {
+    "pokemon_ou_archetype": "Heatran",
+    "rang_ou_palier": "change le méta",
+    "remarque_courte": "n° 1 des nouveaux"
+   },
+   {
+    "pokemon_ou_archetype": "Regidrago",
+    "rang_ou_palier": "change le méta",
+    "remarque_courte": "Orbe Vie préférée"
+   },
+   {
+    "pokemon_ou_archetype": "Regieleki",
+    "rang_ou_palier": "change le méta",
+    "remarque_courte": "excellent contrôle de vitesse"
+   },
+   {
+    "pokemon_ou_archetype": "Oyacata + Nigirigon",
+    "rang_ou_palier": "potentiel",
+    "remarque_courte": "affaibli, mieux avec Floréclat"
+   },
+   {
+    "pokemon_ou_archetype": "Regirock",
+    "rang_ou_palier": "potentiel",
+    "remarque_courte": "Graine Herbe"
+   },
+   {
+    "pokemon_ou_archetype": "Registeel",
+    "rang_ou_palier": "potentiel",
+    "remarque_courte": "bon en fin de partie"
+   },
+   {
+    "pokemon_ou_archetype": "Terrakium",
+    "rang_ou_palier": "potentiel",
+    "remarque_courte": ""
+   },
+   {
+    "pokemon_ou_archetype": "Flamenroule",
+    "rang_ou_palier": "potentiel",
+    "remarque_courte": ""
+   },
+   {
+    "pokemon_ou_archetype": "Latias",
+    "rang_ou_palier": "potentiel",
+    "remarque_courte": "plutôt en Méga"
+   },
+   {
+    "pokemon_ou_archetype": "Latios",
+    "rang_ou_palier": "potentiel",
+    "remarque_courte": "plutôt sans Méga"
+   },
+   {
+    "pokemon_ou_archetype": "Méga-Heatran",
+    "rang_ou_palier": "mauvais ou gadget",
+    "remarque_courte": "pourrait monter en potentiel"
+   },
+   {
+    "pokemon_ou_archetype": "Regice",
+    "rang_ou_palier": "mauvais ou gadget",
+    "remarque_courte": ""
+   },
+   {
+    "pokemon_ou_archetype": "Cobaltium",
+    "rang_ou_palier": "mauvais ou gadget",
+    "remarque_courte": ""
+   },
+   {
+    "pokemon_ou_archetype": "Viridium",
+    "rang_ou_palier": "mauvais ou gadget",
+    "remarque_courte": "« terrible »"
+   },
+   {
+    "pokemon_ou_archetype": "Mangriff",
+    "rang_ou_palier": "mauvais ou gadget",
+    "remarque_courte": "trop dur à placer"
+   },
+   {
+    "pokemon_ou_archetype": "Méga-Nigirigon",
+    "rang_ou_palier": "mauvais ou gadget",
+    "remarque_courte": "mieux avec Farfaduvet ou la pluie"
+   },
+   {
+    "pokemon_ou_archetype": "Oratoria + Gorythmic + Heatran",
+    "rang_ou_palier": "noyau dominant",
+    "remarque_courte": ""
+   },
+   {
+    "pokemon_ou_archetype": "Pluie",
+    "rang_ou_palier": "gagnant",
+    "remarque_courte": ""
+   },
+   {
+    "pokemon_ou_archetype": "Sarmuraï",
+    "rang_ou_palier": "sous-estimé",
+    "remarque_courte": ""
+   },
+   {
+    "pokemon_ou_archetype": "Camérupt",
+    "rang_ou_palier": "sous-estimé",
+    "remarque_courte": ""
+   }
+  ],
+  "methode": "Classement en trois paliers des nouveautés (change le méta, potentiel, gadget ou mauvais), après revue des tournois de la semaine.",
+  "fiabilite": "moyenne : vrai classement en paliers, appuyé sur les tournois de la semaine, mais avis d’un seul auteur"
+ },
+ {
+  "video": "6oUdrQyeEDw",
+  "channel": "TheBattleRoom",
+  "date": "2026-12-10",
+  "semaine_meta": "début du règlement (publiée le 10 décembre)",
+  "avis": [
+   {
+    "pokemon_ou_archetype": "Momartik + Regieleki + Heatran + Gorythmic + Oratoria + Farfurex",
+    "rang_ou_palier": "« meilleure équipe »",
+    "remarque_courte": "noyau jugé le plus fort du début de méta"
+   },
+   {
+    "pokemon_ou_archetype": "Oratoria",
+    "rang_ou_palier": "très forte",
+    "remarque_courte": ""
+   },
+   {
+    "pokemon_ou_archetype": "Heatran",
+    "rang_ou_palier": "un des meilleurs",
+    "remarque_courte": ""
+   },
+   {
+    "pokemon_ou_archetype": "Dracaufeu X",
+    "rang_ou_palier": "quasi absent",
+    "remarque_courte": "a pourtant battu l’équipe par surprise"
+   }
+  ],
+  "methode": "Avis des deux joueurs après essais sur le classement en ligne ; pas une tier list complète.",
+  "fiabilite": "faible : avis de deux joueurs après quelques combats en ligne, pas un classement"
+ },
+ {
+  "video": "dJWAlXovybs",
+  "channel": "VGC_Vault",
+  "date": "2026-12-11",
+  "semaine_meta": "semaines 1 et 2 (2 au 11 décembre)",
+  "avis": [
+   {
+    "pokemon_ou_archetype": "Méga-Momartik",
+    "rang_ou_palier": "1",
+    "remarque_courte": "7 victoires, 10 finales, 45 tops 8"
+   },
+   {
+    "pokemon_ou_archetype": "Méga-Floette",
+    "rang_ou_palier": "2",
+    "remarque_courte": "4 victoires, 7 finales"
+   },
+   {
+    "pokemon_ou_archetype": "Méga-Drattak + Raichu Y",
+    "rang_ou_palier": "3",
+    "remarque_courte": "4 victoires, 5 finales, 84 équipes"
+   },
+   {
+    "pokemon_ou_archetype": "Dracaufeu Y + Regidrago",
+    "rang_ou_palier": "4",
+    "remarque_courte": "3 victoires, 8 finales"
+   },
+   {
+    "pokemon_ou_archetype": "Raichu Y (Farigiraf, Oratoria)",
+    "rang_ou_palier": "5",
+    "remarque_courte": "3 victoires, 6 finales, 21 tops 8"
+   },
+   {
+    "pokemon_ou_archetype": "Méga-Heatran",
+    "rang_ou_palier": "6",
+    "remarque_courte": "3 victoires, 6 finales, 21 tops 8"
+   },
+   {
+    "pokemon_ou_archetype": "Pluie",
+    "rang_ou_palier": "7",
+    "remarque_courte": "1 victoire, 3 finales, 11 tops 8"
+   },
+   {
+    "pokemon_ou_archetype": "Oyacata",
+    "rang_ou_palier": "8",
+    "remarque_courte": "1 victoire, 2 finales, plus mauvais taux de victoire des huit"
+   }
+  ],
+  "methode": "27 tournois en ligne de 50 joueurs ou plus, listes ouvertes ; tri par victoires, puis finales, puis tops 8 ; chaque équipe comptée une seule fois. Noms Floette et Raichu Y rétablis d’après leurs attaques et talents.",
+  "fiabilite": "élevée pour les résultats, avec méthode et chiffres donnés ; tournois en ligne seulement. Noms rétablis : Momartik et Raichu Y sûrs, Floette déduite de ses attaques et de l’ordre de comptage"
+ },
+ {
+  "video": "l47spP5Hmu0",
+  "channel": "TheBattleRoom",
+  "date": "2026-12-14",
+  "semaine_meta": "semaine 2 (premier grand tournoi en ligne M-D)",
+  "avis": [
+   {
+    "pokemon_ou_archetype": "Gorythmic",
+    "rang_ou_palier": "n° 1",
+    "remarque_courte": "environ 61 % d’utilisation, « le meilleur du jeu »"
+   },
+   {
+    "pokemon_ou_archetype": "Farfurex",
+    "rang_ou_palier": "gagnant",
+    "remarque_courte": "3e en utilisation, peut-être le plus fort"
+   },
+   {
+    "pokemon_ou_archetype": "Oratoria",
+    "rang_ou_palier": "S",
+    "remarque_courte": "4e en utilisation, mais recul au jour 2"
+   },
+   {
+    "pokemon_ou_archetype": "Raichu Y",
+    "rang_ou_palier": "Méga n° 1",
+    "remarque_courte": "la plus utilisée, léger recul en top cut"
+   },
+   {
+    "pokemon_ou_archetype": "Floette",
+    "rang_ou_palier": "gagnant",
+    "remarque_courte": "forte hausse au jour 2"
+   },
+   {
+    "pokemon_ou_archetype": "Sable (Tyranocif + Minotaupe)",
+    "rang_ou_palier": "gagnant",
+    "remarque_courte": "très bon tournoi"
+   },
+   {
+    "pokemon_ou_archetype": "Farfaduvet",
+    "rang_ou_palier": "gagnant",
+    "remarque_courte": "avec ou contre Regidrago"
+   },
+   {
+    "pokemon_ou_archetype": "Regidrago",
+    "rang_ou_palier": "10e",
+    "remarque_courte": "fort mais gérable ; deux en top cut"
+   },
+   {
+    "pokemon_ou_archetype": "Scalpereur",
+    "rang_ou_palier": "9e",
+    "remarque_courte": "mauvais taux de victoire au jour 2"
+   },
+   {
+    "pokemon_ou_archetype": "Momartik",
+    "rang_ou_palier": "perdant (incertain)",
+    "remarque_courte": "le sous-titre dit « Glastrier » : peu jouée, très mauvais tournoi ; ailleurs, étonnement de ne pas en voir plus dans le top"
+   },
+   {
+    "pokemon_ou_archetype": "Regieleki",
+    "rang_ou_palier": "perdant",
+    "remarque_courte": "aucun en top cut"
+   },
+   {
+    "pokemon_ou_archetype": "Lanssorien",
+    "rang_ou_palier": "bien placé",
+    "remarque_courte": ""
+   },
+   {
+    "pokemon_ou_archetype": "Angoliath",
+    "rang_ou_palier": "gagnant",
+    "remarque_courte": "meilleur grâce à Regidrago"
+   }
+  ],
+  "methode": "Équipes à 8-3 ou mieux et taux d’utilisation d’un tournoi en ligne d’environ 250 à 270 joueurs, commentés.",
+  "fiabilite": "moyenne : chiffres d’un seul grand tournoi en ligne ; plusieurs noms déformés, Momartik incertain"
+ },
+ {
+  "video": "gTl5hKsIZvo",
+  "channel": "Jon-Luke_VGC",
+  "date": "2026-12-20",
+  "semaine_meta": "semaine 3 (tournoi en ligne, vidéo du 20 décembre)",
+  "avis": [
+   {
+    "pokemon_ou_archetype": "Méga-Drattak + Pondralugon sans pluie",
+    "rang_ou_palier": "1er",
+    "remarque_courte": "équipe invaincue"
+   },
+   {
+    "pokemon_ou_archetype": "Sable",
+    "rang_ou_palier": "2e et 3e",
+    "remarque_courte": "présent plusieurs fois dans le top 16"
+   },
+   {
+    "pokemon_ou_archetype": "Floette + Raichu Y + Pyrax",
+    "rang_ou_palier": "4e",
+    "remarque_courte": "rang déduit de l’ordre de présentation"
+   },
+   {
+    "pokemon_ou_archetype": "Méga-Carchacrok + Floette",
+    "rang_ou_palier": "5e",
+    "remarque_courte": ""
+   },
+   {
+    "pokemon_ou_archetype": "Distorsion Wimessir + Gardevoir",
+    "rang_ou_palier": "top 8",
+    "remarque_courte": "rang tiré du récit et d’une autre vidéo sur le même tournoi"
+   },
+   {
+    "pokemon_ou_archetype": "Carchacrok Veste de Combat",
+    "rang_ou_palier": "en hausse",
+    "remarque_courte": ""
+   },
+   {
+    "pokemon_ou_archetype": "Lanssorien Lunettes Choix",
+    "rang_ou_palier": "en hausse",
+    "remarque_courte": ""
+   },
+   {
+    "pokemon_ou_archetype": "Nouveaux Pokémon M-D",
+    "rang_ou_palier": "perdants",
+    "remarque_courte": "Regieleki seul présent dans le top 16"
+   }
+  ],
+  "methode": "Revue du top 16 d’un tournoi en ligne ; ce sont des résultats, pas une tier list.",
+  "fiabilite": "moyenne : résultats réels d’un seul tournoi en ligne ; pas un classement de force, un rang déduit"
+ },
+ {
+  "video": "nK-PPhpuVl0",
+  "channel": "JoeUX9",
+  "date": "2026-12-22",
+  "semaine_meta": "semaine 3 (252 joueurs, même tournoi que la vidéo du 20 décembre)",
+  "avis": [
+   {
+    "pokemon_ou_archetype": "Farfurex",
+    "rang_ou_palier": "n° 1 au jour 2",
+    "remarque_courte": ""
+   },
+   {
+    "pokemon_ou_archetype": "Floette",
+    "rang_ou_palier": "Méga n° 1",
+    "remarque_courte": "81 % des Floette jouent Plénitude"
+   },
+   {
+    "pokemon_ou_archetype": "Paragruel",
+    "rang_ou_palier": "gagnant",
+    "remarque_courte": "55 % de victoires"
+   },
+   {
+    "pokemon_ou_archetype": "Sable (Tyranocif + Minotaupe)",
+    "rang_ou_palier": "gagnant",
+    "remarque_courte": "« au sommet », environ 55 % de victoires"
+   },
+   {
+    "pokemon_ou_archetype": "Carchacrok",
+    "rang_ou_palier": "gagnant",
+    "remarque_courte": "reprend la place de Regidrago"
+   },
+   {
+    "pokemon_ou_archetype": "Pluie",
+    "rang_ou_palier": "très bon archétype",
+    "remarque_courte": "à respecter en ce moment"
+   },
+   {
+    "pokemon_ou_archetype": "Milobellus Baie Ratam",
+    "rang_ou_palier": "bien placé",
+    "remarque_courte": ""
+   },
+   {
+    "pokemon_ou_archetype": "Pyrax équilibre",
+    "rang_ou_palier": "solide",
+    "remarque_courte": ""
+   },
+   {
+    "pokemon_ou_archetype": "Regidrago",
+    "rang_ou_palier": "perdant",
+    "remarque_courte": "14e"
+   },
+   {
+    "pokemon_ou_archetype": "Heatran",
+    "rang_ou_palier": "perdant",
+    "remarque_courte": "9e"
+   },
+   {
+    "pokemon_ou_archetype": "Oratoria",
+    "rang_ou_palier": "perdant",
+    "remarque_courte": "baisse avec Regidrago"
+   },
+   {
+    "pokemon_ou_archetype": "Prédastérie",
+    "rang_ou_palier": "mauvais",
+    "remarque_courte": "jugé dépassé malgré un top 8"
+   },
+   {
+    "pokemon_ou_archetype": "Nouveaux Pokémon M-D",
+    "rang_ou_palier": "perdants",
+    "remarque_courte": "presque absents du top"
+   }
+  ],
+  "methode": "Taux d’utilisation et top 32 d’un tournoi en ligne de 252 joueurs, commentés.",
+  "fiabilite": "élevée pour les chiffres d’un tournoi de 252 joueurs ; moyenne pour les jugements"
+ },
+ {
+  "video": "5UhCO8eDm8w",
+  "channel": "IanVGC_Live",
+  "date": "2026-12-23",
+  "semaine_meta": "semaine 3 (dite dans le titre)",
+  "avis": [
+   {
+    "pokemon_ou_archetype": "Méga-Drattak",
+    "rang_ou_palier": "gagnant",
+    "remarque_courte": "+5 points, quatre premières places citées"
+   },
+   {
+    "pokemon_ou_archetype": "Floette",
+    "rang_ou_palier": "gagnant",
+    "remarque_courte": "+9 points"
+   },
+   {
+    "pokemon_ou_archetype": "Félinferno",
+    "rang_ou_palier": "gagnant",
+    "remarque_courte": "+6 points"
+   },
+   {
+    "pokemon_ou_archetype": "Paragruel (probable)",
+    "rang_ou_palier": "gagnant",
+    "remarque_courte": "+7 points ; sous-titre « Baxcalibur », très probablement Paragruel, en hausse la même semaine dans nK-PPhpuVl0"
+   },
+   {
+    "pokemon_ou_archetype": "Raichu Y",
+    "rang_ou_palier": "n° 4, Méga la plus utilisée",
+    "remarque_courte": ""
+   },
+   {
+    "pokemon_ou_archetype": "Pluie et double météo",
+    "rang_ou_palier": "gagnant",
+    "remarque_courte": ""
+   },
+   {
+    "pokemon_ou_archetype": "Sable",
+    "rang_ou_palier": "gagnant",
+    "remarque_courte": ""
+   },
+   {
+    "pokemon_ou_archetype": "Flamenroule",
+    "rang_ou_palier": "en hausse",
+    "remarque_courte": "2e et 6e d’un tournoi"
+   },
+   {
+    "pokemon_ou_archetype": "Dracolosse",
+    "rang_ou_palier": "sous-estimé",
+    "remarque_courte": ""
+   },
+   {
+    "pokemon_ou_archetype": "Lanssorien",
+    "rang_ou_palier": "en hausse",
+    "remarque_courte": ""
+   },
+   {
+    "pokemon_ou_archetype": "Heatran",
+    "rang_ou_palier": "perdant",
+    "remarque_courte": "environ -17 points, mais deux tournois gagnés"
+   },
+   {
+    "pokemon_ou_archetype": "Regidrago",
+    "rang_ou_palier": "perdant",
+    "remarque_courte": "baisse ; la vidéo donne « -15 % » puis « de 20 à 15 % »"
+   },
+   {
+    "pokemon_ou_archetype": "Regieleki",
+    "rang_ou_palier": "perdant",
+    "remarque_courte": "de 17 à 8 %, taux de victoire négatif"
+   },
+   {
+    "pokemon_ou_archetype": "Momartik",
+    "rang_ou_palier": "perdant",
+    "remarque_courte": "-7 points"
+   },
+   {
+    "pokemon_ou_archetype": "Gorythmic",
+    "rang_ou_palier": "perdant",
+    "remarque_courte": "presque -10 points"
+   }
+  ],
+  "methode": "Utilisation sur huit tournois et 1 394 équipes, comparée à la semaine précédente.",
+  "fiabilite": "élevée pour les tendances, sur huit tournois et 1 394 équipes ; un nom incertain, Paragruel ou Glaivodo"
+ },
+ {
+  "video": "nkT26rDh2RI",
+  "channel": "Justin_Tang",
+  "date": "2026-12-23",
+  "semaine_meta": "semaine 3 (publiée le 23 décembre)",
+  "avis": [
+   {
+    "pokemon_ou_archetype": "Méga-Scovilain",
+    "rang_ou_palier": "choix anti-méta",
+    "remarque_courte": ""
+   },
+   {
+    "pokemon_ou_archetype": "Léviator",
+    "rang_ou_palier": "choix anti-méta",
+    "remarque_courte": "soutien Baie Sitrus"
+   },
+   {
+    "pokemon_ou_archetype": "Golemastoc",
+    "rang_ou_palier": "choix anti-méta",
+    "remarque_courte": "Ceinture Force plutôt que Méga"
+   },
+   {
+    "pokemon_ou_archetype": "Azumarill",
+    "rang_ou_palier": "choix anti-méta",
+    "remarque_courte": ""
+   },
+   {
+    "pokemon_ou_archetype": "Méga-Braségali",
+    "rang_ou_palier": "choix anti-méta",
+    "remarque_courte": ""
+   },
+   {
+    "pokemon_ou_archetype": "Ptéra",
+    "rang_ou_palier": "choix anti-méta",
+    "remarque_courte": "sixième choix, malgré le titre qui en annonce cinq"
+   }
+  ],
+  "methode": "Sélection personnelle de choix peu joués, sans palier ni rang.",
+  "fiabilite": "faible : sélection personnelle de choix peu joués, sans rang"
+ }
+]

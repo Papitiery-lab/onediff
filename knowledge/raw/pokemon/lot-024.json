@@ -1,0 +1,1280 @@
+[
+ {
+  "video": "nhh1fl7oADk",
+  "channel": "THATSAplusONE",
+  "kind": "plan",
+  "title": "Appâter Heatran, puis le punir sous Distorsion",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 23 déc. 2026 (semaine 4 du règlement), méthode de cinq équipes jouées en classé : 44 victoires, 6 défaites",
+  "steps": [
+   "À l'aperçu, montrer une équipe qui semble rapide et faible à Heatran : Dracaufeu, Étouraptor, Farfaduvet, Regidrago",
+   "Garder des types Vol (Dracaufeu, Étouraptor, Scarabrute, Mélodelfe ou Airmure) pour décourager Gorythmic, donc son Champ Herbu",
+   "Poser Distorsion avec Farigiraf au lieu du Vent Arrière attendu",
+   "Faire entrer un attaquant ralenti par Balle Fer ou naturellement lent",
+   "Mettre Heatran K.O. avec Séisme, puis finir le reste de l'équipe, souvent faible au Sol"
+  ],
+  "fr": "L'adversaire amène Heatran et laisse Gorythmic de côté, car l'aperçu l'y pousse. Séisme garde alors toute sa puissance et la Distorsion retourne l'ordre des tours.",
+  "en": "Show a fast-looking team that seems weak to Heatran and bad for Rillaboom, then set Trick Room and sweep the Ground-weak foes with full-power Earthquake.",
+  "tags": [
+   "Trick Room",
+   "Heatran",
+   "Farigiraf",
+   "Distorsion",
+   "Gorythmic",
+   "équipe",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "nhh1fl7oADk",
+  "channel": "THATSAplusONE",
+  "kind": "build",
+  "title": "Équipe Distorsion Tyranocif Orbe Vie et Tout ou Rien",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 23 déc. 2026 (semaine 4 du règlement), première version, 14 parties, 93 % de victoires ; partiel : répartitions et attaques complètes affichées à l'écran seulement",
+  "steps": [
+   "Tyranocif : Orbe Vie, talent Tension, Attaque au maximum, Séisme ; un point de Vitesse de moins que Farigiraf",
+   "Farigiraf : Baie Lampou, version offensive avec Machination, Distorsion",
+   "Étouraptor : Mouchoir Choix, Tout ou Rien",
+   "Regidrago : Balle Fer, points en Défense Spéciale plutôt qu'en PV",
+   "Méga-Dracaufeu lent et très résistant",
+   "Farfaduvet : Distorsion, sans Vent Arrière"
+  ],
+  "fr": "Étouraptor élimine une cible avec Tout ou Rien pendant que Farigiraf pose Distorsion. Tyranocif ou Regidrago entre ensuite pour nettoyer.",
+  "en": "Scarf Final Gambit Staraptor trades while Colbur Berry Farigiraf sets Trick Room, then Unnerve Life Orb Tyranitar or Iron Ball Regidrago cleans up.",
+  "tags": [
+   "Trick Room",
+   "Tyranocif",
+   "Étouraptor",
+   "Farigiraf",
+   "Regidrago",
+   "Dracaufeu",
+   "Farfaduvet",
+   "équipe",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "nhh1fl7oADk",
+  "channel": "THATSAplusONE",
+  "kind": "counter",
+  "title": "Quatre façons de passer la Baie Jouca de Heatran",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 23 déc. 2026 (semaine 4 du règlement), équipes Distorsion en classé",
+  "steps": [
+   "Annuler la baie avec le talent Tension de Tyranocif : son Séisme Orbe Vie à Attaque maximale met K.O. le Heatran courant",
+   "Retirer la baie avec Sabotage",
+   "Forcer le K.O. malgré elle : Séisme de Terrakium à +3 fait au moins 102 %",
+   "Frapper avec le type Combat : Close Combat de Berserkatt Orbe Vie (109 % au minimum annoncé) ou de Cizayox Bandeau Choix (108 %)",
+   "S'assurer d'agir avant lui, par exemple avec un Pokémon plus lent sous Distorsion"
+  ],
+  "fr": "La Baie Jouca ne protège Heatran que d'une attaque Sol. Les Heatran investis en résistance sont plus rares et peuvent survivre à certains de ces calculs.",
+  "en": "Beat Shuca Heatran with Unnerve Tyranitar, Knock Off, +3 Terrakion Earthquake, or strong Fighting moves from Perrserker or Scizor.",
+  "tags": [
+   "Heatran",
+   "Baie Jouca",
+   "Tyranocif",
+   "Terrakium",
+   "Berserkatt",
+   "Cizayox",
+   "contre",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "nhh1fl7oADk",
+  "channel": "THATSAplusONE",
+  "kind": "build",
+  "title": "Terrakium Balle Fer sous Distorsion (set)",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 23 déc. 2026 (semaine 4 du règlement), partiel : nature et objets des alliés selon la version",
+  "steps": [
+   "Objet : Balle Fer ; talent : Cœur Noble",
+   "18 points en Vitesse : 73 après Balle Fer, un point au-dessus de Farigiraf (72)",
+   "Attaques citées : Éboulement, Séisme, Lame Sainte",
+   "Farigiraf connaît Distorsion et Baston"
+  ],
+  "fr": "Sous Distorsion, Farigiraf agit juste avant Terrakium. Baston lui donne donc +3 ou +4 en Attaque avant qu'il frappe les deux adversaires dans le même tour.",
+  "en": "Iron Ball Terrakion with 18 Speed points sits one point above Farigiraf, so under Trick Room it moves right after Farigiraf's Beat Up at +3 or +4.",
+  "tags": [
+   "Terrakium",
+   "Trick Room",
+   "Farigiraf",
+   "Baston",
+   "Balle Fer",
+   "set",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "nhh1fl7oADk",
+  "channel": "THATSAplusONE",
+  "kind": "plan",
+  "title": "Baston puis Séisme sous Distorsion",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 23 déc. 2026 (semaine 4 du règlement), équipe Terrakium Balle Fer et Farigiraf",
+  "steps": [
+   "Poser Distorsion avec Farigiraf, avec l'appui de Bluff ou de Tout ou Rien",
+   "Faire entrer Terrakium, au besoin sur une attaque Ténèbres visant Farigiraf pour activer Cœur Noble",
+   "Lancer Baston sur Terrakium avec Farigiraf",
+   "Frapper dans le même tour avec Séisme si Heatran est là, sinon Éboulement",
+   "Préférer Lame Sainte sur Heatran si Terrakium a subi Intimidation",
+   "Éviter ce plan face à un Pokémon qui redirige les attaques"
+  ],
+  "fr": "L'adversaire pense que Terrakium est rapide et laisse Heatran sur le terrain. La redirection et les autres équipes Distorsion restent les points faibles.",
+  "en": "Set Trick Room, bring Terrakion in, Beat Up it with Farigiraf and sweep the same turn; avoid it into redirection.",
+  "tags": [
+   "Terrakium",
+   "Farigiraf",
+   "Trick Room",
+   "Baston",
+   "Heatran",
+   "équipe",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "nhh1fl7oADk",
+  "channel": "THATSAplusONE",
+  "kind": "tip",
+  "title": "Pikachu Paratonnerre pour écarter Regieleki",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 23 déc. 2026 (semaine 4 du règlement), deuxième version de l'équipe Distorsion, 87 % de victoires",
+  "steps": [],
+  "fr": "Pikachu avec Paratonnerre dissuade l'adversaire d'amener Regieleki, sans utiliser la méga-évolution comme le ferait Raichu. Il sert surtout à l'aperçu d'équipe et n'a pas besoin d'être sélectionné souvent.",
+  "en": "Lightning Rod Pikachu discourages Regieleki at team preview without costing a Mega slot, unlike Raichu.",
+  "tags": [
+   "Regieleki",
+   "Pikachu",
+   "Paratonnerre",
+   "Trick Room",
+   "sélection",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "nhh1fl7oADk",
+  "channel": "THATSAplusONE",
+  "kind": "reflex",
+  "title": "Regieleki Ceinture Force use les tours de Distorsion",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 23 déc. 2026 (semaine 4 du règlement), équipe Distorsion face à Regieleki Ceinture Force et Abri",
+  "steps": [],
+  "fr": "Quand Regieleki a Ceinture Force et Abri, attends-toi à ce qu'il se protège, change, revienne et se protège encore jusqu'à la fin de la Distorsion. Prévois une réponse dès l'aperçu au lieu de courir après lui.",
+  "en": "Expect Focus Sash Regieleki to burn Trick Room turns with Protect, switches and its Sash; plan for it at preview.",
+  "tags": [
+   "Regieleki",
+   "Trick Room",
+   "Ceinture Force",
+   "Abri",
+   "décision",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "nhh1fl7oADk",
+  "channel": "THATSAplusONE",
+  "kind": "build",
+  "title": "Équipe Distorsion avec Cizayox Bandeau Choix",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 23 déc. 2026 (semaine 4 du règlement), troisième version, jugée la moins fluide ; partiel : équipe complète affichée à l'écran seulement",
+  "steps": [
+   "Cizayox : Bandeau Choix ; Pisto-Poing, Close Combat, Demi-Tour",
+   "Ouvrir Cizayox et Farigiraf contre Méga-Momartik",
+   "Lancer Pisto-Poing sur Momartik avant sa Voile Aurore pendant que Farigiraf pose Distorsion",
+   "Sinon, sortir avec Demi-Tour vers un attaquant de Distorsion"
+  ],
+  "fr": "Pisto-Poing met K.O. une Méga-Momartik offensive même avec le bonus de Défense de la neige, et Close Combat élimine Heatran. L'équipe reste trop dépendante des réactions de l'adversaire.",
+  "en": "Choice Band Scizor stops Mega Froslass from setting Veil with Bullet Punch and KOs Heatran with Close Combat beside Farigiraf's Trick Room.",
+  "tags": [
+   "Cizayox",
+   "Trick Room",
+   "Momartik",
+   "Heatran",
+   "Farigiraf",
+   "équipe",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "nhh1fl7oADk",
+  "channel": "THATSAplusONE",
+  "kind": "build",
+  "title": "Équipe Distorsion avec Méga-Scarabrute",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 23 déc. 2026 (semaine 4 du règlement), quatrième version, une seule défaite annoncée ; partiel : répartitions et dernier Pokémon non cités",
+  "steps": [
+   "Méga-Scarabrute : Mania, renforcée par Peau Céleste",
+   "Tyranocif : Vulné-Assurance, Éboulement, Sabotage",
+   "Minotaupe : Balle Fer, Brise Moule, Abîme contre Oyacata",
+   "Étouraptor : Tout ou Rien",
+   "Farigiraf : Distorsion",
+   "Un allié lance Piétisol sur Tyranocif : +2 en Attaque et Vitesse réduite, utile sous Distorsion"
+  ],
+  "fr": "Vulné-Assurance remplace Baston et ne craint plus la redirection. Mania met K.O. Regidrago, et Oyacata reste le mauvais match de l'équipe.",
+  "en": "Mega Pinsir's Aerilate Thrash, Bulldoze-activated Weakness Policy Tyranitar and Iron Ball Mold Breaker Excadrill sweep under Trick Room; Dondozo is the weak matchup.",
+  "tags": [
+   "Scarabrute",
+   "Trick Room",
+   "Tyranocif",
+   "Minotaupe",
+   "Vulné-Assurance",
+   "Farigiraf",
+   "équipe",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "nhh1fl7oADk",
+  "channel": "THATSAplusONE",
+  "kind": "build",
+  "title": "Équipe finale Mélodelfe, Terrakium et Berserkatt",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 23 déc. 2026 (semaine 4 du règlement), version finale, 90 % de victoires, top 156 mondial ; partiel : natures et points affichés à l'écran sauf ceux cités",
+  "steps": [
+   "Méga-Mélodelfe : nature Discret, 25 points investis pour mettre K.O. Méga-Sarmuraï ; Lance-Flammes, redirection",
+   "Terrakium : Balle Fer, 18 points en Vitesse",
+   "Farfaduvet : Ceinture Force",
+   "Farigiraf : Baie Sitrus, Distorsion, Baston",
+   "Méga-Airmure : talent Nerfs d'Acier, qui ignore la redirection",
+   "Berserkatt : Orbe Vie, Griffe Dure, Bluff"
+  ],
+  "fr": "Berserkatt ouvre avec Bluff pendant que Farigiraf pose Distorsion. Berserkatt et Airmure font croire à un duo offensif évident et attirent Heatran, puis Terrakium ou Mélodelfe termine.",
+  "en": "Perrserker's Fake Out covers Farigiraf's Trick Room; the obvious Perrserker–Mega Skarmory pair baits Heatran, then Terrakion or Mega Clefable closes.",
+  "tags": [
+   "Mélodelfe",
+   "Trick Room",
+   "Terrakium",
+   "Berserkatt",
+   "Airmure",
+   "Farigiraf",
+   "Farfaduvet",
+   "équipe",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "nhh1fl7oADk",
+  "channel": "THATSAplusONE",
+  "kind": "build",
+  "title": "Berserkatt Orbe Vie Griffe Dure (set)",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 23 déc. 2026 (semaine 4 du règlement), partiel : nature et points affichés à l'écran seulement",
+  "steps": [
+   "Objet : Orbe Vie ; talent : Griffe Dure, et non Boost Acier",
+   "Attaques citées : Bluff, Close Combat, Sabotage, Tête de Fer",
+   "Close Combat contre Heatran, Sabotage contre Gromago, Farigiraf, Paragruel et Sarmuraï",
+   "Contre Momartik : Sabotage hors neige, Tête de Fer sous la neige"
+  ],
+  "fr": "Berserkatt soutient la Distorsion avec Bluff puis met K.O. plusieurs Pokémon courants. Il est assez lent pour agir avant la plupart des Scalpereur sous Distorsion, avec parfois une égalité de vitesse.",
+  "en": "Life Orb Tough Claws Perrserker brings Fake Out plus Close Combat, Knock Off and Iron Head KOs on Heatran, Gholdengo, Farigiraf and Froslass.",
+  "tags": [
+   "Berserkatt",
+   "Trick Room",
+   "Heatran",
+   "Gromago",
+   "Momartik",
+   "set",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles"
+  ],
+  "level": "high",
+  "verif": "corrige"
+ },
+ {
+  "video": "nhh1fl7oADk",
+  "channel": "THATSAplusONE",
+  "kind": "counter",
+  "title": "Méga-Mélodelfe contre Sarmuraï et Oyacata",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 23 déc. 2026 (semaine 4 du règlement), équipe Distorsion, nature Discret et 25 points investis",
+  "steps": [
+   "Ouvrir Mélodelfe avec Farfaduvet : deux Fées attirent Méga-Sarmuraï",
+   "Frapper Méga-Sarmuraï avec Lance-Flammes, K.O. en un coup annoncé",
+   "Garder Mélodelfe face à Oyacata, un des mauvais matchs du reste de l'équipe",
+   "Profiter de son type Vol pour lancer Séisme à côté d'elle"
+  ],
+  "fr": "Sarmuraï pense avoir un duel facile contre deux Fées et se fait surprendre par Lance-Flammes. Méga-Mélodelfe reste aussi en sécurité à côté du Séisme de Terrakium.",
+  "en": "Mega Clefable baits Golisopod with a double-Fairy lead and OHKOes it with Flamethrower, while also helping against Dondozo.",
+  "tags": [
+   "Mélodelfe",
+   "Sarmuraï",
+   "Oyacata",
+   "Terrakium",
+   "Trick Room",
+   "contre",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "nI2aKRtAVxM",
+  "channel": "VGC_Vault",
+  "kind": "plan",
+  "title": "Construire autour de Gorythmic",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 8 déc. 2026 (semaine 1 du règlement), listes de 19 tournois en ligne : 18 équipes gagnantes sur 19 l'avaient",
+  "steps": [
+   "Gorythmic Veste de Combat, son objet le plus courant",
+   "Farfurex Graine Herbe : 13 victoires sur 19 avec Farfurex, dont 8 avec cette graine",
+   "Heatran : le Champ Herbu affaiblit Séisme, et la Baie Jouca couvre le reste",
+   "Option Regirock Graine Herbe avec Big Splash",
+   "Utiliser Bluff pour offrir un tour libre à l'allié"
+  ],
+  "fr": "Un seul Pokémon active la graine de Farfurex, protège Heatran et donne des tours gratuits. Prévois donc toujours une réponse à ce noyau.",
+  "en": "Rillaboom activates Sneasler's seed, softens Earthquake for Heatran and gives free turns; it was on 18 of 19 winning teams after week one.",
+  "tags": [
+   "Gorythmic",
+   "Farfurex",
+   "Heatran",
+   "Regirock",
+   "équipe",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "nI2aKRtAVxM",
+  "channel": "VGC_Vault",
+  "kind": "counter",
+  "title": "Contrer Regidrago et Farfaduvet avec Feunard d'Alola",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 8 déc. 2026 (semaine 1 du règlement), 15 top 8 pour 87 équipes avec Feunard, tournois en ligne",
+  "steps": [
+   "Amener Feunard d'Alola et Gorythmic quand Regidrago et Farfaduvet sont à l'aperçu",
+   "Profiter du type Fée de Feunard, immunisé à Draco-Énergie",
+   "Poser Voile Aurore sous la neige pour protéger l'allié",
+   "Garder Gorythmic à ses côtés pour Bluff"
+  ],
+  "fr": "Draco-Énergie ne fait rien à Feunard d'Alola. Parmi les Pokémon présents dans au moins 50 équipes, c'est lui qui a atteint le plus souvent le top 8. Près de la moitié de ses équipes en top 8 l'associaient à Méga-Heatran.",
+  "en": "Alolan Ninetales is immune to Dragon Energy; pair it with Rillaboom against Regidrago–Whimsicott and set Aurora Veil.",
+  "tags": [
+   "Regidrago",
+   "Feunard d'Alola",
+   "Farfaduvet",
+   "Gorythmic",
+   "contre",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "nI2aKRtAVxM",
+  "channel": "VGC_Vault",
+  "kind": "build",
+  "title": "Noyau Courrousinge, Latios, Feunard d'Alola et Raichu Y",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 8 déc. 2026 (semaine 1 du règlement), 4 des 5 top 8 de Courrousinge ; partiel : objets, attaques et points non cités",
+  "steps": [
+   "Courrousinge",
+   "Latios",
+   "Feunard d'Alola : neige et Voile Aurore",
+   "Méga-Raichu Y : Élecanon, qui ne rate pas grâce à Annule Garde"
+  ],
+  "fr": "Ces quatre Pokémon reviennent ensemble dans presque toutes les équipes Courrousinge bien classées. C'est un bon point de départ pour jouer Courrousinge dans ce format.",
+  "en": "Four of Annihilape's five top cuts shared Latios, Alolan Ninetales and Mega Raichu Y, a proven starting core.",
+  "tags": [
+   "Courrousinge",
+   "Latios",
+   "Feunard d'Alola",
+   "Raichu",
+   "équipe",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "nI2aKRtAVxM",
+  "channel": "VGC_Vault",
+  "kind": "tip",
+  "title": "Pondralugon : surtout avec Bekipan",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 8 déc. 2026 (semaine 1 du règlement), résultats de la première fin de semaine en ligne",
+  "steps": [],
+  "fr": "Les cinq top 8 de Pondralugon venaient tous d'équipes avec Bekipan pour la pluie. À ce moment du format, mieux vaut donc le jouer dans une vraie équipe pluie que seul.",
+  "en": "All five of Archaludon's top cuts had Pelipper, so early results favour it on real rain teams.",
+  "tags": [
+   "Pondralugon",
+   "Bekipan",
+   "pluie",
+   "équipe",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "nI2aKRtAVxM",
+  "channel": "VGC_Vault",
+  "kind": "tip",
+  "title": "Paragruel Mouchoir Choix profite de la Veste de Gorythmic",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 8 déc. 2026 (semaine 1 du règlement)",
+  "steps": [],
+  "fr": "Beaucoup de Gorythmic portent la Veste de Combat au lieu d'un objet offensif. Paragruel Mouchoir Choix survit alors plus facilement à Gliss'Herbe et peut placer son Hommage Posthume.",
+  "en": "With Rillaboom moving to Assault Vest, Choice Scarf Basculegion now survives Grassy Glide more easily and gets Last Respects off.",
+  "tags": [
+   "Paragruel",
+   "Gorythmic",
+   "Mouchoir Choix",
+   "Hommage Posthume",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "nI2aKRtAVxM",
+  "channel": "VGC_Vault",
+  "kind": "reflex",
+  "title": "Se méfier de la Veste de Combat sur Scalpereur",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 8 déc. 2026 (semaine 1 du règlement), 67 des 225 Scalpereur relevés",
+  "steps": [],
+  "fr": "Face à Scalpereur, n'imagine pas seulement la Ceinture Force ou un objet offensif : près d'un sur trois portait la Veste de Combat. Il ne peut alors pas utiliser Abri, mais il tient mieux les attaques spéciales.",
+  "en": "Nearly a third of Kingambit carried Assault Vest: expect more special bulk but no Protect.",
+  "tags": [
+   "Scalpereur",
+   "Veste de Combat",
+   "décision",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Ck7ZIthxHHg",
+  "channel": "False_Swipe_Gaming",
+  "kind": "build",
+  "title": "Feunard d'Alola Mouchoir Choix (set)",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 17 déc. 2026 (semaine 3 du règlement), partiel : nature et points non cités",
+  "steps": [
+   "Objet : Mouchoir Choix",
+   "Attaques : Blizzard, Lyophilisation, Vent Glace, Encore",
+   "Version sans Mouchoir : Abri à la place de Vent Glace en général",
+   "Option de soutien sans Mouchoir : Voile Aurore à la place de Lyophilisation, Glace Éternelle possible"
+  ],
+  "fr": "Feunard annule Draco-Énergie, change la météo et contrôle le rythme avec Encore ou Vent Glace. Même sans Mouchoir, il dépasse Terrakium d'un point de base.",
+  "en": "Choice Scarf Alolan Ninetales runs Blizzard, Freeze-Dry, Icy Wind and Encore; non-Scarf sets take Protect and often Aurora Veil.",
+  "tags": [
+   "Feunard d'Alola",
+   "Regidrago",
+   "Encore",
+   "neige",
+   "set",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Ck7ZIthxHHg",
+  "channel": "False_Swipe_Gaming",
+  "kind": "build",
+  "title": "Terrakium Orbe Vie standard (set)",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 17 déc. 2026 (semaine 3 du règlement), partiel : nature et points non cités",
+  "steps": [
+   "Objet : Orbe Vie",
+   "Attaques : Éboulement, Close Combat, Cavalerie Lourde, Abri",
+   "Cavalerie Lourde vise Heatran",
+   "Lame Sainte peut remplacer Close Combat ; Fracass'Tête et Direct Toxik restent rares"
+  ],
+  "fr": "Les sets les plus joués préfèrent la régularité d'Éboulement à la puissance de Fracass'Tête. Close Combat approche même du K.O. sur Regidrago.",
+  "en": "Common Terrakion runs Rock Slide, Close Combat, High Horsepower and Protect; Life Orb Close Combat nearly KOs Regidrago.",
+  "tags": [
+   "Terrakium",
+   "Heatran",
+   "Regidrago",
+   "set",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Ck7ZIthxHHg",
+  "channel": "False_Swipe_Gaming",
+  "kind": "counter",
+  "title": "Terrakium contre Dracaufeu, Heatran et les types Glace",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 17 déc. 2026 (semaine 3 du règlement), Terrakium Orbe Vie",
+  "steps": [
+   "Entrer sur une attaque Feu de Dracaufeu Y ou de Heatran, à laquelle Terrakium résiste",
+   "Frapper Dracaufeu avec Éboulement",
+   "Frapper Heatran avec Close Combat ou Cavalerie Lourde",
+   "Menacer Méga-Momartik et Feunard d'Alola avec Éboulement ; il peut survivre à un Blizzard de Momartik",
+   "Profiter de Cœur Noble si Scalpereur utilise Coup Bas"
+  ],
+  "fr": "Terrakium met la pression sur plusieurs piliers du format à la fois. Sa résistance naturelle lui laisse souvent le temps de rendre le coup.",
+  "en": "Life Orb Terrakion switches into Fire moves and threatens Charizard, Heatran, Froslass and Alolan Ninetales, while Justified punishes Sucker Punch.",
+  "tags": [
+   "Terrakium",
+   "Dracaufeu",
+   "Heatran",
+   "Momartik",
+   "Feunard d'Alola",
+   "contre",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Ck7ZIthxHHg",
+  "channel": "False_Swipe_Gaming",
+  "kind": "plan",
+  "title": "Mangriff et Farigiraf sous Distorsion",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 17 déc. 2026 (semaine 3 du règlement), 71,6 % de victoires pour cette ouverture, mais peu de parties",
+  "steps": [
+   "Ouvrir Mangriff Orbe Toxique et Farigiraf",
+   "Utiliser Bluff avec Mangriff pendant que Farigiraf pose Distorsion",
+   "L'Orbe Toxique active Rage Poison à la fin du tour",
+   "Enchaîner Façade tant que la Distorsion est active"
+  ],
+  "fr": "La Distorsion compense la Vitesse moyenne et la fragilité de Mangriff. Le plan est risqué mais rentable ; son Bluff empoisonné peut déjà retirer 65 à 78 % à Farfurex.",
+  "en": "Zangoose Fake Outs while Farigiraf sets Trick Room, then sweeps with poisoned Facade; the lead had a 71.6% win rate on a small sample.",
+  "tags": [
+   "Mangriff",
+   "Farigiraf",
+   "Trick Room",
+   "Façade",
+   "équipe",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Ck7ZIthxHHg",
+  "channel": "False_Swipe_Gaming",
+  "kind": "reflex",
+  "title": "Heatran en face : ne pas offrir Torche",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 17 déc. 2026 (semaine 3 du règlement), Félinferno ou un autre lanceur d'attaques Feu",
+  "steps": [],
+  "fr": "Quand Heatran peut entrer, évite Boutefeu avec Félinferno : son talent Torche annule l'attaque et renforce ses attaques Feu. Intimidation ne gêne pas non plus ses attaques spéciales.",
+  "en": "Avoid Flare Blitz when Heatran can switch in: Flash Fire absorbs it, and Intimidate does nothing to its special attacks.",
+  "tags": [
+   "Heatran",
+   "Félinferno",
+   "Torche",
+   "décision",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Ck7ZIthxHHg",
+  "channel": "False_Swipe_Gaming",
+  "kind": "tip",
+  "title": "Regidrago : quand passer à Draco-Météore",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 17 déc. 2026 (semaine 3 du règlement), Regidrago Orbe Vie",
+  "steps": [],
+  "fr": "Après un recul d'Orbe Vie, Draco-Énergie frappe encore plus fort que Draco-Météore ; après deux, les dégâts se valent presque. Garde Draco-Météore pour le moment où Regidrago a perdu beaucoup de PV, car elle peut rater et baisse son Attaque Spéciale.",
+  "en": "Dragon Energy still beats Draco Meteor after one Life Orb recoil and roughly ties after two; save Draco Meteor for when Regidrago is chipped.",
+  "tags": [
+   "Regidrago",
+   "Orbe Vie",
+   "Draco-Énergie",
+   "Draco-Météore",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Ck7ZIthxHHg",
+  "channel": "False_Swipe_Gaming",
+  "kind": "plan",
+  "title": "Méga-Heatran : Sheauriken puis Théffroyable",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 17 déc. 2026 (semaine 3 du règlement), combo ; une autre analyse du 4 déc. le juge trop situationnel",
+  "steps": [
+   "Méga-évoluer Heatran pour obtenir Sable Humide",
+   "Lancer Sheauriken d'Amphinobi sur lui : au moins deux coups, donc au moins +4 en Défense",
+   "Remplacer Amphinobi par Théffroyable",
+   "Rendre 25 % des PV à Heatran avec Aux Petits Soins à l'entrée",
+   "Attaquer avec Heatran, devenu très dur à battre même pour Close Combat de Farfurex"
+  ],
+  "fr": "Aux Petits Soins répare une partie des dégâts causés par Sheauriken et donne à Heatran le soin qui lui manque. À garder comme option, pas comme plan obligatoire.",
+  "en": "Greninja's Water Shuriken gives Mega Heatran at least +4 Defense, then Sinistcha switches in to heal 25% with Hospitality.",
+  "tags": [
+   "Heatran",
+   "Amphinobi",
+   "Théffroyable",
+   "Sable Humide",
+   "Aux Petits Soins",
+   "équipe",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles"
+  ],
+  "level": "high",
+  "verif": "corrige"
+ },
+ {
+  "video": "Ck7ZIthxHHg",
+  "channel": "False_Swipe_Gaming",
+  "kind": "counter",
+  "title": "Bloquer Méga-Floette avec Heatran",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 17 déc. 2026 (semaine 3 du règlement), Méga-Floette sans attaque de couverture",
+  "steps": [
+   "Faire entrer Heatran, qui résiste quatre fois au type Fée",
+   "Ne pas craindre Plénitude : Floette n'arrive pas à compenser les dégâts reçus",
+   "Attaquer avec Luminocanon, super efficace",
+   "Ne pas craindre Douche Froide, sa seule couverture citée : elle ne met même pas Heatran K.O. en deux coups"
+  ],
+  "fr": "Même Lumière du Néant demande quatre coups pour battre Heatran, et cinq pour Méga-Heatran. Si tu joues Floette, il te faut donc un allié qui élimine Heatran.",
+  "en": "Heatran walls Mega Floette: even Light of Ruin is a 4HKO (5HKO on the Mega), while Flash Cannon hits back super effectively.",
+  "tags": [
+   "Floette",
+   "Heatran",
+   "contre",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "Ck7ZIthxHHg",
+  "channel": "False_Swipe_Gaming",
+  "kind": "build",
+  "title": "Oratoria Plénitude et Restes (set)",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 17 déc. 2026 (semaine 3 du règlement), partiel : nature et points non cités",
+  "steps": [
+   "Objet : Restes",
+   "Talent : Hydrata-Son",
+   "Attaques : Mégaphone, Pouvoir Lunaire, Plénitude, Abri"
+  ],
+  "fr": "Oratoria bat Heatran et ignore les attaques Dragon de Regidrago. Mégaphone devient une attaque Eau de zone sans toucher l'allié, et Abri fait gagner des PV avec les Restes.",
+  "en": "Leftovers Calm Mind Primarina with Liquid Voice Hyper Voice, Moonblast and Protect beats both Heatran and Regidrago.",
+  "tags": [
+   "Oratoria",
+   "Heatran",
+   "Regidrago",
+   "Plénitude",
+   "set",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Ck7ZIthxHHg",
+  "channel": "False_Swipe_Gaming",
+  "kind": "tip",
+  "title": "Momartik et Scalpereur : l'ouverture la plus gagnante",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 17 déc. 2026 (semaine 3 du règlement), 73,4 % de victoires parmi les ouvertures courantes",
+  "steps": [],
+  "fr": "Méga-Momartik et Scalpereur ont le meilleur taux de victoire des ouvertures courantes relevées. Teste ce duo si tu cherches une ouverture solide en milieu de décembre, même si Scalpereur souffre davantage des attaques Sol prévues pour Heatran.",
+  "en": "Mega Froslass plus Kingambit was the best common lead at a 73.4% win rate in mid-December.",
+  "tags": [
+   "Momartik",
+   "Scalpereur",
+   "lead",
+   "équipe",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Ck7ZIthxHHg",
+  "channel": "False_Swipe_Gaming",
+  "kind": "plan",
+  "title": "Associer Raichu Y et un type Glace",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 17 déc. 2026 (semaine 3 du règlement)",
+  "steps": [
+   "Jouer Méga-Raichu Y avec Méga-Momartik ou Feunard d'Alola",
+   "Utiliser Élecanon sur les cibles neutres ou faibles",
+   "Repérer les types qui y résistent ou y sont immunisés : Plante, Sol et Dragon",
+   "Les frapper avec Blizzard, sûr sous la neige"
+  ],
+  "fr": "Les types qui arrêtent Élecanon sont justement ceux que Blizzard bat. Le duo couvre donc presque toutes les équipes.",
+  "en": "Grass, Ground and Dragon types that stop Mega Raichu Y's Zap Cannon all fold to Blizzard from Froslass or Alolan Ninetales.",
+  "tags": [
+   "Raichu",
+   "Momartik",
+   "Feunard d'Alola",
+   "Blizzard",
+   "équipe",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Ck7ZIthxHHg",
+  "channel": "False_Swipe_Gaming",
+  "kind": "reflex",
+  "title": "Heatran face à Ball'Ombre de Momartik",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 17 déc. 2026 (semaine 3 du règlement), Méga-Momartik offensive",
+  "steps": [],
+  "fr": "Ball'Ombre peut retirer jusqu'à 49 % à Heatran. Ne le fais donc entrer sur Méga-Momartik que s'il a tous ses PV : déjà entamé et face à Voile Aurore, il peut perdre le duel.",
+  "en": "Shadow Ball tops out at 49% on Heatran, so only switch it into Mega Froslass at full health; Veil Froslass can beat a chipped one.",
+  "tags": [
+   "Momartik",
+   "Heatran",
+   "Voile Aurore",
+   "décision",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Ck7ZIthxHHg",
+  "channel": "False_Swipe_Gaming",
+  "kind": "plan",
+  "title": "Oyacata : faire copier ses boosts",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 17 déc. 2026 (semaine 3 du règlement), combo avec Orbe Toxique ; jugé fort mais spécifique",
+  "steps": [
+   "Donner l'Orbe Toxique à Nigirigon",
+   "Le faire entrer dans Oyacata, qui gagne +2 partout",
+   "Attendre que le poison mette Nigirigon K.O. et libère la place",
+   "Faire entrer Flamenroule, dont Collab copie les boosts à l'entrée, ou Méga-Latias, qui les copie avec Boost"
+  ],
+  "fr": "On obtient deux attaquants boostés au lieu d'un. Oyacata perd toutefois la possibilité de se renforcer davantage une fois Nigirigon K.O.",
+  "en": "Toxic Orb Tatsugiri faints inside Dondozo, freeing a slot for Costar Flamigo or Psych Up Mega Latias to copy the boosts.",
+  "tags": [
+   "Dondozo-Tatsugiri",
+   "Oyacata",
+   "Nigirigon",
+   "Flamenroule",
+   "Latias",
+   "équipe",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "h_5QaXdqAjs",
+  "channel": "Len_VGC",
+  "kind": "counter",
+  "title": "Oyacata : exploiter ses affaiblissements",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 2 déc. 2026 (jour de sortie), règles du duo Oyacata et Nigirigon dans ce règlement",
+  "steps": [
+   "Viser Nigirigon le tour où il entre dans Oyacata : l'attaque est redirigée vers Oyacata au lieu d'échouer",
+   "Utiliser les attaques de zone (Canicule, Draco-Énergie) : elles font leurs dégâts complets, comme sur une seule cible",
+   "Ne plus prévoir Bâillement ni Abîme : Oyacata n'y a plus accès",
+   "Rester prudent : ses boosts suffisent encore à gagner contre une équipe sans réponse"
+  ],
+  "fr": "Le premier tour n'est plus un pari pour l'adversaire, et les attaques de zone usent Oyacata bien plus vite. Le duo reste dangereux si on l'ignore.",
+  "en": "Moves aimed at Tatsugiri now redirect into Dondozo, spread moves deal full damage, and Yawn and Fissure are gone.",
+  "tags": [
+   "Dondozo-Tatsugiri",
+   "Oyacata",
+   "Nigirigon",
+   "contre",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "ljgFkcT2vbs",
+  "channel": "Moxie_Boosted's_Gym",
+  "kind": "build",
+  "title": "Méga-Floréclat offensif (set)",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 9 déc. 2026 (semaine 2 du règlement), partiel : quatrième attaque non citée",
+  "steps": [
+   "Nature : Modeste, avec au moins 21 points en Attaque Spéciale",
+   "Attaques : Rayon Gemme, Telluriforce, Bombe Beurk",
+   "Bombe Beurk met alors K.O. Gorythmic Veste de Combat",
+   "En Timide avec Attaque Spéciale au maximum, Bombe Beurk fait 96 à 114 % au même Gorythmic"
+  ],
+  "fr": "Son talent Adaptabilité lui donne assez de puissance pour percer même la Veste de Combat. La nature Timide garde plus de Vitesse mais ne garantit plus ce K.O.",
+  "en": "Modest Mega Glimmora with 21 Special Attack points OHKOes Assault Vest Rillaboom with Sludge Bomb; Timid deals 96–114%.",
+  "tags": [
+   "Floréclat",
+   "Gorythmic",
+   "Momartik",
+   "set",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles"
+  ],
+  "level": "high",
+  "verif": "corrige"
+ },
+ {
+  "video": "ljgFkcT2vbs",
+  "channel": "Moxie_Boosted's_Gym",
+  "kind": "counter",
+  "title": "Casser l'équipe Momartik avec Méga-Floréclat",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 9 déc. 2026 (semaine 2 du règlement), contre Momartik, Heatran, Gorythmic, Oratoria, Raichu Y",
+  "steps": [
+   "Rayon Gemme sur Momartik",
+   "Telluriforce sur Heatran et Raichu Y",
+   "Bombe Beurk sur Oratoria et Gorythmic",
+   "Prévoir une autre météo dans l'équipe si l'on veut aussi battre le soleil de Dracaufeu"
+  ],
+  "fr": "Méga-Floréclat a une attaque super efficace contre presque chaque membre de cette équipe, avec un K.O. en un coup annoncé sur la plupart. Il demande un bon soutien pour frapper librement.",
+  "en": "Mega Glimmora threatens Froslass, Heatran, Raichu Y, Primarina and Rillaboom with Power Gem, Earth Power and Sludge Bomb.",
+  "tags": [
+   "Momartik",
+   "Floréclat",
+   "Heatran",
+   "Oratoria",
+   "Gorythmic",
+   "Raichu",
+   "contre",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "ljgFkcT2vbs",
+  "channel": "Moxie_Boosted's_Gym",
+  "kind": "counter",
+  "title": "Méga-Camérupt et Farigiraf contre l'équipe Momartik",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 9 déc. 2026 (semaine 2 du règlement)",
+  "steps": [
+   "Poser Distorsion avec Farigiraf",
+   "Faire frapper Méga-Camérupt : K.O. en un coup sur Regieleki, Momartik et Heatran",
+   "Contre Gorythmic Veste de Combat, Canicule fait 79 à 93 %",
+   "Ajouter Coup d'Main de Farigiraf pour transformer ce dernier calcul en K.O.",
+   "Compléter avec Gorythmic, Heatran, Oratoria ou Momartik, et prévoir une réponse à Regidrago"
+  ],
+  "fr": "Camérupt touche super efficacement tout le noyau dominant. Le point délicat est Regidrago, qu'il faut couvrir avec le reste de l'équipe.",
+  "en": "Under Farigiraf's Trick Room, Mega Camerupt OHKOes Regieleki, Froslass and Heatran; Helping Hand turns 79–93% on AV Rillaboom into a KO.",
+  "tags": [
+   "Momartik",
+   "Camérupt",
+   "Farigiraf",
+   "Trick Room",
+   "Gorythmic",
+   "contre",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "ljgFkcT2vbs",
+  "channel": "Moxie_Boosted's_Gym",
+  "kind": "tip",
+  "title": "Équipe Momartik : quoi mettre aux dernières places",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 9 déc. 2026 (semaine 2 du règlement), noyau Momartik, Oratoria, Heatran, Gorythmic ; partiel : sets non détaillés",
+  "steps": [],
+  "fr": "Autour de Méga-Momartik, Oratoria, Heatran et Gorythmic, ajoute Méga-Raichu Y ou Regieleki pour la vitesse. Regidrago complète bien la version Raichu ; avec Regieleki, sa place peut revenir à une seconde méga comme Drattak ou Dracaufeu.",
+  "en": "Around Froslass, Primarina, Heatran and Rillaboom, add Raichu Y or Regieleki; Regidrago or a second Mega fills the last slot.",
+  "tags": [
+   "Momartik",
+   "Oratoria",
+   "Heatran",
+   "Gorythmic",
+   "Raichu",
+   "Regieleki",
+   "équipe",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "ljgFkcT2vbs",
+  "channel": "Moxie_Boosted's_Gym",
+  "kind": "tip",
+  "title": "Méga-Drattak : prévoir une seconde méga",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 9 déc. 2026 (semaine 2 du règlement)",
+  "steps": [],
+  "fr": "Drattak n'aime ni Momartik, ni Feunard d'Alola, ni Heatran, et Gorythmic Veste de Combat ne subit que 56 à 66 % de Mégaphone. Joue-le avec une autre méga comme Momartik, ou laisse-le de côté dans ces matchs.",
+  "en": "Mega Salamence struggles into Froslass, Ninetales and Heatran, and AV Rillaboom takes only 56–66% from Hyper Voice; pair it with a second Mega.",
+  "tags": [
+   "Drattak",
+   "Momartik",
+   "Gorythmic",
+   "sélection",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "ljgFkcT2vbs",
+  "channel": "Moxie_Boosted's_Gym",
+  "kind": "counter",
+  "title": "Regidrago pour entrer sur Dracaufeu Y",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 9 déc. 2026 (semaine 2 du règlement), Regidrago Orbe Vie, Attaque Spéciale au maximum",
+  "steps": [
+   "Faire entrer Regidrago sur une attaque Feu : Canicule fait 35 % au maximum à une version avec deux points en Défense Spéciale",
+   "Répondre avec Draco-Météore, qui peut mettre K.O. un Dracaufeu Y à PV maximum",
+   "Choisir la nature Modeste pour rendre ce K.O. plus probable",
+   "Ne pas compter sur Draco-Énergie seule pour l'éliminer en un coup"
+  ],
+  "fr": "Regidrago résiste au Feu et a énormément de PV. Il peut donc prendre la place d'un attaquant et renverser l'échange dès le tour suivant.",
+  "en": "Regidrago switches into Charizard Y (Heat Wave maxes at 35%) and threatens a Draco Meteor KO, more reliably with Modest.",
+  "tags": [
+   "Dracaufeu",
+   "Regidrago",
+   "contre",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "0bPYyj6oM-4",
+  "channel": "Moxie_Boosted's_Gym",
+  "kind": "build",
+  "title": "Méga-Heatran tout en puissance (set)",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 4 déc. 2026 (semaine 1 du règlement), partiel : nature et points non cités",
+  "steps": [
+   "Attaques : Surchauffe, Tacle Lourd, Telluriforce, Abri",
+   "Tacle Lourd met K.O. Nymphali et Floette, même après Plénitude",
+   "Canicule à la place de Tacle Lourd si aucune attaque Acier n'est nécessaire",
+   "Garder la forme normale pour un rôle plus souple ou défensif"
+  ],
+  "fr": "Ne joue pas Méga-Heatran comme un Heatran normal plus gros. Son intérêt est de prendre un K.O. à chaque tour avec ses attaques les plus fortes.",
+  "en": "Play Mega Heatran for raw damage with Overheat, Heavy Slam, Earth Power and Protect instead of copying the base form's set.",
+  "tags": [
+   "Heatran",
+   "Nymphali",
+   "Floette",
+   "Surchauffe",
+   "set",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "0bPYyj6oM-4",
+  "channel": "Moxie_Boosted's_Gym",
+  "kind": "tip",
+  "title": "Sable Ardent ne suffit pas contre Heatran",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 4 déc. 2026 (semaine 1 du règlement), Méga-Dracaufeu Y ; avis partagé par une vidéo du 9 déc., nuancé le 17 déc. (calcul en deux coups contre la Baie Jouca tiré de cette dernière vidéo)",
+  "steps": [],
+  "fr": "Sable Ardent permet à Dracaufeu Y de toucher Heatran, mais la Baie Jouca réduit beaucoup les dégâts : il faut alors deux coups. Prévois un allié qui bat vraiment Heatran au lieu de compter sur cette seule attaque.",
+  "en": "Scorching Sands lets Charizard Y touch Heatran but only 2HKOes Shuca sets, so bring a partner that truly beats Heatran.",
+  "tags": [
+   "Dracaufeu",
+   "Heatran",
+   "Sable Ardent",
+   "équipe",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "0bPYyj6oM-4",
+  "channel": "Moxie_Boosted's_Gym",
+  "kind": "tip",
+  "title": "Terrakium tient mieux face à Gorythmic Veste de Combat",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 4 déc. 2026 (semaine 1 du règlement), Terrakium Orbe Vie sous Vent Arrière",
+  "steps": [],
+  "fr": "Gorythmic Veste de Combat ne met plus Terrakium K.O. en un coup avec Gliss'Herbe : il lui faut Graine Miracle ou Orbe Vie. Terrakium peut donc souvent attaquer une fois, mais il reste sensible à Intimidation.",
+  "en": "Assault Vest Rillaboom's Grassy Glide no longer OHKOes Terrakion; only Miracle Seed or Life Orb versions do.",
+  "tags": [
+   "Terrakium",
+   "Gorythmic",
+   "Gliss'Herbe",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "GoYsGH3rUwg",
+  "channel": "Skraw_VGC",
+  "kind": "plan",
+  "title": "Regidrago avec Dracaufeu Y et Gromago",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 3 déc. 2026 (semaine 1 du règlement, analyse sans partie jouée), calcul annoncé : Telluriforce de Regidrago Modeste Orbe Vie met K.O. Heatran à PV maximum ; une autre vidéo parle d'un K.O. non garanti",
+  "steps": [
+   "Éliminer les Fées avec Gromago, car elles sont immunisées aux attaques Dragon",
+   "Frapper les deux adversaires avec Draco-Énergie",
+   "Utiliser Telluriforce sur Heatran, qui bloque Dracaufeu",
+   "Laisser ensuite Dracaufeu Y attaquer une équipe sans types Dragon ni Heatran"
+  ],
+  "fr": "Regidrago bat les types qui résistent au Feu, Gromago bat ceux qui arrêtent Regidrago. Attention à la Baie Jouca, courante sur Heatran.",
+  "en": "Gholdengo removes Fairies, Regidrago removes Dragons and Heatran, then Charizard Y attacks freely.",
+  "tags": [
+   "Regidrago",
+   "Dracaufeu",
+   "Gromago",
+   "Heatran",
+   "équipe",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "GoYsGH3rUwg",
+  "channel": "Skraw_VGC",
+  "kind": "tip",
+  "title": "Nigirigon Lavabo contre la pluie",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 3 déc. 2026 (semaine 1 du règlement, analyse sans partie jouée), idée non testée dans la vidéo ; Mouchoir Choix proposé pour la version sans méga",
+  "steps": [],
+  "fr": "Sans Oyacata, donne à Nigirigon le talent Lavabo. Il attire les attaques Eau comme Aquatacle et gagne en Attaque Spéciale. S'il méga-évolue ensuite, il cumule ce bonus avec celui de sa méga.",
+  "en": "Solo Tatsugiri should run Storm Drain to redirect Water moves and gain Special Attack, stacking with its Mega boost.",
+  "tags": [
+   "Nigirigon",
+   "Lavabo",
+   "pluie",
+   "Paragruel",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Zd-fw3MThwM",
+  "channel": "cntrlgeek",
+  "kind": "tip",
+  "title": "Regieleki : presque aucun point en Vitesse à investir",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 2 déc. 2026 (jour de sortie, analyse avant essais), repères de vitesse, natures non précisées pour Regieleki",
+  "steps": [],
+  "fr": "Sans investissement, Regieleki atteint 220 et dépasse déjà Méga-Raichu Y Timide au maximum (200) et Méga-Delphox (204). Trois points suffisent pour passer Méga-Ptéra à 222. Investis donc plutôt ailleurs, sauf besoin précis.",
+  "en": "Uninvested Regieleki hits 220 Speed, above max Mega Raichu Y (200) and Mega Delphox (204); three points pass Mega Aerodactyl's 222.",
+  "tags": [
+   "Regieleki",
+   "vitesse",
+   "Raichu",
+   "Ptéra",
+   "set",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Zd-fw3MThwM",
+  "channel": "cntrlgeek",
+  "kind": "plan",
+  "title": "Requiem : piéger aussi avec Heatran",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 2 déc. 2026 (jour de sortie, analyse avant essais), idée d'avant les premiers tournois",
+  "steps": [
+   "Ouvrir ou installer Méga-Ectoplasma pour bloquer les changements avec Marque Ombre",
+   "Lancer Requiem",
+   "Utiliser Vortex Magma avec Heatran normal pour enfermer une cible",
+   "Si Ectoplasma tombe, la cible de Vortex Magma reste piégée"
+  ],
+  "fr": "Heatran donne une seconde façon de piéger l'adversaire. L'équipe Requiem ne dépend donc plus seulement de la survie d'Ectoplasma.",
+  "en": "Magma Storm Heatran keeps a target trapped for Perish Song even if Mega Gengar goes down.",
+  "tags": [
+   "Ectoplasma",
+   "Heatran",
+   "Requiem",
+   "Vortex Magma",
+   "équipe",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "Zd-fw3MThwM",
+  "channel": "cntrlgeek",
+  "kind": "counter",
+  "title": "Freiner Regidrago sans type Fée",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 2 déc. 2026 (jour de sortie, analyse avant essais)",
+  "steps": [
+   "Lui retirer des PV au plus vite : Draco-Énergie s'affaiblit avec eux",
+   "Baisser son Attaque Spéciale avec Aboiement",
+   "Le frapper avec une attaque prioritaire comme Coup Bas",
+   "Repérer Wimessir : son Champ Psychique bloque les priorités et sa redirection protège Regidrago"
+  ],
+  "fr": "Regidrago gagne surtout s'il attaque avec tous ses PV. Chaque coup reçu avant son tour réduit vraiment sa menace.",
+  "en": "Chip Regidrago early, Snarl it or use Sucker Punch before it moves, but beware Indeedee's Psychic Terrain and redirection.",
+  "tags": [
+   "Regidrago",
+   "Aboiement",
+   "Coup Bas",
+   "Wimessir",
+   "contre",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "IKHVv_0p0Io",
+  "channel": "JoeUX9",
+  "kind": "tip",
+  "title": "Florizarre : passer en nature Timide",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 3 déc. 2026 (semaine 1 du règlement), équipes soleil",
+  "steps": [],
+  "fr": "La nature Timide permet à Florizarre sous le soleil de dépasser Regieleki, Regidrago Orbe Vie Timide et Paragruel sous Vent Arrière. Il perd un peu de dégâts, mais la nature Modeste laisse Regieleki agir avant lui.",
+  "en": "Timid Venusaur in sun outspeeds Regieleki, Timid Regidrago and Tailwind Basculegion, at the cost of some power.",
+  "tags": [
+   "Florizarre",
+   "Regieleki",
+   "vitesse",
+   "soleil",
+   "set",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "IKHVv_0p0Io",
+  "channel": "JoeUX9",
+  "kind": "counter",
+  "title": "Tyranocif et Minotaupe contre les nouveautés",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 3 déc. 2026 (semaine 1 du règlement), équipe sable",
+  "steps": [
+   "Poser le sable avec Tyranocif, en Méga ou avec Veste de Combat ou Bandeau Choix",
+   "Utiliser la vitesse de Minotaupe sous le sable",
+   "Viser Heatran, Gromago, Terrakium et Regidrago",
+   "Surveiller Terrakium, qui menace aussi Tyranocif"
+  ],
+  "fr": "Minotaupe a de bonnes cibles parmi les Pokémon les plus joués. Il dépend toutefois du sable, donc protège ta météo.",
+  "en": "Sand Excadrill targets Heatran, Gholdengo, Terrakion and Regidrago well, but it needs Tyranitar's sand to stay up.",
+  "tags": [
+   "Tyranocif",
+   "Minotaupe",
+   "Heatran",
+   "Gromago",
+   "Regidrago",
+   "sable",
+   "contre",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "khUnxgl1omA",
+  "channel": "Play Pokemon",
+  "kind": "tip",
+  "title": "Latios et Latias : préférer la forme de base",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo publiée le 16 déc. 2026 mais enregistrée au tout début du règlement, avis partagé par plusieurs analyses de décembre, mais pas toutes",
+  "steps": [],
+  "fr": "La méga ne donne aucune Vitesse : les deux restent à 110 de base. La forme normale peut porter Orbe Vie, Lunettes Choix ou Mouchoir Choix et laisse la place de méga à un autre Pokémon.",
+  "en": "Mega Latios and Latias stay at base 110 Speed, so the base forms are usually better: they hold items and free the Mega slot.",
+  "tags": [
+   "Latios",
+   "Latias",
+   "méga",
+   "objet",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "b8X9M3k0Z4I",
+  "channel": "LyricSum",
+  "kind": "tip",
+  "title": "Regigigas : les façons de retirer Début Calme",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 2 déc. 2026 (jour de sortie, analyse avant essais), stratégie jugée gadget par la plupart des analyses de décembre",
+  "steps": [],
+  "fr": "Regigigas n'est jouable que si un allié change son talent : Rayon Simple, Échange, Ten-Danse, ou Décalquage de Tag-Tag, qui copie le talent d'un adversaire. Prévois un plan sans lui, car il faut un tour et un allié précis.",
+  "en": "Regigigas needs an ally to remove Slow Start: Simple Beam, Skill Swap, Entrainment or Grafaiai's Doodle.",
+  "tags": [
+   "Regigigas",
+   "Début Calme",
+   "Échange",
+   "Tag-Tag",
+   "équipe",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ }
+]

@@ -1,0 +1,1318 @@
+[
+ {
+  "video": "hu35tLuEerI",
+  "channel": "IanVGC_Live",
+  "kind": "build",
+  "title": "Équipe Momartik, Regieleki, Heatran avec Regidrago et Farfurex",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 9 déc. 2026 (semaine 2 du règlement), noyau jugé le plus fort cette semaine-là, partiel : points, natures et plusieurs attaques non cités ; le duo Regieleki et Momartik a eu des résultats plus irréguliers ensuite",
+  "steps": [
+   "Méga-Momartik : Voile Aurore, Blizzard, Ball'Ombre",
+   "Regieleki : contrôle de vitesse et attaques Électrik",
+   "Heatran Restes : Canicule, Luminocanon, Telluriforce, Abri",
+   "Gorythmic Veste de Combat : Bluff, Gliss'Herbe, Martobois, Cavalerie Lourde",
+   "Regidrago Orbe Vie : Draco-Énergie, Telluriforce, Abri",
+   "Farfurex Graine Herbe, Délestage : Griffes Funestes, Close Combat, Bluff, Abri"
+  ],
+  "fr": "Le noyau réunit vitesse, neige, champ et Bluff. Regidrago et Farfurex ajoutent un mode très offensif. L'Orbe Vie laisse Regidrago changer d'attaque et se protéger quand une Fée entre.",
+  "en": "Froslass, Regieleki, Heatran and Rillaboom core rounded out with Life Orb Regidrago and Grassy Seed Sneasler for a hyper offensive mode.",
+  "tags": [
+   "Méga-Momartik",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles",
+   "équipe",
+   "Regieleki",
+   "Heatran",
+   "Regidrago",
+   "Farfurex"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "hu35tLuEerI",
+  "channel": "IanVGC_Live",
+  "kind": "counter",
+  "title": "Battre l'ouverture Farfaduvet et Regidrago avec Gorythmic et Farfurex",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 9 déc. 2026 (semaine 2 du règlement), face au duo Vent Arrière et Draco-Énergie",
+  "steps": [
+   "Ouvrir avec Gorythmic et Farfurex Graine Herbe",
+   "Le champ active la graine et Délestage : Farfurex reste plus rapide que Regidrago, même sous Vent Arrière",
+   "Tour 1 : Griffes Funestes sur Regidrago, environ 40 à 50 %",
+   "Tour 2 : Close Combat pour finir"
+  ],
+  "fr": "Ne lance pas Close Combat au premier tour : la baisse de défenses expose Farfurex à un K.O. par Draco-Énergie.",
+  "en": "Lead Rillaboom and Grassy Seed Sneasler: Dire Claw Regidrago first, then Close Combat. Close Combat on turn one leaves Sneasler open to Dragon Energy.",
+  "tags": [
+   "Regidrago",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles",
+   "contre",
+   "Farfaduvet",
+   "Farfurex",
+   "Gorythmic"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "hu35tLuEerI",
+  "channel": "IanVGC_Live",
+  "kind": "plan",
+  "title": "Choisir l'ouverture avec Momartik et Regieleki",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 9 déc. 2026 (semaine 2 du règlement), équipe Momartik, Regieleki, Heatran, Gorythmic, Regidrago, Farfurex",
+  "steps": [
+   "Gorythmic et Momartik : Bluff pendant que Momartik pose Voile Aurore",
+   "Regieleki et Momartik : attaques Électrik et Glace ensemble, très peu de Pokémon résistent aux deux",
+   "Gorythmic et Farfurex : contre Farfaduvet et Regidrago",
+   "Garder Heatran contre Dracaufeu et les types Feu"
+  ],
+  "fr": "La combinaison Électrik et Glace force peu de bons changements. Heatran couvre la faiblesse au Feu du reste du noyau, et Momartik ou Gorythmic entrent sur les attaques qui le gênent.",
+  "en": "Lead Rillaboom plus Froslass for Fake Out and Aurora Veil, Regieleki plus Froslass for Electric-Ice coverage, or Rillaboom plus Sneasler into Whimsicott-Regidrago.",
+  "tags": [
+   "Méga-Momartik",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles",
+   "ouverture",
+   "Regieleki",
+   "Gorythmic"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "hu35tLuEerI",
+  "channel": "IanVGC_Live",
+  "kind": "tip",
+  "title": "Heatran : Restes avec le Champ Herbu",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 9 déc. 2026 (semaine 2 du règlement), choix de l'objet à côté de Gorythmic",
+  "steps": [],
+  "fr": "Restes et Champ Herbu rendent environ 12 % des PV par tour, soit près d'un quart en deux tours si tu alternes avec Abri. Prends plutôt la Baie Jouca si tu crains une attaque Sol inattendue.",
+  "en": "Leftovers plus Grassy Terrain heal Heatran about 12% per turn, close to a quarter over a Protect cycle. Shuca Berry is safer against surprise Ground coverage.",
+  "tags": [
+   "Heatran",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles",
+   "Restes",
+   "Baie Jouca",
+   "Gorythmic"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "fF7dgoIEU94",
+  "channel": "JoeUX9",
+  "kind": "plan",
+  "title": "Oyacata, Tatsugiri, Raichu X et Floréclat",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 8 déc. 2026 (semaine 1 du règlement), noyau proposé en début de règlement, partiel : sets non détaillés",
+  "steps": [
+   "Tatsugiri tient le Mouchoir Choix",
+   "Ouvrir avec Raichu et Tatsugiri : Détrempage sur une cible, puis attaque Électrik de Raichu",
+   "Ou ouvrir avec Raichu et Floréclat : Bluff et Toupie Éclat ; les Pics Toxik se posent quand Floréclat reçoit un coup physique (Dépôt Toxique)",
+   "Repartir avec Change Éclair vers Oyacata, puis faire entrer Tatsugiri",
+   "Changer vers Raichu pour absorber une attaque Électrik visant Oyacata grâce à Paratonnerre, avant sa méga-évolution"
+  ],
+  "fr": "Raichu X remplace aussi le champ de Gorythmic. Les Pics Toxik et le premier K.O. préparent l'arrivée d'Oyacata depuis la réserve.",
+  "en": "Scarf Tatsugiri can Soak a target for Raichu X, while Glimmora uses Mortal Spin and sets Toxic Spikes through Toxic Debris before Dondozo comes in. Before Mega Evolving, Raichu's Lightning Rod also shields Dondozo.",
+  "tags": [
+   "Dondozo-Tatsugiri",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles",
+   "Oyacata",
+   "Raichu",
+   "Floréclat",
+   "plan"
+  ],
+  "level": "high",
+  "verif": "corrige"
+ },
+ {
+  "video": "fF7dgoIEU94",
+  "channel": "JoeUX9",
+  "kind": "plan",
+  "title": "Farfaduvet, Regidrago, Gromago et Dracaufeu",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 8 déc. 2026 (semaine 1 du règlement), noyau offensif spécial, début du règlement",
+  "steps": [
+   "Poser Vent Arrière avec Farfaduvet",
+   "Lancer Draco-Énergie et Ruée d'Or ensemble : une Fée qui entre sur Regidrago est punie par Gromago",
+   "Prévoir Telluriforce sur Regidrago et Sable Ardent sur Dracaufeu contre Heatran",
+   "Ajouter Farfurex et son Close Combat contre Heatran",
+   "Gorythmic est une bonne sixième option"
+  ],
+  "fr": "Regidrago et Gromago se couvrent : l'un frappe partout, l'autre bat les Fées. Le vrai point faible est Heatran, il faut donc au moins une réponse dédiée.",
+  "en": "Tailwind enables Dragon Energy with Make It Rain so Fairies cannot switch in. Cover Heatran with Earth Power, Scorching Sands or Sneasler.",
+  "tags": [
+   "Regidrago",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles",
+   "Gromago",
+   "Farfaduvet",
+   "Dracaufeu",
+   "plan"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "fF7dgoIEU94",
+  "channel": "JoeUX9",
+  "kind": "tip",
+  "title": "Scalpereur rapide avec Assurance à côté de Momartik ou Regieleki",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 8 déc. 2026 (semaine 1 du règlement), idée de set à tester, non éprouvée",
+  "steps": [],
+  "fr": "Blizzard ou Toile Élek touche d'abord la cible, puis Assurance de Scalpereur double de puissance. Toile Élek ralentit aussi l'adversaire pour laisser Scalpereur passer après elle mais avant lui.",
+  "en": "A fast Kingambit with Assurance over Kowtow Cleave gets doubled power after an ally's Blizzard or Electroweb hits first.",
+  "tags": [
+   "Méga-Momartik",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles",
+   "Scalpereur",
+   "Assurance",
+   "Regieleki"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "fF7dgoIEU94",
+  "channel": "JoeUX9",
+  "kind": "tip",
+  "title": "Sable : Tyranocif Veste de Combat et Séisme sur Minotaupe",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 8 déc. 2026 (semaine 1 du règlement), choix de sets en début de règlement",
+  "steps": [],
+  "fr": "Tyranocif Veste de Combat laisse la place de méga à un autre Pokémon. Sur Minotaupe, Séisme peut remplacer Éboulement si l'allié est de type Vol : la chance d'apeurer d'Éboulement est tombée à 20 % et Dracaufeu est attendu en baisse.",
+  "en": "Assault Vest Tyranitar frees the Mega slot on sand. Excadrill can run Earthquake over Rock Slide next to a Flying ally, since Rock Slide's flinch chance is now 20%.",
+  "tags": [
+   "Sable",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles",
+   "Tyranocif",
+   "Minotaupe",
+   "Veste de Combat"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "fF7dgoIEU94",
+  "channel": "JoeUX9",
+  "kind": "plan",
+  "title": "Florizarre et Dracaufeu pour ouvrir la voie à Registeel",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 8 déc. 2026 (semaine 1 du règlement), noyau expérimental selon la vidéo, partiel",
+  "steps": [
+   "Poser les écrans avec Angoliath",
+   "Utiliser Poudre Dodo de Florizarre et les attaques de Dracaufeu pour affaiblir l'équipe adverse",
+   "Mettre Sable Ardent sur Dracaufeu, indispensable contre Heatran",
+   "Jouer Florizarre Timide pour endormir un Regidrago Modeste avant qu'il agisse",
+   "Finir la partie avec Registeel",
+   "Carchacrok Mouchoir Choix peut compléter l'équipe"
+  ],
+  "fr": "Le soleil et le sommeil font les dégâts du début, les écrans protègent ensuite Registeel en fin de partie.",
+  "en": "Grimmsnarl screens, Venusaur Sleep Powder and Charizard soften teams for a Registeel endgame. Scorching Sands on Charizard is mandatory for Heatran.",
+  "tags": [
+   "Registeel",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles",
+   "Florizarre",
+   "Dracaufeu",
+   "Angoliath",
+   "soleil"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "fF7dgoIEU94",
+  "channel": "JoeUX9",
+  "kind": "plan",
+  "title": "Terrakium avec Gardevoir et Wimessir : deux menaces à l'aperçu",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 8 déc. 2026 (semaine 1 du règlement), équipe avec Farfaduvet, Terrakium Cœur Noble",
+  "steps": [
+   "Montrer à l'aperçu Farfaduvet et Terrakium, plus Gardevoir et Wimessir",
+   "Si l'adversaire ouvre avec Gorythmic contre Terrakium, préférer Gardevoir et Wimessir",
+   "S'il se prépare au Champ Psychique, ouvrir Farfaduvet et Terrakium",
+   "Combiner Close Combat et Vaste Pouvoir, ou Éboulement et Mégaphone",
+   "Regidrago complète bien l'équipe"
+  ],
+  "fr": "Les réponses aux deux duos sont différentes, ce qui rend le choix d'ouverture difficile pour l'adversaire. Les types Combat et Psy se complètent très bien.",
+  "en": "Whimsicott-Terrakion and Gardevoir-Indeedee demand different leads, creating a preview dilemma. Fighting and Psychic coverage pair very well.",
+  "tags": [
+   "Terrakium",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles",
+   "Gardevoir",
+   "Wimessir",
+   "Farfaduvet",
+   "aperçu"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "fF7dgoIEU94",
+  "channel": "JoeUX9",
+  "kind": "plan",
+  "title": "Oratoria, Raichu, Heatran et Gorythmic",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 8 déc. 2026 (semaine 1 du règlement), noyau équilibré, début du règlement",
+  "steps": [
+   "Oratoria bat Regidrago et Heatran",
+   "Heatran entre sur les attaques Plante et Poison qui visent Oratoria",
+   "Raichu protège Oratoria des attaques Électrik avec Paratonnerre",
+   "Gorythmic Orbe Vie retire Paragruel et soigne l'équipe avec son champ",
+   "Ajouter Farfurex ou Étouraptor contre Scalpereur"
+  ],
+  "fr": "Peu de faiblesses se chevauchent et le trio Feu, Eau, Plante est déjà là. Il manque surtout un type Combat pour Scalpereur.",
+  "en": "Primarina, Raichu, Heatran and Rillaboom cover each other's weaknesses. Add Sneasler or Staraptor for Kingambit.",
+  "tags": [
+   "Oratoria",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles",
+   "Raichu",
+   "Heatran",
+   "Gorythmic",
+   "équilibré"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "LJ4fIk9y1kw",
+  "channel": "JoeUX9",
+  "kind": "tip",
+  "title": "Méga-Florizarre, bien placé contre les Pokémon courants",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 16 déc. 2026 (semaine 3 du règlement), avis de la semaine du 16 décembre, sous-titres traduits",
+  "steps": [],
+  "fr": "Bombe Beurk vise Oratoria et Farfaduvet, Telluriforce vise Heatran, et ses attaques Plante visent Paragruel. Il tient aussi très bien face à Gorythmic et Raichu, d'où son retour possible.",
+  "en": "Mega Venusaur pressures much of the meta: Sludge Bomb for Primarina and Whimsicott, Earth Power for Heatran and Grass moves for Basculegion.",
+  "tags": [
+   "Méga-Florizarre",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles",
+   "Heatran",
+   "Oratoria",
+   "méta"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "LJ4fIk9y1kw",
+  "channel": "JoeUX9",
+  "kind": "tip",
+  "title": "Glaivodo : la Veste de Combat plutôt que la méga",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 16 déc. 2026 (semaine 3 du règlement), avis de la semaine du 16 décembre",
+  "steps": [],
+  "fr": "Glaivodo Veste de Combat est jugé nettement meilleur que Méga-Glaivodo. Il garde la place de méga pour Momartik, avec qui il fonctionne très bien.",
+  "en": "Assault Vest Baxcalibur is rated clearly better than its Mega, and it leaves the Mega slot to Froslass.",
+  "tags": [
+   "Glaivodo",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles",
+   "Veste de Combat",
+   "Méga-Momartik"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "xN6HpudMYg4",
+  "channel": "TheBattleRoom",
+  "kind": "build",
+  "title": "Méga-Heatran, Étouraptor et Farigiraf : deux modes de vitesse",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 4 déc. 2026 (semaine 1 du règlement), aussi vue à la 3e place d'un tournoi en ligne d'environ 150 joueurs, partiel : points affichés à l'écran",
+  "steps": [
+   "Heatran, 112 en Vitesse, méga au choix",
+   "Méga-Étouraptor : Vent Arrière",
+   "Farigiraf : Distorsion, Coup d'Main, Dissonance Psy",
+   "Oratoria Orbe Vie, 95 en Vitesse, avec Aqua-Jet",
+   "Gorythmic : Bluff et Champ Herbu",
+   "Regidrago à Vitesse maximale, surtout pour le mode Vent Arrière"
+  ],
+  "fr": "Les vitesses moyennes servent sous Vent Arrière comme sous Distorsion. Heatran devient plus lent en méga-évoluant, ce qui aide la Distorsion. Aqua-Jet d'Oratoria peut déclencher Sable Humide sur Méga-Heatran.",
+  "en": "Mega Heatran team with both Staraptor Tailwind and Farigiraf Trick Room. Primarina's Aqua Jet can trigger Water Compaction on its own Heatran.",
+  "tags": [
+   "Méga-Heatran",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles",
+   "équipe",
+   "Étouraptor",
+   "Farigiraf",
+   "Trick Room",
+   "Vent Arrière"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "xN6HpudMYg4",
+  "channel": "TheBattleRoom",
+  "kind": "build",
+  "title": "Méga-Nigirigon Machination et Méga-Floette Plénitude",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 4 déc. 2026 (semaine 1 du règlement), équipe à boosts, sans Oyacata, partiel : points affichés à l'écran",
+  "steps": [
+   "Nigirigon : Machination, surtout PV et Vitesse, Lavabo avant la méga",
+   "Floette : Vampibaiser, Éclat Magique, Plénitude, surtout résistante",
+   "Gromago : Machination, Ruée d'Or, Ball'Ombre, lent et résistant",
+   "Félinferno : Bluff, Boutefeu, Dernier Mot, Coup d'Main",
+   "Gorythmic : Bluff et Champ Herbu",
+   "Regieleki Mouchoir Choix : Tonnerre, Change Éclair, Toile Élek, Boule Élek"
+  ],
+  "fr": "Bluff, Intimidation et Toile Élek offrent le tour de boost. Choisis Floette si Regidrago est en face, car il détruit Nigirigon.",
+  "en": "Setup balance with Nasty Plot Mega Tatsugiri, Calm Mind Floette and Nasty Plot Gholdengo behind two Fake Out users. Prefer Floette into Regidrago.",
+  "tags": [
+   "Méga-Nigirigon",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles",
+   "équipe",
+   "Machination",
+   "Floette",
+   "Gromago",
+   "Regieleki"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "xN6HpudMYg4",
+  "channel": "TheBattleRoom",
+  "kind": "tip",
+  "title": "Regieleki Mouchoir Choix contre le Vent Arrière adverse",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 4 déc. 2026 (semaine 1 du règlement), set de l'équipe Nigirigon et Floette",
+  "steps": [],
+  "fr": "Avec le Mouchoir Choix, Regieleki monte à 345 en Vitesse et dépasse presque tout, même sous Vent Arrière adverse. Boule Élek profite de cet écart de vitesse contre les cibles lentes.",
+  "en": "Choice Scarf Regieleki reaches 345 Speed, outrunning almost everything in Tailwind, and boosts Electro Ball damage.",
+  "tags": [
+   "Regieleki",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles",
+   "Mouchoir Choix",
+   "Vent Arrière",
+   "Boule Élek"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "xN6HpudMYg4",
+  "channel": "TheBattleRoom",
+  "kind": "build",
+  "title": "Équipe Méga-Glaivodo, Regieleki et Nymphali",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 4 déc. 2026 (semaine 1 du règlement), équipe à une seule méga, montée à 1800 au classement, partiel : points affichés à l'écran",
+  "steps": [
+   "Méga-Glaivodo : Éclats Glace, Charge Glaive, Cavalerie Lourde",
+   "Regieleki Aimant, plutôt résistant : Tonnerre, Toile Élek, Grincement",
+   "Nymphali, PV et Défense : Mégaphone, Vive-Attaque, Bâillement",
+   "Heatran Baie Jouca : Canicule, Luminocanon, Telluriforce",
+   "Paragruel Ceinture Force, Jovial : Aquatacle, Hommage Posthume, Aqua-Jet, Abri",
+   "Gorythmic : Bluff et Champ Herbu"
+  ],
+  "fr": "Les types se couvrent très bien et presque tous menacent Heatran ou Regidrago. Paragruel Jovial dépasse les Regidrago Modeste.",
+  "en": "Solo Mega Baxcalibur team with Magnet Regieleki, Sylveon, Shuca Heatran, Jolly Sash Basculegion and Rillaboom.",
+  "tags": [
+   "Méga-Glaivodo",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles",
+   "équipe",
+   "Regieleki",
+   "Nymphali",
+   "Heatran",
+   "Paragruel"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "xN6HpudMYg4",
+  "channel": "TheBattleRoom",
+  "kind": "tip",
+  "title": "Grincement de Regieleki pour les attaquants physiques",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 4 déc. 2026 (semaine 1 du règlement), à côté de Glaivodo ou Paragruel",
+  "steps": [],
+  "fr": "Grincement baisse la Défense de la cible de deux crans. Regieleki agit avant son allié, puis Charge Glaive ou Hommage Posthume peut mettre K.O. même un Pokémon résistant.",
+  "en": "Regieleki's Screech drops Defense by two stages, letting an ally's Glaive Rush or Last Respects break bulky targets.",
+  "tags": [
+   "Regieleki",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles",
+   "Grincement",
+   "Glaivodo",
+   "Paragruel"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "xN6HpudMYg4",
+  "channel": "TheBattleRoom",
+  "kind": "build",
+  "title": "Regidrago, Gromago et Farfaduvet avec double Bluff",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 4 déc. 2026 (semaine 1 du règlement), noyau jugé parmi les plus forts du premier jour, partiel : certaines attaques et points affichés à l'écran",
+  "steps": [
+   "Regidrago Orbe Vie, Vitesse maximale : Draco-Énergie",
+   "Farfaduvet : Vent Arrière, Encore, Pouvoir Lunaire",
+   "Gromago, Vitesse maximale : Machination",
+   "Méga-Raichu, 23 points en Vitesse : Bluff et paralysie",
+   "Félinferno : Bluff, Boutefeu, Dernier Mot, Coup d'Main",
+   "Paragruel Mouchoir Choix, Rigide : Hommage Posthume"
+  ],
+  "fr": "Tu peux ouvrir Farfaduvet et Regidrago pour frapper tout de suite, ou jouer les deux Bluff pour booster Gromago. L'Orbe Vie permet à Regidrago de mettre Momartik K.O. en un coup.",
+  "en": "Whimsicott, Life Orb Regidrago and Nasty Plot Gholdengo with Raichu, Incineroar and Scarf Basculegion. Play fast Tailwind or a Fake Out setup route.",
+  "tags": [
+   "Regidrago",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles",
+   "équipe",
+   "Gromago",
+   "Farfaduvet",
+   "Raichu",
+   "Félinferno"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "xN6HpudMYg4",
+  "channel": "TheBattleRoom",
+  "kind": "reflex",
+  "title": "Pas de Coup d'Main sur Gromago",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 4 déc. 2026 (semaine 1 du règlement), Félinferno à côté de Gromago",
+  "steps": [],
+  "fr": "Quand Gromago est sur le terrain, vise un autre plan que Coup d'Main : son talent bloque aussi l'aide de ses alliés. Garde cette attaque pour Paragruel ou Regidrago.",
+  "en": "Gholdengo's ability also blocks an ally's Helping Hand, so save it for Basculegion or Regidrago.",
+  "tags": [
+   "Gromago",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles",
+   "Coup d'Main",
+   "Félinferno"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "xN6HpudMYg4",
+  "channel": "TheBattleRoom",
+  "kind": "build",
+  "title": "Momartik, Regieleki et Heatran avec Carchacrok et Oratoria",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 4 déc. 2026 (semaine 1 du règlement), partiel : points surtout affichés à l'écran",
+  "steps": [
+   "Méga-Momartik : Blizzard, Ball'Ombre, Voile Aurore, Abri",
+   "Regieleki Ceinture Force, Timide, Vitesse maximale : Tonnerre, Change Éclair, Toile Élek",
+   "Heatran Baie Jouca, 121 en Vitesse",
+   "Gorythmic Veste de Combat, 14 points en Vitesse, avec Demi-Tour",
+   "Carchacrok : Trépignement, Draco-Griffe, Séisme",
+   "Oratoria : Plénitude"
+  ],
+  "fr": "Carchacrok répond aux Heatran adverses, qui gênent Momartik. Oratoria profite du Voile Aurore et du Champ Herbu pour se booster, et bat Regidrago.",
+  "en": "Froslass, Sash Regieleki, Shuca Heatran and U-turn Rillaboom with Garchomp for opposing Heatran and Calm Mind Primarina.",
+  "tags": [
+   "Méga-Momartik",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles",
+   "équipe",
+   "Regieleki",
+   "Heatran",
+   "Carchacrok",
+   "Oratoria"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "xN6HpudMYg4",
+  "channel": "TheBattleRoom",
+  "kind": "tip",
+  "title": "Lire la vitesse adverse avec Gorythmic et Heatran",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 4 déc. 2026 (semaine 1 du règlement), Heatran réglé à 121 en Vitesse, un peu plus rapide que ton Gorythmic",
+  "steps": [],
+  "fr": "Règle Heatran juste au-dessus de ton Gorythmic. Si Gorythmic agit avant son équivalent adverse, tu sais que Heatran peut l'attaquer en premier sans craindre Cavalerie Lourde.",
+  "en": "Set Heatran slightly faster than your own Rillaboom: if your Rillaboom outspeeds theirs, Heatran will too.",
+  "tags": [
+   "Heatran",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles",
+   "Gorythmic",
+   "vitesse"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "xN6HpudMYg4",
+  "channel": "TheBattleRoom",
+  "kind": "build",
+  "title": "Latias, Registeel et Farfurex Graine Herbe",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 4 déc. 2026 (semaine 1 du règlement), équipe ayant atteint le rang Master Ball, partiel : points affichés à l'écran",
+  "steps": [
+   "Registeel Restes : Mur de Fer, Big Splash, Tacle Lourd, avec des points en Attaque contre Floette et Nymphali",
+   "Méga-Latias : Ball'Brume, Draco-Météore, Vent Arrière",
+   "Farfurex Graine Herbe : Close Combat, Tomberoche",
+   "Heatran, 121 en Vitesse",
+   "Gorythmic Veste de Combat : Bluff",
+   "Oratoria : Mégaphone, Pouvoir Lunaire, Buée Noire"
+  ],
+  "fr": "Bluff offre le tour de Mur de Fer et Ball'Brume peut baisser l'Attaque Spéciale adverse. Latias et Heatran entrent chacun sur les attaques qui menacent l'autre. Buée Noire répond à Oyacata.",
+  "en": "Mist Ball Latias supports Iron Defense Registeel, with Grassy Seed Sneasler, Heatran, Assault Vest Rillaboom and Haze Primarina.",
+  "tags": [
+   "Méga-Latias",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles",
+   "équipe",
+   "Registeel",
+   "Farfurex",
+   "Heatran",
+   "Oratoria"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "xN6HpudMYg4",
+  "channel": "TheBattleRoom",
+  "kind": "build",
+  "title": "Cobaltium Graine Herbe et Méga-Ectoplasma",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 4 déc. 2026 (semaine 1 du règlement), équipe piège sans Requiem obligatoire, partiel : points surtout affichés à l'écran",
+  "steps": [
+   "Cobaltium Graine Herbe, Défense maximale, 134 en Vitesse : Mur de Fer, Big Splash",
+   "Méga-Ectoplasma : Bombe Beurk, Entrave",
+   "Gorythmic sans Veste de Combat : Bluff, Demi-Tour",
+   "Latias Baie Fraigo, PV et Vitesse : Vent Arrière",
+   "Feunard d'Alola Mouchoir Choix, Vitesse et Attaque Spéciale maximales : Blizzard",
+   "Heatran"
+  ],
+  "fr": "À 134, Cobaltium dépasse la plupart des Heatran et les Regidrago Modeste (132), pas les Regidrago Timide. La Baie Fraigo laisse Latias poser Vent Arrière devant Regidrago.",
+  "en": "Grassy Seed Cobalion with STAB Body Press, Mega Gengar, Scarf Alolan Ninetales and Haban Berry Tailwind Latias.",
+  "tags": [
+   "Cobaltium",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles",
+   "équipe",
+   "Méga-Ectoplasma",
+   "Latias",
+   "Feunard d'Alola"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "xN6HpudMYg4",
+  "channel": "TheBattleRoom",
+  "kind": "plan",
+  "title": "Piéger Félinferno et Scalpereur pour Cobaltium",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 4 déc. 2026 (semaine 1 du règlement), équipe Cobaltium et Méga-Ectoplasma",
+  "steps": [
+   "Ouvrir avec Ectoplasma et Gorythmic",
+   "Méga-évoluer Ectoplasma pour empêcher les changements",
+   "Jouer Demi-Tour avec Gorythmic et faire entrer Cobaltium",
+   "Frapper avec Big Splash le Félinferno ou le Scalpereur bloqué",
+   "Contre Regidrago piégé, faire entrer Latias ou Feunard d'Alola"
+  ],
+  "fr": "Ectoplasma craint surtout Félinferno et Scalpereur. Cobaltium les bat, et Marque Ombre les empêche de fuir.",
+  "en": "Lead Mega Gengar and Rillaboom, then U-turn into Cobalion so trapped Incineroar or Kingambit take Body Press.",
+  "tags": [
+   "Cobaltium",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles",
+   "Méga-Ectoplasma",
+   "Marque Ombre",
+   "plan"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "xN6HpudMYg4",
+  "channel": "TheBattleRoom",
+  "kind": "build",
+  "title": "Oyacata, Terrakium et Farfaduvet : trois duos",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 4 déc. 2026 (semaine 1 du règlement), équipe à trois modes, partiel",
+  "steps": [
+   "Oyacata, Attaque et Vitesse maximales : Aquatacle, Séisme, Plat du Jour",
+   "Tatsugiri jaune : Plat du Jour donne un boost de Vitesse, méga possible",
+   "Farfaduvet : Baston, Vent Arrière, Pouvoir Lunaire",
+   "Terrakium Orbe Vie, Vitesse et Attaque maximales, avec Direct Toxik",
+   "Gromago Lunettes Choix : Ruée d'Or, Luminocanon",
+   "Méga-Dracaufeu : Canicule sous Vent Arrière"
+  ],
+  "fr": "Baston frappe quatre fois et donne quatre boosts d'Attaque à Terrakium. Affaiblis avec Oyacata, puis finis avec Gromago sous Vent Arrière, ou fais l'inverse.",
+  "en": "Dondozo-Tatsugiri, Beat Up Whimsicott-Terrakion and Specs Gholdengo or Charizard in Tailwind: soften with one duo and clean with another.",
+  "tags": [
+   "Dondozo-Tatsugiri",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles",
+   "équipe",
+   "Oyacata",
+   "Terrakium",
+   "Farfaduvet",
+   "Gromago"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "xN6HpudMYg4",
+  "channel": "TheBattleRoom",
+  "kind": "build",
+  "title": "Mangriff, Méga-Dracolosse et Méga-Goupelin",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 4 déc. 2026 (semaine 1 du règlement), équipe autour de Bluff et Vent Arrière, partiel : points affichés à l'écran",
+  "steps": [
+   "Mangriff Orbe Toxique, 156 en Vitesse : Bluff",
+   "Méga-Dracolosse : Vent Arrière, protégé par Multiécaille",
+   "Méga-Goupelin : Machination, Canicule",
+   "Carchacrok Mouchoir Choix : Séisme, Draco-Griffe",
+   "Scalpereur Veste de Combat",
+   "Paragruel Baie Sitrus en fin de partie"
+  ],
+  "fr": "Ouvre Mangriff avec Dracolosse pour Bluff et Vent Arrière, ou avec Goupelin pour Bluff et Machination. L'Orbe Toxique s'active pendant ce premier tour.",
+  "en": "Zangoose uses Fake Out while its Toxic Orb activates and Dragonite sets Tailwind or Delphox uses Nasty Plot.",
+  "tags": [
+   "Mangriff",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles",
+   "équipe",
+   "Dracolosse",
+   "Goupelin",
+   "Vent Arrière"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "xN6HpudMYg4",
+  "channel": "TheBattleRoom",
+  "kind": "build",
+  "title": "Regigigas et Méga-Staross spécial, avec Théffroyable",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 4 déc. 2026 (semaine 1 du règlement), combo amusant, jugé peu fiable par la vidéo, partiel",
+  "steps": [
+   "Méga-Staross spécial : Échange, Psyko, Ébullition",
+   "Regigigas Restes : Damoclès, Sabotage, Vampi-Poing",
+   "Théffroyable : Fontaine de Vie, Poudre Fureur, Distorsion",
+   "Angoliath : Bluff, Dernier Mot, Mur Lumière",
+   "Pondralugon Veste de Combat : Draco-Choc, Luminocanon, Aboiement, Aurasphère",
+   "Lanssorien Orbe Vie : Draco-Flèches, Hantise, Psycho-Croc"
+  ],
+  "fr": "Le set spécial reste utile après Échange, car Staross récupère Début Calme, qui divise par deux l'Attaque et la Vitesse, mais pas l'Attaque Spéciale. Théffroyable redirige puis soigne Regigigas.",
+  "en": "Special Mega Starmie stays useful after taking Slow Start through Skill Swap, while Sinistcha redirects and heals Regigigas.",
+  "tags": [
+   "Regigigas",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles",
+   "équipe",
+   "Staross",
+   "Théffroyable",
+   "Angoliath"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "wXPkWs7kBTI",
+  "channel": "PokeGiuseppe",
+  "kind": "reflex",
+  "title": "Encore de Farfaduvet échoue sur les types Ténèbres",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 2 déc. 2026 (semaine 1 du règlement), Farfaduvet Farceur face à Félinferno",
+  "steps": [],
+  "fr": "Quand Félinferno ou Scalpereur est en face, ne compte pas sur Encore : les types Ténèbres ignorent les attaques de statut rendues prioritaires par Farceur. Vise plutôt son partenaire, par exemple un Raichu qui vient de jouer Bluff.",
+  "en": "Prankster Encore fails against Dark types such as Incineroar. Target the partner instead, for example a Raichu that just used Fake Out.",
+  "tags": [
+   "Farfaduvet",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles",
+   "Encore",
+   "Farceur",
+   "Félinferno"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "zMjDWlzoq-g",
+  "channel": "BlindJon",
+  "kind": "build",
+  "title": "Regigigas et Tag-Tag Décalquage",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 20 déc. 2026 (semaine 3 du règlement), partiel : objets, points et natures surtout affichés à l'écran",
+  "steps": [
+   "Regigigas : Presse, Vampi-Poing, Abri",
+   "Tag-Tag, Farceur : Décalquage, Coup d'Main",
+   "Angoliath, Farceur : Protection, Mur Lumière, Dernier Mot",
+   "Félinferno : Bluff, Boutefeu, Dernier Mot",
+   "Farfurex Ceinture Force : Bluff, Close Combat, Coaching",
+   "Méga-Staross : Échange, Interversion"
+  ],
+  "fr": "Décalquage copie le talent d'un adversaire sur Tag-Tag et son allié, ce qui supprime Début Calme. Méga-Staross sert de second plan si aucun talent adverse n'est utile.",
+  "en": "Grafaiai's priority Doodle replaces Regigigas's Slow Start with a copied ability; Mega Starmie's Skill Swap is the backup plan.",
+  "tags": [
+   "Regigigas",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles",
+   "équipe",
+   "Tag-Tag",
+   "Décalquage",
+   "Staross",
+   "Angoliath"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "zMjDWlzoq-g",
+  "channel": "BlindJon",
+  "kind": "plan",
+  "title": "Libérer Regigigas avec Décalquage",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 20 déc. 2026 (semaine 3 du règlement), équipe Regigigas et Tag-Tag",
+  "steps": [
+   "À l'aperçu, repérer les talents utiles et les lanceurs de Bluff",
+   "Sans Bluff ni type Ténèbres en face, ouvrir avec Regigigas et Tag-Tag",
+   "Sinon, ouvrir avec Angoliath et Félinferno : écrans, Bluff, puis Dernier Mot pour faire entrer le duo",
+   "Lancer Décalquage sur l'adversaire au bon talent",
+   "Frapper avec Presse et se soigner avec Vampi-Poing",
+   "Recopier un autre talent plus tard si la situation change"
+  ],
+  "fr": "N'importe quel talent vaut mieux que Début Calme. Copier d'abord Farceur sur Farfaduvet garde la priorité de Tag-Tag pour un second Décalquage.",
+  "en": "Lead Regigigas and Grafaiai when there is no Fake Out or Dark type; otherwise pivot in behind screens and Parting Shot, then Doodle.",
+  "tags": [
+   "Regigigas",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles",
+   "Tag-Tag",
+   "Décalquage",
+   "plan"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "zMjDWlzoq-g",
+  "channel": "BlindJon",
+  "kind": "tip",
+  "title": "Quels talents copier avec Décalquage",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 20 déc. 2026 (semaine 3 du règlement), exemples vus en combat, Tag-Tag à côté de Regigigas",
+  "steps": [],
+  "fr": "Torche rend Regigigas insensible au Feu de Heatran et Dracaufeu. Lévitation l'immunise au Séisme de Libégon. Protéen le fait passer Combat avec Vampi-Poing. Soin Poison ne sert à rien sans moyen de s'empoisonner.",
+  "en": "Good Doodle targets for Regigigas include Flash Fire, Levitate and Protean. Poison Heal is wasted without a way to get poisoned.",
+  "tags": [
+   "Regigigas",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles",
+   "Décalquage",
+   "Torche",
+   "Lévitation",
+   "Heatran"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "zMjDWlzoq-g",
+  "channel": "BlindJon",
+  "kind": "counter",
+  "title": "Freiner Regigigas et Tag-Tag",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 20 déc. 2026 (semaine 3 du règlement), faiblesses vues dans les combats de l'équipe",
+  "steps": [
+   "Ouvrir avec deux types Ténèbres, comme Félinferno et Miascarade : Décalquage prioritaire échoue sur eux",
+   "Mettre la pression sur Tag-Tag, qui n'a pas d'attaque offensive dans ce set",
+   "Garder Scorvol : il se soigne avec Soin Poison et gagne des tours avec Abri",
+   "Frapper Regigigas avec Détricanon, qui peut aussi l'empoisonner en fin de partie"
+  ],
+  "fr": "Sans Décalquage, Regigigas reste bloqué avec Début Calme. En duel final, Scorvol a gagné en alternant Abri et attaque.",
+  "en": "Dark types block Prankster Doodle, and Gliscor can outlast Regigigas with Poison Heal and Protect.",
+  "tags": [
+   "Regigigas",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles",
+   "contre",
+   "Tag-Tag",
+   "Scorvol",
+   "Félinferno"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "-LLC_sn0ToQ",
+  "channel": "IanVGC_Live",
+  "kind": "build",
+  "title": "Méga-Métalosse, Méga-Dracaufeu Y et Regidrago",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 16 déc. 2026 (semaine 3 du règlement), deux tournois gagnés dans la semaine selon la vidéo, partiel : points détaillés à l'écran",
+  "steps": [
+   "Méga-Métalosse, 157 en Vitesse : Psycho-Croc, Trépignement, Métalliroue",
+   "Méga-Dracaufeu Y, 13 points en Vitesse : Sable Ardent, le reste en Attaque Spéciale, PV et Défense",
+   "Regidrago Orbe Vie : Draco-Énergie, Telluriforce, Draco-Météore",
+   "Farfaduvet : Vent Arrière",
+   "Wimessir Casque Brut, défensif physique : Champ Psychique, Coup d'Main",
+   "Farfurex Graine Psychique : Close Combat, Griffes Funestes, Tomberoche"
+  ],
+  "fr": "Métalosse et Dracaufeu éliminent les Fées et les types Acier qui gênent Regidrago. Amène en général une seule des deux mégas. Psycho-Croc casse aussi Voile Aurore.",
+  "en": "Hyper offense with Mega Metagross or Mega Charizard Y clearing Fairies and Steels for Life Orb Regidrago, plus Whimsicott, Indeedee and Psychic Seed Sneasler.",
+  "tags": [
+   "Méga-Métalosse",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles",
+   "équipe",
+   "Regidrago",
+   "Dracaufeu",
+   "Wimessir",
+   "Farfurex"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "-LLC_sn0ToQ",
+  "channel": "IanVGC_Live",
+  "kind": "plan",
+  "title": "Garder Regidrago pour le milieu ou la fin de partie",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 16 déc. 2026 (semaine 3 du règlement), équipe Métalosse, Dracaufeu, Regidrago et Farfaduvet",
+  "steps": [
+   "Ne pas ouvrir avec Farfaduvet et Regidrago si l'adversaire y est préparé",
+   "Ouvrir avec Farfaduvet et une méga, ou Wimessir et Farfurex",
+   "Éliminer ou affaiblir les Fées et les types Acier : Floette, Oratoria, Heatran",
+   "Faire entrer Regidrago, remettre Vent Arrière et lancer Draco-Énergie"
+  ],
+  "fr": "Tout le monde prépare une réponse à l'ouverture évidente. En la retardant, tu retires d'abord ces réponses et Regidrago finit la partie.",
+  "en": "Do not lead the expected Whimsicott-Regidrago. Remove Fairies and Steels first, then bring Regidrago in for a Tailwind Dragon Energy finish.",
+  "tags": [
+   "Regidrago",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles",
+   "plan",
+   "Farfaduvet",
+   "Méga-Métalosse"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "-LLC_sn0ToQ",
+  "channel": "IanVGC_Live",
+  "kind": "counter",
+  "title": "Métalosse contre les équipes Distorsion",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 16 déc. 2026 (semaine 3 du règlement), équipe Métalosse avec Wimessir",
+  "steps": [
+   "Ouvrir avec Wimessir et Métalosse : le Champ Psychique bloque Bluff",
+   "Garder Métalosse sous sa forme de base au début : Corps Sain ignore Intimidation, puis méga-évoluer au moment d'attaquer",
+   "Coup d'Main de Wimessir et Métalliroue sur Farigiraf : environ 108 à 128 % sur un set très défensif",
+   "Autre option : Coup d'Main et Draco-Météore de Regidrago",
+   "En secours : Distorsion et Possessif sur Wimessir"
+  ],
+  "fr": "Métalliroue a 130 de puissance mais échoue sans champ et le détruit ensuite. Le champ de Wimessir ou celui d'un Gorythmic adverse suffit à l'activer.",
+  "en": "Indeedee blocks Fake Out and boosts Metagross with Helping Hand; Steel Roller, which needs terrain, from Mega Metagross then KOs even bulky Farigiraf (about 108-128%).",
+  "tags": [
+   "Trick Room",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles",
+   "contre",
+   "Méga-Métalosse",
+   "Métalliroue",
+   "Wimessir"
+  ],
+  "level": "high",
+  "verif": "corrige"
+ },
+ {
+  "video": "-LLC_sn0ToQ",
+  "channel": "IanVGC_Live",
+  "kind": "tip",
+  "title": "Paliers de vitesse de Dracaufeu Y : 13 ou 19 points",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 16 déc. 2026 (semaine 3 du règlement), face à Regidrago et Regieleki",
+  "steps": [],
+  "fr": "Avec 13 points, Dracaufeu atteint 133 et dépasse Regidrago Modeste, à 132. Avec 19 points, il atteint 139, soit 278 sous Vent Arrière, juste devant un Regieleki Timide.",
+  "en": "13 Speed points give Charizard 133, above Modest Regidrago's 132. 19 points give 139, or 278 in Tailwind, just ahead of Timid Regieleki.",
+  "tags": [
+   "Dracaufeu",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles",
+   "vitesse",
+   "Regidrago",
+   "Regieleki"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "3MKjXDjg-yQ",
+  "channel": "Maven",
+  "kind": "build",
+  "title": "Équipe Vent Arrière Méga-Scarhino et Flambusard",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 19 déc. 2026 (semaine 3 du règlement), équipe anti-Regieleki, partiel",
+  "steps": [
+   "Méga-Scarhino Jovial, Attaque et Vitesse maximales : Dard-Nuée, Boule Roc, Close Combat, Abri",
+   "Flambusard Bec Pointu : Vent Arrière, Prévention, Double Volée, Boutefeu",
+   "Méga-Kangourex Rigide, 19 points en Vitesse : Damoclès, Vampi-Poing, Mâchouille",
+   "Nymphali Lunettes Choix, Modeste : Mégaphone, Ultralaser",
+   "Heatran Orbe Vie, Modeste : Canicule, Luminocanon, Telluriforce, Vortex Magma",
+   "Paragruel Bandeau Choix, Rigide : Hommage Posthume, Aquatacle"
+  ],
+  "fr": "Flambusard pose Vent Arrière, puis les autres frappent en premier. Kangourex sort surtout contre les Fées comme Floette et Nymphali, que Scarhino touche mal.",
+  "en": "Tailwind offense with Skill Link Mega Heracross, Talonflame, Mega Kangaskhan, Specs Sylveon, Life Orb Heatran and Choice Band Basculegion.",
+  "tags": [
+   "Méga-Scarhino",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles",
+   "équipe",
+   "Flambusard",
+   "Kangourex",
+   "Nymphali",
+   "Vent Arrière"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "3MKjXDjg-yQ",
+  "channel": "Maven",
+  "kind": "counter",
+  "title": "Mettre K.O. Regieleki Ceinture Force avec Méga-Scarhino",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 19 déc. 2026 (semaine 3 du règlement), Regieleki Timide atteint 277 en Vitesse",
+  "steps": [
+   "Poser Vent Arrière avec Flambusard grâce à Ailes Bourrasque",
+   "Méga-évoluer Scarhino Jovial : il atteint 278 sous Vent Arrière",
+   "Lancer Dard-Nuée : Multi-Coups garantit cinq coups et casse la Ceinture Force",
+   "Autre option : Méga-Kangourex, qui frappe deux fois avec Amour Filial",
+   "Se méfier de Regieleki avec Farfaduvet ou un lanceur de Bluff"
+  ],
+  "fr": "L'attaque à plusieurs coups contourne la Ceinture Force. Sans Vent Arrière, ou si l'adversaire pose aussi le sien, le plan devient bien plus risqué.",
+  "en": "Jolly Mega Heracross hits 278 Speed in Tailwind, one point above Timid Regieleki, and Skill Link Pin Missile breaks through Focus Sash.",
+  "tags": [
+   "Regieleki",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles",
+   "contre",
+   "Méga-Scarhino",
+   "Flambusard",
+   "Dard-Nuée"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "3MKjXDjg-yQ",
+  "channel": "Maven",
+  "kind": "reflex",
+  "title": "Prévention de Flambusard contre Bluff et les priorités",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 19 déc. 2026 (semaine 3 du règlement), Flambusard à côté d'un attaquant important",
+  "steps": [],
+  "fr": "Quand l'adversaire a un Bluff ou un Gorythmic prêt à jouer Gliss'Herbe, lance Prévention avec Flambusard et attaque avec son allié. L'effet protège les deux Pokémon et surprend souvent.",
+  "en": "Use Talonflame's Quick Guard when Fake Out or Grassy Glide is likely, letting its partner attack freely.",
+  "tags": [
+   "Flambusard",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles",
+   "Prévention",
+   "Bluff",
+   "Gorythmic"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "3MKjXDjg-yQ",
+  "channel": "Maven",
+  "kind": "tip",
+  "title": "Kangourex : Poing Glace plutôt que Mâchouille",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 19 déc. 2026 (semaine 3 du règlement), bilan de l'équipe Méga-Scarhino",
+  "steps": [],
+  "fr": "Les Fées méga jouent souvent avec un Dragon. Poing Glace toucherait Carchacrok, que Kangourex veut battre vite à cause de Peau Dure. Les Spectres comme Gromago sont déjà gérés par Heatran et Paragruel.",
+  "en": "Ice Punch is suggested over Crunch on Mega Kangaskhan to hit the Dragons, notably Garchomp, that accompany Fairy Megas.",
+  "tags": [
+   "Méga-Kangourex",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles",
+   "Poing Glace",
+   "Carchacrok"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "3MKjXDjg-yQ",
+  "channel": "Maven",
+  "kind": "counter",
+  "title": "Éliminer Qwilpik avant Lilliput et Flamenroule",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 19 déc. 2026 (semaine 3 du règlement), Flamenroule copie les boosts de son allié en entrant",
+  "steps": [
+   "À l'aperçu, repérer Qwilpik et Flamenroule",
+   "Viser Qwilpik dès son arrivée, avant qu'il accumule Lilliput",
+   "Bloquer une éventuelle Distorsion en mettant K.O. son lanceur au premier tour",
+   "Garder Paragruel pour Flamenroule"
+  ],
+  "fr": "Sans boost à copier, Flamenroule redevient un attaquant ordinaire. Aquatacle de Paragruel Bandeau Choix a mis Qwilpik K.O. en un coup dans le combat.",
+  "en": "Knock out Overqwil before it stacks Minimize, or Costar Flamigo will copy the boosts.",
+  "tags": [
+   "Flamenroule",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles",
+   "contre",
+   "Qwilpik",
+   "Paragruel"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "FlPv-XEXfgU",
+  "channel": "Len_VGC",
+  "kind": "build",
+  "title": "Équipe gagnante Regieleki Modeste et Carchacrok Mouchoir Choix",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 4 déc. 2026 (semaine 1 du règlement), victoire dans un tournoi en ligne d'environ 150 joueurs au tout début du règlement, partiel : attaques et points surtout affichés à l'écran ; le duo Regieleki et Momartik a eu des résultats plus irréguliers ensuite",
+  "steps": [
+   "Regieleki Orbe Vie, Modeste : Tonnerre, Change Éclair",
+   "Carchacrok Mouchoir Choix, nature qui monte la Vitesse : Trépignement",
+   "Méga-Momartik : Blizzard",
+   "Heatran Restes",
+   "Gorythmic Veste de Combat : Cavalerie Lourde",
+   "Farfurex Graine Herbe, Délestage"
+  ],
+  "fr": "Carchacrok est réglé un point plus vite que Regieleki. Il met Raichu K.O. avec Trépignement, puis les attaques Électrik de Regieleki passent sans être attirées par Paratonnerre.",
+  "en": "Winning core with Scarf Garchomp set one Speed point above Modest Life Orb Regieleki, so it removes Lightning Rod Raichu first.",
+  "tags": [
+   "Regieleki",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles",
+   "équipe",
+   "Carchacrok",
+   "Méga-Momartik",
+   "Heatran",
+   "tournoi"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "FlPv-XEXfgU",
+  "channel": "Len_VGC",
+  "kind": "build",
+  "title": "Regidrago, Floréclat et Sucreine Mouchoir Choix",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 4 déc. 2026 (semaine 1 du règlement), 2e place d'un tournoi en ligne d'environ 150 joueurs au début du règlement, partiel ; Typhlosion est cité trois fois mais les sous-titres déforment les noms, présence non confirmée ailleurs",
+  "steps": [
+   "Regidrago Orbe Vie",
+   "Farfaduvet : Vent Arrière",
+   "Sucreine Mouchoir Choix, Prestance Royale : Psykoud'Boul, Balayette",
+   "Oratoria : Mégaphone, Pouvoir Lunaire, Buée Noire",
+   "Floréclat",
+   "Typhlosion"
+  ],
+  "fr": "Prestance Royale protège ces attaquants fragiles des priorités comme Coup Bas. Sucreine dépasse Farfurex et peut le mettre K.O. avec Psykoud'Boul. Buée Noire d'Oratoria annule les boosts d'Oyacata.",
+  "en": "Fast offense with Scarf Tsareena blocking priority for Regidrago, Glimmora and Typhlosion, plus Haze Primarina for Dondozo.",
+  "tags": [
+   "Regidrago",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles",
+   "équipe",
+   "Sucreine",
+   "Oratoria",
+   "Floréclat",
+   "tournoi"
+  ],
+  "level": "mid",
+  "verif": "douteux"
+ },
+ {
+  "video": "FlPv-XEXfgU",
+  "channel": "Len_VGC",
+  "kind": "tip",
+  "title": "Croco Larme de Farfaduvet pour Regidrago et Gromago",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 4 déc. 2026 (semaine 1 du règlement), équipe classée 4e d'un tournoi en ligne au début du règlement",
+  "steps": [],
+  "fr": "Croco Larme baisse la Défense Spéciale de la cible de deux crans. Ruée d'Or ou Draco-Énergie peut alors mettre K.O. même un Gorythmic Veste de Combat.",
+  "en": "Whimsicott's Fake Tears lets Make It Rain or Dragon Energy KO even Assault Vest Rillaboom.",
+  "tags": [
+   "Regidrago",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles",
+   "Farfaduvet",
+   "Croco Larme",
+   "Gromago",
+   "Gorythmic"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "FlPv-XEXfgU",
+  "channel": "Len_VGC",
+  "kind": "plan",
+  "title": "Carmadura, Paragruel et Wimessir",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 4 déc. 2026 (semaine 1 du règlement), 5e place d'un tournoi en ligne au début du règlement, partiel",
+  "steps": [
+   "Ouvrir avec Carmadura Vulné-Assurance, talent Armurouillée, et Paragruel",
+   "Lancer Eau Revoir de Paragruel sur Carmadura",
+   "Carmadura gagne deux crans d'Attaque Spéciale et de Vitesse",
+   "Faire entrer Wimessir avec Eau Revoir pour poser le Champ Psychique",
+   "Attaquer avec Vaste Pouvoir ; Aurasphère couvre Félinferno",
+   "Drattak peut ajouter Vent Arrière"
+  ],
+  "fr": "Wimessir arrive après le champ adverse et le remplace dans le même tour. Le combo marche donc aussi contre Gorythmic ou Raichu.",
+  "en": "Basculegion's Flip Turn triggers Armarouge's Weakness Policy and Weak Armor, then brings in Indeedee for boosted Expanding Force.",
+  "tags": [
+   "Carmadura",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles",
+   "Paragruel",
+   "Wimessir",
+   "Vulné-Assurance",
+   "tournoi"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "FlPv-XEXfgU",
+  "channel": "Len_VGC",
+  "kind": "plan",
+  "title": "Cléopsytra Graine Herbe et Relais",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 4 déc. 2026 (semaine 1 du règlement), 6e place d'un tournoi en ligne au début du règlement, partiel",
+  "steps": [
+   "Activer la Graine Herbe avec le champ de Gorythmic",
+   "Lancer Plénitude pendant que Turbo monte la Vitesse",
+   "Passer les boosts à Heatran ou Oratoria avec Relais",
+   "Laisser Cléopsytra de côté face à Requiem ou Scalpereur"
+  ],
+  "fr": "Cléopsytra transmet Défense, Attaque Spéciale, Défense Spéciale et Vitesse. Raichu, Félinferno, Oratoria, Heatran et Gorythmic suffisent pour jouer sans elle.",
+  "en": "Grassy Seed Espathra uses Calm Mind and Speed Boost, then Baton Passes to Heatran or Primarina. Leave it out against Perish Song or Kingambit.",
+  "tags": [
+   "Cléopsytra",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles",
+   "Relais",
+   "Heatran",
+   "Oratoria",
+   "tournoi"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "mWfI38aQSL4",
+  "channel": "KingVGC",
+  "kind": "build",
+  "title": "Oyacata et Méga-Ectoplasma Requiem",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 5 déc. 2026 (semaine 1 du règlement), équipe jouée jusqu'à environ 1750 au deuxième jour du règlement, partiel : points exacts affichés à l'écran",
+  "steps": [
+   "Oyacata Restes, Rigide, Inconscient, proche du maximum en Attaque et Vitesse, reste en Défense Spéciale : Aquatacle, Séisme, Plat du Jour, Abri",
+   "Tatsugiri Lunettes Choix, Timide : Draco-Météore, Ocroupi",
+   "Méga-Ectoplasma Calme, PV et Défense Spéciale maximum : Requiem, Bombe Beurk, Ball'Ombre, Abri",
+   "Félinferno défensif spécial : Bluff, Dernier Mot",
+   "Gorythmic Baie Sitrus, défensif physique : Bluff, Gliss'Herbe, Demi-Tour, Abri",
+   "Feunard d'Alola, Vitesse et Attaque Spéciale maximum : Blizzard, Encore, Entrave"
+  ],
+  "fr": "Ectoplasma menace les Pokémon qui gênent Oyacata, comme Gorythmic et Miascarade. Oyacata offre ensuite une fin de partie rapide si Requiem ne suffit pas.",
+  "en": "Dondozo-Tatsugiri combined with bulky Mega Gengar Perish Trap, Incineroar, Sitrus Rillaboom and Encore-Disable Alolan Ninetales.",
+  "tags": [
+   "Dondozo-Tatsugiri",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles",
+   "équipe",
+   "Oyacata",
+   "Méga-Ectoplasma",
+   "Requiem"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "mWfI38aQSL4",
+  "channel": "KingVGC",
+  "kind": "plan",
+  "title": "Ouvrir avec Ectoplasma avant Oyacata",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 5 déc. 2026 (semaine 1 du règlement), équipe Oyacata et Requiem",
+  "steps": [
+   "Ouverture standard : Ectoplasma et Félinferno, avec Bluff et Requiem",
+   "Face à Carchacrok : Ectoplasma et Gorythmic, puis Félinferno en réserve",
+   "Tourner avec Dernier Mot et Demi-Tour pendant le compte de Requiem",
+   "Ouverture surprise : Ectoplasma et Oyacata, puis choisir entre piège et fusion",
+   "Garder Oyacata et Tatsugiri pour finir quand les contres sont tombés",
+   "Utiliser Feunard d'Alola plus tard, surtout contre Scalpereur"
+  ],
+  "fr": "Mettre Gorythmic K.O. tôt aide beaucoup Oyacata. Même laissé en réserve, Oyacata influence le choix de Pokémon de l'adversaire.",
+  "en": "Lead Gengar with Incineroar or Rillaboom for Perish Song, then bring Dondozo late once its checks are gone.",
+  "tags": [
+   "Dondozo-Tatsugiri",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles",
+   "Méga-Ectoplasma",
+   "Requiem",
+   "ouverture",
+   "Oyacata"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "mWfI38aQSL4",
+  "channel": "KingVGC",
+  "kind": "counter",
+  "title": "Battre l'équipe Oyacata et Requiem",
+  "context": "Pokémon Champions, doubles, régulation M-D, vidéo du 5 déc. 2026 (semaine 1 du règlement), ouvertures jugées difficiles par le joueur de l'équipe",
+  "steps": [
+   "Ouvrir Raichu et Gromago : Bluff plus rapide, et Gromago encaisse souvent Ball'Ombre puis riposte",
+   "Ou Raichu et Gorythmic : paralyser avec Élecanon",
+   "Ou Scalpereur et Farigiraf : Balayage sur Félinferno, Génusection sur Ectoplasma",
+   "Garder Buée Noire pour Oyacata, avec Oratoria, Amphinobi ou Momartik"
+  ],
+  "fr": "La paralysie gêne fortement Oyacata et les boosts disparaissent avec Buée Noire. Oratoria encaisse aussi bien Aquatacle.",
+  "en": "Raichu with Gholdengo or Rillaboom, or Kingambit with Farigiraf, trouble this team. Zap Cannon paralysis and Haze stop Dondozo.",
+  "tags": [
+   "Dondozo-Tatsugiri",
+   "pokemon-champions",
+   "reg-m-d",
+   "doubles",
+   "contre",
+   "Raichu",
+   "Gromago",
+   "Buée Noire",
+   "Oratoria"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ }
+]

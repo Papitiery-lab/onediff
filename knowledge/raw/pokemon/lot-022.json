@@ -164,7 +164,7 @@
   "title": "Regieleki pour la vitesse, Regidrago pour les dégâts",
   "context": "Pokémon Champions, doubles, régulation M-D, déc. 2026, analyse avant les premiers combats, nouveaux Pokémon",
   "steps": [],
-  "fr": "Regieleki a 200 de Vitesse de base, la meilleure du jeu, et sert surtout au contrôle de vitesse avec Toile Élek. Regidrago bénéficie du même type de bonus de x1,3 sur ses attaques Dragon et possède une attaque très puissante à pleine vie. Sans Téracristallisation, les cibles ne peuvent plus devenir Fée pour l'annuler.",
+  "fr": "Regieleki a 200 de Vitesse de base, la meilleure du jeu, et sert surtout au contrôle de vitesse avec Toile Élek. Son talent Transistor donne x1,3 à ses attaques Électrik. Celui de Regidrago, Dent de Dragon, donne x1,5 à ses attaques Dragon : il possède aussi une attaque très puissante à pleine vie. Sans Téracristallisation, les cibles ne peuvent plus devenir Fée pour l'annuler.",
   "en": "Regieleki (base 200 Speed) brings Electroweb speed control; Regidrago hits hard with boosted Dragon moves that can no longer be dodged by a Fairy Tera.",
   "tags": [
    "Regieleki",
@@ -172,7 +172,7 @@
    "contrôle de vitesse"
   ],
   "level": "low",
-  "verif": "ok"
+  "verif": "corrige"
  },
  {
   "video": "krcI4_S07Vw",

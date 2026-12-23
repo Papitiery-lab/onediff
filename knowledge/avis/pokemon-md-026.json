@@ -1,0 +1,612 @@
+[
+ {
+  "video": "LJ4fIk9y1kw",
+  "channel": "JoeUX9",
+  "date": "2026-12-16",
+  "semaine_meta": "semaine du 14 décembre 2026",
+  "avis": [
+   {
+    "pokemon_ou_archetype": "Méga-Raichu Y",
+    "rang_ou_palier": "S",
+    "remarque_courte": "Meilleur Pokémon d'équilibre, environ 23 % d'usage parmi les mégas ; nom déformé (« Cerbyll »), confirmé par l'ordre (juste après Raichu X), Paratonnerre et le type Électrik"
+   },
+   {
+    "pokemon_ou_archetype": "Méga-Dracaufeu Y",
+    "rang_ou_palier": "A+",
+    "remarque_courte": "Deuxième méga la plus jouée, moins fort qu'avant à cause de Heatran ; Sable Ardent conseillé"
+   },
+   {
+    "pokemon_ou_archetype": "Méga-Floette",
+    "rang_ou_palier": "A+",
+    "remarque_courte": "Tout en haut du A+, S envisagé ; Plénitude très forte ; nom déformé (« Flabébé »), confirmé par l'ordre du Pokédex"
+   },
+   {
+    "pokemon_ou_archetype": "Méga-Drattak",
+    "rang_ou_palier": "A+ ou A (hésitation)",
+    "remarque_courte": "Usage moyen mais très bon taux de victoire"
+   },
+   {
+    "pokemon_ou_archetype": "Méga-Tyranocif",
+    "rang_ou_palier": "A ou A+ (hésitation), remonté à la fin sans palier dit",
+    "remarque_courte": "Remonté à la fin ; le sable est cité parmi les meilleurs archétypes"
+   },
+   {
+    "pokemon_ou_archetype": "Méga-Étouraptor",
+    "rang_ou_palier": "A, juste sous A+",
+    "remarque_courte": "Très joué, taux de victoire un peu sous la moyenne"
+   },
+   {
+    "pokemon_ou_archetype": "Méga-Ectoplasma",
+    "rang_ou_palier": "A",
+    "remarque_courte": "Menace solide, demande une équipe dédiée"
+   },
+   {
+    "pokemon_ou_archetype": "Méga-Camérupt",
+    "rang_ou_palier": "A",
+    "remarque_courte": "Très bien placé en Distorsion, monte à chaque mise à jour"
+   },
+   {
+    "pokemon_ou_archetype": "Méga-Momartik",
+    "rang_ou_palier": "rang non dit",
+    "remarque_courte": "Très bonne, beaucoup améliorée ; avec Regieleki, Heatran, Oratoria, Gorythmic"
+   },
+   {
+    "pokemon_ou_archetype": "Méga-Florizarre",
+    "rang_ou_palier": "rang non dit",
+    "remarque_courte": "En forte hausse, bon contre beaucoup de Pokémon courants"
+   },
+   {
+    "pokemon_ou_archetype": "Méga-Raichu X",
+    "rang_ou_palier": "B",
+    "remarque_courte": "Meilleur avec la pluie, Pondralugon et Paragruel Bandeau Choix"
+   },
+   {
+    "pokemon_ou_archetype": "Méga-Gardevoir",
+    "rang_ou_palier": "B",
+    "remarque_courte": "En hausse, bons partenaires Regidrago et Terrakium"
+   },
+   {
+    "pokemon_ou_archetype": "Méga-Métalosse",
+    "rang_ou_palier": "B (provisoire)",
+    "remarque_courte": "En hausse, craint les types Feu"
+   },
+   {
+    "pokemon_ou_archetype": "Méga-Carchacrok Z",
+    "rang_ou_palier": "B",
+    "remarque_courte": "A gagné à Las Vegas juste avant le règlement M-D, jugé risqué ; nom déformé (« Zomp »), confirmé par l'ordre et la faiblesse face à Floette"
+   },
+   {
+    "pokemon_ou_archetype": "Méga-Goupelin",
+    "rang_ou_palier": "B",
+    "remarque_courte": "Mieux que prévu malgré Heatran"
+   },
+   {
+    "pokemon_ou_archetype": "Méga-Nigirigon",
+    "rang_ou_palier": "B",
+    "remarque_courte": "Bon concept avec Oyacata, quelques bons résultats"
+   },
+   {
+    "pokemon_ou_archetype": "Méga-Sarmuraï",
+    "rang_ou_palier": "B, puis remonté à la fin (A probable, non prononcé)",
+    "remarque_courte": "Fort sous la pluie si Heatran est éliminé ; nom déformé (« Oniglali »), confirmé par l'ordre du Pokédex et par « faire monter Sarmuraï » à la fin"
+   },
+   {
+    "pokemon_ou_archetype": "Méga-Ptéra",
+    "rang_ou_palier": "C",
+    "remarque_courte": "En baisse, bloqué par Heatran"
+   },
+   {
+    "pokemon_ou_archetype": "Méga-Dracolosse",
+    "rang_ou_palier": "C",
+    "remarque_courte": "En baisse face à Regidrago ; nom déformé (« Diancie »), confirmé : Dracolosse et Multiécaille sont cités"
+   },
+   {
+    "pokemon_ou_archetype": "Méga-Braségali",
+    "rang_ou_palier": "C",
+    "remarque_courte": "Fragile, quelques résultats avec Oyacata"
+   },
+   {
+    "pokemon_ou_archetype": "Méga-Laggron",
+    "rang_ou_palier": "C",
+    "remarque_courte": "Gêné par Gorythmic"
+   },
+   {
+    "pokemon_ou_archetype": "Méga-Latias",
+    "rang_ou_palier": "C",
+    "remarque_courte": "Plénitude forte dans la bonne équipe"
+   },
+   {
+    "pokemon_ou_archetype": "Méga-Latios",
+    "rang_ou_palier": "C (comparable à Latias)",
+    "remarque_courte": "Un peu plus offensif"
+   },
+   {
+    "pokemon_ou_archetype": "Méga-Heatran",
+    "rang_ou_palier": "C",
+    "remarque_courte": "Jugé moins bon que Heatran normal"
+   },
+   {
+    "pokemon_ou_archetype": "Méga-Flagadoss",
+    "rang_ou_palier": "C",
+    "remarque_courte": "Usage de niche"
+   },
+   {
+    "pokemon_ou_archetype": "Méga-Staross",
+    "rang_ou_palier": "C",
+    "remarque_courte": "Surtout pour Échange avec Regigigas"
+   },
+   {
+    "pokemon_ou_archetype": "Méga-Scovilain",
+    "rang_ou_palier": "C",
+    "remarque_courte": "Unique, demande une bonne seconde méga"
+   },
+   {
+    "pokemon_ou_archetype": "Méga-Floréclat",
+    "rang_ou_palier": "C",
+    "remarque_courte": "Correct en offensive Vent Arrière"
+   },
+   {
+    "pokemon_ou_archetype": "Méga-Tortank",
+    "rang_ou_palier": "D",
+    "remarque_courte": "Gêné par Regidrago et Regieleki"
+   },
+   {
+    "pokemon_ou_archetype": "Méga-Kangourex",
+    "rang_ou_palier": "D",
+    "remarque_courte": "Médiocre mais jouable"
+   },
+   {
+    "pokemon_ou_archetype": "Méga-Méganium",
+    "rang_ou_palier": "D (provisoire)",
+    "remarque_courte": "Un top 4, mais Farfurex est partout"
+   },
+   {
+    "pokemon_ou_archetype": "Méga-Scarhino",
+    "rang_ou_palier": "D",
+    "remarque_courte": "Jouable, peu convaincant en M-D"
+   },
+   {
+    "pokemon_ou_archetype": "Méga-Mysdibule",
+    "rang_ou_palier": "D",
+    "remarque_courte": "Utilisable en Distorsion, bloqué par Heatran"
+   },
+   {
+    "pokemon_ou_archetype": "Méga-Altaria",
+    "rang_ou_palier": "D",
+    "remarque_courte": "Peu convaincant"
+   },
+   {
+    "pokemon_ou_archetype": "Méga-Absol Z",
+    "rang_ou_palier": "D",
+    "remarque_courte": "Attaquant rapide utilisable"
+   },
+   {
+    "pokemon_ou_archetype": "Méga-Nanméouïe",
+    "rang_ou_palier": "D",
+    "remarque_courte": "Bon résultat d'une équipe de Regi"
+   },
+   {
+    "pokemon_ou_archetype": "Méga-Lugulabre",
+    "rang_ou_palier": "bas du D",
+    "remarque_courte": "Une finale jugée exceptionnelle"
+   },
+   {
+    "pokemon_ou_archetype": "Méga-Glaivodo",
+    "rang_ou_palier": "D",
+    "remarque_courte": "Glaivodo Veste de Combat jugé bien meilleur"
+   },
+   {
+    "pokemon_ou_archetype": "Méga-Dracaufeu X",
+    "rang_ou_palier": "F",
+    "remarque_courte": "Trop de concurrence, D envisagé puis F"
+   },
+   {
+    "pokemon_ou_archetype": "Méga-Dardargnan",
+    "rang_ou_palier": "F",
+    "remarque_courte": "Très fragile"
+   },
+   {
+    "pokemon_ou_archetype": "Méga-Roucarnage",
+    "rang_ou_palier": "F",
+    "remarque_courte": "Très fragile"
+   },
+   {
+    "pokemon_ou_archetype": "Méga-Mélodelfe",
+    "rang_ou_palier": "F",
+    "remarque_courte": "Décevant"
+   },
+   {
+    "pokemon_ou_archetype": "Méga-Élecsprint",
+    "rang_ou_palier": "F",
+    "remarque_courte": "Remplacé par Regieleki"
+   },
+   {
+    "pokemon_ou_archetype": "Méga-Lucario",
+    "rang_ou_palier": "F",
+    "remarque_courte": "Les deux formes sont jugées faibles"
+   },
+   {
+    "pokemon_ou_archetype": "Méga-Mistigrix",
+    "rang_ou_palier": "F",
+    "remarque_courte": "Très mauvais selon l'avis"
+   },
+   {
+    "pokemon_ou_archetype": "Méga-Blindépique",
+    "rang_ou_palier": "F",
+    "remarque_courte": "Peu utile"
+   },
+   {
+    "pokemon_ou_archetype": "Méga-Éoko",
+    "rang_ou_palier": "F",
+    "remarque_courte": "Cité sans explication (« Chimecho »)"
+   },
+   {
+    "pokemon_ou_archetype": "Sable (archétype)",
+    "rang_ou_palier": "parmi les meilleurs",
+    "remarque_courte": "Constant, deux top 4 récents cités ; avis de semaine 3, plus favorable que ceux du 4 décembre"
+   }
+  ],
+  "methode": "Tier list des Méga-Évolutions en doubles, avis du créateur appuyé sur l'usage et les tournois. Sous-titres français traduits automatiquement, noms souvent faux : noms corrigés d'après l'ordre du Pokédex, les types et les talents cités. « rang non dit » = aucun palier clairement prononcé.",
+  "fiabilite": "moyenne : seule vraie tier list du lot, paliers prononcés un par un, mais sous-titres français traduits et très déformés ; deux paliers restent incertains (Drattak, Tyranocif) et deux ne sont pas dits (Momartik, Florizarre)"
+ },
+ {
+  "video": "fF7dgoIEU94",
+  "channel": "JoeUX9",
+  "date": "2026-12-08",
+  "semaine_meta": "semaine du 7 décembre 2026",
+  "avis": [
+   {
+    "pokemon_ou_archetype": "Regieleki + Momartik",
+    "rang_ou_palier": "parmi les plus constants",
+    "remarque_courte": "Cité en conclusion comme noyau naturellement très bon"
+   },
+   {
+    "pokemon_ou_archetype": "Farfaduvet + Regidrago",
+    "rang_ou_palier": "vraiment bon",
+    "remarque_courte": "Avec Gromago et Dracaufeu"
+   },
+   {
+    "pokemon_ou_archetype": "Oratoria + Raichu + Heatran + Gorythmic",
+    "rang_ou_palier": "incroyablement bon",
+    "remarque_courte": "À surveiller pour les premiers régionaux"
+   },
+   {
+    "pokemon_ou_archetype": "Heatran",
+    "rang_ou_palier": "gagnant",
+    "remarque_courte": "L'un des meilleurs ajouts du jeu"
+   },
+   {
+    "pokemon_ou_archetype": "Oratoria",
+    "rang_ou_palier": "gagnant",
+    "remarque_courte": "Améliorée par la mise à jour"
+   },
+   {
+    "pokemon_ou_archetype": "Drattak",
+    "rang_ou_palier": "gagnant",
+    "remarque_courte": "Meilleur grâce à Heatran"
+   },
+   {
+    "pokemon_ou_archetype": "Sable",
+    "rang_ou_palier": "gagnant",
+    "remarque_courte": "Un peu meilleur avec Tyranocif Veste de Combat"
+   },
+   {
+    "pokemon_ou_archetype": "Terrakium",
+    "rang_ou_palier": "sous-estimé",
+    "remarque_courte": "Fort avec Farfaduvet"
+   },
+   {
+    "pokemon_ou_archetype": "Dracaufeu",
+    "rang_ou_palier": "en baisse mais à respecter",
+    "remarque_courte": "Davantage de réponses dans le format"
+   },
+   {
+    "pokemon_ou_archetype": "Florizarre + Dracaufeu + Angoliath + Registeel",
+    "rang_ou_palier": "expérimental",
+    "remarque_courte": "Noyau le moins éprouvé de la liste"
+   }
+  ],
+  "methode": "Sélection de neuf noyaux sans classement chiffré, avis du créateur. Regieleki et Momartik : avis de début de règlement, résultats plus irréguliers à partir de la mi-décembre.",
+  "fiabilite": "moyenne : avis clairs, sans classement ni chiffres, première semaine du règlement"
+ },
+ {
+  "video": "hu35tLuEerI",
+  "channel": "IanVGC_Live",
+  "date": "2026-12-09",
+  "semaine_meta": "semaine du 7 décembre 2026",
+  "avis": [
+   {
+    "pokemon_ou_archetype": "Regieleki + Momartik + Gorythmic + Heatran",
+    "rang_ou_palier": "noyau le plus fort",
+    "remarque_courte": "Vitesse, météo, champ, Bluff et solidité"
+   },
+   {
+    "pokemon_ou_archetype": "Farfaduvet",
+    "rang_ou_palier": "2e ou 3e en usage",
+    "remarque_courte": "Usage cité, pas un rang de puissance"
+   }
+  ],
+  "methode": "Avis du créateur, avec rappel de résultats de tournois des cinq ou six jours précédents. Regieleki et Momartik : avis de début de règlement, résultats plus irréguliers à partir de la mi-décembre.",
+  "fiabilite": "moyenne : avis clair sur un seul noyau, équipe construite par l'auteur de la vidéo"
+ },
+ {
+  "video": "mtlWSN4vQps",
+  "channel": "Folita03",
+  "date": "2026-12-04",
+  "semaine_meta": "semaine du 30 novembre 2026",
+  "avis": [
+   {
+    "pokemon_ou_archetype": "Regieleki",
+    "rang_ou_palier": "cassé",
+    "remarque_courte": "Change Éclair presque libre faute de types Sol"
+   },
+   {
+    "pokemon_ou_archetype": "Regidrago",
+    "rang_ou_palier": "cassé",
+    "remarque_courte": "Cité avec Regieleki"
+   },
+   {
+    "pokemon_ou_archetype": "Momartik + Heatran",
+    "rang_ou_palier": "très bon",
+    "remarque_courte": "Noyau de l'équipe gagnante"
+   },
+   {
+    "pokemon_ou_archetype": "Oyacata",
+    "rang_ou_palier": "très mauvais",
+    "remarque_courte": "Trois défaites en trois parties, affaibli"
+   },
+   {
+    "pokemon_ou_archetype": "Floette",
+    "rang_ou_palier": "monstre",
+    "remarque_courte": "Jugée très forte"
+   },
+   {
+    "pokemon_ou_archetype": "Regirock",
+    "rang_ou_palier": "gagnant d'un petit tournoi",
+    "remarque_courte": "Avec une graine"
+   },
+   {
+    "pokemon_ou_archetype": "Mangriff",
+    "rang_ou_palier": "à tester",
+    "remarque_courte": "Dégâts jugés énormes"
+   }
+  ],
+  "methode": "Réaction aux résultats des premiers tournois M-D, sous-titres arabes traduits automatiquement ; noms peu sûrs, seuls les avis clairs sont gardés. Regieleki et Momartik : avis de début de règlement, résultats plus irréguliers à partir de la mi-décembre.",
+  "fiabilite": "faible : réaction à chaud au 3e jour, sous-titres arabes traduits, noms peu sûrs"
+ },
+ {
+  "video": "FlPv-XEXfgU",
+  "channel": "Len_VGC",
+  "date": "2026-12-04",
+  "semaine_meta": "semaine du 30 novembre 2026",
+  "avis": [
+   {
+    "pokemon_ou_archetype": "Regieleki + Momartik + Gorythmic + Heatran (avec Carchacrok et Farfurex)",
+    "rang_ou_palier": "1er",
+    "remarque_courte": "Noyau dit dominant"
+   },
+   {
+    "pokemon_ou_archetype": "Regidrago + Farfaduvet + Oratoria + Floréclat + Sucreine",
+    "rang_ou_palier": "2e",
+    "remarque_courte": "Offensive protégée des priorités ; sixième Pokémon entendu « Typhlosion », non confirmé"
+   },
+   {
+    "pokemon_ou_archetype": "Méga-Heatran + Étouraptor + Farigiraf + Regidrago",
+    "rang_ou_palier": "3e",
+    "remarque_courte": "Vent Arrière et Distorsion"
+   },
+   {
+    "pokemon_ou_archetype": "Farfaduvet + Regidrago + Gromago",
+    "rang_ou_palier": "4e",
+    "remarque_courte": "Avec Croco Larme"
+   },
+   {
+    "pokemon_ou_archetype": "Carmadura + Wimessir + Paragruel",
+    "rang_ou_palier": "5e",
+    "remarque_courte": "Vulné-Assurance déclenchée par Eau Revoir"
+   },
+   {
+    "pokemon_ou_archetype": "Cléopsytra Relais",
+    "rang_ou_palier": "6e",
+    "remarque_courte": "Peu préparée par les adversaires"
+   },
+   {
+    "pokemon_ou_archetype": "Mangriff + Gorythmic + Raichu + Heatran + Floette",
+    "rang_ou_palier": "7e",
+    "remarque_courte": "Puissant mais fragile"
+   },
+   {
+    "pokemon_ou_archetype": "Regieleki + Momartik + Heatran + Gorythmic (avec Oratoria)",
+    "rang_ou_palier": "8e",
+    "remarque_courte": "Variante de l'équipe gagnante"
+   },
+   {
+    "pokemon_ou_archetype": "Heatran normal",
+    "rang_ou_palier": "mieux que Méga-Heatran",
+    "remarque_courte": "Écart jugé faible"
+   },
+   {
+    "pokemon_ou_archetype": "Paragruel",
+    "rang_ou_palier": "gagnant",
+    "remarque_courte": "Profite de Gorythmic Veste de Combat, moins offensif"
+   }
+  ],
+  "methode": "Classement final d'un tournoi, pas une tier list. Résultats du plus grand tournoi en ligne disponible après deux jours (environ 150 joueurs), commentés par le créateur. Noms déformés corrigés par recoupement. Regieleki et Momartik : avis de début de règlement, résultats plus irréguliers à partir de la mi-décembre.",
+  "fiabilite": "bonne pour les places 1 à 8 (tournoi d'environ 150 joueurs), faible comme avis de puissance : un seul tournoi, 3e jour du règlement"
+ },
+ {
+  "video": "xN6HpudMYg4",
+  "channel": "TheBattleRoom",
+  "date": "2026-12-04",
+  "semaine_meta": "semaine du 30 novembre 2026",
+  "avis": [
+   {
+    "pokemon_ou_archetype": "Momartik + Regieleki + Heatran",
+    "rang_ou_palier": "parmi les meilleurs noyaux",
+    "remarque_courte": "Combo dit fait pour durer"
+   },
+   {
+    "pokemon_ou_archetype": "Farfaduvet + Regidrago + Gromago",
+    "rang_ou_palier": "noyau le plus fort du premier jour (peut-être)",
+    "remarque_courte": "Équipe de base solide"
+   },
+   {
+    "pokemon_ou_archetype": "Farfaduvet",
+    "rang_ou_palier": "parmi les meilleurs, voire le meilleur",
+    "remarque_courte": "Encore et Vent Arrière"
+   },
+   {
+    "pokemon_ou_archetype": "Gorythmic Veste de Combat",
+    "rang_ou_palier": "parmi les meilleurs",
+    "remarque_courte": "Objet qui lui profite le plus"
+   },
+   {
+    "pokemon_ou_archetype": "Raichu",
+    "rang_ou_palier": "en hausse attendue",
+    "remarque_courte": "Usage appelé à monter"
+   },
+   {
+    "pokemon_ou_archetype": "Méga-Ectoplasma",
+    "rang_ou_palier": "bonne position",
+    "remarque_courte": "Peut-être meilleur qu'avant"
+   },
+   {
+    "pokemon_ou_archetype": "Cobaltium",
+    "rang_ou_palier": "sous-estimé",
+    "remarque_courte": "Graine Herbe et Big Splash"
+   },
+   {
+    "pokemon_ou_archetype": "Mangriff",
+    "rang_ou_palier": "sympa, pas exceptionnel",
+    "remarque_courte": "Très gros dégâts"
+   },
+   {
+    "pokemon_ou_archetype": "Regigigas",
+    "rang_ou_palier": "pas bon mais amusant",
+    "remarque_courte": "Combo Échange"
+   },
+   {
+    "pokemon_ou_archetype": "Pluie",
+    "rang_ou_palier": "moyenne",
+    "remarque_courte": "Avis de début de format"
+   },
+   {
+    "pokemon_ou_archetype": "Soleil",
+    "rang_ou_palier": "moyen",
+    "remarque_courte": "Surtout Dracaufeu"
+   },
+   {
+    "pokemon_ou_archetype": "Sable",
+    "rang_ou_palier": "en baisse",
+    "remarque_courte": "Avis du 3e jour du règlement, démenti ensuite : bons résultats du sable dès la semaine 2"
+   }
+  ],
+  "methode": "Présentation de dix équipes sans classement ; seuls les jugements prononcés sont relevés. Regieleki et Momartik : avis de début de règlement, résultats plus irréguliers à partir de la mi-décembre.",
+  "fiabilite": "moyenne : jugements prononcés mais donnés au 3e jour, plusieurs prévisions dépassées depuis"
+ },
+ {
+  "video": "-LLC_sn0ToQ",
+  "channel": "IanVGC_Live",
+  "date": "2026-12-16",
+  "semaine_meta": "semaine du 14 décembre 2026",
+  "avis": [
+   {
+    "pokemon_ou_archetype": "Métalosse + Dracaufeu Y + Regidrago",
+    "rang_ou_palier": "gagnant",
+    "remarque_courte": "Deux tournois gagnés dans la semaine"
+   },
+   {
+    "pokemon_ou_archetype": "Gorythmic",
+    "rang_ou_palier": "61 % des équipes",
+    "remarque_courte": "Usage cité, pas un rang"
+   }
+  ],
+  "methode": "Analyse d'une équipe, avec résultats de tournois de la semaine cités.",
+  "fiabilite": "moyenne : résultats et usage cités, mais une seule équipe présentée"
+ },
+ {
+  "video": "3MKjXDjg-yQ",
+  "channel": "Maven",
+  "date": "2026-12-19",
+  "semaine_meta": "semaine du 14 décembre 2026",
+  "avis": [
+   {
+    "pokemon_ou_archetype": "Regieleki",
+    "rang_ou_palier": "dominant",
+    "remarque_courte": "Presque toujours Ceinture Force"
+   },
+   {
+    "pokemon_ou_archetype": "Farfaduvet",
+    "rang_ou_palier": "top 5",
+    "remarque_courte": "Parmi les cinq plus dominants"
+   },
+   {
+    "pokemon_ou_archetype": "Oratoria",
+    "rang_ou_palier": "très courante",
+    "remarque_courte": "Pas un rang"
+   },
+   {
+    "pokemon_ou_archetype": "Gromago",
+    "rang_ou_palier": "perdant",
+    "remarque_courte": "Moins joué, dépassé par Heatran"
+   },
+   {
+    "pokemon_ou_archetype": "Pyrax",
+    "rang_ou_palier": "en baisse",
+    "remarque_courte": "Moins présent"
+   },
+   {
+    "pokemon_ou_archetype": "Nymphali Lunettes Choix",
+    "rang_ou_palier": "sous-estimé",
+    "remarque_courte": "Forte sous Vent Arrière"
+   },
+   {
+    "pokemon_ou_archetype": "Paragruel Bandeau Choix",
+    "rang_ou_palier": "sous-estimé",
+    "remarque_courte": "Très gros dégâts sous Vent Arrière"
+   }
+  ],
+  "methode": "Avis donnés pendant la présentation d'une équipe anti-méta, sans classement complet.",
+  "fiabilite": "moyenne : impressions de jeu en classé, sans chiffres d'usage"
+ },
+ {
+  "video": "mWfI38aQSL4",
+  "channel": "KingVGC",
+  "date": "2026-12-05",
+  "semaine_meta": "semaine du 30 novembre 2026",
+  "avis": [
+   {
+    "pokemon_ou_archetype": "Oyacata + Ectoplasma Requiem",
+    "rang_ou_palier": "A",
+    "remarque_courte": "9,1 sur 10, facilité 6 sur 10"
+   },
+   {
+    "pokemon_ou_archetype": "Dracaufeu",
+    "rang_ou_palier": "perdant",
+    "remarque_courte": "Dit absent du méta au tout début"
+   }
+  ],
+  "methode": "Note donnée par le créateur à sa propre équipe.",
+  "fiabilite": "faible : note donnée à sa propre équipe après deux jours de classé"
+ },
+ {
+  "video": "wXPkWs7kBTI",
+  "channel": "PokeGiuseppe",
+  "date": "2026-12-02",
+  "semaine_meta": "semaine du 30 novembre 2026",
+  "avis": [
+   {
+    "pokemon_ou_archetype": "Big 6 avec Méga-Heatran",
+    "rang_ou_palier": "gagnant",
+    "remarque_courte": "Jugé bien meilleur qu'avant"
+   },
+   {
+    "pokemon_ou_archetype": "Regidrago",
+    "rang_ou_palier": "gagnant",
+    "remarque_courte": "Bien meilleur que prévu"
+   }
+  ],
+  "methode": "Impressions du premier jour en classé, quelques combats.",
+  "fiabilite": "faible : impressions du premier jour sur quelques combats, sous-titres traduits"
+ }
+]
