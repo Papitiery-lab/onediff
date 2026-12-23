@@ -22,7 +22,7 @@ const LABELS = [
   "name", "civ", "pickCiv", "style", "noStyle", "description", "video", "videoHint", "steps", "time", "villagers", "food", "wood", "gold", "stone",
   "what", "whatPlaceholder", "addStep", "addBelow", "duplicate", "remove", "up", "down", "more", "nextAge", "prevAge", "save", "saved", "view", "delete",
   "confirmDelete", "errorInvalid", "errorLimit", "errorSignin", "errorBusy", "errorNotFound", "stepN", "localDraft", "icons", "iconsSearch", "iconsPickCiv",
-  "iconsNone", "iconsUnits", "iconsBuildings", "iconsTechnologies", "iconsLoading", "import", "importFile", "importPaste", "importPasteGo", "importBad",
+  "iconsNone", "iconsResources", "iconsLandmarks", "iconsUnits", "iconsBuildings", "iconsTechnologies", "iconsLoading", "import", "importFile", "importPaste", "importPasteGo", "importBad",
   "importReplace", "export", "keys", "copyOf",
 ] as const;
 

@@ -550,7 +550,10 @@
       "recommandes": "Recommended",
       "vus": "Most viewed",
       "recents": "Newest"
-    }
+    },
+    "moreFilters": "Season and map",
+    "season": "Season",
+    "map": "Map"
   },
   "Aoe4Progress": {
     "pickGroup": {
@@ -6292,7 +6295,9 @@
     "export": "Export (.bo)",
     "keys": "Keyboard: Enter goes to the next field, Alt+Enter adds a step below, Alt+Shift+Enter duplicates it, Alt+↑ and Alt+↓ move it.",
     "copyOf": "Copy of “{title}”: the source will be named on your build's page.",
-    "copySuffix": "(copy)"
+    "copySuffix": "(copy)",
+    "iconsResources": "Resources",
+    "iconsLandmarks": "Landmarks"
   },
   "Aoe4Tourney": {
     "title": "Tournament maker",

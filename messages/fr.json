@@ -550,7 +550,10 @@
       "recommandes": "Recommandés",
       "vus": "Les plus vus",
       "recents": "Nouveautés"
-    }
+    },
+    "moreFilters": "Saison et carte",
+    "season": "Saison",
+    "map": "Carte"
   },
   "Aoe4Progress": {
     "pickGroup": {
@@ -6292,7 +6295,9 @@
     "export": "Exporter (.bo)",
     "keys": "Au clavier : Entrée passe au champ suivant, Alt+Entrée ajoute une étape en dessous, Alt+Maj+Entrée la duplique, Alt+↑ et Alt+↓ la déplacent.",
     "copyOf": "Copie de « {title} » : la source sera citée sur la page de ton build.",
-    "copySuffix": "(copie)"
+    "copySuffix": "(copie)",
+    "iconsResources": "Ressources",
+    "iconsLandmarks": "Monuments"
   },
   "Aoe4Tourney": {
     "title": "Créateur de tournoi",

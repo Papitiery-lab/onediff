@@ -1,7 +1,7 @@
 import { randomBytes } from "node:crypto";
 import type { Db } from "@/core/db";
 import { isCivCode } from "@/games/aoe4/aoe4guides/civs";
-import { DATA_IMAGES } from "@/games/aoe4/aoe4guides/hosts";
+import { ICON_PATH, iconUrl } from "@/games/aoe4/aoe4guides/hosts";
 import type { BuildOrder, BuildSection } from "@/games/aoe4/aoe4guides/types";
 
 /**
@@ -29,7 +29,6 @@ export type BuildDraft = {
   remixOf?: { id: string; title: string; author?: string };
 };
 export const MAX_ICONS = 80;
-const ICON_PATH = /^[a-z]+\/[a-z0-9-]+\.(png|webp)$/;
 const BUILD_ID = /^[A-Za-z0-9_-]{6,40}$/;
 
 const clean = (v: unknown, max: number) => String(v ?? "").replace(/\s+/g, " ").trim().slice(0, max);
@@ -85,7 +84,7 @@ const esc = (text: string) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").
 const toHtml = (text: string, icons: Record<string, string> = {}) =>
   esc(text).replace(/\n/g, "<br>").replace(/\{([^{}<>]{1,80})\}/g, (m, name: string) => {
     const path = icons[name.replace(/&quot;/g, '"').replace(/&amp;/g, "&")];
-    return path ? `<img src="${DATA_IMAGES}/${path}" title="${name}">` : m;
+    return path ? `<img src="${iconUrl(path)}" title="${name}">` : m;
   });
 const seconds = (t: string) => {
   const [m, s] = t.split(":").map(Number);

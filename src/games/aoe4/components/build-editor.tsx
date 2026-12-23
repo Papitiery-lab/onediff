@@ -4,6 +4,7 @@ import { Fragment, useEffect, useRef, useState, useTransition, type KeyboardEven
 import { Check, Download, ImagePlus, MoreHorizontal, Plus, Trash2, Upload } from "lucide-react";
 import { deleteBuild, saveBuild } from "@/app/[locale]/aoe4/builds/editeur/actions";
 import { Link, useRouter } from "@/i18n/navigation";
+import { iconUrl } from "@/games/aoe4/aoe4guides/hosts";
 import { parseImport, toOverlayFile } from "@/games/aoe4/builds/import";
 import { MAX_STEPS, STRATEGIES, type BuildDraft, type DraftStep } from "@/games/aoe4/builds/user-builds";
 import { cn } from "@/lib/utils";
@@ -12,14 +13,13 @@ export type BuildEditorLabels = Record<
   | "name" | "civ" | "pickCiv" | "style" | "noStyle" | "description" | "video" | "videoHint" | "steps" | "time" | "villagers" | "food" | "wood" | "gold"
   | "stone" | "what" | "whatPlaceholder" | "addStep" | "addBelow" | "duplicate" | "remove" | "up" | "down" | "more" | "nextAge" | "prevAge" | "save" | "saved"
   | "view" | "delete" | "confirmDelete" | "errorInvalid" | "errorLimit" | "errorSignin" | "errorBusy" | "errorNotFound" | "stepN" | "localDraft" | "icons"
-  | "iconsSearch" | "iconsPickCiv" | "iconsNone" | "iconsUnits" | "iconsBuildings" | "iconsTechnologies" | "iconsLoading" | "import" | "importFile"
+  | "iconsSearch" | "iconsPickCiv" | "iconsNone" | "iconsResources" | "iconsLandmarks" | "iconsUnits" | "iconsBuildings" | "iconsTechnologies" | "iconsLoading" | "import" | "importFile"
   | "importPaste" | "importPasteGo" | "importBad" | "importReplace" | "export" | "keys" | "copyOf",
   string
 >;
 
-type Icon = { name: string; path: string; group: "units" | "buildings" | "technologies" };
-const IMAGES = "https://data.aoe4world.com/images";
-const GROUPS = ["units", "buildings", "technologies"] as const;
+const GROUPS = ["resources", "units", "buildings", "landmarks", "technologies"] as const;
+type Icon = { name: string; path: string; group: (typeof GROUPS)[number] };
 
 const KEY = "1diff.aoe4.editeur";
 const EMPTY_STEP: DraftStep = { age: 1, time: "", villagers: "", food: "", wood: "", gold: "", stone: "", text: "" };
@@ -41,7 +41,7 @@ function Preview({ text, icons }: { text: string; icons: Record<string, string> 
       {parts.map((p, i) => {
         const path = p.startsWith("{") ? icons[p.slice(1, -1)] : undefined;
         // eslint-disable-next-line @next/next/no-img-element -- 24 px game pictures, same as the build page
-        return path ? <img key={i} src={`${IMAGES}/${path}`} alt="" title={p.slice(1, -1)} width={24} height={24} className="mx-0.5 inline-block size-6 align-middle" /> : <Fragment key={i}>{p}</Fragment>;
+        return path ? <img key={i} src={iconUrl(path)} alt="" title={p.slice(1, -1)} width={24} height={24} className="mx-0.5 inline-block size-6 align-middle" /> : <Fragment key={i}>{p}</Fragment>;
       })}
     </p>
   );
@@ -128,7 +128,7 @@ export function BuildEditor({ id, initial, civs, ages, strategies, labels: L, si
   // Pictures: the list of the chosen civilization, fetched the first time the panel opens.
   const [picker, setPicker] = useState<number | null>(null);
   const [icons, setIcons] = useState<{ civ: string; list: Icon[] } | null>(null);
-  const [group, setGroup] = useState<(typeof GROUPS)[number]>("units");
+  const [group, setGroup] = useState<(typeof GROUPS)[number]>("resources");
   const [query, setQuery] = useState("");
   useEffect(() => {
     if (picker === null || !d.civ || icons?.civ === d.civ) return;
@@ -344,7 +344,7 @@ export function BuildEditor({ id, initial, civs, ages, strategies, labels: L, si
                           {shown.map((x) => (
                             <button key={x.group + x.name} type="button" title={x.name} aria-label={x.name} onClick={() => insert(i, x)} className="grid size-11 place-items-center rounded-md hover:bg-muted">
                               {/* eslint-disable-next-line @next/next/no-img-element -- 32 px game pictures from data.aoe4world */}
-                              <img src={`${IMAGES}/${x.path}`} alt="" width={32} height={32} loading="lazy" className="size-8 rounded" />
+                              <img src={iconUrl(x.path)} alt="" width={32} height={32} loading="lazy" className="size-8 rounded" />
                             </button>
                           ))}
                         </div>
