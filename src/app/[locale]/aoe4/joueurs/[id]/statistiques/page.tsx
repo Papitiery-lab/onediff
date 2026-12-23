@@ -421,7 +421,7 @@ async function Stats({ params, searchParams }: { params: Promise<{ id: string }>
       {s.games === 0 ? (
         <p className="text-muted-foreground">{t("noneSeason")}</p>
       ) : (
-        <div className="grid items-start gap-4 lg:grid-cols-3">
+        <div className="grid items-start gap-4 md:grid-cols-2 lg:grid-cols-3">
           <div className="flex flex-col gap-4">
             <StatBlock fold title={t("form")} hint={t("formHint")}>
               <ol className="flex flex-wrap gap-1.5">

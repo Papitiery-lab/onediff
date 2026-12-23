@@ -48,7 +48,7 @@ export function FilterLinks({
                 <span className="hidden sm:inline">{i.label}</span>
               </>
             ) : (
-              <span className={i.iconOnly ? "sr-only" : "max-w-[60vw] truncate"}>{i.label}</span>
+              <span className={i.iconOnly ? "sr-only" : "max-w-[80vw] break-words"}>{i.label}</span>
             )}
           </Link>
         );

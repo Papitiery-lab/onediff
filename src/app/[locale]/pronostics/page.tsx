@@ -122,7 +122,7 @@ async function Open({ now, games }: { now: number; games: PredGame[] }) {
               <Link href={matchHref(game, id, m.key)} className="block p-3 text-sm hover:bg-muted/50">
                 <span className="mb-1 flex items-center gap-2 text-xs text-muted-foreground">
                   <GameTile game={game} className="size-5 shrink-0 rounded-md" />
-                  <span className="truncate">{[GAME_NAME[game], name, matchDate(m.date)].filter(Boolean).join(" · ")}</span>
+                  <span className="line-clamp-2 min-w-0 break-words">{[GAME_NAME[game], name, matchDate(m.date)].filter(Boolean).join(" · ")}</span>
                 </span>
                 <Versus m={m} />
               </Link>
@@ -211,16 +211,6 @@ async function Content({ search }: { search: Promise<{ tri?: string; jeu?: strin
   const games = game ? [game] : PRED_GAMES.filter((g) => g !== "cs2" && g !== "valorant" && !isPausedGame(g) && (!isCalendarGame(g) || pandaEnabled()));
   const topOf = (voted: boolean) => (
     <>
-      <HowItWorks voted={voted}>
-      <ol className="grid gap-2 text-sm sm:grid-cols-3">
-        {(["how1", "how2", "how3"] as const).map((k, i) => (
-          <li key={k} className="flex gap-3 rounded-lg border border-border p-3 max-sm:gap-2 max-sm:p-2 max-sm:text-xs">
-            <span className="font-pixel text-brand-text">{i + 1}</span>
-            <span>{t(k)}</span>
-          </li>
-        ))}
-      </ol>
-      </HowItWorks>
       <nav aria-label={t("title")} className="flex flex-wrap gap-1.5 border-b border-border pb-2 text-sm">
         {(["matchs", "classement", "mes"] as const).map((v) => (
           <Link
@@ -263,7 +253,7 @@ async function Content({ search }: { search: Promise<{ tri?: string; jeu?: strin
     return (
       <>
         {topOf(false)}
-        <p className="text-muted-foreground">{hasDatabase() ? t("pitch") : t("unavailable")}</p>
+        {!hasDatabase() && <p className="text-muted-foreground">{t("unavailable")}</p>}
         {hasDatabase() && (
           <Link href="/compte" className="inline-flex h-10 items-center rounded-lg bg-brand px-4 text-sm font-medium text-brand-foreground">
             {t("signIn")}
@@ -326,7 +316,6 @@ async function Content({ search }: { search: Promise<{ tri?: string; jeu?: strin
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm max-sm:order-5">
         {claimed ? <p className="text-muted-foreground">{t("weeklyClaimed")}</p> : <WeeklyClaim amount={WEEKLY_COINS} />}
         {badgeCoins > 0 && <p className="font-medium text-success">{t("badgeCoins", { n: badgeCoins })}</p>}
-        <p className="text-xs text-muted-foreground">{t("earnHelp")}</p>
       </div>
 
       {vue === "matchs" && (
@@ -432,10 +421,25 @@ export default async function PredictionsPage({ searchParams }: { searchParams: 
     <div className="flex flex-col gap-8">
       <div className="space-y-2">
         <h1 className="font-pixel text-3xl">{t("title")}</h1>
-        <p className="text-sm text-muted-foreground">{t("rules")}</p>
-        <Suspense fallback={null}>
-          <SeasonNotice />
-        </Suspense>
+        <p className="text-muted-foreground">{t("pitch")}</p>
+        {/* The rules, the season and the three steps sit in one fold (audit 23/12): the page opens on the matches. */}
+        <HowItWorks voted>
+          <div className="space-y-3 pb-2">
+            <p className="text-sm text-muted-foreground">{t("rules")}</p>
+            <Suspense fallback={null}>
+              <SeasonNotice />
+            </Suspense>
+            <ol className="grid gap-2 text-sm sm:grid-cols-3">
+              {(["how1", "how2", "how3"] as const).map((k, i) => (
+                <li key={k} className="flex gap-3 rounded-lg border border-border p-3 max-sm:gap-2 max-sm:p-2 max-sm:text-xs">
+                  <span className="font-pixel text-brand-text">{i + 1}</span>
+                  <span>{t(k)}</span>
+                </li>
+              ))}
+            </ol>
+            <p className="text-xs text-muted-foreground">{t("earnHelp")}</p>
+          </div>
+        </HowItWorks>
       </div>
       <Suspense fallback={<p className="text-sm text-muted-foreground">{t("loading")}</p>}>
         <Content search={searchParams} />
