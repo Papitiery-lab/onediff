@@ -24,8 +24,13 @@ async function allTips(lang: "fr" | "en"): Promise<Row[]> {
 }
 
 /** The reserves shown under a tip: dated prices, seen before/after the 16 December cuts. */
-export function tipNotes(r: SavoirEntry, lang: "fr" | "en", t: (k: "priceDated" | "priceDatedLoose" | "beforeCuts" | "afterCuts" | "oldPatch", v?: { date: string }) => string, price: boolean): string[] {
+export function tipNotes(r: SavoirEntry, lang: "fr" | "en", t: (k: "priceDated" | "priceDatedLoose" | "videoDated" | "beforeCuts" | "afterCuts" | "oldPatch", v?: { date: string }) => string, price: boolean): string[] {
   const notes: string[] = [];
+  // Forever tips with figures (ranks, percentages, seconds) or a patch fix: dated by their video, so a later change can be told apart.
+  if (!price && r.d && /\d+\s?(%|po|pa|pc|points?|secondes?|minutes?|mètres)|correctif|patch|depuis le|1er décembre/i.test(r.f)) {
+    const [y, m, d] = r.d.split("-").map(Number);
+    notes.push(t("videoDated", { date: lang === "en" ? new Date(Date.UTC(y, m - 1, d)).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }) : `${String(d).padStart(2, "0")}/${String(m).padStart(2, "0")}/${y}` }));
+  }
   if (price && hasMoney(r)) {
     const date = videoDate(r.v, lang);
     notes.push(date ? t("priceDated", { date }) : t("priceDatedLoose"));
@@ -93,6 +98,36 @@ async function GroupBlock({ g, rows, lang }: { g: EncounterGroup; rows: Row[]; l
         </details>
       )}
     </div>
+  );
+}
+
+/** Every Forever tip of one topic (PvP), by kind: a first handful, the rest folded. Figures carry the date of their video. */
+export async function TopicTips({ topic }: { topic: SavoirTopic }) {
+  const [t, locale] = await Promise.all([getTranslations("WowAdvice"), getLocale()]);
+  const lang = locale === "en" ? "en" : "fr";
+  const seen = new Set<string>();
+  const rows = (await loadTopic("forever", topic, lang)).filter((r) => (seen.has(`${r.v}|${r.t}`) ? false : (seen.add(`${r.v}|${r.t}`), true)));
+  if (rows.length === 0) return null;
+  const sorted = [...rows].sort((a, b) => KINDS.indexOf(a.k) - KINDS.indexOf(b.k));
+  const SHOWN = 8;
+  return (
+    <section className="space-y-3" aria-labelledby={`ft-${topic}`}>
+      <div className="space-y-1">
+        <h2 id={`ft-${topic}`} className="text-2xl font-semibold tracking-tight">
+          {t("foreverPvpTipsTitle")} <span className="text-sm font-normal text-muted-foreground">{rows.length}</span>
+        </h2>
+        <p className="max-w-prose text-sm text-muted-foreground">{t("foreverPvpTipsIntro")}</p>
+      </div>
+      <Cards rows={sorted.slice(0, SHOWN)} lang={lang} />
+      {sorted.length > SHOWN && (
+        <details>
+          <summary className="inline-flex min-h-11 cursor-pointer items-center text-sm font-medium text-brand-text hover:underline">{t("showMore", { n: sorted.length - SHOWN })}</summary>
+          <div className="mt-2.5">
+            <Cards rows={sorted.slice(SHOWN)} lang={lang} />
+          </div>
+        </details>
+      )}
+    </section>
   );
 }
 

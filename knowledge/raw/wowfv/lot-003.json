@@ -1,0 +1,1326 @@
+[
+ {
+  "video": "7wCSSIQ6VJE",
+  "channel": "WoW Campfire",
+  "kind": "tip",
+  "title": "Goulet : ton drapeau doit être à la base pour marquer",
+  "context": "WoW Forever, PvP, Goulet des Chanteguerres (10 contre 10), règles du drapeau",
+  "steps": [],
+  "fr": "Tu ne marques que si ton propre drapeau est chez toi. Si les deux équipes portent un drapeau, personne ne marque tant qu’un porteur n’est pas mort et son drapeau rendu.",
+  "en": "You can only capture if your own flag is at home. When both teams carry a flag, nobody scores until one carrier dies and the flag is returned.",
+  "tags": [
+   "goulet",
+   "drapeau",
+   "objectif",
+   "pvp",
+   "wow-forever"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "7wCSSIQ6VJE",
+  "channel": "WoW Campfire",
+  "kind": "tip",
+  "title": "Goulet : ce qui te fait lâcher le drapeau",
+  "context": "WoW Forever, PvP, Goulet des Chanteguerres (10 contre 10), porteur de drapeau",
+  "steps": [],
+  "fr": "Monter sur ta monture, Bloc de glace, Bouclier divin, Bénédiction de protection et Feindre la mort font tomber le drapeau. Tu ne peux pas non plus le porter en étant camouflé. Pour le donner à un allié plus solide ou plus rapide, clique sur l’icône du drapeau dans tes améliorations.",
+  "en": "Mounting, Ice Block, Divine Shield, Blessing of Protection and Feign Death all drop the flag, and you cannot carry it in stealth. Click the flag buff icon to hand it to a tankier or faster teammate.",
+  "tags": [
+   "goulet",
+   "drapeau",
+   "porteur",
+   "pvp",
+   "wow-forever"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "7wCSSIQ6VJE",
+  "channel": "WoW Campfire",
+  "kind": "plan",
+  "title": "Goulet : répartir l’équipe en trois rôles",
+  "context": "WoW Forever, PvP, Goulet des Chanteguerres (10 contre 10), groupe aléatoire",
+  "steps": [
+   "Laisse 2 ou 3 joueurs en défense dans la salle du drapeau",
+   "Envoie 3 joueurs prendre le drapeau : un porteur et une ou deux escortes, avec un soigneur si possible",
+   "Place tous les autres au milieu pour ouvrir la route à ton porteur et attraper celui d’en face",
+   "Sors par le tunnel, c’est le plus rapide ; s’il est bouché, passe par la rampe, le cimetière ou le côté",
+   "Ramène le drapeau par le milieu, protégé par ton équipe"
+  ],
+  "fr": "Un plan simple qui marche même sans vocal : défense, équipe du drapeau, milieu de terrain.",
+  "en": "A simple plan that works in pickup groups: 2-3 on defense, 3 as the flag team, everyone else holding midfield. The tunnel is the fastest exit but also the most expected one.",
+  "tags": [
+   "goulet",
+   "plan",
+   "drapeau",
+   "equipe",
+   "pvp",
+   "wow-forever"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "7wCSSIQ6VJE",
+  "channel": "WoW Campfire",
+  "kind": "plan",
+  "title": "Goulet : débloquer une partie où les deux drapeaux sont pris",
+  "context": "WoW Forever, PvP, Goulet des Chanteguerres (10 contre 10), deux porteurs en vie",
+  "steps": [
+   "Garde ton porteur en vie, caché près de ta base",
+   "Envoie la plupart des joueurs chercher le porteur ennemi",
+   "Tue d’abord ses soigneurs : sans soins, il tombe vite",
+   "Clique sur ton drapeau tombé pour le renvoyer à la base, puis marque"
+  ],
+  "fr": "Il n’y a ni limite de temps ni malus sur le porteur : le blocage peut durer longtemps. C’est l’équipe qui chasse le mieux qui gagne.",
+  "en": "There is no timer and no carrier debuff, so stalemates can last. Hide your carrier near base, send most players at theirs, kill the healers first, then return your flag.",
+  "tags": [
+   "goulet",
+   "drapeau",
+   "egalite",
+   "soigneur",
+   "pvp",
+   "wow-forever"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "7wCSSIQ6VJE",
+  "channel": "WoW Campfire",
+  "kind": "tip",
+  "title": "Goulet : bien utiliser les bonus au sol",
+  "context": "WoW Forever, PvP, Goulet des Chanteguerres (10 contre 10), bonus de la carte",
+  "steps": [],
+  "fr": "La vitesse est dans chaque tunnel et dure 10 secondes. La restauration, dans deux huttes du milieu, rend vie et mana mais s’arrête si tu prends des dégâts : prends-la entre deux combats. Le berserker, dans les deux autres huttes, augmente tes dégâts mais aussi ceux que tu reçois : garde-le pour une grosse attaque.",
+  "en": "Speed sits in each tunnel (10 seconds). Restoration, in two midfield huts, refills health and mana but breaks on damage, so use it between fights. Berserking, in the other two huts, raises damage dealt and taken: take it before a big push.",
+  "tags": [
+   "goulet",
+   "bonus",
+   "carte",
+   "pvp",
+   "wow-forever"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "7wCSSIQ6VJE",
+  "channel": "WoW Campfire",
+  "kind": "tip",
+  "title": "Goulet : piéger le drapeau en défense",
+  "context": "WoW Forever, PvP, Goulet des Chanteguerres (10 contre 10), défense de la base",
+  "steps": [],
+  "fr": "Ne restez pas collés : une seule Nova de givre ou un seul totem vous bloquerait tous. Posez pièges et totems sur le drapeau, ou cachez-y un joueur camouflé, pour arrêter tout de suite celui qui le prend.",
+  "en": "Spread out so one Frost Nova or Earthbind does not catch everyone. Put traps, totems or a stealthed player right on the flag to stop whoever grabs it.",
+  "tags": [
+   "goulet",
+   "defense",
+   "piege",
+   "totem",
+   "camouflage",
+   "pvp",
+   "wow-forever"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "7wCSSIQ6VJE",
+  "channel": "WoW Campfire",
+  "kind": "tip",
+  "title": "Goulet : qui porte le drapeau, qui défend",
+  "context": "WoW Forever, PvP, Goulet des Chanteguerres (10 contre 10), choix des classes",
+  "steps": [],
+  "fr": "Pour porter : Druide Farouche en premier (il casse les ralentissements, va vite et se soigne), sinon Guerrier ou Paladin en équipement de tank avec un soigneur. Le Mage Givre et le Chaman peuvent dépanner. Pour défendre : Voleur et Druide camouflés, ou Chasseur avec piège de givre et fusée éclairante.",
+  "en": "Carriers: Feral Druid first, then a tank-geared Warrior or Paladin with a healer; Frost Mage and Shaman can also do it. Defenders: stealthed Rogues and Druids, or a Hunter with Frost Trap and Flare.",
+  "tags": [
+   "goulet",
+   "druide",
+   "guerrier",
+   "paladin",
+   "chasseur",
+   "voleur",
+   "pvp",
+   "wow-forever"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "7wCSSIQ6VJE",
+  "channel": "WoW Campfire",
+  "kind": "build",
+  "title": "Goulet : une composition de groupe qui marche",
+  "context": "WoW Forever, PvP, Goulet des Chanteguerres (10 contre 10), groupe organisé de 10",
+  "steps": [
+   "Prends 2 ou 3 soigneurs parmi Prêtre, Paladin, Druide et Chaman",
+   "Ajoute un porteur principal : Druide Farouche ou Guerrier",
+   "Garde un joueur camouflé et un Chasseur pour la défense",
+   "Complète avec des dégâts pour le milieu : Mage, Démoniste, Chaman, Guerrier"
+  ],
+  "fr": "Si tu montes ton groupe, couvre chaque rôle avant d’empiler les dégâts.",
+  "en": "Two or three healers, one main carrier (Feral or Warrior), one stealther and one Hunter on defense, and damage dealers for midfield.",
+  "tags": [
+   "goulet",
+   "composition",
+   "groupe",
+   "pvp",
+   "wow-forever"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "7wCSSIQ6VJE",
+  "channel": "WoW Campfire",
+  "kind": "tip",
+  "title": "Arathi : seules les bases donnent des points",
+  "context": "WoW Forever, PvP, Bassin d’Arathi (15 contre 15), règles de capture",
+  "steps": [],
+  "fr": "Tuer des joueurs ne rapporte aucune ressource. Après ton clic sur le drapeau, la base reste contestée une minute entière avant d’être à toi. Quatre bases rapportent environ deux fois plus que trois, et la première équipe à 2 000 gagne.",
+  "en": "Kills give no resources, only bases do. A clicked base stays contested for a full minute. Four bases pay about twice as much as three; first to 2,000 wins.",
+  "tags": [
+   "arathi",
+   "base",
+   "ressources",
+   "pvp",
+   "wow-forever"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "7wCSSIQ6VJE",
+  "channel": "WoW Campfire",
+  "kind": "tip",
+  "title": "Arathi : défends sur le drapeau",
+  "context": "WoW Forever, PvP, Bassin d’Arathi (15 contre 15), défense des bases",
+  "steps": [],
+  "fr": "Laisse 3 joueurs sur une base prise ; 2 suffisent à l’écurie ou à la ferme. Bats-toi sur le drapeau et ne suis pas celui qui essaie de t’attirer plus loin. Une base perdue te coûte plus d’une minute à reprendre.",
+  "en": "Leave 3 defenders on a base, 2 at stables or farm. Fight on the flag and ignore baits: a lost base takes over a minute to win back.",
+  "tags": [
+   "arathi",
+   "defense",
+   "base",
+   "pvp",
+   "wow-forever"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "7wCSSIQ6VJE",
+  "channel": "WoW Campfire",
+  "kind": "plan",
+  "title": "Arathi : l’ouverture en 5-5-5",
+  "context": "WoW Forever, PvP, Bassin d’Arathi (15 contre 15), début de partie",
+  "steps": [
+   "Fais prendre ta base de départ (écurie ou ferme) par un seul joueur en sortant",
+   "Envoie 5 joueurs à la scierie, 5 à la forge et 5 à la mine d’or",
+   "Mets dans chaque groupe un soigneur, un joueur camouflé ou éclaireur, et des dégâts avec du contrôle",
+   "Si tu tiens 4 bases tôt, arrête d’attaquer et défends"
+  ],
+  "fr": "C’est le départ le plus courant. Tenir quatre bases tôt suffit en général pour gagner.",
+  "en": "The most common opener: one player caps home, five each go to lumber mill, blacksmith and gold mine, each team with a healer and a stealther or scout. Holding four early usually wins.",
+  "tags": [
+   "arathi",
+   "ouverture",
+   "plan",
+   "pvp",
+   "wow-forever"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "7wCSSIQ6VJE",
+  "channel": "WoW Campfire",
+  "kind": "plan",
+  "title": "Arathi : gagner avec trois bases",
+  "context": "WoW Forever, PvP, Bassin d’Arathi (15 contre 15), plan prudent",
+  "steps": [
+   "Tiens ta base de départ, la forge et une seule des deux autres : scierie ou mine",
+   "Ne va pas chercher la quatrième si cela vide une base",
+   "Garde quelques joueurs mobiles près du milieu pour aider vite",
+   "Ne poursuis pas les ennemis vers leur départ",
+   "Près de 2 000 points, tout le monde reste sur les drapeaux"
+  ],
+  "fr": "Trois bases gagnent la partie si tu n’en perds jamais une. Chaque combat loin d’un drapeau est inutile.",
+  "en": "Three bases win if you never lose one: home, blacksmith, and lumber mill or mine. Keep a few floaters near the middle and never empty a base for a fourth.",
+  "tags": [
+   "arathi",
+   "plan",
+   "defense",
+   "forge",
+   "pvp",
+   "wow-forever"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "7wCSSIQ6VJE",
+  "channel": "WoW Campfire",
+  "kind": "tip",
+  "title": "Arathi : la forge est la base clé",
+  "context": "WoW Forever, PvP, Bassin d’Arathi (15 contre 15), position",
+  "steps": [],
+  "fr": "La forge est au centre : son cimetière te rapproche de presque tout et ses deux ponts sont faciles à bloquer. Tiens aussi la scierie ou la mine, sinon tu te retrouves coincé au milieu à défendre des deux côtés.",
+  "en": "The blacksmith is central, its graveyard reaches almost everything and its two bridges are easy to block. Also hold lumber mill or mine so you are not squeezed from both sides.",
+  "tags": [
+   "arathi",
+   "forge",
+   "carte",
+   "pvp",
+   "wow-forever"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "7wCSSIQ6VJE",
+  "channel": "WoW Campfire",
+  "kind": "plan",
+  "title": "Arathi : revenir quand tu perds",
+  "context": "WoW Forever, PvP, Bassin d’Arathi (15 contre 15), équipe menée",
+  "steps": [
+   "Ne partez pas chacun vers une base différente",
+   "Ouvre la carte (M) et trouve la base la moins gardée, souvent la mine d’or",
+   "Attaquez-la tous ensemble",
+   "Envoie un ou deux joueurs camouflés sur leur base de départ pour attirer des défenseurs",
+   "Fais une fausse attaque sur une base, puis prends celle qu’ils viennent de quitter",
+   "Si l’écart est très grand, vise quatre bases"
+  ],
+  "fr": "À trois bases contre deux, il suffit d’en retourner une seule. Quatre bases rapportent environ deux fois plus que trois, c’est ce qui permet les vraies remontées.",
+  "en": "Down 3-2 you only need to flip one. Hit the least defended base together (often gold mine), back-cap their home with stealthers, fake a push, and go for four if far behind.",
+  "tags": [
+   "arathi",
+   "retour",
+   "plan",
+   "camouflage",
+   "pvp",
+   "wow-forever"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "7wCSSIQ6VJE",
+  "channel": "WoW Campfire",
+  "kind": "tip",
+  "title": "Arathi : les outils de classe utiles",
+  "context": "WoW Forever, PvP, Bassin d’Arathi (15 contre 15), classes",
+  "steps": [],
+  "fr": "Garde un sort instantané pour couper la capture d’un drapeau : tout dégât l’arrête. Le Chaman tient bien une base avec un totem de lien terrestre sur le drapeau. Le Prêtre peut faire tomber un ennemi de la falaise de la scierie avec Contrôle mental. Le Démoniste repère avec l’Œil de Kilrogg.",
+  "en": "Keep an instant ability ready to break flag captures. Shamans hold bases with Earthbind on the flag, Priests can Mind Control people off the lumber mill cliff, Warlocks scout with Eye of Kilrogg.",
+  "tags": [
+   "arathi",
+   "chaman",
+   "pretre",
+   "demoniste",
+   "pvp",
+   "wow-forever"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "7wCSSIQ6VJE",
+  "channel": "WoW Campfire",
+  "kind": "tip",
+  "title": "Honneur et points de rang sont deux choses différentes",
+  "context": "WoW Forever, PvP, toutes classes, progression, info du 10 déc. 2026",
+  "steps": [],
+  "fr": "L’honneur est une monnaie : tu le dépenses pour l’équipement, avec un maximum de 25 000 en réserve. Les points de rang remplissent ton rang et ne se dépensent jamais. Acheter ne ralentit donc pas ton rang, et ton rang ne baisse pas avant la fin de la saison.",
+  "en": "Honor is currency, capped at 25,000. Rank points only fill your rank and are never spent. Buying gear never slows your rank, and rank does not decay until the season ends.",
+  "tags": [
+   "honneur",
+   "rang",
+   "progression",
+   "pvp",
+   "wow-forever"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "7wCSSIQ6VJE",
+  "channel": "WoW Campfire",
+  "kind": "plan",
+  "title": "Équipement PvP : du bleu à l’épique",
+  "context": "WoW Forever, PvP, niveau 55 à 60, équipement, info du 10 déc. 2026",
+  "steps": [
+   "Dès le niveau 55, achète l’ensemble bleu avec de l’honneur et des marques, sans rang demandé",
+   "Garde les marques du Goulet pour jambes, gants et brassards",
+   "Garde les marques d’Arathi pour torse, épaules et ceinture",
+   "Au rang 8, améliore brassards et ceinture ; au rang 9, bottes ; au rang 10, gants",
+   "Au rang 12, jambes et épaules ; au rang 13, torse et tête",
+   "Au rang 14, prends les armes épiques"
+  ],
+  "fr": "Chaque rang à partir du 8 débloque l’amélioration en épique de certaines pièces bleues. Le rang 11 donne accès aux montures de guerre.",
+  "en": "Blue PvP set at 55 needs only honor and marks. Ranks 8 to 13 unlock epic upgrades slot by slot, rank 11 the war mounts, rank 14 the epic weapons.",
+  "tags": [
+   "equipement",
+   "rang",
+   "honneur",
+   "marques",
+   "pvp",
+   "wow-forever"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "8x0Q-OR2uo8",
+  "channel": "Mehr Sieglinde",
+  "kind": "tip",
+  "title": "Points de rang : joue le champ de bataille de la semaine",
+  "context": "WoW Forever, PvP, toutes classes, points de rang, info du 20 nov. 2026",
+  "steps": [],
+  "fr": "Regarde le calendrier du jeu : le champ de bataille de la semaine donne 150 points par victoire et 35 par défaite, contre 100 et 25 pour les autres. C’est aussi lui qui rapporte le plus d’honneur. Une autre vidéo (10 déc.) annonce 150 et 35 pour toutes les parties : vérifie le gain affiché après ta première partie.",
+  "en": "Check the in-game calendar: the weekly battleground gives 150 rank points per win and 35 per loss, versus 100 and 25 normally. It also gives the most honor. Another video (Dec 10) gives 150/35 for every battleground, so check the gain shown after your first match.",
+  "tags": [
+   "rang",
+   "calendrier",
+   "honneur",
+   "pvp",
+   "wow-forever"
+  ],
+  "level": "low",
+  "verif": "corrige"
+ },
+ {
+  "video": "8x0Q-OR2uo8",
+  "channel": "Mehr Sieglinde",
+  "kind": "tip",
+  "title": "La vallée d’Alterac ne donne pas de points de rang",
+  "context": "WoW Forever, PvP, vallée d’Alterac, points de rang, info du 20 nov. 2026",
+  "steps": [],
+  "fr": "Pour monter ton rang, joue le Goulet, Arathi ou les îles des Sombrelances. Alterac donne de l’honneur, mais réduit, et sert surtout pour sa réputation. Une autre vidéo (10 déc.) dit que chaque champ de bataille en donne, sans parler d’Alterac : vérifie sur ta barre de rang.",
+  "en": "For rank, play Warsong, Arathi or the Darkspear battleground. Alterac Valley gives no rank points and reduced honor; play it for reputation. Another video (Dec 10) says every battleground gives them, without mentioning Alterac: check your rank bar.",
+  "tags": [
+   "alterac",
+   "rang",
+   "reputation",
+   "pvp",
+   "wow-forever"
+  ],
+  "level": "low",
+  "verif": "corrige"
+ },
+ {
+  "video": "8x0Q-OR2uo8",
+  "channel": "Mehr Sieglinde",
+  "kind": "tip",
+  "title": "Quête PvP de la semaine : rattrape les anciennes",
+  "context": "WoW Forever, PvP, niveau 60, quête à Gadgetzan (Tanaris), info du 20 nov. 2026",
+  "steps": [],
+  "fr": "La quête PvP de la semaine (« Champ d’honneur ») se prend en Tanaris et donne des points de rang et de l’honneur. Les semaines manquées restent disponibles : tu peux en faire plusieurs à la suite.",
+  "en": "The weekly PvP quest (Field of Honor) in Tanaris gives rank points and honor. Missed weeks stay available, so you can do several in a row.",
+  "tags": [
+   "quete",
+   "rang",
+   "tanaris",
+   "pvp",
+   "wow-forever"
+  ],
+  "level": "low",
+  "verif": "corrige"
+ },
+ {
+  "video": "8x0Q-OR2uo8",
+  "channel": "Mehr Sieglinde",
+  "kind": "tip",
+  "title": "Tu peux commencer le rang en retard",
+  "context": "WoW Forever, PvP, toutes classes, progression de saison, info du 20 nov. 2026",
+  "steps": [],
+  "fr": "Le rang maximum monte chaque semaine, et tu n’as pas à suivre les étapes une par une. Quand un plafond est ouvert, tu peux partir de zéro et l’atteindre d’un coup, avec plus de parties à jouer. Une pause ne te fait rien perdre.",
+  "en": "The rank cap rises weekly, but you can climb from zero to the current cap in one go. Taking weeks off costs nothing.",
+  "tags": [
+   "rang",
+   "saison",
+   "rattrapage",
+   "pvp",
+   "wow-forever"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "GgH2s6QxxIk",
+  "channel": "Skill Capped WoW PvP Guides",
+  "kind": "tip",
+  "title": "Choisir son soigneur en champ de bataille",
+  "context": "WoW Forever, PvP, soigneurs, niveau 60",
+  "steps": [],
+  "fr": "Paladin Sacré : reste derrière et soigne le milieu. Prêtre Discipline : plus de dégâts mais doit rester sur place. Prêtre Sacré : soigne en bougeant. Chaman : gêne l’ennemi avec Purge et Horion de terre. Druide Restauration : joue la carte et les objectifs.",
+  "en": "Holy Paladin sits back in midfield. Disc deals more damage but stands still, Holy Priest heals on the move, Shaman disrupts with Purge and Earth Shock, Resto Druid plays the map.",
+  "tags": [
+   "soigneur",
+   "paladin",
+   "pretre",
+   "chaman",
+   "druide",
+   "pvp",
+   "wow-forever"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "GgH2s6QxxIk",
+  "channel": "Skill Capped WoW PvP Guides",
+  "kind": "reflex",
+  "title": "Soigneur : dissipe d’abord ton guerrier contrôlé",
+  "context": "WoW Forever, PvP, Prêtre ou Paladin, combat de groupe au milieu",
+  "steps": [],
+  "fr": "Quand ton allié de mêlée prend une Métamorphose ou une Nova de givre, dissipe tout de suite pour qu’il continue à frapper. Le Prêtre retire deux effets d’un coup.",
+  "en": "When your melee ally is polymorphed or frozen, dispel at once so they keep hitting. Priests remove two debuffs per cast.",
+  "tags": [
+   "soigneur",
+   "dissipation",
+   "pretre",
+   "paladin",
+   "pvp",
+   "wow-forever"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "GgH2s6QxxIk",
+  "channel": "Skill Capped WoW PvP Guides",
+  "kind": "reflex",
+  "title": "Dissipe la potion de libre action adverse",
+  "context": "WoW Forever, PvP, Prêtre ou Chaman, combat de groupe",
+  "steps": [],
+  "fr": "Quand un ennemi a un bouclier ou une potion de libre action, retire-la avec ta dissipation offensive ou Purge. C’est l’un des apports les plus précieux en PvP actuellement.",
+  "en": "When an enemy has a shield or Free Action Potion active, strip it with offensive dispel or Purge. It is some of the most valuable utility right now.",
+  "tags": [
+   "dissipation",
+   "purge",
+   "potion",
+   "chaman",
+   "pretre",
+   "pvp",
+   "wow-forever"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "PjtC5eSVl70",
+  "channel": "Partywaffles",
+  "kind": "build",
+  "title": "Paladin Vindicte : version à alternance de sceaux",
+  "context": "WoW Forever, PvP, niveau 60, Paladin Vindicte, talents (partiel : l’arbre complet n’est pas lu), 14 déc. 2026",
+  "steps": [
+   "En Vindicte, prends les talents de dégâts, Courroux descellé (Unsealed Wrath) (copies de sceau) et Repentir",
+   "En Protection, prends les 3 % de toucher",
+   "En Sacré, prends les 10 % de Force, l’amélioration des sceaux et du jugement, puis la réduction de mana",
+   "Atteins 5 % de toucher au total avant toute autre statistique"
+  ],
+  "fr": "Cette version sert à la fois en donjon et en PvP. Elle est à son mieux dans les longs combats, avec un soigneur qui te garde en vie.",
+  "en": "Works in both PvE and PvP: Ret damage talents with Unsealed Wrath and Repentance, 3% hit in Protection, 10% strength and seal/judgement talents in Holy. Best in long fights with a healer.",
+  "tags": [
+   "paladin",
+   "vindicte",
+   "talents",
+   "sceaux",
+   "pvp",
+   "wow-forever"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "PjtC5eSVl70",
+  "channel": "Partywaffles",
+  "kind": "build",
+  "title": "Paladin Horion sacré : dégâts immédiats",
+  "context": "WoW Forever, PvP, niveau 60, Paladin hybride Vindicte et Sacré, talents (partiel), 14 déc. 2026",
+  "steps": [
+   "Garde la même partie Vindicte, mais sans Courroux descellé (Unsealed Wrath)",
+   "Descends dans l’arbre Sacré jusqu’à Horion sacré",
+   "Prends au passage le toucher et Faveur divine",
+   "Ajoute de la puissance des sorts sur l’équipement"
+  ],
+  "fr": "Tu n’as aucun sceau à alterner et rien à préparer : tu entres, tu tues, tu sors. Moins bon si tu es seul contre plusieurs ou si le combat dure. Depuis le 15 décembre, Horion sacré soigne aussi beaucoup plus, ce qui t’aide à tenir.",
+  "en": "Same Ret side without Unsealed Wrath, then Holy down to Holy Shock with hit and Divine Favor. On-demand burst with nothing to build up; weaker in 1vX and long fights. Since the December 15 hotfix Holy Shock also heals for much more, which helps you survive.",
+  "tags": [
+   "paladin",
+   "horion-sacre",
+   "talents",
+   "pvp",
+   "wow-forever"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "PjtC5eSVl70",
+  "channel": "Partywaffles",
+  "kind": "plan",
+  "title": "Paladin : alterner les sceaux pour le gros coup",
+  "context": "WoW Forever, PvP, niveau 60, Paladin Vindicte avec Courroux descellé (Unsealed Wrath) et arme lente",
+  "steps": [
+   "Active Sceau d’autorité",
+   "Utilise Jugement et Frappe sacrée dès qu’ils sont prêts",
+   "Porte trois attaques automatiques pour obtenir trois copies",
+   "Passe à Sceau de piété et porte une seule attaque : les trois copies partent ensemble",
+   "Reviens à Sceau d’autorité et recommence"
+  ],
+  "fr": "Ton pic de dégâts arrive au moment du changement de sceau. Un compteur affiché à l’écran aide à voir les trois copies.",
+  "en": "Land three autos with Seal of Command, swap to Seal of Righteousness for one hit to release all three copies, then swap back. A stack tracker helps.",
+  "tags": [
+   "paladin",
+   "rotation",
+   "sceaux",
+   "pvp",
+   "wow-forever"
+  ],
+  "level": "high",
+  "verif": "corrige"
+ },
+ {
+  "video": "PjtC5eSVl70",
+  "channel": "Partywaffles",
+  "kind": "tip",
+  "title": "Paladin : l’ordre de priorité des dégâts",
+  "context": "WoW Forever, PvP, niveau 60, Paladin Vindicte, les deux versions",
+  "steps": [],
+  "fr": "Ne frappe jamais sans sceau actif. Ensuite : Jugement, puis Frappe sacrée, puis Consécration si tu as du mana. Garde Jugement seulement si tu prépares un étourdissement.",
+  "en": "Never auto-attack without a seal. Then Judgement, Holy Strike, and Consecration as filler if mana allows. Hold Judgement only for a planned stun.",
+  "tags": [
+   "paladin",
+   "rotation",
+   "priorite",
+   "pvp",
+   "wow-forever"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "PjtC5eSVl70",
+  "channel": "Partywaffles",
+  "kind": "plan",
+  "title": "Paladin Horion sacré : tuer pendant l’étourdissement",
+  "context": "WoW Forever, PvP, niveau 60, Paladin Horion sacré",
+  "steps": [
+   "Active Sceau d’autorité avant d’entrer",
+   "Étourdis avec Marteau de la justice",
+   "Lance en même temps attaque automatique, Jugement et Frappe sacrée : Jugement est hors temps de recharge global",
+   "Lance Faveur divine puis Horion sacré, le critique est garanti",
+   "Termine avec Marteau de courroux dès que la cible est assez basse"
+  ],
+  "fr": "Tout doit tomber dans la durée de l’étourdissement. Contre une cible peu équipée, cela peut suffire à la tuer.",
+  "en": "Seal of Command on, Hammer of Justice, then auto, Judgement and Holy Strike together, Divine Favor plus Holy Shock for a guaranteed crit, finish with Hammer of Wrath.",
+  "tags": [
+   "paladin",
+   "burst",
+   "horion-sacre",
+   "etourdissement",
+   "pvp",
+   "wow-forever"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "PjtC5eSVl70",
+  "channel": "Partywaffles",
+  "kind": "build",
+  "title": "Paladin PvP : équipement et statistiques",
+  "context": "WoW Forever, PvP, niveau 60, Paladin Vindicte, équipement, 14 déc. 2026",
+  "steps": [
+   "Atteins d’abord 5 % de toucher",
+   "Prends l’équipement PvP du marchand, puis améliore-le en épique avec ton rang",
+   "Complète avec la réputation d’Alterac, dont l’arme La Force irrésistible (The Unstoppable Force)",
+   "Porte le bijou PvP, même en Humain",
+   "Ensuite, cherche Force, Intelligence, puissance des sorts et Endurance"
+  ],
+  "fr": "L’équipement PvP a déjà les bonnes statistiques, avec beaucoup d’Endurance. Prends une arme lente pour Sceau d’autorité.",
+  "en": "5% hit first, then vendor PvP gear upgraded to epic, Alterac Valley reputation gear including The Unstoppable Force, and the PvP trinket even as a Human. Use a slow weapon with Seal of Command.",
+  "tags": [
+   "paladin",
+   "equipement",
+   "statistiques",
+   "toucher",
+   "pvp",
+   "wow-forever"
+  ],
+  "level": "low",
+  "verif": "corrige"
+ },
+ {
+  "video": "PjtC5eSVl70",
+  "channel": "Partywaffles",
+  "kind": "build",
+  "title": "Paladin PvP : les enchantements",
+  "context": "WoW Forever, PvP, niveau 60, Paladin Vindicte, enchantements, 14 déc. 2026",
+  "steps": [
+   "Cape : +5 Agilité",
+   "Torse : +4 à toutes les statistiques",
+   "Poignets : +16 puissance des sorts",
+   "Mains : +15 Force",
+   "Pieds : +7 Agilité",
+   "Arme : Spell Blasting, ou Croisé si c’est trop cher"
+  ],
+  "fr": "Si le meilleur enchantement coûte trop cher, prends celui juste en dessous.",
+  "en": "Cloak +5 agility, chest +4 all stats, wrists +16 spell power, hands +15 strength, feet +7 agility, weapon Spell Blasting or Crusader as the budget option.",
+  "tags": [
+   "paladin",
+   "enchantements",
+   "equipement",
+   "pvp",
+   "wow-forever"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "PjtC5eSVl70",
+  "channel": "Partywaffles",
+  "kind": "tip",
+  "title": "Ingénierie : le meilleur métier pour le PvP",
+  "context": "WoW Forever, PvP, niveau 60, métiers, 14 déc. 2026",
+  "steps": [],
+  "fr": "Prends Ingénierie comme premier métier si le PvP compte pour toi. Le second est libre : un métier pour gagner de l’or convient très bien, car l’équipement PvP couvre déjà presque tout.",
+  "en": "Take Engineering as your main PvP profession. The second is free choice, gold-making included, since PvP gear covers most slots.",
+  "tags": [
+   "metier",
+   "ingenierie",
+   "pvp",
+   "wow-forever"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "5vaHu2tvXfw",
+  "channel": "Verdict Warcraft",
+  "kind": "tip",
+  "title": "Paladin Rétribution (Reckoning) : Bénédiction de sacrifice charge tes coups",
+  "context": "WoW Forever, PvP, niveau 60, Paladin avec le talent Rétribution (Reckoning), bug signalé le 19 déc. 2026, peut être corrigé",
+  "steps": [],
+  "fr": "Un critique reçu par l’allié sous ta Bénédiction de sacrifice peut te donner des charges de Rétribution. L’auteur parle clairement d’un bug : ne construis pas tout ton personnage dessus.",
+  "en": "Crits taken by an ally under your Blessing of Sacrifice can grant Reckoning stacks. The author calls it a bug, so it may be fixed at any time.",
+  "tags": [
+   "paladin",
+   "reckoning",
+   "sacrifice",
+   "bug",
+   "pvp",
+   "wow-forever"
+  ],
+  "level": "high",
+  "verif": "corrige"
+ },
+ {
+  "video": "5vaHu2tvXfw",
+  "channel": "Verdict Warcraft",
+  "kind": "plan",
+  "title": "Paladin Rétribution (Reckoning) : décharger sur une cible",
+  "context": "WoW Forever, PvP, niveau 60, Paladin avec le talent Rétribution (Reckoning), Arathi en groupe organisé, 19 déc. 2026",
+  "steps": [
+   "Pose Bénédiction de sacrifice sur un allié qui se fait frapper",
+   "Laisse monter les charges de Rétribution (4 au maximum)",
+   "Passe à Sceau de piété, le meilleur sceau pour cela selon l’auteur",
+   "Étourdis la cible et frappe pour tout libérer"
+  ],
+  "fr": "Cette version demande une équipe qui te soigne. Un seul Paladin par équipe peut vraiment en profiter, car les charges dépendent de Bénédiction de sacrifice.",
+  "en": "Put Sacrifice on an ally under attack, build stacks, swap to Seal of Righteousness, stun and unload. Needs healing, and only one Paladin per team benefits fully.",
+  "tags": [
+   "paladin",
+   "reckoning",
+   "burst",
+   "sceaux",
+   "pvp",
+   "wow-forever"
+  ],
+  "level": "high",
+  "verif": "corrige"
+ },
+ {
+  "video": "UlURpwOOsgY",
+  "channel": "BuaLock",
+  "kind": "plan",
+  "title": "Démoniste Destruction : l’enchaînement de dégâts",
+  "context": "WoW Forever, PvP, niveau 60, Démoniste Destruction, champs de bataille, 5 déc. 2026",
+  "steps": [
+   "Pose Malédiction des éléments",
+   "Pose Immolation",
+   "Lance Incinérer",
+   "Avant qu’Incinérer touche, lance Brûlure de l’ombre pour augmenter tes dégâts de Feu de 20 %",
+   "Enchaîne avec Conflagration, qui augmente tes dégâts d’Ombre de 20 %"
+  ],
+  "fr": "L’ordre compte : Brûlure de l’ombre doit partir pendant qu’Incinérer est en l’air pour que le bonus s’applique.",
+  "en": "Curse of the Elements, Immolate, Incinerate, then Shadowburn before Incinerate lands (+20% fire), then Conflagrate (+20% shadow).",
+  "tags": [
+   "demoniste",
+   "destruction",
+   "burst",
+   "pvp",
+   "wow-forever"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "0WlOo4JF7QA",
+  "channel": "Aphane",
+  "kind": "tip",
+  "title": "Voleur : contrôler vaut mieux que tuer",
+  "context": "WoW Forever, PvP, niveau 60, Voleur, champs de bataille, 21 déc. 2026",
+  "steps": [],
+  "fr": "Contre plusieurs ennemis, bloque-les plutôt que de te concentrer sur un seul. Avec le talent Fuite rapide (Quick Getaway), tu peux assommer deux cibles, puis ajouter Coup bas, Aiguillon perfide, Suriner et Cécité.",
+  "en": "Against several enemies, lock them down rather than tunnelling one. Quick Getaway allows two saps; add Cheap Shot, Kidney Shot, Gouge and Blind.",
+  "tags": [
+   "voleur",
+   "controle",
+   "assommer",
+   "pvp",
+   "wow-forever"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "0WlOo4JF7QA",
+  "channel": "Aphane",
+  "kind": "plan",
+  "title": "Voleur : ouverture pour tuer vite",
+  "context": "WoW Forever, PvP, niveau 60, Voleur, cible seule, 21 déc. 2026",
+  "steps": [
+   "Ouvre avec Coup bas",
+   "Enchaîne Frappe fantomatique et Garrot",
+   "Place un Aiguillon perfide complet",
+   "Lance Préméditation, Surin (Shank), puis Marque de mort (Death Mark)",
+   "Mets le plus de dégâts possible : Marque de mort explose vers la fin de l’étourdissement"
+  ],
+  "fr": "Une variante place Rupture à 3 points de combo juste après Coup bas. Si la situation ne permet pas d’étourdir, pars directement sur Garrot, Rupture et Marque de mort.",
+  "en": "Cheap Shot, Ghostly Strike, Garrote, full Kidney Shot, Premeditation, Shank, Death Mark. Variant: 3-point Rupture after Cheap Shot. Casual version: bleeds straight into Death Mark.",
+  "tags": [
+   "voleur",
+   "ouverture",
+   "burst",
+   "pvp",
+   "wow-forever"
+  ],
+  "level": "high",
+  "verif": "corrige"
+ },
+ {
+  "video": "0WlOo4JF7QA",
+  "channel": "Aphane",
+  "kind": "tip",
+  "title": "Voleur : réfléchis avant d’utiliser Marque de mort (Death Mark)",
+  "context": "WoW Forever, PvP, niveau 60, Voleur, cibles à surveiller, 21 déc. 2026",
+  "steps": [],
+  "fr": "Marque de mort compte comme une malédiction. Mages et Druides peuvent la retirer, un Paladin aussi avec Bénédiction de protection ou Bouclier divin, et un Orc grâce à son racial. Contre eux, ne compte pas sur l’explosion pour tuer.",
+  "en": "Death Mark is a curse: Mages, Druids, Paladins (Protection or bubble) and Orcs (racial) can remove it. Do not rely on its explosion against them.",
+  "tags": [
+   "voleur",
+   "malediction",
+   "mage",
+   "druide",
+   "paladin",
+   "orc",
+   "pvp",
+   "wow-forever"
+  ],
+  "level": "high",
+  "verif": "corrige"
+ },
+ {
+  "video": "0WlOo4JF7QA",
+  "channel": "Aphane",
+  "kind": "counter",
+  "title": "Contrer un Druide porteur de drapeau en Voleur",
+  "context": "WoW Forever, PvP, niveau 60, Voleur contre Druide, Goulet, 21 déc. 2026",
+  "steps": [
+   "Mets Poison douloureux (Wound Poison), qui réduit les soins, en main droite",
+   "Mets Poison affaiblissant, qui ralentit, en main gauche",
+   "Garde une seconde arme avec Poison douloureux pour en empiler plus vite",
+   "Empile les charges avant qu’il lance Régénération frénétique"
+  ],
+  "fr": "Sans réduction de soins, Régénération frénétique peut le ramener de presque mort à pleine vie.",
+  "en": "Wound Poison main hand, Crippling off hand, plus a spare Wound Poison weapon to stack faster. Without healing reduction, Frenzied Regeneration can refill the Druid.",
+  "tags": [
+   "voleur",
+   "druide",
+   "poison",
+   "drapeau",
+   "pvp",
+   "wow-forever"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "0WlOo4JF7QA",
+  "channel": "Aphane",
+  "kind": "build",
+  "title": "Voleur : équipement pour porter le drapeau",
+  "context": "WoW Forever, PvP, niveau 60, Voleur, Goulet (partiel), 21 déc. 2026",
+  "steps": [
+   "Porte surtout des pièces PvP pour l’Endurance",
+   "Accepte une arme moins forte si elle donne de l’Endurance",
+   "Prends le bijou Grand maître de l’arène (arène de Gurubashi, 12 bijoux de coffre à réunir) : son absorption dépasse 1 000 dégâts",
+   "Prévois une potion de libre action"
+  ],
+  "fr": "Quand tu portes le drapeau, ta survie passe avant tes dégâts. L’auteur a environ 6 600 points de vie dans sa version normale.",
+  "en": "Mostly PvP pieces for stamina, a stamina weapon even if weaker, the Arena Grand Master trinket from Gurubashi (12 chest trinkets needed, absorbs over 1,000) and a Free Action Potion.",
+  "tags": [
+   "voleur",
+   "drapeau",
+   "equipement",
+   "endurance",
+   "pvp",
+   "wow-forever"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "0WlOo4JF7QA",
+  "channel": "Aphane",
+  "kind": "tip",
+  "title": "Pouletisateur gnome (Gnomish Poultryizer) : sortir un lanceur de sorts du combat",
+  "context": "WoW Forever, PvP, niveau 60, objet d’ingénierie, 21 déc. 2026",
+  "steps": [],
+  "fr": "Cet objet change la cible en poulet pendant 15 secondes : elle ne lance plus rien et fait 66 % de dégâts en moins. Tout dégât casse l’effet, donc évite une cible avec des saignements. L’effet est magique et peut être dissipé. Il arrive que l’effet s’inverse : la cible est alors réduite au silence 20 secondes. Recharge : 5 minutes.",
+  "en": "Turns the target into a chicken for 15 seconds: no casting and 66% less damage. Breaks on damage, can be dispelled as magic, 5-minute cooldown. The effect can flip and silence the target for 20 seconds instead.",
+  "tags": [
+   "ingenierie",
+   "controle",
+   "objet",
+   "lanceur",
+   "pvp",
+   "wow-forever"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "KLt9fwgRFIE",
+  "channel": "Zalidan",
+  "kind": "tip",
+  "title": "Champs de bataille : l’expérience vient des marques",
+  "context": "WoW Forever, PvP, niveaux 10 à 59, montée de niveau, relevés de joueurs au 9 déc. 2026, peut changer",
+  "steps": [],
+  "fr": "La partie elle-même ne donne pas d’expérience : tu gagnes trois marques par victoire, une par défaite, et tu les rends par trois. Pour aller vite au niveau 60, les quêtes restent meilleures.",
+  "en": "Battlegrounds give marks, not direct XP: three per win, one per loss, handed in by threes. Questing is still faster to 60.",
+  "tags": [
+   "niveau",
+   "experience",
+   "marques",
+   "pvp",
+   "wow-forever"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "KLt9fwgRFIE",
+  "channel": "Zalidan",
+  "kind": "tip",
+  "title": "Rends tes marques au début de la tranche suivante",
+  "context": "WoW Forever, PvP, niveaux 19-20 et 29-30, montée de niveau, relevés de joueurs au 9 déc. 2026, peut changer",
+  "steps": [],
+  "fr": "L’expérience dépend de ton niveau le jour où tu rends les marques. Au niveau 19, 30 marques du Goulet valent environ 7 000 points ; au niveau 20, elles en valent 12 000. Joue en fin de tranche, rends au début de la suivante. Exception : ne compte pas sur ce gain de 39 à 40, car les remises ne donnent plus d’expérience entre 40 et 49.",
+  "en": "XP depends on your level at hand-in. Thirty Warsong marks are worth about 7,000 XP at 19 but 12,000 at 20. Play at the top of a bracket, hand in at the start of the next. Exception: not from 39 to 40, since hand-ins give no XP from 40 to 49.",
+  "tags": [
+   "niveau",
+   "marques",
+   "experience",
+   "goulet",
+   "pvp",
+   "wow-forever"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "KLt9fwgRFIE",
+  "channel": "Zalidan",
+  "kind": "plan",
+  "title": "Niveaux 40 à 49 : garde tes marques jusqu’à 50",
+  "context": "WoW Forever, PvP, niveaux 39 à 50, montée de niveau, relevés de joueurs au 9 déc. 2026, peut changer",
+  "steps": [
+   "À 39, rends tes marques seulement si tu comptes jouer beaucoup entre 40 et 49",
+   "Entre 40 et 49, n’en rends aucune : elles ne donnent plus d’expérience",
+   "Fais quand même les quêtes uniques : quatre bases en Arathi (3 900) et victoire aux Sombrelances (4 550)",
+   "Arrive à 50 avec 30 marques du Goulet et 30 d’Arathi",
+   "Rends tout au niveau 50"
+  ],
+  "fr": "Au niveau 50, chaque remise du Goulet ou d’Arathi rapporte 3 200 points. Avec deux réserves pleines, tu prends plus de 40 % du niveau d’un coup.",
+  "en": "Mark hand-ins give no XP from 40 to 49. Save 30 Warsong and 30 Arathi marks for level 50, where each hand-in pays 3,200 XP.",
+  "tags": [
+   "niveau",
+   "marques",
+   "experience",
+   "tranche-40",
+   "pvp",
+   "wow-forever"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "KLt9fwgRFIE",
+  "channel": "Zalidan",
+  "kind": "plan",
+  "title": "Niveau 20 : la première victoire en Arathi",
+  "context": "WoW Forever, PvP, niveau 20 à 29, Bassin d’Arathi, montée de niveau, relevés de joueurs au 9 déc. 2026, peut changer",
+  "steps": [
+   "Prends la quête « La bataille pour le bassin d’Arathi » avant d’entrer : Refuge de l’Ornière (Alliance) ou Trépas-d’Orgrim (Horde)",
+   "Attaque les quatre bases demandées quand elles sont à l’ennemi : mine, scierie, forge, et ferme (Alliance) ou écurie (Horde)",
+   "Gagne la partie pour avoir trois marques",
+   "Rends tes marques et la quête"
+  ],
+  "fr": "La première remise donne 2 350 points et la quête 2 000, soit 4 350 en une partie, contre 1 200 pour une victoire normale.",
+  "en": "Pick up the Arathi quest first, assault the four listed bases, win, then hand in: 2,350 + 2,000 XP versus 1,200 for a normal win.",
+  "tags": [
+   "niveau",
+   "arathi",
+   "quete",
+   "experience",
+   "pvp",
+   "wow-forever"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "KLt9fwgRFIE",
+  "channel": "Zalidan",
+  "kind": "plan",
+  "title": "Niveau 30 : une victoire aux îles des Sombrelances",
+  "context": "WoW Forever, PvP, niveaux 30 à 39, îles des Sombrelances, montée de niveau, relevés de joueurs au 9 déc. 2026, peut changer",
+  "steps": [
+   "Prends la quête « La bataille pour les îles des Sombrelances » dans les Tarides",
+   "Gagne une partie",
+   "Rends la quête (3 000 points) et tes trois marques (1 500 points)",
+   "Ensuite, reviens seulement pour le plaisir ou la réputation"
+  ],
+  "fr": "Entre 30 et 39, seule la première remise de marques des Sombrelances donne de l’expérience.",
+  "en": "Take the quest in the Barrens, win once, hand in quest (3,000 XP) and marks (1,500 XP). Further hand-ins there give no XP from 30 to 39.",
+  "tags": [
+   "niveau",
+   "sombrelances",
+   "quete",
+   "experience",
+   "pvp",
+   "wow-forever"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "KLt9fwgRFIE",
+  "channel": "Zalidan",
+  "kind": "tip",
+  "title": "Îles des Sombrelances : une base avant le drapeau",
+  "context": "WoW Forever, PvP, îles des Sombrelances (15 contre 15), niveau 30 et plus",
+  "steps": [],
+  "fr": "Le drapeau du centre ne se marque que dans une base déjà tenue par ton équipe : prends d’abord un des quatre points. Passe par les ponts, car l’eau est pleine de requins. La première équipe à 2 000 points gagne.",
+  "en": "The center flag only scores at a base your team already holds, so take one of the four points first. Use the bridges: the water is full of sharks. First to 2,000 wins.",
+  "tags": [
+   "sombrelances",
+   "drapeau",
+   "base",
+   "pvp",
+   "wow-forever"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "-ixlI_85hLE",
+  "channel": "Goldshire Mogger",
+  "kind": "tip",
+  "title": "Plus de vie : un étourdissement ne suffit plus",
+  "context": "WoW Forever, PvP, niveau 60, toutes classes, 19 déc. 2026, après la hausse des points de vie",
+  "steps": [],
+  "fr": "Depuis le 1er décembre, l’Endurance donne 15 points de vie au lieu de 10 après les 20 premiers, soit environ 35 % de vie en plus pour un niveau 60 normal. Garde toujours de quoi finir la cible après ton étourdissement.",
+  "en": "Since December 1, Stamina gives 15 health instead of 10 after the first 20, about 35% more health at 60. Always keep a finisher for after your stun.",
+  "tags": [
+   "points-de-vie",
+   "burst",
+   "endurance",
+   "pvp",
+   "wow-forever"
+  ],
+  "level": "low",
+  "verif": "corrige"
+ },
+ {
+  "video": "-ixlI_85hLE",
+  "channel": "Goldshire Mogger",
+  "kind": "plan",
+  "title": "Paladin Vindicte : le burst en cinq étapes",
+  "context": "WoW Forever, PvP, niveau 60, Paladin Vindicte avec Courroux descellé (Unsealed Wrath), 19 déc. 2026, après la hausse des points de vie",
+  "steps": [
+   "Frappe avec Sceau d’autorité jusqu’à trois copies ; elles durent 15 secondes",
+   "Étourdis 6 secondes avec Marteau de la justice, sans avoir utilisé Jugement avant",
+   "Lance Jugement : ses dégâts de base doublent sur une cible étourdie ; ajoute Jugement rapide (Swift Judgement) si tu l’as",
+   "Passe à Sceau de piété et utilise Frappe sacrée pour libérer les trois copies",
+   "Sous 20 % de vie, termine avec Marteau de courroux à 30 mètres"
+  ],
+  "fr": "Prépare, étourdis, juge, change de sceau, achève. Surveille ton mana : change de sceau pendant l’étourdissement, puis reviens aux coups normaux.",
+  "en": "Build three copies with Command, Hammer of Justice, Judgement (doubled base damage on stunned targets), swap to Righteousness with Holy Strike, finish with Hammer of Wrath under 20%.",
+  "tags": [
+   "paladin",
+   "vindicte",
+   "burst",
+   "etourdissement",
+   "pvp",
+   "wow-forever"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "-ixlI_85hLE",
+  "channel": "Goldshire Mogger",
+  "kind": "reflex",
+  "title": "Ta cible utilise son bijou : arrête ton burst",
+  "context": "WoW Forever, PvP, niveau 60, Paladin Vindicte, 19 déc. 2026, après la hausse des points de vie",
+  "steps": [],
+  "fr": "Quand l’ennemi casse ton étourdissement avec son bijou PvP, garde le reste de tes sorts. Son bijou est absent 5 minutes, alors que ton marteau revient en une minute environ.",
+  "en": "If the enemy trinkets your stun, stop and save your burst. Their trinket is gone for 5 minutes; your hammer is back in about one.",
+  "tags": [
+   "paladin",
+   "bijou",
+   "etourdissement",
+   "pvp",
+   "wow-forever"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "-ixlI_85hLE",
+  "channel": "Goldshire Mogger",
+  "kind": "tip",
+  "title": "Paladin : Bouclier divin tôt, Imposition des mains après",
+  "context": "WoW Forever, PvP, niveau 60, Paladin, défense, 19 déc. 2026, après la hausse des points de vie",
+  "steps": [],
+  "fr": "Bouclier divin, Bénédiction de protection et Rempart de templier (Templar’s Bulwark) partagent une minute d’attente (Longanimité), pas Imposition des mains. Utilise ton bouclier dès que le combat tourne mal, sans attendre 5 % de vie. Tes dégâts sont réduits de moitié dessous : sers-t’en pour te soigner.",
+  "en": "Divine Shield, Blessing of Protection and Templar’s Bulwark share one minute of Forbearance; Lay on Hands ignores it. Shield early, and heal inside since your damage is halved.",
+  "tags": [
+   "paladin",
+   "defense",
+   "bouclier-divin",
+   "pvp",
+   "wow-forever"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "-ixlI_85hLE",
+  "channel": "Goldshire Mogger",
+  "kind": "tip",
+  "title": "Potions contre les contrôles : laquelle et quand",
+  "context": "WoW Forever, PvP, niveau 60, toutes classes, consommables, 19 déc. 2026, après la hausse des points de vie",
+  "steps": [],
+  "fr": "La potion de libre action protège des étourdissements et ralentissements pendant 30 secondes, mais bois-la avant d’être touché. La potion de vive action (Living Action Potion) dure 5 secondes et te libère aussi d’un contrôle déjà en cours.",
+  "en": "Free Action Potion gives 30 seconds of stun and slow immunity but must be drunk beforehand. Living Action Potion lasts 5 seconds and also breaks the current one.",
+  "tags": [
+   "potion",
+   "consommable",
+   "etourdissement",
+   "pvp",
+   "wow-forever"
+  ],
+  "level": "low",
+  "verif": "corrige"
+ },
+ {
+  "video": "-ixlI_85hLE",
+  "channel": "Goldshire Mogger",
+  "kind": "tip",
+  "title": "Prends le nouveau bijou PvP au rang 2",
+  "context": "WoW Forever, PvP, rang 2, toutes classes, équipement, 19 déc. 2026, après la hausse des points de vie",
+  "steps": [],
+  "fr": "L’Insigne supérieur (Greater Insignia) retire tous les contrôles : étourdissements, peurs, ralentissements. Les anciennes n’en retirent que certains, selon ta classe.",
+  "en": "The new Greater Insignia at rank 2 removes every control effect, while the old ones only clear some, depending on class.",
+  "tags": [
+   "bijou",
+   "rang",
+   "equipement",
+   "pvp",
+   "wow-forever"
+  ],
+  "level": "low",
+  "verif": "corrige"
+ },
+ {
+  "video": "-ixlI_85hLE",
+  "channel": "Goldshire Mogger",
+  "kind": "counter",
+  "title": "Paladin contre Démoniste",
+  "context": "WoW Forever, PvP, niveau 60, Paladin Vindicte, 19 déc. 2026, après la hausse des points de vie",
+  "steps": [
+   "Attaque-le quand il est seul",
+   "Garde Bénédiction de liberté pour ses ralentissements",
+   "Garde ton étourdissement pour couper l’incantation de Peur ou de Séduction",
+   "Étourdis, fais ton burst, puis finis au Marteau de courroux s’il fuit"
+  ],
+  "fr": "Il ne peut pas se téléporter hors de ton marteau. N’y va pas s’il a un allié : dans la partie montrée, le Paladin seul contre deux est pris deux fois dans la Séduction et perd le combat.",
+  "en": "Fight him alone, use Freedom on slows, save the stun for Fear or Seduction casts, finish with Hammer of Wrath. Avoid him when he has a partner.",
+  "tags": [
+   "paladin",
+   "demoniste",
+   "etourdissement",
+   "pvp",
+   "wow-forever"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "-ixlI_85hLE",
+  "channel": "Goldshire Mogger",
+  "kind": "counter",
+  "title": "Paladin contre Mage",
+  "context": "WoW Forever, PvP, niveau 60, Paladin Vindicte, 19 déc. 2026, après la hausse des points de vie",
+  "steps": [
+   "Attends qu’il utilise Transfert",
+   "Étourdis-le juste après",
+   "S’il passe en Bloc de glace, change tout de suite de cible"
+  ],
+  "fr": "Transfert le sort d’un étourdissement : si tu étourdis trop tôt, tu perds ton marteau.",
+  "en": "Let the Mage Blink first, then stun, since Blink escapes stuns. If they Ice Block, switch target.",
+  "tags": [
+   "paladin",
+   "mage",
+   "etourdissement",
+   "pvp",
+   "wow-forever"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "-ixlI_85hLE",
+  "channel": "Goldshire Mogger",
+  "kind": "counter",
+  "title": "Paladin contre Voleur",
+  "context": "WoW Forever, PvP, niveau 60, Paladin Vindicte, 19 déc. 2026, après la hausse des points de vie",
+  "steps": [
+   "Retire ses poisons avec Épuration",
+   "Quand il lance Évasion, arrête de frapper",
+   "Profite de ce moment pour te soigner",
+   "Reprends l’attaque quand Évasion se termine"
+  ],
+  "fr": "Ses poisons ont été renforcés, donc Épuration compte plus. Pendant Évasion, la moitié de tes coups est esquivée.",
+  "en": "Cleanse the recently buffed poisons. During Evasion half your swings are dodged, so heal then and attack after.",
+  "tags": [
+   "paladin",
+   "voleur",
+   "poison",
+   "epuration",
+   "pvp",
+   "wow-forever"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "-ixlI_85hLE",
+  "channel": "Goldshire Mogger",
+  "kind": "counter",
+  "title": "Paladin contre Druide ou Chaman",
+  "context": "WoW Forever, PvP, niveau 60, Paladin Vindicte, 19 déc. 2026, après la hausse des points de vie",
+  "steps": [
+   "Contre un Druide, utilise Marteau de la justice : changer de forme retire ralentissements et immobilisations, pas l’étourdissement d’après l’info-bulle",
+   "S’il fuit déjà en félin, laisse-le partir",
+   "Contre un Chaman, ne compte pas sur Bénédiction de liberté : Purge la retire",
+   "Sers-toi alors du marteau pour l’approcher"
+  ],
+  "fr": "Dans les deux cas, ton étourdissement est le seul moyen fiable de rester au contact.",
+  "en": "Stun Druids, since shapeshifting clears slows and roots but not stuns. Against Shamans, Purge strips Freedom, so use the stun to close the gap.",
+  "tags": [
+   "paladin",
+   "druide",
+   "chaman",
+   "etourdissement",
+   "pvp",
+   "wow-forever"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "-ixlI_85hLE",
+  "channel": "Goldshire Mogger",
+  "kind": "tip",
+  "title": "Paladin seul : les combats à refuser",
+  "context": "WoW Forever, PvP, niveau 60, Paladin Vindicte, 19 déc. 2026, après la hausse des points de vie",
+  "steps": [],
+  "fr": "Évite un Guerrier Armes en pleine vie : Frappe mortelle réduit tes soins de moitié et frappe plus fort depuis le 15 décembre (150 % des dégâts de l’arme). Évite aussi les soigneurs, car tu n’as pas d’interruption, et tout groupe de deux ou plus. Cherche plutôt celui qui frappe déjà ton allié et n’a plus son bijou.",
+  "en": "Avoid full-health Arms Warriors (Mortal Strike halves healing and deals 150% weapon damage since December 15), healers since you lack an interrupt, and any group of two or more. Hit the busy player whose trinket is gone.",
+  "tags": [
+   "paladin",
+   "guerrier",
+   "soigneur",
+   "choix-cible",
+   "pvp",
+   "wow-forever"
+  ],
+  "level": "low",
+  "verif": "corrige"
+ },
+ {
+  "video": "-ixlI_85hLE",
+  "channel": "Goldshire Mogger",
+  "kind": "build",
+  "title": "Paladin Vindicte : points de talents en PvP",
+  "context": "WoW Forever, PvP, niveau 60, Paladin Vindicte, talents (partiel : seule la répartition est donnée), version antérieure à la hausse des points de vie",
+  "steps": [
+   "Champ de bataille : 20 points en Protection et 31 en Vindicte",
+   "Tu obtiens Jugement rapide (Swift Judgement), une Bénédiction de liberté plus longue, Rempart de templier (Templar’s Bulwark) et un marteau toutes les 45 secondes",
+   "Duel ou monde ouvert : 9 en Sacré, 11 en Protection et 31 en Vindicte",
+   "Tu obtiens plus de Force, de meilleurs sceaux et du toucher, mais moins de défense"
+  ],
+  "fr": "Si tu meurs souvent, prends la première version. L’auteur a vérifié que les talents font toujours la même chose.",
+  "en": "Battlegrounds: 20 Protection / 31 Retribution for Swift Judgment, longer Freedom, Templar’s Bulwark and a 45-second hammer. Duels and world: 9/11/31 for more damage and less safety.",
+  "tags": [
+   "paladin",
+   "vindicte",
+   "talents",
+   "pvp",
+   "wow-forever"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "-ixlI_85hLE",
+  "channel": "Goldshire Mogger",
+  "kind": "tip",
+  "title": "Paladin : garde du corps en champ de bataille",
+  "context": "WoW Forever, PvP, niveau 60, Paladin Vindicte, champs de bataille, 19 déc. 2026, après la hausse des points de vie",
+  "steps": [],
+  "fr": "Reste près de ton soigneur et retire Métamorphose et Peur de tes alliés. Mets Bénédiction de liberté sur le porteur de drapeau et Bénédiction de protection sur le soigneur attaqué par un Voleur ou un Guerrier.",
+  "en": "Stay near your healer, cleanse Polymorph and Fear, put Freedom on the flag carrier and Protection on a healer attacked by a Rogue or Warrior.",
+  "tags": [
+   "paladin",
+   "soutien",
+   "drapeau",
+   "soigneur",
+   "pvp",
+   "wow-forever"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ }
+]
