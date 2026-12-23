@@ -236,6 +236,12 @@ export async function mayJoinRoom(db: Db, roomId: string, userId: string): Promi
   return m.entrants.some((e) => e !== null && t.state.entrants[e].userId === userId);
 }
 
+/** The room as a visitor may see it: in a tournament room, the "join" seat is offered to the match's other entrant only. */
+export async function withSeat<V extends { id: string; canJoin: boolean }>(db: Db, view: V, userId: string | null): Promise<V> {
+  if (!view.canJoin || !userId) return view;
+  return (await mayJoinRoom(db, view.id, userId).catch(() => true)) ? view : { ...view, canJoin: false };
+}
+
 /** The score of a finished room, in the order the match lists its entrants; null while the series is not over. */
 function roomScore(m: Match, link: RoomLink, draft: DraftState): Score | null {
   if (seriesWinner(draft) === null) return null;
@@ -272,6 +278,20 @@ export async function syncRooms(db: Db, id: string): Promise<void> {
 export async function syncRoom(db: Db, roomId: string): Promise<void> {
   const rows = await db.query<{ tourney: string | null }>(`SELECT tourney FROM draft_rooms WHERE id = $1`, [roomId]);
   if (rows[0]?.tourney) await syncRooms(db, rows[0].tourney);
+}
+
+/**
+ * The organizer deletes their tournament, started or not. Its draft rooms still being played go with it; the finished ones
+ * stay as plain series (they are on the players' profiles) and only lose their link to the tree.
+ */
+export async function deleteTourney(db: Db, id: string, userId: string): Promise<Outcome> {
+  const t = await loadTourney(db, id);
+  if (!t) return fail("notFound");
+  if (t.ownerId !== userId) return fail("forbidden");
+  await db.query(`DELETE FROM draft_rooms WHERE tourney = $1 AND finished_at IS NULL`, [id]);
+  await db.query(`UPDATE draft_rooms SET tourney = NULL, tourney_match = NULL WHERE tourney = $1`, [id]);
+  await db.query(`DELETE FROM tournaments WHERE id = $1 AND owner_id = $2`, [id, userId]);
+  return done(undefined);
 }
 
 /** The tournaments an account organizes or plays in, newest first. */

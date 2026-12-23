@@ -10,8 +10,8 @@ const UNIT_MS: Record<string, number> = { second: 1e3, minute: 6e4, hour: 36e5, 
 // YouTube sometimes answers in the language of the server's country whatever is asked (the VPS is in France): the ages of
 // the four languages it may pick are read, or every video came out undated and one channel filled "Dernières sorties" (23/12).
 const UNITS: [RegExp, keyof typeof UNIT_MS][] = [
-  [/^(second|seconde|segundo|sekunde)/i, "second"], [/^(minut|min\b)/i, "minute"], [/^(hour|heure|hora|stunde)/i, "hour"],
-  [/^(day|jour|d[ií]a|tag)/i, "day"], [/^(week|semaine|semana|woche)/i, "week"], [/^(month|mois|mes|monat)/i, "month"], [/^(year|an|a[ñn]o|jahr)/i, "year"],
+  [/^(second|seconde|segundo|sekunde|s$)/i, "second"], [/^(minut|min$)/i, "minute"], [/^(hour|heure|hora|stunde|hr?s?$|std$)/i, "hour"],
+  [/^(day|jour|d[ií]a|tag|[dj]$)/i, "day"], [/^(week|semaine|semana|woche|sem$|wk?s?$)/i, "week"], [/^(month|mois|mes|monat|mo$|m$)/i, "month"], [/^(year|an|a[ñn]o|jahr|yr?s?$)/i, "year"],
 ];
 
 /** "2 days ago", "il y a 2 jours", "hace 2 días", "vor 2 Tagen" → the ISO date that long before `now`; undefined when the text is not an age. */
@@ -29,6 +29,19 @@ export function ageToDate(text: string | undefined, now: number): string | undef
 export function viewsToNumber(text: string | undefined): number | undefined {
   if (!text) return undefined;
   if (/^(no views|aucune vue)/i.test(text.trim())) return 0;
+  // The card now writes "13 k" alone and keeps the word in its spoken label ("13 mille vues", "13 thousand views").
+  const spoken = text.match(/([\d.,]+)\s*(mille|thousand|millions?|milliards?|billions?)\s*(?:de\s+)?(?:vues?|views?)/i);
+  if (spoken) {
+    const n = Number(spoken[1].replace(",", "."));
+    const by = /^(mille|thousand)/i.test(spoken[2]) ? 1e3 : /^million/i.test(spoken[2]) ? 1e6 : 1e9;
+    return Number.isFinite(n) ? Math.round(n * by) : undefined;
+  }
+  const bare = text.trim().match(/^([\d.,]+)\s*(k|M|Md|B)$/i);
+  if (bare) {
+    const n = Number(bare[1].replace(",", "."));
+    const by = { k: 1e3, m: 1e6, md: 1e9, b: 1e9 }[bare[2].toLowerCase() as "k"];
+    return Number.isFinite(n) ? Math.round(n * by) : undefined;
+  }
   const en = text.match(/([\d.,]+)\s*([KMB])?\s*views?/i);
   if (en) {
     const n = Number(en[1].replace(/,/g, en[2] ? "." : ""));
@@ -46,7 +59,7 @@ export function viewsToNumber(text: string | undefined): number | undefined {
 type Lockup = {
   contentId?: string;
   contentType?: string;
-  metadata?: { lockupMetadataViewModel?: { title?: { content?: string }; metadata?: { contentMetadataViewModel?: { metadataRows?: { metadataParts?: { text?: { content?: string } }[] }[] } } } };
+  metadata?: { lockupMetadataViewModel?: { title?: { content?: string }; metadata?: { contentMetadataViewModel?: { metadataRows?: { metadataParts?: { text?: { content?: string }; accessibilityLabel?: string }[] }[] } } } };
 };
 
 /** Every text found in a piece of the page, links and ids left out. */
@@ -75,7 +88,7 @@ export function parseChannelPage(html: string, now = Date.now()): { channel: str
     const lock = rec.lockupViewModel as Lockup | undefined;
     if (lock?.contentType === "LOCKUP_CONTENT_TYPE_VIDEO" && lock.contentId) {
       const meta = lock.metadata?.lockupMetadataViewModel;
-      const parts = (meta?.metadata?.contentMetadataViewModel?.metadataRows ?? []).flatMap((r) => (r.metadataParts ?? []).map((p) => p.text?.content ?? ""));
+      const parts = (meta?.metadata?.contentMetadataViewModel?.metadataRows ?? []).flatMap((r) => (r.metadataParts ?? []).flatMap((p) => [p.accessibilityLabel ?? "", p.text?.content ?? ""]));
       const title = meta?.title?.content;
       // YouTube moves these two texts around: when the usual place is empty, every other short text of the card is tried
       // (shortest first, the title left out), or the card came out with no date and no views (23/12).

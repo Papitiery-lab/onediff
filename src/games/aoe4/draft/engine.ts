@@ -1,8 +1,12 @@
 /**
  * AoE IV draft between two 1DIFF accounts (Martin, 22/12), the way tournaments draft on aoe2cm: maps banned then
- * picked in turn (the last map is a random decider), civilizations banned in turn, then for each game both players
- * pick 2 civilizations in secret, both snipe one of the other's two, and the one left is played. Scores are entered
- * game by game (BO1 to BO9): a game counts once both players report the same winner.
+ * picked in turn (the last map is a random decider), civilizations banned in turn, then for each game the players
+ * pick 2 civilizations in turn and in the open, both snipe one of the other's two, and the one left is played. Scores are
+ * entered game by game (BO1 to BO9): a game counts once both players report the same winner.
+ *
+ * Martin's rules (23/12): a ban is a player's own and only takes the civilization from the OPPONENT (the one who banned
+ * may still play it); a civilization picked by one side in a game is no longer free for the other in that game (so picks
+ * are made in turn, not in secret); in 1v1 a player never picks again a civilization they already played in the series.
  *
  * Teams (2v2, 3v3, Martin 22/12): each side is a team drafted by its captain. Per game a team picks one civ more than it
  * has players, the other team snipes one, and the team plays the rest (one civ per player).
@@ -57,7 +61,7 @@ export type DraftState = {
 export type Action =
   | { type: "map"; value: string }
   | { type: "civBan"; value: string }
-  | { type: "pick2"; values: string[] }
+  | { type: "pick"; value: string }
   | { type: "snipe"; value: string }
   | { type: "report"; winner: Side };
 
@@ -70,7 +74,7 @@ export const civBansEach = (format: Format) => (format <= 3 ? 1 : 2);
 /** Civilization bans a host may choose for each side (Martin, 23/12), instead of the rule above. */
 export const CIV_BAN_CHOICES = [0, 1, 2, 3, 4] as const;
 export const teamSizeOf = (s: Pick<DraftState, "teamSize">): TeamSize => s.teamSize ?? 1;
-/** Civilizations a side picks in secret per game: one more than its players. */
+/** Civilizations a side picks per game: one more than its players. */
 export const pickCount = (s: Pick<DraftState, "teamSize">) => teamSizeOf(s) + 1;
 /** What a side plays in a game, once both snipes are in (empty before). */
 export const lineup = (g: Pick<Game, "civs" | "lineups">, side: Side): string[] => g.lineups?.[side] ?? (g.civs ? [g.civs[side]] : []);
@@ -103,10 +107,27 @@ export function seriesWinner(s: DraftState): Side | null {
 }
 const currentGame = (s: DraftState) => (s.stepIndex >= s.steps.length && seriesWinner(s) === null ? s.games.find((g) => g.winner === null) ?? null : null);
 
+const picked = (g: Pick<Game, "picks">, side: Side) => g.picks[side] ?? [];
+/**
+ * Whose pick it is in a game, null once both sides have all theirs. The first pick changes side each game (the host
+ * opens game 1), then it snakes: A, B, B, A, A, B…
+ */
+export function pickTurn(s: DraftState, game: number): Side | null {
+  const g = s.games[game];
+  const need = pickCount(s);
+  const first = (game % 2) as Side;
+  const [a, b] = [picked(g, first).length, picked(g, other(first)).length];
+  if (a >= need && b >= need) return null;
+  if (a >= need) return other(first);
+  if (b >= need) return first;
+  if (a !== b) return a < b ? first : other(first);
+  return a % 2 === 0 ? first : other(first);
+}
+
 export type Phase =
   | { kind: "waiting" }
   | { kind: "step"; step: Step }
-  | { kind: "pick2"; game: number }
+  | { kind: "pick2"; game: number; /** Whose pick it is. */ turn: Side }
   | { kind: "snipe"; game: number }
   | { kind: "report"; game: number }
   | { kind: "done"; winner: Side | null };
@@ -117,22 +138,24 @@ export function phase(s: DraftState): Phase {
   const g = currentGame(s);
   if (!g) return { kind: "done", winner: seriesWinner(s) };
   const i = s.games.indexOf(g);
-  if (!g.picks[0] || !g.picks[1]) return { kind: "pick2", game: i };
+  const turn = pickTurn(s, i);
+  if (turn !== null) return { kind: "pick2", game: i, turn };
   if (g.snipes[0] === null || g.snipes[1] === null) return { kind: "snipe", game: i };
   return { kind: "report", game: i };
 }
 
 export const availableMaps = (s: DraftState) => s.mapPool.filter((m) => !s.mapBans[0].includes(m) && !s.mapBans[1].includes(m) && !s.maps.includes(m));
-const banned = (s: DraftState) => new Set([...s.civBans[0], ...s.civBans[1]]);
-export const availableBans = (s: DraftState) => s.civPool.filter((c) => !banned(s).has(c));
+/** Civilizations a side may still ban: any it has not banned itself (both players may ban the same one). */
+export const availableBans = (s: DraftState, side: Side) => s.civPool.filter((c) => !s.civBans[side].includes(c));
 /**
- * Civilizations a side may pick for the next game: not banned, and in 1v1 not one this side already played. Teams may play a
- * civ again (3 civs a game over a BO9 would empty the pool).
+ * Civilizations a side may pick for a game: not banned by the OPPONENT, not picked by either side in that game, and in
+ * 1v1 not one this side already played in the series, won or lost. Teams may play a civ again (3 civs a game over a BO9
+ * would empty the pool).
  */
-export function availablePicks(s: DraftState, side: Side): string[] {
-  if (teamSizeOf(s) > 1) return s.civPool.filter((c) => !banned(s).has(c));
-  const played = new Set(s.games.filter((g) => g.winner !== null).flatMap((g) => lineup(g, side)));
-  return s.civPool.filter((c) => !banned(s).has(c) && !played.has(c));
+export function availablePicks(s: DraftState, side: Side, game = s.games.findIndex((g) => g.winner === null)): string[] {
+  const taken = new Set([...s.civBans[other(side)], ...(s.games[game] ? [...picked(s.games[game], 0), ...picked(s.games[game], 1)] : [])]);
+  if (teamSizeOf(s) === 1) for (const g of s.games) if (g.winner !== null) for (const c of lineup(g, side)) taken.add(c);
+  return s.civPool.filter((c) => !taken.has(c));
 }
 
 // ---------- Moves ----------
@@ -178,7 +201,7 @@ export function apply(s: DraftState, side: Side, a: Action, now: number, rand: (
         ? { ...s, mapBans: side === 0 ? [[...s.mapBans[0], value], s.mapBans[1]] : [s.mapBans[0], [...s.mapBans[1], value]] }
         : { ...s, maps: [...s.maps, value] };
     } else {
-      if (a.type !== "civBan" || !availableBans(s).includes(value)) throw new DraftError("civ");
+      if (a.type !== "civBan" || !availableBans(s, side).includes(value)) throw new DraftError("civ");
       next = { ...s, civBans: side === 0 ? [[...s.civBans[0], value], s.civBans[1]] : [s.civBans[0], [...s.civBans[1], value]] };
     }
     next = { ...next, stepIndex: s.stepIndex + 1, log: [...s.log, { side, kind: step.kind, value, auto }] };
@@ -188,13 +211,12 @@ export function apply(s: DraftState, side: Side, a: Action, now: number, rand: (
     const games = s.games.map((g) => ({ ...g, picks: [...g.picks] as Game["picks"], snipes: [...g.snipes] as Game["snipes"], reports: [...g.reports] as Game["reports"] }));
     const g = games[p.game];
     if (p.kind === "pick2") {
-      const values = a.type === "pick2" ? [...new Set(a.values)] : [];
-      const ok = availablePicks(s, side);
-      if (values.length !== pickCount(s) || values.some((v) => !ok.includes(v))) throw new DraftError("pick2");
-      if (g.picks[side]) throw new DraftError("done");
-      g.picks[side] = values;
-      // Both in: the snipe starts, with a fresh timer.
-      return g.picks[0] && g.picks[1] ? startTimer({ ...s, games }, now) : { ...s, games };
+      if (p.turn !== side) throw new DraftError("turn");
+      // Refused here, not only greyed on the page: banned by the opponent, taken in this game, or already played by this side.
+      if (a.type !== "pick" || !availablePicks(s, side, p.game).includes(a.value)) throw new DraftError("pick");
+      g.picks[side] = [...picked(g, side), a.value];
+      // Each pick, and then the snipe, starts a fresh timer.
+      return startTimer({ ...s, games }, now);
     }
     if (p.kind === "snipe") {
       if (a.type !== "snipe" || !g.picks[other(side)]!.includes(a.value)) throw new DraftError("snipe");
@@ -228,17 +250,10 @@ export function tick(s: DraftState, now: number, rand: () => number = Math.rando
     const at = cur.deadline;
     const pick = <T,>(xs: T[]) => xs[Math.floor(rand() * xs.length)];
     if (p.kind === "step") {
-      const a: Action = p.step.kind === "civBan" ? { type: "civBan", value: pick(availableBans(cur)) } : { type: "map", value: pick(availableMaps(cur)) };
+      const a: Action = p.step.kind === "civBan" ? { type: "civBan", value: pick(availableBans(cur, p.step.side)) } : { type: "map", value: pick(availableMaps(cur)) };
       cur = apply(cur, p.step.side, a, at, rand, true);
     } else if (p.kind === "pick2") {
-      const g = cur.games[p.game];
-      for (const side of [0, 1] as Side[]) {
-        if (g.picks[side] || cur.games[p.game].picks[side]) continue;
-        const pool = [...availablePicks(cur, side)];
-        const values: string[] = [];
-        while (values.length < pickCount(cur) && pool.length) values.push(pool.splice(Math.floor(rand() * pool.length), 1)[0]);
-        cur = apply(cur, side, { type: "pick2", values }, at, rand, true);
-      }
+      cur = apply(cur, p.turn, { type: "pick", value: pick(availablePicks(cur, p.turn, p.game)) }, at, rand, true);
     } else if (p.kind === "snipe") {
       for (const side of [0, 1] as Side[]) {
         const g = cur.games[p.game];
@@ -254,21 +269,20 @@ export function tick(s: DraftState, now: number, rand: () => number = Math.rando
 // ---------- What a viewer may see ----------
 
 export type GameView = Omit<Game, "picks" | "snipes"> & {
-  /** null: not chosen yet; "hidden": chosen, kept secret until both have chosen. */
+  /** null: nothing picked yet. Picks are made in the open ("hidden" only remains in the type for rooms read by older pages). */
   picks: [string[] | "hidden" | null, string[] | "hidden" | null];
   snipes: [string | "hidden" | null, string | "hidden" | null];
 };
 export type DraftView = Omit<DraftState, "games"> & { games: GameView[]; phase: Phase; wins: [number, number] };
 
 /**
- * The state as one viewer may see it (a player, or null for a spectator): the other side's secret picks and snipes
- * stay on the server until both are in. Spectators see no more than the players.
+ * The state as one viewer may see it (a player, or null for a spectator): the other side's snipe stays on the server
+ * until both are in. Spectators see no more than the players.
  */
 export function viewFor(s: DraftState, viewer: Side | null): DraftView {
   const games: GameView[] = s.games.map((g) => {
-    const bothPicked = !!(g.picks[0] && g.picks[1]);
     const bothSniped = g.snipes[0] !== null && g.snipes[1] !== null;
-    const pick = (sd: Side) => (g.picks[sd] && (bothPicked || viewer === sd) ? g.picks[sd] : g.picks[sd] ? "hidden" : null);
+    const pick = (sd: Side) => g.picks[sd];
     const snipe = (sd: Side) => (g.snipes[sd] !== null && (bothSniped || viewer === sd) ? g.snipes[sd] : g.snipes[sd] !== null ? "hidden" : null);
     return { ...g, picks: [pick(0), pick(1)], snipes: [snipe(0), snipe(1)] };
   });

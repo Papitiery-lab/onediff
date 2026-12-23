@@ -75,10 +75,12 @@ export const thumbUrl = (id: string) => `https://i.ytimg.com/vi/${id}/mqdefault.
  * When `n` cuts the list, a channel gets two places at most as long as other channels have something to show; a video
  * without a date (a feed read from the channel page) is placed by its rank in its own channel.
  */
-export function latest(videos: Video[], n: number, now = Date.now()): Video[] {
+export function latest(videos: Video[], n: number): Video[] {
   // An undated video (channel page not understood) is placed by its rank in its own channel, which YouTube gives newest
-  // first: the 1st as two days old, the 2nd four… A guess used to sort only, never shown, so a channel's newest video
+  // first: the 1st two days before the newest dated video, the 2nd four… A guess used to sort only, never shown, so a channel's newest video
   // no longer goes behind every dated one, however old (23/12).
+  // Counted back from the newest dated video of the list (no clock read: these lists are also built ahead of time).
+  const now = Math.max(0, ...videos.map((v) => (v.published ? Date.parse(v.published) : 0)));
   const rank = new Map<string, number>();
   const when = new Map<Video, number>();
   for (const v of videos) {
