@@ -1216,6 +1216,10 @@
     "sortOldest": "Oldest"
   },
   "Nav": {
+    "wowArmory": "Armory",
+    "wowArmoryDesc": "Characters and guilds",
+    "wowPveShort": "PvE",
+    "wowPvpShort": "PvP",
     "new": "New",
     "videosTabLatest": "Latest videos",
     "videosTabGames": "Games to watch",
@@ -4339,6 +4343,7 @@
     "soonLevel": "Level coming soon"
   },
   "Wow": {
+    "foreverMineEmpty": "You have no WoW Forever favourite yet. Search a character or a guild, then add it with the star.",
     "title": "World of Warcraft",
     "searchLabel": "Search a character",
     "searchPlaceholder": "Name, Name-Realm or address",

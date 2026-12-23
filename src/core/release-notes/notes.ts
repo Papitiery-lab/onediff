@@ -34,6 +34,7 @@ export const NOTES: ReleaseNote[] = [
           b("Grand écran : un seul sélecteur de jeux, la colonne de gauche ; le bouton « Jeux » reste en dessous.", "Large screens: a single game selector, the left column; the \"Games\" button stays below that width."),
           b("Compétition : les pronostics s'ouvrent déjà filtrés sur le jeu.", "Competition: predictions open already filtered on the game."),
           b("WoW Forever : l'hôtel des ventes passe d'Apprendre à un onglet Outils.", "WoW Forever: the auction house moves from Learn to a Tools tab."),
+          b("WoW Forever : PvE et PvP côte à côte (bascule en haut des guides et de la méta), Armurerie dans Outils (personnages et guildes), et Mon profil ne garde que tes favoris.", "WoW Forever: PvE and PvP side by side (a switch at the top of guides and meta), Armory under Tools (characters and guilds), and My profile keeps only your favourites."),
           b("Une étiquette « Nouveau » pendant deux semaines sur les entrées de menu et les cartes récentes (un simple point sur téléphone).", "A \"New\" tag for two weeks on recent menu entries and cards (a simple dot on phones)."),
         ],
       },
