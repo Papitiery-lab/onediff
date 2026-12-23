@@ -1409,7 +1409,10 @@
     "buildFavorites": "My favourites",
     "buildFavoritesDesc": "The builds you kept",
     "myTournaments": "My tournaments",
-    "myTournamentsDesc": "Matches to play and results"
+    "myTournamentsDesc": "Matches to play and results",
+    "myResultsDesc": "Your record and your battles",
+    "myTeamsDesc": "Your saved teams",
+    "myTeams": "My teams"
   },
   "Lol": {
     "hubSignIn": "Sign in to see your profile and games.",

@@ -1409,7 +1409,10 @@
     "buildFavorites": "Mes favoris",
     "buildFavoritesDesc": "Les builds que tu as gardés",
     "myTournaments": "Mes tournois",
-    "myTournamentsDesc": "Matchs à jouer et résultats"
+    "myTournamentsDesc": "Matchs à jouer et résultats",
+    "myResultsDesc": "Ton bilan et tes combats",
+    "myTeamsDesc": "Tes équipes enregistrées",
+    "myTeams": "Mes équipes"
   },
   "Lol": {
     "hubSignIn": "Connecte-toi pour retrouver ton profil et tes parties.",

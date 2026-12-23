@@ -457,7 +457,7 @@ export function TeamBuilder({ initialAdd, initialTeam, partners, popular }: { in
         </div>
       </section>
 
-      <section className="space-y-4 rounded-xl border border-border bg-card p-5">
+      <section id="mes-equipes" className="scroll-mt-28 space-y-4 rounded-xl border border-border bg-card p-5">
         <h2 className="text-xl font-bold">{t("myTeams")}</h2>
         <div className="flex flex-wrap items-center gap-2">
           <input value={name} onChange={(e) => setName(e.target.value)} maxLength={50} placeholder={t("teamName")} aria-label={t("teamName")} className="h-10 min-w-0 flex-1 rounded-lg border border-border bg-background px-3 text-sm sm:max-w-xs" />
