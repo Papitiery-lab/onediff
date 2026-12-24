@@ -6085,8 +6085,7 @@
     "civBansChoice": "Civilization bans per player",
     "civBansAuto": "Auto",
     "civBansHint": "Each player bans civs from their opponent only. Auto: 1 ban each up to BO3, 2 beyond. 0 for a series without bans.",
-    "playedHint": "Civs your side already played in this series are greyed out: you can't pick them again.",
-    "moreRooms": "See the other {n}"
+    "playedHint": "Civs your side already played in this series are greyed out: you can't pick them again."
   },
   "Aoe4CivMatch": {
     "title": "Which civ is for me?",

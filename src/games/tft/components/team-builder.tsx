@@ -106,7 +106,7 @@ export function TeamBuilder({ champions, traits, initial, initialEmblems = [] }:
             </div>
           )}
           {team.length > 0 && (
-            <Link href={`/tft/simulateur?a=${ids.join(",")}`} className="inline-flex h-10 items-center rounded-md bg-brand px-4 text-sm font-medium text-on-brand">
+            <Link href={`/tft/simulateur?a=${ids.join(",")}`} className="inline-flex h-10 items-center rounded-md bg-brand px-4 text-sm font-medium text-brand-foreground">
               {t("teamSimulate")}
             </Link>
           )}

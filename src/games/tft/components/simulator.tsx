@@ -505,19 +505,19 @@ export function Simulator({
 
           <div className="flex flex-wrap items-center gap-2">
             {!running ? (
-              <button type="button" disabled={!ready} onClick={start} className="flex h-11 items-center gap-2 rounded-md bg-brand px-5 text-sm font-medium text-on-brand disabled:opacity-40">
+              <button type="button" disabled={!ready} onClick={start} className="flex h-11 items-center gap-2 rounded-md bg-brand px-5 text-sm font-medium text-brand-foreground disabled:opacity-40">
                 <Play className="size-4" aria-hidden />
                 {t("simStart")}
               </button>
             ) : (
               <>
                 {done ? (
-                  <button type="button" onClick={start} className="flex h-11 items-center gap-2 rounded-md bg-brand px-5 text-sm font-medium text-on-brand">
+                  <button type="button" onClick={start} className="flex h-11 items-center gap-2 rounded-md bg-brand px-5 text-sm font-medium text-brand-foreground">
                     <RotateCcw className="size-4" aria-hidden />
                     {t("simRestart")}
                   </button>
                 ) : (
-                  <button type="button" onClick={() => setPlaying((p) => !p)} className="flex h-11 items-center gap-2 rounded-md bg-brand px-5 text-sm font-medium text-on-brand">
+                  <button type="button" onClick={() => setPlaying((p) => !p)} className="flex h-11 items-center gap-2 rounded-md bg-brand px-5 text-sm font-medium text-brand-foreground">
                     {playing ? <Pause className="size-4" aria-hidden /> : <Play className="size-4" aria-hidden />}
                     {playing ? t("simPause") : t("simResume")}
                   </button>

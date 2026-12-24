@@ -45,11 +45,10 @@ const THEME_LOOK: Record<string, { icon: LucideIcon; bar: string; text: string }
 const ROMAN = ["", "I", "II", "III", "IV"];
 const LONG = 260;
 
-function TipItem({ tip, labels, folded = false }: { tip: TipView; labels: TipLabels; folded?: boolean }) {
+function TipItem({ tip, labels }: { tip: TipView; labels: TipLabels }) {
   const [open, setOpen] = useState(false);
   const look = THEME_LOOK[tip.themes[0]] ?? THEME_LOOK.build;
-  // "folded": the lot C card, one line of the text until a tap (the whole text is in the page).
-  const long = tip.body.length > (folded ? 90 : LONG);
+  const long = tip.body.length > LONG;
   const body = tip.body.replace(/\s→\s/g, "\n→ ");
   return (
     <li className="relative overflow-hidden rounded-xl border border-border bg-card/60 py-3 pr-2 pl-4">
@@ -57,7 +56,7 @@ function TipItem({ tip, labels, folded = false }: { tip: TipView; labels: TipLab
       <div className="flex gap-2">
         <div className="min-w-0 flex-1 space-y-1.5">
           <p className="font-medium leading-snug">{tip.title}</p>
-          <p className={cn("flex flex-wrap items-center gap-x-2.5 gap-y-1", folded && !open && "max-sm:hidden")}>
+          <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
             {tip.ages.map((a) => (
               <span key={a} title={labels.ages[a]} className="rounded-md border border-border px-1.5 font-pixel text-xs leading-5 text-muted-foreground">
                 {ROMAN[a]}
@@ -80,7 +79,7 @@ function TipItem({ tip, labels, folded = false }: { tip: TipView; labels: TipLab
               <img key={u} src={labels.unitIcons[u]} alt={labels.units[u]} title={labels.units[u]} width={24} height={24} loading="lazy" className="size-6 rounded bg-muted" />
             ))}
           </p>
-          {body && <p className={cn("text-sm leading-relaxed whitespace-pre-line text-muted-foreground", long && !open && (folded ? "line-clamp-1" : "line-clamp-3"))}>{body}</p>}
+          {body && <p className={cn("text-sm leading-relaxed whitespace-pre-line text-muted-foreground", long && !open && "line-clamp-3")}>{body}</p>}
           {long && (
             <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} className="min-h-8 text-xs font-medium text-brand-text hover:underline">
               {open ? labels.less : labels.readMore}
@@ -96,28 +95,20 @@ function TipItem({ tip, labels, folded = false }: { tip: TipView; labels: TipLab
 }
 
 /** A list of tips: the first four, the rest one tap away on the same page. */
-export function TipList({ tips, labels, shown = 4, folded = false }: { tips: TipView[]; labels: TipLabels; shown?: number; folded?: boolean }) {
+export function TipList({ tips, labels, shown = 4 }: { tips: TipView[]; labels: TipLabels; shown?: number }) {
+  const [open, setOpen] = useState(false);
   const hidden = tips.length - shown;
   return (
     <div className="space-y-2">
       <ul className="space-y-2">
-        {tips.slice(0, shown).map((t) => (
-          <TipItem key={t.id} tip={t} labels={labels} folded={folded} />
+        {(open ? tips : tips.slice(0, shown)).map((t) => (
+          <TipItem key={t.id} tip={t} labels={labels} />
         ))}
       </ul>
-      {/* The rest is in the page too (details/summary): nothing is loaded on click, nothing is lost for search engines. */}
       {hidden > 0 && (
-        <details data-more className="group">
-          <summary className="inline-flex min-h-11 cursor-pointer items-center text-sm font-medium text-brand-text hover:underline">
-            <span className="group-open:hidden">{labels.more.replace("{n}", String(hidden))}</span>
-            <span className="hidden group-open:inline">{labels.less}</span>
-          </summary>
-          <ul className="mt-2 space-y-2">
-            {tips.slice(shown).map((t) => (
-              <TipItem key={t.id} tip={t} labels={labels} folded={folded} />
-            ))}
-          </ul>
-        </details>
+        <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} className="min-h-11 text-sm font-medium text-brand-text hover:underline">
+          {open ? labels.less : labels.more.replace("{n}", String(hidden))}
+        </button>
       )}
     </div>
   );
