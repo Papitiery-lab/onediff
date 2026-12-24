@@ -5,7 +5,7 @@ import type { AccountGame } from "@/games/aoe4/aoe4world/accounts";
 const game = (id: number, at: string, civ: string, result: "win" | "loss"): AccountGame =>
   ({ game: { game_id: id, started_at: at }, account: 1, me: { civilization: civ, result } }) as unknown as AccountGame;
 
-const goal: PersonalGoal = { id: "g", civ: "jeanne_darc", target: 3, since: "2026-12-14T00:00:00.000Z", mode: "all" };
+const goal: PersonalGoal = { id: "g", civ: "jeanne_darc", target: 3, since: "2026-12-14T00:00:00.000Z", mode: "all", role: "work" };
 
 describe("goalProgress", () => {
   it("counts the civ's games since the start, every mode, and stops at the target", () => {

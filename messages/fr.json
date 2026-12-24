@@ -376,7 +376,8 @@
       "raids": "Mets tes villageois à l'abri dès qu'une attaque arrive, et garde une tour ou deux lances près de tes lignes de bois et d'or.",
       "counters": "Avant chaque production, jette un œil à l'armée d'en face : des lanciers contre la cavalerie, de la cavalerie légère ou des hommes d'armes contre les archers, des arbalétriers contre les unités lourdes (hommes d'armes, chevaliers).",
       "objectives": "Prends un objectif de la carte (relique, site sacré ou commerce) avant 12:00 pour creuser l'écart."
-    }
+    },
+    "more": "Bilan complet et prochaine chose à travailler"
   },
   "Aoe4BuildTimer": {
     "title": "Suivre ce build en jeu",
@@ -648,7 +649,8 @@
       "mid": "20-35′",
       "long": "> 35′",
       "total": "Total",
-      "whereNote": "Victoires–défaites selon la durée de la partie, en minutes (tes 5 civilisations les plus jouées)."
+      "whereNote": "Victoires–défaites selon la durée de la partie, en minutes (tes 5 civilisations les plus jouées).",
+      "seeGames": "Voir les {n} parties"
     },
     "playerBadges": "Badges de {name}",
     "myBadges": "Mes badges",
@@ -1309,6 +1311,8 @@
     "pkmTeams": "Équipes",
     "replicaTeams": "Équipes de référence",
     "replicaTeamsDesc": "Avec le code de location",
+    "pkmStyles": "Guides par style",
+    "pkmStylesDesc": "Pluie, Distorsion, équilibrée…",
     "teamBuilder": "Constructeur",
     "teamBuilderDesc": "Compose et exporte ton équipe",
     "pkmTournamentsDesc": "Résultats et équipes VGC",
@@ -1354,6 +1358,8 @@
     "wowPvpAdviceDesc": "Arène et champs de bataille, par classe",
     "wowRaidTier": "Tier list de raid",
     "wowRaidTierDesc": "Les spés rangées par boss",
+    "wowGear": "Équipement",
+    "wowGearDesc": "Statistiques, armes et enchantements",
     "wowBoss": "Boss de raid",
     "wowBossDesc": "Capacités et correctifs",
     "wowBuildsDesc": "Talents et équipement des meilleurs joueurs",
@@ -4906,6 +4912,7 @@
       "snow": "Neige",
       "trickroom": "Distorsion",
       "tailwind": "Vent Arrière",
+      "bulky": "Bulky · installation",
       "offense": "Offensive",
       "balance": "Équilibrée",
       "perishtrap": "Piège Requiem"
@@ -5144,6 +5151,92 @@
     "comingText": "Pour une méta fiable, il nous faut des statistiques de parties sur de gros volumes de replays. On cherche une source ouverte : dès qu'elle est là, tu retrouves ici la tier list, les meilleurs talents par héros et ton profil de joueur.",
     "source": "Heroes of the Storm : héros et talents de heroes-talents (licence MIT, données de novembre 2023, sans les derniers équilibrages), cartes et e-sport de Liquipedia."
   },
+  "PokemonStyles": {
+    "title": "Guides par style d'équipe",
+    "pageTitle": "Style {style} · guide d'équipe",
+    "intro": "Pluie, soleil, Distorsion, équipe équilibrée… chaque style a son plan, ses points faibles et ses Pokémon. Choisis le tien, ou prépare-toi à l'affronter.",
+    "sample": "Part de chaque style comptée dans {n} équipes de tournois récents (règlement M-D).",
+    "teamsN": "{n} éq.",
+    "thin": "Peu vu en M-D : guide à prendre avec prudence",
+    "openGuide": "Ouvrir le guide",
+    "back": "← Tous les styles",
+    "part": {
+      "play": "Comment le jouer",
+      "weak": "Ce qui le gêne",
+      "against": "Le jouer contre"
+    },
+    "inMeta": "Dans la méta M-D",
+    "noData": "Les équipes de tournoi ne sont pas lisibles pour le moment.",
+    "share": "{share} des équipes lues : {teams} sur {total}.",
+    "thinNote": "Seulement {teams} équipe(s) de ce style dans l'échantillon : le style est peu représenté en M-D. Ce guide repose sur peu de données, compare avec les résultats avant de le choisir.",
+    "topMons": "Les Pokémon les plus vus dans ces équipes",
+    "examples": "Équipes à regarder",
+    "creators": "Ce que disent les créateurs",
+    "creatorsNote": "Des avis lus dans leurs vidéos de décembre 2026, pas des mesures de 1DIFF. Compare avec les chiffres de la page.",
+    "noTips": "Pas encore de conseil de créateur sur ce style.",
+    "build": "Construire une équipe de ce style",
+    "rain": {
+      "plan": "Pelipper ou un autre Pokémon fait venir la pluie : les attaques Eau frappent plus fort et Fatal-Foudre ne rate plus.",
+      "play": "Protège le Pokémon qui lance la pluie au tour 1, puis frappe avec tes attaquants Eau et ceux qui profitent de la pluie.",
+      "weak": "Les attaques Plante et Électrik, et les adversaires qui changent la météo.",
+      "against": "Garde un Pokémon Plante ou Électrik, ou ta propre météo, pour reprendre la main."
+    },
+    "sun": {
+      "plan": "Le soleil renforce les attaques Feu et accélère les Pokémon avec Chlorophylle.",
+      "play": "Fais venir le soleil sans le perdre, puis laisse tes attaquants Feu et Plante frapper.",
+      "weak": "Les attaques Eau, Roche et Sol, et la pluie adverse.",
+      "against": "Une pluie ou un Pokémon Eau coupe l'élan du soleil."
+    },
+    "sand": {
+      "plan": "Le sable abîme les Pokémon non protégés et renforce Roche et Acier.",
+      "play": "Garde la tempête de sable active, appuie-toi sur les Pokémon qui l'ignorent et tiens le terrain.",
+      "weak": "Les attaques Eau, Plante, Combat et Sol.",
+      "against": "Une autre météo ou un Pokémon Eau ou Plante résistant au sable."
+    },
+    "snow": {
+      "plan": "La neige rend Blizzard infaillible et renforce les Pokémon Glace.",
+      "play": "Lance la neige, puis frappe avec Blizzard et les attaquants Glace avant que l'adversaire ne réagisse.",
+      "weak": "Les attaques Feu, Combat, Roche et Acier.",
+      "against": "Une météo adverse ou les Pokémon Feu et Acier."
+    },
+    "trickroom": {
+      "plan": "Sous Distorsion, les Pokémon les plus lents attaquent en premier pendant 5 tours.",
+      "play": "Pose Distorsion au tour 1 en protégeant le lanceur, puis laisse tes gros lents frapper pendant la fenêtre.",
+      "weak": "Provoc, Para-Surprise et les attaques qui empêchent de poser Distorsion.",
+      "against": "Garde un Pokémon qui gêne le lanceur, ou un ralentisseur pour renverser l'ordre."
+    },
+    "tailwind": {
+      "plan": "Le Vent Arrière double la vitesse de l'équipe pendant 4 tours.",
+      "play": "Pose-le au tour 1, puis frappe fort tant que la fenêtre est ouverte.",
+      "weak": "Distorsion adverse, Para-Surprise et les attaques qui ralentissent.",
+      "against": "Distorsion ou un Pokémon qui pose son propre Vent Arrière plus vite."
+    },
+    "perishtrap": {
+      "plan": "On empêche l'adversaire de fuir, on lance Requiem et on protège les derniers tours : le compte à rebours fait le travail.",
+      "play": "Enferme avec le bon talent ou la bonne attaque, lance Requiem, puis protège-toi jusqu'à la fin du compte.",
+      "weak": "Les adversaires qui mettent K.O. le lanceur à l'entrée.",
+      "against": "Mets K.O. le Pokémon qui enferme, ou évite d'être piégé avec un Pokémon Spectre ou un changement."
+    },
+    "offense": {
+      "plan": "Beaucoup d'attaquants puissants et peu de soutien : on gagne par la pression dès le tour 1.",
+      "play": "Mets la pression tout de suite et finis vite : chaque tour compte.",
+      "weak": "Les équipes qui ralentissent, redirigent ou encaissent bien.",
+      "against": "Encaisse le premier tour avec Protection et soutien, puis contre-attaque."
+    },
+    "bulky": {
+      "plan": "On encaisse, on change souvent de Pokémon pour absorber les coups, on s'installe, puis on balaie : une équipe résistante qui gagne par la durée.",
+      "play": "Fais entrer le bon Pokémon sur l'attaque attendue (pivot ou résistance), soigne-toi, puis monte les statistiques de ton balayeur quand l'adversaire ne peut plus le menacer.",
+      "weak": "Provoc, les attaques qui annulent les boosts, les statuts, et les équipes qui frappent assez vite pour ne pas laisser le temps de s'installer.",
+      "against": "Ne laisse pas le temps : mets la pression dès le début, perturbe l'installation (Provoc, statut) et mets K.O. le balayeur avant qu'il monte.",
+      "unmeasured": "La part de ce style est un minimum : on le reconnaît à ses pivots, ses soins et ses attaques d'installation, donc seulement quand le tournoi donne les attaques exactes de l'équipe. Le guide repose surtout sur les conseils de créateurs."
+    },
+    "balance": {
+      "plan": "Du soutien, du contrôle et des attaquants : l'équipe tourne et s'installe plutôt que de suivre un seul plan.",
+      "play": "Alterne les Pokémon pour garder l'avantage, installe le plan qui convient face à l'adversaire, et garde un Pokémon qui renverse la fin de partie.",
+      "weak": "Les équipes qui s'installent plus vite ou qui empêchent de tourner.",
+      "against": "Force la décision tôt : une pression constante use un jeu qui a besoin de temps."
+    }
+  },
   "PokemonTeams": {
     "title": "Équipes de référence VGC",
     "intro": "Les équipes de VGC (double) des derniers tournois, les plus récentes en premier. Clique sur une équipe pour tout voir : les 6 Pokémon, leurs attaques, objets, talents et un petit guide pour la jouer.",
@@ -5173,6 +5266,7 @@
       "perishtrap": "Un piège Requiem : on empêche l'adversaire de fuir, on lance Requiem, et on protège les derniers tours pour que le compte à rebours fasse le travail.",
       "tailwind": "Une équipe Vent Arrière : pendant 4 tours, toute l'équipe va deux fois plus vite. Il faut frapper fort pendant cette fenêtre.",
       "offense": "Une équipe offensive : beaucoup d'attaquants puissants, peu de soutien. Elle gagne en mettant la pression dès le tour 1 et en finissant vite.",
+      "bulky": "Une équipe bulky : elle encaisse, change souvent de Pokémon, s'installe puis balaie. Fais entrer le bon Pokémon sur l'attaque attendue et monte les statistiques de ton balayeur à l'abri.",
       "balance": "Une équipe équilibrée : du soutien, du contrôle et des attaquants. Elle s'adapte à l'adversaire plutôt qu'à un plan unique."
     },
     "role": {
@@ -5599,6 +5693,9 @@
     "topic_dungeon": "Donjons",
     "topic_raid": "Raids",
     "topic_pvp": "JcJ",
+    "topic_gear": "Équipement",
+    "gearTitle": "Équipement et statistiques",
+    "gearIntro": "Ce que disent les créateurs de l'équipement de WoW Forever : statistiques à viser, armes, enchantements et bijoux, classe par classe. Rien n'est inventé : chaque conseil renvoie à sa vidéo, et une liste d'objets complète par emplacement n'est affichée que lorsqu'une source la donne.",
     "topic_economy": "Or et métiers",
     "levelStats": "{n} conseils tirés de {videos} vidéos de créateurs.",
     "level_start": "Bien démarrer",
@@ -5729,7 +5826,9 @@
     "modeTeam": "Team game",
     "add": "Ajouter l'objectif",
     "invalid": "Choisis une civ, un nombre de parties entre 1 et 1 000 et une date de moins d'un an.",
-    "tooMany": "{max} objectifs au plus : retires-en un pour en ajouter un autre."
+    "tooMany": "{max} objectifs au plus : retires-en un pour en ajouter un autre.",
+    "role": "Rôle",
+    "modeLabel": "{mode, select, solo {en 1v1} team {en équipe} other {tous modes}}"
   },
   "GameAbout": {
     "aoe4": {
@@ -6601,5 +6700,78 @@
     "recordOpponents": "Par adversaire",
     "recordCivs": "Par civilisation jouée",
     "recordMaps": "Par carte"
+  },
+  "Aoe4Plan": {
+    "title": "Mon plan",
+    "lead": "Tes civs, tes objectifs et ton bilan au même endroit.",
+    "civsTitle": "Mes civs",
+    "civsLead": "2 de travail, 1 de secours",
+    "roleWork": "Travail",
+    "roleBackup": "Secours",
+    "games": "{n, plural, one {# partie} other {# parties}}",
+    "gamesOf": "{n} / {of} parties",
+    "record": "{wins} V {losses} D",
+    "lost": "villageois perdus",
+    "lostHint": "en moyenne par partie",
+    "buildFav": "Favori",
+    "buildBest": "Le mieux noté",
+    "buildSource": "aoe4guides.com",
+    "openBuild": "Ouvrir le build et l'overlay",
+    "findBuild": "Choisir un build",
+    "gamePlan": "Plan de jeu",
+    "setup": "Son setup",
+    "plan": "Son plan",
+    "strengths": "Ses atouts",
+    "civSheet": "Fiche de la civ",
+    "modify": "Modifier",
+    "emptyTitle": "Choisis les civs que tu veux travailler",
+    "emptyLead": "Deux civs de travail et une de secours : le plan suit tes parties avec chacune.",
+    "takeTest": "Faire le test",
+    "chooseMyself": "Choisir moi-même",
+    "objectivesTitle": "Mes objectifs",
+    "objectivesLead": "vérifiés après chaque partie",
+    "lastGame": "Dernière partie :",
+    "stateOk": "réussi",
+    "stateClose": "tout près",
+    "stateRetry": "à retenter",
+    "stateNone": "pas encore de partie lue",
+    "streak": "série",
+    "detail": "Détail",
+    "reviewTitle": "Mon bilan",
+    "tabWeek": "Cette semaine",
+    "tabGames": "{n} parties",
+    "figResult": "résultat",
+    "figRating": "note 1DIFF",
+    "figTrend": "tendance",
+    "figElo": "cote",
+    "weekEmpty": "Pas encore de partie cette semaine. Ta prochaine partie lance le bilan.",
+    "reviewEmpty": "Le bilan arrive après 5 parties analysées.",
+    "axes": "Du plus à travailler au plus solide",
+    "nextTitle": "La prochaine chose à travailler",
+    "makeGoal": "En faire un objectif",
+    "pathLink": "Voir le Parcours",
+    "restTitle": "Le reste de ta progression",
+    "season": "Saison en cours",
+    "streaksTitle": "Tes séries",
+    "addCiv": "Ajouter une civ",
+    "traps": "Pièges à éviter",
+    "see": "voir",
+    "howItWorks": "Comment ça marche",
+    "figImpact": "impact moyen",
+    "allDone": "Bravo, tes objectifs de la semaine sont remplis. Le plus rentable ensuite :",
+    "alreadyGoal": "Déjà dans tes objectifs",
+    "pathStep": "Étape {n} du Parcours",
+    "removeCivNamed": "Retirer {civ} du plan",
+    "weekDone": "Semaine : atteint",
+    "weekOf": "Semaine : {n} sur {of}"
+  },
+  "Aoe4PlanQuiz": {
+    "add": "Ajouter ces civs à mon plan",
+    "addLead": "Les deux premières en civs de travail, la troisième en secours.",
+    "added": "{n, plural, =0 {Ces civs sont déjà dans ton plan.} one {# civ ajoutée à ton plan.} other {# civs ajoutées à ton plan.}}",
+    "seePlan": "Voir mon plan",
+    "signin": "Connecte-toi pour garder ton plan.",
+    "signinLink": "Me connecter",
+    "choose": "Choisir lesquelles"
   }
 }

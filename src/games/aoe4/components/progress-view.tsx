@@ -52,6 +52,10 @@ import { useTranslations } from "next-intl";
 import type { Lang } from "@/i18n/format";
 import { weekRecap } from "@/games/aoe4/gamification/week-recap";
 import { WeekRecapCard } from "./week-recap-card";
+import { PlanTabs } from "./plan-tabs";
+import { themeForWeakPoint, type Theme } from "@/games/aoe4/tips/tags";
+import { focusOnGoal } from "@/app/[locale]/aoe4/progression/actions";
+import { ChevronDown } from "lucide-react";
 import { TwentyReportCard } from "./twenty-report-card";
 import { REPORT_GAMES, twentyReport } from "@/games/aoe4/gamification/twenty-report";
 
@@ -111,25 +115,50 @@ function shortTip(text: string, max = 120) {
   return first.length <= max ? first : `${first.slice(0, max).replace(/\s+\S*$/, "")}…`;
 }
 
-function GoalCard({ g, tip }: { g: Goal; tip?: MatchedInsight }) {
+/** One goal of the plan: its state on the last game read, its streak this week, and the detail on demand. */
+function PlanGoalRow({ g, tip }: { g: Goal; tip?: MatchedInsight }) {
   const t = useTranslations("Aoe4Progress");
+  const tp = useTranslations("Aoe4Plan");
   const lang = useLocale();
   const skill = g.results !== undefined;
-  const status = g.done
-    ? t("goalDone")
-    : skill && g.results!.length === 0
-      ? t("weekStarts")
-      : skill
-        ? t("hitsOf", { n: g.progress, of: g.target, games: g.results!.length })
-        : t("progressOf", { n: g.progress, of: g.target });
+  const last = skill && g.results!.length > 0 ? g.results![g.results!.length - 1] : null;
+  // « Tout près » : the last game missed the mark by less than 15 %.
+  const lastValue = g.curve?.values[g.curve.values.length - 1];
+  const close = last === false && g.curve !== undefined && lastValue !== undefined && Math.abs(lastValue - g.curve.limit) <= 0.15 * Math.abs(g.curve.limit);
+  const state = last === true ? "ok" : close ? "close" : last === false ? "retry" : "none";
+  const tone = { ok: "text-success", close: "text-brand-text", retry: "text-info-text", none: "" }[state];
+  const label = g.done ? t("goalDone") : tp("stateNone");
   const tipText = tip ? (lang === "en" && tip.en ? tip.en : tip.fr) : null;
+  const dot = { ok: "bg-success", close: "bg-brand", retry: "bg-info", none: "bg-muted" }[state];
   return (
-    <Card size="sm" className={g.done ? "border-success/60" : ""}>
-      <CardContent className="space-y-2">
-        <div className="flex items-start justify-between gap-3">
-          <p className="font-medium">{g.title}</p>
-          <span className={`shrink-0 text-right text-xs tabular-nums ${g.done ? "text-success" : "text-muted-foreground"}`}>{status}</span>
-        </div>
+    <details className="group/goal min-w-0 flex-1 py-1" data-motion="1">
+      <summary className="flex min-h-14 cursor-pointer list-none items-center gap-3 py-2 [&::-webkit-details-marker]:hidden">
+        <span className={`size-3 shrink-0 ${dot}`} aria-hidden />
+        <span className="min-w-0 flex-1">
+          <span className="block font-medium">{g.title}</span>
+          <span className="mt-0.5 block text-xs text-muted-foreground">
+            {state === "none" ? (
+              label
+            ) : (
+              <>
+                {tp("lastGame")} {lastValue !== undefined && g.curve && <>{fmt(Math.round(lastValue * 10) / 10, g.curve.unit)}, </>}
+                <span className={`font-semibold ${tone}`}>{{ ok: tp("stateOk"), close: tp("stateClose"), retry: tp("stateRetry"), none: "" }[state]}</span>
+                {" · "}
+                <span className="whitespace-nowrap">{g.done ? tp("weekDone") : tp("weekOf", { n: g.progress, of: g.target })}</span>
+              </>
+            )}
+          </span>
+        </span>
+        <span className="shrink-0 text-right">
+          <span className="block font-pixel text-base tabular-nums">
+            {g.progress}
+            <span className="text-xs text-muted-foreground"> / {g.target}</span>
+          </span>
+          <span className="block text-xs text-muted-foreground">{tp("streak")}</span>
+        </span>
+        <ChevronDown aria-hidden className="size-4 shrink-0 text-muted-foreground transition-transform group-open/goal:rotate-180" />
+      </summary>
+      <div className="space-y-2 pb-3">
         <Bar value={g.progress} max={g.target} tone={g.done ? "bg-success" : "bg-brand"} />
         <p className="text-sm text-muted-foreground">{g.detail}</p>
         {skill && g.results!.length > 0 && (
@@ -142,17 +171,35 @@ function GoalCard({ g, tip }: { g: Goal; tip?: MatchedInsight }) {
             ))}
           </div>
         )}
-        {g.curve && <GoalCurve curve={g.curve} />}
+        {/* The curve only where there is room for it (maquette UI/UX, 24/12). */}
+        {g.curve && (
+          <div className="hidden md:block">
+            <GoalCurve curve={g.curve} />
+          </div>
+        )}
         {tip && tipText && (
           <p className="rounded-lg bg-muted/50 px-3 py-2 text-xs leading-relaxed">
-            <span className="font-medium">{t("whatTheProsSay")}{" "}</span>
+            <span className="font-medium">{t("whatTheProsSay")} </span>
             {shortTip(tipText)}{" "}
             <a href={tip.link} target="_blank" rel="noopener noreferrer" className="font-medium text-brand-text underline-offset-4 hover:underline">
-              {t("see")}</a>
+              {t("see")}
+            </a>
           </p>
         )}
-      </CardContent>
-    </Card>
+      </div>
+    </details>
+  );
+}
+
+/** The step of the beginner path (1 to 6, order of `PATHS.debutant`) that trains each theme. */
+const PATH_STEP_OF_THEME: Partial<Record<Theme, number>> = { economy: 1, build: 2, defense: 3, army: 5, map: 6 };
+
+function PlanFigure({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <div className="rounded-lg bg-muted/40 px-3 py-2">
+      <dd className="font-pixel text-lg tabular-nums">{children}</dd>
+      <dt className="text-xs text-muted-foreground">{label}</dt>
+    </div>
   );
 }
 
@@ -166,7 +213,8 @@ async function Seasons({ id }: { id: number }) {
 export async function ProgressView({ searchParams, embedded = false, path = "/aoe4/progression" }: { searchParams: Promise<Search>; embedded?: boolean; path?: string }) {
   const PATH = path;
   // Independent reads together (they used to run one after the other).
-  const [lang, t, sp, th] = await Promise.all([getLocale() as Promise<Lang>, getTranslations("Aoe4Progress"), searchParams, getTranslations("Aoe4Habits")]);
+  const [lang, t, sp, th, tp] = await Promise.all([getLocale() as Promise<Lang>, getTranslations("Aoe4Progress"), searchParams, getTranslations("Aoe4Habits"), getTranslations("Aoe4Plan")]);
+  const tpl = tp as unknown as (key: string, values?: Record<string, number | string>) => string;
   // By default all the player's own accounts added up; ?compte= narrows to one of them.
   const mine = sp.ids ? [] : await myProfiles();
   const one = mine.find((id) => String(id) === sp.compte);
@@ -213,9 +261,17 @@ export async function ProgressView({ searchParams, embedded = false, path = "/ao
     // The player's own picks replace the automatic goals (Martin, 14/12), on their own page only.
     const me = meP ? await meP : null;
     const picks = me ? await getGoalPicks(me.db, me.user.id).catch(() => []) : [];
+    const report = twentyReport(report20, facts);
+    // The next thing to work on is always the weakest axis of the review; its goal, when the catalogue has one for that
+    // measure, and the step of the beginner path on the same theme.
+    const weakest = [...a.axes].sort((x, y) => x.score - y.score)[0];
+    const weakTheme = weakest ? themeForWeakPoint(weakest.key) : null;
+    const pathStep = weakTheme ? PATH_STEP_OF_THEME[weakTheme] ?? null : null;
+    const reportTrend = report.rating.recent !== null && report.rating.before !== null ? report.rating.recent - report.rating.before : null;
     const slots = weeklyGoals(a, week, facts, recent, picks);
     const goals = slots.filter((g): g is Goal => g !== null);
     const catalog = me ? goalCatalog(a, facts, recent) : [];
+    const focusGoal = weakest ? catalog.find((c) => c.key === weakest.key) ?? null : null;
     const customised = picks.some((p) => p !== "auto");
     const s = streaks(history);
     // One pro tip per skill goal, picked for the civilization played the most (knowledge base).
@@ -245,6 +301,130 @@ export async function ProgressView({ searchParams, embedded = false, path = "/ao
     return {
       top: (
         <>
+            <div className="grid gap-3 lg:grid-cols-2">
+              <section id="objectifs-semaine" className="scroll-mt-24 space-y-2 rounded-xl border border-border bg-card/60 p-3 sm:p-4">
+                <h3 className="flex flex-wrap items-baseline gap-x-2 text-base font-semibold">
+                  <Target className="size-4 self-center text-brand-text" aria-hidden /> {tp("objectivesTitle")}
+                  <span className="text-xs font-normal text-muted-foreground">{tp("objectivesLead")}</span>
+                </h3>
+                <details className="text-xs text-muted-foreground">
+                  <summary className="inline-flex min-h-11 cursor-pointer items-center font-medium text-info-text">{tp("howItWorks")}</summary>
+                  <p>
+                    {customised ? t("picksLead", { hits: GOAL_HITS }) : t("goalsLead", { hits: GOAL_HITS })}
+                    {me && <> {t("slotsHint")}</>}
+                  </p>
+                </details>
+              <div className="divide-y divide-border">
+                {slots.map((g, i) =>
+                  me ? (
+                    <GoalSlot
+                      key={i}
+                      row
+                      index={i}
+                      current={picks[i] ?? "auto"}
+                      choices={catalog}
+                      groups={(["eco", "safety", "onediff"] as const).map((k) => ({ key: k, label: t(`pickGroup.${k}`) }))}
+                      labels={{ choose: t("slotChoose"), change: t("slotChange"), auto: t("slotAuto"), autoHelp: t("slotAutoHelp"), none: t("slotNone"), saving: t("slotSaving") }}
+                    >
+                      {g && <PlanGoalRow g={g} tip={goalTips.get(g.key)} />}
+                    </GoalSlot>
+                  ) : (
+                    g && <PlanGoalRow key={g.key} g={g} tip={goalTips.get(g.key)} />
+                  ),
+                )}
+              </div>
+              </section>
+
+              <section id="bilan" className="scroll-mt-24 space-y-3 rounded-xl border border-border bg-card/60 p-3 sm:p-4">
+                <h3 className="text-base font-semibold">{tp("reviewTitle")}</h3>
+                <PlanTabs
+                  label={tp("reviewTitle")}
+                  initial={1}
+                  tabs={[
+                    {
+                      label: tp("tabWeek"),
+                      pane:
+                        week.length > 0 ? (
+                          <WeekRecapCard r={weekRecap(week, baseline.filter((g) => !week.includes(g)), facts, goals)} lang={lang} />
+                        ) : (
+                          <p className="text-sm text-muted-foreground">{tp("weekEmpty")}</p>
+                        ),
+                    },
+                    {
+                      label: tp("tabGames", { n: report.games || report20.length }),
+                      pane: (
+                        <>
+                          <dl className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                            <PlanFigure label={tp("figResult")}>{tpl("record", { wins: report.wins, losses: report.losses })}</PlanFigure>
+                            {report.rating.recent !== null && <PlanFigure label={tp("figRating")}>{report.rating.recent}</PlanFigure>}
+                            {reportTrend !== null && (
+                              <PlanFigure label={tp("figTrend")}>
+                                <span className={reportTrend > 0 ? "text-success" : undefined}>
+                                  {reportTrend > 0 ? "+" : reportTrend < 0 ? "−" : ""}
+                                  {Math.abs(reportTrend)}
+                                </span>
+                              </PlanFigure>
+                            )}
+                            {lineStats.impact !== null && <PlanFigure label={tp("figImpact")}>{lineStats.impact}</PlanFigure>}
+                          </dl>
+                          <p className="text-xs text-muted-foreground">{tp("axes")}</p>
+              {a.axes.length === 0 ? (
+                <p className="text-sm text-muted-foreground">
+                  {t("aoe4worldDoesnTHaveA")}</p>
+              ) : (
+                <div className="space-y-3">
+                    {[...a.axes].sort((x, y) => x.score - y.score).map((x) => (
+                      <div key={x.key} className="grid gap-x-3 gap-y-1.5 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:items-center">
+                        <div className="min-w-0 text-sm">
+                          <span className="block font-medium">{x.label}</span>
+                          <span className="block text-xs text-muted-foreground">{x.display}</span>
+                        </div>
+                        <Bar value={x.score} max={100} tone={axisTone(x)} />
+                      </div>
+                    ))}
+                </div>
+              )}
+                          <div className="space-y-2 rounded-lg border border-info/40 bg-info/10 p-3">
+                            <p className="text-xs font-semibold text-info-text">{tp("nextTitle")}</p>
+                            <p className="text-sm font-medium">
+                              {weakest ? (
+                                <>
+                                  {goals.length > 0 && goals.every((g) => g.done) && <>{tp("allDone")} </>}
+                                  {weakest.label} : {weakest.display}.
+                                </>
+                              ) : (
+                                coachLine(a, s, goals)
+                              )}
+                            </p>
+                            <div className="flex flex-wrap gap-2">
+                              {me && weakest && focusGoal && !picks.includes(focusGoal.key) && !goals.some((g) => g.key === focusGoal.key) ? (
+                                <form action={focusOnGoal}>
+                                  <input type="hidden" name="key" value={focusGoal.key} />
+                                  <button type="submit" className="inline-flex min-h-11 items-center rounded-lg bg-brand px-4 text-sm font-bold text-on-brand btn-press">
+                                    {tp("makeGoal")}
+                                  </button>
+                                </form>
+                              ) : me && focusGoal ? (
+                                <a href="#objectifs-semaine" className="inline-flex min-h-11 items-center rounded-lg border border-border px-4 text-sm font-semibold">
+                                  {tp("alreadyGoal")}
+                                </a>
+                              ) : null}
+                              <Link href="/aoe4/parcours" className="inline-flex min-h-11 items-center rounded-lg border border-info/60 px-4 text-sm font-semibold text-info-text hover:bg-info/10">
+                                {pathStep ? tp("pathStep", { n: pathStep }) : tp("pathLink")}
+                              </Link>
+                            </div>
+                          </div>
+                          <TwentyReportCard r={report} lang={lang} />
+                        </>
+                      ),
+                    },
+                  ]}
+                />
+              </section>
+            </div>
+        </>
+      ),
+      filter: (
             <FilterLinks
               label={t("mode")}
               current={mode ?? "all"}
@@ -253,100 +433,16 @@ export async function ProgressView({ searchParams, embedded = false, path = "/ao
                 ...modes.map((m) => ({ value: m, label: modeLabel(m, lang), href: withParams(PATH, keep, { mode: m }) })),
               ]}
             />
-
+      ),
+      rest: (
+        <>
             {/* Badges are saved for the signed-in player's accounts added up, not for one account alone or a profile opened by link. */}
             {!sp.ids && !one && (
               <Suspense fallback={null}>
                 <BadgeSync profileIds={ids} week={weekProgress} weekId={since.toISOString().slice(0, 10)} />
               </Suspense>
             )}
-
-            <p className="rounded-xl border border-info/30 bg-info/10 px-4 py-3 text-sm font-medium">{coachLine(a, s, goals)}</p>
-
-            {/* One quiet line instead of four cards (Martin, 14/12): wins, average 1DIFF rating and average impact of the last games. */}
-            <p className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground">
-              <span>
-                {pick(lang, `${a.games} dernières parties : `, `Last ${a.games} games: `)}
-                <span className="font-medium text-foreground tabular-nums">
-                  {a.winRate === null ? "—" : `${lang === "en" ? `${a.winRate}%` : `${String(a.winRate).replace(".", ",")} %`}`}
-                </span>{" "}
-                <span className="tabular-nums">{pick(lang, `(${a.wins} V / ${a.games - a.wins} D)`, `(${a.wins} W / ${a.games - a.wins} L)`)}</span>
-              </span>
-              {lineStats.rating !== null && (
-                <span>
-                  {pick(lang, "Note 1DIFF moyenne : ", "Average 1DIFF rating: ")}
-                  <span className="font-medium text-foreground tabular-nums">{lineStats.rating}</span>
-                </span>
-              )}
-              {lineStats.impact !== null && (
-                <span>
-                  {pick(lang, "Impact moyen : ", "Average impact: ")}
-                  <span className="font-medium text-foreground tabular-nums">{lineStats.impact}</span>
-                  {lineStats.share !== null && <span className="tabular-nums">{pick(lang, ` (${lineStats.share} % de l'équipe)`, ` (${lineStats.share}% of the team)`)}</span>}
-                </span>
-              )}
-            </p>
-
-            {week.length > 0 && (
-              <WeekRecapCard
-                r={weekRecap(week, baseline.filter((g) => !week.includes(g)), facts, goals)}
-                lang={lang}
-              />
-            )}
-            <TwentyReportCard r={twentyReport(report20, facts)} lang={lang} />
-
-            <FoldSection id="objectifs-semaine" title={<span className="inline-flex items-center gap-2"><Target className="size-5 text-brand-text" /> {t("thisWeekSGoals")}</span>}>
-              <p className="text-sm text-muted-foreground">
-                {customised ? t("picksLead", { hits: GOAL_HITS }) : t("goalsLead", { hits: GOAL_HITS })}
-                {me && <> {t("slotsHint")}</>}</p>
-              <div className="grid gap-3 md:grid-cols-3">
-                {slots.map((g, i) =>
-                  me ? (
-                    <GoalSlot
-                      key={i}
-                      index={i}
-                      current={picks[i] ?? "auto"}
-                      choices={catalog}
-                      groups={(["eco", "safety", "onediff"] as const).map((k) => ({ key: k, label: t(`pickGroup.${k}`) }))}
-                      labels={{ choose: t("slotChoose"), change: t("slotChange"), auto: t("slotAuto"), autoHelp: t("slotAutoHelp"), none: t("slotNone"), saving: t("slotSaving") }}
-                    >
-                      {g && <GoalCard g={g} tip={goalTips.get(g.key)} />}
-                    </GoalSlot>
-                  ) : (
-                    g && <GoalCard key={g.key} g={g} tip={goalTips.get(g.key)} />
-                  ),
-                )}
-              </div>
-            </FoldSection>
-
-            {/* Goals the player picks (Martin, 14/12), on their own page only: all their accounts added up. */}
-            {!embedded && !sp.ids && (
-              <Suspense fallback={<p className="animate-pulse text-sm text-muted-foreground">{t("readingYourLatestGames")}</p>}>
-                <PersonalGoals profileIds={mine} path={PATH} status={sp.objectif} />
-              </Suspense>
-            )}
-
-            <FoldSection title={<>{t("reviewOfYour")}{" "}{a.games} {t("lastGames")}</>}>
-              {a.axes.length === 0 ? (
-                <p className="text-sm text-muted-foreground">
-                  {t("aoe4worldDoesnTHaveA")}</p>
-              ) : (
-                <Card>
-                  <CardContent className="space-y-4">
-                    {a.axes.map((x) => (
-                      <div key={x.key} className="space-y-1.5">
-                        <div className="flex flex-col gap-x-3 text-sm sm:flex-row sm:justify-between">
-                          <span className="font-medium">{x.label}</span>
-                          <span className="text-muted-foreground">{x.display}</span>
-                        </div>
-                        <Bar value={x.score} max={100} tone={axisTone(x)} />
-                      </div>
-                    ))}
-                  </CardContent>
-                </Card>
-              )}
-            </FoldSection>
-
+        <FoldSection title={<>{tp("streaksTitle")}</>}>
             <section className="grid gap-3 sm:grid-cols-3">
               <Card size="sm">
                 <CardContent className="flex gap-3">
@@ -380,6 +476,7 @@ export async function ProgressView({ searchParams, embedded = false, path = "/ao
                 </CardContent>
               </Card>
             </section>
+        </FoldSection>
         </>
       ),
       badges: (
@@ -416,28 +513,50 @@ export async function ProgressView({ searchParams, embedded = false, path = "/ao
         </Suspense>
       )}
 
-      {!embedded && (
-        <Suspense fallback={<div className="h-64 animate-pulse rounded-xl bg-muted/30" aria-hidden />}>
-          <Seasons id={ids[0]} />
+      {/* « Mon plan » (Martin, 24/12) : one frame for the civilizations, the goals and the review; the rest of the page folds under it. */}
+      <section id="mon-plan" className="featured-gold mr-2 mb-2 scroll-mt-24 space-y-3 p-3 sm:p-5">
+        <header className="flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
+          <div>
+            <h2>{tp("title")}</h2>
+            <p className="text-sm text-muted-foreground">{tp("lead")}</p>
+          </div>
+          <Suspense fallback={<div className="h-11 w-44" aria-hidden />}>{body.then((b) => b.filter)}</Suspense>
+        </header>
+        {!embedded && !sp.ids && (
+          <Suspense fallback={<div className="h-40 animate-pulse rounded-xl bg-muted/30" aria-hidden />}>
+            <PersonalGoals profileIds={mine} path={PATH} status={sp.objectif} />
+          </Suspense>
+        )}
+        <Suspense
+          fallback={
+            <div className="space-y-3">
+              <p className="animate-pulse text-sm text-muted-foreground">{t("computingYourReview")}</p>
+              <div className="h-12 animate-pulse rounded-xl bg-muted/30" aria-hidden />
+              <div className="h-44 animate-pulse rounded-xl bg-muted/30" aria-hidden />
+              <div className="h-44 animate-pulse rounded-xl bg-muted/30" aria-hidden />
+            </div>
+          }
+        >
+          {body.then((b) => b.top)}
         </Suspense>
+      </section>
+
+      <h2 className="pt-2 text-sm font-semibold text-muted-foreground">{tp("restTitle")}</h2>
+
+      {!embedded && (
+        <FoldSection id="saison" title={<>{tp("season")}</>}>
+          <Suspense fallback={<div className="h-64 animate-pulse rounded-xl bg-muted/30" aria-hidden />}>
+            <Seasons id={ids[0]} />
+          </Suspense>
+        </FoldSection>
       )}
 
       <Suspense fallback={<p className="animate-pulse text-sm text-muted-foreground">…</p>}>
         <BadgeShowcase profileIds={ids} own={!sp.ids} />
       </Suspense>
 
-      <Suspense
-        fallback={
-          <div className="space-y-3">
-            <p className="animate-pulse text-sm text-muted-foreground">{t("computingYourReview")}</p>
-            <div className="h-12 animate-pulse rounded-xl bg-muted/30" aria-hidden />
-            <div className="h-44 animate-pulse rounded-xl bg-muted/30" aria-hidden />
-            <div className="h-44 animate-pulse rounded-xl bg-muted/30" aria-hidden />
-          </div>
-        }
-      >
-        {body.then((b) => b.top)}
-      </Suspense>
+      <Suspense fallback={null}>{body.then((b) => b.rest)}</Suspense>
+
 
       <FoldSection id="ligues" title={<>{th("leaguesTitle")}</>}>
         <Suspense fallback={<p className="text-sm text-muted-foreground">…</p>}>

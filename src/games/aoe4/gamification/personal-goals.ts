@@ -14,10 +14,17 @@ export const parseMode = (raw: unknown): GoalMode => (GOAL_MODES as readonly str
 export const kindInMode = (kind: string | undefined, mode: GoalMode) =>
   mode === "all" ? true : (/1v1$|solo$/.test(kind ?? "")) === (mode === "solo");
 
-export type PersonalGoal = { id: string; civ: string; target: number; since: string; mode: GoalMode };
+/** In « Mon plan »: a civilization the player works on, or the one kept as a backup. */
+export const GOAL_ROLES = ["work", "backup"] as const;
+export type GoalRole = (typeof GOAL_ROLES)[number];
+export const parseRole = (raw: unknown): GoalRole => (String(raw) === "backup" ? "backup" : "work");
+
+export type PersonalGoal = { id: string; civ: string; target: number; since: string; mode: GoalMode; role: GoalRole };
 
 export const GOAL_TARGET_MAX = 1000;
 export const GOAL_TARGET_DEFAULT = 50;
+/** Games asked of a civilization added from the quiz: enough to judge it (the coaching of 22/12 used 10 to 25). */
+export const PLAN_TARGET = 25;
 /** At most this many goals at once, so the page stays short. */
 export const GOALS_MAX = 5;
 
@@ -81,26 +88,27 @@ export function parseSince(raw: unknown, now = new Date()): string | null {
   return d.toISOString();
 }
 
-type Row = { id: string; civ: string; target: number; since: string | Date; mode?: string | null };
-const toGoal = (r: Row): PersonalGoal => ({ id: r.id, civ: r.civ, target: Number(r.target), since: new Date(r.since).toISOString(), mode: parseMode(r.mode) });
+type Row = { id: string; civ: string; target: number; since: string | Date; mode?: string | null; role?: string | null };
+const toGoal = (r: Row): PersonalGoal => ({ id: r.id, civ: r.civ, target: Number(r.target), since: new Date(r.since).toISOString(), mode: parseMode(r.mode), role: parseRole(r.role) });
 
 export async function listGoals(db: Db, userId: string): Promise<PersonalGoal[]> {
   const rows = await db.query<Row>(
-    `SELECT id, civ, target, since, mode FROM user_goals WHERE user_id = $1 AND game = 'aoe4' ORDER BY created_at`,
+    `SELECT id, civ, target, since, mode, role FROM user_goals WHERE user_id = $1 AND game = 'aoe4' ORDER BY created_at`,
     [userId],
   );
   return rows.map(toGoal);
 }
 
-export async function addGoal(db: Db, userId: string, goal: Omit<PersonalGoal, "id">): Promise<boolean> {
+export async function addGoal(db: Db, userId: string, goal: Omit<PersonalGoal, "id" | "role"> & { role?: GoalRole }): Promise<boolean> {
   const [{ n }] = await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM user_goals WHERE user_id = $1 AND game = 'aoe4'`, [userId]);
   if (Number(n) >= GOALS_MAX) return false;
-  await db.query(`INSERT INTO user_goals (user_id, game, kind, civ, target, since, mode) VALUES ($1, 'aoe4', 'civ_games', $2, $3, $4, $5)`, [
+  await db.query(`INSERT INTO user_goals (user_id, game, kind, civ, target, since, mode, role) VALUES ($1, 'aoe4', 'civ_games', $2, $3, $4, $5, $6)`, [
     userId,
     goal.civ,
     goal.target,
     goal.since,
     goal.mode,
+    goal.role ?? "work",
   ]);
   return true;
 }
@@ -134,4 +142,20 @@ export function setSlot(slots: GoalSlot[], index: number, value: unknown): GoalS
   const out = parseSlots(slots);
   if (!Number.isInteger(index) || index < 0 || index >= PICKS_MAX || !isGoalSlot(value)) return out;
   return out.map((s, i) => (i === index ? value : s === value && isPickableGoal(value) ? "auto" : s));
+}
+
+/**
+ * The civilizations a quiz result sends to the plan: the first two to work on, the third as a backup. A civilization
+ * already in the plan is left as it is, and the plan never grows past GOALS_MAX. Returns how many were added.
+ */
+export async function addPlanCivs(db: Db, userId: string, civs: string[], since: string): Promise<number> {
+  const have = new Set((await listGoals(db, userId)).map((g) => g.civ));
+  let added = 0;
+  for (const [i, civ] of civs.slice(0, 3).entries()) {
+    if (have.has(civ)) continue;
+    if (!(await addGoal(db, userId, { civ, target: PLAN_TARGET, since, mode: "all", role: i < 2 ? "work" : "backup" }))) break;
+    have.add(civ);
+    added++;
+  }
+  return added;
 }

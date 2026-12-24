@@ -95,10 +95,10 @@ function BlockSkeleton({ title, h }: { title: string; h: string }) {
 }
 
 /** The recap of the latest games, from the ratings the summaries gave (a game with no rating is left out). */
-async function RecapSection({ read, games }: { read: Read; games: AccountGame[] }) {
+async function RecapSection({ read, games, id }: { read: Read; games: AccountGame[]; id: number }) {
   const samples = pick(await read, games).map((d) => ({ rating: d.rating, axes: d.ratingAxes, result: d.result === "win" ? ("win" as const) : d.result === "loss" ? ("loss" as const) : null }));
   const r = recap(samples);
-  return r ? <RecapBlock recap={r} count={games.length} /> : null;
+  return r ? <RecapBlock recap={r} count={games.length} href={`/aoe4/joueurs/${id}/progression#bilan`} /> : null;
 }
 
 async function StrategiesBlock({ read, games }: { read: Read; games: AccountGame[] }) {
@@ -364,8 +364,8 @@ async function Stats({ params, searchParams }: { params: Promise<{ id: string }>
       </div>
 
       {s.games > 0 && (
-        <Suspense fallback={<BlockSkeleton title={t("recapSoon")} h="h-64" />}>
-          <RecapSection read={read} games={games.slice(0, SUMMARIES)} />
+        <Suspense fallback={<BlockSkeleton title={t("recapSoon")} h="h-28" />}>
+          <RecapSection read={read} games={games.slice(0, SUMMARIES)} id={id} />
         </Suspense>
       )}
 

@@ -77,7 +77,7 @@ async function loadAll(version: SavoirVersion, cls: string | null): Promise<Savo
 
 export { classFromSlug, specSlug };
 
-export type SavoirTopic = "leveling" | "pvp" | "raid" | "dungeon" | "economy";
+export type SavoirTopic = "leveling" | "pvp" | "raid" | "dungeon" | "economy" | "gear";
 
 /** Every tip of a version about one topic, across classes (the specialization is kept: "Warrior · Fury"). Few files, read on the server. */
 export async function loadTopic(version: SavoirVersion, topic: SavoirTopic, lang: "fr" | "en" = "fr"): Promise<(SavoirEntry & { cls: string | null })[]> {

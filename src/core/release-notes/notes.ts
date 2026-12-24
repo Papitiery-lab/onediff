@@ -19,6 +19,23 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 
 export const NOTES: ReleaseNote[] = [
   {
+    date: "2026-12-27",
+    title: b("Pokémon Champions : guides par style d'équipe", "Pokémon Champions: team style guides"),
+    summary: b(
+      "Pluie, soleil, Distorsion, équipe équilibrée… un guide par style, avec sa part dans la méta M-D et les conseils des créateurs.",
+      "Rain, sun, Trick Room, balance… a guide per style, with its share of the M-D meta and creator tips.",
+    ),
+    groups: [
+      {
+        title: b("Pokémon Champions", "Pokémon Champions"),
+        items: [
+          b("Nouvelle page « Guides par style » : comment jouer chaque style, ce qui le gêne, comment le battre, les équipes à voir et les conseils de vidéos.", "New \"Style guides\" page: how to play each style, what hurts it, how to beat it, teams to look at and video tips."),
+          b("Un style rare en M-D est signalé comme tel. La fiche d'une équipe renvoie vers le guide de son style.", "A style rarely seen in M-D is flagged as such. A team sheet links to its style's guide."),
+        ],
+      },
+    ],
+  },
+  {
     date: "2026-12-26",
     title: b("Pokémon Champions : plus de conseils, avec la date des vidéos", "Pokémon Champions: more tips, with the video dates"),
     summary: b(
@@ -102,6 +119,7 @@ export const NOTES: ReleaseNote[] = [
           b("Compétition : les pronostics s'ouvrent déjà filtrés sur le jeu.", "Competition: predictions open already filtered on the game."),
           b("Hôtel des ventes WoW Forever repensé : choix du camp (Alliance, Horde, Neutre), catégories et sous-catégories avec nombre d'objets, tableau triable par prix ou nombre d'offres.", "WoW Forever auction house rebuilt: pick your faction (Alliance, Horde, Neutral), categories and subcategories with item counts, table sortable by price or number of offers."),
           b("WoW Forever : l'hôtel des ventes passe d'Apprendre à un onglet Outils.", "WoW Forever: the auction house moves from Learn to a Tools tab."),
+          b("WoW Forever : nouvelle page Équipement (menu Guides) avec 65 conseils de créateurs sur les statistiques, armes, enchantements et bijoux, classe par classe ; filtre Équipement sur les pages Conseils.", "WoW Forever: new Gear page (Guides menu) with 65 creator tips on stats, weapons, enchants and trinkets, class by class; a Gear filter on the Tips pages."),
           b("WoW Forever : PvE et PvP côte à côte (bascule en haut des guides et de la méta), Armurerie dans Outils (personnages et guildes), et Mon profil ne garde que tes favoris.", "WoW Forever: PvE and PvP side by side (a switch at the top of guides and meta), Armory under Tools (characters and guilds), and My profile keeps only your favourites."),
           b("Ce qui n'existe pas encore n'est plus annoncé : plus de lignes grisées dans les menus (Pokémon, LoL, WoW), plus de tuile vide dans l'encyclopédie, plus de niveaux ni de plateformes « en attente » dans Mon compte.", "What does not exist yet is no longer announced: no greyed lines in the menus (Pokémon, LoL, WoW), no empty tile in the encyclopedia, no \"waiting\" levels or platforms in My account."),
           b("Les pages qui attendent une clé ou des données renvoient vers l'accueil du jeu ; elles reviendront quand elles marcheront.", "Pages waiting for a key or data now go back to the game's home; they come back when they work."),
@@ -319,6 +337,7 @@ export const NOTES: ReleaseNote[] = [
       {
         title: b("Age of Empires IV", "Age of Empires IV"),
         items: [
+          b("Mon profil > Progression : nouveau cadre « Mon plan ». Mes civs (deux de travail, une de secours, avec le build suivi, le plan de jeu et les pièges à éviter tirés des conseils vidéo), Mes objectifs (une seule liste, avec l'état de ta dernière partie) et Mon bilan (cette semaine ou tes 25 dernières parties, puis la prochaine chose à travailler). Tes objectifs de civilisation deviennent les civs du plan, rien n'est perdu. Le reste de la page se replie dessous, et la page Statistiques renvoie vers ce bilan au lieu d'en afficher un second. À la fin du test « Quelle civ pour moi ? », un bouton ajoute tes civs au plan.", "My profile > Progress: new \"My plan\" frame. My civs (two to work on, one backup, with the build you follow, the game plan and the pitfalls to avoid from the video tips), My goals (a single list, with how your last game went) and My review (this week or your last 25 games, then the next thing to work on). Your civilization goals become the plan's civs, nothing is lost. The rest of the page folds below, and the Statistics page links to this review instead of showing a second one. At the end of the \"Which civ for me?\" quiz, a button adds your civs to the plan."),
           b("Statistiques, bloc Cartes : deux tops par taux de victoire, tes meilleures cartes et celles à travailler, sur les cartes jouées assez souvent pour que le chiffre ait un sens.", "Statistics, Maps block: two tops by win rate, your best maps and the ones to work on, over maps played often enough for the figure to mean something."),
           b("Statistiques en équipe : dans les blocs « Avec tes coéquipiers », les compos et les cartes sont maintenant les plus jouées, avec leur taux de victoire. Un 100 % sur deux ou trois parties ne passe plus devant.", "Team statistics: in the \"With your teammates\" blocks, line-ups and maps are now the most played ones, with their win rate. A 100% over two or three games no longer comes first."),
           b("Builds : chaque ligne indique la saison pour laquelle le build a été écrit. Les mieux notés ont parfois plusieurs saisons de retard.", "Builds: each line shows the season the build was written for. The best rated ones can be several seasons old."),

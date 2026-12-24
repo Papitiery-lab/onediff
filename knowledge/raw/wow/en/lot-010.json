@@ -1,0 +1,25 @@
+{
+ "1": {
+  "t": "Fury rotation with a two-handed weapon",
+  "s": [
+   "Keep Battle Shout and Sunder Armor up",
+   "Whirlwind then Bloodthirst as soon as they are available",
+   "If both are on cooldown, use Overpower when it procs and you have less than 50 rage, then go back to Berserker Stance",
+   "Fill the other global cooldowns with Hamstring to trigger Windfury",
+   "Keep Heroic Strike only to dump a real rage surplus",
+   "Victory Rush can replace Hamstring if available, since it costs no rage"
+  ]
+ },
+ "42": {
+  "t": "Stats and gear while leveling"
+ },
+ "54": {
+  "t": "Pet and weapons while leveling"
+ },
+ "61": {
+  "t": "Fear in a dense area: watch out for reinforcements"
+ },
+ "63": {
+  "t": "Gear: spell damage and Spirit"
+ }
+}
