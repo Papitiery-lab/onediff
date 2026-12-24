@@ -4,6 +4,7 @@ import { connection } from "next/server";
 import { getLocale, getTranslations } from "next-intl/server";
 import { useTranslations } from "next-intl";
 import { pageTitle } from "@/i18n/page-title";
+import { FoldedList } from "@/components/common/folded-list";
 import { Link } from "@/i18n/navigation";
 import { currentUser } from "@/core/account/current";
 import { CIV_BAN_CHOICES, FORMATS, TEAM_SIZES } from "@/games/aoe4/draft/engine";
@@ -137,16 +138,19 @@ async function Create({ error }: { error: Promise<string | undefined> }) {
       <section className="space-y-2" aria-labelledby="draft-mine">
         <h2 id="draft-mine" className="text-lg font-semibold">{t("myRooms")}</h2>
         {rooms.length ? (
-          <ul className="divide-y divide-border rounded-xl border border-border bg-card text-sm">
-            {rooms.map((r) => (
+          <FoldedList
+            className="divide-y divide-border rounded-xl border border-border bg-card text-sm"
+            first={3}
+            more={(n) => t("moreRooms", { n })}
+            items={rooms.map((r) => (
               <li key={r.id}>
-                <Link href={`/aoe4/outils/draft/${r.id}`} className="flex items-center gap-3 px-4 py-2.5 hover:bg-muted/40">
+                <Link href={`/aoe4/outils/draft/${r.id}`} className="flex min-h-11 items-center gap-3 px-4 py-2.5 hover:bg-muted/40">
                   <span className="font-semibold tabular-nums">BO{r.format}</span>
                   <span className="min-w-0 flex-1 truncate">{r.opponent ? t("vs", { name: r.opponent }) : t("waitingGuest")}</span>
                 </Link>
               </li>
             ))}
-          </ul>
+          />
         ) : (
           <p className="text-sm text-muted-foreground">{t("noRooms")}</p>
         )}

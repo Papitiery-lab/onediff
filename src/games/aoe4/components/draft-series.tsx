@@ -27,7 +27,7 @@ export async function DraftSeriesSection({ id, summary = false }: { id: number; 
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
         <span className={cn("rounded-md px-2 py-0.5 text-xs font-semibold", s.won ? "bg-success/15 text-success" : "bg-danger/12 text-danger")}>{s.won ? t("win") : t("loss")}</span>
         <span className="text-lg font-bold tabular-nums">{s.score[0]}-{s.score[1]}</span>
-        <span className="min-w-0 flex-1 truncate text-sm">
+        <span className="min-w-0 flex-1 text-sm break-words">
           {s.tournament ? <span className="font-semibold">{s.tournament} · </span> : null}
           {s.opponent.profile ? (
             <Link href={`/aoe4/joueurs/${s.opponent.profile}`} className="hover:underline">{t("vs", { name: s.opponent.name })}</Link>
