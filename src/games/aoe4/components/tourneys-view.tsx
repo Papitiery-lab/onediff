@@ -32,7 +32,7 @@ export async function TourneysView({ items, own }: { items: TourneyItem[]; own: 
         {own ? (
           <>
             <p className="text-sm text-muted-foreground">{t("emptyText")}</p>
-            <Link href="/aoe4/outils/tournoi" className="inline-flex h-10 items-center rounded-lg bg-brand px-4 text-sm font-semibold text-brand-foreground">{tt("newOne")}</Link>
+            <Link href="/aoe4/outils/tournoi" className="inline-flex h-10 items-center rounded-lg bg-brand px-4 text-sm font-semibold text-on-brand">{tt("newOne")}</Link>
           </>
         ) : null}
       </div>
@@ -59,7 +59,7 @@ export async function TourneysView({ items, own }: { items: TourneyItem[]; own: 
                 <li key={tourney.id} data-motion="1" className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border border-border bg-card p-3 sm:p-4">
                   <div className="min-w-0 flex-1 basis-56 space-y-0.5">
                     <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                      <Link href={href} className="min-w-0 truncate text-base font-semibold hover:underline">{tourney.name}</Link>
+                      <Link href={href} className="min-w-0 text-base font-semibold break-words hover:underline">{tourney.name}</Link>
                       {own && organizer ? <span className="rounded-md bg-info/15 px-1.5 py-0.5 text-xs font-medium text-info-text">{t("organizerTag")}</span> : null}
                     </p>
                     <p className="text-xs text-muted-foreground tabular-nums">
@@ -74,7 +74,7 @@ export async function TourneysView({ items, own }: { items: TourneyItem[]; own: 
                   {own && s?.next ? (
                     <Link
                       href={s.next.room ? `/aoe4/outils/draft/${s.next.room}` : href}
-                      className="inline-flex h-10 shrink-0 items-center rounded-lg bg-brand px-4 text-sm font-semibold text-brand-foreground"
+                      className="inline-flex h-10 shrink-0 items-center rounded-lg bg-brand px-4 text-sm font-semibold text-on-brand"
                     >
                       {t(s.next.room ? "goRoom" : "goMatch")}
                     </Link>

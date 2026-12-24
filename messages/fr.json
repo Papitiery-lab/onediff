@@ -6082,7 +6082,8 @@
     "civBansChoice": "Civilisations bannies par joueur",
     "civBansAuto": "Auto",
     "civBansHint": "Chaque joueur bannit des civs à son adversaire seulement. Auto : 1 ban chacun jusqu'au BO3, 2 au-delà. 0 pour une série sans ban.",
-    "playedHint": "Les civs déjà jouées par ton camp dans cette série sont grisées : tu ne peux pas les reprendre."
+    "playedHint": "Les civs déjà jouées par ton camp dans cette série sont grisées : tu ne peux pas les reprendre.",
+    "moreRooms": "Voir les {n} autres"
   },
   "Aoe4CivMatch": {
     "title": "Quelle civ pour moi ?",
