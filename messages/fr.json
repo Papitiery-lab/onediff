@@ -376,7 +376,8 @@
       "raids": "Mets tes villageois à l'abri dès qu'une attaque arrive, et garde une tour ou deux lances près de tes lignes de bois et d'or.",
       "counters": "Avant chaque production, jette un œil à l'armée d'en face : des lanciers contre la cavalerie, de la cavalerie légère ou des hommes d'armes contre les archers, des arbalétriers contre les unités lourdes (hommes d'armes, chevaliers).",
       "objectives": "Prends un objectif de la carte (relique, site sacré ou commerce) avant 12:00 pour creuser l'écart."
-    }
+    },
+    "more": "Bilan complet et prochaine chose à travailler"
   },
   "Aoe4BuildTimer": {
     "title": "Suivre ce build en jeu",
@@ -648,7 +649,8 @@
       "mid": "20-35′",
       "long": "> 35′",
       "total": "Total",
-      "whereNote": "Victoires–défaites selon la durée de la partie, en minutes (tes 5 civilisations les plus jouées)."
+      "whereNote": "Victoires–défaites selon la durée de la partie, en minutes (tes 5 civilisations les plus jouées).",
+      "seeGames": "Voir les {n} parties"
     },
     "playerBadges": "Badges de {name}",
     "myBadges": "Mes badges",
@@ -5824,7 +5826,9 @@
     "modeTeam": "Team game",
     "add": "Ajouter l'objectif",
     "invalid": "Choisis une civ, un nombre de parties entre 1 et 1 000 et une date de moins d'un an.",
-    "tooMany": "{max} objectifs au plus : retires-en un pour en ajouter un autre."
+    "tooMany": "{max} objectifs au plus : retires-en un pour en ajouter un autre.",
+    "role": "Rôle",
+    "modeLabel": "{mode, select, solo {en 1v1} team {en équipe} other {tous modes}}"
   },
   "GameAbout": {
     "aoe4": {
@@ -6696,5 +6700,76 @@
     "recordOpponents": "Par adversaire",
     "recordCivs": "Par civilisation jouée",
     "recordMaps": "Par carte"
+  },
+  "Aoe4Plan": {
+    "title": "Mon plan",
+    "lead": "Tes civs, tes objectifs et ton bilan au même endroit.",
+    "civsTitle": "Mes civs",
+    "civsLead": "2 de travail, 1 de secours",
+    "roleWork": "Travail",
+    "roleBackup": "Secours",
+    "games": "{n, plural, one {# partie} other {# parties}}",
+    "gamesOf": "{n} / {of} parties",
+    "record": "{wins} V {losses} D",
+    "lost": "villageois perdus",
+    "lostHint": "en moyenne par partie",
+    "buildFav": "Favori",
+    "buildBest": "Le mieux noté",
+    "buildSource": "aoe4guides.com",
+    "openBuild": "Ouvrir le build et l'overlay",
+    "findBuild": "Choisir un build",
+    "gamePlan": "Plan de jeu",
+    "setup": "Son setup",
+    "plan": "Son plan",
+    "strengths": "Ses atouts",
+    "civSheet": "Fiche de la civ",
+    "modify": "Modifier",
+    "emptyTitle": "Choisis les civs que tu veux travailler",
+    "emptyLead": "Deux civs de travail et une de secours : le plan suit tes parties avec chacune.",
+    "takeTest": "Faire le test",
+    "chooseMyself": "Choisir moi-même",
+    "objectivesTitle": "Mes objectifs",
+    "objectivesLead": "vérifiés après chaque partie",
+    "lastGame": "Dernière partie :",
+    "stateOk": "réussi",
+    "stateClose": "tout près",
+    "stateRetry": "à retenter",
+    "stateNone": "pas encore de partie lue",
+    "streak": "série",
+    "detail": "Détail",
+    "reviewTitle": "Mon bilan",
+    "tabWeek": "Cette semaine",
+    "tabGames": "{n} parties",
+    "figResult": "résultat",
+    "figRating": "note 1DIFF",
+    "figTrend": "tendance",
+    "figElo": "cote",
+    "weekEmpty": "Pas encore de partie cette semaine. Ta prochaine partie lance le bilan.",
+    "reviewEmpty": "Le bilan arrive après 5 parties analysées.",
+    "axes": "Du plus à travailler au plus solide",
+    "nextTitle": "La prochaine chose à travailler",
+    "makeGoal": "En faire un objectif",
+    "pathLink": "Voir le Parcours",
+    "restTitle": "Le reste de ta progression",
+    "season": "Saison en cours",
+    "streaksTitle": "Tes séries",
+    "addCiv": "Ajouter une civ",
+    "traps": "Pièges à éviter",
+    "see": "voir",
+    "howItWorks": "Comment ça marche",
+    "figImpact": "impact moyen",
+    "allDone": "Bravo, tes objectifs de la semaine sont remplis. Le plus rentable ensuite :",
+    "alreadyGoal": "Déjà dans tes objectifs",
+    "pathStep": "Étape {n} du Parcours",
+    "removeCivNamed": "Retirer {civ} du plan"
+  },
+  "Aoe4PlanQuiz": {
+    "add": "Ajouter ces civs à mon plan",
+    "addLead": "Les deux premières en civs de travail, la troisième en secours.",
+    "added": "{n, plural, =0 {Ces civs sont déjà dans ton plan.} one {# civ ajoutée à ton plan.} other {# civs ajoutées à ton plan.}}",
+    "seePlan": "Voir mon plan",
+    "signin": "Connecte-toi pour garder ton plan.",
+    "signinLink": "Me connecter",
+    "choose": "Choisir lesquelles"
   }
 }

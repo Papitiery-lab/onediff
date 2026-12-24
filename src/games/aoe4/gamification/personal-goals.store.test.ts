@@ -2,7 +2,7 @@ import { PGlite } from "@electric-sql/pglite";
 import { beforeEach, describe, expect, it } from "vitest";
 import { migrate, type Db } from "@/core/db";
 import { parseSlots } from "@/games/aoe4/coach/coach";
-import { addGoal, getGoalPicks, GOALS_MAX, listGoals, removeGoal, saveGoalPicks, setSlot } from "./personal-goals";
+import { addGoal, addPlanCivs, getGoalPicks, GOALS_MAX, PLAN_TARGET, listGoals, removeGoal, saveGoalPicks, setSlot } from "./personal-goals";
 
 let db: Db;
 let user: string;
@@ -34,5 +34,11 @@ describe("personal goals store", () => {
     expect(setSlot(["v15", "auto", "auto"], 5, "bank")).toEqual(["v15", "auto", "auto"]);
     await saveGoalPicks(db, user, ["auto", "auto", "auto"]);
     expect((await db.query(`SELECT 1 FROM user_goal_picks WHERE user_id = $1`, [user])).length).toBe(0);
+  });
+
+  it("sends a quiz result to the plan: two civilizations to work on, one backup, none twice", async () => {
+    expect(await addPlanCivs(db, user, ["jin_dynasty", "ottomans", "french", "mongols"], "2026-12-24T00:00:00.000Z")).toBe(3);
+    expect((await listGoals(db, user)).map((g) => [g.civ, g.role, g.target])).toEqual([["jin_dynasty", "work", PLAN_TARGET], ["ottomans", "work", PLAN_TARGET], ["french", "backup", PLAN_TARGET]]);
+    expect(await addPlanCivs(db, user, ["jin_dynasty", "ottomans", "french"], "2026-12-24T00:00:00.000Z")).toBe(0);
   });
 });

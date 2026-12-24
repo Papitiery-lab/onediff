@@ -376,7 +376,8 @@
       "raids": "Pull your villagers to safety as soon as an attack lands, and keep a tower or two spearmen near your wood and gold lines.",
       "counters": "Before each production, glance at the enemy army: spearmen against cavalry, light cavalry or men-at-arms against archers, crossbowmen against heavy units (men-at-arms, knights).",
       "objectives": "Take a map objective (relic, sacred site or trade) before 12:00 to widen the gap."
-    }
+    },
+    "more": "Full review and next thing to work on"
   },
   "Aoe4BuildTimer": {
     "title": "Follow this build in game",
@@ -648,7 +649,8 @@
       "mid": "20-35′",
       "long": "> 35′",
       "total": "Total",
-      "whereNote": "Wins–losses by game length, in minutes (your 5 most played civilizations)."
+      "whereNote": "Wins–losses by game length, in minutes (your 5 most played civilizations).",
+      "seeGames": "See the {n} games"
     },
     "playerBadges": "{name}'s badges",
     "myBadges": "My badges",
@@ -5824,7 +5826,9 @@
     "modeTeam": "Team games",
     "add": "Add the goal",
     "invalid": "Pick a civ, a number of games from 1 to 1,000 and a date within the last year.",
-    "tooMany": "{max} goals at most: remove one to add another."
+    "tooMany": "{max} goals at most: remove one to add another.",
+    "role": "Role",
+    "modeLabel": "{mode, select, solo {in 1v1} team {in teams} other {all modes}}"
   },
   "GameAbout": {
     "aoe4": {
@@ -6696,5 +6700,76 @@
     "recordOpponents": "By opponent",
     "recordCivs": "By civilization played",
     "recordMaps": "By map"
+  },
+  "Aoe4Plan": {
+    "title": "My plan",
+    "lead": "Your civs, your goals and your review in one place.",
+    "civsTitle": "My civs",
+    "civsLead": "2 to work on, 1 backup",
+    "roleWork": "Work",
+    "roleBackup": "Backup",
+    "games": "{n, plural, one {# game} other {# games}}",
+    "gamesOf": "{n} / {of} games",
+    "record": "{wins} W {losses} L",
+    "lost": "villagers lost",
+    "lostHint": "on average per game",
+    "buildFav": "Favourite",
+    "buildBest": "Best rated",
+    "buildSource": "aoe4guides.com",
+    "openBuild": "Open the build and the overlay",
+    "findBuild": "Pick a build",
+    "gamePlan": "Game plan",
+    "setup": "Its setup",
+    "plan": "Its plan",
+    "strengths": "Its strengths",
+    "civSheet": "Civ sheet",
+    "modify": "Edit",
+    "emptyTitle": "Pick the civs you want to work on",
+    "emptyLead": "Two civs to work on and one backup: the plan follows your games with each.",
+    "takeTest": "Take the test",
+    "chooseMyself": "Choose myself",
+    "objectivesTitle": "My goals",
+    "objectivesLead": "checked after each game",
+    "lastGame": "Last game:",
+    "stateOk": "done",
+    "stateClose": "very close",
+    "stateRetry": "try again",
+    "stateNone": "no game read yet",
+    "streak": "streak",
+    "detail": "Detail",
+    "reviewTitle": "My review",
+    "tabWeek": "This week",
+    "tabGames": "{n} games",
+    "figResult": "result",
+    "figRating": "1DIFF rating",
+    "figTrend": "trend",
+    "figElo": "rating",
+    "weekEmpty": "No game this week yet. Your next game starts the review.",
+    "reviewEmpty": "The review comes after 5 analysed games.",
+    "axes": "From what to work on to your strongest",
+    "nextTitle": "The next thing to work on",
+    "makeGoal": "Make it a goal",
+    "pathLink": "See the Paths",
+    "restTitle": "The rest of your progress",
+    "season": "Current season",
+    "streaksTitle": "Your streaks",
+    "addCiv": "Add a civ",
+    "traps": "Pitfalls to avoid",
+    "see": "see",
+    "howItWorks": "How it works",
+    "figImpact": "average impact",
+    "allDone": "Well played, your goals for the week are done. Most worthwhile next:",
+    "alreadyGoal": "Already in your goals",
+    "pathStep": "Step {n} of the Path",
+    "removeCivNamed": "Remove {civ} from the plan"
+  },
+  "Aoe4PlanQuiz": {
+    "add": "Add these civs to my plan",
+    "addLead": "The first two to work on, the third as a backup.",
+    "added": "{n, plural, =0 {These civs are already in your plan.} one {# civ added to your plan.} other {# civs added to your plan.}}",
+    "seePlan": "See my plan",
+    "signin": "Sign in to keep your plan.",
+    "signinLink": "Sign in",
+    "choose": "Choose which ones"
   }
 }

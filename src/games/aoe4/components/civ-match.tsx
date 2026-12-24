@@ -8,6 +8,7 @@ import {
   COMPLEXITY_ANSWERS, LEVELS, matchCivs, MODES, POPULARITY, QUESTIONS, type Answers, type CivNumbers, type Trait,
 } from "@/games/aoe4/tools/civ-match";
 import { toast } from "@/components/common/toaster";
+import { QuizToPlan } from "@/games/aoe4/components/quiz-to-plan";
 import { cn } from "@/lib/utils";
 
 export type CivMatchLabels = Record<string, string>;
@@ -207,6 +208,8 @@ export function CivMatch({ labels: L, civNames, blurbs, stats, lang }: {
         </details>
         <p className="text-xs text-muted-foreground">{L.how}</p>
       </section>
+
+      <QuizToPlan civs={podium.map((m) => m.civ)} names={civNames} />
 
       <div className="flex flex-wrap items-center gap-3">
         {blurb?.code ? (
