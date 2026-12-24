@@ -1,0 +1,49 @@
+{
+ "16": {
+  "t": "Replacing Lionheart Helm without losing hit",
+  "s": [
+   "Get the new strength and critical crown that replaces Lionheart Helm",
+   "Then take Breastplate of Glory to make up for the 2% hit lost",
+   "Add Greaves of Glory: 1% critical and the two-piece attack speed bonus",
+   "Keep this set until a better chestplate"
+  ]
+ },
+ "17": {
+  "t": "Fury: expertise weighs as much as hit"
+ },
+ "18": {
+  "t": "Fury: weapons and trinkets chosen by the simulation"
+ },
+ "22": {
+  "t": "Arms: talents from 10 to 60",
+  "s": [
+   "10-14: 3 points in the first offensive talent, Deflection 2",
+   "Improved Overpower 2, Improved Charge 2, 19: Deflection 1",
+   "20-22: Deep Wounds 3, 23-24: Deflection 2",
+   "25: Spearing Strike, 26-28: Two-Handed Weapon Specialization 3",
+   "29: Impale 1, 30: Sweeping Strikes",
+   "Two more points, then the end of Impale at 33",
+   "34: Weapon Master, 35: Improved Slam 1, 36-39: end of Weapon Master",
+   "40: Mortal Strike, 41: end of Improved Slam",
+   "42-60 in Fury: Cruelty 5, Unbridled Wrath 5, Enrage 5, Piercing Howl, Reckless Swings, then the last 2 points"
+  ]
+ },
+ "23": {
+  "t": "Arms: leveling rotation",
+  "s": [
+   "Stay in Battle Stance, Battle Shout active, open with Charge",
+   "Rend if the target lives at least 9 seconds",
+   "Overpower as soon as an enemy dodges",
+   "Sweeping Strikes against two or more targets from 30, Mortal Strike from 40",
+   "Do not cast Victory Rush during Sweeping Strikes",
+   "Execute near 15 rage to finish",
+   "In dungeons: Sweeping Strikes, then Berserker Stance and Whirlwind"
+  ]
+ },
+ "25": {
+  "t": "Warrior: stats and rage while leveling"
+ },
+ "54": {
+  "t": "Fury: gear priorities at level 60"
+ }
+}
