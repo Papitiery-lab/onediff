@@ -171,6 +171,7 @@ export const PAGE_ROUTES: string[] = [
   "/wow/forever/guides",
   "/wow/forever/guides/boss",
   "/wow/forever/guides/donjons",
+  "/wow/forever/guides/equipement",
   "/wow/forever/guides/niveau",
   "/wow/forever/guides/or-metiers",
   "/wow/forever/guides/pvp",

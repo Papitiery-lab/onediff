@@ -19,6 +19,7 @@ export default async function Page() {
           ["/wow/forever/guides/niveau", "levelingTitle", "levelingIntro"],
           ["/wow/forever/guides/boss", "bossTile", "bossTileDesc"],
           ["/wow/forever/guides/donjons", "dungeonTitle", "dungeonIntro"],
+          ["/wow/forever/guides/equipement", "gearTitle", "gearIntro"],
           ["/wow/forever/guides/or-metiers", "economyTitle", "economyIntro"],
         ] as const).map(([href, title, desc]) => (
           <li key={href}>
