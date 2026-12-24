@@ -121,6 +121,8 @@ export const PAGE_ROUTES: string[] = [
   "/pokemon-champions/pokemon",
   "/pokemon-champions/pokemon/[id]",
   "/pokemon-champions/simulateur",
+  "/pokemon-champions/styles",
+  "/pokemon-champions/styles/[style]",
   "/pokemon-champions/tier-list",
   "/pokemon-champions/videos",
   "/pokemon-champions/vitesses",

@@ -1309,6 +1309,8 @@
     "pkmTeams": "Teams",
     "replicaTeams": "Proven teams",
     "replicaTeamsDesc": "With the rental code",
+    "pkmStyles": "Style guides",
+    "pkmStylesDesc": "Rain, Trick Room, balance…",
     "teamBuilder": "Team builder",
     "teamBuilderDesc": "Build and export your team",
     "pkmTournamentsDesc": "VGC results and teams",
@@ -5143,6 +5145,85 @@
     "comingTitle": "The tier list is coming",
     "comingText": "A reliable meta needs match statistics from large volumes of replays. We're looking for an open source: as soon as it's here, you'll find the tier list, the best talents per hero and your player profile on this page.",
     "source": "Heroes of the Storm: heroes and talents from heroes-talents (MIT licence, November 2023 data, without the latest balance changes), maps and esports from Liquipedia."
+  },
+  "PokemonStyles": {
+    "title": "Team style guides",
+    "pageTitle": "{style} style · team guide",
+    "intro": "Rain, sun, Trick Room, balance… each style has its plan, its weak spots and its Pokémon. Pick yours, or get ready to face it.",
+    "sample": "Share of each style counted in {n} teams from recent tournaments (Regulation M-D).",
+    "teamsN": "{n} teams",
+    "thin": "Rarely seen in M-D: read this guide with care",
+    "openGuide": "Open the guide",
+    "back": "← All styles",
+    "part": {
+      "play": "How to play it",
+      "weak": "What hurts it",
+      "against": "Playing against it"
+    },
+    "inMeta": "In the M-D meta",
+    "noData": "Tournament teams can't be read right now.",
+    "share": "{share} of the teams read: {teams} of {total}.",
+    "thinNote": "Only {teams} team(s) of this style in the sample: the style is rarely seen in M-D. This guide rests on little data, so compare with the results before choosing it.",
+    "topMons": "The Pokémon most seen in these teams",
+    "examples": "Teams to look at",
+    "creators": "What creators say",
+    "creatorsNote": "Opinions read in their December 2026 videos, not 1DIFF measurements. Compare with the numbers on the page.",
+    "noTips": "No creator tip on this style yet.",
+    "build": "Build a team of this style",
+    "rain": {
+      "plan": "Pelipper or another Pokémon brings the rain: Water attacks hit harder and Thunder never misses.",
+      "play": "Protect the rain setter on turn 1, then strike with your Water attackers and the ones that gain from rain.",
+      "weak": "Grass and Electric attacks, and foes that change the weather.",
+      "against": "Keep a Grass or Electric Pokémon, or your own weather, to take over."
+    },
+    "sun": {
+      "plan": "Sun boosts Fire attacks and speeds up Chlorophyll Pokémon.",
+      "play": "Bring the sun and keep it, then let your Fire and Grass attackers hit.",
+      "weak": "Water, Rock and Ground attacks, and the foe's rain.",
+      "against": "Rain or a Water Pokémon cuts the sun's momentum."
+    },
+    "sand": {
+      "plan": "Sand hurts unprotected Pokémon and strengthens Rock and Steel.",
+      "play": "Keep the sandstorm up, lean on the Pokémon that ignore it and hold the ground.",
+      "weak": "Water, Grass, Fighting and Ground attacks.",
+      "against": "Another weather, or a Water or Grass Pokémon that resists sand."
+    },
+    "snow": {
+      "plan": "Snow makes Blizzard never miss and strengthens Ice Pokémon.",
+      "play": "Start the snow, then strike with Blizzard and Ice attackers before the foe reacts.",
+      "weak": "Fire, Fighting, Rock and Steel attacks.",
+      "against": "A foe's weather, or Fire and Steel Pokémon."
+    },
+    "trickroom": {
+      "plan": "Under Trick Room, the slowest Pokémon move first for 5 turns.",
+      "play": "Set Trick Room on turn 1 while protecting the setter, then let your slow hitters strike during the window.",
+      "weak": "Taunt, Fake Out and attacks that stop Trick Room from going up.",
+      "against": "Keep a Pokémon that bothers the setter, or a slowing move to flip the order."
+    },
+    "tailwind": {
+      "plan": "Tailwind doubles the team's Speed for 4 turns.",
+      "play": "Set it on turn 1, then hit hard while the window is open.",
+      "weak": "Trick Room, Fake Out and slowing attacks.",
+      "against": "Trick Room, or a Pokémon that sets its own Tailwind faster."
+    },
+    "perishtrap": {
+      "plan": "Keep the foe from leaving, use Perish Song and protect the last turns: the countdown does the work.",
+      "play": "Trap with the right ability or move, use Perish Song, then protect until the count ends.",
+      "weak": "Foes that knock out the user on entry.",
+      "against": "Knock out the trapper, or avoid the trap with a Ghost Pokémon or a switch."
+    },
+    "offense": {
+      "plan": "Many strong attackers and little support: it wins by pressure from turn 1.",
+      "play": "Press right away and finish fast: every turn counts.",
+      "weak": "Teams that slow, redirect or take hits well.",
+      "against": "Absorb the first turn with Protect and support, then counter-attack."
+    },
+    "balance": {
+      "plan": "Support, control and attackers: the team pivots and sets up instead of following a single plan.",
+      "play": "Switch to keep the advantage, set up the plan that suits the foe, and keep a Pokémon that can turn the endgame.",
+      "weak": "Teams that set up faster or that stop you from pivoting.",
+      "against": "Force the decision early: steady pressure wears down a game that needs time."
+    }
   },
   "PokemonTeams": {
     "title": "VGC reference teams",

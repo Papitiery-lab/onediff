@@ -36,7 +36,7 @@ export default function TeamPage({ params }: Props) {
 
 async function Body({ params }: { params: Props["params"] }) {
   const { id } = await params;
-  const [t, ta, tp, lang, teams, meta, messages] = await Promise.all([getTranslations("PokemonTeams"), getTranslations("PokemonArena"), getTranslations("Pokemon"), getLocale() as Promise<Lang>, getRefTeams(), getMeta(), getMessages()]);
+  const [t, tst, ta, tp, lang, teams, meta, messages] = await Promise.all([getTranslations("PokemonTeams"), getTranslations("PokemonStyles"), getTranslations("PokemonArena"), getTranslations("Pokemon"), getLocale() as Promise<Lang>, getRefTeams(), getMeta(), getMessages()]);
   const tm = teams.find((x) => x.id === id);
   if (!tm) notFound();
   const sets = setsForRef(tm, meta);
@@ -77,7 +77,7 @@ async function Body({ params }: { params: Props["params"] }) {
 
       <section className="space-y-3">
         <h2 className="text-2xl font-bold tracking-tight">{t("guideTitle")}</h2>
-        <p className="max-w-3xl">{t(`guide.${g.arch}`)}</p>
+        <p className="max-w-3xl">{t(`guide.${g.arch}`)} <Link href={`/pokemon-champions/styles/${g.arch}`} className="font-semibold text-brand-text hover:underline">{tst("openGuide")} →</Link></p>
         <h3 className="text-lg font-semibold">{t("rolesTitle")}</h3>
         <ul className="grid gap-2 md:grid-cols-2">
           {g.roles.map((r) => (

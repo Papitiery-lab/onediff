@@ -19,6 +19,23 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 
 export const NOTES: ReleaseNote[] = [
   {
+    date: "2026-12-27",
+    title: b("Pokémon Champions : guides par style d'équipe", "Pokémon Champions: team style guides"),
+    summary: b(
+      "Pluie, soleil, Distorsion, équipe équilibrée… un guide par style, avec sa part dans la méta M-D et les conseils des créateurs.",
+      "Rain, sun, Trick Room, balance… a guide per style, with its share of the M-D meta and creator tips.",
+    ),
+    groups: [
+      {
+        title: b("Pokémon Champions", "Pokémon Champions"),
+        items: [
+          b("Nouvelle page « Guides par style » : comment jouer chaque style, ce qui le gêne, comment le battre, les équipes à voir et les conseils de vidéos.", "New \"Style guides\" page: how to play each style, what hurts it, how to beat it, teams to look at and video tips."),
+          b("Un style rare en M-D est signalé comme tel. La fiche d'une équipe renvoie vers le guide de son style.", "A style rarely seen in M-D is flagged as such. A team sheet links to its style's guide."),
+        ],
+      },
+    ],
+  },
+  {
     date: "2026-12-26",
     title: b("Pokémon Champions : plus de conseils, avec la date des vidéos", "Pokémon Champions: more tips, with the video dates"),
     summary: b(
