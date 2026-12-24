@@ -21,6 +21,9 @@ const RAW: CreatorChannel[] = [
   { id: "UCMyC6VJYSJ7MpEKdQY9zHJA", name: "VGC Reflections", lang: "en" },
   { handle: "iStarlyTV", name: "iStarlyTV", lang: "en" },
   { handle: "SplashPlate", name: "SplashPlate", lang: "en" },
+  // 24/12, Martin: added from the link youtube.com/@unironicpanda-vgc (cloud blocked from YouTube: the id is read once in
+  // production and the channel is left out if its name does not contain "unironicpanda").
+  { handle: "unironicpanda-vgc", name: "UnironicPanda VGC", lang: "en", expect: "unironicpanda" },
   // 08/12, French.
   { id: "UCO35rCYrO_3t6f4tEU83WKg", name: "Fildrong", lang: "fr" },
   { handle: "Ezaens", name: "Ezaens", lang: "fr" },
