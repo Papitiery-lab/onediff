@@ -6666,7 +6666,9 @@
     "allDone": "Well played, your goals for the week are done. Most worthwhile next:",
     "alreadyGoal": "Already in your goals",
     "pathStep": "Step {n} of the Path",
-    "removeCivNamed": "Remove {civ} from the plan"
+    "removeCivNamed": "Remove {civ} from the plan",
+    "weekDone": "Week: done",
+    "weekOf": "Week: {n} of {of}"
   },
   "Aoe4PlanQuiz": {
     "add": "Add these civs to my plan",
