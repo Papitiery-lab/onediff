@@ -80,6 +80,7 @@ export async function PersonalGoalsBody({ goals, progress, builds = new Map(), b
   const civs = [...CIV_IDS].sort((a, b) => civLabel(a, lang).localeCompare(civLabel(b, lang), lang));
   const firstSentence = (x?: string) => x?.match(/^.*?[.!?](?=\s|$)/)?.[0] ?? x;
   // Work civilizations first, the backup last, each group in the order they were added.
+  const defaultRole = goals.filter((g) => g.role === "work").length >= 2 ? "backup" : "work";
   const ordered = [...goals].sort((a, b) => Number(a.role === "backup") - Number(b.role === "backup"));
 
   return (
@@ -89,6 +90,7 @@ export async function PersonalGoalsBody({ goals, progress, builds = new Map(), b
           {tp("civsTitle")} <span className="text-xs font-normal text-muted-foreground">{tp("civsLead")}</span>
         </h3>
       </div>
+      <p className="text-sm text-muted-foreground">{tp("civsWhy")}</p>
       {status === "erreur" && <p className="text-sm text-danger">{t("invalid")}</p>}
       {status === "max" && <p className="text-sm text-danger">{t("tooMany", { max: GOALS_MAX })}</p>}
 
@@ -267,38 +269,55 @@ export async function PersonalGoalsBody({ goals, progress, builds = new Map(), b
               ))}
             </ul>
           )}
-          <p className="pb-2 text-sm text-muted-foreground">{t("lead")}</p>
-          <form action={addPersonalGoal} className="grid gap-3 rounded-xl border bg-card p-4 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr_1fr_auto] sm:items-end">
+          <form action={addPersonalGoal} className="space-y-4 rounded-xl border bg-card p-4">
             <input type="hidden" name="retour" value={back} />
-            <label className="space-y-1 text-sm">
+            <div>
+              <p className="font-semibold">{tp("addTitle")}</p>
+              <p className="text-sm text-muted-foreground">{tp("addWhy")}</p>
+            </div>
+            <label className="block space-y-1 text-sm">
               <span className="font-medium">{t("civ")}</span>
               <LocalCombobox name="civ" flags label={t("civ")} placeholder={t("pickCiv")} inputClassName={fieldClass} options={civs.map((id) => ({ value: id, label: civLabel(id, lang), icon: flagSrc(id) }))} />
             </label>
-            <label className="space-y-1 text-sm">
-              <span className="font-medium">{t("role")}</span>
-              <select name="role" defaultValue={goals.filter((g) => g.role === "work").length >= 2 ? "backup" : "work"} className={fieldClass}>
-                <option value="work">{tp("roleWork")}</option>
-                <option value="backup">{tp("roleBackup")}</option>
-              </select>
-            </label>
-            <label className="space-y-1 text-sm">
-              <span className="font-medium">{t("mode")}</span>
-              <select name="mode" defaultValue="all" className={fieldClass}>
-                <option value="all">{t("modeAll")}</option>
-                <option value="solo">{t("modeSolo")}</option>
-                <option value="team">{t("modeTeam")}</option>
-              </select>
-            </label>
-            <label className="space-y-1 text-sm">
-              <span className="font-medium">{t("target")}</span>
-              <input type="number" name="cible" min={1} max={GOAL_TARGET_MAX} defaultValue={PLAN_TARGET} required inputMode="numeric" className={fieldClass} />
-            </label>
-            <label className="space-y-1 text-sm">
-              <span className="font-medium">{t("from")}</span>
-              <input type="date" name="depuis" defaultValue={todayParis()} required className={fieldClass} />
-            </label>
-            <button type="submit" className="h-10 rounded-lg bg-brand px-4 text-sm font-medium text-on-brand btn-press">
-              {t("add")}
+            {/* The two roles as cards that say what each means (Martin, 25/12: « Travail / Secours » alone was not understood). */}
+            <fieldset className="space-y-2">
+              <legend className="text-sm font-medium">{tp("roleQuestion")}</legend>
+              <div className="grid gap-2 sm:grid-cols-2">
+                {(["work", "backup"] as const).map((r) => (
+                  <label key={r} className="flex min-h-11 cursor-pointer items-start gap-3 rounded-lg border border-border p-3 has-[:checked]:border-brand has-[:checked]:bg-brand/10">
+                    <input type="radio" name="role" value={r} defaultChecked={r === defaultRole} className="mt-1 size-4 accent-[var(--brand)]" />
+                    <span className="min-w-0 text-sm">
+                      <span className="block font-semibold">{r === "work" ? tp("roleWorkLong") : tp("roleBackupLong")}</span>
+                      <span className="block text-muted-foreground">{r === "work" ? tp("roleWorkHelp") : tp("roleBackupHelp")}</span>
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+            <details className="text-sm">
+              <summary className="inline-flex min-h-11 cursor-pointer items-center font-medium text-info-text">{tp("settings")}</summary>
+              <p className="pb-3 text-muted-foreground">{tp("settingsHelp", { n: PLAN_TARGET })}</p>
+              <div className="grid gap-3 sm:grid-cols-3">
+                <label className="space-y-1">
+                  <span className="font-medium">{tp("settingsMode")}</span>
+                  <select name="mode" defaultValue="all" className={fieldClass}>
+                    <option value="all">{t("modeAll")}</option>
+                    <option value="solo">{t("modeSolo")}</option>
+                    <option value="team">{t("modeTeam")}</option>
+                  </select>
+                </label>
+                <label className="space-y-1">
+                  <span className="font-medium">{tp("settingsTarget")}</span>
+                  <input type="number" name="cible" min={1} max={GOAL_TARGET_MAX} defaultValue={PLAN_TARGET} required inputMode="numeric" className={fieldClass} />
+                </label>
+                <label className="space-y-1">
+                  <span className="font-medium">{tp("settingsFrom")}</span>
+                  <input type="date" name="depuis" defaultValue={todayParis()} required className={fieldClass} />
+                </label>
+              </div>
+            </details>
+            <button type="submit" className="min-h-11 w-full rounded-lg bg-brand px-4 text-sm font-bold text-on-brand btn-press sm:w-auto">
+              {tp("addSubmit")}
             </button>
           </form>
         </details>
