@@ -28,10 +28,16 @@ function Cell({ r }: { r: Record2 }) {
 export async function TwentyReportCard({ r, lang }: { r: TwentyReport; lang: Lang }) {
   const t = await getTranslations("Aoe4Progress.report");
   if (r.games < 6) return null;
+  const diff = r.rating.recent !== null && r.rating.before !== null ? r.rating.recent - r.rating.before : null;
   return (
     <details id="bilan-20" className="group scroll-mt-24 rounded-xl border border-border bg-card">
       <summary className="flex min-h-11 cursor-pointer list-none flex-wrap items-center gap-x-3 gap-y-1 px-4 py-3 [&::-webkit-details-marker]:hidden">
-        <span className="text-sm font-semibold">{t("seeGames", { n: r.games })}</span>
+        <span className="text-base font-semibold">{t("title", { n: r.games })}</span>
+        <span className="text-sm tabular-nums text-muted-foreground">
+          {t("record", { wins: r.wins, losses: r.losses })}
+          {r.rating.recent !== null && <> · {t("rating", { rating: r.rating.recent })}</>}
+          {diff ? <span className={diff > 0 ? "text-success" : "text-danger"}> ({diff > 0 ? "▲" : "▼"}{Math.abs(diff)})</span> : null}
+        </span>
         <ChevronDown className="ml-auto size-4 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden />
       </summary>
       <div className="grid gap-5 border-t border-border p-4 md:grid-cols-2">

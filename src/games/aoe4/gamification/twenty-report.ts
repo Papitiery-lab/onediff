@@ -6,7 +6,7 @@ import type { FactsById } from "@/games/aoe4/coach/coach";
  * « Tes 20 dernières parties » (Martin, 18/12, idea from Age Up Coach's progress report): what your wins have that
  * your losses don't, and where you win (civilization × game length). Pure: read from what Ma progression already loads.
  */
-export const REPORT_GAMES = 25;
+export const REPORT_GAMES = 20;
 
 export type LengthBucket = "short" | "mid" | "long";
 /** Under 20:00, 20:00 to 35:00, over 35:00. */

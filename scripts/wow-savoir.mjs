@@ -66,9 +66,6 @@ const TOPICS = [
   ["dungeon", /donjon|dungeon/i],
   ["economy", /\bor\b|gold|metier|métier|profession|monture|farm|enchant|craft/i],
 ];
-// Gear (Forever only): tips about equipment, stats, enchants, weapons and trinkets, but not the profession/gold tips ("Forge (Forever) : …").
-const GEAR = /équipement|equipement|statistique|\bstats?\b|enchantement|gemme|\barme\b|\barmes\b|baguette|bijou|armure|toucher|renfort|gear/i;
-const MONEY_PREFIX = /^(Or|Forge|Couture|Enchantement|Pêche|Dépeçage|Travail du cuir|Herboristerie|Métiers|Alchimie|Ingénierie|Cuisine|Secourisme|Minage) \(Forever\)/;
 const slug = (s) => s.toLowerCase().replace(/\s+/g, "-");
 const has = (text, kw) => new RegExp(`(^| )${kw.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}( |$)`).test(text);
 const first = (text, kws) => Math.min(...kws.map((k) => (has(text, k) ? text.search(new RegExp(`(^| )${k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}( |$)`)) : Infinity)));
@@ -136,7 +133,7 @@ for (const e of all) {
     e: e.en,
     ...(spec ? { sp: spec } : {}),
     ...(dungeonTip ? { dg: dungeonTip } : {}),
-    g: [...TOPICS.filter(([, re]) => re.test([e.title, ...(e.tags ?? [])].join(" "))).map(([id]) => id), ...(version === "forever" && GEAR.test(`${e.title} ${(e.tags ?? []).join(" ")}`) && !MONEY_PREFIX.test(e.title) ? ["gear"] : [])],
+    g: TOPICS.filter(([, re]) => re.test([e.title, ...(e.tags ?? [])].join(" "))).map(([id]) => id),
     l: e.level ?? "mid",
     ...(version === "forever" && dateOf.has(e.video) ? { d: dateOf.get(e.video) } : {}),
     ...(/ptr/i.test(e.context) ? { ptr: 1 } : {}),

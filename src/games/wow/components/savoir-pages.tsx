@@ -94,7 +94,7 @@ export async function SavoirClass({ version, slug, spec, sujet }: { version: Sav
   // Forever: the tips keep the spec names of their source, mapped to the Forever trees (Outlaw is Combat, Guardian is Feral).
   const specOf = (r: SavoirEntry) => (r.sp ? (version === "forever" ? foreverSpecName(r.sp) : r.sp) : undefined);
   const counts: Record<string, number> = version === "forever" ? all.reduce<Record<string, number>>((m, r) => { const s = specOf(r); if (s) m[s] = (m[s] ?? 0) + 1; return m; }, {}) : savoirCount(version, cls, lang).specs;
-  const TOPICS = (version === "forever" ? ["leveling", "dungeon", "raid", "pvp", "gear", "economy"] : ["leveling", "dungeon", "raid", "pvp", "economy"]) as readonly ("leveling" | "dungeon" | "raid" | "pvp" | "gear" | "economy")[];
+  const TOPICS = ["leveling", "dungeon", "raid", "pvp", "economy"] as const;
   const topic = TOPICS.find((x) => x === (typeof sp.sujet === "string" ? sp.sujet : "")) ?? null;
   const bySpec = specName ? all.filter((r) => specOf(r) === specName || !r.sp) : all;
   const shown = topic ? bySpec.filter((r) => r.g?.includes(topic)) : bySpec;

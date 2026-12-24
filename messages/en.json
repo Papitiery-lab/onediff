@@ -376,8 +376,7 @@
       "raids": "Pull your villagers to safety as soon as an attack lands, and keep a tower or two spearmen near your wood and gold lines.",
       "counters": "Before each production, glance at the enemy army: spearmen against cavalry, light cavalry or men-at-arms against archers, crossbowmen against heavy units (men-at-arms, knights).",
       "objectives": "Take a map objective (relic, sacred site or trade) before 12:00 to widen the gap."
-    },
-    "more": "Full review and next thing to work on"
+    }
   },
   "Aoe4BuildTimer": {
     "title": "Follow this build in game",
@@ -649,8 +648,7 @@
       "mid": "20-35′",
       "long": "> 35′",
       "total": "Total",
-      "whereNote": "Wins–losses by game length, in minutes (your 5 most played civilizations).",
-      "seeGames": "See the {n} games"
+      "whereNote": "Wins–losses by game length, in minutes (your 5 most played civilizations)."
     },
     "playerBadges": "{name}'s badges",
     "myBadges": "My badges",
@@ -1311,8 +1309,6 @@
     "pkmTeams": "Teams",
     "replicaTeams": "Proven teams",
     "replicaTeamsDesc": "With the rental code",
-    "pkmStyles": "Style guides",
-    "pkmStylesDesc": "Rain, Trick Room, balance…",
     "teamBuilder": "Team builder",
     "teamBuilderDesc": "Build and export your team",
     "pkmTournamentsDesc": "VGC results and teams",
@@ -1358,8 +1354,6 @@
     "wowPvpAdviceDesc": "Arena and battlegrounds, by class",
     "wowRaidTier": "Raid tier list",
     "wowRaidTierDesc": "Specs ranked per boss",
-    "wowGear": "Gear",
-    "wowGearDesc": "Stats, weapons and enchants",
     "wowBoss": "Raid bosses",
     "wowBossDesc": "Abilities and hotfixes",
     "wowBuildsDesc": "Talents and gear of the best players",
@@ -4912,7 +4906,6 @@
       "snow": "Snow",
       "trickroom": "Trick Room",
       "tailwind": "Tailwind",
-      "bulky": "Bulky · set-up",
       "offense": "Offense",
       "balance": "Balance",
       "perishtrap": "Perish Trap"
@@ -5151,92 +5144,6 @@
     "comingText": "A reliable meta needs match statistics from large volumes of replays. We're looking for an open source: as soon as it's here, you'll find the tier list, the best talents per hero and your player profile on this page.",
     "source": "Heroes of the Storm: heroes and talents from heroes-talents (MIT licence, November 2023 data, without the latest balance changes), maps and esports from Liquipedia."
   },
-  "PokemonStyles": {
-    "title": "Team style guides",
-    "pageTitle": "{style} style · team guide",
-    "intro": "Rain, sun, Trick Room, balance… each style has its plan, its weak spots and its Pokémon. Pick yours, or get ready to face it.",
-    "sample": "Share of each style counted in {n} teams from recent tournaments (Regulation M-D).",
-    "teamsN": "{n} teams",
-    "thin": "Rarely seen in M-D: read this guide with care",
-    "openGuide": "Open the guide",
-    "back": "← All styles",
-    "part": {
-      "play": "How to play it",
-      "weak": "What hurts it",
-      "against": "Playing against it"
-    },
-    "inMeta": "In the M-D meta",
-    "noData": "Tournament teams can't be read right now.",
-    "share": "{share} of the teams read: {teams} of {total}.",
-    "thinNote": "Only {teams} team(s) of this style in the sample: the style is rarely seen in M-D. This guide rests on little data, so compare with the results before choosing it.",
-    "topMons": "The Pokémon most seen in these teams",
-    "examples": "Teams to look at",
-    "creators": "What creators say",
-    "creatorsNote": "Opinions read in their December 2026 videos, not 1DIFF measurements. Compare with the numbers on the page.",
-    "noTips": "No creator tip on this style yet.",
-    "build": "Build a team of this style",
-    "rain": {
-      "plan": "Pelipper or another Pokémon brings the rain: Water attacks hit harder and Thunder never misses.",
-      "play": "Protect the rain setter on turn 1, then strike with your Water attackers and the ones that gain from rain.",
-      "weak": "Grass and Electric attacks, and foes that change the weather.",
-      "against": "Keep a Grass or Electric Pokémon, or your own weather, to take over."
-    },
-    "sun": {
-      "plan": "Sun boosts Fire attacks and speeds up Chlorophyll Pokémon.",
-      "play": "Bring the sun and keep it, then let your Fire and Grass attackers hit.",
-      "weak": "Water, Rock and Ground attacks, and the foe's rain.",
-      "against": "Rain or a Water Pokémon cuts the sun's momentum."
-    },
-    "sand": {
-      "plan": "Sand hurts unprotected Pokémon and strengthens Rock and Steel.",
-      "play": "Keep the sandstorm up, lean on the Pokémon that ignore it and hold the ground.",
-      "weak": "Water, Grass, Fighting and Ground attacks.",
-      "against": "Another weather, or a Water or Grass Pokémon that resists sand."
-    },
-    "snow": {
-      "plan": "Snow makes Blizzard never miss and strengthens Ice Pokémon.",
-      "play": "Start the snow, then strike with Blizzard and Ice attackers before the foe reacts.",
-      "weak": "Fire, Fighting, Rock and Steel attacks.",
-      "against": "A foe's weather, or Fire and Steel Pokémon."
-    },
-    "trickroom": {
-      "plan": "Under Trick Room, the slowest Pokémon move first for 5 turns.",
-      "play": "Set Trick Room on turn 1 while protecting the setter, then let your slow hitters strike during the window.",
-      "weak": "Taunt, Fake Out and attacks that stop Trick Room from going up.",
-      "against": "Keep a Pokémon that bothers the setter, or a slowing move to flip the order."
-    },
-    "tailwind": {
-      "plan": "Tailwind doubles the team's Speed for 4 turns.",
-      "play": "Set it on turn 1, then hit hard while the window is open.",
-      "weak": "Trick Room, Fake Out and slowing attacks.",
-      "against": "Trick Room, or a Pokémon that sets its own Tailwind faster."
-    },
-    "perishtrap": {
-      "plan": "Keep the foe from leaving, use Perish Song and protect the last turns: the countdown does the work.",
-      "play": "Trap with the right ability or move, use Perish Song, then protect until the count ends.",
-      "weak": "Foes that knock out the user on entry.",
-      "against": "Knock out the trapper, or avoid the trap with a Ghost Pokémon or a switch."
-    },
-    "offense": {
-      "plan": "Many strong attackers and little support: it wins by pressure from turn 1.",
-      "play": "Press right away and finish fast: every turn counts.",
-      "weak": "Teams that slow, redirect or take hits well.",
-      "against": "Absorb the first turn with Protect and support, then counter-attack."
-    },
-    "bulky": {
-      "plan": "Absorb hits, switch often to take them, set up, then sweep: a bulky team that wins by lasting.",
-      "play": "Bring the right Pokémon in on the expected attack (pivot or resist), recover, then raise your sweeper's stats once the foe can no longer threaten it.",
-      "weak": "Taunt, moves that reset boosts, status, and teams that hit fast enough to give no time to set up.",
-      "against": "Give no time: press from the start, disrupt the set-up (Taunt, status) and knock out the sweeper before it climbs.",
-      "unmeasured": "This style's share is a minimum: it is recognised by its pivots, healing and set-up moves, so only when the tournament gives the team's exact moves. The guide rests mostly on creator tips."
-    },
-    "balance": {
-      "plan": "Support, control and attackers: the team pivots and sets up instead of following a single plan.",
-      "play": "Switch to keep the advantage, set up the plan that suits the foe, and keep a Pokémon that can turn the endgame.",
-      "weak": "Teams that set up faster or that stop you from pivoting.",
-      "against": "Force the decision early: steady pressure wears down a game that needs time."
-    }
-  },
   "PokemonTeams": {
     "title": "VGC reference teams",
     "intro": "Doubles VGC teams from the latest tournaments, newest first. Click a team to see everything: the 6 Pokémon, their moves, items, abilities and a short guide on how to play it.",
@@ -5266,7 +5173,6 @@
       "perishtrap": "A Perish Trap: stop the foe from switching, use Perish Song, and protect the last turns so the countdown does the work.",
       "tailwind": "A Tailwind team: for 4 turns the whole team is twice as fast. Hit hard during that window.",
       "offense": "An offensive team: many strong attackers, little support. It wins by pressuring from turn 1 and finishing fast.",
-      "bulky": "A bulky team: it soaks up hits, switches often, sets up, then sweeps. Bring the right Pokémon in on the expected attack and raise your sweeper's stats safely.",
       "balance": "A balanced team: support, control and attackers. It adapts to the opponent rather than following one plan."
     },
     "role": {
@@ -5693,9 +5599,6 @@
     "topic_dungeon": "Dungeons",
     "topic_raid": "Raids",
     "topic_pvp": "PvP",
-    "topic_gear": "Gear",
-    "gearTitle": "Gear and stats",
-    "gearIntro": "What creators say about WoW Forever gear: stats to aim for, weapons, enchants and trinkets, class by class. Nothing is invented: every tip links to its video, and a full item list by slot is shown only when a source provides one.",
     "topic_economy": "Gold and professions",
     "levelStats": "{n} tips taken from {videos} creator videos.",
     "level_start": "Getting started",
@@ -5826,9 +5729,7 @@
     "modeTeam": "Team games",
     "add": "Add the goal",
     "invalid": "Pick a civ, a number of games from 1 to 1,000 and a date within the last year.",
-    "tooMany": "{max} goals at most: remove one to add another.",
-    "role": "Role",
-    "modeLabel": "{mode, select, solo {in 1v1} team {in teams} other {all modes}}"
+    "tooMany": "{max} goals at most: remove one to add another."
   },
   "GameAbout": {
     "aoe4": {
@@ -6700,78 +6601,5 @@
     "recordOpponents": "By opponent",
     "recordCivs": "By civilization played",
     "recordMaps": "By map"
-  },
-  "Aoe4Plan": {
-    "title": "My plan",
-    "lead": "Your civs, your goals and your review in one place.",
-    "civsTitle": "My civs",
-    "civsLead": "2 to work on, 1 backup",
-    "roleWork": "Work",
-    "roleBackup": "Backup",
-    "games": "{n, plural, one {# game} other {# games}}",
-    "gamesOf": "{n} / {of} games",
-    "record": "{wins} W {losses} L",
-    "lost": "villagers lost",
-    "lostHint": "on average per game",
-    "buildFav": "Favourite",
-    "buildBest": "Best rated",
-    "buildSource": "aoe4guides.com",
-    "openBuild": "Open the build and the overlay",
-    "findBuild": "Pick a build",
-    "gamePlan": "Game plan",
-    "setup": "Its setup",
-    "plan": "Its plan",
-    "strengths": "Its strengths",
-    "civSheet": "Civ sheet",
-    "modify": "Edit",
-    "emptyTitle": "Pick the civs you want to work on",
-    "emptyLead": "Two civs to work on and one backup: the plan follows your games with each.",
-    "takeTest": "Take the test",
-    "chooseMyself": "Choose myself",
-    "objectivesTitle": "My goals",
-    "objectivesLead": "checked after each game",
-    "lastGame": "Last game:",
-    "stateOk": "done",
-    "stateClose": "very close",
-    "stateRetry": "try again",
-    "stateNone": "no game read yet",
-    "streak": "streak",
-    "detail": "Detail",
-    "reviewTitle": "My review",
-    "tabWeek": "This week",
-    "tabGames": "{n} games",
-    "figResult": "result",
-    "figRating": "1DIFF rating",
-    "figTrend": "trend",
-    "figElo": "rating",
-    "weekEmpty": "No game this week yet. Your next game starts the review.",
-    "reviewEmpty": "The review comes after 5 analysed games.",
-    "axes": "From what to work on to your strongest",
-    "nextTitle": "The next thing to work on",
-    "makeGoal": "Make it a goal",
-    "pathLink": "See the Paths",
-    "restTitle": "The rest of your progress",
-    "season": "Current season",
-    "streaksTitle": "Your streaks",
-    "addCiv": "Add a civ",
-    "traps": "Pitfalls to avoid",
-    "see": "see",
-    "howItWorks": "How it works",
-    "figImpact": "average impact",
-    "allDone": "Well played, your goals for the week are done. Most worthwhile next:",
-    "alreadyGoal": "Already in your goals",
-    "pathStep": "Step {n} of the Path",
-    "removeCivNamed": "Remove {civ} from the plan",
-    "weekDone": "Week: done",
-    "weekOf": "Week: {n} of {of}"
-  },
-  "Aoe4PlanQuiz": {
-    "add": "Add these civs to my plan",
-    "addLead": "The first two to work on, the third as a backup.",
-    "added": "{n, plural, =0 {These civs are already in your plan.} one {# civ added to your plan.} other {# civs added to your plan.}}",
-    "seePlan": "See my plan",
-    "signin": "Sign in to keep your plan.",
-    "signinLink": "Sign in",
-    "choose": "Choose which ones"
   }
 }

@@ -17,7 +17,6 @@ export const POKEMON_NAV: GameNav = {
         { href: "/pokemon-champions/tier-list", label: "tierList", desc: "pkmTierListDesc" },
         // Tournament teams are data, next to the meta (menus regrouped, Martin 14/12).
         { href: "/pokemon-champions/equipes", label: "replicaTeams", desc: "replicaTeamsDesc" },
-        { href: "/pokemon-champions/styles", label: "pkmStyles", desc: "pkmStylesDesc" },
       ],
     },
     {
