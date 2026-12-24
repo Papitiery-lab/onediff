@@ -143,7 +143,8 @@ function PlanGoalRow({ g, tip }: { g: Goal; tip?: MatchedInsight }) {
               <>
                 {tp("lastGame")} {lastValue !== undefined && g.curve && <>{fmt(Math.round(lastValue * 10) / 10, g.curve.unit)}, </>}
                 <span className={`font-semibold ${tone}`}>{{ ok: tp("stateOk"), close: tp("stateClose"), retry: tp("stateRetry"), none: "" }[state]}</span>
-                {g.done && <> · {t("goalDone")}</>}
+                {" · "}
+                <span className="whitespace-nowrap">{g.done ? tp("weekDone") : tp("weekOf", { n: g.progress, of: g.target })}</span>
               </>
             )}
           </span>

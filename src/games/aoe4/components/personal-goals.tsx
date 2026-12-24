@@ -220,7 +220,7 @@ export async function PersonalGoalsBody({ goals, progress, builds = new Map(), b
                       <span className="block truncate font-medium">{civLabel(g.civ, lang)}</span>
                       <span className="block text-xs text-muted-foreground tabular-nums">
                         {tp("games", { n: count })}
-                        {count > 0 && <> · {tp("record", { wins: p!.wins, losses })}</>}
+                        {count > 0 && <> · <span className="whitespace-nowrap">{tp("record", { wins: p!.wins, losses })}</span></>}
                       </span>
                     </span>
                     <RoleTag role={g.role} label={g.role === "backup" ? tp("roleBackup") : tp("roleWork")} />

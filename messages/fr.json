@@ -6761,7 +6761,9 @@
     "allDone": "Bravo, tes objectifs de la semaine sont remplis. Le plus rentable ensuite :",
     "alreadyGoal": "Déjà dans tes objectifs",
     "pathStep": "Étape {n} du Parcours",
-    "removeCivNamed": "Retirer {civ} du plan"
+    "removeCivNamed": "Retirer {civ} du plan",
+    "weekDone": "Semaine : atteint",
+    "weekOf": "Semaine : {n} sur {of}"
   },
   "Aoe4PlanQuiz": {
     "add": "Ajouter ces civs à mon plan",
