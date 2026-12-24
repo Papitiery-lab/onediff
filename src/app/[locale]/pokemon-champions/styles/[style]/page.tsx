@@ -46,7 +46,7 @@ async function Body({ params }: { params: Props["params"] }) {
   if (!STYLES.includes(style as Archetype)) notFound();
   const arch = style as Archetype;
   const [t, ta, lang, teams] = await Promise.all([getTranslations("PokemonStyles"), getTranslations("PokemonArena"), getLocale() as Promise<Lang>, getRefTeams()]);
-  const stat = styleStats(teams, (tm) => archetypeOf(setsOf(tm.mons, null))).find((s) => s.arch === arch)!;
+  const stat = styleStats(teams, (tm) => archetypeOf(tm.sets?.length ? tm.sets : setsOf(tm.mons, null))).find((s) => s.arch === arch)!;
   const tips = styleKnowledge(arch).slice(0, 8);
   const en = lang === "en";
   return (
@@ -73,6 +73,7 @@ async function Body({ params }: { params: Props["params"] }) {
         ) : (
           <>
             <p>{t("share", { share: pct(stat.share, lang, 1), teams: stat.teams, total: teams.length })}</p>
+            {arch === "bulky" && <p className="text-sm text-muted-foreground">{t("bulky.unmeasured")}</p>}
             {stat.thin && <p className="rounded-lg border border-warning/50 bg-warning/10 p-3 text-sm text-warning-text">{t("thinNote", { teams: stat.teams })}</p>}
             {stat.top.length > 0 && (
               <div className="space-y-1">

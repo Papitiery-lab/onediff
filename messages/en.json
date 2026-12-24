@@ -4908,6 +4908,7 @@
       "snow": "Snow",
       "trickroom": "Trick Room",
       "tailwind": "Tailwind",
+      "bulky": "Bulky · set-up",
       "offense": "Offense",
       "balance": "Balance",
       "perishtrap": "Perish Trap"
@@ -5218,6 +5219,13 @@
       "weak": "Teams that slow, redirect or take hits well.",
       "against": "Absorb the first turn with Protect and support, then counter-attack."
     },
+    "bulky": {
+      "plan": "Absorb hits, switch often to take them, set up, then sweep: a bulky team that wins by lasting.",
+      "play": "Bring the right Pokémon in on the expected attack (pivot or resist), recover, then raise your sweeper's stats once the foe can no longer threaten it.",
+      "weak": "Taunt, moves that reset boosts, status, and teams that hit fast enough to give no time to set up.",
+      "against": "Give no time: press from the start, disrupt the set-up (Taunt, status) and knock out the sweeper before it climbs.",
+      "unmeasured": "This style's share is a minimum: it is recognised by its pivots, healing and set-up moves, so only when the tournament gives the team's exact moves. The guide rests mostly on creator tips."
+    },
     "balance": {
       "plan": "Support, control and attackers: the team pivots and sets up instead of following a single plan.",
       "play": "Switch to keep the advantage, set up the plan that suits the foe, and keep a Pokémon that can turn the endgame.",
@@ -5254,6 +5262,7 @@
       "perishtrap": "A Perish Trap: stop the foe from switching, use Perish Song, and protect the last turns so the countdown does the work.",
       "tailwind": "A Tailwind team: for 4 turns the whole team is twice as fast. Hit hard during that window.",
       "offense": "An offensive team: many strong attackers, little support. It wins by pressuring from turn 1 and finishing fast.",
+      "bulky": "A bulky team: it soaks up hits, switches often, sets up, then sweeps. Bring the right Pokémon in on the expected attack and raise your sweeper's stats safely.",
       "balance": "A balanced team: support, control and attackers. It adapts to the opponent rather than following one plan."
     },
     "role": {

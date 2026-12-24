@@ -18,7 +18,8 @@ const KEYWORDS: Record<Archetype, string[]> = {
   trickroom: ["distorsion", "trick room"],
   tailwind: ["vent arriere", "tailwind"],
   perishtrap: ["requiem", "perish song"],
-  balance: ["equilibree", "equilibre", "solide", "defensive", "stall", "balance", "pivot"],
+  bulky: ["bulky", "resistante", "tanky", "pivot", "pivots", "installation", "s installer", "balayer", "encaisser", "danse lames", "bulk up", "soin", "recuperation"],
+  balance: ["equilibree", "equilibre", "solide", "defensive", "stall", "balance"],
   offense: ["offensive", "agressive", "hyper offensive", "hyper offense"],
 };
 

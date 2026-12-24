@@ -4,8 +4,8 @@ import { speciesById } from "../dex";
  * A short name for a team, from what it does: its weather, its speed control, or its plan, plus its key Pokémon
  * ("Pluie · Archaludon", "Distorsion · Kingambit"). Enough to tell forty reference teams apart at a glance.
  */
-export type Archetype = "rain" | "sun" | "sand" | "snow" | "trickroom" | "perishtrap" | "tailwind" | "offense" | "balance";
-export const ARCHETYPES: Archetype[] = ["rain", "sun", "sand", "snow", "trickroom", "perishtrap", "tailwind", "offense", "balance"];
+export type Archetype = "rain" | "sun" | "sand" | "snow" | "trickroom" | "perishtrap" | "tailwind" | "bulky" | "offense" | "balance";
+export const ARCHETYPES: Archetype[] = ["rain", "sun", "sand", "snow", "trickroom", "perishtrap", "tailwind", "bulky", "offense", "balance"];
 const TRAPS = ["Shadow Tag", "Arena Trap"];
 const TRAP_MOVES = ["meanlook", "block", "spiderweb", "anchorshot", "spiritshackle", "jawlock"];
 
@@ -32,10 +32,22 @@ export function archetypeOf(sets: SetLike[]): Archetype {
   }
   if (moves.has("trickroom")) return "trickroom";
   if (moves.has("tailwind")) return "tailwind";
+  // Bulky: it switches a lot (pivots), heals, and sets up (stat-raising moves) to sweep late. Needs the three marks.
+  if (isBulky(sets)) return "bulky";
   // Many strong attackers and few support moves: offense.
   const support = ["protect", "fakeout", "followme", "ragepowder", "helpinghand", "partingshot", "willowisp", "spore", "icywind", "electroweb", "snarl"];
   const supportCount = sets.filter((s) => s.moves.some((m) => support.includes(m) && m !== "protect")).length;
   return supportCount <= 1 ? "offense" : "balance";
+}
+
+const PIVOTS = ["partingshot", "uturn", "voltswitch", "flipturn", "teleport", "batonpass", "shedtail", "chillyreception"];
+const RECOVERY = ["recover", "roost", "wish", "lifedew", "softboiled", "slackoff", "synthesis", "moonlight", "morningsun", "shoreup", "strengthsap", "junglehealing", "milkdrink", "healorder", "rest", "pollenpuff"];
+const SETUP = ["swordsdance", "dragondance", "calmmind", "bulkup", "nastyplot", "quiverdance", "irondefense", "curse", "shellsmash", "coil", "workup", "tidyup", "victorydance", "shiftgear", "agility", "bellydrum", "cottonguard", "amnesia", "cosmicpower", "geomancy", "growth", "howl"];
+
+/** Pivots, recovery and set-up moves together (two pivots at least, one healer, one set-up Pokémon): the teams that soak up hits, switch and sweep late. */
+export function isBulky(sets: SetLike[]): boolean {
+  const has = (list: string[]) => sets.filter((s) => s.moves.some((m) => list.includes(m))).length;
+  return has(PIVOTS) >= 2 && has(RECOVERY) >= 1 && has(SETUP) >= 1;
 }
 
 /** The Pokémon a team is built around: its Méga, else the one with the highest attack stat. */

@@ -40,3 +40,17 @@ describe("team names", () => {
     }
   });
 });
+
+describe("bulky teams", () => {
+  const mon = (species: string, moves: string[]) => ({ species, ability: "", moves });
+  it("recognises pivots, recovery and set-up together, and not an attack-only team", () => {
+    const bulky = [mon("incineroar", ["partingshot"]), mon("rillaboom", ["uturn"]), mon("sinistcha", ["lifedew"]), mon("dragonite", ["dragondance"])];
+    expect(archetypeOf(bulky)).toBe("bulky");
+    const offense = [mon("garchomp", ["earthquake"]), mon("dragonite", ["extremespeed"]), mon("kingambit", ["suckerpunch"])];
+    expect(archetypeOf(offense)).not.toBe("bulky");
+  });
+  it("lets weather and Trick Room come first", () => {
+    const rain = [mon("pelipper", ["uturn"]), mon("rillaboom", ["uturn"]), mon("sinistcha", ["lifedew"]), mon("dragonite", ["dragondance"])];
+    expect(archetypeOf(rain)).toBe("rain");
+  });
+});

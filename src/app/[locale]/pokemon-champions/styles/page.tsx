@@ -30,7 +30,7 @@ export default function Styles() {
 
 async function Body() {
   const [t, ta, lang, teams] = await Promise.all([getTranslations("PokemonStyles"), getTranslations("PokemonArena"), getLocale() as Promise<Lang>, getRefTeams()]);
-  const stats = styleStats(teams, (tm) => archetypeOf(setsOf(tm.mons, null))).sort((a, b) => b.teams - a.teams);
+  const stats = styleStats(teams, (tm) => archetypeOf(tm.sets?.length ? tm.sets : setsOf(tm.mons, null))).sort((a, b) => b.teams - a.teams);
   return (
     <>
       <header className="space-y-2">

@@ -4908,6 +4908,7 @@
       "snow": "Neige",
       "trickroom": "Distorsion",
       "tailwind": "Vent Arrière",
+      "bulky": "Bulky · installation",
       "offense": "Offensive",
       "balance": "Équilibrée",
       "perishtrap": "Piège Requiem"
@@ -5218,6 +5219,13 @@
       "weak": "Les équipes qui ralentissent, redirigent ou encaissent bien.",
       "against": "Encaisse le premier tour avec Protection et soutien, puis contre-attaque."
     },
+    "bulky": {
+      "plan": "On encaisse, on change souvent de Pokémon pour absorber les coups, on s'installe, puis on balaie : une équipe résistante qui gagne par la durée.",
+      "play": "Fais entrer le bon Pokémon sur l'attaque attendue (pivot ou résistance), soigne-toi, puis monte les statistiques de ton balayeur quand l'adversaire ne peut plus le menacer.",
+      "weak": "Provoc, les attaques qui annulent les boosts, les statuts, et les équipes qui frappent assez vite pour ne pas laisser le temps de s'installer.",
+      "against": "Ne laisse pas le temps : mets la pression dès le début, perturbe l'installation (Provoc, statut) et mets K.O. le balayeur avant qu'il monte.",
+      "unmeasured": "La part de ce style est un minimum : on le reconnaît à ses pivots, ses soins et ses attaques d'installation, donc seulement quand le tournoi donne les attaques exactes de l'équipe. Le guide repose surtout sur les conseils de créateurs."
+    },
     "balance": {
       "plan": "Du soutien, du contrôle et des attaquants : l'équipe tourne et s'installe plutôt que de suivre un seul plan.",
       "play": "Alterne les Pokémon pour garder l'avantage, installe le plan qui convient face à l'adversaire, et garde un Pokémon qui renverse la fin de partie.",
@@ -5254,6 +5262,7 @@
       "perishtrap": "Un piège Requiem : on empêche l'adversaire de fuir, on lance Requiem, et on protège les derniers tours pour que le compte à rebours fasse le travail.",
       "tailwind": "Une équipe Vent Arrière : pendant 4 tours, toute l'équipe va deux fois plus vite. Il faut frapper fort pendant cette fenêtre.",
       "offense": "Une équipe offensive : beaucoup d'attaquants puissants, peu de soutien. Elle gagne en mettant la pression dès le tour 1 et en finissant vite.",
+      "bulky": "Une équipe bulky : elle encaisse, change souvent de Pokémon, s'installe puis balaie. Fais entrer le bon Pokémon sur l'attaque attendue et monte les statistiques de ton balayeur à l'abri.",
       "balance": "Une équipe équilibrée : du soutien, du contrôle et des attaquants. Elle s'adapte à l'adversaire plutôt qu'à un plan unique."
     },
     "role": {
