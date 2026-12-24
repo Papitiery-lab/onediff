@@ -72,7 +72,7 @@ export function PathSteps({ steps, tipLabels, labels }: { steps: PathStepView[];
               </div>
                 </div>
               </div>
-              <TipList tips={s.tips} labels={tipLabels} shown={2} />
+              <TipList tips={s.tips} labels={tipLabels} shown={2} folded />
             </li>
           );
         })}
