@@ -376,7 +376,8 @@
       "raids": "Mets tes villageois à l'abri dès qu'une attaque arrive, et garde une tour ou deux lances près de tes lignes de bois et d'or.",
       "counters": "Avant chaque production, jette un œil à l'armée d'en face : des lanciers contre la cavalerie, de la cavalerie légère ou des hommes d'armes contre les archers, des arbalétriers contre les unités lourdes (hommes d'armes, chevaliers).",
       "objectives": "Prends un objectif de la carte (relique, site sacré ou commerce) avant 12:00 pour creuser l'écart."
-    }
+    },
+    "more": "Bilan complet et prochaine chose à travailler"
   },
   "Aoe4BuildTimer": {
     "title": "Suivre ce build en jeu",
@@ -648,7 +649,8 @@
       "mid": "20-35′",
       "long": "> 35′",
       "total": "Total",
-      "whereNote": "Victoires–défaites selon la durée de la partie, en minutes (tes 5 civilisations les plus jouées)."
+      "whereNote": "Victoires–défaites selon la durée de la partie, en minutes (tes 5 civilisations les plus jouées).",
+      "seeGames": "Voir les {n} parties"
     },
     "playerBadges": "Badges de {name}",
     "myBadges": "Mes badges",
@@ -6642,7 +6644,7 @@
     "detail": "Détail",
     "reviewTitle": "Mon bilan",
     "tabWeek": "Cette semaine",
-    "tabGames": "{n} dernières parties",
+    "tabGames": "{n} parties",
     "figResult": "résultat",
     "figRating": "note 1DIFF",
     "figTrend": "tendance",
@@ -6656,8 +6658,15 @@
     "restTitle": "Le reste de ta progression",
     "season": "Saison en cours",
     "streaksTitle": "Tes séries",
-    "removeCiv": "Retirer du plan",
-    "addCiv": "Ajouter une civ"
+    "addCiv": "Ajouter une civ",
+    "traps": "Pièges à éviter",
+    "see": "voir",
+    "howItWorks": "Comment ça marche",
+    "figImpact": "impact moyen",
+    "allDone": "Bravo, tes objectifs de la semaine sont remplis. Le plus rentable ensuite :",
+    "alreadyGoal": "Déjà dans tes objectifs",
+    "pathStep": "Étape {n} du Parcours",
+    "removeCivNamed": "Retirer {civ} du plan"
   },
   "Aoe4PlanQuiz": {
     "add": "Ajouter ces civs à mon plan",

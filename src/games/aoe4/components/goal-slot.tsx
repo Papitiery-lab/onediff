@@ -17,6 +17,7 @@ export function GoalSlot({
   choices,
   groups,
   labels,
+  row = false,
   children,
 }: {
   index: number;
@@ -24,6 +25,8 @@ export function GoalSlot({
   choices: Choice[];
   groups: { key: string; label: string }[];
   labels: { choose: string; change: string; auto: string; autoHelp: string; none: string; saving: string };
+  /** In a list: the goal keeps its own click (it opens its detail), and one aligned button changes it. */
+  row?: boolean;
   children?: ReactNode;
 }) {
   const [open, setOpen] = useState(false);
@@ -74,7 +77,22 @@ export function GoalSlot({
 
   return (
     <div ref={box} className={`relative ${pending ? "animate-pulse" : ""}`}>
-      {children ? (
+      {children && row ? (
+        <div className="flex items-start gap-1">
+          {children}
+          <button
+            type="button"
+            aria-haspopup="menu"
+            aria-expanded={open}
+            aria-label={labels.change}
+            title={labels.change}
+            onClick={() => setOpen((o) => !o)}
+            className="mt-2.5 grid size-10 shrink-0 place-items-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground"
+          >
+            <Pencil className="size-4" aria-hidden />
+          </button>
+        </div>
+      ) : children ? (
         <div
           className="group h-full cursor-pointer [&>*:first-child]:h-full"
           onClick={(e) => {

@@ -376,7 +376,8 @@
       "raids": "Pull your villagers to safety as soon as an attack lands, and keep a tower or two spearmen near your wood and gold lines.",
       "counters": "Before each production, glance at the enemy army: spearmen against cavalry, light cavalry or men-at-arms against archers, crossbowmen against heavy units (men-at-arms, knights).",
       "objectives": "Take a map objective (relic, sacred site or trade) before 12:00 to widen the gap."
-    }
+    },
+    "more": "Full review and next thing to work on"
   },
   "Aoe4BuildTimer": {
     "title": "Follow this build in game",
@@ -648,7 +649,8 @@
       "mid": "20-35′",
       "long": "> 35′",
       "total": "Total",
-      "whereNote": "Wins–losses by game length, in minutes (your 5 most played civilizations)."
+      "whereNote": "Wins–losses by game length, in minutes (your 5 most played civilizations).",
+      "seeGames": "See the {n} games"
     },
     "playerBadges": "{name}'s badges",
     "myBadges": "My badges",
@@ -6642,7 +6644,7 @@
     "detail": "Detail",
     "reviewTitle": "My review",
     "tabWeek": "This week",
-    "tabGames": "Last {n} games",
+    "tabGames": "{n} games",
     "figResult": "result",
     "figRating": "1DIFF rating",
     "figTrend": "trend",
@@ -6656,8 +6658,15 @@
     "restTitle": "The rest of your progress",
     "season": "Current season",
     "streaksTitle": "Your streaks",
-    "removeCiv": "Remove from plan",
-    "addCiv": "Add a civ"
+    "addCiv": "Add a civ",
+    "traps": "Pitfalls to avoid",
+    "see": "see",
+    "howItWorks": "How it works",
+    "figImpact": "average impact",
+    "allDone": "Well played, your goals for the week are done. Most worthwhile next:",
+    "alreadyGoal": "Already in your goals",
+    "pathStep": "Step {n} of the Path",
+    "removeCivNamed": "Remove {civ} from the plan"
   },
   "Aoe4PlanQuiz": {
     "add": "Add these civs to my plan",

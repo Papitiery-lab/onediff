@@ -7,6 +7,7 @@ import { listBuilds } from "@/games/aoe4/aoe4guides/client";
 import { civCodeFromSlug } from "@/games/aoe4/aoe4guides/civs";
 import { myFavorites } from "@/games/aoe4/builds/favorites";
 import { civGuide } from "@/games/aoe4/data/civ-guide";
+import { tipsForCiv, tipView } from "@/games/aoe4/tips";
 import { mergeGames } from "@/games/aoe4/aoe4world/accounts";
 import { getPlayerGamesSince } from "@/games/aoe4/aoe4world/client";
 import { CIV_IDS, civLabel } from "@/games/aoe4/aoe4world/labels";
@@ -114,9 +115,15 @@ export async function PersonalGoalsBody({ goals, progress, builds = new Map(), b
             const losses = p ? p.games.filter((x) => x.won === false).length : 0;
             const build = builds.get(g.id);
             const guide = civGuide(g.civ, lang);
+            // « Pièges » : what the videos call mistakes with this civilization, the ones about it alone first. No tip, no heading.
+            const traps = tipsForCiv(g.civ)
+              .played.filter((x) => x.themes.includes("mistake"))
+              .sort((a, b) => a.civs.length + a.vs.length - (b.civs.length + b.vs.length))
+              .slice(0, 3)
+              .map((x) => tipView(x, lang, g.civ));
             const body = (
                 <>
-                  <dl className="grid grid-cols-3 gap-2 text-xs text-muted-foreground">
+                  <dl className="flex flex-wrap gap-x-6 gap-y-2 text-xs text-muted-foreground">
                     <div>
                       <dd className="font-pixel text-base text-foreground tabular-nums">
                         {count}
@@ -128,15 +135,20 @@ export async function PersonalGoalsBody({ goals, progress, builds = new Map(), b
                       <dd className="font-pixel text-base text-foreground tabular-nums">{count > 0 ? tp("record", { wins: p!.wins, losses }) : "–"}</dd>
                       <dt>{t("modeLabel", { mode: g.mode })}</dt>
                     </div>
-                    <div>
-                      <dd className="font-pixel text-base text-foreground tabular-nums">{p?.villagersLost !== null && p?.villagersLost !== undefined ? num(p.villagersLost) : "–"}</dd>
-                      <dt>{tp("lost")}</dt>
-                    </div>
+                    {p?.villagersLost !== null && p?.villagersLost !== undefined && (
+                      <div>
+                        <dd className="font-pixel text-base text-foreground tabular-nums">{num(p.villagersLost)}</dd>
+                        <dt>{tp("lost")}</dt>
+                      </div>
+                    )}
                   </dl>
-                  <div className="h-1.5 w-full overflow-hidden bg-muted" role="progressbar" aria-label={tp("gamesOf", { n: count, of: g.target })} aria-valuenow={count} aria-valuemin={0} aria-valuemax={g.target}>
-                    <div className={`h-full ${p?.done ? "bg-success" : "bg-brand"}`} style={{ width: `${Math.round((100 * Math.min(count, g.target)) / g.target)}%` }} />
-                  </div>
-                  {count === 0 && <p className="text-xs text-muted-foreground">{t("noGameYet", { civ: civLabel(g.civ, lang) })}</p>}
+                  {count === 0 ? (
+                    <p className="text-xs text-muted-foreground">{t("noGameYet", { civ: civLabel(g.civ, lang) })}</p>
+                  ) : (
+                    <div className="h-1.5 w-full overflow-hidden bg-muted" role="progressbar" aria-label={tp("gamesOf", { n: count, of: g.target })} aria-valuenow={count} aria-valuemin={0} aria-valuemax={g.target}>
+                      <div className={`h-full ${p?.done ? "bg-success" : "bg-brand"}`} style={{ width: `${Math.round((100 * Math.min(count, g.target)) / g.target)}%` }} />
+                    </div>
+                  )}
                   {build ? (
                     <div className="space-y-2">
                       <p className="min-w-0 rounded-md bg-muted/40 px-3 py-2 text-sm">
@@ -176,19 +188,26 @@ export async function PersonalGoalsBody({ goals, progress, builds = new Map(), b
                           </ul>
                         </div>
                       ) : null}
+                      {traps.length > 0 && (
+                        <div>
+                          <span className="block text-xs font-semibold text-teal-text">{tp("traps")}</span>
+                          <ul className="list-disc space-y-1 pl-4">
+                            {traps.map((x) => (
+                              <li key={x.id}>
+                                {x.title}{" "}
+                                <a href={x.link} target="_blank" rel="noopener noreferrer" className="inline-block py-1 text-xs font-medium text-info-text hover:underline">
+                                  {tp("see")}
+                                </a>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
                       <Link href={`/aoe4/encyclopedie/civilisations/${g.civ}`} className="inline-flex min-h-11 items-center font-semibold text-info-text hover:underline">
                         {tp("civSheet")}
                       </Link>
                     </div>
                   </details>
-                  <form action={removePersonalGoal} className="flex justify-end">
-                    <input type="hidden" name="id" value={g.id} />
-                    <input type="hidden" name="retour" value={back} />
-                    <button type="submit" className="inline-flex min-h-11 items-center gap-1.5 rounded-md px-2 text-xs text-muted-foreground hover:text-foreground" title={tp("removeCiv")}>
-                      <Trash2 className="size-4" aria-hidden />
-                      {tp("removeCiv")}
-                    </button>
-                  </form>
                 </>
             );
             return (
@@ -232,6 +251,22 @@ export async function PersonalGoalsBody({ goals, progress, builds = new Map(), b
             {goals.length === 0 ? tp("addCiv") : tp("modify")}
             <ChevronDown aria-hidden className="size-4 transition-transform group-open/add:rotate-180" />
           </summary>
+          {ordered.length > 0 && (
+            <ul className="flex flex-wrap gap-2 pb-3">
+              {ordered.map((g) => (
+                <li key={g.id}>
+                  <form action={removePersonalGoal}>
+                    <input type="hidden" name="id" value={g.id} />
+                    <input type="hidden" name="retour" value={back} />
+                    <button type="submit" className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-border px-3 text-sm hover:border-info">
+                      <Trash2 className="size-4 text-muted-foreground" aria-hidden />
+                      {tp("removeCivNamed", { civ: civLabel(g.civ, lang) })}
+                    </button>
+                  </form>
+                </li>
+              ))}
+            </ul>
+          )}
           <p className="pb-2 text-sm text-muted-foreground">{t("lead")}</p>
           <form action={addPersonalGoal} className="grid gap-3 rounded-xl border bg-card p-4 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr_1fr_auto] sm:items-end">
             <input type="hidden" name="retour" value={back} />

@@ -51,3 +51,14 @@ export async function addQuizCivsToPlan(civs: string[]): Promise<"signin" | numb
   const known = civs.filter((x) => CIV_IDS.includes(x));
   return addPlanCivs(c.db, c.user.id, known, new Date().toISOString());
 }
+
+/**
+ * « En faire un objectif » under the review: the weakest axis becomes the third goal of the week (the free one; the
+ * first two stay the economy and army goals). The key is checked by the page, which only offers a goal of its catalogue.
+ */
+export async function focusOnGoal(form: FormData): Promise<void> {
+  const key = String(form.get("key") ?? "");
+  if (!/^[a-zA-Z0-9]{1,24}$/.test(key)) return;
+  await saveWeeklySlot(2, key);
+  redirect(`${BACK}#objectifs-semaine`);
+}
