@@ -255,7 +255,7 @@ async function Content({ search }: { search: Promise<{ tri?: string; jeu?: strin
         {topOf(false)}
         {!hasDatabase() && <p className="text-muted-foreground">{t("unavailable")}</p>}
         {hasDatabase() && (
-          <Link href="/compte" className="inline-flex h-10 items-center rounded-lg bg-brand px-4 text-sm font-medium text-brand-foreground">
+          <Link href="/compte" className="inline-flex h-10 items-center rounded-lg bg-brand px-4 text-sm font-medium text-on-brand">
             {t("signIn")}
           </Link>
         )}

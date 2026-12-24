@@ -1,3 +1,4 @@
+import { FoldSection } from "@/components/common/fold-section";
 import { playerPageMetadata } from "@/games/aoe4/seo";
 import { Link, redirect } from "@/i18n/navigation";
 import { FollowButtons } from "@/games/aoe4/components/follow-buttons";
@@ -196,11 +197,9 @@ async function Profile({ params, searchParams }: { params: Promise<{ id: string 
         </Suspense>
       )}
 
+      <FoldSection id="classements" title={<>{t("leaderboards")} <span className="text-sm font-normal text-muted-foreground">· {modes.length}</span></>}>
       <Card data-reveal>
-        <CardHeader>
-          <CardTitle>{t("leaderboards")}</CardTitle>
-        </CardHeader>
-        <CardContent>
+        <CardContent className="pt-4">
           <Table>
             <TableHeader>
               <TableRow>
@@ -227,12 +226,11 @@ async function Profile({ params, searchParams }: { params: Promise<{ id: string 
           </Table>
         </CardContent>
       </Card>
+      </FoldSection>
 
+      <FoldSection id="dernieres-parties" title={<>{t("recentGames")} <span className="text-sm font-normal text-muted-foreground">· {recent.length}</span></>}>
       <Card data-reveal>
-        <CardHeader>
-          <CardTitle>{t("recentGames")}</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-3">
+        <CardContent className="space-y-3 pt-4">
           {recent.length === 0 && <p className="py-4 text-sm text-muted-foreground">{t("noGames")}</p>}
           {/* The rows show at once; units, titles and ratings fill in as the game digests arrive. */}
           <Suspense fallback={<GameRows id={id} recent={recent.slice(0, 5)} />}>
@@ -243,6 +241,7 @@ async function Profile({ params, searchParams }: { params: Promise<{ id: string 
           </Link>
         </CardContent>
       </Card>
+      </FoldSection>
     </Reveal>
   );
 }
