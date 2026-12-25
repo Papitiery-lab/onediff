@@ -6763,21 +6763,7 @@
     "pathStep": "Étape {n} du Parcours",
     "removeCivNamed": "Retirer {civ} du plan",
     "weekDone": "Semaine : atteint",
-    "weekOf": "Semaine : {n} sur {of}",
-    "civsWhy": "Les civs que tu veux vraiment faire progresser. 1DIFF suit chaque partie jouée avec elles : résultats, villageois perdus, build à suivre et pièges à éviter.",
-    "addTitle": "Ajouter une civ à mon plan",
-    "addWhy": "Dès qu'une civ est dans ton plan, chaque partie jouée avec elle est comptée et lue : tu vois si tu progresses avec elle, pas seulement combien tu as joué.",
-    "roleQuestion": "Quelle place dans ton plan ?",
-    "roleWorkLong": "Civ de travail",
-    "roleWorkHelp": "Celle que tu joues en priorité pour progresser. Deux au plus, pour rester concentré.",
-    "roleBackupLong": "Civ de secours",
-    "roleBackupHelp": "Ton plan B, quand la carte ou l'adversaire ne convient pas à tes civs de travail.",
-    "settings": "Réglages du suivi",
-    "settingsHelp": "Par défaut : {n} parties, tous les modes, à partir d'aujourd'hui. {n} parties, c'est ce qu'il faut pour juger une civ sans se fier à une bonne ou une mauvaise série.",
-    "settingsMode": "Parties comptées",
-    "settingsTarget": "Cap de parties",
-    "settingsFrom": "Compter à partir du",
-    "addSubmit": "Ajouter à mon plan"
+    "weekOf": "Semaine : {n} sur {of}"
   },
   "Aoe4PlanQuiz": {
     "add": "Ajouter ces civs à mon plan",
