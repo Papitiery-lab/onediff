@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { RankedPlayer } from "./builds";
-import { defaultZone, distinctPlayers, raidSample, realZones } from "./raid-sample";
+import { confirmedZones, defaultZone, distinctPlayers, raidSample, realZones } from "./raid-sample";
 
 const p = (name: string, server = "Hyjal", region = "EU"): RankedPlayer => ({ name, server, region, amount: 1, talents: [], gear: [] });
 
@@ -30,5 +30,30 @@ describe("zones", () => {
   it("falls back to what there is", () => {
     expect(defaultZone([z(54, "One boss", 1)])?.id).toBe(54);
     expect(defaultZone([])).toBeUndefined();
+  });
+});
+
+describe("confirmedZones", () => {
+  const z = (id: number, name: string, bosses = 8) => ({ id, name, encounters: Array.from({ length: bosses }, (_, i) => i) });
+  // What the site was offered on 25/12/2026: the first five are listed but not open.
+  const closed = [z(62, "Calibration Chamber"), z(61, "Mythic+ Season 3"), z(60, "The Gearhold", 1), z(59, "The Worldcore"), z(56, "Arena")];
+  const open = [z(55, "Mythic+ Season 2"), z(53, "The Venomous Abyss"), z(50, "Sporefall", 1), z(47, "Mythic+ Season 1"), z(46, "VS / DR / MQD")];
+  const refuse = async () => { throw new Error("refused"); };
+
+  it("leaves out refused zones, which must not use up the places, and opens on the raid", async () => {
+    const r = await confirmedZones([...closed, ...open], (x) => (closed.includes(x) ? refuse() : Promise.resolve(100)));
+    expect(r.zones?.map((x) => x.id)).toEqual([55, 53, 50, 47, 46]);
+    expect(r.refused).toBe(true);
+    expect(defaultZone(r.zones!)?.name).toBe("The Venomous Abyss");
+  });
+  it("says it does not know when everything is refused", async () => {
+    expect((await confirmedZones(open, refuse)).zones).toBeNull();
+  });
+  it("leaves out empty zones and stops asking at the limit", async () => {
+    let asked = 0;
+    const r = await confirmedZones(open, async (x) => (asked++, x.id === 55 ? 0 : 1), 2);
+    expect(r.zones?.map((x) => x.id)).toEqual([53, 50]);
+    expect(asked).toBe(3);
+    expect((await confirmedZones(open, async () => 0)).zones).toEqual([]);
   });
 });
