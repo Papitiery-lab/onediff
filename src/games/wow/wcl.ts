@@ -1,7 +1,7 @@
 import { wfetch } from "@/games/wow/http";
 import { cacheLife } from "next/cache";
 import { rankingRows, toPlayers, type RankedPlayer } from "./builds";
-import { realZones } from "./raid-sample";
+import { confirmedZones, realZones } from "./raid-sample";
 import { aggregateConsumables, toPlayerAuras, type Consumables, type PlayerAuras } from "./consumables";
 
 // Warcraft Logs API v2 (GraphQL, https://www.warcraftlogs.com/api/docs). Client credentials with the 1DIFF client
@@ -81,36 +81,25 @@ export async function getZones(): Promise<WclZone[] | null> {
 const PROBES = [["Hunter", "BeastMastery"], ["Mage", "Frost"]] as const;
 
 /**
- * The newest zones that have rankings (`limit` at most), in the order given. Zones that are just announced (a new raid, a coming Mythic+ season)
- * have none, and must not be offered. Asked one zone at a time, newest first, and no further than needed: rankings are the costly part of
- * Warcraft Logs' hourly allowance, shared with the pages themselves. A zone that can't be asked is kept, so a failure hides nothing.
+ * The newest zones that have rankings, see confirmedZones. Asked no further than needed: rankings are the costly part of Warcraft Logs' hourly
+ * allowance, shared with the pages themselves. Null when Warcraft Logs refuses everything.
  */
-export async function rankedZones(zones: WclZone[], limit = 6): Promise<WclZone[]> {
+export async function rankedZones(zones: WclZone[]): Promise<WclZone[] | null> {
   "use cache: remote";
-  const kept: WclZone[] = [];
-  const seen: string[] = [];
-  let failed = false;
-  for (const z of zones) {
-    if (kept.length >= limit) break;
-    let count = 0;
-    try {
-      for (const [cls, spec] of PROBES) {
-        const d = await gql<{ worldData: { encounter: { characterRankings: unknown } | null } }>(`{ worldData { encounter(id: ${Math.trunc(z.encounters[0].id)}) { characterRankings(className: "${cls}", specName: "${spec}", metric: dps) } } }`);
-        count = rankingRows(d.worldData.encounter?.characterRankings).length;
-        if (count > 0) break;
-      }
-    } catch (e) {
-      console.error(e);
-      failed = true;
-      count = -1;
+  const r = await confirmedZones(zones, async (z) => {
+    for (const [cls, spec] of PROBES) {
+      const d = await gql<{ worldData: { encounter: { characterRankings: unknown } | null } }>(`{ worldData { encounter(id: ${Math.trunc(z.encounters[0].id)}) { characterRankings(className: "${cls}", specName: "${spec}", metric: dps) } } }`);
+      const n = rankingRows(d.worldData.encounter?.characterRankings).length;
+      if (n > 0) return n;
     }
-    seen.push(`${z.id} ${z.name}: ${count}`);
-    if (count !== 0) kept.push(z);
-  }
-  console.log(`[wcl-zones] ${seen.join(" | ")}`);
-  if (failed) cacheLife("minutes");
+    return 0;
+  });
+  console.log(`[wcl-zones] ${r.seen}`);
+  if (!r.zones) cacheLife("minutes");
+  // Some zones are always refused, so this is the usual case: an hour, in case the raid was among them because the allowance ran out.
+  else if (r.refused) cacheLife("hours");
   else cacheLife({ stale: 3600, revalidate: 12 * 3600, expire: 48 * 3600 });
-  return kept;
+  return r.zones;
 }
 
 /** The best players of a spec on one encounter, with their talents and gear. Null when unreachable. */
