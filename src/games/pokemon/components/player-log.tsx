@@ -46,7 +46,7 @@ export function PlayerLog({ refTeams = [] }: { refTeams?: { name: string; specie
   const t = useTranslations("PokemonPlayer");
   const lang = useLocale() as Lang;
   const [battles, updateBattles] = useBattles();
-  const [teams] = useTeams();
+  const [teams, updateTeams] = useTeams();
 
   const [mode, setMode] = useState<Mode>("solo");
   const [teamId, setTeamId] = useState("");
@@ -99,7 +99,7 @@ export function PlayerLog({ refTeams = [] }: { refTeams?: { name: string; specie
 
   return (
     <div className="space-y-8">
-      <ProfileHub teams={teams} battles={battles} onAdd={(b) => updateBattles((cur) => [b, ...cur])} />
+      <ProfileHub teams={teams} battles={battles} onAdd={(b) => updateBattles((cur) => [b, ...cur])} onTeams={updateTeams} />
 
       <section className="grid gap-3 sm:grid-cols-4">
         {[
