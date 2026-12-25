@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { speciesById } from "../dex";
 import { emptyPoints, type SetData } from "../showdown";
 import type { Review } from "../arena/review";
@@ -59,108 +59,34 @@ function read<T>(key: string, fallback: T): T {
   }
 }
 
-export type Gone = { id: string; at: string };
-
-/** Union of two lists by id, the most recent copy (by its `at` date) winning, newest first. */
-export function mergeById<T extends { id: string; at: string }>(a: T[], b: T[], max = 200): T[] {
-  const by = new Map<string, T>();
-  for (const x of [...a, ...b]) {
-    const old = by.get(x.id);
-    if (!old || x.at > old.at) by.set(x.id, x);
-  }
-  return [...by.values()].sort((x, y) => (x.at < y.at ? 1 : -1)).slice(0, max);
-}
-
-/** Deletions of two devices: the latest date per id, the ones older than `days` days dropped. */
-export function mergeGone(a: Gone[], b: Gone[], now = Date.now(), days = 90): Gone[] {
-  const by = new Map<string, Gone>();
-  for (const g of [...a, ...b]) {
-    const old = by.get(g.id);
-    if (!old || g.at > old.at) by.set(g.id, g);
-  }
-  return [...by.values()].filter((g) => now - Date.parse(g.at) < days * 86_400_000).slice(0, 400);
-}
-
-/** The merged list without what was deleted after its last change: a deleted entry does not come back from another device. */
-export function mergeLists<T extends { id: string; at: string }>(local: T[], remote: T[], gone: Gone[], max = 200): T[] {
-  const when = new Map(gone.map((g) => [g.id, g.at]));
-  return mergeById(local, remote, max + gone.length).filter((x) => !(when.has(x.id) && (when.get(x.id) as string) >= x.at)).slice(0, max);
-}
-
-/**
- * A list kept in localStorage, and on the player's 1DIFF account when `api` is given and they are signed in: what the
- * browser holds is merged with the account's list on load (nothing saved before signing in is lost, and what was
- * deleted on one device stays deleted on the other), then every change is sent. Signed out, the call answers 401 and
- * the browser copy is all there is. `ready` turns true once the list has been read (the first render has no access to it).
- */
-function useStored<T extends { id: string; at: string }>(key: string, load: () => T[], api?: { url: string; field: string; max: number }) {
+/** A list kept in localStorage: `ready` turns true once it has been read (the first render has no access to it). */
+function useStored<T>(key: string, load: () => T[]) {
   const [list, setList] = useState<T[]>([]);
   const [ready, setReady] = useState(false);
-  const latest = useRef<T[]>([]);
-  const gone = useRef<Gone[]>([]);
-  const goneKey = `${key}:deleted`;
-  const push = useCallback(
-    (next: T[]) => {
-      if (!api) return;
-      void fetch(api.url, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ [api.field]: next, deleted: gone.current }) }).catch(() => {});
-    },
-    [api],
-  );
   useEffect(() => {
-    const local = load();
-    latest.current = local;
-    gone.current = api ? mergeGone(read<Gone[]>(goneKey, []), []) : [];
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    setList(local);
+    setList(load());
     setReady(true);
-    if (!api) return;
-    let alive = true;
-    fetch(api.url, { cache: "no-store" })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d: (Record<string, T[]> & { deleted?: Gone[] }) | null) => {
-        const remote = d?.[api.field];
-        if (!alive || !Array.isArray(remote)) return;
-        gone.current = mergeGone(gone.current, Array.isArray(d?.deleted) ? (d.deleted as Gone[]) : []);
-        const merged = mergeLists(latest.current, remote, gone.current, api.max);
-        latest.current = merged;
-        setList(merged);
-        try {
-          localStorage.setItem(key, JSON.stringify(merged));
-          localStorage.setItem(goneKey, JSON.stringify(gone.current));
-        } catch {}
-        if (merged.some((m) => !remote.some((r) => r.id === m.id && r.at === m.at)) || remote.some((r) => !merged.some((m) => m.id === r.id))) push(merged);
-      })
-      .catch(() => {});
-    return () => {
-      alive = false;
-    };
     // `load` only reads the browser's storage.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key]);
   const update = useCallback(
     (fn: (cur: T[]) => T[]) => {
-      const before = latest.current;
-      const next = fn(before);
-      if (api) {
-        const kept = new Set(next.map((x) => x.id));
-        const now = new Date().toISOString();
-        gone.current = mergeGone(gone.current, before.filter((x) => !kept.has(x.id)).map((x) => ({ id: x.id, at: now })));
-      }
-      latest.current = next;
-      setList(next);
-      try {
-        localStorage.setItem(key, JSON.stringify(next));
-        if (api) localStorage.setItem(goneKey, JSON.stringify(gone.current));
-      } catch {}
-      push(next);
+      setList((cur) => {
+        const next = fn(cur);
+        try {
+          localStorage.setItem(key, JSON.stringify(next));
+        } catch {}
+        return next;
+      });
     },
-    [key, goneKey, api, push],
+    [key],
   );
   return [list, update, ready] as const;
 }
 
 export const useTeams = () =>
-  useStored<SavedTeam>(TEAMS_KEY, () => read<SavedTeam[]>(TEAMS_KEY, []).filter((t) => t && Array.isArray(t.sets)), { url: "/api/pokemon/equipes", field: "teams", max: 60 });
+  useStored<SavedTeam>(TEAMS_KEY, () => read<SavedTeam[]>(TEAMS_KEY, []).filter((t) => t && Array.isArray(t.sets)));
 
 export const useBattles = () =>
   useStored<Battle>(BATTLES_KEY, () => {
@@ -170,7 +96,7 @@ export const useBattles = () =>
     return read<{ id: string; at: string; win: boolean; lead: string[]; opponent: string; note: string }[]>(OLD_RESULTS_KEY, []).map((e) => ({
       id: e.id, at: e.at, mode: "double" as const, win: e.win, teamId: "", picks: [], lead: e.lead ?? [], opp: [], oppLead: [], oppName: e.opponent ?? "", timeline: e.note ? [e.note] : [], lesson: "",
     }));
-  }, { url: "/api/pokemon/combats", field: "battles", max: 200 });
+  });
 
 export const newId = () => (typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : String(Date.now() + Math.random()));
 

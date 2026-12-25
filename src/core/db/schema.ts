@@ -318,25 +318,6 @@ export const SCHEMA = [
     saved_at timestamptz NOT NULL DEFAULT now(),
     PRIMARY KEY (user_id, id)
   )`,
-  // Pokémon Champions teams and battle log kept by a player (whole entry as JSON), shared between their devices; deletions are remembered (deleted_at).
-  `CREATE TABLE IF NOT EXISTS pkm_teams (
-    user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-    id text NOT NULL,
-    data jsonb NOT NULL,
-    saved_at timestamptz NOT NULL DEFAULT now(),
-    -- Set when the player deleted it: the row stays (without data worth reading) so that a device that still has it does not bring it back.
-    deleted_at timestamptz,
-    PRIMARY KEY (user_id, id)
-  )`,
-  `CREATE TABLE IF NOT EXISTS pkm_battles (
-    user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-    id text NOT NULL,
-    data jsonb NOT NULL,
-    saved_at timestamptz NOT NULL DEFAULT now(),
-    -- Set when the player deleted it: the row stays (without data worth reading) so that a device that still has it does not bring it back.
-    deleted_at timestamptz,
-    PRIMARY KEY (user_id, id)
-  )`,
   // Personal goals a player sets on the progress page, e.g. "50 games of Joan of Arc from 14/12" (Martin, 14/12).
   // kind "civ_games": `target` games of `civ` played since `since`, every mode and ladder, on all own accounts.
   `CREATE TABLE IF NOT EXISTS user_goals (
