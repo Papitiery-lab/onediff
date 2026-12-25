@@ -1,6 +1,7 @@
 import { wfetch } from "@/games/wow/http";
 import { cacheLife } from "next/cache";
 import { toPlayers, type RankedPlayer } from "./builds";
+import { realZones } from "./raid-sample";
 import { aggregateConsumables, toPlayerAuras, type Consumables, type PlayerAuras } from "./consumables";
 
 // Warcraft Logs API v2 (GraphQL, https://www.warcraftlogs.com/api/docs). Client credentials with the 1DIFF client
@@ -61,14 +62,14 @@ export async function getClasses(): Promise<WclClass[] | null> {
 
 export type WclZone = { id: number; name: string; encounters: { id: number; name: string }[] };
 
-/** The zones of the newest expansion (raids and Mythic+ seasons), newest first. Test-realm zones ("(PTR)") are left out: they are not on the live game. */
+/** The zones of the newest expansion (raids and Mythic+ seasons), newest first. See realZones for what is left out. */
 export async function getZones(): Promise<WclZone[] | null> {
   "use cache: remote";
   try {
     const d = await gql<{ worldData: { expansions: { id: number; zones: WclZone[] }[] } }>("{ worldData { expansions { id zones { id name encounters { id name } } } } }");
     const latest = [...d.worldData.expansions].sort((a, b) => b.id - a.id)[0];
     cacheLife("days");
-    return [...(latest?.zones ?? [])].filter((z) => z.encounters.length > 0 && !/\bPTR\b|\btest\b/i.test(z.name)).sort((a, b) => b.id - a.id);
+    return realZones(latest?.zones ?? []);
   } catch (e) {
     console.error(e);
     cacheLife("minutes");
