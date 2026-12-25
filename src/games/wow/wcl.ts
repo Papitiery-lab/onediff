@@ -77,23 +77,34 @@ export async function getZones(): Promise<WclZone[] | null> {
   }
 }
 
+/** Common specs asked on a zone to know whether it has rankings. */
+const PROBES = [["Mage", "Frost"], ["Hunter", "BeastMastery"], ["Warrior", "Fury"]] as const;
+
 /**
- * Whether Warcraft Logs has rankings in a zone yet: a probe on its first boss with one common spec, no combatant info (cheap). Zones that are
- * just announced (a new raid, a coming Mythic+ season) have none, and must not be offered. True when unreachable, so a failure hides nothing.
+ * The zones that have rankings, in the order given: a probe on the first two bosses of each with a few common specs, no combatant info (cheap).
+ * Zones that are just announced (a new raid, a coming Mythic+ season) have none, and must not be offered. EVERY zone is asked: only the first six
+ * used to be, on one boss and one spec, and the current raid was not among them. A zone that can't be asked is kept, so a failure hides nothing.
  */
-export async function zoneHasRankings(encounter: number): Promise<boolean> {
+export async function rankedZones(zones: WclZone[]): Promise<WclZone[]> {
   "use cache: remote";
-  try {
-    const d = await gql<{ worldData: { encounter: { characterRankings: { rankings?: unknown[] } | null } } }>(
-      `{ worldData { encounter(id: ${Math.trunc(encounter)}) { characterRankings(className: "Mage", specName: "Fire", metric: dps) } } }`,
-    );
-    cacheLife("hours");
-    return (d.worldData.encounter.characterRankings?.rankings?.length ?? 0) > 0;
-  } catch (e) {
-    console.error(e);
-    cacheLife("minutes");
-    return true;
-  }
+  let failed = false;
+  const counts = await Promise.all(
+    zones.map(async (z) => {
+      const ask = z.encounters.slice(0, 2).flatMap((e, i) => PROBES.map(([cls, spec], j) => `p${i}${j}: encounter(id: ${Math.trunc(e.id)}) { characterRankings(className: "${cls}", specName: "${spec}", metric: dps) }`));
+      try {
+        const d = await gql<{ worldData: Record<string, { characterRankings?: { rankings?: unknown[] } | null } | null> }>(`{ worldData { ${ask.join(" ")} } }`);
+        return Object.values(d.worldData).reduce((n, x) => n + (x?.characterRankings?.rankings?.length ?? 0), 0);
+      } catch (e) {
+        console.error(e);
+        failed = true;
+        return -1;
+      }
+    }),
+  );
+  console.log(`[wcl-zones] ${zones.map((z, i) => `${z.id} ${z.name} (${z.encounters.length} bosses): ${counts[i]}`).join(" | ")}`);
+  if (failed) cacheLife("minutes");
+  else cacheLife("hours");
+  return zones.filter((_, i) => counts[i] !== 0);
 }
 
 /** The best players of a spec on one encounter, with their talents and gear. Null when unreachable. */

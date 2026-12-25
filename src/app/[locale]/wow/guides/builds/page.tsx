@@ -14,7 +14,7 @@ import { getRaidSpecBuild, getZoneTops } from "@/games/wow/raid-builds";
 import { defaultZone, distinctPlayers, realmSlug } from "@/games/wow/raid-sample";
 import { IconImg } from "@/games/wow/components/icon-img";
 import { blizzardLocale } from "@/games/wow/blizzard-locale";
-import { WCL, getClasses, getSpecConsumables, getZones, hasWclKey, zoneHasRankings, type WclClass, type WclZone } from "@/games/wow/wcl";
+import { WCL, getClasses, getSpecConsumables, getZones, hasWclKey, rankedZones, type WclClass, type WclZone } from "@/games/wow/wcl";
 
 export async function generateMetadata() {
   return autoSeo("/wow/guides/builds", (await getTranslations("Wow"))("buildsTitle"));
@@ -158,8 +158,7 @@ async function Builder({ searchParams }: { searchParams: SP }) {
   const [classes, allZones] = await Promise.all([getClasses(), getZones()]);
   if (!classes || !allZones || allZones.length === 0) return <EmptyState>{t("wclDown")}</EmptyState>;
   // Only the zones that already have rankings: the newest one is often announced and empty.
-  const filled = await Promise.all(allZones.slice(0, 6).map((z) => zoneHasRankings(z.encounters[0].id)));
-  const zones = allZones.slice(0, 6).filter((_, i) => filled[i]);
+  const zones = (await rankedZones(allZones)).slice(0, 6);
   if (zones.length === 0) return <EmptyState>{t("buildsNone")}</EmptyState>;
   const cls = classes.find((c) => c.slug === one(sp.classe)) ?? null;
   const spec = cls?.specs.find((s) => s.slug === one(sp.spec)) ?? cls?.specs[0] ?? null;
