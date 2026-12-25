@@ -23,15 +23,12 @@ export async function DraftSeriesSection({ id, summary = false }: { id: number; 
   const date = (iso: string) => new Date(iso).toLocaleDateString(lang === "en" ? "en-GB" : "fr-FR", { day: "numeric", month: "short", year: "numeric", timeZone: "Europe/Paris" });
 
   const Row = ({ s }: { s: ProfileSeries }) => (
-    <li className="space-y-2.5 py-3">
-      {/* Result and score, then who and when on their own lines: nothing is squeezed between two columns on a phone. */}
-      <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-0.5">
-        <span className="row-span-2 flex flex-col items-center gap-1">
-          <span className="text-2xl leading-none font-bold tabular-nums">{s.score[0]}-{s.score[1]}</span>
-          <span className={cn("rounded-md px-2 py-0.5 text-xs font-semibold", s.won ? "bg-success/15 text-success" : "bg-danger/12 text-danger")}>{s.won ? t("win") : t("loss")}</span>
-        </span>
-        <span className="min-w-0 text-sm font-semibold break-words">
-          {s.tournament ? <>{s.tournament} · </> : null}
+    <li className="space-y-2 py-3">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+        <span className={cn("rounded-md px-2 py-0.5 text-xs font-semibold", s.won ? "bg-success/15 text-success" : "bg-danger/12 text-danger")}>{s.won ? t("win") : t("loss")}</span>
+        <span className="text-lg font-bold tabular-nums">{s.score[0]}-{s.score[1]}</span>
+        <span className="min-w-0 flex-1 text-sm break-words">
+          {s.tournament ? <span className="font-semibold">{s.tournament} · </span> : null}
           {s.opponent.profile ? (
             <Link href={`/aoe4/joueurs/${s.opponent.profile}`} className="hover:underline">{t("vs", { name: s.opponent.name })}</Link>
           ) : (
@@ -40,13 +37,13 @@ export async function DraftSeriesSection({ id, summary = false }: { id: number; 
         </span>
         <span className="text-xs text-muted-foreground tabular-nums">{s.teamSize > 1 ? `${s.teamSize}v${s.teamSize} · ` : ""}BO{s.format} · {date(s.finishedAt)}</span>
       </div>
-      <ul className="grid grid-cols-1 gap-1.5 min-[480px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-4">
+      <ul className="flex flex-wrap gap-1.5">
         {s.games.map((g, i) => (
-          <li key={i} className={cn("flex min-w-0 items-center gap-1 rounded-md border px-1.5 py-1 text-xs", g.won ? "border-success/50 bg-success/5" : "border-border")} title={mapName[g.map] ?? g.map}>
+          <li key={i} className={cn("flex items-center gap-1 rounded-md border px-1.5 py-1 text-xs", g.won ? "border-success/50" : "border-border")} title={mapName[g.map] ?? g.map}>
             {g.civs.map((c, j) => <CivSlugFlag key={j} civ={c} lang={lang} />)}
             <span className="text-muted-foreground">vs</span>
             {g.vsCivs.map((c, j) => <CivSlugFlag key={j} civ={c} lang={lang} />)}
-            <span className="min-w-0 flex-1 truncate pl-0.5 text-muted-foreground">{mapName[g.map] ?? g.map}</span>
+            <span className="max-w-[7rem] truncate pl-0.5 text-muted-foreground">{mapName[g.map] ?? g.map}</span>
           </li>
         ))}
       </ul>

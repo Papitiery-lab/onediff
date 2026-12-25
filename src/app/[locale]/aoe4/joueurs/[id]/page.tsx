@@ -8,7 +8,7 @@ import { DraftSeriesSection } from "@/games/aoe4/components/draft-series";
 import { ProfileLivePlan } from "@/games/aoe4/live/profile-live-plan";
 import { ChevronRight, ExternalLink } from "lucide-react";
 import { Aoe4WorldError, getPlayer, getPlayerGames, getSeasonPeaks } from "@/games/aoe4/aoe4world/client";
-import { LastGameCards } from "@/games/aoe4/components/last-game-cards";
+import { DigestedRows, GameRows } from "@/games/aoe4/components/player-game-rows";
 import { ScoutSection } from "@/games/aoe4/components/scout-section";
 import { MmrSteps } from "@/games/aoe4/components/mmr-steps";
 import { pointsFromGames } from "@/games/aoe4/aoe4world/rating-history";
@@ -100,7 +100,6 @@ async function Profile({ params, searchParams }: { params: Promise<{ id: string 
     .sort((a, b) => b.games - a.games)[0];
 
   const recent = games.games.map((g) => ({ g, me: g.teams.flat().find((t) => t.player.profile_id === id)?.player }));
-  const last = recent.filter((r) => r.me?.result === "win" || r.me?.result === "loss").slice(0, 4).map((r) => ({ game: r.g, account: id, me: r.me }));
   const wins = recent.filter((r) => r.me?.result === "win").length;
 
   return (
@@ -132,23 +131,6 @@ async function Profile({ params, searchParams }: { params: Promise<{ id: string 
       {mine.includes(id) && <OwnAccounts id={id} mine={mine} />}
 
       <PlayerTabs id={id} current="profil" own={mine.includes(id)} />
-
-      {/* First thing on the profile (Martin, 25/12): the 4 latest finished games, as on the AoE IV home. */}
-      <section id="dernieres-parties" className="scroll-mt-24">
-        <div className="mb-3 flex items-baseline justify-between gap-4">
-          <h2 className="text-lg font-semibold">{t("recentGames")}</h2>
-          <Link className="inline-flex min-h-10 items-center gap-1 text-sm font-medium text-brand-text hover:underline" href={`/aoe4/joueurs/${id}/parties`}>
-            {t("allGames")}
-          </Link>
-        </div>
-        {last.length === 0 ? (
-          <p className="py-4 text-sm text-muted-foreground">{t("noGames")}</p>
-        ) : (
-          <Suspense fallback={<div className="h-44 animate-pulse rounded-xl bg-muted/40" aria-hidden />}>
-            <LastGameCards last={last} />
-          </Suspense>
-        )}
-      </section>
 
       <div data-reveal>
         <SeasonPanel player={player} peaks={peaks} />
@@ -205,6 +187,10 @@ async function Profile({ params, searchParams }: { params: Promise<{ id: string 
         </Card>
       </section>
 
+      <Suspense fallback={null}>
+        <DraftSeriesSection id={id} summary />
+      </Suspense>
+
       {!mine.includes(id) && (
         <Suspense fallback={null}>
           <ScoutSection id={id} recent={recent.map(({ g, me }) => ({ g, me: me ?? undefined }))} lang={lang} />
@@ -214,27 +200,7 @@ async function Profile({ params, searchParams }: { params: Promise<{ id: string 
       <FoldSection id="classements" title={<>{t("leaderboards")} <span className="text-sm font-normal text-muted-foreground">· {modes.length}</span></>}>
       <Card data-reveal>
         <CardContent className="pt-4">
-          {/* Phones: one row per mode, everything visible without sideways scrolling (the 5-column table was cut at 390 px). */}
-          <ul className="divide-y divide-border sm:hidden">
-            {modes.map(([key, m]) => (
-              <li key={key} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 py-2.5">
-                <span className="min-w-0">
-                  <span className="block truncate text-sm font-medium">{modeLabel(key, lang)}</span>
-                  <span className="block text-xs text-muted-foreground tabular-nums">
-                    {m.games_count} {t("games").toLowerCase()}
-                    {m.win_rate === undefined ? "" : ` · ${pct(m.win_rate, lang)}`}
-                  </span>
-                </span>
-                <span className="text-right">
-                  <span className="score block text-lg font-semibold tabular-nums">{m.rating}</span>
-                  <span className="block text-xs text-muted-foreground tabular-nums">
-                    <Peak m={m} align="end">{t("max", { n: m.max_rating ?? 0 })}</Peak>
-                  </span>
-                </span>
-              </li>
-            ))}
-          </ul>
-          <Table className="hidden sm:table">
+          <Table>
             <TableHeader>
               <TableRow>
                 <TableHead>{t("mode")}</TableHead>
@@ -262,10 +228,20 @@ async function Profile({ params, searchParams }: { params: Promise<{ id: string 
       </Card>
       </FoldSection>
 
-      {/* Tournaments come last (Martin, 25/12). */}
-      <Suspense fallback={null}>
-        <DraftSeriesSection id={id} summary />
-      </Suspense>
+      <FoldSection id="dernieres-parties" title={<>{t("recentGames")} <span className="text-sm font-normal text-muted-foreground">· {recent.length}</span></>}>
+      <Card data-reveal>
+        <CardContent className="space-y-3 pt-4">
+          {recent.length === 0 && <p className="py-4 text-sm text-muted-foreground">{t("noGames")}</p>}
+          {/* The rows show at once; units, titles and ratings fill in as the game digests arrive. */}
+          <Suspense fallback={<GameRows id={id} recent={recent.slice(0, 5)} />}>
+            <DigestedRows id={id} recent={recent.slice(0, 5)} />
+          </Suspense>
+          <Link className="inline-block pt-1 text-sm text-brand-text hover:underline" href={`/aoe4/joueurs/${id}/parties`}>
+            {t("allGames")}
+          </Link>
+        </CardContent>
+      </Card>
+      </FoldSection>
     </Reveal>
   );
 }
