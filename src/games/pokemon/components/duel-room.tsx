@@ -237,6 +237,7 @@ function Duel({ lobby }: { lobby: Lobby }) {
         oppName: `${foeName}${foeTitle ? ` · ${foeTitle}` : ""}`.slice(0, 60),
         timeline: [...r.log.filter((e) => e.kind === "ko" || e.kind === "end").map((e) => e.text), t("turns", { n: r.snap.turn })].slice(0, 60),
         lesson: "",
+        duel: true,
         review: reviewBattle(r.lines, { brought: r.snap.sides[0].mons.length, hadMegaStone: r.snap.sides[0].mons.some((m) => !!ITEMS[m.item]?.mega) }),
       },
       ...cur,

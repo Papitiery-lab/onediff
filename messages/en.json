@@ -3519,8 +3519,8 @@
     "replicaCredit": "Teams and codes gathered by",
     "builderTitle": "Team builder",
     "builderIntro": "Build your team of 6, spread your points and export it to Pokémon Showdown. It is kept in your browser, and on your 1DIFF account when you are signed in: you find it again on your phone and your PC.",
-    "playerTitle": "My results",
-    "playerIntro": "Log every battle and watch your win rate climb.",
+    "playerTitle": "My Pokémon profile",
+    "playerIntro": "All your teams, your wins and losses by season, and each kind of game kept apart.",
     "playerWhy": "The game does not share Nintendo account history: you enter your results here. They stay in your browser, and on your 1DIFF account when you are signed in.",
     "sourcesShowdown": "Game data (Pokémon, moves, items, abilities): <link>Pokémon Showdown</link> (MIT licence), French names: <pokeapi>PokeAPI</pokeapi>. Descriptions are in English.",
     "sourcesSmogon": "Ranked battle usage statistics: <link>Smogon</link>, updated monthly.",
@@ -3647,6 +3647,17 @@
     "ideasHint": "From ranked and tournament teams: the more a Pokémon is seen with yours, the higher it ranks."
   },
   "PokemonPlayer": {
+    "profileTitle": "My teams and results",
+    "profileHint": "Each team with its wins and losses this season ({season}), overall and season by season.",
+    "kind": { "ranked": "Ranked", "training": "Training", "duel": "Duels" },
+    "kindHint": {
+      "ranked": "Your ranked games played in the game. The game shares no history, so you log them here in one tap.",
+      "training": "Your battles against the 1DIFF opponent. They do not count in your ranked record.",
+      "duel": "Your duels against other 1DIFF players, through an invitation link. They do not count in your ranked record."
+    },
+    "kindGo": { "training": "Start a training battle", "duel": "Invite a player to a duel" },
+    "noGameYet": "No game with this team yet.",
+    "manageTeams": "Manage my teams",
     "quickTitle": "Log a game in one tap",
     "quickHint": "Pick your team, then tap Win or Loss. Current season: {season}.",
     "quickNoTeam": "Save a team first to log your games with it.",
