@@ -4821,6 +4821,8 @@
     "noOwnTeam": "Pas encore d'équipe à toi ? Prends une équipe de référence ou",
     "buildTeam": "crée la tienne",
     "oppTeam": "Équipe de 1DIFF",
+    "changeOpp": "Changer d'adversaire",
+    "hideOpp": "Replier",
     "randomTeam": "Une équipe de référence au hasard",
     "randomHint": "Une équipe qui a fait ses preuves en tournoi, tirée au hasard.",
     "loading": "Chargement du combat…",

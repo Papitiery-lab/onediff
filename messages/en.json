@@ -4821,6 +4821,8 @@
     "noOwnTeam": "No team of your own yet? Pick a reference team or",
     "buildTeam": "build yours",
     "oppTeam": "1DIFF's team",
+    "changeOpp": "Change opponent",
+    "hideOpp": "Fold",
     "randomTeam": "A random reference team",
     "randomHint": "A team proven in tournaments, picked at random.",
     "loading": "Loading the battle…",
