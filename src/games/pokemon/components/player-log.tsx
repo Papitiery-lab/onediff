@@ -13,7 +13,7 @@ import { MonSprite } from "./marks";
 import { reviewPoints, type Review } from "../arena/review";
 import { recurringTips } from "../arena/import-log";
 import { ImportBattle } from "./import-battle";
-import { QuickResults } from "./quick-results";
+import { ProfileHub } from "./quick-results";
 import { LimitlessResults } from "./limitless-results";
 import { MODE_PICKS, newId, useBattles, useTeams, type Battle, type Mode } from "./my-data";
 
@@ -46,7 +46,7 @@ export function PlayerLog({ refTeams = [] }: { refTeams?: { name: string; specie
   const t = useTranslations("PokemonPlayer");
   const lang = useLocale() as Lang;
   const [battles, updateBattles] = useBattles();
-  const [teams] = useTeams();
+  const [teams, updateTeams] = useTeams();
 
   const [mode, setMode] = useState<Mode>("solo");
   const [teamId, setTeamId] = useState("");
@@ -99,7 +99,7 @@ export function PlayerLog({ refTeams = [] }: { refTeams?: { name: string; specie
 
   return (
     <div className="space-y-8">
-      <QuickResults teams={teams} battles={battles} onAdd={(b) => updateBattles((cur) => [b, ...cur])} />
+      <ProfileHub teams={teams} battles={battles} onAdd={(b) => updateBattles((cur) => [b, ...cur])} onTeams={updateTeams} />
 
       <section className="grid gap-3 sm:grid-cols-4">
         {[
