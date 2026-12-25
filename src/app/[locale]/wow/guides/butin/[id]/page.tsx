@@ -106,6 +106,7 @@ async function Loot({ params }: { params: Promise<{ id: string }> }) {
           {t("routesCredit")} <ExternalLink className="size-3.5" aria-hidden />
         </a>
       </section>
+      {x.bosses.some((b) => b.image) && <p className="text-xs text-muted-foreground">{t("bossArtCredit")}</p>}
       <WowSources />
     </div>
   );
