@@ -15,6 +15,30 @@ type Zone = { id: number; name: string; encounters: unknown[] };
 export const realZones = <T extends Zone>(zones: T[]): T[] =>
   zones.filter((z) => z.encounters.length > 0 && !/\bPTR\b|\btest\b|complete raid/i.test(z.name)).sort((a, b) => b.id - a.id);
 
+/**
+ * The first `limit` zones confirmed to have rankings, asked one at a time in the order given. `count` gives how many a zone has and throws when
+ * Warcraft Logs refuses: it does so for zones that are not open yet (a coming season, a test room), so a refused zone is left out. When not one
+ * zone is confirmed and some were refused, nothing can be said: null, never an empty list. `refused` tells the caller to ask again sooner. Pure
+ * besides `count`.
+ */
+export async function confirmedZones<T extends Zone>(zones: T[], count: (z: T) => Promise<number>, limit = 6): Promise<{ zones: T[] | null; refused: boolean; seen: string }> {
+  const kept: T[] = [];
+  const seen: string[] = [];
+  let refused = false;
+  for (const z of zones) {
+    if (kept.length >= limit) break;
+    try {
+      const n = await count(z);
+      if (n > 0) kept.push(z);
+      seen.push(`${z.id} ${z.name}: ${n}`);
+    } catch (e) {
+      refused = true;
+      seen.push(`${z.id} ${z.name}: ${e instanceof Error ? e.message : "refused"}`);
+    }
+  }
+  return { zones: kept.length === 0 && refused ? null : kept, refused, seen: seen.join(" | ") };
+}
+
 /** The zone shown first: the newest raid with several bosses (a one-boss raid ranks far fewer players), else the newest zone. Pure. */
 export const defaultZone = <T extends Zone>(zones: T[]): T | undefined => zones.find((z) => z.encounters.length >= 3 && !/mythic\+/i.test(z.name)) ?? zones[0];
 
