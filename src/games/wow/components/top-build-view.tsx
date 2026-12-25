@@ -2,6 +2,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { splitTrees, treeUsage, type BuildStats } from "@/games/wow/topbuilds";
 import { getTalentTree, type TalentNode } from "@/games/wow/blizzard";
+import { num } from "@/i18n/format";
 import { specIdOf } from "@/games/wow/classes";
 import { Tree } from "@/games/wow/components/armory";
 import { IconImg } from "@/games/wow/components/icon-img";
@@ -41,6 +42,27 @@ export async function TopBuildView({ stats, cls, spec }: { stats: BuildStats; cl
         {t("topBasis", { n: stats.players })}
         {stats.avgIlvl ? ` ${t("topAvgIlvl", { n: stats.avgIlvl })}` : ""}
       </p>
+      {stats.secondary && (
+        <section className="space-y-2">
+          <h2 className="text-lg font-semibold">{t("topStats")}</h2>
+          <p className="text-xs text-muted-foreground">{t("topStatsHelp")}</p>
+          <ol className={`${card} grid gap-x-6 gap-y-3 p-3 sm:grid-cols-2`}>
+            {stats.secondary.map((s, i) => (
+              <li key={s.key} className="space-y-1">
+                <div className="flex items-baseline justify-between gap-2">
+                  <span className="font-semibold"><span className="score mr-2 text-muted-foreground">{i + 1}</span>{t(`stat_${s.key}`)}</span>
+                  <span className="score font-bold text-brand-text">{num(s.pct, l, 1)} %</span>
+                </div>
+                <Bar share={s.rating / Math.max(1, stats.secondary![0].rating)} />
+                <p className="text-xs text-muted-foreground">
+                  {t("topStatPoints", { n: num(s.rating, l) })}
+                  {s.first >= 0.05 ? ` · ${t("topStatFirst", { pct: Math.round(s.first * 100) })}` : ""}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
       {stats.codes.length > 0 && (
         <section className="space-y-2">
           <h2 className="text-lg font-semibold">{t("topCodes")}</h2>

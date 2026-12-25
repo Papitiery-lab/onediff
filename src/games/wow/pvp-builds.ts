@@ -2,6 +2,8 @@ import { cacheLife } from "next/cache";
 import { wfetch } from "./http";
 import { token, isSpecBracket, type PvpBracketId } from "@/games/wow/blizzard";
 import { getPvpSpecUsage } from "@/games/wow/pvp";
+import { cleanGameText } from "@/games/wow/game-text";
+import { toSecondary, type SecondaryStat } from "@/games/wow/secondary";
 import { buildStats, type BuildItem, type BuildStats, type Info, type TalentPick, type TopBuild } from "@/games/wow/topbuilds";
 
 /**
@@ -28,7 +30,7 @@ export function loc(v: unknown, lang: Lang): string | null {
 
 /** "Enchanted: Enchant Helm - Empowered Blessing of Speed |A:…|a" -> "Empowered Blessing of Speed". Pure. */
 export function cleanEnchant(s: string): string {
-  let t = s.replace(/\|A:[^|]*\|a/g, "").replace(/ /g, " ").trim();
+  let t = cleanGameText(s);
   const colon = t.indexOf(":");
   if (colon >= 0 && colon < 24) t = t.slice(colon + 1).trim();
   const parts = t.split(/\s[-–—]\s/);
@@ -120,7 +122,7 @@ export function toLoadout(specs: unknown): Loadout | null {
 export type Layout = Map<number, { x: number; y: number; sub: number }>;
 
 /** One player as a build in one language, with talent entries listed per node (shared across the players by buildEntries). Pure. */
-export function toPvpBuild(p: { name: string; realm: string; cls: string; spec: string; race: string | null; equipment: unknown; loadout: Loadout; entries: Map<number, string[]> }, lang: Lang, layout: Layout, icons: Map<number, string>): TopBuild | null {
+export function toPvpBuild(p: { name: string; realm: string; cls: string; spec: string; race: string | null; equipment: unknown; loadout: Loadout; entries: Map<number, string[]>; secondary?: SecondaryStat[] | null }, lang: Lang, layout: Layout, icons: Map<number, string>): TopBuild | null {
   const items = toItems(p.equipment, lang);
   if (Object.keys(items).length === 0) return null;
   const nodes: TalentPick[] = [];
@@ -155,6 +157,7 @@ export function toPvpBuild(p: { name: string; realm: string; cls: string; spec: 
     nodes,
     items,
     pvp: p.loadout.pvp.map((x) => ({ id: x.id, name: x.name[lang], icon: icons.get(x.spellId ?? 0) ?? null })),
+    secondary: p.secondary,
   };
 }
 
@@ -245,7 +248,7 @@ export const PVP_BUILD_SAMPLE = 30;
 /**
  * The best players of one spec on one ladder and what they wear and pick. ONE cache entry per ladder and spec (24 h), both languages inside.
  * Players: the spec's own Shuffle or Blitz ladder, or the players the tier list already found for that spec on 2v2, 3v3 and RBG.
- * Per player 3 reads (equipment, specializations, summary); at the end about 100 media reads for the icons shown. Null when unreadable.
+ * Per player 4 reads (equipment, specializations, summary, statistics); at the end about 100 media reads for the icons shown. Null when unreadable.
  */
 export async function getPvpSpecBuild(bracket: PvpBracketId, cls: string, spec: string): Promise<PvpBuild | null> {
   "use cache: remote";
@@ -280,14 +283,15 @@ export async function getPvpSpecBuild(bracket: PvpBracketId, cls: string, spec: 
  * Reads the profiles of a list of players of one spec (equipment, talents, race) from Blizzard and aggregates them, in both languages,
  * with the icons of what is shown. Not cached by itself: the caller keeps ONE cache entry for the result. Throws when too few can be read.
  */
-export async function readSpecBuild(t: string, who: { name: string; realmSlug: string }[], cls: string, spec: string, region = "eu"): Promise<{ players: number; stats: Record<Lang, BuildStats>; complete: boolean }> {
+export async function readSpecBuild(t: string, who: { name: string; realmSlug: string; region?: string }[], cls: string, spec: string, region = "eu"): Promise<{ players: number; stats: Record<Lang, BuildStats>; complete: boolean }> {
     if (who.length < 3) throw new Error(`no players for ${spec} ${cls}`);
     const read = await pool(who, 10, async (w) => {
-      const base = `https://${region}.api.blizzard.com/profile/wow/character/${encodeURIComponent(w.realmSlug)}/${encodeURIComponent(w.name.toLowerCase())}`;
-      const [equipment, specs, summary] = await Promise.all([bget<unknown>(`${base}/equipment?namespace=profile-${region}`, t), bget<unknown>(`${base}/specializations?namespace=profile-${region}`, t), bget<Obj>(`${base}?namespace=profile-${region}&locale=en_GB`, t)]);
+      const at = w.region ?? region;
+      const base = `https://${at}.api.blizzard.com/profile/wow/character/${encodeURIComponent(w.realmSlug)}/${encodeURIComponent(w.name.toLowerCase())}`;
+      const [equipment, specs, summary, statistics] = await Promise.all([bget<unknown>(`${base}/equipment?namespace=profile-${at}`, t), bget<unknown>(`${base}/specializations?namespace=profile-${at}`, t), bget<Obj>(`${base}?namespace=profile-${at}&locale=en_GB`, t), bget<unknown>(`${base}/statistics?namespace=profile-${at}`, t)]);
       const loadout = toLoadout(specs);
       const same = loadout?.specName?.toLowerCase() === spec.toLowerCase() && String(obj(summary?.character_class)?.name ?? cls).toLowerCase() === cls.toLowerCase();
-      return equipment && loadout && same ? { w, equipment, loadout, race: loc(obj(summary?.race)?.name, "en") } : null;
+      return equipment && loadout && same ? { w, equipment, loadout, race: loc(obj(summary?.race)?.name, "en"), secondary: toSecondary(statistics) } : null;
     });
     const ok = read.flatMap((x) => (x ? [x] : [])).slice(0, PVP_BUILD_SAMPLE);
     if (ok.length < 3) throw new Error(`too few readable ${spec} ${cls} players`);
@@ -316,7 +320,7 @@ export async function readSpecBuild(t: string, who: { name: string; realmSlug: s
     const stats = {} as Record<Lang, BuildStats>;
     for (const lang of ["en", "fr"] as const) {
       const builds = ok.flatMap((x) => {
-        const b = toPvpBuild({ name: x.w.name, realm: x.w.realmSlug, cls, spec, race: x.race, equipment: x.equipment, loadout: x.loadout, entries }, lang, layout, icons);
+        const b = toPvpBuild({ name: x.w.name, realm: x.w.realmSlug, cls, spec, race: x.race, equipment: x.equipment, loadout: x.loadout, entries, secondary: x.secondary }, lang, layout, icons);
         return b ? [b] : [];
       });
       stats[lang] = buildStats(builds, { codes: 2, talents: 0, items: 3, gems: 5 });

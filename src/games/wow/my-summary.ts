@@ -11,7 +11,7 @@ export type CharSummary = { spec: string | null; ilvl: number | null; mythic: nu
 export async function getCharSummary(region: string, realmSlug: string, name: string): Promise<CharSummary> {
   "use cache: remote";
   cacheLife("hours");
-  const [rio, extras] = await Promise.all([getCharacter(region, realmSlug, name, "en").catch(() => null), getCharacterExtras(region, realmSlug, name, "en_GB").catch(() => null)]);
+  const [rio, extras] = await Promise.all([getCharacter(region, realmSlug, name).catch(() => null), getCharacterExtras(region, realmSlug, name, "en_GB").catch(() => null)]);
   const c = rio && rio !== "missing" ? rio : null;
   const best = (extras?.pvp ?? []).reduce<{ kind: CharSummaryKind; rating: number } | null>((a, b) => (!a || b.rating > a.rating ? { kind: b.kind, rating: b.rating } : a), null);
   return { spec: c?.spec ?? null, ilvl: c?.ilvl ? Math.round(c.ilvl) : null, mythic: c && c.score.all > 0 ? Math.round(c.score.all) : null, pvp: best ? { label: best.kind, rating: best.rating } : null };

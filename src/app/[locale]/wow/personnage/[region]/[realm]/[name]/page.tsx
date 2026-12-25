@@ -193,7 +193,7 @@ async function Fiche({ params, searchParams }: { params: Promise<{ region: strin
   const name = decodeURIComponent(rawName);
   const [t, lang] = await Promise.all([getTranslations("Wow"), getLocale() as Promise<Lang>]);
   const loc = lang === "fr" ? "fr_FR" : "en_GB";
-  const [rioRaw, bliz] = await Promise.all([getCharacter(region, realm, name, lang), getBlizzardCharacter(region, realm, name, loc)]);
+  const [rioRaw, bliz] = await Promise.all([getCharacter(region, realm, name), getBlizzardCharacter(region, realm, name, loc)]);
   const rio = rioRaw && rioRaw !== "missing" ? rioRaw : null;
   if (!rio && !bliz)
     return (

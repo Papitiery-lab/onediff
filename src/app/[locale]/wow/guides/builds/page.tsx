@@ -8,10 +8,13 @@ import { num } from "@/i18n/format";
 import { getLocale } from "next-intl/server";
 import { classLabel, specLabel } from "@/games/wow/classes";
 import { popularGear, popularTalents, type RankedPlayer } from "@/games/wow/builds";
-import { LoadoutSection, realmSlug } from "@/games/wow/components/loadout-section";
+import { LoadoutSection } from "@/games/wow/components/loadout-section";
+import { TopBuildView } from "@/games/wow/components/top-build-view";
+import { getRaidSpecBuild, getZoneTops } from "@/games/wow/raid-builds";
+import { distinctPlayers, realmSlug } from "@/games/wow/raid-sample";
 import { IconImg } from "@/games/wow/components/icon-img";
 import { blizzardLocale } from "@/games/wow/blizzard-locale";
-import { WCL, getClasses, getEncounterTop, getSpecConsumables, getZones, hasWclKey, zoneHasRankings, type WclClass, type WclZone } from "@/games/wow/wcl";
+import { WCL, getClasses, getSpecConsumables, getZones, hasWclKey, zoneHasRankings, type WclClass, type WclZone } from "@/games/wow/wcl";
 
 export async function generateMetadata() {
   return autoSeo("/wow/guides/builds", (await getTranslations("Wow"))("buildsTitle"));
@@ -74,17 +77,21 @@ async function ConsumablesBlock({ cls, spec, zone, metric }: { cls: WclClass; sp
 async function Results({ cls, spec, zone }: { cls: WclClass; spec: WclClass["specs"][number]; zone: WclZone }) {
   const [t, lang] = await Promise.all([getTranslations("Wow"), getLocale() as Promise<"fr" | "en">]);
   const metric = HEALER_SPECS.has(spec.slug.toLowerCase()) ? "hps" : "dps";
-  const lists = await Promise.all(zone.encounters.slice(0, 10).map((e) => getEncounterTop(e.id, cls.slug, spec.slug, metric)));
+  const encounters = zone.encounters.map((e) => e.id);
+  const lists = await getZoneTops(encounters, cls.slug, spec.slug, metric);
   const players: RankedPlayer[] = lists.flatMap((l) => (l ?? []).slice(0, 25));
   if (lists.every((l) => l === null)) return <EmptyState>{t("wclDown")}</EmptyState>;
   if (players.length === 0) return <EmptyState>{t("buildsNone")}</EmptyState>;
+  const build = await getRaidSpecBuild(encounters, { slug: cls.slug, name: cls.name }, { slug: spec.slug, name: spec.name }, metric);
   const talents = popularTalents(players, 24);
   const gear = popularGear(players);
-  const best = [...players].sort((a, b) => b.amount - a.amount).slice(0, 10);
+  const best = distinctPlayers([...players].sort((a, b) => b.amount - a.amount)).slice(0, 10);
   return (
     <div className="space-y-8">
       <p className="text-sm text-muted-foreground">{t("buildsBasis", { n: players.length, zone: zone.name })}</p>
-      {talents.length > 0 && (
+      {build && <TopBuildView stats={build.stats[lang]} cls={cls.name} spec={spec.name} />}
+      {/* The profiles could not be read: what the rankings alone say. */}
+      {!build && talents.length > 0 && (
         <section className="space-y-2">
           <h2 className="text-lg font-semibold">{t("buildsTalents")}</h2>
           <ul className="grid gap-x-6 gap-y-1.5 sm:grid-cols-2">
@@ -102,10 +109,10 @@ async function Results({ cls, spec, zone }: { cls: WclClass; spec: WclClass["spe
           </ul>
         </section>
       )}
-      <Suspense fallback={null}>
+      {!build && <Suspense fallback={null}>
         <Loadout who={best.map((p) => ({ region: p.region.toLowerCase() || "eu", realmSlug: realmSlug(p.server), name: p.name }))} />
-      </Suspense>
-      {gear.length > 0 && (
+      </Suspense>}
+      {!build && gear.length > 0 && (
         <section className="space-y-2">
           <h2 className="text-lg font-semibold">{t("buildsGear")}</h2>
           <ul className={`${CARD} divide-y divide-border px-3 sm:px-4`}>

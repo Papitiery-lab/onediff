@@ -18,6 +18,8 @@ export const CLASSES = Object.keys(CLASS_SPECS);
 export const classSlug = (cls: string) => cls.toLowerCase().replace(/\s+/g, "-");
 export const classFromSlug = (slug: string): string | null => CLASSES.find((c) => classSlug(c) === slug) ?? null;
 export const buildHref = (cls: string, spec: string) => `/wow/mythique-plus/builds?${new URLSearchParams({ classe: cls, spec })}`;
+/** The raid top of a spec: Warcraft Logs writes class and spec names without spaces. */
+export const raidHref = (cls: string, spec: string) => `/wow/guides/builds?${new URLSearchParams({ classe: cls.replace(/\s+/g, ""), spec: spec.replace(/\s+/g, "") })}`;
 export const specSlug = (spec: string) => spec.toLowerCase().replace(/\s+/g, "-");
 export const specFromSlug = (cls: string, slug: string): string | null => CLASS_SPECS[cls]?.find((s) => specSlug(s) === slug) ?? null;
 /** The page between a spec and its two worlds: Mythic+ (PvE) or PvP. Nothing is fetched there. */

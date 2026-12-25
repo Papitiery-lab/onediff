@@ -112,3 +112,13 @@ describe("treeUsage", () => {
     expect(r.usage[4]).toBeUndefined();
   });
 });
+
+describe("talent shares", () => {
+  it("counts a player once on a talent listed once per point", () => {
+    const pick = { id: 9, x: 0, y: 0, sub: 0, entry: 0, entries: [{ name: "Apex", icon: null }] };
+    const player: TopBuild = { ...players(profile("a", 1, 7, null))[0], nodes: [pick, pick, pick] };
+    const [node] = buildStats([player, { ...player, nodes: [] }]).tree;
+    expect(node).toMatchObject({ count: 1, share: 0.5 });
+    expect(node.entries[0].share).toBe(0.5);
+  });
+});
