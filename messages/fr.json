@@ -3647,6 +3647,17 @@
     "ideasHint": "D'après les équipes du classé et des tournois : plus un Pokémon est vu avec les tiens, plus il monte."
   },
   "PokemonPlayer": {
+    "quickTitle": "Noter une partie en un geste",
+    "quickHint": "Choisis ton équipe, puis touche Victoire ou Défaite. Saison en cours : {season} (une saison dure environ un mois).",
+    "quickNoTeam": "Enregistre d'abord une équipe pour noter tes parties avec elle.",
+    "quickBuild": "Ouvrir le constructeur",
+    "quickTeam": "Équipe jouée",
+    "quickWin": "Victoire",
+    "quickLoss": "Défaite",
+    "noTeam": "Sans équipe",
+    "quickThisSeason": "Cette saison",
+    "quickOverall": "Au total",
+    "quickBySeason": "Saison par saison",
     "games": "Combats",
     "winRate": "Taux de victoire",
     "last10": "10 derniers",
