@@ -31,6 +31,8 @@ export const NOTES: ReleaseNote[] = [
         items: [
           b("Tournois : le nom s'affiche en entier, la date et le nombre de joueurs passent dessous.", "Tournaments: the name shows in full, with the date and player count underneath."),
           b("Vitesses : les quatre colonnes tiennent sur l'écran du téléphone.", "Speeds: the four columns fit a phone screen."),
+          b("Méta et Équipes de référence : les 15 premiers Pokémon et les 12 premières équipes, le reste en un bouton « Voir plus » (les pages faisaient 10 000 et 17 000 px sur téléphone).", "Meta and Reference teams: the first 15 Pokémon and 12 teams, the rest behind a \"Show more\" button (the pages were 10,000 and 17,000 px long on a phone)."),
+          b("Version anglaise : le fil d'Ariane des pages Pokémon n'affiche plus de mots français (Joueur, Combat…).", "English version: the Pokémon breadcrumb no longer shows French words (Joueur, Combat…)."),
           b("Méta : sous 5 parties, on affiche le nombre de parties au lieu d'un taux de victoire trompeur. L'accueil décrit la vraie source (tournois) et parle de « Combattre ».", "Meta: under 5 games, the game count replaces a misleading win rate. The home page names the real source (tournaments) and says \"Battle\"."),
         ],
       },

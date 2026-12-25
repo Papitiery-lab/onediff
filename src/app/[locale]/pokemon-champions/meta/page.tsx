@@ -10,6 +10,8 @@ import { getLeads, getMeta } from "@/games/pokemon/stats/client";
 
 /** Below this many games a win rate says nothing (100 % out of 2): the page shows the count instead. */
 const MIN_GAMES = 5;
+/** The list shows the most played first; the rest is one tap away (the page was 10 000 px long on a phone). */
+const FIRST_ROWS = 15;
 
 export async function generateMetadata() {
   const [t, locale] = await Promise.all([getTranslations("Pokemon"), getLocale()]);
@@ -90,8 +92,8 @@ async function Body() {
               </ul>
             </section>
           )}
-          <ol className="space-y-1.5">
-            {meta.mons.slice(0, 60).map((m) => {
+          {(() => {
+            const row = (m: (typeof meta.mons)[number]) => {
               const sp = speciesByName(m.name);
               if (!sp) return null;
               const item = m.items[0]?.[0];
@@ -129,8 +131,23 @@ async function Body() {
                   </Link>
                 </li>
               );
-            })}
-          </ol>
+            };
+            const rows = meta.mons.slice(0, 60);
+            return (
+              <>
+                <ol className="space-y-1.5">{rows.slice(0, FIRST_ROWS).map(row)}</ol>
+                {rows.length > FIRST_ROWS && (
+                  <details className="group">
+                    <summary className="flex min-h-12 cursor-pointer items-center justify-center rounded-xl border border-border bg-card text-sm font-semibold text-brand-text hover:border-brand/60">
+                      <span className="group-open:hidden">{t("metaMore", { n: rows.length - FIRST_ROWS })}</span>
+                      <span className="hidden group-open:inline">{t("metaLess")}</span>
+                    </summary>
+                    <ol className="mt-1.5 space-y-1.5">{rows.slice(FIRST_ROWS).map(row)}</ol>
+                  </details>
+                )}
+              </>
+            );
+          })()}
         </>
       )}
     </>
