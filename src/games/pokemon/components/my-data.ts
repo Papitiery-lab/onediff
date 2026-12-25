@@ -38,6 +38,8 @@ export type Battle = {
   lesson: string;
   /** Played on 1DIFF against the site's scripted opponent (team battle page), not in the game. */
   training?: boolean;
+  /** Played against another 1DIFF player (invitation link), not against the site or in the game. */
+  duel?: boolean;
   /** For a training battle: what the log says went well and what to work on (counts, written out on the page). */
   review?: Review;
   /** Season it counts for (the calendar month "2026-12" when absent). */

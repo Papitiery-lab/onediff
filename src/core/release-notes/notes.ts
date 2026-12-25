@@ -19,6 +19,22 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 
 export const NOTES: ReleaseNote[] = [
   {
+    date: "2026-12-30",
+    title: b("Pokémon Champions : ton profil avec toutes tes équipes", "Pokémon Champions: your profile with all your teams"),
+    summary: b(
+      "Toutes tes équipes avec leurs victoires et défaites par saison, et le classé, l'entraînement et les duels bien séparés.",
+      "All your teams with their wins and losses by season, with ranked, training and duels kept apart.",
+    ),
+    groups: [
+      {
+        title: b("Pokémon Champions", "Pokémon Champions"),
+        items: [
+          b("« Mon profil » : trois onglets (Classé, Entraînement, Duels) et, pour chaque équipe, son bilan cette saison, au total et saison par saison. Les saisons suivent les vraies dates du jeu.", "\"My profile\": three tabs (Ranked, Training, Duels) and, for each team, its record this season, overall and season by season. Seasons follow the game's real dates."),
+        ],
+      },
+    ],
+  },
+  {
     date: "2026-12-29",
     title: b("Pokémon Champions : note tes parties en un geste", "Pokémon Champions: log your games in one tap"),
     summary: b(

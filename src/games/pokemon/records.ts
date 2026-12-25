@@ -32,15 +32,20 @@ const rec = (list: Battle[]): Tally => {
   return { wins, losses: list.length - wins, games: list.length, rate: list.length ? Math.round((wins / list.length) * 1000) / 10 : 0 };
 };
 
+/** Where a battle was played: in the game (ranked, entered by hand), against the site, or against another 1DIFF player. */
+export type Kind = "ranked" | "training" | "duel";
+export const KINDS: Kind[] = ["ranked", "training", "duel"];
+export const kindOf = (b: { training?: boolean; duel?: boolean }): Kind => (b.training ? "training" : b.duel ? "duel" : "ranked");
+
 export type TeamRecord = { teamId: string; season: Tally; total: Tally; bySeason: { season: string; record: Tally }[] };
 
 /**
  * The record of each team (wins and losses) in the current season and overall, with every season it was played in.
- * Training battles against the site do not count: they are not ranked games. Battles with no team are left out
- * (`teamId` empty) and returned under the empty id so that the page can show them apart.
+ * Only the battles of one kind count (ranked by default): training against the site and duels against other
+ * players are kept apart. Battles with no team are returned under the empty id so that the page can show them apart.
  */
-export function teamRecords(battles: Battle[], season: string): TeamRecord[] {
-  const real = battles.filter((b) => !b.training);
+export function teamRecords(battles: Battle[], season: string, kind: Kind = "ranked"): TeamRecord[] {
+  const real = battles.filter((b) => kindOf(b) === kind);
   const ids = [...new Set(real.map((b) => b.teamId))];
   return ids
     .map((teamId) => {
