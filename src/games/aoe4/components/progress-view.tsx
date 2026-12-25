@@ -36,7 +36,7 @@ import { LeagueCards } from "@/games/aoe4/components/league-cards";
 import { CivMasteries } from "@/games/aoe4/components/civ-masteries";
 import { PersonalGoals } from "@/games/aoe4/components/personal-goals";
 import { currentUser } from "@/core/account/current";
-import { getGoalPicks, listGoals } from "@/games/aoe4/gamification/personal-goals";
+import { getGoalPicks } from "@/games/aoe4/gamification/personal-goals";
 import { GamificationHelp } from "@/games/aoe4/components/gamification-help";
 import { BadgeSync } from "@/games/aoe4/components/badge-sync";
 import { AccountSwitch } from "@/games/aoe4/components/account-switch";
@@ -51,6 +51,8 @@ import { Card, CardContent } from "@/components/ui/card";
 import { useTranslations } from "next-intl";
 import type { Lang } from "@/i18n/format";
 import { weekRecap } from "@/games/aoe4/gamification/week-recap";
+import { WeekRecapCard } from "./week-recap-card";
+import { PlanTabs } from "./plan-tabs";
 import { themeForWeakPoint, type Theme } from "@/games/aoe4/tips/tags";
 import { focusOnGoal } from "@/app/[locale]/aoe4/progression/actions";
 import { ChevronDown } from "lucide-react";
@@ -211,7 +213,7 @@ async function Seasons({ id }: { id: number }) {
 export async function ProgressView({ searchParams, embedded = false, path = "/aoe4/progression" }: { searchParams: Promise<Search>; embedded?: boolean; path?: string }) {
   const PATH = path;
   // Independent reads together (they used to run one after the other).
-  const [lang, t, sp, th, tp, tw] = await Promise.all([getLocale() as Promise<Lang>, getTranslations("Aoe4Progress"), searchParams, getTranslations("Aoe4Habits"), getTranslations("Aoe4Plan"), getTranslations("Aoe4Week")]);
+  const [lang, t, sp, th, tp] = await Promise.all([getLocale() as Promise<Lang>, getTranslations("Aoe4Progress"), searchParams, getTranslations("Aoe4Habits"), getTranslations("Aoe4Plan")]);
   const tpl = tp as unknown as (key: string, values?: Record<string, number | string>) => string;
   // By default all the player's own accounts added up; ?compte= narrows to one of them.
   const mine = sp.ids ? [] : await myProfiles();
@@ -271,10 +273,6 @@ export async function ProgressView({ searchParams, embedded = false, path = "/ao
     const catalog = me ? goalCatalog(a, facts, recent) : [];
     const focusGoal = weakest ? catalog.find((c) => c.key === weakest.key) ?? null : null;
     const customised = picks.some((p) => p !== "auto");
-    // « Ma semaine » counts the civilizations of the plan, like its page (every game when the plan has none).
-    const planCivs = me ? new Set((await listGoals(me.db, me.user.id).catch(() => [])).map((g) => g.civ)) : new Set<string>();
-    const planWeek = planCivs.size ? week.filter((g) => planCivs.has(g.me?.civilization ?? "")) : week;
-    const weekCard = weekRecap(planWeek, [], facts, goals);
     const s = streaks(history);
     // One pro tip per skill goal, picked for the civilization played the most (knowledge base).
     const topCiv = a.topCivs[0]?.civilization;
@@ -338,126 +336,94 @@ export async function ProgressView({ searchParams, embedded = false, path = "/ao
               </section>
 
               <section id="bilan" className="scroll-mt-24 space-y-3 rounded-xl border border-border bg-card/60 p-3 sm:p-4">
-                <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-                  <h3 className="flex flex-wrap items-baseline gap-x-2 text-base font-semibold">
-                    {tp("reviewTitle")} <span className="text-xs font-normal text-muted-foreground">{tp("reviewGames", { n: report.games || report20.length })}</span>
-                  </h3>
-                  {me && (
-                    <Link href="/aoe4/progression/semaine" className="inline-flex min-h-11 items-center text-sm font-semibold text-info-text hover:underline">
-                      {tw("title")}
-                    </Link>
-                  )}
+                <h3 className="text-base font-semibold">{tp("reviewTitle")}</h3>
+                <PlanTabs
+                  label={tp("reviewTitle")}
+                  initial={1}
+                  tabs={[
+                    {
+                      label: tp("tabWeek"),
+                      pane:
+                        week.length > 0 ? (
+                          <WeekRecapCard r={weekRecap(week, baseline.filter((g) => !week.includes(g)), facts, goals)} lang={lang} />
+                        ) : (
+                          <p className="text-sm text-muted-foreground">{tp("weekEmpty")}</p>
+                        ),
+                    },
+                    {
+                      label: tp("tabGames", { n: report.games || report20.length }),
+                      pane: (
+                        <>
+                          <dl className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                            <PlanFigure label={tp("figResult")}>{tpl("record", { wins: report.wins, losses: report.losses })}</PlanFigure>
+                            {report.rating.recent !== null && <PlanFigure label={tp("figRating")}>{report.rating.recent}</PlanFigure>}
+                            {reportTrend !== null && (
+                              <PlanFigure label={tp("figTrend")}>
+                                <span className={reportTrend > 0 ? "text-success" : undefined}>
+                                  {reportTrend > 0 ? "+" : reportTrend < 0 ? "−" : ""}
+                                  {Math.abs(reportTrend)}
+                                </span>
+                              </PlanFigure>
+                            )}
+                            {lineStats.impact !== null && <PlanFigure label={tp("figImpact")}>{lineStats.impact}</PlanFigure>}
+                          </dl>
+                          <p className="text-xs text-muted-foreground">{tp("axes")}</p>
+              {a.axes.length === 0 ? (
+                <p className="text-sm text-muted-foreground">
+                  {t("aoe4worldDoesnTHaveA")}</p>
+              ) : (
+                <div className="space-y-3">
+                    {[...a.axes].sort((x, y) => x.score - y.score).map((x) => (
+                      <div key={x.key} className="grid gap-x-3 gap-y-1.5 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:items-center">
+                        <div className="min-w-0 text-sm">
+                          <span className="block font-medium">{x.label}</span>
+                          <span className="block text-xs text-muted-foreground">{x.display}</span>
+                        </div>
+                        <Bar value={x.score} max={100} tone={axisTone(x)} />
+                      </div>
+                    ))}
                 </div>
-                <dl className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-                  <PlanFigure label={tp("figResult")}>{tpl("record", { wins: report.wins, losses: report.losses })}</PlanFigure>
-                  {report.rating.recent !== null && <PlanFigure label={tp("figRating")}>{report.rating.recent}</PlanFigure>}
-                  {reportTrend !== null && (
-                    <PlanFigure label={tp("figTrend")}>
-                      <span className={reportTrend > 0 ? "text-success" : undefined}>
-                        {reportTrend > 0 ? "+" : reportTrend < 0 ? "−" : ""}
-                        {Math.abs(reportTrend)}
-                      </span>
-                    </PlanFigure>
-                  )}
-                  {lineStats.impact !== null && <PlanFigure label={tp("figImpact")}>{lineStats.impact}</PlanFigure>}
-                </dl>
-                <p className="text-xs text-muted-foreground">{tp("axes")}</p>
-    {a.axes.length === 0 ? (
-      <p className="text-sm text-muted-foreground">
-        {t("aoe4worldDoesnTHaveA")}</p>
-    ) : (
-      <div className="space-y-3">
-          {[...a.axes].sort((x, y) => x.score - y.score).map((x) => (
-            <div key={x.key} className="grid gap-x-3 gap-y-1.5 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:items-center">
-              <div className="min-w-0 text-sm">
-                <span className="block font-medium">{x.label}</span>
-                <span className="block text-xs text-muted-foreground">{x.display}</span>
-              </div>
-              <Bar value={x.score} max={100} tone={axisTone(x)} />
-            </div>
-          ))}
-      </div>
-    )}
-                <div className="space-y-2 rounded-lg border border-info/40 bg-info/10 p-3">
-                  <p className="text-xs font-semibold text-info-text">{tp("nextTitle")}</p>
-                  <p className="text-sm font-medium">
-                    {weakest ? (
-                      <>
-                        {goals.length > 0 && goals.every((g) => g.done) && <>{tp("allDone")} </>}
-                        {weakest.label} : {weakest.display}.
-                      </>
-                    ) : (
-                      coachLine(a, s, goals)
-                    )}
-                  </p>
-                  <div className="flex flex-wrap gap-2">
-                    {me && weakest && focusGoal && !picks.includes(focusGoal.key) && !goals.some((g) => g.key === focusGoal.key) ? (
-                      <form action={focusOnGoal}>
-                        <input type="hidden" name="key" value={focusGoal.key} />
-                        <button type="submit" className="inline-flex min-h-11 items-center rounded-lg bg-brand px-4 text-sm font-bold text-on-brand btn-press">
-                          {tp("makeGoal")}
-                        </button>
-                      </form>
-                    ) : me && focusGoal ? (
-                      <a href="#objectifs-semaine" className="inline-flex min-h-11 items-center rounded-lg border border-border px-4 text-sm font-semibold">
-                        {tp("alreadyGoal")}
-                      </a>
-                    ) : null}
-                    <Link href="/aoe4/parcours" className="inline-flex min-h-11 items-center rounded-lg border border-info/60 px-4 text-sm font-semibold text-info-text hover:bg-info/10">
-                      {pathStep ? tp("pathStep", { n: pathStep }) : tp("pathLink")}
-                    </Link>
-                  </div>
-                </div>
-                <TwentyReportCard r={report} lang={lang} />
+              )}
+                          <div className="space-y-2 rounded-lg border border-info/40 bg-info/10 p-3">
+                            <p className="text-xs font-semibold text-info-text">{tp("nextTitle")}</p>
+                            <p className="text-sm font-medium">
+                              {weakest ? (
+                                <>
+                                  {goals.length > 0 && goals.every((g) => g.done) && <>{tp("allDone")} </>}
+                                  {weakest.label} : {weakest.display}.
+                                </>
+                              ) : (
+                                coachLine(a, s, goals)
+                              )}
+                            </p>
+                            <div className="flex flex-wrap gap-2">
+                              {me && weakest && focusGoal && !picks.includes(focusGoal.key) && !goals.some((g) => g.key === focusGoal.key) ? (
+                                <form action={focusOnGoal}>
+                                  <input type="hidden" name="key" value={focusGoal.key} />
+                                  <button type="submit" className="inline-flex min-h-11 items-center rounded-lg bg-brand px-4 text-sm font-bold text-on-brand btn-press">
+                                    {tp("makeGoal")}
+                                  </button>
+                                </form>
+                              ) : me && focusGoal ? (
+                                <a href="#objectifs-semaine" className="inline-flex min-h-11 items-center rounded-lg border border-border px-4 text-sm font-semibold">
+                                  {tp("alreadyGoal")}
+                                </a>
+                              ) : null}
+                              <Link href="/aoe4/parcours" className="inline-flex min-h-11 items-center rounded-lg border border-info/60 px-4 text-sm font-semibold text-info-text hover:bg-info/10">
+                                {pathStep ? tp("pathStep", { n: pathStep }) : tp("pathLink")}
+                              </Link>
+                            </div>
+                          </div>
+                          <TwentyReportCard r={report} lang={lang} />
+                        </>
+                      ),
+                    },
+                  ]}
+                />
               </section>
             </div>
         </>
       ),
-      weekCard: me ? (
-        <section className="space-y-3 rounded-xl border border-border bg-card p-3 sm:p-4">
-          <div>
-            <h3 className="text-base font-semibold">{tw("title")}</h3>
-            <p className="text-sm text-muted-foreground">
-              {planWeek.length === 0 ? (
-                tw("cardEmpty")
-              ) : (
-                <>
-                  {tw("cardLead", { wins: weekCard.wins, games: weekCard.games })}
-                  {weakest && <> {weakest.score >= 50 ? tw("cardLeadGood", { label: weakest.label }) : tw("cardLeadWork", { label: weakest.label })}</>}
-                </>
-              )}
-            </p>
-          </div>
-          {planWeek.length > 0 && (
-            <dl className="flex flex-wrap gap-x-6 gap-y-2">
-              <div>
-                <dd className="font-pixel text-xl tabular-nums">{tpl("record", { wins: weekCard.wins, losses: weekCard.losses })}</dd>
-                <dt className="text-xs text-muted-foreground">{tw("cardGames", { n: weekCard.games })}</dt>
-              </div>
-              {weekCard.ratingGain !== null && (
-                <div>
-                  <dd className={`font-pixel text-xl tabular-nums ${weekCard.ratingGain > 0 ? "text-success" : ""}`}>
-                    {weekCard.ratingGain > 0 ? "+" : weekCard.ratingGain < 0 ? "−" : ""}
-                    {Math.abs(weekCard.ratingGain)}
-                  </dd>
-                  <dt className="text-xs text-muted-foreground">{tw("elo")}</dt>
-                </div>
-              )}
-              {goals.length > 0 && (
-                <div>
-                  <dd className="font-pixel text-xl tabular-nums">
-                    {goals.filter((g) => g.done).length}/{goals.length}
-                  </dd>
-                  <dt className="text-xs text-muted-foreground">{tw("goals")}</dt>
-                </div>
-              )}
-            </dl>
-          )}
-          <Link href="/aoe4/progression/semaine" className="flex min-h-11 items-center justify-center rounded-lg bg-brand px-4 text-sm font-bold text-on-brand btn-press">
-            {tw("cardSee")}
-          </Link>
-        </section>
-      ) : null,
       filter: (
             <FilterLinks
               label={t("mode")}
@@ -556,7 +522,6 @@ export async function ProgressView({ searchParams, embedded = false, path = "/ao
           </div>
           <Suspense fallback={<div className="h-11 w-44" aria-hidden />}>{body.then((b) => b.filter)}</Suspense>
         </header>
-        {!embedded && !sp.ids && <Suspense fallback={<div className="h-44 animate-pulse rounded-xl bg-muted/30" aria-hidden />}>{body.then((b) => b.weekCard)}</Suspense>}
         {!embedded && !sp.ids && (
           <Suspense fallback={<div className="h-40 animate-pulse rounded-xl bg-muted/30" aria-hidden />}>
             <PersonalGoals profileIds={mine} path={PATH} status={sp.objectif} />
