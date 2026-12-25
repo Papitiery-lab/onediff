@@ -19,6 +19,24 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 
 export const NOTES: ReleaseNote[] = [
   {
+    date: "2027-01-01",
+    title: b("Pokémon Champions : pages plus lisibles sur téléphone", "Pokémon Champions: easier to read on a phone"),
+    summary: b(
+      "Noms de tournois en entier, tableau des vitesses qui tient à l'écran, taux de victoire seulement quand l'échantillon compte.",
+      "Full tournament names, a Speed table that fits the screen, win rates only when the sample is big enough.",
+    ),
+    groups: [
+      {
+        title: b("Pokémon Champions", "Pokémon Champions"),
+        items: [
+          b("Tournois : le nom s'affiche en entier, la date et le nombre de joueurs passent dessous.", "Tournaments: the name shows in full, with the date and player count underneath."),
+          b("Vitesses : les quatre colonnes tiennent sur l'écran du téléphone.", "Speeds: the four columns fit a phone screen."),
+          b("Méta : sous 5 parties, on affiche le nombre de parties au lieu d'un taux de victoire trompeur. L'accueil décrit la vraie source (tournois) et parle de « Combattre ».", "Meta: under 5 games, the game count replaces a misleading win rate. The home page names the real source (tournaments) and says \"Battle\"."),
+        ],
+      },
+    ],
+  },
+  {
     date: "2026-12-31",
     title: b("Pokémon Champions : gère tes équipes depuis ton profil", "Pokémon Champions: manage your teams from your profile"),
     summary: b(

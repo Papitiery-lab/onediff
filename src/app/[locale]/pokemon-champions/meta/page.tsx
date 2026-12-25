@@ -8,6 +8,9 @@ import { ItemIcon, MonSprite, TypeBadgeView } from "@/games/pokemon/components/m
 import { PokemonSources } from "@/games/pokemon/components/sources";
 import { getLeads, getMeta } from "@/games/pokemon/stats/client";
 
+/** Below this many games a win rate says nothing (100 % out of 2): the page shows the count instead. */
+const MIN_GAMES = 5;
+
 export async function generateMetadata() {
   const [t, locale] = await Promise.all([getTranslations("Pokemon"), getLocale()]);
   return seoMetadata({ path: "/pokemon-champions/meta", locale, title: t("metaTitle"), description: t("metaIntro") });
@@ -54,7 +57,7 @@ async function Body() {
                       <span className="min-w-0 flex-1 truncate text-sm font-semibold">{sp ? speciesName(sp, lang) : m.name}</span>
                       <span className="text-right text-xs text-muted-foreground tabular-nums">
                         <span className="block font-mono text-base font-bold text-foreground">{pct(m.broughtShare, lang, 1)}</span>
-                        {pct(m.winRate, lang, 0)} {t("metaWin")}
+                        {m.brought >= MIN_GAMES ? `${pct(m.winRate, lang, 0)} ${t("metaWin")}` : t("metaFewGames", { n: m.brought })}
                       </span>
                     </li>
                   );
@@ -80,7 +83,7 @@ async function Body() {
                     </span>
                     <span className="text-right text-xs text-muted-foreground tabular-nums">
                       <span className="block font-mono text-base font-bold text-foreground">{pct(l.share, lang, 1)}</span>
-                      {pct(Math.round((l.wins / l.count) * 1000) / 10, lang, 0)} {t("metaWin")}
+                      {l.count >= MIN_GAMES ? `${pct(Math.round((l.wins / l.count) * 1000) / 10, lang, 0)} ${t("metaWin")}` : t("metaFewGames", { n: l.count })}
                     </span>
                   </li>
                 ))}
