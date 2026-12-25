@@ -468,7 +468,7 @@ export function TeamBuilder({ initialAdd, initialTeam, partners, popular }: { in
             onClick={() => {
               const label = name.trim() || t("defaultName", { n: teams.length + 1 });
               const keep = editId && teams.some((x) => x.id === editId);
-              updateTeams((cur) => (keep ? cur.map((x) => (x.id === editId ? { ...x, name: label, sets: team, code } : x)) : [{ id: newId(), name: label, sets: team, code, source: "builder", at: new Date().toISOString() }, ...cur]));
+              updateTeams((cur) => (keep ? cur.map((x) => (x.id === editId ? { ...x, name: label, sets: team, code, at: new Date().toISOString() } : x)) : [{ id: newId(), name: label, sets: team, code, source: "builder", at: new Date().toISOString() }, ...cur]));
               if (!keep) setEditId("");
               setName(label);
               toast(keep ? t("updated") : t("saved"));
