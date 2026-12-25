@@ -34,7 +34,7 @@ const fieldClass = "h-10 w-full rounded-lg border bg-background px-3 text-sm";
 /** The build a plan's civilization follows: the player's newest favourite of that civilization, else the best rated one. */
 export type FollowedBuild = { id: string; title: string; favorite: boolean };
 
-async function followedBuild(c: NonNullable<Awaited<ReturnType<typeof currentUser>>>, civ: string): Promise<FollowedBuild | null> {
+export async function followedBuild(c: NonNullable<Awaited<ReturnType<typeof currentUser>>>, civ: string): Promise<FollowedBuild | null> {
   const code = civCodeFromSlug(civ);
   if (!code) return null;
   const fav = (await myFavorites(c.db, c.user.id, code).catch(() => []))[0];

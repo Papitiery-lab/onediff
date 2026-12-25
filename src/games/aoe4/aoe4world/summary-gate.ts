@@ -21,8 +21,10 @@ let active = 0;
 let blockedUntil = 0;
 const waiters: Array<() => void> = [];
 
-export function summaryGateOpen(now = Date.now()): boolean {
-  return now >= blockedUntil;
+export function summaryGateOpen(now?: number): boolean {
+  // Never tripped (the usual case): no clock read, so a page prerendered at request time is not marked as time-dependent.
+  if (blockedUntil === 0) return true;
+  return (now ?? Date.now()) >= blockedUntil;
 }
 
 /** Called when aoe4world fails (5xx, 429, timeout): pause new summary requests for a minute. */
