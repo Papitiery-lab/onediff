@@ -6,8 +6,8 @@ import { toast } from "@/components/common/toaster";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { pct, type Lang } from "@/i18n/format";
-import { speciesById, speciesName } from "../dex";
-import { seasonOf, teamRecords, type Tally } from "../records";
+import { speciesById } from "../dex";
+import { seasonAt, teamRecords, type Tally } from "../records";
 import { MonSprite } from "./marks";
 import { newId, type Battle, type SavedTeam } from "./my-data";
 
@@ -34,7 +34,7 @@ export function QuickResults({ teams, battles, onAdd }: { teams: SavedTeam[]; ba
   const lang = useLocale() as Lang;
   const [teamId, setTeamId] = useState("");
   const now = new Date().toISOString();
-  const season = now.slice(0, 7);
+  const season = seasonAt(now);
   const chosen = teams.some((x) => x.id === teamId) ? teamId : (teams[0]?.id ?? "");
   const records = useMemo(() => teamRecords(battles, season), [battles, season]);
   const add = (win: boolean) => {

@@ -3648,7 +3648,7 @@
   },
   "PokemonPlayer": {
     "quickTitle": "Noter une partie en un geste",
-    "quickHint": "Choisis ton équipe, puis touche Victoire ou Défaite. Saison en cours : {season} (une saison dure environ un mois).",
+    "quickHint": "Choisis ton équipe, puis touche Victoire ou Défaite. Saison en cours : {season}.",
     "quickNoTeam": "Enregistre d'abord une équipe pour noter tes parties avec elle.",
     "quickBuild": "Ouvrir le constructeur",
     "quickTeam": "Équipe jouée",
