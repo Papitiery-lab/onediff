@@ -6763,7 +6763,21 @@
     "pathStep": "Step {n} of the Path",
     "removeCivNamed": "Remove {civ} from the plan",
     "weekDone": "Week: done",
-    "weekOf": "Week: {n} of {of}"
+    "weekOf": "Week: {n} of {of}",
+    "civsWhy": "The civs you really want to improve with. 1DIFF follows every game you play with them: results, villagers lost, the build to follow and the pitfalls to avoid.",
+    "addTitle": "Add a civ to my plan",
+    "addWhy": "Once a civ is in your plan, every game you play with it is counted and read: you see whether you improve with it, not only how much you played.",
+    "roleQuestion": "Which place in your plan?",
+    "roleWorkLong": "Main civ",
+    "roleWorkHelp": "The one you play first to improve. Two at most, to stay focused.",
+    "roleBackupLong": "Backup civ",
+    "roleBackupHelp": "Your plan B, when the map or the opponent does not suit your main civs.",
+    "settings": "Tracking settings",
+    "settingsHelp": "By default: {n} games, every mode, from today. {n} games is what it takes to judge a civ without trusting a good or a bad streak.",
+    "settingsMode": "Games counted",
+    "settingsTarget": "Games target",
+    "settingsFrom": "Count from",
+    "addSubmit": "Add to my plan"
   },
   "Aoe4PlanQuiz": {
     "add": "Add these civs to my plan",
