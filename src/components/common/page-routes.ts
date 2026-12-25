@@ -60,6 +60,7 @@ export const PAGE_ROUTES: string[] = [
   "/aoe4/partie-en-cours",
   "/aoe4/patchs",
   "/aoe4/progression",
+  "/aoe4/progression/semaine",
   "/aoe4/recherche",
   "/aoe4/regarder",
   "/aoe4/timings",
