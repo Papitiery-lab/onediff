@@ -489,13 +489,15 @@ export const toNodes = (v: RawNode[] | undefined): TalentNode[] =>
       .flatMap((r) => [...(r.tooltip ? [r.tooltip] : []), ...(r.choice_of_tooltips ?? [])])
       .flatMap((tip) => (tip.talent?.id ? [{ id: tip.talent.id, name: tip.talent.name ?? tip.spell_tooltip?.spell?.name ?? "", desc: tip.spell_tooltip?.description ?? "", spellId: tip.spell_tooltip?.spell?.id ?? null, icon: null }] : []));
     const uniq = talents.filter((x, i) => talents.findIndex((y) => y.id === x.id) === i);
+    // The node that only picks the hero tree has no talent of its own: it was an empty square at the edge of the tree.
+    if (uniq.length === 0) return [];
     return [{ id: n.id, row: n.display_row, col: n.display_col, choice: n.node_type?.type === "CHOICE" || uniq.length > 1, names: uniq.map((x) => x.name), talentIds: uniq.map((x) => x.id), max: Math.max(1, ...(n.ranks ?? []).map((r) => r.rank ?? 1)), unlocks: n.unlocks ?? [], icon: null, talents: uniq }];
   });
 
 /** The talent tree of one specialization (class tree and spec tree with node positions), from the game data. Cached for days. */
-/** `_v`: cache version, bumped when the shape of the result changes (2: hero nodes out of the spec tree, 3: talents of the choice nodes). */
+/** `_v`: cache version, bumped when the shape of the result changes (2: hero nodes out of the spec tree, 3: talents of the choice nodes, 4: no node without a talent). */
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
-export async function getTalentTree(specId: number, locale = "fr_FR", region = "eu", _v = 3): Promise<TalentTree | null> {
+export async function getTalentTree(specId: number, locale = "fr_FR", region = "eu", _v = 4): Promise<TalentTree | null> {
   "use cache: remote";
   try {
     const index = await staticGet<{ spec_talent_trees?: { key?: { href?: string } }[] }>("talent-tree/index", locale, region);

@@ -11,7 +11,7 @@ import { popularGear, popularTalents, type RankedPlayer } from "@/games/wow/buil
 import { LoadoutSection } from "@/games/wow/components/loadout-section";
 import { TopBuildView } from "@/games/wow/components/top-build-view";
 import { getRaidSpecBuild, getZoneTops } from "@/games/wow/raid-builds";
-import { distinctPlayers, realmSlug } from "@/games/wow/raid-sample";
+import { defaultZone, distinctPlayers, realmSlug } from "@/games/wow/raid-sample";
 import { IconImg } from "@/games/wow/components/icon-img";
 import { blizzardLocale } from "@/games/wow/blizzard-locale";
 import { WCL, getClasses, getSpecConsumables, getZones, hasWclKey, zoneHasRankings, type WclClass, type WclZone } from "@/games/wow/wcl";
@@ -163,7 +163,7 @@ async function Builder({ searchParams }: { searchParams: SP }) {
   if (zones.length === 0) return <EmptyState>{t("buildsNone")}</EmptyState>;
   const cls = classes.find((c) => c.slug === one(sp.classe)) ?? null;
   const spec = cls?.specs.find((s) => s.slug === one(sp.spec)) ?? cls?.specs[0] ?? null;
-  const zone = zones.find((z) => String(z.id) === one(sp.zone)) ?? zones[0];
+  const zone = zones.find((z) => String(z.id) === one(sp.zone)) ?? defaultZone(zones) ?? zones[0];
   const href = (o: Record<string, string>) => `/wow/guides/builds?${new URLSearchParams({ ...(cls ? { classe: cls.slug } : {}), ...(spec ? { spec: spec.slug } : {}), zone: String(zone.id), ...o })}`;
   return (
     <div className="space-y-6">

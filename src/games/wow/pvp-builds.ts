@@ -285,15 +285,18 @@ export async function getPvpSpecBuild(bracket: PvpBracketId, cls: string, spec: 
  */
 export async function readSpecBuild(t: string, who: { name: string; realmSlug: string; region?: string }[], cls: string, spec: string, region = "eu"): Promise<{ players: number; stats: Record<Lang, BuildStats>; complete: boolean }> {
     if (who.length < 3) throw new Error(`no players for ${spec} ${cls}`);
-    const read = await pool(who, 10, async (w) => {
+    // Many good players are found in another spec than the one looked for: read on until the sample is full, and no further.
+    const readOne = async (w: (typeof who)[number]) => {
       const at = w.region ?? region;
       const base = `https://${at}.api.blizzard.com/profile/wow/character/${encodeURIComponent(w.realmSlug)}/${encodeURIComponent(w.name.toLowerCase())}`;
       const [equipment, specs, summary, statistics] = await Promise.all([bget<unknown>(`${base}/equipment?namespace=profile-${at}`, t), bget<unknown>(`${base}/specializations?namespace=profile-${at}`, t), bget<Obj>(`${base}?namespace=profile-${at}&locale=en_GB`, t), bget<unknown>(`${base}/statistics?namespace=profile-${at}`, t)]);
       const loadout = toLoadout(specs);
       const same = loadout?.specName?.toLowerCase() === spec.toLowerCase() && String(obj(summary?.character_class)?.name ?? cls).toLowerCase() === cls.toLowerCase();
       return equipment && loadout && same ? { w, equipment, loadout, race: loc(obj(summary?.race)?.name, "en"), secondary: toSecondary(statistics) } : null;
-    });
-    const ok = read.flatMap((x) => (x ? [x] : [])).slice(0, PVP_BUILD_SAMPLE);
+    };
+    const ok: NonNullable<Awaited<ReturnType<typeof readOne>>>[] = [];
+    for (let i = 0; i < who.length && ok.length < PVP_BUILD_SAMPLE; i += 10) ok.push(...(await Promise.all(who.slice(i, i + 10).map(readOne))).flatMap((x) => (x ? [x] : [])));
+    ok.splice(PVP_BUILD_SAMPLE);
     if (ok.length < 3) throw new Error(`too few readable ${spec} ${cls} players`);
     const specId = ok.find((x) => x.loadout.specId)?.loadout.specId;
     const layoutRaw = specId ? await getLayout(specId) : null;

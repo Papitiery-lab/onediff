@@ -13,4 +13,7 @@ describe("toNodes", () => {
     const [n] = toNodes([{ id: 1, display_row: 1, display_col: 1, ranks: [{ rank: 1, tooltip: tip(5, "A") }, { rank: 2, tooltip: tip(5, "A") }] }]);
     expect(n).toMatchObject({ choice: false, names: ["A"], max: 2 });
   });
+  it("leaves out a node without any talent", () => {
+    expect(toNodes([{ id: 1, display_row: 1, display_col: 9, node_type: { type: "CHOICE" }, ranks: [{ rank: 1 }] }])).toEqual([]);
+  });
 });
