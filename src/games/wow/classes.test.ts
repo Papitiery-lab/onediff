@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CLASSES, CLASS_SPECS, classFromSlug, classSlug, buildHref } from "./classes";
+import { CLASSES, CLASS_SPECS, classFromSlug, classSlug, buildHref, raidHref } from "./classes";
 import { SPEC_ICON_FILES } from "./spec-icons";
 
 describe("classes", () => {
@@ -15,6 +15,7 @@ describe("classes", () => {
     expect(classFromSlug("death-knight")).toBe("Death Knight");
     expect(classFromSlug("nope")).toBeNull();
     expect(buildHref("Hunter", "Beast Mastery")).toBe("/wow/mythique-plus/builds?classe=Hunter&spec=Beast+Mastery");
+    expect(raidHref("Death Knight", "Beast Mastery")).toBe("/wow/guides/builds?classe=DeathKnight&spec=BeastMastery");
   });
 });
 

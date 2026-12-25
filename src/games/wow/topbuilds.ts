@@ -4,6 +4,8 @@
  * `gear` and `talents` fields could not be checked from the cloud, so the reader is tolerant and skips what it does not know.
  */
 
+import { averageSecondary, type SecondaryAvg, type SecondaryStat } from "./secondary";
+
 type Obj = Record<string, unknown>;
 const num = (v: unknown): number | null => (typeof v === "number" && Number.isFinite(v) ? v : null);
 const str = (v: unknown): string | null => (typeof v === "string" && v ? v : null);
@@ -31,6 +33,8 @@ export type TopBuild = {
   items: Record<string, BuildItem>;
   /** PvP talents of the active loadout (Blizzard only). */
   pvp?: Info[];
+  /** Crit, haste, mastery and versatility as worn (Blizzard only). */
+  secondary?: SecondaryStat[] | null;
 };
 
 /** Raider.io's slot keys, in display order. Rings and trinkets are counted together (see SLOT_GROUP). */
@@ -120,6 +124,8 @@ export type BuildStats = {
   items: { slot: string; items: Share<{ id: number; name: string; ilvl: number; icon: string | null; set?: string | null; craft?: boolean; embellished?: boolean }>[] }[];
   /** The most picked PvP talents (Blizzard sources only). */
   pvp?: Share<{ id: number; name: string; icon: string | null }>[];
+  /** The secondary stats, the most stacked first (Blizzard sources only). */
+  secondary?: SecondaryAvg[];
   /** The most played races. */
   races: Share<{ name: string }>[];
   /** Every talent node picked by at least one player, with how many took each choice. */
@@ -144,10 +150,15 @@ export function buildStats(players: TopBuild[], limits = { codes: 3, talents: 30
   const races = new Map<string, { name: string; count: number }>();
   const tree = new Map<number, { id: number; x: number; y: number; sub: number; kind?: "class" | "spec" | "hero"; entries: (TalentEntry & { count: number })[]; count: number }>();
   for (const p of players) {
+    // A talent with several ranks can be listed once per point: the player still counts once (shares went up to 300 %).
+    const seenNode = new Set<number>();
+    const seenEntry = new Set<string>();
     for (const pk of p.nodes ?? []) {
       const cur = tree.get(pk.id) ?? { id: pk.id, x: pk.x, y: pk.y, sub: pk.sub, kind: pk.kind, entries: pk.entries.map((e) => ({ ...e, count: 0 })), count: 0 };
-      cur.count += 1;
-      if (cur.entries[pk.entry]) cur.entries[pk.entry].count += 1;
+      if (!seenNode.has(pk.id)) cur.count += 1;
+      if (cur.entries[pk.entry] && !seenEntry.has(`${pk.id}:${pk.entry}`)) cur.entries[pk.entry].count += 1;
+      seenNode.add(pk.id);
+      seenEntry.add(`${pk.id}:${pk.entry}`);
       tree.set(pk.id, cur);
     }
     for (const x of p.pvp ?? []) pvp.set(String(x.id), { id: x.id, name: x.name, icon: x.icon, count: (pvp.get(String(x.id))?.count ?? 0) + 1 });
@@ -186,6 +197,7 @@ export function buildStats(players: TopBuild[], limits = { codes: 3, talents: 30
     const i = (BUILD_SLOTS as readonly string[]).findIndex((x) => group(x) === s);
     return i < 0 ? 99 : i;
   };
+  const secondary = averageSecondary(players.flatMap((p) => (p.secondary ? [p.secondary] : [])));
   const ilvls = players.flatMap((p) => (p.ilvl ? [p.ilvl] : []));
   return {
     players: n,
@@ -197,6 +209,7 @@ export function buildStats(players: TopBuild[], limits = { codes: 3, talents: 30
     gems: rank(gems, n, limits.gems),
     races: rank(races, n, 5),
     ...(pvp.size ? { pvp: rank(pvp, n, 12) } : {}),
+    ...(secondary.length ? { secondary } : {}),
     tree: [...tree.values()].map((t) => ({ ...t, share: n ? t.count / n : 0, entries: t.entries.map((e) => ({ ...e, share: n ? e.count / n : 0 })) })),
   };
 }

@@ -3,6 +3,7 @@ import { cacheLife } from "next/cache";
 import { toTopBuild, type BuildStats, type TopBuild } from "./topbuilds";
 import { readSpecBuild } from "./pvp-builds";
 import { token } from "./blizzard";
+import { startedSeasons } from "./season";
 
 // Raider.io public API (https://raider.io/api): no key, about 300 requests a minute per IP, credit Raider.io with a link.
 // Retail only. Every call is cached so a page view rarely reaches Raider.io.
@@ -98,9 +99,10 @@ export function toCharacter(raw: Obj, currentSeason: string | null = null): Char
 }
 
 /** "missing" when Raider.io has never seen the character; null when it can't be reached. */
-export async function getCharacter(region: string, realm: string, name: string, locale = "fr"): Promise<Character | "missing" | null> {
+export async function getCharacter(region: string, realm: string, name: string): Promise<Character | "missing" | null> {
   "use cache";
-  const base = { region, realm, name, locale };
+  // No `locale` here: Raider.io refuses it on profiles (400), which read as "character not found" for everyone.
+  const base = { region, realm, name };
   const fields = (seasons: string) => `gear,guild,mythic_plus_scores_by_season:${seasons},mythic_plus_ranks,mythic_plus_best_runs,mythic_plus_recent_runs,raid_progression`;
   const season = await getSeason();
   const slugs = season?.all.map((x) => x.slug).join(":") ?? "";
@@ -198,13 +200,14 @@ export async function getSeason(): Promise<Season | null> {
       const res = await wfetch(`${RAIDERIO}/api/v1/mythic-plus/static-data?expansion_id=${expansion}`, { headers: { "User-Agent": USER_AGENT, Accept: "application/json" } });
       if (!res.ok) continue;
       const j = (await res.json()) as { seasons?: Obj[] };
-      const s = (j.seasons ?? []).find((x) => x.is_main_season) ?? (j.seasons ?? [])[0];
+      const started = startedSeasons(j.seasons ?? [], Date.now());
+      const s = started[0];
       if (!s) continue;
       cacheLife("hours");
       return {
         slug: str(s.slug) ?? "",
         name: str(s.name) ?? "",
-        all: (j.seasons ?? []).flatMap((x) => (str(x.slug) ? [{ slug: str(x.slug)!, name: str(x.name) ?? "" }] : [])),
+        all: started.flatMap((x) => (str(x.slug) ? [{ slug: str(x.slug)!, name: str(x.name) ?? "" }] : [])),
         dungeons: ((s.dungeons as Obj[]) ?? []).map((d) => ({ slug: str(d.slug) ?? "", name: str(d.name) ?? "", short: str(d.short_name) ?? "", timerMs: (num(d.keystone_timer_seconds) ?? 0) * 1000, icon: str(d.icon_url), image: str(d.background_image_url) })).filter((d) => d.slug),
       };
     }

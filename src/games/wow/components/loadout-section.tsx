@@ -4,9 +4,6 @@ import { popularLoadout } from "@/games/wow/loadout";
 
 export type Who = { region: string; realmSlug: string; name: string };
 
-/** WCL gives a realm name ("Hyjal", "Les Sentinelles"): the slug the profile API wants is the same text, lower case, dashed, without accents or quotes. */
-export const realmSlug = (name: string) => name.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-
 const SLOT_KEY: Record<string, string> = { HEAD: "head", NECK: "neck", SHOULDER: "shoulder", BACK: "back", CHEST: "chest", WRIST: "wrist", HANDS: "hands", WAIST: "waist", LEGS: "legs", FEET: "feet", FINGER_1: "rings", MAIN_HAND: "mainHand", OFF_HAND: "offHand" };
 
 /**

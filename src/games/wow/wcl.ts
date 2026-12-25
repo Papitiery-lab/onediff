@@ -156,7 +156,7 @@ export async function getSpecConsumables(encounter: number, className: string, s
     const players: PlayerAuras[] = [];
     for (const ref of refs) {
       const r = await gql<{ reportData: { report: unknown } }>(
-        `{ reportData { report(code: "${ref.code}") { masterData { actors(type: "Player") { id name } } events(dataType: CombatantInfo, fightIDs: [${ref.fight}], limit: 60) { data } } } }`,
+        `{ reportData { report(code: "${ref.code}") { masterData { actors(type: "Player") { id name } } events(dataType: CombatantInfo, fightIDs: [${ref.fight}], limit: 100) { data } } } }`,
       ).catch(() => null);
       const mine = toPlayerAuras(r?.reportData.report).find((p) => p.name === ref.name);
       if (mine) players.push(mine);

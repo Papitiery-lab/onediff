@@ -1,3 +1,5 @@
+import { cleanGameText } from "./game-text";
+import { ratingOf } from "./secondary";
 import { getDb } from "@/core/db";
 import { saveSnapshot } from "@/core/db/gate";
 import { wfetch } from "@/games/wow/http";
@@ -406,7 +408,7 @@ async function loadArmory(region: string, path: string, namespace: string, local
   const [eq, media, st, sp] = await Promise.all([
     get<{ equipped_items?: { slot?: Named; item?: { id?: number }; name?: string; quality?: Named; level?: { value?: number }; enchantments?: { display_string?: string }[]; sockets?: unknown[]; set?: { item_set?: { id?: number; name?: string }; items?: { is_equipped?: boolean }[]; effects?: { display_string?: string; required_count?: number; is_active?: boolean }[] } }[] }>("equipment"),
     get<{ assets?: { key?: string; value?: string }[] }>("character-media"),
-    get<{ strength?: { effective?: number }; agility?: { effective?: number }; intellect?: { effective?: number }; stamina?: { effective?: number }; melee_crit?: { rating?: number; value?: number }; spell_crit?: { rating?: number; value?: number }; melee_haste?: { rating?: number; value?: number }; mastery?: { rating?: number; value?: number }; versatility?: number; versatility_damage_done_bonus?: number; health?: number }>("statistics"),
+    get<{ strength?: { effective?: number }; agility?: { effective?: number }; intellect?: { effective?: number }; stamina?: { effective?: number }; melee_crit?: { rating?: number; rating_normalized?: number; value?: number }; spell_crit?: { rating?: number; rating_normalized?: number; value?: number }; melee_haste?: { rating?: number; rating_normalized?: number; value?: number }; mastery?: { rating?: number; rating_normalized?: number; value?: number }; versatility?: number; versatility_damage_done_bonus?: number; health?: number }>("statistics"),
     get<{ specializations?: { specialization?: Named & { id?: number }; loadouts?: { is_active?: boolean; selected_class_talents?: { tooltip?: { talent?: { id?: number; name?: string }; spell_tooltip?: { spell?: { name?: string } } }; rank?: number }[]; selected_spec_talents?: { tooltip?: { talent?: { id?: number; name?: string }; spell_tooltip?: { spell?: { name?: string } } }; rank?: number }[] }[] }[]; active_specialization?: Named }>("specializations"),
   ]);
   if (!eq && !media && !st && !sp) {
@@ -426,7 +428,7 @@ async function loadArmory(region: string, path: string, namespace: string, local
         quality: i.quality?.type ?? info?.quality ?? "COMMON",
         level: i.level?.value ?? info?.level ?? null,
         icon: info?.icon ?? null,
-        enchant: i.enchantments?.[0]?.display_string ?? null,
+        enchant: cleanGameText(i.enchantments?.[0]?.display_string ?? "") || null,
         gems: i.sockets?.length ?? 0,
       };
     }),
@@ -449,9 +451,9 @@ async function loadArmory(region: string, path: string, namespace: string, local
   const main = st && Math.max(st.strength?.effective ?? 0, st.agility?.effective ?? 0, st.intellect?.effective ?? 0);
   push("main", main || undefined);
   push("stamina", st?.stamina?.effective);
-  push("crit", st?.spell_crit?.rating || st?.melee_crit?.rating, st?.spell_crit?.value || st?.melee_crit?.value);
-  push("haste", st?.melee_haste?.rating, st?.melee_haste?.value);
-  push("mastery", st?.mastery?.rating, st?.mastery?.value);
+  push("crit", ratingOf(st?.spell_crit) || ratingOf(st?.melee_crit), st?.spell_crit?.value || st?.melee_crit?.value);
+  push("haste", ratingOf(st?.melee_haste), st?.melee_haste?.value);
+  push("mastery", ratingOf(st?.mastery), st?.mastery?.value);
   push("versatility", st?.versatility, st?.versatility_damage_done_bonus);
   const active = sp?.active_specialization?.name;
   const specs = (sp?.specializations ?? []).map((s): ArmoryTalents => {
@@ -478,21 +480,22 @@ export type TalentNode = { id: number; row: number; col: number; choice: boolean
 export type TalentTree = { classNodes: TalentNode[]; specNodes: TalentNode[] };
 
 type RawTip = { talent?: { id?: number; name?: string }; spell_tooltip?: { spell?: { id?: number; name?: string }; description?: string } };
-type RawNode = { id?: number; display_row?: number; display_col?: number; node_type?: { type?: string }; unlocks?: number[]; ranks?: { rank?: number; tooltip?: RawTip }[] };
-const toNodes = (v: RawNode[] | undefined): TalentNode[] =>
+type RawNode = { id?: number; display_row?: number; display_col?: number; node_type?: { type?: string }; unlocks?: number[]; ranks?: { rank?: number; tooltip?: RawTip; choice_of_tooltips?: RawTip[] }[] };
+/** A node where the player picks one talent out of two gives them in `choice_of_tooltips`, not `tooltip`: unread, it was an empty square. Exported for tests. */
+export const toNodes = (v: RawNode[] | undefined): TalentNode[] =>
   (v ?? []).flatMap((n) => {
     if (!n.id || n.display_row == null || n.display_col == null) return [];
-    const talents: TalentChoice[] = (n.ranks ?? []).flatMap((r) =>
-      r.tooltip?.talent?.id ? [{ id: r.tooltip.talent.id, name: r.tooltip.talent.name ?? r.tooltip.spell_tooltip?.spell?.name ?? "", desc: r.tooltip.spell_tooltip?.description ?? "", spellId: r.tooltip.spell_tooltip?.spell?.id ?? null, icon: null }] : [],
-    );
+    const talents: TalentChoice[] = (n.ranks ?? [])
+      .flatMap((r) => [...(r.tooltip ? [r.tooltip] : []), ...(r.choice_of_tooltips ?? [])])
+      .flatMap((tip) => (tip.talent?.id ? [{ id: tip.talent.id, name: tip.talent.name ?? tip.spell_tooltip?.spell?.name ?? "", desc: tip.spell_tooltip?.description ?? "", spellId: tip.spell_tooltip?.spell?.id ?? null, icon: null }] : []));
     const uniq = talents.filter((x, i) => talents.findIndex((y) => y.id === x.id) === i);
     return [{ id: n.id, row: n.display_row, col: n.display_col, choice: n.node_type?.type === "CHOICE" || uniq.length > 1, names: uniq.map((x) => x.name), talentIds: uniq.map((x) => x.id), max: Math.max(1, ...(n.ranks ?? []).map((r) => r.rank ?? 1)), unlocks: n.unlocks ?? [], icon: null, talents: uniq }];
   });
 
 /** The talent tree of one specialization (class tree and spec tree with node positions), from the game data. Cached for days. */
-/** `_v`: cache version, bumped when the shape of the result changes (2: hero nodes out of the spec tree). */
+/** `_v`: cache version, bumped when the shape of the result changes (2: hero nodes out of the spec tree, 3: talents of the choice nodes). */
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
-export async function getTalentTree(specId: number, locale = "fr_FR", region = "eu", _v = 2): Promise<TalentTree | null> {
+export async function getTalentTree(specId: number, locale = "fr_FR", region = "eu", _v = 3): Promise<TalentTree | null> {
   "use cache: remote";
   try {
     const index = await staticGet<{ spec_talent_trees?: { key?: { href?: string } }[] }>("talent-tree/index", locale, region);
@@ -895,7 +898,7 @@ export async function getPlayerLoadout(region: string, realmSlug: string, name: 
   const l = active?.loadouts?.find((x) => x.is_active) ?? active?.loadouts?.[0];
   cacheLife("hours");
   return {
-    gear: eq.equipped_items.map((i) => ({ slot: i.slot?.type ?? "", enchant: i.enchantments?.[0]?.display_string ?? null, gems: (i.sockets ?? []).flatMap((s) => (s.item?.name ? [s.item.name] : [])) })),
+    gear: eq.equipped_items.map((i) => ({ slot: i.slot?.type ?? "", enchant: cleanGameText(i.enchantments?.[0]?.display_string ?? "") || null, gems: (i.sockets ?? []).flatMap((s) => (s.item?.name ? [s.item.name] : [])) })),
     talents: [...(l?.selected_class_talents ?? []), ...(l?.selected_spec_talents ?? [])].flatMap((x) => (x.tooltip?.talent?.id && x.tooltip.talent.name ? [{ id: x.tooltip.talent.id, name: x.tooltip.talent.name }] : [])),
   };
 }
