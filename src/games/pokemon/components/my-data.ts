@@ -40,10 +40,6 @@ export type Battle = {
   training?: boolean;
   /** For a training battle: what the log says went well and what to work on (counts, written out on the page). */
   review?: Review;
-  /** Season it counts for (the calendar month "2026-12" when absent). */
-  season?: string;
-  /** Entered in one tap as a ranked game (see QuickResults). */
-  ranked?: boolean;
   /** Read from a pasted log or replay (Pokémon Showdown) instead of being played here or typed by hand. */
   imported?: boolean;
 };

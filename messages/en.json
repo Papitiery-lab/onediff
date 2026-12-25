@@ -3647,17 +3647,6 @@
     "ideasHint": "From ranked and tournament teams: the more a Pokémon is seen with yours, the higher it ranks."
   },
   "PokemonPlayer": {
-    "quickTitle": "Log a game in one tap",
-    "quickHint": "Pick your team, then tap Win or Loss. Current season: {season}.",
-    "quickNoTeam": "Save a team first to log your games with it.",
-    "quickBuild": "Open the builder",
-    "quickTeam": "Team played",
-    "quickWin": "Win",
-    "quickLoss": "Loss",
-    "noTeam": "No team",
-    "quickThisSeason": "This season",
-    "quickOverall": "Overall",
-    "quickBySeason": "Season by season",
     "games": "Battles",
     "winRate": "Win rate",
     "last10": "Last 10",

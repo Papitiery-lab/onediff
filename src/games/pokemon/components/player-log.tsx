@@ -13,7 +13,6 @@ import { MonSprite } from "./marks";
 import { reviewPoints, type Review } from "../arena/review";
 import { recurringTips } from "../arena/import-log";
 import { ImportBattle } from "./import-battle";
-import { QuickResults } from "./quick-results";
 import { LimitlessResults } from "./limitless-results";
 import { MODE_PICKS, newId, useBattles, useTeams, type Battle, type Mode } from "./my-data";
 
@@ -99,8 +98,6 @@ export function PlayerLog({ refTeams = [] }: { refTeams?: { name: string; specie
 
   return (
     <div className="space-y-8">
-      <QuickResults teams={teams} battles={battles} onAdd={(b) => updateBattles((cur) => [b, ...cur])} />
-
       <section className="grid gap-3 sm:grid-cols-4">
         {[
           [t("games"), String(shown.length)],
