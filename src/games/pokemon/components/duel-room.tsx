@@ -11,7 +11,7 @@ import { reviewBattle } from "../arena/review";
 import type { DuelView } from "../arena/duel";
 import type { FromEngine, ToEngine } from "../arena/types";
 import { CopyButton } from "@/components/common/copy-button";
-import { MODE_PICKS, duelTeamOf, newId, rememberDuelTeam, useBattles, type Mode } from "./my-data";
+import { MODE_PICKS, newId, useBattles, type Mode } from "./my-data";
 import { TeamPicker, type ArenaTeam } from "./team-picker";
 import { BattleStage, baseId, complete, EndPanel, useArenaTeams, type BattleRecord, type Transport } from "./team-battle";
 
@@ -148,7 +148,6 @@ function Join({ lobby, references, onJoined }: { lobby: Lobby; references: Arena
           if (!my) return;
           setBusy(true);
           const team = await complete(my.sets);
-          rememberDuelTeam(lobby.id, my.id);
           const r = await post(lobby.id, { action: "join", team, title: my.title });
           if (!r.ok) toast(r.error === "taken" ? t("duel.full") : t("duel.error"));
           onJoined();
@@ -230,7 +229,7 @@ function Duel({ lobby }: { lobby: Lobby }) {
         at: new Date().toISOString(),
         mode: lobby.mode,
         win: r.snap.winner === "p1",
-        teamId: duelTeamOf(lobby.id),
+        teamId: "",
         picks: r.snap.sides[0].mons.map((m) => baseId(m.species)),
         lead: r.lead.map(baseId),
         opp: r.snap.sides[1].mons.filter((m) => m.seen).map((m) => baseId(m.species)),
@@ -238,7 +237,6 @@ function Duel({ lobby }: { lobby: Lobby }) {
         oppName: `${foeName}${foeTitle ? ` · ${foeTitle}` : ""}`.slice(0, 60),
         timeline: [...r.log.filter((e) => e.kind === "ko" || e.kind === "end").map((e) => e.text), t("turns", { n: r.snap.turn })].slice(0, 60),
         lesson: "",
-        duel: true,
         review: reviewBattle(r.lines, { brought: r.snap.sides[0].mons.length, hadMegaStone: r.snap.sides[0].mons.some((m) => !!ITEMS[m.item]?.mega) }),
       },
       ...cur,

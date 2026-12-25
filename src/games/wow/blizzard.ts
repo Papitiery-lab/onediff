@@ -148,7 +148,7 @@ export async function getCurrentExpansion(locale = "fr_FR"): Promise<Expansion |
 
 export type LootItem = { id: number; name: string };
 export type Ability = { title: string; text: string };
-export type Boss = { id: number; name: string; items: LootItem[]; description: string; abilities: Ability[]; /** Picture of the boss from Blizzard's creature media (the journal's first creature). Absent when the journal gives none. */ image?: string | null };
+export type Boss = { id: number; name: string; items: LootItem[]; description: string; abilities: Ability[] };
 export type InstanceLoot = { id: number; name: string; bosses: Boss[] };
 
 /** One dungeon or raid: its bosses and the items each one drops, from the journal. */
@@ -160,16 +160,13 @@ export async function getInstanceLoot(id: number, locale = "fr_FR"): Promise<Ins
     const bosses = await Promise.all(
       (inst.encounters ?? []).flatMap((e) => (e.id ? [e.id] : [])).map(async (eid): Promise<Boss | null> => {
         type Section = { title?: string; body_text?: string; sections?: Section[] };
-        const e = await staticGet<{ id: number; name?: string; description?: string; items?: { item?: Ref }[]; sections?: Section[]; creatures?: { creature_display?: { id?: number } }[] }>(`journal-encounter/${eid}`, locale);
+        const e = await staticGet<{ id: number; name?: string; description?: string; items?: { item?: Ref }[]; sections?: Section[] }>(`journal-encounter/${eid}`, locale);
         if (!e) return null;
-        // Only the creature display the journal itself names for this boss: no guess when it names none or the media is unreadable.
-        const display = e.creatures?.find((c) => c.creature_display?.id)?.creature_display?.id;
-        const image = display ? ((await staticGet<{ assets?: { key?: string; value?: string }[] }>(`media/creature-display/${display}`, "en_US").catch(() => null))?.assets?.find((a) => a.key === "zoom")?.value ?? null) : null;
         const seen = new Set<number>();
         const items = (e.items ?? []).flatMap((i) => (i.item?.id && i.item.name && !seen.has(i.item.id) ? (seen.add(i.item.id), [{ id: i.item.id, name: i.item.name }]) : []));
         // The journal's ability sections (title and text, nested ones flattened): what the boss does, which is the base of any strategy.
         const flat = (v: Section[] | undefined): Ability[] => (v ?? []).flatMap((x) => [...(x.title && x.body_text ? [{ title: x.title, text: x.body_text }] : []), ...flat(x.sections)]);
-        return { id: e.id, name: e.name ?? "", items, description: e.description ?? "", abilities: flat(e.sections).slice(0, 12), image };
+        return { id: e.id, name: e.name ?? "", items, description: e.description ?? "", abilities: flat(e.sections).slice(0, 12) };
       }),
     );
     cacheLife("days");

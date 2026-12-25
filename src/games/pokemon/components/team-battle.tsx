@@ -14,7 +14,7 @@ import { reviewBattle } from "../arena/review";
 import { ARENA_VERSION, type ArenaRequest, type FromEngine, type MonView, type Snapshot, type ToEngine } from "../arena/types";
 import { fetchPreset } from "./hooks";
 import { ItemIcon, MonSprite, TypeBadgeView } from "./marks";
-import { MODE_PICKS, newId, rememberDuelTeam, useBattles, useTeams, type Mode } from "./my-data";
+import { MODE_PICKS, newId, useBattles, useTeams, type Mode } from "./my-data";
 import { TeamPicker, useNamedTeams, type ArenaTeam, type NamedTeam } from "./team-picker";
 import { TeamSheet } from "./team-sheet";
 
@@ -578,7 +578,6 @@ function Setup(p: {
       const res = await fetch("/api/pokemon/duel", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ mode: p.mode, team, title: p.my.title }) });
       const data = (await res.json()) as { id?: string };
       if (!res.ok || !data.id) throw new Error();
-      rememberDuelTeam(data.id, p.my.id);
       router.push(`/pokemon-champions/combat/duel/${data.id}`);
     } catch {
       toast(t("duel.error"));
@@ -613,17 +612,7 @@ function Setup(p: {
 
       <div className="space-y-2">
         <h2 className="text-lg font-bold">{t("step2")}</h2>
-        {/* Same catalogue as the step above: shown folded, with the current choice, so the page stays short on a phone. */}
-        <details className="group rounded-xl border border-border bg-card">
-          <summary className="flex min-h-12 cursor-pointer items-center justify-between gap-3 px-4 py-2 text-sm">
-            <span className="min-w-0 truncate font-semibold">{p.oppId === "random" ? t("randomTeam") : (p.references.find((x) => x.id === p.oppId)?.title ?? t("randomTeam"))}</span>
-            <span className="shrink-0 font-semibold text-brand-text group-open:hidden">{t("changeOpp")}</span>
-            <span className="hidden shrink-0 font-semibold text-brand-text group-open:inline">{t("hideOpp")}</span>
-          </summary>
-          <div className="border-t border-border p-3">
-            <TeamPicker teams={p.references} value={p.oppId} onChange={p.setOppId} random />
-          </div>
-        </details>
+        <TeamPicker teams={p.references} value={p.oppId} onChange={p.setOppId} random />
       </div>
 
     </section>

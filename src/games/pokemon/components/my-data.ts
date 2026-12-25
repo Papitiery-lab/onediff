@@ -38,8 +38,6 @@ export type Battle = {
   lesson: string;
   /** Played on 1DIFF against the site's scripted opponent (team battle page), not in the game. */
   training?: boolean;
-  /** Played against another 1DIFF player (invitation link), not against the site or in the game. */
-  duel?: boolean;
   /** For a training battle: what the log says went well and what to work on (counts, written out on the page). */
   review?: Review;
   /** Season it counts for (the calendar month "2026-12" when absent). */
@@ -186,18 +184,3 @@ export const setsFromSpecies = (ids: string[]): SetData[] =>
     const sp = speciesById(id);
     return sp ? [{ species: id, item: "", ability: sp.abilities[0] ?? "", nature: "", moves: [], points: emptyPoints() }] : [];
   });
-
-/** The saved team chosen for a duel, kept for the tab until the result is logged (the host picks on one page, the duel is played on another). */
-const duelTeamKey = (lobbyId: string) => `1diff:pokemon:duel-team:${lobbyId}`;
-export function rememberDuelTeam(lobbyId: string, arenaTeamId: string) {
-  try {
-    sessionStorage.setItem(duelTeamKey(lobbyId), arenaTeamId.startsWith("saved:") ? arenaTeamId.slice(6) : "");
-  } catch {}
-}
-export function duelTeamOf(lobbyId: string): string {
-  try {
-    return sessionStorage.getItem(duelTeamKey(lobbyId)) ?? "";
-  } catch {
-    return "";
-  }
-}

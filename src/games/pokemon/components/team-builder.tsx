@@ -404,55 +404,6 @@ export function TeamBuilder({ initialAdd, initialTeam, partners, popular }: { in
         </section>
       )}
 
-      <section id="mes-equipes" className="scroll-mt-28 space-y-4 rounded-xl border border-border bg-card p-5">
-        <h2 className="text-xl font-bold">{t("myTeams")}</h2>
-        <div className="flex flex-wrap items-center gap-2">
-          <input value={name} onChange={(e) => setName(e.target.value)} maxLength={50} placeholder={t("teamName")} aria-label={t("teamName")} className="h-10 min-w-0 flex-1 rounded-lg border border-border bg-background px-3 text-sm sm:max-w-xs" />
-          <button
-            type="button"
-            disabled={team.length === 0}
-            className="btn-press h-10 rounded-lg bg-brand px-4 text-sm font-semibold text-on-brand disabled:opacity-50"
-            onClick={() => {
-              const label = name.trim() || t("defaultName", { n: teams.length + 1 });
-              const keep = editId && teams.some((x) => x.id === editId);
-              updateTeams((cur) => (keep ? cur.map((x) => (x.id === editId ? { ...x, name: label, sets: team, code, at: new Date().toISOString() } : x)) : [{ id: newId(), name: label, sets: team, code, source: "builder", at: new Date().toISOString() }, ...cur]));
-              if (!keep) setEditId("");
-              setName(label);
-              toast(keep ? t("updated") : t("saved"));
-            }}
-          >
-            {editId && teams.some((x) => x.id === editId) ? t("update") : t("save")}
-          </button>
-          {editId && teams.some((x) => x.id === editId) && (
-            <button type="button" className="h-10 rounded-lg border border-border px-4 text-sm font-medium hover:bg-muted" onClick={() => { setEditId(""); toast(t("savedAsNew")); }}>{t("saveAsNew")}</button>
-          )}
-        </div>
-        {teams.length === 0 ? (
-          <p className="text-sm text-muted-foreground">{t("noSaved")}</p>
-        ) : (
-          <ul className="space-y-2">
-            {teams.map((tm) => (
-              <li key={tm.id} className={cn("flex flex-wrap items-center gap-x-3 gap-y-2 rounded-lg border px-3 py-2", tm.id === editId ? "border-info" : "border-border")}>
-                <span className="min-w-0 basis-40 flex-1">
-                  <span className="block truncate text-sm font-semibold">{tm.name}</span>
-                  {tm.code && <span className="font-mono text-xs text-muted-foreground">{tm.code}</span>}
-                </span>
-                <span className="flex">
-                  {tm.sets.map((s) => {
-                    const spc = speciesById(s.species);
-                    return spc ? <MonSprite key={s.species} species={spc} size={32} /> : null;
-                  })}
-                </span>
-                <button type="button" className="rounded-md border border-border px-2.5 py-1 text-xs font-medium hover:bg-muted" onClick={() => { setTeam(tm.sets); setCode(tm.code); setSel(0); setEditId(tm.id); setName(tm.name); toast(t("loaded")); }}>{t("load")}</button>
-                <button type="button" aria-label={t("delete")} className="rounded-md p-1 text-muted-foreground hover:bg-muted hover:text-danger" onClick={() => { updateTeams((cur) => cur.filter((x) => x.id !== tm.id)); if (editId === tm.id) setEditId(""); toast(t("deleted")); }}>
-                  <Trash2 className="size-4" aria-hidden />
-                </button>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
-
       <section className="grid gap-4 md:grid-cols-2">
         <div className="space-y-2 rounded-xl border border-border bg-card p-5">
           <div className="flex items-center justify-between gap-2">
@@ -506,6 +457,54 @@ export function TeamBuilder({ initialAdd, initialTeam, partners, popular }: { in
         </div>
       </section>
 
+      <section id="mes-equipes" className="scroll-mt-28 space-y-4 rounded-xl border border-border bg-card p-5">
+        <h2 className="text-xl font-bold">{t("myTeams")}</h2>
+        <div className="flex flex-wrap items-center gap-2">
+          <input value={name} onChange={(e) => setName(e.target.value)} maxLength={50} placeholder={t("teamName")} aria-label={t("teamName")} className="h-10 min-w-0 flex-1 rounded-lg border border-border bg-background px-3 text-sm sm:max-w-xs" />
+          <button
+            type="button"
+            disabled={team.length === 0}
+            className="btn-press h-10 rounded-lg bg-brand px-4 text-sm font-semibold text-on-brand disabled:opacity-50"
+            onClick={() => {
+              const label = name.trim() || t("defaultName", { n: teams.length + 1 });
+              const keep = editId && teams.some((x) => x.id === editId);
+              updateTeams((cur) => (keep ? cur.map((x) => (x.id === editId ? { ...x, name: label, sets: team, code, at: new Date().toISOString() } : x)) : [{ id: newId(), name: label, sets: team, code, source: "builder", at: new Date().toISOString() }, ...cur]));
+              if (!keep) setEditId("");
+              setName(label);
+              toast(keep ? t("updated") : t("saved"));
+            }}
+          >
+            {editId && teams.some((x) => x.id === editId) ? t("update") : t("save")}
+          </button>
+          {editId && teams.some((x) => x.id === editId) && (
+            <button type="button" className="h-10 rounded-lg border border-border px-4 text-sm font-medium hover:bg-muted" onClick={() => { setEditId(""); toast(t("savedAsNew")); }}>{t("saveAsNew")}</button>
+          )}
+        </div>
+        {teams.length === 0 ? (
+          <p className="text-sm text-muted-foreground">{t("noSaved")}</p>
+        ) : (
+          <ul className="space-y-2">
+            {teams.map((tm) => (
+              <li key={tm.id} className={cn("flex flex-wrap items-center gap-x-3 gap-y-2 rounded-lg border px-3 py-2", tm.id === editId ? "border-info" : "border-border")}>
+                <span className="min-w-0 basis-40 flex-1">
+                  <span className="block truncate text-sm font-semibold">{tm.name}</span>
+                  {tm.code && <span className="font-mono text-xs text-muted-foreground">{tm.code}</span>}
+                </span>
+                <span className="flex">
+                  {tm.sets.map((s) => {
+                    const spc = speciesById(s.species);
+                    return spc ? <MonSprite key={s.species} species={spc} size={32} /> : null;
+                  })}
+                </span>
+                <button type="button" className="rounded-md border border-border px-2.5 py-1 text-xs font-medium hover:bg-muted" onClick={() => { setTeam(tm.sets); setCode(tm.code); setSel(0); setEditId(tm.id); setName(tm.name); toast(t("loaded")); }}>{t("load")}</button>
+                <button type="button" aria-label={t("delete")} className="rounded-md p-1 text-muted-foreground hover:bg-muted hover:text-danger" onClick={() => { updateTeams((cur) => cur.filter((x) => x.id !== tm.id)); if (editId === tm.id) setEditId(""); toast(t("deleted")); }}>
+                  <Trash2 className="size-4" aria-hidden />
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
     </div>
   );
 }

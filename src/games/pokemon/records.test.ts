@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Battle } from "./components/my-data";
-import { kindOf, seasonAt, seasonOf, teamRecords } from "./records";
+import { seasonAt, seasonOf, teamRecords } from "./records";
 
 const b = (id: string, at: string, win: boolean, teamId: string, extra: Partial<Battle> = {}): Battle => ({ id, at, mode: "double", win, teamId, picks: [], lead: [], opp: [], oppLead: [], oppName: "", timeline: [], lesson: "", ...extra });
 
@@ -32,12 +32,5 @@ describe("team records", () => {
     expect(rain.total.games).toBe(2);
     expect(rain.season.games).toBe(1); // the M-7 battle is not in M-9
     expect(seasonOf(list[5])).toBe("M-7");
-  });
-  it("keeps ranked, training and duel results apart", () => {
-    const mixed = [b("a", "2026-12-20T10:00:00Z", true, "t"), b("b", "2026-12-20T11:00:00Z", false, "t", { training: true }), b("c", "2026-12-20T12:00:00Z", true, "t", { duel: true })];
-    expect(mixed.map(kindOf)).toEqual(["ranked", "training", "duel"]);
-    expect(teamRecords(mixed, "M-9", "training")[0].total).toMatchObject({ wins: 0, losses: 1 });
-    expect(teamRecords(mixed, "M-9", "duel")[0].total).toMatchObject({ wins: 1, losses: 0 });
-    expect(teamRecords(mixed, "M-9")[0].total.games).toBe(1);
   });
 });

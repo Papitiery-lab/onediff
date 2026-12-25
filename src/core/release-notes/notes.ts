@@ -19,40 +19,6 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 
 export const NOTES: ReleaseNote[] = [
   {
-    date: "2026-12-31",
-    title: b("Pokémon Champions : gère tes équipes depuis ton profil", "Pokémon Champions: manage your teams from your profile"),
-    summary: b(
-      "Renomme, copie ou supprime une équipe depuis « Mon profil », et retrouve ton équipe dans chaque duel.",
-      "Rename, copy or delete a team from \"My profile\", and see your team on every duel.",
-    ),
-    groups: [
-      {
-        title: b("Pokémon Champions", "Pokémon Champions"),
-        items: [
-          b("« Mon profil » : renommer, copier l'export, modifier ou supprimer une équipe (suppression en deux touches).", "\"My profile\": rename, copy the export, edit or delete a team (deleting takes two taps)."),
-          b("Les duels enregistrent l'équipe utilisée : ils comptent dans le bilan de l'équipe.", "Duels now record the team used, so they count in that team's record."),
-          b("Noms plus clairs : « Calculateur de dégâts » et « Combattre ».", "Clearer names: \"Damage calculator\" and \"Battle\"."),
-        ],
-      },
-    ],
-  },
-  {
-    date: "2026-12-30",
-    title: b("Pokémon Champions : ton profil avec toutes tes équipes", "Pokémon Champions: your profile with all your teams"),
-    summary: b(
-      "Toutes tes équipes avec leurs victoires et défaites par saison, et le classé, l'entraînement et les duels bien séparés.",
-      "All your teams with their wins and losses by season, with ranked, training and duels kept apart.",
-    ),
-    groups: [
-      {
-        title: b("Pokémon Champions", "Pokémon Champions"),
-        items: [
-          b("« Mon profil » : trois onglets (Classé, Entraînement, Duels) et, pour chaque équipe, son bilan cette saison, au total et saison par saison. Les saisons suivent les vraies dates du jeu.", "\"My profile\": three tabs (Ranked, Training, Duels) and, for each team, its record this season, overall and season by season. Seasons follow the game's real dates."),
-        ],
-      },
-    ],
-  },
-  {
     date: "2026-12-29",
     title: b("Pokémon Champions : note tes parties en un geste", "Pokémon Champions: log your games in one tap"),
     summary: b(
@@ -135,12 +101,6 @@ export const NOTES: ReleaseNote[] = [
           b("La bande vide sous l'en-tête a disparu sur tablette, le fil d'Ariane tient sur une ligne sur téléphone, le tier list Mythic+ ne déborde plus à 360 px.", "The empty band under the header is gone on tablets, the breadcrumb fits on one line on phones, the Mythic+ tier list no longer overflows at 360 px."),
           b("Éditeur de builds : la barre « Pour enregistrer » ne tient plus qu'une ligne ; Mes parties montre le nom du joueur en entier.", "Build editor: the save bar is now one line; My games shows the full player name."),
           b("Tous les textes font au moins 12 px, les pastilles de type Pokémon et les couleurs du mode jour respectent le contraste AA.", "All text is at least 12 px, Pokémon type pills and the day-mode colours meet AA contrast."),
-        ],
-      },
-      {
-        title: b("WoW", "WoW"),
-        items: [
-          b("Guides de butin : chaque boss de donjon et de raid affiche son illustration, lue dans les données de Blizzard ; sans illustration fournie, rien n'est affiché.", "Loot guides: each dungeon and raid boss shows its picture from Blizzard's game data; with no picture provided, nothing is shown."),
         ],
       },
       {
