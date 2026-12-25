@@ -14,7 +14,7 @@ import { reviewBattle } from "../arena/review";
 import { ARENA_VERSION, type ArenaRequest, type FromEngine, type MonView, type Snapshot, type ToEngine } from "../arena/types";
 import { fetchPreset } from "./hooks";
 import { ItemIcon, MonSprite, TypeBadgeView } from "./marks";
-import { MODE_PICKS, newId, useBattles, useTeams, type Mode } from "./my-data";
+import { MODE_PICKS, newId, rememberDuelTeam, useBattles, useTeams, type Mode } from "./my-data";
 import { TeamPicker, useNamedTeams, type ArenaTeam, type NamedTeam } from "./team-picker";
 import { TeamSheet } from "./team-sheet";
 
@@ -578,6 +578,7 @@ function Setup(p: {
       const res = await fetch("/api/pokemon/duel", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ mode: p.mode, team, title: p.my.title }) });
       const data = (await res.json()) as { id?: string };
       if (!res.ok || !data.id) throw new Error();
+      rememberDuelTeam(data.id, p.my.id);
       router.push(`/pokemon-champions/combat/duel/${data.id}`);
     } catch {
       toast(t("duel.error"));

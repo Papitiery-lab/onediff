@@ -186,3 +186,18 @@ export const setsFromSpecies = (ids: string[]): SetData[] =>
     const sp = speciesById(id);
     return sp ? [{ species: id, item: "", ability: sp.abilities[0] ?? "", nature: "", moves: [], points: emptyPoints() }] : [];
   });
+
+/** The saved team chosen for a duel, kept for the tab until the result is logged (the host picks on one page, the duel is played on another). */
+const duelTeamKey = (lobbyId: string) => `1diff:pokemon:duel-team:${lobbyId}`;
+export function rememberDuelTeam(lobbyId: string, arenaTeamId: string) {
+  try {
+    sessionStorage.setItem(duelTeamKey(lobbyId), arenaTeamId.startsWith("saved:") ? arenaTeamId.slice(6) : "");
+  } catch {}
+}
+export function duelTeamOf(lobbyId: string): string {
+  try {
+    return sessionStorage.getItem(duelTeamKey(lobbyId)) ?? "";
+  } catch {
+    return "";
+  }
+}

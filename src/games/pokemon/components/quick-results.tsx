@@ -7,6 +7,8 @@ import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { pct, type Lang } from "@/i18n/format";
 import { speciesById } from "../dex";
+import { exportTeam } from "../showdown";
+import { CopyButton } from "@/components/common/copy-button";
 import { KINDS, seasonAt, teamRecords, type Kind, type Tally } from "../records";
 import { MonSprite } from "./marks";
 import { newId, type Battle, type SavedTeam } from "./my-data";
@@ -31,11 +33,14 @@ function Line({ r, lang, label }: { r: Tally; lang: Lang; label: string }) {
  * of result kept apart (ranked games played in the game and entered by hand, training against the site, duels against
  * other 1DIFF players). Ranked results are entered in one tap: pick a team, press Win or Loss.
  */
-export function ProfileHub({ teams, battles, onAdd }: { teams: SavedTeam[]; battles: Battle[]; onAdd: (b: Battle) => void }) {
+export function ProfileHub({ teams, battles, onAdd, onTeams }: { teams: SavedTeam[]; battles: Battle[]; onAdd: (b: Battle) => void; onTeams: (fn: (cur: SavedTeam[]) => SavedTeam[]) => void }) {
   const t = useTranslations("PokemonPlayer");
   const lang = useLocale() as Lang;
   const [kind, setKind] = useState<Kind>("ranked");
   const [teamId, setTeamId] = useState("");
+  const [renaming, setRenaming] = useState("");
+  const [newName, setNewName] = useState("");
+  const [askDelete, setAskDelete] = useState("");
   const season = seasonAt(new Date().toISOString());
   const chosen = teams.some((x) => x.id === teamId) ? teamId : (teams[0]?.id ?? "");
   const records = useMemo(() => teamRecords(battles, season, kind), [battles, season, kind]);
@@ -112,6 +117,34 @@ export function ProfileHub({ teams, battles, onAdd }: { teams: SavedTeam[]; batt
                   </span>
                   <span className="min-w-0 flex-1 truncate font-semibold">{teamName(r.teamId)}</span>
                 </span>
+                {tm && (
+                  <div className="flex flex-wrap items-center gap-2">
+                    {renaming === tm.id ? (
+                      <>
+                        <input value={newName} onChange={(e) => setNewName(e.target.value)} maxLength={50} aria-label={t("teamRename")} className="h-10 min-w-0 flex-1 rounded-lg border border-border bg-background px-3 text-base" />
+                        <button type="button" className="btn-press h-10 rounded-lg bg-brand px-3 text-sm font-semibold text-on-brand" onClick={() => { const label = newName.trim(); if (label) onTeams((cur) => cur.map((x) => (x.id === tm.id ? { ...x, name: label.slice(0, 50), at: new Date().toISOString() } : x))); setRenaming(""); }}>{t("teamSave")}</button>
+                      </>
+                    ) : (
+                      <>
+                        <button type="button" className={act} onClick={() => { setRenaming(tm.id); setNewName(tm.name); }}>{t("teamRename")}</button>
+                        <CopyButton text={exportTeam(tm.sets)} label={t("teamCopy")} done={t("teamCopied")} className={act} />
+                        <Link href="/pokemon-champions/constructeur#mes-equipes" className={act}>{t("teamEdit")}</Link>
+                        <button
+                          type="button"
+                          className={cn(act, askDelete === tm.id ? "border-danger bg-danger/10 text-danger" : "text-muted-foreground")}
+                          onClick={() => {
+                            if (askDelete !== tm.id) return setAskDelete(tm.id);
+                            onTeams((cur) => cur.filter((x) => x.id !== tm.id));
+                            setAskDelete("");
+                            toast(t("teamDeleted"));
+                          }}
+                        >
+                          {askDelete === tm.id ? t("teamDeleteSure") : t("teamDelete")}
+                        </button>
+                      </>
+                    )}
+                  </div>
+                )}
                 {r.total.games === 0 ? (
                   <p className="text-sm text-muted-foreground">{t("noGameYet")}</p>
                 ) : (
@@ -142,4 +175,5 @@ export function ProfileHub({ teams, battles, onAdd }: { teams: SavedTeam[]; batt
   );
 }
 
+const act = "inline-flex min-h-10 items-center rounded-lg border border-border px-3 text-sm font-medium hover:bg-muted";
 const EMPTY: Tally = { wins: 0, losses: 0, games: 0, rate: 0 };

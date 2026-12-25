@@ -19,6 +19,24 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 
 export const NOTES: ReleaseNote[] = [
   {
+    date: "2026-12-31",
+    title: b("Pokémon Champions : gère tes équipes depuis ton profil", "Pokémon Champions: manage your teams from your profile"),
+    summary: b(
+      "Renomme, copie ou supprime une équipe depuis « Mon profil », et retrouve ton équipe dans chaque duel.",
+      "Rename, copy or delete a team from \"My profile\", and see your team on every duel.",
+    ),
+    groups: [
+      {
+        title: b("Pokémon Champions", "Pokémon Champions"),
+        items: [
+          b("« Mon profil » : renommer, copier l'export, modifier ou supprimer une équipe (suppression en deux touches).", "\"My profile\": rename, copy the export, edit or delete a team (deleting takes two taps)."),
+          b("Les duels enregistrent l'équipe utilisée : ils comptent dans le bilan de l'équipe.", "Duels now record the team used, so they count in that team's record."),
+          b("Noms plus clairs : « Calculateur de dégâts » et « Combattre ».", "Clearer names: \"Damage calculator\" and \"Battle\"."),
+        ],
+      },
+    ],
+  },
+  {
     date: "2026-12-30",
     title: b("Pokémon Champions : ton profil avec toutes tes équipes", "Pokémon Champions: your profile with all your teams"),
     summary: b(
