@@ -67,7 +67,10 @@ async function Loot({ params }: { params: Promise<{ id: string }> }) {
       {x.bosses.length === 0 && <EmptyState>{t("lootNone")}</EmptyState>}
       {x.bosses.map((b) => (
         <section key={b.id} className="space-y-2">
-          <h2 className="text-lg font-semibold">{b.name}</h2>
+          <div className="flex items-center gap-3">
+            {b.image && <img src={b.image} alt="" width={64} height={64} loading="lazy" className="size-14 shrink-0 rounded-xl border border-border bg-muted object-cover sm:size-16" />}
+            <h2 className="text-lg font-semibold">{b.name}</h2>
+          </div>
           {b.description && <p className="max-w-prose text-sm text-muted-foreground">{b.description}</p>}
           {b.abilities.length > 0 && (
             <details className="group rounded-xl border border-border bg-card">

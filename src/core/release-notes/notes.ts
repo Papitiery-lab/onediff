@@ -104,6 +104,12 @@ export const NOTES: ReleaseNote[] = [
         ],
       },
       {
+        title: b("WoW", "WoW"),
+        items: [
+          b("Guides de butin : chaque boss de donjon et de raid affiche son illustration, lue dans les données de Blizzard ; sans illustration fournie, rien n'est affiché.", "Loot guides: each dungeon and raid boss shows its picture from Blizzard's game data; with no picture provided, nothing is shown."),
+        ],
+      },
+      {
         title: b("Pokémon Champions", "Pokémon Champions"),
         items: [
           b("Plus de sets, de contres et de plans d'équipe tirés de vidéos de décembre 2026 (doubles), avec le lien vers la vidéo.", "More sets, counters and team plans from December 2026 videos (doubles), with a link to the video."),
