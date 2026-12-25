@@ -19,6 +19,23 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 
 export const NOTES: ReleaseNote[] = [
   {
+    date: "2026-12-28",
+    title: b("Pokémon Champions : tes équipes sur ton compte", "Pokémon Champions: your teams on your account"),
+    summary: b(
+      "Tes équipes et ton journal de combats te suivent du téléphone au PC quand tu es connecté.",
+      "Your teams and battle log follow you from phone to PC when you are signed in.",
+    ),
+    groups: [
+      {
+        title: b("Pokémon Champions", "Pokémon Champions"),
+        items: [
+          b("Les équipes du constructeur et « Mes résultats » sont gardés sur ton compte 1DIFF. Ce que tu as déjà dans ton navigateur est repris à la connexion, rien n'est perdu.", "Builder teams and \"My results\" are kept on your 1DIFF account. What is already in your browser is picked up when you sign in, nothing is lost."),
+          b("Sans compte, tout marche comme avant, dans ton navigateur.", "Without an account, everything works as before, in your browser."),
+        ],
+      },
+    ],
+  },
+  {
     date: "2026-12-27",
     title: b("Pokémon Champions : guides par style d'équipe", "Pokémon Champions: team style guides"),
     summary: b(
