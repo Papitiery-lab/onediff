@@ -141,6 +141,7 @@ export const NOTES: ReleaseNote[] = [
         title: b("WoW", "WoW"),
         items: [
           b("WoW Forever : les guides Donjons et Or et métiers sont maintenant dans le menu Apprendre, à côté des autres guides.", "WoW Forever: the Dungeons and Gold and professions guides are now in the Learn menu, next to the other guides."),
+          b("Builds des meilleurs joueurs : classes et spécialisations en icônes, filtres plus compacts sur téléphone, noms de raids et de saisons en français.", "Top-player builds: classes and specializations as icons, more compact filters on phones, raid and season names in French."),
           b("Guides de butin : chaque boss de donjon et de raid affiche son illustration, lue dans les données de Blizzard ; sans illustration fournie, rien n'est affiché.", "Loot guides: each dungeon and raid boss shows its picture from Blizzard's game data; with no picture provided, nothing is shown."),
         ],
       },
