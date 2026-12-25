@@ -6830,7 +6830,6 @@
     "short": "{n, plural, one {Encore # partie} other {Encore # parties}} pour lire ta semaine.",
     "shortCiv": "{n, plural, one {Encore # partie} other {Encore # parties}} avec {civ} pour lire ta semaine.",
     "nextTitle": "Quoi travailler cette semaine",
-    "nextLead": "{label} : {display}. C'est le progrès le plus rentable.",
     "nextEmpty": "Joue quelques parties classées : la prochaine chose à travailler apparaîtra ici.",
     "makeGoal": "En faire un objectif",
     "alreadyGoal": "Déjà dans tes objectifs",
@@ -6848,6 +6847,10 @@
     "cardLeadGood": "{label} est en avance.",
     "cardEmpty": "Ta première partie de la semaine lance le récap.",
     "cardGames": "{n, plural, one {# partie} other {# parties}}",
-    "cardSee": "Voir ma semaine"
+    "cardSee": "Voir ma semaine",
+    "lowerBetter": "Moins, c'est mieux.",
+    "axisBank": "Ressources en réserve",
+    "nextVsRank": "{value} contre {ref} pour les gagnants de ton rang.",
+    "nextWorth": "C'est le progrès le plus rentable."
   }
 }

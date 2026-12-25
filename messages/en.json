@@ -6830,7 +6830,6 @@
     "short": "{n, plural, one {# more game} other {# more games}} to read your week.",
     "shortCiv": "{n, plural, one {# more game} other {# more games}} with {civ} to read your week.",
     "nextTitle": "What to work on this week",
-    "nextLead": "{label}: {display}. It is the most worthwhile progress.",
     "nextEmpty": "Play a few ranked games: the next thing to work on will show here.",
     "makeGoal": "Make it a goal",
     "alreadyGoal": "Already in your goals",
@@ -6848,6 +6847,10 @@
     "cardLeadGood": "{label} is ahead.",
     "cardEmpty": "Your first game of the week starts the recap.",
     "cardGames": "{n, plural, one {# game} other {# games}}",
-    "cardSee": "See my week"
+    "cardSee": "See my week",
+    "lowerBetter": "Less is better.",
+    "axisBank": "Resources left unspent",
+    "nextVsRank": "{value} against {ref} for the winners at your rank.",
+    "nextWorth": "It is the most worthwhile progress."
   }
 }

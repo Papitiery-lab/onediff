@@ -1,6 +1,6 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { io } from "next/cache";
-import { ArrowRight, Check, ChevronLeft, ChevronRight, RotateCw } from "lucide-react";
+import { ArrowRight, BarChart3, Check, ChevronLeft, ChevronRight, RotateCw } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import type { Lang } from "@/i18n/format";
 import { setAnalysisLang } from "@/i18n/analysis-lang";
@@ -15,7 +15,7 @@ import { assess, goalCatalog, weekStart, weeklyGoals, type FactsById, type Goal 
 import { gameReads } from "@/games/aoe4/gamification/game-reads";
 import { getGoalPicks, listGoals } from "@/games/aoe4/gamification/personal-goals";
 import { recapText } from "@/games/aoe4/gamification/week-recap";
-import { weekBounds, weekReview, type WeekPoint } from "@/games/aoe4/gamification/week-review";
+import { LOWER_IS_BETTER, weekBounds, weekReview, type WeekPoint } from "@/games/aoe4/gamification/week-review";
 import { themeForWeakPoint, type Theme } from "@/games/aoe4/tips/tags";
 import { focusOnGoal } from "@/app/[locale]/aoe4/progression/actions";
 import { CivSlugFlag } from "./civ-flag";
@@ -108,9 +108,15 @@ export async function WeekView({ searchParams }: { searchParams: Promise<WeekSea
   const theme = r.next ? themeForWeakPoint(r.next.key) : null;
   const step = theme ? (PATH_STEP_OF_THEME[theme] ?? null) : null;
   const focusGoal = me && back === 0 && r.next ? (goalCatalog(base, facts, [...week, ...baseline].slice(0, 15)).find((c) => c.key === r.next!.key) ?? null) : null;
-  const hasGoal = focusGoal ? picks.includes(focusGoal.key as never) || goals.some((g) => g.key === focusGoal.key) : false;
+  // Known from the goals themselves, so the link does not depend on how many summaries were read in time.
+  const hasGoal = r.next ? picks.includes(r.next.key as never) || goals.some((g) => g.key === r.next!.key) : false;
   const text = recapText(r.recap, lang, name, `${SITE}${lang === "en" ? "/en" : ""}${PATH}`);
 
+  const pointLead = (p: WeekPoint, good: boolean) =>
+    p.kind === "axis"
+      ? `${good ? t("axisAbove") : t("axisBelow")}${p.lower ? ` ${t("lowerBetter")}` : ""}`
+      : `${p.done ? `${t("goalDone")} ` : ""}${t("goalHits", { n: p.hits.filter(Boolean).length, of: p.hits.length })}`;
+  const axisName = (key: string, label: string) => (key === "bank" ? t("axisBank") : label);
   const arrow = "grid size-11 place-items-center rounded-lg border border-border text-muted-foreground";
   const chip = (on: boolean) => cn("inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border px-4 text-sm", on ? "border-info bg-info/15 font-semibold text-info-text" : "border-border text-muted-foreground hover:text-foreground");
   const jump = "inline-flex min-h-11 shrink-0 items-center rounded-md px-3 text-sm font-semibold text-muted-foreground hover:text-foreground";
@@ -233,7 +239,7 @@ export async function WeekView({ searchParams }: { searchParams: Promise<WeekSea
         </dl>
       </section>
 
-      <Part id="chiffres" tone="border-t-brand" badge={<span className="font-pixel text-brand-text">1</span>} title={t("figuresTitle")}>
+      <Part id="chiffres" tone="border-t-brand" badge={<BarChart3 className="size-4 text-brand-text" aria-hidden />} title={t("figuresTitle")}>
         {r.civs.length > 0 ? (
           <ul className="divide-y divide-border">
             {r.civs.map((c) => (
@@ -271,7 +277,7 @@ export async function WeekView({ searchParams }: { searchParams: Promise<WeekSea
         ) : (
           <ul className="divide-y divide-border">
             {r.worked.map((p) => (
-              <Point key={p.key} p={p} good lead={p.kind === "axis" ? t("axisAbove") : p.done ? t("goalDone") : t("goalHits", { n: p.hits.filter(Boolean).length, of: p.hits.length })} you={t("you")} rank={t("rank")} num={num} />
+              <Point key={p.key} p={p.kind === "axis" ? { ...p, label: axisName(p.key, p.label) } : p} good lead={pointLead(p, true)} you={t("you")} rank={t("rank")} num={num} />
             ))}
           </ul>
         )}
@@ -285,7 +291,7 @@ export async function WeekView({ searchParams }: { searchParams: Promise<WeekSea
         ) : (
           <ul className="divide-y divide-border">
             {r.toReview.map((p) => (
-              <Point key={p.key} p={p} lead={p.kind === "axis" ? t("axisBelow") : t("goalHits", { n: p.hits.filter(Boolean).length, of: p.hits.length })} you={t("you")} rank={t("rank")} num={num} />
+              <Point key={p.key} p={p.kind === "axis" ? { ...p, label: axisName(p.key, p.label) } : p} lead={pointLead(p, false)} you={t("you")} rank={t("rank")} num={num} />
             ))}
           </ul>
         )}
@@ -300,8 +306,11 @@ export async function WeekView({ searchParams }: { searchParams: Promise<WeekSea
         </h2>
         {r.next ? (
           <>
-            <p className="font-heading text-xl font-bold">{r.next.label}</p>
-            <p className="text-sm text-muted-foreground">{t("nextLead", { label: r.next.label, display: r.next.display })}</p>
+            <p className="font-heading text-xl font-bold">{axisName(r.next.key, r.next.label)}</p>
+            <p className="text-sm text-muted-foreground">
+              {r.next.ref !== undefined ? t("nextVsRank", { value: num(r.next.value), ref: num(r.next.ref) }) : r.next.display}
+              {LOWER_IS_BETTER.includes(r.next.key) && <> {t("lowerBetter")}</>} {t("nextWorth")}
+            </p>
           </>
         ) : (
           <p className="text-sm text-muted-foreground">{t("nextEmpty")}</p>
@@ -314,8 +323,9 @@ export async function WeekView({ searchParams }: { searchParams: Promise<WeekSea
                 {t("makeGoal")}
               </button>
             </form>
-          ) : focusGoal ? (
-            <Link href="/aoe4/progression#objectifs-semaine" className="inline-flex min-h-11 items-center rounded-lg border border-border px-4 text-sm font-semibold">
+          ) : hasGoal ? (
+            <Link href="/aoe4/progression#objectifs-semaine" className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-success hover:underline">
+              <Check className="size-4" aria-hidden />
               {t("alreadyGoal")}
             </Link>
           ) : null}
@@ -377,7 +387,10 @@ function Point({ p, good = false, lead, you, rank, num }: { p: WeekPoint; good?:
       </li>
     );
   }
+  // The longer bar is always the better one: on a « less is better » axis the widths are turned around.
   const max = Math.max(p.value, p.ref, 1);
+  const min = Math.max(Math.min(p.value, p.ref), 0);
+  const width = (v: number) => Math.max(3, Math.round(p.lower ? (100 * min) / Math.max(v, 1) : (100 * v) / max));
   return (
     <li className="space-y-2 py-3">
       <p className="font-semibold">{p.label}</p>
@@ -385,12 +398,12 @@ function Point({ p, good = false, lead, you, rank, num }: { p: WeekPoint; good?:
       <dl className="grid grid-cols-[5rem_1fr_4rem] items-center gap-x-3 gap-y-1.5 text-sm">
         <dt className="text-muted-foreground">{you}</dt>
         <dd className="h-2.5 overflow-hidden rounded-full bg-muted">
-          <span className={cn("block h-full rounded-full", tone)} style={{ width: `${Math.max(3, Math.round((100 * p.value) / max))}%` }} />
+          <span className={cn("block h-full rounded-full", tone)} style={{ width: `${width(p.value)}%` }} />
         </dd>
         <dd className="text-right font-semibold tabular-nums">{num(p.value)}</dd>
         <dt className="text-muted-foreground">{rank}</dt>
         <dd className="h-2.5 overflow-hidden rounded-full bg-muted">
-          <span className="block h-full rounded-full bg-muted-foreground/60" style={{ width: `${Math.max(3, Math.round((100 * p.ref) / max))}%` }} />
+          <span className="block h-full rounded-full bg-muted-foreground/60" style={{ width: `${width(p.ref)}%` }} />
         </dd>
         <dd className="text-right font-semibold tabular-nums">{num(p.ref)}</dd>
       </dl>

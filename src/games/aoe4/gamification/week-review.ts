@@ -11,12 +11,15 @@ import { weekRecap, type WeekRecap } from "./week-recap";
 /** Under this many games in the selection, « what worked » and « what did not » say so instead of guessing. */
 export const WEEK_MIN_GAMES = 3;
 
+/** Axes where a smaller figure is the better one (resources left unspent, villagers lost). */
+export const LOWER_IS_BETTER: Axis["key"][] = ["bank", "vLost20"];
+
 export type DayTally = { wins: number; losses: number };
 export type CivWeek = { civ: string; games: number; wins: number; losses: number };
 /** One line of « what worked » or « what did not »: a goal with its game-by-game hits, or an axis against the rank. */
 export type WeekPoint =
   | { kind: "goal"; key: string; title: string; hits: boolean[]; done: boolean; last: number | null; unit: string }
-  | { kind: "axis"; key: Axis["key"]; label: string; value: number; ref: number; display: string };
+  | { kind: "axis"; key: Axis["key"]; label: string; value: number; ref: number; display: string; lower: boolean };
 
 export type WeekReview = {
   recap: WeekRecap;
@@ -91,7 +94,7 @@ export function weekReview(week: AccountGame[], earlier: AccountGame[], facts: F
     const ranked = axes.filter((x) => x.ref !== undefined).sort((a, b) => b.score - a.score);
     const top = ranked[0];
     const low = ranked.at(-1);
-    const axis = (x: Axis): WeekPoint => ({ kind: "axis", key: x.key, label: x.label, value: x.value, ref: x.ref!, display: x.display });
+    const axis = (x: Axis): WeekPoint => ({ kind: "axis", key: x.key, label: x.label, value: x.value, ref: x.ref!, display: x.display, lower: LOWER_IS_BETTER.includes(x.key) });
     if (top && top.score >= 50) worked.unshift(axis(top));
     if (low && low.score < 50 && low !== top) toReview.unshift(axis(low));
   }
