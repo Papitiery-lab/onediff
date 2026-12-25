@@ -1,6 +1,6 @@
 import { wfetch } from "@/games/wow/http";
 import { cacheLife } from "next/cache";
-import { toPlayers, type RankedPlayer } from "./builds";
+import { rankingRows, toPlayers, type RankedPlayer } from "./builds";
 import { realZones } from "./raid-sample";
 import { aggregateConsumables, toPlayerAuras, type Consumables, type PlayerAuras } from "./consumables";
 
@@ -77,34 +77,40 @@ export async function getZones(): Promise<WclZone[] | null> {
   }
 }
 
-/** Common specs asked on a zone to know whether it has rankings. */
-const PROBES = [["Mage", "Frost"], ["Hunter", "BeastMastery"], ["Warrior", "Fury"]] as const;
+/** Common specs asked on a zone to know whether it has rankings; the second one only when the first has none. */
+const PROBES = [["Hunter", "BeastMastery"], ["Mage", "Frost"]] as const;
 
 /**
- * The zones that have rankings, in the order given: a probe on the first two bosses of each with a few common specs, no combatant info (cheap).
- * Zones that are just announced (a new raid, a coming Mythic+ season) have none, and must not be offered. EVERY zone is asked: only the first six
- * used to be, on one boss and one spec, and the current raid was not among them. A zone that can't be asked is kept, so a failure hides nothing.
+ * The newest zones that have rankings (`limit` at most), in the order given. Zones that are just announced (a new raid, a coming Mythic+ season)
+ * have none, and must not be offered. Asked one zone at a time, newest first, and no further than needed: rankings are the costly part of
+ * Warcraft Logs' hourly allowance, shared with the pages themselves. A zone that can't be asked is kept, so a failure hides nothing.
  */
-export async function rankedZones(zones: WclZone[]): Promise<WclZone[]> {
+export async function rankedZones(zones: WclZone[], limit = 6): Promise<WclZone[]> {
   "use cache: remote";
+  const kept: WclZone[] = [];
+  const seen: string[] = [];
   let failed = false;
-  const counts = await Promise.all(
-    zones.map(async (z) => {
-      const ask = z.encounters.slice(0, 2).flatMap((e, i) => PROBES.map(([cls, spec], j) => `p${i}${j}: encounter(id: ${Math.trunc(e.id)}) { characterRankings(className: "${cls}", specName: "${spec}", metric: dps) }`));
-      try {
-        const d = await gql<{ worldData: Record<string, { characterRankings?: { rankings?: unknown[] } | null } | null> }>(`{ worldData { ${ask.join(" ")} } }`);
-        return Object.values(d.worldData).reduce((n, x) => n + (x?.characterRankings?.rankings?.length ?? 0), 0);
-      } catch (e) {
-        console.error(e);
-        failed = true;
-        return -1;
+  for (const z of zones) {
+    if (kept.length >= limit) break;
+    let count = 0;
+    try {
+      for (const [cls, spec] of PROBES) {
+        const d = await gql<{ worldData: { encounter: { characterRankings: unknown } | null } }>(`{ worldData { encounter(id: ${Math.trunc(z.encounters[0].id)}) { characterRankings(className: "${cls}", specName: "${spec}", metric: dps) } } }`);
+        count = rankingRows(d.worldData.encounter?.characterRankings).length;
+        if (count > 0) break;
       }
-    }),
-  );
-  console.log(`[wcl-zones] ${zones.map((z, i) => `${z.id} ${z.name} (${z.encounters.length} bosses): ${counts[i]}`).join(" | ")}`);
+    } catch (e) {
+      console.error(e);
+      failed = true;
+      count = -1;
+    }
+    seen.push(`${z.id} ${z.name}: ${count}`);
+    if (count !== 0) kept.push(z);
+  }
+  console.log(`[wcl-zones] ${seen.join(" | ")}`);
   if (failed) cacheLife("minutes");
-  else cacheLife("hours");
-  return zones.filter((_, i) => counts[i] !== 0);
+  else cacheLife({ stale: 3600, revalidate: 12 * 3600, expire: 48 * 3600 });
+  return kept;
 }
 
 /** The best players of a spec on one encounter, with their talents and gear. Null when unreachable. */
@@ -115,8 +121,9 @@ export async function getEncounterTop(encounter: number, className: string, spec
     const d = await gql<{ worldData: { encounter: { characterRankings: unknown } } }>(
       `{ worldData { encounter(id: ${Math.trunc(encounter)}) { characterRankings(className: "${safe(className)}", specName: "${safe(specName)}", metric: ${metric}, includeCombatantInfo: true) } } }`,
     );
+    const rows = rankingRows(d.worldData.encounter.characterRankings);
     cacheLife({ stale: 600, revalidate: 6 * 3600, expire: 24 * 3600 });
-    return toPlayers(d.worldData.encounter.characterRankings);
+    return toPlayers({ rankings: rows });
   } catch (e) {
     console.error(e);
     cacheLife("minutes");

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { popularGear, popularTalents, toPlayers } from "./builds";
+import { popularGear, popularTalents, toPlayers, rankingRows } from "./builds";
 
 const json = {
   rankings: [
@@ -31,5 +31,16 @@ describe("popular", () => {
     const head = g.find((x) => x.slot === "head")!;
     expect(head.items[0]).toMatchObject({ name: "Helm", count: 2, itemLevel: 283 });
     expect(g.find((x) => x.slot === "chest")!.items[0].name).toBe("Chest");
+  });
+});
+
+describe("rankingRows", () => {
+  it("gives the rows, an empty list included", () => {
+    expect(rankingRows({ rankings: [1, 2] })).toEqual([1, 2]);
+    expect(rankingRows({ rankings: [] })).toEqual([]);
+  });
+  it("throws on a refusal, with its reason, instead of reading it as nobody ranked", () => {
+    expect(() => rankingRows({ error: "Too many requests" })).toThrow("Too many requests");
+    expect(() => rankingRows(null)).toThrow();
   });
 });
