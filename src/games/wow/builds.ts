@@ -21,6 +21,16 @@ export const SHOWN: Slot[] = SLOTS.filter((s) => s !== "shirt" && s !== "tabard"
 type Obj = Record<string, unknown>;
 const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : 0);
 
+/**
+ * The `rankings` rows of Warcraft Logs' characterRankings JSON. It answers a refusal with HTTP 200 and an object without that list
+ * (`{ "error": "..." }`): that is a failure, not "nobody is ranked", so it throws instead of being kept as an empty list for hours. Pure.
+ */
+export function rankingRows(json: unknown): unknown[] {
+  const o = json as { rankings?: unknown; error?: unknown } | null | undefined;
+  if (Array.isArray(o?.rankings)) return o.rankings;
+  throw new Error(`Warcraft Logs rankings refused: ${typeof o?.error === "string" ? o.error : JSON.stringify(json ?? null).slice(0, 200)}`);
+}
+
 /** The `rankings` array of Warcraft Logs' characterRankings JSON, cleaned. Tolerant: anything missing is skipped. */
 export function toPlayers(json: unknown): RankedPlayer[] {
   const rows = (json as { rankings?: unknown })?.rankings;

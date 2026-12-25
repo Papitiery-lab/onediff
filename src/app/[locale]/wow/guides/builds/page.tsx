@@ -158,7 +158,7 @@ async function Builder({ searchParams }: { searchParams: SP }) {
   const [classes, allZones] = await Promise.all([getClasses(), getZones()]);
   if (!classes || !allZones || allZones.length === 0) return <EmptyState>{t("wclDown")}</EmptyState>;
   // Only the zones that already have rankings: the newest one is often announced and empty.
-  const zones = (await rankedZones(allZones)).slice(0, 6);
+  const zones = await rankedZones(allZones);
   if (zones.length === 0) return <EmptyState>{t("buildsNone")}</EmptyState>;
   const cls = classes.find((c) => c.slug === one(sp.classe)) ?? null;
   const spec = cls?.specs.find((s) => s.slug === one(sp.spec)) ?? cls?.specs[0] ?? null;

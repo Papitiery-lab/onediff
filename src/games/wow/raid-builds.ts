@@ -24,10 +24,13 @@ export async function getRaidSpecBuild(encounters: number[], cls: { slug: string
     return null;
   }
   try {
-    const who = raidSample((await getZoneTops(encounters, cls.slug, spec.slug, metric)).map((l) => l ?? []));
+    const lists = await getZoneTops(encounters, cls.slug, spec.slug, metric);
+    // A boss that could not be read: what the others give is shown, but not kept for a day.
+    const partial = lists.some((l) => l === null);
+    const who = raidSample(lists.map((l) => l ?? []));
     const { players, stats, complete } = await readSpecBuild(t, who, cls.name, spec.name);
     // Icons missing: tried again soon, not kept for a day.
-    if (complete) cacheLife({ stale: 3600, revalidate: 86400, expire: 172800 });
+    if (complete && !partial) cacheLife({ stale: 3600, revalidate: 86400, expire: 172800 });
     else cacheLife({ stale: 0, revalidate: 120, expire: 600 });
     return { players, at: Date.now(), stats };
   } catch (e) {
