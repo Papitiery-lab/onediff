@@ -161,14 +161,18 @@ export async function getClassicBossImage(raid: string, boss: string): Promise<s
     for (const t of index.tiers) {
       if (!t.id || instance) continue;
       const e = await staticGet<{ raids?: Ref[]; dungeons?: Ref[] }>(`journal-expansion/${t.id}`, "en_US");
-      instance = [...(e?.raids ?? []), ...(e?.dungeons ?? [])].find((r) => r.id && r.name && normName(r.name) === normName(raid))?.id ?? null;
+      // Warcraft Logs says "Onyxia"; the journal's raid is "Onyxia's Lair": the one alias allowed besides the exact name.
+      const names = new Set([normName(raid), normName(`${raid}'s Lair`)]);
+      instance = [...(e?.raids ?? []), ...(e?.dungeons ?? [])].find((r) => r.id && r.name && names.has(normName(r.name)))?.id ?? null;
     }
+    if (!instance) console.warn(`[classic-boss-art] no journal instance for "${raid}"`);
     let image: string | null = null;
     if (instance) {
       const inst = await staticGet<{ encounters?: Ref[] }>(`journal-instance/${instance}`, "en_US");
       const enc = inst?.encounters?.find((x) => x.id && x.name && normName(x.name) === normName(boss));
       const e = enc?.id ? await staticGet<{ creatures?: { creature_display?: { id?: number } }[] }>(`journal-encounter/${enc.id}`, "en_US") : null;
       const display = e?.creatures?.find((c) => c.creature_display?.id)?.creature_display?.id;
+      if (!display) console.warn(`[classic-boss-art] no creature display for "${boss}" (${raid})`);
       if (display) image = (await staticGet<{ assets?: { key?: string; value?: string }[] }>(`media/creature-display/${display}`, "en_US"))?.assets?.find((a) => a.key === "zoom")?.value ?? null;
     }
     if (image) cacheLife("days");

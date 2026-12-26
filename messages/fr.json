@@ -5840,6 +5840,8 @@
     "tierBasis": "Classement par médiane des 20 meilleurs parses de chaque spécialisation, comparée à la meilleure (S dès 95 %, A dès 85 %, B dès 70 %). Elle montre ce que réussissent les meilleurs joueurs, donc elle favorise les spés très jouées au sommet. Une spé avec moins de 5 parses n'apparaît pas. Touche une spé pour voir ses parses."
   },
   "WowBoss": {
+    "classicTitle": "Boss classiques",
+    "artCredit": "Illustration © Blizzard Entertainment, Inc., celle du même boss dans WoW, affichée sans modification. 1DIFF n'est ni approuvé ni affilié à Blizzard.",
     "title": "Guide des boss de raid WoW Forever",
     "intro": "Les boss des raids de Forever et leurs capacités, réécrits par 1DIFF à partir du Warcraft Wiki. Le wiki décrit peu de stratégie : nous n'en inventons pas, les vidéos viendront la compléter.",
     "warn": "Les capacités changent souvent avec les correctifs, surtout depuis la sortie : chaque fiche indique la date de vérification et le dernier correctif connu. En cas de doute, fie-toi à ce que tu vois en jeu.",
