@@ -43,11 +43,14 @@ async function List() {
     <ul className="divide-y divide-border overflow-hidden rounded-xl border border-border bg-card">
       {shown.map((x) => (
         <li key={x.id}>
-          <Link href={`/pokemon-champions/esport/${x.id}`} className="flex items-center gap-3 px-4 py-3 transition-colors hover:bg-muted/60">
-            <span className="w-24 shrink-0 text-sm text-muted-foreground">{gameDay(x.date, lang)}</span>
-            <span className="min-w-0 flex-1 truncate font-medium">{x.name}</span>
-            {x.format && <span className="hidden rounded-full bg-muted px-2 py-0.5 text-xs font-semibold sm:inline">{x.format}</span>}
-            <span className="w-24 shrink-0 text-right font-mono text-xs tabular-nums text-muted-foreground">{t("players", { n: num(x.players, lang) })}</span>
+          <Link href={`/pokemon-champions/esport/${x.id}`} className="flex flex-col gap-1 px-4 py-3 transition-colors hover:bg-muted/60 sm:flex-row sm:items-center sm:gap-3">
+            {/* On a phone the name comes first and may wrap; date and player count sit under it. */}
+            <span className="order-1 min-w-0 font-medium sm:order-2 sm:flex-1 sm:truncate">{x.name}</span>
+            <span className="order-2 flex items-center justify-between gap-3 text-xs text-muted-foreground sm:contents">
+              <span className="sm:order-1 sm:w-24 sm:shrink-0 sm:text-sm">{gameDay(x.date, lang)}</span>
+              {x.format && <span className="hidden rounded-full bg-muted px-2 py-0.5 text-xs font-semibold sm:order-3 sm:inline">{x.format}</span>}
+              <span className="font-mono tabular-nums sm:order-4 sm:w-24 sm:shrink-0 sm:text-right">{t("players", { n: num(x.players, lang) })}</span>
+            </span>
           </Link>
         </li>
       ))}
