@@ -28,6 +28,7 @@ export function GalleryUi() {
   const [failed, setFailed] = useState(false);
   const [who, setWho] = useState<Who>("all");
   const [level, setLevel] = useState(0);
+  const [cls, setCls] = useState("");
   const [q, setQ] = useState("");
 
   const load = () =>
@@ -40,7 +41,8 @@ export function GalleryUi() {
   }, []);
 
   const levels = useMemo(() => [...new Set((list ?? []).map((b) => b.level))].sort((a, b) => b - a), [list]);
-  const shown = useMemo(() => (list ?? []).filter((b) => (who === "all" || (who === "official") === b.official) && (!level || b.level === level) && (!q.trim() || b.name.toLowerCase().includes(q.trim().toLowerCase()))), [list, who, level, q]);
+  const classes = useMemo(() => (cat ? [...new Set((list ?? []).map((b) => b.cls).filter(Boolean))].flatMap((s) => (cat.classBySlug.get(s) ? [cat.classBySlug.get(s)!] : [])) : []), [list, cat]);
+  const shown = useMemo(() => (list ?? []).filter((b) => (who === "all" || (who === "official") === b.official) && (!level || b.level === level) && (!cls || b.cls === cls) && (!q.trim() || b.name.toLowerCase().includes(q.trim().toLowerCase()))), [list, who, level, cls, q]);
 
   const report = async (b: GalleryBuild) => {
     await fetch("/api/dofus/galerie/signaler", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: b.id }) });
@@ -57,7 +59,7 @@ export function GalleryUi() {
 
   return (
     <div className="space-y-5">
-      <div className="grid gap-2 sm:grid-cols-[1fr_auto_auto]">
+      <div className="grid gap-2 sm:grid-cols-[1fr_auto_auto_auto]">
         <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("gallerySearch")} aria-label={t("gallerySearch")} className={FIELD} />
         <select value={level} onChange={(e) => setLevel(Number(e.target.value))} aria-label={t("level")} className={FIELD}>
           <option value={0}>{t("galleryAllLevels")}</option>
@@ -67,6 +69,16 @@ export function GalleryUi() {
             </option>
           ))}
         </select>
+        {classes.length > 0 && (
+          <select value={cls} onChange={(e) => setCls(e.target.value)} aria-label={t("class")} className={FIELD}>
+            <option value="">{t("anyClass")}</option>
+            {classes.map((c) => (
+              <option key={c.s} value={c.s}>
+                {classLabel(c, lang)}
+              </option>
+            ))}
+          </select>
+        )}
         <SegmentedButtons label={t("galleryWho")} value={who} onChange={setWho} items={(["all", "official", "players"] as const).map((k) => ({ id: k, label: t(`galleryWho_${k}` as "galleryWho_all") }))} />
       </div>
 
@@ -81,6 +93,10 @@ export function GalleryUi() {
             return (
               <li key={b.id} className="space-y-3 rounded-xl border border-border bg-card p-4">
                 <div className="flex items-start gap-3">
+                  {cls && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={cls.img} alt="" width={40} height={40} loading="lazy" className="size-10 rounded-md bg-muted object-contain" />
+                  )}
                   <div className="min-w-0 flex-1">
                     <p className="truncate font-bold">{b.name}</p>
                     <p className="text-xs text-muted-foreground">
