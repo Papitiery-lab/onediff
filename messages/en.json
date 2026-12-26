@@ -5828,6 +5828,8 @@
     "tierBasis": "Ranked by the median of each specialization's top 20 parses against the best one (S from 95%, A from 85%, B from 70%). It shows what the best players achieve, so it favours specs that are played a lot at the top. A spec with fewer than 5 parses is left out. Tap a spec to see its parses."
   },
   "WowBoss": {
+    "classicTitle": "Classic bosses",
+    "artCredit": "Picture © Blizzard Entertainment, Inc., that of the same boss in WoW, shown unmodified. 1DIFF is neither endorsed by nor affiliated with Blizzard.",
     "title": "WoW Forever raid boss guide",
     "intro": "The bosses of Forever's raids and their abilities, rewritten by 1DIFF from the Warcraft Wiki. The wiki describes little strategy: we do not make any up, videos will complete it.",
     "warn": "Abilities change often with hotfixes, especially since launch: each sheet shows its check date and the last known hotfix. When in doubt, trust what you see in game.",
