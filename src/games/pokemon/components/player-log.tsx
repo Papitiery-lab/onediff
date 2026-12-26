@@ -16,6 +16,7 @@ import { ImportBattle } from "./import-battle";
 import { ProfileHub } from "./quick-results";
 import { LimitlessResults } from "./limitless-results";
 import { MODE_PICKS, newId, useBattles, useTeams, type Battle, type Mode } from "./my-data";
+import { kindOf, type Kind } from "../records";
 
 const winRate = (list: Battle[]) => (list.length ? (list.filter((e) => e.win).length / list.length) * 100 : 0);
 const inputCls = "h-10 rounded-lg border border-border bg-background px-3 text-sm";
@@ -85,9 +86,10 @@ export function PlayerLog({ refTeams = [] }: { refTeams?: { name: string; specie
     toast(win ? t("addedWin") : t("addedLoss"));
   };
 
-  const [withTraining, setWithTraining] = useState(true);
-  const hasTraining = battles.some((b) => b.training);
-  const shown = withTraining ? battles : battles.filter((b) => !b.training);
+  // Ranked, training and duels are three separate records: every figure below follows the tab chosen in the profile.
+  const [kind, setKind] = useState<Kind>("ranked");
+  const shown = battles.filter((b) => kindOf(b) === kind);
+  const hasSolo = shown.some((b) => b.mode === "solo");
   const last10 = shown.slice(0, 10);
   const recurring = recurringTips(shown.slice(0, 10));
   const vsOpp = groupBy(shown, (b) => b.opp).filter((x) => x.n >= 2).sort((a, b) => a.rate - b.rate || b.n - a.n);
@@ -99,38 +101,38 @@ export function PlayerLog({ refTeams = [] }: { refTeams?: { name: string; specie
 
   return (
     <div className="space-y-8">
-      <ProfileHub teams={teams} battles={battles} onAdd={(b) => updateBattles((cur) => [b, ...cur])} onTeams={updateTeams} />
+      <ProfileHub kind={kind} onKind={setKind} teams={teams} battles={battles} onAdd={(b) => updateBattles((cur) => [b, ...cur])} onTeams={updateTeams} />
 
-      <section className="grid gap-3 sm:grid-cols-4">
+      <section className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3">
         {[
           [t("games"), String(shown.length)],
           [t("winRate"), shown.length ? pct(winRate(shown), lang, 0) : "–"],
           [t("last10"), last10.length ? pct(winRate(last10), lang, 0) : "–"],
-          [t("solo"), shown.some((b) => b.mode === "solo") ? pct(winRate(shown.filter((b) => b.mode === "solo")), lang, 0) : "–"],
+          ...(hasSolo ? [[t("solo"), pct(winRate(shown.filter((b) => b.mode === "solo")), lang, 0)]] : []),
         ].map(([label, v]) => (
-          <div key={label} className="rounded-xl border border-border bg-card px-5 py-4">
+          <div key={label} className="rounded-xl border border-border bg-card px-4 py-3">
             <p className="text-sm text-muted-foreground">{label}</p>
-            <p className="font-mono text-3xl font-bold tabular-nums">{v}</p>
+            <p className="font-mono text-2xl font-bold tabular-nums">{v}</p>
           </div>
         ))}
       </section>
 
+      {kind === "training" && (
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-brand/40 bg-brand/10 px-5 py-4">
         <div className="space-y-0.5">
           <p className="font-semibold">{t("trainCta")}</p>
           <p className="text-sm text-muted-foreground">{t("trainCtaHint")}</p>
         </div>
         <Link href="/pokemon-champions/combat" className="rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-on-brand hover:opacity-90">{t("trainCta")}</Link>
-        {hasTraining && (
-          <label className="flex w-full items-center gap-2 text-xs text-muted-foreground">
-            <input type="checkbox" checked={withTraining} onChange={(e) => setWithTraining(e.target.checked)} /> {t("includeTraining")}
-          </label>
-        )}
       </div>
+      )}
 
-      <LimitlessResults />
-
-      <ImportBattle onAdd={(b) => updateBattles((cur) => [b, ...cur])} />
+      {kind === "ranked" && (
+        <>
+          <LimitlessResults />
+          <ImportBattle onAdd={(b) => updateBattles((cur) => [b, ...cur])} />
+        </>
+      )}
 
       {recurring.length > 0 && (
         <section className="space-y-2 rounded-xl border border-info/40 bg-info/10 p-5">
@@ -145,6 +147,7 @@ export function PlayerLog({ refTeams = [] }: { refTeams?: { name: string; specie
         </section>
       )}
 
+      {kind === "ranked" && (
       <section className="space-y-5 rounded-xl border border-border bg-card p-5">
         <h2 className="text-xl font-bold">{t("addGame")}</h2>
 
@@ -228,6 +231,7 @@ export function PlayerLog({ refTeams = [] }: { refTeams?: { name: string; specie
           <button type="button" onClick={() => add(false)} className="h-10 rounded-lg border border-danger/60 px-5 text-sm font-semibold text-danger hover:bg-danger/10">{t("loss")}</button>
         </div>
       </section>
+      )}
 
       {shown.length >= 3 && (
         <section className="space-y-3">

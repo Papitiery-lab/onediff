@@ -3665,7 +3665,7 @@
   "PokemonPlayer": {
     "profileTitle": "My teams and results",
     "profileHint": "Each team with its wins and losses this season ({season}), overall and season by season.",
-    "kind": { "ranked": "Ranked", "training": "Training", "duel": "Duels" },
+    "kind": { "ranked": "Ranked", "training": "Training", "duel": "1DIFF" },
     "kindHint": {
       "ranked": "Your ranked games played in the game. The game shares no history, so you log them here in one tap.",
       "training": "Your battles against the 1DIFF opponent. They do not count in your ranked record.",

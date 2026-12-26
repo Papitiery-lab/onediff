@@ -48,6 +48,7 @@ const POKEMON_WORDS: Record<string, [string, string]> = {
   styles: ["Guides par style", "Style guides"],
   "tier-list": ["Tier list", "Tier list"],
   duel: ["Duel", "Duel"],
+  esport: ["Tournois", "Tournaments"],
   pokemon: ["Pokémon", "Pokémon"],
 };
 

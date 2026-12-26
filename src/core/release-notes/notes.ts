@@ -19,6 +19,23 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 
 export const NOTES: ReleaseNote[] = [
   {
+    date: "2027-01-02",
+    title: b("Pokémon Champions : chaque onglet du profil a ses propres chiffres", "Pokémon Champions: each profile tab has its own figures"),
+    summary: b(
+      "Classé, Entraînement et 1DIFF ont chacun leurs statistiques, des chiffres plus compacts sur téléphone.",
+      "Ranked, Training and 1DIFF each have their own statistics, more compact on a phone.",
+    ),
+    groups: [
+      {
+        title: b("Pokémon Champions", "Pokémon Champions"),
+        items: [
+          b("« Mon profil » : les statistiques, l'historique et les conseils suivent l'onglet choisi (Classé, Entraînement, 1DIFF). Les duels contre d'autres joueurs s'appellent maintenant « 1DIFF ».", "\"My profile\": statistics, history and tips follow the chosen tab (Ranked, Training, 1DIFF). Duels against other players are now called \"1DIFF\"."),
+          b("Les chiffres se rangent deux par ligne sur téléphone, et la case Solo n'apparaît que si tu as joué en solo.", "Figures sit two per row on a phone, and the Solo box only appears if you played solo."),
+        ],
+      },
+    ],
+  },
+  {
     date: "2027-01-01",
     title: b("Pokémon Champions : pages plus lisibles sur téléphone", "Pokémon Champions: easier to read on a phone"),
     summary: b(
