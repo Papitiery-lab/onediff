@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { connection } from "next/server";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { FOREVER_RAIDS, type BossSheet } from "@/games/wow/wiki-content/forever-bosses";
@@ -24,6 +25,8 @@ export function matchEncounter(zones: ForeverZone[] | null, boss: string): { zon
  * Warcraft Wiki, CC BY-SA 4.0, with the link and the check date), the last hotfix, and the link to the best parses.
  */
 export async function ForeverBossGuide() {
+  // Read at request time: the Blizzard and Warcraft Logs keys do not exist at build, a page frozen then shows no boss pictures.
+  await connection();
   const [t, locale, zones] = await Promise.all([getTranslations("WowBoss"), getLocale(), getForeverZones()]);
   const lang = locale === "en" ? "en" : "fr";
   return (
