@@ -15,6 +15,7 @@ const ALL_RAIL = [
   { id: "hots", href: "/hots", short: "HotS", name: "Heroes of the Storm", color: "bg-game-hots text-white" },
   { id: "lol", href: "/lol", short: "LoL", name: "League of Legends", color: "bg-game-lol text-white" },
   { id: "tft", href: "/tft", short: "TFT", name: "Teamfight Tactics", color: "bg-game-tft text-white" },
+  { id: "dofus", href: "/dofus", short: "DfP", name: "Dofus PvP", color: "bg-game-lol text-white" },
   { id: "wow", href: "/wow", short: "WoW", name: "World of Warcraft", color: "bg-game-wow text-white" },
   { id: "wow-forever", href: "/wow/forever", short: "WoW∞", name: "WoW Forever", color: "bg-game-wow text-white" },
 ];

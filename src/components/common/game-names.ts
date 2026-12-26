@@ -8,4 +8,5 @@ export const GAME_NAME: Record<string, string> = {
   wow: "World of Warcraft",
   "pokemon-champions": "Pokémon Champions",
   dow4: "Dawn of War IV",
+  dofus: "Dofus PvP",
 };

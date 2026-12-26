@@ -1,0 +1,72 @@
+import { describe, expect, it } from "vitest";
+import { capitalCost, computeBuild, decodeBuild, encodeBuild, newBuild, parseItemList, slotsFor, type Item, type ItemSet } from "./model";
+
+const item = (i: number, n: string, k: Item["k"], f: Item["f"], extra: Partial<Item> = {}): Item => ({ i, n, e: n, k, t: 1, l: 200, ic: 1, f, ...extra });
+const ITEMS = [
+  item(1, "Anneau A", "ring", [[9, 100, 200], [12, 1, 1]], { s: 7 }),
+  item(2, "Anneau B", "ring", [[9, 10, 20]], { s: 7 }),
+  item(3, "Cape C", "cloak", [[34, 5, 10], [31, -2, -2]]),
+  item(4, "Chapeau Du Roi", "hat", [[8, 1, 1]], { l: 250 }),
+];
+const byId = new Map(ITEMS.map((x) => [x.i, x]));
+const SETS = new Map<number, ItemSet>([[7, { i: 7, n: "S", e: "S", l: 200, b: { "2": [[9, 50, 50], [8, 1, 1]] } }]]);
+
+describe("computeBuild", () => {
+  it("starts from the base values", () => {
+    const c = computeBuild(newBuild("a"), byId, SETS);
+    expect(c.stats.ap).toBe(7);
+    expect(c.stats.mp).toBe(3);
+    expect(c.stats.vit).toBe(100); // scrolls
+  });
+  it("adds items at the chosen roll and set bonuses by pieces worn", () => {
+    const b = { ...newBuild("a"), scrolls: false, slots: { ring1: 1, ring2: 2 } };
+    const max = computeBuild(b, byId, SETS);
+    expect(max.stats.vit).toBe(200 + 20 + 50);
+    expect(max.stats.mp).toBe(4);
+    expect(max.stats.ap).toBe(8);
+    expect(max.sets).toEqual([{ id: 7, count: 2 }]);
+    expect(computeBuild({ ...b, roll: "min" }, byId, SETS).stats.vit).toBe(100 + 10 + 50);
+    expect(computeBuild({ ...b, roll: "avg" }, byId, SETS).stats.vit).toBe(150 + 15 + 50);
+  });
+  it("keeps negative effects and warns about level and duplicates", () => {
+    const b = { ...newBuild("a"), level: 200, slots: { cloak: 3, hat: 4, ring1: 2, ring2: 2 } };
+    const c = computeBuild(b, byId, SETS);
+    expect(c.stats.range).toBe(-2);
+    expect(c.warnings).toContain("level");
+    expect(c.warnings).toContain("duplicate");
+  });
+  it("prices capital points by steps", () => {
+    const steps: [number, number][] = [[0, 1], [100, 2], [200, 3]];
+    expect(capitalCost(steps, 50)).toBe(50);
+    expect(capitalCost(steps, 150)).toBe(100 + 100);
+    expect(capitalCost([[0, 3]], 10)).toBe(30);
+  });
+});
+
+describe("share link", () => {
+  it("round-trips a build, accents included", () => {
+    const b = { ...newBuild("x"), name: "Crâ éclair", cls: "cra", slots: { amulet: 5, d6: 9 }, points: { vit: 0, wis: 0, str: 0, int: 0, cha: 400, agi: 3 }, note: "Test" };
+    const back = decodeBuild(encodeBuild(b), "y");
+    expect(back?.name).toBe("Crâ éclair");
+    expect(back?.slots).toEqual({ amulet: 5, d6: 9 });
+    expect(back?.points.cha).toBe(400);
+    expect(back?.source).toBe("link");
+  });
+  it("refuses garbage", () => {
+    expect(decodeBuild("not a code", "y")).toBeNull();
+    expect(decodeBuild("e30", "y")).toBeNull();
+  });
+});
+
+describe("parseItemList", () => {
+  it("matches names without accents or case and fills the second ring slot", () => {
+    const r = parseItemList("- anneau a\n2. ANNEAU B\nCape c x1\nObjet inconnu", ITEMS);
+    expect(r.slots).toEqual({ ring1: 1, ring2: 2, cloak: 3 });
+    expect(r.unknown).toEqual(["Objet inconnu"]);
+  });
+  it("refuses a third ring", () => {
+    const r = parseItemList("Anneau A\nAnneau A\nAnneau A", ITEMS);
+    expect(r.unknown).toHaveLength(1);
+  });
+  it("has six relic slots", () => expect(slotsFor("dofus")).toHaveLength(6));
+});

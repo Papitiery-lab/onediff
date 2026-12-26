@@ -1,0 +1,219 @@
+/**
+ * Dofus PvP: the build model. Pure functions only (no React, no fetch), so the page, the share link and the tests use the same code.
+ * Data comes from src/games/dofus/data (a snapshot of dofusdude and DofusDB, see scripts/dofus-snapshot.mjs).
+ */
+export type Slot = "amulet" | "ring" | "belt" | "boots" | "hat" | "cloak" | "shield" | "weapon" | "pet" | "mount" | "dofus" | "trophy";
+/** One effect line of an item: [effect id, min, max]. */
+export type Effect = [id: number, min: number, max: number];
+export type Item = {
+  i: number;
+  n: string;
+  e: string;
+  k: Slot;
+  t: number;
+  l: number;
+  /** Icon number on the dofusdude image server. */
+  ic: number;
+  f: Effect[];
+  /** Set id. */
+  s?: number;
+  /** Weapon: AP cost, range [min, max], critical chance, critical bonus, casts per turn. */
+  w?: { ap: number; r: [number, number]; c: number; cb: number; m: number };
+};
+export type ItemSet = { i: number; n: string; e: string; l: number; b: Record<string, Effect[]> };
+export type ClassInfo = {
+  i: number;
+  s: string;
+  n: string;
+  e: string;
+  d: [string, string];
+  g: [string, string];
+  img: string;
+  cost: Record<CapKey, [number, number][]>;
+};
+export type CapKey = "vit" | "wis" | "str" | "int" | "cha" | "agi";
+export const CAP_KEYS: CapKey[] = ["vit", "wis", "str", "int", "cha", "agi"];
+
+/** The 17 places of a build. A Dofus or a trophy fits any of the six last ones. */
+export const SLOT_IDS = ["amulet", "ring1", "ring2", "belt", "boots", "hat", "cloak", "shield", "weapon", "pet", "mount", "d1", "d2", "d3", "d4", "d5", "d6"] as const;
+export type SlotId = (typeof SLOT_IDS)[number];
+export const slotKind = (id: SlotId): "amulet" | "ring" | "belt" | "boots" | "hat" | "cloak" | "shield" | "weapon" | "pet" | "mount" | "relic" => (id.startsWith("ring") ? "ring" : id.startsWith("d") ? "relic" : (id as "amulet"));
+export const slotsFor = (k: Slot): SlotId[] => (k === "ring" ? ["ring1", "ring2"] : k === "dofus" || k === "trophy" ? ["d1", "d2", "d3", "d4", "d5", "d6"] : [k as SlotId]);
+export const fitsSlot = (item: Pick<Item, "k">, slot: SlotId): boolean => slotsFor(item.k).includes(slot);
+
+/** Statistics we add up, by effect id. Everything else on an item is shown but not summed. */
+export const STAT_BY_ID: Record<number, string> = {
+  9: "vit", 10: "wis", 45: "str", 13: "int", 22: "cha", 36: "agi",
+  12: "ap", 8: "mp", 31: "range", 28: "summons", 24: "init", 25: "pp",
+  59: "flee", 26: "lock", 29: "crit", 32: "power", 121: "heal", 30: "dmg", 38: "critDmg", 62: "pushDmg",
+  46: "critRes", 70: "pushRes", 75: "apDodge", 39: "mpDodge", 64: "apLoss", 50: "mpLoss",
+  49: "dmgNeutral", 48: "dmgEarth", 61: "dmgFire", 27: "dmgWater", 47: "dmgAir",
+  34: "resNeutral", 63: "resEarth", 37: "resFire", 17: "resWater", 16: "resAir",
+  33: "flatResNeutral", 15: "flatResEarth", 14: "flatResFire", 82: "flatResWater", 60: "flatResAir",
+  108: "rangedRes", 65: "meleeRes", 71: "rangedDmg",
+};
+export const STAT_KEYS = [...new Set(Object.values(STAT_BY_ID))];
+export type StatKey = string;
+
+/** What PvP players read first, in display order. */
+export const STAT_GROUPS: { id: "main" | "mobility" | "defense" | "offense" | "characteristics"; keys: string[] }[] = [
+  { id: "main", keys: ["ap", "mp", "range", "summons", "init", "vit"] },
+  { id: "mobility", keys: ["flee", "lock", "apDodge", "mpDodge", "apLoss", "mpLoss"] },
+  { id: "defense", keys: ["resNeutral", "resEarth", "resFire", "resWater", "resAir", "flatResNeutral", "flatResEarth", "flatResFire", "flatResWater", "flatResAir", "critRes", "pushRes", "meleeRes", "rangedRes"] },
+  { id: "offense", keys: ["dmg", "dmgNeutral", "dmgEarth", "dmgFire", "dmgWater", "dmgAir", "power", "crit", "critDmg", "pushDmg", "heal", "rangedDmg"] },
+  { id: "characteristics", keys: ["str", "int", "cha", "agi", "wis", "pp"] },
+];
+/** Percent resistances stop counting past this value (usual cap; shown as a hint, the raw total stays visible). */
+export const RES_CAP = 50;
+export const PERCENT_KEYS = new Set(["resNeutral", "resEarth", "resFire", "resWater", "resAir", "crit", "meleeRes", "rangedRes", "rangedDmg"]);
+
+export type Roll = "max" | "avg" | "min";
+export type Points = Record<CapKey, number>;
+export type Build = {
+  id: string;
+  at: string;
+  name: string;
+  cls: string;
+  level: number;
+  roll: Roll;
+  slots: Partial<Record<SlotId, number>>;
+  points: Points;
+  scrolls: boolean;
+  note: string;
+  /** Where it was started from: a share link, a pasted list, or 1DIFF's own editor. */
+  source?: "editor" | "link" | "list" | "copy";
+};
+export const emptyPoints = (): Points => ({ vit: 0, wis: 0, str: 0, int: 0, cha: 0, agi: 0 });
+export const newBuild = (id: string, now = new Date().toISOString()): Build => ({ id, at: now, name: "", cls: "", level: 200, roll: "max", slots: {}, points: emptyPoints(), scrolls: true, note: "", source: "editor" });
+
+/** Capital points a character has at a level (5 per level after the first, as in the game: an estimate shown as such). */
+export const capitalAt = (level: number) => Math.max(0, (level - 1) * 5);
+/** Capital points spent to put `n` points in a characteristic, given the class' price steps ([[from, price], …]). */
+export function capitalCost(steps: [number, number][] | undefined, n: number): number {
+  if (!steps?.length) return n;
+  let cost = 0;
+  for (let p = 0; p < n; p++) {
+    let price = steps[0][1];
+    for (const [from, c] of steps) if (p >= from) price = c;
+    cost += price;
+  }
+  return cost;
+}
+
+const pick = (e: Effect, roll: Roll) => (roll === "max" ? e[2] : roll === "min" ? e[1] : Math.round((e[1] + e[2]) / 2));
+
+export type Computed = {
+  stats: Record<string, number>;
+  /** Pieces worn per set id, and the set bonus line each one added. */
+  sets: { id: number; count: number }[];
+  capital: { used: number; total: number };
+  warnings: ("duplicate" | "level" | "capital")[];
+};
+
+/** Adds up a build: base values, invested points, scrolls, items (at the chosen roll) and set bonuses. */
+export function computeBuild(build: Build, byId: Map<number, Item>, setsById: Map<number, ItemSet>, cls?: ClassInfo): Computed {
+  const stats: Record<string, number> = Object.fromEntries(STAT_KEYS.map((k) => [k, 0]));
+  stats.ap = build.level >= 100 ? 7 : 6;
+  stats.mp = 3;
+  stats.summons = 1;
+  stats.pp = 100;
+  const warnings = new Set<Computed["warnings"][number]>();
+  const add = (list: Effect[], roll: Roll) => {
+    for (const e of list) {
+      const key = STAT_BY_ID[e[0]];
+      if (key) stats[key] += pick(e, roll);
+    }
+  };
+  let used = 0;
+  for (const k of Object.keys(build.points) as CapKey[]) {
+    const n = Math.max(0, Math.floor(build.points[k] || 0));
+    used += capitalCost(cls?.cost[k], n);
+    stats[{ vit: "vit", wis: "wis", str: "str", int: "int", cha: "cha", agi: "agi" }[k]] += n + (build.scrolls ? 100 : 0);
+  }
+  const seen = new Set<number>();
+  const perSet = new Map<number, number>();
+  for (const id of SLOT_IDS) {
+    const itemId = build.slots[id];
+    const item = itemId == null ? undefined : byId.get(itemId);
+    if (!item) continue;
+    if (seen.has(item.i)) warnings.add("duplicate");
+    seen.add(item.i);
+    if (item.l > build.level) warnings.add("level");
+    add(item.f, build.roll);
+    if (item.s) perSet.set(item.s, (perSet.get(item.s) ?? 0) + 1);
+  }
+  const sets: Computed["sets"] = [];
+  for (const [id, count] of perSet) {
+    sets.push({ id, count });
+    const bonus = setsById.get(id)?.b[String(count)];
+    if (bonus) add(bonus, "max");
+  }
+  const total = capitalAt(build.level);
+  if (used > total) warnings.add("capital");
+  return { stats, sets: sets.sort((a, b) => b.count - a.count), capital: { used, total }, warnings: [...warnings] };
+}
+
+/** Lowercase, no accents, letters and digits only: how names are compared. */
+export const fold = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+
+/**
+ * Reads a pasted list (one item name per line, French or English, bullets and counts ignored) and puts each item in its
+ * place. Returns the build slots and the lines that matched no item.
+ */
+export function parseItemList(text: string, items: Item[]): { slots: Partial<Record<SlotId, number>>; unknown: string[] } {
+  const index = new Map<string, Item>();
+  for (const it of items) {
+    // On a name shared by several items, the higher level (the PvP one) wins.
+    for (const n of [fold(it.n), fold(it.e)]) {
+      const old = index.get(n);
+      if (!old || it.l > old.l) index.set(n, it);
+    }
+  }
+  const slots: Partial<Record<SlotId, number>> = {};
+  const unknown: string[] = [];
+  for (const raw of text.split(/\r?\n|;/)) {
+    const line = fold(raw.replace(/^\s*(?:[-*•]|\d+[.)])\s*/, "").replace(/\s*x\s*\d+$/i, ""));
+    if (!line) continue;
+    const item = index.get(line);
+    if (!item) {
+      unknown.push(raw.trim());
+      continue;
+    }
+    const free = slotsFor(item.k).find((s) => slots[s] == null);
+    if (free) slots[free] = item.i;
+    else unknown.push(raw.trim());
+  }
+  return { slots, unknown };
+}
+
+type Packed = { n: string; c: string; l: number; r: Roll; s: number[]; p: number[]; sc: 0 | 1; o: string };
+const POINT_ORDER: CapKey[] = ["vit", "wis", "str", "int", "cha", "agi"];
+
+/** A build as a short text for a share link (URL-safe). Nothing about the player is in it. */
+export function encodeBuild(b: Build): string {
+  const packed: Packed = { n: b.name, c: b.cls, l: b.level, r: b.roll, s: SLOT_IDS.map((s) => b.slots[s] ?? 0), p: POINT_ORDER.map((k) => b.points[k]), sc: b.scrolls ? 1 : 0, o: b.note };
+  const bytes = new TextEncoder().encode(JSON.stringify(packed));
+  let bin = "";
+  for (const x of bytes) bin += String.fromCharCode(x);
+  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+export function decodeBuild(code: string, id: string, now = new Date().toISOString()): Build | null {
+  try {
+    const bin = atob(code.replace(/-/g, "+").replace(/_/g, "/"));
+    const p = JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0)))) as Packed;
+    if (!Array.isArray(p.s) || p.s.length !== SLOT_IDS.length || !Array.isArray(p.p) || p.p.length !== 6) return null;
+    const num = (x: unknown, max: number) => (typeof x === "number" && Number.isFinite(x) ? Math.min(max, Math.max(0, Math.floor(x))) : 0);
+    return {
+      id, at: now, name: String(p.n ?? "").slice(0, 60), cls: String(p.c ?? "").slice(0, 24), level: Math.min(200, Math.max(1, num(p.l, 200) || 200)),
+      roll: p.r === "min" || p.r === "avg" ? p.r : "max",
+      slots: Object.fromEntries(SLOT_IDS.flatMap((s, i) => (num(p.s[i], 1_000_000) ? [[s, num(p.s[i], 1_000_000)]] : []))),
+      points: Object.fromEntries(POINT_ORDER.map((k, i) => [k, num(p.p[i], 1000)])) as Points,
+      scrolls: p.sc === 1, note: String(p.o ?? "").slice(0, 400), source: "link",
+    };
+  } catch {
+    return null;
+  }
+}
+
+/** Icon of an item on the dofusdude image server (hotlinked, never copied to 1DIFF). */
+export const itemIcon = (ic: number) => `https://api.dofusdu.de/dofus3/v1/img/item/${ic}-64.png`;

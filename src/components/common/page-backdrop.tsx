@@ -6,7 +6,7 @@ import { GameHalo } from "@/components/common/game-halo";
 import { HomeDecor } from "@/components/common/home-decor";
 
 // The homes have their own big hero (HeroBackdrop).
-const HOMES = new Set(["/", "/aoe4", "/lol", "/sc2", "/pokemon-champions", "/tft", "/hots", "/dow4", "/wow", "/wow/forever"]);
+const HOMES = new Set(["/", "/dofus", "/aoe4", "/lol", "/sc2", "/pokemon-champions", "/tft", "/hots", "/dow4", "/wow", "/wow/forever"]);
 
 /**
  * The common page template (mockup « Gabarit commun à toutes les pages »), behind every page title:
