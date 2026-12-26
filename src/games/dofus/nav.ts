@@ -11,14 +11,14 @@ export const DOFUS_NAV: GameNav = {
       label: "myProfile",
       href: "/dofus/suivi",
       icon: "me",
-      links: [{ href: "/dofus/suivi", label: "dofusTracker", desc: "dofusTrackerDesc" }],
+      links: [{ href: "/dofus/suivi", since: "2026-12-26", label: "dofusTracker", desc: "dofusTrackerDesc" }],
     },
     {
       label: "learn",
       href: "/dofus/encyclopedie",
       icon: "learn",
       links: [
-        { href: "/dofus/encyclopedie", label: "encyclopedia", desc: "dofusEncDesc", match: ["/dofus/encyclopedie/objets", "/dofus/encyclopedie/panoplies", "/dofus/encyclopedie/classes"] },
+        { href: "/dofus/encyclopedie", since: "2026-12-26", label: "encyclopedia", desc: "dofusEncDesc", match: ["/dofus/encyclopedie/objets", "/dofus/encyclopedie/panoplies", "/dofus/encyclopedie/classes"] },
         { href: "/dofus/videos", label: "videos", desc: "videosDesc" },
       ],
     },
@@ -27,8 +27,8 @@ export const DOFUS_NAV: GameNav = {
       href: "/dofus/constructeur",
       icon: "builds",
       links: [
-        { href: "/dofus/constructeur", label: "dofusBuilder", desc: "dofusBuilderDesc" },
-        { href: "/dofus/builds", label: "dofusMyBuilds", desc: "dofusMyBuildsDesc" },
+        { href: "/dofus/constructeur", since: "2026-12-26", label: "dofusBuilder", desc: "dofusBuilderDesc" },
+        { href: "/dofus/builds", since: "2026-12-26", label: "dofusMyBuilds", desc: "dofusMyBuildsDesc" },
       ],
     },
   ],
