@@ -6929,12 +6929,6 @@
     "nextVsRank": "{value} against {ref} for the winners at your rank.",
     "nextWorth": "It is the most worthwhile progress."
   },
-  "MembersGate": {
-    "lolTitle": "League of Legends is for signed-in players",
-    "tftTitle": "TFT is for signed-in players",
-    "text": "Sign in or create a free account in a few seconds. Everything else on 1DIFF stays open to everyone.",
-    "cta": "Sign in"
-  },
   "Dofus": {
     "title": "Dofus PvP",
     "intro": "Plan your builds, track your Kolizeum fights and learn at your own pace. A free, ad-free space made to help you improve at PvP.",

@@ -6929,12 +6929,6 @@
     "nextVsRank": "{value} contre {ref} pour les gagnants de ton rang.",
     "nextWorth": "C'est le progrès le plus rentable."
   },
-  "MembersGate": {
-    "lolTitle": "League of Legends est réservé aux comptes",
-    "tftTitle": "TFT est réservé aux comptes",
-    "text": "Connecte-toi ou crée un compte gratuit en quelques secondes. Tout le reste de 1DIFF reste ouvert à tous.",
-    "cta": "Me connecter"
-  },
   "Dofus": {
     "title": "Dofus PvP",
     "intro": "Prépare tes builds, suis tes combats Kolizéum et apprends à ton rythme. Un espace gratuit, sans pub, pensé pour progresser en PvP.",

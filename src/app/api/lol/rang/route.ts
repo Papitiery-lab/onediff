@@ -1,12 +1,8 @@
-import { currentUser } from "@/core/account/current";
-import { hasDatabase } from "@/core/db";
 import { getRanks, hasRiotKey } from "@/games/lol/riot/client";
 import { isPlatform } from "@/games/lol/riot/regions";
 
 /** Rank of one player in solo/duo or flex, for the little rank tags of a game (loaded when the game is opened). */
 export async function GET(req: Request) {
-  // The proxy only checks that a session cookie exists: here the session itself must be a real one before a Riot call is spent.
-  if (hasDatabase() && !(await currentUser())) return Response.json({ error: "sign_in_required" }, { status: 401 });
   const u = new URL(req.url);
   const platform = u.searchParams.get("platform");
   const puuid = u.searchParams.get("puuid") ?? "";
