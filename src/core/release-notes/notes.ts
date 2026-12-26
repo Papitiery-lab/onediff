@@ -20,25 +20,6 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 export const NOTES: ReleaseNote[] = [
   {
     date: "2026-12-26",
-    title: b("Nouveau : Dofus PvP, en avant-première pour les comptes", "New: Dofus PvP, a preview for signed-in players"),
-    summary: b(
-      "Compose tes builds, suis tes combats Kolizéum et parcours l'encyclopédie, dans un espace réservé aux comptes.",
-      "Build your gear, track your Kolizéum fights and browse the encyclopedia, in a space for signed-in players.",
-    ),
-    groups: [
-      {
-        title: b("Dofus PvP", "Dofus PvP"),
-        items: [
-          b("Constructeur de build : 17 emplacements, totaux, bonus de panoplie, partage par lien.", "Build maker: 17 slots, totals, set bonuses, share by link."),
-          b("Suivi de combats Kolizéum en deux touches, avec tes statistiques et ta cote.", "Kolizéum fight tracker in two taps, with your stats and rating."),
-          b("Encyclopédie : objets, panoplies, classes et leurs sorts. Vidéos de créateurs PvP.", "Encyclopedia: items, sets, classes and their spells. PvP creator videos."),
-          b("Site non officiel, sans lien avec Ankama ; données de dofusdude et DofusDB.", "Unofficial site, not affiliated with Ankama; data from dofusdude and DofusDB."),
-        ],
-      },
-    ],
-  },
-  {
-    date: "2026-12-26",
     title: b("Pokémon Champions : chaque onglet du profil a ses propres chiffres", "Pokémon Champions: each profile tab has its own figures"),
     summary: b(
       "Classé, Entraînement et 1DIFF ont chacun leurs statistiques, des chiffres plus compacts sur téléphone.",

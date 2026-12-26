@@ -9,8 +9,8 @@ describe("invite gate", () => {
     expect(isSiteClosed(" Closed ")).toBe(true);
   });
   it("asks for a sign-in on LoL and TFT only", () => {
-    for (const p of ["/lol", "/lol/champions", "/en/lol/joueurs/euw/a-b", "/tft", "/en/tft/meta", "/api/lol/tier-list", "/api/tft/x", "/dofus", "/dofus/constructeur?partage=x", "/en/dofus/encyclopedie", "/api/dofus/builds", "/api/dofus/combats"]) expect(isMembersPath(p)).toBe(true);
-    for (const p of ["/", "/aoe4", "/en/aoe4", "/lolita", "/tftx", "/dofusx", "/dofuss/a", "/sc2/lol", "/api/suggestions", "/compte"]) expect(isMembersPath(p)).toBe(false);
+    for (const p of ["/lol", "/lol/champions", "/en/lol/joueurs/euw/a-b", "/tft", "/en/tft/meta", "/api/lol/tier-list", "/api/tft/x"]) expect(isMembersPath(p)).toBe(true);
+    for (const p of ["/", "/aoe4", "/en/aoe4", "/lolita", "/tftx", "/sc2/lol", "/api/suggestions", "/compte"]) expect(isMembersPath(p)).toBe(false);
   });
   it("keeps sign-in reachable", () => {
     expect(isOpenPath("/compte")).toBe(true);
@@ -30,8 +30,6 @@ describe("invite gate", () => {
 describe("members page", () => {
   it("invites to sign in, in the visitor's language", () => {
     expect(closedPage("/lol", true)).toContain("réservés aux comptes");
-    expect(closedPage("/dofus/suivi", true)).toContain('href="/compte"');
-    expect(closedPage("/en/dofus", true)).toContain("signed-in");
     expect(closedPage("/en/tft", true)).toContain("signed-in players");
     expect(closedPage("/lol", true)).toContain('href="/compte"');
   });
