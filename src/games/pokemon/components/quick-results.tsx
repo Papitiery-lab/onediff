@@ -33,10 +33,9 @@ function Line({ r, lang, label }: { r: Tally; lang: Lang; label: string }) {
  * of result kept apart (ranked games played in the game and entered by hand, training against the site, duels against
  * other 1DIFF players). Ranked results are entered in one tap: pick a team, press Win or Loss.
  */
-export function ProfileHub({ teams, battles, onAdd, onTeams }: { teams: SavedTeam[]; battles: Battle[]; onAdd: (b: Battle) => void; onTeams: (fn: (cur: SavedTeam[]) => SavedTeam[]) => void }) {
+export function ProfileHub({ teams, battles, onAdd, onTeams, kind, onKind }: { kind: Kind; onKind: (k: Kind) => void; teams: SavedTeam[]; battles: Battle[]; onAdd: (b: Battle) => void; onTeams: (fn: (cur: SavedTeam[]) => SavedTeam[]) => void }) {
   const t = useTranslations("PokemonPlayer");
   const lang = useLocale() as Lang;
-  const [kind, setKind] = useState<Kind>("ranked");
   const [teamId, setTeamId] = useState("");
   const [renaming, setRenaming] = useState("");
   const [newName, setNewName] = useState("");
@@ -64,7 +63,7 @@ export function ProfileHub({ teams, battles, onAdd, onTeams }: { teams: SavedTea
 
       <div role="tablist" aria-label={t("profileTitle")} className="grid grid-cols-3 gap-1 rounded-xl border border-border bg-card p-1">
         {KINDS.map((k) => (
-          <button key={k} type="button" role="tab" aria-selected={kind === k} onClick={() => setKind(k)} className={cn("min-h-11 rounded-lg px-1 text-sm font-semibold leading-tight", kind === k ? "bg-brand text-on-brand" : "text-muted-foreground hover:bg-muted")}>
+          <button key={k} type="button" role="tab" aria-selected={kind === k} onClick={() => onKind(k)} className={cn("min-h-11 rounded-lg px-1 text-sm font-semibold leading-tight", kind === k ? "bg-brand text-on-brand" : "text-muted-foreground hover:bg-muted")}>
             {t(`kind.${k}`)}
           </button>
         ))}
@@ -117,7 +116,7 @@ export function ProfileHub({ teams, battles, onAdd, onTeams }: { teams: SavedTea
                   </span>
                   <span className="min-w-0 flex-1 truncate font-semibold">{teamName(r.teamId)}</span>
                 </span>
-                {tm && (
+                {tm && kind === "ranked" && (
                   <div className="flex flex-wrap items-center gap-2">
                     {renaming === tm.id ? (
                       <>
