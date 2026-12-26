@@ -28,6 +28,7 @@ export const WOW_NAV: GameNav = {
       links: [
         { href: "/wow/mythique-plus", label: "wowMetaPve", desc: "wowMetaPveDesc", group: "wowGroupPve" },
         { href: "/wow/mythique-plus/builds", label: "wowTop", desc: "wowTopDesc", group: "wowGroupPve" },
+        { href: "/wow/guides/builds", label: "wowRaidBuilds", desc: "wowBuildsDesc", group: "wowGroupPve" },
         { href: "/wow/mythique-plus/tier-list", label: "wowTier", desc: "wowTierDesc", group: "wowGroupPve" },
         { href: "/wow/routes", label: "wowRoutes", desc: "wowRoutesDesc", group: "wowGroupPve" },
         { href: "/wow/pvp", label: "wowMetaPvp", desc: "wowMetaPvpDesc", group: "wowGroupPvp", soon: !OPEN.blizzard },

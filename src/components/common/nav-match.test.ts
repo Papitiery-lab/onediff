@@ -104,6 +104,10 @@ describe("WoW Forever navigation (lot 60)", () => {
     for (const p of ["/wow/forever/personnage", "/wow/forever/guilde", "/wow/forever/guilde/eu/x", "/wow/forever/eu/realm/name"]) expect(f(p)).toBe("wowArmory");
     expect(f("/wow/forever/hotel-des-ventes")).toBe("tools");
   });
+  it("keeps the raid builds page in Meta PvE, next to Top by spec", () => {
+    expect(WOW_NAV.tabs.find((t) => t.label === "meta")?.links?.map((l) => l.label)).toContain("wowRaidBuilds");
+    expect(activeTab(WOW_NAV, "/wow/guides/builds", none)?.label).toBe("meta");
+  });
   it("orders PvE then PvP in Learn and Meta", () => {
     const labels = (tab: string) => WOW_FOREVER_NAV.tabs.find((t) => t.label === tab)?.links?.map((l) => l.label);
     expect(labels("learn")).toEqual(["wowGuidesBoth", "wowLeveling", "wowBoss", "wowDungeons", "wowGear", "wowEconomy", "wowAdvice"]);
