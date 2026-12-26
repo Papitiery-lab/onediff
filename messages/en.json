@@ -1440,8 +1440,8 @@
     "dofusBuilderDesc": "Put together your PvP build",
     "dofusMyBuilds": "My builds",
     "dofusMyBuildsDesc": "Saved, shared, imported",
-    "dofusSolver": "Gear solver",
-    "dofusSolverDesc": "Goals in, 10 builds out"
+    "dofusSolver": "The Forge",
+    "dofusSolverDesc": "Find your build: your goals in, 10 builds out"
   },
   "Lol": {
     "hubSignIn": "Sign in to see your profile and games.",
@@ -7041,7 +7041,8 @@
       "level": "An item is above the character's level.",
       "duplicate": "The same item is equipped twice.",
       "capital": "You spent more capital than this level gives.",
-      "petMount": "A pet and a mount share one place in the game: their bonuses don't stack."
+      "petMount": "A pet and a mount share one place in the game: their bonuses don't stack.",
+      "condition": "An item has an equip condition this build does not meet (AP, MP or a characteristic)."
     },
     "weaponLine": "{ap} AP · range {min}-{max} · {crit}% critical",
     "groups": {
@@ -7218,9 +7219,9 @@
     "gateTitle": "Dofus PvP is for signed-in players",
     "gateText": "Sign in or create a free account in a few seconds to try the preview.",
     "gateCta": "Sign in",
-    "solverTitle": "PvP gear solver",
+    "solverTitle": "The Forge",
     "solverSeo": "Find the best Dofus gear for your AP, MP, resistance and damage goals, with locks and banned items.",
-    "solverIntro": "State your goals (for example 11 AP, 5 MP, as much survivability as possible): the solver searches for gear that reaches them and offers the 10 best builds. Tap an item to keep it in the next search, or ban it. You can open a result in the builder.",
+    "solverIntro": "State your goals (for example 11 AP, 5 MP, as much survivability as possible): the tool searches for gear that reaches them and offers the 10 best builds. Tap an item to keep it in the next search, or ban it. You can open a result in the builder.",
     "solverSurvNote": "Survivability is our own index: life and flat resistances, divided by what is left after the average percent resistance (capped at 50%). Points are spread automatically: the chosen vitality first, then everything in the element. Rolls, capital per level and base AP/MP are estimates.",
     "solverChar": "Your character",
     "solverGoals": "Goals",
@@ -7259,10 +7260,11 @@
     "banToast": "Item banned",
     "steering": "Kept and banned for the next search",
     "openInBuilder": "Open in the builder",
-    "solverBuildName": "Solver build",
-    "tileSolver": "Gear solver",
+    "solverBuildName": "Forge result",
+    "tileSolver": "The Forge",
     "banned": "Banned items",
     "chooseClass": "Choose",
-    "solverUnchecked": "Not checked yet: the equipment conditions of some items and the AP, MP and range caps. Review the result before relying on it."
+    "solverUnchecked": "Not checked yet: conditions tied to set bonuses or subscription. Totals are capped at 12 AP, 6 MP and 9 range, and AP, MP and characteristic conditions are checked.",
+    "solverTagline": "Find your PvP build"
   }
 }

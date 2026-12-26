@@ -20,10 +20,10 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 export const NOTES: ReleaseNote[] = [
   {
     date: "2026-12-27",
-    title: b("Nouveau : le solveur de stuff Dofus PvP", "New: the Dofus PvP gear solver"),
+    title: b("Nouveau : La Forge, pour trouver ton stuff Dofus PvP", "New: The Forge, to find your Dofus PvP build"),
     summary: b(
-      "Donne tes objectifs (PA, PM, résistances, dégâts) et le solveur te propose les 10 meilleurs équipements.",
-      "State your goals (AP, MP, resistances, damage) and the solver offers the 10 best gear sets.",
+      "Donne tes objectifs (PA, PM, résistances, dégâts) et l'outil te propose les 10 meilleurs équipements.",
+      "State your goals (AP, MP, resistances, damage) and the tool offers the 10 best gear sets.",
     ),
     groups: [
       {
@@ -226,7 +226,7 @@ export const NOTES: ReleaseNote[] = [
       {
         title: b("WoW Forever", "WoW Forever"),
         items: [
-          b("Les classements et la tier list de raid sont retirés du menu tant que Warcraft Logs n'a aucun parse Forever : ils reviennent dès que les données arrivent.", "Raid rankings and the raid tier list are out of the menu while Warcraft Logs has no Forever parses: they come back as soon as data arrives."),
+          b("Les classements et la tier list de raid de WoW Forever sont de retour dans le menu Méta : les parses de Warcraft Logs s'affichent (Onyxia pour commencer).", "The WoW Forever raid rankings and raid tier list are back in the Meta menu: Warcraft Logs parses now show (Onyxia first)."),
         ],
       },
       {

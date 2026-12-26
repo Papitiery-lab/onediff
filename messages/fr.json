@@ -1440,8 +1440,8 @@
     "dofusBuilderDesc": "Compose ton build PvP",
     "dofusMyBuilds": "Mes builds",
     "dofusMyBuildsDesc": "Enregistrés, partagés, importés",
-    "dofusSolver": "Solveur de stuff",
-    "dofusSolverDesc": "Objectifs en entrée, 10 builds en sortie"
+    "dofusSolver": "La Forge",
+    "dofusSolverDesc": "Trouve ton stuff : tes objectifs en entrée, 10 builds en sortie"
   },
   "Lol": {
     "hubSignIn": "Connecte-toi pour retrouver ton profil et tes parties.",
@@ -7041,7 +7041,8 @@
       "level": "Un objet dépasse le niveau du personnage.",
       "duplicate": "Un même objet est équipé deux fois.",
       "capital": "Tu as dépensé plus de capital que le niveau n'en donne.",
-      "petMount": "Un familier et une monture se partagent la même place en jeu : leurs bonus ne se cumulent pas."
+      "petMount": "Un familier et une monture se partagent la même place en jeu : leurs bonus ne se cumulent pas.",
+      "condition": "Un objet a une condition d'équipement que ce build ne remplit pas (PA, PM ou caractéristique)."
     },
     "weaponLine": "{ap} PA · portée {min}-{max} · {crit} % critique",
     "groups": {
@@ -7218,9 +7219,9 @@
     "gateTitle": "Dofus PvP est réservé aux comptes",
     "gateText": "Connecte-toi ou crée un compte gratuit en quelques secondes pour essayer l'avant-première.",
     "gateCta": "Me connecter",
-    "solverTitle": "Solveur de stuff PvP",
+    "solverTitle": "La Forge",
     "solverSeo": "Trouve le meilleur équipement Dofus pour tes objectifs de PA, PM, résistances et dégâts, avec verrous et objets bannis.",
-    "solverIntro": "Donne tes objectifs (par exemple 11 PA, 5 PM, le plus de survie possible) : le solveur cherche l'équipement qui les atteint et te propose les 10 meilleurs builds. Touche un objet pour le garder à la prochaine recherche, ou bannis-le. Tu peux ouvrir un résultat dans le constructeur.",
+    "solverIntro": "Donne tes objectifs (par exemple 11 PA, 5 PM, le plus de survie possible) : l'outil cherche l'équipement qui les atteint et te propose les 10 meilleurs builds. Touche un objet pour le garder à la prochaine recherche, ou bannis-le. Tu peux ouvrir un résultat dans le constructeur.",
     "solverSurvNote": "La survie est un indice maison : vie et résistances fixes, divisées par ce qu'il reste après la moyenne des résistances en pourcentage (plafonnées à 50 %). Les points sont répartis automatiquement : d'abord la vitalité choisie, puis tout dans l'élément. Les jets, le capital par niveau et les bases de PA/PM sont des estimations.",
     "solverChar": "Ton personnage",
     "solverGoals": "Objectifs",
@@ -7259,10 +7260,11 @@
     "banToast": "Objet banni",
     "steering": "Gardés et bannis pour la prochaine recherche",
     "openInBuilder": "Ouvrir dans le constructeur",
-    "solverBuildName": "Build du solveur",
-    "tileSolver": "Solveur de stuff",
+    "solverBuildName": "Build de La Forge",
+    "tileSolver": "La Forge",
     "banned": "Objets bannis",
     "chooseClass": "Choisir",
-    "solverUnchecked": "Pas encore vérifié : les conditions d'équipement propres à certains objets et les plafonds de PA, PM et portée. Contrôle le résultat avant de t'en servir."
+    "solverUnchecked": "Pas encore vérifié : les conditions liées aux bonus de panoplie ou à l'abonnement. Les totaux sont plafonnés à 12 PA, 6 PM et 9 de portée, et les conditions de PA, PM et de caractéristiques sont contrôlées.",
+    "solverTagline": "Trouve ton stuff PvP"
   }
 }
