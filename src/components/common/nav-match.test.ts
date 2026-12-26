@@ -109,6 +109,6 @@ describe("WoW Forever navigation (lot 60)", () => {
     expect(labels("learn")).toEqual(["wowGuidesBoth", "wowLeveling", "wowBoss", "wowDungeons", "wowGear", "wowEconomy", "wowAdvice"]);
     // Meta (numbers only) is gone while Warcraft Logs has no Forever parses; with parses it holds the tier list and the rankings.
     expect(OPEN.wowForeverRaidParses ? labels("meta") : undefined).toEqual(OPEN.wowForeverRaidParses ? ["wowRaidTier", "wowRaidRank"] : undefined);
-    expect(WOW_NAV.tabs.find((t) => t.label === "learn")?.links?.map((l) => l.label)).toEqual(["wowPve", "wowLoot", "wowTalents", "wowAdvice", "wowPvp", "wowPvpAdvice", "wowVideos"]);
+    expect(WOW_NAV.tabs.find((t) => t.label === "learn")?.links?.map((l) => l.label)).toEqual(["wowGuidesPve", "wowLoot", "wowTalents", "wowAdvice", "wowGuidesPvp", "wowPvpAdvice", "wowVideos"]);
   });
 });

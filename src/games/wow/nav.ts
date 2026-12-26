@@ -40,11 +40,11 @@ export const WOW_NAV: GameNav = {
       href: "/wow/guides",
       icon: "learn",
       links: [
-        { href: "/wow/guides", label: "wowPve", desc: "wowPveDesc" },
+        { href: "/wow/guides", label: "wowGuidesPve", desc: "wowPveDesc" },
         { href: "/wow/guides/butin", label: "wowLoot", desc: "wowLootDesc", soon: !OPEN.blizzard },
         { href: "/wow/talents", label: "wowTalents", desc: "wowTalentsDesc" },
         { href: "/wow/conseils", label: "wowAdvice", desc: "wowAdviceDesc" },
-        { href: "/wow/guides/pvp", label: "wowPvp", desc: "wowPvpDesc", soon: !OPEN.blizzard },
+        { href: "/wow/guides/pvp", label: "wowGuidesPvp", desc: "wowPvpDesc", soon: !OPEN.blizzard },
         { href: "/wow/conseils/pvp", label: "wowPvpAdvice", desc: "wowPvpAdviceDesc" },
         { href: "/wow/videos", label: "wowVideos", desc: "wowVideosDesc" },
       ],
