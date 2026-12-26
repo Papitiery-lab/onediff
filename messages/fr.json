@@ -7199,6 +7199,9 @@
     "tapClass": "Touche une classe",
     "exploreSpells": "Sorts, objets, panoplies et classes",
     "exploreVideos": "Créateurs PvP à suivre",
-    "winsOf": "{w} V sur {n}"
+    "winsOf": "{w} V sur {n}",
+    "gateTitle": "Dofus PvP est réservé aux comptes",
+    "gateText": "Connecte-toi ou crée un compte gratuit en quelques secondes pour essayer l'avant-première.",
+    "gateCta": "Me connecter"
   }
 }

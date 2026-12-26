@@ -7199,6 +7199,9 @@
     "tapClass": "Tap a class",
     "exploreSpells": "Spells, items, sets and classes",
     "exploreVideos": "PvP creators to follow",
-    "winsOf": "{w} W of {n}"
+    "winsOf": "{w} W of {n}",
+    "gateTitle": "Dofus PvP is for signed-in players",
+    "gateText": "Sign in or create a free account in a few seconds to try the preview.",
+    "gateCta": "Sign in"
   }
 }
