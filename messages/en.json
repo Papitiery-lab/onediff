@@ -1441,7 +1441,9 @@
     "dofusMyBuilds": "My builds",
     "dofusMyBuildsDesc": "Saved, shared, imported",
     "dofusSolver": "The Forge",
-    "dofusSolverDesc": "Find your build: your goals in, 10 builds out"
+    "dofusSolverDesc": "Find your build: your goals in, 10 builds out",
+    "dofusGallery": "Build gallery",
+    "dofusGalleryDesc": "Builds to reuse"
   },
   "Lol": {
     "hubSignIn": "Sign in to see your profile and games.",
@@ -7265,6 +7267,31 @@
     "banned": "Banned items",
     "chooseClass": "Choose",
     "solverUnchecked": "Not checked yet: conditions tied to set bonuses or subscription. Totals are capped at 12 AP, 6 MP and 9 range, and AP, MP and characteristic conditions are checked.",
-    "solverTagline": "Find your PvP build"
+    "solverTagline": "Find your PvP build",
+    "galleryTitle": "Build gallery",
+    "galleryTagline": "Builds to reuse, composed by 1DIFF and by the community",
+    "gallerySeo": "Dofus PvP builds to reuse: composed by 1DIFF and published by players, all wearable in game.",
+    "galleryIntro": "The “1DIFF” builds are composed with The Forge and checked to be wearable in game. The others are published by players, who can withdraw them at any time: a build stays private until its author publishes it. Pick one to tweak it in the builder. An inappropriate name? Report it with the flag.",
+    "gallerySearch": "Search a build",
+    "galleryAllLevels": "All levels",
+    "galleryWho": "Author",
+    "galleryWho_all": "All",
+    "galleryWho_official": "1DIFF",
+    "galleryWho_players": "Players",
+    "galleryEmpty": "No build matches.",
+    "galleryError": "The gallery is not available right now. Try again in a moment.",
+    "galleryBy": "by {name}",
+    "gallerySeen": "Seen at",
+    "galleryOpen": "Reuse",
+    "galleryReport": "Report this build",
+    "galleryReported": "Thanks, it is reported.",
+    "galleryWithdraw": "Withdraw from the gallery",
+    "galleryWithdrawn": "Build withdrawn from the gallery.",
+    "publish": "Publish",
+    "publishTitle": "Publish to the gallery",
+    "published": "Published to the gallery: you can withdraw it at any time.",
+    "publishNotWearable": "This build cannot be worn in game (duplicate, equip condition, pet and mount…). Fix it before publishing.",
+    "publishLimit": "You have 20 public builds: withdraw one first.",
+    "publishError": "Cannot publish right now."
   }
 }

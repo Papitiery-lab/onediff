@@ -346,6 +346,23 @@ export const SCHEMA = [
     deleted_at timestamptz,
     PRIMARY KEY (user_id, id)
   )`,
+  // Public Dofus builds: a player publishes one of their builds (a copy, they can withdraw it), others reuse it. A build with 3 reports from 3 different players is hidden until a person looks at it.
+  `CREATE TABLE IF NOT EXISTS dofus_gallery (
+    id text PRIMARY KEY,
+    user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    author text NOT NULL,
+    data jsonb NOT NULL,
+    source jsonb,
+    published_at timestamptz NOT NULL DEFAULT now(),
+    withdrawn_at timestamptz,
+    hidden boolean NOT NULL DEFAULT false
+  )`,
+  `CREATE TABLE IF NOT EXISTS dofus_gallery_reports (
+    build_id text NOT NULL REFERENCES dofus_gallery(id) ON DELETE CASCADE,
+    user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    at timestamptz NOT NULL DEFAULT now(),
+    PRIMARY KEY (build_id, user_id)
+  )`,
   `CREATE TABLE IF NOT EXISTS dofus_fights (
     user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
     id text NOT NULL,
