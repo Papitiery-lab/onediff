@@ -68,9 +68,7 @@ export async function ForeverTierList({ searchParams }: { searchParams: Promise<
         </Link>
       </nav>
       {rows.length > 0 && <DataStamp season={zone.name} at={Math.max(0, ...specs.flatMap((s) => (s.ranks ?? []).map((r) => r.at ?? 0))) || null} />}
-      {specs.every((x) => x.ranks === null) ? (
-        <EmptyState>{t("refused")}</EmptyState>
-      ) : rows.length === 0 ? (
+      {rows.length === 0 ? (
         <EmptyState>{t("noRows")}</EmptyState>
       ) : (
         <div className="space-y-3">

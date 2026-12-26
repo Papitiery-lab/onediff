@@ -88,9 +88,7 @@ export async function ForeverRaid({ searchParams }: { searchParams: Promise<Sear
         </div>
       )}
       {rows && rows.length > 0 && <DataStamp season={zone.name} at={Math.max(0, ...rows.map((r) => r.at ?? 0)) || null} />}
-      {!rows ? (
-        <EmptyState>{t("refused")}</EmptyState>
-      ) : rows.length === 0 ? (
+      {!rows || rows.length === 0 ? (
         <EmptyState>{t("noRows")}</EmptyState>
       ) : (
         <ol className="space-y-1.5">

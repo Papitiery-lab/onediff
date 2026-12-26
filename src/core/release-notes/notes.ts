@@ -19,24 +19,7 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 
 export const NOTES: ReleaseNote[] = [
   {
-    date: "2026-12-26",
-    title: b("Pokémon Champions : chaque onglet du profil a ses propres chiffres", "Pokémon Champions: each profile tab has its own figures"),
-    summary: b(
-      "Classé, Entraînement et 1DIFF ont chacun leurs statistiques, des chiffres plus compacts sur téléphone.",
-      "Ranked, Training and 1DIFF each have their own statistics, more compact on a phone.",
-    ),
-    groups: [
-      {
-        title: b("Pokémon Champions", "Pokémon Champions"),
-        items: [
-          b("« Mon profil » : les statistiques, l'historique et les conseils suivent l'onglet choisi (Classé, Entraînement, 1DIFF). Les duels contre d'autres joueurs s'appellent maintenant « 1DIFF ».", "\"My profile\": statistics, history and tips follow the chosen tab (Ranked, Training, 1DIFF). Duels against other players are now called \"1DIFF\"."),
-          b("Les chiffres se rangent deux par ligne sur téléphone, et la case Solo n'apparaît que si tu as joué en solo.", "Figures sit two per row on a phone, and the Solo box only appears if you played solo."),
-        ],
-      },
-    ],
-  },
-  {
-    date: "2026-12-26",
+    date: "2027-01-01",
     title: b("Pokémon Champions : pages plus lisibles sur téléphone", "Pokémon Champions: easier to read on a phone"),
     summary: b(
       "Noms de tournois en entier, tableau des vitesses qui tient à l'écran, taux de victoire seulement quand l'échantillon compte.",
@@ -56,7 +39,7 @@ export const NOTES: ReleaseNote[] = [
     ],
   },
   {
-    date: "2026-12-26",
+    date: "2026-12-31",
     title: b("Pokémon Champions : gère tes équipes depuis ton profil", "Pokémon Champions: manage your teams from your profile"),
     summary: b(
       "Renomme, copie ou supprime une équipe depuis « Mon profil », et retrouve ton équipe dans chaque duel.",
@@ -74,7 +57,7 @@ export const NOTES: ReleaseNote[] = [
     ],
   },
   {
-    date: "2026-12-26",
+    date: "2026-12-30",
     title: b("Pokémon Champions : ton profil avec toutes tes équipes", "Pokémon Champions: your profile with all your teams"),
     summary: b(
       "Toutes tes équipes avec leurs victoires et défaites par saison, et le classé, l'entraînement et les duels bien séparés.",
@@ -90,7 +73,7 @@ export const NOTES: ReleaseNote[] = [
     ],
   },
   {
-    date: "2026-12-25",
+    date: "2026-12-29",
     title: b("Pokémon Champions : note tes parties en un geste", "Pokémon Champions: log your games in one tap"),
     summary: b(
       "Choisis ton équipe, touche Victoire ou Défaite : le bilan de chaque équipe s'affiche par saison et au total.",
@@ -106,7 +89,7 @@ export const NOTES: ReleaseNote[] = [
     ],
   },
   {
-    date: "2026-12-25",
+    date: "2026-12-28",
     title: b("Pokémon Champions : tes équipes sur ton compte", "Pokémon Champions: your teams on your account"),
     summary: b(
       "Tes équipes et ton journal de combats te suivent du téléphone au PC quand tu es connecté.",
@@ -123,7 +106,7 @@ export const NOTES: ReleaseNote[] = [
     ],
   },
   {
-    date: "2026-12-24",
+    date: "2026-12-27",
     title: b("Pokémon Champions : guides par style d'équipe", "Pokémon Champions: team style guides"),
     summary: b(
       "Pluie, soleil, Distorsion, équipe équilibrée… un guide par style, avec sa part dans la méta M-D et les conseils des créateurs.",
@@ -140,7 +123,7 @@ export const NOTES: ReleaseNote[] = [
     ],
   },
   {
-    date: "2026-12-23",
+    date: "2026-12-26",
     title: b("Pokémon Champions : plus de conseils, avec la date des vidéos", "Pokémon Champions: more tips, with the video dates"),
     summary: b(
       "Les fiches Pokémon gagnent des conseils de créateurs sur le règlement M-D, datés quand la méta compte.",
@@ -177,19 +160,11 @@ export const NOTES: ReleaseNote[] = [
       {
         title: b("WoW", "WoW"),
         items: [
-          b("Menus WoW et WoW Forever remis en ordre : « Conseils PvP » et « Vidéos » rejoignent Apprendre, « Builds » devient « Builds de raid » et passe dans Méta PvE, et le mot « PvP » remplace « JcJ » partout.", "WoW and WoW Forever menus tidied up: \"PvP tips\" and \"Videos\" join Learn, \"Builds\" becomes \"Raid builds\" and moves to PvE meta, and \"PvP\" replaces \"JcJ\" everywhere."),
-          b("WoW Forever : une seule page « Guides PvE et PvP » dans Apprendre, avec les conseils de créateurs ; l'hôtel des ventes s'ouvre en une touche depuis Outils.", "WoW Forever: a single \"PvE and PvP guides\" page in Learn with the creators' tips; the auction house opens in one tap from Tools."),
           b("WoW Forever : les guides Donjons et Or et métiers sont maintenant dans le menu Apprendre, à côté des autres guides.", "WoW Forever: the Dungeons and Gold and professions guides are now in the Learn menu, next to the other guides."),
           b("Builds des meilleurs joueurs : classes et spécialisations en icônes, filtres plus compacts sur téléphone, noms de raids et de saisons en français.", "Top-player builds: classes and specializations as icons, more compact filters on phones, raid and season names in French."),
           b("Fil d'Ariane des pages WoW : « Butin », « Équipement » et « Vidéos » avec leurs accents et leur traduction anglaise.", "WoW page trails: \"Loot\", \"Gear\" and \"Videos\" now carry their proper English and French names."),
           b("Guides de butin : chaque boss de donjon et de raid affiche son illustration, lue dans les données de Blizzard ; sans illustration fournie, rien n'est affiché.", "Loot guides: each dungeon and raid boss shows its picture from Blizzard's game data; with no picture provided, nothing is shown."),
           b("WoW Forever : Onyxia affiche son illustration sur la page des classements de raid, la même que dans WoW ; les boss propres à Forever n'en ont pas encore.", "WoW Forever: Onyxia shows her picture on the raid rankings page, the same as in WoW; Forever-only bosses have none yet."),
-        ],
-      },
-      {
-        title: b("WoW Forever", "WoW Forever"),
-        items: [
-          b("Les classements et la tier list de raid sont retirés du menu tant que Warcraft Logs n'a aucun parse Forever : ils reviennent dès que les données arrivent.", "Raid rankings and the raid tier list are out of the menu while Warcraft Logs has no Forever parses: they come back as soon as data arrives."),
         ],
       },
       {
@@ -202,7 +177,7 @@ export const NOTES: ReleaseNote[] = [
     ],
   },
   {
-    date: "2026-12-23",
+    date: "2026-12-25",
     title: b("Pokémon Champions : méta et équipes remises au règlement M-D", "Pokémon Champions: meta and teams back on Reg M-D"),
     summary: b(
       "La méta suit les tournois M-D récents tant que les stats Smogon sont celles de l'ancien règlement.",
@@ -219,7 +194,7 @@ export const NOTES: ReleaseNote[] = [
     ],
   },
   {
-    date: "2026-12-23",
+    date: "2026-12-24",
     title: b("Pokémon Champions : ce que disent les créateurs", "Pokémon Champions: what creators say"),
     summary: b(
       "Les fiches Pokémon gagnent des sets, des contres et des plans d'équipe tirés de vidéos du règlement M-D.",
@@ -1605,32 +1580,3 @@ export const NOTES: ReleaseNote[] = [
     ],
   },
 ];
-
-/** Games a note group can belong to, in the site's order; "site" is everything that is not one game (home, account, design…). */
-export const NOTE_GAMES = [
-  { key: "aoe4", fr: "AoE IV", en: "AoE IV", match: /age of empires|aoe|\bciv\b/i },
-  { key: "pokemon", fr: "Pokémon", en: "Pokémon", match: /pok[ée]mon/i },
-  { key: "wow-forever", fr: "WoW Forever", en: "WoW Forever", match: /forever/i },
-  { key: "wow", fr: "WoW", en: "WoW", match: /\bwow\b|world of warcraft/i },
-  { key: "lol", fr: "LoL", en: "LoL", match: /league of legends|\blol\b/i },
-  { key: "tft", fr: "TFT", en: "TFT", match: /teamfight|\btft\b/i },
-  { key: "sc2", fr: "StarCraft II", en: "StarCraft II", match: /starcraft|\bsc2\b/i },
-  { key: "hots", fr: "HotS", en: "HotS", match: /heroes of the storm|\bhots\b/i },
-  { key: "dow4", fr: "Dawn of War IV", en: "Dawn of War IV", match: /dawn of war|\bdow\b/i },
-] as const;
-export type NoteGame = (typeof NOTE_GAMES)[number]["key"] | "site";
-
-/** The games a group talks about, read from its title (groups keep their free title: nothing to add when writing a note). */
-export function gamesOfGroup(g: NoteGroup): NoteGame[] {
-  const hit = NOTE_GAMES.filter((x) => x.match.test(g.title.fr)).map((x) => x.key);
-  // "WoW Forever" alone is not also a "WoW" group, unless the title names both ("WoW et WoW Forever").
-  const games = hit.includes("wow-forever") && !/\bwow\b(?! forever)|world of warcraft/i.test(g.title.fr) ? hit.filter((k) => k !== "wow") : hit;
-  return games.length ? games : ["site"];
-}
-
-/** A note narrowed to one game: only its groups about that game; null when it has none. */
-export function noteForGame(n: ReleaseNote, game: NoteGame | null): ReleaseNote | null {
-  if (!game) return n;
-  const groups = n.groups.filter((g) => gamesOfGroup(g).includes(game));
-  return groups.length ? { ...n, groups } : null;
-}

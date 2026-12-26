@@ -32,7 +32,6 @@ const WORDS: Record<string, [string, string]> = {
   classe: ["Classe", "Class"],
   "tier-list": ["Tier list", "Tier list"],
   boss: ["Boss de raid", "Raid bosses"],
-  specs: ["Top par spé", "Top by spec"],
 };
 
 /** Pokémon Champions pages whose address is French: named as the menu names them (the same word means something else elsewhere). */
@@ -49,7 +48,6 @@ const POKEMON_WORDS: Record<string, [string, string]> = {
   styles: ["Guides par style", "Style guides"],
   "tier-list": ["Tier list", "Tier list"],
   duel: ["Duel", "Duel"],
-  esport: ["Tournois", "Tournaments"],
   pokemon: ["Pokémon", "Pokémon"],
 };
 
@@ -62,8 +60,6 @@ const label = (seg: string, prev?: string, lang = "fr", pokemon = false) => {
   // Server codes read as codes: "euw1" → "EUW", "eu" → "EU" (audit 23/12).
   if (/^(eu|us|kr|tw|cn|na|ru|jp)$/.test(seg)) return seg.toUpperCase();
   if (/^(euw|eun|na|br|la|oc|tr|jp|me|sg|tw|vn|ph|th|kr)\d$/.test(seg)) return seg.slice(0, -1).toUpperCase();
-  // Named as the menu names it: "Top par spé" under Mythic+, not the address word (menu review 26/12).
-  if (seg === "builds" && prev === "mythique-plus") return lang === "en" ? "Top by spec" : "Top par spé";
   const word = (pokemon ? POKEMON_WORDS[seg] : undefined) ?? WORDS[seg];
   if (word) return word[lang === "en" ? 1 : 0];
   const s = decodeURIComponent(seg).replace(/-/g, " ");
