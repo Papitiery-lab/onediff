@@ -146,41 +146,6 @@ export async function getCurrentExpansion(locale = "fr_FR"): Promise<Expansion |
   }
 }
 
-const normName = (v: string) => v.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
-
-/**
- * Picture of a boss of a WoW Forever raid that also exists in the Retail journal (Onyxia, classic raids): the encounter is found by the exact
- * English name of the raid AND of the boss, in any expansion of the journal. No match, or no creature display: null (never a look-alike).
- */
-export async function getClassicBossImage(raid: string, boss: string): Promise<string | null> {
-  "use cache: remote";
-  try {
-    const index = await staticGet<{ tiers?: Ref[] }>("journal-expansion/index", "en_US");
-    if (!index?.tiers) throw new Error("Blizzard journal: no expansions");
-    let instance: number | null = null;
-    for (const t of index.tiers) {
-      if (!t.id || instance) continue;
-      const e = await staticGet<{ raids?: Ref[]; dungeons?: Ref[] }>(`journal-expansion/${t.id}`, "en_US");
-      instance = [...(e?.raids ?? []), ...(e?.dungeons ?? [])].find((r) => r.id && r.name && normName(r.name) === normName(raid))?.id ?? null;
-    }
-    let image: string | null = null;
-    if (instance) {
-      const inst = await staticGet<{ encounters?: Ref[] }>(`journal-instance/${instance}`, "en_US");
-      const enc = inst?.encounters?.find((x) => x.id && x.name && normName(x.name) === normName(boss));
-      const e = enc?.id ? await staticGet<{ creatures?: { creature_display?: { id?: number } }[] }>(`journal-encounter/${enc.id}`, "en_US") : null;
-      const display = e?.creatures?.find((c) => c.creature_display?.id)?.creature_display?.id;
-      if (display) image = (await staticGet<{ assets?: { key?: string; value?: string }[] }>(`media/creature-display/${display}`, "en_US"))?.assets?.find((a) => a.key === "zoom")?.value ?? null;
-    }
-    if (image) cacheLife("days");
-    else cacheLife("hours");
-    return image;
-  } catch (err) {
-    console.error(err);
-    cacheLife("minutes");
-    return null;
-  }
-}
-
 export type LootItem = { id: number; name: string };
 export type Ability = { title: string; text: string };
 export type Boss = { id: number; name: string; items: LootItem[]; description: string; abilities: Ability[]; /** Picture of the boss from Blizzard's creature media (the journal's first creature). Absent when the journal gives none. */ image?: string | null };

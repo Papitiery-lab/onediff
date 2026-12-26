@@ -19,26 +19,6 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 
 export const NOTES: ReleaseNote[] = [
   {
-    date: "2027-01-01",
-    title: b("Pokémon Champions : pages plus lisibles sur téléphone", "Pokémon Champions: easier to read on a phone"),
-    summary: b(
-      "Noms de tournois en entier, tableau des vitesses qui tient à l'écran, taux de victoire seulement quand l'échantillon compte.",
-      "Full tournament names, a Speed table that fits the screen, win rates only when the sample is big enough.",
-    ),
-    groups: [
-      {
-        title: b("Pokémon Champions", "Pokémon Champions"),
-        items: [
-          b("Tournois : le nom s'affiche en entier, la date et le nombre de joueurs passent dessous.", "Tournaments: the name shows in full, with the date and player count underneath."),
-          b("Vitesses : les quatre colonnes tiennent sur l'écran du téléphone.", "Speeds: the four columns fit a phone screen."),
-          b("Méta et Équipes de référence : les 15 premiers Pokémon et les 12 premières équipes, le reste en un bouton « Voir plus » (les pages faisaient 10 000 et 17 000 px sur téléphone).", "Meta and Reference teams: the first 15 Pokémon and 12 teams, the rest behind a \"Show more\" button (the pages were 10,000 and 17,000 px long on a phone)."),
-          b("Version anglaise : le fil d'Ariane des pages Pokémon n'affiche plus de mots français (Joueur, Combat…).", "English version: the Pokémon breadcrumb no longer shows French words (Joueur, Combat…)."),
-          b("Méta : sous 5 parties, on affiche le nombre de parties au lieu d'un taux de victoire trompeur. L'accueil décrit la vraie source (tournois) et parle de « Combattre ».", "Meta: under 5 games, the game count replaces a misleading win rate. The home page names the real source (tournaments) and says \"Battle\"."),
-        ],
-      },
-    ],
-  },
-  {
     date: "2026-12-31",
     title: b("Pokémon Champions : gère tes équipes depuis ton profil", "Pokémon Champions: manage your teams from your profile"),
     summary: b(
@@ -160,11 +140,7 @@ export const NOTES: ReleaseNote[] = [
       {
         title: b("WoW", "WoW"),
         items: [
-          b("WoW Forever : les guides Donjons et Or et métiers sont maintenant dans le menu Apprendre, à côté des autres guides.", "WoW Forever: the Dungeons and Gold and professions guides are now in the Learn menu, next to the other guides."),
-          b("Builds des meilleurs joueurs : classes et spécialisations en icônes, filtres plus compacts sur téléphone, noms de raids et de saisons en français.", "Top-player builds: classes and specializations as icons, more compact filters on phones, raid and season names in French."),
-          b("Fil d'Ariane des pages WoW : « Butin », « Équipement » et « Vidéos » avec leurs accents et leur traduction anglaise.", "WoW page trails: \"Loot\", \"Gear\" and \"Videos\" now carry their proper English and French names."),
           b("Guides de butin : chaque boss de donjon et de raid affiche son illustration, lue dans les données de Blizzard ; sans illustration fournie, rien n'est affiché.", "Loot guides: each dungeon and raid boss shows its picture from Blizzard's game data; with no picture provided, nothing is shown."),
-          b("WoW Forever : Onyxia affiche son illustration sur la page des classements de raid, la même que dans WoW ; les boss propres à Forever n'en ont pas encore.", "WoW Forever: Onyxia shows her picture on the raid rankings page, the same as in WoW; Forever-only bosses have none yet."),
         ],
       },
       {

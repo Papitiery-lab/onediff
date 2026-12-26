@@ -25,42 +25,16 @@ const WORDS: Record<string, [string, string]> = {
   meta: ["Méta", "Meta"],
   "mythique-plus": ["Mythique+", "Mythic+"],
   esport: ["E-sport", "Esports"],
-  butin: ["Butin", "Loot"],
-  equipement: ["Équipement", "Gear"],
-  objet: ["Objet", "Item"],
-  videos: ["Vidéos", "Videos"],
-  classe: ["Classe", "Class"],
-  "tier-list": ["Tier list", "Tier list"],
-  boss: ["Boss de raid", "Raid bosses"],
-};
-
-/** Pokémon Champions pages whose address is French: named as the menu names them (the same word means something else elsewhere). */
-const POKEMON_WORDS: Record<string, [string, string]> = {
-  joueur: ["Mon profil", "My profile"],
-  combat: ["Combattre", "Battle"],
-  constructeur: ["Constructeur", "Team builder"],
-  simulateur: ["Calculateur de dégâts", "Damage calculator"],
-  vitesses: ["Vitesses", "Speeds"],
-  equipes: ["Équipes de référence", "Reference teams"],
-  attaques: ["Attaques", "Moves"],
-  objets: ["Objets", "Items"],
-  videos: ["Vidéos", "Videos"],
-  styles: ["Guides par style", "Style guides"],
-  "tier-list": ["Tier list", "Tier list"],
-  duel: ["Duel", "Duel"],
-  pokemon: ["Pokémon", "Pokémon"],
 };
 
 /** "mythique-plus" → "Mythique plus": pages carry no title table, the address is the label. */
-const label = (seg: string, prev?: string, lang = "fr", pokemon = false) => {
+const label = (seg: string, prev?: string, lang = "fr") => {
   // A raw id never shows: the player's profile and a game are named by what they are (audit 22/12).
-  if (/^\d+$/.test(seg) && prev === "butin") return lang === "en" ? "Dungeon or raid" : "Donjon ou raid";
-  if (/^\d+$/.test(seg) && prev === "objet") return lang === "en" ? "Item" : "Objet";
   if (/^\d+$/.test(seg)) return prev === "parties" ? (lang === "en" ? "Game" : "Partie") : lang === "en" ? "Profile" : "Profil";
   // Server codes read as codes: "euw1" → "EUW", "eu" → "EU" (audit 23/12).
   if (/^(eu|us|kr|tw|cn|na|ru|jp)$/.test(seg)) return seg.toUpperCase();
   if (/^(euw|eun|na|br|la|oc|tr|jp|me|sg|tw|vn|ph|th|kr)\d$/.test(seg)) return seg.slice(0, -1).toUpperCase();
-  const word = (pokemon ? POKEMON_WORDS[seg] : undefined) ?? WORDS[seg];
+  const word = WORDS[seg];
   if (word) return word[lang === "en" ? 1 : 0];
   const s = decodeURIComponent(seg).replace(/-/g, " ");
   return s.charAt(0).toUpperCase() + s.slice(1);
@@ -78,7 +52,7 @@ export function Breadcrumbs() {
   const home = lang === "en" ? "Home" : "Accueil";
   const prefix = lang === "en" ? "/en" : "";
   const items = [{ name: home, href: "/" }];
-  segs.forEach((s, i) => items.push({ name: i === 0 ? (GAME_NAME[s] ?? label(s)) : label(s, segs[i - 1], lang, segs[0] === "pokemon-champions"), href: `/${segs.slice(0, i + 1).join("/")}` }));
+  segs.forEach((s, i) => items.push({ name: i === 0 ? (GAME_NAME[s] ?? label(s)) : label(s, segs[i - 1], lang), href: `/${segs.slice(0, i + 1).join("/")}` }));
   const data = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",

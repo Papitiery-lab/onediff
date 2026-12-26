@@ -5,7 +5,7 @@ import { EmptyState } from "@/components/common/empty-state";
 import { Link } from "@/i18n/navigation";
 import { FOREVER_CLASSES, foreverIconSpec, foreverSpecs } from "@/games/wow/forever-classes";
 import { ClassIcon } from "@/games/wow/components/class-icon";
-import { getClassicBossImage, getForeverCharacter } from "@/games/wow/blizzard";
+import { getForeverCharacter } from "@/games/wow/blizzard";
 import { foreverPath, parseCharacter, isRegion } from "@/games/wow/model";
 import type { ForeverRank } from "@/games/wow/forever-logs";
 import { FOREVER_LOGS, getForeverTop, getForeverZones } from "@/games/wow/forever-logs";
@@ -40,7 +40,7 @@ export async function ForeverRaid({ searchParams }: { searchParams: Promise<Sear
   const metric = HEALERS.has(`${spec}|${cls}`) ? "hps" : "dps";
   const href = (patch: Record<string, string | number>) => `/wow/forever/meta/raid?${new URLSearchParams({ zone: String(zone.id), boss: String(boss.id), classe: cls, spec, ...Object.fromEntries(Object.entries(patch).map(([k, v]) => [k, String(v)])) })}`;
   const pill = (active: boolean) => `inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border px-3.5 text-sm font-medium ${active ? "border-brand bg-brand/15 text-brand-text" : "border-border bg-card text-muted-foreground hover:border-brand"}`;
-  const [rows, art] = await Promise.all([getForeverTop(boss.id, cls, spec, metric), getClassicBossImage(zone.name, boss.name)]);
+  const rows = await getForeverTop(boss.id, cls, spec, metric);
   return (
     <div className="space-y-4">
       <nav aria-label={t("zones")} className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
@@ -77,16 +77,6 @@ export async function ForeverRaid({ searchParams }: { searchParams: Promise<Sear
           </Link>
         ))}
       </nav>
-      {art && (
-        <div className="flex items-center gap-3">
-          {/* eslint-disable-next-line @next/next/no-img-element -- Blizzard CDN picture */}
-          <img src={art} alt="" width={64} height={64} loading="lazy" className="size-14 shrink-0 rounded-xl border border-border bg-muted object-cover sm:size-16" />
-          <div className="min-w-0">
-            <h2 className="truncate text-lg font-semibold">{boss.name}</h2>
-            <p className="text-xs text-muted-foreground">{t("artCredit")}</p>
-          </div>
-        </div>
-      )}
       {rows && rows.length > 0 && <DataStamp season={zone.name} at={Math.max(0, ...rows.map((r) => r.at ?? 0)) || null} />}
       {!rows || rows.length === 0 ? (
         <EmptyState>{t("noRows")}</EmptyState>
