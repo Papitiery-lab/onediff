@@ -2,21 +2,20 @@ import { Suspense } from "react";
 import { autoSeo } from "@/core/site/seo";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { TopicTips } from "@/games/wow/components/forever-tips-groups";
 import { ForeverGuideVideos } from "@/games/wow/components/forever-guide-videos";
+import { SavoirTopicList } from "@/games/wow/components/savoir-pages";
 
 export async function generateMetadata() {
-  return autoSeo("/wow/forever/guides/pvp", (await getTranslations("Wow"))("foreverSoonPvp"));
+  return autoSeo("/wow/forever/guides/pvp", (await getTranslations("WowAdvice"))("guidesBothTitle"));
 }
 
-export default async function Page() {
-  const t = await getTranslations("Wow");
+/** The PvP side of "PvE and PvP guides": the creators' PvP tips (they used to be on Meta) and their videos. */
+export default async function Page({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  const [t, ta] = await Promise.all([getTranslations("Wow"), getTranslations("WowAdvice")]);
   return (
     <div className="space-y-6">
-      <h1 className="text-3xl font-semibold tracking-tight">{t("foreverSoonPvp")}</h1>
-      <p className="text-muted-foreground">{t("foreverGuidesIntro")}</p>
-      <Suspense fallback={<div className="h-48 animate-pulse rounded-xl bg-muted/60" />}>
-        <TopicTips topic="pvp" />
+      <Suspense fallback={<div className="h-64 animate-pulse rounded-xl bg-muted/60" />}>
+        <SavoirTopicList version="forever" topic="pvp" title={ta("guidesBothTitle")} intro={ta("pvpIntro")} searchParams={searchParams} />
       </Suspense>
       <Suspense fallback={<div className="h-48 animate-pulse rounded-xl bg-muted/60" />}>
         <ForeverGuideVideos topic="pvp" limit={8} />

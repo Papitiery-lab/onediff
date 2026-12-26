@@ -160,6 +160,8 @@ export const NOTES: ReleaseNote[] = [
       {
         title: b("WoW", "WoW"),
         items: [
+          b("Menus WoW et WoW Forever remis en ordre : « Conseils PvP » et « Vidéos » rejoignent Apprendre, « Builds » devient « Builds de raid » et passe dans Méta PvE, et le mot « PvP » remplace « JcJ » partout.", "WoW and WoW Forever menus tidied up: \"PvP tips\" and \"Videos\" join Learn, \"Builds\" becomes \"Raid builds\" and moves to PvE meta, and \"PvP\" replaces \"JcJ\" everywhere."),
+          b("WoW Forever : une seule page « Guides PvE et PvP » dans Apprendre, avec les conseils de créateurs ; l'hôtel des ventes s'ouvre en une touche depuis Outils.", "WoW Forever: a single \"PvE and PvP guides\" page in Learn with the creators' tips; the auction house opens in one tap from Tools."),
           b("WoW Forever : les guides Donjons et Or et métiers sont maintenant dans le menu Apprendre, à côté des autres guides.", "WoW Forever: the Dungeons and Gold and professions guides are now in the Learn menu, next to the other guides."),
           b("Builds des meilleurs joueurs : classes et spécialisations en icônes, filtres plus compacts sur téléphone, noms de raids et de saisons en français.", "Top-player builds: classes and specializations as icons, more compact filters on phones, raid and season names in French."),
           b("Fil d'Ariane des pages WoW : « Butin », « Équipement » et « Vidéos » avec leurs accents et leur traduction anglaise.", "WoW page trails: \"Loot\", \"Gear\" and \"Videos\" now carry their proper English and French names."),
