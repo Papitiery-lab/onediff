@@ -171,6 +171,7 @@ export const PAGE_ROUTES: string[] = [
   "/wow",
   "/wow/classe/[slug]",
   "/wow/classe/[slug]/[spec]",
+  "/wow/connexion-requise",
   "/wow/conseils",
   "/wow/conseils/[classe]",
   "/wow/conseils/pvp",
