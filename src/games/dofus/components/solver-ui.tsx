@@ -256,6 +256,7 @@ export function SolverUi() {
           <p className={cn("text-sm", sel.unmet.length ? "text-danger" : "text-muted-foreground")}>
             {sel.unmet.length ? `${t("unmet")} : ${sel.unmet.map(statLabel).join(", ")}` : t("allMet")}
           </p>
+          <p className="rounded-lg border border-danger/40 bg-danger/10 p-3 text-sm">{t("solverUnchecked")}</p>
           <p className="text-xs text-muted-foreground">{t("lockHelp")}</p>
           <div className="grid grid-cols-4 gap-2 md:grid-cols-6 xl:grid-cols-9">
             {SLOT_IDS.map((s) => {

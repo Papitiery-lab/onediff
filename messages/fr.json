@@ -7257,6 +7257,7 @@
     "solverBuildName": "Build du solveur",
     "tileSolver": "Solveur de stuff",
     "banned": "Objets bannis",
-    "chooseClass": "Choisir"
+    "chooseClass": "Choisir",
+    "solverUnchecked": "Pas encore vérifié : les conditions d'équipement propres à certains objets et les plafonds de PA, PM et portée. Contrôle le résultat avant de t'en servir."
   }
 }

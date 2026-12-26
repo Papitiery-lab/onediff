@@ -7257,6 +7257,7 @@
     "solverBuildName": "Solver build",
     "tileSolver": "Gear solver",
     "banned": "Banned items",
-    "chooseClass": "Choose"
+    "chooseClass": "Choose",
+    "solverUnchecked": "Not checked yet: the equipment conditions of some items and the AP, MP and range caps. Review the result before relying on it."
   }
 }
