@@ -7292,6 +7292,12 @@
     "published": "Published to the gallery: you can withdraw it at any time.",
     "publishNotWearable": "This build cannot be worn in game (duplicate, equip condition, pet and mount…). Fix it before publishing.",
     "publishLimit": "You have 20 public builds: withdraw one first.",
-    "publishError": "Cannot publish right now."
+    "publishError": "Cannot publish right now.",
+    "videosClass": "Class",
+    "videosAllClasses": "All",
+    "picksAir": "Air Sacrieur",
+    "picksAirHint": "Air Sacrieur fights and builds from high-level players.",
+    "picksTop1": "Inside the mind of the TOP 1",
+    "picksTop1Hint": "A series by Tetrapleg-Hic: one top player per class, with gear, a fight and advice. In French."
   }
 }

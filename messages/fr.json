@@ -7292,6 +7292,12 @@
     "published": "Publié dans la galerie : tu peux le retirer à tout moment.",
     "publishNotWearable": "Ce build ne peut pas être porté en jeu (doublon, condition d'équipement, familier et monture…). Corrige-le avant de le publier.",
     "publishLimit": "Tu as atteint 20 builds publics : retire-en un d'abord.",
-    "publishError": "Publication impossible pour le moment."
+    "publishError": "Publication impossible pour le moment.",
+    "videosClass": "Classe",
+    "videosAllClasses": "Toutes",
+    "picksAir": "Sacrieur Air",
+    "picksAirHint": "Combats et builds du Sacrieur Air, vus chez des joueurs de haut niveau.",
+    "picksTop1": "Dans la tête du TOP 1",
+    "picksTop1Hint": "Une série de Tetrapleg-Hic : un top joueur par classe, stuff, combat et conseils."
   }
 }

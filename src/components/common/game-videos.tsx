@@ -11,7 +11,7 @@ import { compact, shortDate, type Lang } from "@/i18n/format";
 
 const LANGS = ["fr", "en"] as const;
 const GRID = "grid grid-cols-2 gap-x-2 gap-y-4 sm:gap-x-3 sm:gap-y-5 lg:grid-cols-4";
-export type VideoSearch = { langue?: string; categorie?: string; role?: string; version?: string; contenu?: string; format?: string };
+export type VideoSearch = { langue?: string; categorie?: string; role?: string; classe?: string; version?: string; contenu?: string; format?: string };
 const VERSIONS = ["retail", "forever"] as const;
 // WoW sections: Retail has pvp, mplus, raid; Forever has pvp, pve. "pve" on Retail means mplus or raid.
 const MODES = { retail: ["pvp", "pve", "mplus", "raid"], forever: ["pvp", "pve"] } as const;
@@ -28,6 +28,7 @@ export async function GameVideos({
   roles = false,
   versions = false,
   formats = false,
+  classFilter,
 }: {
   path: string;
   videos: () => Promise<Video[]>;
@@ -38,6 +39,8 @@ export async function GameVideos({
   versions?: boolean;
   /** Pokémon: a Duo / Solo / VGC row, read from the titles. */
   formats?: boolean;
+  /** Dofus: a class row, each video tagged by the classes its title names (a video naming none shows only under "All"). */
+  classFilter?: { label: string; all: string; items: { value: string; label: string }[]; of: (v: Video) => string[] };
 }) {
   const sp = await searchParams;
   const only = LANGS.find((l) => l === sp.langue);
@@ -46,6 +49,7 @@ export async function GameVideos({
   const modeList: readonly string[] = MODES[version ?? "retail"];
   const format = formats && isFormat(sp.format) ? sp.format : undefined;
   const mode = versions && modeList.includes(sp.contenu ?? "") ? sp.contenu : undefined;
+  const classe = classFilter?.items.some((c) => c.value === sp.classe) ? sp.classe : undefined;
   const role = roles && isRole(sp.role) ? sp.role : undefined;
   const [t, tc, lang] = await Promise.all([getTranslations(ns as "GameVideos"), getTranslations("VideoCategories"), getLocale() as Promise<Lang>]);
   const all = await load();
@@ -54,6 +58,7 @@ export async function GameVideos({
       (!only || v.lang === only) &&
       (!category || v.category === category) &&
       (!role || rolesOf(v.title).includes(role)) &&
+      (!classe || classFilter?.of(v).includes(classe)) &&
       (!format || formatOf(v.title) === format) &&
       (!version || v.version === version) &&
       (!mode || v.groups?.includes(mode) || (mode === "pve" && !!v.groups?.some((g) => g === "mplus" || g === "raid"))),
@@ -62,7 +67,7 @@ export async function GameVideos({
     [v.channel, v.published && shortDate(v.published, lang), v.views != null && t("views", { n: compact(v.views, lang) })].filter(Boolean).join(" · ");
   const newest = latest(all, 1)[0]?.published;
   const popular = newest ? mostViewed(videos, 8, Date.parse(newest)) : [];
-  const keep = { langue: only, categorie: category, role, version, contenu: mode, format };
+  const keep = { langue: only, categorie: category, role, classe, version, contenu: mode, format };
 
   return (
     <>
@@ -106,6 +111,16 @@ export async function GameVideos({
           />
         )}
         <CategoryFilter path={path} keep={keep} current={category} />
+        {classFilter && (
+          <FilterLinks
+            label={classFilter.label}
+            current={classe ?? "all"}
+            items={[
+              { value: "all", label: classFilter.all, href: withParams(path, keep, { classe: undefined }) },
+              ...classFilter.items.map((c) => ({ value: c.value, label: c.label, href: withParams(path, keep, { classe: c.value }) })),
+            ]}
+          />
+        )}
         {roles && (
           <FilterLinks
             label={t("roleFilter")}
