@@ -25,6 +25,13 @@ const WORDS: Record<string, [string, string]> = {
   meta: ["Méta", "Meta"],
   "mythique-plus": ["Mythique+", "Mythic+"],
   esport: ["E-sport", "Esports"],
+  butin: ["Butin", "Loot"],
+  equipement: ["Équipement", "Gear"],
+  objet: ["Objet", "Item"],
+  videos: ["Vidéos", "Videos"],
+  classe: ["Classe", "Class"],
+  "tier-list": ["Tier list", "Tier list"],
+  boss: ["Boss de raid", "Raid bosses"],
 };
 
 /** Pokémon Champions pages whose address is French: named as the menu names them (the same word means something else elsewhere). */
@@ -47,6 +54,8 @@ const POKEMON_WORDS: Record<string, [string, string]> = {
 /** "mythique-plus" → "Mythique plus": pages carry no title table, the address is the label. */
 const label = (seg: string, prev?: string, lang = "fr", pokemon = false) => {
   // A raw id never shows: the player's profile and a game are named by what they are (audit 22/12).
+  if (/^\d+$/.test(seg) && prev === "butin") return lang === "en" ? "Dungeon or raid" : "Donjon ou raid";
+  if (/^\d+$/.test(seg) && prev === "objet") return lang === "en" ? "Item" : "Objet";
   if (/^\d+$/.test(seg)) return prev === "parties" ? (lang === "en" ? "Game" : "Partie") : lang === "en" ? "Profile" : "Profil";
   // Server codes read as codes: "euw1" → "EUW", "eu" → "EU" (audit 23/12).
   if (/^(eu|us|kr|tw|cn|na|ru|jp)$/.test(seg)) return seg.toUpperCase();
