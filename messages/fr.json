@@ -6986,12 +6986,12 @@
       "weapon": "Arme",
       "pet": "Familier",
       "mount": "Monture",
-      "d1": "Dofus / Trophée 1",
-      "d2": "Dofus / Trophée 2",
-      "d3": "Dofus / Trophée 3",
-      "d4": "Dofus / Trophée 4",
-      "d5": "Dofus / Trophée 5",
-      "d6": "Dofus / Trophée 6"
+      "d1": "Dofus 1",
+      "d2": "Dofus 2",
+      "d3": "Dofus 3",
+      "d4": "Dofus 4",
+      "d5": "Dofus 5",
+      "d6": "Dofus 6"
     },
     "slotKinds": {
       "amulet": "Amulettes",
@@ -7185,6 +7185,20 @@
     "spellPerTurn": "{n} par tour",
     "spellCooldown": "relance {n} tours",
     "spellLine": "en ligne",
-    "spellSelf": "{ap} PA · sur soi"
+    "spellSelf": "{ap} PA · sur soi",
+    "changeClass": "Changer",
+    "pickClass": "Choisis une classe",
+    "totals": "Totaux",
+    "homeFights": "Mes derniers combats",
+    "homeBuilds": "Mes derniers builds",
+    "homeNoFights": "Note ton premier combat en deux touches : tes stats apparaissent ici.",
+    "homeNoBuilds": "Compose ton premier build : il reste sur ton compte.",
+    "seeAll": "Tout voir",
+    "explore": "Explorer",
+    "oppSlot": "Adversaire {n}",
+    "tapClass": "Touche une classe",
+    "exploreSpells": "Sorts, objets, panoplies et classes",
+    "exploreVideos": "Créateurs PvP à suivre",
+    "winsOf": "{w} V sur {n}"
   }
 }

@@ -1,8 +1,11 @@
-import { getTranslations } from "next-intl/server";
-import { ArrowRight } from "lucide-react";
+import { getLocale, getTranslations } from "next-intl/server";
+import { BookOpen, ClipboardList, Play, Swords } from "lucide-react";
 import { GameHero } from "@/components/common/game-hero";
 import { SectionTitle } from "@/components/common/section-title";
 import { Link } from "@/i18n/navigation";
+import { HomeLive } from "@/games/dofus/components/home-live";
+import { CATALOG } from "@/games/dofus/catalog";
+import { className } from "@/games/dofus/catalog-lite";
 import { DofusSources } from "@/games/dofus/components/sources";
 import { dofusSeo } from "@/games/dofus/seo";
 
@@ -12,17 +15,17 @@ export async function generateMetadata() {
 }
 
 const TILES = [
-  ["/dofus/constructeur", "tileBuilder", "tileBuilderText"],
-  ["/dofus/builds", "tileBuilds", "tileBuildsText"],
-  ["/dofus/suivi", "tileTracker", "tileTrackerText"],
-  ["/dofus/encyclopedie", "tileEnc", "tileEncText"],
-  ["/dofus/videos", "tileVideos", "tileVideosText"],
+  ["/dofus/builds", "tileBuilds", ClipboardList],
+  ["/dofus/encyclopedie", "tileEnc", BookOpen],
+  ["/dofus/encyclopedie/classes", "encClasses", Swords],
+  ["/dofus/videos", "tileVideos", Play],
 ] as const;
 
 export default async function DofusHome() {
-  const t = await getTranslations("Dofus");
+  const [t, lang] = await Promise.all([getTranslations("Dofus"), getLocale()]);
+  const classes = CATALOG.classes.map((c) => ({ slug: c.s, name: className(c, lang === "en" ? "en" : "fr"), img: c.img }));
   return (
-    <div className="space-y-10">
+    <div className="space-y-8">
       <GameHero game="/dofus" title={t("title")} lead={t("intro")}>
         <div className="flex flex-col items-stretch justify-center gap-3 sm:flex-row">
           <Link href="/dofus/constructeur" className="btn-press inline-flex h-12 items-center justify-center bg-brand px-6 font-bold text-on-brand">
@@ -33,16 +36,14 @@ export default async function DofusHome() {
           </Link>
         </div>
       </GameHero>
-      <SectionTitle>{t("homeSections")}</SectionTitle>
-      <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-        {TILES.map(([href, title, text]) => (
+      <HomeLive classes={classes} />
+      <SectionTitle>{t("explore")}</SectionTitle>
+      <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        {TILES.map(([href, title, Icon]) => (
           <li key={href}>
-            <Link href={href} className="group flex h-full flex-col gap-2 rounded-xl border border-border bg-gradient-to-b from-muted/60 to-card p-5 hover:border-brand/60">
-              <span className="text-xl font-bold">{t(title)}</span>
-              <span className="text-sm text-muted-foreground">{t(text)}</span>
-              <span className="mt-auto inline-flex items-center gap-1 pt-2 text-sm font-medium text-brand-text">
-                {t("open")} <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden />
-              </span>
+            <Link href={href} className="flex h-full min-h-20 items-center gap-3 rounded-xl border border-border bg-gradient-to-b from-muted/60 to-card p-4 hover:border-brand/60">
+              <Icon className="size-6 shrink-0 text-brand-text" aria-hidden />
+              <span className="font-semibold leading-tight">{t(title)}</span>
             </Link>
           </li>
         ))}

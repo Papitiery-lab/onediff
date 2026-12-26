@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 import { toast } from "@/components/common/toaster";
 import { Sparkline } from "@/components/common/sparkline";
 import { SectionTitle } from "@/components/common/section-title";
-import { SegmentedButtons } from "./ui";
+import { ClassChip, ClassPicker, SegmentedButtons } from "./ui";
 import { fightStats, MODES, OPPONENTS, rate, type Fight, type Mode, type Tally } from "../fights";
 import { LAST_KEY, newId, useBuilds, useFights } from "./my-data";
 import { read } from "@/games/pokemon/components/my-data";
@@ -28,6 +28,8 @@ export function FightTracker({ classes }: { classes: ClassOption[] }) {
   const [rating, setRating] = useState("");
   const [buildId, setBuildId] = useState("");
   const [note, setNote] = useState("");
+  const [mineOpen, setMineOpen] = useState(false);
+  const [slot, setSlot] = useState(0);
   const [filter, setFilter] = useState<"all" | Mode>("all");
   const byClass = useMemo(() => new Map(classes.map((c) => [c.slug, c])), [classes]);
 
@@ -59,7 +61,6 @@ export function FightTracker({ classes }: { classes: ClassOption[] }) {
 
   const shown = filter === "all" ? fights : fights.filter((f) => f.mode === filter);
   const s = useMemo(() => fightStats(shown), [shown]);
-  const nm = (slug: string) => byClass.get(slug)?.name ?? "?";
   const Class = ({ slug }: { slug: string }) => {
     const c = byClass.get(slug);
     return c ? (
@@ -70,6 +71,15 @@ export function FightTracker({ classes }: { classes: ClassOption[] }) {
       </span>
     ) : null;
   };
+  const Dot = ({ slug }: { slug: string }) => {
+    const c = byClass.get(slug);
+    return c ? (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img src={c.img} alt={c.name} title={c.name} width={24} height={24} loading="lazy" className="size-6 shrink-0 rounded bg-muted object-contain" />
+    ) : (
+      <span className="grid size-6 place-items-center rounded bg-muted text-xs">?</span>
+    );
+  };
   const Row = ({ slug, tally }: { slug: string; tally: Tally }) => (
     <li className="flex items-center justify-between gap-3 text-sm">
       <Class slug={slug} />
@@ -79,27 +89,48 @@ export function FightTracker({ classes }: { classes: ClassOption[] }) {
     </li>
   );
   const pick = (i: number, v: string) => setOpp((o) => o.map((x, k) => (k === i ? v : x)));
-  const classSelect = (value: string, onChange: (v: string) => void, label: string) => (
-    <select value={value} onChange={(e) => onChange(e.target.value)} aria-label={label} className={FIELD}>
-      <option value="">{label}</option>
-      {classes.map((c) => (
-        <option key={c.slug} value={c.slug}>
-          {c.name}
-        </option>
-      ))}
-    </select>
-  );
-
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)]">
       <section className="space-y-3 self-start rounded-xl border border-border bg-card p-4" aria-label={t("addFight")}>
         <SectionTitle>{t("addFight")}</SectionTitle>
         <SegmentedButtons label={t("mode")} value={mode} onChange={setMode} items={MODES.map((m) => ({ id: m, label: m }))} />
-        {classSelect(mine, setMine, t("myClass"))}
         <div className="space-y-2">
-          {Array.from({ length: OPPONENTS[mode] }, (_, i) => (
-            <div key={i}>{classSelect(opp[i] ?? "", (v) => pick(i, v), OPPONENTS[mode] === 1 ? t("oppClass") : t("oppClassN", { n: i + 1 }))}</div>
-          ))}
+          <p className="text-xs font-medium text-muted-foreground">{t("myClass")}</p>
+          <ClassChip cls={byClass.get(mine)} empty={t("tapClass")} action={t("changeClass")} expanded={mineOpen || !mine} onClick={() => setMineOpen((v) => !v)} />
+          {(mineOpen || !mine) && <ClassPicker label={t("myClass")} classes={classes} value={mine} onChange={(v) => { setMine(v); setMineOpen(false); }} />}
+        </div>
+        <div className="space-y-2">
+          <p className="text-xs font-medium text-muted-foreground">{t("oppClass")}</p>
+          <div className="grid gap-2" style={{ gridTemplateColumns: `repeat(${OPPONENTS[mode]}, minmax(0, 1fr))` }}>
+            {Array.from({ length: OPPONENTS[mode] }, (_, i) => {
+              const c = byClass.get(opp[i] ?? "");
+              const active = Math.min(slot, OPPONENTS[mode] - 1) === i;
+              return (
+                <button key={i} type="button" onClick={() => setSlot(i)} aria-pressed={active} aria-label={t("oppSlot", { n: i + 1 })} className={cn("flex h-12 items-center justify-center gap-2 rounded-lg border bg-background px-2 text-sm", active ? "border-brand ring-1 ring-brand" : "border-border")}>
+                  {c ? (
+                    <>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={c.img} alt="" width={32} height={32} className="size-8 object-contain" />
+                      {OPPONENTS[mode] === 1 && <span className="font-medium">{c.name}</span>}
+                    </>
+                  ) : (
+                    <span className="text-muted-foreground">{OPPONENTS[mode] === 1 ? t("tapClass") : `${i + 1}`}</span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+          <ClassPicker
+            label={t("oppClass")}
+            classes={classes}
+            value={opp[Math.min(slot, OPPONENTS[mode] - 1)] ?? ""}
+            onChange={(v) => {
+              const at = Math.min(slot, OPPONENTS[mode] - 1);
+              pick(at, v);
+              const next = Array.from({ length: OPPONENTS[mode] }, (_, k) => k).find((k) => k !== at && !(opp[k] ?? "")) ?? at;
+              setSlot(next);
+            }}
+          />
         </div>
         <details className="rounded-lg border border-border p-3">
           <summary className="cursor-pointer text-sm font-medium">{t("moreDetails")}</summary>
@@ -119,7 +150,7 @@ export function FightTracker({ classes }: { classes: ClassOption[] }) {
             <input value={note} onChange={(e) => setNote(e.target.value)} placeholder={t("fightNote")} aria-label={t("fightNote")} maxLength={300} className={FIELD} />
           </div>
         </details>
-        <div className="grid grid-cols-2 gap-2">
+        <div className="sticky bottom-[4.75rem] z-10 -mx-4 grid grid-cols-2 gap-2 border-t border-border bg-card/95 px-4 py-3 backdrop-blur-md lg:static lg:mx-0 lg:border-0 lg:bg-transparent lg:p-0">
           <button type="button" onClick={() => log(true)} className="btn-press h-12 bg-brand font-bold text-on-brand">
             {t("won")}
           </button>
@@ -199,9 +230,12 @@ export function FightTracker({ classes }: { classes: ClassOption[] }) {
                   <li key={f.id} className="flex items-center gap-3 p-3 text-sm">
                     <span className={cn("grid size-7 shrink-0 place-items-center rounded text-xs font-bold", f.win ? "bg-brand text-on-brand" : "bg-muted text-muted-foreground")}>{f.win ? "V" : "D"}</span>
                     <div className="min-w-0 flex-1">
-                      <p className="truncate">
-                        <span className="font-medium">{f.mode}</span> · {f.mine ? nm(f.mine) : "?"} <span className="text-muted-foreground">{t("versus")}</span> {f.opp.filter(Boolean).map(nm).join(", ") || "?"}
-                        {f.oppName ? <span className="text-muted-foreground"> ({f.oppName})</span> : null}
+                      <p className="flex min-w-0 items-center gap-1.5">
+                        <span className="font-medium">{f.mode}</span>
+                        <Dot slug={f.mine} />
+                        <span className="text-muted-foreground">{t("versus")}</span>
+                        {f.opp.filter(Boolean).length ? f.opp.filter(Boolean).map((o, k) => <Dot key={k} slug={o} />) : <span>?</span>}
+                        {f.oppName ? <span className="truncate text-muted-foreground">({f.oppName})</span> : null}
                       </p>
                       <p className="truncate text-xs text-muted-foreground">
                         {new Date(f.at).toLocaleString(lang === "en" ? "en-GB" : "fr-FR", { dateStyle: "short", timeStyle: "short" })}

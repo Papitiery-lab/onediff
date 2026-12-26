@@ -8,6 +8,10 @@ const f = (i: number, win: boolean, opp: string[], extra: Partial<Fight> = {}): 
 describe("fightStats", () => {
   const list = [f(1, true, ["iop"]), f(2, false, ["iop"]), f(3, false, ["iop"]), f(4, true, ["sram"], { rating: 1500 }), f(5, true, ["sram"]), f(6, true, ["sram"], { rating: 1530 }), f(7, true, ["sram"], { mode: "3v3", opp: ["sram", "", ""] })];
   const s = fightStats(list);
+  it("lists the ratings oldest first, whatever the order of the fights", () => {
+    const scrambled = [f(6, true, ["sram"], { rating: 1530 }), f(4, true, ["sram"], { rating: 1500 }), f(5, false, ["sram"], { rating: 1515 })];
+    expect(fightStats(scrambled).ratings.map((r) => r.rating)).toEqual([1500, 1515, 1530]);
+  });
   it("counts totals and modes", () => {
     expect(s.total).toEqual({ n: 7, w: 5 });
     expect(rate(s.total)).toBe(71);

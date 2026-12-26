@@ -17,11 +17,12 @@ export default async function TrackerPage() {
   const classes = CATALOG.classes.map((c) => ({ slug: c.s, name: className(c, lang === "en" ? "en" : "fr"), img: c.img }));
   return (
     <div className="space-y-6">
-      <PageBand tone="dofus" title={t("trackerTitle")} text={t("trackerBand")} />
+      <PageBand tone="dofus" title={t("trackerTitle")} className="py-3 sm:py-4" />
+      <FightTracker classes={classes} />
       <FoldedIntro label={t("howItWorks")}>
         <p>{t("trackerIntro")}</p>
+        <p>{t("trackerBand")}</p>
       </FoldedIntro>
-      <FightTracker classes={classes} />
       <DofusSources />
     </div>
   );

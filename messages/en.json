@@ -6986,12 +6986,12 @@
       "weapon": "Weapon",
       "pet": "Pet",
       "mount": "Mount",
-      "d1": "Dofus / Trophy 1",
-      "d2": "Dofus / Trophy 2",
-      "d3": "Dofus / Trophy 3",
-      "d4": "Dofus / Trophy 4",
-      "d5": "Dofus / Trophy 5",
-      "d6": "Dofus / Trophy 6"
+      "d1": "Dofus 1",
+      "d2": "Dofus 2",
+      "d3": "Dofus 3",
+      "d4": "Dofus 4",
+      "d5": "Dofus 5",
+      "d6": "Dofus 6"
     },
     "slotKinds": {
       "amulet": "Amulets",
@@ -7185,6 +7185,20 @@
     "spellPerTurn": "{n} per turn",
     "spellCooldown": "{n}-turn cooldown",
     "spellLine": "in line",
-    "spellSelf": "{ap} AP · self"
+    "spellSelf": "{ap} AP · self",
+    "changeClass": "Change",
+    "pickClass": "Pick a class",
+    "totals": "Totals",
+    "homeFights": "My latest fights",
+    "homeBuilds": "My latest builds",
+    "homeNoFights": "Log your first fight in two taps: your stats show up here.",
+    "homeNoBuilds": "Make your first build: it stays on your account.",
+    "seeAll": "See all",
+    "explore": "Explore",
+    "oppSlot": "Opponent {n}",
+    "tapClass": "Tap a class",
+    "exploreSpells": "Spells, items, sets and classes",
+    "exploreVideos": "PvP creators to follow",
+    "winsOf": "{w} W of {n}"
   }
 }

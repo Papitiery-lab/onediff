@@ -14,13 +14,14 @@ export default async function BuilderPage() {
   const t = await getTranslations("Dofus");
   return (
     <div className="space-y-6">
-      <PageBand tone="dofus" title={t("builderTitle")} text={t("builderBand")} />
-      <FoldedIntro label={t("howItWorks")}>
-        <p>{t("builderIntro")}</p>
-      </FoldedIntro>
+      <PageBand tone="dofus" title={t("builderTitle")} className="py-3 sm:py-4" />
       <Suspense fallback={<p className="animate-pulse text-muted-foreground">{t("loading")}</p>}>
         <BuildEditor />
       </Suspense>
+      <FoldedIntro label={t("howItWorks")}>
+        <p>{t("builderIntro")}</p>
+        <p>{t("builderBand")}</p>
+      </FoldedIntro>
       <DofusSources />
     </div>
   );

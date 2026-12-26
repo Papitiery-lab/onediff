@@ -8,7 +8,7 @@ import { toast } from "@/components/common/toaster";
 import { CopyButton } from "@/components/common/copy-button";
 import { Link } from "@/i18n/navigation";
 import { SectionTitle } from "@/components/common/section-title";
-import { SegmentedButtons } from "./ui";
+import { ClassChip, ClassPicker, SegmentedButtons } from "./ui";
 import { className as classLabel, effectLine, itemName, typeLabel, type Catalog } from "../catalog-lite";
 import { CAP_KEYS, RES_CAP, SLOT_IDS, STAT_GROUPS, PERCENT_KEYS, computeBuild, decodeBuild, encodeBuild, fitsSlot, fold, itemIcon, newBuild, parseItemList, slotsFor, type Build, type CapKey, type Item, type Roll, type SlotId } from "../model";
 import { useBuilds, newId } from "./my-data";
@@ -32,6 +32,7 @@ export function BuildEditor() {
   const [saved, updateSaved, ready] = useBuilds();
   const [build, setBuild] = useState<Build>(() => newBuild("pending"));
   const [open, setOpen] = useState<SlotId | null>(null);
+  const [classOpen, setClassOpen] = useState(false);
   const [q, setQ] = useState("");
   const [fitLevel, setFitLevel] = useState(true);
   const [listText, setListText] = useState("");
@@ -77,9 +78,11 @@ export function BuildEditor() {
     return cat.items.filter((it) => fitsSlot(it, open) && (!fitLevel || it.l <= build.level) && (!needle || fold(it.n).includes(needle) || fold(it.e).includes(needle)));
   }, [cat, open, q, fitLevel, build.level]);
 
+  const cls = cat?.classBySlug.get(build.cls);
+  const classOpts = (cat?.classes ?? []).map((c) => ({ slug: c.s, name: classLabel(c, lang), img: c.img }));
+
   if (!cat || !result) return <p className="animate-pulse text-muted-foreground">{t("loading")}</p>;
 
-  const cls = cat.classBySlug.get(build.cls);
   const save = () => {
     const now = new Date().toISOString();
     const id = saved.some((s) => s.id === build.id) || build.id !== "pending" ? build.id : newId();
@@ -108,54 +111,40 @@ export function BuildEditor() {
 
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
-      <div className="min-w-0 space-y-6">
-        <section className="grid gap-3 rounded-xl border border-border bg-card p-4 sm:grid-cols-3">
-          <label className="space-y-1 text-xs font-medium text-muted-foreground sm:col-span-2 xl:col-span-1">
-            {t("buildName")}
-            <input value={build.name} onChange={(e) => patch({ name: e.target.value.slice(0, 60) })} placeholder={t("buildNamePlaceholder")} className={cn(FIELD, "text-foreground")} />
-          </label>
-          <label className="space-y-1 text-xs font-medium text-muted-foreground">
-            {t("class")}
-            <select value={build.cls} onChange={(e) => patch({ cls: e.target.value })} className={cn(FIELD, "text-foreground")}>
-              <option value="">{t("anyClass")}</option>
-              {cat.classes.map((c) => (
-                <option key={c.s} value={c.s}>
-                  {classLabel(c, lang)}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label className="space-y-1 text-xs font-medium text-muted-foreground">
-            {t("level")}
-            <input type="number" min={1} max={200} value={build.level} onChange={(e) => patch({ level: Math.min(200, Math.max(1, Number(e.target.value) || 1)) })} className={cn(FIELD, "text-foreground")} />
-          </label>
-          <div className="space-y-1 text-xs font-medium text-muted-foreground sm:col-span-3">
-            <span id="roll-label">{t("roll")}</span>
-            <SegmentedButtons label={t("roll")} value={build.roll} onChange={(r) => patch({ roll: r })} items={(["max", "avg", "min"] as Roll[]).map((r) => ({ id: r, label: t(`rolls.${r}` as "rolls.max") }))} className="text-foreground" />
+      <div className="min-w-0 space-y-6 lg:col-start-1 lg:row-start-1">
+        <section className="space-y-3 rounded-xl border border-border bg-card p-3 sm:p-4">
+          <div className="grid grid-cols-[1fr_88px] gap-2 sm:grid-cols-[1fr_96px_minmax(0,260px)]">
+            <input value={build.name} onChange={(e) => patch({ name: e.target.value.slice(0, 60) })} placeholder={t("buildNamePlaceholder")} aria-label={t("buildName")} className={cn(FIELD, "h-12 text-base text-foreground")} />
+            <input type="number" min={1} max={200} value={build.level} onChange={(e) => patch({ level: Math.min(200, Math.max(1, Number(e.target.value) || 1)) })} aria-label={t("level")} title={t("level")} className={cn(FIELD, "h-12 text-center text-base text-foreground")} />
+            <SegmentedButtons label={t("roll")} value={build.roll} onChange={(r) => patch({ roll: r })} items={(["max", "avg", "min"] as Roll[]).map((r) => ({ id: r, label: t(`rolls.${r}` as "rolls.max") }))} className="col-span-2 text-foreground sm:col-span-1" />
           </div>
+          <ClassChip cls={cls ? { slug: cls.s, name: classLabel(cls, lang), img: cls.img } : undefined} empty={t("pickClass")} action={t("changeClass")} expanded={classOpen} onClick={() => setClassOpen((v) => !v)} />
+          {classOpen && (
+            <ClassPicker label={t("class")} classes={classOpts} value={build.cls} allowNone noneLabel={t("anyClass")} onChange={(v) => { patch({ cls: v }); setClassOpen(false); }} />
+          )}
         </section>
 
         <section aria-label={t("equipment")} className="space-y-3">
           <SectionTitle hint={t("equipmentHint")}>{t("equipment")}</SectionTitle>
-          <div className="grid grid-cols-2 gap-2 md:grid-cols-3 xl:grid-cols-4">
+          <div className="grid grid-cols-4 gap-2 md:grid-cols-3 xl:grid-cols-4">
             {SLOT_IDS.map((s) => {
               const it = build.slots[s] != null ? cat.itemById.get(build.slots[s] as number) : undefined;
               const tooHigh = it && it.l > build.level;
               return (
-                <div key={s} className={cn("relative flex min-h-[72px] items-stretch rounded-xl border bg-card", open === s ? "border-brand" : "border-border", tooHigh && "border-danger")}>
-                  <button type="button" onClick={() => { setOpen(open === s ? null : s); setQ(""); if (open !== s) requestAnimationFrame(() => picker.current?.scrollIntoView({ behavior: "smooth", block: "nearest" })); }} aria-expanded={open === s} className="flex min-w-0 flex-1 items-center gap-2 rounded-xl p-2 text-left hover:bg-muted/50">
+                <div key={s} className={cn("relative flex min-h-[92px] items-stretch rounded-xl border bg-card md:min-h-[72px]", open === s ? "border-brand" : "border-border", tooHigh && "border-danger")}>
+                  <button type="button" onClick={() => { setOpen(open === s ? null : s); setQ(""); if (open !== s) requestAnimationFrame(() => picker.current?.scrollIntoView({ behavior: "smooth", block: "nearest" })); }} aria-expanded={open === s} className="flex min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-xl p-1.5 text-center hover:bg-muted/50 md:flex-row md:justify-start md:gap-2 md:p-2 md:text-left">
                     {it ? (
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img src={itemIcon(it.ic)} alt="" width={40} height={40} loading="lazy" className="size-10 shrink-0 rounded-md bg-muted object-contain" />
+                      <img src={itemIcon(it.ic)} alt="" width={40} height={40} loading="lazy" className="size-11 shrink-0 rounded-md bg-muted object-contain md:size-10" />
                     ) : (
                       <span className="grid size-10 shrink-0 place-items-center rounded-md border border-dashed border-border text-muted-foreground">
                         <Plus className="size-4" aria-hidden />
                       </span>
                     )}
-                    <span className="min-w-0">
-                      <span className="block text-[11px] tracking-wide text-muted-foreground uppercase">{t(`slots.${s}` as "slots.amulet")}</span>
-                      <span className="block truncate text-sm font-medium">{it ? itemName(it, lang) : t("empty")}</span>
-                      {it && <span className="block text-[11px] text-muted-foreground">{t("lvl", { n: it.l })}</span>}
+                    <span className="min-w-0 max-w-full">
+                      <span className="block truncate text-[10px] tracking-wide text-muted-foreground uppercase md:text-[11px]">{t(`slots.${s}` as "slots.amulet")}</span>
+                      <span className="block line-clamp-2 text-[11px] leading-tight font-medium md:truncate md:text-sm">{it ? itemName(it, lang) : t("empty")}</span>
+                      {it && <span className="hidden text-[11px] text-muted-foreground md:block">{t("lvl", { n: it.l })}</span>}
                     </span>
                   </button>
                   {it && (
@@ -205,44 +194,9 @@ export function BuildEditor() {
             </div>
           )}
         </section>
-
-        <section className="space-y-3 rounded-xl border border-border bg-card p-4">
-          <SectionTitle>{t("characteristics")}</SectionTitle>
-          <p className="text-sm text-muted-foreground">{t("pointsHelp")}</p>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">
-            {CAP_KEYS.map((k) => (
-              <label key={k} className="space-y-1 text-xs font-medium text-muted-foreground">
-                {t(`stat.${CAP_LABEL[k]}` as "stat.vit")}
-                <input type="number" min={0} max={999} value={build.points[k] || ""} placeholder="0" onChange={(e) => patch({ points: { ...build.points, [k]: Math.min(999, Math.max(0, Math.floor(Number(e.target.value) || 0))) } })} className={cn(FIELD, "text-foreground")} />
-              </label>
-            ))}
-          </div>
-          <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
-            <label className="flex items-center gap-2">
-              <input type="checkbox" checked={build.scrolls} onChange={(e) => patch({ scrolls: e.target.checked })} /> {t("scrolls")}
-            </label>
-            <span className={cn(result.warnings.includes("capital") && "font-semibold text-danger")}>{t("capital", { used: result.capital.used, total: result.capital.total })}</span>
-          </div>
-        </section>
-
-        <details className="rounded-xl border border-border bg-card p-4">
-          <summary className="cursor-pointer text-sm font-semibold">{t("importTitle")}</summary>
-          <div className="mt-3 space-y-3">
-            <p className="text-sm text-muted-foreground">{t("importHelp")}</p>
-            <textarea value={listText} onChange={(e) => setListText(e.target.value)} rows={5} className="w-full rounded-lg border border-border bg-background p-3 text-sm" placeholder={t("importPlaceholder")} aria-label={t("importTitle")} />
-            <button type="button" onClick={importList} disabled={!listText.trim()} className="btn-press h-10 bg-brand px-4 font-bold text-on-brand disabled:opacity-50">
-              {t("importDo")}
-            </button>
-            {unknown.length > 0 && (
-              <p className="text-sm text-danger">
-                {t("importUnknown")} {unknown.join(", ")}
-              </p>
-            )}
-          </div>
-        </details>
       </div>
 
-      <aside className="min-w-0 space-y-4 lg:sticky lg:top-24 lg:self-start">
+      <aside className="min-w-0 space-y-4 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:sticky lg:top-24 lg:self-start">
         <div className="sticky top-[var(--page-bar-top,4rem)] z-10 -mx-4 flex items-center gap-3 border-b border-border bg-background/95 px-4 py-2 backdrop-blur-md lg:hidden" aria-live="polite">
           {(["ap", "mp", "range", "vit"] as const).map((k) => (
             <span key={k} className="text-sm">
@@ -254,7 +208,7 @@ export function BuildEditor() {
           </button>
         </div>
         <div className="flex flex-wrap gap-2">
-          <button type="button" onClick={save} className="btn-press h-10 flex-1 bg-brand px-4 font-bold text-on-brand">
+          <button type="button" onClick={save} className="btn-press hidden h-10 flex-1 bg-brand px-4 font-bold text-on-brand lg:block">
             {t("save")}
           </button>
           <CopyButton text={shareUrl()} label={t("share")} done={t("shareDone")} className="h-10 px-3 text-sm" />
@@ -334,6 +288,44 @@ export function BuildEditor() {
           </div>
         )}
       </aside>
+
+      <div className="min-w-0 space-y-6 lg:col-start-1 lg:row-start-2">
+        <section className="space-y-3 rounded-xl border border-border bg-card p-4">
+          <SectionTitle>{t("characteristics")}</SectionTitle>
+          <p className="text-sm text-muted-foreground">{t("pointsHelp")}</p>
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">
+            {CAP_KEYS.map((k) => (
+              <label key={k} className="space-y-1 text-xs font-medium text-muted-foreground">
+                {t(`stat.${CAP_LABEL[k]}` as "stat.vit")}
+                <input type="number" min={0} max={999} value={build.points[k] || ""} placeholder="0" onChange={(e) => patch({ points: { ...build.points, [k]: Math.min(999, Math.max(0, Math.floor(Number(e.target.value) || 0))) } })} className={cn(FIELD, "text-foreground")} />
+              </label>
+            ))}
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
+            <label className="flex items-center gap-2">
+              <input type="checkbox" checked={build.scrolls} onChange={(e) => patch({ scrolls: e.target.checked })} /> {t("scrolls")}
+            </label>
+            <span className={cn(result.warnings.includes("capital") && "font-semibold text-danger")}>{t("capital", { used: result.capital.used, total: result.capital.total })}</span>
+          </div>
+        </section>
+
+        <details className="rounded-xl border border-border bg-card p-4">
+          <summary className="cursor-pointer text-sm font-semibold">{t("importTitle")}</summary>
+          <div className="mt-3 space-y-3">
+            <p className="text-sm text-muted-foreground">{t("importHelp")}</p>
+            <textarea value={listText} onChange={(e) => setListText(e.target.value)} rows={5} className="w-full rounded-lg border border-border bg-background p-3 text-sm" placeholder={t("importPlaceholder")} aria-label={t("importTitle")} />
+            <button type="button" onClick={importList} disabled={!listText.trim()} className="btn-press h-10 bg-brand px-4 font-bold text-on-brand disabled:opacity-50">
+              {t("importDo")}
+            </button>
+            {unknown.length > 0 && (
+              <p className="text-sm text-danger">
+                {t("importUnknown")} {unknown.join(", ")}
+              </p>
+            )}
+          </div>
+        </details>
+      </div>
+
     </div>
   );
 }
