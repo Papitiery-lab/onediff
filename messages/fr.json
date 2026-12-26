@@ -7264,6 +7264,6 @@
     "tileSolver": "Solveur de stuff",
     "banned": "Objets bannis",
     "chooseClass": "Choisir",
-    "solverUnchecked": "Pas encore vérifié : les conditions liées aux bonus de panoplie ou à l'abonnement, et les plafonds de portée. Les conditions de PA, PM et de caractéristiques sont contrôlées."
+    "solverUnchecked": "Pas encore vérifié : les conditions liées aux bonus de panoplie ou à l'abonnement. Les totaux sont plafonnés à 12 PA, 6 PM et 9 de portée, et les conditions de PA, PM et de caractéristiques sont contrôlées."
   }
 }

@@ -115,6 +115,8 @@ export type Computed = {
   blocked: number[];
 };
 
+export const CAPS = { ap: 12, mp: 6, range: 9 } as const;
+
 /** Does a condition hold for these values (effect id → value)? Unknown ids are not blocking. */
 export function holds(c: Cond, v: Record<number, number>): boolean {
   if (c[0] === "and") return (c.slice(1) as Cond[]).every((x) => holds(x, v));
@@ -164,6 +166,10 @@ export function computeBuild(build: Build, byId: Map<number, Item>, setsById: Ma
     if (bonus) add(bonus, "max");
   }
   if (build.slots.pet != null && build.slots.mount != null) warnings.add("petMount");
+  // Game rule (Ankama devblog, restrictions PA/PM/PO): at most 12 AP, 6 MP and 9 range per character from gear.
+  stats.ap = Math.min(stats.ap, CAPS.ap);
+  stats.mp = Math.min(stats.mp, CAPS.mp);
+  stats.range = Math.min(stats.range, CAPS.range);
   const blocked: number[] = [];
   const base: Record<number, number> = { 12: stats.ap, 8: stats.mp };
   for (const [id, k] of [[45, "str"], [13, "int"], [36, "agi"], [22, "cha"], [9, "vit"], [10, "wis"]] as const) base[id] = Math.max(0, Math.floor(build.points[k] || 0)) + (build.scrolls ? 100 : 0);

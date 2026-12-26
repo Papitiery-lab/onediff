@@ -7264,6 +7264,6 @@
     "tileSolver": "Gear solver",
     "banned": "Banned items",
     "chooseClass": "Choose",
-    "solverUnchecked": "Not checked yet: conditions tied to set bonuses or subscription, and range caps. AP, MP and characteristic conditions are checked."
+    "solverUnchecked": "Not checked yet: conditions tied to set bonuses or subscription. Totals are capped at 12 AP, 6 MP and 9 range, and AP, MP and characteristic conditions are checked."
   }
 }

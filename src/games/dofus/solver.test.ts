@@ -85,6 +85,13 @@ describe("equip conditions", () => {
   });
 });
 
+describe("game caps", () => {
+  it("never reports more than 12 AP", () => {
+    const r = solveAll({ ...base, objectives: [obj({ stat: "ap", mode: "maximize", strict: false })] });
+    for (const b of r) expect(b.stats.ap).toBeLessThanOrEqual(12);
+  });
+});
+
 describe("distributePoints", () => {
   it("spends vitality first, then the element, within the capital", () => {
     const p = distributePoints(200, undefined, { element: "int", vit: 100 });
