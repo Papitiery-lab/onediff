@@ -15,7 +15,7 @@ export async function generateMetadata() {
 }
 
 const TILES = [
-  ["/dofus/la-forge", "tileSolver", Wand2],
+  ["/dofus/solveur", "tileSolver", Wand2],
   ["/dofus/encyclopedie", "tileEnc", BookOpen],
   ["/dofus/encyclopedie/classes", "encClasses", Swords],
   ["/dofus/videos", "tileVideos", Play],

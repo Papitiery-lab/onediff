@@ -7,14 +7,14 @@ import { dofusSeo } from "@/games/dofus/seo";
 
 export async function generateMetadata() {
   const t = await getTranslations("Dofus");
-  return dofusSeo("/dofus/la-forge", t("solverTitle"), t("solverSeo"));
+  return dofusSeo("/dofus/solveur", t("solverTitle"), t("solverSeo"));
 }
 
 export default async function SolverPage() {
   const t = await getTranslations("Dofus");
   return (
     <div className="space-y-6">
-      <PageBand tone="dofus" title={t("solverTitle")} text={t("solverTagline")} className="py-3 sm:py-4" />
+      <PageBand tone="dofus" title={t("solverTitle")} className="py-3 sm:py-4" />
       <Suspense fallback={<p className="animate-pulse text-muted-foreground">{t("loading")}</p>}>
         <SolverUi />
       </Suspense>
