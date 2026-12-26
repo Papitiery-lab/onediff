@@ -5805,6 +5805,7 @@
     "catEmpty": "No item of this category among this house's most traded or most expensive."
   },
   "WowRaid": {
+    "artCredit": "Picture © Blizzard Entertainment, Inc., that of the same boss in WoW, shown unmodified. 1DIFF is neither endorsed by nor affiliated with Blizzard.",
     "title": "WoW Forever raid rankings",
     "intro": "The top 20 parses of a specialization on a WoW Forever boss, from Warcraft Logs' public logs.",
     "unavailable": "Warcraft Logs rankings cannot be read for WoW Forever right now.",
