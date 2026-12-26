@@ -1605,3 +1605,32 @@ export const NOTES: ReleaseNote[] = [
     ],
   },
 ];
+
+/** Games a note group can belong to, in the site's order; "site" is everything that is not one game (home, account, design…). */
+export const NOTE_GAMES = [
+  { key: "aoe4", fr: "AoE IV", en: "AoE IV", match: /age of empires|aoe|\bciv\b/i },
+  { key: "pokemon", fr: "Pokémon", en: "Pokémon", match: /pok[ée]mon/i },
+  { key: "wow-forever", fr: "WoW Forever", en: "WoW Forever", match: /forever/i },
+  { key: "wow", fr: "WoW", en: "WoW", match: /\bwow\b|world of warcraft/i },
+  { key: "lol", fr: "LoL", en: "LoL", match: /league of legends|\blol\b/i },
+  { key: "tft", fr: "TFT", en: "TFT", match: /teamfight|\btft\b/i },
+  { key: "sc2", fr: "StarCraft II", en: "StarCraft II", match: /starcraft|\bsc2\b/i },
+  { key: "hots", fr: "HotS", en: "HotS", match: /heroes of the storm|\bhots\b/i },
+  { key: "dow4", fr: "Dawn of War IV", en: "Dawn of War IV", match: /dawn of war|\bdow\b/i },
+] as const;
+export type NoteGame = (typeof NOTE_GAMES)[number]["key"] | "site";
+
+/** The games a group talks about, read from its title (groups keep their free title: nothing to add when writing a note). */
+export function gamesOfGroup(g: NoteGroup): NoteGame[] {
+  const hit = NOTE_GAMES.filter((x) => x.match.test(g.title.fr)).map((x) => x.key);
+  // "WoW Forever" alone is not also a "WoW" group, unless the title names both ("WoW et WoW Forever").
+  const games = hit.includes("wow-forever") && !/\bwow\b(?! forever)|world of warcraft/i.test(g.title.fr) ? hit.filter((k) => k !== "wow") : hit;
+  return games.length ? games : ["site"];
+}
+
+/** A note narrowed to one game: only its groups about that game; null when it has none. */
+export function noteForGame(n: ReleaseNote, game: NoteGame | null): ReleaseNote | null {
+  if (!game) return n;
+  const groups = n.groups.filter((g) => gamesOfGroup(g).includes(game));
+  return groups.length ? { ...n, groups } : null;
+}
