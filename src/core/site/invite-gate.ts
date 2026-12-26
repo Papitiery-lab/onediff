@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { CONTACT_EMAIL } from "@/core/contact";
 import { donateUrl } from "@/core/donate";
+import { sessionIsValid } from "./session-check";
 
 /**
  * Site access (SITE_ACCESS): "closed" shuts the whole site (formerly "invite", a switch for the free Vercel plan); any other value leaves it
@@ -10,8 +11,8 @@ import { donateUrl } from "@/core/donate";
  * switch on, visitors without a 1DIFF sign-in cookie get one tiny static page (no render, no database, no cache write)
  * and the sign-in pages stay open. Remove the variable (or set it to anything else) and redeploy to reopen the site.
  *
- * The cookie is only checked for presence here: it stops crawlers and passers-by, which is the point (the cost), and
- * the account pages still verify the session themselves.
+ * The cookie must match a live session (see session-check.ts, kept in memory for a minute): it stops crawlers and passers-by,
+ * which is the point (the cost), and the account pages still verify the session themselves.
  */
 export const INVITE_COOKIE = "1diff_sid";
 
@@ -135,7 +136,7 @@ export function closedPage(pathname: string, members = false, heavy = false): st
 }
 
 /** The answer to give instead of the page, or null when the request may go on. */
-export function inviteGate(request: NextRequest): NextResponse | null {
+export async function inviteGate(request: NextRequest): Promise<NextResponse | null> {
   const { pathname } = request.nextUrl;
   const closed = isSiteClosed();
   const heavy = !closed && isHeavyPath(pathname);
@@ -144,7 +145,9 @@ export function inviteGate(request: NextRequest): NextResponse | null {
   if (isOpenPath(pathname)) return null;
   // Scheduled jobs (they send the cron secret) and signed-in visitors go through.
   if (request.headers.get("authorization")?.startsWith("Bearer ")) return null;
-  if (request.cookies.get(INVITE_COOKIE)?.value) return null;
+  // A real session, not just a cookie of that name: a made-up cookie gets the same answer as no cookie at all.
+  const token = request.cookies.get(INVITE_COOKIE)?.value;
+  if (token && (await sessionIsValid(token))) return null;
   const isApi = pathname === "/api" || pathname.startsWith("/api/");
   if (isApi) return new NextResponse(JSON.stringify({ error: members && !closed ? "sign_in_required" : "invite_only" }), { status: 401, headers: { "content-type": "application/json" } });
   if (!closed) {

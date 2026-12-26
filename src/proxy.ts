@@ -14,13 +14,13 @@ const intl = createMiddleware(routing);
 const BLOCKED_BOTS =
   /GPTBot|ChatGPT-User|OAI-SearchBot|ClaudeBot|Claude-SearchBot|Claude-User|anthropic-ai|CCBot|meta-externalagent|meta-webindexer|Bytespider|Amazonbot|PetalBot|Applebot-Extended|PerplexityBot|Perplexity-User|GoogleOther|Google-CloudVertexBot|cohere-ai|Diffbot|ImagesiftBot|Omgilibot|Timpibot|YouBot|AhrefsBot|SemrushBot|MJ12bot|DotBot|DataForSeoBot|BLEXBot|Barkrowler|SeekportBot|serpstatbot/i;
 
-export default function proxy(request: NextRequest) {
+export default async function proxy(request: NextRequest) {
   if (BLOCKED_BOTS.test(request.headers.get("user-agent") ?? "")) {
     return new NextResponse(null, { status: 403 });
   }
   const { pathname } = request.nextUrl;
   if (shouldShed(pathname)) return busyResponse();
-  const closed = inviteGate(request);
+  const closed = await inviteGate(request);
   if (closed) return closed;
   // The API has no language prefix: it only goes through the gate above.
   if (pathname === "/api" || pathname.startsWith("/api/")) return NextResponse.next();
