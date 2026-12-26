@@ -227,7 +227,7 @@ export const NOTES: ReleaseNote[] = [
       {
         title: b("WoW Forever", "WoW Forever"),
         items: [
-          b("Les classements et la tier list de raid sont retirés du menu tant que Warcraft Logs n'a aucun parse Forever : ils reviennent dès que les données arrivent.", "Raid rankings and the raid tier list are out of the menu while Warcraft Logs has no Forever parses: they come back as soon as data arrives."),
+          b("Les classements et la tier list de raid de WoW Forever sont de retour dans le menu Méta : les parses de Warcraft Logs s'affichent (Onyxia pour commencer).", "The WoW Forever raid rankings and raid tier list are back in the Meta menu: Warcraft Logs parses now show (Onyxia first)."),
         ],
       },
       {
