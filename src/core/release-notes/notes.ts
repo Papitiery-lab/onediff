@@ -20,10 +20,10 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 export const NOTES: ReleaseNote[] = [
   {
     date: "2026-12-27",
-    title: b("Nouveau : le solveur de stuff Dofus PvP", "New: the Dofus PvP gear solver"),
+    title: b("Nouveau : « Trouve ton stuff » pour Dofus PvP", "New: “Find your build” for Dofus PvP"),
     summary: b(
-      "Donne tes objectifs (PA, PM, résistances, dégâts) et le solveur te propose les 10 meilleurs équipements.",
-      "State your goals (AP, MP, resistances, damage) and the solver offers the 10 best gear sets.",
+      "Donne tes objectifs (PA, PM, résistances, dégâts) et l'outil te propose les 10 meilleurs équipements.",
+      "State your goals (AP, MP, resistances, damage) and the tool offers the 10 best gear sets.",
     ),
     groups: [
       {

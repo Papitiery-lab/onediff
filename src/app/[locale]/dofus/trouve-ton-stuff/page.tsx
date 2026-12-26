@@ -7,7 +7,7 @@ import { dofusSeo } from "@/games/dofus/seo";
 
 export async function generateMetadata() {
   const t = await getTranslations("Dofus");
-  return dofusSeo("/dofus/solveur", t("solverTitle"), t("solverSeo"));
+  return dofusSeo("/dofus/trouve-ton-stuff", t("solverTitle"), t("solverSeo"));
 }
 
 export default async function SolverPage() {
