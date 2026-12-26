@@ -107,7 +107,7 @@ export type Computed = {
   /** Pieces worn per set id, and the set bonus line each one added. */
   sets: { id: number; count: number }[];
   capital: { used: number; total: number };
-  warnings: ("duplicate" | "level" | "capital")[];
+  warnings: ("duplicate" | "level" | "capital" | "petMount")[];
 };
 
 /** Adds up a build: base values, invested points, scrolls, items (at the chosen roll) and set bonuses. */
@@ -148,6 +148,7 @@ export function computeBuild(build: Build, byId: Map<number, Item>, setsById: Ma
     const bonus = setsById.get(id)?.b[String(count)];
     if (bonus) add(bonus, "max");
   }
+  if (build.slots.pet != null && build.slots.mount != null) warnings.add("petMount");
   const total = capitalAt(build.level);
   if (used > total) warnings.add("capital");
   return { stats, sets: sets.sort((a, b) => b.count - a.count), capital: { used, total }, warnings: [...warnings] };

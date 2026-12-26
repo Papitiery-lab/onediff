@@ -1439,7 +1439,9 @@
     "dofusBuilder": "Constructeur",
     "dofusBuilderDesc": "Compose ton build PvP",
     "dofusMyBuilds": "Mes builds",
-    "dofusMyBuildsDesc": "Enregistrés, partagés, importés"
+    "dofusMyBuildsDesc": "Enregistrés, partagés, importés",
+    "dofusSolver": "Solveur de stuff",
+    "dofusSolverDesc": "Objectifs en entrée, 10 builds en sortie"
   },
   "Lol": {
     "hubSignIn": "Connecte-toi pour retrouver ton profil et tes parties.",
@@ -5864,7 +5866,7 @@
     "hotfix": "Dernier correctif noté : {text}",
     "source": "Source : Warcraft Wiki (CC BY-SA 4.0), texte adapté par 1DIFF, vérifié le {date}.",
     "openWiki": "Voir la page du wiki",
-    "more": "Onyxia et les donjons arrivent ensuite. Textes sous licence CC BY-SA 4.0, adaptés du Warcraft Wiki.",
+    "more": "Textes sous licence CC BY-SA 4.0, adaptés du Warcraft Wiki.",
     "otherBosses": "Autres boss : meilleurs parses"
   },
   "LolKnowledge": {
@@ -6929,6 +6931,11 @@
     "nextVsRank": "{value} contre {ref} pour les gagnants de ton rang.",
     "nextWorth": "C'est le progrès le plus rentable."
   },
+  "WowGate": {
+    "title": "Cette page est réservée aux comptes",
+    "text": "Les fiches de personnages, de guildes et l'hôtel des ventes demandent un compte gratuit : connecte-toi en quelques secondes. Tout le reste du jeu (guides, classements, outils) reste ouvert à tous.",
+    "cta": "Me connecter"
+  },
   "MembersGate": {
     "lolTitle": "League of Legends est réservé aux comptes",
     "tftTitle": "TFT est réservé aux comptes",
@@ -6949,7 +6956,7 @@
     "untitled": "Build sans nom",
     "lvl": "niv. {n}",
     "pieces": "{n} pièces",
-    "results": "{n} résultats",
+    "results": "Meilleurs builds",
     "tileBuilder": "Constructeur de build",
     "tileBuilderText": "Choisis ton équipement emplacement par emplacement et vois tes PA, PM, résistances et dommages se calculer.",
     "tileBuilds": "Mes builds",
@@ -7033,7 +7040,8 @@
     "warn": {
       "level": "Un objet dépasse le niveau du personnage.",
       "duplicate": "Un même objet est équipé deux fois.",
-      "capital": "Tu as dépensé plus de capital que le niveau n'en donne."
+      "capital": "Tu as dépensé plus de capital que le niveau n'en donne.",
+      "petMount": "Un familier et une monture se partagent la même place en jeu : leurs bonus ne se cumulent pas."
     },
     "weaponLine": "{ap} PA · portée {min}-{max} · {crit} % critique",
     "groups": {
@@ -7090,7 +7098,8 @@
       "flatResAir": "Rés. fixe air",
       "rangedRes": "Résistance distance",
       "meleeRes": "Résistance mêlée",
-      "rangedDmg": "Dommages distance"
+      "rangedDmg": "Dommages distance",
+      "surv": "Survie"
     },
     "myBuildsSeo": "Tes builds Dofus PvP enregistrés : ouvre, partage par lien, duplique ou importe un build.",
     "myBuildsIntro": "Tes builds enregistrés, sur ce navigateur et sur ton compte si tu es connecté. Partage-les par lien, ou reprends le build d'un ami.",
@@ -7208,6 +7217,52 @@
     "winsOf": "{w} V sur {n}",
     "gateTitle": "Dofus PvP est réservé aux comptes",
     "gateText": "Connecte-toi ou crée un compte gratuit en quelques secondes pour essayer l'avant-première.",
-    "gateCta": "Me connecter"
+    "gateCta": "Me connecter",
+    "solverTitle": "Solveur de stuff PvP",
+    "solverSeo": "Trouve le meilleur équipement Dofus pour tes objectifs de PA, PM, résistances et dégâts, avec verrous et objets bannis.",
+    "solverIntro": "Donne tes objectifs (par exemple 11 PA, 5 PM, le plus de survie possible) : le solveur cherche l'équipement qui les atteint et te propose les 10 meilleurs builds. Touche un objet pour le garder à la prochaine recherche, ou bannis-le. Tu peux ouvrir un résultat dans le constructeur.",
+    "solverSurvNote": "La survie est un indice maison : vie et résistances fixes, divisées par ce qu'il reste après la moyenne des résistances en pourcentage (plafonnées à 50 %). Les points sont répartis automatiquement : d'abord la vitalité choisie, puis tout dans l'élément. Les jets, le capital par niveau et les bases de PA/PM sont des estimations.",
+    "solverChar": "Ton personnage",
+    "solverGoals": "Objectifs",
+    "solverGoalsHint": "Ce que le build doit atteindre",
+    "presets": "Modèles",
+    "preset": {
+      "mobile": "Mobile",
+      "tank": "Tank",
+      "damage": "Dégâts"
+    },
+    "goalStat": "Statistique",
+    "goalMode": "Type d'objectif",
+    "goalAtLeast": "Au moins",
+    "goalMax": "Maximiser",
+    "goalValue": "Valeur à atteindre",
+    "goalWeight": "Poids",
+    "goalStrict": "Obligatoire",
+    "goalAdd": "Ajouter un objectif",
+    "goalNone": "Ajoute au moins un objectif.",
+    "pointsPlan": "Répartition automatique des points",
+    "pointsElement": "Élément",
+    "pointsVit": "Points en vitalité",
+    "effort": "Précision de la recherche",
+    "effort_fast": "Rapide",
+    "effort_normal": "Normale",
+    "effort_deep": "Poussée",
+    "run": "Lancer la recherche",
+    "running": "Recherche",
+    "finishing": "Finition…",
+    "rerun": "Relancer",
+    "curve": "Le build s'améliore",
+    "unmet": "Objectif manqué",
+    "allMet": "Tous les objectifs sont atteints.",
+    "lockHelp": "Touche un objet pour le garder à la prochaine recherche. La croix le bannit.",
+    "ban": "Bannir cet objet",
+    "banToast": "Objet banni",
+    "steering": "Gardés et bannis pour la prochaine recherche",
+    "openInBuilder": "Ouvrir dans le constructeur",
+    "solverBuildName": "Build du solveur",
+    "tileSolver": "Solveur de stuff",
+    "banned": "Objets bannis",
+    "chooseClass": "Choisir",
+    "solverUnchecked": "Pas encore vérifié : les conditions d'équipement propres à certains objets et les plafonds de PA, PM et portée. Contrôle le résultat avant de t'en servir."
   }
 }

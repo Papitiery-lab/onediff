@@ -75,12 +75,28 @@ export type ForeverRank = { name: string; amount: number; guild: string | null; 
 export async function getForeverTop(encounter: number, className: string, specName: string, metric: "dps" | "hps"): Promise<ForeverRank[] | null> {
   "use cache: remote";
   const safe = (s: string) => s.replace(/[^A-Za-z0-9_ -]/g, "");
+  type Raw = { rankings?: { name?: string; amount?: number; guild?: { name?: string }; server?: { name?: string; region?: string }; bracketData?: number; startTime?: number }[] } | null;
+  const rankings = (extra: string) => `characterRankings(className: "${safe(className)}", specName: "${safe(wclSpecName(specName))}", metric: ${metric}${extra})`;
   try {
-    const d = await gql<{ worldData: { encounter: { characterRankings: unknown } } }>(
-      `{ worldData { encounter(id: ${Math.trunc(encounter)}) { characterRankings(className: "${safe(className)}", specName: "${safe(wclSpecName(specName))}", metric: ${metric}) } } }`,
-    );
-    const r = (d.worldData.encounter.characterRankings as { rankings?: { name?: string; amount?: number; guild?: { name?: string }; server?: { name?: string; region?: string }; bracketData?: number; startTime?: number }[] } | null)?.rankings ?? [];
-    cacheLife({ stale: 600, revalidate: 6 * 3600, expire: 24 * 3600 });
+    const id = Math.trunc(encounter);
+    const d = await gql<{ worldData: { encounter: { characterRankings: unknown } } }>(`{ worldData { encounter(id: ${id}) { ${rankings("")} } } }`);
+    let r = (d.worldData.encounter.characterRankings as Raw)?.rankings ?? [];
+    if (r.length === 0) {
+      // Empty with the default filter (latest partition, default difficulty): try every partition, and the same boss for all classes, and say what the zone offers.
+      try {
+        const all = await gql<{ worldData: { encounter: { all: unknown; any: unknown; zone?: { difficulties?: { id: number; name: string }[]; partitions?: { id: number; name: string; default?: boolean }[] } } } }>(
+          `{ worldData { encounter(id: ${id}) { all: ${rankings(", partition: -1")} any: characterRankings(metric: ${metric}, partition: -1) zone { difficulties { id name } partitions { id name default } } } } }`,
+        );
+        const e = all.worldData.encounter;
+        const n = (x: unknown) => (x as Raw)?.rankings?.length ?? 0;
+        console.warn(`[wcl-diag] encounter ${id} ${className}/${specName}: default 0, all partitions ${n(e.all)}, any class all partitions ${n(e.any)}, difficulties ${JSON.stringify(e.zone?.difficulties ?? null)}, partitions ${JSON.stringify(e.zone?.partitions ?? null)}`);
+        r = (e.all as Raw)?.rankings ?? [];
+      } catch (e) {
+        console.warn("[wcl-diag] second try failed", e instanceof Error ? e.message : e);
+      }
+    }
+    if (r.length) cacheLife({ stale: 600, revalidate: 6 * 3600, expire: 24 * 3600 });
+    else cacheLife({ stale: 300, revalidate: 3600, expire: 6 * 3600 });
     return r.slice(0, 20).flatMap((x) => (x.name && typeof x.amount === "number" ? [{ name: x.name, amount: Math.round(x.amount), guild: x.guild?.name ?? null, server: x.server?.name ?? null, region: x.server?.region?.toLowerCase() ?? null, ilvl: typeof x.bracketData === "number" ? x.bracketData : null, at: typeof x.startTime === "number" ? x.startTime : null }] : []));
   } catch (e) {
     console.error(e);

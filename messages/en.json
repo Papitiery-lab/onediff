@@ -1439,7 +1439,9 @@
     "dofusBuilder": "Planner",
     "dofusBuilderDesc": "Put together your PvP build",
     "dofusMyBuilds": "My builds",
-    "dofusMyBuildsDesc": "Saved, shared, imported"
+    "dofusMyBuildsDesc": "Saved, shared, imported",
+    "dofusSolver": "Gear solver",
+    "dofusSolverDesc": "Goals in, 10 builds out"
   },
   "Lol": {
     "hubSignIn": "Sign in to see your profile and games.",
@@ -5864,7 +5866,7 @@
     "hotfix": "Last hotfix noted: {text}",
     "source": "Source: Warcraft Wiki (CC BY-SA 4.0), text adapted by 1DIFF, checked on {date}.",
     "openWiki": "See the wiki page",
-    "more": "Onyxia and the dungeons come next. Texts under CC BY-SA 4.0, adapted from the Warcraft Wiki.",
+    "more": "Texts under CC BY-SA 4.0, adapted from the Warcraft Wiki.",
     "otherBosses": "Other bosses: best parses"
   },
   "LolKnowledge": {
@@ -6929,6 +6931,11 @@
     "nextVsRank": "{value} against {ref} for the winners at your rank.",
     "nextWorth": "It is the most worthwhile progress."
   },
+  "WowGate": {
+    "title": "This page needs an account",
+    "text": "Character sheets, guild sheets and the auction house need a free account: sign in in a few seconds. Everything else in the game (guides, rankings, tools) stays open to everyone.",
+    "cta": "Sign in"
+  },
   "MembersGate": {
     "lolTitle": "League of Legends is for signed-in players",
     "tftTitle": "TFT is for signed-in players",
@@ -6949,7 +6956,7 @@
     "untitled": "Untitled build",
     "lvl": "lvl {n}",
     "pieces": "{n} pieces",
-    "results": "{n} results",
+    "results": "Best builds",
     "tileBuilder": "Build planner",
     "tileBuilderText": "Pick your gear slot by slot and watch your AP, MP, resistances and damage add up.",
     "tileBuilds": "My builds",
@@ -7033,7 +7040,8 @@
     "warn": {
       "level": "An item is above the character's level.",
       "duplicate": "The same item is equipped twice.",
-      "capital": "You spent more capital than this level gives."
+      "capital": "You spent more capital than this level gives.",
+      "petMount": "A pet and a mount share one place in the game: their bonuses don't stack."
     },
     "weaponLine": "{ap} AP · range {min}-{max} · {crit}% critical",
     "groups": {
@@ -7090,7 +7098,8 @@
       "flatResAir": "Flat air res.",
       "rangedRes": "Ranged resistance",
       "meleeRes": "Melee resistance",
-      "rangedDmg": "Ranged damage"
+      "rangedDmg": "Ranged damage",
+      "surv": "Survivability"
     },
     "myBuildsSeo": "Your saved Dofus PvP builds: open, share by link, duplicate or import a build.",
     "myBuildsIntro": "Your saved builds, in this browser and on your account when signed in. Share them by link, or import a friend's build.",
@@ -7208,6 +7217,52 @@
     "winsOf": "{w} W of {n}",
     "gateTitle": "Dofus PvP is for signed-in players",
     "gateText": "Sign in or create a free account in a few seconds to try the preview.",
-    "gateCta": "Sign in"
+    "gateCta": "Sign in",
+    "solverTitle": "PvP gear solver",
+    "solverSeo": "Find the best Dofus gear for your AP, MP, resistance and damage goals, with locks and banned items.",
+    "solverIntro": "State your goals (for example 11 AP, 5 MP, as much survivability as possible): the solver searches for gear that reaches them and offers the 10 best builds. Tap an item to keep it in the next search, or ban it. You can open a result in the builder.",
+    "solverSurvNote": "Survivability is our own index: life and flat resistances, divided by what is left after the average percent resistance (capped at 50%). Points are spread automatically: the chosen vitality first, then everything in the element. Rolls, capital per level and base AP/MP are estimates.",
+    "solverChar": "Your character",
+    "solverGoals": "Goals",
+    "solverGoalsHint": "What the build has to reach",
+    "presets": "Templates",
+    "preset": {
+      "mobile": "Mobile",
+      "tank": "Tank",
+      "damage": "Damage"
+    },
+    "goalStat": "Stat",
+    "goalMode": "Goal type",
+    "goalAtLeast": "At least",
+    "goalMax": "Maximise",
+    "goalValue": "Value to reach",
+    "goalWeight": "Weight",
+    "goalStrict": "Required",
+    "goalAdd": "Add a goal",
+    "goalNone": "Add at least one goal.",
+    "pointsPlan": "Automatic point spread",
+    "pointsElement": "Element",
+    "pointsVit": "Points in vitality",
+    "effort": "Search depth",
+    "effort_fast": "Fast",
+    "effort_normal": "Normal",
+    "effort_deep": "Deep",
+    "run": "Start the search",
+    "running": "Searching",
+    "finishing": "Polishing…",
+    "rerun": "Search again",
+    "curve": "The build is getting better",
+    "unmet": "Missed goal",
+    "allMet": "Every goal is reached.",
+    "lockHelp": "Tap an item to keep it in the next search. The cross bans it.",
+    "ban": "Ban this item",
+    "banToast": "Item banned",
+    "steering": "Kept and banned for the next search",
+    "openInBuilder": "Open in the builder",
+    "solverBuildName": "Solver build",
+    "tileSolver": "Gear solver",
+    "banned": "Banned items",
+    "chooseClass": "Choose",
+    "solverUnchecked": "Not checked yet: the equipment conditions of some items and the AP, MP and range caps. Review the result before relying on it."
   }
 }
