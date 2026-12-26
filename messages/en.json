@@ -7298,6 +7298,13 @@
     "picksAir": "Air Sacrieur",
     "picksAirHint": "Air Sacrieur fights and builds from high-level players.",
     "picksTop1": "Inside the mind of the TOP 1",
-    "picksTop1Hint": "A series by Tetrapleg-Hic: one top player per class, with gear, a fight and advice. In French."
+    "picksTop1Hint": "A series by Tetrapleg-Hic: one top player per class, with gear, a fight and advice. In French.",
+    "tip_stuff": "Gear",
+    "tip_plan": "Game plan",
+    "tip_matchup": "Matchups",
+    "tip_mistake": "Mistakes to avoid",
+    "tipSource": "Seen at",
+    "classVideos": "Videos of this class",
+    "classAllVideos": "All videos of this class"
   }
 }

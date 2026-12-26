@@ -7,6 +7,8 @@ import { DofusSources } from "@/games/dofus/components/sources";
 import { SectionTitle } from "@/components/common/section-title";
 import spellsData from "@/games/dofus/data/spells.json";
 import { dofusSeo } from "@/games/dofus/seo";
+import { TIP_KINDS, adviceFor, sourceUrl } from "@/games/dofus/advice";
+import picks from "@/games/dofus/data/video-picks.json";
 
 export const generateStaticParams = () => CATALOG.classes.map((c) => ({ slug: c.s }));
 
@@ -26,6 +28,8 @@ export default async function ClassPage({ params }: PageProps<"/[locale]/dofus/e
   const [t, lang] = await Promise.all([getTranslations("Dofus"), getLocale()]);
   const i = lang === "en" ? 1 : 0;
   const spells = (spellsData as unknown as { i: number; c: number; n: string; e: string; d: [string, string]; img: string; ap: number; r: [number, number]; cr: number; lvl: number; pt: number; cd: number; line: boolean }[]).filter((x) => x.c === c.i);
+  const tips = adviceFor(slug);
+  const vids = (picks as { id: string; title: string; channel: string; published: string; cls: string }[]).filter((p) => p.cls === slug);
   return (
     <div className="space-y-8">
       <header className="flex items-center gap-4">
@@ -45,6 +49,52 @@ export default async function ClassPage({ params }: PageProps<"/[locale]/dofus/e
         <section className="space-y-2">
           <h2 className="text-lg font-bold">{t("gameplay")}</h2>
           <p className="max-w-3xl leading-relaxed text-muted-foreground">{c.g[i]}</p>
+        </section>
+      )}
+      {tips.length > 0 &&
+        TIP_KINDS.map((kind) => {
+          const list = tips.filter((x) => x.kind === kind);
+          return list.length === 0 ? null : (
+            <section key={kind} className="space-y-3">
+              <SectionTitle>{t(`tip_${kind}` as "tip_stuff")}</SectionTitle>
+              <ul className="space-y-2">
+                {list.map((x, k) => (
+                  <li key={k} className="rounded-xl border border-border bg-card p-3 text-sm">
+                    <p>
+                      {x.vs ? <b>{className(CATALOG.classBySlug.get(x.vs)!, lang === "en" ? "en" : "fr")} : </b> : null}
+                      {i && x.text.en ? x.text.en : x.text.fr}
+                    </p>
+                    <p className="mt-1 text-xs text-muted-foreground">
+                      {t("tipSource")}{" "}
+                      <a href={sourceUrl(x.source)} target="_blank" rel="noopener noreferrer nofollow" className="underline">
+                        {x.source.player ? `${x.source.player} · ` : ""}
+                        {x.source.creator}
+                      </a>
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          );
+        })}
+      {vids.length > 0 && (
+        <section className="space-y-3">
+          <SectionTitle>{t("classVideos")}</SectionTitle>
+          <ul className="space-y-2 text-sm">
+            {vids.map((v) => (
+              <li key={v.id}>
+                <a href={`https://www.youtube.com/watch?v=${v.id}`} target="_blank" rel="noopener noreferrer nofollow" className="font-medium underline">
+                  {v.title}
+                </a>{" "}
+                <span className="text-muted-foreground">
+                  · {v.channel} · {v.published.slice(0, 10)}
+                </span>
+              </li>
+            ))}
+          </ul>
+          <Link href={`/dofus/videos?classe=${slug}`} className="text-sm underline">
+            {t("classAllVideos")}
+          </Link>
         </section>
       )}
       {spells.length > 0 && (
