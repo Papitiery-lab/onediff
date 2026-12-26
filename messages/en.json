@@ -7041,7 +7041,8 @@
       "level": "An item is above the character's level.",
       "duplicate": "The same item is equipped twice.",
       "capital": "You spent more capital than this level gives.",
-      "petMount": "A pet and a mount share one place in the game: their bonuses don't stack."
+      "petMount": "A pet and a mount share one place in the game: their bonuses don't stack.",
+      "condition": "An item has an equip condition this build does not meet (AP, MP or a characteristic)."
     },
     "weaponLine": "{ap} AP · range {min}-{max} · {crit}% critical",
     "groups": {
@@ -7263,6 +7264,6 @@
     "tileSolver": "Gear solver",
     "banned": "Banned items",
     "chooseClass": "Choose",
-    "solverUnchecked": "Not checked yet: the equipment conditions of some items and the AP, MP and range caps. Review the result before relying on it."
+    "solverUnchecked": "Not checked yet: conditions tied to set bonuses or subscription, and range caps. AP, MP and characteristic conditions are checked."
   }
 }

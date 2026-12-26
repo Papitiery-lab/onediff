@@ -75,6 +75,16 @@ describe("pet and mount", () => {
   });
 });
 
+describe("equip conditions", () => {
+  it("never wears an item whose condition the build fails", () => {
+    // a hat that needs fewer than 12 AP: the build below reaches 12 AP, so it is refused
+    const cond = [...items, { ...item(30, "hat", 50, [[9, 5000, 5000]]), q: [12, "<", 12] as [number, "<", number] }, item(31, "belt", 50, [[12, 5, 5]])];
+    const res = solveAll({ ...base, items: cond, byId: new Map(cond.map((i) => [i.i, i])), objectives: [obj({ stat: "ap", value: 12 }), obj({ stat: "vit", mode: "maximize", strict: false })] });
+    expect(res.length).toBeGreaterThan(0);
+    for (const r of res) if (r.stats.ap >= 12) expect(Object.values(r.slots)).not.toContain(30);
+  });
+});
+
 describe("distributePoints", () => {
   it("spends vitality first, then the element, within the capital", () => {
     const p = distributePoints(200, undefined, { element: "int", vit: 100 });

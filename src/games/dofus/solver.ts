@@ -183,6 +183,8 @@ export function* solve(input: SolverInput): Generator<Progress, SolvedBuild[], v
   const evalG = (g: Genome, remember = false) => {
     const c = computeBuild(build(g), input.byId, input.setsById, input.cls);
     const sc = scoreStats(c.stats, input.objectives);
+    // An item the build cannot wear (equip condition): worse than any missed goal.
+    if (c.blocked.length) sc.score -= 100_000_000 * c.blocked.length;
     if (remember) {
       const sig = [...g].sort().join(",");
       if (!archive.has(sig)) {

@@ -20,6 +20,15 @@ const SLOT = {
   "Épée": "weapon", "Marteau": "weapon", "Bâton": "weapon", Dague: "weapon", Baguette: "weapon", Arc: "weapon", Hache: "weapon", Pelle: "weapon", Lance: "weapon", Faux: "weapon",
 };
 
+/** Equip conditions kept: AP, MP and the base characteristics, as a tree [id, op, value] or ["and"|"or", ...]. Others (set bonuses, subscription...) are left out. */
+const KEEP = new Set([12, 8, 45, 13, 36, 22, 9, 10]);
+const cond = (n) => {
+  if (!n) return null;
+  if (n.is_operand) return KEEP.has(n.condition.element.id) ? [n.condition.element.id, n.condition.operator, n.condition.int_value] : null;
+  const ch = (n.children ?? []).map(cond).filter(Boolean);
+  return ch.length > 1 ? [n.relation, ...ch] : (ch[0] ?? null);
+};
+
 const [fr, en, setsFr, setsEn] = await Promise.all([
   get(`${API}/fr/items/equipment/all`),
   get(`${API}/en/items/equipment/all`),
@@ -50,6 +59,8 @@ for (const it of fr.items) {
     f,
   };
   if (it.parent_set?.id) row.s = it.parent_set.id;
+  const q = cond(it.conditions);
+  if (q) row.q = q;
   if (it.is_weapon) row.w = { ap: it.ap_cost, r: [it.range?.min ?? 0, it.range?.max ?? 0], c: it.critical_hit_probability ?? 0, cb: it.critical_hit_bonus ?? 0, m: it.max_cast_per_turn ?? 0 };
   void x;
   items.push(row);
