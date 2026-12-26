@@ -6929,6 +6929,11 @@
     "nextVsRank": "{value} contre {ref} pour les gagnants de ton rang.",
     "nextWorth": "C'est le progrès le plus rentable."
   },
+  "WowGate": {
+    "title": "Cette page est réservée aux comptes",
+    "text": "Les fiches de personnages, de guildes et l'hôtel des ventes demandent un compte gratuit : connecte-toi en quelques secondes. Tout le reste du jeu (guides, classements, outils) reste ouvert à tous.",
+    "cta": "Me connecter"
+  },
   "MembersGate": {
     "lolTitle": "League of Legends est réservé aux comptes",
     "tftTitle": "TFT est réservé aux comptes",

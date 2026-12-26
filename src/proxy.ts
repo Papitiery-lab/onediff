@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import createMiddleware from "next-intl/middleware";
 import { routing } from "./i18n/routing";
-import { inviteGate } from "./core/site/invite-gate";
+import { inviteGate, WOW_GATE_HEADER } from "./core/site/invite-gate";
 import { busyResponse, shouldShed } from "./core/site/load-shed";
 import { pausedGameAt } from "./core/site/features";
 
@@ -21,7 +21,21 @@ export default function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   if (shouldShed(pathname)) return busyResponse();
   const closed = inviteGate(request);
-  if (closed) return closed;
+  if (closed) {
+    // WoW character, guild and auction pages without an account: a page inside the game's menu (the address stays the same).
+    if (closed.headers.get(WOW_GATE_HEADER)) {
+      const url = request.nextUrl.clone();
+      const en = pathname === "/en" || pathname.startsWith("/en/");
+      url.pathname = `${en ? "/en" : ""}/wow/connexion-requise`;
+      url.search = "";
+      // English already carries its prefix: a plain rewrite. French goes through the language middleware, which adds its own.
+      const res = en ? NextResponse.rewrite(url) : intl(new NextRequest(url, request));
+      res.headers.set("cache-control", "private, no-store");
+      res.headers.set("x-robots-tag", "noindex, nofollow");
+      return res;
+    }
+    return closed;
+  }
   // The API has no language prefix: it only goes through the gate above.
   if (pathname === "/api" || pathname.startsWith("/api/")) return NextResponse.next();
   // Games on pause: every address of theirs shows the same clean page (see PAUSED_GAMES), whatever the language.

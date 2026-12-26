@@ -6929,6 +6929,11 @@
     "nextVsRank": "{value} against {ref} for the winners at your rank.",
     "nextWorth": "It is the most worthwhile progress."
   },
+  "WowGate": {
+    "title": "This page needs an account",
+    "text": "Character sheets, guild sheets and the auction house need a free account: sign in in a few seconds. Everything else in the game (guides, rankings, tools) stays open to everyone.",
+    "cta": "Sign in"
+  },
   "MembersGate": {
     "lolTitle": "League of Legends is for signed-in players",
     "tftTitle": "TFT is for signed-in players",
