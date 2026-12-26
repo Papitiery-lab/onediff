@@ -1,5 +1,6 @@
 import { randomBytes } from "node:crypto";
 import type { Db } from "@/core/db";
+import { publicNameSql } from "@/core/account/public-name";
 import { CIV_BAN_CHOICES, FORMATS, TEAM_SIZES, seriesWinner, wins, type DraftState, type Format, type TeamSize } from "@/games/aoe4/draft/engine";
 import { createRoom } from "@/games/aoe4/draft/store";
 import { canEdit, compute, KINDS, MAX_ENTRANTS, MIN_ENTRANTS, validScore, type Board, type Config, type Kind, type Match, type Results, type Score } from "./engine";
@@ -85,7 +86,7 @@ const toTourney = (r: Row): Tourney => ({
 
 export async function loadTourney(db: Db, id: string): Promise<Tourney | null> {
   if (!isTourneyId(id)) return null;
-  const rows = await db.query<Row>(`SELECT t.id, t.owner_id, u.name AS owner_name, t.name, t.state, t.version FROM tournaments t JOIN users u ON u.id = t.owner_id WHERE t.id = $1`, [id]);
+  const rows = await db.query<Row>(`SELECT t.id, t.owner_id, ${publicNameSql("u")} AS owner_name, t.name, t.state, t.version FROM tournaments t JOIN users u ON u.id = t.owner_id WHERE t.id = $1`, [id]);
   return rows[0] ? toTourney(rows[0]) : null;
 }
 
@@ -297,7 +298,7 @@ export async function deleteTourney(db: Db, id: string, userId: string): Promise
 /** The tournaments an account organizes or plays in, newest first. */
 export async function myTourneys(db: Db, userId: string, limit = 10): Promise<{ id: string; name: string; kind: Kind; entrants: number; started: boolean; mine: boolean }[]> {
   const rows = await db.query<Row>(
-    `SELECT t.id, t.owner_id, u.name AS owner_name, t.name, t.state, t.version FROM tournaments t JOIN users u ON u.id = t.owner_id
+    `SELECT t.id, t.owner_id, ${publicNameSql("u")} AS owner_name, t.name, t.state, t.version FROM tournaments t JOIN users u ON u.id = t.owner_id
      WHERE t.owner_id = $1 OR t.state->'entrants' @> $2::jsonb ORDER BY t.updated_at DESC LIMIT $3`,
     [userId, JSON.stringify([{ userId }]), limit],
   );
@@ -312,12 +313,12 @@ export async function tourneysOf(db: Db, who: { userId: string } | { profile: nu
   const rows =
     "userId" in who
       ? await db.query<Row>(
-          `SELECT t.id, t.owner_id, u.name AS owner_name, t.name, t.state, t.version FROM tournaments t JOIN users u ON u.id = t.owner_id
+          `SELECT t.id, t.owner_id, ${publicNameSql("u")} AS owner_name, t.name, t.state, t.version FROM tournaments t JOIN users u ON u.id = t.owner_id
            WHERE t.owner_id = $1 OR t.state->'entrants' @> $2::jsonb ORDER BY t.updated_at DESC LIMIT $3`,
           [who.userId, JSON.stringify([{ userId: who.userId }]), limit],
         )
       : await db.query<Row>(
-          `SELECT t.id, t.owner_id, u.name AS owner_name, t.name, t.state, t.version FROM tournaments t JOIN users u ON u.id = t.owner_id
+          `SELECT t.id, t.owner_id, ${publicNameSql("u")} AS owner_name, t.name, t.state, t.version FROM tournaments t JOIN users u ON u.id = t.owner_id
            WHERE t.state->'entrants' @> $1::jsonb ORDER BY t.updated_at DESC LIMIT $2`,
           [JSON.stringify([{ profile: who.profile }]), limit],
         );

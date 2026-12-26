@@ -1,5 +1,6 @@
 import type { Db } from "@/core/db";
 import { fakeVerify, hashPassword, verifyPassword } from "./password";
+import { createUser } from "./public-name";
 import { hashToken, normalizeEmail } from "./store";
 import { randomBytes } from "node:crypto";
 import { usernameProblem } from "./username";
@@ -141,7 +142,7 @@ export async function consumeSignupToken(db: Db, token: string): Promise<{ userI
   if (!row) return null;
   const taken = await db.query(`SELECT 1 FROM identities WHERE provider = 'email' AND subject = $1`, [row.email]);
   if (taken.length) return "exists";
-  const [u] = await db.query<{ id: string }>(`INSERT INTO users (name) VALUES ($1) RETURNING id`, [row.email.split("@")[0].slice(0, 60)]);
+  const u = { id: await createUser(db, null) };
   let username: string | null = null;
   try {
     await setUsername(db, u.id, row.username);
