@@ -7035,7 +7035,8 @@
     "warn": {
       "level": "Un objet dépasse le niveau du personnage.",
       "duplicate": "Un même objet est équipé deux fois.",
-      "capital": "Tu as dépensé plus de capital que le niveau n'en donne."
+      "capital": "Tu as dépensé plus de capital que le niveau n'en donne.",
+      "petMount": "Un familier et une monture se partagent la même place en jeu : leurs bonus ne se cumulent pas."
     },
     "weaponLine": "{ap} PA · portée {min}-{max} · {crit} % critique",
     "groups": {
@@ -7255,6 +7256,7 @@
     "openInBuilder": "Ouvrir dans le constructeur",
     "solverBuildName": "Build du solveur",
     "tileSolver": "Solveur de stuff",
-    "banned": "Objets bannis"
+    "banned": "Objets bannis",
+    "chooseClass": "Choisir"
   }
 }

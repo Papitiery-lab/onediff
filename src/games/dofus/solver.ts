@@ -151,7 +151,13 @@ export function* solve(input: SolverInput): Generator<Progress, SolvedBuild[], v
   const fresh = (): Genome => SLOT_IDS.map((s) => (input.locked[s] != null ? (input.locked[s] as number) : pickFor(s)));
   const repair = (g: Genome): Genome => {
     const seen = new Set<number>();
+    // A pet and a mount share one place in the game: never both. A locked piece wins, then the pet.
+    const mi = SLOT_IDS.indexOf("mount");
+    const pi = SLOT_IDS.indexOf("pet");
+    const dropMount = g[mi] != null && g[pi] != null && input.locked.mount == null;
+    const dropPet = g[mi] != null && g[pi] != null && input.locked.mount != null && input.locked.pet == null;
     return g.map((v, i) => {
+      if ((i === mi && dropMount) || (i === pi && dropPet)) return null;
       const slot = SLOT_IDS[i];
       if (v == null) return null;
       if (input.locked[slot] != null) return v;
@@ -233,6 +239,7 @@ export function* solve(input: SolverInput): Generator<Progress, SolvedBuild[], v
           if (v === g[idx] || (v != null && g.includes(v))) continue;
           const t = [...g];
           t[idx] = v;
+          if (t[SLOT_IDS.indexOf("pet")] != null && t[SLOT_IDS.indexOf("mount")] != null) continue;
           const s = evalG(t).score;
           if (s > cur) {
             g = t;

@@ -115,10 +115,10 @@ export function SolverUi() {
     <div className="space-y-6">
       <section className="space-y-3 rounded-xl border border-border bg-card p-3 sm:p-4" aria-label={t("solverChar")}>
         <SectionTitle>{t("solverChar")}</SectionTitle>
-        <ClassChip cls={cls ? { slug: cls.s, name: classLabel(cls, lang), img: cls.img } : undefined} empty={t("pickClass")} action={t("changeClass")} expanded={classOpen} onClick={() => setClassOpen((v) => !v)} />
+        <ClassChip cls={cls ? { slug: cls.s, name: classLabel(cls, lang), img: cls.img } : undefined} empty={t("pickClass")} action={cls ? t("changeClass") : t("chooseClass")} expanded={classOpen} onClick={() => setClassOpen((v) => !v)} />
         {classOpen && <ClassPicker label={t("class")} classes={classOpts} value={cfg.cls} allowNone noneLabel={t("anyClass")} onChange={(v) => { patch({ cls: v }); setClassOpen(false); }} />}
-        <div className="grid grid-cols-[96px_1fr] gap-2">
-          <input type="number" min={1} max={200} value={cfg.level} aria-label={t("level")} title={t("level")} onChange={(e) => patch({ level: Math.min(200, Math.max(1, Number(e.target.value) || 1)) })} className={cn(FIELD, "text-center")} />
+        <div className="grid gap-2">
+          <input type="number" min={1} max={200} value={cfg.level} aria-label={t("level")} title={t("level")} onChange={(e) => patch({ level: Math.min(200, Math.max(1, Number(e.target.value) || 1)) })} className={cn(FIELD, "w-28 text-center")} />
           <SegmentedButtons label={t("roll")} value={cfg.roll} onChange={(r) => patch({ roll: r })} items={(["max", "avg", "min"] as const).map((r) => ({ id: r, label: t(`rolls.${r}` as "rolls.max") }))} />
         </div>
         <label className="flex items-center gap-2 text-sm">

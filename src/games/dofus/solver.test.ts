@@ -66,6 +66,15 @@ describe("solveAll", () => {
   });
 });
 
+describe("pet and mount", () => {
+  it("never wears a pet and a mount together", () => {
+    const pm = [...items, item(20, "pet", 50, [[9, 400, 400]]), item(21, "mount", 50, [[9, 450, 450]])];
+    const res = solveAll({ ...base, items: pm, byId: new Map(pm.map((i) => [i.i, i])), objectives: [obj({ stat: "vit", mode: "maximize", strict: false })] });
+    expect(res.length).toBeGreaterThan(0);
+    for (const r of res) expect(r.slots.pet != null && r.slots.mount != null).toBe(false);
+  });
+});
+
 describe("distributePoints", () => {
   it("spends vitality first, then the element, within the capital", () => {
     const p = distributePoints(200, undefined, { element: "int", vit: 100 });
