@@ -20,7 +20,7 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 export const NOTES: ReleaseNote[] = [
   {
     date: "2026-12-27",
-    title: b("Nouveau : « Trouve ton stuff » pour Dofus PvP", "New: “Find your build” for Dofus PvP"),
+    title: b("Nouveau : La Forge, pour trouver ton stuff Dofus PvP", "New: The Forge, to find your Dofus PvP build"),
     summary: b(
       "Donne tes objectifs (PA, PM, résistances, dégâts) et l'outil te propose les 10 meilleurs équipements.",
       "State your goals (AP, MP, resistances, damage) and the tool offers the 10 best gear sets.",

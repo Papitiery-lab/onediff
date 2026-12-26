@@ -1440,8 +1440,8 @@
     "dofusBuilderDesc": "Put together your PvP build",
     "dofusMyBuilds": "My builds",
     "dofusMyBuildsDesc": "Saved, shared, imported",
-    "dofusSolver": "Find your build",
-    "dofusSolverDesc": "Your goals in, 10 builds out"
+    "dofusSolver": "The Forge",
+    "dofusSolverDesc": "Find your build: your goals in, 10 builds out"
   },
   "Lol": {
     "hubSignIn": "Sign in to see your profile and games.",
@@ -7219,7 +7219,7 @@
     "gateTitle": "Dofus PvP is for signed-in players",
     "gateText": "Sign in or create a free account in a few seconds to try the preview.",
     "gateCta": "Sign in",
-    "solverTitle": "Find your PvP build",
+    "solverTitle": "The Forge",
     "solverSeo": "Find the best Dofus gear for your AP, MP, resistance and damage goals, with locks and banned items.",
     "solverIntro": "State your goals (for example 11 AP, 5 MP, as much survivability as possible): the tool searches for gear that reaches them and offers the 10 best builds. Tap an item to keep it in the next search, or ban it. You can open a result in the builder.",
     "solverSurvNote": "Survivability is our own index: life and flat resistances, divided by what is left after the average percent resistance (capped at 50%). Points are spread automatically: the chosen vitality first, then everything in the element. Rolls, capital per level and base AP/MP are estimates.",
@@ -7260,10 +7260,11 @@
     "banToast": "Item banned",
     "steering": "Kept and banned for the next search",
     "openInBuilder": "Open in the builder",
-    "solverBuildName": "Find-your-build result",
-    "tileSolver": "Find your build",
+    "solverBuildName": "Forge result",
+    "tileSolver": "The Forge",
     "banned": "Banned items",
     "chooseClass": "Choose",
-    "solverUnchecked": "Not checked yet: conditions tied to set bonuses or subscription. Totals are capped at 12 AP, 6 MP and 9 range, and AP, MP and characteristic conditions are checked."
+    "solverUnchecked": "Not checked yet: conditions tied to set bonuses or subscription. Totals are capped at 12 AP, 6 MP and 9 range, and AP, MP and characteristic conditions are checked.",
+    "solverTagline": "Find your PvP build"
   }
 }
