@@ -1,0 +1,76 @@
+import { describe, expect, it } from "vitest";
+import type { Item, ItemSet } from "./model";
+import { distributePoints, scoreStats, solveAll, survivability, type Objective } from "./solver";
+
+const item = (i: number, k: Item["k"], l: number, f: [number, number, number][], s?: number): Item => ({ i, n: `i${i}`, e: `i${i}`, k, t: 1, l, ic: 0, f, ...(s ? { s } : {}) });
+// effect ids: 12 = AP, 8 = MP, 9 = Vitality, 34 = % neutral resistance
+const items: Item[] = [
+  item(1, "amulet", 100, [[12, 1, 1]]),
+  item(2, "amulet", 100, [[9, 500, 500]]),
+  item(3, "hat", 100, [[8, 1, 1]]),
+  item(4, "hat", 100, [[9, 300, 300]]),
+  item(5, "belt", 100, [[12, 1, 1], [9, 100, 100]]),
+  item(6, "ring", 100, [[9, 200, 200]]),
+  item(7, "ring", 100, [[9, 150, 150]]),
+  item(8, "ring", 100, [[8, 1, 1]]),
+  item(9, "boots", 250, [[12, 5, 5]]),
+];
+const byId = new Map(items.map((i) => [i.i, i]));
+const base = { level: 200, roll: "max" as const, scrolls: false, items, byId, setsById: new Map<number, ItemSet>(), banned: new Set<number>(), locked: {}, generations: 40, population: 60, seed: 7 };
+const obj = (o: Partial<Objective> & { stat: string }): Objective => ({ mode: "atLeast", value: 0, weight: 1, strict: true, ...o });
+
+describe("scoreStats", () => {
+  it("is 0 when every goal is met and negative when one is missed", () => {
+    expect(scoreStats({ ap: 9 }, [obj({ stat: "ap", value: 9 })])).toEqual({ score: 0, unmet: [] });
+    const miss = scoreStats({ ap: 8 }, [obj({ stat: "ap", value: 9 })]);
+    expect(miss.score).toBeLessThan(0);
+    expect(miss.unmet).toEqual(["ap"]);
+  });
+  it("counts a percent resistance only up to the cap", () => {
+    expect(scoreStats({ resFire: 80 }, [obj({ stat: "resFire", mode: "maximize", weight: 2 })]).score).toBe(100);
+  });
+  it("survivability grows with life and with resistances", () => {
+    const a = survivability({ vit: 1000 });
+    expect(survivability({ vit: 2000 })).toBeGreaterThan(a);
+    expect(survivability({ vit: 1000, resFire: 30, resEarth: 30, resWater: 30, resAir: 30, resNeutral: 30 })).toBeGreaterThan(a);
+  });
+});
+
+describe("solveAll", () => {
+  it("reaches the stated goals and maximises the rest", () => {
+    const res = solveAll({ ...base, objectives: [obj({ stat: "ap", value: 9 }), obj({ stat: "vit", mode: "maximize", weight: 1, strict: false })] });
+    const best = res[0];
+    // 7 AP base: needs +2 AP, from the amulet and the belt (the boots are too high a level).
+    expect(best.unmet).toEqual([]);
+    expect(best.stats.ap).toBeGreaterThanOrEqual(9);
+    expect(best.slots.boots).toBeUndefined();
+    expect(res.length).toBeGreaterThan(1);
+  });
+  it("keeps locks and respects bans", () => {
+    const res = solveAll({ ...base, locked: { hat: 4 }, banned: new Set([2]), objectives: [obj({ stat: "vit", mode: "maximize", weight: 1, strict: false })] });
+    for (const b of res) {
+      expect(b.slots.hat).toBe(4);
+      expect(Object.values(b.slots)).not.toContain(2);
+    }
+  });
+  it("never puts the same item twice", () => {
+    const res = solveAll({ ...base, objectives: [obj({ stat: "vit", mode: "maximize", weight: 1, strict: false })] });
+    for (const b of res) {
+      const ids = Object.values(b.slots);
+      expect(new Set(ids).size).toBe(ids.length);
+    }
+  });
+  it("is the same for the same seed", () => {
+    const o = [obj({ stat: "mp", value: 4 }), obj({ stat: "vit", mode: "maximize", weight: 1, strict: false })];
+    expect(solveAll({ ...base, objectives: o })).toEqual(solveAll({ ...base, objectives: o }));
+  });
+});
+
+describe("distributePoints", () => {
+  it("spends vitality first, then the element, within the capital", () => {
+    const p = distributePoints(200, undefined, { element: "int", vit: 100 });
+    expect(p.vit).toBe(100);
+    expect(p.vit + p.int).toBe(995);
+    expect(p.str).toBe(0);
+  });
+});
