@@ -1,5 +1,5 @@
 import { getLocale, getTranslations } from "next-intl/server";
-import { BookOpen, ClipboardList, Play, Swords } from "lucide-react";
+import { BookOpen, Play, Swords, Wand2 } from "lucide-react";
 import { GameHero } from "@/components/common/game-hero";
 import { SectionTitle } from "@/components/common/section-title";
 import { Link } from "@/i18n/navigation";
@@ -15,7 +15,7 @@ export async function generateMetadata() {
 }
 
 const TILES = [
-  ["/dofus/builds", "tileBuilds", ClipboardList],
+  ["/dofus/solveur", "tileSolver", Wand2],
   ["/dofus/encyclopedie", "tileEnc", BookOpen],
   ["/dofus/encyclopedie/classes", "encClasses", Swords],
   ["/dofus/videos", "tileVideos", Play],
