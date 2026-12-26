@@ -24,10 +24,10 @@ export function isSiteClosed(env: string | undefined = process.env.SITE_ACCESS):
 
 /**
  * Pages that need a sign-in even though the site is public (Martin, 12/12): League of Legends and Teamfight Tactics, because of the
- * Riot key limits. The pages, their data routes and the English versions.
+ * Riot key limits, and Dofus PvP (Martin, 26/12: private to accounts while Ankama has not answered). The pages, their data routes and the English versions.
  */
 export function isMembersPath(pathname: string): boolean {
-  return /^(\/en)?\/(lol|tft)(\/|$)/.test(pathname) || /^\/api\/(lol|tft)(\/|$)/.test(pathname);
+  return /^(\/en)?\/(lol|tft|dofus)(\/|$)/.test(pathname) || /^\/api\/(lol|tft|dofus)(\/|$)/.test(pathname);
 }
 
 /**
@@ -101,10 +101,26 @@ const MEMBERS_TEXT = {
   },
 };
 
+const DOFUS_TEXT = {
+  fr: {
+    title: "1DIFF : Dofus PvP sur compte",
+    h1: "Dofus PvP est réservé aux comptes",
+    p1: "La rubrique Dofus PvP (constructeur de build, suivi Kolizéum, encyclopédie) est en avant-première : connecte-toi ou crée un compte gratuit en quelques secondes pour l'essayer.",
+    p2: "Site de fans, sans lien avec Ankama. Tout le reste de 1DIFF reste ouvert à tous.",
+  },
+  en: {
+    title: "1DIFF: Dofus PvP needs an account",
+    h1: "Dofus PvP is for signed-in players",
+    p1: "The Dofus PvP section (build planner, Kolizeum tracker, encyclopedia) is a preview: sign in or create a free account in a few seconds to try it.",
+    p2: "Fan site, not affiliated with Ankama. Everything else on 1DIFF stays open to everyone.",
+  },
+};
+
 export function closedPage(pathname: string, members = false, heavy = false): string {
   const en = pathname === "/en" || pathname.startsWith("/en/");
   const base = en ? TEXT.en : TEXT.fr;
-  const t = heavy ? { ...base, ...MEMBERS_TEXT[en ? "en" : "fr"], ...HEAVY_TEXT[en ? "en" : "fr"] } : members ? { ...base, ...(en ? MEMBERS_TEXT.en : MEMBERS_TEXT.fr) } : base;
+  const dofus = members && !heavy && /^(\/en)?\/dofus(\/|$)/.test(pathname);
+  const t = heavy ? { ...base, ...MEMBERS_TEXT[en ? "en" : "fr"], ...HEAVY_TEXT[en ? "en" : "fr"] } : dofus ? { ...base, ...MEMBERS_TEXT[en ? "en" : "fr"], ...DOFUS_TEXT[en ? "en" : "fr"] } : members ? { ...base, ...(en ? MEMBERS_TEXT.en : MEMBERS_TEXT.fr) } : base;
   const donate = donateUrl();
   const href = en ? "/en/compte" : "/compte";
   const css =

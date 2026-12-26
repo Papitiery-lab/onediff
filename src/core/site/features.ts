@@ -33,7 +33,12 @@ export const OPEN = {
  */
 export const PAUSED_GAMES = ["hots", "sc2", "tft", "dow4"] as const;
 export type PausedGame = (typeof PAUSED_GAMES)[number];
-export const isPausedGame = (id: string): boolean => (PAUSED_GAMES as readonly string[]).includes(id);
+/**
+ * Switch to cut the whole Dofus PvP section at once (e.g. if Ankama asks): set it to true and every /dofus address shows the clean
+ * "paused" page. Builds and fights stay saved on the players' accounts. Nothing else to touch.
+ */
+export const DOFUS_OFF = false;
+export const isPausedGame = (id: string): boolean => (PAUSED_GAMES as readonly string[]).includes(id) || (DOFUS_OFF && id === "dofus");
 
 /** The paused game an address belongs to (with or without the /en prefix), or null. */
 export function pausedGameAt(path: string): PausedGame | null {
@@ -41,3 +46,9 @@ export function pausedGameAt(path: string): PausedGame | null {
   const first = segs[0] === "en" ? segs[1] : segs[0];
   return first && isPausedGame(first) ? (first as PausedGame) : null;
 }
+
+/**
+ * The Dofus PvP section (Martin, 26/12): built, but not listed anywhere (rail, home, search, sitemap) and kept out of search engines while
+ * this is false, so it is reachable by its address only (/dofus). Set it to true once Ankama has answered and Martin gives the go.
+ */
+export const DOFUS_LISTED = false;

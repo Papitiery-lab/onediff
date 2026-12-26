@@ -813,6 +813,7 @@ main h1.text-center:not(.no-bar)::after {
 .page-band[data-band="pkm"] { --band-accent: var(--game-pkm); }
 .page-band[data-band="wow"] { --band-accent: var(--game-wow); }
 .page-band[data-band="forever"] { --band-accent: var(--success); }
+.page-band[data-band="dofus"] { --band-accent: var(--brand); }
 .page-band .band-tile {
   box-shadow: 3px 3px 0 var(--mustard, #f6b52a);
 }
