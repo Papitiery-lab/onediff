@@ -5820,6 +5820,7 @@
     "catEmpty": "No item of this category among this house's most traded or most expensive."
   },
   "WowRaid": {
+    "refused": "Warcraft Logs did not answer this request (quota reached or access refused): this is not an empty ranking. Try again in an hour.",
     "artCredit": "Picture © Blizzard Entertainment, Inc., that of the same boss in WoW, shown unmodified. 1DIFF is neither endorsed by nor affiliated with Blizzard.",
     "title": "WoW Forever raid rankings",
     "intro": "The top 20 parses of a specialization on a WoW Forever boss, from Warcraft Logs' public logs.",

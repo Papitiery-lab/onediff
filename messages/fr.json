@@ -5820,6 +5820,7 @@
     "catEmpty": "Aucun objet de cette catégorie parmi les plus échangés ou les plus chers de cet hôtel."
   },
   "WowRaid": {
+    "refused": "Warcraft Logs n'a pas répondu à cette demande (quota atteint ou accès refusé) : ce n'est pas un vide de données. Réessaie dans une heure.",
     "artCredit": "Illustration © Blizzard Entertainment, Inc., celle du même boss dans WoW, affichée sans modification. 1DIFF n'est ni approuvé ni affilié à Blizzard.",
     "title": "Classements de raid WoW Forever",
     "intro": "Les 20 meilleurs parses d'une spécialisation sur un boss de WoW Forever, d'après les journaux publics de Warcraft Logs.",
