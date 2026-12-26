@@ -56,7 +56,7 @@ const OLD_RESULTS_KEY = "1diff:pokemon:results";
 
 export const MODE_PICKS: Record<Mode, { picks: number; lead: number }> = { solo: { picks: 3, lead: 1 }, double: { picks: 4, lead: 2 } };
 
-function read<T>(key: string, fallback: T): T {
+export function read<T>(key: string, fallback: T): T {
   try {
     const v = JSON.parse(localStorage.getItem(key) ?? "null");
     return v ?? fallback;
@@ -99,7 +99,7 @@ export function mergeLists<T extends { id: string; at: string }>(local: T[], rem
  * deleted on one device stays deleted on the other), then every change is sent. Signed out, the call answers 401 and
  * the browser copy is all there is. `ready` turns true once the list has been read (the first render has no access to it).
  */
-function useStored<T extends { id: string; at: string }>(key: string, load: () => T[], api?: { url: string; field: string; max: number }) {
+export function useStored<T extends { id: string; at: string }>(key: string, load: () => T[], api?: { url: string; field: string; max: number }) {
   const [list, setList] = useState<T[]>([]);
   const [ready, setReady] = useState(false);
   const latest = useRef<T[]>([]);

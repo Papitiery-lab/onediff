@@ -1,0 +1,108 @@
+"use client";
+
+import { useState } from "react";
+import { useLocale, useTranslations } from "next-intl";
+import { Trash2 } from "lucide-react";
+import { Link } from "@/i18n/navigation";
+import { toast } from "@/components/common/toaster";
+import { CopyButton } from "@/components/common/copy-button";
+import { className as classLabel } from "../catalog-lite";
+import { computeBuild, decodeBuild, encodeBuild, type Build } from "../model";
+import { newId, useBuilds } from "./my-data";
+import { useCatalog } from "./use-catalog";
+
+type Lang = "fr" | "en";
+
+/** "Mes builds": the saved builds, an import by share link, and copy/delete. */
+export function MyBuilds() {
+  const t = useTranslations("Dofus");
+  const lang = useLocale() as Lang;
+  const cat = useCatalog();
+  const [list, update, ready] = useBuilds();
+  const [link, setLink] = useState("");
+  const origin = () => `${window.location.origin}${lang === "en" ? "/en" : ""}`;
+
+  const importLink = () => {
+    const raw = link.trim();
+    const code = raw.includes("partage=") ? (new URLSearchParams(raw.slice(raw.indexOf("?") + 1)).get("partage") ?? "") : raw;
+    const b = decodeBuild(code, newId());
+    if (!b) {
+      toast(t("linkInvalid"));
+      return;
+    }
+    update((cur) => [{ ...b, name: b.name || t("untitled"), source: "link" as const }, ...cur].slice(0, 60));
+    setLink("");
+    toast(t("linkDone"));
+  };
+  const copy = (b: Build) => update((cur) => [{ ...b, id: newId(), at: new Date().toISOString(), name: `${b.name} (${t("copySuffix")})`, source: "copy" as const }, ...cur].slice(0, 60));
+
+  return (
+    <div className="space-y-8">
+      <section className="space-y-3 rounded-xl border border-border bg-card p-4">
+        <h2 className="text-lg font-bold">{t("importLinkTitle")}</h2>
+        <p className="text-sm text-muted-foreground">{t("importLinkHelp")}</p>
+        <div className="flex flex-col gap-2 sm:flex-row">
+          <input value={link} onChange={(e) => setLink(e.target.value)} placeholder={t("importLinkPlaceholder")} aria-label={t("importLinkTitle")} className="h-10 flex-1 rounded-lg border border-border bg-background px-3 text-sm" />
+          <button type="button" onClick={importLink} disabled={!link.trim()} className="btn-press h-10 bg-brand px-4 font-bold text-on-brand disabled:opacity-50">
+            {t("importDo")}
+          </button>
+        </div>
+        <p className="text-sm text-muted-foreground">
+          {t("importListPrefix")} <Link href="/dofus/constructeur" className="underline">{t("importListLink")}</Link>.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <div className="flex items-center justify-between gap-3">
+          <h2 className="text-lg font-bold">{t("myBuilds")}</h2>
+          <Link href="/dofus/constructeur" className="btn-press inline-flex h-10 items-center bg-brand px-4 font-bold text-on-brand">
+            {t("newBuild")}
+          </Link>
+        </div>
+        {!ready || !cat ? (
+          <p className="animate-pulse text-muted-foreground">{t("loading")}</p>
+        ) : list.length === 0 ? (
+          <p className="rounded-xl border border-dashed border-border p-6 text-sm text-muted-foreground">{t("noBuilds")}</p>
+        ) : (
+          <ul className="grid gap-3 sm:grid-cols-2">
+            {list.map((b) => {
+              const c = computeBuild(b, cat.itemById, cat.setById, cat.classBySlug.get(b.cls));
+              const cls = cat.classBySlug.get(b.cls);
+              return (
+                <li key={b.id} className="space-y-3 rounded-xl border border-border bg-card p-4">
+                  <div className="flex items-center gap-3">
+                    {cls && (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={cls.img} alt="" width={40} height={40} loading="lazy" className="size-10 rounded-md bg-muted object-contain" />
+                    )}
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate font-bold">{b.name || t("untitled")}</p>
+                      <p className="text-xs text-muted-foreground">
+                        {cls ? classLabel(cls, lang) : t("anyClass")} · {t("lvl", { n: b.level })} · {t("itemsCount", { n: Object.keys(b.slots).length })}
+                      </p>
+                    </div>
+                  </div>
+                  <p className="text-sm text-muted-foreground">
+                    {t("stat.ap")} {c.stats.ap} · {t("stat.mp")} {c.stats.mp} · {t("stat.range")} {c.stats.range} · {t("stat.vit")} {c.stats.vit}
+                  </p>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Link href={`/dofus/constructeur?b=${b.id}`} className="btn-press inline-flex h-9 items-center bg-brand px-3 text-sm font-bold text-on-brand">
+                      {t("open")}
+                    </Link>
+                    <CopyButton text={`${typeof window === "undefined" ? "" : origin()}/dofus/constructeur?partage=${encodeBuild(b)}`} label={t("share")} done={t("shareDone")} className="h-9 px-3 text-sm" />
+                    <button type="button" onClick={() => copy(b)} className="h-9 rounded-lg border border-border px-3 text-sm hover:bg-muted">
+                      {t("duplicate")}
+                    </button>
+                    <button type="button" aria-label={t("delete")} onClick={() => update((cur) => cur.filter((x) => x.id !== b.id))} className="ml-auto grid size-9 place-items-center rounded-lg text-muted-foreground hover:bg-danger/10 hover:text-danger">
+                      <Trash2 className="size-4" aria-hidden />
+                    </button>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </section>
+    </div>
+  );
+}

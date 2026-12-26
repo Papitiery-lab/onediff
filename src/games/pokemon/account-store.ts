@@ -5,7 +5,7 @@ import { currentUser } from "@/core/account/current";
  * Same shape as the TFT teams: the browser sends its whole list, the server keeps it (a signed-out visitor gets 401
  * and keeps everything in the browser as before). Each entry is stored whole as JSON.
  */
-type Table = "pkm_teams" | "pkm_battles";
+type Table = "pkm_teams" | "pkm_battles" | "dofus_builds" | "dofus_fights";
 type Entry = { id: string; at: string; [key: string]: unknown };
 
 const noStore = { "Cache-Control": "private, no-store" };
@@ -35,7 +35,7 @@ export function cleanGone(list: unknown, max: number): Gone[] {
 /** How long a deletion is remembered: a device not seen for longer than this may bring the entry back. */
 const KEEP_DAYS = 90;
 
-export function handlers(table: Table, key: "teams" | "battles", max: number, check: (e: Entry) => boolean) {
+export function handlers(table: Table, key: "teams" | "battles" | "builds" | "fights", max: number, check: (e: Entry) => boolean) {
   return {
     async GET() {
       const c = await currentUser();

@@ -8,7 +8,7 @@ export type BandStat = { value: ReactNode; label: string };
  * one short sentence, and up to three key figures on the right (under the title on a phone). Long introductions go
  * in a folded block under the tabs, not here (`FoldedIntro`).
  */
-export function PageBand({ tone, icon, title, text, stats, children, className }: { tone: "aoe4" | "lol" | "pkm" | "wow" | "forever"; icon?: ReactNode; title: ReactNode; text?: ReactNode; stats?: BandStat[]; children?: ReactNode; className?: string }) {
+export function PageBand({ tone, icon, title, text, stats, children, className }: { tone: "aoe4" | "lol" | "pkm" | "wow" | "forever" | "dofus"; icon?: ReactNode; title: ReactNode; text?: ReactNode; stats?: BandStat[]; children?: ReactNode; className?: string }) {
   return (
     <header data-band={tone} className={cn("page-band relative -mx-4 flex flex-wrap items-center gap-x-5 gap-y-3 border-b border-border px-4 py-5 sm:gap-x-6", className)}>
       {icon && <div className="band-tile grid size-[54px] shrink-0 place-items-center overflow-hidden rounded-xl bg-card">{icon}</div>}

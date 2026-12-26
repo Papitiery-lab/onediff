@@ -30,7 +30,7 @@ export default async function GamePausedPage({ params }: PageProps<"/[locale]/je
     <section className="max-w-xl space-y-4 py-10">
       <span className="inline-block rounded-full bg-brand/15 px-2.5 py-0.5 text-xs font-semibold text-brand">{t("badge")}</span>
       <h1 className="text-3xl font-bold tracking-tight">{t("heading", { game: name })}</h1>
-      <p className="text-muted-foreground">{t("body", { game: name })}</p>
+      <p className="text-muted-foreground">{game === "dofus" ? t("bodyDofus") : t("body", { game: name })}</p>
       <div className="flex flex-wrap gap-3">
         <Link href="/" className="inline-flex h-10 items-center rounded-lg bg-brand px-4 text-sm font-medium text-on-brand btn-press">
           {t("home")}
