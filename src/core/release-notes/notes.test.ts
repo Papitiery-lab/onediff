@@ -2,10 +2,9 @@ import { describe, expect, it } from "vitest";
 import { NOTES, gamesOfGroup, noteForGame } from "./notes";
 
 describe("release notes", () => {
-  it("are newest first, with unique dates", () => {
+  it("are newest first (several entries can share a day)", () => {
     const dates = NOTES.map((n) => n.date);
     expect(dates).toEqual([...dates].sort().reverse());
-    expect(new Set(dates).size).toBe(dates.length);
   });
   it("are written in French and English everywhere", () => {
     for (const n of NOTES) {
