@@ -13,6 +13,9 @@ import { TopBuildView } from "@/games/wow/components/top-build-view";
 import { getRaidSpecBuild, getZoneTops } from "@/games/wow/raid-builds";
 import { defaultZone, distinctPlayers, realmSlug } from "@/games/wow/raid-sample";
 import { IconImg } from "@/games/wow/components/icon-img";
+import { ClassIcon } from "@/games/wow/components/class-icon";
+import { seasonLabel } from "@/games/wow/season-label";
+import { getCurrentExpansion } from "@/games/wow/blizzard";
 import { blizzardLocale } from "@/games/wow/blizzard-locale";
 import { WCL, getClasses, getSpecConsumables, getZones, hasWclKey, rankedZones, type WclClass, type WclZone } from "@/games/wow/wcl";
 
@@ -24,7 +27,17 @@ type SP = Promise<Record<string, string | string[] | undefined>>;
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? "";
 const CARD = "rounded-xl border border-border bg-card";
 const HEALER_SPECS = new Set(["holy", "restoration", "mistweaver", "preservation", "discipline"]);
-const chip = (on: boolean) => `rounded-lg border px-3 py-1.5 text-sm ${on ? "border-info bg-info/15 font-semibold" : "border-border hover:border-info/60"}`;
+const chip = (on: boolean) => `flex min-h-11 shrink-0 items-center gap-2 rounded-lg border px-3 py-1.5 text-sm ${on ? "border-info bg-info/15 font-semibold" : "border-border hover:border-info/60"}`;
+const norm = (v: string) => v.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+
+/** French names of the zones (raids and dungeons): the journal gives the same ids in both languages, matched here by English name. A zone the journal does not know keeps its English name. */
+async function zoneNames(lang: string): Promise<(name: string) => string> {
+  if (lang !== "fr") return (n) => seasonLabel(n, lang);
+  const [en, fr] = await Promise.all([getCurrentExpansion("en_GB"), getCurrentExpansion("fr_FR")]);
+  const map = new Map<string, string>();
+  if (en && fr) for (const k of ["raids", "dungeons"] as const) for (const e of en[k]) { const f = fr[k].find((x) => x.id === e.id); if (f) map.set(norm(e.name), f.name); }
+  return (n) => map.get(norm(n)) ?? seasonLabel(n, lang).replace(/Mythic\+/g, "Mythique+");
+}
 
 async function Loadout({ who }: { who: { region: string; realmSlug: string; name: string }[] }) {
   return <LoadoutSection who={who.filter((w) => w.realmSlug)} locale={await blizzardLocale()} />;
@@ -74,7 +87,7 @@ async function ConsumablesBlock({ cls, spec, zone, metric }: { cls: WclClass; sp
   );
 }
 
-async function Results({ cls, spec, zone }: { cls: WclClass; spec: WclClass["specs"][number]; zone: WclZone }) {
+async function Results({ cls, spec, zone, zoneLabel }: { cls: WclClass; spec: WclClass["specs"][number]; zone: WclZone; zoneLabel: string }) {
   const [t, lang] = await Promise.all([getTranslations("Wow"), getLocale() as Promise<"fr" | "en">]);
   const metric = HEALER_SPECS.has(spec.slug.toLowerCase()) ? "hps" : "dps";
   const encounters = zone.encounters.map((e) => e.id);
@@ -88,7 +101,7 @@ async function Results({ cls, spec, zone }: { cls: WclClass; spec: WclClass["spe
   const best = distinctPlayers([...players].sort((a, b) => b.amount - a.amount)).slice(0, 10);
   return (
     <div className="space-y-8">
-      <p className="text-sm text-muted-foreground">{t("buildsBasis", { n: players.length, zone: zone.name })}</p>
+      <p className="text-sm text-muted-foreground">{t("buildsBasis", { n: players.length, zone: zoneLabel })}</p>
       {build && <TopBuildView stats={build.stats[lang]} cls={cls.name} spec={spec.name} />}
       {/* The profiles could not be read: what the rankings alone say. */}
       {!build && talents.length > 0 && (
@@ -163,31 +176,33 @@ async function Builder({ searchParams }: { searchParams: SP }) {
   if (zones.length === 0) return <EmptyState>{t("buildsNone")}</EmptyState>;
   const cls = classes.find((c) => c.slug === one(sp.classe)) ?? null;
   const spec = cls?.specs.find((s) => s.slug === one(sp.spec)) ?? cls?.specs[0] ?? null;
+  const zoneName = await zoneNames(lang);
   const zone = zones.find((z) => String(z.id) === one(sp.zone)) ?? defaultZone(zones) ?? zones[0];
   const href = (o: Record<string, string>) => `/wow/guides/builds?${new URLSearchParams({ ...(cls ? { classe: cls.slug } : {}), ...(spec ? { spec: spec.slug } : {}), zone: String(zone.id), ...o })}`;
   return (
     <div className="space-y-6">
-      <div className="space-y-3">
-        <div className="flex flex-wrap gap-2" role="group" aria-label={t("buildsClass")}>
+      <div className="space-y-2">
+        <div className="flex flex-wrap gap-1.5" role="group" aria-label={t("buildsClass")}>
           {classes.map((c) => (
-            <Link key={c.slug} href={`/wow/guides/builds?${new URLSearchParams({ classe: c.slug, zone: String(zone.id) })}`} className={chip(c.slug === cls?.slug)}>
-              {classLabel(c.name, lang)}
+            <Link key={c.slug} href={`/wow/guides/builds?${new URLSearchParams({ classe: c.slug, zone: String(zone.id) })}`} title={classLabel(c.name, lang)} aria-label={classLabel(c.name, lang)} aria-current={c.slug === cls?.slug ? "true" : undefined} className={`flex size-11 items-center justify-center rounded-lg border ${c.slug === cls?.slug ? "border-info bg-info/15" : "border-border hover:border-info/60"}`}>
+              <Suspense fallback={null}><ClassIcon cls={c.name} size={32} /></Suspense>
             </Link>
           ))}
         </div>
         {cls && (
-          <div className="flex flex-wrap gap-2" role="group" aria-label={t("buildsSpec")}>
+          <div className="flex gap-1.5 overflow-x-auto pb-1" role="group" aria-label={t("buildsSpec")}>
             {cls.specs.map((s) => (
               <Link key={s.slug} href={href({ spec: s.slug })} className={chip(s.slug === spec?.slug)}>
+                <Suspense fallback={null}><ClassIcon cls={cls.name} spec={s.name} size={24} /></Suspense>
                 {specLabel(s.name, lang)}
               </Link>
             ))}
           </div>
         )}
-        <div className="flex flex-wrap gap-2" role="group" aria-label={t("buildsZone")}>
+        <div className="-mx-4 flex gap-1.5 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0" role="group" aria-label={t("buildsZone")}>
           {zones.map((z) => (
             <Link key={z.id} href={href({ zone: String(z.id) })} className={chip(z.id === zone.id)}>
-              {z.name}
+              {zoneName(z.name)}
             </Link>
           ))}
         </div>
@@ -196,7 +211,7 @@ async function Builder({ searchParams }: { searchParams: SP }) {
         <EmptyState>{t("buildsPick")}</EmptyState>
       ) : (
         <Suspense fallback={<div className="h-64 animate-pulse rounded-xl bg-muted/60" />}>
-          <Results cls={cls} spec={spec} zone={zone} />
+          <Results cls={cls} spec={spec} zone={zone} zoneLabel={zoneName(zone.name)} />
         </Suspense>
       )}
     </div>

@@ -63,7 +63,7 @@ async function MetaPreview() {
           );
         })}
       </ol>
-      <p className="mt-3 text-xs text-muted-foreground">{t("metaHint", { month: meta.month, battles: num(meta.battles, lang) })}</p>
+      <p className="mt-3 text-xs text-muted-foreground">{meta.source === "limitless" ? t("metaHintTournaments", { tournaments: meta.sample?.tournaments ?? 0, battles: num(meta.battles, lang) }) : t("metaHint", { month: meta.month, battles: num(meta.battles, lang) })}</p>
     </div>
   );
 }
