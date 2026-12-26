@@ -1,7 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { CONTACT_EMAIL } from "@/core/contact";
 import { donateUrl } from "@/core/donate";
-import { sessionIsValid } from "./session-check";
 
 /**
  * Site access (SITE_ACCESS): "closed" shuts the whole site (formerly "invite", a switch for the free Vercel plan); any other value leaves it
@@ -11,13 +10,10 @@ import { sessionIsValid } from "./session-check";
  * switch on, visitors without a 1DIFF sign-in cookie get one tiny static page (no render, no database, no cache write)
  * and the sign-in pages stay open. Remove the variable (or set it to anything else) and redeploy to reopen the site.
  *
- * The cookie must match a live session (see session-check.ts, kept in memory for a minute): it stops crawlers and passers-by,
- * which is the point (the cost), and the account pages still verify the session themselves.
+ * The cookie is only checked for presence here: it stops crawlers and passers-by, which is the point (the cost), and
+ * the account pages still verify the session themselves.
  */
 export const INVITE_COOKIE = "1diff_sid";
-
-/** Set on the gate answer of a WoW heavy page: the proxy then shows /wow/connexion-requise (inside the game menu) instead of the bare page. */
-export const WOW_GATE_HEADER = "x-wow-gate";
 
 const OPEN_PREFIXES = ["/compte", "/en/compte", "/confidentialite", "/en/confidentialite", "/merci", "/en/merci", "/connexion"];
 
@@ -76,7 +72,7 @@ const TEXT = {
 const HEAVY_TEXT = {
   fr: {
     title: "1DIFF : page réservée aux comptes",
-    h1: "Cette page est réservée aux comptes",
+    h1: "Cette page est réservée aux comptes, le temps de la maintenance",
     p1: "Les fiches de joueurs, de personnages et de guildes demandent un compte gratuit pour le moment : le site a été très sollicité par des robots et on protège les serveurs.",
     p2: "Connecte-toi en quelques secondes. Tout le reste de 1DIFF (guides, encyclopédie, méta, classements) reste ouvert à tous.",
   },
@@ -139,7 +135,7 @@ export function closedPage(pathname: string, members = false, heavy = false): st
 }
 
 /** The answer to give instead of the page, or null when the request may go on. */
-export async function inviteGate(request: NextRequest): Promise<NextResponse | null> {
+export function inviteGate(request: NextRequest): NextResponse | null {
   const { pathname } = request.nextUrl;
   const closed = isSiteClosed();
   const heavy = !closed && isHeavyPath(pathname);
@@ -148,20 +144,16 @@ export async function inviteGate(request: NextRequest): Promise<NextResponse | n
   if (isOpenPath(pathname)) return null;
   // Scheduled jobs (they send the cron secret) and signed-in visitors go through.
   if (request.headers.get("authorization")?.startsWith("Bearer ")) return null;
-  // A real session, not just a cookie of that name: a made-up cookie gets the same answer as no cookie at all.
-  const token = request.cookies.get(INVITE_COOKIE)?.value;
-  if (token && (await sessionIsValid(token))) return null;
+  if (request.cookies.get(INVITE_COOKIE)?.value) return null;
   const isApi = pathname === "/api" || pathname.startsWith("/api/");
   if (isApi) return new NextResponse(JSON.stringify({ error: members && !closed ? "sign_in_required" : "invite_only" }), { status: 401, headers: { "content-type": "application/json" } });
   if (!closed) {
     // A members' page: depends on the cookie, so never kept by a cache. It answers 200 + noindex rather than 401: every page links
     // to /lol and /tft, and Google Search Console counted those 401s as "blocked by another 4xx problem". A noindex page is a
     // normal, expected exclusion there. The data routes (/api/...) keep their 401.
-    // WoW's heavy pages are answered by the proxy with a page inside the game's menu (see WOW_GATE_HEADER and /wow/connexion-requise).
-    const wow = heavy && /^(\/en)?\/wow(\/|$)/.test(pathname);
     return new NextResponse(closedPage(pathname, true, heavy), {
       status: 200,
-      headers: { "content-type": "text/html; charset=utf-8", "cache-control": "private, no-store", "x-robots-tag": "noindex, nofollow", ...(wow ? { [WOW_GATE_HEADER]: "1" } : {}) },
+      headers: { "content-type": "text/html; charset=utf-8", "cache-control": "private, no-store", "x-robots-tag": "noindex, nofollow" },
     });
   }
   // The home page answers 200 (still noindex): PWABuilder and the Microsoft Store checks read the manifest and the service

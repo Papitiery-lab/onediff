@@ -60,9 +60,3 @@ describe("heavy pages", () => {
     expect(isHeavyPath("/en/wow/forever/hotel-des-ventes")).toBe(true);
   });
 });
-
-describe("WoW heavy pages", () => {
-  it("do not talk about maintenance", () => {
-    expect(closedPage("/wow/personnage/eu/x/y", true, true)).not.toContain("maintenance");
-  });
-});

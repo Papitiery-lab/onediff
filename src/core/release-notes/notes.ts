@@ -19,24 +19,6 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 
 export const NOTES: ReleaseNote[] = [
   {
-    date: "2026-12-27",
-    title: b("Nouveau : le solveur de stuff Dofus PvP", "New: the Dofus PvP gear solver"),
-    summary: b(
-      "Donne tes objectifs (PA, PM, résistances, dégâts) et le solveur te propose les 10 meilleurs équipements.",
-      "State your goals (AP, MP, resistances, damage) and the solver offers the 10 best gear sets.",
-    ),
-    groups: [
-      {
-        title: b("Dofus", "Dofus"),
-        items: [
-          b("Objectifs obligatoires ou à maximiser, avec des modèles Mobile, Tank et Dégâts.", "Required or maximised goals, with Mobile, Tank and Damage templates."),
-          b("Garde un objet d'une recherche à l'autre, ou bannis celui que tu ne veux pas.", "Keep an item from one search to the next, or ban the ones you don't want."),
-          b("Ouvre un résultat dans le constructeur ou enregistre-le dans tes builds.", "Open a result in the builder or save it to your builds."),
-        ],
-      },
-    ],
-  },
-  {
     date: "2026-12-26",
     title: b("Nouveau : Dofus PvP, en avant-première pour les comptes", "New: Dofus PvP, a preview for signed-in players"),
     summary: b(
