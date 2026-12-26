@@ -85,9 +85,32 @@ const classes = breeds
   }))
   .sort((a, b) => a.i - b.i);
 
+// Spells of each class (DofusDB): name, description, icon and the stats of the highest rank.
+const ids = breeds.flatMap((b) => b.breedSpellsId ?? []);
+const spells = [];
+for (let k = 0; k < ids.length; k += 30) {
+  const part = ids.slice(k, k + 30);
+  const q = part.map((id) => `id%5B%24in%5D%5B%5D=${id}`).join("&");
+  const sp = (await get(`https://api.beta.dofusdb.fr/spells?${q}&%24limit=50`)).data;
+  const lv = (await get(`https://api.beta.dofusdb.fr/spell-levels?${part.map((id) => `spellId%5B%24in%5D%5B%5D=${id}`).join("&")}&%24limit=200`)).data;
+  for (const x of sp) {
+    const ranks = lv.filter((l) => l.spellId === x.id).sort((a, b) => a.grade - b.grade);
+    const top = ranks[ranks.length - 1];
+    if (!top) continue;
+    spells.push({
+      i: x.id, c: breeds.find((b) => (b.breedSpellsId ?? []).includes(x.id))?.id,
+      n: x.name.fr, e: x.name.en, d: [strip(x.description?.fr), strip(x.description?.en)],
+      img: x.img, ap: top.apCost, r: [top.minRange, top.range], cr: top.criticalHitProbability,
+      lvl: ranks[0].minPlayerLevel, pt: top.maxCastPerTurn, cd: top.minCastInterval, line: !!top.castInLine, los: !!top.castTestLos,
+    });
+  }
+}
+spells.sort((a, b) => a.c - b.c || a.lvl - b.lvl || a.i - b.i);
+
 const write = (name, data) => writeFileSync(new URL(name, OUT), JSON.stringify(data));
 write("items.json", items);
 write("sets.json", sets);
 write("classes.json", classes);
+write("spells.json", spells);
 write("meta.json", { version, statNames, typeNames, at: new Date().toISOString().slice(0, 10) });
-console.log({ version, items: items.length, sets: sets.length, classes: classes.length });
+console.log({ version, items: items.length, sets: sets.length, classes: classes.length, spells: spells.length });

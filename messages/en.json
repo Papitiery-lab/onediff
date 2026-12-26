@@ -7178,6 +7178,13 @@
     "homeSections": "Everything here",
     "startBuilder": "Plan a build",
     "startTracker": "Log a fight",
-    "howItWorks": "How it works"
+    "howItWorks": "How it works",
+    "spells": "Spells",
+    "spellStats": "{ap} AP · range {min}-{max}",
+    "spellCrit": "{n}% crit",
+    "spellPerTurn": "{n} per turn",
+    "spellCooldown": "{n}-turn cooldown",
+    "spellLine": "in line",
+    "spellSelf": "{ap} AP · self"
   }
 }

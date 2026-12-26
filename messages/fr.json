@@ -7178,6 +7178,13 @@
     "homeSections": "Tout ce qu'il y a ici",
     "startBuilder": "Composer un build",
     "startTracker": "Noter un combat",
-    "howItWorks": "Comment ça marche"
+    "howItWorks": "Comment ça marche",
+    "spells": "Sorts",
+    "spellStats": "{ap} PA · portée {min}-{max}",
+    "spellCrit": "{n} % critique",
+    "spellPerTurn": "{n} par tour",
+    "spellCooldown": "relance {n} tours",
+    "spellLine": "en ligne",
+    "spellSelf": "{ap} PA · sur soi"
   }
 }

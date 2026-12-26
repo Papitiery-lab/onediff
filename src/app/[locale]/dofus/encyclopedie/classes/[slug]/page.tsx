@@ -4,6 +4,8 @@ import { Link } from "@/i18n/navigation";
 import { CATALOG } from "@/games/dofus/catalog";
 import { className } from "@/games/dofus/catalog-lite";
 import { DofusSources } from "@/games/dofus/components/sources";
+import { SectionTitle } from "@/components/common/section-title";
+import spellsData from "@/games/dofus/data/spells.json";
 import { dofusSeo } from "@/games/dofus/seo";
 
 export const generateStaticParams = () => CATALOG.classes.map((c) => ({ slug: c.s }));
@@ -23,6 +25,7 @@ export default async function ClassPage({ params }: PageProps<"/[locale]/dofus/e
   if (!c) notFound();
   const [t, lang] = await Promise.all([getTranslations("Dofus"), getLocale()]);
   const i = lang === "en" ? 1 : 0;
+  const spells = (spellsData as unknown as { i: number; c: number; n: string; e: string; d: [string, string]; img: string; ap: number; r: [number, number]; cr: number; lvl: number; pt: number; cd: number; line: boolean }[]).filter((x) => x.c === c.i);
   return (
     <div className="space-y-8">
       <header className="flex items-center gap-4">
@@ -42,6 +45,31 @@ export default async function ClassPage({ params }: PageProps<"/[locale]/dofus/e
         <section className="space-y-2">
           <h2 className="text-lg font-bold">{t("gameplay")}</h2>
           <p className="max-w-3xl leading-relaxed text-muted-foreground">{c.g[i]}</p>
+        </section>
+      )}
+      {spells.length > 0 && (
+        <section className="space-y-3">
+          <SectionTitle>{t("spells")}</SectionTitle>
+          <ul className="grid gap-2 sm:grid-cols-2">
+            {spells.map((sp) => (
+              <li key={sp.i} className="flex gap-3 rounded-xl border border-border bg-card p-3">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={sp.img} alt="" width={48} height={48} loading="lazy" className="size-12 shrink-0 rounded-lg bg-muted object-contain" />
+                <div className="min-w-0 space-y-1">
+                  <p className="font-semibold leading-tight">{i ? sp.e : sp.n}</p>
+                  <p className="text-xs text-muted-foreground">
+                    {sp.r[1] > 0 ? t("spellStats", { ap: sp.ap, min: sp.r[0], max: sp.r[1] }) : t("spellSelf", { ap: sp.ap })}
+                    {sp.cr > 0 ? ` · ${t("spellCrit", { n: sp.cr })}` : ""}
+                    {sp.pt > 0 ? ` · ${t("spellPerTurn", { n: sp.pt })}` : ""}
+                    {sp.cd > 0 ? ` · ${t("spellCooldown", { n: sp.cd })}` : ""}
+                    {sp.line ? ` · ${t("spellLine")}` : ""}
+                    {` · ${t("lvl", { n: sp.lvl })}`}
+                  </p>
+                  {sp.d[i] && <p className="text-sm text-muted-foreground">{sp.d[i]}</p>}
+                </div>
+              </li>
+            ))}
+          </ul>
         </section>
       )}
       <Link href={`/dofus/constructeur?classe=${c.s}`} className="btn-press inline-flex h-11 items-center bg-brand px-5 font-bold text-on-brand">
