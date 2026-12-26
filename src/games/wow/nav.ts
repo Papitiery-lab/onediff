@@ -33,7 +33,6 @@ export const WOW_NAV: GameNav = {
         { href: "/wow/pvp", label: "wowMetaPvp", desc: "wowMetaPvpDesc", group: "wowGroupPvp", soon: !OPEN.blizzard },
         { href: "/wow/pvp/specs", label: "wowTopPvp", desc: "wowTopPvpDesc", group: "wowGroupPvp", soon: !OPEN.blizzard },
         { href: "/wow/pvp/tier-list", label: "wowPvpTier", desc: "wowPvpTierDesc", group: "wowGroupPvp", soon: !OPEN.blizzard },
-        { href: "/wow/conseils/pvp", label: "wowPvpAdvice", desc: "wowPvpAdviceDesc", group: "wowGroupPvp" },
       ],
     },
     {
@@ -42,11 +41,12 @@ export const WOW_NAV: GameNav = {
       icon: "learn",
       links: [
         { href: "/wow/guides", label: "wowPve", desc: "wowPveDesc" },
-        { href: "/wow/guides/builds", label: "wowBuilds", desc: "wowBuildsDesc" },
         { href: "/wow/guides/butin", label: "wowLoot", desc: "wowLootDesc", soon: !OPEN.blizzard },
         { href: "/wow/talents", label: "wowTalents", desc: "wowTalentsDesc" },
         { href: "/wow/conseils", label: "wowAdvice", desc: "wowAdviceDesc" },
         { href: "/wow/guides/pvp", label: "wowPvp", desc: "wowPvpDesc", soon: !OPEN.blizzard },
+        { href: "/wow/conseils/pvp", label: "wowPvpAdvice", desc: "wowPvpAdviceDesc" },
+        { href: "/wow/videos", label: "wowVideos", desc: "wowVideosDesc" },
       ],
     },
     { label: "competition", href: "/wow/esport", icon: "competition" },
@@ -69,29 +69,27 @@ export const WOW_FOREVER_NAV: GameNav = {
       icon: "me",
       also: ["/wow/forever/guilde", "/wow/forever/eu", "/wow/forever/us", "/wow/forever/kr", "/wow/forever/tw"],
     },
-    {
-      label: "meta",
-      href: "/wow/forever/meta",
-      icon: "meta",
-      soon: !OPEN.wowForever,
-      links: [
-        { href: "/wow/forever/meta", label: "wowMetaPve", desc: "wowForeverMetaDesc", soon: !OPEN.wowForever },
-        ...(OPEN.wowForeverRaidParses
-          ? [
+    // Meta is the numbers only (raid tier list and rankings): the tab is gone while Warcraft Logs has no Forever parses. Creators' tips live in Learn.
+    ...(OPEN.wowForeverRaidParses
+      ? [
+          {
+            label: "meta",
+            href: "/wow/forever/meta",
+            icon: "meta" as const,
+            soon: !OPEN.wowForever,
+            links: [
               { href: "/wow/forever/meta/tier-list", label: "wowRaidTier", desc: "wowRaidTierDesc", soon: !OPEN.wowForever },
               { href: "/wow/forever/meta/raid", label: "wowRaidRank", desc: "wowRaidRankDesc", soon: !OPEN.wowForever },
-            ]
-          : []),
-        { href: "/wow/forever/meta/pvp", label: "wowMetaPvp", desc: "wowForeverMetaDesc", soon: !OPEN.wowForever },
-      ],
-    },
+            ],
+          },
+        ]
+      : []),
     {
       label: "learn",
       href: "/wow/forever/guides",
       icon: "learn",
       links: [
-        { href: "/wow/forever/guides", label: "wowPve", desc: "wowForeverGuidesDesc" },
-        { href: "/wow/forever/guides/pvp", label: "wowPvp", desc: "wowForeverGuidesDesc" },
+        { href: "/wow/forever/guides", label: "wowGuidesBoth", desc: "wowGuidesBothDesc", match: ["/wow/forever/guides/pvp"] },
         { href: "/wow/forever/guides/niveau", label: "wowLeveling", desc: "wowLevelingDesc" },
         { href: "/wow/forever/guides/boss", label: "wowBoss", desc: "wowBossDesc" },
         { href: "/wow/forever/guides/donjons", label: "wowDungeons", desc: "wowDungeonsDesc", since: "2026-12-26" },
@@ -104,9 +102,10 @@ export const WOW_FOREVER_NAV: GameNav = {
       // The auction house is a tool, not a lesson (Martin, 23/12); the tab opens the cards page.
       label: "tools",
       since: "2026-12-23",
-      href: "/wow/forever/outils",
+      // One tool only: the tab opens it directly (the Tools page with its single card is still there, for the day there are more).
+      href: "/wow/forever/hotel-des-ventes",
+      also: ["/wow/forever/outils"],
       icon: "tools",
-      links: [{ href: "/wow/forever/hotel-des-ventes", label: "wowAh", desc: "wowAhDesc" }],
     },
   ],
 };

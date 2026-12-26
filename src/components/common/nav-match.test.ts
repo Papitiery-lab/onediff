@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { AOE4_NAV } from "@/games/aoe4/nav";
 import { WOW_FOREVER_NAV, WOW_NAV } from "@/games/wow/nav";
+import { OPEN } from "@/core/site/features";
 import { activeLink, activeTab } from "./nav-match";
 
 const none = new Set<string>();
@@ -86,7 +87,8 @@ describe("Menus lot (audit 23/12)", () => {
   });
   it("puts the Forever auction house under Tools", () => {
     expect(activeTab(WOW_FOREVER_NAV, "/wow/forever/hotel-des-ventes", none)?.label).toBe("tools");
-    expect(WOW_FOREVER_NAV.tabs.find((t) => t.label === "tools")?.href).toBe("/wow/forever/outils");
+    expect(WOW_FOREVER_NAV.tabs.find((t) => t.label === "tools")?.href).toBe("/wow/forever/hotel-des-ventes");
+    expect(activeTab(WOW_FOREVER_NAV, "/wow/forever/outils", none)?.label).toBe("tools");
     expect(WOW_FOREVER_NAV.tabs.find((t) => t.label === "learn")?.links?.some((l) => l.href.includes("hotel-des-ventes"))).toBe(false);
   });
   it("links the predictions filtered on the game", () => {
@@ -104,7 +106,9 @@ describe("WoW Forever navigation (lot 60)", () => {
   });
   it("orders PvE then PvP in Learn and Meta", () => {
     const labels = (tab: string) => WOW_FOREVER_NAV.tabs.find((t) => t.label === tab)?.links?.map((l) => l.label);
-    expect(labels("learn")).toEqual(["wowPve", "wowPvp", "wowLeveling", "wowBoss", "wowDungeons", "wowGear", "wowEconomy", "wowAdvice"]);
-    expect(labels("meta")).toEqual(["wowMetaPve", "wowRaidTier", "wowRaidRank", "wowMetaPvp"]);
+    expect(labels("learn")).toEqual(["wowGuidesBoth", "wowLeveling", "wowBoss", "wowDungeons", "wowGear", "wowEconomy", "wowAdvice"]);
+    // Meta (numbers only) is gone while Warcraft Logs has no Forever parses; with parses it holds the tier list and the rankings.
+    expect(OPEN.wowForeverRaidParses ? labels("meta") : undefined).toEqual(OPEN.wowForeverRaidParses ? ["wowRaidTier", "wowRaidRank"] : undefined);
+    expect(WOW_NAV.tabs.find((t) => t.label === "learn")?.links?.map((l) => l.label)).toEqual(["wowPve", "wowLoot", "wowTalents", "wowAdvice", "wowPvp", "wowPvpAdvice", "wowVideos"]);
   });
 });
