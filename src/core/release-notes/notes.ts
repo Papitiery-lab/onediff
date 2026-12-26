@@ -20,6 +20,22 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 export const NOTES: ReleaseNote[] = [
   {
     date: "2026-12-27",
+    title: b("Ton nom reste discret", "Your name stays discreet"),
+    summary: b(
+      "Les classements, tournois et salles affichent ton pseudo, ou un nom neutre si tu n'en as pas choisi.",
+      "Rankings, tournaments and rooms show your pseudo, or a neutral name if you have not picked one.",
+    ),
+    groups: [
+      {
+        title: b("Compte", "Account"),
+        items: [
+          b("Choisis ton pseudo dans Mon compte : c'est lui que les autres joueurs voient.", "Pick your pseudo in My account: it is what other players see."),
+        ],
+      },
+    ],
+  },
+  {
+    date: "2026-12-27",
     title: b("Nouveau : La Forge, pour trouver ton stuff Dofus PvP", "New: The Forge, to find your Dofus PvP build"),
     summary: b(
       "Donne tes objectifs (PA, PM, résistances, dégâts) et l'outil te propose les 10 meilleurs équipements.",
