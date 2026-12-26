@@ -45,6 +45,8 @@ async function Header() {
 /** "Méga-Dracaufeu Y" and "Dracaufeu" are the same Pokémon to build around. */
 const baseKey = (sp: Species) => toId(sp.base);
 const PATH = "/pokemon-champions/equipes";
+/** Twelve teams first, the rest on one tap (the page was 17 000 px long on a phone). */
+const FIRST_TEAMS = 12;
 const withMons = (ids: string[]) => (ids.length ? `${PATH}?pkm=${ids.join(",")}` : PATH);
 
 /** A name typed in the box (French or English, any form) to a species. */
@@ -111,8 +113,8 @@ async function List({ searchParams }: { searchParams: PageProps<"/[locale]/pokem
         )}
       </section>
       {total === 0 && <p className="text-muted-foreground">{t("noTeamWith")}</p>}
-      <ul className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
-        {shown.slice(0, 60).map((tm) => {
+      {(() => {
+        const card = (tm: (typeof teams)[number]) => {
           const arch = archetypeOf(setsOf(tm.mons, null));
           return (
             <li key={tm.id}>
@@ -130,8 +132,24 @@ async function List({ searchParams }: { searchParams: PageProps<"/[locale]/pokem
               </Link>
             </li>
           );
-        })}
-      </ul>
+        };
+        const all = shown.slice(0, 60);
+        const grid = "grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3";
+        return (
+          <>
+            <ul className={grid}>{all.slice(0, FIRST_TEAMS).map(card)}</ul>
+            {all.length > FIRST_TEAMS && (
+              <details className="group space-y-3">
+                <summary className="flex min-h-12 cursor-pointer items-center justify-center rounded-xl border border-border bg-card text-sm font-semibold text-brand-text hover:border-brand/60">
+                  <span className="group-open:hidden">{t("moreTeams", { n: all.length - FIRST_TEAMS })}</span>
+                  <span className="hidden group-open:inline">{t("lessTeams")}</span>
+                </summary>
+                <ul className={`${grid} mt-3`}>{all.slice(FIRST_TEAMS).map(card)}</ul>
+              </details>
+            )}
+          </>
+        );
+      })()}
       <p className="text-xs text-muted-foreground">
         {t("replicaCredit")} <a className="underline underline-offset-2" href={VICTORY_ROAD_REPLICA}>Victory Road</a> · Limitless
       </p>
