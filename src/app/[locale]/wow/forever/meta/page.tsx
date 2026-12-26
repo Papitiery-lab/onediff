@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
 import { autoSeo } from "@/core/site/seo";
 import { Link } from "@/i18n/navigation";
+import { OPEN } from "@/core/site/features";
 import { SavoirTopicList } from "@/games/wow/components/savoir-pages";
 
 export async function generateMetadata() {
@@ -11,7 +12,7 @@ export async function generateMetadata() {
 export default async function Page({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const t = await getTranslations("WowAdvice");
   // Title and sentence first, then the PvE | PvP switch, then the two ranking cards, then the tips (audit 23/12: the title was at 510 px).
-  const cards = (
+  const cards = !OPEN.wowForeverRaidParses ? null : (
     <ul className="grid gap-3 sm:grid-cols-2">
       {([
         ["/wow/forever/meta/tier-list", "raidTier", "raidTierDesc"],

@@ -1,6 +1,7 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { FOREVER_RAIDS, type BossSheet } from "@/games/wow/wiki-content/forever-bosses";
+import { OPEN } from "@/core/site/features";
 import { getForeverZones, type ForeverZone } from "@/games/wow/forever-logs";
 
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
@@ -43,7 +44,7 @@ export async function ForeverBossGuide() {
             <ul className="grid gap-3 lg:grid-cols-2">
               {raid.bosses.map((b) => {
                 if (typeof b === "string") return null;
-                const enc = matchEncounter(zones, b.name);
+                const enc = OPEN.wowForeverRaidParses ? matchEncounter(zones, b.name) : null;
                 const parses = enc ? `/wow/forever/meta/raid?${new URLSearchParams({ zone: String(enc.zone), boss: String(enc.boss) })}` : null;
                 return <BossCard key={b.name} b={b} lang={lang} parses={parses} t={t} />;
               })}
@@ -55,7 +56,7 @@ export async function ForeverBossGuide() {
               <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
                 {raid.bosses.map((b) => {
                   if (typeof b !== "string") return null;
-                  const enc = matchEncounter(zones, b);
+                  const enc = OPEN.wowForeverRaidParses ? matchEncounter(zones, b) : null;
                   const parses = enc ? `/wow/forever/meta/raid?${new URLSearchParams({ zone: String(enc.zone), boss: String(enc.boss) })}` : null;
                   return (
                     <li key={b} className="flex min-h-11 items-center justify-between gap-3 rounded-lg border border-border bg-card px-3 py-2">

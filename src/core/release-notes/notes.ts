@@ -144,6 +144,12 @@ export const NOTES: ReleaseNote[] = [
         ],
       },
       {
+        title: b("WoW Forever", "WoW Forever"),
+        items: [
+          b("Les classements et la tier list de raid sont retirés du menu tant que Warcraft Logs n'a aucun parse Forever : ils reviennent dès que les données arrivent.", "Raid rankings and the raid tier list are out of the menu while Warcraft Logs has no Forever parses: they come back as soon as data arrives."),
+        ],
+      },
+      {
         title: b("Pokémon Champions", "Pokémon Champions"),
         items: [
           b("Plus de sets, de contres et de plans d'équipe tirés de vidéos de décembre 2026 (doubles), avec le lien vers la vidéo.", "More sets, counters and team plans from December 2026 videos (doubles), with a link to the video."),

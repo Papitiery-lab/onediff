@@ -18,6 +18,11 @@ export const OPEN = {
   blizzard: true,
   /** Data readable for WoW Forever (Blizzard does not publish it yet): Forever meta and guides. */
   wowForever: true,
+  /**
+   * Warcraft Logs parses of WoW Forever raids (Forever raid rankings and raid tier list). Closed on 26/12: every boss, spec and raid tried online came back
+   * empty. Set to true the day the rankings fill: the two menu entries, cards, sitemap lines and boss "parses" links all come back.
+   */
+  wowForeverRaidParses: false,
 } as const;
 
 /**
