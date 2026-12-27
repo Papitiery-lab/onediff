@@ -26,7 +26,7 @@ const FILL: Record<Tint, string> = { range: "rgba(59,130,246,.42)", blocked: "rg
 /** The training dummy, drawn by 1DIFF: a stuffed sack on a post. */
 function Dummy({ x, y, hurt }: { x: number; y: number; hurt: number | null }) {
   return (
-    <g transform={`translate(${x} ${y})`} stroke="#2a1a12" strokeWidth={1.6} strokeLinejoin="round" strokeLinecap="round">
+    <g style={{ transform: `translate(${x}px, ${y}px)` }} className="motion-safe:transition-transform motion-safe:duration-300" stroke="#2a1a12" strokeWidth={1.6} strokeLinejoin="round" strokeLinecap="round">
       <ellipse cx={0} cy={1} rx={14} ry={5.5} fill="#000" opacity={0.3} stroke="none" />
       <g key={hurt ?? 0} className={cn(hurt !== null && "poutch-shake")}>
         <path d="M-2.4 0V-20H2.4V0Z" fill="#8a5a33" />
@@ -44,12 +44,16 @@ function Dummy({ x, y, hurt }: { x: number; y: number; hurt: number | null }) {
 }
 
 /** The board: field, colours of the cells, walls, the character in its gear, the dummy, and the last hit. */
-export function PoutchBoard({ me, dummy, walls, tint, onCell, onAim, aim, onDummy, forecast, cls, sex, icons, fx, labels }: {
+export function PoutchBoard({ me, dummy, walls, tint, onCell, onAim, aim, onDummy, carried, land, forecast, cls, sex, icons, fx, labels }: {
   me: Cell; dummy: Cell; walls: ReadonlySet<string>; tint: (c: Cell) => Tint | null; onCell: (c: Cell) => void;
   /** The cell under the finger or the mouse, null when it leaves. */
   onAim: (c: Cell | null) => void; aim: Cell | null;
   /** Touching the dummy itself, not only the cell under it, aims at it. */
   onDummy: boolean;
+  /** The dummy is on the shoulders of the character. */
+  carried: boolean;
+  /** Where each would end up after the spell being aimed. */
+  land: { me: Cell | null; dummy: Cell | null } | null;
   /** What the chosen spell would deal from here, written under the dummy. */
   forecast: string | null;
   cls: string; sex: "m" | "f"; icons: Partial<Record<SlotId, string>>; fx: Fx | null; labels: { board: string; me: string };
@@ -59,7 +63,7 @@ export function PoutchBoard({ me, dummy, walls, tint, onCell, onAim, aim, onDumm
   const h = TOP + ((ROWS - 1) * W) / 4 + W / 4 + 4;
   const wallCells = FIELD.filter((c) => walls.has(key(c)));
   const pieces: { c: Cell; kind: "wall" | "me" | "dummy" }[] = [...wallCells.map((c) => ({ c, kind: "wall" as const })), { c: me, kind: "me" as const }, { c: dummy, kind: "dummy" as const }];
-  pieces.sort((a, b) => a.c.x + a.c.y - (b.c.x + b.c.y));
+  pieces.sort((a, b) => a.c.x + a.c.y - (b.c.x + b.c.y) || Number(a.kind === "dummy") - Number(b.kind === "dummy"));
   const cellOf = (e: PointerEvent<SVGSVGElement>): Cell | null => {
     const m = e.currentTarget.getScreenCTM();
     if (!m) return null;
@@ -95,6 +99,8 @@ export function PoutchBoard({ me, dummy, walls, tint, onCell, onAim, aim, onDumm
       <polygon points={diamond(me, 0.86)} fill="none" stroke="#22c55e" strokeWidth={2} pointerEvents="none" />
       <polygon points={diamond(dummy, 0.86)} fill="none" stroke="#ef4444" strokeWidth={2} pointerEvents="none" />
       {aim && <polygon points={diamond(aim, 0.94)} fill="rgba(255,255,255,.28)" stroke="#fff" strokeWidth={2.4} pointerEvents="none" />}
+      {land?.dummy && <polygon points={diamond(land.dummy, 0.8)} fill="rgba(239,68,68,.28)" stroke="#ef4444" strokeWidth={2.4} strokeDasharray="5 4" pointerEvents="none" />}
+      {land?.me && <polygon points={diamond(land.me, 0.8)} fill="rgba(34,197,94,.28)" stroke="#22c55e" strokeWidth={2.4} strokeDasharray="5 4" pointerEvents="none" />}
       <g pointerEvents="none" clipPath={`url(#${clip})`}>
         {pieces.map(({ c, kind }) => {
           const { x, y } = px(c);
@@ -106,7 +112,7 @@ export function PoutchBoard({ me, dummy, walls, tint, onCell, onAim, aim, onDumm
                 <path d="M-20 -16L0 -26L20 -16L0 -6Z" fill="#9b99ad" />
               </g>
             );
-          if (kind === "dummy") return <Dummy key="dummy" x={x} y={y} hurt={fx?.hit ? fx.id : null} />;
+          if (kind === "dummy") return <Dummy key="dummy" x={x} y={carried ? y - 58 : y} hurt={fx?.hit ? fx.id : null} />;
           const toward = fx && !fx.hit ? 0 : fx && b ? Math.sign(b.x - x) * 5 : 0;
           return (
             <g key="me" style={{ transform: `translate(${x - 33}px, ${y - 72}px)` }} className="motion-safe:transition-transform motion-safe:duration-300">

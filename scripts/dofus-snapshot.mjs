@@ -4,7 +4,7 @@
 // Both are unofficial extractions of Ankama's game data: see the project note "dofus-pvp-etude" before opening the pages to the public.
 import { writeFileSync, mkdirSync } from "node:fs";
 import { weaponRules } from "./dofus-weapon-rules.mjs";
-import { decode, settle, sureBuffs, verdict, DMG, SCALING, LAUNCH } from "./dofus-spell-decode.mjs";
+import { decode, dependsOn, moves, READ, settle, sureBuffs, verdict, DMG, SCALING, LAUNCH } from "./dofus-spell-decode.mjs";
 
 const OUT = new URL("../src/games/dofus/data/", import.meta.url);
 const API = "https://api.dofusdu.de/dofus3/v1";
@@ -195,15 +195,20 @@ for (const x of spells) {
   const crit = settle(ranks.map((l) => decode(l.criticalEffect, subDamage)), text);
   const read = settle(ranks.map((l, i) => ({ g: l.grade, ap: l.apCost, ...decode(l.effects, subDamage), c: crit[i] })), text);
   const s = verdict(read, text);
-  const unsure = read.some((r) => sureBuffs(r.buffs, text) === null);
+  const unsure = read.some((r) => sureBuffs(r.buffs, text, x.n) === null);
+  const known = read.map((r) => (unsure ? [] : sureBuffs(r.buffs, text, x.n)));
+  const mv = moves(top.effects, x.n);
+  // Trailing zeros say nothing (bonus on the caster, at once, for every spell).
+  const short = (b) => { const r = [...b]; while (r.length > 4 && !r.at(-1)) r.pop(); return r; };
   const shown = s !== "x" && s !== "u";
   damage[x.i] = {
     s,
-    ...(unsure ? { bu: 1 } : {}), // has bonuses that depend on something: not stated
+    ...(unsure || (READ[x.n] && known.at(-1).length && dependsOn(text)) ? { bu: 1 } : {}), // has bonuses that depend on something: not stated
     ...(top.rangeCanBeBoosted ? { rb: 1 } : {}), ...(top.needFreeCell ? { fc: 1 } : {}),
     ...(top.maxCastPerTarget > 0 ? { pg: top.maxCastPerTarget } : {}), ...(top.maxStack > 0 ? { ms: top.maxStack } : {}), ...(top.initialCooldown > 0 ? { ic: top.initialCooldown } : {}),
     // [rank, AP, hits (or the random alternatives when s = "r"), the same on a critical hit, bonuses on the caster]
-    r: read.map((r) => [r.g, r.ap, shown ? (s === "r" ? r.random : r.hits) : [], shown ? (s === "r" ? r.c.random : r.c.hits) : [], unsure ? [] : r.buffs]),
+    ...(mv.moves.length ? { mv: mv.moves } : {}), ...(mv.other ? { mx: 1 } : {}),
+    r: read.map((r, i) => [r.g, r.ap, shown ? (s === "r" ? r.random : r.hits) : [], shown ? (s === "r" ? r.c.random : r.c.hits) : [], known[i].map(short)]),
   };
 }
 // Per class: the slots in level order, each base spell followed by its variant.

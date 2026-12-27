@@ -1,13 +1,13 @@
 import spellsData from "../data/spells.json";
 import commonData from "../data/common-spells.json";
-import { damageOf, type Buff, type Hit } from "../spell-damage";
+import { damageOf, type Buff, type Hit, type Move } from "../spell-damage";
 import { itemIcon, type Effect, type Item } from "../model";
 import type { RangeRule } from "./grid";
 
 type Raw = { i: number; c: number; v?: number; n: string; e: string; d: [string, string]; img: string; ap: number; r: [number, number]; cr: number; pt: number; cd: number; line: boolean; los: boolean; lvl: number };
 
-/** simulated: all its damage. partial: its direct hit, more under a condition. random: one line of several. bonus: no damage, a bonus we know. no: nothing we can state. */
-export type SimStatus = "simulated" | "partial" | "random" | "bonus" | "no";
+/** simulated: all its damage. partial: its direct hit, more under a condition. random: one line of several. bonus: no damage, a bonus we know. move: only a movement. no: nothing we can state. */
+export type SimStatus = "simulated" | "partial" | "random" | "bonus" | "move" | "no";
 export type SimSpell = {
   id: number;
   name: [string, string];
@@ -28,27 +28,31 @@ export type SimSpell = {
   crit: Hit[];
   buffs: Buff[];
   maxStack: number | null;
+  /** Its bonus on the enemy goes with the next attack. */
+  once: boolean;
   /** Also gives bonuses whose value depends on something: we say it, without a number. */
   unsureBuffs: boolean;
   variantOf?: number;
-  /** Swaps places with the target (known from the spell's text). */
-  swap: boolean;
+  /** What it moves, in order. `otherMoves`: it can also move something in a way we do not play. */
+  moves: Move[];
+  otherMoves: boolean;
+  /** The spell deals damage our data cannot state. */
+  hiddenDamage: boolean;
   common: boolean;
   status: SimStatus;
   /** The weapon of the build, used like a spell. `others` = its effects that are not counted. */
   weapon?: { others: Effect[] };
 };
 
-/** Spells known to swap places with an enemy target (the data does not carry the effect in a form we read). */
-const SWAP = new Set(["11:Assaut"]);
-
 const build = (s: Raw, common: boolean): SimSpell => {
   const d = damageOf(s.i);
   const top = d?.ranks.at(-1);
   const readable = d?.status === "ok" || d?.status === "partial" || d?.status === "random";
   const hits = readable ? (top?.hits ?? []) : [];
-  const buffs = top?.buffs ?? [];
-  const status: SimStatus = hits.length ? (d?.status === "ok" ? "simulated" : (d?.status as "partial" | "random")) : buffs.length ? "bonus" : "no";
+  // A bonus for an ally in the aimed cell alone cannot reach the caster when the spell is not cast on oneself.
+  const buffs = (top?.buffs ?? []).filter((b) => b.on !== "ally" || s.r[0] === 0 || b.zone?.shape !== 80);
+  const moves = d?.moves ?? [];
+  const status: SimStatus = hits.length ? (d?.status === "ok" ? "simulated" : (d?.status as "partial" | "random")) : buffs.length ? "bonus" : moves.length ? "move" : "no";
   return {
     id: s.i,
     name: [s.n, s.e],
@@ -67,9 +71,12 @@ const build = (s: Raw, common: boolean): SimSpell => {
     crit: readable ? (top?.crit ?? []) : [],
     buffs,
     maxStack: d?.maxStack ?? null,
+    once: /prochaine attaque/i.test(s.d[0]),
     unsureBuffs: !!d?.unsureBuffs,
     ...(s.v != null ? { variantOf: s.v } : {}),
-    swap: SWAP.has(`${s.c}:${s.n}`),
+    moves,
+    otherMoves: !!d?.otherMoves,
+    hiddenDamage: d?.status === "undecoded",
     common,
     status,
   };
@@ -100,11 +107,17 @@ export function weaponOf(it: Item | undefined): SimSpell | null {
     range: { min: r[0], max: r[1], line: !!l, sight: true, diagonal: !!d }, rangeBoost: false,
     critChance: c, perTurn: m > 0 ? m : null, perTarget: null, cooldown: 0, firstTurn: 0,
     hits, crit: c > 0 ? hits.map((h) => ({ ...h, min: h.min + cb, max: h.max + cb })) : [],
-    buffs: [], maxStack: null, unsureBuffs: false, swap: false, common: false,
+    buffs: [], maxStack: null, once: false, unsureBuffs: false, moves: [], otherMoves: false, hiddenDamage: false, common: false,
     status: hits.length ? "simulated" : "no",
     weapon: { others: it.f.filter((e) => WEAPON_OTHER.has(e[0])) },
   };
 }
+
+/** A bonus only for the caster's side: the spell is then cast on oneself. */
+export const forSelf = (s: SimSpell) => s.range.max === 0 || (s.range.min === 0 && !s.hits.length && !s.moves.length && s.buffs.length > 0 && s.buffs.every((b) => b.on === "ally"));
+/** Families of the spell list: an attack that also moves is in both. */
+export type Family = "hit" | "bonus" | "move";
+export const familiesOf = (s: SimSpell): Family[] => [...(s.hits.length ? ["hit" as const] : []), ...(s.buffs.length ? ["bonus" as const] : []), ...(s.moves.length ? ["move" as const] : [])];
 
 export const isUsable = (s: SimSpell) => s.status !== "no";
 

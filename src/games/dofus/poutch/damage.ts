@@ -20,10 +20,16 @@ export type Attacker = {
   weaponPct: number;
   meleePct: number;
   rangedPct: number;
+  /** % of final damage, on everything. */
+  finalPct?: number;
+  /** Pushback damage, and the level it also grows with. */
+  pushDamage?: number;
+  level?: number;
 };
-export type Target = { resistPct: PerElement; resistFlat: PerElement };
+export type Target = { resistPct: PerElement; resistFlat: PerElement; /** Pushback resistance. */ resistPush?: number; /** % more damage taken, from the bonuses cast on it. */ taken?: number };
 /** How the hit is given: beside the target, critical, with the weapon instead of a spell. */
-export type HitWith = { melee?: boolean; crit?: boolean; weapon?: boolean; /** Cells between the aimed cell and the target. */ away?: number };
+export type HitWith = { melee?: boolean; crit?: boolean; weapon?: boolean; /** Cells between the aimed cell and the target. */ away?: number; /** Base damage added to each line. */ base?: number };
+const whole = (n: number, a: Attacker, t: Target) => n * (1 + (a.finalPct ?? 0) / 100) * (1 + (t.taken ?? 0) / 100);
 export type Range3 = { min: number; avg: number; max: number };
 
 const FOUR: Element[] = ["earth", "fire", "water", "air"];
@@ -40,8 +46,15 @@ export const elementOf = (el: Hit["el"], chars: PerElement): Element => {
 export function hit(base: number, el: Element, a: Attacker, t: Target, o: HitWith = {}): number {
   const raw = (base * (100 + a.chars[el] + a.power)) / 100 + a.damage + a.elementDamage[el] + (o.crit ? a.critDamage : 0);
   const boosted = raw * (1 + (o.weapon ? a.weaponPct : a.spellPct) / 100) * (1 + (o.melee ? a.meleePct : a.rangedPct) / 100);
-  return Math.max(0, Math.floor(boosted * (1 - Math.min(t.resistPct[el], 50) / 100) - t.resistFlat[el]));
+  return Math.max(0, Math.floor(whole(boosted, a, t) * (1 - Math.min(t.resistPct[el], 50) / 100) - t.resistFlat[el]));
 }
+
+/**
+ * Damage of a push stopped by an obstacle, for the cells left to go. Formula given by the community since update 2.17
+ * (jeuxvideo.com forum 2017, raceko.wifeo.com); not checked in the game, so provisional like the rest.
+ */
+export const pushHit = (cells: number, a: Attacker, t: Target) =>
+  cells <= 0 ? 0 : Math.max(0, Math.floor(whole((((a.level ?? 200) / 2 + (a.pushDamage ?? 0) - (t.resistPush ?? 0) + 32) * cells) / 4, a, t)));
 
 /** What a spell deals: its lines added up, or for a random spell from the weakest line to the strongest. */
 export function spellHit(hits: Hit[], random: boolean, a: Attacker, t: Target, o: HitWith = {}): Range3 | null {
@@ -49,7 +62,7 @@ export function spellHit(hits: Hit[], random: boolean, a: Attacker, t: Target, o
   const lines = hits.map((h) => {
     const el = elementOf(h.el, a.chars);
     const kept = (10 - Math.min(o.away ?? 0, h.steps ?? 0)) / 10;
-    return [Math.floor(hit(h.min, el, a, t, o) * kept), Math.floor(hit(h.max, el, a, t, o) * kept)];
+    return [Math.floor(hit(h.min + (o.base ?? 0), el, a, t, o) * kept), Math.floor(hit(h.max + (o.base ?? 0), el, a, t, o) * kept)];
   });
   const min = random ? Math.min(...lines.map((l) => l[0])) : lines.reduce((n, l) => n + l[0], 0);
   const max = random ? Math.max(...lines.map((l) => l[1])) : lines.reduce((n, l) => n + l[1], 0);

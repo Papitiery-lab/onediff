@@ -4,8 +4,21 @@ import raw from "./data/spell-damage.json";
 export type HitElement = "w" | "e" | "a" | "f" | "n" | "b" | "z";
 /** One damage line. `shape` is the zone's letter code (80 = "P", one cell). */
 export type Hit = { kind: "damage" | "steal"; el: HitElement; min: number; max: number; shape: number; p1: number; p2: number; /** 10% less per cell away from the aimed one, at most this many times (known for weapons). */ steps?: number };
-/** A bonus on the caster for `duration` turns (-1 = whole fight). */
-export type Buff = { stat: "ap" | "mp" | "dmg" | "range" | "power" | "str" | "agi" | "cha" | "int"; min: number; max: number; duration: number };
+/** base, reach = base damage and maximum range of one spell; taken = % more damage taken by the enemy hit. */
+export type BuffStat = "ap" | "mp" | "dmg" | "range" | "power" | "str" | "agi" | "cha" | "int" | "crit" | "critDmg" | "pushDmg" | "finalDmg" | "meleeDmg" | "rangedDmg" | "spellDmg" | "base" | "reach" | "taken";
+export type Zone = { shape: number; p1: number; p2: number };
+/** A bonus for `duration` turns (-1 = whole fight), starting `delay` turns later. */
+export type Buff = {
+  stat: BuffStat; min: number; max: number; duration: number; delay: number;
+  /** The only spell it is for. */
+  spell?: number;
+  /** self: the caster. target: the enemy hit. ally: whoever of the caster's side stands in `zone`, the caster included. */
+  on: "self" | "target" | "ally";
+  zone?: Zone;
+};
+export type MoveKind = "push" | "slide" | "pull" | "advance" | "recoil" | "jump" | "swap" | "mirror" | "mirrorTarget" | "mirrorCenter" | "back" | "pushTo" | "carry" | "throw";
+/** One movement of a spell. `enemy`, `caster`: who it moves; `fromCaster`: away from (or to) the caster even when the zone has a centre; `before`: it happens before the damage. */
+export type Move = Zone & { kind: MoveKind; cells: number; enemy: boolean; caster: "" | "zone" | "always"; fromCaster: boolean; before: boolean; when: "" | "near" | "far" };
 export type RankDamage = { rank: number; ap: number; hits: Hit[]; crit: Hit[]; buffs: Buff[] };
 /**
  * ok: every damage line read. partial: the numbers are right, but the spell can deal more under a condition.
@@ -22,14 +35,23 @@ export type SpellDamage = {
   firstTurn: number;
   /** Has bonuses that depend on something, so their value is not given. */
   unsureBuffs: boolean;
+  moves: Move[];
+  /** Can also move something in a way we do not play: a state, a later turn, a summon, at random. */
+  otherMoves: boolean;
 };
 
 type Row = ["d" | "s", HitElement, number, number, number, number, number];
-type BuffRow = [Buff["stat"], number, number, number];
-type Entry = { s: "ok" | "p" | "r" | "x" | "u"; bu?: 1; rb?: 1; fc?: 1; pg?: number; ms?: number; ic?: number; r: [number, number, Row[], Row[], BuffRow[]][] };
+type BuffRow = [BuffStat, number, number, number, number?, number?, (0 | 1 | 2)?, number?, number?, number?];
+type MoveRow = [MoveKind, number, number, number, number, 0 | 1, Move["caster"], 0 | 1, 0 | 1, Move["when"]];
+type Entry = { s: "ok" | "p" | "r" | "x" | "u"; bu?: 1; rb?: 1; fc?: 1; pg?: number; ms?: number; ic?: number; mv?: MoveRow[]; mx?: 1; r: [number, number, Row[], Row[], BuffRow[]][] };
 const STATUS = { ok: "ok", p: "partial", r: "random", x: "undecoded", u: "none" } as const;
 const DATA = raw as unknown as Record<string, Entry>;
 const hit = (r: Row): Hit => ({ kind: r[0] === "s" ? "steal" : "damage", el: r[1], min: r[2], max: r[3], shape: r[4], p1: r[5], p2: r[6] });
+
+const buff = ([stat, min, max, duration, delay = 0, spell = 0, who = 0, shape = 0, p1 = 0, p2 = 0]: BuffRow): Buff => ({
+  stat, min, max, duration, delay, on: who === 1 ? "target" : who === 2 ? "ally" : "self", ...(spell ? { spell } : {}), ...(who ? { zone: { shape, p1, p2 } } : {}),
+});
+const move = ([kind, cells, shape, p1, p2, enemy, caster, from, before, when]: MoveRow): Move => ({ kind, cells, shape, p1, p2, enemy: !!enemy, caster, fromCaster: !!from, before: !!before, when });
 
 export function damageOf(spellId: number): SpellDamage | null {
   const d = DATA[String(spellId)];
@@ -42,7 +64,9 @@ export function damageOf(spellId: number): SpellDamage | null {
     maxStack: d.ms ?? null,
     firstTurn: d.ic ?? 0,
     unsureBuffs: !!d.bu,
-    ranks: d.r.map(([rank, ap, h, c, b]) => ({ rank, ap, hits: h.map(hit), crit: c.map(hit), buffs: b.map(([stat, min, max, duration]) => ({ stat, min, max, duration })) })),
+    moves: (d.mv ?? []).map(move),
+    otherMoves: !!d.mx,
+    ranks: d.r.map(([rank, ap, h, c, b]) => ({ rank, ap, hits: h.map(hit), crit: c.map(hit), buffs: b.map(buff) })),
   };
 }
 
