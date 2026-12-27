@@ -1,6 +1,5 @@
 // Builds src/games/dofus/data/*.json from the public dofusdude API (items, sets) and DofusDB (classes).
 // Run: node scripts/dofus-snapshot.mjs   (a few MB downloaded; rerun after a Dofus patch).
-// Then node scripts/dofus-cape-tints.mjs for the colours of the new capes.
 // Both are unofficial extractions of Ankama's game data: see the project note "dofus-pvp-etude" before opening the pages to the public.
 import { writeFileSync, mkdirSync } from "node:fs";
 import { decode, settle, sureBuffs, verdict, DMG, SCALING, LAUNCH } from "./dofus-spell-decode.mjs";
