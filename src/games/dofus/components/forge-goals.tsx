@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { ChevronDown, Minus, Plus, Trash2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { EFFORT, goal, preset, PRESETS, raise, STAT_CHOICES, type Draft, type Effort } from "../forge";
-import { CAP_KEYS, PERCENT_KEYS, type Points } from "../model";
+import { CAP_KEYS, PERCENT_KEYS, capitalCost, costOf, pointsFor, type ClassInfo, type Points } from "../model";
 import { survivability, type Objective } from "../solver";
 import { StatIcon } from "./stat-icon";
 import { SegmentedButtons } from "./ui";
@@ -72,10 +72,11 @@ function Goal({ o, have, onChange, onRemove }: { o: Objective; have: number; onC
 }
 
 /** What the build must reach, then how its points are spent. Each goal says where the build worn stands. */
-export function ForgeGoals({ draft, stats, points, capital, onChange }: { draft: Draft; stats: Record<string, number>; points: Points; capital: { used: number; total: number }; onChange: (p: Partial<Draft>) => void }) {
+export function ForgeGoals({ draft, cls, stats, points, capital, onChange }: { draft: Draft; cls?: ClassInfo; stats: Record<string, number>; points: Points; capital: { used: number; total: number }; onChange: (p: Partial<Draft>) => void }) {
   const t = useTranslations("Dofus");
   const { objectives, plan } = draft;
   const el = plan?.element ?? "int";
+  const rest = capital.total - capital.used;
   const put = (i: number, p: Partial<Objective>) => onChange({ objectives: objectives.map((o, k) => (k === i ? { ...o, ...p } : o)) });
   const is = (id: (typeof PRESETS)[number]) => JSON.stringify(preset(id, el)) === JSON.stringify(objectives);
   return (
@@ -99,6 +100,10 @@ export function ForgeGoals({ draft, stats, points, capital, onChange }: { draft:
 
       <section aria-label={t("characteristics")} className="space-y-3 rounded-xl border border-border bg-card px-3 py-3 sm:px-4">
         <h3 className="text-base font-bold">{t("characteristics")}</h3>
+        <div className="space-y-1.5" aria-live="polite">
+          <p className={cn("text-sm font-semibold tabular-nums", rest < 0 && "text-danger")}>{rest < 0 ? t("capOver", { n: -rest, total: capital.total }) : rest === 0 ? t("capFull", { total: capital.total }) : t("capLeft", { n: rest, total: capital.total })}</p>
+          <div className="h-2 overflow-hidden rounded-full bg-muted" aria-hidden><div className={cn("h-full rounded-full transition-[width]", rest < 0 ? "bg-danger" : "bg-brand")} style={{ width: `${Math.min(100, (100 * capital.used) / Math.max(1, capital.total))}%` }} /></div>
+        </div>
         <SegmentedButtons label={t("characteristics")} value={plan ? "auto" : "hand"} onChange={(v) => onChange(v === "auto" ? { plan: { element: el, vit: points.vit } } : { plan: null, build: { ...draft.build, points } })} items={[{ id: "auto" as const, label: t("pointsAuto") }, { id: "hand" as const, label: t("pointsHand") }]} />
         {plan ? (
           <>
@@ -111,18 +116,30 @@ export function ForgeGoals({ draft, stats, points, capital, onChange }: { draft:
               }}
             />
             <div className="flex items-center justify-between gap-2 text-sm"><span className="flex items-center gap-1.5"><StatIcon k="vit" />{t("pointsVit")}</span><Stepper value={plan.vit} label={t("pointsVit")} step={50} min={0} max={999} onChange={(vit) => onChange({ plan: { ...plan, vit } })} /></div>
+            <p className="flex flex-wrap gap-x-3 gap-y-1 text-sm">{CAP_KEYS.filter((k) => points[k] > 0).map((k) => <span key={k} className="inline-flex items-center gap-1.5"><StatIcon k={k} />{t(`stat.${k}` as "stat.vit")} <b className="tabular-nums">{points[k]}</b></span>)}</p>
           </>
         ) : (
           <>
-            <div className="grid grid-cols-2 gap-x-3 gap-y-2">
-              {CAP_KEYS.map((k) => (
-                <label key={k} className="flex items-center justify-between gap-2 text-sm">
-                  <span className="flex min-w-0 items-center gap-1.5"><StatIcon k={k} /><span className="truncate">{t(`stat.${k}` as "stat.vit")}</span></span>
-                  <input type="text" inputMode="numeric" value={points[k] || ""} placeholder="0" onChange={(e) => onChange({ build: { ...draft.build, points: { ...points, [k]: Math.min(999, Number(e.target.value.replace(/\D/g, "")) || 0) } } })} className="h-10 w-16 rounded-lg border border-border bg-background px-2 text-center text-sm tabular-nums" />
-                </label>
-              ))}
-            </div>
-            <p className={cn("text-sm", capital.used > capital.total ? "font-semibold text-danger" : "text-muted-foreground")}>{t("capital", capital)}</p>
+            <ul className="divide-y divide-border">
+              {CAP_KEYS.map((k) => {
+                const name = t(`stat.${k}` as "stat.vit");
+                const steps = costOf(cls, k);
+                const cost = capitalCost(steps, points[k]);
+                const most = pointsFor(steps, capital.total - capital.used + cost);
+                const set = (n: number) => onChange({ build: { ...draft.build, points: { ...points, [k]: Math.min(999, n) } } });
+                return (
+                  <li key={k} className="flex items-center gap-2 py-2">
+                    <label htmlFor={`cap-${k}`} className="min-w-0 flex-1 text-sm leading-tight">
+                      <span className="flex items-center gap-1.5 font-medium"><StatIcon k={k} />{name}</span>
+                      <span className="block pt-0.5 text-xs text-muted-foreground tabular-nums">{points[k] > 0 && `${t("capSpent", { n: cost })} `}{t("capNext", { n: capitalCost(steps, points[k] + 1) - cost })}</span>
+                    </label>
+                    <input id={`cap-${k}`} type="text" inputMode="numeric" value={points[k] || ""} placeholder="0" onFocus={(e) => e.target.select()} onChange={(e) => set(Number(e.target.value.replace(/\D/g, "")) || 0)} className="h-11 w-16 rounded-lg border border-border bg-background px-2 text-center text-base tabular-nums" />
+                    <button type="button" aria-label={t("capMaxOf", { name })} disabled={most === points[k]} onClick={() => set(most)} className="h-11 rounded-lg border border-border px-3 text-sm font-semibold hover:border-brand/60 disabled:opacity-40">{t("capMax")}</button>
+                  </li>
+                );
+              })}
+            </ul>
+            <p className="text-xs text-muted-foreground">{t("capRules")}</p>
           </>
         )}
         <label className="flex min-h-10 items-center gap-2 text-sm"><input type="checkbox" checked={draft.build.scrolls} onChange={(e) => onChange({ build: { ...draft.build, scrolls: e.target.checked } })} className="size-4 accent-[var(--brand)]" /> {t("scrolls")}</label>

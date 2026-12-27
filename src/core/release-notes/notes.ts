@@ -20,6 +20,24 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 export const NOTES: ReleaseNote[] = [
   {
     date: "2026-12-27",
+    title: b("Dofus : le Poutch et La Forge plus simples sur téléphone", "Dofus: the Poutch and The Forge, easier on a phone"),
+    summary: b(
+      "Change de classe d'un geste au Poutch, repère tes sorts par type, et place tes points de caractéristiques sans calculer.",
+      "Switch class in one tap at the Poutch, spot your spells by type, and place your characteristic points without doing the maths.",
+    ),
+    groups: [
+      {
+        title: b("Dofus", "Dofus"),
+        items: [
+          b("Poutch : la classe se change en haut de la grille, avec le nom de chaque classe sous son icône.", "Poutch: change class right above the board, with the name of each class under its icon."),
+          b("Poutch : attaques, boosts, déplacements, pièges et invocations ont chacun leur signe, sur les boutons et sur les sorts.", "Poutch: attacks, boosts, moves, traps and summons each have their own sign, on the buttons and on the spells."),
+          b("La Forge : points restants, coût du point suivant et bouton « Max » pour chaque caractéristique.", "The Forge: points left, cost of the next point and a \"Max\" button for each characteristic."),
+        ],
+      },
+    ],
+  },
+  {
+    date: "2026-12-27",
     title: b("Dofus : trouve ton meilleur tour", "Dofus: find your best turn"),
     summary: b(
       "Le Poutch te dit quels sorts lancer, et dans quel ordre, pour faire le plus de dégâts avec ton stuff.",

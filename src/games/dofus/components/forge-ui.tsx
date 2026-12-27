@@ -308,7 +308,7 @@ export function ForgeUi() {
           })}
         </div>
         <div className={cn(tab === "options" && "hidden", tab === "sheet" && "hidden xl:block")}>
-          <ForgeGoals draft={draft} stats={result.stats} points={build.points} capital={result.capital} onChange={patch} />
+          <ForgeGoals draft={draft} cls={cls} stats={result.stats} points={build.points} capital={result.capital} onChange={patch} />
         </div>
         <div className={cn(tab !== "options" && "hidden")}><ForgeOptions options={draft.options} cat={cat} onChange={(options) => patch({ options })} /></div>
         {draft.banned.length > 0 && tab !== "sheet" && (

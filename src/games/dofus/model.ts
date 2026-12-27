@@ -151,6 +151,13 @@ export function capitalCost(steps: [number, number][] | undefined, n: number): n
   return cost;
 }
 
+/** The most points that fit in a budget, at the same price steps. */
+export function pointsFor(steps: [number, number][], budget: number, cap = 999): number {
+  let n = 0;
+  while (n < cap && capitalCost(steps, n + 1) <= budget) n++;
+  return n;
+}
+
 const pick = (e: Effect, roll: Roll) => (roll === "max" ? e[2] : roll === "min" ? e[1] : Math.round((e[1] + e[2]) / 2));
 
 export type Computed = {
