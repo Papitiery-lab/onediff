@@ -2,6 +2,9 @@
 
 import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
+import { computeBuild } from "../model";
+import { useBuilds } from "./my-data";
+import { useCatalog } from "./use-catalog";
 import { hitRange, PROVISIONAL, type Attacker, type Element, type Range3, type Target } from "../poutch/damage";
 import { dist, inside, iso, key, reach, same, SIZE, type Cell, type Reach } from "../poutch/grid";
 import { NOT_SIMULATED, SACRIEUR, type PoutchSpell, type SpellId } from "../poutch/sacrieur";
@@ -24,8 +27,13 @@ export function PoutchUi() {
   const [walls, setWalls] = useState<Set<string>>(new Set());
   const [mode, setMode] = useState<Mode>("me");
   const [sel, setSel] = useState<SpellId>(SACRIEUR[0].id);
+  const [maxAp, setMaxAp] = useState(AP);
+  const [maxMp, setMaxMp] = useState(MP);
   const [ap, setAp] = useState(AP);
   const [mp, setMp] = useState(MP);
+  const cat = useCatalog();
+  const [builds] = useBuilds();
+  const [fromBuild, setFromBuild] = useState("");
   const [used, setUsed] = useState<Record<string, number>>({});
   const [log, setLog] = useState<Line[]>([]);
   const [hp, setHp] = useState({ max: 3000, taken: [0, 0] as [number, number] });
@@ -83,8 +91,24 @@ export function PoutchUi() {
     setLog([{ n, spell: spell.id, range: r }, ...log]);
   };
   const newTurn = () => {
-    setAp(AP);
-    setMp(MP);
+    setAp(maxAp);
+    setMp(maxMp);
+    setUsed({});
+  };
+  /** Fills the characteristics, AP and MP from one of the player's saved builds. */
+  const pickBuild = (id: string) => {
+    setFromBuild(id);
+    const b = builds.find((x) => x.id === id);
+    if (!b || !cat) return;
+    const c = computeBuild(b, cat.itemById, cat.setById, cat.classBySlug.get(b.cls));
+    const st = c.stats;
+    setStats({ agi: st.agi, power: st.power, dmg: st.dmg, dmgAir: st.dmgAir, spellPct: 0 });
+    const a = Math.min(12, st.ap);
+    const m = Math.min(6, st.mp);
+    setMaxAp(a);
+    setMaxMp(m);
+    setAp(a);
+    setMp(m);
     setUsed({});
   };
   const reset = () => {
@@ -195,6 +219,14 @@ export function PoutchUi() {
 
         <section className="space-y-2 rounded-xl border border-border bg-card p-3">
           <h2 className="text-sm font-semibold">{t("poutchMyStats")}</h2>
+          {builds.length > 0 && (
+            <label className="block text-xs text-muted-foreground">{t("poutchFromBuild")}
+              <select value={fromBuild} onChange={(e) => pickBuild(e.target.value)} className={FIELD}>
+                <option value="">{t("poutchByHand")}</option>
+                {builds.map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}
+              </select>
+            </label>
+          )}
           <div className="grid grid-cols-2 gap-2 text-xs text-muted-foreground">
             {(["agi", "power", "dmg", "dmgAir", "spellPct"] as const).map((k) => (
               <label key={k}>{t(`poutchStat_${k}`)}
