@@ -20,6 +20,34 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 export const NOTES: ReleaseNote[] = [
   {
     date: "2026-12-27",
+    title: b("Dofus : trouve ton objet, teste, compare", "Dofus: find your item, test it, compare"),
+    summary: b(
+      "Le constructeur montre tous les objets du niveau 1 à 200 et les filtre par niveau et par caractéristique. Deux builds se comparent côte à côte.",
+      "The builder shows every item from level 1 to 200 and filters them by level and stat. Two builds can be compared side by side.",
+    ),
+    groups: [
+      {
+        title: b("Dofus", "Dofus"),
+        items: [
+          b(
+            "Recherche d'équipement refaite : tranche de niveaux, type, caractéristiques primaires et secondaires à cumuler, tri par la statistique de ton choix.",
+            "New item search: level range, type, primary and secondary stats to combine, sorted by the stat you choose.",
+          ),
+          b("Les prysmaradites rejoignent le constructeur et l'encyclopédie.", "Prysmaradites join the builder and the encyclopedia."),
+          b(
+            "« Tester au Poutch » est juste sous ton personnage : tu arrives avec ton build, une attaque déjà choisie.",
+            "\"Test on the dummy\" sits right under your character: you arrive with your build and an attack already picked.",
+          ),
+          b(
+            "Nouvelle page « Comparer deux builds » : chaque statistique, la forgemagie exotique et les objets qui changent.",
+            "New \"Compare two builds\" page: every stat, exotic magecraft and the items that change.",
+          ),
+        ],
+      },
+    ],
+  },
+  {
+    date: "2026-12-27",
     title: b("Dofus : frappe avec ton arme au Poutch", "Dofus: strike with your weapon on the training dummy"),
     summary: b(
       "L'arme de ton build devient une attaque du Poutch, avec ses dégâts, son coût, sa portée et sa zone.",

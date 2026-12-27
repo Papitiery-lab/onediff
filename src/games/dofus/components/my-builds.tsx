@@ -93,6 +93,8 @@ export function MyBuilds() {
                     <Link href={`/dofus/constructeur?b=${b.id}`} className="btn-press inline-flex h-9 items-center bg-brand px-3 text-sm font-bold text-on-brand">
                       {t("open")}
                     </Link>
+                    <Link href={`/dofus/poutch?b=${b.id}`} className="inline-flex h-9 items-center rounded-lg border border-border px-3 text-sm hover:bg-muted">{t("poutchTest")}</Link>
+                    <Link href={`/dofus/comparer?a=${b.id}`} className="inline-flex h-9 items-center rounded-lg border border-border px-3 text-sm hover:bg-muted">{t("cmpDo")}</Link>
                     <CopyButton text={`${typeof window === "undefined" ? "" : origin()}/dofus/constructeur?partage=${encodeBuild(b)}`} label={t("share")} done={t("shareDone")} className="h-9 px-3 text-sm" />
                     <button type="button" onClick={() => copy(b)} className="h-9 rounded-lg border border-border px-3 text-sm hover:bg-muted">
                       {t("duplicate")}
