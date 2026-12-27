@@ -115,6 +115,22 @@ for (const b of breeds) {
 }
 const ids = [...breedOfSpell.keys()];
 const spells = [];
+// Base damage per spell rank, decoded from the effect lines (our own reading of DofusDB's raw data).
+// 96-100 = damage Water/Earth/Air/Fire/Neutral, 91-95 = life steal in the same order. Anything that scales on life, states
+// or other spells is NOT turned into a number: the spell is flagged "partial" instead.
+const DMG = { 96: ["w", "d"], 97: ["e", "d"], 98: ["a", "d"], 99: ["f", "d"], 100: ["n", "d"], 91: ["w", "s"], 92: ["e", "s"], 93: ["a", "s"], 94: ["f", "s"], 95: ["n", "s"] };
+const COMPLEX = new Set([89, 90, 1048, 1118, 2822, 792]);
+const damage = {};
+const readEffects = (list) => {
+  const out = [];
+  let complex = false;
+  for (const e of list ?? []) {
+    const d = DMG[e.actionId];
+    if (d) out.push([d[1], d[0], e.diceNum, e.diceSide > e.diceNum ? e.diceSide : e.diceNum, e.zoneDescr?.shape ?? 0, e.zoneDescr?.param1 ?? 0, e.zoneDescr?.param2 ?? 0, e.targetMask ?? "", e.duration ?? 0]);
+    else if (COMPLEX.has(e.actionId)) complex = true;
+  }
+  return { out, complex };
+};
 for (let k = 0; k < ids.length; k += 30) {
   const part = ids.slice(k, k + 30);
   const q = part.map((id) => `id%5B%24in%5D%5B%5D=${id}`).join("&");
@@ -131,6 +147,17 @@ for (let k = 0; k < ids.length; k += 30) {
     const ranks = lv.filter((l) => l.spellId === x.id).sort((a, b) => a.grade - b.grade);
     const top = ranks[ranks.length - 1];
     if (!top) continue;
+    {
+      let complex = false;
+      const byRank = ranks.map((l) => {
+        const n = readEffects(l.effects);
+        const c = readEffects(l.criticalEffect);
+        complex ||= n.complex || c.complex;
+        return [l.grade, l.apCost, n.out, c.out];
+      });
+      const any = byRank.some((r) => r[2].length);
+      damage[x.id] = { s: !any ? (complex ? "x" : "u") : complex ? "p" : "ok", r: byRank };
+    }
     spells.push({
       i: x.id, c: breedOfSpell.get(x.id), ...(variantOf.has(x.id) ? { v: variantOf.get(x.id) } : {}),
       n: x.name.fr, e: x.name.en, d: [strip(x.description?.fr), strip(x.description?.en)],
@@ -153,5 +180,6 @@ write("sets.json", sets);
 write("classes.json", classes);
 }
 write("spells.json", spells);
+write("spell-damage.json", damage);
 if (!onlySpells) write("meta.json", { version, statNames, typeNames, at: new Date().toISOString().slice(0, 10) });
 console.log({ version, items: items.length, sets: sets.length, classes: classes.length, spells: spells.length });

@@ -48,6 +48,7 @@ export const NOTES: ReleaseNote[] = [
           b("Objectifs obligatoires ou à maximiser, avec des modèles Mobile, Tank et Dégâts.", "Required or maximised goals, with Mobile, Tank and Damage templates."),
           b("Garde un objet d'une recherche à l'autre, ou bannis celui que tu ne veux pas.", "Keep an item from one search to the next, or ban the ones you don't want."),
           b("Nouvelle galerie de builds : des builds composés par 1DIFF, et les tiens si tu choisis de les publier (retrait possible à tout moment).", "New build gallery: builds composed by 1DIFF, and yours if you choose to publish them (withdraw any time)."),
+          b("Les fiches de classe montrent les dégâts de base de chaque sort, niveau par niveau ; un sort dont l'effet ne se lit pas le dit.", "Class pages show each spell's base damage, rank by rank; a spell whose effect cannot be read says so."),
           b("Ouvre un résultat dans le constructeur ou enregistre-le dans tes builds.", "Open a result in the builder or save it to your builds."),
         ],
       },
