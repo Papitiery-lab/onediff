@@ -10,8 +10,8 @@ import { SectionTitle } from "@/components/common/section-title";
 import { Link, useRouter } from "@/i18n/navigation";
 import { ClassChip, ClassPicker, SegmentedButtons } from "./ui";
 import { className as classLabel, itemName } from "../catalog-lite";
-import { PERCENT_KEYS, SLOT_IDS, STAT_GROUPS, emptyPoints, itemIcon, newBuild, type Build, type SlotId } from "../model";
-import { solve, type Objective, type PointsPlan, type SolvedBuild } from "../solver";
+import { PERCENT_KEYS, SLOT_IDS, STAT_GROUPS, itemIcon, newBuild, type Build, type SlotId } from "../model";
+import { distributePoints, solve, type Objective, type PointsPlan, type SolvedBuild } from "../solver";
 import { newId, useBuilds } from "./my-data";
 import { useCatalog } from "./use-catalog";
 
@@ -109,7 +109,7 @@ export function SolverUi() {
 
   if (!cat) return <p className="animate-pulse text-muted-foreground">{t("loading")}</p>;
   const sel = results?.[which];
-  const asBuild = (b: SolvedBuild): Build => ({ ...newBuild(newId()), name: t("solverBuildName"), cls: cfg.cls, level: cfg.level, roll: cfg.roll, scrolls: cfg.scrolls, slots: b.slots, points: emptyPoints(), source: "editor" });
+  const asBuild = (b: SolvedBuild): Build => ({ ...newBuild(newId()), name: t("solverBuildName"), cls: cfg.cls, level: cfg.level, roll: cfg.roll, scrolls: cfg.scrolls, slots: b.slots, points: distributePoints(cfg.level, cls, cfg.plan), source: "editor" });
   const slotsKey = (b: SolvedBuild) => JSON.stringify(b.slots);
   /** Saves the chosen result to "Mes builds" once (a second tap reuses it) and returns its id. */
   const saveSel = (): string => {

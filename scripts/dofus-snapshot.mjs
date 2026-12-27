@@ -2,6 +2,7 @@
 // Run: node scripts/dofus-snapshot.mjs   (a few MB downloaded; rerun after a Dofus patch).
 // Both are unofficial extractions of Ankama's game data: see the project note "dofus-pvp-etude" before opening the pages to the public.
 import { writeFileSync, mkdirSync } from "node:fs";
+import { decode, settle, sureBuffs, verdict, DMG, SCALING, LAUNCH } from "./dofus-spell-decode.mjs";
 
 const OUT = new URL("../src/games/dofus/data/", import.meta.url);
 const API = "https://api.dofusdu.de/dofus3/v1";
@@ -44,6 +45,8 @@ const items = [];
 for (const it of fr.items) {
   const slot = SLOT[it.type.name];
   if (!slot) continue;
+  // Items of the game masters ("(MJ)", "GM") and the prop set of the publisher ("Ankarton"): no player can own them.
+  if (/\bMJ\b|\bGM\b|Ankarton/.test(it.name)) continue;
   const e = enById.get(it.ankama_id);
   typeNames[it.type.id] = [it.type.name, e?.type.name ?? it.type.name];
   const f = [];
@@ -65,6 +68,16 @@ for (const it of fr.items) {
   void x;
   items.push(row);
 }
+// Items nobody can get. DofusDB says where each one comes from; the ones that are not sold, crafted, dropped or given are kept
+// but flagged (La Forge never proposes them), and the level 1 ones are the game masters' own gear: removed.
+for (let k = 0; k < items.length; k += 50) {
+  const page = await get(`https://api.beta.dofusdb.fr/items?%24limit=50&${items.slice(k, k + 50).map((i) => `id%5B%24in%5D%5B%5D=${i.i}`).join("&")}`);
+  for (const d of page.data) {
+    const known = d.isSaleable || d.hasRecipe || [d.dropMonsterIds, d.dropTemporisMonsterIds, d.questsThatReward, d.achievementsThatReward].some((l) => l?.length);
+    if (!known) items.find((i) => i.i === d.id).u = 1;
+  }
+}
+for (let k = items.length - 1; k >= 0; k--) if (items[k].u && items[k].l === 1) items.splice(k, 1);
 items.sort((a, b) => b.l - a.l || a.n.localeCompare(b.n, "fr"));
 
 const enSet = new Map(setsEn.sets.map((s) => [s.ankama_id, s]));
@@ -113,31 +126,76 @@ for (const b of breeds) {
     for (const id of r.spellIds) if (id !== base && base != null) { variantOf.set(id, base); breedOfSpell.set(id, b.id); }
   }
 }
-const ids = [...breedOfSpell.keys()];
+// The spells every class shares (Flamèche/Flamiche, Cawotte, Arakne...): DofusDB files them as spell pairs of "class" 19.
+const COMMON = [];
+for (const r of (await get("https://api.beta.dofusdb.fr/spell-variants?breedId=19&%24limit=50")).data) {
+  if (r.spellIds.length !== 2) continue; // the seasonal row is not a spell choice
+  COMMON.push(...r.spellIds);
+  variantOf.set(r.spellIds[1], r.spellIds[0]);
+}
+const ids = [...breedOfSpell.keys(), ...COMMON];
 const spells = [];
+const damage = {};
+const ranksOf = new Map(); // spell id -> raw ranks (class spells, common spells, and the sub-spells they cast)
+/** All ranks of these spells. The API serves 50 rows at most whatever $limit says: page through them, in a stable order. */
+async function levels(part) {
+  const url = `https://api.beta.dofusdb.fr/spell-levels?${part.map((id) => `spellId%5B%24in%5D%5B%5D=${id}`).join("&")}&%24limit=50&%24sort%5Bid%5D=1`;
+  const out = [];
+  for (;;) {
+    const page = await get(`${url}&%24skip=${out.length}`);
+    out.push(...page.data);
+    if (!page.data.length || out.length >= page.total) return out;
+  }
+}
 for (let k = 0; k < ids.length; k += 30) {
   const part = ids.slice(k, k + 30);
   const q = part.map((id) => `id%5B%24in%5D%5B%5D=${id}`).join("&");
   const sp = (await get(`https://api.beta.dofusdb.fr/spells?${q}&%24limit=50`)).data;
-  // The API serves 50 rows at most whatever $limit says (a bigger limit is silently cut): page through them all, or spells lose their ranks and drop out.
-  const lvUrl = `https://api.beta.dofusdb.fr/spell-levels?${part.map((id) => `spellId%5B%24in%5D%5B%5D=${id}`).join("&")}&%24limit=50`;
-  const lv = [];
-  for (;;) {
-    const page = await get(`${lvUrl}&%24skip=${lv.length}`);
-    lv.push(...page.data);
-    if (!page.data.length || lv.length >= page.total) break;
-  }
+  const lv = await levels(part);
   for (const x of sp) {
     const ranks = lv.filter((l) => l.spellId === x.id).sort((a, b) => a.grade - b.grade);
     const top = ranks[ranks.length - 1];
     if (!top) continue;
+    ranksOf.set(x.id, ranks);
     spells.push({
-      i: x.id, c: breedOfSpell.get(x.id), ...(variantOf.has(x.id) ? { v: variantOf.get(x.id) } : {}),
+      i: x.id, c: breedOfSpell.get(x.id) ?? 0, ...(variantOf.has(x.id) ? { v: variantOf.get(x.id) } : {}),
       n: x.name.fr, e: x.name.en, d: [strip(x.description?.fr), strip(x.description?.en)],
       img: x.img, ap: top.apCost, r: [top.minRange, top.range], cr: top.criticalHitProbability,
       lvl: ranks[0].minPlayerLevel, pt: top.maxCastPerTurn, cd: top.minCastInterval, line: !!top.castInLine, los: !!top.castTestLos,
     });
   }
+}
+// Sub-spells (traps, glyphs, chained spells), so that a spell whose damage hides there is never called "no damage".
+let todo = [...ranksOf.keys()];
+while (todo.length) {
+  const next = new Set();
+  for (const id of todo) for (const l of ranksOf.get(id)) for (const e of l.effects) if (LAUNCH.has(e.actionId ?? e.effectId) && e.diceNum && !ranksOf.has(e.diceNum)) next.add(e.diceNum);
+  todo = [...next];
+  for (const id of todo) ranksOf.set(id, []);
+  for (let k = 0; k < todo.length; k += 30) for (const l of await levels(todo.slice(k, k + 30))) ranksOf.get(l.spellId)?.push(l);
+}
+const subDamage = (id, seen = new Set()) => {
+  if (seen.has(id)) return false;
+  seen.add(id);
+  return (ranksOf.get(id) ?? []).some((l) => l.effects.some((e) => { const a = e.actionId ?? e.effectId; return DMG[a] || SCALING.has(a) || (LAUNCH.has(a) && subDamage(e.diceNum, seen)); }));
+};
+for (const x of spells) {
+  const ranks = ranksOf.get(x.i);
+  const top = ranks.at(-1);
+  const text = (x.d[0] ?? "").replace(/\{\{[^}]*::([^}]*)\}\}/g, "$1");
+  const crit = settle(ranks.map((l) => decode(l.criticalEffect, subDamage)), text);
+  const read = settle(ranks.map((l, i) => ({ g: l.grade, ap: l.apCost, ...decode(l.effects, subDamage), c: crit[i] })), text);
+  const s = verdict(read, text);
+  const unsure = read.some((r) => sureBuffs(r.buffs, text) === null);
+  const shown = s !== "x" && s !== "u";
+  damage[x.i] = {
+    s,
+    ...(unsure ? { bu: 1 } : {}), // has bonuses that depend on something: not stated
+    ...(top.rangeCanBeBoosted ? { rb: 1 } : {}), ...(top.needFreeCell ? { fc: 1 } : {}),
+    ...(top.maxCastPerTarget > 0 ? { pg: top.maxCastPerTarget } : {}), ...(top.maxStack > 0 ? { ms: top.maxStack } : {}), ...(top.initialCooldown > 0 ? { ic: top.initialCooldown } : {}),
+    // [rank, AP, hits (or the random alternatives when s = "r"), the same on a critical hit, bonuses on the caster]
+    r: read.map((r) => [r.g, r.ap, shown ? (s === "r" ? r.random : r.hits) : [], shown ? (s === "r" ? r.c.random : r.c.hits) : [], unsure ? [] : r.buffs]),
+  };
 }
 // Per class: the slots in level order, each base spell followed by its variant.
 const slotKey = (x) => x.v ?? x.i;
@@ -152,6 +210,8 @@ write("items.json", items);
 write("sets.json", sets);
 write("classes.json", classes);
 }
-write("spells.json", spells);
+write("spells.json", spells.filter((x) => x.c !== 0));
+write("common-spells.json", spells.filter((x) => x.c === 0));
+write("spell-damage.json", damage);
 if (!onlySpells) write("meta.json", { version, statNames, typeNames, at: new Date().toISOString().slice(0, 10) });
 console.log({ version, items: items.length, sets: sets.length, classes: classes.length, spells: spells.length });
