@@ -7363,6 +7363,13 @@
     "poutchSpell_berserk": "Berserk",
     "poutchSpell_couronne": "Couronne d'Épines",
     "poutchSpell_epee": "Épée Vorace",
-    "poutchSpell_sacrifice": "Sacrifice"
+    "poutchSpell_sacrifice": "Sacrifice",
+    "tip_stuff": "Stuff",
+    "tip_plan": "Plan de jeu",
+    "tip_matchup": "Matchups",
+    "tip_mistake": "Erreurs à éviter",
+    "tipSource": "Vu chez",
+    "classVideos": "Vidéos de cette classe",
+    "classAllVideos": "Toutes les vidéos de la classe"
   }
 }

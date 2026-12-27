@@ -7363,6 +7363,13 @@
     "poutchSpell_berserk": "Berserk",
     "poutchSpell_couronne": "Crown of Thorns",
     "poutchSpell_epee": "Voracious Sword",
-    "poutchSpell_sacrifice": "Sacrifice"
+    "poutchSpell_sacrifice": "Sacrifice",
+    "tip_stuff": "Gear",
+    "tip_plan": "Game plan",
+    "tip_matchup": "Matchups",
+    "tip_mistake": "Mistakes to avoid",
+    "tipSource": "Seen at",
+    "classVideos": "Videos of this class",
+    "classAllVideos": "All videos of this class"
   }
 }
