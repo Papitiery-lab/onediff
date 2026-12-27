@@ -28,7 +28,7 @@ export default async function DofusHome() {
     <div className="space-y-8">
       <GameHero game="/dofus" title={t("title")} lead={t("intro")}>
         <div className="flex flex-col items-stretch justify-center gap-3 sm:flex-row">
-          <Link href="/dofus/constructeur" className="btn-press inline-flex h-12 items-center justify-center bg-brand px-6 font-bold text-on-brand">
+          <Link href="/dofus/la-forge" className="btn-press inline-flex h-12 items-center justify-center bg-brand px-6 font-bold text-on-brand">
             {t("startBuilder")}
           </Link>
           <Link href="/dofus/suivi" className="inline-flex h-12 items-center justify-center rounded-lg border border-border px-6 font-semibold hover:border-info/60">

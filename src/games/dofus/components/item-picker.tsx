@@ -3,11 +3,11 @@
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { useTranslations } from "next-intl";
-import { ChevronDown, Search, X } from "lucide-react";
+import { ChevronDown, Search, SlidersHorizontal, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { itemName, typeLabel, type Catalog } from "../catalog-lite";
 import { LEVEL_BANDS, PRIMARY, SECONDARY, noFilters, searchItems, type ItemFilters } from "../item-search";
-import { STAT_BY_ID, fitsSlot, itemIcon, type Item, type SlotId } from "../model";
+import { EXO_KEYS, STAT_BY_ID, canExo, fitsSlot, itemIcon, type Exo, type Item, type SlotId } from "../model";
 import { EffectList, StatIcon } from "./stat-icon";
 
 type Lang = "fr" | "en";
@@ -18,6 +18,29 @@ export function KeyLines({ it, cat, lang, wanted = [] }: { it: Item; cat: Catalo
   const rank = (id: number) => { const n = order.indexOf(STAT_BY_ID[id] ?? ""); return n < 0 ? 99 : n; };
   const first = it.f.filter((e) => e[0] !== 98 && (e[1] !== 0 || e[2] !== 0)).sort((a, b) => rank(a[0]) - rank(b[0])).slice(0, Math.max(4, wanted.length + 2));
   return <EffectList inline meta={cat.meta} effects={first} lang={lang} />;
+}
+
+/** The exotic bonus of a worn item: one of AP, MP or range, or none. Nothing for an item magecraft does not touch. */
+export function ExoPicker({ item, value, onChange }: { item: Item; value?: Exo; onChange: (e: Exo | null) => void }) {
+  const t = useTranslations("Dofus");
+  if (!EXO_KEYS.some((k) => canExo(item, k))) return null;
+  return (
+    <div className="space-y-1.5">
+      <p className="text-sm font-medium">{t("exoTitle")}</p>
+      <div role="group" aria-label={t("exoTitle")} className="flex flex-wrap gap-2">
+        {EXO_KEYS.map((k) => {
+          const own = !canExo(item, k);
+          const on = value === k && !own;
+          return (
+            <button key={k} type="button" aria-pressed={on} disabled={own} title={own ? t("exoOwn") : undefined} onClick={() => onChange(on ? null : k)} className={cn("inline-flex h-10 min-w-16 items-center justify-center gap-1.5 rounded-lg border px-3 text-sm font-semibold disabled:opacity-40", on ? "border-brand bg-brand/20 ring-1 ring-brand" : "border-border hover:border-brand/60")}>
+              <StatIcon k={k} className="size-5" /> +1 {t(`stat.${k}` as "stat.ap")}
+            </button>
+          );
+        })}
+      </div>
+      <p className="text-xs text-muted-foreground">{t("exoHint")}</p>
+    </div>
+  );
 }
 
 const STEP = 40;
@@ -48,20 +71,26 @@ function LevelInput({ value, label, onChange }: { value: number; label: string; 
   );
 }
 
-/** Choosing an item for a place: the whole screen on a phone, a panel under the character on a computer. The filters stay from one place to the next. */
-export function ItemPicker({ cat, slot, title, level, lang, filters, onFilters, onPick, onClose, children }: {
-  cat: Catalog; slot: SlotId; title: string; level: number; lang: Lang; filters: ItemFilters; onFilters: (f: ItemFilters) => void; onPick: (id: number) => void; onClose: () => void; children?: ReactNode;
+/** Choosing an item for a place, or for any place when `slot` is null: the whole screen on a phone, a panel under the character on a computer. The filters stay from one place to the next. */
+export function ItemPicker({ cat, slot, title, level, maxLevel = level, lang, filters, onFilters, onPick, onClose, children }: {
+  cat: Catalog; slot: SlotId | null; title: string; level: number; /** Highest level listed at first, when it is not the character's. */ maxLevel?: number; lang: Lang; filters: ItemFilters; onFilters: (f: ItemFilters) => void; onPick: (id: number) => void; onClose: () => void; children?: ReactNode;
 }) {
   const t = useTranslations("Dofus");
   const [more, setMore] = useState(false);
+  // While a name is typed the filters fold, so the items found stay above the phone's keyboard.
+  const [unfold, setUnfold] = useState(false);
+  const folded = filters.q !== "" && !unfold;
   const [shown, setShown] = useState(STEP);
   const box = useRef<HTMLDivElement>(null);
   const end = useRef<HTMLDivElement>(null);
   const label = (k: string) => t(`stat.${k}` as "stat.ap");
   const set = (p: Partial<ItemFilters>) => { onFilters({ ...filters, ...p }); setShown(STEP); };
-  const types = useMemo(() => [...new Set(cat.items.filter((i) => fitsSlot(i, slot)).map((i) => i.t))].sort((a, b) => typeLabel(cat.meta, a, lang).localeCompare(typeLabel(cat.meta, b, lang))), [cat, slot, lang]);
+  const types = useMemo(() => [...new Set(cat.items.filter((i) => !slot || fitsSlot(i, slot)).map((i) => i.t))].sort((a, b) => typeLabel(cat.meta, a, lang).localeCompare(typeLabel(cat.meta, b, lang))), [cat, slot, lang]);
   const type = filters.type !== null && types.includes(filters.type) ? filters.type : null;
-  const list = useMemo(() => searchItems(cat.items, slot, { ...filters, type }), [cat, slot, filters, type]);
+  const typeName = useMemo(() => (x: number) => `${typeLabel(cat.meta, x, "fr")} ${typeLabel(cat.meta, x, "en")}`, [cat]);
+  const list = useMemo(() => searchItems(cat.items, slot, { ...filters, type }, typeName), [cat, slot, filters, type, typeName]);
+  // Nothing found by name inside the filters: say so when the item exists outside them (often a level above the character's).
+  const outside = useMemo(() => (list.length === 0 && filters.q ? searchItems(cat.items, slot, { ...noFilters(), q: filters.q }, typeName).length : 0), [cat, slot, filters.q, list.length, typeName]);
   const toggle = (k: string) => {
     const on = filters.stats.includes(k);
     const stats = on ? filters.stats.filter((s) => s !== k) : [...filters.stats, k];
@@ -69,7 +98,7 @@ export function ItemPicker({ cat, slot, title, level, lang, filters, onFilters, 
     set({ stats, sort: on ? (filters.sort === k ? (stats.at(-1) ?? "level") : filters.sort) : k });
   };
   const secondary = filters.stats.filter((k) => !PRIMARY.includes(k));
-  const touched = filters.q !== "" || filters.min !== 1 || filters.max !== level || filters.stats.length > 0 || type !== null;
+  const touched = filters.q !== "" || filters.min !== 1 || filters.max !== maxLevel || filters.stats.length > 0 || type !== null;
   const phone = useSyncExternalStore(watchPhone, () => window.matchMedia(PHONE).matches, () => false);
 
   useEffect(() => {
@@ -105,6 +134,9 @@ export function ItemPicker({ cat, slot, title, level, lang, filters, onFilters, 
           <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden />
           <input type="search" value={filters.q} onChange={(e) => set({ q: e.target.value })} placeholder={t("searchItem")} aria-label={t("searchItem")} className="h-11 w-full rounded-lg border border-border bg-background pr-3 pl-9 text-base" />
         </div>
+        {folded ? (
+          <button type="button" aria-expanded={false} onClick={() => setUnfold(true)} className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-border px-3 text-sm"><SlidersHorizontal className="size-4" aria-hidden /> {t("pickFilters")}</button>
+        ) : (<>
         <div role="group" aria-label={t("levelFilter")} className="space-y-1.5">
           <div className="flex items-center gap-2 text-sm">
             <span className="mr-auto font-medium">{t("levelFilter")}</span>
@@ -115,7 +147,7 @@ export function ItemPicker({ cat, slot, title, level, lang, filters, onFilters, 
           <div className="grid grid-cols-5 gap-1.5">
             {LEVEL_BANDS.map(([a, b]) => {
               const on = filters.min === a && filters.max === b;
-              return <button key={a} type="button" aria-pressed={on} onClick={() => set(on ? { min: 1, max: level } : { min: a, max: b })} className={cn(chip(on), "justify-center px-0 tabular-nums")}>{a === b ? a : `${a}-${b}`}</button>;
+              return <button key={a} type="button" aria-pressed={on} onClick={() => set(on ? { min: 1, max: maxLevel } : { min: a, max: b })} className={cn(chip(on), "justify-center px-0 tabular-nums")}>{a === b ? a : `${a}-${b}`}</button>;
             })}
           </div>
         </div>
@@ -153,9 +185,10 @@ export function ItemPicker({ cat, slot, title, level, lang, filters, onFilters, 
             </div>
           )}
         </div>
+        </>)}
         <div className="flex flex-wrap items-center gap-2 border-t border-border pt-3">
           <p className="mr-auto text-sm font-semibold tabular-nums" aria-live="polite">{t("encCount", { n: list.length })}</p>
-          {touched && <button type="button" onClick={() => { onFilters(noFilters(level)); setShown(STEP); }} className="h-9 px-2 text-sm underline">{t("pickClear")}</button>}
+          {touched && <button type="button" onClick={() => { onFilters(noFilters(maxLevel)); setShown(STEP); }} className="h-9 px-2 text-sm underline">{t("pickClear")}</button>}
           <label className="flex items-center gap-1.5 text-sm">
             <span className="text-muted-foreground">{t("pickSort")}</span>
             <select value={filters.sort} onChange={(e) => set({ sort: e.target.value })} className="h-9 max-w-36 rounded-lg border border-border bg-background px-2 text-sm">
@@ -183,7 +216,9 @@ export function ItemPicker({ cat, slot, title, level, lang, filters, onFilters, 
             </li>
           ))}
         </ul>
-        {list.length === 0 && <p className="text-sm text-muted-foreground">{t("pickNone")}</p>}
+        {list.length === 0 && (outside > 0 ? (
+          <button type="button" onClick={() => set({ ...noFilters(), q: filters.q })} className="min-h-11 w-full rounded-lg border border-brand/60 px-3 py-2 text-sm font-semibold">{t("pickOutside", { n: outside })}</button>
+        ) : <p className="text-sm text-muted-foreground">{t("pickNone")}</p>)}
         {shown < list.length && <div ref={end} className="h-8" />}
       </div>
     </div>

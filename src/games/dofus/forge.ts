@@ -1,0 +1,101 @@
+/** La Forge, the single screen where a build is made: what it remembers and the rules behind its buttons. Pure, so the tests use the same code. */
+import { addLock } from "./locks";
+import { FULL_MAGE, pointWeight, type MageOptions } from "./mage";
+import { cleanExo, newBuild, SLOT_IDS, STAT_BY_ID, STAT_GROUPS, withExo, type Build, type ClassInfo, type Item, type SlotId } from "./model";
+import type { PassiveOptions } from "./passives";
+import { distributePoints, type Objective, type PointsPlan, type SolvedBuild } from "./solver";
+
+export const EFFORT = { fast: [80, 60], normal: [150, 120], deep: [300, 200] } as const;
+export type Effort = keyof typeof EFFORT;
+export type Options = { mage: MageOptions; passives: PassiveOptions };
+export type Draft = {
+  build: Build;
+  /** Places the search must not touch. */
+  kept: SlotId[];
+  /** How points are spent by themselves; null when the player typed them. */
+  plan: PointsPlan | null;
+  /** For a stat to raise, `weight` is its importance, from 1 to 3. */
+  objectives: Objective[];
+  options: Options;
+  banned: number[];
+  effort: Effort;
+};
+
+export const STAT_CHOICES = ["surv", ...STAT_GROUPS.flatMap((g) => g.keys)];
+export const goal = (stat: string, value: number, strict = true): Objective => ({ stat, mode: "atLeast", value, weight: 1, strict });
+export const raise = (stat: string, weight: number): Objective => ({ stat, mode: "maximize", value: 0, weight, strict: false });
+const EL_DMG = { str: "dmgEarth", int: "dmgFire", cha: "dmgWater", agi: "dmgAir" } as const;
+export const PRESETS = ["mobile", "tank", "damage", "element"] as const;
+/** Starting points for the usual PvP goals: a player edits them. */
+export function preset(id: (typeof PRESETS)[number], el: PointsPlan["element"]): Objective[] {
+  if (id === "mobile") return [goal("ap", 11), goal("mp", 6), raise("surv", 2), raise(el, 1)];
+  if (id === "tank") return [goal("ap", 10), goal("mp", 5), raise("surv", 3)];
+  if (id === "damage") return [goal("ap", 11), goal("mp", 5), raise("power", 3), raise("dmg", 3), raise("crit", 1)];
+  return [goal("ap", 11), goal("mp", 5), raise(el, 2), raise(EL_DMG[el], 3), raise("surv", 1)];
+}
+export const DEFAULT_OPTIONS: Options = { mage: FULL_MAGE, passives: { dofus: true, legendary: false, stacks: {} } };
+export const freshDraft = (id: string): Draft => ({ build: { ...newBuild(id), name: "" }, kept: [], plan: { element: "int", vit: 100 }, objectives: preset("mobile", "int"), options: DEFAULT_OPTIONS, banned: [], effort: "normal" });
+
+/** One point of a stat against another: without it, "+1 AP" would weigh as much as "+1 Vitality". */
+const ID_OF = Object.fromEntries(Object.entries(STAT_BY_ID).map(([id, k]) => [k, Number(id)]));
+const scale = (stat: string) => (stat === "surv" ? 0.2 : stat === "finalDmg" ? 15 : pointWeight(ID_OF[stat] ?? 0));
+export const weighed = (list: Objective[]): Objective[] => list.map((o) => ({ ...o, weight: o.weight * scale(o.stat) }));
+
+export const pointsOf = (d: Pick<Draft, "build" | "plan">, cls?: ClassInfo) => (d.plan ? distributePoints(d.build.level, cls, d.plan) : d.build.points);
+/** The plan that gives exactly the points of a saved build, or null: they were typed by hand. */
+export function planOf(b: Build, cls?: ClassInfo): PointsPlan | null {
+  const element = (["int", "str", "cha", "agi"] as const).reduce((a, k) => ((b.points[k] || 0) > (b.points[a] || 0) ? k : a));
+  const plan = { element, vit: b.points.vit || 0 };
+  const p = distributePoints(b.level, cls, plan);
+  return (Object.keys(p) as (keyof typeof p)[]).every((k) => p[k] === (b.points[k] || 0)) ? plan : null;
+}
+
+const without = <T,>(m: Partial<Record<SlotId, T>> | undefined, s: SlotId) => (m ? (Object.fromEntries(Object.entries(m).filter(([k]) => k !== s)) as Partial<Record<SlotId, T>>) : m);
+const strip = (b: Build, s: SlotId): Build => ({ ...b, slots: without(b.slots, s) ?? {}, exo: withExo(b.exo, s, null), rune: without(b.rune, s), draco: without(b.draco, s) });
+
+/** Puts an item on its place, kept. With no place named it goes to a free one, or over a piece that was only proposed. Null when every place it fits is kept. */
+export function place(d: Draft, item: Item, at?: SlotId): Draft | null {
+  const worn = Object.fromEntries(Object.entries(d.build.slots).filter(([, id]) => id != null)) as Draft["build"]["slots"];
+  const mine = Object.fromEntries(d.kept.filter((s) => worn[s] != null).map((s) => [s, worn[s]])) as Draft["build"]["slots"];
+  const already = SLOT_IDS.find((s) => worn[s] === item.i);
+  const r = already && !at ? { slot: already } : (addLock(worn, item, at) ?? addLock(mine, item, at));
+  if (!r) return null;
+  const { slot } = r;
+  let build = d.build;
+  if (already && already !== slot) build = strip(build, already);
+  if (worn[slot] !== item.i) build = strip(build, slot);
+  if (slot === "pet") build = strip(build, "mount");
+  if (slot === "mount") build = strip(build, "pet");
+  build = { ...build, slots: { ...build.slots, [slot]: item.i } };
+  return { ...d, build, kept: [...new Set([...d.kept, slot])].filter((s) => build.slots[s] != null), banned: d.banned.filter((x) => x !== item.i) };
+}
+export const remove = (d: Draft, s: SlotId): Draft => ({ ...d, build: strip(d.build, s), kept: d.kept.filter((x) => x !== s) });
+/** Keeps a piece, or lets the search change it. */
+export const toggleKeep = (d: Draft, s: SlotId): Draft => ({ ...d, kept: d.kept.includes(s) ? d.kept.filter((x) => x !== s) : [...d.kept, s] });
+
+export const wear = (b: Build, r: SolvedBuild): Build => ({ ...b, slots: r.slots, exo: r.exo, rune: r.rune, draco: r.draco });
+const same = (a: Build["slots"], b: Build["slots"]) => SLOT_IDS.every((s) => (a[s] ?? null) === (b[s] ?? null));
+/** The proposals that still hold every kept piece, and which of them is worn (-1: none, the player changed something). */
+export function browse(results: SolvedBuild[], d: Pick<Draft, "build" | "kept">): { list: SolvedBuild[]; at: number } {
+  const list = results.filter((r) => d.kept.every((s) => r.slots[s] === d.build.slots[s]));
+  return { list, at: list.findIndex((r) => same(r.slots, d.build.slots)) };
+}
+
+/** A draft read back from the browser: a field from an older version falls back to its default. */
+export function readDraft(raw: string | null, id: string): Draft | null {
+  if (!raw) return null;
+  try {
+    const p = JSON.parse(raw) as Partial<Draft>;
+    if (!p.build || typeof p.build.slots !== "object") return null;
+    const d = freshDraft(id);
+    const o = p.options;
+    return {
+      ...d, ...p, build: { ...d.build, ...p.build, exo: cleanExo(p.build.exo) },
+      kept: (p.kept ?? []).filter((s) => p.build!.slots[s] != null),
+      objectives: Array.isArray(p.objectives) ? p.objectives.filter((x) => STAT_CHOICES.includes(x.stat)) : d.objectives,
+      options: { mage: { ...d.options.mage, ...o?.mage, exo: { ...d.options.mage.exo, ...o?.mage?.exo } }, passives: { ...d.options.passives, ...o?.passives } },
+    };
+  } catch {
+    return null;
+  }
+}

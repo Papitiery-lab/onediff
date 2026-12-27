@@ -25,9 +25,10 @@ describe("item search", () => {
     expect(l.every((i) => bestRoll(i, "str") > 0 && bestRoll(i, "crit") > 0)).toBe(true);
     expect(l.map((i) => bestRoll(i, "crit"))).toEqual(l.map((i) => bestRoll(i, "crit")).sort((a, b) => b - a));
   });
+  // finalDmg only comes from passives: no item carries it, so there is nothing to filter on.
   it("offers each stat once, as a primary or a secondary one", () => {
     const all = [...PRIMARY, ...SECONDARY.flatMap((g) => g.keys)];
-    expect([...all].sort()).toEqual([...new Set(STAT_KEYS)].sort());
+    expect([...all].sort()).toEqual([...new Set(STAT_KEYS)].filter((k) => k !== "finalDmg").sort());
   });
   it("warns when two prysmaradites are worn", () => {
     const [a, b] = ITEMS.filter((i) => i.k === "prysma").map((i) => i.i);

@@ -69,14 +69,14 @@ export function HomeLive({ classes }: { classes: ClassOpt[] }) {
         {!bReady ? (
           <div className="h-48 animate-pulse rounded-xl bg-card" />
         ) : builds.length === 0 ? (
-          <Link href="/dofus/constructeur" className="block rounded-xl border border-dashed border-border p-5 text-sm text-muted-foreground hover:border-brand/60">{t("homeNoBuilds")}</Link>
+          <Link href="/dofus/la-forge" className="block rounded-xl border border-dashed border-border p-5 text-sm text-muted-foreground hover:border-brand/60">{t("homeNoBuilds")}</Link>
         ) : (
           <ul className="space-y-2">
             {builds.slice(0, 3).map((b) => {
               const c = by.get(b.cls);
               return (
                 <li key={b.id}>
-                  <Link href={`/dofus/constructeur?b=${b.id}`} className="flex items-center gap-3 rounded-xl border border-border bg-card p-3 hover:border-brand/60">
+                  <Link href={`/dofus/la-forge?b=${b.id}`} className="flex items-center gap-3 rounded-xl border border-border bg-card p-3 hover:border-brand/60">
                     {c ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={c.img} alt="" width={44} height={44} loading="lazy" className="size-11 shrink-0 rounded-lg bg-muted object-contain" />
