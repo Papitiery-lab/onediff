@@ -7628,6 +7628,7 @@
     "poutchMove_throw": "Jette la cible portée sur la case visée",
     "poutchMoveWhen_near": "au contact de la cible",
     "poutchMoveWhen_far": "à distance de la cible",
+    "poutchCritMinus": "Ce stuff enlève {n} dommages critiques : ses coups critiques peuvent faire moins qu'un coup normal.",
     "poutchPushNote": "Contre un obstacle ou le bord, les cases restantes font des dommages de poussée. En diagonale, la distance est comptée par moitié. Formule provisoire, à vérifier en jeu.",
     "poutchOtherMoves": "Ce sort a aussi un déplacement lié à un état, à une invocation, au hasard ou à un autre tour : il n'est pas joué ici.",
     "poutchHiddenDamage": "Ce sort fait aussi des dégâts que nos données ne chiffrent pas : ils ne sont pas comptés.",

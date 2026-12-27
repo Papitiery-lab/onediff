@@ -7628,6 +7628,7 @@
     "poutchMove_throw": "Throws the carried target onto the chosen cell",
     "poutchMoveWhen_near": "next to the target",
     "poutchMoveWhen_far": "away from the target",
+    "poutchCritMinus": "This gear takes away {n} critical damage: its critical hits can deal less than a normal one.",
     "poutchPushNote": "Against an obstacle or the edge, the cells left deal pushback damage. Diagonally, the distance counts for half. Provisional formula, still to be checked in the game.",
     "poutchOtherMoves": "This spell also has a movement tied to a state, a summon, chance or another turn: it is not played here.",
     "poutchHiddenDamage": "This spell also deals damage our data does not quantify: it is not counted.",

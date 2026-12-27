@@ -20,6 +20,29 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 export const NOTES: ReleaseNote[] = [
   {
     date: "2026-12-27",
+    title: b("Dofus : le Poutch bouge", "Dofus: the Poutch moves"),
+    summary: b(
+      "Pousse, attire, échange de place, saute ou porte le Poutch, et lance tes boosts avant de frapper.",
+      "Push, pull, swap places, jump or carry the Poutch, and cast your boosts before you strike.",
+    ),
+    groups: [
+      {
+        title: b("Dofus", "Dofus"),
+        items: [
+          b(
+            "La case d'arrivée s'affiche avant de lancer. Contre un obstacle ou le bord, la poussée fait des dommages, encore provisoires.",
+            "The landing cell shows before you cast. Against an obstacle or the edge, a push deals damage, still provisional.",
+          ),
+          b(
+            "Les sorts se rangent en attaques, boosts et déplacements. Les boosts restent affichés avec leur durée.",
+            "Spells are sorted into attacks, boosts and moves. Boosts stay on screen with their duration.",
+          ),
+        ],
+      },
+    ],
+  },
+  {
+    date: "2026-12-27",
     title: b("Dofus : La Forge, un seul écran pour créer ton stuff", "Dofus: The Forge, one screen to make your gear"),
     summary: b(
       "Le constructeur et La Forge ne font plus qu'un. Pose les objets que tu veux, donne tes objectifs, et La Forge complète le reste autour.",

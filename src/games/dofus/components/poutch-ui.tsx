@@ -227,7 +227,7 @@ export function PoutchUi() {
     const shifted = swapped || moved.dummy > 0 || moved.me > 0 || moved.held !== null;
     show({
       from: me, to: range || push ? dummy : shifted ? end.me : aim, color: color ?? (range || push ? "#a7a196" : gave.length ? "#16a34a" : "#6b7280"), hit: !!range || push > 0, melee,
-      text: range ? (edge ? `−${range.max + push} max` : `≈ −${range.avg + push}`) : push ? `≈ −${push}` : gave.length ? buffText(gave[0]) : shifted ? null : t("poutchNoTarget"),
+      text: range ? (edge ? `−${range.max + push} max` : `≈ −${range.avg + push}`) : push ? `≈ −${push}` : shifted ? null : gave.length ? buffText(gave[0]) : t("poutchNoTarget"),
       ...(range && !edge && range.min !== range.max ? { sub: fmt({ min: range.min + push, max: range.max + push }) } : {}),
     });
     setMe(end.me);
@@ -557,6 +557,7 @@ export function PoutchUi() {
                 </ul>
               )}
               {spell.moves.some((m) => m.kind === "push") && <p className="text-xs text-muted-foreground">{t("poutchPushNote")}</p>}
+              {previewCrit && atk.critDamage < 0 && <p className="text-xs text-muted-foreground">{t("poutchCritMinus", { n: Math.abs(atk.critDamage) })}</p>}
               {spell.otherMoves && <p className="text-xs text-muted-foreground">{t("poutchOtherMoves")}</p>}
               {spell.hiddenDamage && isUsable(spell) && <p className="text-xs text-muted-foreground">{t("poutchHiddenDamage")}</p>}
               {spell.status === "partial" && <p className="text-xs text-muted-foreground">{t("poutchPartial")}</p>}
