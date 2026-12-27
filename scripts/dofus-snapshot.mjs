@@ -103,7 +103,14 @@ for (let k = 0; k < ids.length; k += 30) {
   const part = ids.slice(k, k + 30);
   const q = part.map((id) => `id%5B%24in%5D%5B%5D=${id}`).join("&");
   const sp = (await get(`https://api.beta.dofusdb.fr/spells?${q}&%24limit=50`)).data;
-  const lv = (await get(`https://api.beta.dofusdb.fr/spell-levels?${part.map((id) => `spellId%5B%24in%5D%5B%5D=${id}`).join("&")}&%24limit=200`)).data;
+  // The API serves 50 rows at most whatever $limit says (a bigger limit is silently cut): page through them all, or spells lose their ranks and drop out.
+  const lvUrl = `https://api.beta.dofusdb.fr/spell-levels?${part.map((id) => `spellId%5B%24in%5D%5B%5D=${id}`).join("&")}&%24limit=50`;
+  const lv = [];
+  for (;;) {
+    const page = await get(`${lvUrl}&%24skip=${lv.length}`);
+    lv.push(...page.data);
+    if (!page.data.length || lv.length >= page.total) break;
+  }
   for (const x of sp) {
     const ranks = lv.filter((l) => l.spellId === x.id).sort((a, b) => a.grade - b.grade);
     const top = ranks[ranks.length - 1];
@@ -119,9 +126,13 @@ for (let k = 0; k < ids.length; k += 30) {
 spells.sort((a, b) => a.c - b.c || a.lvl - b.lvl || a.i - b.i);
 
 const write = (name, data) => writeFileSync(new URL(name, OUT), JSON.stringify(data));
+// ONLY_SPELLS=1 keeps the other files as they are (a patch of the spells without touching items).
+const onlySpells = !!process.env.ONLY_SPELLS;
+if (!onlySpells) {
 write("items.json", items);
 write("sets.json", sets);
 write("classes.json", classes);
+}
 write("spells.json", spells);
-write("meta.json", { version, statNames, typeNames, at: new Date().toISOString().slice(0, 10) });
+if (!onlySpells) write("meta.json", { version, statNames, typeNames, at: new Date().toISOString().slice(0, 10) });
 console.log({ version, items: items.length, sets: sets.length, classes: classes.length, spells: spells.length });

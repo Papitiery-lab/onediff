@@ -34,6 +34,11 @@ export function MyBuilds() {
     setLink("");
     toast(t("linkDone"));
   };
+  const publish = async (b: Build) => {
+    const r = await fetch("/api/dofus/galerie", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ build: { ...b, name: b.name || t("untitled") } }) }).catch(() => null);
+    if (r?.ok) toast(t("published"));
+    else toast(r?.status === 422 ? t("publishNotWearable") : r?.status === 409 ? t("publishLimit") : t("publishError"));
+  };
   const copy = (b: Build) => update((cur) => [{ ...b, id: newId(), at: new Date().toISOString(), name: `${b.name} (${t("copySuffix")})`, source: "copy" as const }, ...cur].slice(0, 60));
 
   return (
@@ -92,6 +97,9 @@ export function MyBuilds() {
                     <CopyButton text={`${typeof window === "undefined" ? "" : origin()}/dofus/constructeur?partage=${encodeBuild(b)}`} label={t("share")} done={t("shareDone")} className="h-9 px-3 text-sm" />
                     <button type="button" onClick={() => copy(b)} className="h-9 rounded-lg border border-border px-3 text-sm hover:bg-muted">
                       {t("duplicate")}
+                    </button>
+                    <button type="button" onClick={() => void publish(b)} title={t("publishTitle")} className="h-9 rounded-lg border border-border px-3 text-sm hover:bg-muted">
+                      {t("publish")}
                     </button>
                     <button type="button" aria-label={t("delete")} onClick={() => update((cur) => cur.filter((x) => x.id !== b.id))} className="ml-auto grid size-9 place-items-center rounded-lg text-muted-foreground hover:bg-danger/10 hover:text-danger">
                       <Trash2 className="size-4" aria-hidden />
