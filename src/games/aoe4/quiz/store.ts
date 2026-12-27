@@ -1,4 +1,5 @@
 import type { Db } from "@/core/db";
+import { publicNameSql } from "@/core/account/public-name";
 import { grantOnce } from "@/core/predictions/store";
 
 /** 1Coins of the daily quiz: 2 per right answer, 10 more for a perfect score (the weekly bonus is 200). */
@@ -21,7 +22,7 @@ export async function saveDaily(db: Db, userId: string, day: string, score: numb
 /** The day's ranking: best score, then fastest. */
 export async function dailyRanking(db: Db, day: string, limit = 10): Promise<DailyRow[]> {
   const rows = await db.query<{ user_id: string; name: string; score: number; ms: number }>(
-    `SELECT q.user_id, u.name, q.score, q.ms FROM quiz_daily q JOIN users u ON u.id = q.user_id
+    `SELECT q.user_id, ${publicNameSql("u")} AS name, q.score, q.ms FROM quiz_daily q JOIN users u ON u.id = q.user_id
      WHERE q.day = $1 ORDER BY q.score DESC, q.ms ASC, q.created_at ASC LIMIT $2`,
     [day, limit],
   );
