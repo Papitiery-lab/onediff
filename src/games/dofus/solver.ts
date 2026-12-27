@@ -4,7 +4,7 @@
  * the ten best distinct builds. Written for 1DIFF from the idea "search the best gear for stated goals"; it shares no code with
  * any other solver.
  */
-import { capitalAt, capitalCost, computeBuild, costOf, fitsSlot, PERCENT_KEYS, RES_CAP, SLOT_IDS, STAT_BY_ID, type Build, type CapKey, type ClassInfo, type Item, type ItemSet, type SlotId } from "./model";
+import { capitalAt, capitalCost, computeBuild, fitsSlot, PERCENT_KEYS, RES_CAP, SLOT_IDS, STAT_BY_ID, type Build, type CapKey, type ClassInfo, type Item, type ItemSet, type SlotId } from "./model";
 
 export type Objective = {
   /** A stat key of the build ("ap", "vit", "resFire"…) or "surv" (the survivability index). */
@@ -63,9 +63,9 @@ export function distributePoints(level: number, cls: ClassInfo | undefined, plan
   let left = total;
   const spend = (k: CapKey, want: number) => {
     let n = 0;
-    while (n < want && capitalCost(costOf(cls, k), n + 1) <= left) n++;
+    while (n < want && capitalCost(cls?.cost[k], n + 1) <= left) n++;
     points[k] = n;
-    left -= capitalCost(costOf(cls, k), n);
+    left -= capitalCost(cls?.cost[k], n);
   };
   spend("vit", Math.max(0, Math.floor(plan.vit)));
   spend(plan.element, 99999);
@@ -134,7 +134,7 @@ export function* solve(input: SolverInput): Generator<Progress, SolvedBuild[], v
   // Candidates by place: level, bans, usefulness; best first.
   const cands: Record<string, Item[]> = {};
   const scored = new Map<number, number>();
-  for (const it of input.items) if (it.l <= input.level && !it.u && !input.banned.has(it.i) && useful(it)) scored.set(it.i, itemHeuristic(it, input.objectives));
+  for (const it of input.items) if (it.l <= input.level && !input.banned.has(it.i) && useful(it)) scored.set(it.i, itemHeuristic(it, input.objectives));
   for (const id of SLOT_IDS) {
     cands[id] = input.items.filter((it) => scored.has(it.i) && fitsSlot(it, id)).sort((a, b) => (scored.get(b.i) ?? 0) - (scored.get(a.i) ?? 0));
   }

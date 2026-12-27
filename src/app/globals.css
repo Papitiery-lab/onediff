@@ -833,22 +833,3 @@ main h1.text-center:not(.no-bar)::after {
     min-height: 0;
   }
 }
-
-/* Dofus, the Poutch: the board and the last hit (projectile, impact, number that rises). */
-.poutch-field { --poutch-a: rgb(120 113 98 / 0.2); --poutch-b: rgb(120 113 98 / 0.32); --poutch-line: rgb(70 60 45 / 0.35); }
-.dark .poutch-field { --poutch-a: rgb(196 170 120 / 0.1); --poutch-b: rgb(196 170 120 / 0.17); --poutch-line: rgb(230 200 150 / 0.2); }
-@keyframes poutch-shot { from { transform: translate(0, 0); opacity: 1; } 90% { opacity: 1; } to { transform: translate(var(--dx), var(--dy)); opacity: 0; } }
-@keyframes poutch-burst { from { transform: scale(0.3); opacity: 0.95; } to { transform: scale(1.35); opacity: 0; } }
-@keyframes poutch-number { 0% { transform: translateY(14px) scale(0.6); opacity: 0; } 14% { transform: translateY(0) scale(1.15); opacity: 1; } 24% { transform: translateY(0) scale(1); } 78% { opacity: 1; } 100% { transform: translateY(-16px); opacity: 0; } }
-@keyframes poutch-shake { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(9deg); } 55% { transform: rotate(-7deg); } 80% { transform: rotate(3deg); } }
-@keyframes poutch-lunge { 0%, 100% { transform: translate(0, 0); } 45% { transform: translate(var(--lx, 0), -5px); } }
-.poutch-shot { animation: poutch-shot 0.26s ease-in both; }
-.poutch-burst { transform-box: fill-box; transform-origin: center; animation: poutch-burst 0.4s 0.22s ease-out both; }
-.poutch-number { transform-box: fill-box; transform-origin: center; animation: poutch-number 1.9s 0.22s ease-out both; }
-.poutch-shake { transform-box: fill-box; transform-origin: 50% 100%; animation: poutch-shake 0.42s 0.22s ease-out both; }
-.poutch-lunge { animation: poutch-lunge 0.3s ease-out both; }
-@media (prefers-reduced-motion: reduce) {
-  .poutch-shot, .poutch-burst { display: none; }
-  .poutch-shake, .poutch-lunge { animation: none; }
-  .poutch-number { animation: none; }
-}

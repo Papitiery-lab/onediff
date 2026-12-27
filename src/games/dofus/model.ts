@@ -18,8 +18,6 @@ export type Item = {
   f: Effect[];
   /** Set id. */
   s?: number;
-  /** 1 when no source is known in the data (no craft, drop, quest or shop): kept in the encyclopedia, never proposed by La Forge. */
-  u?: 1;
   /** Weapon: AP cost, range [min, max], critical chance, critical bonus, casts per turn. */
   /** Equip condition: [effectId, "<"|">"|"=", value] or ["and"|"or", ...conditions]. */
   q?: Cond;
@@ -55,7 +53,7 @@ export const STAT_BY_ID: Record<number, string> = {
   49: "dmgNeutral", 48: "dmgEarth", 61: "dmgFire", 27: "dmgWater", 47: "dmgAir",
   34: "resNeutral", 63: "resEarth", 37: "resFire", 17: "resWater", 16: "resAir",
   33: "flatResNeutral", 15: "flatResEarth", 14: "flatResFire", 82: "flatResWater", 60: "flatResAir",
-  108: "rangedRes", 65: "meleeRes", 71: "rangedDmg", 40: "meleeDmg", 41: "weaponDmg", 93: "spellDmg",
+  108: "rangedRes", 65: "meleeRes", 71: "rangedDmg",
 };
 export const STAT_KEYS = [...new Set(Object.values(STAT_BY_ID))];
 export type StatKey = string;
@@ -65,12 +63,12 @@ export const STAT_GROUPS: { id: "main" | "mobility" | "defense" | "offense" | "c
   { id: "main", keys: ["ap", "mp", "range", "summons", "init", "vit"] },
   { id: "mobility", keys: ["flee", "lock", "apDodge", "mpDodge", "apLoss", "mpLoss"] },
   { id: "defense", keys: ["resNeutral", "resEarth", "resFire", "resWater", "resAir", "flatResNeutral", "flatResEarth", "flatResFire", "flatResWater", "flatResAir", "critRes", "pushRes", "meleeRes", "rangedRes"] },
-  { id: "offense", keys: ["dmg", "dmgNeutral", "dmgEarth", "dmgFire", "dmgWater", "dmgAir", "power", "crit", "critDmg", "pushDmg", "heal", "meleeDmg", "rangedDmg", "weaponDmg", "spellDmg"] },
+  { id: "offense", keys: ["dmg", "dmgNeutral", "dmgEarth", "dmgFire", "dmgWater", "dmgAir", "power", "crit", "critDmg", "pushDmg", "heal", "rangedDmg"] },
   { id: "characteristics", keys: ["str", "int", "cha", "agi", "wis", "pp"] },
 ];
 /** Percent resistances stop counting past this value (usual cap; shown as a hint, the raw total stays visible). */
 export const RES_CAP = 50;
-export const PERCENT_KEYS = new Set(["resNeutral", "resEarth", "resFire", "resWater", "resAir", "crit", "meleeRes", "rangedRes", "meleeDmg", "rangedDmg", "weaponDmg", "spellDmg"]);
+export const PERCENT_KEYS = new Set(["resNeutral", "resEarth", "resFire", "resWater", "resAir", "crit", "meleeRes", "rangedRes", "rangedDmg"]);
 
 export type Roll = "max" | "avg" | "min";
 export type Points = Record<CapKey, number>;
@@ -85,8 +83,6 @@ export type Build = {
   points: Points;
   scrolls: boolean;
   note: string;
-  /** The character drawn on the sheet: "f" for the female one. No effect on the numbers. */
-  sex?: "m" | "f";
   /** Where it was started from: a share link, a pasted list, or 1DIFF's own editor. */
   source?: "editor" | "link" | "list" | "copy";
 };
@@ -94,12 +90,6 @@ export const emptyPoints = (): Points => ({ vit: 0, wis: 0, str: 0, int: 0, cha:
 export const newBuild = (id: string, now = new Date().toISOString()): Build => ({ id, at: now, name: "", cls: "", level: 200, roll: "max", slots: {}, points: emptyPoints(), scrolls: true, note: "", source: "editor" });
 
 /** Capital points a character has at a level (5 per level after the first, as in the game: an estimate shown as such). */
-/** Price of a characteristic point, the same for every class today: used while no class is chosen (Strength past 100 costs 2, 3, then 4). */
-const STANDARD_COST: Record<CapKey, [number, number][]> = {
-  vit: [[0, 1]], wis: [[0, 3]],
-  str: [[0, 1], [100, 2], [200, 3], [300, 4]], int: [[0, 1], [100, 2], [200, 3], [300, 4]], cha: [[0, 1], [100, 2], [200, 3], [300, 4]], agi: [[0, 1], [100, 2], [200, 3], [300, 4]],
-};
-export const costOf = (cls: ClassInfo | undefined, k: CapKey): [number, number][] => cls?.cost[k] ?? STANDARD_COST[k];
 export const capitalAt = (level: number) => Math.max(0, (level - 1) * 5);
 /** Capital points spent to put `n` points in a characteristic, given the class' price steps ([[from, price], …]). */
 export function capitalCost(steps: [number, number][] | undefined, n: number): number {
@@ -154,7 +144,7 @@ export function computeBuild(build: Build, byId: Map<number, Item>, setsById: Ma
   let used = 0;
   for (const k of Object.keys(build.points) as CapKey[]) {
     const n = Math.max(0, Math.floor(build.points[k] || 0));
-    used += capitalCost(costOf(cls, k), n);
+    used += capitalCost(cls?.cost[k], n);
     stats[{ vit: "vit", wis: "wis", str: "str", int: "int", cha: "cha", agi: "agi" }[k]] += n + (build.scrolls ? 100 : 0);
   }
   const seen = new Set<number>();

@@ -48,7 +48,6 @@ export const WOW_NAV: GameNav = {
         { href: "/wow/guides/pvp", label: "wowGuidesPvp", desc: "wowPvpDesc", soon: !OPEN.blizzard },
         { href: "/wow/conseils/pvp", label: "wowPvpAdvice", desc: "wowPvpAdviceDesc" },
         { href: "/wow/videos", label: "wowVideos", desc: "wowVideosDesc" },
-        { href: "/wow/patchs", label: "wowPatchs", desc: "wowPatchsDesc", since: "2026-12-27" },
       ],
     },
     { label: "competition", href: "/wow/esport", icon: "competition" },
@@ -98,7 +97,6 @@ export const WOW_FOREVER_NAV: GameNav = {
         { href: "/wow/forever/guides/equipement", label: "wowGear", desc: "wowGearDesc", since: "2026-12-24" },
         { href: "/wow/forever/guides/or-metiers", label: "wowEconomy", desc: "wowEconomyDesc", since: "2026-12-26" },
         { href: "/wow/forever/conseils", label: "wowAdvice", desc: "wowAdviceDesc" },
-        { href: "/wow/forever/patchs", label: "wowPatchs", desc: "wowPatchsDesc", since: "2026-12-27" },
       ],
     },
     {

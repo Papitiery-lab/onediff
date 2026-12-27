@@ -96,8 +96,7 @@ describe("distributePoints", () => {
   it("spends vitality first, then the element, within the capital", () => {
     const p = distributePoints(200, undefined, { element: "int", vit: 100 });
     expect(p.vit).toBe(100);
-    // 995 points: 100 in Vitality, then 100 at 1, 100 at 2, 100 at 3 and 73 at 4 (the last 3 points buy nothing).
-    expect(p.int).toBe(373);
+    expect(p.vit + p.int).toBe(995);
     expect(p.str).toBe(0);
   });
 });

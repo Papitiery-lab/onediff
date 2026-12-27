@@ -36,60 +36,6 @@ export const NOTES: ReleaseNote[] = [
   },
   {
     date: "2026-12-27",
-    title: b("Dofus : le Poutch accueille les 20 classes", "Dofus: the training dummy welcomes all 20 classes"),
-    summary: b(
-      "Ton personnage entre sur la grille avec son équipement, lance ses sorts et voit ses dégâts sur la cible (chiffres provisoires).",
-      "Your character steps on the board in its gear, casts its spells and sees the damage on the target (provisional numbers).",
-    ),
-    groups: [
-      {
-        title: b("Dofus", "Dofus"),
-        items: [
-          b("Les sorts de chaque classe avec leur icône, les sorts communs et les bonus de Puissance, de Portée ou de Dommages.", "Each class's spells with their icon, the common spells, and Power, Range or Damage bonuses."),
-          b("Portée, ligne de vue, zones, limites de lancer et tours de relance.", "Range, line of sight, areas, cast limits and cooldowns."),
-          b("Rejoue le même tour avec un autre build pour comparer deux équipements.", "Play the same turn again with another build to compare two gear sets."),
-          b("Un bouton « Tester au Poutch » sur ta fiche personnage.", "A \"Test on the dummy\" button on your character sheet."),
-        ],
-      },
-    ],
-  },
-  {
-    date: "2026-12-27",
-    title: b("Dofus : ta fiche personnage, avec ton équipement sur lui", "Dofus: your character sheet, wearing your gear"),
-    summary: b(
-      "Le constructeur montre ton personnage en grand, aux couleurs de ta classe, avec les objets de ton build.",
-      "The builder shows your character in full, in your class colours, wearing the items of your build.",
-    ),
-    groups: [
-      {
-        title: b("Dofus", "Dofus"),
-        items: [
-          b("Touche un emplacement autour du personnage pour changer un objet ; choisis un homme ou une femme.", "Tap a place around the character to change an item; pick a male or a female one."),
-          b("Attaque et résistance de chaque élément sur une seule ligne.", "Attack and resistance of each element on a single line."),
-          b("Les effets de combat de tes Dofus et de tes objets légendaires, écrits en clair.", "The fight effects of your Dofus and legendary items, spelled out."),
-        ],
-      },
-    ],
-  },
-  {
-    date: "2026-12-27",
-    title: b("Nouveau : les patchs de WoW et de WoW Forever", "New: WoW and WoW Forever patches"),
-    summary: b(
-      "Les notes officielles de Blizzard, triées par classe et par spécialisation : hausses, baisses, ajustements et correctifs.",
-      "Blizzard's official notes, sorted by class and specialization: buffs, nerfs, adjustments and fixes.",
-    ),
-    groups: [
-      {
-        title: b("WoW et WoW Forever", "WoW and WoW Forever"),
-        items: [
-          b("Une page « Notes de patch » dans le menu Apprendre de chaque jeu, avec ses propres publications (WoW et WoW Forever sont deux jeux distincts).", "A \"Patch notes\" page in each game's Learn menu, with its own posts (WoW and WoW Forever are two separate games)."),
-          b("Chaque jour est trié par classe et par spécialisation, avec l'icône : ▲ renforcé, ▼ affaibli, ● changement, ✓ correctif. Le texte reste celui de Blizzard, avec le lien vers la publication officielle.", "Each day is sorted by class and specialization, with the icon: ▲ buffed, ▼ nerfed, ● changed, ✓ fix. The wording is Blizzard's own, with the link to the official post."),
-        ],
-      },
-    ],
-  },
-  {
-    date: "2026-12-27",
     title: b("Nouveau : La Forge, pour trouver ton stuff Dofus PvP", "New: The Forge, to find your Dofus PvP build"),
     summary: b(
       "Donne tes objectifs (PA, PM, résistances, dégâts) et l'outil te propose les 10 meilleurs équipements.",
@@ -102,7 +48,7 @@ export const NOTES: ReleaseNote[] = [
           b("Objectifs obligatoires ou à maximiser, avec des modèles Mobile, Tank et Dégâts.", "Required or maximised goals, with Mobile, Tank and Damage templates."),
           b("Garde un objet d'une recherche à l'autre, ou bannis celui que tu ne veux pas.", "Keep an item from one search to the next, or ban the ones you don't want."),
           b("Nouvelle galerie de builds : des builds composés par 1DIFF, et les tiens si tu choisis de les publier (retrait possible à tout moment).", "New build gallery: builds composed by 1DIFF, and yours if you choose to publish them (withdraw any time)."),
-          b("Les fiches de classe montrent les dégâts de base de chaque sort, niveau par niveau ; quand les dégâts dépendent d'un état, du hasard ou d'une invocation, la fiche le dit.", "Class pages show each spell's base damage, rank by rank; when damage depends on a state, on luck or on a summon, the page says so."),
+          b("Le Poutch : un mannequin sur une grille pour tester le placement et la portée de tes sorts de Sacrieur. Les dégâts affichés sont provisoires, en attendant le calibrage.", "The Poutch: a training dummy on a grid to test the placement and range of your Sacrieur spells. Damage shown is provisional until calibrated."),
           b("Ouvre un résultat dans le constructeur ou enregistre-le dans tes builds.", "Open a result in the builder or save it to your builds."),
         ],
       },
