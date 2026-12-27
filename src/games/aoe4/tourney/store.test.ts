@@ -57,16 +57,6 @@ async function playRoom(room: string, host: string, guest: string, joins = true)
 }
 
 describe("tournaments", () => {
-  it("shows the public name, not the start of an e-mail address, for older registrations", async () => {
-    const [orga, alice] = users;
-    await db.query(`UPDATE users SET name = 'alice.test' WHERE id = $1`, [alice]);
-    await db.query(`INSERT INTO identities (provider, subject, user_id, label) VALUES ('email', 'Alice.Test@example.com', $1, 'x')`, [alice]);
-    const id = (await createTourney(db, orga, options))!;
-    await register(db, id, { id: alice, name: "alice.test" });
-    const names = (await loadTourney(db, id))!.state.entrants.map((e) => e.name);
-    expect(names).toEqual([`Joueur-${alice.replace(/-/g, "").slice(0, 4)}`]);
-  });
-
   it("registers players, lets the organizer seed and start", async () => {
     const [orga, alice, bob, chloe] = users;
     const id = (await createTourney(db, orga, options))!;

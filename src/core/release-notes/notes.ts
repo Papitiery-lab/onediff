@@ -20,22 +20,6 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 export const NOTES: ReleaseNote[] = [
   {
     date: "2026-12-27",
-    title: b("Ton nom reste discret", "Your name stays discreet"),
-    summary: b(
-      "Les classements, tournois et salles affichent ton pseudo, ou un nom neutre si tu n'en as pas choisi.",
-      "Rankings, tournaments and rooms show your pseudo, or a neutral name if you have not picked one.",
-    ),
-    groups: [
-      {
-        title: b("Compte", "Account"),
-        items: [
-          b("Choisis ton pseudo dans Mon compte : c'est lui que les autres joueurs voient.", "Pick your pseudo in My account: it is what other players see."),
-        ],
-      },
-    ],
-  },
-  {
-    date: "2026-12-27",
     title: b("Nouveau : La Forge, pour trouver ton stuff Dofus PvP", "New: The Forge, to find your Dofus PvP build"),
     summary: b(
       "Donne tes objectifs (PA, PM, résistances, dégâts) et l'outil te propose les 10 meilleurs équipements.",
@@ -47,7 +31,6 @@ export const NOTES: ReleaseNote[] = [
         items: [
           b("Objectifs obligatoires ou à maximiser, avec des modèles Mobile, Tank et Dégâts.", "Required or maximised goals, with Mobile, Tank and Damage templates."),
           b("Garde un objet d'une recherche à l'autre, ou bannis celui que tu ne veux pas.", "Keep an item from one search to the next, or ban the ones you don't want."),
-          b("Nouvelle galerie de builds : des builds composés par 1DIFF, et les tiens si tu choisis de les publier (retrait possible à tout moment).", "New build gallery: builds composed by 1DIFF, and yours if you choose to publish them (withdraw any time)."),
           b("Ouvre un résultat dans le constructeur ou enregistre-le dans tes builds.", "Open a result in the builder or save it to your builds."),
         ],
       },

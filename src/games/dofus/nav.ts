@@ -28,7 +28,6 @@ export const DOFUS_NAV: GameNav = {
       icon: "builds",
       links: [
         { href: "/dofus/constructeur", since: "2026-12-26", label: "dofusBuilder", desc: "dofusBuilderDesc" },
-        { href: "/dofus/galerie", since: "2026-12-27", label: "dofusGallery", desc: "dofusGalleryDesc" },
         { href: "/dofus/la-forge", since: "2026-12-27", label: "dofusSolver", desc: "dofusSolverDesc" },
         { href: "/dofus/builds", since: "2026-12-26", label: "dofusMyBuilds", desc: "dofusMyBuildsDesc" },
       ],

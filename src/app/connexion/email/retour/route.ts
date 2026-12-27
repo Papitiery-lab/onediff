@@ -12,5 +12,5 @@ export async function GET(request: NextRequest) {
   if (!db) return NextResponse.redirect(`${origin}/compte?erreur=config`);
   const used = token ? await consumeEmailToken(db, token) : null;
   if (!used) return NextResponse.redirect(`${origin}/compte?erreur=lien`);
-  return finishSignIn(request, { provider: "email", subject: used.email, label: used.email, name: "" });
+  return finishSignIn(request, { provider: "email", subject: used.email, label: used.email, name: used.email.split("@")[0] });
 }

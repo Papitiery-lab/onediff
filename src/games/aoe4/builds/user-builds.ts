@@ -1,6 +1,5 @@
 import { randomBytes } from "node:crypto";
 import type { Db } from "@/core/db";
-import { publicNameSql } from "@/core/account/public-name";
 import { isCivCode } from "@/games/aoe4/aoe4guides/civs";
 import { ICON_PATH, iconUrl } from "@/games/aoe4/aoe4guides/hosts";
 import type { BuildOrder, BuildSection } from "@/games/aoe4/aoe4guides/types";
@@ -117,7 +116,7 @@ const draftOf = (r: Row) => (typeof r.data === "string" ? (JSON.parse(r.data) as
 
 export async function getUserBuild(db: Db, id: string): Promise<BuildOrder | null> {
   if (!isUserBuildId(id)) return null;
-  const rows = await db.query<Row>(`SELECT b.id, b.user_id, ${publicNameSql("u")} AS author, b.data, b.updated_at FROM user_builds b JOIN users u ON u.id = b.user_id WHERE b.id = $1`, [id]);
+  const rows = await db.query<Row>(`SELECT b.id, b.user_id, u.name AS author, b.data, b.updated_at FROM user_builds b JOIN users u ON u.id = b.user_id WHERE b.id = $1`, [id]);
   return rows[0] ? toBuild(rows[0].id, draftOf(rows[0]), { id: rows[0].user_id, name: rows[0].author }) : null;
 }
 

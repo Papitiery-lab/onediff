@@ -1,7 +1,6 @@
 import { createHash, randomBytes } from "node:crypto";
 import type { Db } from "@/core/db";
 import type { PlatformId } from "./platforms";
-import { createUser, publicNameSql } from "./public-name";
 
 export type Provider = "discord" | "steam" | "email";
 export type Kind = "mine" | "favorite";
@@ -51,7 +50,8 @@ export async function signInWith(db: Db, id: Identity & { name: string }, curren
   }
   let userId = current;
   if (!userId) {
-    userId = await createUser(db, id.provider === "email" ? null : id.name);
+    const [u] = await db.query<{ id: string }>(`INSERT INTO users (name) VALUES ($1) RETURNING id`, [id.name.slice(0, 60)]);
+    userId = u.id;
   }
   await db.query(`INSERT INTO identities (provider, subject, user_id, label) VALUES ($1, $2, $3, $4)`, [
     id.provider,
@@ -75,7 +75,7 @@ export async function createSession(db: Db, userId: string): Promise<string> {
 export async function userForSession(db: Db, token: string | undefined): Promise<User | null> {
   if (!token) return null;
   const [u] = await db.query<User>(
-    `SELECT u.id, ${publicNameSql("u")} AS name, u.username FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = $1 AND s.expires_at > now()`,
+    `SELECT u.id, u.name, u.username FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = $1 AND s.expires_at > now()`,
     [hashToken(token)],
   );
   return u ?? null;
