@@ -23,7 +23,7 @@ const FIELD = "h-10 w-full rounded-lg border border-border bg-background px-3 te
 const FIRST = [12, 8, 31, 28, 34, 63, 37, 17, 16, 75, 39, 64, 50, 26, 59, 9];
 function keyLines(it: Item, cat: Catalog, lang: Lang) {
   const rank = (id: number) => (FIRST.includes(id) ? FIRST.indexOf(id) : 99);
-  return [...it.f].sort((a, b) => rank(a[0]) - rank(b[0])).filter((e) => e[1] !== 0 || e[2] !== 0).slice(0, 4).map((e) => effectLine(cat.meta, e, lang)).join(" · ");
+  return [...it.f].sort((a, b) => rank(a[0]) - rank(b[0])).filter((e) => e[0] !== 98 && (e[1] !== 0 || e[2] !== 0)).slice(0, 4).map((e) => effectLine(cat.meta, e, lang)).join(" · ");
 }
 
 export function BuildEditor() {
