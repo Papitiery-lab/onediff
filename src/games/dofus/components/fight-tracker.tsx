@@ -2,12 +2,12 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { Trash2 } from "lucide-react";
+import { Plus, Trash2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { toast } from "@/components/common/toaster";
 import { Sparkline } from "@/components/common/sparkline";
 import { SectionTitle } from "@/components/common/section-title";
-import { ClassChip, ClassPicker, SegmentedButtons } from "./ui";
+import { ClassPicker, SegmentedButtons } from "./ui";
 import { fightStats, MODES, OPPONENTS, rate, type Fight, type Mode, type Tally } from "../fights";
 import { LAST_KEY, newId, useBuilds, useFights } from "./my-data";
 import { read } from "@/games/pokemon/components/my-data";
@@ -28,32 +28,36 @@ export function FightTracker({ classes }: { classes: ClassOption[] }) {
   const [rating, setRating] = useState("");
   const [buildId, setBuildId] = useState("");
   const [note, setNote] = useState("");
-  const [mineOpen, setMineOpen] = useState(false);
-  const [slot, setSlot] = useState(0);
+  const [ally, setAlly] = useState<string[]>(["", ""]);
+  // The place tapped by the player; null = the first one still empty.
+  const [slot, setSlot] = useState<number | null>(null);
   const [filter, setFilter] = useState<"all" | Mode>("all");
   const byClass = useMemo(() => new Map(classes.map((c) => [c.slug, c])), [classes]);
 
   useEffect(() => {
-    const last = read<{ mode?: Mode; mine?: string }>(LAST_KEY, {});
+    const last = read<{ mode?: Mode; mine?: string; ally?: string[] }>(LAST_KEY, {});
     // eslint-disable-next-line react-hooks/set-state-in-effect
     if (last.mode && MODES.includes(last.mode)) setMode(last.mode);
     if (last.mine) setMine(last.mine);
+    // People often play with the same teammates: they stay from one fight to the next.
+    if (Array.isArray(last.ally)) setAlly([last.ally[0] ?? "", last.ally[1] ?? ""]);
   }, []);
 
   const log = (win: boolean) => {
     const n = OPPONENTS[mode];
     const r = Number(rating);
     const fight: Fight = {
-      id: newId(), at: new Date().toISOString(), mode, win, mine, opp: opp.slice(0, n), oppName: oppName.trim().slice(0, 40),
+      id: newId(), at: new Date().toISOString(), mode, win, mine, opp: opp.slice(0, n), ...(ally.slice(0, n - 1).some(Boolean) ? { ally: ally.slice(0, n - 1) } : {}), oppName: oppName.trim().slice(0, 40),
       ...(rating.trim() && Number.isFinite(r) && r > 0 ? { rating: Math.round(r) } : {}),
       ...(buildId ? { buildId } : {}),
       note: note.trim().slice(0, 300),
     };
     update((cur) => [fight, ...cur].slice(0, 500));
     try {
-      localStorage.setItem(LAST_KEY, JSON.stringify({ mode, mine }));
+      localStorage.setItem(LAST_KEY, JSON.stringify({ mode, mine, ally }));
     } catch {}
     setOpp(["", "", ""]);
+    setSlot(null);
     setOppName("");
     setNote("");
     toast(win ? t("fightWin") : t("fightLoss"));
@@ -88,50 +92,51 @@ export function FightTracker({ classes }: { classes: ClassOption[] }) {
       </span>
     </li>
   );
-  const pick = (i: number, v: string) => setOpp((o) => o.map((x, k) => (k === i ? v : x)));
+  // One grid of classes for everybody: the player, then the teammates, then the opponents.
+  const size = OPPONENTS[mode];
+  const places = [mine, ...ally.slice(0, size - 1), ...opp.slice(0, size)];
+  const empty = places.indexOf("");
+  const active = slot ?? (empty < 0 ? null : empty);
+  const pick = (v: string) => {
+    if (active === null) return;
+    // The class already there, tapped again, is taken off.
+    const next = places[active] === v ? "" : v;
+    if (active === 0) setMine(next);
+    else if (active < size) setAlly((a) => a.map((x, k) => (k === active - 1 ? next : x)));
+    else setOpp((o) => o.map((x, k) => (k === active - size ? next : x)));
+    setSlot(null);
+  };
+  const placeName = (i: number) => (i === 0 ? t("myClass") : i < size ? t("allySlot", { n: i }) : t("oppSlot", { n: i - size + 1 }));
+  const place = (i: number) => {
+    const c = byClass.get(places[i]);
+    const on = active === i;
+    return (
+      <button key={i} type="button" onClick={() => setSlot(on && slot !== null ? null : i)} aria-pressed={on} aria-label={`${placeName(i)} : ${c ? c.name : t("tapClass")}`} className={cn("flex h-16 min-w-0 flex-col items-center justify-center gap-0.5 rounded-lg border bg-background px-1 text-xs", on ? "border-brand ring-1 ring-brand" : "border-border hover:border-brand/50")}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        {c ? <img src={c.img} alt="" width={32} height={32} className="size-8 object-contain" /> : <Plus className="size-5 text-muted-foreground" aria-hidden />}
+        <span className={cn("max-w-full truncate", c ? "font-medium" : "text-muted-foreground")}>{c ? c.name : i === 0 ? t("me") : i < size ? t("ally") : t("foe")}</span>
+      </button>
+    );
+  };
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)]">
       <section className="space-y-3 self-start rounded-xl border border-border bg-card p-4" aria-label={t("addFight")}>
         <SectionTitle>{t("addFight")}</SectionTitle>
         <SegmentedButtons label={t("mode")} value={mode} onChange={setMode} items={MODES.map((m) => ({ id: m, label: m }))} />
-        <div className="space-y-2">
-          <p className="text-xs font-medium text-muted-foreground">{t("myClass")}</p>
-          <ClassChip cls={byClass.get(mine)} empty={t("tapClass")} action={t("changeClass")} expanded={mineOpen || !mine} onClick={() => setMineOpen((v) => !v)} />
-          {(mineOpen || !mine) && <ClassPicker label={t("myClass")} classes={classes} value={mine} onChange={(v) => { setMine(v); setMineOpen(false); }} />}
+        <div className={cn("grid gap-3", size === 1 && "grid-cols-2")}>
+          {[0, 1].map((side) => (
+            <div key={side} role="group" aria-label={t(size === 1 ? (side ? "oppClass" : "myClass") : side ? "foeTeam" : "myTeam")} className="space-y-1.5">
+              <p className="text-xs font-medium text-muted-foreground">{t(size === 1 ? (side ? "oppClass" : "myClass") : side ? "foeTeam" : "myTeam")}</p>
+              <div className="grid gap-2" style={{ gridTemplateColumns: `repeat(${size}, minmax(0, 1fr))` }}>{Array.from({ length: size }, (_, k) => place(side * size + k))}</div>
+            </div>
+          ))}
         </div>
-        <div className="space-y-2">
-          <p className="text-xs font-medium text-muted-foreground">{t("oppClass")}</p>
-          <div className="grid gap-2" style={{ gridTemplateColumns: `repeat(${OPPONENTS[mode]}, minmax(0, 1fr))` }}>
-            {Array.from({ length: OPPONENTS[mode] }, (_, i) => {
-              const c = byClass.get(opp[i] ?? "");
-              const active = Math.min(slot, OPPONENTS[mode] - 1) === i;
-              return (
-                <button key={i} type="button" onClick={() => setSlot(i)} aria-pressed={active} aria-label={t("oppSlot", { n: i + 1 })} className={cn("flex h-12 items-center justify-center gap-2 rounded-lg border bg-background px-2 text-sm", active ? "border-brand ring-1 ring-brand" : "border-border")}>
-                  {c ? (
-                    <>
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={c.img} alt="" width={32} height={32} className="size-8 object-contain" />
-                      {OPPONENTS[mode] === 1 && <span className="font-medium">{c.name}</span>}
-                    </>
-                  ) : (
-                    <span className="text-muted-foreground">{OPPONENTS[mode] === 1 ? t("tapClass") : `${i + 1}`}</span>
-                  )}
-                </button>
-              );
-            })}
+        {active !== null && (
+          <div className="space-y-1.5">
+            <p className="text-sm font-semibold" aria-live="polite">{t("pickFor", { who: placeName(active) })}</p>
+            <ClassPicker names label={placeName(active)} classes={classes} value={places[active]} onChange={pick} />
           </div>
-          <ClassPicker
-            label={t("oppClass")}
-            classes={classes}
-            value={opp[Math.min(slot, OPPONENTS[mode] - 1)] ?? ""}
-            onChange={(v) => {
-              const at = Math.min(slot, OPPONENTS[mode] - 1);
-              pick(at, v);
-              const next = Array.from({ length: OPPONENTS[mode] }, (_, k) => k).find((k) => k !== at && !(opp[k] ?? "")) ?? at;
-              setSlot(next);
-            }}
-          />
-        </div>
+        )}
         <details className="rounded-lg border border-border p-3">
           <summary className="cursor-pointer text-sm font-medium">{t("moreDetails")}</summary>
           <div className="mt-3 space-y-2">
@@ -150,7 +155,7 @@ export function FightTracker({ classes }: { classes: ClassOption[] }) {
             <input value={note} onChange={(e) => setNote(e.target.value)} placeholder={t("fightNote")} aria-label={t("fightNote")} maxLength={300} className={FIELD} />
           </div>
         </details>
-        <div className="sticky bottom-[4.75rem] z-10 -mx-4 grid grid-cols-2 gap-2 border-t border-border bg-card/95 px-4 py-3 backdrop-blur-md lg:static lg:mx-0 lg:border-0 lg:bg-transparent lg:p-0">
+        <div className={cn("grid grid-cols-2 gap-2", active === null && "sticky bottom-[4.75rem] z-10 -mx-4 border-t border-border bg-card/95 px-4 py-3 backdrop-blur-md lg:static lg:mx-0 lg:border-0 lg:bg-transparent lg:p-0")}>
           <button type="button" onClick={() => log(true)} className="btn-press h-12 bg-brand font-bold text-on-brand">
             {t("won")}
           </button>
@@ -214,6 +219,19 @@ export function FightTracker({ classes }: { classes: ClassOption[] }) {
                 <h3 className="text-sm font-semibold">{t("byMyClass")}</h3>
                 <ul className="space-y-1.5">{s.byMine.slice(0, 6).map(([c, tl]) => <Row key={c} slug={c} tally={tl} />)}</ul>
               </section>
+              {s.byTeam.length > 0 && (
+                <section className="space-y-2 rounded-xl border border-border bg-card p-4 md:col-span-2">
+                  <h3 className="text-sm font-semibold">{t("byTeam")}</h3>
+                  <ul className="grid gap-x-8 gap-y-2 md:grid-cols-2">
+                    {s.byTeam.slice(0, 8).map(({ team, tally }) => (
+                      <li key={team.join("+")} className="flex items-center justify-between gap-3 text-sm">
+                        <span className="flex min-w-0 items-center gap-1.5">{team.map((c, k) => <Dot key={k} slug={c} />)}<span className="truncate">{team.map((c) => byClass.get(c)?.name ?? c).join(", ")}</span></span>
+                        <span className="shrink-0 tabular-nums text-muted-foreground">{tally.w}/{tally.n} · <span className="font-semibold text-foreground">{rate(tally)} %</span></span>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
               <section className="space-y-2 rounded-xl border border-border bg-card p-4">
                 <h3 className="text-sm font-semibold">{t("strengths")}</h3>
                 <ul className="space-y-1.5">{s.strengths.length ? s.strengths.map(([c, tl]) => <Row key={c} slug={c} tally={tl} />) : <li className="text-sm text-muted-foreground">{t("needMore")}</li>}</ul>
@@ -230,9 +248,10 @@ export function FightTracker({ classes }: { classes: ClassOption[] }) {
                   <li key={f.id} className="flex items-center gap-3 p-3 text-sm">
                     <span className={cn("grid size-7 shrink-0 place-items-center rounded text-xs font-bold", f.win ? "bg-brand text-on-brand" : "bg-muted text-muted-foreground")}>{f.win ? "V" : "D"}</span>
                     <div className="min-w-0 flex-1">
-                      <p className="flex min-w-0 items-center gap-1.5">
+                      <p className="flex min-w-0 flex-wrap items-center gap-1.5">
                         <span className="font-medium">{f.mode}</span>
                         <Dot slug={f.mine} />
+                        {f.ally?.filter(Boolean).map((a, k) => <Dot key={k} slug={a} />)}
                         <span className="text-muted-foreground">{t("versus")}</span>
                         {f.opp.filter(Boolean).length ? f.opp.filter(Boolean).map((o, k) => <Dot key={k} slug={o} />) : <span>?</span>}
                         {f.oppName ? <span className="truncate text-muted-foreground">({f.oppName})</span> : null}
