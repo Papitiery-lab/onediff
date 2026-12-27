@@ -1,9 +1,9 @@
 "use client";
 
-import { useId, type CSSProperties, type PointerEvent } from "react";
+import { useEffect, useId, useRef, type CSSProperties, type PointerEvent } from "react";
 import { cn } from "@/lib/utils";
 import type { SlotId } from "../model";
-import { cellAt, COLS, FIELD, ROWS, iso, key, type Cell } from "../poutch/grid";
+import { cellAt, iso, key, type Cell, type Field } from "../poutch/grid";
 import { ClassFigure } from "./class-figure";
 
 const W = 44;
@@ -91,7 +91,10 @@ function Token({ ally, x, y, on, clip }: { ally: AllyMark; x: number; y: number;
 }
 
 /** The board: field, colours of the cells, walls, the character in its gear, the dummy, and the last hit. */
-export function PoutchBoard({ me, dummy, walls, tint, onCell, onAim, aim, onDummy, carried, land, forecast, traps, allies, who, onAlly, cls, sex, icons, fx, labels }: {
+export function PoutchBoard({ field, zoom, me, dummy, walls, tint, onCell, onAim, aim, onDummy, carried, land, forecast, traps, allies, who, onAlly, cls, sex, icons, fx, labels }: {
+  field: Field;
+  /** Drawn wider than a phone, to be moved with a finger: a large map keeps cells one can tap. */
+  zoom: boolean;
   me: Cell; dummy: Cell; walls: ReadonlySet<string>; tint: (c: Cell) => Tint | null; onCell: (c: Cell) => void;
   /** The cell under the finger or the mouse, null when it leaves. */
   onAim: (c: Cell | null) => void; aim: Cell | null;
@@ -112,9 +115,19 @@ export function PoutchBoard({ me, dummy, walls, tint, onCell, onAim, aim, onDumm
   cls: string; sex: "m" | "f"; icons: Partial<Record<SlotId, string>>; fx: Fx | null; labels: { board: string; me: string };
 }) {
   const clip = useId();
-  const w = COLS * W + W / 2;
-  const h = TOP + ((ROWS - 1) * W) / 4 + W / 4 + 4;
-  const wallCells = FIELD.filter((c) => walls.has(key(c)));
+  const w = (field.wide * W) / 2;
+  const h = TOP + ((field.tall - 1) * W) / 4 + W / 4 + 4;
+  const frame = useRef<HTMLDivElement>(null);
+  // The view follows who plays, with the dummy in sight when both fit.
+  const seen = px(allies.find((a) => a.n === who)?.at ?? me).x / w;
+  const target = px(dummy).x / w;
+  useEffect(() => {
+    const f = frame.current;
+    if (!f || !zoom) return;
+    const both = Math.abs(seen - target) * f.scrollWidth < f.clientWidth * 0.8;
+    f.scrollTo({ left: (both ? (seen + target) / 2 : seen) * f.scrollWidth - f.clientWidth / 2, behavior: "smooth" });
+  }, [zoom, seen, target, field]);
+  const wallCells = [...walls].map((k): Cell => { const [x, y] = k.split(",").map(Number); return { x, y }; });
   const pieces: { c: Cell; kind: "wall" | "me" | "dummy" | "ally"; ally?: AllyMark }[] = [...wallCells.map((c) => ({ c, kind: "wall" as const })), { c: me, kind: "me" as const }, { c: dummy, kind: "dummy" as const }, ...allies.map((a) => ({ c: a.at, kind: "ally" as const, ally: a }))];
   pieces.sort((a, b) => a.c.x + a.c.y - (b.c.x + b.c.y) || Number(a.kind === "dummy") - Number(b.kind === "dummy"));
   const cellOf = (e: PointerEvent<SVGSVGElement>): Cell | null => {
@@ -126,12 +139,13 @@ export function PoutchBoard({ me, dummy, walls, tint, onCell, onAim, aim, onDumm
     // The closest to the front first.
     const hit = onAlly && [...allies].sort((i, j) => px(j.at).y - px(i.at).y).find((i) => { const q = px(i.at); return Math.abs(p.x - q.x) < 17 && p.y < q.y + 4 && p.y > q.y - 41; });
     if (hit) return hit.at;
-    return cellAt(p.x - W / 2, p.y - TOP, W, (c) => !!tint(c) && tint(c) !== "blocked");
+    return cellAt(p.x - W / 2, p.y - TOP, W, (c) => !!tint(c) && tint(c) !== "blocked", field);
   };
   const a = fx && px(fx.from);
   const b = fx && px(fx.to);
   return (
-    <svg viewBox={`0 0 ${w} ${h}`} className="mx-auto block w-full max-w-[680px] lg:max-w-[540px] cursor-pointer touch-pan-y select-none" role="group" aria-label={labels.board}
+    <div ref={frame} className={cn(zoom && "overflow-x-auto overscroll-x-contain")}>
+    <svg viewBox={`0 0 ${w} ${h}`} style={{ "--wide": `${w * 0.95}px` } as CSSProperties} className={cn("mx-auto block w-full cursor-pointer select-none", field.wide > 20 ? "max-w-[820px]" : "max-w-[680px] lg:max-w-[540px]", zoom ? "touch-manipulation max-sm:w-(--wide) max-sm:max-w-none" : "touch-pan-y")} role="group" aria-label={labels.board}
       onPointerDown={(e) => onAim(cellOf(e))}
       onPointerMove={(e) => onAim(cellOf(e))}
       onPointerLeave={() => onAim(null)}
@@ -146,7 +160,7 @@ export function PoutchBoard({ me, dummy, walls, tint, onCell, onAim, aim, onDumm
         <clipPath id={clip}><rect width={w} height={h} /></clipPath>
         <clipPath id={`${clip}t`}><circle cy={-24} r={15} /></clipPath>
       </defs>
-      {FIELD.map((c) => {
+      {field.cells.map((c) => {
         const k = key(c);
         const on = tint(c);
         return (
@@ -210,5 +224,6 @@ export function PoutchBoard({ me, dummy, walls, tint, onCell, onAim, aim, onDumm
         )}
       </g>
     </svg>
+    </div>
   );
 }

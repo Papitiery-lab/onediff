@@ -11,8 +11,12 @@ export const key = (c: Cell) => `${c.x},${c.y}`;
 export const same = (a: Cell, b: Cell) => a.x === b.x && a.y === b.y;
 export const at = (col: number, row: number): Cell => ({ x: (row + 2 * col + (row % 2)) / 2, y: (row - 2 * col - (row % 2)) / 2 });
 export const FIELD: Cell[] = Array.from({ length: ROWS * COLS }, (_, i) => at(i % COLS, Math.floor(i / COLS)));
-const ON = new Set(FIELD.map(key));
-export const inside = (c: Cell) => ON.has(key(c));
+/** The cells one can stand on. `wide` and `tall`: its size, in half cells and in rows. */
+export type Field = { cells: Cell[]; on: ReadonlySet<string>; wide: number; tall: number };
+export const fieldOf = (cells: Cell[]): Field => ({ cells, on: new Set(cells.map(key)), wide: Math.max(...cells.map((c) => c.x - c.y)) + 2, tall: Math.max(...cells.map((c) => c.x + c.y)) + 1 });
+/** The plain field, without any obstacle of its own. */
+export const TRAINING = fieldOf(FIELD);
+export const inside = (c: Cell, field = TRAINING) => field.on.has(key(c));
 export const dist = (a: Cell, b: Cell) => Math.abs(a.x - b.x) + Math.abs(a.y - b.y);
 export const aligned = (a: Cell, b: Cell) => a.x === b.x || a.y === b.y;
 
@@ -47,7 +51,7 @@ export function reach(rule: RangeRule, from: Cell, to: Cell, obstacles: Readonly
 }
 
 /** Steps needed to walk from one cell to another around what blocks the way, or null when out of reach. */
-export function walk(from: Cell, to: Cell, blocked: ReadonlySet<string>, max: number): number | null {
+export function walk(from: Cell, to: Cell, blocked: ReadonlySet<string>, max: number, field = TRAINING): number | null {
   let edge = [from];
   const seen = new Set([key(from)]);
   for (let n = 0; n <= max; n++) {
@@ -56,7 +60,7 @@ export function walk(from: Cell, to: Cell, blocked: ReadonlySet<string>, max: nu
       if (same(c, to)) return n;
       for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
         const d = { x: c.x + dx, y: c.y + dy };
-        if (seen.has(key(d)) || blocked.has(key(d)) || !inside(d)) continue;
+        if (seen.has(key(d)) || blocked.has(key(d)) || !inside(d, field)) continue;
         seen.add(key(d));
         next.push(d);
       }
@@ -110,9 +114,9 @@ export const iso = (c: Cell, w: number) => ({ x: ((c.x - c.y) * w) / 2, y: ((c.x
  * The cell a finger means at a point of the board (same units as `iso`). A cell is a thin diamond, small on a phone: when the one
  * touched cannot be used, the nearest usable one right beside it (`ok`) is taken instead.
  */
-export function cellAt(x: number, y: number, w: number, ok: (c: Cell) => boolean): Cell | null {
+export function cellAt(x: number, y: number, w: number, ok: (c: Cell) => boolean, field = TRAINING): Cell | null {
   const away = (c: Cell) => { const p = iso(c, w); return Math.abs(x - p.x) / (w / 2) + Math.abs(y - p.y) / (w / 4); };
-  const near = FIELD.map((c) => ({ c, d: away(c) })).filter((n) => n.d <= 1.8).sort((a, b) => a.d - b.d);
+  const near = field.cells.map((c) => ({ c, d: away(c) })).filter((n) => n.d <= 1.8).sort((a, b) => a.d - b.d);
   if (!near.length) return null;
   return (near.find((n) => ok(n.c)) ?? near[0]).c;
 }
