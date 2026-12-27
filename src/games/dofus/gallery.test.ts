@@ -37,3 +37,16 @@ describe("cleaning what a player sends", () => {
     expect(wearable({ name: "A", cls: "", level: 200, roll: "max", scrolls: true, points: { vit: 0, wis: 0, str: 0, int: 0, cha: 0, agi: 0 }, slots: { pet: pet.i, mount: mount.i } }, byId, setsById)).toBe("petMount");
   });
 });
+
+describe("items nobody can own", () => {
+  const all = items as unknown as Item[];
+  it("keeps the game masters' gear out of the catalog", () => {
+    expect(all.filter((i) => /\bMJ\b|\bGM\b|Ankarton/.test(i.n) || i.e.includes("Gms Only")).map((i) => i.n)).toEqual([]);
+    // Any low level item giving AP and MP together would be one of them.
+    const by = (i: Item, id: number) => i.f.find((e) => e[0] === id)?.[2] ?? 0;
+    expect(all.filter((i) => i.l < 50 && by(i, 12) > 0 && by(i, 8) > 0).map((i) => i.n)).toEqual([]);
+  });
+  it("never uses an item without a known source in our own builds", () => {
+    for (const b of starters as unknown as GalleryBuild[]) for (const id of Object.values(b.slots)) expect(byId.get(id as number)?.u).toBeUndefined();
+  });
+});

@@ -45,6 +45,8 @@ const items = [];
 for (const it of fr.items) {
   const slot = SLOT[it.type.name];
   if (!slot) continue;
+  // Items of the game masters ("(MJ)", "GM") and the prop set of the publisher ("Ankarton"): no player can own them.
+  if (/\bMJ\b|\bGM\b|Ankarton/.test(it.name)) continue;
   const e = enById.get(it.ankama_id);
   typeNames[it.type.id] = [it.type.name, e?.type.name ?? it.type.name];
   const f = [];
@@ -66,6 +68,20 @@ for (const it of fr.items) {
   void x;
   items.push(row);
 }
+// Items nobody can get. DofusDB says where each one comes from; the ones that are not sold, crafted, dropped or given are kept
+// but flagged (La Forge never proposes them), and the level 1 ones are the game masters' own gear: removed.
+const passiveOf = new Map(); // item id -> passive spell id
+for (let k = 0; k < items.length; k += 50) {
+  const page = await get(`https://api.beta.dofusdb.fr/items?%24limit=50&${items.slice(k, k + 50).map((i) => `id%5B%24in%5D%5B%5D=${i.i}`).join("&")}`);
+  for (const d of page.data) {
+    const known = d.isSaleable || d.hasRecipe || [d.dropMonsterIds, d.dropTemporisMonsterIds, d.questsThatReward, d.achievementsThatReward].some((l) => l?.length);
+    if (!known) items.find((i) => i.i === d.id).u = 1;
+    // Effect 1175: the item gives its wearer a passive spell (the Dofus, the legendary items).
+    const passive = (d.possibleEffects ?? []).find((x) => x.effectId === 1175);
+    if (passive) passiveOf.set(d.id, passive.diceNum);
+  }
+}
+for (let k = items.length - 1; k >= 0; k--) if (items[k].u && items[k].l === 1) items.splice(k, 1);
 items.sort((a, b) => b.l - a.l || a.n.localeCompare(b.n, "fr"));
 
 const enSet = new Map(setsEn.sets.map((s) => [s.ankama_id, s]));
@@ -197,6 +213,12 @@ if (!onlySpells) {
 write("items.json", items);
 write("sets.json", sets);
 write("classes.json", classes);
+// What the passive spells do, as the game words it: { itemId: [name fr, name en, lines fr, lines en] }.
+const wanted = [...new Set(passiveOf.values())];
+const told = new Map();
+for (let k = 0; k < wanted.length; k += 40) for (const x of (await get(`https://api.beta.dofusdb.fr/spells?%24limit=50&${wanted.slice(k, k + 40).map((i) => `id%5B%24in%5D%5B%5D=${i}`).join("&")}`)).data) told.set(x.id, x);
+const lines = (text) => (text ?? "").replace(/<br ?\/?>/g, "\n").replace(/<[^>]*>/g, "").replace(/^\{\{[^}]*\}\}\s*:?\s*/, "").replace(/\{\{[^:]*::([^}]*)\}\}/g, "$1").replace(/[^\S\n]+/g, " ").split("\n").map((l) => l.replace(/^\s*•\s*/, "").trim()).filter(Boolean);
+write("passives.json", Object.fromEntries([...passiveOf].filter(([id, x]) => told.has(x) && lines(told.get(x).description?.fr).length && !told.get(x).description.fr.replace(/\{\{[^}]*\}\}/g, "").includes("{") && items.some((i) => i.i === id)).map(([id, x]) => [id, [told.get(x).name.fr, told.get(x).name.en, lines(told.get(x).description?.fr), lines(told.get(x).description?.en)]])));
 }
 write("spells.json", spells.filter((x) => x.c !== 0));
 write("common-spells.json", spells.filter((x) => x.c === 0));
