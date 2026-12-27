@@ -1,7 +1,7 @@
 import type { Buff } from "../spell-damage";
 import { bonusOf, boosted, total, type Active } from "./bonus";
 import { pushHit, spellHit, type Attacker, type Target } from "./damage";
-import { dist, FIELD, inZone, key, reach, same, walk, type Cell } from "./grid";
+import { dist, inZone, key, reach, same, TRAINING, walk, type Cell } from "./grid";
 import { covers, play, type Moved, type Places } from "./moves";
 import { forSelf, gets, isUsable, limitOf, type Cast, type SimSpell } from "./spells";
 
@@ -125,10 +125,11 @@ export function solver(spells: SimSpell[], base: Base, target: Target, level: nu
   /** Cells worth starting from: one for each set of spells that reaches the dummy, the closest to walk to. */
   const spots = (start: State, mp: number): { at: Cell; mp: number }[] => {
     const { places } = start;
-    const busy = new Set([...places.walls, key(places.dummy), ...(places.allies ?? []).map((a) => key(a.at)), ...FIELD.filter((c) => (places.traps ?? []).some((t) => covers(t, c))).map(key)]);
+    const field = places.field ?? TRAINING;
+    const busy = new Set([...places.walls, key(places.dummy), ...(places.allies ?? []).map((a) => key(a.at)), ...field.cells.filter((c) => (places.traps ?? []).some((t) => covers(t, c))).map(key)]);
     const seen = new Map<string, { at: Cell; mp: number }>();
-    for (const c of FIELD) {
-      const n = same(c, places.me) ? 0 : walk(places.me, c, busy, mp);
+    for (const c of field.cells) {
+      const n = same(c, places.me) ? 0 : walk(places.me, c, busy, mp, field);
       if (n === null) continue;
       const st = { ...start, places: { ...places, me: c } };
       const k = `${placeKey(st.places)}#${activeKey(st.active)}`;

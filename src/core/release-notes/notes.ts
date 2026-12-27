@@ -20,6 +20,21 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 export const NOTES: ReleaseNote[] = [
   {
     date: "2026-12-27",
+    title: b("Dofus : les arènes de Kolizéum au Poutch", "Dofus: the Kolizeum arenas at the Poutch"),
+    summary: b("Entraîne-toi sur les vraies cases du Kolizéum, avec leurs obstacles et leurs lignes de vue.", "Train on the real cells of the Kolizeum, with their obstacles and lines of sight."),
+    groups: [
+      {
+        title: b("Dofus", "Dofus"),
+        items: [
+          b("Au Poutch, choisis une arène de Kolizéum en duel : chacun commence à sa place de départ.", "At the Poutch, pick a Kolizeum duel arena: each side begins on its starting cell."),
+          b("Les obstacles cachent la vue et arrêtent les poussées, comme en combat. Le meilleur tour en tient compte aussi.", "Obstacles hide the view and stop pushes, as in a fight. The best turn takes them into account too."),
+          b("Sur téléphone, la carte s'agrandit et se déplace au doigt, ou s'affiche en entier.", "On a phone, the map gets bigger and moves with your finger, or shows in full."),
+        ],
+      },
+    ],
+  },
+  {
+    date: "2026-12-27",
     title: b("Dofus : tes coéquipiers au Suivi Kolizéum, le nom des sorts au Poutch", "Dofus: your teammates in the Kolizeum tracker, spell names at the Poutch"),
     summary: b("Note la classe de tes coéquipiers en 2v2 et 3v3, et lis chaque sort d'un coup d'œil.", "Note your teammates' classes in 2v2 and 3v3, and read every spell at a glance."),
     groups: [
