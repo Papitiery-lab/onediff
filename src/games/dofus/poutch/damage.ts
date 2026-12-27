@@ -6,13 +6,18 @@
 export const PROVISIONAL = true;
 
 export type Element = "neutral" | "earth" | "fire" | "water" | "air";
-export type Attacker = { power: number; damage: number; elementDamage: number; spellDamagePct: number; chars: Record<Element, number> };
+export type Attacker = { power: number; damage: number; elementDamage: Record<Element, number>; spellDamagePct: number; chars: Record<Element, number> };
+
+/** The element a "best element" spell uses: the highest characteristic (earth, fire, water, air on a tie). */
+export function bestElement(chars: Record<Element, number>): Element {
+  return (["earth", "fire", "water", "air"] as Element[]).reduce((b, e) => (chars[e] > chars[b] ? e : b), "earth" as Element);
+}
 export type Target = { resistPct: Record<Element, number>; resistFlat: Record<Element, number> };
 export type Range3 = { min: number; avg: number; max: number };
 
 /** base × (100 + characteristic + power) / 100, + flat damage, then target resistances. */
 export function hit(base: number, el: Element, a: Attacker, t: Target): number {
-  const raw = (base * (100 + a.chars[el] + a.power)) / 100 + a.damage + a.elementDamage;
+  const raw = (base * (100 + a.chars[el] + a.power)) / 100 + a.damage + a.elementDamage[el];
   const boosted = raw * (1 + a.spellDamagePct / 100);
   const reduced = boosted * (1 - Math.min(t.resistPct[el], 50) / 100) - t.resistFlat[el];
   return Math.max(0, Math.floor(reduced));

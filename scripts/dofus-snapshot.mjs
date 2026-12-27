@@ -2,6 +2,7 @@
 // Run: node scripts/dofus-snapshot.mjs   (a few MB downloaded; rerun after a Dofus patch).
 // Both are unofficial extractions of Ankama's game data: see the project note "dofus-pvp-etude" before opening the pages to the public.
 import { writeFileSync, mkdirSync } from "node:fs";
+import { decode, sureBuffs, verdict, DMG, SCALING, LAUNCH } from "./dofus-spell-decode.mjs";
 
 const OUT = new URL("../src/games/dofus/data/", import.meta.url);
 const API = "https://api.dofusdu.de/dofus3/v1";
@@ -113,58 +114,75 @@ for (const b of breeds) {
     for (const id of r.spellIds) if (id !== base && base != null) { variantOf.set(id, base); breedOfSpell.set(id, b.id); }
   }
 }
-const ids = [...breedOfSpell.keys()];
+// The spells every class shares (Flamèche/Flamiche, Cawotte, Arakne...): DofusDB files them as spell pairs of "class" 19.
+const COMMON = [];
+for (const r of (await get("https://api.beta.dofusdb.fr/spell-variants?breedId=19&%24limit=50")).data) {
+  if (r.spellIds.length !== 2) continue; // the seasonal row is not a spell choice
+  COMMON.push(...r.spellIds);
+  variantOf.set(r.spellIds[1], r.spellIds[0]);
+}
+const ids = [...breedOfSpell.keys(), ...COMMON];
 const spells = [];
-// Base damage per spell rank, decoded from the effect lines (our own reading of DofusDB's raw data).
-// 96-100 = damage Water/Earth/Air/Fire/Neutral, 91-95 = life steal in the same order. Anything that scales on life, states
-// or other spells is NOT turned into a number: the spell is flagged "partial" instead.
-const DMG = { 96: ["w", "d"], 97: ["e", "d"], 98: ["a", "d"], 99: ["f", "d"], 100: ["n", "d"], 91: ["w", "s"], 92: ["e", "s"], 93: ["a", "s"], 94: ["f", "s"], 95: ["n", "s"] };
-const COMPLEX = new Set([89, 90, 1048, 1118, 2822, 792]);
 const damage = {};
-const readEffects = (list) => {
+const ranksOf = new Map(); // spell id -> raw ranks (class spells, common spells, and the sub-spells they cast)
+/** All ranks of these spells. The API serves 50 rows at most whatever $limit says: page through them, in a stable order. */
+async function levels(part) {
+  const url = `https://api.beta.dofusdb.fr/spell-levels?${part.map((id) => `spellId%5B%24in%5D%5B%5D=${id}`).join("&")}&%24limit=50&%24sort%5Bid%5D=1`;
   const out = [];
-  let complex = false;
-  for (const e of list ?? []) {
-    const d = DMG[e.actionId];
-    if (d) out.push([d[1], d[0], e.diceNum, e.diceSide > e.diceNum ? e.diceSide : e.diceNum, e.zoneDescr?.shape ?? 0, e.zoneDescr?.param1 ?? 0, e.zoneDescr?.param2 ?? 0, e.targetMask ?? "", e.duration ?? 0]);
-    else if (COMPLEX.has(e.actionId)) complex = true;
+  for (;;) {
+    const page = await get(`${url}&%24skip=${out.length}`);
+    out.push(...page.data);
+    if (!page.data.length || out.length >= page.total) return out;
   }
-  return { out, complex };
-};
+}
 for (let k = 0; k < ids.length; k += 30) {
   const part = ids.slice(k, k + 30);
   const q = part.map((id) => `id%5B%24in%5D%5B%5D=${id}`).join("&");
   const sp = (await get(`https://api.beta.dofusdb.fr/spells?${q}&%24limit=50`)).data;
-  // The API serves 50 rows at most whatever $limit says (a bigger limit is silently cut): page through them all, or spells lose their ranks and drop out.
-  const lvUrl = `https://api.beta.dofusdb.fr/spell-levels?${part.map((id) => `spellId%5B%24in%5D%5B%5D=${id}`).join("&")}&%24limit=50`;
-  const lv = [];
-  for (;;) {
-    const page = await get(`${lvUrl}&%24skip=${lv.length}`);
-    lv.push(...page.data);
-    if (!page.data.length || lv.length >= page.total) break;
-  }
+  const lv = await levels(part);
   for (const x of sp) {
     const ranks = lv.filter((l) => l.spellId === x.id).sort((a, b) => a.grade - b.grade);
     const top = ranks[ranks.length - 1];
     if (!top) continue;
-    {
-      let complex = false;
-      const byRank = ranks.map((l) => {
-        const n = readEffects(l.effects);
-        const c = readEffects(l.criticalEffect);
-        complex ||= n.complex || c.complex;
-        return [l.grade, l.apCost, n.out, c.out];
-      });
-      const any = byRank.some((r) => r[2].length);
-      damage[x.id] = { s: !any ? (complex ? "x" : "u") : complex ? "p" : "ok", r: byRank };
-    }
+    ranksOf.set(x.id, ranks);
     spells.push({
-      i: x.id, c: breedOfSpell.get(x.id), ...(variantOf.has(x.id) ? { v: variantOf.get(x.id) } : {}),
+      i: x.id, c: breedOfSpell.get(x.id) ?? 0, ...(variantOf.has(x.id) ? { v: variantOf.get(x.id) } : {}),
       n: x.name.fr, e: x.name.en, d: [strip(x.description?.fr), strip(x.description?.en)],
       img: x.img, ap: top.apCost, r: [top.minRange, top.range], cr: top.criticalHitProbability,
       lvl: ranks[0].minPlayerLevel, pt: top.maxCastPerTurn, cd: top.minCastInterval, line: !!top.castInLine, los: !!top.castTestLos,
     });
   }
+}
+// Sub-spells (traps, glyphs, chained spells), so that a spell whose damage hides there is never called "no damage".
+let todo = [...ranksOf.keys()];
+while (todo.length) {
+  const next = new Set();
+  for (const id of todo) for (const l of ranksOf.get(id)) for (const e of l.effects) if (LAUNCH.has(e.actionId ?? e.effectId) && e.diceNum && !ranksOf.has(e.diceNum)) next.add(e.diceNum);
+  todo = [...next];
+  for (const id of todo) ranksOf.set(id, []);
+  for (let k = 0; k < todo.length; k += 30) for (const l of await levels(todo.slice(k, k + 30))) ranksOf.get(l.spellId)?.push(l);
+}
+const subDamage = (id, seen = new Set()) => {
+  if (seen.has(id)) return false;
+  seen.add(id);
+  return (ranksOf.get(id) ?? []).some((l) => l.effects.some((e) => { const a = e.actionId ?? e.effectId; return DMG[a] || SCALING.has(a) || (LAUNCH.has(a) && subDamage(e.diceNum, seen)); }));
+};
+for (const x of spells) {
+  const ranks = ranksOf.get(x.i);
+  const top = ranks.at(-1);
+  const read = ranks.map((l) => ({ g: l.grade, ap: l.apCost, ...decode(l.effects, subDamage), c: decode(l.criticalEffect, subDamage) }));
+  const text = (x.d[0] ?? "").replace(/\{\{[^}]*::([^}]*)\}\}/g, "$1");
+  const s = verdict(read, text);
+  const unsure = read.some((r) => sureBuffs(r.buffs, text) === null);
+  const shown = s !== "x" && s !== "u";
+  damage[x.i] = {
+    s,
+    ...(unsure ? { bu: 1 } : {}), // has bonuses that depend on something: not stated
+    ...(top.rangeCanBeBoosted ? { rb: 1 } : {}), ...(top.needFreeCell ? { fc: 1 } : {}),
+    ...(top.maxCastPerTarget > 0 ? { pg: top.maxCastPerTarget } : {}), ...(top.maxStack > 0 ? { ms: top.maxStack } : {}), ...(top.initialCooldown > 0 ? { ic: top.initialCooldown } : {}),
+    // [rank, AP, hits (or the random alternatives when s = "r"), the same on a critical hit, bonuses on the caster]
+    r: read.map((r) => [r.g, r.ap, shown ? (s === "r" ? r.random : r.hits) : [], shown ? (s === "r" ? r.c.random : r.c.hits) : [], unsure ? [] : r.buffs]),
+  };
 }
 // Per class: the slots in level order, each base spell followed by its variant.
 const slotKey = (x) => x.v ?? x.i;
@@ -179,7 +197,8 @@ write("items.json", items);
 write("sets.json", sets);
 write("classes.json", classes);
 }
-write("spells.json", spells);
+write("spells.json", spells.filter((x) => x.c !== 0));
+write("common-spells.json", spells.filter((x) => x.c === 0));
 write("spell-damage.json", damage);
 if (!onlySpells) write("meta.json", { version, statNames, typeNames, at: new Date().toISOString().slice(0, 10) });
 console.log({ version, items: items.length, sets: sets.length, classes: classes.length, spells: spells.length });

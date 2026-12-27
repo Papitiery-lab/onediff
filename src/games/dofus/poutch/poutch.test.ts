@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { dist, reach, sees, key } from "./grid";
-import { hit, hitRange, type Attacker, type Target } from "./damage";
+import { bestElement, hit, hitRange, type Attacker, type Target } from "./damage";
 
 const zero = { neutral: 0, earth: 0, fire: 0, water: 0, air: 0 };
-const me: Attacker = { power: 0, damage: 0, elementDamage: 0, spellDamagePct: 0, chars: { ...zero, air: 100 } };
+const me: Attacker = { power: 0, damage: 0, elementDamage: { ...zero }, spellDamagePct: 0, chars: { ...zero, air: 100 } };
 const dummy: Target = { resistPct: { ...zero }, resistFlat: { ...zero } };
 
 describe("grid", () => {
@@ -22,6 +22,7 @@ describe("grid", () => {
 });
 
 describe("provisional damage", () => {
+  it("finds the best element", () => expect(bestElement({ ...zero, fire: 300, air: 200 })).toBe("fire"));
   it("scales with the characteristic and resistances", () => {
     expect(hit(20, "air", me, dummy)).toBe(40);
     expect(hit(20, "air", me, { ...dummy, resistPct: { ...zero, air: 50 } })).toBe(20);
