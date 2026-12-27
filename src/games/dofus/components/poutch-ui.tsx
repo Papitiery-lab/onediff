@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { BrickWall, ChevronDown, ChevronsUp, Footprints, Move, PawPrint, RotateCcw, Target as TargetIcon, Swords, Undo2, type LucideIcon } from "lucide-react";
+import { BookOpen, BrickWall, ChevronDown, ChevronsUp, Footprints, LayoutGrid, Move, PawPrint, RotateCcw, Target as TargetIcon, Swords, Undo2, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Link } from "@/i18n/navigation";
 import { SectionTitle } from "@/components/common/section-title";
@@ -567,7 +567,7 @@ export function PoutchUi() {
           </label>
         {saved.some((b) => b.id === buildId) && <Link href={`/dofus/la-forge?b=${buildId}`} className="inline-flex min-h-9 items-center text-sm font-medium underline underline-offset-2">{t("poutchBackToBuild")}</Link>}
 
-        <div className="poutch-field scroll-mt-16 overflow-hidden lg:scroll-mt-44 rounded-2xl border border-border bg-card">
+        <div className="poutch-field scroll-mt-16 overflow-clip lg:scroll-mt-44 rounded-2xl border border-border bg-card">
           <div className="flex items-center gap-3 border-b border-border p-2">
             <button type="button" onClick={() => setClassOpen((v) => !v)} aria-expanded={classOpen} aria-label={`${t("changeClass")} : ${info ? classLabel(info, lang) : t("pickClass")}`} className={cn("flex h-11 max-w-[55%] shrink-0 items-center gap-2 rounded-lg border-2 px-2 text-left hover:border-brand", classOpen ? "border-brand bg-brand/15" : "border-brand/60")}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -619,13 +619,13 @@ export function PoutchUi() {
                 })}
               </div>
             )}
-            <div className="grid grid-cols-4 gap-1.5 sm:flex sm:flex-wrap" role="group" aria-label={t("poutchFamily")}>
+            <div className="flex gap-1 sm:flex-wrap sm:gap-1.5" role="group" aria-label={t("poutchFamily")}>
               {families.map((f) => {
                 const on = f === "common" ? tab === "common" : tab === "class" && family === f;
-                const mark = f === "all" || f === "common" ? null : MARK[f];
+                const mark = f === "all" ? { icon: LayoutGrid, text: "" } : f === "common" ? { icon: BookOpen, text: "" } : MARK[f];
                 return (
-                  <button key={f} type="button" aria-pressed={on} onClick={() => { setTab(f === "common" ? "common" : "class"); setFamily(f === "common" ? "all" : f); }} className={cn("flex min-h-9 items-center justify-center gap-1 rounded-lg border px-0.5 text-[11px] min-[380px]:text-xs sm:gap-1.5 sm:px-3 sm:text-sm", on ? "border-brand bg-brand/15 font-semibold" : "border-border hover:border-brand/50")}>
-                    {mark && <mark.icon className={cn("size-3.5 shrink-0", mark.text)} aria-hidden />}{t(`poutchFamily_${f}`)}
+                  <button key={f} type="button" aria-pressed={on} onClick={() => { setTab(f === "common" ? "common" : "class"); setFamily(f === "common" ? "all" : f); }} className={cn("flex min-h-11 flex-auto flex-col items-center justify-center gap-0.5 rounded-lg border px-0 text-[10px] leading-none min-[390px]:text-[11px] sm:min-h-9 sm:flex-none sm:flex-row sm:gap-1.5 sm:px-1.5 sm:text-sm lg:px-2", on ? "border-brand bg-brand/15 font-semibold" : "border-border hover:border-brand/50")}>
+                    <mark.icon className={cn("size-4 shrink-0", mark.text)} aria-hidden />{t(`poutchFamily_${f}`)}
                   </button>
                 );
               })}
@@ -646,7 +646,7 @@ export function PoutchUi() {
             ) : t("poutchNoWeapon")}
           </button></>}
           {ally && !shown.length && <p className="self-center py-3 text-sm text-muted-foreground">{t(ally.creature.spells.length ? "poutchNoneHere" : "poutchPassive")}</p>}
-          <ul className="grid min-w-0 flex-1 auto-cols-[46px] grid-flow-col grid-cols-none grid-rows-[46px_46px] snap-x snap-mandatory gap-1.5 overflow-x-auto overscroll-x-contain pb-1.5">
+          <ul className="grid min-w-0 flex-1 auto-cols-[68px] grid-flow-col grid-cols-none grid-rows-[auto_auto] snap-x snap-mandatory gap-x-1.5 gap-y-0.5 overflow-x-auto overscroll-x-contain pb-1.5">
             {shown.map((s) => {
               const lim = isUsable(s) ? limit(s) : "no";
               const on = sel === s.id;
@@ -658,14 +658,17 @@ export function PoutchUi() {
                     aria-pressed={on}
                     aria-label={`${s.name[en]}, ${s.ap} ${t("stat.ap")}`}
                     title={s.name[en]}
-                    className={cn("relative block aspect-square w-full overflow-hidden rounded-lg border-2 bg-muted", on ? "border-brand ring-2 ring-brand/40" : "border-transparent hover:border-brand/50")}
+                    className={cn("group block h-full w-full rounded-lg pt-0.5 text-center", on ? "bg-brand/15" : "hover:bg-muted")}
                   >
+                    <span className={cn("relative mx-auto block size-11 overflow-hidden rounded-lg border-2 bg-muted", on ? "border-brand ring-2 ring-brand/40" : "border-transparent group-hover:border-brand/50")}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={s.img} alt="" width={48} height={48} loading="lazy" className={cn("size-full object-cover", lim && "opacity-40 grayscale")} />
                     <span className="absolute right-0 bottom-0 rounded-tl-md bg-background/90 px-1 text-[11px] leading-4 font-bold tabular-nums">{costOf(s)}</span>
                     <span className="absolute top-0 left-0 flex overflow-hidden rounded-br-md text-background" aria-hidden>
                       {familiesOf(s).filter((f) => f !== "hit").map((f) => { const { icon: Icon, bg } = MARK[f]; return <span key={f} className={cn("grid size-4 place-items-center", bg)}><Icon className="size-3" /></span>; })}
                     </span>
+                    </span>
+                    <span lang={lang} className={cn("mt-0.5 line-clamp-2 h-6 text-[11px] leading-3 break-words hyphens-auto", on ? "font-semibold" : lim ? "text-muted-foreground" : "")}>{s.name[en]}</span>
                   </button>
                 </li>
               );
@@ -673,7 +676,7 @@ export function PoutchUi() {
           </ul>
             </div>
           </section>
-          <div className="flex items-center gap-1.5 border-t border-border p-2 sm:gap-2">
+          <div className="sticky bottom-[4.75rem] z-20 flex items-center gap-1.5 border-t border-border bg-card p-2 sm:gap-2 lg:static">
             <span className="grid h-11 min-w-12 shrink-0 place-items-center rounded-lg bg-info-surface px-1.5 text-center leading-none text-info-text"><b className="flex items-center gap-1 text-lg tabular-nums"><StatIcon k="ap" />{ap}</b><span className="text-[10px]">{t("stat.ap")}</span></span>
             <span className="grid h-11 min-w-12 shrink-0 place-items-center rounded-lg bg-success/15 px-1.5 text-center leading-none"><b className="flex items-center gap-1 text-lg tabular-nums"><StatIcon k="mp" />{mp}</b><span className="text-[10px]">{t("stat.mp")}</span></span>
             <button type="button" onClick={endTurn} className="btn-press ml-auto h-11 min-w-0 flex-1 bg-brand px-2 text-sm leading-tight sm:flex-none sm:px-4 font-bold text-on-brand">{t("poutchEndTurn")}</button>

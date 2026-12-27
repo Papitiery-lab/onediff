@@ -29,6 +29,11 @@ describe("fightStats", () => {
     expect(s.strengths.map(([c]) => c)).toEqual(["sram"]);
   });
   it("keeps rating notes oldest first", () => expect(s.ratings.map((r) => r.rating)).toEqual([1500, 1530]));
+  it("groups the fights by team, whatever the order of the teammates, once every teammate is noted", () => {
+    const team = (i: number, win: boolean, ally: string[], mode: Fight["mode"] = "3v3") => f(i, win, ["iop"], { mode, ally });
+    const { byTeam } = fightStats([team(1, true, ["eniripsa", "sram"]), team(2, false, ["sram", "eniripsa"]), team(3, true, ["sram", ""]), team(4, true, ["eniripsa"], "2v2"), f(5, true, ["iop"])]);
+    expect(byTeam).toEqual([{ team: ["cra", "eniripsa", "sram"], tally: { n: 2, w: 1 } }, { team: ["cra", "eniripsa"], tally: { n: 1, w: 1 } }]);
+  });
   it("handles an empty log", () => {
     const e = fightStats([]);
     expect(e.total.n).toBe(0);
@@ -42,6 +47,12 @@ describe("cleanFight", () => {
     expect(c?.opp).toEqual(["iop", "", "sram"]);
     expect(c?.oppName).toHaveLength(40);
     expect(c?.rating).toBe(1235);
+  });
+  it("keeps as many teammates as the mode has", () => {
+    const base = { id: "a1", at: "2026-12-26T10:00:00Z", win: true, mine: "cra", opp: [], ally: ["iop", "sram", "xelor"] };
+    expect(cleanFight({ ...base, mode: "3v3" })?.ally).toEqual(["iop", "sram"]);
+    expect(cleanFight({ ...base, mode: "2v2" })?.ally).toEqual(["iop"]);
+    expect(cleanFight({ ...base, mode: "1v1" })?.ally).toBeUndefined();
   });
   it("refuses wrong data", () => {
     expect(cleanFight({ id: "a", at: "nope", mode: "1v1", win: true })).toBeNull();

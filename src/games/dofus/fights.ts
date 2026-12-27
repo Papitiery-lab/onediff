@@ -15,6 +15,8 @@ export type Fight = {
   win: boolean;
   /** The player's class (slug) and the opponents' classes (slugs; empty = not noted). */
   mine: string;
+  /** The teammates' classes (slugs; empty = not noted), in 2v2 and 3v3. */
+  ally?: string[];
   opp: string[];
   oppName: string;
   /** Kolizéum rating after the fight, when the player notes it. */
@@ -38,6 +40,8 @@ export type FightStats = {
   byMode: Record<Mode, Tally>;
   byOpp: [string, Tally][];
   byMine: [string, Tally][];
+  /** The player's teams, their class first, once every teammate is noted: most played first. */
+  byTeam: { team: string[]; tally: Tally }[];
   /** Newest first, at most 10: true = win. */
   form: boolean[];
   streak: { win: boolean; n: number };
@@ -56,6 +60,7 @@ export function fightStats(fights: Fight[]): FightStats {
   const byMode = Object.fromEntries(MODES.map((m) => [m, { n: 0, w: 0 }])) as Record<Mode, Tally>;
   const opp = new Map<string, Tally>();
   const mine = new Map<string, Tally>();
+  const teams = new Map<string, Tally>();
   for (const f of sorted) {
     total.n++;
     if (f.win) total.w++;
@@ -66,6 +71,8 @@ export function fightStats(fights: Fight[]): FightStats {
     }
     for (const c of new Set(f.opp.filter(Boolean))) add(opp, c, f.win);
     if (f.mine) add(mine, f.mine, f.win);
+    const mates = (f.ally ?? []).filter(Boolean);
+    if (f.mine && mates.length > 0 && mates.length === OPPONENTS[f.mode] - 1) add(teams, [f.mine, ...mates.sort()].join("+"), f.win);
   }
   let streakN = 0;
   const streakWin = sorted[0]?.win ?? true;
@@ -86,6 +93,7 @@ export function fightStats(fights: Fight[]): FightStats {
     byMode,
     byOpp: [...opp].sort((a, b) => b[1].n - a[1].n),
     byMine: [...mine].sort((a, b) => b[1].n - a[1].n),
+    byTeam: [...teams].sort((a, b) => b[1].n - a[1].n).map(([k, tally]) => ({ team: k.split("+"), tally })),
     form: sorted.slice(0, 10).map((f) => f.win),
     streak: { win: streakWin, n: streakN },
     bestWinStreak: best,
@@ -103,9 +111,11 @@ export function cleanFight(x: unknown): Fight | null {
   if (!MODES.includes(f.mode as Mode) || typeof f.win !== "boolean") return null;
   const slug = (s: unknown) => (typeof s === "string" && /^[a-z0-9-]{1,24}$/.test(s) ? s : "");
   const opp = Array.isArray(f.opp) ? f.opp.map(slug).slice(0, 3) : [];
+  const ally = Array.isArray(f.ally) ? f.ally.map(slug).slice(0, OPPONENTS[f.mode as Mode] - 1) : [];
   const rating = typeof f.rating === "number" && Number.isFinite(f.rating) ? Math.max(0, Math.min(99_999, Math.round(f.rating))) : undefined;
   return {
     id: f.id, at: f.at, mode: f.mode as Mode, win: f.win, mine: slug(f.mine), opp,
+    ...(ally.some(Boolean) ? { ally } : {}),
     oppName: typeof f.oppName === "string" ? f.oppName.slice(0, 40) : "",
     ...(rating != null ? { rating } : {}),
     ...(typeof f.buildId === "string" && f.buildId.length <= 64 ? { buildId: f.buildId } : {}),
