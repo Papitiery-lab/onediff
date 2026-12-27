@@ -2,7 +2,7 @@ import creaturesData from "../data/creatures.json";
 import type { Birth, Summoning } from "../spell-damage";
 import type { Active } from "./bonus";
 import type { Attacker } from "./damage";
-import { inZone, key, TRAINING, type Cell } from "./grid";
+import { FIELD, inZone, key, type Cell } from "./grid";
 import type { Body } from "./moves";
 
 /**
@@ -59,7 +59,7 @@ export type Plan = { creature: Creature; put: Cell[]; out: number[]; over: boole
  * @param room summons the player can still have: characteristic "Invocations", minus those that count
  * @returns the plan, why it is refused, or null when the spell simply does something else on this cell (it is occupied)
  */
-export function plan(rows: Birth[], from: Cell, aim: Cell, standing: Standing[], busy: (c: Cell) => boolean, room: number, field = TRAINING): Plan | Refused | null {
+export function plan(rows: Birth[], from: Cell, aim: Cell, standing: Standing[], busy: (c: Cell) => boolean, room: number): Plan | Refused | null {
   const there = standing.find((s) => key(s.at) === key(aim));
   if (rows[0].over.length) {
     const target = there && rows.some((r) => r.over.includes(there.id)) ? there : null;
@@ -79,7 +79,7 @@ export function plan(rows: Birth[], from: Cell, aim: Cell, standing: Standing[],
   const gone = new Set(standing.filter((s) => leaving.includes(s.n)).map((s) => key(s.at)));
   const free = (c: Cell) => !busy(c) || gone.has(key(c));
   const far = (c: Cell) => Math.abs(c.x - aim.x) + Math.abs(c.y - aim.y);
-  const put = (row.many === 1 ? [aim] : field.cells.filter((c) => inZone(row.shape, row.p1, row.p2, from, aim, c)).sort((a, b) => far(a) - far(b))).filter(free).slice(0, row.many);
+  const put = (row.many === 1 ? [aim] : FIELD.filter((c) => inZone(row.shape, row.p1, row.p2, from, aim, c)).sort((a, b) => far(a) - far(b))).filter(free).slice(0, row.many);
   if (!put.length) return null;
   if (creature.bomb && standing.filter((s) => creatureOf(s.id, creature.rank)?.bomb).length >= MAX_BOMBS) return "bombs";
   if (creature.slot && creature.slot > room + (leaving.length ? creature.slot : 0)) return "summons";

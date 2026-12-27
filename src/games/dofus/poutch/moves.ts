@@ -1,5 +1,5 @@
 import type { Move, TrapEffect, TrapKind } from "../spell-damage";
-import { aligned, dist, inside, inZone, key, same, type Cell, type Field } from "./grid";
+import { aligned, dist, inside, inZone, key, same, type Cell } from "./grid";
 
 /**
  * Movements on the Poutch: who goes where when a spell pushes, pulls, jumps or swaps. Pure, our own code.
@@ -28,8 +28,6 @@ export type Places = {
   carried: boolean;
   traps?: Laid[];
   allies?: Body[];
-  /** Where the fight takes place: the training field unless said. */
-  field?: Field;
   /** The player, who laid the traps and carries the dummy: the caster, unless a summon casts. */
   owner?: "me" | 0;
 };
@@ -73,7 +71,7 @@ const mirror = (c: Cell, center: Cell): Cell => ({ x: 2 * center.x - c.x, y: 2 *
 
 /** The board while things move. Every movement goes through here, so that no trap is missed. */
 function board(start: Places) {
-  const { walls, field } = start;
+  const { walls } = start;
   const owner = start.owner ?? "me";
   const s = {
     me: { at: start.me, before: start.meBefore }, dummy: { at: start.dummy, before: start.dummyBefore }, allies: (start.allies ?? []).map((a) => ({ ...a })),
@@ -81,7 +79,7 @@ function board(start: Places) {
   };
   const body = (who: Who) => (typeof who === "number" ? s.allies.find((a) => a.n === who)! : s[who]);
   const everyone = (): Who[] => ["dummy", "me", ...s.allies.map((a) => a.n)];
-  const wall = (c: Cell) => !inside(c, field) || walls.has(key(c));
+  const wall = (c: Cell) => !inside(c) || walls.has(key(c));
   const taken = (c: Cell, but?: Who) => everyone().some((w) => w !== but && same(body(w).at, c));
   const free = (c: Cell) => !wall(c) && !taken(c);
   const trapped = (c: Cell) => s.traps.some((t) => covers(t, c));
@@ -150,7 +148,7 @@ function board(start: Places) {
     return { went: dist(was, to), crash: 0 };
   };
   const end = (crash = 0, went = 0): Moved => ({
-    me: s.me.at, meBefore: s.me.before, dummy: s.dummy.at, dummyBefore: s.dummy.before, allies: s.allies, carried: s.carried, traps: s.traps, sprung: s.sprung, walls, field, owner, crash, went,
+    me: s.me.at, meBefore: s.me.before, dummy: s.dummy.at, dummyBefore: s.dummy.before, allies: s.allies, carried: s.carried, traps: s.traps, sprung: s.sprung, walls, owner, crash, went,
   });
   return { s, body, wall, free, taken, trapped, go, swap, shove, turn, end };
 }
@@ -209,7 +207,7 @@ export function play(moves: Move[], start: Places, aim: Cell): Moved {
         else if (m.shape === 108 && !same(aim, s.me.at)) {
           // "The first free cell between the target and the caster".
           const dir = heading(aim, s.me.at);
-          for (let c = dir && step(aim, dir); dir && c && inside(c, start.field) && !same(c, s.me.at); c = step(c, dir)) if (free(c)) { b.go("me", c); break; }
+          for (let c = dir && step(aim, dir); dir && c && inside(c) && !same(c, s.me.at); c = step(c, dir)) if (free(c)) { b.go("me", c); break; }
         }
         break;
       }
