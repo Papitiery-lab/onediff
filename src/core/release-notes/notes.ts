@@ -20,21 +20,6 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 export const NOTES: ReleaseNote[] = [
   {
     date: "2026-12-27",
-    title: b("Dofus : tes coéquipiers au Suivi Kolizéum, le nom des sorts au Poutch", "Dofus: your teammates in the Kolizeum tracker, spell names at the Poutch"),
-    summary: b("Note la classe de tes coéquipiers en 2v2 et 3v3, et lis chaque sort d'un coup d'œil.", "Note your teammates' classes in 2v2 and 3v3, and read every spell at a glance."),
-    groups: [
-      {
-        title: b("Dofus", "Dofus"),
-        items: [
-          b("Suivi Kolizéum : ajoute un coéquipier en 2v2, deux en 3v3, et découvre avec qui tu gagnes le plus.", "Kolizeum tracker: add one teammate in 2v2, two in 3v3, and see who you win with the most."),
-          b("Le nom de chaque sort se lit d'un coup d'œil, pour ta classe, les sorts communs et tes invocations.", "Each spell's name is there at a glance, for your class, the common spells and your summons."),
-          b("Sur téléphone, tes PA, tes PM et « Finir le tour » restent toujours à portée de pouce.", "On a phone, your AP, your MP and \"End turn\" always stay within reach."),
-        ],
-      },
-    ],
-  },
-  {
-    date: "2026-12-27",
     title: b("Dofus : l'atelier de craft", "Dofus: the craft workshop"),
     summary: b(
       "Choisis un build : l'atelier réunit toutes les ressources à trouver, et tu notes ce que tu as déjà.",
