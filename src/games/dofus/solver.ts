@@ -136,7 +136,7 @@ export function* solve(input: SolverInput): Generator<Progress, SolvedBuild[], v
   const scored = new Map<number, number>();
   for (const it of input.items) if (it.l <= input.level && !it.u && !input.banned.has(it.i) && useful(it)) scored.set(it.i, itemHeuristic(it, input.objectives));
   for (const id of SLOT_IDS) {
-    cands[id] = input.items.filter((it) => scored.has(it.i) && it.k !== "prysma" && fitsSlot(it, id)).sort((a, b) => (scored.get(b.i) ?? 0) - (scored.get(a.i) ?? 0));
+    cands[id] = input.items.filter((it) => scored.has(it.i) && fitsSlot(it, id)).sort((a, b) => (scored.get(b.i) ?? 0) - (scored.get(a.i) ?? 0));
   }
   const free = SLOT_IDS.filter((s) => input.locked[s] == null);
   const lockedIds = new Set(Object.values(input.locked).filter((v): v is number => v != null));

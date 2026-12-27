@@ -11,15 +11,13 @@ import { computeBuild, encodeBuild, itemIcon, SLOT_IDS, type Build } from "../mo
 import { SegmentedButtons } from "./ui";
 import { newId, useBuilds } from "./my-data";
 import { useCatalog } from "./use-catalog";
-import { hasTags, modeOf, type ModeTag } from "../modes";
-import { ModeBadges, ModeFilter } from "./mode-ui";
 import { BuildStats } from "./stat-icon";
 
 type Lang = "fr" | "en";
 type Who = "all" | "official" | "players";
 const FIELD = "h-11 rounded-lg border border-border bg-background px-3 text-sm";
 
-const asBuild = (g: GalleryBuild, copySuffix: string): Build => ({ id: newId(), at: new Date().toISOString(), name: `${g.name} (${copySuffix})`, cls: g.cls, level: g.level, roll: g.roll, slots: g.slots, points: g.points, exo: g.exo, mode: g.mode, scrolls: g.scrolls, note: "", source: "copy" });
+const asBuild = (g: GalleryBuild, copySuffix: string): Build => ({ id: newId(), at: new Date().toISOString(), name: `${g.name} (${copySuffix})`, cls: g.cls, level: g.level, roll: g.roll, slots: g.slots, points: g.points, exo: g.exo, scrolls: g.scrolls, note: "", source: "copy" });
 
 /** The public builds: 1DIFF's own first, then the players'. Anyone can reuse one (a copy they can edit). */
 export function GalleryUi() {
@@ -33,7 +31,6 @@ export function GalleryUi() {
   const [level, setLevel] = useState(0);
   const [cls, setCls] = useState("");
   const [q, setQ] = useState("");
-  const [tags, setTags] = useState<ModeTag[]>([]);
 
   const load = () =>
     fetch("/api/dofus/galerie", { cache: "no-store" })
@@ -46,8 +43,7 @@ export function GalleryUi() {
 
   const levels = useMemo(() => [...new Set((list ?? []).map((b) => b.level))].sort((a, b) => b - a), [list]);
   const classes = useMemo(() => (cat ? [...new Set((list ?? []).map((b) => b.cls).filter(Boolean))].flatMap((s) => (cat.classBySlug.get(s) ? [cat.classBySlug.get(s)!] : [])) : []), [list, cat]);
-  const stats = useMemo(() => new Map(cat ? (list ?? []).map((b) => [b.id, computeBuild({ note: "", ...b, source: undefined }, cat.itemById, cat.setById, cat.classBySlug.get(b.cls)).stats]) : []), [list, cat]);
-  const shown = useMemo(() => (list ?? []).filter((b) => hasTags(modeOf(b.mode, stats.get(b.id) ?? {}), tags) && (who === "all" || (who === "official") === b.official) && (!level || b.level === level) && (!cls || b.cls === cls) && (!q.trim() || b.name.toLowerCase().includes(q.trim().toLowerCase()))), [list, who, level, cls, q, tags, stats]);
+  const shown = useMemo(() => (list ?? []).filter((b) => (who === "all" || (who === "official") === b.official) && (!level || b.level === level) && (!cls || b.cls === cls) && (!q.trim() || b.name.toLowerCase().includes(q.trim().toLowerCase()))), [list, who, level, cls, q]);
 
   const report = async (b: GalleryBuild) => {
     await fetch("/api/dofus/galerie/signaler", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: b.id }) });
@@ -86,7 +82,6 @@ export function GalleryUi() {
         )}
         <SegmentedButtons label={t("galleryWho")} value={who} onChange={setWho} items={(["all", "official", "players"] as const).map((k) => ({ id: k, label: t(`galleryWho_${k}` as "galleryWho_all") }))} />
       </div>
-      <ModeFilter value={tags} onChange={setTags} />
 
       {shown.length === 0 ? (
         <p className="rounded-xl border border-dashed border-border p-6 text-sm text-muted-foreground">{t("galleryEmpty")}</p>
@@ -94,6 +89,7 @@ export function GalleryUi() {
         <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
           {shown.map((b) => {
             const cls = cat.classBySlug.get(b.cls);
+            const c = computeBuild({ id: b.id, at: b.at, note: "", name: b.name, cls: b.cls, level: b.level, roll: b.roll, scrolls: b.scrolls, slots: b.slots, points: b.points, exo: b.exo }, cat.itemById, cat.setById, cls);
             const placed = SLOT_IDS.map((s) => (b.slots[s] != null ? cat.itemById.get(b.slots[s] as number) : undefined)).filter((x) => !!x);
             return (
               <li key={b.id} className="space-y-3 rounded-xl border border-border bg-card p-4">
@@ -116,8 +112,7 @@ export function GalleryUi() {
                     <img key={it!.i} src={itemIcon(it!.ic)} alt={itemName(it!, lang)} title={itemName(it!, lang)} width={32} height={32} loading="lazy" className="size-8 rounded bg-muted object-contain" />
                   ))}
                 </div>
-                <ModeBadges mode={b.mode} stats={stats.get(b.id) ?? {}} />
-                <BuildStats stats={stats.get(b.id) ?? {}} names={(k) => t(`stat.${k}` as "stat.ap")} />
+                <BuildStats stats={c.stats} names={(k) => t(`stat.${k}` as "stat.ap")} />
                 {b.source && (
                   <p className="text-xs text-muted-foreground">
                     {t("gallerySeen")}{" "}

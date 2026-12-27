@@ -14,7 +14,7 @@ export async function generateMetadata() {
   return dofusSeo("/dofus/encyclopedie", t("encTitle"), t("encSeo"));
 }
 
-const SLOTS: Slot[] = ["amulet", "ring", "belt", "boots", "hat", "cloak", "shield", "weapon", "pet", "mount", "dofus", "trophy", "prysma"];
+const SLOTS: Slot[] = ["amulet", "ring", "belt", "boots", "hat", "cloak", "shield", "weapon", "pet", "mount", "dofus", "trophy"];
 const PAGE = 48;
 
 type Sp = Promise<Record<string, string | string[] | undefined>>;

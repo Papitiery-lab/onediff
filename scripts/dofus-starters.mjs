@@ -61,9 +61,7 @@ for (const b of old) {
   seen.add(Object.values(next.x.slots).sort().join());
   const s = next.x.stats;
   console.log(b.id.padEnd(30), `PA ${s.ap} PM ${s.mp} PO ${s.range} vit ${s.vit} ${b.element} ${s[b.element]} pui ${s.power} dmg ${s.dmg}+${s[DMG[b.element]]} crit ${s.crit}`, Object.keys(next.x.slots).length);
-  // The mode the site filters by: the element it was made for, and its style when it has one.
-  const st = { tank: "tank", retrait: "removal" }[b.style];
-  out.push({ ...next.b, mode: { el: [b.element], ...(st ? { st: [st] } : {}) } });
+  out.push(next.b);
 }
 writeFileSync(new URL("starters.json", DATA), JSON.stringify(out));
 await vite.close();

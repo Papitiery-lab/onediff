@@ -19,7 +19,7 @@ const get = async (url) => {
 /** Slot of an item type (French name from the API). Types missing here (tax collector gear, tools, companions) are left out. */
 const SLOT = {
   Amulette: "amulet", Anneau: "ring", Ceinture: "belt", Bottes: "boots", Chapeau: "hat", Cape: "cloak", Bouclier: "shield",
-  Familier: "pet", Montilier: "pet", Dragodinde: "mount", Muldo: "mount", Volkorne: "mount", Dofus: "dofus", "Trophée": "trophy", Prysmaradite: "prysma",
+  Familier: "pet", Montilier: "pet", Dragodinde: "mount", Muldo: "mount", Volkorne: "mount", Dofus: "dofus", "Trophée": "trophy",
   "Épée": "weapon", "Marteau": "weapon", "Bâton": "weapon", Dague: "weapon", Baguette: "weapon", Arc: "weapon", Hache: "weapon", Pelle: "weapon", Lance: "weapon", Faux: "weapon",
 };
 

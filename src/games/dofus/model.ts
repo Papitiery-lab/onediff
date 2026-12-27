@@ -1,10 +1,8 @@
-import { cleanMode, type PlayMode } from "./modes";
-
 /**
  * Dofus PvP: the build model. Pure functions only (no React, no fetch), so the page, the share link and the tests use the same code.
  * Data comes from src/games/dofus/data (a snapshot of dofusdude and DofusDB, see scripts/dofus-snapshot.mjs).
  */
-export type Slot = "amulet" | "ring" | "belt" | "boots" | "hat" | "cloak" | "shield" | "weapon" | "pet" | "mount" | "dofus" | "trophy" | "prysma";
+export type Slot = "amulet" | "ring" | "belt" | "boots" | "hat" | "cloak" | "shield" | "weapon" | "pet" | "mount" | "dofus" | "trophy";
 /** One effect line of an item: [effect id, min, max]. */
 export type Effect = [id: number, min: number, max: number];
 export type Cond = [number, "<" | ">" | "=", number] | ["and" | "or", ...Cond[]];
@@ -42,11 +40,11 @@ export type ClassInfo = {
 export type CapKey = "vit" | "wis" | "str" | "int" | "cha" | "agi";
 export const CAP_KEYS: CapKey[] = ["vit", "wis", "str", "int", "cha", "agi"];
 
-/** The 17 places of a build. A Dofus, a trophy or a prysmaradite fits any of the six last ones. */
+/** The 17 places of a build. A Dofus or a trophy fits any of the six last ones. */
 export const SLOT_IDS = ["amulet", "ring1", "ring2", "belt", "boots", "hat", "cloak", "shield", "weapon", "pet", "mount", "d1", "d2", "d3", "d4", "d5", "d6"] as const;
 export type SlotId = (typeof SLOT_IDS)[number];
 export const slotKind = (id: SlotId): "amulet" | "ring" | "belt" | "boots" | "hat" | "cloak" | "shield" | "weapon" | "pet" | "mount" | "relic" => (id.startsWith("ring") ? "ring" : id.startsWith("d") ? "relic" : (id as "amulet"));
-export const slotsFor = (k: Slot): SlotId[] => (k === "ring" ? ["ring1", "ring2"] : k === "dofus" || k === "trophy" || k === "prysma" ? ["d1", "d2", "d3", "d4", "d5", "d6"] : [k as SlotId]);
+export const slotsFor = (k: Slot): SlotId[] => (k === "ring" ? ["ring1", "ring2"] : k === "dofus" || k === "trophy" ? ["d1", "d2", "d3", "d4", "d5", "d6"] : [k as SlotId]);
 export const fitsSlot = (item: Pick<Item, "k">, slot: SlotId): boolean => slotsFor(item.k).includes(slot);
 
 /** Statistics we add up, by effect id. Everything else on an item is shown but not summed. */
@@ -112,8 +110,6 @@ export type Build = {
   points: Points;
   /** Exotic bonuses added by magecraft: +1 AP, MP or range on a place. */
   exo?: Partial<Record<SlotId, Exo>>;
-  /** How it is played (elements when corrected by hand, style). No effect on the numbers. */
-  mode?: PlayMode;
   scrolls: boolean;
   note: string;
   /** The character drawn on the sheet: "f" for the female one. No effect on the numbers. */
@@ -151,7 +147,7 @@ export type Computed = {
   /** Pieces worn per set id, and the set bonus line each one added. */
   sets: { id: number; count: number }[];
   capital: { used: number; total: number };
-  warnings: ("duplicate" | "level" | "capital" | "petMount" | "condition" | "prysma")[];
+  warnings: ("duplicate" | "level" | "capital" | "petMount" | "condition")[];
   /** Items whose equip condition is not met by the build. */
   blocked: number[];
 };
@@ -207,8 +203,6 @@ export function computeBuild(build: Build, byId: Map<number, Item>, setsById: Ma
     if (bonus) add(bonus, "max");
   }
   if (build.slots.pet != null && build.slots.mount != null) warnings.add("petMount");
-  // The game takes a single prysmaradite.
-  if (SLOT_IDS.filter((s) => byId.get(build.slots[s] ?? -1)?.k === "prysma").length > 1) warnings.add("prysma");
   // At most one exotic AP, MP and range count per character, whatever the number of items carrying one.
   for (const k of EXO_KEYS) if (SLOT_IDS.some((s) => build.exo?.[s] === k && canExo(byId.get(build.slots[s] ?? -1), k))) stats[k] += 1;
   // Game rule (Ankama devblog, restrictions PA/PM/PO): at most 12 AP, 6 MP and 9 range per character from gear.
@@ -261,12 +255,12 @@ export function parseItemList(text: string, items: Item[]): { slots: Partial<Rec
   return { slots, unknown };
 }
 
-type Packed = { n: string; c: string; l: number; r: Roll; s: number[]; p: number[]; sc: 0 | 1; o: string; x?: Build["exo"]; m?: PlayMode };
+type Packed = { n: string; c: string; l: number; r: Roll; s: number[]; p: number[]; sc: 0 | 1; o: string; x?: Build["exo"] };
 const POINT_ORDER: CapKey[] = ["vit", "wis", "str", "int", "cha", "agi"];
 
 /** A build as a short text for a share link (URL-safe). Nothing about the player is in it. */
 export function encodeBuild(b: Build): string {
-  const packed: Packed = { n: b.name, c: b.cls, l: b.level, r: b.roll, s: SLOT_IDS.map((s) => b.slots[s] ?? 0), p: POINT_ORDER.map((k) => b.points[k]), sc: b.scrolls ? 1 : 0, o: b.note, ...(b.exo && Object.keys(b.exo).length ? { x: b.exo } : {}), ...(b.mode ? { m: b.mode } : {}) };
+  const packed: Packed = { n: b.name, c: b.cls, l: b.level, r: b.roll, s: SLOT_IDS.map((s) => b.slots[s] ?? 0), p: POINT_ORDER.map((k) => b.points[k]), sc: b.scrolls ? 1 : 0, o: b.note, ...(b.exo && Object.keys(b.exo).length ? { x: b.exo } : {}) };
   const bytes = new TextEncoder().encode(JSON.stringify(packed));
   let bin = "";
   for (const x of bytes) bin += String.fromCharCode(x);
@@ -279,9 +273,7 @@ export function decodeBuild(code: string, id: string, now = new Date().toISOStri
     if (!Array.isArray(p.s) || p.s.length !== SLOT_IDS.length || !Array.isArray(p.p) || p.p.length !== 6) return null;
     const num = (x: unknown, max: number) => (typeof x === "number" && Number.isFinite(x) ? Math.min(max, Math.max(0, Math.floor(x))) : 0);
     const exo = cleanExo(p.x);
-    const mode = cleanMode(p.m);
     return {
-      ...(mode ? { mode } : {}),
       ...(exo ? { exo } : {}),
       id, at: now, name: String(p.n ?? "").slice(0, 60), cls: String(p.c ?? "").slice(0, 24), level: Math.min(200, Math.max(1, num(p.l, 200) || 200)),
       roll: p.r === "min" || p.r === "avg" ? p.r : "max",

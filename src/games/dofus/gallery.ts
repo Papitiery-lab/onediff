@@ -1,6 +1,5 @@
 import type { Build, ClassInfo, Item, ItemSet, Points } from "./model";
 import { CAP_KEYS, SLOT_IDS, cleanExo, computeBuild } from "./model";
-import { cleanMode } from "./modes";
 
 /** What a visitor sees of a public build. `official` marks the builds 1DIFF composed itself (no player behind them). */
 export type GalleryBuild = {
@@ -13,7 +12,6 @@ export type GalleryBuild = {
   slots: Build["slots"];
   points: Points;
   exo?: Build["exo"];
-  mode?: Build["mode"];
   author: string;
   official: boolean;
   at: string;
@@ -56,9 +54,8 @@ export function cleanBuild(v: unknown): Omit<GalleryBuild, "id" | "author" | "of
   const pts = (o.points ?? {}) as Record<string, unknown>;
   const points = Object.fromEntries(CAP_KEYS.map((k) => [k, Math.min(999, Math.max(0, Math.floor(Number(pts[k]) || 0)))])) as Points;
   const exo = cleanExo(o.exo);
-  const mode = cleanMode(o.mode);
   const roll = o.roll === "avg" || o.roll === "min" ? o.roll : "max";
-  return { name, cls: cleanText(o.cls, 40), level, roll, scrolls: o.scrolls !== false, slots, points, ...(exo ? { exo } : {}), ...(mode ? { mode } : {}) };
+  return { name, cls: cleanText(o.cls, 40), level, roll, scrolls: o.scrolls !== false, slots, points, ...(exo ? { exo } : {}) };
 }
 
 /** Is the build wearable in game as far as our data knows? Returns the reason it is not, or null. */

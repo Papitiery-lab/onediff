@@ -1,8 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { ArrowLeftRight, ChevronDown, Mars, Swords, Venus, X } from "lucide-react";
+import { ChevronDown, Mars, Search, Swords, Venus, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { toast } from "@/components/common/toaster";
 import { CopyButton } from "@/components/common/copy-button";
@@ -10,18 +10,23 @@ import { Link, useRouter } from "@/i18n/navigation";
 import { SectionTitle } from "@/components/common/section-title";
 import { CharacterStage, SheetPassives, SheetStats, SheetTotals } from "./character-sheet";
 import { ClassPicker, SegmentedButtons } from "./ui";
-import { className as classLabel, itemName } from "../catalog-lite";
-import { CAP_KEYS, EXO_KEYS, canExo, withExo, computeBuild, decodeBuild, encodeBuild, itemIcon, newBuild, parseItemList, slotsFor, type Build, type CapKey, type Roll, type SlotId } from "../model";
+import { className as classLabel, itemName, typeLabel, type Catalog } from "../catalog-lite";
+import { CAP_KEYS, EXO_KEYS, canExo, withExo, computeBuild, decodeBuild, encodeBuild, fitsSlot, fold, itemIcon, newBuild, parseItemList, slotsFor, type Build, type CapKey, type Item, type Roll, type SlotId } from "../model";
 import { useBuilds, newId } from "./my-data";
 import { useCatalog } from "./use-catalog";
-import { ItemPicker, KeyLines } from "./item-picker";
-import { noFilters, type ItemFilters } from "../item-search";
-import { ModePicker } from "./mode-ui";
-import { StatIcon } from "./stat-icon";
+import { EffectList, StatIcon } from "./stat-icon";
 
 type Lang = "fr" | "en";
 const CAP_LABEL: Record<CapKey, string> = { vit: "vit", wis: "wis", str: "str", int: "int", cha: "cha", agi: "agi" };
 const FIELD = "h-10 w-full rounded-lg border border-border bg-background px-3 text-sm";
+
+/** The effect lines shown under an item in the picker: the few that matter most in PvP come first. */
+const FIRST = [12, 8, 31, 28, 34, 63, 37, 17, 16, 75, 39, 64, 50, 26, 59, 9];
+function KeyLines({ it, cat, lang }: { it: Item; cat: Catalog; lang: Lang }) {
+  const rank = (id: number) => (FIRST.includes(id) ? FIRST.indexOf(id) : 99);
+  const first = [...it.f].sort((a, b) => rank(a[0]) - rank(b[0])).filter((e) => e[0] !== 98 && (e[1] !== 0 || e[2] !== 0)).slice(0, 4);
+  return <EffectList inline meta={cat.meta} effects={first} lang={lang} />;
+}
 
 export function BuildEditor() {
   const t = useTranslations("Dofus");
@@ -32,20 +37,20 @@ export function BuildEditor() {
   const [build, setBuild] = useState<Build>(() => newBuild("pending"));
   const [open, setOpen] = useState<SlotId | null>(null);
   const [classOpen, setClassOpen] = useState(false);
-  const [filters, setFilters] = useState<ItemFilters>(() => noFilters());
+  const [q, setQ] = useState("");
+  const [fitLevel, setFitLevel] = useState(true);
   const [listText, setListText] = useState("");
   const [unknown, setUnknown] = useState<string[]>([]);
   const started = useRef(false);
+  const picker = useRef<HTMLDivElement>(null);
 
   // Opens what the address asks for, once the catalog and the saved builds are read: a shared build, a saved one, or an item to add.
   useEffect(() => {
     if (started.current || !cat || !ready) return;
+    started.current = true;
     const p = new URLSearchParams(window.location.search);
     const share = p.get("partage");
     const mine = p.get("b");
-    // Saved on another device: the account's list comes a moment after the browser's, this runs again when it does.
-    if (!share && mine && !saved.some((s) => s.id === mine)) return;
-    started.current = true;
     const add = Number(p.get("add"));
     const cls = p.get("classe") ?? "";
     let b: Build | null = null;
@@ -58,11 +63,9 @@ export function BuildEditor() {
       const free = slotsFor(item.k).find((s) => taken[s] == null);
       if (free) base = { ...base, slots: { ...base.slots, [free]: item.i } };
     }
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     setBuild(base);
   }, [cat, ready, saved]);
 
-  const closePicker = useCallback(() => setOpen(null), []);
   const result = useMemo(() => (cat ? computeBuild(build, cat.itemById, cat.setById, cat.classBySlug.get(build.cls)) : null), [cat, build]);
   const patch = (p: Partial<Build>) => setBuild((b) => ({ ...b, ...p }));
   const setSlot = (s: SlotId, id?: number) =>
@@ -81,9 +84,15 @@ export function BuildEditor() {
   const toggleSlot = (s: SlotId) => {
     const closing = open === s;
     setOpen(closing ? null : s);
-    // A level range left alone follows the character's level. A name looked for on another place is forgotten.
-    setFilters((f) => ({ ...f, q: "", type: null, ...(f.min === 1 ? { max: build.level } : {}) }));
+    setQ("");
+    if (!closing) requestAnimationFrame(() => picker.current?.scrollIntoView({ behavior: "smooth", block: "nearest" }));
   };
+
+  const candidates = useMemo(() => {
+    if (!cat || !open) return [];
+    const needle = fold(q);
+    return cat.items.filter((it) => fitsSlot(it, open) && (!fitLevel || it.l <= build.level) && (!needle || fold(it.n).includes(needle) || fold(it.e).includes(needle)));
+  }, [cat, open, q, fitLevel, build.level]);
 
   const cls = cat?.classBySlug.get(build.cls);
   const classOpts = (cat?.classes ?? []).map((c) => ({ slug: c.s, name: classLabel(c, lang), img: c.img }));
@@ -111,7 +120,6 @@ export function BuildEditor() {
     setUnknown(r.unknown);
     toast(t("listDone", { n: Object.keys(r.slots).length }));
   };
-  const slotTitle = (s: SlotId) => (s === "pet" || s === "mount" ? t("petOrMount") : t(`slots.${s}` as "slots.amulet"));
   const weapon = build.slots.weapon != null ? cat.itemById.get(build.slots.weapon) : undefined;
   const sex = build.sex ?? "m";
   const worn = open && build.slots[open] != null ? cat.itemById.get(build.slots[open] as number) : undefined;
@@ -148,17 +156,9 @@ export function BuildEditor() {
               </div>
             )}
           </CharacterStage>
-          <div className="grid grid-cols-[minmax(0,3fr)_minmax(0,2fr)] gap-2">
-            <button type="button" onClick={() => router.push(`/dofus/poutch?b=${save().id}`)} className="btn-press flex h-12 items-center justify-center gap-2 bg-brand px-3 font-bold text-on-brand">
-              <Swords className="size-5 shrink-0" aria-hidden /> {t("poutchTest")}
-            </button>
-            <button type="button" onClick={() => router.push(`/dofus/comparer?a=${save().id}`)} className="flex h-12 items-center justify-center gap-2 rounded-lg border border-border bg-card px-3 font-semibold hover:border-brand/60">
-              <ArrowLeftRight className="size-5 shrink-0" aria-hidden /> {t("cmpDo")}
-            </button>
-          </div>
 
           {open && (
-            <ItemPicker cat={cat} slot={open} title={slotTitle(open)} level={build.level} lang={lang} filters={filters} onFilters={setFilters} onClose={closePicker} onPick={(id) => { setSlot(open, id); setOpen(null); }}>
+            <div ref={picker} className="scroll-mt-28 space-y-3 rounded-xl border border-brand/50 bg-card p-3">
               {(open === "pet" || open === "mount") && (
                 <SegmentedButtons label={t("petOrMount")} value={open} onChange={(v) => setOpen(v)} items={[{ id: "pet" as const, label: t("slotPet") }, { id: "mount" as const, label: t("slotMount") }]} />
               )}
@@ -190,7 +190,39 @@ export function BuildEditor() {
                   <p className="text-xs text-muted-foreground">{t("exoHint")}</p>
                 </div>
               )}
-            </ItemPicker>
+              <div className="flex flex-wrap items-center gap-3">
+                <div className="relative min-w-48 flex-1">
+                  <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden />
+                  <input autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("searchItem")} aria-label={t("searchItem")} className={cn(FIELD, "pl-9")} />
+                </div>
+                <label className="flex items-center gap-2 text-sm">
+                  <input type="checkbox" checked={fitLevel} onChange={(e) => setFitLevel(e.target.checked)} /> {t("fitLevel", { n: build.level })}
+                </label>
+                <button type="button" onClick={() => setOpen(null)} className="h-10 rounded-lg border border-border px-3 text-sm hover:bg-muted">
+                  {t("close")}
+                </button>
+              </div>
+              <ul className="grid max-h-[420px] gap-1.5 overflow-y-auto sm:grid-cols-2">
+                {candidates.slice(0, 60).map((it) => (
+                  <li key={it.i}>
+                    <button type="button" onClick={() => { setSlot(open, it.i); setOpen(null); }} className="flex w-full items-center gap-2 rounded-lg border border-border p-2 text-left hover:border-brand/60 hover:bg-muted/50">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={itemIcon(it.ic)} alt="" width={36} height={36} loading="lazy" className="size-9 shrink-0 rounded bg-muted object-contain" />
+                      <span className="min-w-0">
+                        <span className="block truncate text-sm font-medium">{itemName(it, lang)}</span>
+                        <span className="block text-[11px] text-muted-foreground">
+                          {typeLabel(cat.meta, it.t, lang)} · {t("lvl", { n: it.l })}
+                          {it.s ? ` · ${itemName(cat.setById.get(it.s) ?? { n: "", e: "" }, lang)}` : ""}
+                        </span>
+                        <span className="mt-0.5 block text-[11px] text-muted-foreground"><KeyLines it={it} cat={cat} lang={lang} /></span>
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+              {candidates.length === 0 && <p className="text-sm text-muted-foreground">{t("noItem")}</p>}
+              {candidates.length > 60 && <p className="text-xs text-muted-foreground">{t("refine", { n: candidates.length })}</p>}
+            </div>
           )}
         </section>
       </div>
@@ -211,6 +243,9 @@ export function BuildEditor() {
             {t("save")}
           </button>
           <CopyButton text={shareUrl()} label={t("share")} done={t("shareDone")} className="h-10 px-3 text-sm" />
+          <button type="button" onClick={() => router.push(`/dofus/poutch?b=${save().id}`)} className="flex h-10 items-center gap-2 rounded-lg border border-brand px-3 text-sm font-semibold hover:bg-brand/10">
+            <Swords className="size-4" aria-hidden /> {t("poutchTest")}
+          </button>
           <button type="button" onClick={fresh} className="h-10 rounded-lg border border-border px-3 text-sm hover:bg-muted">
             {t("newBuild")}
           </button>
@@ -261,10 +296,6 @@ export function BuildEditor() {
         <section className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_minmax(0,280px)]">
           <input value={build.name} onChange={(e) => patch({ name: e.target.value.slice(0, 60) })} placeholder={t("buildNamePlaceholder")} aria-label={t("buildName")} className={cn(FIELD, "h-12 text-base text-foreground")} />
           <SegmentedButtons label={t("roll")} value={build.roll} onChange={(r) => patch({ roll: r })} items={(["max", "avg", "min"] as Roll[]).map((r) => ({ id: r, label: t(`rolls.${r}` as "rolls.max") }))} />
-        </section>
-        <section className="space-y-3 rounded-xl border border-border bg-card p-4">
-          <SectionTitle>{t("playMode.title")}</SectionTitle>
-          <ModePicker mode={build.mode} stats={result.stats} onChange={(mode) => patch({ mode })} />
         </section>
         <SheetPassives build={build} cat={cat} />
         <section className="space-y-3 rounded-xl border border-border bg-card p-4">

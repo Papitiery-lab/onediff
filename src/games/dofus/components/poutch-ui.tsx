@@ -4,7 +4,6 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { BrickWall, Footprints, Move, RotateCcw, Swords, Undo2 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { Link } from "@/i18n/navigation";
 import { SectionTitle } from "@/components/common/section-title";
 import starters from "../data/starters.json";
 import { className as classLabel, type Catalog } from "../catalog-lite";
@@ -93,20 +92,12 @@ export function PoutchUi() {
   // The build named in the address (from the character sheet), else the last saved one, else one of ours.
   useEffect(() => {
     if (started.current || !ready || !cat) return;
+    started.current = true;
     const asked = new URLSearchParams(window.location.search).get("b");
-    // Saved on another device: the account's list comes a moment after the browser's, this runs again when it does.
-    started.current = !asked || builds.has(asked);
     const first = (asked && builds.get(asked)) || saved[0] || OFFICIAL[0];
     setBuildId(first.id);
     // eslint-disable-next-line react-hooks/set-state-in-effect
     if (first.cls) setCls(first.cls);
-    // Sent here from a build: ready to hit, with its weapon if it reaches the dummy, else with the first spell that does.
-    if (asked && first.id === asked) {
-      const own = spellsOf(cat.classBySlug.get(first.cls || "sacrieur")?.i ?? 0).filter((s) => !s.common && s.level <= first.level);
-      const arm = first.slots.weapon != null ? weaponOf(cat.itemById.get(first.slots.weapon)) : null;
-      const go = [...(arm ? [arm] : []), ...own].find((s) => s.hits.length > 0 && s.firstTurn === 0 && reach(s.range, START_ME, START_DUMMY, new Set()) === "ok");
-      if (go) setSel(go.id);
-    }
   }, [ready, cat, builds, saved]);
 
   const build = builds.get(buildId) ?? null;
@@ -307,7 +298,6 @@ export function PoutchUi() {
             </select>
           </label>
         </div>
-        {saved.some((b) => b.id === buildId) && <Link href={`/dofus/constructeur?b=${buildId}`} className="inline-flex min-h-9 items-center text-sm font-medium underline underline-offset-2">{t("poutchBackToBuild")}</Link>}
         {classOpen && <ClassPicker label={t("class")} classes={classOpts} value={cls} onChange={(v) => { setCls(v); setClassOpen(false); setSel(null); setActive([]); if (build?.cls && build.cls !== v) setBuildId(OFFICIAL.find((b) => b.cls === v)?.id ?? OFFICIAL.find((b) => !b.cls)?.id ?? ""); }} />}
 
         <div className="poutch-field overflow-hidden rounded-2xl border border-border bg-card">

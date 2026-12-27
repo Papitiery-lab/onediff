@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Trash2 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
@@ -10,8 +10,6 @@ import { className as classLabel } from "../catalog-lite";
 import { computeBuild, decodeBuild, encodeBuild, type Build } from "../model";
 import { newId, useBuilds } from "./my-data";
 import { useCatalog } from "./use-catalog";
-import { hasTags, modeOf, type ModeTag } from "../modes";
-import { ModeBadges, ModeFilter } from "./mode-ui";
 import { BuildStats } from "./stat-icon";
 
 type Lang = "fr" | "en";
@@ -23,9 +21,6 @@ export function MyBuilds() {
   const cat = useCatalog();
   const [list, update, ready] = useBuilds();
   const [link, setLink] = useState("");
-  const [tags, setTags] = useState<ModeTag[]>([]);
-  const cards = useMemo(() => (cat ? list.map((b) => ({ b, c: computeBuild(b, cat.itemById, cat.setById, cat.classBySlug.get(b.cls)) })) : []), [cat, list]);
-  const shown = cards.filter(({ b, c }) => hasTags(modeOf(b.mode, c.stats), tags));
   const origin = () => `${window.location.origin}${lang === "en" ? "/en" : ""}`;
 
   const importLink = () => {
@@ -70,16 +65,14 @@ export function MyBuilds() {
             {t("newBuild")}
           </Link>
         </div>
-        {list.length > 1 && <ModeFilter value={tags} onChange={setTags} />}
         {!ready || !cat ? (
           <p className="animate-pulse text-muted-foreground">{t("loading")}</p>
         ) : list.length === 0 ? (
           <p className="rounded-xl border border-dashed border-border p-6 text-sm text-muted-foreground">{t("noBuilds")}</p>
-        ) : shown.length === 0 ? (
-          <p className="rounded-xl border border-dashed border-border p-6 text-sm text-muted-foreground">{t("playMode.noMatch")}</p>
         ) : (
           <ul className="grid gap-3 sm:grid-cols-2">
-            {shown.map(({ b, c }) => {
+            {list.map((b) => {
+              const c = computeBuild(b, cat.itemById, cat.setById, cat.classBySlug.get(b.cls));
               const cls = cat.classBySlug.get(b.cls);
               return (
                 <li key={b.id} className="space-y-3 rounded-xl border border-border bg-card p-4">
@@ -95,14 +88,11 @@ export function MyBuilds() {
                       </p>
                     </div>
                   </div>
-                  <ModeBadges mode={b.mode} stats={c.stats} />
                   <BuildStats stats={c.stats} names={(k) => t(`stat.${k}` as "stat.ap")} />
                   <div className="flex flex-wrap items-center gap-2">
                     <Link href={`/dofus/constructeur?b=${b.id}`} className="btn-press inline-flex h-9 items-center bg-brand px-3 text-sm font-bold text-on-brand">
                       {t("open")}
                     </Link>
-                    <Link href={`/dofus/poutch?b=${b.id}`} className="inline-flex h-9 items-center rounded-lg border border-border px-3 text-sm hover:bg-muted">{t("poutchTest")}</Link>
-                    <Link href={`/dofus/comparer?a=${b.id}`} className="inline-flex h-9 items-center rounded-lg border border-border px-3 text-sm hover:bg-muted">{t("cmpDo")}</Link>
                     <CopyButton text={`${typeof window === "undefined" ? "" : origin()}/dofus/constructeur?partage=${encodeBuild(b)}`} label={t("share")} done={t("shareDone")} className="h-9 px-3 text-sm" />
                     <button type="button" onClick={() => copy(b)} className="h-9 rounded-lg border border-border px-3 text-sm hover:bg-muted">
                       {t("duplicate")}
