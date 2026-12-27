@@ -29,6 +29,7 @@ const WORDS: Record<string, [string, string]> = {
   equipement: ["Équipement", "Gear"],
   objet: ["Objet", "Item"],
   videos: ["Vidéos", "Videos"],
+  patchs: ["Patchs", "Patches"],
   classe: ["Classe", "Class"],
   "tier-list": ["Tier list", "Tier list"],
   boss: ["Boss de raid", "Raid bosses"],
