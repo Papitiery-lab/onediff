@@ -115,7 +115,7 @@ export function SheetTotals({ stats }: { stats: Record<string, number> }) {
       ))}
       <div className="flex flex-col-reverse" title={t("survHint")}>
         <dt className="truncate px-0.5 text-[11px] text-muted-foreground">{t("stat.surv")}</dt>
-        <dd className="text-lg leading-tight font-bold tabular-nums sm:text-xl"><StatIcon k="surv" className="mx-auto mb-1 block size-5" />{survivability(stats)}</dd>
+        <dd className="text-base leading-[1.4] font-bold tabular-nums min-[420px]:text-lg min-[420px]:leading-tight"><StatIcon k="surv" className="mx-auto mb-1 block size-5" />{survivability(stats)}</dd>
       </div>
     </dl>
   );

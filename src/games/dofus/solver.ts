@@ -4,8 +4,9 @@
  * the ten best distinct builds. Written for 1DIFF from the idea "search the best gear for stated goals"; it shares no code with
  * any other solver.
  */
-import { NO_MAGE, variants, type MageOptions, type Variant } from "./mage";
-import { canExo, CAPS, EXO_KEYS, capitalAt, capitalCost, computeBuild, costOf, fitsSlot, PERCENT_KEYS, RES_CAP, SLOT_IDS, STAT_BY_ID, type Build, type CapKey, type ClassInfo, type Effect, type Exo, type Item, type ItemSet, type SlotId } from "./model";
+import { NO_MAGE, variants, worked, type MageOptions, type Variant } from "./mage";
+import { canExo, CAPS, EXO_KEYS, capitalAt, capitalCost, computeBuild, costOf, fitsSlot, holds, PERCENT_KEYS, RES_CAP, SLOT_IDS, STAT_BY_ID, type Build, type CapKey, type ClassInfo, type Effect, type Exo, type Item, type ItemSet, type SlotId } from "./model";
+import { passiveStats } from "./passives";
 
 export type Objective = {
   /** A stat key of the build ("ap", "vit", "resFire"…) or "surv" (the survivability index). */
@@ -242,87 +243,195 @@ export function* solve(input: SolverInput): Generator<Progress, SolvedBuild[], v
   // Every distinct genome met during the search, best kept: the ten finalists come from here, not only from the last generation
   // (which has often converged on one build).
   const archive = new Map<string, { g: Genome; score: number }>();
-  /** Works on a stuff: exos where a goal asks for one, then the best rune and dracorune of each item. */
-  const craftOf = (g: Genome, from: Record<string, number>, gear: Record<Exo, number>): { craft: Craft; stats: Record<string, number> } => {
-    const s = { ...from };
-    const craft: { exo: NonNullable<Build["exo"]>; rune: NonNullable<Build["rune"]>; draco: NonNullable<Build["draco"]> } = { exo: { ...exo }, rune: { ...fixedRune }, draco: { ...fixedDraco } };
-    const worn = SLOT_IDS.flatMap((slot, i) => { const it = g[i] == null ? undefined : input.byId.get(g[i] as number); return it ? [{ slot, it }] : []; });
-    let left = mage.exo.max - Object.keys(craft.exo).length;
+  // The search scores tens of thousands of stuffs. It only follows the stats the goals look at, in a flat array, and gives the same
+  // totals as computeBuild (a test compares both). The ten builds shown are counted by computeBuild itself.
+  const tracked = [...new Set([...EXO_KEYS, ...stats, ...(needsAll ? SURV_KEYS : [])])].filter((k) => k !== "surv");
+  const at = new Map(tracked.map((k, i) => [k, i]));
+  const v = new Float64Array(tracked.length);
+  const [AP, MP] = [at.get("ap")!, at.get("mp")!];
+  const pct = SURV_KEYS.filter((k) => k.startsWith("res")).map((k) => at.get(k) ?? -1);
+  const flat = SURV_KEYS.filter((k) => k.startsWith("flat")).map((k) => at.get(k) ?? -1);
+  const VIT = at.get("vit") ?? -1;
+  const flatten = (list: [string, number][]) => list.flatMap(([k, n]) => (at.has(k) && n !== 0 ? [at.get(k)!, n] : []));
+  const lines = (f: Effect[], roll: Build["roll"]) => flatten(f.map((e) => [STAT_OF[e[0]] ?? "", rollOf(e, roll)]));
+  const add = (d: number[], sign: 1 | -1 = 1) => { for (let i = 0; i < d.length; i += 2) v[d[i]] += sign * d[i + 1]; };
+  const goals = input.objectives.map((o) => ({ i: at.get(o.stat) ?? -1, surv: o.stat === "surv", capped: PERCENT_KEYS.has(o.stat) && o.stat.startsWith("res"), max: o.mode === "maximize", value: o.value, weight: o.weight, miss: (o.strict ? 1_000_000 : 20) * Math.max(1, o.weight) }));
+  const surv = () => {
+    let p = 0;
+    let f = 0;
+    for (let i = 0; i < 5; i++) { p += Math.min(RES_CAP, Math.max(0, v[pct[i]])); f += Math.max(0, v[flat[i]]); }
+    return Math.round((v[VIT] + (f / 5) * 10) / (1 - p / 5 / 100));
+  };
+  const scoreNow = () => {
+    let score = 0;
+    for (const o of goals) {
+      const n = o.surv ? surv() : o.i < 0 ? 0 : o.capped ? Math.min(RES_CAP, v[o.i]) : v[o.i];
+      if (o.max) score += n * o.weight;
+      else if (n < o.value) score -= (o.value - n) * o.miss;
+    }
+    return score;
+  };
+
+  const bare = computeBuild({ ...build(SLOT_IDS.map(() => null), {}), passives: undefined }, input.byId, input.setsById, input.cls).stats;
+  const start = tracked.map((k) => bare[k] ?? 0);
+  type Way = { w: Work; d: number[] };
+  type Piece = { it: Item; d: number[]; ways: Way[]; loss: number; passive: number[] };
+  const topGain = (list: Work[]) => Math.max(0, ...list.map((w) => w.gain));
+  const pieceOf = (it: Item, f: Effect[]): Piece => {
+    const ways = workOf(it);
+    return { it, d: lines(f, input.roll), ways: ways.map((w) => ({ w, d: flatten(w.d) })), loss: topGain(ways) - topGain(ways.filter((w) => !w.rune)), passive: input.passives ? flatten(passiveStats(it.i, input.passives[it.i])) : [] };
+  };
+  const pieces = new Map<number, Piece | null>();
+  const pieceAt = (id: number): Piece | null => {
+    let p = pieces.get(id);
+    if (p === undefined) { const it = input.byId.get(id); pieces.set(id, (p = it ? pieceOf(it, it.f) : null)); }
+    return p;
+  };
+  // Locked pieces carry what the player chose on them.
+  const own = SLOT_IDS.map((s) => {
+    const it = input.locked[s] == null ? undefined : input.byId.get(input.locked[s] as number);
+    return it ? pieceOf(it, worked(it, fixedRune?.[s], fixedDraco?.[s], exo?.[s] != null && canExo(it, exo[s] as Exo))) : null;
+  });
+  const setLines = new Map<string, number[]>();
+  const setAt = (id: number, count: number) => {
+    const key = `${id}x${count}`;
+    let d = setLines.get(key);
+    if (!d) setLines.set(key, (d = lines(input.setsById.get(id)?.b[String(count)] ?? [], "max")));
+    return d;
+  };
+  const capital: Record<number, number> = {};
+  for (const [id, k] of [[45, "str"], [13, "int"], [36, "agi"], [22, "cha"], [9, "vit"], [10, "wis"]] as const) capital[id] = Math.max(0, Math.floor(points[k] || 0)) + (input.scrolls ? 100 : 0);
+  const fixedExos = Object.keys(exo ?? {}).length;
+  const fixedDracos = Object.keys(fixedDraco ?? {}).length;
+  const slotExo = SLOT_IDS.map((s) => exo?.[s]);
+  const slotWorked = SLOT_IDS.map((s) => fixedRune?.[s] != null || fixedDraco?.[s] != null);
+  type Used = { i: number; way: Way; gain: number };
+
+  /** Scores a stuff worked on at its best: exos where a goal asks for one, then the best rune and dracorune of each item. */
+  const workOn = (g: Genome): { score: number; exos: (Exo | undefined)[]; used: Used[] } => {
+    v.set(start);
+    const on: (Piece | null)[] = [];
+    const perSet = new Map<number, number>();
+    for (let i = 0; i < g.length; i++) {
+      const id = g[i];
+      const p = id == null ? null : (own[i] ?? pieceAt(id));
+      on.push(p);
+      if (!p) continue;
+      add(p.d);
+      if (p.it.s) perSet.set(p.it.s, (perSet.get(p.it.s) ?? 0) + 1);
+    }
+    for (const [id, n] of perSet) add(setAt(id, n));
     for (const k of EXO_KEYS) {
-      if (left <= 0 || !mage.exo[k] || gear[k] >= CAPS[k] || Object.values(craft.exo).includes(k as Exo)) continue;
-      if (!input.objectives.some((o) => o.stat === k && (o.mode === "maximize" || s[k] < o.value))) continue;
-      const loss = ({ it }: { it: Item }) => Math.max(0, ...workOf(it).map((w) => w.gain)) - Math.max(0, ...workOf(it).filter((w) => !w.rune).map((w) => w.gain));
-      const place = worn.filter(({ slot, it }) => !craft.exo[slot] && !craft.rune[slot] && (mage.exo.ring || it.k !== "ring") && canExo(it, k)).sort((a, b) => loss(a) - loss(b))[0];
-      if (!place) continue;
-      craft.exo[place.slot] = k;
-      s[k] += 1;
+      if (slotExo.some((x, i) => x === k && on[i] && canExo(on[i]!.it, k))) v[at.get(k)!] += 1;
+      v[at.get(k)!] = Math.min(v[at.get(k)!], CAPS[k]);
+    }
+    const gear = EXO_KEYS.map((k) => v[at.get(k)!]);
+    let [ap, mp] = [v[AP], v[MP]];
+    if (input.passives) for (let i = 0; i < on.length; i++) if (on[i]?.passive.length && g.indexOf(g[i]) === i) add(on[i]!.passive);
+
+    let exos = slotExo;
+    let left = mage.exo.max - fixedExos;
+    for (let e = 0; e < EXO_KEYS.length; e++) {
+      const k = EXO_KEYS[e];
+      if (left <= 0 || !mage.exo[k] || gear[e] >= CAPS[k] || exos.includes(k)) continue;
+      const now = v[at.get(k)!];
+      if (!input.objectives.some((o) => o.stat === k && (o.mode === "maximize" || now < o.value))) continue;
+      let place = -1;
+      for (let i = 0; i < on.length; i++) {
+        const p = on[i];
+        if (p && !exos[i] && !fixedRune?.[SLOT_IDS[i]] && (mage.exo.ring || p.it.k !== "ring") && canExo(p.it, k) && (place < 0 || p.loss < on[place]!.loss)) place = i;
+      }
+      if (place < 0) continue;
+      if (exos === slotExo) exos = [...slotExo];
+      exos[place] = k;
+      v[at.get(k)!] += 1;
+      if (k === "ap") ap += 1;
+      if (k === "mp") mp += 1;
       left--;
     }
-    if (!works) return { craft, stats: s };
-    let score = scoreStats(s, input.objectives).score;
-    const move = (w: Work, sign: 1 | -1) => { for (const [k, n] of w.d) s[k] = (s[k] ?? 0) + sign * n; };
-    const used: { slot: SlotId; w: Work; gain: number }[] = [];
-    for (const { slot, it } of worn) {
-      if (craft.rune[slot] || craft.draco[slot]) continue;
-      let best: Work | null = null;
-      let top = score;
-      for (const w of workOf(it)) {
-        if (w.rune && craft.exo[slot]) continue;
-        move(w, 1);
-        const n = scoreStats(s, input.objectives).score;
-        move(w, -1);
-        if (n > top) { top = n; best = w; }
-      }
-      if (!best) continue;
-      move(best, 1);
-      used.push({ slot, w: best, gain: top - score });
-      score = top;
-    }
-    // Too many dracorunes: the ones that bring the least go, and their item takes its best rune instead.
-    const drakes = used.filter((u) => u.w.draco).sort((a, b) => b.gain - a.gain);
-    for (const u of drakes.slice(Math.max(0, mage.dracoMax - Object.keys(craft.draco).length))) {
-      move(u.w, -1);
-      used.splice(used.indexOf(u), 1);
-      const plain = craft.exo[u.slot] ? undefined : workOf(worn.find((x) => x.slot === u.slot)!.it).find((w) => !w.draco && w.gain > 0);
-      if (plain) { move(plain, 1); used.push({ slot: u.slot, w: plain, gain: plain.gain }); }
-    }
-    for (const u of used) {
-      if (u.w.rune) craft.rune[u.slot] = u.w.rune;
-      if (u.w.draco) craft.draco[u.slot] = u.w.draco;
-    }
-    return { craft, stats: s };
-  };
-  const evalG = (g: Genome, remember = false) => {
-    let c = computeBuild(build(g), input.byId, input.setsById, input.cls);
-    let craft = fixed;
-    if (works || mage.exo.max > 0) {
-      const r = craftOf(g, c.stats, c.gear);
-      craft = r.craft;
-      // One more AP or MP can break an equip condition ("fewer than 12 AP"): counted again only then.
-      const exoed = Object.keys(craft.exo ?? {}).length > Object.keys(exo ?? {}).length && g.some((v) => v != null && input.byId.get(v)?.q);
-      c = exoed ? computeBuild(build(g, craft), input.byId, input.setsById, input.cls) : { ...c, stats: r.stats };
-    }
-    const sc = scoreStats(c.stats, input.objectives);
-    // An item the build cannot wear (equip condition): worse than any missed goal.
-    if (c.blocked.length) sc.score -= 100_000_000 * c.blocked.length;
-    if (remember) {
-      const sig = [...g].sort().join(",");
-      if (!archive.has(sig)) {
-        archive.set(sig, { g, score: sc.score });
-        if (archive.size > 600) {
-          const worst = [...archive.entries()].sort((a, b) => a[1].score - b[1].score)[0];
-          archive.delete(worst[0]);
+
+    let score = scoreNow();
+    const used: Used[] = [];
+    if (works) {
+      for (let i = 0; i < on.length; i++) {
+        const p = on[i];
+        if (!p || slotWorked[i]) continue;
+        let best: Way | null = null;
+        let top = score;
+        for (const way of p.ways) {
+          if (way.w.rune && exos[i]) continue;
+          add(way.d);
+          const n = scoreNow();
+          add(way.d, -1);
+          if (n > top) { top = n; best = way; }
         }
+        if (!best) continue;
+        add(best.d);
+        used.push({ i, way: best, gain: top - score });
+        score = top;
+      }
+      // Too many dracorunes: the ones that bring the least go, and their item takes its best rune instead.
+      const drakes = used.filter((u) => u.way.w.draco);
+      const room = Math.max(0, mage.dracoMax - fixedDracos);
+      if (drakes.length > room) {
+        for (const u of drakes.sort((a, b) => b.gain - a.gain).slice(room)) {
+          add(u.way.d, -1);
+          used.splice(used.indexOf(u), 1);
+          const plain = exos[u.i] ? undefined : on[u.i]!.ways.find((x) => !x.w.draco && x.w.gain > 0);
+          if (plain) { add(plain.d); used.push({ i: u.i, way: plain, gain: plain.w.gain }); }
+        }
+        score = scoreNow();
       }
     }
-    return { ...sc, stats: c.stats, blocked: c.blocked, sets: c.sets, craft };
+    // An item the build cannot wear (equip condition): worse than any missed goal.
+    for (const p of on) if (p?.it.q && !holds(p.it.q, { ...capital, 12: ap, 8: mp })) score -= 100_000_000;
+    return { score, exos, used };
+  };
+  // The same stuff comes back often, as a child of two alike or while polishing.
+  const known = new Map<string, number>();
+  const scoreOf = (g: Genome): number => {
+    const key = g.join();
+    let n = known.get(key);
+    if (n === undefined) {
+      if (known.size > 60_000) known.clear();
+      known.set(key, (n = workOn(g).score));
+    }
+    return n;
+  };
+  const evaluate = (g: Genome): number => {
+    const score = scoreOf(g);
+    const sig = [...g].sort().join(",");
+    if (!archive.has(sig)) {
+      archive.set(sig, { g, score });
+      if (archive.size > 600) {
+        let worst = "";
+        let low = Infinity;
+        for (const [k, x] of archive) if (x.score < low) { low = x.score; worst = k; }
+        archive.delete(worst);
+      }
+    }
+    return score;
+  };
+  /** The build as it is shown: its magecraft written down, its totals counted by the same function as everywhere else. */
+  const solved = (g: Genome): SolvedBuild => {
+    const { exos, used } = workOn(g);
+    const craft: { exo: NonNullable<Build["exo"]>; rune: NonNullable<Build["rune"]>; draco: NonNullable<Build["draco"]> } = { exo: {}, rune: { ...fixedRune }, draco: { ...fixedDraco } };
+    exos.forEach((k, i) => { if (k) craft.exo[SLOT_IDS[i]] = k; });
+    for (const { i, way } of used) {
+      if (way.w.rune) craft.rune[SLOT_IDS[i]] = way.w.rune;
+      if (way.w.draco) craft.draco[SLOT_IDS[i]] = way.w.draco;
+    }
+    const b = build(g, craft);
+    const c = computeBuild(b, input.byId, input.setsById, input.cls);
+    const sc = scoreStats(c.stats, input.objectives);
+    return { slots: b.slots, score: sc.score - 100_000_000 * c.blocked.length, unmet: sc.unmet, stats: c.stats, blocked: c.blocked, sets: c.sets, ...worn(craft) };
   };
 
   const worn = (c: Craft): Craft => Object.fromEntries(Object.entries(c).filter(([, v]) => v && Object.keys(v).length));
 
   let popu: { g: Genome; score: number }[] = Array.from({ length: pop }, () => {
     const g = repair(fresh());
-    return { g, score: evalG(g, true).score };
+    return { g, score: evaluate(g) };
   });
   const tournament = () => {
     let best = popu[Math.floor(rnd() * popu.length)];
@@ -341,19 +450,19 @@ export function* solve(input: SolverInput): Generator<Progress, SolvedBuild[], v
       let child: Genome = a.map((v, i) => (rnd() < 0.5 ? v : b[i]));
       child = child.map((v, i) => (free.includes(SLOT_IDS[i]) && rnd() < 0.07 ? pickFor(SLOT_IDS[i]) : v));
       child = repair(child);
-      next.push({ g: child, score: evalG(child, true).score });
+      next.push({ g: child, score: evaluate(child) });
     }
     popu = next;
     const top = popu.reduce((m, x) => (x.score > m.score ? x : m), popu[0]);
-    yield { gen, of: gens, best: top.score, unmet: scoreStats(evalG(top.g).stats, input.objectives).unmet.length };
+    yield { gen, of: gens, best: top.score, unmet: solved(top.g).unmet.length };
   }
 
   // The ten best distinct builds, each polished by swapping one place at a time.
   const finalists: Genome[] = [...archive.values()].sort((a, b) => b.score - a.score).slice(0, 20).map((x) => x.g);
   const out: SolvedBuild[] = [];
-  for (const start of finalists) {
-    let g = start;
-    let cur = evalG(g).score;
+  for (const first of finalists) {
+    let g = first;
+    let cur = scoreOf(g);
     for (let pass = 0; pass < 2; pass++) {
       let improved = false;
       for (const slot of free) {
@@ -364,7 +473,7 @@ export function* solve(input: SolverInput): Generator<Progress, SolvedBuild[], v
           const t = [...g];
           t[idx] = v;
           if (t[SLOT_IDS.indexOf("pet")] != null && t[SLOT_IDS.indexOf("mount")] != null) continue;
-          const s = evalG(t).score;
+          const s = scoreOf(t);
           if (s > cur) {
             g = t;
             cur = s;
@@ -374,8 +483,9 @@ export function* solve(input: SolverInput): Generator<Progress, SolvedBuild[], v
       }
       if (!improved) break;
     }
-    const e = evalG(g);
-    out.push({ slots: build(g).slots, score: e.score, unmet: e.unmet, stats: e.stats, blocked: e.blocked, sets: e.sets, ...worn(e.craft) });
+    out.push(solved(g));
+    // The polishing gives the screen a breath between two builds too.
+    yield { gen: gens, of: gens, best: cur, unmet: out[0].unmet.length };
   }
   // Distinct again after polishing, best first.
   const uniq = new Map<string, SolvedBuild>();
@@ -384,8 +494,7 @@ export function* solve(input: SolverInput): Generator<Progress, SolvedBuild[], v
   if (uniq.size < 10) {
     for (const x of [...archive.values()].sort((a, b) => b.score - a.score)) {
       if (uniq.size >= 10) break;
-      const e = evalG(x.g);
-      const b: SolvedBuild = { slots: build(x.g).slots, score: e.score, unmet: e.unmet, stats: e.stats, blocked: e.blocked, sets: e.sets, ...worn(e.craft) };
+      const b = solved(x.g);
       const sig = Object.values(b.slots).sort().join(",");
       if (!uniq.has(sig)) uniq.set(sig, b);
     }

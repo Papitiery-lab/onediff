@@ -7,14 +7,14 @@ import { ArrowRight, Ban, Lock, Search, Trash2, X } from "lucide-react";
 import { itemName, type Catalog } from "../catalog-lite";
 import { conditionText } from "../locks";
 import { applyRune, canRune, dracoKind, dracosFor, TRANSCEND, worked, type Draco, type Rune } from "../mage";
-import { canExo, itemIcon, PERCENT_KEYS, STAT_BY_ID, type Build, type Effect, type Exo, type Item, type SlotId } from "../model";
+import { canExo, itemIcon, STAT_BY_ID, type Build, type Effect, type Exo, type Item, type SlotId } from "../model";
 import { DracoGem, Switch } from "./forge-options";
 import { ExoPicker } from "./item-picker";
+import { useMageNames } from "./mage-names";
 import { EffectList, StatIcon } from "./stat-icon";
 
 const SELECT = "h-11 w-full rounded-lg border border-border bg-card px-3 text-sm";
 const ACTION = "flex h-11 items-center justify-center gap-1.5 rounded-lg border border-border text-sm font-semibold hover:border-brand/60";
-const EL = { str: "elEarth", int: "elFire", cha: "elWater", agi: "elAir", neutral: "elNeutral", earth: "elEarth", fire: "elFire", water: "elWater", air: "elAir" } as const;
 
 /** One worn piece, over the page: keep it or not, and what magecraft does to it. */
 export function PieceSheet({ item, slot, build, kept, cat, onKeep, onExo, onRune, onDraco, onSwap, onRemove, onBan, onClose }: {
@@ -33,8 +33,7 @@ export function PieceSheet({ item, slot, build, kept, cat, onKeep, onExo, onRune
     return () => { window.removeEventListener("keydown", esc); document.documentElement.style.overflow = old; back?.focus?.({ preventScroll: true }); };
   }, [onClose]);
 
-  const stat = (id: number) => t(`stat.${STAT_BY_ID[id]}` as "stat.ap");
-  const amount = (id: number, n: number) => `${n > 0 ? "+" : ""}${n}${PERCENT_KEYS.has(STAT_BY_ID[id]) ? " %" : ""} ${stat(id)}`;
+  const { amount, dracoName, runeName } = useMageNames();
   const exo = build.exo?.[slot] && canExo(item, build.exo[slot]!) ? build.exo[slot] : undefined;
   const rune = !exo && build.rune?.[slot] && canRune(item, item.f, build.rune[slot]!) ? build.rune[slot]! : undefined;
   const before = rune ? applyRune(item.f, rune) : item.f;
@@ -43,12 +42,6 @@ export function PieceSheet({ item, slot, build, kept, cat, onKeep, onExo, onRune
   const after = worked(item, rune, draco, !!exo);
   const pairs = draco ? before.flatMap((e, i): [Effect, Effect | undefined][] => (draco === "ebony" ? (after.some((x) => x[0] === e[0] && x[2] === e[2]) ? [] : [[e, undefined]]) : after[i][0] !== e[0] ? [[e, after[i]]] : [])) : [];
   const gained = draco === "ebony" ? after.filter((x) => !before.some((e) => e[0] === x[0])) : [];
-  const dracoName = (d: Draco) => {
-    const kind = t(`draco.${dracoKind(d)}` as "draco.str");
-    if (d === "ebony") return `${kind} : ${t("dracoEbony")}`;
-    const [a, b] = d.replace("ivory:", "").split(">") as [keyof typeof EL, keyof typeof EL];
-    return `${kind} : ${t("dracoGoes", { from: t(EL[a]), to: t(EL[b]) })}`;
-  };
   const mageable = canExo(item, "ap") || canExo(item, "mp") || canExo(item, "range");
   const overs = item.f.filter((e) => canRune(item, item.f, `o${e[0]}`) && STAT_BY_ID[e[0]]);
   const set = item.s ? cat.setById.get(item.s) : undefined;
@@ -94,7 +87,7 @@ export function PieceSheet({ item, slot, build, kept, cat, onKeep, onExo, onRune
                 <select value={rune ?? ""} aria-label={t("optRunes")} onChange={(e) => onRune((e.target.value || null) as Rune | null)} className={SELECT}>
                   <option value="">{t("noneF")}</option>
                   <optgroup label={t("optTranscend")}>{Object.entries(TRANSCEND).map(([id, n]) => <option key={id} value={`t${id}`}>{amount(Number(id), n)}</option>)}</optgroup>
-                  {overs.length > 0 && <optgroup label={t("optOver")}>{overs.map((e) => <option key={e[0]} value={`o${e[0]}`}>{t("overTo", { line: amount(e[0], applyRune(item.f, `o${e[0]}`).find((x) => x[0] === e[0])![2]) })}</option>)}</optgroup>}
+                  {overs.length > 0 && <optgroup label={t("optOver")}>{overs.map((e) => <option key={e[0]} value={`o${e[0]}`}>{runeName(item, `o${e[0]}`)}</option>)}</optgroup>}
                 </select>
               )}
             </div>

@@ -1,21 +1,25 @@
 /** Two builds side by side: which places differ and which stats change. Pure, so the tests use the same code. */
+import { applyRune, canDraco, canRune, type Draco, type Rune } from "./mage";
 import { EXO_KEYS, SLOT_IDS, STAT_GROUPS, canExo, type Build, type Exo, type Item, type SlotId } from "./model";
 
 /** Places that hold the same kind of item: the order inside them means nothing in the game. */
 const POOLS: SlotId[][] = [["ring1", "ring2"], ["d1", "d2", "d3", "d4", "d5", "d6"]];
 const BEAST: SlotId[] = ["pet", "mount"];
 
-export type Worn = { slot: SlotId; item: Item; exo?: Exo };
+export type Worn = { slot: SlotId; item: Item; exo?: Exo; rune?: Rune; draco?: Draco };
 export type GearRow = { slot: SlotId; a?: Worn; b?: Worn; same: boolean };
 
 /** The two builds place by place. An item worn by both faces itself, even when it is on the other ring or relic place. */
 export function gearRows(a: Build, b: Build, byId: Map<number, Item>): GearRow[] {
   const worn = (x: Build, slot: SlotId): Worn | undefined => {
     const item = x.slots[slot] == null ? undefined : byId.get(x.slots[slot] as number);
-    const exo = x.exo?.[slot];
-    return item && { slot, item, ...(exo && canExo(item, exo) ? { exo } : {}) };
+    if (!item) return undefined;
+    const exo = x.exo?.[slot] && canExo(item, x.exo[slot]!) ? x.exo[slot] : undefined;
+    const rune = !exo && x.rune?.[slot] && canRune(item, item.f, x.rune[slot]!) ? x.rune[slot] : undefined;
+    const draco = x.draco?.[slot] && canDraco(item, rune ? applyRune(item.f, rune) : item.f, x.draco[slot]!) ? x.draco[slot] : undefined;
+    return { slot, item, ...(exo ? { exo } : {}), ...(rune ? { rune } : {}), ...(draco ? { draco } : {}) };
   };
-  const row = (slot: SlotId, l?: Worn, r?: Worn): GearRow => ({ slot, a: l, b: r, same: l?.item.i === r?.item.i && l?.exo === r?.exo });
+  const row = (slot: SlotId, l?: Worn, r?: Worn): GearRow => ({ slot, a: l, b: r, same: l?.item.i === r?.item.i && l?.exo === r?.exo && l?.rune === r?.rune && l?.draco === r?.draco });
   const rows: GearRow[] = [];
   for (const slot of SLOT_IDS) {
     const pool = POOLS.find((p) => p.includes(slot));

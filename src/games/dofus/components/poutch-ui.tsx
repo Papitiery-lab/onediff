@@ -9,7 +9,7 @@ import { SectionTitle } from "@/components/common/section-title";
 import starters from "../data/starters.json";
 import { className as classLabel, type Catalog } from "../catalog-lite";
 import type { GalleryBuild } from "../gallery";
-import { CAPS, computeBuild, itemIcon, SLOT_IDS, type Build, type SlotId } from "../model";
+import { computeBuild, itemIcon, SLOT_IDS, type Build, type SlotId } from "../model";
 import { elementOf, spellHit, type Attacker, type Element, type PerElement, type Range3, type Target } from "../poutch/damage";
 import { at, dist, inZone, key, reach, same, walk, zoneKnown, type Cell, type Reach } from "../poutch/grid";
 import { isUsable, limitOf, spellsOf, weaponOf, type Cast, type SimSpell } from "../poutch/spells";
@@ -41,15 +41,16 @@ const START_ME = at(2, 10);
 // Four cells away in a straight line, to the right: neither hides the other.
 const START_DUMMY: Cell = { x: START_ME.x + 4, y: START_ME.y };
 
+/** Totals of the build. computeBuild already caps what the gear gives; passives come on top. */
 function sheetOf(b: Pick<Build, "level" | "roll" | "slots" | "points" | "scrolls" | "cls"> | null, cat: Catalog): Sheet {
   const build = { id: "p", at: "", name: "", note: "", ...(b ?? { cls: "", level: 200, roll: "max" as const, scrolls: false, slots: {}, points: { vit: 0, wis: 0, str: 0, int: 0, cha: 0, agi: 0 } }) };
   const s = computeBuild(build, cat.itemById, cat.setById, cat.classBySlug.get(build.cls)).stats;
   return {
-    ap: Math.min(CAPS.ap, s.ap), mp: Math.min(CAPS.mp, s.mp), range: s.range, crit: s.crit,
+    ap: s.ap, mp: s.mp, range: s.range, crit: s.crit,
     atk: {
       chars: { neutral: s.str, earth: s.str, fire: s.int, water: s.cha, air: s.agi }, power: s.power, damage: s.dmg,
       elementDamage: { neutral: s.dmgNeutral, earth: s.dmgEarth, fire: s.dmgFire, water: s.dmgWater, air: s.dmgAir },
-      critDamage: s.critDmg, spellPct: s.spellDmg, weaponPct: s.weaponDmg, meleePct: s.meleeDmg, rangedPct: s.rangedDmg,
+      critDamage: s.critDmg, spellPct: s.spellDmg, weaponPct: s.weaponDmg, meleePct: s.meleeDmg, rangedPct: s.rangedDmg, finalPct: s.finalDmg,
     },
   };
 }

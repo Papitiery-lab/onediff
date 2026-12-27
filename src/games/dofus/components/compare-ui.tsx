@@ -10,8 +10,11 @@ import { className as classLabel, itemName } from "../catalog-lite";
 import { exoOn, gearRows, statRows, type Worn } from "../compare";
 import starters from "../data/starters.json";
 import type { GalleryBuild } from "../gallery";
+import { dracoKind } from "../mage";
 import { EXO_KEYS, PERCENT_KEYS, computeBuild, itemIcon, type Build, type Item, type Roll } from "../model";
 import { survivability } from "../solver";
+import { DracoGem } from "./forge-options";
+import { useMageNames } from "./mage-names";
 import { useBuilds } from "./my-data";
 import { StatIcon } from "./stat-icon";
 import { SegmentedButtons } from "./ui";
@@ -24,6 +27,7 @@ const OFFICIAL = starters as unknown as GalleryBuild[];
 export function CompareBuilds() {
   const t = useTranslations("Dofus");
   const lang = useLocale() as Lang;
+  const { dracoName, runeName } = useMageNames();
   const cat = useCatalog();
   const [saved, , ready] = useBuilds();
   const [ids, setIds] = useState<[string, string]>(["", ""]);
@@ -55,7 +59,7 @@ export function CompareBuilds() {
     if (!cat || !ids[0]) return null;
     const get = (id: string): Build | undefined => {
       const x = saved.find((s) => s.id === id) ?? OFFICIAL.find((s) => s.id === id);
-      return x && ({ note: "", ...x, roll } as Build);
+      return x && ({ note: "", ...x, roll, passives: undefined } as Build);
     };
     const pair = [get(ids[0]), get(ids[1])];
     if (!pair[0] || !pair[1]) return null;
@@ -118,6 +122,8 @@ export function CompareBuilds() {
           <span className="min-w-0 text-xs leading-tight sm:text-sm">
             <Link href={`/dofus/encyclopedie/objets/${w.item.i}`} className="underline-offset-2 hover:underline">{itemName(w.item, lang)}</Link>
             {w.exo && <span className="mt-0.5 flex items-center justify-center gap-1 font-semibold sm:justify-start">+1 <StatIcon k={w.exo} />{label(w.exo)}</span>}
+            {w.rune && <span className="mt-0.5 block font-semibold">{runeName(w.item, w.rune)}</span>}
+            {w.draco && <span className="mt-0.5 flex items-center justify-center gap-1 font-semibold sm:justify-start"><DracoGem kind={dracoKind(w.draco)} />{dracoName(w.draco)}</span>}
           </span>
         </>
       ) : <span className="text-xs text-muted-foreground">{t("empty")}</span>}
@@ -141,6 +147,7 @@ export function CompareBuilds() {
       <div className="space-y-2">
         <SegmentedButtons label={t("roll")} value={roll} onChange={setRoll} items={(["max", "avg", "min"] as Roll[]).map((r) => ({ id: r, label: t(`rolls.${r}` as "rolls.max") }))} />
         <label className="flex min-h-10 items-center gap-2 text-sm"><input type="checkbox" checked={only} onChange={(e) => setOnly(e.target.checked)} className="size-4" /> {t("cmpOnly")}</label>
+        <p className="text-sm text-muted-foreground">{t("cmpNoPassive")}</p>
       </div>
       {(ca.warnings.length > 0 || cb.warnings.length > 0) && (
         <ul className="space-y-1 rounded-lg border border-danger/50 bg-danger/10 p-3 text-sm">

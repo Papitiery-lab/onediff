@@ -209,7 +209,7 @@ export function ForgeUi() {
       {running ? (
         <>
           <span aria-hidden className="absolute inset-y-0 left-0 bg-white/25 transition-[width] duration-150" style={{ width: `${Math.round(progress * 100)}%` }} />
-          <span className="relative" aria-live="polite">{progress >= 1 ? t("finishing") : `${t("running")} ${Math.round(progress * 100)} %`}</span>
+          <span className="relative text-sm whitespace-nowrap" aria-live="polite">{progress >= 1 ? t("finishing") : `${t("running")} ${Math.round(progress * 100)} %`}</span>
         </>
       ) : at >= 0 ? <><RefreshCw className="size-5 shrink-0" aria-hidden />{t("rerun")}</> : <><Hammer className="size-5 shrink-0" aria-hidden />{t("forgeFill")}</>}
     </button>
@@ -217,7 +217,7 @@ export function ForgeUi() {
   const second = "flex h-12 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-lg border border-border bg-card px-2 text-sm font-semibold hover:border-brand/60";
 
   return (
-    <div className="grid items-start gap-3 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-5 xl:grid-cols-[330px_minmax(0,1fr)_330px] min-[1400px]:-mx-10 min-[1400px]:grid-cols-[350px_minmax(0,1fr)_370px]">
+    <div className="grid items-start gap-3 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-5 xl:grid-cols-[340px_minmax(0,1fr)_330px] min-[1400px]:-mx-10 min-[1400px]:grid-cols-[370px_minmax(0,1fr)_370px]">
       <div className="min-w-0 space-y-3 lg:col-start-1 lg:row-span-2 lg:row-start-1 xl:col-start-2">
         <button type="button" onClick={() => openPicker("any")} className="flex h-12 w-full items-center gap-2.5 rounded-lg border border-border bg-background px-3 text-left text-muted-foreground hover:border-brand/60">
           <Search className="size-4 shrink-0" aria-hidden /><span className="truncate">{t("forgeAdd")}</span>
@@ -371,7 +371,7 @@ export function ForgeUi() {
       <div className="sticky bottom-[4.75rem] z-20 -mx-4 flex gap-2 border-t border-border bg-background/95 px-4 py-3 backdrop-blur-md lg:hidden">
         {worn > 0 && (
           <>
-            <button type="button" onClick={save} className={second}><Save className="size-4 shrink-0" aria-hidden /><span className="truncate">{t("save")}</span></button>
+            <button type="button" onClick={save} className={second}><Save className="size-4 shrink-0 max-sm:hidden" aria-hidden /><span className="truncate">{t("save")}</span></button>
             <button type="button" onClick={() => router.push(`/dofus/poutch?b=${save().id}`)} className={second}><Swords className="size-4 shrink-0" aria-hidden /><span className="truncate">{t("forgePoutch")}</span></button>
           </>
         )}

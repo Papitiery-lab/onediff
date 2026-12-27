@@ -18,7 +18,7 @@ export function Stepper({ value, label, step = 1, min = -999, max = 99999, onCha
   const t = useTranslations("Dofus");
   const [draft, setDraft] = useState<string | null>(null);
   const put = (n: number) => onChange(Math.min(max, Math.max(min, n)));
-  const button = "grid h-full w-8 shrink-0 place-items-center rounded-lg hover:bg-muted disabled:opacity-40";
+  const button = "grid h-full w-7 shrink-0 place-items-center rounded-lg hover:bg-muted disabled:opacity-40";
   return (
     <span className="flex h-10 shrink-0 items-center rounded-lg border border-border bg-background text-sm font-bold">
       <button type="button" disabled={value <= min} aria-label={`${label} : ${t("less")}`} onClick={() => put(value - step)} className={button}><Minus className="size-3.5" aria-hidden /></button>
@@ -44,13 +44,13 @@ function Goal({ o, have, onChange, onRemove }: { o: Objective; have: number; onC
         <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="flex min-h-10 min-w-0 flex-1 items-center gap-2 text-left">
           <StatIcon k={o.stat} className="size-5" />
           <span className="min-w-0 leading-tight">
-            <span className="block text-[15px] font-semibold">{name}</span>
+            <span className="block text-sm font-semibold break-words hyphens-auto sm:text-[15px] xl:text-sm min-[1400px]:text-[15px]">{name}</span>
             <span className={cn("block text-xs tabular-nums", missed ? "text-danger" : "text-muted-foreground")}>{t("goalNow", { n: `${have}${unit}` })}</span>
           </span>
         </button>
         <span role="group" aria-label={`${t("goalMode")} : ${name}`} className="flex shrink-0 rounded-lg border border-border p-0.5 text-[13px]">
           {(["atLeast", "maximize"] as const).map((m) => (
-            <button key={m} type="button" aria-pressed={o.mode === m} aria-label={t(m === "atLeast" ? "goalAtLeast" : "goalMax")} onClick={() => onChange({ mode: m, strict: m === "atLeast" })} className={cn("h-9 rounded-md px-2", o.mode === m ? "bg-muted font-bold" : "text-muted-foreground")}>{t(m === "atLeast" ? "goalMinShort" : "goalMaxShort")}</button>
+            <button key={m} type="button" aria-pressed={o.mode === m} aria-label={t(m === "atLeast" ? "goalAtLeast" : "goalMax")} onClick={() => onChange({ mode: m, strict: m === "atLeast" })} className={cn("h-9 rounded-md px-1.5", o.mode === m ? "bg-muted font-bold" : "text-muted-foreground")}>{t(m === "atLeast" ? "goalMinShort" : "goalMaxShort")}</button>
           ))}
         </span>
         {o.mode === "atLeast" ? <Stepper value={o.value} label={name} step={STEP[o.stat] ?? 1} onChange={(value) => onChange({ value })} /> : (
