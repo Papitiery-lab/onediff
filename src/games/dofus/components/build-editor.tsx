@@ -16,6 +16,7 @@ import { useBuilds, newId } from "./my-data";
 import { useCatalog } from "./use-catalog";
 import { ItemPicker, KeyLines } from "./item-picker";
 import { noFilters, type ItemFilters } from "../item-search";
+import { ModePicker } from "./mode-ui";
 import { StatIcon } from "./stat-icon";
 
 type Lang = "fr" | "en";
@@ -260,6 +261,10 @@ export function BuildEditor() {
         <section className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_minmax(0,280px)]">
           <input value={build.name} onChange={(e) => patch({ name: e.target.value.slice(0, 60) })} placeholder={t("buildNamePlaceholder")} aria-label={t("buildName")} className={cn(FIELD, "h-12 text-base text-foreground")} />
           <SegmentedButtons label={t("roll")} value={build.roll} onChange={(r) => patch({ roll: r })} items={(["max", "avg", "min"] as Roll[]).map((r) => ({ id: r, label: t(`rolls.${r}` as "rolls.max") }))} />
+        </section>
+        <section className="space-y-3 rounded-xl border border-border bg-card p-4">
+          <SectionTitle>{t("playMode.title")}</SectionTitle>
+          <ModePicker mode={build.mode} stats={result.stats} onChange={(mode) => patch({ mode })} />
         </section>
         <SheetPassives build={build} cat={cat} />
         <section className="space-y-3 rounded-xl border border-border bg-card p-4">

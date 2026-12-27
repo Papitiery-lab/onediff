@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Trash2 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
@@ -10,6 +10,8 @@ import { className as classLabel } from "../catalog-lite";
 import { computeBuild, decodeBuild, encodeBuild, type Build } from "../model";
 import { newId, useBuilds } from "./my-data";
 import { useCatalog } from "./use-catalog";
+import { hasTags, modeOf, type ModeTag } from "../modes";
+import { ModeBadges, ModeFilter } from "./mode-ui";
 import { BuildStats } from "./stat-icon";
 
 type Lang = "fr" | "en";
@@ -21,6 +23,9 @@ export function MyBuilds() {
   const cat = useCatalog();
   const [list, update, ready] = useBuilds();
   const [link, setLink] = useState("");
+  const [tags, setTags] = useState<ModeTag[]>([]);
+  const cards = useMemo(() => (cat ? list.map((b) => ({ b, c: computeBuild(b, cat.itemById, cat.setById, cat.classBySlug.get(b.cls)) })) : []), [cat, list]);
+  const shown = cards.filter(({ b, c }) => hasTags(modeOf(b.mode, c.stats), tags));
   const origin = () => `${window.location.origin}${lang === "en" ? "/en" : ""}`;
 
   const importLink = () => {
@@ -65,14 +70,16 @@ export function MyBuilds() {
             {t("newBuild")}
           </Link>
         </div>
+        {list.length > 1 && <ModeFilter value={tags} onChange={setTags} />}
         {!ready || !cat ? (
           <p className="animate-pulse text-muted-foreground">{t("loading")}</p>
         ) : list.length === 0 ? (
           <p className="rounded-xl border border-dashed border-border p-6 text-sm text-muted-foreground">{t("noBuilds")}</p>
+        ) : shown.length === 0 ? (
+          <p className="rounded-xl border border-dashed border-border p-6 text-sm text-muted-foreground">{t("playMode.noMatch")}</p>
         ) : (
           <ul className="grid gap-3 sm:grid-cols-2">
-            {list.map((b) => {
-              const c = computeBuild(b, cat.itemById, cat.setById, cat.classBySlug.get(b.cls));
+            {shown.map(({ b, c }) => {
               const cls = cat.classBySlug.get(b.cls);
               return (
                 <li key={b.id} className="space-y-3 rounded-xl border border-border bg-card p-4">
@@ -88,6 +95,7 @@ export function MyBuilds() {
                       </p>
                     </div>
                   </div>
+                  <ModeBadges mode={b.mode} stats={c.stats} />
                   <BuildStats stats={c.stats} names={(k) => t(`stat.${k}` as "stat.ap")} />
                   <div className="flex flex-wrap items-center gap-2">
                     <Link href={`/dofus/constructeur?b=${b.id}`} className="btn-press inline-flex h-9 items-center bg-brand px-3 text-sm font-bold text-on-brand">

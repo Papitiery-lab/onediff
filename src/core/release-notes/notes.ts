@@ -20,6 +20,25 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 export const NOTES: ReleaseNote[] = [
   {
     date: "2026-12-27",
+    title: b("Dofus : trouve les builds de ton mode de jeu", "Dofus: find builds for your play mode"),
+    summary: b(
+      "Mono, bi ou multi-élément, invocations, retrait, poussée, tank : chaque build affiche son mode, et tu filtres la galerie et tes builds.",
+      "Single, two or multi-element, summons, removal, pushback, tank: every build shows its mode, and you can filter the gallery and your own builds.",
+    ),
+    groups: [
+      {
+        title: b("Dofus", "Dofus"),
+        items: [
+          b(
+            "Les éléments sont lus dans les statistiques du build. Tu peux les corriger et choisir ton style depuis la fiche.",
+            "Elements are read from the build's stats. You can correct them and pick your style on the sheet.",
+          ),
+        ],
+      },
+    ],
+  },
+  {
+    date: "2026-12-27",
     title: b("Dofus : trouve ton objet, teste, compare", "Dofus: find your item, test it, compare"),
     summary: b(
       "Le constructeur montre tous les objets du niveau 1 à 200 et les filtre par niveau et par caractéristique. Deux builds se comparent côte à côte.",

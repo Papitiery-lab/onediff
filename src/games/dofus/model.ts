@@ -1,3 +1,5 @@
+import { cleanMode, type PlayMode } from "./modes";
+
 /**
  * Dofus PvP: the build model. Pure functions only (no React, no fetch), so the page, the share link and the tests use the same code.
  * Data comes from src/games/dofus/data (a snapshot of dofusdude and DofusDB, see scripts/dofus-snapshot.mjs).
@@ -110,6 +112,8 @@ export type Build = {
   points: Points;
   /** Exotic bonuses added by magecraft: +1 AP, MP or range on a place. */
   exo?: Partial<Record<SlotId, Exo>>;
+  /** How it is played (elements when corrected by hand, style). No effect on the numbers. */
+  mode?: PlayMode;
   scrolls: boolean;
   note: string;
   /** The character drawn on the sheet: "f" for the female one. No effect on the numbers. */
@@ -257,12 +261,12 @@ export function parseItemList(text: string, items: Item[]): { slots: Partial<Rec
   return { slots, unknown };
 }
 
-type Packed = { n: string; c: string; l: number; r: Roll; s: number[]; p: number[]; sc: 0 | 1; o: string; x?: Build["exo"] };
+type Packed = { n: string; c: string; l: number; r: Roll; s: number[]; p: number[]; sc: 0 | 1; o: string; x?: Build["exo"]; m?: PlayMode };
 const POINT_ORDER: CapKey[] = ["vit", "wis", "str", "int", "cha", "agi"];
 
 /** A build as a short text for a share link (URL-safe). Nothing about the player is in it. */
 export function encodeBuild(b: Build): string {
-  const packed: Packed = { n: b.name, c: b.cls, l: b.level, r: b.roll, s: SLOT_IDS.map((s) => b.slots[s] ?? 0), p: POINT_ORDER.map((k) => b.points[k]), sc: b.scrolls ? 1 : 0, o: b.note, ...(b.exo && Object.keys(b.exo).length ? { x: b.exo } : {}) };
+  const packed: Packed = { n: b.name, c: b.cls, l: b.level, r: b.roll, s: SLOT_IDS.map((s) => b.slots[s] ?? 0), p: POINT_ORDER.map((k) => b.points[k]), sc: b.scrolls ? 1 : 0, o: b.note, ...(b.exo && Object.keys(b.exo).length ? { x: b.exo } : {}), ...(b.mode ? { m: b.mode } : {}) };
   const bytes = new TextEncoder().encode(JSON.stringify(packed));
   let bin = "";
   for (const x of bytes) bin += String.fromCharCode(x);
@@ -275,7 +279,9 @@ export function decodeBuild(code: string, id: string, now = new Date().toISOStri
     if (!Array.isArray(p.s) || p.s.length !== SLOT_IDS.length || !Array.isArray(p.p) || p.p.length !== 6) return null;
     const num = (x: unknown, max: number) => (typeof x === "number" && Number.isFinite(x) ? Math.min(max, Math.max(0, Math.floor(x))) : 0);
     const exo = cleanExo(p.x);
+    const mode = cleanMode(p.m);
     return {
+      ...(mode ? { mode } : {}),
       ...(exo ? { exo } : {}),
       id, at: now, name: String(p.n ?? "").slice(0, 60), cls: String(p.c ?? "").slice(0, 24), level: Math.min(200, Math.max(1, num(p.l, 200) || 200)),
       roll: p.r === "min" || p.r === "avg" ? p.r : "max",
