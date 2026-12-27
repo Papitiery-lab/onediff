@@ -175,7 +175,7 @@ export function PoutchUi() {
     // Sent here from a build: ready to hit, with its weapon if it reaches the dummy, else with the first spell that does.
     if (asked && first.id === asked) {
       const own = spellsOf(cat.classBySlug.get(first.cls || "sacrieur")?.i ?? 0).filter((s) => !s.common && s.level <= first.level);
-      const arm = first.slots.weapon != null ? weaponOf(cat.itemById.get(first.slots.weapon)) : null;
+      const arm = first.slots.weapon != null ? weaponOf(cat.itemById.get(first.slots.weapon), first.forged) : null;
       const go = [...(arm ? [arm] : []), ...own].find((s) => s.hits.length > 0 && s.firstTurn === 0 && reach(s.range, START_ME, START_DUMMY, new Set()) === "ok");
       if (go) setSel(go.id);
     }
@@ -189,7 +189,7 @@ export function PoutchUi() {
   const otherSheet = useMemo(() => (cat && other ? sheetOf(other, cat) : null), [other, cat]);
   const info = cat?.classBySlug.get(cls);
   const spells = useMemo(() => (info ? spellsOf(info.i) : []), [info]);
-  const weaponIn = (b: Build | GalleryBuild | null) => (cat && b?.slots.weapon != null ? weaponOf(cat.itemById.get(b.slots.weapon)) : null);
+  const weaponIn = (b: Build | GalleryBuild | null) => (cat && b?.slots.weapon != null ? weaponOf(cat.itemById.get(b.slots.weapon), b.forged) : null);
   const weapon = weaponIn(build);
   const otherWeapon = weaponIn(other);
   const spellById = useMemo(() => new Map(spells.map((s) => [s.id, s])), [spells]);

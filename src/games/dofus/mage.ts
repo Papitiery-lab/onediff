@@ -113,6 +113,22 @@ export function dracosFor(item: Pick<Item, "k" | "s">, f: Effect[]): Draco[] {
   return all.filter((d) => canDraco(item, f, d));
 }
 
+/**
+ * An elemental potion on a weapon: its neutral damage strikes in another element, and keeps `rate` % of its base.
+ * Rates and wording read from the game's data (DofusDB, items 1333 to 1348, effect 700). "Life steal is not modified by this potion": only plain damage changes.
+ */
+export const POTIONS = [100, 68, 10] as const;
+export type Forged = { to: El; rate: (typeof POTIONS)[number] };
+const NEUTRAL_HIT = 195;
+const HIT: Record<El, number> = { str: 194, int: 198, cha: 214, agi: 189 };
+export const canForge = (f: Effect[]) => f.some((e) => e[0] === NEUTRAL_HIT);
+export const applyForge = (f: Effect[], x?: Forged): Effect[] => (x ? f.map((e) => (e[0] === NEUTRAL_HIT ? [HIT[x.to], Math.floor((e[1] * x.rate) / 100), Math.floor((e[2] * x.rate) / 100)] : e) as Effect) : f);
+/** Read from outside: a known element and a known potion only. */
+export function cleanForged(v: unknown): Forged | undefined {
+  const x = v as Partial<Forged> | null | undefined;
+  return x && typeof x === "object" && ELEMENTS.includes(x.to as El) && POTIONS.includes(x.rate as 100) ? { to: x.to as El, rate: x.rate as Forged["rate"] } : undefined;
+}
+
 export type Mage = { rune?: Partial<Record<SlotId, Rune>>; draco?: Partial<Record<SlotId, Draco>> };
 
 /** An item's lines once worked on: the rune first, the dracorune last. A choice the item cannot take (it was swapped since) is ignored. An exo leaves no room for a rune. */

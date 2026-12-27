@@ -65,7 +65,7 @@ export function planOf(b: Build, cls?: ClassInfo): PointsPlan | null {
 }
 
 const without = <T,>(m: Partial<Record<SlotId, T>> | undefined, s: SlotId) => (m ? (Object.fromEntries(Object.entries(m).filter(([k]) => k !== s)) as Partial<Record<SlotId, T>>) : m);
-const strip = (b: Build, s: SlotId): Build => ({ ...b, slots: without(b.slots, s) ?? {}, exo: withExo(b.exo, s, null), rune: without(b.rune, s), draco: without(b.draco, s) });
+const strip = (b: Build, s: SlotId): Build => ({ ...b, slots: without(b.slots, s) ?? {}, exo: withExo(b.exo, s, null), rune: without(b.rune, s), draco: without(b.draco, s), ...(s === "weapon" ? { forged: undefined } : {}) });
 
 /** Puts an item on its place, kept. With no place named it goes to a free one, or over a piece that was only proposed. Null when every place it fits is kept. */
 export function place(d: Draft, item: Item, at?: SlotId): Draft | null {
@@ -87,7 +87,7 @@ export const remove = (d: Draft, s: SlotId): Draft => ({ ...d, build: strip(d.bu
 /** Keeps a piece, or lets the search change it. */
 export const toggleKeep = (d: Draft, s: SlotId): Draft => ({ ...d, kept: d.kept.includes(s) ? d.kept.filter((x) => x !== s) : [...d.kept, s] });
 
-export const wear = (b: Build, r: SolvedBuild): Build => ({ ...b, slots: r.slots, exo: r.exo, rune: r.rune, draco: r.draco });
+export const wear = (b: Build, r: SolvedBuild): Build => ({ ...b, slots: r.slots, exo: r.exo, rune: r.rune, draco: r.draco, forged: r.slots.weapon === b.slots.weapon ? b.forged : undefined });
 const same = (a: Build["slots"], b: Build["slots"]) => SLOT_IDS.every((s) => (a[s] ?? null) === (b[s] ?? null));
 /** The proposals that still hold every kept piece, and which of them is worn (-1: none, the player changed something). */
 export function browse(results: SolvedBuild[], d: Pick<Draft, "build" | "kept">): { list: SolvedBuild[]; at: number } {

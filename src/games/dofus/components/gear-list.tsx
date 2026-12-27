@@ -6,10 +6,11 @@ import { Lock, Plus } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { itemName, type Catalog } from "../catalog-lite";
 import passives from "../data/passives.json";
-import { dracoKind, type Draco, type Rune } from "../mage";
+import { canForge, dracoKind, type Draco, type Rune } from "../mage";
 import { itemIcon, type Build, type Exo, type SlotId } from "../model";
 import { DracoGem } from "./forge-options";
 import { useMageNames } from "./mage-names";
+import { StatIcon } from "./stat-icon";
 
 /** What magecraft really does to a worn piece. */
 export type Crafted = { s: SlotId; exo?: Exo; rune?: Rune; draco?: Draco };
@@ -18,7 +19,7 @@ export type Crafted = { s: SlotId; exo?: Exo; rune?: Rune; draco?: Draco };
 export function GearList({ build, cat, kept, crafted, onOpen }: { build: Build; cat: Catalog; kept: ReadonlySet<SlotId>; crafted: Crafted[]; onOpen: (s: SlotId) => void }) {
   const t = useTranslations("Dofus");
   const lang = useLocale() as "fr" | "en";
-  const { dracoName, runeName } = useMageNames();
+  const { dracoName, forgedName, runeName } = useMageNames();
   // A pet and a mount share one place in the game.
   const beast: SlotId = build.slots.mount != null ? "mount" : "pet";
   const slots: SlotId[] = ["hat", "amulet", "cloak", "belt", "boots", "weapon", "shield", "ring1", "ring2", beast, "d1", "d2", "d3", "d4", "d5", "d6"];
@@ -49,6 +50,7 @@ export function GearList({ build, cat, kept, crafted, onOpen }: { build: Build; 
                   <span className={cn("block text-[15px] leading-tight", it && "font-semibold text-foreground")}>{it ? itemName(it, lang) : name}</span>
                   {it ? <span className="block">{name}, <span className={cn(it.l > build.level && "text-danger")}>{t("lvl", { n: it.l })}</span>{c?.exo && <>, exo +1 {t(`stat.${c.exo}` as "stat.ap")}</>}{c?.rune && <>, {t("gearRune", { name: runeName(it, c.rune) })}</>}</span> : <span className="block">{t("gearEmpty")}</span>}
                   {c?.draco && <span className="flex items-start gap-1.5"><DracoGem kind={dracoKind(c.draco)} className="mt-1 ml-0.5 size-2.5 rounded-[2px]" />{t("gearDraco", { name: dracoName(c.draco) })}</span>}
+                  {it && s === "weapon" && build.forged && canForge(it.f) && <span className="flex items-center gap-1.5"><StatIcon k={build.forged.to} className="size-3.5" />{forgedName(build.forged)}</span>}
                 </span>
                 {it && kept.has(s) && <Lock className="size-4 shrink-0 text-info-text" aria-label={t("keepPiece")} />}
               </button>

@@ -20,6 +20,20 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 export const NOTES: ReleaseNote[] = [
   {
     date: "2026-12-27",
+    title: b("Dofus : change l'élément de ton arme", "Dofus: change your weapon's element"),
+    summary: b("Forgemage ton arme en Terre, Feu, Eau ou Air, puis frappe avec au Poutch.", "Mage your weapon to Earth, Fire, Water or Air, then strike with it at the Poutch."),
+    groups: [
+      {
+        title: b("Dofus", "Dofus"),
+        items: [
+          b("Dans La Forge, touche ton arme et choisis l'élément de ses dégâts neutres, avec la potion de ton choix.", "In The Forge, tap your weapon and choose the element of its neutral damage, with the potion you like."),
+          b("Le Poutch et « Mon meilleur tour » frappent dans cet élément, et la comparaison de builds l'affiche.", "The Poutch and “My best turn” strike in that element, and the build comparison shows it."),
+        ],
+      },
+    ],
+  },
+  {
+    date: "2026-12-27",
     title: b("Dofus : La Forge te guide pas à pas", "Dofus: The Forge guides you step by step"),
     summary: b("Ta classe, ta façon de jouer, un bouton : ton build arrive avec le nom de chaque objet.", "Your class, the way you play, one button: your build comes with the name of every item."),
     groups: [

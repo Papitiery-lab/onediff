@@ -1,7 +1,7 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import { applyRune, dracoKind, runeId, TRANSCEND, type Draco, type Rune } from "../mage";
+import { applyRune, dracoKind, runeId, TRANSCEND, type Draco, type Forged, type Rune } from "../mage";
 import { PERCENT_KEYS, STAT_BY_ID, type Item } from "../model";
 
 const EL = { str: "elEarth", int: "elFire", cha: "elWater", agi: "elAir", neutral: "elNeutral", earth: "elEarth", fire: "elFire", water: "elWater", air: "elAir" } as const;
@@ -21,5 +21,6 @@ export function useMageNames() {
     const id = runeId(r);
     return r[0] === "t" ? amount(id, TRANSCEND[id]) : t("overTo", { line: amount(id, applyRune(item.f, r).find((x) => x[0] === id)?.[2] ?? 0) });
   };
-  return { amount, dracoName, runeName };
+  const forgedName = (x: Forged) => `${t("forgedIn", { el: t(EL[x.to]) })}${x.rate < 100 ? ` (${x.rate} %)` : ""}`;
+  return { amount, dracoName, forgedName, runeName };
 }

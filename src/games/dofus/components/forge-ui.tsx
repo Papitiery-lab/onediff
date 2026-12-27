@@ -101,8 +101,8 @@ export function ForgeUi() {
     setDraft((cur) => {
       let d = start ?? cur;
       if (opened) d = { ...d, build: opened, kept: SLOT_IDS.filter((s) => opened.slots[s] != null), plan: planOf(opened, cat.classBySlug.get(opened.cls)) };
-      if (item) d = place(d, item) ?? d;
       if (known) d = Object.keys(d.build.slots).length && d.build.cls !== cls ? { ...freshDraft(newId()), options: d.options, build: { ...freshDraft(newId()).build, cls } } : { ...d, build: { ...d.build, cls } };
+      if (item) d = place(d, item) ?? d;
       return withClass(d, d.build.cls);
     });
     loaded.current = true;
@@ -477,6 +477,7 @@ export function ForgeUi() {
         <PieceSheet
           item={open} slot={piece} build={build} kept={kept.has(piece)} cat={cat} onClose={closePiece}
           onKeep={() => setDraft((d) => toggleKeep(d, piece))} onExo={(e) => craft(piece, (b) => ({ exo: withExo(b.exo, piece, e) }))} onRune={(r) => craft(piece, (b) => ({ rune: put(b.rune, piece, r) }))} onDraco={(v) => craft(piece, (b) => ({ draco: put(b.draco, piece, v) }))}
+          onForged={(x) => craft(piece, () => ({ forged: x ?? undefined }))}
           onSwap={() => openPicker(piece)} onRemove={() => { setDraft((d) => remove(d, piece)); closePiece(); }}
           onBan={() => { setDraft((d) => ({ ...remove(d, piece), banned: [...new Set([...d.banned, open.i])] })); closePiece(); toast(t("banToast")); }}
         />
