@@ -84,10 +84,33 @@ const toTourney = (r: Row): Tourney => ({
   state: typeof r.state === "string" ? (JSON.parse(r.state) as TourneyState) : r.state,
 });
 
+/**
+ * Older registrations stored the account name as it was then, which could be the start of the account's e-mail address.
+ * When an entrant's stored name is that, the public name of the account is shown instead (the stored sheet is not touched,
+ * and the address stays in the database query: only the comparison result is used here).
+ */
+async function scrubEntrants(db: Db, list: Tourney[]): Promise<Tourney[]> {
+  const ids = [...new Set(list.flatMap((t) => t.state.entrants.map((e) => e.userId).filter((u): u is string => !!u)))];
+  if (!ids.length) return list;
+  const rows = await db.query<{ id: string; pub: string; local: string | null }>(
+    `SELECT u.id, ${publicNameSql("u")} AS pub, (SELECT lower(split_part(i.subject, '@', 1)) FROM identities i WHERE i.user_id = u.id AND i.provider = 'email' LIMIT 1) AS local
+     FROM users u WHERE u.id = ANY($1::uuid[])`,
+    [ids],
+  );
+  const by = new Map(rows.map((r) => [r.id, r]));
+  for (const t of list) {
+    for (const e of t.state.entrants) {
+      const r = e.userId ? by.get(e.userId) : undefined;
+      if (r?.local && e.name.toLowerCase() === r.local.slice(0, 40)) e.name = r.pub;
+    }
+  }
+  return list;
+}
+
 export async function loadTourney(db: Db, id: string): Promise<Tourney | null> {
   if (!isTourneyId(id)) return null;
   const rows = await db.query<Row>(`SELECT t.id, t.owner_id, ${publicNameSql("u")} AS owner_name, t.name, t.state, t.version FROM tournaments t JOIN users u ON u.id = t.owner_id WHERE t.id = $1`, [id]);
-  return rows[0] ? toTourney(rows[0]) : null;
+  return rows[0] ? (await scrubEntrants(db, [toTourney(rows[0])]))[0] : null;
 }
 
 export const boardOf = (s: TourneyState): Board | null => (s.started ? compute(s.config, s.entrants.length, s.results) : null);
@@ -322,5 +345,5 @@ export async function tourneysOf(db: Db, who: { userId: string } | { profile: nu
            WHERE t.state->'entrants' @> $1::jsonb ORDER BY t.updated_at DESC LIMIT $2`,
           [JSON.stringify([{ profile: who.profile }]), limit],
         );
-  return rows.map(toTourney);
+  return scrubEntrants(db, rows.map(toTourney));
 }
