@@ -199,6 +199,7 @@ export const PAGE_ROUTES: string[] = [
   "/wow/forever/meta/tier-list",
   "/wow/forever/moi",
   "/wow/forever/outils",
+  "/wow/forever/patchs",
   "/wow/forever/personnage",
   "/wow/guides",
   "/wow/guides/builds",
@@ -218,6 +219,7 @@ export const PAGE_ROUTES: string[] = [
   "/wow/pvp",
   "/wow/pvp/specs",
   "/wow/pvp/tier-list",
+  "/wow/patchs",
   "/wow/routes",
   "/wow/talents",
   "/wow/videos"
