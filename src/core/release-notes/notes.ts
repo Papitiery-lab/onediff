@@ -48,6 +48,7 @@ export const NOTES: ReleaseNote[] = [
           b("Objectifs obligatoires ou à maximiser, avec des modèles Mobile, Tank et Dégâts.", "Required or maximised goals, with Mobile, Tank and Damage templates."),
           b("Garde un objet d'une recherche à l'autre, ou bannis celui que tu ne veux pas.", "Keep an item from one search to the next, or ban the ones you don't want."),
           b("Nouvelle galerie de builds : des builds composés par 1DIFF, et les tiens si tu choisis de les publier (retrait possible à tout moment).", "New build gallery: builds composed by 1DIFF, and yours if you choose to publish them (withdraw any time)."),
+          b("Le Poutch : un mannequin sur une grille pour tester le placement et la portée de tes sorts de Sacrieur. Les dégâts affichés sont provisoires, en attendant le calibrage.", "The Poutch: a training dummy on a grid to test the placement and range of your Sacrieur spells. Damage shown is provisional until calibrated."),
           b("Ouvre un résultat dans le constructeur ou enregistre-le dans tes builds.", "Open a result in the builder or save it to your builds."),
         ],
       },
