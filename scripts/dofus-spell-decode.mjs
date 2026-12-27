@@ -74,7 +74,20 @@ const WORDS = { w: /\beau\b/i, e: /\bterre\b/i, a: /\bair\b/i, f: /\bfeu\b/i, n:
 /** Second, independent control: every element we read must be named by the spell's own French text. */
 export const confirmed = (ranks, text) => ranks.every((r) => [...r.hits, ...r.random].every((h) => WORDS[h[1]].test(text) || (r.random.length > 0 && /aléatoire/i.test(text))));
 /** The text talks about dealing damage (its own, or through a summon, a bomb, a trap). */
-export const talksDamage = (text) => /occasionn|inflige|vole(r)? de la vie/i.test(text);
+export const talksDamage = (text) => /occasionn|inflige|vole(r)?\b[^.•]*\bvie\b/i.test(text);
+/**
+ * Some lines are only there for the tooltip: the damage of a state the spell applies ("• Occasionne... si la cible..."), or of a poison.
+ * The data does not tell them apart, the text does: then only the first line lands at once, and a spell with nothing before its bullets has none.
+ */
+export function settle(ranks, text) {
+  const later = /•|poison|\bsi\b/i.test(text);
+  const onlyLater = !talksDamage(text.split("•")[0]) && /\bsi\b|fin du tour/i.test(text);
+  return ranks.map((r) => {
+    if (!r.hits.length) return r;
+    if (onlyLater) return { ...r, hits: [], other: true };
+    return later && r.hits.length > 1 ? { ...r, hits: r.hits.slice(0, 1), other: true } : r;
+  });
+}
 /** Final verdict for a spell: the decoder's status, downgraded to "x" when the text contradicts it. */
 export function verdict(ranks, text) {
   const s = status(ranks);
