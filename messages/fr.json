@@ -7200,6 +7200,7 @@
     "encSeo": "Les objets, panoplies et classes de Dofus 3 avec leurs effets, filtrés par emplacement et par niveau.",
     "encIntro": "{items} objets d'équipement, {sets} panoplies et {classes} classes de Dofus 3.",
     "encItems": "Objets",
+    "encCount": "{n, plural, one {# objet} other {# objets}}",
     "encSets": "Panoplies",
     "encClasses": "Classes",
     "slotFilter": "Emplacement",

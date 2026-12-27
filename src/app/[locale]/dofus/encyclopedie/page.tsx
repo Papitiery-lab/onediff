@@ -77,7 +77,7 @@ async function Content({ searchParams }: { searchParams: Sp }) {
           items={[0, 100, 150, 190, 200].map((m) => ({ value: String(m), label: m ? t("levelFrom", { n: m }) : t("allLevels"), href: href({ min: m ? String(m) : undefined, p: undefined }) }))}
         />
       </div>
-      <p className="text-sm text-muted-foreground">{t("results", { n: list.length })}</p>
+      <p className="text-sm text-muted-foreground">{t("encCount", { n: list.length })}</p>
       {shown.length ? (
         <ul className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
           {shown.map((i) => (
