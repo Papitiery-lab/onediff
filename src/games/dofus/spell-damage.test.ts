@@ -19,6 +19,17 @@ describe("spell damage", () => {
       if (d.status === "undecoded" || d.status === "none") expect(d.ranks.every((r) => r.hits.length === 0)).toBe(true);
     }
   });
+  it("only gives elements the spell's own text names (independent control)", () => {
+    const words = { w: /\beau\b/i, e: /\bterre\b/i, a: /\bair\b/i, f: /\bfeu\b/i, n: /neutre/i, b: /meilleur élément/i, z: /pire élément/i };
+    for (const s of spells as unknown as { i: number; d: string[] }[]) for (const r of damageOf(s.i)!.ranks) for (const h of r.hits) expect(s.d[0]).toMatch(words[h.el]);
+  });
+  it("does not add the damage of a state to the direct hit (Monnaie Sonnante, Péril)", () => {
+    for (const [name, min, max] of [["Monnaie Sonnante", 29, 33], ["Péril", 43, 47]] as const) {
+      const d = damageOf((spells as { i: number; n: string }[]).find((s) => s.n === name)!.i)!;
+      expect(d.status).toBe("partial");
+      expect(d.ranks.at(-1)!.hits.map((h) => [h.min, h.max])).toEqual([[min, max]]);
+    }
+  });
   it("keeps min <= max", () => {
     for (const s of spells as { i: number }[]) for (const r of damageOf(s.i)!.ranks) for (const h of [...r.hits, ...r.crit]) expect(h.min).toBeLessThanOrEqual(h.max);
   });

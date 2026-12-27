@@ -2,7 +2,7 @@
 // Run: node scripts/dofus-snapshot.mjs   (a few MB downloaded; rerun after a Dofus patch).
 // Both are unofficial extractions of Ankama's game data: see the project note "dofus-pvp-etude" before opening the pages to the public.
 import { writeFileSync, mkdirSync } from "node:fs";
-import { decode, sureBuffs, verdict, DMG, SCALING, LAUNCH } from "./dofus-spell-decode.mjs";
+import { decode, settle, sureBuffs, verdict, DMG, SCALING, LAUNCH } from "./dofus-spell-decode.mjs";
 
 const OUT = new URL("../src/games/dofus/data/", import.meta.url);
 const API = "https://api.dofusdu.de/dofus3/v1";
@@ -170,8 +170,9 @@ const subDamage = (id, seen = new Set()) => {
 for (const x of spells) {
   const ranks = ranksOf.get(x.i);
   const top = ranks.at(-1);
-  const read = ranks.map((l) => ({ g: l.grade, ap: l.apCost, ...decode(l.effects, subDamage), c: decode(l.criticalEffect, subDamage) }));
   const text = (x.d[0] ?? "").replace(/\{\{[^}]*::([^}]*)\}\}/g, "$1");
+  const crit = settle(ranks.map((l) => decode(l.criticalEffect, subDamage)), text);
+  const read = settle(ranks.map((l, i) => ({ g: l.grade, ap: l.apCost, ...decode(l.effects, subDamage), c: crit[i] })), text);
   const s = verdict(read, text);
   const unsure = read.some((r) => sureBuffs(r.buffs, text) === null);
   const shown = s !== "x" && s !== "u";
