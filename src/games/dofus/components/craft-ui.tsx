@@ -133,7 +133,7 @@ export function CraftWorkshop() {
             {t("craftFor", { items: (askedBy.get(x.id) ?? []).map(nameOf).join(", ") })}
           </p>
         </div>
-        <div className="flex w-full items-center gap-1.5 sm:w-auto">
+        <div className="flex w-full flex-wrap items-center gap-1.5 sm:w-auto">
           <button type="button" aria-label={t("craftLess", { name })} disabled={!x.have} onClick={() => change((c) => withHave(c, x.id, (c?.have?.[x.id] ?? 0) - 1))} className={step}><Minus className="size-4" aria-hidden /></button>
           <input
             type="text" inputMode="numeric" value={x.have || ""} placeholder="0" aria-label={t("craftOwn", { name })} maxLength={String(MAX_HAVE).length}
