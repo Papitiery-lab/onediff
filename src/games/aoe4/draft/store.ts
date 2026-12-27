@@ -1,5 +1,6 @@
 import { randomBytes } from "node:crypto";
 import type { Db } from "@/core/db";
+import { publicNameSql } from "@/core/account/public-name";
 import { apply, createDraft, DraftError, join, lineup, seriesWinner, teamSizeOf, tick, viewFor, type Action, type DraftState, type DraftView, type Format, type Side, type TeamSize } from "./engine";
 
 /** A teammate (2v2, 3v3): the captain drafts, teammates follow their team's secret picks and get the result on their profile. */
@@ -80,7 +81,7 @@ export async function createRoom(
 export async function loadRoom(db: Db, id: string): Promise<Room | null> {
   if (!isRoomId(id)) return null;
   const rows = await db.query<Row>(
-    `SELECT r.id, r.host_id, r.guest_id, h.name AS host_name, g.name AS guest_name, r.state, r.version, r.tournament, r.host_profile, r.guest_profile, r.teams
+    `SELECT r.id, r.host_id, r.guest_id, ${publicNameSql("h")} AS host_name, ${publicNameSql("g")} AS guest_name, r.state, r.version, r.tournament, r.host_profile, r.guest_profile, r.teams
      FROM draft_rooms r JOIN users h ON h.id = r.host_id LEFT JOIN users g ON g.id = r.guest_id WHERE r.id = $1`,
     [id],
   );
@@ -92,7 +93,7 @@ export async function loadRoom(db: Db, id: string): Promise<Room | null> {
 async function mateNames(db: Db, teams: TeamsJson[]): Promise<Record<string, string>> {
   const ids = [...new Set(teams.flatMap((t) => [...t.mates[0], ...t.mates[1]].map((m) => m.u)))];
   if (!ids.length) return {};
-  const rows = await db.query<{ id: string; name: string }>(`SELECT id, name FROM users WHERE id = ANY($1::uuid[])`, [ids]);
+  const rows = await db.query<{ id: string; name: string }>(`SELECT u.id, ${publicNameSql("u")} AS name FROM users u WHERE u.id = ANY($1::uuid[])`, [ids]);
   return Object.fromEntries(rows.map((r) => [r.id, r.name]));
 }
 
@@ -195,7 +196,7 @@ export async function move(db: Db, id: string, userId: string, action: Action | 
 /** The rooms an account plays in, newest first, to find them again. */
 export async function myRooms(db: Db, userId: string, limit = 5): Promise<{ id: string; opponent: string | null; format: number; updatedAt: string }[]> {
   const rows = await db.query<{ id: string; opponent: string | null; state: DraftState | string; updated_at: string }>(
-    `SELECT r.id, CASE WHEN r.host_id = $1 THEN g.name ELSE h.name END AS opponent, r.state, r.updated_at
+    `SELECT r.id, CASE WHEN r.host_id = $1 THEN ${publicNameSql("g")} ELSE ${publicNameSql("h")} END AS opponent, r.state, r.updated_at
      FROM draft_rooms r JOIN users h ON h.id = r.host_id LEFT JOIN users g ON g.id = r.guest_id
      WHERE r.host_id = $1 OR r.guest_id = $1 ORDER BY r.updated_at DESC LIMIT $2`,
     [userId, limit],
@@ -224,7 +225,7 @@ export type ProfileSeries = {
  */
 export async function profileSeries(db: Db, profileId: number, limit = 30): Promise<ProfileSeries[]> {
   const rows = await db.query<Row & { finished_at: string; host_game_name: string | null; guest_game_name: string | null }>(
-    `SELECT r.id, r.host_id, r.guest_id, h.name AS host_name, g.name AS guest_name, r.state, r.version, r.tournament, r.host_profile,
+    `SELECT r.id, r.host_id, r.guest_id, ${publicNameSql("h")} AS host_name, ${publicNameSql("g")} AS guest_name, r.state, r.version, r.tournament, r.host_profile,
        r.guest_profile, r.teams, r.finished_at,
        (SELECT a.name FROM game_accounts a WHERE a.user_id = r.host_id AND a.game = 'aoe4' AND a.profile_id = r.host_profile LIMIT 1) AS host_game_name,
        (SELECT a.name FROM game_accounts a WHERE a.user_id = r.guest_id AND a.game = 'aoe4' AND a.profile_id = r.guest_profile LIMIT 1) AS guest_game_name
