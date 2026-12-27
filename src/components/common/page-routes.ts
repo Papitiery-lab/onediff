@@ -79,7 +79,6 @@ export const PAGE_ROUTES: string[] = [
   "/dofus/encyclopedie/panoplies/[id]",
   "/dofus/galerie",
   "/dofus/la-forge",
-  "/dofus/patchs",
   "/dofus/poutch",
   "/dofus/suivi",
   "/dofus/videos",

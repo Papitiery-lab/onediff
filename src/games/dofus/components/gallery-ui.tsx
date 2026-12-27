@@ -16,7 +16,7 @@ type Lang = "fr" | "en";
 type Who = "all" | "official" | "players";
 const FIELD = "h-11 rounded-lg border border-border bg-background px-3 text-sm";
 
-const asBuild = (g: GalleryBuild, copySuffix: string): Build => ({ id: newId(), at: new Date().toISOString(), name: `${g.name} (${copySuffix})`, cls: g.cls, level: g.level, roll: g.roll, slots: g.slots, points: g.points, exo: g.exo, scrolls: g.scrolls, note: "", source: "copy" });
+const asBuild = (g: GalleryBuild, copySuffix: string): Build => ({ id: newId(), at: new Date().toISOString(), name: `${g.name} (${copySuffix})`, cls: g.cls, level: g.level, roll: g.roll, slots: g.slots, points: g.points, scrolls: g.scrolls, note: "", source: "copy" });
 
 /** The public builds: 1DIFF's own first, then the players'. Anyone can reuse one (a copy they can edit). */
 export function GalleryUi() {
@@ -88,7 +88,7 @@ export function GalleryUi() {
         <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
           {shown.map((b) => {
             const cls = cat.classBySlug.get(b.cls);
-            const c = computeBuild({ id: b.id, at: b.at, note: "", name: b.name, cls: b.cls, level: b.level, roll: b.roll, scrolls: b.scrolls, slots: b.slots, points: b.points, exo: b.exo }, cat.itemById, cat.setById, cls);
+            const c = computeBuild({ id: b.id, at: b.at, note: "", name: b.name, cls: b.cls, level: b.level, roll: b.roll, scrolls: b.scrolls, slots: b.slots, points: b.points }, cat.itemById, cat.setById, cls);
             const placed = SLOT_IDS.map((s) => (b.slots[s] != null ? cat.itemById.get(b.slots[s] as number) : undefined)).filter((x) => !!x);
             return (
               <li key={b.id} className="space-y-3 rounded-xl border border-border bg-card p-4">

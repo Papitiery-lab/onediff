@@ -1,10 +1,10 @@
 "use client";
 
-import { useId, type CSSProperties, type PointerEvent } from "react";
+import { useId, type CSSProperties } from "react";
 import { cn } from "@/lib/utils";
 import type { SlotId } from "../model";
 import type { Element } from "../poutch/damage";
-import { cellAt, COLS, FIELD, ROWS, iso, key, type Cell } from "../poutch/grid";
+import { COLS, FIELD, ROWS, iso, key, type Cell } from "../poutch/grid";
 import { ClassFigure } from "./class-figure";
 
 const W = 44;
@@ -12,7 +12,7 @@ const TOP = 46; // room above the first row for the characters
 export const EL_COLOR: Record<Element, string> = { neutral: "#a7a196", earth: "#b3793f", fire: "#e2552c", water: "#3b97d8", air: "#55ab50" };
 
 /** What the last cast shows on the board. `id` restarts the animation. */
-export type Fx = { id: number; from: Cell; to: Cell; color: string; text: string | null; /** Second line, smaller. */ sub?: string; hit: boolean; melee: boolean; /** Nothing was cast: we only say why. */ refused?: boolean };
+export type Fx = { id: number; from: Cell; to: Cell; color: string; text: string | null; hit: boolean; melee: boolean };
 export type Tint = "range" | "blocked" | "zone" | "walk";
 
 const px = (c: Cell) => {
@@ -46,14 +46,8 @@ function Dummy({ x, y, hurt }: { x: number; y: number; hurt: number | null }) {
 }
 
 /** The board: field, colours of the cells, walls, the character in its gear, the dummy, and the last hit. */
-export function PoutchBoard({ me, dummy, walls, tint, onCell, onAim, aim, onDummy, forecast, cls, sex, icons, fx, labels }: {
+export function PoutchBoard({ me, dummy, walls, tint, onCell, cls, sex, icons, fx, labels }: {
   me: Cell; dummy: Cell; walls: ReadonlySet<string>; tint: (c: Cell) => Tint | null; onCell: (c: Cell) => void;
-  /** The cell under the finger or the mouse, null when it leaves. */
-  onAim: (c: Cell | null) => void; aim: Cell | null;
-  /** Touching the dummy itself, not only the cell under it, aims at it. */
-  onDummy: boolean;
-  /** What the chosen spell would deal from here, written under the dummy. */
-  forecast: string | null;
   cls: string; sex: "m" | "f"; icons: Partial<Record<SlotId, string>>; fx: Fx | null; labels: { board: string; me: string };
 }) {
   const clip = useId();
@@ -62,28 +56,10 @@ export function PoutchBoard({ me, dummy, walls, tint, onCell, onAim, aim, onDumm
   const wallCells = FIELD.filter((c) => walls.has(key(c)));
   const pieces: { c: Cell; kind: "wall" | "me" | "dummy" }[] = [...wallCells.map((c) => ({ c, kind: "wall" as const })), { c: me, kind: "me" as const }, { c: dummy, kind: "dummy" as const }];
   pieces.sort((a, b) => a.c.x + a.c.y - (b.c.x + b.c.y));
-  const cellOf = (e: PointerEvent<SVGSVGElement>): Cell | null => {
-    const m = e.currentTarget.getScreenCTM();
-    if (!m) return null;
-    const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse());
-    const d = px(dummy);
-    if (onDummy && Math.abs(p.x - d.x) < 19 && p.y < d.y + 6 && p.y > d.y - 60) return dummy;
-    return cellAt(p.x - W / 2, p.y - TOP, W, (c) => !!tint(c) && tint(c) !== "blocked");
-  };
   const a = fx && px(fx.from);
   const b = fx && px(fx.to);
   return (
-    <svg viewBox={`0 0 ${w} ${h}`} className="mx-auto block w-full max-w-[680px] lg:max-w-[540px] cursor-pointer touch-pan-y select-none" role="group" aria-label={labels.board}
-      onPointerDown={(e) => onAim(cellOf(e))}
-      onPointerMove={(e) => onAim(cellOf(e))}
-      onPointerLeave={() => onAim(null)}
-      onPointerCancel={() => onAim(null)}
-      onPointerUp={(e) => {
-        const c = e.button === 0 ? cellOf(e) : null;
-        if (e.pointerType !== "mouse") onAim(null);
-        if (c) onCell(c);
-      }}
-    >
+    <svg viewBox={`0 0 ${w} ${h}`} className="mx-auto block w-full max-w-[680px] lg:max-w-[540px] touch-manipulation select-none" role="group" aria-label={labels.board}>
       <defs>
         <clipPath id={clip}><rect width={w} height={h} /></clipPath>
       </defs>
@@ -91,12 +67,11 @@ export function PoutchBoard({ me, dummy, walls, tint, onCell, onAim, aim, onDumm
         const k = key(c);
         const on = tint(c);
         return (
-          <polygon key={k} points={diamond(c)} fill={on ? FILL[on] : (c.x + 100) % 2 ? "var(--poutch-a)" : "var(--poutch-b)"} stroke="var(--poutch-line)" strokeWidth={0.7} />
+          <polygon key={k} points={diamond(c)} fill={on ? FILL[on] : (c.x + 100) % 2 ? "var(--poutch-a)" : "var(--poutch-b)"} stroke="var(--poutch-line)" strokeWidth={0.7} onClick={() => onCell(c)} className="cursor-pointer" />
         );
       })}
       <polygon points={diamond(me, 0.86)} fill="none" stroke="#22c55e" strokeWidth={2} pointerEvents="none" />
       <polygon points={diamond(dummy, 0.86)} fill="none" stroke="#ef4444" strokeWidth={2} pointerEvents="none" />
-      {aim && <polygon points={diamond(aim, 0.94)} fill="rgba(255,255,255,.28)" stroke="#fff" strokeWidth={2.4} pointerEvents="none" />}
       <g pointerEvents="none" clipPath={`url(#${clip})`}>
         {pieces.map(({ c, kind }) => {
           const { x, y } = px(c);
@@ -112,7 +87,7 @@ export function PoutchBoard({ me, dummy, walls, tint, onCell, onAim, aim, onDumm
           const toward = fx && !fx.hit ? 0 : fx && b ? Math.sign(b.x - x) * 5 : 0;
           return (
             <g key="me" style={{ transform: `translate(${x - 33}px, ${y - 72}px)` }} className="motion-safe:transition-transform motion-safe:duration-300">
-              <g key={fx?.id ?? 0} className={cn(fx && !fx.refused && "poutch-lunge")} style={{ "--lx": `${toward}px` } as CSSProperties}>
+              <g key={fx?.id ?? 0} className={cn(fx && "poutch-lunge")} style={{ "--lx": `${toward}px` } as CSSProperties}>
                 <svg width={68} height={80}>
                   <ClassFigure cls={cls} sex={sex} icons={icons} label={labels.me} className="size-full" />
                 </svg>
@@ -120,16 +95,6 @@ export function PoutchBoard({ me, dummy, walls, tint, onCell, onAim, aim, onDumm
             </g>
           );
         })}
-        {forecast && (() => {
-          const p = px(dummy);
-          const wide = forecast.length * 7.4 + 14;
-          return (
-            <g transform={`translate(${Math.min(w - wide / 2 - 2, Math.max(wide / 2 + 2, p.x))} ${p.y + 21})`}>
-              <rect x={-wide / 2} y={-10} width={wide} height={20} rx={10} fill="#1d1420" opacity={0.88} />
-              <text y={4.6} textAnchor="middle" fontSize={13} fontWeight={700} fill="#fff">{forecast}</text>
-            </g>
-          );
-        })()}
         {fx && a && b && (
           <g key={fx.id}>
             {fx.hit && !fx.melee && (
@@ -137,10 +102,7 @@ export function PoutchBoard({ me, dummy, walls, tint, onCell, onAim, aim, onDumm
             )}
             {fx.hit && <circle cx={b.x} cy={b.y - 26} r={17} fill="none" stroke={fx.color} strokeWidth={4} className="poutch-burst" />}
             {fx.text && (
-              <g className="poutch-number" textAnchor="middle" fill={fx.color} stroke="#fff" strokeWidth={5} paintOrder="stroke" strokeLinejoin="round" fontWeight={800}>
-                <text x={Math.min(w - 64, Math.max(64, b.x))} y={Math.max(20, b.y - (fx.hit ? 58 : 16))} fontSize={fx.hit ? 27 : 16}>{fx.text}</text>
-                {fx.sub && <text x={Math.min(w - 64, Math.max(64, b.x))} y={Math.max(35, b.y - 43)} fontSize={13}>{fx.sub}</text>}
-              </g>
+              <text x={Math.min(w - 44, Math.max(44, b.x))} y={b.y - 58} textAnchor="middle" fontSize={19} fontWeight={800} fill={fx.color} stroke="#fff" strokeWidth={4} paintOrder="stroke" strokeLinejoin="round" className="poutch-number">{fx.text}</text>
             )}
           </g>
         )}

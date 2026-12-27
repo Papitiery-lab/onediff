@@ -2,29 +2,13 @@ import { describe, expect, it } from "vitest";
 import classes from "./data/classes.json";
 import items from "./data/items.json";
 import passives from "./data/passives.json";
-import { DOFUS_ANKAMA_ART } from "@/core/site/features";
-import { LOOKS, NO_LOOK, lookOf, ART_HOLDS, officialArt } from "./look";
+import { LOOKS, NO_LOOK, lookOf } from "./look";
 
 describe("the character of the sheet", () => {
   it("has the colours of every class, and a plain adventurer without one", () => {
     for (const c of classes) expect([c.s, LOOKS[c.s]?.m.length]).toEqual([c.s, 6]);
     expect(lookOf("", "f")).toBe(NO_LOOK);
     expect(lookOf("feca", "f")).toBe(LOOKS.feca.m);
-  });
-});
-
-describe("Ankama's pictures", () => {
-  it("cover every class from Ankama's own server, and obey the one switch", () => {
-    for (const c of classes) {
-      expect(ART_HOLDS[c.s]).toBeDefined();
-      const [m, f] = [officialArt(c.s, "m"), officialArt(c.s, "f")];
-      if (!DOFUS_ANKAMA_ART) expect([m, f]).toEqual([null, null]);
-      else {
-        expect(m?.src).toBe(`https://static.ankama.com/dofus/ng/modules/mmorpg/encyclopedia/unity/breeds/assets/breeds/sprite${c.i}.png`);
-        expect(m?.viewBox).not.toBe(f?.viewBox);
-      }
-    }
-    expect(officialArt("", "m")).toBeNull();
   });
 });
 

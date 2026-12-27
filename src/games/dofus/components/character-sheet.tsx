@@ -7,8 +7,8 @@ import { cn } from "@/lib/utils";
 import { SectionTitle } from "@/components/common/section-title";
 import { itemName, type Catalog } from "../catalog-lite";
 import passives from "../data/passives.json";
-import { lookOf, officialArt } from "../look";
-import { PERCENT_KEYS, RES_CAP, SLOT_IDS, STAT_GROUPS, canExo, itemIcon, type Build, type SlotId } from "../model";
+import { lookOf } from "../look";
+import { PERCENT_KEYS, RES_CAP, SLOT_IDS, STAT_GROUPS, itemIcon, type Build, type SlotId } from "../model";
 import { survivability } from "../solver";
 import { ClassFigure } from "./class-figure";
 
@@ -33,8 +33,6 @@ export function CharacterStage({ build, cat, open, onOpen, sex, symbol, children
   const tile = (s: SlotId, relic = false) => {
     const it = itemOf(s);
     const name = s === beast ? t("petOrMount") : t(`slots.${s}` as "slots.amulet");
-    const mage = build.exo?.[s];
-    const exo = mage && canExo(it, mage) ? mage : null;
     const active = open === s || (s === beast && (open === "pet" || open === "mount"));
     return (
       <button
@@ -42,7 +40,7 @@ export function CharacterStage({ build, cat, open, onOpen, sex, symbol, children
         type="button"
         onClick={() => onOpen(s)}
         aria-expanded={active}
-        aria-label={`${name} : ${it ? itemName(it, lang) : t("empty")}${exo ? `, +1 ${t(`stat.${exo}` as "stat.ap")}` : ""}`}
+        aria-label={`${name} : ${it ? itemName(it, lang) : t("empty")}`}
         title={it ? itemName(it, lang) : name}
         className={cn(
           "group relative grid aspect-square w-full place-items-center border bg-background/75 transition-colors hover:border-brand",
@@ -60,7 +58,6 @@ export function CharacterStage({ build, cat, open, onOpen, sex, symbol, children
             {!relic && <span className="absolute inset-x-0 bottom-0.5 truncate px-0.5 text-center text-[10px] leading-tight text-muted-foreground">{s === beast ? t("slotPet") : name}</span>}
           </>
         )}
-        {exo && <span className="absolute bottom-0 left-0 rounded-tr-lg rounded-bl-[11px] bg-brand px-1 text-[10px] leading-4 font-bold text-on-brand">+1 {t(`stat.${exo}` as "stat.ap")}</span>}
         {it && PASSIVES[it.i] && <span className="absolute -top-1 -right-1 size-3 rounded-full border-2 border-background bg-mustard" title={PASSIVES[it.i][lang === "en" ? 1 : 0]} />}
       </button>
     );
@@ -83,7 +80,6 @@ export function CharacterStage({ build, cat, open, onOpen, sex, symbol, children
       <div role="group" aria-label={t("relics")} className="relative mx-auto mt-2 grid max-w-md grid-cols-6 gap-1.5 sm:gap-2">
         {RELICS.map((s) => tile(s, true))}
       </div>
-      {officialArt(build.cls, sex) && <p className="relative mt-2 text-center text-[11px] text-muted-foreground">{t("artCredit")}</p>}
     </div>
   );
 }
