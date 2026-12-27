@@ -91,3 +91,14 @@ export function inZone(shape: number, p1: number, p2: number, from: Cell, aim: C
 
 /** Isometric position of a cell centre, for a cell of width w. */
 export const iso = (c: Cell, w: number) => ({ x: ((c.x - c.y) * w) / 2, y: ((c.x + c.y) * w) / 4 });
+
+/**
+ * The cell a finger means at a point of the board (same units as `iso`). A cell is a thin diamond, small on a phone: when the one
+ * touched cannot be used, the nearest usable one right beside it (`ok`) is taken instead.
+ */
+export function cellAt(x: number, y: number, w: number, ok: (c: Cell) => boolean): Cell | null {
+  const away = (c: Cell) => { const p = iso(c, w); return Math.abs(x - p.x) / (w / 2) + Math.abs(y - p.y) / (w / 4); };
+  const near = FIELD.map((c) => ({ c, d: away(c) })).filter((n) => n.d <= 1.8).sort((a, b) => a.d - b.d);
+  if (!near.length) return null;
+  return (near.find((n) => ok(n.c)) ?? near[0]).c;
+}

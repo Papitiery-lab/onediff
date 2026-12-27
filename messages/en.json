@@ -6961,8 +6961,19 @@
     "noClass": "No class changes that day.",
     "others": "Other changes",
     "fixes": "{count, plural, one {# fix} other {# fixes}}",
-    "effect": { "buff": "Buffed", "nerf": "Nerfed", "fix": "Fix", "change": "Changed" },
-    "verdict": { "buff": "Buffed", "nerf": "Nerfed", "mixed": "Adjusted", "change": "Changed", "fix": "Fixes" }
+    "effect": {
+      "buff": "Buffed",
+      "nerf": "Nerfed",
+      "fix": "Fix",
+      "change": "Changed"
+    },
+    "verdict": {
+      "buff": "Buffed",
+      "nerf": "Nerfed",
+      "mixed": "Adjusted",
+      "change": "Changed",
+      "fix": "Fixes"
+    }
   },
   "MembersGate": {
     "lolTitle": "League of Legends is for signed-in players",
@@ -7401,7 +7412,7 @@
     "poutchHpTotal": "Poutch HP",
     "poutchResPct": "Resistance %",
     "poutchResFlat": "Flat resistance",
-    "poutchLogEmpty": "Cast a spell to see the damage here.",
+    "poutchLogEmpty": "Every move, spell and hit is written here.",
     "poutchEl_neutral": "Neutral",
     "poutchEl_earth": "Earth",
     "poutchEl_fire": "Fire",
@@ -7415,9 +7426,9 @@
     "poutchTo": "to",
     "poutchUpTo": "up to",
     "poutchHelpWalk": "Tap a green cell to move, or pick a spell.",
-    "poutchHelpCast": "Tap a blue cell to cast the spell. In red, the area hit when you aim at the dummy.",
-    "poutchHelpSelf": "This spell is cast on yourself: tap your cell or the Cast button.",
-    "poutchHelpDummy": "Tap the cell where you want the dummy.",
+    "poutchHelpCast": "Tap a blue cell, or the dummy, to cast.",
+    "poutchHelpSelf": "This spell is cast on yourself: tap the board.",
+    "poutchHelpDummy": "Tap the cell where the dummy should stand.",
     "poutchHelpWall": "Tap a cell to add or remove an obstacle.",
     "poutchTabClass": "My class",
     "poutchTabCommon": "Common spells",
@@ -7444,9 +7455,6 @@
     "poutchNoSim": "No number given: its effect depends on health, a state, a summon or an ally.",
     "poutchActive": "Active bonuses",
     "poutchRound": "Turn {n}",
-    "poutchMissed": "out of area",
-    "poutchBonusOn": "bonus on",
-    "poutchTotal": "Provisional total, {n} AP",
     "poutchEdge": "At the edge of an area the game can lower the damage: the number given is the one at the centre.",
     "poutchCompare": "Compare two gear sets",
     "poutchCompareHint": "The same turn, played again with other gear.",
@@ -7463,7 +7471,6 @@
     "poutchWhy_target": "Limit reached on this target",
     "poutchWhy_cooldown": "On cooldown",
     "poutchWhy_early": "Not available on turn 1",
-    "poutchWhy_missed": "Out of area",
     "poutchBuff_ap": "AP",
     "poutchBuff_mp": "MP",
     "poutchBuff_dmg": "Damage",
@@ -7473,6 +7480,17 @@
     "poutchBuff_agi": "Agility",
     "poutchBuff_cha": "Chance",
     "poutchBuff_int": "Intelligence",
-    "poutchTest": "Test on the dummy"
+    "poutchTest": "Test on the dummy",
+    "poutchJournal": "Combat log",
+    "poutchRoundTotal": "{ap} AP, {n} damage",
+    "poutchNoTarget": "No target",
+    "poutchByZone": "caught in the area",
+    "poutchSwapped": "places swapped",
+    "poutchCritShort": "critical {n}",
+    "poutchWalked": "Move",
+    "poutchDummyMoved": "Dummy moved",
+    "poutchUndo": "Undo the last action",
+    "poutchSpellDetail": "The chosen spell",
+    "poutchWhy_nosim": "No figure for this spell"
   }
 }

@@ -20,6 +20,24 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 export const NOTES: ReleaseNote[] = [
   {
     date: "2026-12-27",
+    title: b("Dofus : un journal de combat au Poutch", "Dofus: a combat log on the training dummy"),
+    summary: b(
+      "Lance tes sorts où tu veux sur la grille et retrouve chaque action et chaque dégât dans le journal, juste en dessous.",
+      "Cast your spells anywhere on the board and find every action and every hit in the log, right below.",
+    ),
+    groups: [
+      {
+        title: b("Dofus", "Dofus"),
+        items: [
+          b("Touche n'importe quelle case à portée pour y lancer le sort : la zone et les dégâts prévus se voient avant de lancer.", "Tap any cell in range to cast there: the area and the expected damage show before you cast."),
+          b("Les dégâts s'affichent en grand sur la grille à chaque coup (chiffres provisoires).", "Damage shows in large figures on the board with every hit (provisional numbers)."),
+          b("Déplacements, sorts, bonus et total de chaque tour sont inscrits dans le journal, et la dernière action s'annule d'une touche.", "Moves, spells, bonuses and the total of each turn are written in the log, and one tap undoes the last action."),
+        ],
+      },
+    ],
+  },
+  {
+    date: "2026-12-27",
     title: b("Ton nom reste discret", "Your name stays discreet"),
     summary: b(
       "Les classements, tournois et salles affichent ton pseudo, ou un nom neutre si tu n'en as pas choisi.",

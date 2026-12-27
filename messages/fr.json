@@ -6961,8 +6961,19 @@
     "noClass": "Aucun changement de classe ce jour-là.",
     "others": "Autres changements",
     "fixes": "{count, plural, one {# correctif} other {# correctifs}}",
-    "effect": { "buff": "Renforcé", "nerf": "Affaibli", "fix": "Correctif", "change": "Changement" },
-    "verdict": { "buff": "Renforcée", "nerf": "Affaiblie", "mixed": "Ajustée", "change": "Modifiée", "fix": "Correctifs" }
+    "effect": {
+      "buff": "Renforcé",
+      "nerf": "Affaibli",
+      "fix": "Correctif",
+      "change": "Changement"
+    },
+    "verdict": {
+      "buff": "Renforcée",
+      "nerf": "Affaiblie",
+      "mixed": "Ajustée",
+      "change": "Modifiée",
+      "fix": "Correctifs"
+    }
   },
   "MembersGate": {
     "lolTitle": "League of Legends est réservé aux comptes",
@@ -7401,7 +7412,7 @@
     "poutchHpTotal": "PV du Poutch",
     "poutchResPct": "Résistance %",
     "poutchResFlat": "Résistance fixe",
-    "poutchLogEmpty": "Lance un sort pour voir les dégâts ici.",
+    "poutchLogEmpty": "Chaque déplacement, sort et dégât s'inscrit ici.",
     "poutchEl_neutral": "Neutre",
     "poutchEl_earth": "Terre",
     "poutchEl_fire": "Feu",
@@ -7414,10 +7425,10 @@
     "poutchEndTurn": "Finir le tour",
     "poutchTo": "à",
     "poutchUpTo": "jusqu'à",
-    "poutchHelpWalk": "Touche une case verte pour te déplacer, ou choisis un sort.",
-    "poutchHelpCast": "Touche une case bleue pour lancer le sort. En rouge, la zone touchée si tu vises le Poutch.",
-    "poutchHelpSelf": "Ce sort se lance sur toi : touche ta case ou le bouton Lancer.",
-    "poutchHelpDummy": "Touche la case où tu veux placer le Poutch.",
+    "poutchHelpWalk": "Touche une case verte pour bouger, ou choisis un sort.",
+    "poutchHelpCast": "Touche une case bleue, ou le Poutch, pour lancer.",
+    "poutchHelpSelf": "Ce sort se lance sur toi : touche la grille.",
+    "poutchHelpDummy": "Touche la case où placer le Poutch.",
     "poutchHelpWall": "Touche une case pour poser ou retirer un obstacle.",
     "poutchTabClass": "Ma classe",
     "poutchTabCommon": "Sorts communs",
@@ -7444,9 +7455,6 @@
     "poutchNoSim": "Aucun chiffre donné : son effet dépend de la vie, d'un état, d'une invocation ou d'un allié.",
     "poutchActive": "Bonus actifs",
     "poutchRound": "Tour {n}",
-    "poutchMissed": "hors zone",
-    "poutchBonusOn": "bonus actif",
-    "poutchTotal": "Total provisoire, {n} PA",
     "poutchEdge": "Au bord d'une zone, le jeu peut réduire les dégâts : le chiffre donné est celui du centre.",
     "poutchCompare": "Comparer deux stuffs",
     "poutchCompareHint": "Le même tour, rejoué avec un autre équipement.",
@@ -7463,7 +7471,6 @@
     "poutchWhy_target": "Limite atteinte sur cette cible",
     "poutchWhy_cooldown": "En relance",
     "poutchWhy_early": "Pas encore disponible au tour 1",
-    "poutchWhy_missed": "Hors zone",
     "poutchBuff_ap": "PA",
     "poutchBuff_mp": "PM",
     "poutchBuff_dmg": "Dommages",
@@ -7473,6 +7480,17 @@
     "poutchBuff_agi": "Agilité",
     "poutchBuff_cha": "Chance",
     "poutchBuff_int": "Intelligence",
-    "poutchTest": "Tester au Poutch"
+    "poutchTest": "Tester au Poutch",
+    "poutchJournal": "Journal de combat",
+    "poutchRoundTotal": "{ap} PA, {n} dégâts",
+    "poutchNoTarget": "Aucune cible",
+    "poutchByZone": "touché par la zone",
+    "poutchSwapped": "échange de place",
+    "poutchCritShort": "critique {n}",
+    "poutchWalked": "Déplacement",
+    "poutchDummyMoved": "Poutch déplacé",
+    "poutchUndo": "Annuler la dernière action",
+    "poutchSpellDetail": "Le sort choisi",
+    "poutchWhy_nosim": "Sort sans chiffre"
   }
 }
