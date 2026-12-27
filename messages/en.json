@@ -7395,6 +7395,22 @@
     "tipSource": "Seen at",
     "classVideos": "Videos of this class",
     "classAllVideos": "All videos of this class",
-    "spellVariant": "Variant of {name}"
+    "spellVariant": "Variant of {name}",
+    "dmgByRank": "Base damage per rank",
+    "dmgRank": "Rank",
+    "dmgBase": "Base damage",
+    "dmgCrit": "Critical",
+    "dmgSteal": "life steal",
+    "dmgPartial": "This spell can deal more damage under a condition (a state, a delay, another spell). It is not counted here.",
+    "dmgUndecoded": "Damage not given: it depends on a state, on life, on a summon or on another spell.",
+    "dmgEl_w": "Water",
+    "dmgEl_e": "Earth",
+    "dmgEl_a": "Air",
+    "dmgEl_f": "Fire",
+    "dmgEl_n": "Neutral",
+    "dmgOr": "or",
+    "dmgRandom": "Only one of these, picked at random.",
+    "dmgEl_b": "Best element",
+    "dmgEl_z": "Worst element"
   }
 }
