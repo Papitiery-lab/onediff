@@ -7298,6 +7298,8 @@
     "picksAir": "Sacrieur Air",
     "picksAirHint": "Combats et builds du Sacrieur Air, vus chez des joueurs de haut niveau.",
     "picksTop1": "Dans la tête du TOP 1",
-    "picksTop1Hint": "Une série de Tetrapleg-Hic : un top joueur par classe, stuff, combat et conseils."
+    "picksTop1Hint": "Une série de Tetrapleg-Hic : un top joueur par classe, stuff, combat et conseils.",
+    "savedInBuilds": "Enregistré : retrouve-le dans Mes builds",
+    "savedInBuildsToast": "Enregistré dans Mes builds"
   }
 }
