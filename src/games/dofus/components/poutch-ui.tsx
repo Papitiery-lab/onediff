@@ -13,10 +13,11 @@ import { computeBuild, itemIcon, SLOT_IDS, type Build, type SlotId } from "../mo
 import { elementOf, pushHit, spellHit, trapHits, type Attacker, type Element, type Range3, type Target } from "../poutch/damage";
 import { at, dist, FIELD, inZone, key, reach, same, walk, zoneKnown, type Cell, type Reach } from "../poutch/grid";
 import { bonusOf, boosted, nextTurn, per, total, type Active } from "../poutch/bonus";
+import { bonusesOf, solver, stack, type Best } from "../poutch/chain";
 import { covers, play, seenBy, seenByPlayer, stepTo, type Laid, type Moved, type Places, type Sprung } from "../poutch/moves";
 import { arrive, creatureOf, leave, nextRound, plan, slotsUsed, standing, worthOf, type Ally, type Creature, type Summoner } from "../poutch/summons";
-import { creatureSpellsOf, familiesOf, forSelf, gets, isUsable, limitOf, spellsOf, weaponOf, type Cast, type Family, type SimSpell } from "../poutch/spells";
-import { range as span, type Buff, type BuffStat, type Hit, type TrapKind, type Zone } from "../spell-damage";
+import { creatureSpellsOf, familiesOf, forSelf, isUsable, limitOf, spellsOf, weaponOf, type Cast, type Family, type SimSpell } from "../poutch/spells";
+import { range as span, type BuffStat, type Hit, type TrapKind, type Zone } from "../spell-damage";
 import { useBuilds } from "./my-data";
 import { EffectList, EL_COLOR, EL_STAT, StatIcon, StatText } from "./stat-icon";
 import { PoutchBoard, type Fx, type Tint } from "./poutch-board";
@@ -78,6 +79,15 @@ function sheetOf(b: Pick<Build, "level" | "roll" | "slots" | "points" | "scrolls
   };
 }
 
+/** Plays one step of a turn after a moment, long enough to see the one before. Mounted anew for each step. */
+function NextStep({ onStep }: { onStep: () => void }) {
+  const step = useRef(onStep);
+  useEffect(() => {
+    const id = setTimeout(() => step.current(), 750);
+    return () => clearTimeout(id);
+  }, []);
+  return null;
+}
 /** Several of the same that go away together make one line. */
 const goneLines = (l: { name: string; img: string; into: string | null }[], from: number, turn: number): Gone[] => {
   const names = [...new Map(l.map((x) => [`${x.name}|${x.into}`, x])).values()];
@@ -123,6 +133,11 @@ export function PoutchUi() {
   const [res, setRes] = useState({ pct: per(() => 0), flat: per(() => 0), push: 0 });
   const [fx, setFx] = useState<Fx | null>(null);
   const [aimed, setAimed] = useState<Cell | null>(null);
+  // The best turn found, and the state of the fight it was found for.
+  const [best, setBest] = useState<{ key: string; turn: Best } | "busy" | null>(null);
+  const [canWalk, setCanWalk] = useState(true);
+  /** What is left to play of that turn. */
+  const [queue, setQueue] = useState<({ walk: Cell } | { cast: SimSpell })[]>([]);
   const [past, setPast] = useState<Fight[]>([]);
   // The address already read. The page stays alive when the player moves to another one: coming back with a new address must open the new build.
   const started = useRef<string | null>(null);
@@ -251,6 +266,7 @@ export function PoutchUi() {
   const show = (f: Omit<Fx, "id">) => setFx((old) => ({ id: (old?.id ?? 0) + 1, ...f }));
   const act = (n: number) => { setWho(n); setSel(null); setFamily("all"); };
   const undo = () => {
+    setQueue([]);
     const [last, ...older] = past;
     if (!last) return;
     setMe(last.me); setDummy(last.dummy); setTrail(last.trail); setTurn(last.turn); setSpent(last.spent); setActive(last.active); setLog(last.log); setTraps(last.traps); setAllies(last.allies);
@@ -321,10 +337,8 @@ export function PoutchUi() {
     const { end, self: landed, born, push, chain, melee, range, crit, edge, el } = strike(s, aim);
     const color = el && EL_COLOR[el];
     const threw = trail.carried && !end.carried;
-    const bonusFor = (b: Buff, n: number, to: number): Active => ({ who: to, stat: b.stat, value: b.stat === "crit" ? Math.min(100, b.min) : b.min, turns: b.duration, wait: b.delay, spell: s.id, n, ...(b.spell ? { of: b.spell } : {}), ...(b.on === "target" && s.once ? { once: true } : {}) });
     // A longer range that comes with carrying goes once the target is thrown.
-    const gave: Active[] = [...s.buffs, ...s.gifts].flatMap((b, n) => (threw || (b.on === "target" && !within(b.zone, aim, dummy)) ? []
-      : gets(s, b, who, everyone.filter((x) => within(b.zone, aim, x.at)).map((x) => x.n)).map((to) => bonusFor(b, n, to))));
+    const gave = threw ? [] : bonusesOf(s, who, everyone, dummy, (b, c) => within(b.zone, aim, c));
     const swapped = !same(self, dummy) && same(landed, dummy) && same(end.dummy, self);
     const moved: Moves = { swapped, dummy: swapped || threw || end.carried ? 0 : dist(dummy, end.dummy), me: swapped ? 0 : dist(self, landed), held: threw ? "thrown" : end.carried && !trail.carried ? "carried" : null };
     const line: Shot = { kind: "cast", n: log.length + 1, name: s.name[en], img: s.img, spell: s.id, turn, onTarget, ap: cost, melee, range, crit, color, el, edge, bonus: active, gave, push, crash: end.crash, moved, from: self, aim, to: dummy, ...by, ...(born ? { born: { name: nameOfAlly({ creature: born.creature, spell: s.id }), count: born.put.length } } : {}) };
@@ -333,13 +347,7 @@ export function PoutchUi() {
     if (s.clears) list = leave(list, list.map((a) => a.n));
     if (born) list = arrive(list, born, { spell: s.id, turn, bonus: bonusOf(active, 0), summoning: s.summon! });
     if (s.dies) list = leave(list, [who]);
-    // Same bonus again: added up to the stack the game allows, otherwise renewed.
-    const next = active.filter((a) => !(a.once && range) && !(threw && a.stat === "reach" && a.of === a.spell));
-    for (const b of gave) {
-      const twins = next.filter((a) => a.spell === s.id && a.n === b.n && a.who === b.who);
-      if (s.maxStack !== null && twins.length >= s.maxStack) next.splice(next.indexOf(twins[0]), 1);
-      next.push(b);
-    }
+    const next = stack(active.filter((a) => !(a.once && range) && !(threw && a.stat === "reach" && a.of === a.spell)), gave, s);
     settle(end, chain, [line, ...log], next, list);
     const displaced = swapped || moved.dummy > 0 || moved.me > 0 || moved.held !== null;
     const more = add(chain);
@@ -351,7 +359,21 @@ export function PoutchUi() {
     });
   };
 
+  /** The fighter who plays walks to a cell. */
+  const goTo = (c: Cell) => {
+    const n = steps(c);
+    if (!n) return;
+    remember();
+    const end = stepTo(who || "me", c, places);
+    const chain = chainOf(end);
+    // Steps in a row make one line.
+    const last = log[0];
+    settle(end, chain, last?.kind === "walk" && last.turn === turn && last.by === who ? [{ ...last, mp: last.mp + n }, ...log.slice(1)] : [{ kind: "walk", n: log.length + 1, turn, mp: n, by: who, name: ally ? nameOfAlly(ally) : "" }, ...log], active, shifted(allies, end).map((a) => (a.n === who ? { ...a, spent: { ...a.spent, mp: a.spent.mp + n } } : a)));
+    showChain(end, chain);
+    if (!ally) setSpent({ ...spent, mp: spent.mp + n });
+  };
   const tap = (c: Cell) => {
+    setQueue([]);
     if (tool === "wall") {
       if (bodyAt(c) || same(c, dummy)) return;
       const next = new Set(walls);
@@ -369,17 +391,7 @@ export function PoutchUi() {
     } else if (bodyAt(c)) {
       act(bodyAt(c)!.n);
     } else {
-      const n = steps(c);
-      if (n) {
-        remember();
-        const end = stepTo(who || "me", c, places);
-        const chain = chainOf(end);
-        // Steps in a row make one line.
-        const last = log[0];
-        settle(end, chain, last?.kind === "walk" && last.turn === turn && last.by === who ? [{ ...last, mp: last.mp + n }, ...log.slice(1)] : [{ kind: "walk", n: log.length + 1, turn, mp: n, by: who, name: ally ? nameOfAlly(ally) : "" }, ...log], active, shifted(allies, end).map((a) => (a.n === who ? { ...a, spent: { ...a.spent, mp: a.spent.mp + n } } : a)));
-        showChain(end, chain);
-        if (!ally) setSpent({ ...spent, mp: spent.mp + n });
-      }
+      goTo(c);
     }
   };
   // The zone shown: around the place under the finger, else the dummy when it is in reach, the caster for a spell cast on oneself.
@@ -396,7 +408,36 @@ export function PoutchUi() {
     }
     return !same(c, self) && !bodyAt(c) && steps(c) !== null ? "walk" : null;
   };
+  // The best turn holds as long as nothing it depends on has changed.
+  const fightKey = [log.length, turn, buildId, cls, hpMax, canWalk, JSON.stringify([me, dummy, [...walls], res, active, spent, allies.map((a) => a.at)])].join("|");
+  const findBest = () => {
+    setBest("busy");
+    // Leaves the time to draw "working on it" first.
+    setTimeout(() => {
+      const own = [...spells, ...(weapon ? [weapon] : [])];
+      const state = { places, active, spent: spent.ap, turn, casts: casts.filter((c) => c.by === 0) };
+      const s = solver(own, { atk: sheet.atk, ap: sheet.ap, range: sheet.range, crit: sheet.crit }, { ...tgt, taken: 0 }, sheet.atk.level ?? 200);
+      setBest({ key: fightKey, turn: canWalk && !trail.carried ? s.walking(state, Math.max(0, stateOf(null).mp)) : s.here(state) });
+    }, 30);
+  };
+  const found = best !== null && best !== "busy" && best.key === fightKey ? best.turn : null;
+  const playBest = (b: Best) => {
+    act(0);
+    setTool("play");
+    // On a phone the board is above the screen by now.
+    document.querySelector(".poutch-field")?.scrollIntoView({ block: "start" });
+    setQueue([...(b.mp ? [{ walk: b.from }] : []), ...b.steps.map((x) => ({ cast: x.spell }))]);
+  };
+  const playNext = () => {
+    const [step, ...rest] = queue;
+    setQueue(rest);
+    if (!step || who) return;
+    if ("walk" in step) return goTo(step.walk);
+    setSel(step.cast.id);
+    cast(step.cast, selfOnly(step.cast) ? me : dummy);
+  };
   const endTurn = () => {
+    setQueue([]);
     remember();
     setTurn(turn + 1);
     setSpent({ ap: 0, mp: 0 });
@@ -415,6 +456,7 @@ export function PoutchUi() {
     settle({ ...stepTo("me", me, places) }, [], log, active, leave(allies, [a.n]));
   };
   const restart = () => {
+    setQueue([]);
     setTurn(1);
     setSpent({ ap: 0, mp: 0 });
     setActive([]);
@@ -521,7 +563,7 @@ export function PoutchUi() {
         {saved.some((b) => b.id === buildId) && <Link href={`/dofus/la-forge?b=${buildId}`} className="inline-flex min-h-9 items-center text-sm font-medium underline underline-offset-2">{t("poutchBackToBuild")}</Link>}
         {classOpen && <ClassPicker label={t("class")} classes={classOpts} value={cls} onChange={(v) => { setCls(v); setClassOpen(false); act(0); setActive([]); setTraps([]); setAllies([]); if (build?.cls && build.cls !== v) setBuildId(firstBuild(v)); }} />}
 
-        <div className="poutch-field overflow-hidden rounded-2xl border border-border bg-card">
+        <div className="poutch-field scroll-mt-16 overflow-hidden lg:scroll-mt-44 rounded-2xl border border-border bg-card">
           <div className="space-y-1 px-3 pt-3">
             <div className="flex items-baseline justify-between gap-3 text-sm">
               <span className="font-semibold">{t("poutchDummy")}</span>
@@ -707,6 +749,42 @@ export function PoutchUi() {
             </label>
           )}
 
+          {queue.length > 0 && <NextStep key={queue.length} onStep={playNext} />}
+          <div className="space-y-2 rounded-xl border border-border bg-card p-3">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+              <div className="min-w-0 flex-1 basis-48">
+                <h3 className="leading-tight font-bold">{t("poutchBest")}</h3>
+                <p className="text-xs text-muted-foreground">{t("poutchBestHint")}</p>
+              </div>
+              <button type="button" onClick={findBest} disabled={best === "busy" || queue.length > 0} className="btn-press h-11 shrink-0 bg-brand px-4 text-sm font-bold text-on-brand disabled:opacity-40">{t(best === "busy" ? "poutchBestBusy" : "poutchBestFind")}</button>
+            </div>
+            <label className="flex min-h-9 items-center gap-2 text-sm"><input type="checkbox" checked={canWalk} onChange={(e) => setCanWalk(e.target.checked)} className="size-4" /> {t("poutchBestWalk")}</label>
+            <div aria-live="polite">
+              {found && !found.steps.length && <p className="text-sm">{t("poutchBestNone")}</p>}
+              {found && found.steps.length > 0 && (
+                <div className="space-y-2">
+                  <ol className="space-y-1.5 text-sm">
+                    {found.mp > 0 && (
+                      <li className="flex items-center gap-2.5"><span className="grid size-8 shrink-0 place-items-center rounded-md bg-muted"><Footprints className="size-4" aria-hidden /></span><span className="flex-1">{t("poutchBestMove")}</span><span className="text-xs text-muted-foreground tabular-nums">{found.mp} {t("stat.mp")}</span></li>
+                    )}
+                    {found.steps.map((x, i) => (
+                      <li key={i} className="flex items-center gap-2.5">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={x.spell.img} alt="" width={32} height={32} className="size-8 shrink-0 rounded-md object-contain" />
+                        <span className="min-w-0 flex-1 leading-tight"><span className="block truncate font-medium">{x.spell.name[en]}</span><span className="text-xs text-muted-foreground">{x.spell.ap} {t("stat.ap")}</span></span>
+                        <b className="shrink-0 tabular-nums">{x.damage > 0 ? `≈ ${Math.round(x.damage)}` : t("poutchBestBoost")}</b>
+                      </li>
+                    ))}
+                  </ol>
+                  <div className="flex items-center justify-between gap-3 border-t border-border pt-2">
+                    <p className="leading-tight"><b className="block text-lg tabular-nums">≈ {found.damage}</b><span className="text-xs text-muted-foreground">{t("poutchBestTotal", { ap: found.ap })}</span></p>
+                    <button type="button" onClick={() => playBest(found)} className="h-11 shrink-0 rounded-lg border-2 border-brand px-4 text-sm font-bold hover:bg-brand/15">{t("poutchBestPlay")}</button>
+                  </div>
+                </div>
+              )}
+            </div>
+            <p className="text-xs text-muted-foreground">{t("poutchBestNote")}</p>
+          </div>
           {ally && !spell && (
             <div className="space-y-2 rounded-xl border border-border bg-card p-3">
               <div className="flex items-center gap-3">

@@ -20,6 +20,29 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 export const NOTES: ReleaseNote[] = [
   {
     date: "2026-12-27",
+    title: b("Dofus : trouve ton meilleur tour", "Dofus: find your best turn"),
+    summary: b(
+      "Le Poutch te dit quels sorts lancer, et dans quel ordre, pour faire le plus de dégâts avec ton stuff.",
+      "The Poutch tells you which spells to cast, and in which order, to deal the most damage with your gear.",
+    ),
+    groups: [
+      {
+        title: b("Dofus", "Dofus"),
+        items: [
+          b(
+            "Tes boosts, ton arme, tes PA et les limites de lancer sont pris en compte. Il peut aussi te proposer où te placer d'abord.",
+            "Your boosts, your weapon, your AP and the cast limits are taken into account. It can also tell you where to stand first.",
+          ),
+          b(
+            "Un bouton joue le tour sous tes yeux, sort par sort. Les dégâts restent provisoires.",
+            "One button plays the turn in front of you, spell by spell. Damage is still provisional.",
+          ),
+        ],
+      },
+    ],
+  },
+  {
+    date: "2026-12-27",
     title: b("Dofus : tes invocations se battent au Poutch", "Dofus: your summons fight in the Poutch"),
     summary: b(
       "Pose tes invocations sur la grille, déplace-les et lance leurs sorts, tour après tour.",
