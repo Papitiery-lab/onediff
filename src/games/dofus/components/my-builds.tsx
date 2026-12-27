@@ -59,14 +59,14 @@ export function MyBuilds() {
           </button>
         </div>
         <p className="text-sm text-muted-foreground">
-          {t("importListPrefix")} <Link href="/dofus/la-forge" className="underline">{t("importListLink")}</Link>.
+          {t("importListPrefix")} <Link href="/dofus/constructeur" className="underline">{t("importListLink")}</Link>.
         </p>
       </section>
 
       <section className="space-y-3">
         <div className="flex items-center justify-between gap-3">
           <h2 className="text-lg font-bold">{t("myBuilds")}</h2>
-          <Link href="/dofus/la-forge" className="btn-press inline-flex h-10 items-center bg-brand px-4 font-bold text-on-brand">
+          <Link href="/dofus/constructeur" className="btn-press inline-flex h-10 items-center bg-brand px-4 font-bold text-on-brand">
             {t("newBuild")}
           </Link>
         </div>
@@ -98,12 +98,12 @@ export function MyBuilds() {
                   <ModeBadges mode={b.mode} stats={c.stats} />
                   <BuildStats stats={c.stats} names={(k) => t(`stat.${k}` as "stat.ap")} />
                   <div className="flex flex-wrap items-center gap-2">
-                    <Link href={`/dofus/la-forge?b=${b.id}`} className="btn-press inline-flex h-9 items-center bg-brand px-3 text-sm font-bold text-on-brand">
+                    <Link href={`/dofus/constructeur?b=${b.id}`} className="btn-press inline-flex h-9 items-center bg-brand px-3 text-sm font-bold text-on-brand">
                       {t("open")}
                     </Link>
                     <Link href={`/dofus/poutch?b=${b.id}`} className="inline-flex h-9 items-center rounded-lg border border-border px-3 text-sm hover:bg-muted">{t("poutchTest")}</Link>
                     <Link href={`/dofus/comparer?a=${b.id}`} className="inline-flex h-9 items-center rounded-lg border border-border px-3 text-sm hover:bg-muted">{t("cmpDo")}</Link>
-                    <CopyButton text={`${typeof window === "undefined" ? "" : origin()}/dofus/la-forge?partage=${encodeBuild(b)}`} label={t("share")} done={t("shareDone")} className="h-9 px-3 text-sm" />
+                    <CopyButton text={`${typeof window === "undefined" ? "" : origin()}/dofus/constructeur?partage=${encodeBuild(b)}`} label={t("share")} done={t("shareDone")} className="h-9 px-3 text-sm" />
                     <button type="button" onClick={() => copy(b)} className="h-9 rounded-lg border border-border px-3 text-sm hover:bg-muted">
                       {t("duplicate")}
                     </button>

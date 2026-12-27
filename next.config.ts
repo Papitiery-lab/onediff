@@ -60,9 +60,6 @@ const nextConfig: NextConfig = {
       // The Dofus gear tool was first published as /dofus/solveur.
       { source: "/dofus/solveur", destination: "/dofus/la-forge", permanent: true },
       { source: "/en/dofus/solveur", destination: "/en/dofus/la-forge", permanent: true },
-      // The planner and La Forge became one screen (query kept: shared builds still open).
-      { source: "/dofus/constructeur", destination: "/dofus/la-forge", permanent: true },
-      { source: "/en/dofus/constructeur", destination: "/en/dofus/la-forge", permanent: true },
       // CS2 and Valorant "coming soon" pages removed (Martin, 23/12): back to the site home.
       { source: "/cs2/:path*", destination: "/", permanent: true },
       { source: "/valorant/:path*", destination: "/", permanent: true },

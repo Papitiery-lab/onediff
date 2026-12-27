@@ -19,7 +19,7 @@ type Lang = "fr" | "en";
 type Who = "all" | "official" | "players";
 const FIELD = "h-11 rounded-lg border border-border bg-background px-3 text-sm";
 
-const asBuild = (g: GalleryBuild, copySuffix: string): Build => ({ id: newId(), at: new Date().toISOString(), name: `${g.name} (${copySuffix})`, cls: g.cls, level: g.level, roll: g.roll, slots: g.slots, points: g.points, exo: g.exo, rune: g.rune, draco: g.draco, mode: g.mode, scrolls: g.scrolls, note: "", source: "copy" });
+const asBuild = (g: GalleryBuild, copySuffix: string): Build => ({ id: newId(), at: new Date().toISOString(), name: `${g.name} (${copySuffix})`, cls: g.cls, level: g.level, roll: g.roll, slots: g.slots, points: g.points, exo: g.exo, mode: g.mode, scrolls: g.scrolls, note: "", source: "copy" });
 
 /** The public builds: 1DIFF's own first, then the players'. Anyone can reuse one (a copy they can edit). */
 export function GalleryUi() {
@@ -127,7 +127,7 @@ export function GalleryUi() {
                   </p>
                 )}
                 <div className="flex flex-wrap items-center gap-2">
-                  <Link href={`/dofus/la-forge?partage=${encodeBuild({ ...asBuild(b, ""), name: b.name })}`} className="btn-press inline-flex h-9 items-center bg-brand px-3 text-sm font-bold text-on-brand">
+                  <Link href={`/dofus/constructeur?partage=${encodeBuild({ ...asBuild(b, ""), name: b.name })}`} className="btn-press inline-flex h-9 items-center bg-brand px-3 text-sm font-bold text-on-brand">
                     {t("galleryOpen")}
                   </Link>
                   <button type="button" onClick={() => { updateBuilds((cur) => [asBuild(b, t("copySuffix")), ...cur].slice(0, 60)); toast(t("saved")); }} className="h-9 rounded-lg border border-border px-3 text-sm hover:bg-muted">

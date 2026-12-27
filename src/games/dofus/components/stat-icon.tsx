@@ -75,7 +75,6 @@ const LOOK: Record<string, Look> = {
   rangedDmg: ["burst", "arrow", "#22908a"],
   weaponDmg: ["burst", "hammer", STEEL],
   spellDmg: ["burst", "spark", "#9461d8"],
-  finalDmg: ["burst", "up", GOLD],
   trapDmg: ["burst", "trap", "#8a6a4a"],
   trapPower: ["bare", "trap", "#b98a4e"],
   reflect: ["shield", "flee", STEEL],

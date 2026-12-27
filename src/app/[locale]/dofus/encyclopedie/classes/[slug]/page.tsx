@@ -126,7 +126,7 @@ export default async function ClassPage({ params }: PageProps<"/[locale]/dofus/e
           </ul>
         </section>
       )}
-      <Link href={`/dofus/la-forge?classe=${c.s}`} className="btn-press inline-flex h-11 items-center bg-brand px-5 font-bold text-on-brand">
+      <Link href={`/dofus/constructeur?classe=${c.s}`} className="btn-press inline-flex h-11 items-center bg-brand px-5 font-bold text-on-brand">
         {t("buildThisClass")}
       </Link>
       <DofusSources />

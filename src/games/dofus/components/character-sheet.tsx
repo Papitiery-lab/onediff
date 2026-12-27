@@ -2,7 +2,7 @@
 
 import type { CSSProperties, ReactNode } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { Lock, Plus } from "lucide-react";
+import { Plus } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { SectionTitle } from "@/components/common/section-title";
 import { itemName, type Catalog } from "../catalog-lite";
@@ -22,7 +22,7 @@ const RELICS: SlotId[] = ["d1", "d2", "d3", "d4", "d5", "d6"];
 const bigIcon = (ic: number) => itemIcon(ic).replace("-64.png", "-128.png");
 
 /** The stage: the character wearing the build, its places on both sides, the Dofus and trophies under it. Any place opens the picker. */
-export function CharacterStage({ build, cat, open, onOpen, sex, symbol, kept, runes, children }: { build: Build; cat: Catalog; open: SlotId | null; onOpen: (s: SlotId) => void; sex: "m" | "f"; symbol?: string; kept?: ReadonlySet<SlotId>; runes?: Partial<Record<SlotId, string>>; children?: ReactNode }) {
+export function CharacterStage({ build, cat, open, onOpen, sex, symbol, children }: { build: Build; cat: Catalog; open: SlotId | null; onOpen: (s: SlotId) => void; sex: "m" | "f"; symbol?: string; children?: ReactNode }) {
   const t = useTranslations("Dofus");
   const lang = useLocale() as Lang;
   const itemOf = (s: SlotId) => (build.slots[s] == null ? undefined : cat.itemById.get(build.slots[s] as number));
@@ -48,7 +48,7 @@ export function CharacterStage({ build, cat, open, onOpen, sex, symbol, kept, ru
         className={cn(
           "group relative grid aspect-square w-full place-items-center border bg-background/75 transition-colors hover:border-brand",
           relic ? "rounded-full" : "rounded-xl",
-          active ? "border-brand ring-2 ring-brand/50" : kept?.has(s) ? "border-brand" : "border-border",
+          active ? "border-brand ring-2 ring-brand/50" : "border-border",
           it && it.l > build.level && "border-danger",
         )}
       >
@@ -62,8 +62,6 @@ export function CharacterStage({ build, cat, open, onOpen, sex, symbol, kept, ru
           </>
         )}
         {exo && <span className="absolute bottom-0 left-0 flex items-center gap-0.5 rounded-tr-lg rounded-bl-[11px] border-t border-r border-brand bg-background px-1 text-[11px] leading-4 font-bold">+1<StatIcon k={exo} className="size-3" /></span>}
-        {it && kept?.has(s) && <span className="absolute -top-1.5 -left-1.5 grid size-5 place-items-center rounded-full border-2 border-background bg-brand text-on-brand"><Lock className="size-2.5" strokeWidth={3} aria-hidden /></span>}
-        {it && runes?.[s] && <span className="absolute -right-1 -bottom-1 size-4 rotate-45 rounded-[4px] border-2 border-background" style={{ background: runes[s] }} />}
         {it && PASSIVES[it.i] && <span className="absolute -top-1 -right-1 size-3 rounded-full border-2 border-background bg-mustard" title={PASSIVES[it.i][lang === "en" ? 1 : 0]} />}
       </button>
     );
@@ -110,12 +108,12 @@ export function SheetTotals({ stats }: { stats: Record<string, number> }) {
       {TOP.map((k) => (
         <div key={k} className="flex flex-col-reverse">
           <dt className="truncate px-0.5 text-[11px] text-muted-foreground">{k === "crit" ? t("critShort") : t(`stat.${k}` as "stat.ap")}</dt>
-          <dd className="text-lg leading-tight font-bold whitespace-nowrap tabular-nums sm:max-xl:text-xl xl:text-base"><StatIcon k={k} className="mx-auto mb-1 block size-5" />{stats[k]}{k === "crit" ? " %" : ""}</dd>
+          <dd className="text-lg leading-tight font-bold tabular-nums sm:text-xl"><StatIcon k={k} className="mx-auto mb-1 block size-5" />{stats[k]}{k === "crit" ? " %" : ""}</dd>
         </div>
       ))}
       <div className="flex flex-col-reverse" title={t("survHint")}>
         <dt className="truncate px-0.5 text-[11px] text-muted-foreground">{t("stat.surv")}</dt>
-        <dd className="text-base leading-[1.4] font-bold tabular-nums min-[420px]:text-lg min-[420px]:leading-tight sm:max-xl:text-xl xl:text-base xl:leading-tight"><StatIcon k="surv" className="mx-auto mb-1 block size-5" />{survivability(stats)}</dd>
+        <dd className="text-lg leading-tight font-bold tabular-nums sm:text-xl"><StatIcon k="surv" className="mx-auto mb-1 block size-5" />{survivability(stats)}</dd>
       </div>
     </dl>
   );

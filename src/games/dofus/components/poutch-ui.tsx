@@ -9,7 +9,7 @@ import { SectionTitle } from "@/components/common/section-title";
 import starters from "../data/starters.json";
 import { className as classLabel, type Catalog } from "../catalog-lite";
 import type { GalleryBuild } from "../gallery";
-import { computeBuild, itemIcon, SLOT_IDS, type Build, type SlotId } from "../model";
+import { CAPS, computeBuild, itemIcon, SLOT_IDS, type Build, type SlotId } from "../model";
 import { elementOf, spellHit, type Attacker, type Element, type PerElement, type Range3, type Target } from "../poutch/damage";
 import { at, dist, inZone, key, reach, same, walk, zoneKnown, type Cell, type Reach } from "../poutch/grid";
 import { isUsable, limitOf, spellsOf, weaponOf, type Cast, type SimSpell } from "../poutch/spells";
@@ -41,16 +41,15 @@ const START_ME = at(2, 10);
 // Four cells away in a straight line, to the right: neither hides the other.
 const START_DUMMY: Cell = { x: START_ME.x + 4, y: START_ME.y };
 
-/** Totals of the build. computeBuild already caps what the gear gives; passives come on top. */
 function sheetOf(b: Pick<Build, "level" | "roll" | "slots" | "points" | "scrolls" | "cls"> | null, cat: Catalog): Sheet {
   const build = { id: "p", at: "", name: "", note: "", ...(b ?? { cls: "", level: 200, roll: "max" as const, scrolls: false, slots: {}, points: { vit: 0, wis: 0, str: 0, int: 0, cha: 0, agi: 0 } }) };
   const s = computeBuild(build, cat.itemById, cat.setById, cat.classBySlug.get(build.cls)).stats;
   return {
-    ap: s.ap, mp: s.mp, range: s.range, crit: s.crit,
+    ap: Math.min(CAPS.ap, s.ap), mp: Math.min(CAPS.mp, s.mp), range: s.range, crit: s.crit,
     atk: {
       chars: { neutral: s.str, earth: s.str, fire: s.int, water: s.cha, air: s.agi }, power: s.power, damage: s.dmg,
       elementDamage: { neutral: s.dmgNeutral, earth: s.dmgEarth, fire: s.dmgFire, water: s.dmgWater, air: s.dmgAir },
-      critDamage: s.critDmg, spellPct: s.spellDmg, weaponPct: s.weaponDmg, meleePct: s.meleeDmg, rangedPct: s.rangedDmg, finalPct: s.finalDmg,
+      critDamage: s.critDmg, spellPct: s.spellDmg, weaponPct: s.weaponDmg, meleePct: s.meleeDmg, rangedPct: s.rangedDmg,
     },
   };
 }
@@ -88,16 +87,15 @@ export function PoutchUi() {
   const [fx, setFx] = useState<Fx | null>(null);
   const [aimed, setAimed] = useState<Cell | null>(null);
   const [past, setPast] = useState<Fight[]>([]);
-  // The address already read. The page stays alive when the player moves to another one: coming back with a new address must open the new build.
-  const started = useRef<string | null>(null);
+  const started = useRef(false);
 
   const builds = useMemo(() => new Map<string, Build | GalleryBuild>([...OFFICIAL.map((b) => [b.id, b] as const), ...saved.map((b) => [b.id, b] as const)]), [saved]);
   // The build named in the address (from the character sheet), else the last saved one, else one of ours.
   useEffect(() => {
-    if (started.current === window.location.search || !ready || !cat) return;
+    if (started.current || !ready || !cat) return;
     const asked = new URLSearchParams(window.location.search).get("b");
     // Saved on another device: the account's list comes a moment after the browser's, this runs again when it does.
-    started.current = !asked || builds.has(asked) ? window.location.search : null;
+    started.current = !asked || builds.has(asked);
     const first = (asked && builds.get(asked)) || saved[0] || OFFICIAL[0];
     setBuildId(first.id);
     // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -309,7 +307,7 @@ export function PoutchUi() {
             </select>
           </label>
         </div>
-        {saved.some((b) => b.id === buildId) && <Link href={`/dofus/la-forge?b=${buildId}`} className="inline-flex min-h-9 items-center text-sm font-medium underline underline-offset-2">{t("poutchBackToBuild")}</Link>}
+        {saved.some((b) => b.id === buildId) && <Link href={`/dofus/constructeur?b=${buildId}`} className="inline-flex min-h-9 items-center text-sm font-medium underline underline-offset-2">{t("poutchBackToBuild")}</Link>}
         {classOpen && <ClassPicker label={t("class")} classes={classOpts} value={cls} onChange={(v) => { setCls(v); setClassOpen(false); setSel(null); setActive([]); if (build?.cls && build.cls !== v) setBuildId(OFFICIAL.find((b) => b.cls === v)?.id ?? OFFICIAL.find((b) => !b.cls)?.id ?? ""); }} />}
 
         <div className="poutch-field overflow-hidden rounded-2xl border border-border bg-card">

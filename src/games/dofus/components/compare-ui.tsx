@@ -10,11 +10,8 @@ import { className as classLabel, itemName } from "../catalog-lite";
 import { exoOn, gearRows, statRows, type Worn } from "../compare";
 import starters from "../data/starters.json";
 import type { GalleryBuild } from "../gallery";
-import { dracoKind } from "../mage";
 import { EXO_KEYS, PERCENT_KEYS, computeBuild, itemIcon, type Build, type Item, type Roll } from "../model";
 import { survivability } from "../solver";
-import { DracoGem } from "./forge-options";
-import { useMageNames } from "./mage-names";
 import { useBuilds } from "./my-data";
 import { StatIcon } from "./stat-icon";
 import { SegmentedButtons } from "./ui";
@@ -27,23 +24,22 @@ const OFFICIAL = starters as unknown as GalleryBuild[];
 export function CompareBuilds() {
   const t = useTranslations("Dofus");
   const lang = useLocale() as Lang;
-  const { dracoName, runeName } = useMageNames();
   const cat = useCatalog();
   const [saved, , ready] = useBuilds();
   const [ids, setIds] = useState<[string, string]>(["", ""]);
   const [roll, setRoll] = useState<Roll>("max");
   const [only, setOnly] = useState(true);
-  // The address already read. The page stays alive when the player moves to another one: coming back with a new address must open the new build.
-  const started = useRef<string | null>(null);
+  const started = useRef(false);
 
+  const picked = useRef(false);
   // The address names the builds; a missing one is the next saved build, then one of 1DIFF's for the same class.
   useEffect(() => {
-    if (started.current === window.location.search || !ready) return;
+    if (started.current || picked.current || !ready) return;
     const p = new URLSearchParams(window.location.search);
     const all: { id: string; cls: string }[] = [...saved, ...OFFICIAL];
     const known = (id: string | null) => all.find((x) => x.id === id);
     // A build saved on another device arrives a moment later, with the account's list: this runs again then.
-    started.current = ["a", "b"].every((k) => !p.get(k) || known(p.get(k))) ? window.location.search : null;
+    started.current = ["a", "b"].every((k) => !p.get(k) || known(p.get(k)));
     const a = known(p.get("a")) ?? all[0];
     const other = saved.filter((x) => x.id !== a.id);
     const b = known(p.get("b")) ?? other.find((x) => x.cls === a.cls) ?? other[0] ?? OFFICIAL.find((x) => x.cls === a.cls && x.id !== a.id) ?? OFFICIAL.find((x) => x.id !== a.id) ?? a;
@@ -51,15 +47,15 @@ export function CompareBuilds() {
   }, [ready, saved]);
 
   const choose = (next: [string, string]) => {
+    picked.current = true;
     setIds(next);
     window.history.replaceState(null, "", `${window.location.pathname}?a=${encodeURIComponent(next[0])}&b=${encodeURIComponent(next[1])}`);
-    started.current = window.location.search;
   };
   const data = useMemo(() => {
     if (!cat || !ids[0]) return null;
     const get = (id: string): Build | undefined => {
       const x = saved.find((s) => s.id === id) ?? OFFICIAL.find((s) => s.id === id);
-      return x && ({ note: "", ...x, roll, passives: undefined } as Build);
+      return x && ({ note: "", ...x, roll } as Build);
     };
     const pair = [get(ids[0]), get(ids[1])];
     if (!pair[0] || !pair[1]) return null;
@@ -88,7 +84,7 @@ export function CompareBuilds() {
           {saved.length > 0 && <optgroup label={t("myBuilds")}>{saved.map((s) => <option key={s.id} value={s.id}>{s.name || t("untitled")}</option>)}</optgroup>}
           <optgroup label={t("cmpOurs")}>{OFFICIAL.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</optgroup>
         </select>
-        {mine && <Link href={`/dofus/la-forge?b=${x.id}`} className="inline-flex min-h-8 items-center text-sm underline underline-offset-2">{t("poutchBackToBuild")}</Link>}
+        {mine && <Link href={`/dofus/constructeur?b=${x.id}`} className="inline-flex min-h-8 items-center text-sm underline underline-offset-2">{t("poutchBackToBuild")}</Link>}
       </div>
     );
   };
@@ -122,8 +118,6 @@ export function CompareBuilds() {
           <span className="min-w-0 text-xs leading-tight sm:text-sm">
             <Link href={`/dofus/encyclopedie/objets/${w.item.i}`} className="underline-offset-2 hover:underline">{itemName(w.item, lang)}</Link>
             {w.exo && <span className="mt-0.5 flex items-center justify-center gap-1 font-semibold sm:justify-start">+1 <StatIcon k={w.exo} />{label(w.exo)}</span>}
-            {w.rune && <span className="mt-0.5 block font-semibold">{runeName(w.item, w.rune)}</span>}
-            {w.draco && <span className="mt-0.5 flex items-center justify-center gap-1 font-semibold sm:justify-start"><DracoGem kind={dracoKind(w.draco)} />{dracoName(w.draco)}</span>}
           </span>
         </>
       ) : <span className="text-xs text-muted-foreground">{t("empty")}</span>}
@@ -147,7 +141,6 @@ export function CompareBuilds() {
       <div className="space-y-2">
         <SegmentedButtons label={t("roll")} value={roll} onChange={setRoll} items={(["max", "avg", "min"] as Roll[]).map((r) => ({ id: r, label: t(`rolls.${r}` as "rolls.max") }))} />
         <label className="flex min-h-10 items-center gap-2 text-sm"><input type="checkbox" checked={only} onChange={(e) => setOnly(e.target.checked)} className="size-4" /> {t("cmpOnly")}</label>
-        <p className="text-sm text-muted-foreground">{t("cmpNoPassive")}</p>
       </div>
       {(ca.warnings.length > 0 || cb.warnings.length > 0) && (
         <ul className="space-y-1 rounded-lg border border-danger/50 bg-danger/10 p-3 text-sm">
