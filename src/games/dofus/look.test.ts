@@ -3,7 +3,7 @@ import classes from "./data/classes.json";
 import items from "./data/items.json";
 import passives from "./data/passives.json";
 import { DOFUS_ANKAMA_ART } from "@/core/site/features";
-import { LOOKS, NO_LOOK, lookOf, officialArt } from "./look";
+import { LOOKS, NO_LOOK, lookOf, ART_HOLDS, officialArt } from "./look";
 
 describe("the character of the sheet", () => {
   it("has the colours of every class, and a plain adventurer without one", () => {
@@ -16,6 +16,7 @@ describe("the character of the sheet", () => {
 describe("Ankama's pictures", () => {
   it("cover every class from Ankama's own server, and obey the one switch", () => {
     for (const c of classes) {
+      expect(ART_HOLDS[c.s]).toBeDefined();
       const [m, f] = [officialArt(c.s, "m"), officialArt(c.s, "f")];
       if (!DOFUS_ANKAMA_ART) expect([m, f]).toEqual([null, null]);
       else {

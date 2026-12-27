@@ -46,3 +46,31 @@ export function officialArt(slug: string, sex: "m" | "f") {
     viewBox: `${sex === "f" ? 0 : ART_W / 2} 0 ${ART_W / 2} ${ART_H}`,
   };
 }
+
+/**
+ * Where the hat and the shield sit on each of those pictures (every pose is different): forehead x, y, then shield hand x, y, for the
+ * woman and for the man. Measured by eye on the pictures, in their own pixels.
+ */
+type Hold = [headX: number, headY: number, handX: number, handY: number];
+export const ART_HOLDS: Record<string, { f: Hold; m: Hold }> = {
+  feca: { f: [72, 55, 115, 220], m: [98, 50, 139, 190] },
+  osamodas: { f: [72, 70, 105, 235], m: [94, 60, 132, 215] },
+  enutrof: { f: [68, 80, 105, 215], m: [97, 60, 132, 215] },
+  sram: { f: [80, 55, 110, 210], m: [90, 55, 137, 185] },
+  xelor: { f: [78, 90, 105, 220], m: [90, 85, 127, 215] },
+  ecaflip: { f: [75, 65, 112, 225], m: [102, 65, 139, 210] },
+  eniripsa: { f: [68, 105, 102, 250], m: [92, 100, 132, 235] },
+  iop: { f: [68, 85, 112, 235], m: [97, 70, 132, 220] },
+  cra: { f: [72, 75, 110, 240], m: [95, 60, 132, 220] },
+  sadida: { f: [75, 70, 115, 210], m: [95, 60, 137, 210] },
+  sacrieur: { f: [74, 58, 112, 225], m: [97, 55, 139, 210] },
+  pandawa: { f: [75, 65, 112, 225], m: [105, 55, 137, 205] },
+  roublard: { f: [82, 65, 115, 220], m: [97, 60, 137, 190] },
+  zobal: { f: [80, 65, 110, 220], m: [102, 60, 137, 205] },
+  steamer: { f: [75, 65, 115, 220], m: [97, 50, 137, 205] },
+  eliotrope: { f: [80, 65, 105, 230], m: [97, 60, 132, 215] },
+  huppermage: { f: [82, 70, 120, 220], m: [99, 60, 132, 210] },
+  ouginak: { f: [80, 55, 112, 230], m: [95, 45, 137, 220] },
+  forgelance: { f: [78, 80, 110, 240], m: [102, 70, 137, 210] },
+  bellaphone: { f: [78, 65, 108, 220], m: [99, 60, 137, 205] },
+};

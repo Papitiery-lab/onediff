@@ -1,8 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import { officialArt } from "../look";
-import { lookOf } from "../look";
+import { ART_HOLDS, lookOf, officialArt } from "../look";
 import type { SlotId } from "../model";
 
 const INK = "#1d1420";
@@ -16,9 +15,9 @@ const HAIR = {
   f: "M94 138C82 84 116 46 164 46C212 46 240 86 226 138C222 124 214 114 204 104C198 116 190 122 178 126C182 116 182 108 180 100C164 118 136 126 114 118C104 122 98 130 94 138Z",
 };
 
-/** Where each worn item sits on the drawing: centre, size, and whether its picture is mirrored (weapons are drawn handle down-left). */
-const WORN: Partial<Record<SlotId, [x: number, y: number, size: number, mirror?: boolean]>> = {
-  cloak: [160, 256, 228], belt: [160, 304, 84], boots: [160, 376, 96], amulet: [160, 240, 58], hat: [160, 74, 168], shield: [250, 282, 112], weapon: [40, 240, 146, true], pet: [286, 380, 84], mount: [286, 372, 104],
+/** Where each worn item sits on the drawing: centre and size. */
+const WORN: Partial<Record<SlotId, [x: number, y: number, size: number]>> = {
+  cloak: [160, 256, 228], hat: [160, 74, 168], shield: [250, 282, 112], pet: [286, 380, 84], mount: [286, 372, 104],
 };
 
 function Eye({ x, look }: { x: number; look: number }) {
@@ -34,33 +33,30 @@ function Eye({ x, look }: { x: number; look: number }) {
 
 type FigureProps = { cls: string; sex: "m" | "f"; icons: Partial<Record<SlotId, string>>; label: string; className?: string };
 
-type Place = [x: number, y: number, size: number, mirror?: boolean];
-/** Where worn items sit on Ankama's picture. Every picture has its own pose, so each one needs its own points; without them the picture stays bare. */
-const ON_ART: Record<string, Partial<Record<SlotId, Place>>> = {
-  "sacrieur-m": { cloak: [98, 172, 128], boots: [98, 336, 66], belt: [104, 186, 62], amulet: [104, 128, 30], hat: [96, 38, 84], shield: [146, 214, 66], weapon: [36, 196, 100, true], pet: [172, 338, 58], mount: [172, 332, 72] },
-  "sacrieur-f": { cloak: [84, 176, 122], boots: [82, 338, 64], belt: [76, 190, 60], amulet: [74, 126, 28], hat: [74, 42, 84], shield: [120, 226, 64], weapon: [14, 204, 98, true], pet: [156, 340, 58], mount: [156, 334, 72] },
-};
-const OVER: SlotId[] = ["boots", "belt", "amulet", "hat", "shield", "weapon", "pet", "mount"];
+/** What shows on the character, the rest stays in its place around it (Martin's choice): hat, cape, shield, and the pet or mount beside it. */
+const SHOWN: SlotId[] = ["hat", "cloak", "shield", "pet", "mount"];
 
 /** The character of a class: Ankama's picture when we may show one, else (switch off, class without one, picture that fails) our own drawing. */
-export function ClassFigure(props: FigureProps) {
+export function ClassFigure({ icons: all, ...props }: FigureProps) {
+  const icons = Object.fromEntries(SHOWN.flatMap((s) => (all[s] ? [[s, all[s]]] : []))) as FigureProps["icons"];
   const art = officialArt(props.cls, props.sex);
   const [failed, setFailed] = useState("");
-  if (!art || failed === art.src) return <DrawnFigure {...props} />;
-  const at = ON_ART[`${props.cls}-${props.sex}`] ?? {};
-  const item = (slot: SlotId) => {
-    const [place, src] = [at[slot], props.icons[slot]];
-    if (!place || !src) return null;
-    const [x, y, size, mirror] = place;
-    return <image key={slot + src} href={src} x={-size / 2} y={-size / 2} width={size} height={size} transform={`translate(${x} ${y})${mirror ? " scale(-1 1)" : ""}`} />;
-  };
+  const hold = ART_HOLDS[props.cls]?.[props.sex];
+  if (!art || !hold || failed === art.src) return <DrawnFigure {...props} icons={icons} />;
+  const [headX, headY, handX, handY] = hold;
+  const item = (slot: SlotId, x: number, y: number, size: number) =>
+    icons[slot] && <image key={slot + icons[slot]} href={icons[slot]} x={x - size / 2} y={y - size / 2} width={size} height={size} />;
+  const beside = props.sex === "f" ? 158 : 172;
   return (
     <svg viewBox={`-42 -14 256 ${art.height + 14}`} role="img" aria-label={props.label} className={props.className}>
-      {item("cloak")}
+      {item("cloak", headX + 2, 200, 214)}
       <svg width={art.width / 2} height={art.height} viewBox={art.viewBox}>
         <image key={art.src} href={art.src} width={art.width} height={art.height} onError={() => setFailed(art.src)} />
       </svg>
-      {OVER.map(item)}
+      {item("hat", headX, headY - 17, 84)}
+      {item("shield", handX + 8, handY + 3, 68)}
+      {item("pet", beside, 338, 62)}
+      {item("mount", beside, 330, 80)}
     </svg>
   );
 }
@@ -78,10 +74,10 @@ function DrawnFigure({ cls, sex, icons, label, className }: FigureProps) {
     const at = WORN[slot];
     const src = icons[slot];
     if (!at || !src) return null;
-    const [x, y, size, mirror] = at;
+    const [x, y, size] = at;
     // Keyed by the picture: a newly chosen item lands on the character instead of just appearing.
     return (
-      <g key={slot + src} transform={`translate(${x} ${y})${mirror ? " scale(-1 1)" : ""}`}>
+      <g key={slot + src} transform={`translate(${x} ${y})`}>
         <image href={src} x={-size / 2} y={-size / 2} width={size} height={size} className="motion-safe:animate-in motion-safe:fade-in motion-safe:zoom-in-75 motion-safe:duration-300 [transform-box:fill-box] [transform-origin:center]" />
       </g>
     );
@@ -99,7 +95,7 @@ function DrawnFigure({ cls, sex, icons, label, className }: FigureProps) {
       {/* legs and feet */}
       <path d="M128 304C124 336 126 360 128 384L154 384C156 360 158 340 160 322C162 340 164 360 166 384L192 384C194 360 196 336 192 304Z" fill={legs} />
       <path d="M160 322C162 340 164 360 166 384L192 384C194 360 196 336 192 304Z" {...shade} />
-      {!icons.boots && <path d="M126 378C114 386 108 396 112 406H155V378ZM194 378C206 386 212 396 208 406H165V378Z" fill={detail} />}
+      <path d="M126 378C114 386 108 396 112 406H155V378ZM194 378C206 386 212 396 208 406H165V378Z" fill={detail} />
       {/* arms */}
       <path d="M118 214C94 222 78 246 70 276L88 290C98 270 112 256 126 250Z" fill={skin} />
       <path d="M202 214C226 222 242 246 250 276L232 290C222 270 208 256 194 250Z" fill={skin} />
@@ -113,11 +109,8 @@ function DrawnFigure({ cls, sex, icons, label, className }: FigureProps) {
       </g>
       <path d="M144 206C150 216 170 216 176 206L172 200H148Z" fill={skin} stroke="none" />
       <path d={BODY[sex]} fill="none" />
-      {!icons.belt && <path d="M125 298C146 308 174 308 195 298L196 312C174 322 146 322 124 312Z" fill={detail} />}
+      <path d="M125 298C146 308 174 308 195 298L196 312C174 322 146 322 124 312Z" fill={detail} />
       <path d="M108 210C92 212 84 224 84 238C98 238 114 236 122 228C120 218 116 212 108 210ZM212 210C228 212 236 224 236 238C222 238 206 236 198 228C200 218 204 212 212 210Z" fill={detail} />
-      {wear("belt")}
-      {wear("boots")}
-      {wear("amulet")}
       {/* head */}
       <path d={FACE} fill={skin} />
       <g clipPath={`url(#${id}-f)`}>
@@ -138,7 +131,6 @@ function DrawnFigure({ cls, sex, icons, label, className }: FigureProps) {
       {wear("hat")}
       <path d="M258 274C258 264 248 260 238 262C226 264 222 276 226 288C230 298 246 300 254 292C258 288 259 280 258 274Z" fill={skin} />
       {wear("shield")}
-      {wear("weapon")}
       <path d="M62 274C62 264 72 260 82 262C94 264 98 276 94 288C90 298 74 300 66 292C62 288 61 280 62 274Z" fill={skin} />
       <path d="M66 278h12M66 286h12" strokeWidth={2.5} opacity={0.6} />
       {wear("pet")}
