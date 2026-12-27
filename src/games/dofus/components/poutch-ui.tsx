@@ -14,7 +14,8 @@ import { at, dist, inZone, key, reach, same, walk, zoneKnown, type Cell, type Re
 import { isUsable, limitOf, spellsOf, type Cast, type SimSpell } from "../poutch/spells";
 import { range as span, type Buff, type Hit } from "../spell-damage";
 import { useBuilds } from "./my-data";
-import { EL_COLOR, PoutchBoard, type Fx, type Tint } from "./poutch-board";
+import { EL_COLOR, EL_STAT, StatIcon, StatText } from "./stat-icon";
+import { PoutchBoard, type Fx, type Tint } from "./poutch-board";
 import { ClassChip, ClassPicker } from "./ui";
 import { officialArt } from "../look";
 import { useCatalog } from "./use-catalog";
@@ -23,7 +24,7 @@ type Lang = "fr" | "en";
 type Tool = "play" | "dummy" | "wall";
 type Active = { stat: Buff["stat"]; value: number; turns: number; spell: number };
 /** A spell cast. `bonus` = the bonuses active at that moment, to play the same hit again with another build. */
-type Shot = Cast & { kind: "cast"; n: number; name: string; img: string; ap: number; range: Range3 | null; crit: Range3 | null; color: string | null; edge: boolean; melee: boolean; bonus: Active[]; gave: Active[]; swapped: boolean };
+type Shot = Cast & { kind: "cast"; n: number; name: string; img: string; ap: number; range: Range3 | null; crit: Range3 | null; color: string | null; el: Element | null; edge: boolean; melee: boolean; bonus: Active[]; gave: Active[]; swapped: boolean };
 /** One line of the fight journal: everything done, newest first. */
 type Line = Shot | { kind: "walk"; n: number; turn: number; mp: number } | { kind: "dummy"; n: number; turn: number };
 /** The fight as it stood before an action, to take it back. */
@@ -144,7 +145,7 @@ export function PoutchUi() {
     const hits = s.hits.filter((h) => inHit(h, aim, dummy));
     const range = spellHit(hits, s.status === "random", atk, tgt, { melee });
     const crit = spellHit(s.crit.filter((h) => inHit(h, aim, dummy)), s.status === "random", atk, tgt, { melee, crit: true });
-    return { melee, range, crit, edge: !!range && !same(aim, dummy), color: hits[0] ? EL_COLOR[elementOf(hits[0].el, atk.chars)] : null };
+    return { melee, range, crit, edge: !!range && !same(aim, dummy), el: hits[0] ? elementOf(hits[0].el, atk.chars) : null };
   };
 
   const cast = (s: SimSpell, aim: Cell) => {
@@ -153,10 +154,11 @@ export function PoutchUi() {
     const why = isUsable(s) ? (limit(s, onTarget) ?? (place === "ok" ? null : place)) : "nosim";
     if (why) return show({ from: me, to: aim, color: "#b45309", text: t(`poutchWhy_${why}`), hit: false, melee: false, refused: true });
     remember();
-    const { melee, range, crit, edge, color } = strike(s, aim);
+    const { melee, range, crit, edge, el } = strike(s, aim);
+    const color = el && EL_COLOR[el];
     const gave = s.buffs.map((b) => ({ stat: b.stat, value: b.min, turns: b.duration, spell: s.id }));
     const swapped = s.swap && onTarget;
-    setLog([{ kind: "cast", n: log.length + 1, name: s.name[en], img: s.img, spell: s.id, turn, onTarget, ap: s.ap, melee, range, crit, color, edge, bonus: active, gave, swapped }, ...log]);
+    setLog([{ kind: "cast", n: log.length + 1, name: s.name[en], img: s.img, spell: s.id, turn, onTarget, ap: s.ap, melee, range, crit, color, el, edge, bonus: active, gave, swapped }, ...log]);
     setSpent({ ...spent, ap: spent.ap + s.ap });
     // Same bonus again: added up to the stack the game allows, otherwise renewed.
     const next = [...active];
@@ -337,8 +339,8 @@ export function PoutchUi() {
             </div>
           </section>
           <div className="flex items-center gap-2 border-t border-border p-2">
-            <span className="grid h-11 min-w-14 place-items-center rounded-lg bg-info-surface px-2 text-center leading-none text-info-text"><b className="text-lg tabular-nums">{ap}</b><span className="text-[10px]">{t("stat.ap")}</span></span>
-            <span className="grid h-11 min-w-14 place-items-center rounded-lg bg-success/15 px-2 text-center leading-none"><b className="text-lg tabular-nums">{mp}</b><span className="text-[10px]">{t("stat.mp")}</span></span>
+            <span className="grid h-11 min-w-14 place-items-center rounded-lg bg-info-surface px-2 text-center leading-none text-info-text"><b className="flex items-center gap-1 text-lg tabular-nums"><StatIcon k="ap" />{ap}</b><span className="text-[10px]">{t("stat.ap")}</span></span>
+            <span className="grid h-11 min-w-14 place-items-center rounded-lg bg-success/15 px-2 text-center leading-none"><b className="flex items-center gap-1 text-lg tabular-nums"><StatIcon k="mp" />{mp}</b><span className="text-[10px]">{t("stat.mp")}</span></span>
             <button type="button" onClick={endTurn} className="btn-press ml-auto h-11 min-w-0 bg-brand px-3 text-sm whitespace-nowrap sm:px-4 font-bold text-on-brand">{t("poutchEndTurn")}</button>
             <button type="button" onClick={undo} disabled={!past.length} aria-label={t("poutchUndo")} title={t("poutchUndo")} className="grid size-11 shrink-0 place-items-center rounded-lg border border-border hover:bg-muted disabled:opacity-40"><Undo2 className="size-4" aria-hidden /></button>
             <button type="button" onClick={restart} aria-label={t("poutchReset")} title={t("poutchReset")} className="grid size-11 shrink-0 place-items-center rounded-lg border border-border hover:bg-muted"><RotateCcw className="size-4" aria-hidden /></button>
@@ -377,7 +379,7 @@ export function PoutchUi() {
                           </span>
                           {l.range && (
                             <span className="shrink-0 text-right leading-tight tabular-nums">
-                              <b className="flex items-center justify-end gap-1.5"><span className="size-2.5 rounded-[3px]" style={{ background: l.color ?? undefined }} aria-hidden />{l.edge ? `${t("poutchUpTo")} ${l.range.max}` : fmt(l.range)}</b>
+                              <b className="flex items-center justify-end gap-1.5">{l.el && <StatIcon k={EL_STAT[l.el]} />}{l.edge ? `${t("poutchUpTo")} ${l.range.max}` : fmt(l.range)}</b>
                               {l.crit && !l.edge && <span className="block text-xs text-muted-foreground">{t("poutchCritShort", { n: fmt(l.crit) })}</span>}
                             </span>
                           )}
@@ -443,14 +445,14 @@ export function PoutchUi() {
                     const el = elementOf(h.el, atk.chars);
                     return (
                       <li key={i} className="flex items-center gap-1.5">
-                        <span className="size-2.5 rounded-[3px]" style={{ background: EL_COLOR[el] }} aria-hidden />
+                        <StatIcon k={h.kind === "steal" ? `steal${el[0].toUpperCase()}${el.slice(1)}` : EL_STAT[el]} />
                         {t("poutchBase", { el: t(`poutchEl_${el}`), n: span(h) })}{h.kind === "steal" ? ` (${t("poutchSteal")})` : ""}
                       </li>
                     );
                   })}
                 </ul>
               )}
-              {spell.buffs.length > 0 && <p className="text-sm">{spell.buffs.map((b) => `${buffText({ stat: b.stat, value: b.min, turns: b.duration })} (${turnsText(b.duration)})`).join(", ")}</p>}
+              {spell.buffs.length > 0 && <p className="flex flex-wrap gap-x-3 gap-y-1 text-sm">{spell.buffs.map((b, i) => <StatText key={i} k={b.stat}>{buffText({ stat: b.stat, value: b.min, turns: b.duration })} ({turnsText(b.duration)})</StatText>)}</p>}
               {spell.status === "partial" && <p className="text-xs text-muted-foreground">{t("poutchPartial")}</p>}
               {spell.status === "random" && <p className="text-xs text-muted-foreground">{t("poutchRandom")}</p>}
               {spell.unsureBuffs && <p className="text-xs text-muted-foreground">{t("poutchUnsure")}</p>}
@@ -461,7 +463,7 @@ export function PoutchUi() {
           {active.length > 0 && (
             <ul className="flex flex-wrap gap-1.5" aria-label={t("poutchActive")}>
               {active.map((a, i) => (
-                <li key={i} className="rounded-full border border-success/50 bg-success/10 px-2.5 py-0.5 text-xs"><b>{buffText(a)}</b>, {nameOf(a.spell)}, {turnsText(a.turns)}</li>
+                <li key={i} className="inline-flex items-center gap-1 rounded-full border border-success/50 bg-success/10 px-2.5 py-0.5 text-xs"><StatIcon k={a.stat} className="size-3.5" /><span><b>{buffText(a)}</b>, {nameOf(a.spell)}, {turnsText(a.turns)}</span></li>
               ))}
             </ul>
           )}
@@ -513,7 +515,7 @@ export function PoutchUi() {
             <tbody>
               {ELS.map((el) => (
                 <tr key={el}>
-                  <th scope="row" className="py-1 text-left font-medium"><span className="mr-2 inline-block size-2.5 rounded-[3px]" style={{ background: EL_COLOR[el] }} aria-hidden />{t(`poutchEl_${el}`)}</th>
+                  <th scope="row" className="py-1 text-left font-medium"><span className="flex items-center gap-2"><StatIcon k={EL_STAT[el]} />{t(`poutchEl_${el}`)}</span></th>
                   <td><input inputMode="numeric" aria-label={`${t(`poutchEl_${el}`)}, ${t("poutchResPct")}`} value={res.pct[el]} onChange={(e) => setRes({ ...res, pct: { ...res.pct, [el]: num(e.target.value, 100) } })} className={cn(FIELD_CLS, "h-9 text-right")} /></td>
                   <td className="pl-2"><input inputMode="numeric" aria-label={`${t(`poutchEl_${el}`)}, ${t("poutchResFlat")}`} value={res.flat[el]} onChange={(e) => setRes({ ...res, flat: { ...res.flat, [el]: num(e.target.value, 999) } })} className={cn(FIELD_CLS, "h-9 text-right")} /></td>
                 </tr>

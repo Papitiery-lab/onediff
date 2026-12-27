@@ -1,9 +1,10 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 /** Two or three exclusive choices kept in the page's state (roll, mode…): the same framed control as `Segmented`, made of buttons. */
-export function SegmentedButtons<T extends string>({ label, items, value, onChange, className }: { label: string; items: { id: T; label: string }[]; value: T; onChange: (v: T) => void; className?: string }) {
+export function SegmentedButtons<T extends string>({ label, items, value, onChange, className }: { label: string; items: { id: T; label: string; icon?: ReactNode }[]; value: T; onChange: (v: T) => void; className?: string }) {
   return (
     <div role="group" aria-label={label} className={cn("inline-flex w-full rounded-xl border border-border bg-card/60 p-1", className)}>
       {items.map((i) => (
@@ -14,7 +15,7 @@ export function SegmentedButtons<T extends string>({ label, items, value, onChan
           onClick={() => onChange(i.id)}
           className={cn("min-h-10 flex-1 rounded-lg px-3 text-sm transition-colors", value === i.id ? "bg-background font-semibold shadow-[inset_0_-2px_0_var(--band-accent,var(--brand))]" : "text-muted-foreground hover:text-foreground")}
         >
-          {i.label}
+          {i.icon ? <span className="flex flex-col items-center gap-0.5 py-1 text-xs min-[420px]:flex-row min-[420px]:justify-center min-[420px]:gap-1.5 min-[420px]:text-sm">{i.icon}{i.label}</span> : i.label}
         </button>
       ))}
     </div>
