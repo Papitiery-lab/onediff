@@ -36,6 +36,24 @@ export const NOTES: ReleaseNote[] = [
   },
   {
     date: "2026-12-27",
+    title: b("Dofus : ta fiche personnage, avec ton équipement sur lui", "Dofus: your character sheet, wearing your gear"),
+    summary: b(
+      "Le constructeur montre ton personnage en grand, aux couleurs de ta classe, avec les objets de ton build.",
+      "The builder shows your character in full, in your class colours, wearing the items of your build.",
+    ),
+    groups: [
+      {
+        title: b("Dofus", "Dofus"),
+        items: [
+          b("Touche un emplacement autour du personnage pour changer un objet ; choisis un homme ou une femme.", "Tap a place around the character to change an item; pick a male or a female one."),
+          b("Attaque et résistance de chaque élément sur une seule ligne.", "Attack and resistance of each element on a single line."),
+          b("Les effets de combat de tes Dofus et de tes objets légendaires, écrits en clair.", "The fight effects of your Dofus and legendary items, spelled out."),
+        ],
+      },
+    ],
+  },
+  {
+    date: "2026-12-27",
     title: b("Nouveau : La Forge, pour trouver ton stuff Dofus PvP", "New: The Forge, to find your Dofus PvP build"),
     summary: b(
       "Donne tes objectifs (PA, PM, résistances, dégâts) et l'outil te propose les 10 meilleurs équipements.",
