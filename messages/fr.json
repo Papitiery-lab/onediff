@@ -7305,7 +7305,7 @@
     "poutchTagline": "Teste ton placement et la portée de tes sorts",
     "poutchSeo": "Un mannequin d'entraînement sur une grille pour tester le placement, la portée et les dégâts des sorts de Sacrieur.",
     "poutchIntro": "Place-toi, place le Poutch, ajoute des obstacles et lance tes sorts : la portée, la ligne et la vue sont vérifiées. Les dégâts suivent une formule provisoire, à remplacer par la vraie après calibrage. Les sorts qui dépendent de la vie, d'états, d'invocations ou d'alliés ne sont pas simulés.",
-    "poutchProvisionalNote": "Dégâts provisoires : la formule n'est pas encore calibrée avec de vrais coups. Le placement et la portée, eux, sont fiables.",
+    "poutchProvisionalNote": "Dégâts provisoires : la formule n'est pas encore calibrée avec de vrais coups. La portée vient des données du jeu ; la ligne de vue est notre calcul, pas encore vérifié en jeu.",
     "poutchProvisionalTag": "provisoire",
     "poutchMode": "Ce que tu places",
     "poutchMode_me": "Me déplacer",

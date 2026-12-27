@@ -7305,7 +7305,7 @@
     "poutchTagline": "Test your positioning and spell range",
     "poutchSeo": "A training dummy on a grid to test the positioning, range and damage of Sacrieur spells.",
     "poutchIntro": "Place yourself, place the Poutch, add obstacles and cast your spells: range, line and sight are checked. Damage uses a provisional formula, to be replaced once calibrated. Spells that depend on life, states, summons or allies are not simulated.",
-    "poutchProvisionalNote": "Provisional damage: the formula is not yet calibrated with real hits. Positioning and range are reliable.",
+    "poutchProvisionalNote": "Provisional damage: the formula is not yet calibrated with real hits. Range comes from the game data; line of sight is our own calculation, not yet checked in game.",
     "poutchProvisionalTag": "provisional",
     "poutchMode": "What you place",
     "poutchMode_me": "Move me",
