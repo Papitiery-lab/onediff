@@ -7324,6 +7324,7 @@
     "dmgOr": "ou",
     "dmgRandom": "Un seul de ces dégâts, tiré au hasard.",
     "dmgEl_b": "Meilleur élément",
-    "dmgEl_z": "Pire élément"
+    "dmgEl_z": "Pire élément",
+    "poutchProvisionalNote": "Dégâts provisoires : la formule n'est pas encore calibrée avec de vrais coups. La portée vient des données du jeu ; la ligne de vue est notre calcul, pas encore vérifié en jeu."
   }
 }

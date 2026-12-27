@@ -7324,6 +7324,7 @@
     "dmgOr": "or",
     "dmgRandom": "Only one of these, picked at random.",
     "dmgEl_b": "Best element",
-    "dmgEl_z": "Worst element"
+    "dmgEl_z": "Worst element",
+    "poutchProvisionalNote": "Provisional damage: the formula is not yet calibrated with real hits. Range comes from the game data; line of sight is our own calculation, not yet checked in game."
   }
 }
