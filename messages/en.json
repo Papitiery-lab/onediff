@@ -1447,7 +1447,8 @@
     "dofusGallery": "Build gallery",
     "dofusGalleryDesc": "Builds to reuse",
     "dofusPoutch": "The Poutch",
-    "dofusPoutchDesc": "Test your positioning and spells"
+    "dofusPoutchDesc": "Test your positioning and spells",
+    "dofusPatchesDesc": "What each update changes, class by class"
   },
   "Lol": {
     "hubSignIn": "Sign in to see your profile and games.",
@@ -7491,6 +7492,54 @@
     "poutchDummyMoved": "Dummy moved",
     "poutchUndo": "Undo the last action",
     "poutchSpellDetail": "The chosen spell",
-    "poutchWhy_nosim": "No figure for this spell"
+    "poutchWhy_nosim": "No figure for this spell",
+    "exoTitle": "Magecraft exo",
+    "exoHint": "Only one AP, one MP and one range exo count per character: picking one here takes it off the other item.",
+    "exoOwn": "The item already has this bonus",
+    "patchTitle": "Dofus patches",
+    "patchIntro": "Every game update sorted by class: who got buffed, who got nerfed, and the numbers before and after.",
+    "patchPick": "Version",
+    "patchSummary": "From version {from} to {to}: {buff, plural, =0 {no class buffed} one {# class buffed} other {# classes buffed}}, {nerf, plural, =0 {none nerfed} other {# nerfed}}, {mixed, plural, =0 {none adjusted} other {# adjusted}}.",
+    "patchSeen": "Read on {date}.",
+    "patchLegend": "▲ buff, ▼ nerf, ● change. 1DIFF compares the game data before and after the update; damage is at the spell's highest rank. An effect this data gives no number for can be missing.",
+    "patchOthers": "The rest of the update",
+    "patchCommon": "Common spells ({n})",
+    "patchItems": "Equipment ({n})",
+    "patchSets": "Sets ({n})",
+    "patchNew": "New ({n})",
+    "patchGone": "Removed from the game ({n})",
+    "patchVerdict": {
+      "buff": "Buffed",
+      "nerf": "Nerfed",
+      "mixed": "Adjusted",
+      "change": "Changed"
+    },
+    "patchMark": {
+      "buff": "Buff",
+      "nerf": "Nerf",
+      "change": "Change"
+    },
+    "patchLine": {
+      "ap": "AP cost",
+      "rangeMin": "Minimum range",
+      "rangeMax": "Maximum range",
+      "crit": "Critical",
+      "perTurn": "Casts per turn",
+      "perTarget": "Casts per target",
+      "cooldown": "Cooldown",
+      "firstTurn": "Cooldown at the start of a fight",
+      "lineOn": "Now cast in a line",
+      "lineOff": "No longer cast only in a line",
+      "losOn": "Now needs line of sight",
+      "losOff": "No longer needs line of sight",
+      "damage": "Base damage",
+      "critDamage": "Critical damage",
+      "zone": "Area changed",
+      "bonus": "Bonus changed",
+      "text": "Description changed",
+      "level": "Level",
+      "condition": "Equip condition changed"
+    },
+    "artCredit": "Character © Ankama. Unofficial site, not affiliated with Ankama."
   }
 }
