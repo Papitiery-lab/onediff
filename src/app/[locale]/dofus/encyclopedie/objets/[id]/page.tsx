@@ -2,7 +2,8 @@ import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { CATALOG } from "@/games/dofus/catalog";
-import { effectLine, itemName, typeLabel } from "@/games/dofus/catalog-lite";
+import { itemName, typeLabel } from "@/games/dofus/catalog-lite";
+import { EffectList } from "@/games/dofus/components/stat-icon";
 import { DofusSources } from "@/games/dofus/components/sources";
 import { itemIcon } from "@/games/dofus/model";
 import { dofusSeo } from "@/games/dofus/seo";
@@ -45,11 +46,7 @@ export default async function ItemPage({ params }: PageProps<"/[locale]/dofus/en
       </header>
       <section className="space-y-2 rounded-xl border border-border bg-card p-4">
         <h2 className="text-lg font-bold">{t("effects")}</h2>
-        <ul className="space-y-1 text-sm">
-          {item.f.map((e, i) => (
-            <li key={i}>{effectLine(CATALOG.meta, e, lang)}</li>
-          ))}
-        </ul>
+        <EffectList meta={CATALOG.meta} effects={item.f} lang={lang} className="text-sm" />
         {item.w && (
           <p className="pt-2 text-sm text-muted-foreground">{t("weaponLine", { ap: item.w.ap, min: item.w.r[0], max: item.w.r[1], crit: item.w.c })}</p>
         )}

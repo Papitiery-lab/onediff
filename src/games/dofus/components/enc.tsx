@@ -1,9 +1,10 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
-import { effectLine, itemName, typeLabel } from "../catalog-lite";
+import { itemName, typeLabel } from "../catalog-lite";
 import { CATALOG } from "../catalog";
 import { itemIcon, type Item } from "../model";
+import { EffectList } from "./stat-icon";
 
 type Lang = "fr" | "en";
 
@@ -41,8 +42,8 @@ export async function ItemRow({ item }: { item: Item }) {
             {typeLabel(CATALOG.meta, item.t, lang)} · {t("lvl", { n: item.l })}
             {set ? ` · ${itemName(set, lang)}` : ""}
           </span>
-          <span className="block truncate text-xs text-muted-foreground">
-            {item.f.filter((e) => e[1] !== 0 || e[2] !== 0).slice(0, 3).map((e) => effectLine(CATALOG.meta, e, lang)).join(" · ")}
+          <span className="mt-1 block text-xs text-muted-foreground">
+            <EffectList inline meta={CATALOG.meta} effects={item.f.filter((e) => e[1] !== 0 || e[2] !== 0).slice(0, 3)} lang={lang} />
           </span>
         </span>
       </Link>

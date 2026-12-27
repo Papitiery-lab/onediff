@@ -60,7 +60,7 @@ async function Content({ searchParams }: { searchParams: Sp }) {
       <form action="/dofus/encyclopedie" role="search" className="flex max-w-xl gap-2">
         {slot && <input type="hidden" name="slot" value={slot} />}
         {min > 0 && <input type="hidden" name="min" value={min} />}
-        <input name="q" defaultValue={q} placeholder={t("searchItem")} aria-label={t("searchItem")} className="h-11 flex-1 rounded-xl border border-border bg-card px-4" />
+        <input name="q" defaultValue={q} placeholder={t("searchItem")} aria-label={t("searchItem")} className="h-11 min-w-0 flex-1 rounded-xl border border-border bg-card px-4" />
         <button className="btn-press h-11 shrink-0 bg-brand px-5 font-bold text-on-brand">{t("search")}</button>
       </form>
       <div className="flex flex-wrap items-center gap-2">

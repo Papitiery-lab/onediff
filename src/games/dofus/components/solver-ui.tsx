@@ -14,6 +14,7 @@ import { PERCENT_KEYS, SLOT_IDS, STAT_GROUPS, itemIcon, newBuild, type Build, ty
 import { distributePoints, solve, type Objective, type PointsPlan, type SolvedBuild } from "../solver";
 import { newId, useBuilds } from "./my-data";
 import { useCatalog } from "./use-catalog";
+import { StatIcon, StatText } from "./stat-icon";
 
 type Lang = "fr" | "en";
 const KEY = "1diff:dofus:solver";
@@ -140,9 +141,9 @@ export function SolverUi() {
         </label>
         <div className="space-y-2">
           <p className="text-xs font-medium text-muted-foreground">{t("pointsPlan")}</p>
-          <SegmentedButtons label={t("pointsElement")} value={cfg.plan.element} onChange={(element) => patch({ plan: { ...cfg.plan, element } })} items={(["str", "int", "cha", "agi"] as const).map((k) => ({ id: k, label: statLabel(k) }))} />
+          <SegmentedButtons label={t("pointsElement")} value={cfg.plan.element} onChange={(element) => patch({ plan: { ...cfg.plan, element } })} items={(["str", "int", "cha", "agi"] as const).map((k) => ({ id: k, label: statLabel(k), icon: <StatIcon k={k} /> }))} />
           <label className="flex items-center gap-3 text-sm">
-            <span className="text-muted-foreground">{t("pointsVit")}</span>
+            <span className="flex items-center gap-1.5 text-muted-foreground"><StatIcon k="vit" />{t("pointsVit")}</span>
             <input type="number" min={0} max={999} value={cfg.plan.vit} onChange={(e) => patch({ plan: { ...cfg.plan, vit: Math.min(999, Math.max(0, Number(e.target.value) || 0)) } })} className={cn(FIELD, "w-24 text-center")} />
           </label>
         </div>
@@ -161,13 +162,16 @@ export function SolverUi() {
         <ul className="space-y-2">
           {cfg.objectives.map((o, i) => (
             <li key={i} className="grid grid-cols-[1fr_auto] items-center gap-2 rounded-lg border border-border bg-background p-2 sm:grid-cols-[minmax(0,1.2fr)_auto_auto_auto_auto]">
-              <select value={o.stat} onChange={(e) => setObj(i, { stat: e.target.value })} aria-label={t("goalStat")} className={cn(FIELD, "min-w-0")}>
+              <span className="relative min-w-0">
+              <StatIcon k={o.stat} className="pointer-events-none absolute top-1/2 left-3 size-5 -translate-y-1/2" />
+              <select value={o.stat} onChange={(e) => setObj(i, { stat: e.target.value })} aria-label={t("goalStat")} className={cn(FIELD, "w-full min-w-0 pl-10")}>
                 {STAT_CHOICES.map((k) => (
                   <option key={k} value={k}>
                     {statLabel(k)}
                   </option>
                 ))}
               </select>
+              </span>
               <button type="button" aria-label={t("delete")} onClick={() => patch({ objectives: cfg.objectives.filter((_, k) => k !== i) })} className="grid size-10 place-items-center justify-self-end rounded-lg text-muted-foreground hover:bg-muted sm:order-last">
                 <X className="size-4" aria-hidden />
               </button>
@@ -268,7 +272,7 @@ export function SolverUi() {
             ))}
           </div>
           <p className={cn("text-sm", sel.unmet.length ? "text-danger" : "text-muted-foreground")}>
-            {sel.unmet.length ? `${t("unmet")} : ${sel.unmet.map(statLabel).join(", ")}` : t("allMet")}
+            {sel.unmet.length ? <span className="flex flex-wrap items-center gap-x-3 gap-y-1">{t("unmet")} : {sel.unmet.map((k) => <StatText key={k} k={k}>{statLabel(k)}</StatText>)}</span> : t("allMet")}
           </p>
           <p className="rounded-lg border border-danger/40 bg-danger/10 p-3 text-sm">{t("solverUnchecked")}</p>
           <p className="text-xs text-muted-foreground">{t("lockHelp")}</p>
@@ -306,7 +310,7 @@ export function SolverUi() {
               <dl key={g.id} className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-1">
                 {g.keys.filter((k) => g.id === "main" || (sel.stats[k] ?? 0) !== 0).map((k) => (
                   <div key={k} className="contents">
-                    <dt className="text-muted-foreground">{statLabel(k)}</dt>
+                    <dt className="flex items-center gap-1.5 text-muted-foreground"><StatIcon k={k} />{statLabel(k)}</dt>
                     <dd className="text-right font-semibold tabular-nums">
                       {sel.stats[k] ?? 0}
                       {PERCENT_KEYS.has(k) ? " %" : ""}

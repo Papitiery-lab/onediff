@@ -3,13 +3,11 @@
 import { useId, type CSSProperties, type PointerEvent } from "react";
 import { cn } from "@/lib/utils";
 import type { SlotId } from "../model";
-import type { Element } from "../poutch/damage";
 import { cellAt, COLS, FIELD, ROWS, iso, key, type Cell } from "../poutch/grid";
 import { ClassFigure } from "./class-figure";
 
 const W = 44;
 const TOP = 46; // room above the first row for the characters
-export const EL_COLOR: Record<Element, string> = { neutral: "#a7a196", earth: "#b3793f", fire: "#e2552c", water: "#3b97d8", air: "#55ab50" };
 
 /** What the last cast shows on the board. `id` restarts the animation. */
 export type Fx = { id: number; from: Cell; to: Cell; color: string; text: string | null; /** Second line, smaller. */ sub?: string; hit: boolean; melee: boolean; /** Nothing was cast: we only say why. */ refused?: boolean };
