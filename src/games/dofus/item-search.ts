@@ -3,7 +3,7 @@ import { STAT_BY_ID, STAT_GROUPS, fitsSlot, fold, type Item, type SlotId } from 
 
 /** What an item is chosen for first, then everything else, in the groups of the character sheet. */
 export const PRIMARY = ["ap", "mp", "range", "vit", "str", "int", "cha", "agi", "wis"];
-export const SECONDARY = STAT_GROUPS.map((g) => ({ id: g.id, keys: g.keys.filter((k) => !PRIMARY.includes(k)) })).filter((g) => g.keys.length > 0);
+export const SECONDARY = STAT_GROUPS.map((g) => ({ id: g.id, keys: g.keys.filter((k) => !PRIMARY.includes(k) && Object.values(STAT_BY_ID).includes(k)) })).filter((g) => g.keys.length > 0);
 export const LEVEL_BANDS: [number, number][] = [[1, 50], [51, 100], [101, 150], [151, 199], [200, 200]];
 
 export type ItemFilters = { q: string; min: number; max: number; stats: string[]; type: number | null; sort: string };

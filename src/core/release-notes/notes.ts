@@ -20,22 +20,30 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 export const NOTES: ReleaseNote[] = [
   {
     date: "2026-12-27",
-    title: b("Dofus : La Forge construit autour de tes objets", "Dofus: The Forge builds around your items"),
+    title: b("Dofus : La Forge, un seul écran pour créer ton stuff", "Dofus: The Forge, one screen to make your gear"),
     summary: b(
-      "Choisis d'abord les objets que tu veux absolument, lance la recherche, et La Forge complète le build.",
-      "Pick the items you want no matter what, start the search, and The Forge completes the build.",
+      "Le constructeur et La Forge ne font plus qu'un. Pose les objets que tu veux, donne tes objectifs, et La Forge complète le reste autour.",
+      "The planner and The Forge are now one. Place the items you want, set your goals, and The Forge completes the rest around them.",
     ),
     groups: [
       {
         title: b("Dofus", "Dofus"),
         items: [
           b(
-            "Ajoute un objet par son nom ou touche un emplacement. Tu peux aussi partir d'un de tes builds et ne garder que certaines pièces, exos compris.",
-            "Add an item by name or tap a place. You can also start from one of your builds and keep only some pieces, exos included.",
+            "Un cadenas garde tes objets. Parcours jusqu'à 10 propositions sur ton personnage, garde ce qui te plaît et relance.",
+            "A padlock keeps your items. Browse up to 10 proposals on your character, keep what you like and search again.",
           ),
           b(
-            "Si un objet ne peut pas être porté, La Forge te dit pourquoi avant de chercher.",
-            "If an item cannot be worn, The Forge tells you why before searching.",
+            "Exos, runes de transcendance et Dracorunes entrent dans le calcul. Tu choisis ce que La Forge a le droit d'utiliser.",
+            "Exos, transcendence runes and dracorunes are part of the maths. You choose what The Forge may use.",
+          ),
+          b(
+            "Les passifs des Dofus et des objets légendaires comptent dans les totaux, avec le nombre de cumuls que tu veux.",
+            "Passives of Dofus and legendary items count in the totals, with as many stacks as you want.",
+          ),
+          b(
+            "Touche un objet pour voir ce que chaque rune change, ligne par ligne.",
+            "Tap an item to see what each rune changes, line by line.",
           ),
         ],
       },

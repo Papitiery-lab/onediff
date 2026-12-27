@@ -1,3 +1,5 @@
+import { cleanPlaces, isDraco, isRune, MAGEABLE, worked, type Mage } from "./mage";
+import { passiveStats, type Passives } from "./passives";
 import { cleanMode, type PlayMode } from "./modes";
 
 /**
@@ -60,7 +62,8 @@ export const STAT_BY_ID: Record<number, string> = {
   33: "flatResNeutral", 15: "flatResEarth", 14: "flatResFire", 82: "flatResWater", 60: "flatResAir",
   108: "rangedRes", 65: "meleeRes", 71: "rangedDmg", 40: "meleeDmg", 41: "weaponDmg", 93: "spellDmg",
 };
-export const STAT_KEYS = [...new Set(Object.values(STAT_BY_ID))];
+/** "finalDmg" is on no item line: only passives give it. */
+export const STAT_KEYS = [...new Set(Object.values(STAT_BY_ID)), "finalDmg"];
 export type StatKey = string;
 
 /** What PvP players read first, in display order. */
@@ -68,15 +71,13 @@ export const STAT_GROUPS: { id: "main" | "mobility" | "defense" | "offense" | "c
   { id: "main", keys: ["ap", "mp", "range", "summons", "init", "vit"] },
   { id: "mobility", keys: ["flee", "lock", "apDodge", "mpDodge", "apLoss", "mpLoss"] },
   { id: "defense", keys: ["resNeutral", "resEarth", "resFire", "resWater", "resAir", "flatResNeutral", "flatResEarth", "flatResFire", "flatResWater", "flatResAir", "critRes", "pushRes", "meleeRes", "rangedRes"] },
-  { id: "offense", keys: ["dmg", "dmgNeutral", "dmgEarth", "dmgFire", "dmgWater", "dmgAir", "power", "crit", "critDmg", "pushDmg", "heal", "meleeDmg", "rangedDmg", "weaponDmg", "spellDmg"] },
+  { id: "offense", keys: ["dmg", "dmgNeutral", "dmgEarth", "dmgFire", "dmgWater", "dmgAir", "power", "crit", "critDmg", "pushDmg", "heal", "meleeDmg", "rangedDmg", "weaponDmg", "spellDmg", "finalDmg"] },
   { id: "characteristics", keys: ["str", "int", "cha", "agi", "wis", "pp"] },
 ];
 /** Percent resistances stop counting past this value (usual cap; shown as a hint, the raw total stays visible). */
 export const RES_CAP = 50;
-export const PERCENT_KEYS = new Set(["resNeutral", "resEarth", "resFire", "resWater", "resAir", "crit", "meleeRes", "rangedRes", "meleeDmg", "rangedDmg", "weaponDmg", "spellDmg"]);
+export const PERCENT_KEYS = new Set(["resNeutral", "resEarth", "resFire", "resWater", "resAir", "crit", "meleeRes", "rangedRes", "meleeDmg", "rangedDmg", "weaponDmg", "spellDmg", "finalDmg"]);
 
-/** What a mage profession can work on, checked against the game's own mage skills (DofusDB): not pets, mounts, Dofus or trophies. */
-const MAGEABLE = new Set<Slot>(["amulet", "ring", "belt", "boots", "hat", "cloak", "shield", "weapon"]);
 export type Exo = "ap" | "mp" | "range";
 export const EXO_KEYS: Exo[] = ["ap", "mp", "range"];
 const EXO_EFFECT: Record<Exo, number> = { ap: 12, mp: 8, range: 31 };
@@ -112,6 +113,12 @@ export type Build = {
   points: Points;
   /** Exotic bonuses added by magecraft: +1 AP, MP or range on a place. */
   exo?: Partial<Record<SlotId, Exo>>;
+  /** Transcendence runes or lines pushed over, by place. */
+  rune?: Mage["rune"];
+  /** Dracorunes, by place. */
+  draco?: Mage["draco"];
+  /** Passive effects counted in the totals: how many stacks, by item id. Only for items worn. */
+  passives?: Passives;
   /** How it is played (elements when corrected by hand, style). No effect on the numbers. */
   mode?: PlayMode;
   scrolls: boolean;
@@ -152,6 +159,8 @@ export type Computed = {
   sets: { id: number; count: number }[];
   capital: { used: number; total: number };
   warnings: ("duplicate" | "level" | "capital" | "petMount" | "condition" | "prysma")[];
+  /** AP, MP and range from gear alone: what the game's caps apply to. Passives come on top, in the fight. */
+  gear: Record<Exo, number>;
   /** Items whose equip condition is not met by the build. */
   blocked: number[];
 };
@@ -197,7 +206,7 @@ export function computeBuild(build: Build, byId: Map<number, Item>, setsById: Ma
     if (seen.has(item.i)) warnings.add("duplicate");
     seen.add(item.i);
     if (item.l > build.level) warnings.add("level");
-    add(item.f, build.roll);
+    add(worked(item, build.rune?.[id], build.draco?.[id], build.exo?.[id] != null && canExo(item, build.exo[id] as Exo)), build.roll);
     if (item.s) perSet.set(item.s, (perSet.get(item.s) ?? 0) + 1);
   }
   const sets: Computed["sets"] = [];
@@ -223,9 +232,11 @@ export function computeBuild(build: Build, byId: Map<number, Item>, setsById: Ma
     if (item?.q && !holds(item.q, base)) blocked.push(item.i);
   }
   if (blocked.length) warnings.add("condition");
+  const gear = { ap: stats.ap, mp: stats.mp, range: stats.range };
+  if (build.passives) for (const id of seen) for (const [k, n] of passiveStats(id, build.passives[id])) stats[k] += n;
   const total = capitalAt(build.level);
   if (used > total) warnings.add("capital");
-  return { stats, sets: sets.sort((a, b) => b.count - a.count), capital: { used, total }, warnings: [...warnings], blocked };
+  return { stats, sets: sets.sort((a, b) => b.count - a.count), capital: { used, total }, warnings: [...warnings], gear, blocked };
 }
 
 /** Lowercase, no accents, letters and digits only: how names are compared. */
@@ -261,12 +272,12 @@ export function parseItemList(text: string, items: Item[]): { slots: Partial<Rec
   return { slots, unknown };
 }
 
-type Packed = { n: string; c: string; l: number; r: Roll; s: number[]; p: number[]; sc: 0 | 1; o: string; x?: Build["exo"]; m?: PlayMode };
+type Packed = { n: string; c: string; l: number; r: Roll; s: number[]; p: number[]; sc: 0 | 1; o: string; x?: Build["exo"]; m?: PlayMode; u?: Build["rune"]; d?: Build["draco"] };
 const POINT_ORDER: CapKey[] = ["vit", "wis", "str", "int", "cha", "agi"];
 
 /** A build as a short text for a share link (URL-safe). Nothing about the player is in it. */
 export function encodeBuild(b: Build): string {
-  const packed: Packed = { n: b.name, c: b.cls, l: b.level, r: b.roll, s: SLOT_IDS.map((s) => b.slots[s] ?? 0), p: POINT_ORDER.map((k) => b.points[k]), sc: b.scrolls ? 1 : 0, o: b.note, ...(b.exo && Object.keys(b.exo).length ? { x: b.exo } : {}), ...(b.mode ? { m: b.mode } : {}) };
+  const packed: Packed = { n: b.name, c: b.cls, l: b.level, r: b.roll, s: SLOT_IDS.map((s) => b.slots[s] ?? 0), p: POINT_ORDER.map((k) => b.points[k]), sc: b.scrolls ? 1 : 0, o: b.note, ...(b.exo && Object.keys(b.exo).length ? { x: b.exo } : {}), ...(b.mode ? { m: b.mode } : {}), ...(b.rune && Object.keys(b.rune).length ? { u: b.rune } : {}), ...(b.draco && Object.keys(b.draco).length ? { d: b.draco } : {}) };
   const bytes = new TextEncoder().encode(JSON.stringify(packed));
   let bin = "";
   for (const x of bytes) bin += String.fromCharCode(x);
@@ -280,7 +291,11 @@ export function decodeBuild(code: string, id: string, now = new Date().toISOStri
     const num = (x: unknown, max: number) => (typeof x === "number" && Number.isFinite(x) ? Math.min(max, Math.max(0, Math.floor(x))) : 0);
     const exo = cleanExo(p.x);
     const mode = cleanMode(p.m);
+    const rune = cleanPlaces(p.u, SLOT_IDS, isRune);
+    const draco = cleanPlaces(p.d, SLOT_IDS, isDraco);
     return {
+      ...(rune ? { rune } : {}),
+      ...(draco ? { draco } : {}),
       ...(mode ? { mode } : {}),
       ...(exo ? { exo } : {}),
       id, at: now, name: String(p.n ?? "").slice(0, 60), cls: String(p.c ?? "").slice(0, 24), level: Math.min(200, Math.max(1, num(p.l, 200) || 200)),

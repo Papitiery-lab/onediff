@@ -9,7 +9,7 @@ import { SectionTitle } from "@/components/common/section-title";
 import starters from "../data/starters.json";
 import { className as classLabel, type Catalog } from "../catalog-lite";
 import type { GalleryBuild } from "../gallery";
-import { CAPS, computeBuild, itemIcon, SLOT_IDS, type Build, type SlotId } from "../model";
+import { computeBuild, itemIcon, SLOT_IDS, type Build, type SlotId } from "../model";
 import { elementOf, pushHit, spellHit, type Attacker, type Element, type PerElement, type Range3, type Target } from "../poutch/damage";
 import { at, dist, inZone, key, reach, same, walk, zoneKnown, type Cell, type Reach } from "../poutch/grid";
 import { play, type Places } from "../poutch/moves";
@@ -46,20 +46,21 @@ const CHAR_STAT: Partial<Record<BuffStat, Element[]>> = { str: ["neutral", "eart
 const FIELD_CLS = "h-10 w-full rounded-lg border border-border bg-background px-2 text-sm text-foreground tabular-nums";
 const per = (f: (e: Element) => number): PerElement => ({ neutral: f("neutral"), earth: f("earth"), fire: f("fire"), water: f("water"), air: f("air") });
 /** Bonuses that have no line in the character sheet borrow the closest icon. */
-const ICON: Partial<Record<BuffStat, string>> = { base: "dmg", reach: "range", finalDmg: "power", taken: "dmg" };
+const ICON: Partial<Record<BuffStat, string>> = { base: "dmg", reach: "range", taken: "dmg" };
 const START_ME = at(2, 10);
 // Four cells away in a straight line, to the right: neither hides the other.
 const START_DUMMY: Cell = { x: START_ME.x + 4, y: START_ME.y };
 
+/** Totals of the build. computeBuild already caps what the gear gives; passives come on top. */
 function sheetOf(b: Pick<Build, "level" | "roll" | "slots" | "points" | "scrolls" | "cls"> | null, cat: Catalog): Sheet {
   const build = { id: "p", at: "", name: "", note: "", ...(b ?? { cls: "", level: 200, roll: "max" as const, scrolls: false, slots: {}, points: { vit: 0, wis: 0, str: 0, int: 0, cha: 0, agi: 0 } }) };
   const s = computeBuild(build, cat.itemById, cat.setById, cat.classBySlug.get(build.cls)).stats;
   return {
-    ap: Math.min(CAPS.ap, s.ap), mp: Math.min(CAPS.mp, s.mp), range: s.range, crit: s.crit,
+    ap: s.ap, mp: s.mp, range: s.range, crit: s.crit,
     atk: {
       chars: { neutral: s.str, earth: s.str, fire: s.int, water: s.cha, air: s.agi }, power: s.power, damage: s.dmg,
       elementDamage: { neutral: s.dmgNeutral, earth: s.dmgEarth, fire: s.dmgFire, water: s.dmgWater, air: s.dmgAir },
-      critDamage: s.critDmg, spellPct: s.spellDmg, weaponPct: s.weaponDmg, meleePct: s.meleeDmg, rangedPct: s.rangedDmg, pushDamage: s.pushDmg, level: build.level,
+      critDamage: s.critDmg, spellPct: s.spellDmg, weaponPct: s.weaponDmg, meleePct: s.meleeDmg, rangedPct: s.rangedDmg, finalPct: s.finalDmg, pushDamage: s.pushDmg, level: build.level,
     },
   };
 }
@@ -72,7 +73,7 @@ const tidy = <T extends { stat: BuffStat; spell?: number }>(l: T[]) => l.filter(
 function boosted(a: Attacker, bonus: Active[]): Attacker {
   const sum = (stat: BuffStat) => total(bonus, stat);
   return { ...a, power: a.power + sum("power"), damage: a.damage + sum("dmg"), critDamage: a.critDamage + sum("critDmg"), spellPct: a.spellPct + sum("spellDmg"), meleePct: a.meleePct + sum("meleeDmg"), rangedPct: a.rangedPct + sum("rangedDmg"),
-    finalPct: sum("finalDmg"), pushDamage: (a.pushDamage ?? 0) + sum("pushDmg"), chars: per((e) => a.chars[e] + (Object.keys(CHAR_STAT) as BuffStat[]).reduce((n, k) => n + (CHAR_STAT[k]?.includes(e) ? sum(k) : 0), 0)) };
+    finalPct: (a.finalPct ?? 0) + sum("finalDmg"), pushDamage: (a.pushDamage ?? 0) + sum("pushDmg"), chars: per((e) => a.chars[e] + (Object.keys(CHAR_STAT) as BuffStat[]).reduce((n, k) => n + (CHAR_STAT[k]?.includes(e) ? sum(k) : 0), 0)) };
 }
 
 /** The Poutch: a training dummy on a fight board, hit with the spells of any class and the gear of a build. Damage is provisional until the formula is calibrated. */
@@ -357,7 +358,7 @@ export function PoutchUi() {
             </select>
           </label>
         </div>
-        {saved.some((b) => b.id === buildId) && <Link href={`/dofus/constructeur?b=${buildId}`} className="inline-flex min-h-9 items-center text-sm font-medium underline underline-offset-2">{t("poutchBackToBuild")}</Link>}
+        {saved.some((b) => b.id === buildId) && <Link href={`/dofus/la-forge?b=${buildId}`} className="inline-flex min-h-9 items-center text-sm font-medium underline underline-offset-2">{t("poutchBackToBuild")}</Link>}
         {classOpen && <ClassPicker label={t("class")} classes={classOpts} value={cls} onChange={(v) => { setCls(v); setClassOpen(false); setSel(null); setActive([]); if (build?.cls && build.cls !== v) setBuildId(OFFICIAL.find((b) => b.cls === v)?.id ?? OFFICIAL.find((b) => !b.cls)?.id ?? ""); }} />}
 
         <div className="poutch-field overflow-hidden rounded-2xl border border-border bg-card">

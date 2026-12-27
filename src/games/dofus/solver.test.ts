@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
+import { FULL_MAGE } from "./mage";
 import type { Item, ItemSet } from "./model";
-import { distributePoints, scoreStats, solveAll, survivability, type Objective } from "./solver";
+import { distributePoints, scoreStats, solve, solveAll, survivability, type Objective } from "./solver";
 
 const item = (i: number, k: Item["k"], l: number, f: [number, number, number][], s?: number): Item => ({ i, n: `i${i}`, e: `i${i}`, k, t: 1, l, ic: 0, f, ...(s ? { s } : {}) });
 // effect ids: 12 = AP, 8 = MP, 9 = Vitality, 34 = % neutral resistance
@@ -89,6 +90,17 @@ describe("game caps", () => {
   it("never reports more than 12 AP", () => {
     const r = solveAll({ ...base, objectives: [obj({ stat: "ap", mode: "maximize", strict: false })] });
     for (const b of r) expect(b.stats.ap).toBeLessThanOrEqual(12);
+  });
+});
+
+describe("fast scoring", () => {
+  it("ranks builds with the same totals as the sheet", () => {
+    const objectives = [obj({ stat: "ap", value: 9 }), obj({ stat: "surv", mode: "maximize", strict: false }), obj({ stat: "agi", mode: "maximize", weight: 2, strict: false })];
+    const it = solve({ ...base, mage: FULL_MAGE, objectives });
+    let best = -Infinity;
+    let r = it.next();
+    for (; !r.done; r = it.next()) best = Math.max(best, r.value.best);
+    expect(r.value[0].score).toBeCloseTo(best, 6);
   });
 });
 

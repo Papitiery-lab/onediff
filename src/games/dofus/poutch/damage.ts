@@ -20,7 +20,7 @@ export type Attacker = {
   weaponPct: number;
   meleePct: number;
   rangedPct: number;
-  /** % of final damage, on everything. */
+  /** % on the final damage: spells, passives of Dofus and legendary items. */
   finalPct?: number;
   /** Pushback damage, and the level it also grows with. */
   pushDamage?: number;
