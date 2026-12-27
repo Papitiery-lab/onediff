@@ -1445,7 +1445,8 @@
     "dofusGallery": "Galerie de builds",
     "dofusGalleryDesc": "Des builds à reprendre",
     "dofusPoutch": "Le Poutch",
-    "dofusPoutchDesc": "Teste ton placement et tes sorts"
+    "dofusPoutchDesc": "Teste ton placement et tes sorts",
+    "dofusPatchesDesc": "Ce que chaque mise à jour change, par classe"
   },
   "Lol": {
     "hubSignIn": "Connecte-toi pour retrouver ton profil et tes parties.",
@@ -7452,6 +7453,50 @@
     "poutchTest": "Tester au Poutch",
     "exoTitle": "Exo de forgemagie",
     "exoHint": "Un seul exo PA, un seul PM et un seul PO comptent par personnage : si tu en choisis un ici, il quitte l'autre objet.",
-    "exoOwn": "L'objet a déjà ce bonus"
+    "exoOwn": "L'objet a déjà ce bonus",
+    "patchTitle": "Patchs Dofus",
+    "patchIntro": "Chaque mise à jour du jeu triée par classe : qui est renforcé, qui est affaibli, et les chiffres avant et après.",
+    "patchPick": "Version",
+    "patchSummary": "De la version {from} à la {to} : {buff, plural, =0 {aucune classe renforcée} one {# classe renforcée} other {# classes renforcées}}, {nerf, plural, =0 {aucune affaiblie} one {# affaiblie} other {# affaiblies}}, {mixed, plural, =0 {aucune ajustée} one {# ajustée} other {# ajustées}}.",
+    "patchSeen": "Relevé du {date}.",
+    "patchLegend": "▲ renforcé, ▼ affaibli, ● changement. 1DIFF compare les données du jeu avant et après la mise à jour ; les dégâts sont ceux du dernier niveau du sort. Un effet que ces données ne chiffrent pas peut manquer.",
+    "patchOthers": "Le reste de la mise à jour",
+    "patchCommon": "Sorts communs ({n})",
+    "patchItems": "Équipements ({n})",
+    "patchSets": "Panoplies ({n})",
+    "patchNew": "Nouveautés ({n})",
+    "patchGone": "Retirés du jeu ({n})",
+    "patchVerdict": {
+      "buff": "Renforcé",
+      "nerf": "Affaibli",
+      "mixed": "Ajusté",
+      "change": "Modifié"
+    },
+    "patchMark": {
+      "buff": "Renforcé",
+      "nerf": "Affaibli",
+      "change": "Changement"
+    },
+    "patchLine": {
+      "ap": "Coût en PA",
+      "rangeMin": "Portée minimale",
+      "rangeMax": "Portée maximale",
+      "crit": "Critique",
+      "perTurn": "Lancers par tour",
+      "perTarget": "Lancers par cible",
+      "cooldown": "Tours de relance",
+      "firstTurn": "Relance au début du combat",
+      "lineOn": "Se lance maintenant en ligne",
+      "lineOff": "Ne se lance plus seulement en ligne",
+      "losOn": "Demande maintenant une ligne de vue",
+      "losOff": "Ne demande plus de ligne de vue",
+      "damage": "Dégâts de base",
+      "critDamage": "Dégâts critiques",
+      "zone": "Zone modifiée",
+      "bonus": "Bonus modifié",
+      "text": "Description modifiée",
+      "level": "Niveau",
+      "condition": "Condition d'équipement modifiée"
+    }
   }
 }
