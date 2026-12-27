@@ -6941,9 +6941,11 @@
     "cta": "Me connecter"
   },
   "WowPatches": {
+    "devNote": "Note des développeurs :",
+    "notTranslated": "Une partie de ce jour n'est pas encore traduite par Blizzard : ces lignes restent en anglais.",
     "title": "Patchs WoW",
     "titleForever": "Patchs WoW Forever",
-    "intro": "Les notes officielles de Blizzard, triées par classe et par spécialisation : ce qui est renforcé, affaibli ou corrigé. Le texte des changements reste celui de Blizzard (en anglais) ; le classement ▲ ▼ ● ✓ est fait par 1DIFF et se vérifie dans les notes officielles.",
+    "intro": "Les notes officielles de Blizzard, triées par classe et par spécialisation : ce qui est renforcé, affaibli ou corrigé. Le texte des changements est celui de Blizzard, en français quand sa version française existe, en anglais sinon ; le classement ▲ ▼ ● ✓ est fait par 1DIFF et se vérifie dans les notes officielles.",
     "loading": "Lecture des notes de patch…",
     "down": "Les notes de patch ne sont pas disponibles pour l'instant. Reviens dans quelques minutes.",
     "post": "Publication",

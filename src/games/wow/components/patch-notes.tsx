@@ -64,28 +64,41 @@ const postLabel = (title: string, lang: Lang) => {
 
 const dateLabel = (iso: string, lang: Lang) => new Date(`${iso}T12:00:00Z`).toLocaleDateString(lang === "en" ? "en-GB" : "fr-FR", { day: "numeric", month: "long", year: "numeric" });
 
-async function Lines({ changes }: { changes: Change[] }) {
+async function Lines({ changes, lang }: { changes: Change[]; lang: Lang }) {
   const t = await getTranslations("WowPatches");
   const main = changes.filter((c) => c.effect !== "fix");
   const fixes = changes.filter((c) => c.effect === "fix");
-  const row = (c: Change, i: number) => (
-    <li key={i} className="flex gap-2 py-1 text-sm">
-      <span aria-hidden className={cn("w-3 shrink-0 text-center text-xs leading-5", MARK[c.effect])}>
-        {SYMBOL[c.effect]}
-      </span>
-      <span className="sr-only">{t(`effect.${c.effect}`)} :</span>
-      {/* Blizzard's own words, in English: the page says so above. */}
-      <span lang="en" className="min-w-0 break-words">
-        {c.context.length > 0 && <span className="font-medium">{c.context.join(" · ")} : </span>}
-        {c.text}
-        {c.notes.map((n, k) => (
-          <span key={k} className="mt-0.5 block text-xs text-muted-foreground">
-            {n}
-          </span>
-        ))}
-      </span>
-    </li>
-  );
+  const row = (c: Change, i: number) => {
+    // On the French page Blizzard's French wording when its French post has the line; English otherwise (the span says which).
+    const fr = lang === "fr" ? c.fr : undefined;
+    const text = fr?.text ?? c.text;
+    const notes = fr?.notes ?? c.notes;
+    const context = fr?.context ?? c.context;
+    if (c.dev) {
+      return (
+        <li key={i} lang={fr || lang === "en" ? lang : "en"} className="py-1 pl-5 text-xs text-muted-foreground">
+          {t("devNote")} {text}
+        </li>
+      );
+    }
+    return (
+      <li key={i} className="flex gap-2 py-1 text-sm">
+        <span aria-hidden className={cn("w-3 shrink-0 text-center text-xs leading-5", MARK[c.effect])}>
+          {SYMBOL[c.effect]}
+        </span>
+        <span className="sr-only">{t(`effect.${c.effect}`)} :</span>
+        <span lang={fr || lang === "en" ? lang : "en"} className="min-w-0 break-words">
+          {context.length > 0 && <span className="font-medium">{context.join(" · ")} : </span>}
+          {text}
+          {notes.map((n, k) => (
+            <span key={k} className="mt-0.5 block text-xs text-muted-foreground">
+              {n}
+            </span>
+          ))}
+        </span>
+      </li>
+    );
+  };
   return (
     <>
       <ul>{main.map(row)}</ul>
@@ -125,7 +138,7 @@ async function ClassCard({ c, lang }: { c: ClassChanges; lang: Lang }) {
                 t("allSpecs")
               )}
             </p>
-            <Lines changes={s.changes} />
+            <Lines changes={s.changes} lang={lang} />
           </div>
         ))}
       </div>
@@ -135,15 +148,18 @@ async function ClassCard({ c, lang }: { c: ClassChanges; lang: Lang }) {
 
 async function Day({ day, lang }: { day: DayChanges; lang: Lang }) {
   const t = await getTranslations("WowPatches");
+  const lines = [...day.general, ...day.classes.flatMap((c) => c.specs.flatMap((x) => x.changes))].filter((c) => !c.dev);
+  const untranslated = lines.filter((c) => !c.fr).length;
   return (
     <div className="space-y-4">
       <p className="text-sm text-muted-foreground">
         {t("summary", { buff: day.counts.buff, nerf: day.counts.nerf, fix: day.counts.fix })}
       </p>
+      {lang === "fr" && untranslated > 0 && <p className="text-xs text-muted-foreground">{t("notTranslated")}</p>}
       {day.general.length > 0 && (
         <section className="rounded-xl border border-border bg-card p-4">
           <h2 className="text-lg font-semibold">{t("allClasses")}</h2>
-          <Lines changes={day.general} />
+          <Lines changes={day.general} lang={lang} />
         </section>
       )}
       {day.classes.length > 0 ? (
@@ -161,9 +177,9 @@ async function Day({ day, lang }: { day: DayChanges; lang: Lang }) {
           {day.others.map((o, i) => (
             <details key={i} className="rounded-xl border border-border bg-card px-4 py-2">
               <summary className="cursor-pointer text-sm font-medium">
-                {sectionName(o.name, lang)} <span className="text-muted-foreground">({o.changes.length})</span>
+                {lang === "fr" && o.frName ? o.frName : sectionName(o.name, lang)} <span className="text-muted-foreground">({o.changes.length})</span>
               </summary>
-              <Lines changes={o.changes} />
+              <Lines changes={o.changes} lang={lang} />
             </details>
           ))}
         </section>
@@ -175,15 +191,20 @@ async function Day({ day, lang }: { day: DayChanges; lang: Lang }) {
 async function Notes({ game, path, searchParams }: { game: "retail" | "forever"; path: string; searchParams: Promise<{ patch?: string; jour?: string }> }) {
   const [{ patch, jour }, list, t, locale] = await Promise.all([searchParams, getPostList(game), getTranslations("WowPatches"), getLocale()]);
   const lang = (locale === "en" ? "en" : "fr") as Lang;
-  const posts = (await Promise.all(list.slice(0, 6).map(getPost))).filter((p): p is Post => !!p && p.days.length > 0);
+  const posts = (await Promise.all(list.slice(0, 10).map(getPost))).filter((p): p is Post => !!p && p.days.length > 0);
   if (posts.length === 0) return <p className="text-muted-foreground">{t("down")}</p>;
-  const post = posts.find((p) => String(p.id) === patch) ?? posts[0];
-  const days = post.days.map(groupDay);
-  const day = days.find((d) => (d.date ?? "all") === jour) ?? days[0];
+  const grouped = new Map(posts.map((p) => [p, p.days.map(groupDay)]));
+  const balance = (d: DayChanges) => d.counts.buff + d.counts.nerf > 0;
+  // The page opens on the newest day with buffs or nerfs, not on a day of plain fixes; a chosen post or day wins.
+  const asked = posts.find((p) => String(p.id) === patch);
+  const firstBalance = posts.map((p) => ({ p, d: (grouped.get(p) ?? []).find(balance) })).find((x) => x.d);
+  const post = asked ?? firstBalance?.p ?? posts[0];
+  const days = grouped.get(post) ?? [];
+  const day = days.find((d) => (d.date ?? "all") === jour) ?? days.find(balance) ?? days[0];
   const href = (p: Post, d?: DayChanges) => {
     const q = new URLSearchParams();
-    if (p !== posts[0]) q.set("patch", String(p.id));
-    if (d && d !== days[0] && p === post) q.set("jour", d.date ?? "all");
+    q.set("patch", String(p.id));
+    if (d) q.set("jour", d.date ?? "all");
     return q.size ? `${path}?${q}` : path;
   };
   return (
@@ -199,7 +220,7 @@ async function Notes({ game, path, searchParams }: { game: "retail" | "forever";
         <FilterLinks
           label={t("day")}
           current={day.date ?? "all"}
-          items={days.slice(0, 10).map((d) => ({ value: d.date ?? "all", label: d.date ? dateLabel(d.date, lang) : t("allDays"), href: href(post, d) }))}
+          items={days.slice(0, 12).map((d) => ({ value: d.date ?? "all", label: (d.date ? dateLabel(d.date, lang) : t("allDays")) + (balance(d) ? " ▲▼" : ""), href: href(post, d) }))}
         />
       )}
       <p className="text-xs text-muted-foreground">

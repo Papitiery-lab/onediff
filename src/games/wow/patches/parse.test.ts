@@ -49,3 +49,20 @@ describe("parseNewsList", () => {
     expect(l.map((p) => [p.id, p.game])).toEqual([[24315281, "forever"], [24315749, "retail"]]);
   });
 });
+
+describe("french and numbers", () => {
+  it("reads French dates", () => expect(parseDate("13 novembre 2026")).toBe("2026-11-13"));
+  it("reads (was X)", () => {
+    expect(classify("Visceral Strength now grants 10% Strength (was 12%).")).toBe("nerf");
+    expect(classify("Pillar of Frost now increases Strength by 20% (was 10%).")).toBe("buff");
+  });
+  it("a bigger refund of a cost is a buff", () => expect(classify("Illumination: Percentage of base mana cost refunded by this talent increased to 70% (was 50%).")).toBe("buff"));
+  it("puts the French wording on lines of the same shape", async () => {
+    const { mergeFrench } = await import("./parse");
+    const en = parsePost('<p><strong><span style="color: #daa520;">December 1, 2026</span></strong></p><p><strong>Classes</strong></p><ul><li><strong>Mage</strong><ul><li>Fireball damage increased by 5%.</li></ul></li></ul>');
+    const fr = parsePost('<p><strong><span style="color: #daa520;">1&#160;décembre&#160;2026</span></strong></p><p><strong>Classes</strong></p><ul><li><strong>Mage</strong><ul><li>Dégâts de Boule de feu augmentés de 5 %.</li></ul></li></ul>');
+    const merged = mergeFrench(en, fr);
+    expect(merged[0].sections[0].lines[0].fr?.text).toContain("Boule de feu");
+    expect(groupDay(merged[0]).classes[0].specs[0].changes[0].fr?.text).toContain("Boule de feu");
+  });
+});

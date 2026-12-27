@@ -6941,6 +6941,8 @@
     "cta": "Sign in"
   },
   "WowPatches": {
+    "devNote": "Developers' note:",
+    "notTranslated": "",
     "title": "WoW patches",
     "titleForever": "WoW Forever patches",
     "intro": "Blizzard's official notes, sorted by class and specialization: what is buffed, nerfed or fixed. The wording of each change is Blizzard's own; the ▲ ▼ ● ✓ sorting is done by 1DIFF and can be checked in the official notes.",

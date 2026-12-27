@@ -1,21 +1,39 @@
 import { CLASSES, CLASS_SPECS } from "@/games/wow/classes";
 import { classify, type Effect, type PatchDay, type PatchLine } from "./parse";
 
-export type Change = { text: string; notes: string[]; effect: Effect; /** Group headers between the class (or section) and the line: a spec, a talent tree, a boss. */ context: string[] };
+export type Change = {
+  text: string;
+  notes: string[];
+  effect: Effect;
+  /** Group headers between the class (or section) and the line: a spec, a talent tree, a boss. */
+  context: string[];
+  /** A developers' note among the changes: shown muted, never counted. */
+  dev?: boolean;
+  /** Blizzard's French wording of the same line (text, notes, and the headers after the class and spec). */
+  fr?: { text: string; notes: string[]; context: string[] };
+};
 export type SpecChanges = { spec: string | null; changes: Change[] };
 export type ClassChanges = { cls: string; specs: SpecChanges[]; verdict: "buff" | "nerf" | "mixed" | "change" | "fix" };
-export type OtherSection = { name: string; changes: Change[] };
+export type OtherSection = { name: string; frName?: string; changes: Change[] };
 export type DayChanges = { date: string | null; general: Change[]; classes: ClassChanges[]; others: OtherSection[]; counts: Record<Effect, number> };
 
 const CLASS_SECTION = /^(classes?|class (?:tuning|changes|balance)|class and specialization changes|class & specialization changes|class tuning)$/i;
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z]/g, "");
 const CLASS_BY_NORM = new Map(CLASSES.map((c) => [norm(c), c]));
 
-const toChange = (l: PatchLine, context: string[]): Change => ({ text: l.text, notes: l.notes, effect: classify(l.text), context });
+const toChange = (l: PatchLine, context: string[]): Change => ({
+  text: l.text,
+  notes: l.notes,
+  effect: l.dev ? "change" : classify(l.text),
+  context,
+  ...(l.dev ? { dev: true } : {}),
+  ...(l.fr ? { fr: { text: l.fr.text, notes: l.fr.notes, context: l.fr.path.slice(l.fr.path.length - context.length) } } : {}),
+});
 /** Outside the class changes a "reduced" or "increased" is about a monster or an item, not about player power: only fixes are told apart. */
-const toOther = (l: PatchLine): Change => ({ text: l.text, notes: l.notes, effect: classify(l.text) === "fix" ? "fix" : "change", context: l.path });
+const toOther = (l: PatchLine): Change => ({ ...toChange(l, l.path), effect: !l.dev && classify(l.text) === "fix" ? "fix" : "change" });
 
-function verdictOf(changes: Change[]): ClassChanges["verdict"] {
+function verdictOf(all: Change[]): ClassChanges["verdict"] {
+  const changes = all.filter((c) => !c.dev);
   const b = changes.filter((c) => c.effect === "buff").length;
   const n = changes.filter((c) => c.effect === "nerf").length;
   if (b && n) return "mixed";
@@ -44,13 +62,13 @@ export function groupDay(day: PatchDay): DayChanges {
       } else if (isClass) general.push(toChange(l, l.path));
       else rest.push(toOther(l));
     }
-    if (rest.length) others.push({ name: s.name, changes: rest });
+    if (rest.length) others.push({ name: s.name, frName: s.frName, changes: rest });
   }
   const classes: ClassChanges[] = CLASSES.filter((c) => byClass.has(c)).map((cls) => {
     const specs = [...(byClass.get(cls) ?? [])].sort(([a], [b]) => (a === null ? -1 : b === null ? 1 : (CLASS_SPECS[cls]?.indexOf(a) ?? 0) - (CLASS_SPECS[cls]?.indexOf(b) ?? 0))).map(([spec, changes]) => ({ spec, changes }));
     return { cls, specs, verdict: verdictOf(specs.flatMap((x) => x.changes)) };
   });
-  const all = [...general, ...classes.flatMap((c) => c.specs.flatMap((s) => s.changes))];
+  const all = [...general, ...classes.flatMap((c) => c.specs.flatMap((s) => s.changes))].filter((c) => !c.dev);
   const fixesElsewhere = others.flatMap((o) => o.changes).filter((c) => c.effect === "fix").length;
   const counts: Record<Effect, number> = { buff: 0, nerf: 0, fix: 0, change: 0 };
   for (const c of all) counts[c.effect]++;
