@@ -1,3 +1,5 @@
+import { DOFUS_ANKAMA_ART } from "@/core/site/features";
+
 /**
  * The colours a class wears by default in the game (DofusDB, "maleColors" / "femaleColors"): skin, hair, then four for the clothes.
  * They only tint the character we draw ourselves on the sheet.
@@ -28,3 +30,47 @@ export const LOOKS: Record<string, { m: Look; f?: Look }> = {
 /** Before a class is chosen: a plain adventurer. */
 export const NO_LOOK: Look = ["#e0a77c", "#6b4a35", "#8a8fa3", "#5d6178", "#b9bdcc", "#4c5063"];
 export const lookOf = (slug: string, sex: "m" | "f"): Look => (sex === "f" && LOOKS[slug]?.f) || LOOKS[slug]?.m || NO_LOOK;
+
+/**
+ * Ankama's own picture of a class, on Ankama's image server (the one its online encyclopedia uses): one file per class, the woman on the
+ * left half and the man on the right half. Loaded from there by the browser, never copied to 1DIFF.
+ */
+const ART_ID: Record<string, number> = { feca: 1, osamodas: 2, enutrof: 3, sram: 4, xelor: 5, ecaflip: 6, eniripsa: 7, iop: 8, cra: 9, sadida: 10, sacrieur: 11, pandawa: 12, roublard: 13, zobal: 14, steamer: 15, eliotrope: 16, huppermage: 17, ouginak: 18, forgelance: 20, bellaphone: 21 };
+const [ART_W, ART_H] = [345, 385];
+export function officialArt(slug: string, sex: "m" | "f") {
+  const id = ART_ID[slug];
+  if (!DOFUS_ANKAMA_ART || !id) return null;
+  return {
+    src: `https://static.ankama.com/dofus/ng/modules/mmorpg/encyclopedia/unity/breeds/assets/breeds/sprite${id}.png`,
+    width: ART_W, height: ART_H,
+    viewBox: `${sex === "f" ? 0 : ART_W / 2} 0 ${ART_W / 2} ${ART_H}`,
+  };
+}
+
+/**
+ * Where the hat and the shield sit on each of those pictures (every pose is different): forehead x, y, then shield hand x, y, for the
+ * woman and for the man. Measured by eye on the pictures, in their own pixels.
+ */
+type Hold = [headX: number, headY: number, handX: number, handY: number];
+export const ART_HOLDS: Record<string, { f: Hold; m: Hold }> = {
+  feca: { f: [72, 55, 115, 220], m: [98, 50, 139, 190] },
+  osamodas: { f: [72, 70, 105, 235], m: [94, 60, 132, 215] },
+  enutrof: { f: [68, 80, 105, 215], m: [97, 60, 132, 215] },
+  sram: { f: [80, 55, 110, 210], m: [90, 55, 137, 185] },
+  xelor: { f: [78, 90, 105, 220], m: [90, 85, 127, 215] },
+  ecaflip: { f: [75, 65, 112, 225], m: [102, 65, 139, 210] },
+  eniripsa: { f: [68, 105, 102, 250], m: [92, 100, 132, 235] },
+  iop: { f: [68, 85, 112, 235], m: [97, 70, 132, 220] },
+  cra: { f: [72, 75, 110, 240], m: [95, 60, 132, 220] },
+  sadida: { f: [75, 70, 115, 210], m: [95, 60, 137, 210] },
+  sacrieur: { f: [74, 58, 112, 225], m: [97, 55, 139, 210] },
+  pandawa: { f: [75, 65, 112, 225], m: [105, 55, 137, 205] },
+  roublard: { f: [82, 65, 115, 220], m: [97, 60, 137, 190] },
+  zobal: { f: [80, 65, 110, 220], m: [102, 60, 137, 205] },
+  steamer: { f: [75, 65, 115, 220], m: [97, 50, 137, 205] },
+  eliotrope: { f: [80, 65, 105, 230], m: [97, 60, 132, 215] },
+  huppermage: { f: [82, 70, 120, 220], m: [99, 60, 132, 210] },
+  ouginak: { f: [80, 55, 112, 230], m: [95, 45, 137, 220] },
+  forgelance: { f: [78, 80, 110, 240], m: [102, 70, 137, 210] },
+  bellaphone: { f: [78, 65, 108, 220], m: [99, 60, 137, 205] },
+};

@@ -7497,6 +7497,7 @@
       "text": "Description changed",
       "level": "Level",
       "condition": "Equip condition changed"
-    }
+    },
+    "artCredit": "Character © Ankama. Unofficial site, not affiliated with Ankama."
   }
 }
