@@ -15,15 +15,12 @@ export type Attacker = {
   damage: number;
   elementDamage: PerElement;
   critDamage: number;
-  /** % bonuses: on spells, on weapon hits, and by distance to the target. */
+  /** % bonuses: on spells, and by distance to the target. */
   spellPct: number;
-  weaponPct: number;
   meleePct: number;
   rangedPct: number;
 };
 export type Target = { resistPct: PerElement; resistFlat: PerElement };
-/** How the hit is given: beside the target, critical, with the weapon instead of a spell. */
-export type HitWith = { melee?: boolean; crit?: boolean; weapon?: boolean; /** Cells between the aimed cell and the target. */ away?: number };
 export type Range3 = { min: number; avg: number; max: number };
 
 const FOUR: Element[] = ["earth", "fire", "water", "air"];
@@ -37,19 +34,18 @@ export const elementOf = (el: Hit["el"], chars: PerElement): Element => {
 };
 
 /** base × (100 + characteristic + power) / 100, + flat damage, × % bonuses, then target resistances. */
-export function hit(base: number, el: Element, a: Attacker, t: Target, o: HitWith = {}): number {
+export function hit(base: number, el: Element, a: Attacker, t: Target, o: { melee?: boolean; crit?: boolean } = {}): number {
   const raw = (base * (100 + a.chars[el] + a.power)) / 100 + a.damage + a.elementDamage[el] + (o.crit ? a.critDamage : 0);
-  const boosted = raw * (1 + (o.weapon ? a.weaponPct : a.spellPct) / 100) * (1 + (o.melee ? a.meleePct : a.rangedPct) / 100);
+  const boosted = raw * (1 + a.spellPct / 100) * (1 + (o.melee ? a.meleePct : a.rangedPct) / 100);
   return Math.max(0, Math.floor(boosted * (1 - Math.min(t.resistPct[el], 50) / 100) - t.resistFlat[el]));
 }
 
 /** What a spell deals: its lines added up, or for a random spell from the weakest line to the strongest. */
-export function spellHit(hits: Hit[], random: boolean, a: Attacker, t: Target, o: HitWith = {}): Range3 | null {
+export function spellHit(hits: Hit[], random: boolean, a: Attacker, t: Target, o: { melee?: boolean; crit?: boolean } = {}): Range3 | null {
   if (!hits.length) return null;
   const lines = hits.map((h) => {
     const el = elementOf(h.el, a.chars);
-    const kept = (10 - Math.min(o.away ?? 0, h.steps ?? 0)) / 10;
-    return [Math.floor(hit(h.min, el, a, t, o) * kept), Math.floor(hit(h.max, el, a, t, o) * kept)];
+    return [hit(h.min, el, a, t, o), hit(h.max, el, a, t, o)];
   });
   const min = random ? Math.min(...lines.map((l) => l[0])) : lines.reduce((n, l) => n + l[0], 0);
   const max = random ? Math.max(...lines.map((l) => l[1])) : lines.reduce((n, l) => n + l[1], 0);

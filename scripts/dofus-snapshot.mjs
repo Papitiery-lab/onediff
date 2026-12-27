@@ -3,7 +3,6 @@
 // Then node scripts/dofus-cape-tints.mjs for the colours of the new capes.
 // Both are unofficial extractions of Ankama's game data: see the project note "dofus-pvp-etude" before opening the pages to the public.
 import { writeFileSync, mkdirSync } from "node:fs";
-import { weaponRules } from "./dofus-weapon-rules.mjs";
 import { decode, settle, sureBuffs, verdict, DMG, SCALING, LAUNCH } from "./dofus-spell-decode.mjs";
 
 const OUT = new URL("../src/games/dofus/data/", import.meta.url);
@@ -77,10 +76,7 @@ for (let k = 0; k < items.length; k += 50) {
   const page = await get(`https://api.beta.dofusdb.fr/items?%24limit=50&${items.slice(k, k + 50).map((i) => `id%5B%24in%5D%5B%5D=${i.i}`).join("&")}`);
   for (const d of page.data) {
     const known = d.isSaleable || d.hasRecipe || [d.dropMonsterIds, d.dropTemporisMonsterIds, d.questsThatReward, d.achievementsThatReward].some((l) => l?.length);
-    const mine = items.find((i) => i.i === d.id);
-    if (!known) mine.u = 1;
-    // How a weapon aims: in a line, in diagonal, and the zone of its type ("T1,10,1" -> "T1"; "P", one cell, is left out).
-    if (mine.w) weaponRules(mine.w, d);
+    if (!known) items.find((i) => i.i === d.id).u = 1;
     // Effect 1175: the item gives its wearer a passive spell (the Dofus, the legendary items).
     const passive = (d.possibleEffects ?? []).find((x) => x.effectId === 1175);
     if (passive) passiveOf.set(d.id, passive.diceNum);

@@ -1,7 +1,6 @@
 import spellsData from "../data/spells.json";
 import commonData from "../data/common-spells.json";
 import { damageOf, type Buff, type Hit } from "../spell-damage";
-import { itemIcon, type Effect, type Item } from "../model";
 import type { RangeRule } from "./grid";
 
 type Raw = { i: number; c: number; v?: number; n: string; e: string; d: [string, string]; img: string; ap: number; r: [number, number]; cr: number; pt: number; cd: number; line: boolean; los: boolean; lvl: number };
@@ -35,8 +34,6 @@ export type SimSpell = {
   swap: boolean;
   common: boolean;
   status: SimStatus;
-  /** The weapon of the build, used like a spell. `others` = its effects that are not counted. */
-  weapon?: { others: Effect[] };
 };
 
 /** Spells known to swap places with an enemy target (the data does not carry the effect in a form we read). */
@@ -79,31 +76,6 @@ const build = (s: Raw, common: boolean): SimSpell => {
 export function spellsOf(classId: number): SimSpell[] {
   const own = (spellsData as unknown as Raw[]).filter((s) => s.c === classId).map((s) => build(s, false));
   return [...own, ...(commonData as unknown as Raw[]).map((s) => build(s, true))];
-}
-
-/** Damage and steal lines written on weapons, by effect id. */
-const WEAPON_HIT: Record<number, [Hit["kind"], Hit["el"]]> = {
-  195: ["damage", "n"], 194: ["damage", "e"], 198: ["damage", "f"], 214: ["damage", "w"], 189: ["damage", "a"], 248: ["damage", "b"],
-  223: ["steal", "n"], 221: ["steal", "e"], 193: ["steal", "f"], 203: ["steal", "w"], 224: ["steal", "a"], 257: ["steal", "b"],
-};
-/** What a weapon also does when it hits: heals, AP or MP taken, moves, a spell. Shown, not counted. */
-const WEAPON_OTHER = new Set([261, 278, 179, 238, 233, 225, 255, 258, 163, 145]);
-
-/** The weapon of a build as an attack of the Poutch: its own damage, cost, range, critical and zone. A critical hit adds the weapon's bonus to each line. */
-export function weaponOf(it: Item | undefined): SimSpell | null {
-  if (!it?.w) return null;
-  const { ap, r, c, cb, m, l, d, z, s } = it.w;
-  const zone = { shape: (z ?? "P").charCodeAt(0), p1: Number(z?.slice(1) || 0), p2: 0, ...(s ? { steps: s } : {}) };
-  const hits: Hit[] = it.f.flatMap(([id, min, max]) => (WEAPON_HIT[id] ? [{ kind: WEAPON_HIT[id][0], el: WEAPON_HIT[id][1], min, max: Math.max(min, max), ...zone }] : []));
-  return {
-    id: -it.i, name: [it.n, it.e], text: ["", ""], img: itemIcon(it.ic), level: it.l, ap,
-    range: { min: r[0], max: r[1], line: !!l, sight: true, diagonal: !!d }, rangeBoost: false,
-    critChance: c, perTurn: m > 0 ? m : null, perTarget: null, cooldown: 0, firstTurn: 0,
-    hits, crit: c > 0 ? hits.map((h) => ({ ...h, min: h.min + cb, max: h.max + cb })) : [],
-    buffs: [], maxStack: null, unsureBuffs: false, swap: false, common: false,
-    status: hits.length ? "simulated" : "no",
-    weapon: { others: it.f.filter((e) => WEAPON_OTHER.has(e[0])) },
-  };
 }
 
 export const isUsable = (s: SimSpell) => s.status !== "no";
