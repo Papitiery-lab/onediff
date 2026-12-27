@@ -4,7 +4,7 @@
 // Both are unofficial extractions of Ankama's game data: see the project note "dofus-pvp-etude" before opening the pages to the public.
 import { writeFileSync, mkdirSync } from "node:fs";
 import { weaponRules } from "./dofus-weapon-rules.mjs";
-import { decode, dependsOn, moves, READ, settle, sureBuffs, verdict, DMG, SCALING, LAUNCH } from "./dofus-spell-decode.mjs";
+import { decode, dependsOn, moves, READ, settle, sureBuffs, trap, verdict, DMG, SCALING, LAUNCH } from "./dofus-spell-decode.mjs";
 
 const OUT = new URL("../src/games/dofus/data/", import.meta.url);
 const API = "https://api.dofusdu.de/dofus3/v1";
@@ -198,6 +198,7 @@ for (const x of spells) {
   const unsure = read.some((r) => sureBuffs(r.buffs, text, x.n) === null);
   const known = read.map((r) => (unsure ? [] : sureBuffs(r.buffs, text, x.n)));
   const mv = moves(top.effects, x.n);
+  const tr = trap(top.effects, (i) => ranksOf.get(i));
   // Trailing zeros say nothing (bonus on the caster, at once, for every spell).
   const short = (b) => { const r = [...b]; while (r.length > 4 && !r.at(-1)) r.pop(); return r; };
   const shown = s !== "x" && s !== "u";
@@ -207,7 +208,7 @@ for (const x of spells) {
     ...(top.rangeCanBeBoosted ? { rb: 1 } : {}), ...(top.needFreeCell ? { fc: 1 } : {}),
     ...(top.maxCastPerTarget > 0 ? { pg: top.maxCastPerTarget } : {}), ...(top.maxStack > 0 ? { ms: top.maxStack } : {}), ...(top.initialCooldown > 0 ? { ic: top.initialCooldown } : {}),
     // [rank, AP, hits (or the random alternatives when s = "r"), the same on a critical hit, bonuses on the caster]
-    ...(mv.moves.length ? { mv: mv.moves } : {}), ...(mv.other ? { mx: 1 } : {}),
+    ...(mv.moves.length ? { mv: mv.moves } : {}), ...(mv.other ? { mx: 1 } : {}), ...(tr ? { tr } : {}),
     r: read.map((r, i) => [r.g, r.ap, shown ? (s === "r" ? r.random : r.hits) : [], shown ? (s === "r" ? r.c.random : r.c.hits) : [], known[i].map(short)]),
   };
 }

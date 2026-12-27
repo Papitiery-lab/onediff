@@ -23,6 +23,29 @@ const diamond = (c: Cell, s = 1) => {
 };
 const FILL: Record<Tint, string> = { range: "rgba(59,130,246,.42)", blocked: "rgba(59,130,246,.13)", zone: "rgba(239,68,68,.62)", walk: "rgba(34,197,94,.34)" };
 
+/** A trap on the board. `n`: its rank, 0 for the one being aimed. */
+export type TrapMark = { n: number; at: Cell; cells: Cell[]; color: string; label: string };
+
+/** A laid trap, drawn by 1DIFF: open jaws lying on the ground, with the order they were laid in. */
+function TrapMarks({ trap }: { trap: TrapMark }) {
+  const { x, y } = px(trap.at);
+  return (
+    <g role={trap.n ? "img" : undefined} aria-label={trap.n ? `${trap.n}. ${trap.label}` : undefined} opacity={trap.n ? 1 : 0.75}>
+      {trap.cells.map((c) => <polygon key={key(c)} points={diamond(c, 0.9)} fill={trap.color} fillOpacity={0.3} stroke={trap.color} strokeWidth={1.8} strokeDasharray={trap.n ? undefined : "4 3"} />)}
+      <g transform={`translate(${x} ${y})`} strokeLinejoin="round">
+        <ellipse rx={14} ry={7} fill="#1d1420" stroke={trap.color} strokeWidth={2} />
+        <path d="M-12 -3L-9 1.5L-6.5 -5L-3 0L0 -6.5L3 0L6.5 -5L9 1.5L12 -3M-12 3L-9 -0.5L-6.5 5L-3 1L0 6.5L3 1L6.5 5L9 -0.5L12 3" fill="none" stroke="#f1ece0" strokeWidth={1.5} />
+        {trap.n > 0 && (
+          <g transform="translate(13 -5)">
+            <circle r={7} fill={trap.color} stroke="#fff" strokeWidth={1.4} />
+            <text y={3.6} textAnchor="middle" fontSize={10} fontWeight={800} fill="#fff">{trap.n}</text>
+          </g>
+        )}
+      </g>
+    </g>
+  );
+}
+
 /** The training dummy, drawn by 1DIFF: a stuffed sack on a post. */
 function Dummy({ x, y, hurt }: { x: number; y: number; hurt: number | null }) {
   return (
@@ -44,7 +67,7 @@ function Dummy({ x, y, hurt }: { x: number; y: number; hurt: number | null }) {
 }
 
 /** The board: field, colours of the cells, walls, the character in its gear, the dummy, and the last hit. */
-export function PoutchBoard({ me, dummy, walls, tint, onCell, onAim, aim, onDummy, carried, land, forecast, cls, sex, icons, fx, labels }: {
+export function PoutchBoard({ me, dummy, walls, tint, onCell, onAim, aim, onDummy, carried, land, forecast, traps, cls, sex, icons, fx, labels }: {
   me: Cell; dummy: Cell; walls: ReadonlySet<string>; tint: (c: Cell) => Tint | null; onCell: (c: Cell) => void;
   /** The cell under the finger or the mouse, null when it leaves. */
   onAim: (c: Cell | null) => void; aim: Cell | null;
@@ -56,6 +79,7 @@ export function PoutchBoard({ me, dummy, walls, tint, onCell, onAim, aim, onDumm
   land: { me: Cell | null; dummy: Cell | null } | null;
   /** What the chosen spell would deal from here, written under the dummy. */
   forecast: string | null;
+  traps: TrapMark[];
   cls: string; sex: "m" | "f"; icons: Partial<Record<SlotId, string>>; fx: Fx | null; labels: { board: string; me: string };
 }) {
   const clip = useId();
@@ -96,6 +120,7 @@ export function PoutchBoard({ me, dummy, walls, tint, onCell, onAim, aim, onDumm
           <polygon key={k} points={diamond(c)} fill={on ? FILL[on] : (c.x + 100) % 2 ? "var(--poutch-a)" : "var(--poutch-b)"} stroke="var(--poutch-line)" strokeWidth={0.7} />
         );
       })}
+      <g pointerEvents="none">{traps.map((l) => <TrapMarks key={l.n} trap={l} />)}</g>
       <polygon points={diamond(me, 0.86)} fill="none" stroke="#22c55e" strokeWidth={2} pointerEvents="none" />
       <polygon points={diamond(dummy, 0.86)} fill="none" stroke="#ef4444" strokeWidth={2} pointerEvents="none" />
       {aim && <polygon points={diamond(aim, 0.94)} fill="rgba(255,255,255,.28)" stroke="#fff" strokeWidth={2.4} pointerEvents="none" />}

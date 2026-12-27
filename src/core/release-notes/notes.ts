@@ -20,6 +20,29 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 export const NOTES: ReleaseNote[] = [
   {
     date: "2026-12-27",
+    title: b("Dofus : pose tes pièges au Poutch", "Dofus: lay your traps in the Poutch"),
+    summary: b(
+      "Construis un réseau de pièges, pousse le Poutch dedans et regarde la chaîne se déclencher.",
+      "Build a network of traps, push the Poutch into it and watch the chain go off.",
+    ),
+    groups: [
+      {
+        title: b("Dofus", "Dofus"),
+        items: [
+          b(
+            "Les pièges sont numérotés dans l'ordre de pose. Le total de la chaîne et la case d'arrivée s'affichent avant de lancer.",
+            "Traps are numbered in the order you lay them. The total of the chain and the landing cell show before you cast.",
+          ),
+          b(
+            "Le journal détaille chaque piège déclenché : dégâts, déplacement, PM retirés. La Puissance et les Dommages Pièges du stuff comptent.",
+            "The combat log details every trap set off: damage, moves, MP taken. Trap Power and Trap Damage from your gear count.",
+          ),
+        ],
+      },
+    ],
+  },
+  {
+    date: "2026-12-27",
     title: b("Dofus : le Poutch bouge", "Dofus: the Poutch moves"),
     summary: b(
       "Pousse, attire, échange de place, saute ou porte le Poutch, et lance tes boosts avant de frapper.",

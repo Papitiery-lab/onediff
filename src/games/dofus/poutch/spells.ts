@@ -1,13 +1,13 @@
 import spellsData from "../data/spells.json";
 import commonData from "../data/common-spells.json";
-import { damageOf, type Buff, type Hit, type Move } from "../spell-damage";
+import { damageOf, type Buff, type Hit, type Move, type TrapKind } from "../spell-damage";
 import { itemIcon, type Effect, type Item } from "../model";
 import type { RangeRule } from "./grid";
 
 type Raw = { i: number; c: number; v?: number; n: string; e: string; d: [string, string]; img: string; ap: number; r: [number, number]; cr: number; pt: number; cd: number; line: boolean; los: boolean; lvl: number };
 
-/** simulated: all its damage. partial: its direct hit, more under a condition. random: one line of several. bonus: no damage, a bonus we know. move: only a movement. no: nothing we can state. */
-export type SimStatus = "simulated" | "partial" | "random" | "bonus" | "move" | "no";
+/** simulated: all its damage. partial: its direct hit, more under a condition. random: one line of several. bonus: no damage, a bonus we know. move: only a movement. trap: lays a trap. no: nothing we can state. */
+export type SimStatus = "simulated" | "partial" | "random" | "bonus" | "move" | "trap" | "no";
 export type SimSpell = {
   id: number;
   name: [string, string];
@@ -38,6 +38,8 @@ export type SimSpell = {
   otherMoves: boolean;
   /** The spell deals damage our data cannot state. */
   hiddenDamage: boolean;
+  /** The trap it lays. */
+  trap: TrapKind | null;
   common: boolean;
   status: SimStatus;
   /** The weapon of the build, used like a spell. `others` = its effects that are not counted. */
@@ -52,7 +54,7 @@ const build = (s: Raw, common: boolean): SimSpell => {
   // A bonus for an ally in the aimed cell alone cannot reach the caster when the spell is not cast on oneself.
   const buffs = (top?.buffs ?? []).filter((b) => b.on !== "ally" || s.r[0] === 0 || b.zone?.shape !== 80);
   const moves = d?.moves ?? [];
-  const status: SimStatus = hits.length ? (d?.status === "ok" ? "simulated" : (d?.status as "partial" | "random")) : buffs.length ? "bonus" : moves.length ? "move" : "no";
+  const status: SimStatus = hits.length ? (d?.status === "ok" ? "simulated" : (d?.status as "partial" | "random")) : buffs.length ? "bonus" : moves.length ? "move" : d?.trap ? "trap" : "no";
   return {
     id: s.i,
     name: [s.n, s.e],
@@ -76,7 +78,8 @@ const build = (s: Raw, common: boolean): SimSpell => {
     ...(s.v != null ? { variantOf: s.v } : {}),
     moves,
     otherMoves: !!d?.otherMoves,
-    hiddenDamage: d?.status === "undecoded",
+    hiddenDamage: d?.status === "undecoded" && !d.trap,
+    trap: d?.trap ?? null,
     common,
     status,
   };
@@ -107,7 +110,7 @@ export function weaponOf(it: Item | undefined): SimSpell | null {
     range: { min: r[0], max: r[1], line: !!l, sight: true, diagonal: !!d }, rangeBoost: false,
     critChance: c, perTurn: m > 0 ? m : null, perTarget: null, cooldown: 0, firstTurn: 0,
     hits, crit: c > 0 ? hits.map((h) => ({ ...h, min: h.min + cb, max: h.max + cb })) : [],
-    buffs: [], maxStack: null, once: false, unsureBuffs: false, moves: [], otherMoves: false, hiddenDamage: false, common: false,
+    buffs: [], maxStack: null, once: false, unsureBuffs: false, moves: [], otherMoves: false, hiddenDamage: false, trap: null, common: false,
     status: hits.length ? "simulated" : "no",
     weapon: { others: it.f.filter((e) => WEAPON_OTHER.has(e[0])) },
   };
@@ -116,8 +119,8 @@ export function weaponOf(it: Item | undefined): SimSpell | null {
 /** A bonus only for the caster's side: the spell is then cast on oneself. */
 export const forSelf = (s: SimSpell) => s.range.max === 0 || (s.range.min === 0 && !s.hits.length && !s.moves.length && s.buffs.length > 0 && s.buffs.every((b) => b.on === "ally"));
 /** Families of the spell list: an attack that also moves is in both. */
-export type Family = "hit" | "bonus" | "move";
-export const familiesOf = (s: SimSpell): Family[] => [...(s.hits.length ? ["hit" as const] : []), ...(s.buffs.length ? ["bonus" as const] : []), ...(s.moves.length ? ["move" as const] : [])];
+export type Family = "hit" | "bonus" | "move" | "trap";
+export const familiesOf = (s: SimSpell): Family[] => [...(s.hits.length ? ["hit" as const] : []), ...(s.buffs.length ? ["bonus" as const] : []), ...(s.moves.length ? ["move" as const] : []), ...(s.trap ? ["trap" as const] : [])];
 
 export const isUsable = (s: SimSpell) => s.status !== "no";
 

@@ -19,6 +19,14 @@ export type Buff = {
 export type MoveKind = "push" | "slide" | "pull" | "advance" | "recoil" | "jump" | "swap" | "mirror" | "mirrorTarget" | "mirrorCenter" | "back" | "pushTo" | "carry" | "throw";
 /** One movement of a spell. `enemy`, `caster`: who it moves; `fromCaster`: away from (or to) the caster even when the zone has a centre; `before`: it happens before the damage. */
 export type Move = Zone & { kind: MoveKind; cells: number; enemy: boolean; caster: "" | "zone" | "always"; fromCaster: boolean; before: boolean; when: "" | "near" | "far" };
+/** One effect of a trap, in the order of the game. `life`: only when the target is under half its life, or not. `lose`, `times`: % lost per cell from the centre, at most this many times. */
+export type TrapEffect =
+  | { do: "hit"; hit: Hit; lose: number; times: number; life: "" | "over" | "under" }
+  | { do: "move"; move: Move }
+  | { do: "mp"; n: number; turns: number; zone: Zone }
+  | { do: "taken"; n: number; turns: number; zone: Zone };
+/** What a trap does. `zone`: the cells that set it off. `other`: it also does something we do not play. */
+export type TrapKind = { zone: Zone; effects: TrapEffect[]; other: boolean };
 export type RankDamage = { rank: number; ap: number; hits: Hit[]; crit: Hit[]; buffs: Buff[] };
 /**
  * ok: every damage line read. partial: the numbers are right, but the spell can deal more under a condition.
@@ -38,12 +46,14 @@ export type SpellDamage = {
   moves: Move[];
   /** Can also move something in a way we do not play: a state, a later turn, a summon, at random. */
   otherMoves: boolean;
+  trap: TrapKind | null;
 };
 
 type Row = ["d" | "s", HitElement, number, number, number, number, number];
 type BuffRow = [BuffStat, number, number, number, number?, number?, (0 | 1 | 2)?, number?, number?, number?];
 type MoveRow = [MoveKind, number, number, number, number, 0 | 1, Move["caster"], 0 | 1, 0 | 1, Move["when"]];
-type Entry = { s: "ok" | "p" | "r" | "x" | "u"; bu?: 1; rb?: 1; fc?: 1; pg?: number; ms?: number; ic?: number; mv?: MoveRow[]; mx?: 1; r: [number, number, Row[], Row[], BuffRow[]][] };
+type TrapRow = ["h", ...Row, number, number, 0 | 1 | 2] | ["m", ...MoveRow] | ["p" | "t", number, number, number, number, number];
+type Entry = { s: "ok" | "p" | "r" | "x" | "u"; bu?: 1; rb?: 1; fc?: 1; pg?: number; ms?: number; ic?: number; mv?: MoveRow[]; mx?: 1; tr?: [number, number, number, TrapRow[], 0 | 1]; r: [number, number, Row[], Row[], BuffRow[]][] };
 const STATUS = { ok: "ok", p: "partial", r: "random", x: "undecoded", u: "none" } as const;
 const DATA = raw as unknown as Record<string, Entry>;
 const hit = (r: Row): Hit => ({ kind: r[0] === "s" ? "steal" : "damage", el: r[1], min: r[2], max: r[3], shape: r[4], p1: r[5], p2: r[6] });
@@ -52,6 +62,11 @@ const buff = ([stat, min, max, duration, delay = 0, spell = 0, who = 0, shape = 
   stat, min, max, duration, delay, on: who === 1 ? "target" : who === 2 ? "ally" : "self", ...(spell ? { spell } : {}), ...(who ? { zone: { shape, p1, p2 } } : {}),
 });
 const move = ([kind, cells, shape, p1, p2, enemy, caster, from, before, when]: MoveRow): Move => ({ kind, cells, shape, p1, p2, enemy: !!enemy, caster, fromCaster: !!from, before: !!before, when });
+const trapEffect = (r: TrapRow): TrapEffect => {
+  if (r[0] === "h") return { do: "hit", hit: hit(r.slice(1, 8) as Row), lose: r[8], times: r[9], life: (["", "over", "under"] as const)[r[10]] };
+  if (r[0] === "m") return { do: "move", move: move(r.slice(1) as MoveRow) };
+  return { do: r[0] === "p" ? "mp" : "taken", n: r[1], turns: r[2], zone: { shape: r[3], p1: r[4], p2: r[5] } };
+};
 
 export function damageOf(spellId: number): SpellDamage | null {
   const d = DATA[String(spellId)];
@@ -66,6 +81,7 @@ export function damageOf(spellId: number): SpellDamage | null {
     unsureBuffs: !!d.bu,
     moves: (d.mv ?? []).map(move),
     otherMoves: !!d.mx,
+    trap: d.tr ? { zone: { shape: d.tr[0], p1: d.tr[1], p2: d.tr[2] }, effects: d.tr[3].map(trapEffect), other: !!d.tr[4] } : null,
     ranks: d.r.map(([rank, ap, h, c, b]) => ({ rank, ap, hits: h.map(hit), crit: c.map(hit), buffs: b.map(buff) })),
   };
 }

@@ -51,6 +51,10 @@ export const NO_MOVE = {
 const WHEN = { "Flèche Assaillante": { 5: "near", 1042: "far" }, "Comète": { 1041: "near", 4: "far" } };
 
 const id = (e) => e.actionId ?? e.effectId;
+/** "Lays a trap" (diceNum = the spell it sets off, diceSide = its rank), "takes MP" (no dodge), and the counter of traps set off, which every trap feeds. */
+const LAY = 400;
+const TAKE_MP = 1080;
+const COUNTER = 12968;
 const tokens = (e) => (e.targetMask ?? "").split(",").map((t) => t.trim()).filter(Boolean);
 // Tokens that only say WHO is hit (side, kind of fighter, a given summon). Any other token is a condition: a state, a counter, a position...
 const WHO = /^(?:[aAgGcCjJmMlLkKiIsSdDhH]|[Ff]\d+)$/;
@@ -108,6 +112,34 @@ export function moves(effects, name = "") {
     out.push([kind, e.diceNum, e.zoneDescr?.shape ?? 80, e.zoneDescr?.param1 ?? 0, e.zoneDescr?.param2 ?? 0, enemy ? 1 : 0, caster, e.diceSide === 1 ? 1 : 0, first >= 0 && i < first ? 1 : 0, WHEN[name]?.[id(e)] ?? ""]);
   });
   return { moves: out, other };
+}
+
+/** Life conditions of a line: V50 = the target is under 50 % of its life, v50 = it is not. */
+const LIFE = { v50: 1, V50: 2 };
+/**
+ * What a trap does once set off, in the order of the game: [zone that sets it off: shape, p1, p2, effects, 1 = it also does something we do not play] or null.
+ * Effects: ["h", kind, element, min, max, shape, p1, p2, % lost per cell from the centre, times at most, life condition], ["m", ...a movement as above],
+ * ["p", MP taken, turns, shape, p1, p2], ["t", % more damage taken, turns, shape, p1, p2].
+ * @param ranks (spellId) => its raw ranks
+ */
+export function trap(effects, ranks) {
+  const lays = (effects ?? []).filter((e) => id(e) === LAY);
+  if (lays.length !== 1) return null;
+  const sub = (ranks(lays[0].diceNum) ?? []).find((l) => l.grade === lays[0].diceSide);
+  const out = [];
+  let other = false;
+  for (const e of sub?.effects ?? []) {
+    const a = id(e);
+    const zone = zoneOf(e);
+    const life = tokens(e).find((t) => LIFE[t]);
+    const sure = immediate(e) && !e.random && has(e, /^A$/) && tokens(e).every((t) => /^[aA]$/.test(t) || LIFE[t]);
+    if (DMG[a] && sure) out.push(["h", ...row(e), e.zoneDescr?.damageDecreaseStepPercent ?? 0, e.zoneDescr?.maxDamageDecreaseApplyCount ?? 0, life ? LIFE[life] : 0]);
+    else if (MOVE[a] && sure && !life) out.push(["m", MOVE[a], e.diceNum, ...zone, 1, has(e, /^a$/) ? "zone" : "", 0, 0, ""]);
+    else if (a === TAKE_MP && sure) out.push(["p", e.diceNum, e.duration ?? 0, ...zone]);
+    else if (a === TAKEN && has(e, /^A$/) && fresh(e) && !e.delay && e.diceNum > 100 && /^D(BE)?$/.test(e.triggers ?? "")) out.push(["t", e.diceNum - 100, e.duration ?? 0, ...zone]);
+    else if (!(LAUNCH.has(a) && e.diceNum === COUNTER)) other = true;
+  }
+  return out.length ? [...zoneOf(lays[0]), out, other ? 1 : 0] : null;
 }
 
 /**

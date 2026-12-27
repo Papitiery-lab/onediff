@@ -1,4 +1,5 @@
 import type { Hit } from "../spell-damage";
+import type { Sprung } from "./moves";
 
 /**
  * Damage module of the Poutch. Kept apart on purpose: the formula below is PROVISIONAL
@@ -25,6 +26,9 @@ export type Attacker = {
   /** Pushback damage, and the level it also grows with. */
   pushDamage?: number;
   level?: number;
+  /** Bonuses for traps only: power, and flat damage. */
+  trapPower?: number;
+  trapDamage?: number;
 };
 export type Target = { resistPct: PerElement; resistFlat: PerElement; /** Pushback resistance. */ resistPush?: number; /** % more damage taken, from the bonuses cast on it. */ taken?: number };
 /** How the hit is given: beside the target, critical, with the weapon instead of a spell. */
@@ -67,4 +71,32 @@ export function spellHit(hits: Hit[], random: boolean, a: Attacker, t: Target, o
   const min = random ? Math.min(...lines.map((l) => l[0])) : lines.reduce((n, l) => n + l[0], 0);
   const max = random ? Math.max(...lines.map((l) => l[1])) : lines.reduce((n, l) => n + l[1], 0);
   return { min, max, avg: Math.round((min + max) / 2) };
+}
+
+/** What one trap deals, and the push it ends with. `before`: the target's weakness and life when it went off, to play the same hit again. */
+export type TrapHit = { range: Range3 | null; push: number; before: { taken: number; left: number } };
+/**
+ * What a chain of traps deals, one after the other: a trap that makes the target weaker counts for the next ones, and so does the life already lost.
+ * `life`: share of its life the target has left before the chain, and its full life.
+ */
+export function trapHits(chain: Pick<Sprung, "hits" | "melee" | "away" | "crash" | "taken">[], a: Attacker, t: Target, life: { left: number; full: number }): TrapHit[] {
+  const by: Attacker = { ...a, power: a.power + (a.trapPower ?? 0), damage: a.damage + (a.trapDamage ?? 0) };
+  let left = life.left;
+  let taken = t.taken ?? 0;
+  return chain.map((s) => {
+    const on = { ...t, taken };
+    const before = { taken, left };
+    const under = left < life.full / 2;
+    const lines = s.hits.filter((h) => !h.life || (h.life === "under") === under).map((h) => {
+      const kept = 1 - (h.lose * Math.min(s.away, h.times)) / 100;
+      const el = elementOf(h.hit.el, by.chars);
+      return [h.hit.min, h.hit.max].map((n) => Math.floor(hit(n, el, by, on, { melee: s.melee }) * kept));
+    });
+    const [min, max] = [0, 1].map((k) => lines.reduce((n, l) => n + l[k], 0));
+    const range = lines.length ? { min, max, avg: Math.round((min + max) / 2) } : null;
+    if (s.taken) taken += s.taken.n;
+    const push = pushHit(s.crash, a, { ...t, taken });
+    left -= (range?.avg ?? 0) + push;
+    return { range, push, before };
+  });
 }

@@ -10,11 +10,11 @@ import starters from "../data/starters.json";
 import { className as classLabel, type Catalog } from "../catalog-lite";
 import type { GalleryBuild } from "../gallery";
 import { computeBuild, itemIcon, SLOT_IDS, type Build, type SlotId } from "../model";
-import { elementOf, pushHit, spellHit, type Attacker, type Element, type PerElement, type Range3, type Target } from "../poutch/damage";
-import { at, dist, inZone, key, reach, same, walk, zoneKnown, type Cell, type Reach } from "../poutch/grid";
-import { play, type Places } from "../poutch/moves";
+import { elementOf, pushHit, spellHit, trapHits, type Attacker, type Element, type PerElement, type Range3, type Target } from "../poutch/damage";
+import { at, dist, FIELD, inZone, key, reach, same, walk, zoneKnown, type Cell, type Reach } from "../poutch/grid";
+import { covers, play, stepTo, type Laid, type Moved, type Places, type Sprung } from "../poutch/moves";
 import { familiesOf, forSelf, isUsable, limitOf, spellsOf, weaponOf, type Cast, type Family, type SimSpell } from "../poutch/spells";
-import { range as span, type BuffStat, type Hit, type Zone } from "../spell-damage";
+import { range as span, type BuffStat, type Hit, type TrapKind, type Zone } from "../spell-damage";
 import { useBuilds } from "./my-data";
 import { EffectList, EL_COLOR, EL_STAT, StatIcon, StatText } from "./stat-icon";
 import { PoutchBoard, type Fx, type Tint } from "./poutch-board";
@@ -30,13 +30,15 @@ type Active = { stat: BuffStat; value: number; turns: number; wait: number; spel
 type Trail = Pick<Places, "meBefore" | "dummyBefore" | "carried">;
 const NO_TRAIL: Trail = { meBefore: null, dummyBefore: null, carried: false };
 /** A spell cast. `bonus` = the bonuses active at that moment, to play the same hit again with another build. */
-type Shot = Cast & { kind: "cast"; n: number; name: string; img: string; ap: number; range: Range3 | null; crit: Range3 | null; color: string | null; el: Element | null; edge: boolean; melee: boolean; bonus: Active[]; gave: Active[]; from: Cell; aim: Cell; to: Cell; /** Pushback damage, and the cells the push had left. */ push: number; crash: number; moved: Moves };
+type Shot = Cast & { kind: "cast"; n: number; name: string; img: string; ap: number; range: Range3 | null; crit: Range3 | null; color: string | null; el: Element | null; edge: boolean; melee: boolean; bonus: Active[]; gave: Active[]; from: Cell; aim: Cell; to: Cell; /** Pushback damage, and the cells the push had left. */ push: number; crash: number; moved: Moves; /** It laid a trap. */ laid?: true };
 /** What a cast moved: cells covered by each, or the two swapped, the dummy carried or thrown. */
 type Moves = { swapped: boolean; dummy: number; me: number; held: "carried" | "thrown" | null };
+/** A trap that went off. `before`: what the dummy was like then, to play the same hit again with another build. */
+type Snap = { kind: "trap"; n: number; turn: number; name: string; img: string; sprung: Sprung; range: Range3 | null; push: number; el: Element | null; bonus: Active[]; before: { taken: number; left: number }; edge: false };
 /** One line of the fight journal: everything done, newest first. */
-type Line = Shot | { kind: "walk"; n: number; turn: number; mp: number } | { kind: "dummy"; n: number; turn: number };
+type Line = Shot | Snap | { kind: "walk"; n: number; turn: number; mp: number } | { kind: "dummy"; n: number; turn: number };
 /** The fight as it stood before an action, to take it back. */
-type Fight = { me: Cell; dummy: Cell; trail: Trail; turn: number; spent: { ap: number; mp: number }; active: Active[]; log: Line[] };
+type Fight = { me: Cell; dummy: Cell; trail: Trail; turn: number; spent: { ap: number; mp: number }; active: Active[]; log: Line[]; traps: Laid[] };
 type Sheet = { atk: Attacker; ap: number; mp: number; range: number; crit: number };
 
 const OFFICIAL = starters as unknown as GalleryBuild[];
@@ -51,16 +53,27 @@ const START_ME = at(2, 10);
 // Four cells away in a straight line, to the right: neither hides the other.
 const START_DUMMY: Cell = { x: START_ME.x + 4, y: START_ME.y };
 
+/** Item lines "Trap power" and "Trap damage", by effect id. */
+const TRAP_POWER = 106;
+const TRAP_DAMAGE = 112;
+/** The colour of a trap: its element, grey when it deals nothing. */
+const trapEl = (k: TrapKind, a: Attacker): Element | null => { const h = k.effects.find((e) => e.do === "hit"); return h?.do === "hit" ? elementOf(h.hit.el, a.chars) : null; };
+const trapColor = (k: TrapKind, a: Attacker) => { const el = trapEl(k, a); return el ? EL_COLOR[el] : "#8b8794"; };
+
 /** Totals of the build. computeBuild already caps what the gear gives; passives come on top. */
 function sheetOf(b: Pick<Build, "level" | "roll" | "slots" | "points" | "scrolls" | "cls"> | null, cat: Catalog): Sheet {
   const build = { id: "p", at: "", name: "", note: "", ...(b ?? { cls: "", level: 200, roll: "max" as const, scrolls: false, slots: {}, points: { vit: 0, wis: 0, str: 0, int: 0, cha: 0, agi: 0 } }) };
   const s = computeBuild(build, cat.itemById, cat.setById, cat.classBySlug.get(build.cls)).stats;
+  // Lines for traps only are not in the character sheet: read on the items.
+  const forTraps = (id: number) => SLOT_IDS.flatMap((slot) => cat.itemById.get(build.slots[slot] ?? -1)?.f ?? []).filter((f) => f[0] === id)
+    .reduce((n, f) => n + (build.roll === "max" ? f[2] : build.roll === "min" ? f[1] : Math.round((f[1] + f[2]) / 2)), 0);
   return {
     ap: s.ap, mp: s.mp, range: s.range, crit: s.crit,
     atk: {
       chars: { neutral: s.str, earth: s.str, fire: s.int, water: s.cha, air: s.agi }, power: s.power, damage: s.dmg,
       elementDamage: { neutral: s.dmgNeutral, earth: s.dmgEarth, fire: s.dmgFire, water: s.dmgWater, air: s.dmgAir },
       critDamage: s.critDmg, spellPct: s.spellDmg, weaponPct: s.weaponDmg, meleePct: s.meleeDmg, rangedPct: s.rangedDmg, finalPct: s.finalDmg, pushDamage: s.pushDmg, level: build.level,
+      trapPower: forTraps(TRAP_POWER), trapDamage: forTraps(TRAP_DAMAGE),
     },
   };
 }
@@ -94,6 +107,7 @@ export function PoutchUi() {
   const [me, setMe] = useState<Cell>(START_ME);
   const [dummy, setDummy] = useState<Cell>(START_DUMMY);
   const [trail, setTrail] = useState<Trail>(NO_TRAIL);
+  const [traps, setTraps] = useState<Laid[]>([]);
   const [walls, setWalls] = useState<Set<string>>(new Set());
   const [sel, setSel] = useState<number | null>(null);
   const [turn, setTurn] = useState(1);
@@ -156,11 +170,22 @@ export function PoutchUi() {
   const maxOf = (s: SimSpell) => Math.max(s.range.min, s.range.max + (s.rangeBoost ? po : 0) + total(active, "reach", s.id));
   const selfOnly = forSelf;
   const casts = log.filter((l): l is Shot => l.kind === "cast");
+  /** Everything that can hurt the dummy: spells, and traps that went off. */
+  const strikes = log.filter((l): l is Shot | Snap => l.kind === "cast" || l.kind === "trap");
+  const hits = strikes.filter((l) => l.range || l.push);
+  const taken = hits.reduce((n, l) => [n[0] + l.push + (l.edge ? 0 : (l.range?.min ?? 0)), n[1] + l.push + (l.range?.max ?? 0)], [0, 0]);
+  const left = [Math.max(0, hpMax - taken[1]), Math.max(0, hpMax - taken[0])];
+  const add = (ls: { range: Range3 | null; push: number }[]) => ls.reduce((n, l) => ({ min: n.min + l.push + (l.range?.min ?? 0), max: n.max + l.push + (l.range?.max ?? 0), avg: n.avg + l.push + (l.range?.avg ?? 0) }), { min: 0, max: 0, avg: 0 });
+  const fmt = (r: { min: number; max: number }) => (r.min === r.max ? `${r.min}` : `${r.min} ${t("poutchTo")} ${r.max}`);
   const limit = (s: SimSpell, onTarget = true) => limitOf(s, { ap, turn, casts, onTarget });
   const canReach = (s: SimSpell, c: Cell): Reach => (same(c, me) && s.range.min === 0 ? "ok" : walls.has(key(c)) ? "sight" : reach({ ...s.range, max: maxOf(s) }, me, c, walls));
   const inHit = (h: Hit, aim: Cell, c: Cell) => inZone(h.shape, h.p1, h.p2, me, aim, c);
   const blocked = new Set([...walls, key(dummy)]);
-  const places: Places = { me, dummy, walls, ...trail };
+  const places: Places = { me, dummy, walls, ...trail, traps };
+  const isTrapped = (c: Cell) => traps.some((l) => covers(l, c));
+  // On foot, the way goes around the traps, unless one of them is where the player wants to go.
+  const onFoot = new Set([...blocked, ...FIELD.filter(isTrapped).map(key)]);
+  const steps = (c: Cell) => walk(me, c, isTrapped(c) && !blocked.has(key(c)) ? new Set([...onFoot].filter((k) => k !== key(c))) : onFoot, mp);
   /** Why a cast on this cell is refused, or null. */
   const refusal = (s: SimSpell, c: Cell) => {
     if (!isUsable(s)) return s.weapon ? "noweapon" as const : "nosim" as const;
@@ -168,22 +193,52 @@ export function PoutchUi() {
     if (lim) return lim;
     const r = canReach(s, c);
     if (r !== "ok") return r;
+    if (s.trap && (same(c, me) || same(c, dummy))) return "occupied" as const;
+    if (s.trap && traps.some((l) => same(l.at, c))) return "trapped" as const;
     const kinds = new Set(s.moves.map((m) => m.kind));
     if (kinds.has("throw") && !kinds.has("carry") && !trail.carried) return "carry" as const;
     // A jump needs a free cell, unless the spell does something else with whoever stands there.
     if (same(c, dummy) && !trail.carried && s.moves.some((m) => m.kind === "jump" && m.shape !== 108) && !kinds.has("swap") && !kinds.has("mirror")) return "occupied" as const;
     return null;
   };
+  /** Cells a trap laid on `aim` would reach. */
+  const hurts = (k: TrapKind, aim: Cell, c: Cell) => k.effects.some((e) => { const z = e.do === "hit" ? e.hit : e.do === "move" ? e.move : e.zone; return inZone(z.shape, z.p1, z.p2, aim, aim, c); });
   const swept = (s: SimSpell, aim: Cell, c: Cell) => s.hits.some((h) => inHit(h, aim, c));
 
-  const remember = () => setPast([{ me, dummy, trail, turn, spent, active, log }, ...past].slice(0, 30));
+  const remember = () => setPast([{ me, dummy, trail, turn, spent, active, log, traps }, ...past].slice(0, 30));
   const show = (f: Omit<Fx, "id">) => setFx((old) => ({ id: (old?.id ?? 0) + 1, ...f }));
   const undo = () => {
     const [last, ...older] = past;
     if (!last) return;
-    setMe(last.me); setDummy(last.dummy); setTrail(last.trail); setTurn(last.turn); setSpent(last.spent); setActive(last.active); setLog(last.log);
+    setMe(last.me); setDummy(last.dummy); setTrail(last.trail); setTurn(last.turn); setSpent(last.spent); setActive(last.active); setLog(last.log); setTraps(last.traps);
     setPast(older);
     setFx(null);
+  };
+  /** The traps set off, with what each one deals. `lost`: life the dummy lost just before. */
+  const chainOf = (end: Moved, lost = 0) => {
+    const hit = trapHits(end.sprung, atk, tgt, { left: (left[0] + left[1]) / 2 - lost, full: hpMax });
+    return end.sprung.map((sprung, i) => ({ sprung, ...hit[i] }));
+  };
+  type Chain = ReturnType<typeof chainOf>;
+  /** Adds the traps that went off to the journal, and puts everyone where they end up. */
+  const settle = (end: Moved, chain: Chain, lines: Line[], next: Active[]) => {
+    const list = chain.reduce<Line[]>((l, { sprung, ...deals }) => {
+      const of = spellById.get(sprung.trap.spell);
+      return [{ kind: "trap", n: l.length + 1, turn, name: of?.name[en] ?? "", img: of?.img ?? "", sprung, ...deals, el: trapEl(sprung.trap.kind, atk), bonus: active, edge: false }, ...l];
+    }, lines);
+    setLog(list);
+    setActive([...next, ...chain.flatMap(({ sprung: { taken, trap } }): Active[] => (taken ? [{ stat: "taken", value: taken.n, turns: taken.turns, wait: 0, spell: trap.spell, n: 0 }] : []))]);
+    setMe(end.me);
+    setDummy(end.dummy);
+    setTraps(end.traps);
+    setTrail({ meBefore: end.meBefore, dummyBefore: end.dummyBefore, carried: end.carried });
+  };
+  /** The number that flies over the dummy when only traps hit it. */
+  const showChain = (end: Moved, chain: Chain) => {
+    if (!chain.length) return;
+    const all = add(chain);
+    const kind = (chain.find((c) => c.range) ?? chain[0]).sprung.trap.kind;
+    show({ from: chain[0].sprung.trap.at, to: end.dummy, color: trapColor(kind, atk), hit: all.max > 0, melee: true, text: all.max > 0 ? `≈ −${all.avg}` : null, ...(all.min !== all.max ? { sub: fmt(all) } : {}) });
   };
   /** What a cast on `aim` does: damage on the dummy when it stands in the zone, then who ends up where. */
   const strike = (s: SimSpell, aim: Cell) => {
@@ -195,7 +250,8 @@ export function PoutchUi() {
     const hits = s.hits.filter((h) => inHit(h, aim, dummy));
     const range = spellHit(hits, s.status === "random", atk, tgt, by);
     const crit = spellHit(s.crit.filter((h) => inHit(h, aim, dummy)), s.status === "random", atk, tgt, { ...by, crit: true });
-    return { end, push: pushHit(end.crash, atk, tgt), melee, range, crit, edge: !!range && !same(aim, dummy) && !s.weapon, el: hits[0] ? elementOf(hits[0].el, atk.chars) : null };
+    const push = pushHit(end.crash, atk, tgt);
+    return { end, push, chain: chainOf(end, (range?.avg ?? 0) + push), melee, range, crit, edge: !!range && !same(aim, dummy) && !s.weapon, el: hits[0] ? elementOf(hits[0].el, atk.chars) : null };
   };
 
   const cast = (s: SimSpell, aim: Cell) => {
@@ -203,7 +259,13 @@ export function PoutchUi() {
     const why = refusal(s, aim);
     if (why) return show({ from: me, to: aim, color: "#b45309", text: t(`poutchWhy_${why}`), hit: false, melee: false, refused: true });
     remember();
-    const { end, push, melee, range, crit, edge, el } = strike(s, aim);
+    if (s.trap) {
+      setTraps([...traps, { n: Math.max(0, ...traps.map((l) => l.n)) + 1, spell: s.id, at: aim, kind: s.trap }]);
+      setSpent({ ...spent, ap: spent.ap + s.ap });
+      setLog([{ kind: "cast", n: log.length + 1, name: s.name[en], img: s.img, spell: s.id, turn, onTarget, ap: s.ap, melee: false, range: null, crit: null, color: null, el: null, edge: false, bonus: active, gave: [], push: 0, crash: 0, moved: { swapped: false, dummy: 0, me: 0, held: null }, from: me, aim, to: dummy, laid: true }, ...log]);
+      return show({ from: me, to: aim, color: trapColor(s.trap, atk), text: null, hit: false, melee: false });
+    }
+    const { end, push, chain, melee, range, crit, edge, el } = strike(s, aim);
     const color = el && EL_COLOR[el];
     const within = (z: Zone | undefined, c: Cell) => !z || inZone(z.shape, z.p1, z.p2, me, aim, c);
     const threw = trail.carried && !end.carried;
@@ -214,7 +276,7 @@ export function PoutchUi() {
     });
     const swapped = same(end.me, dummy) && same(end.dummy, me);
     const moved: Moves = { swapped, dummy: swapped || threw || end.carried ? 0 : dist(dummy, end.dummy), me: swapped ? 0 : dist(me, end.me), held: threw ? "thrown" : end.carried && !trail.carried ? "carried" : null };
-    setLog([{ kind: "cast", n: log.length + 1, name: s.name[en], img: s.img, spell: s.id, turn, onTarget, ap: s.ap, melee, range, crit, color, el, edge, bonus: active, gave, push, crash: end.crash, moved, from: me, aim, to: dummy }, ...log]);
+    const line: Shot = { kind: "cast", n: log.length + 1, name: s.name[en], img: s.img, spell: s.id, turn, onTarget, ap: s.ap, melee, range, crit, color, el, edge, bonus: active, gave, push, crash: end.crash, moved, from: me, aim, to: dummy };
     setSpent({ ...spent, ap: spent.ap + s.ap });
     // Same bonus again: added up to the stack the game allows, otherwise renewed.
     const next = active.filter((a) => !(a.once && range) && !(threw && a.stat === "reach" && a.of === a.spell));
@@ -223,16 +285,15 @@ export function PoutchUi() {
       if (s.maxStack !== null && twins.length >= s.maxStack) next.splice(next.indexOf(twins[0]), 1);
       next.push(b);
     }
-    setActive(next);
+    settle(end, chain, [line, ...log], next);
     const shifted = swapped || moved.dummy > 0 || moved.me > 0 || moved.held !== null;
+    const more = add(chain);
+    if (!range && !push && more.max > 0) return showChain(end, chain);
     show({
       from: me, to: range || push ? dummy : shifted ? end.me : aim, color: color ?? (range || push ? "#a7a196" : gave.length ? "#16a34a" : "#6b7280"), hit: !!range || push > 0, melee,
-      text: range ? (edge ? `−${range.max + push} max` : `≈ −${range.avg + push}`) : push ? `≈ −${push}` : shifted ? null : gave.length ? buffText(gave[0]) : t("poutchNoTarget"),
-      ...(range && !edge && range.min !== range.max ? { sub: fmt({ min: range.min + push, max: range.max + push }) } : {}),
+      text: range ? (edge ? `−${range.max + push + more.max} max` : `≈ −${range.avg + push + more.avg}`) : push ? `≈ −${push + more.avg}` : shifted ? null : gave.length ? buffText(gave[0]) : t("poutchNoTarget"),
+      ...(range && !edge && range.min !== range.max ? { sub: fmt({ min: range.min + push + more.min, max: range.max + push + more.max }) } : {}),
     });
-    setMe(end.me);
-    setDummy(end.dummy);
-    setTrail({ meBefore: end.meBefore, dummyBefore: end.dummyBefore, carried: end.carried });
   };
 
   const tap = (c: Cell) => {
@@ -244,22 +305,23 @@ export function PoutchUi() {
     } else if (tool === "dummy") {
       if (same(c, me) || same(c, dummy) || walls.has(key(c))) return;
       remember();
-      setDummy(c);
-      setTrail({ ...trail, dummyBefore: dummy, carried: false });
-      setLog([{ kind: "dummy", n: log.length + 1, turn }, ...log]);
+      const end = stepTo("dummy", c, { ...places, carried: false });
+      const chain = chainOf(end);
+      settle(end, chain, [{ kind: "dummy", n: log.length + 1, turn }, ...log], active);
+      showChain(end, chain);
     } else if (spell) {
       // A spell cast on oneself goes off wherever the board is touched.
       cast(spell, selfOnly(spell) ? me : c);
     } else {
-      const n = same(c, me) ? null : walk(me, c, blocked, mp);
+      const n = same(c, me) ? null : steps(c);
       if (n) {
         remember();
-        setMe(c);
-        if (trail.carried) setDummy(c);
-        setTrail({ ...trail, meBefore: me });
+        const end = stepTo("me", c, places);
+        const chain = chainOf(end);
         // Steps in a row make one line.
         const last = log[0];
-        setLog(last?.kind === "walk" && last.turn === turn ? [{ ...last, mp: last.mp + n }, ...log.slice(1)] : [{ kind: "walk", n: log.length + 1, turn, mp: n }, ...log]);
+        settle(end, chain, last?.kind === "walk" && last.turn === turn ? [{ ...last, mp: last.mp + n }, ...log.slice(1)] : [{ kind: "walk", n: log.length + 1, turn, mp: n }, ...log], active);
+        showChain(end, chain);
         setSpent({ ...spent, mp: spent.mp + n });
       }
     }
@@ -271,12 +333,12 @@ export function PoutchUi() {
   const tint = (c: Cell): Tint | null => {
     if (walls.has(key(c)) || tool !== "play") return null;
     if (spell) {
-      if (aim && swept(spell, aim, c)) return "zone";
+      if (aim && (spell.trap ? hurts(spell.trap, aim, c) : swept(spell, aim, c))) return "zone";
       if (selfOnly(spell)) return same(c, me) ? "range" : null;
       const r = canReach(spell, c);
       return r === "ok" ? "range" : r === "sight" ? "blocked" : null;
     }
-    return !same(c, me) && walk(me, c, blocked, mp) !== null ? "walk" : null;
+    return !same(c, me) && steps(c) !== null ? "walk" : null;
   };
   const endTurn = () => {
     remember();
@@ -294,6 +356,7 @@ export function PoutchUi() {
     setMe(START_ME);
     setDummy(START_DUMMY);
     setTrail(NO_TRAIL);
+    setTraps([]);
   };
   const chooseBuild = (id: string) => {
     setBuildId(id);
@@ -301,19 +364,17 @@ export function PoutchUi() {
     if (b?.cls && b.cls !== cls) {
       setCls(b.cls);
       setSel(null);
+      setTraps([]);
     }
     setSpent({ ap: 0, mp: 0 });
   };
 
-  const hits = casts.filter((l) => l.range || l.push);
-  const taken = hits.reduce((n, l) => [n[0] + l.push + (l.edge ? 0 : (l.range?.min ?? 0)), n[1] + l.push + (l.range?.max ?? 0)], [0, 0]);
-  const left = [Math.max(0, hpMax - taken[1]), Math.max(0, hpMax - taken[0])];
   const thisTurn = casts.filter((l) => l.turn === turn);
-  const round = thisTurn.filter((l) => l.range || l.push);
-  const add = (ls: { range: Range3 | null; push: number }[]) => ls.reduce((n, l) => ({ min: n.min + l.push + (l.range?.min ?? 0), max: n.max + l.push + (l.range?.max ?? 0), avg: n.avg + l.push + (l.range?.avg ?? 0) }), { min: 0, max: 0, avg: 0 });
+  const round = strikes.filter((l) => l.turn === turn && (l.range || l.push));
   // The other build plays the same casts, but strikes with its own weapon: nothing when that one does not reach.
   const theirWeapon = (l: Shot) => (otherWeapon && reach(otherWeapon.range, l.from, l.aim, walls) === "ok" ? otherWeapon : null);
   const replay = (s: Sheet) => add(round.map((l) => {
+    if (l.kind === "trap") return trapHits([l.sprung], boosted(s.atk, l.bonus), { ...tgt, taken: l.before.taken }, { left: l.before.left, full: hpMax })[0];
     const sp = l.spell < 0 ? theirWeapon(l) : byId.get(l.spell);
     const lands = sp?.hits.filter((h) => inZone(h.shape, h.p1, h.p2, l.from, l.aim, l.to));
     const them = boosted(s.atk, l.bonus);
@@ -323,21 +384,23 @@ export function PoutchUi() {
   const mine = add(round);
   const theirs = otherSheet ? replay(otherSheet) : null;
   const theirAp = thisTurn.reduce((n, l) => n + (l.spell < 0 ? (theirWeapon(l)?.ap ?? 0) : l.ap), 0);
-  const struck = round.some((l) => l.spell < 0);
-  const fmt = (r: { min: number; max: number }) => (r.min === r.max ? `${r.min}` : `${r.min} ${t("poutchTo")} ${r.max}`);
+  const struck = round.some((l) => l.kind === "cast" && l.spell < 0);
   const nameOf = (id: number) => byId.get(id)?.name[en] ?? "";
   const shown = spells.filter((s) => s.common === (tab === "common") && (family === "all" ? showAll || isUsable(s) : familiesOf(s).includes(family))).sort((a, b) => a.level - b.level);
   const hidden = spells.filter((s) => s.common === (tab === "common") && !isUsable(s)).length;
+  const lays = spells.some((s) => s.trap);
   const classOpts = cat.classes.map((c) => ({ slug: c.s, name: classLabel(c, lang), img: c.img }));
   const num = (v: string, max = 9999) => Math.max(-max, Math.min(max, Math.round(Number(v)) || 0));
   function buffText(b: { stat: BuffStat; value: number }) { return `+${b.value}${PERCENT.has(b.stat) ? " %" : ""} ${t(`poutchBuff_${b.stat}`)}`; }
   const whenText = (b: { turns: number; wait: number }) => (b.wait > 0 ? t("poutchIn", { n: b.wait }) : turnsText(b.turns));
   const turnsText = (n: number) => (n < 0 ? t("poutchWholeFight") : n === 0 ? t("poutchThisTurn") : t("poutchTurns", { n }));
   // A jump aims at a free cell: the button that casts on the dummy has no use then.
-  const toCell = !!spell && refusal(spell, dummy) === "occupied";
-  const why = spell && !toCell ? refusal(spell, selfOnly(spell) ? me : dummy) : null;
+  const toCell = !!spell && (!!spell.trap || refusal(spell, dummy) === "occupied");
+  const why = spell?.trap ? limit(spell, false) : spell && !toCell ? refusal(spell, selfOnly(spell) ? me : dummy) : null;
   const preview = spell && spell.hits.length ? spellHit(spell.hits, spell.status === "random", atk, tgt, { melee: dist(me, dummy) <= 1, weapon: !!spell.weapon, base: total(active, "base", spell.id) }) : null;
   const previewCrit = spell && spell.crit.length ? spellHit(spell.crit, spell.status === "random", atk, tgt, { melee: dist(me, dummy) <= 1, crit: true, weapon: !!spell.weapon, base: total(active, "base", spell.id) }) : null;
+  // On the trap itself, with the life the dummy has now.
+  const trapPreview = spell?.trap ? trapHits([{ hits: spell.trap.effects.flatMap((e) => (e.do === "hit" && inZone(e.hit.shape, e.hit.p1, e.hit.p2, me, me, me) ? [e] : [])), melee: dist(me, dummy) <= 1, away: 0, crash: 0, taken: null }], atk, tgt, { left: (left[0] + left[1]) / 2, full: hpMax })[0].range : null;
   const buildOptions = (
     <>
       {saved.length > 0 && <optgroup label={t("myBuilds")}>{saved.map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}</optgroup>}
@@ -359,7 +422,7 @@ export function PoutchUi() {
           </label>
         </div>
         {saved.some((b) => b.id === buildId) && <Link href={`/dofus/la-forge?b=${buildId}`} className="inline-flex min-h-9 items-center text-sm font-medium underline underline-offset-2">{t("poutchBackToBuild")}</Link>}
-        {classOpen && <ClassPicker label={t("class")} classes={classOpts} value={cls} onChange={(v) => { setCls(v); setClassOpen(false); setSel(null); setActive([]); if (build?.cls && build.cls !== v) setBuildId(OFFICIAL.find((b) => b.cls === v)?.id ?? OFFICIAL.find((b) => !b.cls)?.id ?? ""); }} />}
+        {classOpen && <ClassPicker label={t("class")} classes={classOpts} value={cls} onChange={(v) => { setCls(v); setClassOpen(false); setSel(null); setActive([]); setTraps([]); if (build?.cls && build.cls !== v) setBuildId(OFFICIAL.find((b) => b.cls === v)?.id ?? OFFICIAL.find((b) => !b.cls)?.id ?? ""); }} />}
 
         <div className="poutch-field overflow-hidden rounded-2xl border border-border bg-card">
           <div className="space-y-1 px-3 pt-3">
@@ -373,17 +436,18 @@ export function PoutchUi() {
             </div>
           </div>
           <p className="px-3 pt-1.5 text-xs text-muted-foreground" aria-live="polite">
-          {tool === "dummy" ? t("poutchHelpDummy") : tool === "wall" ? t("poutchHelpWall") : spell ? (selfOnly(spell) ? t("poutchHelpSelf") : t(!spell.weapon ? "poutchHelpCast" : isUsable(spell) ? "poutchHelpStrike" : "poutchWeaponNoSim")) : t("poutchHelpWalk")}
+          {tool === "dummy" ? t("poutchHelpDummy") : tool === "wall" ? t("poutchHelpWall") : spell ? (spell.trap ? t("poutchHelpTrap") : selfOnly(spell) ? t("poutchHelpSelf") : t(!spell.weapon ? "poutchHelpCast" : isUsable(spell) ? "poutchHelpStrike" : "poutchWeaponNoSim")) : t("poutchHelpWalk")}
         </p>
           <PoutchBoard me={me} dummy={dummy} walls={walls} tint={tint} onCell={tap} aim={pointed} carried={trail.carried} land={expected ? { me: same(expected.end.me, me) ? null : expected.end.me, dummy: same(expected.end.dummy, dummy) || expected.end.carried ? null : expected.end.dummy } : null}
             onDummy={tool === "play" && !!spell && !selfOnly(spell) && refusal(spell, dummy) === null}
             onAim={(c) => setAimed((old) => (c && old && same(c, old) ? old : c))}
-            forecast={expected?.range ? (expected.edge ? `${expected.range.max + expected.push} max` : `≈ ${expected.range.avg + expected.push}`) : expected?.push ? `≈ ${expected.push}` : null}
+            traps={[...traps, ...(spell?.trap && aim ? [{ n: 0, at: aim, spell: spell.id, kind: spell.trap }] : [])].map((l) => ({ n: l.n, at: l.at, cells: FIELD.filter((c) => covers(l, c)), color: trapColor(l.kind, atk), label: nameOf(l.spell) }))}
+            forecast={!expected ? null : expected.edge ? `${add([expected, ...expected.chain]).max} max` : (expected.range || expected.push || expected.chain.some((c) => c.range || c.push)) ? `≈ ${add([expected, ...expected.chain]).avg}` : null}
             cls={cls} sex={(build as Build | null)?.sex ?? "m"} icons={icons} fx={fx} labels={{ board: t("poutchGrid"), me: t("sheetFigure") }} />
           <section className="space-y-2 border-t border-border p-2" aria-label={t("poutchSpells")}>
-            <div className="grid grid-cols-4 gap-1.5" role="group" aria-label={t("poutchFamily")}>
-              {(["all", "hit", "bonus", "move"] as const).map((f) => (
-                <button key={f} type="button" aria-pressed={family === f} onClick={() => setFamily(f)} className={cn("min-h-9 rounded-lg border px-1 text-xs", family === f ? "border-brand bg-brand/15 font-semibold" : "border-border text-muted-foreground hover:border-brand/50")}>{t(`poutchFamily_${f}`)}</button>
+            <div className={cn("grid gap-1.5", lays ? "grid-cols-5" : "grid-cols-4")} role="group" aria-label={t("poutchFamily")}>
+              {(["all", "hit", "bonus", "move", ...(lays ? ["trap" as const] : [])] as const).map((f) => (
+                <button key={f} type="button" aria-pressed={family === f} onClick={() => setFamily(f)} className={cn("min-h-9 rounded-lg border px-0.5 sm:text-xs", lays ? "text-[11px]" : "text-xs", family === f ? "border-brand bg-brand/15 font-semibold" : "border-border text-muted-foreground hover:border-brand/50")}>{t(`poutchFamily_${f}`)}</button>
               ))}
             </div>
             <div className="flex gap-2">
@@ -454,13 +518,13 @@ export function PoutchUi() {
           ) : (
             <ol tabIndex={0} aria-label={t("poutchJournal")} aria-live="polite" className="mt-1 max-h-72 min-h-0 flex-1 overflow-y-auto overscroll-contain text-sm lg:max-h-none">
               {log.map((l, i) => {
-                const shots = l.turn !== log[i - 1]?.turn ? casts.filter((c) => c.turn === l.turn) : null;
+                const shots = l.turn !== log[i - 1]?.turn ? strikes.filter((c) => c.turn === l.turn) : null;
                 return (
                   <li key={l.n}>
                     {shots && (
                       <p className="sticky top-0 flex justify-between gap-3 bg-card py-1.5 font-semibold">
                         <span>{t("poutchRound", { n: l.turn })}</span>
-                        {shots.length > 0 && <span className="tabular-nums">{t("poutchRoundTotal", { ap: shots.reduce((n, c) => n + c.ap, 0), n: fmt(add(shots)) })}</span>}
+                        {shots.length > 0 && <span className="tabular-nums">{t("poutchRoundTotal", { ap: shots.reduce((n, c) => n + (c.kind === "cast" ? c.ap : 0), 0), n: fmt(add(shots)) })}</span>}
                       </p>
                     )}
                     <div className="flex items-center gap-2.5 border-t border-border/60 py-1.5">
@@ -471,7 +535,7 @@ export function PoutchUi() {
                           <span className="min-w-0 flex-1 leading-tight">
                             <span className="block truncate font-medium">{l.name}</span>
                             <span className="block text-xs text-muted-foreground">
-                              {[`${l.ap} ${t("stat.ap")}`, l.range ? (same(l.aim, l.to) ? null : t("poutchByZone")) : l.gave.length || l.push || l.moved.swapped || l.moved.dummy || l.moved.me || l.moved.held ? null : t("poutchNoTarget"), l.moved.swapped && t("poutchSwapped"), l.moved.held && t(`poutchHeld_${l.moved.held}`), l.moved.dummy > 0 && t("poutchShifted", { n: l.moved.dummy }), l.moved.me > 0 && t("poutchMeShifted", { n: l.moved.me }), l.push > 0 && t("poutchCrash", { n: l.push }), ...tidy(l.gave).map((g) => `${buffText(g)} (${whenText(g)})`)].filter(Boolean).join(", ")}
+                              {[`${l.ap} ${t("stat.ap")}`, l.laid ? t("poutchTrapLaid") : l.range ? (same(l.aim, l.to) ? null : t("poutchByZone")) : l.gave.length || l.push || l.moved.swapped || l.moved.dummy || l.moved.me || l.moved.held ? null : t("poutchNoTarget"), l.moved.swapped && t("poutchSwapped"), l.moved.held && t(`poutchHeld_${l.moved.held}`), l.moved.dummy > 0 && t("poutchShifted", { n: l.moved.dummy }), l.moved.me > 0 && t("poutchMeShifted", { n: l.moved.me }), l.push > 0 && t("poutchCrash", { n: l.push }), ...tidy(l.gave).map((g) => `${buffText(g)} (${whenText(g)})`)].filter(Boolean).join(", ")}
                             </span>
                           </span>
                           {!l.range && l.push > 0 && <b className="flex shrink-0 items-center gap-1.5 tabular-nums"><StatIcon k="pushDmg" />{l.push}</b>}
@@ -481,6 +545,18 @@ export function PoutchUi() {
                               {l.crit && !l.edge && <span className="block text-xs text-muted-foreground">{t("poutchCritShort", { n: fmt(l.crit) })}</span>}
                             </span>
                           )}
+                        </>
+                      ) : l.kind === "trap" ? (
+                        <>
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img src={l.img} alt="" width={32} height={32} className="size-8 shrink-0 rounded-md ring-2 ring-mustard" />
+                          <span className="min-w-0 flex-1 leading-tight">
+                            <span className="block truncate font-medium">{l.name}</span>
+                            <span className="block text-xs text-muted-foreground">
+                              {[t(`poutchTrapBy_${l.sprung.by}`), l.sprung.went > 0 && t("poutchShifted", { n: l.sprung.went }), l.sprung.meWent > 0 && t("poutchMeShifted", { n: l.sprung.meWent }), l.push > 0 && t("poutchCrash", { n: l.push }), l.sprung.mp > 0 && t("poutchTrapMp", { n: l.sprung.mp }), l.sprung.taken && buffText({ stat: "taken", value: l.sprung.taken.n })].filter(Boolean).join(", ")}
+                            </span>
+                          </span>
+                          {(l.range || l.push > 0) && <b className="flex shrink-0 items-center gap-1.5 tabular-nums"><StatIcon k={l.range && l.el ? EL_STAT[l.el] : "pushDmg"} />{fmt(add([l]))}</b>}
                         </>
                       ) : (
                         <>
@@ -549,6 +625,25 @@ export function PoutchUi() {
                     );
                   })}
                 </ul>
+              )}
+              {spell.trap && (
+                <>
+                  {trapPreview && <p className="rounded-lg bg-muted/60 p-2 text-xs text-muted-foreground">{t("poutchTrapCentre")}<b className="block text-lg leading-tight tabular-nums text-foreground">{fmt(trapPreview)}</b></p>}
+                  <ul className="space-y-0.5 text-sm">
+                    {spell.trap.effects.map((e, i) => (
+                      <li key={i} className="flex items-start gap-1.5">
+                        {e.do === "move" ? <Move className="mt-0.5 size-4 shrink-0 text-info-text" aria-hidden /> : <StatIcon k={e.do === "hit" ? EL_STAT[elementOf(e.hit.el, atk.chars)] : e.do === "mp" ? "mp" : "dmg"} className="mt-0.5" />}
+                        <span>
+                          {e.do === "hit" ? t("poutchBase", { el: t(`poutchEl_${elementOf(e.hit.el, atk.chars)}`), n: span(e.hit) }) : e.do === "move" ? t(`poutchMove_${e.move.kind}`, { n: e.move.cells }) : e.do === "mp" ? t("poutchTrapMp", { n: e.n }) : buffText({ stat: "taken", value: e.n })}
+                          {e.do === "hit" && e.life ? `, ${t(`poutchTrapLife_${e.life}`)}` : ""}
+                          {e.do === "hit" && String.fromCharCode(e.hit.shape) !== "P" ? `, ${t(String.fromCharCode(e.hit.shape) === "O" ? "poutchTrapAt" : "poutchTrapWithin", { n: e.hit.p1 })}` : ""}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="text-xs text-muted-foreground">{t("poutchTrapNote", { n: FIELD.filter((c) => covers({ at: START_ME, kind: spell.trap! }, c)).length })}</p>
+                  {spell.trap.other && <p className="text-xs text-muted-foreground">{t("poutchTrapOther")}</p>}
+                </>
               )}
               {spell.buffs.length > 0 && <p className="flex flex-wrap gap-x-3 gap-y-1 text-sm">{tidy(spell.buffs.map((b) => ({ stat: b.stat, value: b.min, turns: b.duration, wait: b.delay, spell: spell.id }))).map((b, i) => <StatText key={i} k={ICON[b.stat] ?? b.stat}>{buffText(b)} ({whenText(b)})</StatText>)}</p>}
               {spell.moves.length > 0 && (
