@@ -35,7 +35,7 @@ export function stack(active: Active[], gave: Active[], s: SimSpell): Active[] {
 }
 
 /** Bonuses that change the damage of the turn. */
-const USEFUL = new Set(["ap", "dmg", "power", "str", "agi", "cha", "int", "crit", "critDmg", "pushDmg", "finalDmg", "meleeDmg", "rangedDmg", "spellDmg", "base", "taken"]);
+const USEFUL = new Set(["ap", "dmg", "power", "str", "agi", "cha", "int", "crit", "critDmg", "pushDmg", "finalDmg", "meleeDmg", "rangedDmg", "spellDmg", "weaponPower", "base", "taken"]);
 const helps = (s: SimSpell) => s.buffs.some((b) => USEFUL.has(b.stat) && b.min > 0 && b.delay === 0);
 const WIDTH = 40;
 const activeKey = (l: Active[]) => l.map((a) => `${a.who}.${a.spell}.${a.n}.${a.turns}`).sort().join();

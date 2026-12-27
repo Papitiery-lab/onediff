@@ -7766,6 +7766,7 @@
     "poutchBuff_meleeDmg": "dommages mêlée",
     "poutchBuff_rangedDmg": "dommages distance",
     "poutchBuff_spellDmg": "dommages aux sorts",
+    "poutchBuff_weaponPower": "Puissance de l'arme",
     "poutchBuff_base": "dégâts de base sur ce sort",
     "poutchBuff_reach": "portée maximale sur ses sorts",
     "poutchBuff_taken": "dommages subis par la cible",

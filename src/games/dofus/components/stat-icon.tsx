@@ -60,6 +60,7 @@ const LOOK: Record<string, Look> = {
   agi: ["bare", "leaf", EL_COLOR.air],
   neutral: ["bare", "ring", EL_COLOR.neutral],
   power: ["bare", "up", GOLD],
+  weaponPower: ["bare", "hammer", GOLD],
   crit: ["bare", "bolt", GOLD],
   heal: ["bare", "cross", "#e5609a"],
   summons: ["bare", "paw", "#a86fd0"],
