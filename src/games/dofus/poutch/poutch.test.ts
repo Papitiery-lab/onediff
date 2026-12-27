@@ -4,7 +4,7 @@ import { bestElement, hit, spellHit, worstElement, type Attacker, type Target } 
 import { at, cellAt, COLS, dist, FIELD, inside, inZone, iso, key, reach, ROWS, sees, walk } from "./grid";
 
 const zero = { neutral: 0, earth: 0, fire: 0, water: 0, air: 0 };
-const me: Attacker = { power: 0, damage: 0, elementDamage: { ...zero }, critDamage: 0, spellPct: 0, meleePct: 0, rangedPct: 0, chars: { ...zero, air: 100 } };
+const me: Attacker = { power: 0, damage: 0, elementDamage: { ...zero }, critDamage: 0, spellPct: 0, weaponPct: 0, meleePct: 0, rangedPct: 0, chars: { ...zero, air: 100 } };
 const dummy: Target = { resistPct: { ...zero }, resistFlat: { ...zero } };
 const code = (c: string) => c.charCodeAt(0);
 const line = (el: Hit["el"], min: number, max: number): Hit => ({ kind: "damage", el, min, max, shape: 80, p1: 1, p2: 0 });

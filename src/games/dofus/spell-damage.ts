@@ -3,7 +3,7 @@ import raw from "./data/spell-damage.json";
 /** b = the caster's best element, z = the worst one. */
 export type HitElement = "w" | "e" | "a" | "f" | "n" | "b" | "z";
 /** One damage line. `shape` is the zone's letter code (80 = "P", one cell). */
-export type Hit = { kind: "damage" | "steal"; el: HitElement; min: number; max: number; shape: number; p1: number; p2: number };
+export type Hit = { kind: "damage" | "steal"; el: HitElement; min: number; max: number; shape: number; p1: number; p2: number; /** 10% less per cell away from the aimed one, at most this many times (known for weapons). */ steps?: number };
 /** A bonus on the caster for `duration` turns (-1 = whole fight). */
 export type Buff = { stat: "ap" | "mp" | "dmg" | "range" | "power" | "str" | "agi" | "cha" | "int"; min: number; max: number; duration: number };
 export type RankDamage = { rank: number; ap: number; hits: Hit[]; crit: Hit[]; buffs: Buff[] };

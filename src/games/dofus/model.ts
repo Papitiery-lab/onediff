@@ -23,7 +23,8 @@ export type Item = {
   /** Weapon: AP cost, range [min, max], critical chance, critical bonus, casts per turn. */
   /** Equip condition: [effectId, "<"|">"|"=", value] or ["and"|"or", ...conditions]. */
   q?: Cond;
-  w?: { ap: number; r: [number, number]; c: number; cb: number; m: number };
+  /** Also for a weapon: l = aims in a line, d = a diagonal cell counts as one step, z = zone letter and size when larger than one cell, s = how many times damage drops by 10% away from the aimed cell. */
+  w?: { ap: number; r: [number, number]; c: number; cb: number; m: number; l?: 1; d?: 1; z?: string; s?: number };
 };
 export type ItemSet = { i: number; n: string; e: string; l: number; b: Record<string, Effect[]> };
 export type ClassInfo = {

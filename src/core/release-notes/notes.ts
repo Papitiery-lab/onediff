@@ -20,6 +20,29 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 export const NOTES: ReleaseNote[] = [
   {
     date: "2026-12-27",
+    title: b("Dofus : frappe avec ton arme au Poutch", "Dofus: strike with your weapon on the training dummy"),
+    summary: b(
+      "L'arme de ton build devient une attaque du Poutch, avec ses dégâts, son coût, sa portée et sa zone.",
+      "The weapon of your build is now an attack on the training dummy, with its damage, cost, range and area.",
+    ),
+    groups: [
+      {
+        title: b("Dofus", "Dofus"),
+        items: [
+          b(
+            "Ton arme est à côté de tes sorts : touche-la, puis une case à portée ou le Poutch.",
+            "Your weapon sits next to your spells: tap it, then a cell in range or the dummy.",
+          ),
+          b(
+            "Coups critiques, limite par tour et dommages d'arme de ton équipement sont pris en compte, et chaque coup est dans le journal de combat. Les dégâts restent provisoires.",
+            "Critical hits, limit per turn and the weapon damage of your gear all count, and every strike is in the fight journal. Damage is still provisional.",
+          ),
+        ],
+      },
+    ],
+  },
+  {
+    date: "2026-12-27",
     title: b("Dofus : une icône pour chaque statistique", "Dofus: an icon for every stat"),
     summary: b(
       "PA, PM, portée, éléments, résistances, dommages, retrait : chaque statistique a son icône, dessinée par 1DIFF.",
