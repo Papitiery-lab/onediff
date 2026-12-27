@@ -11,10 +11,10 @@ import type { GalleryBuild } from "../gallery";
 import { CAPS, computeBuild, itemIcon, SLOT_IDS, type Build, type SlotId } from "../model";
 import { elementOf, spellHit, type Attacker, type Element, type PerElement, type Range3, type Target } from "../poutch/damage";
 import { at, dist, inZone, key, reach, same, walk, zoneKnown, type Cell, type Reach } from "../poutch/grid";
-import { isUsable, limitOf, spellsOf, type Cast, type SimSpell } from "../poutch/spells";
+import { isUsable, limitOf, spellsOf, weaponOf, type Cast, type SimSpell } from "../poutch/spells";
 import { range as span, type Buff, type Hit } from "../spell-damage";
 import { useBuilds } from "./my-data";
-import { EL_COLOR, EL_STAT, StatIcon, StatText } from "./stat-icon";
+import { EffectList, EL_COLOR, EL_STAT, StatIcon, StatText } from "./stat-icon";
 import { PoutchBoard, type Fx, type Tint } from "./poutch-board";
 import { ClassChip, ClassPicker } from "./ui";
 import { officialArt } from "../look";
@@ -24,7 +24,7 @@ type Lang = "fr" | "en";
 type Tool = "play" | "dummy" | "wall";
 type Active = { stat: Buff["stat"]; value: number; turns: number; spell: number };
 /** A spell cast. `bonus` = the bonuses active at that moment, to play the same hit again with another build. */
-type Shot = Cast & { kind: "cast"; n: number; name: string; img: string; ap: number; range: Range3 | null; crit: Range3 | null; color: string | null; el: Element | null; edge: boolean; melee: boolean; bonus: Active[]; gave: Active[]; swapped: boolean };
+type Shot = Cast & { kind: "cast"; n: number; name: string; img: string; ap: number; range: Range3 | null; crit: Range3 | null; color: string | null; el: Element | null; edge: boolean; melee: boolean; bonus: Active[]; gave: Active[]; swapped: boolean; from: Cell; aim: Cell; to: Cell };
 /** One line of the fight journal: everything done, newest first. */
 type Line = Shot | { kind: "walk"; n: number; turn: number; mp: number } | { kind: "dummy"; n: number; turn: number };
 /** The fight as it stood before an action, to take it back. */
@@ -48,7 +48,7 @@ function sheetOf(b: Pick<Build, "level" | "roll" | "slots" | "points" | "scrolls
     atk: {
       chars: { neutral: s.str, earth: s.str, fire: s.int, water: s.cha, air: s.agi }, power: s.power, damage: s.dmg,
       elementDamage: { neutral: s.dmgNeutral, earth: s.dmgEarth, fire: s.dmgFire, water: s.dmgWater, air: s.dmgAir },
-      critDamage: s.critDmg, spellPct: s.spellDmg, meleePct: s.meleeDmg, rangedPct: s.rangedDmg,
+      critDamage: s.critDmg, spellPct: s.spellDmg, weaponPct: s.weaponDmg, meleePct: s.meleeDmg, rangedPct: s.rangedDmg,
     },
   };
 }
@@ -106,7 +106,11 @@ export function PoutchUi() {
   const otherSheet = useMemo(() => (cat && other ? sheetOf(other, cat) : null), [other, cat]);
   const info = cat?.classBySlug.get(cls);
   const spells = useMemo(() => (info ? spellsOf(info.i) : []), [info]);
-  const byId = useMemo(() => new Map(spells.map((s) => [s.id, s])), [spells]);
+  const weaponIn = (b: Build | GalleryBuild | null) => (cat && b?.slots.weapon != null ? weaponOf(cat.itemById.get(b.slots.weapon)) : null);
+  const weapon = weaponIn(build);
+  const otherWeapon = weaponIn(other);
+  const spellById = useMemo(() => new Map(spells.map((s) => [s.id, s])), [spells]);
+  const byId = { get: (id: number) => (id < 0 ? (weapon?.id === id ? weapon : undefined) : spellById.get(id)) };
   const icons = useMemo(() => {
     if (!cat || !build) return {};
     return Object.fromEntries(SLOT_IDS.flatMap((s) => { const it = build.slots[s] == null ? undefined : cat.itemById.get(build.slots[s] as number); return it ? [[s, itemIcon(it.ic).replace("-64.png", "-128.png")]] : []; })) as Partial<Record<SlotId, string>>;
@@ -142,23 +146,24 @@ export function PoutchUi() {
   /** What a cast on `aim` does to the dummy: nothing when it stands outside the zone. */
   const strike = (s: SimSpell, aim: Cell) => {
     const melee = dist(me, dummy) <= 1;
+    const by = { melee, weapon: !!s.weapon };
     const hits = s.hits.filter((h) => inHit(h, aim, dummy));
-    const range = spellHit(hits, s.status === "random", atk, tgt, { melee });
-    const crit = spellHit(s.crit.filter((h) => inHit(h, aim, dummy)), s.status === "random", atk, tgt, { melee, crit: true });
+    const range = spellHit(hits, s.status === "random", atk, tgt, by);
+    const crit = spellHit(s.crit.filter((h) => inHit(h, aim, dummy)), s.status === "random", atk, tgt, { ...by, crit: true });
     return { melee, range, crit, edge: !!range && !same(aim, dummy), el: hits[0] ? elementOf(hits[0].el, atk.chars) : null };
   };
 
   const cast = (s: SimSpell, aim: Cell) => {
     const onTarget = same(aim, dummy);
     const place = canReach(s, aim);
-    const why = isUsable(s) ? (limit(s, onTarget) ?? (place === "ok" ? null : place)) : "nosim";
+    const why = isUsable(s) ? (limit(s, onTarget) ?? (place === "ok" ? null : place)) : s.weapon ? "noweapon" : "nosim";
     if (why) return show({ from: me, to: aim, color: "#b45309", text: t(`poutchWhy_${why}`), hit: false, melee: false, refused: true });
     remember();
     const { melee, range, crit, edge, el } = strike(s, aim);
     const color = el && EL_COLOR[el];
     const gave = s.buffs.map((b) => ({ stat: b.stat, value: b.min, turns: b.duration, spell: s.id }));
     const swapped = s.swap && onTarget;
-    setLog([{ kind: "cast", n: log.length + 1, name: s.name[en], img: s.img, spell: s.id, turn, onTarget, ap: s.ap, melee, range, crit, color, el, edge, bonus: active, gave, swapped }, ...log]);
+    setLog([{ kind: "cast", n: log.length + 1, name: s.name[en], img: s.img, spell: s.id, turn, onTarget, ap: s.ap, melee, range, crit, color, el, edge, bonus: active, gave, swapped, from: me, aim, to: dummy }, ...log]);
     setSpent({ ...spent, ap: spent.ap + s.ap });
     // Same bonus again: added up to the stack the game allows, otherwise renewed.
     const next = [...active];
@@ -251,10 +256,17 @@ export function PoutchUi() {
   const thisTurn = casts.filter((l) => l.turn === turn);
   const round = thisTurn.filter((l) => l.range);
   const add = (ls: { range: Range3 | null }[]) => ls.reduce((n, l) => ({ min: n.min + (l.range?.min ?? 0), max: n.max + (l.range?.max ?? 0), avg: n.avg + (l.range?.avg ?? 0) }), { min: 0, max: 0, avg: 0 });
-  const replay = (s: Sheet) => add(round.map((l) => { const sp = byId.get(l.spell); return { range: sp ? spellHit(sp.hits, sp.status === "random", boosted(s.atk, l.bonus), tgt, { melee: l.melee }) : null }; }));
+  // The other build plays the same casts, but strikes with its own weapon: nothing when that one does not reach.
+  const theirWeapon = (l: Shot) => (otherWeapon && reach(otherWeapon.range, l.from, l.aim, walls) === "ok" ? otherWeapon : null);
+  const replay = (s: Sheet) => add(round.map((l) => {
+    const sp = l.spell < 0 ? theirWeapon(l) : byId.get(l.spell);
+    const lands = sp?.hits.filter((h) => inZone(h.shape, h.p1, h.p2, l.from, l.aim, l.to));
+    return { range: sp && lands ? spellHit(lands, sp.status === "random", boosted(s.atk, l.bonus), tgt, { melee: l.melee, weapon: !!sp.weapon }) : null };
+  }));
   const mine = add(round);
   const theirs = otherSheet ? replay(otherSheet) : null;
-  const roundAp = thisTurn.reduce((n, l) => n + l.ap, 0);
+  const theirAp = thisTurn.reduce((n, l) => n + (l.spell < 0 ? (theirWeapon(l)?.ap ?? 0) : l.ap), 0);
+  const struck = round.some((l) => l.spell < 0);
   const fmt = (r: { min: number; max: number }) => (r.min === r.max ? `${r.min}` : `${r.min} ${t("poutchTo")} ${r.max}`);
   const nameOf = (id: number) => byId.get(id)?.name[en] ?? "";
   const shown = spells.filter((s) => s.common === (tab === "common") && (showAll || isUsable(s))).sort((a, b) => a.level - b.level);
@@ -264,8 +276,8 @@ export function PoutchUi() {
   const buffText = (b: { stat: Buff["stat"]; value: number; turns: number }) => `+${b.value} ${t(`poutchBuff_${b.stat}`)}`;
   const turnsText = (n: number) => (n < 0 ? t("poutchWholeFight") : n === 0 ? t("poutchThisTurn") : t("poutchTurns", { n }));
   const why = spell ? (limit(spell) ?? (selfOnly(spell) ? null : canReach(spell, dummy) === "ok" ? null : canReach(spell, dummy))) : null;
-  const preview = spell && spell.hits.length ? spellHit(spell.hits, spell.status === "random", atk, tgt, { melee: dist(me, dummy) <= 1 }) : null;
-  const previewCrit = spell && spell.crit.length ? spellHit(spell.crit, spell.status === "random", atk, tgt, { melee: dist(me, dummy) <= 1, crit: true }) : null;
+  const preview = spell && spell.hits.length ? spellHit(spell.hits, spell.status === "random", atk, tgt, { melee: dist(me, dummy) <= 1, weapon: !!spell.weapon }) : null;
+  const previewCrit = spell && spell.crit.length ? spellHit(spell.crit, spell.status === "random", atk, tgt, { melee: dist(me, dummy) <= 1, crit: true, weapon: !!spell.weapon }) : null;
   const buildOptions = (
     <>
       {saved.length > 0 && <optgroup label={t("myBuilds")}>{saved.map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}</optgroup>}
@@ -300,7 +312,7 @@ export function PoutchUi() {
             </div>
           </div>
           <p className="px-3 pt-1.5 text-xs text-muted-foreground" aria-live="polite">
-          {tool === "dummy" ? t("poutchHelpDummy") : tool === "wall" ? t("poutchHelpWall") : spell ? (selfOnly(spell) ? t("poutchHelpSelf") : t("poutchHelpCast")) : t("poutchHelpWalk")}
+          {tool === "dummy" ? t("poutchHelpDummy") : tool === "wall" ? t("poutchHelpWall") : spell ? (selfOnly(spell) ? t("poutchHelpSelf") : t(!spell.weapon ? "poutchHelpCast" : isUsable(spell) ? "poutchHelpStrike" : "poutchWeaponNoSim")) : t("poutchHelpWalk")}
         </p>
           <PoutchBoard me={me} dummy={dummy} walls={walls} tint={tint} onCell={tap} aim={pointed} onDummy={tool === "play" && !!spell && !selfOnly(spell) && canReach(spell, dummy) === "ok"}
             onAim={(c) => setAimed((old) => (c && old && same(c, old) ? old : c))}
@@ -313,6 +325,19 @@ export function PoutchUi() {
                   <button key={id} type="button" aria-pressed={tab === id} onClick={() => setTab(id)} className={cn("rounded-lg border px-1 text-xs leading-tight", tab === id ? "border-brand bg-brand/15 font-semibold" : "border-border text-muted-foreground hover:border-brand/50")}>{t(label)}</button>
                 ))}
               </div>
+          <button type="button" disabled={!weapon} aria-pressed={!!weapon && sel === weapon.id} title={weapon?.name[en]}
+            aria-label={weapon ? `${t("poutchWeapon")} : ${weapon.name[en]}, ${weapon.ap} ${t("stat.ap")}` : t("poutchNoWeapon")}
+            onClick={() => { if (!weapon) return; setSel(sel === weapon.id ? null : weapon.id); setTool("play"); }}
+            className={cn("relative mb-1.5 flex w-14 shrink-0 flex-col items-center justify-center gap-1 rounded-lg border-2 bg-muted px-0.5 text-center text-[11px] leading-tight", weapon && sel === weapon.id ? "border-brand font-semibold ring-2 ring-brand/40" : weapon ? "border-border hover:border-brand/50" : "border-dashed border-border text-muted-foreground")}>
+            {weapon ? (
+              <>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={weapon.img} alt="" width={44} height={44} className={cn("size-11 object-contain", (!isUsable(weapon) || limit(weapon)) && "opacity-40 grayscale")} />
+                {t("poutchWeapon")}
+                <span className="absolute top-0 right-0 rounded-bl-md bg-background/90 px-1 text-[11px] leading-4 font-bold tabular-nums">{weapon.ap}</span>
+              </>
+            ) : t("poutchNoWeapon")}
+          </button>
           <ul className="grid min-w-0 flex-1 auto-cols-[46px] grid-flow-col grid-cols-none grid-rows-[46px_46px] gap-1.5 overflow-x-auto overscroll-x-contain pb-1.5">
             {shown.map((s) => {
               const lim = isUsable(s) ? limit(s) : "no";
@@ -420,7 +445,7 @@ export function PoutchUi() {
                     {[
                       `${spell.ap} ${t("stat.ap")}`,
                       selfOnly(spell) ? t("poutchSelf") : t("poutchSpellRange", { range: spell.range.min === maxOf(spell) ? maxOf(spell) : `${spell.range.min}-${maxOf(spell)}` }),
-                      spell.range.line && !selfOnly(spell) && t("poutchInLine"),
+                      spell.range.line && !selfOnly(spell) && t(spell.range.diagonal ? "poutchInLineDiag" : "poutchInLine"),
                       spell.range.sight === false && !selfOnly(spell) && t("poutchNoSight"),
                       spell.perTurn && t("poutchPerTurn", { n: spell.perTurn }),
                       spell.perTarget && t("poutchPerTarget", { n: spell.perTarget }),
@@ -429,7 +454,7 @@ export function PoutchUi() {
                   </p>
                 </div>
                 {isUsable(spell) && (
-                  <button type="button" onClick={() => cast(spell, selfOnly(spell) ? me : dummy)} disabled={!!why} className="btn-press h-11 shrink-0 bg-brand px-4 text-sm font-bold text-on-brand disabled:opacity-40">{t("poutchCastShort")}</button>
+                  <button type="button" onClick={() => cast(spell, selfOnly(spell) ? me : dummy)} disabled={!!why} className="btn-press h-11 shrink-0 bg-brand px-4 text-sm font-bold text-on-brand disabled:opacity-40">{t(spell.weapon ? "poutchStrike" : "poutchCastShort")}</button>
                 )}
               </div>
               {why && isUsable(spell) && <p className="text-sm font-medium text-mustard-text">{t(`poutchWhy_${why}`)}</p>}
@@ -457,7 +482,11 @@ export function PoutchUi() {
               {spell.status === "random" && <p className="text-xs text-muted-foreground">{t("poutchRandom")}</p>}
               {spell.unsureBuffs && <p className="text-xs text-muted-foreground">{t("poutchUnsure")}</p>}
               {spell.hits.some((h) => !zoneKnown(h.shape)) && <p className="text-xs text-muted-foreground">{t("poutchZoneUnknown")}</p>}
-              {spell.status === "no" && <p className="text-sm text-muted-foreground">{spell.text[en]} {t("poutchNoSim")}</p>}
+              {!!spell.weapon?.others.length && (
+                <div className="space-y-1 text-xs text-muted-foreground"><p>{t("poutchWeaponOthers")}</p><EffectList inline meta={cat.meta} effects={spell.weapon.others} lang={lang} /></div>
+              )}
+              {spell.weapon && spell.status === "no" && <p className="text-sm text-muted-foreground">{t("poutchWeaponNoSim")}</p>}
+              {!spell.weapon && spell.status === "no" && <p className="text-sm text-muted-foreground">{spell.text[en]} {t("poutchNoSim")}</p>}
             </div>
           )}
           {active.length > 0 && (
@@ -492,7 +521,8 @@ export function PoutchUi() {
                   </div>
                 ))}
                 <p>{gap === 0 ? t("poutchCompareSame") : t(gap > 0 ? "poutchCompareMore" : "poutchCompareLess", { n: Math.abs(gap) })}</p>
-                {otherSheet.ap + gained("ap") < roundAp && <p className="text-mustard-text">{t("poutchCompareAp", { have: otherSheet.ap, need: roundAp })}</p>}
+                {struck && <p className="text-muted-foreground">{t("poutchCompareWeapon")}</p>}
+                {otherSheet.ap + gained("ap") < theirAp && <p className="text-mustard-text">{t("poutchCompareAp", { have: otherSheet.ap, need: theirAp })}</p>}
               </div>
             );
           })()}

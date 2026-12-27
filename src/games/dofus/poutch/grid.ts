@@ -33,13 +33,15 @@ export function sees(a: Cell, b: Cell, obstacles: ReadonlySet<string>): boolean 
 }
 
 export type Reach = "ok" | "range" | "line" | "sight";
-export type RangeRule = { min: number; max: number; line?: boolean; sight?: boolean };
+export type RangeRule = { min: number; max: number; line?: boolean; sight?: boolean; diagonal?: boolean };
 
 /** Whether a spell with this range can target `to` from `from`. */
 export function reach(rule: RangeRule, from: Cell, to: Cell, obstacles: ReadonlySet<string>): Reach {
-  const d = dist(from, to);
+  // For what aims in diagonal too (axes), a diagonal cell is one step away.
+  const slant = !!rule.diagonal && Math.abs(from.x - to.x) === Math.abs(from.y - to.y);
+  const d = slant ? Math.abs(from.x - to.x) : dist(from, to);
   if (d < rule.min || d > rule.max) return "range";
-  if (rule.line && !aligned(from, to)) return "line";
+  if (rule.line && !slant && !aligned(from, to)) return "line";
   if (rule.sight !== false && !sees(from, to, obstacles)) return "sight";
   return "ok";
 }
