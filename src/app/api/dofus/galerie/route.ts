@@ -1,3 +1,4 @@
+import { neutralName } from "@/core/account/public-name";
 import { currentUser } from "@/core/account/current";
 import items from "@/games/dofus/data/items.json";
 import sets from "@/games/dofus/data/sets.json";
@@ -13,7 +14,7 @@ const clsBySlug = new Map((classes as unknown as ClassInfo[]).map((c) => [c.s, c
 const newId = () => `g-${crypto.randomUUID().replace(/-/g, "").slice(0, 16)}`;
 
 /** The name shown publicly: the pseudonym the player chose, else a neutral one. Never `users.name` (it can come from the e-mail address). */
-const neutral = (userId: string) => `Joueur-${userId.replace(/-/g, "").slice(0, 4)}`;
+const neutral = neutralName;
 
 type Row = { id: string; user_id: string; author: string; username: string | null; data: Omit<GalleryBuild, "id" | "author" | "official" | "at">; source: GalleryBuild["source"] | null; published_at: string };
 
