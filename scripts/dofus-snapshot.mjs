@@ -97,7 +97,23 @@ const classes = breeds
   .sort((a, b) => a.i - b.i);
 
 // Spells of each class (DofusDB): name, description, icon and the stats of the highest rank.
-const ids = breeds.flatMap((b) => b.breedSpellsId ?? []);
+// Each of a class's 22 spell slots holds TWO spells in Dofus 3: the spell and its variant (spell-variants, 22 rows per class).
+const variantOf = new Map(); // variant spell id -> base spell id
+const breedOfSpell = new Map();
+for (const b of breeds) {
+  for (const id of b.breedSpellsId ?? []) breedOfSpell.set(id, b.id);
+  const rows = [];
+  for (;;) {
+    const page = await get(`https://api.beta.dofusdb.fr/spell-variants?breedId=${b.id}&%24limit=50&%24skip=${rows.length}`);
+    rows.push(...page.data);
+    if (!page.data.length || rows.length >= page.total) break;
+  }
+  for (const r of rows) {
+    const base = r.spellIds.find((id) => (b.breedSpellsId ?? []).includes(id));
+    for (const id of r.spellIds) if (id !== base && base != null) { variantOf.set(id, base); breedOfSpell.set(id, b.id); }
+  }
+}
+const ids = [...breedOfSpell.keys()];
 const spells = [];
 for (let k = 0; k < ids.length; k += 30) {
   const part = ids.slice(k, k + 30);
@@ -116,14 +132,17 @@ for (let k = 0; k < ids.length; k += 30) {
     const top = ranks[ranks.length - 1];
     if (!top) continue;
     spells.push({
-      i: x.id, c: breeds.find((b) => (b.breedSpellsId ?? []).includes(x.id))?.id,
+      i: x.id, c: breedOfSpell.get(x.id), ...(variantOf.has(x.id) ? { v: variantOf.get(x.id) } : {}),
       n: x.name.fr, e: x.name.en, d: [strip(x.description?.fr), strip(x.description?.en)],
       img: x.img, ap: top.apCost, r: [top.minRange, top.range], cr: top.criticalHitProbability,
       lvl: ranks[0].minPlayerLevel, pt: top.maxCastPerTurn, cd: top.minCastInterval, line: !!top.castInLine, los: !!top.castTestLos,
     });
   }
 }
-spells.sort((a, b) => a.c - b.c || a.lvl - b.lvl || a.i - b.i);
+// Per class: the slots in level order, each base spell followed by its variant.
+const slotKey = (x) => x.v ?? x.i;
+const baseLvl = new Map(spells.filter((x) => x.v == null).map((x) => [x.i, x.lvl]));
+spells.sort((a, b) => a.c - b.c || (baseLvl.get(slotKey(a)) ?? 0) - (baseLvl.get(slotKey(b)) ?? 0) || slotKey(a) - slotKey(b) || (a.v ? 1 : 0) - (b.v ? 1 : 0));
 
 const write = (name, data) => writeFileSync(new URL(name, OUT), JSON.stringify(data));
 // ONLY_SPELLS=1 keeps the other files as they are (a patch of the spells without touching items).

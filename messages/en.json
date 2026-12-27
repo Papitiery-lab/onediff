@@ -7370,6 +7370,7 @@
     "tip_mistake": "Mistakes to avoid",
     "tipSource": "Seen at",
     "classVideos": "Videos of this class",
-    "classAllVideos": "All videos of this class"
+    "classAllVideos": "All videos of this class",
+    "spellVariant": "Variant of {name}"
   }
 }
