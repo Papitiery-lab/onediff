@@ -59,7 +59,7 @@ export function PoutchBoard({ me, dummy, walls, tint, onCell, cls, sex, icons, f
   const a = fx && px(fx.from);
   const b = fx && px(fx.to);
   return (
-    <svg viewBox={`0 0 ${w} ${h}`} className="mx-auto block w-full max-w-[680px] touch-manipulation select-none" role="group" aria-label={labels.board}>
+    <svg viewBox={`0 0 ${w} ${h}`} className="mx-auto block w-full max-w-[680px] lg:max-w-[540px] touch-manipulation select-none" role="group" aria-label={labels.board}>
       <defs>
         <clipPath id={clip}><rect width={w} height={h} /></clipPath>
       </defs>
