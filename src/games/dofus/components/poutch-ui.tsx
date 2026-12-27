@@ -154,7 +154,7 @@ export function PoutchUi() {
             })}
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <button type="button" onClick={cast} className="h-11 rounded-lg bg-brand px-5 text-sm font-semibold text-white">{t("poutchCast", { spell: t(`poutchSpell_${spell.id}`) })}</button>
+            <button type="button" onClick={cast} aria-disabled={why !== "ok"} className={`h-11 rounded-lg px-5 text-sm font-semibold ${why === "ok" ? "bg-brand text-white" : "border border-border bg-muted text-muted-foreground"}`}>{t("poutchCast", { spell: t(`poutchSpell_${spell.id}`) })}</button>
             <span className={`text-sm ${why === "ok" ? "text-emerald-500" : "text-amber-500"}`}>{why === "ok" ? t("poutchWhy_ok") : label(why)}</span>
             <span className="ml-auto flex gap-2">
               <button type="button" onClick={newTurn} className="h-10 rounded-lg border border-border px-3 text-sm">{t("poutchNewTurn")}</button>
