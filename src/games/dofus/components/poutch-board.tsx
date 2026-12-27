@@ -66,8 +66,32 @@ function Dummy({ x, y, hurt }: { x: number; y: number; hurt: number | null }) {
   );
 }
 
+/** A summon on the board. */
+export type AllyMark = { n: number; at: Cell; img: string; label: string; /** It does nothing by itself: drawn smaller, without a number. */ object: boolean };
+
+/** A summon, drawn by 1DIFF: a standing token with the icon of the spell that brought it, and its number. */
+function Token({ ally, x, y, on, clip }: { ally: AllyMark; x: number; y: number; on: boolean; clip: string }) {
+  return (
+    <g style={{ transform: `translate(${x}px, ${y}px)` }} className="motion-safe:transition-transform motion-safe:duration-300" role="img" aria-label={ally.object ? ally.label : `${ally.n}. ${ally.label}`}>
+      <g transform={ally.object ? "scale(.72)" : undefined}>
+      <ellipse cy={1} rx={13} ry={5.5} fill="#000" opacity={0.3} />
+      <path d="M-9 -1L-5 -8H5L9 -1C5 3 -5 3 -9 -1Z" fill="#6d4591" stroke="#2a1a12" strokeWidth={1.4} strokeLinejoin="round" />
+      <circle cy={-24} r={17} fill="#2a1a12" />
+      <image href={ally.img} x={-15} y={-39} width={30} height={30} clipPath={`url(#${clip})`} preserveAspectRatio="xMidYMid slice" />
+      <circle cy={-24} r={15.6} fill="none" stroke={on ? "#22c55e" : "#c79be8"} strokeWidth={2.6} />
+      {!ally.object && (
+        <g transform="translate(13 -12)">
+          <circle r={7} fill="#6d4591" stroke="#fff" strokeWidth={1.4} />
+          <text y={3.6} textAnchor="middle" fontSize={10} fontWeight={800} fill="#fff">{ally.n}</text>
+        </g>
+      )}
+      </g>
+    </g>
+  );
+}
+
 /** The board: field, colours of the cells, walls, the character in its gear, the dummy, and the last hit. */
-export function PoutchBoard({ me, dummy, walls, tint, onCell, onAim, aim, onDummy, carried, land, forecast, traps, cls, sex, icons, fx, labels }: {
+export function PoutchBoard({ me, dummy, walls, tint, onCell, onAim, aim, onDummy, carried, land, forecast, traps, allies, who, onAlly, cls, sex, icons, fx, labels }: {
   me: Cell; dummy: Cell; walls: ReadonlySet<string>; tint: (c: Cell) => Tint | null; onCell: (c: Cell) => void;
   /** The cell under the finger or the mouse, null when it leaves. */
   onAim: (c: Cell | null) => void; aim: Cell | null;
@@ -76,17 +100,22 @@ export function PoutchBoard({ me, dummy, walls, tint, onCell, onAim, aim, onDumm
   /** The dummy is on the shoulders of the character. */
   carried: boolean;
   /** Where each would end up after the spell being aimed. */
-  land: { me: Cell | null; dummy: Cell | null } | null;
+  land: { me: Cell | null; dummy: Cell | null; others: Cell[] } | null;
   /** What the chosen spell would deal from here, written under the dummy. */
   forecast: string | null;
   traps: TrapMark[];
+  allies: AllyMark[];
+  /** Who plays: 0 for the character, else a summon. */
+  who: number;
+  /** Touching a summon, not only the cell under it, chooses it. */
+  onAlly: boolean;
   cls: string; sex: "m" | "f"; icons: Partial<Record<SlotId, string>>; fx: Fx | null; labels: { board: string; me: string };
 }) {
   const clip = useId();
   const w = COLS * W + W / 2;
   const h = TOP + ((ROWS - 1) * W) / 4 + W / 4 + 4;
   const wallCells = FIELD.filter((c) => walls.has(key(c)));
-  const pieces: { c: Cell; kind: "wall" | "me" | "dummy" }[] = [...wallCells.map((c) => ({ c, kind: "wall" as const })), { c: me, kind: "me" as const }, { c: dummy, kind: "dummy" as const }];
+  const pieces: { c: Cell; kind: "wall" | "me" | "dummy" | "ally"; ally?: AllyMark }[] = [...wallCells.map((c) => ({ c, kind: "wall" as const })), { c: me, kind: "me" as const }, { c: dummy, kind: "dummy" as const }, ...allies.map((a) => ({ c: a.at, kind: "ally" as const, ally: a }))];
   pieces.sort((a, b) => a.c.x + a.c.y - (b.c.x + b.c.y) || Number(a.kind === "dummy") - Number(b.kind === "dummy"));
   const cellOf = (e: PointerEvent<SVGSVGElement>): Cell | null => {
     const m = e.currentTarget.getScreenCTM();
@@ -94,6 +123,9 @@ export function PoutchBoard({ me, dummy, walls, tint, onCell, onAim, aim, onDumm
     const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse());
     const d = px(dummy);
     if (onDummy && Math.abs(p.x - d.x) < 19 && p.y < d.y + 6 && p.y > d.y - 60) return dummy;
+    // The closest to the front first.
+    const hit = onAlly && [...allies].sort((i, j) => px(j.at).y - px(i.at).y).find((i) => { const q = px(i.at); return Math.abs(p.x - q.x) < 17 && p.y < q.y + 4 && p.y > q.y - 41; });
+    if (hit) return hit.at;
     return cellAt(p.x - W / 2, p.y - TOP, W, (c) => !!tint(c) && tint(c) !== "blocked");
   };
   const a = fx && px(fx.from);
@@ -112,6 +144,7 @@ export function PoutchBoard({ me, dummy, walls, tint, onCell, onAim, aim, onDumm
     >
       <defs>
         <clipPath id={clip}><rect width={w} height={h} /></clipPath>
+        <clipPath id={`${clip}t`}><circle cy={-24} r={15} /></clipPath>
       </defs>
       {FIELD.map((c) => {
         const k = key(c);
@@ -121,13 +154,14 @@ export function PoutchBoard({ me, dummy, walls, tint, onCell, onAim, aim, onDumm
         );
       })}
       <g pointerEvents="none">{traps.map((l) => <TrapMarks key={l.n} trap={l} />)}</g>
-      <polygon points={diamond(me, 0.86)} fill="none" stroke="#22c55e" strokeWidth={2} pointerEvents="none" />
+      {[{ n: 0, at: me }, ...allies].map((a) => <polygon key={a.n} points={diamond(a.at, 0.86)} fill="none" stroke={a.n === who ? "#22c55e" : a.n ? "#a86fd0" : "#94a3b8"} strokeWidth={2} pointerEvents="none" />)}
       <polygon points={diamond(dummy, 0.86)} fill="none" stroke="#ef4444" strokeWidth={2} pointerEvents="none" />
       {aim && <polygon points={diamond(aim, 0.94)} fill="rgba(255,255,255,.28)" stroke="#fff" strokeWidth={2.4} pointerEvents="none" />}
       {land?.dummy && <polygon points={diamond(land.dummy, 0.8)} fill="rgba(239,68,68,.28)" stroke="#ef4444" strokeWidth={2.4} strokeDasharray="5 4" pointerEvents="none" />}
+      {land?.others.map((c) => <polygon key={key(c)} points={diamond(c, 0.8)} fill="rgba(168,111,208,.35)" stroke="#a86fd0" strokeWidth={2.4} strokeDasharray="5 4" pointerEvents="none" />)}
       {land?.me && <polygon points={diamond(land.me, 0.8)} fill="rgba(34,197,94,.28)" stroke="#22c55e" strokeWidth={2.4} strokeDasharray="5 4" pointerEvents="none" />}
       <g pointerEvents="none" clipPath={`url(#${clip})`}>
-        {pieces.map(({ c, kind }) => {
+        {pieces.map(({ c, kind, ally }) => {
           const { x, y } = px(c);
           if (kind === "wall")
             return (
@@ -137,11 +171,12 @@ export function PoutchBoard({ me, dummy, walls, tint, onCell, onAim, aim, onDumm
                 <path d="M-20 -16L0 -26L20 -16L0 -6Z" fill="#9b99ad" />
               </g>
             );
+          if (ally) return <Token key={`a${ally.n}`} ally={ally} x={x} y={y} on={ally.n === who} clip={`${clip}t`} />;
           if (kind === "dummy") return <Dummy key="dummy" x={x} y={carried ? y - 58 : y} hurt={fx?.hit ? fx.id : null} />;
           const toward = fx && !fx.hit ? 0 : fx && b ? Math.sign(b.x - x) * 5 : 0;
           return (
             <g key="me" style={{ transform: `translate(${x - 33}px, ${y - 72}px)` }} className="motion-safe:transition-transform motion-safe:duration-300">
-              <g key={fx?.id ?? 0} className={cn(fx && !fx.refused && "poutch-lunge")} style={{ "--lx": `${toward}px` } as CSSProperties}>
+              <g key={fx?.id ?? 0} className={cn(fx && !fx.refused && who === 0 && "poutch-lunge")} style={{ "--lx": `${toward}px` } as CSSProperties}>
                 <svg width={68} height={80}>
                   <ClassFigure cls={cls} sex={sex} icons={icons} label={labels.me} className="size-full" />
                 </svg>

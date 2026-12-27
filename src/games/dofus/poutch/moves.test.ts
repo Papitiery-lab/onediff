@@ -7,7 +7,7 @@ import { heading, play, type Places } from "./moves";
 const ME = at(2, 10);
 const go = (dx: number, dy = 0): Cell => ({ x: ME.x + dx, y: ME.y + dy });
 const places = (p: Partial<Places> = {}): Places => ({ me: ME, dummy: go(2), walls: new Set(), meBefore: null, dummyBefore: null, carried: false, ...p });
-const mv = (m: Partial<Move> & Pick<Move, "kind">): Move => ({ cells: 0, shape: 80, p1: 1, p2: 0, enemy: true, caster: "", fromCaster: false, before: false, when: "", ...m });
+const mv = (m: Partial<Move> & Pick<Move, "kind">): Move => ({ cells: 0, shape: 80, p1: 1, p2: 0, enemy: true, ally: false, caster: "", fromCaster: false, before: false, when: "", ...m });
 
 describe("Poutch movements", () => {
   it("pushes away from the caster, and stops on a wall with the cells left", () => {

@@ -20,6 +20,29 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 export const NOTES: ReleaseNote[] = [
   {
     date: "2026-12-27",
+    title: b("Dofus : tes invocations se battent au Poutch", "Dofus: your summons fight in the Poutch"),
+    summary: b(
+      "Pose tes invocations sur la grille, déplace-les et lance leurs sorts, tour après tour.",
+      "Put your summons on the grid, move them and cast their spells, turn after turn.",
+    ),
+    groups: [
+      {
+        title: b("Dofus", "Dofus"),
+        items: [
+          b(
+            "Tofu, Poupées, Tourelles, Bombes, Doubles : chaque invocation a ses PV, ses PA, ses PM et ses sorts, calculés avec les caractéristiques de ton stuff. Les dégâts restent provisoires.",
+            "Tofu, Dolls, Turrets, Bombs, Doubles: each summon has its own health, AP, MP and spells, worked out from the stats of your gear. Damage is still provisional.",
+          ),
+          b(
+            "Ta limite d'invocations est respectée. Tes boosts, tes échanges de place et tes pièges marchent aussi avec elles.",
+            "Your summon limit applies. Your boosts, place swaps and traps work with them too.",
+          ),
+        ],
+      },
+    ],
+  },
+  {
+    date: "2026-12-27",
     title: b("Dofus : pose tes pièges au Poutch", "Dofus: lay your traps in the Poutch"),
     summary: b(
       "Construis un réseau de pièges, pousse le Poutch dedans et regarde la chaîne se déclencher.",

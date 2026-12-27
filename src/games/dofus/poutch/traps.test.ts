@@ -12,7 +12,7 @@ const SRAM = spellsOf(4);
 const kind = (name: string) => SRAM.find((s) => s.name[0] === name)!.trap!;
 const lay = (n: number, name: string, c: Cell): Laid => ({ n, spell: n, at: c, kind: kind(name) });
 const places = (traps: Laid[], p: Partial<Places> = {}): Places => ({ me: ME, dummy: go(2), walls: new Set(), meBefore: null, dummyBefore: null, carried: false, traps, ...p });
-const mv = (k: Move["kind"], cells = 0): Move => ({ kind: k, cells, shape: 80, p1: 1, p2: 0, enemy: true, caster: "", fromCaster: false, before: false, when: "" });
+const mv = (k: Move["kind"], cells = 0): Move => ({ kind: k, cells, shape: 80, p1: 1, p2: 0, enemy: true, ally: false, caster: "", fromCaster: false, before: false, when: "" });
 const names = (m: { sprung: { trap: Laid }[] }) => m.sprung.map((s) => s.trap.n);
 
 describe("traps of the Sram, from the data", () => {

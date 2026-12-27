@@ -1,0 +1,21 @@
+import type { BuffStat } from "../spell-damage";
+import type { Attacker, Element, PerElement } from "./damage";
+
+/** A bonus in play. `who`: who has it, 0 for the player, else the number of a summon. `wait`: turns before it starts. `of`: the only spell it is for. `n`: its rank among the spell's bonuses. */
+export type Active = { who: number; stat: BuffStat; value: number; turns: number; wait: number; spell: number; of?: number; n: number; once?: boolean };
+
+const CHAR_STAT: Partial<Record<BuffStat, Element[]>> = { str: ["neutral", "earth"], int: ["fire"], cha: ["water"], agi: ["air"] };
+export const per = (f: (e: Element) => number): PerElement => ({ neutral: f("neutral"), earth: f("earth"), fire: f("fire"), water: f("water"), air: f("air") });
+
+/** Sum of the bonuses already started for a stat; `of` = for that spell only. */
+export const total = (bonus: Active[], stat: BuffStat, of?: number) => bonus.filter((b) => b.stat === stat && b.wait === 0 && b.of === of).reduce((n, b) => n + b.value, 0);
+export const bonusOf = (bonus: Active[], who: number) => bonus.filter((b) => b.who === who);
+/** One turn later: what waits comes closer, what runs wears off. */
+export const nextTurn = (bonus: Active[]) => bonus.map((a) => (a.wait > 0 ? { ...a, wait: a.wait - 1 } : a.turns > 0 ? { ...a, turns: a.turns - 1 } : a)).filter((a) => a.turns !== 0 || a.wait > 0);
+
+/** The attacker with the bonuses cast during the fight. */
+export function boosted(a: Attacker, bonus: Active[]): Attacker {
+  const sum = (stat: BuffStat) => total(bonus, stat);
+  return { ...a, power: a.power + sum("power"), damage: a.damage + sum("dmg"), critDamage: a.critDamage + sum("critDmg"), spellPct: a.spellPct + sum("spellDmg"), meleePct: a.meleePct + sum("meleeDmg"), rangedPct: a.rangedPct + sum("rangedDmg"),
+    finalPct: (a.finalPct ?? 0) + sum("finalDmg"), pushDamage: (a.pushDamage ?? 0) + sum("pushDmg"), chars: per((e) => a.chars[e] + (Object.keys(CHAR_STAT) as BuffStat[]).reduce((n, k) => n + (CHAR_STAT[k]?.includes(e) ? sum(k) : 0), 0)) };
+}
