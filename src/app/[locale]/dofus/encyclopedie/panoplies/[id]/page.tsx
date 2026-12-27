@@ -2,8 +2,7 @@ import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { CATALOG } from "@/games/dofus/catalog";
-import { itemName } from "@/games/dofus/catalog-lite";
-import { EffectList } from "@/games/dofus/components/stat-icon";
+import { effectLine, itemName } from "@/games/dofus/catalog-lite";
 import { DofusSources } from "@/games/dofus/components/sources";
 import { ItemRow } from "@/games/dofus/components/enc";
 import { dofusSeo } from "@/games/dofus/seo";
@@ -55,7 +54,11 @@ export default async function SetPage({ params }: PageProps<"/[locale]/dofus/enc
           .map(([n, list]) => (
             <div key={n}>
               <h3 className="text-sm font-semibold">{t("pieces", { n: Number(n) })}</h3>
-              <EffectList meta={CATALOG.meta} effects={list} lang={l} className="mt-1.5 text-sm text-muted-foreground" />
+              <ul className="text-sm text-muted-foreground">
+                {list.map((e, i) => (
+                  <li key={i}>{effectLine(CATALOG.meta, e, l)}</li>
+                ))}
+              </ul>
             </div>
           ))}
       </section>

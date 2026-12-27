@@ -8,7 +8,6 @@ import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { CATALOG } from "@/games/dofus/catalog";
 import { className, itemName, statLabel } from "@/games/dofus/catalog-lite";
-import { StatIcon, statOfEffect } from "@/games/dofus/components/stat-icon";
 import { DofusSources } from "@/games/dofus/components/sources";
 import data from "@/games/dofus/data/patches.json";
 import { itemIcon } from "@/games/dofus/model";
@@ -48,7 +47,6 @@ async function Lines({ l }: { l: PatchChange[] }) {
           <span aria-hidden className={cn("w-3 shrink-0 text-center text-xs leading-5", MARK[x.m])}>{SYMBOL[x.m]}</span>
           <span className="sr-only">{t(`patchMark.${x.m}`)} :</span>
           <span className="min-w-0">
-            {x.k === "stat" && statOfEffect(x.stat as number) && <StatIcon k={statOfEffect(x.stat as number)!} className="mr-1.5 align-[-3px]" />}
             {name(x)}
             {x.a != null && x.b != null && (
               <span className="ml-2 inline-block rounded bg-muted px-1.5 text-xs leading-5 tabular-nums">

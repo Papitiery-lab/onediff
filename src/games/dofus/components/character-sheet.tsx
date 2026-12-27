@@ -11,7 +11,6 @@ import { lookOf, officialArt } from "../look";
 import { PERCENT_KEYS, RES_CAP, SLOT_IDS, STAT_GROUPS, canExo, itemIcon, type Build, type SlotId } from "../model";
 import { survivability } from "../solver";
 import { ClassFigure } from "./class-figure";
-import { StatIcon } from "./stat-icon";
 
 type Lang = "fr" | "en";
 type Passive = [nameFr: string, nameEn: string, fr: string[], en: string[]];
@@ -61,7 +60,7 @@ export function CharacterStage({ build, cat, open, onOpen, sex, symbol, children
             {!relic && <span className="absolute inset-x-0 bottom-0.5 truncate px-0.5 text-center text-[10px] leading-tight text-muted-foreground">{s === beast ? t("slotPet") : name}</span>}
           </>
         )}
-        {exo && <span className="absolute bottom-0 left-0 flex items-center gap-0.5 rounded-tr-lg rounded-bl-[11px] border-t border-r border-brand bg-background px-1 text-[11px] leading-4 font-bold">+1<StatIcon k={exo} className="size-3" /></span>}
+        {exo && <span className="absolute bottom-0 left-0 rounded-tr-lg rounded-bl-[11px] bg-brand px-1 text-[10px] leading-4 font-bold text-on-brand">+1 {t(`stat.${exo}` as "stat.ap")}</span>}
         {it && PASSIVES[it.i] && <span className="absolute -top-1 -right-1 size-3 rounded-full border-2 border-background bg-mustard" title={PASSIVES[it.i][lang === "en" ? 1 : 0]} />}
       </button>
     );
@@ -90,11 +89,11 @@ export function CharacterStage({ build, cat, open, onOpen, sex, symbol, children
 }
 
 const ELEMENTS = [
-  { id: "elNeutral", icon: "neutral", stat: "str", dmg: "dmgNeutral", res: "resNeutral", flat: "flatResNeutral", color: "#a7a196" },
-  { id: "elEarth", icon: "str", stat: "str", dmg: "dmgEarth", res: "resEarth", flat: "flatResEarth", color: "#b3793f" },
-  { id: "elFire", icon: "int", stat: "int", dmg: "dmgFire", res: "resFire", flat: "flatResFire", color: "#e2552c" },
-  { id: "elWater", icon: "cha", stat: "cha", dmg: "dmgWater", res: "resWater", flat: "flatResWater", color: "#3b97d8" },
-  { id: "elAir", icon: "agi", stat: "agi", dmg: "dmgAir", res: "resAir", flat: "flatResAir", color: "#55ab50" },
+  { id: "elNeutral", stat: "str", dmg: "dmgNeutral", res: "resNeutral", flat: "flatResNeutral", color: "#a7a196" },
+  { id: "elEarth", stat: "str", dmg: "dmgEarth", res: "resEarth", flat: "flatResEarth", color: "#b3793f" },
+  { id: "elFire", stat: "int", dmg: "dmgFire", res: "resFire", flat: "flatResFire", color: "#e2552c" },
+  { id: "elWater", stat: "cha", dmg: "dmgWater", res: "resWater", flat: "flatResWater", color: "#3b97d8" },
+  { id: "elAir", stat: "agi", dmg: "dmgAir", res: "resAir", flat: "flatResAir", color: "#55ab50" },
 ] as const;
 const IN_TABLE = new Set<string>(ELEMENTS.flatMap((e) => [e.stat, e.dmg, e.res, e.flat]));
 const TOP = ["ap", "mp", "range", "vit", "crit"] as const;
@@ -108,12 +107,12 @@ export function SheetTotals({ stats }: { stats: Record<string, number> }) {
       {TOP.map((k) => (
         <div key={k} className="flex flex-col-reverse">
           <dt className="truncate px-0.5 text-[11px] text-muted-foreground">{k === "crit" ? t("critShort") : t(`stat.${k}` as "stat.ap")}</dt>
-          <dd className="text-lg leading-tight font-bold tabular-nums sm:text-xl"><StatIcon k={k} className="mx-auto mb-1 block size-5" />{stats[k]}{k === "crit" ? " %" : ""}</dd>
+          <dd className="text-lg leading-tight font-bold tabular-nums sm:text-xl">{stats[k]}{k === "crit" ? " %" : ""}</dd>
         </div>
       ))}
       <div className="flex flex-col-reverse" title={t("survHint")}>
         <dt className="truncate px-0.5 text-[11px] text-muted-foreground">{t("stat.surv")}</dt>
-        <dd className="text-lg leading-tight font-bold tabular-nums sm:text-xl"><StatIcon k="surv" className="mx-auto mb-1 block size-5" />{survivability(stats)}</dd>
+        <dd className="text-lg leading-tight font-bold tabular-nums sm:text-xl">{survivability(stats)}</dd>
       </div>
     </dl>
   );
@@ -144,7 +143,8 @@ export function SheetStats({ stats }: { stats: Record<string, number> }) {
             return (
               <tr key={e.id} className="border-t border-border [&>td]:py-2">
                 <th scope="row" className="text-left font-medium">
-                  <span className="flex items-center gap-2"><StatIcon k={e.icon} className="size-[18px]" />{t(e.id)}</span>
+                  <span className="mr-2 inline-block size-2.5 rounded-[3px]" style={{ background: e.color }} aria-hidden />
+                  {t(e.id)}
                 </th>
                 <td className={cn("text-right", main ? "font-bold" : "")}>{stats[e.stat]}</td>
                 <td className={cn("text-right", main ? "font-bold" : "")}>{stats[e.dmg]}</td>
@@ -163,13 +163,13 @@ export function SheetStats({ stats }: { stats: Record<string, number> }) {
         </tbody>
       </table>
       <dl className="grid grid-cols-2 gap-x-5 border-t border-border pt-2 text-sm">
-          <div className="flex items-center justify-between gap-2 py-1 lg:hidden" title={t("survHint")}>
-            <dt className="flex items-center gap-1.5 text-muted-foreground"><StatIcon k="surv" />{t("stat.surv")}</dt>
+          <div className="flex items-baseline justify-between gap-2 py-1 lg:hidden" title={t("survHint")}>
+            <dt className="text-muted-foreground">{t("stat.surv")}</dt>
             <dd className="font-semibold tabular-nums">{survivability(stats)}</dd>
           </div>
           {rest.map((k) => (
-            <div key={k} className="flex items-center justify-between gap-2 py-1">
-              <dt className="flex min-w-0 items-center gap-1.5 leading-tight text-muted-foreground"><StatIcon k={k} /><span className="min-w-0">{t(`stat.${k}` as "stat.ap")}</span></dt>
+            <div key={k} className="flex items-baseline justify-between gap-2 py-1">
+              <dt className="min-w-0 leading-tight text-muted-foreground">{t(`stat.${k}` as "stat.ap")}</dt>
               <dd className={cn("shrink-0 font-semibold tabular-nums", stats[k] < 0 && "text-danger")}>{stats[k]}{PERCENT_KEYS.has(k) ? " %" : ""}</dd>
             </div>
           ))}

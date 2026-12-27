@@ -7200,7 +7200,6 @@
     "encSeo": "Dofus 3 items, sets and classes with their effects, filtered by slot and level.",
     "encIntro": "{items} equipment items, {sets} sets and {classes} Dofus 3 classes.",
     "encItems": "Items",
-    "encCount": "{n, plural, one {# item} other {# items}}",
     "encSets": "Sets",
     "encClasses": "Classes",
     "slotFilter": "Slot",

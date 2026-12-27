@@ -20,29 +20,6 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 export const NOTES: ReleaseNote[] = [
   {
     date: "2026-12-27",
-    title: b("Dofus : une icône pour chaque statistique", "Dofus: an icon for every stat"),
-    summary: b(
-      "PA, PM, portée, éléments, résistances, dommages, retrait : chaque statistique a son icône, dessinée par 1DIFF.",
-      "AP, MP, range, elements, resistances, damage, removal: every stat has its own icon, drawn by 1DIFF.",
-    ),
-    groups: [
-      {
-        title: b("Dofus", "Dofus"),
-        items: [
-          b(
-            "Tu lis un objet d'un coup d'œil : un éclat pour les dommages, un bouclier pour les résistances, un moins rouge pour le retrait.",
-            "Read an item at a glance: a burst for damage, a shield for resistances, a red minus for removal.",
-          ),
-          b(
-            "Les icônes sont sur ta fiche, les objets, les exos, La Forge, le Poutch, la galerie et l'encyclopédie.",
-            "The icons are on your sheet, the items, the exos, The Forge, the training dummy, the gallery and the encyclopedia.",
-          ),
-        ],
-      },
-    ],
-  },
-  {
-    date: "2026-12-27",
     title: b("Dofus : les 20 classes ont leur personnage", "Dofus: all 20 classes have their own character"),
     summary: b(
       "Chaque classe a son propre personnage, homme et femme, dessiné par 1DIFF, sur ta fiche et au Poutch.",

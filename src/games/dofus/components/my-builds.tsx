@@ -10,7 +10,6 @@ import { className as classLabel } from "../catalog-lite";
 import { computeBuild, decodeBuild, encodeBuild, type Build } from "../model";
 import { newId, useBuilds } from "./my-data";
 import { useCatalog } from "./use-catalog";
-import { BuildStats } from "./stat-icon";
 
 type Lang = "fr" | "en";
 
@@ -48,7 +47,7 @@ export function MyBuilds() {
         <h2 className="text-lg font-bold">{t("importLinkTitle")}</h2>
         <p className="text-sm text-muted-foreground">{t("importLinkHelp")}</p>
         <div className="flex flex-col gap-2 sm:flex-row">
-          <input value={link} onChange={(e) => setLink(e.target.value)} placeholder={t("importLinkPlaceholder")} aria-label={t("importLinkTitle")} className="h-10 min-w-0 shrink-0 sm:flex-1 rounded-lg border border-border bg-background px-3 text-sm" />
+          <input value={link} onChange={(e) => setLink(e.target.value)} placeholder={t("importLinkPlaceholder")} aria-label={t("importLinkTitle")} className="h-10 flex-1 rounded-lg border border-border bg-background px-3 text-sm" />
           <button type="button" onClick={importLink} disabled={!link.trim()} className="btn-press h-10 bg-brand px-4 font-bold text-on-brand disabled:opacity-50">
             {t("importDo")}
           </button>
@@ -88,7 +87,9 @@ export function MyBuilds() {
                       </p>
                     </div>
                   </div>
-                  <BuildStats stats={c.stats} names={(k) => t(`stat.${k}` as "stat.ap")} />
+                  <p className="text-sm text-muted-foreground">
+                    {t("stat.ap")} {c.stats.ap} · {t("stat.mp")} {c.stats.mp} · {t("stat.range")} {c.stats.range} · {t("stat.vit")} {c.stats.vit}
+                  </p>
                   <div className="flex flex-wrap items-center gap-2">
                     <Link href={`/dofus/constructeur?b=${b.id}`} className="btn-press inline-flex h-9 items-center bg-brand px-3 text-sm font-bold text-on-brand">
                       {t("open")}

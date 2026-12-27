@@ -10,11 +10,10 @@ import { Link, useRouter } from "@/i18n/navigation";
 import { SectionTitle } from "@/components/common/section-title";
 import { CharacterStage, SheetPassives, SheetStats, SheetTotals } from "./character-sheet";
 import { ClassPicker, SegmentedButtons } from "./ui";
-import { className as classLabel, itemName, typeLabel, type Catalog } from "../catalog-lite";
+import { className as classLabel, effectLine, itemName, typeLabel, type Catalog } from "../catalog-lite";
 import { CAP_KEYS, EXO_KEYS, canExo, withExo, computeBuild, decodeBuild, encodeBuild, fitsSlot, fold, itemIcon, newBuild, parseItemList, slotsFor, type Build, type CapKey, type Item, type Roll, type SlotId } from "../model";
 import { useBuilds, newId } from "./my-data";
 import { useCatalog } from "./use-catalog";
-import { EffectList, StatIcon } from "./stat-icon";
 
 type Lang = "fr" | "en";
 const CAP_LABEL: Record<CapKey, string> = { vit: "vit", wis: "wis", str: "str", int: "int", cha: "cha", agi: "agi" };
@@ -22,10 +21,9 @@ const FIELD = "h-10 w-full rounded-lg border border-border bg-background px-3 te
 
 /** The effect lines shown under an item in the picker: the few that matter most in PvP come first. */
 const FIRST = [12, 8, 31, 28, 34, 63, 37, 17, 16, 75, 39, 64, 50, 26, 59, 9];
-function KeyLines({ it, cat, lang }: { it: Item; cat: Catalog; lang: Lang }) {
+function keyLines(it: Item, cat: Catalog, lang: Lang) {
   const rank = (id: number) => (FIRST.includes(id) ? FIRST.indexOf(id) : 99);
-  const first = [...it.f].sort((a, b) => rank(a[0]) - rank(b[0])).filter((e) => e[0] !== 98 && (e[1] !== 0 || e[2] !== 0)).slice(0, 4);
-  return <EffectList inline meta={cat.meta} effects={first} lang={lang} />;
+  return [...it.f].sort((a, b) => rank(a[0]) - rank(b[0])).filter((e) => e[0] !== 98 && (e[1] !== 0 || e[2] !== 0)).slice(0, 4).map((e) => effectLine(cat.meta, e, lang)).join(" · ");
 }
 
 export function BuildEditor() {
@@ -163,14 +161,16 @@ export function BuildEditor() {
                 <SegmentedButtons label={t("petOrMount")} value={open} onChange={(v) => setOpen(v)} items={[{ id: "pet" as const, label: t("slotPet") }, { id: "mount" as const, label: t("slotMount") }]} />
               )}
               {worn && (
-                <div className="grid grid-cols-[44px_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 rounded-lg bg-muted/60 p-2">
+                <div className="flex items-center gap-3 rounded-lg bg-muted/60 p-2">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={itemIcon(worn.ic)} alt="" width={44} height={44} className="size-11 shrink-0 object-contain" />
-                  <p className="truncate text-sm font-semibold">{itemName(worn, lang)}</p>
+                  <p className="min-w-0 flex-1 text-sm">
+                    <span className="block truncate font-semibold">{itemName(worn, lang)}</span>
+                    <span className="block text-xs text-muted-foreground">{keyLines(worn, cat, lang)}</span>
+                  </p>
                   <button type="button" onClick={() => setSlot(open)} className="flex h-10 shrink-0 items-center gap-1.5 rounded-lg border border-border px-3 text-sm hover:bg-muted">
                     <X className="size-3.5" aria-hidden /> {t("remove")}
                   </button>
-                  <div className="col-span-3 text-xs text-muted-foreground"><KeyLines it={worn} cat={cat} lang={lang} /></div>
                 </div>
               )}
               {worn && EXO_KEYS.some((k) => canExo(worn, k)) && (
@@ -181,8 +181,8 @@ export function BuildEditor() {
                       const on = build.exo?.[open] === k && canExo(worn, k);
                       const own = !canExo(worn, k);
                       return (
-                        <button key={k} type="button" aria-pressed={on} disabled={own} title={own ? t("exoOwn") : undefined} onClick={() => patch({ exo: withExo(build.exo, open, on ? null : k) })} className={cn("inline-flex h-10 min-w-16 items-center justify-center gap-1.5 rounded-lg border px-3 text-sm font-semibold disabled:opacity-40", on ? "border-brand bg-brand/20 ring-1 ring-brand" : "border-border hover:border-brand/60")}>
-                          <StatIcon k={k} className="size-5" /> +1 {t(`stat.${k}` as "stat.ap")}
+                        <button key={k} type="button" aria-pressed={on} disabled={own} title={own ? t("exoOwn") : undefined} onClick={() => patch({ exo: withExo(build.exo, open, on ? null : k) })} className={cn("h-10 min-w-16 rounded-lg border px-3 text-sm font-semibold disabled:opacity-40", on ? "border-brand bg-brand text-on-brand" : "border-border hover:border-brand/60")}>
+                          +1 {t(`stat.${k}` as "stat.ap")}
                         </button>
                       );
                     })}
@@ -214,7 +214,7 @@ export function BuildEditor() {
                           {typeLabel(cat.meta, it.t, lang)} · {t("lvl", { n: it.l })}
                           {it.s ? ` · ${itemName(cat.setById.get(it.s) ?? { n: "", e: "" }, lang)}` : ""}
                         </span>
-                        <span className="mt-0.5 block text-[11px] text-muted-foreground"><KeyLines it={it} cat={cat} lang={lang} /></span>
+                        <span className="block truncate text-[11px] text-muted-foreground">{keyLines(it, cat, lang)}</span>
                       </span>
                     </button>
                   </li>
@@ -228,10 +228,10 @@ export function BuildEditor() {
       </div>
 
       <aside className="min-w-0 space-y-4 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:sticky lg:top-24 lg:self-start">
-        <div className="sticky top-[var(--page-bar-top,4rem)] z-10 -mx-4 flex items-center gap-2.5 border-b border-border bg-background/95 px-4 py-2 backdrop-blur-md lg:hidden" aria-live="polite">
+        <div className="sticky top-[var(--page-bar-top,4rem)] z-10 -mx-4 flex items-center gap-3 border-b border-border bg-background/95 px-4 py-2 backdrop-blur-md lg:hidden" aria-live="polite">
           {(["ap", "mp", "range", "vit", "crit"] as const).map((k) => (
             <span key={k} className="flex flex-col-reverse text-center">
-              <span className="text-[11px] leading-tight text-muted-foreground">{k === "crit" ? t("critShort") : t(`stat.${k}` as "stat.ap")}</span> <b className="flex items-center justify-center gap-0.5 leading-tight whitespace-nowrap tabular-nums"><StatIcon k={k} className="size-3.5" />{result.stats[k]}{k === "crit" ? "%" : ""}</b>
+              <span className="text-[11px] leading-tight text-muted-foreground">{k === "crit" ? t("critShort") : t(`stat.${k}` as "stat.ap")}</span> <b className="leading-tight tabular-nums">{result.stats[k]}{k === "crit" ? " %" : ""}</b>
             </span>
           ))}
           <button type="button" onClick={save} className="btn-press ml-auto h-9 bg-brand px-3 text-sm font-bold text-on-brand">
@@ -304,7 +304,7 @@ export function BuildEditor() {
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">
             {CAP_KEYS.map((k) => (
               <label key={k} className="space-y-1 text-xs font-medium text-muted-foreground">
-                <span className="flex items-center gap-1.5"><StatIcon k={CAP_LABEL[k]} />{t(`stat.${CAP_LABEL[k]}` as "stat.vit")}</span>
+                {t(`stat.${CAP_LABEL[k]}` as "stat.vit")}
                 <input type="number" min={0} max={999} value={build.points[k] || ""} placeholder="0" onChange={(e) => patch({ points: { ...build.points, [k]: Math.min(999, Math.max(0, Math.floor(Number(e.target.value) || 0))) } })} className={cn(FIELD, "text-foreground")} />
               </label>
             ))}

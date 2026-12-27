@@ -11,7 +11,6 @@ import { computeBuild, encodeBuild, itemIcon, SLOT_IDS, type Build } from "../mo
 import { SegmentedButtons } from "./ui";
 import { newId, useBuilds } from "./my-data";
 import { useCatalog } from "./use-catalog";
-import { BuildStats } from "./stat-icon";
 
 type Lang = "fr" | "en";
 type Who = "all" | "official" | "players";
@@ -112,7 +111,9 @@ export function GalleryUi() {
                     <img key={it!.i} src={itemIcon(it!.ic)} alt={itemName(it!, lang)} title={itemName(it!, lang)} width={32} height={32} loading="lazy" className="size-8 rounded bg-muted object-contain" />
                   ))}
                 </div>
-                <BuildStats stats={c.stats} names={(k) => t(`stat.${k}` as "stat.ap")} />
+                <p className="text-sm text-muted-foreground">
+                  {t("stat.ap")} {c.stats.ap} · {t("stat.mp")} {c.stats.mp} · {t("stat.range")} {c.stats.range} · {t("stat.vit")} {c.stats.vit}
+                </p>
                 {b.source && (
                   <p className="text-xs text-muted-foreground">
                     {t("gallerySeen")}{" "}
