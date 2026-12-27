@@ -16,6 +16,6 @@ export const nextTurn = (bonus: Active[]) => bonus.map((a) => (a.wait > 0 ? { ..
 /** The attacker with the bonuses cast during the fight. */
 export function boosted(a: Attacker, bonus: Active[]): Attacker {
   const sum = (stat: BuffStat) => total(bonus, stat);
-  return { ...a, power: a.power + sum("power"), damage: a.damage + sum("dmg"), critDamage: a.critDamage + sum("critDmg"), spellPct: a.spellPct + sum("spellDmg"), meleePct: a.meleePct + sum("meleeDmg"), rangedPct: a.rangedPct + sum("rangedDmg"),
+  return { ...a, power: a.power + sum("power"), weaponPower: (a.weaponPower ?? 0) + sum("weaponPower"), damage: a.damage + sum("dmg"), critDamage: a.critDamage + sum("critDmg"), spellPct: a.spellPct + sum("spellDmg"), meleePct: a.meleePct + sum("meleeDmg"), rangedPct: a.rangedPct + sum("rangedDmg"),
     finalPct: (a.finalPct ?? 0) + sum("finalDmg"), pushDamage: (a.pushDamage ?? 0) + sum("pushDmg"), chars: per((e) => a.chars[e] + (Object.keys(CHAR_STAT) as BuffStat[]).reduce((n, k) => n + (CHAR_STAT[k]?.includes(e) ? sum(k) : 0), 0)) };
 }

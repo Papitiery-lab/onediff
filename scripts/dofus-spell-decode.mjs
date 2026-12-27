@@ -13,7 +13,7 @@ export const LAUNCH = new Set([792, 1160, 2160, 2794, 2795, 2960, 1017, 1019, 37
 /** Bonuses on the caster. `base` and `reach` are for one spell only (diceNum = its id, value = the bonus). */
 export const BUFF = {
   111: "ap", 128: "mp", 112: "dmg", 117: "range", 138: "power", 118: "str", 119: "agi", 123: "cha", 126: "int",
-  115: "crit", 418: "critDmg", 414: "pushDmg", 1171: "finalDmg", 2800: "meleeDmg", 2804: "rangedDmg", 2812: "spellDmg", 293: "base", 281: "reach", 182: "summons",
+  115: "crit", 418: "critDmg", 414: "pushDmg", 1171: "finalDmg", 2800: "meleeDmg", 2804: "rangedDmg", 2812: "spellDmg", 1144: "weaponPower", 293: "base", 281: "reach", 182: "summons",
 };
 /** "Damage taken x#1%", put on the enemy hit. */
 const TAKEN = 1163;
@@ -210,7 +210,7 @@ export function trap(effects, ranks) {
  * @param effects raw effect lines of one rank
  * @param start take also the lines whose condition holds when the fight starts (creatures: "not evolved yet", "no element yet")
  * @param hits (spellId) => does that sub-spell deal damage?
- * @returns {{ hits: any[][], random: any[][], other: boolean, buffs: any[][] }} `other`: some damage exists that `hits` does not contain
+ * @returns {{ hits: any[][], random: any[][], other: boolean, buffs: any[][], drawn: boolean }} `other`: some damage exists that `hits` does not contain; `drawn`: a bonus comes with each random hit
  */
 export function decode(effects, subDamage = () => false, start = false) {
   const sure = [];
@@ -239,11 +239,13 @@ export function decode(effects, subDamage = () => false, start = false) {
   }
   // Lines with different zones may never add up on one target (full damage in the centre, less around): not summed.
   const zones = new Set(sure.map(zoneKey));
-  if (zones.size > 1) return { hits: [], random: [], other: true, buffs };
+  if (zones.size > 1) return { hits: [], random: [], other: true, buffs, drawn: false };
   // Random lines are alternatives: kept only when they are the whole spell and all chances add up to 100 %.
-  const total = random.reduce((n, e) => n + e.random, 0);
-  if (random.length && (sure.length || Math.abs(total - 100) > 1)) return { hits: sure.map(row), random: [], other: true, buffs };
-  return { hits: sure.map(row), random: random.map(row), other, buffs };
+  // A bonus of the same group is drawn with its hit: its chance counts, its value cannot be told in advance.
+  const paired = (effects ?? []).filter((e) => e.random > 0 && e.group && BUFF[id(e)] && random.some((r) => r.group === e.group));
+  const total = [...random, ...paired].reduce((n, e) => n + e.random, 0);
+  if (random.length && (sure.length || Math.abs(total - 100) > 1)) return { hits: sure.map(row), random: [], other: true, buffs, drawn: false };
+  return { hits: sure.map(row), random: random.map(row), other, buffs, drawn: paired.length > 0 };
 }
 
 /** ok = every damage line read; p = the numbers are right but other damage exists; r = one of several, at random; x = damage we cannot state; u = no damage. */
@@ -282,7 +284,7 @@ export function verdict(ranks, text) {
 }
 
 const STAT_WORDS = { power: /puissance/i, dmg: /dommages/i, range: /portée/i, ap: /\bPA\b/, mp: /\bPM\b/, str: /force/i, agi: /agilité/i, cha: /chance/i, int: /intelligence/i,
-  crit: /critique/i, critDmg: /dommages critiques/i, pushDmg: /dommages poussée/i, finalDmg: /dommages finaux/i, meleeDmg: /mêlée/i, rangedDmg: /distance/i, spellDmg: /dommages aux sorts/i, base: /dommages/i, reach: /portée/i, summons: /invocations/i, taken: /dommages (?:qu'(?:elle|il) )?subi/i };
+  crit: /critique/i, critDmg: /dommages critiques/i, pushDmg: /dommages poussée/i, finalDmg: /dommages finaux/i, meleeDmg: /mêlée/i, rangedDmg: /distance/i, spellDmg: /dommages aux sorts/i, weaponPower: /puissance de l'arme/i, base: /dommages/i, reach: /portée/i, summons: /invocations/i, taken: /dommages (?:qu'(?:elle|il) )?subi/i };
 const DEPENDS = /\bsi\b|selon|lorsqu|chaque|aléatoire|tant qu|réduits?\b|invoque|•/i;
 const EFFECT_OF = Object.fromEntries([...Object.entries(BUFF), [TAKEN, "taken"]].map(([k, v]) => [v, Number(k)]));
 /**

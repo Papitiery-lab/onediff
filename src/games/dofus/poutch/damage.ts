@@ -19,6 +19,8 @@ export type Attacker = {
   /** % bonuses: on spells, on weapon hits, and by distance to the target. */
   spellPct: number;
   weaponPct: number;
+  /** Power for the weapon alone (Weapon Skill). */
+  weaponPower?: number;
   meleePct: number;
   rangedPct: number;
   /** % on the final damage: spells, passives of Dofus and legendary items. */
@@ -48,7 +50,7 @@ export const elementOf = (el: Hit["el"], chars: PerElement): Element => {
 
 /** base × (100 + characteristic + power) / 100, + flat damage, × % bonuses, then target resistances. */
 export function hit(base: number, el: Element, a: Attacker, t: Target, o: HitWith = {}): number {
-  const raw = (base * (100 + a.chars[el] + a.power)) / 100 + a.damage + a.elementDamage[el] + (o.crit ? a.critDamage : 0);
+  const raw = (base * (100 + a.chars[el] + a.power + (o.weapon ? (a.weaponPower ?? 0) : 0))) / 100 + a.damage + a.elementDamage[el] + (o.crit ? a.critDamage : 0);
   const boosted = raw * (1 + (o.weapon ? a.weaponPct : a.spellPct) / 100) * (1 + (o.melee ? a.meleePct : a.rangedPct) / 100);
   return Math.max(0, Math.floor(whole(boosted, a, t) * (1 - Math.min(t.resistPct[el], 50) / 100) - t.resistFlat[el]));
 }
