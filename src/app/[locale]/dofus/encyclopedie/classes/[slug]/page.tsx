@@ -153,12 +153,13 @@ function SpellDamageBlock({ sp, t }: { sp: number; t: TFn }) {
           {rows.map((r) => (
             <tr key={r.rank}>
               <td className="pr-2">{r.rank}</td>
-              <td className="pr-2">{r.hits.map((h) => `${t(`dmgEl_${h.el}`)} ${range(h)}${h.kind === "steal" ? ` (${t("dmgSteal")})` : ""}`).join(" + ")}</td>
-              <td>{r.crit.length ? r.crit.map((h) => range(h)).join(" + ") : "–"}</td>
+              <td className="pr-2">{r.hits.map((h) => `${t(`dmgEl_${h.el}`)} ${range(h)}${h.kind === "steal" ? ` (${t("dmgSteal")})` : ""}`).join(d.status === "random" ? ` ${t("dmgOr")} ` : " + ")}</td>
+              <td>{r.crit.length ? r.crit.map((h) => range(h)).join(d.status === "random" ? ` ${t("dmgOr")} ` : " + ") : "–"}</td>
             </tr>
           ))}
         </tbody>
       </table>
+      {d.status === "random" && <p className="mt-1 text-muted-foreground">{t("dmgRandom")}</p>}
       {d.status === "partial" && <p className="mt-1 text-muted-foreground">{t("dmgPartial")}</p>}
     </details>
   );

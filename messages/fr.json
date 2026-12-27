@@ -7312,12 +7312,16 @@
     "dmgBase": "Dégâts de base",
     "dmgCrit": "Critique",
     "dmgSteal": "vol de vie",
-    "dmgPartial": "Un autre effet de ce sort dépend de la vie, d'un état ou d'un autre sort : il n'est pas compté ici.",
-    "dmgUndecoded": "Dégâts non lus : ce sort dépend de la vie, d'un état ou d'un autre sort.",
+    "dmgPartial": "Ce sort peut faire d'autres dégâts sous condition (un état, un délai, un autre sort). Ils ne sont pas comptés ici.",
+    "dmgUndecoded": "Dégâts non chiffrés : ils dépendent d'un état, de la vie, d'une invocation ou d'un autre sort.",
     "dmgEl_w": "Eau",
     "dmgEl_e": "Terre",
     "dmgEl_a": "Air",
     "dmgEl_f": "Feu",
-    "dmgEl_n": "Neutre"
+    "dmgEl_n": "Neutre",
+    "dmgOr": "ou",
+    "dmgRandom": "Un seul de ces dégâts, tiré au hasard.",
+    "dmgEl_b": "Meilleur élément",
+    "dmgEl_z": "Pire élément"
   }
 }

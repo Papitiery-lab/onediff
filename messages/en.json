@@ -7312,12 +7312,16 @@
     "dmgBase": "Base damage",
     "dmgCrit": "Critical",
     "dmgSteal": "life steal",
-    "dmgPartial": "Another effect of this spell depends on life, a state or another spell: it is not counted here.",
-    "dmgUndecoded": "Damage not read: this spell depends on life, a state or another spell.",
+    "dmgPartial": "This spell can deal more damage under a condition (a state, a delay, another spell). It is not counted here.",
+    "dmgUndecoded": "Damage not given: it depends on a state, on life, on a summon or on another spell.",
     "dmgEl_w": "Water",
     "dmgEl_e": "Earth",
     "dmgEl_a": "Air",
     "dmgEl_f": "Fire",
-    "dmgEl_n": "Neutral"
+    "dmgEl_n": "Neutral",
+    "dmgOr": "or",
+    "dmgRandom": "Only one of these, picked at random.",
+    "dmgEl_b": "Best element",
+    "dmgEl_z": "Worst element"
   }
 }
