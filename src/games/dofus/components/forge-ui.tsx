@@ -1,36 +1,53 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { useLocale, useTranslations } from "next-intl";
-import { ArrowLeftRight, ChevronDown, ChevronLeft, ChevronRight, Hammer, Mars, RefreshCw, Save, Search, Swords, Venus } from "lucide-react";
+import { ArrowLeftRight, Check, ChevronDown, ChevronLeft, ChevronRight, Hammer, Mars, Pencil, RefreshCw, Save, Search, Swords, Venus } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { CopyButton } from "@/components/common/copy-button";
 import { toast } from "@/components/common/toaster";
 import { Link, useRouter } from "@/i18n/navigation";
 import { className as classLabel, itemName } from "../catalog-lite";
-import { browse, EFFORT, freshDraft, place, planOf, pointsOf, readDraft, remove, toggleKeep, wear, weighed, type Draft } from "../forge";
+import { browse, EFFORT, freshDraft, place, planOf, pointsOf, readDraft, remove, toggleKeep, wear, weighed, withClass, type Draft } from "../forge";
 import { noFilters, type ItemFilters } from "../item-search";
 import { conditionText, lockIssues } from "../locks";
 import { dracoKind, dracosFor, applyRune, canRune } from "../mage";
-import { canExo, computeBuild, decodeBuild, encodeBuild, parseItemList, SLOT_IDS, withExo, type Build, type Item, type SlotId } from "../model";
+import { canExo, computeBuild, decodeBuild, encodeBuild, itemIcon, parseItemList, PERCENT_KEYS, SLOT_IDS, withExo, type Build, type Item, type SlotId } from "../model";
 import { PASSIVE_RULES, passiveKind, passivesFor, stacksOf } from "../passives";
-import { scoreStats, solve, type SolvedBuild } from "../solver";
+import { scoreStats, solve, survivability, type SolvedBuild } from "../solver";
+import { ClassFigure } from "./class-figure";
 import { CharacterStage, SheetPassives, SheetStats, SheetTotals } from "./character-sheet";
-import { ForgeGoals } from "./forge-goals";
-import { DRACO_COLOR, ForgeOptions, optionsOn } from "./forge-options";
+import { ForgeFine, ForgeGoals, ForgeStyle, Stepper } from "./forge-goals";
+import { DRACO_COLOR, ForgeOptions } from "./forge-options";
+import { GearList } from "./gear-list";
 import { ItemPicker } from "./item-picker";
 import { ModePicker } from "./mode-ui";
 import { newId, useBuilds } from "./my-data";
 import { PieceSheet } from "./piece-sheet";
-import { StatText } from "./stat-icon";
-import { ClassPicker, SegmentedButtons } from "./ui";
+import { StatIcon } from "./stat-icon";
+import { ClassChip, ClassPicker, SegmentedButtons } from "./ui";
 import { useCatalog } from "./use-catalog";
 
 type Lang = "fr" | "en";
-type Tab = "goals" | "options" | "sheet";
+/** On a phone, one step at a time: the character, the way to play, then the build. A computer shows them side by side. */
+type View = "who" | "how" | "result";
 const KEY = "1diff:dofus:forge";
 const PLACES = 16;
+
+/** A part most players leave closed: its title says what is inside. */
+function Fold({ title, hint, children }: { title: string; hint?: string; children: ReactNode }) {
+  const colon = useLocale() === "en" ? ": " : " : ";
+  return (
+    <details className="group rounded-xl border border-dashed border-border open:border-solid">
+      <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-3 py-2 text-[15px] leading-snug sm:px-4 [&::-webkit-details-marker]:hidden">
+        <span className="min-w-0"><span className="font-semibold">{title}</span>{hint && <span className="text-muted-foreground">{colon}{hint}</span>}</span>
+        <ChevronDown className="size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden />
+      </summary>
+      <div className="space-y-3 px-2 pb-2 sm:px-3 sm:pb-3">{children}</div>
+    </details>
+  );
+}
 
 /** La Forge: one screen to make a build. The player places what they want, says what the build must reach, and the search fills the rest. */
 export function ForgeUi() {
@@ -41,7 +58,7 @@ export function ForgeUi() {
   const [saved, updateSaved, savedReady] = useBuilds();
   const [draft, setDraft] = useState<Draft>(() => freshDraft("pending"));
   const [ready, setReady] = useState(false);
-  const [tab, setTab] = useState<Tab>("goals");
+  const [view, setView] = useState<View>("who");
   /** The place whose items are being searched ("any": every place), or whose piece is open. */
   const [picking, setPicking] = useState<SlotId | "any" | null>(null);
   const [piece, setPiece] = useState<SlotId | null>(null);
@@ -52,6 +69,7 @@ export function ForgeUi() {
   const [listText, setListText] = useState("");
   const [unknown, setUnknown] = useState<string[]>([]);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const root = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const loaded = useRef(false);
 
@@ -78,12 +96,14 @@ export function ForgeUi() {
     const cls = p.get("classe") ?? "";
     const known = cat.classBySlug.has(cls);
     if (loaded.current && !opened && !item && !known) return;
+    const first = start && !opened && !item && !known ? start : null;
+    setView(opened || (first && Object.keys(first.build.slots).length > first.kept.length) ? "result" : known || first?.build.cls ? "how" : "who");
     setDraft((cur) => {
       let d = start ?? cur;
       if (opened) d = { ...d, build: opened, kept: SLOT_IDS.filter((s) => opened.slots[s] != null), plan: planOf(opened, cat.classBySlug.get(opened.cls)) };
-      if (item) d = place(d, item) ?? d;
       if (known) d = Object.keys(d.build.slots).length && d.build.cls !== cls ? { ...freshDraft(newId()), options: d.options, build: { ...freshDraft(newId()).build, cls } } : { ...d, build: { ...d.build, cls } };
-      return d;
+      if (item) d = place(d, item) ?? d;
+      return withClass(d, d.build.cls);
     });
     loaded.current = true;
     setReady(true);
@@ -115,12 +135,22 @@ export function ForgeUi() {
   const full = draft.kept.length >= PLACES;
   const running = progress !== null;
   const { list, at } = browse(results, draft);
-  const goals = draft.objectives.filter((o) => o.mode === "atLeast");
   const unmet = scoreStats(result.stats, draft.objectives).unmet;
+  const have = (k: string) => (k === "surv" ? survivability(result.stats) : (result.stats[k] ?? 0));
+  // A stat to raise counts as reached once the build brings some.
+  const reached = draft.objectives.filter((o) => (o.mode === "atLeast" ? !unmet.includes(o.stat) : have(o.stat) > 0)).length;
+  const unit = (k: string) => (PERCENT_KEYS.has(k) ? " %" : "");
+  const goalsText = draft.objectives.map((o) => (o.mode === "atLeast" ? `${o.value}${unit(o.stat)} ${statName(o.stat)}` : statName(o.stat))).join(", ");
+  const blocked = !cls || full || draft.objectives.length === 0 || issues.length > 0;
+  /** Moves to another step on a phone, from its top. */
+  const go = (v: View) => {
+    setView(v);
+    requestAnimationFrame(() => { if (!window.matchMedia("(min-width: 1024px)").matches) root.current?.scrollIntoView({ block: "start" }); });
+  };
   const slotName = (s: SlotId) => (s === "pet" || s === "mount" ? t("petOrMount") : t(`slots.${s}` as "slots.amulet"));
 
   const run = () => {
-    if (running || full || draft.objectives.length === 0 || issues.length > 0) return;
+    if (running || blocked) return;
     const [gens, pop] = EFFORT[draft.effort];
     const { passives } = draft.options;
     const stacks = Object.fromEntries(Object.keys(PASSIVE_RULES).flatMap((id) => { const it = cat.itemById.get(Number(id)); const n = it && passives[passiveKind(it)] ? stacksOf(it.i, passives.stacks) : 0; return n ? [[id, n]] : []; }));
@@ -138,6 +168,7 @@ export function ForgeUi() {
           setProgress(null);
           setResults(r.value);
           if (r.value[0]) setDraft((d) => ({ ...d, build: wear(d.build, r.value[0]) }));
+          if (!window.matchMedia("(min-width: 1024px)").matches) return go("result");
           stage.current?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest" });
           return;
         }
@@ -185,6 +216,7 @@ export function ForgeUi() {
   const fresh = () => {
     setDraft((d) => { const n = freshDraft(newId()); return { ...n, options: d.options, effort: d.effort, plan: d.plan ?? n.plan, objectives: d.objectives, build: { ...n.build, cls: d.build.cls, level: d.build.level, sex: d.build.sex } }; });
     setResults([]);
+    go("who");
   };
   const importList = () => {
     const r = parseItemList(listText, cat.items);
@@ -206,136 +238,201 @@ export function ForgeUi() {
   });
   const gems = Object.fromEntries(crafted.flatMap(({ s, draco }) => (draco ? [[s, DRACO_COLOR[dracoKind(draco)]]] : []))) as Partial<Record<SlotId, string>>;
   const uses = [["usesExo", crafted.filter((c) => c.exo).length], ["usesDraco", crafted.filter((c) => c.draco).length], ["usesTranscend", crafted.filter((c) => c.rune?.[0] === "t").length], ["usesOver", crafted.filter((c) => c.rune?.[0] === "o").length]] as const;
-  const missed = (k: string) => { const o = goals.find((x) => x.stat === k); return t("unmetBy", { stat: statName(k), have: result.stats[k] ?? 0, want: o?.value ?? 0 }); };
   const sex = build.sex ?? "m";
 
   const main = (
-    <button type="button" onClick={run} disabled={running || full || draft.objectives.length === 0 || issues.length > 0} className="btn-press relative flex h-12 min-w-0 flex-[1.4] items-center justify-center gap-2 overflow-hidden bg-brand px-3 font-bold text-on-brand disabled:opacity-60">
+    <button type="button" onClick={run} disabled={running || blocked} className="btn-press relative flex h-13 w-full items-center justify-center gap-2 overflow-hidden bg-brand px-3 text-base font-bold text-on-brand disabled:opacity-60">
       {running ? (
         <>
           <span aria-hidden className="absolute inset-y-0 left-0 bg-white/25 transition-[width] duration-150" style={{ width: `${Math.round(progress * 100)}%` }} />
-          <span className="relative text-sm whitespace-nowrap" aria-live="polite">{progress >= 1 ? t("finishing") : `${t("running")} ${Math.round(progress * 100)} %`}</span>
+          <span className="relative whitespace-nowrap" aria-live="polite">{progress >= 1 ? t("finishing") : `${t("running")} ${Math.round(progress * 100)} %`}</span>
         </>
-      ) : at >= 0 ? <><RefreshCw className="size-5 shrink-0" aria-hidden />{t("rerun")}</> : <><Hammer className="size-5 shrink-0" aria-hidden />{t("forgeFill")}</>}
+      ) : at >= 0 ? <><RefreshCw className="size-5 shrink-0" aria-hidden />{draft.kept.length ? t("forgeAgain") : t("rerun")}</> : <><Hammer className="size-5 shrink-0" aria-hidden />{t("forgeFind")}</>}
     </button>
   );
-  const second = "flex h-12 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-lg border border-border bg-card px-2 text-sm font-semibold hover:border-brand/60";
+  /** Why the button waits, when it does. */
+  const why = !cls ? t("forgeNeedClass") : draft.objectives.length === 0 ? t("goalNone") : full ? t("lockAll") : null;
+  const second = "flex h-12 min-w-0 items-center justify-center gap-1.5 rounded-lg border border-border bg-card px-2 text-sm font-semibold hover:border-info/60 disabled:opacity-50";
+  const stepOn = { who: 1, how: draft.kept.length ? 3 : 2, result: 3 }[view];
+  const keepLine = (
+    <div className="flex flex-wrap items-center gap-x-3 text-sm text-muted-foreground">
+      <p className="mr-auto">{full ? t("lockAll") : t(at >= 0 ? "forgeState" : "forgeStateFirst", { kept: draft.kept.length, left: PLACES - draft.kept.length })}</p>
+      {draft.kept.length > 0 && <button type="button" onClick={() => patch({ kept: [] })} className="min-h-9 underline underline-offset-2">{t("keepNone")}</button>}
+      {worn > draft.kept.length && <button type="button" onClick={() => patch({ kept: SLOT_IDS.filter((s) => build.slots[s] != null) })} className="min-h-9 underline underline-offset-2">{t("keepAll")}</button>}
+    </div>
+  );
+  const adder = (
+    <button type="button" onClick={() => openPicker("any")} className="flex h-12 w-full items-center gap-2.5 rounded-lg border border-border bg-background px-3 text-left text-muted-foreground hover:border-info/60">
+      <Search className="size-4 shrink-0" aria-hidden /><span className="truncate">{t("forgeAdd")}</span>
+    </button>
+  );
 
   return (
-    <div className="grid items-start gap-3 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-5 xl:grid-cols-[340px_minmax(0,1fr)_330px] min-[1400px]:-mx-10 min-[1400px]:grid-cols-[370px_minmax(0,1fr)_370px]">
-      <div className="min-w-0 space-y-3 lg:col-start-1 lg:row-span-2 lg:row-start-1 xl:col-start-2">
-        <button type="button" onClick={() => openPicker("any")} className="flex h-12 w-full items-center gap-2.5 rounded-lg border border-border bg-background px-3 text-left text-muted-foreground hover:border-brand/60">
-          <Search className="size-4 shrink-0" aria-hidden /><span className="truncate">{t("forgeAdd")}</span>
-        </button>
+    <div ref={root} className="grid scroll-mt-20 items-start gap-3 [--band-accent:var(--info)] lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-5 xl:grid-cols-[340px_minmax(0,1fr)_330px] min-[1400px]:-mx-10 min-[1400px]:grid-cols-[370px_minmax(0,1fr)_370px]">
+      <div className="space-y-3 lg:hidden">
+        <div className="grid grid-cols-3 gap-1.5" aria-hidden>{[1, 2, 3].map((n) => <span key={n} data-motion="1" className={cn("h-1.5 rounded-full", n <= stepOn ? "bg-info" : "bg-muted")} />)}</div>
+        {view === "who" ? <p className="text-sm text-muted-foreground">{t("forgeStep", { n: 1 })}</p> : (
+          <div className="flex items-center justify-between gap-3">
+            <div className="min-w-0">
+              {view === "result" ? <h2 className="text-xl leading-tight font-bold">{t("forgeYours")}</h2> : <p className="text-sm text-muted-foreground">{t("forgeStep", { n: 2 })}</p>}
+              <p className={cn("truncate text-sm", view === "how" ? "font-semibold" : "text-muted-foreground")}>{cls ? classLabel(cls, lang) : t("anyClass")}, {t("lvl", { n: build.level })}</p>
+            </div>
+            <button type="button" onClick={() => go(view === "result" ? "how" : "who")} className="flex h-10 shrink-0 items-center gap-1.5 rounded-lg border border-border px-3 text-sm font-semibold text-info-text">{view === "result" ? <Pencil className="size-4" aria-hidden /> : <ChevronLeft className="size-4" aria-hidden />}{view === "result" ? t("forgeEdit") : t("changeClass")}</button>
+          </div>
+        )}
+      </div>
+
+      <div className={cn("min-w-0 space-y-5 lg:col-start-2 lg:row-start-1 lg:block xl:col-start-1", view === "result" && "hidden")}>
+        <section aria-label={t("forgeWho")} className={cn("space-y-2 lg:block", view !== "who" && "hidden")}>
+          <h2 className="text-xl font-bold lg:text-lg">{t("forgeWho")}</h2>
+          {cls && <div className="hidden lg:block"><ClassChip cls={{ slug: cls.s, name: classLabel(cls, lang), img: cls.img }} empty={t("pickClass")} action={t("changeClass")} expanded={classOpen} onClick={() => setClassOpen((v) => !v)} /></div>}
+          <div className={cn(cls && !classOpen && "lg:hidden")}>
+            <ClassPicker names label={t("class")} classes={cat.classes.map((c) => ({ slug: c.s, name: classLabel(c, lang), img: c.img }))} value={build.cls} onChange={(v) => { setDraft((d) => withClass(d, v)); setClassOpen(false); go("who"); }} />
+          </div>
+          <div className="flex items-center gap-3 rounded-xl border border-border bg-card p-3">
+            <ClassFigure cls={build.cls} sex={sex} icons={{}} label={t("sheetFigure")} className="h-28 w-24 shrink-0 lg:hidden" />
+            <div className="min-w-0 flex-1 space-y-2">
+              <div className="flex items-center justify-between gap-2 text-[15px] font-medium">{t("level")}<Stepper value={build.level} label={t("level")} min={1} max={200} onChange={(level) => patchBuild({ level })} /></div>
+              <div className="flex items-center justify-between gap-2 text-[15px] font-medium">
+                {t("sexLabel")}
+                <div role="group" aria-label={t("sexLabel")} className="flex h-10 rounded-lg border border-border bg-background p-0.5">
+                  {(["m", "f"] as const).map((v) => (
+                    <button key={v} type="button" aria-pressed={sex === v} aria-label={t(v === "m" ? "sexM" : "sexF")} title={t(v === "m" ? "sexM" : "sexF")} onClick={() => patchBuild({ sex: v })} className={cn("grid w-11 place-items-center rounded-md", sex === v ? "bg-info-text text-background" : "text-muted-foreground hover:text-foreground")}>
+                      {v === "m" ? <Mars className="size-4" aria-hidden /> : <Venus className="size-4" aria-hidden />}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="space-y-2 pt-1 lg:hidden">
+            <button type="button" disabled={!cls} onClick={() => go("how")} className="btn-press h-13 w-full bg-brand text-base font-bold text-on-brand disabled:opacity-60">{t("forgeNext")}</button>
+            {!cls && <p className="pt-1 text-center text-sm text-muted-foreground">{t("forgeNeedClass")}</p>}
+          </div>
+        </section>
+
+        <div className={cn("space-y-2.5 lg:block lg:space-y-3", view !== "how" && "hidden")}>
+          <h2 className="text-xl font-bold lg:text-lg">{t("forgeHow")}</h2>
+          <ForgeStyle draft={draft} onChange={setDraft} />
+          <Fold title={t("forgeRefine")} hint={goalsText || undefined}>
+            <ForgeGoals draft={draft} cls={cls} stats={result.stats} points={build.points} capital={result.capital} onChange={patch} />
+          </Fold>
+          <Fold title={t("forgeHave")} hint={draft.kept.length ? String(draft.kept.length) : t("forgeOptional")}>
+            <p className="px-1 text-sm text-muted-foreground">{t("forgeHaveHint")}</p>
+            {adder}
+            {draft.kept.length > 0 && (
+              <ul className="grid gap-1.5">
+                {draft.kept.map((s) => {
+                  const it = cat.itemById.get(build.slots[s] as number);
+                  return it && (
+                    <li key={s}><button type="button" onClick={() => setPiece(s)} className="flex min-h-12 w-full items-center gap-2.5 rounded-lg border border-info/60 bg-card px-2 text-left text-sm">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={itemIcon(it.ic)} alt="" width={36} height={36} className="size-9 object-contain" /><b className="min-w-0 flex-1">{itemName(it, lang)}</b><span className="text-xs text-muted-foreground">{slotName(s)}</span>
+                    </button></li>
+                  );
+                })}
+              </ul>
+            )}
+            {keepLine}
+            <details className="group/list rounded-xl border border-border bg-card px-3">
+              <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between text-sm font-semibold">{t("importTitle")}<ChevronDown className="size-4 text-muted-foreground transition-transform group-open/list:rotate-180" aria-hidden /></summary>
+              <div className="space-y-3 pb-3">
+                <p className="text-sm text-muted-foreground">{t("importHelp")}</p>
+                <textarea value={listText} onChange={(e) => setListText(e.target.value)} rows={5} className="w-full rounded-lg border border-border bg-background p-3 text-base" placeholder={t("importPlaceholder")} aria-label={t("importTitle")} />
+                <button type="button" onClick={importList} disabled={!listText.trim()} className={cn(second, "w-full")}>{t("importDo")}</button>
+                {unknown.length > 0 && <p className="text-sm text-danger">{t("importUnknown")} {unknown.join(", ")}</p>}
+              </div>
+            </details>
+          </Fold>
+          <Fold title={t("forgeAdvanced")} hint={t("forgeAdvancedHint")}>
+            <ForgeOptions options={draft.options} cat={cat} onChange={(options) => patch({ options })} />
+            <ForgeFine draft={draft} onChange={patch} />
+          </Fold>
+          {draft.banned.length > 0 && (
+            <section aria-label={t("banned")} className="space-y-2">
+              <p className="text-sm text-muted-foreground">{t("banned")}</p>
+              <ul className="flex flex-wrap gap-1.5">
+                {draft.banned.flatMap((id) => cat.itemById.get(id) ?? []).map((it) => <li key={it.i}><button type="button" aria-label={t("unban", { item: itemName(it, lang) })} onClick={() => patch({ banned: draft.banned.filter((x) => x !== it.i) })} className="min-h-9 rounded-full border border-danger/50 px-3 text-sm text-muted-foreground line-through">{itemName(it, lang)}</button></li>)}
+              </ul>
+            </section>
+          )}
+          {issues.length > 0 && (
+            <ul className="space-y-2 rounded-lg border border-danger/50 bg-danger/10 p-3 text-sm" aria-live="polite">
+              {issues.flatMap((x) =>
+                x.kind === "level" ? [
+                  <li key="level" className="flex flex-wrap items-center gap-2">
+                    {t("lockLevel", { items: x.items.map((i) => itemName(i, lang)).join(", "), level: x.level })}
+                    <button type="button" onClick={() => patchBuild({ level: x.level })} className="h-9 rounded-lg border border-border bg-background px-3 font-semibold">{t("lockLevelFix", { level: x.level })}</button>
+                  </li>,
+                ] : x.kind === "prysma" ? [<li key="prysma">{t("lockPrysma")}</li>]
+                  : x.items.map((it) => <li key={`${x.kind}${it.i}`}>{t(x.kind === "points" ? "lockPoints" : "lockGoals", { item: itemName(it, lang), need: it.q ? conditionText(it.q, statName, lang) : "" })}</li>),
+              )}
+            </ul>
+          )}
+          <div className="space-y-2 pt-1 pb-3 lg:sticky lg:bottom-0 lg:z-10 lg:rounded-t-xl lg:backdrop-blur-md">
+            {main}
+            {why && <p className="pt-1 text-center text-sm text-muted-foreground">{why}</p>}
+          </div>
+          <button type="button" onClick={() => go("result")} className={cn(second, "w-full lg:hidden")}>{worn > 0 ? t("forgeSee") : t("forgeByHand")}</button>
+        </div>
+      </div>
+
+      <div className={cn("min-w-0 space-y-3 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:block xl:col-start-2", view !== "result" && "hidden")}>
+        <div className="hidden lg:block">{adder}</div>
         <div ref={stage} className="scroll-mt-32 space-y-3">
           {at >= 0 && (
-            <div className="flex h-13 items-center rounded-xl border border-brand/60 bg-card">
+            <div className="flex h-12 items-center rounded-xl border border-info/60 bg-card">
               <button type="button" aria-label={t("propPrev")} disabled={list.length < 2} onClick={() => show(at - 1)} className="grid h-full w-12 place-items-center rounded-lg hover:bg-muted disabled:opacity-40"><ChevronLeft className="size-5" aria-hidden /></button>
-              <p className="flex-1 py-1.5 text-center leading-tight" aria-live="polite"><b>{t("propAt", { n: at + 1, of: list.length })}</b>{goals.length > 0 && <span className={cn("block text-xs", unmet.length ? "text-danger" : "text-muted-foreground")}>{t("goalsMet", { n: goals.length - unmet.length, of: goals.length })}</span>}</p>
+              <p className="flex-1 text-center font-bold" aria-live="polite">{t("propAt", { n: at + 1, of: list.length })}</p>
               <button type="button" aria-label={t("propNext")} disabled={list.length < 2} onClick={() => show(at + 1)} className="grid h-full w-12 place-items-center rounded-lg hover:bg-muted disabled:opacity-40"><ChevronRight className="size-5" aria-hidden /></button>
             </div>
           )}
-          <CharacterStage build={build} cat={cat} open={piece} onOpen={onTile} sex={sex} symbol={cls?.img} kept={kept} runes={gems}>
-            <div className="grid grid-cols-[minmax(0,1fr)_64px_auto] gap-2">
-              <button type="button" onClick={() => setClassOpen((v) => !v)} aria-expanded={classOpen} className="flex h-11 min-w-0 items-center gap-2 rounded-lg border border-border bg-background/75 px-2 text-left hover:border-brand/60">
-                {cls && (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={cls.img} alt="" width={28} height={28} className="size-7 shrink-0 object-contain" />
-                )}
-                <span className="min-w-0 flex-1 truncate font-semibold">{cls ? classLabel(cls, lang) : t("pickClass")}</span>
-                <ChevronDown className={cn("size-4 shrink-0 text-muted-foreground transition-transform", classOpen && "rotate-180")} aria-hidden />
-              </button>
-              <label className="relative">
-                <span className="absolute top-0.5 left-0 w-full text-center text-[10px] text-muted-foreground">{t("level")}</span>
-                <input type="number" inputMode="numeric" min={1} max={200} value={build.level} onChange={(e) => patchBuild({ level: Math.min(200, Math.max(1, Number(e.target.value) || 1)) })} className="h-11 w-full rounded-lg border border-border bg-background/75 px-1 pt-3 text-center font-semibold tabular-nums [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none" />
-              </label>
-              <div role="group" aria-label={t("sexLabel")} className="flex h-11 rounded-lg border border-border bg-background/75 p-0.5">
-                {(["m", "f"] as const).map((v) => (
-                  <button key={v} type="button" aria-pressed={sex === v} aria-label={t(v === "m" ? "sexM" : "sexF")} title={t(v === "m" ? "sexM" : "sexF")} onClick={() => patchBuild({ sex: v })} className={cn("grid w-9 place-items-center rounded-md", sex === v ? "bg-brand text-on-brand" : "text-muted-foreground hover:text-foreground")}>
-                    {v === "m" ? <Mars className="size-4" aria-hidden /> : <Venus className="size-4" aria-hidden />}
-                  </button>
-                ))}
-              </div>
-            </div>
-            {classOpen && (
-              <div className="mt-2 rounded-xl border border-border bg-background p-2">
-                <ClassPicker label={t("class")} classes={cat.classes.map((c) => ({ slug: c.s, name: classLabel(c, lang), img: c.img }))} value={build.cls} allowNone noneLabel={t("anyClass")} onChange={(v) => { patchBuild({ cls: v }); setClassOpen(false); }} />
-              </div>
-            )}
-          </CharacterStage>
+          <CharacterStage build={build} cat={cat} open={piece} onOpen={onTile} sex={sex} symbol={cls?.img} kept={kept} runes={gems} />
         </div>
-        <div className="flex flex-wrap items-center gap-x-3 text-sm text-muted-foreground">
-          <p className="mr-auto">{full ? t("lockAll") : t("forgeState", { kept: draft.kept.length, left: PLACES - draft.kept.length })}</p>
-          {draft.kept.length > 0 && <button type="button" onClick={() => patch({ kept: [] })} className="min-h-9 underline underline-offset-2">{t("keepNone")}</button>}
-          {worn > draft.kept.length && <button type="button" onClick={() => patch({ kept: SLOT_IDS.filter((s) => build.slots[s] != null) })} className="min-h-9 underline underline-offset-2">{t("keepAll")}</button>}
-        </div>
-        {worn > 0 && (
-          <div className="space-y-2 xl:hidden">
-            <SheetTotals stats={result.stats} />
-          </div>
-        )}
-        {uses.some(([, n]) => n > 0) && <p className="text-sm text-muted-foreground">{t("usesTitle")} {uses.filter(([, n]) => n > 0).map(([k, n]) => t(k, { n })).join(", ")}.</p>}
-        {at >= 0 && unmet.length > 0 && (
-          <div className="space-y-1 rounded-lg border border-danger/50 bg-danger/10 p-3 text-sm">
-            <p className="flex flex-wrap gap-x-3 gap-y-1">{unmet.map((k) => <StatText key={k} k={k}>{missed(k)}</StatText>)}</p>
-            {draft.kept.length > 0 && <p>{t("unmetLocks")}</p>}
-          </div>
-        )}
-        {issues.length > 0 && (
-          <ul className="space-y-2 rounded-lg border border-danger/50 bg-danger/10 p-3 text-sm" aria-live="polite">
-            {issues.flatMap((x) =>
-              x.kind === "level" ? [
-                <li key="level" className="flex flex-wrap items-center gap-2">
-                  {t("lockLevel", { items: x.items.map((i) => itemName(i, lang)).join(", "), level: x.level })}
-                  <button type="button" onClick={() => patchBuild({ level: x.level })} className="h-9 rounded-lg border border-border bg-background px-3 font-semibold">{t("lockLevelFix", { level: x.level })}</button>
-                </li>,
-              ] : x.kind === "prysma" ? [<li key="prysma">{t("lockPrysma")}</li>]
-                : x.items.map((it) => <li key={`${x.kind}${it.i}`}>{t(x.kind === "points" ? "lockPoints" : "lockGoals", { item: itemName(it, lang), need: it.q ? conditionText(it.q, statName, lang) : "" })}</li>),
-            )}
-          </ul>
+        {worn > 0 && <div className="xl:hidden"><SheetTotals stats={result.stats} /></div>}
+        {results.length > 0 && worn > 0 && draft.objectives.length > 0 && (
+          <section data-motion="1" aria-label={t("solverGoals")} className="rounded-xl border border-border bg-card p-3 text-sm sm:px-4">
+            <p className={cn("text-[15px] font-bold", reached < draft.objectives.length ? "text-danger" : "text-teal-text")} aria-live="polite">{t("goalsMet", { n: reached, of: draft.objectives.length })}</p>
+            <ul className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1">
+              {draft.objectives.map((o) => {
+                const no = o.mode === "atLeast" ? unmet.includes(o.stat) : have(o.stat) <= 0;
+                return (
+                  <li key={o.stat} className={cn("flex items-center gap-1.5", no && "text-danger")}>
+                    <StatIcon k={o.stat} />{statName(o.stat)} <b className="tabular-nums">{have(o.stat).toLocaleString(lang)}{unit(o.stat)}</b>
+                    {o.mode === "atLeast" ? no && <span>/ {o.value}{unit(o.stat)}</span> : <span className="text-muted-foreground">{t("goalTop")}</span>}
+                    {!no && o.mode === "atLeast" && <Check className="size-4 text-teal-text" aria-hidden />}
+                  </li>
+                );
+              })}
+            </ul>
+            {unmet.length > 0 && draft.kept.length > 0 && <p className="mt-1.5">{t("unmetLocks")}</p>}
+          </section>
         )}
         {issues.length === 0 && result.warnings.length > 0 && (
           <ul className="space-y-1 rounded-lg border border-danger/50 bg-danger/10 p-3 text-sm">
             {result.warnings.map((w) => <li key={w}>{t(`warn.${w}` as "warn.level")}</li>)}
           </ul>
         )}
+        {worn > 0 ? <GearList build={build} cat={cat} kept={kept} crafted={crafted} onOpen={onTile} /> : <p className="rounded-xl border border-dashed border-border p-4 text-sm text-muted-foreground xl:hidden">{t("forgeEmpty")}</p>}
+        {uses.some(([, n]) => n > 0) && <p className="text-sm text-muted-foreground">{t("usesTitle")} {uses.filter(([, n]) => n > 0).map(([k, n]) => t(k, { n })).join(", ")}.</p>}
+        {keepLine}
+        <div className="grid grid-cols-2 gap-2 lg:hidden">
+          <button type="button" onClick={save} disabled={!worn} className={second}><Save className="size-4 shrink-0" aria-hidden /><span className="truncate">{t("save")}</span></button>
+          <button type="button" onClick={() => router.push(`/dofus/poutch?b=${save().id}`)} disabled={!worn} className={second}><Swords className="size-4 shrink-0" aria-hidden /><span className="truncate">{t("poutchTest")}</span></button>
+          <div className="col-span-2 space-y-2 pb-1">{main}{why && why !== t("lockAll") && <p className="pt-1 text-center text-sm text-muted-foreground">{why}</p>}</div>
+        </div>
       </div>
 
-      <div className="min-w-0 space-y-3 lg:col-start-2 lg:row-start-1 xl:col-start-1">
-        <div role="tablist" aria-label={t("solverTitle")} className="flex rounded-xl border border-border bg-card/60 p-1 text-sm">
-          {([["goals", t("solverGoals"), draft.objectives.length], ["options", t("tabOptions"), optionsOn(draft.options)], ["sheet", t("tabSheet"), 0]] as const).map(([id, label, n]) => {
-            const on = tab === id;
-            return (
-              <button key={id} type="button" role="tab" aria-selected={on} onClick={() => setTab(id)} className={cn("flex h-10 flex-1 items-center justify-center gap-1.5 rounded-lg", on ? "bg-background font-semibold shadow-[inset_0_-2px_0_var(--brand)]" : "text-muted-foreground hover:text-foreground", id === "sheet" && "xl:hidden", id === "goals" && tab === "sheet" && "xl:bg-background xl:font-semibold xl:text-foreground xl:shadow-[inset_0_-2px_0_var(--brand)]")}>
-                {label}{n > 0 && <span className="rounded-full bg-muted px-1.5 text-xs tabular-nums">{n}</span>}
-              </button>
-            );
-          })}
-        </div>
-        <div className={cn(tab === "options" && "hidden", tab === "sheet" && "hidden xl:block")}>
-          <ForgeGoals draft={draft} cls={cls} stats={result.stats} points={build.points} capital={result.capital} onChange={patch} />
-        </div>
-        <div className={cn(tab !== "options" && "hidden")}><ForgeOptions options={draft.options} cat={cat} onChange={(options) => patch({ options })} /></div>
-        {draft.banned.length > 0 && tab !== "sheet" && (
-          <section aria-label={t("banned")} className="space-y-2">
-            <p className="text-sm text-muted-foreground">{t("banned")}</p>
-            <ul className="flex flex-wrap gap-1.5">
-              {draft.banned.flatMap((id) => cat.itemById.get(id) ?? []).map((it) => <li key={it.i}><button type="button" aria-label={t("unban", { item: itemName(it, lang) })} onClick={() => patch({ banned: draft.banned.filter((x) => x !== it.i) })} className="min-h-9 rounded-full border border-danger/50 px-3 text-sm text-muted-foreground line-through">{itemName(it, lang)}</button></li>)}
-            </ul>
-          </section>
-        )}
-        <div className="hidden lg:flex">{main}</div>
-      </div>
-
-      <div className={cn("min-w-0 space-y-3 lg:col-start-2 lg:row-start-2 xl:col-start-3 xl:row-start-1", tab !== "sheet" && "hidden xl:block")}>
-        <div className="grid grid-cols-2 gap-2">
-          <button type="button" onClick={save} className="btn-press hidden h-11 items-center justify-center bg-brand font-bold text-on-brand lg:flex">{t("save")}</button>
-          <button type="button" onClick={() => router.push(`/dofus/poutch?b=${save().id}`)} className="hidden h-11 items-center justify-center gap-1.5 rounded-lg border border-border text-sm font-semibold hover:border-brand/60 lg:flex"><Swords className="size-4" aria-hidden />{t("poutchTest")}</button>
-          <button type="button" onClick={() => router.push(`/dofus/comparer?a=${save().id}`)} className="flex h-11 items-center justify-center gap-1.5 rounded-lg border border-border text-sm font-semibold hover:border-brand/60"><ArrowLeftRight className="size-4" aria-hidden />{t("cmpDo")}</button>
-          <button type="button" onClick={() => router.push(`/dofus/atelier?b=${save().id}`)} className="flex h-11 items-center justify-center gap-1.5 rounded-lg border border-border text-sm font-semibold hover:border-brand/60"><Hammer className="size-4" aria-hidden />{t("craftDo")}</button>
-          <CopyButton text={shareUrl()} label={t("share")} done={t("shareDone")} className="h-11 justify-center px-3 text-sm" />
-        </div>
+      <div className={cn("min-w-0 space-y-3 lg:col-start-2 lg:row-start-2 lg:block xl:col-start-3 xl:row-start-1", view !== "result" && "hidden")}>
         <input value={build.name} onChange={(e) => patchBuild({ name: e.target.value.slice(0, 60) })} placeholder={t("buildNamePlaceholder")} aria-label={t("buildName")} className="h-11 w-full rounded-lg border border-border bg-background px-3 text-base" />
+        <div className="grid grid-cols-2 gap-2">
+          <button type="button" onClick={save} disabled={!worn} className={cn(second, "hidden lg:flex")}><Save className="size-4 shrink-0" aria-hidden />{t("save")}</button>
+          <button type="button" onClick={() => router.push(`/dofus/poutch?b=${save().id}`)} disabled={!worn} className={cn(second, "hidden lg:flex")}><Swords className="size-4 shrink-0" aria-hidden />{t("poutchTest")}</button>
+          <button type="button" onClick={() => router.push(`/dofus/comparer?a=${save().id}`)} disabled={!worn} className={second}><ArrowLeftRight className="size-4" aria-hidden />{t("cmpDo")}</button>
+          <button type="button" onClick={() => router.push(`/dofus/atelier?b=${save().id}`)} disabled={!worn} className={second}><Hammer className="size-4" aria-hidden />{t("craftDo")}</button>
+          <CopyButton text={shareUrl()} label={t("share")} done={t("shareDone")} className="col-span-2 h-11 justify-center px-3 text-sm" />
+        </div>
+        {worn === 0 && <p className="hidden rounded-xl border border-dashed border-border p-4 text-sm text-muted-foreground xl:block">{t("forgeEmpty")}</p>}
         <div className="space-y-4 rounded-xl border border-border bg-card p-3 sm:p-4">
           <div className="hidden xl:block"><SheetTotals stats={result.stats} /></div>
           <SheetStats stats={result.stats} />
@@ -354,14 +451,6 @@ export function ForgeUi() {
         {([
           ["playMode.title", <ModePicker key="m" mode={build.mode} stats={result.stats} onChange={(mode) => patchBuild({ mode })} />],
           ["passives", <SheetPassives key="p" build={build} cat={cat} />],
-          ["importTitle", (
-            <div key="i" className="space-y-3">
-              <p className="text-sm text-muted-foreground">{t("importHelp")}</p>
-              <textarea value={listText} onChange={(e) => setListText(e.target.value)} rows={5} className="w-full rounded-lg border border-border bg-background p-3 text-sm" placeholder={t("importPlaceholder")} aria-label={t("importTitle")} />
-              <button type="button" onClick={importList} disabled={!listText.trim()} className="btn-press h-11 bg-brand px-4 font-bold text-on-brand disabled:opacity-50">{t("importDo")}</button>
-              {unknown.length > 0 && <p className="text-sm text-danger">{t("importUnknown")} {unknown.join(", ")}</p>}
-            </div>
-          )],
         ] as const).map(([title, body]) => (
           <details key={title} className="group rounded-xl border border-border bg-card px-4">
             <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between font-semibold">{t(title)}<ChevronDown className="size-4 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden /></summary>
@@ -372,16 +461,6 @@ export function ForgeUi() {
           <Link href="/dofus/builds" className="underline underline-offset-2">{t("myBuilds")}</Link>
           <button type="button" onClick={fresh} className="min-h-10 underline underline-offset-2">{t("newBuild")}</button>
         </div>
-      </div>
-
-      <div className="sticky bottom-[4.75rem] z-20 -mx-4 flex gap-2 border-t border-border bg-background/95 px-4 py-3 backdrop-blur-md lg:hidden">
-        {worn > 0 && (
-          <>
-            <button type="button" onClick={save} className={second}><Save className="size-4 shrink-0 max-sm:hidden" aria-hidden /><span className="truncate">{t("save")}</span></button>
-            <button type="button" onClick={() => router.push(`/dofus/poutch?b=${save().id}`)} className={second}><Swords className="size-4 shrink-0" aria-hidden /><span className="truncate">{t("forgePoutch")}</span></button>
-          </>
-        )}
-        {main}
       </div>
 
       {picking && createPortal(
@@ -398,6 +477,7 @@ export function ForgeUi() {
         <PieceSheet
           item={open} slot={piece} build={build} kept={kept.has(piece)} cat={cat} onClose={closePiece}
           onKeep={() => setDraft((d) => toggleKeep(d, piece))} onExo={(e) => craft(piece, (b) => ({ exo: withExo(b.exo, piece, e) }))} onRune={(r) => craft(piece, (b) => ({ rune: put(b.rune, piece, r) }))} onDraco={(v) => craft(piece, (b) => ({ draco: put(b.draco, piece, v) }))}
+          onForged={(x) => craft(piece, () => ({ forged: x ?? undefined }))}
           onSwap={() => openPicker(piece)} onRemove={() => { setDraft((d) => remove(d, piece)); closePiece(); }}
           onBan={() => { setDraft((d) => ({ ...remove(d, piece), banned: [...new Set([...d.banned, open.i])] })); closePiece(); toast(t("banToast")); }}
         />

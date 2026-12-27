@@ -2,9 +2,10 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { BookOpen, BrickWall, ChevronDown, ChevronsUp, Footprints, LayoutGrid, Maximize2, Move, PawPrint, RotateCcw, Target as TargetIcon, Swords, Undo2, ZoomIn, type LucideIcon } from "lucide-react";
+import { BookOpen, BrickWall, ChevronDown, ChevronsUp, Footprints, LayoutGrid, Maximize2, Move, PawPrint, RotateCcw, Shirt, Target as TargetIcon, Swords, Undo2, ZoomIn, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Link } from "@/i18n/navigation";
+import { toast } from "@/components/common/toaster";
 import { SectionTitle } from "@/components/common/section-title";
 import starters from "../data/starters.json";
 import { className as classLabel, type Catalog } from "../catalog-lite";
@@ -19,7 +20,9 @@ import { covers, play, seenBy, seenByPlayer, stepTo, type Laid, type Moved, type
 import { arrive, creatureOf, leave, nextRound, plan, slotsUsed, standing, worthOf, type Ally, type Creature, type Summoner } from "../poutch/summons";
 import { creatureSpellsOf, familiesOf, forSelf, isUsable, limitOf, spellsOf, weaponOf, type Cast, type Family, type SimSpell } from "../poutch/spells";
 import { range as span, type BuffStat, type Hit, type TrapKind, type Zone } from "../spell-damage";
-import { useBuilds } from "./my-data";
+import { newId, useBuilds } from "./my-data";
+import { PASTED, pastedBuild } from "../pasted";
+import { GearPicker, type Pasted } from "./gear-picker";
 import { EffectList, EL_COLOR, EL_STAT, StatIcon, StatText } from "./stat-icon";
 import { ArenaPicker, ArenaPlan } from "./arena-picker";
 import { PoutchBoard, type Fx, type Tint } from "./poutch-board";
@@ -117,7 +120,7 @@ export function PoutchUi() {
   const lang = useLocale() as Lang;
   const en = lang === "en" ? 1 : 0;
   const cat = useCatalog();
-  const [saved, , ready] = useBuilds();
+  const [saved, updateSaved, ready] = useBuilds();
   const [cls, setCls] = useState("sacrieur");
   const [buildId, setBuildId] = useState("");
   const [rival, setRival] = useState("");
@@ -136,7 +139,9 @@ export function PoutchUi() {
   const [walls, setWalls] = useState<ReadonlySet<string>>(new Set());
   // The Kolizeum arena, or null for the training field.
   const [arenaId, setArenaId] = useState<number | null>(null);
-  const [arenaOpen, setArenaOpen] = useState(false);
+  const [open, setOpen] = useState<"gear" | "map" | null>(null);
+  // The gear made from a pasted list, and what was read in it.
+  const [pasted, setPasted] = useState<{ build: Build; read: Pasted } | null>(null);
   const [zoom, setZoom] = useState(true);
   const [sel, setSel] = useState<number | null>(null);
   const [turn, setTurn] = useState(1);
@@ -156,7 +161,7 @@ export function PoutchUi() {
   // The address already read. The page stays alive when the player moves to another one: coming back with a new address must open the new build.
   const started = useRef<string | null>(null);
 
-  const builds = useMemo(() => new Map<string, Build | GalleryBuild>([...OFFICIAL.map((b) => [b.id, b] as const), ...saved.map((b) => [b.id, b] as const)]), [saved]);
+  const builds = useMemo(() => new Map<string, Build | GalleryBuild>([...OFFICIAL.map((b) => [b.id, b] as const), ...saved.map((b) => [b.id, b] as const), ...(pasted ? [[PASTED, pasted.build] as const] : [])]), [saved, pasted]);
   // The build named in the address (from the character sheet), else the last saved one, else one of ours.
   useEffect(() => {
     if (started.current === window.location.search || !ready || !cat) return;
@@ -170,7 +175,7 @@ export function PoutchUi() {
     // Sent here from a build: ready to hit, with its weapon if it reaches the dummy, else with the first spell that does.
     if (asked && first.id === asked) {
       const own = spellsOf(cat.classBySlug.get(first.cls || "sacrieur")?.i ?? 0).filter((s) => !s.common && s.level <= first.level);
-      const arm = first.slots.weapon != null ? weaponOf(cat.itemById.get(first.slots.weapon)) : null;
+      const arm = first.slots.weapon != null ? weaponOf(cat.itemById.get(first.slots.weapon), first.forged) : null;
       const go = [...(arm ? [arm] : []), ...own].find((s) => s.hits.length > 0 && s.firstTurn === 0 && reach(s.range, START_ME, START_DUMMY, new Set()) === "ok");
       if (go) setSel(go.id);
     }
@@ -184,7 +189,7 @@ export function PoutchUi() {
   const otherSheet = useMemo(() => (cat && other ? sheetOf(other, cat) : null), [other, cat]);
   const info = cat?.classBySlug.get(cls);
   const spells = useMemo(() => (info ? spellsOf(info.i) : []), [info]);
-  const weaponIn = (b: Build | GalleryBuild | null) => (cat && b?.slots.weapon != null ? weaponOf(cat.itemById.get(b.slots.weapon)) : null);
+  const weaponIn = (b: Build | GalleryBuild | null) => (cat && b?.slots.weapon != null ? weaponOf(cat.itemById.get(b.slots.weapon), b.forged) : null);
   const weapon = weaponIn(build);
   const otherWeapon = weaponIn(other);
   const spellById = useMemo(() => new Map(spells.map((s) => [s.id, s])), [spells]);
@@ -489,7 +494,7 @@ export function PoutchUi() {
   /** Another map is another fight: everyone goes to their starting cell. */
   const chooseArena = (id: number | null) => {
     const next = ARENAS.find((a) => a.id === id) ?? null;
-    setArenaOpen(false);
+    setOpen(null);
     setArenaId(id);
     setWalls(next?.walls ?? new Set());
     setAimed(null);
@@ -512,6 +517,24 @@ export function PoutchUi() {
       act(0);
     }
     setSpent({ ap: 0, mp: 0 });
+  };
+
+  const wearList = (text: string): Pasted => {
+    const { build: made, ...read } = pastedBuild(text, cat, cls, t("poutchPastedName"));
+    if (!made) return read;
+    setPasted({ build: made, read });
+    setBuildId(PASTED);
+    setSpent({ ap: 0, mp: 0 });
+    return read;
+  };
+  const keepList = () => {
+    if (!pasted) return;
+    const kept: Build = { ...pasted.build, id: newId(), cls, at: new Date().toISOString() };
+    updateSaved((cur) => [kept, ...cur].slice(0, 60));
+    setBuildId(kept.id);
+    setPasted(null);
+    setOpen(null);
+    toast(t("savedInBuildsToast"));
   };
 
   const thisTurn = casts.filter((l) => l.turn === turn && l.by === 0);
@@ -568,6 +591,7 @@ export function PoutchUi() {
   };
   const buildOptions = (
     <>
+      {pasted && <option value={PASTED}>{pasted.build.name}</option>}
       {saved.length > 0 && <optgroup label={t("myBuilds")}>{saved.map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}</optgroup>}
       <optgroup label={t("poutchOurBuilds")}>{OFFICIAL.filter((b) => !b.cls || b.cls === cls).map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}</optgroup>
     </>
@@ -577,20 +601,19 @@ export function PoutchUi() {
     <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_380px]">
       <div className="min-w-0 space-y-3">
         <div className="grid grid-cols-2 gap-2">
-          <label className="relative block min-w-0">
-            <span className="pointer-events-none absolute top-1 left-3 text-[11px] text-muted-foreground">{t("poutchGear")}</span>
-            <select value={buildId} onChange={(e) => chooseBuild(e.target.value)} className="h-12 w-full rounded-lg border border-border bg-background px-2 pt-4 text-sm font-medium">
-              <option value="">{t("poutchNoGear")}</option>
-              {buildOptions}
-            </select>
-          </label>
-          <button type="button" onClick={() => setArenaOpen((v) => !v)} aria-expanded={arenaOpen} className={cn("flex h-12 min-w-0 items-center gap-1.5 rounded-lg border bg-background px-2 text-left hover:border-brand/50", arenaOpen ? "border-brand" : "border-border")}>
+          <button type="button" onClick={() => setOpen(open === "gear" ? null : "gear")} aria-expanded={open === "gear"} className={cn("flex h-12 min-w-0 items-center gap-1.5 rounded-lg border bg-background px-2 text-left hover:border-brand/50", open === "gear" ? "border-brand" : "border-border")}>
+            <Shirt className="size-6 shrink-0 text-muted-foreground" aria-hidden />
+            <span className="min-w-0 flex-1 leading-tight"><span className="block text-[11px] text-muted-foreground">{t("poutchGear")}</span><span className="block truncate text-sm font-medium">{build?.name ?? t("poutchNoGear")}</span></span>
+            <ChevronDown className={cn("size-4 shrink-0 transition-transform", open === "gear" && "rotate-180")} aria-hidden />
+          </button>
+          <button type="button" onClick={() => setOpen(open === "map" ? null : "map")} aria-expanded={open === "map"} className={cn("flex h-12 min-w-0 items-center gap-1.5 rounded-lg border bg-background px-2 text-left hover:border-brand/50", open === "map" ? "border-brand" : "border-border")}>
             <ArenaPlan arena={arena} className="h-8 w-8 shrink-0" />
             <span className="min-w-0 flex-1 leading-tight"><span className="block text-[11px] text-muted-foreground">{t("poutchMap")}</span><span className="block truncate text-sm font-medium">{arena ? t("poutchArena", { n: arena.name }) : t("poutchTraining")}</span></span>
-            <ChevronDown className={cn("size-4 shrink-0 transition-transform", arenaOpen && "rotate-180")} aria-hidden />
+            <ChevronDown className={cn("size-4 shrink-0 transition-transform", open === "map" && "rotate-180")} aria-hidden />
           </button>
         </div>
-        {arenaOpen && <ArenaPicker value={arenaId} onChange={chooseArena} />}
+        {open === "gear" && <GearPicker value={buildId} samples={OFFICIAL} cls={cls} options={buildOptions} onChoose={(id) => { chooseBuild(id); setOpen(null); }} onPaste={wearList} pasted={buildId === PASTED && pasted ? pasted.read : null} onSave={keepList} />}
+        {open === "map" && <ArenaPicker value={arenaId} onChange={chooseArena} />}
         {saved.some((b) => b.id === buildId) && <Link href={`/dofus/la-forge?b=${buildId}`} className="inline-flex min-h-9 items-center text-sm font-medium underline underline-offset-2">{t("poutchBackToBuild")}</Link>}
 
         <div className="poutch-field scroll-mt-16 overflow-clip lg:scroll-mt-44 rounded-2xl border border-border bg-card">
@@ -716,6 +739,7 @@ export function PoutchUi() {
           </div>
         </div>
         {officialArt(cls, (build as Build | null)?.sex ?? "m") && <p className="text-[11px] text-muted-foreground">{t("artCredit")}</p>}
+        <p className="text-xs text-muted-foreground">{t("poutchVersion", { v: cat.meta.version, date: new Intl.DateTimeFormat(lang, { day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(cat.meta.at)) })} <Link href="/notes-de-version?jeu=dofus" className="font-medium underline underline-offset-2">{t("poutchNews")}</Link></p>
       </div>
 
       <section className="flex min-w-0 flex-col rounded-xl border border-border bg-card lg:relative lg:min-h-80" aria-label={t("poutchJournal")}>

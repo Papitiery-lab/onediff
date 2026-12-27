@@ -46,9 +46,9 @@ export function CharacterStage({ build, cat, open, onOpen, sex, symbol, kept, ru
         aria-label={`${name} : ${it ? itemName(it, lang) : t("empty")}${exo ? `, +1 ${t(`stat.${exo}` as "stat.ap")}` : ""}`}
         title={it ? itemName(it, lang) : name}
         className={cn(
-          "group relative grid aspect-square w-full place-items-center border bg-background/75 transition-colors hover:border-brand",
+          "group relative grid aspect-square w-full place-items-center border bg-background/75 transition-colors hover:border-info",
           relic ? "rounded-full" : "rounded-xl",
-          active ? "border-brand ring-2 ring-brand/50" : kept?.has(s) ? "border-brand" : "border-border",
+          active ? "border-info ring-2 ring-info/50" : kept?.has(s) ? "border-info" : "border-border",
           it && it.l > build.level && "border-danger",
         )}
       >
@@ -61,8 +61,8 @@ export function CharacterStage({ build, cat, open, onOpen, sex, symbol, kept, ru
             {!relic && <span className="absolute inset-x-0 bottom-0.5 truncate px-0.5 text-center text-[10px] leading-tight text-muted-foreground">{s === beast ? t("slotPet") : name}</span>}
           </>
         )}
-        {exo && <span className="absolute bottom-0 left-0 flex items-center gap-0.5 rounded-tr-lg rounded-bl-[11px] border-t border-r border-brand bg-background px-1 text-[11px] leading-4 font-bold">+1<StatIcon k={exo} className="size-3" /></span>}
-        {it && kept?.has(s) && <span className="absolute -top-1.5 -left-1.5 grid size-5 place-items-center rounded-full border-2 border-background bg-brand text-on-brand"><Lock className="size-2.5" strokeWidth={3} aria-hidden /></span>}
+        {exo && <span className="absolute bottom-0 left-0 flex items-center gap-0.5 rounded-tr-lg rounded-bl-[11px] border-t border-r border-info bg-background px-1 text-[11px] leading-4 font-bold">+1<StatIcon k={exo} className="size-3" /></span>}
+        {it && kept?.has(s) && <span className="absolute -top-1.5 -left-1.5 grid size-5 place-items-center rounded-full border-2 border-background bg-info-text text-background"><Lock className="size-2.5" strokeWidth={3} aria-hidden /></span>}
         {it && runes?.[s] && <span className="absolute -right-1 -bottom-1 size-4 rotate-45 rounded-[4px] border-2 border-background" style={{ background: runes[s] }} />}
         {it && PASSIVES[it.i] && <span className="absolute -top-1 -right-1 size-3 rounded-full border-2 border-background bg-mustard" title={PASSIVES[it.i][lang === "en" ? 1 : 0]} />}
       </button>
@@ -102,21 +102,19 @@ const IN_TABLE = new Set<string>(ELEMENTS.flatMap((e) => [e.stat, e.dmg, e.res, 
 const TOP = ["ap", "mp", "range", "vit", "crit"] as const;
 const REST = [...new Set(["power", "dmg", ...STAT_GROUPS.flatMap((g) => g.keys)])].filter((k) => !IN_TABLE.has(k) && !(TOP as readonly string[]).includes(k));
 
-/** The numbers a player checks first, on one line. */
+/** The numbers a player checks first, each with its name: two rows of three on a phone and in a narrow column, else one line. */
 export function SheetTotals({ stats }: { stats: Record<string, number> }) {
   const t = useTranslations("Dofus");
+  const lang = useLocale();
+  const cells = [...TOP.map((k) => ({ k: k as string, n: stats[k], name: k === "crit" ? t("critShort") : t(`stat.${k}` as "stat.ap") })), { k: "surv", n: survivability(stats), name: t("stat.surv") }];
   return (
-    <dl className="grid grid-cols-6 divide-x divide-border rounded-xl border border-border bg-card py-2.5 text-center">
-      {TOP.map((k) => (
-        <div key={k} className="flex flex-col-reverse">
-          <dt className="truncate px-0.5 text-[11px] text-muted-foreground">{k === "crit" ? t("critShort") : t(`stat.${k}` as "stat.ap")}</dt>
-          <dd className="text-lg leading-tight font-bold whitespace-nowrap tabular-nums sm:max-xl:text-xl xl:text-base"><StatIcon k={k} className="mx-auto mb-1 block size-5" />{stats[k]}{k === "crit" ? " %" : ""}</dd>
+    <dl className="grid grid-cols-3 gap-1.5 text-center sm:max-xl:grid-cols-6">
+      {cells.map(({ k, n, name }) => (
+        <div key={k} data-motion="1" title={k === "surv" ? t("survHint") : undefined} className="flex flex-col-reverse rounded-xl border border-border bg-card py-2">
+          <dt className="truncate px-1 text-[13px] text-muted-foreground">{name}</dt>
+          <dd className="flex items-center justify-center gap-1.5 text-lg leading-tight font-bold whitespace-nowrap tabular-nums"><StatIcon k={k} className="size-4.5" />{n.toLocaleString(lang)}{k === "crit" ? " %" : ""}</dd>
         </div>
       ))}
-      <div className="flex flex-col-reverse" title={t("survHint")}>
-        <dt className="truncate px-0.5 text-[11px] text-muted-foreground">{t("stat.surv")}</dt>
-        <dd className="text-base leading-[1.4] font-bold tabular-nums min-[420px]:text-lg min-[420px]:leading-tight sm:max-xl:text-xl xl:text-base xl:leading-tight"><StatIcon k="surv" className="mx-auto mb-1 block size-5" />{survivability(stats)}</dd>
-      </div>
     </dl>
   );
 }

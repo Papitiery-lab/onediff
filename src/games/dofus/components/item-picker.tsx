@@ -32,7 +32,7 @@ export function ExoPicker({ item, value, onChange }: { item: Item; value?: Exo; 
           const own = !canExo(item, k);
           const on = value === k && !own;
           return (
-            <button key={k} type="button" aria-pressed={on} disabled={own} title={own ? t("exoOwn") : undefined} onClick={() => onChange(on ? null : k)} className={cn("inline-flex h-10 min-w-16 items-center justify-center gap-1.5 rounded-lg border px-3 text-sm font-semibold disabled:opacity-40", on ? "border-brand bg-brand/20 ring-1 ring-brand" : "border-border hover:border-brand/60")}>
+            <button key={k} type="button" aria-pressed={on} disabled={own} title={own ? t("exoOwn") : undefined} onClick={() => onChange(on ? null : k)} className={cn("inline-flex h-10 min-w-16 items-center justify-center gap-1.5 rounded-lg border px-3 text-sm font-semibold disabled:opacity-40", on ? "border-info bg-info/20 ring-1 ring-info" : "border-border hover:border-info/60")}>
               <StatIcon k={k} className="size-5" /> +1 {t(`stat.${k}` as "stat.ap")}
             </button>
           );
@@ -45,7 +45,7 @@ export function ExoPicker({ item, value, onChange }: { item: Item; value?: Exo; 
 
 const STEP = 40;
 const CHIP = "inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border px-3 text-sm whitespace-nowrap";
-const chip = (on: boolean) => cn(CHIP, on ? "border-brand bg-brand/20 font-semibold" : "border-border hover:border-brand/60");
+const chip = (on: boolean) => cn(CHIP, on ? "border-info bg-info/20 font-semibold" : "border-border hover:border-info/60");
 
 const PHONE = "(max-width: 1023px)";
 const watchPhone = (f: () => void) => {
@@ -77,9 +77,7 @@ export function ItemPicker({ cat, slot, title, level, maxLevel = level, lang, fi
 }) {
   const t = useTranslations("Dofus");
   const [more, setMore] = useState(false);
-  // While a name is typed the filters fold, so the items found stay above the phone's keyboard.
   const [unfold, setUnfold] = useState(false);
-  const folded = filters.q !== "" && !unfold;
   const [shown, setShown] = useState(STEP);
   const box = useRef<HTMLDivElement>(null);
   const end = useRef<HTMLDivElement>(null);
@@ -100,6 +98,9 @@ export function ItemPicker({ cat, slot, title, level, maxLevel = level, lang, fi
   const secondary = filters.stats.filter((k) => !PRIMARY.includes(k));
   const touched = filters.q !== "" || filters.min !== 1 || filters.max !== maxLevel || filters.stats.length > 0 || type !== null;
   const phone = useSyncExternalStore(watchPhone, () => window.matchMedia(PHONE).matches, () => false);
+  // On a phone the filters wait behind their button, so the items come first. On a computer they only fold while a name is typed.
+  const folded = (phone || filters.q !== "") && !unfold;
+  const active = filters.stats.length + (type !== null ? 1 : 0) + (filters.min !== 1 || filters.max !== maxLevel ? 1 : 0);
 
   useEffect(() => {
     const esc = (e: KeyboardEvent) => e.key === "Escape" && onClose();
@@ -123,7 +124,7 @@ export function ItemPicker({ cat, slot, title, level, maxLevel = level, lang, fi
   }, [shown, list.length]);
 
   const panel = (
-    <div role="dialog" aria-label={title} className="fixed inset-0 z-[100] flex flex-col bg-background lg:static lg:z-auto lg:h-[720px] lg:rounded-xl lg:border lg:border-brand/50 lg:bg-card">
+    <div role="dialog" aria-label={title} className="fixed inset-0 z-[100] flex flex-col bg-background lg:static lg:z-auto lg:h-[720px] lg:rounded-xl lg:border lg:border-info/50 lg:bg-card">
       <div className="flex items-center gap-2 border-b border-border px-3 py-2">
         <h3 className="mr-auto min-w-0 truncate text-lg font-bold">{title}</h3>
         <button type="button" onClick={onClose} className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-border px-3 text-sm hover:bg-muted"><X className="size-4" aria-hidden /> {t("close")}</button>
@@ -134,9 +135,14 @@ export function ItemPicker({ cat, slot, title, level, maxLevel = level, lang, fi
           <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden />
           <input type="search" value={filters.q} onChange={(e) => set({ q: e.target.value })} placeholder={t("searchItem")} aria-label={t("searchItem")} className="h-11 w-full rounded-lg border border-border bg-background pr-3 pl-9 text-base" />
         </div>
-        {folded ? (
-          <button type="button" aria-expanded={false} onClick={() => setUnfold(true)} className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-border px-3 text-sm"><SlidersHorizontal className="size-4" aria-hidden /> {t("pickFilters")}</button>
-        ) : (<>
+        {(phone || folded) && (
+          <button type="button" aria-expanded={!folded} onClick={() => setUnfold(folded)} className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-border px-3 text-sm">
+            <SlidersHorizontal className="size-4" aria-hidden /> {t("pickFilters")}
+            {active > 0 && <span className="rounded-full bg-info-text px-2 text-xs leading-5 font-bold text-background">{active}</span>}
+            <ChevronDown className={cn("size-4 text-muted-foreground transition-transform", !folded && "rotate-180")} aria-hidden />
+          </button>
+        )}
+        {!folded && (<>
         <div role="group" aria-label={t("levelFilter")} className="space-y-1.5">
           <div className="flex items-center gap-2 text-sm">
             <span className="mr-auto font-medium">{t("levelFilter")}</span>
@@ -165,7 +171,7 @@ export function ItemPicker({ cat, slot, title, level, maxLevel = level, lang, fi
         <div className="rounded-lg border border-border">
           <button type="button" aria-expanded={more} onClick={() => setMore(!more)} className="flex min-h-11 w-full items-center gap-2 px-3 text-left text-sm font-medium">
             {t("pickSecondary")}
-            {secondary.length > 0 && <span className="rounded-full bg-brand px-2 text-xs leading-5 font-bold text-on-brand">{secondary.length}</span>}
+            {secondary.length > 0 && <span className="rounded-full bg-info-text px-2 text-xs leading-5 font-bold text-background">{secondary.length}</span>}
             <ChevronDown className={cn("ml-auto size-4 text-muted-foreground transition-transform", more && "rotate-180")} aria-hidden />
           </button>
           {(more || secondary.length > 0) && (
@@ -201,7 +207,7 @@ export function ItemPicker({ cat, slot, title, level, maxLevel = level, lang, fi
         <ul className="grid gap-1.5 sm:grid-cols-2">
           {list.slice(0, shown).map((it) => (
             <li key={it.i}>
-              <button type="button" onClick={() => onPick(it.i)} className="flex h-full w-full items-center gap-2.5 rounded-lg border border-border p-2 text-left hover:border-brand/60 hover:bg-muted/50">
+              <button type="button" onClick={() => onPick(it.i)} className="flex h-full w-full items-center gap-2.5 rounded-lg border border-border p-2 text-left hover:border-info/60 hover:bg-muted/50">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={itemIcon(it.ic)} alt="" width={44} height={44} loading="lazy" className="size-11 shrink-0 rounded bg-muted object-contain" />
                 <span className="min-w-0">
@@ -217,7 +223,7 @@ export function ItemPicker({ cat, slot, title, level, maxLevel = level, lang, fi
           ))}
         </ul>
         {list.length === 0 && (outside > 0 ? (
-          <button type="button" onClick={() => set({ ...noFilters(), q: filters.q })} className="min-h-11 w-full rounded-lg border border-brand/60 px-3 py-2 text-sm font-semibold">{t("pickOutside", { n: outside })}</button>
+          <button type="button" onClick={() => set({ ...noFilters(), q: filters.q })} className="min-h-11 w-full rounded-lg border border-info/60 px-3 py-2 text-sm font-semibold">{t("pickOutside", { n: outside })}</button>
         ) : <p className="text-sm text-muted-foreground">{t("pickNone")}</p>)}
         {shown < list.length && <div ref={end} className="h-8" />}
       </div>

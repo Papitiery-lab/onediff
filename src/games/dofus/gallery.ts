@@ -1,6 +1,6 @@
 import type { Build, ClassInfo, Item, ItemSet, Points } from "./model";
 import { CAP_KEYS, SLOT_IDS, cleanExo, computeBuild } from "./model";
-import { cleanPlaces, isDraco, isRune } from "./mage";
+import { cleanForged, cleanPlaces, isDraco, isRune } from "./mage";
 import { cleanMode } from "./modes";
 
 /** What a visitor sees of a public build. `official` marks the builds 1DIFF composed itself (no player behind them). */
@@ -16,6 +16,7 @@ export type GalleryBuild = {
   exo?: Build["exo"];
   rune?: Build["rune"];
   draco?: Build["draco"];
+  forged?: Build["forged"];
   mode?: Build["mode"];
   author: string;
   official: boolean;
@@ -61,9 +62,10 @@ export function cleanBuild(v: unknown): Omit<GalleryBuild, "id" | "author" | "of
   const exo = cleanExo(o.exo);
   const rune = cleanPlaces(o.rune, SLOT_IDS, isRune);
   const draco = cleanPlaces(o.draco, SLOT_IDS, isDraco);
+  const forged = cleanForged(o.forged);
   const mode = cleanMode(o.mode);
   const roll = o.roll === "avg" || o.roll === "min" ? o.roll : "max";
-  return { name, cls: cleanText(o.cls, 40), level, roll, scrolls: o.scrolls !== false, slots, points, ...(exo ? { exo } : {}), ...(rune ? { rune } : {}), ...(draco ? { draco } : {}), ...(mode ? { mode } : {}) };
+  return { name, cls: cleanText(o.cls, 40), level, roll, scrolls: o.scrolls !== false, slots, points, ...(exo ? { exo } : {}), ...(rune ? { rune } : {}), ...(draco ? { draco } : {}), ...(forged ? { forged } : {}), ...(mode ? { mode } : {}) };
 }
 
 /** Is the build wearable in game as far as our data knows? Returns the reason it is not, or null. */

@@ -1,5 +1,5 @@
 import type { Craft } from "./craft";
-import { cleanPlaces, isDraco, isRune, MAGEABLE, worked, type Mage } from "./mage";
+import { cleanForged, cleanPlaces, isDraco, isRune, MAGEABLE, worked, type Forged, type Mage } from "./mage";
 import { passiveStats, type Passives } from "./passives";
 import { cleanMode, type PlayMode } from "./modes";
 
@@ -118,6 +118,8 @@ export type Build = {
   rune?: Mage["rune"];
   /** Dracorunes, by place. */
   draco?: Mage["draco"];
+  /** The element an elemental potion gave to the weapon's neutral damage. */
+  forged?: Forged;
   /** Passive effects counted in the totals: how many stacks, by item id. Only for items worn. */
   passives?: Passives;
   /** How it is played (elements when corrected by hand, style). No effect on the numbers. */
@@ -253,7 +255,7 @@ export function computeBuild(build: Build, byId: Map<number, Item>, setsById: Ma
 export const fold = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 
 /**
- * Reads a pasted list (one item name per line, French or English, bullets and counts ignored) and puts each item in its
+ * Reads a pasted list (one item name per line or separated by commas, French or English; bullets, counts and levels ignored) and puts each item in its
  * place. Returns the build slots and the lines that matched no item.
  */
 export function parseItemList(text: string, items: Item[]): { slots: Partial<Record<SlotId, number>>; unknown: string[] } {
@@ -267,27 +269,26 @@ export function parseItemList(text: string, items: Item[]): { slots: Partial<Rec
   }
   const slots: Partial<Record<SlotId, number>> = {};
   const unknown: string[] = [];
-  for (const raw of text.split(/\r?\n|;/)) {
-    const line = fold(raw.replace(/^\s*(?:[-*•]|\d+[.)])\s*/, "").replace(/\s*x\s*\d+$/i, ""));
+  const clean = (raw: string) => fold(raw.replace(/^\s*(?:[-*•]|\d+[.)])\s*/, "").replace(/\s*x\s*\d+\s*$/i, "").replace(/[\s,(·-]*\b(?:niv|niveau|lvl|level)\b\.?\s*\d+\s*\)?\s*$/i, ""));
+  // Several names on one line, unless the line is itself the name of an item.
+  const lines = text.split(/\r?\n|;|\t/).flatMap((l) => (l.includes(",") && !index.has(clean(l)) ? l.split(",") : [l]));
+  for (const raw of lines) {
+    const line = clean(raw);
     if (!line) continue;
     const item = index.get(line);
-    if (!item) {
-      unknown.push(raw.trim());
-      continue;
-    }
-    const free = slotsFor(item.k).find((s) => slots[s] == null);
+    const free = item && slotsFor(item.k).find((s) => slots[s] == null);
     if (free) slots[free] = item.i;
     else unknown.push(raw.trim());
   }
   return { slots, unknown };
 }
 
-type Packed = { n: string; c: string; l: number; r: Roll; s: number[]; p: number[]; sc: 0 | 1; o: string; x?: Build["exo"]; m?: PlayMode; u?: Build["rune"]; d?: Build["draco"] };
+type Packed = { n: string; c: string; l: number; r: Roll; s: number[]; p: number[]; sc: 0 | 1; o: string; x?: Build["exo"]; m?: PlayMode; u?: Build["rune"]; d?: Build["draco"]; w?: Forged };
 const POINT_ORDER: CapKey[] = ["vit", "wis", "str", "int", "cha", "agi"];
 
 /** A build as a short text for a share link (URL-safe). Nothing about the player is in it. */
 export function encodeBuild(b: Build): string {
-  const packed: Packed = { n: b.name, c: b.cls, l: b.level, r: b.roll, s: SLOT_IDS.map((s) => b.slots[s] ?? 0), p: POINT_ORDER.map((k) => b.points[k]), sc: b.scrolls ? 1 : 0, o: b.note, ...(b.exo && Object.keys(b.exo).length ? { x: b.exo } : {}), ...(b.mode ? { m: b.mode } : {}), ...(b.rune && Object.keys(b.rune).length ? { u: b.rune } : {}), ...(b.draco && Object.keys(b.draco).length ? { d: b.draco } : {}) };
+  const packed: Packed = { n: b.name, c: b.cls, l: b.level, r: b.roll, s: SLOT_IDS.map((s) => b.slots[s] ?? 0), p: POINT_ORDER.map((k) => b.points[k]), sc: b.scrolls ? 1 : 0, o: b.note, ...(b.exo && Object.keys(b.exo).length ? { x: b.exo } : {}), ...(b.mode ? { m: b.mode } : {}), ...(b.rune && Object.keys(b.rune).length ? { u: b.rune } : {}), ...(b.draco && Object.keys(b.draco).length ? { d: b.draco } : {}), ...(b.forged ? { w: b.forged } : {}) };
   const bytes = new TextEncoder().encode(JSON.stringify(packed));
   let bin = "";
   for (const x of bytes) bin += String.fromCharCode(x);
@@ -303,9 +304,11 @@ export function decodeBuild(code: string, id: string, now = new Date().toISOStri
     const mode = cleanMode(p.m);
     const rune = cleanPlaces(p.u, SLOT_IDS, isRune);
     const draco = cleanPlaces(p.d, SLOT_IDS, isDraco);
+    const forged = cleanForged(p.w);
     return {
       ...(rune ? { rune } : {}),
       ...(draco ? { draco } : {}),
+      ...(forged ? { forged } : {}),
       ...(mode ? { mode } : {}),
       ...(exo ? { exo } : {}),
       id, at: now, name: String(p.n ?? "").slice(0, 60), cls: String(p.c ?? "").slice(0, 24), level: Math.min(200, Math.max(1, num(p.l, 200) || 200)),
