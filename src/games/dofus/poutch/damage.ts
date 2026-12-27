@@ -1,5 +1,4 @@
 import type { Hit } from "../spell-damage";
-import type { Sprung } from "./moves";
 
 /**
  * Damage module of the Poutch. Kept apart on purpose: the formula below is PROVISIONAL
@@ -21,19 +20,12 @@ export type Attacker = {
   weaponPct: number;
   meleePct: number;
   rangedPct: number;
-  /** % on the final damage: spells, passives of Dofus and legendary items. */
+  /** % on the final damage (passives of Dofus and legendary items). */
   finalPct?: number;
-  /** Pushback damage, and the level it also grows with. */
-  pushDamage?: number;
-  level?: number;
-  /** Bonuses for traps only: power, and flat damage. */
-  trapPower?: number;
-  trapDamage?: number;
 };
-export type Target = { resistPct: PerElement; resistFlat: PerElement; /** Pushback resistance. */ resistPush?: number; /** % more damage taken, from the bonuses cast on it. */ taken?: number };
+export type Target = { resistPct: PerElement; resistFlat: PerElement };
 /** How the hit is given: beside the target, critical, with the weapon instead of a spell. */
-export type HitWith = { melee?: boolean; crit?: boolean; weapon?: boolean; /** Cells between the aimed cell and the target. */ away?: number; /** Base damage added to each line. */ base?: number };
-const whole = (n: number, a: Attacker, t: Target) => n * (1 + (a.finalPct ?? 0) / 100) * (1 + (t.taken ?? 0) / 100);
+export type HitWith = { melee?: boolean; crit?: boolean; weapon?: boolean; /** Cells between the aimed cell and the target. */ away?: number };
 export type Range3 = { min: number; avg: number; max: number };
 
 const FOUR: Element[] = ["earth", "fire", "water", "air"];
@@ -49,16 +41,9 @@ export const elementOf = (el: Hit["el"], chars: PerElement): Element => {
 /** base × (100 + characteristic + power) / 100, + flat damage, × % bonuses, then target resistances. */
 export function hit(base: number, el: Element, a: Attacker, t: Target, o: HitWith = {}): number {
   const raw = (base * (100 + a.chars[el] + a.power)) / 100 + a.damage + a.elementDamage[el] + (o.crit ? a.critDamage : 0);
-  const boosted = raw * (1 + (o.weapon ? a.weaponPct : a.spellPct) / 100) * (1 + (o.melee ? a.meleePct : a.rangedPct) / 100);
-  return Math.max(0, Math.floor(whole(boosted, a, t) * (1 - Math.min(t.resistPct[el], 50) / 100) - t.resistFlat[el]));
+  const boosted = raw * (1 + (o.weapon ? a.weaponPct : a.spellPct) / 100) * (1 + (o.melee ? a.meleePct : a.rangedPct) / 100) * (1 + (a.finalPct ?? 0) / 100);
+  return Math.max(0, Math.floor(boosted * (1 - Math.min(t.resistPct[el], 50) / 100) - t.resistFlat[el]));
 }
-
-/**
- * Damage of a push stopped by an obstacle, for the cells left to go. Formula given by the community since update 2.17
- * (jeuxvideo.com forum 2017, raceko.wifeo.com); not checked in the game, so provisional like the rest.
- */
-export const pushHit = (cells: number, a: Attacker, t: Target) =>
-  cells <= 0 ? 0 : Math.max(0, Math.floor(whole((((a.level ?? 200) / 2 + (a.pushDamage ?? 0) - (t.resistPush ?? 0) + 32) * cells) / 4, a, t)));
 
 /** What a spell deals: its lines added up, or for a random spell from the weakest line to the strongest. */
 export function spellHit(hits: Hit[], random: boolean, a: Attacker, t: Target, o: HitWith = {}): Range3 | null {
@@ -66,37 +51,9 @@ export function spellHit(hits: Hit[], random: boolean, a: Attacker, t: Target, o
   const lines = hits.map((h) => {
     const el = elementOf(h.el, a.chars);
     const kept = (10 - Math.min(o.away ?? 0, h.steps ?? 0)) / 10;
-    return [Math.floor(hit(h.min + (o.base ?? 0), el, a, t, o) * kept), Math.floor(hit(h.max + (o.base ?? 0), el, a, t, o) * kept)];
+    return [Math.floor(hit(h.min, el, a, t, o) * kept), Math.floor(hit(h.max, el, a, t, o) * kept)];
   });
   const min = random ? Math.min(...lines.map((l) => l[0])) : lines.reduce((n, l) => n + l[0], 0);
   const max = random ? Math.max(...lines.map((l) => l[1])) : lines.reduce((n, l) => n + l[1], 0);
   return { min, max, avg: Math.round((min + max) / 2) };
-}
-
-/** What one trap deals, and the push it ends with. `before`: the target's weakness and life when it went off, to play the same hit again. */
-export type TrapHit = { range: Range3 | null; push: number; before: { taken: number; left: number } };
-/**
- * What a chain of traps deals, one after the other: a trap that makes the target weaker counts for the next ones, and so does the life already lost.
- * `life`: share of its life the target has left before the chain, and its full life.
- */
-export function trapHits(chain: Pick<Sprung, "hits" | "melee" | "away" | "crash" | "taken">[], a: Attacker, t: Target, life: { left: number; full: number }): TrapHit[] {
-  const by: Attacker = { ...a, power: a.power + (a.trapPower ?? 0), damage: a.damage + (a.trapDamage ?? 0) };
-  let left = life.left;
-  let taken = t.taken ?? 0;
-  return chain.map((s) => {
-    const on = { ...t, taken };
-    const before = { taken, left };
-    const under = left < life.full / 2;
-    const lines = s.hits.filter((h) => !h.life || (h.life === "under") === under).map((h) => {
-      const kept = 1 - (h.lose * Math.min(s.away, h.times)) / 100;
-      const el = elementOf(h.hit.el, by.chars);
-      return [h.hit.min, h.hit.max].map((n) => Math.floor(hit(n, el, by, on, { melee: s.melee }) * kept));
-    });
-    const [min, max] = [0, 1].map((k) => lines.reduce((n, l) => n + l[k], 0));
-    const range = lines.length ? { min, max, avg: Math.round((min + max) / 2) } : null;
-    if (s.taken) taken += s.taken.n;
-    const push = pushHit(s.crash, a, { ...t, taken });
-    left -= (range?.avg ?? 0) + push;
-    return { range, push, before };
-  });
 }

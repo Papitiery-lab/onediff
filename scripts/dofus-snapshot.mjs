@@ -4,7 +4,7 @@
 // Both are unofficial extractions of Ankama's game data: see the project note "dofus-pvp-etude" before opening the pages to the public.
 import { writeFileSync, mkdirSync } from "node:fs";
 import { weaponRules } from "./dofus-weapon-rules.mjs";
-import { atOnce, clears, decode, dependsOn, dies, gifts, moves, READ, settle, stays, summons, sureBuffs, trap, verdict, DMG, SCALING, LAUNCH } from "./dofus-spell-decode.mjs";
+import { decode, settle, sureBuffs, verdict, DMG, SCALING, LAUNCH } from "./dofus-spell-decode.mjs";
 
 const OUT = new URL("../src/games/dofus/data/", import.meta.url);
 const API = "https://api.dofusdu.de/dofus3/v1";
@@ -156,63 +156,23 @@ async function levels(part) {
     if (!page.data.length || out.length >= page.total) return out;
   }
 }
-/** Spells with their ranks. `creature`: spells of the creatures, kept apart; `cap`: the rank they know them at. */
-const creatureSpells = [];
-async function loadSpells(ids, creature = false, cap = new Map()) {
-  for (let k = 0; k < ids.length; k += 30) {
-    const part = ids.slice(k, k + 30);
-    const q = part.map((id) => `id%5B%24in%5D%5B%5D=${id}`).join("&");
-    const sp = (await get(`https://api.beta.dofusdb.fr/spells?${q}&%24limit=50`)).data;
-    const lv = await levels(part);
-    for (const x of sp) {
-      const ranks = lv.filter((l) => l.spellId === x.id && l.grade <= (cap.get(x.id) ?? 99)).sort((a, b) => a.grade - b.grade);
-      const top = ranks[ranks.length - 1];
-      if (!top) continue;
-      ranksOf.set(x.id, ranks);
-      (creature ? creatureSpells : spells).push({
-        i: x.id, c: creature ? -1 : (breedOfSpell.get(x.id) ?? 0), ...(variantOf.has(x.id) ? { v: variantOf.get(x.id) } : {}),
-        n: x.name.fr, e: x.name.en, d: [strip(x.description?.fr), strip(x.description?.en)],
-        img: x.img, ap: top.apCost, r: [top.minRange, top.range], cr: top.criticalHitProbability,
-        lvl: ranks[0].minPlayerLevel, pt: top.maxCastPerTurn, cd: top.minCastInterval, line: !!top.castInLine, los: !!top.castTestLos,
-      });
-    }
+for (let k = 0; k < ids.length; k += 30) {
+  const part = ids.slice(k, k + 30);
+  const q = part.map((id) => `id%5B%24in%5D%5B%5D=${id}`).join("&");
+  const sp = (await get(`https://api.beta.dofusdb.fr/spells?${q}&%24limit=50`)).data;
+  const lv = await levels(part);
+  for (const x of sp) {
+    const ranks = lv.filter((l) => l.spellId === x.id).sort((a, b) => a.grade - b.grade);
+    const top = ranks[ranks.length - 1];
+    if (!top) continue;
+    ranksOf.set(x.id, ranks);
+    spells.push({
+      i: x.id, c: breedOfSpell.get(x.id) ?? 0, ...(variantOf.has(x.id) ? { v: variantOf.get(x.id) } : {}),
+      n: x.name.fr, e: x.name.en, d: [strip(x.description?.fr), strip(x.description?.en)],
+      img: x.img, ap: top.apCost, r: [top.minRange, top.range], cr: top.criticalHitProbability,
+      lvl: ranks[0].minPlayerLevel, pt: top.maxCastPerTurn, cd: top.minCastInterval, line: !!top.castInLine, los: !!top.castTestLos,
+    });
   }
-}
-await loadSpells(ids);
-
-// The creatures the spells put on the board, with the spells they know; some of them summon others in turn.
-const CHARS = { strength: "str", intelligence: "int", chance: "cha", agility: "agi", percentDamageBonus: "power", damageBonus: "dmg", neutralDamageBonus: "dmgNeutral", earthDamageBonus: "dmgEarth", fireDamageBonus: "dmgFire", waterDamageBonus: "dmgWater", airDamageBonus: "dmgAir",
-  criticalDamageBonus: "critDmg", criticalHitBonus: "crit", pushDamageBonus: "pushDmg", rangeBonus: "range" };
-const chars = (o) => Object.fromEntries(Object.entries(CHARS).filter(([k]) => o?.[k]).map(([k, v]) => [v, o[k]]));
-const creatures = {};
-const usedRanks = new Map(); // creature id -> ranks used
-let fresh = [...ids];
-while (fresh.length) {
-  const wanted = new Set();
-  for (const id of fresh) {
-    const s = summons(ranksOf.get(id)?.at(-1).effects);
-    for (const [m, g] of [...(s?.rows ?? []), ...(s?.then ? [s.then] : [])]) if (m) {
-      if (!creatures[m]) wanted.add(m);
-      usedRanks.set(m, (usedRanks.get(m) ?? new Set()).add(g));
-    }
-  }
-  const cap = new Map();
-  const list = [...wanted];
-  for (let k = 0; k < list.length; k += 30) for (const m of (await get(`https://api.beta.dofusdb.fr/monsters?${list.slice(k, k + 30).map((id) => `id%5B%24in%5D%5B%5D=${id}`).join("&")}&%24limit=50`)).data) {
-    // Each spell comes with "rank,level" for each rank of the creature.
-    const top = Math.max(...usedRanks.get(m.id));
-    const known = (m.spells ?? []).map((sp, i) => [sp, Number((m.spellGrades?.[i] ?? "").split(";")[top - 1]?.split(",")[0]) || 1]);
-    for (const [sp, g] of known) cap.set(sp, Math.max(cap.get(sp) ?? 0, g));
-    creatures[m.id] = { n: [m.name.fr, m.name.en], ...(m.useSummonSlot ? { slot: Math.max(1, m.summonCost) } : {}), ...(m.useBombSlot ? { bomb: 1 } : {}), s: known.map(([sp]) => sp), grades: m.grades };
-  }
-  fresh = [...cap.keys()].filter((id) => !ranksOf.has(id));
-  await loadSpells(fresh, true, cap);
-}
-// A creature: life in % of its summoner's, AP, MP, its own characteristics (b) and what it takes from its summoner's, in % (p).
-// A spell can ask for a rank the creature does not have: it comes at its last one.
-for (const [id, c] of Object.entries(creatures)) {
-  const { grades, ...rest } = c;
-  creatures[id] = { ...rest, g: Object.fromEntries([...usedRanks.get(Number(id))].sort().map((r) => [r, grades.find((g) => g.grade === r) ?? grades.at(-1)]).map(([r, g]) => [r, { hp: g.bonusCharacteristics?.lifePoints ?? 0, ap: g.actionPoints, mp: Math.max(0, g.movementPoints), b: chars(g), p: chars(g.bonusCharacteristics) }])) };
 }
 // Sub-spells (traps, glyphs, chained spells), so that a spell whose damage hides there is never called "no damage".
 let todo = [...ranksOf.keys()];
@@ -228,40 +188,24 @@ const subDamage = (id, seen = new Set()) => {
   seen.add(id);
   return (ranksOf.get(id) ?? []).some((l) => l.effects.some((e) => { const a = e.actionId ?? e.effectId; return DMG[a] || SCALING.has(a) || (LAUNCH.has(a) && subDamage(e.diceNum, seen)); }));
 };
-/** The state a creature must be in to cast: 135 = a turret at its last stage, 4168 = a Lapino as it comes, 4169 = once changed. */
-const needs = (l) => { const m = (l.statesCriterion ?? "").match(/HS=(135|4168|4169)\b/); return m ? Number(m[1]) : 0; };
-for (const x of [...spells, ...creatureSpells]) {
-  const creature = x.c === -1;
+for (const x of spells) {
   const ranks = ranksOf.get(x.i);
   const top = ranks.at(-1);
   const text = (x.d[0] ?? "").replace(/\{\{[^}]*::([^}]*)\}\}/g, "$1");
-  const crit = settle(ranks.map((l) => decode(l.criticalEffect, subDamage, creature)), text);
-  const read = settle(ranks.map((l, i) => ({ g: l.grade, ap: l.apCost, ...decode(l.effects, subDamage, creature), c: crit[i] })), text);
+  const crit = settle(ranks.map((l) => decode(l.criticalEffect, subDamage)), text);
+  const read = settle(ranks.map((l, i) => ({ g: l.grade, ap: l.apCost, ...decode(l.effects, subDamage), c: crit[i] })), text);
   const s = verdict(read, text);
-  const unsure = read.some((r) => sureBuffs(r.buffs, text, x.n) === null);
-  const known = read.map((r) => (unsure ? [] : sureBuffs(r.buffs, text, x.n)));
-  const mv = moves(top.effects, x.n);
-  const su = summons(top.effects);
-  const gv = gifts(top.effects);
-  const tr = trap(top.effects, (i) => ranksOf.get(i));
-  // Trailing zeros say nothing (bonus on the caster, at once, for every spell).
-  const short = (b) => { const r = [...b]; while (r.length > 4 && !r.at(-1)) r.pop(); return r; };
+  const unsure = read.some((r) => sureBuffs(r.buffs, text) === null);
   const shown = s !== "x" && s !== "u";
   damage[x.i] = {
     s,
-    ...(unsure || (READ[x.n] && known.at(-1).length && dependsOn(text)) ? { bu: 1 } : {}), // has bonuses that depend on something: not stated
+    ...(unsure ? { bu: 1 } : {}), // has bonuses that depend on something: not stated
     ...(top.rangeCanBeBoosted ? { rb: 1 } : {}), ...(top.needFreeCell ? { fc: 1 } : {}),
     ...(top.maxCastPerTarget > 0 ? { pg: top.maxCastPerTarget } : {}), ...(top.maxStack > 0 ? { ms: top.maxStack } : {}), ...(top.initialCooldown > 0 ? { ic: top.initialCooldown } : {}),
     // [rank, AP, hits (or the random alternatives when s = "r"), the same on a critical hit, bonuses on the caster]
-    ...(mv.moves.length ? { mv: mv.moves } : {}), ...(mv.other ? { mx: 1 } : {}), ...(tr ? { tr } : {}),
-    // su: [creatures, what takes their place later, turns they stay, how many at once, 1 = one more AP for each already there]
-    ...(su ? { su: [su.rows, su.then, stays(text), atOnce(text) || (su.rows.length === 1 && su.rows[0][2] === 1 ? 1 : 0), /augmente de 1 pour chaque/.test(text) ? 1 : 0] } : {}),
-    ...(gv.length ? { gv } : {}), ...(creature && dies(top.effects) ? { die: 1 } : {}), ...(clears(top.effects) ? { clr: 1 } : {}), ...(creature && needs(top) ? { st: needs(top) } : {}),
-    r: read.map((r, i) => [r.g, r.ap, shown ? (s === "r" ? r.random : r.hits) : [], shown ? (s === "r" ? r.c.random : r.c.hits) : [], known[i].map(short)]),
+    r: read.map((r) => [r.g, r.ap, shown ? (s === "r" ? r.random : r.hits) : [], shown ? (s === "r" ? r.c.random : r.c.hits) : [], unsure ? [] : r.buffs]),
   };
 }
-// How many of a creature can stand at once: said by some of the spells that bring it, true for all.
-for (const { su } of Object.values(damage)) for (const [m] of su?.[0] ?? []) if (m && su[3]) creatures[m].max = Math.max(creatures[m].max ?? 0, su[3]);
 // Per class: the slots in level order, each base spell followed by its variant.
 const slotKey = (x) => x.v ?? x.i;
 const baseLvl = new Map(spells.filter((x) => x.v == null).map((x) => [x.i, x.lvl]));
@@ -283,8 +227,6 @@ write("passives.json", Object.fromEntries([...passiveOf].filter(([id, x]) => tol
 }
 write("spells.json", spells.filter((x) => x.c !== 0));
 write("common-spells.json", spells.filter((x) => x.c === 0));
-write("creatures.json", creatures);
-write("creature-spells.json", creatureSpells.sort((a, b) => a.i - b.i));
 write("spell-damage.json", damage);
 if (!onlySpells) write("meta.json", { version, statNames, typeNames, at: new Date().toISOString().slice(0, 10) });
 console.log({ version, items: items.length, sets: sets.length, classes: classes.length, spells: spells.length });

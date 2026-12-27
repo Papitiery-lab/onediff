@@ -12,7 +12,7 @@ describe("Poutch spells", () => {
   it("reads the Sacrieur's Hémorragie and Assaut", () => {
     expect(named(11, "Hémorragie").hits[0]).toMatchObject({ kind: "steal", el: "a", min: 22, max: 26 });
     expect(named(11, "Hémorragie").perTarget).toBe(2);
-    expect(named(11, "Assaut").moves).toMatchObject([{ kind: "swap", enemy: true, before: true }]);
+    expect(named(11, "Assaut").swap).toBe(true);
   });
   it("uses the best element for Flamiche, the worst for Flamèche", () => {
     expect([named(11, "Flamiche").hits[0].el, named(11, "Flamèche").hits[0].el]).toEqual(["b", "z"]);
@@ -20,7 +20,7 @@ describe("Poutch spells", () => {
   it("never gives a hit or a bonus to a spell it cannot state, and has something to cast for every class", () => {
     for (const c of CLASSES) {
       const l = spellsOf(c);
-      for (const s of l) if (!isUsable(s)) expect([s.name[0], s.hits.length + s.buffs.length + s.moves.length]).toEqual([s.name[0], 0]);
+      for (const s of l) if (!isUsable(s)) expect([s.name[0], s.hits.length + s.buffs.length]).toEqual([s.name[0], 0]);
       expect(l.filter((s) => !s.common && s.hits.length).length).toBeGreaterThan(5);
     }
   });

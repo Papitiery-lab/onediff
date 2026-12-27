@@ -1,14 +1,13 @@
 import spellsData from "../data/spells.json";
 import commonData from "../data/common-spells.json";
-import creatureSpells from "../data/creature-spells.json";
-import { damageOf, type Buff, type Hit, type Move, type SpellDamage, type Summoning, type TrapKind } from "../spell-damage";
+import { damageOf, type Buff, type Hit } from "../spell-damage";
 import { itemIcon, type Effect, type Item } from "../model";
 import type { RangeRule } from "./grid";
 
 type Raw = { i: number; c: number; v?: number; n: string; e: string; d: [string, string]; img: string; ap: number; r: [number, number]; cr: number; pt: number; cd: number; line: boolean; los: boolean; lvl: number };
 
-/** simulated: all its damage. partial: its direct hit, more under a condition. random: one line of several. bonus: no damage, a bonus we know. move: only a movement. trap: lays a trap. summon: puts a creature on the board. gift: only a bonus for the summons. no: nothing we can state. */
-export type SimStatus = "simulated" | "partial" | "random" | "bonus" | "move" | "trap" | "summon" | "gift" | "no";
+/** simulated: all its damage. partial: its direct hit, more under a condition. random: one line of several. bonus: no damage, a bonus we know. no: nothing we can state. */
+export type SimStatus = "simulated" | "partial" | "random" | "bonus" | "no";
 export type SimSpell = {
   id: number;
   name: [string, string];
@@ -29,42 +28,27 @@ export type SimSpell = {
   crit: Hit[];
   buffs: Buff[];
   maxStack: number | null;
-  /** Its bonus on the enemy goes with the next attack. */
-  once: boolean;
   /** Also gives bonuses whose value depends on something: we say it, without a number. */
   unsureBuffs: boolean;
   variantOf?: number;
-  /** What it moves, in order. `otherMoves`: it can also move something in a way we do not play. */
-  moves: Move[];
-  otherMoves: boolean;
-  /** The spell deals damage our data cannot state. */
-  hiddenDamage: boolean;
-  /** The trap it lays. */
-  trap: TrapKind | null;
-  /** The creatures it puts on the board. */
-  summon: Summoning | null;
-  /** Its bonuses that only the summons can get. */
-  gifts: Buff[];
-  dies: boolean;
-  clears: boolean;
-  needs: SpellDamage["needs"];
+  /** Swaps places with the target (known from the spell's text). */
+  swap: boolean;
   common: boolean;
   status: SimStatus;
   /** The weapon of the build, used like a spell. `others` = its effects that are not counted. */
   weapon?: { others: Effect[] };
 };
 
+/** Spells known to swap places with an enemy target (the data does not carry the effect in a form we read). */
+const SWAP = new Set(["11:Assaut"]);
+
 const build = (s: Raw, common: boolean): SimSpell => {
   const d = damageOf(s.i);
   const top = d?.ranks.at(-1);
   const readable = d?.status === "ok" || d?.status === "partial" || d?.status === "random";
   const hits = readable ? (top?.hits ?? []) : [];
-  // A bonus for an ally in the aimed cell alone cannot reach the caster when the spell is not cast on oneself.
-  const reachesMe = (b: Buff) => b.on !== "ally" || s.r[0] === 0 || b.zone?.shape !== 80;
-  const buffs = (top?.buffs ?? []).filter(reachesMe);
-  const gifts = [...(top?.buffs ?? []).filter((b) => !reachesMe(b)), ...(d?.gifts ?? [])];
-  const moves = d?.moves ?? [];
-  const status: SimStatus = hits.length ? (d?.status === "ok" ? "simulated" : (d?.status as "partial" | "random")) : buffs.length ? "bonus" : moves.length ? "move" : d?.trap ? "trap" : d?.summon ? "summon" : gifts.length ? "gift" : "no";
+  const buffs = top?.buffs ?? [];
+  const status: SimStatus = hits.length ? (d?.status === "ok" ? "simulated" : (d?.status as "partial" | "random")) : buffs.length ? "bonus" : "no";
   return {
     id: s.i,
     name: [s.n, s.e],
@@ -83,19 +67,9 @@ const build = (s: Raw, common: boolean): SimSpell => {
     crit: readable ? (top?.crit ?? []) : [],
     buffs,
     maxStack: d?.maxStack ?? null,
-    once: /prochaine attaque/i.test(s.d[0]),
     unsureBuffs: !!d?.unsureBuffs,
     ...(s.v != null ? { variantOf: s.v } : {}),
-    moves,
-    otherMoves: !!d?.otherMoves,
-    // The text of a summoning spell tells the damage of the creature, which has its own spells here.
-    hiddenDamage: d?.status === "undecoded" && !d.trap && !(d.summon && /^(Invoque|Remplace|Pose une Tourelle)/.test(s.d[0])),
-    trap: d?.trap ?? null,
-    summon: d?.summon ?? null,
-    gifts,
-    dies: !!d?.dies,
-    clears: !!d?.clears,
-    needs: d?.needs ?? null,
+    swap: SWAP.has(`${s.c}:${s.n}`),
     common,
     status,
   };
@@ -106,10 +80,6 @@ export function spellsOf(classId: number): SimSpell[] {
   const own = (spellsData as unknown as Raw[]).filter((s) => s.c === classId).map((s) => build(s, false));
   return [...own, ...(commonData as unknown as Raw[]).map((s) => build(s, true))];
 }
-
-const CREATURE_SPELLS = new Map((creatureSpells as unknown as Raw[]).map((s) => [s.i, s]));
-/** The spells of a creature, by their ids. */
-export const creatureSpellsOf = (ids: number[]): SimSpell[] => ids.flatMap((i) => { const s = CREATURE_SPELLS.get(i); return s ? [build(s, false)] : []; });
 
 /** Damage and steal lines written on weapons, by effect id. */
 const WEAPON_HIT: Record<number, [Hit["kind"], Hit["el"]]> = {
@@ -130,29 +100,13 @@ export function weaponOf(it: Item | undefined): SimSpell | null {
     range: { min: r[0], max: r[1], line: !!l, sight: true, diagonal: !!d }, rangeBoost: false,
     critChance: c, perTurn: m > 0 ? m : null, perTarget: null, cooldown: 0, firstTurn: 0,
     hits, crit: c > 0 ? hits.map((h) => ({ ...h, min: h.min + cb, max: h.max + cb })) : [],
-    buffs: [], maxStack: null, once: false, unsureBuffs: false, moves: [], otherMoves: false, hiddenDamage: false, trap: null, summon: null, gifts: [], dies: false, clears: false, needs: null, common: false,
+    buffs: [], maxStack: null, unsureBuffs: false, swap: false, common: false,
     status: hits.length ? "simulated" : "no",
     weapon: { others: it.f.filter((e) => WEAPON_OTHER.has(e[0])) },
   };
 }
 
-/** A bonus only for the caster's side: the spell is then cast on oneself. */
-export const forSelf = (s: SimSpell) => s.range.max === 0 || (s.range.min === 0 && !s.hits.length && !s.moves.length && !s.summon && s.buffs.length > 0 && s.buffs.every((b) => b.on === "ally"));
-/**
- * Who, on the caster's side, gets a bonus of a spell: the numbers of those in its zone (0 = the player, else a summon).
- * When a spell has one value for its summons and another for the rest, each gets its own.
- */
-export function gets(s: Pick<SimSpell, "buffs" | "gifts">, b: Buff, caster: number, inside: number[]): number[] {
-  if (b.on !== "ally") return [caster];
-  const gift = s.gifts.includes(b);
-  const twice = (gift ? s.buffs : s.gifts).some((o) => o.stat === b.stat);
-  return inside.filter((n) => (n === caster ? !gift : !!b.zone && !b.spell) && (!twice || (n !== 0) === gift));
-}
-/** Families of the spell list: an attack that also moves is in both. */
-export type Family = "hit" | "bonus" | "move" | "trap" | "summon";
-export const familiesOf = (s: SimSpell): Family[] => [...(s.hits.length ? ["hit" as const] : []), ...(s.buffs.length || s.gifts.length ? ["bonus" as const] : []), ...(s.moves.length ? ["move" as const] : []), ...(s.trap ? ["trap" as const] : []), ...(s.summon ? ["summon" as const] : [])];
-
-export const isUsable = (s: SimSpell) => s.status !== "no" && s.needs !== "evolved";
+export const isUsable = (s: SimSpell) => s.status !== "no";
 
 /** What a player already did with a spell, to apply its cast limits. */
 export type Cast = { spell: number; turn: number; onTarget: boolean };
