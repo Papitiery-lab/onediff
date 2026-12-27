@@ -3,11 +3,11 @@
 import { useId, type ReactNode } from "react";
 import { lookOf } from "../../look";
 import type { SlotId } from "../../model";
-import type { Tint } from "./parts";
+import tints from "../../data/cape-tints.json";
 import { HEROES } from "./classes";
 import { Rig, type HeroDef } from "./rig";
 import * as S from "./shapes";
-import { F, L, P } from "./parts";
+import { F, Gloss, L, P, shift, type Tint } from "./parts";
 
 /** Before a class is chosen: a plain adventurer. */
 const NOBODY: HeroDef = {
@@ -20,10 +20,13 @@ const AT: Partial<Record<SlotId, [x: number, y: number, size: number]>> = { hat:
 
 /**
  * A class drawn by 1DIFF, wearing the hat, the cape and the shield of the build, with its pet or its mount beside it. The cape takes the
- * colours of the worn one (`tint`), the others are the pictures of the items.
+ * colours of the worn one, the others are the pictures of the items. This is the only door to these drawings.
  */
-export function HeroFigure({ cls, sex, icons, tint, label, className }: { cls: string; sex: "m" | "f"; icons: Partial<Record<SlotId, string>>; tint?: Tint; label: string; className?: string }) {
+export function HeroFigure({ cls, sex, icons, label, className }: { cls: string; sex: "m" | "f"; icons: Partial<Record<SlotId, string>>; label: string; className?: string }) {
   const id = useId().replace(/[^a-zA-Z0-9_-]/g, "");
+  const look = lookOf(cls, sex);
+  const icon = icons.cloak?.match(/\/(\d+)-\d+\.png/)?.[1];
+  const cape = icons.cloak ? ((tints as unknown as Record<string, Tint>)[icon ?? ""] ?? [look[2], shift(look[2], -0.45), look[4]]) : undefined;
   const worn = (slot: SlotId): ReactNode => {
     const at = AT[slot];
     const src = icons[slot];
@@ -36,10 +39,13 @@ export function HeroFigure({ cls, sex, icons, tint, label, className }: { cls: s
       </g>
     );
   };
+  const bare = !icons.hat && !icons.shield && !icons.cloak;
   return (
-    <svg viewBox="-10 14 410 452" role="img" aria-label={label} className={className} fill="none" strokeWidth={3.2} strokeLinejoin="round" strokeLinecap="round">
+    // The class sign needs room on the left; without it the character comes closer.
+    <svg viewBox={bare ? "-10 -14 410 480" : "42 -14 350 480"} role="img" aria-label={label} className={className} fill="none" strokeWidth={3.2} strokeLinejoin="round" strokeLinecap="round">
+      <Gloss />
       <ellipse cx={204} cy={448} rx={128} ry={14} fill="#000" opacity={0.3} />
-      <Rig def={HEROES[cls] ?? NOBODY} sex={sex} look={lookOf(cls, sex)} cape={icons.cloak ? tint : undefined} worn={worn} id={id} />
+      <Rig def={HEROES[cls] ?? NOBODY} sex={sex} look={look} cape={cape} worn={worn} bare={bare} id={id} />
       {worn("pet")}
       {worn("mount")}
     </svg>

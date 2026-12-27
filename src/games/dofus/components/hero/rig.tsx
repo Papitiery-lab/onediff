@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import type { Look } from "../../look";
-import { Cape, F, INK, L, P, shift, type Tint } from "./parts";
+import { Cape, F, INK, L, Lit, P, shift, type Tint } from "./parts";
 
 /** What a class drawing gets: its colours, and whether it is the woman. */
 export type Ctx = { f: boolean; skin: string; hair: string; main: string; trim: string; detail: string; legs: string; id: string };
@@ -25,6 +25,8 @@ export type HeroDef = {
   /** Colour of the upper sleeves and of the gloves; none leaves the skin bare. */
   sleeve?: Part2;
   glove?: Part2;
+  /** Marks and wraps on the arms (clipped to each arm). */
+  arms?: Part;
   /** Over the shoulders and round the neck. */
   over?: Part;
   legs?: Part;
@@ -114,9 +116,6 @@ function Face({ def, c }: { def: HeroDef; c: Ctx }) {
   const smile = def.mood === "happy" ? "M184 160C190 172 208 172 214 160Z" : null;
   return (
     <>
-      {kind === "cat" && <><P d="M164 104L150 58L190 86Z" c={c.skin} /><P d="M234 104L248 58L208 86Z" c={c.skin} /><F d="M166 94L158 70L180 86ZM232 94L240 70L218 86Z" c="#e58f86" /></>}
-      {kind === "dog" && <><P d="M166 94C146 78 128 92 128 116C130 134 142 142 154 136Z" c={shift(c.skin, -0.3)} /><P d="M232 94C252 78 270 92 270 116C268 134 256 142 244 136Z" c={shift(c.skin, -0.3)} /></>}
-      {kind === "panda" && <><circle cx={162} cy={84} r={17} fill="#2f2a2c" stroke={INK} /><circle cx={236} cy={84} r={17} fill="#2f2a2c" stroke={INK} /></>}
       {(def.ears ?? "round") === "pointed" && !beast && <><P d="M168 132C152 118 136 114 120 112C126 132 144 150 170 152Z" c={c.skin} /><P d="M229 132C246 118 262 114 278 112C272 132 254 150 227 152Z" c={c.skin} /><L d="M136 122C148 128 158 134 164 142M262 122C250 128 240 134 234 142" c={lo} /></>}
       {(def.ears ?? "round") === "round" && kind === "human" && <><P d="M168 134C156 126 152 138 156 148C160 156 166 156 170 152Z" c={c.skin} /><P d="M229 134C241 126 245 138 241 148C237 156 231 156 227 152Z" c={c.skin} /></>}
       <clipPath id={`${c.id}-face`}><path d={d} /></clipPath>
@@ -127,6 +126,7 @@ function Face({ def, c }: { def: HeroDef; c: Ctx }) {
         {kind === "panda" && <F d="M164 134C166 120 188 120 196 134C200 148 184 160 172 154C166 150 163 142 164 134ZM234 134C232 120 210 120 202 134C198 148 214 160 226 154C232 150 235 142 234 134Z" c="#332d30" />}
         {kind === "dog" && <F d="M200 80C216 80 236 92 238 122C240 144 226 156 212 152C200 146 198 110 200 80Z" c={shift(c.skin, -0.34)} />}
         {kind !== "skull" && def.marks?.(c)}
+        <Lit d={d} />
       </g>
       <L d={d} w={3.2} />
       {kind === "skull" ? (
@@ -161,8 +161,16 @@ function Face({ def, c }: { def: HeroDef; c: Ctx }) {
   );
 }
 
+/** The ears of a beast stand over its hair. */
+function BeastEars({ kind, c }: { kind: HeroDef["face"]; c: Ctx }) {
+  if (kind === "cat") return <><P d="M166 100L146 44L190 76Z" c={c.skin} /><P d="M232 100L252 44L208 76Z" c={c.skin} /><F d="M167 88L155 58L179 77ZM231 88L243 58L219 77Z" c="#e58f86" /></>;
+  if (kind === "dog") return <><P d="M178 78C150 66 128 84 124 116C122 142 132 162 146 160C156 154 156 124 178 78Z" c={shift(c.skin, -0.34)} /><P d="M220 78C248 66 270 84 274 116C276 142 266 162 252 160C242 154 242 124 220 78Z" c={shift(c.skin, -0.34)} /><F d="M164 86C146 92 136 112 138 134C146 118 152 100 164 86ZM234 86C252 92 262 112 260 134C252 118 246 100 234 86Z" c={shift(c.skin, -0.5)} o={0.6} /></>;
+  if (kind === "panda") return <>{[158, 240].map((x) => <g key={x}><circle cx={x} cy={76} r={19} fill="#2f2a2c" stroke={INK} /><circle cx={x} cy={78} r={9} fill="#5a5054" /></g>)}</>;
+  return null;
+}
+
 /** Arms, torso, legs and head put together, dressed by the class' definition. `worn` lays the picture of a hat, a shield, a pet or a mount. */
-export function Rig({ def, sex, look, cape, worn, id }: { def: HeroDef; sex: "m" | "f"; look: Look; cape?: Tint; worn: (slot: "hat" | "shield") => ReactNode; id: string }) {
+export function Rig({ def, sex, look, cape, worn, bare, id }: { def: HeroDef; sex: "m" | "f"; look: Look; cape?: Tint; worn: (slot: "hat" | "shield") => ReactNode; /** Wears nothing yet: the class shows its sign in the free hand. */ bare: boolean; id: string }) {
   const f = sex === "f";
   const [skin, hair, main, trim, detail, legs] = look;
   const c: Ctx = { f, skin, hair, main, trim, detail, legs, id };
@@ -183,8 +191,10 @@ export function Rig({ def, sex, look, cape, worn, id }: { def: HeroDef; sex: "m"
       <F d={d} c={skin} />
       <g clipPath={`url(#${id}-${k})`}>
         {sleeve && <><path d="M60 180H340V238L282 252L232 236L170 236L112 252L60 238Z" fill={sleeve} /><L d="M112 252L170 236M282 252L232 236" c={shift(sleeve, -0.4)} w={5} /></>}
+        {def.arms?.(c)}
         {glove && <><path d="M50 262L122 268L112 330H50ZM350 262L276 268L286 330H350Z" fill={glove} /><L d="M58 258L124 274M344 258L274 274" c={shift(glove, 0.35)} w={7} /></>}
         <F d={k === "l" ? "M168 222C152 246 136 262 118 280C108 292 102 300 98 310L122 314L182 244Z" : "M330 262C326 250 306 236 300 220L288 226C300 246 306 262 306 310H334Z"} c="#160a1c" o={0.2} />
+        <Lit d={d} />
       </g>
       <L d={d} w={3.2} />
     </>
@@ -213,6 +223,8 @@ export function Rig({ def, sex, look, cape, worn, id }: { def: HeroDef; sex: "m"
         <g clipPath={`url(#${id}-body)`}>
           {def.torso(c)}
           <F d="M226 180H276V320H206C228 284 238 240 226 180Z" c="#160a1c" o={0.2} />
+          <F d="M168 184C184 204 216 204 232 184V198C214 214 186 214 168 198Z" c="#160a1c" o={0.24} />
+          <Lit d={body} />
         </g>
         <L d={body} w={3.2} />
       </g>
@@ -228,12 +240,13 @@ export function Rig({ def, sex, look, cape, worn, id }: { def: HeroDef; sex: "m"
               <L d="M174 88C184 78 202 74 216 82" c={shift(hair, 0.4)} w={5} o={0.8} />
             </>
           )}
+          <BeastEars kind={def.face} c={c} />
           {def.headKeep?.(c)}
           {hat ? <>{hat}{front && front !== "crest" && <P d={LOCKS} c={hair} />}</> : def.headgear?.(c)}
         </g>
         <P d="M280 292C290 284 308 286 318 294C322 304 318 316 308 320C296 324 284 320 280 312Z" c={fist} />
         {worn("shield")}
-        {def.sign?.(c)}
+        {bare && def.sign?.(c)}
         <P d="M66 290C74 282 92 284 102 294C106 304 102 318 92 322C80 326 68 320 64 310C62 302 62 296 66 290Z" c={fist} />
         <L d="M66 298C74 296 82 298 88 302M65 306C72 304 80 306 86 310M69 315C74 313 80 314 84 317" c={shift(fist, -0.3)} w={2.6} />
       </g>

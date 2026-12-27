@@ -20,6 +20,23 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 export const NOTES: ReleaseNote[] = [
   {
     date: "2026-12-27",
+    title: b("Dofus : les 20 classes ont leur personnage", "Dofus: all 20 classes have their own character"),
+    summary: b(
+      "Chaque classe a son propre personnage, homme et femme, dessiné par 1DIFF, sur ta fiche et au Poutch.",
+      "Each class has its own character, male and female, drawn by 1DIFF, on your sheet and on the training dummy.",
+    ),
+    groups: [
+      {
+        title: b("Dofus", "Dofus"),
+        items: [
+          b("Coiffe, bouclier, familier ou monture se posent sur lui, et sa cape prend les couleurs de la tienne.", "The hat, the shield, the pet or the mount are laid on it, and its cape takes the colours of yours."),
+          b("Sans équipement, il montre le signe de sa classe : cartes, bombe, horloge, portail...", "With no gear, it shows the sign of its class: cards, bomb, clock, portal..."),
+        ],
+      },
+    ],
+  },
+  {
+    date: "2026-12-27",
     title: b("Dofus : un journal de combat au Poutch", "Dofus: a combat log on the training dummy"),
     summary: b(
       "Lance tes sorts où tu veux sur la grille et retrouve chaque action et chaque dégât dans le journal, juste en dessous.",

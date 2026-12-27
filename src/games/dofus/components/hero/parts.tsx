@@ -10,8 +10,25 @@ export function shift(hex: string, by: number): string {
   const c = [n >> 16, (n >> 8) & 255, n & 255].map((v) => Math.round(v + (to - v) * Math.abs(by)));
   return `#${c.map((v) => v.toString(16).padStart(2, "0")).join("")}`;
 }
-/** A shape with its outline. */
-export const P = ({ d, c, w }: { d: string; c: string; w?: number }) => <path d={d} fill={c} stroke={INK} strokeWidth={w} />;
+/** The light, from the top left: laid over every shape. Same content in every drawing, so a shared id is safe. */
+export const Gloss = () => (
+  <defs>
+    <linearGradient id="hero-gloss" x1="0" y1="0" x2=".7" y2="1">
+      <stop offset="0" stopColor="#fff" stopOpacity=".24" />
+      <stop offset=".45" stopColor="#fff" stopOpacity="0" />
+      <stop offset="1" stopColor="#1a0818" stopOpacity=".34" />
+    </linearGradient>
+  </defs>
+);
+/** The light over a shape already filled. */
+export const Lit = ({ d }: { d: string }) => <path d={d} fill="url(#hero-gloss)" />;
+/** A shape with its light and its outline. */
+export const P = ({ d, c, w }: { d: string; c: string; w?: number }) => (
+  <>
+    <path d={d} fill={c} />
+    <path d={d} fill="url(#hero-gloss)" stroke={INK} strokeWidth={w} />
+  </>
+);
 /** A line, or several. */
 export const L = ({ d, c = INK, w = 3, o }: { d: string; c?: string; w?: number; o?: number }) => <path d={d} stroke={c} strokeWidth={w} opacity={o} />;
 /** A flat patch of colour, without outline. */
