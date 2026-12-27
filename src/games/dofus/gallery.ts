@@ -1,5 +1,5 @@
 import type { Build, ClassInfo, Item, ItemSet, Points } from "./model";
-import { CAP_KEYS, SLOT_IDS, computeBuild } from "./model";
+import { CAP_KEYS, SLOT_IDS, cleanExo, computeBuild } from "./model";
 
 /** What a visitor sees of a public build. `official` marks the builds 1DIFF composed itself (no player behind them). */
 export type GalleryBuild = {
@@ -11,6 +11,7 @@ export type GalleryBuild = {
   scrolls: boolean;
   slots: Build["slots"];
   points: Points;
+  exo?: Build["exo"];
   author: string;
   official: boolean;
   at: string;
@@ -52,12 +53,13 @@ export function cleanBuild(v: unknown): Omit<GalleryBuild, "id" | "author" | "of
   }
   const pts = (o.points ?? {}) as Record<string, unknown>;
   const points = Object.fromEntries(CAP_KEYS.map((k) => [k, Math.min(999, Math.max(0, Math.floor(Number(pts[k]) || 0)))])) as Points;
+  const exo = cleanExo(o.exo);
   const roll = o.roll === "avg" || o.roll === "min" ? o.roll : "max";
-  return { name, cls: cleanText(o.cls, 40), level, roll, scrolls: o.scrolls !== false, slots, points };
+  return { name, cls: cleanText(o.cls, 40), level, roll, scrolls: o.scrolls !== false, slots, points, ...(exo ? { exo } : {}) };
 }
 
 /** Is the build wearable in game as far as our data knows? Returns the reason it is not, or null. */
-export function wearable(b: Pick<GalleryBuild, "level" | "roll" | "scrolls" | "slots" | "points" | "cls" | "name">, byId: Map<number, Item>, setsById: Map<number, ItemSet>, cls?: ClassInfo): string | null {
+export function wearable(b: Pick<GalleryBuild, "level" | "roll" | "scrolls" | "slots" | "points" | "cls" | "name" | "exo">, byId: Map<number, Item>, setsById: Map<number, ItemSet>, cls?: ClassInfo): string | null {
   if (Object.keys(b.slots).length === 0) return "empty";
   for (const id of Object.values(b.slots)) if (!byId.has(id as number)) return "unknown-item";
   const c = computeBuild({ id: "g", at: "", note: "", ...b }, byId, setsById, cls);

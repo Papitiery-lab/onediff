@@ -36,6 +36,19 @@ export const NOTES: ReleaseNote[] = [
   },
   {
     date: "2026-12-27",
+    title: b("Dofus : les exos sur ta fiche personnage", "Dofus: exos on your character sheet"),
+    summary: b("Ajoute un exo PA, PM ou PO à tes objets et vois tout de suite l'effet.", "Add an AP, MP or range exo to your items and see the effect at once."),
+    groups: [
+      {
+        title: b("Dofus", "Dofus"),
+        items: [
+          b("Exos PA, PM et PO à poser sur les objets de ta fiche, comptés dans tes statistiques et au Poutch.", "AP, MP and range exos you can put on your sheet's items, counted in your stats and on the dummy."),
+        ],
+      },
+    ],
+  },
+  {
+    date: "2026-12-27",
     title: b("Dofus : le Poutch accueille les 20 classes", "Dofus: the training dummy welcomes all 20 classes"),
     summary: b(
       "Ton personnage entre sur la grille avec son équipement, lance ses sorts et voit ses dégâts sur la cible (chiffres provisoires).",

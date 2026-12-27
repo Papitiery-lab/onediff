@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { capitalCost, computeBuild, decodeBuild, encodeBuild, newBuild, parseItemList, slotsFor, type Item, type ItemSet } from "./model";
+import { capitalCost, computeBuild, decodeBuild, encodeBuild, newBuild, parseItemList, slotsFor, withExo, type Item, type ItemSet } from "./model";
 
 const item = (i: number, n: string, k: Item["k"], f: Item["f"], extra: Partial<Item> = {}): Item => ({ i, n, e: n, k, t: 1, l: 200, ic: 1, f, ...extra });
 const ITEMS = [
@@ -69,4 +69,26 @@ describe("parseItemList", () => {
     expect(r.unknown).toHaveLength(1);
   });
   it("has six relic slots", () => expect(slotsFor("dofus")).toHaveLength(6));
+});
+
+describe("exos", () => {
+  const base = { ...newBuild("a"), slots: { ring1: 1, ring2: 2, cloak: 3 } };
+  const ap = (exo: ReturnType<typeof withExo>) => computeBuild({ ...base, exo }, byId, SETS).stats.ap;
+  it("counts an exotic AP once, and never on an item that already gives AP", () => {
+    expect(ap(undefined)).toBe(8);
+    expect(ap({ ring2: "ap" })).toBe(9);
+    expect(ap({ ring2: "ap", cloak: "ap" })).toBe(9);
+    expect(ap({ ring1: "ap" })).toBe(8);
+    expect(ap({ hat: "ap" })).toBe(8);
+  });
+  it("moves a bonus from one place to another, and takes it off", () => {
+    const exo = withExo(withExo({ ring2: "ap" }, "ring1", "mp"), "cloak", "ap");
+    expect(exo).toEqual({ ring1: "mp", cloak: "ap" });
+    expect(withExo(exo, "cloak", null)).toEqual({ ring1: "mp" });
+  });
+  it("survives a share link, and drops what is not an exo", () => {
+    expect(decodeBuild(encodeBuild({ ...base, exo: { cloak: "mp" } }), "z")?.exo).toEqual({ cloak: "mp" });
+    expect(decodeBuild(encodeBuild({ ...base, exo: { cloak: "vit", nope: "ap", ring1: "ap", ring2: "ap" } as never }), "z")?.exo).toEqual({ ring1: "ap" });
+    expect(decodeBuild(encodeBuild(base), "z")).not.toHaveProperty("exo");
+  });
 });

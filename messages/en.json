@@ -7449,6 +7449,9 @@
     "poutchBuff_agi": "Agility",
     "poutchBuff_cha": "Chance",
     "poutchBuff_int": "Intelligence",
-    "poutchTest": "Test on the dummy"
+    "poutchTest": "Test on the dummy",
+    "exoTitle": "Magecraft exo",
+    "exoHint": "Only one AP, one MP and one range exo count per character: picking one here takes it off the other item.",
+    "exoOwn": "The item already has this bonus"
   }
 }

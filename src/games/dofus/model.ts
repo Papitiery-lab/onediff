@@ -72,6 +72,30 @@ export const STAT_GROUPS: { id: "main" | "mobility" | "defense" | "offense" | "c
 export const RES_CAP = 50;
 export const PERCENT_KEYS = new Set(["resNeutral", "resEarth", "resFire", "resWater", "resAir", "crit", "meleeRes", "rangedRes", "meleeDmg", "rangedDmg", "weaponDmg", "spellDmg"]);
 
+/** What a mage profession can work on, checked against the game's own mage skills (DofusDB): not pets, mounts, Dofus or trophies. */
+const MAGEABLE = new Set<Slot>(["amulet", "ring", "belt", "boots", "hat", "cloak", "shield", "weapon"]);
+export type Exo = "ap" | "mp" | "range";
+export const EXO_KEYS: Exo[] = ["ap", "mp", "range"];
+const EXO_EFFECT: Record<Exo, number> = { ap: 12, mp: 8, range: 31 };
+/** An exotic bonus is one the item does not have by itself. */
+export const canExo = (item: Pick<Item, "k" | "f"> | undefined, exo: Exo): boolean => !!item && MAGEABLE.has(item.k) && !item.f.some((e) => e[0] === EXO_EFFECT[exo]);
+/** Puts an exo on a place, or takes it off. The game counts one AP, one MP and one range per character: a bonus leaves its previous place. */
+export function withExo(exo: Build["exo"], slot: SlotId, value: Exo | null): Build["exo"] {
+  const next = Object.fromEntries(Object.entries(exo ?? {}).filter(([s, v]) => s !== slot && v !== value)) as NonNullable<Build["exo"]>;
+  if (value) next[slot] = value;
+  return next;
+}
+/** Exos read from outside (share link, public build): known places and values only, each bonus once. */
+export function cleanExo(v: unknown): Build["exo"] {
+  if (!v || typeof v !== "object") return undefined;
+  let exo: Build["exo"];
+  for (const s of SLOT_IDS) {
+    const x = (v as Record<string, unknown>)[s];
+    if (EXO_KEYS.includes(x as Exo) && !Object.values(exo ?? {}).includes(x as Exo)) exo = { ...exo, [s]: x as Exo };
+  }
+  return exo;
+}
+
 export type Roll = "max" | "avg" | "min";
 export type Points = Record<CapKey, number>;
 export type Build = {
@@ -83,6 +107,8 @@ export type Build = {
   roll: Roll;
   slots: Partial<Record<SlotId, number>>;
   points: Points;
+  /** Exotic bonuses added by magecraft: +1 AP, MP or range on a place. */
+  exo?: Partial<Record<SlotId, Exo>>;
   scrolls: boolean;
   note: string;
   /** The character drawn on the sheet: "f" for the female one. No effect on the numbers. */
@@ -176,6 +202,8 @@ export function computeBuild(build: Build, byId: Map<number, Item>, setsById: Ma
     if (bonus) add(bonus, "max");
   }
   if (build.slots.pet != null && build.slots.mount != null) warnings.add("petMount");
+  // At most one exotic AP, MP and range count per character, whatever the number of items carrying one.
+  for (const k of EXO_KEYS) if (SLOT_IDS.some((s) => build.exo?.[s] === k && canExo(byId.get(build.slots[s] ?? -1), k))) stats[k] += 1;
   // Game rule (Ankama devblog, restrictions PA/PM/PO): at most 12 AP, 6 MP and 9 range per character from gear.
   stats.ap = Math.min(stats.ap, CAPS.ap);
   stats.mp = Math.min(stats.mp, CAPS.mp);
@@ -226,12 +254,12 @@ export function parseItemList(text: string, items: Item[]): { slots: Partial<Rec
   return { slots, unknown };
 }
 
-type Packed = { n: string; c: string; l: number; r: Roll; s: number[]; p: number[]; sc: 0 | 1; o: string };
+type Packed = { n: string; c: string; l: number; r: Roll; s: number[]; p: number[]; sc: 0 | 1; o: string; x?: Build["exo"] };
 const POINT_ORDER: CapKey[] = ["vit", "wis", "str", "int", "cha", "agi"];
 
 /** A build as a short text for a share link (URL-safe). Nothing about the player is in it. */
 export function encodeBuild(b: Build): string {
-  const packed: Packed = { n: b.name, c: b.cls, l: b.level, r: b.roll, s: SLOT_IDS.map((s) => b.slots[s] ?? 0), p: POINT_ORDER.map((k) => b.points[k]), sc: b.scrolls ? 1 : 0, o: b.note };
+  const packed: Packed = { n: b.name, c: b.cls, l: b.level, r: b.roll, s: SLOT_IDS.map((s) => b.slots[s] ?? 0), p: POINT_ORDER.map((k) => b.points[k]), sc: b.scrolls ? 1 : 0, o: b.note, ...(b.exo && Object.keys(b.exo).length ? { x: b.exo } : {}) };
   const bytes = new TextEncoder().encode(JSON.stringify(packed));
   let bin = "";
   for (const x of bytes) bin += String.fromCharCode(x);
@@ -243,7 +271,9 @@ export function decodeBuild(code: string, id: string, now = new Date().toISOStri
     const p = JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0)))) as Packed;
     if (!Array.isArray(p.s) || p.s.length !== SLOT_IDS.length || !Array.isArray(p.p) || p.p.length !== 6) return null;
     const num = (x: unknown, max: number) => (typeof x === "number" && Number.isFinite(x) ? Math.min(max, Math.max(0, Math.floor(x))) : 0);
+    const exo = cleanExo(p.x);
     return {
+      ...(exo ? { exo } : {}),
       id, at: now, name: String(p.n ?? "").slice(0, 60), cls: String(p.c ?? "").slice(0, 24), level: Math.min(200, Math.max(1, num(p.l, 200) || 200)),
       roll: p.r === "min" || p.r === "avg" ? p.r : "max",
       slots: Object.fromEntries(SLOT_IDS.flatMap((s, i) => (num(p.s[i], 1_000_000) ? [[s, num(p.s[i], 1_000_000)]] : []))),

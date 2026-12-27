@@ -7449,6 +7449,9 @@
     "poutchBuff_agi": "Agilité",
     "poutchBuff_cha": "Chance",
     "poutchBuff_int": "Intelligence",
-    "poutchTest": "Tester au Poutch"
+    "poutchTest": "Tester au Poutch",
+    "exoTitle": "Exo de forgemagie",
+    "exoHint": "Un seul exo PA, un seul PM et un seul PO comptent par personnage : si tu en choisis un ici, il quitte l'autre objet.",
+    "exoOwn": "L'objet a déjà ce bonus"
   }
 }
