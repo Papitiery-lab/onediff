@@ -20,6 +20,21 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 export const NOTES: ReleaseNote[] = [
   {
     date: "2026-12-27",
+    title: b("Dofus : ton stuff au Poutch en un geste", "Dofus: your gear at the Poutch in one move"),
+    summary: b("Colle ta liste d'objets ou choisis un stuff prêt à jouer, et frappe tout de suite.", "Paste your list of items or pick a ready-made gear, and start hitting right away."),
+    groups: [
+      {
+        title: b("Dofus", "Dofus"),
+        items: [
+          b("Colle les noms de tes objets : ton personnage les porte aussitôt, et tu peux garder le tout dans tes builds.", "Paste the names of your items: your character wears them at once, and you can keep it all in your builds."),
+          b("Terre, Feu, Eau ou Air : un stuff prêt à jouer en une touche.", "Earth, Fire, Water or Air: gear ready to play in one tap."),
+          b("La version du jeu utilisée est affichée sous le Poutch.", "The game version in use is shown under the Poutch."),
+        ],
+      },
+    ],
+  },
+  {
+    date: "2026-12-27",
     title: b("Dofus : les arènes de Kolizéum au Poutch", "Dofus: the Kolizeum arenas at the Poutch"),
     summary: b("Entraîne-toi sur les vraies cases du Kolizéum, avec leurs obstacles et leurs lignes de vue.", "Train on the real cells of the Kolizeum, with their obstacles and lines of sight."),
     groups: [
@@ -2056,6 +2071,7 @@ export const NOTE_GAMES = [
   { key: "sc2", fr: "StarCraft II", en: "StarCraft II", match: /starcraft|\bsc2\b/i },
   { key: "hots", fr: "HotS", en: "HotS", match: /heroes of the storm|\bhots\b/i },
   { key: "dow4", fr: "Dawn of War IV", en: "Dawn of War IV", match: /dawn of war|\bdow\b/i },
+  { key: "dofus", fr: "Dofus", en: "Dofus", match: /\bdofus\b/i },
 ] as const;
 export type NoteGame = (typeof NOTE_GAMES)[number]["key"] | "site";
 
