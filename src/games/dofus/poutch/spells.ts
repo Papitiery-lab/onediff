@@ -2,7 +2,6 @@ import spellsData from "../data/spells.json";
 import commonData from "../data/common-spells.json";
 import creatureSpells from "../data/creature-spells.json";
 import { damageOf, type Buff, type Hit, type Move, type SpellDamage, type Summoning, type TrapKind } from "../spell-damage";
-import { applyForge, type Forged } from "../mage";
 import { itemIcon, type Effect, type Item } from "../model";
 import type { RangeRule } from "./grid";
 
@@ -120,12 +119,12 @@ const WEAPON_HIT: Record<number, [Hit["kind"], Hit["el"]]> = {
 /** What a weapon also does when it hits: heals, AP or MP taken, moves, a spell. Shown, not counted. */
 const WEAPON_OTHER = new Set([261, 278, 179, 238, 233, 225, 255, 258, 163, 145]);
 
-/** The weapon of a build as an attack of the Poutch: its own damage, cost, range, critical and zone, in the element a potion gave it. A critical hit adds the weapon's bonus to each line. */
-export function weaponOf(it: Item | undefined, forged?: Forged): SimSpell | null {
+/** The weapon of a build as an attack of the Poutch: its own damage, cost, range, critical and zone. A critical hit adds the weapon's bonus to each line. */
+export function weaponOf(it: Item | undefined): SimSpell | null {
   if (!it?.w) return null;
   const { ap, r, c, cb, m, l, d, z, s } = it.w;
   const zone = { shape: (z ?? "P").charCodeAt(0), p1: Number(z?.slice(1) || 0), p2: 0, ...(s ? { steps: s } : {}) };
-  const hits: Hit[] = applyForge(it.f, forged).flatMap(([id, min, max]) => (WEAPON_HIT[id] ? [{ kind: WEAPON_HIT[id][0], el: WEAPON_HIT[id][1], min, max: Math.max(min, max), ...zone }] : []));
+  const hits: Hit[] = it.f.flatMap(([id, min, max]) => (WEAPON_HIT[id] ? [{ kind: WEAPON_HIT[id][0], el: WEAPON_HIT[id][1], min, max: Math.max(min, max), ...zone }] : []));
   return {
     id: -it.i, name: [it.n, it.e], text: ["", ""], img: itemIcon(it.ic), level: it.l, ap,
     range: { min: r[0], max: r[1], line: !!l, sight: true, diagonal: !!d }, rangeBoost: false,

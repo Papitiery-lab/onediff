@@ -25,29 +25,16 @@ export const STAT_CHOICES = ["surv", ...STAT_GROUPS.flatMap((g) => g.keys)];
 export const goal = (stat: string, value: number, strict = true): Objective => ({ stat, mode: "atLeast", value, weight: 1, strict });
 export const raise = (stat: string, weight: number): Objective => ({ stat, mode: "maximize", value: 0, weight, strict: false });
 const EL_DMG = { str: "dmgEarth", int: "dmgFire", cha: "dmgWater", agi: "dmgAir" } as const;
-export const PRESETS = ["mobile", "tank", "damage"] as const;
+export const PRESETS = ["mobile", "tank", "damage", "element"] as const;
 /** Starting points for the usual PvP goals: a player edits them. */
 export function preset(id: (typeof PRESETS)[number], el: PointsPlan["element"]): Objective[] {
   if (id === "mobile") return [goal("ap", 11), goal("mp", 6), raise("surv", 2), raise(el, 1)];
   if (id === "tank") return [goal("ap", 10), goal("mp", 5), raise("surv", 3)];
-  return [goal("ap", 11), goal("mp", 5), raise(el, 2), raise(EL_DMG[el], 3), raise("power", 2), raise("dmg", 3), raise("crit", 1)];
+  if (id === "damage") return [goal("ap", 11), goal("mp", 5), raise("power", 3), raise("dmg", 3), raise("crit", 1)];
+  return [goal("ap", 11), goal("mp", 5), raise(el, 2), raise(EL_DMG[el], 3), raise("surv", 1)];
 }
 export const DEFAULT_OPTIONS: Options = { mage: FULL_MAGE, passives: { dofus: true, legendary: false, stacks: {} } };
-export const freshDraft = (id: string): Draft => ({ build: { ...newBuild(id), name: "" }, kept: [], plan: { element: "int", vit: 100 }, objectives: [], options: DEFAULT_OPTIONS, banned: [], effort: "normal" });
-
-/** The class is chosen: a first style is filled in when the player has not set any goal yet. Nothing is before. */
-export function withClass(d: Draft, cls: string): Draft {
-  return { ...d, build: { ...d.build, cls }, objectives: cls && !d.objectives.length ? preset("mobile", elementOf(d)) : d.objectives };
-}
-/** The element the points go to: the one chosen, or the highest typed by hand. */
-export const elementOf = (d: Pick<Draft, "build" | "plan">): PointsPlan["element"] => d.plan?.element ?? topElement(d.build.points);
-/** Another element: the points and the goals that named the old one follow. */
-export function withElement(d: Draft, element: PointsPlan["element"]): Draft {
-  const from = elementOf(d);
-  const turn: Record<string, string> = { [from]: element, [EL_DMG[from]]: EL_DMG[element] };
-  const objectives = d.objectives.map((o) => ({ ...o, stat: turn[o.stat] ?? o.stat })).filter((o, i, all) => all.findIndex((x) => x.stat === o.stat) === i);
-  return { ...d, plan: { element, vit: d.plan?.vit ?? (d.build.points.vit || 0) }, objectives };
-}
+export const freshDraft = (id: string): Draft => ({ build: { ...newBuild(id), name: "" }, kept: [], plan: { element: "int", vit: 100 }, objectives: preset("mobile", "int"), options: DEFAULT_OPTIONS, banned: [], effort: "normal" });
 
 /** One point of a stat against another: without it, "+1 AP" would weigh as much as "+1 Vitality". */
 const ID_OF = Object.fromEntries(Object.entries(STAT_BY_ID).map(([id, k]) => [k, Number(id)]));
@@ -55,17 +42,16 @@ const scale = (stat: string) => (stat === "surv" ? 0.2 : stat === "finalDmg" ? 1
 export const weighed = (list: Objective[]): Objective[] => list.map((o) => ({ ...o, weight: o.weight * scale(o.stat) }));
 
 export const pointsOf = (d: Pick<Draft, "build" | "plan">, cls?: ClassInfo) => (d.plan ? distributePoints(d.build.level, cls, d.plan) : d.build.points);
-const topElement = (p: Build["points"]) => (["int", "str", "cha", "agi"] as const).reduce((a, k) => ((p[k] || 0) > (p[a] || 0) ? k : a));
 /** The plan that gives exactly the points of a saved build, or null: they were typed by hand. */
 export function planOf(b: Build, cls?: ClassInfo): PointsPlan | null {
-  const element = topElement(b.points);
+  const element = (["int", "str", "cha", "agi"] as const).reduce((a, k) => ((b.points[k] || 0) > (b.points[a] || 0) ? k : a));
   const plan = { element, vit: b.points.vit || 0 };
   const p = distributePoints(b.level, cls, plan);
   return (Object.keys(p) as (keyof typeof p)[]).every((k) => p[k] === (b.points[k] || 0)) ? plan : null;
 }
 
 const without = <T,>(m: Partial<Record<SlotId, T>> | undefined, s: SlotId) => (m ? (Object.fromEntries(Object.entries(m).filter(([k]) => k !== s)) as Partial<Record<SlotId, T>>) : m);
-const strip = (b: Build, s: SlotId): Build => ({ ...b, slots: without(b.slots, s) ?? {}, exo: withExo(b.exo, s, null), rune: without(b.rune, s), draco: without(b.draco, s), ...(s === "weapon" ? { forged: undefined } : {}) });
+const strip = (b: Build, s: SlotId): Build => ({ ...b, slots: without(b.slots, s) ?? {}, exo: withExo(b.exo, s, null), rune: without(b.rune, s), draco: without(b.draco, s) });
 
 /** Puts an item on its place, kept. With no place named it goes to a free one, or over a piece that was only proposed. Null when every place it fits is kept. */
 export function place(d: Draft, item: Item, at?: SlotId): Draft | null {
@@ -87,7 +73,7 @@ export const remove = (d: Draft, s: SlotId): Draft => ({ ...d, build: strip(d.bu
 /** Keeps a piece, or lets the search change it. */
 export const toggleKeep = (d: Draft, s: SlotId): Draft => ({ ...d, kept: d.kept.includes(s) ? d.kept.filter((x) => x !== s) : [...d.kept, s] });
 
-export const wear = (b: Build, r: SolvedBuild): Build => ({ ...b, slots: r.slots, exo: r.exo, rune: r.rune, draco: r.draco, forged: r.slots.weapon === b.slots.weapon ? b.forged : undefined });
+export const wear = (b: Build, r: SolvedBuild): Build => ({ ...b, slots: r.slots, exo: r.exo, rune: r.rune, draco: r.draco });
 const same = (a: Build["slots"], b: Build["slots"]) => SLOT_IDS.every((s) => (a[s] ?? null) === (b[s] ?? null));
 /** The proposals that still hold every kept piece, and which of them is worn (-1: none, the player changed something). */
 export function browse(results: SolvedBuild[], d: Pick<Draft, "build" | "kept">): { list: SolvedBuild[]; at: number } {
@@ -103,8 +89,6 @@ export function readDraft(raw: string | null, id: string): Draft | null {
     if (!p.build || typeof p.build.slots !== "object") return null;
     const d = freshDraft(id);
     const o = p.options;
-    // Older versions filled goals in before any class was chosen.
-    if (!p.build.cls && JSON.stringify(p.objectives) === JSON.stringify(preset("mobile", "int"))) p.objectives = [];
     return {
       ...d, ...p, build: { ...d.build, ...p.build, exo: cleanExo(p.build.exo) },
       kept: (p.kept ?? []).filter((s) => p.build!.slots[s] != null),

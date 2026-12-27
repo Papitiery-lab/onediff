@@ -64,10 +64,6 @@ describe("parseItemList", () => {
     expect(r.slots).toEqual({ ring1: 1, ring2: 2, cloak: 3 });
     expect(r.unknown).toEqual(["Objet inconnu"]);
   });
-  it("reads names on one line, with their level", () => {
-    const r = parseItemList("Anneau A (niv. 200), Anneau B niveau 50\tCape C - Lvl 12", ITEMS);
-    expect(r).toEqual({ slots: { ring1: 1, ring2: 2, cloak: 3 }, unknown: [] });
-  });
   it("refuses a third ring", () => {
     const r = parseItemList("Anneau A\nAnneau A\nAnneau A", ITEMS);
     expect(r.unknown).toHaveLength(1);

@@ -20,51 +20,6 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 export const NOTES: ReleaseNote[] = [
   {
     date: "2026-12-27",
-    title: b("Dofus : change l'élément de ton arme", "Dofus: change your weapon's element"),
-    summary: b("Forgemage ton arme en Terre, Feu, Eau ou Air, puis frappe avec au Poutch.", "Mage your weapon to Earth, Fire, Water or Air, then strike with it at the Poutch."),
-    groups: [
-      {
-        title: b("Dofus", "Dofus"),
-        items: [
-          b("Dans La Forge, touche ton arme et choisis l'élément de ses dégâts neutres, avec la potion de ton choix.", "In The Forge, tap your weapon and choose the element of its neutral damage, with the potion you like."),
-          b("Le Poutch et « Mon meilleur tour » frappent dans cet élément, et la comparaison de builds l'affiche.", "The Poutch and “My best turn” strike in that element, and the build comparison shows it."),
-        ],
-      },
-    ],
-  },
-  {
-    date: "2026-12-27",
-    title: b("Dofus : La Forge te guide pas à pas", "Dofus: The Forge guides you step by step"),
-    summary: b("Ta classe, ta façon de jouer, un bouton : ton build arrive avec le nom de chaque objet.", "Your class, the way you play, one button: your build comes with the name of every item."),
-    groups: [
-      {
-        title: b("Dofus", "Dofus"),
-        items: [
-          b("Choisis ton personnage parmi les 20 classes, puis un style et un élément : La Forge fixe les objectifs pour toi.", "Pick your character among the 20 classes, then a style and an element: The Forge sets the goals for you."),
-          b("Tu as déjà des objets ? Pose-les, le reste du build se construit autour.", "Already have items? Place them, and the rest of the build is made around them."),
-          b("Le résultat se lit d'un coup d'œil : les 16 objets avec leur nom, leur exo et leur Dracorune, et tous tes objectifs.", "The result reads at a glance: the 16 items with their name, exo and dracorune, and all your goals."),
-          b("Sur téléphone, une étape à la fois, et plus rien ne cache la page.", "On a phone, one step at a time, and nothing covers the page any more."),
-        ],
-      },
-    ],
-  },
-  {
-    date: "2026-12-27",
-    title: b("Dofus : ton stuff au Poutch en un geste", "Dofus: your gear at the Poutch in one move"),
-    summary: b("Colle ta liste d'objets ou choisis un stuff prêt à jouer, et frappe tout de suite.", "Paste your list of items or pick a ready-made gear, and start hitting right away."),
-    groups: [
-      {
-        title: b("Dofus", "Dofus"),
-        items: [
-          b("Colle les noms de tes objets : ton personnage les porte aussitôt, et tu peux garder le tout dans tes builds.", "Paste the names of your items: your character wears them at once, and you can keep it all in your builds."),
-          b("Terre, Feu, Eau ou Air : un stuff prêt à jouer en une touche.", "Earth, Fire, Water or Air: gear ready to play in one tap."),
-          b("La version du jeu utilisée est affichée sous le Poutch.", "The game version in use is shown under the Poutch."),
-        ],
-      },
-    ],
-  },
-  {
-    date: "2026-12-27",
     title: b("Dofus : les arènes de Kolizéum au Poutch", "Dofus: the Kolizeum arenas at the Poutch"),
     summary: b("Entraîne-toi sur les vraies cases du Kolizéum, avec leurs obstacles et leurs lignes de vue.", "Train on the real cells of the Kolizeum, with their obstacles and lines of sight."),
     groups: [
@@ -2101,7 +2056,6 @@ export const NOTE_GAMES = [
   { key: "sc2", fr: "StarCraft II", en: "StarCraft II", match: /starcraft|\bsc2\b/i },
   { key: "hots", fr: "HotS", en: "HotS", match: /heroes of the storm|\bhots\b/i },
   { key: "dow4", fr: "Dawn of War IV", en: "Dawn of War IV", match: /dawn of war|\bdow\b/i },
-  { key: "dofus", fr: "Dofus", en: "Dofus", match: /\bdofus\b/i },
 ] as const;
 export type NoteGame = (typeof NOTE_GAMES)[number]["key"] | "site";
 

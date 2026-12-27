@@ -20,7 +20,7 @@ const GOES: [DracoKind, string][] = [["str", "elEarth"], ["int", "elFire"], ["ch
 export function Switch({ on, label, onChange }: { on: boolean; label: string; onChange: (v: boolean) => void }) {
   return (
     <button type="button" role="switch" aria-checked={on} aria-label={label} onClick={() => onChange(!on)} className="grid h-10 w-12 shrink-0 place-items-center">
-      <span className={cn("relative h-6 w-11 rounded-full transition-colors", on ? "bg-info" : "bg-muted ring-1 ring-border")}><span className={cn("absolute top-0.5 left-0.5 size-5 rounded-full transition-transform motion-reduce:transition-none", on ? "translate-x-5 bg-background" : "bg-muted-foreground")} /></span>
+      <span className={cn("relative h-6 w-11 rounded-full transition-colors", on ? "bg-brand" : "bg-muted ring-1 ring-border")}><span className={cn("absolute top-0.5 left-0.5 size-5 rounded-full transition-transform motion-reduce:transition-none", on ? "translate-x-5 bg-on-brand" : "bg-muted-foreground")} /></span>
     </button>
   );
 }
@@ -98,7 +98,7 @@ export function ForgeOptions({ options, cat, onChange }: { options: Options; cat
         <div className="flex items-center justify-between gap-2 py-2.5 text-[15px] font-semibold">
           {t("optExoMax")}
           <span role="radiogroup" aria-label={t("optExoMax")} className="flex rounded-lg border border-border p-0.5 text-sm">
-            {[1, 2, 3].map((n) => <button key={n} type="button" role="radio" aria-checked={mage.exo.max === n} onClick={() => x({ max: n })} className={cn("h-9 w-11 rounded-md", mage.exo.max === n ? "bg-info-text font-bold text-background" : "text-muted-foreground")}>{n}</button>)}
+            {[1, 2, 3].map((n) => <button key={n} type="button" role="radio" aria-checked={mage.exo.max === n} onClick={() => x({ max: n })} className={cn("h-9 w-11 rounded-md", mage.exo.max === n ? "bg-brand font-bold text-on-brand" : "text-muted-foreground")}>{n}</button>)}
           </span>
         </div>
       </Group>
@@ -118,7 +118,7 @@ export function ForgeOptions({ options, cat, onChange }: { options: Options; cat
         {(["dofus", "legendary"] as const).map((k) => (
           <Line
             key={k} on={pass[k]} title={t(k === "dofus" ? "optPassDofus" : "optPassLegendary")} text={t(k === "dofus" ? "optPassDofusText" : "optPassLegendaryText")} onChange={(v) => onChange({ ...options, passives: { ...pass, [k]: v } })}
-            extra={<button type="button" aria-expanded={gear === k} aria-label={t("optPassTune")} title={t("optPassTune")} onClick={() => setGear(gear === k ? null : k)} className={cn("grid size-10 shrink-0 place-items-center rounded-lg border hover:border-info/60", gear === k ? "border-info" : "border-border")}><SlidersHorizontal className="size-4" aria-hidden /></button>}
+            extra={<button type="button" aria-expanded={gear === k} aria-label={t("optPassTune")} title={t("optPassTune")} onClick={() => setGear(gear === k ? null : k)} className={cn("grid size-10 shrink-0 place-items-center rounded-lg border hover:border-brand/60", gear === k ? "border-brand" : "border-border")}><SlidersHorizontal className="size-4" aria-hidden /></button>}
           >
             {gear === k && <Stacks kind={k} cat={cat} value={pass} onChange={(v) => onChange({ ...options, passives: v })} />}
           </Line>

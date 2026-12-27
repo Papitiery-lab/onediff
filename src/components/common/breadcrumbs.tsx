@@ -54,16 +54,8 @@ const POKEMON_WORDS: Record<string, [string, string]> = {
   pokemon: ["Pokémon", "Pokémon"],
 };
 
-/** Dofus pages, named as its menu names them. */
-const DOFUS_WORDS: Record<string, [string, string]> = {
-  "la-forge": ["La Forge", "The Forge"],
-  encyclopedie: ["Encyclopédie", "Encyclopedia"],
-  builds: ["Mes builds", "My builds"],
-};
-const BY_GAME: Record<string, Record<string, [string, string]>> = { "pokemon-champions": POKEMON_WORDS, dofus: DOFUS_WORDS };
-
 /** "mythique-plus" → "Mythique plus": pages carry no title table, the address is the label. */
-const label = (seg: string, prev?: string, lang = "fr", game = "") => {
+const label = (seg: string, prev?: string, lang = "fr", pokemon = false) => {
   // A raw id never shows: the player's profile and a game are named by what they are (audit 22/12).
   if (/^\d+$/.test(seg) && prev === "butin") return lang === "en" ? "Dungeon or raid" : "Donjon ou raid";
   if (/^\d+$/.test(seg) && prev === "objet") return lang === "en" ? "Item" : "Objet";
@@ -73,7 +65,7 @@ const label = (seg: string, prev?: string, lang = "fr", game = "") => {
   if (/^(euw|eun|na|br|la|oc|tr|jp|me|sg|tw|vn|ph|th|kr)\d$/.test(seg)) return seg.slice(0, -1).toUpperCase();
   // Named as the menu names it: "Top par spé" under Mythic+, not the address word (menu review 26/12).
   if (seg === "builds" && prev === "mythique-plus") return lang === "en" ? "Top by spec" : "Top par spé";
-  const word = BY_GAME[game]?.[seg] ?? WORDS[seg];
+  const word = (pokemon ? POKEMON_WORDS[seg] : undefined) ?? WORDS[seg];
   if (word) return word[lang === "en" ? 1 : 0];
   const s = decodeURIComponent(seg).replace(/-/g, " ");
   return s.charAt(0).toUpperCase() + s.slice(1);
@@ -91,7 +83,7 @@ export function Breadcrumbs() {
   const home = lang === "en" ? "Home" : "Accueil";
   const prefix = lang === "en" ? "/en" : "";
   const items = [{ name: home, href: "/" }];
-  segs.forEach((s, i) => items.push({ name: i === 0 ? (GAME_NAME[s] ?? label(s)) : label(s, segs[i - 1], lang, segs[0]), href: `/${segs.slice(0, i + 1).join("/")}` }));
+  segs.forEach((s, i) => items.push({ name: i === 0 ? (GAME_NAME[s] ?? label(s)) : label(s, segs[i - 1], lang, segs[0] === "pokemon-champions"), href: `/${segs.slice(0, i + 1).join("/")}` }));
   const data = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",

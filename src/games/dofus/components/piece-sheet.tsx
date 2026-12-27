@@ -4,10 +4,9 @@ import { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { useLocale, useTranslations } from "next-intl";
 import { ArrowRight, Ban, Lock, Search, Trash2, X } from "lucide-react";
-import { cn } from "@/lib/utils";
 import { itemName, type Catalog } from "../catalog-lite";
 import { conditionText } from "../locks";
-import { applyForge, applyRune, canForge, canRune, dracoKind, dracosFor, ELEMENTS, POTIONS, TRANSCEND, worked, type Draco, type Forged, type Rune } from "../mage";
+import { applyRune, canRune, dracoKind, dracosFor, TRANSCEND, worked, type Draco, type Rune } from "../mage";
 import { canExo, itemIcon, STAT_BY_ID, type Build, type Effect, type Exo, type Item, type SlotId } from "../model";
 import { DracoGem, Switch } from "./forge-options";
 import { ExoPicker } from "./item-picker";
@@ -15,11 +14,11 @@ import { useMageNames } from "./mage-names";
 import { EffectList, StatIcon } from "./stat-icon";
 
 const SELECT = "h-11 w-full rounded-lg border border-border bg-card px-3 text-sm";
-const ACTION = "flex h-11 items-center justify-center gap-1.5 rounded-lg border border-border text-sm font-semibold hover:border-info/60";
+const ACTION = "flex h-11 items-center justify-center gap-1.5 rounded-lg border border-border text-sm font-semibold hover:border-brand/60";
 
 /** One worn piece, over the page: keep it or not, and what magecraft does to it. */
-export function PieceSheet({ item, slot, build, kept, cat, onKeep, onExo, onRune, onDraco, onForged, onSwap, onRemove, onBan, onClose }: {
-  item: Item; slot: SlotId; build: Build; kept: boolean; cat: Catalog; onKeep: () => void; onExo: (e: Exo | null) => void; onRune: (r: Rune | null) => void; onDraco: (d: Draco | null) => void; onForged: (x: Forged | null) => void; onSwap: () => void; onRemove: () => void; onBan: () => void; onClose: () => void;
+export function PieceSheet({ item, slot, build, kept, cat, onKeep, onExo, onRune, onDraco, onSwap, onRemove, onBan, onClose }: {
+  item: Item; slot: SlotId; build: Build; kept: boolean; cat: Catalog; onKeep: () => void; onExo: (e: Exo | null) => void; onRune: (r: Rune | null) => void; onDraco: (d: Draco | null) => void; onSwap: () => void; onRemove: () => void; onBan: () => void; onClose: () => void;
 }) {
   const t = useTranslations("Dofus");
   const lang = useLocale() as "fr" | "en";
@@ -45,7 +44,6 @@ export function PieceSheet({ item, slot, build, kept, cat, onKeep, onExo, onRune
   const gained = draco === "ebony" ? after.filter((x) => !before.some((e) => e[0] === x[0])) : [];
   const mageable = canExo(item, "ap") || canExo(item, "mp") || canExo(item, "range");
   const overs = item.f.filter((e) => canRune(item, item.f, `o${e[0]}`) && STAT_BY_ID[e[0]]);
-  const forged = slot === "weapon" && canForge(item.f) ? build.forged : undefined;
   const set = item.s ? cat.setById.get(item.s) : undefined;
 
   return createPortal(
@@ -65,28 +63,6 @@ export function PieceSheet({ item, slot, build, kept, cat, onKeep, onExo, onRune
           <button type="button" onClick={onRemove} className={ACTION}><Trash2 className="size-4" aria-hidden />{t("remove")}</button>
           <button type="button" onClick={onBan} title={t("ban")} className={ACTION}><Ban className="size-4" aria-hidden />{t("pieceBan")}</button>
         </div>
-        {slot === "weapon" && canForge(item.f) && (
-          <div className="space-y-2 rounded-xl border border-border bg-background p-3">
-            <p className="text-sm font-medium">{t("forgedTitle")}</p>
-            <div role="group" aria-label={t("forgedTitle")} className="grid grid-cols-5 gap-1.5">
-              {([null, ...ELEMENTS] as const).map((el) => {
-                const on = (forged?.to ?? null) === el;
-                return <button key={el ?? "n"} type="button" aria-pressed={on} onClick={() => onForged(el ? { to: el, rate: forged?.rate ?? 100 } : null)} className={cn("flex min-h-14 flex-col items-center justify-center gap-1 rounded-lg border text-[13px]", on ? "border-info bg-info/15 font-semibold text-info-text" : "border-border hover:border-info/60")}><StatIcon k={el ?? "neutral"} className="size-5" />{t(({ str: "elEarth", int: "elFire", cha: "elWater", agi: "elAir", n: "elNeutral" } as const)[el ?? "n"])}</button>;
-              })}
-            </div>
-            {forged && (
-              <>
-                <select value={forged.rate} aria-label={t("forgedPotion")} onChange={(e) => onForged({ to: forged.to, rate: Number(e.target.value) as Forged["rate"] })} className={SELECT}>
-                  {POTIONS.map((r) => <option key={r} value={r}>{t(`forgedRate${r}`)}</option>)}
-                </select>
-                {item.f.map((e, i) => [e, applyForge(item.f, forged)[i]] as const).filter(([a, b]) => a !== b).map(([a, b], i) => (
-                  <div key={i} className="flex flex-wrap items-center justify-between gap-2 text-sm"><span className="text-muted-foreground line-through"><EffectList inline meta={cat.meta} effects={[a]} lang={lang} /></span><ArrowRight className="size-4 shrink-0 text-muted-foreground" aria-hidden /><b><EffectList inline meta={cat.meta} effects={[b]} lang={lang} /></b></div>
-                ))}
-              </>
-            )}
-            <p className="text-[13px] text-muted-foreground">{t("forgedHint")}</p>
-          </div>
-        )}
         {mageable && (
           <>
             <div className="space-y-2 rounded-xl border border-border bg-background p-3">
@@ -119,7 +95,7 @@ export function PieceSheet({ item, slot, build, kept, cat, onKeep, onExo, onRune
         )}
         <details className="rounded-xl border border-border bg-background p-3" open={!mageable}>
           <summary className="cursor-pointer text-sm font-medium">{t("pieceLines")}</summary>
-          <div className="mt-2 text-sm"><EffectList meta={cat.meta} effects={applyForge(after, forged)} lang={lang} /></div>
+          <div className="mt-2 text-sm"><EffectList meta={cat.meta} effects={after} lang={lang} /></div>
         </details>
       </div>
     </div>,
