@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Hit } from "../spell-damage";
 import { bestElement, hit, spellHit, worstElement, type Attacker, type Target } from "./damage";
-import { at, COLS, dist, FIELD, inside, inZone, key, reach, ROWS, sees, walk } from "./grid";
+import { at, cellAt, COLS, dist, FIELD, inside, inZone, iso, key, reach, ROWS, sees, walk } from "./grid";
 
 const zero = { neutral: 0, earth: 0, fire: 0, water: 0, air: 0 };
 const me: Attacker = { power: 0, damage: 0, elementDamage: { ...zero }, critDamage: 0, spellPct: 0, meleePct: 0, rangedPct: 0, chars: { ...zero, air: 100 } };
@@ -75,4 +75,16 @@ describe("provisional damage", () => {
     expect(spellHit([], false, me, dummy)).toBe(null);
   });
   it("never goes below zero", () => expect(hit(1, "air", me, { ...dummy, resistFlat: { ...zero, air: 99 } })).toBe(0));
+});
+
+describe("the cell a finger means", () => {
+  const c = at(3, 10);
+  const p = iso(c, 44);
+  it("is the one touched when it can be used", () => expect(cellAt(p.x + 6, p.y + 3, 44, () => true)).toEqual(c));
+  it("moves to a usable neighbour, never further", () => {
+    const beside = at(3, 11);
+    expect(cellAt(p.x, p.y + 4, 44, (x) => key(x) === key(beside))).toEqual(beside);
+    expect(cellAt(p.x, p.y, 44, (x) => key(x) === key(at(3, 16)))).toEqual(c);
+  });
+  it("is nothing outside the field", () => expect(cellAt(-500, -500, 44, () => true)).toBeNull());
 });

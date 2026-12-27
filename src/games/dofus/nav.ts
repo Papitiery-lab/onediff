@@ -1,4 +1,5 @@
 import type { GameNav } from "@/components/common/game-tabs";
+import patchVersions from "./data/patch-versions.json";
 
 /** Dofus PvP tabs. Labels and descriptions are keys of the "Nav" messages. */
 export const DOFUS_NAV: GameNav = {
@@ -19,6 +20,8 @@ export const DOFUS_NAV: GameNav = {
       icon: "learn",
       links: [
         { href: "/dofus/encyclopedie", since: "2026-12-26", label: "encyclopedia", desc: "dofusEncDesc", match: ["/dofus/encyclopedie/objets", "/dofus/encyclopedie/panoplies", "/dofus/encyclopedie/classes"] },
+        // The page has something to show from the first game update our snapshots have seen.
+        ...((patchVersions as string[]).length ? [{ href: "/dofus/patchs", label: "patches", desc: "dofusPatchesDesc" }] : []),
         { href: "/dofus/videos", label: "videos", desc: "videosDesc" },
       ],
     },

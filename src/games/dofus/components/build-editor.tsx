@@ -11,7 +11,7 @@ import { SectionTitle } from "@/components/common/section-title";
 import { CharacterStage, SheetPassives, SheetStats, SheetTotals } from "./character-sheet";
 import { ClassPicker, SegmentedButtons } from "./ui";
 import { className as classLabel, effectLine, itemName, typeLabel, type Catalog } from "../catalog-lite";
-import { CAP_KEYS, computeBuild, decodeBuild, encodeBuild, fitsSlot, fold, itemIcon, newBuild, parseItemList, slotsFor, type Build, type CapKey, type Item, type Roll, type SlotId } from "../model";
+import { CAP_KEYS, EXO_KEYS, canExo, withExo, computeBuild, decodeBuild, encodeBuild, fitsSlot, fold, itemIcon, newBuild, parseItemList, slotsFor, type Build, type CapKey, type Item, type Roll, type SlotId } from "../model";
 import { useBuilds, newId } from "./my-data";
 import { useCatalog } from "./use-catalog";
 
@@ -76,7 +76,7 @@ export function BuildEditor() {
         if (s === "pet") delete slots.mount;
         if (s === "mount") delete slots.pet;
       }
-      return { ...b, slots };
+      return { ...b, slots, exo: withExo(b.exo, s, null) };
     });
 
   const toggleSlot = (s: SlotId) => {
@@ -171,6 +171,23 @@ export function BuildEditor() {
                   <button type="button" onClick={() => setSlot(open)} className="flex h-10 shrink-0 items-center gap-1.5 rounded-lg border border-border px-3 text-sm hover:bg-muted">
                     <X className="size-3.5" aria-hidden /> {t("remove")}
                   </button>
+                </div>
+              )}
+              {worn && EXO_KEYS.some((k) => canExo(worn, k)) && (
+                <div className="space-y-1.5">
+                  <p className="text-sm font-medium">{t("exoTitle")}</p>
+                  <div role="group" aria-label={t("exoTitle")} className="flex flex-wrap gap-2">
+                    {EXO_KEYS.map((k) => {
+                      const on = build.exo?.[open] === k && canExo(worn, k);
+                      const own = !canExo(worn, k);
+                      return (
+                        <button key={k} type="button" aria-pressed={on} disabled={own} title={own ? t("exoOwn") : undefined} onClick={() => patch({ exo: withExo(build.exo, open, on ? null : k) })} className={cn("h-10 min-w-16 rounded-lg border px-3 text-sm font-semibold disabled:opacity-40", on ? "border-brand bg-brand text-on-brand" : "border-border hover:border-brand/60")}>
+                          +1 {t(`stat.${k}` as "stat.ap")}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  <p className="text-xs text-muted-foreground">{t("exoHint")}</p>
                 </div>
               )}
               <div className="flex flex-wrap items-center gap-3">
