@@ -20,6 +20,24 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 export const NOTES: ReleaseNote[] = [
   {
     date: "2026-12-27",
+    title: b("Dofus : un journal de combat au Poutch", "Dofus: a combat log on the training dummy"),
+    summary: b(
+      "Lance tes sorts où tu veux sur la grille et retrouve chaque action et chaque dégât dans le journal, juste en dessous.",
+      "Cast your spells anywhere on the board and find every action and every hit in the log, right below.",
+    ),
+    groups: [
+      {
+        title: b("Dofus", "Dofus"),
+        items: [
+          b("Touche n'importe quelle case à portée pour y lancer le sort : la zone et les dégâts prévus se voient avant de lancer.", "Tap any cell in range to cast there: the area and the expected damage show before you cast."),
+          b("Les dégâts s'affichent en grand sur la grille à chaque coup (chiffres provisoires).", "Damage shows in large figures on the board with every hit (provisional numbers)."),
+          b("Déplacements, sorts, bonus et total de chaque tour sont inscrits dans le journal, et la dernière action s'annule d'une touche.", "Moves, spells, bonuses and the total of each turn are written in the log, and one tap undoes the last action."),
+        ],
+      },
+    ],
+  },
+  {
+    date: "2026-12-27",
     title: b("Ton nom reste discret", "Your name stays discreet"),
     summary: b(
       "Les classements, tournois et salles affichent ton pseudo, ou un nom neutre si tu n'en as pas choisi.",
@@ -80,6 +98,23 @@ export const NOTES: ReleaseNote[] = [
           b("Touche un emplacement autour du personnage pour changer un objet ; choisis un homme ou une femme.", "Tap a place around the character to change an item; pick a male or a female one."),
           b("Attaque et résistance de chaque élément sur une seule ligne.", "Attack and resistance of each element on a single line."),
           b("Les effets de combat de tes Dofus et de tes objets légendaires, écrits en clair.", "The fight effects of your Dofus and legendary items, spelled out."),
+        ],
+      },
+    ],
+  },
+  {
+    date: "2026-12-27",
+    title: b("Nouveau : les patchs de WoW et de WoW Forever", "New: WoW and WoW Forever patches"),
+    summary: b(
+      "Les notes officielles de Blizzard, triées par classe et par spécialisation : hausses, baisses, ajustements et correctifs.",
+      "Blizzard's official notes, sorted by class and specialization: buffs, nerfs, adjustments and fixes.",
+    ),
+    groups: [
+      {
+        title: b("WoW et WoW Forever", "WoW and WoW Forever"),
+        items: [
+          b("Une page « Notes de patch » dans le menu Apprendre de chaque jeu, avec ses propres publications (WoW et WoW Forever sont deux jeux distincts).", "A \"Patch notes\" page in each game's Learn menu, with its own posts (WoW and WoW Forever are two separate games)."),
+          b("Chaque jour est trié par classe et par spécialisation, avec l'icône : ▲ renforcé, ▼ affaibli, ● changement, ✓ correctif. Le texte reste celui de Blizzard, avec le lien vers la publication officielle.", "Each day is sorted by class and specialization, with the icon: ▲ buffed, ▼ nerfed, ● changed, ✓ fix. The wording is Blizzard's own, with the link to the official post."),
         ],
       },
     ],
