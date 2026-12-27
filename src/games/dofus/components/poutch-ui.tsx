@@ -16,6 +16,7 @@ import { range as span, type Buff, type Hit } from "../spell-damage";
 import { useBuilds } from "./my-data";
 import { EL_COLOR, PoutchBoard, type Fx, type Tint } from "./poutch-board";
 import { ClassChip, ClassPicker, SegmentedButtons } from "./ui";
+import { officialArt } from "../look";
 import { useCatalog } from "./use-catalog";
 
 type Lang = "fr" | "en";
@@ -271,6 +272,7 @@ export function PoutchUi() {
             <button type="button" onClick={restart} aria-label={t("poutchReset")} title={t("poutchReset")} className="grid size-11 shrink-0 place-items-center rounded-lg border border-border hover:bg-muted"><RotateCcw className="size-4" aria-hidden /></button>
           </div>
         </div>
+        {officialArt(cls, (build as Build | null)?.sex ?? "m") && <p className="text-[11px] text-muted-foreground">{t("artCredit")}</p>}
         <p className="min-h-5 text-sm text-muted-foreground" aria-live="polite">
           {tool === "dummy" ? t("poutchHelpDummy") : tool === "wall" ? t("poutchHelpWall") : spell ? (selfOnly(spell) ? t("poutchHelpSelf") : t("poutchHelpCast")) : t("poutchHelpWalk")}
         </p>

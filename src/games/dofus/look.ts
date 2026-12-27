@@ -1,3 +1,5 @@
+import { DOFUS_ANKAMA_ART } from "@/core/site/features";
+
 /**
  * The colours a class wears by default in the game (DofusDB, "maleColors" / "femaleColors"): skin, hair, then four for the clothes.
  * They only tint the character we draw ourselves on the sheet.
@@ -28,3 +30,19 @@ export const LOOKS: Record<string, { m: Look; f?: Look }> = {
 /** Before a class is chosen: a plain adventurer. */
 export const NO_LOOK: Look = ["#e0a77c", "#6b4a35", "#8a8fa3", "#5d6178", "#b9bdcc", "#4c5063"];
 export const lookOf = (slug: string, sex: "m" | "f"): Look => (sex === "f" && LOOKS[slug]?.f) || LOOKS[slug]?.m || NO_LOOK;
+
+/**
+ * Ankama's own picture of a class, on Ankama's image server (the one its online encyclopedia uses): one file per class, the woman on the
+ * left half and the man on the right half. Loaded from there by the browser, never copied to 1DIFF.
+ */
+const ART_ID: Record<string, number> = { feca: 1, osamodas: 2, enutrof: 3, sram: 4, xelor: 5, ecaflip: 6, eniripsa: 7, iop: 8, cra: 9, sadida: 10, sacrieur: 11, pandawa: 12, roublard: 13, zobal: 14, steamer: 15, eliotrope: 16, huppermage: 17, ouginak: 18, forgelance: 20, bellaphone: 21 };
+const [ART_W, ART_H] = [345, 385];
+export function officialArt(slug: string, sex: "m" | "f") {
+  const id = ART_ID[slug];
+  if (!DOFUS_ANKAMA_ART || !id) return null;
+  return {
+    src: `https://static.ankama.com/dofus/ng/modules/mmorpg/encyclopedia/unity/breeds/assets/breeds/sprite${id}.png`,
+    width: ART_W, height: ART_H,
+    viewBox: `${sex === "f" ? 0 : ART_W / 2} 0 ${ART_W / 2} ${ART_H}`,
+  };
+}

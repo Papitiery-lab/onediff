@@ -1,4 +1,7 @@
-import type { ReactNode } from "react";
+"use client";
+
+import { useState, type ReactNode } from "react";
+import { officialArt } from "../look";
 import { lookOf } from "../look";
 import type { SlotId } from "../model";
 
@@ -29,11 +32,25 @@ function Eye({ x, look }: { x: number; look: number }) {
   );
 }
 
+type FigureProps = { cls: string; sex: "m" | "f"; icons: Partial<Record<SlotId, string>>; label: string; className?: string };
+
+/** The character of a class: Ankama's picture when we may show one, else (switch off, class without one, picture that fails) our own drawing. */
+export function ClassFigure(props: FigureProps) {
+  const art = officialArt(props.cls, props.sex);
+  const [failed, setFailed] = useState("");
+  if (!art || failed === art.src) return <DrawnFigure {...props} />;
+  return (
+    <svg viewBox={art.viewBox} role="img" aria-label={props.label} className={props.className}>
+      <image key={art.src} href={art.src} width={art.width} height={art.height} onError={() => setFailed(art.src)} />
+    </svg>
+  );
+}
+
 /**
  * The character of the sheet, drawn by 1DIFF (no picture of the game's characters): it takes the colours of the class and wears the
  * items of the build, their icons laid where they are worn. `icons` gives the picture of each filled slot.
  */
-export function ClassFigure({ cls, sex, icons, label, className }: { cls: string; sex: "m" | "f"; icons: Partial<Record<SlotId, string>>; label: string; className?: string }) {
+function DrawnFigure({ cls, sex, icons, label, className }: FigureProps) {
   const [skin, hair, main, trim, detail, legs] = lookOf(cls, sex);
   const f = sex === "f";
   const id = `fig-${cls || "x"}-${sex}`;
