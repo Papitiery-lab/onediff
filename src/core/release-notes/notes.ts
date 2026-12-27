@@ -20,6 +20,29 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 export const NOTES: ReleaseNote[] = [
   {
     date: "2026-12-27",
+    title: b("Dofus : La Forge construit autour de tes objets", "Dofus: The Forge builds around your items"),
+    summary: b(
+      "Choisis d'abord les objets que tu veux absolument, lance la recherche, et La Forge complète le build.",
+      "Pick the items you want no matter what, start the search, and The Forge completes the build.",
+    ),
+    groups: [
+      {
+        title: b("Dofus", "Dofus"),
+        items: [
+          b(
+            "Ajoute un objet par son nom ou touche un emplacement. Tu peux aussi partir d'un de tes builds et ne garder que certaines pièces, exos compris.",
+            "Add an item by name or tap a place. You can also start from one of your builds and keep only some pieces, exos included.",
+          ),
+          b(
+            "Si un objet ne peut pas être porté, La Forge te dit pourquoi avant de chercher.",
+            "If an item cannot be worn, The Forge tells you why before searching.",
+          ),
+        ],
+      },
+    ],
+  },
+  {
+    date: "2026-12-27",
     title: b("Dofus : trouve les builds de ton mode de jeu", "Dofus: find builds for your play mode"),
     summary: b(
       "Mono, bi ou multi-élément, invocations, retrait, poussée, tank : chaque build affiche son mode, et tu filtres la galerie et tes builds.",

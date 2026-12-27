@@ -87,15 +87,16 @@ export function PoutchUi() {
   const [fx, setFx] = useState<Fx | null>(null);
   const [aimed, setAimed] = useState<Cell | null>(null);
   const [past, setPast] = useState<Fight[]>([]);
-  const started = useRef(false);
+  // The address already read. The page stays alive when the player moves to another one: coming back with a new address must open the new build.
+  const started = useRef<string | null>(null);
 
   const builds = useMemo(() => new Map<string, Build | GalleryBuild>([...OFFICIAL.map((b) => [b.id, b] as const), ...saved.map((b) => [b.id, b] as const)]), [saved]);
   // The build named in the address (from the character sheet), else the last saved one, else one of ours.
   useEffect(() => {
-    if (started.current || !ready || !cat) return;
+    if (started.current === window.location.search || !ready || !cat) return;
     const asked = new URLSearchParams(window.location.search).get("b");
     // Saved on another device: the account's list comes a moment after the browser's, this runs again when it does.
-    started.current = !asked || builds.has(asked);
+    started.current = !asked || builds.has(asked) ? window.location.search : null;
     const first = (asked && builds.get(asked)) || saved[0] || OFFICIAL[0];
     setBuildId(first.id);
     // eslint-disable-next-line react-hooks/set-state-in-effect

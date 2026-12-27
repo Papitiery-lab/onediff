@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { ArrowLeftRight, ChevronDown, Mars, Swords, Venus, X } from "lucide-react";
+import { ArrowLeftRight, ChevronDown, Hammer, Mars, Swords, Venus, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { toast } from "@/components/common/toaster";
 import { CopyButton } from "@/components/common/copy-button";
@@ -11,10 +11,10 @@ import { SectionTitle } from "@/components/common/section-title";
 import { CharacterStage, SheetPassives, SheetStats, SheetTotals } from "./character-sheet";
 import { ClassPicker, SegmentedButtons } from "./ui";
 import { className as classLabel, itemName } from "../catalog-lite";
-import { CAP_KEYS, EXO_KEYS, canExo, withExo, computeBuild, decodeBuild, encodeBuild, itemIcon, newBuild, parseItemList, slotsFor, type Build, type CapKey, type Roll, type SlotId } from "../model";
+import { CAP_KEYS, withExo, computeBuild, decodeBuild, encodeBuild, itemIcon, newBuild, parseItemList, slotsFor, type Build, type CapKey, type Roll, type SlotId } from "../model";
 import { useBuilds, newId } from "./my-data";
 import { useCatalog } from "./use-catalog";
-import { ItemPicker, KeyLines } from "./item-picker";
+import { ExoPicker, ItemPicker, KeyLines } from "./item-picker";
 import { noFilters, type ItemFilters } from "../item-search";
 import { ModePicker } from "./mode-ui";
 import { StatIcon } from "./stat-icon";
@@ -35,17 +35,18 @@ export function BuildEditor() {
   const [filters, setFilters] = useState<ItemFilters>(() => noFilters());
   const [listText, setListText] = useState("");
   const [unknown, setUnknown] = useState<string[]>([]);
-  const started = useRef(false);
+  // The address already read. The page stays alive when the player moves to another one: coming back with a new address must open the new build.
+  const started = useRef<string | null>(null);
 
   // Opens what the address asks for, once the catalog and the saved builds are read: a shared build, a saved one, or an item to add.
   useEffect(() => {
-    if (started.current || !cat || !ready) return;
+    if (started.current === window.location.search || !cat || !ready) return;
     const p = new URLSearchParams(window.location.search);
     const share = p.get("partage");
     const mine = p.get("b");
     // Saved on another device: the account's list comes a moment after the browser's, this runs again when it does.
     if (!share && mine && !saved.some((s) => s.id === mine)) return;
-    started.current = true;
+    started.current = window.location.search;
     const add = Number(p.get("add"));
     const cls = p.get("classe") ?? "";
     let b: Build | null = null;
@@ -103,6 +104,7 @@ export function BuildEditor() {
     setBuild({ ...newBuild(newId()) });
     setOpen(null);
     window.history.replaceState(null, "", window.location.pathname);
+    started.current = window.location.search;
   };
   const shareUrl = () => `${window.location.origin}${lang === "en" ? "/en" : ""}/dofus/constructeur?partage=${encodeBuild(build)}`;
   const importList = () => {
@@ -155,6 +157,9 @@ export function BuildEditor() {
             <button type="button" onClick={() => router.push(`/dofus/comparer?a=${save().id}`)} className="flex h-12 items-center justify-center gap-2 rounded-lg border border-border bg-card px-3 font-semibold hover:border-brand/60">
               <ArrowLeftRight className="size-5 shrink-0" aria-hidden /> {t("cmpDo")}
             </button>
+            <button type="button" onClick={() => router.push(`/dofus/la-forge?b=${save().id}`)} className="col-span-2 flex h-11 items-center justify-center gap-2 rounded-lg border border-border bg-card px-3 text-sm font-semibold hover:border-brand/60">
+              <Hammer className="size-4 shrink-0" aria-hidden /> {t("forgeFrom")}
+            </button>
           </div>
 
           {open && (
@@ -173,23 +178,7 @@ export function BuildEditor() {
                   <div className="col-span-3 text-xs text-muted-foreground"><KeyLines it={worn} cat={cat} lang={lang} /></div>
                 </div>
               )}
-              {worn && EXO_KEYS.some((k) => canExo(worn, k)) && (
-                <div className="space-y-1.5">
-                  <p className="text-sm font-medium">{t("exoTitle")}</p>
-                  <div role="group" aria-label={t("exoTitle")} className="flex flex-wrap gap-2">
-                    {EXO_KEYS.map((k) => {
-                      const on = build.exo?.[open] === k && canExo(worn, k);
-                      const own = !canExo(worn, k);
-                      return (
-                        <button key={k} type="button" aria-pressed={on} disabled={own} title={own ? t("exoOwn") : undefined} onClick={() => patch({ exo: withExo(build.exo, open, on ? null : k) })} className={cn("inline-flex h-10 min-w-16 items-center justify-center gap-1.5 rounded-lg border px-3 text-sm font-semibold disabled:opacity-40", on ? "border-brand bg-brand/20 ring-1 ring-brand" : "border-border hover:border-brand/60")}>
-                          <StatIcon k={k} className="size-5" /> +1 {t(`stat.${k}` as "stat.ap")}
-                        </button>
-                      );
-                    })}
-                  </div>
-                  <p className="text-xs text-muted-foreground">{t("exoHint")}</p>
-                </div>
-              )}
+              {worn && <ExoPicker item={worn} value={build.exo?.[open]} onChange={(k) => patch({ exo: withExo(build.exo, open, k) })} />}
             </ItemPicker>
           )}
         </section>

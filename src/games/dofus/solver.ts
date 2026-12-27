@@ -28,6 +28,8 @@ export type SolverInput = {
   points?: Build["points"];
   plan?: PointsPlan;
   locked: Partial<Record<SlotId, number>>;
+  /** Exotic bonuses of locked items. */
+  exo?: Build["exo"];
   banned: ReadonlySet<number>;
   objectives: Objective[];
   items: Item[];
@@ -44,6 +46,8 @@ export type SolvedBuild = {
   /** Stat keys whose "atLeast" goal is missed. */
   unmet: string[];
   stats: Record<string, number>;
+  /** Worn items whose equip condition is not met (only when a locked item leaves no way out). */
+  blocked: number[];
   sets: { id: number; count: number }[];
 };
 
@@ -138,12 +142,17 @@ export function* solve(input: SolverInput): Generator<Progress, SolvedBuild[], v
   for (const id of SLOT_IDS) {
     cands[id] = input.items.filter((it) => scored.has(it.i) && it.k !== "prysma" && fitsSlot(it, id)).sort((a, b) => (scored.get(b.i) ?? 0) - (scored.get(a.i) ?? 0));
   }
+  // The other pieces of a locked item's set, by place: worth trying first, their bonuses only show once several are worn.
+  const lockedSets = new Set(Object.values(input.locked).flatMap((id) => input.byId.get(id as number)?.s ?? []));
+  const mates = Object.fromEntries(SLOT_IDS.map((s) => [s, lockedSets.size ? cands[s].filter((it) => it.s != null && lockedSets.has(it.s)) : []])) as Record<SlotId, Item[]>;
+  const exo = Object.fromEntries(Object.entries(input.exo ?? {}).filter(([s]) => input.locked[s as SlotId] != null)) as Build["exo"];
   const free = SLOT_IDS.filter((s) => input.locked[s] == null);
   const lockedIds = new Set(Object.values(input.locked).filter((v): v is number => v != null));
 
   const pickFor = (slot: SlotId): number | null => {
     const list = cands[slot];
     if (!list.length || rnd() < 0.04) return null;
+    if (mates[slot].length && rnd() < 0.2) return mates[slot][Math.floor(rnd() * mates[slot].length)].i;
     // Biased to the front of the list: the square of a uniform draw.
     const r = rnd();
     return list[Math.min(list.length - 1, Math.floor(r * r * list.length))].i;
@@ -174,7 +183,7 @@ export function* solve(input: SolverInput): Generator<Progress, SolvedBuild[], v
     });
   };
   const build = (g: Genome): Build => ({
-    id: "solver", at: "", name: "", cls: input.cls?.s ?? "", level: input.level, roll: input.roll, scrolls: input.scrolls, note: "", points,
+    id: "solver", at: "", name: "", cls: input.cls?.s ?? "", level: input.level, roll: input.roll, scrolls: input.scrolls, note: "", points, exo,
     slots: Object.fromEntries(SLOT_IDS.flatMap((s, i) => (g[i] == null ? [] : [[s, g[i] as number]]))) as Build["slots"],
   });
   // Every distinct genome met during the search, best kept: the ten finalists come from here, not only from the last generation
@@ -195,7 +204,7 @@ export function* solve(input: SolverInput): Generator<Progress, SolvedBuild[], v
         }
       }
     }
-    return { ...sc, stats: c.stats, sets: c.sets };
+    return { ...sc, stats: c.stats, blocked: c.blocked, sets: c.sets };
   };
 
   let popu: { g: Genome; score: number }[] = Array.from({ length: pop }, () => {
@@ -253,7 +262,7 @@ export function* solve(input: SolverInput): Generator<Progress, SolvedBuild[], v
       if (!improved) break;
     }
     const e = evalG(g);
-    out.push({ slots: build(g).slots, score: e.score, unmet: e.unmet, stats: e.stats, sets: e.sets });
+    out.push({ slots: build(g).slots, score: e.score, unmet: e.unmet, stats: e.stats, blocked: e.blocked, sets: e.sets });
   }
   // Distinct again after polishing, best first.
   const uniq = new Map<string, SolvedBuild>();
@@ -263,7 +272,7 @@ export function* solve(input: SolverInput): Generator<Progress, SolvedBuild[], v
     for (const x of [...archive.values()].sort((a, b) => b.score - a.score)) {
       if (uniq.size >= 10) break;
       const e = evalG(x.g);
-      const b: SolvedBuild = { slots: build(x.g).slots, score: e.score, unmet: e.unmet, stats: e.stats, sets: e.sets };
+      const b: SolvedBuild = { slots: build(x.g).slots, score: e.score, unmet: e.unmet, stats: e.stats, blocked: e.blocked, sets: e.sets };
       const sig = Object.values(b.slots).sort().join(",");
       if (!uniq.has(sig)) uniq.set(sig, b);
     }

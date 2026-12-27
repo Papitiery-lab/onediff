@@ -29,17 +29,17 @@ export function CompareBuilds() {
   const [ids, setIds] = useState<[string, string]>(["", ""]);
   const [roll, setRoll] = useState<Roll>("max");
   const [only, setOnly] = useState(true);
-  const started = useRef(false);
+  // The address already read. The page stays alive when the player moves to another one: coming back with a new address must open the new build.
+  const started = useRef<string | null>(null);
 
-  const picked = useRef(false);
   // The address names the builds; a missing one is the next saved build, then one of 1DIFF's for the same class.
   useEffect(() => {
-    if (started.current || picked.current || !ready) return;
+    if (started.current === window.location.search || !ready) return;
     const p = new URLSearchParams(window.location.search);
     const all: { id: string; cls: string }[] = [...saved, ...OFFICIAL];
     const known = (id: string | null) => all.find((x) => x.id === id);
     // A build saved on another device arrives a moment later, with the account's list: this runs again then.
-    started.current = ["a", "b"].every((k) => !p.get(k) || known(p.get(k)));
+    started.current = ["a", "b"].every((k) => !p.get(k) || known(p.get(k))) ? window.location.search : null;
     const a = known(p.get("a")) ?? all[0];
     const other = saved.filter((x) => x.id !== a.id);
     const b = known(p.get("b")) ?? other.find((x) => x.cls === a.cls) ?? other[0] ?? OFFICIAL.find((x) => x.cls === a.cls && x.id !== a.id) ?? OFFICIAL.find((x) => x.id !== a.id) ?? a;
@@ -47,9 +47,9 @@ export function CompareBuilds() {
   }, [ready, saved]);
 
   const choose = (next: [string, string]) => {
-    picked.current = true;
     setIds(next);
     window.history.replaceState(null, "", `${window.location.pathname}?a=${encodeURIComponent(next[0])}&b=${encodeURIComponent(next[1])}`);
+    started.current = window.location.search;
   };
   const data = useMemo(() => {
     if (!cat || !ids[0]) return null;

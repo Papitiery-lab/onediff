@@ -12,6 +12,9 @@ import { ClassChip, ClassPicker, SegmentedButtons } from "./ui";
 import { className as classLabel, itemName } from "../catalog-lite";
 import { PERCENT_KEYS, SLOT_IDS, STAT_GROUPS, itemIcon, newBuild, type Build, type SlotId } from "../model";
 import { distributePoints, solve, type Objective, type PointsPlan, type SolvedBuild } from "../solver";
+import { noFilters, type ItemFilters } from "../item-search";
+import { addLock, conditionText, dropLock, fromBuild, lockIssues, type Locked } from "../locks";
+import { LockPanel } from "./lock-panel";
 import { newId, useBuilds } from "./my-data";
 import { useCatalog } from "./use-catalog";
 import { StatIcon, StatText } from "./stat-icon";
@@ -22,7 +25,7 @@ const FIELD = "h-11 rounded-lg border border-border bg-background px-3 text-sm t
 const EFFORT = { fast: [80, 60], normal: [150, 120], deep: [300, 200] } as const;
 type Effort = keyof typeof EFFORT;
 
-type Config = { cls: string; level: number; roll: Build["roll"]; scrolls: boolean; plan: PointsPlan; objectives: Objective[]; locked: Partial<Record<SlotId, number>>; banned: number[]; effort: Effort };
+type Config = { cls: string; level: number; roll: Build["roll"]; scrolls: boolean; plan: PointsPlan; objectives: Objective[]; locked: Locked; exo?: Build["exo"]; banned: number[]; effort: Effort };
 
 const goal = (stat: string, value: number, strict = true): Objective => ({ stat, mode: "atLeast", value, weight: 1, strict });
 const best = (stat: string, weight: number): Objective => ({ stat, mode: "maximize", value: 0, weight, strict: false });
@@ -49,7 +52,8 @@ export function SolverUi() {
   const t = useTranslations("Dofus");
   const lang = useLocale() as Lang;
   const cat = useCatalog();
-  const [, updateBuilds] = useBuilds();
+  const [saved, updateBuilds, savedReady] = useBuilds();
+  const [filters, setFilters] = useState<ItemFilters>(() => noFilters());
   const router = useRouter();
   const [savedIds, setSavedIds] = useState<Record<string, string>>({});
   const [cfg, setCfg] = useState<Config>(DEFAULT);
@@ -66,6 +70,8 @@ export function SolverUi() {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setCfg(load());
     setReady(true);
+    // A search left running when the player went to another page was stopped with it.
+    setRunning(false);
     return () => {
       if (timer.current) clearTimeout(timer.current);
     };
@@ -74,15 +80,31 @@ export function SolverUi() {
     if (ready) localStorage.setItem(KEY, JSON.stringify(cfg));
   }, [cfg, ready]);
 
+  // "Complete with La Forge" on a character sheet: its items come in imposed. A build saved on another device arrives a moment later.
+  useEffect(() => {
+    if (!ready || !savedReady) return;
+    const id = new URLSearchParams(window.location.search).get("b");
+    const b = saved.find((x) => x.id === id);
+    if (!b) return;
+    // Read once: asking again for the same build, changed since, must bring its new items.
+    window.history.replaceState(null, "", window.location.pathname);
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setCfg((c) => ({ ...c, ...fromBuild(b) }));
+    setResults(null);
+  }, [ready, savedReady, saved]);
+
   const patch = (p: Partial<Config>) => setCfg((c) => ({ ...c, ...p }));
   const cls = cat?.classBySlug.get(cfg.cls);
   const classOpts = useMemo(() => (cat?.classes ?? []).map((c) => ({ slug: c.s, name: classLabel(c, lang), img: c.img })), [cat, lang]);
   const setObj = (i: number, p: Partial<Objective>) => patch({ objectives: cfg.objectives.map((o, k) => (k === i ? { ...o, ...p } : o)) });
 
+  const issues = useMemo(() => (cat ? lockIssues({ level: cfg.level, cls, plan: cfg.plan, scrolls: cfg.scrolls, locked: cfg.locked, objectives: cfg.objectives }, cat.itemById) : []), [cat, cls, cfg]);
+  const count = Object.keys(cfg.locked).length;
+
   const run = () => {
-    if (!cat || running || cfg.objectives.length === 0) return;
+    if (!cat || running || cfg.objectives.length === 0 || issues.length > 0) return;
     const [gens, pop] = EFFORT[cfg.effort];
-    const it = solve({ level: cfg.level, roll: cfg.roll, scrolls: cfg.scrolls, cls, plan: cfg.plan, locked: cfg.locked, banned: new Set(cfg.banned), objectives: cfg.objectives, items: cat.items, byId: cat.itemById, setsById: cat.setById, generations: gens, population: pop, seed: Date.now() % 100000 });
+    const it = solve({ level: cfg.level, roll: cfg.roll, scrolls: cfg.scrolls, cls, plan: cfg.plan, locked: cfg.locked, exo: cfg.exo, banned: new Set(cfg.banned), objectives: cfg.objectives, items: cat.items, byId: cat.itemById, setsById: cat.setById, generations: gens, population: pop, seed: Date.now() % 100000 });
     setRunning(true);
     setResults(null);
     setCurve([]);
@@ -110,7 +132,7 @@ export function SolverUi() {
 
   if (!cat) return <p className="animate-pulse text-muted-foreground">{t("loading")}</p>;
   const sel = results?.[which];
-  const asBuild = (b: SolvedBuild): Build => ({ ...newBuild(newId()), name: t("solverBuildName"), cls: cfg.cls, level: cfg.level, roll: cfg.roll, scrolls: cfg.scrolls, slots: b.slots, points: distributePoints(cfg.level, cls, cfg.plan), source: "editor" });
+  const asBuild = (b: SolvedBuild): Build => ({ ...newBuild(newId()), name: t("solverBuildName"), cls: cfg.cls, level: cfg.level, roll: cfg.roll, scrolls: cfg.scrolls, slots: b.slots, exo: Object.fromEntries(Object.entries(cfg.exo ?? {}).filter(([s]) => cfg.locked[s as SlotId] != null && cfg.locked[s as SlotId] === b.slots[s as SlotId])) as Build["exo"], points: distributePoints(cfg.level, cls, cfg.plan), source: "editor" });
   const slotsKey = (b: SolvedBuild) => JSON.stringify(b.slots);
   /** Saves the chosen result to "Mes builds" once (a second tap reuses it) and returns its id. */
   const saveSel = (): string => {
@@ -124,6 +146,10 @@ export function SolverUi() {
     return b.id;
   };
   const statLabel = (k: string) => t(`stat.${k}` as "stat.ap");
+  const missed = (k: string) => {
+    const o = cfg.objectives.find((x) => x.stat === k && x.mode === "atLeast");
+    return o && sel && sel.stats[k] != null ? t("unmetBy", { stat: statLabel(k), have: sel.stats[k], want: o.value }) : statLabel(k);
+  };
   const pct = (done: number, of: number) => Math.round((done / of) * 100);
 
   return (
@@ -148,6 +174,12 @@ export function SolverUi() {
           </label>
         </div>
       </section>
+
+      <LockPanel
+        cat={cat} level={cfg.level} locked={cfg.locked} exo={cfg.exo} issues={issues} filters={filters} onFilters={setFilters} saved={saved}
+        onLocks={(p) => patch({ ...p, ...(p.locked ? { banned: cfg.banned.filter((id) => !Object.values(p.locked!).includes(id)) } : {}) })}
+        onLevel={(level) => patch({ level })} onBuild={(b) => patch(fromBuild(b))}
+      />
 
       <section className="space-y-3 rounded-xl border border-border bg-card p-3 sm:p-4" aria-label={t("solverGoals")}>
         <SectionTitle hint={t("solverGoalsHint")}>{t("solverGoals")}</SectionTitle>
@@ -213,20 +245,10 @@ export function SolverUi() {
         </details>
       </section>
 
-      {(cfg.banned.length > 0 || Object.keys(cfg.locked).length > 0) && (
+      {cfg.banned.length > 0 && (
         <section className="space-y-2" aria-label={t("banned")}>
-          <p className="text-xs font-medium text-muted-foreground">{t("steering")}</p>
+          <p className="text-xs font-medium text-muted-foreground">{t("banned")}</p>
           <ul className="flex flex-wrap gap-2">
-            {Object.entries(cfg.locked).map(([s, id]) => {
-              const it = cat.itemById.get(id as number);
-              return it ? (
-                <li key={s}>
-                  <button type="button" onClick={() => { const l = { ...cfg.locked }; delete l[s as SlotId]; patch({ locked: l }); }} className="inline-flex h-9 items-center gap-1.5 rounded-full border border-brand/60 px-3 text-sm">
-                    <Lock className="size-3.5" aria-hidden /> {itemName(it, lang)} <X className="size-3.5 text-muted-foreground" aria-hidden />
-                  </button>
-                </li>
-              ) : null;
-            })}
             {cfg.banned.map((id) => {
               const it = cat.itemById.get(id);
               return it ? (
@@ -242,14 +264,14 @@ export function SolverUi() {
       )}
 
       <div className="sticky bottom-[4.75rem] z-10 -mx-4 border-t border-border bg-background/95 px-4 py-3 backdrop-blur-md lg:static lg:mx-0 lg:border-0 lg:bg-transparent lg:p-0">
-        <button type="button" onClick={run} disabled={running || cfg.objectives.length === 0} className="btn-press relative h-12 w-full overflow-hidden bg-brand font-bold text-on-brand disabled:opacity-80 sm:w-72">
+        <button type="button" onClick={run} disabled={running || cfg.objectives.length === 0 || issues.length > 0} className="btn-press relative h-12 w-full overflow-hidden bg-brand font-bold text-on-brand disabled:opacity-80 sm:w-72">
           {running ? (
             <>
               <span aria-hidden className="absolute inset-y-0 left-0 bg-white/25 transition-[width] duration-150" style={{ width: `${pct(progress.gen, progress.of)}%` }} />
               <span className="relative">{progress.gen >= progress.of ? t("finishing") : `${t("running")} ${pct(progress.gen, progress.of)} %`}</span>
             </>
           ) : (
-            t("run")
+            count > 0 ? t("runAround", { n: count }) : t("run")
           )}
         </button>
       </div>
@@ -272,8 +294,14 @@ export function SolverUi() {
             ))}
           </div>
           <p className={cn("text-sm", sel.unmet.length ? "text-danger" : "text-muted-foreground")}>
-            {sel.unmet.length ? <span className="flex flex-wrap items-center gap-x-3 gap-y-1">{t("unmet")} : {sel.unmet.map((k) => <StatText key={k} k={k}>{statLabel(k)}</StatText>)}</span> : t("allMet")}
+            {sel.unmet.length ? <span className="flex flex-wrap items-center gap-x-3 gap-y-1">{t("unmet")} : {sel.unmet.map((k) => <StatText key={k} k={k}>{missed(k)}</StatText>)}</span> : t("allMet")}
           </p>
+          {sel.unmet.length > 0 && Object.keys(cfg.locked).length > 0 && <p className="text-sm text-muted-foreground">{t("unmetLocks")}</p>}
+          {sel.blocked.length > 0 && (
+            <ul className="space-y-1 text-sm text-danger">
+              {sel.blocked.flatMap((id) => cat.itemById.get(id) ?? []).map((it) => <li key={it.i}>{t("lockBlocked", { item: itemName(it, lang), need: it.q ? conditionText(it.q, statLabel, lang) : "" })}</li>)}
+            </ul>
+          )}
           <p className="rounded-lg border border-danger/40 bg-danger/10 p-3 text-sm">{t("solverUnchecked")}</p>
           <p className="text-xs text-muted-foreground">{t("lockHelp")}</p>
           <div className="grid grid-cols-4 gap-2 md:grid-cols-6 xl:grid-cols-9">
@@ -283,7 +311,7 @@ export function SolverUi() {
               const locked = cfg.locked[s] != null;
               return (
                 <div key={s} className={cn("relative flex min-h-[92px] rounded-xl border bg-card", locked ? "border-brand" : "border-border")}>
-                  <button type="button" disabled={!it} onClick={() => it && patch({ locked: locked ? Object.fromEntries(Object.entries(cfg.locked).filter(([k]) => k !== s)) : { ...cfg.locked, [s]: it.i } })} aria-pressed={locked} className="flex min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-xl p-1.5 text-center hover:bg-muted/50">
+                  <button type="button" disabled={!it} onClick={() => it && patch(locked ? dropLock(cfg.locked, cfg.exo, s) : { locked: addLock(cfg.locked, it, s)?.locked ?? cfg.locked })} aria-pressed={locked} className="flex min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-xl p-1.5 text-center hover:bg-muted/50">
                     {it ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={itemIcon(it.ic)} alt="" width={44} height={44} loading="lazy" className="size-11 rounded-md bg-muted object-contain" />
