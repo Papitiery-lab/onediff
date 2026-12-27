@@ -7766,7 +7766,6 @@
     "poutchBuff_meleeDmg": "melee damage",
     "poutchBuff_rangedDmg": "ranged damage",
     "poutchBuff_spellDmg": "spell damage",
-    "poutchBuff_weaponPower": "weapon Power",
     "poutchBuff_base": "base damage on this spell",
     "poutchBuff_reach": "maximum range on its spells",
     "poutchBuff_taken": "damage taken by the target",

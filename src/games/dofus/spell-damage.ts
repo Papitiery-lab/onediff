@@ -5,7 +5,7 @@ export type HitElement = "w" | "e" | "a" | "f" | "n" | "b" | "z";
 /** One damage line. `shape` is the zone's letter code (80 = "P", one cell). */
 export type Hit = { kind: "damage" | "steal"; el: HitElement; min: number; max: number; shape: number; p1: number; p2: number; /** 10% less per cell away from the aimed one, at most this many times (known for weapons). */ steps?: number };
 /** base, reach = base damage and maximum range of one spell; taken = % more damage taken by the enemy hit. */
-export type BuffStat = "ap" | "mp" | "dmg" | "range" | "power" | "str" | "agi" | "cha" | "int" | "crit" | "critDmg" | "pushDmg" | "finalDmg" | "meleeDmg" | "rangedDmg" | "spellDmg" | "weaponPower" | "base" | "reach" | "summons" | "taken";
+export type BuffStat = "ap" | "mp" | "dmg" | "range" | "power" | "str" | "agi" | "cha" | "int" | "crit" | "critDmg" | "pushDmg" | "finalDmg" | "meleeDmg" | "rangedDmg" | "spellDmg" | "base" | "reach" | "summons" | "taken";
 export type Zone = { shape: number; p1: number; p2: number };
 /** A bonus for `duration` turns (-1 = whole fight), starting `delay` turns later. */
 export type Buff = {

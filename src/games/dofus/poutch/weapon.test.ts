@@ -1,10 +1,9 @@
 import { describe, expect, it } from "vitest";
 import items from "../data/items.json";
 import type { Item } from "../model";
-import { boosted } from "./bonus";
 import { spellHit, type Attacker, type PerElement } from "./damage";
 import { inZone, reach } from "./grid";
-import { isUsable, limitOf, spellsOf, weaponOf } from "./spells";
+import { isUsable, limitOf, weaponOf } from "./spells";
 
 const ALL = items as unknown as Item[];
 const named = (n: string) => weaponOf(ALL.find((i) => i.k === "weapon" && i.n === n))!;
@@ -65,20 +64,5 @@ describe("the weapon of a build in the Poutch", () => {
     const t = { resistPct: zero, resistFlat: zero };
     const line = [{ kind: "damage" as const, el: "a" as const, min: 100, max: 100, shape: 86, p1: 1, p2: 0, steps: 2 }];
     expect([0, 1, 2, 3].map((away) => spellHit(line, false, a, t, { weapon: true, away })!.min)).toEqual([100, 90, 80, 80]);
-  });
-  it("Weapon Skill adds power to the weapon alone, for three turns", () => {
-    const skill = spellsOf(11).find((s) => s.id === 3506)!;
-    expect(skill).toMatchObject({ status: "bonus", ap: 2, cooldown: 5, level: 30 });
-    expect(skill.buffs).toMatchObject([{ stat: "weaponPower", min: 300, duration: 3, on: "self" }]);
-    const plain: Attacker = { chars: zero, power: 0, damage: 0, elementDamage: zero, critDamage: 0, spellPct: 0, weaponPct: 0, meleePct: 0, rangedPct: 0 };
-    const a = boosted(plain, [{ who: 0, stat: "weaponPower", value: 300, turns: 3, wait: 0, spell: 3506, n: 0 }]);
-    const t = { resistPct: zero, resistFlat: zero };
-    const hit = [{ kind: "damage" as const, el: "a" as const, min: 100, max: 100, shape: 80, p1: 0, p2: 0 }];
-    expect(spellHit(hit, false, a, t, { weapon: true })!.avg).toBe(400);
-    expect(spellHit(hit, false, a, t)!.avg).toBe(100);
-  });
-  it("reads every common spell that deals damage", () => {
-    expect(spellsOf(11).filter((s) => s.common && s.hiddenDamage).map((s) => s.name[0])).toEqual([]);
-    expect(spellsOf(11).find((s) => s.id === 364)).toMatchObject({ status: "random", unsureBuffs: true });
   });
 });

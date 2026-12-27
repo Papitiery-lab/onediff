@@ -238,7 +238,7 @@ for (const x of [...spells, ...creatureSpells]) {
   const crit = settle(ranks.map((l) => decode(l.criticalEffect, subDamage, creature)), text);
   const read = settle(ranks.map((l, i) => ({ g: l.grade, ap: l.apCost, ...decode(l.effects, subDamage, creature), c: crit[i] })), text);
   const s = verdict(read, text);
-  const unsure = read.some((r) => r.drawn || sureBuffs(r.buffs, text, x.n) === null);
+  const unsure = read.some((r) => sureBuffs(r.buffs, text, x.n) === null);
   const known = read.map((r) => (unsure ? [] : sureBuffs(r.buffs, text, x.n)));
   const mv = moves(top.effects, x.n);
   const su = summons(top.effects);

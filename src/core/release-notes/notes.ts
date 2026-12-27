@@ -20,20 +20,6 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 export const NOTES: ReleaseNote[] = [
   {
     date: "2026-12-27",
-    title: b("Dofus : la Maîtrise d'Arme au Poutch", "Dofus: Weapon Skill at the Poutch"),
-    summary: b("Lance Maîtrise d'Arme, puis frappe : ton arme gagne 300 de Puissance pendant 3 tours.", "Cast Weapon Skill, then strike: your weapon gains 300 Power for 3 turns."),
-    groups: [
-      {
-        title: b("Dofus", "Dofus"),
-        items: [
-          b("Maîtrise d'Arme se lance au Poutch avec toutes les classes, et « Mon meilleur tour » s'en sert quand elle rapporte plus de dégâts.", "Weapon Skill can be cast at the Poutch with every class, and “My best turn” uses it when it deals more damage."),
-          b("Boomerang Perfide affiche maintenant ses dégâts.", "Perfidious Boomerang now shows its damage."),
-        ],
-      },
-    ],
-  },
-  {
-    date: "2026-12-27",
     title: b("Dofus : change l'élément de ton arme", "Dofus: change your weapon's element"),
     summary: b("Forgemage ton arme en Terre, Feu, Eau ou Air, puis frappe avec au Poutch.", "Mage your weapon to Earth, Fire, Water or Air, then strike with it at the Poutch."),
     groups: [
