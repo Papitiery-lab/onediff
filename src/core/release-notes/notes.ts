@@ -20,6 +20,24 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 export const NOTES: ReleaseNote[] = [
   {
     date: "2026-12-27",
+    title: b("Dofus : l'atelier de craft", "Dofus: the craft workshop"),
+    summary: b(
+      "Choisis un build : l'atelier réunit toutes les ressources à trouver, et tu notes ce que tu as déjà.",
+      "Pick a build: the workshop adds up every resource to find, and you note what you already have.",
+    ),
+    groups: [
+      {
+        title: b("Dofus", "Dofus"),
+        items: [
+          b("Toutes les ressources d'un build en une seule liste, rangées par type, avec les objets qui les demandent.", "Every resource of a build in one list, sorted by type, with the items that ask for them."),
+          b("Note ce que tu as : l'atelier te dit ce qu'il manque, et garde tes quantités avec le build.", "Note what you have: the workshop tells you what is missing, and keeps your quantities with the build."),
+          b("Copie la liste de ce qu'il te manque en un geste, pour l'hôtel des ventes ou tes amis.", "Copy the list of what you are missing in one tap, for the auction house or your friends."),
+        ],
+      },
+    ],
+  },
+  {
+    date: "2026-12-27",
     title: b("Dofus : le Poutch et La Forge plus simples sur téléphone", "Dofus: the Poutch and The Forge, easier on a phone"),
     summary: b(
       "Change de classe d'un geste au Poutch, repère tes sorts par type, et place tes points de caractéristiques sans calculer.",

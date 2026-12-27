@@ -1,3 +1,4 @@
+import type { Craft } from "./craft";
 import { cleanPlaces, isDraco, isRune, MAGEABLE, worked, type Mage } from "./mage";
 import { passiveStats, type Passives } from "./passives";
 import { cleanMode, type PlayMode } from "./modes";
@@ -123,6 +124,8 @@ export type Build = {
   mode?: PlayMode;
   scrolls: boolean;
   note: string;
+  /** The craft workshop of this build: resources and items already owned. No effect on the numbers. */
+  craft?: Craft;
   /** The character drawn on the sheet: "f" for the female one. No effect on the numbers. */
   sex?: "m" | "f";
   /** Where it was started from: a share link, a pasted list, or 1DIFF's own editor. */

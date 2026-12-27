@@ -172,8 +172,13 @@ export function ForgeUi() {
   const save = () => {
     const id = build.id === "pending" ? newId() : build.id;
     const next: Build = { ...build, id, name: build.name.trim() || t("untitled"), at: new Date().toISOString() };
+    delete next.craft;
     patchBuild({ id, name: next.name });
-    updateSaved((cur) => [next, ...cur.filter((x) => x.id !== id)].slice(0, 60));
+    // The workshop may have moved on since this screen opened the build: its latest counts are the ones to keep.
+    updateSaved((cur) => {
+      const craft = cur.find((x) => x.id === id)?.craft;
+      return [craft ? { ...next, craft } : next, ...cur.filter((x) => x.id !== id)].slice(0, 60);
+    });
     toast(t("savedInBuildsToast"));
     return next;
   };
@@ -327,6 +332,7 @@ export function ForgeUi() {
           <button type="button" onClick={save} className="btn-press hidden h-11 items-center justify-center bg-brand font-bold text-on-brand lg:flex">{t("save")}</button>
           <button type="button" onClick={() => router.push(`/dofus/poutch?b=${save().id}`)} className="hidden h-11 items-center justify-center gap-1.5 rounded-lg border border-border text-sm font-semibold hover:border-brand/60 lg:flex"><Swords className="size-4" aria-hidden />{t("poutchTest")}</button>
           <button type="button" onClick={() => router.push(`/dofus/comparer?a=${save().id}`)} className="flex h-11 items-center justify-center gap-1.5 rounded-lg border border-border text-sm font-semibold hover:border-brand/60"><ArrowLeftRight className="size-4" aria-hidden />{t("cmpDo")}</button>
+          <button type="button" onClick={() => router.push(`/dofus/atelier?b=${save().id}`)} className="flex h-11 items-center justify-center gap-1.5 rounded-lg border border-border text-sm font-semibold hover:border-brand/60"><Hammer className="size-4" aria-hidden />{t("craftDo")}</button>
           <CopyButton text={shareUrl()} label={t("share")} done={t("shareDone")} className="h-11 justify-center px-3 text-sm" />
         </div>
         <input value={build.name} onChange={(e) => patchBuild({ name: e.target.value.slice(0, 60) })} placeholder={t("buildNamePlaceholder")} aria-label={t("buildName")} className="h-11 w-full rounded-lg border border-border bg-background px-3 text-base" />

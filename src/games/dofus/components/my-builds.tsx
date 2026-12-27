@@ -45,7 +45,7 @@ export function MyBuilds() {
     if (r?.ok) toast(t("published"));
     else toast(r?.status === 422 ? t("publishNotWearable") : r?.status === 409 ? t("publishLimit") : t("publishError"));
   };
-  const copy = (b: Build) => update((cur) => [{ ...b, id: newId(), at: new Date().toISOString(), name: `${b.name} (${t("copySuffix")})`, source: "copy" as const }, ...cur].slice(0, 60));
+  const copy = (b: Build) => update((cur) => [{ ...b, craft: undefined, id: newId(), at: new Date().toISOString(), name: `${b.name} (${t("copySuffix")})`, source: "copy" as const }, ...cur].slice(0, 60));
 
   return (
     <div className="space-y-8">
@@ -103,6 +103,7 @@ export function MyBuilds() {
                     </Link>
                     <Link href={`/dofus/poutch?b=${b.id}`} className="inline-flex h-9 items-center rounded-lg border border-border px-3 text-sm hover:bg-muted">{t("poutchTest")}</Link>
                     <Link href={`/dofus/comparer?a=${b.id}`} className="inline-flex h-9 items-center rounded-lg border border-border px-3 text-sm hover:bg-muted">{t("cmpDo")}</Link>
+                    <Link href={`/dofus/atelier?b=${b.id}`} className="inline-flex h-9 items-center rounded-lg border border-border px-3 text-sm hover:bg-muted">{t("craftDo")}</Link>
                     <CopyButton text={`${typeof window === "undefined" ? "" : origin()}/dofus/la-forge?partage=${encodeBuild(b)}`} label={t("share")} done={t("shareDone")} className="h-9 px-3 text-sm" />
                     <button type="button" onClick={() => copy(b)} className="h-9 rounded-lg border border-border px-3 text-sm hover:bg-muted">
                       {t("duplicate")}
