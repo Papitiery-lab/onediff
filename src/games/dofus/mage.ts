@@ -80,6 +80,8 @@ const WEIGHT: Record<number, number> = {
   38: 5, 62: 5, 48: 5, 61: 5, 27: 5, 47: 5, 49: 5, 70: 2, 46: 2, 33: 2, 15: 2, 14: 2, 82: 2, 60: 2,
   63: 6, 37: 6, 17: 6, 16: 6, 34: 6, 108: 15, 65: 15, 93: 15, 41: 15, 71: 15, 40: 15,
 };
+/** The same scale by effect id, for whoever needs to compare one point of two different stats. */
+export const pointWeight = (id: number): number => WEIGHT[id] ?? 1;
 const LINE_LIMIT = 101;
 /** Where a line stops once pushed over its perfect roll, on paper. */
 export const overLimit = (id: number): number => (WEIGHT[id] ? Math.floor(LINE_LIMIT / WEIGHT[id] + 1e-9) : 0);
@@ -100,6 +102,15 @@ export function applyRune(f: Effect[], r: Rune): Effect[] {
   if (r[0] === "o") return f.map((e) => (e[0] === id ? [id, overLimit(id), overLimit(id)] : e) as Effect);
   const n = TRANSCEND[id] ?? 0;
   return f.some((e) => e[0] === id) ? f.map((e) => (e[0] === id ? [id, e[1] + n, e[2] + n] : e) as Effect) : [...f, [id, n, n]];
+}
+
+/** Every dracorune an item with these lines can take. */
+export function dracosFor(item: Pick<Item, "k" | "s">, f: Effect[]): Draco[] {
+  const all: Draco[] = [
+    ...ELEMENTS.flatMap((to) => ELEMENTS.filter((x) => x !== to).map((from): Draco => `${from}>${to}`)), "ebony",
+    ...RESISTS.flatMap((to) => RESISTS.filter((x) => x !== to).map((from): Draco => `ivory:${from}>${to}`)),
+  ];
+  return all.filter((d) => canDraco(item, f, d));
 }
 
 export type Mage = { rune?: Partial<Record<SlotId, Rune>>; draco?: Partial<Record<SlotId, Draco>> };
@@ -133,6 +144,7 @@ export type MageOptions = {
   dracoMax: number;
 };
 export const NO_MAGE: MageOptions = { transcend: false, over: false, percent: false, exo: { ap: false, mp: false, range: false, ring: true, max: 0 }, dracoAttack: false, dracoIvory: false, dracoMax: 0 };
+export const FULL_MAGE: MageOptions = { transcend: true, over: false, percent: false, exo: { ap: true, mp: true, range: true, ring: true, max: 3 }, dracoAttack: true, dracoIvory: true, dracoMax: 9 };
 
 export type Variant = { rune?: Rune; draco?: Draco; f: Effect[] };
 /** Everything the options allow on an item, for a player who only cares about `wanted` effect ids. The first one is the item as it is. */

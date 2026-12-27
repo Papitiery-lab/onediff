@@ -59,7 +59,7 @@ export default async function ItemPage({ params }: PageProps<"/[locale]/dofus/en
           </Link>
         </p>
       )}
-      <Link href={`/dofus/constructeur?add=${item.i}`} className="btn-press inline-flex h-11 items-center bg-brand px-5 font-bold text-on-brand">
+      <Link href={`/dofus/la-forge?add=${item.i}`} className="btn-press inline-flex h-11 items-center bg-brand px-5 font-bold text-on-brand">
         {t("addToBuild")}
       </Link>
       <DofusSources />

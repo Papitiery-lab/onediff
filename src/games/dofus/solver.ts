@@ -36,6 +36,8 @@ export type SolverInput = {
   draco?: Build["draco"];
   /** The magecraft La Forge may add by itself. */
   mage?: MageOptions;
+  /** Passive effects to count, by item id. */
+  passives?: Build["passives"];
   banned: ReadonlySet<number>;
   objectives: Objective[];
   items: Item[];
@@ -234,20 +236,20 @@ export function* solve(input: SolverInput): Generator<Progress, SolvedBuild[], v
   const fixedDraco = Object.fromEntries(Object.entries(input.draco ?? {}).filter(([s]) => input.locked[s as SlotId] != null)) as Build["draco"];
   const fixed: Craft = { exo, rune: fixedRune, draco: fixedDraco };
   const build = (g: Genome, craft: Craft = fixed): Build => ({
-    id: "solver", at: "", name: "", cls: input.cls?.s ?? "", level: input.level, roll: input.roll, scrolls: input.scrolls, note: "", points, ...craft,
+    id: "solver", at: "", name: "", cls: input.cls?.s ?? "", level: input.level, roll: input.roll, scrolls: input.scrolls, note: "", points, ...craft, passives: input.passives,
     slots: Object.fromEntries(SLOT_IDS.flatMap((s, i) => (g[i] == null ? [] : [[s, g[i] as number]]))) as Build["slots"],
   });
   // Every distinct genome met during the search, best kept: the ten finalists come from here, not only from the last generation
   // (which has often converged on one build).
   const archive = new Map<string, { g: Genome; score: number }>();
   /** Works on a stuff: exos where a goal asks for one, then the best rune and dracorune of each item. */
-  const craftOf = (g: Genome, from: Record<string, number>): { craft: Craft; stats: Record<string, number> } => {
+  const craftOf = (g: Genome, from: Record<string, number>, gear: Record<Exo, number>): { craft: Craft; stats: Record<string, number> } => {
     const s = { ...from };
     const craft: { exo: NonNullable<Build["exo"]>; rune: NonNullable<Build["rune"]>; draco: NonNullable<Build["draco"]> } = { exo: { ...exo }, rune: { ...fixedRune }, draco: { ...fixedDraco } };
     const worn = SLOT_IDS.flatMap((slot, i) => { const it = g[i] == null ? undefined : input.byId.get(g[i] as number); return it ? [{ slot, it }] : []; });
     let left = mage.exo.max - Object.keys(craft.exo).length;
     for (const k of EXO_KEYS) {
-      if (left <= 0 || !mage.exo[k] || s[k] >= CAPS[k] || Object.values(craft.exo).includes(k as Exo)) continue;
+      if (left <= 0 || !mage.exo[k] || gear[k] >= CAPS[k] || Object.values(craft.exo).includes(k as Exo)) continue;
       if (!input.objectives.some((o) => o.stat === k && (o.mode === "maximize" || s[k] < o.value))) continue;
       const loss = ({ it }: { it: Item }) => Math.max(0, ...workOf(it).map((w) => w.gain)) - Math.max(0, ...workOf(it).filter((w) => !w.rune).map((w) => w.gain));
       const place = worn.filter(({ slot, it }) => !craft.exo[slot] && !craft.rune[slot] && (mage.exo.ring || it.k !== "ring") && canExo(it, k)).sort((a, b) => loss(a) - loss(b))[0];
@@ -294,7 +296,7 @@ export function* solve(input: SolverInput): Generator<Progress, SolvedBuild[], v
     let c = computeBuild(build(g), input.byId, input.setsById, input.cls);
     let craft = fixed;
     if (works || mage.exo.max > 0) {
-      const r = craftOf(g, c.stats);
+      const r = craftOf(g, c.stats, c.gear);
       craft = r.craft;
       // One more AP or MP can break an equip condition ("fewer than 12 AP"): counted again only then.
       const exoed = Object.keys(craft.exo ?? {}).length > Object.keys(exo ?? {}).length && g.some((v) => v != null && input.byId.get(v)?.q);

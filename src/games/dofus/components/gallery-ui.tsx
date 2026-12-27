@@ -127,7 +127,7 @@ export function GalleryUi() {
                   </p>
                 )}
                 <div className="flex flex-wrap items-center gap-2">
-                  <Link href={`/dofus/constructeur?partage=${encodeBuild({ ...asBuild(b, ""), name: b.name })}`} className="btn-press inline-flex h-9 items-center bg-brand px-3 text-sm font-bold text-on-brand">
+                  <Link href={`/dofus/la-forge?partage=${encodeBuild({ ...asBuild(b, ""), name: b.name })}`} className="btn-press inline-flex h-9 items-center bg-brand px-3 text-sm font-bold text-on-brand">
                     {t("galleryOpen")}
                   </Link>
                   <button type="button" onClick={() => { updateBuilds((cur) => [asBuild(b, t("copySuffix")), ...cur].slice(0, 60)); toast(t("saved")); }} className="h-9 rounded-lg border border-border px-3 text-sm hover:bg-muted">

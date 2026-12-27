@@ -1,5 +1,5 @@
 /** Items a player imposes on La Forge: where they go, and why a choice can never be worn. Pure, so the tests use the same code. */
-import { CAPS, holds, slotsFor, withExo, type Build, type ClassInfo, type Cond, type Item, type SlotId } from "./model";
+import { CAPS, emptyPoints, holds, slotsFor, withExo, type Build, type ClassInfo, type Cond, type Item, type SlotId } from "./model";
 import { distributePoints, type Objective, type PointsPlan } from "./solver";
 
 export type Locked = Partial<Record<SlotId, number>>;
@@ -23,12 +23,6 @@ export function dropLock(locked: Locked, exo: Build["exo"], slot: SlotId): { loc
   return { locked: next, exo: withExo(exo, slot, null) };
 }
 
-/** What La Forge starts from when a player wants to keep pieces of a build: its items, its exos and its points. */
-export function fromBuild(b: Build): { cls: string; level: number; roll: Build["roll"]; scrolls: boolean; plan: PointsPlan; locked: Locked; exo: Build["exo"] } {
-  const element = (["int", "str", "cha", "agi"] as const).reduce((a, k) => ((b.points[k] || 0) > (b.points[a] || 0) ? k : a));
-  return { cls: b.cls, level: b.level, roll: b.roll, scrolls: b.scrolls, plan: { element, vit: b.points.vit || 0 }, locked: { ...b.slots }, exo: b.exo };
-}
-
 export type LockIssue =
   /** Items above the character's level, and the level they need. */
   | { kind: "level"; items: Item[]; level: number }
@@ -39,7 +33,7 @@ export type LockIssue =
   | { kind: "prysma"; items: Item[] };
 
 /** Why the imposed items can never be worn as asked. Empty when a search makes sense. */
-export function lockIssues(o: { level: number; cls?: ClassInfo; plan: PointsPlan; scrolls: boolean; locked: Locked; objectives: Objective[] }, byId: Map<number, Item>): LockIssue[] {
+export function lockIssues(o: { level: number; cls?: ClassInfo; plan?: PointsPlan; points?: Build["points"]; scrolls: boolean; locked: Locked; objectives: Objective[] }, byId: Map<number, Item>): LockIssue[] {
   const items = Object.values(o.locked).flatMap((id) => byId.get(id as number) ?? []);
   const out: LockIssue[] = [];
   const high = items.filter((i) => i.l > o.level);
@@ -47,7 +41,7 @@ export function lockIssues(o: { level: number; cls?: ClassInfo; plan: PointsPlan
   const prysma = items.filter((i) => i.k === "prysma");
   if (prysma.length > 1) out.push({ kind: "prysma", items: prysma });
 
-  const points = distributePoints(o.level, o.cls, o.plan);
+  const points = o.plan ? distributePoints(o.level, o.cls, o.plan) : (o.points ?? emptyPoints());
   const own = (k: keyof typeof points) => points[k] + (o.scrolls ? 100 : 0);
   const base = { 45: own("str"), 13: own("int"), 36: own("agi"), 22: own("cha"), 9: own("vit"), 10: own("wis") };
   const floor = (stat: string) => Math.max(0, ...o.objectives.filter((x) => x.stat === stat && x.mode === "atLeast" && x.strict).map((x) => x.value));

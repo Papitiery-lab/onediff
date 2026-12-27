@@ -84,7 +84,7 @@ export function CompareBuilds() {
           {saved.length > 0 && <optgroup label={t("myBuilds")}>{saved.map((s) => <option key={s.id} value={s.id}>{s.name || t("untitled")}</option>)}</optgroup>}
           <optgroup label={t("cmpOurs")}>{OFFICIAL.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</optgroup>
         </select>
-        {mine && <Link href={`/dofus/constructeur?b=${x.id}`} className="inline-flex min-h-8 items-center text-sm underline underline-offset-2">{t("poutchBackToBuild")}</Link>}
+        {mine && <Link href={`/dofus/la-forge?b=${x.id}`} className="inline-flex min-h-8 items-center text-sm underline underline-offset-2">{t("poutchBackToBuild")}</Link>}
       </div>
     );
   };

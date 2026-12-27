@@ -3,8 +3,8 @@ import classes from "./data/classes.json";
 import data from "./data/items.json";
 import sets from "./data/sets.json";
 import { noFilters, searchItems } from "./item-search";
-import { addLock, conditionText, fromBuild, lockIssues } from "./locks";
-import { newBuild, type ClassInfo, type Item, type ItemSet } from "./model";
+import { addLock, conditionText, lockIssues } from "./locks";
+import { type ClassInfo, type Item, type ItemSet } from "./model";
 import { solveAll, type Objective } from "./solver";
 
 const ITEMS = data as unknown as Item[];
@@ -58,9 +58,5 @@ describe("imposed items", () => {
   it("writes a condition in words", () => {
     const name = (k: string) => ({ ap: "PA", str: "Force", cha: "Chance" })[k] ?? k;
     expect(conditionText(["and", [45, ">", 299], ["or", [22, ">", 99], [12, "<", 12]]], name, "fr")).toBe("au moins 300 Force et (au moins 100 Chance ou moins de 12 PA)");
-  });
-  it("starts from a build with its items, exos and main element", () => {
-    const b = { ...newBuild("x"), level: 199, slots: { cloak: RYKKE.i }, exo: { cloak: "ap" as const }, points: { vit: 50, wis: 0, str: 100, int: 0, cha: 0, agi: 300 } };
-    expect(fromBuild(b)).toMatchObject({ level: 199, plan: { element: "agi", vit: 50 }, locked: { cloak: RYKKE.i }, exo: { cloak: "ap" } });
   });
 });

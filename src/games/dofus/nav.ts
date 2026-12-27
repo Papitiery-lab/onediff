@@ -27,13 +27,12 @@ export const DOFUS_NAV: GameNav = {
     },
     {
       label: "builds",
-      href: "/dofus/constructeur",
+      href: "/dofus/la-forge",
       icon: "builds",
       links: [
-        { href: "/dofus/constructeur", since: "2026-12-26", label: "dofusBuilder", desc: "dofusBuilderDesc" },
+        { href: "/dofus/la-forge", since: "2026-12-27", label: "dofusSolver", desc: "dofusSolverDesc" },
         { href: "/dofus/comparer", since: "2026-12-27", label: "dofusCompare", desc: "dofusCompareDesc" },
         { href: "/dofus/galerie", since: "2026-12-27", label: "dofusGallery", desc: "dofusGalleryDesc" },
-        { href: "/dofus/la-forge", since: "2026-12-27", label: "dofusSolver", desc: "dofusSolverDesc" },
         { href: "/dofus/poutch", since: "2026-12-27", label: "dofusPoutch", desc: "dofusPoutchDesc" },
         { href: "/dofus/builds", since: "2026-12-26", label: "dofusMyBuilds", desc: "dofusMyBuildsDesc" },
       ],

@@ -1,4 +1,5 @@
 import { cleanPlaces, isDraco, isRune, MAGEABLE, worked, type Mage } from "./mage";
+import { passiveStats, type Passives } from "./passives";
 import { cleanMode, type PlayMode } from "./modes";
 
 /**
@@ -61,7 +62,8 @@ export const STAT_BY_ID: Record<number, string> = {
   33: "flatResNeutral", 15: "flatResEarth", 14: "flatResFire", 82: "flatResWater", 60: "flatResAir",
   108: "rangedRes", 65: "meleeRes", 71: "rangedDmg", 40: "meleeDmg", 41: "weaponDmg", 93: "spellDmg",
 };
-export const STAT_KEYS = [...new Set(Object.values(STAT_BY_ID))];
+/** "finalDmg" is on no item line: only passives give it. */
+export const STAT_KEYS = [...new Set(Object.values(STAT_BY_ID)), "finalDmg"];
 export type StatKey = string;
 
 /** What PvP players read first, in display order. */
@@ -69,12 +71,12 @@ export const STAT_GROUPS: { id: "main" | "mobility" | "defense" | "offense" | "c
   { id: "main", keys: ["ap", "mp", "range", "summons", "init", "vit"] },
   { id: "mobility", keys: ["flee", "lock", "apDodge", "mpDodge", "apLoss", "mpLoss"] },
   { id: "defense", keys: ["resNeutral", "resEarth", "resFire", "resWater", "resAir", "flatResNeutral", "flatResEarth", "flatResFire", "flatResWater", "flatResAir", "critRes", "pushRes", "meleeRes", "rangedRes"] },
-  { id: "offense", keys: ["dmg", "dmgNeutral", "dmgEarth", "dmgFire", "dmgWater", "dmgAir", "power", "crit", "critDmg", "pushDmg", "heal", "meleeDmg", "rangedDmg", "weaponDmg", "spellDmg"] },
+  { id: "offense", keys: ["dmg", "dmgNeutral", "dmgEarth", "dmgFire", "dmgWater", "dmgAir", "power", "crit", "critDmg", "pushDmg", "heal", "meleeDmg", "rangedDmg", "weaponDmg", "spellDmg", "finalDmg"] },
   { id: "characteristics", keys: ["str", "int", "cha", "agi", "wis", "pp"] },
 ];
 /** Percent resistances stop counting past this value (usual cap; shown as a hint, the raw total stays visible). */
 export const RES_CAP = 50;
-export const PERCENT_KEYS = new Set(["resNeutral", "resEarth", "resFire", "resWater", "resAir", "crit", "meleeRes", "rangedRes", "meleeDmg", "rangedDmg", "weaponDmg", "spellDmg"]);
+export const PERCENT_KEYS = new Set(["resNeutral", "resEarth", "resFire", "resWater", "resAir", "crit", "meleeRes", "rangedRes", "meleeDmg", "rangedDmg", "weaponDmg", "spellDmg", "finalDmg"]);
 
 export type Exo = "ap" | "mp" | "range";
 export const EXO_KEYS: Exo[] = ["ap", "mp", "range"];
@@ -115,6 +117,8 @@ export type Build = {
   rune?: Mage["rune"];
   /** Dracorunes, by place. */
   draco?: Mage["draco"];
+  /** Passive effects counted in the totals: how many stacks, by item id. Only for items worn. */
+  passives?: Passives;
   /** How it is played (elements when corrected by hand, style). No effect on the numbers. */
   mode?: PlayMode;
   scrolls: boolean;
@@ -155,6 +159,8 @@ export type Computed = {
   sets: { id: number; count: number }[];
   capital: { used: number; total: number };
   warnings: ("duplicate" | "level" | "capital" | "petMount" | "condition" | "prysma")[];
+  /** AP, MP and range from gear alone: what the game's caps apply to. Passives come on top, in the fight. */
+  gear: Record<Exo, number>;
   /** Items whose equip condition is not met by the build. */
   blocked: number[];
 };
@@ -226,9 +232,11 @@ export function computeBuild(build: Build, byId: Map<number, Item>, setsById: Ma
     if (item?.q && !holds(item.q, base)) blocked.push(item.i);
   }
   if (blocked.length) warnings.add("condition");
+  const gear = { ap: stats.ap, mp: stats.mp, range: stats.range };
+  if (build.passives) for (const id of seen) for (const [k, n] of passiveStats(id, build.passives[id])) stats[k] += n;
   const total = capitalAt(build.level);
   if (used > total) warnings.add("capital");
-  return { stats, sets: sets.sort((a, b) => b.count - a.count), capital: { used, total }, warnings: [...warnings], blocked };
+  return { stats, sets: sets.sort((a, b) => b.count - a.count), capital: { used, total }, warnings: [...warnings], gear, blocked };
 }
 
 /** Lowercase, no accents, letters and digits only: how names are compared. */
