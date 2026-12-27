@@ -1,11 +1,11 @@
 /**
- * Dofus PvP: the gear solver. Pure functions (no React, no fetch): a genetic search over the 17 places of a build, then a
- * hill-climb on the best ones. The player gives objectives ("at least 12 AP", "maximise Vitality"), locks and bans; we return
+ * Dofus PvP: the gear solver. Pure functions (no React, no fetch): a genetic search over the 17 places of a build, then
+ * walks from the best ones and a last polish. The player gives objectives ("at least 12 AP", "maximise Vitality"), locks and bans; we return
  * the ten best distinct builds. Written for 1DIFF from the idea "search the best gear for stated goals"; it shares no code with
  * any other solver.
  */
-import { NO_MAGE, variants, worked, type MageOptions, type Variant } from "./mage";
-import { canExo, CAPS, EXO_KEYS, capitalAt, capitalCost, computeBuild, costOf, fitsSlot, holds, PERCENT_KEYS, RES_CAP, SLOT_IDS, STAT_BY_ID, type Build, type CapKey, type ClassInfo, type Effect, type Exo, type Item, type ItemSet, type SlotId } from "./model";
+import { NO_MAGE, pointWeight, variants, worked, type MageOptions, type Variant } from "./mage";
+import { bonusesOf, canExo, CAP_KEYS, CAPS, COND_CAPS, EXO_KEYS, capitalAt, capitalCost, computeBuild, costOf, fitsSlot, holds, PERCENT_KEYS, RES_CAP, SET_BONUSES, SLOT_IDS, STAT_BY_ID, type Build, type CapKey, type ClassInfo, type Effect, type Exo, type Item, type ItemSet, type SlotId } from "./model";
 import { passiveStats } from "./passives";
 
 export type Objective = {
@@ -119,13 +119,15 @@ export function scoreStats(stats: Record<string, number>, objectives: Objective[
   return { score, unmet };
 }
 
-/** How much a single item is worth for the goals (used to seed and bias the search). */
-function itemHeuristic(it: Item, objectives: Objective[]): number {
+/** What a list of effects is worth for the goals (used to seed and bias the search). The survivability index is read as life, 1 % resistance counting as 20 life. */
+function worth(f: Effect[], objectives: Objective[]): number {
   let h = 0;
   for (const o of objectives) {
-    const w = o.mode === "maximize" ? o.weight : o.strict ? 10 : 3;
-    for (const e of it.f) {
-      h += (STAT_OF[e[0]] === o.stat ? e[2] : 0) * w;
+    // A goal to reach weighs what its stat weighs in magecraft: 1 AP is worth 100 Vitality or so, not 10.
+    for (const e of f) {
+      const k = STAT_OF[e[0]];
+      if (o.stat === "surv") h += e[2] * o.weight * (k === "vit" ? 1 : k?.startsWith("res") ? 20 : k?.startsWith("flatRes") ? 2 : 0);
+      else if (k === o.stat) h += e[2] * (o.mode === "maximize" ? o.weight : pointWeight(e[0]) * (o.strict ? 3 : 1));
     }
   }
   return h;
@@ -164,6 +166,14 @@ function worksOf(it: Item, o: MageOptions, objectives: Objective[], wanted: Read
   return [...out];
 }
 
+/** The walks that follow the genetic search: how many, how often each lets the screen breathe, steps per build of the effort asked, and how far down a step may go at first. */
+const WALKS = 6;
+const BREATHS = 20;
+const WALK_STEPS = 4;
+const HEAT = 0.02;
+/** While walking, missing a whole goal costs this many times the score of a good build. */
+const EASE = 2;
+
 /**
  * Runs the search. A generator: each `next()` is one generation (yielding the progress), the last one returns the ten best
  * builds. The page drives it in short slices so the screen stays alive and the curve can draw itself.
@@ -171,7 +181,10 @@ function worksOf(it: Item, o: MageOptions, objectives: Objective[], wanted: Read
 export function* solve(input: SolverInput): Generator<Progress, SolvedBuild[], void> {
   const rnd = mulberry32(input.seed ?? 12345);
   const pop = input.population ?? 120;
-  const gens = input.generations ?? 150;
+  const effort = (input.generations ?? 150) * pop;
+  // A short genetic search to find good regions, then long walks inside them: measured on 38 requests, that split comes closest to the best build known.
+  const gens = Math.max(1, Math.round((input.generations ?? 150) * 0.3));
+  const total = gens + WALKS * BREATHS;
   const points = input.plan ? distributePoints(input.level, input.cls, input.plan) : (input.points ?? { vit: 0, wis: 0, str: 0, int: 0, cha: 0, agi: 0 });
   const stats = new Set(input.objectives.map((o) => o.stat));
   const needsAll = stats.has("surv");
@@ -184,12 +197,20 @@ export function* solve(input: SolverInput): Generator<Progress, SolvedBuild[], v
     if (!w) workCache.set(it.i, (w = works ? worksOf(it, mage, input.objectives, wanted, input.roll, 3) : []));
     return w;
   };
-  const useful = (it: Item) => workOf(it).length > 0 || it.f.some((e) => needsAll ? true : stats.has(STAT_OF[e[0]]) || (it.s != null)) || it.s != null;
+  const useful = (it: Item) => workOf(it).length > 0 || it.f.some((e) => needsAll ? true : stats.has(STAT_OF[e[0]]) || CAP_KEYS.includes(STAT_OF[e[0]] as CapKey)) || it.s != null;
 
+  // What a piece brings through its set, at best: the bonus shared between the pieces that give it.
+  const shares = new Map<number, number>();
+  const setShare = (it: Item) => {
+    if (it.s == null) return 0;
+    let n = shares.get(it.s);
+    if (n === undefined) shares.set(it.s, (n = Math.max(0, ...Object.entries(input.setsById.get(it.s)?.b ?? {}).map(([c, f]) => worth(f, input.objectives) / Number(c)))));
+    return n;
+  };
   // Candidates by place: level, bans, usefulness; best first.
   const cands: Record<string, Item[]> = {};
   const scored = new Map<number, number>();
-  for (const it of input.items) if (it.l <= input.level && !it.u && !input.banned.has(it.i) && useful(it)) scored.set(it.i, itemHeuristic(it, input.objectives) + Math.max(0, ...workOf(it).map((w) => w.gain)));
+  for (const it of input.items) if (it.l <= input.level && !it.u && !input.banned.has(it.i) && useful(it)) scored.set(it.i, worth(it.f, input.objectives) + setShare(it) + Math.max(0, ...workOf(it).map((w) => w.gain)));
   for (const id of SLOT_IDS) {
     cands[id] = input.items.filter((it) => scored.has(it.i) && it.k !== "prysma" && fitsSlot(it, id)).sort((a, b) => (scored.get(b.i) ?? 0) - (scored.get(a.i) ?? 0));
   }
@@ -245,8 +266,9 @@ export function* solve(input: SolverInput): Generator<Progress, SolvedBuild[], v
   const archive = new Map<string, { g: Genome; score: number }>();
   // The search scores tens of thousands of stuffs. It only follows the stats the goals look at, in a flat array, and gives the same
   // totals as computeBuild (a test compares both). The ten builds shown are counted by computeBuild itself.
-  const tracked = [...new Set([...EXO_KEYS, ...stats, ...(needsAll ? SURV_KEYS : [])])].filter((k) => k !== "surv");
+  const tracked = [...new Set([...EXO_KEYS, ...CAP_KEYS, ...stats, ...(needsAll ? SURV_KEYS : [])])].filter((k) => k !== "surv");
   const at = new Map(tracked.map((k, i) => [k, i]));
+  const CAP_ID = new Map(COND_CAPS.map(([id, k]) => [at.get(k)!, id]));
   const v = new Float64Array(tracked.length);
   const [AP, MP] = [at.get("ap")!, at.get("mp")!];
   const pct = SURV_KEYS.filter((k) => k.startsWith("res")).map((k) => at.get(k) ?? -1);
@@ -270,6 +292,17 @@ export function* solve(input: SolverInput): Generator<Progress, SolvedBuild[], v
       else if (n < o.value) score -= (o.value - n) * o.miss;
     }
     return score;
+  };
+
+  /** The same score with gentle slopes: a missed goal costs in proportion to what is missing. The walks climb on this one, or a strict goal would be a wall around every build. */
+  const easyNow = (scale: number, blocked: number) => {
+    let score = 0;
+    for (const o of goals) {
+      const n = o.surv ? surv() : o.i < 0 ? 0 : o.capped ? Math.min(RES_CAP, v[o.i]) : v[o.i];
+      if (o.max) score += n * o.weight;
+      else if (n < o.value) score -= Math.min((o.value - n) * o.miss, (scale * EASE * (o.value - n)) / Math.max(1, Math.abs(o.value)));
+    }
+    return score - scale * EASE * 0.1 * blocked;
   };
 
   const bare = computeBuild({ ...build(SLOT_IDS.map(() => null), {}), passives: undefined }, input.byId, input.setsById, input.cls).stats;
@@ -299,8 +332,6 @@ export function* solve(input: SolverInput): Generator<Progress, SolvedBuild[], v
     if (!d) setLines.set(key, (d = lines(input.setsById.get(id)?.b[String(count)] ?? [], "max")));
     return d;
   };
-  const capital: Record<number, number> = {};
-  for (const [id, k] of [[45, "str"], [13, "int"], [36, "agi"], [22, "cha"], [9, "vit"], [10, "wis"]] as const) capital[id] = Math.max(0, Math.floor(points[k] || 0)) + (input.scrolls ? 100 : 0);
   const fixedExos = Object.keys(exo ?? {}).length;
   const fixedDracos = Object.keys(fixedDraco ?? {}).length;
   const slotExo = SLOT_IDS.map((s) => exo?.[s]);
@@ -308,7 +339,7 @@ export function* solve(input: SolverInput): Generator<Progress, SolvedBuild[], v
   type Used = { i: number; way: Way; gain: number };
 
   /** Scores a stuff worked on at its best: exos where a goal asks for one, then the best rune and dracorune of each item. */
-  const workOn = (g: Genome): { score: number; exos: (Exo | undefined)[]; used: Used[] } => {
+  const workOn = (g: Genome): { score: number; blocked: number; exos: (Exo | undefined)[]; used: Used[] } => {
     v.set(start);
     const on: (Piece | null)[] = [];
     const perSet = new Map<number, number>();
@@ -384,30 +415,49 @@ export function* solve(input: SolverInput): Generator<Progress, SolvedBuild[], v
       }
     }
     // An item the build cannot wear (equip condition): worse than any missed goal.
-    for (const p of on) if (p?.it.q && !holds(p.it.q, { ...capital, 12: ap, 8: mp })) score -= 100_000_000;
-    return { score, exos, used };
+    let blocked = 0;
+    let have: Record<number, number> | null = null;
+    for (let i = 0; i < on.length; i++) {
+      const q = on[i]?.it.q;
+      if (!q) continue;
+      if (!have) {
+        have = { 12: ap, 8: mp, [SET_BONUSES]: bonusesOf(perSet.values()) };
+        for (const [id, k] of COND_CAPS) have[id] = v[at.get(k)!];
+      }
+      const own: Record<number, number> = {};
+      for (const d of [on[i]!.d, used.find((u) => u.i === i)?.way.d ?? []]) for (let j = 0; j < d.length; j += 2) { const id = CAP_ID.get(d[j]); if (id) own[id] = (own[id] ?? 0) + d[j + 1]; }
+      if (!holds(q, have, own)) blocked++;
+    }
+    return { score: score - 100_000_000 * blocked, blocked, exos, used };
   };
   // The same stuff comes back often, as a child of two alike or while polishing.
-  const known = new Map<string, number>();
-  const scoreOf = (g: Genome): number => {
+  const known = new Map<string, { score: number; easy: number }>();
+  // What a good build scores, once the genetic search has met some: the measure of the gentle slopes.
+  let scale = 1;
+  const look = (g: Genome) => {
     const key = g.join();
     let n = known.get(key);
     if (n === undefined) {
       if (known.size > 60_000) known.clear();
-      known.set(key, (n = workOn(g).score));
+      const w = workOn(g);
+      known.set(key, (n = { score: w.score, easy: easyNow(scale, w.blocked) }));
     }
     return n;
   };
+  const scoreOf = (g: Genome) => look(g).score;
+  let floor = -Infinity;
   const evaluate = (g: Genome): number => {
     const score = scoreOf(g);
+    if (score <= floor) return score;
     const sig = [...g].sort().join(",");
     if (!archive.has(sig)) {
       archive.set(sig, { g, score });
-      if (archive.size > 600) {
-        let worst = "";
-        let low = Infinity;
-        for (const [k, x] of archive) if (x.score < low) { low = x.score; worst = k; }
-        archive.delete(worst);
+      // Pruned by halves: looking for the worst one at every step would cost more than the search itself.
+      if (archive.size > 1200) {
+        const kept = [...archive].sort((a, b) => b[1].score - a[1].score).slice(0, 600);
+        archive.clear();
+        for (const [k, x] of kept) archive.set(k, x);
+        floor = kept[599][1].score;
       }
     }
     return score;
@@ -454,7 +504,58 @@ export function* solve(input: SolverInput): Generator<Progress, SolvedBuild[], v
     }
     popu = next;
     const top = popu.reduce((m, x) => (x.score > m.score ? x : m), popu[0]);
-    yield { gen, of: gens, best: top.score, unmet: solved(top.g).unmet.length };
+    yield { gen, of: total, best: top.score, unmet: solved(top.g).unmet.length };
+  }
+
+  // Then a walk from the best ones: one, two or three places change at once, or several pieces of a set come in together, and a
+  // step down is taken now and then (less and less). It gets out of the builds that no single swap improves.
+  const inSet = new Map<number, { slot: number; id: number }[]>();
+  SLOT_IDS.forEach((s, slot) => { if (input.locked[s] == null) for (const it of cands[s]) if (it.s != null) (inSet.get(it.s) ?? inSet.set(it.s, []).get(it.s)!).push({ slot, id: it.i }); });
+  const petAt = SLOT_IDS.indexOf("pet");
+  const mountAt = SLOT_IDS.indexOf("mount");
+  const put = (g: Genome, slot: number, id: number | null) => {
+    if (id != null && (g.includes(id) || lockedIds.has(id))) return;
+    if (id != null && slot === petAt) { if (input.locked.mount != null) return; g[mountAt] = null; }
+    if (id != null && slot === mountAt) { if (input.locked.pet != null) return; g[petAt] = null; }
+    g[slot] = id;
+  };
+  const near = (slot: SlotId): number | null => { const l = cands[slot]; const r = rnd(); return l.length ? l[Math.floor(r * r * Math.min(l.length, 80))].i : null; };
+  const setIds = [...inSet.keys()].filter((id) => new Set(inSet.get(id)!.map((x) => x.slot)).size > 1);
+  const shift = (g: Genome): Genome => {
+    const t = [...g];
+    const r = rnd();
+    if (r < 0.25 && setIds.length) {
+      // More pieces of a set already worn, or of any other.
+      const worn = r < 0.15 ? g.flatMap((id) => { const x = id == null ? undefined : input.byId.get(id)?.s; return x != null && inSet.has(x) ? [x] : []; }) : [];
+      const from = worn.length ? worn : setIds;
+      const all = inSet.get(from[Math.floor(rnd() * from.length)])!;
+      for (let k = rnd() < 0.5 ? 2 : 3; k > 0; k--) { const x = all[Math.floor(rnd() * all.length)]; put(t, x.slot, x.id); }
+    } else for (let k = r < 0.65 ? 1 : r < 0.9 ? 2 : 3; k > 0; k--) { const s = free[Math.floor(rnd() * free.length)]; put(t, SLOT_IDS.indexOf(s), near(s)); }
+    return t;
+  };
+  const starts = [...archive.values()].sort((a, b) => b.score - a.score);
+  const steps = Math.ceil((effort * WALK_STEPS) / WALKS / BREATHS);
+  let best = starts[0];
+  if (best) {
+    // Its gains alone, misses left out.
+    workOn(best.g);
+    scale = Math.max(1, Math.abs(easyNow(0, 0)));
+    known.clear();
+  }
+  for (let w = 0; w < WALKS && free.length; w++) {
+    let g = starts[Math.min(starts.length - 1, w * 4)].g;
+    let cur = look(g).easy;
+    const heat = scale * HEAT;
+    for (let b = 0; b < BREATHS; b++) {
+      for (let n = 0; n < steps; n++) {
+        const t = shift(g);
+        const s = evaluate(t);
+        if (s > best.score) best = { g: t, score: s };
+        const e = look(t).easy;
+        if (e >= cur || rnd() < Math.exp((e - cur) / (heat * (1 - (b + n / steps) / BREATHS)))) { g = t; cur = e; }
+      }
+      yield { gen: gens + w * BREATHS + b + 1, of: total, best: best.score, unmet: solved(best.g).unmet.length };
+    }
   }
 
   // The ten best distinct builds, each polished by swapping one place at a time.
@@ -485,7 +586,7 @@ export function* solve(input: SolverInput): Generator<Progress, SolvedBuild[], v
     }
     out.push(solved(g));
     // The polishing gives the screen a breath between two builds too.
-    yield { gen: gens, of: gens, best: cur, unmet: out[0].unmet.length };
+    yield { gen: total, of: total, best: Math.max(best.score, cur), unmet: out[0].unmet.length };
   }
   // Distinct again after polishing, best first.
   const uniq = new Map<string, SolvedBuild>();

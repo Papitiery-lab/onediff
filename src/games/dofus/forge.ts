@@ -28,9 +28,11 @@ const EL_DMG = { str: "dmgEarth", int: "dmgFire", cha: "dmgWater", agi: "dmgAir"
 export const PRESETS = ["mobile", "tank", "damage"] as const;
 /** Starting points for the usual PvP goals: a player edits them. */
 export function preset(id: (typeof PRESETS)[number], el: PointsPlan["element"]): Objective[] {
-  if (id === "mobile") return [goal("ap", 11), goal("mp", 6), raise("surv", 2), raise(el, 1)];
+  // What makes a hit: the element, Power that counts like it, and the flat damage.
+  const hit = (w: number) => [raise(el, w), raise(EL_DMG[el], w), raise("power", w), raise("dmg", w)];
+  if (id === "mobile") return [goal("ap", 11), goal("mp", 6), raise("surv", 2), ...hit(1), goal("range", 3, false)];
   if (id === "tank") return [goal("ap", 10), goal("mp", 5), raise("surv", 3)];
-  return [goal("ap", 11), goal("mp", 5), raise(el, 2), raise(EL_DMG[el], 3), raise("power", 2), raise("dmg", 3), raise("crit", 1)];
+  return [goal("ap", 11), goal("mp", 5), ...hit(2), raise("crit", 2), raise("surv", 1), goal("range", 3, false)];
 }
 export const DEFAULT_OPTIONS: Options = { mage: FULL_MAGE, passives: { dofus: true, legendary: false, stacks: {} } };
 export const freshDraft = (id: string): Draft => ({ build: { ...newBuild(id), name: "" }, kept: [], plan: { element: "int", vit: 100 }, objectives: [], options: DEFAULT_OPTIONS, banned: [], effort: "normal" });
@@ -51,8 +53,12 @@ export function withElement(d: Draft, element: PointsPlan["element"]): Draft {
 
 /** One point of a stat against another: without it, "+1 AP" would weigh as much as "+1 Vitality". */
 const ID_OF = Object.fromEntries(Object.entries(STAT_BY_ID).map(([id, k]) => [k, Number(id)]));
-const scale = (stat: string) => (stat === "surv" ? 0.2 : stat === "finalDmg" ? 15 : pointWeight(ID_OF[stat] ?? 0));
-export const weighed = (list: Objective[]): Objective[] => list.map((o) => ({ ...o, weight: o.weight * scale(o.stat) }));
+/** Damage stats follow the damage formula, not the magecraft scale: on a spell of about 35 base damage, one flat damage hits like three points of the element. */
+const HIT: Record<string, number> = { surv: 0.2, finalDmg: 15, power: 1, dmg: 3, dmgNeutral: 3, dmgEarth: 3, dmgFire: 3, dmgWater: 3, dmgAir: 3, crit: 3, critDmg: 1 };
+const scale = (stat: string) => HIT[stat] ?? pointWeight(ID_OF[stat] ?? 0);
+/** Nobody trades range or critical chance below a bare character: counted even when the player does not ask. */
+const FLOORS: Objective[] = ["range", "crit"].map((k) => ({ ...goal(k, 0, false), weight: 50 }));
+export const weighed = (list: Objective[]): Objective[] => [...list.map((o) => ({ ...o, weight: o.weight * scale(o.stat) })), ...FLOORS.filter((f) => !list.some((o) => o.stat === f.stat))];
 
 export const pointsOf = (d: Pick<Draft, "build" | "plan">, cls?: ClassInfo) => (d.plan ? distributePoints(d.build.level, cls, d.plan) : d.build.points);
 const topElement = (p: Build["points"]) => (["int", "str", "cha", "agi"] as const).reduce((a, k) => ((p[k] || 0) > (p[a] || 0) ? k : a));
@@ -95,6 +101,7 @@ export function browse(results: SolvedBuild[], d: Pick<Draft, "build" | "kept">)
   return { list, at: list.findIndex((r) => same(r.slots, d.build.slots)) };
 }
 
+const OLD_MOBILE = JSON.stringify([goal("ap", 11), goal("mp", 6), raise("surv", 2), raise("int", 1)]);
 /** A draft read back from the browser: a field from an older version falls back to its default. */
 export function readDraft(raw: string | null, id: string): Draft | null {
   if (!raw) return null;
@@ -104,7 +111,7 @@ export function readDraft(raw: string | null, id: string): Draft | null {
     const d = freshDraft(id);
     const o = p.options;
     // Older versions filled goals in before any class was chosen.
-    if (!p.build.cls && JSON.stringify(p.objectives) === JSON.stringify(preset("mobile", "int"))) p.objectives = [];
+    if (!p.build.cls && JSON.stringify(p.objectives) === OLD_MOBILE) p.objectives = [];
     return {
       ...d, ...p, build: { ...d.build, ...p.build, exo: cleanExo(p.build.exo) },
       kept: (p.kept ?? []).filter((s) => p.build!.slots[s] != null),

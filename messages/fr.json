@@ -7088,7 +7088,7 @@
       "duplicate": "Un même objet est équipé deux fois.",
       "capital": "Tu as dépensé plus de capital que le niveau n'en donne.",
       "petMount": "Un familier et une monture se partagent la même place en jeu : leurs bonus ne se cumulent pas.",
-      "condition": "Un objet a une condition d'équipement que ce build ne remplit pas (PA, PM ou caractéristique).",
+      "condition": "Un objet a une condition d'équipement que ce build ne remplit pas (PA, PM, caractéristique ou nombre de bonus de panoplie).",
       "prysma": "Une seule prysmaradite peut être équipée à la fois."
     },
     "weaponLine": "{ap} PA · portée {min}-{max} · {crit} % critique",
@@ -7430,7 +7430,7 @@
     "solverTitle": "La Forge",
     "solverSeo": "Compose ton build Dofus 3 : pose tes objets, donne tes objectifs et La Forge complète le reste, exos, Dracorunes et passifs compris.",
     "solverIntro": "Pose les objets que tu veux, donne tes objectifs, et La Forge remplit les autres places avec les 10 meilleures propositions. Le cadenas garde un objet pour la recherche suivante. Touche un objet pour le garder, le changer, l'exclure ou choisir son exo, sa rune et sa Dracorune.",
-    "solverSurvNote": "Les runes de transcendance et les Dracorunes suivent les textes du jeu. La limite d'un over vient des calculs de joueurs : elle reste théorique, et La Forge n'annonce ni coût ni chance de réussite. La survie est un indice maison : vie et résistances fixes, divisées par ce qu'il reste après la moyenne des résistances en pourcentage (plafonnées à 50 %). Les conditions liées aux bonus de panoplie ou à l'abonnement ne sont pas contrôlées.",
+    "solverSurvNote": "Les runes de transcendance et les Dracorunes suivent les textes du jeu. La limite d'un over vient des calculs de joueurs : elle reste théorique, et La Forge n'annonce ni coût ni chance de réussite. La survie est un indice maison : vie et résistances fixes, divisées par ce qu'il reste après la moyenne des résistances en pourcentage (plafonnées à 50 %). Les conditions d'équipement sont contrôlées, y compris celles des trophées limités à un seul bonus de panoplie ; seules celles liées à l'abonnement ou à l'alignement ne le sont pas.",
     "solverGoals": "Objectifs",
     "preset": {
       "mobile": "Mobile",

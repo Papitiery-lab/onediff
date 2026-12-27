@@ -23,8 +23,8 @@ const SLOT = {
   "Épée": "weapon", "Marteau": "weapon", "Bâton": "weapon", Dague: "weapon", Baguette: "weapon", Arc: "weapon", Hache: "weapon", Pelle: "weapon", Lance: "weapon", Faux: "weapon",
 };
 
-/** Equip conditions kept: AP, MP and the base characteristics, as a tree [id, op, value] or ["and"|"or", ...]. Others (set bonuses, subscription...) are left out. */
-const KEEP = new Set([12, 8, 45, 13, 36, 22, 9, 10]);
+/** Equip conditions kept: AP, MP, the characteristics and the number of set bonuses (72), as a tree [id, op, value] or ["and"|"or", ...]. Others (subscription, alignment...) are left out. */
+const KEEP = new Set([12, 8, 45, 13, 36, 22, 9, 10, 72]);
 const cond = (n) => {
   if (!n) return null;
   if (n.is_operand) return KEEP.has(n.condition.element.id) ? [n.condition.element.id, n.condition.operator, n.condition.int_value] : null;
