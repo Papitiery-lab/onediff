@@ -7,10 +7,10 @@ import { cn } from "@/lib/utils";
 import { toast } from "@/components/common/toaster";
 import { Sparkline } from "@/components/common/sparkline";
 import { SectionTitle } from "@/components/common/section-title";
-import { Link } from "@/i18n/navigation";
+import { Link, useRouter } from "@/i18n/navigation";
 import { ClassChip, ClassPicker, SegmentedButtons } from "./ui";
 import { className as classLabel, itemName } from "../catalog-lite";
-import { PERCENT_KEYS, SLOT_IDS, STAT_GROUPS, emptyPoints, encodeBuild, itemIcon, newBuild, type Build, type SlotId } from "../model";
+import { PERCENT_KEYS, SLOT_IDS, STAT_GROUPS, emptyPoints, itemIcon, newBuild, type Build, type SlotId } from "../model";
 import { solve, type Objective, type PointsPlan, type SolvedBuild } from "../solver";
 import { newId, useBuilds } from "./my-data";
 import { useCatalog } from "./use-catalog";
@@ -49,6 +49,8 @@ export function SolverUi() {
   const lang = useLocale() as Lang;
   const cat = useCatalog();
   const [, updateBuilds] = useBuilds();
+  const router = useRouter();
+  const [savedIds, setSavedIds] = useState<Record<string, string>>({});
   const [cfg, setCfg] = useState<Config>(DEFAULT);
   const [ready, setReady] = useState(false);
   const [classOpen, setClassOpen] = useState(false);
@@ -108,6 +110,18 @@ export function SolverUi() {
   if (!cat) return <p className="animate-pulse text-muted-foreground">{t("loading")}</p>;
   const sel = results?.[which];
   const asBuild = (b: SolvedBuild): Build => ({ ...newBuild(newId()), name: t("solverBuildName"), cls: cfg.cls, level: cfg.level, roll: cfg.roll, scrolls: cfg.scrolls, slots: b.slots, points: emptyPoints(), source: "editor" });
+  const slotsKey = (b: SolvedBuild) => JSON.stringify(b.slots);
+  /** Saves the chosen result to "Mes builds" once (a second tap reuses it) and returns its id. */
+  const saveSel = (): string => {
+    if (!sel) return "";
+    const k = slotsKey(sel);
+    if (savedIds[k]) return savedIds[k];
+    const b = { ...asBuild(sel), at: new Date().toISOString() };
+    b.name = `${b.name} · ${which + 1}`;
+    updateBuilds((cur) => [b, ...cur].slice(0, 60));
+    setSavedIds((m) => ({ ...m, [k]: b.id }));
+    return b.id;
+  };
   const statLabel = (k: string) => t(`stat.${k}` as "stat.ap");
   const pct = (done: number, of: number) => Math.round((done / of) * 100);
 
@@ -303,12 +317,18 @@ export function SolverUi() {
             ))}
           </div>
           <div className="flex flex-wrap gap-2">
-            <Link href={`/dofus/constructeur?partage=${encodeBuild(asBuild(sel))}`} className="btn-press inline-flex h-11 items-center bg-brand px-5 font-bold text-on-brand">
+            <button type="button" onClick={() => { const id = saveSel(); router.push(`/dofus/constructeur?b=${id}`); }} className="btn-press inline-flex h-11 items-center bg-brand px-5 font-bold text-on-brand">
               {t("openInBuilder")}
-            </Link>
-            <button type="button" onClick={() => { const b = asBuild(sel); updateBuilds((cur) => [{ ...b, at: new Date().toISOString() }, ...cur].slice(0, 60)); toast(t("saved")); }} className="h-11 rounded-lg border border-border px-4 text-sm font-semibold hover:bg-muted">
-              {t("save")}
             </button>
+            {savedIds[slotsKey(sel)] ? (
+              <Link href="/dofus/builds" className="inline-flex h-11 items-center rounded-lg border border-emerald-500/50 px-4 text-sm font-semibold text-emerald-500 hover:bg-muted">
+                {t("savedInBuilds")}
+              </Link>
+            ) : (
+              <button type="button" onClick={() => { saveSel(); toast(t("savedInBuildsToast")); }} className="h-11 rounded-lg border border-border px-4 text-sm font-semibold hover:bg-muted">
+                {t("save")}
+              </button>
+            )}
             <button type="button" onClick={run} className="h-11 rounded-lg border border-border px-4 text-sm hover:bg-muted">
               {t("rerun")}
             </button>
