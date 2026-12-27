@@ -6942,7 +6942,7 @@
   },
   "WowPatches": {
     "devNote": "Developers' note:",
-    "notTranslated": "",
+    "notTranslated": "Part of this day is not translated by Blizzard yet: those lines stay in English.",
     "title": "WoW patches",
     "titleForever": "WoW Forever patches",
     "intro": "Blizzard's official notes, sorted by class and specialization: what is buffed, nerfed or fixed. The wording of each change is Blizzard's own; the ▲ ▼ ● ✓ sorting is done by 1DIFF and can be checked in the official notes.",
