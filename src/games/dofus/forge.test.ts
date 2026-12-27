@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import itemsJson from "./data/items.json";
 import passivesJson from "./data/passives.json";
 import setsJson from "./data/sets.json";
-import { browse, freshDraft, place, planOf, preset, readDraft, remove, toggleKeep, weighed, wear, type Draft } from "./forge";
+import { browse, freshDraft, place, planOf, preset, raise, readDraft, remove, toggleKeep, weighed, wear, withClass, withElement, type Draft } from "./forge";
 import { computeBuild, newBuild, STAT_KEYS, type Item, type ItemSet } from "./model";
 import { PASSIVE_RULES, passivesFor } from "./passives";
 import { distributePoints, type SolvedBuild } from "./solver";
@@ -90,5 +90,27 @@ describe("passives", () => {
     const b = { ...newBuild("a"), slots: { d1: 694, d2: 7754 } };
     const [off, on] = [b, { ...b, passives: { ...passives, 739: 5 } }].map((x) => computeBuild(x, byId, setsById).stats);
     expect([on.ap - off.ap, on.finalDmg - off.finalDmg]).toEqual([1, 8]);
+  });
+});
+
+describe("the steps", () => {
+  it("fills nothing in before a class, then a first style, and leaves the player's own goals alone", () => {
+    const d = freshDraft("a");
+    expect(d.objectives).toEqual([]);
+    expect(withClass(d, "iop").objectives).toEqual(preset("mobile", "int"));
+    const own = { ...d, objectives: preset("tank", "int") };
+    expect(withClass(own, "iop").objectives).toBe(own.objectives);
+  });
+  it("another element takes the points and the goals with it", () => {
+    const d = withElement({ ...freshDraft("a"), objectives: preset("element", "int") }, "agi");
+    expect(d.plan).toEqual({ element: "agi", vit: 100 });
+    expect(d.objectives).toEqual(preset("element", "agi"));
+    const both = withElement({ ...freshDraft("a"), objectives: [raise("int", 2), raise("agi", 1)] }, "agi");
+    expect(both.objectives.map((o) => o.stat)).toEqual(["agi"]);
+  });
+  it("forgets the goals an older version filled in without a class", () => {
+    const old = { ...freshDraft("a"), objectives: preset("mobile", "int") };
+    expect(readDraft(JSON.stringify(old), "b")!.objectives).toEqual([]);
+    expect(readDraft(JSON.stringify(withClass(old, "iop")), "b")!.objectives).toHaveLength(4);
   });
 });

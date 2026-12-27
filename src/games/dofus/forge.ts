@@ -34,7 +34,21 @@ export function preset(id: (typeof PRESETS)[number], el: PointsPlan["element"]):
   return [goal("ap", 11), goal("mp", 5), raise(el, 2), raise(EL_DMG[el], 3), raise("surv", 1)];
 }
 export const DEFAULT_OPTIONS: Options = { mage: FULL_MAGE, passives: { dofus: true, legendary: false, stacks: {} } };
-export const freshDraft = (id: string): Draft => ({ build: { ...newBuild(id), name: "" }, kept: [], plan: { element: "int", vit: 100 }, objectives: preset("mobile", "int"), options: DEFAULT_OPTIONS, banned: [], effort: "normal" });
+export const freshDraft = (id: string): Draft => ({ build: { ...newBuild(id), name: "" }, kept: [], plan: { element: "int", vit: 100 }, objectives: [], options: DEFAULT_OPTIONS, banned: [], effort: "normal" });
+
+/** The class is chosen: a first style is filled in when the player has not set any goal yet. Nothing is before. */
+export function withClass(d: Draft, cls: string): Draft {
+  return { ...d, build: { ...d.build, cls }, objectives: cls && !d.objectives.length ? preset("mobile", elementOf(d)) : d.objectives };
+}
+/** The element the points go to: the one chosen, or the highest typed by hand. */
+export const elementOf = (d: Pick<Draft, "build" | "plan">): PointsPlan["element"] => d.plan?.element ?? topElement(d.build.points);
+/** Another element: the points and the goals that named the old one follow. */
+export function withElement(d: Draft, element: PointsPlan["element"]): Draft {
+  const from = elementOf(d);
+  const turn: Record<string, string> = { [from]: element, [EL_DMG[from]]: EL_DMG[element] };
+  const objectives = d.objectives.map((o) => ({ ...o, stat: turn[o.stat] ?? o.stat })).filter((o, i, all) => all.findIndex((x) => x.stat === o.stat) === i);
+  return { ...d, plan: { element, vit: d.plan?.vit ?? (d.build.points.vit || 0) }, objectives };
+}
 
 /** One point of a stat against another: without it, "+1 AP" would weigh as much as "+1 Vitality". */
 const ID_OF = Object.fromEntries(Object.entries(STAT_BY_ID).map(([id, k]) => [k, Number(id)]));
@@ -42,9 +56,10 @@ const scale = (stat: string) => (stat === "surv" ? 0.2 : stat === "finalDmg" ? 1
 export const weighed = (list: Objective[]): Objective[] => list.map((o) => ({ ...o, weight: o.weight * scale(o.stat) }));
 
 export const pointsOf = (d: Pick<Draft, "build" | "plan">, cls?: ClassInfo) => (d.plan ? distributePoints(d.build.level, cls, d.plan) : d.build.points);
+const topElement = (p: Build["points"]) => (["int", "str", "cha", "agi"] as const).reduce((a, k) => ((p[k] || 0) > (p[a] || 0) ? k : a));
 /** The plan that gives exactly the points of a saved build, or null: they were typed by hand. */
 export function planOf(b: Build, cls?: ClassInfo): PointsPlan | null {
-  const element = (["int", "str", "cha", "agi"] as const).reduce((a, k) => ((b.points[k] || 0) > (b.points[a] || 0) ? k : a));
+  const element = topElement(b.points);
   const plan = { element, vit: b.points.vit || 0 };
   const p = distributePoints(b.level, cls, plan);
   return (Object.keys(p) as (keyof typeof p)[]).every((k) => p[k] === (b.points[k] || 0)) ? plan : null;
@@ -89,6 +104,8 @@ export function readDraft(raw: string | null, id: string): Draft | null {
     if (!p.build || typeof p.build.slots !== "object") return null;
     const d = freshDraft(id);
     const o = p.options;
+    // Older versions filled goals in before any class was chosen.
+    if (!p.build.cls && JSON.stringify(p.objectives) === JSON.stringify(preset("mobile", "int"))) p.objectives = [];
     return {
       ...d, ...p, build: { ...d.build, ...p.build, exo: cleanExo(p.build.exo) },
       kept: (p.kept ?? []).filter((s) => p.build!.slots[s] != null),

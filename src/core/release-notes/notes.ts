@@ -20,6 +20,22 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 export const NOTES: ReleaseNote[] = [
   {
     date: "2026-12-27",
+    title: b("Dofus : La Forge te guide pas à pas", "Dofus: The Forge guides you step by step"),
+    summary: b("Ta classe, ta façon de jouer, un bouton : ton build arrive avec le nom de chaque objet.", "Your class, the way you play, one button: your build comes with the name of every item."),
+    groups: [
+      {
+        title: b("Dofus", "Dofus"),
+        items: [
+          b("Choisis ton personnage parmi les 20 classes, puis un style et un élément : La Forge fixe les objectifs pour toi.", "Pick your character among the 20 classes, then a style and an element: The Forge sets the goals for you."),
+          b("Tu as déjà des objets ? Pose-les, le reste du build se construit autour.", "Already have items? Place them, and the rest of the build is made around them."),
+          b("Le résultat se lit d'un coup d'œil : les 16 objets avec leur nom, leur exo et leur Dracorune, et tous tes objectifs.", "The result reads at a glance: the 16 items with their name, exo and dracorune, and all your goals."),
+          b("Sur téléphone, une étape à la fois, et plus rien ne cache la page.", "On a phone, one step at a time, and nothing covers the page any more."),
+        ],
+      },
+    ],
+  },
+  {
+    date: "2026-12-27",
     title: b("Dofus : ton stuff au Poutch en un geste", "Dofus: your gear at the Poutch in one move"),
     summary: b("Colle ta liste d'objets ou choisis un stuff prêt à jouer, et frappe tout de suite.", "Paste your list of items or pick a ready-made gear, and start hitting right away."),
     groups: [

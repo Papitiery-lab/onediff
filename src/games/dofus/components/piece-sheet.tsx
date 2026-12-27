@@ -14,7 +14,7 @@ import { useMageNames } from "./mage-names";
 import { EffectList, StatIcon } from "./stat-icon";
 
 const SELECT = "h-11 w-full rounded-lg border border-border bg-card px-3 text-sm";
-const ACTION = "flex h-11 items-center justify-center gap-1.5 rounded-lg border border-border text-sm font-semibold hover:border-brand/60";
+const ACTION = "flex h-11 items-center justify-center gap-1.5 rounded-lg border border-border text-sm font-semibold hover:border-info/60";
 
 /** One worn piece, over the page: keep it or not, and what magecraft does to it. */
 export function PieceSheet({ item, slot, build, kept, cat, onKeep, onExo, onRune, onDraco, onSwap, onRemove, onBan, onClose }: {
