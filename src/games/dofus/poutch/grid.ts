@@ -1,10 +1,18 @@
-/** Placement grid for the Poutch: a diamond of square cells, distance = |dx| + |dy| as in the game. Our own code. */
+/**
+ * Placement grid of the Poutch: staggered rows of diamond cells, as on a fight map. A cell is (x, y) with distance = |dx| + |dy|,
+ * as in the game. Our own code; the line of sight has not been checked in the game.
+ */
 export type Cell = { x: number; y: number };
-export const SIZE = 12;
+/** The field: COLS cells a row, ROWS half-shifted rows. Tall rather than wide, so a cell stays easy to tap on a phone. */
+export const COLS = 8;
+export const ROWS = 25;
 
 export const key = (c: Cell) => `${c.x},${c.y}`;
 export const same = (a: Cell, b: Cell) => a.x === b.x && a.y === b.y;
-export const inside = (c: Cell, size = SIZE) => c.x >= 0 && c.y >= 0 && c.x < size && c.y < size;
+export const at = (col: number, row: number): Cell => ({ x: (row + 2 * col + (row % 2)) / 2, y: (row - 2 * col - (row % 2)) / 2 });
+export const FIELD: Cell[] = Array.from({ length: ROWS * COLS }, (_, i) => at(i % COLS, Math.floor(i / COLS)));
+const ON = new Set(FIELD.map(key));
+export const inside = (c: Cell) => ON.has(key(c));
 export const dist = (a: Cell, b: Cell) => Math.abs(a.x - b.x) + Math.abs(a.y - b.y);
 export const aligned = (a: Cell, b: Cell) => a.x === b.x || a.y === b.y;
 
@@ -24,7 +32,7 @@ export function sees(a: Cell, b: Cell, obstacles: ReadonlySet<string>): boolean 
   return between(a, b).every((c) => !obstacles.has(key(c)));
 }
 
-export type Reach = "ok" | "range" | "line" | "sight" | "occupied";
+export type Reach = "ok" | "range" | "line" | "sight";
 export type RangeRule = { min: number; max: number; line?: boolean; sight?: boolean };
 
 /** Whether a spell with this range can target `to` from `from`. */
@@ -36,7 +44,50 @@ export function reach(rule: RangeRule, from: Cell, to: Cell, obstacles: Readonly
   return "ok";
 }
 
-/** Isometric position of a cell centre for an SVG of cell width w. */
-export function iso(c: Cell, w: number) {
-  return { x: ((c.x - c.y) * w) / 2, y: ((c.x + c.y) * w) / 4 };
+/** Steps needed to walk from one cell to another around what blocks the way, or null when out of reach. */
+export function walk(from: Cell, to: Cell, blocked: ReadonlySet<string>, max: number): number | null {
+  let edge = [from];
+  const seen = new Set([key(from)]);
+  for (let n = 0; n <= max; n++) {
+    const next: Cell[] = [];
+    for (const c of edge) {
+      if (same(c, to)) return n;
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const d = { x: c.x + dx, y: c.y + dy };
+        if (seen.has(key(d)) || blocked.has(key(d)) || !inside(d)) continue;
+        seen.add(key(d));
+        next.push(d);
+      }
+    }
+    edge = next;
+  }
+  return null;
 }
+
+/** Letters of the zone shapes we know how to draw. */
+const DRAWN = "PCXG+LTOQ";
+export const zoneKnown = (shape: number) => DRAWN.includes(String.fromCharCode(shape));
+
+/** Is `cell` in the zone of a spell cast from `from` on `aim`? A shape we cannot draw counts as its aimed cell alone. */
+export function inZone(shape: number, p1: number, p2: number, from: Cell, aim: Cell, cell: Cell): boolean {
+  if (same(cell, aim)) return String.fromCharCode(shape) !== "O" || p1 === 0;
+  const dx = cell.x - aim.x;
+  const dy = cell.y - aim.y;
+  const d = Math.abs(dx) + Math.abs(dy);
+  const east = Math.abs(aim.x - from.x) >= Math.abs(aim.y - from.y);
+  const ahead = east ? dx * Math.sign(aim.x - from.x) : dy * Math.sign(aim.y - from.y);
+  switch (String.fromCharCode(shape)) {
+    case "C": return d <= p1 && d >= p2;
+    case "O": return d === p1;
+    case "X":
+    case "Q": return (dx === 0 || dy === 0) && d <= p1 && d >= p2;
+    case "G": return Math.max(Math.abs(dx), Math.abs(dy)) <= p1;
+    case "+": return Math.abs(dx) === Math.abs(dy) && Math.abs(dx) <= p1;
+    case "L": return (east ? dy === 0 : dx === 0) && ahead > 0 && ahead <= p1;
+    case "T": return (east ? dx === 0 : dy === 0) && d <= p1;
+    default: return false;
+  }
+}
+
+/** Isometric position of a cell centre, for a cell of width w. */
+export const iso = (c: Cell, w: number) => ({ x: ((c.x - c.y) * w) / 2, y: ((c.x + c.y) * w) / 4 });

@@ -36,6 +36,25 @@ export const NOTES: ReleaseNote[] = [
   },
   {
     date: "2026-12-27",
+    title: b("Dofus : le Poutch accueille les 20 classes", "Dofus: the training dummy welcomes all 20 classes"),
+    summary: b(
+      "Ton personnage entre sur la grille avec son équipement, lance ses sorts et voit ses dégâts sur la cible (chiffres provisoires).",
+      "Your character steps on the board in its gear, casts its spells and sees the damage on the target (provisional numbers).",
+    ),
+    groups: [
+      {
+        title: b("Dofus", "Dofus"),
+        items: [
+          b("Les sorts de chaque classe avec leur icône, les sorts communs et les bonus de Puissance, de Portée ou de Dommages.", "Each class's spells with their icon, the common spells, and Power, Range or Damage bonuses."),
+          b("Portée, ligne de vue, zones, limites de lancer et tours de relance.", "Range, line of sight, areas, cast limits and cooldowns."),
+          b("Rejoue le même tour avec un autre build pour comparer deux équipements.", "Play the same turn again with another build to compare two gear sets."),
+          b("Un bouton « Tester au Poutch » sur ta fiche personnage.", "A \"Test on the dummy\" button on your character sheet."),
+        ],
+      },
+    ],
+  },
+  {
+    date: "2026-12-27",
     title: b("Dofus : ta fiche personnage, avec ton équipement sur lui", "Dofus: your character sheet, wearing your gear"),
     summary: b(
       "Le constructeur montre ton personnage en grand, aux couleurs de ta classe, avec les objets de ton build.",

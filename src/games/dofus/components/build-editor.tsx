@@ -2,11 +2,11 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { ChevronDown, Mars, Search, Venus, X } from "lucide-react";
+import { ChevronDown, Mars, Search, Swords, Venus, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { toast } from "@/components/common/toaster";
 import { CopyButton } from "@/components/common/copy-button";
-import { Link } from "@/i18n/navigation";
+import { Link, useRouter } from "@/i18n/navigation";
 import { SectionTitle } from "@/components/common/section-title";
 import { CharacterStage, SheetPassives, SheetStats, SheetTotals } from "./character-sheet";
 import { ClassPicker, SegmentedButtons } from "./ui";
@@ -30,6 +30,7 @@ export function BuildEditor() {
   const t = useTranslations("Dofus");
   const lang = useLocale() as Lang;
   const cat = useCatalog();
+  const router = useRouter();
   const [saved, updateSaved, ready] = useBuilds();
   const [build, setBuild] = useState<Build>(() => newBuild("pending"));
   const [open, setOpen] = useState<SlotId | null>(null);
@@ -103,6 +104,7 @@ export function BuildEditor() {
     setBuild(next);
     updateSaved((cur) => [next, ...cur.filter((x) => x.id !== id)].slice(0, 60));
     toast(t("saved"));
+    return next;
   };
   const fresh = () => {
     setBuild({ ...newBuild(newId()) });
@@ -224,6 +226,9 @@ export function BuildEditor() {
             {t("save")}
           </button>
           <CopyButton text={shareUrl()} label={t("share")} done={t("shareDone")} className="h-10 px-3 text-sm" />
+          <button type="button" onClick={() => router.push(`/dofus/poutch?b=${save().id}`)} className="flex h-10 items-center gap-2 rounded-lg border border-brand px-3 text-sm font-semibold hover:bg-brand/10">
+            <Swords className="size-4" aria-hidden /> {t("poutchTest")}
+          </button>
           <button type="button" onClick={fresh} className="h-10 rounded-lg border border-border px-3 text-sm hover:bg-muted">
             {t("newBuild")}
           </button>
