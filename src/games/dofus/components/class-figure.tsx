@@ -34,14 +34,33 @@ function Eye({ x, look }: { x: number; look: number }) {
 
 type FigureProps = { cls: string; sex: "m" | "f"; icons: Partial<Record<SlotId, string>>; label: string; className?: string };
 
+type Place = [x: number, y: number, size: number, mirror?: boolean];
+/** Where worn items sit on Ankama's picture. Every picture has its own pose, so each one needs its own points; without them the picture stays bare. */
+const ON_ART: Record<string, Partial<Record<SlotId, Place>>> = {
+  "sacrieur-m": { cloak: [98, 172, 128], boots: [98, 336, 66], belt: [104, 186, 62], amulet: [104, 128, 30], hat: [96, 38, 84], shield: [146, 214, 66], weapon: [36, 196, 100, true], pet: [172, 338, 58], mount: [172, 332, 72] },
+  "sacrieur-f": { cloak: [84, 176, 122], boots: [82, 338, 64], belt: [76, 190, 60], amulet: [74, 126, 28], hat: [74, 42, 84], shield: [120, 226, 64], weapon: [14, 204, 98, true], pet: [156, 340, 58], mount: [156, 334, 72] },
+};
+const OVER: SlotId[] = ["boots", "belt", "amulet", "hat", "shield", "weapon", "pet", "mount"];
+
 /** The character of a class: Ankama's picture when we may show one, else (switch off, class without one, picture that fails) our own drawing. */
 export function ClassFigure(props: FigureProps) {
   const art = officialArt(props.cls, props.sex);
   const [failed, setFailed] = useState("");
   if (!art || failed === art.src) return <DrawnFigure {...props} />;
+  const at = ON_ART[`${props.cls}-${props.sex}`] ?? {};
+  const item = (slot: SlotId) => {
+    const [place, src] = [at[slot], props.icons[slot]];
+    if (!place || !src) return null;
+    const [x, y, size, mirror] = place;
+    return <image key={slot + src} href={src} x={-size / 2} y={-size / 2} width={size} height={size} transform={`translate(${x} ${y})${mirror ? " scale(-1 1)" : ""}`} />;
+  };
   return (
-    <svg viewBox={art.viewBox} role="img" aria-label={props.label} className={props.className}>
-      <image key={art.src} href={art.src} width={art.width} height={art.height} onError={() => setFailed(art.src)} />
+    <svg viewBox={`-42 -14 256 ${art.height + 14}`} role="img" aria-label={props.label} className={props.className}>
+      {item("cloak")}
+      <svg width={art.width / 2} height={art.height} viewBox={art.viewBox}>
+        <image key={art.src} href={art.src} width={art.width} height={art.height} onError={() => setFailed(art.src)} />
+      </svg>
+      {OVER.map(item)}
     </svg>
   );
 }
