@@ -7412,7 +7412,8 @@
     "runeOrExo": "An item with an exo cannot take a transcendence rune.",
     "overTo": "Up to {line}",
     "forgeAdd": "Place an item: cloak, Dofus, set…",
-    "forgeState": "{kept, plural, =0 {Nothing kept} one {# item kept} other {# items kept}}, {left, plural, one {# place} other {# places}} for The Forge",
+    "forgeState": "{kept, plural, =0 {No item kept: running again can change everything.} one {# item kept: running again changes the other {left}.} other {# items kept: running again changes {left, plural, one {the last one} other {the other #}}.}}",
+    "forgeStateFirst": "{kept, plural, =0 {No item kept: The Forge picks everything.} one {# item kept: The Forge picks the other {left}.} other {# items kept: The Forge picks {left, plural, one {the last one} other {the other #}}.}}",
     "keepNone": "Release all",
     "keepAll": "Keep all",
     "propAt": "Proposal {n} of {of}",
@@ -7434,8 +7435,7 @@
     "preset": {
       "mobile": "Mobile",
       "tank": "Tank",
-      "damage": "Damage",
-      "element": "{el} damage"
+      "damage": "Damage"
     },
     "goalMode": "Goal type",
     "goalAtLeast": "At least",

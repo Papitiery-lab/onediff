@@ -55,7 +55,7 @@ describe("browsing proposals", () => {
 
 describe("goals and points", () => {
   it("weighs a point of each stat by what it is worth", () => {
-    const [agi, air, vit] = weighed([...preset("element", "agi").slice(2, 4), { ...preset("tank", "agi")[2], stat: "vit" }]).map((o) => o.weight);
+    const [agi, air, vit] = weighed([...preset("damage", "agi").slice(2, 4), { ...preset("tank", "agi")[2], stat: "vit" }]).map((o) => o.weight);
     expect([agi, air]).toEqual([2, 15]);
     expect(vit).toBeCloseTo(0.6);
   });
@@ -102,9 +102,9 @@ describe("the steps", () => {
     expect(withClass(own, "iop").objectives).toBe(own.objectives);
   });
   it("another element takes the points and the goals with it", () => {
-    const d = withElement({ ...freshDraft("a"), objectives: preset("element", "int") }, "agi");
+    const d = withElement({ ...freshDraft("a"), objectives: preset("damage", "int") }, "agi");
     expect(d.plan).toEqual({ element: "agi", vit: 100 });
-    expect(d.objectives).toEqual(preset("element", "agi"));
+    expect(d.objectives).toEqual(preset("damage", "agi"));
     const both = withElement({ ...freshDraft("a"), objectives: [raise("int", 2), raise("agi", 1)] }, "agi");
     expect(both.objectives.map((o) => o.stat)).toEqual(["agi"]);
   });

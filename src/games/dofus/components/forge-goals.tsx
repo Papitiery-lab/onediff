@@ -85,7 +85,7 @@ export function ForgeStyle({ draft, onChange }: { draft: Draft; onChange: (d: Dr
       <div role="group" aria-label={t("forgeStyle")}>
         <p className="mb-1.5 text-sm text-muted-foreground">{t("forgeStyle")}</p>
         <div className="flex flex-wrap gap-1.5">
-          {PRESETS.map((p) => <button key={p} type="button" aria-pressed={is(p)} onClick={() => onChange({ ...draft, objectives: preset(p, el) })} className={pill(is(p))}>{p === "element" ? t("preset.element", { el: t(EL_NAME[el]) }) : t(`preset.${p}` as "preset.mobile")}</button>)}
+          {PRESETS.map((p) => <button key={p} type="button" aria-pressed={is(p)} onClick={() => onChange({ ...draft, objectives: preset(p, el) })} className={pill(is(p))}>{t(`preset.${p}` as "preset.mobile")}</button>)}
         </div>
       </div>
       <div role="group" aria-label={t("pointsElement")}>

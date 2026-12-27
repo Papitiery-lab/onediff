@@ -7412,7 +7412,8 @@
     "runeOrExo": "Un objet avec un exo ne peut pas recevoir de rune de transcendance.",
     "overTo": "Jusqu'à {line}",
     "forgeAdd": "Poser un objet : cape, Dofus, panoplie…",
-    "forgeState": "{kept, plural, =0 {Rien de gardé} one {# objet gardé} other {# objets gardés}}, {left, plural, one {# place} other {# places}} pour La Forge",
+    "forgeState": "{kept, plural, =0 {Aucun objet gardé : Relancer peut tout changer.} one {# objet gardé : Relancer change les {left} autres.} other {# objets gardés : Relancer change {left, plural, one {le dernier} other {les # autres}}.}}",
+    "forgeStateFirst": "{kept, plural, =0 {Aucun objet gardé : La Forge choisit tout.} one {# objet gardé : La Forge choisit les {left} autres.} other {# objets gardés : La Forge choisit {left, plural, one {le dernier} other {les # autres}}.}}",
     "keepNone": "Tout libérer",
     "keepAll": "Tout garder",
     "propAt": "Proposition {n} sur {of}",
@@ -7434,8 +7435,7 @@
     "preset": {
       "mobile": "Mobile",
       "tank": "Tank",
-      "damage": "Dégâts",
-      "element": "Dégâts {el}"
+      "damage": "Dégâts"
     },
     "goalMode": "Type d'objectif",
     "goalAtLeast": "Au moins",

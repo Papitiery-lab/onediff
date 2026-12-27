@@ -256,7 +256,7 @@ export function ForgeUi() {
   const stepOn = { who: 1, how: draft.kept.length ? 3 : 2, result: 3 }[view];
   const keepLine = (
     <div className="flex flex-wrap items-center gap-x-3 text-sm text-muted-foreground">
-      <p className="mr-auto">{full ? t("lockAll") : t("forgeState", { kept: draft.kept.length, left: PLACES - draft.kept.length })}</p>
+      <p className="mr-auto">{full ? t("lockAll") : t(at >= 0 ? "forgeState" : "forgeStateFirst", { kept: draft.kept.length, left: PLACES - draft.kept.length })}</p>
       {draft.kept.length > 0 && <button type="button" onClick={() => patch({ kept: [] })} className="min-h-9 underline underline-offset-2">{t("keepNone")}</button>}
       {worn > draft.kept.length && <button type="button" onClick={() => patch({ kept: SLOT_IDS.filter((s) => build.slots[s] != null) })} className="min-h-9 underline underline-offset-2">{t("keepAll")}</button>}
     </div>
@@ -311,14 +311,13 @@ export function ForgeUi() {
           </div>
         </section>
 
-        <div className={cn("space-y-3 lg:block", view !== "how" && "hidden")}>
+        <div className={cn("space-y-2.5 lg:block lg:space-y-3", view !== "how" && "hidden")}>
           <h2 className="text-xl font-bold lg:text-lg">{t("forgeHow")}</h2>
           <ForgeStyle draft={draft} onChange={setDraft} />
           <Fold title={t("forgeRefine")} hint={goalsText || undefined}>
             <ForgeGoals draft={draft} cls={cls} stats={result.stats} points={build.points} capital={result.capital} onChange={patch} />
           </Fold>
-          <p className="pt-1 text-sm text-muted-foreground lg:hidden">{t("forgeStep", { n: 3 })}, {t("forgeOptional")}</p>
-          <Fold title={t("forgeHave")} hint={draft.kept.length ? String(draft.kept.length) : undefined}>
+          <Fold title={t("forgeHave")} hint={draft.kept.length ? String(draft.kept.length) : t("forgeOptional")}>
             <p className="px-1 text-sm text-muted-foreground">{t("forgeHaveHint")}</p>
             {adder}
             {draft.kept.length > 0 && (

@@ -25,13 +25,12 @@ export const STAT_CHOICES = ["surv", ...STAT_GROUPS.flatMap((g) => g.keys)];
 export const goal = (stat: string, value: number, strict = true): Objective => ({ stat, mode: "atLeast", value, weight: 1, strict });
 export const raise = (stat: string, weight: number): Objective => ({ stat, mode: "maximize", value: 0, weight, strict: false });
 const EL_DMG = { str: "dmgEarth", int: "dmgFire", cha: "dmgWater", agi: "dmgAir" } as const;
-export const PRESETS = ["mobile", "tank", "damage", "element"] as const;
+export const PRESETS = ["mobile", "tank", "damage"] as const;
 /** Starting points for the usual PvP goals: a player edits them. */
 export function preset(id: (typeof PRESETS)[number], el: PointsPlan["element"]): Objective[] {
   if (id === "mobile") return [goal("ap", 11), goal("mp", 6), raise("surv", 2), raise(el, 1)];
   if (id === "tank") return [goal("ap", 10), goal("mp", 5), raise("surv", 3)];
-  if (id === "damage") return [goal("ap", 11), goal("mp", 5), raise("power", 3), raise("dmg", 3), raise("crit", 1)];
-  return [goal("ap", 11), goal("mp", 5), raise(el, 2), raise(EL_DMG[el], 3), raise("surv", 1)];
+  return [goal("ap", 11), goal("mp", 5), raise(el, 2), raise(EL_DMG[el], 3), raise("power", 2), raise("dmg", 3), raise("crit", 1)];
 }
 export const DEFAULT_OPTIONS: Options = { mage: FULL_MAGE, passives: { dofus: true, legendary: false, stacks: {} } };
 export const freshDraft = (id: string): Draft => ({ build: { ...newBuild(id), name: "" }, kept: [], plan: { element: "int", vit: 100 }, objectives: [], options: DEFAULT_OPTIONS, banned: [], effort: "normal" });
