@@ -3,6 +3,8 @@
  * kind "mine" for the player's own accounts, "favorite" for players they follow, and the
  * platform each own account comes from (see src/core/account/platforms.ts).
  */
+import { NEUTRALIZE_EMAIL_NAMES } from "@/core/account/public-name";
+
 export const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS users (
     id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -425,4 +427,6 @@ export const SCHEMA = [
     as_of timestamptz NOT NULL,
     counts jsonb NOT NULL
   )`,
+  // Older accounts named after their e-mail address get the neutral public name (idempotent, matches without case).
+  NEUTRALIZE_EMAIL_NAMES,
 ];
