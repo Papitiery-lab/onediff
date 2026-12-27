@@ -1,3 +1,5 @@
+import type { Hit } from "../spell-damage";
+
 /**
  * Damage module of the Poutch. Kept apart on purpose: the formula below is PROVISIONAL
  * (working hypothesis, not yet checked against real Dofus 3 hits) and every number shown
@@ -6,20 +8,46 @@
 export const PROVISIONAL = true;
 
 export type Element = "neutral" | "earth" | "fire" | "water" | "air";
-export type Attacker = { power: number; damage: number; elementDamage: number; spellDamagePct: number; chars: Record<Element, number> };
-export type Target = { resistPct: Record<Element, number>; resistFlat: Record<Element, number> };
+export type PerElement = Record<Element, number>;
+export type Attacker = {
+  chars: PerElement;
+  power: number;
+  damage: number;
+  elementDamage: PerElement;
+  critDamage: number;
+  /** % bonuses: on spells, and by distance to the target. */
+  spellPct: number;
+  meleePct: number;
+  rangedPct: number;
+};
+export type Target = { resistPct: PerElement; resistFlat: PerElement };
 export type Range3 = { min: number; avg: number; max: number };
 
-/** base × (100 + characteristic + power) / 100, + flat damage, then target resistances. */
-export function hit(base: number, el: Element, a: Attacker, t: Target): number {
-  const raw = (base * (100 + a.chars[el] + a.power)) / 100 + a.damage + a.elementDamage;
-  const boosted = raw * (1 + a.spellDamagePct / 100);
-  const reduced = boosted * (1 - Math.min(t.resistPct[el], 50) / 100) - t.resistFlat[el];
-  return Math.max(0, Math.floor(reduced));
+const FOUR: Element[] = ["earth", "fire", "water", "air"];
+/** The element a "best element" spell uses: the highest characteristic (earth, fire, water, air on a tie). */
+export const bestElement = (chars: PerElement): Element => FOUR.reduce((b, e) => (chars[e] > chars[b] ? e : b), "earth" as Element);
+export const worstElement = (chars: PerElement): Element => FOUR.reduce((b, e) => (chars[e] < chars[b] ? e : b), "earth" as Element);
+const NAME: Record<Hit["el"], Element | "best" | "worst"> = { w: "water", e: "earth", a: "air", f: "fire", n: "neutral", b: "best", z: "worst" };
+export const elementOf = (el: Hit["el"], chars: PerElement): Element => {
+  const e = NAME[el];
+  return e === "best" ? bestElement(chars) : e === "worst" ? worstElement(chars) : e;
+};
+
+/** base × (100 + characteristic + power) / 100, + flat damage, × % bonuses, then target resistances. */
+export function hit(base: number, el: Element, a: Attacker, t: Target, o: { melee?: boolean; crit?: boolean } = {}): number {
+  const raw = (base * (100 + a.chars[el] + a.power)) / 100 + a.damage + a.elementDamage[el] + (o.crit ? a.critDamage : 0);
+  const boosted = raw * (1 + a.spellPct / 100) * (1 + (o.melee ? a.meleePct : a.rangedPct) / 100);
+  return Math.max(0, Math.floor(boosted * (1 - Math.min(t.resistPct[el], 50) / 100) - t.resistFlat[el]));
 }
 
-export function hitRange(min: number, max: number, el: Element, a: Attacker, t: Target): Range3 {
-  const lo = hit(min, el, a, t);
-  const hi = hit(max, el, a, t);
-  return { min: lo, max: hi, avg: Math.round((lo + hi) / 2) };
+/** What a spell deals: its lines added up, or for a random spell from the weakest line to the strongest. */
+export function spellHit(hits: Hit[], random: boolean, a: Attacker, t: Target, o: { melee?: boolean; crit?: boolean } = {}): Range3 | null {
+  if (!hits.length) return null;
+  const lines = hits.map((h) => {
+    const el = elementOf(h.el, a.chars);
+    return [hit(h.min, el, a, t, o), hit(h.max, el, a, t, o)];
+  });
+  const min = random ? Math.min(...lines.map((l) => l[0])) : lines.reduce((n, l) => n + l[0], 0);
+  const max = random ? Math.max(...lines.map((l) => l[1])) : lines.reduce((n, l) => n + l[1], 0);
+  return { min, max, avg: Math.round((min + max) / 2) };
 }

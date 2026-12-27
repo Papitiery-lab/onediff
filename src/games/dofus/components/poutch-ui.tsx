@@ -1,230 +1,454 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { useTranslations } from "next-intl";
-import { hitRange, PROVISIONAL, type Attacker, type Element, type Range3, type Target } from "../poutch/damage";
-import { dist, inside, iso, key, reach, same, SIZE, type Cell, type Reach } from "../poutch/grid";
-import { NOT_SIMULATED, SACRIEUR, type PoutchSpell, type SpellId } from "../poutch/sacrieur";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useLocale, useTranslations } from "next-intl";
+import { BrickWall, Move, RotateCcw, Swords } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { SectionTitle } from "@/components/common/section-title";
+import starters from "../data/starters.json";
+import { className as classLabel, type Catalog } from "../catalog-lite";
+import type { GalleryBuild } from "../gallery";
+import { CAPS, computeBuild, itemIcon, SLOT_IDS, type Build, type SlotId } from "../model";
+import { elementOf, spellHit, type Attacker, type Element, type PerElement, type Range3, type Target } from "../poutch/damage";
+import { at, dist, inZone, key, reach, same, walk, zoneKnown, type Cell, type Reach } from "../poutch/grid";
+import { isUsable, limitOf, spellsOf, type Cast, type Limit, type SimSpell } from "../poutch/spells";
+import { range as span, type Buff, type Hit } from "../spell-damage";
+import { useBuilds } from "./my-data";
+import { EL_COLOR, PoutchBoard, type Fx, type Tint } from "./poutch-board";
+import { ClassChip, ClassPicker, SegmentedButtons } from "./ui";
+import { useCatalog } from "./use-catalog";
 
+type Lang = "fr" | "en";
+type Tool = "play" | "dummy" | "wall";
+type Active = { stat: Buff["stat"]; value: number; turns: number; spell: number };
+/** One line of the journal. `bonus` = the bonuses active at that moment, to play the same hit again with another build. */
+type Line = Cast & { n: number; range: Range3 | null; crit: Range3 | null; edge: boolean; melee: boolean; bonus: Active[]; note?: Reach | Limit | "missed" };
+type Sheet = { atk: Attacker; ap: number; mp: number; range: number; crit: number };
+
+const OFFICIAL = starters as unknown as GalleryBuild[];
 const ELS: Element[] = ["neutral", "earth", "fire", "water", "air"];
-const FIELD = "h-10 w-full rounded-lg border border-border bg-background px-2 text-sm";
-const W = 44; // cell width in the SVG
-const zero = (): Record<Element, number> => ({ neutral: 0, earth: 0, fire: 0, water: 0, air: 0 });
-const AP = 12;
-const MP = 6;
+const CHAR_STAT: Partial<Record<Buff["stat"], Element[]>> = { str: ["neutral", "earth"], int: ["fire"], cha: ["water"], agi: ["air"] };
+const FIELD_CLS = "h-10 w-full rounded-lg border border-border bg-background px-2 text-sm text-foreground tabular-nums";
+const per = (f: (e: Element) => number): PerElement => ({ neutral: f("neutral"), earth: f("earth"), fire: f("fire"), water: f("water"), air: f("air") });
+const START_ME = at(2, 10);
+// Four cells away in a straight line, to the right: neither hides the other.
+const START_DUMMY: Cell = { x: START_ME.x + 4, y: START_ME.y };
 
-type Mode = "me" | "dummy" | "wall";
-type Line = { n: number; spell: SpellId; range: Range3 | null; why?: Reach };
+function sheetOf(b: Pick<Build, "level" | "roll" | "slots" | "points" | "scrolls" | "cls"> | null, cat: Catalog): Sheet {
+  const build = { id: "p", at: "", name: "", note: "", ...(b ?? { cls: "", level: 200, roll: "max" as const, scrolls: false, slots: {}, points: { vit: 0, wis: 0, str: 0, int: 0, cha: 0, agi: 0 } }) };
+  const s = computeBuild(build, cat.itemById, cat.setById, cat.classBySlug.get(build.cls)).stats;
+  return {
+    ap: Math.min(CAPS.ap, s.ap), mp: Math.min(CAPS.mp, s.mp), range: s.range, crit: s.crit,
+    atk: {
+      chars: { neutral: s.str, earth: s.str, fire: s.int, water: s.cha, air: s.agi }, power: s.power, damage: s.dmg,
+      elementDamage: { neutral: s.dmgNeutral, earth: s.dmgEarth, fire: s.dmgFire, water: s.dmgWater, air: s.dmgAir },
+      critDamage: s.critDmg, spellPct: s.spellDmg, meleePct: s.meleeDmg, rangedPct: s.rangedDmg,
+    },
+  };
+}
 
-/** Poutch: a training dummy on a placement grid. Damage numbers are provisional until the formula is calibrated. */
+/** The attacker with the bonuses cast during the fight. */
+function boosted(a: Attacker, bonus: Active[]): Attacker {
+  const sum = (stat: Buff["stat"]) => bonus.filter((b) => b.stat === stat).reduce((n, b) => n + b.value, 0);
+  return { ...a, power: a.power + sum("power"), damage: a.damage + sum("dmg"), chars: per((e) => a.chars[e] + (Object.keys(CHAR_STAT) as Buff["stat"][]).reduce((n, k) => n + (CHAR_STAT[k]?.includes(e) ? sum(k) : 0), 0)) };
+}
+
+/** The Poutch: a training dummy on a fight board, hit with the spells of any class and the gear of a build. Damage is provisional until the formula is calibrated. */
 export function PoutchUi() {
   const t = useTranslations("Dofus");
-  const [me, setMe] = useState<Cell>({ x: 3, y: 5 });
-  const [dummy, setDummy] = useState<Cell>({ x: 7, y: 5 });
+  const lang = useLocale() as Lang;
+  const en = lang === "en" ? 1 : 0;
+  const cat = useCatalog();
+  const [saved, , ready] = useBuilds();
+  const [cls, setCls] = useState("sacrieur");
+  const [buildId, setBuildId] = useState("");
+  const [rival, setRival] = useState("");
+  const [classOpen, setClassOpen] = useState(false);
+  const [tab, setTab] = useState<"class" | "common">("class");
+  const [showAll, setShowAll] = useState(false);
+  const [tool, setTool] = useState<Tool>("play");
+  const [me, setMe] = useState<Cell>(START_ME);
+  const [dummy, setDummy] = useState<Cell>(START_DUMMY);
   const [walls, setWalls] = useState<Set<string>>(new Set());
-  const [mode, setMode] = useState<Mode>("me");
-  const [sel, setSel] = useState<SpellId>(SACRIEUR[0].id);
-  const [ap, setAp] = useState(AP);
-  const [mp, setMp] = useState(MP);
-  const [used, setUsed] = useState<Record<string, number>>({});
+  const [sel, setSel] = useState<number | null>(null);
+  const [turn, setTurn] = useState(1);
+  const [spent, setSpent] = useState({ ap: 0, mp: 0 });
+  const [active, setActive] = useState<Active[]>([]);
   const [log, setLog] = useState<Line[]>([]);
-  const [hp, setHp] = useState({ max: 3000, taken: [0, 0] as [number, number] });
-  const [stats, setStats] = useState({ agi: 0, power: 0, dmg: 0, dmgAir: 0, spellPct: 0 });
-  const [res, setRes] = useState({ pct: zero(), flat: zero() });
+  const [hpMax, setHpMax] = useState(5000);
+  const [res, setRes] = useState({ pct: per(() => 0), flat: per(() => 0) });
+  const [fx, setFx] = useState<Fx | null>(null);
+  const started = useRef(false);
 
-  const atk: Attacker = useMemo(
-    () => ({ power: stats.power, damage: stats.dmg, elementDamage: stats.dmgAir, spellDamagePct: stats.spellPct, chars: { ...zero(), air: stats.agi } }),
-    [stats],
-  );
+  const builds = useMemo(() => new Map<string, Build | GalleryBuild>([...OFFICIAL.map((b) => [b.id, b] as const), ...saved.map((b) => [b.id, b] as const)]), [saved]);
+  // The build named in the address (from the character sheet), else the last saved one, else one of ours.
+  useEffect(() => {
+    if (started.current || !ready || !cat) return;
+    started.current = true;
+    const asked = new URLSearchParams(window.location.search).get("b");
+    const first = (asked && builds.get(asked)) || saved[0] || OFFICIAL[0];
+    setBuildId(first.id);
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (first.cls) setCls(first.cls);
+  }, [ready, cat, builds, saved]);
+
+  const build = builds.get(buildId) ?? null;
+  const sheet = useMemo(() => (cat ? sheetOf(build, cat) : null), [build, cat]);
+  const other = builds.get(rival) ?? null;
+  const otherSheet = useMemo(() => (cat && other ? sheetOf(other, cat) : null), [other, cat]);
+  const info = cat?.classBySlug.get(cls);
+  const spells = useMemo(() => (info ? spellsOf(info.i) : []), [info]);
+  const byId = useMemo(() => new Map(spells.map((s) => [s.id, s])), [spells]);
+  const icons = useMemo(() => {
+    if (!cat || !build) return {};
+    return Object.fromEntries(SLOT_IDS.flatMap((s) => { const it = build.slots[s] == null ? undefined : cat.itemById.get(build.slots[s] as number); return it ? [[s, itemIcon(it.ic).replace("-64.png", "-128.png")]] : []; })) as Partial<Record<SlotId, string>>;
+  }, [cat, build]);
   const tgt: Target = useMemo(() => ({ resistPct: res.pct, resistFlat: res.flat }), [res]);
-  const spell = SACRIEUR.find((s) => s.id === sel) ?? SACRIEUR[0];
-  const check = (s: PoutchSpell): Reach | "ap" | "turn" => {
-    if (s.ap > ap) return "ap";
-    if (s.perTurn !== null && (used[s.id] ?? 0) >= s.perTurn) return "turn";
-    return reach(s.range, me, dummy, walls);
-  };
-  const why = check(spell);
-  const shots = SACRIEUR.length;
-  void shots;
 
-  const place = (c: Cell) => {
-    if (!inside(c)) return;
-    if (mode === "wall") {
-      if (same(c, me) || same(c, dummy)) return;
-      const n = new Set(walls);
-      if (n.has(key(c))) n.delete(key(c));
-      else n.add(key(c));
-      setWalls(n);
-    } else if (!walls.has(key(c))) {
-      if (mode === "me" && !same(c, dummy)) {
-        const d = dist(me, c);
-        if (d > mp) return;
-        setMp(mp - d);
-        setMe(c);
-      }
-      if (mode === "dummy" && !same(c, me)) setDummy(c);
-    }
-  };
+  if (!cat || !sheet) return <p className="animate-pulse text-muted-foreground">{t("loading")}</p>;
 
-  const cast = () => {
+  const gained = (k: "ap" | "mp") => active.filter((a) => a.stat === k).reduce((n, a) => n + a.value, 0);
+  const ap = sheet.ap + gained("ap") - spent.ap;
+  const mp = sheet.mp + gained("mp") - spent.mp;
+  const atk = boosted(sheet.atk, active);
+  const po = sheet.range + active.filter((a) => a.stat === "range").reduce((n, a) => n + a.value, 0);
+  const spell = sel == null ? undefined : byId.get(sel);
+  const maxOf = (s: SimSpell) => Math.max(s.range.min, s.range.max + (s.rangeBoost ? po : 0));
+  const selfOnly = (s: SimSpell) => s.range.max === 0;
+  const casts: Cast[] = log.filter((l) => !l.note);
+  const limit = (s: SimSpell, onTarget = true) => limitOf(s, { ap, turn, casts, onTarget });
+  const canReach = (s: SimSpell, c: Cell): Reach => (same(c, me) && s.range.min === 0 ? "ok" : reach({ ...s.range, max: maxOf(s) }, me, c, walls));
+  const inHit = (h: Hit, aim: Cell, c: Cell) => inZone(h.shape, h.p1, h.p2, me, aim, c);
+  const blocked = new Set([...walls, key(dummy)]);
+  const swept = (s: SimSpell, aim: Cell, c: Cell) => s.hits.some((h) => inHit(h, aim, c));
+
+  const cast = (s: SimSpell, aim: Cell) => {
     const n = log.length + 1;
-    if (why !== "ok") {
-      setLog([{ n, spell: spell.id, range: null, why: why === "ap" || why === "turn" ? "range" : why }, ...log]);
+    const onTarget = same(aim, dummy);
+    const melee = dist(me, dummy) <= 1;
+    const base = { n, spell: s.id, turn, onTarget, melee, bonus: active, range: null, crit: null, edge: false };
+    const why = limit(s, onTarget) ?? (canReach(s, aim) === "ok" ? null : canReach(s, aim));
+    if (why && why !== "ok") {
+      setLog([{ ...base, note: why }, ...log]);
       return;
     }
-    const r = hitRange(spell.min, spell.max, spell.el, atk, tgt);
-    setAp(ap - spell.ap);
-    setUsed({ ...used, [spell.id]: (used[spell.id] ?? 0) + 1 });
-    setHp({ ...hp, taken: [hp.taken[0] + r.min, hp.taken[1] + r.max] });
-    if (spell.swap) {
+    const hits = s.hits.filter((h) => inHit(h, aim, dummy));
+    const crits = s.crit.filter((h) => inHit(h, aim, dummy));
+    const range = spellHit(hits, s.status === "random", atk, tgt, { melee });
+    const crit = spellHit(crits, s.status === "random", atk, tgt, { melee, crit: true });
+    const edge = !!range && !onTarget;
+    setLog([{ ...base, range, crit, edge }, ...log]);
+    setSpent({ ...spent, ap: spent.ap + s.ap });
+    // Same bonus again: added up to the stack the game allows, otherwise renewed.
+    const next = [...active];
+    for (const b of s.buffs) {
+      const twins = next.filter((a) => a.spell === s.id && a.stat === b.stat);
+      if (s.maxStack !== null && twins.length >= s.maxStack) next.splice(next.indexOf(twins[0]), 1);
+      next.push({ stat: b.stat, value: b.min, turns: b.duration, spell: s.id });
+    }
+    setActive(next);
+    const el = hits[0] ? elementOf(hits[0].el, atk.chars) : null;
+    setFx({ id: n, from: me, to: range ? dummy : aim, color: el ? EL_COLOR[el] : "#22c55e", hit: !!range, melee, text: range ? `${edge ? "≤" : "≈"} ${edge ? range.max : range.avg}` : s.buffs.length ? `+${s.buffs[0].min} ${t(`poutchBuff_${s.buffs[0].stat}`)}` : null });
+    if (s.swap && onTarget) {
       setMe(dummy);
       setDummy(me);
     }
-    setLog([{ n, spell: spell.id, range: r }, ...log]);
-  };
-  const newTurn = () => {
-    setAp(AP);
-    setMp(MP);
-    setUsed({});
-  };
-  const reset = () => {
-    newTurn();
-    setLog([]);
-    setHp({ ...hp, taken: [0, 0] });
   };
 
-  const cells: Cell[] = [];
-  for (let y = 0; y < SIZE; y++) for (let x = 0; x < SIZE; x++) cells.push({ x, y });
-  const ox = (SIZE * W) / 2;
-  const vbW = SIZE * W;
-  const vbH = (SIZE * W) / 2 + W / 2;
-  const pts = (c: Cell) => {
-    const p = iso(c, W);
-    return `${p.x + ox},${p.y} ${p.x + ox + W / 2},${p.y + W / 4} ${p.x + ox},${p.y + W / 2} ${p.x + ox - W / 2},${p.y + W / 4}`;
+  const tap = (c: Cell) => {
+    if (tool === "wall") {
+      if (same(c, me) || same(c, dummy)) return;
+      const next = new Set(walls);
+      if (!next.delete(key(c))) next.add(key(c));
+      setWalls(next);
+    } else if (tool === "dummy") {
+      if (!same(c, me) && !walls.has(key(c))) setDummy(c);
+    } else if (spell) {
+      if (selfOnly(spell) ? same(c, me) : true) cast(spell, c);
+    } else {
+      const n = same(c, me) ? null : walk(me, c, blocked, mp);
+      if (n) {
+        setMe(c);
+        setSpent({ ...spent, mp: spent.mp + n });
+      }
+    }
   };
-  const inRange = (c: Cell) => !same(c, me) && reach(spell.range, me, c, walls) === "ok";
-  const moveable = (c: Cell) => mode === "me" && !same(c, dummy) && !walls.has(key(c)) && dist(me, c) <= mp && !same(c, me);
-  const label = (r: Reach | "ap" | "turn") => t(`poutchWhy_${r}`);
-  const num = (v: string) => Math.max(0, Math.min(999, Number(v) || 0));
-  const left = [Math.max(0, hp.max - hp.taken[1]), Math.max(0, hp.max - hp.taken[0])];
+  // The zone shown: around the aimed place, the dummy when it is in reach, the caster for a spell cast on oneself.
+  const aim = spell ? (selfOnly(spell) ? me : canReach(spell, dummy) === "ok" ? dummy : null) : null;
+  const tint = (c: Cell): Tint | null => {
+    if (walls.has(key(c)) || tool !== "play") return null;
+    if (spell) {
+      if (aim && swept(spell, aim, c)) return "zone";
+      if (selfOnly(spell)) return same(c, me) ? "range" : null;
+      const r = canReach(spell, c);
+      return r === "ok" ? "range" : r === "sight" ? "blocked" : null;
+    }
+    return !same(c, me) && walk(me, c, blocked, mp) !== null ? "walk" : null;
+  };
+  const endTurn = () => {
+    setTurn(turn + 1);
+    setSpent({ ap: 0, mp: 0 });
+    setActive(active.map((a) => (a.turns > 0 ? { ...a, turns: a.turns - 1 } : a)).filter((a) => a.turns !== 0));
+  };
+  const restart = () => {
+    setTurn(1);
+    setSpent({ ap: 0, mp: 0 });
+    setActive([]);
+    setLog([]);
+    setFx(null);
+    setMe(START_ME);
+    setDummy(START_DUMMY);
+  };
+  const chooseBuild = (id: string) => {
+    setBuildId(id);
+    const b = builds.get(id);
+    if (b?.cls && b.cls !== cls) {
+      setCls(b.cls);
+      setSel(null);
+    }
+    setSpent({ ap: 0, mp: 0 });
+  };
+
+  const hits = log.filter((l) => l.range);
+  const taken = hits.reduce((n, l) => [n[0] + (l.edge ? 0 : l.range!.min), n[1] + l.range!.max], [0, 0]);
+  const left = [Math.max(0, hpMax - taken[1]), Math.max(0, hpMax - taken[0])];
+  const thisTurn = log.filter((l) => l.turn === turn);
+  const round = thisTurn.filter((l) => l.range);
+  const add = (ls: { range: Range3 | null }[]) => ls.reduce((n, l) => ({ min: n.min + (l.range?.min ?? 0), max: n.max + (l.range?.max ?? 0), avg: n.avg + (l.range?.avg ?? 0) }), { min: 0, max: 0, avg: 0 });
+  const replay = (s: Sheet) => add(round.map((l) => { const sp = byId.get(l.spell); return { range: sp ? spellHit(sp.hits, sp.status === "random", boosted(s.atk, l.bonus), tgt, { melee: l.melee }) : null }; }));
+  const mine = add(round);
+  const theirs = otherSheet ? replay(otherSheet) : null;
+  const roundAp = thisTurn.filter((l) => !l.note).reduce((n, l) => n + (byId.get(l.spell)?.ap ?? 0), 0);
+  const fmt = (r: { min: number; max: number }) => (r.min === r.max ? `${r.min}` : `${r.min} ${t("poutchTo")} ${r.max}`);
+  const nameOf = (id: number) => byId.get(id)?.name[en] ?? "";
+  const shown = spells.filter((s) => s.common === (tab === "common") && (showAll || isUsable(s))).sort((a, b) => a.level - b.level);
+  const hidden = spells.filter((s) => s.common === (tab === "common") && !isUsable(s)).length;
+  const classOpts = cat.classes.map((c) => ({ slug: c.s, name: classLabel(c, lang), img: c.img }));
+  const num = (v: string, max = 9999) => Math.max(-max, Math.min(max, Math.round(Number(v)) || 0));
+  const buffText = (b: { stat: Buff["stat"]; value: number; turns: number }) => `+${b.value} ${t(`poutchBuff_${b.stat}`)}`;
+  const turnsText = (n: number) => (n < 0 ? t("poutchWholeFight") : n === 0 ? t("poutchThisTurn") : t("poutchTurns", { n }));
+  const why = spell ? (limit(spell) ?? (selfOnly(spell) ? null : canReach(spell, dummy) === "ok" ? null : canReach(spell, dummy))) : null;
+  const preview = spell && spell.hits.length ? spellHit(spell.hits, spell.status === "random", atk, tgt, { melee: dist(me, dummy) <= 1 }) : null;
+  const previewCrit = spell && spell.crit.length ? spellHit(spell.crit, spell.status === "random", atk, tgt, { melee: dist(me, dummy) <= 1, crit: true }) : null;
+  const buildOptions = (
+    <>
+      {saved.length > 0 && <optgroup label={t("myBuilds")}>{saved.map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}</optgroup>}
+      <optgroup label={t("poutchOurBuilds")}>{OFFICIAL.filter((b) => !b.cls || b.cls === cls).map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}</optgroup>
+    </>
+  );
 
   return (
-    <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
-      <div className="space-y-3">
-        <p className="rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-sm">{PROVISIONAL ? t("poutchProvisionalNote") : null}</p>
-        <div className="flex flex-wrap gap-2" role="group" aria-label={t("poutchMode")}>
-          {(["me", "dummy", "wall"] as Mode[]).map((m) => (
-            <button key={m} type="button" onClick={() => setMode(m)} aria-pressed={mode === m} className={`h-10 rounded-full border px-4 text-sm ${mode === m ? "border-brand bg-brand/15 font-medium" : "border-border"}`}>
-              {t(`poutchMode_${m}`)}
-            </button>
-          ))}
+    <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_380px]">
+      <div className="min-w-0 space-y-3">
+        <div className="grid gap-2 sm:grid-cols-2">
+          <ClassChip cls={info ? { slug: info.s, name: classLabel(info, lang), img: info.img } : undefined} empty={t("pickClass")} action={t("changeClass")} expanded={classOpen} onClick={() => setClassOpen((v) => !v)} />
+          <label className="relative block">
+            <span className="pointer-events-none absolute top-1 left-3 text-[11px] text-muted-foreground">{t("poutchGear")}</span>
+            <select value={buildId} onChange={(e) => chooseBuild(e.target.value)} className="h-12 w-full rounded-lg border border-border bg-background px-2 pt-4 text-sm font-medium">
+              <option value="">{t("poutchNoGear")}</option>
+              {buildOptions}
+            </select>
+          </label>
         </div>
-        <svg viewBox={`0 0 ${vbW} ${vbH}`} className="w-full touch-manipulation select-none rounded-xl border border-border bg-card" role="img" aria-label={t("poutchGrid")}>
-          {cells.map((c) => {
-            const k = key(c);
-            const wall = walls.has(k);
-            const fill = wall ? "var(--color-muted-foreground, #666)" : inRange(c) ? "rgba(59,130,246,.35)" : moveable(c) ? "rgba(34,197,94,.25)" : (c.x + c.y) % 2 ? "rgba(128,128,128,.10)" : "rgba(128,128,128,.18)";
-            return <polygon key={k} points={pts(c)} fill={fill} stroke="rgba(128,128,128,.35)" strokeWidth=".6" onClick={() => place(c)} className="cursor-pointer" />;
-          })}
-          {[
-            { c: me, f: "#22c55e", l: t("poutchMeShort") },
-            { c: dummy, f: "#ef4444", l: "P" },
-          ].map((e) => {
-            const p = iso(e.c, W);
-            return (
-              <g key={e.l} pointerEvents="none">
-                <ellipse cx={p.x + ox} cy={p.y + W / 4} rx={W * 0.28} ry={W * 0.15} fill={e.f} />
-                <text x={p.x + ox} y={p.y + W / 4 + 4} textAnchor="middle" fontSize="12" fontWeight="700" fill="#fff">{e.l}</text>
-              </g>
-            );
-          })}
-        </svg>
-        <p className="text-xs text-muted-foreground">{t("poutchGridHelp", { ap, mp })}</p>
+        {classOpen && <ClassPicker label={t("class")} classes={classOpts} value={cls} onChange={(v) => { setCls(v); setClassOpen(false); setSel(null); setActive([]); if (build?.cls && build.cls !== v) setBuildId(OFFICIAL.find((b) => b.cls === v)?.id ?? OFFICIAL.find((b) => !b.cls)?.id ?? ""); }} />}
 
-        <div className="space-y-2 rounded-xl border border-border bg-card p-3">
-          <div className="flex flex-wrap gap-2" role="group" aria-label={t("poutchSpells")}>
-            {SACRIEUR.map((s) => {
-              const c = check(s);
+        <div className="poutch-field overflow-hidden rounded-2xl border border-border bg-card">
+          <div className="space-y-1 px-3 pt-3">
+            <div className="flex items-baseline justify-between gap-3 text-sm">
+              <span className="font-semibold">{t("poutchDummy")}</span>
+              <span className="tabular-nums">{left[0] === left[1] ? left[0] : fmt({ min: left[0], max: left[1] })} / {hpMax} {t("poutchHp")}</span>
+            </div>
+            <div className="relative h-2.5 overflow-hidden rounded-full bg-muted" aria-hidden>
+              <span className="absolute inset-y-0 left-0 rounded-full bg-danger/40 transition-[width] delay-200 duration-500" style={{ width: `${(left[1] / hpMax) * 100}%` }} />
+              <span className="absolute inset-y-0 left-0 rounded-full bg-danger transition-[width] delay-200 duration-500" style={{ width: `${(left[0] / hpMax) * 100}%` }} />
+            </div>
+          </div>
+          <PoutchBoard me={me} dummy={dummy} walls={walls} tint={tint} onCell={tap} cls={cls} sex={(build as Build | null)?.sex ?? "m"} icons={icons} fx={fx} labels={{ board: t("poutchGrid"), me: t("sheetFigure") }} />
+          <div className="flex items-center gap-2 border-t border-border p-2">
+            <span className="grid h-11 min-w-14 place-items-center rounded-lg bg-info-surface px-2 text-center leading-none text-info-text"><b className="text-lg tabular-nums">{ap}</b><span className="text-[10px]">{t("stat.ap")}</span></span>
+            <span className="grid h-11 min-w-14 place-items-center rounded-lg bg-success/15 px-2 text-center leading-none"><b className="text-lg tabular-nums">{mp}</b><span className="text-[10px]">{t("stat.mp")}</span></span>
+            <button type="button" onClick={endTurn} className="btn-press ml-auto h-11 min-w-0 bg-brand px-4 text-sm font-bold text-on-brand">{t("poutchEndTurn")}</button>
+            <button type="button" onClick={restart} aria-label={t("poutchReset")} title={t("poutchReset")} className="grid size-11 shrink-0 place-items-center rounded-lg border border-border hover:bg-muted"><RotateCcw className="size-4" aria-hidden /></button>
+          </div>
+        </div>
+        <p className="min-h-5 text-sm text-muted-foreground" aria-live="polite">
+          {tool === "dummy" ? t("poutchHelpDummy") : tool === "wall" ? t("poutchHelpWall") : spell ? (selfOnly(spell) ? t("poutchHelpSelf") : t("poutchHelpCast")) : t("poutchHelpWalk")}
+        </p>
+
+        <section className="space-y-3" aria-label={t("poutchSpells")}>
+          <div className="flex items-center gap-2">
+            <SegmentedButtons label={t("poutchSpells")} value={tab} onChange={setTab} items={[{ id: "class" as const, label: t("poutchTabClass") }, { id: "common" as const, label: t("poutchTabCommon") }]} />
+          </div>
+          <ul className="grid grid-cols-7 gap-1.5 sm:grid-cols-10">
+            {shown.map((s) => {
+              const lim = isUsable(s) ? limit(s) : "no";
+              const on = sel === s.id;
               return (
-                <button key={s.id} type="button" onClick={() => setSel(s.id)} aria-pressed={sel === s.id} className={`min-h-10 rounded-lg border px-3 py-1 text-left text-sm ${sel === s.id ? "border-brand bg-brand/15" : "border-border"} ${c === "ap" || c === "turn" ? "opacity-50" : ""}`}>
-                  <span className="font-medium">{t(`poutchSpell_${s.id}`)}</span>
-                  <span className="ml-2 text-xs text-muted-foreground">{s.ap} PA</span>
-                </button>
+                <li key={s.id}>
+                  <button
+                    type="button"
+                    onClick={() => { setSel(on ? null : s.id); setTool("play"); }}
+                    aria-pressed={on}
+                    aria-label={`${s.name[en]}, ${s.ap} ${t("stat.ap")}`}
+                    title={s.name[en]}
+                    className={cn("relative block aspect-square w-full overflow-hidden rounded-lg border-2 bg-muted", on ? "border-brand ring-2 ring-brand/40" : "border-transparent hover:border-brand/50")}
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={s.img} alt="" width={48} height={48} loading="lazy" className={cn("size-full object-cover", lim && "opacity-40 grayscale")} />
+                    <span className="absolute right-0 bottom-0 rounded-tl-md bg-background/90 px-1 text-[11px] leading-4 font-bold tabular-nums">{s.ap}</span>
+                    {s.hits.length === 0 && isUsable(s) && <span className="absolute top-0 left-0 rounded-br-md bg-success px-1 text-[11px] leading-4 font-bold text-background" aria-hidden>+</span>}
+                  </button>
+                </li>
               );
             })}
-          </div>
-          <div className="flex flex-wrap items-center gap-2">
-            <button type="button" onClick={cast} aria-disabled={why !== "ok"} className={`h-11 rounded-lg px-5 text-sm font-semibold ${why === "ok" ? "bg-brand text-white" : "border border-border bg-muted text-muted-foreground"}`}>{t("poutchCast", { spell: t(`poutchSpell_${spell.id}`) })}</button>
-            <span className={`text-sm ${why === "ok" ? "text-emerald-500" : "text-amber-500"}`}>{why === "ok" ? t("poutchWhy_ok") : label(why)}</span>
-            <span className="ml-auto flex gap-2">
-              <button type="button" onClick={newTurn} className="h-10 rounded-lg border border-border px-3 text-sm">{t("poutchNewTurn")}</button>
-              <button type="button" onClick={reset} className="h-10 rounded-lg border border-border px-3 text-sm">{t("poutchReset")}</button>
-            </span>
-          </div>
-          <p className="text-xs text-muted-foreground">
-            {t("poutchSpellInfo", { range: `${spell.range.min}-${spell.range.max}`, min: spell.min, max: spell.max, el: t(`poutchEl_${spell.el}`) })}
-            {spell.swap ? ` · ${t("poutchSwap")}` : ""}
-            {spell.mpDrain ? ` · ${t("poutchMpDrain", { n: spell.mpDrain })}` : ""}
-          </p>
-        </div>
-      </div>
+          </ul>
+          {hidden > 0 && (
+            <label className="flex items-center gap-2 text-sm text-muted-foreground">
+              <input type="checkbox" checked={showAll} onChange={(e) => setShowAll(e.target.checked)} className="size-4" /> {t("poutchShowAll", { n: hidden })}
+            </label>
+          )}
 
-      <div className="space-y-4">
-        <section className="space-y-2 rounded-xl border border-border bg-card p-3">
-          <h2 className="text-sm font-semibold">{t("poutchDummy")}</h2>
-          <div className="h-3 overflow-hidden rounded-full bg-muted" aria-hidden>
-            <div className="h-full bg-red-500" style={{ width: `${(left[1] / hp.max) * 100}%` }} />
-          </div>
-          <p className="text-sm">{t("poutchHpLeft", { min: left[0], max: left[1], total: hp.max })} <span className="rounded bg-amber-500/20 px-1.5 text-xs">{t("poutchProvisionalTag")}</span></p>
-          <label className="block text-xs text-muted-foreground">{t("poutchHpTotal")}
-            <input inputMode="numeric" value={hp.max} onChange={(e) => setHp({ ...hp, max: Math.max(1, Math.min(99999, Number(e.target.value) || 1)) })} className={FIELD} />
-          </label>
-          <div className="grid grid-cols-3 gap-2 text-xs text-muted-foreground">
-            <span />
-            <span>{t("poutchResPct")}</span>
-            <span>{t("poutchResFlat")}</span>
-            {ELS.map((el) => (
-              <div key={el} className="contents">
-                <span className="self-center">{t(`poutchEl_${el}`)}</span>
-                <input inputMode="numeric" aria-label={`${t(`poutchEl_${el}`)} %`} value={res.pct[el]} onChange={(e) => setRes({ ...res, pct: { ...res.pct, [el]: num(e.target.value) } })} className={FIELD} />
-                <input inputMode="numeric" aria-label={`${t(`poutchEl_${el}`)} ${t("poutchResFlat")}`} value={res.flat[el]} onChange={(e) => setRes({ ...res, flat: { ...res.flat, [el]: num(e.target.value) } })} className={FIELD} />
+          {spell && (
+            <div className="space-y-2 rounded-xl border border-brand/50 bg-card p-3">
+              <div className="flex items-start gap-3">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={spell.img} alt="" width={48} height={48} className="size-12 shrink-0 rounded-lg" />
+                <div className="min-w-0 flex-1">
+                  <h3 className="leading-tight font-bold">{spell.name[en]}</h3>
+                  <p className="text-xs text-muted-foreground">
+                    {[
+                      `${spell.ap} ${t("stat.ap")}`,
+                      selfOnly(spell) ? t("poutchSelf") : t("poutchSpellRange", { range: spell.range.min === maxOf(spell) ? maxOf(spell) : `${spell.range.min}-${maxOf(spell)}` }),
+                      spell.range.line && !selfOnly(spell) && t("poutchInLine"),
+                      spell.range.sight === false && !selfOnly(spell) && t("poutchNoSight"),
+                      spell.perTurn && t("poutchPerTurn", { n: spell.perTurn }),
+                      spell.perTarget && t("poutchPerTarget", { n: spell.perTarget }),
+                      spell.cooldown > 0 && t("poutchCooldown", { n: spell.cooldown }),
+                    ].filter(Boolean).join(", ")}
+                  </p>
+                </div>
+                {isUsable(spell) && (
+                  <button type="button" onClick={() => cast(spell, selfOnly(spell) ? me : dummy)} disabled={!!why} className="btn-press h-11 shrink-0 bg-brand px-4 text-sm font-bold text-on-brand disabled:opacity-40">{t("poutchCastShort")}</button>
+                )}
               </div>
-            ))}
-          </div>
-        </section>
-
-        <section className="space-y-2 rounded-xl border border-border bg-card p-3">
-          <h2 className="text-sm font-semibold">{t("poutchMyStats")}</h2>
-          <div className="grid grid-cols-2 gap-2 text-xs text-muted-foreground">
-            {(["agi", "power", "dmg", "dmgAir", "spellPct"] as const).map((k) => (
-              <label key={k}>{t(`poutchStat_${k}`)}
-                <input inputMode="numeric" value={stats[k]} onChange={(e) => setStats({ ...stats, [k]: num(e.target.value) })} className={FIELD} />
-              </label>
-            ))}
-          </div>
-        </section>
-
-        <section className="space-y-2 rounded-xl border border-border bg-card p-3">
-          <h2 className="text-sm font-semibold">{t("poutchLog")}</h2>
-          {log.length === 0 ? <p className="text-sm text-muted-foreground">{t("poutchLogEmpty")}</p> : (
-            <ul className="space-y-1 text-sm">
-              {log.slice(0, 12).map((l) => (
-                <li key={l.n} className="flex justify-between gap-2">
-                  <span>{t(`poutchSpell_${l.spell}`)}</span>
-                  <span className={l.range ? "" : "text-amber-500"}>{l.range ? `${l.range.min}–${l.range.max}` : label(l.why ?? "range")}</span>
-                </li>
+              {why && isUsable(spell) && <p className="text-sm font-medium text-mustard-text">{t(`poutchWhy_${why}`)}</p>}
+              {preview && (
+                <dl className="grid grid-cols-2 gap-2 text-sm">
+                  <div className="rounded-lg bg-muted/60 p-2"><dt className="text-xs text-muted-foreground">{t("poutchNormal")}</dt><dd className="text-lg leading-tight font-bold tabular-nums">{fmt(preview)}</dd></div>
+                  {previewCrit && <div className="rounded-lg bg-muted/60 p-2"><dt className="text-xs text-muted-foreground">{t("poutchCritAt", { n: Math.max(0, Math.min(100, spell.critChance + sheet.crit)) })}</dt><dd className="text-lg leading-tight font-bold tabular-nums">{fmt(previewCrit)}</dd></div>}
+                </dl>
+              )}
+              {spell.hits.length > 0 && (
+                <ul className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted-foreground">
+                  {spell.hits.map((h, i) => {
+                    const el = elementOf(h.el, atk.chars);
+                    return (
+                      <li key={i} className="flex items-center gap-1.5">
+                        <span className="size-2.5 rounded-[3px]" style={{ background: EL_COLOR[el] }} aria-hidden />
+                        {t("poutchBase", { el: t(`poutchEl_${el}`), n: span(h) })}{h.kind === "steal" ? ` (${t("poutchSteal")})` : ""}
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
+              {spell.buffs.length > 0 && <p className="text-sm">{spell.buffs.map((b) => `${buffText({ stat: b.stat, value: b.min, turns: b.duration })} (${turnsText(b.duration)})`).join(", ")}</p>}
+              {spell.status === "partial" && <p className="text-xs text-muted-foreground">{t("poutchPartial")}</p>}
+              {spell.status === "random" && <p className="text-xs text-muted-foreground">{t("poutchRandom")}</p>}
+              {spell.unsureBuffs && <p className="text-xs text-muted-foreground">{t("poutchUnsure")}</p>}
+              {spell.hits.some((h) => !zoneKnown(h.shape)) && <p className="text-xs text-muted-foreground">{t("poutchZoneUnknown")}</p>}
+              {spell.status === "no" && <p className="text-sm text-muted-foreground">{spell.text[en]} {t("poutchNoSim")}</p>}
+            </div>
+          )}
+          {active.length > 0 && (
+            <ul className="flex flex-wrap gap-1.5" aria-label={t("poutchActive")}>
+              {active.map((a, i) => (
+                <li key={i} className="rounded-full border border-success/50 bg-success/10 px-2.5 py-0.5 text-xs"><b>{buffText(a)}</b>, {nameOf(a.spell)}, {turnsText(a.turns)}</li>
               ))}
             </ul>
           )}
         </section>
+      </div>
 
-        <details className="rounded-xl border border-border bg-card p-3 text-sm">
-          <summary className="cursor-pointer font-semibold">{t("poutchNotSimulated")}</summary>
-          <p className="mt-2 text-muted-foreground">{t("poutchNotSimulatedText")}</p>
-          <ul className="mt-2 flex flex-wrap gap-1.5">
-            {NOT_SIMULATED.map((id) => <li key={id} className="rounded-full border border-border px-2 py-0.5 text-xs">{t(`poutchSpell_${id}`)}</li>)}
-          </ul>
-        </details>
+      <div className="min-w-0 space-y-5">
+        <section className="space-y-3 rounded-xl border border-border bg-card p-4">
+          <SectionTitle>{t("poutchRound", { n: turn })}</SectionTitle>
+          {thisTurn.length === 0 ? (
+            <p className="text-sm text-muted-foreground">{t("poutchLogEmpty")}</p>
+          ) : (
+            <ol className="space-y-1.5 text-sm">
+              {[...thisTurn].reverse().map((l) => (
+                <li key={l.n} className="flex items-center gap-2">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={byId.get(l.spell)?.img} alt="" width={28} height={28} className={cn("size-7 shrink-0 rounded", l.note && "opacity-40 grayscale")} />
+                  <span className="min-w-0 flex-1 truncate">{nameOf(l.spell)}</span>
+                  <span className={cn("shrink-0 text-right tabular-nums", l.note ? "text-xs text-mustard-text" : "font-semibold")}>
+                    {l.note ? t(`poutchWhy_${l.note}`) : l.range ? `${l.edge ? `${t("poutchUpTo")} ` : ""}${l.edge ? l.range.max : fmt(l.range)}` : byId.get(l.spell)?.hits.length ? t("poutchMissed") : t("poutchBonusOn")}
+                  </span>
+                </li>
+              ))}
+            </ol>
+          )}
+          {round.length > 0 && (
+            <p className="flex items-baseline justify-between gap-3 border-t border-border pt-2">
+              <span className="text-sm text-muted-foreground">{t("poutchTotal", { n: roundAp })}</span>
+              <b className="text-xl tabular-nums">{fmt(mine)}</b>
+            </p>
+          )}
+          {round.some((l) => l.edge) && <p className="text-xs text-muted-foreground">{t("poutchEdge")}</p>}
+          <p className="rounded-lg bg-mustard/15 px-3 py-2 text-xs">{t("poutchProvisionalNote")}</p>
+        </section>
+
+        <section className="space-y-3 rounded-xl border border-border bg-card p-4">
+          <SectionTitle>{t("poutchCompare")}</SectionTitle>
+          <p className="text-sm text-muted-foreground">{t("poutchCompareHint")}</p>
+          <select value={rival} onChange={(e) => setRival(e.target.value)} aria-label={t("poutchCompareWith")} className={FIELD_CLS}>
+            <option value="">{t("poutchCompareWith")}</option>
+            {buildOptions}
+          </select>
+          {theirs && otherSheet && round.length === 0 && <p className="text-sm">{t("poutchCompareFirst")}</p>}
+          {theirs && otherSheet && round.length > 0 && (() => {
+            const top = Math.max(1, mine.avg, theirs.avg);
+            const gap = mine.avg ? Math.round((theirs.avg / mine.avg - 1) * 100) : 0;
+            return (
+              <div className="space-y-2.5 text-sm">
+                {[{ id: "a", name: build?.name ?? t("poutchNoGear"), r: mine, on: theirs.avg <= mine.avg }, { id: "b", name: other?.name ?? "", r: theirs, on: theirs.avg >= mine.avg }].map((x) => (
+                  <div key={x.id}>
+                    <p className="flex justify-between gap-3"><span className="min-w-0 truncate">{x.name}</span><b className="shrink-0 tabular-nums">{fmt(x.r)}</b></p>
+                    <span className="mt-1 block h-2 overflow-hidden rounded-full bg-muted" aria-hidden><span className={cn("block h-full rounded-full transition-[width] duration-500", x.on ? "bg-brand" : "bg-muted-foreground/50")} style={{ width: `${(x.r.avg / top) * 100}%` }} /></span>
+                  </div>
+                ))}
+                <p>{gap === 0 ? t("poutchCompareSame") : t(gap > 0 ? "poutchCompareMore" : "poutchCompareLess", { n: Math.abs(gap) })}</p>
+                {otherSheet.ap + gained("ap") < roundAp && <p className="text-mustard-text">{t("poutchCompareAp", { have: otherSheet.ap, need: roundAp })}</p>}
+              </div>
+            );
+          })()}
+        </section>
+
+        <section className="space-y-3 rounded-xl border border-border bg-card p-4">
+          <SectionTitle>{t("poutchSetup")}</SectionTitle>
+          <div className="grid grid-cols-3 gap-1.5" role="group" aria-label={t("poutchMode")}>
+            {([["play", Swords], ["dummy", Move], ["wall", BrickWall]] as const).map(([m, Icon]) => (
+              <button key={m} type="button" onClick={() => { setTool(m); if (m !== "play") setSel(null); }} aria-pressed={tool === m} className={cn("grid min-h-14 place-items-center gap-1 rounded-lg border px-1 py-1.5 text-xs", tool === m ? "border-brand bg-brand/15 font-semibold" : "border-border hover:border-brand/50")}>
+                <Icon className="size-4" aria-hidden /> {t(`poutchTool_${m}`)}
+              </button>
+            ))}
+          </div>
+          <label className="grid grid-cols-[1fr_110px] items-center gap-2 text-sm">{t("poutchHpTotal")}
+            <input inputMode="numeric" value={hpMax} onChange={(e) => setHpMax(Math.max(1, num(e.target.value, 99999)))} className={cn(FIELD_CLS, "text-right")} />
+          </label>
+          <table className="w-full text-sm">
+            <thead><tr className="text-xs text-muted-foreground [&>th]:pb-1 [&>th]:font-normal"><th scope="col" className="text-left">{t("elementsTitle")}</th><th scope="col" className="w-24 text-left">{t("poutchResPct")}</th><th scope="col" className="w-24 pl-2 text-left">{t("poutchResFlat")}</th></tr></thead>
+            <tbody>
+              {ELS.map((el) => (
+                <tr key={el}>
+                  <th scope="row" className="py-1 text-left font-medium"><span className="mr-2 inline-block size-2.5 rounded-[3px]" style={{ background: EL_COLOR[el] }} aria-hidden />{t(`poutchEl_${el}`)}</th>
+                  <td><input inputMode="numeric" aria-label={`${t(`poutchEl_${el}`)}, ${t("poutchResPct")}`} value={res.pct[el]} onChange={(e) => setRes({ ...res, pct: { ...res.pct, [el]: num(e.target.value, 100) } })} className={cn(FIELD_CLS, "h-9 text-right")} /></td>
+                  <td className="pl-2"><input inputMode="numeric" aria-label={`${t(`poutchEl_${el}`)}, ${t("poutchResFlat")}`} value={res.flat[el]} onChange={(e) => setRes({ ...res, flat: { ...res.flat, [el]: num(e.target.value, 999) } })} className={cn(FIELD_CLS, "h-9 text-right")} /></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
       </div>
     </div>
   );

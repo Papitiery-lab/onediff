@@ -2,15 +2,16 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { Plus, Search, X } from "lucide-react";
+import { ChevronDown, Mars, Search, Swords, Venus, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { toast } from "@/components/common/toaster";
 import { CopyButton } from "@/components/common/copy-button";
-import { Link } from "@/i18n/navigation";
+import { Link, useRouter } from "@/i18n/navigation";
 import { SectionTitle } from "@/components/common/section-title";
-import { ClassChip, ClassPicker, SegmentedButtons } from "./ui";
+import { CharacterStage, SheetPassives, SheetStats, SheetTotals } from "./character-sheet";
+import { ClassPicker, SegmentedButtons } from "./ui";
 import { className as classLabel, effectLine, itemName, typeLabel, type Catalog } from "../catalog-lite";
-import { CAP_KEYS, RES_CAP, SLOT_IDS, STAT_GROUPS, PERCENT_KEYS, computeBuild, decodeBuild, encodeBuild, fitsSlot, fold, itemIcon, newBuild, parseItemList, slotsFor, type Build, type CapKey, type Item, type Roll, type SlotId } from "../model";
+import { CAP_KEYS, computeBuild, decodeBuild, encodeBuild, fitsSlot, fold, itemIcon, newBuild, parseItemList, slotsFor, type Build, type CapKey, type Item, type Roll, type SlotId } from "../model";
 import { useBuilds, newId } from "./my-data";
 import { useCatalog } from "./use-catalog";
 
@@ -22,13 +23,14 @@ const FIELD = "h-10 w-full rounded-lg border border-border bg-background px-3 te
 const FIRST = [12, 8, 31, 28, 34, 63, 37, 17, 16, 75, 39, 64, 50, 26, 59, 9];
 function keyLines(it: Item, cat: Catalog, lang: Lang) {
   const rank = (id: number) => (FIRST.includes(id) ? FIRST.indexOf(id) : 99);
-  return [...it.f].sort((a, b) => rank(a[0]) - rank(b[0])).filter((e) => e[1] !== 0 || e[2] !== 0).slice(0, 4).map((e) => effectLine(cat.meta, e, lang)).join(" · ");
+  return [...it.f].sort((a, b) => rank(a[0]) - rank(b[0])).filter((e) => e[0] !== 98 && (e[1] !== 0 || e[2] !== 0)).slice(0, 4).map((e) => effectLine(cat.meta, e, lang)).join(" · ");
 }
 
 export function BuildEditor() {
   const t = useTranslations("Dofus");
   const lang = useLocale() as Lang;
   const cat = useCatalog();
+  const router = useRouter();
   const [saved, updateSaved, ready] = useBuilds();
   const [build, setBuild] = useState<Build>(() => newBuild("pending"));
   const [open, setOpen] = useState<SlotId | null>(null);
@@ -68,9 +70,21 @@ export function BuildEditor() {
     setBuild((b) => {
       const slots = { ...b.slots };
       if (id == null) delete slots[s];
-      else slots[s] = id;
+      else {
+        slots[s] = id;
+        // One place for both in the game: the last one chosen stays.
+        if (s === "pet") delete slots.mount;
+        if (s === "mount") delete slots.pet;
+      }
       return { ...b, slots };
     });
+
+  const toggleSlot = (s: SlotId) => {
+    const closing = open === s;
+    setOpen(closing ? null : s);
+    setQ("");
+    if (!closing) requestAnimationFrame(() => picker.current?.scrollIntoView({ behavior: "smooth", block: "nearest" }));
+  };
 
   const candidates = useMemo(() => {
     if (!cat || !open) return [];
@@ -90,6 +104,7 @@ export function BuildEditor() {
     setBuild(next);
     updateSaved((cur) => [next, ...cur.filter((x) => x.id !== id)].slice(0, 60));
     toast(t("saved"));
+    return next;
   };
   const fresh = () => {
     setBuild({ ...newBuild(newId()) });
@@ -104,61 +119,60 @@ export function BuildEditor() {
     toast(t("listDone", { n: Object.keys(r.slots).length }));
   };
   const weapon = build.slots.weapon != null ? cat.itemById.get(build.slots.weapon) : undefined;
-  const show = (k: string) => {
-    const v = result.stats[k];
-    return v !== 0 || STAT_GROUPS[0].keys.includes(k);
-  };
+  const sex = build.sex ?? "m";
+  const worn = open && build.slots[open] != null ? cat.itemById.get(build.slots[open] as number) : undefined;
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
+    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_400px]">
       <div className="min-w-0 space-y-6 lg:col-start-1 lg:row-start-1">
-        <section className="space-y-3 rounded-xl border border-border bg-card p-3 sm:p-4">
-          <div className="grid grid-cols-[1fr_88px] gap-2 sm:grid-cols-[1fr_96px_minmax(0,260px)]">
-            <input value={build.name} onChange={(e) => patch({ name: e.target.value.slice(0, 60) })} placeholder={t("buildNamePlaceholder")} aria-label={t("buildName")} className={cn(FIELD, "h-12 text-base text-foreground")} />
-            <input type="number" min={1} max={200} value={build.level} onChange={(e) => patch({ level: Math.min(200, Math.max(1, Number(e.target.value) || 1)) })} aria-label={t("level")} title={t("level")} className={cn(FIELD, "h-12 text-center text-base text-foreground")} />
-            <SegmentedButtons label={t("roll")} value={build.roll} onChange={(r) => patch({ roll: r })} items={(["max", "avg", "min"] as Roll[]).map((r) => ({ id: r, label: t(`rolls.${r}` as "rolls.max") }))} className="col-span-2 text-foreground sm:col-span-1" />
-          </div>
-          <ClassChip cls={cls ? { slug: cls.s, name: classLabel(cls, lang), img: cls.img } : undefined} empty={t("pickClass")} action={t("changeClass")} expanded={classOpen} onClick={() => setClassOpen((v) => !v)} />
-          {classOpen && (
-            <ClassPicker label={t("class")} classes={classOpts} value={build.cls} allowNone noneLabel={t("anyClass")} onChange={(v) => { patch({ cls: v }); setClassOpen(false); }} />
-          )}
-        </section>
-
         <section aria-label={t("equipment")} className="space-y-3">
-          <SectionTitle hint={t("equipmentHint")}>{t("equipment")}</SectionTitle>
-          <div className="grid grid-cols-4 gap-2 md:grid-cols-3 xl:grid-cols-4">
-            {SLOT_IDS.map((s) => {
-              const it = build.slots[s] != null ? cat.itemById.get(build.slots[s] as number) : undefined;
-              const tooHigh = it && it.l > build.level;
-              return (
-                <div key={s} className={cn("relative flex min-h-[92px] items-stretch rounded-xl border bg-card md:min-h-[72px]", open === s ? "border-brand" : "border-border", tooHigh && "border-danger")}>
-                  <button type="button" onClick={() => { setOpen(open === s ? null : s); setQ(""); if (open !== s) requestAnimationFrame(() => picker.current?.scrollIntoView({ behavior: "smooth", block: "nearest" })); }} aria-expanded={open === s} className="flex min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-xl p-1.5 text-center hover:bg-muted/50 md:flex-row md:justify-start md:gap-2 md:p-2 md:text-left">
-                    {it ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img src={itemIcon(it.ic)} alt="" width={40} height={40} loading="lazy" className="size-11 shrink-0 rounded-md bg-muted object-contain md:size-10" />
-                    ) : (
-                      <span className="grid size-10 shrink-0 place-items-center rounded-md border border-dashed border-border text-muted-foreground">
-                        <Plus className="size-4" aria-hidden />
-                      </span>
-                    )}
-                    <span className="min-w-0 max-w-full">
-                      <span className="block truncate text-[10px] tracking-wide text-muted-foreground uppercase md:text-[11px]">{t(`slots.${s}` as "slots.amulet")}</span>
-                      <span className="block line-clamp-2 text-[11px] leading-tight font-medium md:truncate md:text-sm">{it ? itemName(it, lang) : t("empty")}</span>
-                      {it && <span className="hidden text-[11px] text-muted-foreground md:block">{t("lvl", { n: it.l })}</span>}
-                    </span>
+          <CharacterStage build={build} cat={cat} open={open} onOpen={toggleSlot} sex={sex} symbol={cls?.img}>
+            <div className="grid grid-cols-[minmax(0,1fr)_64px_auto] gap-2">
+              <button type="button" onClick={() => setClassOpen((v) => !v)} aria-expanded={classOpen} className="flex h-11 min-w-0 items-center gap-2 rounded-lg border border-border bg-background/75 px-2 text-left hover:border-brand/60">
+                {cls && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={cls.img} alt="" width={28} height={28} className="size-7 shrink-0 object-contain" />
+                )}
+                <span className="min-w-0 flex-1 truncate font-semibold">{cls ? classLabel(cls, lang) : t("pickClass")}</span>
+                <ChevronDown className={cn("size-4 shrink-0 text-muted-foreground transition-transform", classOpen && "rotate-180")} aria-hidden />
+              </button>
+              <label className="relative">
+                <span className="absolute top-0.5 left-0 w-full text-center text-[10px] text-muted-foreground">{t("level")}</span>
+                <input type="number" inputMode="numeric" min={1} max={200} value={build.level} onChange={(e) => patch({ level: Math.min(200, Math.max(1, Number(e.target.value) || 1)) })} className="h-11 w-full rounded-lg border border-border bg-background/75 px-1 pt-3 text-center font-semibold tabular-nums [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none" />
+              </label>
+              <div role="group" aria-label={t("sexLabel")} className="flex h-11 rounded-lg border border-border bg-background/75 p-0.5">
+                {(["m", "f"] as const).map((v) => (
+                  <button key={v} type="button" aria-pressed={sex === v} aria-label={t(v === "m" ? "sexM" : "sexF")} title={t(v === "m" ? "sexM" : "sexF")} onClick={() => patch({ sex: v })} className={cn("grid w-9 place-items-center rounded-md", sex === v ? "bg-brand text-on-brand" : "text-muted-foreground hover:text-foreground")}>
+                    {v === "m" ? <Mars className="size-4" aria-hidden /> : <Venus className="size-4" aria-hidden />}
                   </button>
-                  {it && (
-                    <button type="button" aria-label={t("remove")} onClick={() => setSlot(s)} className="absolute top-1 right-1 grid size-7 place-items-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground">
-                      <X className="size-3.5" aria-hidden />
-                    </button>
-                  )}
-                </div>
-              );
-            })}
-          </div>
+                ))}
+              </div>
+            </div>
+            {classOpen && (
+              <div className="mt-2 rounded-xl border border-border bg-background p-2">
+                <ClassPicker label={t("class")} classes={classOpts} value={build.cls} allowNone noneLabel={t("anyClass")} onChange={(v) => { patch({ cls: v }); setClassOpen(false); }} />
+              </div>
+            )}
+          </CharacterStage>
 
           {open && (
             <div ref={picker} className="scroll-mt-28 space-y-3 rounded-xl border border-brand/50 bg-card p-3">
+              {(open === "pet" || open === "mount") && (
+                <SegmentedButtons label={t("petOrMount")} value={open} onChange={(v) => setOpen(v)} items={[{ id: "pet" as const, label: t("slotPet") }, { id: "mount" as const, label: t("slotMount") }]} />
+              )}
+              {worn && (
+                <div className="flex items-center gap-3 rounded-lg bg-muted/60 p-2">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={itemIcon(worn.ic)} alt="" width={44} height={44} className="size-11 shrink-0 object-contain" />
+                  <p className="min-w-0 flex-1 text-sm">
+                    <span className="block truncate font-semibold">{itemName(worn, lang)}</span>
+                    <span className="block text-xs text-muted-foreground">{keyLines(worn, cat, lang)}</span>
+                  </p>
+                  <button type="button" onClick={() => setSlot(open)} className="flex h-10 shrink-0 items-center gap-1.5 rounded-lg border border-border px-3 text-sm hover:bg-muted">
+                    <X className="size-3.5" aria-hidden /> {t("remove")}
+                  </button>
+                </div>
+              )}
               <div className="flex flex-wrap items-center gap-3">
                 <div className="relative min-w-48 flex-1">
                   <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden />
@@ -198,9 +212,9 @@ export function BuildEditor() {
 
       <aside className="min-w-0 space-y-4 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:sticky lg:top-24 lg:self-start">
         <div className="sticky top-[var(--page-bar-top,4rem)] z-10 -mx-4 flex items-center gap-3 border-b border-border bg-background/95 px-4 py-2 backdrop-blur-md lg:hidden" aria-live="polite">
-          {(["ap", "mp", "range", "vit"] as const).map((k) => (
-            <span key={k} className="text-sm">
-              <span className="text-muted-foreground">{t(`stat.${k}` as "stat.ap")}</span> <b className="tabular-nums">{result.stats[k]}</b>
+          {(["ap", "mp", "range", "vit", "crit"] as const).map((k) => (
+            <span key={k} className="flex flex-col-reverse text-center">
+              <span className="text-[11px] leading-tight text-muted-foreground">{k === "crit" ? t("critShort") : t(`stat.${k}` as "stat.ap")}</span> <b className="leading-tight tabular-nums">{result.stats[k]}{k === "crit" ? " %" : ""}</b>
             </span>
           ))}
           <button type="button" onClick={save} className="btn-press ml-auto h-9 bg-brand px-3 text-sm font-bold text-on-brand">
@@ -212,6 +226,9 @@ export function BuildEditor() {
             {t("save")}
           </button>
           <CopyButton text={shareUrl()} label={t("share")} done={t("shareDone")} className="h-10 px-3 text-sm" />
+          <button type="button" onClick={() => router.push(`/dofus/poutch?b=${save().id}`)} className="flex h-10 items-center gap-2 rounded-lg border border-brand px-3 text-sm font-semibold hover:bg-brand/10">
+            <Swords className="size-4" aria-hidden /> {t("poutchTest")}
+          </button>
           <button type="button" onClick={fresh} className="h-10 rounded-lg border border-border px-3 text-sm hover:bg-muted">
             {t("newBuild")}
           </button>
@@ -229,44 +246,13 @@ export function BuildEditor() {
         )}
 
         <div className="space-y-4 rounded-xl border border-border bg-card p-4">
-          {cls && (
-            <div className="flex items-center gap-3">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={cls.img} alt="" width={40} height={40} loading="lazy" className="size-10 rounded-md bg-muted object-contain" />
-              <p className="font-bold">{classLabel(cls, lang)}</p>
-            </div>
-          )}
           {weapon?.w && (
             <p className="text-sm">
               <span className="font-medium">{itemName(weapon, lang)}</span> · {t("weaponLine", { ap: weapon.w.ap, min: weapon.w.r[0], max: weapon.w.r[1], crit: weapon.w.c })}
             </p>
           )}
-          {STAT_GROUPS.map((g) => {
-            const keys = g.keys.filter(show);
-            if (!keys.length) return null;
-            return (
-              <div key={g.id}>
-                <h3 className="mb-1.5 text-xs font-semibold tracking-wide text-muted-foreground uppercase">{t(`groups.${g.id}` as "groups.main")}</h3>
-                <dl className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-1 text-sm">
-                  {keys.map((k) => {
-                    const v = result.stats[k];
-                    const over = k.startsWith("res") && v > RES_CAP;
-                    return (
-                      <div key={k} className="contents">
-                        <dt className="text-muted-foreground">{t(`stat.${k}` as "stat.ap")}</dt>
-                        <dd className={cn("text-right font-semibold tabular-nums", v < 0 && "text-danger")} title={over ? t("capHint", { n: RES_CAP }) : undefined}>
-                          {v}
-                          {PERCENT_KEYS.has(k) ? " %" : ""}
-                          {over ? " *" : ""}
-                        </dd>
-                      </div>
-                    );
-                  })}
-                </dl>
-              </div>
-            );
-          })}
-          <p className="text-[11px] text-muted-foreground">{t("capNote", { n: RES_CAP })}</p>
+          <div className="hidden lg:block"><SheetTotals stats={result.stats} /></div>
+          <SheetStats stats={result.stats} />
         </div>
 
         {result.sets.some((s) => s.count >= 2) && (
@@ -290,6 +276,11 @@ export function BuildEditor() {
       </aside>
 
       <div className="min-w-0 space-y-6 lg:col-start-1 lg:row-start-2">
+        <section className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_minmax(0,280px)]">
+          <input value={build.name} onChange={(e) => patch({ name: e.target.value.slice(0, 60) })} placeholder={t("buildNamePlaceholder")} aria-label={t("buildName")} className={cn(FIELD, "h-12 text-base text-foreground")} />
+          <SegmentedButtons label={t("roll")} value={build.roll} onChange={(r) => patch({ roll: r })} items={(["max", "avg", "min"] as Roll[]).map((r) => ({ id: r, label: t(`rolls.${r}` as "rolls.max") }))} />
+        </section>
+        <SheetPassives build={build} cat={cat} />
         <section className="space-y-3 rounded-xl border border-border bg-card p-4">
           <SectionTitle>{t("characteristics")}</SectionTitle>
           <p className="text-sm text-muted-foreground">{t("pointsHelp")}</p>
