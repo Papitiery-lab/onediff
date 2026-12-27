@@ -67,7 +67,7 @@ export function walk(from: Cell, to: Cell, blocked: ReadonlySet<string>, max: nu
 }
 
 /** Letters of the zone shapes we know how to draw. */
-const DRAWN = "PCXG+LTOQ";
+const DRAWN = "PCXG+LTOQVU";
 export const zoneKnown = (shape: number) => DRAWN.includes(String.fromCharCode(shape));
 
 /** Is `cell` in the zone of a spell cast from `from` on `aim`? A shape we cannot draw counts as its aimed cell alone. */
@@ -78,6 +78,7 @@ export function inZone(shape: number, p1: number, p2: number, from: Cell, aim: C
   const d = Math.abs(dx) + Math.abs(dy);
   const east = Math.abs(aim.x - from.x) >= Math.abs(aim.y - from.y);
   const ahead = east ? dx * Math.sign(aim.x - from.x) : dy * Math.sign(aim.y - from.y);
+  const side = east ? dy : dx;
   switch (String.fromCharCode(shape)) {
     case "C": return d <= p1 && d >= p2;
     case "O": return d === p1;
@@ -86,6 +87,9 @@ export function inZone(shape: number, p1: number, p2: number, from: Cell, aim: C
     case "G": return Math.max(Math.abs(dx), Math.abs(dy)) <= p1;
     case "+": return Math.abs(dx) === Math.abs(dy) && Math.abs(dx) <= p1;
     case "L": return (east ? dy === 0 : dx === 0) && ahead > 0 && ahead <= p1;
+    // Cone opening away from the caster (shovels), and half circle whose two arms come back beside the caster (scythes).
+    case "V": return ahead > 0 && ahead <= p1 && Math.abs(side) <= ahead;
+    case "U": return ahead < 0 && -ahead <= p1 && Math.abs(side) === -ahead;
     case "T": return (east ? dx === 0 : dy === 0) && d <= p1;
     default: return false;
   }

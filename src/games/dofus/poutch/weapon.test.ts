@@ -46,4 +46,23 @@ describe("the weapon of a build in the Poutch", () => {
     const t = { resistPct: zero, resistFlat: zero };
     expect([spellHit(hit, false, a, t)!.min, spellHit(hit, false, a, t, { weapon: true })!.min]).toEqual([200, 110]);
   });
+  const cells = (n: string, aim: { x: number; y: number }) => {
+    const h = named(n).hits[0];
+    const out: string[] = [];
+    for (let x = -4; x <= 8; x++) for (let y = -4; y <= 4; y++) if (inZone(h.shape, h.p1, h.p2, O, aim, { x, y })) out.push(`${x},${y}`);
+    return out;
+  };
+  const one = (z: string) => ALL.find((i) => i.w?.z === z && weaponOf(i)!.hits.length)!.n;
+  it("opens a shovel's cone behind the aimed cell, and brings a scythe's arms back beside the caster", () => {
+    expect(cells(one("V1"), { x: 1, y: 0 })).toEqual(["1,0", "2,-1", "2,0", "2,1"]);
+    expect(cells(one("U1"), { x: 2, y: 0 })).toEqual(["1,-1", "1,1", "2,0"]);
+    expect(cells(one("U1"), { x: 1, y: 0 })).toEqual(["0,-1", "0,1", "1,0"]);
+    expect(cells(one("L3"), { x: 1, y: 0 })).toEqual(["1,0", "2,0", "3,0", "4,0"]);
+  });
+  it("takes 10% off per cell away from the aimed one, up to the weapon's limit", () => {
+    const a: Attacker = { chars: zero, power: 0, damage: 0, elementDamage: zero, critDamage: 0, spellPct: 0, weaponPct: 0, meleePct: 0, rangedPct: 0 };
+    const t = { resistPct: zero, resistFlat: zero };
+    const line = [{ kind: "damage" as const, el: "a" as const, min: 100, max: 100, shape: 86, p1: 1, p2: 0, steps: 2 }];
+    expect([0, 1, 2, 3].map((away) => spellHit(line, false, a, t, { weapon: true, away })!.min)).toEqual([100, 90, 80, 80]);
+  });
 });

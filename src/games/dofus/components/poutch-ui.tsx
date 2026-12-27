@@ -146,11 +146,11 @@ export function PoutchUi() {
   /** What a cast on `aim` does to the dummy: nothing when it stands outside the zone. */
   const strike = (s: SimSpell, aim: Cell) => {
     const melee = dist(me, dummy) <= 1;
-    const by = { melee, weapon: !!s.weapon };
+    const by = { melee, weapon: !!s.weapon, away: dist(aim, dummy) };
     const hits = s.hits.filter((h) => inHit(h, aim, dummy));
     const range = spellHit(hits, s.status === "random", atk, tgt, by);
     const crit = spellHit(s.crit.filter((h) => inHit(h, aim, dummy)), s.status === "random", atk, tgt, { ...by, crit: true });
-    return { melee, range, crit, edge: !!range && !same(aim, dummy), el: hits[0] ? elementOf(hits[0].el, atk.chars) : null };
+    return { melee, range, crit, edge: !!range && !same(aim, dummy) && !s.weapon, el: hits[0] ? elementOf(hits[0].el, atk.chars) : null };
   };
 
   const cast = (s: SimSpell, aim: Cell) => {
@@ -261,7 +261,7 @@ export function PoutchUi() {
   const replay = (s: Sheet) => add(round.map((l) => {
     const sp = l.spell < 0 ? theirWeapon(l) : byId.get(l.spell);
     const lands = sp?.hits.filter((h) => inZone(h.shape, h.p1, h.p2, l.from, l.aim, l.to));
-    return { range: sp && lands ? spellHit(lands, sp.status === "random", boosted(s.atk, l.bonus), tgt, { melee: l.melee, weapon: !!sp.weapon }) : null };
+    return { range: sp && lands ? spellHit(lands, sp.status === "random", boosted(s.atk, l.bonus), tgt, { melee: l.melee, weapon: !!sp.weapon, away: dist(l.aim, l.to) }) : null };
   }));
   const mine = add(round);
   const theirs = otherSheet ? replay(otherSheet) : null;
@@ -399,7 +399,7 @@ export function PoutchUi() {
                           <span className="min-w-0 flex-1 leading-tight">
                             <span className="block truncate font-medium">{l.name}</span>
                             <span className="block text-xs text-muted-foreground">
-                              {[`${l.ap} ${t("stat.ap")}`, l.range ? (l.edge ? t("poutchByZone") : null) : l.gave.length ? null : t("poutchNoTarget"), l.swapped && t("poutchSwapped"), ...l.gave.map((g) => `${buffText(g)} (${turnsText(g.turns)})`)].filter(Boolean).join(", ")}
+                              {[`${l.ap} ${t("stat.ap")}`, l.range ? (same(l.aim, l.to) ? null : t("poutchByZone")) : l.gave.length ? null : t("poutchNoTarget"), l.swapped && t("poutchSwapped"), ...l.gave.map((g) => `${buffText(g)} (${turnsText(g.turns)})`)].filter(Boolean).join(", ")}
                             </span>
                           </span>
                           {l.range && (

@@ -23,7 +23,7 @@ export type Attacker = {
 };
 export type Target = { resistPct: PerElement; resistFlat: PerElement };
 /** How the hit is given: beside the target, critical, with the weapon instead of a spell. */
-export type HitWith = { melee?: boolean; crit?: boolean; weapon?: boolean };
+export type HitWith = { melee?: boolean; crit?: boolean; weapon?: boolean; /** Cells between the aimed cell and the target. */ away?: number };
 export type Range3 = { min: number; avg: number; max: number };
 
 const FOUR: Element[] = ["earth", "fire", "water", "air"];
@@ -48,7 +48,8 @@ export function spellHit(hits: Hit[], random: boolean, a: Attacker, t: Target, o
   if (!hits.length) return null;
   const lines = hits.map((h) => {
     const el = elementOf(h.el, a.chars);
-    return [hit(h.min, el, a, t, o), hit(h.max, el, a, t, o)];
+    const kept = (10 - Math.min(o.away ?? 0, h.steps ?? 0)) / 10;
+    return [Math.floor(hit(h.min, el, a, t, o) * kept), Math.floor(hit(h.max, el, a, t, o) * kept)];
   });
   const min = random ? Math.min(...lines.map((l) => l[0])) : lines.reduce((n, l) => n + l[0], 0);
   const max = random ? Math.max(...lines.map((l) => l[1])) : lines.reduce((n, l) => n + l[1], 0);

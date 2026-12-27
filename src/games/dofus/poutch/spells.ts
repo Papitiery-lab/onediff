@@ -92,8 +92,8 @@ const WEAPON_OTHER = new Set([261, 278, 179, 238, 233, 225, 255, 258, 163, 145])
 /** The weapon of a build as an attack of the Poutch: its own damage, cost, range, critical and zone. A critical hit adds the weapon's bonus to each line. */
 export function weaponOf(it: Item | undefined): SimSpell | null {
   if (!it?.w) return null;
-  const { ap, r, c, cb, m, l, d, z } = it.w;
-  const zone = { shape: (z ?? "P").charCodeAt(0), p1: Number(z?.slice(1) || 0), p2: 0 };
+  const { ap, r, c, cb, m, l, d, z, s } = it.w;
+  const zone = { shape: (z ?? "P").charCodeAt(0), p1: Number(z?.slice(1) || 0), p2: 0, ...(s ? { steps: s } : {}) };
   const hits: Hit[] = it.f.flatMap(([id, min, max]) => (WEAPON_HIT[id] ? [{ kind: WEAPON_HIT[id][0], el: WEAPON_HIT[id][1], min, max: Math.max(min, max), ...zone }] : []));
   return {
     id: -it.i, name: [it.n, it.e], text: ["", ""], img: itemIcon(it.ic), level: it.l, ap,
