@@ -138,11 +138,11 @@ export function CraftWorkshop() {
           <input
             type="text" inputMode="numeric" value={x.have || ""} placeholder="0" aria-label={t("craftOwn", { name })} maxLength={String(MAX_HAVE).length}
             onFocus={(e) => e.target.select()} onChange={(e) => change((c) => withHave(c, x.id, Number(e.target.value.replace(/\D/g, ""))))}
-            className="h-11 w-16 rounded-lg border border-border bg-background px-1 text-center text-base font-semibold tabular-nums"
+            className="h-11 w-14 rounded-lg border border-border bg-background px-1 sm:w-16 text-center text-base font-semibold tabular-nums"
           />
           <button type="button" aria-label={t("craftMore", { name })} onClick={() => change((c) => withHave(c, x.id, (c?.have?.[x.id] ?? 0) + 1))} className={step}><Plus className="size-4" aria-hidden /></button>
-          <span className={cn("min-w-16 px-1 text-base font-bold tabular-nums", ok && "text-success")}>/ {x.need.toLocaleString(lang)}</span>
-          <button type="button" aria-label={t("craftAllOf", { name })} disabled={ok} onClick={() => change((c) => withHave(c, x.id, x.need))} className="ml-auto inline-flex h-11 items-center whitespace-nowrap gap-1.5 rounded-lg border border-border px-3 text-sm hover:border-brand disabled:opacity-40"><CheckCheck className="size-4" aria-hidden />{t("craftAll")}</button>
+          <span className={cn("px-1 text-base font-bold whitespace-nowrap sm:min-w-16 tabular-nums", ok && "text-success")}>/ {x.need.toLocaleString(lang)}</span>
+          <button type="button" aria-label={t("craftAllOf", { name })} disabled={ok} onClick={() => change((c) => withHave(c, x.id, x.need))} className="ml-auto inline-flex h-11 items-center whitespace-nowrap gap-1.5 rounded-lg border border-border px-2.5 sm:px-3 text-sm hover:border-brand disabled:opacity-40"><CheckCheck className="hidden size-4 sm:block" aria-hidden />{t("craftAll")}</button>
         </div>
       </li>
     );
