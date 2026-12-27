@@ -18,6 +18,8 @@ export type Item = {
   f: Effect[];
   /** Set id. */
   s?: number;
+  /** 1 when no source is known in the data (no craft, drop, quest or shop): kept in the encyclopedia, never proposed by La Forge. */
+  u?: 1;
   /** Weapon: AP cost, range [min, max], critical chance, critical bonus, casts per turn. */
   /** Equip condition: [effectId, "<"|">"|"=", value] or ["and"|"or", ...conditions]. */
   q?: Cond;
@@ -90,6 +92,12 @@ export const emptyPoints = (): Points => ({ vit: 0, wis: 0, str: 0, int: 0, cha:
 export const newBuild = (id: string, now = new Date().toISOString()): Build => ({ id, at: now, name: "", cls: "", level: 200, roll: "max", slots: {}, points: emptyPoints(), scrolls: true, note: "", source: "editor" });
 
 /** Capital points a character has at a level (5 per level after the first, as in the game: an estimate shown as such). */
+/** Price of a characteristic point, the same for every class today: used while no class is chosen (Strength past 100 costs 2, 3, then 4). */
+const STANDARD_COST: Record<CapKey, [number, number][]> = {
+  vit: [[0, 1]], wis: [[0, 3]],
+  str: [[0, 1], [100, 2], [200, 3], [300, 4]], int: [[0, 1], [100, 2], [200, 3], [300, 4]], cha: [[0, 1], [100, 2], [200, 3], [300, 4]], agi: [[0, 1], [100, 2], [200, 3], [300, 4]],
+};
+export const costOf = (cls: ClassInfo | undefined, k: CapKey): [number, number][] => cls?.cost[k] ?? STANDARD_COST[k];
 export const capitalAt = (level: number) => Math.max(0, (level - 1) * 5);
 /** Capital points spent to put `n` points in a characteristic, given the class' price steps ([[from, price], …]). */
 export function capitalCost(steps: [number, number][] | undefined, n: number): number {
@@ -144,7 +152,7 @@ export function computeBuild(build: Build, byId: Map<number, Item>, setsById: Ma
   let used = 0;
   for (const k of Object.keys(build.points) as CapKey[]) {
     const n = Math.max(0, Math.floor(build.points[k] || 0));
-    used += capitalCost(cls?.cost[k], n);
+    used += capitalCost(costOf(cls, k), n);
     stats[{ vit: "vit", wis: "wis", str: "str", int: "int", cha: "cha", agi: "agi" }[k]] += n + (build.scrolls ? 100 : 0);
   }
   const seen = new Set<number>();

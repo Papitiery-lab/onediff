@@ -45,6 +45,8 @@ const items = [];
 for (const it of fr.items) {
   const slot = SLOT[it.type.name];
   if (!slot) continue;
+  // Items of the game masters ("(MJ)", "GM") and the prop set of the publisher ("Ankarton"): no player can own them.
+  if (/\bMJ\b|\bGM\b|Ankarton/.test(it.name)) continue;
   const e = enById.get(it.ankama_id);
   typeNames[it.type.id] = [it.type.name, e?.type.name ?? it.type.name];
   const f = [];
@@ -66,6 +68,16 @@ for (const it of fr.items) {
   void x;
   items.push(row);
 }
+// Items nobody can get. DofusDB says where each one comes from; the ones that are not sold, crafted, dropped or given are kept
+// but flagged (La Forge never proposes them), and the level 1 ones are the game masters' own gear: removed.
+for (let k = 0; k < items.length; k += 50) {
+  const page = await get(`https://api.beta.dofusdb.fr/items?%24limit=50&${items.slice(k, k + 50).map((i) => `id%5B%24in%5D%5B%5D=${i.i}`).join("&")}`);
+  for (const d of page.data) {
+    const known = d.isSaleable || d.hasRecipe || [d.dropMonsterIds, d.dropTemporisMonsterIds, d.questsThatReward, d.achievementsThatReward].some((l) => l?.length);
+    if (!known) items.find((i) => i.i === d.id).u = 1;
+  }
+}
+for (let k = items.length - 1; k >= 0; k--) if (items[k].u && items[k].l === 1) items.splice(k, 1);
 items.sort((a, b) => b.l - a.l || a.n.localeCompare(b.n, "fr"));
 
 const enSet = new Map(setsEn.sets.map((s) => [s.ankama_id, s]));
