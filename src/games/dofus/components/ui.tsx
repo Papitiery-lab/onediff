@@ -25,7 +25,7 @@ export function SegmentedButtons<T extends string>({ label, items, value, onChan
 export type ClassOpt = { slug: string; name: string; img: string };
 
 /** The classes as icons to tap (one choice): a framed grid, the chosen one ringed in the game's colour. */
-export function ClassPicker({ label, classes, value, onChange, allowNone, noneLabel, names }: { label: string; classes: ClassOpt[]; value: string; onChange: (slug: string) => void; allowNone?: boolean; noneLabel?: string; /** Writes the name under each icon. */ names?: boolean }) {
+export function ClassPicker({ label, classes, value, onChange, allowNone, noneLabel }: { label: string; classes: ClassOpt[]; value: string; onChange: (slug: string) => void; allowNone?: boolean; noneLabel?: string }) {
   return (
     <div role="radiogroup" aria-label={label} className="grid grid-cols-5 gap-1.5 min-[420px]:grid-cols-7 sm:grid-cols-10">
       {allowNone && (
@@ -34,10 +34,9 @@ export function ClassPicker({ label, classes, value, onChange, allowNone, noneLa
         </button>
       )}
       {classes.map((c) => (
-        <button key={c.slug} type="button" role="radio" aria-checked={value === c.slug} aria-label={c.name} title={c.name} onClick={() => onChange(c.slug)} className={cn("grid place-items-center rounded-lg border p-1", !names && "aspect-square", " transition-colors", value === c.slug ? "border-brand bg-brand/15 ring-1 ring-brand" : "border-border bg-background hover:border-brand/50")}>
+        <button key={c.slug} type="button" role="radio" aria-checked={value === c.slug} aria-label={c.name} title={c.name} onClick={() => onChange(c.slug)} className={cn("grid aspect-square place-items-center rounded-lg border p-1 transition-colors", value === c.slug ? "border-brand bg-brand/15 ring-1 ring-brand" : "border-border bg-background hover:border-brand/50")}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={c.img} alt="" width={40} height={40} loading="lazy" className="size-full max-h-10 max-w-10 object-contain" />
-          {names && <span className="w-full truncate text-center text-[10px] leading-tight tracking-tight min-[420px]:text-[11px] min-[420px]:tracking-normal">{c.name}</span>}
         </button>
       ))}
     </div>

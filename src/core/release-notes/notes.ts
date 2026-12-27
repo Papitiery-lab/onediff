@@ -20,42 +20,6 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 export const NOTES: ReleaseNote[] = [
   {
     date: "2026-12-27",
-    title: b("Dofus : l'atelier de craft", "Dofus: the craft workshop"),
-    summary: b(
-      "Choisis un build : l'atelier réunit toutes les ressources à trouver, et tu notes ce que tu as déjà.",
-      "Pick a build: the workshop adds up every resource to find, and you note what you already have.",
-    ),
-    groups: [
-      {
-        title: b("Dofus", "Dofus"),
-        items: [
-          b("Toutes les ressources d'un build en une seule liste, rangées par type, avec les objets qui les demandent.", "Every resource of a build in one list, sorted by type, with the items that ask for them."),
-          b("Note ce que tu as : l'atelier te dit ce qu'il manque, et garde tes quantités avec le build.", "Note what you have: the workshop tells you what is missing, and keeps your quantities with the build."),
-          b("Copie la liste de ce qu'il te manque en un geste, pour l'hôtel des ventes ou tes amis.", "Copy the list of what you are missing in one tap, for the auction house or your friends."),
-        ],
-      },
-    ],
-  },
-  {
-    date: "2026-12-27",
-    title: b("Dofus : le Poutch et La Forge plus simples sur téléphone", "Dofus: the Poutch and The Forge, easier on a phone"),
-    summary: b(
-      "Change de classe d'un geste au Poutch, repère tes sorts par type, et place tes points de caractéristiques sans calculer.",
-      "Switch class in one tap at the Poutch, spot your spells by type, and place your characteristic points without doing the maths.",
-    ),
-    groups: [
-      {
-        title: b("Dofus", "Dofus"),
-        items: [
-          b("Poutch : la classe se change en haut de la grille, avec le nom de chaque classe sous son icône.", "Poutch: change class right above the board, with the name of each class under its icon."),
-          b("Poutch : attaques, boosts, déplacements, pièges et invocations ont chacun leur signe, sur les boutons et sur les sorts.", "Poutch: attacks, boosts, moves, traps and summons each have their own sign, on the buttons and on the spells."),
-          b("La Forge : points restants, coût du point suivant et bouton « Max » pour chaque caractéristique.", "The Forge: points left, cost of the next point and a \"Max\" button for each characteristic."),
-        ],
-      },
-    ],
-  },
-  {
-    date: "2026-12-27",
     title: b("Dofus : trouve ton meilleur tour", "Dofus: find your best turn"),
     summary: b(
       "Le Poutch te dit quels sorts lancer, et dans quel ordre, pour faire le plus de dégâts avec ton stuff.",

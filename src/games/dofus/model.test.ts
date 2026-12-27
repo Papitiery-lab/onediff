@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { capitalAt, capitalCost, costOf, pointsFor, computeBuild, decodeBuild, encodeBuild, newBuild, parseItemList, slotsFor, withExo, type Item, type ItemSet } from "./model";
+import { capitalCost, computeBuild, decodeBuild, encodeBuild, newBuild, parseItemList, slotsFor, withExo, type Item, type ItemSet } from "./model";
 
 const item = (i: number, n: string, k: Item["k"], f: Item["f"], extra: Partial<Item> = {}): Item => ({ i, n, e: n, k, t: 1, l: 200, ic: 1, f, ...extra });
 const ITEMS = [
@@ -90,16 +90,5 @@ describe("exos", () => {
     expect(decodeBuild(encodeBuild({ ...base, exo: { cloak: "mp" } }), "z")?.exo).toEqual({ cloak: "mp" });
     expect(decodeBuild(encodeBuild({ ...base, exo: { cloak: "vit", nope: "ap", ring1: "ap", ring2: "ap" } as never }), "z")?.exo).toEqual({ ring1: "ap" });
     expect(decodeBuild(encodeBuild(base), "z")).not.toHaveProperty("exo");
-  });
-});
-
-describe("capital points", () => {
-  it("prices a characteristic by steps and finds the most that fits", () => {
-    const agi = costOf(undefined, "agi");
-    expect(capitalCost(agi, 300)).toBe(600);
-    expect(pointsFor(costOf(undefined, "vit"), capitalAt(200) - capitalCost(agi, 300))).toBe(395);
-    expect(pointsFor(agi, capitalAt(200) - 600)).toBe(231);
-    expect(pointsFor(costOf(undefined, "wis"), 8)).toBe(2);
-    expect(pointsFor(agi, -5)).toBe(0);
   });
 });
