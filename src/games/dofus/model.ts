@@ -55,7 +55,7 @@ export const STAT_BY_ID: Record<number, string> = {
   49: "dmgNeutral", 48: "dmgEarth", 61: "dmgFire", 27: "dmgWater", 47: "dmgAir",
   34: "resNeutral", 63: "resEarth", 37: "resFire", 17: "resWater", 16: "resAir",
   33: "flatResNeutral", 15: "flatResEarth", 14: "flatResFire", 82: "flatResWater", 60: "flatResAir",
-  108: "rangedRes", 65: "meleeRes", 71: "rangedDmg",
+  108: "rangedRes", 65: "meleeRes", 71: "rangedDmg", 40: "meleeDmg", 41: "weaponDmg", 93: "spellDmg",
 };
 export const STAT_KEYS = [...new Set(Object.values(STAT_BY_ID))];
 export type StatKey = string;
@@ -65,12 +65,12 @@ export const STAT_GROUPS: { id: "main" | "mobility" | "defense" | "offense" | "c
   { id: "main", keys: ["ap", "mp", "range", "summons", "init", "vit"] },
   { id: "mobility", keys: ["flee", "lock", "apDodge", "mpDodge", "apLoss", "mpLoss"] },
   { id: "defense", keys: ["resNeutral", "resEarth", "resFire", "resWater", "resAir", "flatResNeutral", "flatResEarth", "flatResFire", "flatResWater", "flatResAir", "critRes", "pushRes", "meleeRes", "rangedRes"] },
-  { id: "offense", keys: ["dmg", "dmgNeutral", "dmgEarth", "dmgFire", "dmgWater", "dmgAir", "power", "crit", "critDmg", "pushDmg", "heal", "rangedDmg"] },
+  { id: "offense", keys: ["dmg", "dmgNeutral", "dmgEarth", "dmgFire", "dmgWater", "dmgAir", "power", "crit", "critDmg", "pushDmg", "heal", "meleeDmg", "rangedDmg", "weaponDmg", "spellDmg"] },
   { id: "characteristics", keys: ["str", "int", "cha", "agi", "wis", "pp"] },
 ];
 /** Percent resistances stop counting past this value (usual cap; shown as a hint, the raw total stays visible). */
 export const RES_CAP = 50;
-export const PERCENT_KEYS = new Set(["resNeutral", "resEarth", "resFire", "resWater", "resAir", "crit", "meleeRes", "rangedRes", "rangedDmg"]);
+export const PERCENT_KEYS = new Set(["resNeutral", "resEarth", "resFire", "resWater", "resAir", "crit", "meleeRes", "rangedRes", "meleeDmg", "rangedDmg", "weaponDmg", "spellDmg"]);
 
 export type Roll = "max" | "avg" | "min";
 export type Points = Record<CapKey, number>;
@@ -85,6 +85,8 @@ export type Build = {
   points: Points;
   scrolls: boolean;
   note: string;
+  /** The character drawn on the sheet: "f" for the female one. No effect on the numbers. */
+  sex?: "m" | "f";
   /** Where it was started from: a share link, a pasted list, or 1DIFF's own editor. */
   source?: "editor" | "link" | "list" | "copy";
 };

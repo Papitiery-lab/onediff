@@ -1,0 +1,212 @@
+"use client";
+
+import type { CSSProperties, ReactNode } from "react";
+import { useLocale, useTranslations } from "next-intl";
+import { Plus } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { SectionTitle } from "@/components/common/section-title";
+import { itemName, type Catalog } from "../catalog-lite";
+import passives from "../data/passives.json";
+import { lookOf } from "../look";
+import { PERCENT_KEYS, RES_CAP, SLOT_IDS, STAT_GROUPS, itemIcon, type Build, type SlotId } from "../model";
+import { survivability } from "../solver";
+import { ClassFigure } from "./class-figure";
+
+type Lang = "fr" | "en";
+type Passive = [nameFr: string, nameEn: string, fr: string[], en: string[]];
+const PASSIVES = passives as unknown as Record<string, Passive>;
+
+const LEFT: SlotId[] = ["hat", "amulet", "cloak", "belt", "boots"];
+const RELICS: SlotId[] = ["d1", "d2", "d3", "d4", "d5", "d6"];
+const bigIcon = (ic: number) => itemIcon(ic).replace("-64.png", "-128.png");
+
+/** The stage: the character wearing the build, its places on both sides, the Dofus and trophies under it. Any place opens the picker. */
+export function CharacterStage({ build, cat, open, onOpen, sex, symbol, children }: { build: Build; cat: Catalog; open: SlotId | null; onOpen: (s: SlotId) => void; sex: "m" | "f"; symbol?: string; children?: ReactNode }) {
+  const t = useTranslations("Dofus");
+  const lang = useLocale() as Lang;
+  const itemOf = (s: SlotId) => (build.slots[s] == null ? undefined : cat.itemById.get(build.slots[s] as number));
+  // A pet and a mount share one place in the game: one tile for both.
+  const beast: SlotId = build.slots.mount != null ? "mount" : "pet";
+  const right: SlotId[] = ["weapon", "shield", "ring1", "ring2", beast];
+  const icons = Object.fromEntries(SLOT_IDS.flatMap((s) => { const it = itemOf(s); return it ? [[s, bigIcon(it.ic)]] : []; })) as Partial<Record<SlotId, string>>;
+  const look = lookOf(build.cls, sex);
+  const tile = (s: SlotId, relic = false) => {
+    const it = itemOf(s);
+    const name = s === beast ? t("petOrMount") : t(`slots.${s}` as "slots.amulet");
+    const active = open === s || (s === beast && (open === "pet" || open === "mount"));
+    return (
+      <button
+        key={s}
+        type="button"
+        onClick={() => onOpen(s)}
+        aria-expanded={active}
+        aria-label={`${name} : ${it ? itemName(it, lang) : t("empty")}`}
+        title={it ? itemName(it, lang) : name}
+        className={cn(
+          "group relative grid aspect-square w-full place-items-center border bg-background/75 transition-colors hover:border-brand",
+          relic ? "rounded-full" : "rounded-xl",
+          active ? "border-brand ring-2 ring-brand/50" : "border-border",
+          it && it.l > build.level && "border-danger",
+        )}
+      >
+        {it ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={bigIcon(it.ic)} alt="" width={64} height={64} className="size-[84%] object-contain" />
+        ) : (
+          <>
+            <Plus className="size-4 text-muted-foreground group-hover:text-foreground" aria-hidden />
+            {!relic && <span className="absolute inset-x-0 bottom-0.5 truncate px-0.5 text-center text-[10px] leading-tight text-muted-foreground">{s === beast ? t("slotPet") : name}</span>}
+          </>
+        )}
+        {it && PASSIVES[it.i] && <span className="absolute -top-1 -right-1 size-3 rounded-full border-2 border-background bg-mustard" title={PASSIVES[it.i][lang === "en" ? 1 : 0]} />}
+      </button>
+    );
+  };
+  return (
+    <div
+      style={{ "--c1": look[4], "--c2": look[2] } as CSSProperties}
+      className="relative overflow-hidden rounded-2xl border border-border bg-[radial-gradient(75%_60%_at_50%_42%,color-mix(in_oklab,var(--c1)_34%,var(--card)),var(--card)_78%)] p-2.5 sm:p-4"
+    >
+      {symbol && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={symbol} alt="" aria-hidden className="pointer-events-none absolute top-1/2 left-1/2 w-[78%] max-w-md -translate-x-1/2 -translate-y-[62%] opacity-[.13]" />
+      )}
+      {children && <div className="relative mb-2">{children}</div>}
+      <div className="relative mx-auto grid max-w-2xl grid-cols-[54px_minmax(0,1fr)_54px] items-center gap-1 sm:grid-cols-[72px_minmax(0,1fr)_72px]">
+        <div className="grid gap-1.5">{LEFT.map((s) => tile(s))}</div>
+        <ClassFigure cls={build.cls} sex={sex} icons={icons} label={t("sheetFigure")} className="mx-auto h-auto w-full max-w-[400px]" />
+        <div className="grid gap-1.5">{right.map((s) => tile(s))}</div>
+      </div>
+      <div role="group" aria-label={t("relics")} className="relative mx-auto mt-2 grid max-w-md grid-cols-6 gap-1.5 sm:gap-2">
+        {RELICS.map((s) => tile(s, true))}
+      </div>
+    </div>
+  );
+}
+
+const ELEMENTS = [
+  { id: "elNeutral", stat: "str", dmg: "dmgNeutral", res: "resNeutral", flat: "flatResNeutral", color: "#a7a196" },
+  { id: "elEarth", stat: "str", dmg: "dmgEarth", res: "resEarth", flat: "flatResEarth", color: "#b3793f" },
+  { id: "elFire", stat: "int", dmg: "dmgFire", res: "resFire", flat: "flatResFire", color: "#e2552c" },
+  { id: "elWater", stat: "cha", dmg: "dmgWater", res: "resWater", flat: "flatResWater", color: "#3b97d8" },
+  { id: "elAir", stat: "agi", dmg: "dmgAir", res: "resAir", flat: "flatResAir", color: "#55ab50" },
+] as const;
+const IN_TABLE = new Set<string>(ELEMENTS.flatMap((e) => [e.stat, e.dmg, e.res, e.flat]));
+const TOP = ["ap", "mp", "range", "vit", "crit"] as const;
+const REST = [...new Set(["power", "dmg", ...STAT_GROUPS.flatMap((g) => g.keys)])].filter((k) => !IN_TABLE.has(k) && !(TOP as readonly string[]).includes(k));
+
+/** The numbers a player checks first, on one line. */
+export function SheetTotals({ stats }: { stats: Record<string, number> }) {
+  const t = useTranslations("Dofus");
+  return (
+    <dl className="grid grid-cols-6 divide-x divide-border rounded-xl border border-border bg-card py-2.5 text-center">
+      {TOP.map((k) => (
+        <div key={k} className="flex flex-col-reverse">
+          <dt className="truncate px-0.5 text-[11px] text-muted-foreground">{k === "crit" ? t("critShort") : t(`stat.${k}` as "stat.ap")}</dt>
+          <dd className="text-lg leading-tight font-bold tabular-nums sm:text-xl">{stats[k]}{k === "crit" ? " %" : ""}</dd>
+        </div>
+      ))}
+      <div className="flex flex-col-reverse" title={t("survHint")}>
+        <dt className="truncate px-0.5 text-[11px] text-muted-foreground">{t("stat.surv")}</dt>
+        <dd className="text-lg leading-tight font-bold tabular-nums sm:text-xl">{survivability(stats)}</dd>
+      </div>
+    </dl>
+  );
+}
+
+/** Attack and defence side by side for each element, then every other stat the build changes. */
+export function SheetStats({ stats }: { stats: Record<string, number> }) {
+  const t = useTranslations("Dofus");
+  const rest = REST.filter((k) => stats[k]);
+  const best = Math.max(...ELEMENTS.map((e) => stats[e.stat] + stats[e.dmg]));
+  return (
+    <div className="space-y-4">
+      <table className="w-full text-sm tabular-nums">
+        <caption className="sr-only">{t("elementsTitle")}</caption>
+        <thead>
+          <tr className="text-[11px] text-muted-foreground [&>th]:pb-1.5 [&>th]:font-normal">
+            <th scope="col" className="text-left">{t("elementsTitle")}</th>
+            <th scope="col" className="text-right">{t("elStat")}</th>
+            <th scope="col" className="text-right">{t("elDmg")}</th>
+            <th scope="col" className="w-[34%] pl-4 text-left">{t("elRes")}</th>
+            <th scope="col" className="text-right">{t("elFlat")}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {ELEMENTS.map((e) => {
+            const res = stats[e.res];
+            const main = stats[e.stat] + stats[e.dmg] === best;
+            return (
+              <tr key={e.id} className="border-t border-border [&>td]:py-2">
+                <th scope="row" className="text-left font-medium">
+                  <span className="mr-2 inline-block size-2.5 rounded-[3px]" style={{ background: e.color }} aria-hidden />
+                  {t(e.id)}
+                </th>
+                <td className={cn("text-right", main ? "font-bold" : "")}>{stats[e.stat]}</td>
+                <td className={cn("text-right", main ? "font-bold" : "")}>{stats[e.dmg]}</td>
+                <td className="pl-4">
+                  <span className="flex items-center gap-2">
+                    <span className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-muted" aria-hidden>
+                      <span className="block h-full rounded-full" style={{ width: `${(Math.min(RES_CAP, Math.max(0, res)) / RES_CAP) * 100}%`, background: e.color }} />
+                    </span>
+                    <span className={cn("w-10 text-right", res < 0 && "text-danger", res > RES_CAP && "font-semibold")} title={res > RES_CAP ? t("capHint", { n: RES_CAP }) : undefined}>{res} %</span>
+                  </span>
+                </td>
+                <td className={cn("text-right", stats[e.flat] < 0 && "text-danger")}>{stats[e.flat]}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+      <dl className="grid grid-cols-2 gap-x-5 border-t border-border pt-2 text-sm">
+          <div className="flex items-baseline justify-between gap-2 py-1 lg:hidden" title={t("survHint")}>
+            <dt className="text-muted-foreground">{t("stat.surv")}</dt>
+            <dd className="font-semibold tabular-nums">{survivability(stats)}</dd>
+          </div>
+          {rest.map((k) => (
+            <div key={k} className="flex items-baseline justify-between gap-2 py-1">
+              <dt className="min-w-0 leading-tight text-muted-foreground">{t(`stat.${k}` as "stat.ap")}</dt>
+              <dd className={cn("shrink-0 font-semibold tabular-nums", stats[k] < 0 && "text-danger")}>{stats[k]}{PERCENT_KEYS.has(k) ? " %" : ""}</dd>
+            </div>
+          ))}
+        </dl>
+      <p className="text-[11px] text-muted-foreground">{t("capNote", { n: RES_CAP })}</p>
+    </div>
+  );
+}
+
+/** What the worn Dofus and legendary items do in a fight, in the game's own words. */
+export function SheetPassives({ build, cat }: { build: Build; cat: Catalog }) {
+  const t = useTranslations("Dofus");
+  const lang = useLocale() as Lang;
+  const en = lang === "en";
+  const worn = SLOT_IDS.flatMap((s) => {
+    const it = build.slots[s] == null ? undefined : cat.itemById.get(build.slots[s] as number);
+    return it && PASSIVES[it.i] ? [it] : [];
+  });
+  return (
+    <section className="space-y-3">
+      <SectionTitle>{t("passives")}</SectionTitle>
+      <p className="text-sm text-muted-foreground">{worn.length ? t("passivesHint") : t("noPassive")}</p>
+      {worn.length > 0 && (
+        <ul className="grid gap-x-6 gap-y-4 sm:grid-cols-2">
+          {worn.map((it) => {
+            const p = PASSIVES[it.i];
+            return (
+              <li key={it.i} className="grid grid-cols-[44px_minmax(0,1fr)] gap-3">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={itemIcon(it.ic)} alt="" width={44} height={44} loading="lazy" className="size-11 object-contain" />
+                <div className="min-w-0 space-y-1 text-sm">
+                  <p className="leading-tight font-semibold">{itemName(it, lang)}</p>
+                  {(en ? p[3] : p[2]).map((l) => (
+                    <p key={l} className="leading-snug text-muted-foreground">{l}</p>
+                  ))}
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </section>
+  );
+}
