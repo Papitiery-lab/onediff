@@ -18,14 +18,14 @@ export type PoutchSpell = {
   mpDrain?: number;
 };
 
-/** Sacrieur spells simulated so far (top rank, read from DofusDB). Sight and line rules to verify in game. */
+/** Sacrieur spells simulated so far (top rank, read from DofusDB). `perTurn` is the limit on ONE target (2 for all six), the Poutch being the only one. */
 export const SACRIEUR: PoutchSpell[] = [
-  { id: "hemorragie", ap: 3, range: { min: 1, max: 1 }, el: "air", min: 22, max: 26, perTurn: 3 },
-  { id: "assaut", ap: 2, range: { min: 1, max: 2 }, el: "air", min: 14, max: 17, perTurn: 3, swap: true },
-  { id: "desolation", ap: 4, range: { min: 1, max: 4 }, el: "air", min: 26, max: 30, perTurn: null, mpDrain: 3 },
-  { id: "supplice", ap: 3, range: { min: 1, max: 1 }, el: "earth", min: 22, max: 26, perTurn: null },
-  { id: "stase", ap: 3, range: { min: 1, max: 5 }, el: "water", min: 20, max: 24, perTurn: null },
-  { id: "absorption", ap: 3, range: { min: 1, max: 6 }, el: "fire", min: 20, max: 24, perTurn: null },
+  { id: "hemorragie", ap: 3, range: { min: 1, max: 1 }, el: "air", min: 22, max: 26, perTurn: 2 },
+  { id: "assaut", ap: 2, range: { min: 1, max: 2 }, el: "air", min: 14, max: 17, perTurn: 2, swap: true },
+  { id: "desolation", ap: 4, range: { min: 1, max: 4, line: true }, el: "air", min: 26, max: 30, perTurn: 2, mpDrain: 3 },
+  { id: "supplice", ap: 3, range: { min: 1, max: 1 }, el: "earth", min: 22, max: 26, perTurn: 2 },
+  { id: "stase", ap: 3, range: { min: 1, max: 5, sight: false }, el: "water", min: 20, max: 24, perTurn: 2 },
+  { id: "absorption", ap: 3, range: { min: 1, max: 6 }, el: "fire", min: 20, max: 24, perTurn: 2 },
 ];
 
 /** Spells that depend on life, states, summons or allies: listed, never simulated, never given a fake number. */
