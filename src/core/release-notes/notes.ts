@@ -19,6 +19,20 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 
 export const NOTES: ReleaseNote[] = [
   {
+    date: "2026-12-28",
+    title: b("Dofus : le Bellaphone au complet", "Dofus: the complete Bellaphone"),
+    summary: b("Ses six sorts de lignée et ses sorts de Bellaura se testent au Poutch.", "Its six lineage spells and its Bellaura spells can be tried at the Poutch."),
+    groups: [
+      {
+        title: b("Dofus", "Dofus"),
+        items: [
+          b("Les six sorts de lignée rejoignent le Bellaphone, dans l'encyclopédie et au Poutch.", "The six lineage spells join the Bellaphone, in the encyclopedia and at the Poutch."),
+          b("Tertre Enseveli, Ziggourat, Jusant, Pyrolyse, Trombe Marine et Barkhane affichent leurs dégâts, avec la Bellaura à sa taille de base.", "Buried Mound, Ziggurat, Ebb Tide, Pyrolysis, Waterspout and Barchan show their damage, with the Bellaura at its base size."),
+        ],
+      },
+    ],
+  },
+  {
     date: "2026-12-27",
     title: b("Dofus : la Maîtrise d'Arme au Poutch", "Dofus: Weapon Skill at the Poutch"),
     summary: b("Lance Maîtrise d'Arme, puis frappe : ton arme gagne 300 de Puissance pendant 3 tours.", "Cast Weapon Skill, then strike: your weapon gains 300 Power for 3 turns."),
