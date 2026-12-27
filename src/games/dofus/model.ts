@@ -1,3 +1,4 @@
+import { cleanPlaces, isDraco, isRune, MAGEABLE, worked, type Mage } from "./mage";
 import { cleanMode, type PlayMode } from "./modes";
 
 /**
@@ -75,8 +76,6 @@ export const STAT_GROUPS: { id: "main" | "mobility" | "defense" | "offense" | "c
 export const RES_CAP = 50;
 export const PERCENT_KEYS = new Set(["resNeutral", "resEarth", "resFire", "resWater", "resAir", "crit", "meleeRes", "rangedRes", "meleeDmg", "rangedDmg", "weaponDmg", "spellDmg"]);
 
-/** What a mage profession can work on, checked against the game's own mage skills (DofusDB): not pets, mounts, Dofus or trophies. */
-const MAGEABLE = new Set<Slot>(["amulet", "ring", "belt", "boots", "hat", "cloak", "shield", "weapon"]);
 export type Exo = "ap" | "mp" | "range";
 export const EXO_KEYS: Exo[] = ["ap", "mp", "range"];
 const EXO_EFFECT: Record<Exo, number> = { ap: 12, mp: 8, range: 31 };
@@ -112,6 +111,10 @@ export type Build = {
   points: Points;
   /** Exotic bonuses added by magecraft: +1 AP, MP or range on a place. */
   exo?: Partial<Record<SlotId, Exo>>;
+  /** Transcendence runes or lines pushed over, by place. */
+  rune?: Mage["rune"];
+  /** Dracorunes, by place. */
+  draco?: Mage["draco"];
   /** How it is played (elements when corrected by hand, style). No effect on the numbers. */
   mode?: PlayMode;
   scrolls: boolean;
@@ -197,7 +200,7 @@ export function computeBuild(build: Build, byId: Map<number, Item>, setsById: Ma
     if (seen.has(item.i)) warnings.add("duplicate");
     seen.add(item.i);
     if (item.l > build.level) warnings.add("level");
-    add(item.f, build.roll);
+    add(worked(item, build.rune?.[id], build.draco?.[id], build.exo?.[id] != null && canExo(item, build.exo[id] as Exo)), build.roll);
     if (item.s) perSet.set(item.s, (perSet.get(item.s) ?? 0) + 1);
   }
   const sets: Computed["sets"] = [];
@@ -261,12 +264,12 @@ export function parseItemList(text: string, items: Item[]): { slots: Partial<Rec
   return { slots, unknown };
 }
 
-type Packed = { n: string; c: string; l: number; r: Roll; s: number[]; p: number[]; sc: 0 | 1; o: string; x?: Build["exo"]; m?: PlayMode };
+type Packed = { n: string; c: string; l: number; r: Roll; s: number[]; p: number[]; sc: 0 | 1; o: string; x?: Build["exo"]; m?: PlayMode; u?: Build["rune"]; d?: Build["draco"] };
 const POINT_ORDER: CapKey[] = ["vit", "wis", "str", "int", "cha", "agi"];
 
 /** A build as a short text for a share link (URL-safe). Nothing about the player is in it. */
 export function encodeBuild(b: Build): string {
-  const packed: Packed = { n: b.name, c: b.cls, l: b.level, r: b.roll, s: SLOT_IDS.map((s) => b.slots[s] ?? 0), p: POINT_ORDER.map((k) => b.points[k]), sc: b.scrolls ? 1 : 0, o: b.note, ...(b.exo && Object.keys(b.exo).length ? { x: b.exo } : {}), ...(b.mode ? { m: b.mode } : {}) };
+  const packed: Packed = { n: b.name, c: b.cls, l: b.level, r: b.roll, s: SLOT_IDS.map((s) => b.slots[s] ?? 0), p: POINT_ORDER.map((k) => b.points[k]), sc: b.scrolls ? 1 : 0, o: b.note, ...(b.exo && Object.keys(b.exo).length ? { x: b.exo } : {}), ...(b.mode ? { m: b.mode } : {}), ...(b.rune && Object.keys(b.rune).length ? { u: b.rune } : {}), ...(b.draco && Object.keys(b.draco).length ? { d: b.draco } : {}) };
   const bytes = new TextEncoder().encode(JSON.stringify(packed));
   let bin = "";
   for (const x of bytes) bin += String.fromCharCode(x);
@@ -280,7 +283,11 @@ export function decodeBuild(code: string, id: string, now = new Date().toISOStri
     const num = (x: unknown, max: number) => (typeof x === "number" && Number.isFinite(x) ? Math.min(max, Math.max(0, Math.floor(x))) : 0);
     const exo = cleanExo(p.x);
     const mode = cleanMode(p.m);
+    const rune = cleanPlaces(p.u, SLOT_IDS, isRune);
+    const draco = cleanPlaces(p.d, SLOT_IDS, isDraco);
     return {
+      ...(rune ? { rune } : {}),
+      ...(draco ? { draco } : {}),
       ...(mode ? { mode } : {}),
       ...(exo ? { exo } : {}),
       id, at: now, name: String(p.n ?? "").slice(0, 60), cls: String(p.c ?? "").slice(0, 24), level: Math.min(200, Math.max(1, num(p.l, 200) || 200)),
