@@ -8401,6 +8401,7 @@
     "koliCritWord": "Critique",
     "koliCardSummons": "Invoque : {name}",
     "koliCardNotPlayed": "Pas encore joué dans ce combat. Le texte du jeu te dit ce qu'il fait.",
+    "koliCardHit": "attaque {n}",
     "koliCardPartly": "Une partie de son effet n'est pas encore jouée dans notre combat.",
     "koliCardBareMelee": "Avec ton stuff, au contact, sur une cible sans résistance. Provisoire.",
     "koliCardBareRanged": "Avec ton stuff, à distance, sur une cible sans résistance. Provisoire.",

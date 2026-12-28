@@ -69,7 +69,7 @@ export function SpellCard({ spell, now, cells = 0, short }: { spell: SimSpell; n
               const el = elementOf(h.el, atk.chars);
               return (
                 <tr key={i}>
-                  <th scope="row" className="py-0.5 text-left font-medium"><span className="flex items-center gap-1.5"><StatIcon k={h.kind === "steal" ? `steal${el[0].toUpperCase()}${el.slice(1)}` : EL_STAT[el]} />{t(`poutchEl_${el}`)}{h.kind === "steal" && ` (${t("poutchSteal")})`}</span></th>
+                  <th scope="row" className="py-0.5 text-left font-medium"><span className="flex items-center gap-1.5"><StatIcon k={h.kind === "steal" ? `steal${el[0].toUpperCase()}${el.slice(1)}` : EL_STAT[el]} />{t(`poutchEl_${el}`)}{h.kind === "steal" && ` (${t("poutchSteal")})`}{spell.status !== "random" && spell.hits.some((o, j) => j !== i && elementOf(o.el, atk.chars) === el) && <span className="text-xs text-muted-foreground">{t("koliCardHit", { n: i + 1 })}</span>}</span></th>
                   <td className="text-right font-bold">{say(deal([h], false))}</td>
                   {chance > 0 && <td className="text-right font-bold text-[#ffd98a]">{spell.crit[i] ? say(deal([spell.crit[i]], true)) : ""}</td>}
                 </tr>
@@ -90,7 +90,7 @@ export function SpellCard({ spell, now, cells = 0, short }: { spell: SimSpell; n
       )}
       {spell.text[en] && <p className={cn("text-xs text-muted-foreground", short && "line-clamp-6")}>{spell.text[en].replace(/\{\{[^}]*::([^}]*)\}\}/g, "$1")}</p>}
       {missing && <p className="flex items-start gap-1.5 rounded-lg bg-mustard/15 px-2 py-1.5 text-xs"><Construction className="mt-0.5 size-3.5 shrink-0" aria-hidden />{t(missing)}</p>}
-      {now.can && spell.hits.length > 0 && <p className="text-[11px] text-muted-foreground">{t(melee ? "koliCardBareMelee" : "koliCardBareRanged")}</p>}
+      {now.can && spell.hits.length > 0 && <p className="text-xs text-muted-foreground">{t(melee ? "koliCardBareMelee" : "koliCardBareRanged")}</p>}
     </div>
   );
 }

@@ -43,7 +43,7 @@ export function FighterSheet({ unit: u, sheet, active, points, room, name, gear,
         <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-white/15" aria-hidden><div className={cn("h-full rounded-full", u.side ? "bg-danger" : u.seat ? "bg-[#22b8cf]" : "bg-info")} style={{ width: `${(u.hp / u.max) * 100}%` }} /></div>
       </div>
       <p className="flex flex-wrap gap-x-3 gap-y-1 text-sm tabular-nums">
-        <StatText k="ap"><b>{points.ap}</b> {t("stat.ap")}</StatText><StatText k="mp"><b>{points.mp}</b> {t("stat.mp")}</StatText><StatText k="range"><b>{u.range}</b> {t("stat.range")}</StatText><StatText k="crit"><b>{u.crit}</b> {t("stat.crit")}</StatText>
+        <StatText k="ap"><b>{points.ap}</b> {t("stat.ap")}</StatText><StatText k="mp"><b>{points.mp}</b> {t("stat.mp")}</StatText><StatText k="range"><b>{u.range}</b> {t("stat.range")}</StatText><StatText k="crit"><b>{Math.max(0, Math.min(100, u.crit))}</b> {t("stat.crit")}</StatText>
         {room !== null && <StatText k="summons"><b>{room}</b> {t("koliSheetRoom", { n: room })}</StatText>}{sheet && <StatText k="init"><b>{num(sheet.init)}</b> {t("stat.init")}</StatText>}
       </p>
       <table className="w-full text-center text-xs tabular-nums">

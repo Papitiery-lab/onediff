@@ -8401,6 +8401,7 @@
     "koliCritWord": "Critical",
     "koliCardSummons": "Summons: {name}",
     "koliCardNotPlayed": "Not played in this fight yet. The text of the game tells you what it does.",
+    "koliCardHit": "hit {n}",
     "koliCardPartly": "Part of its effect is not played in our fight yet.",
     "koliCardBareMelee": "With your gear, up close, on a target with no resistance. Provisional.",
     "koliCardBareRanged": "With your gear, from afar, on a target with no resistance. Provisional.",
