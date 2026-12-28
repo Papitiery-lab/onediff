@@ -20,6 +20,21 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 export const NOTES: ReleaseNote[] = [
   {
     date: "2026-12-28",
+    title: b("LoL : Quel rôle et quel champion jouer ?", "LoL: Which role and champion should I play?"),
+    summary: b("Un test de 14 questions qui trouve ton rôle, puis ton champion dans ce rôle, et te dit d'où vient chaque chiffre.", "A 14-question test that finds your role, then your champion in that role, and tells you where each number comes from."),
+    groups: [
+      {
+        title: b("League of Legends", "League of Legends"),
+        items: [
+          b("Nouvelle page « Quel champion jouer ? » (menu Apprendre) : on cumule ton rôle (Haut, Jungle, Milieu, Bas, Support) et ton champion, avec un plan B dans un autre rôle.", "New “Which champion should I play?” page (Learn menu): it combines your role (Top, Jungle, Mid, Bot, Support) and your champion, with a plan B in another role."),
+          b("Chaque point est étiqueté : « Riot » (difficulté, type de dégâts, solidité publiés par Riot), « mesuré » (victoires dans nos parties classées) ou « estimé » (lecture de 1DIFF).", "Every point is tagged: “Riot” (difficulty, damage type and toughness published by Riot), “measured” (wins in our ranked games) or “estimate” (1DIFF's reading)."),
+          b("Un comparateur permet de choisir jusqu'à 4 champions et de régler le poids de chaque critère.", "A comparator lets you pick up to 4 champions and set the weight of each criterion."),
+        ],
+      },
+    ],
+  },
+  {
+    date: "2026-12-28",
     title: b("Dofus : pièges, soins et boucliers au Kolizéum", "Dofus: traps, heals and shields in the Kolizeum"),
     summary: b("L'entraînement 1v1 joue maintenant presque tous les sorts du jeu, et l'ordinateur sait s'en servir.", "The 1v1 training now plays almost every spell of the game, and the computer knows how to use them."),
     groups: [

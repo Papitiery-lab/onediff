@@ -118,6 +118,7 @@ export const PAGE_ROUTES: string[] = [
   "/lol/objets",
   "/lol/objets/[id]",
   "/lol/patchs",
+  "/lol/quel-champion",
   "/lol/regarder",
   "/lol/runes",
   "/lol/tier-list",
