@@ -1,13 +1,13 @@
 import { describe, expect, it } from "vitest";
 import { ARENAS } from "./arenas";
 import { think, type Act } from "./brain";
-import { castIn, endTurn, foesOf, heroId, newDuel, refusalIn, spellIn, unitOf, unitsOf, usable, walkIn, type Duel, type Hero } from "./duel";
+import { castIn, endTurn, foesOf, heroId, newDuel, onGround, refusalIn, spellIn, unitOf, unitsOf, walkIn, type Duel, type Hero } from "./duel";
 import { at, dist, type Cell } from "./grid";
-import type { Sheet } from "./sheet";
+import { NO_AID, type Sheet } from "./sheet";
 import { spellsOf } from "./spells";
 
 const five = (n: number) => ({ neutral: n, earth: n, fire: n, water: n, air: n });
-const sheet = (p: Partial<Sheet> = {}): Sheet => ({ ap: 11, mp: 6, range: 2, crit: 20, summons: 4, life: 3500, init: 100, atk: { chars: five(400), power: 100, damage: 10, elementDamage: five(20), critDamage: 10, spellPct: 0, weaponPct: 0, meleePct: 0, rangedPct: 0, pushDamage: 50, level: 200 }, res: { pct: five(20), flat: five(0), push: 0, crit: 0, melee: 0, ranged: 0 }, ...p });
+const sheet = (p: Partial<Sheet> = {}): Sheet => ({ ap: 11, mp: 6, range: 2, crit: 20, summons: 4, life: 3500, init: 100, atk: { chars: five(400), power: 100, damage: 10, elementDamage: five(20), critDamage: 10, spellPct: 0, weaponPct: 0, meleePct: 0, rangedPct: 0, pushDamage: 50, level: 200 }, res: { pct: five(20), flat: five(0), push: 0, crit: 0, melee: 0, ranged: 0 }, aid: NO_AID, ...p });
 const hero = (cls: number, p: Partial<Sheet> = {}): Hero => ({ cls: String(cls), sheet: sheet(p), spells: spellsOf(cls) });
 const A = at(2, 10);
 const by = (dx: number, dy = 0): Cell => ({ x: A.x + dx, y: A.y + dy });
@@ -28,7 +28,7 @@ function perform(d: Duel, acts: Act[], roll: () => number): Duel {
 }
 
 describe("the computer", () => {
-  it("hits or summons when it can, with legal moves only", () => {
+  it("hits, summons or lays something when it can, with legal moves only", () => {
     for (const c of CLASSES) {
       const d = duel(hero(c), hero(11));
       const acts = think(d, { ms: 250 });
@@ -37,7 +37,7 @@ describe("the computer", () => {
         if ("walk" in a) { const w = walkIn(now, a.who, a.walk); expect([c, !!w]).toEqual([c, true]); now = w!.duel; }
         else { const s = spellIn(now, a.who, a.spell)!; expect([c, s.name[0], refusalIn(now, a.who, s, a.aim)]).toEqual([c, s.name[0], null]); now = castIn(now, a.who, s, a.aim, null).duel; }
       }
-      expect([c, unitOf(now, heroId(1))!.hp < 3500 || unitsOf(now).some((u) => u.side === 0 && !u.hero)]).toEqual([c, true]);
+      expect([c, unitOf(now, heroId(1))!.hp < 3500 || unitsOf(now).some((u) => u.side === 0 && !u.hero) || now.traps.length + now.grounds.length > 0]).toEqual([c, true]);
     }
   }, 30000);
   it("walks towards a target it cannot reach yet", () => {
@@ -100,5 +100,55 @@ describe("the computer", () => {
     }, 0);
     expect(left(0.5)).toBeLessThan(left(1) * 0.8);
   }, 60000);
-  it("only knows the spells it can use", () => expect(usable(spellsOf(4).find((s) => s.trap)!)).toBe(false));
+  it("lays its traps and its glyphs, shields itself and takes AP or MP away", () => {
+    let traps = 0, glyphs = 0, shields = 0, taken = 0;
+    // Sram, Féca, Énutrof, Xélor, Iop.
+    for (const c of [4, 1, 3, 5, 8]) {
+      let d = duel(hero(c), hero(11, { life: 9000 }), by(5));
+      for (let i = 0; i < 3 && d.over === null; i++) {
+        const roll = luck(i + 21);
+        for (const a of think(d, { ms: 300 })) {
+          if (!unitOf(d, a.who) || d.over !== null) continue;
+          if ("walk" in a) { d = walkIn(d, a.who, a.walk)?.duel ?? d; continue; }
+          const s = spellIn(d, a.who, a.spell)!;
+          if (refusalIn(d, a.who, s, a.aim) !== null) continue;
+          const r = castIn(d, a.who, s, a.aim, roll);
+          if (s.trap) traps++;
+          if (s.glyphs.length) glyphs++;
+          for (const n of r.event.notes) { if (n.kind === "shield") shields++; if ((n.kind === "ap" || n.kind === "mp") && n.n < 0) taken++; }
+          d = r.duel;
+        }
+        d = endTurn(endTurn(d));
+      }
+    }
+    expect([traps > 0, glyphs > 0, shields > 0, taken > 0]).toEqual([true, true, true, true]);
+  }, 30000);
+  it("heals itself when it is hurt, and lets it be when it is not", () => {
+    const heals = (hp: number) => {
+      const d = duel(hero(7), hero(11, { life: 9000 }), by(9));
+      const start = { ...d, sides: [{ ...d.sides[0], hp }, d.sides[1]] } as Duel;
+      return perform(start, think(start, { ms: 400 }), luck(5)).sides[0].hp - hp;
+    };
+    expect(heals(1200)).toBeGreaterThan(0);
+    expect(heals(3500)).toBe(0);
+  });
+  it("does not see the traps of the other side, and walks into them", () => {
+    const sram = hero(4);
+    const trap = sram.spells.find((s) => s.trap && s.name[0] === "Piège Sournois")!;
+    const d = duel(hero(8), sram, by(6));
+    // Every way out is trapped: it goes all the same.
+    const wall = [by(2), by(1, 1), by(1, -1), by(0, 2), by(0, -2), by(-1, 1), by(-1, -1), by(-2)].map((c, n) => ({ n: n + 1, spell: trap.id, at: c, kind: trap.trap!, side: 1 as const }));
+    const start: Duel = { ...d, traps: wall, last: 9 };
+    const acts = think(start, { ms: 300 });
+    expect(acts).toEqual(expect.arrayContaining([expect.objectContaining({ walk: expect.anything() })]));
+    expect(perform(start, acts, luck(3)).traps.length).toBeLessThan(wall.length);
+  });
+  it("walks around its own traps and out of the glyphs of the other side", () => {
+    const feca = hero(1);
+    const ground = castIn(newDuel({ heroes: [hero(9), feca], cells: [A, by(7)], walls: new Set(), first: 1 }), heroId(1), feca.spells.find((s) => s.name[0] === "Vallée")!, by(1), null).duel;
+    const d = { ...ground, playing: 0 as const, sides: [ground.sides[0], { ...ground.sides[1], spent: { ap: 0, mp: 0 } }] } as Duel;
+    expect(d.grounds.length).toBeGreaterThan(0);
+    const end = perform(d, think(d, { ms: 400 }), luck(4));
+    expect(end.over !== null || !onGround(end.grounds[0], unitOf(end, heroId(0))!.at)).toBe(true);
+  });
 });

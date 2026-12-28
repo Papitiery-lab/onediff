@@ -1,7 +1,7 @@
 import spellsData from "../data/spells.json";
 import commonData from "../data/common-spells.json";
 import creatureSpells from "../data/creature-spells.json";
-import { damageOf, type Buff, type Hit, type Move, type SpellDamage, type Summoning, type TrapKind } from "../spell-damage";
+import { damageOf, type Buff, type Extra, type Glyph, type Hit, type Move, type SpellDamage, type Summoning, type TrapKind } from "../spell-damage";
 import { applyForge, type Forged } from "../mage";
 import { itemIcon, type Effect, type Item } from "../model";
 import type { RangeRule } from "./grid";
@@ -52,6 +52,11 @@ export type SimSpell = {
   summon: Summoning | null;
   /** Its bonuses that only the summons can get. */
   gifts: Buff[];
+  /** Heals, shields, AP and MP taken, characteristics up or down, poisons: played in a duel. */
+  extras: Extra[];
+  glyphs: Glyph[];
+  /** One of the elemental glyphs: a single one of them a turn. */
+  elemental: boolean;
   dies: boolean;
   clears: boolean;
   needs: SpellDamage["needs"];
@@ -103,6 +108,9 @@ const build = (s: Raw, common: boolean): SimSpell => {
     trap: d?.trap ?? null,
     summon: d?.summon ?? null,
     gifts,
+    extras: d?.extras ?? [],
+    glyphs: d?.glyphs ?? [],
+    elemental: /d'autres glyphes élémentaires dans le même tour/.test(s.d[0]),
     dies: !!d?.dies,
     clears: !!d?.clears,
     needs: d?.needs ?? null,
@@ -140,7 +148,7 @@ export function weaponOf(it: Item | undefined, forged?: Forged): SimSpell | null
     range: { min: r[0], max: r[1], line: !!l, sight: true, diagonal: !!d }, rangeBoost: false,
     critChance: c, perTurn: m > 0 ? m : null, perTarget: null, cooldown: 0, firstTurn: 0,
     hits, crit: c > 0 ? hits.map((h) => ({ ...h, min: h.min + cb, max: h.max + cb })) : [],
-    buffs: [], maxStack: null, once: false, unsureBuffs: false, moves: [], otherMoves: false, hiddenDamage: false, trap: null, summon: null, gifts: [], dies: false, clears: false, needs: null, common: false,
+    buffs: [], maxStack: null, once: false, unsureBuffs: false, moves: [], otherMoves: false, hiddenDamage: false, trap: null, summon: null, gifts: [], extras: [], glyphs: [], elemental: false, dies: false, clears: false, needs: null, common: false,
     status: hits.length ? "simulated" : "no",
     weapon: { others: it.f.filter((e) => WEAPON_OTHER.has(e[0])) },
   };
