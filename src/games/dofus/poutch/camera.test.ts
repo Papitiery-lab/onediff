@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { clampView, closeView, MAX_ZOOM, wholeView, worldAt, zoomAt, type Box } from "./camera";
+import { clampView, closeView, keepIn, MAX_ZOOM, wholeView, worldAt, zoomAt, type Box } from "./camera";
 
 const box: Box = { l: 0, t: 0, r: 600, b: 400 };
 const wide = { w: 1200, h: 500 };
@@ -45,4 +45,19 @@ describe("the view on the arena", () => {
   it("zooms out no further than the whole arena", () => {
     expect(zoomAt({ x: 300, y: 200, k: 1 }, phone, box, 0.01, { x: 0, y: 0 }).k).toBeCloseTo(0.65);
   });
+});
+
+describe("a label near the edge", () => {
+  const v = { x: 100, y: 100, k: 2 };
+  const free = { w: 360, h: 400 };
+  const label = { w: 120, up: 20, down: 10 };
+  it("stays where it is when it fits", () => expect(keepIn(v, free, { x: 110, y: 90 }, label)).toEqual({ x: 110, y: 90 }));
+  it("slides inside, 8 px away from the edge", () => {
+    // Half of the screen is 180 px: the middle of the label stops at 180 - 8 - 60 = 112 px, so 56 of the arena.
+    expect(keepIn(v, free, { x: 300, y: 100 }, label)).toEqual({ x: 156, y: 100 });
+    expect(keepIn(v, free, { x: 0, y: 100 }, label)).toEqual({ x: 44, y: 100 });
+    expect(keepIn(v, free, { x: 100, y: -200 }, label)).toEqual({ x: 100, y: 14 });
+    expect(keepIn(v, free, { x: 100, y: 900 }, label)).toEqual({ x: 100, y: 191 });
+  });
+  it("is centred when it is wider than the screen", () => expect(keepIn(v, free, { x: 300, y: 100 }, { ...label, w: 500 }).x).toBe(100));
 });

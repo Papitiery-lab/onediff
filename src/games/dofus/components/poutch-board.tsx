@@ -5,7 +5,7 @@ import { Maximize2, ZoomIn } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { SlotId } from "../model";
 import type { Element } from "../poutch/damage";
-import { clampView, closeView, wholeView, worldAt, zoomAt, type Box, type View } from "../poutch/camera";
+import { clampView, closeView, keepIn, wholeView, worldAt, zoomAt, type Box, type View } from "../poutch/camera";
 import { cellAt, key, type Cell, type Field } from "../poutch/grid";
 import { ArenaDecor, Block, diamond, parse, px, sizeOf, TOP, W } from "./arena-decor";
 import { ClassFigure } from "./class-figure";
@@ -15,7 +15,7 @@ import { SpellFx, type FxKind } from "./spell-fx";
 export type Fx = { id: number; from: Cell; to: Cell; color: string; text: string | null; /** Second line, smaller. */ sub?: string; hit: boolean; melee: boolean; el: Element | null; kind: FxKind; /** Nothing was cast: we only say why. */ refused?: boolean; /** Who it hurt, when it is not only the dummy: 0 for the character, -1 for the one across, else summons. */ hurt?: number[]; /** What it did elsewhere. */ more?: { at: Cell; text: string; color?: string; /** Lines already written above this cell. */ row?: number }[] };
 export type Tint = "range" | "blocked" | "zone" | "walk" | "held";
 
-export const FILL: Record<Tint, string> = { range: "rgba(59,130,246,.62)", blocked: "rgba(59,130,246,.2)", zone: "rgba(239,68,68,.72)", walk: "rgba(34,160,84,.55)", held: "rgba(217,164,6,.6)" };
+export const FILL: Record<Tint, string> = { range: "rgba(59,130,246,.62)", blocked: "rgba(59,130,246,.2)", zone: "rgba(239,68,68,.72)", walk: "rgba(34,160,84,.55)", held: "rgba(196,140,0,.82)" };
 
 /** A trap on the board. `n`: its rank, 0 for the one being aimed. `glyph`: whose it is, for a glyph; it has no jaws and no rank. */
 export type TrapMark = { n: number; at: Cell; cells: Cell[]; color: string; label: string; glyph?: "me" | "foe" };
@@ -127,7 +127,7 @@ export function PoutchBoard({ field, insets, me, dummy, walls, tint, onCell, onA
   carried: boolean;
   /** Where each would end up after the spell being aimed. */
   land: { me: Cell | null; dummy: Cell | null; others: Cell[] } | null;
-  /** What the chosen spell would deal from here, written under each target. */
+  /** What the chosen spell would do from here, written under each target, one thing a line. */
   forecasts: { at: Cell; text: string }[];
   traps: TrapMark[];
   allies: AllyMark[];
@@ -173,6 +173,15 @@ export function PoutchBoard({ field, insets, me, dummy, walls, tint, onCell, onA
   const of = [key(actor), key(dummy), field.cells.length, whole, Math.round(free.w), Math.round(free.h)].join();
   const view = held?.of === of ? held.view : whole ? all : near;
   const hurtOf = (n: number) => (fx?.hit && (fx.hurt ?? [-1]).includes(n) ? fx.id : null);
+  /** A label stays whole on the screen, moved inside when its fighter stands near the edge. */
+  const inSight = (p: { x: number; y: number }, w: number, up: number, down: number) => { const s = text * view.k; return keepIn(view, free, p, { w: w * s, up: up * s, down: down * s }); };
+  /** Where a floating number goes. All those of a cell move down together when the highest would be cut, so that they stay one above the other. */
+  const spot = (p: { x: number; y: number }, y: number, label: string, font: number) => {
+    const tops = [...(fx?.text && b && b.x === p.x && b.y === p.y ? [b.y - (fx.hit ? 66 : 30)] : []), ...(fx?.more ?? []).filter((x) => { const q = px(x.at); return q.x === p.x && q.y === p.y; }).map((x) => p.y - 52 - (x.row ?? 0) * 21)];
+    const top = Math.min(...tops);
+    const q = inSight({ x: p.x, y: top }, label.length * font * 0.6 + 6, 34, 0);
+    return `${q.x} ${y + Math.max(0, q.y - top)}`;
+  };
   const point = (e: { clientX: number; clientY: number }) => { const r = frame.current!.getBoundingClientRect(); return { x: e.clientX - r.left - centre.x, y: e.clientY - r.top - centre.y }; };
 
   const cellOf = (e: PointerEvent): Cell | null => {
@@ -233,9 +242,11 @@ export function PoutchBoard({ field, insets, me, dummy, walls, tint, onCell, onA
           onWheel={(e) => setHeld({ of, view: zoomAt(view, free, box, Math.exp(-e.deltaY / 500), point(e)) })}
         >
           <g className={cn(!moving && "motion-safe:transition-transform motion-safe:duration-300")} style={{ transform: `translate(${centre.x - view.x * view.k}px, ${centre.y - view.y * view.k}px) scale(${view.k})` }}>
-            <defs><clipPath id={`${id}t`}><circle cy={-24} r={15} /></clipPath></defs>
+            <defs><pattern id={`${id}h`} width={6} height={6} patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width={2} height={6} fill="#5c3d00" opacity={0.55} /></pattern><clipPath id={`${id}t`}><circle cy={-24} r={15} /></clipPath></defs>
             <ArenaDecor field={field} walls={walls} id={id} />
             {field.cells.map((c) => { const on = tint(c); return on && <polygon key={key(c)} points={diamond(c, 0.94)} fill={FILL[on]} stroke={FILL[on]} strokeWidth={1.4} pointerEvents="none" />; })}
+            {/* A cell that costs more is told by its outline and its lines too, not by its colour alone. */}
+            {field.cells.map((c) => tint(c) === "held" && <polygon key={key(c)} points={diamond(c, 0.86)} fill={`url(#${id}h)`} stroke="#5c3d00" strokeWidth={2.6} pointerEvents="none" />)}
             <g pointerEvents="none">
               {traps.map((l) => <TrapMarks key={`${l.n}.${l.glyph ?? ""}`} trap={l} />)}
               {[{ n: 0, at: me, foe: false }, ...allies].map((x) => <polygon key={x.n} points={diamond(x.at, 0.92)} fill={x.foe ? "#ef4444" : x.n ? "#a86fd0" : "#3b82f6"} fillOpacity={0.8} stroke={x.n === who ? "#ffd98a" : "#e6efff"} strokeWidth={x.n === who ? 2.6 : 1.6} />)}
@@ -267,13 +278,15 @@ export function PoutchBoard({ field, insets, me, dummy, walls, tint, onCell, onA
               })}
               {forecasts.map(({ at: spot, text: label }, i) => {
                 const p = px(spot);
-                const wide = label.length * 8 + 18;
+                const lines = label.split("\n");
+                const wide = Math.max(...lines.map((l) => l.length)) * 8 + 18;
                 // Side by side, two labels would cover each other: the next one goes below.
-                const under = forecasts.slice(0, i).filter((o) => { const q = px(o.at); return Math.abs(q.x - p.x) < 70 && Math.abs(q.y - p.y) < 24; }).length;
+                const under = forecasts.slice(0, i).filter((o) => { const q = px(o.at); return Math.abs(q.x - p.x) < 70 && Math.abs(q.y - p.y) < 24; }).reduce((n, o) => n + 16 + 18 * o.text.split("\n").length, 0);
+                const q = inSight({ x: p.x, y: p.y + 24 + under }, wide, 11, 11 + 18 * (lines.length - 1));
                 return (
-                  <g key={key(spot)} transform={`translate(${p.x} ${p.y + 24 + under * 34}) scale(${text})`}>
-                    <rect x={-wide / 2} y={-11} width={wide} height={22} rx={11} fill="#160d12" stroke="#ff9d2e" strokeWidth={1.4} />
-                    <text y={5} textAnchor="middle" fontSize={14} fontWeight={800} fill="#fff">{label}</text>
+                  <g key={key(spot)} transform={`translate(${q.x} ${q.y}) scale(${text})`}>
+                    <rect x={-wide / 2} y={-11} width={wide} height={22 + 18 * (lines.length - 1)} rx={11} fill="#160d12" stroke="#ff9d2e" strokeWidth={1.4} />
+                    {lines.map((l, j) => <text key={j} y={5 + 18 * j} textAnchor="middle" fontSize={14} fontWeight={800} fill="#fff">{l}</text>)}
                   </g>
                 );
               })}
@@ -281,7 +294,7 @@ export function PoutchBoard({ field, insets, me, dummy, walls, tint, onCell, onA
                 <g key={fx.id}>
                   {!fx.refused && <SpellFx from={a} to={b} el={fx.el ?? "neutral"} color={fx.color} kind={fx.kind} hit={fx.hit} melee={fx.melee} />}
                   {fx.text && (
-                    <g transform={`translate(${b.x} ${b.y - (fx.hit ? 66 : 30)}) scale(${text})`}>
+                    <g transform={`translate(${spot(b, b.y - (fx.hit ? 66 : 30), fx.text, fx.hit ? 28 : 16)}) scale(${text})`}>
                       <g className="poutch-number" textAnchor="middle" fill={fx.color} stroke="#fff" strokeWidth={5} paintOrder="stroke" strokeLinejoin="round" fontWeight={800}>
                         <text fontSize={fx.hit ? 28 : 16}>{fx.text}</text>
                         {fx.sub && <text y={16} fontSize={13}>{fx.sub}</text>}
@@ -290,7 +303,7 @@ export function PoutchBoard({ field, insets, me, dummy, walls, tint, onCell, onA
                   )}
                   {fx.more?.map((x, i) => {
                     const p = px(x.at);
-                    return <g key={i} transform={`translate(${p.x} ${p.y - 52 - (x.row ?? 0) * 21}) scale(${text})`}><text className="poutch-number" textAnchor="middle" fontSize={x.row ? 17 : 20} fill={x.color ?? fx.color} stroke="#fff" strokeWidth={5} paintOrder="stroke" strokeLinejoin="round" fontWeight={800}>{x.text}</text></g>;
+                    return <g key={i} transform={`translate(${spot(p, p.y - 52 - (x.row ?? 0) * 21, x.text, x.row ? 17 : 20)}) scale(${text})`}><text className="poutch-number" textAnchor="middle" fontSize={x.row ? 17 : 20} fill={x.color ?? fx.color} stroke="#fff" strokeWidth={5} paintOrder="stroke" strokeLinejoin="round" fontWeight={800}>{x.text}</text></g>;
                   })}
                 </g>
               )}

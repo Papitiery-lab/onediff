@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Attacker } from "./damage";
 import { castIn, endTurn, foesOf, heroId, laidFor, newDuel, passTurn, refusalIn, roadsOf, unitOf, usable, veiled, walkIn, type Duel, type Hero } from "./duel";
+import { joined } from "./duel-effects";
 import { at, type Cell } from "./grid";
 import { NO_AID, type Aid, type Sheet } from "./sheet";
 import { spellsOf } from "./spells";
@@ -83,6 +84,14 @@ describe("AP and MP taken away", () => {
     const n = 11 - foe(cast(fight(xel(100), hero(IOP, { aid: aid({ apDodge: 100 }) }), by(3)), "Horloge", by(3), null).duel).ap;
     expect(n).toBeGreaterThan(0.8);
     expect(n).toBeLessThan(1);
+  });
+  it("tells the chance of taking at least one, and how many at most, before the dice roll", () => {
+    const d = fight(xel(100), hero(IOP, { aid: aid({ apDodge: 100 }) }), by(3));
+    expect(cast(d, "Horloge", by(3), null).event.notes.filter((n) => n.kind === "ap" && n.id === -1)).toMatchObject([{ odds: { max: 2, chance: 0.5 } }]);
+    expect(cast(d, "Horloge", by(3), () => 0).event.notes.every((n) => !n.odds)).toBe(true);
+    // Two lines on the same fighter read as one: 1 to 3, unless both miss.
+    const n = { id: -1, at: A, kind: "mp" as const, n: -0.5, spell: 1, by: "spell" as const };
+    expect(joined([{ ...n, odds: { max: 1, chance: 0.5 } }, { ...n, odds: { max: 2, chance: 0.5 } }, { ...n, n: -1 }])).toMatchObject([{ n: -1, odds: { max: 3, chance: 0.75 } }, { n: -1 }]);
   });
   it("gives back all the AP and MP at the end of a turn, so that the next removal counts from the full amount", () => {
     const x = xel(100);

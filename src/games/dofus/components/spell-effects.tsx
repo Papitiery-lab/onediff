@@ -21,7 +21,8 @@ export const NOTE_COLOR: Record<Note["kind"], string> = { hurt: "#dc2626", heal:
 export function useNoteText() {
   const t = useTranslations("Dofus");
   const lang = useLocale();
-  return ({ kind, n }: Pick<Note, "kind" | "n">) => {
+  return ({ kind, n, odds }: Pick<Note, "kind" | "n" | "odds">) => {
+    if (odds) return t("koliOdds", { sign: n < 0 ? "−" : "+", max: odds.max, what: t(`stat.${kind as "ap" | "mp"}`), chance: Math.round(odds.chance * 100) });
     const v = Math.abs(n).toLocaleString(lang, { maximumFractionDigits: kind === "ap" || kind === "mp" ? 1 : 0 });
     if (kind === "hurt") return `−${v}`;
     return `${n < 0 ? "−" : "+"}${v} ${t(kind === "heal" ? "poutchHp" : kind === "shield" ? "koliShieldWord" : `stat.${kind}`)}`;

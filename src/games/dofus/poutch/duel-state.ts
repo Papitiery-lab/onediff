@@ -40,7 +40,8 @@ export type Duel = {
 export type Unit = { id: number; side: Side; hero: boolean; at: Cell; before: Cell | null; hp: number; max: number; /** Life points its shields still take. */ shield: number; ap: number; mp: number; /** AP and MP of a full turn, before any loss. */ full: { ap: number; mp: number }; range: number; crit: number; atk: Attacker; res: Target; /** % less damage from beside, and from afar. */ guard: { melee: number; ranged: number }; aid: Aid; /** Nobody can tackle it. */ free: boolean; spells: SimSpell[]; casts: Done[]; mate: Mate | null };
 export type Hurt = { id: number; at: Cell; n: number; /** The share of it due to a push against an obstacle. */ push: number; /** The share its shields took. */ soak: number };
 /** Something that happened to someone, beside the damage of the spell: life, shield, AP or MP given or taken. `by`: what did it. */
-export type Note = { id: number; at: Cell; kind: "hurt" | "heal" | "shield" | "ap" | "mp"; n: number; spell: number; by: "spell" | "trap" | "glyph" | "turn" };
+export type Note = { id: number; at: Cell; kind: "hurt" | "heal" | "shield" | "ap" | "mp"; n: number; spell: number; by: "spell" | "trap" | "glyph" | "turn"; /** Before the dice roll, for AP and MP that can be dodged: how many at most, and the chance of taking at least one. */ odds?: Odds };
+export type Odds = { max: number; chance: number };
 /** What a cast did, to show it. */
 export type Event = { who: number; spell: SimSpell; from: Cell; aim: Cell; el: Element | null; ap: number; crit: boolean; melee: boolean; hurt: Hurt[]; healed: number; born: number[]; gave: Held[]; dead: number[]; moved: boolean; notes: Note[]; /** The traps set off, and what was laid. */ sprung: Sprung[]; laid: boolean };
 export const heroId = (s: Side) => (s ? -1 : 0);

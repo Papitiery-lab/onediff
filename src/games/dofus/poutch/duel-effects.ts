@@ -1,7 +1,7 @@
 import type { BuffStat, Extra } from "../spell-damage";
 import { stack } from "./chain";
 import { bestElement, elementOf, hit, trapHits } from "./damage";
-import { alter, crowd, heroId, onGround, otherSide, reaches, TAKES, unitOf, unitsOf, type Duel, type Held, type LaidBy, type Note, type Side, type Unit } from "./duel-state";
+import { alter, crowd, heroId, onGround, otherSide, reaches, TAKES, unitOf, unitsOf, type Duel, type Held, type LaidBy, type Note, type Odds, type Side, type Unit } from "./duel-state";
 import { dist, inZone, key, type Cell } from "./grid";
 import { covers, type Sprung } from "./moves";
 import type { SimSpell } from "./spells";
@@ -32,14 +32,27 @@ function healIn(d: Duel, id: number, n: number): { duel: Duel; n: number } {
   return got > 0 ? { duel: { ...d, sides: alter(d.sides, id, (x) => ({ ...x, hp: x.hp + got })) }, n: got } : { duel: d, n: 0 };
 }
 
+const lossChance = (by: Unit, x: Unit, stat: "ap" | "mp", left: number) =>
+  Math.min(0.9, Math.max(0.1, (Math.max(1, by.aid[stat === "ap" ? "apLoss" : "mpLoss"]) / Math.max(1, x.aid[stat === "ap" ? "apDodge" : "mpDodge"]) / 2) * (left / Math.max(1, x.full[stat]))));
+/** What `drained` can take, told before the dice roll. */
+const oddsOf = (by: Unit, x: Unit, stat: "ap" | "mp", n: number, roll: Roll): Odds | undefined => (roll || x[stat] <= 0 ? undefined : { max: Math.min(n, Math.ceil(x[stat])), chance: lossChance(by, x, stat, x[stat]) });
+/** The notes, with those that leave the same thing to luck for the same fighter made into one. */
+export function joined(notes: Note[]): Note[] {
+  const out: Note[] = [];
+  for (const x of notes) {
+    const i = out.findIndex((o) => o.odds && x.odds && o.id === x.id && o.kind === x.kind && o.n > 0 === x.n > 0);
+    if (i < 0) out.push(x);
+    else out[i] = { ...out[i], n: out[i].n + x.n, odds: { max: out[i].odds!.max + x.odds!.max, chance: 1 - (1 - out[i].odds!.chance) * (1 - x.odds!.chance) } };
+  }
+  return out;
+}
+
 /** AP or MP that go, one by one: each has half a chance, more or less with the removal of one and the dodge of the other, and less as they run out. Never under 10 % nor over 90 %. */
 export function drained(by: Unit, x: Unit, stat: "ap" | "mp", n: number, roll: Roll): number {
-  const strength = Math.max(1, by.aid[stat === "ap" ? "apLoss" : "mpLoss"]) / Math.max(1, x.aid[stat === "ap" ? "apDodge" : "mpDodge"]);
-  const full = Math.max(1, x.full[stat]);
   let left = x[stat];
   let lost = 0;
   for (let i = 0; i < n && left > 0; i++) {
-    const chance = Math.min(0.9, Math.max(0.1, (strength / 2) * (left / full)));
+    const chance = lossChance(by, x, stat, left);
     const gone = roll ? (roll() < chance ? 1 : 0) : Math.min(left, chance);
     left -= gone;
     lost += gone;
@@ -69,7 +82,7 @@ export function apply(d: Duel, by: Unit, s: Pick<SimSpell, "id" | "maxStack">, l
   let next = d;
   const gave: Held[] = [];
   const source = at.source ?? "spell";
-  const note = (x: Unit, kind: Note["kind"], n: number) => { if (n) notes.push({ id: x.id, at: x.at, kind, n, spell: s.id, by: source }); };
+  const note = (x: Unit, kind: Note["kind"], n: number, odds?: Odds) => { if (n) notes.push({ id: x.id, at: x.at, kind, n, spell: s.id, by: source, ...(odds && { odds }) }); };
   list.forEach((e, i) => {
     const inside = (c: Cell) => inZone(e.zone.shape, e.zone.p1, e.zone.p2, at.from, at.aim, c);
     const to = at.where.filter((x) => meant(e, by, x, inside(x.at)));
@@ -113,12 +126,14 @@ export function apply(d: Duel, by: Unit, s: Pick<SimSpell, "id" | "maxStack">, l
         const now = unitOf(next, x.id);
         if (!now) continue;
         // What cannot be dodged takes what there is; later, whatever there will be.
-        const n = k.endsWith("!") || x.side === by.side ? (e.wait ? e.min : Math.min(now[stat], e.min)) : drained(by, now, stat, e.min, roll);
+        const sure = k.endsWith("!") || x.side === by.side;
+        const odds = sure ? undefined : oddsOf(by, now, stat, e.min, roll);
+        const n = sure ? (e.wait ? e.min : Math.min(now[stat], e.min)) : drained(by, now, stat, e.min, roll);
         if (!n) continue;
         // At once, so that a second line of the same spell starts from what is left.
         next = { ...next, active: stack(next.active, [{ who: x.id, side: by.side, stat, value: -n, turns: Math.max(1, e.turns), wait: e.wait, spell: s.id, n: AFTER + i }], s) };
-        if (!e.wait) note(x, stat, -n);
-        if (k.endsWith("+")) { give(by, stat, n, 1); note(by, stat, n); }
+        if (!e.wait) note(x, stat, -n, odds);
+        if (k.endsWith("+")) { give(by, stat, n, 1); note(by, stat, n, odds); }
       }
     } else if (k === "d" && el) for (const x of to) give(x, "poison", hit(luck, elementOf(el, by.atk.chars), by.atk, { ...x.res, taken: 0 }));
     else {
@@ -142,17 +157,18 @@ export function blast(d: Duel, mover: Unit, sprung: Sprung[], roll: Roll): Told 
     for (const r of s.reached) {
       const x = unitOf(next, r.who === "me" ? mover.id : r.who === "dummy" ? heroId(otherSide(mover.side)) : r.who);
       if (!x) continue;
-      const note = (kind: Note["kind"], n: number) => { if (n) notes.push({ id: x.id, at: r.at, kind, n, spell: laid.spell, by: "trap" }); };
+      const note = (kind: Note["kind"], n: number, odds?: Odds) => { if (n) notes.push({ id: x.id, at: r.at, kind, n, spell: laid.spell, by: "trap", ...(odds && { odds }) }); };
       const [h] = trapHits([{ hits: r.hits, melee: dist(owner.at, r.at) <= 1, away: r.away, crash: r.crash, taken: null }], owner.atk, x.res, { left: x.hp, full: x.max });
       const n = (h.range ? draw(h.range.min, h.range.max, roll) : 0) + h.push;
       if (n > 0) { next = hurtIn(next, x.id, n).duel; note("hurt", n); }
+      const odds = r.mp ? oddsOf(owner, x, "mp", r.mp, roll) : undefined;
       const lost = r.mp ? drained(owner, x, "mp", r.mp, roll) : 0;
       const gave: Omit<Held, "side">[] = [
         ...(lost ? [{ who: x.id, stat: "mp" as const, value: -lost, turns: 1, wait: 0, spell: laid.spell, n: AFTER }] : []),
         ...(r.taken ? [{ who: x.id, stat: "taken" as const, value: r.taken.n, turns: Math.max(1, r.taken.turns), wait: 0, spell: laid.spell, n: AFTER + 1 }] : []),
       ];
       if (gave.length) next = { ...next, active: [...next.active, ...gave.map((g) => ({ ...g, side: laid.side }))] };
-      note("mp", -lost);
+      note("mp", -lost, odds);
     }
   }
   return { duel: next, notes };

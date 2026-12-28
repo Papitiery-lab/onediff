@@ -13,6 +13,7 @@ import type { Act } from "../poutch/brain";
 import type { Answer, Question } from "../poutch/brain.worker";
 import { total } from "../poutch/bonus";
 import { elementOf } from "../poutch/damage";
+import { joined } from "../poutch/duel-effects";
 import { aimIn, birthsIn, castIn, costIn, foesOf, friendsOf, heroId, homeOnly, limitIn, maxRange, newDuel, onGround, passTurn, reachIn, refusalIn, roadsOf, strikeIn, unitAt, unitOf, unitsOf, usable, veiled, walkIn, type Duel, type Event, type Note, type Unit } from "../poutch/duel";
 import { at, dist, inZone, key, same, TRAINING, type Cell } from "../poutch/grid";
 import { covers } from "../poutch/moves";
@@ -238,15 +239,15 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved }: Seat & { cat: C
   const shownAim = allowed(pinned) ?? byDefault;
   const expected = spell && me && aim ? strikeIn(seen, me, spell, aim) : null;
   /** What it brings beside its own damage, on average: heals, shields, AP and MP, and the traps it sets off. */
-  const plan = spell && me && aim && (spell.extras.length || expected?.end?.sprung.length) ? castIn(seen, me.id, spell, aim, null).event.notes : [];
+  const plan = spell && me && aim && (spell.extras.length || expected?.end?.sprung.length) ? joined(castIn(seen, me.id, spell, aim, null).event.notes) : [];
   const newborn = spell?.summon && me && aim ? birthsIn(d, me, spell, aim) : null;
   const avg = (h: NonNullable<typeof expected>["hits"][number]) => Math.round((h.normal?.avg ?? 0) + h.push);
   const trapped = (id: number) => Math.round(plan.reduce((n, x) => n + (x.id === id && x.kind === "hurt" ? x.n : 0), 0));
   const forecasts = everyone.flatMap((u) => {
     const h = expected?.hits.find((x) => x.id === u.id);
     const n = (h ? avg(h) : 0) + trapped(u.id);
-    const more = plan.filter((x) => x.id === u.id && x.kind !== "hurt").map((x) => (Number.isInteger(x.n) ? noteText(x) : `≈ ${noteText(x)}`));
-    return n > 0 || more.length ? [{ at: h?.at ?? u.at, text: [n > 0 && `≈ ${n}`, ...more].filter(Boolean).join("  ") }] : [];
+    const more = plan.filter((x) => x.id === u.id && x.kind !== "hurt").map((x) => (x.odds || Number.isInteger(x.n) ? noteText(x) : `≈ ${noteText(x)}`));
+    return n > 0 || more.length ? [{ at: h?.at ?? u.at, text: [n > 0 && (more.length ? t("koliAbout", { n }) : `≈ ${n}`), ...more].filter(Boolean).join("\n") }] : [];
   });
   const sum = (expected?.hits.reduce((n, h) => n + avg(h), 0) ?? 0) + foesOf(d, 0).reduce((n, u) => n + trapped(u.id), 0);
   /** Where the fighter can walk, and the walk being shown: leaving the side of an enemy costs more. */
