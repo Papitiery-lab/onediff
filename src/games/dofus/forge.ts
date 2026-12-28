@@ -58,7 +58,7 @@ export function changeClass(d: Draft, cls: string, id: string): Draft {
   if (cls === d.build.cls) return d;
   if (!d.build.cls) return withClass(d, cls);
   const left = SLOT_IDS.filter((s) => d.build.slots[s] != null && !d.kept.includes(s)).reduce(remove, d);
-  return withClass({ ...left, build: { ...left.build, id, name: "" } }, cls);
+  return withClass({ ...left, build: { ...left.build, id, name: "", spells: undefined } }, cls);
 }
 /** The element the points go to: the one chosen, or the highest typed by hand. */
 export const elementOf = (d: Pick<Draft, "build" | "plan">): PointsPlan["element"] => d.plan?.element ?? topElement(d.build.points);

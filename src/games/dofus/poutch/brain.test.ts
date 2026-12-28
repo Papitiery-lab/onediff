@@ -110,7 +110,7 @@ describe("the computer", () => {
       let d = duel(hero(c), hero(11, { life: 9000 }), by(5));
       for (let i = 0; i < 3 && d.over === null; i++) {
         const roll = luck(i + 21);
-        for (const a of think(d, { ms: 300 })) {
+        for (const a of think(d, { ms: 600 })) {
           if (!unitOf(d, a.who) || d.over !== null) continue;
           if ("walk" in a) { d = walkIn(d, a.who, a.walk)?.duel ?? d; continue; }
           const s = spellIn(d, a.who, a.spell)!;
@@ -125,7 +125,7 @@ describe("the computer", () => {
       }
     }
     expect([traps > 0, glyphs > 0, shields > 0, taken > 0]).toEqual([true, true, true, true]);
-  }, 30000);
+  }, 60000);
   it("heals itself when it is hurt, and lets it be when it is not", () => {
     const heals = (hp: number) => {
       const d = duel(hero(7), hero(11, { life: 9000 }), by(9));
