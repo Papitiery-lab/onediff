@@ -272,11 +272,14 @@ export function PoutchBoard({ field, insets, me, dummy, walls, tint, onCell, onA
                 if (ally && !ally.hero) return <Token key={`a${ally.n}`} ally={ally} x={x} y={y} on={ally.n === who} clip={`${id}t`} hurt={hurtOf(ally.n)} />;
                 if (kind === "dummy" && !rival) return <Dummy key="dummy" x={x} y={carried ? y - 46 : y} hurt={hurtOf(-1)} />;
                 const hero = ally?.hero ? { n: ally.n, ...ally.hero, label: ally.label, left: ally.life, shield: ally.shield } : kind === "me" ? { n: 0, cls, sex, icons, label: labels.me, left: life?.me, shield: shields?.me } : { n: -1, ...rival!, left: life?.dummy, shield: shields?.dummy };
+                // Aiming at someone behind: who stands in front lets them be seen.
+                const q = aim && pieces.some((o) => o.kind !== "wall" && key(o.c) === key(aim)) ? px(aim) : null;
+                const hides = !!q && y > q.y && y - q.y < 46 && Math.abs(x - q.x) < 26;
                 const strikes = !!fx && !fx.refused && who === hero.n;
                 const hurt = hurtOf(hero.n);
                 const toward = strikes && fx.hit && b ? Math.sign(b.x - x) * 5 : 0;
                 return (
-                  <g key={`h${hero.n}`} style={{ transform: `translate(${x - FIGURE.w / 2}px, ${y - FIGURE.foot}px)` }} className={cn("motion-safe:transition-[transform,opacity] motion-safe:duration-300", hero.left !== undefined && hero.left <= 0 && "opacity-25")}>
+                  <g key={`h${hero.n}`} style={{ transform: `translate(${x - FIGURE.w / 2}px, ${y - FIGURE.foot}px)` }} className={cn("motion-safe:transition-[transform,opacity] motion-safe:duration-300", hero.left !== undefined && hero.left <= 0 ? "opacity-25" : hides && "opacity-40")}>
                     <ellipse cx={FIGURE.w / 2} cy={FIGURE.foot + 1} rx={11} ry={4.5} fill="#000" opacity={0.35} />
                     <g key={fx?.id ?? 0} className={cn(strikes && "poutch-lunge", hurt !== null && !strikes && "poutch-shake")} style={{ "--lx": `${toward}px` } as CSSProperties}>
                       <svg width={FIGURE.w} height={FIGURE.h}><ClassFigure cls={hero.cls} sex={hero.sex} icons={hero.icons} label={hero.label} className="size-full" /></svg>
