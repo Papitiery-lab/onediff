@@ -1,0 +1,1122 @@
+[
+ {
+  "video": "c1ak6-UlLSY",
+  "channel": "beastyqt",
+  "kind": "build",
+  "title": "Ottomans : école militaire puis Minarets jumeaux, sipahis et archers",
+  "context": "Ottomans contre Héritage de Zhu Xi, âge I-II, décembre 2026 (partiel, sans temps)",
+  "steps": [
+   "Ouvrir avec une école militaire à l'âge I et harceler avec ses lanciers, surtout la mine d'or",
+   "Passer à l'âge II avec les Minarets jumeaux de la médersa",
+   "Mettre cinq villageois à la nourriture et changer la production de l'école en sipahis",
+   "Prendre la double hache, puis poser la forge",
+   "Miner 200 de pierre d'avance pour l'école militaire suivante",
+   "Ajouter des archers aux sipahis et prendre le mehter au conseil impérial"
+  ],
+  "fr": "Face à un adversaire qui attaque fort à l'âge II, reste sur un seul forum et prépare un âge II long. L'école militaire donne des lanciers gratuits et fait avancer vers le premier point de vizir.",
+  "en": "Against an opponent who hits hard in Feudal, stay on one town center and prepare for a long Feudal Age. The military school gives free spearmen and progress toward the first vizier point.",
+  "tags": [
+   "ottomans",
+   "zhu xi",
+   "école militaire",
+   "sipahi",
+   "archer",
+   "âge ii"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "c1ak6-UlLSY",
+  "channel": "beastyqt",
+  "kind": "counter",
+  "title": "Zhuge Nu et lanciers de Zhu Xi : les battre aux sipahis et archers",
+  "context": "Ottomans contre Héritage de Zhu Xi, âge II, décembre 2026",
+  "steps": [
+   "Ne pas compter sur les lanciers dans le combat principal : les Zhuge Nu les battent, les poster en guetteurs autour de la base",
+   "Chercher les petits groupes isolés de Zhuge Nu avec les sipahis",
+   "Dans le gros combat, viser d'abord les lanciers avec les archers",
+   "Une fois les lanciers morts, envoyer les sipahis sur le reste",
+   "Ne pas craindre les gardes du palais : les sipahis leur font beaucoup de dégâts"
+  ],
+  "fr": "Un seul mauvais échange contre Zhu Xi peut coûter la partie. Prends les petits combats faciles, puis retire les lanciers adverses avec les archers pour libérer les sipahis.",
+  "en": "A single bad trade against Zhu Xi can cost the game. Take the easy small fights, then remove the enemy spearmen with archers to free up your sipahi.",
+  "tags": [
+   "ottomans",
+   "zhu xi",
+   "sipahi",
+   "archer",
+   "zhuge nu",
+   "garde du palais",
+   "contre"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "c1ak6-UlLSY",
+  "channel": "beastyqt",
+  "kind": "counter",
+  "title": "Priver Zhu Xi de ses éclaireurs professionnels",
+  "context": "Ottomans contre Héritage de Zhu Xi, âge II, décembre 2026",
+  "steps": [
+   "Regarder tôt s'il chasse avec des éclaireurs",
+   "Tuer soi-même les cerfs proches de sa base pour qu'il ne les emporte pas",
+   "Poser tôt un avant-poste près du troupeau et l'améliorer",
+   "Garder une unité près des cerfs et intercepter les éclaireurs"
+  ],
+  "fr": "Un avant-poste placé tôt près des cerfs protège ta nourriture et coupe celle de l'adversaire. Sans cette chasse, il manque vite de nourriture pour ses unités.",
+  "en": "An early outpost next to the deer protects your food and cuts off your opponent's. Without that hunt they soon run short of food for units.",
+  "tags": [
+   "ottomans",
+   "zhu xi",
+   "éclaireurs professionnels",
+   "cerfs",
+   "avant-poste",
+   "contre"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "c1ak6-UlLSY",
+  "channel": "beastyqt",
+  "kind": "plan",
+  "title": "Ottomans : passer à l'âge III, attendre deux mangonneaux, puis pousser",
+  "context": "Ottomans contre Héritage de Zhu Xi, âge II-III, décembre 2026",
+  "steps": [
+   "Après un combat gagné à l'âge II, lancer l'âge III et harceler en même temps pour retenir l'adversaire chez lui",
+   "Accélérer la production des écoles militaires et en ajouter",
+   "Faire des arbalétriers contre les gardes du palais et les cavaliers lanciers",
+   "Continuer les raids pendant que l'armée grossit, sans forcer l'assaut",
+   "Attendre deux mangonneaux, puis avancer vers son or ou ses villageois",
+   "S'il contourne l'armée pour contre-attaquer, renforcer chez soi et finir chez lui"
+  ],
+  "fr": "L'Ottoman est faible au début et très fort une fois à l'âge III sans avoir subi de dégâts. Les unités gratuites s'accumulent : tu peux choisir le moment de l'attaque.",
+  "en": "Ottomans are weak early and very strong once they reach Castle without taking damage. Free units pile up, so you get to choose when to attack.",
+  "tags": [
+   "ottomans",
+   "zhu xi",
+   "mangonneau",
+   "arbalétrier",
+   "sipahi",
+   "école militaire",
+   "âge iii"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "c1ak6-UlLSY",
+  "channel": "beastyqt",
+  "kind": "tip",
+  "title": "Ottomans : combien de villageois sur les Minarets jumeaux",
+  "context": "Ottomans, âge II-III, décembre 2026",
+  "steps": [],
+  "fr": "Cinq villageois suffisent sur les baies des Minarets jumeaux, quatre avec l'horticulture, trois avec l'amélioration de récolte suivante. Place le monument loin des autres baies, sinon les villageois finissent par partir dessus.",
+  "en": "Five villagers are enough on the Twin Minaret berries, four with Horticulture and three with the next gathering upgrade. Place the landmark away from other berries, or villagers will eventually wander to them.",
+  "tags": [
+   "ottomans",
+   "minarets jumeaux",
+   "baies",
+   "économie"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "c1ak6-UlLSY",
+  "channel": "beastyqt",
+  "kind": "tip",
+  "title": "Minarets jumeaux ou réseau commercial de Sultanhani",
+  "context": "Ottomans, passage à l'âge II, décembre 2026",
+  "steps": [],
+  "fr": "Prends les Minarets jumeaux presque toujours : leur nourriture dure toute la partie et te laisse sortir plus tard sur la carte. Garde le réseau commercial de Sultanhani, qui rapporte de l'or, pour les cartes d'eau ou hybrides.",
+  "en": "Take the Twin Minaret Medrese almost every time: its food lasts all game and lets you delay moving out on the map. Keep the Sultanhani Trade Network, which gives gold, for water or hybrid maps.",
+  "tags": [
+   "ottomans",
+   "minarets jumeaux",
+   "sultanhani",
+   "monument",
+   "âge ii"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "c1ak6-UlLSY",
+  "channel": "beastyqt",
+  "kind": "tip",
+  "title": "Ottomans : contre qui prendre un deuxième forum",
+  "context": "Ottomans, âge II, choix selon la civ adverse, décembre 2026",
+  "steps": [],
+  "fr": "Le deuxième forum se prend contre les civs lentes ou passives : Maliens, Abbassides, Templiers, peut-être Byzantins. Évite-le contre Zhu Xi, les Écossais et les Français, qui attaquent trop vite. Si tu le prends, tu peux sauter l'école militaire de l'âge I et garder sa pierre pour le forum.",
+  "en": "Take a second town center against slow or passive civs: Malians, Abbasids, Templars, maybe Byzantines. Avoid it against Zhu Xi, Scots and French, who attack too fast. If you do take it, you can skip the Dark Age military school and save its stone for the town center.",
+  "tags": [
+   "ottomans",
+   "deuxième forum",
+   "maliens",
+   "abbassides",
+   "templiers",
+   "français",
+   "écossais"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "c1ak6-UlLSY",
+  "channel": "beastyqt",
+  "kind": "tip",
+  "title": "Harceler avec les lanciers de l'école militaire : retarder, pas tuer",
+  "context": "Ottomans, âge I-II, décembre 2026",
+  "steps": [],
+  "fr": "Avec un ou deux lanciers, vise les villageois au cerf, aux baies ou à l'or et fais-leur perdre du temps. Recule dès que les villageois se retournent contre toi. Perdre un lancier pour un villageois reste un bon échange.",
+  "en": "With one or two spearmen, target villagers on deer, berries or gold and cost them time. Back off as soon as villagers turn to fight you. Losing one spearman for one villager is still a good trade.",
+  "tags": [
+   "ottomans",
+   "école militaire",
+   "lancier",
+   "harcèlement",
+   "âge i"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "c1ak6-UlLSY",
+  "channel": "beastyqt",
+  "kind": "counter",
+  "title": "Harceler les vaches écossaises dès le début",
+  "context": "Ottomans contre Écossais, âge I-II, décembre 2026",
+  "steps": [
+   "Ouvrir avec une école militaire et envoyer les premiers lanciers sur les vaches",
+   "Rester au bord de la portée du forum et piquer sans s'engager",
+   "Rentrer quand il passe à l'âge II : ses Caterans peuvent rattraper les lanciers",
+   "Changer l'école en sipahis, puis retourner chercher les vaches et les villageois",
+   "Éviter le deuxième forum tôt : l'Écossais sort beaucoup d'unités très vite"
+  ],
+  "fr": "Les vaches sont la cible à viser contre l'Écossais. L'école militaire permet de le gêner sans arrêter ta propre montée.",
+  "en": "Cows are the target to go for against Scots. The military school lets you disrupt them without slowing your own age-up.",
+  "tags": [
+   "ottomans",
+   "écossais",
+   "vaches",
+   "lancier",
+   "sipahi",
+   "cateran",
+   "contre"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "c1ak6-UlLSY",
+  "channel": "beastyqt",
+  "kind": "reflex",
+  "title": "L'Écossais monte très vite à l'âge III : monte aussi et vise les reliques",
+  "context": "Ottomans contre Écossais, âge II-III, décembre 2026",
+  "steps": [],
+  "fr": "Quand il file à l'âge III et que tu ne peux plus lui faire de dégâts, monte à ton tour. Envoie les imams aux reliques dès l'âge III et tue ses premiers moines : cela le gêne nettement.",
+  "en": "When they rush to Castle and you can no longer do damage, age up too. Send imams for relics as soon as you hit Castle and pick off their first monks: it sets them back noticeably.",
+  "tags": [
+   "ottomans",
+   "écossais",
+   "imam",
+   "moine",
+   "reliques",
+   "âge iii"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "c1ak6-UlLSY",
+  "channel": "beastyqt",
+  "kind": "counter",
+  "title": "Arbalétriers et avant-postes contre Reivers et hommes d'armes écossais",
+  "context": "Ottomans contre Écossais, âge III, décembre 2026",
+  "steps": [
+   "Produire des arbalétriers : ils répondent aux hommes d'armes, aux chevaliers et aux Reivers",
+   "Ajouter des avant-postes améliorés sur les ressources, très utiles contre les Reivers",
+   "Ne pas se battre pour les sites sacrés face aux Reivers sans une grosse masse d'archers",
+   "Rattraper les Reivers isolés avec les sipahis",
+   "Prévoir l'amélioration des archers pour changer de composition si besoin"
+  ],
+  "fr": "Les archers battent bien les Reivers, mais l'Écossais passe souvent aux hommes d'armes. Les arbalétriers couvrent les trois menaces à la fois.",
+  "en": "Archers beat Reivers well, but Scots often move into men-at-arms. Crossbowmen cover all three threats at once.",
+  "tags": [
+   "ottomans",
+   "écossais",
+   "reivers",
+   "arbalétrier",
+   "homme d'armes",
+   "avant-poste",
+   "contre"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "c1ak6-UlLSY",
+  "channel": "beastyqt",
+  "kind": "plan",
+  "title": "Ottomans : se fermer, accumuler, puis frapper à l'âge IV",
+  "context": "Ottomans contre Écossais, âge III-IV, décembre 2026",
+  "steps": [
+   "À l'âge III, prendre trois reliques et l'Arsenal impérial de Mehmed",
+   "Accélérer les écoles militaires et ajouter un deuxième forum",
+   "Murer et poser des avant-postes du côté riche en ressources",
+   "Faire de petits raids de sipahis sans engager l'armée",
+   "Passer à l'âge IV avec l'Observatoire d'Istanbul, qui renforce les écoles militaires",
+   "Prendre la grande bombarde au conseil impérial et attaquer avec les améliorations de l'âge IV",
+   "Placer les mangonneaux sur les unités à distance pendant le combat"
+  ],
+  "fr": "Avec les unités et le siège gratuits, le temps joue pour l'Ottoman. Rien n'oblige à attaquer à l'âge III si l'adversaire est bien défendu.",
+  "en": "With free units and siege, time is on the Ottoman side. Nothing forces you to attack in Castle if the opponent is well defended.",
+  "tags": [
+   "ottomans",
+   "écossais",
+   "école militaire",
+   "grande bombarde",
+   "mangonneau",
+   "deuxième forum",
+   "âge iv"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "c1ak6-UlLSY",
+  "channel": "beastyqt",
+  "kind": "plan",
+  "title": "Âge III presque sans armée pour les reliques et les sites sacrés",
+  "context": "Ottomans contre Dynastie Tughlaq (deux forums et forts), âge I-III, décembre 2026",
+  "steps": [
+   "Vérifier avec quelques lanciers qu'il joue passif et prend un deuxième forum",
+   "Aller à l'âge III avec presque aucun bâtiment, unité ni amélioration militaire, en gardant la pierre de deux écoles",
+   "Choisir l'Arsenal impérial de Mehmed et sortir des imams pour toutes les reliques",
+   "Capturer les sites sacrés aussitôt",
+   "Ajouter les écoles militaires, un monastère et des avant-postes près des sites",
+   "Faire des janissaires contre les éléphants et quelques sipahis contre les archers",
+   "Laisser cinq janissaires sur un site et tenir jusqu'à la fin du compte à rebours"
+  ],
+  "fr": "Contre un joueur qui campe sur deux forums, tu ne le rattraperas pas en économie. Les sites sacrés l'obligent à venir se battre, mais tout repose dessus : une recapture peut faire perdre la partie.",
+  "en": "Against a player turtling on two town centers, you will not catch up economically. Sacred sites force them to come out and fight, but everything rides on it: one decapture can lose the game.",
+  "tags": [
+   "ottomans",
+   "tughlaq",
+   "sites sacrés",
+   "reliques",
+   "janissaire",
+   "imam",
+   "sipahi",
+   "deuxième forum"
+  ],
+  "level": "high",
+  "verif": "corrige"
+ },
+ {
+  "video": "c1ak6-UlLSY",
+  "channel": "beastyqt",
+  "kind": "counter",
+  "title": "Contrer les éléphants à baliste avec les Ottomans",
+  "context": "Ottomans contre Dynastie Tughlaq, âge III, décembre 2026",
+  "steps": [
+   "Produire surtout des janissaires, soutenus par quelques mangonneaux",
+   "Passer en formation en ligne pour limiter les pertes",
+   "Se rapprocher vite au lieu de tirer de loin",
+   "Viser les éléphants à baliste en priorité",
+   "Réduire les sipahis si ses lanciers sont améliorés"
+  ],
+  "fr": "Les éléphants à baliste déciment une armée groupée. Étale tes unités, colle-les et tue-les en premier.",
+  "en": "Ballista elephants shred a clumped army. Spread out, close the distance and kill them first.",
+  "tags": [
+   "ottomans",
+   "tughlaq",
+   "éléphant à baliste",
+   "janissaire",
+   "mangonneau",
+   "contre"
+  ],
+  "level": "high",
+  "verif": "corrige"
+ },
+ {
+  "video": "c1ak6-UlLSY",
+  "channel": "beastyqt",
+  "kind": "reflex",
+  "title": "Un site sacré presque repris : laisse une garde fixe",
+  "context": "Ottomans contre Dynastie Tughlaq, âge III, décembre 2026",
+  "steps": [],
+  "fr": "Quand l'adversaire envoie des unités isolées ou des éléphants ouvriers pour bloquer la capture, laisse cinq janissaires sur place et bâtis une défense à côté. Il gaspille ainsi ses unités une par une.",
+  "en": "When the opponent sends lone units or worker elephants to stall the capture, leave five janissaries there and build a defence next to it. They end up wasting units one at a time.",
+  "tags": [
+   "ottomans",
+   "tughlaq",
+   "sites sacrés",
+   "janissaire",
+   "défense"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "c1ak6-UlLSY",
+  "channel": "beastyqt",
+  "kind": "build",
+  "title": "Ottomans contre Français : lanciers et sipahis en défense",
+  "context": "Ottomans contre Français, âge I-III, décembre 2026 (partiel, sans temps)",
+  "steps": [
+   "Ouvrir avec une école militaire et gêner les villageois au cerf avec ses lanciers",
+   "Passer à l'âge II, puis miner la pierre pour une autre école",
+   "Poser une caserne pour les lanciers, puis une écurie, sans archers",
+   "Changer les écoles en sipahis et sortir des imams pour soigner",
+   "Poser un avant-poste amélioré et murer les passages vers les villageois",
+   "Rester en défense et ne sortir que pour de courts raids",
+   "Après un combat gagné, passer à l'âge III et prendre les reliques"
+  ],
+  "fr": "L'Ottoman est favori mais peut mourir vite aux chevaliers. Protège tes villageois : le Français a une meilleure économie, toi une production gratuite qui grandit avec le temps.",
+  "en": "Ottomans are favoured but can die quickly to knights. Protect your villagers: French have the better economy, while your free production grows over time.",
+  "tags": [
+   "ottomans",
+   "français",
+   "lancier",
+   "sipahi",
+   "école militaire",
+   "chevalier",
+   "avant-poste"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "c1ak6-UlLSY",
+  "channel": "beastyqt",
+  "kind": "counter",
+  "title": "Ottomans : murs et avant-postes pour bloquer les chevaliers français",
+  "context": "Ottomans contre Français, âge II, décembre 2026",
+  "steps": [
+   "Regrouper les ressources dans une zone facile à fermer",
+   "Murer les accès, même partiellement, pour allonger le trajet des chevaliers",
+   "Poser un avant-poste derrière les villageois et l'améliorer",
+   "Rester passif et laisser les écoles militaires remplir l'armée",
+   "Poursuivre les chevaliers avec les sipahis dès qu'il lui en reste peu"
+  ],
+  "fr": "Le Français doit faire des dégâts à l'économie pour rester dans la partie. Si aucun endroit n'est facile à attaquer, le temps joue pour toi.",
+  "en": "French need to do economic damage to stay in the game. If there is no easy place to harass, time works for you.",
+  "tags": [
+   "ottomans",
+   "français",
+   "chevalier",
+   "mur",
+   "avant-poste",
+   "sipahi",
+   "contre"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "c1ak6-UlLSY",
+  "channel": "beastyqt",
+  "kind": "reflex",
+  "title": "Le Français ajoute des lanciers contre tes sipahis",
+  "context": "Ottomans contre Français, âge II, décembre 2026",
+  "steps": [],
+  "fr": "Garde tes propres lanciers devant et place les sipahis derrière eux : leur portée leur permet de frapper sans se faire toucher. Tu peux aussi ajouter des archers ou passer à l'âge III.",
+  "en": "Keep your own spearmen in front and place sipahi behind them: their reach lets them hit without being hit. You can also add archers or go up to Castle.",
+  "tags": [
+   "ottomans",
+   "français",
+   "sipahi",
+   "lancier",
+   "archer"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "c1ak6-UlLSY",
+  "channel": "beastyqt",
+  "kind": "counter",
+  "title": "Finir un Français passé aux hommes d'armes",
+  "context": "Ottomans contre Français, âge III, décembre 2026",
+  "steps": [
+   "Arrêter les lanciers et passer toutes les écoles militaires aux janissaires",
+   "Ajouter quelques chevaliers et hommes d'armes",
+   "Prendre le mehter en défense de mêlée",
+   "Ajouter des bâtiments de production avant la poussée",
+   "Avancer en rasant ses bâtiments militaires et activer la capacité de vitesse d'attaque des sipahis au combat"
+  ],
+  "fr": "Les hommes d'armes semblent bons contre les sipahis, mais ceux-ci les battent bien grâce à leurs dégâts. Ne les traite pas comme de simples cavaliers légers.",
+  "en": "Men-at-arms look good into sipahi, but sipahi beat them well thanks to their damage. Do not treat sipahi as ordinary light horsemen.",
+  "tags": [
+   "ottomans",
+   "français",
+   "sipahi",
+   "janissaire",
+   "homme d'armes",
+   "mehter",
+   "contre"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "c1ak6-UlLSY",
+  "channel": "beastyqt",
+  "kind": "tip",
+  "title": "Compagnie de janissaires ou production plus rapide",
+  "context": "Ottomans, conseil impérial, âge III, décembre 2026",
+  "steps": [],
+  "fr": "Prends la compagnie de janissaires si tu joues tout sur une attaque contre une civ à chevaliers. Pour une partie longue, ou si tu es déjà devant, la production plus rapide des écoles militaires est meilleure.",
+  "en": "Take the Janissary Company if you are going all in against a knight civ. For a long game, or when already ahead, faster military school production is better.",
+  "tags": [
+   "ottomans",
+   "janissaire",
+   "école militaire",
+   "point de vizir"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "c1ak6-UlLSY",
+  "channel": "beastyqt",
+  "kind": "build",
+  "title": "Ottomans : deux forums et akinjis contre les Mongols",
+  "context": "Ottomans contre Mongols, âge I-III, carte Altai, décembre 2026 (partiel, sans temps)",
+  "steps": [
+   "Ouvrir avec une école militaire et capturer un point d'intérêt, qui donne de la pierre, puis disputer celui du Mongol",
+   "Passer à l'âge II avec les Minarets jumeaux",
+   "Poser un camp de tir à l'arc pour repousser les premiers lanciers",
+   "Prendre le deuxième forum près du bois, rare sur cette carte",
+   "Vérifier s'il fait du commerce",
+   "Produire des akinjis aux écoles militaires et aux camps de tir",
+   "Raider ses marchands, puis passer à l'âge III et améliorer les akinjis"
+  ],
+  "fr": "Le Mongol choisit le commerce et sort peu d'unités : cela laisse le temps d'un deuxième forum et d'une masse d'akinjis. Il faut beaucoup de nourriture et de bois.",
+  "en": "The Mongol goes for trade and makes few units, which leaves time for a second town center and massed akinji. It takes a lot of food and wood.",
+  "tags": [
+   "ottomans",
+   "mongols",
+   "akinji",
+   "deuxième forum",
+   "commerce",
+   "altai"
+  ],
+  "level": "high",
+  "verif": "corrige"
+ },
+ {
+  "video": "c1ak6-UlLSY",
+  "channel": "beastyqt",
+  "kind": "counter",
+  "title": "Raider le commerce mongol",
+  "context": "Ottomans contre Mongols, âge II, carte Altai, décembre 2026",
+  "steps": [
+   "Repérer la position de son armée avant de partir",
+   "Si elle est devant ta base, passer par l'autre côté vers la route commerciale",
+   "Tuer les marchands avec les akinjis, puis repartir",
+   "Reprendre le point d'intérêt qui lui donne de la pierre",
+   "Revenir défendre et intercepter les renforts isolés"
+  ],
+  "fr": "Son armée ne peut pas défendre la route et attaquer ta base en même temps. Perdre un bâtiment pendant le raid reste acceptable si le commerce tombe.",
+  "en": "Their army cannot defend the trade route and attack your base at once. Losing a building during the raid is acceptable if the trade collapses.",
+  "tags": [
+   "ottomans",
+   "mongols",
+   "akinji",
+   "marchand",
+   "commerce",
+   "contre"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "c1ak6-UlLSY",
+  "channel": "beastyqt",
+  "kind": "reflex",
+  "title": "L'Ovoo mongol est loin de son forum : attaque-le",
+  "context": "Ottomans contre Mongols, âge I, décembre 2026",
+  "steps": [],
+  "fr": "Pose une caserne au lieu de miner l'or et fais des lanciers en nombre pour détruire l'Ovoo. Si l'Ovoo est couvert par le forum, abandonne l'idée et joue normalement.",
+  "en": "Build a barracks instead of mining gold and mass spearmen to destroy the Ovoo. If the town center covers the Ovoo, drop the idea and play normally.",
+  "tags": [
+   "ottomans",
+   "mongols",
+   "ovoo",
+   "lancier",
+   "caserne",
+   "âge i"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "c1ak6-UlLSY",
+  "channel": "beastyqt",
+  "kind": "tip",
+  "title": "Akinjis : quand les choisir et comment les manier",
+  "context": "Ottomans, âge II-III, décembre 2026",
+  "steps": [],
+  "fr": "Les akinjis sont bons contre les civs à chevaliers, comme les Français, car ils tirent en reculant. Ils servent aussi contre un adversaire très passif, mais évite-les face aux archers longs anglais. Ils tirent plus lentement que des archers montés : attends la fin du tir avant de bouger.",
+  "en": "Akinji are good against knight civs such as the French because they can kite. They also work against a very passive opponent, but avoid them into English longbows. They fire more slowly than horse archers, so wait for the shot before moving.",
+  "tags": [
+   "ottomans",
+   "akinji",
+   "français",
+   "anglais",
+   "chevalier",
+   "micro"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "c1ak6-UlLSY",
+  "channel": "beastyqt",
+  "kind": "tip",
+  "title": "Ottomans : le moment le plus faible est la pose des écoles militaires",
+  "context": "Ottomans, âge II, décembre 2026",
+  "steps": [],
+  "fr": "Chaque école militaire coûte environ 250 ressources et ne se rembourse qu'après un bon moment. Reste prudent juste après en avoir posé une : ton armée est alors la plus petite de la partie.",
+  "en": "Each military school costs around 250 resources and takes a good while to pay off. Be careful right after placing one: that is when your army is at its weakest.",
+  "tags": [
+   "ottomans",
+   "école militaire",
+   "défense",
+   "âge ii"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "c1ak6-UlLSY",
+  "channel": "beastyqt",
+  "kind": "tip",
+  "title": "Partir en raid sans se faire voir",
+  "context": "Ottomans, conseil valable pour toutes les civs, âge II-III, décembre 2026",
+  "steps": [],
+  "fr": "Évite de croiser un éclaireur ou une unité ennemie quand tes cavaliers partent en raid. Tu peux aussi faire semblant de t'en aller, attendre un peu, puis revenir quand les villageois sont ressortis.",
+  "en": "Avoid passing an enemy scout or unit when your cavalry leaves for a raid. You can also pretend to leave, wait a moment, then come back once the villagers are out again.",
+  "tags": [
+   "raid",
+   "sipahi",
+   "éclaireur",
+   "villageois"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "ZUicl6Je0Vg",
+  "channel": "ves-aoe",
+  "kind": "tip",
+  "title": "L'homme d'armes remplace le cavalier en première ligne",
+  "context": "Toutes civs, âge II-III, décembre 2026",
+  "steps": [],
+  "fr": "Depuis la baisse de son coût en nourriture, l'homme d'armes encaisse mieux que le cavalier et devient la première ligne à privilégier. On le voit en masse chez la Maison de Lancastre, le Saint-Empire et les Japonais.",
+  "en": "Since its food cost was lowered, the man-at-arms soaks damage better than the horseman and becomes the preferred front line. It is massed by House of Lancaster, Holy Roman Empire and Japanese.",
+  "tags": [
+   "homme d'armes",
+   "cavalier",
+   "lancastre",
+   "saint-empire",
+   "japonais",
+   "composition"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "ZUicl6Je0Vg",
+  "channel": "ves-aoe",
+  "kind": "tip",
+  "title": "Prairie : adapter la civ à une carte très riche",
+  "context": "Général, carte Prairie, décembre 2026",
+  "steps": [],
+  "fr": "Sur Prairie, chaque base a un très gros gisement d'or et beaucoup de nourriture. Les civs qui manquent d'habitude d'or y deviennent fortes, et un deuxième forum passe là où il serait trop risqué ailleurs.",
+  "en": "On Prairie, each base has a very large gold deposit and plenty of food. Civs that usually lack gold become strong there, and a second town center works where it would be too risky elsewhere.",
+  "tags": [
+   "prairie",
+   "carte",
+   "or",
+   "deuxième forum",
+   "choix de civ"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "UNr_HBrCnz4",
+  "channel": "beastyqt",
+  "kind": "tip",
+  "title": "Chacun pour soi sur carte fermée : prendre les reliques en premier",
+  "context": "Général, chacun pour soi, carte Turtle Ridge, âge III, décembre 2026",
+  "steps": [],
+  "fr": "Sur une carte à passages étroits et à l'or limité, un âge III rapide permet de ramasser les reliques avant tout le monde. Le risque : si deux autres joueurs ont la même idée, tu prends du retard pour rien.",
+  "en": "On a choke-point map with limited gold, a fast Castle lets you collect the relics before everyone else. The risk: if two others have the same idea, you fall behind for nothing.",
+  "tags": [
+   "chacun pour soi",
+   "reliques",
+   "turtle ridge",
+   "âge iii"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "UNr_HBrCnz4",
+  "channel": "beastyqt",
+  "kind": "tip",
+  "title": "Turtle Ridge en chacun pour soi : quelles civs choisir",
+  "context": "Général, chacun pour soi, carte Turtle Ridge, décembre 2026",
+  "steps": [],
+  "fr": "Choisis une civ qui a un revenu d'or passif et une armée capable de percer un passage défendu : Byzantins, Anglais, Ottomans ou Français. Les Templiers y perdent beaucoup, car la carte n'a aucun site sacré.",
+  "en": "Pick a civ with passive gold and an army able to break a defended choke: Byzantines, English, Ottomans or French. Templars lose a lot there because the map has no sacred sites.",
+  "tags": [
+   "chacun pour soi",
+   "turtle ridge",
+   "byzantins",
+   "français",
+   "templiers",
+   "choix de civ"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "UNr_HBrCnz4",
+  "channel": "beastyqt",
+  "kind": "tip",
+  "title": "Combat à bas niveau : attaque-déplacement et rien d'autre",
+  "context": "Général, chacun pour soi, niveau or, décembre 2026",
+  "steps": [],
+  "fr": "Si tu ne maîtrises pas encore la gestion fine, lance un ordre d'attaque en déplacement et laisse faire. Un clic droit derrière l'ennemi fait courir ton armée sans qu'elle frappe, et tu perds un combat gagné d'avance.",
+  "en": "If you have not mastered micro yet, issue an attack-move and leave it alone. A right-click behind the enemy makes your army run without hitting, and you lose a fight you should have won.",
+  "tags": [
+   "débutant",
+   "combat",
+   "micro",
+   "attaque-déplacement"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "UNr_HBrCnz4",
+  "channel": "beastyqt",
+  "kind": "counter",
+  "title": "Percer un Palais rouge français entouré de tours",
+  "context": "Général contre Français, chacun pour soi, âge IV, décembre 2026",
+  "steps": [
+   "Amener plusieurs bombardes et les garder derrière l'armée",
+   "Avancer lentement, défense après défense, au lieu d'entrer d'un coup",
+   "Viser le Palais rouge puis les tours à bombarde, pas les murs ni les portes",
+   "Ne jamais laisser ses troupes attendre sous leur portée"
+  ],
+  "fr": "Les armées qui entrent sans siège, ou dont les bombardes tirent sur les murs, fondent sous le Palais rouge. Concentre toutes les bombardes sur un bâtiment défensif à la fois.",
+  "en": "Armies that walk in without siege, or whose bombards shoot at walls, melt under the Red Palace. Focus every bombard on one defensive building at a time.",
+  "tags": [
+   "français",
+   "palais rouge",
+   "bombarde",
+   "tour à bombarde",
+   "siège",
+   "contre",
+   "chacun pour soi"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "UNr_HBrCnz4",
+  "channel": "beastyqt",
+  "kind": "reflex",
+  "title": "Un joueur dépasse les autres : attaquez-le ensemble, au même moment",
+  "context": "Général, chacun pour soi, fin de partie, décembre 2026",
+  "steps": [],
+  "fr": "Chaque élimination donne plus de population au vainqueur. Quand un joueur prend le large, cesse de frapper le plus faible et vise le premier. À deux contre lui, attaquez en même temps : l'un après l'autre, vous perdez vos deux armées.",
+  "en": "Each elimination gives the winner more population. When one player pulls ahead, stop hitting the weakest and go for the leader. If two of you attack, strike at the same time: one after the other, you both lose your armies.",
+  "tags": [
+   "chacun pour soi",
+   "population",
+   "alliance",
+   "fin de partie"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "UNr_HBrCnz4",
+  "channel": "beastyqt",
+  "kind": "plan",
+  "title": "Chacun pour soi : préparer une Merveille",
+  "context": "Général, chacun pour soi, âge IV, décembre 2026",
+  "steps": [
+   "Compter 8 000 de chaque ressource",
+   "Aller miner l'or et la pierre laissés par les joueurs éliminés",
+   "Vendre la nourriture en trop au marché pour compléter",
+   "Bâtir la Merveille quand la base est murée et l'armée au complet",
+   "Tenir les 5 minutes du compte à rebours"
+  ],
+  "fr": "Quand l'or s'épuise, les bases des joueurs éliminés gardent souvent des gisements intacts que personne ne prend. Ils peuvent financer la Merveille ou la fin de partie.",
+  "en": "When gold runs out, eliminated players' bases often keep untouched deposits nobody takes. They can fund a Wonder or your late game.",
+  "tags": [
+   "chacun pour soi",
+   "merveille",
+   "ressources",
+   "âge iv"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "k-qsB89Ip40",
+  "channel": "beastyqt",
+  "kind": "tip",
+  "title": "Migration : poser le port derrière ou sur le côté",
+  "context": "Général, chacun pour soi, carte Migration, âge I, décembre 2026",
+  "steps": [],
+  "fr": "Le poisson se trouve à l'arrière et sur les côtés de ton île, pas face au centre. Regarde où il est avant de poser le premier port : beaucoup de joueurs le mettent devant et perdent leur départ.",
+  "en": "The fish is at the back and sides of your island, not facing the middle. Check where it is before placing your first dock: many players put it in front and ruin their opening.",
+  "tags": [
+   "migration",
+   "port",
+   "pêche",
+   "carte d'eau",
+   "chacun pour soi"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "k-qsB89Ip40",
+  "channel": "beastyqt",
+  "kind": "plan",
+  "title": "Migration : prendre un gros or au centre",
+  "context": "Général, chacun pour soi à huit, carte Migration, âge I-III, décembre 2026",
+  "steps": [
+   "Savoir que l'île de départ n'a qu'un petit gisement d'or, et le centre sept gros pour huit joueurs",
+   "Pêcher au départ, ou aller directement au centre avec ses monuments",
+   "Débarquer tôt et poser un forum ou un bâtiment défensif qui couvre l'or",
+   "Déplacer le roi avec les villageois",
+   "Si le centre est pris, rester sur l'eau, éliminer un voisin et commercer avec son port"
+  ],
+  "fr": "Débarque tôt ou pas du tout. Passer vingt minutes sur l'eau puis tenter le centre donne trop de retard, car un joueur sur huit reste sans or.",
+  "en": "Land early or not at all. Spending twenty minutes on water and then trying the middle leaves you too far behind, since one player in eight ends up without gold.",
+  "tags": [
+   "migration",
+   "or",
+   "forum",
+   "pêche",
+   "chacun pour soi",
+   "carte d'eau"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "k-qsB89Ip40",
+  "channel": "beastyqt",
+  "kind": "reflex",
+  "title": "Tu quittes ton île : emmène le roi d'abord",
+  "context": "Général, chacun pour soi avec roi, carte Migration, décembre 2026",
+  "steps": [],
+  "fr": "Quand tu évacues ta base, mets le roi dans le premier transport et ne le laisse jamais au bord de l'eau. S'il meurt, tu es éliminé même avec une base et une armée intactes ailleurs.",
+  "en": "When you evacuate your base, put the king in the first transport and never leave him by the shore. If he dies you are out, even with a base and army intact elsewhere.",
+  "tags": [
+   "chacun pour soi",
+   "roi",
+   "transport",
+   "migration"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "k-qsB89Ip40",
+  "channel": "beastyqt",
+  "kind": "tip",
+  "title": "Anglais ou Lancastre : une Tour blanche sur l'or disputé",
+  "context": "Anglais et Maison de Lancastre, chacun pour soi, carte Migration, âge III, décembre 2026",
+  "steps": [],
+  "fr": "Pose la Tour blanche de façon à couvrir le gros gisement d'or du centre. Placée près d'un voisin, elle lui interdit aussi le sien et protège ton roi contre les attaques surprises.",
+  "en": "Place the White Tower so that it covers the large gold deposit in the middle. Next to a neighbour, it also denies theirs and protects your king from surprise attacks.",
+  "tags": [
+   "anglais",
+   "lancastre",
+   "tour blanche",
+   "or",
+   "migration",
+   "chacun pour soi"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "k-qsB89Ip40",
+  "channel": "beastyqt",
+  "kind": "tip",
+  "title": "Vikings : ramasser les moutons du centre en bateau de pêche",
+  "context": "Vikings, carte Migration, âge I, décembre 2026",
+  "steps": [],
+  "fr": "Les bateaux de pêche vikings peuvent transporter des unités. Sers-t'en dès l'âge I pour aller chercher les moutons au centre de la carte avant les autres.",
+  "en": "Viking fishing ships can carry units. Use them from the Dark Age to collect the sheep in the middle of the map before anyone else.",
+  "tags": [
+   "vikings",
+   "bateau de pêche",
+   "moutons",
+   "transport",
+   "migration"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "k-qsB89Ip40",
+  "channel": "beastyqt",
+  "kind": "tip",
+  "title": "Guerre navale : améliorations et bons navires avant de se battre",
+  "context": "Général, chacun pour soi, carte Migration, décembre 2026",
+  "steps": [],
+  "fr": "Ne pars pas te battre sur l'eau sans les améliorations de navires, et ne mise pas tout sur les navires à espringale. Une flotte sans améliorations perd nettement ses combats.",
+  "en": "Do not go into a naval fight without ship upgrades, and do not rely only on springald ships. A fleet without upgrades clearly loses its fights.",
+  "tags": [
+   "navire",
+   "carte d'eau",
+   "amélioration",
+   "migration"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "k-qsB89Ip40",
+  "channel": "beastyqt",
+  "kind": "reflex",
+  "title": "Les monuments adverses sont près de la côte : bombarde-les",
+  "context": "Général, chacun pour soi, carte Migration, fin de partie, décembre 2026",
+  "steps": [],
+  "fr": "Si tu domines l'eau, vérifie quels monuments tes navires peuvent atteindre. Frappe-les depuis la mer pendant que ta cavalerie attaque ceux de l'intérieur : tu peux éliminer un joueur bien plus fort que toi.",
+  "en": "If you control the water, check which landmarks your ships can reach. Hit them from the sea while your cavalry attacks the inland ones: you can eliminate a much stronger player.",
+  "tags": [
+   "monument",
+   "navire",
+   "cavalerie",
+   "migration",
+   "chacun pour soi"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "k-qsB89Ip40",
+  "channel": "beastyqt",
+  "kind": "tip",
+  "title": "Capturer les sites sacrés pendant que les autres se battent",
+  "context": "Vikings, chacun pour soi, carte Migration, fin de partie, décembre 2026",
+  "steps": [],
+  "fr": "Quand tu es devant et que tes rivaux s'épuisent entre eux, prends les sites sacrés et lance le compte à rebours. À l'inverse, surveille-les : une flotte occupée ailleurs ne pourra pas l'arrêter à temps.",
+  "en": "When you are ahead and your rivals are wearing each other down, take the sacred sites and start the timer. Conversely, keep an eye on them: a fleet busy elsewhere cannot stop it in time.",
+  "tags": [
+   "vikings",
+   "sites sacrés",
+   "victoire",
+   "chacun pour soi"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "fsFEIJ3k4BM",
+  "channel": "beastyqt",
+  "kind": "plan",
+  "title": "Gagner en chacun pour soi : grossir sans se faire remarquer",
+  "context": "Général, chacun pour soi, carte Dungeon, décembre 2026",
+  "steps": [
+   "Prendre trois forums ou plus derrière les murs de la carte",
+   "Passer aux âges suivants pendant que les voisins se battent",
+   "Achever un joueur déjà affaibli pour gagner de la population",
+   "S'associer aux autres contre celui qui a la plus grosse population",
+   "Raser ses bâtiments militaires et ses villageois avec des béliers"
+  ],
+  "fr": "Le joueur que personne n'attaque finit devant. Évite les gros combats tôt et n'affiche pas une avance trop visible, sinon tout le lobby se retourne contre toi.",
+  "en": "The player nobody attacks ends up ahead. Avoid big early fights and do not show too obvious a lead, or the whole lobby turns on you.",
+  "tags": [
+   "chacun pour soi",
+   "forum",
+   "bélier",
+   "population",
+   "dungeon"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "fsFEIJ3k4BM",
+  "channel": "beastyqt",
+  "kind": "reflex",
+  "title": "Ta base est envahie : regroupe avant de contre-attaquer",
+  "context": "Ordre du Dragon, chacun pour soi, âge IV, décembre 2026",
+  "steps": [],
+  "fr": "N'envoie pas tes nouvelles unités une par une dans la mêlée. Place le point de ralliement en retrait, attends d'avoir un vrai groupe, puis repousse l'attaque. Avec des ressources en réserve, c'est ce qui sauve la partie.",
+  "en": "Do not feed new units into the fight one by one. Set the rally point further back, wait until you have a real group, then push the attack out. With resources banked, this is what saves the game.",
+  "tags": [
+   "ordre du dragon",
+   "point de ralliement",
+   "défense",
+   "regroupement"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "fsFEIJ3k4BM",
+  "channel": "beastyqt",
+  "kind": "tip",
+  "title": "Ordre du Dragon : le Palais Elzbach au milieu de la base",
+  "context": "Ordre du Dragon, chacun pour soi, âge III-IV, décembre 2026",
+  "steps": [],
+  "fr": "Pose le Palais Elzbach au centre de ta base, pas dans un coin. Avec la réparation d'urgence, il est presque impossible à détruire et peut tenir toute la défense.",
+  "en": "Place Elzbach Palace in the middle of your base, not in a corner. With emergency repairs it is almost impossible to destroy and can anchor the whole defence.",
+  "tags": [
+   "ordre du dragon",
+   "elzbach",
+   "réparation d'urgence",
+   "monument",
+   "défense"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "fsFEIJ3k4BM",
+  "channel": "beastyqt",
+  "kind": "tip",
+  "title": "Ordre du Dragon en fin de partie : ajouter les canonniers à main",
+  "context": "Ordre du Dragon, chacun pour soi, âge IV, décembre 2026",
+  "steps": [],
+  "fr": "Des cavaliers, des hommes d'armes et des canonniers à main forment la meilleure armée de fin de partie de cette civ. Une armée presque uniquement à distance, faite d'arbalétriers, se fait écraser quand deux joueurs arrivent.",
+  "en": "Horsemen, men-at-arms and handcannoneers make this civ's best late-game army. An almost purely ranged army of crossbowmen gets crushed when two players arrive.",
+  "tags": [
+   "ordre du dragon",
+   "canonnier à main",
+   "homme d'armes",
+   "cavalier",
+   "composition",
+   "âge iv"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "fsFEIJ3k4BM",
+  "channel": "beastyqt",
+  "kind": "plan",
+  "title": "Saint-Empire : attaque au Palais du Burgrave en chacun pour soi",
+  "context": "Saint-Empire romain germanique contre Templiers, chacun pour soi, carte Dungeon, âge II-III, décembre 2026",
+  "steps": [
+   "Repérer les voisins avant de choisir la cible",
+   "Viser le joueur dont l'attaque laisse les autres voisins occupés à se battre entre eux",
+   "Ramasser des moutons avant l'attaque : la nourriture manque vite",
+   "Sortir une masse d'hommes d'armes au Palais du Burgrave et finir vite",
+   "Dès la victoire, ajouter des forums et relancer l'économie"
+  ],
+  "fr": "L'attaque gagne le duel mais épuise la nourriture. Si elle traîne, un troisième joueur arrive avec plus d'unités et ramasse tout.",
+  "en": "The attack wins the duel but burns through food. If it drags on, a third player shows up with more units and takes everything.",
+  "tags": [
+   "saint-empire",
+   "templiers",
+   "burgrave",
+   "homme d'armes",
+   "chacun pour soi",
+   "dungeon"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "fsFEIJ3k4BM",
+  "channel": "beastyqt",
+  "kind": "counter",
+  "title": "Français contre Vikings : chevaliers et béliers sur le deuxième forum",
+  "context": "Français contre Vikings, chacun pour soi, carte Dungeon, âge II, décembre 2026",
+  "steps": [
+   "Ouvrir une brèche si l'adversaire est muré",
+   "Attaquer avec des chevaliers : ils battent son infanterie du début de partie",
+   "Viser d'abord le deuxième forum, qui a bien moins de points de vie",
+   "Y amener quatre béliers et garder l'armée à distance des tirs",
+   "Couper l'accès au bois et tuer les villageois qui sortent"
+  ],
+  "fr": "L'infanterie viking du début est très forte, mais pas contre des chevaliers. Sans forge ni lanciers en nombre, le Viking ne tient pas.",
+  "en": "Early Viking infantry is very strong, but not into knights. Without a blacksmith or massed spearmen, the Viking cannot hold.",
+  "tags": [
+   "français",
+   "vikings",
+   "chevalier",
+   "bélier",
+   "deuxième forum",
+   "contre"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Tazr8Xljgjw",
+  "channel": "beastyqt",
+  "kind": "reflex",
+  "title": "Départ sur une île trop petite : trouve une autre base vite",
+  "context": "Général, chacun pour soi, carte aléatoire d'îles, âge I-II, décembre 2026 (sous-titre abîmé)",
+  "steps": [],
+  "fr": "Envoie tôt un bateau repérer le bois, l'or, les reliques et les îles libres, puis fais un transport pour déménager. Le bois est rare et les bonnes places se remplissent : attendre te laisse entouré d'ennemis.",
+  "en": "Send a ship early to find wood, gold, relics and free islands, then build a transport to relocate. Wood is scarce and good spots fill up: waiting leaves you surrounded by enemies.",
+  "tags": [
+   "carte d'eau",
+   "îles",
+   "transport",
+   "bois",
+   "chacun pour soi"
+  ],
+  "level": "mid",
+  "verif": "douteux"
+ },
+ {
+  "video": "Tazr8Xljgjw",
+  "channel": "beastyqt",
+  "kind": "tip",
+  "title": "Navires de démolition : l'attaque-déplacement fonctionne",
+  "context": "Général, carte d'îles, décembre 2026 (sous-titre abîmé)",
+  "steps": [],
+  "fr": "Les navires de démolition répondent maintenant à l'ordre d'attaque en déplacement. Tu peux les envoyer ainsi sur une flotte groupée au lieu de les guider un par un.",
+  "en": "Demolition ships now respond to attack-move. You can send them that way into a clumped fleet instead of steering them one by one.",
+  "tags": [
+   "navire de démolition",
+   "carte d'eau",
+   "attaque-déplacement"
+  ],
+  "level": "mid",
+  "verif": "douteux"
+ },
+ {
+  "video": "Tazr8Xljgjw",
+  "channel": "beastyqt",
+  "kind": "tip",
+  "title": "Carte d'îles : couper le commerce de l'adversaire",
+  "context": "Général, chacun pour soi, carte d'îles, fin de partie, décembre 2026 (sous-titre abîmé)",
+  "steps": [],
+  "fr": "Sur une carte sans beaucoup d'or ni de bois, bloque longtemps la route commerciale du rival avant le duel final. Une grosse réserve de nourriture seule ne lui permettra pas de gagner.",
+  "en": "On a map short on gold and wood, block your rival's trade route for a long time before the final duel. A big food bank alone will not win them the game.",
+  "tags": [
+   "carte d'eau",
+   "commerce",
+   "îles",
+   "chacun pour soi"
+  ],
+  "level": "mid",
+  "verif": "douteux"
+ }
+]

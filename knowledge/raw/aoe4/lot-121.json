@@ -1,0 +1,778 @@
+[
+ {
+  "video": "CgCFK1W4Afo",
+  "channel": "jeando-tutos",
+  "kind": "build",
+  "title": "Rush lanciers à l'âge I avec le Saint-Empire",
+  "context": "Saint-Empire romain germanique, âge I, surtout 1c1 et 2c2, toutes cartes, décembre 2026",
+  "steps": [
+   "Envoyer tous les villageois de départ au bois ; l'un d'eux construit la caserne",
+   "Rassembler le forum sur la nourriture ; l'éclaireur ramène les moutons proches, puis cherche l'or adverse",
+   "Après le premier dépôt, ne garder que deux villageois au bois et passer les autres à la nourriture",
+   "Le bâtisseur de la caserne enchaîne sur une habitation, puis va à la nourriture",
+   "Lancer un lancier dès la caserne finie, quitte à annuler un villageois, puis relancer aussitôt le villageois",
+   "S'arrêter à deux ou trois lanciers ; monter à six ou sept seulement pour brûler un port ou un bâtiment",
+   "Une fois la production de lanciers arrêtée, mettre cinq villageois sur l'or avec le prélat et faire une habitation",
+   "À 400 de nourriture, laisser quatre villageois dessus et passer les autres au bois, puis avancer d'âge"
+  ],
+  "fr": "Deux ou trois lanciers très précoces bloquent l'or adverse pendant que tu prépares ton âge II. Les lanciers du Saint-Empire courent plus vite et le prélat peut les soigner.",
+  "en": "Two or three very early spearmen deny the enemy gold while you prepare Feudal. Holy Roman Empire spearmen move faster and the prelate can heal them.",
+  "tags": [
+   "saint-empire",
+   "lancier",
+   "rush",
+   "âge i",
+   "prélat"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "CgCFK1W4Afo",
+  "channel": "jeando-tutos",
+  "kind": "tip",
+  "title": "Choisir les civilisations à attaquer aux lanciers",
+  "context": "Saint-Empire romain germanique, âge I, décembre 2026",
+  "steps": [],
+  "fr": "Vise les civs qui ont vite besoin d'or (Saint-Empire, Français, Chinois, Zhu Xi, Ayyoubides en âge III rapide) ou qui ont un bâtiment à brûler, comme la mine à ciel ouvert des Maliens ou l'ovoo de la Horde d'or. Évite Anglais et Lancastre, dont les villageois tirent à l'arc.",
+  "en": "Target civs that need gold early (HRE, French, Chinese, Zhu Xi, fast-castle Ayyubids) or that have a building to burn, such as the Malian pit mine or the Golden Horde ovoo. Avoid English and Lancaster, whose villagers shoot bows.",
+  "tags": [
+   "saint-empire",
+   "lancier",
+   "rush",
+   "matchup",
+   "âge i"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "CgCFK1W4Afo",
+  "channel": "jeando-tutos",
+  "kind": "reflex",
+  "title": "Rester sur l'or adverse tant qu'il ne réagit pas",
+  "context": "Saint-Empire romain germanique, rush lanciers, âge I, décembre 2026",
+  "steps": [],
+  "fr": "Tant que l'adversaire n'a ni archers ni tour, laisse tes lanciers sur son or et envoie-en un vérifier les autres filons. Dès qu'il sort une vraie réponse, retire-les : il a déjà payé son retard.",
+  "en": "While the opponent has no archers or tower, keep your spearmen on their gold and send one to check the other veins. Once a real answer appears, pull back: the delay is already done.",
+  "tags": [
+   "saint-empire",
+   "lancier",
+   "or",
+   "harcèlement"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "CgCFK1W4Afo",
+  "channel": "jeando-tutos",
+  "kind": "tip",
+  "title": "Lanciers en attente : brûler le camp et chasser les cerfs",
+  "context": "Saint-Empire romain germanique, rush lanciers, âge I, décembre 2026",
+  "steps": [],
+  "fr": "Quand tes lanciers n'ont personne à tuer, fais-leur brûler le camp de mineurs ou repousser les cerfs loin de la base adverse. Tu continues à lui coûter des ressources sans prendre de combat.",
+  "en": "When your spearmen have nobody to kill, let them burn the mining camp or push deer away from the enemy base. You keep costing resources without taking a fight.",
+  "tags": [
+   "saint-empire",
+   "lancier",
+   "cerf",
+   "camp de mineurs"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "CgCFK1W4Afo",
+  "channel": "jeando-tutos",
+  "kind": "plan",
+  "title": "Après le rush lanciers : âge III rapide et hommes d'armes",
+  "context": "Saint-Empire romain germanique, âges I à III, décembre 2026",
+  "steps": [
+   "Garder quatre ou cinq villageois au bois pour poser un poste avancé sur l'or",
+   "Avancer à l'âge II avec la chapelle d'Aix-la-Chapelle, bâtie par quatre villageois de la nourriture",
+   "Faire un seul aller-retour à la pierre avec trois villageois pour payer les meurtrières du poste avancé, puis les retirer de la pierre",
+   "Vers 13 villageois à la nourriture, rassembler le forum sur le bois et poser des fermes autour de la chapelle",
+   "Passer à l'âge III avec le palais du Burgrave et produire des hommes d'armes",
+   "Reprendre la carte et aller chercher les reliques"
+  ],
+  "fr": "Les lanciers poussent l'adversaire à sortir des archers, que tes hommes d'armes d'âge III battent ensuite. Prépare les fermes tôt, sinon le Burgrave n'aura pas de quoi produire.",
+  "en": "Spearmen push the opponent into archers, which your Castle Age men-at-arms then beat. Set up farms early or the Burgrave Palace will have nothing to produce with.",
+  "tags": [
+   "saint-empire",
+   "burgrave",
+   "homme d'armes",
+   "âge iii rapide",
+   "chapelle d'aix-la-chapelle"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "CgCFK1W4Afo",
+  "channel": "jeando-tutos",
+  "kind": "plan",
+  "title": "Après le rush lanciers : continuer la pression à l'âge II",
+  "context": "Saint-Empire romain germanique, âges I et II, décembre 2026",
+  "steps": [
+   "Ne laisser que trois villageois à la nourriture, tous les autres au bois, forum rassemblé sur le bois",
+   "Avancer d'âge avec quatre villageois du bois : palais de Meinwerk pour une forte pression, chapelle pour jouer plus lentement",
+   "Envoyer ces quatre bâtisseurs à la nourriture ensuite",
+   "Ouvrir camp de tir à l'arc et écurie, avec de la cavalerie légère contre les archers adverses"
+  ],
+  "fr": "Contre les Français, cette suite vaut mieux qu'un âge III rapide, car leur cavalerie reprendrait la carte. L'âge III rapide convient surtout contre les civs qui ont peu de cavalerie.",
+  "en": "Against French, this follow-up beats a fast castle, because their cavalry would retake the map. Fast castle mostly suits civs with little cavalry.",
+  "tags": [
+   "saint-empire",
+   "âge ii",
+   "palais de meinwerk",
+   "cavalerie légère",
+   "français"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "CgCFK1W4Afo",
+  "channel": "jeando-tutos",
+  "kind": "counter",
+  "title": "Miroir Saint-Empire : lanciers puis âge III rapide",
+  "context": "Saint-Empire romain germanique contre Saint-Empire, âges I à III, décembre 2026",
+  "steps": [
+   "Envoyer deux ou trois lanciers sur son or : il démarre à zéro et doit récolter 200 or pour avancer d'âge",
+   "Rester jusqu'à ce qu'il sorte des archers ou une tour",
+   "Monter soi-même rapidement à l'âge III pendant son retard",
+   "Prendre le palais du Burgrave et battre ses archers avec des hommes d'armes"
+  ],
+  "fr": "Le Saint-Empire commence sans or, donc bloquer son filon le retarde fortement. Il doit répondre avec des archers, justement ce que tes hommes d'armes écrasent.",
+  "en": "HRE starts with no gold, so denying the vein delays it heavily. It must answer with archers, exactly what your men-at-arms crush.",
+  "tags": [
+   "saint-empire",
+   "miroir",
+   "lancier",
+   "homme d'armes",
+   "burgrave",
+   "contre"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "CgCFK1W4Afo",
+  "channel": "jeando-tutos",
+  "kind": "reflex",
+  "title": "Une tour ennemie bloque ton or avant l'âge III : le marché",
+  "context": "Saint-Empire romain germanique, âges II et III, décembre 2026",
+  "steps": [],
+  "fr": "Abandonne le filon, mets ces villageois au bois et pose un marché. Deux ou trois ventes de bois suffisent pour finir l'âge III, et une dizaine d'hommes d'armes règle ensuite l'attaque. Pour l'éviter, pose une tour de chaque côté de l'or.",
+  "en": "Give up the vein, move those villagers to wood and build a market. Two or three wood sales are enough to reach Castle, and about ten men-at-arms then deal with the push. To prevent it, place a tower on each side of the gold.",
+  "tags": [
+   "saint-empire",
+   "marché",
+   "tour",
+   "or",
+   "homme d'armes"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "0ZW7XvY-MXk",
+  "channel": "jeando-tutos",
+  "kind": "build",
+  "title": "Agression d'âge II avec le palais de Meinwerk",
+  "context": "Saint-Empire romain germanique, âges I et II, 1c1 ou 2c2, carte terrestre ouverte, décembre 2026",
+  "steps": [
+   "Trois villageois à la nourriture, trois à l'or, forum rassemblé sur la nourriture",
+   "Faire aller et venir le prélat entre l'or et la nourriture, puis le laisser à la nourriture à partir de huit villageois",
+   "Construire une habitation avec un villageois de la nourriture",
+   "Bâtir le palais de Meinwerk avec quatre villageois de la nourriture ; en garder trois à la nourriture, trois au bois et trois à l'or",
+   "Rassembler le forum sur le bois, poser un camp de bûcherons et une habitation",
+   "Après le 18e villageois, produire un deuxième prélat : un sur la nourriture, un sur le bois",
+   "Envoyer les quatre bâtisseurs à la nourriture",
+   "À l'âge II, lancer la double doloire et un premier bâtiment militaire",
+   "Garder les trois villageois sur l'or pour financer les technologies"
+  ],
+  "fr": "Le Meinwerk rend les technologies de forge deux fois moins chères et deux fois plus rapides. Tu attaques tôt avec des améliorations que l'adversaire ne peut pas encore suivre.",
+  "en": "Meinwerk makes blacksmith technologies half price and twice as fast. You attack early with upgrades the opponent cannot match yet.",
+  "tags": [
+   "saint-empire",
+   "palais de meinwerk",
+   "âge ii",
+   "prélat",
+   "agression"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "0ZW7XvY-MXk",
+  "channel": "jeando-tutos",
+  "kind": "plan",
+  "title": "Meinwerk : composition et améliorations de l'attaque",
+  "context": "Saint-Empire romain germanique, âge II, décembre 2026",
+  "steps": [
+   "Commencer par des archers, ou par des lanciers si l'adversaire part sur la cavalerie",
+   "Lancer tout de suite les dégâts des flèches, puis la résistance aux flèches",
+   "Ajouter une caserne pour accompagner les archers de lanciers ou d'hommes d'armes",
+   "Frapper les ressources exposées, comme les baies, et garder la production active",
+   "Continuer tant que l'attaque fait des dégâts, sinon préparer l'âge III"
+  ],
+  "fr": "Vers 4 minutes, personne n'a encore la résistance aux flèches, alors que tes archers ont déjà leur bonus de dégâts. Ils courent aussi plus vite que ceux des autres civs.",
+  "en": "Around 4 minutes nobody has ranged armor yet, while your archers already have their damage upgrade. They also move faster than those of other civs.",
+  "tags": [
+   "saint-empire",
+   "archer",
+   "palais de meinwerk",
+   "forge",
+   "âge ii"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "0ZW7XvY-MXk",
+  "channel": "jeando-tutos",
+  "kind": "plan",
+  "title": "Attaque d'âge II bloquée : relancer avec le Burgrave",
+  "context": "Saint-Empire romain germanique, âges II et III, décembre 2026",
+  "steps": [
+   "Reculer l'armée dès que l'adversaire est bien défendu, sans ajouter de bâtiment militaire",
+   "Sécuriser la base, puis récolter nourriture et or pour l'âge III",
+   "Bâtir le palais du Burgrave",
+   "Lancer aussitôt toutes les améliorations de forge, moins chères et plus rapides grâce au Meinwerk",
+   "Repartir avec les archers conservés et une masse d'hommes d'armes ; lanciers en plus s'il a de la cavalerie"
+  ],
+  "fr": "Le passage à l'âge III ouvre une deuxième fenêtre d'attaque : tes hommes d'armes arrivent en nombre et déjà améliorés. Ne perds donc pas tes archers dans une attaque qui ne passe plus.",
+  "en": "Reaching Castle opens a second timing: your men-at-arms arrive in numbers and already upgraded. So don't throw away archers in a push that no longer works.",
+  "tags": [
+   "saint-empire",
+   "burgrave",
+   "palais de meinwerk",
+   "homme d'armes",
+   "archer",
+   "âge iii"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "0ZW7XvY-MXk",
+  "channel": "jeando-tutos",
+  "kind": "counter",
+  "title": "Contre les Écossais : masse d'archers précoce",
+  "context": "Saint-Empire romain germanique contre Écossais, âge II, décembre 2026",
+  "steps": [
+   "Avancer avec le palais de Meinwerk et ouvrir au camp de tir à l'arc",
+   "Lancer les dégâts des flèches et attaquer pendant qu'il installe ses bovins",
+   "Viser les baies pour toucher ses bovins et bloquer sa récolte",
+   "Ajouter un deuxième camp de tir à l'arc et rester sur les archers",
+   "S'il se renferme sous ses tours, reculer et passer à l'âge III"
+  ],
+  "fr": "La masse d'archers décourage les catérans et pousse les Écossais vers des unités sans gros bonus. Leur début lent, à cause des bovins, te laisse le temps d'arriver.",
+  "en": "Massed archers discourage caterans and push Scots toward units without strong bonuses. Their slow cattle opening gives you time to arrive.",
+  "tags": [
+   "saint-empire",
+   "écossais",
+   "archer",
+   "catéran",
+   "bovins",
+   "contre"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "0ZW7XvY-MXk",
+  "channel": "jeando-tutos",
+  "kind": "counter",
+  "title": "Bélier précoce contre les bâtiments clés",
+  "context": "Saint-Empire romain germanique contre Écossais, Maliens ou Vikings, âge II, décembre 2026",
+  "steps": [
+   "Avancer avec le palais de Meinwerk",
+   "Rechercher l'expertise de siège, à moitié prix et deux fois plus vite",
+   "Construire un bélier et l'escorter",
+   "Viser la maison-tour écossaise, la mine à ciel ouvert malienne ou les maisons longues vikings"
+  ],
+  "fr": "Le Meinwerk permet de sortir un bélier très tôt. Il sert surtout contre les civs dont l'économie dépend de bâtiments exposés.",
+  "en": "Meinwerk allows a very early ram. It is most useful against civs whose economy relies on exposed buildings.",
+  "tags": [
+   "saint-empire",
+   "bélier",
+   "palais de meinwerk",
+   "maison-tour",
+   "maliens",
+   "vikings",
+   "contre"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "0ZW7XvY-MXk",
+  "channel": "jeando-tutos",
+  "kind": "tip",
+  "title": "Quand éviter l'agression Meinwerk",
+  "context": "Saint-Empire romain germanique, âge II, décembre 2026",
+  "steps": [],
+  "fr": "Garde cette attaque pour les civs lentes au départ, comme les Écossais ou les Vikings, sur une carte terrestre ouverte. Contre Français et Mongols, qui mettent vite la pression, joue plutôt défensif, âge III rapide ou deux forums.",
+  "en": "Save this push for slow-starting civs such as Scots or Vikings, on an open land map. Against French and Mongols, who apply pressure quickly, prefer defense, fast castle or two town centers.",
+  "tags": [
+   "saint-empire",
+   "palais de meinwerk",
+   "matchup",
+   "français",
+   "mongols"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "0ZW7XvY-MXk",
+  "channel": "jeando-tutos",
+  "kind": "tip",
+  "title": "Sortir de la base : neuf villageois, un prélat, deux postes",
+  "context": "Saint-Empire romain germanique, âges II et III, décembre 2026",
+  "steps": [],
+  "fr": "Pour prendre une ressource hors du forum, envoie neuf villageois avec un prélat et pose deux postes avancés. Tout le monde peut s'y abriter et le prélat, limité à dix villageois, est presque pleinement utilisé.",
+  "en": "To take a resource away from the town center, send nine villagers with a prelate and build two outposts. Everyone can garrison, and the prelate, capped at ten villagers, is almost fully used.",
+  "tags": [
+   "saint-empire",
+   "poste avancé",
+   "prélat",
+   "villageois",
+   "défense"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "0ZW7XvY-MXk",
+  "channel": "jeando-tutos",
+  "kind": "tip",
+  "title": "Un prélat par tranche de dix villageois",
+  "context": "Saint-Empire romain germanique, toute la partie, décembre 2026",
+  "steps": [],
+  "fr": "Ajoute un prélat environ tous les dix villageois. À l'âge III, envoie-les chercher les reliques, puis remets-les au travail sur les ressources.",
+  "en": "Add a prelate roughly every ten villagers. In Castle, send them to collect relics, then put them back on resources.",
+  "tags": [
+   "saint-empire",
+   "prélat",
+   "économie",
+   "relique"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "ePyK-VUc7hI",
+  "channel": "jeando-gaming",
+  "kind": "tip",
+  "title": "Prévoir l'or dès le départ",
+  "context": "Saint-Empire romain germanique, âge I, décembre 2026",
+  "steps": [],
+  "fr": "Tu commences sans or, alors qu'il en faut 200 pour avancer d'âge. Envoie des villageois sur l'or tôt, surtout après un rush lanciers ou un départ sur l'eau, sinon tu te retrouves avec trop de nourriture et un âge retardé.",
+  "en": "You start with no gold but need 200 to age up. Send villagers to gold early, especially after a spearman rush or a water opening, or you end up floating food with a delayed age-up.",
+  "tags": [
+   "saint-empire",
+   "or",
+   "ouverture",
+   "équilibre des ressources"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "ePyK-VUc7hI",
+  "channel": "jeando-gaming",
+  "kind": "tip",
+  "title": "Chapelle d'Aix ou palais de Meinwerk",
+  "context": "Saint-Empire romain germanique, âge II, décembre 2026",
+  "steps": [],
+  "fr": "Prends le Meinwerk pour attaquer vite : il t'oblige à sortir sur la carte. Prends la chapelle pour défendre ou jouer l'économie, notamment contre les Français, car elle permet de poser les fermes en sécurité sous son bonus.",
+  "en": "Take Meinwerk to attack quickly: it forces you out on the map. Take the Aachen Chapel to defend or play economy, notably against French, because farms sit safely under its bonus.",
+  "tags": [
+   "saint-empire",
+   "chapelle d'aix-la-chapelle",
+   "palais de meinwerk",
+   "âge ii",
+   "français"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "ePyK-VUc7hI",
+  "channel": "jeando-gaming",
+  "kind": "tip",
+  "title": "Sortir le prélat de la chapelle pour soigner",
+  "context": "Saint-Empire romain germanique, âges II et III, décembre 2026",
+  "steps": [],
+  "fr": "L'inspiration persiste une trentaine de secondes au moins après la sortie du prélat. Sors-le pour soigner tes unités, puis remets-le en garnison avant la fin du bonus.",
+  "en": "Inspiration lasts at least thirty seconds or so after the prelate leaves. Take it out to heal units, then garrison it again before the bonus runs out.",
+  "tags": [
+   "saint-empire",
+   "prélat",
+   "chapelle d'aix-la-chapelle",
+   "soin",
+   "inspiration"
+  ],
+  "level": "high",
+  "verif": "corrige"
+ },
+ {
+  "video": "ePyK-VUc7hI",
+  "channel": "jeando-gaming",
+  "kind": "tip",
+  "title": "Garder le point de dépôt dans l'aura",
+  "context": "Saint-Empire romain germanique, âges II à IV, décembre 2026",
+  "steps": [],
+  "fr": "Tes villageois n'ont pas besoin de rester sous l'aura de la chapelle ou du monastère : y passer à chaque dépôt renouvelle l'inspiration. Un camp un peu plus proche de la ressource, mais hors de l'aura, peut donc te faire perdre du rendement.",
+  "en": "Villagers don't need to stay inside the chapel or monastery aura: passing through at each drop-off renews inspiration. A camp slightly closer to the resource but outside the aura can therefore cost you income.",
+  "tags": [
+   "saint-empire",
+   "inspiration",
+   "camp de dépôt",
+   "économie"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "ePyK-VUc7hI",
+  "channel": "jeando-gaming",
+  "kind": "plan",
+  "title": "Économie de fin de partie autour des monastères",
+  "context": "Saint-Empire romain germanique, âges III et IV, décembre 2026",
+  "steps": [
+   "Poser les monastères et la cathédrale de Regnitz près de l'or ou du futur emplacement des fermes",
+   "Rechercher l'abbaye cistercienne au monastère, dès l'âge III : il sert alors de dépôt pour toutes les ressources",
+   "Mettre un prélat en garnison pour inspirer tous les villageois à proximité",
+   "Ajouter la dévotion seulement après les technologies économiques de base"
+  ],
+  "fr": "Un seul prélat en garnison inspire tous les villageois autour du bâtiment, au lieu de dix au maximum. Tu as besoin de moins de prélats et l'économie demande moins de gestion.",
+  "en": "One garrisoned prelate inspires every villager around the building instead of ten at most. You need fewer prelates and the economy takes less management.",
+  "tags": [
+   "saint-empire",
+   "monastère",
+   "abbaye cistercienne",
+   "cathédrale de regnitz",
+   "prélat",
+   "économie"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "ePyK-VUc7hI",
+  "channel": "jeando-gaming",
+  "kind": "tip",
+  "title": "Inspirer toute l'armée avec un monastère",
+  "context": "Saint-Empire romain germanique, âges III et IV, décembre 2026",
+  "steps": [],
+  "fr": "Avec guerriers inspirés et l'abbaye cistercienne, mets un prélat dans un monastère et place-y le point de rassemblement de tes bâtiments militaires. Chaque unité qui passe gagne 1 d'armure et 10 % de dégâts ; repasse par là avant chaque grosse attaque.",
+  "en": "With Inspired Warriors and the Cistercian monastery technology, garrison a prelate in a monastery and rally your military buildings there. Each unit passing by gains 1 armor and 10% damage; go back through it before each big attack.",
+  "tags": [
+   "saint-empire",
+   "guerriers inspirés",
+   "monastère",
+   "prélat",
+   "armée"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "ePyK-VUc7hI",
+  "channel": "jeando-gaming",
+  "kind": "tip",
+  "title": "Quelles technologies pour les hommes d'armes",
+  "context": "Saint-Empire romain germanique, âges III et IV, décembre 2026",
+  "steps": [],
+  "fr": "Si l'adversaire a des unités lourdes, les masses lourdes (+6 de dégâts contre elles) sont indispensables. Les armes à deux mains et guerriers inspirés s'y ajoutent ; arbalétriers et springalds restent les réponses à craindre.",
+  "en": "If the opponent has heavy units, Heavy Maces (+6 damage against them) are a must. Two-handed Weapons and Inspired Warriors stack on top; crossbowmen and springalds remain the answers to fear.",
+  "tags": [
+   "saint-empire",
+   "homme d'armes",
+   "masses lourdes",
+   "armes à deux mains",
+   "âge iii"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "ePyK-VUc7hI",
+  "channel": "jeando-gaming",
+  "kind": "tip",
+  "title": "Ahlspiess : contre l'armure, pas contre les cibles naturelles",
+  "context": "Saint-Empire romain germanique, palais de Meinwerk, dès l'âge II, décembre 2026",
+  "steps": [],
+  "fr": "Ce bonus de 2 dégâts pour lanciers et cavaliers compte surtout quand ils frappent sans bonus une cible protégée, comme un homme d'armes. Lancier contre cavalerie ou cavalerie légère contre archers, il ne change presque rien.",
+  "en": "This 2-damage bonus for spearmen and horsemen matters most when they hit an armored target without a bonus, such as a man-at-arms. For spearmen into cavalry or horsemen into archers, it changes almost nothing.",
+  "tags": [
+   "saint-empire",
+   "ahlspiess",
+   "lancier",
+   "cavalerie légère",
+   "palais de meinwerk"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "ePyK-VUc7hI",
+  "channel": "jeando-gaming",
+  "kind": "tip",
+  "title": "Quelques lansquenets dans une grosse armée",
+  "context": "Saint-Empire romain germanique, âges III et IV, décembre 2026",
+  "steps": [],
+  "fr": "Ajoute seulement deux ou trois lansquenets derrière tes hommes d'armes. Ils sont chers et fragiles, donc faciles à contrer en masse, mais difficiles à isoler dans une grande armée où leurs dégâts de zone font très mal. Vain espoir agrandit leur zone de 25 %.",
+  "en": "Add just two or three landsknechts behind your men-at-arms. They are expensive and fragile, so easy to counter en masse, but hard to pick off inside a large army where their area damage hurts. Forlorn Hope enlarges their area by 25%.",
+  "tags": [
+   "saint-empire",
+   "lansquenet",
+   "vain espoir",
+   "homme d'armes",
+   "composition"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "ePyK-VUc7hI",
+  "channel": "jeando-gaming",
+  "kind": "tip",
+  "title": "Le Burgrave demande beaucoup de nourriture",
+  "context": "Saint-Empire romain germanique, âge III, décembre 2026",
+  "steps": [],
+  "fr": "Sur carte terrestre, ne bâtis pas le palais du Burgrave avant de pouvoir y produire sans arrêt. Sur carte hybride ou aquatique, la nourriture de la pêche permet de le prendre plus tôt et de tenir la production.",
+  "en": "On land maps, don't build the Burgrave Palace before you can produce from it nonstop. On hybrid or water maps, fishing food lets you take it earlier and sustain production.",
+  "tags": [
+   "saint-empire",
+   "burgrave",
+   "nourriture",
+   "pêche",
+   "âge iii"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "ePyK-VUc7hI",
+  "channel": "jeando-gaming",
+  "kind": "tip",
+  "title": "Tenir avec postes avancés et réparations d'urgence",
+  "context": "Saint-Empire romain germanique, âges II et III, décembre 2026",
+  "steps": [],
+  "fr": "Pose tes postes avancés dans la zone des réparations d'urgence. Trois villageois rapportent assez de pierre en un voyage pour les meurtrières, et une relique peut y être déposée sans monastère.",
+  "en": "Place outposts within emergency repairs range. Three villagers bring back enough stone in one trip for arrowslits, and a relic can be stored there without a monastery.",
+  "tags": [
+   "saint-empire",
+   "poste avancé",
+   "réparations d'urgence",
+   "relique",
+   "défense"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "ePyK-VUc7hI",
+  "channel": "jeando-gaming",
+  "kind": "counter",
+  "title": "Contre les Vikings : archers améliorés très tôt",
+  "context": "Saint-Empire romain germanique contre Vikings, âge II, King of the Hill, décembre 2026",
+  "steps": [
+   "Prendre le palais de Meinwerk",
+   "Ouvrir aux archers et payer vite leurs dégâts, puis la résistance aux flèches",
+   "Ajouter un deuxième camp de tir à l'arc si l'on voit une caserne",
+   "Garder un lancier ou deux contre la cavalerie légère et une tour sur son or",
+   "Lui interdire son bois, puis finir"
+  ],
+  "fr": "Les Vikings obtiennent leurs améliorations très lentement, alors que le Meinwerk les donne très vite. Tes archers prennent l'avantage avant qu'ils aient de l'armure.",
+  "en": "Vikings get their upgrades very slowly, while Meinwerk gets them very fast. Your archers take the lead before they have armor.",
+  "tags": [
+   "saint-empire",
+   "vikings",
+   "archer",
+   "palais de meinwerk",
+   "contre"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "ePyK-VUc7hI",
+  "channel": "jeando-gaming",
+  "kind": "counter",
+  "title": "Contre les Ayyoubides : pression puis hommes d'armes",
+  "context": "Saint-Empire romain germanique contre Ayyoubides, âges II et III, décembre 2026",
+  "steps": [
+   "Attaquer à l'âge II avec lanciers et cavalerie légère, qui bat les pillards du désert",
+   "Lancer tôt la résistance aux flèches",
+   "S'il tient avec une masse de lanciers, ne pas insister",
+   "Passer vite à l'âge III avec le palais du Burgrave et produire des hommes d'armes"
+  ],
+  "fr": "La pression d'âge II ne suffit pas toujours contre un âge III rapide bien défendu par des lanciers. Bascule sans attendre vers les hommes d'armes, qui gèrent lanciers et cavalerie lourde avec les masses lourdes.",
+  "en": "Feudal pressure is not always enough against a fast castle well defended by spearmen. Switch promptly to men-at-arms, which handle spearmen and, with Heavy Maces, heavy cavalry.",
+  "tags": [
+   "saint-empire",
+   "ayyoubides",
+   "cavalerie légère",
+   "lancier",
+   "homme d'armes",
+   "burgrave",
+   "contre"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "ePyK-VUc7hI",
+  "channel": "jeando-gaming",
+  "kind": "counter",
+  "title": "Contre les Macédoniens défensifs : la poussée inspirée",
+  "context": "Saint-Empire romain germanique contre Macédoniens, âges III et IV, Gorge, décembre 2026",
+  "steps": [
+   "Murer pour limiter les raids et protéger les villageois",
+   "Produire une masse d'hommes d'armes avec quelques lansquenets",
+   "Rechercher masses lourdes et guerriers inspirés",
+   "Faire passer toute l'armée par un monastère avec un prélat en garnison",
+   "Attaquer groupé, sans envoyer de petits paquets"
+  ],
+  "fr": "Les raids et les arbalétriers macédoniens usent une infanterie dispersée. Une seule grosse armée inspirée, avec deux ou trois lansquenets, peut au contraire balayer sa défense.",
+  "en": "Macedonian raids and crossbowmen wear down scattered infantry. A single large inspired army with two or three landsknechts can instead sweep the defense away.",
+  "tags": [
+   "saint-empire",
+   "macédoniens",
+   "homme d'armes",
+   "lansquenet",
+   "guerriers inspirés",
+   "contre"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "ePyK-VUc7hI",
+  "channel": "jeando-gaming",
+  "kind": "counter",
+  "title": "Contre les Français sur Gorge : lanciers puis chapelle",
+  "context": "Saint-Empire romain germanique contre Français, âges I et II, Gorge, décembre 2026",
+  "steps": [
+   "Envoyer environ cinq lanciers tôt, car l'or est loin sur les côtés de la carte",
+   "Répartir les lanciers entre les filons pour gêner la récolte",
+   "Avancer avec la chapelle et poser les fermes dessous, avec murs et tours",
+   "Compléter avec cavalerie légère contre les archers et garder les lanciers contre les chevaliers",
+   "Prendre la résistance aux flèches et surveiller les raids sur ses villageois"
+  ],
+  "fr": "Les lanciers restent utiles après le rush, puisqu'il en faut de toute façon contre les Français. La chapelle évite d'avoir à sortir pour nourrir l'économie.",
+  "en": "The spearmen stay useful after the rush, since you need them against French anyway. The chapel saves you from having to leave the base to feed your economy.",
+  "tags": [
+   "saint-empire",
+   "français",
+   "lancier",
+   "rush",
+   "chapelle d'aix-la-chapelle",
+   "contre"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "ePyK-VUc7hI",
+  "channel": "jeando-gaming",
+  "kind": "tip",
+  "title": "Templiers d'Antioche : la cavalerie légère tue plus vite",
+  "context": "Saint-Empire romain germanique contre Templiers, âge II, décembre 2026",
+  "steps": [],
+  "fr": "Avec la principauté d'Antioche, la cavalerie légère des Templiers gagne 15 % de dégâts et tue un villageois en cinq coups au lieu de six. Mets tes villageois à l'abri plus tôt et ouvre avec de la cavalerie légère pour chasser ses pèlerins.",
+  "en": "With the Principality of Antioch, Templar horsemen gain 15% damage and kill a villager in five hits instead of six. Garrison villagers earlier, and open with horsemen of your own to hunt pilgrims.",
+  "tags": [
+   "saint-empire",
+   "templiers",
+   "principauté d'antioche",
+   "cavalerie légère",
+   "pèlerin",
+   "villageois"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "ePyK-VUc7hI",
+  "channel": "jeando-gaming",
+  "kind": "tip",
+  "title": "Ne pas compter sur une attaque d'âge II contre les Mongols",
+  "context": "Saint-Empire romain germanique contre Mongols, âges II et III, décembre 2026",
+  "steps": [],
+  "fr": "Même bien menée, la pression avec le Meinwerk se heurte à leur masse d'archers, et le Kurultai rend ensuite les combats d'âge III très durs. Si tu attaques, vise la nourriture et empêche l'âge III au lieu de t'acharner sur l'ovoo.",
+  "en": "Even when well executed, Meinwerk pressure runs into their massed archers, and the Kurultai then makes Castle fights very hard. If you attack, target food and stop the age-up instead of focusing on the ovoo.",
+  "tags": [
+   "saint-empire",
+   "mongols",
+   "kurultai",
+   "palais de meinwerk",
+   "archer"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "ePyK-VUc7hI",
+  "channel": "jeando-gaming",
+  "kind": "tip",
+  "title": "Zhu Xi en âge III rapide : gêner les éclaireurs professionnels",
+  "context": "Saint-Empire romain germanique contre Zhu Xi, âges I à III (piste non testée dans la vidéo), décembre 2026",
+  "steps": [],
+  "fr": "Un simple âge III rapide arrive après celui de Zhu Xi, qui y ajoute éclaireurs professionnels et raids de cavalerie légère. Essaie quelques lanciers à l'âge I pour le ralentir avant de monter à ton tour.",
+  "en": "A plain fast castle lands after Zhu Xi's, which also includes professional scouts and horseman raids. Try a few early spearmen to slow it down before going up yourself.",
+  "tags": [
+   "saint-empire",
+   "zhu xi",
+   "lancier",
+   "éclaireurs professionnels",
+   "âge iii rapide"
+  ],
+  "level": "mid",
+  "verif": "douteux"
+ },
+ {
+  "video": "ePyK-VUc7hI",
+  "channel": "jeando-gaming",
+  "kind": "tip",
+  "title": "Ne pas suivre l'éclaireur adverse",
+  "context": "Saint-Empire romain germanique, âge I, toutes civs, décembre 2026",
+  "steps": [],
+  "fr": "Si tu croises l'éclaireur ennemi, pars dans une autre direction. En le suivant, tu passes là où il a déjà ramassé les moutons.",
+  "en": "If you meet the enemy scout, go another way. Following it takes you where the sheep have already been collected.",
+  "tags": [
+   "saint-empire",
+   "éclaireur",
+   "mouton",
+   "ouverture"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "ePyK-VUc7hI",
+  "channel": "jeando-gaming",
+  "kind": "tip",
+  "title": "Sortir éclaireur et prélat du groupe d'armée",
+  "context": "Saint-Empire romain germanique, toutes civs pour l'éclaireur, décembre 2026",
+  "steps": [],
+  "fr": "Une unité lente dans le groupe de contrôle ralentit tous les autres. Retire le prélat ou l'éclaireur et donne-leur leur propre raccourci, surtout pour poursuivre ou fuir.",
+  "en": "A slow unit in the control group slows everyone else down. Remove the prelate or scout and give them their own hotkey, especially when chasing or fleeing.",
+  "tags": [
+   "saint-empire",
+   "groupe de contrôle",
+   "prélat",
+   "éclaireur",
+   "micro"
+  ],
+  "level": "low",
+  "verif": "ok"
+ }
+]

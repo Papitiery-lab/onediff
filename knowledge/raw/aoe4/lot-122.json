@@ -1,0 +1,998 @@
+[
+ {
+  "video": "-r2DXaqZT04",
+  "channel": "jeando-tutos",
+  "kind": "build",
+  "title": "Rus : éclaireurs professionnels avec la porte dorée",
+  "context": "Rus contre civ lente (exemple : Byzantins), âge I-II, carte terrestre, décembre 2026",
+  "steps": [
+   "Mettre les 6 villageois de départ sur la nourriture, ralliement du centre-ville dessus jusqu'au passage à l'âge II",
+   "Faire poser deux cabanes de chasse près du centre-ville et une habitation, puis renvoyer ces villageois à la nourriture",
+   "Sortir un éclaireur dès que chaque cabane de chasse est finie et ramasser les moutons",
+   "Passer à l'âge II par la porte dorée avec 4 villageois, en garder 5 à la nourriture, envoyer les autres au bois et y mettre le ralliement",
+   "Prendre un villageois du bois pour la nourriture ; les 4 bâtisseurs y vont aussi à la fin : 10 à la nourriture",
+   "Ajouter des éclaireurs sans couper les villageois, jusqu'à 8 (6 si les troupeaux sont de 5 cerfs)",
+   "Porte dorée finie : échanger 100 de bois contre 150 d'or",
+   "À 10 villageois au bois, remettre le ralliement sur la nourriture",
+   "Lancer Éclaireur professionnel dès que possible, puis ramener les cerfs sous le centre-ville",
+   "Rechercher Techniques de survie quand les cerfs arrivent"
+  ],
+  "fr": "Huit éclaireurs ramènent les cerfs de la carte sous le centre-ville pendant que la porte dorée fournit l'or. Build difficile, réservé aux joueurs qui ont déjà de bonnes bases.",
+  "en": "Eight scouts bring the map's deer under the town center while the Golden Gate supplies gold. A hard build, for players who already have solid fundamentals.",
+  "tags": [
+   "rus",
+   "éclaireur",
+   "éclaireur professionnel",
+   "porte dorée",
+   "cerfs",
+   "build"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "-r2DXaqZT04",
+  "channel": "jeando-tutos",
+  "kind": "reflex",
+  "title": "Jeanne d'Arc ou Français en face : pas d'éclaireurs professionnels",
+  "context": "Rus contre Jeanne d'Arc ou Français, âge I-II, décembre 2026",
+  "steps": [],
+  "fr": "Contre une civ très agressive comme Jeanne d'Arc ou les Français, renonce aux éclaireurs professionnels : tu n'arriveras pas à ramener les cerfs. Passe plutôt vite à l'âge III.",
+  "en": "Against a very aggressive civ such as Jeanne d'Arc or the French, skip professional scouts: you won't get the deer home. Go for a fast Castle Age instead.",
+  "tags": [
+   "jeanne d'arc",
+   "français",
+   "rus",
+   "éclaireur professionnel",
+   "âge iii rapide"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "-r2DXaqZT04",
+  "channel": "jeando-tutos",
+  "kind": "tip",
+  "title": "Quand choisir les éclaireurs professionnels",
+  "context": "Rus, âge I-II, cartes terrestres, décembre 2026",
+  "steps": [],
+  "fr": "Compte au moins 14 cerfs par joueur et une civ adverse lente à démarrer (Byzantins, Maliens). Évite ce choix sur carte d'eau ou hybride, et contre les attaques précoces de piquiers.",
+  "en": "Look for at least 14 deer per player and a slow-starting opponent (Byzantines, Malians). Avoid it on water or hybrid maps, and against early spearman rushes.",
+  "tags": [
+   "rus",
+   "éclaireur professionnel",
+   "cerfs",
+   "choix de build"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "-r2DXaqZT04",
+  "channel": "jeando-tutos",
+  "kind": "tip",
+  "title": "Couvrir les trois quarts de la carte avec trois éclaireurs",
+  "context": "Rus, âge I, décembre 2026",
+  "steps": [],
+  "fr": "Envoie le premier éclaireur au centre puis d'un côté, et les deux suivants sur les zones restantes. Où que passe l'éclaireur adverse, tu couvres le reste et tu ramasses plus de moutons que lui.",
+  "en": "Send the first scout to the middle and then to one side, and the next two to the remaining areas. Wherever the enemy scout goes, you cover the rest and collect more sheep.",
+  "tags": [
+   "rus",
+   "éclaireur",
+   "moutons",
+   "reconnaissance"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "-r2DXaqZT04",
+  "channel": "jeando-tutos",
+  "kind": "tip",
+  "title": "Harceler avec les éclaireurs avant la récolte des cerfs",
+  "context": "Rus contre Byzantins ou Maliens, âge II, décembre 2026",
+  "steps": [],
+  "fr": "En attendant Éclaireur professionnel, fais brûler un bâtiment isolé par le groupe d'éclaireurs : citerne byzantine, habitation ou mine malienne. Pars dès que des unités militaires arrivent.",
+  "en": "While waiting for Professional Scouts, have the scout group burn an isolated building: a Byzantine cistern, a Malian house or mine. Leave as soon as military units show up.",
+  "tags": [
+   "rus",
+   "éclaireur",
+   "byzantins",
+   "maliens",
+   "harcèlement"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "-r2DXaqZT04",
+  "channel": "jeando-tutos",
+  "kind": "reflex",
+  "title": "Éclaireur attaqué : poser le cerf et partir",
+  "context": "Rus, âge II, décembre 2026",
+  "steps": [],
+  "fr": "Quand un éclaireur qui porte un cerf commence à perdre de la vie, dépose la carcasse et éloigne-le. Reviens la chercher plus tard, avec de la cavalerie lourde pour l'escorter si l'adversaire produit des unités.",
+  "en": "When a scout carrying a deer starts losing health, drop the carcass and move it away. Come back for it later, with heavy cavalry as escort if the opponent is making units.",
+  "tags": [
+   "rus",
+   "éclaireur",
+   "cerfs",
+   "cavalerie lourde"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "-r2DXaqZT04",
+  "channel": "jeando-tutos",
+  "kind": "plan",
+  "title": "Après les cerfs : âge III et hommes d'armes avec moines guerriers",
+  "context": "Rus contre Byzantins, âge II-III, décembre 2026",
+  "steps": [
+   "Observer l'adversaire : sans armée en face, ne pas ajouter de bâtiment militaire ; sinon, produire juste de quoi protéger les cerfs",
+   "Construire la forteresse de bois au camp de bûcherons pour 20 % de bois en plus",
+   "Vendre le bois, dépenser les échanges de la porte dorée et monter à l'âge III par l'abbaye de la Trinité",
+   "Prendre les reliques et produire des hommes d'armes avec archers ou archers montés",
+   "Joindre des moines guerriers, dont le bonus renforce l'armure et les dégâts",
+   "Attaquer avant que les Byzantins soient installés ; si la partie dure, poser un second centre-ville, des fermes et des murs"
+  ],
+  "fr": "La nourriture protégée sous le centre-ville finance une grosse attaque à l'âge III, avant que les Byzantins deviennent forts en fin de partie. Le plan engage beaucoup : prévois la suite si l'attaque ne conclut pas.",
+  "en": "Safe food under the town center funds a big Castle Age push before the Byzantines become strong late. It is a committed plan: prepare a follow-up if the push does not end the game.",
+  "tags": [
+   "rus",
+   "byzantins",
+   "homme d'armes",
+   "moine guerrier",
+   "abbaye de la trinité",
+   "âge iii"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "RD5IYFGq0-0",
+  "channel": "jeando-tutos",
+  "kind": "build",
+  "title": "Byzantins : brouette rapide puis hippodrome",
+  "context": "Byzantins, âge I-II, carte terrestre, départ avec 200 de bois, décembre 2026",
+  "steps": [
+   "Envoyer les 6 villageois aux baies : deux font le moulin, un l'habitation, un la citerne",
+   "Placer la citerne pour couvrir le moulin et les baies, et l'or si possible ; la régler sur Dialecticus",
+   "Mettre les 3 premiers villageois produits à l'or, puis 2 de plus aux baies pour en avoir 8",
+   "Lancer la brouette dès qu'elle est payable, puis rallier les nouveaux villageois sur les moutons",
+   "Passer à l'âge II par l'hippodrome avec les 3 villageois de l'or et 1 des moutons ; envoyer les autres des moutons au bois, ralliement au bois",
+   "Faire une habitation et le camp de bûcherons",
+   "À l'âge II : 3 villageois à l'or, 1 au bois, citerne sur Conscriptio, cavalerie légère en production",
+   "Poser la maison des mercenaires et acheter un premier groupe avec l'huile d'olive",
+   "Envoyer 5 villageois avec avant-poste et moulin sur les baies suivantes"
+  ],
+  "fr": "Les 200 de bois de départ permettent de payer la brouette sans couper de bois. Les baies donnent l'huile d'olive des mercenaires, et la cavalerie légère de l'hippodrome met la pression.",
+  "en": "The 200 starting wood pays for Wheelbarrow without chopping. Berries give the olive oil for mercenaries, and light cavalry from the Hippodrome applies pressure.",
+  "tags": [
+   "byzantins",
+   "brouette",
+   "hippodrome",
+   "citerne",
+   "cavalerie légère",
+   "mercenaires",
+   "build"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "RD5IYFGq0-0",
+  "channel": "jeando-tutos",
+  "kind": "tip",
+  "title": "Séparer les citernes de recherche et de production",
+  "context": "Byzantins, âge II-III, décembre 2026",
+  "steps": [],
+  "fr": "Mets la forge puis l'université sous une citerne réglée sur Dialecticus, et les bâtiments militaires sous une citerne en Conscriptio. Au changement d'âge, passe celle-ci sur Dialecticus le temps des améliorations de vétéran.",
+  "en": "Put the blacksmith and later the university under a cistern set to Dialecticus, and military buildings under one set to Conscriptio. On aging up, switch the latter to Dialecticus while veteran upgrades are researched.",
+  "tags": [
+   "byzantins",
+   "citerne",
+   "dialecticus",
+   "conscriptio",
+   "forge"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "RD5IYFGq0-0",
+  "channel": "jeando-tutos",
+  "kind": "plan",
+  "title": "S'étendre de baies en baies jusqu'à cinq citernes",
+  "context": "Byzantins, âge II, décembre 2026",
+  "steps": [
+   "Prendre chaque groupe de baies avec 5 villageois, un avant-poste et un moulin",
+   "Poser une deuxième citerne sur ces baies avec la pierre gagnée en construisant",
+   "Envoyer des villageois à la pierre et y rester jusqu'à cinq citernes",
+   "Couvrir aussi les cerfs et le bois, après les baies",
+   "Prendre les technologies économiques, puis la forge"
+  ],
+  "fr": "Les baies passent en premier car elles donnent l'huile d'olive. Chaque citerne bien placée accélère les villageois, et leur nombre accélère aussi la production militaire.",
+  "en": "Berries come first because they give olive oil. Each well-placed cistern speeds up villagers, and having more of them speeds up military production too.",
+  "tags": [
+   "byzantins",
+   "citerne",
+   "baies",
+   "pierre",
+   "huile d'olive"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "RD5IYFGq0-0",
+  "channel": "jeando-tutos",
+  "kind": "counter",
+  "title": "Choisir ses mercenaires byzantins à l'âge II",
+  "context": "Byzantins contre Français ou autre civ à archers, âge II, 1v1, décembre 2026",
+  "steps": [
+   "Prendre des lanceurs de javelot contre une civ qui accumule les archers, ou pour attaquer avec plus de mobilité",
+   "Prendre des archers à arc long pour défendre et abattre les piquiers",
+   "Contre les Français, ajouter une caserne et des piquiers après la maison des mercenaires, avant d'aller chercher les baies avancées",
+   "Reculer des baies et de l'or si la pression est trop forte"
+  ],
+  "fr": "Les javelots conviennent mieux à l'attaque et aux adversaires à archers, les arcs longs à la défense. Contre les Français, sécurise d'abord ta base avec des piquiers.",
+  "en": "Javelins suit attacking and archer-heavy opponents, longbows suit defending. Against the French, secure your base with spearmen first.",
+  "tags": [
+   "byzantins",
+   "français",
+   "lanceur de javelot",
+   "arc long",
+   "piquier",
+   "mercenaires"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "RD5IYFGq0-0",
+  "channel": "jeando-tutos",
+  "kind": "tip",
+  "title": "Garder les arcs longs jusqu'au deuxième groupe",
+  "context": "Byzantins, âge II, 1v1, décembre 2026",
+  "steps": [],
+  "fr": "Garde les arcs longs mercenaires à la base jusqu'à en avoir huit environ : à quatre, ils tuent mal les piquiers. Ensuite, tire et recule sans en perdre, pendant que la cavalerie légère occupe l'adversaire.",
+  "en": "Keep mercenary longbows at home until you have about eight: four struggle to kill spearmen. Then shoot and step back without losing any, while light cavalry keeps the opponent busy.",
+  "tags": [
+   "byzantins",
+   "arc long",
+   "mercenaires",
+   "piquier",
+   "cavalerie légère"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "RD5IYFGq0-0",
+  "channel": "jeando-tutos",
+  "kind": "tip",
+  "title": "Expilatores pour rentabiliser les raids",
+  "context": "Byzantins, âge II, décembre 2026",
+  "steps": [],
+  "fr": "Recherche Expilatores quand tu harcèles à la cavalerie légère : tu fais plus de dégâts aux villageois et chaque villageois tué rapporte 30 d'or.",
+  "en": "Research Expilatores when raiding with light cavalry: you deal more damage to villagers and each one killed gives 30 gold.",
+  "tags": [
+   "byzantins",
+   "expilatores",
+   "cavalerie légère",
+   "raid"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "RD5IYFGq0-0",
+  "channel": "jeando-tutos",
+  "kind": "plan",
+  "title": "Byzantins en équipe : tout cavalerie avec le triomphe",
+  "context": "Byzantins, âge II-III, 2v2 à 4v4, décembre 2026",
+  "steps": [
+   "Prendre des keshiks comme mercenaires avec la cavalerie légère de l'hippodrome",
+   "Contrôler la carte et se battre avec le triomphe",
+   "Monter assez vite à l'âge III pour ajouter des cataphractes"
+  ],
+  "fr": "En équipe, une armée entièrement montée prend le contrôle de la carte et profite du triomphe. Ce plan est déconseillé en 1v1.",
+  "en": "In team games, an all-cavalry army takes map control and benefits from Triumph. This plan is not advised in 1v1.",
+  "tags": [
+   "byzantins",
+   "keshik",
+   "cataphracte",
+   "triomphe",
+   "équipe"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "RD5IYFGq0-0",
+  "channel": "jeando-tutos",
+  "kind": "plan",
+  "title": "Byzantins à l'âge III : cataphractes et arcs longs",
+  "context": "Byzantins, âge III, décembre 2026",
+  "steps": [
+   "Monter à l'âge III si la pression de l'âge II ne passe plus",
+   "Choisir la tour de la corne d'or, qui produit des unités à intervalles réguliers",
+   "Associer cataphractes et arcs longs",
+   "Passer aux fermes et prendre les reliques",
+   "Améliorer la cavalerie légère en vétéran si elle compte une dizaine d'unités"
+  ],
+  "fr": "L'attaque de l'âge II n'a pas besoin de conclure. Cataphractes et arcs longs forment ensuite la meilleure armée byzantine selon la vidéo.",
+  "en": "The Feudal attack does not need to finish the game. Cataphracts with longbows are then the best Byzantine army according to the video.",
+  "tags": [
+   "byzantins",
+   "cataphracte",
+   "arc long",
+   "tour de la corne d'or",
+   "âge iii"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "lpsR9cXh2KU",
+  "channel": "vortix",
+  "kind": "tip",
+  "title": "Placer le Kremlin selon la menace",
+  "context": "Rus contre Écossais, âge I-II, décembre 2026",
+  "steps": [],
+  "fr": "Si tu attends une attaque précoce de Caterans, pose le Kremlin près de la pierre pour qu'on ne puisse pas te la refuser, et couvre l'or avec le second centre-ville. Si l'adversaire ne vient pas, ce placement défensif te prive des cerfs.",
+  "en": "If you expect an early Cateran attack, place the Kremlin near the stone so it can't be denied, and cover the gold with the second town center. If the opponent doesn't come, this defensive spot costs you the deer.",
+  "tags": [
+   "rus",
+   "écossais",
+   "kremlin",
+   "cateran",
+   "pierre"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "lpsR9cXh2KU",
+  "channel": "vortix",
+  "kind": "plan",
+  "title": "Tenir sans les cerfs avec Kremlin et second centre-ville",
+  "context": "Rus contre Écossais, âge II-III, décembre 2026",
+  "steps": [
+   "Prendre tôt l'amélioration du bois et Horticulture pour vivre des moutons et des baies",
+   "Passer vite aux fermes si les cerfs sont hors de portée",
+   "Répondre à sa cavalerie avec piquiers, archers puis arbalétriers",
+   "Garder la milice pour tenir en attendant les piquiers",
+   "Aller à la pierre pour bâtir des forteresses"
+  ],
+  "fr": "Quand les cerfs sont trop exposés, une économie de baies puis de fermes suffit derrière le Kremlin. La milice couvre le délai avant l'arrivée des piquiers.",
+  "en": "When the deer are too exposed, berries and then farms are enough behind the Kremlin. The militia covers the gap until spearmen arrive.",
+  "tags": [
+   "rus",
+   "écossais",
+   "kremlin",
+   "piquier",
+   "arbalétrier",
+   "milice",
+   "ferme"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "lpsR9cXh2KU",
+  "channel": "vortix",
+  "kind": "build",
+  "title": "Rus : âge III rapide par la porte dorée et les éclaireurs professionnels",
+  "context": "Rus contre Japonais, âge I-III, décembre 2026 (partiel, nombre de villageois au bois donné de mémoire)",
+  "steps": [
+   "Passer à l'âge II par la porte dorée avec 4 villageois",
+   "Mettre 8 à 10 villageois au bois, puis le reste à la nourriture",
+   "Vendre 100 de nourriture dès l'âge II",
+   "Lancer Éclaireur professionnel à 300 d'or",
+   "Voler des cerfs à l'adversaire avec les éclaireurs",
+   "Ajouter des piquiers si une attaque de cavalerie se prépare",
+   "Vendre le bois pour payer l'âge III"
+  ],
+  "fr": "Ce plan sur un seul centre-ville reste viable et vaut parfois mieux qu'un second centre-ville posé à l'aveugle. Attention à un adversaire japonais qui reste à l'âge II avec beaucoup de cavalerie.",
+  "en": "This one-town-center plan is still viable and sometimes beats a blind second town center. Watch out for a Japanese opponent who stays in Feudal with lots of cavalry.",
+  "tags": [
+   "rus",
+   "japonais",
+   "porte dorée",
+   "éclaireur professionnel",
+   "âge iii rapide",
+   "build"
+  ],
+  "level": "high",
+  "verif": "douteux"
+ },
+ {
+  "video": "tZ3pPdM_U24",
+  "channel": "beastyqt",
+  "kind": "tip",
+  "title": "Pas de second centre-ville contre les Vikings",
+  "context": "Rus contre Vikings, âge II, décembre 2026",
+  "steps": [],
+  "fr": "Contre les Vikings, évite de jouer l'économie sur deux centres-villes avec les Rus : la vidéo juge ce choix perdant dans ce matchup.",
+  "en": "Against Vikings, avoid a two-town-center economy as Rus: the video considers it a losing choice in this matchup.",
+  "tags": [
+   "rus",
+   "vikings",
+   "centre-ville",
+   "matchup"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "WS0a5KEYRAs",
+  "channel": "jeando-gaming",
+  "kind": "counter",
+  "title": "Gêner les Rus avec une attaque précoce d'infanterie",
+  "context": "Anglais contre Rus, âge I-II, décembre 2026",
+  "steps": [
+   "Sortir des hommes d'armes ou des piquiers dès l'âge I",
+   "Tuer les éclaireurs isolés et menacer les cabanes de chasse",
+   "Empêcher la pose du Kremlin au milieu de la carte et la prise des cerfs",
+   "Enchaîner avec une tour blanche près de sa base"
+  ],
+  "fr": "Une infanterie précoce prive les Rus de leur Kremlin avancé et de leurs cerfs. Dans la partie vue, la tour blanche posée contre le centre-ville a ensuite conclu.",
+  "en": "Early infantry denies the Rus their forward Kremlin and their deer. In the game shown, a White Tower placed by the town center then finished it.",
+  "tags": [
+   "rus",
+   "anglais",
+   "homme d'armes",
+   "piquier",
+   "tour blanche",
+   "contre"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "WS0a5KEYRAs",
+  "channel": "jeando-gaming",
+  "kind": "counter",
+  "title": "Arcs longs anglais dès l'âge II : murer puis contre-attaquer",
+  "context": "Rus contre Anglais, âge II-III, décembre 2026",
+  "steps": [
+   "Repérer les arcs longs avec un éclaireur et murer aussitôt les passages",
+   "Déplacer moutons et villageois du côté abrité",
+   "Produire de la cavalerie lourde et prendre la résistance aux flèches à la forge",
+   "Ajouter des archers et murer les autres accès",
+   "Monter à l'âge III par l'abbaye de la Trinité et passer cavaliers et archers en vétérans",
+   "Attaquer ses villageois à l'or, puis poser un second centre-ville"
+  ],
+  "fr": "Quelques murs posés à temps arrêtent l'attaque d'arcs longs et laissent le temps de produire la bonne réponse. La cavalerie lourde frappe ensuite les villageois exposés.",
+  "en": "A few well-timed walls stop the longbow attack and buy time for the right answer. Heavy cavalry then hits exposed villagers.",
+  "tags": [
+   "rus",
+   "anglais",
+   "arc long",
+   "cavalerie lourde",
+   "archer",
+   "murs",
+   "contre"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "WS0a5KEYRAs",
+  "channel": "jeando-gaming",
+  "kind": "tip",
+  "title": "Ne pas attaquer les Tughlaq à l'âge II",
+  "context": "Rus contre Dynastie Tughlaq, âge II-III, décembre 2026",
+  "steps": [],
+  "fr": "Les forteresses tughlaq protègent les centres-villes dès l'âge II et rendent l'attaque trop coûteuse, même après avoir volé tous les cerfs. Mieux vaut monter vite à l'âge III et prendre les reliques. Les deux parties vues ont été perdues : aucune solution sûre n'y est montrée.",
+  "en": "Tughlaq forts protect town centers from Feudal and make attacking too costly, even after stealing all the deer. Going quickly to Castle and taking relics is better. Both games shown were lost, so no proven answer is given.",
+  "tags": [
+   "rus",
+   "dynastie tughlaq",
+   "forteresse",
+   "âge iii rapide",
+   "reliques"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "WS0a5KEYRAs",
+  "channel": "jeando-gaming",
+  "kind": "plan",
+  "title": "Piste contre les Tughlaq : attaque aux trébuchets dès l'âge III",
+  "context": "Rus contre Dynastie Tughlaq, âge III, décembre 2026 (plan suggéré, non testé dans la vidéo)",
+  "steps": [
+   "Prendre les cerfs avec les éclaireurs professionnels et ne pas se battre à l'âge II",
+   "Monter à l'âge III le plus vite possible",
+   "Faire des trébuchets tout de suite au lieu de poser des centres-villes",
+   "Garder des piquiers et des arbalétriers contre les éléphants"
+  ],
+  "fr": "Même avec cinq reliques et trois lieux sacrés, la partie longue a été perdue face à l'économie et aux éléphants tughlaq. L'idée proposée est donc de frapper les forteresses dès l'âge III.",
+  "en": "Even with five relics and three sacred sites, the long game was lost to the Tughlaq economy and elephants. The suggested idea is to hit the forts as soon as Castle.",
+  "tags": [
+   "rus",
+   "dynastie tughlaq",
+   "trébuchet",
+   "éléphant",
+   "piquier",
+   "arbalétrier"
+  ],
+  "level": "high",
+  "verif": "douteux"
+ },
+ {
+  "video": "WS0a5KEYRAs",
+  "channel": "jeando-gaming",
+  "kind": "counter",
+  "title": "Kremlin sur le sanglier contre l'attaque de Zhu Xi",
+  "context": "Rus contre Héritage de Zhu Xi, âge II, Altai, décembre 2026",
+  "steps": [
+   "Poser le Kremlin près du sanglier et murer le passage, l'or restant derrière",
+   "Placer une cabane de chasse à côté du sanglier",
+   "Produire archers et cavalerie lourde",
+   "Se battre sous le Kremlin : archers sur les piquiers, cavalerie sur le bélier",
+   "Garder la milice en réserve et contre-attaquer quand son armée est tombée"
+  ],
+  "fr": "Une attaque d'âge II de Zhu Xi se brise sur un Kremlin bien placé. Le sanglier fournit la nourriture et l'adversaire perd ses unités sous les tirs.",
+  "en": "A Zhu Xi Feudal attack breaks on a well-placed Kremlin. The boar supplies food and the opponent loses units under fire.",
+  "tags": [
+   "rus",
+   "héritage de zhu xi",
+   "kremlin",
+   "archer",
+   "cavalerie lourde",
+   "bélier",
+   "contre"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "WS0a5KEYRAs",
+  "channel": "jeando-gaming",
+  "kind": "counter",
+  "title": "Beaucoup de distance contre l'infanterie écossaise",
+  "context": "Rus contre Écossais, âge II-III, décembre 2026",
+  "steps": [
+   "Poser vite deux archeries contre les Caterans et protéger les villageois",
+   "Prendre dégâts des flèches et résistance aux flèches",
+   "Envoyer une ou deux unités de mêlée devant, une par une, pour retenir les Gallowglass et leurs dégâts de zone",
+   "Tirer et reculer en continu avec une grosse masse d'archers",
+   "Murer un passage pour bloquer son armée",
+   "Attaquer pendant qu'il investit dans les moines et les reliques"
+  ],
+  "fr": "L'infanterie écossaise gagne si elle arrive au contact. Quelques unités sacrifiées devant la retiennent pendant que les archers tirent et reculent.",
+  "en": "Scottish infantry wins if it reaches melee. A few units sacrificed in front hold it while archers shoot and retreat.",
+  "tags": [
+   "rus",
+   "écossais",
+   "gallowglass",
+   "cateran",
+   "archer",
+   "contre"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "WS0a5KEYRAs",
+  "channel": "jeando-gaming",
+  "kind": "tip",
+  "title": "Appeler la milice plutôt que payer des béliers",
+  "context": "Rus contre Écossais, âge II-III, décembre 2026",
+  "steps": [],
+  "fr": "Pour attaquer avec les Rus, appelle la milice et ajoute de l'armée au lieu de payer des béliers. Même contre une tour isolée, ils coûtent trop cher : des unités en plus la détruisent aussi.",
+  "en": "When attacking as Rus, call the militia and add army instead of paying for rams. Even against an isolated tower they cost too much: extra units destroy it as well.",
+  "tags": [
+   "rus",
+   "écossais",
+   "milice",
+   "bélier",
+   "attaque"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "bdGgRAn9POk",
+  "channel": "jeando-gaming",
+  "kind": "tip",
+  "title": "Prévoir la place de la chapelle dès l'âge I",
+  "context": "Saint-Empire romain germanique, âge I-II, décembre 2026",
+  "steps": [],
+  "fr": "Choisis tôt l'emplacement de la chapelle, idéalement entre or, bois et moutons. N'y pose pas l'habitation, qui bloquerait les fermes, et ne tue pas tous les moutons d'avance pour pouvoir les déplacer dans sa zone.",
+  "en": "Pick the chapel spot early, ideally between gold, wood and sheep. Don't put your house there, as it would block farms, and don't kill all the sheep in advance so you can move them into its area.",
+  "tags": [
+   "saint-empire",
+   "chapelle d'aix-la-chapelle",
+   "moutons",
+   "ferme",
+   "prélat"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "bdGgRAn9POk",
+  "channel": "jeando-gaming",
+  "kind": "tip",
+  "title": "Un seul prélat pour deux groupes de villageois",
+  "context": "Saint-Empire romain germanique, âge II, décembre 2026",
+  "steps": [],
+  "fr": "Fais des allers-retours : le prélat inspire un groupe éloigné, puis rentre dans la chapelle pour renouveler le bonus autour d'elle. Deux ressources restent ainsi accélérées, mais l'oubli coûte cher.",
+  "en": "Go back and forth: the prelate inspires a distant group, then garrisons the chapel to renew the bonus around it. Two resources stay boosted, but forgetting it is costly.",
+  "tags": [
+   "saint-empire",
+   "prélat",
+   "chapelle d'aix-la-chapelle",
+   "inspiration"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "bdGgRAn9POk",
+  "channel": "jeando-gaming",
+  "kind": "build",
+  "title": "Saint-Empire : départ aux cerfs, tours sur l'or et burgrave",
+  "context": "Saint-Empire romain germanique contre Anglais, âge I-III, décembre 2026 (partiel)",
+  "steps": [
+   "Commencer sur les cerfs et utiliser le prélat pour les pousser vers le point de dépôt",
+   "Placer la chapelle sans se presser, le prélat restant avec les villageois des cerfs",
+   "Prendre de la pierre avec 3 villageois",
+   "Poser deux tours avec améliorations d'archers sur l'or",
+   "Ajouter une ferme, en gardant du bois pour le camp de mineurs et une habitation",
+   "Monter à l'âge III par le palais du burgrave",
+   "Produire une masse d'hommes d'armes, rechercher la résistance aux flèches, puis prendre les reliques"
+  ],
+  "fr": "Deux tours à archers protègent l'or pendant la montée à l'âge III. L'attaque anglaise d'âge II échoue alors face à la masse d'hommes d'armes du burgrave.",
+  "en": "Two archer towers protect the gold on the way to Castle. The English Feudal attack then fails against the Burgrave's massed men-at-arms.",
+  "tags": [
+   "saint-empire",
+   "anglais",
+   "palais du burgrave",
+   "homme d'armes",
+   "tour",
+   "cerfs",
+   "build"
+  ],
+  "level": "high",
+  "verif": "corrige"
+ },
+ {
+  "video": "bdGgRAn9POk",
+  "channel": "jeando-gaming",
+  "kind": "reflex",
+  "title": "Salle du conseil anglaise repérée : quitter les cerfs",
+  "context": "Saint-Empire romain germanique contre Anglais, âge I-II, décembre 2026",
+  "steps": [],
+  "fr": "Si tu as commencé sur les cerfs et que l'Anglais bâtit la salle du conseil, ramène tes villageois sur les moutons avant l'arrivée des arcs longs.",
+  "en": "If you started on deer and the English player builds the Council Hall, bring your villagers back to sheep before the longbows arrive.",
+  "tags": [
+   "saint-empire",
+   "anglais",
+   "salle du conseil",
+   "arc long",
+   "cerfs"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "bdGgRAn9POk",
+  "channel": "jeando-gaming",
+  "kind": "plan",
+  "title": "Frapper l'Anglais pendant sa montée à l'âge III",
+  "context": "Saint-Empire romain germanique contre Anglais, âge III, décembre 2026",
+  "steps": [
+   "Tenir l'âge II avec deux tours et monter à l'âge III par le palais du burgrave",
+   "Produire des hommes d'armes et prendre la résistance aux flèches, jusqu'au rang 2",
+   "Quand son armée avance pour couvrir son passage d'âge, courir dans sa base avec les hommes d'armes",
+   "Tuer ses villageois, y compris au bois, et ramener des reliques",
+   "Ajouter ensuite écuries et archerie"
+  ],
+  "fr": "L'Anglais avance son armée pour gagner le temps de monter à l'âge III. C'est le moment d'envoyer les hommes d'armes sur ses villageois ; rester à l'âge II contre lui est jugé perdant.",
+  "en": "The English player pushes forward to buy time for Castle. That is when to send men-at-arms at the villagers; staying in Feudal against them is judged a losing choice.",
+  "tags": [
+   "saint-empire",
+   "anglais",
+   "homme d'armes",
+   "palais du burgrave",
+   "arc long"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "bdGgRAn9POk",
+  "channel": "jeando-gaming",
+  "kind": "counter",
+  "title": "Attaque d'âge II avec Meinwerk contre les Vikings",
+  "context": "Saint-Empire romain germanique contre Vikings, âge II, décembre 2026",
+  "steps": [
+   "Rester près de la base au début et quitter l'or si des piquiers arrivent",
+   "Utiliser les réparations d'urgence pour sauver le camp de mineurs, sans s'y acharner",
+   "Passer à l'âge II par le palais de Meinwerk, poser deux archeries et une forge",
+   "Rechercher résistance et dégâts des flèches",
+   "Attaquer avec archers, hommes d'armes et bélier pour le chasser de ses cerfs",
+   "Soigner les blessés avec un prélat et continuer à produire"
+  ],
+  "fr": "Les Vikings prennent leurs améliorations tard : une attaque continue à l'âge II profite de ce retard. Meinwerk sert à avoir les tiennes plus tôt.",
+  "en": "Vikings get their upgrades late: constant Feudal pressure exploits that delay. Meinwerk helps you get yours sooner.",
+  "tags": [
+   "saint-empire",
+   "vikings",
+   "palais de meinwerk",
+   "archer",
+   "homme d'armes",
+   "bélier",
+   "contre"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "bdGgRAn9POk",
+  "channel": "jeando-gaming",
+  "kind": "tip",
+  "title": "Deux façons de battre les Vikings",
+  "context": "Contre Vikings, toutes civs, décembre 2026",
+  "steps": [],
+  "fr": "Soit tu les attaques très fort à l'âge II, soit tu vises la toute fin de partie avec une civ qui défend bien, comme les Écossais ou les Rus. Dans le second cas, le moment difficile à passer est leur âge III.",
+  "en": "Either hit them very hard in Feudal, or aim for the very late game with a civ that defends well, such as Scots or Rus. In the second case, their Castle Age is the hard phase to survive.",
+  "tags": [
+   "vikings",
+   "écossais",
+   "rus",
+   "matchup"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "bdGgRAn9POk",
+  "channel": "jeando-gaming",
+  "kind": "reflex",
+  "title": "Adversaire à l'âge III avant toi : disperser l'armée chez lui",
+  "context": "Saint-Empire romain germanique en miroir, âge II-III, décembre 2026",
+  "steps": [],
+  "fr": "Ne ramène pas une armée d'âge II qui perdra contre ses hommes d'armes. Sépare-la en petits groupes, cours après ses villageois de plusieurs côtés et profite du répit pour monter à l'âge III.",
+  "en": "Don't pull back a Feudal army that will lose to the opponent's men-at-arms. Split it into small groups, chase villagers from several sides and use the respite to reach Castle.",
+  "tags": [
+   "saint-empire",
+   "miroir",
+   "raid",
+   "villageois",
+   "âge iii"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "bdGgRAn9POk",
+  "channel": "jeando-gaming",
+  "kind": "reflex",
+  "title": "Hommes d'armes en face : la masse d'armes d'abord",
+  "context": "Saint-Empire romain germanique, miroir ou contre Ordre du Dragon, âge III, décembre 2026",
+  "steps": [],
+  "fr": "Quand l'adversaire a déjà l'amélioration de masse d'armes sur ses hommes d'armes, recule et recherche la tienne. Engage le combat seulement une fois la recherche finie.",
+  "en": "When the opponent already has the mace upgrade on their men-at-arms, back off and research yours. Only take the fight once it is done.",
+  "tags": [
+   "saint-empire",
+   "ordre du dragon",
+   "homme d'armes",
+   "masse d'armes"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "bdGgRAn9POk",
+  "channel": "jeando-gaming",
+  "kind": "tip",
+  "title": "Prendre les cerfs avec deux avant-postes et un prélat",
+  "context": "Saint-Empire romain germanique, âge II, décembre 2026",
+  "steps": [],
+  "fr": "Envoie 9 villageois, deux avant-postes et un prélat sur les cerfs. Tout le monde peut s'abriter en cas d'attaque, et un prélat peut inspirer jusqu'à 10 villageois.",
+  "en": "Send 9 villagers, two outposts and a prelate to the deer. Everyone can garrison if attacked, and one prelate can inspire up to 10 villagers.",
+  "tags": [
+   "saint-empire",
+   "cerfs",
+   "avant-poste",
+   "prélat"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "bdGgRAn9POk",
+  "channel": "jeando-gaming",
+  "kind": "tip",
+  "title": "Plus de tireurs plus tôt contre l'Ordre du Dragon",
+  "context": "Saint-Empire romain germanique contre Ordre du Dragon, âge III, décembre 2026",
+  "steps": [],
+  "fr": "Ajoute vite des unités à distance à tes hommes d'armes, et prends tôt les lieux sacrés, très rentables sur la durée. Forme aussi plusieurs moines d'emblée pour ne pas laisser les reliques.",
+  "en": "Add ranged units to your men-at-arms quickly, and take sacred sites early, as they pay off well over time. Train several monks right away too so you don't leave the relics.",
+  "tags": [
+   "saint-empire",
+   "ordre du dragon",
+   "arbalétrier",
+   "lieu sacré",
+   "reliques"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "bdGgRAn9POk",
+  "channel": "jeando-gaming",
+  "kind": "counter",
+  "title": "Priver le Saint-Empire de son or au départ",
+  "context": "Anglais contre Saint-Empire romain germanique, âge I-II, décembre 2026",
+  "steps": [
+   "Sortir tôt des hommes d'armes ou des piquiers : le Saint-Empire commence sans or",
+   "Occuper sa mine pour retarder les 200 d'or du passage à l'âge II",
+   "L'empêcher de placer sa chapelle entre or et bois",
+   "Enchaîner à l'âge II avec hommes d'armes devant et arcs longs derrière"
+  ],
+  "fr": "Le Saint-Empire démarre avec zéro or, donc une attaque dès l'âge I bloque sa montée et le placement de sa chapelle. Sans unités à distance, il perd ensuite les combats d'âge II.",
+  "en": "The HRE starts with zero gold, so an Age I attack stalls its age-up and chapel placement. Without ranged units, it then loses the Feudal fights.",
+  "tags": [
+   "saint-empire",
+   "anglais",
+   "homme d'armes",
+   "arc long",
+   "contre"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "bdGgRAn9POk",
+  "channel": "jeando-gaming",
+  "kind": "tip",
+  "title": "Choisir un côté avec l'éclaireur sur Altai",
+  "context": "Saint-Empire romain germanique, âge I, Altai, décembre 2026",
+  "steps": [],
+  "fr": "Pars vers un côté ou l'arrière plutôt que vers le centre, sauf si tu y vois des moutons. Au centre, tu ne sais pas où est passé l'éclaireur adverse et tu risques de le suivre sans rien trouver.",
+  "en": "Go to one side or the back rather than the middle, unless you see sheep there. From the middle you can't tell where the enemy scout went and may follow it and find nothing.",
+  "tags": [
+   "saint-empire",
+   "éclaireur",
+   "moutons",
+   "altai"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "bdGgRAn9POk",
+  "channel": "jeando-gaming",
+  "kind": "tip",
+  "title": "Éviter le double centre-ville avec le Saint-Empire",
+  "context": "Saint-Empire romain germanique, âge II, décembre 2026",
+  "steps": [],
+  "fr": "Avec cette civ, un second centre-ville à l'âge II est jugé trop faible, sauf peut-être contre les Rus. Monte plutôt vite à l'âge III pour prendre les reliques.",
+  "en": "With this civ, a second Feudal town center is judged too weak, except maybe against Rus. Go quickly to Castle for the relics instead.",
+  "tags": [
+   "saint-empire",
+   "centre-ville",
+   "âge iii rapide",
+   "reliques",
+   "rus"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "bdGgRAn9POk",
+  "channel": "jeando-gaming",
+  "kind": "tip",
+  "title": "Ne pas compter sur les reliques contre les Rus",
+  "context": "Saint-Empire romain germanique contre Rus, âge III-IV, décembre 2026",
+  "steps": [],
+  "fr": "Contre les Rus, construis ton plan sans les reliques. Surveille aussi ta réserve d'or et ton nombre de villageois : avec près de 150 villageois et plus d'or, il ne reste pas assez d'armée.",
+  "en": "Against Rus, build your plan without relics. Also watch your gold supply and villager count: with nearly 150 villagers and no gold left, there is not enough army.",
+  "tags": [
+   "saint-empire",
+   "rus",
+   "reliques",
+   "or",
+   "population"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "bdGgRAn9POk",
+  "channel": "jeando-gaming",
+  "kind": "build",
+  "title": "Saint-Empire : attaque de tour et piquiers sur l'or",
+  "context": "Saint-Empire romain germanique contre Français, âge I-III, décembre 2026 (partiel)",
+  "steps": [
+   "Annuler un villageois pour produire un piquier tôt, et inspirer les villageois avec le prélat",
+   "Trouver l'or adverse avec l'éclaireur",
+   "Envoyer un villageois avec les piquiers, 5 environ, et poser une tour sur son or",
+   "Brûler son moulin si possible, puis garder le contrôle du terrain",
+   "Prendre l'or puis passer à l'âge II par la chapelle",
+   "Se murer, passer aux fermes et ajouter une tour à archers près de la base",
+   "Monter au palais du burgrave et y passer les piquiers en vétérans avant sa contre-attaque"
+  ],
+  "fr": "La tour retarde la cavalerie lourde française en lui coupant l'or. Les murs et les fermes permettent ensuite d'atteindre l'âge III, où le burgrave améliore les piquiers en quelques secondes.",
+  "en": "The tower delays French knights by cutting off gold. Walls and farms then let you reach Castle, where the Burgrave upgrades spearmen within seconds.",
+  "tags": [
+   "saint-empire",
+   "français",
+   "piquier",
+   "tour",
+   "palais du burgrave",
+   "murs",
+   "build"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "bdGgRAn9POk",
+  "channel": "jeando-gaming",
+  "kind": "reflex",
+  "title": "Piquiers adverses déjà sortis : renoncer à la tour",
+  "context": "Saint-Empire romain germanique en miroir, âge I, décembre 2026",
+  "steps": [],
+  "fr": "Si l'adversaire a déjà des piquiers quand tu arrives pour poser ta tour, n'insiste pas. Dans la partie vue, s'obstiner a déséquilibré les ressources et retardé le passage à l'âge II.",
+  "en": "If the opponent already has spearmen when you come to place your tower, don't insist. In the game shown, forcing it unbalanced resources and delayed Feudal.",
+  "tags": [
+   "saint-empire",
+   "miroir",
+   "piquier",
+   "tour"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "bdGgRAn9POk",
+  "channel": "jeando-gaming",
+  "kind": "tip",
+  "title": "Après la tour, produire en retrait contre Zhu Xi",
+  "context": "Saint-Empire romain germanique contre Héritage de Zhu Xi, âge I-II, décembre 2026",
+  "steps": [],
+  "fr": "Une tour sur l'or de Zhu Xi ne l'empêche pas de sortir vite une grosse armée. Recule tes bâtiments, sécurise un bois avec une tour à archers et évite les longs trajets de villageois.",
+  "en": "A tower on Zhu Xi's gold doesn't stop a big army from coming out fast. Place your buildings further back, secure a woodline with an archer tower and avoid long villager walks.",
+  "tags": [
+   "saint-empire",
+   "héritage de zhu xi",
+   "tour",
+   "villageois"
+  ],
+  "level": "mid",
+  "verif": "douteux"
+ },
+ {
+  "video": "bdGgRAn9POk",
+  "channel": "jeando-gaming",
+  "kind": "counter",
+  "title": "Cavalerie lourde contre les hommes d'armes du Saint-Empire",
+  "context": "Français contre Saint-Empire romain germanique, âge II-III, décembre 2026",
+  "steps": [
+   "Produire uniquement de la cavalerie lourde et harceler sans relâche",
+   "Jouer sur la charge, puis se retirer",
+   "Soigner la cavalerie le plus souvent possible et ne pas en perdre",
+   "Ne pas compter sur les arbalétriers : ils arrivent à l'âge III et sont plus lents que ces hommes d'armes"
+  ],
+  "fr": "Avec les Français, mets une pression constante à la cavalerie lourde et garde tes cavaliers en vie grâce au soin. Le matchup est jugé plutôt favorable au Saint-Empire.",
+  "en": "As the French, apply constant heavy cavalry pressure and keep your knights alive through healing. The matchup is considered rather HRE-favored.",
+  "tags": [
+   "français",
+   "saint-empire",
+   "cavalerie lourde",
+   "homme d'armes",
+   "contre"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ }
+]

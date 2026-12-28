@@ -1,0 +1,1290 @@
+[
+ {
+  "video": "6ljALUYHsNo",
+  "channel": "beastyqt",
+  "kind": "tip",
+  "title": "Réseau commercial saharien ou carrière de Mansa : c'est le spawn qui décide",
+  "context": "Maliens, âge I-II, décembre 2026",
+  "steps": [],
+  "fr": "Si tes deux mines d'or, et si possible ton bois, tiennent dans le rayon du réseau commercial saharien, prends-le : la deuxième mine à ciel ouvert devient sûre tout de suite, environ 100 d'or par minute. Si l'or est loin ou dispersé, prends la carrière de Mansa, environ 75 d'or par minute, presque deux villageois.",
+  "en": "If both of your gold mines, and ideally your wood, fit inside the Saharan Trade Network's cover, take it: the second Pit Mine is safe right away, about 100 gold per minute. If the gold is far or scattered, take the Mansa Quarry, about 75 gold per minute, nearly two villagers' worth.",
+  "tags": [
+   "maliens",
+   "réseau commercial saharien",
+   "carrière de mansa",
+   "mine à ciel ouvert",
+   "monument"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "6ljALUYHsNo",
+  "channel": "beastyqt",
+  "kind": "counter",
+  "title": "Contre l'Hippodrome byzantin : base protégée, Sofa en harcèlement",
+  "context": "Maliens contre Byzantins, âge II-III, décembre 2026",
+  "steps": [
+   "Regarder tôt où sont ses villageois : une récolte de baies très tôt annonce l'Hippodrome impérial",
+   "Si les deux mines d'or sont proches, monter avec le réseau commercial saharien posé pour les couvrir",
+   "Ouvrir à l'écurie et envoyer les Sofa harceler, puisqu'il n'a nulle part où attaquer",
+   "Lui interdire les baies supplémentaires, dont il tire son huile",
+   "Ajouter des archers et acheter des vaches petit à petit derrière",
+   "Suivre son passage à l'âge III, puis prendre deux ou trois reliques",
+   "Rechercher les flèches empoisonnées contre les cataphractaires, puis les améliorations d'armure, et attaquer avec la plus grosse armée"
+  ],
+  "fr": "L'Hippodrome engage le Byzantin dans l'attaque avec une économie plus faible. Si ta base n'offre aucune cible, tes contre-attaques de Sofa le clouent chez lui pendant que les vaches te donnent l'avance.",
+  "en": "The Hippodrome commits Byzantines to attacking on a weaker economy. If your base offers no target, Sofa counter-attacks pin them at home while cattle put you ahead.",
+  "tags": [
+   "maliens",
+   "byzantins",
+   "hippodrome",
+   "sofa",
+   "archer",
+   "cataphractaire",
+   "vaches"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "6ljALUYHsNo",
+  "channel": "beastyqt",
+  "kind": "plan",
+  "title": "Miroir à deux forums contre les Byzantins : masse de Sofa et usure",
+  "context": "Maliens contre Byzantins, âge II-III, décembre 2026",
+  "steps": [
+   "Vérifier la pierre et l'absence de citernes ; s'il pose un deuxième forum, en poser un aussi avant de lancer les vaches",
+   "Ouvrir à deux écuries, puis monter jusqu'à cinq s'il ne montre ni archerie ni lanciers",
+   "Ajouter une tour sur l'or, l'armure contre les flèches et viser deux reliques",
+   "Attaquer deux côtés à la fois : ses cataphractaires suivent, ses archers longs non",
+   "Rester en Sofa tant qu'il ne sort pas de limitanei ; prendre l'amélioration d'élite",
+   "Occuper ses dernières mines d'or, puis échanger des unités : il ne peut plus refaire de cataphractaires",
+   "S'il passe aux limitanei, basculer une trentaine de villageois de l'or vers le bois et masser les archers"
+  ],
+  "fr": "Son armée est meilleure en combat direct : tu gagnes par l'économie et le remplacement des pertes. Un seul forum avec des vaches contre ses deux forums te laisserait en retard.",
+  "en": "Their army wins a straight fight: you win through economy and by replacing losses. One town center with cattle against their two would leave you behind.",
+  "tags": [
+   "maliens",
+   "byzantins",
+   "deux forums",
+   "sofa",
+   "cataphractaire",
+   "archer long",
+   "limitanei"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "6ljALUYHsNo",
+  "channel": "beastyqt",
+  "kind": "reflex",
+  "title": "Byzantin sur la pierre sans citerne : deuxième forum",
+  "context": "Contre Byzantins, âge I-II, décembre 2026",
+  "steps": [],
+  "fr": "Quand tu vois des villageois byzantins à la pierre alors qu'aucune citerne n'apparaît, attends-toi à un deuxième forum. Adapte ton économie tout de suite au lieu de préparer une défense contre un rush.",
+  "en": "When you see Byzantine villagers on stone but no cisterns going up, expect a second town center. Adjust your economy right away instead of preparing for a rush.",
+  "tags": [
+   "byzantins",
+   "citerne",
+   "pierre",
+   "deux forums",
+   "reconnaissance"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "6ljALUYHsNo",
+  "channel": "beastyqt",
+  "kind": "reflex",
+  "title": "Armée adverse à deux vitesses : attaque deux endroits à la fois",
+  "context": "Maliens contre Byzantins, âge III, décembre 2026",
+  "steps": [],
+  "fr": "Quand l'adversaire mélange cavalerie rapide et archers lents, frappe deux côtés de sa base avec tes Sofa. Son armée se coupe en deux : jette-toi sur la partie isolée, et repars si tout revient.",
+  "en": "When the opponent mixes fast cavalry with slow archers, hit two sides of their base with your Sofa. Their army splits in two: pounce on the isolated part, and leave if everything comes back.",
+  "tags": [
+   "maliens",
+   "byzantins",
+   "sofa",
+   "cataphractaire",
+   "archer long",
+   "raid",
+   "multitâche"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "6ljALUYHsNo",
+  "channel": "beastyqt",
+  "kind": "tip",
+  "title": "Dernière mine d'or : un donjon plutôt que des murs de pierre",
+  "context": "Byzantins contre Maliens, âge III, décembre 2026",
+  "steps": [],
+  "fr": "Les murs de pierre montent lentement, coûtent cher et l'adversaire n'a qu'à attendre dehors. Pour garder ton dernier or, mieux vaut un donjon posé dessus et une défense active avec tes unités.",
+  "en": "Stone walls build slowly, cost a lot, and the opponent can simply wait outside. To keep your last gold, a Keep placed on it and an active defence with your units works better.",
+  "tags": [
+   "byzantins",
+   "maliens",
+   "donjon",
+   "mur de pierre",
+   "or"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "6ljALUYHsNo",
+  "channel": "beastyqt",
+  "kind": "plan",
+  "title": "Maliens contre Horde d'or : deux forums, donsos et guerrières musofadi",
+  "context": "Maliens contre Horde d'or, âge II-III, décembre 2026",
+  "steps": [
+   "Prévoir qu'il choisira le bonus d'armure à distance : les archers serviront à viser des cibles précises, pas à faire le gros des dégâts",
+   "Poser le réseau commercial saharien au fond, là où il couvre le bois et les deux mines d'or",
+   "Prendre un deuxième forum juste derrière le monument",
+   "S'il monte à l'âge III, ajouter une caserne et des donsos contre sa cavalerie",
+   "Monter avec la garnison de Farimba, cachée au fond de la base",
+   "Masser les guerrières musofadi contre ses hommes d'armes et entrer en furtivité s'il n'a pas d'éclaireur",
+   "Mélanger des guerriers nés libres pour rendre ses échanges mauvais, et envoyer des groupes sur plusieurs points"
+  ],
+  "fr": "Son armure rend tes archers presque inutiles. Une infanterie de musofadi et de nés libres, soutenue par deux forums, l'oblige à gérer plusieurs combats en même temps.",
+  "en": "Their armour makes your archers nearly useless. Musofadi and Freeborn infantry backed by two town centers forces them to handle several fights at once.",
+  "tags": [
+   "maliens",
+   "horde d'or",
+   "donso",
+   "guerrière musofadi",
+   "guerrier né libre",
+   "farimba",
+   "homme d'armes",
+   "deux forums"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "6ljALUYHsNo",
+  "channel": "beastyqt",
+  "kind": "tip",
+  "title": "Cacher le monument d'âge III au fond de la base",
+  "context": "Maliens contre Horde d'or, âge II-III, décembre 2026",
+  "steps": [],
+  "fr": "Un monument posé à la vue de l'ennemi lui dit que tu montes et l'invite à attaquer pendant ta période faible. Place-le derrière ta base quand sa zone d'effet n'a pas d'importance.",
+  "en": "A landmark built in plain sight tells the enemy you are aging up and invites an attack while you are weak. Place it behind your base when its area effect doesn't matter.",
+  "tags": [
+   "maliens",
+   "horde d'or",
+   "monument",
+   "passage d'âge",
+   "farimba"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "6ljALUYHsNo",
+  "channel": "beastyqt",
+  "kind": "reflex",
+  "title": "Rush d'hommes d'armes : guerrières musofadi",
+  "context": "Maliens, âge II, décembre 2026",
+  "steps": [],
+  "fr": "Si l'adversaire mise tôt sur les hommes d'armes, réponds par une caserne et des guerrières musofadi. Les Maliens ont ainsi une réponse solide à ce rush dès l'âge II.",
+  "en": "If the opponent goes for early men-at-arms, answer with a barracks and Musofadi Warriors. Malians thus have a solid reply to this rush in Feudal.",
+  "tags": [
+   "maliens",
+   "guerrière musofadi",
+   "homme d'armes",
+   "rush",
+   "âge ii"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "6ljALUYHsNo",
+  "channel": "beastyqt",
+  "kind": "counter",
+  "title": "Maliens contre Tughlaq : lui interdire le bois",
+  "context": "Maliens contre Dynastie Tughlaq, âge I-II, décembre 2026",
+  "steps": [
+   "Envoyer l'éclaireur tôt chez lui : une ouverture en lanciers est probable",
+   "À la vue d'une caserne ou d'un lancier, annuler la dernière maison et poser une tour",
+   "Sinon, lancer l'économie et monter avec cinq villageois sur la carrière de Mansa",
+   "Si peu de villageois sont au monument, chercher un deuxième forum et tuer le villageois qui mine la pierre",
+   "Sortir des Sofa et tenir les bois éloignés de son forum",
+   "Une fois ses villageois regroupés au bois sous le forum, plonger avec l'armure à distance +1"
+  ],
+  "fr": "Privé de ses bois extérieurs, il entasse ses villageois au même endroit. Une plongée de Sofa avec un premier niveau d'armure y fait alors de gros dégâts.",
+  "en": "Denied the outer woodlines, they stack villagers in one place. A Sofa dive with the first armour upgrade then does heavy damage there.",
+  "tags": [
+   "maliens",
+   "tughlaq",
+   "sofa",
+   "lancier",
+   "bois",
+   "carrière de mansa"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "6ljALUYHsNo",
+  "channel": "beastyqt",
+  "kind": "tip",
+  "title": "Maliens : ne pas ouvrir sur les cerfs",
+  "context": "Maliens, âge I, décembre 2026",
+  "steps": [],
+  "fr": "Presque tout ton bois part dans l'exploitation de l'or. Reste près du forum pour monter vite, sans payer un bâtiment de chasse, sauf pour une attaque totale à un seul forum.",
+  "en": "Almost all your wood goes into gold infrastructure. Stay near the town center to age up quickly without paying for a hunting drop-off, unless you plan a one town center all-in.",
+  "tags": [
+   "maliens",
+   "cerf",
+   "bois",
+   "ouverture"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "6ljALUYHsNo",
+  "channel": "beastyqt",
+  "kind": "tip",
+  "title": "Carrière de Mansa : monter avec quatre ou cinq villageois",
+  "context": "Maliens, âge I-II, décembre 2026",
+  "steps": [],
+  "fr": "Cette carrière rapporte l'équivalent de deux villageois à l'or dès qu'elle est finie, donc un cinquième bâtisseur se rentabilise. Avec un monument ordinaire, cinq bâtisseurs ne se justifient que pour une attaque à un moment précis.",
+  "en": "This quarry earns the equivalent of two gold villagers as soon as it is done, so a fifth builder pays off. With an ordinary landmark, five builders only make sense for a specific timing attack.",
+  "tags": [
+   "maliens",
+   "carrière de mansa",
+   "passage d'âge",
+   "villageois"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "6ljALUYHsNo",
+  "channel": "beastyqt",
+  "kind": "reflex",
+  "title": "Un seul lancier en âge I : tour laissée à 99 %",
+  "context": "Maliens contre Templiers, âge I, décembre 2026",
+  "steps": [],
+  "fr": "Un lancier isolé sert parfois juste à te faire payer une tour. Construis-la jusqu'à 99 %, attends de voir s'il envoie d'autres unités, et ne la termine que s'il s'engage pour y abriter tes villageois.",
+  "en": "A lone spearman is sometimes there only to make you pay for a tower. Build it to 99%, wait to see whether more units come, and finish it only if they commit, to garrison your villagers.",
+  "tags": [
+   "maliens",
+   "templiers",
+   "lancier",
+   "tour",
+   "âge i",
+   "rush"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "6ljALUYHsNo",
+  "channel": "beastyqt",
+  "kind": "counter",
+  "title": "Contre une caserne avancée des Templiers",
+  "context": "Maliens contre Templiers, âge I-II, décembre 2026",
+  "steps": [
+   "Repérer la caserne avancée dès le premier lancier et vérifier s'il mine de l'or chez lui",
+   "Terminer la tour quand il s'engage vraiment, puis améliorer ses flèches",
+   "Monter avec la carrière de Mansa et sortir des archers contre les lanciers",
+   "Tuer les villageois venus construire près de ta base",
+   "Prendre les améliorations de forge et l'empêcher de poser ses bâtiments de production",
+   "Relancer l'or et acheter des vaches une fois l'attaque repoussée"
+  ],
+  "fr": "Une attaque avancée lui coûte beaucoup de bois et de villageois. Si tu l'empêches de s'installer, il prend du retard pendant que ton économie démarre.",
+  "en": "A forward attack costs them a lot of wood and villagers. If you stop them from settling in, they fall behind while your economy gets going.",
+  "tags": [
+   "maliens",
+   "templiers",
+   "lancier",
+   "archer",
+   "tour",
+   "caserne avancée"
+  ],
+  "level": "high",
+  "verif": "corrige"
+ },
+ {
+  "video": "6ljALUYHsNo",
+  "channel": "beastyqt",
+  "kind": "counter",
+  "title": "Templiers contre Maliens : deux forums puis lanciers lourds",
+  "context": "Templiers contre Maliens, âge II-III, décembre 2026",
+  "steps": [
+   "Prendre un deuxième forum plutôt que de miser sur une attaque précoce",
+   "Atteindre l'âge III sans gros retard économique",
+   "Produire les lanciers en armure, qui battent les Sofa",
+   "Profiter de l'absence d'arbalétriers maliens : ses archers font peu contre cette armure"
+  ],
+  "fr": "Les Maliens répondent d'habitude aux lanciers par des archers. Contre des lanciers en armure il leur faudrait des arbalétriers, qu'ils n'ont pas.",
+  "en": "Malians usually answer spearmen with archers. Against armoured spearmen they would need crossbowmen, which they don't have.",
+  "tags": [
+   "templiers",
+   "maliens",
+   "lancier lourd",
+   "sofa",
+   "deux forums"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "6ljALUYHsNo",
+  "channel": "beastyqt",
+  "kind": "counter",
+  "title": "Maliens contre Écossais : Sofa et archers, un seul forum",
+  "context": "Maliens contre Écossais, âge II, décembre 2026",
+  "steps": [
+   "Gêner tôt : poser une écurie qui bloque son bois et le chemin de son bétail",
+   "Rester à un seul forum : les vaches suffisent contre son économie",
+   "Si le hall de rassemblement apparaît, prévoir une archerie contre l'arrivée soudaine de catérans",
+   "Tuer des villageois avec les Sofa, puis arrêter de prendre des risques",
+   "Prendre toutes les améliorations de forge et masser les Sofa contre son infanterie",
+   "Échanger les armées : tu reconstruis la tienne plus vite que lui"
+  ],
+  "fr": "Les Sofa ont un bonus contre l'infanterie écossaise. L'Écossais est en avance au début : tiens, abîme son économie, puis gagne au remplacement des pertes.",
+  "en": "Sofa deal bonus damage to Scottish infantry. Scots are ahead early: hold, hurt their economy, then win by replacing losses faster.",
+  "tags": [
+   "maliens",
+   "écossais",
+   "sofa",
+   "archer",
+   "catéran",
+   "hall de rassemblement"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "6ljALUYHsNo",
+  "channel": "beastyqt",
+  "kind": "tip",
+  "title": "Torcher un bâtiment pendant sa construction",
+  "context": "Toutes civs, âge I, décembre 2026",
+  "steps": [],
+  "fr": "Un bâtiment en chantier subit plus de dégâts de torche qu'un bâtiment fini. Ton éclaireur peut donc gêner une maison ou un camp en cours de construction pendant qu'il explore.",
+  "en": "A building under construction takes more torch damage than a finished one. Your scout can therefore disrupt a house or camp being built while exploring.",
+  "tags": [
+   "éclaireur",
+   "torche",
+   "harcèlement",
+   "âge i"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "6ljALUYHsNo",
+  "channel": "beastyqt",
+  "kind": "tip",
+  "title": "King of the Hill : réparer les donjons avec les Réparations de Banco",
+  "context": "Maliens, mode King of the Hill, âge III, décembre 2026",
+  "steps": [],
+  "fr": "Avec les Réparations de Banco, un donjon posé près des sites sacrés tient très longtemps. Ton armée mobile est alors libre d'aller frapper les côtés de la base adverse, puis de repartir sans se battre.",
+  "en": "With Banco Repairs, a Keep near the sacred sites holds for a very long time. Your mobile army is then free to strike the sides of the enemy base and leave without fighting.",
+  "tags": [
+   "maliens",
+   "réparations de banco",
+   "donjon",
+   "site sacré",
+   "king of the hill"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "6ljALUYHsNo",
+  "channel": "beastyqt",
+  "kind": "tip",
+  "title": "Maliens attaqués : harceler avec les Sofa plutôt que tout miser sur la défense",
+  "context": "Maliens, âge II, décembre 2026",
+  "steps": [],
+  "fr": "Face à une pression, ne passe pas par réflexe en donsos et lanceurs de javelot. Des Sofa qui raident sa base l'obligent souvent à rester chez lui, et ton économie de vaches prend l'avance.",
+  "en": "Under pressure, don't switch to donsos and javelin throwers by reflex. Sofa raiding their base often force them to stay home while your cattle economy pulls ahead.",
+  "tags": [
+   "maliens",
+   "sofa",
+   "donso",
+   "lanceur de javelot",
+   "harcèlement"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Jm0SkDNhA9w",
+  "channel": "beastyqt",
+  "kind": "tip",
+  "title": "Premier matsuri : au bois ou à l'or selon l'adversaire",
+  "context": "Daimyos Sengoku, âge I, décembre 2026",
+  "steps": [],
+  "fr": "Contre une civ capable d'attaquer à l'âge I, pose le matsuri au bois, hors de portée des torches. Contre les autres, pose-le sur l'or et achète le bois des yatai : c'est un peu plus rentable.",
+  "en": "Against a civ that can attack in the Dark Age, put the matsuri on wood, out of torch range. Against the others, put it on gold and buy the wood for your yatai: it is slightly better.",
+  "tags": [
+   "daimyos sengoku",
+   "matsuri",
+   "yatai",
+   "ouverture",
+   "rush"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Jm0SkDNhA9w",
+  "channel": "beastyqt",
+  "kind": "build",
+  "title": "Sengoku contre Français : trois yatai, lanciers et cavalerie yari",
+  "context": "Daimyos Sengoku contre Français, âge I-III, décembre 2026",
+  "steps": [
+   "Matsuri sur l'or, puis acheter du bois à chaque dépôt pour sortir trois yatai",
+   "Placer les yatai sur les cerfs proches de la base plutôt que sur un sanglier éloigné",
+   "Monter à l'âge II avec la commune de Kôka, puis caserne et lanciers",
+   "Utiliser les shinobi dès qu'ils sont disponibles, puis ajouter la cavalerie yari",
+   "Revenir sur l'or, bâtir la forge et le domaine de la cavalerie, commencer les fermes",
+   "Attendre l'attaque +1 et se battre près d'une forêt furtive en encerclant les chevaliers",
+   "Domaine au niveau 2 pour le yari amélioré, contre la cavalerie",
+   "Attaquer quand il monte d'âge, puis passer à l'âge III avec la brasserie de saké",
+   "Domaine au niveau 3 et finir avec lanciers et samouraïs montés"
+  ],
+  "fr": "La nourriture des yatai paie une armée de mêlée bon marché, plus facile à remplacer que des chevaliers. L'or attend que la défense soit en place.",
+  "en": "Food from the yatai pays for a cheap melee army that is easier to replace than knights. Gold waits until the defence is set.",
+  "tags": [
+   "daimyos sengoku",
+   "français",
+   "yatai",
+   "commune de kôka",
+   "lancier",
+   "cavalerie yari",
+   "shinobi",
+   "samouraï monté",
+   "chevalier"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "Jm0SkDNhA9w",
+  "channel": "beastyqt",
+  "kind": "reflex",
+  "title": "Chevaliers français peu nombreux : encercle-les, mais surveille l'accumulation",
+  "context": "Daimyos Sengoku contre Français, âge II, décembre 2026",
+  "steps": [],
+  "fr": "Au début, plusieurs cavaliers yari peuvent attraper les premiers chevaliers. Si l'adversaire refuse le combat et accumule, ajoute des lanciers : une double écurie de yari seule finit par perdre.",
+  "en": "Early on, several yari cavalry can catch the first knights. If the opponent avoids fights and stacks up, add spearmen: double-stable yari alone ends up losing.",
+  "tags": [
+   "daimyos sengoku",
+   "français",
+   "cavalerie yari",
+   "chevalier",
+   "lancier"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Jm0SkDNhA9w",
+  "channel": "beastyqt",
+  "kind": "reflex",
+  "title": "Peu de villageois au bois chez lui : il monte, attaque avant ses améliorations",
+  "context": "Daimyos Sengoku contre Français, âge II, décembre 2026",
+  "steps": [],
+  "fr": "Quand son bois se vide et que son armée se replie, il est sans doute en train de passer à l'âge III. Envoie toute l'armée avant que ses améliorations arrivent, et lance ton propre passage derrière.",
+  "en": "When their woodline empties and their army falls back, they are probably going to Castle. Send the whole army before their upgrades land, and start your own age-up behind it.",
+  "tags": [
+   "daimyos sengoku",
+   "français",
+   "passage d'âge",
+   "timing",
+   "lancier",
+   "cavalerie yari"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Jm0SkDNhA9w",
+  "channel": "beastyqt",
+  "kind": "tip",
+  "title": "Combat gagné à l'âge II : continuer à produire avant de monter",
+  "context": "Daimyos Sengoku contre Français, âge II, décembre 2026",
+  "steps": [],
+  "fr": "Après un combat gagné, ne coupe pas ta production pour monter tout de suite. Garder l'armée en croissance est plus sûr, et si l'adversaire monte affaibli tu peux le tuer.",
+  "en": "After winning a fight, don't cut production to age up at once. Keeping the army growing is safer, and if the weakened opponent ages up you can kill them.",
+  "tags": [
+   "daimyos sengoku",
+   "avance",
+   "production",
+   "passage d'âge"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Jm0SkDNhA9w",
+  "channel": "beastyqt",
+  "kind": "tip",
+  "title": "Sengoku : éviter le deuxième forum",
+  "context": "Daimyos Sengoku, âge II, décembre 2026",
+  "steps": [],
+  "fr": "Un deuxième forum prend la pierre des domaines de daimyo et ne protège pas les yatai dispersés sur la carte. Choisis plutôt un âge II offensif qui défend les yatai, ou un âge III rapide.",
+  "en": "A second town center uses the stone meant for daimyo estates and doesn't protect yatai spread across the map. Choose an aggressive Feudal that defends the yatai, or a fast Castle.",
+  "tags": [
+   "daimyos sengoku",
+   "deux forums",
+   "domaine de daimyo",
+   "yatai",
+   "pierre"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Jm0SkDNhA9w",
+  "channel": "beastyqt",
+  "kind": "tip",
+  "title": "Matsuri principal au niveau maximum, le suivant au bois",
+  "context": "Daimyos Sengoku, âge II-III, décembre 2026",
+  "steps": [],
+  "fr": "Améliore d'abord à fond le matsuri entouré de tes fermes. Pose le suivant près du bois, idéalement entre deux forêts, avec de la place pour d'autres fermes, plutôt que sur la grosse mine d'or.",
+  "en": "First max out the matsuri surrounded by your farms. Place the next one near wood, ideally between two woodlines, with room for more farms, rather than on the big gold mine.",
+  "tags": [
+   "daimyos sengoku",
+   "matsuri",
+   "ferme",
+   "bois",
+   "économie"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Jm0SkDNhA9w",
+  "channel": "beastyqt",
+  "kind": "tip",
+  "title": "Yatai : ce que ça rapporte et comment les garder en vie",
+  "context": "Daimyos Sengoku, âge I-II, décembre 2026",
+  "steps": [],
+  "fr": "Un yatai donne environ 50 de nourriture par minute, un peu plus d'un villageois, mais retarde l'âge II. Place-les du côté opposé à l'attaque, remplace un yatai abîmé par un intact, et envoies-en un sur le sanglier ou les cerfs adverses s'il ne surveille pas.",
+  "en": "A yatai gives about 50 food per minute, a bit more than one villager, but delays Feudal. Place them on the side away from the attack, swap a damaged yatai for a healthy one, and send one to the enemy's boar or deer if they aren't watching.",
+  "tags": [
+   "daimyos sengoku",
+   "yatai",
+   "sanglier",
+   "cerf",
+   "économie"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Jm0SkDNhA9w",
+  "channel": "beastyqt",
+  "kind": "tip",
+  "title": "Shinobi : une cible différente chacun",
+  "context": "Daimyos Sengoku, âge II-III, décembre 2026",
+  "steps": [],
+  "fr": "Chaque shinobi augmente les dégâts subis par l'unité qu'il touche. Répartis-les sur plusieurs ennemis au lieu de les laisser taper le même. Sans forêt furtive, fais-les sortir d'une maison posée près du combat.",
+  "en": "Each shinobi increases the damage taken by the unit it hits. Spread them over several enemies instead of letting them hit the same one. Without a stealth forest, spawn them from a house built near the fight.",
+  "tags": [
+   "daimyos sengoku",
+   "shinobi",
+   "commune de kôka",
+   "micro"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "Jm0SkDNhA9w",
+  "channel": "beastyqt",
+  "kind": "counter",
+  "title": "Sengoku contre Lancastre : âge III rapide, samouraïs montés et archers",
+  "context": "Daimyos Sengoku contre Lancastre, âge I-III, décembre 2026",
+  "steps": [
+   "Matsuri sur l'or seulement si le terrain permet de le fermer avec quelques murs ; sinon au bois",
+   "Suivre ses lanciers avec l'éclaireur et déplacer les yatai avant qu'ils arrivent",
+   "Monter avec le Ryokan plutôt que la commune de Kôka, prendre d'abord les baies, moins sûres que les moutons",
+   "Poser une tour et l'améliorer, puis vendre de la nourriture pour monter plus tôt avec la brasserie de saké",
+   "Ajouter un emplacement d'espringale à la tour quand une plongée se prépare",
+   "Envoyer un samouraï monté sur chacune de ses sources de nourriture, prendre des reliques, puis ajouter archers et daimyo",
+   "Dans les combats, viser les arbalétriers avec les archers et charger le reste avec les samouraïs montés",
+   "Domaine de la cavalerie au niveau 3"
+  ],
+  "fr": "Le début est difficile, mais l'armée d'âge III est meilleure que la sienne. Une fois les arbalétriers morts, ses hommes d'armes ne peuvent plus arrêter les samouraïs montés.",
+  "en": "The start is hard, but the Castle army is better than theirs. Once the crossbowmen are dead, their men-at-arms can't stop mounted samurai.",
+  "tags": [
+   "daimyos sengoku",
+   "lancastre",
+   "samouraï monté",
+   "archer",
+   "arbalétrier",
+   "homme d'armes",
+   "ryokan",
+   "brasserie de saké"
+  ],
+  "level": "high",
+  "verif": "corrige"
+ },
+ {
+  "video": "Jm0SkDNhA9w",
+  "channel": "beastyqt",
+  "kind": "tip",
+  "title": "Goulet : bon pour l'armée la plus forte, mauvais pour la plus faible",
+  "context": "Daimyos Sengoku contre Lancastre, âge III, décembre 2026",
+  "steps": [],
+  "fr": "Avec moins d'unités mais de meilleures, combats dans un passage étroit : le nombre adverse sert moins. Avec une infanterie plus faible, évite ces passages, sauf si tu as énormément de tireurs.",
+  "en": "With fewer but better units, fight in a narrow passage: enemy numbers matter less. With weaker infantry, avoid such chokes unless you have a huge amount of ranged units.",
+  "tags": [
+   "positionnement",
+   "goulet",
+   "combat",
+   "samouraï monté"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Jm0SkDNhA9w",
+  "channel": "beastyqt",
+  "kind": "counter",
+  "title": "Sengoku contre Chine : masse d'archers mobiles",
+  "context": "Daimyos Sengoku contre Chine, âge I-III, décembre 2026",
+  "steps": [
+   "Yatai groupés près de la base, protégés par un petit mur si possible",
+   "Commune de Kôka, puis quelques lanciers et une tour très tôt sur les cerfs contre la chasse aux éclaireurs",
+   "Multiplier les archeries et garder une petite ligne de lanciers et de samouraïs devant",
+   "Vérifier s'il mine beaucoup d'or : s'il monte, attaquer ; sinon continuer à masser",
+   "Reculer en tirant, puis suivre sa cavalerie jusque chez lui",
+   "Après un combat gagné, monter à l'âge III sans changer de composition",
+   "Prendre l'amélioration des archers et l'attaque à distance +2, et finir avant qu'il refasse son armée"
+  ],
+  "fr": "La cavalerie yari serait trop lente à sortir contre sa production. Les archers se remplacent grâce aux yatai et peuvent tirer très longtemps en reculant.",
+  "en": "Yari cavalry would come out too slowly against their production. Archers are replaced thanks to the yatai and can kite for a very long time.",
+  "tags": [
+   "daimyos sengoku",
+   "chine",
+   "archer",
+   "lancier",
+   "samouraï",
+   "chasse aux éclaireurs",
+   "commune de kôka"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "Jm0SkDNhA9w",
+  "channel": "beastyqt",
+  "kind": "reflex",
+  "title": "Chasse aux éclaireurs : tour immédiate sur tes cerfs",
+  "context": "Daimyos Sengoku contre Chine, âge II, décembre 2026",
+  "steps": [],
+  "fr": "Contre une civ qui ramène les cerfs avec ses éclaireurs, pose très vite une tour sur les tiens et commence à les récolter. Quand ses éclaireurs arrivent, la zone est déjà défendue.",
+  "en": "Against a civ that hauls deer with scouts, put a tower on yours very early and start gathering. When the scouts arrive, the area is already defended.",
+  "tags": [
+   "chasse aux éclaireurs",
+   "cerf",
+   "tour",
+   "chine",
+   "âge ii"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Jm0SkDNhA9w",
+  "channel": "beastyqt",
+  "kind": "reflex",
+  "title": "Sa cavalerie se replie : suis-la jusqu'à sa base",
+  "context": "Daimyos Sengoku contre Chine, âge II, décembre 2026",
+  "steps": [],
+  "fr": "Quand sa cavalerie recule, colle-la avec ton armée au lieu de rentrer. Tu sais qu'elle ne raide pas ailleurs, tu l'obliges à défendre et tu peux surprendre un passage d'âge.",
+  "en": "When their cavalry retreats, shadow it with your army instead of going home. You know it isn't raiding elsewhere, you force a defence, and you may catch an age-up.",
+  "tags": [
+   "cavalerie",
+   "archer",
+   "pression",
+   "contrôle de carte"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "Jm0SkDNhA9w",
+  "channel": "beastyqt",
+  "kind": "counter",
+  "title": "Contre Sengoku : chasser les yatai à l'âge II",
+  "context": "Chine contre Daimyos Sengoku, âge II, décembre 2026",
+  "steps": [
+   "Produire beaucoup d'unités dès le début de l'âge II, cavaliers compris",
+   "Envoyer les cavaliers sur les yatai éloignés, qu'il ne peut pas tous protéger",
+   "Garder une production supérieure, prendre les cerfs, puis monter vite à l'âge III",
+   "Ne pas le laisser arriver tranquille à l'âge III, où ses samouraïs montés avec daimyo sont très forts"
+  ],
+  "fr": "Le Sengoku démarre lentement parce que les yatai retardent son âge II. Une civ qui produit vite peut les tuer et prendre la carte avant que son armée d'âge III existe.",
+  "en": "Sengoku starts slowly because yatai delay its Feudal. A civ with fast production can kill them and take the map before its Castle army exists.",
+  "tags": [
+   "daimyos sengoku",
+   "chine",
+   "yatai",
+   "cavalier",
+   "samouraï monté"
+  ],
+  "level": "high",
+  "verif": "corrige"
+ },
+ {
+  "video": "Jm0SkDNhA9w",
+  "channel": "beastyqt",
+  "kind": "counter",
+  "title": "Contre chevaliers, archers et commerce précoce : lanciers puis masse de yari",
+  "context": "Daimyos Sengoku contre une civ à chevaliers qui commerce tôt, âge II-III, décembre 2026",
+  "steps": [
+   "Poser un petit mur qui empêche les chevaliers de charger les villageois",
+   "Commencer par des lanciers et la commune de Kôka",
+   "Dès la double archerie repérée, passer à une masse de cavalerie yari",
+   "Couper la retraite de l'armée qui plonge chez toi, l'encercler et la tuer",
+   "Contre-attaquer aussitôt en laissant quelques lanciers à la base",
+   "Monter à l'âge III, sortir des samouraïs montés, prendre les reliques puis le domaine au niveau 3"
+  ],
+  "fr": "Un commerce lancé tôt laisse peu d'armée pour tenir contre une production Sengoku massive. Le tournant est l'armée qu'il perd en plongeant : attaque juste après.",
+  "en": "Early trade leaves little army to hold against massive Sengoku production. The turning point is the army they lose while diving: attack right after.",
+  "tags": [
+   "daimyos sengoku",
+   "chevalier",
+   "archer",
+   "cavalerie yari",
+   "lancier",
+   "commerce",
+   "samouraï monté"
+  ],
+  "level": "high",
+  "verif": "corrige"
+ },
+ {
+  "video": "Jm0SkDNhA9w",
+  "channel": "beastyqt",
+  "kind": "counter",
+  "title": "Sengoku contre Templiers à deux forums : pression en samouraïs puis âge III",
+  "context": "Daimyos Sengoku contre Templiers, âge II-III, décembre 2026",
+  "steps": [
+   "Vérifier qu'il s'agit bien d'un deuxième forum et non d'une caserne avancée",
+   "Monter à l'âge II, ouvrir avec un domaine de daimyo et masser les samouraïs",
+   "Chasser son éclaireur pour cacher ton plan",
+   "Attaquer le bois et la nourriture hors de portée de ses forums : le but est l'inactivité, pas de tout tuer",
+   "Tant qu'il ne mine pas d'or, monter à l'âge III avec la brasserie de saké",
+   "Domaine au niveau 2 pour l'arc de samouraï, puis renforts continus et attaque avec toute l'armée",
+   "Prendre les reliques et viser ses bâtiments de production s'il sort des arbalétriers"
+  ],
+  "fr": "Son économie grandit bien mais supporte mal d'être attaquée tôt. S'il dépense tout en défense, son âge III arrive trop tard contre des samouraïs améliorés.",
+  "en": "Their economy scales well but handles early attacks badly. If they spend everything on defence, their Castle comes too late against upgraded samurai.",
+  "tags": [
+   "daimyos sengoku",
+   "templiers",
+   "deux forums",
+   "samouraï",
+   "arbalétrier",
+   "brasserie de saké"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "Jm0SkDNhA9w",
+  "channel": "beastyqt",
+  "kind": "tip",
+  "title": "Pression puis âge III : tuer l'éclaireur et montrer un faux bâtiment",
+  "context": "Daimyos Sengoku contre Templiers, âge II, décembre 2026",
+  "steps": [],
+  "fr": "Quand ton plan repose sur la surprise, chasse d'abord son éclaireur. Tu peux aussi lui laisser voir un bâtiment en chantier, par exemple une archerie, puis l'annuler pour qu'il prépare la mauvaise réponse.",
+  "en": "When your plan relies on surprise, hunt their scout first. You can also let it see a building foundation, such as an archery range, then cancel it so they prepare the wrong answer.",
+  "tags": [
+   "éclaireur",
+   "feinte",
+   "archerie",
+   "timing",
+   "templiers"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "Jm0SkDNhA9w",
+  "channel": "beastyqt",
+  "kind": "reflex",
+  "title": "Caserne en âge I et matsuri exposé : tour sur l'or",
+  "context": "Daimyos Sengoku contre Templiers, âge I, décembre 2026",
+  "steps": [],
+  "fr": "Si le bois est trop loin pour y abriter le matsuri et que l'adversaire ouvre avec une caserne, pose une tour sur ton or. S'il répond par une tour offensive, achète du bois et poses-en une deuxième.",
+  "en": "If the wood is too far away to shelter the matsuri and the opponent opens barracks, build a tower on your gold. If they reply with an offensive tower, buy wood and add a second one.",
+  "tags": [
+   "daimyos sengoku",
+   "templiers",
+   "tour",
+   "caserne",
+   "matsuri",
+   "rush"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Jm0SkDNhA9w",
+  "channel": "beastyqt",
+  "kind": "tip",
+  "title": "Sengoku : cartes à choisir et à éviter",
+  "context": "Daimyos Sengoku, choix de carte, décembre 2026",
+  "steps": [],
+  "fr": "Les cartes terrestres classiques comme Dry Arabia ou Gorge conviennent bien. Évite les cartes d'eau et hybrides, et sur une carte comme Cliffside tourne-toi plutôt vers la masse d'archers.",
+  "en": "Classic land maps such as Dry Arabia or Gorge suit the civ. Avoid water and hybrid maps, and on a map like Cliffside lean towards massed archers.",
+  "tags": [
+   "daimyos sengoku",
+   "carte",
+   "dry arabia",
+   "gorge",
+   "cliffside",
+   "archer"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "yiYXxUWT5zc",
+  "channel": "jeando-gaming",
+  "kind": "counter",
+  "title": "Jeanne d'Arc contre Écossais : cavalerie lourde et archers dès l'âge II",
+  "context": "Jeanne d'Arc contre Écossais, âge II, décembre 2026",
+  "steps": [
+   "Attaquer très tôt à l'âge II, avant que le bétail écossais ait assez rapporté",
+   "Combiner cavalerie lourde et archers : les deux battent les catérans",
+   "Tuer en priorité les villageois et le bétail exposés",
+   "Ne pas se battre sous le forum ou la maison-tour, où l'armée se perd pour rien",
+   "Garder la pression pour l'empêcher de monter à l'âge III"
+  ],
+  "fr": "L'Écossais est très faible au début de l'âge II contre des unités lourdes. Avec Jeanne, vise son économie plutôt que ses défenses : c'est là que la partie se gagne.",
+  "en": "Scots are very weak in early Feudal against heavy units. With Jeanne, target their economy rather than their defences: that is where the game is won.",
+  "tags": [
+   "jeanne d'arc",
+   "écossais",
+   "cavalerie lourde",
+   "archer",
+   "catéran",
+   "bétail"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "yiYXxUWT5zc",
+  "channel": "jeando-gaming",
+  "kind": "counter",
+  "title": "Écossais contre une agression lourde très rapide",
+  "context": "Écossais contre Jeanne d'Arc, Français ou Ordre du Dragon, âge II, décembre 2026",
+  "steps": [
+   "S'attendre à une attaque dès le début de l'âge II et garder de la pierre",
+   "Ajouter une archère à la maison-tour, puis une deuxième tour si besoin",
+   "Rechercher les flèches en acier plus tôt que d'habitude",
+   "Se battre près de la tour et du bâtiment qui contient la relique pour soigner l'armée",
+   "Refuser les combats loin de la base et éviter les catérans contre cavalerie lourde et archers",
+   "Gagner du temps jusqu'à ce que le bétail rapporte"
+  ],
+  "fr": "Le danger vient surtout de la vitesse de l'attaque. Contre ces civs, la tour et le soin servent à gagner du temps, sans garantie : le matchup reste très difficile.",
+  "en": "The danger is mostly how fast the attack comes. Against these civs, the tower and healing buy time, with no guarantee: the matchup stays very hard.",
+  "tags": [
+   "écossais",
+   "jeanne d'arc",
+   "français",
+   "ordre du dragon",
+   "maison-tour",
+   "archère",
+   "catéran",
+   "défense"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "yiYXxUWT5zc",
+  "channel": "jeando-gaming",
+  "kind": "counter",
+  "title": "Écossais contre Horde d'or : tenir à la tour, puis attaquer à l'âge III",
+  "context": "Écossais contre Horde d'or, âge II-III, décembre 2026",
+  "steps": [
+   "Quelques piquiers seulement, puis des archers en nombre",
+   "Deux archères et une maison-tour comme point de combat, armure et attaque à distance",
+   "Refuser les combats à l'extérieur, revenir se soigner, ajouter du bétail après un combat gagné",
+   "Monter à l'âge III avec la tour de Skye",
+   "Passer aux hommes d'armes et prendre les reliques avec des moines",
+   "Attaquer par petits groupes écartés à cause des espringales, et tuer celles-ci avec des arbalétriers",
+   "Finir avec des catérans sur les villageois et occuper les sites sacrés"
+  ],
+  "fr": "La Horde d'or frappe fort mais moins vite que d'autres civs. La tour avec archères fait la différence à l'âge II, puis l'économie écossaise prend le dessus.",
+  "en": "The Golden Horde hits hard but not as fast as other civs. The tower with arrowslits makes the difference in Feudal, then the Scottish economy takes over.",
+  "tags": [
+   "écossais",
+   "horde d'or",
+   "archer",
+   "piquier",
+   "homme d'armes",
+   "arbalétrier",
+   "espringale",
+   "tour de skye"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "yiYXxUWT5zc",
+  "channel": "jeando-gaming",
+  "kind": "tip",
+  "title": "Passage à l'âge III écossais : déplacer la relique entre deux recherches",
+  "context": "Écossais, âge III, décembre 2026",
+  "steps": [],
+  "fr": "Garde ta relique pour l'arrivée à l'âge III. Mets-la dans l'archerie pour une amélioration, puis dans la caserne pour la suivante : chacune prend environ 20 secondes au lieu d'une minute, ce qui rend ton attaque très forte à ce moment.",
+  "en": "Keep your relic for the moment you reach Castle. Put it in the archery range for one upgrade, then in the barracks for the next: each takes about 20 seconds instead of a minute, which makes your attack very strong at that point.",
+  "tags": [
+   "écossais",
+   "relique",
+   "amélioration",
+   "timing",
+   "âge iii"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "yiYXxUWT5zc",
+  "channel": "jeando-gaming",
+  "kind": "tip",
+  "title": "Fermes autour du Kirkman",
+  "context": "Écossais, âge III, décembre 2026",
+  "steps": [],
+  "fr": "Place un Kirkman au centre de tes fermes plutôt qu'à l'écart. Son bonus de 10 % touche tous les villageois autour de lui, soit environ 26 fermiers dans une base bien rangée.",
+  "en": "Place a Kirkman in the middle of your farms rather than off to the side. Its 10% bonus reaches every villager around it, about 26 farmers in a tidy base.",
+  "tags": [
+   "écossais",
+   "kirkman",
+   "ferme",
+   "économie"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "yiYXxUWT5zc",
+  "channel": "jeando-gaming",
+  "kind": "tip",
+  "title": "Contre les espringales : écarter ses troupes",
+  "context": "Écossais, âge III, décembre 2026",
+  "steps": [],
+  "fr": "Les espringales ravagent une infanterie écossaise serrée. Passe en formation écartée ou attaque en plusieurs groupes, et envoie cavaliers, archers ou siège les détruire.",
+  "en": "Springalds devastate tightly packed Scottish infantry. Use a spread formation or attack in several groups, and send cavalry, archers or siege to destroy them.",
+  "tags": [
+   "écossais",
+   "espringale",
+   "formation",
+   "infanterie",
+   "siège"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "yiYXxUWT5zc",
+  "channel": "jeando-gaming",
+  "kind": "plan",
+  "title": "Civ faible sur l'eau : tenir le port et gagner à terre",
+  "context": "Écossais contre Templiers, carte avec eau, décembre 2026",
+  "steps": [
+   "Construire seulement assez de navires de guerre pour ne pas mourir, sans disputer l'eau",
+   "Occuper l'adversaire avec une petite armée dans sa base",
+   "Poser des avant-postes pour surveiller la carte",
+   "Envoyer des catérans sur ses villageois pendant que ses ressources partent en bateaux",
+   "Vérifier les îles et les forêts isolées, où il peut cacher des villageois"
+  ],
+  "fr": "Un adversaire qui investit tout sur l'eau oublie souvent la terre. Les catérans tuent un villageois en quelques coups et le punissent très vite.",
+  "en": "An opponent who invests everything in water often forgets the land. Caterans kill a villager in a few hits and punish that very quickly.",
+  "tags": [
+   "écossais",
+   "templiers",
+   "catéran",
+   "eau",
+   "raid"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "yiYXxUWT5zc",
+  "channel": "jeando-gaming",
+  "kind": "counter",
+  "title": "Écossais contre Daimyos Sengoku : catérans sur les yatai, puis arbalétriers",
+  "context": "Écossais contre Daimyos Sengoku, âge II-III, décembre 2026",
+  "steps": [
+   "Repérer les yatai et envoyer des catérans les attaquer ainsi que les villageois",
+   "Un ou deux piquiers suffisent pour protéger le bétail au début",
+   "Se méfier de son passage rapide à l'âge III",
+   "Ne pas insister avec les piquiers quand ses moines soignent la cavalerie",
+   "Passer aux arbalétriers contre ses samouraïs montés",
+   "Tenir le centre avec un donjon et prendre les sites sacrés"
+  ],
+  "fr": "Le début avantage l'Écossais, qui peut punir les yatai. À l'âge III, sa cavalerie soignée par des moines bat les piquiers : il faut des arbalétriers.",
+  "en": "The early game favours Scots, who can punish the yatai. In Castle, their cavalry healed by monks beats pikemen: you need crossbowmen.",
+  "tags": [
+   "écossais",
+   "daimyos sengoku",
+   "catéran",
+   "yatai",
+   "piquier",
+   "arbalétrier",
+   "moine"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "yiYXxUWT5zc",
+  "channel": "jeando-gaming",
+  "kind": "tip",
+  "title": "Ressource éloignée : pas plus de villageois que de places dans la tour",
+  "context": "Écossais contre Daimyos Sengoku, âge III, décembre 2026",
+  "steps": [],
+  "fr": "Sur un point isolé, limite les villageois au nombre que la tour peut abriter. Au-delà, un raid tue tous ceux qui restent dehors : ajoute une seconde tour ou ramène le surplus.",
+  "en": "On an isolated spot, limit villagers to what the tower can garrison. Beyond that, a raid kills everyone left outside: add a second tower or bring the extra ones home.",
+  "tags": [
+   "villageois",
+   "tour",
+   "garnison",
+   "raid"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "yiYXxUWT5zc",
+  "channel": "jeando-gaming",
+  "kind": "plan",
+  "title": "Français contre Écossais : prendre la carte au lieu de plonger sous les défenses",
+  "context": "Français contre Écossais, âge II-IV, décembre 2026",
+  "steps": [
+   "Monter à l'âge III plus tôt",
+   "Garder juste assez d'armée pour enfermer l'Écossais dans sa base",
+   "Ne pas entrer se battre sous ses tours et son forum",
+   "Prendre les ressources extérieures, les reliques et les sites sacrés",
+   "Passer à l'âge IV avec cette avance"
+  ],
+  "fr": "Un Écossais enfermé s'éteint lentement sans accès aux reliques ni à l'or extérieur. Les plongées répétées dans ses défenses sont le seul cadeau à lui faire.",
+  "en": "A confined Scottish player slowly fades without relics or outside gold. Repeated dives into their defences are the only gift you can give them.",
+  "tags": [
+   "français",
+   "écossais",
+   "contrôle de carte",
+   "relique",
+   "site sacré",
+   "chevalier"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "yiYXxUWT5zc",
+  "channel": "jeando-gaming",
+  "kind": "counter",
+  "title": "Écossais contre Français : gêner tôt, âge III et refuser l'or",
+  "context": "Écossais contre Français, âge I-IV, décembre 2026",
+  "steps": [
+   "Deux ou trois piquiers en âge I sur ses cerfs, à deux au moins pour surprendre un villageois",
+   "Murer les accès et placer la maison-tour de façon à protéger la nourriture",
+   "Raider ses villageois avec des catérans pendant que son armée est ailleurs",
+   "Monter à l'âge III et produire des hommes d'armes en se soignant dans la base",
+   "Déplacer le bétail quand il est menacé",
+   "Lui interdire les mines d'or, puis ajouter fermes, cavalerie légère et gallowglass"
+  ],
+  "fr": "C'est l'un des pires matchups écossais : la partie n'a été gagnée qu'avec beaucoup d'erreurs adverses. Le but est de lui faire perdre du temps et de l'or, pas de gagner un combat ouvert à l'âge II.",
+  "en": "This is one of the worst Scottish matchups: the game was only won thanks to many enemy mistakes. The goal is to cost them time and gold, not to win an open Feudal fight.",
+  "tags": [
+   "écossais",
+   "français",
+   "piquier",
+   "catéran",
+   "homme d'armes",
+   "gallowglass",
+   "cavalerie légère"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "yiYXxUWT5zc",
+  "channel": "jeando-gaming",
+  "kind": "counter",
+  "title": "Cavalerie légère et gallowglass contre arbalétriers et hommes d'armes",
+  "context": "Écossais contre Anglais, âge III, décembre 2026",
+  "steps": [
+   "Produire de la cavalerie légère et des gallowglass, avec les améliorations d'armure",
+   "Lancer d'abord la cavalerie sur les arbalétriers ou le siège, en évitant les piquiers",
+   "Faire arriver les gallowglass juste derrière, dans les hommes d'armes et les piquiers",
+   "Reculer entre deux engagements et éviter les passages étroits",
+   "Placer les renforts de cavalerie pour couvrir le retrait des gallowglass"
+  ],
+  "fr": "Les gallowglass résistent mal aux tirs. La cavalerie occupe les arbalétriers le temps qu'ils arrivent au contact, où ils détruisent l'infanterie lourde.",
+  "en": "Gallowglass handle ranged fire badly. The cavalry ties up the crossbowmen while they reach melee, where they destroy heavy infantry.",
+  "tags": [
+   "écossais",
+   "anglais",
+   "gallowglass",
+   "cavalerie légère",
+   "arbalétrier",
+   "homme d'armes"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "yiYXxUWT5zc",
+  "channel": "jeando-gaming",
+  "kind": "counter",
+  "title": "Anglais contre Écossais : archers longs et hommes d'armes à l'âge II",
+  "context": "Anglais contre Écossais, âge II, décembre 2026",
+  "steps": [
+   "Attaquer à l'âge II avec des archers longs, qui ont une portée bien supérieure aux archers écossais",
+   "Mettre des hommes d'armes devant pour encaisser",
+   "Tirer sur la maison-tour depuis la portée maximale, d'où elle ne répond pas toujours",
+   "Poursuivre le bétail quand il est déplacé au lieu de reculer",
+   "Ne pas attendre l'âge III, où cavalerie légère et gallowglass renversent la situation"
+  ],
+  "fr": "L'Écossais n'a pas de bonne réponse à cette composition à l'âge II. Une pression tardive ou relâchée lui laisse le temps d'atteindre une bien meilleure armée.",
+  "en": "Scots have no good answer to this composition in Feudal. Late or loose pressure gives them time to reach a much better army.",
+  "tags": [
+   "anglais",
+   "écossais",
+   "archer long",
+   "homme d'armes",
+   "maison-tour",
+   "bétail"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "yiYXxUWT5zc",
+  "channel": "jeando-gaming",
+  "kind": "reflex",
+  "title": "Ton bétail est attaqué : change de source de nourriture",
+  "context": "Écossais, âge II, décembre 2026",
+  "steps": [],
+  "fr": "Quand l'adversaire arrive sur ton bétail, ne t'accroche pas à la position : envoie-le sur d'autres baies. Il devra perdre du temps à le suivre ou te laisser récolter gratuitement.",
+  "en": "When the opponent comes for your cattle, don't cling to the spot: send them to other berries. They must waste time following or let you gather for free.",
+  "tags": [
+   "écossais",
+   "bétail",
+   "baies",
+   "défense"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "yiYXxUWT5zc",
+  "channel": "jeando-gaming",
+  "kind": "tip",
+  "title": "Écossais : deuxième forum seulement si l'adversaire en pose un",
+  "context": "Écossais, âge II, décembre 2026",
+  "steps": [],
+  "fr": "Un deuxième forum rend l'âge II écossais encore plus fragile, surtout sur Gorge contre les Anglais. Ne le prends qu'après avoir vu celui de l'adversaire.",
+  "en": "A second town center makes the Scottish Feudal even more fragile, especially on Gorge against the English. Only take it after seeing the opponent's.",
+  "tags": [
+   "écossais",
+   "deux forums",
+   "anglais",
+   "gorge"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "yiYXxUWT5zc",
+  "channel": "jeando-gaming",
+  "kind": "tip",
+  "title": "Pierre du destin quand la mine d'or ne tiendra pas",
+  "context": "Écossais contre Anglais, âge II, décembre 2026",
+  "steps": [],
+  "fr": "Si tu sais que tu ne repousseras pas l'attaque sur ton or, choisis la Pierre du destin. Son or passif, ajouté à celui des Kirkman, paie tes améliorations sans mineurs ; l'autre monument produit plus vite mais n'aide pas à payer.",
+  "en": "If you know you can't repel the attack on your gold, choose the Stone of Destiny. Its passive gold, plus what the Kirkmen bring, pays for upgrades without miners; the other landmark produces faster but doesn't help you pay.",
+  "tags": [
+   "écossais",
+   "pierre du destin",
+   "kirkman",
+   "or",
+   "monument",
+   "anglais"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "yiYXxUWT5zc",
+  "channel": "jeando-gaming",
+  "kind": "tip",
+  "title": "Ordre du Dragon à l'âge IV : cavalerie légère plutôt que mangonneaux",
+  "context": "Écossais contre Ordre du Dragon, âge IV, décembre 2026",
+  "steps": [],
+  "fr": "Contre une masse d'arbalétriers à l'âge IV, les mangonneaux ont mal servi : ces tireurs deviennent efficaces contre le siège. La cavalerie légère semble une meilleure réponse que de continuer en catérans seuls.",
+  "en": "Against massed crossbowmen in Imperial, mangonels worked poorly: those units become effective against siege. Light cavalry looks like a better answer than continuing with caterans alone.",
+  "tags": [
+   "écossais",
+   "ordre du dragon",
+   "arbalétrier",
+   "mangonneau",
+   "cavalerie légère",
+   "âge iv"
+  ],
+  "level": "mid",
+  "verif": "douteux"
+ },
+ {
+  "video": "yiYXxUWT5zc",
+  "channel": "jeando-gaming",
+  "kind": "tip",
+  "title": "Répartir les villageois sur plusieurs arbres",
+  "context": "Toutes civs, âge I, décembre 2026",
+  "steps": [],
+  "fr": "Équilibre tes bûcherons entre les arbres au lieu de les laisser tous sur le même. Sinon, ils se retrouvent inactifs en même temps quand il tombe.",
+  "en": "Balance your woodcutters across trees instead of leaving them all on the same one. Otherwise they all go idle together when it falls.",
+  "tags": [
+   "villageois",
+   "bois",
+   "macro"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "yiYXxUWT5zc",
+  "channel": "jeando-gaming",
+  "kind": "tip",
+  "title": "Raccourci de l'éclaireur : ne pas annuler un chantier",
+  "context": "Écossais, âge I-II, décembre 2026",
+  "steps": [],
+  "fr": "La touche S lance un éclaireur, mais elle arrête aussi une construction si un bâtiment en chantier est sélectionné. Vérifie ta sélection, ou retire le raccourci d'annulation.",
+  "en": "The S key queues a scout, but it also stops construction if an unfinished building is selected. Check your selection, or unbind the cancel shortcut.",
+  "tags": [
+   "raccourci",
+   "éclaireur",
+   "maison-tour",
+   "réglage"
+  ],
+  "level": "low",
+  "verif": "ok"
+ }
+]

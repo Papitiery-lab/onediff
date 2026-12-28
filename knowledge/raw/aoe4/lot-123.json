@@ -1,0 +1,965 @@
+[
+ {
+  "video": "Rw9VB55iH8g",
+  "channel": "jeando-tutos",
+  "kind": "build",
+  "title": "Écossais : attaque précoce de lanciers puis Caterans",
+  "context": "Écossais, 1 contre 1, âge I-II, décembre 2026",
+  "steps": [
+   "Départ : un villageois construit la caserne, trois au bois, deux à la nourriture, le bovin sur les baies ; lancer quatre villageois, ralliement à la nourriture",
+   "Éclaireur : prendre les moutons proches, puis aller voir où se trouve l'or adverse",
+   "Le constructeur de la caserne enchaîne une maison puis va aux moutons",
+   "Caserne finie : lancer deux lanciers, en forçant le dépôt de nourriture pour ne pas arrêter les villageois",
+   "Pour deux ou trois lanciers seulement : retirer un villageois du bois après deux dépôts, puis envoyer trois villageois de la nourriture bâtir le camp de mineurs et prendre l'or",
+   "Les deux restants au bois font une maison, puis passent à la nourriture pour accélérer l'âge II",
+   "Âge II avec l'abbaye d'Iona ; pendant le passage, quatre villageois à la nourriture et les autres au bois",
+   "Bâtir une maison-tour et un moulin sur les cerfs, remettre les villageois à la nourriture, ralliement du forum au bois",
+   "Poser la relique de l'abbaye dans la caserne et produire des Caterans, ou des hommes d'armes s'il y a des archers"
+  ],
+  "fr": "Une caserne dès le départ surprend un adversaire qui ne s'attend pas à une attaque à l'âge I. L'économie est plus faible qu'avec l'ouverture bovins, mais l'abbaye d'Iona permet d'enchaîner aussitôt avec une armée.",
+  "en": "An opening barracks catches opponents who don't expect Dark Age aggression. The economy is weaker than with the cattle opening, but Iona Abbey lets you follow up with an army right away.",
+  "tags": [
+   "écossais",
+   "lancier",
+   "cateran",
+   "abbaye d'iona",
+   "rush",
+   "build"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Rw9VB55iH8g",
+  "channel": "jeando-tutos",
+  "kind": "plan",
+  "title": "Écossais : prolonger la production de lanciers",
+  "context": "Écossais, variante agressive, âge I, décembre 2026",
+  "steps": [
+   "Garder les trois villageois au bois au lieu d'en retirer un",
+   "Remplir la nourriture jusqu'à une dizaine de villageois, puis ajouter un quatrième au bois",
+   "Repousser la prise de l'or tant que la production de lanciers continue",
+   "Viser un port à brûler sur une carte avec de l'eau, ou les villageois isolés sur terre"
+  ],
+  "fr": "Si le but est de brûler un port ou de garder la pression, la répartition change : plus de bois, pas d'or tout de suite. Deux ou trois lanciers suffisent pour un simple harcèlement.",
+  "en": "If the goal is to burn a dock or keep up the pressure, the split changes: more wood and no gold yet. Two or three spearmen are enough for simple harassment.",
+  "tags": [
+   "écossais",
+   "lancier",
+   "port",
+   "carte d'eau",
+   "rush"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Rw9VB55iH8g",
+  "channel": "jeando-tutos",
+  "kind": "tip",
+  "title": "Contre qui tenter les lanciers précoces avec les Écossais",
+  "context": "Écossais, choix du matchup, 1 contre 1, âge I, décembre 2026",
+  "steps": [],
+  "fr": "À éviter contre Anglais et Maison de Lancastre (villageois avec un arc), contre d'autres Écossais, et contre les civs qui attaquent elles-mêmes très tôt, comme Vikings ou Mongols. Delhi et Byzantins, lents au démarrage, sont de meilleures cibles. En équipe, le retard pris est trop risqué, sauf sur carte d'eau ou hybride.",
+  "en": "Avoid it against English and House of Lancaster (villagers with bows), other Scots, and civs that rush early themselves such as Vikings or Mongols. Delhi and Byzantines, slow to start, are better targets. In team games the delay is too risky, except on water or hybrid maps.",
+  "tags": [
+   "écossais",
+   "lancier",
+   "anglais",
+   "lancastre",
+   "delhi",
+   "byzantins",
+   "vikings",
+   "mongols",
+   "matchup"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Rw9VB55iH8g",
+  "channel": "jeando-tutos",
+  "kind": "plan",
+  "title": "Écossais : sortir d'une attaque qui ne passe pas",
+  "context": "Écossais, âge II, après une attaque précoce, décembre 2026",
+  "steps": [
+   "Reculer dès que l'adversaire a une armée suffisante, sans s'entêter",
+   "Lancer des bovins, protégés par la maison-tour",
+   "Reprendre du bois et de l'or, et ouvrir un autre groupe de cerfs avec huit villageois",
+   "Passer en défense et viser la fin de partie, point fort de la civ"
+  ],
+  "fr": "L'attaque sert à ralentir l'adversaire, pas forcément à le tuer. Si elle ne passe pas, installe tes bovins et ton économie au lieu de rester bloqué dans l'agression.",
+  "en": "The attack is there to slow the opponent, not necessarily to kill. If it fails, set up your cattle and economy instead of staying locked into aggression.",
+  "tags": [
+   "écossais",
+   "bovins",
+   "transition",
+   "défense",
+   "fin de partie"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Rw9VB55iH8g",
+  "channel": "jeando-tutos",
+  "kind": "reflex",
+  "title": "Des archers apparaissent : arrêter les Caterans",
+  "context": "Écossais, âge II, décembre 2026",
+  "steps": [],
+  "fr": "Quand l'adversaire sort des archers, passe aux hommes d'armes : mets trois ou quatre villageois de la nourriture sur l'or. Une écurie et des cavaliers complètent bien l'armée.",
+  "en": "When the opponent brings out archers, switch to men-at-arms: move three or four villagers from food to gold. A stable with horsemen complements the army well.",
+  "tags": [
+   "écossais",
+   "cateran",
+   "archer",
+   "homme d'armes",
+   "cavalier"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Rw9VB55iH8g",
+  "channel": "jeando-tutos",
+  "kind": "tip",
+  "title": "Relique d'Iona : caserne pour produire, bâtiment avancé pour soigner",
+  "context": "Écossais, âge II, abbaye d'Iona, décembre 2026",
+  "steps": [],
+  "fr": "Un bâtiment militaire qui contient la relique soigne les unités proches et produit très vite : un Cateran en 4 secondes, un homme d'armes en 9. Replie les blessés dessus après chaque combat. Un bâtiment posé au milieu de la carte peut aussi l'accueillir, mais la caserne reste le meilleur choix.",
+  "en": "A military building holding the relic heals nearby units and produces very fast: a Cateran in 4 seconds, a man-at-arms in 9. Pull the wounded back to it after each fight. A building in the middle of the map can hold it too, but the barracks remains the best choice.",
+  "tags": [
+   "écossais",
+   "relique",
+   "abbaye d'iona",
+   "soin",
+   "caserne",
+   "cateran",
+   "homme d'armes"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "Rw9VB55iH8g",
+  "channel": "jeando-tutos",
+  "kind": "tip",
+  "title": "Un groupe de contrôle pour les lanciers en harcèlement",
+  "context": "Écossais, âge I, décembre 2026",
+  "steps": [],
+  "fr": "Donne un raccourci à l'éclaireur, aux lanciers et au forum pour passer vite de l'un à l'autre. Tu évites ainsi de laisser tes lanciers mourir sous le forum adverse pendant que tu gères ta base.",
+  "en": "Bind the scout, the spearmen and the town center so you can switch between them quickly. This stops your spearmen from dying under the enemy town center while you manage your base.",
+  "tags": [
+   "groupe de contrôle",
+   "lancier",
+   "harcèlement",
+   "éclaireur"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "TCzoc5bPHo8",
+  "channel": "jeando-tutos",
+  "kind": "build",
+  "title": "Écossais : ouverture bovins simple puis masse de Caterans",
+  "context": "Écossais, tous formats, carte terrestre de préférence, âge I-II, décembre 2026",
+  "steps": [
+   "Départ : trois villageois au bois, trois à la maison-tour, le bovin sur les baies, ralliement du forum aux moutons",
+   "Les trois du bois déposent chacun 10 de bois, puis partent à la nourriture",
+   "Maison-tour finie : lancer un second éclaireur ou un bovin ; ses trois constructeurs font le camp de mineurs et prennent l'or",
+   "Produire villageois et bovins en continu, jusqu'à six bovins sur les baies",
+   "Âge II : abbaye d'Iona avec les trois villageois de l'or, tous ceux de la nourriture au bois (en laisser un à la nourriture par bovin manquant)",
+   "Bâtir la caserne dès que possible et un camp de bûcherons",
+   "À 225 de bois : huit villageois posent maison-tour et moulin sur les cerfs, les autres vont aux moutons, ralliement au bois",
+   "Mettre la relique de l'abbaye dans la caserne et produire des Caterans sans arrêt"
+  ],
+  "fr": "Cette version garde les villageois groupés, donc elle est plus facile à exécuter que les autres ouvertures écossaises. La relique dans la caserne sort un Cateran en 4 secondes, uniquement contre de la nourriture.",
+  "en": "This version keeps villagers grouped, so it is easier to execute than other Scots openings. The relic in the barracks trains a Cateran in 4 seconds, for food only.",
+  "tags": [
+   "écossais",
+   "bovins",
+   "cateran",
+   "maison-tour",
+   "abbaye d'iona",
+   "build"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "TCzoc5bPHo8",
+  "channel": "jeando-tutos",
+  "kind": "reflex",
+  "title": "Rush de lanciers en face : limiter les bovins aux baies couvertes",
+  "context": "Écossais, âge I, décembre 2026",
+  "steps": [],
+  "fr": "Si l'adversaire attaque avec des lanciers dès l'âge I, ne produis que les bovins placés sur des baies protégées par le forum. Rentre les villageois menacés et recule un bovin touché : il se soigne tout seul.",
+  "en": "If the opponent attacks with spearmen in the Dark Age, only train cattle for berries covered by the town center. Garrison threatened villagers and pull back a damaged cow: it heals on its own.",
+  "tags": [
+   "écossais",
+   "bovins",
+   "lancier",
+   "rush",
+   "défense"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "TCzoc5bPHo8",
+  "channel": "jeando-tutos",
+  "kind": "tip",
+  "title": "Second éclaireur ou bovin après la maison-tour",
+  "context": "Écossais, âge I, décembre 2026",
+  "steps": [],
+  "fr": "Prends le second éclaireur s'il faut surveiller un rush de lanciers ou si la carte a beaucoup de moutons dispersés. Il est aussi conseillé avant une attaque de Caterans : privé de moutons, l'adversaire sort plus tôt sur ses baies et ses cerfs. Sinon, commence par un bovin.",
+  "en": "Take the second scout if you need to watch for a spearman rush or if the map has many scattered sheep. It is also advised before a Cateran push: short on sheep, the opponent moves out to berries and deer sooner. Otherwise start with a cow.",
+  "tags": [
+   "écossais",
+   "éclaireur",
+   "moutons",
+   "bovins",
+   "cateran"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "TCzoc5bPHo8",
+  "channel": "jeando-tutos",
+  "kind": "plan",
+  "title": "Écossais : raids de Caterans sur plusieurs fronts",
+  "context": "Écossais, âge II, abbaye d'Iona, décembre 2026",
+  "steps": [
+   "Former des groupes d'environ cinq Caterans et frapper baies, or, pierre et bâtiments isolés à des endroits différents",
+   "Renvoyer les blessés se soigner près de la caserne qui contient la relique",
+   "Rester sur une seule caserne : la production est déjà trop rapide pour être continue",
+   "À la forge, prendre l'armure contre les flèches face aux archers, sinon attaque et armure de mêlée",
+   "Avec une quarantaine de Caterans, plonger brièvement sous le forum pour tuer des villageois, surtout pendant un passage d'âge"
+  ],
+  "fr": "Le but est d'empêcher l'adversaire de sortir chercher ses ressources. Perdre deux ou trois Caterans n'est pas grave, car ils ne coûtent que de la nourriture et reviennent vite.",
+  "en": "The goal is to stop the opponent from moving out for resources. Losing two or three Caterans is fine, since they only cost food and are replaced quickly.",
+  "tags": [
+   "écossais",
+   "cateran",
+   "raid",
+   "abbaye d'iona",
+   "forge"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "TCzoc5bPHo8",
+  "channel": "jeando-tutos",
+  "kind": "counter",
+  "title": "Caterans face à une masse d'archers",
+  "context": "Écossais contre une civ à archers, âge II, décembre 2026",
+  "steps": [
+   "Combattre souvent pour empêcher le nombre d'archers de monter",
+   "Contourner : les Caterans courent plus vite que les archers, donc attaquer à gauche puis à droite",
+   "Rechercher l'armure contre les flèches à la forge",
+   "Ajouter une écurie et des cavaliers, ou des hommes d'armes"
+  ],
+  "fr": "Une armée uniquement composée de Caterans devient un mauvais choix dès que les archers s'accumulent. Réduis leur nombre tôt et ajoute des cavaliers ou des hommes d'armes.",
+  "en": "An all-Cateran army becomes a poor choice once archers pile up. Trim their numbers early and add horsemen or men-at-arms.",
+  "tags": [
+   "écossais",
+   "cateran",
+   "archer",
+   "cavalier",
+   "homme d'armes",
+   "contre"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "TCzoc5bPHo8",
+  "channel": "jeando-tutos",
+  "kind": "reflex",
+  "title": "Cavalerie lourde en face : ajouter des lanciers aux Caterans",
+  "context": "Écossais, âge II-III, décembre 2026",
+  "steps": [],
+  "fr": "Les Caterans tiennent correctement contre la cavalerie lourde, mais ajoute des lanciers dès qu'elle apparaît. À l'âge III, les hommes d'armes deviennent aussi une bonne transition contre elle.",
+  "en": "Caterans hold up decently against heavy cavalry, but add spearmen as soon as it appears. In Castle Age, men-at-arms also become a good transition against it.",
+  "tags": [
+   "écossais",
+   "cateran",
+   "lancier",
+   "cavalerie lourde",
+   "homme d'armes"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "TCzoc5bPHo8",
+  "channel": "jeando-tutos",
+  "kind": "plan",
+  "title": "Écossais : installer l'économie derrière les Caterans",
+  "context": "Écossais, âge II, décembre 2026",
+  "steps": [
+   "Rechercher tout de suite les techniques de survie quand les villageois sont sur les cerfs",
+   "Pour la seconde maison-tour, préférer un endroit qui couvre à la fois des cerfs et des baies, même plus loin",
+   "Avec la forge, mettre deux villageois de plus à l'or pour les technologies militaires",
+   "Ajouter des bovins régulièrement malgré la production d'armée",
+   "Une fois tous les bovins placés, payer la technologie unique de nourriture (fermes et pâturages), puis les autres technologies économiques"
+  ],
+  "fr": "Sans bovins ajoutés au fil de l'attaque, l'économie ne décolle jamais. Avec tous les bovins en place et la technologie de nourriture, ils rapportent à eux seuls environ 480 de nourriture par minute.",
+  "en": "Without cattle added during the push, the economy never takes off. With all cattle placed and the food technology, they alone bring in about 480 food per minute.",
+  "tags": [
+   "écossais",
+   "bovins",
+   "maison-tour",
+   "économie",
+   "technologie"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "TCzoc5bPHo8",
+  "channel": "jeando-tutos",
+  "kind": "plan",
+  "title": "Écossais : passer à l'âge III et aux fermes",
+  "context": "Écossais, âge III, décembre 2026",
+  "steps": [
+   "Bâtir la tour de Skye près d'un autre groupe de baies, si possible avec de l'or à côté",
+   "Ajouter les quatre bovins supplémentaires qu'elle permet",
+   "Mettre des villageois à la pierre pour fortifier les maisons-tours et leur ajouter des emplacements d'armes",
+   "Rechercher l'amélioration qui permet d'abriter plus de bovins dans les maisons-tours",
+   "Placer les fermes près du forum, entourées de maisons-tours, avec un vivier de Kirkman au milieu",
+   "Sortir un monastère et prendre les reliques"
+  ],
+  "fr": "Le passage aux fermes est le moment le plus fragile de ce plan : il coûte très cher en bois alors que les baies sont occupées par les bovins. Prépare-le avec des tours et un vivier.",
+  "en": "The farm transition is the weakest moment of this plan: it costs a lot of wood while the berries are taken by cattle. Prepare it with towers and a fish pond.",
+  "tags": [
+   "écossais",
+   "tour de skye",
+   "fermes",
+   "maison-tour",
+   "kirkman",
+   "âge iii"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "llk5dBbWKqM",
+  "channel": "beastyqt",
+  "kind": "tip",
+  "title": "Jouer défensif en raidant, puis contre-attaquer",
+  "context": "Écossais, plan général, décembre 2026",
+  "steps": [],
+  "fr": "Jouer en défense ne veut pas dire rester enfermé dans sa base. Garde une position sûre, envoie des raids, et contre-attaque quand tu as gagné quelques bons échanges.",
+  "en": "Playing defensively does not mean sitting in your base. Hold a safe position, keep raiding, and counterattack once you have won a few good picks.",
+  "tags": [
+   "écossais",
+   "raid",
+   "défense",
+   "contre-attaque"
+  ],
+  "level": "mid",
+  "verif": "douteux"
+ },
+ {
+  "video": "ecSrOaFvnNM",
+  "channel": "beastyqt",
+  "kind": "tip",
+  "title": "Après une ouverture qui a fait des dégâts, revenir à l'économie",
+  "context": "Byzantins contre Écossais, décembre 2026",
+  "steps": [],
+  "fr": "Quand un premier rassemblement a déjà fait mal, n'en relance pas un second de cavalerie en espérant finir. Joue normalement et laisse ton avance grandir : un deuxième assaut raté peut rendre la partie à l'adversaire.",
+  "en": "When a first muster has already done damage, don't throw a second cavalry one hoping to end the game. Play normally and let your lead grow: a failed second assault can hand the game back.",
+  "tags": [
+   "byzantins",
+   "écossais",
+   "rassemblement",
+   "cavalerie",
+   "avance"
+  ],
+  "level": "mid",
+  "verif": "douteux"
+ },
+ {
+  "video": "IKv1CtcK8H4",
+  "channel": "jeando-gaming",
+  "kind": "tip",
+  "title": "Pierre du destin : à éviter pour se battre à l'âge II",
+  "context": "Écossais contre Ordre du Dragon, âge II, décembre 2026",
+  "steps": [],
+  "fr": "L'abbaye d'Iona est le meilleur choix dans la plupart des parties. La Pierre du destin sert surtout à un âge III rapide ou à un second forum. Contre un adversaire qui attaque dès l'âge II avec hommes d'armes et bélier, elle laisse trop longtemps sans armée.",
+  "en": "Iona Abbey is the best pick in most games. The Stone of Destiny mainly suits a fast Castle or a second town center. Against an opponent attacking in Feudal with men-at-arms and a ram, it leaves you without an army for too long.",
+  "tags": [
+   "écossais",
+   "abbaye d'iona",
+   "pierre du destin",
+   "ordre du dragon",
+   "homme d'armes",
+   "bélier"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "IKv1CtcK8H4",
+  "channel": "jeando-gaming",
+  "kind": "tip",
+  "title": "Tour de Skye : le choix d'âge III presque systématique",
+  "context": "Écossais, âge III, décembre 2026",
+  "steps": [],
+  "fr": "Elle protège une zone d'or ou un groupe de baies, augmente la limite de bovins et donne 15 % de dégâts à l'infanterie camouflée. La porte de Snowdoun, qui produit de l'infanterie gratuite, ne se justifie que pour une attaque décisive.",
+  "en": "It protects a gold area or a berry patch, raises the cattle cap and gives camouflaged infantry 15% more damage. Snowdoun Gate, which produces free infantry, is only worth it for a decisive attack.",
+  "tags": [
+   "écossais",
+   "tour de skye",
+   "porte de snowdoun",
+   "bovins",
+   "infanterie"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "IKv1CtcK8H4",
+  "channel": "jeando-gaming",
+  "kind": "tip",
+  "title": "Haches de Lochaber : à prendre dès les premiers hommes d'armes",
+  "context": "Écossais, âge III, décembre 2026",
+  "steps": [],
+  "fr": "Pour 350 ressources, les hommes d'armes gagnent 3 dégâts et 4 de plus contre la cavalerie. Ce n'est pas un contre complet : mélange-les avec des lanciers et des Galloglass. L'amélioration de vitesse d'attaque des Caterans (25 %) est elle aussi très rentable.",
+  "en": "For 350 resources, men-at-arms gain 3 damage and 4 more against cavalry. It is not a full counter: mix in spearmen and Galloglass. The Cateran attack speed upgrade (25%) is also great value.",
+  "tags": [
+   "écossais",
+   "homme d'armes",
+   "hache de lochaber",
+   "galloglass",
+   "cateran",
+   "lancier"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "IKv1CtcK8H4",
+  "channel": "jeando-gaming",
+  "kind": "tip",
+  "title": "Technologies du hall de rassemblement : attendre la réduction",
+  "context": "Écossais, âges III-IV, décembre 2026",
+  "steps": [],
+  "fr": "Chaque monument Highlands ou Lowlands réduit le prix des technologies de sa région. Celle qui fait apparaître un Kirkman et booste la récolte passe de 1500 à 750 d'or avec un monument Lowlands. Les traditions claniques (15 % de dégâts de mêlée) passent de 1200 à 600 avec un monument Highlands. Ne les paie pas plein tarif.",
+  "en": "Each Highland or Lowland landmark cuts the cost of its region's technologies. The one that spawns a Kirkman and boosts gathering drops from 1500 to 750 gold with one Lowland landmark. Clan traditions (15% melee damage) drop from 1200 to 600 with one Highland landmark. Don't pay full price.",
+  "tags": [
+   "écossais",
+   "hall de rassemblement",
+   "kirkman",
+   "technologie",
+   "traditions claniques"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "IKv1CtcK8H4",
+  "channel": "jeando-gaming",
+  "kind": "tip",
+  "title": "Escopettiers écossais : la vitesse d'attaque vaut le plein tarif",
+  "context": "Écossais, âge IV, décembre 2026",
+  "steps": [],
+  "fr": "La technologie qui accélère de 20 % l'attaque des unités à poudre, engins compris, coûte 2400 de nourriture sans réduction. En fin de partie, la nourriture des Écossais déborde : achète-la dès que tu joues des escopettiers.",
+  "en": "The technology that speeds up gunpowder attacks by 20%, siege included, costs 2400 food without any discount. Scots overflow with food late in the game: buy it as soon as you field handcannoneers.",
+  "tags": [
+   "écossais",
+   "escopettier",
+   "poudre",
+   "technologie",
+   "âge iv"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "IKv1CtcK8H4",
+  "channel": "jeando-gaming",
+  "kind": "tip",
+  "title": "Production d'infanterie accélérée : seulement avec trois bâtiments",
+  "context": "Écossais, âges II-IV, décembre 2026",
+  "steps": [],
+  "fr": "La technologie de forge qui accélère de 50 % la production d'infanterie coûte 350 ressources, plus que deux bâtiments militaires. Attends d'avoir au moins trois casernes ou archeries. Avec l'abbaye d'Iona, qui produit déjà très vite, garde-la pour la fin de partie.",
+  "en": "The blacksmith technology that speeds up infantry production by 50% costs 350 resources, more than two military buildings. Wait until you have at least three barracks or archery ranges. With Iona Abbey, which already produces fast, save it for the late game.",
+  "tags": [
+   "écossais",
+   "infanterie",
+   "caserne",
+   "archerie",
+   "forge",
+   "abbaye d'iona"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "IKv1CtcK8H4",
+  "channel": "jeando-gaming",
+  "kind": "tip",
+  "title": "Rentrer les bovins avant l'arrivée du raid",
+  "context": "Écossais, âges II-IV, décembre 2026",
+  "steps": [],
+  "fr": "Les bovins trouvent mal leur chemin vers la maison-tour. Quand le raid les frappe déjà, c'est trop tard. Garde de la vision autour d'eux, rentre-les par avance, mure les accès et prends l'amélioration qui ajoute trois places dans les maisons-tours.",
+  "en": "Cattle path poorly into the tower house. Once the raid is already hitting them, it is too late. Keep vision around them, garrison them ahead of time, wall the entrances and get the upgrade adding three slots to tower houses.",
+  "tags": [
+   "écossais",
+   "bovins",
+   "maison-tour",
+   "murs",
+   "raid",
+   "vision"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "IKv1CtcK8H4",
+  "channel": "jeando-gaming",
+  "kind": "tip",
+  "title": "Des maisons-tours plutôt que des maisons",
+  "context": "Écossais, toute la partie, décembre 2026",
+  "steps": [],
+  "fr": "La maison-tour coûte peu, donne de la population et défend tes ressources : fais le moins de maisons possible. Dès l'âge III, mets quelques villageois à la pierre pour les fortifier. Attention, perdre une tour fait aussi perdre sa population.",
+  "en": "The tower house is cheap, gives population and defends your resources: build as few houses as possible. From Castle Age, put a few villagers on stone to fortify them. Beware, losing a tower also loses its population.",
+  "tags": [
+   "écossais",
+   "maison-tour",
+   "population",
+   "pierre",
+   "défense"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "IKv1CtcK8H4",
+  "channel": "jeando-gaming",
+  "kind": "tip",
+  "title": "Utiliser tous les pouvoirs du Kirkman",
+  "context": "Écossais, âges II-IV, décembre 2026",
+  "steps": [],
+  "fr": "Le Kirkman prend les reliques et les lieux sacrés, soigne l'armée, et son vivier accélère les villageois proches. Place le vivier au milieu de tes fermes ou près de l'or. Prévois son emplacement avant de poser les fermes.",
+  "en": "The Kirkman takes relics and sacred sites, heals the army, and his fish pond speeds up nearby villagers. Put the pond in the middle of your farms or near gold. Plan its spot before placing the farms.",
+  "tags": [
+   "écossais",
+   "kirkman",
+   "vivier",
+   "relique",
+   "fermes"
+  ],
+  "level": "low",
+  "verif": "corrige"
+ },
+ {
+  "video": "IKv1CtcK8H4",
+  "channel": "jeando-gaming",
+  "kind": "tip",
+  "title": "Se battre dans les forêts denses",
+  "context": "Écossais, âges II-IV, décembre 2026",
+  "steps": [],
+  "fr": "Fais passer ton infanterie par les forêts denses avant le combat pour activer ton bonus, renforcé par la tour de Skye. La capacité de camouflage des maisons-tours permet de l'obtenir ailleurs : pose des tours sur les positions importantes.",
+  "en": "Route your infantry through dense forests before fighting to trigger your bonus, strengthened by the Tower of Skye. The tower houses' camouflage ability provides it elsewhere: place towers on key positions.",
+  "tags": [
+   "écossais",
+   "infanterie",
+   "forêt",
+   "maison-tour",
+   "tour de skye"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "IKv1CtcK8H4",
+  "channel": "jeando-gaming",
+  "kind": "tip",
+  "title": "Rassemblements : tout de suite ou en réserve",
+  "context": "Écossais, âges II-IV, décembre 2026",
+  "steps": [],
+  "fr": "Deux usages sont valables : dépenser tôt un rassemblement pour créer une attaque surprise, ou le garder pour profiter d'une réduction plus forte. Choisis selon la situation. La version la plus simple consiste à poser le hall près de la base adverse dès l'âge II et à l'utiliser aussitôt.",
+  "en": "Both uses are valid: spend a muster early for a surprise timing, or save it for a bigger discount. Decide based on the situation. The simplest version is to place the hall near the enemy base right at Feudal and use it immediately.",
+  "tags": [
+   "écossais",
+   "hall de rassemblement",
+   "rassemblement",
+   "attaque"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "IKv1CtcK8H4",
+  "channel": "jeando-gaming",
+  "kind": "reflex",
+  "title": "L'adversaire est sur l'or : pas de rush de lanciers",
+  "context": "Général, âge I, décembre 2026",
+  "steps": [],
+  "fr": "Envoie l'éclaireur voir la mine d'or adverse au début. Si des villageois y travaillent, il prépare l'âge II et ne peut pas t'attaquer en même temps avec des lanciers. Tu peux alors placer tous tes bovins ou jouer ton ouverture normale.",
+  "en": "Send your scout to check the enemy gold mine early. If villagers are there, they are heading to Feudal and cannot spearman rush at the same time. You can then place all your cattle or play your normal opening.",
+  "tags": [
+   "éclaireur",
+   "or",
+   "lancier",
+   "rush",
+   "lecture"
+  ],
+  "level": "low",
+  "verif": "ok"
+ },
+ {
+  "video": "IKv1CtcK8H4",
+  "channel": "jeando-gaming",
+  "kind": "tip",
+  "title": "Second éclaireur : seulement si la carte a des moutons",
+  "context": "Écossais, âge I, décembre 2026",
+  "steps": [],
+  "fr": "Le second éclaireur rapporte sur les cartes où les moutons sont nombreux, comme Roi de la colline. Quand il n'en reste presque plus, c'est une dépense perdue. Tu peux aussi camoufler l'éclaireur écossais pour observer sans te faire chasser.",
+  "en": "A second scout pays off on maps with plenty of sheep, such as King of the Hill. When hardly any are left, it is wasted money. You can also camouflage the Scots scout to watch without being chased off.",
+  "tags": [
+   "écossais",
+   "éclaireur",
+   "moutons",
+   "roi de la colline",
+   "camouflage"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "IKv1CtcK8H4",
+  "channel": "jeando-gaming",
+  "kind": "counter",
+  "title": "Caterans contre un second forum templier",
+  "context": "Écossais contre Templiers, âges II-III, Gorge, décembre 2026",
+  "steps": [
+   "Prendre l'abbaye d'Iona et sortir des Caterans dès que le second forum est repéré",
+   "Attaquer le bois et les villageois isolés, puis se replier pour se soigner",
+   "Rechercher l'armure contre les flèches et continuer à ajouter des bovins",
+   "Face à une masse d'archers, passer aux hommes d'armes et garder les Caterans pour les raids sur les côtés",
+   "Prendre la tour de Skye, les reliques et la pierre pour des postes avancés",
+   "Brûler les fermes pendant que son armée est ailleurs"
+  ],
+  "fr": "Un second forum ne rapporte pas si les villageois meurent sans arrêt : 55 ont été tués dans cette partie, et l'économie écossaise à un forum est restée devant.",
+  "en": "A second town center doesn't pay off if villagers keep dying: 55 were killed in this game, and the one town center Scots economy stayed ahead.",
+  "tags": [
+   "écossais",
+   "templiers",
+   "cateran",
+   "deux forums",
+   "raid",
+   "homme d'armes"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "IKv1CtcK8H4",
+  "channel": "jeando-gaming",
+  "kind": "counter",
+  "title": "Tenir l'attaque précoce des Jin : mur et archers",
+  "context": "Écossais contre Dynastie Jin, âge II, Gorge, décembre 2026",
+  "steps": [
+   "Murer tôt l'accès aux baies et aux bovins",
+   "Ouvrir avec une archerie puis ajouter des lanciers, car les Jin arrivent avec des archers montés et de la cavalerie lourde",
+   "Prendre l'abbaye d'Iona pour soigner et éviter de perdre les archers",
+   "Rechercher l'armure contre les flèches puis l'attaque à distance",
+   "Payer ensuite les technologies économiques et étendre les murs contre les raids",
+   "À l'âge III, ajouter des hommes d'armes, prendre les reliques et attaquer ses nouveaux forums"
+  ],
+  "fr": "Sans mur, les bovins n'ont pas le temps de se rembourser et la partie est vite perdue, surtout si les baies sont loin de l'or. Une ouverture lanciers seuls ne suffit pas face aux archers montés.",
+  "en": "Without a wall, cattle don't have time to pay off and the game is quickly lost, especially if berries are far from gold. A spearman-only opening is not enough against horse archers.",
+  "tags": [
+   "écossais",
+   "dynastie jin",
+   "murs",
+   "archer",
+   "lancier",
+   "archer monté",
+   "bovins"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "IKv1CtcK8H4",
+  "channel": "jeando-gaming",
+  "kind": "reflex",
+  "title": "Les Jin paraissent passifs : vérifier le second forum",
+  "context": "Écossais contre Dynastie Jin, âges II-III, décembre 2026",
+  "steps": [],
+  "fr": "Repasse l'éclaireur dans la base jin après l'âge II. Un second forum, posé vers 9:20 dans cette partie, a financé vers 20 minutes une masse de siège que l'infanterie écossaise n'a pas pu battre. Si tu le vois, la piste est de monter à l'âge III et de poser le tien, sans garantie que cela suffise.",
+  "en": "Send your scout back through the Jin base after Feudal. A second town center, placed around 9:20 in this game, funded a siege mass around 20 minutes that Scots infantry could not beat. If you see it, the idea is to go Castle and add your own, with no guarantee that it is enough.",
+  "tags": [
+   "écossais",
+   "dynastie jin",
+   "deux forums",
+   "éclaireur",
+   "siège"
+  ],
+  "level": "high",
+  "verif": "corrige"
+ },
+ {
+  "video": "IKv1CtcK8H4",
+  "channel": "jeando-gaming",
+  "kind": "tip",
+  "title": "Espringales jin : cavalerie et tirs à distance",
+  "context": "Contre Dynastie Jin, âge III, décembre 2026",
+  "steps": [],
+  "fr": "Les espringales, accompagnées de nids d'abeilles, déciment l'infanterie, mais les espringales craignent les tirs à distance et la cavalerie. Le problème vient des hommes d'armes et de la cavalerie lourde placés devant : n'envoie pas une masse d'infanterie de face dans cette armée.",
+  "en": "Springalds backed by nest of bees shred infantry, but springalds are vulnerable to ranged fire and cavalry. The trouble comes from the men-at-arms and heavy cavalry screening them: don't send massed infantry head-on into that army.",
+  "tags": [
+   "dynastie jin",
+   "espringale",
+   "nid d'abeilles",
+   "cavalerie",
+   "infanterie"
+  ],
+  "level": "high",
+  "verif": "corrige"
+ },
+ {
+  "video": "IKv1CtcK8H4",
+  "channel": "jeando-gaming",
+  "kind": "plan",
+  "title": "Écossais : deux forums contre Tughlaq",
+  "context": "Écossais contre Tughlaq, âges II-IV, décembre 2026",
+  "steps": [
+   "Prendre de la pierre et poser un second forum, car Tughlaq joue très défensif",
+   "Pour ce plan, préférer la Pierre du destin à l'abbaye d'Iona",
+   "Placer quelques Caterans sur les ressources hors de sa base pour l'empêcher de sortir",
+   "Monter à l'âge III avec la tour de Skye, finir les bovins et prendre les reliques",
+   "Ajouter des hommes d'armes contre les archers et prévoir des arbalétriers contre les éléphants lourds",
+   "Passer aux fermes autour d'un vivier et finir avec des trébuchets"
+  ],
+  "fr": "Tughlaq reste souvent dans sa base et laisse la carte libre : les Écossais peuvent bâtir une plus grosse économie et n'ont pas à craindre la fin de partie. Surveille quand même le centre, car un fort posé là a battu ce même plan dans une autre partie.",
+  "en": "Tughlaq often stays in base and leaves the map open: Scots can build a bigger economy and need not fear the late game. Still watch the middle, as a fort placed there beat this same plan in another game.",
+  "tags": [
+   "écossais",
+   "tughlaq",
+   "deux forums",
+   "éléphant",
+   "arbalétrier",
+   "trébuchet"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "IKv1CtcK8H4",
+  "channel": "jeando-gaming",
+  "kind": "reflex",
+  "title": "Tughlaq quitte l'or pour la pierre : un fort arrive",
+  "context": "Contre Tughlaq, âges I-II, décembre 2026",
+  "steps": [],
+  "fr": "Des villageois sur la pierre et plus personne sur l'or annoncent un fort, parfois posé au centre ou près de ta base. Cherche-le tôt avec l'éclaireur et prévois des trébuchets à l'âge III pour le détruire. Quelques Caterans envoyés en raid n'ont pas suffi à stopper ce plan.",
+  "en": "Villagers on stone and nobody left on gold signal a fort, sometimes placed in the middle or near your base. Look for it early with your scout and plan trebuchets in Castle Age to destroy it. A few raiding Caterans were not enough to stop this plan.",
+  "tags": [
+   "tughlaq",
+   "fort",
+   "pierre",
+   "éclaireur",
+   "trébuchet",
+   "éléphant"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "IKv1CtcK8H4",
+  "channel": "jeando-gaming",
+  "kind": "counter",
+  "title": "Écossais contre Ottomans : raids puis hommes d'armes",
+  "context": "Écossais contre Ottomans, âges I-III, décembre 2026",
+  "steps": [
+   "À l'âge I, ne placer que les cinq bovins couverts par le forum, car des lanciers vont venir harceler",
+   "Prendre l'abbaye d'Iona, la caserne et des bovins, et sécuriser cerfs et baies avec une maison-tour",
+   "Tourner autour de sa base avec des Caterans pour bloquer sa sortie",
+   "S'il se mure avec sipahis et archers, arrêter d'attaquer et monter à l'âge III avec la tour de Skye",
+   "Améliorer les Caterans et l'armure contre les flèches, puis sauter sur les archers séparés des sipahis",
+   "Finir avec une masse d'hommes d'armes équipés des haches de Lochaber, un hall de rassemblement et une caserne avancés"
+  ],
+  "fr": "Les Caterans empêchent les Ottomans de monter vite. Les hommes d'armes prennent ensuite le relais, car leur bonus contre la cavalerie gère les sipahis.",
+  "en": "Caterans stop the Ottomans from aging up fast. Men-at-arms then take over, since their bonus against cavalry handles sipahis.",
+  "tags": [
+   "écossais",
+   "ottomans",
+   "cateran",
+   "homme d'armes",
+   "sipahi",
+   "archer",
+   "bovins"
+  ],
+  "level": "high",
+  "verif": "corrige"
+ },
+ {
+  "video": "IKv1CtcK8H4",
+  "channel": "jeando-gaming",
+  "kind": "counter",
+  "title": "Ottomans : survivre à la pression écossaise",
+  "context": "Ottomans contre Écossais, âges II-III, décembre 2026",
+  "steps": [
+   "Se murer et sortir des sipahis avec des archers pour freiner les Caterans",
+   "Ne pas tenter un âge III direct sans armée",
+   "Garder les archers collés aux sipahis",
+   "Réserver un point de conseil impérial pour l'amélioration qui ajoute des tirs d'arbalète au forum"
+  ],
+  "fr": "L'erreur coûteuse a été de séparer les archers des sipahis : les Caterans les ont tous tués. Le forum fortifié par le conseil impérial aurait rendu la plongée finale bien plus risquée.",
+  "en": "The costly mistake was splitting the archers from the sipahi: Caterans killed them all. The town center fortified through the Imperial Council would have made the final dive far riskier.",
+  "tags": [
+   "ottomans",
+   "écossais",
+   "sipahi",
+   "archer",
+   "cateran",
+   "conseil impérial",
+   "forum"
+  ],
+  "level": "high",
+  "verif": "ok"
+ },
+ {
+  "video": "IKv1CtcK8H4",
+  "channel": "jeando-gaming",
+  "kind": "tip",
+  "title": "Écossais sur carte d'eau : ne pas abandonner l'eau",
+  "context": "Écossais contre Saint-Empire, carte d'eau, âges II-III, décembre 2026",
+  "steps": [],
+  "fr": "La civ s'y prête mal : le bois part dans les bateaux et il en manque pour les bovins et les maisons-tours. Une attaque terrestre de Caterans et d'hommes d'armes a tué beaucoup de villageois, mais l'eau laissée au Saint-Empire lui a permis de tout reconstruire.",
+  "en": "The civ is a poor fit: wood goes into ships, leaving too little for cattle and tower houses. A land push with Caterans and men-at-arms killed many villagers, but the water left to the Holy Roman Empire let it rebuild everything.",
+  "tags": [
+   "écossais",
+   "saint-empire",
+   "carte d'eau",
+   "cateran",
+   "homme d'armes",
+   "pêche"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "IKv1CtcK8H4",
+  "channel": "jeando-gaming",
+  "kind": "counter",
+  "title": "Delhi contre des hommes d'armes écossais à l'âge II",
+  "context": "Delhi contre Écossais, âge II, décembre 2026",
+  "steps": [
+   "Produire des ghazis contre les hommes d'armes",
+   "Placer des érudits derrière pour les soigner"
+  ],
+  "fr": "Les ghazis gèrent bien une armée écossaise composée seulement d'hommes d'armes, à condition d'être soignés par des érudits.",
+  "en": "Ghazi raiders handle an all men-at-arms Scots army well, provided scholars heal them from behind.",
+  "tags": [
+   "delhi",
+   "écossais",
+   "ghazi",
+   "érudit",
+   "homme d'armes",
+   "contre"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "IKv1CtcK8H4",
+  "channel": "jeando-gaming",
+  "kind": "counter",
+  "title": "Templiers contre Saint-Empire : viser la fin de partie",
+  "context": "Templiers contre Saint-Empire, âges II-III, décembre 2026",
+  "steps": [
+   "Envisager un second forum",
+   "Tenir son attaque d'hommes d'armes",
+   "Prendre des arbalétriers à l'âge III",
+   "Lui disputer les reliques"
+  ],
+  "fr": "Joue pour la fin de partie et limite le nombre de reliques du Saint-Empire. Le moment dangereux est l'arrivée de ses hommes d'armes.",
+  "en": "Play for the late game and limit how many relics the Holy Roman Empire collects. The dangerous moment is when its men-at-arms arrive.",
+  "tags": [
+   "templiers",
+   "saint-empire",
+   "relique",
+   "arbalétrier",
+   "homme d'armes",
+   "deux forums"
+  ],
+  "level": "mid",
+  "verif": "ok"
+ },
+ {
+  "video": "IKv1CtcK8H4",
+  "channel": "jeando-gaming",
+  "kind": "counter",
+  "title": "Contre les Vikings : hommes d'armes et attaque à l'âge II",
+  "context": "Contre Vikings, âge II, décembre 2026",
+  "steps": [
+   "Choisir une civ qui frappe fort à l'âge II, comme le Saint-Empire, ou les Japonais avec Yumi et samouraïs",
+   "Attaquer vite : le moment de l'attaque compte plus que la composition",
+   "Éviter la cavalerie lourde : les lanciers vikings courent très vite et résistent bien",
+   "Mettre des hommes d'armes devant pour encaisser, avec des archers derrière"
+  ],
+  "fr": "Les Vikings jouent facilement à deux forums, donc c'est la vitesse de ton attaque qui compte. Les Français y perdent leur atout, car leur cavalerie ne peut pas fuir les lanciers.",
+  "en": "Vikings easily run two town centers, so the speed of your attack is what matters. The French lose their edge there, since their cavalry can't outrun the spearmen.",
+  "tags": [
+   "vikings",
+   "saint-empire",
+   "japonais",
+   "français",
+   "homme d'armes",
+   "lancier",
+   "cavalerie lourde"
+  ],
+  "level": "mid",
+  "verif": "corrige"
+ },
+ {
+  "video": "IKv1CtcK8H4",
+  "channel": "jeando-gaming",
+  "kind": "counter",
+  "title": "Templiers contre Vikings : s'enfermer derrière un fort",
+  "context": "Templiers contre Vikings, âges II-III, décembre 2026",
+  "steps": [
+   "Poser un second forum et le protéger avec une forteresse",
+   "Profiter de l'absence de bélier viking à l'âge II",
+   "Limiter les pèlerinages, trop exposés",
+   "À l'âge III, prendre des arbalétriers génois"
+  ],
+  "fr": "Piste non testée pour ce matchup difficile : rester défensif, car les Vikings ont du mal à tuer une forteresse avant l'âge III.",
+  "en": "Untested idea for this hard matchup: stay defensive, since Vikings struggle to kill a fortress before Castle Age.",
+  "tags": [
+   "templiers",
+   "vikings",
+   "forteresse",
+   "deux forums",
+   "arbalétrier génois"
+  ],
+  "level": "mid",
+  "verif": "douteux"
+ },
+ {
+  "video": "IKv1CtcK8H4",
+  "channel": "jeando-gaming",
+  "kind": "tip",
+  "title": "Groupes de contrôle par position, puis Tab",
+  "context": "Général, décembre 2026",
+  "steps": [],
+  "fr": "Une méthode simple consiste à faire un groupe par zone, par exemple un à gauche et un à droite. En combat, sélectionne toute l'armée puis appuie sur Tab pour passer d'un type d'unité à l'autre. Un groupe par type est plus précis, mais plus dur à tenir.",
+  "en": "A simple method is one group per area, for example one on the left and one on the right. In a fight, select the whole army and press Tab to cycle through unit types. One group per type is more precise but harder to manage.",
+  "tags": [
+   "groupe de contrôle",
+   "raccourci",
+   "armée"
+  ],
+  "level": "low",
+  "verif": "ok"
+ }
+]
