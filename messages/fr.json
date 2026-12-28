@@ -4567,6 +4567,7 @@
     "slot_offHand": "Main gauche",
     "slot_tabard": "Tabard",
     "itemLevel": "niveau d'objet",
+    "itemLevelN": "niveau d'objet {n}",
     "itemRequires": "Niveau requis {n}",
     "seeWowhead": "Voir aussi sur Wowhead",
     "equipmentTitle": "Équipement",

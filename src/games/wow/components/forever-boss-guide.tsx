@@ -6,6 +6,7 @@ import { FOREVER_RAIDS, type BossSheet } from "@/games/wow/wiki-content/forever-
 import { OPEN } from "@/core/site/features";
 import { getClassicBossImage } from "@/games/wow/blizzard";
 import { getForeverZones, type ForeverZone } from "@/games/wow/forever-logs";
+import { intlLocale } from "@/i18n/format";
 
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 
@@ -147,7 +148,7 @@ function BossCard({ b, lang, parses, t }: { b: BossSheet; lang: "fr" | "en"; par
       </dl>
       {b.hotfix && <p className="text-xs text-muted-foreground">{t("hotfix", { text: b.hotfix[lang] })}</p>}
       <p className="text-xs text-muted-foreground">
-        {t("source", { date: b.checked })}{" "}
+        {t("source", { date: new Date(b.checked).toLocaleDateString(intlLocale(lang), { timeZone: "UTC" }) })}{" "}
         <a href={b.wiki} target="_blank" rel="noopener noreferrer" className="font-medium text-brand-text hover:underline">
           {t("openWiki")} ↗
         </a>

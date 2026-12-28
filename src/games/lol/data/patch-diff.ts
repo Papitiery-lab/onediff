@@ -1,3 +1,5 @@
+import { FRENCH_LABELS, frenchDetail } from "./patch-labels-fr";
+
 // What changed for each champion between two patches, from the game files
 // that Community Dragon publishes for every patch (raw.communitydragon.org).
 // Pure functions here; fetching and caching live in patch.ts.
@@ -113,13 +115,19 @@ const SUFFIXES: [RegExp, [string, string]][] = [
 
 export function labelFor(name: string, lang: "fr" | "en" = "fr"): string {
   const i = lang === "en" ? 1 : 0;
-  if (name.startsWith("ratio:")) return `Ratio, ${labelFor(name.slice(6), lang).toLowerCase()}`;
+  if (name.startsWith("ratio:")) {
+    const of = labelFor(name.slice(6), lang);
+    // "Ratio, dégâts", but "Ratio, PV de Tibbers".
+    return `Ratio, ${/^PV\b/.test(of) ? of : of.charAt(0).toLowerCase() + of.slice(1)}`;
+  }
   if (LABELS[name]) return LABELS[name][i];
+  if (lang === "fr" && FRENCH_LABELS[name]) return FRENCH_LABELS[name];
   for (const [re, words] of SUFFIXES) {
     const m = name.match(re);
     if (!m) continue;
     const rest = name.slice(0, m.index);
-    return rest ? `${words[i]} (${humanize(rest).toLowerCase()})` : words[i];
+    const detail = humanize(rest).toLowerCase();
+    return rest ? `${words[i]} (${lang === "fr" ? frenchDetail(detail) : detail})` : words[i];
   }
   return humanize(name);
 }
@@ -171,10 +179,27 @@ export function diffChampion(before: SpellValues, after: SpellValues, ranks: (sp
 
 /** Which ability a bin spell belongs to: the longest Data Dragon spell id that starts it, or the passive. */
 export function slotOf(spellKey: string, spellIds: { id: string; slot: string }[]): string | undefined {
-  if (/passive/i.test(spellKey)) return "P";
+  // "SmolderP" is a passive too, and Darius's bleed carries its own name in the game files.
+  if (/passive|^DariusHemo/i.test(spellKey) || /[a-z]P$/.test(spellKey)) return "P";
+  if (/^LeeSinW(One|Two)$/.test(spellKey)) return "W";
   const lower = spellKey.toLowerCase();
   const match = spellIds
     .filter((s) => lower.startsWith(s.id.toLowerCase()))
     .sort((a, b) => b.id.length - a.id.length)[0];
   return match?.slot;
+}
+
+// Second forms whose spells are not in Data Dragon: the game files only give a code name.
+const FORM_SPELLS: [RegExp, [string, string]][] = [
+  [/^EliseSpider([QWER])/, ["forme d'araignée", "spider form"]],
+  [/^GnarBig([QWER])/, ["Méga Gnar", "Mega Gnar"]],
+];
+
+/** What to show for a spell that has no Data Dragon name: "EliseSpiderW" → "W (forme d'araignée)". */
+export function spellNameFor(spellKey: string, lang: "fr" | "en" = "fr"): string {
+  for (const [re, form] of FORM_SPELLS) {
+    const m = spellKey.match(re);
+    if (m) return `${m[1]} (${form[lang === "en" ? 1 : 0]})`;
+  }
+  return spellKey;
 }

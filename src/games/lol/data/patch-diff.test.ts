@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { diffChampion, flattenBin, formatRanks, humanize, labelFor, slotOf } from "./patch-diff";
+import { diffChampion, flattenBin, formatRanks, humanize, labelFor, slotOf, spellNameFor } from "./patch-diff";
 
 const bin = (q: number[], cd: number[], ratio: number, cherry = 1) => ({
   "Characters/Syndra/Spells/SyndraQAbility/SyndraQ": {
@@ -41,10 +41,21 @@ describe("changements de patch", () => {
     expect(formatRanks([0, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8], 5, true)).toBe("80 %");
     expect(formatRanks([0, 100, 200, 300, 0], 3)).toBe("100/200/300");
     expect(humanize("TibbersAttackDamage")).toBe("Tibbers attack damage");
-    expect(labelFor("TibbersAttackDamage")).toBe("Dégâts (tibbers attack)");
-    expect(labelFor("BaseDamageInitial")).toBe("Base damage initial");
+    expect(labelFor("TibbersAttackDamage")).toBe("Dégâts des attaques de Tibbers");
+    expect(labelFor("BaseDamageInitial")).toBe("Dégâts de base (premier coup)");
     expect(labelFor("ratio:Damage")).toBe("Ratio, dégâts");
-    expect(labelFor("APRatioSubsequent")).toBe("Ap ratio subsequent");
+    expect(labelFor("APRatioSubsequent")).toBe("Ratio de puissance (coups suivants)");
+  });
+
+  it("écrit les valeurs du jeu en français", () => {
+    expect(labelFor("ratio:BleedDamagePerStack")).toBe("Ratio, dégâts du saignement par cumul");
+    expect(labelFor("WallHitBaseDamage")).toBe("Dégâts de base contre un mur");
+    expect(labelFor("ratio:WallHitDamage")).toBe("Ratio, dégâts contre un mur");
+    expect(labelFor("ratio:TibbersTotalHP")).toBe("Ratio, PV de Tibbers");
+    // Not in the list: the detail is translated word by word, unknown words stay.
+    expect(labelFor("BeamMaxHealthDamage")).toBe("Dégâts (beam PV max)");
+    // English is unchanged.
+    expect(labelFor("ratio:WallHitDamage", "en")).toBe("Ratio, damage (wall hit)");
   });
 
   it("retrouve le sort à partir du nom dans les fichiers du jeu", () => {
@@ -55,5 +66,10 @@ describe("changements de patch", () => {
     expect(slotOf("SyndraE5", ids)).toBe("E");
     expect(slotOf("YorickPassive", ids)).toBe("P");
     expect(slotOf("GnarBigQ", ids)).toBeUndefined();
+    expect(slotOf("DariusHemoMarker", ids)).toBe("P");
+    expect(slotOf("SmolderP", ids)).toBe("P");
+    expect(slotOf("LeeSinWTwo", ids)).toBe("W");
+    expect(spellNameFor("EliseSpiderW")).toBe("W (forme d'araignée)");
+    expect(spellNameFor("EliseSpiderW", "en")).toBe("W (spider form)");
   });
 });

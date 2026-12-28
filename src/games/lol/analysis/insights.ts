@@ -1,4 +1,4 @@
-import type { Lang } from "@/i18n/format";
+import { num, type Lang } from "@/i18n/format";
 import type { RawMatch, RawParticipant } from "../riot/match";
 import { isRole } from "./rating";
 
@@ -11,9 +11,9 @@ const TARGET_CS: Record<string, number> = { TOP: 7, JUNGLE: 5.5, MIDDLE: 7.5, BO
 const TARGET_VISION: Record<string, number> = { TOP: 0.8, JUNGLE: 1.1, MIDDLE: 0.9, BOTTOM: 0.9, UTILITY: 2.4 };
 
 const t = (lang: Lang, fr: string, en: string) => (lang === "en" ? en : fr);
-const n1 = (x: number) => x.toFixed(1);
 
 export function insightsFor(m: RawMatch, me: RawParticipant, lang: Lang): Insight[] {
+  const n1 = (x: number) => num(x, lang, 1);
   const minutes = Math.max(m.info.gameDuration / 60, 1);
   if (minutes < 4) return [];
   const lanes = ![450, 1700].includes(m.info.queueId) && isRole(me.teamPosition);

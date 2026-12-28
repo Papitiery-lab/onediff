@@ -4567,6 +4567,7 @@
     "slot_offHand": "Off hand",
     "slot_tabard": "Tabard",
     "itemLevel": "item level",
+    "itemLevelN": "item level {n}",
     "itemRequires": "Requires level {n}",
     "seeWowhead": "Also on Wowhead",
     "equipmentTitle": "Equipment",

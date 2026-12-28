@@ -261,14 +261,14 @@
   "video": "ol4GLfQNw-g",
   "channel": "The Comeback Kids",
   "kind": "plan",
-  "title": "Mage Arcane : monter les charges d'Arcane Blast",
+  "title": "Mage Arcanes : monter les charges d'Arcane Blast",
   "context": "WoW Forever (guide des classes avant lancement), Mage Arcane",
   "steps": [
    "Lancer Arcane Blast pour cumuler l'effet qui renforce les autres sorts",
    "Surveiller le coût en mana d'Arcane Blast, qui augmente avec l'effet",
    "Sur un déclenchement de Missile Barrage, canaliser Arcane Missiles gratuit et deux fois plus vite"
   ],
-  "fr": "L'Arcane a désormais une vraie rotation : Arcane Blast, puis Arcane Missiles quand Missile Barrage se déclenche.",
+  "fr": "La spécialisation Arcanes a désormais une vraie rotation : Arcane Blast, puis Arcane Missiles quand Missile Barrage se déclenche.",
   "en": "Arcane now has a real rotation: Arcane Blast, then Arcane Missiles on Missile Barrage procs.",
   "tags": [
    "forever",
@@ -446,7 +446,7 @@
   "video": "hQqGnMic3zI",
   "channel": "Venruki",
   "kind": "build",
-  "title": "Mage Arcane/Feu PvP (canon de verre)",
+  "title": "Mage Arcanes/Feu PvP (canon de verre)",
   "context": "WoW Forever (déduit des talents, non dit dans le sous-titre), Mage Arcane/Feu, PvP (partiel)",
   "steps": [
    "Base Arcane : Arcane Blast, Missile Barrage, Presence of Mind avec Arcane Power, Improved Counterspell",
@@ -454,7 +454,7 @@
    "Improved Fire Blast : recharge réduite et portée accrue, jusqu'à 41 m",
    "1 point dans Impact, puis en ajouter en retirant des points de Precision à mesure que le toucher monte"
   ],
-  "fr": "Le Feu apporte à l'Arcane des dégâts instantanés à distance et une seconde école. Très puissant mais sans Ice Block ni Ice Barrier.",
+  "fr": "Le Feu apporte aux Arcanes des dégâts instantanés à distance et une seconde école. Très puissant mais sans Ice Block ni Ice Barrier.",
   "en": "The Fire splash gives Arcane long-range instant damage and a second spell school. Very strong but no Ice Block or Ice Barrier.",
   "tags": [
    "mage",

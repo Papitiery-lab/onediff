@@ -7,5 +7,5 @@ ok : 59 ; corrigé : 7 ; douteux : 0 ; supprimé : 0
 - [L_fiCGSU32E] Moine Marche-vent : réduire la recharge des frappes du set : Coup de pied du soleil levant (Rising Sun Kick) -> Rushing Wind Kick
 - [L_fiCGSU32E] Chasseur Survie : retour au build bombes : « Retrait » -> « Takedown »
 - [vkkGWN7mI_0] Chaman Amélioration : talents de leveling : Improved Stormstrike avant Spirit Weapons ; « clairvoyance » -> Spirit Weapons avant Improved Stormstrike ; Elemental Focus
-- [lbgSM4Gr3Rk] Obtenir le sac 16 emplacements par suite de quêtes : potion obtenue sur la plateforme -> potion reçue avant, pour aller à la plateforme
+- [lbgSM4Gr3Rk] Obtenir le sac de 16 emplacements par suite de quêtes : potion obtenue sur la plateforme -> potion reçue avant, pour aller à la plateforme
 - [KY99NAl5c-g] Réputation : Alterac monte bien plus vite qu'Arathi : Révéré / Revered -> Exalté / Exalted

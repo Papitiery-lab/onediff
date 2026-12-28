@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { LocalCombobox, type ComboOption } from "@/components/common/local-combobox";
 import { cn } from "@/lib/utils";
-import { num, pct, type Lang } from "@/i18n/format";
+import { intlLocale, num, pct, type Lang } from "@/i18n/format";
 import { calcDamage, koChance, maxHp, noBoosts, NO_FIELD, statOf, type Boosts, type Combatant, type Field, type Result, type Terrain, type Weather } from "../calc";
 import { ITEMS, MOVES, moveName, NATURES, SPECIES, speciesById, speciesName, STATS, abilityName, itemName, ABILITIES, descText, typeName, natureName } from "../dex";
 import { emptyPoints, MAX_PER_STAT, MAX_POINTS, spentPoints } from "../showdown";
@@ -173,7 +173,7 @@ function Row({ id, att, def, field, bp, side }: { id: string; att: Combatant; de
         <span className="font-semibold">{moveName(id, lang)}</span>
         <TypeBadgeView type={mv.type} lang={lang} />
         <span className="text-xs text-muted-foreground">{t(`cat.${mv.cat}`)} · {mv.fixed ?? bp ?? mv.bp}{hitsLabel}</span>
-        {normal.mult !== 1 && !zero && <span className={cn("ml-auto rounded-full px-2 py-0.5 text-xs font-bold", normal.mult > 1 ? "bg-danger/15 text-danger" : "bg-success/15 text-success")}>×{normal.mult}</span>}
+        {normal.mult !== 1 && !zero && <span className={cn("ml-auto rounded-full px-2 py-0.5 text-xs font-bold", normal.mult > 1 ? "bg-danger/15 text-danger" : "bg-success/15 text-success")}>×{normal.mult.toLocaleString(intlLocale(lang))}</span>}
       </div>
       {zero ? (
         <p className="text-sm text-muted-foreground">{t("immune")}</p>
@@ -192,7 +192,7 @@ function Row({ id, att, def, field, bp, side }: { id: string; att: Combatant; de
           </p>
           <p className={cn("text-xs font-semibold", normal.ko.guaranteed === 1 ? "text-danger" : "text-foreground")}>{t(...koKey(normal))}</p>
           {normal.ko.guaranteed !== 1 && normal.ko.guaranteed !== 2 && normal.ko.possible !== null && normal.ko.possible <= 2 && (
-            <p className="text-xs text-muted-foreground tabular-nums">{t("koTwo", { pct: Math.round(koChance(normal, def.hpPct, 2) * 1000) / 10 })}</p>
+            <p className="text-xs text-muted-foreground tabular-nums">{t("koTwo", { pct: (Math.round(koChance(normal, def.hpPct, 2) * 1000) / 10).toLocaleString(intlLocale(lang)) })}</p>
           )}
         </>
       )}

@@ -1,7 +1,7 @@
 import { cacheLife } from "next/cache";
 import { DDRAGON, ddragonLocale, type RawItem } from "./ddragon";
 import type { Lang } from "@/i18n/format";
-import { diffChampion, flattenBin, slotOf, type Direction, type SpellValues, type ValueChange } from "./patch-diff";
+import { diffChampion, flattenBin, slotOf, spellNameFor, type Direction, type SpellValues, type ValueChange } from "./patch-diff";
 import { toLines } from "./text";
 
 const CDRAGON = "https://raw.communitydragon.org";
@@ -180,7 +180,7 @@ export async function getPatchChanges(patchName: string, lang: Lang = "fr"): Pro
             : s
               ? `${DDRAGON}/cdn/${cur.version}/img/spell/${s.image.full}`
               : undefined;
-        return { slot: order.includes(slot) ? slot : "", name: name ?? slot, icon, changes };
+        return { slot: order.includes(slot) ? slot : "", name: name ?? spellNameFor(slot, lang), icon, changes };
       });
     champions.push({ id: c.id, name: c.name, icon, isNew: false, effect: overall([...stats, ...spellChanges]), stats, spells });
   }
