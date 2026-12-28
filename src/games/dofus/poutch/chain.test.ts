@@ -60,4 +60,8 @@ describe("the best turn", () => {
     expect(names([...skill, arm])).toEqual([3506, arm.id, arm.id]);
     expect(names(skill)).toEqual([]);
   });
+  it("uses one lineage spell only", () => {
+    const six = spellsOf(21).filter((s) => s.lineage);
+    expect(solver(six, { ...base, ap: 12 }, target, 200).here(start(go(1))).steps).toHaveLength(1);
+  });
 });

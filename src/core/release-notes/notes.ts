@@ -19,6 +19,37 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 
 export const NOTES: ReleaseNote[] = [
   {
+    date: "2026-12-28",
+    title: b("Dofus : La Forge trouve de meilleurs builds", "Dofus: The Forge finds better builds"),
+    summary: b("Des builds que tu peux vraiment porter, plus solides et plus réguliers d'une recherche à l'autre.", "Builds you can really wear, sturdier and steadier from one search to the next."),
+    groups: [
+      {
+        title: b("Dofus", "Dofus"),
+        items: [
+          b("La Forge respecte la règle des trophées limités à un seul bonus de panoplie, et lit les conditions de caractéristiques sur tout ton équipement.", "The Forge follows the rule of the trophies that allow a single set bonus, and reads characteristic conditions on your whole gear."),
+          b("La recherche explore plus loin : deux recherches identiques donnent maintenant des builds de valeur très proche.", "The search looks further: two identical searches now give builds of very close worth."),
+          b("Demander les PA ou les PM au plus haut compte vraiment.", "Asking for AP or MP as high as possible now truly counts."),
+          b("Le style Dégâts garde plus de vie et tape plus fort, et les styles Mobile et Dégâts visent au moins 3 de portée.", "The Damage style keeps more life and hits harder, and the Mobile and Damage styles aim for at least 3 range."),
+          b("Les 40 builds 1DIFF de la galerie sont recomposés avec ces règles.", "The 40 1DIFF builds of the gallery are made again with these rules."),
+        ],
+      },
+    ],
+  },
+  {
+    date: "2026-12-28",
+    title: b("Dofus : le Bellaphone au complet", "Dofus: the complete Bellaphone"),
+    summary: b("Ses six sorts de lignée et ses sorts de Bellaura se testent au Poutch.", "Its six lineage spells and its Bellaura spells can be tried at the Poutch."),
+    groups: [
+      {
+        title: b("Dofus", "Dofus"),
+        items: [
+          b("Les six sorts de lignée rejoignent le Bellaphone, dans l'encyclopédie et au Poutch.", "The six lineage spells join the Bellaphone, in the encyclopedia and at the Poutch."),
+          b("Tertre Enseveli, Ziggourat, Jusant, Pyrolyse, Trombe Marine et Barkhane affichent leurs dégâts, avec la Bellaura à sa taille de base.", "Buried Mound, Ziggurat, Ebb Tide, Pyrolysis, Waterspout and Barchan show their damage, with the Bellaura at its base size."),
+        ],
+      },
+    ],
+  },
+  {
     date: "2026-12-27",
     title: b("Dofus : la Maîtrise d'Arme au Poutch", "Dofus: Weapon Skill at the Poutch"),
     summary: b("Lance Maîtrise d'Arme, puis frappe : ton arme gagne 300 de Puissance pendant 3 tours.", "Cast Weapon Skill, then strike: your weapon gains 300 Power for 3 turns."),

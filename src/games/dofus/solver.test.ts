@@ -86,6 +86,26 @@ describe("equip conditions", () => {
   });
 });
 
+describe("equip conditions on sets and characteristics", () => {
+  const vit = [obj({ stat: "vit", mode: "maximize", strict: false })];
+  const run = (list: Item[], sets: ItemSet[] = []) => solveAll({ ...base, items: list, byId: new Map(list.map((i) => [i.i, i])), setsById: new Map(sets.map((s) => [s.i, s])), objectives: vit });
+  it("never wears a one-bonus trophy with two set bonuses", () => {
+    const q: Item["q"] = [72, "<", 2];
+    const list = [item(1, "hat", 1, [[9, 10, 10]], 5), item(2, "cloak", 1, [[9, 10, 10]], 5), item(3, "belt", 1, [[9, 10, 10]], 6), item(4, "boots", 1, [[9, 10, 10]], 6), { ...item(5, "trophy", 1, [[9, 90, 90]]), q }];
+    const set = (i: number): ItemSet => ({ i, n: "", e: "", l: 1, b: { "2": [[9, 100, 100]] } });
+    const res = run(list, [set(5), set(6)]);
+    // Both sets are worth more than the trophy with one of them: 240 against 230.
+    expect(res[0].stats.vit).toBe(240);
+    for (const r of res) expect(r.blocked).toEqual([]);
+  });
+  it("finds the gear that lets a weapon be worn", () => {
+    const list = [{ ...item(1, "weapon", 1, [[9, 900, 900]]), q: [45, ">", 299] as Item["q"] }, item(2, "hat", 1, [[45, 300, 300]]), item(3, "hat", 1, [[9, 100, 100]])];
+    const res = run(list);
+    expect(res[0].slots).toMatchObject({ weapon: 1, hat: 2 });
+    expect(res[0].blocked).toEqual([]);
+  });
+});
+
 describe("game caps", () => {
   it("never reports more than 12 AP", () => {
     const r = solveAll({ ...base, objectives: [obj({ stat: "ap", mode: "maximize", strict: false })] });

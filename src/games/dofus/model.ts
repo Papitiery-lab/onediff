@@ -179,12 +179,18 @@ export type Computed = {
 
 export const CAPS = { ap: 12, mp: 6, range: 9 } as const;
 
-/** Does a condition hold for these values (effect id → value)? Unknown ids are not blocking. */
-export function holds(c: Cond, v: Record<number, number>): boolean {
-  if (c[0] === "and") return (c.slice(1) as Cond[]).every((x) => holds(x, v));
-  if (c[0] === "or") return (c.slice(1) as Cond[]).some((x) => holds(x, v));
+/** In an equip condition: how many set bonuses are worn. Two pieces of a set are one bonus, three are two, and the sets add up. */
+export const SET_BONUSES = 72;
+export const bonusesOf = (counts: Iterable<number>) => { let n = 0; for (const c of counts) n += Math.max(0, c - 1); return n; };
+/** The characteristics an equip condition can name, by effect id. */
+export const COND_CAPS: readonly (readonly [number, CapKey])[] = [[45, "str"], [13, "int"], [36, "agi"], [22, "cha"], [9, "vit"], [10, "wis"]];
+
+/** Does a condition hold for these values (effect id → value)? What the item itself brings (`own`) does not help it reach a minimum. Unknown ids are not blocking. */
+export function holds(c: Cond, v: Record<number, number>, own: Record<number, number> = {}): boolean {
+  if (c[0] === "and") return (c.slice(1) as Cond[]).every((x) => holds(x, v, own));
+  if (c[0] === "or") return (c.slice(1) as Cond[]).some((x) => holds(x, v, own));
   const [id, op, val] = c as [number, "<" | ">" | "=", number];
-  const have = v[id];
+  const have = op === ">" && v[id] != null ? v[id] - Math.max(0, own[id] ?? 0) : v[id];
   if (have == null) return true;
   return op === "<" ? have < val : op === ">" ? have > val : have === val;
 }
@@ -237,11 +243,14 @@ export function computeBuild(build: Build, byId: Map<number, Item>, setsById: Ma
   stats.mp = Math.min(stats.mp, CAPS.mp);
   stats.range = Math.min(stats.range, CAPS.range);
   const blocked: number[] = [];
-  const base: Record<number, number> = { 12: stats.ap, 8: stats.mp };
-  for (const [id, k] of [[45, "str"], [13, "int"], [36, "agi"], [22, "cha"], [9, "vit"], [10, "wis"]] as const) base[id] = Math.max(0, Math.floor(build.points[k] || 0)) + (build.scrolls ? 100 : 0);
+  const base: Record<number, number> = { 12: stats.ap, 8: stats.mp, [SET_BONUSES]: bonusesOf(perSet.values()) };
+  for (const [id, k] of COND_CAPS) base[id] = stats[k];
   for (const id of SLOT_IDS) {
     const item = build.slots[id] == null ? undefined : byId.get(build.slots[id] as number);
-    if (item?.q && !holds(item.q, base)) blocked.push(item.i);
+    if (!item?.q) continue;
+    const own: Record<number, number> = {};
+    for (const e of worked(item, build.rune?.[id], build.draco?.[id], false)) own[e[0]] = (own[e[0]] ?? 0) + pick(e, build.roll);
+    if (!holds(item.q, base, own)) blocked.push(item.i);
   }
   if (blocked.length) warnings.add("condition");
   const gear = { ap: stats.ap, mp: stats.mp, range: stats.range };

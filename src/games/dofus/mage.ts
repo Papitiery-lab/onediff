@@ -80,8 +80,10 @@ const WEIGHT: Record<number, number> = {
   38: 5, 62: 5, 48: 5, 61: 5, 27: 5, 47: 5, 49: 5, 70: 2, 46: 2, 33: 2, 15: 2, 14: 2, 82: 2, 60: 2,
   63: 6, 37: 6, 17: 6, 16: 6, 34: 6, 108: 15, 65: 15, 93: 15, 41: 15, 71: 15, 40: 15,
 };
+/** AP, MP, range and summons on the same scale: they are never pushed over their roll, so they have no limit to compute. */
+const HEAVY: Record<number, number> = { 12: 100, 8: 90, 31: 51, 28: 30 };
 /** The same scale by effect id, for whoever needs to compare one point of two different stats. */
-export const pointWeight = (id: number): number => WEIGHT[id] ?? 1;
+export const pointWeight = (id: number): number => WEIGHT[id] ?? HEAVY[id] ?? 1;
 const LINE_LIMIT = 101;
 /** Where a line stops once pushed over its perfect roll, on paper. */
 export const overLimit = (id: number): number => (WEIGHT[id] ? Math.floor(LINE_LIMIT / WEIGHT[id] + 1e-9) : 0);

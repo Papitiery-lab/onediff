@@ -339,7 +339,7 @@ export function PoutchUi() {
     const crit = spellHit(s.crit.filter((h) => inHit(h, aim, dummy)), s.status === "random", atk, tgt, { ...by, crit: true });
     const push = pushHit(end.crash, atk, tgt);
     const born = births(s, aim, { me: end.me, dummy: end.dummy, list: shifted(allies, end) });
-    return { end, self: after.me, born: born && typeof born !== "string" ? born : null, push, chain: chainOf(end, (range?.avg ?? 0) + push), melee, range, crit, edge: !!range && !same(aim, dummy) && !s.weapon, el: hits[0] ? elementOf(hits[0].el, atk.chars) : null };
+    return { end, self: after.me, born: born && typeof born !== "string" ? born : null, push, chain: chainOf(end, (range?.avg ?? 0) + push), melee, range, crit, edge: !!range && !same(aim, dummy) && !s.weapon && !s.flat, el: hits[0] ? elementOf(hits[0].el, atk.chars) : null };
   };
 
   const cast = (s: SimSpell, aim: Cell) => {
@@ -956,6 +956,8 @@ export function PoutchUi() {
               {previewCrit && atk.critDamage < 0 && <p className="text-xs text-muted-foreground">{t("poutchCritMinus", { n: Math.abs(atk.critDamage) })}</p>}
               {spell.otherMoves && <p className="text-xs text-muted-foreground">{t("poutchOtherMoves")}</p>}
               {spell.hiddenDamage && isUsable(spell) && <p className="text-xs text-muted-foreground">{t("poutchHiddenDamage")}</p>}
+              {spell.lineage && <p className="text-xs text-muted-foreground">{t("spellLineage")}</p>}
+              {spell.aura && <p className="text-xs text-muted-foreground">{t("poutchAura")}</p>}
               {spell.status === "partial" && <p className="text-xs text-muted-foreground">{t("poutchPartial")}</p>}
               {spell.status === "random" && <p className="text-xs text-muted-foreground">{t("poutchRandom")}</p>}
               {spell.unsureBuffs && <p className="text-xs text-muted-foreground">{t("poutchUnsure")}</p>}
