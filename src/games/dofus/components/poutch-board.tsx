@@ -1,21 +1,27 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type CSSProperties, type PointerEvent } from "react";
-import { Maximize2, ZoomIn } from "lucide-react";
+import { useEffect, useId, useRef, type CSSProperties, type PointerEvent } from "react";
 import { cn } from "@/lib/utils";
 import type { SlotId } from "../model";
-import type { Element } from "../poutch/damage";
-import { clampView, closeView, wholeView, worldAt, zoomAt, type Box, type View } from "../poutch/camera";
-import { cellAt, key, type Cell, type Field } from "../poutch/grid";
-import { ArenaDecor, Block, diamond, parse, px, sizeOf, TOP, W } from "./arena-decor";
+import { cellAt, iso, key, type Cell, type Field } from "../poutch/grid";
 import { ClassFigure } from "./class-figure";
-import { SpellFx, type FxKind } from "./spell-fx";
+
+const W = 44;
+const TOP = 46; // room above the first row for the characters
 
 /** What the last cast shows on the board. `id` restarts the animation. */
-export type Fx = { id: number; from: Cell; to: Cell; color: string; text: string | null; /** Second line, smaller. */ sub?: string; hit: boolean; melee: boolean; el: Element | null; kind: FxKind; /** Nothing was cast: we only say why. */ refused?: boolean };
+export type Fx = { id: number; from: Cell; to: Cell; color: string; text: string | null; /** Second line, smaller. */ sub?: string; hit: boolean; melee: boolean; /** Nothing was cast: we only say why. */ refused?: boolean };
 export type Tint = "range" | "blocked" | "zone" | "walk";
 
-export const FILL: Record<Tint, string> = { range: "rgba(59,130,246,.62)", blocked: "rgba(59,130,246,.2)", zone: "rgba(239,68,68,.72)", walk: "rgba(34,160,84,.55)" };
+const px = (c: Cell) => {
+  const p = iso(c, W);
+  return { x: p.x + W / 2, y: p.y + TOP };
+};
+const diamond = (c: Cell, s = 1) => {
+  const { x, y } = px(c);
+  return `${x},${y - (W / 4) * s} ${x + (W / 2) * s},${y} ${x},${y + (W / 4) * s} ${x - (W / 2) * s},${y}`;
+};
+const FILL: Record<Tint, string> = { range: "rgba(59,130,246,.42)", blocked: "rgba(59,130,246,.13)", zone: "rgba(239,68,68,.62)", walk: "rgba(34,197,94,.34)" };
 
 /** A trap on the board. `n`: its rank, 0 for the one being aimed. */
 export type TrapMark = { n: number; at: Cell; cells: Cell[]; color: string; label: string };
@@ -67,7 +73,7 @@ export type AllyMark = { n: number; at: Cell; img: string; label: string; /** It
 function Token({ ally, x, y, on, clip }: { ally: AllyMark; x: number; y: number; on: boolean; clip: string }) {
   return (
     <g style={{ transform: `translate(${x}px, ${y}px)` }} className="motion-safe:transition-transform motion-safe:duration-300" role="img" aria-label={ally.object ? ally.label : `${ally.n}. ${ally.label}`}>
-      <g transform={ally.object ? "scale(.62)" : "scale(.84)"}>
+      <g transform={ally.object ? "scale(.72)" : undefined}>
       <ellipse cy={1} rx={13} ry={5.5} fill="#000" opacity={0.3} />
       <path d="M-9 -1L-5 -8H5L9 -1C5 3 -5 3 -9 -1Z" fill="#6d4591" stroke="#2a1a12" strokeWidth={1.4} strokeLinejoin="round" />
       <circle cy={-24} r={17} fill="#2a1a12" />
@@ -84,19 +90,12 @@ function Token({ ally, x, y, on, clip }: { ally: AllyMark; x: number; y: number;
   );
 }
 
-/** The figure of a character on the board: small enough to leave the cells and the blocks around it in sight. */
-const FIGURE = { w: 55, h: 64, foot: 58 };
-/** Travelled by a finger before it moves the view instead of touching a cell. */
-const SLOP = 8;
-
-/** The arena, over the whole screen: decor, colours of the cells, blocks, the character in its gear, the dummy, and the last hit. */
-export function PoutchBoard({ field, insets, me, dummy, walls, tint, onCell, onAim, aim, onDummy, carried, land, forecast, traps, allies, who, onAlly, cls, sex, icons, fx, labels }: {
+/** The board: field, colours of the cells, walls, the character in its gear, the dummy, and the last hit. */
+export function PoutchBoard({ field, zoom, me, dummy, walls, tint, onCell, onAim, aim, onDummy, carried, land, forecast, traps, allies, who, onAlly, cls, sex, icons, fx, labels }: {
   field: Field;
-  /** Height taken by the bars at the top and at the bottom of the screen: the fight stays between them. */
-  insets: { top: number; bottom: number };
-  me: Cell; dummy: Cell; walls: ReadonlySet<string>; tint: (c: Cell) => Tint | null;
-  /** `touch`: with a finger, which cannot point at a cell before choosing it. */
-  onCell: (c: Cell, touch: boolean) => void;
+  /** Drawn wider than a phone, to be moved with a finger: a large map keeps cells one can tap. */
+  zoom: boolean;
+  me: Cell; dummy: Cell; walls: ReadonlySet<string>; tint: (c: Cell) => Tint | null; onCell: (c: Cell) => void;
   /** The cell under the finger or the mouse, null when it leaves. */
   onAim: (c: Cell | null) => void; aim: Cell | null;
   /** Touching the dummy itself, not only the cell under it, aims at it. */
@@ -113,154 +112,118 @@ export function PoutchBoard({ field, insets, me, dummy, walls, tint, onCell, onA
   who: number;
   /** Touching a summon, not only the cell under it, chooses it. */
   onAlly: boolean;
-  cls: string; sex: "m" | "f"; icons: Partial<Record<SlotId, string>>; fx: Fx | null; labels: { board: string; me: string; whole: string; close: string };
+  cls: string; sex: "m" | "f"; icons: Partial<Record<SlotId, string>>; fx: Fx | null; labels: { board: string; me: string };
 }) {
-  const id = useId();
+  const clip = useId();
+  const w = (field.wide * W) / 2;
+  const h = TOP + ((field.tall - 1) * W) / 4 + W / 4 + 4;
   const frame = useRef<HTMLDivElement>(null);
-  const [size, setSize] = useState({ w: 0, h: 0 });
-  const [whole, setWhole] = useState(false);
-  /** The view the player moved by hand. It holds until someone moves on the board. */
-  const [held, setHeld] = useState<{ view: View; of: string } | null>(null);
-  const [moving, setMoving] = useState(false);
-  const fingers = useRef(new Map<number, { x: number; y: number }>());
-  const grip = useRef<{ x: number; y: number; view: View; dragged: boolean } | null>(null);
+  // The view follows who plays, with the dummy in sight when both fit.
+  const seen = px(allies.find((a) => a.n === who)?.at ?? me).x / w;
+  const target = px(dummy).x / w;
   useEffect(() => {
     const f = frame.current;
-    if (!f) return;
-    const see = new ResizeObserver(([e]) => setSize({ w: e.contentRect.width, h: e.contentRect.height }));
-    see.observe(f);
-    return () => see.disconnect();
-  }, []);
-
-  const { w, h } = sizeOf(field);
-  const box: Box = { l: -8, t: 0, r: w + 8, b: h + 26 };
-  const free = { w: Math.max(1, size.w), h: Math.max(1, size.h - insets.top - insets.bottom) };
-  const centre = { x: size.w / 2, y: insets.top + free.h / 2 };
-  const actor = allies.find((a) => a.n === who)?.at ?? me;
-  const near = closeView(free, box, px(actor), px(dummy));
-  const all = wholeView(free, box);
-  const of = [key(actor), key(dummy), field.cells.length, whole, Math.round(free.w), Math.round(free.h)].join();
-  const view = held?.of === of ? held.view : whole ? all : near;
-  const point = (e: { clientX: number; clientY: number }) => { const r = frame.current!.getBoundingClientRect(); return { x: e.clientX - r.left - centre.x, y: e.clientY - r.top - centre.y }; };
-
-  const cellOf = (e: PointerEvent): Cell | null => {
-    const p = worldAt(view, point(e));
+    if (!f || !zoom) return;
+    const both = Math.abs(seen - target) * f.scrollWidth < f.clientWidth * 0.8;
+    f.scrollTo({ left: (both ? (seen + target) / 2 : seen) * f.scrollWidth - f.clientWidth / 2, behavior: "smooth" });
+  }, [zoom, seen, target, field]);
+  const wallCells = [...walls].map((k): Cell => { const [x, y] = k.split(",").map(Number); return { x, y }; });
+  const pieces: { c: Cell; kind: "wall" | "me" | "dummy" | "ally"; ally?: AllyMark }[] = [...wallCells.map((c) => ({ c, kind: "wall" as const })), { c: me, kind: "me" as const }, { c: dummy, kind: "dummy" as const }, ...allies.map((a) => ({ c: a.at, kind: "ally" as const, ally: a }))];
+  pieces.sort((a, b) => a.c.x + a.c.y - (b.c.x + b.c.y) || Number(a.kind === "dummy") - Number(b.kind === "dummy"));
+  const cellOf = (e: PointerEvent<SVGSVGElement>): Cell | null => {
+    const m = e.currentTarget.getScreenCTM();
+    if (!m) return null;
+    const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse());
     const d = px(dummy);
-    if (onDummy && Math.abs(p.x - d.x) < 18 && p.y < d.y + 6 && p.y > d.y - 56) return dummy;
+    if (onDummy && Math.abs(p.x - d.x) < 19 && p.y < d.y + 6 && p.y > d.y - 60) return dummy;
     // The closest to the front first.
-    const hit = onAlly && [...allies].sort((i, j) => px(j.at).y - px(i.at).y).find((i) => { const q = px(i.at); return Math.abs(p.x - q.x) < 16 && p.y < q.y + 4 && p.y > q.y - 36; });
+    const hit = onAlly && [...allies].sort((i, j) => px(j.at).y - px(i.at).y).find((i) => { const q = px(i.at); return Math.abs(p.x - q.x) < 17 && p.y < q.y + 4 && p.y > q.y - 41; });
     if (hit) return hit.at;
     return cellAt(p.x - W / 2, p.y - TOP, W, (c) => !!tint(c) && tint(c) !== "blocked", field);
   };
-  const drop = (e: PointerEvent) => { fingers.current.delete(e.pointerId); if (!fingers.current.size) { grip.current = null; setMoving(false); } };
-
-  const pieces: { c: Cell; kind: "wall" | "me" | "dummy" | "ally"; ally?: AllyMark }[] = [...[...walls].map((k) => ({ c: parse(k), kind: "wall" as const })), { c: me, kind: "me" as const }, { c: dummy, kind: "dummy" as const }, ...allies.map((a) => ({ c: a.at, kind: "ally" as const, ally: a }))];
-  pieces.sort((a, b) => a.c.x + a.c.y - (b.c.x + b.c.y) || Number(a.kind === "dummy") - Number(b.kind === "dummy"));
   const a = fx && px(fx.from);
   const b = fx && px(fx.to);
-  // Numbers and labels keep the size of the screen's text when the arena is drawn small.
-  const text = Math.min(1.5, Math.max(1, 1 / view.k));
   return (
-    <div ref={frame} className="absolute inset-0 overflow-hidden">
-      {size.w > 0 && (
-        <svg width={size.w} height={size.h} className={cn("block touch-none select-none", moving ? "cursor-grabbing" : "cursor-pointer")} role="group" aria-label={labels.board}
-          onPointerDown={(e) => {
-            fingers.current.set(e.pointerId, point(e));
-            if (e.pointerType !== "mouse") e.currentTarget.setPointerCapture(e.pointerId);
-            grip.current = { ...point(e), view, dragged: fingers.current.size > 1 };
-            onAim(fingers.current.size > 1 ? null : cellOf(e));
-          }}
-          onPointerMove={(e) => {
-            const g = grip.current;
-            const old = fingers.current.get(e.pointerId);
-            if (!g || !old) return onAim(cellOf(e));
-            const p = point(e);
-            const other = [...fingers.current].find(([n]) => n !== e.pointerId)?.[1];
-            fingers.current.set(e.pointerId, p);
-            if (other) {
-              const gap = (q: { x: number; y: number }) => Math.max(20, Math.hypot(q.x - other.x, q.y - other.y));
-              const mid = { x: (p.x + other.x) / 2, y: (p.y + other.y) / 2 };
-              setMoving(true);
-              setHeld({ of, view: zoomAt(view, free, box, gap(p) / gap(old), mid) });
-              g.dragged = true;
-              return;
-            }
-            if (!g.dragged && Math.hypot(p.x - g.x, p.y - g.y) < SLOP) return;
-            if (!g.dragged) { g.dragged = true; setMoving(true); onAim(null); }
-            setHeld({ of, view: clampView({ ...view, x: view.x - (p.x - old.x) / view.k, y: view.y - (p.y - old.y) / view.k }, free, box) });
-          }}
-          onPointerLeave={(e) => { if (e.pointerType === "mouse") { drop(e); onAim(null); } }}
-          onPointerCancel={(e) => { drop(e); onAim(null); }}
-          onPointerUp={(e) => {
-            const still = grip.current && !grip.current.dragged && e.button === 0;
-            const c = still ? cellOf(e) : null;
-            drop(e);
-            if (e.pointerType !== "mouse") onAim(null);
-            if (c) onCell(c, e.pointerType !== "mouse");
-          }}
-          onWheel={(e) => setHeld({ of, view: zoomAt(view, free, box, Math.exp(-e.deltaY / 500), point(e)) })}
-        >
-          <g className={cn(!moving && "motion-safe:transition-transform motion-safe:duration-300")} style={{ transform: `translate(${centre.x - view.x * view.k}px, ${centre.y - view.y * view.k}px) scale(${view.k})` }}>
-            <defs><clipPath id={`${id}t`}><circle cy={-24} r={15} /></clipPath></defs>
-            <ArenaDecor field={field} walls={walls} id={id} />
-            {field.cells.map((c) => { const on = tint(c); return on && <polygon key={key(c)} points={diamond(c, 0.94)} fill={FILL[on]} stroke={FILL[on]} strokeWidth={1.4} pointerEvents="none" />; })}
-            <g pointerEvents="none">
-              {traps.map((l) => <TrapMarks key={l.n} trap={l} />)}
-              {[{ n: 0, at: me }, ...allies].map((x) => <polygon key={x.n} points={diamond(x.at, 0.92)} fill={x.n ? "#a86fd0" : "#3b82f6"} fillOpacity={0.8} stroke={x.n === who ? "#ffd98a" : "#e6efff"} strokeWidth={x.n === who ? 2.6 : 1.6} />)}
-              <polygon points={diamond(dummy, 0.92)} fill="#ef4444" fillOpacity={0.8} stroke="#ffd6cf" strokeWidth={1.8} />
-              {aim && <polygon points={diamond(aim, 0.94)} fill="rgba(255,255,255,.32)" stroke="#fff" strokeWidth={2.4} />}
-              {land?.dummy && <polygon points={diamond(land.dummy, 0.8)} fill="rgba(239,68,68,.4)" stroke="#c81e1e" strokeWidth={2.4} strokeDasharray="5 4" />}
-              {land?.others.map((c) => <polygon key={key(c)} points={diamond(c, 0.8)} fill="rgba(168,111,208,.45)" stroke="#8a4fb5" strokeWidth={2.4} strokeDasharray="5 4" />)}
-              {land?.me && <polygon points={diamond(land.me, 0.8)} fill="rgba(59,130,246,.4)" stroke="#1d4ed8" strokeWidth={2.4} strokeDasharray="5 4" />}
+    <div ref={frame} className={cn(zoom && "overflow-x-auto overscroll-x-contain")}>
+    <svg viewBox={`0 0 ${w} ${h}`} style={{ "--wide": `${w * 0.95}px` } as CSSProperties} className={cn("mx-auto block w-full cursor-pointer select-none", field.wide > 20 ? "max-w-[820px]" : "max-w-[680px] lg:max-w-[540px]", zoom ? "touch-manipulation max-sm:w-(--wide) max-sm:max-w-none" : "touch-pan-y")} role="group" aria-label={labels.board}
+      onPointerDown={(e) => onAim(cellOf(e))}
+      onPointerMove={(e) => onAim(cellOf(e))}
+      onPointerLeave={() => onAim(null)}
+      onPointerCancel={() => onAim(null)}
+      onPointerUp={(e) => {
+        const c = e.button === 0 ? cellOf(e) : null;
+        if (e.pointerType !== "mouse") onAim(null);
+        if (c) onCell(c);
+      }}
+    >
+      <defs>
+        <clipPath id={clip}><rect width={w} height={h} /></clipPath>
+        <clipPath id={`${clip}t`}><circle cy={-24} r={15} /></clipPath>
+      </defs>
+      {field.cells.map((c) => {
+        const k = key(c);
+        const on = tint(c);
+        return (
+          <polygon key={k} points={diamond(c)} fill={on ? FILL[on] : (c.x + 100) % 2 ? "var(--poutch-a)" : "var(--poutch-b)"} stroke="var(--poutch-line)" strokeWidth={0.7} />
+        );
+      })}
+      <g pointerEvents="none">{traps.map((l) => <TrapMarks key={l.n} trap={l} />)}</g>
+      {[{ n: 0, at: me }, ...allies].map((a) => <polygon key={a.n} points={diamond(a.at, 0.86)} fill="none" stroke={a.n === who ? "#22c55e" : a.n ? "#a86fd0" : "#94a3b8"} strokeWidth={2} pointerEvents="none" />)}
+      <polygon points={diamond(dummy, 0.86)} fill="none" stroke="#ef4444" strokeWidth={2} pointerEvents="none" />
+      {aim && <polygon points={diamond(aim, 0.94)} fill="rgba(255,255,255,.28)" stroke="#fff" strokeWidth={2.4} pointerEvents="none" />}
+      {land?.dummy && <polygon points={diamond(land.dummy, 0.8)} fill="rgba(239,68,68,.28)" stroke="#ef4444" strokeWidth={2.4} strokeDasharray="5 4" pointerEvents="none" />}
+      {land?.others.map((c) => <polygon key={key(c)} points={diamond(c, 0.8)} fill="rgba(168,111,208,.35)" stroke="#a86fd0" strokeWidth={2.4} strokeDasharray="5 4" pointerEvents="none" />)}
+      {land?.me && <polygon points={diamond(land.me, 0.8)} fill="rgba(34,197,94,.28)" stroke="#22c55e" strokeWidth={2.4} strokeDasharray="5 4" pointerEvents="none" />}
+      <g pointerEvents="none" clipPath={`url(#${clip})`}>
+        {pieces.map(({ c, kind, ally }) => {
+          const { x, y } = px(c);
+          if (kind === "wall")
+            return (
+              <g key={`w${key(c)}`} transform={`translate(${x} ${y})`} stroke="#3b3a45" strokeWidth={0.8} strokeLinejoin="round">
+                <path d="M-20 0V-16L0 -6V10Z" fill="#77758a" />
+                <path d="M20 0V-16L0 -6V10Z" fill="#5d5b70" />
+                <path d="M-20 -16L0 -26L20 -16L0 -6Z" fill="#9b99ad" />
+              </g>
+            );
+          if (ally) return <Token key={`a${ally.n}`} ally={ally} x={x} y={y} on={ally.n === who} clip={`${clip}t`} />;
+          if (kind === "dummy") return <Dummy key="dummy" x={x} y={carried ? y - 58 : y} hurt={fx?.hit ? fx.id : null} />;
+          const toward = fx && !fx.hit ? 0 : fx && b ? Math.sign(b.x - x) * 5 : 0;
+          return (
+            <g key="me" style={{ transform: `translate(${x - 33}px, ${y - 72}px)` }} className="motion-safe:transition-transform motion-safe:duration-300">
+              <g key={fx?.id ?? 0} className={cn(fx && !fx.refused && who === 0 && "poutch-lunge")} style={{ "--lx": `${toward}px` } as CSSProperties}>
+                <svg width={68} height={80}>
+                  <ClassFigure cls={cls} sex={sex} icons={icons} label={labels.me} className="size-full" />
+                </svg>
+              </g>
             </g>
-            <g pointerEvents="none">
-              {pieces.map(({ c, kind, ally }) => {
-                const { x, y } = px(c);
-                if (kind === "wall") return <Block key={`w${key(c)}`} c={c} />;
-                if (ally) return <Token key={`a${ally.n}`} ally={ally} x={x} y={y} on={ally.n === who} clip={`${id}t`} />;
-                if (kind === "dummy") return <Dummy key="dummy" x={x} y={carried ? y - 46 : y} hurt={fx?.hit ? fx.id : null} />;
-                const toward = fx?.hit && b ? Math.sign(b.x - x) * 5 : 0;
-                return (
-                  <g key="me" style={{ transform: `translate(${x - FIGURE.w / 2}px, ${y - FIGURE.foot}px)` }} className="motion-safe:transition-transform motion-safe:duration-300">
-                    <ellipse cx={FIGURE.w / 2} cy={FIGURE.foot + 1} rx={11} ry={4.5} fill="#000" opacity={0.35} />
-                    <g key={fx?.id ?? 0} className={cn(fx && !fx.refused && who === 0 && "poutch-lunge")} style={{ "--lx": `${toward}px` } as CSSProperties}>
-                      <svg width={FIGURE.w} height={FIGURE.h}><ClassFigure cls={cls} sex={sex} icons={icons} label={labels.me} className="size-full" /></svg>
-                    </g>
-                  </g>
-                );
-              })}
-              {forecast && (() => {
-                const p = px(dummy);
-                const wide = forecast.length * 8 + 18;
-                return (
-                  <g transform={`translate(${p.x} ${p.y + 24}) scale(${text})`}>
-                    <rect x={-wide / 2} y={-11} width={wide} height={22} rx={11} fill="#160d12" stroke="#ff9d2e" strokeWidth={1.4} />
-                    <text y={5} textAnchor="middle" fontSize={14} fontWeight={800} fill="#fff">{forecast}</text>
-                  </g>
-                );
-              })()}
-              {fx && a && b && (
-                <g key={fx.id}>
-                  {!fx.refused && <SpellFx from={a} to={b} el={fx.el ?? "neutral"} color={fx.color} kind={fx.kind} hit={fx.hit} melee={fx.melee} />}
-                  {fx.text && (
-                    <g transform={`translate(${b.x} ${b.y - (fx.hit ? 66 : 30)}) scale(${text})`}>
-                      <g className="poutch-number" textAnchor="middle" fill={fx.color} stroke="#fff" strokeWidth={5} paintOrder="stroke" strokeLinejoin="round" fontWeight={800}>
-                        <text fontSize={fx.hit ? 28 : 16}>{fx.text}</text>
-                        {fx.sub && <text y={16} fontSize={13}>{fx.sub}</text>}
-                      </g>
-                    </g>
-                  )}
-                </g>
-              )}
+          );
+        })}
+        {forecast && (() => {
+          const p = px(dummy);
+          const wide = forecast.length * 7.4 + 14;
+          return (
+            <g transform={`translate(${Math.min(w - wide / 2 - 2, Math.max(wide / 2 + 2, p.x))} ${p.y + 21})`}>
+              <rect x={-wide / 2} y={-10} width={wide} height={20} rx={10} fill="#1d1420" opacity={0.88} />
+              <text y={4.6} textAnchor="middle" fontSize={13} fontWeight={700} fill="#fff">{forecast}</text>
             </g>
+          );
+        })()}
+        {fx && a && b && (
+          <g key={fx.id}>
+            {fx.hit && !fx.melee && (
+              <circle cx={a.x} cy={a.y - 26} r={6} fill={fx.color} stroke="#fff" strokeWidth={1.5} className="poutch-shot" style={{ "--dx": `${b.x - a.x}px`, "--dy": `${b.y - a.y}px` } as CSSProperties} />
+            )}
+            {fx.hit && <circle cx={b.x} cy={b.y - 26} r={17} fill="none" stroke={fx.color} strokeWidth={4} className="poutch-burst" />}
+            {fx.text && (
+              <g className="poutch-number" textAnchor="middle" fill={fx.color} stroke="#fff" strokeWidth={5} paintOrder="stroke" strokeLinejoin="round" fontWeight={800}>
+                <text x={Math.min(w - 64, Math.max(64, b.x))} y={Math.max(20, b.y - (fx.hit ? 58 : 16))} fontSize={fx.hit ? 27 : 16}>{fx.text}</text>
+                {fx.sub && <text x={Math.min(w - 64, Math.max(64, b.x))} y={Math.max(35, b.y - 43)} fontSize={13}>{fx.sub}</text>}
+              </g>
+            )}
           </g>
-        </svg>
-      )}
-      {near.k > all.k && (
-        <button type="button" onClick={() => { setHeld(null); setWhole((v) => !v); }} aria-label={whole ? labels.close : labels.whole} title={whole ? labels.close : labels.whole} style={{ bottom: insets.bottom + 8 }} className="absolute right-2 z-10 grid size-11 place-items-center rounded-xl border border-white/20 bg-[#160d12]/85 text-white">
-          {whole ? <ZoomIn className="size-5" aria-hidden /> : <Maximize2 className="size-5" aria-hidden />}
-        </button>
-      )}
+        )}
+      </g>
+    </svg>
     </div>
   );
 }

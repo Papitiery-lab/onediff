@@ -834,89 +834,21 @@ main h1.text-center:not(.no-bar)::after {
   }
 }
 
-/* Dofus, the Poutch: the last hit (spell in flight, impact, number that rises). All of it plays once, then leaves the board clean. */
-@keyframes fx-fly { from { transform: translate(0, 0); opacity: 1; } 96% { opacity: 1; } to { transform: translate(var(--dx), var(--dy)); opacity: 0; } }
-@keyframes fx-arc { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-34px); } }
-@keyframes fx-flash { from { transform: scale(0.2); opacity: 0.95; } to { transform: scale(1.5); opacity: 0; } }
-@keyframes fx-ring { from { transform: scale(0.2); opacity: 0.95; } to { transform: scale(1.5); opacity: 0; } }
-@keyframes fx-bit { from { transform: translate(0, 0) scale(0.5); opacity: 1; } 55% { transform: translate(var(--bx), var(--by)) rotate(var(--br)) scale(1.1); opacity: 1; } to { transform: translate(calc(var(--bx) * 1.25), var(--bz)) rotate(calc(var(--br) * 1.6)) scale(0.5); opacity: 0; } }
-@keyframes fx-swirl { from { transform: scaleX(0.2); opacity: 0; } 40% { opacity: 1; } to { transform: scaleX(1.5) translateY(-16px); opacity: 0; } }
-@keyframes fx-rise { from { transform: translateY(8px); opacity: 0; } 30% { opacity: 1; } to { transform: translateY(-46px); opacity: 0; } }
-@keyframes arena-flame { from { transform: scale(1, 1); } to { transform: scale(0.92, 1.12); } }
+/* Dofus, the Poutch: the board and the last hit (projectile, impact, number that rises). */
+.poutch-field { --poutch-a: rgb(120 113 98 / 0.2); --poutch-b: rgb(120 113 98 / 0.32); --poutch-line: rgb(70 60 45 / 0.35); }
+.dark .poutch-field { --poutch-a: rgb(196 170 120 / 0.1); --poutch-b: rgb(196 170 120 / 0.17); --poutch-line: rgb(230 200 150 / 0.2); }
+@keyframes poutch-shot { from { transform: translate(0, 0); opacity: 1; } 90% { opacity: 1; } to { transform: translate(var(--dx), var(--dy)); opacity: 0; } }
+@keyframes poutch-burst { from { transform: scale(0.3); opacity: 0.95; } to { transform: scale(1.35); opacity: 0; } }
 @keyframes poutch-number { 0% { transform: translateY(14px) scale(0.6); opacity: 0; } 14% { transform: translateY(0) scale(1.15); opacity: 1; } 24% { transform: translateY(0) scale(1); } 78% { opacity: 1; } 100% { transform: translateY(-16px); opacity: 0; } }
 @keyframes poutch-shake { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(9deg); } 55% { transform: rotate(-7deg); } 80% { transform: rotate(3deg); } }
 @keyframes poutch-lunge { 0%, 100% { transform: translate(0, 0); } 45% { transform: translate(var(--lx, 0), -5px); } }
-.fx-fly { animation: fx-fly 0.26s linear both; }
-.fx-arc { animation: fx-arc 0.26s ease-in-out both; }
-.fx-flash, .fx-ring, .fx-swirl { transform-box: fill-box; transform-origin: center; }
-.fx-flash { animation: fx-flash 0.42s 0.22s ease-out both; }
-.fx-ring { animation: fx-ring 0.6s 0.22s ease-out both; }
-.fx-swirl { animation: fx-swirl 0.6s 0.22s ease-out both; }
-.fx-bit { animation: fx-bit 0.75s 0.22s ease-out both; }
-.fx-rise { animation: fx-rise 0.9s ease-out both; }
-.arena-flame { transform-box: fill-box; transform-origin: 50% 100%; animation: arena-flame 0.45s ease-in-out infinite alternate; }
+.poutch-shot { animation: poutch-shot 0.26s ease-in both; }
+.poutch-burst { transform-box: fill-box; transform-origin: center; animation: poutch-burst 0.4s 0.22s ease-out both; }
 .poutch-number { transform-box: fill-box; transform-origin: center; animation: poutch-number 2.6s 0.22s ease-out both; }
 .poutch-shake { transform-box: fill-box; transform-origin: 50% 100%; animation: poutch-shake 0.42s 0.22s ease-out both; }
 .poutch-lunge { animation: poutch-lunge 0.3s ease-out both; }
 @media (prefers-reduced-motion: reduce) {
-  .fx-fly, .fx-flash, .fx-ring, .fx-swirl, .fx-bit, .fx-rise { display: none; }
-  .arena-flame { animation: none; }
+  .poutch-shot, .poutch-burst { display: none; }
   .poutch-shake, .poutch-lunge { animation: none; }
   .poutch-number { animation: none; }
-}
-
-/* Dofus, a fight over the whole page: bars and panels laid over the arena, clear of the notches. Three shapes: phone upright, phone on
-   its side (a low screen), and large screen. */
-.fight-top { padding: max(0.5rem, env(safe-area-inset-top)) max(0.5rem, env(safe-area-inset-right)) 0 max(0.5rem, env(safe-area-inset-left)); }
-.fight-life { flex: 1 1 calc(100% - 3.5rem); }
-.fight-gear { flex: 1 1 0; }
-.fight-dock { display: grid; gap: 0.375rem 0.5rem; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "info info" "bar bar" "points turn"; padding: 0.25rem max(0.5rem, env(safe-area-inset-right)) max(0.5rem, env(safe-area-inset-bottom)) max(0.5rem, env(safe-area-inset-left)); background: rgb(22 13 18 / 0.94); border-top: 1px solid rgb(255 255 255 / 0.15); border-radius: 1rem 1rem 0 0; }
-.fight-info { grid-area: info; }
-.fight-bar { grid-area: bar; }
-.fight-points { grid-area: points; }
-.fight-turn { grid-area: turn; }
-.fight-word { display: none; }
-.fight-reset { display: none; }
-/* The edge fades out: more spells that way. The room at the end lets the last one out of the fade. */
-.fight-spells { grid-template-rows: auto auto; padding-right: 1.75rem; mask-image: linear-gradient(to left, transparent, #000 2rem); }
-.fight-panel { inset: auto 0 0; max-height: 86dvh; border-radius: 1rem 1rem 0 0; padding-bottom: env(safe-area-inset-bottom); }
-/* A short phone, or its browser's bars on: one row of spells leaves room for the arena. */
-@media (max-height: 740px) and (max-width: 1023px) {
-  .fight-spells { grid-template-rows: auto; }
-}
-@media (max-height: 740px) and (max-width: 1023px) and (orientation: portrait) {
-  .fight-bar > :last-child > :first-child { width: auto; flex-direction: row; }
-}
-@media (max-height: 500px) and (max-width: 1023px) {
-  .fight-top { flex-wrap: nowrap; }
-  .fight-life { flex: 1 1 14rem; max-width: 24rem; order: 1; margin-inline: auto; }
-  .fight-gear { flex: 0 1 11rem; }
-  .fight-top > :is(button, a):not(.fight-gear):not(:first-child) { order: 2; }
-  .fight-dock { align-items: end; grid-template-columns: 5rem minmax(0, 1fr) 8.75rem; grid-template-areas: ". info ." "points bar turn"; background: none; border: 0; }
-  .fight-points { flex-direction: column; }
-  .fight-info, .fight-bar { border: 1px solid rgb(255 255 255 / 0.15); border-radius: 0.75rem; background: rgb(22 13 18 / 0.9); padding: 0.25rem 0.5rem; }
-  .fight-info { justify-self: center; max-width: 100%; min-height: 2rem; padding-block: 0; }
-  .fight-bar > :last-child > :first-child { width: auto; flex-direction: row; }
-  .fight-spells li span:last-child:not([aria-hidden]) { -webkit-line-clamp: 1; }
-  .fight-end { flex-basis: 100%; }
-  .fight-panel { inset: 0.5rem auto 0.5rem max(0.5rem, env(safe-area-inset-left)); width: min(26rem, 70vw); max-height: none; border-radius: 1rem; padding-bottom: 0; }
-}
-@media (min-width: 1024px) {
-  .fight-top { gap: 0.5rem; padding: 0.75rem 0.75rem 0; }
-  .fight-life { flex: 0 1 22rem; order: 1; margin-inline: auto; }
-  .fight-gear { flex: 0 1 15rem; }
-  .fight-top > :is(button, a):not(.fight-gear):not(:first-child) { order: 2; }
-  .fight-dock { align-items: end; justify-content: center; gap: 0.5rem 0.75rem; grid-template-columns: minmax(0, 46rem) 14.5rem; grid-template-rows: auto auto; grid-template-areas: "info ." "bar turn"; background: none; border: 0; padding: 0 0.75rem 0.75rem; pointer-events: none; }
-  .fight-dock > * { pointer-events: auto; }
-  .fight-info, .fight-bar { border: 1px solid rgb(255 255 255 / 0.15); border-radius: 0.75rem; background: rgb(22 13 18 / 0.9); padding: 0.5rem 0.625rem; }
-  .fight-info { justify-self: center; min-width: 20rem; max-width: 32rem; padding-block: 0.125rem; }
-  /* Right above the buttons of the turn, in the same column. */
-  .fight-points { grid-area: turn; margin-bottom: 7.125rem; }
-  .fight-word { display: inline; }
-  .fight-best { display: flex; width: auto; flex: 1 1 0; align-items: center; justify-content: center; }
-  .fight-reset { display: grid; }
-  .fight-panel { inset: 4.5rem auto 0.75rem 0.75rem; width: 25rem; max-height: none; border-radius: 1rem; }
-}
-@media (min-width: 1280px) {
-  .fight-dock { justify-content: space-between; grid-template-columns: 17rem minmax(0, 46rem) 17rem; grid-template-areas: ". info ." ". bar turn"; }
 }
