@@ -2,12 +2,12 @@ import { describe, expect, it } from "vitest";
 import type { Attacker } from "./damage";
 import { castIn, endTurn, foesOf, heroId, newDuel, refusalIn, unitOf, unitsOf, usable, walkIn, type Duel, type Hero } from "./duel";
 import { at, type Cell } from "./grid";
-import type { Sheet } from "./sheet";
+import { NO_AID, type Sheet } from "./sheet";
 import { spellsOf } from "./spells";
 
 const five = (n: number) => ({ neutral: n, earth: n, fire: n, water: n, air: n });
 const atk = (p: Partial<Attacker> = {}): Attacker => ({ chars: five(300), power: 100, damage: 0, elementDamage: five(0), critDamage: 0, spellPct: 0, weaponPct: 0, meleePct: 0, rangedPct: 0, pushDamage: 0, level: 200, ...p });
-const sheet = (p: Partial<Sheet> = {}): Sheet => ({ ap: 11, mp: 5, range: 2, crit: 0, summons: 3, life: 3000, init: 100, atk: atk(), res: { pct: five(0), flat: five(0), push: 0, crit: 0, melee: 0, ranged: 0 }, ...p });
+const sheet = (p: Partial<Sheet> = {}): Sheet => ({ ap: 11, mp: 5, range: 2, crit: 0, summons: 3, life: 3000, init: 100, atk: atk(), res: { pct: five(0), flat: five(0), push: 0, crit: 0, melee: 0, ranged: 0 }, aid: NO_AID, ...p });
 const SACRI = 11, IOP = 8, OSA = 2;
 const hero = (cls: number, p: Partial<Sheet> = {}): Hero => ({ cls: String(cls), sheet: sheet(p), spells: spellsOf(cls) });
 const A = at(2, 10);
@@ -48,7 +48,8 @@ describe("a duel", () => {
     expect(shot(0).hurt[0].n).toBeGreaterThan(shot(0.99).hurt[0].n - 11);
   });
   it("walks around the others and only as far as the MP go", () => {
-    const d = fight(hero(SACRI), hero(IOP));
+    // Light on its feet: the enemy beside does not hold it back.
+    const d = fight(hero(SACRI, { aid: { ...NO_AID, flee: 99 } }), hero(IOP));
     expect(walkIn(d, heroId(0), by(6))).toBeNull();
     const w = walkIn(d, heroId(0), by(2))!;
     expect(w.mp).toBe(4);
@@ -59,7 +60,6 @@ describe("a duel", () => {
     const d = fight(s, hero(IOP), by(4));
     expect(refusalIn(d, heroId(0), spell(s, "Hémorragie"), by(-9))).toBe("range");
     expect(refusalIn({ ...d, walls: new Set([`${by(2).x},${by(2).y}`]) }, heroId(0), spell(s, "Absorption"), by(4))).toBe("sight");
-    expect(usable(spell(hero(4), "Piège Sournois"))).toBe(false);
   });
   it("passes the turn: AP and MP come back, and the round counts both players", () => {
     const s = hero(SACRI);
@@ -77,6 +77,9 @@ describe("a duel", () => {
     expect(power()).toBeGreaterThan(100);
     const turns = spell(i, "Puissance").buffs[0].duration;
     for (let n = 1; n < turns; n++) { d = endTurn(endTurn(d)); expect(power()).toBeGreaterThan(100); }
+    // It covers the turn of the other player too, and goes when its caster starts again.
+    d = endTurn(d);
+    expect(power()).toBeGreaterThan(100);
     d = endTurn(d);
     expect(power()).toBe(100);
   });

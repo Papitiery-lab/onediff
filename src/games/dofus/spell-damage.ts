@@ -5,7 +5,9 @@ export type HitElement = "w" | "e" | "a" | "f" | "n" | "b" | "z";
 /** One damage line. `shape` is the zone's letter code (80 = "P", one cell). */
 export type Hit = { kind: "damage" | "steal"; el: HitElement; min: number; max: number; shape: number; p1: number; p2: number; /** 10% less per cell away from the aimed one, at most this many times (known for weapons). */ steps?: number };
 /** base, reach = base damage and maximum range of one spell; taken = % more damage taken by the enemy hit. */
-export type BuffStat = "ap" | "mp" | "dmg" | "range" | "power" | "str" | "agi" | "cha" | "int" | "crit" | "critDmg" | "pushDmg" | "finalDmg" | "meleeDmg" | "rangedDmg" | "spellDmg" | "weaponPower" | "base" | "reach" | "summons" | "taken";
+export type BuffStat = "ap" | "mp" | "dmg" | "range" | "power" | "str" | "agi" | "cha" | "int" | "crit" | "critDmg" | "pushDmg" | "finalDmg" | "meleeDmg" | "rangedDmg" | "spellDmg" | "weaponPower" | "base" | "reach" | "summons" | "taken"
+  /* In a duel only: what gets away, holds back, dodges or takes AP and MP, resists, protects (life points), or works at each turn (life points). `free`: nobody can tackle them. */
+  | "flee" | "lock" | "apDodge" | "mpDodge" | "apLoss" | "mpLoss" | "res" | "meleeRes" | "rangedRes" | "free" | "shield" | "regen" | "poison";
 export type Zone = { shape: number; p1: number; p2: number };
 /** A bonus for `duration` turns (-1 = whole fight), starting `delay` turns later. */
 export type Buff = {
@@ -31,6 +33,15 @@ export type TrapKind = { zone: Zone; effects: TrapEffect[]; other: boolean };
 export type Birth = Zone & { id: number; rank: number; many: number; over: number[]; leaf: -1 | 0 | 1 };
 /** `then`: what takes its place, after how many turns. `stays`: turns before it goes away by itself (0 = it stays). `dearer`: one more AP for each one already there. */
 export type Summoning = { rows: Birth[]; then: { id: number; rank: number; turns: number } | null; stays: number; dearer: boolean };
+/**
+ * What a spell does besides damage, bonuses and movements. `kind`: h.f, h.w, h.a, h.e, h.b = a heal of an element (b = the best one); hp = heal in % of the target's life;
+ * hd = in % of the damage dealt; hg = life given by the caster; sl, sm = shield in % of the level or of the life; ap, mp = points taken ("!" = cannot be dodged, "+" = stolen);
+ * d.<element> = poison; otherwise a characteristic, up or down. `when`: at once, or at the start or the end of each turn of who has it.
+ * `to`: 1 = the caster wherever it is, then in the zone: 2 = the caster, 4 = the heroes of its side, 8 = its summons, 16 = the heroes across, 32 = their summons. `each`: once for each enemy in the zone.
+ */
+export type Extra = { kind: string; min: number; max: number; turns: number; wait: number; when: "now" | "start" | "end"; to: number; zone: Zone; each: boolean };
+/** A glyph: when it works, for how many turns (of the caster), and what it does to whoever stands in it. */
+export type Glyph = { when: "start" | "end" | "aura"; turns: number; zone: Zone; hits: Hit[]; extras: Extra[] };
 export type RankDamage = { rank: number; ap: number; hits: Hit[]; crit: Hit[]; buffs: Buff[] };
 /**
  * ok: every damage line read. partial: the numbers are right, but the spell can deal more under a condition.
@@ -52,6 +63,8 @@ export type SpellDamage = {
   otherMoves: boolean;
   trap: TrapKind | null;
   summon: Summoning | null;
+  extras: Extra[];
+  glyphs: Glyph[];
   /** Bonuses for the summons in the zone, never for the caster. */
   gifts: Buff[];
   /** The caster goes away with the spell (creatures). */
@@ -66,7 +79,8 @@ type Row = ["d" | "s", HitElement, number, number, number, number, number];
 type BuffRow = [BuffStat, number, number, number, number?, number?, (0 | 1 | 2)?, number?, number?, number?];
 type MoveRow = [MoveKind, number, number, number, number, 0 | 1, Move["caster"], 0 | 1, 0 | 1, Move["when"], 1?];
 type TrapRow = ["h", ...Row, number, number, 0 | 1 | 2] | ["m", ...MoveRow] | ["p" | "t", number, number, number, number, number];
-type Entry = { s: "ok" | "p" | "r" | "x" | "u"; bu?: 1; rb?: 1; fc?: 1; pg?: number; ms?: number; ic?: number; mv?: MoveRow[]; mx?: 1; su?: [[number, number, number, number, number, number, number[], -1 | 0 | 1][], [number, number, number] | null, number, number, 0 | 1]; gv?: [BuffStat, number, number, number, number, number, number, number][]; die?: 1; clr?: 1; st?: 135 | 4168 | 4169; tr?: [number, number, number, TrapRow[], 0 | 1]; r: [number, number, Row[], Row[], BuffRow[]][] };
+type ExtraRow = [string, number, number, number, number, 0 | 1 | 2, number, number, number, number, 1?];
+type Entry = { s: "ok" | "p" | "r" | "x" | "u"; bu?: 1; rb?: 1; fc?: 1; pg?: number; ms?: number; ic?: number; mv?: MoveRow[]; mx?: 1; su?: [[number, number, number, number, number, number, number[], -1 | 0 | 1][], [number, number, number] | null, number, number, 0 | 1]; gv?: [BuffStat, number, number, number, number, number, number, number][]; die?: 1; clr?: 1; st?: 135 | 4168 | 4169; tr?: [number, number, number, TrapRow[], 0 | 1]; xt?: ExtraRow[]; gl?: [Glyph["when"], number, number, number, number, Row[], ExtraRow[]][]; r: [number, number, Row[], Row[], BuffRow[]][] };
 const STATUS = { ok: "ok", p: "partial", r: "random", x: "undecoded", u: "none" } as const;
 const DATA = raw as unknown as Record<string, Entry>;
 const hit = (r: Row): Hit => ({ kind: r[0] === "s" ? "steal" : "damage", el: r[1], min: r[2], max: r[3], shape: r[4], p1: r[5], p2: r[6] });
@@ -80,6 +94,8 @@ const trapEffect = (r: TrapRow): TrapEffect => {
   if (r[0] === "m") return { do: "move", move: move(r.slice(1) as MoveRow) };
   return { do: r[0] === "p" ? "mp" : "taken", n: r[1], turns: r[2], zone: { shape: r[3], p1: r[4], p2: r[5] } };
 };
+
+const extra = ([kind, min, max, turns, wait, when, to, shape, p1, p2, each]: ExtraRow): Extra => ({ kind, min, max, turns, wait, when: (["now", "start", "end"] as const)[when], to, zone: { shape, p1, p2 }, each: !!each });
 
 export function damageOf(spellId: number): SpellDamage | null {
   const d = DATA[String(spellId)];
@@ -100,6 +116,8 @@ export function damageOf(spellId: number): SpellDamage | null {
       then: d.su[1] && { id: d.su[1][0], rank: d.su[1][1], turns: d.su[1][2] }, stays: d.su[2], dearer: !!d.su[4],
     } : null,
     gifts: (d.gv ?? []).map(([stat, min, max, duration, delay, shape, p1, p2]) => ({ stat, min, max, duration, delay, on: "ally", zone: { shape, p1, p2 } })),
+    extras: (d.xt ?? []).map(extra),
+    glyphs: (d.gl ?? []).map(([when, turns, shape, p1, p2, h, x]) => ({ when, turns, zone: { shape, p1, p2 }, hits: h.map(hit), extras: x.map(extra) })),
     dies: !!d.die,
     clears: !!d.clr,
     needs: d.st ? ({ 135: "evolved", 4168: "calm", 4169: "changed" } as const)[d.st] : null,
