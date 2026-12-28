@@ -3,7 +3,7 @@ import { bonusOf, boosted, total, type Active } from "./bonus";
 import { pushHit, spellHit, type Attacker, type Target } from "./damage";
 import { dist, inZone, key, reach, same, TRAINING, walk, type Cell } from "./grid";
 import { covers, play, type Moved, type Places } from "./moves";
-import { forSelf, gets, headsIn, isUsable, limitOf, type Cast, type SimSpell } from "./spells";
+import { forSelf, gets, isUsable, limitOf, type Cast, type SimSpell } from "./spells";
 
 /**
  * The best turn: which spells to cast, in which order, for the most damage on the dummy with the AP of the turn.
@@ -11,7 +11,7 @@ import { forSelf, gets, headsIn, isUsable, limitOf, type Cast, type SimSpell } f
  * Not looked at: traps, summons, and spells aimed anywhere else than at the dummy or the caster.
  */
 export type Base = { atk: Attacker; ap: number; range: number; crit: number };
-export type State = { places: Places; active: Active[]; spent: number; turn: number; casts: Cast[]; /** Share of its MP the caster has left (all of them unless said). */ share?: number };
+export type State = { places: Places; active: Active[]; spent: number; turn: number; casts: Cast[] };
 export type Step = { spell: SimSpell; aim: Cell; /** Average damage, critical hits included. */ damage: number };
 export type Best = { from: Cell; mp: number; steps: Step[]; damage: number; ap: number };
 
@@ -49,8 +49,8 @@ export function solver(spells: SimSpell[], base: Base, target: Target, level: nu
   const memo = new Map<string, Outcome | null>();
 
   /** What a cast does from here, limits aside; null when it cannot reach. */
-  const outcome = (s: SimSpell, { places, active, share }: State, k: string): Outcome | null => {
-    const id = `${s.id}#${k}#${share ?? 1}`;
+  const outcome = (s: SimSpell, { places, active }: State, k: string): Outcome | null => {
+    const id = `${s.id}#${k}`;
     const known = memo.get(id);
     if (known !== undefined) return known;
     const { me, dummy } = places;
@@ -65,7 +65,7 @@ export function solver(spells: SimSpell[], base: Base, target: Target, level: nu
       const first: Moved = play(s.moves.filter((m) => m.before), places, aim);
       const end = play(s.moves, places, aim);
       const crit = Math.max(0, Math.min(100, s.critChance + base.crit + total(mine, "crit"))) / 100;
-      const by = { melee: dist(first.me, first.dummy) <= 1, weapon: !!s.weapon, away: dist(aim, dummy), base: total(mine, "base", s.id) + headsIn(s, me, aim, [dummy], [me, ...(places.allies ?? []).map((a) => a.at)]), mp: share };
+      const by = { melee: dist(first.me, first.dummy) <= 1, weapon: !!s.weapon, away: dist(aim, dummy), base: total(mine, "base", s.id) };
       const inHit = (h: { shape: number; p1: number; p2: number }) => inZone(h.shape, h.p1, h.p2, me, aim, dummy);
       const normal = spellHit(s.hits.filter(inHit), s.status === "random", atk, on, by);
       const hard = spellHit(s.crit.filter(inHit), s.status === "random", atk, on, { ...by, crit: true });
@@ -155,7 +155,7 @@ export function solver(spells: SimSpell[], base: Base, target: Target, level: nu
     here: (start: State): Best => ({ from: start.places.me, mp: 0, ...best(start) }),
     /** The best turn after a walk of `mp` cells at most: a longer walk only when it deals more. */
     walking: (start: State, mp: number): Best =>
-      spots(start, mp).map((p) => ({ from: p.at, mp: p.mp, ...best({ ...start, share: p.mp && mp > 0 ? (start.share ?? 1) * (1 - p.mp / mp) : start.share, places: { ...start.places, me: p.at, ...(p.mp ? { meBefore: start.places.me } : {}) } }) }))
+      spots(start, mp).map((p) => ({ from: p.at, mp: p.mp, ...best({ ...start, places: { ...start.places, me: p.at, ...(p.mp ? { meBefore: start.places.me } : {}) } }) }))
         .reduce((a, b) => (b.damage > a.damage || (b.damage === a.damage && b.mp < a.mp) ? b : a)),
   };
 }

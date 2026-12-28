@@ -70,11 +70,8 @@ function useExtraText(atk: Attacker) {
     if (k === "hg") return { icon: "heal", text: t("koliGivesLife", { n }) };
     if (k === "sl") return { icon: "shield", text: `${t(e.each ? "koliShieldEach" : "koliShield", { n: Math.floor((e.min * (atk.level ?? 200)) / 100).toLocaleString(lang) })}${lasts}` };
     if (k === "sm") return { icon: "shield", text: `${t("koliShieldPct", { n })}${lasts}` };
-    if (k === "d" && el && e.when === "late") return { icon: `res${upper(el)}`, text: `${t("koliLate", { el: t(`poutchEl_${el}`), n })} (${t("poutchIn", { n: e.wait })})` };
     if (k === "d" && el) return { icon: `res${upper(el)}`, text: `${t("koliPoison", { el: t(`poutchEl_${el}`), n })}${lasts}` };
     const m = /^(ap|mp)([!+]?)$/.exec(e.kind);
-    if (m && e.min >= 100) return { icon: "mpLoss", text: `${t("koliRooted")}${lasts}` };
-    if (e.min >= 100 && (e.kind === "meleeRes" || e.kind === "rangedRes")) return { icon: e.kind, text: `${t(e.kind === "meleeRes" ? "koliImmuneMelee" : "koliImmuneRanged")}${lasts}` };
     if (m) return { icon: `${m[1]}Loss`, text: `${t(m[2] === "+" ? "koliSteals" : m[2] === "!" ? "koliTakesSure" : "koliTakes", { n: e.min, what: t(`stat.${m[1] as "ap" | "mp"}`) })}${e.wait || e.turns > 1 ? lasts : ""}` };
     const stat = e.kind as BuffStat;
     return { icon: BONUS_ICON[stat] ?? stat, text: `${buffText({ stat, value: e.min })}${lasts}` };
@@ -83,19 +80,6 @@ function useExtraText(atk: Attacker) {
 const Lines = ({ list }: { list: { icon: string; text: string }[] }) => (
   <ul className="space-y-0.5 text-sm">{list.filter((x, i) => i === list.findIndex((o) => o.text === x.text)).map((x, i) => <li key={i} className="flex items-start gap-1.5"><StatIcon k={x.icon} className="mt-0.5" />{x.text}</li>)}</ul>
 );
-
-/** What the damage of a spell depends on: who stands in the zone, the MP left, the distance to the centre, summon or player. */
-export function DamageNotes({ spell, atk }: { spell: Pick<SimSpell, "hits" | "perHead" | "onSummons">; atk: Attacker }) {
-  const t = useTranslations("Dofus");
-  const other = spell.onSummons?.hits[0];
-  const lines = [
-    spell.perHead && t(spell.perHead.all ? "poutchPerHeadAll" : "poutchPerHead", { n: spell.perHead.n }),
-    spell.hits.some((h) => h.byMp) && t("poutchByMp"),
-    other && t("poutchOnSummons", { el: t(`poutchEl_${elementOf(other.el, atk.chars)}`), n: span(other) }),
-    spell.hits.some((h) => h.steps) && t("poutchFalloff"),
-  ].filter(Boolean);
-  return lines.length ? <p className="text-xs text-muted-foreground">{lines.join(" ")}</p> : null;
-}
 
 /** What a spell gives and takes, and the glyphs it lays. */
 export function EffectDetail({ spell, atk }: { spell: Pick<SimSpell, "extras" | "glyphs">; atk: Attacker }) {

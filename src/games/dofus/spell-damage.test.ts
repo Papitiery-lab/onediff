@@ -20,7 +20,7 @@ describe("spell damage", () => {
     }
   });
   it("only gives elements the spell's own text names (independent control)", () => {
-    const words = { w: /\beau\b/i, e: /\bterre\b/i, a: /\bair\b/i, f: /\bfeu\b/i, n: /neutre/i, b: /meilleur élément|meilleurs et pires éléments/i, z: /pires? éléments?/i };
+    const words = { w: /\beau\b/i, e: /\bterre\b/i, a: /\bair\b/i, f: /\bfeu\b/i, n: /neutre/i, b: /meilleur élément/i, z: /pire élément/i };
     for (const s of spells as unknown as { i: number; d: string[] }[]) for (const r of damageOf(s.i)!.ranks) for (const h of r.hits) expect(s.d[0]).toMatch(words[h.el]);
   });
   it("does not add the damage of a state to the direct hit (Monnaie Sonnante, Péril)", () => {

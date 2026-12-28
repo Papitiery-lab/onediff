@@ -10,7 +10,7 @@ import { ARENAS } from "../poutch/arenas";
 import { randomFoe, redrawn, resized, type AnyBuild, type Fighter, type Setup } from "../poutch/setup";
 import { ArenaPicker, ArenaPlan } from "./arena-picker";
 import { ClassFigure } from "./class-figure";
-import { firstBuild, iconsOf, OFFICIAL, suits } from "./fight-builds";
+import { firstBuild, iconsOf, OFFICIAL } from "./fight-builds";
 import { GLASS, ICON_BUTTON } from "./full-screen";
 import { sampleFor } from "./gear-picker";
 import { Dummy } from "./poutch-board";
@@ -60,7 +60,7 @@ export function FightLobby({ mode, first, cat, builds, saved, onPoutch, onStart,
   const level = builds.get(setup.seats[0].buildId)?.level ?? 200;
   const change = (seat: number, f: Partial<Fighter>) => setSetup({ ...setup, seats: setup.seats.map((x, i) => (i === seat ? { ...x, ...f } : x)) });
   const chooseSize = (n: number) => { setKoli(true); if (n === size) return; setSetup(resized(setup, n, OFFICIAL, slugs, level, Math.random)); setOpen(null); };
-  const chooseClass = (who: number, cls: string) => { const b = builds.get(setup.seats[who].buildId); change(who, { cls, ...(setup.seats[who].buildId && !suits(b ?? null, cls) ? { buildId: firstBuild(cls, cat) } : {}) }); };
+  const chooseClass = (who: number, cls: string) => { const b = builds.get(setup.seats[who].buildId); change(who, { cls, ...(b?.cls && b.cls !== cls ? { buildId: firstBuild(cls, cat) } : {}) }); };
   const draw = () => setSetup(redrawn(setup, OFFICIAL, slugs, level, Math.random));
   const card = (on: boolean, pick: () => void, sign: ReactNode, name: string, text: string) => (
     <button type="button" aria-pressed={on} onClick={pick} className={cn("rounded-xl border-2 p-3 text-left sm:p-4", on ? "border-info bg-[#17305c]" : "border-white/15 bg-[#160d12]/90 hover:border-white/50")}>
@@ -104,13 +104,13 @@ export function FightLobby({ mode, first, cat, builds, saved, onPoutch, onStart,
           <h3 className={cn("font-bold", mine ? "text-info-text" : "text-[#ff9d8d]")}>{t(mine ? "poutchYou" : "foe")}</h3>
           {!mine && <button type="button" onClick={draw} aria-label={t("koliDraw")} title={t("koliDraw")} className="flex h-11 min-w-11 items-center justify-center gap-2 rounded-lg border border-white/20 px-2 text-sm font-semibold hover:border-white/50"><Dices className="size-5" aria-hidden /><span className="max-sm:hidden">{t("koliDraw")}</span></button>}
         </div>
-        <button type="button" onClick={() => setOpen(open === who ? null : who)} aria-expanded={open === who} aria-label={`${nameOf(who)} : ${info ? classLabel(info, lang) : ""}, ${t("koliChange")}`} className="group flex w-full flex-col items-center gap-2 rounded-lg text-center sm:flex-row sm:gap-3 sm:text-left">
-          <ClassFigure cls={f.cls} sex={f.sex ?? "m"} icons={iconsOf(build, cat)} label="" className="h-28 w-24 shrink-0" />
-          <span className="block w-full min-w-0 flex-1 space-y-2">
-            <span className="block leading-tight"><b className="block truncate text-lg">{info ? classLabel(info, lang) : ""}</b><span className="line-clamp-2 min-h-[2lh] text-xs text-muted-foreground sm:min-h-0">{build ? buildName(build, lang) : t("poutchNoGear")}</span></span>
-            <span className="flex h-11 w-full items-center justify-center gap-1.5 rounded-lg border border-white/25 px-2 text-sm font-semibold group-hover:border-white/50 group-aria-expanded:border-info">{t("koliChange")}<ChevronDown className={cn("size-4 shrink-0 transition-transform", open === who && "rotate-180")} aria-hidden /></span>
-          </span>
-        </button>
+        <div className="flex flex-col items-center gap-2 text-center sm:flex-row sm:gap-3 sm:text-left">
+          <ClassFigure cls={f.cls} sex={f.sex ?? "m"} icons={iconsOf(build, cat)} label={info ? classLabel(info, lang) : ""} className="h-28 w-24 shrink-0" />
+          <div className="w-full min-w-0 flex-1 space-y-2">
+            <p className="leading-tight"><b className="block truncate text-lg">{info ? classLabel(info, lang) : ""}</b><span className="line-clamp-2 min-h-[2lh] text-xs text-muted-foreground sm:min-h-0">{build ? buildName(build, lang) : t("poutchNoGear")}</span></p>
+            <button type="button" onClick={() => setOpen(open === who ? null : who)} aria-expanded={open === who} className="flex h-11 w-full items-center justify-center gap-1.5 rounded-lg border border-white/25 px-2 text-sm font-semibold hover:border-white/50 aria-expanded:border-info">{t("koliChange")}<ChevronDown className={cn("size-4 transition-transform", open === who && "rotate-180")} aria-hidden /></button>
+          </div>
+        </div>
       </section>
     );
   };
@@ -125,24 +125,6 @@ export function FightLobby({ mode, first, cat, builds, saved, onPoutch, onStart,
             return b && <button key={el} type="button" aria-pressed={f.buildId === b.id} title={buildName(b, lang)} onClick={() => change(who, { buildId: b.id })} className={cn("flex min-h-11 items-center justify-center gap-1.5 rounded-lg border px-1 text-xs", f.buildId === b.id ? "border-info bg-info/15 font-semibold" : "border-border hover:border-info/50")}><StatIcon k={cap} className="size-5" />{t(`poutchEl_${el}`)}</button>;
           })}
         </div>
-        {saved.length > 0 && (
-          <div className="space-y-1">
-            <p className="text-sm font-semibold">{t("myBuilds")}</p>
-            <div className="-mx-3 flex gap-2 overflow-x-auto px-3 pb-1 [scrollbar-width:none]">
-              {[...saved].sort((a, b) => Number(b.cls === f.cls) - Number(a.cls === f.cls)).map((b) => {
-                const of = b.cls ? cat.classBySlug.get(b.cls) : null;
-                const on = f.buildId === b.id;
-                return (
-                  <button key={b.id} type="button" aria-pressed={on} onClick={() => change(who, { buildId: b.id, ...(b.cls ? { cls: b.cls } : {}) })} className={cn("flex min-h-14 w-48 shrink-0 items-center gap-2 rounded-lg border px-2 text-left", on ? "border-info bg-info/15" : "border-border hover:border-info/50")}>
-                    <ClassFigure cls={b.cls || f.cls} sex={f.sex ?? "m"} icons={iconsOf(b, cat)} label="" className="h-12 w-9 shrink-0" />
-                    <span className="min-w-0 leading-tight"><b className="block truncate text-sm">{b.name}</b><span className="block truncate text-xs text-muted-foreground">{[of && classLabel(of, lang), t("lvl", { n: b.level })].filter(Boolean).join(", ")}</span></span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        )}
-        {saved.length === 0 && <p className="text-xs text-muted-foreground">{t("koliNoBuilds")}</p>}
         <label className="block space-y-1 text-sm font-semibold">
           <span>{t("poutchAllGear")}</span>
           <select value={f.buildId} onChange={(e) => { const b = builds.get(e.target.value); change(who, { buildId: e.target.value, ...(b?.cls ? { cls: b.cls } : {}) }); }} className="h-11 w-full rounded-lg border border-border bg-background px-2 text-sm font-medium">

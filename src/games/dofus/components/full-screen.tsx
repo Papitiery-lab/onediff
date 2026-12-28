@@ -32,7 +32,7 @@ export function FullPage({ label, children }: { label: string; children: ReactNo
       setHost(null);
     };
   }, []);
-  return host && createPortal(<main aria-label={label} className="fight-page dark fixed inset-0 z-[var(--z-modal)] overflow-hidden bg-[#160d12] text-foreground">{children}</main>, host);
+  return host && createPortal(<main aria-label={label} className="dark fixed inset-0 z-[var(--z-modal)] overflow-hidden bg-[#160d12] text-foreground">{children}</main>, host);
 }
 
 /** The browser's own full screen, where it exists. */

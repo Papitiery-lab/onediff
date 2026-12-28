@@ -7,7 +7,6 @@ import type { AnyBuild } from "../poutch/setup";
 import { sheetOf } from "../poutch/sheet";
 import { spellsOf } from "../poutch/spells";
 import { creatureOf } from "../poutch/summons";
-import { sampleFor } from "./gear-picker";
 import { useBuilds } from "./my-data";
 
 export const OFFICIAL = starters as unknown as GalleryBuild[];
@@ -23,32 +22,9 @@ export function useAllBuilds(extra: AnyBuild | null) {
 export const iconsOf = (build: AnyBuild | null, cat: Catalog): Partial<Record<SlotId, string>> =>
   Object.fromEntries(SLOT_IDS.flatMap((s) => { const it = build?.slots[s] == null ? undefined : cat.itemById.get(build.slots[s] as number); return it ? [[s, itemIcon(it.ic).replace("-64.png", "-128.png")]] : []; }));
 
-const LETTER = { e: "str", f: "int", w: "cha", a: "agi" } as const;
-/**
- * The element a class hits hardest with, all its spells together: base damage for an AP, what a spell gains cast after cast included.
- * Close calls are common (the classes are balanced), so it only says what to wear first.
- */
-export function mainElement(classId: number): "str" | "int" | "cha" | "agi" {
-  const sum = { str: 0, int: 0, cha: 0, agi: 0 };
-  for (const s of spellsOf(classId)) {
-    if (s.common || s.status === "random") continue;
-    const gain = s.buffs.reduce((n, b) => n + (b.stat === "base" ? b.min : 0), 0);
-    for (const h of s.hits) if (h.el in LETTER) sum[LETTER[h.el as keyof typeof LETTER]] += ((h.min + h.max) / 2 + gain) / Math.max(1, s.ap);
-  }
-  return (Object.keys(sum) as (keyof typeof sum)[]).reduce((a, b) => (sum[b] > sum[a] ? b : a));
-}
-
-/** Changing class keeps a gear of the player, and trades one of ours for what suits the new class. */
-export const suits = (build: AnyBuild | null, cls: string) => !!build && !OFFICIAL.some((b) => b.id === build.id) && (!build.cls || build.cls === cls);
-
-/** The build a class starts with: made for it, else for its strongest element, and one that lets it summon when that is what it does. */
+/** The build a class starts with: one that lets it summon, when that is what it does. */
 export function firstBuild(slug: string, cat: Catalog): string {
-  const id = cat.classBySlug.get(slug)?.i ?? 0;
-  const el = mainElement(id);
-  const best = sampleFor(OFFICIAL, slug, el);
-  const all = OFFICIAL.filter((b) => !b.cls);
-  // Those of its element first, the one that shows it best before the others.
-  const open = [...(best && !best.cls ? [best] : []), ...all.filter((b) => b !== best && b.mode?.el?.[0] === el), ...all.filter((b) => b.mode?.el?.[0] !== el)];
-  const needs = spellsOf(id).some((s) => !s.common && s.summon?.rows.some((x) => creatureOf(x.id, x.rank)?.slot));
+  const open = OFFICIAL.filter((b) => !b.cls);
+  const needs = spellsOf(cat.classBySlug.get(slug)?.i ?? 0).some((s) => !s.common && s.summon?.rows.some((x) => creatureOf(x.id, x.rank)?.slot));
   return (OFFICIAL.find((b) => b.cls === slug) ?? (needs ? open.find((b) => sheetOf(b, cat).summons >= 3) : undefined) ?? open[0])?.id ?? "";
 }

@@ -4,7 +4,7 @@ import { castIn, endTurn, foesOf, heroId, laidFor, newDuel, passTurn, refusalIn,
 import { joined } from "./duel-effects";
 import { at, type Cell } from "./grid";
 import { NO_AID, type Aid, type Sheet } from "./sheet";
-import { partly, spellsOf, waitOf } from "./spells";
+import { spellsOf } from "./spells";
 
 const five = (n: number) => ({ neutral: n, earth: n, fire: n, water: n, air: n });
 const atk = (p: Partial<Attacker> = {}): Attacker => ({ chars: five(300), power: 100, damage: 0, elementDamage: five(0), critDamage: 0, spellPct: 0, weaponPct: 0, meleePct: 0, rangedPct: 0, pushDamage: 0, level: 200, ...p });
@@ -198,36 +198,5 @@ describe("traps and glyphs", () => {
     expect(usable(spell(hero(SRAM), "Piège Sournois"))).toBe(true);
     expect(usable(spell(hero(CRA), "Flèche Harcelante"))).toBe(true);
     expect(usable(spell(hero(12), "Karcham"))).toBe(false);
-  });
-});
-
-describe("states that let nothing through, and turns to wait", () => {
-  it("Duel: out of reach from afar, open up close, and nobody walks", () => {
-    const i = hero(IOP), c = hero(CRA);
-    const d = endTurn(cast(fight(i, c), "Duel", by(1)).duel);
-    expect(foe(d).mp).toBe(0);
-    const strike = (name: string) => castIn(d, heroId(1), spell(c, name), A, half).event.hurt[0]?.n ?? 0;
-    expect(d.players[0].hero.spells.some((s) => s.name[0] === "Emprise")).toBe(true);
-    expect(me(d).guard).toEqual({ melee: 0, ranged: 100 });
-    expect(foe(d).guard.ranged).toBe(100);
-    expect(strike("Flèche Glacée")).toBeGreaterThan(0);
-  });
-  it("Emprise: nothing gets through at all", () => {
-    const i = hero(IOP);
-    const d = cast(fight(i, hero(CRA)), "Emprise", by(1)).duel;
-    expect(castIn(d, 0, spell(i, "Pression"), by(1), half).event.hurt.reduce((n, h) => n + h.n, 0)).toBe(0);
-    expect(foe(endTurn(d)).mp).toBe(0);
-    // Over when its caster plays again.
-    expect(foe(endTurn(endTurn(d))).guard).toEqual({ melee: 0, ranged: 0 });
-  });
-  it("counts the turns before a spell comes back", () => {
-    const s = { id: 1, cooldown: 3, firstTurn: 0 };
-    expect([5, 6, 7, 8].map((turn) => waitOf(s, turn, [{ spell: 1, turn: 2 }, { spell: 1, turn: 5 }]))).toEqual([3, 2, 1, 0]);
-    expect(waitOf(s, 4, [])).toBe(0);
-    expect(waitOf({ ...s, firstTurn: 1 }, 1, [])).toBe(1);
-  });
-  it("tells the spells it only plays in part", () => {
-    expect(partly(spell(hero(IOP), "Duel"))).toBe(true);
-    expect(partly(spell(hero(IOP), "Couperet"))).toBe(false);
   });
 });

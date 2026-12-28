@@ -4,7 +4,7 @@
 // Both are unofficial extractions of Ankama's game data: see the project note "dofus-pvp-etude" before opening the pages to the public.
 import { writeFileSync, mkdirSync } from "node:fs";
 import { weaponRules } from "./dofus-weapon-rules.mjs";
-import { extras, glyphs, atOnce, clears, decode, dependsOn, dies, gifts, moves, perHead, READ, FRESH, ONE_LINE, oneLine, settle, stays, summons, sureBuffs, trap, verdict, DMG, SCALING, LAUNCH } from "./dofus-spell-decode.mjs";
+import { extras, glyphs, atOnce, clears, decode, dependsOn, dies, gifts, moves, READ, settle, stays, summons, sureBuffs, trap, verdict, DMG, SCALING, LAUNCH } from "./dofus-spell-decode.mjs";
 
 const OUT = new URL("../src/games/dofus/data/", import.meta.url);
 const API = "https://api.dofusdu.de/dofus3/v1";
@@ -243,21 +243,14 @@ for (const x of [...spells, ...creatureSpells]) {
   const ranks = ranksOf.get(x.i);
   const top = ranks.at(-1);
   const text = (x.d[0] ?? "").replace(/\{\{[^}]*::([^}]*)\}\}/g, "$1");
-  const lines = (l) => {
-    const d = decode(l, subDamage, creature || FRESH.has(x.n), x.c === BELLAPHONE);
-    return creature ? d : ONE_LINE[x.n] !== undefined ? { ...d, hits: oneLine(l, ONE_LINE[x.n]), random: [], other: true } : FRESH.has(x.n) ? { ...d, other: true } : d;
-  };
-  const crit = settle(ranks.map((l) => lines(l.criticalEffect)), text);
-  const read = settle(ranks.map((l, i) => ({ g: l.grade, ap: l.apCost, ...lines(l.effects), c: crit[i] })), text);
+  const crit = settle(ranks.map((l) => decode(l.criticalEffect, subDamage, creature, x.c === BELLAPHONE)), text);
+  const read = settle(ranks.map((l, i) => ({ g: l.grade, ap: l.apCost, ...decode(l.effects, subDamage, creature, x.c === BELLAPHONE), c: crit[i] })), text);
   const s = verdict(read, text);
   const unsure = read.some((r) => r.drawn || sureBuffs(r.buffs, text, x.n) === null);
   const known = read.map((r) => (unsure ? [] : sureBuffs(r.buffs, text, x.n)));
   const mv = moves(top.effects, x.n);
   const su = summons(top.effects);
   const gv = gifts(top.effects);
-  const pe = perHead(top.effects, x.n);
-  // What it deals to summons, when it is not what it deals to players: [hits, critical hits].
-  const mates = read.at(-1).mates && !read.at(-1).other ? [read.at(-1).mates, read.at(-1).c.mates ?? []] : null;
   const tr = trap(top.effects, (i) => ranksOf.get(i));
   const xt = extras(top.effects, x.n);
   const gl = glyphs(top.effects, (i) => ranksOf.get(i), x.n);
@@ -266,14 +259,14 @@ for (const x of [...spells, ...creatureSpells]) {
   const shown = s !== "x" && s !== "u";
   damage[x.i] = {
     s,
-    ...((unsure && !pe) || (READ[x.n] && known.at(-1).length && dependsOn(text)) ? { bu: 1 } : {}), // has bonuses that depend on something: not stated
+    ...(unsure || (READ[x.n] && known.at(-1).length && dependsOn(text)) ? { bu: 1 } : {}), // has bonuses that depend on something: not stated
     ...(top.rangeCanBeBoosted ? { rb: 1 } : {}), ...(top.needFreeCell ? { fc: 1 } : {}),
     ...(top.maxCastPerTarget > 0 ? { pg: top.maxCastPerTarget } : {}), ...(top.maxStack > 0 ? { ms: top.maxStack } : {}), ...(top.initialCooldown > 0 ? { ic: top.initialCooldown } : {}),
     // [rank, AP, hits (or the random alternatives when s = "r"), the same on a critical hit, bonuses on the caster]
     ...(mv.moves.length ? { mv: mv.moves } : {}), ...(mv.other ? { mx: 1 } : {}), ...(tr ? { tr } : {}), ...(xt.length ? { xt } : {}), ...(gl.length ? { gl } : {}),
     // su: [creatures, what takes their place later, turns they stay, how many at once, 1 = one more AP for each already there]
     ...(su ? { su: [su.rows, su.then, stays(text), atOnce(text) || (su.rows.length === 1 && su.rows[0][2] === 1 ? 1 : 0), /augmente de 1 pour chaque/.test(text) ? 1 : 0] } : {}),
-    ...(gv.length ? { gv } : {}), ...(pe ? { pe } : {}), ...(mates && shown ? { j: mates } : {}), ...(creature && dies(top.effects) ? { die: 1 } : {}), ...(clears(top.effects) ? { clr: 1 } : {}), ...(creature && needs(top) ? { st: needs(top) } : {}),
+    ...(gv.length ? { gv } : {}), ...(creature && dies(top.effects) ? { die: 1 } : {}), ...(clears(top.effects) ? { clr: 1 } : {}), ...(creature && needs(top) ? { st: needs(top) } : {}),
     r: read.map((r, i) => [r.g, r.ap, shown ? (s === "r" ? r.random : r.hits) : [], shown ? (s === "r" ? r.c.random : r.c.hits) : [], known[i].map(short)]),
   };
 }
