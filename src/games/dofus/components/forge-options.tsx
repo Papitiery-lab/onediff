@@ -104,7 +104,7 @@ export function ForgeOptions({ options, cat, onChange }: { options: Options; cat
       </Group>
       <Group title={t("optDraco")}>
         <Line on={mage.dracoAttack} title={t("optDracoAttack")} onChange={(v) => m({ dracoAttack: v })}>
-          <ul className="grid grid-cols-5 gap-1.5 text-center text-xs leading-tight tracking-tight">
+          <ul className="grid grid-cols-3 gap-1.5 text-center sm:grid-cols-5 text-xs leading-tight tracking-tight">
             {GOES.map(([kind, to]) => (
               <li key={kind} className="flex min-w-0 flex-col items-center gap-1.5 rounded-lg border border-border bg-background py-2"><DracoGem kind={kind} /><b>{t(`draco.${kind}` as "draco.str")}</b><span className="text-muted-foreground">{t(to as "elEarth")}</span></li>
             ))}

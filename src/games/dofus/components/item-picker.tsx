@@ -80,6 +80,7 @@ export function ItemPicker({ cat, slot, title, level, maxLevel = level, lang, fi
   const [unfold, setUnfold] = useState(false);
   const [shown, setShown] = useState(STEP);
   const box = useRef<HTMLDivElement>(null);
+  const search = useRef<HTMLInputElement>(null);
   const end = useRef<HTMLDivElement>(null);
   const label = (k: string) => t(`stat.${k}` as "stat.ap");
   const set = (p: Partial<ItemFilters>) => { onFilters({ ...filters, ...p }); setShown(STEP); };
@@ -115,6 +116,8 @@ export function ItemPicker({ cat, slot, title, level, maxLevel = level, lang, fi
     return () => { document.documentElement.style.overflow = old; };
   }, [phone]);
   useEffect(() => { box.current?.scrollTo({ top: 0 }); }, [slot]);
+  // With a keyboard, typing searches at once. On a phone it would open the keyboard over the list.
+  useEffect(() => { if (!window.matchMedia(PHONE).matches) search.current?.focus({ preventScroll: true }); }, [slot]);
   // The next items come by themselves near the end of the list.
   useEffect(() => {
     if (!end.current || shown >= list.length) return;
@@ -133,7 +136,7 @@ export function ItemPicker({ cat, slot, title, level, maxLevel = level, lang, fi
         {children}
         <div className="relative">
           <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden />
-          <input type="search" value={filters.q} onChange={(e) => set({ q: e.target.value })} placeholder={t("searchItem")} aria-label={t("searchItem")} className="h-11 w-full rounded-lg border border-border bg-background pr-3 pl-9 text-base" />
+          <input ref={search} type="search" value={filters.q} onChange={(e) => set({ q: e.target.value })} placeholder={t("searchItem")} aria-label={t("searchItem")} className="h-11 w-full rounded-lg border border-border bg-background pr-3 pl-9 text-base" />
         </div>
         {(phone || folded) && (
           <button type="button" aria-expanded={!folded} onClick={() => setUnfold(folded)} className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-border px-3 text-sm">
