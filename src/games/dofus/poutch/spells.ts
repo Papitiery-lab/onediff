@@ -167,8 +167,19 @@ export function gets(s: Pick<SimSpell, "buffs" | "gifts">, b: Buff, caster: numb
   return inside.filter((n) => (n === caster ? !gift : !!b.zone && !b.spell) && (!twice || (n !== 0) === gift));
 }
 /** Families of the spell list: an attack that also moves is in both. */
-export type Family = "hit" | "bonus" | "move" | "trap" | "summon";
+export type Family = "hit" | "bonus" | "guard" | "move" | "trap" | "summon";
 export const familiesOf = (s: SimSpell): Family[] => [...(s.hits.length ? ["hit" as const] : []), ...(s.buffs.length || s.gifts.length ? ["bonus" as const] : []), ...(s.moves.length ? ["move" as const] : []), ...(s.trap ? ["trap" as const] : []), ...(s.summon ? ["summon" as const] : [])];
+
+/** The families in a duel, where heals, shields, glyphs and AP or MP taken away are played too. */
+export function duelFamiliesOf(s: SimSpell): Family[] {
+  const kinds = s.extras.map((e) => e.kind.split(".")[0]);
+  const own = new Set<Family>(familiesOf(s));
+  if (kinds.some((k) => /^(h|hp|hd|hg|sl|sm|regen)$/.test(k))) own.add("guard");
+  if (s.glyphs.length) own.add("trap");
+  if (kinds.some((k) => k === "d" || /^(ap|mp)[!+]?$/.test(k))) own.add("hit");
+  if (!own.size && kinds.length) own.add("bonus");
+  return (["hit", "bonus", "guard", "move", "trap", "summon"] as const).filter((f) => own.has(f));
+}
 
 export const isUsable = (s: SimSpell) => s.status !== "no" && s.needs !== "evolved";
 

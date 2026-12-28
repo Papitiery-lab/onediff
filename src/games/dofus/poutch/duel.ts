@@ -199,21 +199,21 @@ function whole(t: Team, list: Ally[]): Mate[] {
   });
 }
 
-/** Walks to a cell, or null when it is out of reach. A trap on the way ends the walk there. `ap`: lost to the enemies it leaves; `to`: where it stopped. */
-export function walkIn(d: Duel, who: number, to: Cell, roll: Roll = null): Told & { mp: number; ap: number; to: Cell; sprung: Sprung[]; dead: number[] } | null {
+/** Walks to a cell, or null when it is out of reach. A trap on the way ends the walk there. `ap`, `held`: AP and MP lost to the enemies it leaves; `to`: where it stopped. */
+export function walkIn(d: Duel, who: number, to: Cell, roll: Roll = null): Told & { mp: number; ap: number; held: number; to: Cell; sprung: Sprung[]; dead: number[] } | null {
   const u = unitOf(d, who);
   if (!u || same(u.at, to)) return null;
   const roads = roadsOf(d, who);
   let stop = roads.get(key(to));
   if (!stop) return null;
   for (let s: typeof stop | undefined = stop; s && s.from !== null; s = roads.get(s.from)) if (d.traps.some((t) => covers(t, s!.c))) stop = s;
-  const { c, n, ap } = stop;
+  const { c, n, ap, cells } = stop;
   const end = stepTo("me", c, seenFrom(d, u));
   const walked: Duel = { ...d, sides: alter(placed(d, u, end), who, (x) => ({ ...x, spent: { ap: x.spent.ap + ap, mp: x.spent.mp + n } })) };
   const burst = end.sprung.length ? blast(walked, u, end.sprung, roll) : { duel: walked, notes: [] };
   const soaked = d.grounds.length ? drain(burst.duel, who, roll, u.at) : { duel: burst.duel, notes: [] };
   const { duel, gone } = bury(soaked.duel);
-  return { duel, notes: [...burst.notes, ...soaked.notes], mp: n, ap, to: c, sprung: end.sprung, dead: gone };
+  return { duel, notes: [...burst.notes, ...soaked.notes], mp: n, ap, held: n - cells, to: c, sprung: end.sprung, dead: gone };
 }
 
 /**

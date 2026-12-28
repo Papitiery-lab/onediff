@@ -198,8 +198,8 @@ export function tick(d: Duel, side: Side, when: "start" | "end", roll: Roll): To
   return { duel: next, notes };
 }
 
-/** One cell of a walk: MP and AP gone when it is reached (tackling included), and the cell before. */
-export type Step = { c: Cell; n: number; ap: number; from: string | null };
+/** One cell of a walk: MP and AP gone when it is reached (tackling included), how many cells away it is, and the cell before. */
+export type Step = { c: Cell; n: number; ap: number; cells: number; from: string | null };
 /** The share of its AP and MP someone keeps when leaving the side of these enemies: (flee + 2) / (2 x (lock + 2)) for each, never more than all. */
 const kept = (flee: number, locks: number[]) => locks.reduce((k, lock) => k * Math.min(1, Math.max(0, flee + 2) / (2 * (Math.max(0, lock) + 2))), 1);
 const walks = new WeakMap<Duel, Map<number, Map<string, Step>>>();
@@ -220,7 +220,7 @@ export function roadsOf(d: Duel, id: number): Map<string, Step> {
   const holders = u.free ? [] : unitsOf(d).filter((x) => x.side !== u.side && !x.mate?.creature.loose);
   const traps = laidFor(d, u.side);
   type Spot = Step & { done?: true };
-  const start: Spot = { c: u.at, n: 0, ap: 0, from: null };
+  const start: Spot = { c: u.at, n: 0, ap: 0, cells: 0, from: null };
   const seen = new Map<string, Spot>([[key(u.at), start]]);
   // The cheapest first; few cells are open at once, a plain list will do.
   const open = [start];
@@ -231,7 +231,7 @@ export function roadsOf(d: Duel, id: number): Map<string, Step> {
     if (s.done) continue;
     s.done = true;
     const here = key(s.c);
-    out.set(here, { c: s.c, n: s.n, ap: s.ap, from: s.from });
+    out.set(here, { c: s.c, n: s.n, ap: s.ap, cells: s.cells, from: s.from });
     // A trap ends the walk.
     if (s.from !== null && traps.some((t) => covers(t, s.c))) continue;
     const mp = u.mp - s.n;
@@ -246,7 +246,7 @@ export function roadsOf(d: Duel, id: number): Map<string, Step> {
       if (busy.has(k) || !d.field.on.has(k)) continue;
       const was = seen.get(k);
       if (was && (was.done || was.n < n || (was.n === n && was.ap <= ap))) continue;
-      const spot: Spot = { c, n, ap, from: here };
+      const spot: Spot = { c, n, ap, cells: s.cells + 1, from: here };
       if (was) was.done = true;
       seen.set(k, spot);
       open.push(spot);

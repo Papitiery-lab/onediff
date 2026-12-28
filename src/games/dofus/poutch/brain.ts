@@ -212,12 +212,12 @@ function search(start: Duel, id: number, j: Judge, stop: number, skill = 1): Nod
   const hope = (n: Node) => { const u = unitOf(n.d, id); return n.score + (u && n.d.over === null ? u.ap * rate : 0); };
   const mover = !first.hero;
   const spot = (d: Duel, u: Unit, c: Cell) => (mover ? -j.road(d.sides[otherSide(u.side)].at, c) : j.place(d, u, c));
-  const cellsFrom = (d: Duel, u: Unit) => [...roadsOf(d, id).values()].filter((x) => x.from !== null);
+  const cellsFrom = (d: Duel) => [...roadsOf(d, id).values()].filter((x) => x.from !== null);
 
   let top: Node = { d: start, acts: [], score: j.value(start), spent: 0 };
   let beam: Node[] = [top];
   // Places to start from: those where the most can be done, then those that are good to stand on.
-  const reachable = cellsFrom(start, first);
+  const reachable = cellsFrom(start);
   const targets = foesOf(start, first.side);
   const attacks = pool.filter((s) => s.hits.length && costIn(start, first, s) <= first.ap).map((s) => ({ s, far: maxRange(start, first, s), w: (spellHit(s.hits, s.status === "random", first.atk, NONE)?.avg ?? 0) / Math.max(1, s.ap) })).sort((a, b) => b.w - a.w).slice(0, 10);
   const screens = new Set([...start.walls, ...targets.filter((t) => !t.hero).map((t) => key(t.at))]);
@@ -249,7 +249,7 @@ function search(start: Duel, id: number, j: Judge, stop: number, skill = 1): Nod
     const u = unitOf(n.d, id);
     if (!u || n.d.over !== null || u.mp <= 0) continue;
     const here = spot(n.d, u, u.at);
-    const best = cellsFrom(n.d, u).map((x) => ({ c: x.c, v: spot(n.d, u, x.c) - x.n * 0.1 })).sort((a, b) => b.v - a.v)[0];
+    const best = cellsFrom(n.d).map((x) => ({ c: x.c, v: spot(n.d, u, x.c) - x.n * 0.1 })).sort((a, b) => b.v - a.v)[0];
     if (!best || best.v <= here + 1) continue;
     const w = walkIn(n.d, id, best.c);
     if (w && n.score + best.v - here > top.score) {
