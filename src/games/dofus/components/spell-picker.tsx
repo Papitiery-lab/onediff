@@ -1,0 +1,94 @@
+"use client";
+
+/* The spells of a build: for each spell, itself or its variant, as in the game. */
+import { useMemo, useState } from "react";
+import { createPortal } from "react-dom";
+import { useLocale, useTranslations } from "next-intl";
+import { Check, Construction, RotateCcw, Sparkles } from "lucide-react";
+import { cn } from "@/lib/utils";
+import type { Catalog } from "../catalog-lite";
+import type { Build } from "../model";
+import { usable } from "../poutch/duel";
+import { sheetOf } from "../poutch/sheet";
+import { spellsOf, type SimSpell } from "../poutch/spells";
+import { choicesOf, elementsIn, pick, takenIn } from "../poutch/variants";
+import { EL_NAME } from "./forge-goals";
+import { SpellCard } from "./spell-card";
+import { StatIcon } from "./stat-icon";
+import { TipCard, useTip } from "./tip";
+
+const CAP = { e: "str", f: "int", w: "cha", a: "agi" } as const;
+/** The elements a spell hits in. */
+const hitsIn = (s: SimSpell) => [...new Set(s.hits.flatMap((h) => (h.el in CAP ? [CAP[h.el as keyof typeof CAP]] : [])))];
+
+export function SpellPicker({ build, name, cat, onChange }: { build: Build; name: string; cat: Catalog; onChange: (spells: Build["spells"]) => void }) {
+  const t = useTranslations("Dofus");
+  const lang = useLocale() as "fr" | "en";
+  const en = lang === "en" ? 1 : 0;
+  const tips = useTip();
+  const [filter, setFilter] = useState<"all" | "mine" | "changed">("all");
+  const classId = cat.classBySlug.get(build.cls)?.i ?? 0;
+  const choices = useMemo(() => choicesOf(spellsOf(classId)), [classId]);
+  const sheet = useMemo(() => sheetOf(build, cat), [build, cat]);
+  const el = elementsIn(sheet, build.mode);
+  const chosen = choices.map((c) => takenIn(c, build.spells, el, build.level));
+  const taken = new Set(chosen.map((s) => s.id));
+  const elements = el.map((k) => t(EL_NAME[k])).join(", ");
+  const shown = choices.filter((c, i) => (filter === "mine" ? c.some((s) => hitsIn(s).some((k) => el.includes(k))) : filter === "changed" ? chosen[i] !== c[0] : true));
+  const told = tips.tip && choices.flat().find((s) => s.id === tips.tip!.id);
+  const action = "flex min-h-11 items-center justify-center gap-1.5 rounded-lg border px-3 text-sm font-semibold";
+
+  return (
+    <section aria-label={t("spellsTitle")} className="space-y-3">
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div className="min-w-0 flex-1 basis-72">
+          <h2 className="text-xl leading-tight font-bold">{t("spellsTitle")}<span className="font-medium text-muted-foreground">{lang === "en" ? ": " : " : "}{name}</span></h2>
+          <p className="mt-1 text-sm text-muted-foreground">{t("spellsHelp")}</p>
+        </div>
+        <div className="flex flex-wrap gap-2 max-sm:w-full max-sm:flex-col">
+          <button type="button" aria-pressed={!build.spells} onClick={() => onChange(undefined)} className={cn(action, build.spells ? "border-border hover:border-info/60" : "border-info bg-info/15")}>{build.spells ? <Sparkles className="size-4" aria-hidden /> : <Check className="size-4" aria-hidden />}{elements ? t("spellsAuto", { el: elements }) : t("spellsAutoNone")}</button>
+          <button type="button" onClick={() => onChange([])} className={cn(action, "border-border hover:border-info/60")}><RotateCcw className="size-4" aria-hidden />{t("spellsReset")}</button>
+        </div>
+      </div>
+      <div className="flex flex-wrap items-center gap-2">
+        <div role="group" aria-label={t("spellsFilter")} className="flex flex-wrap gap-2">
+          {(["all", "mine", "changed"] as const).map((f) => <button key={f} type="button" aria-pressed={filter === f} onClick={() => setFilter(f)} className={cn("min-h-10 rounded-full border px-3.5 text-sm font-semibold", filter === f ? "border-info bg-info/15" : "border-border text-muted-foreground hover:text-foreground")}>{t(`spellsFilter_${f}`)}</button>)}
+        </div>
+        <p className="text-sm text-muted-foreground"><span className="pointer-coarse:hidden">{t("spellsHover")}</span><span className="hidden pointer-coarse:inline">{t("spellsHold")}</span></p>
+      </div>
+      {!shown.length && <p className="rounded-xl border border-dashed border-border p-4 text-sm text-muted-foreground">{t(filter === "changed" ? "spellsNoneChanged" : "spellsNoneMine")}</p>}
+      <ul className="grid gap-2.5 md:grid-cols-2">
+        {shown.map((c) => (
+          <li key={c[0].id} role="radiogroup" aria-label={c[0].lineage ? t("spellsLineage") : c.map((s) => s.name[en]).join(t("spellsOr"))} className={cn("grid grid-cols-2 gap-1 rounded-xl border border-border bg-card p-1.5", c.length > 2 && "md:col-span-full md:grid-cols-3")}>
+            {c[0].lineage && <p className="col-span-full px-1 text-sm text-muted-foreground">{t("spellsLineage")}</p>}
+            {c.map((s) => {
+              const on = taken.has(s.id);
+              const late = s.level > build.level;
+              const can = usable(s);
+              return (
+                <button key={s.id} type="button" role="radio" aria-checked={on} aria-disabled={late || undefined} onClick={() => !late && !on && onChange(pick(choices, taken, s.id))} {...tips.bind(s.id)} className={cn("flex min-h-16 min-w-0 items-center gap-2.5 rounded-lg border-2 p-1.5 text-left select-none [-webkit-touch-callout:none]", on ? "border-info bg-info/15" : "border-transparent hover:border-info/40", late && "opacity-60")}>
+                  <span className="relative shrink-0">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={s.img} alt="" width={44} height={44} loading="lazy" draggable={false} className={cn("size-11 rounded-lg object-cover", !on && "opacity-85 saturate-75")} />
+                    {on && <span className="absolute -top-1.5 -right-1.5 grid size-5 place-items-center rounded-full bg-info-text text-background"><Check className="size-3.5" strokeWidth={3.5} aria-hidden /></span>}
+                  </span>
+                  <span className="min-w-0 leading-tight">
+                    <span lang={lang} className={cn("block text-sm break-words hyphens-auto", on ? "font-bold" : "font-medium")}>{s.name[en]}</span>
+                    <span className="mt-0.5 flex flex-wrap items-center gap-x-1 text-xs text-muted-foreground">
+                      {hitsIn(s).map((k) => <StatIcon key={k} k={k} className="size-3.5" />)}{hitsIn(s).length === 1 && `${t(EL_NAME[hitsIn(s)[0]])}, `}{s.ap} {t("stat.ap")}
+                      {late && <span>({t("lvl", { n: s.level })})</span>}
+                      {!can && <Construction className="size-3.5 text-mustard-text" role="img" aria-label={t("koliNotYet")} />}
+                    </span>
+                  </span>
+                </button>
+              );
+            })}
+          </li>
+        ))}
+      </ul>
+      {tips.tip && told && createPortal(<div className="dark relative z-[var(--z-modal)] text-foreground"><TipCard tip={tips.tip} label={told.name[en]} onClose={tips.close}>
+          <SpellCard spell={told} short now={{ cost: told.ap, max: Math.max(told.range.min, told.range.max + (told.rangeBoost ? sheet.range : 0)), self: false, atk: sheet.atk, crit: sheet.crit, why: null, left: 0, can: usable(told) }} />
+        </TipCard></div>, document.body)}
+    </section>
+  );
+}

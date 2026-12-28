@@ -90,6 +90,9 @@ export function withExo(exo: Build["exo"], slot: SlotId, value: Exo | null): Bui
   if (value) next[slot] = value;
   return next;
 }
+/** Spell choices read from outside: plain ids, each once. Those of another class have no effect. */
+export const cleanSpells = (v: unknown): number[] | undefined =>
+  Array.isArray(v) ? [...new Set(v.filter((x): x is number => Number.isInteger(x) && x > 0 && x < 1_000_000))].slice(0, 40) : undefined;
 /** Exos read from outside (share link, public build): known places and values only, each bonus once. */
 export function cleanExo(v: unknown): Build["exo"] {
   if (!v || typeof v !== "object") return undefined;
@@ -124,6 +127,8 @@ export type Build = {
   passives?: Passives;
   /** How it is played (elements when corrected by hand, style). No effect on the numbers. */
   mode?: PlayMode;
+  /** The spell variants chosen for its class, by spell id. Every other choice is the first spell of its pair. Absent: they follow the elements of the build. */
+  spells?: number[];
   scrolls: boolean;
   note: string;
   /** The craft workshop of this build: resources and items already owned. No effect on the numbers. */
@@ -292,12 +297,12 @@ export function parseItemList(text: string, items: Item[]): { slots: Partial<Rec
   return { slots, unknown };
 }
 
-type Packed = { n: string; c: string; l: number; r: Roll; s: number[]; p: number[]; sc: 0 | 1; o: string; x?: Build["exo"]; m?: PlayMode; u?: Build["rune"]; d?: Build["draco"]; w?: Forged };
+type Packed = { n: string; c: string; l: number; r: Roll; s: number[]; p: number[]; sc: 0 | 1; o: string; x?: Build["exo"]; m?: PlayMode; u?: Build["rune"]; d?: Build["draco"]; w?: Forged; v?: number[] };
 const POINT_ORDER: CapKey[] = ["vit", "wis", "str", "int", "cha", "agi"];
 
 /** A build as a short text for a share link (URL-safe). Nothing about the player is in it. */
 export function encodeBuild(b: Build): string {
-  const packed: Packed = { n: b.name, c: b.cls, l: b.level, r: b.roll, s: SLOT_IDS.map((s) => b.slots[s] ?? 0), p: POINT_ORDER.map((k) => b.points[k]), sc: b.scrolls ? 1 : 0, o: b.note, ...(b.exo && Object.keys(b.exo).length ? { x: b.exo } : {}), ...(b.mode ? { m: b.mode } : {}), ...(b.rune && Object.keys(b.rune).length ? { u: b.rune } : {}), ...(b.draco && Object.keys(b.draco).length ? { d: b.draco } : {}), ...(b.forged ? { w: b.forged } : {}) };
+  const packed: Packed = { n: b.name, c: b.cls, l: b.level, r: b.roll, s: SLOT_IDS.map((s) => b.slots[s] ?? 0), p: POINT_ORDER.map((k) => b.points[k]), sc: b.scrolls ? 1 : 0, o: b.note, ...(b.exo && Object.keys(b.exo).length ? { x: b.exo } : {}), ...(b.mode ? { m: b.mode } : {}), ...(b.rune && Object.keys(b.rune).length ? { u: b.rune } : {}), ...(b.draco && Object.keys(b.draco).length ? { d: b.draco } : {}), ...(b.forged ? { w: b.forged } : {}), ...(b.spells ? { v: b.spells } : {}) };
   const bytes = new TextEncoder().encode(JSON.stringify(packed));
   let bin = "";
   for (const x of bytes) bin += String.fromCharCode(x);
@@ -314,7 +319,9 @@ export function decodeBuild(code: string, id: string, now = new Date().toISOStri
     const rune = cleanPlaces(p.u, SLOT_IDS, isRune);
     const draco = cleanPlaces(p.d, SLOT_IDS, isDraco);
     const forged = cleanForged(p.w);
+    const spells = cleanSpells(p.v);
     return {
+      ...(spells ? { spells } : {}),
       ...(rune ? { rune } : {}),
       ...(draco ? { draco } : {}),
       ...(forged ? { forged } : {}),

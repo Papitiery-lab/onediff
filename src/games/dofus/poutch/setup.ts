@@ -4,6 +4,7 @@ import type { Build } from "../model";
 import { usable, type Hero } from "./duel";
 import { sheetOf } from "./sheet";
 import { spellsOf, weaponOf } from "./spells";
+import { takenBy } from "./variants";
 
 export type AnyBuild = Build | GalleryBuild;
 /** A player of the training: a class and the gear it wears, by its id ("" for none). */
@@ -16,7 +17,7 @@ export function heroOf({ cls, buildId }: Fighter, builds: ReadonlyMap<string, An
   const build = builds.get(buildId) ?? null;
   const weapon = build?.slots.weapon != null ? weaponOf(cat.itemById.get(build.slots.weapon), build.forged) : null;
   const sheet = sheetOf(build && { ...build, cls }, cat);
-  const known = spellsOf(cat.classBySlug.get(cls)?.i ?? 0).filter((s) => usable(s) && s.level <= (sheet.atk.level ?? 200));
+  const known = takenBy(spellsOf(cat.classBySlug.get(cls)?.i ?? 0), build, cls, sheet).filter(usable);
   return { cls, sheet, spells: [...known, ...(weapon && usable(weapon) ? [weapon] : [])] };
 }
 

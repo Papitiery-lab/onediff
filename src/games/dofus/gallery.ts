@@ -1,5 +1,5 @@
 import type { Build, ClassInfo, Item, ItemSet, Points } from "./model";
-import { CAP_KEYS, SLOT_IDS, cleanExo, computeBuild } from "./model";
+import { CAP_KEYS, SLOT_IDS, cleanExo, cleanSpells, computeBuild } from "./model";
 import { cleanForged, cleanPlaces, isDraco, isRune } from "./mage";
 import { cleanMode } from "./modes";
 
@@ -18,6 +18,7 @@ export type GalleryBuild = {
   draco?: Build["draco"];
   forged?: Build["forged"];
   mode?: Build["mode"];
+  spells?: Build["spells"];
   author: string;
   official: boolean;
   at: string;
@@ -69,8 +70,9 @@ export function cleanBuild(v: unknown): Omit<GalleryBuild, "id" | "author" | "of
   const draco = cleanPlaces(o.draco, SLOT_IDS, isDraco);
   const forged = cleanForged(o.forged);
   const mode = cleanMode(o.mode);
+  const spells = cleanSpells(o.spells);
   const roll = o.roll === "avg" || o.roll === "min" ? o.roll : "max";
-  return { name, cls: cleanText(o.cls, 40), level, roll, scrolls: o.scrolls !== false, slots, points, ...(exo ? { exo } : {}), ...(rune ? { rune } : {}), ...(draco ? { draco } : {}), ...(forged ? { forged } : {}), ...(mode ? { mode } : {}) };
+  return { name, cls: cleanText(o.cls, 40), level, roll, scrolls: o.scrolls !== false, slots, points, ...(exo ? { exo } : {}), ...(rune ? { rune } : {}), ...(draco ? { draco } : {}), ...(forged ? { forged } : {}), ...(mode ? { mode } : {}), ...(spells ? { spells } : {}) };
 }
 
 /** Is the build wearable in game as far as our data knows? Returns the reason it is not, or null. */

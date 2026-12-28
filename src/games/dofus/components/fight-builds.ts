@@ -1,8 +1,8 @@
 import { useMemo } from "react";
 import type { Catalog } from "../catalog-lite";
 import starters from "../data/starters.json";
-import type { GalleryBuild } from "../gallery";
-import { itemIcon, SLOT_IDS, type SlotId } from "../model";
+import { buildName, type GalleryBuild } from "../gallery";
+import { encodeBuild, itemIcon, newBuild, SLOT_IDS, type SlotId } from "../model";
 import type { AnyBuild } from "../poutch/setup";
 import { sheetOf } from "../poutch/sheet";
 import { spellsOf } from "../poutch/spells";
@@ -51,4 +51,12 @@ export function firstBuild(slug: string, cat: Catalog): string {
   const open = [...(best && !best.cls ? [best] : []), ...all.filter((b) => b !== best && b.mode?.el?.[0] === el), ...all.filter((b) => b.mode?.el?.[0] !== el)];
   const needs = spellsOf(id).some((s) => !s.common && s.summon?.rows.some((x) => creatureOf(x.id, x.rank)?.slot));
   return (OFFICIAL.find((b) => b.cls === slug) ?? (needs ? open.find((b) => sheetOf(b, cat).summons >= 3) : undefined) ?? open[0])?.id ?? "";
+}
+
+/** Where the spells of a fighter are chosen: its build in La Forge, a copy of it when it is not one the player saved. */
+export function spellsHref(build: AnyBuild | null, cls: string, saved: readonly AnyBuild[], lang: "fr" | "en"): string {
+  if (!build) return `/dofus/la-forge?classe=${cls}&voir=sorts`;
+  if (build.cls === cls && saved.some((b) => b.id === build.id)) return `/dofus/la-forge?b=${encodeURIComponent(build.id)}&voir=sorts`;
+  const copy = { ...newBuild(build.id), ...build, source: undefined, cls, name: buildName(build, lang), spells: build.cls === cls ? build.spells : undefined };
+  return `/dofus/la-forge?partage=${encodeBuild(copy)}&voir=sorts`;
 }
