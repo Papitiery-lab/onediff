@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import { AOE4_NAV } from "@/games/aoe4/nav";
 import { WOW_FOREVER_NAV, WOW_NAV } from "@/games/wow/nav";
 import { OPEN } from "@/core/site/features";
+import { DOFUS_NAV } from "@/games/dofus/nav";
+import { completeNav } from "./game-nav";
 import { activeLink, activeTab } from "./nav-match";
 
 const none = new Set<string>();
@@ -114,5 +116,15 @@ describe("WoW Forever navigation (lot 60)", () => {
     // Meta (numbers only) is gone while Warcraft Logs has no Forever parses; with parses it holds the tier list and the rankings.
     expect(OPEN.wowForeverRaidParses ? labels("meta") : undefined).toEqual(OPEN.wowForeverRaidParses ? ["wowRaidTier", "wowRaidRank"] : undefined);
     expect(WOW_NAV.tabs.find((t) => t.label === "learn")?.links?.map((l) => l.label)).toEqual(["wowGuidesPve", "wowLoot", "wowTalents", "wowAdvice", "wowGuidesPvp", "wowPvpAdvice", "wowVideos", "wowPatchs", "wowSpecMatch"]);
+  });
+});
+
+describe("Dofus navigation (28/12)", () => {
+  const nav = completeNav(DOFUS_NAV);
+  it("puts the training tab where the other games have Tools, and keeps it whole", () => {
+    expect(nav.tabs.map((t) => t.label)).toEqual(["home", "myProfile", "learn", "builds", "train", "competition"]);
+    expect(nav.tabs.find((t) => t.label === "train")?.links?.map((l) => l.label)).toEqual(["dofusPoutch", "dofusClassMatch"]);
+    for (const p of ["/dofus/poutch", "/dofus/quelle-classe"]) expect(activeTab(nav, p, none)?.label).toBe("train");
+    expect(activeTab(nav, "/dofus/galerie", none)?.label).toBe("builds");
   });
 });

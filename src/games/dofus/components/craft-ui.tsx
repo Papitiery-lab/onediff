@@ -6,6 +6,7 @@ import { Check, CheckCheck, ChevronDown, Minus, Plus } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Link } from "@/i18n/navigation";
 import { CopyButton } from "@/components/common/copy-button";
+import { FoldSection } from "@/components/common/fold-section";
 import { SectionTitle } from "@/components/common/section-title";
 import { className as classLabel, itemName } from "../catalog-lite";
 import { MAX_HAVE, ingredientsOf, missingText, withDone, withHave, workOf, type Craft, type Need, type Recipes } from "../craft";
@@ -14,6 +15,8 @@ import { useBuilds } from "./my-data";
 import { useCatalog } from "./use-catalog";
 
 type Lang = "fr" | "en";
+
+const FIRST = 20;
 
 /** The recipes (about 320 KB), loaded by this page only. */
 function useRecipes(): Recipes | null {
@@ -39,6 +42,7 @@ export function CraftWorkshop() {
   const [id, setId] = useState("");
   const [only, setOnly] = useState(false);
   const [q, setQ] = useState("");
+  const [all, setAll] = useState(false);
 
   // The page stays alive when the player leaves it: coming back with another address must open the other build.
   const started = useRef<string | null>(null);
@@ -118,31 +122,36 @@ export function CraftWorkshop() {
   const cls = cat.classBySlug.get(build.cls);
   const craftable = work.items.filter((x) => x.job !== null);
 
+  // Phones: the first groups, up to a couple of dozen lines, then a button for the others.
+  const folded = new Set<string>();
+  if (!all && !q) { let n = 0; for (const [g, list] of sorted) { if (n >= FIRST) folded.add(g); n += list.length; } }
+
   const row = (x: Need) => {
     const name = nameOf(x.id);
     const ok = x.have >= x.need;
-    const step = "grid size-11 shrink-0 place-items-center rounded-lg border border-border hover:border-brand disabled:opacity-40";
+    // On phones the number is typed: no room for the two buttons beside the name.
+    const step = "hidden sm:grid size-11 shrink-0 place-items-center rounded-lg border border-border hover:border-brand disabled:opacity-40";
     return (
-      <li key={x.id} className="flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-border py-3 first:border-t-0">
+      <li key={x.id} className="flex items-center gap-x-2 border-t border-border py-1.5 first:border-t-0 sm:flex-wrap sm:gap-x-3 sm:gap-y-2 sm:py-3">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={iconOf(x.id)} alt="" width={40} height={40} loading="lazy" className="size-10 shrink-0 object-contain" />
-        <div className="min-w-0 flex-1 basis-40">
-          <p className="flex items-center gap-1.5 text-sm font-semibold">{name}{ok && <Check className="size-4 shrink-0 text-success" aria-hidden />}</p>
-          <p className="text-xs text-muted-foreground">
+        <img src={iconOf(x.id)} alt="" width={40} height={40} loading="lazy" className="size-8 shrink-0 object-contain sm:size-10" />
+        <div className="min-w-0 flex-1 sm:basis-40">
+          <p className="flex items-center gap-1.5 text-sm leading-tight font-semibold">{name}{ok && <Check className="size-4 shrink-0 text-success" aria-hidden />}</p>
+          <p className="text-xs text-muted-foreground max-sm:line-clamp-1">
             {x.made && <span className="font-semibold text-foreground">{t("craftMade", { job: recipes.jobs[recipes.recipes[x.id][0]][L] })}. </span>}
             {t("craftFor", { items: (askedBy.get(x.id) ?? []).map(nameOf).join(", ") })}
           </p>
         </div>
-        <div className="flex w-full flex-wrap items-center gap-1.5 sm:w-auto">
+        <div className="flex shrink-0 items-center gap-1.5">
           <button type="button" aria-label={t("craftLess", { name })} disabled={!x.have} onClick={() => change((c) => withHave(c, x.id, (c?.have?.[x.id] ?? 0) - 1))} className={step}><Minus className="size-4" aria-hidden /></button>
           <input
             type="text" inputMode="numeric" value={x.have || ""} placeholder="0" aria-label={t("craftOwn", { name })} maxLength={String(MAX_HAVE).length}
             onFocus={(e) => e.target.select()} onChange={(e) => change((c) => withHave(c, x.id, Number(e.target.value.replace(/\D/g, ""))))}
-            className="h-11 w-14 rounded-lg border border-border bg-background px-1 sm:w-16 text-center text-base font-semibold tabular-nums"
+            className="h-11 w-12 rounded-lg border border-border bg-background px-1 sm:w-16 text-center text-base font-semibold tabular-nums"
           />
           <button type="button" aria-label={t("craftMore", { name })} onClick={() => change((c) => withHave(c, x.id, (c?.have?.[x.id] ?? 0) + 1))} className={step}><Plus className="size-4" aria-hidden /></button>
-          <span className={cn("px-1 text-base font-bold whitespace-nowrap sm:min-w-16 tabular-nums", ok && "text-success")}>/ {x.need.toLocaleString(lang)}</span>
-          <button type="button" aria-label={t("craftAllOf", { name })} disabled={ok} onClick={() => change((c) => withHave(c, x.id, x.need))} className="ml-auto inline-flex h-11 items-center whitespace-nowrap gap-1.5 rounded-lg border border-border px-2.5 sm:px-3 text-sm hover:border-brand disabled:opacity-40"><CheckCheck className="hidden size-4 sm:block" aria-hidden />{t("craftAll")}</button>
+          <span className={cn("min-w-9 text-sm font-bold whitespace-nowrap tabular-nums sm:min-w-16 sm:px-1 sm:text-base", ok && "text-success")}>/ {x.need.toLocaleString(lang)}</span>
+          <button type="button" aria-label={t("craftAllOf", { name })} disabled={ok} onClick={() => change((c) => withHave(c, x.id, x.need))} className="ml-auto inline-flex h-11 min-w-11 items-center justify-center gap-1.5 rounded-lg border border-border text-sm whitespace-nowrap hover:border-brand disabled:opacity-40 sm:px-3"><CheckCheck className="size-4" aria-hidden /><span className="max-sm:hidden">{t("craftAll")}</span></button>
         </div>
       </li>
     );
@@ -180,8 +189,7 @@ export function CraftWorkshop() {
       </div>
 
       {work.items.length > 0 && (
-        <section className="space-y-3">
-          <SectionTitle>{t("craftItems")}</SectionTitle>
+        <FoldSection title={`${t("craftItems")} (${work.items.length})`}>
           <ul className="grid gap-2 sm:grid-cols-2">
             {work.items.map((x) => (
               <li key={x.id} className={cn("rounded-xl border border-border bg-card p-3", x.done && "border-success/50")}>
@@ -214,7 +222,7 @@ export function CraftWorkshop() {
               </li>
             ))}
           </ul>
-        </section>
+        </FoldSection>
       )}
 
       {total > 0 && (
@@ -230,11 +238,12 @@ export function CraftWorkshop() {
           </div>
           {sorted.length === 0 && <p className="text-sm text-muted-foreground">{allReady && !q ? t("craftAllReady") : t("craftNoMatch")}</p>}
           {sorted.map(([g, list]) => (
-            <div key={g} className="rounded-xl border border-border bg-card px-3 pt-3 sm:px-4">
+            <div key={g} className={cn("rounded-xl border border-border bg-card px-3 pt-2 sm:px-4 sm:pt-3", folded.has(g) && "max-md:hidden")}>
               <h3 className="text-sm font-bold text-muted-foreground">{g}</h3>
               <ul>{list.map(row)}</ul>
             </div>
           ))}
+          {folded.size > 0 && <button type="button" onClick={() => setAll(true)} className="h-11 w-full rounded-lg border border-border bg-card text-sm font-semibold hover:border-info md:hidden">{t("craftShowAll", { n: shown.length })}</button>}
         </section>
       )}
     </div>

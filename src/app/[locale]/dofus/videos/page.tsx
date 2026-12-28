@@ -3,6 +3,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { intlLocale, type Lang } from "@/i18n/format";
 import { PageBand } from "@/components/common/page-band";
 import { GameVideos, type VideoSearch } from "@/components/common/game-videos";
+import { ShowMore } from "@/components/common/show-more";
 import { PageSources } from "@/components/common/page-sources";
 import { VideoCard } from "@/games/aoe4/components/video-card";
 import { DOFUS_CHANNELS } from "@/games/dofus/youtube/channels";
@@ -37,11 +38,15 @@ async function Picks({ searchParams }: { searchParams: Promise<VideoSearch> }) {
           <h2 className="text-[26px] font-bold tracking-tight">{title}</h2>
           <p className="text-sm text-muted-foreground">{hint}</p>
         </div>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {l.map((p) => (
+        <ShowMore
+          initial={3}
+          step={9}
+          kind="items"
+          className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+          items={l.map((p) => (
             <VideoCard key={p.id} video={{ id: p.id, title: p.title, channel: p.channel, published: p.published, views: p.views, lang: "fr" }} meta={meta(p)} />
           ))}
-        </div>
+        />
       </section>
     );
   };

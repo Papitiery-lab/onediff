@@ -20,6 +20,25 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 export const NOTES: ReleaseNote[] = [
   {
     date: "2026-12-28",
+    title: b("Dofus : un onglet « S'entraîner » et des pages plus courtes sur téléphone", "Dofus: a “Train” tab and shorter pages on phones"),
+    summary: b("Le Poutch, le Kolizéum et le test de classe ont leur propre onglet, et le Poutch colle à de vrais coups du jeu.", "The Poutch, the Kolossium and the class test get their own tab, and the Poutch matches real hits from the game."),
+    groups: [
+      {
+        title: b("Dofus", "Dofus"),
+        items: [
+          b("Nouvel onglet « S'entraîner » : Le Poutch et « Quelle classe jouer ? » s'y trouvent maintenant.", "New “Train” tab: The Poutch and “Which class to play?” now live there."),
+          b("Dégâts du Poutch comparés à sept vrais coups de sorts du jeu : les sept tombent juste. Résistances et armes restent à vérifier.", "Poutch damage compared with seven real spell hits from the game: all seven match. Resistances and weapons are still to be checked."),
+          b("Kolizéum : un lanceur bloqué pendant son propre recul prend lui aussi les dommages de poussée.", "Kolossium: a caster blocked while moving back takes the pushback damage too."),
+          b("Kolizéum : un bouton « Accélérer » raccourcit les tours des autres joueurs.", "Kolossium: a “Speed up” button shortens the other players' turns."),
+          b("Sur téléphone, les boutons de La Forge restent sous le pouce, et la galerie, l'atelier, les vidéos et les fiches de classe sont beaucoup plus courts.", "On phones, La Forge's buttons stay within reach of your thumb, and the gallery, workshop, videos and class pages are much shorter."),
+          b("Un build ou un combat supprimé par erreur revient avec « Annuler ».", "A build or a fight deleted by mistake comes back with “Undo”."),
+          b("Mes builds montre lesquels sont publiés dans la galerie, et permet de les en retirer.", "My builds shows which ones are in the gallery, and lets you take them out."),
+        ],
+      },
+    ],
+  },
+  {
+    date: "2026-12-28",
     title: b("AoE IV et Pokémon : plus de conseils de créateurs", "AoE IV and Pokémon: more creator tips"),
     summary: b("Des conseils tirés des vidéos de la semaine, sur les fiches de civilisation et de Pokémon.", "Tips taken from this week's videos, on the civilization and Pokémon pages."),
     groups: [
