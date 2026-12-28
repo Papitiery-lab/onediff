@@ -20,6 +20,22 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 export const NOTES: ReleaseNote[] = [
   {
     date: "2026-12-28",
+    title: b("Dofus : le Poutch en pleine page", "Dofus: the Poutch over the whole page"),
+    summary: b("Une vraie arène, des sorts animés et du son, sur ordinateur comme sur téléphone.", "A real arena, animated spells and sound, on a computer and on a phone."),
+    groups: [
+      {
+        title: b("Dofus", "Dofus"),
+        items: [
+          b("Le combat remplit tout l'écran : gradins, torches, blocs de pierre, et des personnages à la taille des cases.", "The fight fills the screen: stands, torches, stone blocks, and characters sized to the cells."),
+          b("Chaque élément a son effet : le feu monte, la terre éclate, l'eau retombe, l'air tourbillonne. Un bouton coupe les sons.", "Each element has its own effect: fire rises, earth shatters, water falls, air swirls. One button mutes the sounds."),
+          b("Sur téléphone, joue debout ou couché : la première touche montre l'effet du sort, la seconde le lance. Pince pour zoomer.", "On a phone, play upright or on its side: the first tap shows what the spell does, the second casts it. Pinch to zoom."),
+          b("Tes dégâts s'affichent tour par tour, à côté du journal de combat.", "Your damage shows turn by turn, next to the combat log."),
+        ],
+      },
+    ],
+  },
+  {
+    date: "2026-12-28",
     title: b("Dofus : Quelle classe jouer ?", "Dofus: Which class should I play?"),
     summary: b("20 questions pour trouver ta classe, son plan B et la façon de la jouer.", "20 questions to find your class, its plan B and the way to play it."),
     groups: [
