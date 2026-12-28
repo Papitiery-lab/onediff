@@ -20,6 +20,22 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 export const NOTES: ReleaseNote[] = [
   {
     date: "2026-12-28",
+    title: b("Dofus : l'e-sport du KTA arrive sur 1DIFF", "Dofus: KTA esports arrive on 1DIFF"),
+    summary: b("Tournois, résultats, et les classes qui gagnent vraiment en 3v3.", "Tournaments, results, and the classes that really win in 3v3."),
+    groups: [
+      {
+        title: b("Dofus", "Dofus"),
+        items: [
+          b("Un onglet « Compétition » dans le menu : les prochains tournois du KTA avec leurs inscriptions, et les podiums des derniers.", "A \"Competition\" tab in the menu: the coming KTA tournaments with their registration dates, and the podiums of the last ones."),
+          b("Les classes en tournoi : combien d'équipes jouent chaque classe, combien gagnent avec, et les trios les plus joués.", "Classes in tournament: how many teams play each class, how many win with it, and the most played trios."),
+          b("Chaque tournoi a sa page : classement, joueurs, et les classes alignées dans chaque combat.", "Each tournament has its page: standings, players, and the classes fielded in every fight."),
+          b("Données relayées avec l'accord du KTA. Merci à eux !", "Data shared with the KTA's consent. Thanks to them!"),
+        ],
+      },
+    ],
+  },
+  {
+    date: "2026-12-28",
     title: b("Dofus : les conseils des meilleurs joueurs, classe par classe", "Dofus: advice from the best players, class by class"),
     summary: b("Plan de jeu, stuff, matchups et réflexes de joueurs classés premiers de leur classe, sur chaque fiche.", "Game plans, gear, matchups and reflexes from players ranked first with their class, on each class page."),
     groups: [
@@ -66,6 +82,21 @@ export const NOTES: ReleaseNote[] = [
   },
   {
     date: "2026-12-28",
+    title: b("LoL : Quel rôle et quel champion jouer ?", "LoL: Which role and champion should I play?"),
+    summary: b("Un test de 14 questions qui trouve ton rôle, puis ton champion dans ce rôle, et te dit d'où vient chaque chiffre.", "A 14-question test that finds your role, then your champion in that role, and tells you where each number comes from."),
+    groups: [
+      {
+        title: b("League of Legends", "League of Legends"),
+        items: [
+          b("Nouvelle page « Quel champion jouer ? » (menu Apprendre) : on cumule ton rôle (Haut, Jungle, Milieu, Bas, Support) et ton champion, avec un plan B dans un autre rôle.", "New “Which champion should I play?” page (Learn menu): it combines your role (Top, Jungle, Mid, Bot, Support) and your champion, with a plan B in another role."),
+          b("Chaque point est étiqueté : « Riot » (difficulté, type de dégâts, solidité publiés par Riot), « mesuré » (victoires dans nos parties classées) ou « estimé » (lecture de 1DIFF).", "Every point is tagged: “Riot” (difficulty, damage type and toughness published by Riot), “measured” (wins in our ranked games) or “estimate” (1DIFF's reading)."),
+          b("Un comparateur permet de choisir jusqu'à 4 champions et de régler le poids de chaque critère.", "A comparator lets you pick up to 4 champions and set the weight of each criterion."),
+        ],
+      },
+    ],
+  },
+  {
+    date: "2026-12-28",
     title: b("Dofus : pièges, soins et boucliers au Kolizéum", "Dofus: traps, heals and shields in the Kolizeum"),
     summary: b("L'entraînement 1v1 joue maintenant presque tous les sorts du jeu, et l'ordinateur sait s'en servir.", "The 1v1 training now plays almost every spell of the game, and the computer knows how to use them."),
     groups: [
@@ -82,14 +113,15 @@ export const NOTES: ReleaseNote[] = [
   },
   {
     date: "2026-12-28",
-    title: b("WoW : Quelle classe jouer ?", "WoW: Which class should I play?"),
-    summary: b("20 questions pour trouver ta spé, avec un plan B d'une autre classe.", "20 questions to find your spec, with a plan B from another class."),
+    title: b("WoW et WoW Forever : Quelle classe jouer ?", "WoW and WoW Forever: Which class should I play?"),
+    summary: b("20 questions pour trouver ta spé, avec un plan B d'une autre classe, sur WoW et sur WoW Forever.", "20 questions to find your spec, with a plan B from another class, on WoW and on WoW Forever."),
     groups: [
       {
         title: b("World of Warcraft", "World of Warcraft"),
         items: [
           b("Un test de 20 questions te dit quelle spé te va en Mythique+ ou en PvP, pourquoi, et quelle alternative essayer dans une autre classe.", "A 20-question test tells you which spec suits you in Mythic+ or PvP, why, and which alternative to try in another class."),
           b("Les notes viennent de 5 tier lists datées et versionnées (étiquette « avis ») et de nos estimations (étiquette « estimé »). Tu peux comparer des spés et régler ce qui compte pour toi.", "Scores come from 5 dated, versioned tier lists (“opinion” label) and our estimates (“estimate” label). You can compare specs and tune what matters to you."),
+          b("WoW Forever a son propre test, sur ses 27 spés : raid et PvP, d'après les tier lists lues (peu nombreuses, le jeu vient de sortir).", "WoW Forever has its own test, on its 27 specs: raid and PvP, from the tier lists read (few, as the game has just launched)."),
         ],
       },
     ],

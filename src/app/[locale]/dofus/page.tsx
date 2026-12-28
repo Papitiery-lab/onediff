@@ -1,5 +1,5 @@
 import { getLocale, getTranslations } from "next-intl/server";
-import { Bookmark, BookOpen, HelpCircle, Images, Play, Swords, Target, Wand2 } from "lucide-react";
+import { Bookmark, BookOpen, HelpCircle, Images, Play, Swords, Target, Trophy, Wand2 } from "lucide-react";
 import { GameHero } from "@/components/common/game-hero";
 import { SectionTitle } from "@/components/common/section-title";
 import { Link } from "@/i18n/navigation";
@@ -22,6 +22,7 @@ const TILES = [
   ["/dofus/quelle-classe", "tileMatch", HelpCircle],
   ["/dofus/encyclopedie", "tileEnc", BookOpen],
   ["/dofus/encyclopedie/classes", "encClasses", Swords],
+  ["/dofus/esport", "tileEsport", Trophy],
   ["/dofus/videos", "tileVideos", Play],
 ] as const;
 
@@ -42,7 +43,7 @@ export default async function DofusHome() {
       </GameHero>
       <HomeLive classes={classes} />
       <SectionTitle>{t("explore")}</SectionTitle>
-      <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 max-sm:[&>li:last-child:nth-child(odd)]:col-span-2">
         {TILES.map(([href, title, Icon]) => (
           <li key={href}>
             <Link href={href} className="flex h-full min-h-20 items-center gap-3 rounded-xl border border-border bg-gradient-to-b from-muted/60 to-card p-4 hover:border-brand/60">
