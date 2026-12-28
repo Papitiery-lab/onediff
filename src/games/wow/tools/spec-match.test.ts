@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DIMS, ESTIMATES, QUESTIONS, SOURCES, SPECS, effectiveWeights, key, matchSpecs, opinion, profileOf, shares, type Answers } from "./spec-match";
+import { FOREVER, DIMS, ESTIMATES, QUESTIONS, SOURCES, SPECS, effectiveWeights, key, matchSpecs, opinion, profileOf, shares, type Answers } from "./spec-match";
 
 const run = (a: Answers) => { const p = profileOf(a); return matchSpecs(effectiveWeights(p), p); };
 const rng = (seed: number) => () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 2 ** 32);
@@ -12,6 +12,13 @@ describe("wow spec match", () => {
   it("tier lists only name real specs", () => {
     const all = new Set(SPECS.map(key));
     for (const s of SOURCES) for (const t of Object.values(s.tiers)) for (const k of t) expect(all.has(k), k).toBe(true);
+  });
+  it("Forever: 27 specs, tier lists name real specs, tanks and healers exist", () => {
+    expect(FOREVER.specs).toHaveLength(27);
+    const all = new Set(FOREVER.specs.map(key));
+    for (const s of FOREVER.sources) for (const t of Object.values(s.tiers)) for (const k of t) expect(all.has(k), k).toBe(true);
+    const p = profileOf({ role: 1 });
+    expect(FOREVER.estimates[key(matchSpecs(effectiveWeights(p), p, FOREVER)[0])].role === "tank" || FOREVER.estimates[key(matchSpecs(effectiveWeights(p), p, FOREVER)[0])].also?.includes("tank")).toBe(true);
   });
   it("shares add up to 100", () => {
     expect(DIMS.reduce((s, d) => s + shares(profileOf({ goal: 0, role: 0 }).weights)[d], 0)).toBe(100);

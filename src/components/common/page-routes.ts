@@ -205,6 +205,7 @@ export const PAGE_ROUTES: string[] = [
   "/wow/forever/outils",
   "/wow/forever/patchs",
   "/wow/forever/personnage",
+  "/wow/forever/quelle-classe",
   "/wow/guides",
   "/wow/guides/builds",
   "/wow/guides/butin",

@@ -7,11 +7,12 @@ import { toast } from "@/components/common/toaster";
 import { cn } from "@/lib/utils";
 import { IconImg } from "@/games/wow/components/icon-img";
 import { classLabel, specHref, specLabel } from "@/games/wow/classes";
+import { foreverIconSpec } from "@/games/wow/forever-classes";
 import { classIconUrl, initials, specIconUrl } from "@/games/wow/spec-icons";
-import { DIMS, ESTIMATES, OPINION_DIMS, QUESTIONS, SOURCES, effectiveWeights, key, matchSpecs, profileOf, tierOf, type Answers, type Dim, type Scored, type Weights } from "@/games/wow/tools/spec-match";
+import { DATASETS, DIMS, OPINION_DIMS, QUESTIONS, effectiveWeights, key, matchSpecs, opinion, profileOf, tierOf, type Answers, type Dataset, type Dim, type Scored, type Weights } from "@/games/wow/tools/spec-match";
 
 export type SpecMatchLabels = Record<string, string>;
-const KEY = "1diff.wow.quellespe";
+
 const fill = (s: string, vars: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(vars[k] ?? ""));
 
 function rebalance(w: Weights, dim: Dim, value: number): Weights {
@@ -28,11 +29,13 @@ function rebalance(w: Weights, dim: Dim, value: number): Weights {
 }
 
 const Icon = ({ cls, spec, size, label }: { cls: string; spec: string; size: number; label: string }) => (
-  <IconImg src={specIconUrl(cls, spec) ?? classIconUrl(cls)} label={label} short={initials(spec, cls)} size={size} className="rounded-xl" />
+  <IconImg src={specIconUrl(cls, foreverIconSpec(spec)) ?? classIconUrl(cls)} label={label} short={initials(spec, cls)} size={size} className="rounded-xl" />
 );
 
 /** "Which class and spec should I play?" for WoW: the questionnaire and its result, all in the browser (answers stay on this device). */
-export function SpecMatch({ labels: L, lang, header }: { labels: SpecMatchLabels; lang: "fr" | "en"; header: ReactNode }) {
+export function SpecMatch({ labels: L, lang, header, game, openHref }: { labels: SpecMatchLabels; lang: "fr" | "en"; header: ReactNode; game: "retail" | "forever"; openHref?: string }) {
+  const ds = DATASETS[game];
+  const KEY = `1diff.wow.${game === "forever" ? "foreverquellespe" : "quellespe"}`;
   const num = (n: number, digits = 1) => n.toLocaleString(lang === "en" ? "en-GB" : "fr-FR", { minimumFractionDigits: digits, maximumFractionDigits: digits });
   const name = (s: { cls: string; spec: string }) => `${specLabel(s.spec, lang)} ${classLabel(s.cls, lang)}`;
   const [a, setA] = useState<Answers>({});
@@ -49,7 +52,7 @@ export function SpecMatch({ labels: L, lang, header }: { labels: SpecMatchLabels
     } catch {
       /* nothing saved */
     }
-  }, []);
+  }, [KEY]);
   const save = (next: Answers) => {
     setA(next);
     try {
@@ -68,7 +71,7 @@ export function SpecMatch({ labels: L, lang, header }: { labels: SpecMatchLabels
   const base = useMemo(() => effectiveWeights(profile), [profile]);
   const [custom, setCustom] = useState<Weights | null>(null);
   const weights = custom ?? base;
-  const ranked = useMemo(() => (complete ? matchSpecs(weights, profile) : null), [complete, weights, profile]);
+  const ranked = useMemo(() => (complete ? matchSpecs(weights, profile, ds) : null), [complete, weights, profile, ds]);
 
   if (!started && !answered) {
     return (
@@ -128,7 +131,7 @@ export function SpecMatch({ labels: L, lang, header }: { labels: SpecMatchLabels
 
   return (
     <div className="space-y-8">
-      <Winner s={top} L={L} name={name} num={num} lang={lang} />
+      <Winner s={top} L={L} name={name} num={num} lang={lang} ds={ds} openHref={openHref} />
       <section className="space-y-3 rounded-xl border border-border bg-card p-4 sm:p-5" aria-labelledby="sm-backup">
         <h3 id="sm-backup" className="text-sm font-semibold text-muted-foreground">{fill(L.backup, { spec: name(second) })}</h3>
         <div className="flex items-center gap-3">
@@ -167,7 +170,7 @@ export function SpecMatch({ labels: L, lang, header }: { labels: SpecMatchLabels
         <h3 id="sm-how" className="text-lg font-semibold">{L.howTitle}</h3>
         <p className="text-muted-foreground">{L.howText}</p>
         <ul className="space-y-1">
-          {SOURCES.map((s) => (
+          {ds.sources.map((s) => (
             <li key={s.id}>
               <a href={s.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-info-text hover:underline">{s.name}</a>
               <span className="text-muted-foreground"> · {s.date} · {fill(L.versionLabel, { v: s.version })}</span>
@@ -189,9 +192,9 @@ const Tag = ({ kind, L }: { kind: "opinion" | "estimate"; L: SpecMatchLabels }) 
   <span className={cn("rounded-full px-2 py-0.5 text-[11px] font-semibold", kind === "opinion" ? "bg-info/15 text-info-text" : "bg-muted text-muted-foreground")}>{kind === "opinion" ? L.tagOpinion : L.tagEstimate}</span>
 );
 
-function Winner({ s, L, name, num, lang }: { s: Scored; L: SpecMatchLabels; name: (s: { cls: string; spec: string }) => string; num: (n: number, d?: number) => string; lang: "fr" | "en" }) {
-  const e = ESTIMATES[key(s)];
-  const rated = SOURCES.flatMap((src) => { const t = tierOf(src, key(s)); return t ? [{ src, t }] : []; });
+function Winner({ s, L, name, num, lang, ds, openHref }: { s: Scored; L: SpecMatchLabels; name: (s: { cls: string; spec: string }) => string; num: (n: number, d?: number) => string; lang: "fr" | "en"; ds: Dataset; openHref?: string }) {
+  const e = ds.estimates[key(s)];
+  const rated = ds.sources.flatMap((src) => { const t = tierOf(src, key(s)); return t ? [{ src, t }] : []; });
   return (
     <section aria-labelledby="sm-result" aria-live="polite" className="space-y-4 rounded-2xl border-2 border-brand bg-card p-4 sm:p-6">
       <p className="text-sm font-semibold text-brand-text">{L.yourSpec}</p>
@@ -223,12 +226,12 @@ function Winner({ s, L, name, num, lang }: { s: Scored; L: SpecMatchLabels; name
             ))}
           </ul>
         ) : <p className="text-sm text-muted-foreground">{L.noList}</p>}
-        {e.role === "tank" ? <p className="text-xs text-muted-foreground">{L.noPvpTank}</p> : null}
+        {e.role === "tank" && !opinion(key(s), "pvp", ds) ? <p className="text-xs text-muted-foreground">{L.noPvpTank}</p> : null}
       </div>
 
       <div className="space-y-2">
         <div className="flex flex-wrap gap-3">
-          <Link href={specHref(s.cls, s.spec)} className="inline-flex min-h-11 items-center rounded-xl bg-brand px-4 text-sm font-semibold text-white hover:opacity-90">{L.openSpec}</Link>
+          <Link href={openHref ?? specHref(s.cls, s.spec)} className="inline-flex min-h-11 items-center rounded-xl bg-brand px-4 text-sm font-semibold text-white hover:opacity-90">{L.openSpec}</Link>
         </div>
         <p className="text-xs text-muted-foreground">{L.raidNote}</p>
       </div>

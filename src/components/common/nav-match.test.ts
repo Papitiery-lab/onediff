@@ -110,7 +110,7 @@ describe("WoW Forever navigation (lot 60)", () => {
   });
   it("orders PvE then PvP in Learn and Meta", () => {
     const labels = (tab: string) => WOW_FOREVER_NAV.tabs.find((t) => t.label === tab)?.links?.map((l) => l.label);
-    expect(labels("learn")).toEqual(["wowGuidesBoth", "wowLeveling", "wowBoss", "wowDungeons", "wowGear", "wowEconomy", "wowAdvice", "wowPatchs"]);
+    expect(labels("learn")).toEqual(["wowGuidesBoth", "wowLeveling", "wowBoss", "wowDungeons", "wowGear", "wowEconomy", "wowAdvice", "wowPatchs", "wowSpecMatch"]);
     // Meta (numbers only) is gone while Warcraft Logs has no Forever parses; with parses it holds the tier list and the rankings.
     expect(OPEN.wowForeverRaidParses ? labels("meta") : undefined).toEqual(OPEN.wowForeverRaidParses ? ["wowRaidTier", "wowRaidRank"] : undefined);
     expect(WOW_NAV.tabs.find((t) => t.label === "learn")?.links?.map((l) => l.label)).toEqual(["wowGuidesPve", "wowLoot", "wowTalents", "wowAdvice", "wowGuidesPvp", "wowPvpAdvice", "wowVideos", "wowPatchs", "wowSpecMatch"]);
