@@ -1,9 +1,9 @@
 /** La Forge, the single screen where a build is made: what it remembers and the rules behind its buttons. Pure, so the tests use the same code. */
 import { addLock } from "./locks";
 import { FULL_MAGE, pointWeight, type MageOptions } from "./mage";
-import { cleanExo, newBuild, SLOT_IDS, STAT_BY_ID, STAT_GROUPS, withExo, type Build, type ClassInfo, type Item, type SlotId } from "./model";
+import { CAPS, cleanExo, newBuild, SLOT_IDS, STAT_BY_ID, STAT_GROUPS, withExo, type Build, type ClassInfo, type Computed, type Item, type SlotId } from "./model";
 import type { PassiveOptions } from "./passives";
-import { distributePoints, type Objective, type PointsPlan, type SolvedBuild } from "./solver";
+import { distributePoints, scoreStats, type Objective, type PointsPlan, type SolvedBuild } from "./solver";
 
 export const EFFORT = { fast: [80, 60], normal: [150, 120], deep: [300, 200] } as const;
 export type Effort = keyof typeof EFFORT;
@@ -24,6 +24,18 @@ export type Draft = {
 export const STAT_CHOICES = ["surv", ...STAT_GROUPS.flatMap((g) => g.keys)];
 export const goal = (stat: string, value: number, strict = true): Objective => ({ stat, mode: "atLeast", value, weight: 1, strict });
 export const raise = (stat: string, weight: number): Objective => ({ stat, mode: "maximize", value: 0, weight, strict: false });
+/** The most a goal can ask for: gear gives no more than 12 AP and 6 MP. */
+export const mostOf = (stat: string): number | undefined => (stat === "ap" || stat === "mp" ? CAPS[stat] : undefined);
+/** How many goals with a number are reached. A stat to raise has no end: it never counts. */
+export function tally(objectives: Objective[], stats: Record<string, number>): { n: number; of: number } {
+  const of = objectives.filter((o) => o.mode === "atLeast").length;
+  return { n: of - scoreStats(stats, objectives).unmet.length, of };
+}
+/** What the gear gives, then what a worn Dofus adds in a fight. Null when it adds nothing. */
+export function inFight(stats: Record<string, number>, gear: Computed["gear"], stat: string): [number, number] | null {
+  const from = (gear as Record<string, number>)[stat];
+  return from != null && stats[stat] > from ? [from, stats[stat] - from] : null;
+}
 const EL_DMG = { str: "dmgEarth", int: "dmgFire", cha: "dmgWater", agi: "dmgAir" } as const;
 export const PRESETS = ["mobile", "tank", "damage"] as const;
 /** Starting points for the usual PvP goals: a player edits them. */
@@ -40,6 +52,13 @@ export const freshDraft = (id: string): Draft => ({ build: { ...newBuild(id), na
 /** The class is chosen: a first style is filled in when the player has not set any goal yet. Nothing is before. */
 export function withClass(d: Draft, cls: string): Draft {
   return { ...d, build: { ...d.build, cls }, objectives: cls && !d.objectives.length ? preset("mobile", elementOf(d)) : d.objectives };
+}
+/** Another class on a build already started: the proposals were made for the old one, so only the kept pieces stay, under a new id that leaves a saved build alone. */
+export function changeClass(d: Draft, cls: string, id: string): Draft {
+  if (cls === d.build.cls) return d;
+  if (!d.build.cls) return withClass(d, cls);
+  const left = SLOT_IDS.filter((s) => d.build.slots[s] != null && !d.kept.includes(s)).reduce(remove, d);
+  return withClass({ ...left, build: { ...left.build, id, name: "" } }, cls);
 }
 /** The element the points go to: the one chosen, or the highest typed by hand. */
 export const elementOf = (d: Pick<Draft, "build" | "plan">): PointsPlan["element"] => d.plan?.element ?? topElement(d.build.points);
@@ -115,7 +134,7 @@ export function readDraft(raw: string | null, id: string): Draft | null {
     return {
       ...d, ...p, build: { ...d.build, ...p.build, exo: cleanExo(p.build.exo) },
       kept: (p.kept ?? []).filter((s) => p.build!.slots[s] != null),
-      objectives: Array.isArray(p.objectives) ? p.objectives.filter((x) => STAT_CHOICES.includes(x.stat)) : d.objectives,
+      objectives: Array.isArray(p.objectives) ? p.objectives.filter((x) => STAT_CHOICES.includes(x.stat)).map((x) => ({ ...x, value: Math.min(x.value, mostOf(x.stat) ?? x.value) })) : d.objectives,
       options: { mage: { ...d.options.mage, ...o?.mage, exo: { ...d.options.mage.exo, ...o?.mage?.exo } }, passives: { ...d.options.passives, ...o?.passives } },
     };
   } catch {
