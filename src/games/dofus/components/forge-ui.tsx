@@ -285,16 +285,6 @@ export function ForgeUi() {
   /** Why the button waits, when it does. */
   const why = !cls ? t("forgeNeedClass") : draft.objectives.length === 0 ? t("goalNone") : full ? t("lockAll") : null;
   const second = "flex h-12 min-w-0 items-center justify-center gap-1.5 rounded-lg border border-border bg-card px-2 text-sm font-semibold hover:border-info/60 disabled:opacity-50";
-  /** Phones: the actions stay within reach of the thumb, above the site's bar, until the page reaches their place. */
-  const bar = "sticky bottom-[calc(4rem+env(safe-area-inset-bottom))] z-20 -mx-4 space-y-1 bg-background px-4 py-2 lg:backdrop-blur-md";
-  const mini = "flex h-13 w-18 shrink-0 flex-col items-center justify-center gap-0.5 rounded-lg border border-border bg-card text-xs font-semibold hover:border-info/60";
-  const more = (
-    <>
-      <button type="button" onClick={() => router.push(`/dofus/comparer?a=${save().id}`)} disabled={!worn} className={second}><ArrowLeftRight className="size-4" aria-hidden />{t("cmpDo")}</button>
-      <button type="button" onClick={() => router.push(`/dofus/atelier?b=${save().id}`)} disabled={!worn} className={second}><Hammer className="size-4" aria-hidden />{t("craftDo")}</button>
-      <CopyButton text={shareUrl()} label={t("share")} done={t("shareDone")} className="col-span-2 h-11 justify-center px-3 text-sm" />
-    </>
-  );
   const stepOn = { who: 1, how: draft.kept.length ? 3 : 2, result: 3 }[view];
   const keepLine = (
     <div className="flex flex-wrap items-center gap-x-3 text-sm text-muted-foreground">
@@ -347,7 +337,7 @@ export function ForgeUi() {
               </div>
             </div>
           </div>
-          <div className={cn(bar, "lg:hidden")}>
+          <div className="space-y-2 pt-1 lg:hidden">
             <button type="button" disabled={!cls} onClick={() => go("how")} className="btn-press h-13 w-full bg-brand text-base font-bold text-on-brand disabled:opacity-60">{t("forgeNext")}</button>
             {!cls && <p className="pt-1 text-center text-sm text-muted-foreground">{t("forgeNeedClass")}</p>}
           </div>
@@ -411,7 +401,7 @@ export function ForgeUi() {
               )}
             </ul>
           )}
-          <div className={cn(bar, "lg:bottom-0 lg:mx-0 lg:rounded-t-xl lg:bg-transparent lg:px-0")}>
+          <div className="space-y-2 pt-1 pb-3 lg:sticky lg:bottom-0 lg:z-10 lg:rounded-t-xl lg:backdrop-blur-md">
             {main}
             {why && <p className="pt-1 text-center text-sm text-muted-foreground">{why}</p>}
           </div>
@@ -432,16 +422,17 @@ export function ForgeUi() {
           <CharacterStage build={build} cat={cat} open={piece} onOpen={onTile} sex={sex} symbol={cls?.img} kept={kept} runes={gems} />
         </div>
         {worn > 0 && <div className="xl:hidden"><SheetTotals stats={result.stats} gear={result.gear} /></div>}
-        {worn > 0 && <div className="lg:hidden">{nameField}</div>}
-        <div className={cn(bar, "lg:hidden")}>
-          <div className="flex gap-2">
-            {worn > 0 && <button type="button" onClick={save} className={mini}><Save className="size-4 shrink-0" aria-hidden />{t("save")}</button>}
-            {worn > 0 && <button type="button" onClick={tryIt} aria-label={t("poutchTest")} className={mini}><Swords className="size-4 shrink-0" aria-hidden />{t("forgeTry")}</button>}
-            <div className={cn("min-w-0 flex-1", worn > 0 && "[&_button]:text-sm [&_svg]:hidden")}>{main}</div>
-          </div>
+        <div className="space-y-2 lg:hidden">
+          {worn > 0 && nameField}
+          {worn > 0 && (
+            <div className="grid grid-cols-2 gap-2">
+              <button type="button" onClick={save} className={second}><Save className="size-4 shrink-0" aria-hidden />{t("save")}</button>
+              <button type="button" onClick={tryIt} className={second}><Swords className="size-4 shrink-0" aria-hidden /><span className="truncate">{t("poutchTest")}</span></button>
+            </div>
+          )}
+          {main}
+          {why && <p className="text-center text-sm text-muted-foreground">{why}</p>}
         </div>
-        {why && <p className="text-center text-sm text-muted-foreground lg:hidden">{why}</p>}
-        {worn > 0 && <div className="grid grid-cols-2 gap-2 lg:hidden">{more}</div>}
         {results.length > 0 && worn > 0 && draft.objectives.length > 0 && (
           <section data-motion="1" aria-label={t("solverGoals")} className="rounded-xl border border-border bg-card p-3 text-sm sm:px-4">
             <p className={cn("text-[15px] font-bold", met.of > 0 && (met.n < met.of ? "text-danger" : "text-teal-text"))} aria-live="polite">{met.of > 0 ? t("goalsMet", met) : t("solverGoals")}</p>
@@ -475,7 +466,9 @@ export function ForgeUi() {
         <div className="grid grid-cols-2 gap-2">
           <button type="button" onClick={save} disabled={!worn} className={cn(second, "hidden lg:flex")}><Save className="size-4 shrink-0" aria-hidden />{t("save")}</button>
           <button type="button" onClick={tryIt} disabled={!worn} className={cn(second, "hidden lg:flex")}><Swords className="size-4 shrink-0" aria-hidden /><span className="truncate">{t("poutchTest")}</span></button>
-          <div className="contents max-lg:hidden">{more}</div>
+          <button type="button" onClick={() => router.push(`/dofus/comparer?a=${save().id}`)} disabled={!worn} className={second}><ArrowLeftRight className="size-4" aria-hidden />{t("cmpDo")}</button>
+          <button type="button" onClick={() => router.push(`/dofus/atelier?b=${save().id}`)} disabled={!worn} className={second}><Hammer className="size-4" aria-hidden />{t("craftDo")}</button>
+          <CopyButton text={shareUrl()} label={t("share")} done={t("shareDone")} className="col-span-2 h-11 justify-center px-3 text-sm" />
         </div>
         {worn === 0 && <p className="hidden rounded-xl border border-dashed border-border p-4 text-sm text-muted-foreground xl:block">{t("forgeEmpty")}</p>}
         <div className="space-y-4 rounded-xl border border-border bg-card p-3 sm:p-4">

@@ -78,10 +78,10 @@ export function ClassMatch({ labels: L, classNames, lang, header }: { labels: Cl
       <div className="space-y-5">
         {header}
         <div className="space-y-4 rounded-xl border border-border bg-card p-5">
+        <p className="text-base">{L.intro1}</p>
         <button type="button" onClick={() => setStarted(true)} className="inline-flex min-h-12 items-center rounded-xl bg-brand px-6 text-base font-semibold text-white hover:opacity-90">
           {L.start}
         </button>
-        <p className="text-sm text-muted-foreground">{L.intro1}</p>
         </div>
       </div>
     );

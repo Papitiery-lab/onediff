@@ -25,7 +25,7 @@ export function localizeNav(nav: GameNav, t: (key: NavKey) => string): GameNav {
 export function completeNav(nav: GameNav): GameNav {
   const tabs: GameTab[] = [];
   for (const model of AOE4_NAV.tabs) {
-    const own = nav.tabs.find((t) => (t.as ?? t.label) === model.label);
+    const own = nav.tabs.find((t) => t.label === model.label);
     if (!own) continue;
     if (!model.links) {
       tabs.push(own);

@@ -2,9 +2,9 @@ import type { Hit } from "../spell-damage";
 import type { Sprung } from "./moves";
 
 /**
- * Damage module of the Poutch. Seven real spell hits of 28/12/2026 on a target with no resistance come out exact
- * (calibration.test.ts). Still PROVISIONAL, and labelled so, for what no real hit has checked yet: resistances,
- * weapon hits, and the loss of damage away from the centre of a zone.
+ * Damage module of the Poutch. Kept apart on purpose: the formula below is PROVISIONAL
+ * (working hypothesis, not yet checked against real Dofus 3 hits) and every number shown
+ * with it must be labelled so. Replace `hit` once the calibration trials are in.
  */
 export const PROVISIONAL = true;
 
@@ -57,11 +57,10 @@ export function hit(base: number, el: Element, a: Attacker, t: Target, o: HitWit
 
 /**
  * Damage of a push stopped by an obstacle, for the cells left to go. Formula given by the community since update 2.17
- * (jeuxvideo.com forum 2017, raceko.wifeo.com). Two real hits of 28/12/2026 agree (98 and 84, see calibration.test.ts), as long as
- * the number is cut to a whole one before the % on the final damage. Still to check: pushback resistance.
+ * (jeuxvideo.com forum 2017, raceko.wifeo.com); not checked in the game, so provisional like the rest.
  */
 export const pushHit = (cells: number, a: Attacker, t: Target) =>
-  cells <= 0 ? 0 : Math.max(0, Math.floor(whole(Math.floor((((a.level ?? 200) / 2 + (a.pushDamage ?? 0) - (t.resistPush ?? 0) + 32) * cells) / 4), a, t)));
+  cells <= 0 ? 0 : Math.max(0, Math.floor(whole((((a.level ?? 200) / 2 + (a.pushDamage ?? 0) - (t.resistPush ?? 0) + 32) * cells) / 4, a, t)));
 
 /** What a spell deals: its lines added up, or for a random spell from the weakest line to the strongest. */
 export function spellHit(hits: Hit[], random: boolean, a: Attacker, t: Target, o: HitWith = {}): Range3 | null {

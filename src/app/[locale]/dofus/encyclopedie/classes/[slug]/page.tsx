@@ -4,7 +4,6 @@ import { Link } from "@/i18n/navigation";
 import { CATALOG } from "@/games/dofus/catalog";
 import { className } from "@/games/dofus/catalog-lite";
 import { DofusSources } from "@/games/dofus/components/sources";
-import { FoldRow } from "@/components/common/fold-row";
 import { SectionTitle } from "@/components/common/section-title";
 import { damageOf, range } from "@/games/dofus/spell-damage";
 import spellsData from "@/games/dofus/data/spells.json";
@@ -76,8 +75,8 @@ export default async function ClassPage({ params }: PageProps<"/[locale]/dofus/e
         <section className="space-y-3">
           <SectionTitle>{t("classVideos")}</SectionTitle>
           <ul className="space-y-2 text-sm">
-            {vids.map((v, n) => (
-              <li key={v.id} className={n >= 4 ? "max-md:hidden" : undefined}>
+            {vids.map((v) => (
+              <li key={v.id}>
                 <a href={`https://www.youtube.com/watch?v=${v.id}`} target="_blank" rel="noopener noreferrer nofollow" className="font-medium underline">
                   {v.title}
                 </a>{" "}
@@ -95,26 +94,15 @@ export default async function ClassPage({ params }: PageProps<"/[locale]/dofus/e
       {spells.length > 0 && (
         <section className="space-y-3">
           <SectionTitle>{t("spells")}</SectionTitle>
-          <ul className="grid gap-1.5 sm:grid-cols-2 md:gap-2">
+          <ul className="grid gap-2 sm:grid-cols-2">
             {spells.map((sp) => (
-              <li key={sp.i} className="min-w-0 rounded-xl border border-border bg-card px-3 py-1 md:p-3">
-                <FoldRow
-                  bodyClassName={`space-y-1 pb-2 md:pb-0 md:pl-15 ${sp.v != null || sp.g ? "md:-mt-1" : "md:-mt-6"}`}
-                  head={
-                    <>
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={sp.img} alt="" width={48} height={48} loading="lazy" className="size-9 shrink-0 rounded-lg bg-muted object-contain md:size-12" />
-                      <span className="min-w-0 space-y-1">
-                        <span className="block leading-tight font-semibold">{i ? sp.e : sp.n}</span>
-                        <span className="block text-xs text-muted-foreground md:hidden">{sp.r[1] > 0 ? t("spellStats", { ap: sp.ap, min: sp.r[0], max: sp.r[1] }) : t("spellSelf", { ap: sp.ap })}</span>
-                        {sp.v != null && <span className="block text-xs font-medium text-brand max-md:hidden">{t("spellVariant", { name: baseName.get(sp.v) ?? "" })}</span>}
-                        {sp.g && <span className="block text-xs font-medium text-brand max-md:hidden">{t("spellLineage")}</span>}
-                      </span>
-                    </>
-                  }
-                >
-                  {sp.v != null && <p className="text-xs font-medium text-brand md:hidden">{t("spellVariant", { name: baseName.get(sp.v) ?? "" })}</p>}
-                  {sp.g && <p className="text-xs font-medium text-brand md:hidden">{t("spellLineage")}</p>}
+              <li key={sp.i} className="flex gap-3 rounded-xl border border-border bg-card p-3">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={sp.img} alt="" width={48} height={48} loading="lazy" className="size-12 shrink-0 rounded-lg bg-muted object-contain" />
+                <div className="min-w-0 space-y-1">
+                  <p className="font-semibold leading-tight">{i ? sp.e : sp.n}</p>
+                  {sp.v != null && <p className="text-xs font-medium text-brand">{t("spellVariant", { name: baseName.get(sp.v) ?? "" })}</p>}
+                  {sp.g && <p className="text-xs font-medium text-brand">{t("spellLineage")}</p>}
                   <p className="text-xs text-muted-foreground">
                     {sp.r[1] > 0 ? t("spellStats", { ap: sp.ap, min: sp.r[0], max: sp.r[1] }) : t("spellSelf", { ap: sp.ap })}
                     {sp.cr > 0 ? ` · ${t("spellCrit", { n: sp.cr })}` : ""}
@@ -125,7 +113,7 @@ export default async function ClassPage({ params }: PageProps<"/[locale]/dofus/e
                   </p>
                   {sp.d[i] && <p className="text-sm text-muted-foreground">{sp.d[i]}</p>}
                   <SpellDamageBlock sp={sp.i} t={t} />
-                </FoldRow>
+                </div>
               </li>
             ))}
           </ul>

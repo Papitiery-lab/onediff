@@ -165,9 +165,6 @@ export function castIn(d: Duel, who: number, s: SimSpell, aim: Cell, roll: Roll)
   next = { ...next, active: stack(next.active.filter((a) => !(a.once && hit.has(a.who))), gave, s) };
   const notes: Note[] = [];
   const then = (r: Told) => { next = r.duel; notes.push(...r.notes); };
-  // Its own way back stopped short: the caster takes its own push.
-  const bumped = pushHit(end?.crashes.find((x) => x.who === "me")?.cells ?? 0, u.atk, u.res);
-  if (bumped) then({ duel: hurtIn(next, who, bumped).duel, notes: [{ id: who, at: end!.me, kind: "hurt", n: bumped, spell: s.id, by: "spell" }] });
   if (end?.sprung.length) then(blast(next, u, across(d, u.side), end.sprung, roll));
   if (s.extras.length) then(apply(next, u, s, s.extras, { from: u.at, aim, where: unitsOf(d), dealt }, roll));
   if (s.trap) next = { ...next, last: next.last + 1, traps: [...next.traps, { n: next.last + 1, spell: s.id, at: aim, kind: s.trap, seat: u.seat }] };

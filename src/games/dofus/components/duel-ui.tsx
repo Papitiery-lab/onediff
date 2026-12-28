@@ -3,7 +3,7 @@
 /* A Kolizeum fight against the computer, on the same board and with the same bars as the Poutch. */
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { Dices, Footprints, FastForward, Info, ListFilter, Move, RotateCcw, ScrollText, Shield, Swords, Trophy, Volume2, VolumeX, X } from "lucide-react";
+import { Dices, Footprints, Info, ListFilter, Move, RotateCcw, ScrollText, Shield, Swords, Trophy, Volume2, VolumeX, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Link } from "@/i18n/navigation";
 import { className as classLabel, type Catalog } from "../catalog-lite";
@@ -36,9 +36,6 @@ const THINK = 900;
 const STEP = 950;
 /** Shorter with four or six players, where most turns are the computer's. */
 const [TEAM_THINK, TEAM_STEP] = [600, 700];
-/** The same, once the player asked for quicker turns. The choice stays for the next fights. */
-const [FAST_THINK, FAST_STEP] = [250, 130];
-const FAST_KEY = "1diff:dofus:rapide";
 /** Times it may think again in a turn, when a draw of the dice spoils its plan. */
 const PLANS = 3;
 
@@ -59,15 +56,15 @@ export function DuelUi({ pasted, ...seat }: Seat & { pasted: Build | null }) {
   return <Fight cat={cat} builds={builds} saved={saved} {...seat} />;
 }
 
-/** Asks the computer for its turn, and gives it after half a second at least (`least`): an instant answer reads as a glitch. */
-function Thinking({ ask, least, onActs }: { least: number; ask: () => Promise<Act[]>; onActs: (l: Act[]) => void }) {
-  const now = useRef({ ask, least, onActs });
-  useEffect(() => { now.current = { ask, least, onActs }; });
+/** Asks the computer for its turn, and gives it after half a second at least: an instant answer reads as a glitch. */
+function Thinking({ ask, onActs }: { ask: () => Promise<Act[]>; onActs: (l: Act[]) => void }) {
+  const now = useRef({ ask, onActs });
+  useEffect(() => { now.current = { ask, onActs }; });
   useEffect(() => {
     let live = true;
     let id: ReturnType<typeof setTimeout> | undefined;
     const from = performance.now();
-    void now.current.ask().then((acts) => { if (live) id = setTimeout(() => now.current.onActs(acts), Math.max(0, now.current.least - (performance.now() - from))); });
+    void now.current.ask().then((acts) => { if (live) id = setTimeout(() => now.current.onActs(acts), Math.max(0, 500 - (performance.now() - from))); });
     return () => { live = false; clearTimeout(id); };
   }, []);
   return null;
@@ -98,21 +95,18 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved }: Seat & { cat: C
   /** The end panel, put aside to look at the board. */
   const [seenEnd, setSeenEnd] = useState(false);
   const [muted, setMute] = useState(false);
-  const [fast, setFast] = useState(false);
-  const think = fast ? FAST_THINK : team ? TEAM_THINK : THINK;
   /** The turn of the computer: how many times it thought, what is left to play (null while it thinks), and who acts. */
   const [npc, setNpc] = useState<{ plans: number; queue: Act[] | null; who: number }>({ plans: 1, queue: null, who: -1 });
   const [topRef, topH] = useHeight();
   const [dockRef, dockH] = useHeight();
   // eslint-disable-next-line react-hooks/set-state-in-effect
-  useEffect(() => { setMute(isMuted()); try { setFast(localStorage.getItem(FAST_KEY) === "1"); } catch {} }, []);
-  const hurry = () => { setFast(!fast); try { localStorage.setItem(FAST_KEY, fast ? "0" : "1"); } catch {} };
+  useEffect(() => setMute(isMuted()), []);
 
   const engine = useRef<Worker | null>(null);
   useEffect(() => () => { engine.current?.terminate(); engine.current = null; }, []);
   /** In a worker, so that the page never freezes; on the page itself where the browser has none. */
   const ask = async (): Promise<Act[]> => {
-    const here = async () => (await import("../poutch/brain")).think(d, { ms: think / 3, skill: setup.skill });
+    const here = async () => (await import("../poutch/brain")).think(d, { ms: (team ? TEAM_THINK : THINK) / 3, skill: setup.skill });
     try {
       engine.current ??= new Worker(new URL("../poutch/brain.worker.ts", import.meta.url), { type: "module" });
       const w = engine.current;
@@ -121,7 +115,7 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved }: Seat & { cat: C
         const hear = ({ data }: MessageEvent<Answer>) => { if (data.id !== id) return; w.removeEventListener("message", hear); ok(data.acts); };
         w.addEventListener("message", hear);
         w.addEventListener("error", no, { once: true });
-        w.postMessage({ id, duel: d, ms: think, skill: setup.skill } satisfies Question);
+        w.postMessage({ id, duel: d, ms: team ? TEAM_THINK : THINK, skill: setup.skill } satisfies Question);
       });
     } catch {
       return here();
@@ -443,7 +437,7 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved }: Seat & { cat: C
         traps={ground} forecasts={forecasts} onAim={(c) => setAimed((old) => (c && old && same(c, old) ? old : c))}
         {...looks[0]} sex={(builds.get(setup.seats[0].buildId) as Build | undefined)?.sex ?? setup.seats[0].sex ?? "m"} rival={{ ...looks[1], label: classOf(1) }}
         wide={team && !mine} life={{ me: share(0), dummy: share(1) }} shields={{ me: shieldOf(0), dummy: shieldOf(1) }} fx={fx} labels={{ board: t("poutchGrid"), me: t("poutchYou"), whole: t("poutchWholeMap"), close: t("poutchZoom") }} />
-      {!mine && d.over === null && !lobby && (npc.queue ? <After key={`${d.turn}.${d.playing}.${npc.plans}.${npc.queue.length}`} ms={fast ? FAST_STEP : team ? TEAM_STEP : STEP} onDone={playNext} /> : <Thinking key={`${d.turn}.${d.playing}.${npc.plans}`} ask={ask} least={fast ? 100 : 500} onActs={(queue) => setNpc({ ...npc, queue })} />)}
+      {!mine && d.over === null && !lobby && (npc.queue ? <After key={`${d.turn}.${d.playing}.${npc.plans}.${npc.queue.length}`} ms={team ? TEAM_STEP : STEP} onDone={playNext} /> : <Thinking key={`${d.turn}.${d.playing}.${npc.plans}`} ask={ask} onActs={(queue) => setNpc({ ...npc, queue })} />)}
 
       <header ref={topRef} className="fight-top pointer-events-none absolute inset-x-0 top-0 z-10 flex flex-wrap items-start gap-2 [&>*]:pointer-events-auto">
         <Link href="/dofus" aria-label={t("poutchLeave")} title={t("poutchLeave")} className={cn(ICON_BUTTON, "lg:flex lg:w-auto lg:items-center lg:gap-2 lg:px-4")}><X className="size-5" aria-hidden /><span className="text-sm font-bold max-lg:hidden">{t("poutchLeave")}</span></Link>
@@ -497,8 +491,7 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved }: Seat & { cat: C
           <span className="flex h-11 flex-1 items-center justify-center gap-1 rounded-lg bg-[#174b30] px-2 text-lg font-extrabold text-white tabular-nums"><StatIcon k="mp" />{me?.mp ?? 0}<small className="text-[11px]">{t("stat.mp")}</small></span>
         </div>
         <div className="fight-turn flex min-w-0 flex-wrap items-center gap-1.5">
-          {d.over === null && !mine ? <button type="button" onClick={hurry} aria-pressed={fast} className="fight-end flex h-11 min-w-0 flex-1 items-center justify-center gap-2 rounded-lg border border-info/60 bg-info/15 px-2 text-sm leading-tight font-bold text-info-text aria-pressed:bg-info/40 aria-pressed:text-white lg:h-14 lg:basis-full lg:text-base"><FastForward className="size-5 shrink-0" aria-hidden />{t("koliFast")}</button>
-            : d.over === null ? <button type="button" onClick={finish} className="fight-end btn-press h-11 min-w-0 flex-1 bg-brand px-2 text-sm leading-tight font-bold text-on-brand disabled:opacity-40 lg:h-14 lg:basis-full lg:text-lg">{t("poutchEndTurn")}</button>
+          {d.over === null ? <button type="button" onClick={finish} disabled={!mine} className="fight-end btn-press h-11 min-w-0 flex-1 bg-brand px-2 text-sm leading-tight font-bold text-on-brand disabled:opacity-40 lg:h-14 lg:basis-full lg:text-lg">{t("poutchEndTurn")}</button>
             : <button type="button" onClick={again} className="fight-end btn-press flex h-11 min-w-0 flex-1 items-center justify-center gap-2 bg-brand px-2 text-sm font-bold text-on-brand lg:h-14 lg:basis-full lg:text-lg"><RotateCcw className="size-5" aria-hidden />{t("koliAgain")}</button>}
         </div>
       </div>

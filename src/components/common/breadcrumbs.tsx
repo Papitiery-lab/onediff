@@ -59,12 +59,6 @@ const DOFUS_WORDS: Record<string, [string, string]> = {
   "la-forge": ["La Forge", "The Forge"],
   encyclopedie: ["Encyclopédie", "Encyclopedia"],
   builds: ["Mes builds", "My builds"],
-  poutch: ["Le Poutch", "The Poutch"],
-  "quelle-classe": ["Quelle classe jouer ?", "Which class should I play?"],
-  galerie: ["Galerie de builds", "Build gallery"],
-  atelier: ["Atelier de craft", "Craft workshop"],
-  comparer: ["Comparer deux builds", "Compare two builds"],
-  suivi: ["Suivi Kolizéum", "Kolizeum tracker"],
 };
 const BY_GAME: Record<string, Record<string, [string, string]>> = { "pokemon-champions": POKEMON_WORDS, dofus: DOFUS_WORDS };
 
