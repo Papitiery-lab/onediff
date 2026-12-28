@@ -6,7 +6,7 @@ import { ExternalLink } from "lucide-react";
 import { EmptyState } from "@/components/common/empty-state";
 import { num, shortDate, type Lang } from "@/i18n/format";
 import { getCharacter, getSeason } from "@/games/wow/raiderio";
-import { SPEC_ID_LIST } from "@/games/wow/classes";
+import { classLabel, raceLabel, specLabel, SPEC_ID_LIST } from "@/games/wow/classes";
 import { getArmory, getBlizzardCharacter, getCharacterExtras, getTalentTree } from "@/games/wow/blizzard";
 import { getCharacterLogs, WCL } from "@/games/wow/wcl";
 import { goalProgress, isRegion, readGoal } from "@/games/wow/model";
@@ -208,7 +208,10 @@ async function Fiche({ params, searchParams }: { params: Promise<{ region: strin
   const specName = rio?.spec ?? bliz?.spec ?? null;
   const ilvl = rio?.ilvl ?? bliz?.ilvl ?? null;
   const guildName = rio?.guild ?? bliz?.guild ?? null;
-  const meta = [bliz?.level ? t("sheetLevel", { n: bliz.level }) : null, specName && `${specName} ${cls}`.trim(), rio?.race ?? bliz?.race, ilvl && t("ilvl", { n: Math.round(ilvl) })].filter(Boolean).join(" · ");
+  // "Chaman Élémentaire" in French, "Elemental Shaman" in English.
+  const specAndClass = specName && (lang === "fr" ? `${classLabel(cls, lang)} ${specLabel(specName, lang)}` : `${specName} ${cls}`).trim();
+  const race = raceLabel(rio?.race ?? bliz?.race ?? "", lang);
+  const meta = [bliz?.level ? t("sheetLevel", { n: bliz.level }) : null, specAndClass, race, ilvl && t("ilvl", { n: Math.round(ilvl) })].filter(Boolean).join(" · ");
   const objective = readGoal(sp.objectif);
   const skeleton = <div className="h-40 animate-pulse rounded-xl bg-muted/60" />;
 

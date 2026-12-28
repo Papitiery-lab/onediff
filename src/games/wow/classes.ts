@@ -79,5 +79,14 @@ const SPEC_FR: Record<string, string> = {
 };
 /** Spec name for display: French on the French site, the English one elsewhere. */
 export const specLabel = (spec: string, lang: string): string => (lang === "fr" ? SPEC_FR[spec] ?? spec : spec);
+const RACE_FR: Record<string, string> = {
+  Human: "Humain", Dwarf: "Nain", "Night Elf": "Elfe de la nuit", Gnome: "Gnome", Draenei: "Draeneï", Worgen: "Worgen",
+  Pandaren: "Pandaren", Orc: "Orc", Undead: "Mort-vivant", Tauren: "Tauren", Troll: "Troll", "Blood Elf": "Elfe de sang", Goblin: "Gobelin",
+  "Void Elf": "Elfe du Vide", "Lightforged Draenei": "Draeneï sancteforge", "Dark Iron Dwarf": "Nain sombrefer", "Kul Tiran": "Kultirassien",
+  Mechagnome: "Mécagnome", Nightborne: "Sacrenuit", "Highmountain Tauren": "Tauren de Haut-Roc", "Mag'har Orc": "Orc mag'har",
+  "Zandalari Troll": "Troll zandalari", Vulpera: "Vulpérin", Dracthyr: "Dracthyr", Earthen: "Terrestre",
+};
+/** Race name for display. Raider.io sends it in English; a name that is not in the list (Blizzard already sends the French one) stays as it is. */
+export const raceLabel = (race: string, lang: string): string => (lang === "fr" ? RACE_FR[race] ?? race : race);
 /** "hyjal" or "ysondre" shown with capitals ("Hyjal", "Aggra (Português)" untouched when already capitalised). */
 export const realmLabel = (realm: string): string => realm.replace(/(^|[\s-])(\p{Ll})/gu, (_, a: string, b: string) => a + b.toUpperCase());

@@ -27,3 +27,12 @@ describe("spec hub links", () => {
     expect(pvpHref("Shaman", "Restoration")).toBe("/wow/pvp?mode=shuffle&classe=Shaman&spec=Restoration");
   });
 });
+
+import { raceLabel } from "./classes";
+describe("race names", () => {
+  it("translates Raider.io's English names in French only, and keeps an unknown name", () => {
+    expect(raceLabel("Dwarf", "fr")).toBe("Nain");
+    expect(raceLabel("Dwarf", "en")).toBe("Dwarf");
+    expect(raceLabel("Nain", "fr")).toBe("Nain");
+  });
+});

@@ -33,7 +33,7 @@ async function Items({ items, lang }: { items: LootItem[]; lang: Lang }) {
                 <span className="block truncate text-sm font-medium" style={x ? { color: QUALITY_COLOR[x.quality] } : undefined}>
                   {x?.name ?? i.name}
                 </span>
-                <span className="block truncate text-xs text-muted-foreground">{x ? [x.slot, x.level != null && t("itemLevel", { n: x.level })].filter(Boolean).join(" · ") : ""}</span>
+                <span className="block truncate text-xs text-muted-foreground">{x ? [x.slot, x.level != null && t("itemLevelN", { n: x.level })].filter(Boolean).join(" · ") : ""}</span>
               </span>
             </Link>
           </li>

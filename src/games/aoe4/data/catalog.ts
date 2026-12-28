@@ -77,8 +77,12 @@ export async function getFrench(): Promise<FrLocale> {
   const res = await fetch(`${BASE}/locales/fr.json`, { cache: "no-store", headers: AOE4WORLD_HEADERS });
   if (!res.ok) return { units: {}, buildings: {}, technologies: {} };
   const j = (await res.json()) as FrLocale;
+  // The game writes "corps-à-corps"; the French spelling has no hyphens.
+  const fix = <T extends string | undefined>(text: T) => text?.replace(/corps-à-corps/gi, (m) => m.replaceAll("-", " ")) as T;
   const trim = (o: Record<string, FrText> = {}) =>
-    Object.fromEntries(Object.entries(o).map(([k, v]) => [k, { name: v.name, description: v.description, displayClasses: v.displayClasses }]));
+    Object.fromEntries(
+      Object.entries(o).map(([k, v]) => [k, { name: fix(v.name), description: fix(v.description), displayClasses: v.displayClasses?.map(fix) }]),
+    );
   return { units: trim(j.units), buildings: trim(j.buildings), technologies: trim(j.technologies) };
 }
 

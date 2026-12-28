@@ -46,11 +46,11 @@
    },
    {
     "title": "Âge d'or",
-    "text": "Développez votre âge d’or pour améliorer votre économie et vos technologies.\nLes bâtiments sous l’influence de la maison de la sagesse gagnent +5 point(s) d’armure de feu et contribuent d’un point à l’âge d’or. Les seuils de déblocage sont de 10, 20, 30, 50 et 75 bâtiments.\n• Niveau 1 : +15 % à la vitesse de collecte des villageois\n• Niveau 2 : +20 % à la vitesse de construction des villageois\n• Niveau 3 : +20 % de dégâts pour les chameliers.\n• Niveau 4 : les marchands génèrent 20 % d’or en plus.\n• Niveau 5 : +10 % de dégâts pour l’infanterie de corps-à-corps."
+    "text": "Développez votre âge d’or pour améliorer votre économie et vos technologies.\nLes bâtiments sous l’influence de la maison de la sagesse gagnent +5 point(s) d’armure de feu et contribuent d’un point à l’âge d’or. Les seuils de déblocage sont de 10, 20, 30, 50 et 75 bâtiments.\n• Niveau 1 : +15 % à la vitesse de collecte des villageois\n• Niveau 2 : +20 % à la vitesse de construction des villageois\n• Niveau 3 : +20 % de dégâts pour les chameliers.\n• Niveau 4 : les marchands génèrent 20 % d’or en plus.\n• Niveau 5 : +10 % de dégâts pour l’infanterie de corps à corps."
    },
    {
     "title": "Unités uniques",
-    "text": "Archers sur chameaux : unités de cavalerie à distance légère qui inflige des dégâts supplémentaires aux unités d'infanterie au corps-à-corps légère.\nChameliers : unités de cavalerie au corps-à-corps légère qui inflige des dégâts supplémentaires à la cavalerie.\nGhulam : unité d'infanterie robuste capable de lancer une double frappe."
+    "text": "Archers sur chameaux : unités de cavalerie à distance légère qui inflige des dégâts supplémentaires aux unités d'infanterie au corps à corps légère.\nChameliers : unités de cavalerie au corps à corps légère qui inflige des dégâts supplémentaires à la cavalerie.\nGhulam : unité d'infanterie robuste capable de lancer une double frappe."
    }
   ]
  },
@@ -106,7 +106,7 @@
    },
    {
     "title": "Unités uniques",
-    "text": "Pilleur du désert : chamelier polyvalent pouvant passer du mode à distance au mode au corps-à-corps.\nLancier chamelier : chamellerie lourde avec une puissante charge offensive.\nDerviche : unité religieuse montée à la puissante capacité de soin.\nManjaniq : mangonneau unique qui peut avoir recours à un mode incendiaire pour infliger des dégâts sur une zone bien plus grande.\nTour du sultan : gigantesque arme de siège embarquant des archers et équipée d'un bélier infligeant des dégâts dévastateurs aux bâtiments."
+    "text": "Pilleur du désert : chamelier polyvalent pouvant passer du mode à distance au mode au corps à corps.\nLancier chamelier : chamellerie lourde avec une puissante charge offensive.\nDerviche : unité religieuse montée à la puissante capacité de soin.\nManjaniq : mangonneau unique qui peut avoir recours à un mode incendiaire pour infliger des dégâts sur une zone bien plus grande.\nTour du sultan : gigantesque arme de siège embarquant des archers et équipée d'un bélier infligeant des dégâts dévastateurs aux bâtiments."
    }
   ]
  },
@@ -157,7 +157,7 @@
    },
    {
     "title": "Unités uniques",
-    "text": "Limitanei : remplacent les lanciers. Infanterie au corps-à-corps légère avec la capacité Mur de boucliers qui permet d’augmenter leur armure à distance au détriment de leur vitesse de déplacement.\nGardes varègues : remplacent les hommes d’armes. Utilisez la capacité Fureur guerrière pour augmenter leurs dégâts au détriment de leur armure. Peuvent construire des navires de transport et augmenter l’armure des transports une fois en garnison. Leur vitesse de déplacement est améliorée lorsqu’ils débarquent d’un navire de transport.\nCataphractaires : remplacent les chevaliers. Cavalerie lourde avec la capacité Piétinement, une puissante attaque ciblée qui permet de charger l’ennemi et d’infliger des dégâts aux unités sur la trajectoire de l’attaque.\nCheirosiphons : béliers capables de lancer une attaque de feu grégeois à courte portée.\nDromons : remplacent les navires avec espringale. Équipés de feu grégeois."
+    "text": "Limitanei : remplacent les lanciers. Infanterie au corps à corps légère avec la capacité Mur de boucliers qui permet d’augmenter leur armure à distance au détriment de leur vitesse de déplacement.\nGardes varègues : remplacent les hommes d’armes. Utilisez la capacité Fureur guerrière pour augmenter leurs dégâts au détriment de leur armure. Peuvent construire des navires de transport et augmenter l’armure des transports une fois en garnison. Leur vitesse de déplacement est améliorée lorsqu’ils débarquent d’un navire de transport.\nCataphractaires : remplacent les chevaliers. Cavalerie lourde avec la capacité Piétinement, une puissante attaque ciblée qui permet de charger l’ennemi et d’infliger des dégâts aux unités sur la trajectoire de l’attaque.\nCheirosiphons : béliers capables de lancer une attaque de feu grégeois à courte portée.\nDromons : remplacent les navires avec espringale. Équipés de feu grégeois."
    }
   ]
  },
@@ -201,7 +201,7 @@
    },
    {
     "title": "Unités uniques",
-    "text": "Officier impérial : utilisez la capacité Superviser pour augmenter la vitesse de production des bâtiments de recherche et militaires de 150 %. Superviser les bâtiments économiques augmente la quantité de ressources déposées par les villageois de 20 %.\nChu ko nu : unité d'infanterie légère à distance possédant une attaque explosive en rafale efficace contre les unités légères.\nGarde du palais : remplace les hommes d'armes. Unité d'infanterie lourde au corps-à-corps qui sacrifie son armure pour une plus grande vitesse de déplacement.\nNid d'abeilles : remplace les mangonneaux. Engin de siège capable d'envoyer un tir de barrage de roquettes, infligeant des dégâts de zone.\nLancier de feu : unité de cavalerie légère efficace contre les engins de siège et les bâtiments. Possède une grande portée de la vision et une charge explosive.\nGrenadier : unité d'infanterie légère à poudre à canon à distance qui lance des grenades pour infliger des dégâts de zone."
+    "text": "Officier impérial : utilisez la capacité Superviser pour augmenter la vitesse de production des bâtiments de recherche et militaires de 150 %. Superviser les bâtiments économiques augmente la quantité de ressources déposées par les villageois de 20 %.\nChu ko nu : unité d'infanterie légère à distance possédant une attaque explosive en rafale efficace contre les unités légères.\nGarde du palais : remplace les hommes d'armes. Unité d'infanterie lourde au corps à corps qui sacrifie son armure pour une plus grande vitesse de déplacement.\nNid d'abeilles : remplace les mangonneaux. Engin de siège capable d'envoyer un tir de barrage de roquettes, infligeant des dégâts de zone.\nLancier de feu : unité de cavalerie légère efficace contre les engins de siège et les bâtiments. Possède une grande portée de la vision et une charge explosive.\nGrenadier : unité d'infanterie légère à poudre à canon à distance qui lance des grenades pour infliger des dégâts de zone."
    }
   ]
  },
@@ -251,7 +251,7 @@
    },
    {
     "title": "Unités uniques",
-    "text": "Érudit : unité religieuse capable de guérir à l'Âge sombre (I).\nÉléphant de guerre : unité de cavalerie au corps-à-corps lourde montée par un lancier et possédant une santé et des dégâts élevés avec une attaque de siège puissante.\nÉléphant avec tour : unité de cavalerie à distance montée par deux archers capables de tirer tout en se déplaçant.\nPilleur ghazi : cavalier rapide équipé d'une masse lourde."
+    "text": "Érudit : unité religieuse capable de guérir à l'Âge sombre (I).\nÉléphant de guerre : unité de cavalerie au corps à corps lourde montée par un lancier et possédant une santé et des dégâts élevés avec une attaque de siège puissante.\nÉléphant avec tour : unité de cavalerie à distance montée par deux archers capables de tirer tout en se déplaçant.\nPilleur ghazi : cavalier rapide équipé d'une masse lourde."
    }
   ]
  },
@@ -395,7 +395,7 @@
    },
    {
     "title": "Bénédiction du forgeron",
-    "text": "Les ateliers de forgeron octroient gratuitement des technologies de dégâts au corps-à-corps gratuites."
+    "text": "Les ateliers de forgeron octroient gratuitement des technologies de dégâts au corps à corps gratuites."
    },
    {
     "title": "Influence",
@@ -464,7 +464,7 @@
    },
    {
     "title": "Unités uniques",
-    "text": "Khan de la horde d'or : unité de cavalerie lourde dont la force augmente au fil des âges. Capable de tirer une flèche qui augmente les dégâts subis par les ennemis dans une zone. Le khan génère également une aura de dégâts d'attaque croissants à mesure que le khan reste en combat.\nTorguud : unité de cavalerie lourde chargée de protéger le khan en subissant tous les dégâts subis par le khan à sa place.\nKharash : faibles unités d'infanterie légère de corps-à-corps, qui augmentent l'armure des alliés à proximité.\nKipchak : archer de cavalerie capable de tirer des flèches qui déclenchent un saignement chez la cible.\nTrébuchet à traction : vitesse de déplacement, durée de mise en place et vitesse d'attaque augmentées.\nKheshig : unité de cavalerie lourde disponible à partir de l'âge féodal. Régénère de la santé après chaque attaque."
+    "text": "Khan de la horde d'or : unité de cavalerie lourde dont la force augmente au fil des âges. Capable de tirer une flèche qui augmente les dégâts subis par les ennemis dans une zone. Le khan génère également une aura de dégâts d'attaque croissants à mesure que le khan reste en combat.\nTorguud : unité de cavalerie lourde chargée de protéger le khan en subissant tous les dégâts subis par le khan à sa place.\nKharash : faibles unités d'infanterie légère de corps à corps, qui augmentent l'armure des alliés à proximité.\nKipchak : archer de cavalerie capable de tirer des flèches qui déclenchent un saignement chez la cible.\nTrébuchet à traction : vitesse de déplacement, durée de mise en place et vitesse d'attaque augmentées.\nKheshig : unité de cavalerie lourde disponible à partir de l'âge féodal. Régénère de la santé après chaque attaque."
    }
   ]
  },
@@ -555,7 +555,7 @@
    },
    {
     "title": "Unités uniques",
-    "text": "Prélat : utilisez la capacité Inspiration sacrée sur les villageois pour augmenter leur taux de collecte de +40 % pendant 30 secondes.\nLansquenet : unité d’infanterie légère au corps-à-corps équipée d’une grande épée à deux mains capable d’infliger d’importants dégâts de zone.\nCavalier noir : puissant artilleur en armure monté dont la production est limitée par le nombre de donjons construits."
+    "text": "Prélat : utilisez la capacité Inspiration sacrée sur les villageois pour augmenter leur taux de collecte de +40 % pendant 30 secondes.\nLansquenet : unité d’infanterie légère au corps à corps équipée d’une grande épée à deux mains capable d’infliger d’importants dégâts de zone.\nCavalier noir : puissant artilleur en armure monté dont la production est limitée par le nombre de donjons construits."
    }
   ]
  },
@@ -571,12 +571,12 @@
   "bonuses": [
    "Les forums peuvent être améliorés pour augmenter les défenses, les taux de récolte des fermes à proximité et le plafond de production des samouraïs porte-bannières.",
    "Les samouraïs porte-bannières procurent des bonus aux unités d’infanterie et de cavalerie à proximité.",
-   "Les samouraïs possèdent une armure déflectrice qui peut bloquer les attaques à distance ou au corps-à-corps.",
+   "Les samouraïs possèdent une armure déflectrice qui peut bloquer les attaques à distance ou au corps à corps.",
    "Les casernes sont moins chères à construire.",
    "Les fermes sont des sites de dépôt de nourriture en plus de fournir de la population.",
    "Les forges sont des sites de dépôt d’or et de pierre en plus de contenir des améliorations militaires.",
    "L’or déposé par les villageois génère de la pierre et vice versa.",
-   "Améliorations supplémentaires des dégâts au corps-à-corps accessibles à l’Âge sombre (I).",
+   "Améliorations supplémentaires des dégâts au corps à corps accessibles à l’Âge sombre (I).",
    "Sélectionnez les moines bouddhistes ou les prêtres shinto avec votre choix de monument de l’Âge des châteaux (III).",
    "Les donjons sont équipés d’emplacements de fusées et d’une santé augmentée à l’Âge impérial.",
    "Les bateaux de pêche sont moins chers à produire."
@@ -592,11 +592,11 @@
    },
    {
     "title": "Calme d’esprit",
-    "text": "Produisez des samouraïs à l’Âge sombre (I). Les samouraïs ont la capacité d’armure déflectrice qui peut bloquer périodiquement des attaques au corps-à-corps ou à distance."
+    "text": "Produisez des samouraïs à l’Âge sombre (I). Les samouraïs ont la capacité d’armure déflectrice qui peut bloquer périodiquement des attaques au corps à corps ou à distance."
    },
    {
     "title": "Ferme et Forge",
-    "text": "La forge est un site de dépôt d'or et de pierre qui remplace le camp de mineurs et l’atelier de forgeron. De plus, elle fournit une technologie de dégâts au corps-à-corps supplémentaire dans l'âge sombre (I). La ferme fournit de la population et remplace le moulin comme site de dépôt de nourriture."
+    "text": "La forge est un site de dépôt d'or et de pierre qui remplace le camp de mineurs et l’atelier de forgeron. De plus, elle fournit une technologie de dégâts au corps à corps supplémentaire dans l'âge sombre (I). La ferme fournit de la population et remplace le moulin comme site de dépôt de nourriture."
    },
    {
     "title": "Forteresse d'Oda",
@@ -656,7 +656,7 @@
    },
    {
     "title": "Unités uniques",
-    "text": "Jeanne d'Arc : unité héroïque débutant comme une villageoise. Jeanne doit entreprendre le voyage héroïque pour acquérir de puissantes capacités.\nCavalier de Jeanne : cavalerie rapide efficace pour les pillages, les assaults et pour contrer les arbalétriers. Disponible à partir du niveau 3 de Jeanne.\nChampion de Jeanne : infanterie robuste qui excelle à contrer les lanciers. Disponible à partir du niveau 3 de Jeanne.\nChevalier royal : unité de cavalerie lourde. Inflige +3 de dégâts supplémentaires pendant 5 secondes après avoir effectué une charge.\nArbalétrier : unité de tir à distance munie d'une arbalète, disposant de +1 de points d'armure au corps-à-corps et capable de déployer un pavois défensif assurant +5 de points d'armure à distance ainsi que +1 de portée d'arme pendant 30 secondes.\nCanon : remplace la bombarde. Inflige plus de dégâts, possède une plus grande mobilité et ne nécessite pas de temps d'installation.\nGalléasse : grande galère de guerre équipée d'une bombarde de proue à longue portée.\nCogue de guerre : bateau avec espringale unique au coût moins élevé et plus efficace pour percer les armures."
+    "text": "Jeanne d'Arc : unité héroïque débutant comme une villageoise. Jeanne doit entreprendre le voyage héroïque pour acquérir de puissantes capacités.\nCavalier de Jeanne : cavalerie rapide efficace pour les pillages, les assaults et pour contrer les arbalétriers. Disponible à partir du niveau 3 de Jeanne.\nChampion de Jeanne : infanterie robuste qui excelle à contrer les lanciers. Disponible à partir du niveau 3 de Jeanne.\nChevalier royal : unité de cavalerie lourde. Inflige +3 de dégâts supplémentaires pendant 5 secondes après avoir effectué une charge.\nArbalétrier : unité de tir à distance munie d'une arbalète, disposant de +1 de points d'armure au corps à corps et capable de déployer un pavois défensif assurant +5 de points d'armure à distance ainsi que +1 de portée d'arme pendant 30 secondes.\nCanon : remplace la bombarde. Inflige plus de dégâts, possède une plus grande mobilité et ne nécessite pas de temps d'installation.\nGalléasse : grande galère de guerre équipée d'une bombarde de proue à longue portée.\nCogue de guerre : bateau avec espringale unique au coût moins élevé et plus efficace pour percer les armures."
    }
   ]
  },
@@ -681,7 +681,7 @@
   "features": [
    {
     "title": "Prairies",
-    "text": "Choisissez parmi 3 emplacements après avoir terminé un monument pour y construire des prairies, qui font progressivement apparaître jusqu'à 5 chevaux dans leur champ. Les chevaux augmentent la santé de toutes les unités de cavalerie de corps-à-corps de +2 ainsi que celle des unités de cavalerie à distance de +1, et peuvent être utilisés par les écuries sous l'influence des prairies pour former rapidement n'importe quelle unité montée. Les prairies produisent un nouveau cheval toutes les 75/60/45 secondes aux âges féodal/des châteaux/impérial."
+    "text": "Choisissez parmi 3 emplacements après avoir terminé un monument pour y construire des prairies, qui font progressivement apparaître jusqu'à 5 chevaux dans leur champ. Les chevaux augmentent la santé de toutes les unités de cavalerie de corps à corps de +2 ainsi que celle des unités de cavalerie à distance de +1, et peuvent être utilisés par les écuries sous l'influence des prairies pour former rapidement n'importe quelle unité montée. Les prairies produisent un nouveau cheval toutes les 75/60/45 secondes aux âges féodal/des châteaux/impérial."
    },
    {
     "title": "Héritage jürchen",
@@ -748,7 +748,7 @@
    },
    {
     "title": "Unités uniques",
-    "text": "Frère Templier : remplace le chevalier. Plus cher qu'un chevalier normal, mais doté de points de vie et de dégâts plus importants.\nÂge féodal\nCommanderie de chevaliers hospitaliers - Chevalier hospitalier : unité d'infanterie lourde au corps-à-corps qui peut soigner les unités alliées à proximité.\nCommanderie du royaume de France - Chevalier compagnon : cavalerie lourde moins chère qu'un chevalier normal. Gagne des points de vie supplémentaires pour chaque unité de cavalerie lourde à proximité.\nCommanderie de la principauté d'Antioche- Sergeant : infanterie lourde bénéficiant d'une armure de corps-à-corps élevée. Lance des haches qui infligent des dégâts de corps-à-corps à distance.\nÂge des châteaux\nCommanderie de l'empire Plantagenêt - Lancier lourd : lancier en armure bénéficiant d'une force accrue à proximité des forteresses.\nCommanderie de la république de Gênes - Arbalétrier génois : arbalétrier coûteux qui inflige des dégâts supplémentaires à l'infanterie de corps-à-corps.\nCommanderie du royaume de Castille - Génitour : peltaste monté qui excelle contre les unités à distance.\nÂge impérial\nCommanderie du royaume de Pologne - Cavalerie Szlachta : cavalerie d'élite bénéficiant d'une armure à distance exceptionnelle. Ralentit les attaques des ennemis qu'il combat et inflige des dégâts supplémentaires à l'infanterie légère.\nCommanderie de l'ordre Teutonique - Chevalier teutonique : infanterie lourde extrêmement puissante qui gagne en puissance pour chaque ennemi abattu au combat. Réduit l'armure des ennemis proches.\nCommanderie de la république de Venise - Condottiere : infanterie rapide qui ne coûte que de l'or. Puissant contre les unités à poudre à canon.\nGalère vénitienne : grand navire à rames avec un trébuchet à longue portée monté à l'avant.\nCommerçant vénitien : marchand coûteux mais rapide. Limite de construction maximale de 5."
+    "text": "Frère Templier : remplace le chevalier. Plus cher qu'un chevalier normal, mais doté de points de vie et de dégâts plus importants.\nÂge féodal\nCommanderie de chevaliers hospitaliers - Chevalier hospitalier : unité d'infanterie lourde au corps à corps qui peut soigner les unités alliées à proximité.\nCommanderie du royaume de France - Chevalier compagnon : cavalerie lourde moins chère qu'un chevalier normal. Gagne des points de vie supplémentaires pour chaque unité de cavalerie lourde à proximité.\nCommanderie de la principauté d'Antioche- Sergeant : infanterie lourde bénéficiant d'une armure de corps à corps élevée. Lance des haches qui infligent des dégâts de corps à corps à distance.\nÂge des châteaux\nCommanderie de l'empire Plantagenêt - Lancier lourd : lancier en armure bénéficiant d'une force accrue à proximité des forteresses.\nCommanderie de la république de Gênes - Arbalétrier génois : arbalétrier coûteux qui inflige des dégâts supplémentaires à l'infanterie de corps à corps.\nCommanderie du royaume de Castille - Génitour : peltaste monté qui excelle contre les unités à distance.\nÂge impérial\nCommanderie du royaume de Pologne - Cavalerie Szlachta : cavalerie d'élite bénéficiant d'une armure à distance exceptionnelle. Ralentit les attaques des ennemis qu'il combat et inflige des dégâts supplémentaires à l'infanterie légère.\nCommanderie de l'ordre Teutonique - Chevalier teutonique : infanterie lourde extrêmement puissante qui gagne en puissance pour chaque ennemi abattu au combat. Réduit l'armure des ennemis proches.\nCommanderie de la république de Venise - Condottiere : infanterie rapide qui ne coûte que de l'or. Puissant contre les unités à poudre à canon.\nGalère vénitienne : grand navire à rames avec un trébuchet à longue portée monté à l'avant.\nCommerçant vénitien : marchand coûteux mais rapide. Limite de construction maximale de 5."
    }
   ]
  },
@@ -972,7 +972,7 @@
    },
    {
     "title": "Unités uniques",
-    "text": "Sipahi : cavalier de remplacement. Active la capacité Force morale, augmentant sa vitesse d'attaque, mais le rendant plus vulnérable aux armes de corps-à-corps.\nMehter : batteur de guerre à cheval qui fournit des améliorations militaires aux unités proches lorsqu'il active la capacité Tambours de guerre.\n• Tambours d'attaque : augmente la vitesse d'attaque.\n• Tambours de défense au corps-à-corps : augmente l'armure au corps-à-corps.\n• Tambours de défense à distance : augmente l'armure à distance.\nJanissaire : puissant escopettier capable de réparer les engins de siège et d'infliger des dégâts supplémentaires à la cavalerie.\nGrande galère : grande galère de guerre capable de se transformer en école militaire flottante.\nGrande bombarde : le plus grand engin de siège à poudre à canon pouvant être déployé. Il bénéficie d'une longue portée et de dégâts de zone.\nAkindji : cavalerie à longue portée tirant deux flèches en succession rapide. Doit être débloquée via le conseil impérial."
+    "text": "Sipahi : cavalier de remplacement. Active la capacité Force morale, augmentant sa vitesse d'attaque, mais le rendant plus vulnérable aux armes de corps à corps.\nMehter : batteur de guerre à cheval qui fournit des améliorations militaires aux unités proches lorsqu'il active la capacité Tambours de guerre.\n• Tambours d'attaque : augmente la vitesse d'attaque.\n• Tambours de défense au corps à corps : augmente l'armure au corps à corps.\n• Tambours de défense à distance : augmente l'armure à distance.\nJanissaire : puissant escopettier capable de réparer les engins de siège et d'infliger des dégâts supplémentaires à la cavalerie.\nGrande galère : grande galère de guerre capable de se transformer en école militaire flottante.\nGrande bombarde : le plus grand engin de siège à poudre à canon pouvant être déployé. Il bénéficie d'une longue portée et de dégâts de zone.\nAkindji : cavalerie à longue portée tirant deux flèches en succession rapide. Doit être débloquée via le conseil impérial."
    }
   ]
  },
@@ -1021,7 +1021,7 @@
    },
    {
     "title": "Unités uniques",
-    "text": "Moine-guerrier : unité de cavalerie légère religieuse. Inspire les unités à proximité lorsqu’elles sont au combat, leur donnant +1 d'armure et +2 de dégâts.\nArcher de cavalerie : unité de cavalerie légère à distance douée d'une grande mobilité et infligeant de lourds dégâts.\nStreltsy : unité de poudre à canon qui devient plus forte lorsqu’elle est stationnaire et a une attaque au corps-à-corps élevée.\nNavires lodya : peuvent être convertie en n'importe quel autre type de navires."
+    "text": "Moine-guerrier : unité de cavalerie légère religieuse. Inspire les unités à proximité lorsqu’elles sont au combat, leur donnant +1 d'armure et +2 de dégâts.\nArcher de cavalerie : unité de cavalerie légère à distance douée d'une grande mobilité et infligeant de lourds dégâts.\nStreltsy : unité de poudre à canon qui devient plus forte lorsqu’elle est stationnaire et a une attaque au corps à corps élevée.\nNavires lodya : peuvent être convertie en n'importe quel autre type de navires."
    }
   ]
  },
@@ -1099,15 +1099,15 @@
    "samouraïs",
    "économie passive"
   ],
-  "description": "Le Sengoku Jidai était une ère d'alliances changeantes et de guerres incessantes. Trois clans rivaux peuvent être soutenus pour obtenir de puissants avantages applicables à votre infanterie à distance, votre infanterie de corps-à-corps ou votre cavalerie. Même en pleine guerre, du temps était consacré aux célébrations : le festival Matsuri constitue le cœur du commerce et des échanges, et offre de puissants bonus économiques.",
+  "description": "Le Sengoku Jidai était une ère d'alliances changeantes et de guerres incessantes. Trois clans rivaux peuvent être soutenus pour obtenir de puissants avantages applicables à votre infanterie à distance, votre infanterie de corps à corps ou votre cavalerie. Même en pleine guerre, du temps était consacré aux célébrations : le festival Matsuri constitue le cœur du commerce et des échanges, et offre de puissants bonus économiques.",
   "bonuses": [
-   "Les domaines de daimyos peuvent être dédiés à un clan, conférant des bonus à l'infanterie de corps-à-corps, à la cavalerie ou à l'infanterie à distance.",
+   "Les domaines de daimyos peuvent être dédiés à un clan, conférant des bonus à l'infanterie de corps à corps, à la cavalerie ou à l'infanterie à distance.",
    "Les fermes font office de sites de dépôt de nourriture, en plus d'augmenter la population.",
    "Le matsuri est un marché précoce et unique, capable de recruter des yatai qui collectent passivement de la nourriture à partir des sources proches.",
    "Techniques de survie développées par défaut.",
    "Les forges font office de sites de dépôt pour l'or et la pierre, en plus de proposer des améliorations militaires.",
    "L'or déposé par les villageois génère de la pierre supplémentaire, et vice versa.",
-   "Amélioration supplémentaire des dégâts de corps-à-corps accessible à l'âge sombre (I).",
+   "Amélioration supplémentaire des dégâts de corps à corps accessible à l'âge sombre (I).",
    "Les Ikko-ikki sont des moines combattants recrutés dans les monastères bouddhistes, capables de soigner tout en attaquant.",
    "Les donjons bénéficient de fortifications de fusées et d'une santé accrue à l'âge impérial (IV) .",
    "Les bateaux de pêche coûtent moins cher à produire.",
@@ -1116,7 +1116,7 @@
   "features": [
    {
     "title": "Domaine de daimyo",
-    "text": "Les domaines de daimyo sont des bâtiments uniques pouvant être dédiés à l'un des trois clans. Le clan Hojo, qui améliore l'infanterie de corps-à-corps ; le clan Oda, qui renforce l'infanterie à distance ; ou le clan Takeda, qui améliore la cavalerie. Le domaine de daimyo exerce également une influence qui augmente la vitesse de production des bâtiments militaires."
+    "text": "Les domaines de daimyo sont des bâtiments uniques pouvant être dédiés à l'un des trois clans. Le clan Hojo, qui améliore l'infanterie de corps à corps ; le clan Oda, qui renforce l'infanterie à distance ; ou le clan Takeda, qui améliore la cavalerie. Le domaine de daimyo exerce également une influence qui augmente la vitesse de production des bâtiments militaires."
    },
    {
     "title": "Yatai et matsuri",
@@ -1124,7 +1124,7 @@
    },
    {
     "title": "Ferme et Forge",
-    "text": "La forge est un site de dépôt d'or et de pierre qui remplace le camp de mineurs et l’atelier de forgeron. De plus, elle fournit une technologie de dégâts au corps-à-corps supplémentaire dans l'âge sombre (I). La ferme fournit de la population et remplace le moulin comme site de dépôt de nourriture."
+    "text": "La forge est un site de dépôt d'or et de pierre qui remplace le camp de mineurs et l’atelier de forgeron. De plus, elle fournit une technologie de dégâts au corps à corps supplémentaire dans l'âge sombre (I). La ferme fournit de la population et remplace le moulin comme site de dépôt de nourriture."
    },
    {
     "title": "Forteresse d'Oda",
@@ -1197,7 +1197,7 @@
    },
    {
     "title": "Unités uniques",
-    "text": "Éléphant de combat : éléphant rapide capable d’attaquer, de contourner et de contrer les unités à distance. Capable de passer outre n’importe quelle unité en la piétinant, infligeant des dégâts de zone au passage.\nÉléphant soigneur : éléphant de corps-à-corps blindé à la santé élevée, monté par deux imams capables de soigner les unités individuelles. Inflige des dégâts supplémentaires pour chaque unité d’infanterie au corps-à-corps à proximité.\nÉléphant de guerre : unité de cavalerie lourde montée par un lancier à la santé et aux dégâts élevés doté d’une puissante attaque de siège.\nÉléphant à baliste : éléphant à distance monté d’une baliste, efficace contre les unités de corps-à-corps, capable de transpercer plusieurs cibles."
+    "text": "Éléphant de combat : éléphant rapide capable d’attaquer, de contourner et de contrer les unités à distance. Capable de passer outre n’importe quelle unité en la piétinant, infligeant des dégâts de zone au passage.\nÉléphant soigneur : éléphant de corps à corps blindé à la santé élevée, monté par deux imams capables de soigner les unités individuelles. Inflige des dégâts supplémentaires pour chaque unité d’infanterie au corps à corps à proximité.\nÉléphant de guerre : unité de cavalerie lourde montée par un lancier à la santé et aux dégâts élevés doté d’une puissante attaque de siège.\nÉléphant à baliste : éléphant à distance monté d’une baliste, efficace contre les unités de corps à corps, capable de transpercer plusieurs cibles."
    }
   ]
  },
@@ -1304,7 +1304,7 @@
    },
    {
     "title": "Unités uniques",
-    "text": "Officier impérial : utilisez la capacité Superviser pour augmenter la vitesse de production des bâtiments de développement et militaires de 150 %. - Superviser les bâtiments économiques augmente la quantité de ressources déposées par les villageois de 20 %.\nChu ko nu : remplace les archers. Unité d'infanterie légère à distance qui possède une attaque explosive en rafale efficace contre les unités légères.\nGarde du palais : remplace les hommes d’armes. Unité d'infanterie lourde au corps-à-corps qui sacrifie son armure pour une plus grande vitesse de déplacement.\nNid d’abeilles : remplace les mangonneaux. Engin de siège capable d’envoyer un tir de barrage de fusées, infligeant des dégâts de zone.\nGrenadier : unité d’infanterie lourde à poudre à canon à distance qui lance des grenades pour infliger des dégâts de zone."
+    "text": "Officier impérial : utilisez la capacité Superviser pour augmenter la vitesse de production des bâtiments de développement et militaires de 150 %. - Superviser les bâtiments économiques augmente la quantité de ressources déposées par les villageois de 20 %.\nChu ko nu : remplace les archers. Unité d'infanterie légère à distance qui possède une attaque explosive en rafale efficace contre les unités légères.\nGarde du palais : remplace les hommes d’armes. Unité d'infanterie lourde au corps à corps qui sacrifie son armure pour une plus grande vitesse de déplacement.\nNid d’abeilles : remplace les mangonneaux. Engin de siège capable d’envoyer un tir de barrage de fusées, infligeant des dégâts de zone.\nGrenadier : unité d’infanterie lourde à poudre à canon à distance qui lance des grenades pour infliger des dégâts de zone."
    }
   ]
  }
