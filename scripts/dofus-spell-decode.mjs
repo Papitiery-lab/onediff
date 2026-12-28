@@ -135,8 +135,6 @@ const DOUBLE = 180;
 /** The Sadida's tree, and the state it takes once in leaf. */
 const TREE = 5894;
 const LEAF = 256;
-/** The pillars of "Piliers de la Terre" stand beside each fighter of the Bellaura and burst later: not played. */
-const PILLAR = 8434;
 /**
  * The creatures a spell puts on the board: [creature (0 = a double of the caster), rank, how many at most (0 = one), zone shape, p1, p2, creatures it takes the place of, 0 | 1 = in leaf | -1 = not yet].
  * Two lines with different zones: the first is for a free cell, the second for somebody's cell. `then`: [creature, rank, turns] that takes its place later.
@@ -146,7 +144,7 @@ export function summons(effects) {
   let then = null;
   for (const e of effects ?? []) {
     const a = id(e);
-    if ((!SUMMON.has(a) && !REPLACE.has(a)) || e.diceNum === PILLAR) continue;
+    if (!SUMMON.has(a) && !REPLACE.has(a)) continue;
     if (e.delay) { then = [e.diceNum, e.diceSide, e.delay]; continue; }
     if ((e.triggers ?? "I") !== "I") continue;
     const over = REPLACE.has(a) ? tokens(e).filter((t) => /^F\d+$/.test(t)).map((t) => Number(t.slice(1))) : [];
@@ -209,35 +207,12 @@ export function trap(effects, ranks) {
 }
 
 /**
- * The Bellaphone's Bellaura, a circle around the caster, read at its base size (2). The game writes one line per size (counter 33276),
- * and marks with "F50000" the line of its own tooltip: the damage of everyone in the Bellaura. Beside a marked line, the others are for a later moment.
- */
-const AURA = 2;
-const AURA_SIZE = /,?\*Ct33276([=>])(\d)/;
-function inAura(effects) {
-  const marked = (e) => DMG[id(e)] && /\bF50000\b/.test(e.targetMask ?? "") && e.zoneDescr?.shape === 67;
-  const any = effects.some(marked);
-  return effects.flatMap((e) => {
-    // The sub-spells of a marked spell deal the very damage of the marked line.
-    if (any && LAUNCH.has(id(e))) return [];
-    if (!DMG[id(e)]) return [e];
-    const mask = e.targetMask ?? "";
-    const size = mask.match(AURA_SIZE);
-    if (size && (size[1] !== "=" || Number(size[2]) !== AURA)) return [];
-    const bare = mask.replace(AURA_SIZE, "");
-    if (!marked(e)) return [any ? { ...e, delay: 1 } : { ...e, targetMask: bare }];
-    return e.zoneDescr.param1 === AURA ? [{ ...e, targetMask: bare.replace(/,?ICH\{[\d,]+\}/, "").replace(/,?F50000/, "") }] : [];
-  });
-}
-
-/**
  * @param effects raw effect lines of one rank
  * @param start take also the lines whose condition holds when the fight starts (creatures: "not evolved yet", "no element yet")
- * @param bellaura a spell of the Bellaphone
  * @param hits (spellId) => does that sub-spell deal damage?
  * @returns {{ hits: any[][], random: any[][], other: boolean, buffs: any[][], drawn: boolean }} `other`: some damage exists that `hits` does not contain; `drawn`: a bonus comes with each random hit
  */
-export function decode(effects, subDamage = () => false, start = false, bellaura = false) {
+export function decode(effects, subDamage = () => false, start = false) {
   const sure = [];
   // Some creatures strike players and summons differently (L, J): the Poutch counts as a player.
   const onFoe = (e) => onEnemy(e) || (start && has(e, /^L$/));
@@ -245,7 +220,7 @@ export function decode(effects, subDamage = () => false, start = false, bellaura
   const random = [];
   const buffs = [];
   let other = false;
-  for (const e of bellaura ? inAura(effects ?? []) : (effects ?? [])) {
+  for (const e of effects ?? []) {
     const a = id(e);
     if (DMG[a]) {
       if (!(Math.max(e.diceNum, e.diceSide) > 0)) continue; // a 0-damage line only reveals or triggers something
@@ -294,7 +269,7 @@ export const talksDamage = (text) => /occasionn|inflige|vole(r)?\b[^.•]*\bvie\
  */
 export function settle(ranks, text) {
   const later = /•|poison|\bsi\b/i.test(text);
-  const onlyLater = !talksDamage(text.split("•")[0]) && /\bsi\b|fin du tour|qui entrent/i.test(text);
+  const onlyLater = !talksDamage(text.split("•")[0]) && /\bsi\b|fin du tour/i.test(text);
   return ranks.map((r) => {
     if (!r.hits.length) return r;
     if (onlyLater) return { ...r, hits: [], other: true };

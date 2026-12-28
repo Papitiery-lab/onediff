@@ -5,22 +5,14 @@ const CLASSES = [...Array.from({ length: 18 }, (_, i) => i + 1), 20, 21];
 const named = (cls: number, n: string) => spellsOf(cls).find((s) => s.name[0] === n)!;
 
 describe("Poutch spells", () => {
-  it("offers the 44 spells of each of the 20 classes (and the six lineage spells of the Bellaphone), plus the common spells", () => {
-    for (const c of CLASSES) expect([c, spellsOf(c).filter((s) => !s.common).length]).toEqual([c, c === 21 ? 50 : 44]);
+  it("offers the 44 spells of each of the 20 classes, plus the common spells", () => {
+    for (const c of CLASSES) expect([c, spellsOf(c).filter((s) => !s.common).length]).toEqual([c, 44]);
     expect(named(11, "Flamiche")).toMatchObject({ common: true });
   });
   it("reads the Sacrieur's Hémorragie and Assaut", () => {
     expect(named(11, "Hémorragie").hits[0]).toMatchObject({ kind: "steal", el: "a", min: 22, max: 26 });
     expect(named(11, "Hémorragie").perTarget).toBe(2);
     expect(named(11, "Assaut").moves).toMatchObject([{ kind: "swap", enemy: true, before: true }]);
-  });
-  it("gives the lineage spells to the Bellaphone alone, with their damage in the whole Bellaura", () => {
-    const six = spellsOf(21).filter((s) => s.lineage);
-    expect(six.map((s) => s.name[0]).sort()).toEqual(["Cité Engloutie", "Creuset Écarlate", "Pic des Tempêtes", "Piliers de la Terre", "Royaume des Ombres", "Tour d'Ivoire"]);
-    expect(six.every((s) => s.ap === 4 && !s.common && s.summon === null)).toBe(true);
-    expect(named(21, "Pic des Tempêtes")).toMatchObject({ flat: true, aura: true, hits: [{ el: "b", min: 41, max: 45, shape: 67, p1: 2 }] });
-    expect(named(21, "Tour d'Ivoire").hits).toEqual([]);
-    expect(spellsOf(11).some((s) => s.lineage)).toBe(false);
   });
   it("uses the best element for Flamiche, the worst for Flamèche", () => {
     expect([named(11, "Flamiche").hits[0].el, named(11, "Flamèche").hits[0].el]).toEqual(["b", "z"]);

@@ -6,7 +6,7 @@ import { applyForge, type Forged } from "../mage";
 import { itemIcon, type Effect, type Item } from "../model";
 import type { RangeRule } from "./grid";
 
-type Raw = { i: number; c: number; v?: number; g?: 1; n: string; e: string; d: [string, string]; img: string; ap: number; r: [number, number]; cr: number; pt: number; cd: number; line: boolean; los: boolean; lvl: number };
+type Raw = { i: number; c: number; v?: number; n: string; e: string; d: [string, string]; img: string; ap: number; r: [number, number]; cr: number; pt: number; cd: number; line: boolean; los: boolean; lvl: number };
 
 /** simulated: all its damage. partial: its direct hit, more under a condition. random: one line of several. bonus: no damage, a bonus we know. move: only a movement. trap: lays a trap. summon: puts a creature on the board. gift: only a bonus for the summons. no: nothing we can state. */
 export type SimStatus = "simulated" | "partial" | "random" | "bonus" | "move" | "trap" | "summon" | "gift" | "no";
@@ -35,12 +35,6 @@ export type SimSpell = {
   /** Also gives bonuses whose value depends on something: we say it, without a number. */
   unsureBuffs: boolean;
   variantOf?: number;
-  /** One of the six lineage spells of the Bellaphone: a fighter has only one of them. */
-  lineage?: true;
-  /** Its damage is the same in its whole zone. */
-  flat?: true;
-  /** Counted with the Bellaura at its base size. */
-  aura?: true;
   /** What it moves, in order. `otherMoves`: it can also move something in a way we do not play. */
   moves: Move[];
   otherMoves: boolean;
@@ -93,9 +87,6 @@ const build = (s: Raw, common: boolean): SimSpell => {
     once: /prochaine attaque/i.test(s.d[0]),
     unsureBuffs: !!d?.unsureBuffs,
     ...(s.v != null ? { variantOf: s.v } : {}),
-    ...(s.g ? { lineage: true as const } : {}),
-    ...(/ne sont pas dégressifs/.test(s.d[0]) ? { flat: true as const } : {}),
-    ...(hits.length && /Bellaura/.test(s.d[0]) && (s.r[1] === 0 || /taille de la zone dépend/i.test(s.d[0])) ? { aura: true as const } : {}),
     moves,
     otherMoves: !!d?.otherMoves,
     // The text of a summoning spell tells the damage of the creature, which has its own spells here.

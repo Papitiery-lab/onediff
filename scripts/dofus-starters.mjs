@@ -31,7 +31,7 @@ const goals = (style, el, level) => {
     tank: [least("ap", ap - 1), least("mp", mp), best("surv", 4), ...hit(0.5)],
     damage: [least("ap", ap), least("mp", mp), best("surv", 0.3), ...hit(3)],
     crit: [least("ap", ap), least("mp", mp), best("crit", 60), best("critDmg", 16), best("surv", 0.3), ...hit(1.5)],
-    retrait: [least("ap", ap), least("mp", mp), best("apLoss", 40), best("mpLoss", 40), best("wis", 3), best("surv", 1), ...hit(1)],
+    retrait: [least("ap", ap), least("mp", mp), best("apLoss", 40), best("mpLoss", 40), best("wis", 3), best("surv", 1), ...hit(0.5)],
     distance: [least("ap", ap), least("mp", mp), least("range", 5), best("rangedDmg", 80), best("surv", 0.5), ...hit(2)],
   }[style];
   return [...own, ...floor.filter((f) => !own.some((o) => o.stat === f.stat))];

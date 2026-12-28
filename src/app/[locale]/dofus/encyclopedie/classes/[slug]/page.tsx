@@ -28,7 +28,7 @@ export default async function ClassPage({ params }: PageProps<"/[locale]/dofus/e
   if (!c) notFound();
   const [t, lang] = await Promise.all([getTranslations("Dofus"), getLocale()]);
   const i = lang === "en" ? 1 : 0;
-  const spells = (spellsData as unknown as { i: number; c: number; v?: number; g?: 1; n: string; e: string; d: [string, string]; img: string; ap: number; r: [number, number]; cr: number; lvl: number; pt: number; cd: number; line: boolean }[]).filter((x) => x.c === c.i);
+  const spells = (spellsData as unknown as { i: number; c: number; v?: number; n: string; e: string; d: [string, string]; img: string; ap: number; r: [number, number]; cr: number; lvl: number; pt: number; cd: number; line: boolean }[]).filter((x) => x.c === c.i);
   const baseName = new Map(spells.map((x) => [x.i, i ? x.e : x.n]));
   const tips = adviceFor(slug);
   const vids = (picks as { id: string; title: string; channel: string; published: string; cls: string }[]).filter((p) => p.cls === slug);
@@ -110,7 +110,6 @@ export default async function ClassPage({ params }: PageProps<"/[locale]/dofus/e
                 <div className="min-w-0 space-y-1">
                   <p className="font-semibold leading-tight">{i ? sp.e : sp.n}</p>
                   {sp.v != null && <p className="text-xs font-medium text-brand">{t("spellVariant", { name: baseName.get(sp.v) ?? "" })}</p>}
-                  {sp.g && <p className="text-xs font-medium text-brand">{t("spellLineage")}</p>}
                   <p className="text-xs text-muted-foreground">
                     {sp.r[1] > 0 ? t("spellStats", { ap: sp.ap, min: sp.r[0], max: sp.r[1] }) : t("spellSelf", { ap: sp.ap })}
                     {sp.cr > 0 ? ` · ${t("spellCrit", { n: sp.cr })}` : ""}

@@ -7088,7 +7088,7 @@
       "duplicate": "The same item is equipped twice.",
       "capital": "You spent more capital than this level gives.",
       "petMount": "A pet and a mount share one place in the game: their bonuses don't stack.",
-      "condition": "An item has an equip condition this build does not meet (AP, MP, a characteristic or the number of set bonuses).",
+      "condition": "An item has an equip condition this build does not meet (AP, MP or a characteristic).",
       "prysma": "Only one prysmaradite can be worn at a time."
     },
     "weaponLine": "{ap} AP · range {min}-{max} · {crit}% critical",
@@ -7430,7 +7430,7 @@
     "solverTitle": "The Forge",
     "solverSeo": "Put together your Dofus 3 build: place your items, set your goals and The Forge completes the rest, exos, dracorunes and passives included.",
     "solverIntro": "Place the items you want, set your goals, and The Forge fills the other places with its 10 best proposals. The padlock keeps an item for the next search. Tap an item to keep it, swap it, exclude it, or choose its exo, rune and dracorune.",
-    "solverSurvNote": "Transcendence runes and dracorunes follow the game's own texts. The limit of a line pushed over its roll comes from players' maths: it stays theoretical, and The Forge gives no cost and no success rate. Survivability is our own index: life and flat resistances, divided by what is left after the average percent resistance (capped at 50%). Equip conditions are checked, including the trophies that allow a single set bonus; only those tied to the subscription or the alignment are not.",
+    "solverSurvNote": "Transcendence runes and dracorunes follow the game's own texts. The limit of a line pushed over its roll comes from players' maths: it stays theoretical, and The Forge gives no cost and no success rate. Survivability is our own index: life and flat resistances, divided by what is left after the average percent resistance (capped at 50%). Conditions tied to set bonuses or subscription are not checked.",
     "solverGoals": "Goals",
     "preset": {
       "mobile": "Mobile",
@@ -7497,7 +7497,6 @@
     "tipSource": "Seen at",
     "classVideos": "Videos of this class",
     "classAllVideos": "All videos of this class",
-    "spellLineage": "Lineage spell: you have the one of your lineage, one of the six.",
     "spellVariant": "Variant of {name}",
     "dmgByRank": "Base damage per rank",
     "dmgRank": "Rank",
@@ -7659,7 +7658,6 @@
     "poutchTurns": "{n, plural, one {# turn} other {# turns}}",
     "poutchThisTurn": "this turn",
     "poutchWholeFight": "whole fight",
-    "poutchAura": "Counted with the Bellaura at its base size: 2 cells around you.",
     "poutchPartial": "This spell can deal more damage under a condition: it is not counted.",
     "poutchRandom": "Only one of the lines lands, at random: the number goes from the weakest to the strongest.",
     "poutchUnsure": "This spell also gives a bonus whose value depends on the fight: it is not applied.",

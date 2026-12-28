@@ -83,7 +83,7 @@ export function solver(spells: SimSpell[], base: Base, target: Target, level: nu
     const k = `${placeKey(state.places)}#${activeKey(state.active)}`;
     const ap = base.ap + total(bonusOf(state.active, 0), "ap") - state.spent;
     return pool.flatMap((s) => {
-      if (state.casts.some((c) => { const o = spells.find((x) => x.id === c.spell); return o && o.id !== s.id && (o.variantOf === s.id || s.variantOf === o.id || (o.lineage && s.lineage)); })) return [];
+      if (state.casts.some((c) => { const o = spells.find((x) => x.id === c.spell); return o && o.id !== s.id && (o.variantOf === s.id || s.variantOf === o.id); })) return [];
       if (limitOf(s, { ap, turn: state.turn, casts: state.casts, onTarget: !forSelf(s) })) return [];
       const o = outcome(s, state, k);
       return o ? [{ s, o, ap }] : [];

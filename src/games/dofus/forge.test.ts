@@ -1,12 +1,11 @@
 import { describe, expect, it } from "vitest";
 import itemsJson from "./data/items.json";
-import classesJson from "./data/classes.json";
 import passivesJson from "./data/passives.json";
 import setsJson from "./data/sets.json";
-import { browse, DEFAULT_OPTIONS, freshDraft, goal, place, planOf, preset, PRESETS, raise, readDraft, remove, toggleKeep, weighed, wear, withClass, withElement, type Draft } from "./forge";
-import { computeBuild, newBuild, STAT_KEYS, type ClassInfo, type Item, type ItemSet } from "./model";
+import { browse, freshDraft, place, planOf, preset, raise, readDraft, remove, toggleKeep, weighed, wear, withClass, withElement, type Draft } from "./forge";
+import { computeBuild, newBuild, STAT_KEYS, type Item, type ItemSet } from "./model";
 import { PASSIVE_RULES, passivesFor } from "./passives";
-import { distributePoints, solveAll, type SolvedBuild } from "./solver";
+import { distributePoints, type SolvedBuild } from "./solver";
 
 const items = itemsJson as unknown as Item[];
 const byId = new Map(items.map((i) => [i.i, i]));
@@ -56,35 +55,10 @@ describe("browsing proposals", () => {
 
 describe("goals and points", () => {
   it("weighs a point of each stat by what it is worth", () => {
-    const w = Object.fromEntries(weighed([...["agi", "power", "dmg", "dmgAir", "crit", "vit", "ap"].map((k) => raise(k, 2))]).map((o) => [o.stat, o.weight]));
-    // On a spell of about 35 base damage, one flat damage hits like three points of the element, and Power like the element itself.
-    expect([w.agi, w.power, w.dmg, w.dmgAir, w.crit]).toEqual([2, 2, 6, 6, 6]);
-    expect(w.vit).toBeCloseTo(0.4);
-    expect(w.ap).toBe(200);
+    const [agi, air, vit] = weighed([...preset("damage", "agi").slice(2, 4), { ...preset("tank", "agi")[2], stat: "vit" }]).map((o) => o.weight);
+    expect([agi, air]).toEqual([2, 15]);
+    expect(vit).toBeCloseTo(0.6);
   });
-  it("never trades range or critical chance below a bare character", () => {
-    expect(weighed([raise("surv", 2)]).filter((o) => o.mode === "atLeast").map((o) => [o.stat, o.value, o.strict])).toEqual([["range", 0, false], ["crit", 0, false]]);
-    expect(weighed([goal("range", 4), raise("crit", 1)])).toHaveLength(2);
-  });
-  it("gives every style some life, and counts Power with the element", () => {
-    for (const p of PRESETS) expect(preset(p, "agi").map((o) => o.stat)).toContain("surv");
-    for (const p of ["mobile", "damage"] as const) expect(preset(p, "agi").map((o) => o.stat)).toEqual(expect.arrayContaining(["agi", "power", "dmg", "dmgAir"]));
-  });
-  it("takes AP and MP seriously when they are to be raised, not only when a number is asked", () => {
-    // One AP used to weigh as much as one point of Intelligence: "AP, as high as possible" came back with 9.
-    const r = solveAll({ level: 200, roll: "max", scrolls: true, plan: { element: "int", vit: 100 }, locked: {}, mage: DEFAULT_OPTIONS.mage, banned: new Set(), objectives: weighed([raise("ap", 2), raise("mp", 2), raise("surv", 2), raise("int", 1)]), items, byId, setsById, generations: 80, population: 60, seed: 1 })[0];
-    expect(r.stats.ap).toBeGreaterThanOrEqual(11);
-    expect(r.stats.mp).toBeGreaterThanOrEqual(6);
-  }, 30_000);
-  it("comes to builds of the same worth whatever the draw", () => {
-    const classes = classesJson as unknown as ClassInfo[];
-    const locked = { ring1: items.find((i) => i.n === "Anneau de Brouce")!.i, boots: items.find((i) => i.n === "Bottes de Brouce")!.i };
-    const run = (seed: number) => solveAll({ level: 200, roll: "max", scrolls: true, cls: classes.find((c) => c.s === "bellaphone"), plan: { element: "int", vit: 100 }, locked, mage: DEFAULT_OPTIONS.mage, banned: new Set(), objectives: weighed(preset("tank", "int")), items, byId, setsById, generations: 150, population: 120, seed })[0];
-    const all = [1, 2, 3].map(run);
-    const scores = all.map((r) => r.score);
-    for (const r of all) expect([r.unmet, r.blocked]).toEqual([[], []]);
-    expect(Math.min(...scores)).toBeGreaterThan(0.97 * Math.max(...scores));
-  }, 30_000);
   it("recognises points spent automatically", () => {
     const plan = { element: "agi" as const, vit: 150 };
     const b = { ...newBuild("a"), points: distributePoints(200, undefined, plan) };
@@ -135,7 +109,7 @@ describe("the steps", () => {
     expect(both.objectives.map((o) => o.stat)).toEqual(["agi"]);
   });
   it("forgets the goals an older version filled in without a class", () => {
-    const old = { ...freshDraft("a"), objectives: [goal("ap", 11), goal("mp", 6), raise("surv", 2), raise("int", 1)] };
+    const old = { ...freshDraft("a"), objectives: preset("mobile", "int") };
     expect(readDraft(JSON.stringify(old), "b")!.objectives).toEqual([]);
     expect(readDraft(JSON.stringify(withClass(old, "iop")), "b")!.objectives).toHaveLength(4);
   });

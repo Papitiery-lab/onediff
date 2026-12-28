@@ -35,22 +35,6 @@ describe("computeBuild", () => {
     expect(c.warnings).toContain("level");
     expect(c.warnings).toContain("duplicate");
   });
-  it("counts set bonuses the way the game does for the trophies that allow a single one", () => {
-    // "Bonus de panoplies < 2": two pieces of a set are one bonus, three are two, and the sets add up.
-    const pieces = [1, 2, 3].map((n) => item(20 + n, `P${n}`, (["hat", "cloak", "belt"] as const)[n - 1], [], { s: 8 }));
-    const others = [item(31, "Q1", "boots", [], { s: 9 }), item(32, "Q2", "amulet", [], { s: 9 }), item(33, "T", "trophy", [], { q: [72, "<", 2] })];
-    const all = new Map([...pieces, ...others].map((x) => [x.i, x]));
-    const blocked = (slots: object) => computeBuild({ ...newBuild("a"), slots: { d1: 33, ...slots } }, all, new Map()).blocked;
-    expect(blocked({ hat: 21, cloak: 22 })).toEqual([]);
-    expect(blocked({ hat: 21, cloak: 22, belt: 23 })).toEqual([33]);
-    expect(blocked({ hat: 21, cloak: 22, boots: 31, amulet: 32 })).toEqual([33]);
-  });
-  it("reads a characteristic condition on the whole build, without the item itself", () => {
-    // The game's data asks for 3 950 Vitality on some weapons: points and scrolls alone never get there.
-    const all = new Map([item(41, "Epee", "weapon", [[45, 300, 300]], { q: [45, ">", 299] }), item(42, "Coiffe", "hat", [[45, 200, 200]])].map((x) => [x.i, x]));
-    expect(computeBuild({ ...newBuild("a"), slots: { weapon: 41 } }, all, new Map()).blocked).toEqual([41]);
-    expect(computeBuild({ ...newBuild("a"), slots: { weapon: 41, hat: 42 } }, all, new Map()).blocked).toEqual([]);
-  });
   it("prices capital points by steps", () => {
     const steps: [number, number][] = [[0, 1], [100, 2], [200, 3]];
     expect(capitalCost(steps, 50)).toBe(50);
