@@ -20,25 +20,6 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 export const NOTES: ReleaseNote[] = [
   {
     date: "2026-12-28",
-    title: b("AoE IV et Pokémon : plus de conseils de créateurs", "AoE IV and Pokémon: more creator tips"),
-    summary: b("Des conseils tirés des vidéos de la semaine, sur les fiches de civilisation et de Pokémon.", "Tips taken from this week's videos, on the civilization and Pokémon pages."),
-    groups: [
-      {
-        title: b("Age of Empires IV", "Age of Empires IV"),
-        items: [
-          b("223 conseils de créateurs de plus, tirés des vidéos du 18 au 28 décembre, avec le lien vers chaque vidéo.", "223 more creator tips, taken from the videos of December 18 to 28, with a link to each video."),
-        ],
-      },
-      {
-        title: b("Pokémon Champions", "Pokémon Champions"),
-        items: [
-          b("146 conseils de plus sur le règlement M-D, rangés sur les fiches des Pokémon concernés.", "146 more tips on the M-D regulation, shown on the pages of the Pokémon they are about."),
-        ],
-      },
-    ],
-  },
-  {
-    date: "2026-12-28",
     title: b("Dofus : l'e-sport du KTA arrive sur 1DIFF", "Dofus: KTA esports arrive on 1DIFF"),
     summary: b("Tournois, résultats, et les classes qui gagnent vraiment en 3v3.", "Tournaments, results, and the classes that really win in 3v3."),
     groups: [
