@@ -8,8 +8,8 @@ import { spellsOf, weaponOf } from "./spells";
 export type AnyBuild = Build | GalleryBuild;
 /** A player of the training: a class and the gear it wears, by its id ("" for none). */
 export type Fighter = { cls: string; buildId: string; sex?: "m" | "f" };
-/** What a Kolizeum training is made of. `seats`: the visitor first, then the first player across, then a teammate, and so on in turn. `arena`: null for the plain field. `skill`: how well the computer plays, see `think`. */
-export type Setup = { seats: Fighter[]; arena: number | null; skill: number };
+/** What a Kolizeum training is made of. `arena`: null for the plain field. `skill`: how well the computer plays, see `think`. */
+export type Setup = { me: Fighter; foe: Fighter; arena: number | null; skill: number };
 
 /** What a fighter brings into the fight. */
 export function heroOf({ cls, buildId }: Fighter, builds: ReadonlyMap<string, AnyBuild>, cat: Catalog): Hero {
@@ -21,25 +21,10 @@ export function heroOf({ cls, buildId }: Fighter, builds: ReadonlyMap<string, An
 }
 
 /** An opponent at random: another class than last time, with a gear of the closest level. */
-export function randomFoe(builds: AnyBuild[], classes: string[], level: number, not: string | string[], roll: () => number): Fighter {
+export function randomFoe(builds: AnyBuild[], classes: string[], level: number, not: string, roll: () => number): Fighter {
   const one = <T,>(l: T[]) => l[Math.min(l.length - 1, Math.floor(roll() * l.length))];
-  const cls = one(classes.filter((c) => !not.includes(c)));
+  const cls = one(classes.filter((c) => c !== not));
   const fit = builds.filter((b) => !b.cls || b.cls === cls);
   const gap = Math.min(...fit.map((b) => Math.abs(b.level - level)));
   return { cls, buildId: one(fit.filter((b) => Math.abs(b.level - level) === gap))?.id ?? "", sex: roll() < 0.5 ? "m" : "f" };
-}
-
-/** The same fight with `size` players a side: who is there stays, the others are drawn at random, each of another class. */
-export function resized(s: Setup, size: number, builds: AnyBuild[], classes: string[], level: number, roll: () => number): Setup {
-  const seats = s.seats.slice(0, size * 2);
-  while (seats.length < size * 2) seats.push(randomFoe(builds, classes, level, seats.map((x) => x.cls), roll));
-  return { ...s, seats };
-}
-/** Draws again who plays across. */
-export function redrawn(s: Setup, builds: AnyBuild[], classes: string[], level: number, roll: () => number): Setup {
-  const old = s.seats.filter((_, i) => i % 2).map((x) => x.cls);
-  const seats = s.seats.map((x) => x);
-  const taken = new Set([...old, ...s.seats.filter((_, i) => i % 2 === 0).map((x) => x.cls)]);
-  for (let i = 1; i < seats.length; i += 2) { seats[i] = randomFoe(builds, classes, level, [...taken], roll); taken.add(seats[i].cls); }
-  return { ...s, seats };
 }

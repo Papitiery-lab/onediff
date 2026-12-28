@@ -19,9 +19,9 @@ const spell = (h: Hero, name: string) => { const s = h.spells.find((x) => x.name
 const half = () => 0.5;
 const me = (d: Duel) => unitOf(d, heroId(0))!;
 const foe = (d: Duel) => unitOf(d, heroId(1))!;
-const wounded = (d: Duel, hp: number, side: 0 | 1 = 0): Duel => ({ ...d, players: d.players.map((t, i) => (i === side ? { ...t, hp } : t)) as Duel["players"] });
+const wounded = (d: Duel, hp: number, side: 0 | 1 = 0): Duel => ({ ...d, sides: d.sides.map((t, i) => (i === side ? { ...t, hp } : t)) as Duel["sides"] });
 /** Plays a spell of the hero of the first side. */
-const cast = (d: Duel, name: string, aim: Cell, roll: (() => number) | null = half) => castIn(d, heroId(0), spell(d.players[0].hero, name), aim, roll);
+const cast = (d: Duel, name: string, aim: Cell, roll: (() => number) | null = half) => castIn(d, heroId(0), spell(d.sides[0].hero, name), aim, roll);
 
 describe("heals and shields", () => {
   it("heals with the characteristic of the element and the heal bonus, up to the full life", () => {

@@ -157,14 +157,14 @@ export function weaponOf(it: Item | undefined, forged?: Forged): SimSpell | null
 /** A bonus only for the caster's side: the spell is then cast on oneself. */
 export const forSelf = (s: SimSpell) => s.range.max === 0 || (s.range.min === 0 && !s.hits.length && !s.moves.length && !s.summon && s.buffs.length > 0 && s.buffs.every((b) => b.on === "ally"));
 /**
- * Who, on the caster's side, gets a bonus of a spell: the numbers of those in its zone (players up to 0, summons from 1).
+ * Who, on the caster's side, gets a bonus of a spell: the numbers of those in its zone (0 = the player, else a summon).
  * When a spell has one value for its summons and another for the rest, each gets its own.
  */
 export function gets(s: Pick<SimSpell, "buffs" | "gifts">, b: Buff, caster: number, inside: number[]): number[] {
   if (b.on !== "ally") return [caster];
   const gift = s.gifts.includes(b);
   const twice = (gift ? s.buffs : s.gifts).some((o) => o.stat === b.stat);
-  return inside.filter((n) => (n === caster ? !gift : !!b.zone && !b.spell) && (!twice || n > 0 === gift));
+  return inside.filter((n) => (n === caster ? !gift : !!b.zone && !b.spell) && (!twice || (n !== 0) === gift));
 }
 /** Families of the spell list: an attack that also moves is in both. */
 export type Family = "hit" | "bonus" | "guard" | "move" | "trap" | "summon";

@@ -9,7 +9,7 @@ export const per = (f: (e: Element) => number): PerElement => ({ neutral: f("neu
 
 /** Sum of the bonuses already started for a stat; `of` = for that spell only. */
 export const total = (bonus: Active[], stat: BuffStat, of?: number) => bonus.filter((b) => b.stat === stat && b.wait === 0 && b.of === of).reduce((n, b) => n + b.value, 0);
-export const bonusOf = <T extends Active>(bonus: T[], who: number) => bonus.filter((b) => b.who === who);
+export const bonusOf = (bonus: Active[], who: number) => bonus.filter((b) => b.who === who);
 /** One turn later: what waits comes closer, what runs wears off. */
 export const nextTurn = (bonus: Active[]) => bonus.map((a) => (a.wait > 0 ? { ...a, wait: a.wait - 1 } : a.turns > 0 ? { ...a, turns: a.turns - 1 } : a)).filter((a) => a.turns !== 0 || a.wait > 0);
 

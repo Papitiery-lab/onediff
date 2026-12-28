@@ -294,8 +294,7 @@ export function matchClasses(weights: Weights, p: Omit<Profile, "weights">): { r
       gain.push([d, weights[d] * (n - 3)]);
     }
     const score = wsum ? sum / wsum : 0;
-    // How many of the tier lists rate this class (each list once, whatever its kind).
-    const n = OPINION_SOURCES.filter((src) => tierOf(src, c)).length;
+    const n = (["koli", "solo", "multi"] as const).reduce((acc, k) => acc + (opinion(c, k)?.n ?? 0), 0);
     ranked.push({
       cls: c, score: Math.round(score * 100) / 100, detail, opinions: { n, of: OPINION_SOURCES.length },
       why: gain.filter(([, g]) => g > 0).sort((x, y) => y[1] - x[1]).slice(0, 3).map(([d]) => d), mode: bestMode(c, p),

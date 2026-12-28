@@ -1,7 +1,7 @@
 import type { BuffStat, Extra } from "../spell-damage";
 import { stack } from "./chain";
 import { bestElement, elementOf, hit, trapHits } from "./damage";
-import { alter, crowd, heroId, onGround, reaches, sideOf, TAKES, unitOf, unitsOf, type Duel, type Held, type LaidBy, type Note, type Odds, type Seat, type Side, type Unit } from "./duel-state";
+import { alter, crowd, heroId, onGround, otherSide, reaches, TAKES, unitOf, unitsOf, type Duel, type Held, type LaidBy, type Note, type Odds, type Side, type Unit } from "./duel-state";
 import { dist, inZone, key, type Cell } from "./grid";
 import { covers, type Sprung } from "./moves";
 import type { SimSpell } from "./spells";
@@ -24,12 +24,12 @@ export function hurtIn(d: Duel, id: number, n: number): { duel: Duel; soak: numb
   const worn = new Map<Held, number>();
   for (const a of order) { const took = Math.min(left, a.value); left -= took; worn.set(a, a.value - took); if (left <= 0) break; }
   const active = !worn.size ? d.active : d.active.flatMap((a) => (!worn.has(a) ? [a] : worn.get(a)! > 0 ? [{ ...a, value: worn.get(a)! }] : []));
-  return { duel: { ...d, active, players: alter(d.players, id, (x) => ({ ...x, hp: x.hp - left })) }, soak: n - left };
+  return { duel: { ...d, active, sides: alter(d.sides, id, (x) => ({ ...x, hp: x.hp - left })) }, soak: n - left };
 }
 function healIn(d: Duel, id: number, n: number): { duel: Duel; n: number } {
   const u = unitOf(d, id);
   const got = u ? Math.min(Math.floor(n), u.max - u.hp) : 0;
-  return got > 0 ? { duel: { ...d, players: alter(d.players, id, (x) => ({ ...x, hp: x.hp + got })) }, n: got } : { duel: d, n: 0 };
+  return got > 0 ? { duel: { ...d, sides: alter(d.sides, id, (x) => ({ ...x, hp: x.hp + got })) }, n: got } : { duel: d, n: 0 };
 }
 
 const lossChance = (by: Unit, x: Unit, stat: "ap" | "mp", left: number) =>
@@ -89,7 +89,7 @@ export function apply(d: Duel, by: Unit, s: Pick<SimSpell, "id" | "maxStack">, l
     if (!to.length) return;
     const luck = draw(e.min, e.max, roll);
     const give = (x: Unit, stat: BuffStat, value: number, turns = e.turns, wait = e.wait) => {
-      if (value) gave.push({ who: x.id, seat: by.seat, stat, value, turns: turns < 0 ? -1 : Math.max(1, turns), wait, spell: s.id, n: AFTER + i, ...(e.when === "end" ? { end: true as const } : {}) });
+      if (value) gave.push({ who: x.id, side: by.side, stat, value, turns: turns < 0 ? -1 : Math.max(1, turns), wait, spell: s.id, n: AFTER + i, ...(e.when === "end" ? { end: true as const } : {}) });
     };
     const heal = (x: Unit, n: number) => {
       if (e.when !== "now") return give(x, "regen", n);
@@ -110,7 +110,7 @@ export function apply(d: Duel, by: Unit, s: Pick<SimSpell, "id" | "maxStack">, l
       const others = to.filter((x) => x.id !== by.id);
       const n = Math.floor((by.hp * luck) / 100);
       if (!others.length || n <= 0) return;
-      next = { ...next, players: alter(next.players, by.id, (x) => ({ ...x, hp: x.hp - n })) };
+      next = { ...next, sides: alter(next.sides, by.id, (x) => ({ ...x, hp: x.hp - n })) };
       note(by, "hurt", n);
       for (const x of others) heal(x, n);
     } else if (k === "sl" || k === "sm") {
@@ -131,7 +131,7 @@ export function apply(d: Duel, by: Unit, s: Pick<SimSpell, "id" | "maxStack">, l
         const n = sure ? (e.wait ? e.min : Math.min(now[stat], e.min)) : drained(by, now, stat, e.min, roll);
         if (!n) continue;
         // At once, so that a second line of the same spell starts from what is left.
-        next = { ...next, active: stack(next.active, [{ who: x.id, seat: by.seat, stat, value: -n, turns: Math.max(1, e.turns), wait: e.wait, spell: s.id, n: AFTER + i }], s) };
+        next = { ...next, active: stack(next.active, [{ who: x.id, side: by.side, stat, value: -n, turns: Math.max(1, e.turns), wait: e.wait, spell: s.id, n: AFTER + i }], s) };
         if (!e.wait) note(x, stat, -n, odds);
         if (k.endsWith("+")) { give(by, stat, n, 1); note(by, stat, n, odds); }
       }
@@ -144,18 +144,18 @@ export function apply(d: Duel, by: Unit, s: Pick<SimSpell, "id" | "maxStack">, l
   return { duel: gave.length ? { ...next, active: stack(next.active, gave, s) } : next, notes };
 }
 
-/** The traps set off by a movement, one after the other. `mover`: who was the "me" of the movement; `facing`: the player who was its "dummy". */
-export function blast(d: Duel, mover: Unit, facing: Seat, sprung: Sprung[], roll: Roll): Told {
+/** The traps set off by a movement, one after the other. `mover`: who was the "me" of the movement. */
+export function blast(d: Duel, mover: Unit, sprung: Sprung[], roll: Roll): Told {
   const notes: Note[] = [];
   let next = d;
   for (const s of sprung) {
     const laid = d.traps.find((t) => t.n === s.trap.n);
     if (!laid) continue;
     next = { ...next, traps: next.traps.filter((t) => t.n !== laid.n) };
-    const owner = unitOf(next, heroId(laid.seat));
+    const owner = unitOf(next, heroId(laid.side));
     if (!owner) continue;
     for (const r of s.reached) {
-      const x = unitOf(next, r.who === "me" ? mover.id : r.who === "dummy" ? heroId(facing) : r.who);
+      const x = unitOf(next, r.who === "me" ? mover.id : r.who === "dummy" ? heroId(otherSide(mover.side)) : r.who);
       if (!x) continue;
       const note = (kind: Note["kind"], n: number, odds?: Odds) => { if (n) notes.push({ id: x.id, at: r.at, kind, n, spell: laid.spell, by: "trap", ...(odds && { odds }) }); };
       const [h] = trapHits([{ hits: r.hits, melee: dist(owner.at, r.at) <= 1, away: r.away, crash: r.crash, taken: null }], owner.atk, x.res, { left: x.hp, full: x.max });
@@ -163,11 +163,11 @@ export function blast(d: Duel, mover: Unit, facing: Seat, sprung: Sprung[], roll
       if (n > 0) { next = hurtIn(next, x.id, n).duel; note("hurt", n); }
       const odds = r.mp ? oddsOf(owner, x, "mp", r.mp, roll) : undefined;
       const lost = r.mp ? drained(owner, x, "mp", r.mp, roll) : 0;
-      const gave: Omit<Held, "seat">[] = [
+      const gave: Omit<Held, "side">[] = [
         ...(lost ? [{ who: x.id, stat: "mp" as const, value: -lost, turns: 1, wait: 0, spell: laid.spell, n: AFTER }] : []),
         ...(r.taken ? [{ who: x.id, stat: "taken" as const, value: r.taken.n, turns: Math.max(1, r.taken.turns), wait: 0, spell: laid.spell, n: AFTER + 1 }] : []),
       ];
-      if (gave.length) next = { ...next, active: [...next.active, ...gave.map((g) => ({ ...g, seat: laid.seat }))] };
+      if (gave.length) next = { ...next, active: [...next.active, ...gave.map((g) => ({ ...g, side: laid.side }))] };
       note("mp", -lost, odds);
     }
   }
@@ -180,7 +180,7 @@ export function drain(d: Duel, id: number, roll: Roll, not?: Cell): Told {
   const notes: Note[] = [];
   for (const g of d.grounds) {
     const x = unitOf(next, id);
-    const by = unitOf(next, heroId(g.seat));
+    const by = unitOf(next, heroId(g.side));
     if (g.when !== "aura" || !x || !by || !onGround(g, x.at) || (not && onGround(g, not))) continue;
     const lines = g.extras.filter((e) => TAKES.test(e.kind)).map((e) => ({ ...e, turns: 1 }));
     if (!lines.length) continue;
@@ -191,21 +191,21 @@ export function drain(d: Duel, id: number, roll: Roll, not?: Cell): Told {
   return { duel: next, notes };
 }
 
-/** What works at the start or the end of the turn of a player: its poisons, heals, and the glyphs it stands in; the same for its summons. */
-export function tick(d: Duel, seat: Seat, when: "start" | "end", roll: Roll): Told {
+/** What works at the start or the end of the turn of a side: poisons, heals, and the glyphs its fighters stand in. */
+export function tick(d: Duel, side: Side, when: "start" | "end", roll: Roll): Told {
   let next = d;
   const notes: Note[] = [];
   const hurts = (x: Unit, n: number, spell: number, by: Note["by"]) => { if (n <= 0) return; next = hurtIn(next, x.id, n).duel; notes.push({ id: x.id, at: x.at, kind: "hurt", n, spell, by }); };
-  for (const x of unitsOf(d).filter((u) => u.seat === seat)) {
+  for (const x of unitsOf(d).filter((u) => u.side === side)) {
     for (const a of d.active) {
       if (a.who !== x.id || a.wait > 0 || !!a.end !== (when === "end")) continue;
       if (a.stat === "poison") hurts(x, Math.floor(a.value * (1 + (x.res.taken ?? 0) / 100)), a.spell, "turn");
       if (a.stat === "regen") { const r = healIn(next, x.id, a.value); next = r.duel; if (r.n) notes.push({ id: x.id, at: x.at, kind: "heal", n: r.n, spell: a.spell, by: "turn" }); }
     }
     for (const g of d.grounds) {
-      const by = unitOf(d, heroId(g.seat));
+      const by = unitOf(d, heroId(g.side));
       if (g.when !== when || !by || !onGround(g, x.at)) continue;
-      if (x.side !== sideOf(g.seat)) hurts(x, g.hits.reduce((n, h) => n + (inZone(h.shape, h.p1, h.p2, g.at, g.at, x.at) ? hit(draw(h.min, h.max, roll), elementOf(h.el, by.atk.chars), by.atk, x.res, { melee: dist(by.at, x.at) <= 1 }) : 0), 0), g.spell, "glyph");
+      if (x.side !== g.side) hurts(x, g.hits.reduce((n, h) => n + (inZone(h.shape, h.p1, h.p2, g.at, g.at, x.at) ? hit(draw(h.min, h.max, roll), elementOf(h.el, by.atk.chars), by.atk, x.res, { melee: dist(by.at, x.at) <= 1 }) : 0), 0), g.spell, "glyph");
       const r = apply(next, by, { id: g.spell, maxStack: null }, g.extras, { from: g.at, aim: g.at, where: [x], source: "glyph" }, roll);
       next = r.duel;
       notes.push(...r.notes);
@@ -220,7 +220,7 @@ export type Step = { c: Cell; n: number; ap: number; cells: number; from: string
 const kept = (flee: number, locks: number[]) => locks.reduce((k, lock) => k * Math.min(1, Math.max(0, flee + 2) / (2 * (Math.max(0, lock) + 2))), 1);
 const walks = new WeakMap<Duel, Map<number, Map<string, Step>>>();
 /** The traps one knows of: those of its own side. */
-export const laidFor = (d: Duel, side: Side): LaidBy[] => d.traps.filter((t) => sideOf(t.seat) === side);
+export const laidFor = (d: Duel, side: Side): LaidBy[] => d.traps.filter((t) => t.side === side);
 
 /** Where someone can walk with its MP. Leaving the side of an enemy costs AP and MP, each time; the road that leaves the most MP is taken, around the traps one knows of. */
 export function roadsOf(d: Duel, id: number): Map<string, Step> {

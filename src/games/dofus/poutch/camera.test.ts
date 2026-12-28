@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { clampView, closeView, groupView, keepIn, MAX_ZOOM, wholeView, worldAt, zoomAt, type Box } from "./camera";
+import { clampView, closeView, keepIn, MAX_ZOOM, wholeView, worldAt, zoomAt, type Box } from "./camera";
 
 const box: Box = { l: 0, t: 0, r: 600, b: 400 };
 const wide = { w: 1200, h: 500 };
@@ -26,15 +26,6 @@ describe("the view on the arena", () => {
   it("follows who plays, close, when the two are too far apart", () => {
     const v = closeView(phone, { ...box, r: 1200 }, { x: 200, y: 200 }, { x: 1000, y: 200 });
     expect(v).toMatchObject({ x: 200, k: 1 });
-  });
-  it("keeps a whole team fight in sight, as close as it can", () => {
-    const far = { ...box, r: 900 };
-    const seen = (v: { x: number; k: number }, x: number) => Math.abs(x - v.x) * v.k <= phone.w / 2;
-    const v = groupView(phone, far, [{ x: 200, y: 200 }, { x: 590, y: 200 }, { x: 400, y: 240 }]);
-    expect(v.k).toBeCloseTo(0.8);
-    expect([200, 590].every((x) => seen(v, x))).toBe(true);
-    expect(groupView(phone, far, [{ x: 0, y: 0 }, { x: 900, y: 400 }])).toEqual(wholeView(phone, far));
-    expect(groupView(phone, far, [{ x: 300, y: 200 }]).k).toBe(1);
   });
   it("is the whole arena when that is already close enough", () => {
     expect(closeView(wide, box, { x: 10, y: 10 }, { x: 20, y: 20 })).toEqual(wholeView(wide, box));

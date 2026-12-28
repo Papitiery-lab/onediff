@@ -20,22 +20,6 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 export const NOTES: ReleaseNote[] = [
   {
     date: "2026-12-28",
-    title: b("Dofus : le Kolizéum en équipe, 2v2 et 3v3", "Dofus: the Kolizeum in teams, 2v2 and 3v3"),
-    summary: b("Compose ton équipe et celle d'en face : l'ordinateur joue tes coéquipiers et tes adversaires.", "Build your team and the one across: the computer plays your teammates and your opponents."),
-    groups: [
-      {
-        title: b("Dofus", "Dofus"),
-        items: [
-          b("Au Poutch, choisis Kolizéum 2v2 ou 3v3, puis la classe et le stuff de chaque combattant.", "On the Poutch, choose Kolizeum 2v2 or 3v3, then the class and gear of every fighter."),
-          b("Tes coéquipiers attaquent, soignent, protègent et invoquent à leur tour. Tes boosts et tes soins marchent aussi sur eux.", "Your teammates attack, heal, protect and summon on their own turn. Your boosts and heals work on them too."),
-          b("La vie de chacun reste visible en haut de l'écran. Touche-la pour voir le détail de tous les combattants.", "Everyone's life stays in sight at the top of the screen. Touch it to see every fighter in detail."),
-          b("Les combats en équipe se jouent pour l'instant sur les arènes de duel.", "Team fights are played on the duel arenas for now."),
-        ],
-      },
-    ],
-  },
-  {
-    date: "2026-12-28",
     title: b("Dofus : pièges, soins et boucliers au Kolizéum", "Dofus: traps, heals and shields in the Kolizeum"),
     summary: b("L'entraînement 1v1 joue maintenant presque tous les sorts du jeu, et l'ordinateur sait s'en servir.", "The 1v1 training now plays almost every spell of the game, and the computer knows how to use them."),
     groups: [

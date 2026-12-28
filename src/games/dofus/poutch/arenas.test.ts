@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { ARENAS, startsOf } from "./arenas";
-import { dist, iso, key, reach, sees, walk, type Cell } from "./grid";
+import { ARENAS } from "./arenas";
+import { iso, key, reach, sees, walk, type Cell } from "./grid";
 import { play } from "./moves";
 
 const parse = (k: string): Cell => { const [x, y] = k.split(",").map(Number); return { x, y }; };
@@ -41,19 +41,6 @@ describe("Kolizeum arenas", () => {
       }
     }
     expect(tried).toBeGreaterThan(50);
-  });
-  it("finds a start for each player of a team, near its own and apart from the others", () => {
-    for (const a of [null, ...ARENAS]) for (const n of [1, 2, 3]) {
-      const l = startsOf(a, n);
-      expect(new Set(l.map(key)).size).toBe(2 * n);
-      if (a) expect(l.slice(0, 2)).toEqual([a.me, a.dummy]);
-      l.forEach((c, i) => {
-        if (a) expect(a.field.on.has(key(c)) && !a.walls.has(key(c))).toBe(true);
-        // On its own half, and not stuck to a teammate.
-        expect(dist(c, l[i % 2])).toBeLessThan(dist(c, l[1 - (i % 2)]));
-        for (const [j, o] of l.entries()) if (j !== i) expect(dist(c, o)).toBeGreaterThan(1);
-      });
-    }
   });
   it("lets a spell go over a hole", () => {
     // Two cells of the field with one that is neither floor nor obstacle between them.
