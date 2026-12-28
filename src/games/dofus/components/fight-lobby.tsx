@@ -2,7 +2,7 @@
 
 import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { ChevronDown, Dices, Sparkles, Swords, X } from "lucide-react";
+import { ChevronDown, Dices, Swords, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { className as classLabel, type Catalog } from "../catalog-lite";
 import { buildName } from "../gallery";
@@ -10,8 +10,7 @@ import { ARENAS } from "../poutch/arenas";
 import { randomFoe, redrawn, resized, type AnyBuild, type Fighter, type Setup } from "../poutch/setup";
 import { ArenaPicker, ArenaPlan } from "./arena-picker";
 import { ClassFigure } from "./class-figure";
-import { Link } from "@/i18n/navigation";
-import { firstBuild, iconsOf, OFFICIAL, spellsHref, suits } from "./fight-builds";
+import { firstBuild, iconsOf, OFFICIAL, suits } from "./fight-builds";
 import { GLASS, ICON_BUTTON } from "./full-screen";
 import { sampleFor } from "./gear-picker";
 import { Dummy } from "./poutch-board";
@@ -144,7 +143,6 @@ export function FightLobby({ mode, first, cat, builds, saved, onPoutch, onStart,
           </div>
         )}
         {saved.length === 0 && <p className="text-xs text-muted-foreground">{t("koliNoBuilds")}</p>}
-        {who === 0 && <Link href={spellsHref(builds.get(f.buildId) ?? null, f.cls, saved, lang)} className="flex min-h-11 items-center justify-center gap-2 rounded-lg border border-white/25 px-3 text-sm font-semibold hover:border-white/50"><Sparkles className="size-4" aria-hidden />{t("spellsChange")}</Link>}
         <label className="block space-y-1 text-sm font-semibold">
           <span>{t("poutchAllGear")}</span>
           <select value={f.buildId} onChange={(e) => { const b = builds.get(e.target.value); change(who, { buildId: e.target.value, ...(b?.cls ? { cls: b.cls } : {}) }); }} className="h-11 w-full rounded-lg border border-border bg-background px-2 text-sm font-medium">

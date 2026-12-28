@@ -20,21 +20,6 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 export const NOTES: ReleaseNote[] = [
   {
     date: "2026-12-28",
-    title: b("Dofus : choisis tes sorts et leurs variantes", "Dofus: choose your spells and their variants"),
-    summary: b("Un build réunit maintenant tes objets, tes caractéristiques et tes sorts.", "A build now brings together your items, your characteristics and your spells."),
-    groups: [
-      {
-        title: b("Dofus", "Dofus"),
-        items: [
-          b("Dans La Forge, l'onglet Sorts te fait choisir, pour chaque paire, le sort ou sa variante. Tes choix sont gardés avec le build.", "In The Forge, the Spells tab lets you choose, for each pair, the spell or its variant. Your choices are kept with the build."),
-          b("Au Poutch et au Kolizéum, seuls les sorts choisis apparaissent, pour toi comme pour les combattants de l'ordinateur.", "In the Poutch and the Kolossium, only the chosen spells appear, for you and for the computer's fighters."),
-          b("Tes builds déjà enregistrés reçoivent un choix de départ selon leur élément. Tu peux le changer quand tu veux.", "Your saved builds get a first choice based on their element. You can change it whenever you like."),
-        ],
-      },
-    ],
-  },
-  {
-    date: "2026-12-28",
     title: b("Dofus : les informations du combat, comme en jeu", "Dofus: fight information, as in the game"),
     summary: b("Passe la souris sur un sort ou un combattant pour tout savoir, et vois d'un coup d'œil quand un sort revient.", "Hover a spell or a fighter to know everything, and see at a glance when a spell comes back."),
     groups: [

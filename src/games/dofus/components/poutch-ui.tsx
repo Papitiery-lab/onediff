@@ -3,7 +3,7 @@
 /* The Poutch: the fight takes the whole page, everything else is laid over the arena. */
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { BrickWall, ChevronDown, Footprints, Info, ListFilter, Map as MapIcon, Move, RotateCcw, ScrollText, Shirt, SlidersHorizontal, Sparkles, Swords, Undo2, Volume2, VolumeX, X, Zap, type LucideIcon } from "lucide-react";
+import { BrickWall, ChevronDown, Footprints, Info, ListFilter, Map as MapIcon, Move, RotateCcw, ScrollText, Shirt, SlidersHorizontal, Swords, Undo2, Volume2, VolumeX, X, Zap, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Link } from "@/i18n/navigation";
 import { toast } from "@/components/common/toaster";
@@ -20,7 +20,6 @@ import { isMuted, playSound, setMuted, soundOf, type Sound } from "../poutch/sou
 import { bonusesOf, solver, stack, type Best } from "../poutch/chain";
 import { covers, play, seenBy, seenByPlayer, stepTo, type Laid, type Moved, type Places, type Sprung } from "../poutch/moves";
 import { arrive, creatureOf, leave, nextRound, plan, slotsUsed, standing, worthOf, type Ally, type Creature, type Summoner } from "../poutch/summons";
-import { takenBy } from "../poutch/variants";
 import { creatureSpellsOf, familiesOf, forSelf, isUsable, limitOf, spellsOf, weaponOf, type Cast, type Family, waitOf, type SimSpell, headsIn } from "../poutch/spells";
 import { range as span, type Hit, type TrapKind, type Zone } from "../spell-damage";
 import { newId, readTrial, TRIAL } from "./my-data";
@@ -33,7 +32,7 @@ import { FullPage, FullScreenButton, GLASS, ICON_BUTTON, Panel, useHeight } from
 import { FILL, PoutchBoard, type Fx, type Tint } from "./poutch-board";
 import type { AnyBuild, Fighter, Setup } from "../poutch/setup";
 import { FightLobby, newSetup } from "./fight-lobby";
-import { firstBuild, iconsOf, OFFICIAL, spellsHref, suits, useAllBuilds } from "./fight-builds";
+import { firstBuild, iconsOf, OFFICIAL, suits, useAllBuilds } from "./fight-builds";
 import { After, BONUS_ICON as ICON, FamilyTabs, SpellList, SpellRules, tidy, useBonusText, WeaponButton, WhoButton } from "./spell-bar";
 import { ClassPicker } from "./ui";
 import { officialArt } from "../look";
@@ -152,7 +151,7 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
     if (first.cls) setCls(first.cls);
     // Sent here from a build: ready to hit, with its weapon if it reaches the dummy, else with the first spell that does.
     if (tried || (asked && first.id === asked)) {
-      const own = takenBy(spellsOf(cat.classBySlug.get(first.cls || "sacrieur")?.i ?? 0), first, first.cls || "sacrieur", sheetOf(first, cat)).filter((s) => !s.common);
+      const own = spellsOf(cat.classBySlug.get(first.cls || "sacrieur")?.i ?? 0).filter((s) => !s.common && s.level <= first.level);
       const arm = first.slots.weapon != null ? weaponOf(cat.itemById.get(first.slots.weapon), first.forged) : null;
       const go = [...(arm ? [arm] : []), ...own].find((s) => s.hits.length > 0 && s.firstTurn === 0 && reach(s.range, START_ME, START_DUMMY, new Set()) === "ok");
       if (go) setSel(go.id);
@@ -166,7 +165,7 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
   const other = builds.get(rival) ?? null;
   const otherSheet = useMemo(() => (cat && other ? sheetOf(other, cat) : null), [other, cat]);
   const info = cat?.classBySlug.get(cls);
-  const spells = useMemo(() => (info && sheet ? takenBy(spellsOf(info.i), build, cls, sheet) : []), [info, build, cls, sheet]);
+  const spells = useMemo(() => (info ? spellsOf(info.i) : []), [info]);
   const weaponIn = (b: AnyBuild | null) => (cat && b?.slots.weapon != null ? weaponOf(cat.itemById.get(b.slots.weapon), b.forged) : null);
   const weapon = weaponIn(build);
   const otherWeapon = weaponIn(other);
@@ -753,10 +752,7 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
                 })}
               </div>
             )}
-          <div className={cn("items-center gap-1 max-lg:flex-wrap lg:flex", filters ? "flex" : "hidden")}>
-          <FamilyTabs className="min-w-0 max-lg:w-full" tabs={families} value={tab === "common" ? "common" : family} onChange={(f) => { setTab(f === "common" ? "common" : "class"); setFamily(f === "common" ? "all" : f); }} />
-          {!ally && <Link href={buildId === PASTED && pasted && !pasted.read && build?.cls === cls ? "/dofus/la-forge?voir=sorts" : spellsHref(build, cls, saved, lang)} className="flex min-h-9 shrink-0 items-center gap-1.5 rounded-lg border border-white/20 px-2 text-sm font-semibold hover:border-white/50 max-lg:min-h-11 lg:ml-auto"><Sparkles className="size-4" aria-hidden />{t("spellsChange")}</Link>}
-          </div>
+          <FamilyTabs className={cn("lg:flex", !filters && "hidden")} tabs={families} value={tab === "common" ? "common" : family} onChange={(f) => { setTab(f === "common" ? "common" : "class"); setFamily(f === "common" ? "all" : f); }} />
           <div className="flex gap-1.5">
             <div className="flex min-w-12 shrink-0 flex-col gap-1.5">
               {!ally && <WeaponButton weapon={weapon} on={!!weapon && sel === weapon.id} hold={weapon ? holdOf(weapon) : { why: null, left: 0 }} bind={tips.bind} onPick={() => { if (!weapon) return; pick(sel === weapon.id ? null : weapon.id); setTool("play"); }} />}

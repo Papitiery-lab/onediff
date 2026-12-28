@@ -19,7 +19,6 @@ import { dist, inZone, key, same, TRAINING, type Cell } from "../poutch/grid";
 import { covers } from "../poutch/moves";
 import { heroOf, redrawn, type AnyBuild, type Setup } from "../poutch/setup";
 import { isMuted, playSound, setMuted, soundOf } from "../poutch/sounds";
-import { takenBy } from "../poutch/variants";
 import { duelFamiliesOf, spellsOf, waitOf, type SimSpell } from "../poutch/spells";
 import { iconsOf, OFFICIAL, useAllBuilds } from "./fight-builds";
 import { FightJournal, type Line } from "./fight-journal";
@@ -328,7 +327,7 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved }: Seat & { cat: C
   ];
 
   /** The spells of its class that the fight cannot play yet: shown last, and told so. */
-  const unplayed = useMemo(() => { const hero = d.players[0].hero; return takenBy(spellsOf(cat.classBySlug.get(hero.cls)?.i ?? 0), builds.get(setup.seats[0].buildId) ?? null, hero.cls, hero.sheet).filter((s) => !usable(s) && !s.common); }, [cat, d.players, builds, setup]);
+  const unplayed = useMemo(() => { const hero = d.players[0].hero; return spellsOf(cat.classBySlug.get(hero.cls)?.i ?? 0).filter((s) => !usable(s) && !s.common && s.level <= (hero.sheet.atk.level ?? 200)); }, [cat, d.players]);
   const own = me?.spells ?? [];
   const holdOf = (s: SimSpell) => ({ why: me ? limitIn(d, me, s) : null, left: me && usable(s) ? waitOf(s, d.turn, me.casts) : 0, short: me ? Math.max(0, costIn(d, me, s) - me.ap) : 0 });
   const nowOf = (s: SimSpell) => ({ cost: me ? costIn(d, me, s) : s.ap, max: me ? maxRange(d, me, s) : s.range.max, self: homeOnly(s) && !s.range.max, atk: me?.atk ?? d.players[0].hero.sheet.atk, crit: me?.crit ?? 0, base: total(d.active.filter((a) => a.who === me?.id), "base", s.id), can: usable(s), ...holdOf(s) });
