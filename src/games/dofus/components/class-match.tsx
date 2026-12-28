@@ -207,7 +207,7 @@ export function ClassMatch({ labels: L, classNames, lang, header }: { labels: Cl
 }
 
 const Tag = ({ kind, L }: { kind: "opinion" | "estimate"; L: ClassMatchLabels }) => (
-  <span className={cn("rounded-full px-2 py-0.5 text-[11px] font-semibold", kind === "opinion" ? "bg-info/15 text-info-text" : "bg-muted text-muted-foreground")}>
+  <span className={cn("shrink-0 rounded-full border px-2.5 py-0.5 text-xs font-bold", kind === "opinion" ? "border-info/50 bg-info/20 text-info-text" : "border-border bg-muted text-foreground")}>
     {kind === "opinion" ? L.tagOpinion : L.tagEstimate}
   </span>
 );
