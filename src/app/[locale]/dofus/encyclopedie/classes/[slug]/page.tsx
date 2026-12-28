@@ -8,7 +8,9 @@ import { SectionTitle } from "@/components/common/section-title";
 import { damageOf, range } from "@/games/dofus/spell-damage";
 import spellsData from "@/games/dofus/data/spells.json";
 import { dofusSeo } from "@/games/dofus/seo";
-import { TIP_KINDS, adviceFor, sourceUrl } from "@/games/dofus/advice";
+import { TIP_KINDS, adviceAgainst, adviceFor, sourceUrl, type Tip } from "@/games/dofus/advice";
+import { ClassTips, type ShownTip } from "@/games/dofus/components/class-tips";
+import { intlLocale, type Lang } from "@/i18n/format";
 import picks from "@/games/dofus/data/video-picks.json";
 
 export const generateStaticParams = () => CATALOG.classes.map((c) => ({ slug: c.s }));
@@ -30,7 +32,17 @@ export default async function ClassPage({ params }: PageProps<"/[locale]/dofus/e
   const i = lang === "en" ? 1 : 0;
   const spells = (spellsData as unknown as { i: number; c: number; v?: number; g?: 1; n: string; e: string; d: [string, string]; img: string; ap: number; r: [number, number]; cr: number; lvl: number; pt: number; cd: number; line: boolean }[]).filter((x) => x.c === c.i);
   const baseName = new Map(spells.map((x) => [x.i, i ? x.e : x.n]));
-  const tips = adviceFor(slug);
+  const own = adviceFor(slug);
+  const against = adviceAgainst(slug);
+  const creator = [...own, ...against][0]?.source.creator ?? "";
+  const show = (x: Tip, kind: ShownTip["kind"], other?: string): ShownTip => {
+    const o = other ? CATALOG.classBySlug.get(other) : undefined;
+    return {
+      kind, text: i && x.text.en ? x.text.en : x.text.fr, ...(i ? {} : { title: x.title, steps: x.steps }), level: x.level ?? 1,
+      cls: o && { slug: o.s, name: className(o, i ? "en" : "fr"), img: o.img }, player: x.source.player ?? "", url: sourceUrl(x.source),
+    };
+  };
+  const tips = [...TIP_KINDS.flatMap((k) => own.filter((x) => x.kind === k).map((x) => show(x, k, x.vs))), ...against.map((x) => show(x, "against", x.by))];
   const vids = (picks as { id: string; title: string; channel: string; published: string; cls: string }[]).filter((p) => p.cls === slug);
   return (
     <div className="space-y-8">
@@ -53,32 +65,12 @@ export default async function ClassPage({ params }: PageProps<"/[locale]/dofus/e
           <p className="max-w-3xl leading-relaxed text-muted-foreground">{c.g[i]}</p>
         </section>
       )}
-      {tips.length > 0 &&
-        TIP_KINDS.map((kind) => {
-          const list = tips.filter((x) => x.kind === kind);
-          return list.length === 0 ? null : (
-            <section key={kind} className="space-y-3">
-              <SectionTitle>{t(`tip_${kind}` as "tip_stuff")}</SectionTitle>
-              <ul className="space-y-2">
-                {list.map((x, k) => (
-                  <li key={k} className="rounded-xl border border-border bg-card p-3 text-sm">
-                    <p>
-                      {x.vs ? <b>{className(CATALOG.classBySlug.get(x.vs)!, lang === "en" ? "en" : "fr")} : </b> : null}
-                      {i && x.text.en ? x.text.en : x.text.fr}
-                    </p>
-                    <p className="mt-1 text-xs text-muted-foreground">
-                      {t("tipSource")}{" "}
-                      <a href={sourceUrl(x.source)} target="_blank" rel="noopener noreferrer nofollow" className="underline">
-                        {x.source.player ? `${x.source.player} · ` : ""}
-                        {x.source.creator}
-                      </a>
-                    </p>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          );
-        })}
+      {tips.length > 0 && (
+        <section className="space-y-3" id="conseils">
+          <SectionTitle>{t("tipsTitle")}</SectionTitle>
+          <ClassTips tips={tips} creator={creator} />
+        </section>
+      )}
       {vids.length > 0 && (
         <section className="space-y-3">
           <SectionTitle>{t("classVideos")}</SectionTitle>
@@ -89,7 +81,7 @@ export default async function ClassPage({ params }: PageProps<"/[locale]/dofus/e
                   {v.title}
                 </a>{" "}
                 <span className="text-muted-foreground">
-                  · {v.channel} · {v.published.slice(0, 10)}
+                  · {v.channel} · {new Date(v.published).toLocaleDateString(intlLocale(lang as Lang), { day: "numeric", month: "short", year: "numeric", timeZone: "Europe/Paris" })}
                 </span>
               </li>
             ))}
