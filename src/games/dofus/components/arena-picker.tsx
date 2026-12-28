@@ -34,7 +34,7 @@ export function ArenaPicker({ value, onChange }: { value: number | null; onChang
         {[null, ...ARENAS].map((a) => {
           const on = value === (a?.id ?? null);
           return (
-            <button key={a?.id ?? 0} type="button" role="radio" aria-checked={on} onClick={() => onChange(a?.id ?? null)} className={cn("flex flex-col items-center justify-between gap-1 rounded-lg border p-1.5 text-xs", on ? "border-brand bg-brand/15 font-semibold ring-1 ring-brand" : "border-border bg-background hover:border-brand/50")}>
+            <button key={a?.id ?? 0} type="button" role="radio" aria-checked={on} onClick={() => onChange(a?.id ?? null)} className={cn("flex flex-col items-center justify-between gap-1 rounded-lg border p-1.5 text-xs", on ? "border-info bg-info/15 font-semibold ring-1 ring-info" : "border-border bg-background hover:border-info/50")}>
               <ArenaPlan arena={a} className="h-16 w-full" />
               {a ? t("poutchArena", { n: a.name }) : t("poutchTraining")}
             </button>

@@ -1,12 +1,12 @@
 "use client";
 
+/* The Poutch: the fight takes the whole page, everything else is laid over the arena. */
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { BookOpen, BrickWall, ChevronDown, ChevronsUp, Footprints, LayoutGrid, Maximize2, Move, PawPrint, RotateCcw, Shirt, Target as TargetIcon, Swords, Undo2, ZoomIn, type LucideIcon } from "lucide-react";
+import { BookOpen, BrickWall, ChevronDown, ChevronsUp, Footprints, Info, LayoutGrid, ListFilter, Move, PawPrint, RotateCcw, ScrollText, Shirt, SlidersHorizontal, Swords, Target as TargetIcon, Undo2, Volume2, VolumeX, X, Zap, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Link } from "@/i18n/navigation";
 import { toast } from "@/components/common/toaster";
-import { SectionTitle } from "@/components/common/section-title";
 import starters from "../data/starters.json";
 import { className as classLabel, type Catalog } from "../catalog-lite";
 import type { GalleryBuild } from "../gallery";
@@ -15,6 +15,8 @@ import { elementOf, pushHit, spellHit, trapHits, type Attacker, type Element, ty
 import { at, dist, FIELD, inZone, key, reach, same, TRAINING, walk, zoneKnown, type Cell, type Reach } from "../poutch/grid";
 import { ARENAS } from "../poutch/arenas";
 import { bonusOf, boosted, nextTurn, per, total, type Active } from "../poutch/bonus";
+import { roundTotals } from "../poutch/rounds";
+import { isMuted, playSound, setMuted, soundOf, type Sound } from "../poutch/sounds";
 import { bonusesOf, solver, stack, type Best } from "../poutch/chain";
 import { covers, play, seenBy, seenByPlayer, stepTo, type Laid, type Moved, type Places, type Sprung } from "../poutch/moves";
 import { arrive, creatureOf, leave, nextRound, plan, slotsUsed, standing, worthOf, type Ally, type Creature, type Summoner } from "../poutch/summons";
@@ -25,12 +27,14 @@ import { PASTED, pastedBuild } from "../pasted";
 import { GearPicker, type Pasted } from "./gear-picker";
 import { EffectList, EL_COLOR, EL_STAT, StatIcon, StatText } from "./stat-icon";
 import { ArenaPicker, ArenaPlan } from "./arena-picker";
+import { FullPage, FullScreenButton, GLASS, ICON_BUTTON, Panel, useHeight } from "./full-screen";
 import { PoutchBoard, type Fx, type Tint } from "./poutch-board";
 import { ClassPicker } from "./ui";
 import { officialArt } from "../look";
 import { useCatalog } from "./use-catalog";
 
 type Lang = "fr" | "en";
+type Open = "gear" | "map" | "journal" | "setup" | "spell" | "best" | "compare";
 type Tool = "play" | "dummy" | "wall";
 /** Where each stood before the last move, and whether the dummy is carried. */
 type Trail = Pick<Places, "meBefore" | "dummyBefore" | "carried">;
@@ -124,7 +128,6 @@ export function PoutchUi() {
   const [cls, setCls] = useState("sacrieur");
   const [buildId, setBuildId] = useState("");
   const [rival, setRival] = useState("");
-  const [classOpen, setClassOpen] = useState(false);
   const [tab, setTab] = useState<"class" | "common">("class");
   const [showAll, setShowAll] = useState(false);
   const [family, setFamily] = useState<Family | "all">("all");
@@ -139,10 +142,16 @@ export function PoutchUi() {
   const [walls, setWalls] = useState<ReadonlySet<string>>(new Set());
   // The Kolizeum arena, or null for the training field.
   const [arenaId, setArenaId] = useState<number | null>(null);
-  const [open, setOpen] = useState<"gear" | "map" | null>(null);
+  const [open, setOpen] = useState<Open | null>(null);
+  const [muted, setMute] = useState(false);
+  /** With a finger: the cell chosen first, that a second tap confirms. */
+  const [pinned, setPinned] = useState<Cell | null>(null);
+  const [topRef, topH] = useHeight();
+  const [dockRef, dockH] = useHeight();
+  /** The spell filters, folded on a phone. */
+  const [filters, setFilters] = useState(false);
   // The gear made from a pasted list, and what was read in it.
   const [pasted, setPasted] = useState<{ build: Build; read: Pasted } | null>(null);
-  const [zoom, setZoom] = useState(true);
   const [sel, setSel] = useState<number | null>(null);
   const [turn, setTurn] = useState(1);
   const [spent, setSpent] = useState({ ap: 0, mp: 0 });
@@ -200,7 +209,10 @@ export function PoutchUi() {
   }, [cat, build]);
   const tgt: Target = useMemo(() => ({ resistPct: res.pct, resistFlat: res.flat, resistPush: res.push, taken: total(active, "taken") }), [res, active]);
 
-  if (!cat || !sheet) return <p className="animate-pulse text-muted-foreground">{t("loading")}</p>;
+  // eslint-disable-next-line react-hooks/set-state-in-effect
+  useEffect(() => setMute(isMuted()), []);
+
+  if (!cat || !sheet) return <FullPage label={t("poutchTitle")}><p className="grid h-full animate-pulse place-items-center text-muted-foreground">{t("loading")}</p></FullPage>;
 
   const gained = (k: "ap" | "mp") => total(bonusOf(active, 0), k);
   /** What a fighter of the player's side has now: its characteristics with its bonuses, and what is left of its AP and MP. */
@@ -284,8 +296,13 @@ export function PoutchUi() {
   const swept = (s: SimSpell, aim: Cell, c: Cell) => s.hits.some((h) => inHit(h, aim, c));
 
   const remember = () => setPast([{ me, dummy, trail, turn, spent, active, log, traps, allies }, ...past].slice(0, 30));
-  const show = (f: Omit<Fx, "id">) => setFx((old) => ({ id: (old?.id ?? 0) + 1, ...f }));
-  const act = (n: number) => { setWho(n); setSel(null); setFamily("all"); };
+  const sound = (x: Sound) => { if (!muted) playSound(x); };
+  const show = (f: Omit<Fx, "id">) => {
+    setFx((old) => ({ id: (old?.id ?? 0) + 1, ...f }));
+    sound(soundOf(f));
+  };
+  const pick = (id: number | null) => { setSel(id); setPinned(null); };
+  const act = (n: number) => { setWho(n); pick(null); setFamily("all"); };
   const undo = () => {
     setQueue([]);
     const [last, ...older] = past;
@@ -324,7 +341,7 @@ export function PoutchUi() {
     if (!chain.length) return;
     const all = add(chain);
     const kind = (chain.find((c) => c.range) ?? chain[0]).sprung.trap.kind;
-    show({ from: chain[0].sprung.trap.at, to: end.dummy, color: trapColor(kind, myAtk), hit: all.max > 0, melee: true, text: all.max > 0 ? `≈ −${all.avg}` : null, ...(all.min !== all.max ? { sub: fmt(all) } : {}) });
+    show({ from: chain[0].sprung.trap.at, to: end.dummy, color: trapColor(kind, myAtk), hit: all.max > 0, melee: true, el: trapEl(kind, myAtk), kind: all.max > 0 ? "hit" : "trap", text: all.max > 0 ? `≈ −${all.avg}` : null, ...(all.min !== all.max ? { sub: fmt(all) } : {}) });
   };
   /** What a cast on `aim` does: damage on the dummy when it stands in the zone, then who ends up where. */
   const strike = (s: SimSpell, aim: Cell) => {
@@ -345,7 +362,7 @@ export function PoutchUi() {
   const cast = (s: SimSpell, aim: Cell) => {
     const onTarget = same(aim, dummy);
     const why = refusal(s, aim);
-    if (why) return show({ from: self, to: aim, color: "#b45309", text: t(`poutchWhy_${why}`), hit: false, melee: false, refused: true });
+    if (why) return show({ from: self, to: aim, color: "#b45309", text: t(`poutchWhy_${why}`), hit: false, melee: false, el: null, kind: "hit", refused: true });
     remember();
     const cost = costOf(s);
     const by = { by: who, ...(ally ? { ally: { creature: ally.creature, bonus: ally.bonus } } : {}) };
@@ -353,7 +370,7 @@ export function PoutchUi() {
       setTraps([...traps, { n: Math.max(0, ...traps.map((l) => l.n)) + 1, spell: s.id, at: aim, kind: s.trap }]);
       setSpent({ ...spent, ap: spent.ap + cost });
       setLog([{ kind: "cast", n: log.length + 1, name: s.name[en], img: s.img, spell: s.id, turn, onTarget, ap: cost, melee: false, range: null, crit: null, color: null, el: null, edge: false, bonus: active, gave: [], push: 0, crash: 0, moved: { swapped: false, dummy: 0, me: 0, held: null }, from: me, aim, to: dummy, laid: true, ...by }, ...log]);
-      return show({ from: me, to: aim, color: trapColor(s.trap, myAtk), text: null, hit: false, melee: false });
+      return show({ from: me, to: aim, color: trapColor(s.trap, myAtk), text: null, hit: false, melee: false, el: null, kind: "trap" });
     }
     const { end, self: landed, born, push, chain, melee, range, crit, edge, el } = strike(s, aim);
     const color = el && EL_COLOR[el];
@@ -374,7 +391,7 @@ export function PoutchUi() {
     const more = add(chain);
     if (!range && !push && more.max > 0) return showChain(end, chain);
     show({
-      from: self, to: range || push ? dummy : displaced && !born ? landed : aim, color: color ?? (range || push ? "#a7a196" : born ? ALLY_COLOR : gave.length ? "#16a34a" : "#6b7280"), hit: !!range || push > 0, melee,
+      from: self, to: range || push ? dummy : displaced && !born ? landed : aim, color: color ?? (range || push ? "#a7a196" : born ? ALLY_COLOR : gave.length ? "#16a34a" : "#6b7280"), hit: !!range || push > 0, melee, el, kind: range || push ? "hit" : born ? "summon" : gave.length ? "bonus" : "hit",
       text: range ? (edge ? `−${range.max + push + more.max} max` : `≈ −${range.avg + push + more.avg}`) : push ? `≈ −${push + more.avg}` : born ? nameOfAlly({ creature: born.creature, spell: s.id }) : displaced ? null : gave.length ? buffText(gave[0]) : t("poutchNoTarget"),
       ...(range && !edge && range.min !== range.max ? { sub: fmt({ min: range.min + push + more.min, max: range.max + push + more.max }) } : {}),
     });
@@ -390,10 +407,11 @@ export function PoutchUi() {
     // Steps in a row make one line.
     const last = log[0];
     settle(end, chain, last?.kind === "walk" && last.turn === turn && last.by === who ? [{ ...last, mp: last.mp + n }, ...log.slice(1)] : [{ kind: "walk", n: log.length + 1, turn, mp: n, by: who, name: ally ? nameOfAlly(ally) : "" }, ...log], active, shifted(allies, end).map((a) => (a.n === who ? { ...a, spent: { ...a.spent, mp: a.spent.mp + n } } : a)));
+    sound("step");
     showChain(end, chain);
     if (!ally) setSpent({ ...spent, mp: spent.mp + n });
   };
-  const tap = (c: Cell) => {
+  const tap = (c: Cell, touch: boolean) => {
     setQueue([]);
     if (tool === "wall") {
       if (bodyAt(c) || same(c, dummy)) return;
@@ -408,16 +426,23 @@ export function PoutchUi() {
       settle(end, chain, [{ kind: "dummy", n: log.length + 1, turn }, ...log], active);
       showChain(end, chain);
     } else if (spell) {
-      cast(spell, aimOf(spell, c));
+      const to = aimOf(spell, c);
+      // A finger covers the cell it chooses: the first tap shows what the spell would do there, the second casts it.
+      if (touch && refusal(spell, to) === null && !(shownAim && same(shownAim, to))) return setPinned(to);
+      setPinned(touch ? to : null);
+      cast(spell, to);
     } else if (bodyAt(c)) {
       act(bodyAt(c)!.n);
     } else {
       goTo(c);
     }
   };
-  // The zone shown: around the place under the finger, else the dummy when it is in reach, the caster for a spell cast on oneself.
-  const pointed = tool === "play" && aimed && (!spell || ((!selfOnly(spell) || !same(aimOf(spell, aimed), self)) && refusal(spell, aimed) === null)) ? aimed : null;
+  // The zone shown: around the place under the finger, or the one it chose, else the dummy when it is in reach, the caster for a spell cast on oneself.
+  const looked = aimed ?? (spell ? pinned : null);
+  const pointed = tool === "play" && looked && (!spell || ((!selfOnly(spell) || !same(aimOf(spell, looked), self)) && refusal(spell, looked) === null)) ? looked : null;
   const aim = spell ? (selfOnly(spell) ? (pointed ?? self) : (pointed ?? (refusal(spell, dummy) === null ? dummy : null))) : null;
+  // What was on the screen before the finger touched it again.
+  const shownAim = spell && (selfOnly(spell) ? self : pinned && refusal(spell, pinned) === null ? pinned : refusal(spell, dummy) === null ? dummy : null);
   const expected = spell && aim && tool === "play" ? strike(spell, aim) : null;
   const tint = (c: Cell): Tint | null => {
     if (walls.has(key(c)) || tool !== "play") return null;
@@ -445,8 +470,7 @@ export function PoutchUi() {
   const playBest = (b: Best) => {
     act(0);
     setTool("play");
-    // On a phone the board is above the screen by now.
-    document.querySelector(".poutch-field")?.scrollIntoView({ block: "start" });
+    setOpen(null);
     setQueue([...(b.mp ? [{ walk: b.from }] : []), ...b.steps.map((x) => ({ cast: x.spell }))]);
   };
   const playNext = () => {
@@ -454,11 +478,13 @@ export function PoutchUi() {
     setQueue(rest);
     if (!step || who) return;
     if ("walk" in step) return goTo(step.walk);
-    setSel(step.cast.id);
+    pick(step.cast.id);
     cast(step.cast, selfOnly(step.cast) ? me : dummy);
   };
   const endTurn = () => {
     setQueue([]);
+    setPinned(null);
+    sound("turn");
     remember();
     setTurn(turn + 1);
     setSpent({ ap: 0, mp: 0 });
@@ -498,6 +524,7 @@ export function PoutchUi() {
     setArenaId(id);
     setWalls(next?.walls ?? new Set());
     setAimed(null);
+    setPinned(null);
     setTool("play");
     restart(next);
   };
@@ -597,164 +624,30 @@ export function PoutchUi() {
     </>
   );
 
-  return (
-    <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_380px]">
-      <div className="min-w-0 space-y-3">
-        <div className="grid grid-cols-2 gap-2">
-          <button type="button" onClick={() => setOpen(open === "gear" ? null : "gear")} aria-expanded={open === "gear"} className={cn("flex h-12 min-w-0 items-center gap-1.5 rounded-lg border bg-background px-2 text-left hover:border-brand/50", open === "gear" ? "border-brand" : "border-border")}>
-            <Shirt className="size-6 shrink-0 text-muted-foreground" aria-hidden />
-            <span className="min-w-0 flex-1 leading-tight"><span className="block text-[11px] text-muted-foreground">{t("poutchGear")}</span><span className="block truncate text-sm font-medium">{build?.name ?? t("poutchNoGear")}</span></span>
-            <ChevronDown className={cn("size-4 shrink-0 transition-transform", open === "gear" && "rotate-180")} aria-hidden />
-          </button>
-          <button type="button" onClick={() => setOpen(open === "map" ? null : "map")} aria-expanded={open === "map"} className={cn("flex h-12 min-w-0 items-center gap-1.5 rounded-lg border bg-background px-2 text-left hover:border-brand/50", open === "map" ? "border-brand" : "border-border")}>
-            <ArenaPlan arena={arena} className="h-8 w-8 shrink-0" />
-            <span className="min-w-0 flex-1 leading-tight"><span className="block text-[11px] text-muted-foreground">{t("poutchMap")}</span><span className="block truncate text-sm font-medium">{arena ? t("poutchArena", { n: arena.name }) : t("poutchTraining")}</span></span>
-            <ChevronDown className={cn("size-4 shrink-0 transition-transform", open === "map" && "rotate-180")} aria-hidden />
-          </button>
-        </div>
-        {open === "gear" && <GearPicker value={buildId} samples={OFFICIAL} cls={cls} options={buildOptions} onChoose={(id) => { chooseBuild(id); setOpen(null); }} onPaste={wearList} pasted={buildId === PASTED && pasted ? pasted.read : null} onSave={keepList} />}
-        {open === "map" && <ArenaPicker value={arenaId} onChange={chooseArena} />}
-        {saved.some((b) => b.id === buildId) && <Link href={`/dofus/la-forge?b=${buildId}`} className="inline-flex min-h-9 items-center text-sm font-medium underline underline-offset-2">{t("poutchBackToBuild")}</Link>}
-
-        <div className="poutch-field scroll-mt-16 overflow-clip lg:scroll-mt-44 rounded-2xl border border-border bg-card">
-          <div className="flex items-center gap-3 border-b border-border p-2">
-            <button type="button" onClick={() => setClassOpen((v) => !v)} aria-expanded={classOpen} aria-label={`${t("changeClass")} : ${info ? classLabel(info, lang) : t("pickClass")}`} className={cn("flex h-11 max-w-[55%] shrink-0 items-center gap-2 rounded-lg border-2 px-2 text-left hover:border-brand", classOpen ? "border-brand bg-brand/15" : "border-brand/60")}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              {info && <img src={info.img} alt="" width={28} height={28} className="size-7 shrink-0 object-contain" />}
-              <span className="min-w-0 leading-tight"><span className="block text-[11px] text-muted-foreground">{t("class")}</span><b className="block truncate text-sm">{info ? classLabel(info, lang) : t("pickClass")}</b></span>
-              <ChevronDown className={cn("size-4 shrink-0 transition-transform", classOpen && "rotate-180")} aria-hidden />
-            </button>
-            <div className="min-w-0 flex-1 space-y-1">
-              <div className="flex flex-wrap items-baseline justify-between gap-x-2 text-xs sm:text-sm">
-                <span className="font-semibold">{t("poutchDummy")}</span>
-                <span className="tabular-nums">{left[0] === left[1] ? left[0] : fmt({ min: left[0], max: left[1] })} / {hpMax} {t("poutchHp")}</span>
-              </div>
-              <div className="relative h-2.5 overflow-hidden rounded-full bg-muted" aria-hidden>
-                <span className="absolute inset-y-0 left-0 rounded-full bg-danger/40 transition-[width] delay-200 duration-500" style={{ width: `${(left[1] / hpMax) * 100}%` }} />
-                <span className="absolute inset-y-0 left-0 rounded-full bg-danger transition-[width] delay-200 duration-500" style={{ width: `${(left[0] / hpMax) * 100}%` }} />
-              </div>
-            </div>
-          </div>
-          {classOpen && <div className="border-b border-border p-2"><ClassPicker names label={t("class")} classes={classOpts} value={cls} onChange={(v) => { setCls(v); setClassOpen(false); setTab("class"); setQueue([]); act(0); setActive([]); setTraps([]); setAllies([]); if (build?.cls && build.cls !== v) setBuildId(firstBuild(v)); }} /></div>}
-          <div className="relative">
-          <p className="pointer-events-none absolute inset-x-0 top-0 z-10 px-3 pt-1.5 text-xs text-muted-foreground" aria-live="polite">
-            {tool === "dummy" ? t("poutchHelpDummy") : tool === "wall" ? t("poutchHelpWall") : spell ? (spell.trap ? t("poutchHelpTrap") : spell.status === "summon" ? t(spell.summon!.rows[0].over.length ? "poutchHelpTree" : "poutchHelpSummon") : spell.status === "gift" ? t("poutchHelpGift") : selfOnly(spell) ? t(allies.length && spell.range.max > 0 ? "poutchHelpSelfOrAlly" : "poutchHelpSelf") : t(!spell.weapon ? "poutchHelpCast" : isUsable(spell) ? "poutchHelpStrike" : "poutchWeaponNoSim")) : t(ally ? "poutchHelpAlly" : "poutchHelpWalk")}
-          </p>
-          {arena && (
-            <button type="button" onClick={() => setZoom((v) => !v)} aria-label={t(zoom ? "poutchWholeMap" : "poutchZoom")} title={t(zoom ? "poutchWholeMap" : "poutchZoom")} className="absolute right-2 bottom-2 z-10 grid size-11 place-items-center rounded-lg border border-border bg-card/90 sm:hidden">
-              {zoom ? <Maximize2 className="size-5" aria-hidden /> : <ZoomIn className="size-5" aria-hidden />}
-            </button>
-          )}
-          <PoutchBoard field={field} zoom={!!arena && zoom} me={me} dummy={dummy} walls={walls} tint={tint} onCell={tap} aim={pointed} carried={trail.carried} who={who} onAlly={tool === "play" && !spell}
-            allies={allies.map((a) => ({ n: a.n, at: a.at, img: imgOf(a), label: nameOfAlly(a), object: isObject(a) }))}
-            land={expected ? { others: [...expected.end.allies.filter((b) => !allies.some((a) => a.n === b.n && same(a.at, b.at))).map((b) => b.at), ...(expected.born?.put ?? [])], me: same(expected.end.me, me) ? null : expected.end.me, dummy: same(expected.end.dummy, dummy) || expected.end.carried ? null : expected.end.dummy } : null}
-            onDummy={tool === "play" && !!spell && !selfOnly(spell) && refusal(spell, dummy) === null}
-            onAim={(c) => setAimed((old) => (c && old && same(c, old) ? old : c))}
-            traps={[...traps, ...(spell?.trap && aim ? [{ n: 0, at: aim, spell: spell.id, kind: spell.trap }] : [])].map((l) => ({ n: l.n, at: l.at, cells: field.cells.filter((c) => covers(l, c)), color: trapColor(l.kind, myAtk), label: nameOf(l.spell) }))}
-            forecast={!expected ? null : expected.edge ? `${add([expected, ...expected.chain]).max} max` : (expected.range || expected.push || expected.chain.some((c) => c.range || c.push)) ? `≈ ${add([expected, ...expected.chain]).avg}` : null}
-            cls={cls} sex={(build as Build | null)?.sex ?? "m"} icons={icons} fx={fx} labels={{ board: t("poutchGrid"), me: t("sheetFigure") }} />
-          </div>
-          <section className="space-y-2 border-t border-border p-2" aria-label={t("poutchSpells")}>
-            {(ally || allies.some((a) => !isObject(a))) && (
-              <div className="flex gap-1.5 overflow-x-auto overscroll-x-contain pb-0.5" role="group" aria-label={t("poutchWho")}>
-                {[null, ...allies.filter((a) => a.n === who || !isObject(a))].map((a) => {
-                  const s = stateOf(a);
-                  const on = who === (a?.n ?? 0);
-                  return (
-                    <button key={a?.n ?? 0} type="button" aria-pressed={on} onClick={() => { act(a?.n ?? 0); setTool("play"); }} className={cn("flex min-h-11 shrink-0 items-center gap-2 rounded-lg border-2 px-2 text-left text-xs leading-tight", on ? "border-brand bg-brand/15" : "border-border hover:border-brand/50")}>
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      {(a ? imgOf(a) : info?.img) && <img src={a ? imgOf(a) : info?.img} alt="" width={28} height={28} className="size-7 rounded-full object-cover" />}
-                      <span>
-                        <b className="block max-w-32 truncate">{a ? nameOfAlly(a) : t("poutchYou")}</b>
-                        <span className="flex items-center gap-1.5 tabular-nums text-muted-foreground"><StatIcon k="ap" className="size-3" />{s.ap}<StatIcon k="mp" className="size-3" />{s.mp}</span>
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-            )}
-            <div className="flex gap-1 sm:flex-wrap sm:gap-1.5" role="group" aria-label={t("poutchFamily")}>
-              {families.map((f) => {
-                const on = f === "common" ? tab === "common" : tab === "class" && family === f;
-                const mark = f === "all" ? { icon: LayoutGrid, text: "" } : f === "common" ? { icon: BookOpen, text: "" } : MARK[f];
-                return (
-                  <button key={f} type="button" aria-pressed={on} onClick={() => { setTab(f === "common" ? "common" : "class"); setFamily(f === "common" ? "all" : f); }} className={cn("flex min-h-11 flex-auto flex-col items-center justify-center gap-0.5 rounded-lg border px-0 text-[10px] leading-none min-[390px]:text-[11px] sm:min-h-9 sm:flex-none sm:flex-row sm:gap-1.5 sm:px-1.5 sm:text-sm lg:px-2", on ? "border-brand bg-brand/15 font-semibold" : "border-border hover:border-brand/50")}>
-                    <mark.icon className={cn("size-4 shrink-0", mark.text)} aria-hidden />{t(`poutchFamily_${f}`)}
-                  </button>
-                );
-              })}
-            </div>
-            <div className="flex gap-2">
-              {!ally && <>
-          <button type="button" disabled={!weapon} aria-pressed={!!weapon && sel === weapon.id} title={weapon?.name[en]}
-            aria-label={weapon ? `${t("poutchWeapon")} : ${weapon.name[en]}, ${weapon.ap} ${t("stat.ap")}` : t("poutchNoWeapon")}
-            onClick={() => { if (!weapon) return; setSel(sel === weapon.id ? null : weapon.id); setTool("play"); }}
-            className={cn("relative mb-1.5 flex w-14 shrink-0 flex-col items-center justify-center gap-1 rounded-lg border-2 bg-muted px-0.5 text-center text-[11px] leading-tight", weapon && sel === weapon.id ? "border-brand font-semibold ring-2 ring-brand/40" : weapon ? "border-border hover:border-brand/50" : "border-dashed border-border text-muted-foreground")}>
-            {weapon ? (
-              <>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={weapon.img} alt="" width={44} height={44} className={cn("size-11 object-contain", (!isUsable(weapon) || limit(weapon)) && "opacity-40 grayscale")} />
-                {t("poutchWeapon")}
-                <span className="absolute top-0 right-0 rounded-bl-md bg-background/90 px-1 text-[11px] leading-4 font-bold tabular-nums">{weapon.ap}</span>
-              </>
-            ) : t("poutchNoWeapon")}
-          </button></>}
-          {ally && !shown.length && <p className="self-center py-3 text-sm text-muted-foreground">{t(ally.creature.spells.length ? "poutchNoneHere" : "poutchPassive")}</p>}
-          <ul className="grid min-w-0 flex-1 auto-cols-[68px] grid-flow-col grid-cols-none grid-rows-[auto_auto] snap-x snap-mandatory gap-x-1.5 gap-y-0.5 overflow-x-auto overscroll-x-contain pb-1.5">
-            {shown.map((s) => {
-              const lim = isUsable(s) ? limit(s) : "no";
-              const on = sel === s.id;
-              return (
-                <li key={s.id} className="snap-start">
-                  <button
-                    type="button"
-                    onClick={() => { setSel(on ? null : s.id); setTool("play"); }}
-                    aria-pressed={on}
-                    aria-label={`${s.name[en]}, ${s.ap} ${t("stat.ap")}`}
-                    title={s.name[en]}
-                    className={cn("group block h-full w-full rounded-lg pt-0.5 text-center", on ? "bg-brand/15" : "hover:bg-muted")}
-                  >
-                    <span className={cn("relative mx-auto block size-11 overflow-hidden rounded-lg border-2 bg-muted", on ? "border-brand ring-2 ring-brand/40" : "border-transparent group-hover:border-brand/50")}>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={s.img} alt="" width={48} height={48} loading="lazy" className={cn("size-full object-cover", lim && "opacity-40 grayscale")} />
-                    <span className="absolute right-0 bottom-0 rounded-tl-md bg-background/90 px-1 text-[11px] leading-4 font-bold tabular-nums">{costOf(s)}</span>
-                    <span className="absolute top-0 left-0 flex overflow-hidden rounded-br-md text-background" aria-hidden>
-                      {familiesOf(s).filter((f) => f !== "hit").map((f) => { const { icon: Icon, bg } = MARK[f]; return <span key={f} className={cn("grid size-4 place-items-center", bg)}><Icon className="size-3" /></span>; })}
-                    </span>
-                    </span>
-                    <span lang={lang} className={cn("mt-0.5 line-clamp-2 h-6 text-[11px] leading-3 break-words hyphens-auto", on ? "font-semibold" : lim ? "text-muted-foreground" : "")}>{s.name[en]}</span>
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-            </div>
-          </section>
-          <div className="sticky bottom-[4.75rem] z-20 flex items-center gap-1.5 border-t border-border bg-card p-2 sm:gap-2 lg:static">
-            <span className="grid h-11 min-w-12 shrink-0 place-items-center rounded-lg bg-info-surface px-1.5 text-center leading-none text-info-text"><b className="flex items-center gap-1 text-lg tabular-nums"><StatIcon k="ap" />{ap}</b><span className="text-[10px]">{t("stat.ap")}</span></span>
-            <span className="grid h-11 min-w-12 shrink-0 place-items-center rounded-lg bg-success/15 px-1.5 text-center leading-none"><b className="flex items-center gap-1 text-lg tabular-nums"><StatIcon k="mp" />{mp}</b><span className="text-[10px]">{t("stat.mp")}</span></span>
-            <button type="button" onClick={endTurn} className="btn-press ml-auto h-11 min-w-0 flex-1 bg-brand px-2 text-sm leading-tight sm:flex-none sm:px-4 font-bold text-on-brand">{t("poutchEndTurn")}</button>
-            <button type="button" onClick={undo} disabled={!past.length} aria-label={t("poutchUndo")} title={t("poutchUndo")} className="grid size-11 shrink-0 place-items-center rounded-lg border border-border hover:bg-muted disabled:opacity-40"><Undo2 className="size-4" aria-hidden /></button>
-            <button type="button" onClick={() => restart()} aria-label={t("poutchReset")} title={t("poutchReset")} className="grid size-11 shrink-0 place-items-center rounded-lg border border-border hover:bg-muted"><RotateCcw className="size-4" aria-hidden /></button>
-          </div>
-        </div>
-        {officialArt(cls, (build as Build | null)?.sex ?? "m") && <p className="text-[11px] text-muted-foreground">{t("artCredit")}</p>}
-        <p className="text-xs text-muted-foreground">{t("poutchVersion", { v: cat.meta.version, date: new Intl.DateTimeFormat(lang, { day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(cat.meta.at)) })} <Link href="/notes-de-version?jeu=dofus" className="font-medium underline underline-offset-2">{t("poutchNews")}</Link></p>
-      </div>
-
-      <section className="flex min-w-0 flex-col rounded-xl border border-border bg-card lg:relative lg:min-h-80" aria-label={t("poutchJournal")}>
-        <div className="flex min-h-0 flex-col p-3 lg:absolute lg:inset-0 lg:p-4">
-          <h2 className="text-base leading-tight font-bold">{t("poutchJournal")}</h2>
-          {log.length === 0 ? (
+  const totals = roundTotals(strikes, turn);
+  const topRound = Math.max(1, ...totals.map((x) => x.avg));
+  const roundBars = (
+    <ol className="space-y-1.5 text-[13px]">
+      {totals.map((x) => (
+        <li key={x.turn}>
+          <p className="flex justify-between gap-3"><span className="text-muted-foreground">{t("poutchRound", { n: x.turn })}</span><b className="tabular-nums">{x.avg ? `≈ ${x.avg}` : 0}</b></p>
+          <span className="mt-0.5 block h-1.5 overflow-hidden rounded-full bg-white/10" aria-hidden><span className="block h-full rounded-full bg-info transition-[width] duration-500" style={{ width: `${(x.avg / topRound) * 100}%` }} /></span>
+        </li>
+      ))}
+    </ol>
+  );
+  const journal = (
+    <>
+      {log.length === 0 ? (
             <p className="mt-1 text-sm text-muted-foreground">{t("poutchLogEmpty")}</p>
           ) : (
-            <ol tabIndex={0} aria-label={t("poutchJournal")} aria-live="polite" className="mt-1 max-h-72 min-h-0 flex-1 overflow-y-auto overscroll-contain text-sm lg:max-h-none">
+            <ol tabIndex={0} aria-label={t("poutchJournal")} aria-live="polite" className="min-h-0 flex-1 overflow-y-auto overscroll-contain text-sm">
               {log.map((l, i) => {
                 const shots = l.turn !== log[i - 1]?.turn ? strikes.filter((c) => c.turn === l.turn) : null;
                 return (
                   <li key={l.n}>
                     {shots && (
-                      <p className="sticky top-0 flex justify-between gap-3 bg-card py-1.5 font-semibold">
+                      <p className="sticky top-0 flex justify-between gap-3 bg-[#160d12] py-1.5 font-semibold">
                         <span>{t("poutchRound", { n: l.turn })}</span>
                         {shots.length > 0 && <span className="tabular-nums">{t("poutchRoundTotal", { ap: shots.reduce((n, c) => n + (c.kind === "cast" && c.by === 0 ? c.ap : 0), 0), n: fmt(add(shots)) })}</span>}
                       </p>
@@ -810,23 +703,223 @@ export function PoutchUi() {
             </ol>
           )}
           {casts.some((l) => l.edge) && <p className="mt-1 text-xs text-muted-foreground">{t("poutchEdge")}</p>}
+    </>
+  );
+  const TITLES: Record<Open, string> = { gear: t("poutchGear"), map: t("poutchMap"), journal: t("poutchJournal"), setup: t("poutchSetup"), spell: ally && !spell ? nameOfAlly(ally) : t("poutchSpellDetail"), best: t("poutchBest"), compare: t("poutchCompare") };
+  const toggle = (k: Open) => setOpen(open === k ? null : k);
+  const opener = (k: Open, Icon: LucideIcon, className?: string) => <button type="button" onClick={() => toggle(k)} aria-expanded={open === k} aria-label={TITLES[k]} title={TITLES[k]} className={cn(ICON_BUTTON, className)}><Icon className="size-5" aria-hidden /></button>;
+  const help = tool === "play" && spell && pinned && pointed && !selfOnly(spell) ? t("poutchHelpConfirm") : tool === "dummy" ? t("poutchHelpDummy") : tool === "wall" ? t("poutchHelpWall") : spell ? (spell.trap ? t("poutchHelpTrap") : spell.status === "summon" ? t(spell.summon!.rows[0].over.length ? "poutchHelpTree" : "poutchHelpSummon") : spell.status === "gift" ? t("poutchHelpGift") : selfOnly(spell) ? t(allies.length && spell.range.max > 0 ? "poutchHelpSelfOrAlly" : "poutchHelpSelf") : t(!spell.weapon ? "poutchHelpCast" : isUsable(spell) ? "poutchHelpStrike" : "poutchWeaponNoSim")) : t(ally ? "poutchHelpAlly" : "poutchHelpWalk");
+  const damage = !expected ? null : expected.edge ? `${add([expected, ...expected.chain]).max} max` : (expected.range || expected.push || expected.chain.some((c) => c.range || c.push)) ? `≈ ${add([expected, ...expected.chain]).avg}` : null;
+
+  return (
+    <FullPage label={t("poutchTitle")}>
+      <PoutchBoard field={field} insets={{ top: topH, bottom: dockH }} me={me} dummy={dummy} walls={walls} tint={tint} onCell={tap} aim={pointed} carried={trail.carried} who={who} onAlly={tool === "play" && !spell}
+            allies={allies.map((a) => ({ n: a.n, at: a.at, img: imgOf(a), label: nameOfAlly(a), object: isObject(a) }))}
+            land={expected ? { others: [...expected.end.allies.filter((b) => !allies.some((a) => a.n === b.n && same(a.at, b.at))).map((b) => b.at), ...(expected.born?.put ?? [])], me: same(expected.end.me, me) ? null : expected.end.me, dummy: same(expected.end.dummy, dummy) || expected.end.carried ? null : expected.end.dummy } : null}
+            onDummy={tool === "play" && !!spell && !selfOnly(spell) && refusal(spell, dummy) === null}
+            onAim={(c) => setAimed((old) => (c && old && same(c, old) ? old : c))}
+            traps={[...traps, ...(spell?.trap && aim ? [{ n: 0, at: aim, spell: spell.id, kind: spell.trap }] : [])].map((l) => ({ n: l.n, at: l.at, cells: field.cells.filter((c) => covers(l, c)), color: trapColor(l.kind, myAtk), label: nameOf(l.spell) }))}
+            forecast={!expected ? null : expected.edge ? `${add([expected, ...expected.chain]).max} max` : (expected.range || expected.push || expected.chain.some((c) => c.range || c.push)) ? `≈ ${add([expected, ...expected.chain]).avg}` : null}
+            cls={cls} sex={(build as Build | null)?.sex ?? "m"} icons={icons} fx={fx} labels={{ board: t("poutchGrid"), me: t("sheetFigure"), whole: t("poutchWholeMap"), close: t("poutchZoom") }} />
+      {queue.length > 0 && <NextStep key={queue.length} onStep={playNext} />}
+
+      <header ref={topRef} className="fight-top pointer-events-none absolute inset-x-0 top-0 z-10 flex flex-wrap items-start gap-2 [&>*]:pointer-events-auto">
+        <Link href="/dofus" aria-label={t("poutchLeave")} title={t("poutchLeave")} className={cn(ICON_BUTTON, "lg:flex lg:w-auto lg:items-center lg:gap-2 lg:px-4")}><X className="size-5" aria-hidden /><span className="text-sm font-bold max-lg:hidden">{t("poutchLeave")}</span></Link>
+        <div className={cn(GLASS, "fight-life flex h-11 min-w-0 items-center gap-3 px-3")}>
+          <div className="min-w-0 flex-1 space-y-1">
+            <p className="flex items-baseline justify-between gap-x-2 text-xs"><span className="truncate font-semibold">{t("poutchDummy")}</span><span className="whitespace-nowrap tabular-nums">{left[0] === left[1] ? left[0] : fmt({ min: left[0], max: left[1] })} / {hpMax} {t("poutchHp")}</span></p>
+            <div className="relative h-2.5 overflow-hidden rounded-full bg-white/15" aria-hidden>
+              <span className="absolute inset-y-0 left-0 rounded-full bg-danger/40 transition-[width] delay-200 duration-500" style={{ width: `${(left[1] / hpMax) * 100}%` }} />
+              <span className="absolute inset-y-0 left-0 rounded-full bg-danger transition-[width] delay-200 duration-500" style={{ width: `${(left[0] / hpMax) * 100}%` }} />
+            </div>
+          </div>
+          <p className="shrink-0 text-center leading-none"><span className="block text-[11px] text-muted-foreground">{t("poutchTurnWord")}</span><b className="text-lg leading-none tabular-nums">{turn}</b></p>
         </div>
+        <button type="button" onClick={() => toggle("gear")} aria-expanded={open === "gear"} aria-label={`${t("poutchGear")} : ${info ? classLabel(info, lang) : ""}, ${build?.name ?? t("poutchNoGear")}`} className={cn(GLASS, "fight-gear flex h-11 min-w-0 items-center gap-2 px-2 text-left hover:border-white/50 aria-expanded:border-info")}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          {info ? <img src={info.img} alt="" width={28} height={28} className="size-7 shrink-0 object-contain" /> : <Shirt className="size-5" aria-hidden />}
+          <span className="min-w-0 flex-1 leading-tight"><b className="block truncate text-[13px]">{info ? classLabel(info, lang) : t("pickClass")}</b><span className="block truncate text-[11px] text-muted-foreground">{build?.name ?? t("poutchNoGear")}</span></span>
+          <ChevronDown className="size-4 shrink-0" aria-hidden />
+        </button>
+        <button type="button" onClick={() => toggle("map")} aria-expanded={open === "map"} aria-label={`${t("poutchMap")} : ${arena ? t("poutchArena", { n: arena.name }) : t("poutchTraining")}`} title={t("poutchMap")} className={ICON_BUTTON}><ArenaPlan arena={arena} className="size-8" /></button>
+        {opener("journal", ScrollText, "xl:hidden")}
+        {opener("setup", SlidersHorizontal)}
+        <button type="button" onClick={() => { setMute(!muted); setMuted(!muted); if (muted) playSound("bonus"); }} aria-pressed={!muted} aria-label={t("poutchSound")} title={t(muted ? "poutchSoundOff" : "poutchSoundOn")} className={cn(ICON_BUTTON, "aria-pressed:border-white/15")}>{muted ? <VolumeX className="size-5" aria-hidden /> : <Volume2 className="size-5" aria-hidden />}</button>
+        <FullScreenButton labels={{ on: t("poutchFullOn"), off: t("poutchFullOff") }} className="max-sm:hidden" />
+      </header>
+
+      {hits.length > 0 && (
+        <section aria-label={t("poutchByRound")} style={{ top: topH + 8 }} className={cn(GLASS, "absolute right-3 z-10 w-[210px] space-y-2 p-3 max-lg:hidden")}>
+          <h2 className="text-sm font-bold">{t("poutchByRound")}</h2>
+          {roundBars}
+          <button type="button" onClick={() => toggle("compare")} className="h-10 w-full rounded-lg border border-white/20 text-[13px] font-semibold hover:border-white/50">{t("poutchCompare")}</button>
+        </section>
+      )}
+
+      {/* Not in the bar below: a log that grows must not push the arena up. */}
+      <section aria-label={t("poutchJournal")} className={cn(GLASS, "absolute bottom-3 left-3 z-10 flex max-h-[46dvh] min-h-0 w-[17rem] flex-col p-3 max-xl:hidden")}>
+        <h2 className="mb-1 flex items-center gap-2 text-sm font-bold"><ScrollText className="size-4" aria-hidden />{t("poutchJournal")}</h2>
+        {journal}
       </section>
 
-      <div className="min-w-0 space-y-3">
-        <section className="space-y-3" aria-label={t("poutchSpellDetail")}>
-          {hidden > 0 && !ally && (
-            <label className="flex items-center gap-2 text-sm text-muted-foreground">
-              <input type="checkbox" checked={showAll} onChange={(e) => setShowAll(e.target.checked)} className="size-4" /> {t("poutchShowAll", { n: hidden })}
-            </label>
+      <div ref={dockRef} className="fight-dock absolute inset-x-0 bottom-0 z-10">
+        <div className="fight-info flex min-h-11 min-w-0 items-center gap-2">
+          {spell ? (
+            <>
+              <button type="button" onClick={() => toggle("spell")} aria-expanded={open === "spell"} aria-label={`${t("poutchSpellDetail")} : ${spell.name[en]}`} className="flex min-h-11 min-w-0 flex-1 items-center gap-2 text-left leading-tight">
+                <Info className="size-5 shrink-0 text-info-text" aria-hidden />
+                <span className="min-w-0 flex-1"><b className="block truncate text-sm">{spell.name[en]}</b><span className={cn("line-clamp-2 text-xs", why ? "text-mustard-text" : "text-muted-foreground")} aria-live="polite">{why && isUsable(spell) ? t(`poutchWhy_${why}`) : help}</span></span>
+              </button>
+              {damage && <b className="shrink-0 text-lg whitespace-nowrap text-[#ffb14a] tabular-nums">{damage}</b>}
+            </>
+          ) : (
+            <p className="flex min-w-0 flex-1 items-center gap-2 text-[13px] leading-tight text-muted-foreground" aria-live="polite">
+              {ally && <button type="button" onClick={() => toggle("spell")} aria-expanded={open === "spell"} aria-label={nameOfAlly(ally)} className="grid size-11 shrink-0 place-items-center"><Info className="size-5 text-info-text" aria-hidden /></button>}
+              {help}
+            </p>
           )}
+          {tool !== "play" && <button type="button" onClick={() => setTool("play")} className="h-11 shrink-0 rounded-lg border border-white/25 px-3 text-sm font-semibold">{t("poutchDone")}</button>}
+        </div>
 
-          {queue.length > 0 && <NextStep key={queue.length} onStep={playNext} />}
-          <div className="space-y-2 rounded-xl border border-border bg-card p-3">
+        <section aria-label={t("poutchSpells")} className="fight-bar min-w-0 space-y-1.5">
+          {(ally || allies.some((a) => !isObject(a))) && (
+              <div className="flex gap-1.5 overflow-x-auto overscroll-x-contain pb-0.5" role="group" aria-label={t("poutchWho")}>
+                {[null, ...allies.filter((a) => a.n === who || !isObject(a))].map((a) => {
+                  const s = stateOf(a);
+                  const on = who === (a?.n ?? 0);
+                  return (
+                    <button key={a?.n ?? 0} type="button" aria-pressed={on} onClick={() => { act(a?.n ?? 0); setTool("play"); }} className={cn("flex min-h-11 shrink-0 items-center gap-2 rounded-lg border-2 px-2 text-left text-xs leading-tight", on ? "border-info bg-info/20" : "border-border hover:border-info/60")}>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      {(a ? imgOf(a) : info?.img) && <img src={a ? imgOf(a) : info?.img} alt="" width={28} height={28} className="size-7 rounded-full object-cover" />}
+                      <span>
+                        <b className="block max-w-32 truncate">{a ? nameOfAlly(a) : t("poutchYou")}</b>
+                        <span className="flex items-center gap-1.5 tabular-nums text-muted-foreground"><StatIcon k="ap" className="size-3" />{s.ap}<StatIcon k="mp" className="size-3" />{s.mp}</span>
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+          <div className={cn("flex gap-1 lg:flex", !filters && "hidden")} role="group" aria-label={t("poutchFamily")}>
+            {families.map((f) => {
+                const on = f === "common" ? tab === "common" : tab === "class" && family === f;
+                const mark = f === "all" ? { icon: LayoutGrid, text: "" } : f === "common" ? { icon: BookOpen, text: "" } : MARK[f];
+                return (
+                  <button key={f} type="button" aria-pressed={on} onClick={() => { setTab(f === "common" ? "common" : "class"); setFamily(f === "common" ? "all" : f); }} className={cn("flex min-h-11 flex-auto flex-col items-center justify-center gap-0.5 rounded-lg border px-0 text-[10px] leading-none min-[390px]:text-[11px] sm:min-h-9 lg:flex-none sm:flex-row sm:gap-1.5 sm:px-1.5 sm:text-sm lg:px-2", on ? "border-info bg-info/20 font-semibold" : "border-border hover:border-info/60")}>
+                    <mark.icon className={cn("size-4 shrink-0", mark.text)} aria-hidden />{t(`poutchFamily_${f}`)}
+                  </button>
+                );
+              })}
+          </div>
+          <div className="flex gap-1.5">
+            <div className="flex min-w-12 shrink-0 flex-col gap-1.5">
+              {!ally && <button type="button" disabled={!weapon} aria-pressed={!!weapon && sel === weapon.id} title={weapon?.name[en]}
+            aria-label={weapon ? `${t("poutchWeapon")} : ${weapon.name[en]}, ${weapon.ap} ${t("stat.ap")}` : t("poutchNoWeapon")}
+            onClick={() => { if (!weapon) return; pick(sel === weapon.id ? null : weapon.id); setTool("play"); }}
+            className={cn("relative mb-1.5 flex w-14 shrink-0 flex-col items-center justify-center gap-1 rounded-lg border-2 bg-muted px-0.5 text-center text-[11px] leading-tight", weapon && sel === weapon.id ? "border-info font-semibold ring-2 ring-info/50" : weapon ? "border-border hover:border-info/60" : "border-dashed border-border text-muted-foreground")}>
+            {weapon ? (
+              <>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={weapon.img} alt="" width={44} height={44} className={cn("size-11 object-contain", (!isUsable(weapon) || limit(weapon)) && "opacity-40 grayscale")} />
+                {t("poutchWeapon")}
+                <span className="absolute top-0 right-0 rounded-bl-md bg-background/90 px-1 text-[11px] leading-4 font-bold tabular-nums">{weapon.ap}</span>
+              </>
+            ) : t("poutchNoWeapon")}
+          </button>}
+              <button type="button" onClick={() => setFilters(!filters)} aria-expanded={filters} aria-label={t("poutchFamily")} title={t("poutchFamily")} className="grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-white/20 aria-expanded:border-info lg:hidden"><ListFilter className={cn("size-5", (family !== "all" || tab === "common") && "text-info-text")} aria-hidden /></button>
+            </div>
+            {ally && !shown.length && <p className="self-center py-3 text-sm text-muted-foreground">{t(ally.creature.spells.length ? "poutchNoneHere" : "poutchPassive")}</p>}
+            <ul className="fight-spells grid min-w-0 flex-1 auto-cols-[64px] grid-flow-col grid-cols-none snap-x gap-x-1 gap-y-0.5 overflow-x-auto [scrollbar-color:rgb(255_255_255/.35)_transparent] [scrollbar-width:thin] lg:pb-1 overscroll-x-contain">
+            {shown.map((s) => {
+              const lim = isUsable(s) ? limit(s) : "no";
+              const on = sel === s.id;
+              return (
+                <li key={s.id} className="snap-start">
+                  <button
+                    type="button"
+                    onClick={() => { pick(on ? null : s.id); setTool("play"); }}
+                    aria-pressed={on}
+                    aria-label={`${s.name[en]}, ${s.ap} ${t("stat.ap")}`}
+                    title={s.name[en]}
+                    className={cn("group block h-full w-full rounded-lg pt-0.5 text-center", on ? "bg-info/20" : "hover:bg-muted")}
+                  >
+                    <span className={cn("relative mx-auto block size-11 overflow-hidden rounded-lg border-2 bg-muted", on ? "border-info ring-2 ring-info/50" : "border-transparent group-hover:border-info/60")}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={s.img} alt="" width={48} height={48} loading="lazy" className={cn("size-full object-cover", lim && "opacity-40 grayscale")} />
+                    <span className="absolute right-0 bottom-0 rounded-tl-md bg-background/90 px-1 text-[11px] leading-4 font-bold tabular-nums">{costOf(s)}</span>
+                    <span className="absolute top-0 left-0 flex overflow-hidden rounded-br-md text-background" aria-hidden>
+                      {familiesOf(s).filter((f) => f !== "hit").map((f) => { const { icon: Icon, bg } = MARK[f]; return <span key={f} className={cn("grid size-4 place-items-center", bg)}><Icon className="size-3" /></span>; })}
+                    </span>
+                    </span>
+                    <span lang={lang} className={cn("mt-0.5 line-clamp-2 h-6 text-[11px] leading-3 break-words hyphens-auto", on ? "font-semibold" : lim ? "text-muted-foreground" : "")}>{s.name[en]}</span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+          </div>
+        </section>
+
+        <div className="fight-points flex gap-1.5">
+          <span className="flex h-11 flex-1 items-center justify-center gap-1 rounded-lg bg-[#17305c] px-2 text-lg font-extrabold text-white tabular-nums"><StatIcon k="ap" />{ap}<small className="text-[11px]">{t("stat.ap")}</small></span>
+          <span className="flex h-11 flex-1 items-center justify-center gap-1 rounded-lg bg-[#174b30] px-2 text-lg font-extrabold text-white tabular-nums"><StatIcon k="mp" />{mp}<small className="text-[11px]">{t("stat.mp")}</small></span>
+        </div>
+
+        <div className="fight-turn flex min-w-0 flex-wrap items-center gap-1.5">
+          <button type="button" onClick={() => toggle("best")} aria-expanded={open === "best"} aria-label={t("poutchBest")} title={t("poutchBest")} className={cn(ICON_BUTTON, "fight-best gap-2 px-2 text-[13px] leading-tight font-bold")}><Zap className="size-5" aria-hidden /><span className="fight-word">{t("poutchBest")}</span></button>
+          <button type="button" onClick={undo} disabled={!past.length} aria-label={t("poutchUndo")} title={t("poutchUndo")} className={cn(ICON_BUTTON, "disabled:opacity-40")}><Undo2 className="size-5" aria-hidden /></button>
+          <button type="button" onClick={() => restart()} aria-label={t("poutchReset")} title={t("poutchReset")} className={cn(ICON_BUTTON, "fight-reset")}><RotateCcw className="size-5" aria-hidden /></button>
+          <button type="button" onClick={endTurn} className="fight-end btn-press h-11 min-w-0 flex-1 bg-brand px-2 text-sm leading-tight font-bold text-on-brand lg:h-14 lg:basis-full lg:text-lg">{t("poutchEndTurn")}</button>
+        </div>
+      </div>
+
+      {open && (
+        <Panel key={open} title={TITLES[open]} close={t("close")} onClose={() => setOpen(null)}>
+          {open === "gear" && (
+            <>
+              <ClassPicker names label={t("class")} classes={classOpts} value={cls} onChange={(v) => { setCls(v); setTab("class"); setQueue([]); act(0); setActive([]); setTraps([]); setAllies([]); if (build?.cls && build.cls !== v) setBuildId(firstBuild(v)); }} />
+              <GearPicker value={buildId} samples={OFFICIAL} cls={cls} options={buildOptions} onChoose={(id) => { chooseBuild(id); setOpen(null); }} onPaste={wearList} pasted={buildId === PASTED && pasted ? pasted.read : null} onSave={keepList} />
+              {saved.some((b) => b.id === buildId) && <Link href={`/dofus/la-forge?b=${buildId}`} className="inline-flex min-h-9 items-center text-sm font-medium underline underline-offset-2">{t("poutchBackToBuild")}</Link>}
+              {officialArt(cls, (build as Build | null)?.sex ?? "m") && <p className="text-[11px] text-muted-foreground">{t("artCredit")}</p>}
+            </>
+          )}
+          {open === "map" && <ArenaPicker value={arenaId} onChange={chooseArena} />}
+          {open === "journal" && (
+            <>
+              {hits.length > 0 && <section aria-label={t("poutchByRound")} className="space-y-2"><h3 className="text-sm font-bold">{t("poutchByRound")}</h3>{roundBars}</section>}
+              <button type="button" onClick={() => setOpen("compare")} className="h-11 w-full rounded-lg border border-white/20 text-sm font-semibold">{t("poutchCompare")}</button>
+              {journal}
+            </>
+          )}
+          {open === "compare" && <div className="space-y-3">
+          <p className="text-sm text-muted-foreground">{t("poutchCompareHint")}</p>
+          <select value={rival} onChange={(e) => setRival(e.target.value)} aria-label={t("poutchCompareWith")} className={FIELD_CLS}>
+            <option value="">{t("poutchCompareWith")}</option>
+            {buildOptions}
+          </select>
+          {theirs && otherSheet && round.length === 0 && <p className="text-sm">{t("poutchCompareFirst")}</p>}
+          {theirs && otherSheet && round.length > 0 && (() => {
+            const top = Math.max(1, mine.avg, theirs.avg);
+            const gap = mine.avg ? Math.round((theirs.avg / mine.avg - 1) * 100) : 0;
+            return (
+              <div className="space-y-2.5 text-sm">
+                {[{ id: "a", name: build?.name ?? t("poutchNoGear"), r: mine, on: theirs.avg <= mine.avg }, { id: "b", name: other?.name ?? "", r: theirs, on: theirs.avg >= mine.avg }].map((x) => (
+                  <div key={x.id}>
+                    <p className="flex justify-between gap-3"><span className="min-w-0 truncate">{x.name}</span><b className="shrink-0 tabular-nums">{fmt(x.r)}</b></p>
+                    <span className="mt-1 block h-2 overflow-hidden rounded-full bg-muted" aria-hidden><span className={cn("block h-full rounded-full transition-[width] duration-500", x.on ? "bg-brand" : "bg-muted-foreground/50")} style={{ width: `${(x.r.avg / top) * 100}%` }} /></span>
+                  </div>
+                ))}
+                <p>{gap === 0 ? t("poutchCompareSame") : t(gap > 0 ? "poutchCompareMore" : "poutchCompareLess", { n: Math.abs(gap) })}</p>
+                {struck && <p className="text-muted-foreground">{t("poutchCompareWeapon")}</p>}
+                {otherSheet.ap + gained("ap") < theirAp && <p className="text-mustard-text">{t("poutchCompareAp", { have: otherSheet.ap, need: theirAp })}</p>}
+              </div>
+            );
+          })()}
+        </div>}
+          {open === "best" && <div className="space-y-3">
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
               <div className="min-w-0 flex-1 basis-48">
-                <h3 className="leading-tight font-bold">{t("poutchBest")}</h3>
-                <p className="text-xs text-muted-foreground">{t("poutchBestHint")}</p>
+                                <p className="text-xs text-muted-foreground">{t("poutchBestHint")}</p>
               </div>
               <button type="button" onClick={findBest} disabled={best === "busy" || queue.length > 0} className="btn-press h-11 shrink-0 bg-brand px-4 text-sm font-bold text-on-brand disabled:opacity-40">{t(best === "busy" ? "poutchBestBusy" : "poutchBestFind")}</button>
             </div>
@@ -856,21 +949,23 @@ export function PoutchUi() {
               )}
             </div>
             <p className="text-xs text-muted-foreground">{t("poutchBestNote")}</p>
-          </div>
-          {ally && !spell && (
-            <div className="space-y-2 rounded-xl border border-border bg-card p-3">
+          </div>}
+          {open === "spell" && (
+            <>
+              {ally && !spell && (
+            <div className="space-y-3">
               <div className="flex items-center gap-3">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={imgOf(ally)} alt="" width={48} height={48} className="size-12 shrink-0 rounded-full object-cover" />
                 <h3 className="min-w-0 flex-1 leading-tight font-bold">{nameOfAlly(ally)}</h3>
-                <button type="button" onClick={() => dismiss(ally)} className="h-11 shrink-0 rounded-lg border border-border px-3 text-sm hover:bg-muted">{t("poutchDismiss")}</button>
+                <button type="button" onClick={() => { setOpen(null); dismiss(ally); }} className="h-11 shrink-0 rounded-lg border border-border px-3 text-sm hover:bg-muted">{t("poutchDismiss")}</button>
               </div>
               {creatureFacts(ally.creature, bonusOf(ally.bonus, 0))}
               <p className="text-xs text-muted-foreground">{t("poutchSummonNote")}</p>
             </div>
           )}
-          {spell && (
-            <div className="space-y-2 rounded-xl border border-brand/50 bg-card p-3">
+              {spell && (
+            <div className="space-y-3">
               <div className="flex items-start gap-3">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={spell.img} alt="" width={48} height={48} className="size-12 shrink-0 rounded-lg" />
@@ -889,7 +984,7 @@ export function PoutchUi() {
                   </p>
                 </div>
                 {isUsable(spell) && !toCell && (
-                  <button type="button" onClick={() => cast(spell, selfOnly(spell) ? self : dummy)} disabled={!!why} className="btn-press h-11 shrink-0 bg-brand px-4 text-sm font-bold text-on-brand disabled:opacity-40">{t(spell.weapon ? "poutchStrike" : "poutchCastShort")}</button>
+                  <button type="button" onClick={() => { setOpen(null); cast(spell, selfOnly(spell) ? self : dummy); }} disabled={!!why} className="btn-press h-11 shrink-0 bg-brand px-4 text-sm font-bold text-on-brand disabled:opacity-40">{t(spell.weapon ? "poutchStrike" : "poutchCastShort")}</button>
                 )}
               </div>
               {why && isUsable(spell) && <p className="text-sm font-medium text-mustard-text">{t(`poutchWhy_${why}`)}</p>}
@@ -970,50 +1065,21 @@ export function PoutchUi() {
               {!spell.weapon && spell.status === "no" && <p className="text-sm text-muted-foreground">{spell.text[en]} {t(ally ? "poutchNoSimSummon" : "poutchNoSim")}</p>}
             </div>
           )}
-          {active.length > 0 && (
+              {active.length > 0 && (
             <ul className="flex flex-wrap gap-1.5" aria-label={t("poutchActive")}>
               {tidy(active).map((a, i) => (
                 <li key={i} className="inline-flex items-center gap-1 rounded-full border border-success/50 bg-success/10 px-2.5 py-0.5 text-xs"><StatIcon k={ICON[a.stat] ?? a.stat} className="size-3.5" /><span><b>{buffText(a)}</b>, {a.who && a.stat !== "taken" ? `${nameOfAlly(allies.find((x) => x.n === a.who) ?? allies[0])}, ` : ""}{nameOf(a.spell)}, {whenText(a)}</span></li>
               ))}
             </ul>
           )}
-        </section>
-      </div>
-
-      <div className="min-w-0 space-y-5">
-        <p className="rounded-lg bg-mustard/15 px-3 py-2 text-xs">{t("poutchProvisionalNote")}</p>
-        <section className="space-y-3 rounded-xl border border-border bg-card p-4">
-          <SectionTitle>{t("poutchCompare")}</SectionTitle>
-          <p className="text-sm text-muted-foreground">{t("poutchCompareHint")}</p>
-          <select value={rival} onChange={(e) => setRival(e.target.value)} aria-label={t("poutchCompareWith")} className={FIELD_CLS}>
-            <option value="">{t("poutchCompareWith")}</option>
-            {buildOptions}
-          </select>
-          {theirs && otherSheet && round.length === 0 && <p className="text-sm">{t("poutchCompareFirst")}</p>}
-          {theirs && otherSheet && round.length > 0 && (() => {
-            const top = Math.max(1, mine.avg, theirs.avg);
-            const gap = mine.avg ? Math.round((theirs.avg / mine.avg - 1) * 100) : 0;
-            return (
-              <div className="space-y-2.5 text-sm">
-                {[{ id: "a", name: build?.name ?? t("poutchNoGear"), r: mine, on: theirs.avg <= mine.avg }, { id: "b", name: other?.name ?? "", r: theirs, on: theirs.avg >= mine.avg }].map((x) => (
-                  <div key={x.id}>
-                    <p className="flex justify-between gap-3"><span className="min-w-0 truncate">{x.name}</span><b className="shrink-0 tabular-nums">{fmt(x.r)}</b></p>
-                    <span className="mt-1 block h-2 overflow-hidden rounded-full bg-muted" aria-hidden><span className={cn("block h-full rounded-full transition-[width] duration-500", x.on ? "bg-brand" : "bg-muted-foreground/50")} style={{ width: `${(x.r.avg / top) * 100}%` }} /></span>
-                  </div>
-                ))}
-                <p>{gap === 0 ? t("poutchCompareSame") : t(gap > 0 ? "poutchCompareMore" : "poutchCompareLess", { n: Math.abs(gap) })}</p>
-                {struck && <p className="text-muted-foreground">{t("poutchCompareWeapon")}</p>}
-                {otherSheet.ap + gained("ap") < theirAp && <p className="text-mustard-text">{t("poutchCompareAp", { have: otherSheet.ap, need: theirAp })}</p>}
-              </div>
-            );
-          })()}
-        </section>
-
-        <section className="space-y-3 rounded-xl border border-border bg-card p-4">
-          <SectionTitle>{t("poutchSetup")}</SectionTitle>
+            </>
+          )}
+          {open === "setup" && (
+            <>
+              <div className="space-y-3">
           <div className="grid grid-cols-3 gap-1.5" role="group" aria-label={t("poutchMode")}>
             {([["play", Swords], ["dummy", Move], ["wall", BrickWall]] as const).map(([m, Icon]) => (
-              <button key={m} type="button" onClick={() => { setTool(m); if (m !== "play") setSel(null); }} aria-pressed={tool === m} className={cn("grid min-h-14 place-items-center gap-1 rounded-lg border px-1 py-1.5 text-xs", tool === m ? "border-brand bg-brand/15 font-semibold" : "border-border hover:border-brand/50")}>
+              <button key={m} type="button" onClick={() => { setTool(m); if (m !== "play") pick(null); setOpen(null); }} aria-pressed={tool === m} className={cn("grid min-h-14 place-items-center gap-1 rounded-lg border px-1 py-1.5 text-xs", tool === m ? "border-info bg-info/15 font-semibold" : "border-border hover:border-info/50")}>
                 <Icon className="size-4" aria-hidden /> {t(`poutchTool_${m}`)}
               </button>
             ))}
@@ -1036,8 +1102,19 @@ export function PoutchUi() {
               ))}
             </tbody>
           </table>
-        </section>
-      </div>
-    </div>
+        </div>
+              {hidden > 0 && !ally && (
+            <label className="flex items-center gap-2 text-sm text-muted-foreground">
+              <input type="checkbox" checked={showAll} onChange={(e) => setShowAll(e.target.checked)} className="size-4" /> {t("poutchShowAll", { n: hidden })}
+            </label>
+          )}
+              <button type="button" onClick={() => { restart(); setOpen(null); }} className="flex h-11 w-full items-center justify-center gap-2 rounded-lg border border-white/20 text-sm font-semibold"><RotateCcw className="size-4" aria-hidden />{t("poutchReset")}</button>
+              <p className="rounded-lg bg-mustard/15 px-3 py-2 text-xs">{t("poutchProvisionalNote")}</p>
+              <p className="text-xs text-muted-foreground">{t("poutchVersion", { v: cat.meta.version, date: new Intl.DateTimeFormat(lang, { day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(cat.meta.at)) })} <Link href="/notes-de-version?jeu=dofus" className="font-medium underline underline-offset-2">{t("poutchNews")}</Link></p>
+            </>
+          )}
+        </Panel>
+      )}
+    </FullPage>
   );
 }
