@@ -4,7 +4,7 @@
 // Both are unofficial extractions of Ankama's game data: see the project note "dofus-pvp-etude" before opening the pages to the public.
 import { writeFileSync, mkdirSync } from "node:fs";
 import { weaponRules } from "./dofus-weapon-rules.mjs";
-import { extras, glyphs, atOnce, clears, decode, dependsOn, dies, gifts, moves, READ, settle, stays, summons, sureBuffs, trap, verdict, DMG, SCALING, LAUNCH } from "./dofus-spell-decode.mjs";
+import { atOnce, clears, decode, dependsOn, dies, gifts, moves, READ, settle, stays, summons, sureBuffs, trap, verdict, DMG, SCALING, LAUNCH } from "./dofus-spell-decode.mjs";
 
 const OUT = new URL("../src/games/dofus/data/", import.meta.url);
 const API = "https://api.dofusdu.de/dofus3/v1";
@@ -188,8 +188,7 @@ await loadSpells(ids);
 
 // The creatures the spells put on the board, with the spells they know; some of them summon others in turn.
 const CHARS = { strength: "str", intelligence: "int", chance: "cha", agility: "agi", percentDamageBonus: "power", damageBonus: "dmg", neutralDamageBonus: "dmgNeutral", earthDamageBonus: "dmgEarth", fireDamageBonus: "dmgFire", waterDamageBonus: "dmgWater", airDamageBonus: "dmgAir",
-  criticalDamageBonus: "critDmg", criticalHitBonus: "crit", pushDamageBonus: "pushDmg", rangeBonus: "range",
-  wisdom: "wis", healBonus: "heal", paLostDodge: "apDodge", mpLostDodge: "mpDodge", apAttack: "apLoss", mpAttack: "mpLoss", tackleBonus: "lock", tackleEvade: "flee" };
+  criticalDamageBonus: "critDmg", criticalHitBonus: "crit", pushDamageBonus: "pushDmg", rangeBonus: "range" };
 const chars = (o) => Object.fromEntries(Object.entries(CHARS).filter(([k]) => o?.[k]).map(([k, v]) => [v, o[k]]));
 const creatures = {};
 const usedRanks = new Map(); // creature id -> ranks used
@@ -210,17 +209,16 @@ while (fresh.length) {
     const top = Math.max(...usedRanks.get(m.id));
     const known = (m.spells ?? []).map((sp, i) => [sp, Number((m.spellGrades?.[i] ?? "").split(";")[top - 1]?.split(",")[0]) || 1]);
     for (const [sp, g] of known) cap.set(sp, Math.max(cap.get(sp) ?? 0, g));
-    creatures[m.id] = { n: [m.name.fr, m.name.en], ...(m.useSummonSlot ? { slot: Math.max(1, m.summonCost) } : {}), ...(m.useBombSlot ? { bomb: 1 } : {}), ...(m.canTackle ? {} : { nt: 1 }), ...(m.canBePushed ? {} : { np: 1 }), ...(m.canSwitchPos ? {} : { ns: 1 }), s: known.map(([sp]) => sp), grades: m.grades };
+    creatures[m.id] = { n: [m.name.fr, m.name.en], ...(m.useSummonSlot ? { slot: Math.max(1, m.summonCost) } : {}), ...(m.useBombSlot ? { bomb: 1 } : {}), s: known.map(([sp]) => sp), grades: m.grades };
   }
   fresh = [...cap.keys()].filter((id) => !ranksOf.has(id));
   await loadSpells(fresh, true, cap);
 }
-// A creature: life in % of its summoner's, AP, MP, its own characteristics (b), what it takes from its summoner's, in % (p), and its % resistances (r: neutral, earth, fire, water, air).
-// nt, np, ns: it does not tackle, cannot be pushed, cannot swap places.
+// A creature: life in % of its summoner's, AP, MP, its own characteristics (b) and what it takes from its summoner's, in % (p).
 // A spell can ask for a rank the creature does not have: it comes at its last one.
 for (const [id, c] of Object.entries(creatures)) {
   const { grades, ...rest } = c;
-  creatures[id] = { ...rest, g: Object.fromEntries([...usedRanks.get(Number(id))].sort().map((r) => [r, grades.find((g) => g.grade === r) ?? grades.at(-1)]).map(([r, g]) => [r, { hp: g.bonusCharacteristics?.lifePoints ?? 0, ap: g.actionPoints, mp: Math.max(0, g.movementPoints), b: chars(g), p: chars(g.bonusCharacteristics), r: [g.reductionNeutral, g.reductionEarth, g.reductionFire, g.reductionWater, g.reductionAir] }])) };
+  creatures[id] = { ...rest, g: Object.fromEntries([...usedRanks.get(Number(id))].sort().map((r) => [r, grades.find((g) => g.grade === r) ?? grades.at(-1)]).map(([r, g]) => [r, { hp: g.bonusCharacteristics?.lifePoints ?? 0, ap: g.actionPoints, mp: Math.max(0, g.movementPoints), b: chars(g), p: chars(g.bonusCharacteristics) }])) };
 }
 // Sub-spells (traps, glyphs, chained spells), so that a spell whose damage hides there is never called "no damage".
 let todo = [...ranksOf.keys()];
@@ -252,8 +250,6 @@ for (const x of [...spells, ...creatureSpells]) {
   const su = summons(top.effects);
   const gv = gifts(top.effects);
   const tr = trap(top.effects, (i) => ranksOf.get(i));
-  const xt = extras(top.effects, x.n);
-  const gl = glyphs(top.effects, (i) => ranksOf.get(i), x.n);
   // Trailing zeros say nothing (bonus on the caster, at once, for every spell).
   const short = (b) => { const r = [...b]; while (r.length > 4 && !r.at(-1)) r.pop(); return r; };
   const shown = s !== "x" && s !== "u";
@@ -263,7 +259,7 @@ for (const x of [...spells, ...creatureSpells]) {
     ...(top.rangeCanBeBoosted ? { rb: 1 } : {}), ...(top.needFreeCell ? { fc: 1 } : {}),
     ...(top.maxCastPerTarget > 0 ? { pg: top.maxCastPerTarget } : {}), ...(top.maxStack > 0 ? { ms: top.maxStack } : {}), ...(top.initialCooldown > 0 ? { ic: top.initialCooldown } : {}),
     // [rank, AP, hits (or the random alternatives when s = "r"), the same on a critical hit, bonuses on the caster]
-    ...(mv.moves.length ? { mv: mv.moves } : {}), ...(mv.other ? { mx: 1 } : {}), ...(tr ? { tr } : {}), ...(xt.length ? { xt } : {}), ...(gl.length ? { gl } : {}),
+    ...(mv.moves.length ? { mv: mv.moves } : {}), ...(mv.other ? { mx: 1 } : {}), ...(tr ? { tr } : {}),
     // su: [creatures, what takes their place later, turns they stay, how many at once, 1 = one more AP for each already there]
     ...(su ? { su: [su.rows, su.then, stays(text), atOnce(text) || (su.rows.length === 1 && su.rows[0][2] === 1 ? 1 : 0), /augmente de 1 pour chaque/.test(text) ? 1 : 0] } : {}),
     ...(gv.length ? { gv } : {}), ...(creature && dies(top.effects) ? { die: 1 } : {}), ...(clears(top.effects) ? { clr: 1 } : {}), ...(creature && needs(top) ? { st: needs(top) } : {}),

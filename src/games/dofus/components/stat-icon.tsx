@@ -88,8 +88,6 @@ const LOOK: Record<string, Look> = {
   mpDodge: ["shield", "boot", MP],
   apLoss: ["loss", "star", AP],
   mpLoss: ["loss", "boot", MP],
-  shield: ["shield", "up", "#2fb0b0"],
-  poison: ["loss", "heart", "#7a9a2e"],
 };
 for (const [el, name] of [["neutral", "Neutral"], ["earth", "Earth"], ["fire", "Fire"], ["water", "Water"], ["air", "Air"]] as const) {
   LOOK[`dmg${name}`] = ["burst", EL_GLYPH[el], EL_COLOR[el]];

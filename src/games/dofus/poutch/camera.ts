@@ -34,16 +34,6 @@ export function closeView(free: Size, box: Box, who: Point, other: Point): View 
 
 export const worldAt = (v: View, p: Point): Point => ({ x: v.x + p.x / v.k, y: v.y + p.y / v.k });
 
-/** Where to write a label meant for `p` so that it stays whole on the screen. `w`, `up`, `down`: its size in pixels, around that point. */
-export function keepIn(v: View, free: Size, p: Point, label: { w: number; up: number; down: number }, gap = 8): Point {
-  const hold = (n: number, lo: number, hi: number) => (lo > hi ? (lo + hi) / 2 : Math.min(hi, Math.max(lo, n)));
-  const side = free.w / 2 - gap - label.w / 2;
-  return {
-    x: v.x + hold((p.x - v.x) * v.k, -side, side) / v.k,
-    y: v.y + hold((p.y - v.y) * v.k, -free.h / 2 + gap + label.up, free.h / 2 - gap - label.down) / v.k,
-  };
-}
-
 /** Zooms around a point of the screen, which keeps showing the same place unless the edge is reached. */
 export function zoomAt(v: View, free: Size, box: Box, by: number, p: Point): View {
   const k = Math.min(MAX_ZOOM, Math.max(wholeK(free, box), v.k * by));

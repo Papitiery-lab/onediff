@@ -2,7 +2,7 @@ import type { BuffStat } from "../spell-damage";
 import type { Attacker, Element, PerElement } from "./damage";
 
 /** A bonus in play. `who`: who has it, 0 for the player, else the number of a summon. `wait`: turns before it starts. `of`: the only spell it is for. `n`: its rank among the spell's bonuses. */
-export type Active = { who: number; stat: BuffStat; value: number; turns: number; wait: number; spell: number; of?: number; n: number; once?: boolean; /** A poison or a heal of the end of the turn, not of its start. */ end?: true };
+export type Active = { who: number; stat: BuffStat; value: number; turns: number; wait: number; spell: number; of?: number; n: number; once?: boolean };
 
 const CHAR_STAT: Partial<Record<BuffStat, Element[]>> = { str: ["neutral", "earth"], int: ["fire"], cha: ["water"], agi: ["air"] };
 export const per = (f: (e: Element) => number): PerElement => ({ neutral: f("neutral"), earth: f("earth"), fire: f("fire"), water: f("water"), air: f("air") });

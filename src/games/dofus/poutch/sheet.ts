@@ -4,16 +4,8 @@ import type { Attacker, PerElement } from "./damage";
 
 /** What protects a character: % and flat resistances by element, then against pushes, critical hits, and hits from beside or from afar. */
 export type Resists = { pct: PerElement; flat: PerElement; push: number; crit: number; melee: number; ranged: number };
-/** Wisdom, and the lines of the gear that heal, hold back, get away, dodge or take AP and MP. Agility and wisdom come on top (`aidOf`). */
-export type Aid = { wis: number; heal: number; lock: number; flee: number; apDodge: number; mpDodge: number; apLoss: number; mpLoss: number };
-export const NO_AID: Aid = { wis: 0, heal: 0, lock: 0, flee: 0, apDodge: 0, mpDodge: 0, apLoss: 0, mpLoss: 0 };
-/** One point of lock and flee every 10 of agility; of dodge and removal every 10 of wisdom (raceko.wifeo.com/formules-en-combat-de-dofus.php). */
-export function aidOf(a: Aid, agi: number): Aid {
-  const [move, mind] = [Math.floor(agi / 10), Math.floor(a.wis / 10)];
-  return { ...a, lock: a.lock + move, flee: a.flee + move, apDodge: a.apDodge + mind, mpDodge: a.mpDodge + mind, apLoss: a.apLoss + mind, mpLoss: a.mpLoss + mind };
-}
 /** What a build is worth in a fight. */
-export type Sheet = { atk: Attacker; ap: number; mp: number; range: number; crit: number; life: number; summons: number; init: number; res: Resists; aid: Aid };
+export type Sheet = { atk: Attacker; ap: number; mp: number; range: number; crit: number; life: number; summons: number; init: number; res: Resists };
 
 /** Item lines "Trap power" and "Trap damage", by effect id. */
 const TRAP_POWER = 106;
@@ -33,7 +25,6 @@ export function sheetOf(b: Pick<Build, "level" | "roll" | "slots" | "points" | "
       flat: { neutral: s.flatResNeutral, earth: s.flatResEarth, fire: s.flatResFire, water: s.flatResWater, air: s.flatResAir },
       push: s.pushRes, crit: s.critRes, melee: s.meleeRes, ranged: s.rangedRes,
     },
-    aid: { wis: s.wis, heal: s.heal, lock: s.lock, flee: s.flee, apDodge: s.apDodge, mpDodge: s.mpDodge, apLoss: s.apLoss, mpLoss: s.mpLoss },
     atk: {
       chars: { neutral: s.str, earth: s.str, fire: s.int, water: s.cha, air: s.agi }, power: s.power, damage: s.dmg,
       elementDamage: { neutral: s.dmgNeutral, earth: s.dmgEarth, fire: s.dmgFire, water: s.dmgWater, air: s.dmgAir },

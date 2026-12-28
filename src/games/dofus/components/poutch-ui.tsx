@@ -10,7 +10,7 @@ import { toast } from "@/components/common/toaster";
 import { className as classLabel } from "../catalog-lite";
 import { buildName } from "../gallery";
 import type { Build } from "../model";
-import { elementOf, pushHit, spellHit, trapHits, type Element, type Range3, type Target } from "../poutch/damage";
+import { elementOf, pushHit, spellHit, trapHits, type Attacker, type Element, type Range3, type Target } from "../poutch/damage";
 import { at, dist, FIELD, inZone, key, reach, same, TRAINING, walk, zoneKnown, type Cell, type Reach } from "../poutch/grid";
 import { ARENAS } from "../poutch/arenas";
 import { bonusOf, boosted, nextTurn, per, total, type Active } from "../poutch/bonus";
@@ -25,7 +25,6 @@ import { range as span, type Hit, type TrapKind, type Zone } from "../spell-dama
 import { newId } from "./my-data";
 import { PASTED, pastedBuild } from "../pasted";
 import { GearPicker, type Pasted } from "./gear-picker";
-import { TrapDetail, trapColor, trapEl } from "./spell-effects";
 import { EffectList, EL_COLOR, EL_STAT, StatIcon, StatText } from "./stat-icon";
 import { ArenaPicker } from "./arena-picker";
 import { FullPage, FullScreenButton, GLASS, ICON_BUTTON, Panel, useHeight } from "./full-screen";
@@ -63,6 +62,9 @@ const START_ME = at(2, 10);
 // Four cells away in a straight line, to the right: neither hides the other.
 const START_DUMMY: Cell = { x: START_ME.x + 4, y: START_ME.y };
 
+/** The colour of a trap: its element, grey when it deals nothing. */
+const trapEl = (k: TrapKind, a: Attacker): Element | null => { const h = k.effects.find((e) => e.do === "hit"); return h?.do === "hit" ? elementOf(h.hit.el, a.chars) : null; };
+const trapColor = (k: TrapKind, a: Attacker) => { const el = trapEl(k, a); return el ? EL_COLOR[el] : "#8b8794"; };
 
 /** Several of the same that go away together make one line. */
 const goneLines = (l: { name: string; img: string; into: string | null }[], from: number, turn: number): Gone[] => {
@@ -895,7 +897,20 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
               {spell.trap && (
                 <>
                   {trapPreview && <p className="rounded-lg bg-muted/60 p-2 text-xs text-muted-foreground">{t("poutchTrapCentre")}<b className="block text-lg leading-tight tabular-nums text-foreground">{fmt(trapPreview)}</b></p>}
-                  <TrapDetail trap={spell.trap} atk={atk} cells={FIELD.filter((c) => covers({ at: START_ME, kind: spell.trap! }, c)).length} />
+                  <ul className="space-y-0.5 text-sm">
+                    {spell.trap.effects.map((e, i) => (
+                      <li key={i} className="flex items-start gap-1.5">
+                        {e.do === "move" ? <Move className="mt-0.5 size-4 shrink-0 text-info-text" aria-hidden /> : <StatIcon k={e.do === "hit" ? EL_STAT[elementOf(e.hit.el, atk.chars)] : e.do === "mp" ? "mp" : "dmg"} className="mt-0.5" />}
+                        <span>
+                          {e.do === "hit" ? t("poutchBase", { el: t(`poutchEl_${elementOf(e.hit.el, atk.chars)}`), n: span(e.hit) }) : e.do === "move" ? t(`poutchMove_${e.move.kind}`, { n: e.move.cells }) : e.do === "mp" ? t("poutchTrapMp", { n: e.n }) : buffText({ stat: "taken", value: e.n })}
+                          {e.do === "hit" && e.life ? `, ${t(`poutchTrapLife_${e.life}`)}` : ""}
+                          {e.do === "hit" && String.fromCharCode(e.hit.shape) !== "P" ? `, ${t(String.fromCharCode(e.hit.shape) === "O" ? "poutchTrapAt" : "poutchTrapWithin", { n: e.hit.p1 })}` : ""}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="text-xs text-muted-foreground">{t("poutchTrapNote", { n: FIELD.filter((c) => covers({ at: START_ME, kind: spell.trap! }, c)).length })}</p>
+                  {spell.trap.other && <p className="text-xs text-muted-foreground">{t("poutchTrapOther")}</p>}
                 </>
               )}
               {spell.summon && (() => {

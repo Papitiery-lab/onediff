@@ -1,25 +1,24 @@
 import creaturesData from "../data/creatures.json";
 import type { Birth, Summoning } from "../spell-damage";
 import type { Active } from "./bonus";
-import type { Attacker, PerElement } from "./damage";
+import type { Attacker } from "./damage";
 import { inZone, key, TRAINING, type Cell } from "./grid";
 import type { Body } from "./moves";
-import { NO_AID, type Aid } from "./sheet";
 
 /**
  * Summons on the Poutch: what they are worth, from the game data (DofusDB). A creature has its own characteristics and takes a share of its summoner's.
  * PROVISIONAL, to check in the game: the shares are taken once, when it is summoned, with the bonuses its summoner has at that moment.
  */
-type Share = Partial<Record<"str" | "int" | "cha" | "agi" | "power" | "dmg" | "dmgNeutral" | "dmgEarth" | "dmgFire" | "dmgWater" | "dmgAir" | "critDmg" | "crit" | "pushDmg" | "range" | keyof Aid, number>>;
-type Rank = { hp: number; ap: number; mp: number; b: Share; p: Share; /** Its % resistances: neutral, earth, fire, water, air. */ r?: [number, number, number, number, number] };
-type Raw = { n: [string, string]; slot?: number; bomb?: 1; nt?: 1; np?: 1; ns?: 1; max?: number; s: number[]; g: Record<string, Rank> };
+type Share = Partial<Record<"str" | "int" | "cha" | "agi" | "power" | "dmg" | "dmgNeutral" | "dmgEarth" | "dmgFire" | "dmgWater" | "dmgAir" | "critDmg" | "crit" | "pushDmg" | "range", number>>;
+type Rank = { hp: number; ap: number; mp: number; b: Share; p: Share };
+type Raw = { n: [string, string]; slot?: number; bomb?: 1; max?: number; s: number[]; g: Record<string, Rank> };
 const DATA = creaturesData as unknown as Record<string, Raw>;
 
 /** `slot`: how many of the player's summons it counts for. `max`: how many can stand at once. `double`: a copy of the caster. */
-export type Creature = { id: number; rank: number; name: [string, string]; slot: number; bomb: boolean; max: number | null; spells: number[]; double: boolean; /** It holds nobody back, cannot be pushed, cannot swap places. */ loose?: true; rooted?: true; still?: true } & Rank;
+export type Creature = { id: number; rank: number; name: [string, string]; slot: number; bomb: boolean; max: number | null; spells: number[]; double: boolean } & Rank;
 /** What the summoner brings: its sheet at the moment of the summoning. */
-export type Summoner = { atk: Attacker; life: number; mp: number; crit: number; range: number; aid?: Aid; res?: PerElement };
-export type Worth = { atk: Attacker; life: number; ap: number; mp: number; crit: number; range: number; aid: Aid; res: PerElement };
+export type Summoner = { atk: Attacker; life: number; mp: number; crit: number; range: number };
+export type Worth = { atk: Attacker; life: number; ap: number; mp: number; crit: number; range: number };
 
 export const TREE = 5894;
 export const MAX_BOMBS = 3;
@@ -28,21 +27,18 @@ export function creatureOf(id: number, rank: number): Creature | null {
   if (id === 0) return { id, rank, name: ["Double", "Double"], slot: 0, bomb: false, max: null, spells: [], double: true, hp: 100, ap: 0, mp: 0, b: {}, p: {} };
   const c = DATA[id];
   const g = c?.g[rank];
-  return g ? { id, rank, name: c.n, slot: c.slot ?? 0, bomb: !!c.bomb, max: c.max ?? null, spells: c.s, double: false, ...(c.nt ? { loose: true as const } : {}), ...(c.np ? { rooted: true as const } : {}), ...(c.ns ? { still: true as const } : {}), ...g } : null;
+  return g ? { id, rank, name: c.n, slot: c.slot ?? 0, bomb: !!c.bomb, max: c.max ?? null, spells: c.s, double: false, ...g } : null;
 }
 
 /** A creature's life, AP, MP and characteristics: its own, plus its share of the summoner's. A double has the summoner's, but does not attack. */
 export function worthOf(c: Creature, by: Summoner): Worth {
   const a = by.atk;
   const life = Math.floor((by.life * c.hp) / 100);
-  const aid = by.aid ?? NO_AID;
-  const [neutral, earth, fire, water, air] = c.r ?? [0, 0, 0, 0, 0];
-  if (c.double) return { atk: a, life, ap: 0, mp: by.mp, crit: by.crit, range: by.range, aid, res: by.res ?? { neutral, earth, fire, water, air } };
+  if (c.double) return { atk: a, life, ap: 0, mp: by.mp, crit: by.crit, range: by.range };
   const v = (k: keyof Share, of: number) => (c.b[k] ?? 0) + Math.floor((of * (c.p[k] ?? 0)) / 100);
   const str = v("str", a.chars.earth);
   return {
-    life, ap: c.ap, mp: c.mp, crit: v("crit", by.crit), range: v("range", by.range), res: { neutral, earth, fire, water, air },
-    aid: Object.fromEntries((Object.keys(NO_AID) as (keyof Aid)[]).map((k) => [k, v(k, aid[k])])) as Aid,
+    life, ap: c.ap, mp: c.mp, crit: v("crit", by.crit), range: v("range", by.range),
     atk: {
       chars: { neutral: str, earth: str, fire: v("int", a.chars.fire), water: v("cha", a.chars.water), air: v("agi", a.chars.air) },
       power: v("power", a.power), damage: v("dmg", a.damage),

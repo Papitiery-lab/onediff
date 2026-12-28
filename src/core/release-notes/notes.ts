@@ -20,22 +20,6 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 export const NOTES: ReleaseNote[] = [
   {
     date: "2026-12-28",
-    title: b("Dofus : pièges, soins et boucliers au Kolizéum", "Dofus: traps, heals and shields in the Kolizeum"),
-    summary: b("L'entraînement 1v1 joue maintenant presque tous les sorts du jeu, et l'ordinateur sait s'en servir.", "The 1v1 training now plays almost every spell of the game, and the computer knows how to use them."),
-    groups: [
-      {
-        title: b("Dofus", "Dofus"),
-        items: [
-          b("Pose tes pièges et tes glyphes : ils restent au sol et se déclenchent quand un combattant y passe. Ceux de ton adversaire restent cachés, comme en jeu.", "Lay your traps and glyphs: they stay on the ground and go off when a fighter steps there. Your opponent's traps stay hidden, as in the game."),
-          b("Soigne-toi, protège-toi d'un bouclier, empoisonne ton adversaire, retire-lui des PA et des PM : tout se voit au-dessus des têtes et dans le journal.", "Heal, shield yourself, poison your opponent, take AP and MP away: everything shows over the fighters and in the log."),
-          b("Le tacle compte : les cases jaunes te montrent ce que coûte un déplacement au contact d'un ennemi.", "Tackling counts: yellow cells show what it costs to walk away from an enemy beside you."),
-          b("Dégâts, soins et tacle restent provisoires tant que nous ne les avons pas vérifiés en jeu.", "Damage, heals and tackling stay provisional until we have checked them in the game."),
-        ],
-      },
-    ],
-  },
-  {
-    date: "2026-12-28",
     title: b("Dofus : entraîne-toi au Kolizéum 1v1", "Dofus: train for the Kolizeum in 1v1"),
     summary: b("Le Poutch a maintenant un adversaire : il bouge, se renforce, invoque et riposte.", "The Poutch now has an opponent: it moves, boosts itself, summons and hits back."),
     groups: [

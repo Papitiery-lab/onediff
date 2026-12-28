@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { BookOpen, ChevronsUp, LayoutGrid, Move, PawPrint, Shield, Swords, Target as TargetIcon, type LucideIcon } from "lucide-react";
+import { BookOpen, ChevronsUp, LayoutGrid, Move, PawPrint, Swords, Target as TargetIcon, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { familiesOf, forSelf, isUsable, type Family, type SimSpell } from "../poutch/spells";
 import type { BuffStat } from "../spell-damage";
@@ -12,23 +12,22 @@ import { StatIcon } from "./stat-icon";
 export const MARK: Record<Family, { icon: LucideIcon; text: string; bg: string }> = {
   hit: { icon: Swords, text: "text-danger", bg: "bg-danger" },
   bonus: { icon: ChevronsUp, text: "text-success", bg: "bg-success" },
-  guard: { icon: Shield, text: "text-[#2fb0b0]", bg: "bg-[#2fb0b0]" },
   move: { icon: Move, text: "text-info-text", bg: "bg-info-text" },
   trap: { icon: TargetIcon, text: "text-mustard", bg: "bg-mustard" },
   summon: { icon: PawPrint, text: "text-[#a86fd0]", bg: "bg-[#a86fd0]" },
 };
 export type Tab = Family | "all" | "common";
 
-/** The kinds of spells to show. `ground`: the traps come with the glyphs. */
-export function FamilyTabs({ tabs, value, onChange, ground, className }: { tabs: readonly Tab[]; value: Tab; onChange: (f: Tab) => void; ground?: boolean; className?: string }) {
+/** The kinds of spells to show. */
+export function FamilyTabs({ tabs, value, onChange, className }: { tabs: readonly Tab[]; value: Tab; onChange: (f: Tab) => void; className?: string }) {
   const t = useTranslations("Dofus");
   return (
-    <div className={cn("flex gap-1 overflow-x-auto [scrollbar-width:none]", className)} role="group" aria-label={t("poutchFamily")}>
+    <div className={cn("flex gap-1", className)} role="group" aria-label={t("poutchFamily")}>
       {tabs.map((f) => {
         const mark = f === "all" ? { icon: LayoutGrid, text: "" } : f === "common" ? { icon: BookOpen, text: "" } : MARK[f];
         return (
-          <button key={f} type="button" aria-pressed={value === f} onClick={() => onChange(f)} className={cn("flex min-h-11 flex-auto flex-col items-center justify-center gap-0.5 rounded-lg border px-0 text-[10px] leading-none min-[390px]:text-[11px] sm:min-h-9 lg:flex-none sm:flex-row sm:gap-1.5 sm:px-1.5 sm:text-sm lg:gap-1 lg:px-1.5 lg:text-[13px]", value === f ? "border-info bg-info/20 font-semibold" : "border-border hover:border-info/60")}>
-            <mark.icon className={cn("size-4 shrink-0", mark.text)} aria-hidden />{ground && f === "trap" ? t("koliFamilyGround") : t(`poutchFamily_${f}`)}
+          <button key={f} type="button" aria-pressed={value === f} onClick={() => onChange(f)} className={cn("flex min-h-11 flex-auto flex-col items-center justify-center gap-0.5 rounded-lg border px-0 text-[10px] leading-none min-[390px]:text-[11px] sm:min-h-9 lg:flex-none sm:flex-row sm:gap-1.5 sm:px-1.5 sm:text-sm lg:px-2", value === f ? "border-info bg-info/20 font-semibold" : "border-border hover:border-info/60")}>
+            <mark.icon className={cn("size-4 shrink-0", mark.text)} aria-hidden />{t(`poutchFamily_${f}`)}
           </button>
         );
       })}
@@ -55,15 +54,15 @@ export function WeaponButton({ weapon, on, off, onPick }: { weapon: SimSpell | n
   );
 }
 
-/** The spells to choose from. `off`: it cannot be cast now, whatever the target. `can`, `families`: what this mode plays. */
-export function SpellList({ spells, sel, onPick, off, costOf, can = isUsable, families = familiesOf }: { spells: SimSpell[]; sel: number | null; onPick: (s: SimSpell) => void; off: (s: SimSpell) => boolean; costOf: (s: SimSpell) => number; can?: (s: SimSpell) => boolean; families?: (s: SimSpell) => Family[] }) {
+/** The spells to choose from. `off`: it cannot be cast now, whatever the target. */
+export function SpellList({ spells, sel, onPick, off, costOf }: { spells: SimSpell[]; sel: number | null; onPick: (s: SimSpell) => void; off: (s: SimSpell) => boolean; costOf: (s: SimSpell) => number }) {
   const t = useTranslations("Dofus");
   const lang = useLocale();
   const en = lang === "en" ? 1 : 0;
   return (
     <ul className="fight-spells grid min-w-0 flex-1 auto-cols-[64px] grid-flow-col grid-cols-none snap-x gap-x-1 gap-y-0.5 overflow-x-auto [scrollbar-color:rgb(255_255_255/.35)_transparent] [scrollbar-width:thin] lg:pb-1 overscroll-x-contain">
       {spells.map((s) => {
-        const dim = !can(s) || off(s);
+        const dim = !isUsable(s) || off(s);
         const on = sel === s.id;
         return (
           <li key={s.id} className="snap-start">
@@ -73,7 +72,7 @@ export function SpellList({ spells, sel, onPick, off, costOf, can = isUsable, fa
                 <img src={s.img} alt="" width={48} height={48} loading="lazy" className={cn("size-full object-cover", dim && "opacity-40 grayscale")} />
                 <span className="absolute right-0 bottom-0 rounded-tl-md bg-background/90 px-1 text-[11px] leading-4 font-bold tabular-nums">{costOf(s)}</span>
                 <span className="absolute top-0 left-0 flex overflow-hidden rounded-br-md text-background" aria-hidden>
-                  {families(s).filter((f) => f !== "hit").map((f) => { const { icon: Icon, bg } = MARK[f]; return <span key={f} className={cn("grid size-4 place-items-center", bg)}><Icon className="size-3" /></span>; })}
+                  {familiesOf(s).filter((f) => f !== "hit").map((f) => { const { icon: Icon, bg } = MARK[f]; return <span key={f} className={cn("grid size-4 place-items-center", bg)}><Icon className="size-3" /></span>; })}
                 </span>
               </span>
               <span lang={lang} className={cn("mt-0.5 line-clamp-2 h-6 text-[11px] leading-3 break-words hyphens-auto", on ? "font-semibold" : dim ? "text-muted-foreground" : "")}>{s.name[en]}</span>
@@ -100,19 +99,16 @@ export function WhoButton({ img, name, ap, mp, on, life, onPick }: { img?: strin
   );
 }
 
-const PERCENT = new Set<BuffStat>(["crit", "finalDmg", "meleeDmg", "rangedDmg", "spellDmg", "taken", "res", "meleeRes", "rangedRes"]);
+const PERCENT = new Set<BuffStat>(["crit", "finalDmg", "meleeDmg", "rangedDmg", "spellDmg", "taken"]);
 /** Bonuses that have no line in the character sheet borrow the closest icon. */
-export const BONUS_ICON: Partial<Record<BuffStat, string>> = { base: "dmg", reach: "range", taken: "dmg", regen: "heal", free: "flee", res: "surv" };
-/** Does it hold back the one who has it? */
-export const isBad = (b: { stat: BuffStat; value: number }) => (b.stat === "taken" || b.stat === "poison" ? b.value > 0 : b.value < 0);
+export const BONUS_ICON: Partial<Record<BuffStat, string>> = { base: "dmg", reach: "range", taken: "dmg" };
 /** One spell can lengthen the range of thirty: said once. */
 export const tidy = <T extends { stat: BuffStat; spell?: number }>(l: T[]) => l.filter((b, i) => b.stat !== "reach" || l.findIndex((o) => o.stat === "reach" && o.spell === b.spell) === i);
 /** How a bonus is written: what it gives, and for how long. */
 export function useBonusText() {
   const t = useTranslations("Dofus");
-  const lang = useLocale();
   return {
-    buffText: (b: { stat: BuffStat; value: number }) => (b.stat === "free" ? t("poutchBuff_free") : `${b.value < 0 || b.stat === "poison" ? "−" : "+"}${Math.abs(b.value).toLocaleString(lang)}${PERCENT.has(b.stat) ? " %" : ""} ${t(`poutchBuff_${b.stat}`)}`),
+    buffText: (b: { stat: BuffStat; value: number }) => `+${b.value}${PERCENT.has(b.stat) ? " %" : ""} ${t(`poutchBuff_${b.stat}`)}`,
     whenText: ({ turns, wait }: { turns: number; wait: number }) => (wait > 0 ? t("poutchIn", { n: wait }) : turns < 0 ? t("poutchWholeFight") : turns === 0 ? t("poutchThisTurn") : t("poutchTurns", { n: turns })),
   };
 }
