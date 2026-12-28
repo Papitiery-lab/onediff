@@ -24,7 +24,7 @@ async function Item({ params }: { params: Promise<{ id: string }> }) {
   const [x, origin] = await Promise.all([getItem(id, loc), getItemOrigin(id, loc)]);
   if (!x) return <EmptyState>{t("lootDown")}</EmptyState>;
   const color = QUALITY_COLOR[x.quality] ?? QUALITY_COLOR.COMMON;
-  const lines = [x.binding, [x.slot, x.kind].filter(Boolean).join(" · "), x.level != null && t("itemLevelN", { n: x.level }), x.requiredLevel && x.requiredLevel > 1 ? t("itemRequires", { n: x.requiredLevel }) : null].filter(Boolean);
+  const lines = [x.binding, [x.slot, x.kind].filter(Boolean).join(" · "), x.level != null && x.level > 1 && t("itemLevelN", { n: x.level }), x.requiredLevel && x.requiredLevel > 1 ? t("itemRequires", { n: x.requiredLevel }) : null].filter(Boolean);
   return (
     <article className="space-y-6">
       <header className="flex items-center gap-4">

@@ -12,6 +12,9 @@ type Bin = Record<string, unknown>;
 // Values used only by other modes (Arena, ARAM, URF, Swarm…): not shown.
 const OTHER_MODES = /cherry|strawberry|arena|aram|urf|brawl|swarm|tft|kiwi/i;
 
+// "MaxDamageNL" is the same value one rank further ("next level" in the tooltip): showing it would repeat the line above.
+const NEXT_LEVEL = /[a-z]NL$/;
+
 type Spell = {
   DataValues?: { name?: string; mName?: string; values?: number[]; mValues?: number[] }[];
   Cooldown?: { values?: number[] };
@@ -34,7 +37,7 @@ export function flattenBin(bin: Bin): SpellValues {
     for (const dv of spell.DataValues ?? []) {
       const name = dv.name ?? dv.mName;
       const values = dv.values ?? dv.mValues;
-      if (name && values && !OTHER_MODES.test(name)) out[`${key}|${name}`] = values.map(round);
+      if (name && values && !OTHER_MODES.test(name) && !NEXT_LEVEL.test(name)) out[`${key}|${name}`] = values.map(round);
     }
     if (spell.Cooldown?.values) out[`${key}|Cooldown`] = spell.Cooldown.values.map(round);
     if (spell.manaValues?.values) out[`${key}|Cost`] = spell.manaValues.values.map(round);
