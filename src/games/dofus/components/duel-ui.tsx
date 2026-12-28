@@ -89,6 +89,8 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved }: Seat & { cat: C
   const [fx, setFx] = useState<Fx | null>(null);
   const [log, setLog] = useState<Line[]>([]);
   const [open, setOpen] = useState<"journal" | "fighters" | "spell" | null>(null);
+  /** The fighter touched on the board, shown first in the panel. */
+  const [first, setFirst] = useState<number | null>(null);
   const [lobby, setLobby] = useState(false);
   /** The fighter under the mouse, and the side of the screen it is on. */
   const [sees, setSees] = useState<{ n: number; right: boolean } | null>(null);
@@ -309,7 +311,7 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved }: Seat & { cat: C
       return cast(me.id, spell, to);
     }
     const there = unitAt(d, c);
-    if (there) { if (there.seat === 0 && there.id !== who) lead(there.id); else setOpen("fighters"); return; }
+    if (there) { if (there.seat === 0 && there.id !== who) lead(there.id); else { setFirst(there.seat); setOpen("fighters"); } return; }
     // With a finger, a walk that costs more than its cells is shown first, and done at the second tap.
     const r = roadTo(c);
     if (touch && r && (r.ap || r.n > r.cells) && !(pinned && same(pinned, c))) return setPinned(c);
@@ -422,7 +424,7 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved }: Seat & { cat: C
 
       <header ref={topRef} className="fight-top pointer-events-none absolute inset-x-0 top-0 z-10 flex flex-wrap items-start gap-2 [&>*]:pointer-events-auto">
         <Link href="/dofus" aria-label={t("poutchLeave")} title={t("poutchLeave")} className={cn(ICON_BUTTON, "lg:flex lg:w-auto lg:items-center lg:gap-2 lg:px-4")}><X className="size-5" aria-hidden /><span className="text-sm font-bold max-lg:hidden">{t("poutchLeave")}</span></Link>
-        <button type="button" onClick={() => toggle("fighters")} aria-expanded={open === "fighters"} aria-label={`${t("koliFighters")} : ${d.players.map((p, i) => `${playerName(i)} ${num(Math.max(0, p.hp))} ${t("poutchHp")}`).join(", ")}, ${t("poutchRound", { n: d.turn })}`} className={cn(GLASS, "fight-life fight-duel flex h-11 min-w-0 items-center gap-2 px-2 hover:border-white/50 aria-expanded:border-info sm:gap-3 sm:px-3")}>
+        <button type="button" onClick={() => { setFirst(null); toggle("fighters"); }} aria-expanded={open === "fighters"} aria-label={`${t("koliFighters")} : ${d.players.map((p, i) => `${playerName(i)} ${num(Math.max(0, p.hp))} ${t("poutchHp")}`).join(", ")}, ${t("poutchRound", { n: d.turn })}`} className={cn(GLASS, "fight-life fight-duel flex h-11 min-w-0 items-center gap-2 px-2 hover:border-white/50 aria-expanded:border-info sm:gap-3 sm:px-3")}>
           {life(0)}
           <span className="shrink-0 text-center leading-none"><span className="block text-[11px] text-muted-foreground">{t("poutchTurnWord")}</span><b className="text-lg leading-none tabular-nums">{d.turn}</b></span>
           {life(1)}
@@ -487,7 +489,7 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved }: Seat & { cat: C
       {open && (
         <Panel key={open} title={TITLES[open]} close={t("close")} onClose={() => setOpen(null)}>
           {open === "journal" && <div className="flex max-h-[calc(86dvh-7.5rem)] flex-col">{journal}</div>}
-          {open === "fighters" && <>{d.players.map((_, i) => i).sort((a, b) => sideOf(a) - sideOf(b) || a - b).map(fighterCard)}<p className="rounded-lg bg-mustard/15 px-3 py-2 text-xs">{t("koliNotPlayed")}</p><p className="text-xs text-muted-foreground">{t("poutchProvisionalNote")}</p></>}
+          {open === "fighters" && <>{d.players.map((_, i) => i).sort((a, b) => Number(b === first) - Number(a === first) || sideOf(a) - sideOf(b) || a - b).map(fighterCard)}<p className="rounded-lg bg-mustard/15 px-3 py-2 text-xs">{t("koliNotPlayed")}</p><p className="text-xs text-muted-foreground">{t("poutchProvisionalNote")}</p></>}
           {open === "spell" && spell && me && (
             <>
               <SpellCard spell={spell} now={nowOf(spell)} cells={trapCells(spell)} />

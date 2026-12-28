@@ -204,13 +204,13 @@ export function PoutchBoard({ field, insets, me, dummy, walls, tint, onCell, onA
     if (hit) return hit.at;
     return cellAt(p.x - W / 2, p.y - TOP, W, (c) => !!tint(c) && tint(c) !== "blocked", field);
   };
-  const see = (e: PointerEvent) => {
-    if (!onSee) return;
+  /** The character drawn under the pointer, the closest to the front first. */
+  const bodyAt = (e: PointerEvent) => {
     const p = worldAt(view, point(e));
     const on = (c: Cell, tall: number) => { const q = px(c); return Math.abs(p.x - q.x) < 16 && p.y < q.y + 6 && p.y > q.y - tall; };
-    const under = [...(meOut ? [] : [{ n: 0, at: me, tall: 56 }]), ...(dummyOut ? [] : [{ n: -1, at: dummy, tall: 56 }]), ...allies.map((i) => ({ n: i.n, at: i.at, tall: i.hero ? 56 : 36 }))].sort((i, j) => px(j.at).y - px(i.at).y).find((i) => on(i.at, i.tall));
-    onSee(under?.n ?? null, point(e).x > 0);
+    return [...(meOut ? [] : [{ n: 0, at: me, tall: 56 }]), ...(dummyOut ? [] : [{ n: -1, at: dummy, tall: 56 }]), ...allies.map((i) => ({ n: i.n, at: i.at, tall: i.hero ? 56 : 36 }))].sort((i, j) => px(j.at).y - px(i.at).y).find((i) => on(i.at, i.tall));
   };
+  const see = (e: PointerEvent) => onSee?.(bodyAt(e)?.n ?? null, point(e).x > 0);
   const drop = (e: PointerEvent) => { fingers.current.delete(e.pointerId); if (!fingers.current.size) { grip.current = null; setMoving(false); } };
 
   const pieces: { c: Cell; kind: "wall" | "me" | "dummy" | "ally"; ally?: AllyMark }[] = [...[...walls].map((k) => ({ c: parse(k), kind: "wall" as const })), ...(meOut ? [] : [{ c: me, kind: "me" as const }]), ...(dummyOut ? [] : [{ c: dummy, kind: "dummy" as const }]), ...allies.map((a) => ({ c: a.at, kind: "ally" as const, ally: a }))];
@@ -252,7 +252,8 @@ export function PoutchBoard({ field, insets, me, dummy, walls, tint, onCell, onA
           onPointerCancel={(e) => { drop(e); onAim(null); }}
           onPointerUp={(e) => {
             const still = grip.current && !grip.current.dragged && e.button === 0;
-            const c = still ? cellOf(e) : null;
+            // A finger on a character with nothing to choose under it: that character is the one meant.
+            const c = still ? cellOf(e) ?? (onSee && e.pointerType !== "mouse" ? bodyAt(e)?.at : null) : null;
             drop(e);
             if (e.pointerType !== "mouse") onAim(null);
             if (c) onCell(c, e.pointerType !== "mouse");
