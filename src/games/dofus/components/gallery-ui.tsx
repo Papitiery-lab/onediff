@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Flag, Trash2 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+import { ShowMore } from "@/components/common/show-more";
 import { toast } from "@/components/common/toaster";
 import { className as classLabel, itemName } from "../catalog-lite";
 import { buildName, type GalleryBuild } from "../gallery";
@@ -91,12 +92,18 @@ export function GalleryUi() {
       {shown.length === 0 ? (
         <p className="rounded-xl border border-dashed border-border p-6 text-sm text-muted-foreground">{t("galleryEmpty")}</p>
       ) : (
-        <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-          {shown.map((b) => {
+        <ShowMore
+          // Another filter starts again from the first builds.
+          key={[who, level, cls, q, tags.join()].join("|")}
+          initial={9}
+          step={12}
+          kind="items"
+          className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3"
+          items={shown.map((b) => {
             const cls = cat.classBySlug.get(b.cls);
             const placed = SLOT_IDS.map((s) => (b.slots[s] != null ? cat.itemById.get(b.slots[s] as number) : undefined)).filter((x) => !!x);
             return (
-              <li key={b.id} className="space-y-3 rounded-xl border border-border bg-card p-4">
+              <article key={b.id} className="space-y-3 rounded-xl border border-border bg-card p-4">
                 <div className="flex items-start gap-3">
                   {cls && (
                     // eslint-disable-next-line @next/next/no-img-element
@@ -143,10 +150,10 @@ export function GalleryUi() {
                     </button>
                   ) : null}
                 </div>
-              </li>
+              </article>
             );
           })}
-        </ul>
+        />
       )}
     </div>
   );

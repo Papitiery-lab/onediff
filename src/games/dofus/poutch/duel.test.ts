@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Attacker } from "./damage";
 import { castIn, endTurn, foesOf, heroId, newDuel, refusalIn, unitOf, unitsOf, usable, walkIn, type Duel, type Hero } from "./duel";
-import { at, type Cell } from "./grid";
+import { at, key, type Cell } from "./grid";
 import { NO_AID, type Sheet } from "./sheet";
 import { spellsOf } from "./spells";
 
@@ -30,6 +30,17 @@ describe("a duel", () => {
     expect(deal(hero(IOP, { res: { pct: five(50), flat: five(0), push: 0, crit: 0, melee: 0, ranged: 0 } }))).toBeLessThanOrEqual(bare / 2 + 1);
     const d = castIn(fight(s, hero(IOP)), heroId(0), spell(s, "Absorption"), by(1), half).duel;
     expect(unitOf(d, heroId(0))!.ap).toBe(8);
+  });
+  it("hurts the caster too when an obstacle stops its way back, like in the game", () => {
+    // Coussinets, 28/12/2026: both fighters lost 84 with 37 pushback damage, two cells each.
+    const cat = hero(6, { atk: atk({ pushDamage: 37 }) });
+    const cast = (walls: Cell[]) => {
+      const d = newDuel({ heroes: [cat, hero(IOP)], cells: [A, by(2)], walls: new Set(walls.map(key)), first: 0 });
+      const r = castIn(d, heroId(0), spell(cat, "Coussinets"), by(2), half);
+      return { me: 3000 - unitOf(r.duel, heroId(0))!.hp, push: r.event.hurt[0].push };
+    };
+    expect(cast([by(-1), by(3)])).toEqual({ me: 84, push: 84 });
+    expect(cast([])).toEqual({ me: 0, push: 0 });
   });
   it("gives back half of the life stolen, never above the maximum", () => {
     const s = hero(SACRI);

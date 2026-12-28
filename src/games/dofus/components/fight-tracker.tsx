@@ -63,6 +63,12 @@ export function FightTracker({ classes }: { classes: ClassOption[] }) {
     toast(win ? t("fightWin") : t("fightLoss"));
   };
 
+  /** Deleted at once, with a way back: the fight returns to its place in the list. */
+  const drop = (f: Fight) => {
+    update((cur) => cur.filter((x) => x.id !== f.id));
+    toast(t("fightDeleted"), { label: t("undo"), run: () => update((cur) => [...cur.filter((x) => x.id !== f.id), f].sort((a, b) => b.at.localeCompare(a.at))) });
+  };
+
   const shown = filter === "all" ? fights : fights.filter((f) => f.mode === filter);
   const s = useMemo(() => fightStats(shown), [shown]);
   const Class = ({ slug }: { slug: string }) => {
@@ -262,7 +268,7 @@ export function FightTracker({ classes }: { classes: ClassOption[] }) {
                         {f.note ? ` · ${f.note}` : ""}
                       </p>
                     </div>
-                    <button type="button" aria-label={t("delete")} onClick={() => update((cur) => cur.filter((x) => x.id !== f.id))} className="grid size-8 place-items-center rounded-lg text-muted-foreground hover:bg-danger/10 hover:text-danger">
+                    <button type="button" aria-label={t("delete")} onClick={() => drop(f)} className="grid size-8 place-items-center rounded-lg text-muted-foreground hover:bg-danger/10 hover:text-danger">
                       <Trash2 className="size-4" aria-hidden />
                     </button>
                   </li>

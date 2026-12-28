@@ -1,13 +1,14 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { Trash2 } from "lucide-react";
+import { Check, Trash2 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { toast } from "@/components/common/toaster";
 import { CopyButton } from "@/components/common/copy-button";
 import { className as classLabel } from "../catalog-lite";
 import { computeBuild, decodeBuild, encodeBuild, type Build } from "../model";
+import { cleanText, type GalleryBuild } from "../gallery";
 import { newId, useBuilds } from "./my-data";
 import { useCatalog } from "./use-catalog";
 import { hasTags, modeOf, type ModeTag } from "../modes";
@@ -23,8 +24,16 @@ export function MyBuilds() {
   const cat = useCatalog();
   const [list, update, ready] = useBuilds();
   const [link, setLink] = useState("");
+  /** The player's own builds in the gallery. */
+  const [online, setOnline] = useState<{ id: string; name: string; cls: string }[]>([]);
+  useEffect(() => {
+    let live = true;
+    void fetch("/api/dofus/galerie", { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).then((d: { builds: GalleryBuild[] } | null) => { if (live && d) setOnline(d.builds.filter((x) => x.mine)); }).catch(() => {});
+    return () => { live = false; };
+  }, []);
   const [tags, setTags] = useState<ModeTag[]>([]);
-  const cards = useMemo(() => (cat ? list.map((b) => ({ b, c: computeBuild(b, cat.itemById, cat.setById, cat.classBySlug.get(b.cls)) })) : []), [cat, list]);
+  // The figures of the gear alone, as in the gallery: what a passive adds in a fight shows in La Forge.
+  const cards = useMemo(() => (cat ? list.map((b) => ({ b, c: computeBuild({ ...b, passives: undefined }, cat.itemById, cat.setById, cat.classBySlug.get(b.cls)) })) : []), [cat, list]);
   const shown = cards.filter(({ b, c }) => hasTags(modeOf(b.mode, c.stats), tags));
   const origin = () => `${window.location.origin}${lang === "en" ? "/en" : ""}`;
 
@@ -42,8 +51,24 @@ export function MyBuilds() {
   };
   const publish = async (b: Build) => {
     const r = await fetch("/api/dofus/galerie", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ build: { ...b, name: b.name || t("untitled") } }) }).catch(() => null);
-    if (r?.ok) toast(t("published"));
+    if (r?.ok) {
+      const { id } = (await r.json().catch(() => ({}))) as { id?: string };
+      if (id) setOnline((l) => [...l, { id, name: b.name || t("untitled"), cls: b.cls }]);
+      toast(t("published"));
+    }
     else toast(r?.status === 422 ? t("publishNotWearable") : r?.status === 409 ? t("publishLimit") : t("publishError"));
+  };
+  const withdraw = async (id: string) => {
+    const r = await fetch(`/api/dofus/galerie?id=${encodeURIComponent(id)}`, { method: "DELETE" }).catch(() => null);
+    if (!r?.ok) return toast(t("withdrawError"));
+    setOnline((l) => l.filter((x) => x.id !== id));
+    toast(t("galleryWithdrawn"));
+  };
+  /** Its public copy: the gallery keeps no link to the build it came from, so the name and the class tell. */
+  const publicOf = (b: Build) => online.find((x) => x.cls === b.cls && x.name === cleanText(b.name || t("untitled"), 40));
+  const drop = (b: Build, at: number) => {
+    update((cur) => cur.filter((x) => x.id !== b.id));
+    toast(t("buildDeleted"), { label: t("undo"), run: () => update((cur) => { const l = cur.filter((x) => x.id !== b.id); return [...l.slice(0, at), b, ...l.slice(at)].slice(0, 60); }) });
   };
   const copy = (b: Build) => update((cur) => [{ ...b, craft: undefined, id: newId(), at: new Date().toISOString(), name: `${b.name} (${t("copySuffix")})`, source: "copy" as const }, ...cur].slice(0, 60));
 
@@ -81,6 +106,7 @@ export function MyBuilds() {
           <ul className="grid gap-3 sm:grid-cols-2">
             {shown.map(({ b, c }) => {
               const cls = cat.classBySlug.get(b.cls);
+              const pub = publicOf(b);
               return (
                 <li key={b.id} className="space-y-3 rounded-xl border border-border bg-card p-4">
                   <div className="flex items-center gap-3">
@@ -94,6 +120,7 @@ export function MyBuilds() {
                         {cls ? classLabel(cls, lang) : t("anyClass")} · {t("lvl", { n: b.level })} · {t("itemsCount", { n: Object.keys(b.slots).length })}
                       </p>
                     </div>
+                    {pub && <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-success/15 px-2.5 py-1 text-xs font-semibold text-success"><Check className="size-3.5" aria-hidden />{t("publishedBadge")}</span>}
                   </div>
                   <ModeBadges mode={b.mode} stats={c.stats} />
                   <BuildStats stats={c.stats} names={(k) => t(`stat.${k}` as "stat.ap")} />
@@ -108,10 +135,10 @@ export function MyBuilds() {
                     <button type="button" onClick={() => copy(b)} className="h-9 rounded-lg border border-border px-3 text-sm hover:bg-muted">
                       {t("duplicate")}
                     </button>
-                    <button type="button" onClick={() => void publish(b)} title={t("publishTitle")} className="h-9 rounded-lg border border-border px-3 text-sm hover:bg-muted">
-                      {t("publish")}
+                    <button type="button" onClick={() => void (pub ? withdraw(pub.id) : publish(b))} title={t(pub ? "galleryWithdraw" : "publishTitle")} className="h-9 rounded-lg border border-border px-3 text-sm hover:bg-muted">
+                      {t(pub ? "galleryWithdraw" : "publish")}
                     </button>
-                    <button type="button" aria-label={t("delete")} onClick={() => update((cur) => cur.filter((x) => x.id !== b.id))} className="ml-auto grid size-9 place-items-center rounded-lg text-muted-foreground hover:bg-danger/10 hover:text-danger">
+                    <button type="button" aria-label={t("delete")} onClick={() => drop(b, list.findIndex((x) => x.id === b.id))} className="ml-auto grid size-9 place-items-center rounded-lg text-muted-foreground hover:bg-danger/10 hover:text-danger">
                       <Trash2 className="size-4" aria-hidden />
                     </button>
                   </div>

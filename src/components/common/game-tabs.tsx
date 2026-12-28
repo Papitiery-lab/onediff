@@ -2,7 +2,7 @@
 
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { Fragment, Suspense, useEffect, useRef, useState } from "react";
-import { BookOpen, ChartColumn, Ellipsis, GraduationCap, House, ScrollText, Trophy, UserRound, Wrench, type LucideIcon } from "lucide-react";
+import { BookOpen, ChartColumn, Ellipsis, GraduationCap, House, ScrollText, Swords, Trophy, UserRound, Wrench, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useTranslations } from "next-intl";
 import { ScrollRow } from "./scroll-row";
@@ -37,6 +37,8 @@ export type GameLink = {
 };
 
 export type GameTab = {
+  /** The label of the AoE IV tab whose place this one takes, when its own label differs (see completeNav). */
+  as?: string;
   /** Day this tab went live (YYYY-MM-DD): a "New" tag for two weeks. */
   since?: string;
   label: string;
@@ -75,6 +77,7 @@ const ICONS: Record<string, LucideIcon> = {
   guides: BookOpen,
   builds: ScrollText,
   tools: Wrench,
+  train: Swords,
   competition: Trophy,
   esport: Trophy,
 };

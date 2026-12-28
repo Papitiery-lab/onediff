@@ -224,7 +224,12 @@ export function play(moves: Move[], start: Places, aim: Cell): Moved {
       case "advance":
       case "recoil": {
         const dir = first !== undefined && (m.kind === "advance" ? heading(s.me.at, b.body(first).at) : heading(b.body(first).at, s.me.at));
-        if (dir) b.go("me", slide(s.me.at, dir, m.cells, (c) => wall(c) || b.taken(c, "me"), b.trapped, m.kind === "advance" ? b.body(first).at : undefined).at);
+        if (dir) {
+          const r = slide(s.me.at, dir, m.cells, (c) => wall(c) || b.taken(c, "me"), b.trapped, m.kind === "advance" ? b.body(first).at : undefined);
+          b.go("me", r.at);
+          // Stopped on its way back, the caster takes the push too (read in the game's fight log, 28/12/2026).
+          if (m.kind === "recoil" && r.left) crashes.push({ who: "me", cells: r.left });
+        }
         break;
       }
       case "jump": {
