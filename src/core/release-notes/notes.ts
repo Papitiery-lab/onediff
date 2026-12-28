@@ -20,6 +20,20 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 export const NOTES: ReleaseNote[] = [
   {
     date: "2026-12-28",
+    title: b("WoW : Quelle classe jouer ?", "WoW: Which class should I play?"),
+    summary: b("20 questions pour trouver ta spé, avec un plan B d'une autre classe.", "20 questions to find your spec, with a plan B from another class."),
+    groups: [
+      {
+        title: b("World of Warcraft", "World of Warcraft"),
+        items: [
+          b("Un test de 20 questions te dit quelle spé te va en Mythique+ ou en PvP, pourquoi, et quelle alternative essayer dans une autre classe.", "A 20-question test tells you which spec suits you in Mythic+ or PvP, why, and which alternative to try in another class."),
+          b("Les notes viennent de 5 tier lists datées et versionnées (étiquette « avis ») et de nos estimations (étiquette « estimé »). Tu peux comparer des spés et régler ce qui compte pour toi.", "Scores come from 5 dated, versioned tier lists (“opinion” label) and our estimates (“estimate” label). You can compare specs and tune what matters to you."),
+        ],
+      },
+    ],
+  },
+  {
+    date: "2026-12-28",
     title: b("Dofus : entraîne-toi au Kolizéum 1v1", "Dofus: train for the Kolizeum in 1v1"),
     summary: b("Le Poutch a maintenant un adversaire : il bouge, se renforce, invoque et riposte.", "The Poutch now has an opponent: it moves, boosts itself, summons and hits back."),
     groups: [
