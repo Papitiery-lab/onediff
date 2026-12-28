@@ -3,7 +3,7 @@ import itemsJson from "./data/items.json";
 import classesJson from "./data/classes.json";
 import passivesJson from "./data/passives.json";
 import setsJson from "./data/sets.json";
-import { browse, DEFAULT_OPTIONS, freshDraft, goal, place, planOf, preset, PRESETS, raise, readDraft, remove, toggleKeep, weighed, wear, withClass, withElement, type Draft } from "./forge";
+import { browse, changeClass, DEFAULT_OPTIONS, freshDraft, goal, inFight, mostOf, place, planOf, preset, PRESETS, raise, readDraft, remove, tally, toggleKeep, weighed, wear, withClass, withElement, type Draft } from "./forge";
 import { computeBuild, newBuild, STAT_KEYS, type ClassInfo, type Item, type ItemSet } from "./model";
 import { PASSIVE_RULES, passivesFor } from "./passives";
 import { distributePoints, solveAll, type SolvedBuild } from "./solver";
@@ -138,5 +138,37 @@ describe("the steps", () => {
     const old = { ...freshDraft("a"), objectives: [goal("ap", 11), goal("mp", 6), raise("surv", 2), raise("int", 1)] };
     expect(readDraft(JSON.stringify(old), "b")!.objectives).toEqual([]);
     expect(readDraft(JSON.stringify(withClass(old, "iop")), "b")!.objectives).toHaveLength(4);
+  });
+});
+
+describe("what the screen says", () => {
+  it("counts only the goals with a number, never a stat to raise", () => {
+    const goals = [goal("ap", 11), goal("mp", 6), raise("surv", 2), raise("int", 1)];
+    expect(tally(goals, { ap: 11, mp: 5, vit: 4000, int: 900 })).toEqual({ n: 1, of: 2 });
+    expect(tally([raise("int", 1)], { int: 900 })).toEqual({ n: 0, of: 0 });
+  });
+  it("asks for no more AP and MP than gear can give, old drafts included", () => {
+    expect([mostOf("ap"), mostOf("mp"), mostOf("vit")]).toEqual([12, 6, undefined]);
+    const old = { ...freshDraft("a"), objectives: [goal("ap", 14), goal("mp", 7), goal("vit", 4000)] };
+    expect(readDraft(JSON.stringify(old), "b")!.objectives.map((o) => o.value)).toEqual([12, 6, 4000]);
+  });
+  it("tells what a Dofus adds in a fight from what the gear gives", () => {
+    const gear = { ap: 12, mp: 6, range: 3 };
+    expect(inFight({ ap: 13, mp: 6, range: 3 }, gear, "ap")).toEqual([12, 1]);
+    expect(inFight({ ap: 13, mp: 6, range: 3 }, gear, "mp")).toBeNull();
+    expect(inFight({ ap: 13, vit: 3000 }, gear, "vit")).toBeNull();
+  });
+  it("another class lets go of the old one's proposals, not of what the player keeps", () => {
+    const [hat, belt] = [of("hat"), of("belt")];
+    const base = withClass(freshDraft("a"), "iop");
+    const d: Draft = { ...base, build: { ...base.build, name: "Mon Iop", slots: { hat: hat.i, belt: belt.i }, exo: { belt: "ap" }, draco: { hat: "str>agi" } }, kept: ["hat"] };
+    const next = changeClass(d, "cra", "new");
+    expect(next.build).toMatchObject({ id: "new", name: "", cls: "cra", slots: { hat: hat.i }, exo: {}, draco: { hat: "str>agi" } });
+    expect(next).toMatchObject({ kept: ["hat"], objectives: d.objectives });
+    expect(changeClass(d, "iop", "new")).toBe(d);
+  });
+  it("the first class chosen keeps the draft as it is", () => {
+    const d = place(freshDraft("a"), of("hat"))!;
+    expect(changeClass({ ...d, build: { ...d.build, name: "Duel" } }, "iop", "new").build).toMatchObject({ id: "a", name: "Duel", cls: "iop" });
   });
 });
