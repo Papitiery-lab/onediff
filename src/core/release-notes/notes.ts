@@ -26,7 +26,7 @@ export const NOTES: ReleaseNote[] = [
       {
         title: b("Dofus", "Dofus"),
         items: [
-          b("Une page « E-sport » dans « Apprendre » : les prochains tournois du KTA avec leurs inscriptions, et les podiums des derniers.", "An \"Esports\" page under \"Learn\": the coming KTA tournaments with their registration dates, and the podiums of the last ones."),
+          b("Un onglet « Compétition » dans le menu : les prochains tournois du KTA avec leurs inscriptions, et les podiums des derniers.", "A \"Competition\" tab in the menu: the coming KTA tournaments with their registration dates, and the podiums of the last ones."),
           b("Les classes en tournoi : combien d'équipes jouent chaque classe, combien gagnent avec, et les trios les plus joués.", "Classes in tournament: how many teams play each class, how many win with it, and the most played trios."),
           b("Chaque tournoi a sa page : classement, joueurs, et les classes alignées dans chaque combat.", "Each tournament has its page: standings, players, and the classes fielded in every fight."),
           b("Données relayées avec l'accord du KTA. Merci à eux !", "Data shared with the KTA's consent. Thanks to them!"),

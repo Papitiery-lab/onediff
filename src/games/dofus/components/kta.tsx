@@ -82,8 +82,11 @@ export async function KtaMeta({ list, hint }: { list: KtaTournament[]; hint: str
             <ul className="space-y-2">
               {trios.map((x) => (
                 <li key={x.classes.join()} className="flex items-center justify-between gap-3 rounded-xl border border-border bg-card px-3 py-2 text-sm">
-                  <ClassIcons classes={x.classes} lang={lang} />
-                  <span className="text-right">
+                  <span className="min-w-0">
+                    <ClassIcons classes={x.classes} lang={lang} />
+                    <span className="block text-xs text-muted-foreground">{x.classes.map((s) => className(CATALOG.classBySlug.get(s)!, lang)).join(", ")}</span>
+                  </span>
+                  <span className="shrink-0 text-right">
                     <span className="font-bold tabular-nums">{t("ktaWinRate", { n: x.rate })}</span>
                     <span className="block text-xs text-muted-foreground">{t("ktaSeen", { n: x.picks })}</span>
                   </span>

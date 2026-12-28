@@ -1,6 +1,6 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
-import { CalendarDays, ExternalLink, Users } from "lucide-react";
+import { CalendarDays, Check, ExternalLink, Users } from "lucide-react";
 import { SectionTitle } from "@/components/common/section-title";
 import { ShowMore } from "@/components/common/show-more";
 import { Link } from "@/i18n/navigation";
@@ -13,7 +13,7 @@ import { dofusSeo } from "@/games/dofus/seo";
 type Props = PageProps<"/[locale]/dofus/esport/[tournament]">;
 /** The rounds of a final stage, as the source shortens them. */
 const ROUNDS = ["F", "SF", "QF", "RO16", "RO32", "D1", "D2"] as const;
-const find = (slug: string) => KTA.tournaments.find((x) => slug === `${x.id}-${x.slug}`);
+const find = (slug: string) => KTA.tournaments.find((x) => x.id === parseInt(slug, 10));
 
 export async function generateMetadata({ params }: Props) {
   const [{ tournament }, t] = await Promise.all([params, getTranslations("Dofus")]);
@@ -66,7 +66,11 @@ export default async function KtaTournamentPage({ params, searchParams }: Props)
                 {m.games.length > 1 && m.games.map((g, n) => (
                   <div key={n} className="flex items-center justify-between gap-2 border-t border-border/60 py-1">
                     <ClassIcons classes={g.a} lang={lang} className={g.w === 2 ? "opacity-45" : ""} />
-                    <span className="text-xs text-muted-foreground">{g.map}</span>
+                    <span className="flex items-center gap-1 text-xs text-muted-foreground">
+                      <Check className={cn("size-4 text-info-text", g.w !== 1 && "invisible")} aria-label={g.w === 1 ? t("ktaWon", { name: team.get(m.a)?.name ?? "" }) : undefined} aria-hidden={g.w !== 1} />
+                      {t("ktaMap", { map: g.map })}
+                      <Check className={cn("size-4 text-info-text", g.w !== 2 && "invisible")} aria-label={g.w === 2 ? t("ktaWon", { name: team.get(m.b)?.name ?? "" }) : undefined} aria-hidden={g.w !== 2} />
+                    </span>
                     <ClassIcons classes={g.b} lang={lang} className={g.w === 1 ? "opacity-45" : ""} />
                   </div>
                 ))}
@@ -86,6 +90,7 @@ export default async function KtaTournamentPage({ params, searchParams }: Props)
         </div>
       </header>
       {x.stages.length > 1 && <nav aria-label={t("ktaStages")} className="flex flex-wrap gap-2">{x.stages.map((s) => chip(`${base}?phase=${s.id}`, stageName(s.name), s === stage))}</nav>}
+      {stage && !stage.standings.length && <p className="text-sm text-muted-foreground">{t("ktaLegend")}</p>}
       {stage && !stage.standings.length && rounds.map((r) => (
         <section key={r} className="space-y-3">
           <SectionTitle>{roundName(r)}</SectionTitle>

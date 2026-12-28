@@ -15,7 +15,8 @@ export type KtaTournament = {
 export const KTA = data as unknown as { at: string; tournaments: KtaTournament[] };
 export const KTA_URL = "https://ktarena.com";
 export const ktaUrl = (t: Pick<KtaTournament, "id" | "slug">, lang: string) => `${KTA_URL}/${lang === "en" ? "en" : "fr"}/${t.id}-${t.slug}`;
-export const ktaHref = (t: Pick<KtaTournament, "id" | "slug">) => `/dofus/esport/${t.id}-${t.slug}`;
+/** Our address says the full name, year included: "263-dofus-cup-2026". The number alone finds the tournament. */
+export const ktaHref = (t: Pick<KtaTournament, "id" | "name">) => `/dofus/esport/${t.id}-${t.name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
 
 export const status = (t: Pick<KtaTournament, "from" | "to">, today: string): "next" | "live" | "over" => (today < t.from ? "next" : today > t.to ? "over" : "live");
 
