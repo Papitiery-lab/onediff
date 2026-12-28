@@ -116,15 +116,6 @@ export async function getChampions(lang: Lang = "fr"): Promise<ChampionSummary[]
     .sort((a, b) => a.name.localeCompare(b.name, lang));
 }
 
-/** What the "which champion" test needs from Riot: tags and the 0 to 10 marks Riot publishes, for every champion. */
-export async function getChampionMarks(): Promise<{ id: string; key: string; tags: string[]; info: RawChampion["info"] }[]> {
-  "use cache: remote";
-  cacheLife("days");
-  const version = await getVersion();
-  const j = await getJson<{ data: Record<string, RawChampion> }>(`${DDRAGON}/cdn/${version}/data/en_US/champion.json`);
-  return Object.values(j?.data ?? {}).map((c) => ({ id: c.id, key: c.key, tags: c.tags, info: c.info }));
-}
-
 // Ranks of a "12/11/10/9/8" value are kept as Riot writes them; "0" means none.
 const burn = (v: string) => (v && v !== "0" ? v : undefined);
 

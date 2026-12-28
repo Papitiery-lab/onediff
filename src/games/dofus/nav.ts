@@ -39,6 +39,5 @@ export const DOFUS_NAV: GameNav = {
         { href: "/dofus/quelle-classe", since: "2026-12-28", label: "dofusClassMatch", desc: "dofusClassMatchDesc" },
       ],
     },
-    { label: "competition", href: "/dofus/esport", icon: "competition", links: [{ href: "/dofus/esport", since: "2026-12-28", label: "tournaments", desc: "dofusEsportDesc" }] },
   ],
 };

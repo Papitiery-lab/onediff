@@ -100,7 +100,6 @@ export const WOW_FOREVER_NAV: GameNav = {
         { href: "/wow/forever/guides/or-metiers", label: "wowEconomy", desc: "wowEconomyDesc", since: "2026-12-26" },
         { href: "/wow/forever/conseils", label: "wowAdvice", desc: "wowAdviceDesc" },
         { href: "/wow/forever/patchs", label: "wowPatchs", desc: "wowPatchsDesc", since: "2026-12-27" },
-        { href: "/wow/forever/quelle-classe", label: "wowSpecMatch", desc: "wowSpecMatchDesc", since: "2026-12-28" },
       ],
     },
     {

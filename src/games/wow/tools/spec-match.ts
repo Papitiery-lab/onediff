@@ -4,32 +4,30 @@
  * other specs. Raid tier lists are not read yet: the questionnaire says so.
  */
 import { CLASS_SPECS } from "@/games/wow/classes";
-import { FOREVER_SPECS } from "@/games/wow/forever-classes";
 
 export type Spec = { cls: string; spec: string };
-const specsOf = (m: Record<string, string[]>): Spec[] => Object.entries(m).flatMap(([cls, ss]) => ss.map((spec) => ({ cls, spec })));
-export const SPECS: Spec[] = specsOf(CLASS_SPECS);
+export const SPECS: Spec[] = Object.entries(CLASS_SPECS).flatMap(([cls, ss]) => ss.map((spec) => ({ cls, spec })));
 export const key = (s: Spec) => `${s.cls}|${s.spec}`;
 export const specKey = (cls: string, spec: string) => `${cls}|${spec}`;
 
-export const DIMS = ["pve", "pvp", "diff", "melee", "mobility", "burst", "role", "style"] as const;
+export const DIMS = ["mplus", "pvp", "diff", "melee", "mobility", "burst", "role", "style"] as const;
 export type Dim = (typeof DIMS)[number];
 export type Weights = Record<Dim, number>;
-export const OPINION_DIMS: Dim[] = ["pve", "pvp"];
+export const OPINION_DIMS: Dim[] = ["mplus", "pvp"];
 
 export type Role = "tank" | "heal" | "dps";
 export type Style = "pet" | "stealth" | "caster" | "bruiser" | "support";
-export type Estimate = { cx: 1 | 2 | 3; melee: number; mobility: number; burst: number; role: Role; styles: Style[]; also?: Role[] };
+export type Estimate = { cx: 1 | 2 | 3; melee: number; mobility: number; burst: number; role: Role; styles: Style[] };
 
 type Tier = "S+" | "S" | "A+" | "A" | "B" | "C" | "D";
 const POINTS: Record<Tier, number> = { "S+": 6, S: 5, "A+": 4.5, A: 4, B: 3, C: 2, D: 1 };
-export type Source = { id: string; kind: "pve" | "pvp"; name: string; url: string; date: string; version: string; scope: string; tiers: Partial<Record<Tier, string[]>> };
+export type Source = { id: string; kind: "mplus" | "pvp"; name: string; url: string; date: string; version: string; scope: string; tiers: Partial<Record<Tier, string[]>> };
 
 const L = (s: string) => s.split(",").map((x) => x.trim());
 /** Tier lists as read on 28/12/2026 (Midnight, patch 12.1.7 = season 2 unless stated). Specs missing from a list are not rated by it. */
 export const SOURCES: Source[] = [
   {
-    id: "iv-dps", kind: "pve", name: "Icy Veins, Mythic+ DPS", url: "https://www.icy-veins.com/wow/mythic-dps-tier-list", date: "2026-12-01", version: "12.1.7", scope: "dps",
+    id: "iv-dps", kind: "mplus", name: "Icy Veins, Mythic+ DPS", url: "https://www.icy-veins.com/wow/mythic-dps-tier-list", date: "2026-12-01", version: "12.1.7", scope: "dps",
     tiers: {
       "S+": L("Rogue|Subtlety,Shaman|Elemental,Rogue|Assassination,Mage|Arcane,Warrior|Arms"),
       S: L("Paladin|Retribution,Druid|Feral,Rogue|Outlaw,Monk|Windwalker"),
@@ -40,11 +38,11 @@ export const SOURCES: Source[] = [
     },
   },
   {
-    id: "iv-tank", kind: "pve", name: "Icy Veins, Mythic+ tanks", url: "https://www.icy-veins.com/wow/mythic-tank-tier-list", date: "2026-12-01", version: "12.1.7", scope: "tank",
+    id: "iv-tank", kind: "mplus", name: "Icy Veins, Mythic+ tanks", url: "https://www.icy-veins.com/wow/mythic-tank-tier-list", date: "2026-12-01", version: "12.1.7", scope: "tank",
     tiers: { S: L("Death Knight|Blood,Druid|Guardian"), "A+": L("Monk|Brewmaster,Demon Hunter|Vengeance"), A: L("Paladin|Protection,Warrior|Protection") },
   },
   {
-    id: "iv-heal", kind: "pve", name: "Icy Veins, Mythic+ healers", url: "https://icy-veins.com/wow/mythic-healer-tier-list", date: "2026-12-01", version: "12.1.7", scope: "heal",
+    id: "iv-heal", kind: "mplus", name: "Icy Veins, Mythic+ healers", url: "https://icy-veins.com/wow/mythic-healer-tier-list", date: "2026-12-01", version: "12.1.7", scope: "heal",
     tiers: { S: L("Paladin|Holy,Shaman|Restoration"), "A+": L("Druid|Restoration"), A: L("Monk|Mistweaver,Evoker|Preservation"), B: L("Priest|Holy,Priest|Discipline") },
   },
   {
@@ -68,13 +66,10 @@ export const SOURCES: Source[] = [
   },
 ];
 
-/** A game's specs with their estimates and the tier lists read for it (Retail and WoW Forever are two games). */
-export type Dataset = { id: "retail" | "forever"; specs: Spec[]; estimates: Record<string, Estimate>; sources: Source[] };
-
 export const tierOf = (src: Source, k: string): Tier | undefined => (Object.keys(src.tiers) as Tier[]).find((t) => src.tiers[t]?.includes(k));
 /** Average of the opinions of one kind (S+ = 6 ... D = 1), with how many sources rate the spec; null when none does. Tanks have no PvP list. */
-export function opinion(k: string, kind: "pve" | "pvp", ds: Dataset = RETAIL): { score: number; n: number } | null {
-  const pts = ds.sources.filter((s) => s.kind === kind).flatMap((s) => { const t = tierOf(s, k); return t ? [POINTS[t]] : []; });
+export function opinion(k: string, kind: "mplus" | "pvp"): { score: number; n: number } | null {
+  const pts = SOURCES.filter((s) => s.kind === kind).flatMap((s) => { const t = tierOf(s, k); return t ? [POINTS[t]] : []; });
   return pts.length ? { score: pts.reduce((a, b) => a + b, 0) / pts.length, n: pts.length } : null;
 }
 
@@ -96,12 +91,12 @@ export const ESTIMATES: Record<string, Estimate> = {
   "Warrior|Arms": E(1, 5, 3, 4, "dps", "bruiser"), "Warrior|Fury": E(1, 5, 3, 4, "dps", "bruiser"), "Warrior|Protection": E(1, 5, 2, 2, "tank", "bruiser"),
 };
 
-export type Effect = { w?: Partial<Weights>; level?: 1 | 2 | 3; melee?: 1 | -1; role?: Role | "any"; style?: Style; mobile?: boolean; goal?: "pve" | "pvp" | "both" };
+export type Effect = { w?: Partial<Weights>; level?: 1 | 2 | 3; melee?: 1 | -1; role?: Role | "any"; style?: Style; mobile?: boolean; goal?: "mplus" | "pvp" | "both" };
 export type Question = { id: string; answers: Effect[] };
 /** The 20 questions; texts are in messages (WowSpecMatch.q_<id> and q_<id>_<n>). */
 export const QUESTIONS: Question[] = [
   { id: "experience", answers: [{ level: 1, w: { diff: 3 } }, { level: 2, w: { diff: 2 } }, { level: 3, w: { diff: 1 } }, { level: 3 }] },
-  { id: "goal", answers: [{ goal: "pve", w: { pve: 4 } }, { goal: "pvp", w: { pvp: 4 } }, { goal: "both", w: { pve: 2, pvp: 2 } }, { goal: "pve", w: { pve: 2 } }] },
+  { id: "goal", answers: [{ goal: "mplus", w: { mplus: 4 } }, { goal: "pvp", w: { pvp: 4 } }, { goal: "both", w: { mplus: 2, pvp: 2 } }, { goal: "mplus", w: { mplus: 2 } }] },
   { id: "role", answers: [{ role: "dps", w: { role: 5 } }, { role: "tank", w: { role: 5 } }, { role: "heal", w: { role: 5 } }, { role: "any" }] },
   { id: "range", answers: [{ melee: 1, w: { melee: 4 } }, { melee: -1, w: { melee: 4 } }, { melee: 1, w: { melee: 1 } }, {}] },
   { id: "complexity", answers: [{ level: 1, w: { diff: 4 } }, { level: 2, w: { diff: 2 } }, { level: 3, w: { diff: 1 } }, { level: 3 }] },
@@ -111,23 +106,23 @@ export const QUESTIONS: Question[] = [
   { id: "support", answers: [{ style: "support", w: { style: 3 } }, { w: { role: 1 } }, { w: { burst: 1 } }, {}] },
   { id: "pvpformat", answers: [{ w: { pvp: 1 } }, { w: { pvp: 1 } }, { w: { pvp: 1 } }, {}] },
   { id: "pressure", answers: [{ w: { diff: 1, burst: 1 } }, { w: { mobility: 2 } }, { w: { role: 1 } }, {}] },
-  { id: "meta", answers: [{ w: { pve: 3, pvp: 1 } }, { w: { pve: 1, pvp: 3 } }, { w: { pve: 1 } }, {}] },
-  { id: "reroll", answers: [{ w: { diff: 1 } }, { w: { pve: 1, pvp: 1 } }, {}, {}] },
+  { id: "meta", answers: [{ w: { mplus: 3, pvp: 1 } }, { w: { mplus: 1, pvp: 3 } }, { w: { mplus: 1 } }, {}] },
+  { id: "reroll", answers: [{ w: { diff: 1 } }, { w: { mplus: 1, pvp: 1 } }, {}, {}] },
   { id: "time", answers: [{ level: 1, w: { diff: 2 } }, { w: { diff: 1 } }, { level: 3 }, { level: 3 }] },
-  { id: "group", answers: [{ w: { pve: 2 } }, { w: { pve: 1 } }, { w: { pvp: 2 } }, {}] },
+  { id: "group", answers: [{ w: { mplus: 2 } }, { w: { mplus: 1 } }, { w: { pvp: 2 } }, {}] },
   { id: "damage", answers: [{ w: { burst: 3, melee: 1 } }, { w: { burst: 2 } }, { w: { burst: 1 } }, {}] },
   { id: "utility", answers: [{ w: { role: 1 } }, { w: { style: 2 } }, {}, {}] },
-  { id: "regret", answers: [{ w: { pve: 2, pvp: 2 } }, { w: { burst: 3 } }, { w: { diff: 3 } }, { w: { mobility: 3 } }] },
+  { id: "regret", answers: [{ w: { mplus: 2, pvp: 2 } }, { w: { burst: 3 } }, { w: { diff: 3 } }, { w: { mobility: 3 } }] },
   { id: "fun", answers: [{ w: { style: 2, burst: 1 } }, { w: { mobility: 2 } }, { w: { melee: 2 } }, {}] },
-  { id: "sure", answers: [{ w: { pve: 1, pvp: 1 } }, { w: { pve: 2 } }, { w: { pvp: 2 } }, {}] },
+  { id: "sure", answers: [{ w: { mplus: 1, pvp: 1 } }, { w: { mplus: 2 } }, { w: { pvp: 2 } }, {}] },
 ];
 
 export type Answers = Record<string, number>;
-export type Profile = { weights: Weights; level: number; pref: -1 | 0 | 1; role: Role | "any"; style: Style | null; mobile: boolean; goal: "pve" | "pvp" | "both" };
-const ZERO = (): Weights => ({ pve: 0, pvp: 0, diff: 0, melee: 0, mobility: 0, burst: 0, role: 0, style: 0 });
+export type Profile = { weights: Weights; level: number; pref: -1 | 0 | 1; role: Role | "any"; style: Style | null; mobile: boolean; goal: "mplus" | "pvp" | "both" };
+const ZERO = (): Weights => ({ mplus: 0, pvp: 0, diff: 0, melee: 0, mobility: 0, burst: 0, role: 0, style: 0 });
 
 export function profileOf(a: Answers): Profile {
-  const p: Profile = { weights: { ...ZERO(), pve: 1, pvp: 1, diff: 1 }, level: 2, pref: 0, role: "any", style: null, mobile: false, goal: "both" };
+  const p: Profile = { weights: { ...ZERO(), mplus: 1, pvp: 1, diff: 1 }, level: 2, pref: 0, role: "any", style: null, mobile: false, goal: "both" };
   for (const q of QUESTIONS) {
     const e = q.answers[a[q.id]];
     if (!e) continue;
@@ -159,16 +154,16 @@ export function shares(w: Weights): Weights {
 
 export const difficultyFit = (cx: number, target: number): number => (cx === target ? 5 : cx < target ? 4 - (target - cx - 1) : Math.max(1, 5 - 2 * (cx - target)));
 
-const raw = (k: string, d: Dim, p: Profile, ds: Dataset): number | null => {
-  const e = ds.estimates[k];
+const raw = (k: string, d: Dim, p: Profile): number | null => {
+  const e = ESTIMATES[k];
   switch (d) {
-    case "pve": return opinion(k, "pve", ds)?.score ?? null;
-    case "pvp": return opinion(k, "pvp", ds)?.score ?? null;
+    case "mplus": return opinion(k, "mplus")?.score ?? null;
+    case "pvp": return opinion(k, "pvp")?.score ?? null;
     case "diff": return difficultyFit(e.cx, p.level);
     case "melee": return p.pref < 0 ? 6 - e.melee : e.melee;
     case "mobility": return e.mobility;
     case "burst": return e.burst;
-    case "role": return p.role === "any" ? null : e.role === p.role || e.also?.includes(p.role) ? 5 : 1;
+    case "role": return p.role === "any" ? null : e.role === p.role ? 5 : 1;
     case "style": return p.style === null ? null : e.styles.includes(p.style) ? 5 : 1;
   }
 };
@@ -176,10 +171,9 @@ const raw = (k: string, d: Dim, p: Profile, ds: Dataset): number | null => {
 export type Scored = { cls: string; spec: string; score: number; why: Dim[]; detail: Record<Dim, number | null>; n: number };
 
 /** The specs scored for a player, best first. Each criterion is compared between specs (distance from the average) so a criterion on which all specs are alike does not decide. */
-export function matchSpecs(weights: Weights, p: Omit<Profile, "weights">, ds: Dataset = RETAIL): Scored[] {
-  const SPECS = ds.specs;
+export function matchSpecs(weights: Weights, p: Omit<Profile, "weights">): Scored[] {
   const prof = { ...p, weights };
-  const table = new Map(SPECS.map((s) => [key(s), Object.fromEntries(DIMS.map((d) => [d, raw(key(s), d, prof, ds)])) as Record<Dim, number | null>]));
+  const table = new Map(SPECS.map((s) => [key(s), Object.fromEntries(DIMS.map((d) => [d, raw(key(s), d, prof)])) as Record<Dim, number | null>]));
   const stats = Object.fromEntries(DIMS.map((d) => {
     const vals = SPECS.map((s) => table.get(key(s))![d]).filter((x): x is number => x !== null);
     const mean = vals.reduce((a, b) => a + b, 0) / (vals.length || 1);
@@ -199,49 +193,9 @@ export function matchSpecs(weights: Weights, p: Omit<Profile, "weights">, ds: Da
       sum += weights[d] * n; wsum += weights[d];
       gain.push([d, weights[d] * (n - 3)]);
     }
-    const n = (opinion(key(s), "pve", ds)?.n ?? 0) + (opinion(key(s), "pvp", ds)?.n ?? 0);
+    const n = (opinion(key(s), "mplus")?.n ?? 0) + (opinion(key(s), "pvp")?.n ?? 0);
     return { ...s, score: Math.round((wsum ? sum / wsum : 0) * 100) / 100, detail, n, why: gain.filter(([, g]) => g > 0).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([d]) => d) };
   });
   return out.sort((a, b) => b.score - a.score || a.spec.localeCompare(b.spec));
 }
 export const effectiveWeights = (p: Profile): Weights => shares(p.weights);
-
-export const RETAIL: Dataset = { id: "retail", specs: SPECS, estimates: ESTIMATES, sources: SOURCES };
-
-/** WoW Forever (Classic-era talent trees). Estimates reuse the Retail reading of each spec, with difficulty by class from Skill-Capped's Forever list. */
-const FOREVER_CX: Record<string, 1 | 2 | 3> = { Druid: 3, Rogue: 3, Mage: 3, Paladin: 2, Priest: 2, Shaman: 2, Warlock: 2, Warrior: 2, Hunter: 1 };
-const FOREVER_ALIAS: Record<string, string> = { Combat: "Outlaw" };
-const FOREVER_SPECS_LIST = specsOf(FOREVER_SPECS);
-const FOREVER_ESTIMATES: Record<string, Estimate> = Object.fromEntries(
-  FOREVER_SPECS_LIST.map((s) => {
-    const base = ESTIMATES[`${s.cls}|${FOREVER_ALIAS[s.spec] ?? s.spec}`];
-    const e: Estimate = { ...base, cx: FOREVER_CX[s.cls] ?? base.cx };
-    // A Feral druid is a cat in damage and a bear as tank: both roles count.
-    if (key(s) === "Druid|Feral") { e.also = ["tank"]; }
-    return [key(s), e];
-  }),
-);
-const classTier = (m: Record<string, string>): Record<string, string[]> => {
-  const out: Record<string, string[]> = {};
-  for (const [cls, t] of Object.entries(m)) (out[t] ??= []).push(...(FOREVER_SPECS[cls] ?? []).map((sp) => `${cls}|${sp}`));
-  return out;
-};
-export const FOREVER_SOURCES: Source[] = [
-  {
-    id: "ax-dps", kind: "pve", name: "Axeetech, raid DPS", url: "https://axeetech.com/wow-forever-dps-healer-tank-tier-list/", date: "2026-12-24", version: "Forever, raids de décembre", scope: "dps",
-    tiers: {
-      S: L("Rogue|Subtlety"),
-      A: L("Shaman|Enhancement,Warrior|Fury,Warlock|Affliction,Rogue|Assassination,Mage|Arcane,Hunter|Marksmanship,Paladin|Retribution"),
-      B: L("Rogue|Combat,Druid|Feral,Hunter|Survival,Warrior|Arms,Hunter|Beast Mastery,Warlock|Demonology,Mage|Fire"),
-      C: L("Priest|Shadow,Shaman|Elemental,Druid|Balance,Warlock|Destruction,Mage|Frost"),
-    },
-  },
-  { id: "ax-heal", kind: "pve", name: "Axeetech, raid soigneurs", url: "https://axeetech.com/wow-forever-dps-healer-tank-tier-list/", date: "2026-12-24", version: "Forever, raids de décembre", scope: "heal", tiers: { S: L("Druid|Restoration"), A: L("Priest|Holy,Shaman|Restoration"), C: L("Priest|Discipline,Paladin|Holy") } },
-  { id: "ax-tank", kind: "pve", name: "Axeetech, raid tanks", url: "https://axeetech.com/wow-forever-dps-healer-tank-tier-list/", date: "2026-12-24", version: "Forever, raids de décembre", scope: "tank", tiers: { S: L("Druid|Feral"), A: L("Warrior|Protection"), B: L("Paladin|Protection") } },
-  {
-    id: "sc-pvp", kind: "pvp", name: "Skill-Capped, PvP (par classe)", url: "https://www.skill-capped.com/wowarticles/forever/tier-lists/forever-pvp/", date: "2026-11-30", version: "lancement 1.0", scope: "all",
-    tiers: classTier({ Rogue: "S", Warlock: "S", Hunter: "S", Priest: "S", Mage: "A", Druid: "A", Paladin: "B", Shaman: "B", Warrior: "C" }),
-  },
-];
-export const FOREVER: Dataset = { id: "forever", specs: FOREVER_SPECS_LIST, estimates: FOREVER_ESTIMATES, sources: FOREVER_SOURCES };
-export const DATASETS: Record<string, Dataset> = { retail: RETAIL, forever: FOREVER };

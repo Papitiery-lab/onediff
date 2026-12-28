@@ -75,8 +75,7 @@ const label = (seg: string, prev?: string, lang = "fr", game = "") => {
   if (seg === "builds" && prev === "mythique-plus") return lang === "en" ? "Top by spec" : "Top par spé";
   const word = BY_GAME[game]?.[seg] ?? WORDS[seg];
   if (word) return word[lang === "en" ? 1 : 0];
-  // A number put before the words of an address ("263-dofus-cup") is not part of the name.
-  const s = decodeURIComponent(seg).replace(/^\d+-(?=[a-z])/, "").replace(/-/g, " ");
+  const s = decodeURIComponent(seg).replace(/-/g, " ");
   return s.charAt(0).toUpperCase() + s.slice(1);
 };
 

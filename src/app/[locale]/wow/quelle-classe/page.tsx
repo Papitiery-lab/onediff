@@ -15,7 +15,7 @@ export default async function SpecMatchPage() {
   const keys = [
     "intro1", "start", "progress", "previous", "reset", "yourSpec", "backup", "backupText", "whyTitle", "listsTitle", "noList", "noPvpTank", "openSpec", "raidNote", "podium", "others", "score", "scoreRow",
     "tagOpinion", "tagEstimate", "compareTitle", "compareText", "pickSpecs", "weightsTitle", "weightsNote", "weightsReset", "criterion", "retake", "copy", "copied", "shareText", "howTitle", "howText", "limits",
-    "versionLabel", "kind_pve", "kind_pvp", "cx_1", "cx_2", "cx_3", "estimatesLine", "role_tank", "role_heal", "role_dps",
+    "versionLabel", "kind_mplus", "kind_pvp", "cx_1", "cx_2", "cx_3", "estimatesLine", "role_tank", "role_heal", "role_dps",
     ...DIMS.flatMap((d) => [`dim_${d}`, `why_${d}`]),
     ...QUESTIONS.flatMap((q) => [`q_${q.id}`, ...q.answers.map((_, i) => `q_${q.id}_${i}`)]),
   ];
@@ -25,7 +25,6 @@ export default async function SpecMatchPage() {
       <SpecMatch
         labels={labels}
         lang={lang}
-        game="retail"
         header={
           <>
             <PageBand tone="wow" title={t("title")} />

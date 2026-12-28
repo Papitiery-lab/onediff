@@ -44,7 +44,6 @@ export const LOL_NAV: GameNav = {
         { href: "/lol/patchs", label: "patches" },
         { href: "/lol/champions", label: "champions", as: "encyclopedia" },
         { href: "/lol/champions?builds=1", label: "builds" },
-        { href: "/lol/quel-champion", label: "lolChampionMatch", desc: "lolChampionMatchDesc", since: "2026-12-28" },
         { href: "/lol/objets", label: "items" },
         { href: "/lol/runes", label: "runes" },
         { href: "/lol/regarder", label: "watch" },
