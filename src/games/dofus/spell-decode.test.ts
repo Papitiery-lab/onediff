@@ -26,6 +26,17 @@ describe("spell decoder", () => {
     // Half of the chances give something else: not the whole spell.
     expect(decode([line({ random: 50, group: 1 })])).toMatchObject({ random: [], other: true });
   });
+  it("reads the Bellaura at its base size, and never the damage of a later moment", () => {
+    const zone = (param1: number, shape = 67) => ({ zoneDescr: { shape, param1, param2: 0 } });
+    const inside = "A,ICH{11,12,13,14,15,16},F50000";
+    const read = (l: object[]) => decode(l, () => true, false, true);
+    expect(read([line({ targetMask: inside, ...zone(2) }), { actionId: 2160, diceNum: 1 }])).toMatchObject({ hits: [["d", "a", 20, 24, 67, 2, 0]], other: false });
+    expect(decode([line({ targetMask: inside, ...zone(2) })]).hits).toEqual([]);
+    expect(read([1, 2, 3].map((n) => line({ targetMask: "A,F50000", diceNum: 10 * n, diceSide: 10 * n, ...zone(n) }))).hits).toEqual([["d", "a", 20, 20, 67, 2, 0]]);
+    expect(read(["=1", "=2", ">2"].map((n, i) => line({ targetMask: `A,*Ct33276${n}`, ...zone(i + 1, 85) }))).hits).toEqual([["d", "a", 20, 24, 85, 2, 0]]);
+    expect(read([line({ targetMask: inside, ...zone(2) }), line({ diceNum: 25, diceSide: 0 })])).toMatchObject({ hits: [["d", "a", 20, 24, 67, 2, 0]], other: true });
+    expect(settle([decode([line({})])], "Soigne les alliés. • Occasionne des dommages Air aux ennemis qui entrent dans sa Bellaura.")[0].hits).toEqual([]);
+  });
   it("leaves out damage tied to a state, delayed or triggered, and says so", () => {
     for (const o of [{ targetMask: "A,*E498" }, { targetMask: "A,e12" }, { delay: 2 }, { triggers: "TB" }]) {
       expect(decode([line({}), line(o)])).toMatchObject({ hits: [expect.anything()], other: true });
