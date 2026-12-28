@@ -132,7 +132,7 @@ function BottomBar({ nav, tab, path }: { nav: GameNav; tab?: GameTab; path: stri
     setSheetPath(path);
     setSheet(false);
   }
-  const cell = (on: boolean) => cn("flex w-full flex-col items-center gap-0.5 px-0.5 pt-2 pb-1.5 text-[11px] leading-tight tracking-tight", on ? "text-info-text" : "text-muted-foreground");
+  const cell = (on: boolean) => cn("flex w-full flex-col items-center gap-0.5 px-0.5 pt-2 pb-1.5 text-xs leading-tight tracking-tight", on ? "text-info-text" : "text-muted-foreground");
   const bubble = (on: boolean) => cn("grid h-7 w-11 place-items-center rounded-full transition-colors", on && "bg-info/15");
   return (
     <>
@@ -308,7 +308,7 @@ function Tabs({ nav, path }: { nav: GameNav; path: string }) {
               href={l.href}
               aria-current={l === link ? "page" : undefined}
               className={cn(
-                "shrink-0 rounded-lg px-3 py-1.5 text-sm",
+                "shrink-0 rounded-lg px-3 py-2 text-sm",
                 l === link ? cn("font-bold", nav.colorClass) : "text-muted-foreground hover:text-foreground",
               )}
             >
