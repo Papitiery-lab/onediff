@@ -458,7 +458,7 @@ export function ForgeUi() {
         <div className="hidden lg:block">{nameField}</div>
         <div className="grid grid-cols-2 gap-2">
           <button type="button" onClick={save} disabled={!worn} className={cn(second, "hidden lg:flex")}><Save className="size-4 shrink-0" aria-hidden />{t("save")}</button>
-          <button type="button" onClick={() => router.push(`/dofus/poutch?b=${save().id}`)} disabled={!worn} className={cn(second, "col-span-2 lg:col-span-1")}><Swords className="size-4 shrink-0" aria-hidden />{t("poutchTest")}</button>
+          <button type="button" onClick={() => router.push(`/dofus/poutch?b=${save().id}`)} disabled={!worn} className={cn(second, "col-span-2 lg:col-span-1")}><Swords className="size-4 shrink-0" aria-hidden /><span className="truncate">{t("poutchTest")}</span></button>
           <button type="button" onClick={() => router.push(`/dofus/comparer?a=${save().id}`)} disabled={!worn} className={second}><ArrowLeftRight className="size-4" aria-hidden />{t("cmpDo")}</button>
           <button type="button" onClick={() => router.push(`/dofus/atelier?b=${save().id}`)} disabled={!worn} className={second}><Hammer className="size-4" aria-hidden />{t("craftDo")}</button>
           <CopyButton text={shareUrl()} label={t("share")} done={t("shareDone")} className="col-span-2 h-11 justify-center px-3 text-sm" />
