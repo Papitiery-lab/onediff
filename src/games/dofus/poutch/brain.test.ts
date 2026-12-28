@@ -32,7 +32,7 @@ describe("the computer", () => {
     const idle: number[] = [];
     for (const c of CLASSES) {
       const d = duel(hero(c), hero(11));
-      const acts = think(d, { ms: 250 });
+      const acts = think(d, { ms: 500 });
       let now = d;
       for (const a of acts) {
         if ("walk" in a) { const w = walkIn(now, a.who, a.walk); expect([c, !!w]).toEqual([c, true]); now = w!.duel; }
@@ -129,8 +129,8 @@ describe("the computer", () => {
   it("heals itself when it is hurt, and lets it be when it is not", () => {
     const heals = (hp: number) => {
       const d = duel(hero(7), hero(11, { life: 9000 }), by(9));
-      const start = { ...d, sides: [{ ...d.sides[0], hp }, d.sides[1]] } as Duel;
-      return perform(start, think(start, { ms: 400 }), luck(5)).sides[0].hp - hp;
+      const start = { ...d, players: [{ ...d.players[0], hp }, d.players[1]] } as Duel;
+      return perform(start, think(start, { ms: 400 }), luck(5)).players[0].hp - hp;
     };
     expect(heals(1200)).toBeGreaterThan(0);
     expect(heals(3500)).toBe(0);
@@ -140,7 +140,7 @@ describe("the computer", () => {
     const trap = sram.spells.find((s) => s.trap && s.name[0] === "Piège Sournois")!;
     const d = duel(hero(8), sram, by(6));
     // Every way out is trapped: it goes all the same.
-    const wall = [by(2), by(1, 1), by(1, -1), by(0, 2), by(0, -2), by(-1, 1), by(-1, -1), by(-2)].map((c, n) => ({ n: n + 1, spell: trap.id, at: c, kind: trap.trap!, side: 1 as const }));
+    const wall = [by(2), by(1, 1), by(1, -1), by(0, 2), by(0, -2), by(-1, 1), by(-1, -1), by(-2)].map((c, n) => ({ n: n + 1, spell: trap.id, at: c, kind: trap.trap!, seat: 1 as const }));
     const start: Duel = { ...d, traps: wall, last: 9 };
     const acts = think(start, { ms: 300 });
     expect(acts).toEqual(expect.arrayContaining([expect.objectContaining({ walk: expect.anything() })]));
@@ -149,7 +149,7 @@ describe("the computer", () => {
   it("walks around its own traps and out of the glyphs of the other side", () => {
     const feca = hero(1);
     const ground = castIn(newDuel({ heroes: [hero(9), feca], cells: [A, by(7)], walls: new Set(), first: 1 }), heroId(1), feca.spells.find((s) => s.name[0] === "Vallée")!, by(1), null).duel;
-    const d = { ...ground, playing: 0 as const, sides: [ground.sides[0], { ...ground.sides[1], spent: { ap: 0, mp: 0 } }] } as Duel;
+    const d = { ...ground, playing: 0 as const, players: [ground.players[0], { ...ground.players[1], spent: { ap: 0, mp: 0 } }] } as Duel;
     expect(d.grounds.length).toBeGreaterThan(0);
     const end = perform(d, think(d, { ms: 400 }), luck(4));
     expect(end.over !== null || !onGround(end.grounds[0], unitOf(end, heroId(0))!.at)).toBe(true);

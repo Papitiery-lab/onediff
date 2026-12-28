@@ -609,7 +609,7 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img src={l.img} alt="" width={32} height={32} className="size-8 shrink-0 rounded-md" />
                           <span className="min-w-0 flex-1 leading-tight">
-                            <span className="block truncate font-medium">{l.name}</span>
+                            <span className="block font-medium wrap-anywhere">{l.name}</span>
                             <span className="block text-xs text-muted-foreground">
                               {[l.ally && nameOfAlly({ creature: l.ally.creature, spell: l.spell }), `${l.ap} ${t("stat.ap")}`, l.born && t("poutchBorn", { name: l.born.name, n: l.born.count }), l.laid ? t("poutchTrapLaid") : l.range ? (same(l.aim, l.to) ? null : t("poutchByZone")) : l.born || l.gave.length || l.push || l.moved.swapped || l.moved.dummy || l.moved.me || l.moved.held ? null : t("poutchNoTarget"), l.moved.swapped && t("poutchSwapped"), l.moved.held && t(`poutchHeld_${l.moved.held}`), l.moved.dummy > 0 && t("poutchShifted", { n: l.moved.dummy }), l.moved.me > 0 && t(l.by ? "poutchItShifted" : "poutchMeShifted", { n: l.moved.me }), l.push > 0 && t("poutchCrash", { n: l.push }), ...tidy(l.gave).filter((g, k, all) => k === all.findIndex((o) => o.n === g.n)).map((g) => `${buffText(g)} (${whenText(g)})`)].filter(Boolean).join(", ")}
                             </span>
@@ -627,7 +627,7 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img src={l.img} alt="" width={32} height={32} className="size-8 shrink-0 rounded-md ring-2 ring-mustard" />
                           <span className="min-w-0 flex-1 leading-tight">
-                            <span className="block truncate font-medium">{l.name}</span>
+                            <span className="block font-medium wrap-anywhere">{l.name}</span>
                             <span className="block text-xs text-muted-foreground">
                               {[t(`poutchTrapBy_${typeof l.sprung.by === "number" ? "ally" : l.sprung.by}`), l.sprung.went > 0 && t("poutchShifted", { n: l.sprung.went }), l.sprung.meWent > 0 && t("poutchMeShifted", { n: l.sprung.meWent }), l.push > 0 && t("poutchCrash", { n: l.push }), l.sprung.mp > 0 && t("poutchTrapMp", { n: l.sprung.mp }), l.sprung.taken && buffText({ stat: "taken", value: l.sprung.taken.n })].filter(Boolean).join(", ")}
                             </span>

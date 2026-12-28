@@ -36,7 +36,7 @@ describe("a duel", () => {
     const start = fight(s, hero(IOP));
     const full = castIn(start, heroId(0), spell(s, "Hémorragie"), by(1), half);
     expect(unitOf(full.duel, heroId(0))!.hp).toBe(3000);
-    const hurt = { ...start, sides: [{ ...start.sides[0], hp: 1000 }, start.sides[1]] } as Duel;
+    const hurt = { ...start, players: [{ ...start.players[0], hp: 1000 }, start.players[1]] } as Duel;
     const r = castIn(hurt, heroId(0), spell(s, "Hémorragie"), by(1), half);
     const lost = 3000 - unitOf(r.duel, heroId(1))!.hp;
     expect(unitOf(r.duel, heroId(0))!.hp).toBe(1000 + Math.floor(lost / 2));
@@ -91,7 +91,7 @@ describe("a duel", () => {
     d = endTurn(born.duel);
     const tofu = foesOf(d, 1).find((u) => !u.hero)!;
     expect(tofu.hp).toBeGreaterThan(0);
-    d = { ...d, sides: [{ ...d.sides[0], mates: d.sides[0].mates.map((m) => ({ ...m, hp: 1 })) }, d.sides[1]] };
+    d = { ...d, players: [{ ...d.players[0], mates: d.players[0].mates.map((m) => ({ ...m, hp: 1 })) }, d.players[1]] };
     const r = castIn(d, heroId(1), spell(s, "Absorption"), by(1), half);
     expect(r.event.dead).toEqual([tofu.id]);
     expect(foesOf(r.duel, 1)).toHaveLength(1);
@@ -107,7 +107,7 @@ describe("a duel", () => {
     const o = hero(OSA), i = hero(IOP);
     let d = endTurn(castIn(fight(o, i, by(4)), heroId(0), spell(o, "Tofu"), by(2), half).duel);
     const push = i.spells.find((s) => usable(s) && s.moves.some((m) => m.kind === "push" && m.enemy && !m.when) && s.range.max >= 2 && s.level <= 200)!;
-    d = { ...d, sides: [d.sides[0], { ...d.sides[1], at: by(3) }] };
+    d = { ...d, players: [d.players[0], { ...d.players[1], at: by(3) }] };
     const before = foesOf(d, 1).find((u) => !u.hero)!.at;
     const r = castIn(d, heroId(1), push, by(2), half);
     const after = unitsOf(r.duel).find((u) => u.side === 0 && !u.hero);
