@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
+import { intlLocale, type Lang } from "@/i18n/format";
 import { PageBand } from "@/components/common/page-band";
 import { GameVideos, type VideoSearch } from "@/components/common/game-videos";
 import { PageSources } from "@/components/common/page-sources";
@@ -22,10 +23,11 @@ type Pick = { id: string; title: string; channel: string; published: string; vie
 /** Hand-picked series: "Dans la tête du TOP 1" (one class per episode) and the Sacrieur Air videos. They follow the class filter. */
 async function Picks({ searchParams }: { searchParams: Promise<VideoSearch> }) {
   const d = await getTranslations("Dofus");
+  const lang = (await getLocale()) as Lang;
   const sp = await searchParams;
   const list = (picks as Pick[]).filter((p) => !sp.classe || p.cls === sp.classe);
   if (list.length === 0) return null;
-  const meta = (p: Pick) => [p.channel, p.published.slice(0, 10)].join(" · ");
+  const meta = (p: Pick) => [p.channel, new Date(p.published).toLocaleDateString(intlLocale(lang), { day: "numeric", month: "short", year: "numeric", timeZone: "Europe/Paris" })].join(" · ");
   const block = (tag: Pick["tag"], title: string, hint: string) => {
     const l = list.filter((p) => p.tag === tag);
     if (l.length === 0) return null;
