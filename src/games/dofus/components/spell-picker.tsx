@@ -56,6 +56,7 @@ export function SpellPicker({ build, name, cat, onChange }: { build: Build; name
         </div>
         <p className="text-sm text-muted-foreground"><span className="pointer-coarse:hidden">{t("spellsHover")}</span><span className="hidden pointer-coarse:inline">{t("spellsHold")}</span></p>
       </div>
+      {shown.some((c) => c.some((s) => !usable(s))) && <p className="flex items-center gap-1.5 text-sm text-muted-foreground"><Construction className="size-4 shrink-0 text-mustard-text" aria-hidden />{t("spellsNotYet")}</p>}
       {!shown.length && <p className="rounded-xl border border-dashed border-border p-4 text-sm text-muted-foreground">{t(filter === "changed" ? "spellsNoneChanged" : "spellsNoneMine")}</p>}
       <ul className="grid gap-2.5 md:grid-cols-2">
         {shown.map((c) => (
@@ -66,14 +67,14 @@ export function SpellPicker({ build, name, cat, onChange }: { build: Build; name
               const late = s.level > build.level;
               const can = usable(s);
               return (
-                <button key={s.id} type="button" role="radio" aria-checked={on} aria-disabled={late || undefined} onClick={() => !late && !on && onChange(pick(choices, taken, s.id))} {...tips.bind(s.id)} className={cn("flex min-h-16 min-w-0 items-center gap-2.5 rounded-lg border-2 p-1.5 text-left select-none [-webkit-touch-callout:none]", on ? "border-info bg-info/15" : "border-transparent hover:border-info/40", late && "opacity-60")}>
+                <button key={s.id} type="button" role="radio" aria-checked={on} aria-disabled={late || undefined} onClick={() => !late && !on && onChange(pick(choices, taken, s.id))} {...tips.bind(s.id)} className={cn("flex min-h-16 min-w-0 items-center gap-2 rounded-lg border-2 p-1.5 text-left min-[420px]:gap-2.5 select-none [-webkit-touch-callout:none]", on ? "border-info bg-info/15" : "border-transparent hover:border-info/40", late && "opacity-60")}>
                   <span className="relative shrink-0">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={s.img} alt="" width={44} height={44} loading="lazy" draggable={false} className={cn("size-11 rounded-lg object-cover", !on && "opacity-85 saturate-75")} />
                     {on && <span className="absolute -top-1.5 -right-1.5 grid size-5 place-items-center rounded-full bg-info-text text-background"><Check className="size-3.5" strokeWidth={3.5} aria-hidden /></span>}
                   </span>
                   <span className="min-w-0 leading-tight">
-                    <span lang={lang} className={cn("block text-sm break-words hyphens-auto", on ? "font-bold" : "font-medium")}>{s.name[en]}</span>
+                    <span lang={lang} className={cn("block text-[13px] break-words hyphens-auto min-[420px]:text-sm", on ? "font-bold" : "font-medium")}>{s.name[en]}</span>
                     <span className="mt-0.5 flex flex-wrap items-center gap-x-1 text-xs text-muted-foreground">
                       {hitsIn(s).map((k) => <StatIcon key={k} k={k} className="size-3.5" />)}{hitsIn(s).length === 1 && `${t(EL_NAME[hitsIn(s)[0]])}, `}{s.ap} {t("stat.ap")}
                       {late && <span>({t("lvl", { n: s.level })})</span>}
