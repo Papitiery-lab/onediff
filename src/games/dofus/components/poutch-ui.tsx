@@ -20,7 +20,7 @@ import { isMuted, playSound, setMuted, soundOf, type Sound } from "../poutch/sou
 import { bonusesOf, solver, stack, type Best } from "../poutch/chain";
 import { covers, play, seenBy, seenByPlayer, stepTo, type Laid, type Moved, type Places, type Sprung } from "../poutch/moves";
 import { arrive, creatureOf, leave, nextRound, plan, slotsUsed, standing, worthOf, type Ally, type Creature, type Summoner } from "../poutch/summons";
-import { creatureSpellsOf, familiesOf, forSelf, isUsable, limitOf, spellsOf, weaponOf, type Cast, type Family, type SimSpell, headsIn } from "../poutch/spells";
+import { creatureSpellsOf, familiesOf, forSelf, isUsable, limitOf, spellsOf, weaponOf, type Cast, type Family, waitOf, type SimSpell, headsIn } from "../poutch/spells";
 import { range as span, type Hit, type TrapKind, type Zone } from "../spell-damage";
 import { newId, readTrial, TRIAL } from "./my-data";
 import { PASTED, pastedBuild } from "../pasted";
@@ -36,6 +36,8 @@ import { firstBuild, iconsOf, OFFICIAL, suits, useAllBuilds } from "./fight-buil
 import { After, BONUS_ICON as ICON, FamilyTabs, SpellList, SpellRules, tidy, useBonusText, WeaponButton, WhoButton } from "./spell-bar";
 import { ClassPicker } from "./ui";
 import { officialArt } from "../look";
+import { SpellCard } from "./spell-card";
+import { TipCard, useTip } from "./tip";
 import { useCatalog } from "./use-catalog";
 
 type Lang = "fr" | "en";
@@ -105,6 +107,7 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
   const [lobby, setLobby] = useState<Setup | null>(null);
   /** With a finger: the cell chosen first, that a second tap confirms. */
   const [pinned, setPinned] = useState<Cell | null>(null);
+  const tips = useTip();
   const [topRef, topH] = useHeight();
   const [dockRef, dockH] = useHeight();
   /** The spell filters, folded on a phone. */
@@ -211,6 +214,8 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
   const costOf = (s: SimSpell) => s.ap + (s.summon?.dearer ? allies.filter((a) => a.creature.id === s.summon!.rows[0].id).length : 0);
   const ownCasts = casts.filter((c) => c.by === who);
   const limit = (s: SimSpell, onTarget = true) => limitOf({ ...s, ap: costOf(s) }, { ap, turn, casts: ownCasts, onTarget });
+  const holdOf = (s: SimSpell) => ({ why: isUsable(s) ? limit(s) : "nosim", left: isUsable(s) ? waitOf(s, turn, ownCasts) : 0, short: Math.max(0, costOf(s) - ap) });
+  const told = tips.tip ? byId.get(tips.tip.id) : undefined;
   const others = [...everyone.filter((b) => b.n !== who).map((b) => key(b.at)), key(dummy)];
   // Everybody hides what stands behind.
   const screens = new Set([...walls, ...others]);
@@ -750,11 +755,11 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
           <FamilyTabs className={cn("lg:flex", !filters && "hidden")} tabs={families} value={tab === "common" ? "common" : family} onChange={(f) => { setTab(f === "common" ? "common" : "class"); setFamily(f === "common" ? "all" : f); }} />
           <div className="flex gap-1.5">
             <div className="flex min-w-12 shrink-0 flex-col gap-1.5">
-              {!ally && <WeaponButton weapon={weapon} on={!!weapon && sel === weapon.id} off={!!weapon && (!isUsable(weapon) || !!limit(weapon))} onPick={() => { if (!weapon) return; pick(sel === weapon.id ? null : weapon.id); setTool("play"); }} />}
+              {!ally && <WeaponButton weapon={weapon} on={!!weapon && sel === weapon.id} hold={weapon ? holdOf(weapon) : { why: null, left: 0 }} bind={tips.bind} onPick={() => { if (!weapon) return; pick(sel === weapon.id ? null : weapon.id); setTool("play"); }} />}
               <button type="button" onClick={() => setFilters(!filters)} aria-expanded={filters} aria-label={t("poutchFamily")} title={t("poutchFamily")} className="grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-white/20 aria-expanded:border-info lg:hidden"><ListFilter className={cn("size-5", (family !== "all" || tab === "common") && "text-info-text")} aria-hidden /></button>
             </div>
             {ally && !shown.length && <p className="self-center py-3 text-sm text-muted-foreground">{t(ally.creature.spells.length ? "poutchNoneHere" : "poutchPassive")}</p>}
-            <SpellList spells={shown} sel={sel} onPick={(s) => { pick(sel === s.id ? null : s.id); setTool("play"); }} off={(s) => !!limit(s)} costOf={costOf} />
+            <SpellList spells={shown} sel={sel} onPick={(s) => { pick(sel === s.id ? null : s.id); setTool("play"); }} holdOf={holdOf} bind={tips.bind} costOf={costOf} />
           </div>
         </section>
 
@@ -770,6 +775,13 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
           <button type="button" onClick={endTurn} className="fight-end btn-press h-11 min-w-0 flex-1 bg-brand px-2 text-sm leading-tight font-bold text-on-brand lg:h-14 lg:basis-full lg:text-lg">{t("poutchEndTurn")}</button>
         </div>
       </div>
+
+      {tips.tip && told && (
+        <TipCard key={tips.tip.id} tip={tips.tip} label={told.name[en]} onClose={tips.close}>
+          <SpellCard spell={told} short={!tips.tip.touch} cells={told.trap ? FIELD.filter((c) => covers({ at: START_ME, kind: told.trap! }, c)).length : 0}
+            now={{ cost: costOf(told), max: maxOf(told), self: selfOnly(told), atk, crit: critNow, base: total(bonus, "base", told.id), can: isUsable(told), ...holdOf(told) }} />
+        </TipCard>
+      )}
 
       {open && (
         <Panel key={open} title={TITLES[open]} close={t("close")} onClose={() => setOpen(null)}>

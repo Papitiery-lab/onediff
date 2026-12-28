@@ -73,6 +73,8 @@ function useExtraText(atk: Attacker) {
     if (k === "d" && el && e.when === "late") return { icon: `res${upper(el)}`, text: `${t("koliLate", { el: t(`poutchEl_${el}`), n })} (${t("poutchIn", { n: e.wait })})` };
     if (k === "d" && el) return { icon: `res${upper(el)}`, text: `${t("koliPoison", { el: t(`poutchEl_${el}`), n })}${lasts}` };
     const m = /^(ap|mp)([!+]?)$/.exec(e.kind);
+    if (m && e.min >= 100) return { icon: "mpLoss", text: `${t("koliRooted")}${lasts}` };
+    if (e.min >= 100 && (e.kind === "meleeRes" || e.kind === "rangedRes")) return { icon: e.kind, text: `${t(e.kind === "meleeRes" ? "koliImmuneMelee" : "koliImmuneRanged")}${lasts}` };
     if (m) return { icon: `${m[1]}Loss`, text: `${t(m[2] === "+" ? "koliSteals" : m[2] === "!" ? "koliTakesSure" : "koliTakes", { n: e.min, what: t(`stat.${m[1] as "ap" | "mp"}`) })}${e.wait || e.turns > 1 ? lasts : ""}` };
     const stat = e.kind as BuffStat;
     return { icon: BONUS_ICON[stat] ?? stat, text: `${buffText({ stat, value: e.min })}${lasts}` };

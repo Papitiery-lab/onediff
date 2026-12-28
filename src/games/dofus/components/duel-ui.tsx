@@ -3,7 +3,7 @@
 /* A Kolizeum fight against the computer, on the same board and with the same bars as the Poutch. */
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { Dices, FastForward, Info, ListFilter, Move, RotateCcw, ScrollText, Shield, Swords, Trophy, Volume2, VolumeX, X } from "lucide-react";
+import { Dices, FastForward, Info, ListFilter, RotateCcw, ScrollText, Shield, Swords, Trophy, Volume2, VolumeX, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Link } from "@/i18n/navigation";
 import { className as classLabel, type Catalog } from "../catalog-lite";
@@ -13,23 +13,24 @@ import { ARENAS, startsOf } from "../poutch/arenas";
 import type { Act } from "../poutch/brain";
 import type { Answer, Question } from "../poutch/brain.worker";
 import { total } from "../poutch/bonus";
-import { elementOf } from "../poutch/damage";
 import { joined } from "../poutch/duel-effects";
-import { across, aimIn, birthsIn, castIn, costIn, foesOf, friendsOf, heroId, homeOnly, limitIn, maxRange, newDuel, onGround, passTurn, reachIn, refusalIn, roadsOf, sideOf, strikeIn, unitAt, unitOf, unitsOf, usable, veiled, walkIn, type Duel, type Note, type Unit } from "../poutch/duel";
+import { across, aimIn, birthsIn, castIn, costIn, foesOf, friendsOf, heroId, homeOnly, limitIn, maxRange, newDuel, onGround, passTurn, reachIn, refusalIn, roadsOf, roomOf, sideOf, strikeIn, unitAt, unitOf, unitsOf, usable, veiled, walkIn, type Duel, type Note, type Unit } from "../poutch/duel";
 import { dist, inZone, key, same, TRAINING, type Cell } from "../poutch/grid";
 import { covers } from "../poutch/moves";
 import { heroOf, redrawn, type AnyBuild, type Setup } from "../poutch/setup";
 import { isMuted, playSound, setMuted, soundOf } from "../poutch/sounds";
-import { duelFamiliesOf, type SimSpell } from "../poutch/spells";
-import { range as span } from "../spell-damage";
+import { duelFamiliesOf, spellsOf, waitOf, type SimSpell } from "../poutch/spells";
 import { iconsOf, OFFICIAL, useAllBuilds } from "./fight-builds";
 import { FightJournal, type Line } from "./fight-journal";
 import { FightLobby } from "./fight-lobby";
+import { FighterSheet } from "./fighter-sheet";
 import { FullPage, FullScreenButton, GLASS, ICON_BUTTON, Panel, useHeight } from "./full-screen";
 import { PoutchBoard, type Fx, type Tint, type TrapMark } from "./poutch-board";
-import { After, BONUS_ICON, FamilyTabs, isBad, SpellList, SpellRules, tidy, useBonusText, WeaponButton, WhoButton, type Tab } from "./spell-bar";
-import { DamageNotes, EffectDetail, glyphColor, NOTE_COLOR, trapColor, TrapDetail, useNoteText } from "./spell-effects";
-import { EL_COLOR, EL_STAT, StatIcon, StatText } from "./stat-icon";
+import { After, FamilyTabs, SpellList, tidy, useBonusText, WeaponButton, WhoButton, type Tab } from "./spell-bar";
+import { SpellCard } from "./spell-card";
+import { glyphColor, NOTE_COLOR, trapColor, useNoteText } from "./spell-effects";
+import { EL_COLOR, StatIcon, StatText } from "./stat-icon";
+import { TipCard, useTip } from "./tip";
 import { useCatalog } from "./use-catalog";
 
 /** Time given to the computer for a turn, and between two of its actions. */
@@ -89,6 +90,8 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved }: Seat & { cat: C
   const [log, setLog] = useState<Line[]>([]);
   const [open, setOpen] = useState<"journal" | "fighters" | "spell" | null>(null);
   const [lobby, setLobby] = useState(false);
+  /** The fighter under the mouse, and the side of the screen it is on. */
+  const [sees, setSees] = useState<{ n: number; right: boolean } | null>(null);
   /** The end panel, put aside to look at the board. */
   const [seenEnd, setSeenEnd] = useState(false);
   const [muted, setMute] = useState(false);
@@ -138,6 +141,7 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved }: Seat & { cat: C
   const isObject = (u: Unit) => !u.hero && !u.spells.length && u.mp <= 0;
   const everyone = unitsOf(d);
   /** The fight as the player knows it: a trap of the other side stays hidden until it goes off. */
+  const looked = sees && unitOf(d, sees.n);
   const seen = useMemo(() => veiled(d, 0), [d]);
   const me = unitOf(d, who) ?? unitOf(d, 0);
   const spell = mine && me && sel !== null ? me.spells.find((s) => s.id === sel) : undefined;
@@ -305,7 +309,7 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved }: Seat & { cat: C
       return cast(me.id, spell, to);
     }
     const there = unitAt(d, c);
-    if (there) { if (there.seat === 0) lead(there.id); else setOpen("fighters"); return; }
+    if (there) { if (there.seat === 0 && there.id !== who) lead(there.id); else setOpen("fighters"); return; }
     // With a finger, a walk that costs more than its cells is shown first, and done at the second tap.
     const r = roadTo(c);
     if (touch && r && (r.ap || r.n > r.cells) && !(pinned && same(pinned, c))) return setPinned(c);
@@ -320,9 +324,16 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved }: Seat & { cat: C
     ...(spell?.trap && aim ? [{ n: 0, at: aim, cells: cellsOf((c) => covers({ at: aim, kind: spell.trap! }, c)), color: trapColor(spell.trap, me!.atk), label: spell.name[en] }] : []),
   ];
 
+  /** The spells of its class that the fight cannot play yet: shown last, and told so. */
+  const unplayed = useMemo(() => { const hero = d.players[0].hero; return spellsOf(cat.classBySlug.get(hero.cls)?.i ?? 0).filter((s) => !usable(s) && !s.common && s.level <= (hero.sheet.atk.level ?? 200)); }, [cat, d.players]);
   const own = me?.spells ?? [];
+  const holdOf = (s: SimSpell) => ({ why: me ? limitIn(d, me, s) : null, left: me && usable(s) ? waitOf(s, d.turn, me.casts) : 0, short: me ? Math.max(0, costIn(d, me, s) - me.ap) : 0 });
+  const nowOf = (s: SimSpell) => ({ cost: me ? costIn(d, me, s) : s.ap, max: me ? maxRange(d, me, s) : s.range.max, self: homeOnly(s) && !s.range.max, atk: me?.atk ?? d.players[0].hero.sheet.atk, crit: me?.crit ?? 0, base: total(d.active.filter((a) => a.who === me?.id), "base", s.id), can: usable(s), ...holdOf(s) });
+  const trapCells = (s: SimSpell) => (s.trap ? d.field.cells.filter((c) => covers({ at: d.field.cells[Math.floor(d.field.cells.length / 2)], kind: s.trap! }, c)).length : 0);
+  const tips = useTip();
+  const told = tips.tip && [...own, ...unplayed].find((s) => s.id === tips.tip!.id);
   const weapon = own.find((s) => s.weapon) ?? null;
-  const shown = own.filter((s) => !s.weapon && (me?.hero === false || family === "all" ? !s.common || !me?.hero : family === "common" ? s.common : !s.common && duelFamiliesOf(s).includes(family))).sort((a, b) => a.level - b.level);
+  const shown = own.filter((s) => !s.weapon && (me?.hero === false || family === "all" ? !s.common || !me?.hero : family === "common" ? s.common : !s.common && duelFamiliesOf(s).includes(family))).sort((a, b) => a.level - b.level).concat(me?.hero && family === "all" ? unplayed : []);
   // Only the kinds of spells this fighter has.
   const has = new Set(own.flatMap(duelFamiliesOf));
   const tabs: Tab[] = ["all", ...(["hit", "bonus", "guard", "move", "trap", "summon"] as const).filter((f) => has.has(f)), ...(me?.hero ? ["common" as const] : [])];
@@ -366,21 +377,20 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved }: Seat & { cat: C
   };
   const dealt = (side: 0 | 1) => log.reduce((n, l) => n + (l.kind === "cast" ? (l.side === side ? l.hurt : 0) : l.kind === "effect" && l.to.side !== side ? l.hurt : 0), 0);
   const journal = <FightJournal log={log} nameOf={playerName} />;
+  /** What a fighter is worth now. Who does not play has all its AP and MP, less what was taken from it. */
+  const sheetOf = (u: Unit) => {
+    const active = d.active.filter((a) => a.who === u.id);
+    const { sheet } = d.players[u.seat].hero;
+    const points = u.hero && d.playing !== u.seat ? { ap: Math.max(0, sheet.ap + total(active, "ap")), mp: Math.max(0, sheet.mp + total(active, "mp")) } : { ap: u.ap, mp: u.mp };
+    const name = !u.hero ? nameOf(u) : u.seat ? `${classOf(u.seat)}${team && !u.side ? ` (${t("koliMate")})` : ""}` : `${t("poutchYou")} (${classOf(0)})`;
+    return <FighterSheet unit={u} sheet={u.hero ? sheet : null} active={active} points={points} room={u.hero ? Math.max(0, roomOf(d, u.seat)) : null} name={name} gear={u.hero ? gearOf(u.seat) : t("koliSummonOf", { name: playerName(u.seat) })} img={imgOf(u)} />;
+  };
   const fighterCard = (seat: number) => {
     const side = sideOf(seat);
-    const x = d.players[seat];
     const u = unitOf(d, heroId(seat));
-    const res = x.hero.sheet.res.pct;
     return (
       <section key={seat} aria-label={playerName(seat)} className={cn("space-y-2 rounded-xl border p-3", side ? "border-danger/60" : seat ? "border-[#22b8cf]/60" : "border-info/60", !u && "opacity-60")}>
-        <h3 className="flex items-center gap-2 leading-tight font-bold">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={cat.classBySlug.get(x.hero.cls)?.img} alt="" width={36} height={36} className="size-9 object-contain" />
-          <span className="min-w-0">{seat ? `${classOf(seat)}${team && !side ? ` (${t("koliMate")})` : ""}` : `${t("poutchYou")} (${classOf(0)})`}{!u && `, ${t("koliDown")}`}<span className="block truncate text-xs font-normal text-muted-foreground">{gearOf(seat)}</span></span>
-        </h3>
-        {u && <p className="flex flex-wrap gap-x-3 gap-y-1 text-sm"><StatText k="vit">{num(u.hp)} / {num(u.max)} {t("poutchHp")}</StatText>{u.shield > 0 && <StatText k="shield">{num(u.shield)} {t("koliShieldWord")}</StatText>}<StatText k="ap">{x.hero.sheet.ap + total(d.active.filter((a) => a.who === u.id), "ap")} {t("stat.ap")}</StatText><StatText k="mp">{x.hero.sheet.mp + total(d.active.filter((a) => a.who === u.id), "mp")} {t("stat.mp")}</StatText><StatText k="range">{u.range} {t("stat.range")}</StatText><StatText k="crit">{u.crit} {t("stat.crit")}</StatText></p>}
-        <p className="flex flex-wrap gap-x-3 gap-y-1 text-sm">{(["neutral", "earth", "fire", "water", "air"] as const).map((el) => <StatText key={el} k={`res${el[0].toUpperCase()}${el.slice(1)}`}><span className="sr-only">{t(`poutchEl_${el}`)} </span>{res[el]} %</StatText>)}</p>
-        {d.active.some((a) => a.who === heroId(seat)) && <ul className="flex flex-wrap gap-1.5" aria-label={t("poutchActive")}>{tidy(d.active.filter((a) => a.who === heroId(seat))).map((a, i) => <li key={i} className={cn("inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs", isBad(a) ? "border-danger/50 bg-danger/10" : "border-success/50 bg-success/10")}><StatIcon k={BONUS_ICON[a.stat] ?? a.stat} className="size-3.5" />{buffText({ ...a, value: Math.round(a.value) })}, {whenText(a)}</li>)}</ul>}
+        {u ? sheetOf(u) : <h3 className="leading-tight font-bold">{playerName(seat)}, {t("koliDown")}</h3>}
         {everyone.filter((m) => m.seat === seat && !m.hero).map((m) => (
           <p key={m.id} className="flex items-center gap-2 text-sm">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -405,7 +415,7 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved }: Seat & { cat: C
         onDummy={!!spell && zones.get(key(d.players[1].at)) === "range"}
         allies={everyone.filter((u) => u.id > 0 || u.seat > 1).map((u) => ({ ...(u.hero ? { hero: looks[u.seat] } : {}), n: u.id, at: u.at, img: imgOf(u), label: nameOf(u), object: isObject(u), foe: u.side === 1, life: u.hp / u.max, shield: u.shield / u.max }))}
         land={expected?.end || newborn ? { others: [...(expected?.end?.allies.filter((b) => !same(unitOf(d, b.n)?.at ?? b.at, b.at)).map((b) => b.at) ?? []), ...(newborn && typeof newborn !== "string" ? newborn.put : []), ...(expected?.end && me && !me.hero && !same(expected.end.me, me.at) ? [expected.end.me] : [])], me: expected?.end && me?.hero && !same(expected.end.me, me.at) ? expected.end.me : null, dummy: expected?.end && !same(expected.end.dummy, facing) ? expected.end.dummy : null } : null}
-        traps={ground} forecasts={forecasts} onAim={(c) => setAimed((old) => (c && old && same(c, old) ? old : c))}
+        traps={ground} forecasts={forecasts} onSee={(n, right) => setSees((old) => (n === null ? null : old?.n === n && old.right === right ? old : { n, right }))} onAim={(c) => setAimed((old) => (c && old && same(c, old) ? old : c))}
         {...looks[0]} sex={(builds.get(setup.seats[0].buildId) as Build | undefined)?.sex ?? setup.seats[0].sex ?? "m"} rival={{ ...looks[1], label: classOf(1) }}
         wide={team && !mine} life={{ me: share(0), dummy: share(1) }} shields={{ me: shieldOf(0), dummy: shieldOf(1) }} fx={fx} labels={{ board: t("poutchGrid"), me: t("poutchYou"), whole: t("poutchWholeMap"), close: t("poutchZoom") }} />
       {!mine && d.over === null && !lobby && (npc.queue ? <After key={`${d.turn}.${d.playing}.${npc.plans}.${npc.queue.length}`} ms={fast ? FAST_STEP : team ? TEAM_STEP : STEP} onDone={playNext} /> : <Thinking key={`${d.turn}.${d.playing}.${npc.plans}`} ask={ask} least={fast ? 100 : 500} onActs={(queue) => setNpc({ ...npc, queue })} />)}
@@ -441,7 +451,8 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved }: Seat & { cat: C
             </>
           ) : <p className="min-w-0 flex-1 text-[13px] leading-tight text-muted-foreground">{!log.length ? team && d.order[0] ? t("koliTeamFirst", { name: playerName(d.order[0]) }) : t(d.order[0] ? "koliFirstFoe" : "koliFirstYou") : mine ? help : d.over !== null ? t("koliOverHelp") : d.out.includes(0) ? t("koliYouDown") : t(team ? "koliTeamHelp" : "koliFoeHelp")}</p>}
         </div>
-        <section aria-label={t("poutchSpells")} inert={!mine} className={cn("fight-bar min-w-0 space-y-1.5 transition-opacity", !mine && "opacity-50")}>
+        {/* While the others play, the spells can still be read. */}
+        <section aria-label={t("poutchSpells")} className={cn("fight-bar min-w-0 space-y-1.5 transition-opacity", !mine && "opacity-60")}>
           {leaders.length > 1 && (
             <div className="flex gap-1.5 overflow-x-auto overscroll-x-contain pb-0.5" role="group" aria-label={t("poutchWho")}>
               {leaders.map((u) => <WhoButton key={u.id} img={imgOf(u)} name={nameOf(u)} ap={u.ap} mp={u.mp} life={u.hp / u.max} on={who === u.id} onPick={() => lead(u.id)} />)}
@@ -450,11 +461,11 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved }: Seat & { cat: C
           <FamilyTabs className={cn("lg:flex", (!filters || !me) && "hidden", !me && "lg:hidden")} tabs={tabs} value={family} onChange={setFamily} ground />
           <div className="flex gap-1.5">
             <div className="flex min-w-12 shrink-0 flex-col gap-1.5">
-              {me?.hero && <WeaponButton weapon={weapon} on={!!weapon && sel === weapon.id} off={!!weapon && !!limitIn(d, me, weapon)} onPick={() => weapon && pick(sel === weapon.id ? null : weapon.id)} />}
+              {me?.hero && <WeaponButton weapon={weapon} on={!!weapon && sel === weapon.id} hold={weapon ? holdOf(weapon) : { why: null, left: 0 }} bind={tips.bind} onPick={() => mine && weapon && pick(sel === weapon.id ? null : weapon.id)} />}
               <button type="button" onClick={() => setFilters(!filters)} aria-expanded={filters} aria-label={t("poutchFamily")} title={t("poutchFamily")} className="grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-white/20 aria-expanded:border-info lg:hidden"><ListFilter className={cn("size-5", family !== "all" && "text-info-text")} aria-hidden /></button>
             </div>
             {!shown.length && d.over === null && <p className="self-center py-3 text-sm text-muted-foreground">{t("poutchNoneHere")}</p>}
-            {me && <SpellList spells={shown} sel={sel} onPick={(s) => pick(sel === s.id ? null : s.id)} off={(s) => !!limitIn(d, me, s)} costOf={(s) => costIn(d, me, s)} can={usable} families={duelFamiliesOf} />}
+            {me && <SpellList spells={shown} sel={sel} onPick={(s, el) => (usable(s) ? mine && pick(sel === s.id ? null : s.id) : tips.open(el, s.id, true))} holdOf={holdOf} bind={tips.bind} costOf={(s) => costIn(d, me, s)} can={usable} families={duelFamiliesOf} />}
           </div>
         </section>
         <div className="fight-points flex gap-1.5">
@@ -468,25 +479,18 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved }: Seat & { cat: C
         </div>
       </div>
 
+      {tips.tip && told && <TipCard key={tips.tip.id} tip={tips.tip} label={told.name[en]} onClose={tips.close}><SpellCard spell={told} now={nowOf(told)} cells={trapCells(told)} short={!tips.tip.touch} /></TipCard>}
+      {looked && !open && !lobby && (d.over === null || seenEnd) && (
+        <aside aria-hidden className={cn("pointer-events-none absolute top-[4.25rem] z-20 max-h-[calc(100dvh-5rem)] w-[21rem] overflow-hidden rounded-xl border border-white/25 bg-[#160d12]/97 p-3 shadow-2xl max-sm:hidden", sees!.right ? "left-3" : "right-3")}>{sheetOf(looked)}</aside>
+      )}
+
       {open && (
         <Panel key={open} title={TITLES[open]} close={t("close")} onClose={() => setOpen(null)}>
           {open === "journal" && <div className="flex max-h-[calc(86dvh-7.5rem)] flex-col">{journal}</div>}
           {open === "fighters" && <>{d.players.map((_, i) => i).sort((a, b) => sideOf(a) - sideOf(b) || a - b).map(fighterCard)}<p className="rounded-lg bg-mustard/15 px-3 py-2 text-xs">{t("koliNotPlayed")}</p><p className="text-xs text-muted-foreground">{t("poutchProvisionalNote")}</p></>}
           {open === "spell" && spell && me && (
             <>
-              <div className="flex items-start gap-3">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={spell.img} alt="" width={48} height={48} className="size-12 shrink-0 rounded-lg object-contain" />
-                <div className="min-w-0 flex-1"><h3 className="leading-tight font-bold">{spell.name[en]}</h3><SpellRules spell={spell} cost={costIn(d, me, spell)} max={maxRange(d, me, spell)} self={homeOnly(spell) && !spell.range.max} /></div>
-              </div>
-              {why && <p className="text-sm font-medium text-mustard-text">{t(`poutchWhy_${why}`)}</p>}
-              {spell.hits.length > 0 && <ul className="flex flex-wrap gap-x-3 gap-y-1 text-sm">{spell.hits.map((h, i) => { const el = elementOf(h.el, me.atk.chars); return <li key={i} className="flex items-center gap-1.5"><StatIcon k={h.kind === "steal" ? `steal${el[0].toUpperCase()}${el.slice(1)}` : EL_STAT[el]} />{t("poutchBase", { el: t(`poutchEl_${el}`), n: span(h) })}{h.kind === "steal" ? ` (${t("poutchSteal")})` : ""}</li>; })}</ul>}
-              {[...spell.buffs, ...spell.gifts].length > 0 && <p className="flex flex-wrap gap-x-3 gap-y-1 text-sm">{tidy([...spell.buffs, ...spell.gifts].map((b) => ({ stat: b.stat, value: b.min, turns: b.duration, wait: b.delay, spell: spell.id }))).map((b, i) => <StatText key={i} k={BONUS_ICON[b.stat] ?? b.stat}>{buffText(b)} ({whenText(b)})</StatText>)}</p>}
-              {spell.trap && <TrapDetail trap={spell.trap} atk={me.atk} cells={d.field.cells.filter((c) => covers({ at: d.field.cells[Math.floor(d.field.cells.length / 2)], kind: spell.trap! }, c)).length} />}
-              <DamageNotes spell={spell} atk={me.atk} />
-              <EffectDetail spell={spell} atk={me.atk} />
-              {spell.moves.length > 0 && <ul className="space-y-0.5 text-sm">{spell.moves.filter((m, i, l) => i === l.findIndex((o) => o.kind === m.kind && o.cells === m.cells)).map((m, i) => <li key={i} className="flex items-start gap-1.5"><Move className="mt-0.5 size-4 shrink-0 text-info-text" aria-hidden />{t(`poutchMove_${m.kind}`, { n: m.cells })}</li>)}</ul>}
-              {spell.text[en] && <p className="text-sm text-muted-foreground">{spell.text[en]}</p>}
+              <SpellCard spell={spell} now={nowOf(spell)} cells={trapCells(spell)} />
             </>
           )}
         </Panel>

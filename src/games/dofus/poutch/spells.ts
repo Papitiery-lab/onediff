@@ -192,9 +192,20 @@ export function duelFamiliesOf(s: SimSpell): Family[] {
 
 export const isUsable = (s: SimSpell) => s.status !== "no" && s.needs !== "evolved";
 
+/** Effects our fight does not know: erosion, healing cut, states that hold in place, effects made shorter, and so on. Read in the French text. */
+const UNKNOWN = /érod|soins reçus|insoignable|pesanteur|inébranlable|indéplaçable|enracin|invisib|pacifiste|téléfrag|durée des effets|vitalité|intercepte|partage les dommages|renvoie|illusion/i;
+/** Does the fight leave out a part of what this spell does? */
+export const partly = (s: SimSpell) => s.hiddenDamage || s.status === "partial" || s.unsureBuffs || s.otherMoves || !!s.weapon?.others.length || UNKNOWN.test(s.text[0]);
+
 /** What a player already did with a spell, to apply its cast limits. */
 export type Cast = { spell: number; turn: number; onTarget: boolean };
 export type Limit = "ap" | "turn" | "target" | "cooldown" | "early";
+
+/** Turns to wait before a spell can be cast again, or for the first time: 0 when nothing holds it back. */
+export function waitOf(s: Pick<SimSpell, "id" | "cooldown" | "firstTurn">, turn: number, casts: Pick<Cast, "spell" | "turn">[]): number {
+  const last = casts.reduce((n, c) => (c.spell === s.id ? Math.max(n, c.turn) : n), -Infinity);
+  return Math.max(0, s.firstTurn + 1 - turn, s.cooldown > 0 ? s.cooldown - (turn - last) : 0);
+}
 
 /** The cast limit that stops a spell now, or null. */
 export function limitOf(s: SimSpell, now: { ap: number; turn: number; casts: Cast[]; onTarget: boolean }): Limit | null {

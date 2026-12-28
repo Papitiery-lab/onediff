@@ -20,6 +20,22 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 export const NOTES: ReleaseNote[] = [
   {
     date: "2026-12-28",
+    title: b("Dofus : les informations du combat, comme en jeu", "Dofus: fight information, as in the game"),
+    summary: b("Passe la souris sur un sort ou un combattant pour tout savoir, et vois d'un coup d'œil quand un sort revient.", "Hover a spell or a fighter to know everything, and see at a glance when a spell comes back."),
+    groups: [
+      {
+        title: b("Dofus", "Dofus"),
+        items: [
+          b("Survole un sort, ou garde le doigt dessus : portée, zone, lancers, récupération, dégâts normaux et critiques avec ton stuff, et chaque effet.", "Hover a spell, or hold your finger on it: range, area, casts, cooldown, normal and critical damage with your gear, and each effect."),
+          b("Au Kolizéum, survole un combattant pour voir sa fiche : vie, PA, PM, résistances, dommages, tacle et esquives, bonus du moment compris. Sur téléphone, touche-le.", "In the Kolossium, hover a fighter to see its sheet: life, AP, MP, resistances, damage, lock and dodges, current bonuses included. On a phone, tap it."),
+          b("Un sablier et un chiffre montrent les tours avant le retour d'un sort. Un bandeau rouge montre les PA qui manquent.", "An hourglass and a number show the turns before a spell comes back. A red band shows the AP you lack."),
+          b("Duel et Emprise arrivent dans les sorts de l'Iop au Kolizéum. Les sorts que notre combat ne joue pas encore sont visibles et signalés.", "Duel and Grip join the Iop's spells in the Kolossium. The spells our fight does not play yet are shown and marked."),
+        ],
+      },
+    ],
+  },
+  {
+    date: "2026-12-28",
     title: b("Dofus : des dégâts plus justes, le choix du stuff et un journal plus clair au Kolizéum", "Dofus: truer damage, the choice of gear and a clearer fight log in the Kolossium"),
     summary: b("L'Iop frappe enfin comme il faut, plus de 30 sorts d'autres classes font leurs dégâts, et tes builds sont proposés pour chaque combattant.", "The Iop hits as it should at last, over 30 spells of other classes deal their damage, and your builds are offered for each fighter."),
     groups: [

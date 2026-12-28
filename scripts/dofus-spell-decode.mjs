@@ -391,6 +391,8 @@ const STEAL = { 266: "cha", 268: "agi", 269: "int", 271: "str", 320: "range" };
 /** States that matter on the board: "Intaclable". */
 const STATE = 950;
 const FREE = 96;
+/** States that let nothing through from beside, from afar, or at all. */
+const IMMUNE = { 375: ["rangedRes"], 376: ["meleeRes"], 269: ["meleeRes", "rangedRes"] };
 /** Whom a line reaches: 1 = the caster wherever it is, then in the zone: 2 = the caster, 4 = the heroes of its side, 8 = its summons, 16 = the heroes across, 32 = their summons. */
 const WHOM = { C: 1, c: 2, a: 14, g: 12, l: 4, m: 4, j: 8, i: 8, A: 48, L: 16, M: 16, J: 32, I: 32 };
 /** The mask as a sum of WHOM, or 0 when it holds a condition we do not follow. */
@@ -402,7 +404,7 @@ const whom = (e) => tokens(e).reduce((n, t) => (n < 0 ? n : WHOM[t] ? n | WHOM[t
  */
 export const NO_EXTRA = {
   "Défiance": ["lock"], "Barrière": "all", "Pacte Bestial": "all", "Ruée vers l'Or": "all", "Avarice": ["power"], "Pelle de Fortune": "all", "Ralentissement": ["ap+"], "Baraka": ["crit"],
-  "Château de Cartes": "all", "Cryothérapie": ["h.w"], "Mot Alchimique": "all", "Vacarme": "all", "Mot Fleuri": "all", "Mot de Solidarité": "all", "Vertu": ["power"], "Emprise": "all", "Duel": "all", "Corruption": "all",
+  "Château de Cartes": "all", "Cryothérapie": ["h.w"], "Mot Alchimique": "all", "Vacarme": "all", "Mot Fleuri": "all", "Mot de Solidarité": "all", "Vertu": ["power"], "Corruption": "all",
   "Chardons Ardents": "all", "Balise de Survie": "all", "Altruisme Végétal": "all", "Don Naturel": "all", "Sacrifice Vaudou": "all", "Rituel de Jashin": "all", "Ivresse": "all", "Tribut": "all", "Entraide": "all", "Coalition": "all",
   "Surcharge Runique": "all", "Poinçon": "all", "Holmgang": "all", "Cawotte Savouweuse": "all", "Cawotte Chawnue": "all", "Absorption Explosive": "all", "Renaissance": "all", "Gobgobage": "all",
 };
@@ -461,6 +463,7 @@ export function extras(effects, name = "", aura = false) {
       else if (TAKES[a]) add(TAKES[a], e.diceNum, e.diceNum, e.duration ?? 0);
       else if (STEAL[a]) { add(STEAL[a], -e.diceNum, -e.diceNum, e.duration ?? 0); add(STEAL[a], e.diceNum, e.diceNum, e.duration ?? 0, 0, 1); }
       else if (a === STATE && e.value === FREE) add("free", 1, 1, e.duration ?? 0);
+      else if (a === STATE && IMMUNE[e.value]) for (const k of IMMUNE[e.value]) add(k, 100, 100, e.duration ?? 0);
       else {
         const [stat, sign] = (aura ? AURA_SHIFT : SHIFT)[a] ?? [];
         if (stat) add(stat, sign * (sign < 0 ? max : e.diceNum), sign * (sign < 0 ? e.diceNum : max), e.duration ?? 0);
