@@ -9,7 +9,6 @@ import { clampView, closeView, groupView, keepIn, wholeView, worldAt, zoomAt, ty
 import { cellAt, dist, key, type Cell, type Field } from "../poutch/grid";
 import { ArenaDecor, Block, diamond, parse, px, sizeOf, TOP, W } from "./arena-decor";
 import { ClassFigure } from "./class-figure";
-import { StatIcon } from "./stat-icon";
 import { SpellFx, type FxKind } from "./spell-fx";
 
 /** What the last cast shows on the board. `id` restarts the animation. */
@@ -74,10 +73,10 @@ export function Dummy({ x, y, hurt }: { x: number; y: number; hurt: number | nul
 export type AllyMark = { n: number; at: Cell; img: string; label: string; /** It does nothing by itself: drawn smaller, without a number. */ object: boolean; /** From the other side. */ foe?: boolean; /** The share of its life left, when it has one. */ life?: number; /** Its shield, as a share of its life. */ shield?: number; /** Another player, not a summon: drawn as a character. `n` is then under -1. */ hero?: { cls: string; sex: "m" | "f"; icons: Partial<Record<SlotId, string>> } };
 
 /** A summon, drawn by 1DIFF: a standing token with the icon of the spell that brought it, and its number. */
-function Token({ ally, x, y, on, clip, hurt, ghost, states }: { ally: AllyMark; x: number; y: number; on: boolean; clip: string; hurt: number | null; ghost?: boolean; states?: string[] }) {
+function Token({ ally, x, y, on, clip, hurt }: { ally: AllyMark; x: number; y: number; on: boolean; clip: string; hurt: number | null }) {
   const [base, ring] = ally.foe ? ["#8f2f2a", "#ff9a8d"] : ["#6d4591", "#c79be8"];
   return (
-    <g style={{ transform: `translate(${x}px, ${y}px)` }} className={cn("motion-safe:transition-transform motion-safe:duration-300", ghost && "opacity-50")} role="img" aria-label={ally.object ? ally.label : `${ally.n}. ${ally.label}`}>
+    <g style={{ transform: `translate(${x}px, ${y}px)` }} className="motion-safe:transition-transform motion-safe:duration-300" role="img" aria-label={ally.object ? ally.label : `${ally.n}. ${ally.label}`}>
       <g key={hurt ?? 0} className={cn(hurt !== null && "poutch-shake")}>
       <g transform={ally.object ? "scale(.62)" : "scale(.7)"}>
       <ellipse cy={1} rx={13} ry={5.5} fill="#000" opacity={0.3} />
@@ -94,7 +93,6 @@ function Token({ ally, x, y, on, clip, hurt, ghost, states }: { ally: AllyMark; 
       </g>
       </g>
       {ally.life !== undefined && (!ally.object || ally.life < 1) && <g transform={`translate(0 ${ally.object ? -30 : -34}) scale(.75)`}><LifeBar y={0} share={ally.life} shield={ally.shield} foe={!!ally.foe} /></g>}
-      {!!states?.length && <g transform="scale(.8)"><StateMarks list={states} y={-57} /></g>}
     </g>
   );
 }
@@ -108,20 +106,13 @@ const LifeBar = ({ y, share, shield = 0, foe }: { y: number; share: number; shie
   </g>
 );
 
-/** The states someone is in, small, over its life bar. */
-const StateMarks = ({ list, y }: { list: string[]; y: number }) => (
-  <g transform={`translate(0 ${y})`}>
-    {list.slice(0, 4).map((k, i, l) => <g key={k} transform={`translate(${(i - (l.length - 1) / 2) * 15} 0)`}><circle r={7} fill="#1a0f0d" stroke="#fff" strokeOpacity={0.7} strokeWidth={0.8} /><svg x={-5} y={-5} width={10} height={10}><StatIcon k={k} className="size-full" /></svg></g>)}
-  </g>
-);
-
 /** The figure of a character on the board: small enough to leave the cells and the blocks around it in sight. */
 const FIGURE = { w: 55, h: 64, foot: 58 };
 /** Travelled by a finger before it moves the view instead of touching a cell. */
 const SLOP = 8;
 
 /** The arena, over the whole screen: decor, colours of the cells, blocks, the character in its gear, the dummy, and the last hit. */
-export function PoutchBoard({ field, insets, me, dummy, walls, tint, onCell, onAim, onSee, aim, onDummy, carried, land, forecasts, traps, allies, who, onAlly, states, ghosts, cls, sex, icons, rival, life, shields, wide = false, fx, labels }: {
+export function PoutchBoard({ field, insets, me, dummy, walls, tint, onCell, onAim, onSee, aim, onDummy, carried, land, forecasts, traps, allies, who, onAlly, cls, sex, icons, rival, life, shields, wide = false, fx, labels }: {
   field: Field;
   /** Height taken by the bars at the top and at the bottom of the screen: the fight stays between them. */
   insets: { top: number; bottom: number };
@@ -146,10 +137,6 @@ export function PoutchBoard({ field, insets, me, dummy, walls, tint, onCell, onA
   who: number;
   /** Touching this summon, not only the cell under it, chooses it. */
   onAlly: (n: number) => boolean;
-  /** The states of the fighters, as icons over their heads. */
-  states?: ReadonlyMap<number, string[]>;
-  /** Those who hide: drawn see-through, where they are for their own side, where they were last seen for the other. */
-  ghosts?: ReadonlySet<number>;
   cls: string; sex: "m" | "f"; icons: Partial<Record<SlotId, string>>;
   /** Another player instead of the dummy. */
   rival?: { cls: string; sex: "m" | "f"; icons: Partial<Record<SlotId, string>>; label: string };
@@ -292,7 +279,7 @@ export function PoutchBoard({ field, insets, me, dummy, walls, tint, onCell, onA
               {pieces.map(({ c, kind, ally }) => {
                 const { x, y } = px(c);
                 if (kind === "wall") return <Block key={`w${key(c)}`} c={c} />;
-                if (ally && !ally.hero) return <Token key={`a${ally.n}`} ally={ally} x={x} y={y} on={ally.n === who} clip={`${id}t`} hurt={hurtOf(ally.n)} ghost={ghosts?.has(ally.n)} states={states?.get(ally.n)} />;
+                if (ally && !ally.hero) return <Token key={`a${ally.n}`} ally={ally} x={x} y={y} on={ally.n === who} clip={`${id}t`} hurt={hurtOf(ally.n)} />;
                 if (kind === "dummy" && !rival) return <Dummy key="dummy" x={x} y={carried ? y - 46 : y} hurt={hurtOf(-1)} />;
                 const hero = ally?.hero ? { n: ally.n, ...ally.hero, label: ally.label, left: ally.life, shield: ally.shield } : kind === "me" ? { n: 0, cls, sex, icons, label: labels.me, left: life?.me, shield: shields?.me } : { n: -1, ...rival!, left: life?.dummy, shield: shields?.dummy };
                 // Aiming at someone behind: who stands in front lets them be seen.
@@ -305,9 +292,9 @@ export function PoutchBoard({ field, insets, me, dummy, walls, tint, onCell, onA
                   <g key={`h${hero.n}`} style={{ transform: `translate(${x - FIGURE.w / 2}px, ${y - FIGURE.foot}px)` }} className={cn("motion-safe:transition-[transform,opacity] motion-safe:duration-300", hero.left !== undefined && hero.left <= 0 ? "opacity-25" : hides && "opacity-40")}>
                     <ellipse cx={FIGURE.w / 2} cy={FIGURE.foot + 1} rx={11} ry={4.5} fill="#000" opacity={0.35} />
                     <g key={fx?.id ?? 0} className={cn(strikes && "poutch-lunge", hurt !== null && !strikes && "poutch-shake")} style={{ "--lx": `${toward}px` } as CSSProperties}>
-                      <svg width={FIGURE.w} height={FIGURE.h} opacity={ghosts?.has(hero.n) ? 0.5 : undefined}><ClassFigure cls={hero.cls} sex={hero.sex} icons={hero.icons} label={hero.label} className="size-full" /></svg>
+                      <svg width={FIGURE.w} height={FIGURE.h}><ClassFigure cls={hero.cls} sex={hero.sex} icons={hero.icons} label={hero.label} className="size-full" /></svg>
                     </g>
-                    {hero.left !== undefined && hero.left > 0 && <g transform={`translate(${FIGURE.w / 2} 0)`}><LifeBar y={-4} share={hero.left} shield={hero.shield} foe={ally ? !!ally.foe : hero.n < 0} />{!!states?.get(hero.n)?.length && <StateMarks list={states.get(hero.n)!} y={hero.shield ? -20 : -16} />}</g>}
+                    {hero.left !== undefined && hero.left > 0 && <g transform={`translate(${FIGURE.w / 2} 0)`}><LifeBar y={-4} share={hero.left} shield={hero.shield} foe={ally ? !!ally.foe : hero.n < 0} /></g>}
                   </g>
                 );
               })}

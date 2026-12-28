@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { BookOpen, Check, ChevronsUp, Construction, Hourglass, LayoutGrid, Lock, Move, PawPrint, Shield, Swords, Target as TargetIcon, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { familiesOf, forSelf, isUsable, type Family, type SimSpell } from "../poutch/spells";
-import { isState, type BuffStat } from "../spell-damage";
+import type { BuffStat } from "../spell-damage";
 import { StatIcon } from "./stat-icon";
 import type { Bind } from "./tip";
 
@@ -123,12 +123,11 @@ export function WhoButton({ img, name, ap, mp, on, life, onPick }: { img?: strin
   );
 }
 
-const PERCENT = new Set<BuffStat>(["crit", "finalDmg", "meleeDmg", "rangedDmg", "spellDmg", "taken", "res", "meleeRes", "rangedRes", "erosion", "healTaken"]);
-const BURDENS = new Set<BuffStat>(["grounded", "peaceful", "unhealable", "disarmed"]);
+const PERCENT = new Set<BuffStat>(["crit", "finalDmg", "meleeDmg", "rangedDmg", "spellDmg", "taken", "res", "meleeRes", "rangedRes"]);
 /** Bonuses that have no line in the character sheet borrow the closest icon. */
 export const BONUS_ICON: Partial<Record<BuffStat, string>> = { base: "dmg", reach: "range", taken: "dmg", regen: "heal", free: "flee", res: "surv" };
 /** Does it hold back the one who has it? */
-export const isBad = (b: { stat: BuffStat; value: number }) => (BURDENS.has(b.stat) || (b.stat === "taken" || b.stat === "poison" || b.stat === "erosion" ? b.value > 0 : b.value < 0));
+export const isBad = (b: { stat: BuffStat; value: number }) => (b.stat === "taken" || b.stat === "poison" ? b.value > 0 : b.value < 0);
 /** One spell can lengthen the range of thirty: said once. */
 export const tidy = <T extends { stat: BuffStat; spell?: number }>(l: T[]) => l.filter((b, i) => b.stat !== "reach" || l.findIndex((o) => o.stat === "reach" && o.spell === b.spell) === i);
 /** How a bonus is written: what it gives, and for how long. */
@@ -136,7 +135,7 @@ export function useBonusText() {
   const t = useTranslations("Dofus");
   const lang = useLocale();
   return {
-    buffText: (b: { stat: BuffStat; value: number }) => (isState(b.stat) ? t(`poutchBuff_${b.stat}`) : `${b.value < 0 || b.stat === "poison" ? "−" : "+"}${Math.abs(b.value).toLocaleString(lang)}${PERCENT.has(b.stat) ? " %" : ""} ${t(`poutchBuff_${b.stat}`)}`),
+    buffText: (b: { stat: BuffStat; value: number }) => (b.stat === "free" ? t("poutchBuff_free") : `${b.value < 0 || b.stat === "poison" ? "−" : "+"}${Math.abs(b.value).toLocaleString(lang)}${PERCENT.has(b.stat) ? " %" : ""} ${t(`poutchBuff_${b.stat}`)}`),
     whenText: ({ turns, wait }: { turns: number; wait: number }) => (wait > 0 ? t("poutchIn", { n: wait }) : turns < 0 ? t("poutchWholeFight") : turns === 0 ? t("poutchThisTurn") : t("poutchTurns", { n: turns })),
   };
 }

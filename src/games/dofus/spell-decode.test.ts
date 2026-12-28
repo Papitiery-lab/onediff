@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { decode, settle, sureBuffs, verdict, extras, glyphs, barredBy, firmOf } from "../../../scripts/dofus-spell-decode.mjs";
+import { decode, settle, sureBuffs, verdict, extras, glyphs } from "../../../scripts/dofus-spell-decode.mjs";
 
 const line = (o: object) => ({ actionId: 98, diceNum: 20, diceSide: 24, triggers: "I", targetMask: "a,A", random: 0, delay: 0, duration: 0, zoneDescr: { shape: 80, param1: 1, param2: 0 }, ...o });
 const read = (l: object[], text = "Occasionne des dommages Air, Feu.") => verdict([{ ...decode(l), c: decode([]) }], text);
@@ -82,14 +82,5 @@ describe("effects other than damage", () => {
   it("reads a glyph: when it works, for how long, what it does", () => {
     const g = glyphs([line(401, { diceNum: 7, diceSide: 3, duration: 2, value: 158, zoneDescr: { shape: 67, param1: 3, param2: 0 } })], () => [{ grade: 3, effects: [line(96, { diceNum: 28, diceSide: 32, duration: 0, zoneDescr: { shape: 67, param1: 3, param2: 0 } }), line(950)] }]);
     expect(g).toEqual([["start", 2, 67, 3, 0, [["d", "w", 28, 32, 67, 3, 0]], []]]);
-  });
-  it("reads the states that change a fight, with who they are for", () => {
-    const state = (id: number, o: object = {}) => line(950, { diceNum: 0, diceSide: 0, value: id, duration: 1, targetMask: "a,A", ...o });
-    const kinds = (l: object[]) => (extras(l) as [string][]).map((r) => r[0]);
-    expect([7, 6, 97, 157, 218, 76, 42, 96].map((id) => kinds([state(id)])[0])).toEqual(["grounded", "rooted", "fixed", "steady", "peaceful", "unhealable", "disarmed", "free"]);
-    // A state that only one class uses is left out.
-    expect(kinds([state(999999)])).toEqual([]);
-    expect(barredBy("HS!7&HS!6")).toEqual(["grounded", "rooted"]);
-    expect(firmOf([{ ...state(7), dispellable: 3 }, { ...state(76), dispellable: 1 }])).toEqual(["grounded"]);
   });
 });

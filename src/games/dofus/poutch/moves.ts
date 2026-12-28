@@ -1,4 +1,4 @@
-import type { Move, State, TrapEffect, TrapKind } from "../spell-damage";
+import type { Move, TrapEffect, TrapKind } from "../spell-damage";
 import { aligned, dist, inside, inZone, key, same, type Cell, type Field } from "./grid";
 
 /**
@@ -12,8 +12,6 @@ import { aligned, dist, inside, inZone, key, same, type Cell, type Field } from 
 export type Laid = { n: number; spell: number; at: Cell; kind: TrapKind; /** Laid by the other side than the caster's (a duel). */ foe?: true };
 /** Someone else of the caster's side: a summon (n > 0), or the player (n = 0) when a summon is the one casting. `foe`: of the other side, beside the dummy (a duel). */
 export type Body = { n: number; at: Cell; before: Cell | null; foe?: true; /** Nothing pushes nor pulls it; it does not swap places. */ rooted?: true; still?: true };
-/** What nothing does to someone: `push` = pushed, pulled, or running up and back; `port` = teleported or swapped. */
-export type Hold = { push: boolean; port: boolean };
 /** Who is who: the caster, the dummy, or a body of the caster's side by its number. */
 export type Who = "me" | "dummy" | number;
 /** A trap that went off. `hits`: its lines that reach the dummy, and how far it stood from the centre. The rest reads as for a spell. */
@@ -22,7 +20,7 @@ export type Sprung = {
   hits: Extract<TrapEffect, { do: "hit" }>[]; mp: number; taken: { n: number; turns: number } | null;
   went: number; meWent: number; crash: number;
   /** Everyone of the side it was laid against that it reaches, the dummy as well as the others (a duel). */
-  reached: { who: Who; at: Cell; away: number; hits: Extract<TrapEffect, { do: "hit" }>[]; mp: number; taken: { n: number; turns: number } | null; crash: number; states: { state: State; turns: number }[] }[];
+  reached: { who: Who; at: Cell; away: number; hits: Extract<TrapEffect, { do: "hit" }>[]; mp: number; taken: { n: number; turns: number } | null; crash: number }[];
 };
 export type Places = {
   me: Cell; dummy: Cell; walls: ReadonlySet<string>;
@@ -36,8 +34,6 @@ export type Places = {
   field?: Field;
   /** The player, who laid the traps and carries the dummy: the caster, unless a summon casts. */
   owner?: "me" | 0;
-  /** Those a state holds in place (a duel). */
-  holds?: ReadonlyMap<Who, Hold>;
 };
 /** `crash`: cells the dummy could not cover because something stopped its push. `went`: cells it covered. `sprung`: the traps set off, in the order they went off. */
 export type Moved = Places & { traps: Laid[]; allies: Body[]; crash: number; went: number; sprung: Sprung[]; /** Everybody whose push was stopped, with the cells left. */ crashes: { who: Who; cells: number }[] };
@@ -79,7 +75,7 @@ const mirror = (c: Cell, center: Cell): Cell => ({ x: 2 * center.x - c.x, y: 2 *
 
 /** The board while things move. Every movement goes through here, so that no trap is missed. */
 function board(start: Places) {
-  const { walls, field, holds } = start;
+  const { walls, field } = start;
   const owner = start.owner ?? "me";
   const s = {
     me: { at: start.me, before: start.meBefore }, dummy: { at: start.dummy, before: start.dummyBefore }, allies: (start.allies ?? []).map((a) => ({ ...a })),
@@ -108,7 +104,7 @@ function board(start: Places) {
   };
   const swap = (who: Who) => {
     const b = body(who);
-    if (("still" in b && b.still) || holds?.get(who)?.port || holds?.get("me")?.port) return;
+    if ("still" in b && b.still) return;
     [s.me.before, b.before] = [s.me.at, b.at];
     [s.me.at, b.at] = [b.at, s.me.at];
     // The dummy stays on the shoulders of who carries it.
@@ -118,7 +114,7 @@ function board(start: Places) {
   const shove = (who: Who, m: Pick<Move, "kind" | "cells">, from: Cell) => {
     const pull = m.kind === "pull";
     const b = body(who);
-    if (("rooted" in b && b.rooted) || holds?.get(who)?.push) return { went: 0, crash: 0 };
+    if ("rooted" in b && b.rooted) return { went: 0, crash: 0 };
     const was = b.at;
     const dir = pull ? heading(was, from) : heading(from, was);
     if (!dir) return { went: 0, crash: 0 };
@@ -137,7 +133,7 @@ function board(start: Places) {
     const against = (w: Who) => (w === "me" ? !!t.foe : w === "dummy" ? !t.foe : !!s.allies.find((a) => a.n === w)!.foe === !t.foe);
     const mark = (w: Who) => {
       let r = out.reached.find((x) => x.who === w);
-      if (!r) out.reached.push((r = { who: w, at: then.get(w)!, away: dist(t.at, then.get(w)!), hits: [], mp: 0, taken: null, crash: 0, states: [] }));
+      if (!r) out.reached.push((r = { who: w, at: then.get(w)!, away: dist(t.at, then.get(w)!), hits: [], mp: 0, taken: null, crash: 0 }));
       return r;
     };
     for (const e of t.kind.effects) {
@@ -147,14 +143,13 @@ function board(start: Places) {
           const r = mark(w);
           if (e.do === "hit") r.hits.push(e);
           else if (e.do === "mp") r.mp += e.n;
-          else if (e.do === "state") r.states.push({ state: e.state, turns: e.turns });
           else r.taken = { n: e.n, turns: e.turns };
         }
         if (t.foe) continue;
         if (held || !zone(e.do === "hit" ? e.hit : e.zone, then.get("dummy")!)) continue;
         if (e.do === "hit") out.hits.push(e);
         else if (e.do === "mp") out.mp += e.n;
-        else if (e.do === "taken") out.taken = { n: e.n, turns: e.turns };
+        else out.taken = { n: e.n, turns: e.turns };
         continue;
       }
       const m = e.move;
@@ -171,12 +166,12 @@ function board(start: Places) {
   const turn = (who: Who, center: Cell) => {
     const was = body(who).at;
     const to = mirror(was, center);
-    if (!free(to) || holds?.get(who)?.port) return { went: 0, crash: 0 };
+    if (!free(to)) return { went: 0, crash: 0 };
     go(who, to);
     return { went: dist(was, to), crash: 0 };
   };
   const end = (crash = 0, went = 0, crashes: Moved["crashes"] = []): Moved => ({
-    me: s.me.at, meBefore: s.me.before, dummy: s.dummy.at, dummyBefore: s.dummy.before, allies: s.allies, carried: s.carried, traps: s.traps, sprung: s.sprung, walls, field, owner, holds, crash, went, crashes,
+    me: s.me.at, meBefore: s.me.before, dummy: s.dummy.at, dummyBefore: s.dummy.before, allies: s.allies, carried: s.carried, traps: s.traps, sprung: s.sprung, walls, field, owner, crash, went, crashes,
   });
   return { s, body, wall, free, taken, trapped, go, swap, shove, turn, end };
 }
@@ -228,7 +223,7 @@ export function play(moves: Move[], start: Places, aim: Cell): Moved {
       }
       case "advance":
       case "recoil": {
-        const dir = first !== undefined && !start.holds?.get("me")?.push && (m.kind === "advance" ? heading(s.me.at, b.body(first).at) : heading(b.body(first).at, s.me.at));
+        const dir = first !== undefined && (m.kind === "advance" ? heading(s.me.at, b.body(first).at) : heading(b.body(first).at, s.me.at));
         if (dir) {
           const r = slide(s.me.at, dir, m.cells, (c) => wall(c) || b.taken(c, "me"), b.trapped, m.kind === "advance" ? b.body(first).at : undefined);
           b.go("me", r.at);
@@ -238,7 +233,6 @@ export function play(moves: Move[], start: Places, aim: Cell): Moved {
         break;
       }
       case "jump": {
-        if (start.holds?.get("me")?.port) break;
         if (free(aim)) b.go("me", aim);
         else if (m.shape === 108 && !same(aim, s.me.at)) {
           // "The first free cell between the target and the caster".
@@ -265,7 +259,7 @@ export function play(moves: Move[], start: Places, aim: Cell): Moved {
       case "back": {
         for (const w of [...reached, ...(onMe ? ["me" as const] : [])]) {
           const { before } = b.body(w);
-          if (before && free(before) && !start.holds?.get(w)?.port) b.go(w, before);
+          if (before && free(before)) b.go(w, before);
         }
         break;
       }

@@ -6,7 +6,7 @@ import { Move } from "lucide-react";
 import { elementOf, type Attacker } from "../poutch/damage";
 import type { Note } from "../poutch/duel";
 import type { SimSpell } from "../poutch/spells";
-import { isState, range as span, type BuffStat, type Extra, type Glyph, type TrapKind } from "../spell-damage";
+import { range as span, type BuffStat, type Extra, type Glyph, type TrapKind } from "../spell-damage";
 import { BONUS_ICON, useBonusText } from "./spell-bar";
 import { EL_COLOR, EL_STAT, StatIcon } from "./stat-icon";
 
@@ -16,13 +16,12 @@ export const trapColor = (k: TrapKind, a: Attacker) => { const el = elOfTrap(k, 
 export const trapEl = elOfTrap;
 export const glyphColor = (g: Pick<Glyph, "hits">, a: Attacker) => (g.hits.length ? EL_COLOR[elementOf(g.hits[0].el, a.chars)] : "#c9a227");
 
-export const NOTE_COLOR: Record<Note["kind"], string> = { hurt: "#dc2626", heal: "#db2777", shield: "#0d8f86", ap: "#2563eb", mp: "#15803d", state: "#6d28d9" };
+export const NOTE_COLOR: Record<Note["kind"], string> = { hurt: "#dc2626", heal: "#db2777", shield: "#0d8f86", ap: "#2563eb", mp: "#15803d" };
 /** "+120 HP", "−2 AP": what happened to someone. */
 export function useNoteText() {
   const t = useTranslations("Dofus");
   const lang = useLocale();
-  return ({ kind, n, odds, state }: Pick<Note, "kind" | "n" | "odds" | "state">) => {
-    if (kind === "state") return state === "seen" ? t("koliSeen") : state === "shorten" ? t("koliShortened", { n: Math.abs(n) }) : t(`poutchBuff_${state ?? "free"}`);
+  return ({ kind, n, odds }: Pick<Note, "kind" | "n" | "odds">) => {
     if (odds) return t("koliOdds", { sign: n < 0 ? "−" : "+", max: odds.max, what: t(`stat.${kind as "ap" | "mp"}`), chance: Math.round(odds.chance * 100) });
     const v = Math.abs(n).toLocaleString(lang, { maximumFractionDigits: kind === "ap" || kind === "mp" ? 1 : 0 });
     if (kind === "hurt") return `−${v}`;
@@ -39,9 +38,9 @@ export function TrapDetail({ trap, atk, cells }: { trap: TrapKind; atk: Attacker
       <ul className="space-y-0.5 text-sm">
         {trap.effects.map((e, i) => (
           <li key={i} className="flex items-start gap-1.5">
-            {e.do === "move" ? <Move className="mt-0.5 size-4 shrink-0 text-info-text" aria-hidden /> : <StatIcon k={e.do === "hit" ? EL_STAT[elementOf(e.hit.el, atk.chars)] : e.do === "mp" ? "mp" : e.do === "state" ? (BONUS_ICON[e.state] ?? e.state) : "dmg"} className="mt-0.5" />}
+            {e.do === "move" ? <Move className="mt-0.5 size-4 shrink-0 text-info-text" aria-hidden /> : <StatIcon k={e.do === "hit" ? EL_STAT[elementOf(e.hit.el, atk.chars)] : e.do === "mp" ? "mp" : "dmg"} className="mt-0.5" />}
             <span>
-              {e.do === "hit" ? t("poutchBase", { el: t(`poutchEl_${elementOf(e.hit.el, atk.chars)}`), n: span(e.hit) }) : e.do === "move" ? t(`poutchMove_${e.move.kind}`, { n: e.move.cells }) : e.do === "mp" ? t("poutchTrapMp", { n: e.n }) : e.do === "state" ? `${t(`poutchBuff_${e.state}`)}${t("koliColon")}${t(`koliState_${e.state}`)} (${t("poutchTurns", { n: e.turns })})` : buffText({ stat: "taken", value: e.n })}
+              {e.do === "hit" ? t("poutchBase", { el: t(`poutchEl_${elementOf(e.hit.el, atk.chars)}`), n: span(e.hit) }) : e.do === "move" ? t(`poutchMove_${e.move.kind}`, { n: e.move.cells }) : e.do === "mp" ? t("poutchTrapMp", { n: e.n }) : buffText({ stat: "taken", value: e.n })}
               {e.do === "hit" && e.life ? `, ${t(`poutchTrapLife_${e.life}`)}` : ""}
               {e.do === "hit" && String.fromCharCode(e.hit.shape) !== "P" ? `, ${t(String.fromCharCode(e.hit.shape) === "O" ? "poutchTrapAt" : "poutchTrapWithin", { n: e.hit.p1 })}` : ""}
             </span>
@@ -77,10 +76,6 @@ function useExtraText(atk: Attacker) {
     if (m && e.min >= 100) return { icon: "mpLoss", text: `${t("koliRooted")}${lasts}` };
     if (e.min >= 100 && (e.kind === "meleeRes" || e.kind === "rangedRes")) return { icon: e.kind, text: `${t(e.kind === "meleeRes" ? "koliImmuneMelee" : "koliImmuneRanged")}${lasts}` };
     if (m) return { icon: `${m[1]}Loss`, text: `${t(m[2] === "+" ? "koliSteals" : m[2] === "!" ? "koliTakesSure" : "koliTakes", { n: e.min, what: t(`stat.${m[1] as "ap" | "mp"}`) })}${e.wait || e.turns > 1 ? lasts : ""}` };
-    if (e.kind === "reveal") return { icon: "seen", text: t("koliReveals") };
-    if (e.kind === "shorten") return { icon: "shorten", text: t("koliShortens", { n: e.min }) };
-    if (e.kind === "vit") return { icon: "vit", text: `+${n} % ${t("poutchBuff_vit")}${e.to === 2 ? ` ${t("koliOnCaster")}` : ""}${lasts}` };
-    if (isState(e.kind)) return { icon: BONUS_ICON[e.kind] ?? e.kind, text: `${t(`poutchBuff_${e.kind}`)}${t("koliColon")}${t(`koliState_${e.kind}`)}${lasts}` };
     const stat = e.kind as BuffStat;
     return { icon: BONUS_ICON[stat] ?? stat, text: `${buffText({ stat, value: e.min })}${lasts}` };
   };

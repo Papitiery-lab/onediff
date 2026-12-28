@@ -60,8 +60,6 @@ export type SimSpell = {
   dies: boolean;
   clears: boolean;
   needs: SpellDamage["needs"];
-  barred: SpellDamage["barred"];
-  firm: SpellDamage["firm"];
   common: boolean;
   status: SimStatus;
   /** The weapon of the build, used like a spell. `others` = its effects that are not counted. */
@@ -117,8 +115,6 @@ const build = (s: Raw, common: boolean): SimSpell => {
     dies: !!d?.dies,
     clears: !!d?.clears,
     needs: d?.needs ?? null,
-    barred: d?.barred ?? [],
-    firm: d?.firm ?? [],
     common,
     status,
   };
@@ -161,7 +157,7 @@ export function weaponOf(it: Item | undefined, forged?: Forged): SimSpell | null
     range: { min: r[0], max: r[1], line: !!l, sight: true, diagonal: !!d }, rangeBoost: false,
     critChance: c, perTurn: m > 0 ? m : null, perTarget: null, cooldown: 0, firstTurn: 0,
     hits, crit: c > 0 ? hits.map((h) => ({ ...h, min: h.min + cb, max: h.max + cb })) : [],
-    buffs: [], maxStack: null, once: false, unsureBuffs: false, moves: [], otherMoves: false, hiddenDamage: false, trap: null, summon: null, gifts: [], extras: [], glyphs: [], perHead: null, onSummons: null, elemental: false, dies: false, clears: false, needs: null, barred: [], firm: [], common: false,
+    buffs: [], maxStack: null, once: false, unsureBuffs: false, moves: [], otherMoves: false, hiddenDamage: false, trap: null, summon: null, gifts: [], extras: [], glyphs: [], perHead: null, onSummons: null, elemental: false, dies: false, clears: false, needs: null, common: false,
     status: hits.length ? "simulated" : "no",
     weapon: { others: it.f.filter((e) => WEAPON_OTHER.has(e[0])) },
   };
@@ -196,17 +192,10 @@ export function duelFamiliesOf(s: SimSpell): Family[] {
 
 export const isUsable = (s: SimSpell) => s.status !== "no" && s.needs !== "evolved";
 
-/** Effects our fight does not know, read in the French text. */
-const UNKNOWN = /téléfrag|intercepte|partage les dommages|renvoie|illusion|\bcarte|\brage\b|combo/i;
-/** Those it knows, but does not find in every spell that talks about them. */
-const PLAYED: [RegExp, RegExp][] = [
-  [/érod/i, /^erosion$/], [/soins reçus/i, /^healTaken$/], [/insoignable/i, /^unhealable$/], [/pesanteur/i, /^grounded$/], [/inébranlable/i, /^steady$/], [/indéplaçable/i, /^fixed$/], [/enracin/i, /^rooted$/],
-  [/invisib/i, /^(hidden|reveal)$/], [/pacifiste/i, /^peaceful$/], [/durée des effets/i, /^shorten$/], [/vitalité/i, /^vit$/],
-];
-const kindsOf = (s: Pick<SimSpell, "extras" | "glyphs" | "trap">) => [...s.extras, ...s.glyphs.flatMap((g) => g.extras)].map((e) => e.kind).concat(s.trap?.effects.flatMap((e) => (e.do === "state" ? [e.state] : [])) ?? []);
+/** Effects our fight does not know: erosion, healing cut, states that hold in place, effects made shorter, and so on. Read in the French text. */
+const UNKNOWN = /érod|soins reçus|insoignable|pesanteur|inébranlable|indéplaçable|enracin|invisib|pacifiste|téléfrag|durée des effets|vitalité|intercepte|partage les dommages|renvoie|illusion/i;
 /** Does the fight leave out a part of what this spell does? */
-export const partly = (s: SimSpell) => s.hiddenDamage || s.status === "partial" || s.unsureBuffs || s.otherMoves || !!s.weapon?.others.length || UNKNOWN.test(s.text[0])
-  || PLAYED.some(([told, kind]) => told.test(s.text[0]) && !kindsOf(s).some((k) => kind.test(k)));
+export const partly = (s: SimSpell) => s.hiddenDamage || s.status === "partial" || s.unsureBuffs || s.otherMoves || !!s.weapon?.others.length || UNKNOWN.test(s.text[0]);
 
 /** What a player already did with a spell, to apply its cast limits. */
 export type Cast = { spell: number; turn: number; onTarget: boolean };
