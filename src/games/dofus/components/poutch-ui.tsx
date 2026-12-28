@@ -3,7 +3,7 @@
 /* The Poutch: the fight takes the whole page, everything else is laid over the arena. */
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { BookOpen, BrickWall, ChevronDown, ChevronsUp, Footprints, Info, LayoutGrid, ListFilter, Move, PawPrint, RotateCcw, ScrollText, Shirt, SlidersHorizontal, Swords, Target as TargetIcon, Undo2, Volume2, VolumeX, X, Zap, type LucideIcon } from "lucide-react";
+import { BookOpen, BrickWall, ChevronDown, ChevronsUp, Footprints, Info, LayoutGrid, ListFilter, Map as MapIcon, Move, PawPrint, RotateCcw, ScrollText, Shirt, SlidersHorizontal, Swords, Target as TargetIcon, Undo2, Volume2, VolumeX, X, Zap, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Link } from "@/i18n/navigation";
 import { toast } from "@/components/common/toaster";
@@ -26,9 +26,9 @@ import { newId, useBuilds } from "./my-data";
 import { PASTED, pastedBuild } from "../pasted";
 import { GearPicker, type Pasted } from "./gear-picker";
 import { EffectList, EL_COLOR, EL_STAT, StatIcon, StatText } from "./stat-icon";
-import { ArenaPicker, ArenaPlan } from "./arena-picker";
+import { ArenaPicker } from "./arena-picker";
 import { FullPage, FullScreenButton, GLASS, ICON_BUTTON, Panel, useHeight } from "./full-screen";
-import { PoutchBoard, type Fx, type Tint } from "./poutch-board";
+import { FILL, PoutchBoard, type Fx, type Tint } from "./poutch-board";
 import { ClassPicker } from "./ui";
 import { officialArt } from "../look";
 import { useCatalog } from "./use-catalog";
@@ -741,7 +741,7 @@ export function PoutchUi() {
           <span className="min-w-0 flex-1 leading-tight"><b className="block truncate text-[13px]">{info ? classLabel(info, lang) : t("pickClass")}</b><span className="block truncate text-[11px] text-muted-foreground">{build?.name ?? t("poutchNoGear")}</span></span>
           <ChevronDown className="size-4 shrink-0" aria-hidden />
         </button>
-        <button type="button" onClick={() => toggle("map")} aria-expanded={open === "map"} aria-label={`${t("poutchMap")} : ${arena ? t("poutchArena", { n: arena.name }) : t("poutchTraining")}`} title={t("poutchMap")} className={ICON_BUTTON}><ArenaPlan arena={arena} className="size-8" /></button>
+        <button type="button" onClick={() => toggle("map")} aria-expanded={open === "map"} aria-label={`${t("poutchMap")} : ${arena ? t("poutchArena", { n: arena.name }) : t("poutchTraining")}`} title={t("poutchMap")} className={ICON_BUTTON}><MapIcon className="size-5" aria-hidden /></button>
         {opener("journal", ScrollText, "xl:hidden")}
         {opener("setup", SlidersHorizontal)}
         <button type="button" onClick={() => { setMute(!muted); setMuted(!muted); if (muted) playSound("bonus"); }} aria-pressed={!muted} aria-label={t("poutchSound")} title={t(muted ? "poutchSoundOff" : "poutchSoundOn")} className={cn(ICON_BUTTON, "aria-pressed:border-white/15")}>{muted ? <VolumeX className="size-5" aria-hidden /> : <Volume2 className="size-5" aria-hidden />}</button>
@@ -1108,6 +1108,11 @@ export function PoutchUi() {
               <input type="checkbox" checked={showAll} onChange={(e) => setShowAll(e.target.checked)} className="size-4" /> {t("poutchShowAll", { n: hidden })}
             </label>
           )}
+              <ul className="grid gap-1.5 text-[13px] text-muted-foreground" aria-label={t("poutchLegend")}>
+                {([["walk", "poutchLegendWalk"], ["range", "poutchLegendRange"], ["blocked", "poutchLegendBlocked"], ["zone", "poutchLegendZone"]] as const).map(([k, text]) => (
+                  <li key={k} className="flex items-center gap-2"><svg viewBox="0 0 44 22" className="h-4 w-8 shrink-0" aria-hidden><path d="M22 0L44 11L22 22L0 11Z" fill="#d2b68b" /><path d="M22 0L44 11L22 22L0 11Z" fill={FILL[k]} /></svg>{t(text)}</li>
+                ))}
+              </ul>
               <button type="button" onClick={() => { restart(); setOpen(null); }} className="flex h-11 w-full items-center justify-center gap-2 rounded-lg border border-white/20 text-sm font-semibold"><RotateCcw className="size-4" aria-hidden />{t("poutchReset")}</button>
               <p className="rounded-lg bg-mustard/15 px-3 py-2 text-xs">{t("poutchProvisionalNote")}</p>
               <p className="text-xs text-muted-foreground">{t("poutchVersion", { v: cat.meta.version, date: new Intl.DateTimeFormat(lang, { day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(cat.meta.at)) })} <Link href="/notes-de-version?jeu=dofus" className="font-medium underline underline-offset-2">{t("poutchNews")}</Link></p>

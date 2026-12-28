@@ -15,7 +15,7 @@ import { SpellFx, type FxKind } from "./spell-fx";
 export type Fx = { id: number; from: Cell; to: Cell; color: string; text: string | null; /** Second line, smaller. */ sub?: string; hit: boolean; melee: boolean; el: Element | null; kind: FxKind; /** Nothing was cast: we only say why. */ refused?: boolean };
 export type Tint = "range" | "blocked" | "zone" | "walk";
 
-const FILL: Record<Tint, string> = { range: "rgba(59,130,246,.62)", blocked: "rgba(59,130,246,.2)", zone: "rgba(239,68,68,.72)", walk: "rgba(34,160,84,.55)" };
+export const FILL: Record<Tint, string> = { range: "rgba(59,130,246,.62)", blocked: "rgba(59,130,246,.2)", zone: "rgba(239,68,68,.72)", walk: "rgba(34,160,84,.55)" };
 
 /** A trap on the board. `n`: its rank, 0 for the one being aimed. */
 export type TrapMark = { n: number; at: Cell; cells: Cell[]; color: string; label: string };

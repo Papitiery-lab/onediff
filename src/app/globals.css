@@ -877,7 +877,8 @@ main h1.text-center:not(.no-bar)::after {
 .fight-turn { grid-area: turn; }
 .fight-word { display: none; }
 .fight-reset { display: none; }
-.fight-spells { grid-template-rows: auto auto; }
+/* The edge fades out: more spells that way. The room at the end lets the last one out of the fade. */
+.fight-spells { grid-template-rows: auto auto; padding-right: 1.75rem; mask-image: linear-gradient(to left, transparent, #000 2rem); }
 .fight-panel { inset: auto 0 0; max-height: 86dvh; border-radius: 1rem 1rem 0 0; padding-bottom: env(safe-area-inset-bottom); }
 /* A short phone, or its browser's bars on: one row of spells leaves room for the arena. */
 @media (max-height: 740px) and (max-width: 1023px) {
