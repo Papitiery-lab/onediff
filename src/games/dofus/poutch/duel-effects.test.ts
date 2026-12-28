@@ -227,7 +227,9 @@ describe("states that let nothing through, and turns to wait", () => {
     expect(waitOf({ ...s, firstTurn: 1 }, 1, [])).toBe(1);
   });
   it("tells the spells it only plays in part", () => {
-    expect(partly(spell(hero(IOP), "Duel"))).toBe(true);
+    expect(partly(spell(hero(SACRI), "Sacrifice"))).toBe(true);
+    // Its states are all played now.
+    expect(partly(spell(hero(IOP), "Duel"))).toBe(false);
     expect(partly(spell(hero(IOP), "Couperet"))).toBe(false);
   });
 });

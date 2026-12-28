@@ -14,7 +14,7 @@ import type { Act } from "../poutch/brain";
 import type { Answer, Question } from "../poutch/brain.worker";
 import { total } from "../poutch/bonus";
 import { joined } from "../poutch/duel-effects";
-import { across, aimIn, birthsIn, castIn, costIn, foesOf, friendsOf, heroId, homeOnly, limitIn, maxRange, newDuel, onGround, passTurn, reachIn, refusalIn, roadsOf, roomOf, sideOf, strikeIn, unitAt, unitOf, unitsOf, usable, veiled, walkIn, type Duel, type Note, type Unit } from "../poutch/duel";
+import { across, aimIn, birthsIn, bumped, castIn, costIn, foesOf, friendsOf, heroId, homeOnly, limitIn, maxRange, newDuel, onGround, passTurn, reachIn, refusalIn, roadsOf, roomOf, sideOf, strikeIn, unitAt, unitOf, unitsOf, usable, veiled, walkIn, type Duel, type Note, type Unit } from "../poutch/duel";
 import { dist, inZone, key, same, TRAINING, type Cell } from "../poutch/grid";
 import { covers } from "../poutch/moves";
 import { heroOf, redrawn, type AnyBuild, type Setup } from "../poutch/setup";
@@ -27,7 +27,8 @@ import { FightLobby } from "./fight-lobby";
 import { FighterSheet } from "./fighter-sheet";
 import { FullPage, FullScreenButton, GLASS, ICON_BUTTON, Panel, useHeight } from "./full-screen";
 import { PoutchBoard, type Fx, type Tint, type TrapMark } from "./poutch-board";
-import { After, FamilyTabs, SpellList, tidy, useBonusText, WeaponButton, WhoButton, type Tab } from "./spell-bar";
+import { STATE_KINDS } from "../spell-damage";
+import { After, BONUS_ICON, FamilyTabs, SpellList, tidy, useBonusText, WeaponButton, WhoButton, type Tab } from "./spell-bar";
 import { SpellCard } from "./spell-card";
 import { glyphColor, NOTE_COLOR, trapColor, useNoteText } from "./spell-effects";
 import { EL_COLOR, StatIcon, StatText } from "./stat-icon";
@@ -142,11 +143,11 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved }: Seat & { cat: C
   const nameOf = (u: Unit) => (!u.mate ? playerName(u.seat) : u.mate.creature.double ? (spellNamed(u.seat, u.mate.spell)?.name[en] ?? u.mate.creature.name[en]) : u.mate.creature.name[en]);
   const imgOf = (u: Unit) => (u.mate ? (spellNamed(u.seat, u.mate.spell)?.img ?? "") : (cat.classBySlug.get(d.players[u.seat].hero.cls)?.img ?? ""));
   const isObject = (u: Unit) => !u.hero && !u.spells.length && u.mp <= 0;
-  const everyone = unitsOf(d);
-  /** The fight as the player knows it: a trap of the other side stays hidden until it goes off. */
-  const looked = sees && unitOf(d, sees.n);
+  /** The fight as the player knows it: a trap of the other side stays hidden until it goes off, and who hides stands where it was last seen. */
   const seen = useMemo(() => veiled(d, 0), [d]);
-  const me = unitOf(d, who) ?? unitOf(d, 0);
+  const everyone = unitsOf(seen);
+  const looked = sees && unitOf(seen, sees.n);
+  const me = unitOf(seen, who) ?? unitOf(seen, 0);
   const spell = mine && me && sel !== null ? me.spells.find((s) => s.id === sel) : undefined;
   const sound = (x: Parameters<typeof playSound>[0]) => { if (!muted) playSound(x); };
   const show = (f: Omit<Fx, "id">) => { setFx((old) => ({ id: (old?.id ?? 0) + 1, ...f })); sound(soundOf(f)); };
@@ -206,9 +207,19 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved }: Seat & { cat: C
     if (duel.over !== null) { setSel(null); setPinned(null); setOpen(null); setTimeout(() => sound(duel.over === 0 ? "bonus" : "turn"), 700); }
     else if (id === who && !unitOf(duel, id)) lead(0);
   };
+  /** Something stands in the way that nobody saw: it is spotted. */
+  const bump = (id: number, c: Cell) => {
+    const next = bumped(d, id, c);
+    if (!next) return false;
+    const found = unitsOf(next).find((u) => u.is.hidden && !same(u.last, unitOf(d, u.id)!.last))!;
+    show({ from: unitOf(d, id)!.at, to: found.last, color: NOTE_COLOR.state, text: t("koliBump"), hit: false, melee: false, el: null, kind: "bonus" });
+    setD(next);
+    setPinned(null);
+    return true;
+  };
   const goTo = (id: number, c: Cell) => {
     const w = walkIn(d, id, c, Math.random);
-    if (!w) return null;
+    if (!w) { bump(id, c); return null; }
     const u = unitOf(d, id)!;
     const by = u.hero ? null : nameOf(u);
     // Steps in a row make one line.
@@ -245,20 +256,21 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved }: Seat & { cat: C
     const went = "walk" in act ? goTo(act.who, act.walk) : null;
     if ("walk" in act && went && !same(went, act.walk)) return setNpc({ plans: npc.plans + 1, queue: npc.plans < PLANS ? null : rest, who: act.who });
     const fine = "walk" in act ? !!went : !!s && refusalIn(d, act.who, s, act.aim) === null;
+    if (s && "aim" in act && !fine) bump(act.who, act.aim);
     if (!fine) return setNpc(npc.plans < PLANS ? { ...npc, plans: npc.plans + 1, queue: null } : { ...npc, queue: rest });
     if (s && "aim" in act) cast(act.who, s, act.aim);
     setNpc({ ...npc, queue: rest, who: act.who });
   };
 
   /** Where the chosen spell goes off by itself: on the caster, or on the first enemy in reach. */
-  const byDefault = spell && me ? (homeOnly(spell) ? me.at : (foesOf(d, 0).sort((a, b) => Number(b.hero) - Number(a.hero)).find((f) => refusalIn(d, me.id, spell, f.at) === null)?.at ?? null)) : null;
-  const allowed = (c: Cell | null) => (spell && me && c && refusalIn(d, me.id, spell, aimIn(d, me, spell, c)) === null ? aimIn(d, me, spell, c) : null);
+  const byDefault = spell && me ? (homeOnly(spell) ? (limitIn(seen, me, spell) ? null : me.at) : (foesOf(seen, 0).sort((a, b) => Number(b.hero) - Number(a.hero)).find((f) => refusalIn(seen, me.id, spell, f.at) === null)?.at ?? null)) : null;
+  const allowed = (c: Cell | null) => (spell && me && c && refusalIn(seen, me.id, spell, aimIn(seen, me, spell, c)) === null ? aimIn(seen, me, spell, c) : null);
   const aim = spell ? (allowed(aimed) ?? allowed(pinned) ?? byDefault) : null;
   const shownAim = allowed(pinned) ?? byDefault;
   const expected = spell && me && aim ? strikeIn(seen, me, spell, aim) : null;
   /** What it brings beside its own damage, on average: heals, shields, AP and MP, and the traps it sets off. */
   const plan = spell && me && aim && (spell.extras.length || expected?.end?.sprung.length) ? joined(castIn(seen, me.id, spell, aim, null).event.notes) : [];
-  const newborn = spell?.summon && me && aim ? birthsIn(d, me, spell, aim) : null;
+  const newborn = spell?.summon && me && aim ? birthsIn(seen, me, spell, aim) : null;
   const avg = (h: NonNullable<typeof expected>["hits"][number]) => Math.round((h.normal?.avg ?? 0) + h.push);
   const trapped = (id: number) => Math.round(plan.reduce((n, x) => n + (x.id === id && x.kind === "hurt" ? x.n : 0), 0));
   const forecasts = everyone.flatMap((u) => {
@@ -267,7 +279,7 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved }: Seat & { cat: C
     const more = plan.filter((x) => x.id === u.id && x.kind !== "hurt").map((x) => (x.odds || Number.isInteger(x.n) ? noteText(x) : `≈ ${noteText(x)}`));
     return n > 0 || more.length ? [{ at: h?.at ?? u.at, text: [n > 0 && (more.length ? t("koliAbout", { n }) : `≈ ${n}`), ...more].filter(Boolean).join("\n") }] : [];
   });
-  const sum = (expected?.hits.reduce((n, h) => n + avg(h), 0) ?? 0) + foesOf(d, 0).reduce((n, u) => n + trapped(u.id), 0);
+  const sum = (expected?.hits.reduce((n, h) => n + avg(h), 0) ?? 0) + foesOf(seen, 0).reduce((n, u) => n + trapped(u.id), 0);
   /** Where the fighter can walk, and the walk being shown: leaving the side of an enemy costs more. */
   const roads = mine && !spell && me ? roadsOf(seen, me.id) : null;
   const costText = (ap: number, mp: number) => [ap > 0 && noteText({ kind: "ap", n: -ap }), mp > 0 && noteText({ kind: "mp", n: -mp })].filter(Boolean).join(", ");
@@ -276,12 +288,12 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved }: Seat & { cat: C
   if (road && (road.ap || road.n > road.cells)) forecasts.push({ at: road.c, text: costText(road.ap, road.n) });
   const heldBack = !!roads && [...roads.values()].some((r) => r.ap || r.n > r.cells);
 
-  const stuck = roads?.size === 1 && !!me && me.mp > 0 && foesOf(d, 0).some((f) => dist(f.at, me.at) === 1);
+  const stuck = roads?.size === 1 && !!me && me.mp > 0 && foesOf(seen, 0).some((f) => dist(f.at, me.at) === 1);
 
   /** The colour of the cells: where the chosen spell goes, or where the fighter can walk. */
   const zones = useMemo(() => {
     const out = new Map<string, Tint>();
-    const u = unitOf(d, who);
+    const u = unitOf(seen, who);
     if (d.playing !== 0 || d.over !== null || !u) return out;
     const s = u.spells.find((x) => x.id === sel);
     if (!s) {
@@ -289,8 +301,8 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved }: Seat & { cat: C
       return out;
     }
     for (const c of d.field.cells) {
-      if (homeOnly(s)) { if (same(aimIn(d, u, s, c), c)) out.set(key(c), "range"); continue; }
-      const r = reachIn(d, u, s, c);
+      if (homeOnly(s)) { if (same(aimIn(seen, u, s, c), c)) out.set(key(c), "range"); continue; }
+      const r = reachIn(seen, u, s, c);
       if (r === "ok" || r === "sight") out.set(key(c), r === "ok" ? "range" : "blocked");
     }
     return out;
@@ -303,15 +315,16 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved }: Seat & { cat: C
   const tap = (c: Cell, touch: boolean) => {
     if (!mine || !me) return;
     if (spell) {
-      const to = aimIn(d, me, spell, c);
+      const to = aimIn(seen, me, spell, c);
       const why = refusalIn(seen, me.id, spell, to);
       if (why) return show({ from: me.at, to, color: "#b45309", text: t(`poutchWhy_${why}`), hit: false, melee: false, el: null, kind: "hit", refused: true });
       // A finger covers the cell it chooses: the first tap shows what the spell would do there, the second casts it.
       if (touch && !(shownAim && same(shownAim, to))) return setPinned(to);
       setPinned(touch ? to : null);
+      if (refusalIn(d, me.id, spell, to) && bump(me.id, to)) return;
       return cast(me.id, spell, to);
     }
-    const there = unitAt(d, c);
+    const there = unitAt(seen, c);
     if (there) { if (there.seat === 0 && there.id !== who) lead(there.id); else { setFirst(there.seat); setOpen("fighters"); } return; }
     // With a finger, a walk that costs more than its cells is shown first, and done at the second tap.
     const r = roadTo(c);
@@ -330,8 +343,8 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved }: Seat & { cat: C
   /** The spells of its class that the fight cannot play yet: shown last, and told so. */
   const unplayed = useMemo(() => { const hero = d.players[0].hero; return takenBy(spellsOf(cat.classBySlug.get(hero.cls)?.i ?? 0), builds.get(setup.seats[0].buildId) ?? null, hero.cls, hero.sheet).filter((s) => !usable(s) && !s.common); }, [cat, d.players, builds, setup]);
   const own = me?.spells ?? [];
-  const holdOf = (s: SimSpell) => ({ why: me ? limitIn(d, me, s) : null, left: me && usable(s) ? waitOf(s, d.turn, me.casts) : 0, short: me ? Math.max(0, costIn(d, me, s) - me.ap) : 0 });
-  const nowOf = (s: SimSpell) => ({ cost: me ? costIn(d, me, s) : s.ap, max: me ? maxRange(d, me, s) : s.range.max, self: homeOnly(s) && !s.range.max, atk: me?.atk ?? d.players[0].hero.sheet.atk, crit: me?.crit ?? 0, base: total(d.active.filter((a) => a.who === me?.id), "base", s.id), can: usable(s), ...holdOf(s) });
+  const holdOf = (s: SimSpell) => ({ why: me ? limitIn(seen, me, s) : null, left: me && usable(s) ? waitOf(s, d.turn, me.casts) : 0, short: me ? Math.max(0, costIn(seen, me, s) - me.ap) : 0 });
+  const nowOf = (s: SimSpell) => ({ cost: me ? costIn(seen, me, s) : s.ap, max: me ? maxRange(seen, me, s) : s.range.max, self: homeOnly(s) && !s.range.max, atk: me?.atk ?? d.players[0].hero.sheet.atk, crit: me?.crit ?? 0, base: total(d.active.filter((a) => a.who === me?.id), "base", s.id), can: usable(s), ...holdOf(s) });
   const trapCells = (s: SimSpell) => (s.trap ? d.field.cells.filter((c) => covers({ at: d.field.cells[Math.floor(d.field.cells.length / 2)], kind: s.trap! }, c)).length : 0);
   const tips = useTip();
   const told = tips.tip && [...own, ...unplayed].find((s) => s.id === tips.tip!.id);
@@ -341,8 +354,8 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved }: Seat & { cat: C
   const has = new Set(own.flatMap(duelFamiliesOf));
   const tabs: Tab[] = ["all", ...(["hit", "bonus", "guard", "move", "trap", "summon"] as const).filter((f) => has.has(f)), ...(me?.hero ? ["common" as const] : [])];
   const leaders = everyone.filter((u) => u.seat === 0 && !isObject(u));
-  const facing = d.players[across(d, 0)].at;
-  const why = spell && me && !aim ? (limitIn(d, me, spell) ?? (foesOf(d, 0).length && !spell.summon && !spell.trap && !spell.glyphs.length && !spell.extras.some((e) => e.to & 14) && !spell.moves.length && !spell.gifts.length ? refusalIn(d, me.id, spell, facing) : null)) : null;
+  const facing = seen.players[across(seen, 0)].at;
+  const why = spell && me && !aim ? (limitIn(seen, me, spell) ?? (foesOf(seen, 0).length && !spell.summon && !spell.trap && !spell.glyphs.length && !spell.extras.some((e) => e.to & 14) && !spell.moves.length && !spell.gifts.length ? refusalIn(seen, me.id, spell, facing) : null)) : null;
   const help = !spell && pinned && road ? t("koliHelpTackleConfirm", { cost: costText(road.ap, road.n).replaceAll("−", "") }) : !spell && stuck ? t("koliHelpStuck") : !spell && heldBack ? t("koliHelpTackle") : !spell ? t(me?.hero ? "poutchHelpWalk" : "poutchHelpAlly") : pinned && !homeOnly(spell) ? t("poutchHelpConfirm") : spell.trap ? t("poutchHelpTrap") : spell.glyphs.length ? t("koliHelpGlyph") : spell.status === "summon" ? t(spell.summon!.rows[0].over.length ? "poutchHelpTree" : "poutchHelpSummon") : spell.status === "gift" ? t("poutchHelpGift") : homeOnly(spell) ? t(friendsOf(d, 0).length > 1 && spell.range.max > 0 ? "poutchHelpSelfOrAlly" : "poutchHelpSelf") : t("koliHelpCast");
   const turnOf = d.over !== null ? t("koliOver") : mine ? t("koliYourTurn") : team ? t("koliTurnName", { name: classOf(d.playing) }) : npc.queue ? t("koliFoeTurn") : t("koliThinking");
   const theirs = sideOf(d.playing) === 1;
@@ -378,6 +391,9 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved }: Seat & { cat: C
       </div>
     );
   };
+  /** The states of each, for the board, and those who hide. */
+  const states = new Map(everyone.map((u) => [u.id, STATE_KINDS.filter((k) => u.is[k]).map((k) => BONUS_ICON[k] ?? k)] as const));
+  const ghosts = new Set(everyone.filter((u) => u.is.hidden).map((u) => u.id));
   const dealt = (side: 0 | 1) => log.reduce((n, l) => n + (l.kind === "cast" ? (l.side === side ? l.hurt : 0) : l.kind === "effect" && l.to.side !== side ? l.hurt : 0), 0);
   const journal = <FightJournal log={log} nameOf={playerName} />;
   /** What a fighter is worth now. Who does not play has all its AP and MP, less what was taken from it. */
@@ -413,12 +429,12 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved }: Seat & { cat: C
 
   return (
     <FullPage label={t(`koliMode_${setup.seats.length / 2 as 1 | 2 | 3}`)}>
-      <PoutchBoard field={d.field} insets={{ top: topH, bottom: dockH }} me={d.players[0].at} dummy={d.players[1].at} walls={d.walls} tint={tint} onCell={tap} aim={spell ? allowed(aimed) ?? allowed(pinned) : mine ? (road?.c ?? null) : null} carried={false}
-        who={mine ? who : d.over !== null ? 0 : npc.queue ? npc.who : heroId(d.playing)} onAlly={(n) => { const u = unitOf(d, n); return !!u && (!spell ? u.seat === 0 : zones.get(key(u.at)) === "range"); }}
-        onDummy={!!spell && zones.get(key(d.players[1].at)) === "range"}
+      <PoutchBoard field={d.field} insets={{ top: topH, bottom: dockH }} me={d.players[0].at} dummy={seen.players[1].at} walls={d.walls} tint={tint} onCell={tap} aim={spell ? allowed(aimed) ?? allowed(pinned) : mine ? (road?.c ?? null) : null} carried={false}
+        who={mine ? who : d.over !== null ? 0 : npc.queue ? npc.who : heroId(d.playing)} onAlly={(n) => { const u = unitOf(seen, n); return !!u && (!spell ? u.seat === 0 : zones.get(key(u.at)) === "range"); }}
+        onDummy={!!spell && zones.get(key(seen.players[1].at)) === "range"}
         allies={everyone.filter((u) => u.id > 0 || u.seat > 1).map((u) => ({ ...(u.hero ? { hero: looks[u.seat] } : {}), n: u.id, at: u.at, img: imgOf(u), label: nameOf(u), object: isObject(u), foe: u.side === 1, life: u.hp / u.max, shield: u.shield / u.max }))}
-        land={expected?.end || newborn ? { others: [...(expected?.end?.allies.filter((b) => !same(unitOf(d, b.n)?.at ?? b.at, b.at)).map((b) => b.at) ?? []), ...(newborn && typeof newborn !== "string" ? newborn.put : []), ...(expected?.end && me && !me.hero && !same(expected.end.me, me.at) ? [expected.end.me] : [])], me: expected?.end && me?.hero && !same(expected.end.me, me.at) ? expected.end.me : null, dummy: expected?.end && !same(expected.end.dummy, facing) ? expected.end.dummy : null } : null}
-        traps={ground} forecasts={forecasts} onSee={(n, right) => setSees((old) => (n === null ? null : old?.n === n && old.right === right ? old : { n, right }))} onAim={(c) => setAimed((old) => (c && old && same(c, old) ? old : c))}
+        land={expected?.end || newborn ? { others: [...(expected?.end?.allies.filter((b) => !same(unitOf(seen, b.n)?.at ?? b.at, b.at)).map((b) => b.at) ?? []), ...(newborn && typeof newborn !== "string" ? newborn.put : []), ...(expected?.end && me && !me.hero && !same(expected.end.me, me.at) ? [expected.end.me] : [])], me: expected?.end && me?.hero && !same(expected.end.me, me.at) ? expected.end.me : null, dummy: expected?.end && !same(expected.end.dummy, facing) ? expected.end.dummy : null } : null}
+        states={states} ghosts={ghosts} traps={ground} forecasts={forecasts} onSee={(n, right) => setSees((old) => (n === null ? null : old?.n === n && old.right === right ? old : { n, right }))} onAim={(c) => setAimed((old) => (c && old && same(c, old) ? old : c))}
         {...looks[0]} sex={(builds.get(setup.seats[0].buildId) as Build | undefined)?.sex ?? setup.seats[0].sex ?? "m"} rival={{ ...looks[1], label: classOf(1) }}
         wide={team && !mine} life={{ me: share(0), dummy: share(1) }} shields={{ me: shieldOf(0), dummy: shieldOf(1) }} fx={fx} labels={{ board: t("poutchGrid"), me: t("poutchYou"), whole: t("poutchWholeMap"), close: t("poutchZoom") }} />
       {!mine && d.over === null && !lobby && (npc.queue ? <After key={`${d.turn}.${d.playing}.${npc.plans}.${npc.queue.length}`} ms={fast ? FAST_STEP : team ? TEAM_STEP : STEP} onDone={playNext} /> : <Thinking key={`${d.turn}.${d.playing}.${npc.plans}`} ask={ask} least={fast ? 100 : 500} onActs={(queue) => setNpc({ ...npc, queue })} />)}

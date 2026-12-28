@@ -216,7 +216,7 @@ const LIFE = { v50: 1, V50: 2 };
 /**
  * What a trap does once set off, in the order of the game: [zone that sets it off: shape, p1, p2, effects, 1 = it also does something we do not play] or null.
  * Effects: ["h", kind, element, min, max, shape, p1, p2, % lost per cell from the centre, times at most, life condition], ["m", ...a movement as above],
- * ["p", MP taken, turns, shape, p1, p2], ["t", % more damage taken, turns, shape, p1, p2].
+ * ["p", MP taken, turns, shape, p1, p2], ["t", % more damage taken, turns, shape, p1, p2], ["s", state, turns, shape, p1, p2].
  * @param ranks (spellId) => its raw ranks
  */
 export function trap(effects, ranks) {
@@ -234,6 +234,7 @@ export function trap(effects, ranks) {
     else if (MOVE[a] && sure && !life) out.push(["m", MOVE[a], e.diceNum, ...zone, 1, has(e, /^a$/) ? "zone" : "", 0, 0, ""]);
     else if (a === TAKE_MP && sure) out.push(["p", e.diceNum, e.duration ?? 0, ...zone]);
     else if (a === TAKEN && has(e, /^A$/) && fresh(e) && !e.delay && e.diceNum > 100 && /^D(BE)?$/.test(e.triggers ?? "")) out.push(["t", e.diceNum - 100, (e.effectTriggerDuration || e.duration) ?? 0, ...zone]);
+    else if (a === STATE && STATES[e.value] && whom(e) & 48 && !e.delay) out.push(["s", STATES[e.value], e.duration ?? 0, ...zone]);
     else if (!(LAUNCH.has(a) && e.diceNum === COUNTER)) other = true;
   }
   return out.length ? [...zoneOf(lays[0]), out, other ? 1 : 0] : null;
@@ -382,15 +383,29 @@ const TAKES = { 1079: "ap", 1080: "mp", 168: "ap!", 169: "mp!", 84: "ap+", 77: "
 const SHIFT = {
   116: ["range", -1], 171: ["crit", -1], 186: ["power", -1], 145: ["dmg", -1], 152: ["cha", -1], 154: ["agi", -1], 155: ["int", -1], 157: ["str", -1],
   160: ["apDodge", 1], 161: ["mpDodge", 1], 162: ["apDodge", -1], 163: ["mpDodge", -1], 410: ["apLoss", 1], 412: ["mpLoss", 1], 411: ["apLoss", -1], 413: ["mpLoss", -1],
+  416: ["pushRes", 1], 417: ["pushRes", -1], 420: ["critRes", 1], 421: ["critRes", -1], 419: ["critDmg", -1], 178: ["heal", 1], 776: ["erosion", 1],
   752: ["flee", 1], 753: ["lock", 1], 754: ["flee", -1], 755: ["lock", -1], 1076: ["res", 1], 2803: ["meleeRes", 1], 2807: ["rangedRes", 1],
 };
 /** Bonuses an aura gives, which the spells give through BUFF. */
 const AURA_SHIFT = { ...SHIFT, 117: ["range", 1], 1171: ["finalDmg", 1], 1172: ["finalDmg", -1] };
 /** A characteristic stolen. */
 const STEAL = { 266: "cha", 268: "agi", 269: "int", 271: "str", 320: "range" };
-/** States that matter on the board: "Intaclable". */
+/** States that matter on the board, by their id: what the game itself says they prevent (DofusDB /spell-states). Two of them only forbid the weapon. */
 const STATE = 950;
-const FREE = 96;
+export const STATES = { 96: "free", 7: "grounded", 6: "rooted", 97: "fixed", 157: "steady", 218: "peaceful", 76: "unhealable", 42: "disarmed", 151: "disarmed" };
+/** Nobody across sees them any more; seen again; effects made shorter; heals received, in %; more life, in %. */
+const HIDE = 150;
+const REVEAL = 202;
+const SHORTEN = 1075;
+const HEALED = 1159;
+const VIT = 1078;
+/** The states that forbid a spell to its caster ("HS!7" = not under Gravity), among those we play. */
+export const barredBy = (criterion) => [...new Set([...(criterion ?? "").matchAll(/HS!(\d+)/g)].map((m) => STATES[m[1]]).filter(Boolean))];
+/** Bonuses and losses that nothing makes shorter. */
+export const firmOf = (effects) => {
+  const all = (effects ?? []).filter((e) => e.duration > 0 || e.effectTriggerDuration > 0).flatMap((e) => { const k = BUFF[id(e)] ?? SHIFT[id(e)]?.[0] ?? (id(e) === STATE ? STATES[e.value] : null); return k ? [[k, e.dispellable]] : []; });
+  return [...new Set(all.map(([k]) => k))].filter((k) => all.every(([o, d]) => o !== k || (d ?? 1) !== 1));
+};
 /** States that let nothing through from beside, from afar, or at all. */
 const IMMUNE = { 375: ["rangedRes"], 376: ["meleeRes"], 269: ["meleeRes", "rangedRes"] };
 /** Whom a line reaches: 1 = the caster wherever it is, then in the zone: 2 = the caster, 4 = the heroes of its side, 8 = its summons, 16 = the heroes across, 32 = their summons. */
@@ -403,11 +418,15 @@ const whom = (e) => tokens(e).reduce((n, t) => (n < 0 ? n : WHOM[t] ? n | WHOM[t
  * A card in hand, a rune, a portal, a barrel, a sacrificed summon, or a target nobody can hurt any more: nothing we play.
  */
 export const NO_EXTRA = {
+  // A card in hand sets the value of these three.
+  "Blakjak": ["healTaken"], "Jass": ["pushRes"], "Belote": ["critDmg"],
   "Défiance": ["lock"], "Barrière": "all", "Pacte Bestial": "all", "Ruée vers l'Or": "all", "Avarice": ["power"], "Pelle de Fortune": "all", "Ralentissement": ["ap+"], "Baraka": ["crit"],
-  "Château de Cartes": "all", "Cryothérapie": ["h.w"], "Mot Alchimique": "all", "Vacarme": "all", "Mot Fleuri": "all", "Mot de Solidarité": "all", "Vertu": ["power"], "Corruption": "all",
+  "Château de Cartes": "all", "Cryothérapie": ["h.w"], "Mot Alchimique": "all", "Vacarme": "all", "Mot Fleuri": "all", "Mot de Solidarité": "all", "Vertu": ["power"],
   "Chardons Ardents": "all", "Balise de Survie": "all", "Altruisme Végétal": "all", "Don Naturel": "all", "Sacrifice Vaudou": "all", "Rituel de Jashin": "all", "Ivresse": "all", "Tribut": "all", "Entraide": "all", "Coalition": "all",
   "Surcharge Runique": "all", "Poinçon": "all", "Holmgang": "all", "Cawotte Savouweuse": "all", "Cawotte Chawnue": "all", "Absorption Explosive": "all", "Renaissance": "all", "Gobgobage": "all",
 };
+/** Among them, those whose states are sure all the same. */
+const STATES_ALONE = new Set(["Barrière"]);
 /** Only the first line of each kind: the next ones are for the prey, a painted target, those around at the end of the turn... */
 const FIRST = new Set(["Épidémie", "Flèche Détonante", "Vertèbre", "Couronne d'Épines", "Pinceau Tribal"]);
 /** What goes off around the target at the end of its turn: counted on the target alone. */
@@ -437,19 +456,23 @@ const WHEN_LATE = 3;
  */
 export function extras(effects, name = "", aura = false) {
   const not = NO_EXTRA[name];
-  if (not === "all") return [];
   const out = [];
   for (const e of effects ?? []) {
     const a = id(e);
-    const to = whom(e);
-    if (e.random || to <= 0) continue;
+    const state = a === STATE && (STATES[e.value] || IMMUNE[e.value]);
+    // The only creatures a state is for (the bombs, the dials): "a,P,F3112" = those of the caster.
+    const only = state && has(e, /^F\d+$/) && has(e, /^[aj]$/) && tokens(e).every((t) => /^([ajP]|F\d+)$/.test(t) || byDefault(t)) ? tokens(e).filter((t) => /^F\d+$/.test(t)).map((t) => Number(t.slice(1))) : null;
+    const to = only ? 8 : whom(e);
+    if (e.random || to <= 0 || (not === "all" && !(state && STATES_ALONE.has(name)))) continue;
     const zone = zoneOf(e);
     const trigger = e.triggers ?? "I";
     const max = Math.max(e.diceNum, e.diceSide);
     const lasts = (n) => (n || e.duration) ?? 0;
-    const add = (kind, min, top, turns, moment = 0, who = to) => { if (!not?.includes(kind)) out.push([kind, min, top, turns, e.delay ?? 0, moment, who, ...zone]); };
+    const add = (kind, min, top, turns, moment = 0, who = to) => { if (!not?.includes(kind) || not === "all") out.push([kind, min, top, turns, e.delay ?? 0, moment, who, ...zone, ...(only ? [0, only] : [])]); };
     // Weaker enemies are a bonus of the spell already (see bonus()).
     if (a === TAKEN) { if ((e.diceNum < 100 || !(to & 48)) && /^D(BE)?$/.test(trigger)) add("taken", e.diceNum - 100, e.diceNum - 100, aura ? 0 : lasts(e.effectTriggerDuration)); continue; }
+    // Written "x75%", and read each time the target is healed.
+    if (a === HEALED) { if (trigger === "H") add("healTaken", e.diceNum - 100, e.diceNum - 100, aura ? 0 : lasts(e.effectTriggerDuration)); continue; }
     if (DMG[a] && e.delay > 0 && trigger === "I" && LATE.has(name)) { out.push([`d.${DMG[a][0]}`, e.diceNum, max, 1, e.delay, WHEN_LATE, to, ONE_CELL, 1, 0]); continue; }
     // "At once, and then at the start of each turn".
     for (const t of trigger.split("|")) {
@@ -462,7 +485,11 @@ export function extras(effects, name = "", aura = false) {
       else if (SHIELD[a]) add(SHIELD[a], e.diceNum, e.diceNum, e.duration ?? 0);
       else if (TAKES[a]) add(TAKES[a], e.diceNum, e.diceNum, e.duration ?? 0);
       else if (STEAL[a]) { add(STEAL[a], -e.diceNum, -e.diceNum, e.duration ?? 0); add(STEAL[a], e.diceNum, e.diceNum, e.duration ?? 0, 0, 1); }
-      else if (a === STATE && e.value === FREE) add("free", 1, 1, e.duration ?? 0);
+      else if (a === STATE && STATES[e.value]) add(STATES[e.value], 1, 1, e.duration ?? 0);
+      else if (a === HIDE) add("hidden", 1, 1, e.duration ?? 0);
+      else if (a === REVEAL) add("reveal", 1, 1, 0);
+      else if (a === SHORTEN) add("shorten", e.diceNum, e.diceNum, 0);
+      else if (a === VIT) add("vit", e.diceNum, e.diceNum, e.duration ?? 0);
       else if (a === STATE && IMMUNE[e.value]) for (const k of IMMUNE[e.value]) add(k, 100, 100, e.duration ?? 0);
       else {
         const [stat, sign] = (aura ? AURA_SHIFT : SHIFT)[a] ?? [];

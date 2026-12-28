@@ -84,6 +84,7 @@ export function SpellCard({ spell, now, cells = 0, short }: { spell: SimSpell; n
           {bonus.length > 0 && <p className="flex flex-wrap gap-x-3 gap-y-1 text-sm">{tidy(bonus.map((b) => ({ stat: b.stat, value: b.min, turns: b.duration, wait: b.delay, spell: spell.id }))).map((b, i) => <StatText key={i} k={BONUS_ICON[b.stat] ?? b.stat}>{buffText(b)} ({whenText(b)})</StatText>)}</p>}
           {spell.trap && <TrapDetail trap={spell.trap} atk={atk} cells={cells} />}
           <EffectDetail spell={spell} atk={atk} />
+          {spell.barred.length > 0 && <p className="flex flex-wrap items-center gap-x-1.5 text-xs text-muted-foreground">{t("koliBarred")}{spell.barred.map((k) => <StatText key={k} k={BONUS_ICON[k] ?? k}>{t(`poutchBuff_${k}`)}</StatText>)}</p>}
           {spell.moves.length > 0 && <ul className="space-y-0.5 text-sm">{spell.moves.filter((m, i, l) => i === l.findIndex((o) => o.kind === m.kind && o.cells === m.cells)).map((m, i) => <li key={i} className="flex items-start gap-1.5"><Move className="mt-0.5 size-4 shrink-0 text-info-text" aria-hidden />{t(`poutchMove_${m.kind}`, { n: m.cells })}</li>)}</ul>}
           {spell.summon && <ul className="space-y-0.5 text-sm">{[...new Set(spell.summon.rows.map((r) => creatureOf(r.id, r.rank)?.name[en]).filter(Boolean))].map((n) => <li key={n} className="flex items-start gap-1.5"><PawPrint className="mt-0.5 size-4 shrink-0 text-[#a86fd0]" aria-hidden />{t("koliCardSummons", { name: n! })}</li>)}</ul>}
         </>

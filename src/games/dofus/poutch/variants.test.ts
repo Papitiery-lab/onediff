@@ -27,8 +27,8 @@ describe("spell variants", () => {
     const fire = names(takenBy(IOP, null, "iop", sheet({ fire: 900 })));
     expect(fire).toContain("Couperet");
     expect(fire).not.toContain("Accumulation");
-    // Vitalité is not played in our fights: its variant takes its place.
-    expect(earth).toContain("Violence");
+    // Nothing to tell them apart by the element: the first of the pair.
+    expect(earth).toContain("Vitalité");
   });
   it("takes what the player chose, for their class only", () => {
     const b = { cls: "iop", spells: [id("Fracture"), id("Duel")] };
