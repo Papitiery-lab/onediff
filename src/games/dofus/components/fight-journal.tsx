@@ -52,7 +52,7 @@ export function FightJournal({ log, nameOf }: { log: Line[]; nameOf: (seat: numb
   );
   return (
     <div className="relative flex min-h-0 flex-1 flex-col">
-      <ol ref={box} tabIndex={0} aria-label={t("poutchJournal")} onScroll={(e) => setAway(e.currentTarget.scrollTop > TOP)} className="min-h-0 flex-1 overflow-y-auto overscroll-contain pr-1 text-sm [overflow-anchor:none]">
+      <ol ref={box} tabIndex={0} aria-label={t("poutchJournal")} onScroll={(e) => setAway(e.currentTarget.scrollTop > TOP)} className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain pr-1 text-sm [overflow-anchor:none]">
         {turns.map((l) => {
           const hurt = l.reduce((n, x) => n + (x.kind === "cast" ? x.hurt : x.kind === "effect" && x.to.side !== x.side ? x.hurt : 0), 0);
           // Plain walks are summed up beside the name of the player: only those that cost something, or of a summon, get a line.
