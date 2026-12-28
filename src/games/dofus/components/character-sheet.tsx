@@ -7,9 +7,8 @@ import { cn } from "@/lib/utils";
 import { SectionTitle } from "@/components/common/section-title";
 import { itemName, type Catalog } from "../catalog-lite";
 import passives from "../data/passives.json";
-import { inFight } from "../forge";
 import { lookOf, officialArt } from "../look";
-import { PERCENT_KEYS, RES_CAP, SLOT_IDS, STAT_GROUPS, canExo, itemIcon, type Build, type Computed, type SlotId } from "../model";
+import { PERCENT_KEYS, RES_CAP, SLOT_IDS, STAT_GROUPS, canExo, itemIcon, type Build, type SlotId } from "../model";
 import { survivability } from "../solver";
 import { ClassFigure } from "./class-figure";
 import { StatIcon } from "./stat-icon";
@@ -59,10 +58,10 @@ export function CharacterStage({ build, cat, open, onOpen, sex, symbol, kept, ru
         ) : (
           <>
             <Plus className="size-4 text-muted-foreground group-hover:text-foreground" aria-hidden />
-            {!relic && <span className="absolute inset-x-0 bottom-0.5 truncate text-center text-xs leading-tight tracking-tighter text-muted-foreground">{s === beast ? t("slotPet") : name}</span>}
+            {!relic && <span className="absolute inset-x-0 bottom-0.5 truncate px-0.5 text-center text-[10px] leading-tight text-muted-foreground">{s === beast ? t("slotPet") : name}</span>}
           </>
         )}
-        {exo && <span className="absolute bottom-0 left-0 flex items-center gap-0.5 rounded-tr-lg rounded-bl-[11px] border-t border-r border-info bg-background px-1 text-xs leading-4 font-bold">+1<StatIcon k={exo} className="size-3" /></span>}
+        {exo && <span className="absolute bottom-0 left-0 flex items-center gap-0.5 rounded-tr-lg rounded-bl-[11px] border-t border-r border-info bg-background px-1 text-[11px] leading-4 font-bold">+1<StatIcon k={exo} className="size-3" /></span>}
         {it && kept?.has(s) && <span className="absolute -top-1.5 -left-1.5 grid size-5 place-items-center rounded-full border-2 border-background bg-info-text text-background"><Lock className="size-2.5" strokeWidth={3} aria-hidden /></span>}
         {it && runes?.[s] && <span className="absolute -right-1 -bottom-1 size-4 rotate-45 rounded-[4px] border-2 border-background" style={{ background: runes[s] }} />}
         {it && PASSIVES[it.i] && <span className="absolute -top-1 -right-1 size-3 rounded-full border-2 border-background bg-mustard" title={PASSIVES[it.i][lang === "en" ? 1 : 0]} />}
@@ -87,7 +86,7 @@ export function CharacterStage({ build, cat, open, onOpen, sex, symbol, kept, ru
       <div role="group" aria-label={t("relics")} className="relative mx-auto mt-2 grid max-w-md grid-cols-6 gap-1.5 sm:gap-2">
         {RELICS.map((s) => tile(s, true))}
       </div>
-      {officialArt(build.cls, sex) && <p className="relative mt-2 text-center text-xs text-muted-foreground">{t("artCredit")}</p>}
+      {officialArt(build.cls, sex) && <p className="relative mt-2 text-center text-[11px] text-muted-foreground">{t("artCredit")}</p>}
     </div>
   );
 }
@@ -104,22 +103,18 @@ const TOP = ["ap", "mp", "range", "vit", "crit"] as const;
 const REST = [...new Set(["power", "dmg", ...STAT_GROUPS.flatMap((g) => g.keys)])].filter((k) => !IN_TABLE.has(k) && !(TOP as readonly string[]).includes(k));
 
 /** The numbers a player checks first, each with its name: two rows of three on a phone and in a narrow column, else one line. */
-export function SheetTotals({ stats, gear }: { stats: Record<string, number>; gear: Computed["gear"] }) {
+export function SheetTotals({ stats }: { stats: Record<string, number> }) {
   const t = useTranslations("Dofus");
   const lang = useLocale();
   const cells = [...TOP.map((k) => ({ k: k as string, n: stats[k], name: k === "crit" ? t("critShort") : t(`stat.${k}` as "stat.ap") })), { k: "surv", n: survivability(stats), name: t("stat.surv") }];
   return (
     <dl className="grid grid-cols-3 gap-1.5 text-center sm:max-xl:grid-cols-6">
-      {cells.map(({ k, n, name }) => {
-        // "12 + 1, AP in a fight": the gear stops at 12, a worn Dofus adds the rest.
-        const extra = inFight(stats, gear, k);
-        return (
+      {cells.map(({ k, n, name }) => (
         <div key={k} data-motion="1" title={k === "surv" ? t("survHint") : undefined} className="flex flex-col-reverse rounded-xl border border-border bg-card py-2">
-          <dt className={cn("px-1 text-[13px] text-muted-foreground", extra ? "leading-tight" : "truncate")}>{extra ? t("inFightLabel", { stat: name }) : name}</dt>
-          <dd className="flex items-center justify-center gap-1.5 text-lg leading-tight font-bold whitespace-nowrap tabular-nums"><StatIcon k={k} className="size-4.5" />{extra ? extra.join(" + ") : n.toLocaleString(lang)}{k === "crit" ? " %" : ""}</dd>
+          <dt className="truncate px-1 text-[13px] text-muted-foreground">{name}</dt>
+          <dd className="flex items-center justify-center gap-1.5 text-lg leading-tight font-bold whitespace-nowrap tabular-nums"><StatIcon k={k} className="size-4.5" />{n.toLocaleString(lang)}{k === "crit" ? " %" : ""}</dd>
         </div>
-        );
-      })}
+      ))}
     </dl>
   );
 }
@@ -134,7 +129,7 @@ export function SheetStats({ stats }: { stats: Record<string, number> }) {
       <table className="w-full text-sm tabular-nums">
         <caption className="sr-only">{t("elementsTitle")}</caption>
         <thead>
-          <tr className="text-xs text-muted-foreground [&>th]:pb-1.5 [&>th]:font-normal">
+          <tr className="text-[11px] text-muted-foreground [&>th]:pb-1.5 [&>th]:font-normal">
             <th scope="col" className="text-left">{t("elementsTitle")}</th>
             <th scope="col" className="text-right">{t("elStat")}</th>
             <th scope="col" className="text-right">{t("elDmg")}</th>
@@ -179,7 +174,7 @@ export function SheetStats({ stats }: { stats: Record<string, number> }) {
             </div>
           ))}
         </dl>
-      <p className="text-xs text-muted-foreground">{t("capNote", { n: RES_CAP })}</p>
+      <p className="text-[11px] text-muted-foreground">{t("capNote", { n: RES_CAP })}</p>
     </div>
   );
 }

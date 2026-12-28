@@ -6,9 +6,9 @@ import { Lock, Plus } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { itemName, type Catalog } from "../catalog-lite";
 import passives from "../data/passives.json";
-import { canForge, dracoKind, type Draco, type DracoKind, type Rune } from "../mage";
+import { canForge, dracoKind, type Draco, type Rune } from "../mage";
 import { itemIcon, type Build, type Exo, type SlotId } from "../model";
-import { DRACO_COLOR, DracoGem } from "./forge-options";
+import { DracoGem } from "./forge-options";
 import { useMageNames } from "./mage-names";
 import { StatIcon } from "./stat-icon";
 
@@ -16,17 +16,16 @@ import { StatIcon } from "./stat-icon";
 export type Crafted = { s: SlotId; exo?: Exo; rune?: Rune; draco?: Draco };
 
 /** The 16 places of a build, one line each, with the item's name in full. Touching a line opens its piece, or the search for a free place. */
-export function GearList({ build, cat, kept, crafted, excluded, onOpen }: { build: Build; cat: Catalog; kept: ReadonlySet<SlotId>; crafted: Crafted[]; /** Places emptied by an exclusion, until the next search. */ excluded: readonly SlotId[]; onOpen: (s: SlotId) => void }) {
+export function GearList({ build, cat, kept, crafted, onOpen }: { build: Build; cat: Catalog; kept: ReadonlySet<SlotId>; crafted: Crafted[]; onOpen: (s: SlotId) => void }) {
   const t = useTranslations("Dofus");
   const lang = useLocale() as "fr" | "en";
   const { dracoName, forgedName, runeName } = useMageNames();
   // A pet and a mount share one place in the game.
   const beast: SlotId = build.slots.mount != null ? "mount" : "pet";
   const slots: SlotId[] = ["hat", "amulet", "cloak", "belt", "boots", "weapon", "shield", "ring1", "ring2", beast, "d1", "d2", "d3", "d4", "d5", "d6"];
-  const wasExcluded = (s: SlotId) => excluded.includes(s) || (s === beast && excluded.includes("mount"));
-  const kinds = (Object.keys(DRACO_COLOR) as DracoKind[]).filter((k) => crafted.some((c) => c.draco && dracoKind(c.draco) === k));
   const any = (f: (c: Crafted) => unknown) => crafted.some(f);
   const legend: [boolean, string, ReactNode, string][] = [
+    [any((c) => c.draco), "draco", <DracoGem key="d" kind={dracoKind(crafted.find((c) => c.draco)?.draco ?? "ebony")} className="size-3" />, t("legendDraco")],
     [any((c) => c.exo), "exo", <b key="e" className="text-xs">+1</b>, t("legendExo")],
     [kept.size > 0, "kept", <Lock key="k" className="size-3.5" aria-hidden />, t("legendKept")],
     [slots.some((s) => build.slots[s] != null && String(build.slots[s]) in passives), "passive", <span key="p" className="size-2.5 rounded-full bg-mustard" />, t("legendPassive")],
@@ -49,7 +48,7 @@ export function GearList({ build, cat, kept, crafted, excluded, onOpen }: { buil
                 ) : <span className="grid size-11 shrink-0 place-items-center rounded-lg border border-dashed border-border"><Plus className="size-4 text-muted-foreground" aria-hidden /></span>}
                 <span className="min-w-0 flex-1 text-[13px] leading-snug text-muted-foreground">
                   <span className={cn("block text-[15px] leading-tight", it && "font-semibold text-foreground")}>{it ? itemName(it, lang) : name}</span>
-                  {it ? <span className="block">{name}, <span className={cn(it.l > build.level && "text-danger")}>{t("lvl", { n: it.l })}</span>{c?.exo && <>, exo +1 {t(`stat.${c.exo}` as "stat.ap")}</>}{c?.rune && <>, {t("gearRune", { name: runeName(it, c.rune) })}</>}</span> : <span className={cn("block", wasExcluded(s) && "text-foreground")}>{t(wasExcluded(s) ? "gearExcluded" : "gearEmpty")}</span>}
+                  {it ? <span className="block">{name}, <span className={cn(it.l > build.level && "text-danger")}>{t("lvl", { n: it.l })}</span>{c?.exo && <>, exo +1 {t(`stat.${c.exo}` as "stat.ap")}</>}{c?.rune && <>, {t("gearRune", { name: runeName(it, c.rune) })}</>}</span> : <span className="block">{t("gearEmpty")}</span>}
                   {c?.draco && <span className="flex items-start gap-1.5"><DracoGem kind={dracoKind(c.draco)} className="mt-1 ml-0.5 size-2.5 rounded-[2px]" />{t("gearDraco", { name: dracoName(c.draco) })}</span>}
                   {it && s === "weapon" && build.forged && canForge(it.f) && <span className="flex items-center gap-1.5"><StatIcon k={build.forged.to} className="size-3.5" />{forgedName(build.forged)}</span>}
                 </span>
@@ -59,9 +58,8 @@ export function GearList({ build, cat, kept, crafted, excluded, onOpen }: { buil
           );
         })}
       </ul>
-      {(kinds.length > 0 || legend.some(([on]) => on)) && (
+      {legend.some(([on]) => on) && (
         <ul className="mt-2 space-y-1 border-t border-border pt-3 text-[13px] text-muted-foreground">
-          {kinds.map((k) => <li key={k} className="flex items-center gap-2"><span className="grid w-5 shrink-0 place-items-center"><DracoGem kind={k} className="size-3" /></span>{t(`legendGem.${k}` as "legendGem.str")}</li>)}
           {legend.filter(([on]) => on).map(([, id, icon, text]) => <li key={id} className="flex items-center gap-2"><span className="grid w-5 shrink-0 place-items-center">{icon}</span>{text}</li>)}
         </ul>
       )}

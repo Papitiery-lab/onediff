@@ -27,17 +27,17 @@ export type ClassOpt = { slug: string; name: string; img: string };
 /** The classes as icons to tap (one choice): a framed grid, the chosen one ringed in the game's colour. */
 export function ClassPicker({ label, classes, value, onChange, allowNone, noneLabel, names }: { label: string; classes: ClassOpt[]; value: string; onChange: (slug: string) => void; allowNone?: boolean; noneLabel?: string; /** Writes the name under each icon. */ names?: boolean }) {
   return (
-    <div role="radiogroup" aria-label={label} className={cn("grid gap-1.5", names ? "grid-cols-4 min-[420px]:grid-cols-5 sm:grid-cols-[repeat(auto-fill,minmax(4.75rem,1fr))]" : "grid-cols-5 min-[420px]:grid-cols-7 sm:grid-cols-10")}>
+    <div role="radiogroup" aria-label={label} className={cn("grid grid-cols-5 gap-1.5", names ? "sm:grid-cols-[repeat(auto-fill,minmax(4.75rem,1fr))]" : "min-[420px]:grid-cols-7 sm:grid-cols-10")}>
       {allowNone && (
-        <button type="button" role="radio" aria-checked={value === ""} onClick={() => onChange("")} className={cn("grid min-h-11 place-items-center rounded-lg border px-1 text-xs leading-tight text-muted-foreground", value === "" ? "border-info bg-info/10 text-foreground" : "border-border hover:border-info/50")}>
+        <button type="button" role="radio" aria-checked={value === ""} onClick={() => onChange("")} className={cn("grid min-h-11 place-items-center rounded-lg border px-1 text-[11px] leading-tight text-muted-foreground", value === "" ? "border-info bg-info/10 text-foreground" : "border-border hover:border-info/50")}>
           {noneLabel}
         </button>
       )}
       {classes.map((c) => (
-        <button key={c.slug} data-motion="1" type="button" role="radio" aria-checked={value === c.slug} aria-label={c.name} title={c.name} onClick={() => onChange(c.slug)} className={cn("grid place-items-center rounded-lg border transition-colors", names ? "px-px py-1" : "aspect-square p-1", value === c.slug ? "border-info bg-info/15 ring-1 ring-info" : "border-border bg-background hover:border-info/50")}>
+        <button key={c.slug} data-motion="1" type="button" role="radio" aria-checked={value === c.slug} aria-label={c.name} title={c.name} onClick={() => onChange(c.slug)} className={cn("grid place-items-center rounded-lg border transition-colors", names ? "px-0.5 py-1" : "aspect-square p-1", value === c.slug ? "border-info bg-info/15 ring-1 ring-info" : "border-border bg-background hover:border-info/50")}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={c.img} alt="" width={40} height={40} className="size-full max-h-10 max-w-10 object-contain" />
-          {names && <span className="w-full truncate text-center text-xs leading-tight tracking-tight">{c.name}</span>}
+          {names && <span className="w-full truncate text-center text-[10px] leading-tight tracking-tighter min-[420px]:tracking-tight sm:text-[11px] sm:tracking-normal">{c.name}</span>}
         </button>
       ))}
     </div>

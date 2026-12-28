@@ -20,23 +20,6 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 export const NOTES: ReleaseNote[] = [
   {
     date: "2026-12-28",
-    title: b("Dofus : La Forge plus claire à lire", "Dofus: The Forge, easier to read"),
-    summary: b("Tes objectifs écrits en clair, ton build nommé et enregistré en deux touches.", "Your goals in plain words, your build named and saved in two taps."),
-    groups: [
-      {
-        title: b("Dofus", "Dofus"),
-        items: [
-          b("Sur téléphone, le nom du build, « Enregistrer » et « Relancer » sont juste sous les six chiffres. Sans nom, le build prend celui de ta classe et de ton élément.", "On a phone, the build name, “Save” and “Run again” sit right under the six figures. With no name, the build takes your class and element."),
-          b("Dans « Affiner », chaque objectif se lit « Au moins » ou « Le plus possible », avec son importance écrite dessous.", "When you refine, each goal reads “At least” or “Highest possible”, with its importance written below."),
-          b("Les PA et PM ajoutés par un Dofus se voient à part : « 12 + 1 en combat ».", "The AP and MP a Dofus adds stand apart: “12 + 1 in combat”."),
-          b("La légende montre chaque couleur de Dracorune de ton build, et un objet exclu laisse un message à sa place.", "The legend shows each dracorune colour in your build, and an excluded item leaves a message in its place."),
-          b("Changer de classe repart sur une page nette, avec les objets que tu gardes.", "Changing class starts afresh, with the items you keep."),
-        ],
-      },
-    ],
-  },
-  {
-    date: "2026-12-28",
     title: b("Dofus : La Forge trouve de meilleurs builds", "Dofus: The Forge finds better builds"),
     summary: b("Des builds que tu peux vraiment porter, plus solides et plus réguliers d'une recherche à l'autre.", "Builds you can really wear, sturdier and steadier from one search to the next."),
     groups: [
