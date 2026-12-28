@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { ChevronDown, Dices, Swords, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { className as classLabel, type Catalog } from "../catalog-lite";
+import { buildName } from "../gallery";
 import { ARENAS } from "../poutch/arenas";
 import { randomFoe, type AnyBuild, type Fighter, type Setup } from "../poutch/setup";
 import { ArenaPicker, ArenaPlan } from "./arena-picker";
@@ -76,7 +77,7 @@ export function FightLobby({ mode, first, cat, builds, saved, onPoutch, onStart,
         <div className="flex flex-col items-center gap-2 text-center sm:flex-row sm:gap-3 sm:text-left">
           <ClassFigure cls={f.cls} sex={f.sex ?? "m"} icons={iconsOf(build, cat)} label={info ? classLabel(info, lang) : ""} className="h-28 w-24 shrink-0" />
           <div className="w-full min-w-0 flex-1 space-y-2">
-            <p className="leading-tight"><b className="block truncate text-lg">{info ? classLabel(info, lang) : ""}</b><span className="line-clamp-2 min-h-[2lh] text-xs text-muted-foreground sm:min-h-0">{build?.name ?? t("poutchNoGear")}</span></p>
+            <p className="leading-tight"><b className="block truncate text-lg">{info ? classLabel(info, lang) : ""}</b><span className="line-clamp-2 min-h-[2lh] text-xs text-muted-foreground sm:min-h-0">{build ? buildName(build, lang) : t("poutchNoGear")}</span></p>
             <button type="button" onClick={() => setOpen(open === who ? null : who)} aria-expanded={open === who} className="flex h-11 w-full items-center justify-center gap-1.5 rounded-lg border border-white/25 px-2 text-sm font-semibold hover:border-white/50 aria-expanded:border-info">{t("koliChange")}<ChevronDown className={cn("size-4 transition-transform", open === who && "rotate-180")} aria-hidden /></button>
           </div>
         </div>
@@ -91,7 +92,7 @@ export function FightLobby({ mode, first, cat, builds, saved, onPoutch, onStart,
         <div className="grid grid-cols-4 gap-1.5">
           {ELEMENTS.map(([cap, el]) => {
             const b = sampleFor(OFFICIAL, f.cls, cap);
-            return b && <button key={el} type="button" aria-pressed={f.buildId === b.id} title={b.name} onClick={() => change(who, { buildId: b.id })} className={cn("flex min-h-11 items-center justify-center gap-1.5 rounded-lg border px-1 text-xs", f.buildId === b.id ? "border-info bg-info/15 font-semibold" : "border-border hover:border-info/50")}><StatIcon k={cap} className="size-5" />{t(`poutchEl_${el}`)}</button>;
+            return b && <button key={el} type="button" aria-pressed={f.buildId === b.id} title={buildName(b, lang)} onClick={() => change(who, { buildId: b.id })} className={cn("flex min-h-11 items-center justify-center gap-1.5 rounded-lg border px-1 text-xs", f.buildId === b.id ? "border-info bg-info/15 font-semibold" : "border-border hover:border-info/50")}><StatIcon k={cap} className="size-5" />{t(`poutchEl_${el}`)}</button>;
           })}
         </div>
         <label className="block space-y-1 text-sm font-semibold">
@@ -100,7 +101,7 @@ export function FightLobby({ mode, first, cat, builds, saved, onPoutch, onStart,
             <option value="">{t("poutchNoGear")}</option>
             {[...builds.values()].filter((b) => !OFFICIAL.some((o) => o.id === b.id) && !saved.some((o) => o.id === b.id)).map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}
             {saved.length > 0 && <optgroup label={t("myBuilds")}>{saved.map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}</optgroup>}
-            <optgroup label={t("poutchOurBuilds")}>{OFFICIAL.filter((b) => !b.cls || b.cls === f.cls).map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}</optgroup>
+            <optgroup label={t("poutchOurBuilds")}>{OFFICIAL.filter((b) => !b.cls || b.cls === f.cls).map((b) => <option key={b.id} value={b.id}>{buildName(b, lang)}</option>)}</optgroup>
           </select>
         </label>
       </div>
@@ -123,8 +124,8 @@ export function FightLobby({ mode, first, cat, builds, saved, onPoutch, onStart,
               <div className="grid grid-cols-2 gap-2 sm:gap-3">{fighter("me")}{fighter("foe")}</div>
               {(open === "me" || open === "foe") && <div key={open} ref={reveal} className="scroll-mt-2">{editor(open)}</div>}
               <div className="grid gap-2 sm:grid-cols-[1fr_auto] sm:gap-3">
-                <div className={cn(GLASS, "flex items-center gap-1.5 p-1.5")} role="radiogroup" aria-label={t("koliSkill")}>
-                  <span className="px-1.5 text-sm max-[420px]:hidden">{t("koliSkill")}</span>
+                <div className={cn(GLASS, "flex flex-wrap items-center gap-1.5 p-1.5")} role="radiogroup" aria-label={t("koliSkill")}>
+                  <span className="px-1.5 text-sm max-sm:w-full max-sm:pt-0.5 max-sm:font-semibold">{t("koliSkill")}</span>
                   {SKILLS.map((k, i) => <button key={k} type="button" role="radio" aria-checked={setup.skill === k} onClick={() => setSetup({ ...setup, skill: k })} className={cn("h-11 flex-1 rounded-lg px-2 text-sm font-semibold", setup.skill === k ? "bg-info text-white" : "bg-white/10 hover:bg-white/20")}>{t(`koliSkill_${i as 0 | 1 | 2}`)}</button>)}
                 </div>
                 <button type="button" onClick={() => setOpen(open === "arena" ? null : "arena")} aria-expanded={open === "arena"} className={cn(GLASS, "flex min-h-14 items-center gap-3 px-3 hover:border-white/50 aria-expanded:border-info")}>

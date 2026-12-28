@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 import { Link } from "@/i18n/navigation";
 import { toast } from "@/components/common/toaster";
 import { className as classLabel } from "../catalog-lite";
+import { buildName } from "../gallery";
 import type { Build } from "../model";
 import { elementOf, pushHit, spellHit, trapHits, type Attacker, type Element, type Range3, type Target } from "../poutch/damage";
 import { at, dist, FIELD, inZone, key, reach, same, TRAINING, walk, zoneKnown, type Cell, type Reach } from "../poutch/grid";
@@ -572,7 +573,7 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
     <>
       {pasted && <option value={PASTED}>{pasted.build.name}</option>}
       {saved.length > 0 && <optgroup label={t("myBuilds")}>{saved.map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}</optgroup>}
-      <optgroup label={t("poutchOurBuilds")}>{OFFICIAL.filter((b) => !b.cls || b.cls === cls).map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}</optgroup>
+      <optgroup label={t("poutchOurBuilds")}>{OFFICIAL.filter((b) => !b.cls || b.cls === cls).map((b) => <option key={b.id} value={b.id}>{buildName(b, lang)}</option>)}</optgroup>
     </>
   );
 
@@ -688,10 +689,10 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
           <p className="shrink-0 text-center leading-none"><span className="block text-[11px] text-muted-foreground">{t("poutchTurnWord")}</span><b className="text-lg leading-none tabular-nums">{turn}</b></p>
         </div>
         <button type="button" onClick={() => setLobby(newSetup({ cls, buildId, sex: (build as Build | null)?.sex ?? "m" }, builds, cat, arenaId))} aria-label={t("koliChoose")} title={t("koliChoose")} className={cn(ICON_BUTTON, "fight-mode lg:flex lg:w-auto lg:items-center lg:gap-2 lg:px-3")}><Swords className="size-5" aria-hidden /><span className="text-sm font-bold max-lg:hidden">{t("koliMode")}</span></button>
-        <button type="button" onClick={() => toggle("gear")} aria-expanded={open === "gear"} aria-label={`${t("poutchGear")} : ${info ? classLabel(info, lang) : ""}, ${build?.name ?? t("poutchNoGear")}`} className={cn(GLASS, "fight-gear flex h-11 min-w-0 items-center gap-2 px-2 text-left hover:border-white/50 aria-expanded:border-info")}>
+        <button type="button" onClick={() => toggle("gear")} aria-expanded={open === "gear"} aria-label={`${t("poutchGear")} : ${info ? classLabel(info, lang) : ""}, ${build ? buildName(build, lang) : t("poutchNoGear")}`} className={cn(GLASS, "fight-gear flex h-11 min-w-0 items-center gap-2 px-2 text-left hover:border-white/50 aria-expanded:border-info")}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           {info ? <img src={info.img} alt="" width={28} height={28} className="size-7 shrink-0 object-contain" /> : <Shirt className="size-5" aria-hidden />}
-          <span className="min-w-0 flex-1 leading-tight"><b className="block truncate text-[13px]">{info ? classLabel(info, lang) : t("pickClass")}</b><span className="block truncate text-[11px] text-muted-foreground">{build?.name ?? t("poutchNoGear")}</span></span>
+          <span className="min-w-0 flex-1 leading-tight"><b className="block truncate text-[13px]">{info ? classLabel(info, lang) : t("pickClass")}</b><span className="block truncate text-[11px] text-muted-foreground">{build ? buildName(build, lang) : t("poutchNoGear")}</span></span>
           <ChevronDown className="size-4 shrink-0" aria-hidden />
         </button>
         <button type="button" onClick={() => toggle("map")} aria-expanded={open === "map"} aria-label={`${t("poutchMap")} : ${arena ? t("poutchArena", { n: arena.name }) : t("poutchTraining")}`} title={t("poutchMap")} className={ICON_BUTTON}><MapIcon className="size-5" aria-hidden /></button>
@@ -799,7 +800,7 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
             const gap = mine.avg ? Math.round((theirs.avg / mine.avg - 1) * 100) : 0;
             return (
               <div className="space-y-2.5 text-sm">
-                {[{ id: "a", name: build?.name ?? t("poutchNoGear"), r: mine, on: theirs.avg <= mine.avg }, { id: "b", name: other?.name ?? "", r: theirs, on: theirs.avg >= mine.avg }].map((x) => (
+                {[{ id: "a", name: build ? buildName(build, lang) : t("poutchNoGear"), r: mine, on: theirs.avg <= mine.avg }, { id: "b", name: other ? buildName(other, lang) : "", r: theirs, on: theirs.avg >= mine.avg }].map((x) => (
                   <div key={x.id}>
                     <p className="flex justify-between gap-3"><span className="min-w-0 truncate">{x.name}</span><b className="shrink-0 tabular-nums">{fmt(x.r)}</b></p>
                     <span className="mt-1 block h-2 overflow-hidden rounded-full bg-muted" aria-hidden><span className={cn("block h-full rounded-full transition-[width] duration-500", x.on ? "bg-brand" : "bg-muted-foreground/50")} style={{ width: `${(x.r.avg / top) * 100}%` }} /></span>

@@ -259,7 +259,7 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved }: Seat & { cat: C
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={cat.classBySlug.get(x.hero.cls)?.img} alt="" width={28} height={28} className={cn("size-7 shrink-0 rounded-md border object-contain", side ? "border-danger" : "border-info")} />
         <div className="min-w-0 flex-1">
-          <p className={cn("flex items-baseline justify-between gap-1 text-xs leading-tight", side && "flex-row-reverse")}><span className="truncate font-semibold max-sm:hidden">{side ? classOf(1) : t("poutchYou")}</span><span className="font-semibold whitespace-nowrap tabular-nums">{num(Math.max(0, x.hp))}<span className="font-normal text-muted-foreground max-sm:hidden"> / {num(x.max)}</span></span></p>
+          <p className={cn("flex items-baseline justify-between gap-1 text-xs leading-tight", side && "flex-row-reverse")}><span className="truncate font-semibold max-[379px]:hidden">{side ? classOf(1) : t("poutchYou")}</span><span className="font-semibold whitespace-nowrap tabular-nums">{num(Math.max(0, x.hp))}<span className="font-normal text-muted-foreground max-sm:hidden"> / {num(x.max)}</span></span></p>
           <div className="mt-1 h-2 overflow-hidden rounded-full bg-white/15" aria-hidden><span className={cn("block h-full rounded-full transition-[width] delay-200 duration-500", side ? "ml-auto bg-danger" : "bg-info")} style={{ width: `${share * 100}%` }} /></div>
         </div>
       </div>
