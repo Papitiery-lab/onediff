@@ -19,6 +19,22 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 
 export const NOTES: ReleaseNote[] = [
   {
+    date: "2026-12-29",
+    title: b("Dofus : les états entrent au Kolizéum", "Dofus: states enter the Kolossium"),
+    summary: b("Pesanteur, Stabilisation, invisibilité : les états comptent maintenant dans tes combats d'entraînement.", "Gravity, Stabilisation, invisibility: states now count in your training fights."),
+    groups: [
+      {
+        title: b("Dofus", "Dofus"),
+        items: [
+          b("Pesanteur, Enraciné, Indéplaçable, Inébranlable, Pacifiste, Insoignable et Affaibli agissent comme en jeu, pour toi comme pour l'ordinateur.", "Gravity, Rooted, Unmovable, Unshakable, Pacifist, Unhealable and Weakened work as in the game, for you and for the computer."),
+          b("Un combattant invisible n'est plus montré qu'à sa dernière position connue. Un coup, un choc ou un sort de repérage le révèle.", "An invisible fighter is only shown where it was last seen. A blow, a bump or a detection spell reveals it."),
+          b("Chaque état a son icône au-dessus du combattant, et sa règle est écrite dans la fiche du sort.", "Each state has its icon above the fighter, and its rule is written on the spell card."),
+          b("L'érosion, les soins réduits, le gain de vie et les effets écourtés sont joués aussi.", "Erosion, reduced healing, extra life and shortened effects are played too."),
+        ],
+      },
+    ],
+  },
+  {
     date: "2026-12-28",
     title: b("Dofus : choisis tes sorts et leurs variantes", "Dofus: choose your spells and their variants"),
     summary: b("Un build réunit maintenant tes objets, tes caractéristiques et tes sorts.", "A build now brings together your items, your characteristics and your spells."),

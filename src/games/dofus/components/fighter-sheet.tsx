@@ -28,7 +28,7 @@ export function FighterSheet({ unit: u, sheet, active, points, room, name, gear,
   const some: [string, number, boolean?][] = [
     ["apLoss", u.aid.apLoss], ["mpLoss", u.aid.mpLoss], ["power", u.atk.power], ["heal", u.aid.heal], ["critDmg", u.atk.critDamage], ["pushDmg", u.atk.pushDamage ?? 0],
     ["spellDmg", u.atk.spellPct, true], ["weaponDmg", u.atk.weaponPct, true], ["meleeDmg", u.atk.meleePct, true], ["rangedDmg", u.atk.rangedPct, true], ["finalDmg", u.atk.finalPct ?? 0, true],
-    ["meleeRes", u.guard.melee, true], ["rangedRes", u.guard.ranged, true], ["critRes", sheet?.res.crit ?? 0], ["pushRes", u.res.resistPush ?? 0],
+    ["meleeRes", u.guard.melee, true], ["rangedRes", u.guard.ranged, true], ["critRes", u.critRes], ["pushRes", u.res.resistPush ?? 0],
   ];
   const own = tidy(active);
   return (

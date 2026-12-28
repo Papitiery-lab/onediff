@@ -2,6 +2,7 @@ import { bonusOf, boosted, total } from "./bonus";
 import { elementOf, hit, spellHit, type Attacker, type Target } from "./damage";
 import { birthsIn, castIn, costIn, foesOf, friendsOf, heroId, homeOnly, limitIn, maxRange, onGround, refusalIn, roadsOf, sideOf, unitOf, unitsOf, usable, veiled, walkIn, type Duel, type Ground, type LaidBy, type Seat, type Unit } from "./duel";
 import { dist, flood, key, sees, type Cell } from "./grid";
+import { STATE_KINDS, type State } from "../spell-damage";
 import { type SimSpell } from "./spells";
 import { worthOf, type Creature } from "./summons";
 
@@ -44,6 +45,15 @@ const STANDING = 900;
 /** How much the computer fears the blows it may take: tried over whole fights with every sample build, more caution makes it hide behind its creatures and never strike. */
 const BOLD = 0.3;
 
+/** Will this state still hold when its next turn comes? A state lasts until a turn of whoever gave it: one turn given to an enemy covers all of its next one. */
+const stopped = (d: Duel, u: Unit, stat: State) => u.is[stat] && bonusOf(d.active, u.id).some((a) => a.stat === stat && (a.turns !== 1 || a.seat !== u.seat));
+/** What a state takes from who has it, in life points a turn, beside what is counted elsewhere (the blows of a peaceful one). */
+const BURDEN: Partial<Record<State, number>> = { grounded: 70, unhealable: 90, disarmed: 60, peaceful: 60, rooted: 25 };
+/** And what it brings. */
+const BOON: Partial<Record<State, number>> = { free: 30, hidden: 160, steady: 25, fixed: 25 };
+/** Who hides is harder to strike. */
+const HARD = 0.35;
+
 /** What the fight is worth for the player of this seat. */
 function judge(seat: Seat, start: Duel) {
   const side = sideOf(seat);
@@ -54,10 +64,10 @@ function judge(seat: Seat, start: Duel) {
   const threats = new Map<string, number[]>();
   const threatOf = (d: Duel, u: Unit) => {
     const [ap, mp] = [Math.round(u.ap), Math.round(u.mp)];
-    const id = `${u.seat}.${ap}.${mp}.${u.range}.${u.atk.power}.${u.atk.damage}.${u.atk.finalPct ?? 0}.${Object.values(u.atk.chars).join("_")}`;
+    const id = `${u.seat}.${ap}.${mp}.${u.range}.${u.atk.power}.${u.atk.damage}.${u.atk.finalPct ?? 0}.${Object.values(u.atk.chars).join("_")}.${stopped(d, u, "peaceful")}.${stopped(d, u, "disarmed")}`;
     let l = threats.get(id);
     if (!l) {
-      const list = weaponsOf(u.spells, u.atk, (s) => maxRange(d, u, s));
+      const list = stopped(d, u, "peaceful") ? [] : weaponsOf(u.spells.filter((s) => !s.weapon || !stopped(d, u, "disarmed")), u.atk, (s) => maxRange(d, u, s));
       threats.set(id, (l = Array.from({ length: FAR }, (_, n) => burst(list, ap, mp, n))));
     }
     return l;
@@ -129,7 +139,7 @@ function judge(seat: Seat, start: Duel) {
     }
     // They will not all go for the same one: the worst counts whole, the others in part. Else a team would only run away.
     const worst = Math.max(0, ...blows);
-    const danger = (worst + (blows.reduce((n, x) => n + x, 0) - worst) * 0.25) * BOLD;
+    const danger = (worst + (blows.reduce((n, x) => n + x, 0) - worst) * 0.25) * BOLD * (me.is.hidden ? HARD : 1);
     const long = nearest(d, at);
     // Close enough to act next turn, no closer than needed; otherwise, get nearer.
     return best * 0.4 - danger * (danger > me.hp + me.shield ? 0.45 : 0.22) - (best ? 0.5 : 6) * long + Math.min(me.shield, danger * 1.5) * 0.4
@@ -164,6 +174,9 @@ function judge(seat: Seat, start: Duel) {
       // Where it stands a glyph is sure to work; a trap has to be walked into.
       for (const g of d.grounds) if (sideOf(g.seat) === side && g.when !== "end") { if (onGround(g, them.at)) v += burn(d, g, them) * (g.turns > 1 ? 1.1 : 0.8); else if (dist(g.at, them.at) <= 4) v += burn(d, g, them) * 0.12; }
     }
+    // The states: a burden for one side is a boon for the other. They only count for the players.
+    for (const u of unitsOf(d)) if (u.hero) for (const k of STATE_KINDS) v += (u.side === side ? 1 : -1) * ((u.is[k] ? (BOON[k] ?? 0) : 0) - (stopped(d, u, k) ? (BURDEN[k] ?? 0) : 0));
+    for (const u of across) { const cut = bonusOf(d.active, u.id).reduce((n, a) => n + (a.stat === "erosion" ? a.value : 0), 0); if (cut) v += cut * 6; }
     // A trap works once: only the enemy most likely to step on it counts.
     for (const t of d.traps) if (sideOf(t.seat) === side) v += Math.max(0, ...across.map((u) => { const n = road(u.at, t.at); return burn(d, t, u) * (n <= 1 ? 0.45 : n <= 3 ? 0.35 : n <= 6 ? 0.15 : 0.03); }));
     // Poisons and heals to come.

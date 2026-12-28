@@ -31,6 +31,9 @@ const GLYPH = {
   bolt: "M14.5 1L3.8 13.6h6.1L8 23 20.2 9.6h-7z",
   cross: "M8.7 2.2h6.6v6.5h6.5v6.6h-6.5v6.5H8.7v-6.5H2.2V8.7h6.5z",
   paw: "M12 11.3c3.2 0 6.3 3.3 6.3 6.3 0 2.5-2 3.6-3.6 3.2-1.8-.4-3.6-.4-5.4 0-1.6.4-3.6-.7-3.6-3.2 0-3 3.1-6.3 6.3-6.3zM4 8.3a2.5 2.9 0 1 1 0 5.8 2.5 2.9 0 0 1 0-5.8zM8.6 2.5a2.5 3.2 0 1 1 0 6.4 2.5 3.2 0 0 1 0-6.4zM15.4 2.5a2.5 3.2 0 1 1 0 6.4 2.5 3.2 0 0 1 0-6.4zM20 8.3a2.5 2.9 0 1 1 0 5.8 2.5 2.9 0 0 1 0-5.8z",
+  weight: "M8.6 5.4a3.4 3.4 0 1 1 6.8 0c0 1-.4 1.900-1.100 2.500h4.100l3.500 13.700H2.100L5.600 7.900h4.100a3.400 3.400 0 0 1-1.100-2.500zm2.200 0a1.200 1.200 0 1 0 2.400 0 1.200 1.200 0 0 0-2.400 0z",
+  root: "M10.200 1.500h3.600V10l6.700 7.200-2.600 2.400-4.100-4.300v7.200h-3.600v-7.200l-4.100 4.300-2.600-2.400L10.200 10z",
+  crack: "M12 21.300C5.300 16.200 1.800 12.500 1.800 8.200 1.800 5 4.200 2.800 7 2.800c2 0 3.900 1.100 5 3 1.100-1.900 3-3 5-3 2.800 0 5.200 2.200 5.200 5.400 0 4.300-3.500 8-10.200 13.100zM12.600 5.500L8.400 11l3.800 2-2.400 5.600 6.200-6.900-3.700-1.900z",
   lock: "M6 10V7.8a6 6 0 0 1 12 0V10h2.2v11.8H3.8V10zm3.2 0h5.6V7.8a2.8 2.8 0 0 0-5.6 0z",
   flee: "M11.5 4l10.8 8-10.8 8v-4.8H8.8V8.8h2.7zM1.5 8.8h2.3v6.4H1.5zM5.1 8.8h2.4v6.4H5.1z",
   glass: "M4.3 1.7h15.4v3.8L14.2 12l5.5 6.5v3.8H4.3v-3.8L9.8 12 4.3 5.5z",
@@ -90,6 +93,19 @@ const LOOK: Record<string, Look> = {
   mpLoss: ["loss", "boot", MP],
   shield: ["shield", "up", "#2fb0b0"],
   poison: ["loss", "heart", "#7a9a2e"],
+  // The states of a fight, and what goes with them.
+  grounded: ["bare", "weight", "#8b93ad"],
+  rooted: ["bare", "root", "#d29a5c"],
+  fixed: ["shield", "lock", "#b27a3f"],
+  steady: ["shield", "push", "#b27a3f"],
+  peaceful: ["loss", "sword", HIT],
+  unhealable: ["loss", "cross", "#e5609a"],
+  disarmed: ["loss", "hammer", STEEL],
+  hidden: ["loss", "eye", "#9461d8"],
+  seen: ["burst", "eye", "#22a39b"],
+  shorten: ["loss", "glass", GOLD],
+  erosion: ["bare", "crack", "#c2603f"],
+  healTaken: ["shield", "cross", "#e5609a"],
 };
 for (const [el, name] of [["neutral", "Neutral"], ["earth", "Earth"], ["fire", "Fire"], ["water", "Water"], ["air", "Air"]] as const) {
   LOOK[`dmg${name}`] = ["burst", EL_GLYPH[el], EL_COLOR[el]];

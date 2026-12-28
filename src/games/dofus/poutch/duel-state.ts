@@ -1,8 +1,8 @@
-import type { BuffStat, Glyph } from "../spell-damage";
+import { STATE_KINDS, type BuffStat, type Glyph, type State } from "../spell-damage";
 import { bonusOf, boosted, per, total, type Active } from "./bonus";
 import type { Attacker, Element, PerElement, Target } from "./damage";
 import { inZone, key, same, type Cell, type Field } from "./grid";
-import type { Laid, Moved, Places, Sprung } from "./moves";
+import type { Hold, Laid, Moved, Places, Sprung, Who } from "./moves";
 import { aidOf, type Aid, type Sheet } from "./sheet";
 import { creatureSpellsOf, type SimSpell } from "./spells";
 import { worthOf, type Ally, type Summoner } from "./summons";
@@ -12,7 +12,7 @@ import { worthOf, type Ally, type Summoner } from "./summons";
  * computer can try things out. Same formulas as the Poutch, and just as provisional.
  *
  * This file: who is on the board and what they are worth. duel-effects.ts: heals, shields, AP and MP taken, poisons, traps. duel.ts: what a player can do.
- * Not played, and said on the screen: carrying and throwing, invisibility, the states of the game but "Intaclable", and what a spell does to one's own side.
+ * Not played, and said on the screen: carrying and throwing, damage taken for or shared with another, the states that only one class uses (Téléfrag, Rage...), and what a spell does to one's own side.
  */
 export type Side = 0 | 1;
 /** Where a player sits: 0 and 1 face each other, then 2 (with 0), 3 (with 1), and so on. */
@@ -21,7 +21,7 @@ export const sideOf = (seat: Seat): Side => (seat % 2 ? 1 : 0);
 /** Who a player is: its class, what its gear is worth, and its spells (weapon included). */
 export type Hero = { cls: string; sheet: Sheet; spells: SimSpell[] };
 type Done = { spell: number; turn: number; /** Who stood on the aimed cell. */ on: number | null };
-type Alive = { at: Cell; before: Cell | null; hp: number; max: number; spent: { ap: number; mp: number }; casts: Done[] };
+type Alive = { at: Cell; before: Cell | null; hp: number; max: number; spent: { ap: number; mp: number }; casts: Done[]; /** Where the other side saw it last, while hidden. */ last?: Cell };
 /** A summon in a duel: it has life, and its own casts. */
 export type Mate = Ally & Alive;
 export type Team = Alive & { hero: Hero; mates: Mate[] };
@@ -42,10 +42,10 @@ export type Duel = {
   over: Side | null;
 };
 /** Anyone on the board, as it is now, bonuses included. Heroes are 0, -1, -2 and so on by seat, summons count from 1. */
-export type Unit = { id: number; side: Side; /** Its own, or that of its summoner. */ seat: Seat; hero: boolean; at: Cell; before: Cell | null; hp: number; max: number; /** Life points its shields still take. */ shield: number; ap: number; mp: number; /** AP and MP of a full turn, before any loss. */ full: { ap: number; mp: number }; range: number; crit: number; atk: Attacker; res: Target; /** % less damage from beside, and from afar. */ guard: { melee: number; ranged: number }; aid: Aid; /** Nobody can tackle it. */ free: boolean; spells: SimSpell[]; casts: Done[]; mate: Mate | null };
+export type Unit = { id: number; side: Side; /** Its own, or that of its summoner. */ seat: Seat; hero: boolean; at: Cell; before: Cell | null; hp: number; max: number; /** Life points its shields still take. */ shield: number; ap: number; mp: number; /** AP and MP of a full turn, before any loss. */ full: { ap: number; mp: number }; range: number; crit: number; atk: Attacker; res: Target; /** % less damage from beside, and from afar. */ guard: { melee: number; ranged: number }; aid: Aid; /** Its states. */ is: Readonly<Record<State, boolean>>; /** Where the other side believes it is. */ last: Cell; /** Heals it gets, in % more or less. */ healed: number; /** Flat resistance to critical hits. */ critRes: number; spells: SimSpell[]; casts: Done[]; mate: Mate | null };
 export type Hurt = { id: number; at: Cell; n: number; /** The share of it due to a push against an obstacle. */ push: number; /** The share its shields took. */ soak: number };
 /** Something that happened to someone, beside the damage of the spell: life, shield, AP or MP given or taken. `by`: what did it. */
-export type Note = { id: number; at: Cell; kind: "hurt" | "heal" | "shield" | "ap" | "mp"; n: number; spell: number; by: "spell" | "trap" | "glyph" | "turn"; /** Before the dice roll, for AP and MP that can be dodged: how many at most, and the chance of taking at least one. */ odds?: Odds };
+export type Note = { id: number; at: Cell; kind: "hurt" | "heal" | "shield" | "ap" | "mp" | "state"; n: number; /** The state it got; "seen" = it no longer hides, "shorten" = its effects end sooner. */ state?: State | "seen" | "shorten"; spell: number; by: "spell" | "trap" | "glyph" | "turn"; /** Before the dice roll, for AP and MP that can be dodged: how many at most, and the chance of taking at least one. */ odds?: Odds };
 export type Odds = { max: number; chance: number };
 /** What a cast did, to show it. */
 export type Event = { who: number; spell: SimSpell; from: Cell; aim: Cell; el: Element | null; ap: number; crit: boolean; melee: boolean; hurt: Hurt[]; healed: number; born: number[]; gave: Held[]; dead: number[]; moved: boolean; notes: Note[]; /** The traps set off, and what was laid. */ sprung: Sprung[]; laid: boolean };
@@ -63,9 +63,11 @@ export const reaches = (to: number, by: { id: number; side: Side }, x: { id: num
 export const onGround = (g: Pick<Ground, "at" | "zone">, c: Cell) => inZone(g.zone.shape, g.zone.p1, g.zone.p2, g.at, g.at, c);
 /** The AP and MP a glyph takes are lost for the turn: see `drain`. All the rest lasts as long as one stands there. */
 export const TAKES = /^(ap|mp)[!+]?$/;
+/** Does the state let someone be moved? Rooted and fixed forbid it all, Gravity the teleports and the swaps, "steady" the pushes and the pulls. */
+export const holdOf = (is: Unit["is"]): Hold => ({ push: is.rooted || is.fixed || is.steady, port: is.rooted || is.fixed || is.grounded });
 /** What the glyphs under someone's feet give or take. */
 const auraOf = (d: Duel, x: { id: number; side: Side; hero: boolean; at: Cell }): Active[] => d.grounds.flatMap((g) => (g.when !== "aura" || !onGround(g, x.at) ? []
-  : g.extras.filter((e) => !TAKES.test(e.kind) && reaches(e.to, { id: heroId(g.seat), side: sideOf(g.seat) }, x, true)).map((e, n) => ({ who: x.id, stat: e.kind as BuffStat, value: e.min, turns: 0, wait: 0, spell: g.spell, n }))));
+  : g.extras.filter((e) => !TAKES.test(e.kind) && e.kind !== "reveal" && e.kind !== "shorten" && reaches(e.to, { id: heroId(g.seat), side: sideOf(g.seat) }, x, true)).map((e, n) => ({ who: x.id, stat: e.kind as BuffStat, value: e.min, turns: 0, wait: 0, spell: g.spell, n }))));
 
 const seenUnits = new WeakMap<Duel, Unit[]>();
 /** Everybody still standing. */
@@ -82,13 +84,14 @@ export function unitsOf(d: Duel): Unit[] {
       const aid = aidOf(own.aid, atk.chars.air);
       const all = sum("res");
       const pct = mate ? worth(t, mate).res : r.pct;
+      const is = Object.fromEntries(STATE_KINDS.map((k) => [k, sum(k) > 0])) as Record<State, boolean>;
       const full = { ap: own.ap + gains(bonus, "ap"), mp: own.mp + gains(bonus, "mp") };
       return {
         id, side, seat, hero: !mate, at: x.at, before: x.before, hp: x.hp, max: x.max, shield: sum("shield"), full, ap: Math.max(0, own.ap + sum("ap") - x.spent.ap), mp: Math.max(0, own.mp + sum("mp") - x.spent.mp),
         range: own.range + sum("range"), crit: own.crit + sum("crit"), atk, casts: x.casts, mate,
-        aid: { ...aid, lock: aid.lock + sum("lock"), flee: aid.flee + sum("flee"), apDodge: aid.apDodge + sum("apDodge"), mpDodge: aid.mpDodge + sum("mpDodge"), apLoss: aid.apLoss + sum("apLoss"), mpLoss: aid.mpLoss + sum("mpLoss") },
-        free: sum("free") > 0, guard: { melee: (mate ? 0 : r.melee) + sum("meleeRes"), ranged: (mate ? 0 : r.ranged) + sum("rangedRes") },
-        res: { resistPct: all ? per((e) => pct[e] + all) : pct, resistFlat: mate ? NONE : r.flat, resistPush: mate ? 0 : r.push, taken: sum("taken") },
+        aid: { ...aid, heal: aid.heal + sum("heal"), lock: aid.lock + sum("lock"), flee: aid.flee + sum("flee"), apDodge: aid.apDodge + sum("apDodge"), mpDodge: aid.mpDodge + sum("mpDodge"), apLoss: aid.apLoss + sum("apLoss"), mpLoss: aid.mpLoss + sum("mpLoss") },
+        is, last: is.hidden && x.last ? x.last : x.at, healed: sum("healTaken"), critRes: (mate ? 0 : r.crit) + sum("critRes"), guard: { melee: (mate ? 0 : r.melee) + sum("meleeRes"), ranged: (mate ? 0 : r.ranged) + sum("rangedRes") },
+        res: { resistPct: all ? per((e) => pct[e] + all) : pct, resistFlat: mate ? NONE : r.flat, resistPush: (mate ? 0 : r.push) + sum("pushRes"), taken: sum("taken") },
         spells: mate ? creatureSpellsOf(mate.creature.spells) : t.hero.spells,
       };
     };
@@ -109,8 +112,10 @@ export const across = (d: Duel, side: Side): Seat => { const i = d.players.findI
 export function seenFrom(d: Duel, u: Unit): Places {
   const seat = across(d, u.side);
   const facing = d.players[seat];
+  const holds = new Map<Who, Hold>();
+  for (const x of unitsOf(d)) { const h = holdOf(x.is); if (h.push || h.port) holds.set(x.id === u.id ? "me" : x.id === heroId(seat) ? "dummy" : x.id, h); }
   return {
-    me: u.at, meBefore: u.before, dummy: facing.at, dummyBefore: facing.before, carried: false, walls: d.walls, field: d.field,
+    ...(holds.size ? { holds } : {}), me: u.at, meBefore: u.before, dummy: facing.at, dummyBefore: facing.before, carried: false, walls: d.walls, field: d.field,
     traps: d.traps.map(({ seat: by, ...t }) => (sideOf(by) === u.side ? t : { ...t, foe: true as const })),
     allies: unitsOf(d).filter((x) => x.id !== u.id && x.id !== heroId(seat)).map((x) => ({ n: x.id, at: x.at, before: x.before, ...(x.side !== u.side ? { foe: true as const } : {}), ...(x.mate?.creature.rooted ? { rooted: true as const } : {}), ...(x.mate?.creature.still ? { still: true as const } : {}) })),
   };
