@@ -17,12 +17,13 @@ export default async function DofusEsport() {
   const [t, lang] = await Promise.all([getTranslations("Dofus"), getLocale()]);
   // The status of a tournament follows the day: read at each visit.
   await connection();
-  const today = new Date().toISOString().slice(0, 10);
+  const now = new Date();
+  const today = now.toISOString().slice(0, 10);
   const of = (s: string) => KTA.tournaments.filter((x) => status(x, today) === s);
   const coming = [...of("live"), ...of("next").sort((a, b) => a.from.localeCompare(b.from))];
   const over = of("over").filter((x) => x.stages.length).sort((a, b) => b.to.localeCompare(a.to));
   // The game changes with its patches: only the last six months say something about today.
-  const since = new Date(Date.now() - 183 * 864e5).toISOString().slice(0, 10);
+  const since = new Date(now.getTime() - 183 * 864e5).toISOString().slice(0, 10);
   const recent = over.filter((x) => x.to >= since);
   const when = (x: KtaTournament) => <span className="flex items-center gap-1.5"><CalendarDays className="size-4 shrink-0" aria-hidden />{dateRange(x.from, x.to, lang)}</span>;
   const count = (x: KtaTournament) => x.teams.length > 0 && <span className="flex items-center gap-1.5"><Users className="size-4 shrink-0" aria-hidden />{t("ktaTeams", { n: x.teams.length })}</span>;
