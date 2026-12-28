@@ -82,6 +82,7 @@ export const PAGE_ROUTES: string[] = [
   "/dofus/la-forge",
   "/dofus/patchs",
   "/dofus/poutch",
+  "/dofus/quelle-classe",
   "/dofus/suivi",
   "/dofus/videos",
   "/dow4",

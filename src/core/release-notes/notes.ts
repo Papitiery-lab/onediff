@@ -52,6 +52,20 @@ export const NOTES: ReleaseNote[] = [
   },
   {
     date: "2026-12-28",
+    title: b("Dofus : Quelle classe jouer ?", "Dofus: Which class should I play?"),
+    summary: b("20 questions pour trouver ta classe, son plan B et la façon de la jouer.", "20 questions to find your class, its plan B and the way to play it."),
+    groups: [
+      {
+        title: b("Dofus", "Dofus"),
+        items: [
+          b("Un test de 20 questions te dit quelle classe te va, pourquoi, quels risques elle a et comment l'essayer dans La Forge ou au Poutch.", "A 20-question test tells you which class suits you, why, what the risks are and how to try it in The Forge or the Poutch."),
+          b("Chaque point est étiqueté « avis » (tier lists publiées, avec leur date et leur version) ou « estimé » (notre lecture). Tu peux comparer des classes et régler ce qui compte pour toi.", "Every point is labelled “opinion” (published tier lists, with date and version) or “estimate” (our reading). You can compare classes and tune what matters to you."),
+        ],
+      },
+    ],
+  },
+  {
+    date: "2026-12-28",
     title: b("Dofus : le Poutch en pleine page", "Dofus: the Poutch over the whole page"),
     summary: b("Une vraie arène, des sorts animés et du son, sur ordinateur comme sur téléphone.", "A real arena, animated spells and sound, on a computer and on a phone."),
     groups: [
