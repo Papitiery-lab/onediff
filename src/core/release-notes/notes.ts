@@ -20,6 +20,22 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 export const NOTES: ReleaseNote[] = [
   {
     date: "2026-12-28",
+    title: b("Dofus : l'e-sport du KTA arrive sur 1DIFF", "Dofus: KTA esports arrive on 1DIFF"),
+    summary: b("Tournois, résultats, et les classes qui gagnent vraiment en 3v3.", "Tournaments, results, and the classes that really win in 3v3."),
+    groups: [
+      {
+        title: b("Dofus", "Dofus"),
+        items: [
+          b("Un onglet « Compétition » dans le menu : les prochains tournois du KTA avec leurs inscriptions, et les podiums des derniers.", "A \"Competition\" tab in the menu: the coming KTA tournaments with their registration dates, and the podiums of the last ones."),
+          b("Les classes en tournoi : combien d'équipes jouent chaque classe, combien gagnent avec, et les trios les plus joués.", "Classes in tournament: how many teams play each class, how many win with it, and the most played trios."),
+          b("Chaque tournoi a sa page : classement, joueurs, et les classes alignées dans chaque combat.", "Each tournament has its page: standings, players, and the classes fielded in every fight."),
+          b("Données relayées avec l'accord du KTA. Merci à eux !", "Data shared with the KTA's consent. Thanks to them!"),
+        ],
+      },
+    ],
+  },
+  {
+    date: "2026-12-28",
     title: b("Dofus : les conseils des meilleurs joueurs, classe par classe", "Dofus: advice from the best players, class by class"),
     summary: b("Plan de jeu, stuff, matchups et réflexes de joueurs classés premiers de leur classe, sur chaque fiche.", "Game plans, gear, matchups and reflexes from players ranked first with their class, on each class page."),
     groups: [

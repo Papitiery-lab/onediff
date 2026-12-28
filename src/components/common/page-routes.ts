@@ -78,6 +78,8 @@ export const PAGE_ROUTES: string[] = [
   "/dofus/encyclopedie/objets/[id]",
   "/dofus/encyclopedie/panoplies",
   "/dofus/encyclopedie/panoplies/[id]",
+  "/dofus/esport",
+  "/dofus/esport/[tournament]",
   "/dofus/galerie",
   "/dofus/la-forge",
   "/dofus/patchs",
