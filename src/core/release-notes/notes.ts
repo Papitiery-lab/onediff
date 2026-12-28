@@ -20,36 +20,6 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 export const NOTES: ReleaseNote[] = [
   {
     date: "2026-12-28",
-    title: b("Dofus : les conseils des meilleurs joueurs, classe par classe", "Dofus: advice from the best players, class by class"),
-    summary: b("Plan de jeu, stuff, matchups et réflexes de joueurs classés premiers de leur classe, sur chaque fiche.", "Game plans, gear, matchups and reflexes from players ranked first with their class, on each class page."),
-    groups: [
-      {
-        title: b("Dofus", "Dofus"),
-        items: [
-          b("Dix classes ont leurs conseils : Sacrieur, Iop, Steamer, Huppermage, Pandawa, Zobal, Sram, Crâ, Sadida et Xélor. Ils sont rangés par sujet, les plus simples d'abord.", "Ten classes have their tips: Sacrier, Iop, Foggernaut, Huppermage, Pandawa, Masqueraider, Sram, Cra, Sadida and Xelor. They are sorted by subject, the simplest first."),
-          b("« Battre un Féca », « Battre un Iop »... te montrent comment ces joueurs battent une classe, même quand elle n'a pas encore son propre guide.", "\"Beating Feca\", \"Beating Iop\"... show how these players beat a class, even when it has no guide of its own yet."),
-          b("Chaque conseil cite le joueur et mène à la vidéo de Tetrapleg-Hic dont il vient.", "Each tip names the player and links to the Tetrapleg-Hic video it comes from."),
-        ],
-      },
-    ],
-  },
-  {
-    date: "2026-12-28",
-    title: b("Dofus : plus simple à parcourir", "Dofus: easier to get around"),
-    summary: b("Une série de petites améliorations dans La Forge, au Poutch et sur l'accueil Dofus.", "A round of small improvements in La Forge, on the Poutch and on the Dofus home page."),
-    groups: [
-      {
-        title: b("Dofus", "Dofus"),
-        items: [
-          b("« Tester au Poutch » essaie ton build tel quel : il n'est ajouté à Mes builds que si tu touches Enregistrer. Sur téléphone, les deux boutons sont maintenant côte à côte, en haut.", "\"Test on the Poutch\" tries your build as it is: it only joins My builds when you touch Save. On a phone, both buttons now sit side by side at the top."),
-          b("L'accueil Dofus mène directement au Poutch, à la galerie, à tes builds et au test « Quelle classe jouer ? ».", "The Dofus home page leads straight to the Poutch, the gallery, your builds and the \"Which class to play?\" test."),
-          b("En combat, ton icône se repère mieux en haut de l'écran, et un personnage placé devant ta cible devient transparent quand tu vises.", "In a fight, your icon stands out more at the top of the screen, and a fighter in front of your target turns see-through while you aim."),
-        ],
-      },
-    ],
-  },
-  {
-    date: "2026-12-28",
     title: b("Dofus : le Kolizéum en équipe, 2v2 et 3v3", "Dofus: the Kolizeum in teams, 2v2 and 3v3"),
     summary: b("Compose ton équipe et celle d'en face : l'ordinateur joue tes coéquipiers et tes adversaires.", "Build your team and the one across: the computer plays your teammates and your opponents."),
     groups: [

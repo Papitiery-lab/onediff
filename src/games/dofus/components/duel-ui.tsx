@@ -339,10 +339,10 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved }: Seat & { cat: C
   const lives = (side: 0 | 1) => (
     <span className={cn("flex min-w-0 flex-1 items-start gap-1 sm:gap-2", side && "flex-row-reverse")}>
       {d.players.map((x, seat) => sideOf(seat) === side && (
-        <span key={seat} title={`${seat ? classOf(seat) : t("poutchYou")}, ${num(Math.max(0, x.hp))} / ${num(x.max)} ${t("poutchHp")}`} className="w-7 shrink min-w-0 sm:w-14">
+        <span key={seat} className="w-7 shrink min-w-0 sm:w-14">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={cat.classBySlug.get(x.hero.cls)?.img} alt="" width={26} height={26} className={cn("mx-auto size-6 rounded-md object-contain", seat ? "border" : "border-[3px]", side ? "border-danger" : seat ? "border-[#22b8cf]" : "border-info", d.playing === seat && d.over === null && "border-[#ffd98a] ring-2 ring-[#ffd98a]", x.hp <= 0 && "opacity-40 grayscale")} />
-          <span className={cn("mt-1 block h-1.5 overflow-hidden rounded-full bg-white/15", !seat && "ring-1 ring-white")}><span className={cn("block h-full rounded-full transition-[width] delay-200 duration-500", side ? "bg-danger" : seat ? "bg-[#22b8cf]" : "bg-info")} style={{ width: `${Math.max(0, x.hp / x.max) * 100}%` }} /></span>
+          <img src={cat.classBySlug.get(x.hero.cls)?.img} alt="" width={26} height={26} className={cn("mx-auto size-6 rounded-md border object-contain", side ? "border-danger" : seat ? "border-[#22b8cf]" : "border-info", d.playing === seat && d.over === null && "border-[#ffd98a] ring-2 ring-[#ffd98a]", x.hp <= 0 && "opacity-40 grayscale")} />
+          <span className="mt-1 block h-1.5 overflow-hidden rounded-full bg-white/15"><span className={cn("block h-full rounded-full transition-[width] delay-200 duration-500", side ? "bg-danger" : seat ? "bg-[#22b8cf]" : "bg-info")} style={{ width: `${Math.max(0, x.hp / x.max) * 100}%` }} /></span>
         </span>
       ))}
     </span>

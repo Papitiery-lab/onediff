@@ -1,5 +1,5 @@
 import { getLocale, getTranslations } from "next-intl/server";
-import { Bookmark, BookOpen, HelpCircle, Images, Play, Swords, Target, Wand2 } from "lucide-react";
+import { BookOpen, Play, Swords, Wand2 } from "lucide-react";
 import { GameHero } from "@/components/common/game-hero";
 import { SectionTitle } from "@/components/common/section-title";
 import { Link } from "@/i18n/navigation";
@@ -16,10 +16,6 @@ export async function generateMetadata() {
 
 const TILES = [
   ["/dofus/la-forge", "tileSolver", Wand2],
-  ["/dofus/poutch", "tilePoutch", Target],
-  ["/dofus/galerie", "tileGallery", Images],
-  ["/dofus/builds", "myBuilds", Bookmark],
-  ["/dofus/quelle-classe", "tileMatch", HelpCircle],
   ["/dofus/encyclopedie", "tileEnc", BookOpen],
   ["/dofus/encyclopedie/classes", "encClasses", Swords],
   ["/dofus/videos", "tileVideos", Play],

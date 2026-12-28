@@ -22,7 +22,7 @@ import { covers, play, seenBy, seenByPlayer, stepTo, type Laid, type Moved, type
 import { arrive, creatureOf, leave, nextRound, plan, slotsUsed, standing, worthOf, type Ally, type Creature, type Summoner } from "../poutch/summons";
 import { creatureSpellsOf, familiesOf, forSelf, isUsable, limitOf, spellsOf, weaponOf, type Cast, type Family, type SimSpell } from "../poutch/spells";
 import { range as span, type Hit, type TrapKind, type Zone } from "../spell-damage";
-import { newId, readTrial, TRIAL } from "./my-data";
+import { newId } from "./my-data";
 import { PASTED, pastedBuild } from "../pasted";
 import { GearPicker, type Pasted } from "./gear-picker";
 import { TrapDetail, trapColor, trapEl } from "./spell-effects";
@@ -109,8 +109,8 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
   const [dockRef, dockH] = useHeight();
   /** The spell filters, folded on a phone. */
   const [filters, setFilters] = useState(false);
-  // The gear made from a pasted list, and what was read in it. Or the one sent from La Forge to be tried, without saving it.
-  const [pasted, setPasted] = useState<{ build: Build; read: Pasted | null } | null>(null);
+  // The gear made from a pasted list, and what was read in it.
+  const [pasted, setPasted] = useState<{ build: Build; read: Pasted } | null>(null);
   const [sel, setSel] = useState<number | null>(null);
   const [turn, setTurn] = useState(1);
   const [spent, setSpent] = useState({ ap: 0, mp: 0 });
@@ -135,19 +135,17 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
     if (started.current === window.location.search || !ready || !cat) return;
     const asked = new URLSearchParams(window.location.search).get("b");
     // Saved on another device: the account's list comes a moment after the browser's, this runs again when it does.
-    const tried = asked === TRIAL ? readTrial() : null;
-    started.current = !asked || asked === TRIAL || builds.has(asked) ? window.location.search : null;
+    started.current = !asked || builds.has(asked) ? window.location.search : null;
     if (start) {
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setCls(start.cls);
       return setBuildId(start.buildId);
     }
-    if (tried) setPasted({ build: { ...tried, id: PASTED }, read: null });
-    const first = (tried && { ...tried, id: PASTED }) || (asked && builds.get(asked)) || saved[0] || OFFICIAL[0];
+    const first = (asked && builds.get(asked)) || saved[0] || OFFICIAL[0];
     setBuildId(first.id);
     if (first.cls) setCls(first.cls);
     // Sent here from a build: ready to hit, with its weapon if it reaches the dummy, else with the first spell that does.
-    if (tried || (asked && first.id === asked)) {
+    if (asked && first.id === asked) {
       const own = spellsOf(cat.classBySlug.get(first.cls || "sacrieur")?.i ?? 0).filter((s) => !s.common && s.level <= first.level);
       const arm = first.slots.weapon != null ? weaponOf(cat.itemById.get(first.slots.weapon), first.forged) : null;
       const go = [...(arm ? [arm] : []), ...own].find((s) => s.hits.length > 0 && s.firstTurn === 0 && reach(s.range, START_ME, START_DUMMY, new Set()) === "ok");
@@ -776,7 +774,7 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
             <>
               <ClassPicker names label={t("class")} classes={classOpts} value={cls} onChange={(v) => { setCls(v); setTab("class"); setQueue([]); act(0); setActive([]); setTraps([]); setAllies([]); if (build?.cls && build.cls !== v) setBuildId(firstBuild(v, cat)); }} />
               <GearPicker value={buildId} samples={OFFICIAL} cls={cls} options={buildOptions} onChoose={(id) => { chooseBuild(id); setOpen(null); }} onPaste={wearList} pasted={buildId === PASTED && pasted ? pasted.read : null} onSave={keepList} />
-              {(saved.some((b) => b.id === buildId) || (buildId === PASTED && pasted && !pasted.read)) && <Link href={buildId === PASTED ? "/dofus/la-forge" : `/dofus/la-forge?b=${buildId}`} className="inline-flex min-h-9 items-center text-sm font-medium underline underline-offset-2">{t("poutchBackToBuild")}</Link>}
+              {saved.some((b) => b.id === buildId) && <Link href={`/dofus/la-forge?b=${buildId}`} className="inline-flex min-h-9 items-center text-sm font-medium underline underline-offset-2">{t("poutchBackToBuild")}</Link>}
               {officialArt(cls, (build as Build | null)?.sex ?? "m") && <p className="text-[11px] text-muted-foreground">{t("artCredit")}</p>}
             </>
           )}

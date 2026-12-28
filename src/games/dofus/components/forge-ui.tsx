@@ -23,7 +23,7 @@ import { DRACO_COLOR, ForgeOptions } from "./forge-options";
 import { GearList } from "./gear-list";
 import { ItemPicker } from "./item-picker";
 import { ModePicker } from "./mode-ui";
-import { newId, sendTrial, TRIAL, useBuilds } from "./my-data";
+import { newId, useBuilds } from "./my-data";
 import { PieceSheet } from "./piece-sheet";
 import { StatIcon } from "./stat-icon";
 import { ClassChip, ClassPicker, SegmentedButtons } from "./ui";
@@ -119,7 +119,7 @@ export function ForgeUi() {
   const cls = cat?.classBySlug.get(draft.build.cls);
   const build = useMemo((): Build => {
     const items = cat ? Object.values(draft.build.slots).flatMap((id) => cat.itemById.get(id as number) ?? []) : [];
-    return { ...draft.build, points: !cls && !items.length ? { vit: 0, wis: 0, str: 0, int: 0, cha: 0, agi: 0 } : pointsOf(draft, cls), passives: passivesFor(items, draft.options.passives) };
+    return { ...draft.build, points: pointsOf(draft, cls), passives: passivesFor(items, draft.options.passives) };
   }, [cat, cls, draft]);
   const result = useMemo(() => (cat ? computeBuild(build, cat.itemById, cat.setById, cls) : null), [cat, build, cls]);
   const kept = useMemo(() => new Set(draft.kept), [draft.kept]);
@@ -224,8 +224,6 @@ export function ForgeUi() {
     toast(t("savedInBuildsToast"));
     return next;
   };
-  /** To the Poutch as it is, without saving it: only the Save button adds a build to the list. */
-  const tryIt = () => router.push(`/dofus/poutch?b=${sendTrial({ ...build, name: build.name.trim() || autoName }) ? TRIAL : save().id}`);
   const pickClass = (v: string) => {
     setClassOpen(false);
     go("who");
@@ -424,12 +422,7 @@ export function ForgeUi() {
         {worn > 0 && <div className="xl:hidden"><SheetTotals stats={result.stats} gear={result.gear} /></div>}
         <div className="space-y-2 lg:hidden">
           {worn > 0 && nameField}
-          {worn > 0 && (
-            <div className="grid grid-cols-2 gap-2">
-              <button type="button" onClick={save} className={second}><Save className="size-4 shrink-0" aria-hidden />{t("save")}</button>
-              <button type="button" onClick={tryIt} className={second}><Swords className="size-4 shrink-0" aria-hidden /><span className="truncate">{t("poutchTest")}</span></button>
-            </div>
-          )}
+          {worn > 0 && <button type="button" onClick={save} className={cn(second, "w-full")}><Save className="size-4 shrink-0" aria-hidden />{t("save")}</button>}
           {main}
           {why && <p className="text-center text-sm text-muted-foreground">{why}</p>}
         </div>
@@ -465,7 +458,7 @@ export function ForgeUi() {
         <div className="hidden lg:block">{nameField}</div>
         <div className="grid grid-cols-2 gap-2">
           <button type="button" onClick={save} disabled={!worn} className={cn(second, "hidden lg:flex")}><Save className="size-4 shrink-0" aria-hidden />{t("save")}</button>
-          <button type="button" onClick={tryIt} disabled={!worn} className={cn(second, "hidden lg:flex")}><Swords className="size-4 shrink-0" aria-hidden /><span className="truncate">{t("poutchTest")}</span></button>
+          <button type="button" onClick={() => router.push(`/dofus/poutch?b=${save().id}`)} disabled={!worn} className={cn(second, "col-span-2 lg:col-span-1")}><Swords className="size-4 shrink-0" aria-hidden /><span className="truncate">{t("poutchTest")}</span></button>
           <button type="button" onClick={() => router.push(`/dofus/comparer?a=${save().id}`)} disabled={!worn} className={second}><ArrowLeftRight className="size-4" aria-hidden />{t("cmpDo")}</button>
           <button type="button" onClick={() => router.push(`/dofus/atelier?b=${save().id}`)} disabled={!worn} className={second}><Hammer className="size-4" aria-hidden />{t("craftDo")}</button>
           <CopyButton text={shareUrl()} label={t("share")} done={t("shareDone")} className="col-span-2 h-11 justify-center px-3 text-sm" />
