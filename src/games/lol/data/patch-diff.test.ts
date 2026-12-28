@@ -7,6 +7,7 @@ const bin = (q: number[], cd: number[], ratio: number, cherry = 1) => ({
       DataValues: [
         { name: "BaseDamage", values: q },
         { name: "CherryBonus", values: [cherry] },
+        { name: "BaseDamageNL", values: q.slice(1) },
       ],
       Cooldown: { values: cd },
       mSpellCalculations: {
@@ -34,6 +35,8 @@ describe("changements de patch", () => {
     expect(d.find((c) => c.name === "ratio:TotalDamage")).toMatchObject({ before: "70 %", after: "75 %", effect: "up" });
     // Arena values are ignored, and the cooldown copied in SyndraE5 is shown once.
     expect(d.some((c) => c.name.startsWith("Cherry"))).toBe(false);
+    // The "next level" copy of a value is not shown either.
+    expect(d.some((c) => c.name === "BaseDamageNL")).toBe(false);
     expect(d.filter((c) => c.name === "Cooldown")).toHaveLength(1);
   });
 
