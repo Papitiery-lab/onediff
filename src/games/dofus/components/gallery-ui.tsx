@@ -6,7 +6,7 @@ import { Flag, Trash2 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { toast } from "@/components/common/toaster";
 import { className as classLabel, itemName } from "../catalog-lite";
-import { buildName, type GalleryBuild } from "../gallery";
+import type { GalleryBuild } from "../gallery";
 import { computeBuild, encodeBuild, itemIcon, SLOT_IDS, type Build } from "../model";
 import { SegmentedButtons } from "./ui";
 import { newId, useBuilds } from "./my-data";
@@ -103,7 +103,7 @@ export function GalleryUi() {
                     <img src={cls.img} alt="" width={40} height={40} loading="lazy" className="size-10 rounded-md bg-muted object-contain" />
                   )}
                   <div className="min-w-0 flex-1">
-                    <p className="truncate font-bold">{buildName(b, lang)}</p>
+                    <p className="truncate font-bold">{b.name}</p>
                     <p className="text-xs text-muted-foreground">
                       {cls ? `${classLabel(cls, lang)} · ` : ""}
                       {t("lvl", { n: b.level })} · {b.official ? <b className="text-brand">1DIFF</b> : t("galleryBy", { name: b.author })}

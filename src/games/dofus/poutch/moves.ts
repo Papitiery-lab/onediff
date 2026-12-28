@@ -10,8 +10,8 @@ import { aligned, dist, inside, inZone, key, same, type Cell, type Field } from 
  */
 /** A trap on the board. `n`: its rank, in the order they were laid. */
 export type Laid = { n: number; spell: number; at: Cell; kind: TrapKind };
-/** Someone else of the caster's side: a summon (n > 0), or the player (n = 0) when a summon is the one casting. `foe`: of the other side, beside the dummy (a duel). */
-export type Body = { n: number; at: Cell; before: Cell | null; foe?: true };
+/** Someone else of the caster's side: a summon (n > 0), or the player (n = 0) when a summon is the one casting. */
+export type Body = { n: number; at: Cell; before: Cell | null };
 /** Who is who: the caster, the dummy, or a body of the caster's side by its number. */
 export type Who = "me" | "dummy" | number;
 /** A trap that went off. `hits`: its lines that reach the dummy, and how far it stood from the centre. The rest reads as for a spell. */
@@ -34,7 +34,7 @@ export type Places = {
   owner?: "me" | 0;
 };
 /** `crash`: cells the dummy could not cover because something stopped its push. `went`: cells it covered. `sprung`: the traps set off, in the order they went off. */
-export type Moved = Places & { traps: Laid[]; allies: Body[]; crash: number; went: number; sprung: Sprung[]; /** Everybody whose push was stopped, with the cells left. */ crashes: { who: Who; cells: number }[] };
+export type Moved = Places & { traps: Laid[]; allies: Body[]; crash: number; went: number; sprung: Sprung[] };
 /** Is this cell one of those that set the trap off? */
 export const covers = (t: Pick<Laid, "at" | "kind">, c: Cell) => inZone(t.kind.zone.shape, t.kind.zone.p1, t.kind.zone.p2, t.at, t.at, c);
 
@@ -149,8 +149,8 @@ function board(start: Places) {
     go(who, to);
     return { went: dist(was, to), crash: 0 };
   };
-  const end = (crash = 0, went = 0, crashes: Moved["crashes"] = []): Moved => ({
-    me: s.me.at, meBefore: s.me.before, dummy: s.dummy.at, dummyBefore: s.dummy.before, allies: s.allies, carried: s.carried, traps: s.traps, sprung: s.sprung, walls, field, owner, crash, went, crashes,
+  const end = (crash = 0, went = 0): Moved => ({
+    me: s.me.at, meBefore: s.me.before, dummy: s.dummy.at, dummyBefore: s.dummy.before, allies: s.allies, carried: s.carried, traps: s.traps, sprung: s.sprung, walls, field, owner, crash, went,
   });
   return { s, body, wall, free, taken, trapped, go, swap, shove, turn, end };
 }
@@ -161,7 +161,6 @@ export function play(moves: Move[], start: Places, aim: Cell): Moved {
   const { s, wall, free } = b;
   let crash = 0;
   let went = 0;
-  const crashes: Moved["crashes"] = [];
   const near = dist(start.me, start.dummy) <= 1;
   for (const m of moves) {
     if (m.when && (m.when === "near") !== near) continue;
@@ -171,7 +170,7 @@ export function play(moves: Move[], start: Places, aim: Cell): Moved {
     /** Everybody else the movement reaches: the dummy, then the others. Pulled: the closest first; pushed: the farthest first, so that nobody is in the way. */
     const centre = m.fromCaster ? start.me : aim;
     const order = m.kind === "pull" ? 1 : -1;
-    const others = (start.allies ?? []).filter((a) => (a.foe ? m.enemy : m.ally) && zone(a.at)).sort((x, y) => order * (dist(x.at, centre) - dist(y.at, centre))).map((a): Who => a.n);
+    const others = (m.ally ? (start.allies ?? []) : []).filter((a) => zone(a.at)).sort((x, y) => order * (dist(x.at, centre) - dist(y.at, centre))).map((a): Who => a.n);
     const reached: Who[] = [...(onDummy ? ["dummy" as const] : []), ...others];
     const first = reached[0];
     switch (m.kind) {
@@ -184,14 +183,13 @@ export function play(moves: Move[], start: Places, aim: Cell): Moved {
         for (const w of reached.sort((x, y) => order * (far(x) - far(y)))) {
           const r = b.shove(w, m, from(b.body(w).at));
           if (w === "dummy") { went += r.went; crash += r.crash; }
-          if (r.crash) crashes.push({ who: w, cells: r.crash });
         }
         if (onMe && !same(start.me, aim)) b.shove("me", m, from(s.me.at));
         break;
       }
       case "pushTo": {
         // Peur: the fighter beside the caster goes to the aimed cell.
-        const beside = ([...(m.enemy && !s.carried ? ["dummy" as const] : []), ...s.allies.filter((a) => (a.foe ? m.enemy : m.ally)).map((a) => a.n)] as Who[]).find((w) => {
+        const beside = ([...(m.enemy && !s.carried ? ["dummy" as const] : []), ...(m.ally ? s.allies.map((a) => a.n) : [])] as Who[]).find((w) => {
           const dir = dist(s.me.at, b.body(w).at) === 1 && heading(s.me.at, b.body(w).at);
           return dir && aligned(s.me.at, aim) && same(aim, step(s.me.at, dir, dist(s.me.at, aim)));
         });
@@ -246,7 +244,7 @@ export function play(moves: Move[], start: Places, aim: Cell): Moved {
         break;
     }
   }
-  return b.end(crash, went, crashes);
+  return b.end(crash, went);
 }
 
 /** Someone steps onto a cell (on foot, or placed there by hand): the traps of that cell go off. */

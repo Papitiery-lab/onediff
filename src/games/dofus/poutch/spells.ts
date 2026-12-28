@@ -117,9 +117,9 @@ export function spellsOf(classId: number): SimSpell[] {
   return [...own, ...(commonData as unknown as Raw[]).map((s) => build(s, true))];
 }
 
-const CREATURE_SPELLS = new Map((creatureSpells as unknown as Raw[]).map((s) => [s.i, build(s, false)]));
+const CREATURE_SPELLS = new Map((creatureSpells as unknown as Raw[]).map((s) => [s.i, s]));
 /** The spells of a creature, by their ids. */
-export const creatureSpellsOf = (ids: number[]): SimSpell[] => ids.flatMap((i) => { const s = CREATURE_SPELLS.get(i); return s ? [s] : []; });
+export const creatureSpellsOf = (ids: number[]): SimSpell[] => ids.flatMap((i) => { const s = CREATURE_SPELLS.get(i); return s ? [build(s, false)] : []; });
 
 /** Damage and steal lines written on weapons, by effect id. */
 const WEAPON_HIT: Record<number, [Hit["kind"], Hit["el"]]> = {

@@ -70,24 +70,6 @@ export function walk(from: Cell, to: Cell, blocked: ReadonlySet<string>, max: nu
   return null;
 }
 
-/** Every cell within `max` steps, with the steps it takes. */
-export function flood(from: Cell, blocked: ReadonlySet<string>, max: number, field = TRAINING): Map<string, { c: Cell; n: number }> {
-  const seen = new Map([[key(from), { c: from, n: 0 }]]);
-  let edge = [from];
-  for (let n = 1; n <= max && edge.length; n++) {
-    const next: Cell[] = [];
-    for (const c of edge) for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
-      const d = { x: c.x + dx, y: c.y + dy };
-      const k = key(d);
-      if (seen.has(k) || blocked.has(k) || !field.on.has(k)) continue;
-      seen.set(k, { c: d, n });
-      next.push(d);
-    }
-    edge = next;
-  }
-  return seen;
-}
-
 /** Letters of the zone shapes we know how to draw. */
 const DRAWN = "PCXG+LTOQVU*#la";
 export const zoneKnown = (shape: number) => DRAWN.includes(String.fromCharCode(shape));

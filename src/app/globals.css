@@ -867,9 +867,8 @@ main h1.text-center:not(.no-bar)::after {
 
 /* Dofus, a fight over the whole page: bars and panels laid over the arena, clear of the notches. Three shapes: phone upright, phone on
    its side (a low screen), and large screen. */
-.fight-bar-life { transform-box: fill-box; transform-origin: left; transition: transform 0.5s 0.2s; }
 .fight-top { padding: max(0.5rem, env(safe-area-inset-top)) max(0.5rem, env(safe-area-inset-right)) 0 max(0.5rem, env(safe-area-inset-left)); }
-.fight-life { flex: 1 1 calc(100% - 7rem); }
+.fight-life { flex: 1 1 calc(100% - 3.5rem); }
 .fight-gear { flex: 1 1 0; }
 .fight-dock { display: grid; gap: 0.375rem 0.5rem; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "info info" "bar bar" "points turn"; padding: 0.25rem max(0.5rem, env(safe-area-inset-right)) max(0.5rem, env(safe-area-inset-bottom)) max(0.5rem, env(safe-area-inset-left)); background: rgb(22 13 18 / 0.94); border-top: 1px solid rgb(255 255 255 / 0.15); border-radius: 1rem 1rem 0 0; }
 .fight-info { grid-area: info; }
@@ -905,7 +904,6 @@ main h1.text-center:not(.no-bar)::after {
 @media (min-width: 1024px) {
   .fight-top { gap: 0.5rem; padding: 0.75rem 0.75rem 0; }
   .fight-life { flex: 0 1 22rem; order: 1; margin-inline: auto; }
-  .fight-duel { flex-basis: 34rem; }
   .fight-gear { flex: 0 1 15rem; }
   .fight-top > :is(button, a):not(.fight-gear):not(:first-child) { order: 2; }
   .fight-dock { align-items: end; justify-content: center; gap: 0.5rem 0.75rem; grid-template-columns: minmax(0, 46rem) 14.5rem; grid-template-rows: auto auto; grid-template-areas: "info ." "bar turn"; background: none; border: 0; padding: 0 0.75rem 0.75rem; pointer-events: none; }

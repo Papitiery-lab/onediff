@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import items from "./data/items.json";
 import sets from "./data/sets.json";
 import starters from "./data/starters.json";
-import { buildName, cleanBuild, cleanSource, cleanText, wearable, type GalleryBuild } from "./gallery";
+import { cleanBuild, cleanSource, cleanText, wearable, type GalleryBuild } from "./gallery";
 import type { Item, ItemSet } from "./model";
 
 const byId = new Map((items as unknown as Item[]).map((i) => [i.i, i]));
@@ -12,15 +12,6 @@ describe("starter builds", () => {
   it("are all wearable in game as far as our data knows", () => {
     expect((starters as unknown[]).length).toBeGreaterThan(10);
     for (const b of starters as unknown as GalleryBuild[]) expect([b.name, wearable(b, byId, setsById)]).toEqual([b.name, null]);
-  });
-});
-
-describe("names of builds", () => {
-  it("translates ours, and leaves those of players alone", () => {
-    const ours = (starters as unknown as GalleryBuild[]).map((b) => buildName(b, "en"));
-    expect(ours).toContain("Damage Earth · lvl. 200");
-    expect(ours.filter((n) => /Feu|Eau|Terre|Dégâts|Critique|Retrait|Distance|Sacrieur|PA|niv/.test(n))).toEqual([]);
-    expect(buildName({ name: "Feu de camp" }, "en")).toBe("Feu de camp");
   });
 });
 

@@ -1,10 +1,10 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { ClipboardPaste, Save } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { buildName, type GalleryBuild } from "../gallery";
+import type { GalleryBuild } from "../gallery";
 import type { CapKey } from "../model";
 import { StatIcon } from "./stat-icon";
 
@@ -28,7 +28,6 @@ export function GearPicker({ value, samples, cls, options, onChoose, onPaste, pa
   pasted: Pasted | null; /** Keeps the pasted gear, until it is done. */ onSave: (() => void) | null;
 }) {
   const t = useTranslations("Dofus");
-  const lang = useLocale() as "fr" | "en";
   const [text, setText] = useState("");
   const [failed, setFailed] = useState(false);
   return (
@@ -39,7 +38,7 @@ export function GearPicker({ value, samples, cls, options, onChoose, onPaste, pa
           {ELEMENTS.map(({ cap, el }) => {
             const b = sampleFor(samples, cls, cap);
             return b && (
-              <button key={el} type="button" onClick={() => onChoose(b.id)} aria-pressed={value === b.id} title={buildName(b, lang)} className={cn("grid min-h-14 place-items-center gap-1 rounded-lg border px-1 py-1.5 text-xs", value === b.id ? "border-brand bg-brand/15 font-semibold" : "border-border bg-background hover:border-brand/50")}>
+              <button key={el} type="button" onClick={() => onChoose(b.id)} aria-pressed={value === b.id} title={b.name} className={cn("grid min-h-14 place-items-center gap-1 rounded-lg border px-1 py-1.5 text-xs", value === b.id ? "border-brand bg-brand/15 font-semibold" : "border-border bg-background hover:border-brand/50")}>
                 <StatIcon k={cap} className="size-5" />{t(`poutchEl_${el}`)}
               </button>
             );
