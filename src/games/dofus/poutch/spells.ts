@@ -4,7 +4,7 @@ import creatureSpells from "../data/creature-spells.json";
 import { damageOf, type Buff, type Extra, type Glyph, type Hit, type Move, type SpellDamage, type Summoning, type TrapKind } from "../spell-damage";
 import { applyForge, type Forged } from "../mage";
 import { itemIcon, type Effect, type Item } from "../model";
-import type { RangeRule } from "./grid";
+import { inZone, same, type Cell, type RangeRule } from "./grid";
 
 type Raw = { i: number; c: number; v?: number; g?: 1; n: string; e: string; d: [string, string]; img: string; ap: number; r: [number, number]; cr: number; pt: number; cd: number; line: boolean; los: boolean; lvl: number };
 
@@ -37,8 +37,6 @@ export type SimSpell = {
   variantOf?: number;
   /** One of the six lineage spells of the Bellaphone: a fighter has only one of them. */
   lineage?: true;
-  /** Its damage is the same in its whole zone. */
-  flat?: true;
   /** Counted with the Bellaura at its base size. */
   aura?: true;
   /** What it moves, in order. `otherMoves`: it can also move something in a way we do not play. */
@@ -55,6 +53,8 @@ export type SimSpell = {
   /** Heals, shields, AP and MP taken, characteristics up or down, poisons: played in a duel. */
   extras: Extra[];
   glyphs: Glyph[];
+  perHead: SpellDamage["perHead"];
+  onSummons: SpellDamage["onSummons"];
   /** One of the elemental glyphs: a single one of them a turn. */
   elemental: boolean;
   dies: boolean;
@@ -99,7 +99,6 @@ const build = (s: Raw, common: boolean): SimSpell => {
     unsureBuffs: !!d?.unsureBuffs,
     ...(s.v != null ? { variantOf: s.v } : {}),
     ...(s.g ? { lineage: true as const } : {}),
-    ...(/ne sont pas dégressifs/.test(s.d[0]) ? { flat: true as const } : {}),
     ...(hits.length && /Bellaura/.test(s.d[0]) && (s.r[1] === 0 || /taille de la zone dépend/i.test(s.d[0])) ? { aura: true as const } : {}),
     moves,
     otherMoves: !!d?.otherMoves,
@@ -110,6 +109,8 @@ const build = (s: Raw, common: boolean): SimSpell => {
     gifts,
     extras: d?.extras ?? [],
     glyphs: d?.glyphs ?? [],
+    perHead: d?.perHead ?? null,
+    onSummons: d?.onSummons ?? null,
     elemental: /d'autres glyphes élémentaires dans le même tour/.test(s.d[0]),
     dies: !!d?.dies,
     clears: !!d?.clears,
@@ -117,6 +118,14 @@ const build = (s: Raw, common: boolean): SimSpell => {
     common,
     status,
   };
+};
+
+/** Base damage a spell gains from who stands in its zone: its `foes`, and for some spells the caster's side too, each cell counted once. */
+export const headsIn = (s: Pick<SimSpell, "perHead">, from: Cell, aim: Cell, foes: Cell[], own: Cell[]): number => {
+  const h = s.perHead;
+  if (!h) return 0;
+  const cells = h.all ? [...foes, ...own] : foes;
+  return h.n * cells.filter((c, i) => i === cells.findIndex((o) => same(o, c)) && inZone(h.zone.shape, h.zone.p1, h.zone.p2, from, aim, c)).length;
 };
 
 /** The spells a class can use in the Poutch: its own (variants included), then the spells every class can get. */
@@ -148,7 +157,7 @@ export function weaponOf(it: Item | undefined, forged?: Forged): SimSpell | null
     range: { min: r[0], max: r[1], line: !!l, sight: true, diagonal: !!d }, rangeBoost: false,
     critChance: c, perTurn: m > 0 ? m : null, perTarget: null, cooldown: 0, firstTurn: 0,
     hits, crit: c > 0 ? hits.map((h) => ({ ...h, min: h.min + cb, max: h.max + cb })) : [],
-    buffs: [], maxStack: null, once: false, unsureBuffs: false, moves: [], otherMoves: false, hiddenDamage: false, trap: null, summon: null, gifts: [], extras: [], glyphs: [], elemental: false, dies: false, clears: false, needs: null, common: false,
+    buffs: [], maxStack: null, once: false, unsureBuffs: false, moves: [], otherMoves: false, hiddenDamage: false, trap: null, summon: null, gifts: [], extras: [], glyphs: [], perHead: null, onSummons: null, elemental: false, dies: false, clears: false, needs: null, common: false,
     status: hits.length ? "simulated" : "no",
     weapon: { others: it.f.filter((e) => WEAPON_OTHER.has(e[0])) },
   };

@@ -1,5 +1,6 @@
 // Turns DofusDB's raw effect lines into base damage we can stand behind. Pure functions, tested in src/games/dofus/spell-decode.test.ts.
 // Rule: a number is kept only when it always lands, at once, on an enemy in the targeted cell. Everything else is flagged, never summed.
+// A line on the players of the other side counts too: what the same spell deals to summons is read apart (`mates`).
 
 /** Effect id -> [element, kind]; labels checked on DofusDB /effects. b = best element, z = worst element. */
 export const DMG = {
@@ -7,7 +8,9 @@ export const DMG = {
   91: ["w", "s"], 92: ["e", "s"], 93: ["a", "s"], 94: ["f", "s"], 95: ["n", "s"], 2828: ["b", "s"],
 };
 /** Damage that depends on life, eroded life, MP left, damage taken: never a fixed number. */
-export const SCALING = new Set([85, 86, 87, 88, 89, 90, 275, 276, 277, 278, 279, 671, 672, 1013, 1016, 1048, 1092, 1118, 1223]);
+export const SCALING = new Set([85, 86, 87, 88, 89, 90, 275, 276, 277, 278, 279, 671, 672, 1048, 1092, 1118, 1223]);
+/** Damage worth its whole value with all the MP left, and less as they are used ("% PM restants" on DofusDB /effects). */
+export const BY_MP = { 1012: "n", 1013: "a", 1014: "w", 1015: "f", 1016: "e" };
 /** Effects that cast another spell (diceNum = its id): sub-spells, traps, glyphs, auras, runes. */
 export const LAUNCH = new Set([792, 1160, 2160, 2794, 2795, 2960, 1017, 1019, 3792, 3793, 400, 401, 402, 403, 1091, 1165, 2022]);
 /** Bonuses on the caster. `base` and `reach` are for one spell only (diceNum = its id, value = the bonus). */
@@ -53,6 +56,23 @@ const STAGE_2 = /^\*e134$/;
 /** Movements that depend on the distance to the target at the time of the cast. */
 const WHEN = { "Flèche Assaillante": { 5: "near", 1042: "far" }, "Comète": { 1041: "near", 4: "far" } };
 
+/**
+ * Spells whose damage changes with a state, read one by one: played as they land on a fresh fight (a Sober Pandawa, no mask, no portal, a first cast).
+ * They stay "partial": more can come once the state is there.
+ */
+export const FRESH = new Set([
+  "Paume Explosive", "Schnaps", "Ribote", "Ethylo", "Engourdissement", "Gueule de Bois", "Éviction", "Souffle Alcoolisé", "Flasque Explosive", "Pandatak", "Nausée", "Vague à Lame", "Main de Pandawa",
+  "Carnavalo", "Marée", "Faisceau", "Audace", "Insolence", "Flèche Dévorante", "Cerbère",
+]);
+/**
+ * Spells of which one damage line is sure, by its rank among them: the others are for around the target, a target under half its life or with a shield, a bounce...
+ * They stay "partial" too.
+ */
+export const ONE_LINE = {
+  "Attaque Mortelle": 0, "Flèche Perforante": 0, "Flèche d'Abolition": 0, "Flèche Détonante": 0, "Flèche Fulminante": 0, "Vacarme": 0, "Cryothérapie": 0, "Pendule": 0, "Offense": 0,
+  "Moulin Rouge": 0, "Noa": 0, "Khamsin": 0, "Funérailles": 0, "Poing du Dragon": 1,
+};
+
 const id = (e) => e.actionId ?? e.effectId;
 /** "Lays a trap" (diceNum = the spell it sets off, diceSide = its rank), "takes MP", and the counter of traps set off, which every trap feeds. */
 const LAY = 400;
@@ -66,10 +86,21 @@ const immediate = (e) => (e.triggers ?? "I") === "I" && !e.delay;
 const onEnemy = (e) => tokens(e).includes("A") || tokens(e).length === 0;
 const onAllyOnly = (e) => !conditional(e) && tokens(e).length > 0 && tokens(e).every((t) => /^[agCc]$/.test(t));
 const zoneKey = (e) => `${e.zoneDescr?.shape ?? 0}/${e.zoneDescr?.param1 ?? 0}/${e.zoneDescr?.param2 ?? 0}`;
-const row = (e) => {
-  const [el, kind] = DMG[id(e)];
-  return [kind, el, e.diceNum, Math.max(e.diceNum, e.diceSide), e.zoneDescr?.shape ?? 0, e.zoneDescr?.param1 ?? 0, e.zoneDescr?.param2 ?? 0];
+const ONE_CELL = 80;
+/** Shapes that hold the whole map: the distance to the aimed cell does not count. */
+const WHOLE_MAP = new Set([65, 97]);
+/** How many times a line can lose 10 % away from the aimed cell. */
+const losses = (e) => { const z = e.zoneDescr ?? {}; return z.damageDecreaseStepPercent === 10 && z.param1 > 0 && z.shape !== ONE_CELL && !WHOLE_MAP.has(z.shape) ? (z.maxDamageDecreaseApplyCount ?? 0) : 0; };
+/** [kind, element, min, max, zone shape, p1, p2, times it can lose 10 % (0 = left out), 1 = in proportion to the MP left (else left out)] */
+const row = (e, zoned = true) => {
+  const mp = BY_MP[id(e)];
+  const [el, kind] = mp ? [mp, "d"] : DMG[id(e)];
+  const less = zoned ? losses(e) : 0;
+  return [kind, el, e.diceNum, Math.max(e.diceNum, e.diceSide), e.zoneDescr?.shape ?? 0, e.zoneDescr?.param1 ?? 0, e.zoneDescr?.param2 ?? 0, ...(less || mp ? [less] : []), ...(mp ? [1] : [])];
 };
+
+/** The damage line of this rank among those of a spell. */
+export const oneLine = (effects, n) => (effects ?? []).filter((e) => DMG[id(e)] && e.diceNum > 0).slice(n, n + 1).map((e) => row(e));
 
 /** States a fighter does not have at the start of a fight: "not in this state" is then true, "in this state" false. 3531 = Sober, how a Pandawa starts. */
 const byDefault = (t) => /^\*?e\d+$/.test(t) || t === "*E3531" || t === "r" || /^ich\d+$/.test(t);
@@ -199,7 +230,7 @@ export function trap(effects, ranks) {
     const zone = zoneOf(e);
     const life = tokens(e).find((t) => LIFE[t]);
     const sure = immediate(e) && !e.random && has(e, /^A$/) && tokens(e).every((t) => /^[aA]$/.test(t) || LIFE[t]);
-    if (DMG[a] && sure) out.push(["h", ...row(e), e.zoneDescr?.damageDecreaseStepPercent ?? 0, e.zoneDescr?.maxDamageDecreaseApplyCount ?? 0, life ? LIFE[life] : 0]);
+    if (DMG[a] && sure) out.push(["h", ...row(e, false), e.zoneDescr?.damageDecreaseStepPercent ?? 0, e.zoneDescr?.maxDamageDecreaseApplyCount ?? 0, life ? LIFE[life] : 0]);
     else if (MOVE[a] && sure && !life) out.push(["m", MOVE[a], e.diceNum, ...zone, 1, has(e, /^a$/) ? "zone" : "", 0, 0, ""]);
     else if (a === TAKE_MP && sure) out.push(["p", e.diceNum, e.duration ?? 0, ...zone]);
     else if (a === TAKEN && has(e, /^A$/) && fresh(e) && !e.delay && e.diceNum > 100 && /^D(BE)?$/.test(e.triggers ?? "")) out.push(["t", e.diceNum - 100, (e.effectTriggerDuration || e.duration) ?? 0, ...zone]);
@@ -240,20 +271,23 @@ function inAura(effects) {
 export function decode(effects, subDamage = () => false, start = false, bellaura = false) {
   const sure = [];
   // Some creatures strike players and summons differently (L, J): the Poutch counts as a player.
-  const onFoe = (e) => onEnemy(e) || (start && has(e, /^L$/));
+  const onFoe = (e) => onEnemy(e) || has(e, start ? /^L$/ : /^[HLM]$/);
+  const onlyMates = (e) => !start && has(e, /^J$/) && !onEnemy(e) && !has(e, /^[HLM]$/);
+  const mates = [];
   const held = (e) => conditional(e) && !(start && fresh(e));
   const random = [];
   const buffs = [];
   let other = false;
   for (const e of bellaura ? inAura(effects ?? []) : (effects ?? [])) {
     const a = id(e);
-    if (DMG[a]) {
+    if (DMG[a] || BY_MP[a]) {
       if (!(Math.max(e.diceNum, e.diceSide) > 0)) continue; // a 0-damage line only reveals or triggers something
       if (onAllyOnly(e)) continue; // hurts the caster's side only
       if (e.random > 0) {
         if (immediate(e) && onFoe(e) && !held(e)) random.push(e);
         else other = true;
-      } else if (immediate(e) && onFoe(e) && !held(e)) sure.push(e);
+      } else if (immediate(e) && onlyMates(e) && !held(e)) mates.push(e);
+      else if (immediate(e) && onFoe(e) && !held(e)) sure.push(e);
       else other = true;
     } else if (SCALING.has(a)) other = true;
     else if (LAUNCH.has(a) && subDamage(e.diceNum)) other = true;
@@ -269,8 +303,10 @@ export function decode(effects, subDamage = () => false, start = false, bellaura
   // A bonus of the same group is drawn with its hit: its chance counts, its value cannot be told in advance.
   const paired = (effects ?? []).filter((e) => e.random > 0 && e.group && BUFF[id(e)] && random.some((r) => r.group === e.group));
   const total = [...random, ...paired].reduce((n, e) => n + e.random, 0);
-  if (random.length && (sure.length || Math.abs(total - 100) > 1)) return { hits: sure.map(row), random: [], other: true, buffs, drawn: false };
-  return { hits: sure.map(row), random: random.map(row), other, buffs, drawn: paired.length > 0 };
+  if (random.length && (sure.length || Math.abs(total - 100) > 1)) return { hits: sure.map((e) => row(e)), random: [], other: true, buffs, drawn: false };
+  // A line on summons that adds to one on everybody is not told apart.
+  const apart = mates.length > 0 && sure.length > 0 && !sure.some(onEnemy);
+  return { hits: sure.map((e) => row(e)), random: random.map((e) => row(e)), other: other || (mates.length > 0 && !apart), buffs, drawn: paired.length > 0, ...(apart ? { mates: mates.map((e) => row(e)) } : {}) };
 }
 
 /** ok = every damage line read; p = the numbers are right but other damage exists; r = one of several, at random; x = damage we cannot state; u = no damage. */
@@ -283,7 +319,7 @@ export function status(ranks) {
   return other ? "x" : "u";
 }
 
-const WORDS = { w: /\beau\b/i, e: /\bterre\b/i, a: /\bair\b/i, f: /\bfeu\b/i, n: /\bneutre/i, b: /meilleur élément/i, z: /pire élément/i };
+const WORDS = { w: /\beau\b/i, e: /\bterre\b/i, a: /\bair\b/i, f: /\bfeu\b/i, n: /\bneutre/i, b: /meilleur élément|meilleurs et pires éléments/i, z: /pires? éléments?/i };
 /** Second, independent control: every element we read must be named by the spell's own French text. */
 export const confirmed = (ranks, text) => ranks.every((r) => [...r.hits, ...r.random].every((h) => WORDS[h[1]].test(text) || (r.random.length > 0 && /aléatoire/i.test(text))));
 /** The text talks about dealing damage (its own, or through a summon, a bomb, a trap). */
@@ -320,6 +356,15 @@ export function sureBuffs(buffs, text, name = "") {
   if (!buffs.length) return buffs;
   if (READ[name]) return buffs.filter((b) => READ[name].includes(EFFECT_OF[b[0]]));
   return DEPENDS.test(text) || !buffs.every((b) => STAT_WORDS[b[0]].test(text)) ? null : buffs;
+}
+/**
+ * Base damage a spell gains for each fighter standing in its zone, before it lands: [bonus, zone shape, p1, p2, 1 = everybody, 0 = enemies only] or null.
+ * Read one by one: the data writes it as a sub-spell cast by each of them.
+ */
+const CROWD = { "Tumulte": 0, "Flèche Massacrante": 1 };
+export function perHead(effects, name = "") {
+  const e = CROWD[name] === undefined ? null : (effects ?? []).find((x) => BUFF[id(x)] === "base");
+  return e ? [e.value, ...zoneOf(e), CROWD[name]] : null;
 }
 /** The spell also gives something under a condition: said, not counted. */
 export const dependsOn = (text) => DEPENDS.test(text);
@@ -365,6 +410,8 @@ export const NO_EXTRA = {
 const FIRST = new Set(["Épidémie", "Flèche Détonante", "Vertèbre", "Couronne d'Épines", "Pinceau Tribal"]);
 /** What goes off around the target at the end of its turn: counted on the target alone. */
 const ALONE = { "Sentence": "d.f", "Feu de Brousse": "d.f" };
+/** Damage that comes by itself some turns later. Counted on the target alone. */
+const LATE = new Set(["Épée du Jugement", "Sablier de Xélor"]);
 /** "For each enemy in the zone". */
 const EACH = new Set(["Fendoir", "Mantiscroc", "Dard Moklès", "Bain de Sang", "Scaratonnerre"]);
 /** Diffraction: its lines go by pairs, for 0 to 5, 6 to 11, then 12 cells and more from the caster. */
@@ -379,8 +426,9 @@ function special(name, rows) {
   return rows;
 }
 
-/** When a line works: 0 = at once, 1 = at the start of each turn of who has it, 2 = at the end, or -1. */
+/** When a line works: 0 = at once, 1 = at the start of each turn of who has it, 2 = at the end, 3 = once, when the turns to wait are over. */
 const MOMENT = { I: 0, TB: 1, TE: 2 };
+const WHEN_LATE = 3;
 /**
  * Heals, shields, AP and MP taken, characteristics given or taken: [kind, min, max, turns, turns to wait, moment, whom, zone shape, p1, p2].
  * Poisons are "d.<element>" at a later moment. A last 1 = for each enemy in the zone. Only the lines that always land.
@@ -400,6 +448,7 @@ export function extras(effects, name = "", aura = false) {
     const add = (kind, min, top, turns, moment = 0, who = to) => { if (!not?.includes(kind)) out.push([kind, min, top, turns, e.delay ?? 0, moment, who, ...zone]); };
     // Weaker enemies are a bonus of the spell already (see bonus()).
     if (a === TAKEN) { if ((e.diceNum < 100 || !(to & 48)) && /^D(BE)?$/.test(trigger)) add("taken", e.diceNum - 100, e.diceNum - 100, aura ? 0 : lasts(e.effectTriggerDuration)); continue; }
+    if (DMG[a] && e.delay > 0 && trigger === "I" && LATE.has(name)) { out.push([`d.${DMG[a][0]}`, e.diceNum, max, 1, e.delay, WHEN_LATE, to, ONE_CELL, 1, 0]); continue; }
     // "At once, and then at the start of each turn".
     for (const t of trigger.split("|")) {
       const moment = MOMENT[t];
@@ -432,7 +481,7 @@ export function glyphs(effects, ranks, name = "") {
     const when = GLYPH[id(e)];
     if (!when || !immediate(e) || whom(e) <= 0) return [];
     const sub = (ranks(e.diceNum) ?? []).find((l) => l.grade === e.diceSide)?.effects ?? [];
-    const hits = sub.filter((x) => DMG[id(x)] && immediate(x) && !x.random && whom(x) === 48).map(row);
+    const hits = sub.filter((x) => DMG[id(x)] && immediate(x) && !x.random && whom(x) === 48).map((x) => row(x, false));
     const rest = extras(sub, "", when === "aura");
     return hits.length || rest.length ? [[when, e.duration ?? 0, ...zoneOf(e), hits, rest]] : [];
   });

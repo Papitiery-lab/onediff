@@ -89,7 +89,7 @@ export function apply(d: Duel, by: Unit, s: Pick<SimSpell, "id" | "maxStack">, l
     if (!to.length) return;
     const luck = draw(e.min, e.max, roll);
     const give = (x: Unit, stat: BuffStat, value: number, turns = e.turns, wait = e.wait) => {
-      if (value) gave.push({ who: x.id, seat: by.seat, stat, value, turns: turns < 0 ? -1 : Math.max(1, turns), wait, spell: s.id, n: AFTER + i, ...(e.when === "end" ? { end: true as const } : {}) });
+      if (value) gave.push({ who: x.id, seat: by.seat, stat, value, turns: turns < 0 ? -1 : Math.max(1, turns), wait, spell: s.id, n: AFTER + i, ...(e.when === "end" ? { end: true as const } : e.when === "late" ? { late: true as const } : {}) });
     };
     const heal = (x: Unit, n: number) => {
       if (e.when !== "now") return give(x, "regen", n);
@@ -198,7 +198,7 @@ export function tick(d: Duel, seat: Seat, when: "start" | "end", roll: Roll): To
   const hurts = (x: Unit, n: number, spell: number, by: Note["by"]) => { if (n <= 0) return; next = hurtIn(next, x.id, n).duel; notes.push({ id: x.id, at: x.at, kind: "hurt", n, spell, by }); };
   for (const x of unitsOf(d).filter((u) => u.seat === seat)) {
     for (const a of d.active) {
-      if (a.who !== x.id || a.wait > 0 || !!a.end !== (when === "end")) continue;
+      if (a.who !== x.id || a.wait > 0 || a.late || !!a.end !== (when === "end")) continue;
       if (a.stat === "poison") hurts(x, Math.floor(a.value * (1 + (x.res.taken ?? 0) / 100)), a.spell, "turn");
       if (a.stat === "regen") { const r = healIn(next, x.id, a.value); next = r.duel; if (r.n) notes.push({ id: x.id, at: x.at, kind: "heal", n: r.n, spell: a.spell, by: "turn" }); }
     }

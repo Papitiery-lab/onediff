@@ -20,6 +20,25 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 export const NOTES: ReleaseNote[] = [
   {
     date: "2026-12-28",
+    title: b("Dofus : des dégâts plus justes, le choix du stuff et un journal plus clair au Kolizéum", "Dofus: truer damage, the choice of gear and a clearer fight log in the Kolossium"),
+    summary: b("L'Iop frappe enfin comme il faut, plus de 30 sorts d'autres classes font leurs dégâts, et tes builds sont proposés pour chaque combattant.", "The Iop hits as it should at last, over 30 spells of other classes deal their damage, and your builds are offered for each fighter."),
+    groups: [
+      {
+        title: b("Dofus", "Dofus"),
+        items: [
+          b("Iop : Concentration fait ses dégâts, Zénith compte tes PM restants, Tumulte gagne des dégâts par ennemi touché et Épée du Jugement frappe une seconde fois.", "Iop: Concentration deals its damage, Zenith counts the MP you have left, Tumult gains damage for each enemy hit, and Sword of Judgment strikes a second time."),
+          b("Plus de 30 sorts qui ne faisaient aucun dégât frappent maintenant, dont 13 du Pandawa.", "Over 30 spells that dealt no damage now hit, 13 of them for the Pandawa."),
+          b("Sorts de zone : 10 % de dégâts en moins par case d'écart avec le centre, comme dans les données du jeu.", "Area spells: 10% less damage for each cell away from the centre, as in the game's data."),
+          b("Au Kolizéum, « Classe et stuff » ouvre le choix de chaque combattant, avec tes builds en premier.", "In the Kolossium, “Class and gear” opens the choice for each fighter, with your builds first."),
+          b("Le stuff de départ suit la classe : l'Iop commence en Terre.", "The starting gear follows the class: the Iop starts with Earth."),
+          b("Un clic ou un toucher n'importe où sur un combattant ouvre le choix de sa classe et de son stuff.", "A click or a tap anywhere on a fighter opens the choice of its class and gear."),
+          b("Le journal de combat se lit d'un coup d'œil : lignes plus courtes, dégâts et cible bien visibles, déplacements résumés et barre de défilement discrète. Il reste en place quand tu relis un tour.", "The fight log reads at a glance: shorter lines, damage and target in plain sight, moves summed up and a quiet scrollbar. It stays put while you read a turn again."),
+        ],
+      },
+    ],
+  },
+  {
+    date: "2026-12-28",
     title: b("Dofus : un onglet « S'entraîner » et des pages plus courtes sur téléphone", "Dofus: a “Train” tab and shorter pages on phones"),
     summary: b("Le Poutch, le Kolizéum et le test de classe ont leur propre onglet, et le Poutch colle à de vrais coups du jeu.", "The Poutch, the Kolossium and the class test get their own tab, and the Poutch matches real hits from the game."),
     groups: [

@@ -254,6 +254,14 @@
   html {
     scrollbar-color: var(--border) var(--background);
   }
+  /* A fight is always in the night colours: thin, quiet bars, whatever the theme of the site (Windows draws them wide and white). */
+  .fight-page {
+    color-scheme: dark;
+    scrollbar-color: rgb(255 255 255 / 0.22) transparent;
+  }
+  .fight-page :where(*) {
+    scrollbar-width: thin;
+  }
   /* Short, dry transitions only (no bounce, no fade-in). */
   a, button, summary, [role="button"], input, select {
     transition-property: color, background-color, border-color, box-shadow, transform;
@@ -920,5 +928,5 @@ main h1.text-center:not(.no-bar)::after {
   .fight-panel { inset: 4.5rem auto 0.75rem 0.75rem; width: 25rem; max-height: none; border-radius: 1rem; }
 }
 @media (min-width: 1280px) {
-  .fight-dock { justify-content: space-between; grid-template-columns: 17rem minmax(0, 46rem) 17rem; grid-template-areas: ". info ." ". bar turn"; }
+  .fight-dock { justify-content: space-between; grid-template-columns: 19rem minmax(0, 46rem) 17rem; grid-template-areas: ". info ." ". bar turn"; }
 }

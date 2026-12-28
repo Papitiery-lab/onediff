@@ -3,7 +3,7 @@
 /* A Kolizeum fight against the computer, on the same board and with the same bars as the Poutch. */
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { Dices, Footprints, FastForward, Info, ListFilter, Move, RotateCcw, ScrollText, Shield, Swords, Trophy, Volume2, VolumeX, X } from "lucide-react";
+import { Dices, FastForward, Info, ListFilter, Move, RotateCcw, ScrollText, Shield, Swords, Trophy, Volume2, VolumeX, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Link } from "@/i18n/navigation";
 import { className as classLabel, type Catalog } from "../catalog-lite";
@@ -15,7 +15,7 @@ import type { Answer, Question } from "../poutch/brain.worker";
 import { total } from "../poutch/bonus";
 import { elementOf } from "../poutch/damage";
 import { joined } from "../poutch/duel-effects";
-import { across, aimIn, birthsIn, castIn, costIn, foesOf, friendsOf, heroId, homeOnly, limitIn, maxRange, newDuel, onGround, passTurn, reachIn, refusalIn, roadsOf, sideOf, strikeIn, unitAt, unitOf, unitsOf, usable, veiled, walkIn, type Duel, type Event, type Note, type Unit } from "../poutch/duel";
+import { across, aimIn, birthsIn, castIn, costIn, foesOf, friendsOf, heroId, homeOnly, limitIn, maxRange, newDuel, onGround, passTurn, reachIn, refusalIn, roadsOf, sideOf, strikeIn, unitAt, unitOf, unitsOf, usable, veiled, walkIn, type Duel, type Note, type Unit } from "../poutch/duel";
 import { dist, inZone, key, same, TRAINING, type Cell } from "../poutch/grid";
 import { covers } from "../poutch/moves";
 import { heroOf, redrawn, type AnyBuild, type Setup } from "../poutch/setup";
@@ -23,11 +23,12 @@ import { isMuted, playSound, setMuted, soundOf } from "../poutch/sounds";
 import { duelFamiliesOf, type SimSpell } from "../poutch/spells";
 import { range as span } from "../spell-damage";
 import { iconsOf, OFFICIAL, useAllBuilds } from "./fight-builds";
+import { FightJournal, type Line } from "./fight-journal";
 import { FightLobby } from "./fight-lobby";
 import { FullPage, FullScreenButton, GLASS, ICON_BUTTON, Panel, useHeight } from "./full-screen";
 import { PoutchBoard, type Fx, type Tint, type TrapMark } from "./poutch-board";
 import { After, BONUS_ICON, FamilyTabs, isBad, SpellList, SpellRules, tidy, useBonusText, WeaponButton, WhoButton, type Tab } from "./spell-bar";
-import { EffectDetail, glyphColor, NOTE_COLOR, trapColor, TrapDetail, useNoteText } from "./spell-effects";
+import { DamageNotes, EffectDetail, glyphColor, NOTE_COLOR, trapColor, TrapDetail, useNoteText } from "./spell-effects";
 import { EL_COLOR, EL_STAT, StatIcon, StatText } from "./stat-icon";
 import { useCatalog } from "./use-catalog";
 
@@ -42,13 +43,6 @@ const FAST_KEY = "1diff:dofus:rapide";
 /** Times it may think again in a turn, when a draw of the dice spoils its plan. */
 const PLANS = 3;
 
-/** One line of the fight. `seat`: whose turn it was. */
-type Line = { n: number; turn: number; seat: number; side: 0 | 1; name: string; by: string | null; note: string } & (
-  | { kind: "cast"; img: string; ap: number; hurt: number; el: Event["el"]; crit: boolean }
-  | { kind: "walk"; mp: number }
-  /** A trap, a glyph, a poison or a heal at work. `to`: the side it happened to. */
-  | { kind: "effect"; img: string; hurt: number; to: 0 | 1 }
-  | { kind: "gone"; img: string });
 type Seat = { setup: Setup; onFight: (s: Setup) => void; onPoutch: () => void };
 
 export function DuelUi({ pasted, ...seat }: Seat & { pasted: Build | null }) {
@@ -160,7 +154,7 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved }: Seat & { cat: C
     if (!u) return [];
     const same = notes.filter((n) => n.spell === first.spell && n.id === first.id && n.by === first.by);
     const hurt = same.reduce((n, x) => n + (x.kind === "hurt" ? x.n : 0), 0);
-    return [{ kind: "effect" as const, name: s?.name[en] ?? "", img: s?.img ?? "", by: null, hurt, to: u.side, note: [`${nameOf(u)}`, ...same.filter((n) => n.kind !== "hurt").map(noteText)].join(", ") }];
+    return [{ kind: "effect" as const, name: s?.name[en] ?? "", img: s?.img ?? "", by: null, hurt, to: { name: nameOf(u), img: imgOf(u), side: u.side, n: hurt }, note: [...(hurt > 0 ? [] : [nameOf(u)]), ...same.filter((n) => n.kind !== "hurt").map(noteText)].join(", ") }];
   });
   /** The same, written over the heads, one above the other for fighters side by side. `over`: a cell that already has a number. */
   const floating = (notes: Note[], over: Cell | null = null) => {
@@ -196,8 +190,8 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved }: Seat & { cat: C
     const push = hurt.reduce((n, h) => n + h.push, 0);
     const soak = Math.round(hurt.reduce((n, h) => n + h.soak, 0));
     write([{
-      kind: "cast", name: s.name[en], img: s.img, by: u.hero ? null : nameOf(u), ap: event.ap, hurt: hurt.reduce((n, h) => n + h.n, 0), el: event.el, crit: event.crit && hurt.length > 0,
-      note: [hurt.filter((h) => team || !h.unit.hero).map((h) => `${nameOf(h.unit)} −${h.n}`).join(", "), soak > 0 && t("koliSoaked", { n: soak }), push > 0 && t("poutchCrash", { n: Math.round(push) }), event.healed > 0 && t("koliHealed", { n: event.healed }), born.length > 0 && t("poutchBorn", { name: nameOf(born[0]), n: born.length }),
+      kind: "cast", name: s.name[en], img: s.img, by: u.hero ? null : nameOf(u), ap: event.ap, hurt: hurt.reduce((n, h) => n + h.n, 0), to: hurt.map((h) => ({ name: nameOf(h.unit), img: imgOf(h.unit), side: h.unit.side, n: h.n })), el: event.el, crit: event.crit && hurt.length > 0,
+      note: [soak > 0 && t("koliSoaked", { n: soak }), push > 0 && t("poutchCrash", { n: Math.round(push) }), event.healed > 0 && t("koliHealed", { n: event.healed }), born.length > 0 && t("poutchBorn", { name: nameOf(born[0]), n: born.length }),
         ...tidy(event.gave).filter((g, k, all) => k === all.findIndex((o) => o.n === g.n)).map((g) => `${buffText(g)} (${whenText(g)})`), ...event.notes.filter((n) => n.by === "spell").map((n) => `${noteText(n)} (${nameOf(unitOf(d, n.id) ?? u)})`), event.laid && t(s.trap ? "poutchTrapLaid" : "koliGlyphLaid"),
         !hurt.length && !born.length && !event.gave.length && event.moved && t("koliMoved")].filter(Boolean).join(", "),
     }, ...effectLines(gone, d), ...goneOf(d, duel)]);
@@ -370,37 +364,8 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved }: Seat & { cat: C
       </div>
     );
   };
-  /** The turns, newest first, each with its lines and what it took away. */
-  const turns = log.reduce<Line[][]>((all, l) => { const last = all.at(-1); if (last && last[0].turn === l.turn && last[0].seat === l.seat) last.push(l); else all.push([l]); return all; }, []);
-  const dealt = (side: 0 | 1) => log.reduce((n, l) => n + (l.kind === "cast" ? (l.side === side ? l.hurt : 0) : l.kind === "effect" && l.to !== side ? l.hurt : 0), 0);
-  const journal = !log.length ? <p className="text-sm text-muted-foreground">{t("poutchLogEmpty")}</p> : (
-    <ol tabIndex={0} aria-label={t("poutchJournal")} className="min-h-0 flex-1 overflow-y-auto overscroll-contain text-sm">
-      {turns.map((l) => {
-        const hurt = l.reduce((n, x) => n + (x.kind === "cast" ? x.hurt : x.kind === "effect" && x.to !== x.side ? x.hurt : 0), 0);
-        return (
-          <li key={`${l[0].turn}.${l[0].seat}`}>
-            <p className="sticky top-0 flex justify-between gap-3 bg-[#160d12] py-1.5 font-semibold"><span className={l[0].side ? "text-[#ff9d8d]" : l[0].seat ? "text-[#7fdcea]" : "text-info-text"}>{t("koliTurnOf", { n: l[0].turn, name: playerName(l[0].seat) })}</span>{hurt > 0 && <span className="tabular-nums">−{num(hurt)}</span>}</p>
-            <ul>
-              {l.map((x) => (
-                <li key={x.n} className="flex items-center gap-2.5 border-t border-border/60 py-1.5">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  {x.kind === "walk" ? <span className="grid size-8 shrink-0 place-items-center rounded-md bg-muted"><Footprints className="size-4" aria-hidden /></span> : <img src={x.img} alt="" width={32} height={32} className={cn("size-8 shrink-0 rounded-md object-contain", x.kind === "gone" && "opacity-60 grayscale")} />}
-                  <span className="min-w-0 flex-1 leading-tight">
-                    <span className="block font-medium wrap-anywhere">{x.kind === "walk" ? (x.by ? t("poutchWalkedBy", { name: x.by }) : t("poutchWalked")) : x.kind === "gone" ? t("poutchGone", { name: x.name }) : x.name}</span>
-                    {x.kind === "cast" && <span className="block text-xs text-muted-foreground">{[x.by, `${x.ap} ${t("stat.ap")}`, x.note, x.crit && t("koliCrit")].filter(Boolean).join(", ")}</span>}
-                  {(x.kind === "effect" || (x.kind === "walk" && x.note)) && <span className="block text-xs text-muted-foreground">{x.note}</span>}
-                  </span>
-                  {x.kind === "effect" && x.hurt > 0 && <b className="shrink-0 tabular-nums">−{num(x.hurt)}</b>}
-                  {x.kind === "walk" && <span className="text-xs text-muted-foreground tabular-nums">{x.mp} {t("stat.mp")}</span>}
-                  {x.kind === "cast" && x.hurt > 0 && <b className="flex shrink-0 items-center gap-1.5 tabular-nums"><StatIcon k={x.el ? EL_STAT[x.el] : "pushDmg"} />{num(x.hurt)}</b>}
-                </li>
-              ))}
-            </ul>
-          </li>
-        );
-      })}
-    </ol>
-  );
+  const dealt = (side: 0 | 1) => log.reduce((n, l) => n + (l.kind === "cast" ? (l.side === side ? l.hurt : 0) : l.kind === "effect" && l.to.side !== side ? l.hurt : 0), 0);
+  const journal = <FightJournal log={log} nameOf={playerName} />;
   const fighterCard = (seat: number) => {
     const side = sideOf(seat);
     const x = d.players[seat];
@@ -459,7 +424,7 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved }: Seat & { cat: C
         <FullScreenButton labels={{ on: t("poutchFullOn"), off: t("poutchFullOff") }} className="max-sm:hidden" />
       </header>
 
-      <section aria-label={t("poutchJournal")} className={cn(GLASS, "absolute bottom-3 left-3 z-10 flex max-h-[46dvh] min-h-0 w-[17rem] flex-col p-3 max-xl:hidden")}>
+      <section aria-label={t("poutchJournal")} className={cn(GLASS, "absolute bottom-3 left-3 z-10 flex max-h-[46dvh] min-h-0 w-[19rem] flex-col bg-[#160d12] p-3 pr-2 max-xl:hidden")}>
         <h2 className="mb-1 flex items-center gap-2 text-sm font-bold"><ScrollText className="size-4" aria-hidden />{t("poutchJournal")}</h2>
         {journal}
       </section>
@@ -505,7 +470,7 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved }: Seat & { cat: C
 
       {open && (
         <Panel key={open} title={TITLES[open]} close={t("close")} onClose={() => setOpen(null)}>
-          {open === "journal" && journal}
+          {open === "journal" && <div className="flex max-h-[calc(86dvh-7.5rem)] flex-col">{journal}</div>}
           {open === "fighters" && <>{d.players.map((_, i) => i).sort((a, b) => sideOf(a) - sideOf(b) || a - b).map(fighterCard)}<p className="rounded-lg bg-mustard/15 px-3 py-2 text-xs">{t("koliNotPlayed")}</p><p className="text-xs text-muted-foreground">{t("poutchProvisionalNote")}</p></>}
           {open === "spell" && spell && me && (
             <>
@@ -518,6 +483,7 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved }: Seat & { cat: C
               {spell.hits.length > 0 && <ul className="flex flex-wrap gap-x-3 gap-y-1 text-sm">{spell.hits.map((h, i) => { const el = elementOf(h.el, me.atk.chars); return <li key={i} className="flex items-center gap-1.5"><StatIcon k={h.kind === "steal" ? `steal${el[0].toUpperCase()}${el.slice(1)}` : EL_STAT[el]} />{t("poutchBase", { el: t(`poutchEl_${el}`), n: span(h) })}{h.kind === "steal" ? ` (${t("poutchSteal")})` : ""}</li>; })}</ul>}
               {[...spell.buffs, ...spell.gifts].length > 0 && <p className="flex flex-wrap gap-x-3 gap-y-1 text-sm">{tidy([...spell.buffs, ...spell.gifts].map((b) => ({ stat: b.stat, value: b.min, turns: b.duration, wait: b.delay, spell: spell.id }))).map((b, i) => <StatText key={i} k={BONUS_ICON[b.stat] ?? b.stat}>{buffText(b)} ({whenText(b)})</StatText>)}</p>}
               {spell.trap && <TrapDetail trap={spell.trap} atk={me.atk} cells={d.field.cells.filter((c) => covers({ at: d.field.cells[Math.floor(d.field.cells.length / 2)], kind: spell.trap! }, c)).length} />}
+              <DamageNotes spell={spell} atk={me.atk} />
               <EffectDetail spell={spell} atk={me.atk} />
               {spell.moves.length > 0 && <ul className="space-y-0.5 text-sm">{spell.moves.filter((m, i, l) => i === l.findIndex((o) => o.kind === m.kind && o.cells === m.cells)).map((m, i) => <li key={i} className="flex items-start gap-1.5"><Move className="mt-0.5 size-4 shrink-0 text-info-text" aria-hidden />{t(`poutchMove_${m.kind}`, { n: m.cells })}</li>)}</ul>}
               {spell.text[en] && <p className="text-sm text-muted-foreground">{spell.text[en]}</p>}

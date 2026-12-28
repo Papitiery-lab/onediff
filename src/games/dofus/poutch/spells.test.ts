@@ -18,7 +18,7 @@ describe("Poutch spells", () => {
     const six = spellsOf(21).filter((s) => s.lineage);
     expect(six.map((s) => s.name[0]).sort()).toEqual(["Cité Engloutie", "Creuset Écarlate", "Pic des Tempêtes", "Piliers de la Terre", "Royaume des Ombres", "Tour d'Ivoire"]);
     expect(six.every((s) => s.ap === 4 && !s.common && s.summon === null)).toBe(true);
-    expect(named(21, "Pic des Tempêtes")).toMatchObject({ flat: true, aura: true, hits: [{ el: "b", min: 41, max: 45, shape: 67, p1: 2 }] });
+    expect(named(21, "Pic des Tempêtes")).toMatchObject({ aura: true, hits: [{ el: "b", min: 41, max: 45, shape: 67, p1: 2 }] });
     expect(named(21, "Tour d'Ivoire").hits).toEqual([]);
     expect(spellsOf(11).some((s) => s.lineage)).toBe(false);
   });
