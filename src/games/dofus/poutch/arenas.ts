@@ -1,5 +1,5 @@
 import raw from "../data/arenas.json";
-import { fieldOf, key, type Cell, type Field } from "./grid";
+import { at, dist, fieldOf, flood, key, TRAINING, type Cell, type Field } from "./grid";
 
 /**
  * The Kolizeum duel arenas, from the plan of their cells (scripts/dofus-arenas.mjs). Three kinds of cells: where one stands, what blocks both the way
@@ -23,3 +23,16 @@ function read(a: (typeof raw)[number]): Arena {
   };
 }
 export const ARENAS: Arena[] = raw.map(read);
+
+/**
+ * Where `n` players a side start, by seat (one side, then the other, in turn). The first two are those of the game; the plans of the team arenas are not published,
+ * so the others stand on the same half, two cells apart at least.
+ */
+export function startsOf(arena: Arena | null, n: number): Cell[] {
+  const start = at(2, 10);
+  const [me, dummy] = arena ? [arena.me, arena.dummy] : [start, { x: start.x + 6, y: start.y }];
+  const out = [me, dummy];
+  const around = out.map((c, side) => [...flood(c, arena?.walls ?? new Set(), 12, arena?.field ?? TRAINING).values()].filter((x) => dist(x.c, c) < dist(x.c, out[1 - side])));
+  for (let i = 1; i < n; i++) for (const side of [0, 1]) out.push(around[side].find((x) => out.every((o) => dist(o, x.c) > 1))!.c);
+  return out;
+}

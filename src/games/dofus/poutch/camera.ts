@@ -32,6 +32,16 @@ export function closeView(free: Size, box: Box, who: Point, other: Point): View 
   return clampView({ x: (who.x + other.x) / 2, y: (who.y + other.y) / 2, k: Math.max(both, whole.k) }, free, box);
 }
 
+/** Everyone in sight, as close as that allows. */
+export function groupView(free: Size, box: Box, all: Point[]): View {
+  const whole = wholeView(free, box);
+  if (whole.k >= CLOSE || !all.length) return whole;
+  const [xs, ys] = [all.map((p) => p.x), all.map((p) => p.y)];
+  const [l, r, t, b] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+  const k = Math.max(whole.k, Math.min(CLOSE, (free.w * 0.8) / (r - l), (free.h * 0.7) / (b - t)));
+  return clampView({ x: (l + r) / 2, y: (t + b) / 2, k }, free, box);
+}
+
 export const worldAt = (v: View, p: Point): Point => ({ x: v.x + p.x / v.k, y: v.y + p.y / v.k });
 
 /** Where to write a label meant for `p` so that it stays whole on the screen. `w`, `up`, `down`: its size in pixels, around that point. */

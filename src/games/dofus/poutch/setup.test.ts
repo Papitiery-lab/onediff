@@ -4,7 +4,7 @@ import starters from "../data/starters.json";
 import type { GalleryBuild } from "../gallery";
 import type { Catalog } from "../catalog-lite";
 import { usable } from "./duel";
-import { heroOf, randomFoe } from "./setup";
+import { heroOf, randomFoe, redrawn, resized } from "./setup";
 
 const cat = CATALOG as unknown as Catalog;
 const builds = new Map((starters as unknown as GalleryBuild[]).map((b) => [b.id, b]));
@@ -26,6 +26,17 @@ describe("who fights", () => {
       const b = builds.get(f.buildId)!;
       expect([b.level, b.cls || f.cls]).toEqual([150, f.cls]);
     }
+  });
+  it("fills the teams with other classes, keeps who is there, and draws the players across again", () => {
+    const all = [...builds.values()];
+    const one = { seats: [{ cls: "iop", buildId: "" }, { cls: "cra", buildId: "" }], arena: null, skill: 1 };
+    const three = resized(one, 3, all, classes, 200, () => 0.4);
+    expect(three.seats.slice(0, 2)).toEqual(one.seats);
+    expect(new Set(three.seats.map((s) => s.cls)).size).toBe(6);
+    expect(resized(three, 1, all, classes, 200, () => 0.4)).toEqual(one);
+    const again = redrawn(three, all, classes, 200, () => 0.6);
+    expect(again.seats.filter((_, i) => i % 2 === 0)).toEqual(three.seats.filter((_, i) => i % 2 === 0));
+    for (const i of [1, 3, 5]) expect(three.seats.map((s) => s.cls)).not.toContain(again.seats[i].cls);
   });
   it("does not draw the same class twice in a row", () => {
     for (let i = 0; i < 40; i++) expect(randomFoe([...builds.values()], classes, 200, "iop", () => i / 40).cls).not.toBe("iop");
