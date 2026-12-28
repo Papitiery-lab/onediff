@@ -224,7 +224,6 @@ export const PAGE_ROUTES: string[] = [
   "/wow/pvp",
   "/wow/pvp/specs",
   "/wow/pvp/tier-list",
-  "/wow/quelle-classe",
   "/wow/routes",
   "/wow/talents",
   "/wow/videos"

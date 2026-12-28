@@ -49,7 +49,6 @@ export const WOW_NAV: GameNav = {
         { href: "/wow/conseils/pvp", label: "wowPvpAdvice", desc: "wowPvpAdviceDesc" },
         { href: "/wow/videos", label: "wowVideos", desc: "wowVideosDesc" },
         { href: "/wow/patchs", label: "wowPatchs", desc: "wowPatchsDesc", since: "2026-12-27" },
-        { href: "/wow/quelle-classe", label: "wowSpecMatch", desc: "wowSpecMatchDesc", since: "2026-12-28" },
       ],
     },
     { label: "competition", href: "/wow/esport", icon: "competition" },
