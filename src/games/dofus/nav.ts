@@ -22,6 +22,7 @@ export const DOFUS_NAV: GameNav = {
         { href: "/dofus/encyclopedie", since: "2026-12-26", label: "encyclopedia", desc: "dofusEncDesc", match: ["/dofus/encyclopedie/objets", "/dofus/encyclopedie/panoplies", "/dofus/encyclopedie/classes"] },
         // The page has something to show from the first game update our snapshots have seen.
         ...((patchVersions as string[]).length ? [{ href: "/dofus/patchs", label: "patches", desc: "dofusPatchesDesc" }] : []),
+        { href: "/dofus/esport", since: "2026-12-28", label: "esport", desc: "dofusEsportDesc" },
         { href: "/dofus/videos", label: "videos", desc: "videosDesc" },
       ],
     },
