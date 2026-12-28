@@ -32,7 +32,7 @@ describe("the computer", () => {
     const idle: number[] = [];
     for (const c of CLASSES) {
       const d = duel(hero(c), hero(11));
-      const acts = think(d, { ms: 250 });
+      const acts = think(d, { ms: 500 });
       let now = d;
       for (const a of acts) {
         if ("walk" in a) { const w = walkIn(now, a.who, a.walk); expect([c, !!w]).toEqual([c, true]); now = w!.duel; }

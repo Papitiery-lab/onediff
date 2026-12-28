@@ -5,7 +5,7 @@ import { Maximize2, ZoomIn } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { SlotId } from "../model";
 import type { Element } from "../poutch/damage";
-import { clampView, closeView, keepIn, wholeView, worldAt, zoomAt, type Box, type View } from "../poutch/camera";
+import { clampView, closeView, groupView, keepIn, wholeView, worldAt, zoomAt, type Box, type View } from "../poutch/camera";
 import { cellAt, dist, key, type Cell, type Field } from "../poutch/grid";
 import { ArenaDecor, Block, diamond, parse, px, sizeOf, TOP, W } from "./arena-decor";
 import { ClassFigure } from "./class-figure";
@@ -142,15 +142,14 @@ export function PoutchBoard({ field, insets, me, dummy, walls, tint, onCell, onA
   life?: { me: number; dummy: number };
   /** Their shields, as a share of their life. */
   shields?: { me: number; dummy: number };
-  /** The whole arena is shown, unless the player asked for a closer look: others play, anywhere on it. */
+  /** Everyone stays in sight: others play, anywhere on the arena. */
   wide?: boolean;
   fx: Fx | null; labels: { board: string; me: string; whole: string; close: string };
 }) {
   const id = useId();
   const frame = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState({ w: 0, h: 0 });
-  const [chosen, setChosen] = useState<boolean | null>(null);
-  const whole = chosen ?? wide;
+  const [whole, setWhole] = useState(false);
   /** The view the player moved by hand. It holds until someone moves on the board. */
   const [held, setHeld] = useState<{ view: View; of: string } | null>(null);
   const [moving, setMoving] = useState(false);
@@ -178,7 +177,7 @@ export function PoutchBoard({ field, insets, me, dummy, walls, tint, onCell, onA
   const closest = (l: Cell[]) => [...l].sort((a, b) => dist(a, actor) - dist(b, actor))[0] ?? actor;
   // The middle of their bodies: the head must not go under the bar at the top.
   const middle = (c: Cell) => { const p = px(c); return { x: p.x, y: p.y - 26 }; };
-  const near = closeView(free, box, middle(actor), middle(closest(who === -1 || playing?.foe ? mine : foes)));
+  const near = wide ? groupView(free, box, [...mine, ...foes].map(middle)) : closeView(free, box, middle(actor), middle(closest(who === -1 || playing?.foe ? mine : foes)));
   const all = wholeView(free, box);
   const of = [key(actor), key(dummy), field.cells.length, whole, Math.round(free.w), Math.round(free.h)].join();
   const view = held?.of === of ? held.view : whole ? all : near;
@@ -186,10 +185,10 @@ export function PoutchBoard({ field, insets, me, dummy, walls, tint, onCell, onA
   /** A label stays whole on the screen, moved inside when its fighter stands near the edge. */
   const inSight = (p: { x: number; y: number }, w: number, up: number, down: number) => { const s = text * view.k; return keepIn(view, free, p, { w: w * s, up: up * s, down: down * s }); };
   /** Where a floating number goes. All those of a cell move down together when the highest would be cut, so that they stay one above the other. */
-  const spot = (p: { x: number; y: number }, y: number, label: string, font: number) => {
+  const spot = (p: { x: number; y: number }, y: number, label: string, font: number, under = "") => {
     const tops = [...(fx?.text && b && b.x === p.x && b.y === p.y ? [b.y - (fx.hit ? 66 : 30)] : []), ...(fx?.more ?? []).filter((x) => { const q = px(x.at); return q.x === p.x && q.y === p.y; }).map((x) => p.y - 52 - (x.row ?? 0) * 21)];
     const top = Math.min(...tops);
-    const q = inSight({ x: p.x, y: top }, label.length * font * 0.6 + 6, 34, 0);
+    const q = inSight({ x: p.x, y: top }, Math.max(label.length * font, under.length * 13) * 0.6 + 6, 34, 0);
     return `${q.x} ${y + Math.max(0, q.y - top)}`;
   };
   const point = (e: { clientX: number; clientY: number }) => { const r = frame.current!.getBoundingClientRect(); return { x: e.clientX - r.left - centre.x, y: e.clientY - r.top - centre.y }; };
@@ -304,7 +303,7 @@ export function PoutchBoard({ field, insets, me, dummy, walls, tint, onCell, onA
                 <g key={fx.id}>
                   {!fx.refused && <SpellFx from={a} to={b} el={fx.el ?? "neutral"} color={fx.color} kind={fx.kind} hit={fx.hit} melee={fx.melee} />}
                   {fx.text && (
-                    <g transform={`translate(${spot(b, b.y - (fx.hit ? 66 : 30), fx.text, fx.hit ? 28 : 16)}) scale(${text})`}>
+                    <g transform={`translate(${spot(b, b.y - (fx.hit ? 66 : 30), fx.text, fx.hit ? 28 : 16, fx.sub)}) scale(${text})`}>
                       <g className="poutch-number" textAnchor="middle" fill={fx.color} stroke="#fff" strokeWidth={5} paintOrder="stroke" strokeLinejoin="round" fontWeight={800}>
                         <text fontSize={fx.hit ? 28 : 16}>{fx.text}</text>
                         {fx.sub && <text y={16} fontSize={13}>{fx.sub}</text>}
@@ -322,7 +321,7 @@ export function PoutchBoard({ field, insets, me, dummy, walls, tint, onCell, onA
         </svg>
       )}
       {near.k > all.k && (
-        <button type="button" onClick={() => { setHeld(null); setChosen(!whole); }} aria-label={whole ? labels.close : labels.whole} title={whole ? labels.close : labels.whole} style={{ bottom: insets.bottom + 8 }} className="absolute right-2 z-10 grid size-11 place-items-center rounded-xl border border-white/20 bg-[#160d12]/85 text-white">
+        <button type="button" onClick={() => { setHeld(null); setWhole(!whole); }} aria-label={whole ? labels.close : labels.whole} title={whole ? labels.close : labels.whole} style={{ bottom: insets.bottom + 8 }} className="absolute right-2 z-10 grid size-11 place-items-center rounded-xl border border-white/20 bg-[#160d12]/85 text-white">
           {whole ? <ZoomIn className="size-5" aria-hidden /> : <Maximize2 className="size-5" aria-hidden />}
         </button>
       )}
