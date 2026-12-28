@@ -20,6 +20,22 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 export const NOTES: ReleaseNote[] = [
   {
     date: "2026-12-28",
+    title: b("Dofus : entraîne-toi au Kolizéum 1v1", "Dofus: train for the Kolizeum in 1v1"),
+    summary: b("Le Poutch a maintenant un adversaire : il bouge, se renforce, invoque et riposte.", "The Poutch now has an opponent: it moves, boosts itself, summons and hits back."),
+    groups: [
+      {
+        title: b("Dofus", "Dofus"),
+        items: [
+          b("Au Poutch, le bouton Mode ouvre le choix : la cible fixe, ou un combat de Kolizéum 1v1 contre l'ordinateur.", "On the Poutch, the Mode button opens the choice: the training dummy, or a Kolizeum 1v1 against the computer."),
+          b("Choisis ta classe et ton build, ceux de ton adversaire (ou au hasard), l'une des dix arènes, et le niveau de l'ordinateur : Tranquille, Solide ou Redoutable.", "Pick your class and build, your opponent's (or a random one), one of the ten arenas, and how well the computer plays: Gentle, Solid or Fierce."),
+          b("L'ordinateur joue ses dégâts, ses boosts, ses sorts de déplacement et ses invocations. Tu diriges les tiennes toi-même.", "The computer plays its damage, boosts, movement spells and summons. You lead your own summons yourself."),
+          b("À la fin : tes dégâts par tour, ton plus gros coup et le journal complet du combat. Les dégâts restent provisoires.", "At the end: your damage per turn, your biggest hit and the full log of the fight. Damage is still provisional."),
+        ],
+      },
+    ],
+  },
+  {
+    date: "2026-12-28",
     title: b("Dofus : le Poutch en pleine page", "Dofus: the Poutch over the whole page"),
     summary: b("Une vraie arène, des sorts animés et du son, sur ordinateur comme sur téléphone.", "A real arena, animated spells and sound, on a computer and on a phone."),
     groups: [

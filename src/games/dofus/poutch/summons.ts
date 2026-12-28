@@ -105,11 +105,11 @@ export const standing = (allies: Ally[], turn: number): Standing[] => allies.map
 export const leave = (allies: Ally[], gone: number[]): Ally[] =>
   allies.flatMap((a) => (!gone.includes(a.n) ? [a] : a.under ? [{ ...a.under, at: a.at, before: null }] : []));
 
-export function arrive(allies: Ally[], p: Plan, by: { spell: number; turn: number; bonus: Active[]; summoning: Summoning }): Ally[] {
+export function arrive(allies: Ally[], p: Plan, by: { spell: number; turn: number; bonus: Active[]; summoning: Summoning; /** The last number given, when the other side has summons too. */ last?: number }): Ally[] {
   const { stays, then } = by.summoning;
   const under = p.over ? (allies.find((a) => a.n === p.out[0]) ?? null) : null;
   const rest = p.over ? allies.filter((a) => a !== under) : leave(allies, p.out);
-  const last = Math.max(0, ...allies.map((a) => a.n));
+  const last = Math.max(by.last ?? 0, ...allies.map((a) => a.n));
   return [...rest, ...p.put.map((at, i): Ally => ({
     n: last + i + 1, at, before: null, creature: p.creature, spell: by.spell, born: by.turn, bonus: by.bonus, spent: { ap: 0, mp: 0 }, under,
     leaves: stays ? by.turn + stays : null, then: then && { id: then.id, rank: then.rank, turn: by.turn + then.turns },

@@ -1,6 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { FoldedIntro, PageBand } from "@/components/common/page-band";
-import { PoutchUi } from "@/games/dofus/components/poutch-ui";
+import { FightUi } from "@/games/dofus/components/fight-ui";
 import { DofusSources } from "@/games/dofus/components/sources";
 import { dofusSeo } from "@/games/dofus/seo";
 
@@ -14,7 +14,7 @@ export default async function PoutchPage() {
   return (
     <div className="space-y-6">
       <PageBand tone="dofus" title={t("poutchTitle")} text={t("poutchTagline")} className="py-3 sm:py-4" />
-      <PoutchUi />
+      <FightUi />
       <FoldedIntro label={t("howItWorks")}>
         <p>{t("poutchIntro")}</p>
       </FoldedIntro>

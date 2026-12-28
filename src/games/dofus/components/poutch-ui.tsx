@@ -3,32 +3,35 @@
 /* The Poutch: the fight takes the whole page, everything else is laid over the arena. */
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { BookOpen, BrickWall, ChevronDown, ChevronsUp, Footprints, Info, LayoutGrid, ListFilter, Map as MapIcon, Move, PawPrint, RotateCcw, ScrollText, Shirt, SlidersHorizontal, Swords, Target as TargetIcon, Undo2, Volume2, VolumeX, X, Zap, type LucideIcon } from "lucide-react";
+import { BrickWall, ChevronDown, Footprints, Info, ListFilter, Map as MapIcon, Move, RotateCcw, ScrollText, Shirt, SlidersHorizontal, Swords, Undo2, Volume2, VolumeX, X, Zap, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Link } from "@/i18n/navigation";
 import { toast } from "@/components/common/toaster";
-import starters from "../data/starters.json";
-import { className as classLabel, type Catalog } from "../catalog-lite";
-import type { GalleryBuild } from "../gallery";
-import { computeBuild, itemIcon, SLOT_IDS, type Build, type SlotId } from "../model";
+import { className as classLabel } from "../catalog-lite";
+import type { Build } from "../model";
 import { elementOf, pushHit, spellHit, trapHits, type Attacker, type Element, type Range3, type Target } from "../poutch/damage";
 import { at, dist, FIELD, inZone, key, reach, same, TRAINING, walk, zoneKnown, type Cell, type Reach } from "../poutch/grid";
 import { ARENAS } from "../poutch/arenas";
 import { bonusOf, boosted, nextTurn, per, total, type Active } from "../poutch/bonus";
+import { sheetOf, type Sheet } from "../poutch/sheet";
 import { roundTotals } from "../poutch/rounds";
 import { isMuted, playSound, setMuted, soundOf, type Sound } from "../poutch/sounds";
 import { bonusesOf, solver, stack, type Best } from "../poutch/chain";
 import { covers, play, seenBy, seenByPlayer, stepTo, type Laid, type Moved, type Places, type Sprung } from "../poutch/moves";
 import { arrive, creatureOf, leave, nextRound, plan, slotsUsed, standing, worthOf, type Ally, type Creature, type Summoner } from "../poutch/summons";
 import { creatureSpellsOf, familiesOf, forSelf, isUsable, limitOf, spellsOf, weaponOf, type Cast, type Family, type SimSpell } from "../poutch/spells";
-import { range as span, type BuffStat, type Hit, type TrapKind, type Zone } from "../spell-damage";
-import { newId, useBuilds } from "./my-data";
+import { range as span, type Hit, type TrapKind, type Zone } from "../spell-damage";
+import { newId } from "./my-data";
 import { PASTED, pastedBuild } from "../pasted";
 import { GearPicker, type Pasted } from "./gear-picker";
 import { EffectList, EL_COLOR, EL_STAT, StatIcon, StatText } from "./stat-icon";
 import { ArenaPicker } from "./arena-picker";
 import { FullPage, FullScreenButton, GLASS, ICON_BUTTON, Panel, useHeight } from "./full-screen";
 import { FILL, PoutchBoard, type Fx, type Tint } from "./poutch-board";
+import type { AnyBuild, Fighter, Setup } from "../poutch/setup";
+import { FightLobby, newSetup } from "./fight-lobby";
+import { firstBuild, iconsOf, OFFICIAL, useAllBuilds } from "./fight-builds";
+import { After, BONUS_ICON as ICON, FamilyTabs, SpellList, SpellRules, tidy, useBonusText, WeaponButton, WhoButton } from "./spell-bar";
 import { ClassPicker } from "./ui";
 import { officialArt } from "../look";
 import { useCatalog } from "./use-catalog";
@@ -51,67 +54,22 @@ type Gone = { kind: "gone"; n: number; turn: number; name: string; img: string; 
 type Line = Shot | Snap | Gone | { kind: "walk"; n: number; turn: number; mp: number; by: number; name: string } | { kind: "dummy"; n: number; turn: number };
 /** The fight as it stood before an action, to take it back. */
 type Fight = { me: Cell; dummy: Cell; trail: Trail; turn: number; spent: { ap: number; mp: number }; active: Active[]; log: Line[]; traps: Laid[]; allies: Ally[] };
-type Sheet = { atk: Attacker; ap: number; mp: number; range: number; crit: number; life: number; summons: number };
 
-const OFFICIAL = starters as unknown as GalleryBuild[];
 const ELS: Element[] = ["neutral", "earth", "fire", "water", "air"];
-const PERCENT = new Set<BuffStat>(["crit", "finalDmg", "meleeDmg", "rangedDmg", "spellDmg", "taken"]);
 const FIELD_CLS = "h-10 w-full rounded-lg border border-border bg-background px-2 text-sm text-foreground tabular-nums";
-/** Bonuses that have no line in the character sheet borrow the closest icon. */
-const ICON: Partial<Record<BuffStat, string>> = { base: "dmg", reach: "range", taken: "dmg" };
-/** The sign and colour of each kind of spell: the same on the filters and on the icons. */
-const MARK: Record<Family, { icon: LucideIcon; text: string; bg: string }> = {
-  hit: { icon: Swords, text: "text-danger", bg: "bg-danger" },
-  bonus: { icon: ChevronsUp, text: "text-success", bg: "bg-success" },
-  move: { icon: Move, text: "text-info-text", bg: "bg-info-text" },
-  trap: { icon: TargetIcon, text: "text-mustard", bg: "bg-mustard" },
-  summon: { icon: PawPrint, text: "text-[#a86fd0]", bg: "bg-[#a86fd0]" },
-};
 const START_ME = at(2, 10);
 // Four cells away in a straight line, to the right: neither hides the other.
 const START_DUMMY: Cell = { x: START_ME.x + 4, y: START_ME.y };
 
-/** Item lines "Trap power" and "Trap damage", by effect id. */
-const TRAP_POWER = 106;
-const TRAP_DAMAGE = 112;
 /** The colour of a trap: its element, grey when it deals nothing. */
 const trapEl = (k: TrapKind, a: Attacker): Element | null => { const h = k.effects.find((e) => e.do === "hit"); return h?.do === "hit" ? elementOf(h.hit.el, a.chars) : null; };
 const trapColor = (k: TrapKind, a: Attacker) => { const el = trapEl(k, a); return el ? EL_COLOR[el] : "#8b8794"; };
 
-/** Totals of the build. computeBuild already caps what the gear gives; passives come on top. */
-function sheetOf(b: Pick<Build, "level" | "roll" | "slots" | "points" | "scrolls" | "cls"> | null, cat: Catalog): Sheet {
-  const build = { id: "p", at: "", name: "", note: "", ...(b ?? { cls: "", level: 200, roll: "max" as const, scrolls: false, slots: {}, points: { vit: 0, wis: 0, str: 0, int: 0, cha: 0, agi: 0 } }) };
-  const s = computeBuild(build, cat.itemById, cat.setById, cat.classBySlug.get(build.cls)).stats;
-  // Lines for traps only are not in the character sheet: read on the items.
-  const forTraps = (id: number) => SLOT_IDS.flatMap((slot) => cat.itemById.get(build.slots[slot] ?? -1)?.f ?? []).filter((f) => f[0] === id)
-    .reduce((n, f) => n + (build.roll === "max" ? f[2] : build.roll === "min" ? f[1] : Math.round((f[1] + f[2]) / 2)), 0);
-  return {
-    ap: s.ap, mp: s.mp, range: s.range, crit: s.crit, summons: s.summons, life: 50 + 5 * build.level + s.vit,
-    atk: {
-      chars: { neutral: s.str, earth: s.str, fire: s.int, water: s.cha, air: s.agi }, power: s.power, damage: s.dmg,
-      elementDamage: { neutral: s.dmgNeutral, earth: s.dmgEarth, fire: s.dmgFire, water: s.dmgWater, air: s.dmgAir },
-      critDamage: s.critDmg, spellPct: s.spellDmg, weaponPct: s.weaponDmg, meleePct: s.meleeDmg, rangedPct: s.rangedDmg, finalPct: s.finalDmg, pushDamage: s.pushDmg, level: build.level,
-      trapPower: forTraps(TRAP_POWER), trapDamage: forTraps(TRAP_DAMAGE),
-    },
-  };
-}
-
-/** Plays one step of a turn after a moment, long enough to see the one before. Mounted anew for each step. */
-function NextStep({ onStep }: { onStep: () => void }) {
-  const step = useRef(onStep);
-  useEffect(() => {
-    const id = setTimeout(() => step.current(), 750);
-    return () => clearTimeout(id);
-  }, []);
-  return null;
-}
 /** Several of the same that go away together make one line. */
 const goneLines = (l: { name: string; img: string; into: string | null }[], from: number, turn: number): Gone[] => {
   const names = [...new Map(l.map((x) => [`${x.name}|${x.into}`, x])).values()];
   return names.map((x, i) => { const n = l.filter((o) => o.name === x.name && o.into === x.into).length; return { kind: "gone", n: from + names.length - i, turn, ...x, name: n > 1 ? `${x.name} × ${n}` : x.name }; });
 };
-/** One spell can lengthen the range of thirty: said once. */
-const tidy = <T extends { stat: BuffStat; spell?: number }>(l: T[]) => l.filter((b, i) => b.stat !== "reach" || l.findIndex((o) => o.stat === "reach" && o.spell === b.spell) === i);
 /** What the player hands down to a summon, with the bonuses it has at that moment. */
 const summonerOf = (s: Sheet, bonus: Active[]): Summoner => ({ atk: boosted(s.atk, bonus), life: s.life, mp: s.mp + total(bonus, "mp"), crit: s.crit + total(bonus, "crit"), range: s.range + total(bonus, "range") });
 /** The Lapino spell that changes what it can cast. */
@@ -119,12 +77,12 @@ const MUTATION = 25787;
 const ALLY_COLOR = "#a86fd0";
 
 /** The Poutch: a training dummy on a fight board, hit with the spells of any class and the gear of a build. Damage is provisional until the formula is calibrated. */
-export function PoutchUi() {
+export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. */ start: Fighter | null; /** Starts a Kolizeum fight, with the gear of the pasted list when there is one. */ onFight: (s: Setup, pasted: Build | null) => void }) {
   const t = useTranslations("Dofus");
   const lang = useLocale() as Lang;
   const en = lang === "en" ? 1 : 0;
   const cat = useCatalog();
-  const [saved, updateSaved, ready] = useBuilds();
+  const { buffText, whenText } = useBonusText();
   const [cls, setCls] = useState("sacrieur");
   const [buildId, setBuildId] = useState("");
   const [rival, setRival] = useState("");
@@ -144,6 +102,8 @@ export function PoutchUi() {
   const [arenaId, setArenaId] = useState<number | null>(null);
   const [open, setOpen] = useState<Open | null>(null);
   const [muted, setMute] = useState(false);
+  /** The choice of the training, over the fight. */
+  const [lobby, setLobby] = useState<Setup | null>(null);
   /** With a finger: the cell chosen first, that a second tap confirms. */
   const [pinned, setPinned] = useState<Cell | null>(null);
   const [topRef, topH] = useHeight();
@@ -167,19 +127,23 @@ export function PoutchUi() {
   /** What is left to play of that turn. */
   const [queue, setQueue] = useState<({ walk: Cell } | { cast: SimSpell })[]>([]);
   const [past, setPast] = useState<Fight[]>([]);
+  const { builds, saved, updateSaved, ready } = useAllBuilds(pasted?.build ?? null);
   // The address already read. The page stays alive when the player moves to another one: coming back with a new address must open the new build.
   const started = useRef<string | null>(null);
 
-  const builds = useMemo(() => new Map<string, Build | GalleryBuild>([...OFFICIAL.map((b) => [b.id, b] as const), ...saved.map((b) => [b.id, b] as const), ...(pasted ? [[PASTED, pasted.build] as const] : [])]), [saved, pasted]);
   // The build named in the address (from the character sheet), else the last saved one, else one of ours.
   useEffect(() => {
     if (started.current === window.location.search || !ready || !cat) return;
     const asked = new URLSearchParams(window.location.search).get("b");
     // Saved on another device: the account's list comes a moment after the browser's, this runs again when it does.
     started.current = !asked || builds.has(asked) ? window.location.search : null;
+    if (start) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setCls(start.cls);
+      return setBuildId(start.buildId);
+    }
     const first = (asked && builds.get(asked)) || saved[0] || OFFICIAL[0];
     setBuildId(first.id);
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (first.cls) setCls(first.cls);
     // Sent here from a build: ready to hit, with its weapon if it reaches the dummy, else with the first spell that does.
     if (asked && first.id === asked) {
@@ -188,7 +152,7 @@ export function PoutchUi() {
       const go = [...(arm ? [arm] : []), ...own].find((s) => s.hits.length > 0 && s.firstTurn === 0 && reach(s.range, START_ME, START_DUMMY, new Set()) === "ok");
       if (go) setSel(go.id);
     }
-  }, [ready, cat, builds, saved]);
+  }, [ready, cat, builds, saved, start]);
 
   const arena = ARENAS.find((a) => a.id === arenaId) ?? null;
   const field = arena?.field ?? TRAINING;
@@ -198,15 +162,12 @@ export function PoutchUi() {
   const otherSheet = useMemo(() => (cat && other ? sheetOf(other, cat) : null), [other, cat]);
   const info = cat?.classBySlug.get(cls);
   const spells = useMemo(() => (info ? spellsOf(info.i) : []), [info]);
-  const weaponIn = (b: Build | GalleryBuild | null) => (cat && b?.slots.weapon != null ? weaponOf(cat.itemById.get(b.slots.weapon), b.forged) : null);
+  const weaponIn = (b: AnyBuild | null) => (cat && b?.slots.weapon != null ? weaponOf(cat.itemById.get(b.slots.weapon), b.forged) : null);
   const weapon = weaponIn(build);
   const otherWeapon = weaponIn(other);
   const spellById = useMemo(() => new Map(spells.map((s) => [s.id, s])), [spells]);
   const byId = { get: (id: number) => (id < 0 ? (weapon?.id === id ? weapon : undefined) : (spellById.get(id) ?? creatureSpellsOf([id])[0])) };
-  const icons = useMemo(() => {
-    if (!cat || !build) return {};
-    return Object.fromEntries(SLOT_IDS.flatMap((s) => { const it = build.slots[s] == null ? undefined : cat.itemById.get(build.slots[s] as number); return it ? [[s, itemIcon(it.ic).replace("-64.png", "-128.png")]] : []; })) as Partial<Record<SlotId, string>>;
-  }, [cat, build]);
+  const icons = useMemo(() => (cat ? iconsOf(build, cat) : {}), [cat, build]);
   const tgt: Target = useMemo(() => ({ resistPct: res.pct, resistFlat: res.flat, resistPush: res.push, taken: total(active, "taken") }), [res, active]);
 
   // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -528,12 +489,6 @@ export function PoutchUi() {
     setTool("play");
     restart(next);
   };
-  /** The build a class starts with: one that lets it summon, when that is what it does. */
-  const firstBuild = (slug: string) => {
-    const open = OFFICIAL.filter((b) => !b.cls);
-    const needs = spellsOf(cat.classBySlug.get(slug)?.i ?? 0).some((s) => !s.common && s.summon?.rows.some((x) => creatureOf(x.id, x.rank)?.slot));
-    return (OFFICIAL.find((b) => b.cls === slug) ?? (needs ? open.find((b) => sheetOf(b, cat).summons >= 3) : undefined) ?? open[0])?.id ?? "";
-  };
   const chooseBuild = (id: string) => {
     setBuildId(id);
     const b = builds.get(id);
@@ -588,9 +543,6 @@ export function PoutchUi() {
   const families = (["all", "hit", "bonus", "move", ...(lays ? ["trap" as const] : []), ...(ally ? [] : ["summon" as const, "common" as const])] as const);
   const classOpts = cat.classes.map((c) => ({ slug: c.s, name: classLabel(c, lang), img: c.img }));
   const num = (v: string, max = 9999) => Math.max(-max, Math.min(max, Math.round(Number(v)) || 0));
-  function buffText(b: { stat: BuffStat; value: number }) { return `+${b.value}${PERCENT.has(b.stat) ? " %" : ""} ${t(`poutchBuff_${b.stat}`)}`; }
-  const whenText = (b: { turns: number; wait: number }) => (b.wait > 0 ? t("poutchIn", { n: b.wait }) : turnsText(b.turns));
-  const turnsText = (n: number) => (n < 0 ? t("poutchWholeFight") : n === 0 ? t("poutchThisTurn") : t("poutchTurns", { n }));
   // A jump aims at a free cell: the button that casts on the dummy has no use then.
   const toCell = !!spell && (!!spell.trap || spell.status === "summon" || spell.status === "gift" || refusal(spell, dummy) === "occupied");
   const why = !spell ? null : toCell ? (limit(spell, false) ?? (spell.status === "summon" && spell.summon!.rows[0].over.length === 0 && (creatureOf(spell.summon!.rows[0].id, spell.summon!.rows[0].rank)?.slot ?? 0) > Math.max(0, room) ? "summons" as const : null)) : refusal(spell, selfOnly(spell) ? self : dummy);
@@ -713,15 +665,15 @@ export function PoutchUi() {
 
   return (
     <FullPage label={t("poutchTitle")}>
-      <PoutchBoard field={field} insets={{ top: topH, bottom: dockH }} me={me} dummy={dummy} walls={walls} tint={tint} onCell={tap} aim={pointed} carried={trail.carried} who={who} onAlly={tool === "play" && !spell}
+      <PoutchBoard field={field} insets={{ top: topH, bottom: dockH }} me={me} dummy={dummy} walls={walls} tint={tint} onCell={tap} aim={pointed} carried={trail.carried} who={who} onAlly={() => tool === "play" && !spell}
             allies={allies.map((a) => ({ n: a.n, at: a.at, img: imgOf(a), label: nameOfAlly(a), object: isObject(a) }))}
             land={expected ? { others: [...expected.end.allies.filter((b) => !allies.some((a) => a.n === b.n && same(a.at, b.at))).map((b) => b.at), ...(expected.born?.put ?? [])], me: same(expected.end.me, me) ? null : expected.end.me, dummy: same(expected.end.dummy, dummy) || expected.end.carried ? null : expected.end.dummy } : null}
             onDummy={tool === "play" && !!spell && !selfOnly(spell) && refusal(spell, dummy) === null}
             onAim={(c) => setAimed((old) => (c && old && same(c, old) ? old : c))}
             traps={[...traps, ...(spell?.trap && aim ? [{ n: 0, at: aim, spell: spell.id, kind: spell.trap }] : [])].map((l) => ({ n: l.n, at: l.at, cells: field.cells.filter((c) => covers(l, c)), color: trapColor(l.kind, myAtk), label: nameOf(l.spell) }))}
-            forecast={!expected ? null : expected.edge ? `${add([expected, ...expected.chain]).max} max` : (expected.range || expected.push || expected.chain.some((c) => c.range || c.push)) ? `≈ ${add([expected, ...expected.chain]).avg}` : null}
+            forecasts={damage ? [{ at: dummy, text: damage }] : []}
             cls={cls} sex={(build as Build | null)?.sex ?? "m"} icons={icons} fx={fx} labels={{ board: t("poutchGrid"), me: t("sheetFigure"), whole: t("poutchWholeMap"), close: t("poutchZoom") }} />
-      {queue.length > 0 && <NextStep key={queue.length} onStep={playNext} />}
+      {queue.length > 0 && <After key={queue.length} ms={750} onDone={playNext} />}
 
       <header ref={topRef} className="fight-top pointer-events-none absolute inset-x-0 top-0 z-10 flex flex-wrap items-start gap-2 [&>*]:pointer-events-auto">
         <Link href="/dofus" aria-label={t("poutchLeave")} title={t("poutchLeave")} className={cn(ICON_BUTTON, "lg:flex lg:w-auto lg:items-center lg:gap-2 lg:px-4")}><X className="size-5" aria-hidden /><span className="text-sm font-bold max-lg:hidden">{t("poutchLeave")}</span></Link>
@@ -735,6 +687,7 @@ export function PoutchUi() {
           </div>
           <p className="shrink-0 text-center leading-none"><span className="block text-[11px] text-muted-foreground">{t("poutchTurnWord")}</span><b className="text-lg leading-none tabular-nums">{turn}</b></p>
         </div>
+        <button type="button" onClick={() => setLobby(newSetup({ cls, buildId, sex: (build as Build | null)?.sex ?? "m" }, builds, cat, arenaId))} aria-label={t("koliChoose")} title={t("koliChoose")} className={cn(ICON_BUTTON, "fight-mode lg:flex lg:w-auto lg:items-center lg:gap-2 lg:px-3")}><Swords className="size-5" aria-hidden /><span className="text-sm font-bold max-lg:hidden">{t("koliMode")}</span></button>
         <button type="button" onClick={() => toggle("gear")} aria-expanded={open === "gear"} aria-label={`${t("poutchGear")} : ${info ? classLabel(info, lang) : ""}, ${build?.name ?? t("poutchNoGear")}`} className={cn(GLASS, "fight-gear flex h-11 min-w-0 items-center gap-2 px-2 text-left hover:border-white/50 aria-expanded:border-info")}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           {info ? <img src={info.img} alt="" width={28} height={28} className="size-7 shrink-0 object-contain" /> : <Shirt className="size-5" aria-hidden />}
@@ -786,77 +739,20 @@ export function PoutchUi() {
               <div className="flex gap-1.5 overflow-x-auto overscroll-x-contain pb-0.5" role="group" aria-label={t("poutchWho")}>
                 {[null, ...allies.filter((a) => a.n === who || !isObject(a))].map((a) => {
                   const s = stateOf(a);
-                  const on = who === (a?.n ?? 0);
                   return (
-                    <button key={a?.n ?? 0} type="button" aria-pressed={on} onClick={() => { act(a?.n ?? 0); setTool("play"); }} className={cn("flex min-h-11 shrink-0 items-center gap-2 rounded-lg border-2 px-2 text-left text-xs leading-tight", on ? "border-info bg-info/20" : "border-border hover:border-info/60")}>
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      {(a ? imgOf(a) : info?.img) && <img src={a ? imgOf(a) : info?.img} alt="" width={28} height={28} className="size-7 rounded-full object-cover" />}
-                      <span>
-                        <b className="block max-w-32 truncate">{a ? nameOfAlly(a) : t("poutchYou")}</b>
-                        <span className="flex items-center gap-1.5 tabular-nums text-muted-foreground"><StatIcon k="ap" className="size-3" />{s.ap}<StatIcon k="mp" className="size-3" />{s.mp}</span>
-                      </span>
-                    </button>
+                    <WhoButton key={a?.n ?? 0} img={a ? imgOf(a) : info?.img} name={a ? nameOfAlly(a) : t("poutchYou")} ap={s.ap} mp={s.mp} on={who === (a?.n ?? 0)} onPick={() => { act(a?.n ?? 0); setTool("play"); }} />
                   );
                 })}
               </div>
             )}
-          <div className={cn("flex gap-1 lg:flex", !filters && "hidden")} role="group" aria-label={t("poutchFamily")}>
-            {families.map((f) => {
-                const on = f === "common" ? tab === "common" : tab === "class" && family === f;
-                const mark = f === "all" ? { icon: LayoutGrid, text: "" } : f === "common" ? { icon: BookOpen, text: "" } : MARK[f];
-                return (
-                  <button key={f} type="button" aria-pressed={on} onClick={() => { setTab(f === "common" ? "common" : "class"); setFamily(f === "common" ? "all" : f); }} className={cn("flex min-h-11 flex-auto flex-col items-center justify-center gap-0.5 rounded-lg border px-0 text-[10px] leading-none min-[390px]:text-[11px] sm:min-h-9 lg:flex-none sm:flex-row sm:gap-1.5 sm:px-1.5 sm:text-sm lg:px-2", on ? "border-info bg-info/20 font-semibold" : "border-border hover:border-info/60")}>
-                    <mark.icon className={cn("size-4 shrink-0", mark.text)} aria-hidden />{t(`poutchFamily_${f}`)}
-                  </button>
-                );
-              })}
-          </div>
+          <FamilyTabs className={cn("lg:flex", !filters && "hidden")} tabs={families} value={tab === "common" ? "common" : family} onChange={(f) => { setTab(f === "common" ? "common" : "class"); setFamily(f === "common" ? "all" : f); }} />
           <div className="flex gap-1.5">
             <div className="flex min-w-12 shrink-0 flex-col gap-1.5">
-              {!ally && <button type="button" disabled={!weapon} aria-pressed={!!weapon && sel === weapon.id} title={weapon?.name[en]}
-            aria-label={weapon ? `${t("poutchWeapon")} : ${weapon.name[en]}, ${weapon.ap} ${t("stat.ap")}` : t("poutchNoWeapon")}
-            onClick={() => { if (!weapon) return; pick(sel === weapon.id ? null : weapon.id); setTool("play"); }}
-            className={cn("relative mb-1.5 flex w-14 shrink-0 flex-col items-center justify-center gap-1 rounded-lg border-2 bg-muted px-0.5 text-center text-[11px] leading-tight", weapon && sel === weapon.id ? "border-info font-semibold ring-2 ring-info/50" : weapon ? "border-border hover:border-info/60" : "border-dashed border-border text-muted-foreground")}>
-            {weapon ? (
-              <>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={weapon.img} alt="" width={44} height={44} className={cn("size-11 object-contain", (!isUsable(weapon) || limit(weapon)) && "opacity-40 grayscale")} />
-                {t("poutchWeapon")}
-                <span className="absolute top-0 right-0 rounded-bl-md bg-background/90 px-1 text-[11px] leading-4 font-bold tabular-nums">{weapon.ap}</span>
-              </>
-            ) : t("poutchNoWeapon")}
-          </button>}
+              {!ally && <WeaponButton weapon={weapon} on={!!weapon && sel === weapon.id} off={!!weapon && (!isUsable(weapon) || !!limit(weapon))} onPick={() => { if (!weapon) return; pick(sel === weapon.id ? null : weapon.id); setTool("play"); }} />}
               <button type="button" onClick={() => setFilters(!filters)} aria-expanded={filters} aria-label={t("poutchFamily")} title={t("poutchFamily")} className="grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-white/20 aria-expanded:border-info lg:hidden"><ListFilter className={cn("size-5", (family !== "all" || tab === "common") && "text-info-text")} aria-hidden /></button>
             </div>
             {ally && !shown.length && <p className="self-center py-3 text-sm text-muted-foreground">{t(ally.creature.spells.length ? "poutchNoneHere" : "poutchPassive")}</p>}
-            <ul className="fight-spells grid min-w-0 flex-1 auto-cols-[64px] grid-flow-col grid-cols-none snap-x gap-x-1 gap-y-0.5 overflow-x-auto [scrollbar-color:rgb(255_255_255/.35)_transparent] [scrollbar-width:thin] lg:pb-1 overscroll-x-contain">
-            {shown.map((s) => {
-              const lim = isUsable(s) ? limit(s) : "no";
-              const on = sel === s.id;
-              return (
-                <li key={s.id} className="snap-start">
-                  <button
-                    type="button"
-                    onClick={() => { pick(on ? null : s.id); setTool("play"); }}
-                    aria-pressed={on}
-                    aria-label={`${s.name[en]}, ${s.ap} ${t("stat.ap")}`}
-                    title={s.name[en]}
-                    className={cn("group block h-full w-full rounded-lg pt-0.5 text-center", on ? "bg-info/20" : "hover:bg-muted")}
-                  >
-                    <span className={cn("relative mx-auto block size-11 overflow-hidden rounded-lg border-2 bg-muted", on ? "border-info ring-2 ring-info/50" : "border-transparent group-hover:border-info/60")}>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={s.img} alt="" width={48} height={48} loading="lazy" className={cn("size-full object-cover", lim && "opacity-40 grayscale")} />
-                    <span className="absolute right-0 bottom-0 rounded-tl-md bg-background/90 px-1 text-[11px] leading-4 font-bold tabular-nums">{costOf(s)}</span>
-                    <span className="absolute top-0 left-0 flex overflow-hidden rounded-br-md text-background" aria-hidden>
-                      {familiesOf(s).filter((f) => f !== "hit").map((f) => { const { icon: Icon, bg } = MARK[f]; return <span key={f} className={cn("grid size-4 place-items-center", bg)}><Icon className="size-3" /></span>; })}
-                    </span>
-                    </span>
-                    <span lang={lang} className={cn("mt-0.5 line-clamp-2 h-6 text-[11px] leading-3 break-words hyphens-auto", on ? "font-semibold" : lim ? "text-muted-foreground" : "")}>{s.name[en]}</span>
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
+            <SpellList spells={shown} sel={sel} onPick={(s) => { pick(sel === s.id ? null : s.id); setTool("play"); }} off={(s) => !!limit(s)} costOf={costOf} />
           </div>
         </section>
 
@@ -877,7 +773,7 @@ export function PoutchUi() {
         <Panel key={open} title={TITLES[open]} close={t("close")} onClose={() => setOpen(null)}>
           {open === "gear" && (
             <>
-              <ClassPicker names label={t("class")} classes={classOpts} value={cls} onChange={(v) => { setCls(v); setTab("class"); setQueue([]); act(0); setActive([]); setTraps([]); setAllies([]); if (build?.cls && build.cls !== v) setBuildId(firstBuild(v)); }} />
+              <ClassPicker names label={t("class")} classes={classOpts} value={cls} onChange={(v) => { setCls(v); setTab("class"); setQueue([]); act(0); setActive([]); setTraps([]); setAllies([]); if (build?.cls && build.cls !== v) setBuildId(firstBuild(v, cat)); }} />
               <GearPicker value={buildId} samples={OFFICIAL} cls={cls} options={buildOptions} onChoose={(id) => { chooseBuild(id); setOpen(null); }} onPaste={wearList} pasted={buildId === PASTED && pasted ? pasted.read : null} onSave={keepList} />
               {saved.some((b) => b.id === buildId) && <Link href={`/dofus/la-forge?b=${buildId}`} className="inline-flex min-h-9 items-center text-sm font-medium underline underline-offset-2">{t("poutchBackToBuild")}</Link>}
               {officialArt(cls, (build as Build | null)?.sex ?? "m") && <p className="text-[11px] text-muted-foreground">{t("artCredit")}</p>}
@@ -971,17 +867,7 @@ export function PoutchUi() {
                 <img src={spell.img} alt="" width={48} height={48} className="size-12 shrink-0 rounded-lg" />
                 <div className="min-w-0 flex-1">
                   <h3 className="leading-tight font-bold">{spell.name[en]}</h3>
-                  <p className="text-xs text-muted-foreground">
-                    {[
-                      `${costOf(spell)} ${t("stat.ap")}`,
-                      selfOnly(spell) && !(allies.length && spell.range.max > 0) ? t("poutchSelf") : t("poutchSpellRange", { range: spell.range.min === maxOf(spell) ? maxOf(spell) : `${spell.range.min}-${maxOf(spell)}` }),
-                      spell.range.line && !selfOnly(spell) && t(spell.range.diagonal ? "poutchInLineDiag" : "poutchInLine"),
-                      spell.range.sight === false && !selfOnly(spell) && t("poutchNoSight"),
-                      spell.perTurn && t("poutchPerTurn", { n: spell.perTurn }),
-                      spell.perTarget && t("poutchPerTarget", { n: spell.perTarget }),
-                      spell.cooldown > 0 && t("poutchCooldown", { n: spell.cooldown }),
-                    ].filter(Boolean).join(", ")}
-                  </p>
+                  <SpellRules spell={spell} cost={costOf(spell)} max={maxOf(spell)} self={selfOnly(spell) && !(allies.length && spell.range.max > 0)} />
                 </div>
                 {isUsable(spell) && !toCell && (
                   <button type="button" onClick={() => { setOpen(null); cast(spell, selfOnly(spell) ? self : dummy); }} disabled={!!why} className="btn-press h-11 shrink-0 bg-brand px-4 text-sm font-bold text-on-brand disabled:opacity-40">{t(spell.weapon ? "poutchStrike" : "poutchCastShort")}</button>
@@ -1120,6 +1006,7 @@ export function PoutchUi() {
           )}
         </Panel>
       )}
+      {lobby && <FightLobby mode="poutch" first={lobby} cat={cat} builds={builds} saved={saved} onPoutch={() => setLobby(null)} onStart={(x) => onFight(x, pasted?.build ?? null)} onClose={() => setLobby(null)} />}
     </FullPage>
   );
 }
