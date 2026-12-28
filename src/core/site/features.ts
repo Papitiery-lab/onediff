@@ -48,7 +48,7 @@ export function pausedGameAt(path: string): PausedGame | null {
 }
 
 /**
- * The Dofus PvP section (Martin, 26/12): built, but not listed anywhere (rail, home, search, sitemap) and kept out of search engines while
+ * The Dofus PvP section (Martin, 26/12): shown in the rail and on the home page (28/12; a visitor who opens it gets the sign-in page), but kept out of the search, the sitemap and search engines while
  * this is false, so it is reachable by its address only (/dofus). Set it to true once Ankama has answered and Martin gives the go.
  */
 export const DOFUS_LISTED = false;

@@ -28,7 +28,7 @@ type Game = {
   name: string;
   href: string;
   /** What the player finds there, said on the tile instead of a vague "Open" (UI/UX review, 13/12). Key of Home.tags. */
-  tag: "aoe4" | "dow4" | "sc2" | "pokemon" | "hots" | "lol" | "tft" | "wow" | "forever";
+  tag: "aoe4" | "dow4" | "sc2" | "pokemon" | "hots" | "lol" | "tft" | "wow" | "forever" | "dofus";
   /** Our own pixel illustration (see home-scene.tsx). */
   scene: Scene;
   /** Open, but without player data yet (LoL waits for its Riot key): marked "Aperçu". */
@@ -43,6 +43,8 @@ const ALL_GAMES: Game[] = [
   { name: "Heroes of the Storm", href: "/hots", tag: "hots", scene: { game: "hots", top: "#6fe3ef", mid: "#1b5f86" } },
   { name: "League of Legends", href: "/lol", tag: "lol", preview: true, scene: { game: "lol", top: "#4fd0ea", mid: "#1b5f86" } },
   { name: "Teamfight Tactics", href: "/tft", tag: "tft", preview: true, scene: { game: "tft", top: "#e8c46a", mid: "#0f4a5a" } },
+  // Signed-in players only: a visitor lands on the page that offers to sign in (invite-gate).
+  { name: "Dofus PvP", href: "/dofus", tag: "dofus", scene: { game: "dofus", top: "#ff6a55", mid: "#8f2415" } },
   { name: "World of Warcraft", href: "/wow", tag: "wow", scene: { game: "wow", top: "#7fb0ff", mid: "#1f3f8f" } },
   { name: "WoW Forever", href: "/wow/forever", tag: "forever", preview: true, scene: { game: "wow-forever", top: "#7fe0b8", mid: "#1f6f55" } },
 ];
