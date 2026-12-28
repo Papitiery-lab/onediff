@@ -137,8 +137,14 @@ for (const b of breeds) {
 }
 // The spells every class shares (Flamèche/Flamiche, Cawotte, Arakne...): DofusDB files them as spell pairs of "class" 19.
 const COMMON = [];
+/** The row of six is the Bellaphone's: one spell per lineage. */
+const BELLAPHONE = 21;
+const lineage = new Set();
 for (const r of (await get("https://api.beta.dofusdb.fr/spell-variants?breedId=19&%24limit=50")).data) {
-  if (r.spellIds.length !== 2) continue; // the seasonal row is not a spell choice
+  if (r.spellIds.length !== 2) {
+    for (const id of r.spellIds) { breedOfSpell.set(id, BELLAPHONE); lineage.add(id); }
+    continue;
+  }
   COMMON.push(...r.spellIds);
   variantOf.set(r.spellIds[1], r.spellIds[0]);
 }
@@ -170,7 +176,7 @@ async function loadSpells(ids, creature = false, cap = new Map()) {
       if (!top) continue;
       ranksOf.set(x.id, ranks);
       (creature ? creatureSpells : spells).push({
-        i: x.id, c: creature ? -1 : (breedOfSpell.get(x.id) ?? 0), ...(variantOf.has(x.id) ? { v: variantOf.get(x.id) } : {}),
+        i: x.id, c: creature ? -1 : (breedOfSpell.get(x.id) ?? 0), ...(variantOf.has(x.id) ? { v: variantOf.get(x.id) } : {}), ...(lineage.has(x.id) ? { g: 1 } : {}),
         n: x.name.fr, e: x.name.en, d: [strip(x.description?.fr), strip(x.description?.en)],
         img: x.img, ap: top.apCost, r: [top.minRange, top.range], cr: top.criticalHitProbability,
         lvl: ranks[0].minPlayerLevel, pt: top.maxCastPerTurn, cd: top.minCastInterval, line: !!top.castInLine, los: !!top.castTestLos,
@@ -235,8 +241,8 @@ for (const x of [...spells, ...creatureSpells]) {
   const ranks = ranksOf.get(x.i);
   const top = ranks.at(-1);
   const text = (x.d[0] ?? "").replace(/\{\{[^}]*::([^}]*)\}\}/g, "$1");
-  const crit = settle(ranks.map((l) => decode(l.criticalEffect, subDamage, creature)), text);
-  const read = settle(ranks.map((l, i) => ({ g: l.grade, ap: l.apCost, ...decode(l.effects, subDamage, creature), c: crit[i] })), text);
+  const crit = settle(ranks.map((l) => decode(l.criticalEffect, subDamage, creature, x.c === BELLAPHONE)), text);
+  const read = settle(ranks.map((l, i) => ({ g: l.grade, ap: l.apCost, ...decode(l.effects, subDamage, creature, x.c === BELLAPHONE), c: crit[i] })), text);
   const s = verdict(read, text);
   const unsure = read.some((r) => r.drawn || sureBuffs(r.buffs, text, x.n) === null);
   const known = read.map((r) => (unsure ? [] : sureBuffs(r.buffs, text, x.n)));
@@ -265,7 +271,7 @@ for (const { su } of Object.values(damage)) for (const [m] of su?.[0] ?? []) if 
 // Per class: the slots in level order, each base spell followed by its variant.
 const slotKey = (x) => x.v ?? x.i;
 const baseLvl = new Map(spells.filter((x) => x.v == null).map((x) => [x.i, x.lvl]));
-spells.sort((a, b) => a.c - b.c || (baseLvl.get(slotKey(a)) ?? 0) - (baseLvl.get(slotKey(b)) ?? 0) || slotKey(a) - slotKey(b) || (a.v ? 1 : 0) - (b.v ? 1 : 0));
+spells.sort((a, b) => a.c - b.c || (a.g ?? 0) - (b.g ?? 0) || (baseLvl.get(slotKey(a)) ?? 0) - (baseLvl.get(slotKey(b)) ?? 0) || slotKey(a) - slotKey(b) || (a.v ? 1 : 0) - (b.v ? 1 : 0));
 
 const write = (name, data) => writeFileSync(new URL(name, OUT), JSON.stringify(data));
 // ONLY_SPELLS=1 keeps the other files as they are (a patch of the spells without touching items).
