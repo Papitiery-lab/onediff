@@ -68,7 +68,7 @@ export default async function ClassPage({ params }: PageProps<"/[locale]/dofus/e
       {tips.length > 0 && (
         <section className="space-y-3" id="conseils">
           <SectionTitle>{t("tipsTitle")}</SectionTitle>
-          <ClassTips tips={tips} creator={creator} />
+          <ClassTips tips={tips} creator={creator} name={className(c, i ? "en" : "fr")} />
         </section>
       )}
       {vids.length > 0 && (

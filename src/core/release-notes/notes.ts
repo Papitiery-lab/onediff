@@ -27,7 +27,7 @@ export const NOTES: ReleaseNote[] = [
         title: b("Dofus", "Dofus"),
         items: [
           b("Dix classes ont leurs conseils : Sacrieur, Iop, Steamer, Huppermage, Pandawa, Zobal, Sram, Crâ, Sadida et Xélor. Ils sont rangés par sujet, les plus simples d'abord.", "Ten classes have their tips: Sacrier, Iop, Foggernaut, Huppermage, Pandawa, Masqueraider, Sram, Cra, Sadida and Xelor. They are sorted by subject, the simplest first."),
-          b("« Comment l'affronter » te montre comment ces joueurs battent une classe, même quand elle n'a pas encore son propre guide.", "\"How to face it\" shows how these players beat a class, even when it has no guide of its own yet."),
+          b("« Battre un Féca », « Battre un Iop »... te montrent comment ces joueurs battent une classe, même quand elle n'a pas encore son propre guide.", "\"Beating Feca\", \"Beating Iop\"... show how these players beat a class, even when it has no guide of its own yet."),
           b("Chaque conseil cite le joueur et mène à la vidéo de Tetrapleg-Hic dont il vient.", "Each tip names the player and links to the Tetrapleg-Hic video it comes from."),
         ],
       },
