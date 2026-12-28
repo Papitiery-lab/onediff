@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 import type { SlotId } from "../model";
 import type { Element } from "../poutch/damage";
 import { clampView, closeView, keepIn, wholeView, worldAt, zoomAt, type Box, type View } from "../poutch/camera";
-import { cellAt, key, type Cell, type Field } from "../poutch/grid";
+import { cellAt, dist, key, type Cell, type Field } from "../poutch/grid";
 import { ArenaDecor, Block, diamond, parse, px, sizeOf, TOP, W } from "./arena-decor";
 import { ClassFigure } from "./class-figure";
 import { SpellFx, type FxKind } from "./spell-fx";
@@ -70,7 +70,7 @@ export function Dummy({ x, y, hurt }: { x: number; y: number; hurt: number | nul
 }
 
 /** A summon on the board. */
-export type AllyMark = { n: number; at: Cell; img: string; label: string; /** It does nothing by itself: drawn smaller, without a number. */ object: boolean; /** From the other side. */ foe?: boolean; /** The share of its life left, when it has one. */ life?: number; /** Its shield, as a share of its life. */ shield?: number };
+export type AllyMark = { n: number; at: Cell; img: string; label: string; /** It does nothing by itself: drawn smaller, without a number. */ object: boolean; /** From the other side. */ foe?: boolean; /** The share of its life left, when it has one. */ life?: number; /** Its shield, as a share of its life. */ shield?: number; /** Another player, not a summon: drawn as a character. `n` is then under -1. */ hero?: { cls: string; sex: "m" | "f"; icons: Partial<Record<SlotId, string>> } };
 
 /** A summon, drawn by 1DIFF: a standing token with the icon of the spell that brought it, and its number. */
 function Token({ ally, x, y, on, clip, hurt }: { ally: AllyMark; x: number; y: number; on: boolean; clip: string; hurt: number | null }) {
@@ -112,7 +112,7 @@ const FIGURE = { w: 55, h: 64, foot: 58 };
 const SLOP = 8;
 
 /** The arena, over the whole screen: decor, colours of the cells, blocks, the character in its gear, the dummy, and the last hit. */
-export function PoutchBoard({ field, insets, me, dummy, walls, tint, onCell, onAim, aim, onDummy, carried, land, forecasts, traps, allies, who, onAlly, cls, sex, icons, rival, life, shields, fx, labels }: {
+export function PoutchBoard({ field, insets, me, dummy, walls, tint, onCell, onAim, aim, onDummy, carried, land, forecasts, traps, allies, who, onAlly, cls, sex, icons, rival, life, shields, wide = false, fx, labels }: {
   field: Field;
   /** Height taken by the bars at the top and at the bottom of the screen: the fight stays between them. */
   insets: { top: number; bottom: number };
@@ -142,12 +142,15 @@ export function PoutchBoard({ field, insets, me, dummy, walls, tint, onCell, onA
   life?: { me: number; dummy: number };
   /** Their shields, as a share of their life. */
   shields?: { me: number; dummy: number };
+  /** The whole arena is shown, unless the player asked for a closer look: others play, anywhere on it. */
+  wide?: boolean;
   fx: Fx | null; labels: { board: string; me: string; whole: string; close: string };
 }) {
   const id = useId();
   const frame = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState({ w: 0, h: 0 });
-  const [whole, setWhole] = useState(false);
+  const [chosen, setChosen] = useState<boolean | null>(null);
+  const whole = chosen ?? wide;
   /** The view the player moved by hand. It holds until someone moves on the board. */
   const [held, setHeld] = useState<{ view: View; of: string } | null>(null);
   const [moving, setMoving] = useState(false);
@@ -165,10 +168,17 @@ export function PoutchBoard({ field, insets, me, dummy, walls, tint, onCell, onA
   const box: Box = { l: -8, t: -22, r: w + 8, b: h + 26 };
   const free = { w: Math.max(1, size.w), h: Math.max(1, size.h - insets.top - insets.bottom) };
   const centre = { x: size.w / 2, y: insets.top + free.h / 2 };
-  const actor = allies.find((a) => a.n === who)?.at ?? (who < 0 ? dummy : me);
+  // In a team, who fell leaves the board.
+  const team = allies.some((a) => a.hero);
+  const [meOut, dummyOut] = [team && life?.me === 0, team && life?.dummy === 0];
+  const playing = allies.find((a) => a.n === who);
+  const actor = playing?.at ?? (who === -1 ? dummy : me);
+  const foes = [...(dummyOut ? [] : [dummy]), ...allies.filter((a) => a.hero && a.foe).map((a) => a.at)];
+  const mine = [...(meOut ? [] : [me]), ...allies.filter((a) => a.hero && !a.foe).map((a) => a.at)];
+  const closest = (l: Cell[]) => [...l].sort((a, b) => dist(a, actor) - dist(b, actor))[0] ?? actor;
   // The middle of their bodies: the head must not go under the bar at the top.
   const middle = (c: Cell) => { const p = px(c); return { x: p.x, y: p.y - 26 }; };
-  const near = closeView(free, box, middle(actor), middle(who < 0 || allies.some((a) => a.n === who && a.foe) ? me : dummy));
+  const near = closeView(free, box, middle(actor), middle(closest(who === -1 || playing?.foe ? mine : foes)));
   const all = wholeView(free, box);
   const of = [key(actor), key(dummy), field.cells.length, whole, Math.round(free.w), Math.round(free.h)].join();
   const view = held?.of === of ? held.view : whole ? all : near;
@@ -187,15 +197,15 @@ export function PoutchBoard({ field, insets, me, dummy, walls, tint, onCell, onA
   const cellOf = (e: PointerEvent): Cell | null => {
     const p = worldAt(view, point(e));
     const d = px(dummy);
-    if (onDummy && Math.abs(p.x - d.x) < 18 && p.y < d.y + 6 && p.y > d.y - 56) return dummy;
+    if (onDummy && !dummyOut && Math.abs(p.x - d.x) < 18 && p.y < d.y + 6 && p.y > d.y - 56) return dummy;
     // The closest to the front first.
-    const hit = [...allies].filter((i) => onAlly(i.n)).sort((i, j) => px(j.at).y - px(i.at).y).find((i) => { const q = px(i.at); return Math.abs(p.x - q.x) < 16 && p.y < q.y + 4 && p.y > q.y - 36; });
+    const hit = [...allies].filter((i) => onAlly(i.n)).sort((i, j) => px(j.at).y - px(i.at).y).find((i) => { const q = px(i.at); return Math.abs(p.x - q.x) < 16 && p.y < q.y + 4 && p.y > q.y - (i.hero ? 56 : 36); });
     if (hit) return hit.at;
     return cellAt(p.x - W / 2, p.y - TOP, W, (c) => !!tint(c) && tint(c) !== "blocked", field);
   };
   const drop = (e: PointerEvent) => { fingers.current.delete(e.pointerId); if (!fingers.current.size) { grip.current = null; setMoving(false); } };
 
-  const pieces: { c: Cell; kind: "wall" | "me" | "dummy" | "ally"; ally?: AllyMark }[] = [...[...walls].map((k) => ({ c: parse(k), kind: "wall" as const })), { c: me, kind: "me" as const }, { c: dummy, kind: "dummy" as const }, ...allies.map((a) => ({ c: a.at, kind: "ally" as const, ally: a }))];
+  const pieces: { c: Cell; kind: "wall" | "me" | "dummy" | "ally"; ally?: AllyMark }[] = [...[...walls].map((k) => ({ c: parse(k), kind: "wall" as const })), ...(meOut ? [] : [{ c: me, kind: "me" as const }]), ...(dummyOut ? [] : [{ c: dummy, kind: "dummy" as const }]), ...allies.map((a) => ({ c: a.at, kind: "ally" as const, ally: a }))];
   pieces.sort((a, b) => a.c.x + a.c.y - (b.c.x + b.c.y) || Number(a.kind === "dummy") - Number(b.kind === "dummy"));
   const a = fx && px(fx.from);
   const b = fx && px(fx.to);
@@ -249,8 +259,8 @@ export function PoutchBoard({ field, insets, me, dummy, walls, tint, onCell, onA
             {field.cells.map((c) => tint(c) === "held" && <polygon key={key(c)} points={diamond(c, 0.86)} fill={`url(#${id}h)`} stroke="#5c3d00" strokeWidth={2.6} pointerEvents="none" />)}
             <g pointerEvents="none">
               {traps.map((l) => <TrapMarks key={`${l.n}.${l.glyph ?? ""}`} trap={l} />)}
-              {[{ n: 0, at: me, foe: false }, ...allies].map((x) => <polygon key={x.n} points={diamond(x.at, 0.92)} fill={x.foe ? "#ef4444" : x.n ? "#a86fd0" : "#3b82f6"} fillOpacity={0.8} stroke={x.n === who ? "#ffd98a" : "#e6efff"} strokeWidth={x.n === who ? 2.6 : 1.6} />)}
-              <polygon points={diamond(dummy, 0.92)} fill="#ef4444" fillOpacity={0.8} stroke={who < 0 ? "#ffd98a" : "#ffd6cf"} strokeWidth={who < 0 ? 2.6 : 1.8} />
+              {[...(meOut ? [] : [{ n: 0, at: me, foe: false }]), ...allies].map((x) => <polygon key={x.n} points={diamond(x.at, 0.92)} fill={x.foe ? "#ef4444" : x.n > 0 ? "#a86fd0" : x.n ? "#22b8cf" : "#3b82f6"} fillOpacity={0.8} stroke={x.n === who ? "#ffd98a" : "#e6efff"} strokeWidth={x.n === who ? 2.6 : 1.6} />)}
+              {!dummyOut && <polygon points={diamond(dummy, 0.92)} fill="#ef4444" fillOpacity={0.8} stroke={who === -1 ? "#ffd98a" : "#ffd6cf"} strokeWidth={who === -1 ? 2.6 : 1.8} />}
               {aim && <polygon points={diamond(aim, 0.94)} fill="rgba(255,255,255,.32)" stroke="#fff" strokeWidth={2.4} />}
               {land?.dummy && <polygon points={diamond(land.dummy, 0.8)} fill="rgba(239,68,68,.4)" stroke="#c81e1e" strokeWidth={2.4} strokeDasharray="5 4" />}
               {land?.others.map((c) => <polygon key={key(c)} points={diamond(c, 0.8)} fill="rgba(168,111,208,.45)" stroke="#8a4fb5" strokeWidth={2.4} strokeDasharray="5 4" />)}
@@ -260,19 +270,19 @@ export function PoutchBoard({ field, insets, me, dummy, walls, tint, onCell, onA
               {pieces.map(({ c, kind, ally }) => {
                 const { x, y } = px(c);
                 if (kind === "wall") return <Block key={`w${key(c)}`} c={c} />;
-                if (ally) return <Token key={`a${ally.n}`} ally={ally} x={x} y={y} on={ally.n === who} clip={`${id}t`} hurt={hurtOf(ally.n)} />;
+                if (ally && !ally.hero) return <Token key={`a${ally.n}`} ally={ally} x={x} y={y} on={ally.n === who} clip={`${id}t`} hurt={hurtOf(ally.n)} />;
                 if (kind === "dummy" && !rival) return <Dummy key="dummy" x={x} y={carried ? y - 46 : y} hurt={hurtOf(-1)} />;
-                const hero = kind === "me" ? { n: 0, cls, sex, icons, label: labels.me, left: life?.me, shield: shields?.me } : { n: -1, ...rival!, left: life?.dummy, shield: shields?.dummy };
+                const hero = ally?.hero ? { n: ally.n, ...ally.hero, label: ally.label, left: ally.life, shield: ally.shield } : kind === "me" ? { n: 0, cls, sex, icons, label: labels.me, left: life?.me, shield: shields?.me } : { n: -1, ...rival!, left: life?.dummy, shield: shields?.dummy };
                 const strikes = !!fx && !fx.refused && who === hero.n;
                 const hurt = hurtOf(hero.n);
                 const toward = strikes && fx.hit && b ? Math.sign(b.x - x) * 5 : 0;
                 return (
-                  <g key={kind} style={{ transform: `translate(${x - FIGURE.w / 2}px, ${y - FIGURE.foot}px)` }} className={cn("motion-safe:transition-[transform,opacity] motion-safe:duration-300", hero.left !== undefined && hero.left <= 0 && "opacity-25")}>
+                  <g key={`h${hero.n}`} style={{ transform: `translate(${x - FIGURE.w / 2}px, ${y - FIGURE.foot}px)` }} className={cn("motion-safe:transition-[transform,opacity] motion-safe:duration-300", hero.left !== undefined && hero.left <= 0 && "opacity-25")}>
                     <ellipse cx={FIGURE.w / 2} cy={FIGURE.foot + 1} rx={11} ry={4.5} fill="#000" opacity={0.35} />
                     <g key={fx?.id ?? 0} className={cn(strikes && "poutch-lunge", hurt !== null && !strikes && "poutch-shake")} style={{ "--lx": `${toward}px` } as CSSProperties}>
                       <svg width={FIGURE.w} height={FIGURE.h}><ClassFigure cls={hero.cls} sex={hero.sex} icons={hero.icons} label={hero.label} className="size-full" /></svg>
                     </g>
-                    {hero.left !== undefined && hero.left > 0 && <g transform={`translate(${FIGURE.w / 2} 0)`}><LifeBar y={-4} share={hero.left} shield={hero.shield} foe={hero.n < 0} /></g>}
+                    {hero.left !== undefined && hero.left > 0 && <g transform={`translate(${FIGURE.w / 2} 0)`}><LifeBar y={-4} share={hero.left} shield={hero.shield} foe={ally ? !!ally.foe : hero.n < 0} /></g>}
                   </g>
                 );
               })}
@@ -312,7 +322,7 @@ export function PoutchBoard({ field, insets, me, dummy, walls, tint, onCell, onA
         </svg>
       )}
       {near.k > all.k && (
-        <button type="button" onClick={() => { setHeld(null); setWhole((v) => !v); }} aria-label={whole ? labels.close : labels.whole} title={whole ? labels.close : labels.whole} style={{ bottom: insets.bottom + 8 }} className="absolute right-2 z-10 grid size-11 place-items-center rounded-xl border border-white/20 bg-[#160d12]/85 text-white">
+        <button type="button" onClick={() => { setHeld(null); setChosen(!whole); }} aria-label={whole ? labels.close : labels.whole} title={whole ? labels.close : labels.whole} style={{ bottom: insets.bottom + 8 }} className="absolute right-2 z-10 grid size-11 place-items-center rounded-xl border border-white/20 bg-[#160d12]/85 text-white">
           {whole ? <ZoomIn className="size-5" aria-hidden /> : <Maximize2 className="size-5" aria-hidden />}
         </button>
       )}

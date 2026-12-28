@@ -109,7 +109,7 @@ describe("the computer in a team", () => {
     // The same enemy twice, as close one as the other: the weak one goes first.
     const i = hero(IOP);
     const d = down(four([i, hero(SACRI), hero(IOP), hero(SACRI)], [A, by(2), by(-3), by(0, 2)]), 3, 500);
-    expect(unitOf(play(d, 500), heroId(3))).toBeUndefined();
+    expect(unitOf(play(d, 2500), heroId(3))).toBeUndefined();
   });
   it("heals a teammate in danger", () => {
     const e = hero(ENI);

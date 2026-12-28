@@ -41,10 +41,12 @@ function burst(l: Weapon[], ap: number, mp: number, away: number) {
 /** An enemy or a teammate still standing is worth more than its life: whoever falls plays no more. Only counts between teams. */
 const STANDING = 900;
 
+/** How much a player of a team fears the blows, next to one alone: tried over whole fights, more caution makes them last forever. */
+const BOLD = 0.3;
+
 /** What the fight is worth for the player of this seat. */
 function judge(seat: Seat, start: Duel) {
   const side = sideOf(seat);
-  const base = start.players[seat].hero.sheet;
   const team = start.players.length > 2;
   /** The players across, still standing. */
   const heroes = (d: Duel) => foesOf(d, side).filter((u) => u.hero);
@@ -119,12 +121,15 @@ function judge(seat: Seat, start: Duel) {
   const place = (d: Duel, me: Unit, at: Cell) => {
     const power = powerWith(d, me.hero ? me.seat : seat);
     let best = 0;
-    let danger = 0;
+    const blows: number[] = [];
     for (const u of heroes(d)) {
       const away = Math.min(FAR - 1, dist(at, u.at));
       best = Math.max(best, power[away]);
-      danger += threatOf(d, u)[away] * (sees(u.at, at, d.walls) ? 1 : 0.6);
+      blows.push(threatOf(d, u)[away] * (sees(u.at, at, d.walls) ? 1 : 0.6));
     }
+    // They will not all go for the same one: the worst counts whole, the others in part. Else a team would only run away.
+    const worst = Math.max(0, ...blows);
+    const danger = (worst + (blows.reduce((n, x) => n + x, 0) - worst) * 0.25) * (team ? BOLD : 1);
     const long = nearest(d, at);
     // Close enough to act next turn, no closer than needed; otherwise, get nearer.
     return best * 0.4 - danger * (danger > me.hp + me.shield ? 0.45 : 0.22) - (best ? 0.5 : 6) * long + Math.min(me.shield, danger * 1.5) * 0.4
