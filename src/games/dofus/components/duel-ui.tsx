@@ -245,7 +245,7 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved }: Seat & { cat: C
   const forecasts = everyone.flatMap((u) => {
     const h = expected?.hits.find((x) => x.id === u.id);
     const n = (h ? avg(h) : 0) + trapped(u.id);
-    const more = plan.filter((x) => x.id === u.id && x.kind !== "hurt").map(noteText);
+    const more = plan.filter((x) => x.id === u.id && x.kind !== "hurt").map((x) => (Number.isInteger(x.n) ? noteText(x) : `≈ ${noteText(x)}`));
     return n > 0 || more.length ? [{ at: h?.at ?? u.at, text: [n > 0 && `≈ ${n}`, ...more].filter(Boolean).join("  ") }] : [];
   });
   const sum = (expected?.hits.reduce((n, h) => n + avg(h), 0) ?? 0) + foesOf(d, 0).reduce((n, u) => n + trapped(u.id), 0);
