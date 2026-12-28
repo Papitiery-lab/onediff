@@ -6,7 +6,7 @@ import { apply, blast, drain, hurtIn, laidFor, roadsOf, tick, type Roll, type To
 import { across, alter, crowd, foesOf, friendsOf, heroId, otherSide, placed, seenFrom, sideOf, unitAt, unitOf, unitsOf, worth, type Duel, type Event, type Ground, type Held, type Hero, type Hurt, type Mate, type Note, type Seat, type Side, type Team, type Unit } from "./duel-state";
 import { dist, inZone, key, reach, same, TRAINING, type Cell, type Field, type Reach } from "./grid";
 import { covers, play, stepTo, type Sprung } from "./moves";
-import { forSelf, gets, isUsable, limitOf, type Limit, type SimSpell } from "./spells";
+import { forSelf, gets, headsIn, isUsable, limitOf, type Limit, type SimSpell } from "./spells";
 import { arrive, leave, nextRound, plan, slotsUsed, standing, type Ally, type Refused } from "./summons";
 
 export * from "./duel-state";
@@ -89,14 +89,15 @@ export function strikeIn(d: Duel, u: Unit, s: SimSpell, aim: Cell) {
   const end = s.moves.length ? play(s.moves, seen, aim) : null;
   const facing = heroId(across(d, u.side));
   const from = first?.me ?? u.at;
-  const base = total(bonusOf(d.active, u.id), "base", s.id);
+  const base = total(bonusOf(d.active, u.id), "base", s.id) + headsIn(s, u.at, aim, foesOf(d, u.side).map((x) => x.at), friendsOf(d, u.side).map((x) => x.at));
+  const mp = u.full.mp > 0 ? Math.min(1, u.mp / u.full.mp) : 0;
   const hits = foesOf(d, u.side).flatMap((f) => {
-    const lines = struck(s.hits, u.at, aim, f.at);
+    const lines = struck((!f.hero && s.onSummons?.hits) || s.hits, u.at, aim, f.at);
     const cells = end?.crashes.find((x) => (x.who === "dummy" ? facing : x.who) === f.id)?.cells ?? 0;
     if (!lines.length && !cells) return [];
     const now = first ? (f.id === facing ? first.dummy : (first.allies.find((a) => a.n === f.id)?.at ?? f.at)) : f.at;
-    const by = { melee: dist(from, now) <= 1, weapon: !!s.weapon, away: dist(aim, f.at), base };
-    const hard = struck(s.crit, u.at, aim, f.at);
+    const by = { melee: dist(from, now) <= 1, weapon: !!s.weapon, away: dist(aim, f.at), base, mp };
+    const hard = struck((!f.hero && s.onSummons?.crit) || s.crit, u.at, aim, f.at);
     const guard = f.hero ? d.players[f.seat].hero.sheet.res : null;
     const kept = 1 - (by.melee ? f.guard.melee : f.guard.ranged) / 100;
     const deal = (l: Hit[], crit: boolean) => {
@@ -247,7 +248,18 @@ export function passTurn(d: Duel, roll: Roll = null): Told {
   if (next.over !== null) return { duel: { ...next, turn, playing }, notes };
   // A poison was the end of it: on to the one after.
   if (next.out.includes(playing)) { const then = passTurn({ ...next, turn, playing }, roll); return { duel: then.duel, notes: [...notes, ...then.notes] }; }
-  const active = [...next.active.filter((a) => a.seat !== playing), ...(nextTurn(next.active.filter((a) => a.seat === playing)) as Held[])];
+  next = { ...next, active: [...next.active.filter((a) => a.seat !== playing), ...(nextTurn(next.active.filter((a) => a.seat === playing)) as Held[])] };
+  // What was told to come later comes now, once.
+  for (const a of next.active.filter((x) => x.late && x.wait === 0)) {
+    const x = unitOf(next, a.who);
+    const n = x ? Math.floor(a.value * (1 + (x.res.taken ?? 0) / 100)) : 0;
+    if (x && n > 0) next = hurtIn(next, x.id, n).duel;
+    next = { ...next, active: next.active.filter((o) => o !== a) };
+    if (x && n > 0) notes.push({ id: x.id, at: x.at, kind: "hurt", n, spell: a.spell, by: "turn" });
+  }
+  next = bury(next).duel;
+  if (next.over !== null) return { duel: { ...next, turn, playing }, notes };
+  const active = next.active;
   const grounds = next.grounds.flatMap((g) => (g.seat !== playing || g.turns < 0 ? [g] : g.turns > 1 ? [{ ...g, turns: g.turns - 1 }] : []));
   const t = next.players[playing];
   // While such a bonus lasts, the summons of the player leave at each turn.

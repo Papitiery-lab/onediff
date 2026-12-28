@@ -2,11 +2,12 @@
 
 import { useEffect, useRef } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { BookOpen, ChevronsUp, LayoutGrid, Move, PawPrint, Shield, Swords, Target as TargetIcon, type LucideIcon } from "lucide-react";
+import { BookOpen, Check, ChevronsUp, Construction, Hourglass, LayoutGrid, Lock, Move, PawPrint, Shield, Swords, Target as TargetIcon, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { familiesOf, forSelf, isUsable, type Family, type SimSpell } from "../poutch/spells";
 import type { BuffStat } from "../spell-damage";
 import { StatIcon } from "./stat-icon";
+import type { Bind } from "./tip";
 
 /** The sign and colour of each kind of spell: the same on the filters and on the icons. */
 export const MARK: Record<Family, { icon: LucideIcon; text: string; bg: string }> = {
@@ -36,17 +37,37 @@ export function FamilyTabs({ tabs, value, onChange, ground, className }: { tabs:
   );
 }
 
-/** The weapon worn, struck with like a spell. `off`: it cannot strike now. */
-export function WeaponButton({ weapon, on, off, onPick }: { weapon: SimSpell | null; on: boolean; off: boolean; onPick: () => void }) {
+/** Why a spell cannot be cast now (null when it can), and the turns left to wait. */
+export type Hold = { why: string | null; left: number; /** AP missing. */ short?: number };
+/** Each reason has its own sign, never the colour alone: turns to wait, AP missing, casts used up, or something else in the way. */
+function HoldMark({ hold }: { hold: Hold }) {
+  const t = useTranslations("Dofus");
+  if (hold.left > 0) return <span className="absolute inset-0 grid place-items-center bg-black/65" aria-hidden><span className="flex items-center gap-px text-xl leading-none font-extrabold text-white tabular-nums"><Hourglass className="size-3.5" />{hold.left}</span></span>;
+  if (hold.why === "ap") return <span className="absolute inset-x-0 bottom-0 bg-[#c0392b] text-center text-[10px] leading-4 font-extrabold whitespace-nowrap text-white" aria-hidden>−{hold.short || ""} {t("stat.ap")}</span>;
+  if (hold.why === "nosim") return <span className="absolute inset-0 grid place-items-center bg-black/55 text-white" aria-hidden><Construction className="size-5" /></span>;
+  if (hold.why === "turn" || hold.why === "target") return <span className="absolute inset-0 grid place-items-center bg-black/55 text-white" aria-hidden><Check className="size-6" strokeWidth={3} /></span>;
+  return <span className="absolute inset-0 grid place-items-center bg-black/55 text-white" aria-hidden><Lock className="size-5" /></span>;
+}
+/** A spell that only lacks AP keeps its colours. */
+const faded = (h: Hold) => h.why !== null && h.why !== "ap" && "opacity-60 grayscale";
+/** The same, in words. */
+function useHoldText() {
+  const t = useTranslations("Dofus");
+  return (h: Hold) => (h.left > 0 ? t("koliReadyIn", { n: h.left }) : h.why === "nosim" ? t("koliNotYet") : h.why ? t(`poutchWhy_${h.why}` as "poutchWhy_ap") : null);
+}
+
+/** The weapon worn, struck with like a spell. */
+export function WeaponButton({ weapon, on, hold, onPick, bind }: { weapon: SimSpell | null; on: boolean; hold: Hold; onPick: () => void; bind: Bind }) {
+  const holdText = useHoldText();
   const t = useTranslations("Dofus");
   const en = useLocale() === "en" ? 1 : 0;
   return (
-    <button type="button" disabled={!weapon} aria-pressed={on} title={weapon?.name[en]} aria-label={weapon ? `${t("poutchWeapon")} : ${weapon.name[en]}, ${weapon.ap} ${t("stat.ap")}` : t("poutchNoWeapon")} onClick={onPick}
+    <button type="button" disabled={!weapon} aria-pressed={on} aria-label={weapon ? [`${t("poutchWeapon")} : ${weapon.name[en]}`, `${weapon.ap} ${t("stat.ap")}`, holdText(hold)].filter(Boolean).join(", ") : t("poutchNoWeapon")} onClick={onPick} {...(weapon ? bind(weapon.id) : {})}
       className={cn("relative mb-1.5 flex w-14 shrink-0 flex-col items-center justify-center gap-1 rounded-lg border-2 bg-muted px-0.5 text-center text-[11px] leading-tight", on ? "border-info font-semibold ring-2 ring-info/50" : weapon ? "border-border hover:border-info/60" : "border-dashed border-border text-muted-foreground")}>
       {weapon ? (
         <>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={weapon.img} alt="" width={44} height={44} className={cn("size-11 object-contain", off && "opacity-40 grayscale")} />
+          <span className="relative block size-11 overflow-hidden rounded-md"><img src={weapon.img} alt="" width={44} height={44} className={cn("size-11 object-contain select-none [-webkit-touch-callout:none]", faded(hold))} />{hold.why && <HoldMark hold={hold} />}</span>
           {t("poutchWeapon")}
           <span className="absolute top-0 right-0 rounded-bl-md bg-background/90 px-1 text-[11px] leading-4 font-bold tabular-nums">{weapon.ap}</span>
         </>
@@ -55,28 +76,30 @@ export function WeaponButton({ weapon, on, off, onPick }: { weapon: SimSpell | n
   );
 }
 
-/** The spells to choose from. `off`: it cannot be cast now, whatever the target. `can`, `families`: what this mode plays. */
-export function SpellList({ spells, sel, onPick, off, costOf, can = isUsable, families = familiesOf }: { spells: SimSpell[]; sel: number | null; onPick: (s: SimSpell) => void; off: (s: SimSpell) => boolean; costOf: (s: SimSpell) => number; can?: (s: SimSpell) => boolean; families?: (s: SimSpell) => Family[] }) {
+/** The spells to choose from. `holdOf`: why it cannot be cast now, whatever the target. `can`, `families`: what this mode plays. `bind`: opens the card of a spell. */
+export function SpellList({ spells, sel, onPick, holdOf, bind, costOf, can = isUsable, families = familiesOf }: { spells: SimSpell[]; sel: number | null; onPick: (s: SimSpell, el: Element) => void; holdOf: (s: SimSpell) => Hold; bind: Bind; costOf: (s: SimSpell) => number; can?: (s: SimSpell) => boolean; families?: (s: SimSpell) => Family[] }) {
   const t = useTranslations("Dofus");
   const lang = useLocale();
   const en = lang === "en" ? 1 : 0;
+  const holdText = useHoldText();
   return (
     <ul className="fight-spells grid min-w-0 flex-1 auto-cols-[64px] grid-flow-col grid-cols-none snap-x gap-x-1 gap-y-0.5 overflow-x-auto [scrollbar-color:rgb(255_255_255/.35)_transparent] [scrollbar-width:thin] lg:pb-1 overscroll-x-contain">
       {spells.map((s) => {
-        const dim = !can(s) || off(s);
+        const hold = can(s) ? holdOf(s) : { why: "nosim", left: 0 };
         const on = sel === s.id;
         return (
           <li key={s.id} className="snap-start">
-            <button type="button" onClick={() => onPick(s)} aria-pressed={on} aria-label={`${s.name[en]}, ${s.ap} ${t("stat.ap")}`} title={s.name[en]} className={cn("group block h-full w-full rounded-lg pt-0.5 text-center", on ? "bg-info/20" : "hover:bg-muted")}>
+            <button type="button" onClick={(e) => onPick(s, e.currentTarget)} aria-pressed={on} aria-label={[s.name[en], `${costOf(s)} ${t("stat.ap")}`, holdText(hold)].filter(Boolean).join(", ")} {...bind(s.id)} className={cn("group block h-full w-full rounded-lg pt-0.5 text-center", on ? "bg-info/20" : "hover:bg-muted")}>
               <span className={cn("relative mx-auto block size-11 overflow-hidden rounded-lg border-2 bg-muted", on ? "border-info ring-2 ring-info/50" : "border-transparent group-hover:border-info/60")}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={s.img} alt="" width={48} height={48} loading="lazy" className={cn("size-full object-cover", dim && "opacity-40 grayscale")} />
-                <span className="absolute right-0 bottom-0 rounded-tl-md bg-background/90 px-1 text-[11px] leading-4 font-bold tabular-nums">{costOf(s)}</span>
+                <img src={s.img} alt="" width={48} height={48} loading="lazy" className={cn("size-full object-cover select-none [-webkit-touch-callout:none]", faded(hold))} />
+                {hold.why && <HoldMark hold={hold} />}
+                {!hold.left && <span className={cn("absolute right-0 rounded-tl-md bg-background/90 px-1 text-[11px] leading-4 font-bold tabular-nums", hold.why === "ap" ? "top-0 rounded-tl-none rounded-bl-md" : "bottom-0")}>{costOf(s)}</span>}
                 <span className="absolute top-0 left-0 flex overflow-hidden rounded-br-md text-background" aria-hidden>
                   {families(s).filter((f) => f !== "hit").map((f) => { const { icon: Icon, bg } = MARK[f]; return <span key={f} className={cn("grid size-4 place-items-center", bg)}><Icon className="size-3" /></span>; })}
                 </span>
               </span>
-              <span lang={lang} className={cn("mt-0.5 line-clamp-2 h-6 text-[11px] leading-3 break-words hyphens-auto", on ? "font-semibold" : dim ? "text-muted-foreground" : "")}>{s.name[en]}</span>
+              <span lang={lang} className={cn("mt-0.5 line-clamp-2 h-6 text-[11px] leading-3 break-words hyphens-auto", on ? "font-semibold" : hold.why ? "text-muted-foreground" : "")}>{s.name[en]}</span>
             </button>
           </li>
         );

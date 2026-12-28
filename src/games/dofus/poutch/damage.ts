@@ -34,7 +34,7 @@ export type Attacker = {
 };
 export type Target = { resistPct: PerElement; resistFlat: PerElement; /** Pushback resistance. */ resistPush?: number; /** % more damage taken, from the bonuses cast on it. */ taken?: number };
 /** How the hit is given: beside the target, critical, with the weapon instead of a spell. */
-export type HitWith = { melee?: boolean; crit?: boolean; weapon?: boolean; /** Cells between the aimed cell and the target. */ away?: number; /** Base damage added to each line. */ base?: number };
+export type HitWith = { melee?: boolean; crit?: boolean; weapon?: boolean; /** Cells between the aimed cell and the target. */ away?: number; /** Base damage added to each line. */ base?: number; /** Share of its MP the attacker has left (all of them unless said). */ mp?: number };
 const whole = (n: number, a: Attacker, t: Target) => n * (1 + (a.finalPct ?? 0) / 100) * (1 + (t.taken ?? 0) / 100);
 export type Range3 = { min: number; avg: number; max: number };
 
@@ -63,13 +63,18 @@ export function hit(base: number, el: Element, a: Attacker, t: Target, o: HitWit
 export const pushHit = (cells: number, a: Attacker, t: Target) =>
   cells <= 0 ? 0 : Math.max(0, Math.floor(whole(Math.floor((((a.level ?? 200) / 2 + (a.pushDamage ?? 0) - (t.resistPush ?? 0) + 32) * cells) / 4), a, t)));
 
+/** Shapes whose second number is a hole in the middle: "C", "X" and "Q". */
+const RINGS = new Set([67, 88, 81]);
+
 /** What a spell deals: its lines added up, or for a random spell from the weakest line to the strongest. */
 export function spellHit(hits: Hit[], random: boolean, a: Attacker, t: Target, o: HitWith = {}): Range3 | null {
   if (!hits.length) return null;
   const lines = hits.map((h) => {
     const el = elementOf(h.el, a.chars);
-    const kept = (10 - Math.min(o.away ?? 0, h.steps ?? 0)) / 10;
-    return [Math.floor(hit(h.min + (o.base ?? 0), el, a, t, o) * kept), Math.floor(hit(h.max + (o.base ?? 0), el, a, t, o) * kept)];
+    // In a ring, the first cells hit are its centre: they lose nothing.
+    const kept = (10 - Math.min(Math.max(0, (o.away ?? 0) - (RINGS.has(h.shape) ? h.p2 : 0)), h.steps ?? 0)) / 10;
+    const share = h.byMp ? (o.mp ?? 1) : 1;
+    return [h.min, h.max].map((n) => Math.floor(hit((n + (o.base ?? 0)) * share, el, a, t, o) * kept));
   });
   const min = random ? Math.min(...lines.map((l) => l[0])) : lines.reduce((n, l) => n + l[0], 0);
   const max = random ? Math.max(...lines.map((l) => l[1])) : lines.reduce((n, l) => n + l[1], 0);
