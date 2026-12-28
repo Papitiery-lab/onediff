@@ -78,7 +78,7 @@ function Token({ ally, x, y, on, clip, hurt }: { ally: AllyMark; x: number; y: n
   return (
     <g style={{ transform: `translate(${x}px, ${y}px)` }} className="motion-safe:transition-transform motion-safe:duration-300" role="img" aria-label={ally.object ? ally.label : `${ally.n}. ${ally.label}`}>
       <g key={hurt ?? 0} className={cn(hurt !== null && "poutch-shake")}>
-      <g transform={ally.object ? "scale(.62)" : "scale(.84)"}>
+      <g transform={ally.object ? "scale(.62)" : "scale(.7)"}>
       <ellipse cy={1} rx={13} ry={5.5} fill="#000" opacity={0.3} />
       <path d="M-9 -1L-5 -8H5L9 -1C5 3 -5 3 -9 -1Z" fill={base} stroke="#2a1a12" strokeWidth={1.4} strokeLinejoin="round" />
       <circle cy={-24} r={17} fill="#2a1a12" />
@@ -92,7 +92,7 @@ function Token({ ally, x, y, on, clip, hurt }: { ally: AllyMark; x: number; y: n
       )}
       </g>
       </g>
-      {ally.life !== undefined && (!ally.object || ally.life < 1) && <LifeBar y={ally.object ? -30 : -41} share={ally.life} shield={ally.shield} foe={!!ally.foe} />}
+      {ally.life !== undefined && (!ally.object || ally.life < 1) && <g transform={`translate(0 ${ally.object ? -30 : -34}) scale(.75)`}><LifeBar y={0} share={ally.life} shield={ally.shield} foe={!!ally.foe} /></g>}
     </g>
   );
 }

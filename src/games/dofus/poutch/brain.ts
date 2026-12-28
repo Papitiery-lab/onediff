@@ -41,7 +41,7 @@ function burst(l: Weapon[], ap: number, mp: number, away: number) {
 /** An enemy or a teammate still standing is worth more than its life: whoever falls plays no more. Only counts between teams. */
 const STANDING = 900;
 
-/** How much a player of a team fears the blows, next to one alone: tried over whole fights, more caution makes them last forever. */
+/** How much the computer fears the blows it may take: tried over whole fights with every sample build, more caution makes it hide behind its creatures and never strike. */
 const BOLD = 0.3;
 
 /** What the fight is worth for the player of this seat. */
@@ -129,7 +129,7 @@ function judge(seat: Seat, start: Duel) {
     }
     // They will not all go for the same one: the worst counts whole, the others in part. Else a team would only run away.
     const worst = Math.max(0, ...blows);
-    const danger = (worst + (blows.reduce((n, x) => n + x, 0) - worst) * 0.25) * (team ? BOLD : 1);
+    const danger = (worst + (blows.reduce((n, x) => n + x, 0) - worst) * 0.25) * BOLD;
     const long = nearest(d, at);
     // Close enough to act next turn, no closer than needed; otherwise, get nearer.
     return best * 0.4 - danger * (danger > me.hp + me.shield ? 0.45 : 0.22) - (best ? 0.5 : 6) * long + Math.min(me.shield, danger * 1.5) * 0.4

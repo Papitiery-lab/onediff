@@ -380,7 +380,7 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved }: Seat & { cat: C
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   {x.kind === "walk" ? <span className="grid size-8 shrink-0 place-items-center rounded-md bg-muted"><Footprints className="size-4" aria-hidden /></span> : <img src={x.img} alt="" width={32} height={32} className={cn("size-8 shrink-0 rounded-md object-contain", x.kind === "gone" && "opacity-60 grayscale")} />}
                   <span className="min-w-0 flex-1 leading-tight">
-                    <span className="block truncate font-medium">{x.kind === "walk" ? (x.by ? t("poutchWalkedBy", { name: x.by }) : t("poutchWalked")) : x.kind === "gone" ? t("poutchGone", { name: x.name }) : x.name}</span>
+                    <span className="block font-medium wrap-anywhere">{x.kind === "walk" ? (x.by ? t("poutchWalkedBy", { name: x.by }) : t("poutchWalked")) : x.kind === "gone" ? t("poutchGone", { name: x.name }) : x.name}</span>
                     {x.kind === "cast" && <span className="block text-xs text-muted-foreground">{[x.by, `${x.ap} ${t("stat.ap")}`, x.note, x.crit && t("koliCrit")].filter(Boolean).join(", ")}</span>}
                   {(x.kind === "effect" || (x.kind === "walk" && x.note)) && <span className="block text-xs text-muted-foreground">{x.note}</span>}
                   </span>
