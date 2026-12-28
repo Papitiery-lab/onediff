@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { ArrowLeft, Copy } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { toast } from "@/components/common/toaster";
@@ -31,7 +31,8 @@ function rebalance(w: Weights, dim: Dim, value: number): Weights {
 }
 
 /** "Which class should I play?": the questionnaire and its result, all in the browser (answers stay on this device). */
-export function ClassMatch({ labels: L, classNames }: { labels: ClassMatchLabels; classNames: Record<string, string> }) {
+export function ClassMatch({ labels: L, classNames, lang, header }: { labels: ClassMatchLabels; classNames: Record<string, string>; lang: "fr" | "en"; header: ReactNode }) {
+  const num = (n: number, digits = 1) => n.toLocaleString(lang === "en" ? "en-GB" : "fr-FR", { minimumFractionDigits: digits, maximumFractionDigits: digits });
   const [a, setA] = useState<Answers>({});
   const [started, setStarted] = useState(false);
   const [at, setAt] = useState<number | null>(null);
@@ -74,11 +75,14 @@ export function ClassMatch({ labels: L, classNames }: { labels: ClassMatchLabels
 
   if (!started && !answered) {
     return (
-      <div className="space-y-4 rounded-xl border border-border bg-card p-5">
+      <div className="space-y-5">
+        {header}
+        <div className="space-y-4 rounded-xl border border-border bg-card p-5">
         <p className="text-base">{L.intro1}</p>
         <button type="button" onClick={() => setStarted(true)} className="inline-flex min-h-12 items-center rounded-xl bg-brand px-6 text-base font-semibold text-white hover:opacity-90">
           {L.start}
         </button>
+        </div>
       </div>
     );
   }
@@ -86,7 +90,7 @@ export function ClassMatch({ labels: L, classNames }: { labels: ClassMatchLabels
   if (cur < QUESTIONS.length || !result) {
     const q = QUESTIONS[Math.min(cur, QUESTIONS.length - 1)];
     return (
-      <div className="space-y-5">
+      <div className="space-y-4">
         <div className="space-y-2">
           <div className="flex items-baseline justify-between gap-3 text-sm">
             <p className="font-semibold">{fill(L.progress, { n: cur + 1, total: QUESTIONS.length })}</p>
@@ -96,7 +100,7 @@ export function ClassMatch({ labels: L, classNames }: { labels: ClassMatchLabels
             <div className="h-full rounded-full bg-brand transition-[width] duration-300" style={{ width: `${(100 * cur) / QUESTIONS.length}%` }} />
           </div>
         </div>
-        <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">{L[`q_${q.id}`]}</h2>
+        <h2 className="text-xl font-semibold tracking-tight sm:text-3xl">{L[`q_${q.id}`]}</h2>
         <div className="grid gap-2.5 sm:grid-cols-2" role="group" aria-label={L[`q_${q.id}`]}>
           {q.answers.map((_, i) => (
             <button
@@ -109,7 +113,7 @@ export function ClassMatch({ labels: L, classNames }: { labels: ClassMatchLabels
                 setAt(cur + 1 < QUESTIONS.length ? cur + 1 : null);
               }}
               className={cn(
-                "min-h-[52px] rounded-xl border px-4 py-3 text-left text-base transition-colors",
+                "min-h-12 rounded-xl border px-4 py-2.5 text-left text-base transition-colors",
                 a[q.id] === i ? "border-brand bg-brand/15 font-semibold" : "border-border bg-card hover:border-info",
               )}
             >
@@ -140,14 +144,14 @@ export function ClassMatch({ labels: L, classNames }: { labels: ClassMatchLabels
 
   return (
     <div className="space-y-8">
-      <Winner s={top} L={L} name={name} oneElement={profile.oneElement} />
+      <Winner s={top} L={L} name={name} num={num} oneElement={profile.oneElement} />
       <section className="space-y-3 rounded-xl border border-border bg-card p-4 sm:p-5" aria-labelledby="cm-backup">
         <h3 id="cm-backup" className="text-sm font-semibold text-muted-foreground">{fill(L.backup, { cls: name(second.cls) })}</h3>
         <div className="flex items-center gap-3">
           <ClassFigure cls={second.cls} sex="m" icons={{}} label={name(second.cls)} className="h-24 w-20 shrink-0" />
           <div className="min-w-0 space-y-1">
-            <p className="text-lg font-semibold">{name(second.cls)} <span className="text-sm font-normal text-muted-foreground">{fill(L.score, { n: second.score.toFixed(1) })}</span></p>
-            <p className="text-sm text-muted-foreground">{fill(L.backupText, { cls: name(second.cls) })}</p>
+            <p className="text-lg font-semibold">{name(second.cls)} <span className="text-sm font-normal text-muted-foreground">{fill(L.score, { n: num(second.score) })}</span></p>
+            <p className="text-sm text-muted-foreground">{fill(L.backupText, { top: name(top.cls), cls: name(second.cls) })}</p>
           </div>
         </div>
       </section>
@@ -159,7 +163,7 @@ export function ClassMatch({ labels: L, classNames }: { labels: ClassMatchLabels
             <li key={s.cls} className={cn("flex flex-col items-center gap-1 rounded-xl border p-2 text-center", i === 0 ? "border-brand bg-brand/10" : "border-border bg-card")}>
               <ClassFigure cls={s.cls} sex="m" icons={{}} label={name(s.cls)} className="h-24 w-20 sm:h-32 sm:w-28" />
               <span className="text-sm font-semibold sm:text-base">{i + 1}. {name(s.cls)}</span>
-              <span className="text-xs text-muted-foreground">{fill(L.score, { n: s.score.toFixed(1) })}</span>
+              <span className="text-xs text-muted-foreground">{fill(L.score, { n: num(s.score) })}</span>
             </li>
           ))}
         </ol>
@@ -167,7 +171,7 @@ export function ClassMatch({ labels: L, classNames }: { labels: ClassMatchLabels
           <summary className="min-h-11 cursor-pointer text-sm font-semibold">{L.others}</summary>
           <ol start={4} className="mt-2 space-y-1 text-sm">
             {result.ranked.slice(3).map((s, i) => (
-              <li key={s.cls} className="flex justify-between gap-3"><span>{i + 4}. {name(s.cls)}</span><span className="text-muted-foreground">{fill(L.score, { n: s.score.toFixed(1) })}</span></li>
+              <li key={s.cls} className="flex justify-between gap-3"><span>{i + 4}. {name(s.cls)}</span><span className="text-muted-foreground">{fill(L.score, { n: num(s.score) })}</span></li>
             ))}
           </ol>
         </details>
@@ -176,7 +180,7 @@ export function ClassMatch({ labels: L, classNames }: { labels: ClassMatchLabels
         ))}
       </section>
 
-      <Compare result={result.ranked} weights={weights} base={base} setWeights={setCustom} L={L} name={name} />
+      <Compare result={result.ranked} weights={weights} base={base} setWeights={setCustom} L={L} name={name} num={num} />
 
       <section className="space-y-3 text-sm" aria-labelledby="cm-how">
         <h3 id="cm-how" className="text-lg font-semibold">{L.howTitle}</h3>
@@ -209,7 +213,7 @@ const Tag = ({ kind, L }: { kind: "opinion" | "estimate"; L: ClassMatchLabels })
 );
 
 /** The first class: why, how to play it, risks, elements for solo play only, and where to try it. */
-function Winner({ s, L, name, oneElement }: { s: Scored; L: ClassMatchLabels; name: (c: string) => string; oneElement: boolean }) {
+function Winner({ s, L, name, num, oneElement }: { s: Scored; L: ClassMatchLabels; name: (c: string) => string; num: (n: number, d?: number) => string; oneElement: boolean }) {
   const e = ESTIMATES[s.cls];
   const els = SOLO_ELEMENTS[s.cls];
   const forgeHref = "/dofus/la-forge";
@@ -217,13 +221,13 @@ function Winner({ s, L, name, oneElement }: { s: Scored; L: ClassMatchLabels; na
     <section aria-labelledby="cm-result" aria-live="polite" className="space-y-4 rounded-2xl border-2 border-brand bg-card p-4 sm:p-6">
       <p className="text-sm font-semibold text-brand-text">{L.yourClass}</p>
       <div className="flex flex-col items-center gap-4 text-center sm:flex-row sm:text-left">
-        <ClassFigure cls={s.cls} sex="m" icons={{}} label={name(s.cls)} className="h-48 w-40 shrink-0 sm:h-56 sm:w-48" />
+        <ClassFigure cls={s.cls} sex="m" icons={{}} label={name(s.cls)} className="h-40 w-32 shrink-0 sm:h-56 sm:w-48" />
         <div className="space-y-2">
           <h2 id="cm-result" className="text-3xl font-bold tracking-tight sm:text-4xl">{name(s.cls)}</h2>
           <p className="text-lg font-semibold text-brand-text">{L[`mode_${s.mode}`]}</p>
           <p className="text-sm text-muted-foreground">{L[`modeDesc_${s.mode}`]} {L.modeNote}</p>
           <p>{L[`blurb_${s.cls}`]}</p>
-          <p className="text-sm text-muted-foreground">{fill(L.score, { n: s.score.toFixed(1) })} · {fill(L.opinionsCount, { n: s.opinions.n, of: s.opinions.of })}</p>
+          <p className="text-sm text-muted-foreground">{fill(L.score, { n: num(s.score) })} · {fill(L.opinionsCount, { n: s.opinions.n, of: s.opinions.of })}</p>
         </div>
       </div>
 
@@ -263,8 +267,8 @@ function Winner({ s, L, name, oneElement }: { s: Scored; L: ClassMatchLabels; na
 }
 
 /** Compares up to four classes and lets the player move the weights; everything is recomputed in the browser. */
-function Compare({ result, weights, base, setWeights, L, name }: {
-  result: Scored[]; weights: Weights; base: Weights; setWeights: (w: Weights | null) => void; L: ClassMatchLabels; name: (c: string) => string;
+function Compare({ result, weights, base, setWeights, L, name, num }: {
+  result: Scored[]; weights: Weights; base: Weights; setWeights: (w: Weights | null) => void; L: ClassMatchLabels; name: (c: string) => string; num: (n: number, d?: number) => string;
 }) {
   const [picked, setPicked] = useState<ClassId[] | null>(null);
   const sel = picked ?? result.slice(0, 4).map((s) => s.cls);
@@ -297,12 +301,12 @@ function Compare({ result, weights, base, setWeights, L, name }: {
             {DIMS.filter((d) => weights[d] > 0 || rows.some((s) => s.detail[d] !== null)).map((d) => (
               <tr key={d} className="border-b border-border/60">
                 <td className="p-2"><span className="mr-1.5">{L[`dim_${d}`]}</span><Tag kind={OPINION_DIMS.includes(d) ? "opinion" : "estimate"} L={L} /></td>
-                {rows.map((s) => <td key={s.cls} className="p-2 text-center tabular-nums">{s.detail[d] === null ? "–" : s.detail[d]!.toFixed(1)}</td>)}
+                {rows.map((s) => <td key={s.cls} className="p-2 text-center tabular-nums">{s.detail[d] === null ? "–" : num(s.detail[d]!)}</td>)}
               </tr>
             ))}
             <tr className="bg-brand/10 font-semibold">
               <td className="p-2">{L.scoreRow}</td>
-              {rows.map((s) => <td key={s.cls} className="p-2 text-center tabular-nums">{s.score.toFixed(2)}</td>)}
+              {rows.map((s) => <td key={s.cls} className="p-2 text-center tabular-nums">{num(s.score, 2)}</td>)}
             </tr>
           </tbody>
         </table>

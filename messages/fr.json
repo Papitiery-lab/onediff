@@ -7000,7 +7000,7 @@
       "reset": "Recommencer",
       "yourClass": "Ta classe est…",
       "backup": "Plan B : {cls}",
-      "backupText": "Si {cls} ne te convient pas, c'est le plus proche de ce que tu cherches.",
+      "backupText": "Si {top} ne te convient pas, {cls} est ce qui s'en rapproche le plus.",
       "whyTitle": "Pourquoi toi",
       "riskTitle": "Risques à connaître",
       "modeTitle": "Comment la jouer",
@@ -7033,7 +7033,7 @@
       "copied": "Résultat copié",
       "shareText": "Mon résultat 1DIFF : {cls} ({mode}), plan B {backup}.",
       "howTitle": "D'où viennent les notes",
-      "howText": "Avis : moyenne des tiers (S = 5 à D = 1) des tier lists ci-dessous. Estimé : difficulté, mêlée, dégâts ressentis, rythme et rôle sont la lecture de 1DIFF d'après les descriptions et les sorts du jeu, à corriger si tu vois mieux. Le duo n'a aucune source : c'est du raisonnement.",
+      "howText": "Avis : moyenne des tiers (S = 5 à D = 1) des tier lists ci-dessous. Estimé : difficulté, mêlée, dégâts ressentis, rythme, style et rôle sont la lecture de 1DIFF d'après les descriptions et les sorts du jeu, à corriger si tu vois mieux. Chaque critère compare les classes entre elles : un critère où toutes se ressemblent ne tranche pas. Le duo n'a aucune source : c'est du raisonnement.",
       "sourcesTitle": "Les tier lists lues",
       "sourceLine": "{name} · {date} · {version}",
       "versionLabel": "jeu {v}",
@@ -7221,7 +7221,9 @@
       "q_sure_1": "Le classement du Kolizéum",
       "q_sure_2": "Son autonomie en solo",
       "q_sure_3": "Je veux surtout l'essayer",
-      "scoreRow": "Note globale"
+      "dim_style": "Style de jeu",
+    "why_style": "Se joue comme tu l'aimes",
+    "scoreRow": "Note globale"
     },
   "Dofus": {
     "title": "Dofus PvP",

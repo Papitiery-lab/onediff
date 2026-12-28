@@ -7000,7 +7000,7 @@
       "reset": "Start over",
       "yourClass": "Your class is…",
       "backup": "Plan B: {cls}",
-      "backupText": "If {cls} does not suit you, this is the closest to what you are after.",
+      "backupText": "If {top} does not suit you, {cls} is the closest to it.",
       "whyTitle": "Why you",
       "riskTitle": "Risks to know",
       "modeTitle": "How to play it",
@@ -7033,7 +7033,7 @@
       "copied": "Result copied",
       "shareText": "My 1DIFF result: {cls} ({mode}), plan B {backup}.",
       "howTitle": "Where the scores come from",
-      "howText": "Opinion: average of the tiers (S = 5 to D = 1) of the tier lists below. Estimate: difficulty, melee, felt damage, pace and role are 1DIFF's reading of the class descriptions and spells, to correct if you know better. The duo has no source: it is reasoning.",
+      "howText": "Opinion: average of the tiers (S = 5 to D = 1) of the tier lists below. Estimate: difficulty, melee, felt damage, pace, style and role are 1DIFF's reading of the class descriptions and spells, to correct if you know better. Each criterion compares the classes with each other: one on which they are all alike does not decide. The duo has no source: it is reasoning.",
       "sourcesTitle": "The tier lists read",
       "sourceLine": "{name} · {date} · {version}",
       "versionLabel": "game {v}",
@@ -7221,7 +7221,9 @@
       "q_sure_1": "The Kolizéum ranking",
       "q_sure_2": "Its solo autonomy",
       "q_sure_3": "I mostly want to try it",
-      "scoreRow": "Overall score"
+      "dim_style": "Play style",
+    "why_style": "Plays the way you like",
+    "scoreRow": "Overall score"
     },
   "Dofus": {
     "title": "Dofus PvP",

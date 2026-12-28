@@ -42,7 +42,7 @@ describe("class match", () => {
     // Hard-hitting melee Kolizéum player vs. a patient solo farmer vs. a multi-account team builder.
     const melee = run(answerFor({ goal: 0, fightStyle: 0, feelDamage: 0, pace: 0, experience: 1 })).ranked[0].cls;
     const farmer = run(answerFor({ goal: 1, farm: 0, dungeons: 1, pace: 2, feelDamage: 2, fightStyle: 3 })).ranked[0].cls;
-    const team = run(answerFor({ goal: 3, accounts: 3, company: 3, partner: 1 })).ranked[0].cls;
+    const team = run(answerFor({ goal: 3, accounts: 3, company: 3, partner: 1, elements: 2, complexity: 2 })).ranked[0].cls;
     expect(new Set([melee, farmer, team]).size).toBe(3);
     expect(["iop", "sacrieur", "ecaflip", "ouginak", "sram"]).toContain(melee);
   });
@@ -56,8 +56,14 @@ describe("class match", () => {
       const c = run(a).ranked[0].cls;
       wins[c] = (wins[c] ?? 0) + 1;
     }
-    expect(Object.keys(wins).length).toBeGreaterThanOrEqual(9);
+    expect(Object.keys(wins).length).toBeGreaterThanOrEqual(15);
     expect(Math.max(...Object.values(wins)) / N).toBeLessThan(0.3);
+  });
+  it("a player who loves traps at range, or summons, or AP removal, can get the matching class", () => {
+    const top3 = (a: Answers) => run(a).ranked.slice(0, 3).map((x) => x.cls);
+    expect(top3({ fightStyle: 2, hurt: 1, feelDamage: 0, risk: 0, complexity: 2, experience: 2 })).toContain("sram");
+    expect(top3({ hurt: 2, defense: 1, fightStyle: 2, complexity: 1 })).toContain("osamodas");
+    expect(top3({ hurt: 0, fightStyle: 2, complexity: 2, experience: 3 })).toContain("xelor");
   });
   it("the way to play follows the answers, among the class's own modes", () => {
     const p = profileOf({ hurt: 2 });

@@ -29,9 +29,17 @@ export default async function ClassMatchPage() {
   const names = Object.fromEntries((classes as { s: string; n: string; e: string }[]).map((c) => [c.s, lang === "en" ? c.e : c.n]));
   return (
     <section className="mx-auto max-w-3xl space-y-5">
-      <PageBand tone="dofus" title={t("title")} />
-      <p className="text-muted-foreground">{t("lead")}</p>
-      <ClassMatch labels={labels} classNames={names} />
+      <ClassMatch
+        labels={labels}
+        classNames={names}
+        lang={lang}
+        header={
+          <>
+            <PageBand tone="dofus" title={t("title")} />
+            <p className="text-muted-foreground">{t("lead")}</p>
+          </>
+        }
+      />
       <DofusSources />
     </section>
   );

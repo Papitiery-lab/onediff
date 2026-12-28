@@ -23,8 +23,9 @@ export const ELEMENTS = ["earth", "fire", "water", "air"] as const;
 export type Element = (typeof ELEMENTS)[number];
 
 /** What the player can care about; each gets a weight from the answers. */
-export const DIMS = ["koli", "solo", "multi", "diff", "melee", "punch", "pace", "duo"] as const;
+export const DIMS = ["koli", "solo", "multi", "diff", "melee", "punch", "pace", "style", "duo"] as const;
 export type Dim = (typeof DIMS)[number];
+const OPINION: Dim[] = ["koli", "solo", "multi"];
 export type Weights = Record<Dim, number>;
 
 export type Tier = "S" | "A" | "B" | "C" | "D";
@@ -114,7 +115,7 @@ export const ESTIMATES: Record<ClassId, Estimate> = {
   iop: { cx: 1, melee: 5, punch: 5, pace: 5, role: "front", modes: ["mono", "bi"] },
   cra: { cx: 1, melee: 1, punch: 4, pace: 4, role: "dps", modes: ["mono", "bi"] },
   sadida: { cx: 2, melee: 1, punch: 2, pace: 1, role: "front", modes: ["inv", "tank"] },
-  sacrieur: { cx: 2, melee: 5, punch: 5, pace: 4, role: "front", modes: ["tank", "mono"] },
+  sacrieur: { cx: 2, melee: 5, punch: 4, pace: 3, role: "front", modes: ["tank", "mono"] },
   pandawa: { cx: 2, melee: 3, punch: 2, pace: 4, role: "front", modes: ["pou", "tank"] },
   roublard: { cx: 3, melee: 2, punch: 4, pace: 3, role: "dps", modes: ["pou", "bi"] },
   zobal: { cx: 1, melee: 4, punch: 3, pace: 3, role: "front", modes: ["bi", "multi"] },
@@ -168,12 +169,12 @@ export const QUESTIONS: Question[] = [
   { id: "pace", answers: [{ w: { pace: 4 } }, { w: { pace: 2 } }, { w: { pace: 1 } }, {}] },
   { id: "complexity", answers: [{ level: 1, w: { diff: 3 } }, { level: 2, w: { diff: 2 } }, { level: 3, w: { diff: 1 } }, { level: 3 }] },
   { id: "budget", answers: [{ oneElement: true }, { oneElement: true }, {}, {}] },
-  { id: "hurt", answers: [{ mode: { ret: 3 } }, { mode: { pou: 3 } }, { mode: { inv: 3 } }, { mode: { tank: 3 } }] },
-  { id: "elements", answers: [{ mode: { mono: 3 } }, { mode: { bi: 3 } }, { mode: { multi: 3 } }, { mode: { support: 2 } }] },
+  { id: "hurt", answers: [{ mode: { ret: 3 }, w: { style: 3 } }, { mode: { pou: 3 }, w: { style: 3 } }, { mode: { inv: 3 }, w: { style: 3 } }, { mode: { tank: 3 }, w: { style: 3 } }] },
+  { id: "elements", answers: [{ mode: { mono: 3 }, w: { style: 2 } }, { mode: { bi: 3 }, w: { style: 2 } }, { mode: { multi: 3 }, w: { style: 2 } }, { mode: { support: 3 }, w: { style: 2 } }] },
   { id: "risk", answers: [{ w: { punch: 2, pace: 1 } }, { w: { solo: 1 } }, { w: { diff: 1 } }, {}] },
   { id: "farm", answers: [{ w: { solo: 3 } }, { w: { solo: 2 } }, { w: { solo: 1 } }, {}] },
   { id: "dungeons", answers: [{ w: { solo: 2, melee: 1 } }, { w: { solo: 2 } }, { w: { solo: 1, multi: 1 } }, {}] },
-  { id: "defense", answers: [{ mode: { tank: 2 } }, { mode: { inv: 2 } }, { w: { punch: 2 } }, { w: { pace: 2 } }] },
+  { id: "defense", answers: [{ mode: { tank: 2 }, w: { style: 1 } }, { mode: { inv: 2 }, w: { style: 1 } }, { w: { punch: 2 } }, { w: { pace: 2 } }] },
   { id: "time", answers: [{ level: 1, w: { diff: 2 } }, { w: { diff: 1 } }, { level: 3 }, { level: 3, w: { koli: 1 } }] },
   { id: "partner", answers: [{ partner: "none" }, { partner: "heal", w: { duo: 3 } }, { partner: "tank", w: { duo: 3 } }, { partner: "dps", w: { duo: 3 } }] },
   { id: "regret", answers: [{ w: { solo: 3 } }, { w: { punch: 3 } }, { w: { diff: 3 } }, { w: { duo: 2, koli: 1 } }] },
@@ -183,7 +184,7 @@ export const QUESTIONS: Question[] = [
 export type Answers = Record<string, number>;
 export type Profile = { weights: Weights; level: number; pref: -1 | 0 | 1; partner: Partner; accounts: 1 | 2 | 4; oneElement: boolean; mode: Record<Mode, number> };
 
-const ZERO_WEIGHTS = (): Weights => ({ koli: 0, solo: 0, multi: 0, diff: 0, melee: 0, punch: 0, pace: 0, duo: 0 });
+const ZERO_WEIGHTS = (): Weights => ({ koli: 0, solo: 0, multi: 0, diff: 0, melee: 0, punch: 0, pace: 0, style: 0, duo: 0 });
 
 /** What the answers say about the player. A player who answered nothing still gets a sensible default. */
 export function profileOf(a: Answers): Profile {
@@ -199,6 +200,8 @@ export function profileOf(a: Answers): Profile {
     if (e.accounts) p.accounts = e.accounts;
     if (e.oneElement) p.oneElement = true;
   }
+  // What the player says about themselves counts more than the published opinions, which all agree on the same few classes.
+  for (const d of DIMS) p.weights[d] *= OPINION.includes(d) ? 0.6 : 2.2;
   // A player alone with several accounts leans on the multi-account opinions, the duo only counts with a partner.
   if (p.partner === "none") p.weights.duo = 0;
   return p;
@@ -228,6 +231,15 @@ export type Scored = {
   mode: Mode;
 };
 
+/** How well the ways to play a class (the first counts fully, the second 60 %) match what the player likes, 1 to 5; null when no answer says. */
+function styleFit(c: ClassId, p: Pick<Profile, "mode">): number | null {
+  const total = MODES.reduce((s, m) => s + p.mode[m], 0);
+  if (!total) return null;
+  const [a, b] = ESTIMATES[c].modes;
+  const share = (p.mode[a] + 0.6 * (b ? p.mode[b] : 0)) / total;
+  return Math.min(5, 1 + 6 * share);
+}
+
 const dimScore = (c: ClassId, d: Dim, p: Profile): number | null => {
   const e = ESTIMATES[c];
   switch (d) {
@@ -238,6 +250,7 @@ const dimScore = (c: ClassId, d: Dim, p: Profile): number | null => {
     case "melee": return p.pref < 0 ? 6 - e.melee : e.melee;
     case "punch": return e.punch;
     case "pace": return e.pace;
+    case "style": return styleFit(c, p);
     case "duo": return p.partner === "none" ? null : DUO[p.partner][e.role];
   }
 };
@@ -256,25 +269,32 @@ export function matchClasses(weights: Weights, p: Omit<Profile, "weights">): { r
   const prof = { ...p, weights };
   const ranked: Scored[] = [];
   const unrated: ClassId[] = [];
-  for (const c of CLASSES) {
-    if (isUnrated(c)) { unrated.push(c); continue; }
-    const detail = Object.fromEntries(DIMS.map((d) => [d, dimScore(c, d, prof)])) as Record<Dim, number | null>;
-    // Only the criteria the player cares about and that rate the class count.
+  const rated = CLASSES.filter((c) => !isUnrated(c));
+  unrated.push(...CLASSES.filter(isUnrated));
+  const raw = new Map(rated.map((c) => [c, Object.fromEntries(DIMS.map((d) => [d, dimScore(c, d, prof)])) as Record<Dim, number | null>]));
+  // Each criterion is compared between classes (distance from the average, in spreads) so that a criterion on which all classes are
+  // alike does not decide, and one that tells them apart does; the result is brought back to 0-5 for reading.
+  const norm = (d: Dim, v: number) => {
+    const vals = rated.map((c) => raw.get(c)![d]).filter((x): x is number => x !== null);
+    const mean = vals.reduce((a, b) => a + b, 0) / vals.length;
+    const sd = Math.sqrt(vals.reduce((a, b) => a + (b - mean) ** 2, 0) / vals.length) || 1;
+    return 3 + Math.max(-2, Math.min(2, (v - mean) / sd));
+  };
+  for (const c of rated) {
+    const detail = raw.get(c)!;
     let sum = 0;
     let wsum = 0;
     const gain: [Dim, number][] = [];
     for (const d of DIMS) {
       const v = detail[d];
       if (v === null || weights[d] <= 0) continue;
-      sum += weights[d] * v;
+      const n = norm(d, v);
+      sum += weights[d] * n;
       wsum += weights[d];
-      gain.push([d, weights[d] * (v - 3)]);
+      gain.push([d, weights[d] * (n - 3)]);
     }
     const score = wsum ? sum / wsum : 0;
-    const koli = opinion(c, "koli");
-    const solo = opinion(c, "solo");
-    const multi = opinion(c, "multi");
-    const n = (koli?.n ?? 0) + (solo?.n ?? 0) + (multi?.n ?? 0);
+    const n = (["koli", "solo", "multi"] as const).reduce((acc, k) => acc + (opinion(c, k)?.n ?? 0), 0);
     ranked.push({
       cls: c, score: Math.round(score * 100) / 100, detail, opinions: { n, of: OPINION_SOURCES.length },
       why: gain.filter(([, g]) => g > 0).sort((x, y) => y[1] - x[1]).slice(0, 3).map(([d]) => d), mode: bestMode(c, p),
