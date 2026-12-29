@@ -2967,27 +2967,23 @@
     "link": "Confidentialité",
     "account": {
       "title": "Si tu crées un compte",
-      "body": "<p>On garde <strong>ton identifiant de connexion</strong> : ton numéro et ton pseudo Steam ou Discord (jamais ton mot de passe de ces services, et pas ton e-mail Discord), ou ton <strong>adresse e-mail</strong> et un <strong>pseudo</strong> si tu te connectes par lien e-mail ou avec un mot de passe. Un mot de passe n'est jamais gardé en clair : on ne conserve qu'une empreinte chiffrée.</p><p>On garde aussi ce que tu ajoutes toi-même : tes comptes de jeu liés (Steam, Battle.net, Riot…), tes comptes favoris, tes badges, tes pronostics et ton solde de 1Coins (une monnaie fictive), tes builds et tes drafts. Ton pseudo peut apparaître dans les classements.</p>"
+      "body": "<p>On garde <strong>ton identifiant de connexion</strong> : ton numéro et ton pseudo Steam ou Discord (jamais ton mot de passe, et pas ton e-mail Discord), ou ton <strong>adresse e-mail</strong> si tu te connectes par lien e-mail, pour t'envoyer ce lien.</p><p>On garde aussi ce que tu ajoutes toi-même : tes comptes de jeu, tes comptes favoris et les badges que tu gagnes.</p>"
     },
     "noAccount": {
       "title": "Sans compte",
-      "body": "<p>Rien n'est enregistré à ton sujet dans notre base. Ton navigateur garde seulement tes réglages (langue, mode jour ou nuit) et quelques préférences d'outils, comme tes erreurs au quiz. Pour freiner les abus, l'adresse IP des demandes sensibles (connexion, vote) est comptée un jour au plus, puis effacée.</p>"
+      "body": "<p>Rien n'est enregistré à ton sujet. Ton navigateur garde seulement tes réglages : langue et mode jour ou nuit.</p>"
     },
     "where": {
       "title": "Où sont tes données",
-      "body": "<p>Le site tourne sur un serveur loué à OVHcloud (Strasbourg, France), derrière Cloudflare, qui relaie et protège le trafic et voit donc les adresses IP des visiteurs, comme pour tout site qui l'utilise. La base de données est chez Neon (Francfort, Allemagne) et les e-mails de connexion partent par Resend. Les vidéos YouTube ne se chargent qu'au clic, sans cookie (youtube-nocookie.com). Personne d'autre n'a accès à tes données. On ne vend rien, on n'affiche pas de pub et on ne fait aucun suivi publicitaire.</p>"
+      "body": "<p>Le site est hébergé par Vercel, la base de données par Neon, et les e-mails de connexion partent par Resend. Personne d'autre n'y a accès. On ne vend rien, on n'affiche pas de pub et on ne fait aucun suivi publicitaire.</p>"
     },
     "gameData": {
       "title": "Données de jeu",
-      "body": "<p>Les parties, classements et résultats e-sport affichés viennent de sources publiques (aoe4world, Riot Games, Blizzard, Liquipedia, aoe4guides, Raider.io, Warcraft Logs, Limitless…). Ce sont des données que les joueurs ont déjà rendues publiques dans ces jeux.</p>"
+      "body": "<p>Les parties, classements et résultats e-sport affichés viennent de sources publiques (aoe4world, Riot Games, Liquipedia, aoe4guides). Ce sont des données que les joueurs ont déjà rendues publiques dans ces jeux.</p>"
     },
     "cookies": {
       "title": "Cookies",
-      "body": "<p>Un cookie garde ta session quand tu es connecté, un autre retient ta langue. Il n'y a aucun cookie publicitaire. Pour savoir combien de personnes visitent le site, on utilise Cloudflare Web Analytics : une mesure agrégée, sans cookie et sans profil individuel.</p>"
-    },
-    "publisher": {
-      "title": "Éditeur du site",
-      "body": "<p>1DIFF est édité à titre non professionnel par <strong>Papitiéry</strong> (pseudo). Contact : <mail>{email}</mail>. Hébergeur : OVHcloud (France).</p>"
+      "body": "<p>Un cookie garde ta session quand tu es connecté, un autre retient ta langue. Il n'y a aucun cookie publicitaire ni de mesure d'audience.</p>"
     },
     "rights": {
       "title": "Tes droits",
