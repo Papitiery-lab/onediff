@@ -1,7 +1,7 @@
 import { STATE_KINDS, type BuffStat, type Glyph, type LanceRule, type State } from "../spell-damage";
 import { bonusOf, boosted, per, total, type Active } from "./bonus";
 import type { Attacker, Element, PerElement, Target } from "./damage";
-import { ARMOUR, ELEMENT, RES_OF, STARRY, UNCOVERED } from "./feca";
+import { ARMOUR, ELEMENT, FECA, RES_OF, STARRY, UNCOVERED } from "./feca";
 import { inZone, key, same, type Cell, type Field } from "./grid";
 import { BANNER_LESS, ETENDARD, GUARD, GUARD_LESS, LANCE } from "./lance";
 import type { Hold, Laid, Moved, Places, Sprung, Who } from "./moves";
@@ -106,7 +106,7 @@ export function unitsOf(d: Duel): Unit[] {
     const side = sideOf(seat);
     const of = (id: number, own: Pick<Sheet, "atk" | "ap" | "mp" | "range" | "crit" | "aid">, x: Alive, mate: Mate | null): Unit => {
       const worn = [...bonusOf(d.active, id), ...auraOf(d, { id, side, hero: !mate, at: x.at }), ...guardOf(d, { id, side, hero: !mate, at: x.at })];
-      const bonus = [...worn, ...(d.grounds.length ? armoursOf(d, { id, side, at: x.at }, !mate && t.hero.cls === "1", worn) : [])];
+      const bonus = [...worn, ...(d.grounds.length ? armoursOf(d, { id, side, at: x.at }, !mate && t.hero.cls === FECA, worn) : [])];
       const sum = (k: BuffStat) => total(bonus, k);
       const r = t.hero.sheet.res;
       const atk = boosted(own.atk, bonus);

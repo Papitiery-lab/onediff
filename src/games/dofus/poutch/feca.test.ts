@@ -9,8 +9,9 @@ const five = (n: number) => ({ neutral: n, earth: n, fire: n, water: n, air: n }
 /** No characteristic nor bonus: a spell deals its base damage. */
 const atk: Attacker = { chars: five(0), power: 0, damage: 0, elementDamage: five(0), critDamage: 0, spellPct: 0, weaponPct: 0, meleePct: 0, rangedPct: 0, level: 200 };
 const sheet: Sheet = { ap: 40, mp: 6, range: 10, crit: 0, summons: 3, life: 3000, init: 100, atk, res: { pct: five(0), flat: five(0), push: 0, crit: 0, melee: 0, ranged: 0 }, aid: NO_AID };
-const hero = (cls: number): Hero => ({ cls: String(cls), sheet, spells: spellsOf(cls) });
 const [FECA, IOP, CRA] = [1, 8, 9];
+/** The class goes by the name the site gives it, as in a real fight. */
+const hero = (cls: number): Hero => ({ cls: { [FECA]: "feca", [IOP]: "iop", [CRA]: "cra" }[cls]!, sheet, spells: spellsOf(cls) });
 const A = at(2, 10);
 const by = (dx: number, dy = 0): Cell => ({ x: A.x + dx, y: A.y + dy });
 /** Seats: a Féca, a foe, an Iop of the same side, a second foe. */
