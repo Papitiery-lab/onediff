@@ -29,7 +29,7 @@ export type BuffStat = "ap" | "mp" | "dmg" | "range" | "power" | "str" | "agi" |
   | State | Mark | "armor" | "erosion" | "healTaken" | "vit" | "finalHeal" | "critRes" | "pushRes" | "heal"
   | "flee" | "lock" | "apDodge" | "mpDodge" | "apLoss" | "mpLoss" | "res" | "resEarth" | "resFire" | "resWater" | "resAir" | "meleeRes" | "rangedRes" | "shield" | "regen" | "poison" | Script;
 /** Of the spells played line by line (poutch/script.ts). mark, unmark: a state of the game, on or silenced. hook: waits for something to happen. tune: changes a spell. loose: holds nobody back. mute: casts nothing. */
-export type Script = "mark" | "unmark" | "hook" | "tune" | "loose" | "mute" | "weaponDmg";
+export type Script = "mark" | "unmark" | "hook" | "tune" | "loose" | "mute" | "weaponDmg" | "combo";
 export type Zone = { shape: number; p1: number; p2: number };
 /** A bonus for `duration` turns (-1 = whole fight), starting `delay` turns later. */
 export type Buff = {

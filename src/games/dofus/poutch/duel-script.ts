@@ -1,13 +1,14 @@
 import type { BuffStat } from "../spell-damage";
 import { total, type Active } from "./bonus";
 import { elementOf, hit, pushHit, type Element } from "./damage";
+import { BOMBS, chained, firesOf, POWDER } from "./duel-bombs";
 import { draw, drained, filled, healIn, oddsOf, suffer, type Roll, type Told } from "./duel-effects";
 import { alter, coverOf, crowd, heroId, holdOf, placed, sameUnits, seenFrom, sideOf, unitOf, unitsOf, worth, type Duel, type Ground, type Held, type Hero, type Hurt, type Mate, type Note, type Seat, type Side, type Unit } from "./duel-state";
 import { dist, inside as onField, key, same, sees, type Cell } from "./grid";
 import { covers, shoveMe, stepTo } from "./moves";
 import { breedOf, EL, EVERYWHERE, firstsOf, flagsOf, FLESH, HEALS, inLine, isSilent, knows, LAUNCHES, LAYS, ON_CELL, POINT, rankOf, SCRIPTED, SOFT, startOf, STATS, STEALS, TAKEN, THEFT, TUNES, type Hook, type Line, type Mask, type Need, type Rank } from "./script";
 import type { SimSpell } from "./spells";
-import { creatureOf, slotsUsed } from "./summons";
+import { creatureOf, ILLUSION, MAX_BOMBS, slotsUsed } from "./summons";
 
 /**
  * Plays a spell as the game data write it, line by line (script.ts). Who a line is for is settled when its spell goes off: all the lines of one spell see the board and the
@@ -52,9 +53,10 @@ export const meets = (d: Duel, id: number, need: Need | null) => { if (!need) re
 export const missing = (d: Duel, u: Unit, s: SimSpell) => !!s.script && !meets(d, u.id, rankOf(s.id)?.needs ?? null);
 /** Whoever carries casts nothing but the spells made for it. */
 export const bearing = (a: Held, s: SimSpell) => a.mark === CARRIER && !!rankOf(s.id)?.needs?.some((all) => all.some((x) => x.state === CARRIER && x.on));
+const bombsOf = (d: Duel, seat: Seat) => d.players[seat].mates.filter((m) => m.hp > 0 && BOMBS[m.creature.id]);
 const CREATES = new Set([181, 180, 1008, 1011, 400]);
 /** Why a spell that puts something on a cell cannot do it there, or null. */
-export function crowdedOut(d: Duel, u: Unit, s: SimSpell, aim: Cell, room: number): "occupied" | "summons" | null {
+export function crowdedOut(d: Duel, u: Unit, s: SimSpell, aim: Cell, room: number): "occupied" | "summons" | "bombs" | null {
   const all = bodiesOf(d);
   const me = all.find((b) => b.id === u.id);
   const rank = rankOf(s.id);
@@ -64,6 +66,8 @@ export function crowdedOut(d: Duel, u: Unit, s: SimSpell, aim: Cell, room: numbe
   const news = lines.filter((l) => CREATES.has(l.a));
   if (!news.length) return s.freeCell && all.some((b) => same(b.at, aim)) ? "occupied" : null;
   const there = all.find((b) => same(b.at, aim));
+  // A bomb is laid on a free cell, or thrown on somebody.
+  if (news.every((l) => l.a === 1008 && BOMBS[l.dice])) return there ? null : bombsOf(d, me.seat).length >= MAX_BOMBS ? "bombs" : null;
   // On somebody, the rest of the spell may still have work to do.
   if (there) return !s.freeCell && lines.some((l) => !ON_CELL.has(l.a) && fits(l.who, there, me, S, { source: null, shields: shieldsIn(d) }, true) && !(l.who.kinds === "C")) ? null : "occupied";
   const slots = news.filter((l) => l.a === 181).map((l) => creatureOf(l.dice, l.side)?.slot ?? 0);
@@ -199,6 +203,9 @@ class Run {
   private swapped = new Set<number>();
   private fresh = new Set<number>();
   private running = new Set<Hook>();
+  private blown = new Set<number>();
+  /** Combo of the bombs that go off, in %, by bomb. */
+  private combo = new Map<number, number>();
   constructor(public d: Duel, private roll: Roll, private source: Note["by"] = "spell", /** Chance of a critical hit, when nothing is drawn. */ private chance = 0, /** Its hits are the ones of the cast; else they are told one by one. */ private main = false) {}
 
   told(): Told { return { duel: this.d, notes: this.notes }; }
@@ -220,7 +227,7 @@ class Run {
   }
   private seatOf(id: number): Seat { return id <= 0 ? -id : Math.max(0, this.d.players.findIndex((t) => t.mates.some((m) => m.n === id))); }
   private held(L: Launch, l: Line, who: number, stat: BuffStat, value: number, more: Partial<Held> = {}): Held {
-    return { who, seat: this.seatOf(L.by), stat, value, turns: l.turns < 0 ? -1 : Math.max(1, l.turns), wait: l.wait, spell: L.rank.spell, n: l.n, ...(L.root !== L.rank.spell ? { root: L.root } : {}), ...(l.firm ? { firm: true as const } : {}), ...more };
+    return { who, seat: this.seatOf(L.by), stat, value, turns: l.turns < 0 ? -1 : Math.max(1, l.turns), wait: l.wait, spell: L.rank.spell, n: l.n, ...(L.root !== L.rank.spell ? { root: L.root } : {}), ...(l.firm ? { firm: true as const } : {}), ...(L.by > 0 && l.turns < 0 ? { from: L.by } : {}), ...more };
   }
   private note(x: { id: number; at: Cell }, kind: Note["kind"], n: number, spell: number, more: Partial<Note> = {}) { if (n) this.notes.push({ id: x.id, at: x.at, kind, n, spell, by: this.source, ...more }); }
 
@@ -351,8 +358,41 @@ class Run {
     this.d = { ...d, players: placed(d, u, end) };
     this.hold(d);
     if (same(was, end.me)) return;
+    if (!names.includes("TP") && (was.x === end.me.x || was.y === end.me.y)) this.cross(u.id, was, end.me);
     this.fire(u.id, names, this.cause(L));
     for (const s of end.sprung) this.spring(s.trap.n, L.by);
+  }
+  /** On its way, someone goes through the walls between bombs. */
+  cross(id: number, a: Cell, b: Cell) {
+    const [dx, dy] = [Math.sign(b.x - a.x), Math.sign(b.y - a.y)];
+    this.scorch(id, Array.from({ length: dist(a, b) / Math.max(1, Math.abs(dx) + Math.abs(dy)) }, (_, k) => ({ x: a.x + dx * (k + 1), y: a.y + dy * (k + 1) })));
+  }
+  /** The walls on these cells burn it, each kind once a turn. */
+  scorch(id: number, cells: Cell[]) {
+    for (const f of firesOf(this.d)) {
+      const c = f.cells.find((o) => cells.some((x) => same(x, o)));
+      const k = `${id}.${f.seat}.${f.kind}`;
+      if (!c || this.d.seared?.includes(k) || !unitOf(this.d, id)) continue;
+      this.d = { ...this.d, seared: [...(this.d.seared ?? []), k] };
+      const was = [this.source, this.main] as const;
+      [this.source, this.main] = ["glyph", false];
+      this.launch(BOMBS[f.kind].wall, f.rank, heroId(f.seat), this.unit(id)!.at, { depth: 1, cause: { source: id, n: 0 }, only: id, from: c });
+      [this.source, this.main] = was;
+    }
+  }
+  /** Bombs go off, with all those they set off: each one strikes with the combo of all. */
+  explode(L: Launch, first: number[]) {
+    const seats = new Set(first.map((id) => this.seatOf(id)));
+    for (const seat of seats) {
+      // One with Poudre goes off as it falls: it has no life left by then.
+      const mine = this.d.players[seat].mates.filter((m) => BOMBS[m.creature.id] && (m.hp > 0 || first.includes(m.n)) && !this.blown.has(m.n));
+      const all = chained(mine, mine.filter((m) => first.includes(m.n)));
+      const ids = all.map((m) => m.n);
+      const combo = this.d.active.reduce((n, a) => n + (a.stat === "combo" && ids.includes(a.who) ? a.value : 0), 0);
+      ids.forEach((id) => { this.blown.add(id); this.combo.set(id, combo); });
+      this.drop(L, ids, (a) => a.spell === POWDER);
+      for (const m of all) this.launch(BOMBS[m.creature.id].blast, m.creature.rank, m.n, m.at, { crit: L.crit, depth: L.depth + 1, cause: { source: m.n, n: 0 }, root: L.root, odds: L.odds });
+    }
   }
   /** A trap goes off. */
   spring(n: number, by: number) {
@@ -434,7 +474,7 @@ class Run {
     if (!this.free(at)) return null;
     const t = this.d.players[seat];
     const room = t.hero.sheet.summons + total(this.d.active.filter((a) => a.who === heroId(seat)), "summons") - slotsUsed(t.mates);
-    if (!o.free && c.slot > room) return null;
+    if ((!o.free && c.slot > room) || (BOMBS[id] && bombsOf(this.d, seat).length >= MAX_BOMBS)) return null;
     const n = this.d.last + 1;
     const mate = { n, at, before: null, creature: c, spell: L.root, born: this.d.turn, bonus: this.d.active.filter((a) => a.who === heroId(seat)) as Active[], spent: { ap: 0, mp: 0 }, leaves: null, then: null, under: null, casts: [] };
     const life = Math.max(1, worth(t, mate).life);
@@ -510,7 +550,7 @@ class Run {
         const x = live(b);
         if (!x) continue;
         const melee = dist(by.at, x.at) <= 1;
-        const kept = (1 - (melee ? x.guard.melee : x.guard.ranged) / 100) * (l.fade ? 1 - (l.fade[0] * Math.min(l.fade[1], dist(L.aim, b.at))) / 100 : 1) * (l.a === 1016 ? Math.min(1, by.mp / Math.max(1, by.full.mp)) : 1);
+        const kept = (1 + (this.combo.get(L.by) ?? 0) / 100) * (1 - (melee ? x.guard.melee : x.guard.ranged) / 100) * (l.fade ? 1 - (l.fade[0] * Math.min(l.fade[1], dist(L.aim, b.at))) / 100 : 1) * (l.a === 1016 ? Math.min(1, by.mp / Math.max(1, by.full.mp)) : 1);
         const deal = (r: Line, crit: boolean) => {
           const [lo, hi] = [r.dice, Math.max(r.dice, r.side)].map((n) => Math.max(0, Math.floor(hit(n + base, el, by.atk, x.res, { melee, crit }) * kept) - (crit ? x.critRes : 0)));
           return this.roll || fate ? Math.min(hi, lo + Math.floor(luck * (hi - lo + 1))) : (lo + hi) / 2;
@@ -539,7 +579,7 @@ class Run {
       if (!by) return;
       const el = elementOf(HEALS[l.a], by.atk.chars);
       const more = this.d.active.reduce((n, a) => n + (a.stat === "tune" && a.who === by.id && a.of === spell && a.wait === 0 && a.tune!.a === 2935 ? a.tune!.n : 0), 0);
-      const n = Math.floor((value() + more) * (1 + (by.atk.chars[el] + by.atk.power) / 100) + by.aid.heal);
+      const n = Math.floor((value() + more) * (1 + by.atk.chars[el] / 100) + by.aid.heal);
       for (const x of to) this.heal(L, x.id, n * L.odds);
       return;
     }
@@ -651,6 +691,19 @@ class Run {
       case 1100: for (const b of to) { const x = live(b); if (x?.before) goal.push([b.id, x.before]); } travel(); return;
       case 1099: for (const b of to) { const c = this.d.began?.[b.id]; if (c) this.port(L, b.id, c); } return;
       case 1101: for (const b of to) { const x = live(b); if (x && by) this.exchange(L, by, x, true); } return;
+      case 1009: this.explode(L, to.map((x) => x.id)); return;
+      case 1027: this.d = { ...this.d, active: this.d.active.filter((a) => a.stat !== "combo" || !to.some((x) => x.id === a.who)) }; buff("combo", () => l.dice); return;
+      case 1097: {
+        if (!by || !this.free(L.aim)) return;
+        const [dx, dy] = [L.aim.x - by.at.x, L.aim.y - by.at.y];
+        const spots = [{ x: by.at.x - dx, y: by.at.y - dy }, { x: by.at.x - dy, y: by.at.y + dx }, { x: by.at.x + dy, y: by.at.y - dx }].filter((c) => this.free(c));
+        if (!this.port(L, L.by, L.aim)) return;
+        const seat = this.seatOf(L.by);
+        const ghosts = spots.slice(0, l.dice).map((at, i): Mate => ({ n: this.d.last + 1 + i, at, before: null, creature: ILLUSION, spell: L.root, born: this.d.turn, bonus: [], spent: { ap: 0, mp: 0 }, leaves: this.d.turn + 1, then: null, under: null, hp: 1, max: 1, casts: [] }));
+        this.d = { ...this.d, last: this.d.last + ghosts.length, players: this.d.players.map((t, i) => (i === seat ? { ...t, mates: [...t.mates, ...ghosts] } : t)) };
+        this.born.push(...ghosts.map((g) => g.n));
+        return;
+      }
       case 781: case 782: lay(to.map((x) => this.held(L, l, x.id, "tune", 1, { tune: { a: l.a, n: 1 } })), true); return;
       case 1026: {
         const laid = new Set(rankOf(l.value)?.lines.filter((x) => LAYS.has(x.a)).map((x) => x.dice));
@@ -668,7 +721,9 @@ class Run {
       case 2027: return;
       case 141: for (const b of to) this.kill(L, b.id); return;
       case 181: this.invoke(L, l.dice, l.side, L.aim); return;
-      case 1008: case 1011: this.invoke(L, l.dice, l.side, L.aim, { free: l.a === 1011 }); return;
+      case 1008: if (BOMBS[l.dice] && bodiesOf(this.d).some((b) => b.hp > 0 && same(b.at, L.aim))) { this.launch(BOMBS[l.dice].thrown, l.side, L.by, L.aim, { crit: L.crit, depth: L.depth + 1, root: L.root }); return; }
+      // falls through
+      case 1011: this.invoke(L, l.dice, l.side, L.aim, { free: l.a === 1011 }); return;
       case 180: this.invoke(L, 0, 1, L.aim, { free: true }); return;
       case 405: case 2796: {
         for (const b of to) {
@@ -780,6 +835,8 @@ const scripted = (d: Duel) => d.active.some((a) => a.stat === "hook") || d.groun
 export function openedIn(d: Duel, roll: Roll): Duel {
   const r = new Run(d, roll, "turn");
   d.players.forEach((t, seat) => { if (SCRIPTED.has(breedOf(t.hero.cls))) for (const id of firstsOf(t.hero.cls, t.hero.spells)) r.launch(id, undefined, heroId(seat), t.at, { depth: 1 }); });
+  // The first turn starts too.
+  r.fire(heroId(d.playing), ["TB"], { source: heroId(d.playing), n: 0 });
   return r.d;
 }
 /** Those who carry and those who are carried, after a move that was not theirs to follow. */
@@ -801,6 +858,21 @@ export const struckIn = (d: Duel, blows: { id: number; n: number; soak: number; 
   if (!d.active.some((a) => a.stat === "hook")) return { duel: d, notes: [] };
   return firedIn(d, blows.flatMap((b) => { const x = unitOf(d, b.id); if (!x) return []; const names = namesOf(d, x, b); return [{ id: b.id, source: b.by, n: b.n, names: [...(b.n > b.soak ? [...names, "DV"] : []), ...(b.soak > 0 ? names.map((k) => `X${k}`) : []), ...(x.hp <= 0 ? ["X"] : [])] }]; }), roll, "spell");
 };
+/** The walls between bombs: whoever goes through one, or finds itself in one it was not in. `path`: the cells someone walked. */
+export function searedIn(before: Duel, d: Duel, roll: Roll, path?: { who: number; cells: Cell[] }): Told {
+  const now = d.over === null ? firesOf(d) : [];
+  if (!now.length) return { duel: d, notes: [] };
+  const old = firesOf(before);
+  const r = new Run(d, roll, "glyph");
+  if (path) r.scorch(path.who, path.cells);
+  for (const x of unitsOf(d)) {
+    const was = unitOf(before, x.id);
+    const news = now.filter((f) => f.cells.some((c) => same(c, x.at)) && !(was && old.some((o) => o.seat === f.seat && o.kind === f.kind && o.cells.some((c) => same(c, was.at)))));
+    if (news.length) r.scorch(x.id, [x.at]);
+  }
+  for (const x of bodiesOf(r.d)) r.falls(x.id, x.id);
+  return r.told();
+}
 /** Traps of the data met on a walk. */
 export function sprungIn(d: Duel, list: number[], by: number, roll: Roll): Told {
   const r = new Run(d, roll, "trap");
@@ -809,10 +881,12 @@ export function sprungIn(d: Duel, list: number[], by: number, roll: Roll): Told 
 }
 /** The start or the end of the turn of a player: waiting lines, then the glyphs under the feet of its side. */
 export function turnedIn(d: Duel, seat: Seat, when: "start" | "end", roll: Roll): Told {
-  if (!scripted(d)) return { duel: d, notes: [] };
+  const fires = when === "start" && firesOf(d).length > 0;
+  if (!scripted(d) && !fires) return { duel: d, notes: [] };
   const r = new Run(d, roll, "turn");
   for (const x of unitsOf(d).filter((u) => u.seat === seat)) {
     r.fire(x.id, [when === "start" ? "TB" : "TE"], { source: x.id, n: 0 });
+    if (fires) r.scorch(x.id, [unitOf(r.d, x.id)?.at ?? x.at]);
     for (const g of r.d.grounds) if (g.script && g.when === when) { const u = unitOf(r.d, x.id); if (u && u.hp > 0 && covers({ at: g.at, kind: { zone: g.zone, effects: [], other: false } }, u.at)) r.launch(g.script[0], g.script[1], heroId(g.seat), u.at, { depth: 1, cause: { source: x.id, n: 0 }, root: g.spell, only: u.id }); }
   }
   for (const x of bodiesOf(r.d)) r.falls(x.id, x.id);

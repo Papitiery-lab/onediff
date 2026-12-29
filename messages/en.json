@@ -8527,6 +8527,7 @@
     "koliPace": "+{n} MP for your Swords",
     "poutchBuff_finalHeal": "final heals",
     "poutchBuff_mark": "Game state",
+    "poutchBuff_combo": "Combo damage",
     "poutchBuff_hook": "Waiting",
     "poutchBuff_tune": "Spell changed",
     "poutchBuff_unmark": "State silenced",

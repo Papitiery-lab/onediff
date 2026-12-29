@@ -29,7 +29,7 @@ type Alive = { at: Cell; before: Cell | null; hp: number; max: number; spent: { 
 export type Mate = Ally & Alive;
 export type Team = Alive & { hero: Hero; mates: Mate[] };
 /** A bonus, and the player whose turns it lasts: the one who cast it. */
-export type Held = Active & { seat: Seat };
+export type Held = Active & { seat: Seat; /** The summon that gave it for the whole fight: it ends with that one. */ from?: number };
 /** A trap, or a glyph on the ground. `n`: in the order they were laid, both kinds together. */
 export type LaidBy = Laid & { seat: Seat };
 /** `edge`: whoever crosses its edge is pulled back and struck, once (Holmgang); `done`: those it has caught. Of the Féca: `lit`: the turn it was last set off by hand; `cover`: who takes the blows for the friends inside; `swap`: a friend who comes there swaps places with the caster; `fence`: a Barrière, around a foe or a friend; `of`: it goes away with this one. */
@@ -48,6 +48,8 @@ export type Duel = {
   later?: { seat: Seat; at: Cell; spell: number }[];
   /** Where everybody stood when the turn began. */
   began?: Record<number, Cell>;
+  /** Who the walls between bombs already burnt this turn. */
+  seared?: string[];
 };
 /** Anyone on the board, as it is now, bonuses included. Heroes are 0, -1, -2 and so on by seat, summons count from 1. */
 export type Unit = { /** Who carries it. */ on: number | null; /** Level of Souffrance, 0 for whoever is no Sacrieur nor one of its Swords. */ pain: number; /** Life that no heal gives back any more. */ eroded: number; id: number; side: Side; /** Its own, or that of its summoner. */ seat: Seat; hero: boolean; at: Cell; before: Cell | null; hp: number; max: number; /** Life points its shields still take. */ shield: number; ap: number; mp: number; /** AP and MP of a full turn, before any loss. */ full: { ap: number; mp: number }; range: number; crit: number; atk: Attacker; res: Target; /** % less damage from beside, and from afar. */ guard: { melee: number; ranged: number }; aid: Aid; /** Its states. */ is: Readonly<Record<State, boolean>>; /** Where the other side believes it is. */ last: Cell; /** Heals it gets, in % more or less. */ healed: number; /** Flat resistance to critical hits. */ critRes: number; spells: SimSpell[]; casts: Done[]; mate: Mate | null };

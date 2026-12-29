@@ -53,16 +53,20 @@ const kept = (e) => !e.forClientOnly && (!IDLE.has(idOf(e)) || e.random > 0);
 
 /** "Sorts initiaux": what each class casts on itself when the fight begins, by its type in the data. */
 const FIRST = { 684: 6, 692: 3, 698: 10, 1333: 14, 1992: 9, 1993: 12, 1995: 4, 1998: 7, 1999: 5, 2000: 17, 2002: 15, 2003: 16, 2004: 13, 2598: 12, 4383: 21 };
+/** The passives of a class whose name in the data does not say so. */
+const PASSIVE = new Set([14377, 21982, 20488]);
 const creatures = read("creatures.json");
 const roots = [...read("spells.json").filter((s) => !BY_HAND.has(s.c)), ...read("common-spells.json")].map((s) => s.i);
 /** Class -> [spell, name]: the name of the spell one must know, or null when the whole class has it. */
 const firsts = {};
 {
   const names = new Map(read("spells.json").map((s) => [`${s.c} ${s.n.toLowerCase()}`, s.i]));
-  const own = (await rowsOf("spells", "typeId", Object.keys(FIRST))).filter((s) => s.adminName?.startsWith("Sort initial")).sort((a, b) => a.id - b.id);
+  const own = (await rowsOf("spells", "typeId", Object.keys(FIRST))).filter((s) => s.adminName?.startsWith("Sort initial") || PASSIVE.has(s.id)).sort((a, b) => a.id - b.id);
   for (const s of own) (firsts[FIRST[s.typeId]] ??= []).push([s.id, names.get(`${FIRST[s.typeId]} ${s.name.fr.toLowerCase()}`) ?? 0]);
   roots.push(...own.map((s) => s.id));
 }
+// The bombs of a Roublard: explosion, thrown on somebody, wall (duel-bombs.ts), at every rank a bomb can have.
+const BOMBS = [13455, 13456, 13458, 13467, 13459, 13461, 13462, 13463, 13465, 13504, 13503, 13501];
 const states = new Map();
 const missing = new Set();
 /** One line: [action, dice, side, value, who, shape, p1, p2, more]. */
@@ -82,7 +86,7 @@ function line(e) {
 const out = {};
 const done = new Set();
 /** `grade` null = the best one. */
-let queue = roots.map((i) => [i, null]);
+let queue = [...roots.map((i) => [i, null]), ...BOMBS.flatMap((i) => [[i, 1], [i, 2], [i, 3]])];
 /** Creature -> its ranks on the board; then what it casts on itself as it comes. */
 const spawned = new Map();
 const starts = {};

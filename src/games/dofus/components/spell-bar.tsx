@@ -142,7 +142,7 @@ export function WhoButton({ img, name, ap, mp, on, life, onPick }: { img?: strin
   );
 }
 
-const PERCENT = new Set<BuffStat>(["crit", "finalDmg", "finalHeal", "meleeDmg", "rangedDmg", "spellDmg", "taken", "res", "resEarth", "resFire", "resWater", "resAir", "meleeRes", "rangedRes", "erosion", "healTaken", "embrace"]);
+const PERCENT = new Set<BuffStat>(["crit", "combo", "finalDmg", "finalHeal", "meleeDmg", "rangedDmg", "spellDmg", "taken", "res", "resEarth", "resFire", "resWater", "resAir", "meleeRes", "rangedRes", "erosion", "healTaken", "embrace"]);
 const BURDENS = new Set<BuffStat>(["noa", "condemned", "storm", "massacre", "sentence", "grounded", "peaceful", "unhealable", "disarmed", "torment", "bond", "pillory", "vulture"]);
 /** Bonuses that have no line in the character sheet borrow the closest icon. */
 export const BONUS_ICON: Partial<Record<BuffStat, string>> = { base: "dmg", reach: "range", taken: "dmg", regen: "heal", free: "flee", res: "surv", armor: "surv", embrace: "erosion", parade: "meleeRes", noa: "pushDmg", condemned: "shield", storm: "resFire", friction: "range", massacre: "dmg", sentence: "resFire", stride: "mp", star: "surv", ataraxia: "surv", barricade: "mp", bastion: "power", barrier: "rangedRes", torment: "heal", infusion: "heal", maim: "vit", bond: "mp", thorns: "meleeRes", pillory: "fixed", shelter: "surv", penance: "free", libation: "heal", berserk: "power", ritual: "critRes", finalHeal: "heal", vulture: "heal", cortege: "ap", bestial: "summons", communion: "surv", leash: "mp", relay: "flee", guarded: "surv", rebirth: "resFire", mark: "initiative", loose: "lock", mute: "ap", weaponDmg: "dmg" };

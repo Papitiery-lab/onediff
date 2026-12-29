@@ -13,7 +13,7 @@ import { ANYWHERE, DEFIANCE, MUSTER, SINGULAR } from "./feca";
 import { bestial, herded, led, loosened, mourned, pledged, reborn, relayOf, unbound } from "./duel-osa";
 import { COPY, GOBS, isBeast, isCall, MARTINET, movedBy, ON_ITS_OWN, RELAY, WHIPPED } from "./osa";
 import { linesOn, lostIn, rubbed, rushed, sentenced, shared, stormed } from "./duel-marks";
-import { aurasIn, crowdedOut, bearing, dueIn, fateOf, firedIn, heldUp, missing, openedIn, ranIn, softly, struckIn, turnedIn } from "./duel-script";
+import { aurasIn, crowdedOut, bearing, dueIn, fateOf, firedIn, heldUp, missing, openedIn, ranIn, searedIn, softly, struckIn, turnedIn } from "./duel-script";
 import { rankOf } from "./script";
 import { dist, inZone, key, reach, same, TRAINING, type Cell, type Field, type Reach } from "./grid";
 import { calledAfter, calledFirst, CRESCENT, DISC, lanceStops, onLanceOnly, type LanceWhy } from "./lance";
@@ -65,7 +65,7 @@ export function newDuel({ heroes, cells, walls, field = TRAINING, first, roll = 
 }
 
 export const roomOf = (d: Duel, seat: Seat) => d.players[seat].hero.sheet.summons + total(bonusOf(d.active, heroId(seat)), "summons") - slotsUsed(d.players[seat].mates);
-export const costIn = (d: Duel, u: Unit, s: SimSpell) => s.ap + (s.summon?.dearer ? d.players[u.seat].mates.filter((a) => a.creature.id === s.summon!.rows[0].id).length : 0) - (isCall(s.id) && d.active.some((a) => a.stat === "cortege" && a.who === u.id && a.wait === 0) ? 1 : 0);
+export const costIn = (d: Duel, u: Unit, s: SimSpell) => s.ap + (s.summon?.dearer && !s.script ? d.players[u.seat].mates.filter((a) => a.creature.id === s.summon!.rows[0].id).length : 0) - (isCall(s.id) && d.active.some((a) => a.stat === "cortege" && a.who === u.id && a.wait === 0) ? 1 : 0);
 export const maxRange = (d: Duel, u: Unit, spell: SimSpell) => { const s = heldIn(d, u, spell); return Math.max(s.range.min, s.range.max + (s.rangeBoost ? u.range : 0) + total(bonusOf(d.active, u.id), "reach", s.id)); };
 export function reachIn(d: Duel, u: Unit, spell: SimSpell, c: Cell): Reach {
   const s = heldIn(d, u, spell);
@@ -226,7 +226,7 @@ function bury(d: Duel): { duel: Duel; gone: number[] } {
   const out = [...d.out, ...down];
   const beaten = ([0, 1] as const).find((side) => d.players.every((_, i) => sideOf(i) !== side || out.includes(i)));
   const players = d.players.map((t, i) => (down.includes(i) ? { ...t, mates: [] } : gone.length ? { ...t, mates: whole(t, leave(t.mates, gone)) } : t));
-  const by = <T extends { seat: Seat }>(l: T[]) => (down.length ? l.filter((x) => !down.includes(x.seat)) : l);
+  const by = <T extends { seat: Seat; from?: number }>(l: T[]) => (down.length || l.some((x) => x.from && gone.includes(x.from)) ? l.filter((x) => !down.includes(x.seat) && !(x.from && gone.includes(x.from))) : l);
   // The last blow of the fight leaves the board as it is.
   const left = beaten === undefined ? { players, active: by(d.active), traps: by(d.traps), grounds: by(d.grounds) } : { players: gone.length ? d.players.map((t) => ({ ...t, mates: whole(t, leave(t.mates, gone)) })) : d.players };
   return { duel: filled(d, tidied({ ...d, ...left, out, over: beaten === undefined ? d.over : otherSide(beaten) })), gone: [...gone, ...down.map(heroId)] };
@@ -347,6 +347,7 @@ export function castIn(all: Duel, who: number, spell: SimSpell, aim: Cell, roll:
   if (s.dies && !ran) change(u.seat, (l) => whole(next.players[u.seat], leave(l, [who])));
   then(heldUp(all, next, roll));
   then(aurasIn(all, next, roll));
+  then(searedIn(all, next, roll));
   next = mourned(all, loosened(all, calmed(noted(all, tidied(next)))));
   // What the notes do not tell: erosion, range, resistances, poisons to come.
   const told = new Set(all.active);
@@ -424,6 +425,9 @@ export function walkIn(d: Duel, who: number, to: Cell, roll: Roll = null): Told 
   // Whoever holds back the one who leaves may be waiting for that.
   if (n > cells || ap) { const holders = unitsOf(d).filter((x) => x.side !== u.side && x.on === null && dist(x.at, u.at) === 1).map((x) => ({ id: x.id, names: ["CT"], source: who })); const r = firedIn(drawn.duel, holders, roll, "spell"); drawn.duel = r.duel; drawn.notes.push(...r.notes); }
   if (heavy) for (let i = 0; i < n; i++) { const r = firedIn(drawn.duel, [{ id: who, names: ["CCMPARR", "CMPARR"], source: who }], roll, "turn"); drawn.duel = r.duel; drawn.notes.push(...r.notes); }
+  const path: Cell[] = [];
+  for (let s: typeof stop | undefined = stop; s && s.from !== null; s = roads.get(s.from)) path.unshift(s.c);
+  { const r = searedIn(d, drawn.duel, roll, { who, cells: path }); drawn.duel = r.duel; drawn.notes.push(...r.notes); }
   const airs = aurasIn(d, drawn.duel, roll);
   drawn.duel = airs.duel;
   drawn.notes.push(...airs.notes);
@@ -457,7 +461,7 @@ export function passTurn(d: Duel, roll: Roll = null): Told {
   const at = d.order.indexOf(d.playing);
   const round = [...d.order.slice(at + 1), ...d.order.slice(0, at + 1)];
   const playing = round.find((s) => !next.out.includes(s))!;
-  next = { ...next, began: Object.fromEntries(unitsOf(next).map((x) => [x.id, x.at])) };
+  next = { ...next, seared: [], began: Object.fromEntries(unitsOf(next).map((x) => [x.id, x.at])) };
   const dawn = turnedIn(next, playing, "start", roll);
   notes.push(...dawn.notes);
   const first = tick(dawn.duel, playing, "start", roll);

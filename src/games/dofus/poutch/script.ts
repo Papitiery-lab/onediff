@@ -191,7 +191,7 @@ export const TUNES = new Set([280, 281, 285, 287, 289, 290, 291, 293, 294, 295, 
 const BREEDS: Record<string, number> = { feca: 1, osamodas: 2, enutrof: 3, sram: 4, xelor: 5, ecaflip: 6, eniripsa: 7, iop: 8, cra: 9, sadida: 10, sacrieur: 11, pandawa: 12, roublard: 13, zobal: 14, steamer: 15, eliotrope: 16, huppermage: 17, ouginak: 18, forgelance: 20, bellaphone: 21 };
 export const breedOf = (cls: string) => BREEDS[cls] ?? (Number(cls) || 0);
 /** Classes played line by line. */
-export const SCRIPTED = new Set([14]);
+export const SCRIPTED = new Set([3, 4, 5, 6, 7, 9, 10, 12, 13, 14, 15, 17, 18]);
 
 export const EL: Record<number, "w" | "e" | "a" | "f" | "n" | "b" | "z"> = { 96: "w", 97: "e", 98: "a", 99: "f", 100: "n", 2822: "b", 2832: "z", 91: "w", 92: "e", 93: "a", 94: "f", 95: "n", 2828: "b" };
 export const STEALS = new Set([91, 92, 93, 94, 95, 2828]);
@@ -212,11 +212,11 @@ export const TAKEN: Record<number, ["ap" | "mp", boolean, boolean]> = { 168: ["a
 /** Changes to the damage taken, which look at the blow: they never go off by themselves. */
 export const SOFT = new Set([1163, 265, 215, 216, 217, 218, 219]);
 /** They work on a cell, whoever stands there or not. */
-export const ON_CELL = new Set([4, 51, 181, 180, 1008, 1011, 400, 401, 402, 1091, 1165, 2022, 2960, 783, 1043, 1026, 2023]);
+export const ON_CELL = new Set([4, 51, 181, 180, 1008, 1011, 400, 401, 402, 1091, 1165, 2022, 2960, 783, 1043, 1026, 2023, 1097]);
 export const LAUNCHES = new Set([792, 793, 1160, 1017, 1018, 1019, 2017, 2160, 2792, 2793, 2794, 2795, 2960]);
 /** Everything the fight can play. The rest is told on the screen as left out. */
 const KNOWN = new Set([...[EL, HEALS, FLESH, STATS, THEFT, TAKEN].flatMap((t) => Object.keys(t).map(Number)), ...SOFT, ...ON_CELL, ...LAUNCHES, ...TUNES,
-  5, 6, 8, 50, 51, 141, 150, 202, 405, 406, 1406, 765, 786, 90, 950, 951, 952, 1016, 1020, 1031, 1033, 1036, 1040, 1041, 1042, 1045, 1048, 1061, 1075, 1078, 1099, 1100, 1103, 1104, 1105, 1106, 1109, 1159, 1223, 2796, 2973, 781, 782, 1026, 1101, 2023, 2027]);
+  5, 6, 8, 50, 51, 141, 150, 202, 405, 406, 1406, 765, 786, 90, 950, 951, 952, 1016, 1020, 1031, 1033, 1036, 1040, 1041, 1042, 1045, 1048, 1061, 1075, 1078, 1099, 1100, 1103, 1104, 1105, 1106, 1109, 1159, 1223, 2796, 2973, 781, 782, 1026, 1101, 2023, 2027, 1009, 1027, 1097]);
 
 const wholes = new Map<number, boolean>();
 /** Is every line of this spell played, and of those it launches? */
