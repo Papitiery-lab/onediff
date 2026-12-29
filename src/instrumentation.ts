@@ -15,22 +15,41 @@ export function register() {
 }
 
 /**
- * Safety net: when the heap stays above 85 % of its limit (Node's garbage collector then spins at 100 % CPU and the site
- * crawls, until Node dies with "heap out of memory" and Docker restarts it in a loop: 18/12 12:08), the server logs it and
- * exits cleanly. Docker (restart: unless-stopped) brings a fresh copy back in about 10 seconds instead of minutes of slowness.
- * Needs 3 checks in a row (45 s) so a short peak never triggers it.
+ * Safety net: when the heap stays too full the server logs it and exits cleanly; Docker (restart: unless-stopped) brings a
+ * fresh copy back in about 10 seconds. Rules in core/site/heap-watch.ts. Above 80 % a garbage collection is forced first,
+ * because the heap figure also counts garbage that was not collected yet (the site refuses pages at 80 %, so little new
+ * memory is allocated and the collector may never run by itself).
  */
 function watchHeap() {
-  let high = 0;
+  let state = { high: 0, stuck: 0 };
   const timer = setInterval(() => {
-    // Required here, not imported at the top: this file is also loaded by the edge runtime, which has no node:v8.
+    // Required here, not imported at the top: this file is also loaded by the edge runtime, which has no node:v8 or node:vm.
     // eslint-disable-next-line @typescript-eslint/no-require-imports
-    const { getHeapStatistics } = require("node:v8") as typeof import("node:v8");
-    const h = getHeapStatistics();
-    const ratio = h.used_heap_size / h.heap_size_limit;
-    high = ratio > 0.85 ? high + 1 : 0;
-    if (high >= 3) {
-      console.error(`[mem] heap at ${Math.round(ratio * 100)} % of its limit for 45 s: exiting so Docker restarts a clean copy`);
+    const v8 = require("node:v8") as typeof import("node:v8");
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const vm = require("node:vm") as typeof import("node:vm");
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const { nextHeapWatch, SHED_LIMIT } = require("./core/site/heap-watch") as typeof import("./core/site/heap-watch");
+    const read = () => {
+      const h = v8.getHeapStatistics();
+      return h.used_heap_size / h.heap_size_limit;
+    };
+    let ratio = read();
+    if (ratio > SHED_LIMIT) {
+      try {
+        v8.setFlagsFromString("--expose-gc");
+        (vm.runInNewContext("gc") as () => void)();
+        const after = read();
+        console.error(`[mem] heap at ${Math.round(ratio * 100)} %, ${Math.round(after * 100)} % after a forced collection`);
+        ratio = after;
+      } catch {
+        // No forced collection available: judge the heap as it is.
+      }
+    }
+    const next = nextHeapWatch(state, ratio);
+    state = next.state;
+    if (next.exit) {
+      console.error(`[mem] heap at ${Math.round(ratio * 100)} % of its limit after a collection, for too long: exiting so Docker restarts a clean copy`);
       process.exit(1);
     }
   }, 15_000);
