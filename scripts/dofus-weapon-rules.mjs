@@ -1,5 +1,5 @@
 /**
- * Adds to a weapon what DofusDB knows of its aim: `l` in a line only, `d` diagonals count too, `z` its zone when larger than one cell
+ * Adds to a weapon what the raw files say of its aim: `l` in a line only, `d` diagonals count too, `z` its zone when larger than one cell
  * and `s` how many times the damage drops by 10% away from the aimed cell. The zone of a type reads "V1,10,2": shape V, size 1,
  * 10% less per cell, twice at most (or "X1,0,10,1" when it also has a smallest size).
  */

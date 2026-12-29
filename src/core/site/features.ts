@@ -54,8 +54,14 @@ export function pausedGameAt(path: string): PausedGame | null {
 export const DOFUS_LISTED = false;
 
 /**
- * Ankama's pictures of the Dofus characters, from Ankama's own image server, credited under the character. Off: on 27/12/2026 that
+ * Ankama's pictures in the Dofus section: icons of the spells, summons, the Poutch, heads of the classes (src/games/dofus/ankama-art.ts), credited to
+ * Ankama Games on every Dofus page (Martin, 29/12/2026). false takes them all off, 1DIFF's own drawings take their place.
+ */
+export const DOFUS_ANKAMA_ART: boolean = true;
+
+/**
+ * Ankama's full pictures of the characters, from Ankama's own image server, credited under the character. Off: on 27/12/2026 that
  * server refused to show them on another site (403 as soon as the request comes from one), and we do not work around it.
  * Turn it on once Ankama has agreed; false removes every one of them and leaves the character 1DIFF drew.
  */
-export const DOFUS_ANKAMA_ART: boolean = false;
+export const DOFUS_ANKAMA_CHARACTERS: boolean = false;

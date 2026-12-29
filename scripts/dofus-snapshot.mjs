@@ -176,7 +176,7 @@ function loadSpells(ids, creature = false, cap = new Map()) {
       (creature ? creatureSpells : spells).push({
         i: x.id, c: creature ? -1 : (breedOfSpell.get(x.id) ?? 0), ...(variantOf.has(x.id) ? { v: variantOf.get(x.id) } : {}), ...(lineage.has(x.id) ? { g: 1 } : {}),
         n: x.name.fr, e: x.name.en, d: [strip(x.description?.fr), strip(x.description?.en)],
-        img: `/games/dofus/spells/${x.iconId}.webp`, ap: top.apCost, r: [top.minRange, top.range], cr: top.criticalHitProbability,
+        img: `/games/dofus/ankama/spells/${x.iconId}.webp`, ap: top.apCost, r: [top.minRange, top.range], cr: top.criticalHitProbability,
         lvl: ranks[0].minPlayerLevel, pt: top.maxCastPerTurn, cd: top.minCastInterval, line: !!top.castInLine, los: !!top.castTestLos,
       });
     }

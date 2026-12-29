@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 import { Link } from "@/i18n/navigation";
 import { toast } from "@/components/common/toaster";
 import { className as classLabel } from "../catalog-lite";
+import { creatureArt } from "../ankama-art";
 import { buildName } from "../gallery";
 import { itemIcon, newBuild, type Build } from "../model";
 import { wornOf } from "../poutch/duel-worn";
@@ -846,7 +847,7 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
   return (
     <FullPage label={t("poutchTitle")}>
       <PoutchBoard field={field} insets={{ top: topH, bottom: dockH }} me={me} dummy={dummy} walls={walls} tint={tint} onCell={tap} aim={pointed} carried={trail.carried} lifted={new Set([0, DUMMY, ...allies.map((a) => a.n)].filter((n) => unitOf(duel, n)?.on != null))} who={who} onAlly={() => tool === "play" && !spell}
-            allies={allies.map((a) => ({ n: a.n, at: a.at, img: imgOf(a), label: nameOfAlly(a), object: isObject(a), lance: a.creature.id === LANCE }))}
+            allies={allies.map((a) => ({ n: a.n, at: a.at, img: imgOf(a), art: creatureArt(a.creature.id), label: nameOfAlly(a), object: isObject(a), lance: a.creature.id === LANCE }))}
             states={new Map([0, DUMMY, ...allies.map((a) => a.n)].map((n) => { const u = unitOf(duel, n); return [n, u ? STATE_KINDS.filter((k) => u.is[k]).map((k) => ICON[k] ?? k) : []]; }))}
             land={expected ? { others: [...expected.end.allies.filter((b) => !allies.some((a) => a.n === b.n && same(a.at, b.at))).map((b) => b.at), ...(expected.born?.put ?? [])], me: same(expected.end.me, me) ? null : expected.end.me, dummy: same(expected.end.dummy, dummy) || expected.end.carried ? null : expected.end.dummy } : null}
             onDummy={tool === "play" && !!spell && !selfOnly(spell) && refusal(spell, dummy) === null}

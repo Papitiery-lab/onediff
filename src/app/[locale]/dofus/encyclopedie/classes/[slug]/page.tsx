@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import { spellIcon } from "@/games/dofus/ankama-art";
 import { CATALOG } from "@/games/dofus/catalog";
 import { className } from "@/games/dofus/catalog-lite";
 import { DofusSources } from "@/games/dofus/components/sources";
@@ -103,7 +104,7 @@ export default async function ClassPage({ params }: PageProps<"/[locale]/dofus/e
                   head={
                     <>
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={sp.img} alt="" width={48} height={48} loading="lazy" className="size-9 shrink-0 rounded-lg bg-muted object-contain md:size-12" />
+                      <img src={spellIcon(sp.img, sp.n)} alt="" width={48} height={48} loading="lazy" className="size-9 shrink-0 rounded-lg bg-muted object-contain md:size-12" />
                       <span className="min-w-0 space-y-1">
                         <span className="block leading-tight font-semibold">{i ? sp.e : sp.n}</span>
                         <span className="block text-xs text-muted-foreground md:hidden">{sp.r[1] > 0 ? t("spellStats", { ap: sp.ap, min: sp.r[0], max: sp.r[1] }) : t("spellSelf", { ap: sp.ap })}</span>

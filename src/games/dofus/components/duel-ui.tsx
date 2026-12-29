@@ -7,6 +7,7 @@ import { ChevronDown, Dices, FastForward, Info, ListFilter, RotateCcw, ScrollTex
 import { cn } from "@/lib/utils";
 import { toast } from "@/components/common/toaster";
 import { className as classLabel, type Catalog } from "../catalog-lite";
+import { creatureArt } from "../ankama-art";
 import { buildName } from "../gallery";
 import { itemIcon, type Build } from "../model";
 import { ARENAS, startsOf } from "../poutch/arenas";
@@ -469,7 +470,7 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved, edit }: Seat & { 
       <PoutchBoard field={d.field} insets={{ top: topH, bottom: dockH }} me={d.players[0].at} dummy={seen.players[1].at} walls={d.walls} tint={tint} onCell={tap} aim={spell ? allowed(aimed) ?? allowed(pinned) : mine ? (road?.c ?? null) : null} carried={false} lifted={new Set(everyone.filter((u) => u.on !== null).map((u) => u.id))}
         who={mine ? who : d.over !== null ? 0 : npc.queue ? npc.who : heroId(d.playing)} onAlly={(n) => { const u = unitOf(seen, n); return !!u && (!spell ? u.seat === 0 : zones.get(key(u.at)) === "range"); }}
         onDummy={!!spell && zones.get(key(seen.players[1].at)) === "range"}
-        allies={everyone.filter((u) => u.id > 0 || u.seat > 1).map((u) => ({ ...(u.hero ? { hero: looks[u.seat] } : {}), n: u.id, at: u.at, img: imgOf(u), label: nameOf(u), object: isObject(u), lance: u.mate?.creature.id === LANCE, foe: u.side === 1, life: u.hp / u.max, shield: u.shield / u.max }))}
+        allies={everyone.filter((u) => u.id > 0 || u.seat > 1).map((u) => ({ ...(u.hero ? { hero: looks[u.seat] } : {}), n: u.id, at: u.at, img: imgOf(u), art: u.mate && creatureArt(u.mate.creature.id), label: nameOf(u), object: isObject(u), lance: u.mate?.creature.id === LANCE, foe: u.side === 1, life: u.hp / u.max, shield: u.shield / u.max }))}
         land={expected?.end || newborn ? { others: [...(expected?.end?.allies.filter((b) => !same(unitOf(seen, b.n)?.at ?? b.at, b.at)).map((b) => b.at) ?? []), ...(newborn && typeof newborn !== "string" ? newborn.put : []), ...(expected?.end && me && !me.hero && !same(expected.end.me, me.at) ? [expected.end.me] : [])], me: expected?.end && me?.hero && !same(expected.end.me, me.at) ? expected.end.me : null, dummy: expected?.end && !same(expected.end.dummy, facing) ? expected.end.dummy : null } : null}
         states={states} ghosts={ghosts} traps={ground} forecasts={forecasts} onSee={(n, right) => setSees((old) => (n === null ? null : old?.n === n && old.right === right ? old : { n, right }))} onAim={(c) => setAimed((old) => (c && old && same(c, old) ? old : c))}
         {...looks[0]} sex={(builds.get(setup.seats[0].buildId) as Build | undefined)?.sex ?? setup.seats[0].sex ?? "m"} rival={{ ...looks[1], label: classOf(1) }}

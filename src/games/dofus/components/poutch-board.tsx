@@ -9,6 +9,7 @@ import type { Element } from "../poutch/damage";
 import { clampView, closeView, groupView, keepIn, wholeView, worldAt, zoomAt, type Box, type View } from "../poutch/camera";
 import { cellAt, dist, key, type Cell, type Field } from "../poutch/grid";
 import { ArenaDecor, Block, diamond, parse, px, sizeOf, TOP, W } from "./arena-decor";
+import { dummyArt } from "../ankama-art";
 import { ClassFigure } from "./class-figure";
 import { StatIcon } from "./stat-icon";
 import { LanceFigure } from "./lance-ui";
@@ -95,8 +96,15 @@ function TrapMarks({ trap }: { trap: TrapMark }) {
   );
 }
 
-/** The training dummy, drawn by 1DIFF: a stuffed sack on a post. */
+/** The training dummy: the Poutch of the game when we may show it, else a stuffed sack on a post drawn by 1DIFF. */
 export function Dummy({ x, y, hurt }: { x: number; y: number; hurt: number | null }) {
+  const art = dummyArt();
+  if (art) return (
+    <g style={{ transform: `translate(${x}px, ${y}px)` }} className="motion-safe:transition-transform motion-safe:duration-300">
+      <ellipse cy={1} rx={13} ry={5.5} fill="#000" opacity={0.3} />
+      <g key={hurt ?? 0} className={cn(hurt !== null && "poutch-shake")}><image href={art} x={-33} y={-61} width={66} height={66} /></g>
+    </g>
+  );
   return (
     <g style={{ transform: `translate(${x}px, ${y}px)` }} className="motion-safe:transition-transform motion-safe:duration-300" stroke="#2a1a12" strokeWidth={1.6} strokeLinejoin="round" strokeLinecap="round">
       <ellipse cx={0} cy={1} rx={14} ry={5.5} fill="#000" opacity={0.3} stroke="none" />
@@ -116,15 +124,24 @@ export function Dummy({ x, y, hurt }: { x: number; y: number; hurt: number | nul
 }
 
 /** A summon on the board. */
-export type AllyMark = { n: number; at: Cell; img: string; label: string; /** It does nothing by itself: drawn smaller, without a number. */ object: boolean; /** From the other side. */ foe?: boolean; /** The share of its life left, when it has one. */ life?: number; /** Its shield, as a share of its life. */ shield?: number; /** The Lance of a Forgelance, planted in the ground. */ lance?: boolean; /** Another player, not a summon: drawn as a character. `n` is then under -1. */ hero?: { cls: string; sex: "m" | "f"; icons: Partial<Record<SlotId, string>> } };
+export type AllyMark = { n: number; at: Cell; img: string; /** As it stands in the game, when we may show it. */ art?: string | null; label: string; /** It does nothing by itself: drawn smaller, without a number. */ object: boolean; /** From the other side. */ foe?: boolean; /** The share of its life left, when it has one. */ life?: number; /** Its shield, as a share of its life. */ shield?: number; /** The Lance of a Forgelance, planted in the ground. */ lance?: boolean; /** Another player, not a summon: drawn as a character. `n` is then under -1. */ hero?: { cls: string; sex: "m" | "f"; icons: Partial<Record<SlotId, string>> } };
 
-/** A summon, drawn by 1DIFF: a standing token with the icon of the spell that brought it, and its number. */
+/** A summon and its number: as it stands in the game when we may show it, else a standing token with the icon of the spell that brought it. */
 function Token({ ally, x, y, on, clip, hurt, ghost }: { ally: AllyMark; x: number; y: number; on: boolean; clip: string; hurt: number | null; ghost?: boolean }) {
   const [base, ring] = ally.foe ? ["#8f2f2a", "#ff9a8d"] : ["#6d4591", "#c79be8"];
   return (
     <g style={{ transform: `translate(${x}px, ${y}px)` }} className={cn("motion-safe:transition-transform motion-safe:duration-300", ghost && "opacity-50")} role="img" aria-label={ally.object ? ally.label : `${ally.n}. ${ally.label}`}>
       <g key={hurt ?? 0} className={cn(hurt !== null && "poutch-shake")}>
-      {ally.lance ? <LanceFigure foe={!!ally.foe} /> : <g transform={ally.object ? "scale(.62)" : "scale(.7)"}>
+      {ally.lance ? <LanceFigure foe={!!ally.foe} /> : ally.art ? <g>
+        <ellipse cy={1} rx={13} ry={6.5} fill="#000" fillOpacity={0.3} stroke={on ? "#22c55e" : ring} strokeWidth={2} />
+        <image href={ally.art} x={ally.object ? -20 : -25} y={ally.object ? -36 : -45} width={ally.object ? 40 : 50} height={ally.object ? 40 : 50} />
+        {!ally.object && (
+          <g transform="translate(14 -2)">
+            <circle r={5.5} fill={base} stroke="#fff" strokeWidth={1.2} />
+            <text y={3} textAnchor="middle" fontSize={8} fontWeight={800} fill="#fff">{ally.n}</text>
+          </g>
+        )}
+      </g> : <g transform={ally.object ? "scale(.62)" : "scale(.7)"}>
       <ellipse cy={1} rx={13} ry={5.5} fill="#000" opacity={0.3} />
       <path d="M-9 -1L-5 -8H5L9 -1C5 3 -5 3 -9 -1Z" fill={base} stroke="#2a1a12" strokeWidth={1.4} strokeLinejoin="round" />
       <circle cy={-24} r={17} fill="#2a1a12" />

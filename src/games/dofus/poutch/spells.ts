@@ -1,3 +1,4 @@
+import { spellIcon } from "../ankama-art";
 import spellsData from "../data/spells.json";
 import commonData from "../data/common-spells.json";
 import creaturesData from "../data/creatures.json";
@@ -101,7 +102,7 @@ const build = (s: Raw, common: boolean): SimSpell => {
     id: s.i,
     name: [s.n, s.e],
     text: s.d,
-    img: s.img,
+    img: spellIcon(s.img, s.n),
     level: s.lvl,
     ap: top?.ap ?? s.ap,
     range: { min: s.r[0], max: s.r[1], line: s.line, sight: s.los },

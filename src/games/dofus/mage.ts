@@ -2,12 +2,12 @@
  * Dofus PvP: what magecraft adds to an item beyond its own lines. Two things, one of each at most per item:
  *  - a rune: a transcendence rune (always works, then the item is locked), or one line pushed over its perfect roll;
  *  - a dracorune: every line of one element becomes another element, or Power, or another resistance. Always the last step.
- * Rules and amounts are the game's own texts read from DofusDB (dracorunes: items 31564 to 31573, transcendence: item type 211), game 3.8.
+ * Rules and amounts are the game's own texts (dracorunes: items 31564 to 31573, transcendence: item type 211), game 3.8.
  * Pure functions, and no import from the model but its types: the model uses this file.
  */
 import type { Effect, Item, SlotId, Slot } from "./model";
 
-/** What a mage profession can work on, checked against the game's own mage skills (DofusDB): not pets, mounts, Dofus or trophies. */
+/** What a mage profession can work on, checked against the game's own mage skills: not pets, mounts, Dofus or trophies. */
 export const MAGEABLE = new Set<Slot>(["amulet", "ring", "belt", "boots", "hat", "cloak", "shield", "weapon"]);
 
 export const ELEMENTS = ["str", "int", "cha", "agi"] as const;
@@ -117,7 +117,7 @@ export function dracosFor(item: Pick<Item, "k" | "s">, f: Effect[]): Draco[] {
 
 /**
  * An elemental potion on a weapon: its neutral damage strikes in another element, and keeps `rate` % of its base.
- * Rates and wording read from the game's data (DofusDB, items 1333 to 1348, effect 700). "Life steal is not modified by this potion": only plain damage changes.
+ * Rates and wording read from the game's data (items 1333 to 1348, effect 700). "Life steal is not modified by this potion": only plain damage changes.
  */
 export const POTIONS = [100, 68, 10] as const;
 export type Forged = { to: El; rate: (typeof POTIONS)[number] };
