@@ -6,6 +6,7 @@ import { answered, bounced, caught, crosses, gripIn, heldIn, homeHits, lanceIn, 
 import { isState } from "../spell-damage";
 import { AFTER, apply, blast, drain, filled, healIn, hurtIn, laidFor, roadsOf, tick, type Roll, type Told } from "./duel-effects";
 import { across, alter, crowd, foesOf, friendsOf, heroId, otherSide, placed, seenFrom, sideOf, unitAt, unitOf, unitsOf, worth, type Duel, type Event, type Ground, type Held, type Hero, type Hurt, type Mate, type Note, type Seat, type Side, type Team, type Unit } from "./duel-state";
+import { linesOn, lostIn, rubbed, rushed, sentenced, shared, stormed } from "./duel-marks";
 import { dist, inZone, key, reach, same, TRAINING, type Cell, type Field, type Reach } from "./grid";
 import { calledAfter, calledFirst, CRESCENT, DISC, lanceStops, onLanceOnly, type LanceWhy } from "./lance";
 import { covers, play, stepTo, type Sprung } from "./moves";
@@ -225,20 +226,24 @@ export function castIn(all: Duel, who: number, spell: SimSpell, aim: Cell, roll:
     next = blow.duel;
     return { id: h.id, at: h.at, n: n + h.push, push: h.push, soak: blow.soak };
   }).filter((h) => h.n > 0);
+  const spill = stormed(next, u, s, aim, crit, roll);
+  next = spill.duel;
   if (healed) { const r = healIn(next, who, healed); next = r.duel; healed = r.n; }
   if (s.id === MUTATION) next = { ...next, players: next.players.map((t) => ({ ...t, mates: t.mates.map((m) => (m.n === who ? { ...m, changed: true as const } : m)) })) };
   const hit = new Set(hurt.map((h) => h.id));
   next = { ...next, active: stack(next.active.filter((a) => !(a.once && hit.has(a.who))), gave, s) };
-  const notes: Note[] = [];
+  const notes: Note[] = [...spill.notes];
   const then = (r: Told) => { next = r.duel; notes.push(...r.notes); };
   // Its own way back stopped short: the caster takes its own push.
   const bumped = pushHit(end?.crashes.find((x) => x.who === "me")?.cells ?? 0, u.atk, u.res);
   if (bumped) then({ duel: hurtIn(next, who, bumped).duel, notes: [{ id: who, at: end!.me, kind: "hurt", n: bumped, spell: s.id, by: "spell" }] });
   if (end?.sprung.length) then(blast(next, u, across(d, u.side), end.sprung, roll));
-  if (s.extras.length) then(apply(next, u, s, s.extras, { from: u.at, aim: s.lance?.eclipse ? u.at : aim, where: unitsOf(d), dealt }, roll));
+  if (s.extras.length) then(apply(next, u, s, linesOn(d, u, s, aim), { from: u.at, aim: s.lance?.eclipse ? u.at : aim, where: unitsOf(d), dealt }, roll));
   // The marks of a Forgelance: whoever strikes its bearer, or pushes it against an obstacle.
   const facing = heroId(across(d, u.side));
   if (hits.length) then(answered(next, who, hurt.filter((h) => h.n > h.push).map((h) => ({ id: h.id, melee: !!hits.find((x) => x.id === h.id)?.melee })), crashes.map((x) => (x.who === "me" ? who : x.who === "dummy" ? facing : x.who)), roll));
+  next = rubbed(next, who, hurt.filter((h) => h.n > h.push).map((h) => h.id));
+  then(shared(all, next, [...hurt.filter((h) => h.id !== who), ...lostIn(notes)]));
   if (s.lance?.eclipse) next = { ...next, later: [...(next.later ?? []), { seat: u.seat, at: aim, spell: s.id }] };
   if (s.lance?.circle) {
     const { circle } = s.lance;
@@ -306,8 +311,10 @@ export function walkIn(d: Duel, who: number, to: Cell, roll: Roll = null): Told 
   const burst = end.sprung.length ? blast(walked, u, across(d, u.side), end.sprung, roll) : { duel: walked, notes: [] };
   const soaked = d.grounds.length ? drain(burst.duel, who, roll, u.at) : { duel: burst.duel, notes: [] };
   const drawn = caught(d, soaked.duel, roll);
-  const { duel, gone } = bury(drawn.duel);
-  return { duel: noted(d, duel), notes: [...burst.notes, ...soaked.notes, ...drawn.notes], mp: n, ap, held: n - cells, to: c, sprung: end.sprung, dead: gone };
+  const told = [...burst.notes, ...soaked.notes, ...drawn.notes];
+  const split = shared(d, { ...drawn.duel, active: rushed(drawn.duel.active, who, cells) }, lostIn(told));
+  const { duel, gone } = bury(split.duel);
+  return { duel: noted(d, duel), notes: [...told, ...split.notes], mp: n, ap, held: n - cells, to: c, sprung: end.sprung, dead: gone };
 }
 
 /**
@@ -317,8 +324,10 @@ export function walkIn(d: Duel, who: number, to: Cell, roll: Roll = null): Told 
 export function passTurn(d: Duel, roll: Roll = null): Told {
   const notes: Note[] = [];
   const last = tick(d, d.playing, "end", roll);
-  notes.push(...last.notes);
-  let next = bury(last.duel).duel;
+  const late = sentenced(last.duel, d.playing, roll);
+  const split = shared(d, late.duel, lostIn([...last.notes, ...late.notes]));
+  notes.push(...last.notes, ...late.notes, ...split.notes);
+  let next = bury(split.duel).duel;
   if (next.over !== null) return { duel: next, notes };
   // Under Parade, the Lance comes back at the end of the turn too.
   const parade = next.active.find((a) => a.who === heroId(d.playing) && a.stat === "parade");

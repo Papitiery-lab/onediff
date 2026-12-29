@@ -23,12 +23,12 @@ const drawn = (h: Hit, by: Unit, x: Unit, melee: boolean, roll: Roll) => {
   return by.is.peaceful ? 0 : Math.max(0, Math.floor(n * (1 - (melee ? x.guard.melee : x.guard.ranged) / 100)));
 };
 /** One blow outside of a cast, and its line in the log. */
-const blow = (d: Duel, h: Hit, by: Unit, x: Unit, spell: number, from: Note["by"], roll: Roll): Told => {
+export const blow = (d: Duel, h: Hit, by: Unit, x: Unit, spell: number, from: Note["by"], roll: Roll): Told => {
   const n = drawn(h, by, x, dist(by.at, x.at) <= 1, roll);
   return n > 0 ? { duel: hurtIn(d, x.id, n).duel, notes: [{ id: x.id, at: x.at, kind: "hurt", n, spell, by: from }] } : { duel: d, notes: [] };
 };
 /** Moves one fighter by itself: pushed away from a cell, or pulled to it. */
-function shoved(d: Duel, by: Unit, x: Unit, kind: "push" | "pull", cells: number, from: Cell): Duel {
+export function shoved(d: Duel, by: Unit, x: Unit, kind: "push" | "pull", cells: number, from: Cell): Duel {
   const seen = seenFrom(d, by);
   const facing = x.id === heroId(across(d, by.side));
   // Everybody else is left out of the zone: it is the cell of this one alone. The caster of the move stands where it goes from.

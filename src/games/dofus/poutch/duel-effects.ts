@@ -66,9 +66,10 @@ export function drained(by: Unit, x: Unit, stat: "ap" | "mp", n: number, roll: R
   return lost;
 }
 
-const bad = (e: Extra) => TAKES.test(e.kind) || e.kind.startsWith("d.") || (e.kind === "taken" ? e.min > 0 : e.kind === "erosion" || e.kind === "noa" || e.min < 0);
+const HARMS = new Set(["noa", "condemned", "storm", "massacre"]);
+const bad = (e: Extra) => TAKES.test(e.kind) || e.kind.startsWith("d.") || (e.kind === "taken" ? e.min > 0 : e.kind === "erosion" || HARMS.has(e.kind) || e.min < 0);
 /** What reaches whoever the data says, friend or foe: the states, and what shortens effects or shows the hidden. */
-const blunt = (e: Extra) => isState(e.kind) || e.kind === "shorten" || e.kind === "reveal";
+const blunt = (e: Extra) => isState(e.kind) || e.kind === "friction" || e.kind === "sentence" || e.kind === "shorten" || e.kind === "reveal";
 const ALLIES = 2 | 4 | 8;
 const ACROSS = 16 | 32;
 const ONE_CELL = 80;

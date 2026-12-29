@@ -26,7 +26,8 @@ import { homeHits } from "../poutch/duel-lance";
 import { deedsOf, LANCE, onLanceOnly } from "../poutch/lance";
 import { bestIn, castOn, DUMMY, duelOf, roundOn, type After as Left, type Struck, type Training } from "../poutch/training";
 import { LanceNotes, LanceState } from "./lance-ui";
-import { creatureSpellsOf, duelFamiliesOf, forSelf, isUsable, limitOf, spellsOf, weaponOf, type Cast, type Family, waitOf, type SimSpell, headsIn } from "../poutch/spells";
+import { rushed } from "../poutch/duel-marks";
+import { creatureSpellsOf, duelFamiliesOf, forSelf, isUsable, limitOf, partly, spellsOf, weaponOf, type Cast, type Family, waitOf, type SimSpell, headsIn } from "../poutch/spells";
 import { range as span, STATE_KINDS, type Hit, type TrapKind, type Zone } from "../spell-damage";
 import { newId, readTrial, TRIAL } from "./my-data";
 import { PASTED, pastedBuild } from "../pasted";
@@ -444,7 +445,7 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
     const chain = chainOf(end);
     // Steps in a row make one line.
     const last = log[0];
-    settle(end, chain, last?.kind === "walk" && last.turn === turn && last.by === who ? [{ ...last, mp: last.mp + n }, ...log.slice(1)] : [{ kind: "walk", n: log.length + 1, turn, mp: n, by: who, name: ally ? nameOfAlly(ally) : "" }, ...log], active, shifted(allies, end).map((a) => (a.n === who ? { ...a, spent: { ...a.spent, mp: a.spent.mp + n } } : a)));
+    settle(end, chain, last?.kind === "walk" && last.turn === turn && last.by === who ? [{ ...last, mp: last.mp + n }, ...log.slice(1)] : [{ kind: "walk", n: log.length + 1, turn, mp: n, by: who, name: ally ? nameOfAlly(ally) : "" }, ...log], rushed(active, who, n), shifted(allies, end).map((a) => (a.n === who ? { ...a, spent: { ...a.spent, mp: a.spent.mp + n } } : a)));
     sound("step");
     showChain(end, chain);
     if (!ally) setSpent({ ...spent, mp: spent.mp + n });
@@ -1072,7 +1073,7 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
               {spell.aura && <p className="text-xs text-muted-foreground">{t("poutchAura")}</p>}
               {spell.status === "partial" && !deep(spell) && <p className="text-xs text-muted-foreground">{t("poutchPartial")}</p>}
               {spell.status === "random" && <p className="text-xs text-muted-foreground">{t("poutchRandom")}</p>}
-              {spell.unsureBuffs && <p className="text-xs text-muted-foreground">{t("poutchUnsure")}</p>}
+              {spell.unsureBuffs && partly(spell) && <p className="text-xs text-muted-foreground">{t("poutchUnsure")}</p>}
               {spell.hits.some((h) => !zoneKnown(h.shape)) && <p className="text-xs text-muted-foreground">{t("poutchZoneUnknown")}</p>}
               {!!spell.weapon?.others.length && (
                 <div className="space-y-1 text-xs text-muted-foreground"><p>{t("poutchWeaponOthers")}</p><EffectList inline meta={cat.meta} effects={spell.weapon.others} lang={lang} /></div>

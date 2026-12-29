@@ -83,7 +83,7 @@ function useExtraText(atk: Attacker) {
     if (e.kind === "vit") return { icon: "vit", text: `+${n} % ${t("poutchBuff_vit")}${e.to === 2 ? ` ${t("koliOnCaster")}` : ""}${lasts}` };
     if (isState(e.kind)) return { icon: BONUS_ICON[e.kind] ?? e.kind, text: `${t(`poutchBuff_${e.kind}`)}${t("koliColon")}${t(`koliState_${e.kind}`)}${lasts}` };
     if (e.kind === "armor") return { icon: "surv", text: `${t(e.each ? "koliArmorEach" : "koliArmor", { n: armorOf(e.min, atk.level ?? 200) })}${lasts}` };
-    if (isMark(e.kind) && e.kind !== "embrace") return { icon: BONUS_ICON[e.kind]!, text: `${t(`poutchBuff_${e.kind}`)}${t("koliColon")}${t(`koliMark_${e.kind}`)}${lasts}` };
+    if (isMark(e.kind) && e.kind !== "embrace") return { icon: BONUS_ICON[e.kind]!, text: `${t(`poutchBuff_${e.kind}`)}${t("koliColon")}${t(`koliMark_${e.kind}`, { n })}${lasts}` };
     const stat = e.kind as BuffStat;
     return { icon: BONUS_ICON[stat] ?? stat, text: `${buffText({ stat, value: e.min })}${e.each ? ` ${t("koliPowerEach")}` : ""}${lasts}` };
   };

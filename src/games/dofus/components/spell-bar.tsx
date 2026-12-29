@@ -142,9 +142,9 @@ export function WhoButton({ img, name, ap, mp, on, life, onPick }: { img?: strin
 }
 
 const PERCENT = new Set<BuffStat>(["crit", "finalDmg", "meleeDmg", "rangedDmg", "spellDmg", "taken", "res", "meleeRes", "rangedRes", "erosion", "healTaken", "embrace"]);
-const BURDENS = new Set<BuffStat>(["noa", "grounded", "peaceful", "unhealable", "disarmed"]);
+const BURDENS = new Set<BuffStat>(["noa", "condemned", "storm", "massacre", "sentence", "grounded", "peaceful", "unhealable", "disarmed"]);
 /** Bonuses that have no line in the character sheet borrow the closest icon. */
-export const BONUS_ICON: Partial<Record<BuffStat, string>> = { base: "dmg", reach: "range", taken: "dmg", regen: "heal", free: "flee", res: "surv", armor: "surv", embrace: "erosion", parade: "meleeRes", noa: "pushDmg" };
+export const BONUS_ICON: Partial<Record<BuffStat, string>> = { base: "dmg", reach: "range", taken: "dmg", regen: "heal", free: "flee", res: "surv", armor: "surv", embrace: "erosion", parade: "meleeRes", noa: "pushDmg", condemned: "shield", storm: "resFire", friction: "range", massacre: "dmg", sentence: "resFire", stride: "mp" };
 /** Does it hold back the one who has it? */
 export const isBad = (b: { stat: BuffStat; value: number }) => (BURDENS.has(b.stat) || (b.stat === "taken" || b.stat === "poison" || b.stat === "erosion" ? b.value > 0 : b.value < 0));
 /** One spell can lengthen the range of thirty: said once. */

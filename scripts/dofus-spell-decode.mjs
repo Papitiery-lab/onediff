@@ -594,4 +594,16 @@ export function lanceMore(name, effects, ranks) {
   if (name === "Éclipse") return { ec: 1 };
   return {};
 }
+/** The spells of the Iop that leave a mark, and what the mark is worth (see poutch/iop.ts): the lines of the data that wait for a blow, a step or the end of a turn, told in one row. */
+export function iopExtras(name, effects, base) {
+  const line = (n, trigger) => (effects ?? []).find((e) => id(e) === n && (e.triggers ?? "I") === trigger);
+  const one = [ONE_CELL, 1, 0];
+  if (name === "Épée du Jugement") return [...base, ["condemned", 1, 1, 2, 0, 0, 48, ...one]];
+  if (name === "Tempête de Puissance") return [...base, ["storm", 1, 1, -1, 0, 0, 48, ...one]];
+  if (name === "Friction") return [...base, ["friction", 1, 1, 2, 0, 0, 62, ...one]];
+  if (name === "Massacre") { const n = line(1223, "D|XD").diceNum; return [...base, ["massacre", n, n, 2, 0, 0, 48, ...one]]; }
+  if (name === "Agitation") { const n = line(138, "CCMPARR").diceNum; return [...base, ["stride", n, n, 1, 0, 0, 14, ...one]]; }
+  if (name === "Sentence") { const e = line(99, "TE"); return [["sentence", e.diceNum, e.diceSide, 1, 0, 0, 62, ...one]]; }
+  return base;
+}
 export const lanceMoves = (name, base) => { const l = LANCE_MOVES[name] ?? []; const early = l.filter((m) => m[8]); return name === "Lance-cyclone" ? l : [...base, ...early, ...l.filter((m) => !m[8])]; };
