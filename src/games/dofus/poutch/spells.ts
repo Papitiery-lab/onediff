@@ -81,8 +81,10 @@ export type SimSpell = {
 
 /** Spells of the creatures of those classes. */
 const BEASTS = new Set((spellsData as unknown as Raw[]).filter((s) => SCRIPTED.has(s.c)).flatMap((s) => bredBy(s.i)).flatMap((id) => (creaturesData as unknown as Record<string, { s: number[] }>)[id]?.s ?? []));
+/** Maladresse d'Arme: it waits for a blow of a weapon. */
+const CLUMSY = 24030;
 const build = (s: Raw, common: boolean): SimSpell => {
-  const script = isScripted(s.i) && (s.c === -1 ? BEASTS.has(s.i) : SCRIPTED.has(s.c));
+  const script = isScripted(s.i) && (s.c === -1 ? BEASTS.has(s.i) : SCRIPTED.has(s.c) || s.i === CLUMSY);
   const d = damageOf(s.i);
   const top = d?.ranks.at(-1);
   const readable = d?.status === "ok" || d?.status === "partial" || d?.status === "random";

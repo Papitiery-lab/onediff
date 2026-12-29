@@ -27,12 +27,12 @@ describe("the Bellaura of a Bellaphone", () => {
     expect(unitOf(d, 0)!.atk.power).toBe(180);
     expect(crowdIn(d, 0)).toEqual({ friends: 1, foes: 0, all: 1 });
     // The other one walks in: it is counted, and out again.
-    const near = walkIn({ ...d, playing: 1 }, -1, by(2), null).duel;
+    const near = walkIn({ ...d, playing: 1 }, -1, by(2), null)!.duel;
     expect(crowdIn(near, 0).foes).toBe(1);
     expect(countOf(near, 0, 33278)).toBe(1);
     expect(unitOf(near, -1)!.is).toBeDefined();
     expect(near.active.some((a) => a.who === -1 && a.spell === 33272)).toBe(true);
-    const far = walkIn(near, -1, by(4), null).duel;
+    const far = walkIn(near, -1, by(4), null)!.duel;
     expect(countOf(far, 0, 33278)).toBe(0);
     expect(far.active.some((a) => a.who === -1 && a.spell === 33272)).toBe(false);
   });
@@ -67,22 +67,22 @@ describe("the Bellaura of a Bellaphone", () => {
   });
   it("strikes who leaves it with Royaume des Ombres, who comes in with Tour d'Ivoire", () => {
     const dark = go(duel("Royaume des Ombres", by(2)), "Royaume des Ombres");
-    const out = walkIn({ ...dark, playing: 1 }, -1, by(4), null);
+    const out = walkIn({ ...dark, playing: 1 }, -1, by(4), null)!;
     expect(unitOf(out.duel, -1)!.hp).toBeLessThan(unitOf(dark, -1)!.hp);
     const tower = go(duel("Tour d'Ivoire", by(4)), "Tour d'Ivoire");
-    const into = walkIn({ ...tower, playing: 1 }, -1, by(2), null);
+    const into = walkIn({ ...tower, playing: 1 }, -1, by(2), null)!;
     expect(unitOf(into.duel, -1)!.hp).toBeLessThan(unitOf(tower, -1)!.hp);
   });
   it("pushes back whoever comes in, with Aubade", () => {
     const d = go(duel("Creuset Écarlate", by(4)), "Aubade");
-    expect(unitOf(walkIn({ ...d, playing: 1 }, -1, by(2), null).duel, -1)!.at).toEqual(by(4));
+    expect(unitOf(walkIn({ ...d, playing: 1 }, -1, by(2), null)!.duel, -1)!.at).toEqual(by(4));
     // Those already there stay.
     expect(unitOf(go(duel("Creuset Écarlate", by(2)), "Aubade"), -1)!.at).toEqual(by(2));
   });
   it("makes its target follow it with Sérénade", () => {
     const d = go(duel("Creuset Écarlate"), "Sérénade", by(4));
     expect(unitOf(d, -1)!.at).toEqual(by(1));
-    const on = walkIn(d, 0, by(-2), null).duel;
+    const on = walkIn(d, 0, by(-2), null)!.duel;
     expect(unitOf(on, -1)!.at).toEqual(by(-1));
   });
   it("stands its pillars beside everybody in it", () => {

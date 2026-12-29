@@ -3,6 +3,8 @@ import { elementOf, hit, spellHit, type Attacker, type Target } from "./damage";
 import { birthsIn, castIn, costIn, foesOf, friendsOf, heroId, homeOnly, lanceIn, limitIn, maxRange, onGround, refusalIn, roadsOf, sideOf, unitOf, unitsOf, usable, veiled, walkIn, type Duel, type Ground, type LaidBy, type Seat, type Unit } from "./duel";
 import { dist, flood, inZone, key, sees, type Cell } from "./grid";
 import { STATE_KINDS, type BuffStat, type State } from "../spell-damage";
+import { EL, LAUNCHES } from "./script";
+import { harmOf, harms, sightOf } from "./script-sight";
 import { type SimSpell } from "./spells";
 import { worthOf, type Creature } from "./summons";
 
@@ -121,12 +123,28 @@ function judge(seat: Seat, start: Duel) {
     if (n === undefined) {
       const by = unitOf(d, heroId(l.seat));
       const hits = "kind" in l ? l.kind.effects.flatMap((e) => (e.do === "hit" ? [e.hit] : [])) : l.when === "aura" ? [] : l.hits;
+      if (l.script) { n = by && !("when" in l && l.when === "aura") ? harmOf(l.script[0], l.script[1], by.atk, x.res) + (harms(l.script[0], l.script[1]) ? 40 : 0) : 0; burns.set(id, n); return n; }
       n = by ? hits.reduce((sum, h) => sum + hit((h.min + h.max) / 2, elementOf(h.el, by.atk.chars), by.atk, x.res), 0) : 0;
       if ("kind" in l) n += l.kind.effects.some((e) => e.do !== "hit") ? 40 : 0;
       else for (const e of l.extras) if (/^(ap|mp)/.test(e.kind)) n += e.min * theirAp(x) * 0.5;
       burns.set(id, n);
     }
     return n;
+  };
+  /** What a waiting line will bring: the blows of a poison, for sure when it goes off each turn, perhaps when it waits for something else. */
+  const waits = new Map<string, number>();
+  const ahead = (d: Duel, a: Duel["active"][number]) => {
+    const { line, by } = a.hook!;
+    if (!EL[line.a] && !LAUNCHES.has(line.a)) return 0;
+    const x = unitOf(d, a.who);
+    const from = x && unitOf(d, by);
+    if (!x || !from || (x.side === from.side && x.id === from.id && !EL[line.a])) return 0;
+    const id = `${a.spell}.${a.n}.${a.who}.${from.atk.power}`;
+    let n = waits.get(id);
+    if (n === undefined) waits.set(id, (n = EL[line.a] ? hit((line.dice + Math.max(line.dice, line.side)) / 2, elementOf(EL[line.a], from.atk.chars), from.atk, x.res) : harmOf(line.dice, line.side || undefined, from.atk, x.res)));
+    const sure = line.on!.some((k) => k === "TB" || k === "TE");
+    // A poison laid on an enemy, or a blow of a creature of one's own waiting for the enemy.
+    return (x.side === side ? -1 : 1) * n * (sure ? Math.min(3, a.turns < 0 ? 3 : a.turns) * 0.75 : 0.35) * (x.hero ? 1 : 0.1);
   };
   /** The way to the closest player across. */
   const nearest = (d: Duel, at: Cell) => Math.min(FAR, ...heroes(d).map((u) => road(u.at, at)));
@@ -193,6 +211,7 @@ function judge(seat: Seat, start: Duel) {
     for (const t of d.traps) if (sideOf(t.seat) === side) v += Math.max(0, ...across.map((u) => { const n = road(u.at, t.at); return burn(d, t, u) * (n <= 1 ? 0.45 : n <= 3 ? 0.35 : n <= 6 ? 0.15 : 0.03); }));
     // Poisons and heals to come.
     for (const a of d.active) {
+      if (a.stat === "hook") { v += ahead(d, a); continue; }
       if (a.stat !== "poison" && a.stat !== "regen") continue;
       const x = unitOf(d, a.who);
       if (!x) continue;
@@ -213,6 +232,7 @@ function aimsOf(d: Duel, u: Unit, s: SimSpell, j: Judge): Cell[] {
   const across = foes.filter((f) => f.hero).sort((a, b) => dist(a.at, u.at) - dist(b.at, u.at))[0]?.at ?? foes[0]?.at ?? u.at;
   if (homeOnly(s)) return [u.at, ...(s.range.max > 0 ? friendsOf(d, u.side).filter((f) => f.id !== u.id).map((f) => f.at) : [])];
   const max = maxRange(d, u, s);
+  const sight = s.script ? sightOf(s.id) : null;
   const near = (n: number, ok: (c: Cell) => boolean, by: (c: Cell) => number) =>
     d.field.cells.filter((c) => { const x = dist(c, u.at); return x >= s.range.min && x <= max && ok(c); }).map((c) => ({ c, n: by(c) })).sort((a, b) => a.n - b.n).slice(0, n).map((x) => x.c);
   if (s.lance) {
@@ -230,6 +250,14 @@ function aimsOf(d: Duel, u: Unit, s: SimSpell, j: Judge): Cell[] {
   // A trap on the way of the enemy, or where a push would throw it.
   if (s.trap) return near(4, (c) => refusalIn(d, u.id, s, c) === null, (c) => Math.abs(j.road(across, c) - 1.5) + j.road(u.at, c) * 0.2);
   const out: Cell[] = foes.map((f) => f.at);
+  if (sight) {
+    const free = (c: Cell) => refusalIn(d, u.id, s, c) === null;
+    if (sight.self || sight.mates || !sight.foes) out.push(u.at, ...friendsOf(d, u.side).map((f) => f.at));
+    if (sight.wide) out.push(...near(4, (c) => dist(c, across) > 0 && dist(c, across) <= sight.wide && free(c), (c) => dist(c, across)));
+    if (sight.lays) out.push(...near(3, free, (c) => j.road(across, c)));
+    if (sight.leaps || s.takenCell !== true) out.push(...near(sight.leaps ? 4 : 1, (c) => free(c) && !unitsOf(d).some((x) => key(x.at) === key(c)), (c) => -j.place(d, u, c)));
+    return [...new Map(out.map((c) => [key(c), c])).values()];
+  }
   if (s.glyphs.length) out.push(...near(3, (c) => refusalIn(d, u.id, s, c) === null && s.glyphs.some((g) => onGround({ at: c, zone: g.zone }, across)), (c) => -dist(c, u.at)));
   const wide = [...s.hits, ...s.moves.filter((m) => m.enemy)].reduce((n, h) => Math.max(n, String.fromCharCode(h.shape) === "P" ? 0 : h.p1), 0);
   // From beside the target, when the zone is wide enough: out of sight, or to catch several.
@@ -245,7 +273,7 @@ function aimsOf(d: Duel, u: Unit, s: SimSpell, j: Judge): Cell[] {
 /** The best turn found for one fighter before `stop`. */
 function search(start: Duel, id: number, j: Judge, stop: number, skill = 1): Node {
   const first = unitOf(start, id)!;
-  const pool = first.spells.filter((s) => usable(s) && s.level <= (first.atk.level ?? 200) && (s.hits.length || s.buffs.length || s.gifts.length || s.moves.length || s.summon || s.extras.length || s.glyphs.length || s.trap));
+  const pool = first.spells.filter((s) => usable(s) && s.level <= (first.atk.level ?? 200) && (s.hits.length || s.buffs.length || s.gifts.length || s.moves.length || s.summon || s.extras.length || s.glyphs.length || s.trap || s.script));
   /** Each depth has its share of the time: a crowded board must not use it all on the first cast. */
   const begun = performance.now();
   let pause = stop;
