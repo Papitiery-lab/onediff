@@ -2,7 +2,7 @@ import { bonusOf, boosted, total } from "./bonus";
 import { elementOf, hit, spellHit, type Attacker, type Target } from "./damage";
 import { birthsIn, castIn, costIn, foesOf, friendsOf, heroId, homeOnly, lanceIn, limitIn, maxRange, onGround, refusalIn, roadsOf, sideOf, unitOf, unitsOf, usable, veiled, walkIn, type Duel, type Ground, type LaidBy, type Seat, type Unit } from "./duel";
 import { dist, flood, inZone, key, sees, type Cell } from "./grid";
-import { STATE_KINDS, type State } from "../spell-damage";
+import { STATE_KINDS, type BuffStat, type State } from "../spell-damage";
 import { type SimSpell } from "./spells";
 import { worthOf, type Creature } from "./summons";
 
@@ -51,6 +51,8 @@ const stopped = (d: Duel, u: Unit, stat: State) => u.is[stat] && bonusOf(d.activ
 const BURDEN: Partial<Record<State, number>> = { grounded: 70, unhealable: 90, disarmed: 60, peaceful: 60, rooted: 25 };
 /** And what it brings. */
 const BOON: Partial<Record<State, number>> = { free: 30, hidden: 160, steady: 25, fixed: 25 };
+/** Marks whose effect only shows later, for the side that put them. */
+const MARK: Partial<Record<BuffStat, number>> = { vulture: 45, communion: 60, guarded: 90, rebirth: 60, infusion: 40, libation: 70, bond: 25, penance: 25 };
 /** Who hides is harder to strike. */
 const HARD = 0.35;
 
@@ -159,7 +161,7 @@ function judge(seat: Seat, start: Duel) {
       }
       const w = creature(u);
       const near = unitsOf(d).some((x) => x.hero && x.side !== u.side && dist(u.at, x.at) <= w.reach + 2);
-      v += sign * (w.hit * (near ? 1.2 : 0.7) + (w.hit ? Math.min(u.hp, 800) * 0.12 : 0) + u.hp * 0.04) * (w.once ? 0.25 : 1);
+      v += sign * (w.hit * (near ? 1.2 : 0.7) + (w.hit ? Math.min(u.hp, 800) * 0.12 : 0) + u.hp * 0.04) * (w.once ? 0.25 : 1) * (d.active.some((a) => a.stat === "cortege" && a.seat === u.seat) ? 0.5 : 1);
     }
     for (const u of friendsOf(d, side)) {
       if (!u.hero) continue;
@@ -186,6 +188,7 @@ function judge(seat: Seat, start: Duel) {
     // The states: a burden for one side is a boon for the other. They only count for the players.
     for (const u of unitsOf(d)) if (u.hero) for (const k of STATE_KINDS) v += (u.side === side ? 1 : -1) * ((u.is[k] ? (BOON[k] ?? 0) : 0) - (stopped(d, u, k) ? (BURDEN[k] ?? 0) : 0));
     for (const u of across) { const cut = bonusOf(d.active, u.id).reduce((n, a) => n + (a.stat === "erosion" ? a.value : 0), 0); if (cut) v += cut * 6; }
+    for (const a of d.active) if (MARK[a.stat] && unitOf(d, a.who)) v += (sideOf(a.seat) === side ? 1 : -1) * MARK[a.stat]! * (unitOf(d, a.who)?.hero ? 1 : 0.6);
     // A trap works once: only the enemy most likely to step on it counts.
     for (const t of d.traps) if (sideOf(t.seat) === side) v += Math.max(0, ...across.map((u) => { const n = road(u.at, t.at); return burn(d, t, u) * (n <= 1 ? 0.45 : n <= 3 ? 0.35 : n <= 6 ? 0.15 : 0.03); }));
     // Poisons and heals to come.

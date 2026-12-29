@@ -525,7 +525,7 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
     // Leaves the time to draw "working on it" first.
     setTimeout(() => {
       // The Lance and the life of a Sacrieur make the order of the spells matter: the rules of the fight look for it.
-      if ((blood || spells.some((x) => x.lance)) && !trail.carried) return setBest({ key: fightKey, turn: bestIn(training, canWalk, 1500) });
+      if ((blood || (osa && allies.length > 0) || spells.some((x) => x.lance)) && !trail.carried) return setBest({ key: fightKey, turn: bestIn(training, canWalk, 1500) });
       const own = [...spells, ...(weapon ? [weapon] : [])];
       const state = { places, active, spent: spent.ap, turn, casts: casts.filter((c) => c.by === 0), share: stateOf(null).share };
       const s = solver(own, { atk: sheet.atk, ap: sheet.ap, range: sheet.range, crit: sheet.crit }, { ...tgt, taken: 0 }, sheet.atk.level ?? 200);
