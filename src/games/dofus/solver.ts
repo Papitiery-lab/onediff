@@ -35,6 +35,8 @@ export type SolverInput = {
   /** Runes and dracorunes the player chose on locked items: kept as they are. */
   rune?: Build["rune"];
   draco?: Build["draco"];
+  /** Lines typed on locked items: nothing is added to those items. */
+  hand?: Build["hand"];
   /** The magecraft La Forge may add by itself. */
   mage?: MageOptions;
   /** Passive effects to count, by item id. */
@@ -62,6 +64,7 @@ export type SolvedBuild = {
   exo?: Build["exo"];
   rune?: Build["rune"];
   draco?: Build["draco"];
+  hand?: Build["hand"];
 };
 
 export type Progress = { gen: number; of: number; best: number; unmet: number };
@@ -136,7 +139,7 @@ function worth(f: Effect[], objectives: Objective[]): number {
 const STAT_OF = STAT_BY_ID;
 
 type Genome = (number | null)[];
-type Craft = Pick<Build, "exo" | "rune" | "draco">;
+type Craft = Pick<Build, "exo" | "rune" | "draco" | "hand">;
 /** A way to work on an item, and what it changes in the totals. */
 type Work = Omit<Variant, "f"> & { d: [stat: string, n: number][]; gain: number };
 
@@ -256,7 +259,8 @@ export function* solve(input: SolverInput): Generator<Progress, SolvedBuild[], v
   };
   const fixedRune = Object.fromEntries(Object.entries(input.rune ?? {}).filter(([s]) => input.locked[s as SlotId] != null)) as Build["rune"];
   const fixedDraco = Object.fromEntries(Object.entries(input.draco ?? {}).filter(([s]) => input.locked[s as SlotId] != null)) as Build["draco"];
-  const fixed: Craft = { exo, rune: fixedRune, draco: fixedDraco };
+  const hand = Object.fromEntries(Object.entries(input.hand ?? {}).filter(([s]) => input.locked[s as SlotId] != null)) as Build["hand"];
+  const fixed: Craft = { exo, rune: fixedRune, draco: fixedDraco, hand };
   const build = (g: Genome, craft: Craft = fixed): Build => ({
     id: "solver", at: "", name: "", cls: input.cls?.s ?? "", level: input.level, roll: input.roll, scrolls: input.scrolls, note: "", points, ...craft, passives: input.passives,
     slots: Object.fromEntries(SLOT_IDS.flatMap((s, i) => (g[i] == null ? [] : [[s, g[i] as number]]))) as Build["slots"],
@@ -323,7 +327,7 @@ export function* solve(input: SolverInput): Generator<Progress, SolvedBuild[], v
   // Locked pieces carry what the player chose on them.
   const own = SLOT_IDS.map((s) => {
     const it = input.locked[s] == null ? undefined : input.byId.get(input.locked[s] as number);
-    return it ? pieceOf(it, worked(it, fixedRune?.[s], fixedDraco?.[s], exo?.[s] != null && canExo(it, exo[s] as Exo))) : null;
+    return it ? pieceOf(it, worked(it, fixedRune?.[s], fixedDraco?.[s], exo?.[s] != null && canExo(it, exo[s] as Exo), hand?.[s])) : null;
   });
   const setLines = new Map<string, number[]>();
   const setAt = (id: number, count: number) => {
@@ -335,7 +339,7 @@ export function* solve(input: SolverInput): Generator<Progress, SolvedBuild[], v
   const fixedExos = Object.keys(exo ?? {}).length;
   const fixedDracos = Object.keys(fixedDraco ?? {}).length;
   const slotExo = SLOT_IDS.map((s) => exo?.[s]);
-  const slotWorked = SLOT_IDS.map((s) => fixedRune?.[s] != null || fixedDraco?.[s] != null);
+  const slotWorked = SLOT_IDS.map((s) => fixedRune?.[s] != null || fixedDraco?.[s] != null || hand?.[s] != null);
   type Used = { i: number; way: Way; gain: number };
 
   /** Scores a stuff worked on at its best: exos where a goal asks for one, then the best rune and dracorune of each item. */
@@ -370,7 +374,7 @@ export function* solve(input: SolverInput): Generator<Progress, SolvedBuild[], v
       let place = -1;
       for (let i = 0; i < on.length; i++) {
         const p = on[i];
-        if (p && !exos[i] && !fixedRune?.[SLOT_IDS[i]] && (mage.exo.ring || p.it.k !== "ring") && canExo(p.it, k) && (place < 0 || p.loss < on[place]!.loss)) place = i;
+        if (p && !exos[i] && !fixedRune?.[SLOT_IDS[i]] && !hand?.[SLOT_IDS[i]] && (mage.exo.ring || p.it.k !== "ring") && canExo(p.it, k) && (place < 0 || p.loss < on[place]!.loss)) place = i;
       }
       if (place < 0) continue;
       if (exos === slotExo) exos = [...slotExo];
@@ -465,7 +469,7 @@ export function* solve(input: SolverInput): Generator<Progress, SolvedBuild[], v
   /** The build as it is shown: its magecraft written down, its totals counted by the same function as everywhere else. */
   const solved = (g: Genome): SolvedBuild => {
     const { exos, used } = workOn(g);
-    const craft: { exo: NonNullable<Build["exo"]>; rune: NonNullable<Build["rune"]>; draco: NonNullable<Build["draco"]> } = { exo: {}, rune: { ...fixedRune }, draco: { ...fixedDraco } };
+    const craft: { exo: NonNullable<Build["exo"]>; rune: NonNullable<Build["rune"]>; draco: NonNullable<Build["draco"]>; hand: Build["hand"] } = { exo: {}, rune: { ...fixedRune }, draco: { ...fixedDraco }, hand };
     exos.forEach((k, i) => { if (k) craft.exo[SLOT_IDS[i]] = k; });
     for (const { i, way } of used) {
       if (way.w.rune) craft.rune[SLOT_IDS[i]] = way.w.rune;

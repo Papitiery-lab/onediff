@@ -7,19 +7,20 @@ import { ArrowRight, Ban, Lock, Search, Trash2, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { itemName, type Catalog } from "../catalog-lite";
 import { conditionText } from "../locks";
-import { applyForge, applyRune, canForge, canRune, dracoKind, dracosFor, ELEMENTS, POTIONS, TRANSCEND, worked, type Draco, type Forged, type Rune } from "../mage";
+import { applyForge, applyHand, applyRune, canForge, canRune, dracoKind, dracosFor, ELEMENTS, POTIONS, TRANSCEND, worked, type Draco, type Forged, type Rune } from "../mage";
 import { canExo, itemIcon, STAT_BY_ID, type Build, type Effect, type Exo, type Item, type SlotId } from "../model";
 import { DracoGem, Switch } from "./forge-options";
 import { ExoPicker } from "./item-picker";
 import { useMageNames } from "./mage-names";
+import { HandLines } from "./hand-lines";
 import { EffectList, StatIcon } from "./stat-icon";
 
 const SELECT = "h-11 w-full rounded-lg border border-border bg-card px-3 text-sm";
 const ACTION = "flex h-11 items-center justify-center gap-1.5 rounded-lg border border-border text-sm font-semibold hover:border-info/60";
 
 /** One worn piece, over the page: keep it or not, and what magecraft does to it. */
-export function PieceSheet({ item, slot, build, kept, cat, onKeep, onExo, onRune, onDraco, onForged, onSwap, onRemove, onBan, onClose }: {
-  item: Item; slot: SlotId; build: Build; kept: boolean; cat: Catalog; onKeep: () => void; onExo: (e: Exo | null) => void; onRune: (r: Rune | null) => void; onDraco: (d: Draco | null) => void; onForged: (x: Forged | null) => void; onSwap: () => void; onRemove: () => void; onBan: () => void; onClose: () => void;
+export function PieceSheet({ item, slot, build, kept, cat, onKeep, onExo, onRune, onDraco, onForged, onHand, onSwap, onRemove, onBan, onClose }: {
+  item: Item; slot: SlotId; build: Build; kept: boolean; cat: Catalog; onKeep: () => void; onExo: (e: Exo | null) => void; onRune: (r: Rune | null) => void; onDraco: (d: Draco | null) => void; onForged: (x: Forged | null) => void; /** The value typed for a line; null for the value: back to the one La Forge counts; null for both: all of them. */ onHand: (id: number | null, n: number | null) => void; onSwap: () => void; onRemove: () => void; onBan: () => void; onClose: () => void;
 }) {
   const t = useTranslations("Dofus");
   const lang = useLocale() as "fr" | "en";
@@ -40,9 +41,11 @@ export function PieceSheet({ item, slot, build, kept, cat, onKeep, onExo, onRune
   const before = rune ? applyRune(item.f, rune) : item.f;
   const dracos = dracosFor(item, before);
   const draco = build.draco?.[slot] && dracos.includes(build.draco[slot]!) ? build.draco[slot]! : undefined;
-  const after = worked(item, rune, draco, !!exo);
-  const pairs = draco ? before.flatMap((e, i): [Effect, Effect | undefined][] => (draco === "ebony" ? (after.some((x) => x[0] === e[0] && x[2] === e[2]) ? [] : [[e, undefined]]) : after[i][0] !== e[0] ? [[e, after[i]]] : [])) : [];
-  const gained = draco === "ebony" ? after.filter((x) => !before.some((e) => e[0] === x[0])) : [];
+  const made = worked(item, rune, draco, !!exo);
+  const hand = build.hand?.[slot];
+  const after = hand ? applyHand(item, made, hand) : made;
+  const pairs = draco ? before.flatMap((e, i): [Effect, Effect | undefined][] => (draco === "ebony" ? (made.some((x) => x[0] === e[0] && x[2] === e[2]) ? [] : [[e, undefined]]) : made[i][0] !== e[0] ? [[e, made[i]]] : [])) : [];
+  const gained = draco === "ebony" ? made.filter((x) => !before.some((e) => e[0] === x[0])) : [];
   const mageable = canExo(item, "ap") || canExo(item, "mp") || canExo(item, "range");
   const overs = item.f.filter((e) => canRune(item, item.f, `o${e[0]}`) && STAT_BY_ID[e[0]]);
   const forged = slot === "weapon" && canForge(item.f) ? build.forged : undefined;
@@ -117,6 +120,7 @@ export function PieceSheet({ item, slot, build, kept, cat, onKeep, onExo, onRune
             </div>
           </>
         )}
+        <HandLines key={`${item.i}${rune ?? ""}${draco ?? ""}`} item={item} made={made} after={after} hand={hand} roll={build.roll} onHand={onHand} />
         <details className="rounded-xl border border-border bg-background p-3" open={!mageable}>
           <summary className="cursor-pointer text-sm font-medium">{t("pieceLines")}</summary>
           <div className="mt-2 text-sm"><EffectList meta={cat.meta} effects={applyForge(after, forged)} lang={lang} /></div>

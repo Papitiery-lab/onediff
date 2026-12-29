@@ -10,7 +10,8 @@ import { CopyButton } from "@/components/common/copy-button";
 import { toast } from "@/components/common/toaster";
 import { Link, useRouter } from "@/i18n/navigation";
 import { className as classLabel, itemName } from "../catalog-lite";
-import { browse, changeClass, EFFORT, elementOf, freshDraft, inFight, place, planOf, pointsOf, readDraft, remove, tally, toggleKeep, wear, weighed, withClass, type Draft } from "../forge";
+import { browse, changeClass, EFFORT, elementOf, freshDraft, inFight, place, openedAs, PLACES, pointsOf, readDraft, remove, tally, toggleKeep, toMage, typed, wear, weighed, withClass, type Draft } from "../forge";
+import { HISTORY_KEY, readSearches, reopened, searchOf, storeSearches, withSearches, type Search as Past } from "../history";
 import { noFilters, type ItemFilters } from "../item-search";
 import { conditionText, lockIssues } from "../locks";
 import { dracoKind, dracosFor, applyRune, canRune } from "../mage";
@@ -21,6 +22,7 @@ import { ClassFigure } from "./class-figure";
 import { CharacterStage, SheetPassives, SheetStats, SheetTotals } from "./character-sheet";
 import { EL_NAME, ForgeFine, ForgeGoals, ForgeStyle, Stepper } from "./forge-goals";
 import { DRACO_COLOR, ForgeOptions } from "./forge-options";
+import { ForgeHistory } from "./forge-history";
 import { GearList } from "./gear-list";
 import { ItemPicker } from "./item-picker";
 import { ModePicker } from "./mode-ui";
@@ -39,7 +41,6 @@ type Part = "gear" | "stats" | "spells";
 /** On a phone, one step at a time: the character, the way to play, then the build. A computer shows them side by side. */
 type View = "who" | "how" | "result";
 const KEY = "1diff:dofus:forge";
-const PLACES = 16;
 
 /** A part most players leave closed: its title says what is inside. */
 function Fold({ title, hint, children }: { title: string; hint?: string; children: ReactNode }) {
@@ -75,6 +76,7 @@ export function ForgeUi() {
   const [progress, setProgress] = useState<number | null>(null);
   /** Places emptied by an exclusion: the list says so until something fills them. */
   const [excluded, setExcluded] = useState<SlotId[]>([]);
+  const [past, setPast] = useState<Past[]>([]);
   const [listText, setListText] = useState("");
   const [unknown, setUnknown] = useState<string[]>([]);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -114,12 +116,13 @@ export function ForgeUi() {
     setView(opened || (first && Object.keys(first.build.slots).length > first.kept.length) ? "result" : known || first?.build.cls ? "how" : "who");
     setDraft((cur) => {
       let d = start ?? cur;
-      if (opened) d = { ...d, build: opened, kept: SLOT_IDS.filter((s) => opened.slots[s] != null), plan: planOf(opened, cat.classBySlug.get(opened.cls)) };
+      if (opened) d = openedAs(d, opened, cat.classBySlug.get(opened.cls));
       if (known) d = Object.keys(d.build.slots).length && d.build.cls !== cls ? { ...freshDraft(newId()), options: d.options, build: { ...freshDraft(newId()).build, cls } } : { ...d, build: { ...d.build, cls } };
       if (item) d = place(d, item) ?? d;
       return withClass(d, d.build.cls);
     });
     if (toSpells) { setPart("spells"); setView("result"); }
+    if (!loaded.current) setPast(readSearches(localStorage.getItem(HISTORY_KEY)));
     loaded.current = true;
     setReady(true);
     if (opened) setResults([]);
@@ -162,7 +165,10 @@ export function ForgeUi() {
     return extra ? t("inFight", { gear: extra[0], n: extra[1] }) : `${have(k).toLocaleString(lang)}${unit(k)}`;
   };
   const goalsText = draft.objectives.map((o) => (o.mode === "atLeast" ? `${o.value}${unit(o.stat)} ${statName(o.stat)}` : statName(o.stat))).join(", ");
-  const blocked = !cls || full || draft.objectives.length === 0 || issues.length > 0;
+  const { mage } = draft.options;
+  /** Everything is kept: what is left to search is the magecraft, unless the settings forbid it all. */
+  const canMage = mage.transcend || mage.over || mage.dracoAttack || mage.dracoIvory || mage.exo.ap || mage.exo.mp || mage.exo.range;
+  const blocked = !cls || (full && !canMage) || draft.objectives.length === 0 || issues.length > 0;
   /** Moves to another step on a phone, from its top. */
   const go = (v: View) => {
     setView(v);
@@ -175,8 +181,9 @@ export function ForgeUi() {
     const [gens, pop] = EFFORT[draft.effort];
     const { passives } = draft.options;
     const stacks = Object.fromEntries(Object.keys(PASSIVE_RULES).flatMap((id) => { const it = cat.itemById.get(Number(id)); const n = it && passives[passiveKind(it)] ? stacksOf(it.i, passives.stacks) : 0; return n ? [[id, n]] : []; }));
+    const from = full ? toMage(build) : build;
     const it = solve({
-      level: build.level, roll: build.roll, scrolls: build.scrolls, cls, points: build.points, locked, exo: build.exo, rune: build.rune, draco: build.draco, mage: draft.options.mage, passives: stacks,
+      level: build.level, roll: build.roll, scrolls: build.scrolls, cls, points: build.points, locked, exo: from.exo, rune: from.rune, draco: from.draco, hand: from.hand, mage: draft.options.mage, passives: stacks,
       banned: new Set(draft.banned), objectives: weighed(draft.objectives), items: cat.items, byId: cat.itemById, setsById: cat.setById, generations: gens, population: pop, seed: Date.now() % 100000,
     });
     setProgress(0);
@@ -190,7 +197,14 @@ export function ForgeUi() {
           setResults(r.value);
           setExcluded([]);
           setPart("gear");
-          if (r.value[0]) setDraft((d) => ({ ...d, build: wear(d.build, r.value[0]) }));
+          const found = r.value[0];
+          if (found) {
+            setDraft((d) => ({ ...d, build: wear(d.build, found) }));
+            const now = new Date().toISOString();
+            // What the player had made is about to be replaced: it stays in the history too.
+            const own = at < 0 && (full || worn > draft.kept.length) ? [searchOf(build, draft.objectives, tally(draft.objectives, result.stats), now, true)] : [];
+            setPast((l) => storeSearches(withSearches(l, [searchOf(wear(build, found), draft.objectives, tally(draft.objectives, found.stats), now), ...own]), (x) => localStorage.setItem(HISTORY_KEY, x)));
+          }
           if (!window.matchMedia("(min-width: 1024px)").matches) return go("result");
           stage.current?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest" });
           return;
@@ -240,14 +254,19 @@ export function ForgeUi() {
   };
   /** To the Poutch as it is, without saving it: only the Save button adds a build to the list. */
   const tryIt = () => router.push(`/dofus/poutch?b=${sendTrial({ ...build, name: build.name.trim() || autoName }) ? TRIAL : save().id}`);
+  const keepPast = (l: Past[]) => setPast(storeSearches(l, (x) => localStorage.setItem(HISTORY_KEY, x)));
+  /** Drops a search under way. */
+  const stop = () => {
+    if (timer.current) clearTimeout(timer.current);
+    timer.current = null;
+    setProgress(null);
+  };
   const pickClass = (v: string) => {
     setClassOpen(false);
     go("who");
     if (v === build.cls) return;
     // A search under way was for the old class.
-    if (timer.current) clearTimeout(timer.current);
-    timer.current = null;
-    setProgress(null);
+    stop();
     if (cls && worn > draft.kept.length) toast(t(draft.kept.length ? "classChangedKept" : "classChanged"));
     setResults([]);
     setExcluded([]);
@@ -274,12 +293,13 @@ export function ForgeUi() {
     const exo = build.exo?.[s] && canExo(it, build.exo[s]!) ? build.exo[s] : undefined;
     const rune = !exo && build.rune?.[s] && canRune(it, it.f, build.rune[s]!) ? build.rune[s] : undefined;
     const draco = build.draco?.[s] && dracosFor(it, rune ? applyRune(it.f, rune) : it.f).includes(build.draco[s]!) ? build.draco[s] : undefined;
-    return [{ s, exo, rune, draco }];
+    return [{ s, exo, rune, draco, hand: build.hand?.[s] }];
   });
   const gems = Object.fromEntries(crafted.flatMap(({ s, draco }) => (draco ? [[s, DRACO_COLOR[dracoKind(draco)]]] : []))) as Partial<Record<SlotId, string>>;
-  const uses = [["usesExo", crafted.filter((c) => c.exo).length], ["usesDraco", crafted.filter((c) => c.draco).length], ["usesTranscend", crafted.filter((c) => c.rune?.[0] === "t").length], ["usesOver", crafted.filter((c) => c.rune?.[0] === "o").length]] as const;
+  const uses = [["usesExo", crafted.filter((c) => c.exo).length], ["usesDraco", crafted.filter((c) => c.draco).length], ["usesTranscend", crafted.filter((c) => c.rune?.[0] === "t").length], ["usesOver", crafted.filter((c) => c.rune?.[0] === "o").length], ["usesHand", crafted.filter((c) => c.hand).length]] as const;
   const sex = build.sex ?? "m";
 
+  const again = at >= 0 || worn > draft.kept.length;
   const main = (
     <button type="button" onClick={run} disabled={running || blocked} className="btn-press relative flex h-13 w-full items-center justify-center gap-2 overflow-hidden bg-brand px-3 text-base font-bold text-on-brand disabled:opacity-60">
       {running ? (
@@ -287,7 +307,7 @@ export function ForgeUi() {
           <span aria-hidden className="absolute inset-y-0 left-0 bg-white/25 transition-[width] duration-150" style={{ width: `${Math.round(progress * 100)}%` }} />
           <span className="relative whitespace-nowrap" aria-live="polite">{progress >= 1 ? t("finishing") : `${t("running")} ${Math.round(progress * 100)} %`}</span>
         </>
-      ) : at >= 0 || (results.length > 0 && worn > 0) ? <><RefreshCw className="size-5 shrink-0" aria-hidden />{draft.kept.length ? t("forgeAgain") : t("rerun")}</> : <><Hammer className="size-5 shrink-0" aria-hidden />{t("forgeFind")}</>}
+      ) : full ? <><Hammer className="size-5 shrink-0" aria-hidden />{t("forgeMage")}</> : again ? <><RefreshCw className="size-5 shrink-0" aria-hidden />{draft.kept.length ? t("forgeAgain") : t("rerun")}</> : <><Hammer className="size-5 shrink-0" aria-hidden />{t("forgeFind")}</>}
     </button>
   );
   const nameField = (
@@ -297,7 +317,7 @@ export function ForgeUi() {
     </label>
   );
   /** Why the button waits, when it does. */
-  const why = !cls ? t("forgeNeedClass") : draft.objectives.length === 0 ? t("goalNone") : full ? t("lockAll") : null;
+  const why = !cls ? t("forgeNeedClass") : draft.objectives.length === 0 ? t("goalNone") : full && !canMage ? t("forgeMageOff") : null;
   const second = "flex h-12 min-w-0 items-center justify-center gap-1.5 rounded-lg border border-border bg-card px-2 text-sm font-semibold hover:border-info/60 disabled:opacity-50";
   /** Phones: the actions stay within reach of the thumb, above the site's bar, until the page reaches their place. */
   const bar = "sticky bottom-[calc(4rem+env(safe-area-inset-bottom))] z-20 -mx-4 space-y-1 bg-background px-4 py-2 lg:backdrop-blur-md";
@@ -312,7 +332,7 @@ export function ForgeUi() {
   const stepOn = { who: 1, how: draft.kept.length ? 3 : 2, result: 3 }[view];
   const keepLine = (
     <div className="flex flex-wrap items-center gap-x-3 text-sm text-muted-foreground">
-      <p className="mr-auto">{full ? t("lockAll") : t(at >= 0 ? "forgeState" : "forgeStateFirst", { kept: draft.kept.length, left: PLACES - draft.kept.length })}</p>
+      <p className="mr-auto">{full ? t("forgeMageState") : t(again ? "forgeState" : "forgeStateFirst", { kept: draft.kept.length, left: PLACES - draft.kept.length })}</p>
       {draft.kept.length > 0 && <button type="button" onClick={() => patch({ kept: [] })} className="min-h-9 underline underline-offset-2">{t("keepNone")}</button>}
       {worn > draft.kept.length && <button type="button" onClick={() => patch({ kept: SLOT_IDS.filter((s) => build.slots[s] != null) })} className="min-h-9 underline underline-offset-2">{t("keepAll")}</button>}
     </div>
@@ -447,6 +467,12 @@ export function ForgeUi() {
             <ForgeOptions options={draft.options} cat={cat} onChange={(options) => patch({ options })} />
             <ForgeFine draft={draft} onChange={patch} />
           </Fold>
+          <Fold title={t("historyTitle")} hint={past.length ? String(past.length) : undefined}>
+            <ForgeHistory
+              list={past} cat={cat} onRemove={(s) => keepPast(past.filter((x) => x !== s))} onClear={() => keepPast([])}
+              onOpen={(s) => { const d = reopened(draft, s, newId(), (slug) => cat.classBySlug.get(slug)); if (!d) return; stop(); setResults([]); setExcluded([]); setPart("gear"); setDraft(d); go("result"); }}
+            />
+          </Fold>
           {draft.banned.length > 0 && (
             <section aria-label={t("banned")} className="space-y-2">
               <p className="text-sm text-muted-foreground">{t("banned")}</p>
@@ -561,7 +587,8 @@ export function ForgeUi() {
       {piece && open && (
         <PieceSheet
           item={open} slot={piece} build={build} kept={kept.has(piece)} cat={cat} onClose={closePiece}
-          onKeep={() => setDraft((d) => toggleKeep(d, piece))} onExo={(e) => craft(piece, (b) => ({ exo: withExo(b.exo, piece, e) }))} onRune={(r) => craft(piece, (b) => ({ rune: put(b.rune, piece, r) }))} onDraco={(v) => craft(piece, (b) => ({ draco: put(b.draco, piece, v) }))}
+          onKeep={() => setDraft((d) => toggleKeep(d, piece))} onExo={(e) => craft(piece, (b) => ({ exo: withExo(b.exo, piece, e) }))} onRune={(r) => craft(piece, (b) => ({ rune: put(b.rune, piece, r), hand: put(b.hand, piece, null) }))} onDraco={(v) => craft(piece, (b) => ({ draco: put(b.draco, piece, v), hand: put(b.hand, piece, null) }))}
+          onHand={(id, n) => craft(piece, (b) => ({ hand: id === null ? put(b.hand, piece, null) : typed(b.hand, piece, id, n) }))}
           onForged={(x) => craft(piece, () => ({ forged: x ?? undefined }))}
           onSwap={() => openPicker(piece)} onRemove={() => { setDraft((d) => remove(d, piece)); setExcluded((x) => x.filter((s) => s !== piece)); closePiece(); }}
           onBan={() => { setDraft((d) => ({ ...remove(d, piece), banned: [...new Set([...d.banned, open.i])] })); setExcluded((x) => [...x.filter((s) => s !== piece), piece]); closePiece(); toast(t("banToast")); }}

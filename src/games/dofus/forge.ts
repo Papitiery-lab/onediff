@@ -79,6 +79,26 @@ const scale = (stat: string) => HIT[stat] ?? pointWeight(ID_OF[stat] ?? 0);
 const FLOORS: Objective[] = ["range", "crit"].map((k) => ({ ...goal(k, 0, false), weight: 50 }));
 export const weighed = (list: Objective[]): Objective[] => [...list.map((o) => ({ ...o, weight: o.weight * scale(o.stat) })), ...FLOORS.filter((f) => !list.some((o) => o.stat === f.stat))];
 
+/** How many places the search fills: a pet and a mount share one. */
+export const PLACES = 16;
+/** A build opened to be looked at or made better. A complete one keeps nothing: every place locked would leave nothing to search. One still being made keeps its pieces. */
+export function openedAs(d: Draft, b: Build, cls?: ClassInfo): Draft {
+  const worn = SLOT_IDS.filter((s) => b.slots[s] != null);
+  return { ...d, build: b, kept: worn.length >= PLACES ? [] : worn, plan: planOf(b, cls) };
+}
+/** With every place kept, only the magecraft is left to search. What was typed by hand stays, all the rest is put back to be chosen again. */
+export function toMage(b: Build): Build {
+  const only = <T,>(m: Partial<Record<SlotId, T>> | undefined) => Object.fromEntries(Object.entries(m ?? {}).filter(([s]) => b.hand?.[s as SlotId])) as Partial<Record<SlotId, T>>;
+  return { ...b, exo: only(b.exo), rune: only(b.rune), draco: only(b.draco) };
+}
+/** Types the value of one line of a piece; null puts the line back as La Forge counts it. */
+export function typed(hand: Build["hand"], s: SlotId, id: number, n: number | null): Build["hand"] {
+  const rest = (hand?.[s] ?? []).filter((x) => x[0] !== id);
+  const list = n === null ? rest : [...rest, [id, n] as [number, number]];
+  const next = { ...without(hand, s) };
+  return list.length ? { ...next, [s]: list } : Object.keys(next).length ? next : undefined;
+}
+
 export const pointsOf = (d: Pick<Draft, "build" | "plan">, cls?: ClassInfo) => (d.plan ? distributePoints(d.build.level, cls, d.plan) : d.build.points);
 const topElement = (p: Build["points"]) => (["int", "str", "cha", "agi"] as const).reduce((a, k) => ((p[k] || 0) > (p[a] || 0) ? k : a));
 /** The plan that gives exactly the points of a saved build, or null: they were typed by hand. */
@@ -90,7 +110,7 @@ export function planOf(b: Build, cls?: ClassInfo): PointsPlan | null {
 }
 
 const without = <T,>(m: Partial<Record<SlotId, T>> | undefined, s: SlotId) => (m ? (Object.fromEntries(Object.entries(m).filter(([k]) => k !== s)) as Partial<Record<SlotId, T>>) : m);
-const strip = (b: Build, s: SlotId): Build => ({ ...b, slots: without(b.slots, s) ?? {}, exo: withExo(b.exo, s, null), rune: without(b.rune, s), draco: without(b.draco, s), ...(s === "weapon" ? { forged: undefined } : {}) });
+const strip = (b: Build, s: SlotId): Build => ({ ...b, slots: without(b.slots, s) ?? {}, exo: withExo(b.exo, s, null), rune: without(b.rune, s), draco: without(b.draco, s), hand: without(b.hand, s), ...(s === "weapon" ? { forged: undefined } : {}) });
 
 /** Puts an item on its place, kept. With no place named it goes to a free one, or over a piece that was only proposed. Null when every place it fits is kept. */
 export function place<D extends Pick<Draft, "build" | "kept" | "banned">>(d: D, item: Item, at?: SlotId): D | null {
@@ -112,7 +132,7 @@ export const remove = <D extends Pick<Draft, "build" | "kept">>(d: D, s: SlotId)
 /** Keeps a piece, or lets the search change it. */
 export const toggleKeep = (d: Draft, s: SlotId): Draft => ({ ...d, kept: d.kept.includes(s) ? d.kept.filter((x) => x !== s) : [...d.kept, s] });
 
-export const wear = (b: Build, r: SolvedBuild): Build => ({ ...b, slots: r.slots, exo: r.exo, rune: r.rune, draco: r.draco, forged: r.slots.weapon === b.slots.weapon ? b.forged : undefined });
+export const wear = (b: Build, r: SolvedBuild): Build => ({ ...b, slots: r.slots, exo: r.exo, rune: r.rune, draco: r.draco, hand: r.hand, forged: r.slots.weapon === b.slots.weapon ? b.forged : undefined });
 const same = (a: Build["slots"], b: Build["slots"]) => SLOT_IDS.every((s) => (a[s] ?? null) === (b[s] ?? null));
 /** The proposals that still hold every kept piece, and which of them is worn (-1: none, the player changed something). */
 export function browse(results: SolvedBuild[], d: Pick<Draft, "build" | "kept">): { list: SolvedBuild[]; at: number } {

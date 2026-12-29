@@ -124,6 +124,7 @@ export function CompareBuilds() {
             {w.exo && <span className="mt-0.5 flex items-center justify-center gap-1 font-semibold sm:justify-start">+1 <StatIcon k={w.exo} />{label(w.exo)}</span>}
             {w.rune && <span className="mt-0.5 block font-semibold">{runeName(w.item, w.rune)}</span>}
             {w.draco && <span className="mt-0.5 flex items-center justify-center gap-1 font-semibold sm:justify-start"><DracoGem kind={dracoKind(w.draco)} />{dracoName(w.draco)}</span>}
+            {w.hand && <span className="mt-0.5 block font-semibold">{t("gearHand", { n: w.hand.length })}</span>}
             {w.forged && <span className="mt-0.5 flex items-center justify-center gap-1 font-semibold sm:justify-start"><StatIcon k={w.forged.to} />{forgedName(w.forged)}</span>}
           </span>
         </>
