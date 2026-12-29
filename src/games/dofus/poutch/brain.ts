@@ -159,7 +159,7 @@ function judge(seat: Seat, start: Duel) {
       }
       const w = creature(u);
       const near = unitsOf(d).some((x) => x.hero && x.side !== u.side && dist(u.at, x.at) <= w.reach + 2);
-      v += sign * (w.hit * (near ? 1.2 : 0.7) + (w.hit ? Math.min(u.hp, 800) * 0.12 : 0) + u.hp * 0.04) * (w.once ? 0.4 : 1);
+      v += sign * (w.hit * (near ? 1.2 : 0.7) + (w.hit ? Math.min(u.hp, 800) * 0.12 : 0) + u.hp * 0.04) * (w.once ? 0.25 : 1);
     }
     for (const u of friendsOf(d, side)) {
       if (!u.hero) continue;
