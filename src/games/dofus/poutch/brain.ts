@@ -250,6 +250,8 @@ function search(start: Duel, id: number, j: Judge, stop: number, skill = 1): Nod
   const begun = performance.now();
   let pause = stop;
   const late = () => performance.now() > pause;
+  /** A depth ran out of its share: spells were left untried. */
+  let cut = false;
   // The strongest attacks first, one spell of another kind between them: when time runs out, what matters was tried.
   const power = (s: SimSpell) => (s.hits.length ? (spellHit(s.hits, s.status === "random", first.atk, NONE)?.avg ?? 0) / Math.max(1, s.ap) : 0);
   const strong = pool.filter((s) => s.hits.length).sort((a, b) => power(b) - power(a));
@@ -264,7 +266,7 @@ function search(start: Duel, id: number, j: Judge, stop: number, skill = 1): Nod
     if (!u || n.d.over !== null) return [];
     const out: Node[] = [];
     for (const s of ranked) {
-      if (late()) break;
+      if (late()) { cut = true; break; }
       if (n.spent + costIn(n.d, u, s) > allowed || limitIn(n.d, u, s)) continue;
       for (const aim of aimsOf(n.d, u, s, j)) {
         if (refusalIn(n.d, id, s, aim) !== null) continue;
@@ -299,6 +301,7 @@ function search(start: Duel, id: number, j: Judge, stop: number, skill = 1): Nod
     const w = walkIn(start, id, c);
     if (w) beam.push({ d: w.duel, acts: [{ who: id, walk: c }], spent: 0, score: j.value(w.duel) + (mover ? spot(start, first, c) - spot(start, first, first.at) : 0) });
   }
+  const promising = beam.slice(0, 2);
   const seen = new Set<string>();
   const done: Node[] = [...beam];
   for (let depth = 0; depth < 12 && beam.length && performance.now() < stop; depth++) {
@@ -312,26 +315,31 @@ function search(start: Duel, id: number, j: Judge, stop: number, skill = 1): Nod
       seen.add(same);
       next.push({ ...c, hope: hope(c) });
     }
+    // Cut before a single cast was tried: the same places again, with the share of the next depth.
+    if (!next.length && late()) continue;
     beam = next.sort((a, b) => b.hope - a.hope).slice(0, WIDTH);
     done.push(...next.sort((a, b) => b.score - a.score).slice(0, 6));
   }
   done.sort((a, b) => b.score - a.score);
   // Time was short: the best turns found are completed with the spells that brought the most, whatever the clock says. A few casts, no more.
-  if (performance.now() > stop) {
-    const best = [...new Set([...[...gains].sort((a, b) => b[1] - a[1]).map(([s]) => s), ...ranked])].slice(0, 8);
-    for (const n of done.slice(0, 2)) {
+  if (cut || performance.now() > stop) {
+    const best = [...new Set([...[...gains].sort((a, b) => b[1] - a[1]).map(([s]) => s), ...ranked])].slice(0, 12);
+    // Beside them, the place that promised the most and the one it started from: the best turn so far may leave everybody out of reach.
+    for (const n of new Set([...done.slice(0, 2), ...promising])) {
       let now = n;
       for (let more = true, casts = 0; more && casts < 6 && now.d.over === null; casts++) {
         more = false;
         for (const s of best) {
           const u = unitOf(now.d, id);
           if (!u || now.spent + costIn(now.d, u, s) > allowed || limitIn(now.d, u, s)) continue;
-          const aim = aimsOf(now.d, u, s, j).find((c) => refusalIn(now.d, id, s, c) === null);
-          if (!aim) continue;
-          const { duel, event } = castIn(now.d, id, s, aim, null);
-          const score = j.value(duel);
-          if (score <= now.score) continue;
-          now = { d: duel, acts: [...now.acts, { who: id, spell: s.id, aim }], score, spent: now.spent + event.ap };
+          // Several places to aim at: the first one allowed may bring nothing while the next one strikes.
+          const from: Node = now;
+          const tried = aimsOf(from.d, u, s, j).filter((c) => refusalIn(from.d, id, s, c) === null).slice(0, 4).map((aim) => {
+            const { duel, event } = castIn(from.d, id, s, aim, null);
+            return { d: duel, acts: [...from.acts, { who: id, spell: s.id, aim }], score: j.value(duel), spent: from.spent + event.ap };
+          }).sort((x, y) => y.score - x.score)[0];
+          if (!tried || tried.score <= now.score) continue;
+          now = tried;
           more = true;
           break;
         }
