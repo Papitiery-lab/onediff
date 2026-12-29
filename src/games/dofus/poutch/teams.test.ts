@@ -102,8 +102,24 @@ describe("the computer in a team", () => {
   const play = (d: Duel, ms = 300) => think(d, { ms }).reduce((x, a) => ("walk" in a ? (walkIn(x, a.who, a.walk)?.duel ?? x) : castIn(x, a.who, unitOf(x, a.who)!.spells.find((s) => s.id === a.spell)!, a.aim, half).duel), d);
   it("plays for each seat, against the other side only", () => {
     let d = four([hero(IOP), hero(SACRI), hero(ENI), hero(FECA)], [A, by(5), by(0, 2), by(5, 2)]);
-    for (let i = 0; i < 4; i++) d = endTurn(play(d, 1000));
-    for (const side of [0, 1] as const) expect(foesOf(d, side).filter((u) => u.hero).reduce((n, u) => n + u.hp, 0)).toBeLessThan(6000);
+    // Counted blow by blow: a Sacrieur heals its side and raises its life, shields take their share, and a Féca may only lay its glyphs. The life left says little.
+    const struck = [0, 0];
+    for (let i = 0; i < 4; i++) {
+      const { playing } = d;
+      const side = sideOf(playing);
+      let own = 0;
+      d = think(d, { ms: 1000 }).reduce((x, a) => {
+        if ("walk" in a) return walkIn(x, a.who, a.walk)?.duel ?? x;
+        const r = castIn(x, a.who, unitOf(x, a.who)!.spells.find((s) => s.id === a.spell)!, a.aim, half);
+        for (const h of r.event.hurt) if (sideOf(unitOf(x, h.id)!.seat) === side) own += h.n; else struck[side] += h.n;
+        return r.duel;
+      }, d);
+      expect(own).toBe(0);
+      expect(d.players[playing].spent.ap).toBeGreaterThanOrEqual(8);
+      d = endTurn(d);
+    }
+    // Both sides strike the other one, even when one of the two teammates only protects.
+    expect(Math.min(...struck)).toBeGreaterThan(300);
   });
   it("finishes the enemy that is about to fall", () => {
     // The same enemy twice, as close one as the other: the weak one goes first.

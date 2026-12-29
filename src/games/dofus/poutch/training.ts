@@ -1,3 +1,4 @@
+import { SACRIER } from "./blood";
 import type { Active } from "./bonus";
 import type { Best } from "./chain";
 import type { PerElement, Range3 } from "./damage";
@@ -23,11 +24,19 @@ export type Training = {
   casts: (Cast & { n: number; by: number })[];
   res: { pct: PerElement; flat: PerElement; push: number };
   grounds: Ground[]; later: NonNullable<Duel["later"]>;
+  /** What the player has left, for a Sacrieur, who gives up life and is worth more without it. Whole unless said. */
+  life?: Life;
 };
+export type Life = { hp: number; max: number };
+/** A player brought down to this share of its life by blows: a tenth of what they took does not come back. */
+export function lifeAt(full: number, pct: number): Life {
+  const lost = (full * (1 - pct / 100)) / (1 - pct / 1000);
+  return { hp: Math.max(1, Math.round(full - lost)), max: Math.round(full - lost / 10) };
+}
 /** Damage taken by the dummy outside of a cast: a poison, a mark, the end of an Éclipse. */
 export type Struck = { spell: number; n: number; by: Note["by"]; /** It came at the start of the next turn. */ next?: true };
 /** What is left of the training once something was played. */
-export type After = Pick<Training, "me" | "dummy" | "trail" | "turn" | "spent" | "active" | "traps" | "allies" | "grounds" | "later">;
+export type After = Pick<Training, "me" | "dummy" | "trail" | "turn" | "spent" | "active" | "traps" | "allies" | "grounds" | "later" | "life">;
 
 /** A life the dummy never loses. The player is half hurt, so that the heals show. */
 const ENDLESS = 1e9;
@@ -46,22 +55,29 @@ export function duelOf(t: Training): Duel {
   });
   return {
     ...d, turn: t.turn, last: Math.max(0, ...t.allies.map((a) => a.n), ...t.traps.map((l) => l.n), ...t.grounds.map((g) => g.n)),
-    players: [{ ...me, before: t.trail.meBefore, hp: Math.ceil(me.max / 2), spent: t.spent, casts: castsOf(0), mates }, { ...dummy, before: t.trail.dummyBefore }],
+    players: [{ ...me, before: t.trail.meBefore, ...(t.cls === SACRIER ? (t.life ?? { hp: me.max }) : { hp: Math.ceil(me.max / 2) }), spent: t.spent, casts: castsOf(0), mates }, { ...dummy, before: t.trail.dummyBefore }],
     active: t.active.map((a): Held => ({ ...a, seat: 0, ...(onDummy(a) ? { who: DUMMY } : {}) })), traps: t.traps.map((l) => ({ ...l, seat: 0 })), grounds: t.grounds, later: t.later,
   };
 }
 function trainingOf(d: Duel): After {
   const [me, dummy] = d.players;
   return {
-    me: me.at, dummy: dummy.at, trail: { meBefore: me.before, dummyBefore: dummy.before, carried: false }, turn: d.turn, spent: me.spent, allies: me.mates, traps: d.traps, grounds: d.grounds, later: d.later ?? [],
+    me: me.at, dummy: dummy.at, trail: { meBefore: me.before, dummyBefore: dummy.before, carried: false }, turn: d.turn, spent: me.spent, allies: me.mates, traps: d.traps, grounds: d.grounds, later: d.later ?? [], ...(me.hero.cls === SACRIER ? { life: { hp: me.hp, max: me.max } } : {}),
     // The player never takes damage here: "more damage taken" of theirs would be read as the dummy's.
     active: d.active.filter((a) => !(a.who === 0 && a.stat === "taken" && a.value > 0)).map((a) => (a.who === DUMMY && a.stat === "taken" && a.value > 0 ? { ...a, who: 0 } : a)),
   };
 }
 const struckBy = (notes: Note[]): Struck[] => notes.filter((n) => n.id === DUMMY && n.kind === "hurt" && n.n >= 1).map((n) => ({ spell: n.spell, n: Math.round(n.n), by: n.by }));
 
+/** Casts that now count as older, whose spell comes back sooner. */
+type Sooner = { n: number; turn: number }[];
+const soonerOf = (t: Training, d: Duel): Sooner => {
+  const own = t.casts.filter((c) => c.by === 0);
+  return d.players[0].casts.flatMap((c, i) => (own[i] && own[i].turn !== c.turn ? [{ n: own[i].n, turn: c.turn }] : []));
+};
+
 export type Outcome = {
-  after: After; event: Event; /** The damage of the spell itself on the dummy, critical apart. */ range: Range3 | null; crit: Range3 | null; push: number; crash: number; melee: boolean;
+  after: After; event: Event; sooner: Sooner; /** The damage of the spell itself on the dummy, critical apart. */ range: Range3 | null; crit: Range3 | null; push: number; crash: number; melee: boolean;
   /** Its lines that reach the dummy, and how far it stands from the centre: to play the same hit with another build. */ away: number;
   struck: Struck[]; /** The bonuses and states it put on anyone. */ gave: Active[]; /** Where everybody ends up, as the movements tell it. */ end: Moved; /** Where the caster ends up. */ self: Cell; put: Cell[];
 };
@@ -75,21 +91,24 @@ export function castOn(t: Training, who: number, s: SimSpell, aim: Cell): Outcom
   const after = trainingOf(duel);
   const landed = unitOf(duel, who)?.at ?? u.at;
   return {
-    gave: event.gave, after, event, range: h?.normal ?? null, crit: h?.hard ?? null, push: h?.push ?? 0, crash: end?.crashes.find((x) => x.who === "dummy")?.cells ?? 0, melee: h?.melee ?? dist(landed, t.dummy) <= 1, away: h?.away ?? 0,
+    gave: event.gave, after, event, sooner: soonerOf(t, duel), range: h?.normal ?? null, crit: h?.hard ?? null, push: h?.push ?? 0, crash: end?.crashes.find((x) => x.who === "dummy")?.cells ?? 0, melee: h?.melee ?? dist(landed, t.dummy) <= 1, away: h?.away ?? 0,
     struck: struckBy(event.notes), self: landed, put: event.born.map((n) => unitOf(duel, n)!.at),
     end: { ...after.trail, me: after.me, dummy: after.dummy, walls: t.walls, field: t.field, traps: after.traps, allies: after.allies.map((a) => ({ n: a.n, at: a.at, before: a.before })), sprung: [], crash: 0, went: 0, crashes: [] },
   };
 }
 
-/** The end of the turn: the dummy lets its own go by. `sooner`: the casts that now count as older, whose spell comes back sooner. */
-export function roundOn(t: Training): { after: After; struck: Struck[]; notes: Note[]; sooner: { n: number; turn: number }[] } {
+/** The end of the turn: the dummy lets its own go by. */
+export function roundOn(t: Training): { after: After; struck: Struck[]; notes: Note[]; sooner: Sooner } {
   const d = duelOf(t);
   const theirs = passTurn(d);
   const mine = passTurn(theirs.duel);
   const notes = [...theirs.notes, ...mine.notes];
-  const own = t.casts.filter((c) => c.by === 0);
-  const sooner = mine.duel.players[0].casts.flatMap((c, i) => (own[i] && own[i].turn !== c.turn ? [{ n: own[i].n, turn: c.turn }] : []));
-  return { after: trainingOf(mine.duel), struck: [...struckBy(theirs.notes), ...struckBy(mine.notes).map((x) => ({ ...x, next: true as const }))], notes, sooner };
+  return { after: trainingOf(mine.duel), struck: [...struckBy(theirs.notes), ...struckBy(mine.notes).map((x) => ({ ...x, next: true as const }))], notes, sooner: soonerOf(t, mine.duel) };
+}
+/** Steps to a cell with the rules of the fight, for what follows its master. */
+export function walkOn(t: Training, who: number, to: Cell): { after: After; struck: Struck[]; notes: Note[]; mp: number } | null {
+  const r = walkIn(duelOf(t), who, to);
+  return r && { after: trainingOf(r.duel), struck: struckBy(r.notes), notes: r.notes, mp: r.mp };
 }
 
 type Node = { d: Duel; damage: number; steps: Best["steps"]; seen: string };
@@ -97,12 +116,12 @@ const WIDTH = 16;
 /** Damage a cast deals to the dummy, on average. */
 const dealt = (e: Event) => e.hurt.reduce((n, h) => n + (h.id === DUMMY ? h.n : 0), 0) + e.notes.reduce((n, x) => n + (x.id === DUMMY && x.kind === "hurt" ? x.n : 0), 0);
 
-/** The most damage for the turn with a Lance, which spells lay, start from and call back: many orders are tried, for `ms` at most. A very good turn, not a proven best one. */
+/** The most damage for the turn with a Lance, which spells lay, start from and call back, or with the life of a Sacrieur, which they spend: many orders are tried, for `ms` at most. A very good turn, not a proven best one. */
 export function bestIn(t: Training, walks: boolean, ms: number): Best {
   const start = duelOf(t);
   const stop = performance.now() + ms;
   const level = t.sheet.atk.level ?? 200;
-  const pool = t.spells.filter((s) => usable(s) && s.level <= level && !s.trap && !s.moves.some((m) => m.kind === "carry" || m.kind === "throw") && (s.lance || s.hits.length || s.buffs.length));
+  const pool = t.spells.filter((s) => usable(s) && s.level <= level && !s.trap && !s.moves.some((m) => m.kind === "carry" || m.kind === "throw") && (s.lance || s.hits.length || s.buffs.length || s.extras.some((e) => e.kind === "lose" || e.kind === "life")));
   const aims = (d: Duel, s: SimSpell): Cell[] => {
     const me = d.players[0].at;
     const dummy = d.players[1].at;

@@ -4,7 +4,9 @@ import creatureSpells from "../data/creature-spells.json";
 import { damageOf, type Buff, type Extra, type Glyph, type Hit, type Move, type SpellDamage, type Summoning, type TrapKind } from "../spell-damage";
 import { applyForge, type Forged } from "../mage";
 import { itemIcon, type Effect, type Item } from "../model";
+import { BLED } from "./blood";
 import { ANYWHERE, SINGULAR } from "./feca";
+import { GOB_WAIT, GOBS, TAMED } from "./osa";
 import { inZone, same, type Cell, type RangeRule } from "./grid";
 
 type Raw = { i: number; c: number; v?: number; g?: 1; n: string; e: string; d: [string, string]; img: string; ap: number; r: [number, number]; cr: number; pt: number; cd: number; line: boolean; los: boolean; lvl: number };
@@ -64,7 +66,6 @@ export type SimSpell = {
   /** One of the elemental glyphs: a single one of them a turn. */
   elemental: boolean;
   dies: boolean;
-  clears: boolean;
   needs: SpellDamage["needs"];
   barred: SpellDamage["barred"];
   firm: SpellDamage["firm"];
@@ -98,7 +99,7 @@ const build = (s: Raw, common: boolean): SimSpell => {
     critChance: s.cr,
     perTurn: s.pt > 0 ? s.pt : null,
     perTarget: d?.perTarget ?? null,
-    cooldown: s.cd,
+    cooldown: GOBS[s.i] ? GOB_WAIT : s.cd,
     firstTurn: d?.firstTurn ?? 0,
     hits,
     crit: hits.length ? (top?.crit ?? []) : [],
@@ -125,7 +126,6 @@ const build = (s: Raw, common: boolean): SimSpell => {
     onSummons: d?.onSummons ?? null,
     elemental: /d'autres glyphes élémentaires dans le même tour/.test(s.d[0]),
     dies: !!d?.dies,
-    clears: !!d?.clears,
     needs: d?.needs ?? null,
     barred: d?.barred ?? [],
     firm: d?.firm ?? [],
@@ -171,7 +171,7 @@ export function weaponOf(it: Item | undefined, forged?: Forged): SimSpell | null
     range: { min: r[0], max: r[1], line: !!l, sight: true, diagonal: !!d }, rangeBoost: false,
     critChance: c, perTurn: m > 0 ? m : null, perTarget: null, cooldown: 0, firstTurn: 0,
     hits, crit: c > 0 ? hits.map((h) => ({ ...h, min: h.min + cb, max: h.max + cb })) : [],
-    buffs: [], maxStack: null, once: false, unsureBuffs: false, moves: [], otherMoves: false, hiddenDamage: false, trap: null, summon: null, gifts: [], extras: [], glyphs: [], freeCell: false, takenCell: false, lance: null, perHead: null, onSummons: null, elemental: false, dies: false, clears: false, needs: null, barred: [], firm: [], common: false,
+    buffs: [], maxStack: null, once: false, unsureBuffs: false, moves: [], otherMoves: false, hiddenDamage: false, trap: null, summon: null, gifts: [], extras: [], glyphs: [], freeCell: false, takenCell: false, lance: null, perHead: null, onSummons: null, elemental: false, dies: false, needs: null, barred: [], firm: [], common: false,
     status: hits.length ? "simulated" : "no",
     weapon: { others: it.f.filter((e) => WEAPON_OTHER.has(e[0])) },
   };
@@ -199,7 +199,7 @@ export function duelFamiliesOf(s: SimSpell): Family[] {
   const own = new Set<Family>(familiesOf(s));
   if (kinds.some((k) => /^(h|hp|hd|hg|sl|sm|regen|armor)$/.test(k))) own.add("guard");
   if (s.glyphs.length) own.add("trap");
-  if (kinds.some((k) => k === "d" || /^(ap|mp)[!+]?$/.test(k))) own.add("hit");
+  if (kinds.some((k) => k === "d" || k === "gobble" || /^(ap|mp)[!+]?$/.test(k))) own.add("hit");
   if (!own.size && kinds.length) own.add("bonus");
   return (["hit", "bonus", "guard", "move", "trap", "summon"] as const).filter((f) => own.has(f));
 }
@@ -218,7 +218,7 @@ const kindsOf = (s: Pick<SimSpell, "extras" | "glyphs" | "trap">) => [...s.extra
 export const partly = (s: SimSpell) => !s.lance && !WHOLE.has(s.id) && (s.hiddenDamage || s.status === "partial" || s.unsureBuffs || s.otherMoves || !!s.weapon?.others.length || UNKNOWN.test(s.text[0])
   || PLAYED.some(([told, kind]) => told.test(s.text[0]) && !kindsOf(s).some((k) => kind.test(k))));
 /** Read one by one: their text says "if", and all of it is played. Étreinte de Valkyr, then those of the Iop (iop.ts) and Pugilat, and those of the Féca (feca.ts). */
-const WHOLE = new Set([23838, 13117, 13143, 13147, 13121, 13112, 13113, 13156, 13146, ...ANYWHERE.keys(), ...SINGULAR]);
+const WHOLE = new Set([23838, 13117, 13143, 13147, 13121, 13112, 13113, 13156, 13146, ...ANYWHERE.keys(), ...SINGULAR, ...BLED, ...TAMED]);
 
 /** What a player already did with a spell, to apply its cast limits. */
 export type Cast = { spell: number; turn: number; onTarget: boolean };

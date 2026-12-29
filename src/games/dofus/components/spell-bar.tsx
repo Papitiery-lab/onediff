@@ -141,10 +141,10 @@ export function WhoButton({ img, name, ap, mp, on, life, onPick }: { img?: strin
   );
 }
 
-const PERCENT = new Set<BuffStat>(["crit", "finalDmg", "meleeDmg", "rangedDmg", "spellDmg", "taken", "res", "resEarth", "resFire", "resWater", "resAir", "meleeRes", "rangedRes", "erosion", "healTaken", "embrace"]);
-const BURDENS = new Set<BuffStat>(["noa", "condemned", "storm", "massacre", "sentence", "grounded", "peaceful", "unhealable", "disarmed"]);
+const PERCENT = new Set<BuffStat>(["crit", "finalDmg", "finalHeal", "meleeDmg", "rangedDmg", "spellDmg", "taken", "res", "resEarth", "resFire", "resWater", "resAir", "meleeRes", "rangedRes", "erosion", "healTaken", "embrace"]);
+const BURDENS = new Set<BuffStat>(["noa", "condemned", "storm", "massacre", "sentence", "grounded", "peaceful", "unhealable", "disarmed", "torment", "bond", "pillory", "vulture"]);
 /** Bonuses that have no line in the character sheet borrow the closest icon. */
-export const BONUS_ICON: Partial<Record<BuffStat, string>> = { base: "dmg", reach: "range", taken: "dmg", regen: "heal", free: "flee", res: "surv", armor: "surv", embrace: "erosion", parade: "meleeRes", noa: "pushDmg", condemned: "shield", storm: "resFire", friction: "range", massacre: "dmg", sentence: "resFire", stride: "mp", star: "surv", ataraxia: "surv", barricade: "mp", bastion: "power", barrier: "rangedRes" };
+export const BONUS_ICON: Partial<Record<BuffStat, string>> = { base: "dmg", reach: "range", taken: "dmg", regen: "heal", free: "flee", res: "surv", armor: "surv", embrace: "erosion", parade: "meleeRes", noa: "pushDmg", condemned: "shield", storm: "resFire", friction: "range", massacre: "dmg", sentence: "resFire", stride: "mp", star: "surv", ataraxia: "surv", barricade: "mp", bastion: "power", barrier: "rangedRes", torment: "heal", infusion: "heal", maim: "vit", bond: "mp", thorns: "meleeRes", pillory: "fixed", shelter: "surv", penance: "free", libation: "heal", berserk: "power", ritual: "critRes", finalHeal: "heal", vulture: "heal", cortege: "ap", bestial: "summons", communion: "surv", leash: "mp", relay: "flee", guarded: "surv", rebirth: "resFire" };
 /** Does it hold back the one who has it? */
 export const isBad = (b: { stat: BuffStat; value: number }) => (BURDENS.has(b.stat) || (b.stat === "taken" || b.stat === "poison" || b.stat === "erosion" ? b.value > 0 : b.value < 0));
 /** One spell can lengthen the range of thirty: said once. */
@@ -155,7 +155,7 @@ export function useBonusText() {
   const lang = useLocale();
   return {
     buffText: (b: { stat: BuffStat; value: number }) => (isState(b.stat) || (isMark(b.stat) && b.stat !== "embrace") ? t(`poutchBuff_${b.stat}`) : `${b.value < 0 || b.stat === "poison" ? "−" : "+"}${Math.abs(b.value).toLocaleString(lang)}${PERCENT.has(b.stat) ? " %" : ""} ${t(`poutchBuff_${b.stat}`)}`),
-    whenText: ({ turns, wait }: { turns: number; wait: number }) => (wait > 0 ? t("poutchIn", { n: wait }) : turns < 0 ? t("poutchWholeFight") : turns === 0 ? t("poutchThisTurn") : t("poutchTurns", { n: turns })),
+    whenText: ({ turns, wait }: { turns: number; wait: number }) => (wait > 0 ? t("poutchIn", { n: wait }) : turns < 0 || turns > 60 ? t("poutchWholeFight") : turns === 0 ? t("poutchThisTurn") : t("poutchTurns", { n: turns })),
   };
 }
 

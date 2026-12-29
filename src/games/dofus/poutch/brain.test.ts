@@ -78,14 +78,14 @@ describe("the computer", () => {
     }
     expect([boosts > 0, moves > 0]).toEqual([true, true]);
   }, 20000);
-  it("spends its AP even with many summons around and little time to think", () => {
+  it("spends its AP even with many summons around and hardly any time to think", () => {
     // An Osamodas with its creatures out, then the turn of a Iop.
     let d = duel(hero(2), hero(8), by(4));
     for (let i = 0; i < 2; i++) d = endTurn(endTurn(perform(d, think(d, { ms: 900 }), luck(i + 1))));
     d = endTurn(d);
     expect(unitsOf(d).filter((u) => u.side === 0 && !u.hero).length).toBeGreaterThan(1);
     const full = unitOf(d, heroId(1))!.ap;
-    for (const ms of [30, 90]) {
+    for (const ms of [0, 1, 2, 3, 5, 8, 15, 30, 90]) {
       const spent = think(d, { ms }).reduce((n, a) => n + ("spell" in a && a.who === heroId(1) ? spellIn(d, a.who, a.spell)!.ap : 0), 0);
       expect([ms, full - spent <= 3, spent]).toEqual([ms, true, spent]);
     }

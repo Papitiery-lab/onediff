@@ -3,7 +3,7 @@ import raw from "./data/spell-damage.json";
 /** b = the caster's best element, z = the worst one. */
 export type HitElement = "w" | "e" | "a" | "f" | "n" | "b" | "z";
 /** One damage line. `shape` is the zone's letter code (80 = "P", one cell). */
-export type Hit = { kind: "damage" | "steal"; el: HitElement; min: number; max: number; shape: number; p1: number; p2: number; /** 10% less per cell away from the aimed one, at most this many times. */ steps?: number; /** Its whole value with all the MP left, less as they are used. */ byMp?: true };
+export type Hit = { kind: "damage" | "steal"; el: HitElement; min: number; max: number; shape: number; p1: number; p2: number; /** 10% less per cell away from the aimed one, at most this many times. */ steps?: number; /** Its whole value with all the MP left, less as they are used. */ byMp?: true; /** Made of life: nothing of the attacker counts. */ raw?: true };
 /**
  * The states of the game that change what a fighter can do or undergo (DofusDB /spell-states). free: nobody can tackle it. grounded (Gravity): no teleport, no swap. rooted: that,
  * neither pushed nor pulled, no tackle in either way. fixed: not moved at all. steady: neither pushed nor pulled. peaceful: deals no damage. unhealable: gets no life back.
@@ -16,15 +16,17 @@ export const isState = (k: string): k is State => (STATE_KINDS as readonly strin
  * Marks of the Forgelance, which wait for something to happen. parade: its next attacker from beside is struck and pushed back. embrace: whoever attacks its bearer is eroded (value: in %).
  * noa: a push against an obstacle hurts more. Those of the Iop: condemned (Épée du Jugement protects more), storm (Tempête de Puissance; value: casts in a row), friction, massacre (value: % of its
  * losses shared around), sentence (strikes around at the end of the turn), stride (value: power for each MP walked). Those of the Féca: star (shares its armours), ataraxia (ends at the
- * first blow), barricade and bastion (value: MP or power gained when struck), barrier (a ring to come). "armor" is flat damage less for each blow, at level 1 (see `armorOf`).
+ * first blow), barricade and bastion (value: MP or power gained when struck), barrier (a ring to come). Those of the Osamodas: vulture
+ * (whoever strikes its bearer is healed; value: in %), cortege (its creatures cost less, and fall at the start of its turns), bestial (they are given up), communion (blows are shared), leash (follows its
+ * master), relay (the next swap goes through it), guarded (value: the number of who takes its blows), rebirth (healed and back where it was, a turn later). "armor" is flat damage less for each blow, at level 1 (see `armorOf`).
  */
-export const MARKS = ["parade", "embrace", "noa", "condemned", "storm", "friction", "massacre", "sentence", "stride", "star", "ataraxia", "barricade", "bastion", "barrier"] as const;
+export const MARKS = ["parade", "embrace", "noa", "condemned", "storm", "friction", "massacre", "sentence", "stride", "star", "ataraxia", "barricade", "bastion", "barrier", "torment", "infusion", "maim", "bond", "thorns", "pillory", "shelter", "penance", "libation", "berserk", "ritual", "vulture", "cortege", "bestial", "communion", "leash", "relay", "guarded", "rebirth"] as const;
 export type Mark = (typeof MARKS)[number];
 export const isMark = (k: string): k is Mark => (MARKS as readonly string[]).includes(k);
 /** base, reach = base damage and maximum range of one spell; taken = % more damage taken by the enemy hit. */
 export type BuffStat = "ap" | "mp" | "dmg" | "range" | "power" | "str" | "agi" | "cha" | "int" | "crit" | "critDmg" | "pushDmg" | "finalDmg" | "meleeDmg" | "rangedDmg" | "spellDmg" | "weaponPower" | "base" | "reach" | "summons" | "taken"
   /* In a duel only: what gets away, holds back, dodges or takes AP and MP, resists, protects (life points), or works at each turn (life points). */
-  | State | Mark | "armor" | "erosion" | "healTaken" | "vit" | "critRes" | "pushRes" | "heal"
+  | State | Mark | "armor" | "erosion" | "healTaken" | "vit" | "finalHeal" | "critRes" | "pushRes" | "heal"
   | "flee" | "lock" | "apDodge" | "mpDodge" | "apLoss" | "mpLoss" | "res" | "resEarth" | "resFire" | "resWater" | "resAir" | "meleeRes" | "rangedRes" | "shield" | "regen" | "poison";
 export type Zone = { shape: number; p1: number; p2: number };
 /** A bonus for `duration` turns (-1 = whole fight), starting `delay` turns later. */
@@ -55,7 +57,7 @@ export type Summoning = { rows: Birth[]; then: { id: number; rank: number; turns
 /**
  * What a spell does besides damage, bonuses and movements. `kind`: h.f, h.w, h.a, h.e, h.b = a heal of an element (b = the best one); hp = heal in % of the target's life;
  * hd = in % of the damage dealt; hg = life given by the caster; sl, sm = shield in % of the level or of the life; ap, mp = points taken ("!" = cannot be dodged, "+" = stolen);
- * d.<element> = poison; reveal = the hidden ones in the zone are seen; shorten = turns taken off the bonuses and losses; vit = more life, in %; otherwise a characteristic up or down, or a state. `when`: at once, at the start or the end of each turn of who has it, or once when the turns to wait are over ("late").
+ * d.<element> = poison; lose = life the caster gives up, in % of what it has left; life, eroded = neutral damage in % of the life left to the caster, or of the life no heal gives back; pace = MP given; reveal = the hidden ones in the zone are seen; shorten = turns taken off the bonuses and losses; vit = more life, in %; otherwise a characteristic up or down, or a state. `when`: at once, at the start or the end of each turn of who has it, or once when the turns to wait are over ("late").
  * `to`: 1 = the caster wherever it is, then in the zone: 2 = the caster, 4 = the heroes of its side, 8 = its summons, 16 = the heroes across, 32 = their summons. `each`: once for each enemy in the zone.
  */
 export type Extra = { kind: string; min: number; max: number; turns: number; wait: number; when: "now" | "start" | "end" | "late"; to: number; zone: Zone; each: boolean; /** Only these creatures. */ only?: number[] };
@@ -111,8 +113,6 @@ export type SpellDamage = {
   gifts: Buff[];
   /** The caster goes away with the spell (creatures). */
   dies: boolean;
-  /** It sends the caster's summons away. */
-  clears: boolean;
   /** State a creature must be in to cast it: "evolved" (a turret at its last stage, not played here), "calm" or "changed" (Lapino). */
   needs: "evolved" | "calm" | "changed" | null;
   /** The states its caster cannot be in. */
@@ -126,7 +126,7 @@ type BuffRow = [BuffStat, number, number, number, number?, number?, (0 | 1 | 2)?
 type MoveRow = [MoveKind, number, number, number, number, 0 | 1, Move["caster"], 0 | 1, 0 | 1, Move["when"], 1?];
 type TrapRow = ["h", "d" | "s", HitElement, number, number, number, number, number, number, number, 0 | 1 | 2] | ["m", ...MoveRow] | ["p" | "t", number, number, number, number, number] | ["s", State, number, number, number, number];
 type ExtraRow = [string, number, number, number, number, 0 | 1 | 2 | 3, number, number, number, number, (0 | 1)?, number[]?];
-type Entry = { no?: State[]; fm?: string[]; tc?: 1; ln?: [LanceRule["use"], LanceRule["back"], 0 | 1, 0 | 1, 0 | 1]; ld?: { ri?: [Row, number]; bu?: Row; li?: Row; ar?: Row; ci?: [Row, number, number, number, number]; bo?: number; ec?: 1 }; pe?: [number, number, number, number, 0 | 1, number?]; j?: [Row[], Row[]]; s: "ok" | "p" | "r" | "x" | "u"; bu?: 1; rb?: 1; fc?: 1; pg?: number; ms?: number; ic?: number; mv?: MoveRow[]; mx?: 1; su?: [[number, number, number, number, number, number, number[], -1 | 0 | 1][], [number, number, number] | null, number, number, 0 | 1]; gv?: [BuffStat, number, number, number, number, number, number, number][]; die?: 1; clr?: 1; st?: 135 | 4168 | 4169; tr?: [number, number, number, TrapRow[], 0 | 1]; xt?: ExtraRow[]; gl?: [Glyph["when"], number, number, number, number, Row[], ExtraRow[]][]; r: [number, number, Row[], Row[], BuffRow[]][] };
+type Entry = { no?: State[]; fm?: string[]; tc?: 1; ln?: [LanceRule["use"], LanceRule["back"], 0 | 1, 0 | 1, 0 | 1]; ld?: { ri?: [Row, number]; bu?: Row; li?: Row; ar?: Row; ci?: [Row, number, number, number, number]; bo?: number; ec?: 1 }; pe?: [number, number, number, number, 0 | 1, number?]; j?: [Row[], Row[]]; s: "ok" | "p" | "r" | "x" | "u"; bu?: 1; rb?: 1; fc?: 1; pg?: number; ms?: number; ic?: number; mv?: MoveRow[]; mx?: 1; su?: [[number, number, number, number, number, number, number[], -1 | 0 | 1][], [number, number, number] | null, number, number, 0 | 1]; gv?: [BuffStat, number, number, number, number, number, number, number][]; die?: 1; st?: 135 | 4168 | 4169; tr?: [number, number, number, TrapRow[], 0 | 1]; xt?: ExtraRow[]; gl?: [Glyph["when"], number, number, number, number, Row[], ExtraRow[]][]; r: [number, number, Row[], Row[], BuffRow[]][] };
 const STATUS = { ok: "ok", p: "partial", r: "random", x: "undecoded", u: "none" } as const;
 const DATA = raw as unknown as Record<string, Entry>;
 const hit = (r: Row): Hit => ({ kind: r[0] === "s" ? "steal" : "damage", el: r[1], min: r[2], max: r[3], shape: r[4], p1: r[5], p2: r[6], ...(r[7] ? { steps: r[7] } : {}), ...(r[8] ? { byMp: true as const } : {}) });
@@ -180,7 +180,6 @@ export function damageOf(spellId: number): SpellDamage | null {
     perHead: d.pe ? { n: d.pe[0], zone: { shape: d.pe[1], p1: d.pe[2], p2: d.pe[3] }, all: !!d.pe[4], ...(d.pe[5] ? { most: d.pe[5] } : {}) } : null,
     onSummons: d.j ? { hits: d.j[0].map(hit), crit: d.j[1].map(hit) } : null,
     dies: !!d.die,
-    clears: !!d.clr,
     needs: d.st ? ({ 135: "evolved", 4168: "calm", 4169: "changed" } as const)[d.st] : null,
     barred: d.no ?? [],
     firm: d.fm ?? [],

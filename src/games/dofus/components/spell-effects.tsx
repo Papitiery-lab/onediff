@@ -70,6 +70,11 @@ function useExtraText(atk: Attacker) {
     if (k === "hp") return { icon: "heal", text: `${t("koliHealsPct", { n })}${later}` };
     if (k === "hd") return { icon: "heal", text: t("koliHealsDealt", { n }) };
     if (k === "hg") return { icon: "heal", text: t("koliGivesLife", { n }) };
+    if (k === "lose") return { icon: "vit", text: t("koliGivesUp", { n }) };
+    if (k === "life") return { icon: "resNeutral", text: t("koliLifeHit", { n }) };
+    if (k === "eroded") return { icon: "erosion", text: t("koliErodedHit", { n }) };
+    if (k === "gobble") return { icon: "resNeutral", text: t("koliGobble", { n }) };
+    if (k === "pace") return { icon: "mp", text: `${t("koliPace", { n })}${lasts}` };
     if (k === "sl") return { icon: "shield", text: `${t(e.each ? "koliShieldEach" : "koliShield", { n: Math.floor((e.min * (atk.level ?? 200)) / 100).toLocaleString(lang) })}${lasts}` };
     if (k === "sm") return { icon: "shield", text: `${t("koliShieldPct", { n })}${lasts}` };
     if (k === "d" && el && e.when === "late") return { icon: `res${upper(el)}`, text: `${t("koliLate", { el: t(`poutchEl_${el}`), n })} (${t("poutchIn", { n: e.wait })})` };
