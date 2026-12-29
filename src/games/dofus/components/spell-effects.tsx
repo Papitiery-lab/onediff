@@ -2,6 +2,7 @@
 
 /* What a spell does beside its damage, in words: heals, shields, AP and MP, poisons, traps and glyphs. Shared by the Poutch and the Kolizeum. */
 import { useLocale, useTranslations } from "next-intl";
+import { stateName } from "../poutch/script";
 import { Move } from "lucide-react";
 import { elementOf, type Attacker } from "../poutch/damage";
 import type { Note } from "../poutch/duel";
@@ -22,8 +23,8 @@ export const NOTE_COLOR: Record<Note["kind"], string> = { hurt: "#dc2626", heal:
 export function useNoteText() {
   const t = useTranslations("Dofus");
   const lang = useLocale();
-  return ({ kind, n, odds, state }: Pick<Note, "kind" | "n" | "odds" | "state">) => {
-    if (kind === "state") return state === "lanceBack" ? t("koliLanceBack") : state === "lanceLaid" ? t("koliLanceLaid") : state === "seen" ? t("koliSeen") : state === "shorten" ? t("koliShortened", { n: Math.abs(n) }) : t(`poutchBuff_${state ?? "free"}`);
+  return ({ kind, n, odds, state, mark }: Pick<Note, "kind" | "n" | "odds" | "state" | "mark">) => {
+    if (kind === "state") return state === "mark" ? (stateName(mark ?? 0)?.[lang === "en" ? 1 : 0] ?? "") : state === "lanceBack" ? t("koliLanceBack") : state === "lanceLaid" ? t("koliLanceLaid") : state === "seen" ? t("koliSeen") : state === "shorten" ? t("koliShortened", { n: Math.abs(n) }) : t(`poutchBuff_${state ?? "free"}`);
     if (odds) return t("koliOdds", { sign: n < 0 ? "−" : "+", max: odds.max, what: t(`stat.${kind as "ap" | "mp"}`), chance: Math.round(odds.chance * 100) });
     const v = Math.abs(n).toLocaleString(lang, { maximumFractionDigits: kind === "ap" || kind === "mp" ? 1 : 0 });
     if (kind === "hurt") return `−${v}`;
