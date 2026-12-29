@@ -2,7 +2,7 @@ import type { Extra, Hit } from "../spell-damage";
 import { AFTER, apply, type Roll, type Told } from "./duel-effects";
 import { blow } from "./duel-lance";
 import { alter, foesOf, heroId, holdOf, onGround, sideOf, unitAt, unitOf, unitsOf, type Duel, type Ground, type Held, type Note, type Seat, type Unit } from "./duel-state";
-import { AEGIS, ATARAXIA, BARRICADE, BARRIER, BASTION, CHAR_OF, DEFIANCE, ELEMENT, EXCURSION, LANTERN, MOVE, SHIELD, THINGS, WARNED, WARNING, WATCH } from "./feca";
+import { AEGIS, ATARAXIA, BARRICADE, BARRIER, BASTION, CHAR_OF, DEFIANCE, ELEMENT, EXCURSION, FECA, LANTERN, MOVE, SHIELD, THINGS, WARNED, WARNING, WATCH } from "./feca";
 import { dist, same, type Cell } from "./grid";
 import type { SimSpell } from "./spells";
 
@@ -14,7 +14,7 @@ const NEAR = { shape: 67, p1: 2, p2: 0 };
 
 /** The Star, for friends who are not Féca: these have their armours without it. */
 const starred = (d: Duel, u: Unit, spell: number, to: Unit[]): Duel =>
-  add(d, to.filter((x) => x.side === u.side && x.id !== u.id && !(x.hero && d.players[x.seat].hero.cls === "1") && !(x.mate && THINGS.includes(x.mate.creature.id))).map((x) => ({ who: x.id, seat: u.seat, stat: "star", value: 1, turns: 2, wait: 0, spell, n: 3 * AFTER })));
+  add(d, to.filter((x) => x.side === u.side && x.id !== u.id && !(x.hero && d.players[x.seat].hero.cls === FECA) && !(x.mate && THINGS.includes(x.mate.creature.id))).map((x) => ({ who: x.id, seat: u.seat, stat: "star", value: 1, turns: 2, wait: 0, spell, n: 3 * AFTER })));
 const own = (d: Duel, seat: Seat): Ground[] => d.grounds.filter((g) => g.seat === seat && g.when === "aura" && !!ELEMENT[g.spell]);
 
 /** Sets off the elemental glyphs of a Féca on this cell, each once a turn: they strike the enemies inside, and give the Star to the friends. */

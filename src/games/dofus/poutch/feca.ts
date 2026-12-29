@@ -4,6 +4,8 @@ import type { BuffStat } from "../spell-damage";
  * The Féca: its glyphs, the armours they give, the Star of the Shepherd that shares them, and its shields. Read in the game data (conditions and masks of each spell); what they do in a fight is
  * in duel-feca.ts. TO CHECK IN THE GAME: 15 % of the element once, not twice; how long the MP of Barricade and the power of Bastion stay; the enemy who takes the blows of its own side when Égide is aimed at it.
  */
+/** The class, by its name on the site. */
+export const FECA = "feca";
 export const BARRICADE = 12979;
 export const BASTION = 12995;
 export const SHIELD = 12982;
