@@ -443,6 +443,16 @@ export function walkIn(d: Duel, who: number, to: Cell, roll: Roll = null): Told 
   return { duel: calmed(mourned(d, noted(d, u.hero && duel.over === null ? led(duel, u.seat) : duel))), notes: [...told, ...split.notes, ...wounds.notes], mp: n, ap, held: n - cells, to: c, sprung: end.sprung, dead: gone };
 }
 
+/** Somebody put on a cell without walking there: what lies on it and the auras work. */
+export function putIn(d: Duel, who: number, to: Cell): Told {
+  const u = unitOf(d, who)!;
+  const end = stepTo("me", to, seenFrom(d, u));
+  const put = heldUp(d, { ...d, players: placed(d, u, end) }, null).duel;
+  const burst = end.sprung.length ? blast(put, u, across(d, u.side), end.sprung, null) : { duel: put, notes: [] };
+  const airs = aurasIn(d, burst.duel, null);
+  return { duel: calmed(noted(d, bury(airs.duel).duel)), notes: [...burst.notes, ...airs.notes] };
+}
+
 /**
  * The turn of the next player still standing. In order: what works at the end of a turn, then the AP and MP come back; what works at the start of the next one; then what the player
  * who starts had cast wears off by a turn, and its summons follow the clock.
@@ -520,7 +530,8 @@ export function passTurn(d: Duel, roll: Roll = null): Told {
   if (next.over !== null) return { duel: next, notes };
   { const r = aurasIn(d, next, roll); next = r.duel; notes.push(...r.notes); }
   for (const x of unitsOf(next).filter((u) => u.seat === playing)) { const r = drain(next, x.id, roll); next = r.duel; notes.push(...r.notes); }
-  return { duel: calmed(mourned(d, noted(d, next))), notes };
+  // A state that went as fast as it came is not worth a word.
+  return { duel: calmed(mourned(d, noted(d, next))), notes: notes.filter((n) => n.state !== "mark" || next.active.some((a) => a.who === n.id && a.mark === n.mark)) };
 }
 /** An Éclipse comes to its end: a disc strikes around its cell and leaves the Lance there, or a crescent protects its caster when it stands there. */
 function eclipsed(d: Duel, due: NonNullable<Duel["later"]>[number], roll: Roll): Told {

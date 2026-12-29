@@ -37,6 +37,7 @@ import { PoutchBoard, type Fx, type Tint, type TrapMark } from "./poutch-board";
 import { STATE_KINDS } from "../spell-damage";
 import { After, BONUS_ICON, FamilyTabs, MySpells, SpellList, tidy, useBonusText, WeaponButton, WhoButton, type Tab } from "./spell-bar";
 import { SpellCard } from "./spell-card";
+import { groundMarks } from "./ground-marks";
 import { glyphColor, NOTE_COLOR, trapColor, useNoteText } from "./spell-effects";
 import { EL_COLOR, StatIcon, StatText } from "./stat-icon";
 import { TipCard, useTip } from "./tip";
@@ -91,7 +92,7 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved, edit }: Seat & { 
   const num = (n: number) => Math.round(n).toLocaleString(lang);
   const arena = ARENAS.find((a) => a.id === setup.arena) ?? null;
   const [d, setD] = useState<Duel>(() => {
-    return newDuel({ heroes: setup.seats.map((f) => heroOf(f, builds, cat)), cells: startsOf(arena, setup.seats.length / 2), walls: arena?.walls ?? new Set(), field: arena?.field ?? TRAINING });
+    return newDuel({ heroes: setup.seats.map((f) => heroOf(f, builds, cat)), cells: startsOf(arena, setup.seats.length / 2), walls: arena?.walls ?? new Set(), field: arena?.field ?? TRAINING, roll: Math.random });
   });
   const team = setup.seats.length > 2;
   const [who, setWho] = useState(0);
@@ -364,6 +365,7 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved, edit }: Seat & { 
   /** What lies on the ground: the traps of the player, the glyphs of both, and what is being aimed. */
   const cellsOf = (on: (c: Cell) => boolean) => d.field.cells.filter((c) => !d.walls.has(key(c)) && on(c));
   const ground: TrapMark[] = [
+    ...groundMarks(d, (id) => spellAny(id)?.name[en] ?? ""),
     ...d.grounds.map((g) => ({ n: g.n, at: g.at, cells: cellsOf((c) => onGround(g, c)), color: glyphColor(g, d.players[g.seat].hero.sheet.atk), label: spellAny(g.spell)?.name[en] ?? "", glyph: sideOf(g.seat) ? "foe" as const : "me" as const })),
     ...(spell && aim ? spell.glyphs.slice(0, 1).map((g) => ({ n: 0, at: aim, cells: cellsOf((c) => onGround({ at: aim, zone: g.zone }, c)), color: glyphColor(g, me!.atk), label: spell.name[en], glyph: "me" as const })) : []),
     ...seen.traps.map((l, i) => ({ n: i + 1, at: l.at, cells: cellsOf((c) => covers(l, c)), color: trapColor(l.kind, d.players[l.seat].hero.sheet.atk), label: spellAny(l.spell)?.name[en] ?? "" })),
@@ -463,7 +465,7 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved, edit }: Seat & { 
 
   return (
     <FullPage label={t(`koliMode_${setup.seats.length / 2 as 1 | 2 | 3}`)}>
-      <PoutchBoard field={d.field} insets={{ top: topH, bottom: dockH }} me={d.players[0].at} dummy={seen.players[1].at} walls={d.walls} tint={tint} onCell={tap} aim={spell ? allowed(aimed) ?? allowed(pinned) : mine ? (road?.c ?? null) : null} carried={false}
+      <PoutchBoard field={d.field} insets={{ top: topH, bottom: dockH }} me={d.players[0].at} dummy={seen.players[1].at} walls={d.walls} tint={tint} onCell={tap} aim={spell ? allowed(aimed) ?? allowed(pinned) : mine ? (road?.c ?? null) : null} carried={false} lifted={new Set(everyone.filter((u) => u.on !== null).map((u) => u.id))}
         who={mine ? who : d.over !== null ? 0 : npc.queue ? npc.who : heroId(d.playing)} onAlly={(n) => { const u = unitOf(seen, n); return !!u && (!spell ? u.seat === 0 : zones.get(key(u.at)) === "range"); }}
         onDummy={!!spell && zones.get(key(seen.players[1].at)) === "range"}
         allies={everyone.filter((u) => u.id > 0 || u.seat > 1).map((u) => ({ ...(u.hero ? { hero: looks[u.seat] } : {}), n: u.id, at: u.at, img: imgOf(u), label: nameOf(u), object: isObject(u), lance: u.mate?.creature.id === LANCE, foe: u.side === 1, life: u.hp / u.max, shield: u.shield / u.max }))}

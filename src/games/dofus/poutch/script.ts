@@ -155,9 +155,11 @@ export function flagsOf(state: number): Flag[] {
   if (!f) flags.set(state, (f = STATES[state]?.[2] ? (String(STATES[state][2]).split(",") as Flag[]) : []));
   return f;
 }
-export const stateName = (state: number): [string, string] | null => (STATES[state] ? [STATES[state][0], STATES[state][1] || STATES[state][0]] : null);
+export const stateName = (state: number): [string, string] | null => (STATES[state] ? [STATES[state][0], STATES[state][1] && !STATES[state][1].startsWith("[!]") ? STATES[state][1] : STATES[state][0]] : null);
+/** "Tour Roublard" comes back every turn, and only times its bombs. */
+const CLOCKS = new Set([2483]);
 /** States the game keeps to itself. */
-export const isSilent = (state: number) => !STATES[state] || STATES[state][3] === 1;
+export const isSilent = (state: number) => !STATES[state] || STATES[state][3] === 1 || CLOCKS.has(state);
 
 /** States that no spell gives: they only say that a fighter knows a spell, at which rank ("Mot de Jouvence rang 3", "Téléportation (sélection)", "Karcham"). By the name of the spell, lower case. */
 let known: Map<string, number[]> | null = null;

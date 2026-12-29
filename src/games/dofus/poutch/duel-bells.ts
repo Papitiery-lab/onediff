@@ -16,7 +16,7 @@ export const isBell = (id: number) => id >= 11 && id <= 16;
 /** How many allies, enemies, and both stand in it. */
 export const CROWD = { friends: 33277, foes: 33278, all: 33284 };
 
-export type Bell = { id: number; seat: Seat; who: number; at: Cell; /** 1 to 4. */ size: number };
+export type Bell = { id: number; seat: Seat; who: number; at: Cell; /** 1 to 4. */ size: number; /** The spell that gave it. */ spell: number };
 const bells = (a: Held, what: number) => a.stat === "tune" && a.wait === 0 && a.tune!.a === what;
 /** The auras in play. */
 export function bellsOf(d: Pick<Duel, "active" | "players">): Bell[] {
@@ -26,7 +26,7 @@ export function bellsOf(d: Pick<Duel, "active" | "players">): Bell[] {
   const all = unitsOf(d as Duel);
   return on.flatMap((a) => {
     const u = all.find((x) => x.id === a.who);
-    return !u || off.some((o) => o.who === a.who && o.tune!.n === a.tune!.n) ? [] : [{ id: a.tune!.n, seat: a.seat, who: a.who, at: u.at, size: a.value }];
+    return !u || off.some((o) => o.who === a.who && o.tune!.n === a.tune!.n) ? [] : [{ id: a.tune!.n, seat: a.seat, who: a.who, at: u.at, size: a.value, spell: a.spell }];
   });
 }
 export const holds = (b: Bell, c: Cell) => b.size >= 4 || dist(b.at, c) <= b.size;

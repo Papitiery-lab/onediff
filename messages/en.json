@@ -8924,6 +8924,7 @@
     "poutchWhy_trapped": "A trap is already on this cell",
     "poutchHelpTrap": "Tap a blue cell to lay your trap.",
     "poutchGlyphLaid": "Glyph laid",
+    "poutchLaid": "Placed on the board",
     "poutchTrapLaid": "trap laid",
     "poutchTrapBy_me": "set off by you",
     "poutchTrapBy_dummy": "set off by the Poutch",
