@@ -8769,6 +8769,7 @@
     "poutchEl_air": "Air",
     "poutchMap": "Map",
     "poutchArena": "{n, select, koalaks {Koalak arena} kolizeum {Kolizeum arena} craqueleurs {Crackler arena} dopeuls {Dopple arena} other {Arena}}",
+    "ankamaCredit": "Game images: property of Ankama Games",
     "poutchArenaDuel": "Duel",
     "poutchArenaTeam": "Teams",
     "poutchArenaFree": "No obstacle",

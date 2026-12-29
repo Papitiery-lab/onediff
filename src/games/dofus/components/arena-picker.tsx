@@ -25,17 +25,18 @@ export function ArenaPlan({ arena, className }: { arena: Arena | null; className
   );
 }
 
-/** The Kolizeum arenas to choose from, each recognised by its plan. `null` is the training field. */
-export function ArenaPicker({ value, onChange }: { value: number | null; onChange: (id: number | null) => void }) {
+/** The Kolizeum arenas to choose from, each recognised by its plan. `null` is the training field. With a `size` of team, the arenas played at that size come first. */
+export function ArenaPicker({ value, size, onChange }: { value: number | null; size?: number; onChange: (id: number | null) => void }) {
   const t = useTranslations("Dofus");
+  const fits = (a: Arena | null) => !a || size === undefined || a.team === size > 1;
   return (
     <div className="space-y-2 rounded-xl border border-border bg-card p-2">
       <div role="radiogroup" aria-label={t("poutchMap")} className="grid grid-cols-2 gap-1.5 sm:grid-cols-5">
-        {[null, ...ARENAS].map((a) => {
+        {[null, ...ARENAS.filter(fits), ...ARENAS.filter((a) => !fits(a))].map((a) => {
           const on = value === (a?.id ?? null);
           return (
             <button key={a?.id ?? 0} type="button" role="radio" aria-checked={on} onClick={() => onChange(a?.id ?? null)} className={cn("flex flex-col items-center justify-between gap-1 rounded-lg border p-1.5 text-xs", on ? "border-info bg-info/15 font-semibold ring-1 ring-info" : "border-border bg-background hover:border-info/50")}>
-              <ArenaPlan arena={a} className="h-16 w-full" />
+              <ArenaPlan arena={a} className={cn("h-16 w-full", !on && !fits(a) && "opacity-45")} />
               <span className="leading-tight">{a ? t("poutchArena", { n: a.name }) : t("poutchTraining")}</span>
               <span className="text-muted-foreground">{a ? t(a.team ? "poutchArenaTeam" : "poutchArenaDuel") : t("poutchArenaFree")}</span>
             </button>

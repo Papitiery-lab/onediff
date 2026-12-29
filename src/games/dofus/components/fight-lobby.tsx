@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 import { className as classLabel, type Catalog } from "../catalog-lite";
 import { buildName } from "../gallery";
 import { newBuild, type Build } from "../model";
+import { AnkamaCredit } from "./ankama-credit";
 import { arenaFor, ARENAS } from "../poutch/arenas";
 import { randomFoe, redrawn, resized, type AnyBuild, type Fighter, type Setup } from "../poutch/setup";
 import { ArenaPicker, ArenaPlan } from "./arena-picker";
@@ -191,8 +192,9 @@ export function FightLobby({ mode, first, cat, builds, saved, onEdit, onPoutch, 
                   <ArenaPlan arena={arena} className="h-11 w-14" /><b className="flex-1 text-left text-sm">{arena ? t("poutchArena", { n: arena.name }) : t("poutchTraining")}</b><ChevronDown className={cn("size-4 transition-transform", open === "arena" && "rotate-180")} aria-hidden />
                 </button>
               </div>
-              {open === "arena" && <div ref={reveal} className="scroll-mt-2"><ArenaPicker value={setup.arena} onChange={(id) => { setSetup({ ...setup, arena: id }); setOpen(null); }} /></div>}
+              {open === "arena" && <div ref={reveal} className="scroll-mt-2"><ArenaPicker size={size} value={setup.arena} onChange={(id) => { setSetup({ ...setup, arena: id }); setOpen(null); }} /></div>}
               <p className="rounded-lg bg-mustard/15 px-3 py-2 text-xs">{t("koliNotPlayed")}</p>
+              <AnkamaCredit />
             </>
           )}
         </div>

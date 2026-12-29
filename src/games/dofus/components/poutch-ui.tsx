@@ -41,6 +41,7 @@ import { GearPicker, type Pasted } from "./gear-picker";
 import { groundMarks } from "./ground-marks";
 import { DamageNotes, EffectDetail, glyphColor, NOTE_COLOR, TrapDetail, trapColor, trapEl, useNoteText } from "./spell-effects";
 import { EffectList, EL_COLOR, EL_STAT, StatIcon, StatText } from "./stat-icon";
+import { AnkamaCredit } from "./ankama-credit";
 import { ArenaPicker } from "./arena-picker";
 import { FullPage, FullScreenButton, GLASS, ICON_BUTTON, Panel, useHeight } from "./full-screen";
 import { FILL, PoutchBoard, type Fx, type Tint } from "./poutch-board";
@@ -977,6 +978,7 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
               {buildId === PASTED && pasted?.changed && !pasted.read && <button type="button" onClick={keepList} className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg border border-border px-4 text-sm font-medium hover:bg-muted"><Save className="size-4" aria-hidden />{t("poutchKeep")}</button>}
               {officialArt(cls, (build as Build | null)?.sex ?? "m") && <p className="text-xs text-muted-foreground">{t("artCredit")}</p>}
               </>}
+              <AnkamaCredit />
             </>
           )}
           {open === "map" && <ArenaPicker value={arenaId} onChange={chooseArena} />}

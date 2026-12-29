@@ -10,6 +10,7 @@ import { clampView, closeView, groupView, keepIn, wholeView, worldAt, zoomAt, ty
 import { cellAt, dist, key, type Cell, type Field } from "../poutch/grid";
 import { ArenaDecor, Block, diamond, parse, px, sizeOf, TOP, W } from "./arena-decor";
 import { dummyArt } from "../ankama-art";
+import { AnkamaCredit } from "./ankama-credit";
 import { ClassFigure } from "./class-figure";
 import { StatIcon } from "./stat-icon";
 import { LanceFigure } from "./lance-ui";
@@ -101,8 +102,9 @@ export function Dummy({ x, y, hurt }: { x: number; y: number; hurt: number | nul
   const art = dummyArt();
   if (art) return (
     <g style={{ transform: `translate(${x}px, ${y}px)` }} className="motion-safe:transition-transform motion-safe:duration-300">
-      <ellipse cy={1} rx={13} ry={5.5} fill="#000" opacity={0.3} />
-      <g key={hurt ?? 0} className={cn(hurt !== null && "poutch-shake")}><image href={art} x={-33} y={-61} width={66} height={66} /></g>
+      <ellipse cy={1} rx={17} ry={8} fill="#fff3d6" opacity={0.75} />
+      <ellipse cy={1} rx={13} ry={5.5} fill="#000" opacity={0.35} />
+      <g key={hurt ?? 0} className={cn(hurt !== null && "poutch-shake")}><image href={art} x={-40} y={-74} width={80} height={80} style={{ filter: "brightness(1.2) drop-shadow(0 0 1px #160d12)" }} /></g>
     </g>
   );
   return (
@@ -448,6 +450,7 @@ export function PoutchBoard({ field, insets, me, dummy, walls, tint, onCell, onA
           </g>
         </svg>
       )}
+      <AnkamaCredit style={{ top: insets.top + 6 }} className="pointer-events-none absolute right-3 z-[5] rounded bg-[#160d12]/70 px-1.5 py-0.5 text-[11px]" />
       {near.k > all.k && (
         <button type="button" onClick={() => { setHeld(null); setWhole(!whole); }} aria-label={whole ? labels.close : labels.whole} title={whole ? labels.close : labels.whole} style={{ bottom: insets.bottom + 8 }} className="absolute right-2 z-10 grid size-11 place-items-center rounded-xl border border-white/20 bg-[#160d12]/85 text-white">
           {whole ? <ZoomIn className="size-5" aria-hidden /> : <Maximize2 className="size-5" aria-hidden />}
