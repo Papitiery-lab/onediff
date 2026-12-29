@@ -2,7 +2,6 @@ import type { Extra, Hit } from "../spell-damage";
 import { AFTER, apply, type Roll, type Told } from "./duel-effects";
 import { blow } from "./duel-lance";
 import { alter, foesOf, heroId, holdOf, onGround, sideOf, unitAt, unitOf, unitsOf, type Duel, type Ground, type Held, type Note, type Seat, type Unit } from "./duel-state";
-import { RITUAL } from "./blood";
 import { AEGIS, ATARAXIA, BARRICADE, BARRIER, BASTION, CHAR_OF, DEFIANCE, ELEMENT, EXCURSION, FECA, LANTERN, MOVE, SHIELD, THINGS, WARNED, WARNING, WATCH } from "./feca";
 import { dist, same, type Cell } from "./grid";
 import type { SimSpell } from "./spells";
@@ -40,7 +39,6 @@ export const besieged = (d: Duel, u: Unit, s: SimSpell, aim: Cell): Extra[] => (
 
 /** Where the glyphs of a spell go: under the target, but for Vigie aimed at an enemy. None when Barricade or Bastion protects a friend instead of raising a shield. */
 export function laidAt(d: Duel, u: Unit, s: SimSpell, aim: Cell): Cell | null {
-  if (s.id === RITUAL) return u.at;
   const on = unitAt(d, aim);
   if ((s.id === BARRICADE || s.id === BASTION) && on) return null;
   return s.id === WATCH && on && on.side !== u.side ? u.at : aim;

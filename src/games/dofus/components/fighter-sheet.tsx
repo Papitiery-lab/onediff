@@ -3,12 +3,10 @@
 /* What a fighter is worth right now, bonuses and losses of the fight included. */
 import { useLocale, useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
-import { PAIN } from "../poutch/blood";
 import type { Element } from "../poutch/damage";
 import type { Held, Unit } from "../poutch/duel";
 import type { Sheet } from "../poutch/sheet";
 import { BONUS_ICON, isBad, tidy, useBonusText } from "./spell-bar";
-import { PainSteps } from "./blood-ui";
 import { EL_STAT, StatIcon, StatText } from "./stat-icon";
 
 const ELS: Element[] = ["neutral", "earth", "fire", "water", "air"];
@@ -44,7 +42,6 @@ export function FighterSheet({ unit: u, sheet, active, points, room, name, gear,
         <p className="flex items-baseline justify-between text-sm tabular-nums"><StatText k="vit"><b>{num(u.hp)}</b> / {num(u.max)} {t("poutchHp")} ({Math.ceil((u.hp / u.max) * 100)} %)</StatText>{u.shield > 0 && <StatText k="shield"><b>{num(u.shield)}</b> {t("koliShieldWord")}</StatText>}</p>
         <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-white/15" aria-hidden><div className={cn("h-full rounded-full", u.side ? "bg-danger" : u.seat ? "bg-[#22b8cf]" : "bg-info")} style={{ width: `${(u.hp / u.max) * 100}%` }} /></div>
       </div>
-      {u.pain > 0 && <div className="rounded-lg border border-[#e08a7f]/50 bg-[#3d1a18]/70 px-2 py-1.5 text-xs"><b className="text-sm">{t("painLevel", { n: u.pain })}</b><PainSteps level={u.pain} className="my-1" />{t("painSay", { n: PAIN[u.pain] })}</div>}
       <p className="flex flex-wrap gap-x-3 gap-y-1 text-sm tabular-nums">
         <StatText k="ap"><b>{points.ap}</b> {t("stat.ap")}</StatText><StatText k="mp"><b>{points.mp}</b> {t("stat.mp")}</StatText><StatText k="range"><b>{u.range}</b> {t("stat.range")}</StatText><StatText k="crit"><b>{Math.max(0, Math.min(100, u.crit))}</b> {t("stat.crit")}</StatText>
         {room !== null && <StatText k="summons"><b>{room}</b> {t("koliSheetRoom", { n: room })}</StatText>}{sheet && <StatText k="init"><b>{num(sheet.init)}</b> {t("stat.init")}</StatText>}

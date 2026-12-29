@@ -27,7 +27,7 @@ describe("the best turn", () => {
       // Never a spell and its variant.
       if (x.spell.variantOf != null) expect(count.has(x.spell.variantOf)).toBe(false);
     }
-  }, 20000);
+  });
   it("finds what trying every order finds", () => {
     const pool = spellsOf(9).filter((s) => ["Tirs Puissants", "Flèche Cinglante", "Flèche Boomerang", "Flèche de Recul"].includes(s.name[0]));
     const small = { ...base, ap: 9 };

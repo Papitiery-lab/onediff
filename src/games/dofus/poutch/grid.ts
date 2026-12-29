@@ -89,7 +89,7 @@ export function flood(from: Cell, blocked: ReadonlySet<string>, max: number, fie
 }
 
 /** Letters of the zone shapes we know how to draw. */
-const DRAWN = "FPCXG+LTOQVU*#la";
+const DRAWN = "PCXG+LTOQVU*#la";
 export const zoneKnown = (shape: number) => DRAWN.includes(String.fromCharCode(shape));
 
 /** Is `cell` in the zone of a spell cast from `from` on `aim`? A shape we cannot draw counts as its aimed cell alone. */
@@ -106,8 +106,6 @@ export function inZone(shape: number, p1: number, p2: number, from: Cell, aim: C
   const slant = Math.abs(dx) === Math.abs(dy);
   switch (letter) {
     case "a": return true;
-    // A fork: straight on, and along the two diagonals ahead. TO CHECK in the game.
-    case "F": return ahead > 0 && ahead <= p1 && (side === 0 || Math.abs(side) === ahead);
     // The straight line from the caster to the aimed cell.
     case "l": return aligned(from, aim) && aligned(from, cell) && aligned(aim, cell) && dist(from, cell) + d === dist(from, aim) && dist(from, cell) >= p1;
     case "#": return slant && Math.abs(dx) <= p1 && Math.abs(dx) >= p2;

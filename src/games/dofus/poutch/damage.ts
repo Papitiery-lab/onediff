@@ -71,8 +71,6 @@ export function spellHit(hits: Hit[], random: boolean, a: Attacker, t: Target, o
   if (!hits.length) return null;
   const lines = hits.map((h) => {
     const el = elementOf(h.el, a.chars);
-    // Made of life: nothing of the attacker counts, the resistances of the target do.
-    if (h.raw) return [h.min, h.max].map((n) => Math.max(0, Math.floor(n * (1 + (t.taken ?? 0) / 100) * (1 - Math.min(t.resistPct[el], 50) / 100) - t.resistFlat[el])));
     // In a ring, the first cells hit are its centre: they lose nothing.
     const kept = (10 - Math.min(Math.max(0, (o.away ?? 0) - (RINGS.has(h.shape) ? h.p2 : 0)), h.steps ?? 0)) / 10;
     const share = h.byMp ? (o.mp ?? 1) : 1;

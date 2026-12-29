@@ -4,7 +4,7 @@
 // Both are unofficial extractions of Ankama's game data: see the project note "dofus-pvp-etude" before opening the pages to the public.
 import { writeFileSync, mkdirSync } from "node:fs";
 import { weaponRules } from "./dofus-weapon-rules.mjs";
-import { osaExtras, fecaExtras, fecaMoves, iopExtras, sacExtras, sacGlyphs, lanced, lanceExtras, lanceMore, lanceMoves, lanceOf, barredBy, firmOf, extras, glyphs, atOnce, decode, dependsOn, dies, gifts, moves, perHead, READ, FRESH, ONE_LINE, oneLine, settle, stays, summons, sureBuffs, trap, verdict, DMG, SCALING, LAUNCH } from "./dofus-spell-decode.mjs";
+import { fecaExtras, fecaMoves, iopExtras, lanced, lanceExtras, lanceMore, lanceMoves, lanceOf, barredBy, firmOf, extras, glyphs, atOnce, clears, decode, dependsOn, dies, gifts, moves, perHead, READ, FRESH, ONE_LINE, oneLine, settle, stays, summons, sureBuffs, trap, verdict, DMG, SCALING, LAUNCH } from "./dofus-spell-decode.mjs";
 
 const OUT = new URL("../src/games/dofus/data/", import.meta.url);
 const API = "https://api.dofusdu.de/dofus3/v1";
@@ -270,12 +270,12 @@ for (const x of [...spells, ...creatureSpells]) {
   // What it deals to summons, when it is not what it deals to players: [hits, critical hits].
   const mates = read.at(-1).mates && !read.at(-1).other ? [read.at(-1).mates, read.at(-1).c.mates ?? []] : null;
   const tr = trap(top.effects, (i) => ranksOf.get(i));
-  const xt = osaExtras(x.n, top.effects, sacExtras(x.n, top.effects, iopExtras(x.n, top.effects, fecaExtras(x.n, top.effects, lanceExtras(x.n, top.effects, extras(top.effects, x.n))))));
+  const xt = iopExtras(x.n, top.effects, fecaExtras(x.n, top.effects, lanceExtras(x.n, top.effects, extras(top.effects, x.n))));
   const more = lanceMore(x.n, raw.at(-1).effects, (i) => ranksOf.get(i));
   const ln = lance && [lance.use, lance.back, lance.ban ? 1 : 0, lance.blind ? 1 : 0, lance.first ? 1 : 0];
   const no = barredBy(top.statesCriterion);
   const firm = firmOf(top.effects);
-  const gl = sacGlyphs(x.n, glyphs(top.effects, (i) => ranksOf.get(i), x.n));
+  const gl = glyphs(top.effects, (i) => ranksOf.get(i), x.n);
   // Trailing zeros say nothing (bonus on the caster, at once, for every spell).
   const short = (b) => { const r = [...b]; while (r.length > 4 && !r.at(-1)) r.pop(); return r; };
   const shown = s !== "x" && s !== "u";
@@ -288,7 +288,7 @@ for (const x of [...spells, ...creatureSpells]) {
     ...(mv.moves.length ? { mv: mv.moves } : {}), ...(mv.other ? { mx: 1 } : {}), ...(tr ? { tr } : {}), ...(xt.length ? { xt } : {}), ...(gl.length ? { gl } : {}), ...(no.length ? { no } : {}), ...(firm.length ? { fm: firm } : {}),
     // su: [creatures, what takes their place later, turns they stay, how many at once, 1 = one more AP for each already there]
     ...(su ? { su: [su.rows, su.then, stays(text), atOnce(text) || (su.rows.length === 1 && su.rows[0][2] === 1 ? 1 : 0), /augmente de 1 pour chaque/.test(text) ? 1 : 0] } : {}),
-    ...(gv.length ? { gv } : {}), ...(pe ? { pe } : {}), ...(mates && shown ? { j: mates } : {}), ...(creature && dies(top.effects) ? { die: 1 } : {}), ...(creature && needs(top) ? { st: needs(top) } : {}),
+    ...(gv.length ? { gv } : {}), ...(pe ? { pe } : {}), ...(mates && shown ? { j: mates } : {}), ...(creature && dies(top.effects) ? { die: 1 } : {}), ...(clears(top.effects) ? { clr: 1 } : {}), ...(creature && needs(top) ? { st: needs(top) } : {}),
     r: read.map((r, i) => [r.g, r.ap, shown ? (s === "r" ? r.random : r.hits) : [], shown ? (s === "r" ? r.c.random : r.c.hits) : [], known[i].map(short)]),
   };
 }
