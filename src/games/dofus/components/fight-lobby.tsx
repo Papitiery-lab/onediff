@@ -6,12 +6,13 @@ import { ChevronDown, Dices, Sparkles, Swords, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { className as classLabel, type Catalog } from "../catalog-lite";
 import { buildName } from "../gallery";
+import { newBuild, type Build } from "../model";
 import { ARENAS } from "../poutch/arenas";
 import { randomFoe, redrawn, resized, type AnyBuild, type Fighter, type Setup } from "../poutch/setup";
 import { ArenaPicker, ArenaPlan } from "./arena-picker";
 import { ClassFigure } from "./class-figure";
-import { Link } from "@/i18n/navigation";
-import { firstBuild, iconsOf, OFFICIAL, spellsHref, suits } from "./fight-builds";
+import { firstBuild, iconsOf, OFFICIAL, suits } from "./fight-builds";
+import { SpellPicker, type BuildEditor } from "./fight-gear";
 import { GLASS, ICON_BUTTON } from "./full-screen";
 import { sampleFor } from "./gear-picker";
 import { Dummy } from "./poutch-board";
@@ -32,15 +33,17 @@ export const newSetup = (me: Fighter, builds: ReadonlyMap<string, AnyBuild>, cat
   ({ seats: [me, randomFoe(OFFICIAL, cat.classes.map((c) => c.s), builds.get(me.buildId)?.level ?? 200, me.cls, Math.random)], arena: arena ?? ARENAS[0].id, skill: SKILLS[1] });
 
 /** Where the training is chosen: the Poutch, or a Kolizeum fight with its players, its arena and the level of the computer. */
-export function FightLobby({ mode, first, cat, builds, saved, onPoutch, onStart, onClose }: {
+export function FightLobby({ mode, first, cat, builds, saved, onEdit, onPoutch, onStart, onClose }: {
   mode: "poutch" | "koli"; first: Setup; cat: Catalog; builds: ReadonlyMap<string, AnyBuild>; saved: AnyBuild[];
-  onPoutch: () => void; onStart: (s: Setup) => void; onClose: () => void;
+  onEdit: BuildEditor; onPoutch: () => void; onStart: (s: Setup) => void; onClose: () => void;
 }) {
   const t = useTranslations("Dofus");
   const lang = useLocale() as "fr" | "en";
   const [koli, setKoli] = useState(mode === "koli");
   const [setup, setSetup] = useState(first);
   const [open, setOpen] = useState<number | "arena" | null>(null);
+  /** The spells of the player, under its settings. */
+  const [spells, setSpells] = useState(false);
   const box = useRef<HTMLDivElement>(null);
   const leave = useRef(onClose);
   useEffect(() => { leave.current = onClose; });
@@ -117,6 +120,7 @@ export function FightLobby({ mode, first, cat, builds, saved, onPoutch, onStart,
   };
   const editor = (who: number) => {
     const f = setup.seats[who];
+    const mine = builds.get(f.buildId) ?? null;
     return (
       <div className={cn("space-y-3 rounded-xl border bg-[#160d12] p-3", who % 2 ? "border-danger/70" : "border-info/70")}>
         <ClassPicker names label={`${t("class")} : ${nameOf(who)}`} classes={classes} value={f.cls} onChange={(v) => chooseClass(who, v)} />
@@ -144,8 +148,7 @@ export function FightLobby({ mode, first, cat, builds, saved, onPoutch, onStart,
           </div>
         )}
         {saved.length === 0 && <p className="text-xs text-muted-foreground">{t("koliNoBuilds")}</p>}
-        {who === 0 && <Link href={spellsHref(builds.get(f.buildId) ?? null, f.cls, saved, lang)} className="flex min-h-11 items-center justify-center gap-2 rounded-lg border border-white/25 px-3 text-sm font-semibold hover:border-white/50"><Sparkles className="size-4" aria-hidden />{t("spellsChange")}</Link>}
-        <label className="block space-y-1 text-sm font-semibold">
+                <label className="block space-y-1 text-sm font-semibold">
           <span>{t("poutchAllGear")}</span>
           <select value={f.buildId} onChange={(e) => { const b = builds.get(e.target.value); change(who, { buildId: e.target.value, ...(b?.cls ? { cls: b.cls } : {}) }); }} className="h-11 w-full rounded-lg border border-border bg-background px-2 text-sm font-medium">
             <option value="">{t("poutchNoGear")}</option>
@@ -154,6 +157,12 @@ export function FightLobby({ mode, first, cat, builds, saved, onPoutch, onStart,
             <optgroup label={t("poutchOurBuilds")}>{OFFICIAL.filter((b) => !b.cls || b.cls === f.cls).map((b) => <option key={b.id} value={b.id}>{buildName(b, lang)}</option>)}</optgroup>
           </select>
         </label>
+        {who === 0 && (
+          <>
+            <button type="button" onClick={() => setSpells(!spells)} aria-expanded={spells} className="flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-white/25 px-3 text-sm font-semibold hover:border-white/50 aria-expanded:border-info"><Sparkles className="size-4" aria-hidden />{t("spellsChange")}<ChevronDown className={cn("size-4 transition-transform", spells && "rotate-180")} aria-hidden /></button>
+            {spells && <SpellPicker build={{ ...newBuild(""), ...(mine as Build | null), cls: f.cls, spells: !mine?.cls || mine.cls === f.cls ? mine?.spells : undefined }} name={mine ? buildName(mine, lang) : t("poutchNoGear")} cat={cat} onChange={(l) => onEdit(mine, f.cls, { spells: l }, "spells", (id) => setSetup((s) => ({ ...s, seats: s.seats.map((x, i) => (i === 0 ? { ...x, buildId: id } : x)) })))} />}
+          </>
+        )}
       </div>
     );
   };

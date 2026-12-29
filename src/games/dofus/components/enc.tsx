@@ -27,12 +27,11 @@ export async function EncTabs({ active }: { active: "objets" | "panoplies" | "cl
   );
 }
 
-/** A line of the item list: icon, name, type and level, then its first effects. */
+/** What a line of the item list holds: icon, name, type and level, then its first effects. */
 export async function ItemRow({ item }: { item: Item }) {
   const [t, lang] = await Promise.all([getTranslations("Dofus"), getLocale() as Promise<Lang>]);
   const set = item.s ? CATALOG.setById.get(item.s) : undefined;
   return (
-    <li>
       <Link href={`/dofus/encyclopedie/objets/${item.i}`} className="flex items-center gap-3 rounded-xl border border-border bg-card p-3 hover:border-brand/60">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={itemIcon(item.ic)} alt="" width={44} height={44} loading="lazy" className="size-11 shrink-0 rounded-md bg-muted object-contain" />
@@ -47,6 +46,5 @@ export async function ItemRow({ item }: { item: Item }) {
           </span>
         </span>
       </Link>
-    </li>
   );
 }
