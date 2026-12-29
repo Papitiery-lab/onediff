@@ -1,5 +1,6 @@
 import { isState, type BuffStat, type Extra } from "../spell-damage";
 import { total } from "./bonus";
+import { PAIN } from "./blood";
 import { stack } from "./chain";
 import { bestElement, elementOf, hit, trapHits } from "./damage";
 import { alter, crowd, heroId, onGround, reaches, sideOf, TAKES, unitOf, unitsOf, type Duel, type Held, type LaidBy, type Note, type Odds, type Seat, type Side, type Unit } from "./duel-state";
@@ -69,7 +70,7 @@ export function drained(by: Unit, x: Unit, stat: "ap" | "mp", n: number, roll: R
 const HARMS = new Set(["noa", "condemned", "storm", "massacre"]);
 const bad = (e: Extra) => TAKES.test(e.kind) || e.kind.startsWith("d.") || (e.kind === "taken" ? e.min > 0 : e.kind === "erosion" || HARMS.has(e.kind) || e.min < 0);
 /** What reaches whoever the data says, friend or foe: the states, and what shortens effects or shows the hidden. */
-const blunt = (e: Extra) => isState(e.kind) || e.kind === "friction" || e.kind === "sentence" || e.kind === "barrier" || e.kind === "shorten" || e.kind === "reveal";
+const blunt = (e: Extra) => isState(e.kind) || e.kind === "torment" || e.kind === "pillory" || e.kind === "penance" || e.kind === "friction" || e.kind === "sentence" || e.kind === "barrier" || e.kind === "shorten" || e.kind === "reveal";
 const ALLIES = 2 | 4 | 8;
 const ACROSS = 16 | 32;
 const ONE_CELL = 80;
@@ -122,7 +123,7 @@ export function apply(d: Duel, by: Unit, s: Pick<SimSpell, "id" | "maxStack"> & 
       const n = Math.floor((by.hp * luck) / 100);
       if (!others.length || n <= 0) return;
       next = { ...next, players: alter(next.players, by.id, (x) => ({ ...x, hp: x.hp - n })) };
-      note(by, "hurt", n);
+      notes.push({ id: by.id, at: by.at, kind: "hurt", n, spell: s.id, by: source, own: true });
       for (const x of others) heal(x, n);
     } else if (k === "sl" || k === "sm") {
       const times = e.each ? at.where.filter((x) => x.side !== by.side && inside(x.at)).length : 1;
@@ -155,7 +156,9 @@ export function apply(d: Duel, by: Unit, s: Pick<SimSpell, "id" | "maxStack"> & 
         next = { ...next, active: next.active.flatMap((a) => (!mine.includes(a) ? [a] : a.turns > e.min ? [{ ...a, turns: a.turns - e.min }] : [])) };
         notes.push({ id: x.id, at: x.at, kind: "state", state: "shorten", n: e.min, spell: s.id, by: source });
       }
-    } else if (k === "vit") for (const x of to) give(x, "vit", Math.floor((x.max * luck) / 100));
+    } else if (k === "lose") { /* Paid before, or after: see duel-blood.ts. */ }
+    else if (k === "pace") for (const x of to) { give(x, "mp", luck); note(x, "mp", luck); }
+    else if (k === "vit") for (const x of to) give(x, "vit", Math.floor((x.max * luck) / 100));
     else if (isState(k)) {
       for (const x of to) {
         give(x, k, 1);
@@ -241,6 +244,7 @@ export function tick(d: Duel, seat: Seat, when: "start" | "end", roll: Roll): To
     for (const a of d.active) {
       if (a.who !== x.id || a.wait > 0 || a.late || !!a.end !== (when === "end")) continue;
       if (a.stat === "poison") hurts(x, Math.floor(a.value * (1 + (x.res.taken ?? 0) / 100)), a.spell, "turn");
+      if (a.stat === "libation") { const now = unitOf(next, x.id); const r = healIn(next, x.id, now ? Math.floor((now.max * PAIN[now.pain]) / 100) : 0); next = r.duel; if (r.n) notes.push({ id: x.id, at: x.at, kind: "heal", n: r.n, spell: a.spell, by: "turn" }); }
       if (a.stat === "regen") { const r = healIn(next, x.id, a.value); next = r.duel; if (r.n) notes.push({ id: x.id, at: x.at, kind: "heal", n: r.n, spell: a.spell, by: "turn" }); }
     }
     for (const g of d.grounds) {

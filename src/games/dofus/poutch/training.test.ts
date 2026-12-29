@@ -5,7 +5,7 @@ import { lanceIn } from "./duel-lance";
 import { at, key, TRAINING, type Cell } from "./grid";
 import { NO_AID, type Sheet } from "./sheet";
 import { spellsOf } from "./spells";
-import { bestIn, castOn, duelOf, roundOn, type Training } from "./training";
+import { bestIn, castOn, duelOf, lifeAt, roundOn, type Training } from "./training";
 
 const five = (n: number) => ({ neutral: n, earth: n, fire: n, water: n, air: n });
 const atk: Attacker = { chars: five(0), power: 0, damage: 0, elementDamage: five(0), critDamage: 0, spellPct: 0, weaponPct: 0, meleePct: 0, rangedPct: 0, pushDamage: 0, level: 200 };
@@ -105,5 +105,34 @@ describe("the training with the rules of the fight", () => {
       if (!does) idle.push(s.name[0]);
     }
     expect(idle).toEqual([]);
+  });
+});
+
+describe("the training of a Sacrieur", () => {
+  const sac = (more: Partial<Training> = {}) => ({ ...start(11, by(1), more), cls: "sacrieur" });
+  it("starts whole, and keeps the life it gives up from a cast to the next", () => {
+    const t = sac();
+    expect(unitOf(duelOf(t), 0)).toMatchObject({ hp: 4000, max: 4000, pain: 0 });
+    const once = next(go(t, "Entaille", by(1)), t);
+    expect(once.life).toEqual({ hp: 3600, max: 4000 });
+    expect(unitOf(duelOf(once), 0)!.pain).toBe(1);
+    expect(next(go(once, "Entaille", by(1)), once).life).toEqual({ hp: 3240, max: 4000 });
+  });
+  it("can be put at any life, as the blows of a fight would leave it: a part of it eroded", () => {
+    const l = lifeAt(4000, 50);
+    expect(l.hp / l.max).toBeCloseTo(0.5, 2);
+    expect(4000 - l.max).toBeCloseTo((4000 - l.hp) * 0.1, -1);
+    expect(lifeAt(4000, 100)).toEqual({ hp: 4000, max: 4000 });
+    const u = unitOf(duelOf(sac({ life: l })), 0)!;
+    expect([u.pain, u.eroded]).toEqual([5, 4000 - l.max]);
+  });
+  it("leaves the other classes half hurt, so that the heals show", () => {
+    expect(unitOf(duelOf(start(20)), 0)!.hp).toBe(2000);
+    expect(next(go(start(20), "Estoc Brûlant", by(1)), start(20)).life).toBeUndefined();
+  });
+  it("finds a best turn that gives up life when it pays", () => {
+    const b = bestIn(sac({ spent: { ap: 4, mp: 0 } }), false, 400);
+    expect(b.damage).toBeGreaterThan(90);
+    expect(b.ap).toBeLessThanOrEqual(8);
   });
 });

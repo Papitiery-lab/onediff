@@ -426,7 +426,7 @@ export const NO_EXTRA = {
   "Blakjak": ["healTaken"], "Jass": ["pushRes"], "Belote": ["critDmg"],
   /* Only for the bombs. */ "Rémission": ["armor"], "Barrière": "all", "Pacte Bestial": "all", "Ruée vers l'Or": "all", "Avarice": ["power"], "Pelle de Fortune": "all", "Ralentissement": ["ap+"], "Baraka": ["crit"],
   "Château de Cartes": "all", "Cryothérapie": ["h.w"], "Mot Alchimique": "all", "Vacarme": "all", "Mot Fleuri": "all", "Mot de Solidarité": "all", "Vertu": ["power"],
-  "Chardons Ardents": "all", "Balise de Survie": "all", "Altruisme Végétal": "all", "Don Naturel": "all", "Sacrifice Vaudou": "all", "Rituel de Jashin": "all", "Ivresse": "all", "Tribut": "all", "Entraide": "all", "Coalition": "all",
+  "Chardons Ardents": "all", "Balise de Survie": "all", "Altruisme Végétal": "all", "Don Naturel": "all", "Sacrifice Vaudou": "all", "Ivresse": "all", "Tribut": "all", "Entraide": "all", "Coalition": "all",
   "Surcharge Runique": "all", "Cawotte Savouweuse": "all", "Cawotte Chawnue": "all", "Absorption Explosive": "all", "Renaissance": "all", "Gobgobage": "all",
 };
 /** Among them, those whose states are sure all the same. */
@@ -617,6 +617,34 @@ export function fecaExtras(name, effects, base) {
   if (name === "Barrière") return [...base, ["barrier", 1, 1, 1, 0, 0, 62, ...one]];
   return base;
 }
+/** The Sacrieur (see poutch/blood.ts): the life it gives up, the damage made of life, and the marks that wait for a blow. */
+const SWORDS = [434, 5192];
+export function sacExtras(name, effects, base) {
+  const list = effects ?? [];
+  const n = (a) => list.find((e) => id(e) === a)?.diceNum;
+  const one = [ONE_CELL, 1, 0];
+  const zone = (a) => zoneOf(list.find((e) => id(e) === a));
+  const lose = n(1048) ? [["lose", n(1048), n(1048), 0, 0, 0, 1, ...one]] : [];
+  if (["Carnage", "Déchaînement", "Immolation", "Entaille", "Libation"].includes(name)) base = [...base, ...lose];
+  if (name === "Supplice") { const v = list.find((e) => id(e) === 786).value; return [...base, ["torment", v, v, 1, 0, 0, 62, ...one]]; }
+  if (name === "Perfusion") return [...base, ["infusion", n(2020), n(2020), 2, 0, 0, 12, ...zone(90)]];
+  if (name === "Mutilation") return [...base, ...lose, ["maim", 1, 1, -1, 0, 0, 1, ...one]];
+  if (name === "Berserk") return [...base, ...lose, ["berserk", 1, 1, -1, 0, 0, 1, ...one]];
+  if (name === "Libation") return [...base, ["libation", 1, 1, 1, 1, 2, 1, ...one]];
+  if (name === "Fluctuation") return [...base, ["pace", n(128), n(128), 1, 0, 0, 8, 97, 1, 0, 0, SWORDS]];
+  if (name === "Liens du Sang") return [...base, ["bond", 1, 1, 1, 0, 0, 48, ...one]];
+  if (name === "Couronne d'Épines") return [...base, ["thorns", n(1223), n(1223), 1, 0, 0, 1, ...one]];
+  if (name === "Pilori") return [...base, ["pillory", n(1109), n(1109), 1, 0, 0, 62, ...one]];
+  if (name === "Sacrifice") return [["shelter", 1, 1, 2, 0, 0, 12, ...zone(765)]];
+  if (name === "Pénitence") return [...base, ["penance", 1, 1, 1, 0, 0, 62, ...one]];
+  if (name === "Transfusion") return [["life", n(89), n(89), 0, 0, 0, 48, ...zone(89)], ...base];
+  if (name === "Châtiment") return [["life", n(89), n(89), 0, 0, 0, 48, ...zone(89)], ...lose];
+  if (name === "Punition") return [["eroded", n(1118), n(1118), 0, 0, 0, 48, ...one]];
+  if (name === "Rituel de Jashin") return [["ritual", 1, 1, 2, 0, 0, 48, ...one]];
+  return base;
+}
+/** The circle of the ritual lies under its caster, for the caster alone. */
+export const sacGlyphs = (name, base) => (name === "Rituel de Jashin" ? [["aura", 2, 67, 3, 0, [], [["free", 1, 1, 0, 0, 0, 2, 67, 3, 0]]]] : base);
 /** Renfort: "the first free cell between the friend and the caster", told in a spell of its own. */
 export const fecaMoves = (name, base) => (name === "Renfort" ? { moves: [["jump", 6, 108, 1, 63, 0, "always", 0, 1, ""]], other: false } : base);
 export const lanceMoves = (name, base) => { const l = LANCE_MOVES[name] ?? []; const early = l.filter((m) => m[8]); return name === "Lance-cyclone" ? l : [...base, ...early, ...l.filter((m) => !m[8])]; };
