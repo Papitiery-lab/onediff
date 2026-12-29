@@ -142,7 +142,7 @@ describe("the computer", () => {
           const s = spellIn(d, a.who, a.spell)!;
           if (refusalIn(d, a.who, s, a.aim) !== null) continue;
           const r = castIn(d, a.who, s, a.aim, roll);
-          if (r.duel.traps.length > d.traps.length) traps++;
+          if (s.trap) traps++;
           if (s.glyphs.length) glyphs++;
           for (const n of r.event.notes) { if (n.kind === "shield") shields++; if ((n.kind === "ap" || n.kind === "mp") && n.n < 0) taken++; }
           d = r.duel;

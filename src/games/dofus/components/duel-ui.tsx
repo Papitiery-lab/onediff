@@ -37,7 +37,6 @@ import { PoutchBoard, type Fx, type Tint, type TrapMark } from "./poutch-board";
 import { STATE_KINDS } from "../spell-damage";
 import { After, BONUS_ICON, FamilyTabs, MySpells, SpellList, tidy, useBonusText, WeaponButton, WhoButton, type Tab } from "./spell-bar";
 import { SpellCard } from "./spell-card";
-import { groundMarks } from "./ground-marks";
 import { glyphColor, NOTE_COLOR, trapColor, useNoteText } from "./spell-effects";
 import { EL_COLOR, StatIcon, StatText } from "./stat-icon";
 import { TipCard, useTip } from "./tip";
@@ -92,7 +91,7 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved, edit }: Seat & { 
   const num = (n: number) => Math.round(n).toLocaleString(lang);
   const arena = ARENAS.find((a) => a.id === setup.arena) ?? null;
   const [d, setD] = useState<Duel>(() => {
-    return newDuel({ heroes: setup.seats.map((f) => heroOf(f, builds, cat)), cells: startsOf(arena, setup.seats.length / 2), walls: arena?.walls ?? new Set(), field: arena?.field ?? TRAINING, roll: Math.random });
+    return newDuel({ heroes: setup.seats.map((f) => heroOf(f, builds, cat)), cells: startsOf(arena, setup.seats.length / 2), walls: arena?.walls ?? new Set(), field: arena?.field ?? TRAINING });
   });
   const team = setup.seats.length > 2;
   const [who, setWho] = useState(0);
@@ -227,7 +226,7 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved, edit }: Seat & { 
     write([{
       kind: "cast", name: s.name[en], img: s.img, by: u.hero ? null : nameOf(u), ap: event.ap, hurt: hurt.reduce((n, h) => n + h.n, 0), to: hurt.map((h) => ({ name: nameOf(h.unit), img: imgOf(h.unit), side: h.unit.side, n: h.n })), el: event.el, crit: event.crit && hurt.length > 0,
       note: [soak > 0 && t("koliSoaked", { n: soak }), push > 0 && t("poutchCrash", { n: Math.round(push) }), event.healed > 0 && t("koliHealed", { n: event.healed }), born.length > 0 && born[0].mate?.creature.id !== LANCE && t("poutchBorn", { name: nameOf(born[0]), n: born.length }),
-        ...tidy(event.gave).filter((g, k, all) => k === all.findIndex((o) => o.n === g.n)).map((g) => `${buffText(g)} (${whenText(g)})`), ...event.notes.filter((n) => n.by === "spell").map((n) => (event.born.includes(n.id) ? noteText(n) : `${noteText(n)} (${nameOf(unitOf(d, n.id) ?? u)})`)), event.laid && t(s.trap ? "poutchTrapLaid" : "koliGlyphLaid"),
+        ...tidy(event.gave).filter((g, k, all) => k === all.findIndex((o) => o.n === g.n)).map((g) => `${buffText(g)} (${whenText(g)})`), ...event.notes.filter((n) => n.by === "spell").map((n) => `${noteText(n)} (${nameOf(unitOf(d, n.id) ?? u)})`), event.laid && t(s.trap ? "poutchTrapLaid" : "koliGlyphLaid"),
         !hurt.length && !born.length && !event.gave.length && event.moved && t("koliMoved")].filter(Boolean).join(", "),
     }, ...effectLines(gone, d), ...goneOf(d, duel)]);
     setD(duel);
@@ -300,7 +299,7 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved, edit }: Seat & { 
   const shownAim = allowed(pinned) ?? byDefault;
   const expected = spell && me && aim ? strikeIn(seen, me, spell, aim) : null;
   /** What it brings beside its own damage, on average: heals, shields, AP and MP, and the traps it sets off. */
-  const plan = spell && me && aim && (spell.script || spell.lance || spell.extras.length || expected?.end?.sprung.length) ? joined(castIn(seen, me.id, spell, aim, null).event.notes) : [];
+  const plan = spell && me && aim && (spell.lance || spell.extras.length || expected?.end?.sprung.length) ? joined(castIn(seen, me.id, spell, aim, null).event.notes) : [];
   const newborn = spell?.summon && me && aim ? birthsIn(seen, me, spell, aim) : null;
   const avg = (h: NonNullable<typeof expected>["hits"][number]) => Math.round((h.normal?.avg ?? 0) + h.push);
   const trapped = (id: number) => Math.round(plan.reduce((n, x) => n + (x.id === id && x.kind === "hurt" ? x.n : 0), 0));
@@ -365,7 +364,6 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved, edit }: Seat & { 
   /** What lies on the ground: the traps of the player, the glyphs of both, and what is being aimed. */
   const cellsOf = (on: (c: Cell) => boolean) => d.field.cells.filter((c) => !d.walls.has(key(c)) && on(c));
   const ground: TrapMark[] = [
-    ...groundMarks(d, (id) => spellAny(id)?.name[en] ?? "", (n, out) => (out ? t("poutchGate", { n, out }) : t("poutchGateShut", { n }))),
     ...d.grounds.map((g) => ({ n: g.n, at: g.at, cells: cellsOf((c) => onGround(g, c)), color: glyphColor(g, d.players[g.seat].hero.sheet.atk), label: spellAny(g.spell)?.name[en] ?? "", glyph: sideOf(g.seat) ? "foe" as const : "me" as const })),
     ...(spell && aim ? spell.glyphs.slice(0, 1).map((g) => ({ n: 0, at: aim, cells: cellsOf((c) => onGround({ at: aim, zone: g.zone }, c)), color: glyphColor(g, me!.atk), label: spell.name[en], glyph: "me" as const })) : []),
     ...seen.traps.map((l, i) => ({ n: i + 1, at: l.at, cells: cellsOf((c) => covers(l, c)), color: trapColor(l.kind, d.players[l.seat].hero.sheet.atk), label: spellAny(l.spell)?.name[en] ?? "" })),
@@ -465,7 +463,7 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved, edit }: Seat & { 
 
   return (
     <FullPage label={t(`koliMode_${setup.seats.length / 2 as 1 | 2 | 3}`)}>
-      <PoutchBoard field={d.field} insets={{ top: topH, bottom: dockH }} me={d.players[0].at} dummy={seen.players[1].at} walls={d.walls} tint={tint} onCell={tap} aim={spell ? allowed(aimed) ?? allowed(pinned) : mine ? (road?.c ?? null) : null} carried={false} lifted={new Set(everyone.filter((u) => u.on !== null).map((u) => u.id))}
+      <PoutchBoard field={d.field} insets={{ top: topH, bottom: dockH }} me={d.players[0].at} dummy={seen.players[1].at} walls={d.walls} tint={tint} onCell={tap} aim={spell ? allowed(aimed) ?? allowed(pinned) : mine ? (road?.c ?? null) : null} carried={false}
         who={mine ? who : d.over !== null ? 0 : npc.queue ? npc.who : heroId(d.playing)} onAlly={(n) => { const u = unitOf(seen, n); return !!u && (!spell ? u.seat === 0 : zones.get(key(u.at)) === "range"); }}
         onDummy={!!spell && zones.get(key(seen.players[1].at)) === "range"}
         allies={everyone.filter((u) => u.id > 0 || u.seat > 1).map((u) => ({ ...(u.hero ? { hero: looks[u.seat] } : {}), n: u.id, at: u.at, img: imgOf(u), label: nameOf(u), object: isObject(u), lance: u.mate?.creature.id === LANCE, foe: u.side === 1, life: u.hp / u.max, shield: u.shield / u.max }))}

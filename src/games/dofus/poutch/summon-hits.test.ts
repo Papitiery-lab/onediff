@@ -20,7 +20,7 @@ const withMate = (id: number, rank = 3): Duel => {
 const hitOf = (id: number, spell: string, rank = 3) => {
   const d = withMate(id, rank);
   const s = creatureSpellsOf(creatureOf(id, rank)!.spells).find((x) => x.name[0] === spell)!;
-  return { d, s, u: unitOf(d, 1)!, h: strikeIn(d, unitOf(d, 1)!, s, B).hits.find((x) => x.id === heroId(1))! };
+  return { d, s, u: unitOf(d, 1)!, h: strikeIn(d, unitOf(d, 1)!, s, id === DOLL ? C : B).hits.find((x) => x.id === heroId(1))! };
 };
 describe("the blows of the summons", () => {
   it("gives a Dragoune half of its summoner's Intelligence, Power, damage, critical chance and critical damage, and none of its % damage", () => {
@@ -33,8 +33,7 @@ describe("the blows of the summons", () => {
     const { u, h } = hitOf(DOLL, "Explosion Ouatée", 6);
     expect([u.crit, u.atk.power, u.atk.damage, u.atk.critDamage]).toEqual([0, 0, 0, 0]);
     expect(u.atk.chars.water).toBeGreaterThan(200);
-    // One cell from the centre: 10 % less.
-    expect(h.normal!.avg).toBe(Math.floor(Math.floor(30 * (1 + u.atk.chars.water / 100)) * 0.9));
+    expect(h.normal!.avg).toBe(Math.floor(30 * (1 + u.atk.chars.water / 100)));
   });
   it("strikes critically at the rate of its spell and its share of its summoner's chance", () => {
     const { d, s } = hitOf(8076, "Dracorage");

@@ -42,7 +42,7 @@ describe("states that hold in place", () => {
   it("Stabilisation: neither pushed nor swapped, and nobody is tackled", () => {
     const p = hero(PANDA);
     const d = cast(fight(p, hero(IOP)), "Stabilisation", by(1)).duel;
-    expect([foe(d).is.steady, foe(d).is.grounded]).toEqual([true, true]);
+    expect(foe(d).is.rooted).toBe(true);
     expect(key(foe(cast(d, "Souffle Alcoolisé", by(1)).duel).at)).toBe(key(by(1)));
     const strong = fight(hero(SADI), hero(IOP, { aid: aid({ lock: 10 }) }));
     const cost = (x: Duel) => { const r = roadsOf(x, 0).get(key(by(-1)))!; return r.ap + r.n - r.cells; };

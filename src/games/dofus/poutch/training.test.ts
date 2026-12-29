@@ -1,12 +1,11 @@
 import { describe, expect, it } from "vitest";
 import type { Attacker } from "./damage";
 import { heroId, refusalIn, unitOf } from "./duel";
-import { bellsOf } from "./duel-bells";
 import { lanceIn } from "./duel-lance";
 import { at, dist, key, TRAINING, type Cell } from "./grid";
 import { NO_AID, type Sheet } from "./sheet";
 import { spellsOf } from "./spells";
-import { bestIn, castOn, DUMMY, duelOf, lifeAt, openingOf, putOn, roundOn, walkOn, type Training } from "./training";
+import { bestIn, castOn, duelOf, lifeAt, roundOn, walkOn, type Training } from "./training";
 
 const five = (n: number) => ({ neutral: n, earth: n, fire: n, water: n, air: n });
 const atk: Attacker = { chars: five(0), power: 0, damage: 0, elementDamage: five(0), critDamage: 0, spellPct: 0, weaponPct: 0, meleePct: 0, rangedPct: 0, pushDamage: 0, level: 200 };
@@ -157,37 +156,5 @@ describe("the training of a Sacrieur", () => {
     expect(refusalIn(duelOf(gob), n, own("Gobgobage"), by(4))).toBeNull();
     expect(castOn(gob, n, own("Gobgobage"), by(4)).range!.avg).toBeGreaterThan(700);
     expect(castOn(gob, n, own("Gobédience"), A).gave).toContainEqual(expect.objectContaining({ who: 0, stat: "guarded", value: n }));
-  });
-});
-
-describe("the training with the classes played line by line", () => {
-  const opened = (cls: number, dummy = by(1), more: Partial<Training> = {}) => { const t = start(cls, dummy, { turn: 1, ...more }); return { ...t, ...openingOf(t) }; };
-  it("starts with what the class starts with, once", () => {
-    const t = opened(21, by(1), { cls: "bellaphone" });
-    const bells = (x: Training) => bellsOf(duelOf(x)).length;
-    expect(bells(t)).toBe(1);
-    expect(duelOf(t).active).toHaveLength(t.active.length);
-    expect(bells({ ...t, ...roundOn(t).after })).toBe(1);
-  });
-  it("keeps the portals of an Eliotrope from one play to the next", () => {
-    const t = opened(16, by(5), { cls: "eliotrope" });
-    const one = next(go(t, "Portail", by(1)), t);
-    expect(one.rest!.portals).toHaveLength(1);
-    const two = next(go(one, "Portail", by(3)), one);
-    expect(two.rest!.portals).toHaveLength(2);
-    expect(key(walkOn(two, 0, by(1))!.after.me)).toBe(key(by(3)));
-    expect(roundOn(two).after.rest!.portals).toHaveLength(2);
-  });
-  it("carries the dummy, then throws it", () => {
-    const t = opened(12, by(1), { cls: "pandawa" });
-    const up = next(go(t, "Karcham", by(1)), t);
-    expect(key(up.dummy)).toBe(key(A));
-    expect(unitOf(duelOf(up), DUMMY)!.on).toBe(0);
-    expect(key(next(go(up, "Chamrak", by(3)), up).dummy)).toBe(key(by(3)));
-  });
-  it("gives the dummy put in an aura what the aura does", () => {
-    const t = opened(21, by(8), { cls: "bellaphone" });
-    expect(Object.values(putOn(t, DUMMY, by(1)).after.rest!.bells ?? {}).flat()).toContain(DUMMY);
-    expect(Object.values(t.rest!.bells ?? {}).flat()).not.toContain(DUMMY);
   });
 });
