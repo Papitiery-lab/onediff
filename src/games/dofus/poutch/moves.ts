@@ -9,7 +9,7 @@ import { aligned, dist, inside, inZone, key, same, type Cell, type Field } from 
  * does not; it stops the movement under way; several on one cell go off in the order they were laid; a trap met meanwhile goes first.
  */
 /** A trap on the board. `n`: its rank, in the order they were laid. */
-export type Laid = { n: number; spell: number; at: Cell; kind: TrapKind; /** The spell it casts, played line by line. */ script?: [number, number]; /** Laid by the other side than the caster's (a duel). */ foe?: true };
+export type Laid = { n: number; spell: number; at: Cell; kind: TrapKind; /** Laid by the other side than the caster's (a duel). */ foe?: true };
 /** Someone else of the caster's side: a summon (n > 0), or the player (n = 0) when a summon is the one casting. `foe`: of the other side, beside the dummy (a duel). */
 export type Body = { n: number; at: Cell; before: Cell | null; foe?: true; /** Nothing pushes nor pulls it; it does not swap places. */ rooted?: true; still?: true };
 /** What nothing does to someone: `push` = pushed, pulled, or running up and back; `port` = teleported or swapped. */
@@ -297,13 +297,6 @@ export function stepTo(who: Who, to: Cell, start: Places): Moved {
   const b = board(start);
   b.go(who, to);
   return b.end();
-}
-
-/** The caster of the board by itself: pushed away from a cell, or pulled to it. `crash`: cells lost against an obstacle. */
-export function shoveMe(kind: "push" | "pull", cells: number, from: Cell, start: Places): { end: Moved; crash: number } {
-  const b = board(start);
-  const { crash } = b.shove("me", { kind, cells }, from);
-  return { end: b.end(crash), crash };
 }
 
 /** The board as summon `n` sees it: it is the caster, and the player one of the others. */

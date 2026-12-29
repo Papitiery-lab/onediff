@@ -194,8 +194,6 @@ const chars = (o) => Object.fromEntries(Object.entries(CHARS).filter(([k]) => o?
 const creatures = {};
 const usedRanks = new Map(); // creature id -> ranks used
 let fresh = [...ids];
-// Laid by a spell that another one sets off: the pillars of Piliers de la Terre.
-const apart = [[8434, 1]];
 while (fresh.length) {
   const wanted = new Set();
   for (const id of fresh) {
@@ -205,7 +203,6 @@ while (fresh.length) {
       usedRanks.set(m, (usedRanks.get(m) ?? new Set()).add(g));
     }
   }
-  for (const [m, g] of apart.splice(0)) { wanted.add(m); usedRanks.set(m, new Set([g])); }
   const cap = new Map();
   const list = [...wanted];
   for (let k = 0; k < list.length; k += 30) for (const m of (await get(`https://api.beta.dofusdb.fr/monsters?${list.slice(k, k + 30).map((id) => `id%5B%24in%5D%5B%5D=${id}`).join("&")}&%24limit=50`)).data) {
