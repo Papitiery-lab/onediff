@@ -26,6 +26,7 @@ import { homeHits } from "../poutch/duel-lance";
 import { deedsOf, LANCE, onLanceOnly } from "../poutch/lance";
 import { bestIn, castOn, DUMMY, duelOf, roundOn, type After as Left, type Struck, type Training } from "../poutch/training";
 import { LanceNotes, LanceState } from "./lance-ui";
+import { SINGULAR } from "../poutch/feca";
 import { rushed } from "../poutch/duel-marks";
 import { creatureSpellsOf, duelFamiliesOf, forSelf, isUsable, limitOf, partly, spellsOf, weaponOf, type Cast, type Family, waitOf, type SimSpell, headsIn } from "../poutch/spells";
 import { range as span, STATE_KINDS, type Hit, type TrapKind, type Zone } from "../spell-damage";
@@ -226,7 +227,7 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
   const duel = duelOf(training);
   const unit = unitOf(duel, who)!;
   const busy = active.some((a) => a.who === DUMMY) || grounds.length > 0 || later.length > 0;
-  const deep = (s: SimSpell) => !s.trap && !trail.carried && usable(s) && (busy || !!s.lance || s.extras.length > 0 || s.glyphs.length > 0 || !isUsable(s));
+  const deep = (s: SimSpell) => !s.trap && !trail.carried && usable(s) && (busy || !!s.lance || SINGULAR.has(s.id) || s.extras.length > 0 || s.glyphs.length > 0 || !isUsable(s));
   const can = (s: SimSpell) => isUsable(s) || deep(s);
   const selfOnly = (s: SimSpell) => (deep(s) ? homeOnly(heldIn(duel, unit, s)) : forSelf(s));
   const maxOf = (s: SimSpell) => (deep(s) ? maxRange(duel, unit, s) : Math.max(s.range.min, s.range.max + (s.rangeBoost ? po : 0) + total(bonus, "reach", s.id)));

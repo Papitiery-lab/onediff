@@ -69,7 +69,7 @@ export function drained(by: Unit, x: Unit, stat: "ap" | "mp", n: number, roll: R
 const HARMS = new Set(["noa", "condemned", "storm", "massacre"]);
 const bad = (e: Extra) => TAKES.test(e.kind) || e.kind.startsWith("d.") || (e.kind === "taken" ? e.min > 0 : e.kind === "erosion" || HARMS.has(e.kind) || e.min < 0);
 /** What reaches whoever the data says, friend or foe: the states, and what shortens effects or shows the hidden. */
-const blunt = (e: Extra) => isState(e.kind) || e.kind === "friction" || e.kind === "sentence" || e.kind === "shorten" || e.kind === "reveal";
+const blunt = (e: Extra) => isState(e.kind) || e.kind === "friction" || e.kind === "sentence" || e.kind === "barrier" || e.kind === "shorten" || e.kind === "reveal";
 const ALLIES = 2 | 4 | 8;
 const ACROSS = 16 | 32;
 const ONE_CELL = 80;
@@ -274,7 +274,7 @@ export function roadsOf(d: Duel, id: number): Map<string, Step> {
   const u = unitOf(d, id);
   if (!u) return out;
   const busy = crowd(d, id);
-  const holders = u.is.free || u.is.rooted ? [] : unitsOf(d).filter((x) => x.side !== u.side && !x.is.rooted && !x.mate?.creature.loose);
+  const holders = u.is.free || u.is.rooted ? [] : unitsOf(d).filter((x) => x.side !== u.side && !x.is.rooted && (!x.mate?.creature.loose || d.active.some((a) => a.who === x.id && a.stat === "lock" && a.value > 0 && a.wait === 0)));
   const traps = laidFor(d, u.side);
   type Spot = Step & { done?: true };
   const start: Spot = { c: u.at, n: 0, ap: 0, cells: 0, from: null };
