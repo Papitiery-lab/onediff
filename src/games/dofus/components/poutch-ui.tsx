@@ -37,6 +37,7 @@ import { creatureSpellsOf, duelFamiliesOf, forSelf, isUsable, limitOf, partly, s
 import { range as span, STATE_KINDS, type Hit, type TrapKind, type Zone } from "../spell-damage";
 import { newId, readTrial, TRIAL } from "./my-data";
 import { PASTED, pastedBuild } from "../pasted";
+import { GearChoice } from "./gear-choice";
 import { GearPicker, type Pasted } from "./gear-picker";
 import { groundMarks } from "./ground-marks";
 import { DamageNotes, EffectDetail, glyphColor, NOTE_COLOR, TrapDetail, trapColor, trapEl, useNoteText } from "./spell-effects";
@@ -742,14 +743,6 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
       </>
     );
   };
-  const buildOptions = (
-    <>
-      {pasted && <option value={PASTED}>{pasted.build.name}</option>}
-      {saved.length > 0 && <optgroup label={t("myBuilds")}>{saved.map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}</optgroup>}
-      <optgroup label={t("poutchOurBuilds")}>{OFFICIAL.filter((b) => !b.cls || b.cls === cls).map((b) => <option key={b.id} value={b.id}>{buildName(b, lang)}</option>)}</optgroup>
-    </>
-  );
-
   const totals = roundTotals(strikes, turn);
   const topRound = Math.max(1, ...totals.map((x) => x.avg));
   const roundBars = (
@@ -973,7 +966,7 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
               {gearTab === "items" && cat && <WornItems build={build as Build | null} cat={cat} onPicking={setPicking} onChange={(b) => { edit(build, cls, { slots: b.slots, exo: b.exo, rune: b.rune, draco: b.draco, hand: b.hand, forged: b.forged }, "items", setBuildId); setSpent({ ap: 0, mp: 0 }); }} />}
               {gearTab === "stuff" && <>
               <ClassPicker names label={t("class")} classes={classOpts} value={cls} onChange={(v) => { setCls(v); setTab("class"); setQueue([]); act(0); setKept(null); setTraps([]); setAllies([]); setGrounds([]); setLater([]); setLife(null); if (buildId && !suits(build, v)) setBuildId(firstBuild(v, cat)); }} />
-              <GearPicker value={buildId} samples={OFFICIAL} cls={cls} options={buildOptions} onChoose={(id) => { chooseBuild(id); setOpen(null); }} onPaste={wearList} pasted={buildId === PASTED && pasted ? pasted.read : null} onSave={keepList} />
+              <GearPicker onPaste={wearList} pasted={buildId === PASTED && pasted ? pasted.read : null} onSave={keepList}>{cat && <GearChoice key={cls} value={buildId} cls={cls} cat={cat} saved={saved} pasted={pasted?.build} onChoose={(id) => { chooseBuild(id); setOpen(null); }} />}</GearPicker>
               {build && (saved.some((b) => b.id === buildId) || (buildId === PASTED && pasted && (!pasted.read || pasted.changed))) && <Link href={buildId === PASTED && !pasted?.changed ? "/dofus/la-forge" : forgeHref(build, cls, saved, lang)} className="inline-flex min-h-11 items-center text-sm font-medium underline underline-offset-2">{t("poutchBackToBuild")}</Link>}
               {buildId === PASTED && pasted?.changed && !pasted.read && <button type="button" onClick={keepList} className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg border border-border px-4 text-sm font-medium hover:bg-muted"><Save className="size-4" aria-hidden />{t("poutchKeep")}</button>}
               {officialArt(cls, (build as Build | null)?.sex ?? "m") && <p className="text-xs text-muted-foreground">{t("artCredit")}</p>}
@@ -981,20 +974,18 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
               <AnkamaCredit />
             </>
           )}
-          {open === "map" && <ArenaPicker value={arenaId} onChange={chooseArena} />}
+          {open === "map" && <><ArenaPicker value={arenaId} onChange={chooseArena} /><AnkamaCredit /></>}
           {open === "journal" && (
             <>
               {hits.length > 0 && <section aria-label={t("poutchByRound")} className="space-y-2"><h3 className="text-sm font-bold">{t("poutchByRound")}</h3>{roundBars}</section>}
               <button type="button" onClick={() => setOpen("compare")} className="h-11 w-full rounded-lg border border-white/20 text-sm font-semibold">{t("poutchCompare")}</button>
               {journal}
+              <AnkamaCredit />
             </>
           )}
           {open === "compare" && <div className="space-y-3">
           <p className="text-sm text-muted-foreground">{t("poutchCompareHint")}</p>
-          <select value={rival} onChange={(e) => setRival(e.target.value)} aria-label={t("poutchCompareWith")} className={FIELD_CLS}>
-            <option value="">{t("poutchCompareWith")}</option>
-            {buildOptions}
-          </select>
+          {cat && <GearChoice key={cls} value={rival} cls={cls} cat={cat} saved={saved} pasted={pasted?.build} onChoose={setRival} />}
           {theirs && otherSheet && round.length === 0 && <p className="text-sm">{t("poutchCompareFirst")}</p>}
           {theirs && otherSheet && round.length > 0 && (() => {
             const top = Math.max(1, mine.avg, theirs.avg);

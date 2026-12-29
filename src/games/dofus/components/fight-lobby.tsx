@@ -15,14 +15,12 @@ import { ClassFigure } from "./class-figure";
 import { firstBuild, iconsOf, OFFICIAL, suits } from "./fight-builds";
 import { SpellPicker, type BuildEditor } from "./fight-gear";
 import { GLASS, ICON_BUTTON } from "./full-screen";
-import { sampleFor } from "./gear-picker";
+import { GearChoice } from "./gear-choice";
 import { Dummy } from "./poutch-board";
-import { StatIcon } from "./stat-icon";
 import { ClassPicker } from "./ui";
 
 /** How well the computer plays, from the kindest. */
 const SKILLS = [0.5, 0.75, 1] as const;
-const ELEMENTS = [["str", "earth"], ["int", "fire"], ["cha", "water"], ["agi", "air"]] as const;
 
 /** What opens below its button may be out of sight. */
 const reveal = (el: HTMLDivElement | null) => el?.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
@@ -125,12 +123,6 @@ export function FightLobby({ mode, first, cat, builds, saved, onEdit, onPoutch, 
     return (
       <div className={cn("space-y-3 rounded-xl border bg-[#160d12] p-3", who % 2 ? "border-danger/70" : "border-info/70")}>
         <ClassPicker names label={`${t("class")} : ${nameOf(who)}`} classes={classes} value={f.cls} onChange={(v) => chooseClass(who, v)} />
-        <div className="grid grid-cols-4 gap-1.5">
-          {ELEMENTS.map(([cap, el]) => {
-            const b = sampleFor(OFFICIAL, f.cls, cap);
-            return b && <button key={el} type="button" aria-pressed={f.buildId === b.id} title={buildName(b, lang)} onClick={() => change(who, { buildId: b.id })} className={cn("flex min-h-11 items-center justify-center gap-1.5 rounded-lg border px-1 text-xs", f.buildId === b.id ? "border-info bg-info/15 font-semibold" : "border-border hover:border-info/50")}><StatIcon k={cap} className="size-5" />{t(`poutchEl_${el}`)}</button>;
-          })}
-        </div>
         {saved.length > 0 && (
           <div className="space-y-1">
             <p className="text-sm font-semibold">{t("myBuilds")}</p>
@@ -149,15 +141,7 @@ export function FightLobby({ mode, first, cat, builds, saved, onEdit, onPoutch, 
           </div>
         )}
         {saved.length === 0 && <p className="text-xs text-muted-foreground">{t("koliNoBuilds")}</p>}
-                <label className="block space-y-1 text-sm font-semibold">
-          <span>{t("poutchAllGear")}</span>
-          <select value={f.buildId} onChange={(e) => { const b = builds.get(e.target.value); change(who, { buildId: e.target.value, ...(b?.cls ? { cls: b.cls } : {}) }); }} className="h-11 w-full rounded-lg border border-border bg-background px-2 text-sm font-medium">
-            <option value="">{t("poutchNoGear")}</option>
-            {[...builds.values()].filter((b) => !OFFICIAL.some((o) => o.id === b.id) && !saved.some((o) => o.id === b.id)).map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}
-            {saved.length > 0 && <optgroup label={t("myBuilds")}>{saved.map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}</optgroup>}
-            <optgroup label={t("poutchOurBuilds")}>{OFFICIAL.filter((b) => !b.cls || b.cls === f.cls).map((b) => <option key={b.id} value={b.id}>{buildName(b, lang)}</option>)}</optgroup>
-          </select>
-        </label>
+        <GearChoice key={f.cls} value={f.buildId} cls={f.cls} cat={cat} saved={[]} pasted={mine && !OFFICIAL.some((o) => o.id === mine.id) && !saved.some((o) => o.id === mine.id) ? mine : null} onChoose={(id) => change(who, { buildId: id })} />
         {who === 0 && (
           <>
             <button type="button" onClick={() => setSpells(!spells)} aria-expanded={spells} className="flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-white/25 px-3 text-sm font-semibold hover:border-white/50 aria-expanded:border-info"><Sparkles className="size-4" aria-hidden />{t("spellsChange")}<ChevronDown className={cn("size-4 transition-transform", spells && "rotate-180")} aria-hidden /></button>
