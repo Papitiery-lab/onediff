@@ -72,7 +72,8 @@ function LevelInput({ value, label, onChange }: { value: number; label: string; 
 }
 
 /** Choosing an item for a place, or for any place when `slot` is null: the whole screen on a phone, a panel under the character on a computer. The filters stay from one place to the next. */
-export function ItemPicker({ cat, slot, title, level, maxLevel = level, lang, filters, onFilters, onPick, onClose, children }: {
+export function ItemPicker({ cat, slot, title, level, maxLevel = level, lang, filters, onFilters, onPick, onClose, night = false, children }: {
+  /** Over a fight, always in the night colours. */ night?: boolean;
   cat: Catalog; slot: SlotId | null; title: string; level: number; /** Highest level listed at first, when it is not the character's. */ maxLevel?: number; lang: Lang; filters: ItemFilters; onFilters: (f: ItemFilters) => void; onPick: (id: number) => void; onClose: () => void; children?: ReactNode;
 }) {
   const t = useTranslations("Dofus");
@@ -127,7 +128,7 @@ export function ItemPicker({ cat, slot, title, level, maxLevel = level, lang, fi
   }, [shown, list.length]);
 
   const panel = (
-    <div role="dialog" aria-label={title} className="fixed inset-0 z-[100] flex flex-col bg-background lg:static lg:z-auto lg:h-[720px] lg:rounded-xl lg:border lg:border-info/50 lg:bg-card">
+    <div role="dialog" aria-label={title} className={cn("fixed inset-0 z-[100] flex flex-col bg-background lg:static lg:z-auto lg:h-[min(720px,calc(100dvh-3rem))] lg:rounded-xl lg:border lg:border-info/50 lg:bg-card", night && "dark text-foreground")}>
       <div className="flex items-center gap-2 border-b border-border px-3 py-2">
         <h3 className="mr-auto min-w-0 truncate text-lg font-bold">{title}</h3>
         <button type="button" onClick={onClose} className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-border px-3 text-sm hover:bg-muted"><X className="size-4" aria-hidden /> {t("close")}</button>

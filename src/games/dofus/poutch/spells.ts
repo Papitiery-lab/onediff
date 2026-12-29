@@ -4,6 +4,7 @@ import creatureSpells from "../data/creature-spells.json";
 import { damageOf, type Buff, type Extra, type Glyph, type Hit, type Move, type SpellDamage, type Summoning, type TrapKind } from "../spell-damage";
 import { applyForge, type Forged } from "../mage";
 import { itemIcon, type Effect, type Item } from "../model";
+import { ANYWHERE, SINGULAR } from "./feca";
 import { inZone, same, type Cell, type RangeRule } from "./grid";
 
 type Raw = { i: number; c: number; v?: number; g?: 1; n: string; e: string; d: [string, string]; img: string; ap: number; r: [number, number]; cr: number; pt: number; cd: number; line: boolean; los: boolean; lvl: number };
@@ -216,8 +217,8 @@ const kindsOf = (s: Pick<SimSpell, "extras" | "glyphs" | "trap">) => [...s.extra
 /** Does the fight leave out a part of what this spell does? */
 export const partly = (s: SimSpell) => !s.lance && !WHOLE.has(s.id) && (s.hiddenDamage || s.status === "partial" || s.unsureBuffs || s.otherMoves || !!s.weapon?.others.length || UNKNOWN.test(s.text[0])
   || PLAYED.some(([told, kind]) => told.test(s.text[0]) && !kindsOf(s).some((k) => kind.test(k))));
-/** Read one by one: their text says "if", and all of it is played. Étreinte de Valkyr. */
-const WHOLE = new Set([23838]);
+/** Read one by one: their text says "if", and all of it is played. Étreinte de Valkyr, then those of the Iop (iop.ts) and Pugilat, and those of the Féca (feca.ts). */
+const WHOLE = new Set([23838, 13117, 13143, 13147, 13121, 13112, 13113, 13156, 13146, ...ANYWHERE.keys(), ...SINGULAR]);
 
 /** What a player already did with a spell, to apply its cast limits. */
 export type Cast = { spell: number; turn: number; onTarget: boolean };

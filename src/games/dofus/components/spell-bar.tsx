@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { BookOpen, Check, ChevronsUp, Construction, Hourglass, LayoutGrid, Lock, Move, PawPrint, Shield, Swords, Target as TargetIcon, type LucideIcon } from "lucide-react";
+import { Ban, BookOpen, ChevronsUp, Construction, Hourglass, LayoutGrid, Lock, Move, PawPrint, Shield, Sparkles, Swords, Target as TargetIcon, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { familiesOf, forSelf, isUsable, type Family, type SimSpell } from "../poutch/spells";
 import { isMark, isState, type BuffStat } from "../spell-damage";
@@ -47,8 +47,9 @@ function HoldMark({ hold }: { hold: Hold }) {
   if (hold.left > 0) return <span className="absolute inset-0 grid place-items-center bg-black/65" aria-hidden><span className="flex items-center gap-px text-xl leading-none font-extrabold text-white tabular-nums"><Hourglass className="size-3.5" />{hold.left}</span></span>;
   if (hold.why === "ap") return <span className="absolute inset-x-0 bottom-0 bg-[#c0392b] text-center text-[10px] leading-4 font-extrabold whitespace-nowrap text-white" aria-hidden>−{hold.short || ""} {t("stat.ap")}</span>;
   if (hold.why === "nosim") return <span className="absolute inset-0 grid place-items-center bg-black/55 text-white" aria-hidden><Construction className="size-5" /></span>;
-  if (hold.why === "turn" || hold.why === "target") return <span className="absolute inset-0 grid place-items-center bg-black/55 text-white" aria-hidden><Check className="size-6" strokeWidth={3} /></span>;
-  return <span className="absolute inset-0 grid place-items-center bg-black/55 text-white" aria-hidden><Lock className="size-5" /></span>;
+  // In a corner: the drawing of the spell, already grey, stays readable.
+  const Icon = hold.why === "turn" || hold.why === "target" ? Ban : Lock;
+  return <span className="absolute top-0 right-0 grid size-4.5 place-items-center rounded-bl-md bg-black text-white" aria-hidden><Icon className="size-3.5" strokeWidth={3} /></span>;
 }
 /** A spell that only lacks AP keeps its colours. */
 const faded = (h: Hold) => h.why !== null && h.why !== "ap" && "opacity-60 grayscale";
@@ -56,6 +57,12 @@ const faded = (h: Hold) => h.why !== null && h.why !== "ap" && "opacity-60 grays
 function useHoldText() {
   const t = useTranslations("Dofus");
   return (h: Hold) => (h.left > 0 ? t("koliReadyIn", { n: h.left }) : h.why === "nosim" ? t("koliNotYet") : h.why ? t(`poutchWhy_${h.why}` as "poutchWhy_ap") : null);
+}
+
+/** The way to the choice of the spells, under the weapon on a computer. A phone has it after the last spell. */
+export function MySpells({ onClick }: { onClick: () => void }) {
+  const t = useTranslations("Dofus");
+  return <button type="button" onClick={onClick} className="flex w-14 shrink-0 flex-col items-center justify-center gap-0.5 rounded-lg border-2 border-dashed border-white/40 py-1 text-center text-xs leading-[13px] font-semibold hover:border-white/70 max-lg:hidden"><Sparkles className="size-5" aria-hidden />{t("spellsChange")}</button>;
 }
 
 /** The weapon worn, struck with like a spell. */
@@ -79,7 +86,7 @@ export function WeaponButton({ weapon, on, hold, onPick, bind }: { weapon: SimSp
 }
 
 /** The spells to choose from. `holdOf`: why it cannot be cast now, whatever the target. `can`, `families`: what this mode plays. `bind`: opens the card of a spell. */
-export function SpellList({ spells, sel, onPick, holdOf, bind, costOf, can = isUsable, families = familiesOf }: { spells: SimSpell[]; sel: number | null; onPick: (s: SimSpell, el: Element) => void; holdOf: (s: SimSpell) => Hold; bind: Bind; costOf: (s: SimSpell) => number; can?: (s: SimSpell) => boolean; families?: (s: SimSpell) => Family[] }) {
+export function SpellList({ spells, sel, onPick, holdOf, bind, costOf, can = isUsable, families = familiesOf, onChange }: { /** Opens the choice of the spells: a tile after the last one, on a phone. */ onChange?: () => void; spells: SimSpell[]; sel: number | null; onPick: (s: SimSpell, el: Element) => void; holdOf: (s: SimSpell) => Hold; bind: Bind; costOf: (s: SimSpell) => number; can?: (s: SimSpell) => boolean; families?: (s: SimSpell) => Family[] }) {
   const t = useTranslations("Dofus");
   const lang = useLocale();
   const en = lang === "en" ? 1 : 0;
@@ -102,11 +109,19 @@ export function SpellList({ spells, sel, onPick, holdOf, bind, costOf, can = isU
                   {families(s).filter((f) => f !== "hit").map((f) => { const { icon: Icon, bg } = MARK[f]; return <span key={f} className={cn("grid size-4 place-items-center", bg)}><Icon className="size-3" /></span>; })}
                 </span>
               </span>
-              <span lang={lang} className={cn("mt-0.5 line-clamp-2 h-6 text-[11px] leading-3 break-words hyphens-auto", on ? "font-semibold" : hold.why ? "text-muted-foreground" : "")}>{s.name[en]}</span>
+              <span lang={lang} className={cn("mt-0.5 line-clamp-2 h-[26px] text-xs leading-[13px] break-words hyphens-auto", on ? "font-semibold" : hold.why ? "text-muted-foreground" : "")}>{s.name[en]}</span>
             </button>
           </li>
         );
       })}
+      {onChange && (
+        <li className="snap-start lg:hidden">
+          <button type="button" onClick={onChange} className="block h-full w-full rounded-lg pt-0.5 text-center hover:bg-muted">
+            <span className="mx-auto grid size-11 place-items-center rounded-lg border-2 border-dashed border-white/40" aria-hidden><Sparkles className="size-5" /></span>
+            <span className="mt-0.5 line-clamp-2 h-[26px] text-xs leading-[13px]">{t("spellsChange")}</span>
+          </button>
+        </li>
+      )}
     </ul>
   );
 }
@@ -126,10 +141,10 @@ export function WhoButton({ img, name, ap, mp, on, life, onPick }: { img?: strin
   );
 }
 
-const PERCENT = new Set<BuffStat>(["crit", "finalDmg", "meleeDmg", "rangedDmg", "spellDmg", "taken", "res", "meleeRes", "rangedRes", "erosion", "healTaken", "embrace"]);
-const BURDENS = new Set<BuffStat>(["noa", "grounded", "peaceful", "unhealable", "disarmed"]);
+const PERCENT = new Set<BuffStat>(["crit", "finalDmg", "meleeDmg", "rangedDmg", "spellDmg", "taken", "res", "resEarth", "resFire", "resWater", "resAir", "meleeRes", "rangedRes", "erosion", "healTaken", "embrace"]);
+const BURDENS = new Set<BuffStat>(["noa", "condemned", "storm", "massacre", "sentence", "grounded", "peaceful", "unhealable", "disarmed"]);
 /** Bonuses that have no line in the character sheet borrow the closest icon. */
-export const BONUS_ICON: Partial<Record<BuffStat, string>> = { base: "dmg", reach: "range", taken: "dmg", regen: "heal", free: "flee", res: "surv", armor: "surv", embrace: "erosion", parade: "meleeRes", noa: "pushDmg" };
+export const BONUS_ICON: Partial<Record<BuffStat, string>> = { base: "dmg", reach: "range", taken: "dmg", regen: "heal", free: "flee", res: "surv", armor: "surv", embrace: "erosion", parade: "meleeRes", noa: "pushDmg", condemned: "shield", storm: "resFire", friction: "range", massacre: "dmg", sentence: "resFire", stride: "mp", star: "surv", ataraxia: "surv", barricade: "mp", bastion: "power", barrier: "rangedRes" };
 /** Does it hold back the one who has it? */
 export const isBad = (b: { stat: BuffStat; value: number }) => (BURDENS.has(b.stat) || (b.stat === "taken" || b.stat === "poison" || b.stat === "erosion" ? b.value > 0 : b.value < 0));
 /** One spell can lengthen the range of thirty: said once. */

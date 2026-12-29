@@ -44,7 +44,7 @@ export default async function SetPage({ params }: PageProps<"/[locale]/dofus/enc
         <h2 className="text-lg font-bold">{t("setPieces")}</h2>
         <ul className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
           {pieces.map((p) => (
-            <ItemRow key={p.i} item={p} />
+            <li key={p.i}><ItemRow item={p} /></li>
           ))}
         </ul>
       </section>

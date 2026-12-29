@@ -1,6 +1,7 @@
 import { STATE_KINDS, type BuffStat, type Glyph, type LanceRule, type State } from "../spell-damage";
 import { bonusOf, boosted, per, total, type Active } from "./bonus";
 import type { Attacker, Element, PerElement, Target } from "./damage";
+import { ARMOUR, ELEMENT, FECA, RES_OF, STARRY, UNCOVERED } from "./feca";
 import { inZone, key, same, type Cell, type Field } from "./grid";
 import { BANNER_LESS, ETENDARD, GUARD, GUARD_LESS, LANCE } from "./lance";
 import type { Hold, Laid, Moved, Places, Sprung, Who } from "./moves";
@@ -30,8 +31,8 @@ export type Team = Alive & { hero: Hero; mates: Mate[] };
 export type Held = Active & { seat: Seat };
 /** A trap, or a glyph on the ground. `n`: in the order they were laid, both kinds together. */
 export type LaidBy = Laid & { seat: Seat };
-/** `edge`: whoever crosses its edge is pulled back and struck, once (Holmgang); `done`: those it has caught. */
-export type Ground = Glyph & { n: number; seat: Seat; spell: number; at: Cell; edge?: NonNullable<LanceRule["circle"]> & { done: number[] } };
+/** `edge`: whoever crosses its edge is pulled back and struck, once (Holmgang); `done`: those it has caught. Of the Féca: `lit`: the turn it was last set off by hand; `cover`: who takes the blows for the friends inside; `swap`: a friend who comes there swaps places with the caster; `fence`: a Barrière, around a foe or a friend; `of`: it goes away with this one. */
+export type Ground = Glyph & { n: number; seat: Seat; spell: number; at: Cell; edge?: NonNullable<LanceRule["circle"]> & { done: number[] }; lit?: number; cover?: number; swap?: true; fence?: { of: number; foe: boolean }; of?: number };
 export type Duel = {
   field: Field; walls: ReadonlySet<string>; /** By seat. Who fell keeps its place, with no life left. */ players: Team[]; active: Held[]; traps: LaidBy[]; grounds: Ground[];
   /** The round, who plays in it, and the order of the seats. The round ends when everybody has played. */
@@ -83,6 +84,19 @@ const guardOf = (d: Duel, x: { id: number; side: Side; hero: boolean; at: Cell }
   return x.id === heroId(seat) && !away ? less(GUARD, GUARD_LESS) : [];
 });
 
+/** The armours of a Féca in the glyphs of its side: a share of the damage of their element. Its friends have them too under the Star. */
+const armoursOf = (d: Duel, x: { id: number; side: Side; at: Cell }, feca: boolean, bonus: Active[]): Active[] => {
+  const here = d.grounds.filter((g) => g.when === "aura" && sideOf(g.seat) === x.side && onGround(g, x.at));
+  if (!feca && !bonus.some((b) => b.stat === "star" && b.wait === 0) && !here.some((g) => STARRY.has(g.spell))) return [];
+  return here.flatMap((g) => (ELEMENT[g.spell] ? [{ who: x.id, stat: RES_OF[ELEMENT[g.spell]], value: ARMOUR, turns: 0, wait: 0, spell: g.spell, n: 0 }] : [])).filter((a, i, all) => all.findIndex((o) => o.stat === a.stat) === i);
+};
+/** Who takes the blows meant for this one, under an Égide. */
+export function coverOf(d: Duel, id: number): number {
+  const x = d.grounds.some((g) => g.cover !== undefined) ? unitOf(d, id) : undefined;
+  if (!x || (x.mate && UNCOVERED.includes(x.mate.creature.id))) return id;
+  return d.grounds.find((g) => g.cover !== undefined && g.cover !== id && onGround(g, x.at) && unitOf(d, g.cover)?.side === x.side)?.cover ?? id;
+}
+
 const seenUnits = new WeakMap<Duel, Unit[]>();
 /** Everybody still standing. */
 export function unitsOf(d: Duel): Unit[] {
@@ -91,7 +105,8 @@ export function unitsOf(d: Duel): Unit[] {
   const list = d.players.flatMap((t, seat): Unit[] => {
     const side = sideOf(seat);
     const of = (id: number, own: Pick<Sheet, "atk" | "ap" | "mp" | "range" | "crit" | "aid">, x: Alive, mate: Mate | null): Unit => {
-      const bonus = [...bonusOf(d.active, id), ...auraOf(d, { id, side, hero: !mate, at: x.at }), ...guardOf(d, { id, side, hero: !mate, at: x.at })];
+      const worn = [...bonusOf(d.active, id), ...auraOf(d, { id, side, hero: !mate, at: x.at }), ...guardOf(d, { id, side, hero: !mate, at: x.at })];
+      const bonus = [...worn, ...(d.grounds.length ? armoursOf(d, { id, side, at: x.at }, !mate && t.hero.cls === FECA, worn) : [])];
       const sum = (k: BuffStat) => total(bonus, k);
       const r = t.hero.sheet.res;
       const atk = boosted(own.atk, bonus);
@@ -106,7 +121,7 @@ export function unitsOf(d: Duel): Unit[] {
         range: own.range + sum("range"), crit: own.crit + sum("crit"), atk, casts: x.casts, mate,
         aid: { ...aid, heal: aid.heal + sum("heal"), lock: aid.lock + sum("lock"), flee: aid.flee + sum("flee"), apDodge: aid.apDodge + sum("apDodge"), mpDodge: aid.mpDodge + sum("mpDodge"), apLoss: aid.apLoss + sum("apLoss"), mpLoss: aid.mpLoss + sum("mpLoss") },
         is, last: is.hidden && x.last ? x.last : x.at, healed: sum("healTaken"), critRes: (mate ? 0 : r.crit) + sum("critRes"), guard: { melee: (mate ? 0 : r.melee) + sum("meleeRes"), ranged: (mate ? 0 : r.ranged) + sum("rangedRes") },
-        res: { resistPct: all ? per((e) => pct[e] + all) : pct, resistFlat: armor ? per((e) => (mate ? 0 : r.flat[e]) + armor) : mate ? NONE : r.flat, resistPush: (mate ? 0 : r.push) + sum("pushRes"), taken: sum("taken") },
+        res: { resistPct: d.grounds.length || all ? per((e) => pct[e] + all + (e === "neutral" ? 0 : sum(RES_OF[e]))) : pct, resistFlat: armor ? per((e) => (mate ? 0 : r.flat[e]) + armor) : mate ? NONE : r.flat, resistPush: (mate ? 0 : r.push) + sum("pushRes"), taken: sum("taken") },
         spells: mate ? creatureSpellsOf(mate.creature.spells) : t.hero.spells,
       };
     };

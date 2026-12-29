@@ -4,7 +4,7 @@
 // Both are unofficial extractions of Ankama's game data: see the project note "dofus-pvp-etude" before opening the pages to the public.
 import { writeFileSync, mkdirSync } from "node:fs";
 import { weaponRules } from "./dofus-weapon-rules.mjs";
-import { lanced, lanceExtras, lanceMore, lanceMoves, lanceOf, barredBy, firmOf, extras, glyphs, atOnce, clears, decode, dependsOn, dies, gifts, moves, perHead, READ, FRESH, ONE_LINE, oneLine, settle, stays, summons, sureBuffs, trap, verdict, DMG, SCALING, LAUNCH } from "./dofus-spell-decode.mjs";
+import { fecaExtras, fecaMoves, iopExtras, lanced, lanceExtras, lanceMore, lanceMoves, lanceOf, barredBy, firmOf, extras, glyphs, atOnce, clears, decode, dependsOn, dies, gifts, moves, perHead, READ, FRESH, ONE_LINE, oneLine, settle, stays, summons, sureBuffs, trap, verdict, DMG, SCALING, LAUNCH } from "./dofus-spell-decode.mjs";
 
 const OUT = new URL("../src/games/dofus/data/", import.meta.url);
 const API = "https://api.dofusdu.de/dofus3/v1";
@@ -261,7 +261,7 @@ for (const x of [...spells, ...creatureSpells]) {
   const counted = (b) => (lance ? (PER_ENEMY.has(x.n) ? [] : b) : sureBuffs(b, text, x.n));
   const unsure = read.some((r) => r.drawn || counted(r.buffs) === null);
   const known = read.map((r) => (unsure ? [] : counted(r.buffs)));
-  const mv = lance ? { moves: lanceMoves(x.n, moves(top.effects, x.n).moves), other: false } : moves(top.effects, x.n);
+  const mv = lance ? { moves: lanceMoves(x.n, moves(top.effects, x.n).moves), other: false } : fecaMoves(x.n, moves(top.effects, x.n));
   const su = summons(top.effects);
   // The stronger Lance is a plain one again a turn later.
   if (su && x.n === "Poinçon") su.then = [su.rows[0][0], 1, 1];
@@ -270,7 +270,7 @@ for (const x of [...spells, ...creatureSpells]) {
   // What it deals to summons, when it is not what it deals to players: [hits, critical hits].
   const mates = read.at(-1).mates && !read.at(-1).other ? [read.at(-1).mates, read.at(-1).c.mates ?? []] : null;
   const tr = trap(top.effects, (i) => ranksOf.get(i));
-  const xt = lanceExtras(x.n, top.effects, extras(top.effects, x.n));
+  const xt = iopExtras(x.n, top.effects, fecaExtras(x.n, top.effects, lanceExtras(x.n, top.effects, extras(top.effects, x.n))));
   const more = lanceMore(x.n, raw.at(-1).effects, (i) => ranksOf.get(i));
   const ln = lance && [lance.use, lance.back, lance.ban ? 1 : 0, lance.blind ? 1 : 0, lance.first ? 1 : 0];
   const no = barredBy(top.statesCriterion);
