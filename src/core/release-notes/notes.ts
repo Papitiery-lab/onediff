@@ -20,6 +20,23 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 export const NOTES: ReleaseNote[] = [
   {
     date: "2026-12-29",
+    title: b("Dofus : tes sorts et tes objets sans quitter le Poutch", "Dofus: your spells and items without leaving the dummy"),
+    summary: b("Change un sort ou un objet par-dessus le combat et vois tout de suite la différence.", "Change a spell or an item over the fight and see the difference at once."),
+    groups: [
+      {
+        title: b("Dofus", "Dofus"),
+        items: [
+          b("« Mes sorts » et tes objets s'ouvrent dans un panneau, au Poutch : ton choix compte tout de suite et reste dans ton build, avec un bouton Annuler.", "“My spells” and your items open in a panel at the dummy: your choice counts at once and stays in your build, with an Undo button."),
+          b("Au Kolizéum d'entraînement, choisis tes sorts juste avant de lancer le combat.", "In Kolizeum training, choose your spells right before the fight starts."),
+          b("La croix te ramène au build que tu testais, et le bouton du mode dit où tu es.", "The cross takes you back to the build you were testing, and the mode button says where you are."),
+          b("Menus plus clairs : « Poutch et Kolizéum », « Compétition », et tes builds juste après La Forge.", "Clearer menus: “Poutch and Kolizeum”, “Competition”, and your builds right after The Forge."),
+          b("Sur téléphone, les longues listes et tes builds tiennent mieux à l'écran.", "On a phone, long lists and your builds fit the screen better."),
+        ],
+      },
+    ],
+  },
+  {
+    date: "2026-12-29",
     title: b("Dofus : le Forgelance au complet", "Dofus: the full Forgelance"),
     summary: b("Les 44 sorts du Forgelance se jouent au Poutch et au Kolizéum, et tu vois toujours où est ta Lance.", "All 44 Forgelance spells can be played on the dummy and in the Kolossium, and you always see where your Lance is."),
     groups: [

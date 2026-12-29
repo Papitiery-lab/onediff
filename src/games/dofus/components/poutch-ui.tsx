@@ -3,13 +3,13 @@
 /* The Poutch: the fight takes the whole page, everything else is laid over the arena. */
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { BrickWall, ChevronDown, Footprints, Info, ListFilter, Map as MapIcon, Move, RotateCcw, ScrollText, Shirt, SlidersHorizontal, Sparkles, Swords, Undo2, Volume2, VolumeX, X, Zap, type LucideIcon } from "lucide-react";
+import { BrickWall, ChevronDown, Footprints, Info, ListFilter, Map as MapIcon, Move, RotateCcw, Save, ScrollText, Shirt, SlidersHorizontal, Swords, Undo2, Volume2, VolumeX, Zap, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Link } from "@/i18n/navigation";
 import { toast } from "@/components/common/toaster";
 import { className as classLabel } from "../catalog-lite";
 import { buildName } from "../gallery";
-import type { Build } from "../model";
+import { newBuild, type Build } from "../model";
 import { elementOf, pushHit, spellHit, trapHits, type Element, type Range3, type Target } from "../poutch/damage";
 import { at, dist, FIELD, inZone, key, reach, same, TRAINING, walk, zoneKnown, type Cell, type Reach } from "../poutch/grid";
 import { ARENAS } from "../poutch/arenas";
@@ -38,15 +38,18 @@ import { FullPage, FullScreenButton, GLASS, ICON_BUTTON, Panel, useHeight } from
 import { FILL, PoutchBoard, type Fx, type Tint } from "./poutch-board";
 import type { AnyBuild, Fighter, Setup } from "../poutch/setup";
 import { FightLobby, newSetup } from "./fight-lobby";
-import { firstBuild, iconsOf, OFFICIAL, spellsHref, suits, useAllBuilds } from "./fight-builds";
-import { After, BONUS_ICON as ICON, FamilyTabs, SpellList, SpellRules, tidy, useBonusText, WeaponButton, WhoButton } from "./spell-bar";
-import { ClassPicker } from "./ui";
+import { firstBuild, forgeHref, iconsOf, OFFICIAL, suits, useAllBuilds } from "./fight-builds";
+import { LeaveFight, SpellPicker, useBuildEditor, WornItems } from "./fight-gear";
+import { After, BONUS_ICON as ICON, FamilyTabs, MySpells, SpellList, SpellRules, tidy, useBonusText, WeaponButton, WhoButton } from "./spell-bar";
+import { ClassPicker, SegmentedButtons } from "./ui";
 import { officialArt } from "../look";
 import { SpellCard } from "./spell-card";
 import { TipCard, useTip } from "./tip";
 import { useCatalog } from "./use-catalog";
 
 type Lang = "fr" | "en";
+/** What the panel of the gear shows. */
+type GearTab = "stuff" | "items" | "spells";
 type Open = "gear" | "map" | "journal" | "setup" | "spell" | "best" | "compare";
 type Tool = "play" | "dummy" | "wall";
 /** Where each stood before the last move, and whether the dummy is carried. */
@@ -126,7 +129,10 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
   /** The spell filters, folded on a phone. */
   const [filters, setFilters] = useState(false);
   // The gear made from a pasted list, and what was read in it. Or the one sent from La Forge to be tried, without saving it.
-  const [pasted, setPasted] = useState<{ build: Build; read: Pasted | null } | null>(null);
+  const [pasted, setPasted] = useState<{ build: Build; read: Pasted | null; /** Changed here: the draft of La Forge no longer says it all. */ changed?: boolean } | null>(null);
+  const [gearTab, setGearTab] = useState<GearTab>("stuff");
+  /** The search of an item is open over the panel. */
+  const [picking, setPicking] = useState(false);
   const [sel, setSel] = useState<number | null>(null);
   const [turn, setTurn] = useState(1);
   const [spent, setSpent] = useState({ ap: 0, mp: 0 });
@@ -143,6 +149,7 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
   const [queue, setQueue] = useState<({ walk: Cell } | { cast: SimSpell; aim?: Cell })[]>([]);
   const [past, setPast] = useState<Fight[]>([]);
   const { builds, saved, updateSaved, ready } = useAllBuilds(pasted?.build ?? null);
+  const edit = useBuildEditor({ cat, saved, updateSaved, onTrial: (b) => setPasted((old) => b && { build: b, read: old?.read ?? null, changed: true }) });
   // The address already read. The page stays alive when the player moves to another one: coming back with a new address must open the new build.
   const started = useRef<string | null>(null);
 
@@ -773,6 +780,7 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
   );
   const TITLES: Record<Open, string> = { gear: t("poutchGear"), map: t("poutchMap"), journal: t("poutchJournal"), setup: t("poutchSetup"), spell: ally && !spell ? nameOfAlly(ally) : t("poutchSpellDetail"), best: t("poutchBest"), compare: t("poutchCompare") };
   const toggle = (k: Open) => setOpen(open === k ? null : k);
+  const gearOn = (tab: GearTab) => { setGearTab(tab); setOpen("gear"); };
   const opener = (k: Open, Icon: LucideIcon, className?: string) => <button type="button" onClick={() => toggle(k)} aria-expanded={open === k} aria-label={TITLES[k]} title={TITLES[k]} className={cn(ICON_BUTTON, className)}><Icon className="size-5" aria-hidden /></button>;
   const grip = !ally && spells.some((s) => s.lance) ? gripIn(duel, unit) : null;
   const help = tool === "play" && spell && pinned && pointed && !selfOnly(spell) ? t("poutchHelpConfirm") : tool === "dummy" ? t("poutchHelpDummy") : tool === "wall" ? t("poutchHelpWall") : spell ? (grip && spell.lance && onLanceOnly(spell, grip) ? t("poutchHelpLance") : spell.lance && deedsOf(spell).includes("lays") && toCell ? t("poutchHelpLay") : spell.trap ? t("poutchHelpTrap") : spell.status === "summon" ? t(spell.summon!.rows[0].over.length ? "poutchHelpTree" : "poutchHelpSummon") : spell.status === "gift" ? t("poutchHelpGift") : selfOnly(spell) ? t(allies.length && spell.range.max > 0 ? "poutchHelpSelfOrAlly" : "poutchHelpSelf") : t(!spell.weapon ? "poutchHelpCast" : can(spell) ? "poutchHelpStrike" : "poutchWeaponNoSim")) : t(ally ? "poutchHelpAlly" : "poutchHelpWalk");
@@ -792,7 +800,7 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
       {queue.length > 0 && <After key={queue.length} ms={750} onDone={playNext} />}
 
       <header ref={topRef} className="fight-top pointer-events-none absolute inset-x-0 top-0 z-10 flex flex-wrap items-start gap-2 [&>*]:pointer-events-auto">
-        <Link href="/dofus" aria-label={t("poutchLeave")} title={t("poutchLeave")} className={cn(ICON_BUTTON, "lg:flex lg:w-auto lg:items-center lg:gap-2 lg:px-4")}><X className="size-5" aria-hidden /><span className="text-sm font-bold max-lg:hidden">{t("poutchLeave")}</span></Link>
+        <LeaveFight />
         <div className={cn(GLASS, "fight-life flex h-11 min-w-0 items-center gap-3 px-3")}>
           <div className="min-w-0 flex-1 space-y-1">
             <p className="flex items-baseline justify-between gap-x-2 text-xs"><span className="truncate font-semibold">{t("poutchDummy")}</span><span className="whitespace-nowrap tabular-nums">{left[0] === left[1] ? left[0] : fmt({ min: left[0], max: left[1] })} / {hpMax} {t("poutchHp")}</span></p>
@@ -801,13 +809,13 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
               <span className="absolute inset-y-0 left-0 rounded-full bg-danger transition-[width] delay-200 duration-500" style={{ width: `${(left[0] / hpMax) * 100}%` }} />
             </div>
           </div>
-          <p className="shrink-0 text-center leading-none"><span className="block text-[11px] text-muted-foreground">{t("poutchTurnWord")}</span><b className="text-lg leading-none tabular-nums">{turn}</b></p>
+          <p className="shrink-0 text-center leading-none"><span className="block text-xs text-muted-foreground">{t("poutchTurnWord")}</span><b className="text-lg leading-none tabular-nums">{turn}</b></p>
         </div>
-        <button type="button" onClick={() => setLobby(newSetup({ cls, buildId, sex: (build as Build | null)?.sex ?? "m" }, builds, cat, arenaId))} aria-label={t("koliChoose")} title={t("koliChoose")} className={cn(ICON_BUTTON, "fight-mode lg:flex lg:w-auto lg:items-center lg:gap-2 lg:px-3")}><Swords className="size-5" aria-hidden /><span className="text-sm font-bold max-lg:hidden">{t("koliMode")}</span></button>
-        <button type="button" onClick={() => toggle("gear")} aria-expanded={open === "gear"} aria-label={`${t("poutchGear")} : ${info ? classLabel(info, lang) : ""}, ${build ? buildName(build, lang) : t("poutchNoGear")}`} className={cn(GLASS, "fight-gear flex h-11 min-w-0 items-center gap-2 px-2 text-left hover:border-white/50 aria-expanded:border-info")}>
+        <button type="button" onClick={() => setLobby(newSetup({ cls, buildId, sex: (build as Build | null)?.sex ?? "m" }, builds, cat, arenaId))} aria-label={`${t("koliChoose")} : Poutch`} title={t("koliChoose")} className={cn(ICON_BUTTON, "fight-mode flex w-auto items-center gap-1 px-2 lg:gap-2 lg:px-3")}><Swords className="size-5 max-sm:hidden" aria-hidden /><span className="text-sm font-bold">Poutch</span><ChevronDown className="size-4 shrink-0" aria-hidden /></button>
+        <button type="button" onClick={() => (open === "gear" ? setOpen(null) : gearOn("stuff"))} aria-expanded={open === "gear"} aria-label={`${t("poutchGear")} : ${info ? classLabel(info, lang) : ""}, ${build ? buildName(build, lang) : t("poutchNoGear")}`} className={cn(GLASS, "fight-gear flex h-11 min-w-0 items-center gap-2 px-2 text-left hover:border-white/50 aria-expanded:border-info")}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           {info ? <img src={info.img} alt="" width={28} height={28} className="size-7 shrink-0 object-contain" /> : <Shirt className="size-5" aria-hidden />}
-          <span className="min-w-0 flex-1 leading-tight"><b className="block truncate text-[13px]">{info ? classLabel(info, lang) : t("pickClass")}</b><span className="block truncate text-[11px] text-muted-foreground">{build ? buildName(build, lang) : t("poutchNoGear")}</span></span>
+          <span className="min-w-0 flex-1 leading-tight"><b className="block truncate text-[13px]">{info ? classLabel(info, lang) : t("pickClass")}</b><span className="block truncate text-xs text-muted-foreground">{build ? buildName(build, lang) : t("poutchNoGear")}</span></span>
           <ChevronDown className="size-4 shrink-0" aria-hidden />
         </button>
         <button type="button" onClick={() => toggle("map")} aria-expanded={open === "map"} aria-label={`${t("poutchMap")} : ${arena ? t("poutchArena", { n: arena.name }) : t("poutchTraining")}`} title={t("poutchMap")} className={ICON_BUTTON}><MapIcon className="size-5" aria-hidden /></button>
@@ -864,21 +872,21 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
             )}
           <div className={cn("items-center gap-1 max-lg:flex-wrap lg:flex", filters ? "flex" : "hidden")}>
           <FamilyTabs ground={spells.some((s) => s.glyphs.length)} className="min-w-0 max-lg:w-full" tabs={families} value={tab === "common" ? "common" : family} onChange={(f) => { setTab(f === "common" ? "common" : "class"); setFamily(f === "common" ? "all" : f); }} />
-          {!ally && <Link href={buildId === PASTED && pasted && !pasted.read && build?.cls === cls ? "/dofus/la-forge?voir=sorts" : spellsHref(build, cls, saved, lang)} className="flex min-h-9 shrink-0 items-center gap-1.5 rounded-lg border border-white/20 px-2 text-sm font-semibold hover:border-white/50 max-lg:min-h-11 lg:ml-auto"><Sparkles className="size-4" aria-hidden />{t("spellsChange")}</Link>}
           </div>
           <div className="flex gap-1.5">
             <div className="flex min-w-12 shrink-0 flex-col gap-1.5">
               {!ally && <WeaponButton weapon={weapon} on={!!weapon && sel === weapon.id} hold={weapon ? holdOf(weapon) : { why: null, left: 0 }} bind={tips.bind} onPick={() => { if (!weapon) return; pick(sel === weapon.id ? null : weapon.id); setTool("play"); }} />}
               <button type="button" onClick={() => setFilters(!filters)} aria-expanded={filters} aria-label={t("poutchFamily")} title={t("poutchFamily")} className="grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-white/20 aria-expanded:border-info lg:hidden"><ListFilter className={cn("size-5", (family !== "all" || tab === "common") && "text-info-text")} aria-hidden /></button>
+              {!ally && <MySpells onClick={() => gearOn("spells")} />}
             </div>
             {ally && !shown.length && <p className="self-center py-3 text-sm text-muted-foreground">{t(ally.creature.spells.length ? "poutchNoneHere" : "poutchPassive")}</p>}
-            <SpellList can={can} families={duelFamiliesOf} spells={shown} sel={sel} onPick={(s) => { pick(sel === s.id ? null : s.id); setTool("play"); }} holdOf={holdOf} bind={tips.bind} costOf={costOf} />
+            <SpellList can={can} families={duelFamiliesOf} spells={shown} sel={sel} onPick={(s) => { pick(sel === s.id ? null : s.id); setTool("play"); }} holdOf={holdOf} bind={tips.bind} costOf={costOf} onChange={ally ? undefined : () => gearOn("spells")} />
           </div>
         </section>
 
         <div className="fight-points flex gap-1.5">
-          <span className="flex h-11 flex-1 items-center justify-center gap-1 rounded-lg bg-[#17305c] px-2 text-lg font-extrabold text-white tabular-nums"><StatIcon k="ap" />{ap}<small className="text-[11px]">{t("stat.ap")}</small></span>
-          <span className="flex h-11 flex-1 items-center justify-center gap-1 rounded-lg bg-[#174b30] px-2 text-lg font-extrabold text-white tabular-nums"><StatIcon k="mp" />{mp}<small className="text-[11px]">{t("stat.mp")}</small></span>
+          <span className="flex h-11 flex-1 items-center justify-center gap-1 rounded-lg bg-[#17305c] px-2 text-lg font-extrabold text-white tabular-nums"><StatIcon k="ap" />{ap}<small className="text-xs">{t("stat.ap")}</small></span>
+          <span className="flex h-11 flex-1 items-center justify-center gap-1 rounded-lg bg-[#174b30] px-2 text-lg font-extrabold text-white tabular-nums"><StatIcon k="mp" />{mp}<small className="text-xs">{t("stat.mp")}</small></span>
         </div>
 
         <div className="fight-turn flex min-w-0 flex-wrap items-center gap-1.5">
@@ -897,13 +905,19 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
       )}
 
       {open && (
-        <Panel key={open} title={TITLES[open]} close={t("close")} onClose={() => setOpen(null)}>
+        <Panel key={open} title={TITLES[open]} close={t("close")} onClose={() => !picking && setOpen(null)}>
           {open === "gear" && (
             <>
+              <SegmentedButtons label={t("poutchGear")} value={gearTab} onChange={setGearTab} items={[{ id: "stuff", label: t("gearTabStuff") }, { id: "items", label: t("gearTabItems") }, { id: "spells", label: t("gearTabSpells") }]} />
+              {gearTab === "spells" && cat && <SpellPicker narrow build={{ ...newBuild(""), ...(build as Build | null), cls, spells: !build?.cls || build.cls === cls ? build?.spells : undefined }} name="" cat={cat} onChange={(l) => edit(build, cls, { spells: l }, "spells", setBuildId)} />}
+              {gearTab === "items" && cat && <WornItems build={build as Build | null} cat={cat} onPicking={setPicking} onChange={(b) => { edit(build, cls, { slots: b.slots, exo: b.exo, rune: b.rune, draco: b.draco, forged: b.forged }, "items", setBuildId); setSpent({ ap: 0, mp: 0 }); }} />}
+              {gearTab === "stuff" && <>
               <ClassPicker names label={t("class")} classes={classOpts} value={cls} onChange={(v) => { setCls(v); setTab("class"); setQueue([]); act(0); setActive([]); setTraps([]); setAllies([]); setGrounds([]); setLater([]); if (buildId && !suits(build, v)) setBuildId(firstBuild(v, cat)); }} />
               <GearPicker value={buildId} samples={OFFICIAL} cls={cls} options={buildOptions} onChoose={(id) => { chooseBuild(id); setOpen(null); }} onPaste={wearList} pasted={buildId === PASTED && pasted ? pasted.read : null} onSave={keepList} />
-              {(saved.some((b) => b.id === buildId) || (buildId === PASTED && pasted && !pasted.read)) && <Link href={buildId === PASTED ? "/dofus/la-forge" : `/dofus/la-forge?b=${buildId}`} className="inline-flex min-h-9 items-center text-sm font-medium underline underline-offset-2">{t("poutchBackToBuild")}</Link>}
-              {officialArt(cls, (build as Build | null)?.sex ?? "m") && <p className="text-[11px] text-muted-foreground">{t("artCredit")}</p>}
+              {build && (saved.some((b) => b.id === buildId) || (buildId === PASTED && pasted && (!pasted.read || pasted.changed))) && <Link href={buildId === PASTED && !pasted?.changed ? "/dofus/la-forge" : forgeHref(build, cls, saved, lang)} className="inline-flex min-h-11 items-center text-sm font-medium underline underline-offset-2">{t("poutchBackToBuild")}</Link>}
+              {buildId === PASTED && pasted?.changed && !pasted.read && <button type="button" onClick={keepList} className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg border border-border px-4 text-sm font-medium hover:bg-muted"><Save className="size-4" aria-hidden />{t("poutchKeep")}</button>}
+              {officialArt(cls, (build as Build | null)?.sex ?? "m") && <p className="text-xs text-muted-foreground">{t("artCredit")}</p>}
+              </>}
             </>
           )}
           {open === "map" && <ArenaPicker value={arenaId} onChange={chooseArena} />}
@@ -1123,7 +1137,7 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
           )}
         </Panel>
       )}
-      {lobby && <FightLobby mode="poutch" first={lobby} cat={cat} builds={builds} saved={saved} onPoutch={() => setLobby(null)} onStart={(x) => onFight(x, pasted?.build ?? null)} onClose={() => setLobby(null)} />}
+      {lobby && <FightLobby mode="poutch" first={lobby} cat={cat} builds={builds} saved={saved} onPoutch={() => setLobby(null)} onEdit={edit} onStart={(x) => onFight(x, pasted?.build ?? null)} onClose={() => setLobby(null)} />}
     </FullPage>
   );
 }

@@ -31,10 +31,10 @@ export const DOFUS_NAV: GameNav = {
       icon: "builds",
       links: [
         { href: "/dofus/la-forge", since: "2026-12-27", label: "dofusSolver", desc: "dofusSolverDesc" },
-        { href: "/dofus/comparer", since: "2026-12-27", label: "dofusCompare", desc: "dofusCompareDesc" },
-        { href: "/dofus/galerie", since: "2026-12-27", label: "dofusGallery", desc: "dofusGalleryDesc" },
-        { href: "/dofus/atelier", since: "2026-12-27", label: "dofusCraft", desc: "dofusCraftDesc" },
         { href: "/dofus/builds", since: "2026-12-26", label: "dofusMyBuilds", desc: "dofusMyBuildsDesc" },
+        { href: "/dofus/galerie", since: "2026-12-27", label: "dofusGallery", desc: "dofusGalleryDesc" },
+        { href: "/dofus/comparer", since: "2026-12-27", label: "dofusCompare", desc: "dofusCompareDesc" },
+        { href: "/dofus/atelier", since: "2026-12-27", label: "dofusCraft", desc: "dofusCraftDesc" },
       ],
     },
     {
@@ -48,6 +48,6 @@ export const DOFUS_NAV: GameNav = {
         { href: "/dofus/quelle-classe", since: "2026-12-28", label: "dofusClassMatch", desc: "dofusClassMatchDesc" },
       ],
     },
-    { label: "competition", href: "/dofus/esport", icon: "competition", links: [{ href: "/dofus/esport", since: "2026-12-28", label: "tournaments", desc: "dofusEsportDesc" }] },
+    { label: "competition", href: "/dofus/esport", icon: "competition", links: [{ href: "/dofus/esport", since: "2026-12-28", label: "competition", desc: "dofusEsportDesc" }] },
   ],
 };

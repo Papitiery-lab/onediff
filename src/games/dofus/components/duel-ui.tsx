@@ -3,9 +3,9 @@
 /* A Kolizeum fight against the computer, on the same board and with the same bars as the Poutch. */
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { Dices, FastForward, Info, ListFilter, RotateCcw, ScrollText, Shield, Swords, Trophy, Volume2, VolumeX, X } from "lucide-react";
+import { ChevronDown, Dices, FastForward, Info, ListFilter, RotateCcw, ScrollText, Shield, Swords, Trophy, Volume2, VolumeX } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { Link } from "@/i18n/navigation";
+import { toast } from "@/components/common/toaster";
 import { className as classLabel, type Catalog } from "../catalog-lite";
 import { buildName } from "../gallery";
 import type { Build } from "../model";
@@ -27,12 +27,13 @@ import { takenBy } from "../poutch/variants";
 import { duelFamiliesOf, spellsOf, waitOf, type SimSpell } from "../poutch/spells";
 import { iconsOf, OFFICIAL, useAllBuilds } from "./fight-builds";
 import { FightJournal, type Line } from "./fight-journal";
+import { LeaveFight, useBuildEditor, type BuildEditor } from "./fight-gear";
 import { FightLobby } from "./fight-lobby";
 import { FighterSheet } from "./fighter-sheet";
 import { FullPage, FullScreenButton, GLASS, ICON_BUTTON, Panel, useHeight } from "./full-screen";
 import { PoutchBoard, type Fx, type Tint, type TrapMark } from "./poutch-board";
 import { STATE_KINDS } from "../spell-damage";
-import { After, BONUS_ICON, FamilyTabs, SpellList, tidy, useBonusText, WeaponButton, WhoButton, type Tab } from "./spell-bar";
+import { After, BONUS_ICON, FamilyTabs, MySpells, SpellList, tidy, useBonusText, WeaponButton, WhoButton, type Tab } from "./spell-bar";
 import { SpellCard } from "./spell-card";
 import { glyphColor, NOTE_COLOR, trapColor, useNoteText } from "./spell-effects";
 import { EL_COLOR, StatIcon, StatText } from "./stat-icon";
@@ -53,14 +54,16 @@ const PLANS = 3;
 /** How much longer than its thinking time the computer may take before we do without it. */
 const PATIENCE = 2500;
 
-type Seat = { setup: Setup; onFight: (s: Setup) => void; onPoutch: () => void };
+type Seat = { setup: Setup; onFight: (s: Setup, trial?: Build | null) => void; onPoutch: () => void };
 
 export function DuelUi({ pasted, ...seat }: Seat & { pasted: Build | null }) {
   const t = useTranslations("Dofus");
   const cat = useCatalog();
-  const { builds, saved, ready } = useAllBuilds(pasted);
+  const [trial, setTrial] = useState(pasted);
+  const { builds, saved, updateSaved, ready } = useAllBuilds(trial);
+  const edit = useBuildEditor({ cat, saved, updateSaved, onTrial: setTrial });
   if (!cat || !ready) return <FullPage label={t("koliDuel")}><p className="grid h-full animate-pulse place-items-center text-muted-foreground">{t("loading")}</p></FullPage>;
-  return <Fight cat={cat} builds={builds} saved={saved} {...seat} />;
+  return <Fight cat={cat} builds={builds} saved={saved} edit={edit} {...seat} onFight={(s) => seat.onFight(s, trial)} />;
 }
 
 /** Asks the computer for its turn, and gives it after half a second at least (`least`): an instant answer reads as a glitch. */
@@ -77,7 +80,7 @@ function Thinking({ ask, least, onActs }: { least: number; ask: () => Promise<Ac
   return null;
 }
 
-function Fight({ setup, onFight, onPoutch, cat, builds, saved }: Seat & { cat: Catalog; builds: ReadonlyMap<string, AnyBuild>; saved: AnyBuild[] }) {
+function Fight({ setup, onFight, onPoutch, cat, builds, saved, edit }: Seat & { edit: BuildEditor; cat: Catalog; builds: ReadonlyMap<string, AnyBuild>; saved: AnyBuild[] }) {
   const t = useTranslations("Dofus");
   const lang = useLocale() as "fr" | "en";
   const en = lang === "en" ? 1 : 0;
@@ -385,6 +388,8 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved }: Seat & { cat: C
   const theirs = sideOf(d.playing) === 1;
   const toggle = (k: NonNullable<typeof open>) => setOpen(open === k ? null : k);
   const again = () => onFight(setup);
+  /** The spells of a fight are those it began with, as in the game. */
+  const toChange = () => toast(t("koliSpellsBefore"), { label: t("koliChooseShort"), run: () => setLobby(true) });
 
   /** The players of a side, small: their class and what is left of their life. Who plays has a gold ring. */
   const lives = (side: 0 | 1) => (
@@ -410,7 +415,7 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved }: Seat & { cat: C
         <div className="min-w-0 flex-1">
           <p className={cn("flex items-baseline justify-between gap-1 text-xs leading-tight", side && "flex-row-reverse")}><span className="truncate font-semibold max-[379px]:hidden">{side ? classOf(1) : t("poutchYou")}</span><span className="font-semibold whitespace-nowrap tabular-nums">{num(Math.max(0, x.hp))}<span className="font-normal text-muted-foreground max-sm:hidden"> / {num(x.max)}</span></span></p>
           <div className="mt-1 h-2 overflow-hidden rounded-full bg-white/15" aria-hidden><span className={cn("block h-full rounded-full transition-[width] delay-200 duration-500", side ? "ml-auto bg-danger" : "bg-info")} style={{ width: `${share * 100}%` }} /></div>
-          {shield > 0 && <p className={cn("mt-0.5 flex items-center gap-1 text-[11px] leading-none font-semibold text-[#4fe0d8] tabular-nums", side && "flex-row-reverse")}><Shield className="size-2.5 shrink-0 fill-current" aria-hidden /><span className="sr-only">{t("koliShieldWord")} </span>{num(shield)}<span className="min-w-0 flex-1" aria-hidden><span className={cn("block h-1 rounded-full bg-[#35d3cb] transition-[width] duration-500", side && "ml-auto")} style={{ width: `${Math.min(1, shield / x.max) * 100}%` }} /></span></p>}
+          {shield > 0 && <p className={cn("mt-0.5 flex items-center gap-1 text-xs leading-none font-semibold text-[#4fe0d8] tabular-nums", side && "flex-row-reverse")}><Shield className="size-2.5 shrink-0 fill-current" aria-hidden /><span className="sr-only">{t("koliShieldWord")} </span>{num(shield)}<span className="min-w-0 flex-1" aria-hidden><span className={cn("block h-1 rounded-full bg-[#35d3cb] transition-[width] duration-500", side && "ml-auto")} style={{ width: `${Math.min(1, shield / x.max) * 100}%` }} /></span></p>}
         </div>
       </div>
     );
@@ -464,13 +469,13 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved }: Seat & { cat: C
       {!mine && d.over === null && !lobby && (npc.queue ? <After key={`${d.turn}.${d.playing}.${npc.plans}.${npc.queue.length}`} ms={fast ? FAST_STEP : team ? TEAM_STEP : STEP} onDone={playNext} /> : <Thinking key={`${d.turn}.${d.playing}.${npc.plans}`} ask={ask} least={fast ? 100 : 500} onActs={(queue) => setNpc({ ...npc, queue })} />)}
 
       <header ref={topRef} className="fight-top pointer-events-none absolute inset-x-0 top-0 z-10 flex flex-wrap items-start gap-2 [&>*]:pointer-events-auto">
-        <Link href="/dofus" aria-label={t("poutchLeave")} title={t("poutchLeave")} className={cn(ICON_BUTTON, "lg:flex lg:w-auto lg:items-center lg:gap-2 lg:px-4")}><X className="size-5" aria-hidden /><span className="text-sm font-bold max-lg:hidden">{t("poutchLeave")}</span></Link>
+        <LeaveFight />
         <button type="button" onClick={() => { setFirst(null); toggle("fighters"); }} aria-expanded={open === "fighters"} aria-label={`${t("koliFighters")} : ${d.players.map((p, i) => `${playerName(i)} ${num(Math.max(0, p.hp))} ${t("poutchHp")}`).join(", ")}, ${t("poutchRound", { n: d.turn })}`} className={cn(GLASS, "fight-life fight-duel flex h-11 min-w-0 items-center gap-2 px-2 hover:border-white/50 aria-expanded:border-info sm:gap-3 sm:px-3")}>
           {life(0)}
-          <span className="shrink-0 text-center leading-none"><span className="block text-[11px] text-muted-foreground">{t("poutchTurnWord")}</span><b className="text-lg leading-none tabular-nums">{d.turn}</b></span>
+          <span className="shrink-0 text-center leading-none"><span className="block text-xs text-muted-foreground">{t("poutchTurnWord")}</span><b className="text-lg leading-none tabular-nums">{d.turn}</b></span>
           {life(1)}
         </button>
-        <button type="button" onClick={() => setLobby(true)} aria-label={t("koliChoose")} title={t("koliChoose")} className={cn(ICON_BUTTON, "fight-mode lg:flex lg:w-auto lg:items-center lg:gap-2 lg:px-3")}><Swords className="size-5" aria-hidden /><span className="text-sm font-bold max-lg:hidden">{t("koliMode")}</span></button>
+        <button type="button" onClick={() => setLobby(true)} aria-label={`${t("koliChoose")} : ${t(`koliMode_${setup.seats.length / 2 as 1 | 2 | 3}`)}`} title={t("koliChoose")} className={cn(ICON_BUTTON, "fight-mode flex w-auto items-center gap-1 px-2 lg:gap-2 lg:px-3")}><Swords className="size-5 max-sm:hidden" aria-hidden /><span className="text-sm font-bold">{setup.seats.length / 2}v{setup.seats.length / 2}</span><ChevronDown className="size-4 shrink-0" aria-hidden /></button>
         <p role="status" className={cn(GLASS, "fight-gear flex h-11 min-w-0 items-center justify-center px-2 text-center text-sm leading-tight font-bold", mine ? "text-info-text" : d.over === null && (theirs ? "text-[#ff9d8d]" : "text-[#7fdcea]"))}>{turnOf}</p>
         <button type="button" onClick={() => toggle("journal")} aria-expanded={open === "journal"} aria-label={TITLES.journal} title={TITLES.journal} className={cn(ICON_BUTTON, "xl:hidden")}><ScrollText className="size-5" aria-hidden /></button>
         <button type="button" onClick={() => { setMute(!muted); setMuted(!muted); if (muted) playSound("bonus"); }} aria-pressed={!muted} aria-label={t("poutchSound")} title={t(muted ? "poutchSoundOff" : "poutchSoundOn")} className={cn(ICON_BUTTON, "aria-pressed:border-white/15")}>{muted ? <VolumeX className="size-5" aria-hidden /> : <Volume2 className="size-5" aria-hidden />}</button>
@@ -502,19 +507,22 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved }: Seat & { cat: C
               {leaders.map((u) => <WhoButton key={u.id} img={imgOf(u)} name={nameOf(u)} ap={u.ap} mp={u.mp} life={u.hp / u.max} on={who === u.id} onPick={() => lead(u.id)} />)}
             </div>
           )}
-          <FamilyTabs className={cn("lg:flex", (!filters || !me) && "hidden", !me && "lg:hidden")} tabs={tabs} value={family} onChange={setFamily} ground />
+          <div className={cn("items-center gap-1 max-lg:flex-wrap lg:flex", (!filters || !me) && "hidden", !me && "lg:hidden")}>
+            <FamilyTabs className="min-w-0 max-lg:w-full" tabs={tabs} value={family} onChange={setFamily} ground />
+          </div>
           <div className="flex gap-1.5">
             <div className="flex min-w-12 shrink-0 flex-col gap-1.5">
               {me?.hero && <WeaponButton weapon={weapon} on={!!weapon && sel === weapon.id} hold={weapon ? holdOf(weapon) : { why: null, left: 0 }} bind={tips.bind} onPick={() => mine && weapon && pick(sel === weapon.id ? null : weapon.id)} />}
               <button type="button" onClick={() => setFilters(!filters)} aria-expanded={filters} aria-label={t("poutchFamily")} title={t("poutchFamily")} className="grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-white/20 aria-expanded:border-info lg:hidden"><ListFilter className={cn("size-5", family !== "all" && "text-info-text")} aria-hidden /></button>
+              {me?.id === 0 && <MySpells onClick={toChange} />}
             </div>
             {!shown.length && d.over === null && <p className="self-center py-3 text-sm text-muted-foreground">{t("poutchNoneHere")}</p>}
-            {me && <SpellList spells={shown} sel={sel} onPick={(s, el) => (usable(s) ? mine && pick(sel === s.id ? null : s.id) : tips.open(el, s.id, true))} holdOf={holdOf} bind={tips.bind} costOf={(s) => costIn(d, me, s)} can={usable} families={duelFamiliesOf} />}
+            {me && <SpellList spells={shown} sel={sel} onPick={(s, el) => (usable(s) ? mine && pick(sel === s.id ? null : s.id) : tips.open(el, s.id, true))} holdOf={holdOf} bind={tips.bind} costOf={(s) => costIn(d, me, s)} can={usable} families={duelFamiliesOf} onChange={me.id === 0 ? toChange : undefined} />}
           </div>
         </section>
         <div className="fight-points flex gap-1.5">
-          <span className="flex h-11 flex-1 items-center justify-center gap-1 rounded-lg bg-[#17305c] px-2 text-lg font-extrabold text-white tabular-nums"><StatIcon k="ap" />{me?.ap ?? 0}<small className="text-[11px]">{t("stat.ap")}</small></span>
-          <span className="flex h-11 flex-1 items-center justify-center gap-1 rounded-lg bg-[#174b30] px-2 text-lg font-extrabold text-white tabular-nums"><StatIcon k="mp" />{me?.mp ?? 0}<small className="text-[11px]">{t("stat.mp")}</small></span>
+          <span className="flex h-11 flex-1 items-center justify-center gap-1 rounded-lg bg-[#17305c] px-2 text-lg font-extrabold text-white tabular-nums"><StatIcon k="ap" />{me?.ap ?? 0}<small className="text-xs">{t("stat.ap")}</small></span>
+          <span className="flex h-11 flex-1 items-center justify-center gap-1 rounded-lg bg-[#174b30] px-2 text-lg font-extrabold text-white tabular-nums"><StatIcon k="mp" />{me?.mp ?? 0}<small className="text-xs">{t("stat.mp")}</small></span>
         </div>
         <div className="fight-turn flex min-w-0 flex-wrap items-center gap-1.5">
           {d.over === null && !mine ? <button type="button" onClick={hurry} aria-pressed={fast} className="fight-end flex h-11 min-w-0 flex-1 items-center justify-center gap-2 rounded-lg border border-info/60 bg-info/15 px-2 text-sm leading-tight font-bold text-info-text aria-pressed:bg-info/40 aria-pressed:text-white lg:h-14 lg:basis-full lg:text-base"><FastForward className="size-5 shrink-0" aria-hidden />{t("koliFast")}</button>
@@ -559,7 +567,7 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved }: Seat & { cat: C
           </div>
         </div>
       )}
-      {lobby && <FightLobby mode="koli" first={setup} cat={cat} builds={builds} saved={saved} onPoutch={onPoutch} onStart={onFight} onClose={() => setLobby(false)} />}
+      {lobby && <FightLobby mode="koli" first={setup} cat={cat} builds={builds} saved={saved} onEdit={edit} onPoutch={onPoutch} onStart={onFight} onClose={() => setLobby(false)} />}
     </FullPage>
   );
 }
