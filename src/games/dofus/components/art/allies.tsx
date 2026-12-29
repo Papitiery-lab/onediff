@@ -172,6 +172,13 @@ const Vial = () => (
     <path d="M-4 -31H4V-28H-4Z" fill="#8a5a33" /><circle cx={-2} cy={-5} r={1.2} fill="#fff" stroke="none" /><circle cx={3} cy={-8} r={0.9} fill="#fff" stroke="none" /></g>
 );
 
+/** A pillar of the earth: a squat stone column with a rune. */
+const Pilier = () => (
+  <g {...S}><Shadow rx={12} />
+    <path d="M-9 0V-4H9V0ZM-7 -4L-6 -32H6L7 -4Z" fill="#a8895a" />
+    <path d="M-8 -32H8V-36H-8Z" fill="#c2a470" /><path d="M3 -32L4 -6L7 -4L6 -32Z" fill="#8a6c40" stroke="none" />
+    <path d="M-3 -24L0 -28L3 -24L0 -16ZM-4 -12H4" fill="none" stroke="#6fb04e" strokeWidth={1.8} /></g>
+);
 export const ALLIES: Record<number, Fig> = {
   3112: () => <Bomb color="#d8432f" />, 3113: () => <Bomb color="#e8c24a" mark="wind" />, 3114: () => <Bomb color="#3d8bff" mark="water" />, 5161: () => <Bomb color="#8a6a44" mark="quake" />,
   5162: () => <Bomb color="#6a6a7a" legs />, 5163: () => <Bomb color="#2e2e3a" big />, 3120: Roublabot,
@@ -180,6 +187,7 @@ export const ALLIES: Record<number, Fig> = {
   7370: Lapino, 5847: () => <Chaton mad />, 5848: () => <Chaton mad={false} />, 5865: Roquet,
   246: () => <Arakne major={false} />, 2630: () => <Arakne major />, 262: () => <Chaferfu lance={false} />, 1108: () => <Chaferfu lance />,
   7220: () => <Cawotte beefy={false} />, 7221: () => <Cawotte beefy />,
+  8434: Pilier,
   7372: () => <Fairy color="#e8a23a" />, 7373: () => <Fairy color="#4fcf6a" />, 7374: () => <Fairy color="#e0426a" />, 7375: () => <Fairy color="#3d8bff" />,
   7376: () => <Fire color="#3d8bff" />, 7377: () => <Fire color="#8b64b8" />, 7378: () => <Fire color="#d8432f" />, 7379: () => <Fire color="#5a6a7a" />, 7371: Vial,
 };

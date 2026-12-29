@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import { Maximize2, ZoomIn } from "lucide-react";
+import { barLifts } from "./bar-lifts";
 import { cn } from "@/lib/utils";
 import type { SlotId } from "../model";
 import type { Element } from "../poutch/damage";
@@ -21,11 +22,54 @@ export type Tint = "range" | "blocked" | "zone" | "walk" | "held";
 export const FILL: Record<Tint, string> = { range: "rgba(59,130,246,.62)", blocked: "rgba(59,130,246,.2)", zone: "rgba(239,68,68,.72)", walk: "rgba(34,160,84,.55)", held: "rgba(196,140,0,.82)" };
 
 /** A trap on the board. `n`: its rank, 0 for the one being aimed. `glyph`: whose it is, for a glyph; it has no jaws and no rank. */
-export type TrapMark = { /** Its drawing, when it has one of its own. */ art?: TrapArt | null; n: number; at: Cell; cells: Cell[]; color: string; label: string; glyph?: "me" | "foe" };
+export type TrapMark = { /** Its drawing, when it has one of its own. */ art?: TrapArt | null; n: number; at: Cell; cells: Cell[]; color: string; label: string; glyph?: "me" | "foe"; /** A wall between bombs, a portal, or an aura around a fighter: `foe` when it is the other side's, `off` when nothing goes through, `id` its own key. */ kind?: "fire" | "portal" | "aura"; foe?: boolean; off?: boolean; id?: string; /** Where one comes out of this portal. */ out?: Cell };
 
 /** A laid trap, drawn by 1DIFF: open jaws lying on the ground, with the order they were laid in. */
 function TrapMarks({ trap }: { trap: TrapMark }) {
   const { x, y } = px(trap.at);
+  if (trap.kind === "aura") {
+    // A light fill, and an edge that stands out on the sand as well as on the cells one can walk to.
+    const on = new Set(trap.cells.map(key));
+    const edge = trap.cells.map((c) => {
+      const [top, right, low, left] = diamond(c, 1).split(" ");
+      const open = (dx: number, dy: number) => !on.has(key({ x: c.x + dx, y: c.y + dy }));
+      return `${open(0, -1) ? `M${top}L${right}` : ""}${open(1, 0) ? `M${right}L${low}` : ""}${open(0, 1) ? `M${low}L${left}` : ""}${open(-1, 0) ? `M${left}L${top}` : ""}`;
+    }).join("");
+    return (
+      <g role="img" aria-label={trap.label}>
+        {trap.cells.map((c) => <polygon key={key(c)} points={diamond(c, 1)} fill={trap.color} fillOpacity={0.36} />)}
+        <path d={edge} fill="none" stroke="#2a1040" strokeOpacity={0.55} strokeWidth={4.6} strokeLinecap="round" />
+        <path d={edge} fill="none" stroke={trap.color} strokeWidth={2.6} strokeLinecap="round" strokeDasharray={trap.foe ? "5 4" : undefined} />
+      </g>
+    );
+  }
+  if (trap.kind === "fire") {
+    return (
+      <g role="img" aria-label={trap.label}>
+        {trap.cells.map((c) => {
+          const p = px(c);
+          return (
+            <g key={key(c)}>
+              <polygon points={diamond(c, 0.94)} fill={trap.color} fillOpacity={0.45} stroke={trap.color} strokeWidth={1.8} />
+              <path transform={`translate(${p.x} ${p.y})`} d="M-9 4C-12 -4 -6 -6 -7 -13C-2 -9 -2 -6 -1 -4C1 -9 1 -13 5 -17C5 -9 11 -6 9 4Z" fill={trap.color} stroke="#fff" strokeWidth={1.1} strokeLinejoin="round" />
+            </g>
+          );
+        })}
+      </g>
+    );
+  }
+  if (trap.kind === "portal") {
+    return (
+      <g role="img" aria-label={trap.label} opacity={trap.off ? 0.55 : 1}>
+        <polygon points={diamond(trap.at, 0.94)} fill={trap.color} fillOpacity={0.3} stroke={trap.color} strokeWidth={1.8} strokeDasharray={trap.off ? "4 3" : undefined} />
+        <g transform={`translate(${x} ${y})`} fill="none" stroke={trap.color} strokeWidth={2}>
+          <ellipse rx={15} ry={7.5} fill="#10202a" />
+          {!trap.off && <path d="M9 0A9 4.5 0 1 1 0 -4.5A6 3 0 1 1 -5 1A3 1.5 0 0 0 1 0" strokeLinecap="round" />}
+          <g transform="translate(13 -8)"><circle r={10} fill="#10202a" strokeWidth={1.8} /><text y={5.2} textAnchor="middle" fontSize={15} fontWeight={800} fill="#fff" stroke="none">{trap.n}</text></g>
+        </g>
+      </g>
+    );
+  }
   if (trap.glyph) {
     const line = trap.glyph === "me" ? "#8fc0ff" : "#ff9a8d";
     return (
@@ -77,7 +121,7 @@ export function Dummy({ x, y, hurt }: { x: number; y: number; hurt: number | nul
 export type AllyMark = { /** The creature it is, for its own drawing; `leaf`: a tree in leaf. */ art?: number; leaf?: boolean; n: number; at: Cell; img: string; label: string; /** It does nothing by itself: drawn smaller, without a number. */ object: boolean; /** From the other side. */ foe?: boolean; /** The share of its life left, when it has one. */ life?: number; /** Its shield, as a share of its life. */ shield?: number; /** The Lance of a Forgelance, planted in the ground. */ lance?: boolean; /** Another player, not a summon: drawn as a character. `n` is then under -1. */ hero?: { cls: string; sex: "m" | "f"; icons: Partial<Record<SlotId, string>> } };
 
 /** A summon, drawn by 1DIFF: a standing token with the icon of the spell that brought it, and its number. */
-function Token({ ally, x, y, on, clip, hurt, ghost, states }: { ally: AllyMark; x: number; y: number; on: boolean; clip: string; hurt: number | null; ghost?: boolean; states?: string[] }) {
+function Token({ ally, x, y, on, clip, hurt, ghost }: { ally: AllyMark; x: number; y: number; on: boolean; clip: string; hurt: number | null; ghost?: boolean }) {
   const [base, ring] = ally.foe ? ["#8f2f2a", "#ff9a8d"] : ["#6d4591", "#c79be8"];
   return (
     <g style={{ transform: `translate(${x}px, ${y}px)` }} className={cn("motion-safe:transition-transform motion-safe:duration-300", ghost && "opacity-50")} role="img" aria-label={ally.object ? ally.label : `${ally.n}. ${ally.label}`}>
@@ -107,8 +151,6 @@ function Token({ ally, x, y, on, clip, hurt, ghost, states }: { ally: AllyMark; 
       )}
       </g>}
       </g>
-      {ally.life !== undefined && (!ally.object || ally.life < 1) && <g transform={`translate(0 ${ally.lance ? -52 : ally.object ? -30 : -34}) scale(.75)`}><LifeBar y={0} share={ally.life} shield={ally.shield} foe={!!ally.foe} /></g>}
-      {!!states?.length && <g transform="scale(.8)"><StateMarks list={states} y={-57} /></g>}
     </g>
   );
 }
@@ -135,7 +177,7 @@ const FIGURE = { w: 55, h: 64, foot: 58 };
 const SLOP = 8;
 
 /** The arena, over the whole screen: decor, colours of the cells, blocks, the character in its gear, the dummy, and the last hit. */
-export function PoutchBoard({ field, insets, me, dummy, walls, tint, onCell, onAim, onSee, aim, onDummy, carried, land, forecasts, traps, allies, who, onAlly, states, ghosts, cls, sex, icons, rival, life, shields, wide = false, fx, labels }: {
+export function PoutchBoard({ field, insets, me, dummy, walls, tint, onCell, onAim, onSee, aim, onDummy, carried, lifted, land, forecasts, traps, allies, who, onAlly, states, ghosts, cls, sex, icons, rival, life, shields, wide = false, fx, labels }: {
   field: Field;
   /** Height taken by the bars at the top and at the bottom of the screen: the fight stays between them. */
   insets: { top: number; bottom: number };
@@ -150,6 +192,8 @@ export function PoutchBoard({ field, insets, me, dummy, walls, tint, onCell, onA
   onDummy: boolean;
   /** The dummy is on the shoulders of the character. */
   carried: boolean;
+  /** Who is carried by someone, on the same cell. */
+  lifted?: ReadonlySet<number>;
   /** Where each would end up after the spell being aimed. */
   land: { me: Cell | null; dummy: Cell | null; others: Cell[] } | null;
   /** What the chosen spell would do from here, written under each target, one thing a line. */
@@ -182,6 +226,8 @@ export function PoutchBoard({ field, insets, me, dummy, walls, tint, onCell, onA
   /** The view the player moved by hand. It holds until someone moves on the board. */
   const [held, setHeld] = useState<{ view: View; of: string } | null>(null);
   const [moving, setMoving] = useState(false);
+  /** The cell under the pointer when a portal stands there. */
+  const [over, setOver] = useState<string | null>(null);
   const fingers = useRef(new Map<number, { x: number; y: number }>());
   const grip = useRef<{ x: number; y: number; view: View; dragged: boolean } | null>(null);
   useEffect(() => {
@@ -237,11 +283,34 @@ export function PoutchBoard({ field, insets, me, dummy, walls, tint, onCell, onA
     const on = (c: Cell, tall: number) => { const q = px(c); return Math.abs(p.x - q.x) < 16 && p.y < q.y + 6 && p.y > q.y - tall; };
     return [...(meOut ? [] : [{ n: 0, at: me, tall: 56 }]), ...(dummyOut ? [] : [{ n: -1, at: dummy, tall: 56 }]), ...allies.map((i) => ({ n: i.n, at: i.at, tall: i.hero ? 56 : 36 }))].sort((i, j) => px(j.at).y - px(i.at).y).find((i) => on(i.at, i.tall));
   };
+  const onGate = (e: PointerEvent) => { const p = worldAt(view, point(e)); const c = cellAt(p.x - W / 2, p.y - TOP, W, () => true, field); const k = c && key(c); setOver(k && traps.some((l) => l.kind === "portal" && key(l.at) === k) ? k : null); };
   const see = (e: PointerEvent) => onSee?.(bodyAt(e)?.n ?? null, point(e).x > 0);
   const drop = (e: PointerEvent) => { fingers.current.delete(e.pointerId); if (!fingers.current.size) { grip.current = null; setMoving(false); } };
 
   const pieces: { c: Cell; kind: "wall" | "me" | "dummy" | "ally"; ally?: AllyMark }[] = [...[...walls].map((k) => ({ c: parse(k), kind: "wall" as const })), ...(meOut ? [] : [{ c: me, kind: "me" as const }]), ...(dummyOut ? [] : [{ c: dummy, kind: "dummy" as const }]), ...allies.map((a) => ({ c: a.at, kind: "ally" as const, ally: a }))];
-  pieces.sort((a, b) => a.c.x + a.c.y - (b.c.x + b.c.y) || Number(a.kind === "dummy") - Number(b.kind === "dummy"));
+  const up = (p: { kind: string; ally?: AllyMark }) => (p.kind === "dummy" ? carried || !!lifted?.has(-1) : p.kind === "me" ? !!lifted?.has(0) : !!p.ally && !!lifted?.has(p.ally.n));
+  pieces.sort((a, b) => a.c.x + a.c.y - (b.c.x + b.c.y) || Number(up(a)) - Number(up(b)) || Number(a.kind === "dummy") - Number(b.kind === "dummy"));
+  // The life bars and states over the heads: raised where the fighters stand close together.
+  const heads = pieces.flatMap((p) => {
+    if (p.kind === "wall" || (p.kind === "dummy" && !rival)) return [];
+    const { x, y } = px(p.c);
+    const at = up(p) ? y - 46 : y;
+    const n = p.ally?.n ?? (p.kind === "me" ? 0 : -1);
+    const token = !!p.ally && !p.ally.hero;
+    const share = p.ally ? p.ally.life : p.kind === "me" ? life?.me : life?.dummy;
+    const shield = (p.ally ? p.ally.shield : p.kind === "me" ? shields?.me : shields?.dummy) ?? 0;
+    if (!token && (share === undefined || share <= 0)) return [];
+    const bar = share !== undefined && (!p.ally?.object || share < 1) ? share : null;
+    const marks = (states?.get(n) ?? []).slice(0, 4);
+    if (bar === null && !marks.length) return [];
+    const scale = token ? 0.75 : 1;
+    const top = marks.length ? (shield ? 23 : 19) : shield ? 7.5 : 3;
+    const foot = at - (!token ? 62 : p.ally!.lance ? 52 : p.ally!.object ? 30 : 34);
+    return [{ n, x, foot, scale, share: bar, shield, foe: p.ally ? !!p.ally.foe : n < 0, states: marks, y: foot - top * scale, w: Math.max(34, marks.length * 15) * scale, h: (top + 3) * scale }];
+  });
+  const lifts = barLifts(heads);
+  /** The portal under the pointer. */
+  const gate = over ? traps.find((l) => l.kind === "portal" && key(l.at) === over) : undefined;
   const a = fx && px(fx.from);
   const b = fx && px(fx.to);
   // Numbers and labels keep the size of the screen's text when the arena is drawn small.
@@ -255,11 +324,12 @@ export function PoutchBoard({ field, insets, me, dummy, walls, tint, onCell, onA
             if (e.pointerType !== "mouse") e.currentTarget.setPointerCapture(e.pointerId);
             grip.current = { ...point(e), view, dragged: fingers.current.size > 1 };
             onAim(fingers.current.size > 1 ? null : cellOf(e));
+            onGate(e);
           }}
           onPointerMove={(e) => {
             const g = grip.current;
             const old = fingers.current.get(e.pointerId);
-            if (!g || !old) { see(e); return onAim(cellOf(e)); }
+            if (!g || !old) { see(e); onGate(e); return onAim(cellOf(e)); }
             const p = point(e);
             const other = [...fingers.current].find(([n]) => n !== e.pointerId)?.[1];
             fingers.current.set(e.pointerId, p);
@@ -275,7 +345,7 @@ export function PoutchBoard({ field, insets, me, dummy, walls, tint, onCell, onA
             if (!g.dragged) { g.dragged = true; setMoving(true); onAim(null); }
             setHeld({ of, view: clampView({ ...view, x: view.x - (p.x - old.x) / view.k, y: view.y - (p.y - old.y) / view.k }, free, box) });
           }}
-          onPointerLeave={(e) => { if (e.pointerType === "mouse") { drop(e); onAim(null); onSee?.(null, false); } }}
+          onPointerLeave={(e) => { if (e.pointerType === "mouse") { drop(e); onAim(null); onSee?.(null, false); setOver(null); } }}
           onPointerCancel={(e) => { drop(e); onAim(null); }}
           onPointerUp={(e) => {
             const still = grip.current && !grip.current.dragged && e.button === 0;
@@ -294,7 +364,7 @@ export function PoutchBoard({ field, insets, me, dummy, walls, tint, onCell, onA
             {/* A cell that costs more is told by its outline and its lines too, not by its colour alone. */}
             {field.cells.map((c) => tint(c) === "held" && <polygon key={key(c)} points={diamond(c, 0.86)} fill={`url(#${id}h)`} stroke="#5c3d00" strokeWidth={2.6} pointerEvents="none" />)}
             <g pointerEvents="none">
-              {traps.map((l) => <TrapMarks key={`${l.n}.${l.glyph ?? ""}`} trap={l} />)}
+              {traps.map((l) => <TrapMarks key={l.id ?? `${l.n}.${l.glyph ?? ""}`} trap={l} />)}
               {[...(meOut ? [] : [{ n: 0, at: me, foe: false }]), ...allies].map((x) => <polygon key={x.n} points={diamond(x.at, 0.92)} fill={x.foe ? "#ef4444" : x.n > 0 ? "#a86fd0" : x.n ? "#22b8cf" : "#3b82f6"} fillOpacity={0.8} stroke={x.n === who ? "#ffd98a" : "#e6efff"} strokeWidth={x.n === who ? 2.6 : 1.6} />)}
               {!dummyOut && <polygon points={diamond(dummy, 0.92)} fill="#ef4444" fillOpacity={0.8} stroke={who === -1 ? "#ffd98a" : "#ffd6cf"} strokeWidth={who === -1 ? 2.6 : 1.8} />}
               {aim && <polygon points={diamond(aim, 0.94)} fill="rgba(255,255,255,.32)" stroke="#fff" strokeWidth={2.4} />}
@@ -304,11 +374,12 @@ export function PoutchBoard({ field, insets, me, dummy, walls, tint, onCell, onA
             </g>
             <g pointerEvents="none">
               {pieces.map(({ c, kind, ally }) => {
-                const { x, y } = px(c);
+                const { x, y: ground } = px(c);
+                const y = up({ kind, ally }) ? ground - 46 : ground;
                 if (kind === "wall") return <Block key={`w${key(c)}`} c={c} />;
-                if (ally && !ally.hero) return <Token key={`a${ally.n}`} ally={ally} x={x} y={y} on={ally.n === who} clip={`${id}t`} hurt={hurtOf(ally.n)} ghost={ghosts?.has(ally.n)} states={states?.get(ally.n)} />;
-                if (kind === "dummy" && !rival) return <Dummy key="dummy" x={x} y={carried ? y - 46 : y} hurt={hurtOf(-1)} />;
-                const hero = ally?.hero ? { n: ally.n, ...ally.hero, label: ally.label, left: ally.life, shield: ally.shield } : kind === "me" ? { n: 0, cls, sex, icons, label: labels.me, left: life?.me, shield: shields?.me } : { n: -1, ...rival!, left: life?.dummy, shield: shields?.dummy };
+                if (ally && !ally.hero) return <Token key={`a${ally.n}`} ally={ally} x={x} y={y} on={ally.n === who} clip={`${id}t`} hurt={hurtOf(ally.n)} ghost={ghosts?.has(ally.n)} />;
+                if (kind === "dummy" && !rival) return <Dummy key="dummy" x={x} y={y} hurt={hurtOf(-1)} />;
+                const hero = ally?.hero ? { n: ally.n, ...ally.hero, label: ally.label, left: ally.life } : kind === "me" ? { n: 0, cls, sex, icons, label: labels.me, left: life?.me } : { n: -1, ...rival!, left: life?.dummy };
                 // Aiming at someone behind: who stands in front lets them be seen.
                 const q = aim && pieces.some((o) => o.kind !== "wall" && key(o.c) === key(aim)) ? px(aim) : null;
                 const hides = !!q && y > q.y && y - q.y < 46 && Math.abs(x - q.x) < 26;
@@ -321,10 +392,23 @@ export function PoutchBoard({ field, insets, me, dummy, walls, tint, onCell, onA
                     <g key={fx?.id ?? 0} className={cn(strikes && "poutch-lunge", hurt !== null && !strikes && "poutch-shake")} style={{ "--lx": `${toward}px` } as CSSProperties}>
                       <svg width={FIGURE.w} height={FIGURE.h} opacity={ghosts?.has(hero.n) ? 0.5 : undefined}><ClassFigure cls={hero.cls} sex={hero.sex} icons={hero.icons} label={hero.label} className="size-full" /></svg>
                     </g>
-                    {hero.left !== undefined && hero.left > 0 && <g transform={`translate(${FIGURE.w / 2} 0)`}><LifeBar y={-4} share={hero.left} shield={hero.shield} foe={ally ? !!ally.foe : hero.n < 0} />{!!states?.get(hero.n)?.length && <StateMarks list={states.get(hero.n)!} y={hero.shield ? -20 : -16} />}</g>}
                   </g>
                 );
               })}
+              {/* Over everybody, so that a neighbour hides none of them. */}
+              {heads.map((o) => (
+                <g key={`b${o.n}`} style={{ transform: `translate(${o.x}px, ${o.foot - (lifts.get(o.n) ?? 0)}px) scale(${o.scale})` }} className="motion-safe:transition-transform motion-safe:duration-300" opacity={ghosts?.has(o.n) ? 0.5 : undefined}>
+                  {o.share !== null && <LifeBar y={0} share={o.share} shield={o.shield} foe={o.foe} />}
+                  {o.states.length > 0 && <StateMarks list={o.states} y={o.shield ? -16 : -12} />}
+                </g>
+              ))}
+              {gate?.out && <path d={`M${px(gate.at).x} ${px(gate.at).y}L${px(gate.out).x} ${px(gate.out).y}`} stroke="#fff" strokeWidth={2.4} strokeDasharray="6 5" strokeLinecap="round" />}
+              {gate && (() => {
+                const wide = gate.label.length * 8 + 18;
+                const p = px(gate.at);
+                const q = inSight({ x: p.x, y: p.y + 26 }, wide, 11, 11);
+                return <g transform={`translate(${q.x} ${q.y}) scale(${text})`}><rect x={-wide / 2} y={-11} width={wide} height={22} rx={11} fill="#160d12" stroke={gate.color} strokeWidth={1.4} /><text y={5} textAnchor="middle" fontSize={14} fontWeight={700} fill="#fff">{gate.label}</text></g>;
+              })()}
               {forecasts.map(({ at: spot, text: label }, i) => {
                 const p = px(spot);
                 const lines = label.split("\n");
