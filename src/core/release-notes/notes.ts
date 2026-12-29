@@ -24,6 +24,12 @@ export const NOTES: ReleaseNote[] = [
     summary: b("Change un sort ou un objet par-dessus le combat et vois tout de suite la différence.", "Change a spell or an item over the fight and see the difference at once."),
     groups: [
       {
+        title: b("Tout le site", "The whole site"),
+        items: [
+          b("Le site tient mieux la charge quand vous êtes nombreux en même temps.", "The site copes better when many of you visit at the same time."),
+        ],
+      },
+      {
         title: b("Dofus", "Dofus"),
         items: [
           b("Les 20 classes se jouent maintenant avec tous leurs sorts, au Poutch et au Kolizéum : bombes et murs du Roublard, portails de l'Eliotrope, Bellauras de la Bellaphone, masques du Zobal, Téléfrags du Xélor, tourelles, runes, poupées et cartes. Dis-nous si un sort te surprend !", "All 20 classes now play with every one of their spells, at the dummy and in the Kolizeum: Rogue bombs and walls, Eliotrope portals, Bellaphone auras, Masqueraider masks, Xelor Telefrags, turrets, runes, dolls and cards. Tell us if a spell surprises you!"),
