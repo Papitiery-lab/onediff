@@ -1,6 +1,5 @@
 import spellsData from "../data/spells.json";
 import commonData from "../data/common-spells.json";
-import creaturesData from "../data/creatures.json";
 import creatureSpells from "../data/creature-spells.json";
 import { damageOf, type Buff, type Extra, type Glyph, type Hit, type Move, type SpellDamage, type Summoning, type TrapKind } from "../spell-damage";
 import { applyForge, type Forged } from "../mage";
@@ -9,15 +8,12 @@ import { BLED } from "./blood";
 import { ANYWHERE, SINGULAR } from "./feca";
 import { GOB_WAIT, GOBS, TAMED } from "./osa";
 import { inZone, same, type Cell, type RangeRule } from "./grid";
-import { bredBy, isScripted, isWhole, SCRIPTED } from "./script";
 
 type Raw = { i: number; c: number; v?: number; g?: 1; n: string; e: string; d: [string, string]; img: string; ap: number; r: [number, number]; cr: number; pt: number; cd: number; line: boolean; los: boolean; lvl: number };
 
 /** simulated: all its damage. partial: its direct hit, more under a condition. random: one line of several. bonus: no damage, a bonus we know. move: only a movement. trap: lays a trap. summon: puts a creature on the board. gift: only a bonus for the summons. no: nothing we can state. */
 export type SimStatus = "simulated" | "partial" | "random" | "bonus" | "move" | "trap" | "summon" | "gift" | "no";
 export type SimSpell = {
-  /** Played line by line, as the game data write it (script.ts). */
-  script?: true;
   id: number;
   name: [string, string];
   text: [string, string];
@@ -79,12 +75,7 @@ export type SimSpell = {
   weapon?: { others: Effect[] };
 };
 
-/** Spells of the creatures of those classes. */
-const BEASTS = new Set((spellsData as unknown as Raw[]).filter((s) => SCRIPTED.has(s.c)).flatMap((s) => bredBy(s.i)).flatMap((id) => (creaturesData as unknown as Record<string, { s: number[] }>)[id]?.s ?? []));
-/** Maladresse d'Arme: it waits for a blow of a weapon. */
-const CLUMSY = 24030;
 const build = (s: Raw, common: boolean): SimSpell => {
-  const script = isScripted(s.i) && (s.c === -1 ? BEASTS.has(s.i) : SCRIPTED.has(s.c) || s.i === CLUMSY);
   const d = damageOf(s.i);
   const top = d?.ranks.at(-1);
   const readable = d?.status === "ok" || d?.status === "partial" || d?.status === "random";
@@ -95,9 +86,8 @@ const build = (s: Raw, common: boolean): SimSpell => {
   const buffs = (top?.buffs ?? []).filter(reachesMe);
   const gifts = [...(top?.buffs ?? []).filter((b) => !reachesMe(b)), ...(d?.gifts ?? [])];
   const moves = d?.moves ?? [];
-  const status: SimStatus = hits.length ? (d?.status === "ok" ? "simulated" : (d?.status as "partial" | "random")) : buffs.length ? "bonus" : moves.length ? "move" : d?.trap ? "trap" : d?.summon ? "summon" : gifts.length ? "gift" : script ? "bonus" : "no";
+  const status: SimStatus = hits.length ? (d?.status === "ok" ? "simulated" : (d?.status as "partial" | "random")) : buffs.length ? "bonus" : moves.length ? "move" : d?.trap ? "trap" : d?.summon ? "summon" : gifts.length ? "gift" : "no";
   return {
-    ...(script ? { script: true as const } : {}),
     id: s.i,
     name: [s.n, s.e],
     text: s.d,
@@ -225,8 +215,8 @@ const PLAYED: [RegExp, RegExp][] = [
 ];
 const kindsOf = (s: Pick<SimSpell, "extras" | "glyphs" | "trap">) => [...s.extras, ...s.glyphs.flatMap((g) => g.extras)].map((e) => e.kind).concat(s.trap?.effects.flatMap((e) => (e.do === "state" ? [e.state] : [])) ?? []);
 /** Does the fight leave out a part of what this spell does? */
-export const partly = (s: SimSpell) => (s.script ? !isWhole(s.id) : !s.lance && !WHOLE.has(s.id) && (s.hiddenDamage || s.status === "partial" || s.unsureBuffs || s.otherMoves || !!s.weapon?.others.length || UNKNOWN.test(s.text[0])
-  || PLAYED.some(([told, kind]) => told.test(s.text[0]) && !kindsOf(s).some((k) => kind.test(k)))));
+export const partly = (s: SimSpell) => !s.lance && !WHOLE.has(s.id) && (s.hiddenDamage || s.status === "partial" || s.unsureBuffs || s.otherMoves || !!s.weapon?.others.length || UNKNOWN.test(s.text[0])
+  || PLAYED.some(([told, kind]) => told.test(s.text[0]) && !kindsOf(s).some((k) => kind.test(k))));
 /** Read one by one: their text says "if", and all of it is played. Étreinte de Valkyr, then those of the Iop (iop.ts) and Pugilat, and those of the Féca (feca.ts). */
 const WHOLE = new Set([23838, 13117, 13143, 13147, 13121, 13112, 13113, 13156, 13146, ...ANYWHERE.keys(), ...SINGULAR, ...BLED, ...TAMED]);
 
