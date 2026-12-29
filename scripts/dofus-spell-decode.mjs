@@ -424,9 +424,9 @@ const whom = (e) => tokens(e).reduce((n, t) => (n < 0 ? n : WHOM[t] ? n | WHOM[t
 export const NO_EXTRA = {
   // A card in hand sets the value of these three.
   "Blakjak": ["healTaken"], "Jass": ["pushRes"], "Belote": ["critDmg"],
-  "Défiance": ["lock"], /* Only for the bombs. */ "Rémission": ["armor"], "Barrière": "all", "Pacte Bestial": "all", "Ruée vers l'Or": "all", "Avarice": ["power"], "Pelle de Fortune": "all", "Ralentissement": ["ap+"], "Baraka": ["crit"],
+  /* Only for the bombs. */ "Rémission": ["armor"], "Barrière": "all", "Pacte Bestial": "all", "Ruée vers l'Or": "all", "Avarice": ["power"], "Pelle de Fortune": "all", "Ralentissement": ["ap+"], "Baraka": ["crit"],
   "Château de Cartes": "all", "Cryothérapie": ["h.w"], "Mot Alchimique": "all", "Vacarme": "all", "Mot Fleuri": "all", "Mot de Solidarité": "all", "Vertu": ["power"],
-  "Chardons Ardents": "all", "Balise de Survie": "all", "Altruisme Végétal": "all", "Don Naturel": "all", "Sacrifice Vaudou": "all", "Rituel de Jashin": "all", "Ivresse": "all", "Tribut": "all", "Entraide": "all", "Coalition": "all",
+  "Chardons Ardents": "all", "Balise de Survie": "all", "Altruisme Végétal": "all", "Don Naturel": "all", "Sacrifice Vaudou": "all", "Ivresse": "all", "Tribut": "all", "Entraide": "all", "Coalition": "all",
   "Surcharge Runique": "all", "Cawotte Savouweuse": "all", "Cawotte Chawnue": "all", "Absorption Explosive": "all", "Renaissance": "all", "Gobgobage": "all",
 };
 /** Among them, those whose states are sure all the same. */
@@ -594,4 +594,73 @@ export function lanceMore(name, effects, ranks) {
   if (name === "Éclipse") return { ec: 1 };
   return {};
 }
+/** The spells of the Iop that leave a mark, and what the mark is worth (see poutch/iop.ts): the lines of the data that wait for a blow, a step or the end of a turn, told in one row. */
+export function iopExtras(name, effects, base) {
+  const line = (n, trigger) => (effects ?? []).find((e) => id(e) === n && (e.triggers ?? "I") === trigger);
+  const one = [ONE_CELL, 1, 0];
+  if (name === "Épée du Jugement") return [...base, ["condemned", 1, 1, 2, 0, 0, 48, ...one]];
+  if (name === "Tempête de Puissance") return [...base, ["storm", 1, 1, -1, 0, 0, 48, ...one]];
+  if (name === "Friction") return [...base, ["friction", 1, 1, 2, 0, 0, 62, ...one]];
+  if (name === "Massacre") { const n = line(1223, "D|XD").diceNum; return [...base, ["massacre", n, n, 2, 0, 0, 48, ...one]]; }
+  if (name === "Agitation") { const n = line(138, "CCMPARR").diceNum; return [...base, ["stride", n, n, 1, 0, 0, 14, ...one]]; }
+  if (name === "Sentence") { const e = line(99, "TE"); return [["sentence", e.diceNum, e.diceSide, 1, 0, 0, 62, ...one]]; }
+  return base;
+}
+/** The same for the Féca (see poutch/feca.ts). */
+export function fecaExtras(name, effects, base) {
+  const line = (n, trigger) => (effects ?? []).find((e) => id(e) === n && (e.triggers ?? "I") === trigger);
+  const one = [ONE_CELL, 1, 0];
+  if (name === "Défiance") { const n = line(753, "I").diceNum; return [["lock", n, n, 1, 0, 0, 14, 81, 1, 0, 1]]; }
+  if (name === "Ataraxie") { const n = 100 - line(1163, "D|DTE|DTB|DV|PD").diceNum; return [...base, ["taken", -n, -n, 1, 0, 0, 14, ...one], ["ataraxia", 1, 1, 1, 0, 0, 14, ...one]]; }
+  if (name === "Barricade") { const n = line(128, "DIS|DR").diceNum; return [...base, ["barricade", n, n, 1, 0, 0, 14, ...one]]; }
+  if (name === "Bastion") { const n = line(138, "DIS|DM").diceNum; return [...base, ["bastion", n, n, 1, 0, 0, 14, ...one]]; }
+  if (name === "Barrière") return [...base, ["barrier", 1, 1, 1, 0, 0, 62, ...one]];
+  return base;
+}
+/** The Sacrieur (see poutch/blood.ts): the life it gives up, the damage made of life, and the marks that wait for a blow. */
+const SWORDS = [434, 5192];
+export function sacExtras(name, effects, base) {
+  const list = effects ?? [];
+  const n = (a) => list.find((e) => id(e) === a)?.diceNum;
+  const one = [ONE_CELL, 1, 0];
+  const zone = (a) => zoneOf(list.find((e) => id(e) === a));
+  const lose = n(1048) ? [["lose", n(1048), n(1048), 0, 0, 0, 1, ...one]] : [];
+  if (["Carnage", "Déchaînement", "Immolation", "Entaille", "Libation"].includes(name)) base = [...base, ...lose];
+  if (name === "Supplice") { const v = list.find((e) => id(e) === 786).value; return [...base, ["torment", v, v, 1, 0, 0, 62, ...one]]; }
+  if (name === "Perfusion") return [...base, ["infusion", n(2020), n(2020), 2, 0, 0, 12, ...zone(90)]];
+  if (name === "Mutilation") return [...base, ...lose, ["maim", 1, 1, -1, 0, 0, 1, ...one]];
+  if (name === "Berserk") return [...base, ...lose, ["berserk", 1, 1, -1, 0, 0, 1, ...one]];
+  if (name === "Libation") return [...base, ["libation", 1, 1, 1, 1, 2, 1, ...one]];
+  if (name === "Fluctuation") return [...base, ["pace", n(128), n(128), 1, 0, 0, 8, 97, 1, 0, 0, SWORDS]];
+  if (name === "Liens du Sang") return [...base, ["bond", 1, 1, 1, 0, 0, 48, ...one]];
+  if (name === "Couronne d'Épines") return [...base, ["thorns", n(1223), n(1223), 1, 0, 0, 1, ...one]];
+  if (name === "Pilori") return [...base, ["pillory", n(1109), n(1109), 1, 0, 0, 62, ...one]];
+  if (name === "Sacrifice") return [["shelter", 1, 1, 2, 0, 0, 12, ...zone(765)]];
+  if (name === "Pénitence") return [...base, ["penance", 1, 1, 1, 0, 0, 62, ...one]];
+  if (name === "Transfusion") return [["life", n(89), n(89), 0, 0, 0, 48, ...zone(89)], ...base];
+  if (name === "Châtiment") return [["life", n(89), n(89), 0, 0, 0, 48, ...zone(89)], ...lose];
+  if (name === "Punition") return [["eroded", n(1118), n(1118), 0, 0, 0, 48, ...one]];
+  if (name === "Rituel de Jashin") return [["ritual", 1, 1, 2, 0, 0, 48, ...one]];
+  return base;
+}
+/**
+ * The Osamodas and its creatures: what waits, what is shared, what follows. How each one is played is told in src/games/dofus/poutch/osa.ts.
+ */
+export function osaExtras(name, effects, base) {
+  const e = (a) => (effects ?? []).find((x) => id(x) === a);
+  const one = [ONE_CELL, 1, 0];
+  if (name === "Serres du Vautour") return [...base, ["vulture", e(786).value, e(786).value, 1, 0, 0, 48, ...zoneOf(e(786))]];
+  if (name === "Cortège Sauvage") return [["cortege", 1, 1, 2, 0, 0, 1, ...one]];
+  if (name === "Pacte Bestial") return [["bestial", 1, 1, 3, 0, 0, 1, ...one]];
+  if (name === "Communion Animale") return [["communion", 1, 1, 1, 0, 0, 9, ...one]];
+  if (name === "Laisse Spirituelle") return [["leash", 1, 1, 1, 0, 0, 60, ...one]];
+  if (name === "Gobgobage") return [["gobble", e(279).diceNum, e(279).diceNum, 0, 0, 0, 52, ...one]];
+  if (name === "Gobédience") return [["guarded", 1, 1, 1, 0, 0, 4, ...one], ["guarded", 1, 1, 2, 0, 0, 8, ...one]];
+  if (name === "Renaissance" && e(108)) return [["rebirth", e(108).diceNum, e(108).diceSide, 1, 0, 0, 1, ...one]];
+  return base;
+}
+/** The circle of the ritual lies under its caster, for the caster alone. */
+export const sacGlyphs = (name, base) => (name === "Rituel de Jashin" ? [["aura", 2, 67, 3, 0, [], [["free", 1, 1, 0, 0, 0, 2, 67, 3, 0]]]] : base);
+/** Renfort: "the first free cell between the friend and the caster", told in a spell of its own. */
+export const fecaMoves = (name, base) => (name === "Renfort" ? { moves: [["jump", 6, 108, 1, 63, 0, "always", 0, 1, ""]], other: false } : base);
 export const lanceMoves = (name, base) => { const l = LANCE_MOVES[name] ?? []; const early = l.filter((m) => m[8]); return name === "Lance-cyclone" ? l : [...base, ...early, ...l.filter((m) => !m[8])]; };

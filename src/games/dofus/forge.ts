@@ -93,7 +93,7 @@ const without = <T,>(m: Partial<Record<SlotId, T>> | undefined, s: SlotId) => (m
 const strip = (b: Build, s: SlotId): Build => ({ ...b, slots: without(b.slots, s) ?? {}, exo: withExo(b.exo, s, null), rune: without(b.rune, s), draco: without(b.draco, s), ...(s === "weapon" ? { forged: undefined } : {}) });
 
 /** Puts an item on its place, kept. With no place named it goes to a free one, or over a piece that was only proposed. Null when every place it fits is kept. */
-export function place(d: Draft, item: Item, at?: SlotId): Draft | null {
+export function place<D extends Pick<Draft, "build" | "kept" | "banned">>(d: D, item: Item, at?: SlotId): D | null {
   const worn = Object.fromEntries(Object.entries(d.build.slots).filter(([, id]) => id != null)) as Draft["build"]["slots"];
   const mine = Object.fromEntries(d.kept.filter((s) => worn[s] != null).map((s) => [s, worn[s]])) as Draft["build"]["slots"];
   const already = SLOT_IDS.find((s) => worn[s] === item.i);
@@ -108,7 +108,7 @@ export function place(d: Draft, item: Item, at?: SlotId): Draft | null {
   build = { ...build, slots: { ...build.slots, [slot]: item.i } };
   return { ...d, build, kept: [...new Set([...d.kept, slot])].filter((s) => build.slots[s] != null), banned: d.banned.filter((x) => x !== item.i) };
 }
-export const remove = (d: Draft, s: SlotId): Draft => ({ ...d, build: strip(d.build, s), kept: d.kept.filter((x) => x !== s) });
+export const remove = <D extends Pick<Draft, "build" | "kept">>(d: D, s: SlotId): D => ({ ...d, build: strip(d.build, s), kept: d.kept.filter((x) => x !== s) });
 /** Keeps a piece, or lets the search change it. */
 export const toggleKeep = (d: Draft, s: SlotId): Draft => ({ ...d, kept: d.kept.includes(s) ? d.kept.filter((x) => x !== s) : [...d.kept, s] });
 

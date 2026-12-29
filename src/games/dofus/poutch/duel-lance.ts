@@ -1,8 +1,12 @@
 import type { Hit } from "../spell-damage";
 import { spellHit } from "./damage";
-import { hurtIn, type Roll, type Told } from "./duel-effects";
-import { across, alter, heroId, onGround, seenFrom, sideOf, unitOf, unitsOf, type Duel, type Ground, type Mate, type Note, type Seat, type Unit } from "./duel-state";
+import { suffer, type Roll, type Told } from "./duel-effects";
+import { across, alter, coverOf, heroId, onGround, seenFrom, sideOf, unitOf, unitsOf, type Duel, type Ground, type Mate, type Note, type Seat, type Unit } from "./duel-state";
 import { dist, inZone, same, type Cell } from "./grid";
+import { BLED, steeped } from "./blood";
+import { bred, isHeld } from "./osa";
+import { bestial } from "./duel-osa";
+import { fleshOf } from "./duel-blood";
 import { asGripped, gripOf, LANCE, type Grip } from "./lance";
 import { play } from "./moves";
 import type { SimSpell } from "./spells";
@@ -12,7 +16,7 @@ export const lanceIn = (d: Duel, seat: Seat): Mate | undefined => d.players[seat
 /** Null for whoever has no Lance. */
 export const gripIn = (d: Duel, u: Unit): Grip | null => (u.hero && u.spells.some((s) => s.lance) ? gripOf(lanceIn(d, u.seat)?.at ?? null, u.at, !!d.later?.some((l) => l.seat === u.seat)) : null);
 /** The spell as its caster can use it now. */
-export const heldIn = (d: Duel, u: Unit, s: SimSpell) => (s.lance ? asGripped(s, gripIn(d, u)) : s);
+export const heldIn = (d: Duel, u: Unit, s: SimSpell) => (s.lance ? asGripped(s, gripIn(d, u)) : BLED.has(s.id) ? steeped(s, fleshOf(d, u)) : isHeld(s) ? bred(s, u, bestial(d, u.seat)) : s);
 /** Back in the hand of its owner. */
 export const recalled = (d: Duel, seat: Seat): Duel => (lanceIn(d, seat) ? { ...d, players: d.players.map((t, i) => (i === seat ? { ...t, mates: t.mates.filter((m) => m.creature.id !== LANCE) } : t)) } : d);
 export const lanceNote = (d: Duel, seat: Seat, state: "lanceBack" | "lanceLaid", spell: number): Note => ({ id: heroId(seat), at: d.players[seat].at, kind: "state", state, n: 1, spell, by: "spell" });
@@ -23,12 +27,15 @@ const drawn = (h: Hit, by: Unit, x: Unit, melee: boolean, roll: Roll) => {
   return by.is.peaceful ? 0 : Math.max(0, Math.floor(n * (1 - (melee ? x.guard.melee : x.guard.ranged) / 100)));
 };
 /** One blow outside of a cast, and its line in the log. */
-const blow = (d: Duel, h: Hit, by: Unit, x: Unit, spell: number, from: Note["by"], roll: Roll): Told => {
+export const blow = (d: Duel, h: Hit, by: Unit, x: Unit, spell: number, from: Note["by"], roll: Roll): Told => {
   const n = drawn(h, by, x, dist(by.at, x.at) <= 1, roll);
-  return n > 0 ? { duel: hurtIn(d, x.id, n).duel, notes: [{ id: x.id, at: x.at, kind: "hurt", n, spell, by: from }] } : { duel: d, notes: [] };
+  const to = unitOf(d, coverOf(d, x.id)) ?? x;
+  if (n <= 0) return { duel: d, notes: [] };
+  const { duel, parts } = suffer(d, to.id, n);
+  return { duel, notes: parts.map((p) => ({ id: p.id, at: p.at, kind: "hurt", n: p.n, spell, by: from })) };
 };
 /** Moves one fighter by itself: pushed away from a cell, or pulled to it. */
-function shoved(d: Duel, by: Unit, x: Unit, kind: "push" | "pull", cells: number, from: Cell): Duel {
+export function shoved(d: Duel, by: Unit, x: Unit, kind: "push" | "pull", cells: number, from: Cell): Duel {
   const seen = seenFrom(d, by);
   const facing = x.id === heroId(across(d, by.side));
   // Everybody else is left out of the zone: it is the cell of this one alone. The caster of the move stands where it goes from.

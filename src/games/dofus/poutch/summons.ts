@@ -3,6 +3,7 @@ import type { Birth, Summoning } from "../spell-damage";
 import type { Active } from "./bonus";
 import type { Attacker, PerElement } from "./damage";
 import { inZone, key, TRAINING, type Cell } from "./grid";
+import { LANTERN } from "./feca";
 import { LANCE } from "./lance";
 import type { Body } from "./moves";
 import { NO_AID, type Aid } from "./sheet";
@@ -17,7 +18,7 @@ type Raw = { n: [string, string]; slot?: number; bomb?: 1; nt?: 1; np?: 1; ns?: 
 const DATA = creaturesData as unknown as Record<string, Raw>;
 
 /** `slot`: how many of the player's summons it counts for. `max`: how many can stand at once. `double`: a copy of the caster. */
-export type Creature = { id: number; rank: number; name: [string, string]; slot: number; bomb: boolean; max: number | null; spells: number[]; double: boolean; /** It holds nobody back, cannot be pushed, cannot swap places. */ loose?: true; rooted?: true; still?: true } & Rank;
+export type Creature = { id: number; rank: number; name: [string, string]; slot: number; bomb: boolean; max: number | null; spells: number[]; double: boolean; /** It holds nobody back, cannot be pushed, cannot swap places. */ loose?: true; rooted?: true; still?: true; /** Only an image: it falls at the first blow. */ illusion?: true } & Rank;
 /** What the summoner brings: its sheet at the moment of the summoning. */
 export type Summoner = { atk: Attacker; life: number; mp: number; crit: number; range: number; aid?: Aid; res?: PerElement };
 export type Worth = { atk: Attacker; life: number; ap: number; mp: number; crit: number; range: number; aid: Aid; res: PerElement };
@@ -31,8 +32,11 @@ export function creatureOf(id: number, rank: number): Creature | null {
   const g = c?.g[rank];
   // Planted by Poinçon, the Lance has twice the life for a turn, and holds back whoever is beside it. Else it holds nobody.
   if (id === LANCE && g) return { id, rank, name: c.n, slot: 0, bomb: false, max: 1, spells: [], double: false, rooted: true, ...(rank === 1 ? { loose: true as const } : {}), ...g, ...(rank === 2 ? { hp: g.hp * 2, b: { lock: 100 } } : {}) };
-  return g ? { id, rank, name: c.n, slot: c.slot ?? 0, bomb: !!c.bomb, max: c.max ?? null, spells: c.s, double: false, ...(c.nt ? { loose: true as const } : {}), ...(c.np ? { rooted: true as const } : {}), ...(c.ns ? { still: true as const } : {}), ...g } : null;
+  return g ? { id, rank, name: c.n, slot: c.slot ?? 0, bomb: !!c.bomb, max: c.max ?? null, spells: c.s, double: false, ...(c.nt || id === LANTERN ? { loose: true as const } : {}), ...(c.np ? { rooted: true as const } : {}), ...(c.ns ? { still: true as const } : {}), ...g } : null;
 }
+
+/** Left behind by a Gobgob: the first blow ends it. */
+export const ILLUSION: Creature = { id: -1, rank: 1, name: ["Illusion", "Illusion"], slot: 0, bomb: false, max: null, spells: [], double: false, loose: true, illusion: true, hp: 0, ap: 0, mp: 0, b: {}, p: {} };
 
 /** A creature's life, AP, MP and characteristics: its own, plus its share of the summoner's. A double has the summoner's, but does not attack. */
 export function worthOf(c: Creature, by: Summoner): Worth {

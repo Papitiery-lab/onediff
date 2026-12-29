@@ -70,6 +70,11 @@ function useExtraText(atk: Attacker) {
     if (k === "hp") return { icon: "heal", text: `${t("koliHealsPct", { n })}${later}` };
     if (k === "hd") return { icon: "heal", text: t("koliHealsDealt", { n }) };
     if (k === "hg") return { icon: "heal", text: t("koliGivesLife", { n }) };
+    if (k === "lose") return { icon: "vit", text: t("koliGivesUp", { n }) };
+    if (k === "life") return { icon: "resNeutral", text: t("koliLifeHit", { n }) };
+    if (k === "eroded") return { icon: "erosion", text: t("koliErodedHit", { n }) };
+    if (k === "gobble") return { icon: "resNeutral", text: t("koliGobble", { n }) };
+    if (k === "pace") return { icon: "mp", text: `${t("koliPace", { n })}${lasts}` };
     if (k === "sl") return { icon: "shield", text: `${t(e.each ? "koliShieldEach" : "koliShield", { n: Math.floor((e.min * (atk.level ?? 200)) / 100).toLocaleString(lang) })}${lasts}` };
     if (k === "sm") return { icon: "shield", text: `${t("koliShieldPct", { n })}${lasts}` };
     if (k === "d" && el && e.when === "late") return { icon: `res${upper(el)}`, text: `${t("koliLate", { el: t(`poutchEl_${el}`), n })} (${t("poutchIn", { n: e.wait })})` };
@@ -83,7 +88,7 @@ function useExtraText(atk: Attacker) {
     if (e.kind === "vit") return { icon: "vit", text: `+${n} % ${t("poutchBuff_vit")}${e.to === 2 ? ` ${t("koliOnCaster")}` : ""}${lasts}` };
     if (isState(e.kind)) return { icon: BONUS_ICON[e.kind] ?? e.kind, text: `${t(`poutchBuff_${e.kind}`)}${t("koliColon")}${t(`koliState_${e.kind}`)}${lasts}` };
     if (e.kind === "armor") return { icon: "surv", text: `${t(e.each ? "koliArmorEach" : "koliArmor", { n: armorOf(e.min, atk.level ?? 200) })}${lasts}` };
-    if (isMark(e.kind) && e.kind !== "embrace") return { icon: BONUS_ICON[e.kind]!, text: `${t(`poutchBuff_${e.kind}`)}${t("koliColon")}${t(`koliMark_${e.kind}`)}${lasts}` };
+    if (isMark(e.kind) && e.kind !== "embrace") return { icon: BONUS_ICON[e.kind]!, text: `${t(`poutchBuff_${e.kind}`)}${t("koliColon")}${t(`koliMark_${e.kind}`, { n })}${lasts}` };
     const stat = e.kind as BuffStat;
     return { icon: BONUS_ICON[stat] ?? stat, text: `${buffText({ stat, value: e.min })}${e.each ? ` ${t("koliPowerEach")}` : ""}${lasts}` };
   };

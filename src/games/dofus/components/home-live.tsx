@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { useMemo, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { SectionTitle } from "@/components/common/section-title";
@@ -10,7 +10,7 @@ import type { ClassOpt } from "./ui";
 import { useBuilds, useFights } from "./my-data";
 
 /** The Dofus home, made of the player's own data: the latest fights with the win rate, and the latest builds. */
-export function HomeLive({ classes }: { classes: ClassOpt[] }) {
+export function HomeLive({ classes, children }: { classes: ClassOpt[]; /** The pages to open. They come first as long as there is nothing of the player to show. */ children: ReactNode }) {
   const t = useTranslations("Dofus");
   const [fights, , fReady] = useFights();
   const [builds, , bReady] = useBuilds();
@@ -25,7 +25,8 @@ export function HomeLive({ classes }: { classes: ClassOpt[] }) {
       <span className="grid size-7 place-items-center rounded bg-muted text-xs">?</span>
     );
   };
-  return (
+  const empty = fReady && bReady && !fights.length && !builds.length;
+  const mine = (
     <div className="grid gap-6 lg:grid-cols-2">
       <section className="space-y-3" aria-label={t("homeFights")}>
         <div className="flex items-end justify-between gap-3">
@@ -97,4 +98,5 @@ export function HomeLive({ classes }: { classes: ClassOpt[] }) {
       </section>
     </div>
   );
+  return empty ? <>{children}{mine}</> : <>{mine}{children}</>;
 }

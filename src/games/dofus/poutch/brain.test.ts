@@ -5,6 +5,7 @@ import { castIn, endTurn, foesOf, heroId, newDuel, onGround, refusalIn, spellIn,
 import { at, dist, type Cell } from "./grid";
 import { NO_AID, type Sheet } from "./sheet";
 import { spellsOf } from "./spells";
+import { creatureOf } from "./summons";
 
 const five = (n: number) => ({ neutral: n, earth: n, fire: n, water: n, air: n });
 const sheet = (p: Partial<Sheet> = {}): Sheet => ({ ap: 11, mp: 6, range: 2, crit: 20, summons: 4, life: 3500, init: 100, atk: { chars: five(400), power: 100, damage: 10, elementDamage: five(20), critDamage: 10, spellPct: 0, weaponPct: 0, meleePct: 0, rangedPct: 0, pushDamage: 50, level: 200 }, res: { pct: five(20), flat: five(0), push: 0, crit: 0, melee: 0, ranged: 0 }, aid: NO_AID, ...p });
@@ -77,6 +78,31 @@ describe("the computer", () => {
     }
     expect([boosts > 0, moves > 0]).toEqual([true, true]);
   }, 20000);
+  it("spends its AP even with many summons around and hardly any time to think", () => {
+    // An Osamodas with its creatures out, then the turn of a Iop.
+    let d = duel(hero(2), hero(8), by(4));
+    for (let i = 0; i < 2; i++) d = endTurn(endTurn(perform(d, think(d, { ms: 900 }), luck(i + 1))));
+    d = endTurn(d);
+    expect(unitsOf(d).filter((u) => u.side === 0 && !u.hero).length).toBeGreaterThan(1);
+    const full = unitOf(d, heroId(1))!.ap;
+    for (const ms of [0, 1, 2, 3, 5, 8, 15, 30, 90]) {
+      const spent = think(d, { ms }).reduce((n, a) => n + ("spell" in a && a.who === heroId(1) ? spellIn(d, a.who, a.spell)!.ap : 0), 0);
+      expect([ms, full - spent <= 3, spent]).toEqual([ms, true, spent]);
+    }
+  }, 20000);
+  it("has its creatures strike the summon beside them when no player is in reach", () => {
+    const start = newDuel({ heroes: [hero(9), hero(2)], cells: [at(2, 10), at(14, 10)], walls: new Set(), first: 0 });
+    const mate = (n: number, id: number, x: number) => ({ n, at: { x: at(2, 10).x + x, y: at(2, 10).y }, before: null, creature: creatureOf(id, id === 246 ? 3 : 2)!, spell: 0, born: 0, bonus: [], spent: { ap: 0, mp: 0 }, leaves: null, then: null, under: null, hp: 2500, max: 2500, casts: [] });
+    const d = { ...start, last: 2, players: [{ ...start.players[0], mates: [mate(1, 246, 5)] }, { ...start.players[1], mates: [mate(2, 8077, 6)] }] } as unknown as Duel;
+    expect(think(d, { ms: 400 }).some((a) => a.who === 1 && "spell" in a)).toBe(true);
+  });
+  it("lets a Sacrifiée blow up beside the enemy", () => {
+    const doll = creatureOf(5898, 6)!;
+    const start = duel(hero(10), hero(8), by(4));
+    const mate = { n: 1, at: by(3), before: null, creature: doll, spell: 0, born: 0, bonus: [], spent: { ap: 0, mp: 0 }, leaves: null, then: null, under: null, hp: 1200, max: 1200, casts: [] };
+    const d = { ...start, last: 1, players: [{ ...start.players[0], mates: [mate] }, start.players[1]] } as unknown as Duel;
+    expect(think(d, { ms: 400 }).some((a) => a.who === 1 && "spell" in a)).toBe(true);
+  });
   it("answers in time", () => {
     const d = duel(hero(9), hero(11));
     const t = performance.now();

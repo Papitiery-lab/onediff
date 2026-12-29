@@ -34,6 +34,34 @@ export const NOTES: ReleaseNote[] = [
   },
   {
     date: "2026-12-29",
+    title: b("Dofus : tes sorts et tes objets sans quitter le Poutch", "Dofus: your spells and items without leaving the dummy"),
+    summary: b("Change un sort ou un objet par-dessus le combat et vois tout de suite la différence.", "Change a spell or an item over the fight and see the difference at once."),
+    groups: [
+      {
+        title: b("Tout le site", "The whole site"),
+        items: [
+          b("Le site tient mieux la charge quand vous êtes nombreux en même temps.", "The site copes better when many of you visit at the same time."),
+        ],
+      },
+      {
+        title: b("Dofus", "Dofus"),
+        items: [
+          b("L'Osamodas se joue en entier, au Poutch et au Kolizéum : Pacte Bestial, Cortège Sauvage, Communion Animale, Martinet, Laisse et Relais Spirituel, Serres du Vautour, les deux Gobgobs et tous les sorts de tes invocations.", "The Osamodas is played in full, at the dummy and in the Kolizeum: Bestial Pact, Wild Procession, Animal Communion, Spiritual Leash, Vulture Talons, both Gobgobs and every spell of your summons."),
+          b("Le Sacrieur aussi : ta vie compte. Règle-la au Poutch, vois ta Souffrance monter avec tes dégâts, et joue Sacrifice, Punition, Berserk ou le Rituel de Jashin.", "The Sacrier too: your HP counts. Set it at the dummy, see your Pain rise along with your damage, and play Sacrifice, Punishment, Berserk or the Jashin Ritual."),
+          b("Au Kolizéum d'entraînement, l'ordinateur joue mieux et plus vite quand il y a des invocations : il utilise ses PA jusqu'au bout, frappe aussi les invocations à côté de lui et sait faire exploser la Sacrifiée.", "In Kolizeum training, the computer plays better and faster with summons around: it uses all its AP, strikes the summons next to it and can blow up the Sacrificial Doll."),
+          b("Tous les sorts du Féca se jouent en entier, au Poutch et au Kolizéum : glyphes posés sous n'importe qui, armures élémentaires, Étoile du Berger, Lanterne, Égide, Barrière, Renfort, Excursion, Mise en Garde.", "Every Feca spell is played in full, at the dummy and in the Kolizeum: glyphs laid under anyone, elemental armours, Star of the Shepherd, Lantern, Aegis, Barrier and more."),
+          b("Tous les sorts du Iop aussi : Friction, Massacre, Sentence, Tempête de Puissance, Épée du Jugement, Agitation et Fureur gardent la mémoire de tes lancers.", "Every Iop spell too: Friction, Massacre, Sentence and the others now remember what you cast before."),
+          b("« Mes sorts » et tes objets s'ouvrent dans un panneau, au Poutch : ton choix compte tout de suite et reste dans ton build, avec un bouton Annuler.", "“My spells” and your items open in a panel at the dummy: your choice counts at once and stays in your build, with an Undo button."),
+          b("Au Kolizéum d'entraînement, choisis tes sorts juste avant de lancer le combat.", "In Kolizeum training, choose your spells right before the fight starts."),
+          b("La croix te ramène au build que tu testais, et le bouton du mode dit où tu es.", "The cross takes you back to the build you were testing, and the mode button says where you are."),
+          b("Menus plus clairs : « Poutch et Kolizéum », « Compétition », et tes builds juste après La Forge.", "Clearer menus: “Poutch and Kolizeum”, “Competition”, and your builds right after The Forge."),
+          b("Sur téléphone, les longues listes et tes builds tiennent mieux à l'écran.", "On a phone, long lists and your builds fit the screen better."),
+        ],
+      },
+    ],
+  },
+  {
+    date: "2026-12-29",
     title: b("Dofus : le Forgelance au complet", "Dofus: the full Forgelance"),
     summary: b("Les 44 sorts du Forgelance se jouent au Poutch et au Kolizéum, et tu vois toujours où est ta Lance.", "All 44 Forgelance spells can be played on the dummy and in the Kolossium, and you always see where your Lance is."),
     groups: [
