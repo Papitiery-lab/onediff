@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import createMiddleware from "next-intl/middleware";
 import { routing } from "./i18n/routing";
 import { inviteGate, WOW_GATE_HEADER } from "./core/site/invite-gate";
+import { comboLimited } from "./core/site/combo-limit";
 import { busyResponse, shouldShed } from "./core/site/load-shed";
 import { pausedGameAt } from "./core/site/features";
 
@@ -20,6 +21,8 @@ export default async function proxy(request: NextRequest) {
   }
   const { pathname } = request.nextUrl;
   if (shouldShed(pathname)) return busyResponse();
+  // A flood of never-seen combinations (compositions, matchups…) is refused before any page is computed.
+  if (comboLimited(pathname, request.nextUrl.search, Date.now())) return busyResponse();
   const closed = await inviteGate(request);
   if (closed) {
     // WoW character, guild and auction pages without an account: a page inside the game's menu (the address stays the same).
