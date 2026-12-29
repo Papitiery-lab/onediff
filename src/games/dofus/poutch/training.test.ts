@@ -148,4 +148,13 @@ describe("the training of a Sacrieur", () => {
     const called = { ...next(given, pact), turn: 8, casts: [{ n: 1, spell: 31115, turn: 7, onTarget: false, by: 0 }] };
     expect(go(called, "Pacte Bestial", A).sooner).toEqual([{ n: 1, turn: expect.any(Number) }]);
   });
+  it("lets the Gobgob strike the dummy and guard its master", () => {
+    const osa = start(2, by(4), { cls: "osamodas", sheet: { ...sheet, ap: 30, summons: 4 } });
+    const gob = next(go(osa, "Esprit Glouton", by(1)), osa);
+    const n = gob.allies[0].n;
+    const own = (name: string) => unitOf(duelOf(gob), n)!.spells.find((s) => s.name[0] === name)!;
+    expect(refusalIn(duelOf(gob), n, own("Gobgobage"), by(4))).toBeNull();
+    expect(castOn(gob, n, own("Gobgobage"), by(4)).range!.avg).toBeGreaterThan(700);
+    expect(castOn(gob, n, own("Gobédience"), A).gave).toContainEqual(expect.objectContaining({ who: 0, stat: "guarded", value: n }));
+  });
 });

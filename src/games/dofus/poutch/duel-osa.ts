@@ -30,14 +30,14 @@ export function pledged(d: Duel, u: Unit, s: SimSpell, was: boolean): Told & { d
   if (!given.length) return { duel: d, notes: [], dead: [] };
   let next = without(d, u.seat, given.map((x) => x.id));
   const notes: Note[] = [];
-  given.forEach((x, i) => {
+  for (const x of given) {
     const r = healIn(next, heroId(u.seat), Math.floor((x.hp * PACT_LIFE) / 100));
     next = r.duel;
     if (r.n) notes.push({ id: heroId(u.seat), at: next.players[u.seat].at, kind: "heal", n: r.n, spell: PACT, by: "spell" });
-    const n = PACT_GIVES[Math.min(3, x.mate!.creature.slot)];
-    const rank = 3 * AFTER + next.active.length + i;
-    next = { ...next, active: [...next.active, mark(u, heroId(u.seat), PACT, "finalDmg", n, PACT_TURNS, rank), mark(u, heroId(u.seat), PACT, "finalHeal", n, PACT_TURNS, rank + 1)] };
-  });
+  }
+  const more = given.reduce((n, x) => n + PACT_GIVES[Math.min(3, x.mate!.creature.slot)], 0);
+  const rank = 3 * AFTER + next.active.length;
+  next = { ...next, active: [...next.active, mark(u, heroId(u.seat), PACT, "finalDmg", more, PACT_TURNS, rank), mark(u, heroId(u.seat), PACT, "finalHeal", more, PACT_TURNS, rank + 1)] };
   // One more creature, and the pact holds longer.
   return { duel: { ...next, active: next.active.map((a) => (a.spell === PACT && a.seat === u.seat && (a.stat === "bestial" || a.stat === "ap") ? { ...a, turns: PACT_TURNS } : a)) }, notes, dead: given.map((x) => x.id) };
 }

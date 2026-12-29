@@ -1,7 +1,7 @@
 "use client";
 
 /* The life and the pain (Souffrance) of the Sacrieur on the screen. */
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -24,8 +24,18 @@ export function PainState({ level, hp, max, onLife }: { level: number; hp: numbe
   const lang = useLocale();
   const [open, setOpen] = useState(false);
   const pct = PAIN[level];
+  const box = useRef<HTMLDivElement>(null);
+  // A spell picked, a cell touched or Escape: the board comes back in sight.
+  useEffect(() => {
+    if (!open) return;
+    const away = (e: PointerEvent) => { if (!box.current?.contains(e.target as Node)) setOpen(false); };
+    const leave = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    document.addEventListener("pointerdown", away, true);
+    document.addEventListener("keydown", leave);
+    return () => { document.removeEventListener("pointerdown", away, true); document.removeEventListener("keydown", leave); };
+  }, [open]);
   return (
-    <div className="relative w-full">
+    <div ref={box} className="relative w-full">
       {open && (
         <div className="absolute inset-x-0 bottom-full z-20 mb-1.5 max-h-[60dvh] max-w-xl space-y-2 overflow-y-auto overscroll-contain rounded-xl border border-white/20 bg-[#160d12] p-3 text-[13px] leading-snug shadow-xl">
           {onLife && (

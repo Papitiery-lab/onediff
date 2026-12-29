@@ -199,7 +199,7 @@ export function duelFamiliesOf(s: SimSpell): Family[] {
   const own = new Set<Family>(familiesOf(s));
   if (kinds.some((k) => /^(h|hp|hd|hg|sl|sm|regen|armor)$/.test(k))) own.add("guard");
   if (s.glyphs.length) own.add("trap");
-  if (kinds.some((k) => k === "d" || /^(ap|mp)[!+]?$/.test(k))) own.add("hit");
+  if (kinds.some((k) => k === "d" || k === "gobble" || /^(ap|mp)[!+]?$/.test(k))) own.add("hit");
   if (!own.size && kinds.length) own.add("bonus");
   return (["hit", "bonus", "guard", "move", "trap", "summon"] as const).filter((f) => own.has(f));
 }
