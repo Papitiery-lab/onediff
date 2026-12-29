@@ -68,7 +68,10 @@ function judge(seat: Seat, start: Duel, planned = true) {
   const heroes = (d: Duel) => foesOf(d, side).filter((u) => u.hero);
   /** What a player across can do next turn from each distance, with the AP, MP, range and power it has left. */
   const threats = new Map<string, number[]>();
+  const feared = new WeakMap<Unit, number[]>();
   const threatOf = (d: Duel, u: Unit) => {
+    const kept = feared.get(u);
+    if (kept) return kept;
     const [ap, mp] = [Math.round(u.ap), Math.round(u.mp)];
     const id = `${u.seat}.${ap}.${mp}.${u.range}.${u.atk.power}.${u.atk.damage}.${u.atk.finalPct ?? 0}.${Object.values(u.atk.chars).join("_")}.${stopped(d, u, "peaceful")}.${stopped(d, u, "disarmed")}`;
     let l = threats.get(id);
@@ -76,14 +79,18 @@ function judge(seat: Seat, start: Duel, planned = true) {
       const list = stopped(d, u, "peaceful") ? [] : weaponsOf(u.spells.filter((s) => !s.weapon || !stopped(d, u, "disarmed")), u.atk, (s) => maxRange(d, u, s));
       threats.set(id, (l = Array.from({ length: FAR }, (_, n) => burst(list, ap, mp, n))));
     }
+    feared.set(u, l);
     return l;
   };
   /** What an AP of a player across is worth: taking one away counts even when no whole spell goes with it. */
   const apWorth = new Map(heroes(start).map((u) => { const ap = start.players[u.seat].hero.sheet.ap; return [u.seat, burst(weaponsOf(u.spells, u.atk, () => FAR), ap, 0, 0) / Math.max(1, ap)] as const; }));
   const theirAp = (x: Unit) => apWorth.get(x.seat) ?? 0;
   const powers = new Map<string, number[]>();
+  const held = new WeakMap<Duel, Partial<Record<Seat, number[]>>>();
   /** What a player of this side can do from each distance next turn, with the bonuses that will still be there. */
   const powerWith = (d: Duel, of: Seat) => {
+    const kept = held.get(d)?.[of];
+    if (kept) return kept;
     const { sheet, spells } = start.players[of].hero;
     const later = bonusOf(d.active, heroId(of)).filter((a) => a.turns !== 1 || a.wait > 0).map((a) => ({ ...a, wait: 0 }));
     const id = `${of}:${later.map((a) => `${a.seat}.${a.spell}.${a.n}`).sort().join()}`;
@@ -93,6 +100,7 @@ function judge(seat: Seat, start: Duel, planned = true) {
       const [ap, mp] = [sheet.ap + total(later, "ap"), sheet.mp + total(later, "mp")];
       powers.set(id, (l = Array.from({ length: FAR }, (_, n) => burst(list, ap, mp, n))));
     }
+    held.set(d, { ...held.get(d), [of]: l });
     return l;
   };
   const plains = new Map(friendsOf(start, side).filter((u) => u.hero).map((u) => { const h = start.players[u.seat].hero; return [u.seat, burst(weaponsOf(h.spells, h.sheet.atk, () => FAR), h.sheet.ap, 0, 0)] as const; }));
@@ -194,6 +202,16 @@ function judge(seat: Seat, start: Duel, planned = true) {
     return best * 0.4 - far - danger * (danger > me.hp + me.shield ? 0.45 : 0.22) - (best ? 0.5 : 6) * long + Math.min(me.shield, danger * 1.5) * 0.4
       - d.grounds.reduce((n, g) => n + (sideOf(g.seat) !== side && g.when !== "end" && onGround(g, at) ? burn(d, g, me) * 0.7 : 0), 0);
   };
+  /** The same, kept for a fight: many spells ask it of the same cells. */
+  const stands = new WeakMap<Duel, Map<string, number>>();
+  const stand = (d: Duel, me: Unit, at: Cell) => {
+    let m = stands.get(d);
+    if (!m) stands.set(d, (m = new Map()));
+    const id = `${me.id}.${key(at)}`;
+    let n = m.get(id);
+    if (n === undefined) m.set(id, (n = place(d, me, at)));
+    return n;
+  };
   const value = (d: Duel) => {
     if (d.over !== null) return d.over === side ? 1e6 : -1e6;
     let v = 0;
@@ -258,7 +276,7 @@ function judge(seat: Seat, start: Duel, planned = true) {
     const me = unitOf(d, heroId(seat));
     return v + habit(d) + (me ? place(d, me, me.at) : 0);
   };
-  return { value, place, road, nearest };
+  return { value, place, stand, road, nearest };
 }
 type Judge = ReturnType<typeof judge>;
 
@@ -270,8 +288,16 @@ function aimsOf(d: Duel, u: Unit, s: SimSpell, j: Judge): Cell[] {
   if (homeOnly(s)) return [u.at, ...(s.range.max > 0 ? friendsOf(d, u.side).filter((f) => f.id !== u.id).map((f) => f.at) : [])];
   const max = maxRange(d, u, s);
   const sight = s.script ? sightOf(s.id) : null;
-  const near = (n: number, ok: (c: Cell) => boolean, by: (c: Cell) => number) =>
-    d.field.cells.filter((c) => { const x = dist(c, u.at); return x >= s.range.min && x <= max && ok(c); }).map((c) => ({ c, n: by(c) })).sort((a, b) => a.n - b.n).slice(0, n).map((x) => x.c);
+  // Ranked first, checked after, and only until enough cells pass: whether a cell is allowed costs far more to know than where it ranks.
+  const near = (n: number, ok: (c: Cell) => boolean, by: (c: Cell) => number) => {
+    const out: Cell[] = [];
+    for (const { c } of d.field.cells.filter((c) => { const x = dist(c, u.at); return x >= s.range.min && x <= max; }).map((c) => ({ c, n: by(c) })).sort((a, b) => a.n - b.n)) {
+      if (!ok(c)) continue;
+      out.push(c);
+      if (out.length >= n) break;
+    }
+    return out;
+  };
   if (s.lance) {
     const lance = lanceIn(d, u.seat)?.at;
     // On somebody, on the Lance, or on the free cells from which the most enemies are reached.
@@ -288,11 +314,12 @@ function aimsOf(d: Duel, u: Unit, s: SimSpell, j: Judge): Cell[] {
   if (s.trap) return near(4, (c) => refusalIn(d, u.id, s, c) === null, (c) => Math.abs(j.road(across, c) - 1.5) + j.road(u.at, c) * 0.2);
   const out: Cell[] = foes.map((f) => f.at);
   if (sight) {
-    const free = (c: Cell) => refusalIn(d, u.id, s, c) === null;
+    const taken = new Set(unitsOf(d).map((x) => key(x.at)));
+    const free = (c: Cell) => (s.takenCell !== true || taken.has(key(c))) && refusalIn(d, u.id, s, c) === null;
     if (sight.self || sight.mates || !sight.foes) out.push(u.at, ...friendsOf(d, u.side).map((f) => f.at));
     if (sight.wide) out.push(...near(4, (c) => dist(c, across) > 0 && dist(c, across) <= sight.wide && free(c), (c) => dist(c, across)));
     if (sight.lays) out.push(...near(3, free, (c) => j.road(across, c)));
-    if (sight.leaps || s.takenCell !== true) out.push(...near(sight.leaps ? 4 : 1, (c) => free(c) && !unitsOf(d).some((x) => key(x.at) === key(c)), (c) => -j.place(d, u, c)));
+    if (sight.leaps || s.takenCell !== true) out.push(...near(sight.leaps ? 4 : 1, (c) => !taken.has(key(c)) && free(c), (c) => -j.stand(d, u, c)));
     return [...new Map(out.map((c) => [key(c), c])).values()];
   }
   if (s.glyphs.length) out.push(...near(3, (c) => refusalIn(d, u.id, s, c) === null && s.glyphs.some((g) => onGround({ at: c, zone: g.zone }, across)), (c) => -dist(c, u.at)));
@@ -301,7 +328,7 @@ function aimsOf(d: Duel, u: Unit, s: SimSpell, j: Judge): Cell[] {
   if (wide > 0 && wide < 9) out.push(...near(5, (c) => dist(c, across) > 0 && dist(c, across) <= wide, (c) => dist(c, across)));
   if (s.moves.some((m) => m.caster || m.ally) && !s.hits.length || s.moves.some((m) => m.kind === "jump")) {
     const busy = new Set(unitsOf(d).map((x) => key(x.at)));
-    out.push(...near(4, (c) => !busy.has(key(c)), (c) => -j.place(d, u, c)));
+    out.push(...near(4, (c) => !busy.has(key(c)), (c) => -j.stand(d, u, c)));
   }
   if (s.moves.some((m) => m.ally) || s.buffs.length || s.gifts.length || s.extras.some((e) => e.to & 14)) out.push(...friendsOf(d, u.side).map((f) => f.at));
   return [...new Map(out.map((c) => [key(c), c])).values()];
@@ -350,7 +377,7 @@ function search(start: Duel, id: number, j: Judge, stop: number, skill = 1): Nod
   const rate = Math.max(0, ...weaponsOf(pool, first.atk, () => FAR).slice(0, 1).map((w) => w.avg / w.ap)) * 0.75;
   const hope = (n: Node) => { const u = unitOf(n.d, id); return n.score + (u && n.d.over === null ? u.ap * rate : 0); };
   const mover = !first.hero;
-  const spot = (d: Duel, u: Unit, c: Cell) => (mover ? -j.nearest(d, c) : j.place(d, u, c));
+  const spot = (d: Duel, u: Unit, c: Cell) => (mover ? -j.nearest(d, c) : j.stand(d, u, c));
   const cellsFrom = (d: Duel) => [...roadsOf(d, id).values()].filter((x) => x.from !== null);
 
   let top: Node = { d: start, acts: [], score: j.value(start), spent: 0 };

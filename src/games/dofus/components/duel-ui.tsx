@@ -227,7 +227,7 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved, edit }: Seat & { 
     write([{
       kind: "cast", name: s.name[en], img: s.img, by: u.hero ? null : nameOf(u), ap: event.ap, hurt: hurt.reduce((n, h) => n + h.n, 0), to: hurt.map((h) => ({ name: nameOf(h.unit), img: imgOf(h.unit), side: h.unit.side, n: h.n })), el: event.el, crit: event.crit && hurt.length > 0,
       note: [soak > 0 && t("koliSoaked", { n: soak }), push > 0 && t("poutchCrash", { n: Math.round(push) }), event.healed > 0 && t("koliHealed", { n: event.healed }), born.length > 0 && born[0].mate?.creature.id !== LANCE && t("poutchBorn", { name: nameOf(born[0]), n: born.length }),
-        ...tidy(event.gave).filter((g, k, all) => k === all.findIndex((o) => o.n === g.n)).map((g) => `${buffText(g)} (${whenText(g)})`), ...event.notes.filter((n) => n.by === "spell").map((n) => `${noteText(n)} (${nameOf(unitOf(d, n.id) ?? u)})`), event.laid && t(s.trap ? "poutchTrapLaid" : "koliGlyphLaid"),
+        ...tidy(event.gave).filter((g, k, all) => k === all.findIndex((o) => o.n === g.n)).map((g) => `${buffText(g)} (${whenText(g)})`), ...event.notes.filter((n) => n.by === "spell").map((n) => (event.born.includes(n.id) ? noteText(n) : `${noteText(n)} (${nameOf(unitOf(d, n.id) ?? u)})`)), event.laid && t(s.trap ? "poutchTrapLaid" : "koliGlyphLaid"),
         !hurt.length && !born.length && !event.gave.length && event.moved && t("koliMoved")].filter(Boolean).join(", "),
     }, ...effectLines(gone, d), ...goneOf(d, duel)]);
     setD(duel);
@@ -365,7 +365,7 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved, edit }: Seat & { 
   /** What lies on the ground: the traps of the player, the glyphs of both, and what is being aimed. */
   const cellsOf = (on: (c: Cell) => boolean) => d.field.cells.filter((c) => !d.walls.has(key(c)) && on(c));
   const ground: TrapMark[] = [
-    ...groundMarks(d, (id) => spellAny(id)?.name[en] ?? ""),
+    ...groundMarks(d, (id) => spellAny(id)?.name[en] ?? "", (n, out) => (out ? t("poutchGate", { n, out }) : t("poutchGateShut", { n }))),
     ...d.grounds.map((g) => ({ n: g.n, at: g.at, cells: cellsOf((c) => onGround(g, c)), color: glyphColor(g, d.players[g.seat].hero.sheet.atk), label: spellAny(g.spell)?.name[en] ?? "", glyph: sideOf(g.seat) ? "foe" as const : "me" as const })),
     ...(spell && aim ? spell.glyphs.slice(0, 1).map((g) => ({ n: 0, at: aim, cells: cellsOf((c) => onGround({ at: aim, zone: g.zone }, c)), color: glyphColor(g, me!.atk), label: spell.name[en], glyph: "me" as const })) : []),
     ...seen.traps.map((l, i) => ({ n: i + 1, at: l.at, cells: cellsOf((c) => covers(l, c)), color: trapColor(l.kind, d.players[l.seat].hero.sheet.atk), label: spellAny(l.spell)?.name[en] ?? "" })),

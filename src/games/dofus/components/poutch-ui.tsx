@@ -383,10 +383,10 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
   const flat = (n: number): Range3 => ({ min: n, max: n, avg: n });
   const effects = (list: Struck[], from: number, at: number, cast: boolean): Effect[] => list.map((x, i): Effect => ({ kind: "effect", n: from + i + 1, turn: at, name: nameOf(x.spell), img: byId.get(x.spell)?.img ?? "", range: flat(x.n), push: 0, cast })).reverse();
   /** What happened beside the damage on the dummy, in words. */
-  const toldOf = (notes: Note[], left: Left) => [...new Set(notes.filter((n) => !(n.id === DUMMY && n.kind === "hurt") && (n.state !== "mark" || left.active.some((a) => a.who === n.id && a.mark === n.mark))).map((n) => {
+  const toldOf = (notes: Note[], left: Left, /** Who has just come: the line names it already. */ born: number[] = []) => [...new Set(notes.filter((n) => !(n.id === DUMMY && n.kind === "hurt") && (n.state !== "mark" || left.active.some((a) => a.who === n.id && a.mark === n.mark))).map((n) => {
     const a = [...left.allies, ...allies].find((x) => x.n === n.id);
     const text = noteText(n);
-    return n.state === "lanceBack" || n.state === "lanceLaid" ? text : `${n.id === DUMMY ? t("poutchOnDummy") : a ? nameOfAlly(a) : t("poutchYou")}${t("koliColon")}${text}`;
+    return n.state === "lanceBack" || n.state === "lanceLaid" || born.includes(n.id) ? text : `${n.id === DUMMY ? t("poutchOnDummy") : a ? nameOfAlly(a) : t("poutchYou")}${t("koliColon")}${text}`;
   }))];
   /** Puts everybody where the rules of the fight leave them. The Lance that comes back is no loss: it is told apart. */
   const become = (left: Left, lines: Line[]) => {
@@ -408,7 +408,7 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
     const swapped = !same(self, dummy) && same(o.self, dummy) && same(after.dummy, self);
     const moved: Moves = { swapped, dummy: swapped ? 0 : dist(dummy, after.dummy), me: swapped ? 0 : dist(self, o.self), held: null };
     const newcomer = after.allies.find((a) => event.born.includes(a.n) && a.creature.id !== LANCE);
-    const told = toldOf(event.notes, after);
+    const told = toldOf(event.notes, after, event.born);
     const n = log.length + 1;
     const line: Shot = { kind: "cast", n, name: s.name[en], img: s.img, spell: s.id, turn, onTarget: same(aim, dummy), ap: costOf(s), melee, range, crit, color: event.el && EL_COLOR[event.el], el: event.el, heads: 0, share, bonus: active, gave, push, crash, moved, from: self, aim, to: dummy, by: who, ...(ally ? { ally: { creature: ally.creature, bonus: ally.bonus } } : {}), ...(newcomer ? { born: { name: nameOfAlly(newcomer), count: event.born.length } } : {}), told, was: training, ...(event.laid ? { put: after.traps.length > traps.length ? "trap" as const : after.grounds.length > grounds.length ? "glyph" as const : "other" as const } : {}) };
     become(after, [...effects(struck, n, turn, true), line, ...aged(log, sooner)]);
@@ -830,7 +830,7 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
             land={expected ? { others: [...expected.end.allies.filter((b) => !allies.some((a) => a.n === b.n && same(a.at, b.at))).map((b) => b.at), ...(expected.born?.put ?? [])], me: same(expected.end.me, me) ? null : expected.end.me, dummy: same(expected.end.dummy, dummy) || expected.end.carried ? null : expected.end.dummy } : null}
             onDummy={tool === "play" && !!spell && !selfOnly(spell) && refusal(spell, dummy) === null}
             onAim={(c) => setAimed((old) => (c && old && same(c, old) ? old : c))}
-            traps={[...groundMarks(duel, nameOf), ...grounds.map((g) => ({ n: g.n, at: g.at, cells: field.cells.filter((c) => onGround(g, c)), color: glyphColor(g, myAtk), label: nameOf(g.spell), glyph: "me" as const })), ...later.map((l, i) => ({ n: 9000 + i, at: l.at, cells: field.cells.filter((c) => dist(c, l.at) <= 2), color: ALLY_COLOR, label: nameOf(l.spell), glyph: "me" as const })), ...[...traps, ...(spell?.trap && aim ? [{ n: 0, at: aim, spell: spell.id, kind: spell.trap }] : [])].map((l) => ({ n: l.n, at: l.at, cells: field.cells.filter((c) => covers(l, c)), color: trapColor(l.kind, myAtk), label: nameOf(l.spell) }))]}
+            traps={[...groundMarks(duel, nameOf, (n, out) => (out ? t("poutchGate", { n, out }) : t("poutchGateShut", { n }))), ...grounds.map((g) => ({ n: g.n, at: g.at, cells: field.cells.filter((c) => onGround(g, c)), color: glyphColor(g, myAtk), label: nameOf(g.spell), glyph: "me" as const })), ...later.map((l, i) => ({ n: 9000 + i, at: l.at, cells: field.cells.filter((c) => dist(c, l.at) <= 2), color: ALLY_COLOR, label: nameOf(l.spell), glyph: "me" as const })), ...[...traps, ...(spell?.trap && aim ? [{ n: 0, at: aim, spell: spell.id, kind: spell.trap }] : [])].map((l) => ({ n: l.n, at: l.at, cells: field.cells.filter((c) => covers(l, c)), color: trapColor(l.kind, myAtk), label: nameOf(l.spell) }))]}
             forecasts={damage ? [{ at: dummy, text: damage }] : []}
             cls={cls} sex={(build as Build | null)?.sex ?? "m"} icons={icons} fx={fx} labels={{ board: t("poutchGrid"), me: t("sheetFigure"), whole: t("poutchWholeMap"), close: t("poutchZoom") }} />
       {queue.length > 0 && <After key={queue.length} ms={750} onDone={playNext} />}
