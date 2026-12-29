@@ -24,7 +24,9 @@ import { takenBy } from "../poutch/variants";
 import { heldIn, homeOnly, limitIn, maxRange, onGround, reachIn, refusalIn, aimIn, gripIn, lanceIn, unitOf, usable, type Ground, type Note } from "../poutch/duel";
 import { homeHits } from "../poutch/duel-lance";
 import { deedsOf, LANCE, onLanceOnly } from "../poutch/lance";
-import { bestIn, castOn, DUMMY, duelOf, roundOn, type After as Left, type Struck, type Training } from "../poutch/training";
+import { bestIn, castOn, DUMMY, duelOf, lifeAt, roundOn, type After as Left, type Life, type Struck, type Training } from "../poutch/training";
+import { SACRIER } from "../poutch/blood";
+import { PainState } from "./blood-ui";
 import { LanceNotes, LanceState } from "./lance-ui";
 import { SINGULAR } from "../poutch/feca";
 import { rushed } from "../poutch/duel-marks";
@@ -70,7 +72,9 @@ type Gone = { kind: "gone"; n: number; turn: number; name: string; img: string; 
 /** One line of the fight journal: everything done, newest first. */
 type Line = Shot | Snap | Gone | Effect | { kind: "told"; n: number; turn: number; name: string; img: string; text: string } | { kind: "walk"; n: number; turn: number; mp: number; by: number; name: string } | { kind: "dummy"; n: number; turn: number };
 /** The fight as it stood before an action, to take it back. */
-type Fight = { me: Cell; dummy: Cell; trail: Trail; turn: number; spent: { ap: number; mp: number }; active: Active[]; log: Line[]; traps: Laid[]; allies: Ally[]; grounds: Ground[]; later: Training["later"] };
+type Fight = { me: Cell; dummy: Cell; trail: Trail; turn: number; spent: { ap: number; mp: number }; active: Active[]; log: Line[]; traps: Laid[]; allies: Ally[]; grounds: Ground[]; later: Training["later"]; life: Wounded };
+/** What a Sacrieur has left, and the life it had whole then: another item changes both. Null: nothing lost. */
+type Wounded = (Life & { full: number }) | null;
 
 const ELS: Element[] = ["neutral", "earth", "fire", "water", "air"];
 const FIELD_CLS = "h-10 w-full rounded-lg border border-border bg-background px-2 text-sm text-foreground tabular-nums";
@@ -113,6 +117,7 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
   const [grounds, setGrounds] = useState<Ground[]>([]);
   /** The Éclipses that will come down. */
   const [later, setLater] = useState<Training["later"]>([]);
+  const [life, setLife] = useState<Wounded>(null);
   const [allies, setAllies] = useState<Ally[]>([]);
   // Who plays: 0 for the player, else the number of a summon.
   const [who, setWho] = useState(0);
@@ -223,10 +228,13 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
   const bodyAt = (c: Cell) => everyone.find((b) => same(b.at, c));
   const spell = sel == null ? undefined : byId.get(sel);
   // The rules of the fight, for all that is more than damage and movements: the Lance, shields, heals, poisons, glyphs, states.
-  const training: Training = { cls, sheet, spells: weapon ? [...spells, weapon] : spells, field, walls, me, dummy, trail, turn, spent, active, traps, allies, casts: log.flatMap((l) => (l.kind === "cast" ? [{ spell: l.spell, turn: l.since ?? l.turn, onTarget: l.onTarget, n: l.n, by: l.by }] : [])), res, grounds, later };
+  const training: Training = { cls, sheet, spells: weapon ? [...spells, weapon] : spells, field, walls, me, dummy, trail, turn, spent, active, traps, allies, casts: log.flatMap((l) => (l.kind === "cast" ? [{ spell: l.spell, turn: l.since ?? l.turn, onTarget: l.onTarget, n: l.n, by: l.by }] : [])), res, grounds, later, ...(cls === SACRIER && life ? { life: { hp: Math.max(1, Math.round((life.hp * sheet.life) / life.full)), max: Math.round((life.max * sheet.life) / life.full) } } : {}) };
   const duel = duelOf(training);
   const unit = unitOf(duel, who)!;
-  const busy = active.some((a) => a.who === DUMMY) || grounds.length > 0 || later.length > 0;
+  // The pain of a Sacrieur changes all it does.
+  const blood = cls === SACRIER;
+  const worn = blood ? unit.atk : atk;
+  const busy = blood || active.some((a) => a.who === DUMMY) || grounds.length > 0 || later.length > 0;
   const deep = (s: SimSpell) => !s.trap && !trail.carried && usable(s) && (busy || !!s.lance || SINGULAR.has(s.id) || s.extras.length > 0 || s.glyphs.length > 0 || !isUsable(s));
   const can = (s: SimSpell) => isUsable(s) || deep(s);
   const selfOnly = (s: SimSpell) => (deep(s) ? homeOnly(heldIn(duel, unit, s)) : forSelf(s));
@@ -294,7 +302,7 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
   const lance = who ? null : (lanceIn(duel, 0)?.at ?? null);
   const swept = (s: SimSpell, aim: Cell, c: Cell) => s.lance?.eclipse ? dist(aim, c) <= 2 : s.lance?.line ? homeHits(s, s.hits, self, aim, lance, c).length > 0 : s.glyphs.some((g) => onGround({ at: aim, zone: g.zone }, c)) || s.hits.some((h) => inHit(h, aim, c));
 
-  const remember = () => setPast([{ me, dummy, trail, turn, spent, active, log, traps, allies, grounds, later }, ...past].slice(0, 30));
+  const remember = () => setPast([{ me, dummy, trail, turn, spent, active, log, traps, allies, grounds, later, life }, ...past].slice(0, 30));
   const sound = (x: Sound) => { if (!muted) playSound(x); };
   const show = (f: Omit<Fx, "id">) => {
     setFx((old) => ({ id: (old?.id ?? 0) + 1, ...f }));
@@ -306,7 +314,7 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
     setQueue([]);
     const [last, ...older] = past;
     if (!last) return;
-    setMe(last.me); setDummy(last.dummy); setTrail(last.trail); setTurn(last.turn); setSpent(last.spent); setActive(last.active); setLog(last.log); setTraps(last.traps); setAllies(last.allies); setGrounds(last.grounds); setLater(last.later);
+    setMe(last.me); setDummy(last.dummy); setTrail(last.trail); setTurn(last.turn); setSpent(last.spent); setActive(last.active); setLog(last.log); setTraps(last.traps); setAllies(last.allies); setGrounds(last.grounds); setLater(last.later); setLife(last.life);
     if (who && !last.allies.some((a) => a.n === who)) act(0);
     setPast(older);
     setFx(null);
@@ -375,7 +383,7 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
       return [{ name: nameOfAlly(a), img: imgOf(a), into: (b?.creature ?? a.under?.creature)?.name[en] ?? null }];
     });
     setLog([...goneLines(lost, lines.length, left.turn), ...lines]);
-    setMe(left.me); setDummy(left.dummy); setTrail(left.trail); setTurn(left.turn); setSpent(left.spent); setActive(left.active); setTraps(left.traps); setAllies(left.allies); setGrounds(left.grounds); setLater(left.later);
+    setMe(left.me); setDummy(left.dummy); setTrail(left.trail); setTurn(left.turn); setSpent(left.spent); setActive(left.active); setTraps(left.traps); setAllies(left.allies); setGrounds(left.grounds); setLater(left.later); if (left.life) setLife({ ...left.life, full: sheet.life });
     if (who && !left.allies.some((a) => a.n === who)) act(0);
   };
   const castDeep = (s: SimSpell, aim: Cell) => {
@@ -504,13 +512,13 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
     return !same(c, self) && !bodyAt(c) && steps(c) !== null ? "walk" : null;
   };
   // The best turn holds as long as nothing it depends on has changed.
-  const fightKey = [log.length, turn, buildId, cls, hpMax, canWalk, JSON.stringify([me, dummy, [...walls], res, active, spent, allies.map((a) => a.at)])].join("|");
+  const fightKey = [log.length, turn, buildId, cls, hpMax, canWalk, JSON.stringify([me, dummy, [...walls], res, active, spent, allies.map((a) => a.at), life])].join("|");
   const findBest = () => {
     setBest("busy");
     // Leaves the time to draw "working on it" first.
     setTimeout(() => {
-      // The Lance makes the order of the spells matter: the rules of the fight look for it.
-      if (spells.some((x) => x.lance) && !trail.carried) return setBest({ key: fightKey, turn: bestIn(training, canWalk, 1500) });
+      // The Lance and the life of a Sacrieur make the order of the spells matter: the rules of the fight look for it.
+      if ((blood || spells.some((x) => x.lance)) && !trail.carried) return setBest({ key: fightKey, turn: bestIn(training, canWalk, 1500) });
       const own = [...spells, ...(weapon ? [weapon] : [])];
       const state = { places, active, spent: spent.ap, turn, casts: casts.filter((c) => c.by === 0), share: stateOf(null).share };
       const s = solver(own, { atk: sheet.atk, ap: sheet.ap, range: sheet.range, crit: sheet.crit }, { ...tgt, taken: 0 }, sheet.atk.level ?? 200);
@@ -581,6 +589,7 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
     setAllies([]);
     setGrounds([]);
     setLater([]);
+    setLife(null);
     if (who) act(0);
   };
   /** Another map is another fight: everyone goes to their starting cell. */
@@ -603,6 +612,7 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
       setAllies([]);
       setGrounds([]);
       setLater([]);
+      setLife(null);
       setActive([]);
       act(0);
     }
@@ -862,6 +872,7 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
 
         <section aria-label={t("poutchSpells")} className="fight-bar min-w-0 space-y-1.5">
           {grip && <LanceState grip={grip} />}
+          {blood && !ally && <PainState level={unit.pain} hp={unit.hp} max={unit.max} onLife={(pct) => { remember(); setQueue([]); setLife({ ...lifeAt(sheet.life, pct), full: sheet.life }); }} />}
           {(ally || allies.some((a) => !isObject(a))) && (
               <div className="flex gap-1.5 overflow-x-auto overscroll-x-contain pb-0.5" role="group" aria-label={t("poutchWho")}>
                 {[null, ...allies.filter((a) => a.n === who || !isObject(a))].map((a) => {
@@ -901,8 +912,8 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
 
       {tips.tip && told && (
         <TipCard key={tips.tip.id} tip={tips.tip} label={told.name[en]} onClose={tips.close}>
-          <SpellCard spell={told} short={!tips.tip.touch} cells={told.trap ? FIELD.filter((c) => covers({ at: START_ME, kind: told.trap! }, c)).length : 0}
-            now={{ cost: costOf(told), max: maxOf(told), self: selfOnly(told), atk, crit: critNow, base: total(bonus, "base", told.id), can: can(told), ...holdOf(told) }} />
+          <SpellCard spell={blood && deep(told) ? heldIn(duel, unit, told) : told} short={!tips.tip.touch} cells={told.trap ? FIELD.filter((c) => covers({ at: START_ME, kind: told.trap! }, c)).length : 0}
+            now={{ cost: costOf(told), max: maxOf(told), self: selfOnly(told), atk: worn, crit: critNow, base: total(bonus, "base", told.id), can: can(told), ...holdOf(told) }} />
         </TipCard>
       )}
 
@@ -914,7 +925,7 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
               {gearTab === "spells" && cat && <SpellPicker narrow build={{ ...newBuild(""), ...(build as Build | null), cls, spells: !build?.cls || build.cls === cls ? build?.spells : undefined }} name="" cat={cat} onChange={(l) => edit(build, cls, { spells: l }, "spells", setBuildId)} />}
               {gearTab === "items" && cat && <WornItems build={build as Build | null} cat={cat} onPicking={setPicking} onChange={(b) => { edit(build, cls, { slots: b.slots, exo: b.exo, rune: b.rune, draco: b.draco, forged: b.forged }, "items", setBuildId); setSpent({ ap: 0, mp: 0 }); }} />}
               {gearTab === "stuff" && <>
-              <ClassPicker names label={t("class")} classes={classOpts} value={cls} onChange={(v) => { setCls(v); setTab("class"); setQueue([]); act(0); setActive([]); setTraps([]); setAllies([]); setGrounds([]); setLater([]); if (buildId && !suits(build, v)) setBuildId(firstBuild(v, cat)); }} />
+              <ClassPicker names label={t("class")} classes={classOpts} value={cls} onChange={(v) => { setCls(v); setTab("class"); setQueue([]); act(0); setActive([]); setTraps([]); setAllies([]); setGrounds([]); setLater([]); setLife(null); if (buildId && !suits(build, v)) setBuildId(firstBuild(v, cat)); }} />
               <GearPicker value={buildId} samples={OFFICIAL} cls={cls} options={buildOptions} onChoose={(id) => { chooseBuild(id); setOpen(null); }} onPaste={wearList} pasted={buildId === PASTED && pasted ? pasted.read : null} onSave={keepList} />
               {build && (saved.some((b) => b.id === buildId) || (buildId === PASTED && pasted && (!pasted.read || pasted.changed))) && <Link href={buildId === PASTED && !pasted?.changed ? "/dofus/la-forge" : forgeHref(build, cls, saved, lang)} className="inline-flex min-h-11 items-center text-sm font-medium underline underline-offset-2">{t("poutchBackToBuild")}</Link>}
               {buildId === PASTED && pasted?.changed && !pasted.read && <button type="button" onClick={keepList} className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg border border-border px-4 text-sm font-medium hover:bg-muted"><Save className="size-4" aria-hidden />{t("poutchKeep")}</button>}
@@ -1037,8 +1048,8 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
                 </ul>
               )}
               {spell.lance && <LanceNotes spell={spell} atk={atk} />}
-              <DamageNotes spell={spell} atk={atk} />
-              {can(spell) && <EffectDetail spell={spell} atk={atk} />}
+              <DamageNotes spell={spell} atk={worn} />
+              {can(spell) && <EffectDetail spell={spell} atk={worn} />}
               {spell.trap && (
                 <>
                   {trapPreview && <p className="rounded-lg bg-muted/60 p-2 text-xs text-muted-foreground">{t("poutchTrapCentre")}<b className="block text-lg leading-tight tabular-nums text-foreground">{fmt(trapPreview)}</b></p>}

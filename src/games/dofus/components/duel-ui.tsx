@@ -15,9 +15,11 @@ import { think as thinkHere, type Act } from "../poutch/brain";
 import type { Answer, Question } from "../poutch/brain.worker";
 import { total } from "../poutch/bonus";
 import { joined } from "../poutch/duel-effects";
-import { gripIn, lanceIn, across, aimIn, birthsIn, bumped, castIn, costIn, foesOf, friendsOf, heroId, homeOnly, limitIn, maxRange, newDuel, onGround, passTurn, reachIn, refusalIn, roadsOf, roomOf, sideOf, strikeIn, unitAt, unitOf, unitsOf, usable, veiled, walkIn, type Duel, type Note, type Unit } from "../poutch/duel";
+import { gripIn, heldIn, lanceIn, across, aimIn, birthsIn, bumped, castIn, costIn, foesOf, friendsOf, heroId, homeOnly, limitIn, maxRange, newDuel, onGround, passTurn, reachIn, refusalIn, roadsOf, roomOf, sideOf, strikeIn, unitAt, unitOf, unitsOf, usable, veiled, walkIn, type Duel, type Note, type Unit } from "../poutch/duel";
 import { homeHits } from "../poutch/duel-lance";
 import { deedsOf, LANCE, onLanceOnly } from "../poutch/lance";
+import { SACRIER } from "../poutch/blood";
+import { PainState } from "./blood-ui";
 import { LanceState } from "./lance-ui";
 import { dist, inZone, key, same, TRAINING, type Cell } from "../poutch/grid";
 import { covers } from "../poutch/moves";
@@ -168,6 +170,7 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved, edit }: Seat & { 
   const seen = useMemo(() => veiled(d, 0), [d]);
   const everyone = unitsOf(seen);
   const lead0 = unitOf(seen, 0);
+  const blood = lead0 && d.players[0].hero.cls === SACRIER ? lead0 : null;
   const grip = lead0 ? gripIn(seen, lead0) : null;
   const looked = sees && unitOf(seen, sees.n);
   const me = unitOf(seen, who) ?? unitOf(seen, 0);
@@ -372,6 +375,8 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved, edit }: Seat & { 
   const own = me?.spells ?? [];
   const holdOf = (s: SimSpell) => ({ why: me ? limitIn(seen, me, s) : null, left: me && usable(s) ? waitOf(s, d.turn, me.casts) : 0, short: me ? Math.max(0, costIn(seen, me, s) - me.ap) : 0 });
   const nowOf = (s: SimSpell) => ({ cost: me ? costIn(seen, me, s) : s.ap, max: me ? maxRange(seen, me, s) : s.range.max, self: homeOnly(s) && !s.range.max, atk: me?.atk ?? d.players[0].hero.sheet.atk, crit: me?.crit ?? 0, base: total(d.active.filter((a) => a.who === me?.id), "base", s.id), can: usable(s), ...holdOf(s) });
+  /** A spell of the Sacrieur as its pain makes it. */
+  const heldNow = (s: SimSpell) => (blood && me && usable(s) ? heldIn(seen, me, s) : s);
   const trapCells = (s: SimSpell) => (s.trap ? d.field.cells.filter((c) => covers({ at: d.field.cells[Math.floor(d.field.cells.length / 2)], kind: s.trap! }, c)).length : 0);
   const tips = useTip();
   const told = tips.tip && [...own, ...unplayed].find((s) => s.id === tips.tip!.id);
@@ -502,6 +507,7 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved, edit }: Seat & { 
         {/* While the others play, the spells can still be read. */}
         <section aria-label={t("poutchSpells")} className={cn("fight-bar min-w-0 space-y-1.5 transition-opacity", !mine && "opacity-60")}>
           {grip && <LanceState grip={grip} />}
+          {blood && <PainState level={blood.pain} hp={blood.hp} max={blood.max} />}
           {leaders.length > 1 && (
             <div className="flex gap-1.5 overflow-x-auto overscroll-x-contain pb-0.5" role="group" aria-label={t("poutchWho")}>
               {leaders.map((u) => <WhoButton key={u.id} img={imgOf(u)} name={nameOf(u)} ap={u.ap} mp={u.mp} life={u.hp / u.max} on={who === u.id} onPick={() => lead(u.id)} />)}
@@ -531,7 +537,7 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved, edit }: Seat & { 
         </div>
       </div>
 
-      {tips.tip && told && <TipCard key={tips.tip.id} tip={tips.tip} label={told.name[en]} onClose={tips.close}><SpellCard spell={told} now={nowOf(told)} cells={trapCells(told)} short={!tips.tip.touch} /></TipCard>}
+      {tips.tip && told && <TipCard key={tips.tip.id} tip={tips.tip} label={told.name[en]} onClose={tips.close}><SpellCard spell={heldNow(told)} now={nowOf(told)} cells={trapCells(told)} short={!tips.tip.touch} /></TipCard>}
       {looked && !open && !lobby && (d.over === null || seenEnd) && (
         <aside aria-hidden className={cn("pointer-events-none absolute top-[4.25rem] z-20 max-h-[calc(100dvh-5rem)] w-[21rem] overflow-hidden rounded-xl border border-white/25 bg-[#160d12]/97 p-3 shadow-2xl max-sm:hidden", sees!.right ? "left-3" : "right-3")}>{sheetOf(looked)}</aside>
       )}
@@ -542,7 +548,7 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved, edit }: Seat & { 
           {open === "fighters" && <>{d.players.map((_, i) => i).sort((a, b) => Number(b === first) - Number(a === first) || sideOf(a) - sideOf(b) || a - b).map(fighterCard)}<p className="rounded-lg bg-mustard/15 px-3 py-2 text-xs">{t("koliNotPlayed")}</p><p className="text-xs text-muted-foreground">{t("poutchProvisionalNote")}</p></>}
           {open === "spell" && spell && me && (
             <>
-              <SpellCard spell={spell} now={nowOf(spell)} cells={trapCells(spell)} />
+              <SpellCard spell={heldNow(spell)} now={nowOf(spell)} cells={trapCells(spell)} />
             </>
           )}
         </Panel>
