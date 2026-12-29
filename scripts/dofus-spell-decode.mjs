@@ -424,7 +424,7 @@ const whom = (e) => tokens(e).reduce((n, t) => (n < 0 ? n : WHOM[t] ? n | WHOM[t
 export const NO_EXTRA = {
   // A card in hand sets the value of these three.
   "Blakjak": ["healTaken"], "Jass": ["pushRes"], "Belote": ["critDmg"],
-  "Défiance": ["lock"], /* Only for the bombs. */ "Rémission": ["armor"], "Barrière": "all", "Pacte Bestial": "all", "Ruée vers l'Or": "all", "Avarice": ["power"], "Pelle de Fortune": "all", "Ralentissement": ["ap+"], "Baraka": ["crit"],
+  /* Only for the bombs. */ "Rémission": ["armor"], "Barrière": "all", "Pacte Bestial": "all", "Ruée vers l'Or": "all", "Avarice": ["power"], "Pelle de Fortune": "all", "Ralentissement": ["ap+"], "Baraka": ["crit"],
   "Château de Cartes": "all", "Cryothérapie": ["h.w"], "Mot Alchimique": "all", "Vacarme": "all", "Mot Fleuri": "all", "Mot de Solidarité": "all", "Vertu": ["power"],
   "Chardons Ardents": "all", "Balise de Survie": "all", "Altruisme Végétal": "all", "Don Naturel": "all", "Sacrifice Vaudou": "all", "Rituel de Jashin": "all", "Ivresse": "all", "Tribut": "all", "Entraide": "all", "Coalition": "all",
   "Surcharge Runique": "all", "Cawotte Savouweuse": "all", "Cawotte Chawnue": "all", "Absorption Explosive": "all", "Renaissance": "all", "Gobgobage": "all",
@@ -594,4 +594,29 @@ export function lanceMore(name, effects, ranks) {
   if (name === "Éclipse") return { ec: 1 };
   return {};
 }
+/** The spells of the Iop that leave a mark, and what the mark is worth (see poutch/iop.ts): the lines of the data that wait for a blow, a step or the end of a turn, told in one row. */
+export function iopExtras(name, effects, base) {
+  const line = (n, trigger) => (effects ?? []).find((e) => id(e) === n && (e.triggers ?? "I") === trigger);
+  const one = [ONE_CELL, 1, 0];
+  if (name === "Épée du Jugement") return [...base, ["condemned", 1, 1, 2, 0, 0, 48, ...one]];
+  if (name === "Tempête de Puissance") return [...base, ["storm", 1, 1, -1, 0, 0, 48, ...one]];
+  if (name === "Friction") return [...base, ["friction", 1, 1, 2, 0, 0, 62, ...one]];
+  if (name === "Massacre") { const n = line(1223, "D|XD").diceNum; return [...base, ["massacre", n, n, 2, 0, 0, 48, ...one]]; }
+  if (name === "Agitation") { const n = line(138, "CCMPARR").diceNum; return [...base, ["stride", n, n, 1, 0, 0, 14, ...one]]; }
+  if (name === "Sentence") { const e = line(99, "TE"); return [["sentence", e.diceNum, e.diceSide, 1, 0, 0, 62, ...one]]; }
+  return base;
+}
+/** The same for the Féca (see poutch/feca.ts). */
+export function fecaExtras(name, effects, base) {
+  const line = (n, trigger) => (effects ?? []).find((e) => id(e) === n && (e.triggers ?? "I") === trigger);
+  const one = [ONE_CELL, 1, 0];
+  if (name === "Défiance") { const n = line(753, "I").diceNum; return [["lock", n, n, 1, 0, 0, 14, 81, 1, 0, 1]]; }
+  if (name === "Ataraxie") { const n = 100 - line(1163, "D|DTE|DTB|DV|PD").diceNum; return [...base, ["taken", -n, -n, 1, 0, 0, 14, ...one], ["ataraxia", 1, 1, 1, 0, 0, 14, ...one]]; }
+  if (name === "Barricade") { const n = line(128, "DIS|DR").diceNum; return [...base, ["barricade", n, n, 1, 0, 0, 14, ...one]]; }
+  if (name === "Bastion") { const n = line(138, "DIS|DM").diceNum; return [...base, ["bastion", n, n, 1, 0, 0, 14, ...one]]; }
+  if (name === "Barrière") return [...base, ["barrier", 1, 1, 1, 0, 0, 62, ...one]];
+  return base;
+}
+/** Renfort: "the first free cell between the friend and the caster", told in a spell of its own. */
+export const fecaMoves = (name, base) => (name === "Renfort" ? { moves: [["jump", 6, 108, 1, 63, 0, "always", 0, 1, ""]], other: false } : base);
 export const lanceMoves = (name, base) => { const l = LANCE_MOVES[name] ?? []; const early = l.filter((m) => m[8]); return name === "Lance-cyclone" ? l : [...base, ...early, ...l.filter((m) => !m[8])]; };

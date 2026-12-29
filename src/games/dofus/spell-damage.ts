@@ -14,16 +14,18 @@ export type State = (typeof STATE_KINDS)[number];
 export const isState = (k: string): k is State => (STATE_KINDS as readonly string[]).includes(k);
 /**
  * Marks of the Forgelance, which wait for something to happen. parade: its next attacker from beside is struck and pushed back. embrace: whoever attacks its bearer is eroded (value: in %).
- * noa: a push against an obstacle hurts more. "armor" is flat damage less for each blow, at level 1 (see `armorOf`).
+ * noa: a push against an obstacle hurts more. Those of the Iop: condemned (Épée du Jugement protects more), storm (Tempête de Puissance; value: casts in a row), friction, massacre (value: % of its
+ * losses shared around), sentence (strikes around at the end of the turn), stride (value: power for each MP walked). Those of the Féca: star (shares its armours), ataraxia (ends at the
+ * first blow), barricade and bastion (value: MP or power gained when struck), barrier (a ring to come). "armor" is flat damage less for each blow, at level 1 (see `armorOf`).
  */
-export const MARKS = ["parade", "embrace", "noa"] as const;
+export const MARKS = ["parade", "embrace", "noa", "condemned", "storm", "friction", "massacre", "sentence", "stride", "star", "ataraxia", "barricade", "bastion", "barrier"] as const;
 export type Mark = (typeof MARKS)[number];
 export const isMark = (k: string): k is Mark => (MARKS as readonly string[]).includes(k);
 /** base, reach = base damage and maximum range of one spell; taken = % more damage taken by the enemy hit. */
 export type BuffStat = "ap" | "mp" | "dmg" | "range" | "power" | "str" | "agi" | "cha" | "int" | "crit" | "critDmg" | "pushDmg" | "finalDmg" | "meleeDmg" | "rangedDmg" | "spellDmg" | "weaponPower" | "base" | "reach" | "summons" | "taken"
   /* In a duel only: what gets away, holds back, dodges or takes AP and MP, resists, protects (life points), or works at each turn (life points). */
   | State | Mark | "armor" | "erosion" | "healTaken" | "vit" | "critRes" | "pushRes" | "heal"
-  | "flee" | "lock" | "apDodge" | "mpDodge" | "apLoss" | "mpLoss" | "res" | "meleeRes" | "rangedRes" | "shield" | "regen" | "poison";
+  | "flee" | "lock" | "apDodge" | "mpDodge" | "apLoss" | "mpLoss" | "res" | "resEarth" | "resFire" | "resWater" | "resAir" | "meleeRes" | "rangedRes" | "shield" | "regen" | "poison";
 export type Zone = { shape: number; p1: number; p2: number };
 /** A bonus for `duration` turns (-1 = whole fight), starting `delay` turns later. */
 export type Buff = {

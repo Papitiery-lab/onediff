@@ -52,6 +52,28 @@ describe("the training with the rules of the fight", () => {
     const own = next(go(t, "Éclipse", A), t);
     expect(roundOn({ ...own, casts: [{ n: 1, spell: 23834, turn: 6, onTarget: false, by: 0 }] }).sooner).toEqual([{ n: 1, turn: 4 }]);
   });
+  it("keeps the marks of the Iop from one turn to the next", () => {
+    const t = start(8);
+    const r = next(go(t, "Épée du Jugement", by(1)), t);
+    expect(unitOf(duelOf(r), 0)!.shield).toBe(200);
+    const again = next(go(next(roundOn(r), r), "Épée du Jugement", by(1)), r);
+    expect(unitOf(duelOf(again), 0)!.shield).toBe(400);
+    const hit = go(next(go(start(8), "Massacre", by(1)), start(8)), "Pugilat", by(1));
+    expect(hit.after.active).toContainEqual(expect.objectContaining({ who: heroId(1), stat: "massacre" }));
+  });
+  it("plays the spells of the Féca that no line tells", () => {
+    const t = start(1, by(2));
+    const lit = next(go(t, "Refuge", A), t);
+    const r = go(lit, "Mise en Garde", A);
+    expect(r.struck.reduce((n, x) => n + x.n, 0)).toBeGreaterThan(80);
+    const aegis = go(t, "Égide", by(1, 1));
+    expect([aegis.after.allies.length, aegis.after.grounds.length]).toEqual([1, 1]);
+    // The Lantern is a friend: Renfort lands beside it, Excursion swaps with it.
+    const lamp = next(go(t, "Vallée", by(0, 4)), t);
+    expect(key(go(lamp, "Renfort", by(0, 4)).self)).toBe(key(by(0, 3)));
+    expect(key(go(lamp, "Excursion", by(0, 4)).self)).toBe(key(by(0, 4)));
+    expect(go(t, "Barrière", by(2)).after.active).toContainEqual(expect.objectContaining({ who: heroId(1), stat: "barrier" }));
+  });
   it("lets a poison work on the dummy", () => {
     const t = start(4);
     const s = t.spells.find((x) => x.extras.some((e) => e.kind.startsWith("d.") && e.when === "start" && e.to & 16) && refusalIn(duelOf(t), 0, x, by(1)) === null);

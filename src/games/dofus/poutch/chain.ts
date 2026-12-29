@@ -2,6 +2,7 @@ import type { Buff } from "../spell-damage";
 import { bonusOf, boosted, total, type Active } from "./bonus";
 import { pushHit, spellHit, type Attacker, type Target } from "./damage";
 import { dist, inZone, key, reach, same, TRAINING, walk, type Cell } from "./grid";
+import { climbs } from "./iop";
 import { covers, play, type Moved, type Places } from "./moves";
 import { forSelf, gets, headsIn, isUsable, limitOf, type Cast, type SimSpell } from "./spells";
 
@@ -31,6 +32,8 @@ export function stack<A extends Active>(active: A[], gave: A[], s: Pick<SimSpell
     if (s.maxStack !== null && twins.length >= s.maxStack) next.splice(next.indexOf(twins[0]), 1);
     next.push(b);
   }
+  // Cast again, all its steps start over.
+  if (climbs(s.id)) return next.map((a) => { const b = a.spell === s.id && gave.find((g) => g.who === a.who && g.n === a.n); return b ? { ...a, turns: b.turns } : a; });
   return next;
 }
 

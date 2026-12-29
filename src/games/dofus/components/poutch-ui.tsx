@@ -26,7 +26,9 @@ import { homeHits } from "../poutch/duel-lance";
 import { deedsOf, LANCE, onLanceOnly } from "../poutch/lance";
 import { bestIn, castOn, DUMMY, duelOf, roundOn, type After as Left, type Struck, type Training } from "../poutch/training";
 import { LanceNotes, LanceState } from "./lance-ui";
-import { creatureSpellsOf, duelFamiliesOf, forSelf, isUsable, limitOf, spellsOf, weaponOf, type Cast, type Family, waitOf, type SimSpell, headsIn } from "../poutch/spells";
+import { SINGULAR } from "../poutch/feca";
+import { rushed } from "../poutch/duel-marks";
+import { creatureSpellsOf, duelFamiliesOf, forSelf, isUsable, limitOf, partly, spellsOf, weaponOf, type Cast, type Family, waitOf, type SimSpell, headsIn } from "../poutch/spells";
 import { range as span, STATE_KINDS, type Hit, type TrapKind, type Zone } from "../spell-damage";
 import { newId, readTrial, TRIAL } from "./my-data";
 import { PASTED, pastedBuild } from "../pasted";
@@ -56,7 +58,7 @@ type Tool = "play" | "dummy" | "wall";
 type Trail = Pick<Places, "meBefore" | "dummyBefore" | "carried">;
 const NO_TRAIL: Trail = { meBefore: null, dummyBefore: null, carried: false };
 /** A spell cast. `bonus` = the bonuses active at that moment, to play the same hit again with another build. */
-type Shot = Cast & { kind: "cast"; n: number; name: string; img: string; ap: number; range: Range3 | null; crit: Range3 | null; color: string | null; el: Element | null; /** Base damage the spell gained from who stood in its zone, and the share of its MP the caster had left. */ heads: number; share: number; melee: boolean; bonus: Active[]; gave: Active[]; from: Cell; aim: Cell; to: Cell; /** Pushback damage, and the cells the push had left. */ push: number; crash: number; moved: Moves; /** It laid a trap. */ laid?: true; /** Who cast it: 0 for the player, else a summon, as it was then. */ by: number; ally?: Pick<Ally, "creature" | "bonus">; /** What it put on the board. */ born?: { name: string; count: number }; /** Shields, heals, AP taken: what it did beside, in words. */ told?: string[]; /** The training as it was, to play the same cast with another build. */ was?: Training; /** The turn it counts from now, when it comes back sooner. */ since?: number };
+type Shot = Cast & { kind: "cast"; n: number; /** It left a glyph on the ground. */ glyph?: true; name: string; img: string; ap: number; range: Range3 | null; crit: Range3 | null; color: string | null; el: Element | null; /** Base damage the spell gained from who stood in its zone, and the share of its MP the caster had left. */ heads: number; share: number; melee: boolean; bonus: Active[]; gave: Active[]; from: Cell; aim: Cell; to: Cell; /** Pushback damage, and the cells the push had left. */ push: number; crash: number; moved: Moves; /** It laid a trap. */ laid?: true; /** Who cast it: 0 for the player, else a summon, as it was then. */ by: number; ally?: Pick<Ally, "creature" | "bonus">; /** What it put on the board. */ born?: { name: string; count: number }; /** Shields, heals, AP taken: what it did beside, in words. */ told?: string[]; /** The training as it was, to play the same cast with another build. */ was?: Training; /** The turn it counts from now, when it comes back sooner. */ since?: number };
 /** What a cast moved: cells covered by each, or the two swapped, the dummy carried or thrown. */
 type Moves = { swapped: boolean; dummy: number; me: number; held: "carried" | "thrown" | null };
 /** A trap that went off. `before`: what the dummy was like then, to play the same hit again with another build. */
@@ -225,7 +227,7 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
   const duel = duelOf(training);
   const unit = unitOf(duel, who)!;
   const busy = active.some((a) => a.who === DUMMY) || grounds.length > 0 || later.length > 0;
-  const deep = (s: SimSpell) => !s.trap && !trail.carried && usable(s) && (busy || !!s.lance || s.extras.length > 0 || s.glyphs.length > 0 || !isUsable(s));
+  const deep = (s: SimSpell) => !s.trap && !trail.carried && usable(s) && (busy || !!s.lance || SINGULAR.has(s.id) || s.extras.length > 0 || s.glyphs.length > 0 || !isUsable(s));
   const can = (s: SimSpell) => isUsable(s) || deep(s);
   const selfOnly = (s: SimSpell) => (deep(s) ? homeOnly(heldIn(duel, unit, s)) : forSelf(s));
   const maxOf = (s: SimSpell) => (deep(s) ? maxRange(duel, unit, s) : Math.max(s.range.min, s.range.max + (s.rangeBoost ? po : 0) + total(bonus, "reach", s.id)));
@@ -385,7 +387,7 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
     const newcomer = after.allies.find((a) => event.born.includes(a.n) && a.creature.id !== LANCE);
     const told = toldOf(event.notes, after);
     const n = log.length + 1;
-    const line: Shot = { kind: "cast", n, name: s.name[en], img: s.img, spell: s.id, turn, onTarget: same(aim, dummy), ap: costOf(s), melee, range, crit, color: event.el && EL_COLOR[event.el], el: event.el, heads: 0, share, bonus: active, gave, push, crash, moved, from: self, aim, to: dummy, by: who, ...(ally ? { ally: { creature: ally.creature, bonus: ally.bonus } } : {}), ...(newcomer ? { born: { name: nameOfAlly(newcomer), count: event.born.length } } : {}), told, was: training };
+    const line: Shot = { kind: "cast", n, name: s.name[en], img: s.img, spell: s.id, turn, onTarget: same(aim, dummy), ap: costOf(s), melee, range, crit, color: event.el && EL_COLOR[event.el], el: event.el, heads: 0, share, bonus: active, gave, push, crash, moved, from: self, aim, to: dummy, by: who, ...(ally ? { ally: { creature: ally.creature, bonus: ally.bonus } } : {}), ...(newcomer ? { born: { name: nameOfAlly(newcomer), count: event.born.length } } : {}), told, was: training, ...(event.laid ? { glyph: true as const } : {}) };
     become(after, [...effects(struck, n, turn, true), line, ...log]);
     const all = add([{ range, push }, ...struck.map((x) => ({ range: flat(x.n), push: 0 }))]);
     const hurt = all.max > 0;
@@ -444,7 +446,7 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
     const chain = chainOf(end);
     // Steps in a row make one line.
     const last = log[0];
-    settle(end, chain, last?.kind === "walk" && last.turn === turn && last.by === who ? [{ ...last, mp: last.mp + n }, ...log.slice(1)] : [{ kind: "walk", n: log.length + 1, turn, mp: n, by: who, name: ally ? nameOfAlly(ally) : "" }, ...log], active, shifted(allies, end).map((a) => (a.n === who ? { ...a, spent: { ...a.spent, mp: a.spent.mp + n } } : a)));
+    settle(end, chain, last?.kind === "walk" && last.turn === turn && last.by === who ? [{ ...last, mp: last.mp + n }, ...log.slice(1)] : [{ kind: "walk", n: log.length + 1, turn, mp: n, by: who, name: ally ? nameOfAlly(ally) : "" }, ...log], rushed(active, who, n), shifted(allies, end).map((a) => (a.n === who ? { ...a, spent: { ...a.spent, mp: a.spent.mp + n } } : a)));
     sound("step");
     showChain(end, chain);
     if (!ally) setSpent({ ...spent, mp: spent.mp + n });
@@ -727,7 +729,7 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
                           <span className="min-w-0 flex-1 pt-[3px] leading-tight">
                             <span className="block font-medium wrap-anywhere">{l.name}</span>
                             <span className="block text-xs text-muted-foreground">
-                              {[l.ally && nameOfAlly({ creature: l.ally.creature, spell: l.spell }), `${l.ap} ${t("stat.ap")}`, l.born && t("poutchBorn", { name: l.born.name, n: l.born.count }), l.laid ? t("poutchTrapLaid") : l.range ? (same(l.aim, l.to) ? null : t("poutchByZone")) : l.born || l.gave.length || l.told?.length || l.push || l.moved.swapped || l.moved.dummy || l.moved.me || l.moved.held ? null : t("poutchNoTarget"), l.moved.swapped && t("poutchSwapped"), l.moved.held && t(`poutchHeld_${l.moved.held}`), l.moved.dummy > 0 && t("poutchShifted", { n: l.moved.dummy }), l.moved.me > 0 && t(l.by ? "poutchItShifted" : "poutchMeShifted", { n: l.moved.me }), l.push > 0 && t("poutchCrash", { n: l.push }), ...(l.told ?? []), ...tidy(l.gave).filter((g, k, all) => k === all.findIndex((o) => o.n === g.n)).map((g) => `${g.who === DUMMY ? `${t("poutchOnDummy")}${t("koliColon")}` : ""}${buffText(g)} (${whenText(g)})`)].filter(Boolean).join(", ")}
+                              {[l.ally && nameOfAlly({ creature: l.ally.creature, spell: l.spell }), `${l.ap} ${t("stat.ap")}`, l.born && t("poutchBorn", { name: l.born.name, n: l.born.count }), l.laid ? t("poutchTrapLaid") : l.glyph ? t("poutchGlyphLaid") : l.range ? (same(l.aim, l.to) ? null : t("poutchByZone")) : l.born || l.gave.length || l.told?.length || l.push || l.moved.swapped || l.moved.dummy || l.moved.me || l.moved.held ? null : t("poutchNoTarget"), l.moved.swapped && t("poutchSwapped"), l.moved.held && t(`poutchHeld_${l.moved.held}`), l.moved.dummy > 0 && t("poutchShifted", { n: l.moved.dummy }), l.moved.me > 0 && t(l.by ? "poutchItShifted" : "poutchMeShifted", { n: l.moved.me }), l.push > 0 && t("poutchCrash", { n: l.push }), ...(l.told ?? []), ...tidy(l.gave).filter((g, k, all) => k === all.findIndex((o) => o.n === g.n)).map((g) => `${g.who === DUMMY ? `${t("poutchOnDummy")}${t("koliColon")}` : ""}${buffText(g)} (${whenText(g)})`)].filter(Boolean).join(", ")}
                             </span>
                           </span>
                           {!l.range && l.push > 0 && <b className="flex shrink-0 items-center gap-1.5 text-[15px] tabular-nums"><StatIcon k="pushDmg" />{l.push}</b>}
@@ -1072,7 +1074,7 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
               {spell.aura && <p className="text-xs text-muted-foreground">{t("poutchAura")}</p>}
               {spell.status === "partial" && !deep(spell) && <p className="text-xs text-muted-foreground">{t("poutchPartial")}</p>}
               {spell.status === "random" && <p className="text-xs text-muted-foreground">{t("poutchRandom")}</p>}
-              {spell.unsureBuffs && <p className="text-xs text-muted-foreground">{t("poutchUnsure")}</p>}
+              {spell.unsureBuffs && partly(spell) && <p className="text-xs text-muted-foreground">{t("poutchUnsure")}</p>}
               {spell.hits.some((h) => !zoneKnown(h.shape)) && <p className="text-xs text-muted-foreground">{t("poutchZoneUnknown")}</p>}
               {!!spell.weapon?.others.length && (
                 <div className="space-y-1 text-xs text-muted-foreground"><p>{t("poutchWeaponOthers")}</p><EffectList inline meta={cat.meta} effects={spell.weapon.others} lang={lang} /></div>
