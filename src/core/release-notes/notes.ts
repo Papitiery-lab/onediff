@@ -26,6 +26,7 @@ export const NOTES: ReleaseNote[] = [
       {
         title: b("Dofus", "Dofus"),
         items: [
+          b("Au Kolizéum d'entraînement, l'ordinateur joue mieux et plus vite quand il y a des invocations : il utilise ses PA jusqu'au bout, frappe aussi les invocations à côté de lui et sait faire exploser la Sacrifiée.", "In Kolizeum training, the computer plays better and faster with summons around: it uses all its AP, strikes the summons next to it and can blow up the Sacrificial Doll."),
           b("Tous les sorts du Féca se jouent en entier, au Poutch et au Kolizéum : glyphes posés sous n'importe qui, armures élémentaires, Étoile du Berger, Lanterne, Égide, Barrière, Renfort, Excursion, Mise en Garde.", "Every Feca spell is played in full, at the dummy and in the Kolizeum: glyphs laid under anyone, elemental armours, Star of the Shepherd, Lantern, Aegis, Barrier and more."),
           b("Tous les sorts du Iop aussi : Friction, Massacre, Sentence, Tempête de Puissance, Épée du Jugement, Agitation et Fureur gardent la mémoire de tes lancers.", "Every Iop spell too: Friction, Massacre, Sentence and the others now remember what you cast before."),
           b("« Mes sorts » et tes objets s'ouvrent dans un panneau, au Poutch : ton choix compte tout de suite et reste dans ton build, avec un bouton Annuler.", "“My spells” and your items open in a panel at the dummy: your choice counts at once and stays in your build, with an Undo button."),

@@ -12,7 +12,7 @@ import { worthOf, type Creature } from "./summons";
  * glyphs, and where it stands. It does not know the traps of the other side. A good opponent, not a perfect one.
  */
 export type Act = { who: number; walk: Cell } | { who: number; spell: number; aim: Cell };
-type Weapon = { avg: number; ap: number; far: number; per: number };
+type Weapon = { once: boolean; avg: number; ap: number; far: number; per: number };
 /** `spent`: the AP used so far. */
 type Node = { d: Duel; acts: Act[]; score: number; spent: number };
 
@@ -23,8 +23,8 @@ const STARTS = 14;
 
 /** The attacks of someone, the best use of an AP first. */
 function weaponsOf(spells: SimSpell[], atk: Attacker, far: (s: SimSpell) => number): Weapon[] {
-  return spells.filter((s) => usable(s) && s.hits.length).map((s) => ({
-    avg: spellHit(s.hits, s.status === "random", atk, NONE)?.avg ?? 0, ap: Math.max(1, s.ap), far: far(s), per: Math.min(s.perTurn ?? 9, s.perTarget ?? 9, s.cooldown > 0 ? 1 : 9),
+  return spells.filter((s) => usable(s) && s.hits.length).map((s) => ({ once: s.dies,
+    avg: spellHit(s.hits, s.status === "random", atk, NONE)?.avg ?? 0, ap: Math.max(1, s.ap), far: far(s), per: s.dies ? 1 : Math.min(s.perTurn ?? 9, s.perTarget ?? 9, s.cooldown > 0 ? 1 : 9),
   })).sort((a, b) => b.avg / b.ap - a.avg / a.ap);
 }
 /** Damage of a whole turn from this far, walk included. */
@@ -92,7 +92,7 @@ function judge(seat: Seat, start: Duel) {
   const plains = new Map(friendsOf(start, side).filter((u) => u.hero).map((u) => { const h = start.players[u.seat].hero; return [u.seat, burst(weaponsOf(h.spells, h.sheet.atk, () => FAR), h.sheet.ap, 0, 0)] as const; }));
   const plain = plains.get(seat) ?? 0;
   /** What a creature brings: a turn and a half of its hits, and the blows it takes instead of its summoner. */
-  const worths = new Map<string, { hit: number; reach: number }>();
+  const worths = new Map<string, { hit: number; reach: number; /** Its attack is its end. */ once: boolean }>();
   const creature = (u: Unit) => {
     const c = u.mate!.creature as Creature;
     const id = `${u.seat}.${c.id}.${c.rank}`;
@@ -101,7 +101,7 @@ function judge(seat: Seat, start: Duel) {
       const s = start.players[u.seat].hero.sheet;
       const own = worthOf(c, { atk: s.atk, life: s.life, mp: s.mp, crit: s.crit, range: s.range });
       const l = weaponsOf(u.spells, own.atk, (x) => x.range.max + (x.rangeBoost ? own.range : 0));
-      worths.set(id, (w = { hit: burst(l, own.ap, 0, 0), reach: Math.max(0, ...l.map((x) => x.far)) + own.mp }));
+      worths.set(id, (w = { hit: burst(l, own.ap, 0, 0), reach: Math.max(0, ...l.map((x) => x.far)) + own.mp, once: l.length > 0 && l.every((x) => x.once) }));
     }
     return w;
   };
@@ -159,7 +159,7 @@ function judge(seat: Seat, start: Duel) {
       }
       const w = creature(u);
       const near = unitsOf(d).some((x) => x.hero && x.side !== u.side && dist(u.at, x.at) <= w.reach + 2);
-      v += sign * (w.hit * (near ? 1.2 : 0.7) + (w.hit ? Math.min(u.hp, 800) * 0.12 : 0));
+      v += sign * (w.hit * (near ? 1.2 : 0.7) + (w.hit ? Math.min(u.hp, 800) * 0.12 : 0) + u.hp * 0.04) * (w.once ? 0.25 : 1);
     }
     for (const u of friendsOf(d, side)) {
       if (!u.hero) continue;
@@ -169,10 +169,14 @@ function judge(seat: Seat, start: Duel) {
       if (u.seat !== seat) v += Math.min(u.shield, 1500) * 0.3;
     }
     for (const a of d.active) if (a.stat === "taken" && a.turns !== 1 && across.some((u) => u.id === a.who)) v += (plain * a.value * 0.4) / 100;
-    // A Sentence and a Massacre are worth the enemies who stand around.
+    // A Massacre is worth the enemies who stand around; a Sentence what it will do to them, less what they avoid by walking away first.
     for (const a of d.active) if (a.stat === "sentence" || a.stat === "massacre") {
       const x = unitOf(d, a.who);
-      if (x) v += plain * (a.stat === "sentence" ? 0.12 : 0.1) * foesOf(d, side).filter((u) => u.id !== x.id && dist(u.at, x.at) <= 2).length;
+      const near = x ? foesOf(d, side).filter((u) => u.id !== x.id && dist(u.at, x.at) <= 2) : [];
+      if (a.stat === "massacre") { v += plain * 0.1 * near.length; continue; }
+      const by = near.length ? unitOf(d, heroId(a.seat)) : undefined;
+      const line = by?.spells.find((s) => s.id === a.spell)?.extras.find((e) => e.kind === "sentence");
+      if (by && line) for (const u of near) v += hit((line.min + line.max) / 2, "fire", by.atk, u.res) * (u.hero ? 0.4 : 0.08);
     }
     for (const them of across) {
       v += (Math.max(0, them.full.ap - them.ap) * 0.3 + Math.max(0, them.full.mp - them.mp) * 0.12) * theirAp(them);
@@ -238,15 +242,25 @@ function aimsOf(d: Duel, u: Unit, s: SimSpell, j: Judge): Cell[] {
 /** The best turn found for one fighter before `stop`. */
 function search(start: Duel, id: number, j: Judge, stop: number, skill = 1): Node {
   const first = unitOf(start, id)!;
-  const pool = first.spells.filter((s) => usable(s) && s.level <= (first.atk.level ?? 200) && (s.hits.length || s.buffs.length || s.gifts.length || s.moves.length || s.summon || s.extras.length || s.glyphs.length || s.trap) && !s.dies);
-  const late = () => performance.now() > stop;
+  const pool = first.spells.filter((s) => usable(s) && s.level <= (first.atk.level ?? 200) && (s.hits.length || s.buffs.length || s.gifts.length || s.moves.length || s.summon || s.extras.length || s.glyphs.length || s.trap));
+  /** Each depth has its share of the time: a crowded board must not use it all on the first cast. */
+  const begun = performance.now();
+  let pause = stop;
+  const late = () => performance.now() > pause;
+  // The strongest attacks first, one spell of another kind between them: when time runs out, what matters was tried.
+  const power = (s: SimSpell) => (s.hits.length ? (spellHit(s.hits, s.status === "random", first.atk, NONE)?.avg ?? 0) / Math.max(1, s.ap) : 0);
+  const strong = pool.filter((s) => s.hits.length).sort((a, b) => power(b) - power(a));
+  const others = pool.filter((s) => !s.hits.length).sort((a, b) => Number(!!b.summon) - Number(!!a.summon));
+  const ranked = Array.from({ length: Math.max(strong.length, others.length * 2) }, (_, i) => [strong[i], i % 2 ? others[(i - 1) / 2] : undefined]).flat().filter((s) => !!s);
+  /** What each spell brought at best for one AP: to complete a turn when time is over. */
+  const gains = new Map<SimSpell, number>();
   // Going easy: part of the AP stays unused.
   const allowed = skill < 1 ? Math.max(4, Math.round(first.ap * skill)) : Infinity;
   const casts = (n: Node): Node[] => {
     const u = unitOf(n.d, id);
     if (!u || n.d.over !== null) return [];
     const out: Node[] = [];
-    for (const s of pool) {
+    for (const s of ranked) {
       if (late()) break;
       if (n.spent + costIn(n.d, u, s) > allowed || limitIn(n.d, u, s)) continue;
       for (const aim of aimsOf(n.d, u, s, j)) {
@@ -254,7 +268,10 @@ function search(start: Duel, id: number, j: Judge, stop: number, skill = 1): Nod
         const { duel, event } = castIn(n.d, id, s, aim, null);
         // Nothing hit, nothing gained, nobody moved: a waste.
         if (!event.hurt.length && !event.gave.length && !event.born.length && !event.moved && !event.healed && !event.notes.length && !event.laid) continue;
-        out.push({ d: duel, acts: [...n.acts, { who: id, spell: s.id, aim }], score: j.value(duel), spent: n.spent + event.ap });
+        const score = j.value(duel);
+        const gain = (score - n.score) / Math.max(1, event.ap);
+        if (gain > (gains.get(s) ?? 0)) gains.set(s, gain);
+        out.push({ d: duel, acts: [...n.acts, { who: id, spell: s.id, aim }], score, spent: n.spent + event.ap });
       }
     }
     return out;
@@ -281,7 +298,8 @@ function search(start: Duel, id: number, j: Judge, stop: number, skill = 1): Nod
   }
   const seen = new Set<string>();
   const done: Node[] = [...beam];
-  for (let depth = 0; depth < 12 && beam.length && !late(); depth++) {
+  for (let depth = 0; depth < 12 && beam.length && performance.now() < stop; depth++) {
+    pause = begun + (stop - begun) * (1 - 0.6 ** (depth + 1));
     const next: (Node & { hope: number })[] = [];
     for (const n of beam) for (const c of casts(n)) {
       // The same casts in another order often give the same fight.
@@ -295,6 +313,30 @@ function search(start: Duel, id: number, j: Judge, stop: number, skill = 1): Nod
     done.push(...next.sort((a, b) => b.score - a.score).slice(0, 6));
   }
   done.sort((a, b) => b.score - a.score);
+  // Time was short: the best turns found are completed with the spells that brought the most, whatever the clock says. A few casts, no more.
+  if (performance.now() > stop) {
+    const best = [...new Set([...[...gains].sort((a, b) => b[1] - a[1]).map(([s]) => s), ...ranked])].slice(0, 8);
+    for (const n of done.slice(0, 2)) {
+      let now = n;
+      for (let more = true, casts = 0; more && casts < 6 && now.d.over === null; casts++) {
+        more = false;
+        for (const s of best) {
+          const u = unitOf(now.d, id);
+          if (!u || now.spent + costIn(now.d, u, s) > allowed || limitIn(now.d, u, s)) continue;
+          const aim = aimsOf(now.d, u, s, j).find((c) => refusalIn(now.d, id, s, c) === null);
+          if (!aim) continue;
+          const { duel, event } = castIn(now.d, id, s, aim, null);
+          const score = j.value(duel);
+          if (score <= now.score) continue;
+          now = { d: duel, acts: [...now.acts, { who: id, spell: s.id, aim }], score, spent: now.spent + event.ap };
+          more = true;
+          break;
+        }
+      }
+      if (now !== n) done.push(now);
+    }
+    done.sort((a, b) => b.score - a.score);
+  }
   top = done[0];
   // The MP left: to a better place, once everything is cast.
   for (const n of done.slice(0, 5)) {
