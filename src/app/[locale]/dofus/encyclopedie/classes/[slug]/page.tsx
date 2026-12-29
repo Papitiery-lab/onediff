@@ -4,8 +4,10 @@ import { Link } from "@/i18n/navigation";
 import { CATALOG } from "@/games/dofus/catalog";
 import { className } from "@/games/dofus/catalog-lite";
 import { DofusSources } from "@/games/dofus/components/sources";
+import { FoldRow } from "@/components/common/fold-row";
 import { SectionTitle } from "@/components/common/section-title";
-import { NewData } from "@/games/dofus/components/new-data";
+import { damageOf, range } from "@/games/dofus/spell-damage";
+import spellsData from "@/games/dofus/data/spells.json";
 import { dofusSeo } from "@/games/dofus/seo";
 import { TIP_KINDS, adviceAgainst, adviceFor, sourceUrl, type Tip } from "@/games/dofus/advice";
 import { ClassTips, type ShownTip } from "@/games/dofus/components/class-tips";
@@ -29,6 +31,8 @@ export default async function ClassPage({ params }: PageProps<"/[locale]/dofus/e
   if (!c) notFound();
   const [t, lang] = await Promise.all([getTranslations("Dofus"), getLocale()]);
   const i = lang === "en" ? 1 : 0;
+  const spells = (spellsData as unknown as { i: number; c: number; v?: number; g?: 1; n: string; e: string; d: [string, string]; img: string; ap: number; r: [number, number]; cr: number; lvl: number; pt: number; cd: number; line: boolean }[]).filter((x) => x.c === c.i);
+  const baseName = new Map(spells.map((x) => [x.i, i ? x.e : x.n]));
   const own = adviceFor(slug);
   const against = adviceAgainst(slug);
   const creator = [...own, ...against][0]?.source.creator ?? "";
@@ -88,11 +92,80 @@ export default async function ClassPage({ params }: PageProps<"/[locale]/dofus/e
           </Link>
         </section>
       )}
-      <NewData what="spells" />
+      {spells.length > 0 && (
+        <section className="space-y-3">
+          <SectionTitle>{t("spells")}</SectionTitle>
+          <ul className="grid gap-1.5 sm:grid-cols-2 md:gap-2">
+            {spells.map((sp) => (
+              <li key={sp.i} className="min-w-0 rounded-xl border border-border bg-card px-3 py-1 md:p-3">
+                <FoldRow
+                  bodyClassName={`space-y-1 pb-2 md:pb-0 md:pl-15 ${sp.v != null || sp.g ? "md:-mt-1" : "md:-mt-6"}`}
+                  head={
+                    <>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={sp.img} alt="" width={48} height={48} loading="lazy" className="size-9 shrink-0 rounded-lg bg-muted object-contain md:size-12" />
+                      <span className="min-w-0 space-y-1">
+                        <span className="block leading-tight font-semibold">{i ? sp.e : sp.n}</span>
+                        <span className="block text-xs text-muted-foreground md:hidden">{sp.r[1] > 0 ? t("spellStats", { ap: sp.ap, min: sp.r[0], max: sp.r[1] }) : t("spellSelf", { ap: sp.ap })}</span>
+                        {sp.v != null && <span className="block text-xs font-medium text-brand max-md:hidden">{t("spellVariant", { name: baseName.get(sp.v) ?? "" })}</span>}
+                        {sp.g && <span className="block text-xs font-medium text-brand max-md:hidden">{t("spellLineage")}</span>}
+                      </span>
+                    </>
+                  }
+                >
+                  {sp.v != null && <p className="text-xs font-medium text-brand md:hidden">{t("spellVariant", { name: baseName.get(sp.v) ?? "" })}</p>}
+                  {sp.g && <p className="text-xs font-medium text-brand md:hidden">{t("spellLineage")}</p>}
+                  <p className="text-xs text-muted-foreground">
+                    {sp.r[1] > 0 ? t("spellStats", { ap: sp.ap, min: sp.r[0], max: sp.r[1] }) : t("spellSelf", { ap: sp.ap })}
+                    {sp.cr > 0 ? ` · ${t("spellCrit", { n: sp.cr })}` : ""}
+                    {sp.pt > 0 ? ` · ${t("spellPerTurn", { n: sp.pt })}` : ""}
+                    {sp.cd > 0 ? ` · ${t("spellCooldown", { n: sp.cd })}` : ""}
+                    {sp.line ? ` · ${t("spellLine")}` : ""}
+                    {` · ${t("lvl", { n: sp.lvl })}`}
+                  </p>
+                  {sp.d[i] && <p className="text-sm text-muted-foreground">{sp.d[i]}</p>}
+                  <SpellDamageBlock sp={sp.i} t={t} />
+                </FoldRow>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       <Link href={`/dofus/la-forge?classe=${c.s}`} className="btn-press inline-flex h-11 items-center bg-brand px-5 font-bold text-on-brand">
         {t("buildThisClass")}
       </Link>
       <DofusSources />
     </div>
+  );
+}
+
+type TFn = Awaited<ReturnType<typeof getTranslations>>;
+
+/** Base damage per rank (before characteristics), folded under each spell. Spells we cannot read say so instead of showing a doubtful number. */
+function SpellDamageBlock({ sp, t }: { sp: number; t: TFn }) {
+  const d = damageOf(sp);
+  if (!d || d.status === "none") return null;
+  if (d.status === "undecoded") return <p className="text-xs text-muted-foreground">{t("dmgUndecoded")}</p>;
+  const rows = d.ranks.filter((r) => r.hits.length > 0);
+  return (
+    <details className="text-xs">
+      <summary className="cursor-pointer font-medium text-brand">{t("dmgByRank")}</summary>
+      <table className="mt-1 w-full text-left tabular-nums">
+        <thead className="text-muted-foreground">
+          <tr><th className="pr-2 font-normal">{t("dmgRank")}</th><th className="pr-2 font-normal">{t("dmgBase")}</th><th className="font-normal">{t("dmgCrit")}</th></tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr key={r.rank}>
+              <td className="pr-2">{r.rank}</td>
+              <td className="pr-2">{r.hits.map((h) => `${t(`dmgEl_${h.el}`)} ${range(h)}${h.kind === "steal" ? ` (${t("dmgSteal")})` : ""}`).join(d.status === "random" ? ` ${t("dmgOr")} ` : " + ")}</td>
+              <td>{r.crit.length ? r.crit.map((h) => range(h)).join(d.status === "random" ? ` ${t("dmgOr")} ` : " + ") : "–"}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      {d.status === "random" && <p className="mt-1 text-muted-foreground">{t("dmgRandom")}</p>}
+      {d.status === "partial" && <p className="mt-1 text-muted-foreground">{t("dmgPartial")}</p>}
+    </details>
   );
 }

@@ -3,7 +3,7 @@
 // Then node scripts/dofus-cape-tints.mjs for the colours of the new capes.
 // Both are unofficial extractions of Ankama's game data: see the project note "dofus-pvp-etude" before opening the pages to the public.
 import { writeFileSync, mkdirSync } from "node:fs";
-import { rowsOf, table } from "./dofus-raw-source.mjs";
+import { rowsOf, table } from "./dofus-raw.mjs";
 import { weaponRules } from "./dofus-weapon-rules.mjs";
 import { osaExtras, fecaExtras, fecaMoves, iopExtras, sacExtras, sacGlyphs, lanced, lanceExtras, lanceMore, lanceMoves, lanceOf, barredBy, firmOf, extras, glyphs, atOnce, decode, dependsOn, dies, gifts, moves, perHead, READ, FRESH, ONE_LINE, oneLine, settle, stays, summons, sureBuffs, trap, verdict, DMG, SCALING, LAUNCH } from "./dofus-spell-decode.mjs";
 

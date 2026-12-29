@@ -131,10 +131,12 @@ export function MyBuilds() {
                     <Link href={`/dofus/la-forge?b=${b.id}`} className="btn-press inline-flex h-9 max-sm:h-11 items-center bg-brand px-3 text-sm font-bold text-on-brand">
                       {t("open")}
                     </Link>
+                    <Link href={`/dofus/poutch?b=${b.id}`} className="inline-flex h-9 max-sm:h-11 items-center rounded-lg border border-border px-3 text-sm hover:bg-muted">{t("poutchTest")}</Link>
                     <button type="button" onClick={() => setMore(more === b.id ? null : b.id)} aria-expanded={more === b.id} aria-label={t("moreActions")} title={t("moreActions")} className="ml-auto grid size-11 place-items-center rounded-lg border border-border hover:bg-muted aria-expanded:border-info sm:hidden"><Ellipsis className="size-5" aria-hidden /></button>
                     {/* On a phone, what is not needed every day waits behind the three dots. */}
                     <div className={cn("contents", more !== b.id && "max-sm:hidden")}>
                     <Link href={`/dofus/comparer?a=${b.id}`} className="inline-flex h-9 max-sm:h-11 items-center rounded-lg border border-border px-3 text-sm hover:bg-muted">{t("cmpDo")}</Link>
+                    <Link href={`/dofus/atelier?b=${b.id}`} className="inline-flex h-9 max-sm:h-11 items-center rounded-lg border border-border px-3 text-sm hover:bg-muted">{t("craftDo")}</Link>
                     <CopyButton text={`${typeof window === "undefined" ? "" : origin()}/dofus/la-forge?partage=${encodeBuild(b)}`} label={t("share")} done={t("shareDone")} className="h-9 px-3 text-sm max-sm:h-11" />
                     <button type="button" onClick={() => copy(b)} className="h-9 max-sm:h-11 rounded-lg border border-border px-3 text-sm hover:bg-muted">
                       {t("duplicate")}

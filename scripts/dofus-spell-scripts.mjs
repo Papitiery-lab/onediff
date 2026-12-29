@@ -1,7 +1,7 @@
 // Builds src/games/dofus/data/spell-scripts.json: the real effect lines of the spells that the simulator runs one by one (what only draws the tooltip is left out).
 // Run after dofus-snapshot.mjs: DOFUS_RAW=/folder/of/the/raw/files node scripts/dofus-spell-scripts.mjs
 import { readFileSync, writeFileSync } from "node:fs";
-import { rowsOf } from "./dofus-raw-source.mjs";
+import { rowsOf } from "./dofus-raw.mjs";
 
 const DATA = new URL("../src/games/dofus/data/", import.meta.url);
 const read = (f) => JSON.parse(readFileSync(new URL(f, DATA), "utf8"));
