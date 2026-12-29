@@ -1,0 +1,371 @@
+[
+  {
+    "lot": "lot-029",
+    "video": "_UvkN3XYFFs",
+    "titre": "Zobal terre : le kit qui retire des PM",
+    "classe": "Zobal",
+    "probleme": "vague",
+    "detail": "Aucune pièce nommée : seulement des sorts.",
+    "correction_proposee": "Changer le type (conseil de sorts, pas build) ou nommer un équipement."
+  },
+  {
+    "lot": "lot-029",
+    "video": "_UvkN3XYFFs",
+    "titre": "Zobal eau : le kit de sorts do pou",
+    "classe": "Zobal",
+    "probleme": "vague",
+    "detail": "Aucune pièce nommée : seulement des sorts.",
+    "correction_proposee": "Changer le type (conseil de sorts, pas build) ou nommer un équipement."
+  },
+  {
+    "lot": "lot-029",
+    "video": "fNug_6QuuXQ",
+    "titre": "Zobal (1v1) : l’équipement do pou d’INFI",
+    "classe": "Zobal",
+    "probleme": "doublon",
+    "detail": "Même build (classe, mode, créateur, vidéo) que la fiche zobal-infi-2 de builds-pros/i-1.json. Mêmes pièces.",
+    "correction_proposee": "N’afficher qu’une version : garder la fiche zobal-infi-2, plus détaillée, et relier l’entrée du lot à cette fiche."
+  },
+  {
+    "lot": "lot-029",
+    "video": "trtHvmsLJ9A",
+    "titre": "Zobal niveau 113 (1v1) : l’équipement eau do pou",
+    "classe": "Zobal",
+    "probleme": "objet",
+    "detail": "« Almanax » n’est pas un Dofus : aucun objet de ce nom sur dofusdude. La fiche i-1.json (zobal-eylips-1) lit le même passage comme « Dolmanax » (niveau 100, 70 dans les quatre caractéristiques).",
+    "correction_proposee": "Remplacer « Almanax » par « Dolmanax ». La pièce « écu » non reconnue est lue « Écumouth » dans i-1.json (familier : 120 chance, 80 dommages de poussée) : à ajouter en signalant que le nom est déduit."
+  },
+  {
+    "lot": "lot-029",
+    "video": "trtHvmsLJ9A",
+    "titre": "Zobal niveau 113 (1v1) : l’équipement eau do pou",
+    "classe": "Zobal",
+    "probleme": "doublon",
+    "detail": "Même build (classe, mode, créateur, vidéo) que la fiche zobal-eylips-1 de builds-pros/i-1.json. La fiche nomme en plus l’Écumouth et le Dolmanax.",
+    "correction_proposee": "N’afficher qu’une version : garder la fiche zobal-eylips-1, plus détaillée, et relier l’entrée du lot à cette fiche."
+  },
+  {
+    "lot": "lot-029",
+    "video": "g69cWgQzPkc",
+    "titre": "Zobal (PvM) : l’équipement terre tank",
+    "classe": "Zobal",
+    "probleme": "vague",
+    "detail": "Une seule pièce nommée, l’arme (Crocobur). Tout le reste renvoie au site de Huz.",
+    "correction_proposee": "Compléter avec les pièces du stuff, ou regrouper les changements de Ptitpois dans une seule entrée."
+  },
+  {
+    "lot": "lot-029",
+    "video": "g69cWgQzPkc",
+    "titre": "Zobal (PvM) : la Faux Chaotique version Katcheur",
+    "classe": "Zobal",
+    "probleme": "objet",
+    "detail": "« 8 % de dommages mêlée après un Appui » n’est pas l’effet affiché du Dofus Ébène : 2 % de dommages en mêlée par attaque à distance, pendant 3 tours, cumulable 5 fois (10 % au plus). Le chiffre de 8 % est dit dans la vidéo.",
+    "correction_proposee": "Écrire : « Mettre l’Ébène : chaque attaque à distance ajoute 2 % de dommages en mêlée, jusqu’à 10 % ; Ptitpois annonce 8 % après un Appui »."
+  },
+  {
+    "lot": "lot-029",
+    "video": "g69cWgQzPkc",
+    "titre": "Zobal (PvM) : l’équipement terre critique",
+    "classe": "Zobal",
+    "probleme": "vague",
+    "detail": "Aucune pièce d’équipement nommée : seulement des Dofus à échanger dans un stuff non décrit.",
+    "correction_proposee": "Donner la base du stuff, ou regrouper avec les autres réglages de Ptitpois."
+  },
+  {
+    "lot": "lot-029",
+    "video": "1mtGxBXZ9-A",
+    "titre": "Duo Crâ/Zobal : les équipements pour Servitude",
+    "classe": "Crâ / Zobal",
+    "probleme": "vague",
+    "detail": "Aucune pièce nommée : l’entrée renvoie à deux liens.",
+    "correction_proposee": "Nommer les pièces des deux stuffs, ou changer le type."
+  },
+  {
+    "lot": "lot-030",
+    "video": "Sds4ToOfSpM",
+    "titre": "Osamodas air : Psikopompe, Valet Veinard et Reine des Voleurs",
+    "classe": "Osamodas",
+    "probleme": "doublon",
+    "detail": "Même build (classe, mode, créateur, vidéo) que la fiche osamodas-namek69-air de builds-pros/i-2.json. Mêmes pièces.",
+    "correction_proposee": "N’afficher qu’une version : garder la fiche osamodas-namek69-air, plus détaillée, et relier l’entrée du lot à cette fiche."
+  },
+  {
+    "lot": "lot-030",
+    "video": "0Kn5qMnU-SI",
+    "titre": "Osamodas eau : crapauds, Crocobur et Bouclier Miroir",
+    "classe": "Osamodas",
+    "probleme": "doublon",
+    "detail": "Même build (classe, mode, créateur, vidéo) que la fiche osamodas-timtoobias-eau de builds-pros/i-2.json. Mêmes pièces.",
+    "correction_proposee": "N’afficher qu’une version : garder la fiche osamodas-timtoobias-eau, plus détaillée, et relier l’entrée du lot à cette fiche."
+  },
+  {
+    "lot": "lot-031",
+    "video": "nk4J_gvbYhA",
+    "titre": "Forgelance terre/feu de farm : la version sans initiative",
+    "classe": "Forgelance",
+    "probleme": "vague",
+    "detail": "Une seule pièce nommée, le Crocanneau. Le reste est derrière le lien.",
+    "correction_proposee": "Nommer les pièces, ou fusionner avec la version à 5 000 d’initiative."
+  },
+  {
+    "lot": "lot-031",
+    "video": "nk4J_gvbYhA",
+    "titre": "Forgelance terre/feu de farm : la version à 5 000 d’initiative",
+    "classe": "Forgelance",
+    "probleme": "vague",
+    "detail": "Aucune pièce nommée : l’entrée renvoie au lien et donne surtout une façon de jouer.",
+    "correction_proposee": "Nommer les pièces, ou fusionner avec la version sans initiative."
+  },
+  {
+    "lot": "lot-031",
+    "video": "_YXtVLQnCU8",
+    "titre": "Forgelance dommages de poussée (1v1) : 580, et jusqu’à 700 en combat",
+    "classe": "Forgelance",
+    "probleme": "objet",
+    "detail": "« Bouclier de Gargandyas » n’existe pas sous ce nom. Le bouclier de la Panoplie de Gargandyas est le Bélier de Gargandyas (26 à 30 dommages de poussée, 3 950 points de vie demandés).",
+    "correction_proposee": "Remplacer « le bouclier de Gargandyas » par « le Bélier de Gargandyas »."
+  },
+  {
+    "lot": "lot-031",
+    "video": "_YXtVLQnCU8",
+    "titre": "Forgelance dommages de poussée (1v1) : 580, et jusqu’à 700 en combat",
+    "classe": "Forgelance",
+    "probleme": "doublon",
+    "detail": "Même build (classe, mode, créateur, vidéo) que la fiche forgelance-infi-1 de builds-pros/i-1.json. Mêmes pièces.",
+    "correction_proposee": "N’afficher qu’une version : garder la fiche forgelance-infi-1, plus détaillée, et relier l’entrée du lot à cette fiche."
+  },
+  {
+    "lot": "lot-031",
+    "video": "_YXtVLQnCU8",
+    "titre": "Forgelance poussée (1v1) : la version corrigée après les combats",
+    "classe": "Forgelance",
+    "probleme": "doublon",
+    "detail": "Deuxième description du même stuff que « Forgelance dommages de poussée (1v1) : 580, et jusqu’à 700 en combat » (même vidéo). Le premier changement est déjà fait dans l’autre entrée, qui donne l’Amour d’Helséphine par défaut. La fiche forgelance-infi-1 couvre aussi cette version.",
+    "correction_proposee": "Fusionner avec l’autre entrée en gardant la variante Casque Dragoeuf avec Prycipithon Mate ou Forgelave. La Mate est la bonne (aucun malus au tour 1) ; la fiche forgelance-infi-1 cite l’Iridescente, à corriger."
+  },
+  {
+    "lot": "lot-031",
+    "video": "GAZGI2Kblxk",
+    "titre": "Forgelance feu critique (3v3) : Guerre, Rhoarim et Helséphine",
+    "classe": "Forgelance",
+    "probleme": "doublon",
+    "detail": "Même build (classe, mode, créateur, vidéo) que la fiche forgelance-nevalon-1 de builds-pros/i-1.json. Mêmes pièces.",
+    "correction_proposee": "N’afficher qu’une version : garder la fiche forgelance-nevalon-1, plus détaillée, et relier l’entrée du lot à cette fiche."
+  },
+  {
+    "lot": "lot-031",
+    "video": "gpjhQBtYkxw",
+    "titre": "Forgelance terre/feu do crit (Songes) : le mode préféré de Tenmalexis",
+    "classe": "Forgelance",
+    "probleme": "doublon",
+    "detail": "Même stuff que lot-028 « Forgelance terre/feu (Songes) : le stuff de salle de Tenmalexis », du même créateur, dans une vidéo plus récente (2026-12-23, patch 3.8) avec dracorunes.",
+    "correction_proposee": "Garder la version 3.8 du lot-028 en premier et marquer celle-ci comme ancienne version."
+  },
+  {
+    "lot": "lot-032",
+    "video": "wENrg2moThw",
+    "titre": "Sacrieur terre (1v1) : double R’ture, double Grithril, double Volcanique",
+    "classe": "Sacrieur",
+    "probleme": "doublon",
+    "detail": "Même build (classe, mode, créateur, vidéo) que la fiche sacrieur-infi-1 de builds-pros/i-1.json. Mêmes pièces ; la fiche déduit aussi le sixième Dofus.",
+    "correction_proposee": "N’afficher qu’une version : garder la fiche sacrieur-infi-1, plus détaillée, et relier l’entrée du lot à cette fiche."
+  },
+  {
+    "lot": "lot-032",
+    "video": "wENrg2moThw",
+    "titre": "Sacrieur terre (1v1) : le Casque en Grithril si tu n’as pas Ganymède",
+    "classe": "Sacrieur",
+    "probleme": "doublon",
+    "detail": "Variante d’une seule pièce du stuff terre d’INFI, déjà décrit dans le même lot et dans la fiche sacrieur-infi-1, qui cite aussi le Casque en Grithril.",
+    "correction_proposee": "Fusionner : ajouter « ou Casque en Grithril » à l’entrée principale."
+  },
+  {
+    "lot": "lot-032",
+    "video": "A7HY76e8PW0",
+    "titre": "Sacrieur terre (1v1) : le mode esquive PM contre un Ouginak",
+    "classe": "Sacrieur",
+    "probleme": "objet",
+    "detail": "« Soif du Moskito » n’est ni un équipement ni une panoplie sur dofusdude. Dans la vidéo, c’est l’effet mis sur le familier. Dofusdude connaît seulement la Croquette infusée du Moskito (ressource, niveau 200) ; l’effet de soin malgré les boucliers n’y est pas lisible.",
+    "correction_proposee": "Écrire : « Miniminotot nourri avec une Croquette infusée du Moskito (effet que Spitfire appelle Soif du Moskito) ». Garder le soin comme dit par le joueur."
+  },
+  {
+    "lot": "lot-032",
+    "video": "A7HY76e8PW0",
+    "titre": "Sacrieur feu (1v1) : le mode de zone contre un Osamodas",
+    "classe": "Sacrieur",
+    "probleme": "objet",
+    "detail": "« Sangle Oriole » est très probablement une mauvaise lecture de « sangloire ». Spitfire dit vouloir changer sa ligne de chance en feu : la Sangle Oriole donne de l’agilité et aucune chance, la Sangle Ouare donne 31 à 40 de chance et forme deux pièces du Bonimenteur avec le Talisman Songe.",
+    "correction_proposee": "Remplacer « Sangle Oriole » par « Sangle Ouare » dans les étapes et dans le contexte (lecture déjà retenue dans i-1.json, sacrieur-spitfire-1)."
+  },
+  {
+    "lot": "lot-032",
+    "video": "A7HY76e8PW0",
+    "titre": "Sacrieur feu (1v1) : le mode de zone contre un Osamodas",
+    "classe": "Sacrieur",
+    "probleme": "doublon",
+    "detail": "Même build (classe, mode, créateur, vidéo) que la fiche sacrieur-spitfire-1 de builds-pros/i-1.json. La fiche a la bonne ceinture (Sangle Ouare).",
+    "correction_proposee": "N’afficher qu’une version : garder la fiche sacrieur-spitfire-1, plus détaillée, et relier l’entrée du lot à cette fiche."
+  },
+  {
+    "lot": "lot-032",
+    "video": "A7HY76e8PW0",
+    "titre": "Sacrieur feu (1v1) : le mode classique de Spitfire",
+    "classe": "Sacrieur",
+    "probleme": "doublon",
+    "detail": "Même base feu que le mode contre un Osamodas (même vidéo) : deux pièces de Dark Vlad, Noblesse de Jahash Jurgen et pièces de Guerre, avec moins de détails.",
+    "correction_proposee": "Fusionner avec le mode contre un Osamodas, ou nommer les pièces de Guerre et la ceinture ici."
+  },
+  {
+    "lot": "lot-032",
+    "video": "A7HY76e8PW0",
+    "titre": "Sacrieur terre (1v1) : contre un Pandawa ou un Zobal",
+    "classe": "Sacrieur",
+    "probleme": "objet",
+    "detail": "Même point : « Soif du Moskito » n’est pas un objet, c’est un effet mis sur le familier Miniminotot.",
+    "correction_proposee": "Même formulation que pour le mode contre un Ouginak : familier Miniminotot avec une Croquette infusée du Moskito."
+  },
+  {
+    "lot": "lot-032",
+    "video": "23BErLOuhUw",
+    "titre": "Sacrieur terre : le Bouftor pour les résistances critique et poussée",
+    "classe": "Sacrieur",
+    "probleme": "doublon",
+    "detail": "Variante de monture du stuff au Marteau R’ture de Himala, décrit juste avant (même vidéo).",
+    "correction_proposee": "Fusionner avec « Sacrieur terre : tout pour le coup de Marteau R’ture », en option de monture."
+  },
+  {
+    "lot": "lot-032",
+    "video": "23BErLOuhUw",
+    "titre": "Sacrieur terre : le Rauleur contre le retrait PA",
+    "classe": "Sacrieur",
+    "probleme": "objet",
+    "detail": "« Carapace du Scarafeuille » n’est pas un équipement et le tag « bouclier » le laisse croire. Dans la vidéo, elle donne du bouclier à chaque tentative de retrait PA. Dofusdude connaît la Croquette infusée du Scarafeuille (ressource, niveau 200), sans afficher son effet.",
+    "correction_proposee": "Écrire : « Rauleur nourri avec une Croquette infusée du Scarafeuille (effet dit Carapace du Scarafeuille) »."
+  },
+  {
+    "lot": "lot-032",
+    "video": "23BErLOuhUw",
+    "titre": "Sacrieur terre : le Rauleur contre le retrait PA",
+    "classe": "Sacrieur",
+    "probleme": "doublon",
+    "detail": "Variante de familier du stuff au Marteau R’ture de Himala, décrit dans le même lot (même vidéo).",
+    "correction_proposee": "Fusionner avec « Sacrieur terre : tout pour le coup de Marteau R’ture », en option contre le retrait PA."
+  },
+  {
+    "lot": "lot-033",
+    "video": "DBHe58iuF1k",
+    "titre": "Forgelance feu (2v2) : booste l’équipe, puis tape",
+    "classe": "Féca",
+    "probleme": "vague",
+    "detail": "Aucune pièce nommée ; l’entrée décrit un enchaînement de sorts et elle est déjà notée douteuse.",
+    "correction_proposee": "Changer le type en conseil de jeu, ou retirer l’entrée après accord."
+  },
+  {
+    "lot": "lot-033",
+    "video": "yKBEkgqrED8",
+    "titre": "Duo Sram/Xélor (2v2) : Sram Ganymède et Xélor multi-éléments",
+    "classe": "Sram / Xélor",
+    "probleme": "vague",
+    "detail": "Une seule pièce nommée (Diadème de Ganymède) pour deux personnages ; rien pour le Xélor.",
+    "correction_proposee": "Changer le type en conseil de duo."
+  },
+  {
+    "lot": "lot-033",
+    "video": "Z92kVtQC0Xw",
+    "titre": "Féca (PvM) eau et air : la version avec Ocre et Vulbis",
+    "classe": "Féca",
+    "probleme": "doublon",
+    "detail": "Variante du mode eau et air de Joy Stick, décrit juste avant (même vidéo) : un anneau et deux emplacements de Dofus changent.",
+    "correction_proposee": "Fusionner en option de l’entrée principale, en gardant la mention « pas encore testée »."
+  },
+  {
+    "lot": "lot-033",
+    "video": "RSQC6Pai_vs",
+    "titre": "Multi-éléments critique (3.8) : la version sans bonus de critique",
+    "classe": "Huppermage",
+    "probleme": "vague",
+    "detail": "Aucune pièce nommée : « reprendre la base », « ajouter du critique ».",
+    "correction_proposee": "Fusionner avec « Crâ multi-éléments (3.8) : dracorunes de puissance », qui nomme les panoplies."
+  },
+  {
+    "lot": "lot-034",
+    "video": "SDymXd45lb8",
+    "titre": "Roublard air/feu (1v1) : le mode avant dracorunes",
+    "classe": "Roublard",
+    "probleme": "doublon",
+    "detail": "Version de départ du Roublard air/feu de Himala, décrit plus complètement dans lot-018 (2026-12-17, draconisé), lot-023 (2026-11-25) et les fiches roublard-himala-i1 et i2 de i-3.json. Vidéo différente, même build.",
+    "correction_proposee": "Renvoyer vers la fiche roublard-himala-i1, plus complète."
+  },
+  {
+    "lot": "lot-034",
+    "video": "SDymXd45lb8",
+    "titre": "Roublard air/feu (1v1) : où poser les dracorunes",
+    "classe": "Roublard",
+    "probleme": "doublon",
+    "detail": "Projet de dracorunes « pas encore appliqué » : la version jouée est dans lot-018 (vidéo du 2026-12-17) et la fiche roublard-himala-i1. Vidéo différente, même build.",
+    "correction_proposee": "Remplacer par la version jouée, ou marquer celle-ci comme projet dépassé."
+  },
+  {
+    "lot": "lot-034",
+    "video": "IiJr0jHCBcU",
+    "titre": "Bellaphone air niveau 20 (Kolizéum)",
+    "classe": "Bellaphone",
+    "probleme": "objet",
+    "detail": "Le Bouclier en Mousse demande le niveau 25 sur dofusdude, alors que l’entrée annonce un équipement de niveau 20. Les autres pièces de la Panoplie en Mousse sont bien de niveau 20.",
+    "correction_proposee": "Préciser : « le Bouclier en Mousse se porte à partir du niveau 25 », et ne garder au niveau 20 que l’exo PA de l’anneau."
+  },
+  {
+    "lot": "lot-034",
+    "video": "IiJr0jHCBcU",
+    "titre": "Bellaphone eau niveau 50 (Kolizéum)",
+    "classe": "Bellaphone",
+    "probleme": "vague",
+    "detail": "Aucune pièce d’équipement nommée : seulement le Dofus de la Source.",
+    "correction_proposee": "Nommer les pièces du stuff eau montré en fin de vidéo, ou changer le type."
+  },
+  {
+    "lot": "lot-035",
+    "video": "RoAOue5uQ7Q",
+    "titre": "Zobal air (1v1) : les Reliques d’Elil, panoplie du Dofus Émeraude",
+    "classe": "Zobal",
+    "probleme": "doublon",
+    "detail": "Même build (classe, mode, créateur, vidéo) que la fiche zobal-infi-1 de builds-pros/i-1.json. Mêmes pièces.",
+    "correction_proposee": "N’afficher qu’une version : garder la fiche zobal-infi-1, plus détaillée, et relier l’entrée du lot à cette fiche."
+  },
+  {
+    "lot": "lot-035",
+    "video": "C5Hmlmz5qlg",
+    "titre": "Xélor (1v1) : Dagues de Srambad et Domakuro en 3.8",
+    "classe": "Xélor",
+    "probleme": "doublon",
+    "detail": "Même équipement que lot-015 « Xélor (1v1) : l’équipement Srambad d’infiniteaz » et que la fiche xelor-infiniteaz-i1 (i-3.json). Vidéo du lendemain ; INFI et infiniteaz donnent le même lien de stuffs (duffus.fr/infi), donc sans doute le même créateur.",
+    "correction_proposee": "Garder la version du 2026-12-18, qui nomme aussi les Baleinabottes, et relier les deux vidéos."
+  },
+  {
+    "lot": "lot-036",
+    "video": "Uu4U0-Qj2kA",
+    "titre": "Zobal (PvM) : le mode polyvalent Culbutœuf et Sylvestre",
+    "classe": "Zobal",
+    "probleme": "version",
+    "detail": "La vidéo est du 2026-12-11, trois jours après le patch 3.8, mais ni le contexte ni les tags ne donnent la version. La vidéo ne la dit pas dans les passages contrôlés.",
+    "correction_proposee": "Compléter le contexte : « vidéo du 2026-12-11, après la sortie de 3.8 (version non dite) »."
+  },
+  {
+    "lot": "lot-036",
+    "video": "xir6yL5bCIs",
+    "titre": "Huppermage multi do crit : la variante terre et feu au Yaularc",
+    "classe": "Huppermage",
+    "probleme": "doublon",
+    "detail": "Variante du mode Bonimenteur de Maoy, décrit dans le même lot (même vidéo) : seule l’arme change.",
+    "correction_proposee": "Fusionner : ajouter le Yaularc et le Jugement de Thanatena comme armes au choix."
+  },
+  {
+    "lot": "lot-036",
+    "video": "xir6yL5bCIs",
+    "titre": "Huppermage multi do crit : le mode pas cher",
+    "classe": "Huppermage",
+    "probleme": "objet",
+    "detail": "Le Remueur demande moins de 2 bonus de panoplie. La Panoplie d’Atcham complète (3 pièces) en donne deux : les deux conseils ne vont pas ensemble. Le créateur rappelle lui-même cette restriction dans la vidéo.",
+    "correction_proposee": "Écrire « deux pièces d’Atcham, dont les Sabres » si le Remueur est gardé, ou remplacer le Remueur pour porter les trois pièces. Nombre de pièces à confirmer dans la vidéo."
+  }
+]

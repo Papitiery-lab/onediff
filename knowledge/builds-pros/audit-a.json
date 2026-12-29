@@ -1,0 +1,902 @@
+[
+ {
+  "lot": "lot-001",
+  "video": "2rDmzHa96-A",
+  "titre": "Sacrieur (1v1) : les six Dofus de Fufu",
+  "classe": "Sacrieur",
+  "probleme": "version",
+  "detail": "Version absente ou floue dans le contexte (« version du jeu non dite (après Unity) »), champ date absent. Vidéo publiée le 2026-09-26, donc avant la sortie de la 3.8 (2026-12-08).",
+  "correction_proposee": "Ajouter date 2026-09-26 et écrire « vidéo du 2026-09-26, avant 3.8 » dans le contexte."
+ },
+ {
+  "lot": "lot-001",
+  "video": "2rDmzHa96-A",
+  "titre": "Sacrieur (1v1) : équipement terre contre Écaflip",
+  "classe": "Sacrieur",
+  "probleme": "version",
+  "detail": "Version absente ou floue dans le contexte (« version du jeu non dite (après Unity) »), champ date absent. Vidéo publiée le 2026-09-26, donc avant la sortie de la 3.8 (2026-12-08).",
+  "correction_proposee": "Ajouter date 2026-09-26 et écrire « vidéo du 2026-09-26, avant 3.8 » dans le contexte."
+ },
+ {
+  "lot": "lot-001",
+  "video": "2rDmzHa96-A",
+  "titre": "Sacrieur (1v1) : équipement feu à distance",
+  "classe": "Sacrieur",
+  "probleme": "version",
+  "detail": "Version absente ou floue dans le contexte (« version du jeu non dite (après Unity) »), champ date absent. Vidéo publiée le 2026-09-26, donc avant la sortie de la 3.8 (2026-12-08).",
+  "correction_proposee": "Ajouter date 2026-09-26 et écrire « vidéo du 2026-09-26, avant 3.8 » dans le contexte."
+ },
+ {
+  "lot": "lot-001",
+  "video": "2rDmzHa96-A",
+  "titre": "Sacrieur (1v1) : équipement contre Xélor",
+  "classe": "Sacrieur",
+  "probleme": "version",
+  "detail": "Version absente ou floue dans le contexte (« version du jeu non dite (après Unity) »), champ date absent. Vidéo publiée le 2026-09-26, donc avant la sortie de la 3.8 (2026-12-08).",
+  "correction_proposee": "Ajouter date 2026-09-26 et écrire « vidéo du 2026-09-26, avant 3.8 » dans le contexte."
+ },
+ {
+  "lot": "lot-001",
+  "video": "2rDmzHa96-A",
+  "titre": "Sacrieur (1v1) : les six Dofus de Fufu",
+  "classe": "Sacrieur",
+  "probleme": "doublon",
+  "detail": "Adaptation d’un build déjà décrit dans builds-pros/top1-A.json (sacrieur-fufu-1) : les six Dofus sont déjà dans la fiche.",
+  "correction_proposee": "Garder l’entrée comme conseil d’adaptation et la relier à la fiche sacrieur-fufu-1."
+ },
+ {
+  "lot": "lot-001",
+  "video": "2rDmzHa96-A",
+  "titre": "Sacrieur (1v1) : équipement terre contre Écaflip",
+  "classe": "Sacrieur",
+  "probleme": "doublon",
+  "detail": "Même build (classe, mode, créateur, vidéo) que la fiche sacrieur-fufu-1 de builds-pros/top1-A.json.",
+  "correction_proposee": "Garder la fiche sacrieur-fufu-1 comme référence ; ne pas afficher l’entrée du lot comme un build séparé."
+ },
+ {
+  "lot": "lot-001",
+  "video": "2rDmzHa96-A",
+  "titre": "Sacrieur (1v1) : équipement feu à distance",
+  "classe": "Sacrieur",
+  "probleme": "doublon",
+  "detail": "Même build (classe, mode, créateur, vidéo) que la fiche sacrieur-fufu-2 de builds-pros/top1-A.json.",
+  "correction_proposee": "Garder la fiche sacrieur-fufu-2 comme référence ; ne pas afficher l’entrée du lot comme un build séparé."
+ },
+ {
+  "lot": "lot-002",
+  "video": "qR1br4pcafg",
+  "titre": "Iop Eau critique : le mode principal d’Humanite",
+  "classe": "Iop",
+  "probleme": "version",
+  "detail": "Version absente ou floue dans le contexte (« aucune mention de version »), champ date absent. Vidéo publiée le 2026-11-15, donc avant la sortie de la 3.8 (2026-12-08).",
+  "correction_proposee": "Ajouter date 2026-11-15 et écrire « vidéo du 2026-11-15, avant 3.8 » dans le contexte."
+ },
+ {
+  "lot": "lot-002",
+  "video": "qR1br4pcafg",
+  "titre": "Iop Eau sans critique : la version plus solide",
+  "classe": "Iop",
+  "probleme": "version",
+  "detail": "Version absente ou floue dans le contexte (« aucune mention de version »), champ date absent. Vidéo publiée le 2026-11-15, donc avant la sortie de la 3.8 (2026-12-08).",
+  "correction_proposee": "Ajouter date 2026-11-15 et écrire « vidéo du 2026-11-15, avant 3.8 » dans le contexte."
+ },
+ {
+  "lot": "lot-002",
+  "video": "qR1br4pcafg",
+  "titre": "Iop dommages de poussée : le mode surprise",
+  "classe": "Iop",
+  "probleme": "version",
+  "detail": "Version absente ou floue dans le contexte (« aucune mention de version »), champ date absent. Vidéo publiée le 2026-11-15, donc avant la sortie de la 3.8 (2026-12-08).",
+  "correction_proposee": "Ajouter date 2026-11-15 et écrire « vidéo du 2026-11-15, avant 3.8 » dans le contexte."
+ },
+ {
+  "lot": "lot-002",
+  "video": "qR1br4pcafg",
+  "titre": "Mode poussée : variante résistance neutre",
+  "classe": "Iop",
+  "probleme": "version",
+  "detail": "Version absente ou floue dans le contexte (« aucune mention de version »), champ date absent. Vidéo publiée le 2026-11-15, donc avant la sortie de la 3.8 (2026-12-08).",
+  "correction_proposee": "Ajouter date 2026-11-15 et écrire « vidéo du 2026-11-15, avant 3.8 » dans le contexte."
+ },
+ {
+  "lot": "lot-002",
+  "video": "qR1br4pcafg",
+  "titre": "Mode poussée : un premier tour à 14 PA",
+  "classe": "Iop",
+  "probleme": "version",
+  "detail": "Version absente ou floue dans le contexte (« aucune mention de version »), champ date absent. Vidéo publiée le 2026-11-15, donc avant la sortie de la 3.8 (2026-12-08).",
+  "correction_proposee": "Ajouter date 2026-11-15 et écrire « vidéo du 2026-11-15, avant 3.8 » dans le contexte."
+ },
+ {
+  "lot": "lot-002",
+  "video": "qR1br4pcafg",
+  "titre": "Choisir ses deux sorts d’érosion",
+  "classe": "Iop",
+  "probleme": "version",
+  "detail": "Version absente ou floue dans le contexte (« aucune mention de version »), champ date absent. Vidéo publiée le 2026-11-15, donc avant la sortie de la 3.8 (2026-12-08).",
+  "correction_proposee": "Ajouter date 2026-11-15 et écrire « vidéo du 2026-11-15, avant 3.8 » dans le contexte."
+ },
+ {
+  "lot": "lot-002",
+  "video": "qR1br4pcafg",
+  "titre": "Iop Eau critique : le mode principal d’Humanite",
+  "classe": "Iop",
+  "probleme": "doublon",
+  "detail": "Même build (classe, mode, créateur, vidéo) que la fiche iop-humanite-1 de builds-pros/top1-A.json.",
+  "correction_proposee": "Garder la fiche iop-humanite-1 comme référence ; ne pas afficher l’entrée du lot comme un build séparé."
+ },
+ {
+  "lot": "lot-002",
+  "video": "qR1br4pcafg",
+  "titre": "Iop Eau sans critique : la version plus solide",
+  "classe": "Iop",
+  "probleme": "doublon",
+  "detail": "Même build (classe, mode, créateur, vidéo) que la fiche iop-humanite-2 de builds-pros/top1-A.json.",
+  "correction_proposee": "Garder la fiche iop-humanite-2 comme référence ; ne pas afficher l’entrée du lot comme un build séparé."
+ },
+ {
+  "lot": "lot-002",
+  "video": "qR1br4pcafg",
+  "titre": "Iop dommages de poussée : le mode surprise",
+  "classe": "Iop",
+  "probleme": "doublon",
+  "detail": "Même build (classe, mode, créateur, vidéo) que la fiche iop-humanite-3 de builds-pros/top1-A.json.",
+  "correction_proposee": "Garder la fiche iop-humanite-3 comme référence ; ne pas afficher l’entrée du lot comme un build séparé."
+ },
+ {
+  "lot": "lot-002",
+  "video": "qR1br4pcafg",
+  "titre": "Mode poussée : variante résistance neutre",
+  "classe": "Iop",
+  "probleme": "doublon",
+  "detail": "Adaptation d’un build déjà décrit dans builds-pros/top1-A.json (iop-humanite-3) : la Masse de Glourdorak y figure.",
+  "correction_proposee": "Garder l’entrée comme conseil d’adaptation et la relier à la fiche iop-humanite-3."
+ },
+ {
+  "lot": "lot-002",
+  "video": "qR1br4pcafg",
+  "titre": "Mode poussée : un premier tour à 14 PA",
+  "classe": "Iop",
+  "probleme": "doublon",
+  "detail": "Adaptation d’un build déjà décrit dans builds-pros/top1-A.json (iop-humanite-3) : la Prycipithon et le Dofus Ocre y figurent.",
+  "correction_proposee": "Garder l’entrée comme conseil d’adaptation et la relier à la fiche iop-humanite-3."
+ },
+ {
+  "lot": "lot-002",
+  "video": "qR1br4pcafg",
+  "titre": "Choisir ses deux sorts d’érosion",
+  "classe": "Iop",
+  "probleme": "vague",
+  "detail": "Aucune pièce : l’entrée parle du choix des sorts d’érosion, ce n’est pas un équipement.",
+  "correction_proposee": "Changer kind (conseil de sorts) au lieu de build."
+ },
+ {
+  "lot": "lot-003",
+  "video": "wY8SX1klpds",
+  "titre": "Steamer (1v1) : équipement do pou critique autour de la panoplie Trithon",
+  "classe": "Steamer",
+  "probleme": "version",
+  "detail": "Version absente ou floue dans le contexte (« version du jeu non dite »), champ date absent. Vidéo publiée le 2026-12-13, donc après la sortie de la 3.8 (2026-12-08). Le sous-titre ne nomme pas le patch : date de tournage inconnue.",
+  "correction_proposee": "Ajouter date 2026-12-13 et écrire « vidéo du 2026-12-13, depuis 3.8 » dans le contexte."
+ },
+ {
+  "lot": "lot-003",
+  "video": "Eha3pUkTKbE",
+  "titre": "Steamer (1v1) : équipement feu avec vol de vie",
+  "classe": "Steamer",
+  "probleme": "version",
+  "detail": "Version absente ou floue dans le contexte (« patch tout juste sorti, non nommé »), champ date absent. Vidéo publiée le 2026-12-21, donc après la sortie de la 3.8 (2026-12-08). Le sous-titre dit que le patch vient de sortir.",
+  "correction_proposee": "Ajouter date 2026-12-21 et écrire « vidéo du 2026-12-21, depuis 3.8 » dans le contexte."
+ },
+ {
+  "lot": "lot-003",
+  "video": "Eha3pUkTKbE",
+  "titre": "Steamer (1v1) : équipement air solide pour durer",
+  "classe": "Steamer",
+  "probleme": "version",
+  "detail": "Version absente ou floue dans le contexte (« patch tout juste sorti, non nommé »), champ date absent. Vidéo publiée le 2026-12-21, donc après la sortie de la 3.8 (2026-12-08). Le sous-titre dit que le patch vient de sortir.",
+  "correction_proposee": "Ajouter date 2026-12-21 et écrire « vidéo du 2026-12-21, depuis 3.8 » dans le contexte."
+ },
+ {
+  "lot": "lot-003",
+  "video": "Eha3pUkTKbE",
+  "titre": "Steamer (1v1) : équipement eau pour prendre l’initiative",
+  "classe": "Steamer",
+  "probleme": "version",
+  "detail": "Version absente ou floue dans le contexte (« patch tout juste sorti, non nommé »), champ date absent. Vidéo publiée le 2026-12-21, donc après la sortie de la 3.8 (2026-12-08). Le sous-titre dit que le patch vient de sortir.",
+  "correction_proposee": "Ajouter date 2026-12-21 et écrire « vidéo du 2026-12-21, depuis 3.8 » dans le contexte."
+ },
+ {
+  "lot": "lot-003",
+  "video": "Eha3pUkTKbE",
+  "titre": "Steamer (1v1) : équipement terre polyvalent",
+  "classe": "Steamer",
+  "probleme": "version",
+  "detail": "Version absente ou floue dans le contexte (« patch tout juste sorti, non nommé »), champ date absent. Vidéo publiée le 2026-12-21, donc après la sortie de la 3.8 (2026-12-08). Le sous-titre dit que le patch vient de sortir.",
+  "correction_proposee": "Ajouter date 2026-12-21 et écrire « vidéo du 2026-12-21, depuis 3.8 » dans le contexte."
+ },
+ {
+  "lot": "lot-003",
+  "video": "Eha3pUkTKbE",
+  "titre": "Steamer (1v1) : équipement multi-éléments critique",
+  "classe": "Steamer",
+  "probleme": "version",
+  "detail": "Version absente ou floue dans le contexte (« patch tout juste sorti, non nommé »), champ date absent. Vidéo publiée le 2026-12-21, donc après la sortie de la 3.8 (2026-12-08). Le sous-titre dit que le patch vient de sortir.",
+  "correction_proposee": "Ajouter date 2026-12-21 et écrire « vidéo du 2026-12-21, depuis 3.8 » dans le contexte."
+ },
+ {
+  "lot": "lot-003",
+  "video": "Eha3pUkTKbE",
+  "titre": "Steamer (1v1) : équipement feu avec vol de vie",
+  "classe": "Steamer",
+  "probleme": "objet",
+  "detail": "« Marteau Massier » n’existe pas sous ce nom sur dofusdude : l’arme s’appelle « Massier » (marteau de niveau 200). L’effet cité (vol de vie feu) est juste.",
+  "correction_proposee": "Écrire « Massier (marteau) »."
+ },
+ {
+  "lot": "lot-003",
+  "video": "Eha3pUkTKbE",
+  "titre": "Steamer (1v1) : équipement air solide pour durer",
+  "classe": "Steamer",
+  "probleme": "objet",
+  "detail": "Le texte dit que cette voie n’a pas de source de soin, alors que le Dokoko et le Sylvestre qu’il cite soignent : 10 % de la vie tous les 3 tours à partir du tour 3, et 8 % de la vie si aucun PM n’est utilisé (dofusdude). Le Scintillant soigne aussi, sous 20 % de vie.",
+  "correction_proposee": "Écrire « pas de vol de vie dans les sorts ni l’arme : le soin vient des Dofus (Dokoko, Sylvestre, Scintillant) »."
+ },
+ {
+  "lot": "lot-003",
+  "video": "wY8SX1klpds",
+  "titre": "Steamer (1v1) : équipement do pou critique autour de la panoplie Trithon",
+  "classe": "Steamer",
+  "probleme": "doublon",
+  "detail": "Même build (classe, mode, créateur, vidéo) que la fiche steamer-ryos-1 de builds-pros/top1-B.json. Cette fiche existe elle-même deux fois : steamer-ryos-1 (top1-B.json) et steamer-ryos-i2 (i-3.json).",
+  "correction_proposee": "Garder la fiche steamer-ryos-1 comme référence ; ne pas afficher l’entrée du lot comme un build séparé. Fusionner aussi les deux fiches Ryos."
+ },
+ {
+  "lot": "lot-003",
+  "video": "Eha3pUkTKbE",
+  "titre": "Steamer (1v1) : équipement feu avec vol de vie",
+  "classe": "Steamer",
+  "probleme": "doublon",
+  "detail": "Même build (classe, mode, créateur, vidéo) que la fiche steamer-ryos-2 de builds-pros/top1-B.json.",
+  "correction_proposee": "Garder la fiche steamer-ryos-2 comme référence ; ne pas afficher l’entrée du lot comme un build séparé."
+ },
+ {
+  "lot": "lot-003",
+  "video": "Eha3pUkTKbE",
+  "titre": "Steamer (1v1) : équipement eau pour prendre l’initiative",
+  "classe": "Steamer",
+  "probleme": "doublon",
+  "detail": "Même build (classe, mode, créateur, vidéo) que la fiche steamer-ryos-3 de builds-pros/top1-B.json.",
+  "correction_proposee": "Garder la fiche steamer-ryos-3 comme référence ; ne pas afficher l’entrée du lot comme un build séparé."
+ },
+ {
+  "lot": "lot-003",
+  "video": "Eha3pUkTKbE",
+  "titre": "Steamer (1v1) : équipement multi-éléments critique",
+  "classe": "Steamer",
+  "probleme": "vague",
+  "detail": "Aucune pièce portée n’est nommée : seulement l’effet de familier Soif du Moskito. La Prytek citée est celle de l’adversaire.",
+  "correction_proposee": "Compléter depuis la vidéo ou passer en conseil général."
+ },
+ {
+  "lot": "lot-004",
+  "video": "cIS7xEml1Ac",
+  "titre": "Huppermage (1v1) : l’équipement air le plus joué par Azylen",
+  "classe": "Huppermage",
+  "probleme": "version",
+  "detail": "Version absente ou floue dans le contexte (« version du jeu non dite »), champ date absent. Vidéo publiée le 2026-11-19, donc avant la sortie de la 3.8 (2026-12-08).",
+  "correction_proposee": "Ajouter date 2026-11-19 et écrire « vidéo du 2026-11-19, avant 3.8 » dans le contexte."
+ },
+ {
+  "lot": "lot-004",
+  "video": "cIS7xEml1Ac",
+  "titre": "Huppermage (1v1) : variante air contre les dommages de poussée",
+  "classe": "Huppermage",
+  "probleme": "version",
+  "detail": "Version absente ou floue dans le contexte (« version du jeu non dite »), champ date absent. Vidéo publiée le 2026-11-19, donc avant la sortie de la 3.8 (2026-12-08).",
+  "correction_proposee": "Ajouter date 2026-11-19 et écrire « vidéo du 2026-11-19, avant 3.8 » dans le contexte."
+ },
+ {
+  "lot": "lot-004",
+  "video": "cIS7xEml1Ac",
+  "titre": "Huppermage (1v1) : équipement eau de soin contre les invocateurs",
+  "classe": "Huppermage",
+  "probleme": "version",
+  "detail": "Version absente ou floue dans le contexte (« version du jeu non dite »), champ date absent. Vidéo publiée le 2026-11-19, donc avant la sortie de la 3.8 (2026-12-08).",
+  "correction_proposee": "Ajouter date 2026-11-19 et écrire « vidéo du 2026-11-19, avant 3.8 » dans le contexte."
+ },
+ {
+  "lot": "lot-004",
+  "video": "cIS7xEml1Ac",
+  "titre": "Huppermage (1v1) : ajuster le mode eau contre un Sacrieur",
+  "classe": "Huppermage",
+  "probleme": "version",
+  "detail": "Version absente ou floue dans le contexte (« version du jeu non dite »), champ date absent. Vidéo publiée le 2026-11-19, donc avant la sortie de la 3.8 (2026-12-08).",
+  "correction_proposee": "Ajouter date 2026-11-19 et écrire « vidéo du 2026-11-19, avant 3.8 » dans le contexte."
+ },
+ {
+  "lot": "lot-004",
+  "video": "cIS7xEml1Ac",
+  "titre": "Huppermage (1v1) : l’équipement air le plus joué par Azylen",
+  "classe": "Huppermage",
+  "probleme": "objet",
+  "detail": "« 50 % de résistance partout grâce à la cape de Jahash » est trompeur : la Noblesse de Jahash Jurgen donne 4 % dans l’élément reçu, 5 fois au plus, et ce total de 20 % est partagé entre les éléments (dofusdude). C’est le créateur qui parle de 50 % partout.",
+  "correction_proposee": "Écrire « jusqu’à 20 % de résistance en plus, dans les éléments qui te frappent » et utiliser le nom complet, Noblesse de Jahash Jurgen."
+ },
+ {
+  "lot": "lot-004",
+  "video": "cIS7xEml1Ac",
+  "titre": "Huppermage (1v1) : l’équipement air le plus joué par Azylen",
+  "classe": "Huppermage",
+  "probleme": "doublon",
+  "detail": "Même build (classe, mode, créateur, vidéo) que la fiche huppermage-azylen-1 de builds-pros/top1-B.json.",
+  "correction_proposee": "Garder la fiche huppermage-azylen-1 comme référence ; ne pas afficher l’entrée du lot comme un build séparé."
+ },
+ {
+  "lot": "lot-004",
+  "video": "cIS7xEml1Ac",
+  "titre": "Huppermage (1v1) : équipement eau de soin contre les invocateurs",
+  "classe": "Huppermage",
+  "probleme": "doublon",
+  "detail": "Même build (classe, mode, créateur, vidéo) que la fiche huppermage-azylen-2 de builds-pros/top1-B.json.",
+  "correction_proposee": "Garder la fiche huppermage-azylen-2 comme référence ; ne pas afficher l’entrée du lot comme un build séparé."
+ },
+ {
+  "lot": "lot-004",
+  "video": "cIS7xEml1Ac",
+  "titre": "Huppermage (1v1) : ajuster le mode eau contre un Sacrieur",
+  "classe": "Huppermage",
+  "probleme": "doublon",
+  "detail": "Adaptation d’un build déjà décrit dans builds-pros/top1-B.json (huppermage-azylen-2) : la Noblesse de Jahash Jurgen et le Muldo y figurent.",
+  "correction_proposee": "Garder l’entrée comme conseil d’adaptation et la relier à la fiche huppermage-azylen-2."
+ },
+ {
+  "lot": "lot-005",
+  "video": "hgJZg0BITIM",
+  "titre": "Pandawa (1v1) : équipement critique contre Iop, Sacrieur et Ouginak",
+  "classe": "Pandawa",
+  "probleme": "version",
+  "detail": "Version absente ou floue dans le contexte (« version du jeu non dite (après Unity) »), champ date absent. Vidéo publiée le 2026-11-06, donc avant la sortie de la 3.8 (2026-12-08).",
+  "correction_proposee": "Ajouter date 2026-11-06 et écrire « vidéo du 2026-11-06, avant 3.8 » dans le contexte."
+ },
+ {
+  "lot": "lot-005",
+  "video": "hgJZg0BITIM",
+  "titre": "Pandawa (1v1) : équipement eau contre un Sram",
+  "classe": "Pandawa",
+  "probleme": "version",
+  "detail": "Version absente ou floue dans le contexte (« version du jeu non dite (après Unity) »), champ date absent. Vidéo publiée le 2026-11-06, donc avant la sortie de la 3.8 (2026-12-08).",
+  "correction_proposee": "Ajouter date 2026-11-06 et écrire « vidéo du 2026-11-06, avant 3.8 » dans le contexte."
+ },
+ {
+  "lot": "lot-005",
+  "video": "hgJZg0BITIM",
+  "titre": "Pandawa (1v1) : équipement contre un Écaflip",
+  "classe": "Pandawa",
+  "probleme": "version",
+  "detail": "Version absente ou floue dans le contexte (« version du jeu non dite (après Unity) »), champ date absent. Vidéo publiée le 2026-11-06, donc avant la sortie de la 3.8 (2026-12-08).",
+  "correction_proposee": "Ajouter date 2026-11-06 et écrire « vidéo du 2026-11-06, avant 3.8 » dans le contexte."
+ },
+ {
+  "lot": "lot-005",
+  "video": "hgJZg0BITIM",
+  "titre": "Pandawa (1v1) : équipement contre un Roublard",
+  "classe": "Pandawa",
+  "probleme": "version",
+  "detail": "Version absente ou floue dans le contexte (« version du jeu non dite (après Unity) »), champ date absent. Vidéo publiée le 2026-11-06, donc avant la sortie de la 3.8 (2026-12-08).",
+  "correction_proposee": "Ajouter date 2026-11-06 et écrire « vidéo du 2026-11-06, avant 3.8 » dans le contexte."
+ },
+ {
+  "lot": "lot-005",
+  "video": "hgJZg0BITIM",
+  "titre": "Pandawa (1v1) : équipement critique contre Iop, Sacrieur et Ouginak",
+  "classe": "Pandawa",
+  "probleme": "doublon",
+  "detail": "Même build (classe, mode, créateur, vidéo) que la fiche pandawa-aminoo-3 de builds-pros/top1-A.json.",
+  "correction_proposee": "Garder la fiche pandawa-aminoo-3 comme référence ; ne pas afficher l’entrée du lot comme un build séparé."
+ },
+ {
+  "lot": "lot-005",
+  "video": "hgJZg0BITIM",
+  "titre": "Pandawa (1v1) : équipement eau contre un Sram",
+  "classe": "Pandawa",
+  "probleme": "doublon",
+  "detail": "Même build (classe, mode, créateur, vidéo) que la fiche pandawa-aminoo-1 de builds-pros/top1-A.json.",
+  "correction_proposee": "Garder la fiche pandawa-aminoo-1 comme référence ; ne pas afficher l’entrée du lot comme un build séparé."
+ },
+ {
+  "lot": "lot-005",
+  "video": "hgJZg0BITIM",
+  "titre": "Pandawa (1v1) : équipement contre un Écaflip",
+  "classe": "Pandawa",
+  "probleme": "doublon",
+  "detail": "Même build (classe, mode, créateur, vidéo) que la fiche pandawa-aminoo-2 de builds-pros/top1-A.json.",
+  "correction_proposee": "Garder la fiche pandawa-aminoo-2 comme référence ; ne pas afficher l’entrée du lot comme un build séparé."
+ },
+ {
+  "lot": "lot-005",
+  "video": "hgJZg0BITIM",
+  "titre": "Pandawa (1v1) : équipement critique contre Iop, Sacrieur et Ouginak",
+  "classe": "Pandawa",
+  "probleme": "vague",
+  "detail": "Aucune pièce nommée.",
+  "correction_proposee": "Reprendre les pièces de la fiche pandawa-aminoo-3 : Noblesse de Jahash Jurgen, Ceintacé, Dofus du Cauchemar."
+ },
+ {
+  "lot": "lot-005",
+  "video": "hgJZg0BITIM",
+  "titre": "Pandawa (1v1) : équipement contre un Roublard",
+  "classe": "Pandawa",
+  "probleme": "vague",
+  "detail": "Aucune pièce ni aucun chiffre : seulement initiative, dégâts et résistances.",
+  "correction_proposee": "Supprimer du type build, ou fondre dans un conseil contre Roublard."
+ },
+ {
+  "lot": "lot-006",
+  "video": "tDXep87-ngA",
+  "titre": "Zobal (1v1) : équipement Dagues de Srambad contre Sacrieur",
+  "classe": "Zobal",
+  "probleme": "version",
+  "detail": "Version absente ou floue dans le contexte (« date et version du jeu non dites »), champ date absent. Vidéo publiée le 2026-10-25, donc avant la sortie de la 3.8 (2026-12-08).",
+  "correction_proposee": "Ajouter date 2026-10-25 et écrire « vidéo du 2026-10-25, avant 3.8 » dans le contexte."
+ },
+ {
+  "lot": "lot-006",
+  "video": "tDXep87-ngA",
+  "titre": "Zobal (1v1) : l’équipement air de Samisampince",
+  "classe": "Zobal",
+  "probleme": "version",
+  "detail": "Version absente ou floue dans le contexte (« date et version du jeu non dites »), champ date absent. Vidéo publiée le 2026-10-25, donc avant la sortie de la 3.8 (2026-12-08).",
+  "correction_proposee": "Ajouter date 2026-10-25 et écrire « vidéo du 2026-10-25, avant 3.8 » dans le contexte."
+ },
+ {
+  "lot": "lot-006",
+  "video": "tDXep87-ngA",
+  "titre": "Zobal (1v1) : adapter le mode air contre un Steamer",
+  "classe": "Zobal",
+  "probleme": "version",
+  "detail": "Version absente ou floue dans le contexte (« date et version du jeu non dites »), champ date absent. Vidéo publiée le 2026-10-25, donc avant la sortie de la 3.8 (2026-12-08).",
+  "correction_proposee": "Ajouter date 2026-10-25 et écrire « vidéo du 2026-10-25, avant 3.8 » dans le contexte."
+ },
+ {
+  "lot": "lot-006",
+  "video": "tDXep87-ngA",
+  "titre": "Zobal (1v1) : adapter le mode air contre un Écaflip",
+  "classe": "Zobal",
+  "probleme": "version",
+  "detail": "Version absente ou floue dans le contexte (« date et version du jeu non dites »), champ date absent. Vidéo publiée le 2026-10-25, donc avant la sortie de la 3.8 (2026-12-08).",
+  "correction_proposee": "Ajouter date 2026-10-25 et écrire « vidéo du 2026-10-25, avant 3.8 » dans le contexte."
+ },
+ {
+  "lot": "lot-006",
+  "video": "tDXep87-ngA",
+  "titre": "Zobal (1v1) : équipement feu au marteau",
+  "classe": "Zobal",
+  "probleme": "version",
+  "detail": "Version absente ou floue dans le contexte (« date et version du jeu non dites »), champ date absent. Vidéo publiée le 2026-10-25, donc avant la sortie de la 3.8 (2026-12-08).",
+  "correction_proposee": "Ajouter date 2026-10-25 et écrire « vidéo du 2026-10-25, avant 3.8 » dans le contexte."
+ },
+ {
+  "lot": "lot-006",
+  "video": "tDXep87-ngA",
+  "titre": "Zobal (1v1) : équipement feu avec esquive",
+  "classe": "Zobal",
+  "probleme": "version",
+  "detail": "Version absente ou floue dans le contexte (« date et version du jeu non dites »), champ date absent. Vidéo publiée le 2026-10-25, donc avant la sortie de la 3.8 (2026-12-08).",
+  "correction_proposee": "Ajouter date 2026-10-25 et écrire « vidéo du 2026-10-25, avant 3.8 » dans le contexte."
+ },
+ {
+  "lot": "lot-006",
+  "video": "tDXep87-ngA",
+  "titre": "Zobal (1v1) : équipement Dagues de Srambad contre Sacrieur",
+  "classe": "Zobal",
+  "probleme": "doublon",
+  "detail": "Même build (classe, mode, créateur, vidéo) que la fiche zobal-samisampince-2 de builds-pros/top1-C.json.",
+  "correction_proposee": "Garder la fiche zobal-samisampince-2 comme référence ; ne pas afficher l’entrée du lot comme un build séparé."
+ },
+ {
+  "lot": "lot-006",
+  "video": "tDXep87-ngA",
+  "titre": "Zobal (1v1) : l’équipement air de Samisampince",
+  "classe": "Zobal",
+  "probleme": "doublon",
+  "detail": "Même build (classe, mode, créateur, vidéo) que la fiche zobal-samisampince-1 de builds-pros/top1-C.json.",
+  "correction_proposee": "Garder la fiche zobal-samisampince-1 comme référence ; ne pas afficher l’entrée du lot comme un build séparé."
+ },
+ {
+  "lot": "lot-006",
+  "video": "tDXep87-ngA",
+  "titre": "Zobal (1v1) : adapter le mode air contre un Steamer",
+  "classe": "Zobal",
+  "probleme": "doublon",
+  "detail": "Adaptation d’un build déjà décrit dans builds-pros/top1-C.json (zobal-samisampince-1) : le Bouftor et l’échange avec l’Ivoire y figurent.",
+  "correction_proposee": "Garder l’entrée comme conseil d’adaptation et la relier à la fiche zobal-samisampince-1."
+ },
+ {
+  "lot": "lot-006",
+  "video": "tDXep87-ngA",
+  "titre": "Zobal (1v1) : adapter le mode air contre un Écaflip",
+  "classe": "Zobal",
+  "probleme": "doublon",
+  "detail": "Adaptation d’un build déjà décrit dans builds-pros/top1-C.json (zobal-samisampince-1) : le Raknaille y figure.",
+  "correction_proposee": "Garder l’entrée comme conseil d’adaptation et la relier à la fiche zobal-samisampince-1."
+ },
+ {
+  "lot": "lot-006",
+  "video": "tDXep87-ngA",
+  "titre": "Zobal (1v1) : équipement feu au marteau",
+  "classe": "Zobal",
+  "probleme": "doublon",
+  "detail": "Même build (classe, mode, créateur, vidéo) que la fiche zobal-samisampince-3 de builds-pros/top1-C.json. Les entrées « marteau » et « avec esquive » du lot sont réunies dans cette seule fiche.",
+  "correction_proposee": "Garder la fiche zobal-samisampince-3 comme référence ; ne pas afficher l’entrée du lot comme un build séparé."
+ },
+ {
+  "lot": "lot-006",
+  "video": "tDXep87-ngA",
+  "titre": "Zobal (1v1) : équipement feu avec esquive",
+  "classe": "Zobal",
+  "probleme": "doublon",
+  "detail": "Même build (classe, mode, créateur, vidéo) que la fiche zobal-samisampince-3 de builds-pros/top1-C.json. Les entrées « marteau » et « avec esquive » du lot sont réunies dans cette seule fiche.",
+  "correction_proposee": "Garder la fiche zobal-samisampince-3 comme référence ; ne pas afficher l’entrée du lot comme un build séparé."
+ },
+ {
+  "lot": "lot-006",
+  "video": "tDXep87-ngA",
+  "titre": "Zobal (1v1) : équipement feu au marteau",
+  "classe": "Zobal",
+  "probleme": "vague",
+  "detail": "Seul le Dofus Ébène est nommé ; le marteau n’a pas de nom (la fiche zobal-samisampince-3 dit aussi « nom non dit »).",
+  "correction_proposee": "Garder seulement si la vidéo permet d’identifier le marteau."
+ },
+ {
+  "lot": "lot-007",
+  "video": "kjX0fqFH_fg",
+  "titre": "Sram (1v1) : équipement terre pour tuer vite",
+  "classe": "Sram",
+  "probleme": "version",
+  "detail": "Version absente ou floue dans le contexte (« date et version du jeu non dites »), champ date absent. Vidéo publiée le 2026-11-26, donc avant la sortie de la 3.8 (2026-12-08).",
+  "correction_proposee": "Ajouter date 2026-11-26 et écrire « vidéo du 2026-11-26, avant 3.8 » dans le contexte."
+ },
+ {
+  "lot": "lot-007",
+  "video": "kjX0fqFH_fg",
+  "titre": "Sram (1v1) : équipement air très résistant",
+  "classe": "Sram",
+  "probleme": "version",
+  "detail": "Version absente ou floue dans le contexte (« date et version du jeu non dites »), champ date absent. Vidéo publiée le 2026-11-26, donc avant la sortie de la 3.8 (2026-12-08).",
+  "correction_proposee": "Ajouter date 2026-11-26 et écrire « vidéo du 2026-11-26, avant 3.8 » dans le contexte."
+ },
+ {
+  "lot": "lot-007",
+  "video": "kjX0fqFH_fg",
+  "titre": "Sram (1v1) : équipement eau contre un Huppermage",
+  "classe": "Sram",
+  "probleme": "version",
+  "detail": "Version absente ou floue dans le contexte (« date et version du jeu non dites »), champ date absent. Vidéo publiée le 2026-11-26, donc avant la sortie de la 3.8 (2026-12-08).",
+  "correction_proposee": "Ajouter date 2026-11-26 et écrire « vidéo du 2026-11-26, avant 3.8 » dans le contexte."
+ },
+ {
+  "lot": "lot-007",
+  "video": "kjX0fqFH_fg",
+  "titre": "Sram (1v1) : équipement feu tout en dégâts",
+  "classe": "Sram",
+  "probleme": "version",
+  "detail": "Version absente ou floue dans le contexte (« date et version du jeu non dites »), champ date absent. Vidéo publiée le 2026-11-26, donc avant la sortie de la 3.8 (2026-12-08).",
+  "correction_proposee": "Ajouter date 2026-11-26 et écrire « vidéo du 2026-11-26, avant 3.8 » dans le contexte."
+ },
+ {
+  "lot": "lot-007",
+  "video": "kjX0fqFH_fg",
+  "titre": "Sram (1v1) : équipement feu dommages de poussée",
+  "classe": "Sram",
+  "probleme": "version",
+  "detail": "Version absente ou floue dans le contexte (« date et version du jeu non dites »), champ date absent. Vidéo publiée le 2026-11-26, donc avant la sortie de la 3.8 (2026-12-08).",
+  "correction_proposee": "Ajouter date 2026-11-26 et écrire « vidéo du 2026-11-26, avant 3.8 » dans le contexte."
+ },
+ {
+  "lot": "lot-007",
+  "video": "kjX0fqFH_fg",
+  "titre": "Sram (1v1) : équipement terre pour tuer vite",
+  "classe": "Sram",
+  "probleme": "doublon",
+  "detail": "Même build (classe, mode, créateur, vidéo) que la fiche sram-kayzs-ixdey-2 de builds-pros/top1-C.json.",
+  "correction_proposee": "Garder la fiche sram-kayzs-ixdey-2 comme référence ; ne pas afficher l’entrée du lot comme un build séparé."
+ },
+ {
+  "lot": "lot-007",
+  "video": "kjX0fqFH_fg",
+  "titre": "Sram (1v1) : équipement air très résistant",
+  "classe": "Sram",
+  "probleme": "doublon",
+  "detail": "Même build (classe, mode, créateur, vidéo) que la fiche sram-kayzs-ixdey-1 de builds-pros/top1-C.json.",
+  "correction_proposee": "Garder la fiche sram-kayzs-ixdey-1 comme référence ; ne pas afficher l’entrée du lot comme un build séparé."
+ },
+ {
+  "lot": "lot-007",
+  "video": "kjX0fqFH_fg",
+  "titre": "Sram (1v1) : équipement eau contre un Huppermage",
+  "classe": "Sram",
+  "probleme": "doublon",
+  "detail": "Même build (classe, mode, créateur, vidéo) que la fiche sram-kayzs-ixdey-3 de builds-pros/top1-C.json.",
+  "correction_proposee": "Garder la fiche sram-kayzs-ixdey-3 comme référence ; ne pas afficher l’entrée du lot comme un build séparé."
+ },
+ {
+  "lot": "lot-007",
+  "video": "kjX0fqFH_fg",
+  "titre": "Sram (1v1) : équipement feu tout en dégâts",
+  "classe": "Sram",
+  "probleme": "vague",
+  "detail": "Seul le Dofus Nébuleux est nommé, aucune pièce d’équipement.",
+  "correction_proposee": "Passer en conseil de jeu (pièges, double, Fragmentation)."
+ },
+ {
+  "lot": "lot-007",
+  "video": "kjX0fqFH_fg",
+  "titre": "Sram (1v1) : équipement feu dommages de poussée",
+  "classe": "Sram",
+  "probleme": "vague",
+  "detail": "Aucune pièce nommée : l’entrée décrit une façon de jouer.",
+  "correction_proposee": "Passer en conseil de jeu."
+ },
+ {
+  "lot": "lot-008",
+  "video": "Jz8firCH_7c",
+  "titre": "Crâ (1v1) : le mode terre/eau de base",
+  "classe": "Crâ",
+  "probleme": "version",
+  "detail": "Version absente ou floue dans le contexte (« date non vérifiée, après la refonte du Crâ »), champ date absent. Vidéo publiée le 2026-10-13, donc avant la sortie de la 3.8 (2026-12-08).",
+  "correction_proposee": "Ajouter date 2026-10-13 et écrire « vidéo du 2026-10-13, avant 3.8 » dans le contexte."
+ },
+ {
+  "lot": "lot-008",
+  "video": "Jz8firCH_7c",
+  "titre": "Crâ (1v1) : le mode eau critique",
+  "classe": "Crâ",
+  "probleme": "version",
+  "detail": "Version absente ou floue dans le contexte (« date non vérifiée, après la refonte du Crâ »), champ date absent. Vidéo publiée le 2026-10-13, donc avant la sortie de la 3.8 (2026-12-08).",
+  "correction_proposee": "Ajouter date 2026-10-13 et écrire « vidéo du 2026-10-13, avant 3.8 » dans le contexte."
+ },
+ {
+  "lot": "lot-008",
+  "video": "Jz8firCH_7c",
+  "titre": "Crâ (1v1) : le mode feu",
+  "classe": "Crâ",
+  "probleme": "version",
+  "detail": "Version absente ou floue dans le contexte (« date non vérifiée, après la refonte du Crâ »), champ date absent. Vidéo publiée le 2026-10-13, donc avant la sortie de la 3.8 (2026-12-08).",
+  "correction_proposee": "Ajouter date 2026-10-13 et écrire « vidéo du 2026-10-13, avant 3.8 » dans le contexte."
+ },
+ {
+  "lot": "lot-008",
+  "video": "Jz8firCH_7c",
+  "titre": "Crâ (1v1) : le mode air à tout faire",
+  "classe": "Crâ",
+  "probleme": "version",
+  "detail": "Version absente ou floue dans le contexte (« date non vérifiée, après la refonte du Crâ »), champ date absent. Vidéo publiée le 2026-10-13, donc avant la sortie de la 3.8 (2026-12-08).",
+  "correction_proposee": "Ajouter date 2026-10-13 et écrire « vidéo du 2026-10-13, avant 3.8 » dans le contexte."
+ },
+ {
+  "lot": "lot-008",
+  "video": "Jz8firCH_7c",
+  "titre": "Crâ (1v1) : le mode terre/eau de base",
+  "classe": "Crâ",
+  "probleme": "doublon",
+  "detail": "Même build (classe, mode, créateur, vidéo) que la fiche cra-barry-1 de builds-pros/top1-C.json.",
+  "correction_proposee": "Garder la fiche cra-barry-1 comme référence ; ne pas afficher l’entrée du lot comme un build séparé."
+ },
+ {
+  "lot": "lot-008",
+  "video": "Jz8firCH_7c",
+  "titre": "Crâ (1v1) : le mode feu",
+  "classe": "Crâ",
+  "probleme": "doublon",
+  "detail": "Même build (classe, mode, créateur, vidéo) que la fiche cra-barry-2 de builds-pros/top1-C.json.",
+  "correction_proposee": "Garder la fiche cra-barry-2 comme référence ; ne pas afficher l’entrée du lot comme un build séparé."
+ },
+ {
+  "lot": "lot-008",
+  "video": "Jz8firCH_7c",
+  "titre": "Crâ (1v1) : le mode terre/eau de base",
+  "classe": "Crâ",
+  "probleme": "vague",
+  "detail": "Aucune pièce nommée, seulement des objectifs de statistiques.",
+  "correction_proposee": "Reprendre la fiche cra-barry-1 : Panoplie du Sanctuaire des Jardins éternels, Dragodinde, Dofus Nébuleux."
+ },
+ {
+  "lot": "lot-008",
+  "video": "Jz8firCH_7c",
+  "titre": "Crâ (1v1) : le mode eau critique",
+  "classe": "Crâ",
+  "probleme": "vague",
+  "detail": "Aucune pièce nommée, seulement des objectifs de statistiques.",
+  "correction_proposee": "Compléter depuis la vidéo ou passer en conseil général."
+ },
+ {
+  "lot": "lot-008",
+  "video": "Jz8firCH_7c",
+  "titre": "Crâ (1v1) : le mode air à tout faire",
+  "classe": "Crâ",
+  "probleme": "vague",
+  "detail": "Aucune pièce nommée ; la fiche cra-barry-3 est un autre mode air (anti-invocations), à ne pas recopier ici.",
+  "correction_proposee": "Compléter depuis la vidéo ou passer en conseil général."
+ },
+ {
+  "lot": "lot-009",
+  "video": "LQW2GN9w3JI",
+  "titre": "Sadida (1v1) : le mode Srambad en deux éléments",
+  "classe": "Sadida",
+  "probleme": "version",
+  "detail": "Version absente ou floue dans le contexte (« date non vérifiée, après Unity »), champ date absent. Vidéo publiée le 2026-10-02, donc avant la sortie de la 3.8 (2026-12-08).",
+  "correction_proposee": "Ajouter date 2026-10-02 et écrire « vidéo du 2026-10-02, avant 3.8 » dans le contexte."
+ },
+ {
+  "lot": "lot-009",
+  "video": "LQW2GN9w3JI",
+  "titre": "Sadida (1v1) : le mode retrait PM",
+  "classe": "Sadida",
+  "probleme": "version",
+  "detail": "Version absente ou floue dans le contexte (« date non vérifiée, après Unity »), champ date absent. Vidéo publiée le 2026-10-02, donc avant la sortie de la 3.8 (2026-12-08).",
+  "correction_proposee": "Ajouter date 2026-10-02 et écrire « vidéo du 2026-10-02, avant 3.8 » dans le contexte."
+ },
+ {
+  "lot": "lot-009",
+  "video": "LQW2GN9w3JI",
+  "titre": "Sadida (1v1) : le mode Srambad en deux éléments",
+  "classe": "Sadida",
+  "probleme": "doublon",
+  "detail": "Même build (classe, mode, créateur, vidéo) que la fiche sadida-kathar-1 de builds-pros/top1-D.json.",
+  "correction_proposee": "Garder la fiche sadida-kathar-1 comme référence ; ne pas afficher l’entrée du lot comme un build séparé."
+ },
+ {
+  "lot": "lot-009",
+  "video": "LQW2GN9w3JI",
+  "titre": "Sadida (1v1) : le mode retrait PM",
+  "classe": "Sadida",
+  "probleme": "doublon",
+  "detail": "Même build (classe, mode, créateur, vidéo) que la fiche sadida-kathar-2 de builds-pros/top1-D.json.",
+  "correction_proposee": "Garder la fiche sadida-kathar-2 comme référence ; ne pas afficher l’entrée du lot comme un build séparé."
+ },
+ {
+  "lot": "lot-010",
+  "video": "e-Btg9h9JCo",
+  "titre": "Xélor (1v1) : le mode terre contre Xélor",
+  "classe": "Xélor",
+  "probleme": "version",
+  "detail": "Version absente ou floue dans le contexte (« date non vérifiée, après Unity »), champ date absent. Vidéo publiée le 2026-09-16, donc avant la sortie de la 3.8 (2026-12-08).",
+  "correction_proposee": "Ajouter date 2026-09-16 et écrire « vidéo du 2026-09-16, avant 3.8 » dans le contexte."
+ },
+ {
+  "lot": "lot-010",
+  "video": "e-Btg9h9JCo",
+  "titre": "Xélor (1v1) : le mode multi-éléments sans critique",
+  "classe": "Xélor",
+  "probleme": "version",
+  "detail": "Version absente ou floue dans le contexte (« date non vérifiée, après Unity »), champ date absent. Vidéo publiée le 2026-09-16, donc avant la sortie de la 3.8 (2026-12-08).",
+  "correction_proposee": "Ajouter date 2026-09-16 et écrire « vidéo du 2026-09-16, avant 3.8 » dans le contexte."
+ },
+ {
+  "lot": "lot-010",
+  "video": "e-Btg9h9JCo",
+  "titre": "Xélor (1v1) : le mode multi-éléments sans critique",
+  "classe": "Xélor",
+  "probleme": "objet",
+  "detail": "« Compter sur le passif de la Noblesse pour monter jusqu’à 50 % » laisse croire à 50 % partout : les 20 % du passif sont partagés entre les éléments reçus (dofusdude). À partir de 30 %, 50 % n’est possible que dans un seul élément à la fois.",
+  "correction_proposee": "Préciser « jusqu’à 50 % dans l’élément qui te frappe, si l’adversaire n’en joue qu’un »."
+ },
+ {
+  "lot": "lot-010",
+  "video": "e-Btg9h9JCo",
+  "titre": "Xélor (1v1) : le mode terre contre Xélor",
+  "classe": "Xélor",
+  "probleme": "doublon",
+  "detail": "Même build (classe, mode, créateur, vidéo) que la fiche xelor-escargot-1 de builds-pros/top1-D.json.",
+  "correction_proposee": "Garder la fiche xelor-escargot-1 comme référence ; ne pas afficher l’entrée du lot comme un build séparé."
+ },
+ {
+  "lot": "lot-010",
+  "video": "e-Btg9h9JCo",
+  "titre": "Xélor (1v1) : le mode multi-éléments sans critique",
+  "classe": "Xélor",
+  "probleme": "doublon",
+  "detail": "Même build (classe, mode, créateur, vidéo) que la fiche xelor-escargot-2 de builds-pros/top1-D.json.",
+  "correction_proposee": "Garder la fiche xelor-escargot-2 comme référence ; ne pas afficher l’entrée du lot comme un build séparé."
+ },
+ {
+  "lot": "lot-011",
+  "video": "0CqIVoclSAk",
+  "titre": "Féca (2v2/3v3) : le mode Mekamouth à 30 % de résistance distance",
+  "classe": "Féca",
+  "probleme": "doublon",
+  "detail": "Même build (classe, mode, créateur, vidéo) que la fiche feca-tetra-mekamouth-multi de builds-pros/i-2.json.",
+  "correction_proposee": "Garder la fiche feca-tetra-mekamouth-multi comme référence ; ne pas afficher l’entrée du lot comme un build séparé."
+ },
+ {
+  "lot": "lot-011",
+  "video": "QY_Czul8FZA",
+  "titre": "Féca (1v1) : le mode air critique",
+  "classe": "Féca",
+  "probleme": "doublon",
+  "detail": "Même build (classe, mode, créateur, vidéo) que la fiche feca-tetra-air-crit-1v1 de builds-pros/i-2.json.",
+  "correction_proposee": "Garder la fiche feca-tetra-air-crit-1v1 comme référence ; ne pas afficher l’entrée du lot comme un build séparé."
+ },
+ {
+  "lot": "lot-011",
+  "video": "esECWJOuCJc",
+  "titre": "Féca (2v2/3v3) : le mode Mekamouth avec la cape de Jahash",
+  "classe": "Féca",
+  "probleme": "doublon",
+  "detail": "Très proche de lot-011 « le mode Mekamouth à 30 % de résistance distance » (même créateur, autre vidéo, 0CqIVoclSAk) : mêmes coiffe, bouclier, bottes, bêche et écrou. Changent la cape (Jahash au lieu de Rykke Errel) et le reste.",
+  "correction_proposee": "Présenter comme la version de septembre du même mode, reliée à la fiche feca-tetra-mekamouth-multi."
+ },
+ {
+  "lot": "lot-011",
+  "video": "0CqIVoclSAk",
+  "titre": "Féca (2v2/3v3) : le mode feu soin et retrait PM",
+  "classe": "Féca",
+  "probleme": "vague",
+  "detail": "Aucune pièce d’équipement nommée : seulement une Prytek et, en option, le Sylvestre.",
+  "correction_proposee": "Le sous-titre laisse entendre deux pièces de la Harpinoplie (« arc pendentif » et « kapi » : Harpendentif et Capille, présents sur dofusdude). À confirmer à l’image avant ajout."
+ },
+ {
+  "lot": "lot-011",
+  "video": "0CqIVoclSAk",
+  "titre": "Féca (2v2) : le mode air, moins cher et surprenant",
+  "classe": "Féca",
+  "probleme": "vague",
+  "detail": "Aucune pièce nommée. Le créateur dit lui-même que le mode date de la saison précédente et qu’il existe sûrement mieux.",
+  "correction_proposee": "Compléter à l’image ou retirer du type build."
+ },
+ {
+  "lot": "lot-013",
+  "video": "5l997jkMUMk",
+  "titre": "Féca (PvM) : le mode feu retrait PM",
+  "classe": "Féca",
+  "probleme": "version",
+  "detail": "« avant 3.8 » est juste, mais trop large : les chiffres cités (200 de retrait PM, 1 500 de statistiques) sont ceux du premier stuff de la vidéo, étiqueté « Féca Feu RetPM, Opti 3.1 » dans la description du créateur. La version « Adapté 3.6 » est un autre stuff, à 210 de retrait PM.",
+  "correction_proposee": "Préciser « stuff étiqueté 3.1 par le créateur » dans le contexte, ou reprendre la version adaptée 3.6."
+ },
+ {
+  "lot": "lot-013",
+  "video": "ejCBiaqWYHw",
+  "titre": "Féca (1v1) : la variante retrait PA plus résistante",
+  "classe": "Féca",
+  "probleme": "objet",
+  "detail": "« La Lav’Hache retire un PA : potentiellement 10 PA en un tour » attribue à l’arme un total qui vient surtout des glyphes et sorts : le sous-titre compte -3, -3, -2, puis -1 et -1. La hache ne retire que 1 PA par coup, pour 3 PA (dofusdude).",
+  "correction_proposee": "Écrire « avec les glyphes, le total peut atteindre 10 PA en un tour si rien n’est esquivé »."
+ },
+ {
+  "lot": "lot-013",
+  "video": "5l997jkMUMk",
+  "titre": "Féca (PvM) : le mode feu retrait PM",
+  "classe": "Féca",
+  "probleme": "vague",
+  "detail": "Aucune pièce nommée, seulement deux chiffres et des sorts.",
+  "correction_proposee": "La description de la vidéo donne le lien du stuff (opti 3.1 : https://d-bk.net/fr/d/1NVDL ; adapté 3.6 : https://d-bk.net/fr/d/1NVDK)."
+ },
+ {
+  "lot": "lot-013",
+  "video": "5l997jkMUMk",
+  "titre": "Féca (PvM) : le mode air au corps à corps",
+  "classe": "Féca",
+  "probleme": "vague",
+  "detail": "Aucune pièce nommée : « des dagues » sans nom.",
+  "correction_proposee": "La description de la vidéo parle du mode « Viandargh » : dagues probables, Hachoirs de Viandargh (dagues air de niveau 195 sur dofusdude). Lien du stuff : https://d-bk.net/fr/d/1My2n."
+ },
+ {
+  "lot": "lot-014",
+  "video": "m0q-lHdTCAI",
+  "titre": "Écaflip : équipement do crit et do pou",
+  "classe": "Écaflip",
+  "probleme": "doublon",
+  "detail": "Même build (classe, mode, créateur, vidéo) que la fiche ecaflip-sapeuh-i2 de builds-pros/i-3.json.",
+  "correction_proposee": "Garder la fiche ecaflip-sapeuh-i2 comme référence ; ne pas afficher l’entrée du lot comme un build séparé."
+ },
+ {
+  "lot": "lot-014",
+  "video": "9Wlh0PLxsiA",
+  "titre": "Écaflip : équipement feu critique résistant",
+  "classe": "Écaflip",
+  "probleme": "doublon",
+  "detail": "Même build (classe, mode, créateur, vidéo) que la fiche ecaflip-himala-i1 de builds-pros/i-3.json.",
+  "correction_proposee": "Garder la fiche ecaflip-himala-i1 comme référence ; ne pas afficher l’entrée du lot comme un build séparé."
+ }
+]

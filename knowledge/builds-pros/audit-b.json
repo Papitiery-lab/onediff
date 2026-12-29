@@ -1,0 +1,524 @@
+[
+ {
+  "lot": "lot-015",
+  "video": "dsrpIXonYcQ",
+  "titre": "Xélor (1v1) : l’équipement Srambad d’infiniteaz",
+  "classe": "Xélor",
+  "probleme": "doublon",
+  "detail": "Même build (classe, mode, créateur, vidéo) que la fiche xelor-infiniteaz-i1 de builds-pros/i-3.json. Presque le même équipement est aussi décrit dans lot-035 (vidéo C5Hmlmz5qlg du 2026-12-17, INFI, même créateur) : mêmes dagues, légendaires, Goule et Dofus.",
+  "correction_proposee": "Garder la fiche xelor-infiniteaz-i1 comme référence ; ne pas afficher l’entrée du lot comme un build séparé. Relier aussi l’entrée de l’autre lot."
+ },
+ {
+  "lot": "lot-016",
+  "video": "QsrlJj3OAjw",
+  "titre": "Iop (1v1) : le mode eau Reine des Voleurs",
+  "classe": "Iop",
+  "probleme": "doublon",
+  "detail": "Même build (classe, mode, créateur, vidéo) que la fiche iop-infiniteaz-1 de builds-pros/i-1.json.",
+  "correction_proposee": "Garder la fiche iop-infiniteaz-1 comme référence ; ne pas afficher l’entrée du lot comme un build séparé."
+ },
+ {
+  "lot": "lot-016",
+  "video": "QsrlJj3OAjw",
+  "titre": "Iop (1v1) : une version moins chère sans les légendaires",
+  "classe": "Iop",
+  "probleme": "doublon",
+  "detail": "Variante, même vidéo, du build déjà décrit dans la fiche iop-infiniteaz-1 de builds-pros/i-1.json.",
+  "correction_proposee": "Garder l’entrée comme conseil d’adaptation et la relier à la fiche iop-infiniteaz-1."
+ },
+ {
+  "lot": "lot-016",
+  "video": "Mu8QdIjMlGo",
+  "titre": "Osamodas (1v1) : le mode air Reine des Voleurs, Valet Veinard et Psikopompe",
+  "classe": "Osamodas",
+  "probleme": "doublon",
+  "detail": "Même build (classe, mode, créateur, vidéo) que la fiche osamodas-infi-air-1v1 de builds-pros/i-2.json.",
+  "correction_proposee": "Garder la fiche osamodas-infi-air-1v1 comme référence ; ne pas afficher l’entrée du lot comme un build séparé."
+ },
+ {
+  "lot": "lot-016",
+  "video": "4oMTUzJ4qec",
+  "titre": "Forgelance (1v1) : le mode feu à 1 800 de statistiques",
+  "classe": "Forgelance",
+  "probleme": "doublon",
+  "detail": "Même build (classe, mode, créateur, vidéo) que la fiche forgelance-infiniteaz-1 de builds-pros/i-1.json.",
+  "correction_proposee": "Garder la fiche forgelance-infiniteaz-1 comme référence ; ne pas afficher l’entrée du lot comme un build séparé."
+ },
+ {
+  "lot": "lot-016",
+  "video": "oelDkosH1gM",
+  "titre": "Steamer (1v1) : le mode terre à quatre pièces du Vénérable Endormi",
+  "classe": "Steamer",
+  "probleme": "doublon",
+  "detail": "Même build (classe, mode, créateur, vidéo) que la fiche steamer-infiniteaz-i1 de builds-pros/i-3.json.",
+  "correction_proposee": "Garder la fiche steamer-infiniteaz-i1 comme référence ; ne pas afficher l’entrée du lot comme un build séparé."
+ },
+ {
+  "lot": "lot-017",
+  "video": "Gb3S-67FQjk",
+  "titre": "Pandawa eau (1v1) : mode distance avec dracorunes",
+  "classe": "Pandawa",
+  "probleme": "doublon",
+  "detail": "Même build (classe, mode, créateur, vidéo) que la fiche pandawa-sapeuh-eau-1v1 de builds-pros/i-2.json.",
+  "correction_proposee": "Garder la fiche pandawa-sapeuh-eau-1v1 comme référence ; ne pas afficher l’entrée du lot comme un build séparé."
+ },
+ {
+  "lot": "lot-018",
+  "video": "lv7OBbDGb70",
+  "titre": "Sadida eau : l’équipement dommages fixes draconisé",
+  "classe": "Sadida",
+  "probleme": "objet",
+  "detail": "« un Muldo d’Azur » : la monture s’appelle « Muldo Azur » sur dofusdude (1 PM et 40 dommages eau).",
+  "correction_proposee": "Écrire « Muldo Azur »."
+ },
+ {
+  "lot": "lot-018",
+  "video": "C8lX7GjxNT4",
+  "titre": "Sacrieur terre : la version à passifs",
+  "classe": "Sacrieur",
+  "probleme": "doublon",
+  "detail": "Même build (classe, mode, créateur, vidéo) que la fiche sacrieur-himaladofus-1 de builds-pros/i-1.json.",
+  "correction_proposee": "Garder la fiche sacrieur-himaladofus-1 comme référence ; ne pas afficher l’entrée du lot comme un build séparé."
+ },
+ {
+  "lot": "lot-018",
+  "video": "C8lX7GjxNT4",
+  "titre": "Sacrieur terre : la version double Brouce, moins chère",
+  "classe": "Sacrieur",
+  "probleme": "doublon",
+  "detail": "Variante, même vidéo, du build déjà décrit dans la fiche sacrieur-himaladofus-1 de builds-pros/i-1.json.",
+  "correction_proposee": "Garder l’entrée comme conseil d’adaptation et la relier à la fiche sacrieur-himaladofus-1."
+ },
+ {
+  "lot": "lot-018",
+  "video": "zmsLofamDDk",
+  "titre": "Roublard air/feu : l’équipement draconisé",
+  "classe": "Roublard",
+  "probleme": "doublon",
+  "detail": "Même build (classe, mode, créateur, vidéo) que la fiche roublard-himala-i1 de builds-pros/i-3.json. Le même mode est aussi décrit dans lot-034 (vidéo SDymXd45lb8 du 2026-12-08, Himala, même créateur), avant et pendant la pose des dracorunes.",
+  "correction_proposee": "Garder la fiche roublard-himala-i1 comme référence ; ne pas afficher l’entrée du lot comme un build séparé. Relier aussi l’entrée de l’autre lot."
+ },
+ {
+  "lot": "lot-019",
+  "video": "RQESOWUDrCY",
+  "titre": "Bellaphone Air (1v1) : boucliers, mobilité et érosion",
+  "classe": "Bellaphone",
+  "probleme": "vague",
+  "detail": "Aucune pièce nommée : seulement une lignée et des sorts.",
+  "correction_proposee": "Changer kind (conseil de sorts), ou compléter depuis l’image de la vidéo."
+ },
+ {
+  "lot": "lot-019",
+  "video": "tF2-qs5uepQ",
+  "titre": "Bellaphone Terre (1v1) : la version pour le miroir",
+  "classe": "Bellaphone",
+  "probleme": "vague",
+  "detail": "Aucune pièce portée nommée : seulement Tacheté et Scintillant, et des résistances à viser.",
+  "correction_proposee": "Compléter depuis l’image de la vidéo, ou passer en conseil général."
+ },
+ {
+  "lot": "lot-019",
+  "video": "G8KS-HoBU6A",
+  "titre": "Bellaphone Terre (1v1) : le mode retrait PA du top 1",
+  "classe": "Bellaphone",
+  "probleme": "vague",
+  "detail": "Aucune pièce portée nommée : seulement la lignée Émeraude et le Scintillant à enlever.",
+  "correction_proposee": "Compléter depuis l’image de la vidéo, ou passer en conseil général."
+ },
+ {
+  "lot": "lot-020",
+  "video": "dKDwxB8SqCI",
+  "titre": "Iop feu (3v3) : le mode « double Tumulte » avec le marteau qui frappe à distance",
+  "classe": "Iop",
+  "probleme": "doublon",
+  "detail": "Même build (classe, mode, créateur, vidéo) que la fiche iop-sapeuh-1 de builds-pros/i-1.json.",
+  "correction_proposee": "Garder la fiche iop-sapeuh-1 comme référence ; ne pas afficher l’entrée du lot comme un build séparé."
+ },
+ {
+  "lot": "lot-020",
+  "video": "1hQDrAbDqfY",
+  "titre": "Iop air (1v1) : Aiguille de Psikopompe et Zénith pour tuer au tour 3",
+  "classe": "Iop",
+  "probleme": "objet",
+  "detail": "« l’Acrobate, qui donne 6 % de critique » : sur dofusdude, Acrobate donne 3 % (et 30 agilité). C’est Acrobate majeur qui donne 6 % (et 60 agilité).",
+  "correction_proposee": "Écrire « Acrobate majeur »."
+ },
+ {
+  "lot": "lot-020",
+  "video": "Qc-edVnRWA4",
+  "titre": "Osamodas air poussée : le tour à 16 PA contre un mur",
+  "classe": "Osamodas",
+  "probleme": "vague",
+  "detail": "Aucune pièce portée : c’est un enchaînement de sorts, pas un équipement.",
+  "correction_proposee": "Changer kind (plan) et relier à l’entrée Osamodas air de la même vidéo."
+ },
+ {
+  "lot": "lot-020",
+  "video": "FweFOWWeh74",
+  "titre": "Forgelance air poussée : l’enchaînement Charge Héroïque et Dégagement",
+  "classe": "Forgelance",
+  "probleme": "vague",
+  "detail": "Aucune pièce portée : c’est un enchaînement de sorts, pas un équipement.",
+  "correction_proposee": "Changer kind (plan) et relier à l’entrée Forgelance air de la même vidéo."
+ },
+ {
+  "lot": "lot-021",
+  "video": "ovU6iVxWgJ0",
+  "titre": "Enutrof feu (1v1) : le mode Pestilence et marteau Massier",
+  "classe": "Enutrof",
+  "probleme": "objet",
+  "detail": "« Dragodinde Orchidée (400 vitalité, 90 intelligence, 70 puissance) » : la Dragodinde Orchidée donne 400 vitalité et 120 intelligence. Les chiffres cités sont ceux de la Dragodinde Ivoire et Orchidée.",
+  "correction_proposee": "Écrire « Dragodinde Ivoire et Orchidée ». Corriger aussi la monture de la fiche enutrof-tetra-feu-1v1 (builds-pros/i-2.json)."
+ },
+ {
+  "lot": "lot-021",
+  "video": "ovU6iVxWgJ0",
+  "titre": "Enutrof feu (1v1) : le mode Pestilence et marteau Massier",
+  "classe": "Enutrof",
+  "probleme": "doublon",
+  "detail": "Même build (classe, mode, créateur, vidéo) que la fiche enutrof-tetra-feu-1v1 de builds-pros/i-2.json.",
+  "correction_proposee": "Garder la fiche enutrof-tetra-feu-1v1 comme référence ; ne pas afficher l’entrée du lot comme un build séparé."
+ },
+ {
+  "lot": "lot-021",
+  "video": "oXklwX5nlQw",
+  "titre": "Ouginak air (1v1) : le mode Jahash et Psikopompe",
+  "classe": "Ouginak",
+  "probleme": "doublon",
+  "detail": "Même build (classe, mode, créateur, vidéo) que la fiche ouginak-tetrapleg-i2 de builds-pros/i-3.json.",
+  "correction_proposee": "Garder la fiche ouginak-tetrapleg-i2 comme référence ; ne pas afficher l’entrée du lot comme un build séparé."
+ },
+ {
+  "lot": "lot-021",
+  "video": "oXklwX5nlQw",
+  "titre": "Ouginak air : la variante esquive et résistance critique",
+  "classe": "Ouginak",
+  "probleme": "doublon",
+  "detail": "Variante, même vidéo, du build déjà décrit dans la fiche ouginak-tetrapleg-i2 de builds-pros/i-3.json.",
+  "correction_proposee": "Garder l’entrée comme conseil d’adaptation et la relier à la fiche ouginak-tetrapleg-i2."
+ },
+ {
+  "lot": "lot-021",
+  "video": "oXklwX5nlQw",
+  "titre": "Ouginak air : la variante esquive et résistance critique",
+  "classe": "Ouginak",
+  "probleme": "vague",
+  "detail": "Aucune pièce nommée : seulement des statistiques à viser.",
+  "correction_proposee": "Fusionner avec l’entrée principale du même Ouginak air, comme variante."
+ },
+ {
+  "lot": "lot-021",
+  "video": "QhhzE4Lnp78",
+  "titre": "Ouginak feu (1v1) : le mode retrait PM",
+  "classe": "Ouginak",
+  "probleme": "doublon",
+  "detail": "Même build (classe, mode, créateur, vidéo) que la fiche ouginak-tetrapleg-i3 de builds-pros/i-3.json.",
+  "correction_proposee": "Garder la fiche ouginak-tetrapleg-i3 comme référence ; ne pas afficher l’entrée du lot comme un build séparé."
+ },
+ {
+  "lot": "lot-021",
+  "video": "B9ivKAzXwGQ",
+  "titre": "Féca (1v1) : le mode Srambad remis au goût du jour",
+  "classe": "Féca",
+  "probleme": "objet",
+  "detail": "« Coiffe et Alliance du Lévitrof (PA) » et « Disque et Anneau de Culbutœuf (PM) » : ni ces pièces ni leur bonus à deux pièces ne donnent de PA ou de PM. Il s’agit sans doute d’exos de forgemagie : le créateur dit avoir forgemagé la coiffe et l’anneau exprès.",
+  "correction_proposee": "Vérifier dans la vidéo, puis écrire « avec un PA en exo » et « avec un PM en exo », ou retirer les parenthèses."
+ },
+ {
+  "lot": "lot-021",
+  "video": "B9ivKAzXwGQ",
+  "titre": "Féca (1v1) : le mode Srambad remis au goût du jour",
+  "classe": "Féca",
+  "probleme": "doublon",
+  "detail": "Même build (classe, mode, créateur, vidéo) que la fiche feca-tetra-srambad-1v1 de builds-pros/i-2.json.",
+  "correction_proposee": "Garder la fiche feca-tetra-srambad-1v1 comme référence ; ne pas afficher l’entrée du lot comme un build séparé."
+ },
+ {
+  "lot": "lot-022",
+  "video": "N3_n-lS-lRk",
+  "titre": "Xélor air (1v1) : le mode contrôle avec le Frisson de Brumaire",
+  "classe": "Xélor",
+  "probleme": "doublon",
+  "detail": "Même build (classe, mode, créateur, vidéo) que la fiche xelor-infiniteaz-i3 de builds-pros/i-3.json.",
+  "correction_proposee": "Garder la fiche xelor-infiniteaz-i3 comme référence ; ne pas afficher l’entrée du lot comme un build séparé."
+ },
+ {
+  "lot": "lot-022",
+  "video": "Q5lhx00yeBU",
+  "titre": "Sram eau (1v1) : le mode Bottes de Mille Lieues",
+  "classe": "Sram",
+  "probleme": "doublon",
+  "detail": "Même build (classe, mode, créateur, vidéo) que la fiche sram-infiniteaz-i1 de builds-pros/i-3.json.",
+  "correction_proposee": "Garder la fiche sram-infiniteaz-i1 comme référence ; ne pas afficher l’entrée du lot comme un build séparé."
+ },
+ {
+  "lot": "lot-022",
+  "video": "y7YPJSSVuoo",
+  "titre": "Steamer (1v1) : le mode poussée avec le Lance-Éclair de Menalt",
+  "classe": "Steamer",
+  "probleme": "doublon",
+  "detail": "Même build (classe, mode, créateur, vidéo) que la fiche steamer-infiniteaz-i3 de builds-pros/i-3.json.",
+  "correction_proposee": "Garder la fiche steamer-infiniteaz-i3 comme référence ; ne pas afficher l’entrée du lot comme un build séparé."
+ },
+ {
+  "lot": "lot-022",
+  "video": "-QIwC0WDsig",
+  "titre": "Ouginak eau (1v1) : le mode Mille Lieues et Ganymède",
+  "classe": "Ouginak",
+  "probleme": "doublon",
+  "detail": "Même build (classe, mode, créateur, vidéo) que la fiche ouginak-infiniteaz-i1 de builds-pros/i-3.json.",
+  "correction_proposee": "Garder la fiche ouginak-infiniteaz-i1 comme référence ; ne pas afficher l’entrée du lot comme un build séparé."
+ },
+ {
+  "lot": "lot-022",
+  "video": "-QIwC0WDsig",
+  "titre": "Ouginak eau (1v1) : une version moins chère du mode eau",
+  "classe": "Ouginak",
+  "probleme": "doublon",
+  "detail": "Variante, même vidéo, du build déjà décrit dans la fiche ouginak-infiniteaz-i1 de builds-pros/i-3.json.",
+  "correction_proposee": "Garder l’entrée comme conseil d’adaptation et la relier à la fiche ouginak-infiniteaz-i1."
+ },
+ {
+  "lot": "lot-022",
+  "video": "KTGLvKk3Wg4",
+  "titre": "Énutrof air (1v1) : le mode contrôle avec le Frisson de Brumaire",
+  "classe": "Enutrof",
+  "probleme": "doublon",
+  "detail": "Même build (classe, mode, créateur, vidéo) que la fiche enutrof-infi-air-1v1 de builds-pros/i-2.json.",
+  "correction_proposee": "Garder la fiche enutrof-infi-air-1v1 comme référence ; ne pas afficher l’entrée du lot comme un build séparé."
+ },
+ {
+  "lot": "lot-022",
+  "video": "i85UwaQFoII",
+  "titre": "Iop terre (1v1) : le mode Colère de Iop avec les Stigmates d’Eresh",
+  "classe": "Iop",
+  "probleme": "objet",
+  "detail": "« un trophée force majeur » : ce nom n’existe pas. Le sous-titre dit « force des majeurs » : c’est le trophée Forcené majeur (120 force, -200 vitalité), comme dans la fiche iop-infiniteaz-2.",
+  "correction_proposee": "Écrire « Forcené majeur »."
+ },
+ {
+  "lot": "lot-022",
+  "video": "i85UwaQFoII",
+  "titre": "Iop terre (1v1) : le mode Colère de Iop avec les Stigmates d’Eresh",
+  "classe": "Iop",
+  "probleme": "doublon",
+  "detail": "Même build (classe, mode, créateur, vidéo) que la fiche iop-infiniteaz-2 de builds-pros/i-1.json.",
+  "correction_proposee": "Garder la fiche iop-infiniteaz-2 comme référence ; ne pas afficher l’entrée du lot comme un build séparé."
+ },
+ {
+  "lot": "lot-022",
+  "video": "i85UwaQFoII",
+  "titre": "Iop terre (1v1) : remplacer les légendaires par la Panoplie de la Goule",
+  "classe": "Iop",
+  "probleme": "doublon",
+  "detail": "Variante, même vidéo, du build déjà décrit dans la fiche iop-infiniteaz-2 de builds-pros/i-1.json.",
+  "correction_proposee": "Garder l’entrée comme conseil d’adaptation et la relier à la fiche iop-infiniteaz-2."
+ },
+ {
+  "lot": "lot-023",
+  "video": "-I1RoiiIV7w",
+  "titre": "Enutrof feu : le mode Guira et Vénérable Endormi avec dracorunes",
+  "classe": "Enutrof",
+  "probleme": "doublon",
+  "detail": "Même build (classe, mode, créateur, vidéo) que la fiche enutrof-himala-feu-1v1 de builds-pros/i-2.json.",
+  "correction_proposee": "Garder la fiche enutrof-himala-feu-1v1 comme référence ; ne pas afficher l’entrée du lot comme un build séparé."
+ },
+ {
+  "lot": "lot-023",
+  "video": "CCLXzHiDs8Y",
+  "titre": "Xélor terre/eau : un mode dommages fixes à environ 70 millions",
+  "classe": "Xélor",
+  "probleme": "doublon",
+  "detail": "Même build (classe, mode, créateur, vidéo) que la fiche xelor-himala-i2 de builds-pros/i-3.json.",
+  "correction_proposee": "Garder la fiche xelor-himala-i2 comme référence ; ne pas afficher l’entrée du lot comme un build séparé."
+ },
+ {
+  "lot": "lot-023",
+  "video": "LS5H7s3IywY",
+  "titre": "Roublard air/feu : l’équipement de base avec double Cartographe",
+  "classe": "Roublard",
+  "probleme": "doublon",
+  "detail": "Même build (classe, mode, créateur, vidéo) que la fiche roublard-himala-i2 de builds-pros/i-3.json.",
+  "correction_proposee": "Garder la fiche roublard-himala-i2 comme référence ; ne pas afficher l’entrée du lot comme un build séparé."
+ },
+ {
+  "lot": "lot-023",
+  "video": "LS5H7s3IywY",
+  "titre": "Roublard air/feu : monter à 334 de résistance poussée",
+  "classe": "Roublard",
+  "probleme": "doublon",
+  "detail": "Variante, même vidéo, du build déjà décrit dans la fiche roublard-himala-i2 de builds-pros/i-3.json.",
+  "correction_proposee": "Garder l’entrée comme conseil d’adaptation et la relier à la fiche roublard-himala-i2."
+ },
+ {
+  "lot": "lot-023",
+  "video": "w15JUzWLRyo",
+  "titre": "Roublard feu : la version solide avec Dokoko et Bombe Ambulante",
+  "classe": "Roublard",
+  "probleme": "vague",
+  "detail": "Aucune pièce portée nommée : seulement le Dokoko et des sorts.",
+  "correction_proposee": "Compléter depuis l’image de la vidéo, ou passer en conseil général."
+ },
+ {
+  "lot": "lot-023",
+  "video": "w15JUzWLRyo",
+  "titre": "Roublard eau : la version dégâts, avec la Dragodinde en armure",
+  "classe": "Roublard",
+  "probleme": "vague",
+  "detail": "Aucune pièce portée nommée : seulement une monture (Dragodinde en armure) et des chiffres à viser.",
+  "correction_proposee": "Compléter depuis l’image de la vidéo, ou passer en conseil général."
+ },
+ {
+  "lot": "lot-024",
+  "video": "bTv7Od176DQ",
+  "titre": "Sram (1v1) : le mode réseau eau/air au Domakuro",
+  "classe": "Sram",
+  "probleme": "doublon",
+  "detail": "Même build (classe, mode, créateur, vidéo) que la fiche sram-sapeuh-i3 de builds-pros/i-3.json.",
+  "correction_proposee": "Garder la fiche sram-sapeuh-i3 comme référence ; ne pas afficher l’entrée du lot comme un build séparé."
+ },
+ {
+  "lot": "lot-024",
+  "video": "8BCcf49uL1I",
+  "titre": "Pandawa (2v2) : l’équipement du combo miroir",
+  "classe": "Pandawa",
+  "probleme": "doublon",
+  "detail": "Même build (classe, mode, créateur, vidéo) que la fiche pandawa-sapeuh-miroir-2v2 de builds-pros/i-2.json.",
+  "correction_proposee": "Garder la fiche pandawa-sapeuh-miroir-2v2 comme référence ; ne pas afficher l’entrée du lot comme un build séparé."
+ },
+ {
+  "lot": "lot-024",
+  "video": "KySML-PGuEI",
+  "titre": "Sram terre (3v3) : le mode assassin tout en dégâts",
+  "classe": "Sram",
+  "probleme": "doublon",
+  "detail": "Même build (classe, mode, créateur, vidéo) que la fiche sram-sapeuh-i2 de builds-pros/i-3.json.",
+  "correction_proposee": "Garder la fiche sram-sapeuh-i2 comme référence ; ne pas afficher l’entrée du lot comme un build séparé."
+ },
+ {
+  "lot": "lot-025",
+  "video": "9YXZlXtUGhs",
+  "titre": "Ouginak eau (1v1) : le mode tout poison",
+  "classe": "Ouginak",
+  "probleme": "objet",
+  "detail": "« la panoplie Grésil » : elle existe (niveau 196), mais ses pièces sont un anneau, des bottes, une cape et un bâton. Avec la Crocobur, la Pestilence et les bottes de Mériana, seul l’anneau reste possible, donc aucun bonus de panoplie. Le sous-titre dit bien « Grésil », mais il est automatique : sans doute la Grithriloplie (coiffe, ceinture, anneau), dont les places sont libres.",
+  "correction_proposee": "Revoir l’image de la vidéo ; si c’est confirmé, écrire « Grithriloplie »."
+ },
+ {
+  "lot": "lot-026",
+  "video": "vAQar_OQnds",
+  "titre": "Roublard et Steamer terre 180",
+  "classe": "Roublard, Steamer",
+  "probleme": "objet",
+  "detail": "Annoncé niveau 180, mais l’Amulette Héroclite et la cape Bworker Berserker (Cape Erforée, celle à la prospection) demandent le niveau 185. Le créateur parle de « stuffs level 180 », mais il dit être niveau 190-191 dans la même vidéo.",
+  "correction_proposee": "Écrire « niveau 185 et plus » dans le titre et le contexte, et changer le tag niveau-180."
+ },
+ {
+  "lot": "lot-026",
+  "video": "vAQar_OQnds",
+  "titre": "Mode feu 180 : frigostien approximatif, Tombeaux, Minotot",
+  "classe": "Crâ, Éliotrope",
+  "probleme": "objet",
+  "detail": "Annoncé niveau 180, mais la Cape Peupret demande le niveau 182 et la Ceinture Bine le niveau 183. Le créateur parle de « stuffs level 180 », mais il dit être niveau 190-191 dans la même vidéo.",
+  "correction_proposee": "Écrire « niveau 183 et plus » et changer le tag niveau-180. Remplacer « DofusDB » par dofusdude, qui confirme le PA à trois pièces Minotot."
+ },
+ {
+  "lot": "lot-026",
+  "video": "vAQar_OQnds",
+  "titre": "Mode air 180 : Panoplignon et Frigostine",
+  "classe": "Iop, Huppermage, Sadida",
+  "probleme": "objet",
+  "detail": "Annoncé niveau 180, mais les Couteaux à Champignons demandent le niveau 187 et les deux pièces du frigostien approximatif les niveaux 182 et 183. Le créateur parle de « stuffs level 180 », mais il dit être niveau 190-191 dans la même vidéo.",
+  "correction_proposee": "Écrire « niveau 187 et plus » (188 avec l’Anneau Colerette) et changer le tag niveau-180."
+ },
+ {
+  "lot": "lot-026",
+  "video": "vAQar_OQnds",
+  "titre": "Énutrof 180 : la Panoplie des Sous-bois",
+  "classe": "Enutrof",
+  "probleme": "objet",
+  "detail": "Annoncé niveau 180, mais le Casque Harnage demande le niveau 189. Le créateur parle de « stuffs level 180 », mais il dit être niveau 190-191 dans la même vidéo.",
+  "correction_proposee": "Écrire « niveau 189 et plus » et changer le tag niveau-180."
+ },
+ {
+  "lot": "lot-027",
+  "video": "xWFWW_rPxqI",
+  "titre": "Deux Crâs dans la même équipe : un pour la zone, un pour la cible",
+  "classe": "Crâ",
+  "probleme": "version",
+  "detail": "Le contexte donne la date (2026-12-22) mais pas la version. La vidéo est sortie après le 2026-12-08, donc en 3.8.",
+  "correction_proposee": "Ajouter « patch 3.8 » dans le contexte."
+ },
+ {
+  "lot": "lot-027",
+  "video": "xWFWW_rPxqI",
+  "titre": "Deux Crâs dans la même équipe : un pour la zone, un pour la cible",
+  "classe": "Crâ",
+  "probleme": "vague",
+  "detail": "Aucune pièce portée nommée : seulement le Nébuleux. C’est un choix d’équipe, pas encore joué.",
+  "correction_proposee": "Passer en conseil de composition (tip ou plan)."
+ },
+ {
+  "lot": "lot-027",
+  "video": "xWFWW_rPxqI",
+  "titre": "Sacrieur (équipe) : trois équipements pour trois usages",
+  "classe": "Sacrieur",
+  "probleme": "version",
+  "detail": "Le contexte donne la date (2026-12-22) mais pas la version. La vidéo est sortie après le 2026-12-08, donc en 3.8.",
+  "correction_proposee": "Ajouter « patch 3.8 » dans le contexte."
+ },
+ {
+  "lot": "lot-027",
+  "video": "xWFWW_rPxqI",
+  "titre": "Sacrieur (équipe) : trois équipements pour trois usages",
+  "classe": "Sacrieur",
+  "probleme": "vague",
+  "detail": "Aucune pièce nommée : trois rôles par élément. Équipe pas encore jouée.",
+  "correction_proposee": "Passer en conseil de composition (tip ou plan)."
+ },
+ {
+  "lot": "lot-028",
+  "video": "4hKNTdyqIHE",
+  "titre": "Baguette Range : un mode jouable par toutes les classes en Songes",
+  "classe": "Toutes (Baguette Range)",
+  "probleme": "objet",
+  "detail": "« la baguette demande 300 d’intelligence et 300 de chance (DofusDB) » : sur dofusdude, la Baguette Range demande plus de 299 en intelligence et plus de 299 en agilité, pas en chance. La source citée est en plus exclue.",
+  "correction_proposee": "Écrire « la baguette demande 300 d’intelligence et 300 d’agilité » et retirer la mention DofusDB."
+ },
+ {
+  "lot": "lot-028",
+  "video": "4hKNTdyqIHE",
+  "titre": "Multi do crit : un mode à moins de 30 millions, sans exo",
+  "classe": "Toutes (multi)",
+  "probleme": "vague",
+  "detail": "Aucune pièce nommée : l’entrée renvoie au « quatrième mode montré dans la vidéo », et ne donne qu’un prix.",
+  "correction_proposee": "Compléter depuis l’image de la vidéo ou le lien de stuff, sinon retirer l’entrée."
+ },
+ {
+  "lot": "lot-028",
+  "video": "4hKNTdyqIHE",
+  "titre": "Air do crit : rien à changer en 3.8",
+  "classe": "Toutes (air)",
+  "probleme": "objet",
+  "detail": "« son bonus reste très fort : 20 de critique et 50 de puissance » : à deux pièces, le Strigide donne 20 dommages critiques et 50 puissance, pas 20 % de critique. Le critique (5 %) n’arrive qu’à trois pièces.",
+  "correction_proposee": "Écrire « 20 dommages critiques et 50 de puissance »."
+ },
+ {
+  "lot": "lot-028",
+  "video": "_I6YwQHRnAE",
+  "titre": "Forgelance terre/feu (Songes) : deux Roi Joueur et le Cycloïde",
+  "classe": "Forgelance",
+  "probleme": "objet",
+  "detail": "« la troisième pièce Roi Joueur, qui ne donne que 10 % de critique » : sur dofusdude, les 10 % de critique viennent dès deux pièces ; la troisième ajoute 1 PA. C’est le créateur qui se trompe.",
+  "correction_proposee": "Écrire « la troisième pièce Roi Joueur n’ajoute qu’un PA au bonus de panoplie »."
+ },
+ {
+  "lot": "lot-028",
+  "video": "gIYixJN4eNA",
+  "titre": "Bellaphone terre : le stuff du combo avec les Souvenirs de Ninma",
+  "classe": "Bellaphone",
+  "probleme": "objet",
+  "detail": "« 300 de force au tour 2 selon lui, 400 sur DofusDB » : dofusdude confirme 400 force au tour 2 pour la Dofusteuse. Le chiffre du créateur est faux et le texte visible cite une source exclue.",
+  "correction_proposee": "Écrire « 400 de force au tour 2 » et retirer la mention DofusDB."
+ }
+]
