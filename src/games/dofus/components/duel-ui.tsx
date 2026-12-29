@@ -10,7 +10,8 @@ import { className as classLabel, type Catalog } from "../catalog-lite";
 import { buildName } from "../gallery";
 import type { Build } from "../model";
 import { ARENAS, startsOf } from "../poutch/arenas";
-import type { Act } from "../poutch/brain";
+import { firstAnswer } from "../poutch/ask";
+import { think as thinkHere, type Act } from "../poutch/brain";
 import type { Answer, Question } from "../poutch/brain.worker";
 import { total } from "../poutch/bonus";
 import { joined } from "../poutch/duel-effects";
@@ -45,6 +46,9 @@ const [FAST_THINK, FAST_STEP] = [250, 130];
 const FAST_KEY = "1diff:dofus:rapide";
 /** Times it may think again in a turn, when a draw of the dice spoils its plan. */
 const PLANS = 3;
+
+/** How much longer than its thinking time the computer may take before we do without it. */
+const PATIENCE = 2500;
 
 type Seat = { setup: Setup; onFight: (s: Setup) => void; onPoutch: () => void };
 
@@ -110,23 +114,34 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved }: Seat & { cat: C
   const hurry = () => { setFast(!fast); try { localStorage.setItem(FAST_KEY, fast ? "0" : "1"); } catch {} };
 
   const engine = useRef<Worker | null>(null);
-  useEffect(() => () => { engine.current?.terminate(); engine.current = null; }, []);
-  /** In a worker, so that the page never freezes; on the page itself where the browser has none. */
+  /** The worker did not answer once: the page thinks by itself until the end of the fight. */
+  const silent = useRef(false);
+  const start = () => {
+    if (engine.current) return engine.current;
+    const w = (engine.current = new Worker(new URL("../poutch/brain.worker.ts", import.meta.url), { type: "module" }));
+    // Its file may be gone: known before the first question.
+    w.addEventListener("error", () => { if (engine.current === w) { silent.current = true; engine.current = null; } });
+    return w;
+  };
+  // Started with the fight, so that it is ready for the first turn of the computer.
+  useEffect(() => {
+    try { start(); } catch { silent.current = true; }
+    return () => { engine.current?.terminate(); engine.current = null; };
+  }, []);
+  /** In a worker, so that the page never freezes; on the page itself when the worker is missing or says nothing. Its code is already there: nothing left to load. */
   const ask = async (): Promise<Act[]> => {
-    const here = async () => (await import("../poutch/brain")).think(d, { ms: think / 3, skill: setup.skill });
-    try {
-      engine.current ??= new Worker(new URL("../poutch/brain.worker.ts", import.meta.url), { type: "module" });
-      const w = engine.current;
+    const inWorker = () => new Promise<Act[]>((ok, no) => {
+      const w = start();
       const id = performance.now();
-      return await new Promise<Act[]>((ok, no) => {
-        const hear = ({ data }: MessageEvent<Answer>) => { if (data.id !== id) return; w.removeEventListener("message", hear); ok(data.acts); };
-        w.addEventListener("message", hear);
-        w.addEventListener("error", no, { once: true });
-        w.postMessage({ id, duel: d, ms: think, skill: setup.skill } satisfies Question);
-      });
-    } catch {
-      return here();
-    }
+      const hear = ({ data }: MessageEvent<Answer>) => { if (data.id !== id) return; w.removeEventListener("message", hear); ok(data.acts); };
+      w.addEventListener("message", hear);
+      w.addEventListener("error", no, { once: true });
+      w.postMessage({ id, duel: d, ms: think, skill: setup.skill } satisfies Question);
+    });
+    const here = async () => thinkHere(d, { ms: think / 3, skill: setup.skill });
+    const { acts, way } = await firstAnswer([...(silent.current ? [] : [{ ask: inWorker, wait: think + PATIENCE }]), { ask: here, wait: think + PATIENCE }]);
+    if (!silent.current && way !== 0) { silent.current = true; engine.current?.terminate(); engine.current = null; }
+    return acts;
   };
 
   const mine = d.playing === 0 && d.over === null && !d.out.includes(0);
@@ -247,6 +262,10 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved }: Seat & { cat: C
   };
   /** The next action of the computer. The dice may have changed the fight since it planned it: it then thinks again. */
   const playNext = () => {
+    // Whatever goes wrong in one of its actions, its turn ends and the fight goes on.
+    try { playAct(); } catch (e) { console.error(e); finish(); }
+  };
+  const playAct = () => {
     const [act, ...rest] = npc.queue ?? [];
     if (!act) return finish();
     const u = unitOf(d, act.who);
