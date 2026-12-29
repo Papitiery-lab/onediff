@@ -1,10 +1,9 @@
 import { SACRIER } from "./blood";
-import { nextTurn, type Active } from "./bonus";
+import type { Active } from "./bonus";
 import type { Best } from "./chain";
 import type { PerElement, Range3 } from "./damage";
-import { castIn, heroId, homeOnly, limitIn, newDuel, passTurn, putIn, refusalIn, roadsOf, strikeIn, unitOf, unitsOf, usable, walkIn, worth, type Duel, type Event, type Ground, type Held, type Mate, type Note } from "./duel";
+import { castIn, heroId, limitIn, newDuel, passTurn, putIn, refusalIn, roadsOf, strikeIn, unitOf, unitsOf, usable, walkIn, worth, type Duel, type Event, type Ground, type Held, type Mate, type Note } from "./duel";
 import { lanceIn } from "./duel-lance";
-import { dawnIn, duskIn, walkedIn } from "./duel-worn";
 import { dist, inZone, key, same, type Cell, type Field } from "./grid";
 import type { Laid, Moved } from "./moves";
 import { NO_AID, type Sheet } from "./sheet";
@@ -29,11 +28,9 @@ export type Training = {
   life?: Life;
   /** What else the rules of the fight keep from one play to the next. Left out at the start of a fight: `active` then gets what the class starts with. */
   rest?: Rest;
-  /** The items worn that do something during a fight. */
-  worn?: number[];
 };
 /** `last`: the last number given. `on`: who carries the player, and the dummy. */
-export type Rest = Pick<Duel, "portals" | "bells" | "seared" | "began" | "last" | "deeds"> & { on: (number | undefined)[] };
+export type Rest = Pick<Duel, "portals" | "bells" | "seared" | "began" | "last"> & { on: (number | undefined)[] };
 export type Life = { hp: number; max: number };
 /** A player brought down to this share of its life by blows: a tenth of what they took does not come back. */
 export function lifeAt(full: number, pct: number): Life {
@@ -52,7 +49,7 @@ const onDummy = (a: Active) => a.stat === "taken" && a.value > 0 && a.who >= 0;
 export function duelOf(t: Training): Duel {
   const { res } = t;
   const still: Sheet = { ap: 12, mp: 6, range: 0, crit: 0, summons: 0, life: ENDLESS, init: 0, atk: { ...t.sheet.atk, chars: { neutral: 0, earth: 0, fire: 0, water: 0, air: 0 } }, aid: NO_AID, res: { pct: res.pct, flat: res.flat, push: res.push, crit: 0, melee: 0, ranged: 0 } };
-  const d = newDuel({ heroes: [{ cls: t.cls, sheet: t.sheet, spells: t.spells, ...(t.worn ? { worn: t.worn } : {}), ...(t.cls === SACRIER ? {} : { safe: true as const }) }, { cls: "", sheet: still, spells: [] }], cells: [t.me, t.dummy], walls: t.walls, field: t.field, first: 0 });
+  const d = newDuel({ heroes: [{ cls: t.cls, sheet: t.sheet, spells: t.spells }, { cls: "", sheet: still, spells: [] }], cells: [t.me, t.dummy], walls: t.walls, field: t.field, first: 0 });
   const castsOf = (n: number) => t.casts.filter((c) => c.by === n).map((c) => ({ spell: c.spell, turn: c.turn, on: c.onTarget ? DUMMY : null }));
   const [me, dummy] = d.players;
   const mates = t.allies.map((a): Mate => {
@@ -63,7 +60,7 @@ export function duelOf(t: Training): Duel {
   const { on = [], last = 0, ...rest } = t.rest ?? { last: 0 };
   const carried = (n: number) => (on[n] === undefined ? {} : { on: on[n] });
   return {
-    ...d, ...(t.rest ? { bells: undefined, deeds: undefined } : {}), ...rest, turn: t.turn, last: Math.max(last, ...t.allies.map((a) => a.n), ...t.traps.map((l) => l.n), ...t.grounds.map((g) => g.n)),
+    ...d, ...(t.rest ? { bells: undefined } : {}), ...rest, turn: t.turn, last: Math.max(last, ...t.allies.map((a) => a.n), ...t.traps.map((l) => l.n), ...t.grounds.map((g) => g.n)),
     players: [{ ...me, before: t.trail.meBefore, ...(t.cls === SACRIER ? (t.life ?? { hp: me.max }) : { hp: Math.ceil(me.max / 2) }), spent: t.spent, casts: castsOf(0), mates, ...carried(0) }, { ...dummy, before: t.trail.dummyBefore, ...carried(1) }],
     active: [...(t.rest ? [] : d.active), ...t.active.map((a): Held => ({ ...a, seat: (a as Partial<Held>).seat ?? 0, ...(onDummy(a) ? { who: DUMMY } : {}) }))], traps: t.traps.map((l) => ({ ...l, seat: 0 })), grounds: t.grounds, later: t.later,
   };
@@ -72,7 +69,7 @@ function trainingOf(d: Duel): After {
   const [me, dummy] = d.players;
   return {
     me: me.at, dummy: dummy.at, trail: { meBefore: me.before, dummyBefore: dummy.before, carried: false }, turn: d.turn, spent: me.spent, allies: me.mates, traps: d.traps, grounds: d.grounds, later: d.later ?? [], ...(me.hero.cls === SACRIER ? { life: { hp: me.hp, max: me.max } } : {}),
-    rest: { last: d.last, on: [me.on, dummy.on], ...(d.portals ? { portals: d.portals } : {}), ...(d.bells ? { bells: d.bells } : {}), ...(d.seared ? { seared: d.seared } : {}), ...(d.began ? { began: d.began } : {}), ...(d.deeds ? { deeds: d.deeds } : {}) },
+    rest: { last: d.last, on: [me.on, dummy.on], ...(d.portals ? { portals: d.portals } : {}), ...(d.bells ? { bells: d.bells } : {}), ...(d.seared ? { seared: d.seared } : {}), ...(d.began ? { began: d.began } : {}) },
     // The player never takes damage here: "more damage taken" of theirs would be read as the dummy's.
     active: d.active.filter((a) => !(a.who === 0 && a.stat === "taken" && a.value > 0)).map((a) => (a.who === DUMMY && a.stat === "taken" && a.value > 0 ? { ...a, who: 0 } : a)),
   };
@@ -127,42 +124,6 @@ export function walkOn(t: Training, who: number, to: Cell): { after: After; stru
 export function putOn(t: Training, who: number, to: Cell): { after: After; struck: Struck[]; notes: Note[] } {
   const r = putIn(duelOf(t), who, to);
   return { after: trainingOf(r.duel), struck: struckBy(r.notes), notes: r.notes };
-}
-
-/** Something played before: a cast, as things stood then, or a walk. */
-export type Played = { turn: number } & ({ was: Training; by: number; spell: SimSpell; aim: Cell } | { mp: number });
-/** The same casts by someone with another gear, whose own items work all along: what each deals, in the same order, null for a walk. */
-export function replayOn(plays: Played[], sheet: Sheet, worn: number[]): (Outcome | null)[] {
-  const first = plays.find((p) => "was" in p);
-  if (!first || !("was" in first)) return plays.map(() => null);
-  let turn = 1;
-  // Only what the items gave goes from one cast to the next: the rest is as it was.
-  let d = dawnIn({ ...duelOf({ ...first.was, sheet, worn, turn, active: [], rest: { last: 0, on: [] } }), turn }, 0, null).duel;
-  const mine = () => d.active.filter((a) => a.spell < 0);
-  return plays.map((p) => {
-    for (; turn < p.turn; turn++) d = dawnIn({ ...endOf(duskIn(d, 0, null).duel), turn: turn + 1 }, 0, null).duel;
-    if (!("was" in p)) { d = walkedIn(d, 0, p.mp, null).duel; return null; }
-    const was: Training = { ...p.was, sheet, worn, active: [...p.was.active.filter((a) => a.spell >= 0), ...mine().map((a) => (a.who === DUMMY && a.stat === "taken" ? { ...a, who: 0 } : a))], rest: { ...p.was.rest!, deeds: d.deeds } };
-    const o = castOn(was, p.by, p.spell, p.aim);
-    d = duelOf({ ...was, ...o.after });
-    return o;
-  });
-}
-/** What wears off when the turn of the player comes back. */
-const endOf = (d: Duel): Duel => ({ ...d, active: nextTurn(d.active) as Held[] });
-
-/** What a turn worked out without the items comes to with the rules of the fight. */
-export function playedOut(t: Training, b: Best): Best {
-  let d = duelOf(t);
-  if (b.mp) { const w = walkIn(d, 0, b.from); if (w) d = w.duel; }
-  const steps = b.steps.map((s) => {
-    const aim = "aim" in s && s.aim ? (s.aim as Cell) : homeOnly(s.spell) ? d.players[0].at : d.players[1].at;
-    if (refusalIn(d, 0, s.spell, aim) !== null) return s;
-    const { duel, event } = castIn(d, 0, s.spell, aim, null);
-    d = duel;
-    return { ...s, damage: dealt(event) };
-  });
-  return { ...b, steps, damage: Math.round(steps.reduce((n, s) => n + s.damage, 0)) };
 }
 
 type Node = { d: Duel; damage: number; steps: Best["steps"]; seen: string };

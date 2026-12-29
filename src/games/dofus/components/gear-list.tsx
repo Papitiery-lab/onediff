@@ -2,18 +2,18 @@
 
 import type { ReactNode } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { Lock, PenLine, Plus } from "lucide-react";
+import { Lock, Plus } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { itemName, type Catalog } from "../catalog-lite";
 import passives from "../data/passives.json";
-import { canForge, dracoKind, type Draco, type DracoKind, type Hand, type Rune } from "../mage";
+import { canForge, dracoKind, type Draco, type DracoKind, type Rune } from "../mage";
 import { itemIcon, type Build, type Exo, type SlotId } from "../model";
 import { DRACO_COLOR, DracoGem } from "./forge-options";
 import { useMageNames } from "./mage-names";
 import { StatIcon } from "./stat-icon";
 
 /** What magecraft really does to a worn piece. */
-export type Crafted = { s: SlotId; exo?: Exo; rune?: Rune; draco?: Draco; hand?: Hand };
+export type Crafted = { s: SlotId; exo?: Exo; rune?: Rune; draco?: Draco };
 
 /** The 16 places of a build, one line each, with the item's name in full. Touching a line opens its piece, or the search for a free place. */
 export function GearList({ build, cat, kept, crafted, excluded, onOpen }: { build: Build; cat: Catalog; kept: ReadonlySet<SlotId>; crafted: Crafted[]; /** Places emptied by an exclusion, until the next search. */ excluded: readonly SlotId[]; onOpen: (s: SlotId) => void }) {
@@ -51,7 +51,6 @@ export function GearList({ build, cat, kept, crafted, excluded, onOpen }: { buil
                   <span className={cn("block text-[15px] leading-tight", it && "font-semibold text-foreground")}>{it ? itemName(it, lang) : name}</span>
                   {it ? <span className="block">{name}, <span className={cn(it.l > build.level && "text-danger")}>{t("lvl", { n: it.l })}</span>{c?.exo && <>, exo +1 {t(`stat.${c.exo}` as "stat.ap")}</>}{c?.rune && <>, {t("gearRune", { name: runeName(it, c.rune) })}</>}</span> : <span className={cn("block", wasExcluded(s) && "text-foreground")}>{t(wasExcluded(s) ? "gearExcluded" : "gearEmpty")}</span>}
                   {c?.draco && <span className="flex items-start gap-1.5"><DracoGem kind={dracoKind(c.draco)} className="mt-1 ml-0.5 size-2.5 rounded-[2px]" />{t("gearDraco", { name: dracoName(c.draco) })}</span>}
-                  {c?.hand && <span className="flex items-center gap-1.5"><PenLine className="size-3.5" aria-hidden />{t("gearHand", { n: c.hand.length })}</span>}
                   {it && s === "weapon" && build.forged && canForge(it.f) && <span className="flex items-center gap-1.5"><StatIcon k={build.forged.to} className="size-3.5" />{forgedName(build.forged)}</span>}
                 </span>
                 {it && kept.has(s) && <Lock className="size-4 shrink-0 text-info-text" aria-label={t("keepPiece")} />}

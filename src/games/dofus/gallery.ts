@@ -1,6 +1,6 @@
 import type { Build, ClassInfo, Item, ItemSet, Points } from "./model";
 import { CAP_KEYS, SLOT_IDS, cleanExo, cleanSpells, computeBuild } from "./model";
-import { cleanForged, cleanPlaces, isDraco, isHand, isRune } from "./mage";
+import { cleanForged, cleanPlaces, isDraco, isRune } from "./mage";
 import { cleanMode } from "./modes";
 
 /** What a visitor sees of a public build. `official` marks the builds 1DIFF composed itself (no player behind them). */
@@ -16,7 +16,6 @@ export type GalleryBuild = {
   exo?: Build["exo"];
   rune?: Build["rune"];
   draco?: Build["draco"];
-  hand?: Build["hand"];
   forged?: Build["forged"];
   mode?: Build["mode"];
   spells?: Build["spells"];
@@ -69,16 +68,15 @@ export function cleanBuild(v: unknown): Omit<GalleryBuild, "id" | "author" | "of
   const exo = cleanExo(o.exo);
   const rune = cleanPlaces(o.rune, SLOT_IDS, isRune);
   const draco = cleanPlaces(o.draco, SLOT_IDS, isDraco);
-  const hand = cleanPlaces(o.hand, SLOT_IDS, isHand);
   const forged = cleanForged(o.forged);
   const mode = cleanMode(o.mode);
   const spells = cleanSpells(o.spells);
   const roll = o.roll === "avg" || o.roll === "min" ? o.roll : "max";
-  return { name, cls: cleanText(o.cls, 40), level, roll, scrolls: o.scrolls !== false, slots, points, ...(exo ? { exo } : {}), ...(rune ? { rune } : {}), ...(draco ? { draco } : {}), ...(hand ? { hand } : {}), ...(forged ? { forged } : {}), ...(mode ? { mode } : {}), ...(spells ? { spells } : {}) };
+  return { name, cls: cleanText(o.cls, 40), level, roll, scrolls: o.scrolls !== false, slots, points, ...(exo ? { exo } : {}), ...(rune ? { rune } : {}), ...(draco ? { draco } : {}), ...(forged ? { forged } : {}), ...(mode ? { mode } : {}), ...(spells ? { spells } : {}) };
 }
 
 /** Is the build wearable in game as far as our data knows? Returns the reason it is not, or null. */
-export function wearable(b: Pick<GalleryBuild, "level" | "roll" | "scrolls" | "slots" | "points" | "cls" | "name" | "exo" | "rune" | "draco" | "hand">, byId: Map<number, Item>, setsById: Map<number, ItemSet>, cls?: ClassInfo): string | null {
+export function wearable(b: Pick<GalleryBuild, "level" | "roll" | "scrolls" | "slots" | "points" | "cls" | "name" | "exo" | "rune" | "draco">, byId: Map<number, Item>, setsById: Map<number, ItemSet>, cls?: ClassInfo): string | null {
   if (Object.keys(b.slots).length === 0) return "empty";
   for (const id of Object.values(b.slots)) if (!byId.has(id as number)) return "unknown-item";
   const c = computeBuild({ id: "g", at: "", note: "", ...b }, byId, setsById, cls);

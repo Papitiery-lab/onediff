@@ -5,7 +5,7 @@ export type HitElement = "w" | "e" | "a" | "f" | "n" | "b" | "z";
 /** One damage line. `shape` is the zone's letter code (80 = "P", one cell). */
 export type Hit = { kind: "damage" | "steal"; el: HitElement; min: number; max: number; shape: number; p1: number; p2: number; /** 10% less per cell away from the aimed one, at most this many times. */ steps?: number; /** Its whole value with all the MP left, less as they are used. */ byMp?: true; /** Made of life: nothing of the attacker counts. */ raw?: true };
 /**
- * The states of the game that change what a fighter can do or undergo (spell_states). free: nobody can tackle it. grounded (Gravity): no teleport, no swap. rooted: that,
+ * The states of the game that change what a fighter can do or undergo (DofusDB /spell-states). free: nobody can tackle it. grounded (Gravity): no teleport, no swap. rooted: that,
  * neither pushed nor pulled, no tackle in either way. fixed: not moved at all. steady: neither pushed nor pulled. peaceful: deals no damage. unhealable: gets no life back.
  * disarmed: no weapon. hidden: the other side does not see it.
  */

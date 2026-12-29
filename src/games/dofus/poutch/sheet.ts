@@ -19,9 +19,9 @@ export type Sheet = { atk: Attacker; ap: number; mp: number; range: number; crit
 const TRAP_POWER = 106;
 const TRAP_DAMAGE = 112;
 
-/** Totals of the build. computeBuild already caps what the gear gives. The passives of Dofus and legendary items are left out, for the fight plays them (duel-worn.ts), unless `passives` says how many times each counts. */
-export function sheetOf(b: Pick<Build, "level" | "roll" | "slots" | "points" | "scrolls" | "cls"> | null, cat: Catalog, passives?: Build["passives"]): Sheet {
-  const build = { id: "p", at: "", name: "", note: "", ...(b ?? { cls: "", level: 200, roll: "max" as const, scrolls: false, slots: {}, points: { vit: 0, wis: 0, str: 0, int: 0, cha: 0, agi: 0 } }), passives };
+/** Totals of the build. computeBuild already caps what the gear gives; passives come on top. */
+export function sheetOf(b: Pick<Build, "level" | "roll" | "slots" | "points" | "scrolls" | "cls"> | null, cat: Catalog): Sheet {
+  const build = { id: "p", at: "", name: "", note: "", ...(b ?? { cls: "", level: 200, roll: "max" as const, scrolls: false, slots: {}, points: { vit: 0, wis: 0, str: 0, int: 0, cha: 0, agi: 0 } }) };
   const s = computeBuild(build, cat.itemById, cat.setById, cat.classBySlug.get(build.cls)).stats;
   // Lines for traps only are not in the character sheet: read on the items.
   const forTraps = (id: number) => SLOT_IDS.flatMap((slot) => cat.itemById.get(build.slots[slot] ?? -1)?.f ?? []).filter((f) => f[0] === id)

@@ -7,8 +7,7 @@ import { cn } from "@/lib/utils";
 import { className as classLabel, type Catalog } from "../catalog-lite";
 import { buildName } from "../gallery";
 import { newBuild, type Build } from "../model";
-import { AnkamaCredit } from "./ankama-credit";
-import { arenaFor, ARENAS } from "../poutch/arenas";
+import { ARENAS } from "../poutch/arenas";
 import { randomFoe, redrawn, resized, type AnyBuild, type Fighter, type Setup } from "../poutch/setup";
 import { ArenaPicker, ArenaPlan } from "./arena-picker";
 import { ClassFigure } from "./class-figure";
@@ -64,7 +63,7 @@ export function FightLobby({ mode, first, cat, builds, saved, onEdit, onPoutch, 
   const slugs = cat.classes.map((c) => c.s);
   const level = builds.get(setup.seats[0].buildId)?.level ?? 200;
   const change = (seat: number, f: Partial<Fighter>) => setSetup({ ...setup, seats: setup.seats.map((x, i) => (i === seat ? { ...x, ...f } : x)) });
-  const chooseSize = (n: number) => { setKoli(true); if (n === size) return; setSetup({ ...resized(setup, n, OFFICIAL, slugs, level, Math.random), arena: arenaFor(setup.arena, n) }); setOpen(null); };
+  const chooseSize = (n: number) => { setKoli(true); if (n === size) return; setSetup(resized(setup, n, OFFICIAL, slugs, level, Math.random)); setOpen(null); };
   const chooseClass = (who: number, cls: string) => { const b = builds.get(setup.seats[who].buildId); change(who, { cls, ...(setup.seats[who].buildId && !suits(b ?? null, cls) ? { buildId: firstBuild(cls, cat) } : {}) }); };
   const draw = () => setSetup(redrawn(setup, OFFICIAL, slugs, level, Math.random));
   const card = (on: boolean, pick: () => void, sign: ReactNode, name: string, text: string) => (
@@ -192,9 +191,8 @@ export function FightLobby({ mode, first, cat, builds, saved, onEdit, onPoutch, 
                   <ArenaPlan arena={arena} className="h-11 w-14" /><b className="flex-1 text-left text-sm">{arena ? t("poutchArena", { n: arena.name }) : t("poutchTraining")}</b><ChevronDown className={cn("size-4 transition-transform", open === "arena" && "rotate-180")} aria-hidden />
                 </button>
               </div>
-              {open === "arena" && <div ref={reveal} className="scroll-mt-2"><ArenaPicker size={size} value={setup.arena} onChange={(id) => { setSetup({ ...setup, arena: id }); setOpen(null); }} /></div>}
+              {open === "arena" && <div ref={reveal} className="scroll-mt-2"><ArenaPicker value={setup.arena} onChange={(id) => { setSetup({ ...setup, arena: id }); setOpen(null); }} /></div>}
               <p className="rounded-lg bg-mustard/15 px-3 py-2 text-xs">{t("koliNotPlayed")}</p>
-              <AnkamaCredit />
             </>
           )}
         </div>

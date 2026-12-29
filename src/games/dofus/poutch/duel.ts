@@ -15,7 +15,6 @@ import { COPY, GOBS, isBeast, isCall, MARTINET, movedBy, ON_ITS_OWN, RELAY, WHIP
 import { linesOn, lostIn, rubbed, rushed, sentenced, shared, stormed } from "./duel-marks";
 import { gateOf, mayPass, wayFrom } from "./duel-portals";
 import { aurasIn, crowdedOut, bearing, dueIn, fateOf, firedIn, heldUp, missing, openedIn, passedIn, ranIn, searedIn, softly, struckIn, turnedIn } from "./duel-script";
-import { dawnIn, duskIn, walkedIn, workedIn } from "./duel-worn";
 import { rankOf } from "./script";
 import { dist, inZone, key, reach, same, TRAINING, type Cell, type Field, type Reach } from "./grid";
 import { calledAfter, calledFirst, CRESCENT, DISC, lanceStops, onLanceOnly, type LanceWhy } from "./lance";
@@ -63,8 +62,7 @@ export function newDuel({ heroes, cells, walls, field = TRAINING, first, roll = 
   const quick = [0, 1].map((side) => heroes.map((_, i) => i).filter((i) => sideOf(i) === side).sort((a, b) => (a === first ? -1 : b === first ? 1 : heroes[b].sheet.init - heroes[a].sheet.init)));
   const lead = first !== undefined ? sideOf(first) : heroes[quick[1][0]].sheet.init > heroes[quick[0][0]].sheet.init ? 1 : 0;
   const order = quick[lead].flatMap((s, i) => [s, ...quick[1 - lead].slice(i, i + 1)]);
-  const fight = openedIn({ field, walls, players: heroes.map(team), active: [], traps: [], grounds: [], turn: 1, playing: order[0], order, last: 0, out: [], over: null }, roll);
-  return dawnIn(fight, fight.playing, roll).duel;
+  return openedIn({ field, walls, players: heroes.map(team), active: [], traps: [], grounds: [], turn: 1, playing: order[0], order, last: 0, out: [], over: null }, roll);
 }
 
 export const roomOf = (d: Duel, seat: Seat) => d.players[seat].hero.sheet.summons + total(bonusOf(d.active, heroId(seat)), "summons") - slotsUsed(d.players[seat].mates);
@@ -354,8 +352,6 @@ export function castIn(all: Duel, who: number, spell: SimSpell, aim: Cell, roll:
   then(heldUp(all, next, roll));
   then(aurasIn(all, next, roll));
   then(searedIn(all, next, roll));
-  if (next.over === null) then(workedIn(next, { who, crit: roll ? Number(crit) : chance, dead: unitsOf(all).filter((x) => gone.includes(x.id)), notes: [...notes],
-    hurt: hurt.map((h) => { const x = hits.find((o) => o.id === h.id); return { id: h.id, n: h.n, push: h.push, melee: h.n > h.push && !!x?.melee, ranged: h.n > h.push && !x?.melee, el: x?.el ?? null }; }) }, roll));
   next = mourned(all, loosened(all, calmed(noted(all, tidied(next)))));
   // What the notes do not tell: erosion, range, resistances, poisons to come.
   const told = new Set(all.active);
@@ -443,10 +439,8 @@ export function walkIn(d: Duel, who: number, to: Cell, roll: Roll = null): Told 
   const told = [...burst.notes, ...soaked.notes, ...fenced.notes, ...drawn.notes];
   const split = shared(d, stirred(d, { ...drawn.duel, active: rushed(drawn.duel.active, who, cells) }, lostIn(told).map(({ id }) => ({ id }))), lostIn(told));
   const wounds = bled(d, split.duel, lostIn([...told, ...split.notes]));
-  const { duel: buried, gone } = bury(wounds.duel);
-  const strode = walkedIn(buried, who, cells, roll);
-  const { duel } = strode;
-  return { duel: calmed(mourned(d, noted(d, u.hero && duel.over === null ? led(duel, u.seat) : duel))), notes: [...told, ...split.notes, ...wounds.notes, ...strode.notes], mp: n, ap, held: n - cells, to: c, sprung: end.sprung, dead: gone };
+  const { duel, gone } = bury(wounds.duel);
+  return { duel: calmed(mourned(d, noted(d, u.hero && duel.over === null ? led(duel, u.seat) : duel))), notes: [...told, ...split.notes, ...wounds.notes], mp: n, ap, held: n - cells, to: c, sprung: end.sprung, dead: gone };
 }
 
 /** Somebody put on a cell without walking there: what lies on it and the auras work. */
@@ -465,9 +459,8 @@ export function putIn(d: Duel, who: number, to: Cell): Told {
  */
 export function passTurn(d: Duel, roll: Roll = null): Told {
   const notes: Note[] = [];
-  const dusk = duskIn(d, d.playing, roll);
-  const done = turnedIn(dusk.duel, d.playing, "end", roll);
-  notes.push(...dusk.notes, ...done.notes);
+  const done = turnedIn(d, d.playing, "end", roll);
+  notes.push(...done.notes);
   const last = tick(done.duel, d.playing, "end", roll);
   const late = sentenced(last.duel, d.playing, roll);
   const split = shared(d, late.duel, lostIn([...last.notes, ...late.notes]));
@@ -532,7 +525,6 @@ export function passTurn(d: Duel, roll: Roll = null): Told {
   if (next.portals?.some((p) => p.off && p.seat === playing)) next = { ...next, portals: next.portals.map((p) => { const { off, ...open } = p; return off && p.seat === playing ? open : p; }) };
   // An edge catches everybody once a turn.
   if (next.grounds.some((g) => g.edge)) next = { ...next, grounds: next.grounds.map((g) => (g.edge ? { ...g, edge: { ...g.edge, done: [] } } : g)) };
-  { const r = dawnIn(next, playing, roll); next = r.duel; notes.push(...r.notes); }
   const due = next.later?.find((l) => l.seat === playing);
   if (due) { const r = eclipsed(next, due, roll); next = r.duel; notes.push(...r.notes); }
   if (next.over !== null) return { duel: next, notes };

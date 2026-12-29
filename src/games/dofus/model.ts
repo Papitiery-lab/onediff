@@ -1,11 +1,11 @@
 import type { Craft } from "./craft";
-import { cleanForged, cleanPlaces, isDraco, isHand, isRune, MAGEABLE, worked, type Forged, type Mage } from "./mage";
+import { cleanForged, cleanPlaces, isDraco, isRune, MAGEABLE, worked, type Forged, type Mage } from "./mage";
 import { passiveStats, type Passives } from "./passives";
 import { cleanMode, type PlayMode } from "./modes";
 
 /**
  * Dofus PvP: the build model. Pure functions only (no React, no fetch), so the page, the share link and the tests use the same code.
- * Data comes from src/games/dofus/data (see scripts/dofus-snapshot.mjs).
+ * Data comes from src/games/dofus/data (see scripts/dofus-snapshot.mjs and scripts/dofus-raw.mjs).
  */
 export type Slot = "amulet" | "ring" | "belt" | "boots" | "hat" | "cloak" | "shield" | "weapon" | "pet" | "mount" | "dofus" | "trophy" | "prysma";
 /** One effect line of an item: [effect id, min, max]. */
@@ -121,8 +121,6 @@ export type Build = {
   rune?: Mage["rune"];
   /** Dracorunes, by place. */
   draco?: Mage["draco"];
-  /** Lines typed by the player on their own item, by place. */
-  hand?: Mage["hand"];
   /** The element an elemental potion gave to the weapon's neutral damage. */
   forged?: Forged;
   /** Passive effects counted in the totals: how many stacks, by item id. Only for items worn. */
@@ -231,7 +229,7 @@ export function computeBuild(build: Build, byId: Map<number, Item>, setsById: Ma
     if (seen.has(item.i)) warnings.add("duplicate");
     seen.add(item.i);
     if (item.l > build.level) warnings.add("level");
-    add(worked(item, build.rune?.[id], build.draco?.[id], build.exo?.[id] != null && canExo(item, build.exo[id] as Exo), build.hand?.[id]), build.roll);
+    add(worked(item, build.rune?.[id], build.draco?.[id], build.exo?.[id] != null && canExo(item, build.exo[id] as Exo)), build.roll);
     if (item.s) perSet.set(item.s, (perSet.get(item.s) ?? 0) + 1);
   }
   const sets: Computed["sets"] = [];
@@ -256,7 +254,7 @@ export function computeBuild(build: Build, byId: Map<number, Item>, setsById: Ma
     const item = build.slots[id] == null ? undefined : byId.get(build.slots[id] as number);
     if (!item?.q) continue;
     const own: Record<number, number> = {};
-    for (const e of worked(item, build.rune?.[id], build.draco?.[id], false, build.hand?.[id])) own[e[0]] = (own[e[0]] ?? 0) + pick(e, build.roll);
+    for (const e of worked(item, build.rune?.[id], build.draco?.[id], false)) own[e[0]] = (own[e[0]] ?? 0) + pick(e, build.roll);
     if (!holds(item.q, base, own)) blocked.push(item.i);
   }
   if (blocked.length) warnings.add("condition");
@@ -299,12 +297,12 @@ export function parseItemList(text: string, items: Item[]): { slots: Partial<Rec
   return { slots, unknown };
 }
 
-type Packed = { n: string; c: string; l: number; r: Roll; s: number[]; p: number[]; sc: 0 | 1; o: string; x?: Build["exo"]; m?: PlayMode; u?: Build["rune"]; d?: Build["draco"]; h?: Build["hand"]; w?: Forged; v?: number[] };
+type Packed = { n: string; c: string; l: number; r: Roll; s: number[]; p: number[]; sc: 0 | 1; o: string; x?: Build["exo"]; m?: PlayMode; u?: Build["rune"]; d?: Build["draco"]; w?: Forged; v?: number[] };
 const POINT_ORDER: CapKey[] = ["vit", "wis", "str", "int", "cha", "agi"];
 
 /** A build as a short text for a share link (URL-safe). Nothing about the player is in it. */
 export function encodeBuild(b: Build): string {
-  const packed: Packed = { n: b.name, c: b.cls, l: b.level, r: b.roll, s: SLOT_IDS.map((s) => b.slots[s] ?? 0), p: POINT_ORDER.map((k) => b.points[k]), sc: b.scrolls ? 1 : 0, o: b.note, ...(b.exo && Object.keys(b.exo).length ? { x: b.exo } : {}), ...(b.mode ? { m: b.mode } : {}), ...(b.rune && Object.keys(b.rune).length ? { u: b.rune } : {}), ...(b.draco && Object.keys(b.draco).length ? { d: b.draco } : {}), ...(b.hand && Object.keys(b.hand).length ? { h: b.hand } : {}), ...(b.forged ? { w: b.forged } : {}), ...(b.spells ? { v: b.spells } : {}) };
+  const packed: Packed = { n: b.name, c: b.cls, l: b.level, r: b.roll, s: SLOT_IDS.map((s) => b.slots[s] ?? 0), p: POINT_ORDER.map((k) => b.points[k]), sc: b.scrolls ? 1 : 0, o: b.note, ...(b.exo && Object.keys(b.exo).length ? { x: b.exo } : {}), ...(b.mode ? { m: b.mode } : {}), ...(b.rune && Object.keys(b.rune).length ? { u: b.rune } : {}), ...(b.draco && Object.keys(b.draco).length ? { d: b.draco } : {}), ...(b.forged ? { w: b.forged } : {}), ...(b.spells ? { v: b.spells } : {}) };
   const bytes = new TextEncoder().encode(JSON.stringify(packed));
   let bin = "";
   for (const x of bytes) bin += String.fromCharCode(x);
@@ -320,14 +318,12 @@ export function decodeBuild(code: string, id: string, now = new Date().toISOStri
     const mode = cleanMode(p.m);
     const rune = cleanPlaces(p.u, SLOT_IDS, isRune);
     const draco = cleanPlaces(p.d, SLOT_IDS, isDraco);
-    const hand = cleanPlaces(p.h, SLOT_IDS, isHand);
     const forged = cleanForged(p.w);
     const spells = cleanSpells(p.v);
     return {
       ...(spells ? { spells } : {}),
       ...(rune ? { rune } : {}),
       ...(draco ? { draco } : {}),
-      ...(hand ? { hand } : {}),
       ...(forged ? { forged } : {}),
       ...(mode ? { mode } : {}),
       ...(exo ? { exo } : {}),

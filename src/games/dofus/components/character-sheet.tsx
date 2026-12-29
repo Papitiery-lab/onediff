@@ -9,7 +9,6 @@ import { itemName, type Catalog } from "../catalog-lite";
 import passives from "../data/passives.json";
 import { inFight } from "../forge";
 import { lookOf, officialArt } from "../look";
-import { PassiveList } from "./passive-list";
 import { PERCENT_KEYS, RES_CAP, SLOT_IDS, STAT_GROUPS, canExo, itemIcon, type Build, type Computed, type SlotId } from "../model";
 import { survivability } from "../solver";
 import { ClassFigure } from "./class-figure";
@@ -188,12 +187,35 @@ export function SheetStats({ stats }: { stats: Record<string, number> }) {
 /** What the worn Dofus and legendary items do in a fight, in the game's own words. */
 export function SheetPassives({ build, cat }: { build: Build; cat: Catalog }) {
   const t = useTranslations("Dofus");
-  const some = SLOT_IDS.some((s) => String(build.slots[s]) in passives);
+  const lang = useLocale() as Lang;
+  const en = lang === "en";
+  const worn = SLOT_IDS.flatMap((s) => {
+    const it = build.slots[s] == null ? undefined : cat.itemById.get(build.slots[s] as number);
+    return it && PASSIVES[it.i] ? [it] : [];
+  });
   return (
     <section className="space-y-3">
       <SectionTitle>{t("passives")}</SectionTitle>
-      <p className="text-sm text-muted-foreground">{some ? t("passivesHint") : t("noPassive")}</p>
-      {some && <PassiveList build={build} cat={cat} />}
+      <p className="text-sm text-muted-foreground">{worn.length ? t("passivesHint") : t("noPassive")}</p>
+      {worn.length > 0 && (
+        <ul className="grid gap-x-6 gap-y-4 sm:grid-cols-2">
+          {worn.map((it) => {
+            const p = PASSIVES[it.i];
+            return (
+              <li key={it.i} className="grid grid-cols-[44px_minmax(0,1fr)] gap-3">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={itemIcon(it.ic)} alt="" width={44} height={44} loading="lazy" className="size-11 object-contain" />
+                <div className="min-w-0 space-y-1 text-sm">
+                  <p className="leading-tight font-semibold">{itemName(it, lang)}</p>
+                  {(en ? p[3] : p[2]).map((l) => (
+                    <p key={l} className="leading-snug text-muted-foreground">{l}</p>
+                  ))}
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      )}
     </section>
   );
 }

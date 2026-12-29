@@ -9,7 +9,7 @@ import type { Body } from "./moves";
 import { NO_AID, type Aid } from "./sheet";
 
 /**
- * Summons on the Poutch: what they are worth, from the game data. A creature has its own characteristics and takes a share of its summoner's.
+ * Summons on the Poutch: what they are worth, from the game data (DofusDB). A creature has its own characteristics and takes a share of its summoner's.
  * PROVISIONAL, to check in the game: the shares are taken once, when it is summoned, with the bonuses its summoner has at that moment.
  */
 type Share = Partial<Record<"str" | "int" | "cha" | "agi" | "power" | "dmg" | "dmgNeutral" | "dmgEarth" | "dmgFire" | "dmgWater" | "dmgAir" | "critDmg" | "crit" | "pushDmg" | "range" | keyof Aid, number>>;

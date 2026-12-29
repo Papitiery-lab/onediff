@@ -1,55 +1,77 @@
-// Reads the raw game files that dofusdude publishes with each version (github.com/dofusdude/dofus3-main, release of the game version):
-// spells, spell_levels, spell_variants, spell_states, breeds, monsters, items, item_types, recipes, jobs, fr, en (.json).
-// The folder holding them comes from DOFUS_RAW. Everything 1DIFF needs beyond the public dofusdude API is read here, offline.
-import { readFileSync } from "node:fs";
+// Builds classes.json and passives.json, and completes items.json (src/games/dofus/data), without DofusDB:
+// - the classes from the raw game files dofusdude publishes with each version (github.com/dofusdude/dofus3-main, breeds.json, fr.json, en.json);
+// - what the API leaves out about an item: whether a player can get it, and how a weapon aims (items.json, item_types.json, recipes.json);
+// - the passives of the Dofus and legendary items from the texts of the public dofusdude API.
+// Run: DOFUS_RAW=/folder/with/the/json/files node scripts/dofus-raw.mjs
+import { readFileSync, writeFileSync } from "node:fs";
 
 const RAW = process.env.DOFUS_RAW;
-if (!RAW) throw new Error("DOFUS_RAW: the folder holding the raw dofusdude files");
+if (!RAW) throw new Error("DOFUS_RAW: the folder holding breeds.json, fr.json and en.json");
+const OUT = new URL("../src/games/dofus/data/", import.meta.url);
 const read = (f) => JSON.parse(readFileSync(`${RAW}/${f}.json`, "utf8"));
-const TEXT = Object.fromEntries(["fr", "en"].map((l) => [l, read(l).entries]));
-/** "[!]" marks a text the game has not translated yet. */
-export const text = (id) => ({ fr: (TEXT.fr[id] ?? "").replace(/^\[!\]\s*/, ""), en: (TEXT.en[id] ?? "").replace(/^\[!\]\s*/, "") });
+const [fr, en] = ["fr", "en"].map((l) => read(l).entries);
+const strip = (s) => (s ?? "").replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim();
+const both = (id) => [strip(fr[id]), strip(en[id])];
+const slug = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const steps = (l) => l.Array.map((x) => x.values.Array);
 
-/** What the bits of `m_flags` say, checked one by one against what is known of the game. */
-const FLAGS = {
-  spell_levels: { castInLine: 0, castInDiagonal: 1, castTestLos: 2, needFreeCell: 3, needTakenCell: 4, rangeCanBeBoosted: 6, needCellWithoutPortal: 11, portalProjectionForbidden: 12 },
-  effect: { forClientOnly: 4 },
-  items: { isSaleable: 10 },
-  monsters: { useSummonSlot: 0, useBombSlot: 1, canTackle: 7, canBePushed: 8, canSwitchPos: 9 },
-};
-const flags = (o, map) => { if (map) for (const [k, bit] of Object.entries(map)) o[k] = !!((o.m_flags >> bit) & 1); return o; };
+const classes = read("breeds").references.RefIds.map((r) => r.data).filter((b) => b?.shortNameId).map((b) => {
+  const [n, e] = both(b.shortNameId);
+  const s = slug(n);
+  return {
+    i: b.id, s, n, e, d: both(b.descriptionId), g: both(b.gameplayDescriptionId),
+    // Our own drawing of the class (HeroFigure, cropped on the head).
+    img: `/games/dofus/classes/${s}.webp`,
+    cost: { vit: steps(b.statsPointsForVitality), wis: steps(b.statsPointsForWisdom), str: steps(b.statsPointsForStrength), int: steps(b.statsPointsForIntelligence), cha: steps(b.statsPointsForChance), agi: steps(b.statsPointsForAgility) },
+  };
+}).sort((a, b) => a.i - b.i);
+if (classes.length !== 20) throw new Error(`${classes.length} classes, 20 expected`);
+writeFileSync(new URL("classes.json", OUT), JSON.stringify(classes));
 
-/** Lists come wrapped as { Array: [...] }, pairs as { values: { Array: [...] } }. */
-const plain = (x) => {
-  if (Array.isArray(x)) return x.map(plain);
-  if (!x || typeof x !== "object") return x;
-  const keys = Object.keys(x);
-  if (keys.length === 1 && keys[0] === "Array") return x.Array.map(plain);
-  if (keys.length === 1 && keys[0] === "values") return plain(x.values);
-  return Object.fromEntries(keys.map((k) => [k, plain(x[k])]));
+// Items nobody can get (neither sold, crafted nor dropped) are kept but flagged: La Forge never proposes them.
+// A weapon aims in a line (`l`), in diagonal too (`d`), on a zone larger than one cell (`z`), and its damage drops by 10% per cell
+// away from the aimed one, `s` times at most. The zone of a type reads "V1,10,2": shape V, size 1, 10% less per cell, twice at most.
+const rows = (f) => read(f).references.RefIds.map((r) => r.data).filter(Boolean);
+const SALEABLE = 1 << 10;
+const raw = new Map(rows("items").filter((d) => d.nameId != null && d.typeId != null).map((d) => [d.id, d]));
+const zones = new Map(rows("item_types").map((d) => [d.id, d.rawZone]));
+const crafted = new Set(rows("recipes").map((d) => d.resultId));
+const items = JSON.parse(readFileSync(new URL("items.json", OUT), "utf8"));
+for (const it of items) {
+  const d = raw.get(it.i);
+  if (!d) throw new Error(`Item ${it.i} is not in the raw files: another game version?`);
+  delete it.u;
+  if (!(d.m_flags & SALEABLE) && !crafted.has(it.i) && !d.dropMonsterIds.Array.length && !d.dropTemporisMonsterIds.Array.length) it.u = 1;
+  if (!it.w) continue;
+  for (const k of ["l", "d", "z", "s"]) delete it.w[k];
+  if (d.castInLine) it.w.l = 1;
+  if (d.castInDiagonal) it.w.d = 1;
+  const [zone, ...rest] = (zones.get(d.typeId) || "P").split(",");
+  if (zone === "P") continue;
+  const [step, most] = rest.slice(-2).map(Number);
+  if (step !== 10) throw new Error(`Weapon ${it.i}: the damage drops by ${step}%, only 10% is known`);
+  Object.assign(it.w, { z: zone, s: most });
+}
+writeFileSync(new URL("items.json", OUT), JSON.stringify(items));
+
+/** "{{spell,8394,1::Jaune Ocre}} :\n• At the start..." -> the name, then the lines. */
+const told = (item) => {
+  const line = (item?.effects ?? []).map((e) => e.formatted).find((f) => f?.startsWith("{{spell,"));
+  const m = line && /^\{\{spell,\d+,\d+::(.*?)\}\}\s*:?\s*([\s\S]*)$/.exec(line);
+  if (!m) return null;
+  const lines = m[2].replace(/<[^>]*>/g, "").replace(/\{\{[^}]*?::(.*?)\}\}/g, "$1").split("\n").map((x) => x.replace(/^\s*•\s*/, "").replace(/\s+/g, " ").trim()).filter(Boolean);
+  return lines.length && !lines.some((x) => x.includes("{")) ? [m[1], lines] : null;
 };
-const tables = new Map();
-/** All rows of a file, names and descriptions in both languages. */
-export function table(name) {
-  if (!tables.has(name)) {
-    tables.set(name, read(name).references.RefIds.flatMap(({ data }) => {
-      if (!data || data.id === undefined && data.resultId === undefined) return [];
-      const o = flags(plain(data), FLAGS[name]);
-      for (const k of ["name", "description", "shortName", "gameplayDescription"]) if (o[`${k}Id`] !== undefined) o[k] = text(o[`${k}Id`]);
-      for (const e of [...(name === "spell_levels" ? [...o.effects, ...o.criticalEffect] : [])]) {
-        flags(e, FLAGS.effect);
-        // "imp": on a few lines that bounce or spread. Nothing says what it stands for, and the lines read right without it.
-        e.targetMask = e.targetMask.split(",").filter((m) => m !== "imp").join(",");
-      }
-      return [o];
-    }));
-  }
-  return tables.get(name);
+const all = async (l) => {
+  const r = await fetch(`https://api.dofusdu.de/dofus3/v1/${l}/items/equipment/all`, { headers: { "User-Agent": "1DIFF data snapshot (onediff.app)" } });
+  if (!r.ok) throw new Error(`${r.status} ${l}`);
+  return new Map((await r.json()).items.map((i) => [i.ankama_id, i]));
+};
+const [itemsFr, itemsEn] = await Promise.all([all("fr"), all("en")]);
+const passives = {};
+for (const { i } of items) {
+  const [a, b] = [told(itemsFr.get(i)), told(itemsEn.get(i))];
+  if (a && b) passives[i] = [a[0], b[0], a[1], b[1]];
 }
-const indexes = new Map();
-/** Rows whose `field` is one of these, in the order of their ids. */
-export function rowsOf(name, field, ids) {
-  const key = `${name}.${field}`;
-  if (!indexes.has(key)) indexes.set(key, Map.groupBy(table(name), (r) => r[field]));
-  return [...new Set(ids.map(Number))].flatMap((i) => indexes.get(key).get(i) ?? []).sort((a, b) => a.id - b.id);
-}
+writeFileSync(new URL("passives.json", OUT), JSON.stringify(passives));
+console.log(`${classes.length} classes, ${Object.keys(passives).length} passives`);

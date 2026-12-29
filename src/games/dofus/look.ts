@@ -1,4 +1,4 @@
-import { DOFUS_ANKAMA_CHARACTERS } from "@/core/site/features";
+import { DOFUS_ANKAMA_ART } from "@/core/site/features";
 
 /**
  * The colours a class wears by default in the game (breeds, "maleColors" / "femaleColors"): skin, hair, then four for the clothes.
@@ -39,7 +39,7 @@ const ART_ID: Record<string, number> = { feca: 1, osamodas: 2, enutrof: 3, sram:
 const [ART_W, ART_H] = [345, 385];
 export function officialArt(slug: string, sex: "m" | "f") {
   const id = ART_ID[slug];
-  if (!DOFUS_ANKAMA_CHARACTERS || !id) return null;
+  if (!DOFUS_ANKAMA_ART || !id) return null;
   return {
     src: `https://static.ankama.com/dofus/ng/modules/mmorpg/encyclopedia/unity/breeds/assets/breeds/sprite${id}.png`,
     width: ART_W, height: ART_H,

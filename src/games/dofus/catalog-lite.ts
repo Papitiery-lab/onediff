@@ -1,4 +1,3 @@
-import { classIcon } from "./ankama-art";
 import type { ClassInfo, Item, ItemSet } from "./model";
 
 export type Meta = { version: string; at: string; statNames: Record<string, [string, string]>; typeNames: Record<string, [string, string]> };
@@ -15,8 +14,7 @@ export type Catalog = {
 };
 type Lang = "fr" | "en";
 
-export function makeCatalog(items: Item[], sets: ItemSet[], own: ClassInfo[], meta: Meta): Catalog {
-  const classes = own.map((c) => ({ ...c, img: classIcon(c.s, c.img) }));
+export function makeCatalog(items: Item[], sets: ItemSet[], classes: ClassInfo[], meta: Meta): Catalog {
   const piecesOf = new Map<number, Item[]>();
   for (const it of items) if (it.s) piecesOf.set(it.s, [...(piecesOf.get(it.s) ?? []), it]);
   return {

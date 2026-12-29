@@ -35,8 +35,6 @@ export type SolverInput = {
   /** Runes and dracorunes the player chose on locked items: kept as they are. */
   rune?: Build["rune"];
   draco?: Build["draco"];
-  /** Lines typed on locked items: nothing is added to those items. */
-  hand?: Build["hand"];
   /** The magecraft La Forge may add by itself. */
   mage?: MageOptions;
   /** Passive effects to count, by item id. */
@@ -64,7 +62,6 @@ export type SolvedBuild = {
   exo?: Build["exo"];
   rune?: Build["rune"];
   draco?: Build["draco"];
-  hand?: Build["hand"];
 };
 
 export type Progress = { gen: number; of: number; best: number; unmet: number };
@@ -139,7 +136,7 @@ function worth(f: Effect[], objectives: Objective[]): number {
 const STAT_OF = STAT_BY_ID;
 
 type Genome = (number | null)[];
-type Craft = Pick<Build, "exo" | "rune" | "draco" | "hand">;
+type Craft = Pick<Build, "exo" | "rune" | "draco">;
 /** A way to work on an item, and what it changes in the totals. */
 type Work = Omit<Variant, "f"> & { d: [stat: string, n: number][]; gain: number };
 
@@ -259,8 +256,7 @@ export function* solve(input: SolverInput): Generator<Progress, SolvedBuild[], v
   };
   const fixedRune = Object.fromEntries(Object.entries(input.rune ?? {}).filter(([s]) => input.locked[s as SlotId] != null)) as Build["rune"];
   const fixedDraco = Object.fromEntries(Object.entries(input.draco ?? {}).filter(([s]) => input.locked[s as SlotId] != null)) as Build["draco"];
-  const hand = Object.fromEntries(Object.entries(input.hand ?? {}).filter(([s]) => input.locked[s as SlotId] != null)) as Build["hand"];
-  const fixed: Craft = { exo, rune: fixedRune, draco: fixedDraco, hand };
+  const fixed: Craft = { exo, rune: fixedRune, draco: fixedDraco };
   const build = (g: Genome, craft: Craft = fixed): Build => ({
     id: "solver", at: "", name: "", cls: input.cls?.s ?? "", level: input.level, roll: input.roll, scrolls: input.scrolls, note: "", points, ...craft, passives: input.passives,
     slots: Object.fromEntries(SLOT_IDS.flatMap((s, i) => (g[i] == null ? [] : [[s, g[i] as number]]))) as Build["slots"],
@@ -327,7 +323,7 @@ export function* solve(input: SolverInput): Generator<Progress, SolvedBuild[], v
   // Locked pieces carry what the player chose on them.
   const own = SLOT_IDS.map((s) => {
     const it = input.locked[s] == null ? undefined : input.byId.get(input.locked[s] as number);
-    return it ? pieceOf(it, worked(it, fixedRune?.[s], fixedDraco?.[s], exo?.[s] != null && canExo(it, exo[s] as Exo), hand?.[s])) : null;
+    return it ? pieceOf(it, worked(it, fixedRune?.[s], fixedDraco?.[s], exo?.[s] != null && canExo(it, exo[s] as Exo))) : null;
   });
   const setLines = new Map<string, number[]>();
   const setAt = (id: number, count: number) => {
@@ -339,7 +335,7 @@ export function* solve(input: SolverInput): Generator<Progress, SolvedBuild[], v
   const fixedExos = Object.keys(exo ?? {}).length;
   const fixedDracos = Object.keys(fixedDraco ?? {}).length;
   const slotExo = SLOT_IDS.map((s) => exo?.[s]);
-  const slotWorked = SLOT_IDS.map((s) => fixedRune?.[s] != null || fixedDraco?.[s] != null || hand?.[s] != null);
+  const slotWorked = SLOT_IDS.map((s) => fixedRune?.[s] != null || fixedDraco?.[s] != null);
   type Used = { i: number; way: Way; gain: number };
 
   /** Scores a stuff worked on at its best: exos where a goal asks for one, then the best rune and dracorune of each item. */
@@ -374,7 +370,7 @@ export function* solve(input: SolverInput): Generator<Progress, SolvedBuild[], v
       let place = -1;
       for (let i = 0; i < on.length; i++) {
         const p = on[i];
-        if (p && !exos[i] && !fixedRune?.[SLOT_IDS[i]] && !hand?.[SLOT_IDS[i]] && (mage.exo.ring || p.it.k !== "ring") && canExo(p.it, k) && (place < 0 || p.loss < on[place]!.loss)) place = i;
+        if (p && !exos[i] && !fixedRune?.[SLOT_IDS[i]] && (mage.exo.ring || p.it.k !== "ring") && canExo(p.it, k) && (place < 0 || p.loss < on[place]!.loss)) place = i;
       }
       if (place < 0) continue;
       if (exos === slotExo) exos = [...slotExo];
@@ -469,7 +465,7 @@ export function* solve(input: SolverInput): Generator<Progress, SolvedBuild[], v
   /** The build as it is shown: its magecraft written down, its totals counted by the same function as everywhere else. */
   const solved = (g: Genome): SolvedBuild => {
     const { exos, used } = workOn(g);
-    const craft: { exo: NonNullable<Build["exo"]>; rune: NonNullable<Build["rune"]>; draco: NonNullable<Build["draco"]>; hand: Build["hand"] } = { exo: {}, rune: { ...fixedRune }, draco: { ...fixedDraco }, hand };
+    const craft: { exo: NonNullable<Build["exo"]>; rune: NonNullable<Build["rune"]>; draco: NonNullable<Build["draco"]> } = { exo: {}, rune: { ...fixedRune }, draco: { ...fixedDraco } };
     exos.forEach((k, i) => { if (k) craft.exo[SLOT_IDS[i]] = k; });
     for (const { i, way } of used) {
       if (way.w.rune) craft.rune[SLOT_IDS[i]] = way.w.rune;
@@ -604,36 +600,7 @@ export function* solve(input: SolverInput): Generator<Progress, SolvedBuild[], v
       if (!uniq.has(sig)) uniq.set(sig, b);
     }
   }
-  const best10 = [...uniq.values()].sort((a, b) => b.score - a.score).slice(0, 10);
-  // The best ones look alike. Two of the ten are other ideas: the best builds met that change at least a quarter of the items, and meet as many goals.
-  const missing = (b: SolvedBuild) => b.unmet.length + b.blocked.length;
-  const met = [...archive.values()].sort((a, b) => b.score - a.score).slice(0, 400);
-  for (let i = 0; i < 2 && best10.length > 2 && gap(threeOf(best10)) < APART; i++) {
-    const chosen = threeOf(best10).filter((b, k, all) => k === 0 || all.slice(0, k).every((o) => apart(o, b) >= APART));
-    const other = met.find((x) => { const slots = Object.fromEntries(SLOT_IDS.map((s, k) => [s, x.g[k]])); return chosen.every((c) => apart(c, { slots }) >= APART); });
-    const b = other && solved(other.g);
-    if (!b || missing(b) > missing(best10[0])) break;
-    best10.splice(best10.length - 1, 1);
-    best10.push(b);
-    best10.sort((x, y) => y.score - x.score);
-  }
-  return best10;
-}
-
-/** From this many items on, two builds are not the same idea any more. */
-const APART = 4;
-type Worn = { slots: Partial<Record<SlotId, number | null>> };
-/** How many items of the first one the other does not wear, whatever their place. */
-const apart = (a: Worn, b: Worn) => { const have = new Set(Object.values(b.slots)); return Object.values(a.slots).filter((i) => i != null && !have.has(i)).length; };
-const gap = (l: Worn[]) => Math.min(99, ...l.flatMap((a, i) => l.slice(i + 1).map((b) => apart(a, b))));
-/** The proposals to show first: the best one, then the best of those that differ from it, three at most. */
-export function threeOf(list: SolvedBuild[]): SolvedBuild[] {
-  const out = list.slice(0, 1);
-  while (out.length < Math.min(3, list.length)) {
-    const left = list.filter((b) => !out.includes(b)).map((b) => ({ b, far: Math.min(APART, ...out.map((o) => apart(o, b))) }));
-    out.push(left.reduce((a, x) => (x.far > a.far ? x : a)).b);
-  }
-  return out;
+  return [...uniq.values()].sort((a, b) => b.score - a.score).slice(0, 10);
 }
 
 /** Runs the whole search at once (tests, scripts). */
