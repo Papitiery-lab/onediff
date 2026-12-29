@@ -1,0 +1,891 @@
+[
+ {
+  "id": "eniripsa-timtoobias-terre-pou-052",
+  "classe": "Eniripsa",
+  "mode": "Terre, dommages de poussée",
+  "createur": "Timtoobias",
+  "invite": null,
+  "video": "Ldl6H2P6xX8",
+  "url": "https://www.youtube.com/watch?v=Ldl6H2P6xX8",
+  "date": "2026-11-13",
+  "version": "3.7, avant 3.8",
+  "niveau": "200",
+  "format": "Kolizéum 1v1",
+  "resume": "Un stuff légendaire qui joue la force et la poussée. Deux fioles puis Cri de Guerre font l’essentiel des dégâts.",
+  "objets": [
+   {
+    "emplacement": "coiffe",
+    "nom": "Diadème de Ganymède",
+    "verifie": true
+   },
+   {
+    "emplacement": "amulette",
+    "nom": "Amour d’Helséphine",
+    "verifie": true
+   },
+   {
+    "emplacement": "anneau 1",
+    "nom": "Bague Instable",
+    "verifie": true,
+    "precision": "déduit : seule pièce possible de la panoplie nommée"
+   },
+   {
+    "emplacement": "anneau 2",
+    "nom": "Anneau Instable",
+    "verifie": true,
+    "precision": "déduit : seule pièce possible de la panoplie nommée"
+   },
+   {
+    "emplacement": "ceinture",
+    "nom": "Audace de Dodge",
+    "verifie": true
+   },
+   {
+    "emplacement": "bottes",
+    "nom": "Bottes du Cul Botté",
+    "verifie": true
+   },
+   {
+    "emplacement": "arme",
+    "nom": "Lance-Éclair de Menalt",
+    "verifie": true
+   },
+   {
+    "emplacement": "bouclier",
+    "nom": "Bouclistik",
+    "verifie": true
+   },
+   {
+    "emplacement": "monture",
+    "nom": "Black Tiwabbit",
+    "verifie": true,
+    "precision": "familier"
+   }
+  ],
+  "panoplies": [
+   "Panoplie Instable (2 objets)"
+  ],
+  "dofus": [],
+  "trophees": [
+   "Dompteur"
+  ],
+  "sorts": [
+   {
+    "nom": "Mot Alchimique",
+    "variante": null,
+    "usage": "pose les deux fioles"
+   },
+   {
+    "nom": "Cri de Guerre",
+    "variante": null,
+    "usage": "fait exploser les fioles"
+   },
+   {
+    "nom": "Juron",
+    "variante": null,
+    "usage": "dégâts terre à distance"
+   },
+   {
+    "nom": "Mot Stimulant",
+    "variante": null,
+    "usage": "boost de PA"
+   },
+   {
+    "nom": "Mot de Reconstitution",
+    "variante": null,
+    "usage": "soin de secours"
+   }
+  ],
+  "stats_visees": "600 de force, 479 de puissance, 577 dommages de poussée, jusqu’à 17 PA avec Mot Stimulant et le Diadème. Résistances faibles.",
+  "conseils_de_jeu": [
+   "Prépare tes boosts et attends le tour bonus du Diadème de Ganymède.",
+   "Dépense tes PM avant de taper : la lance donne des dommages de poussée.",
+   "Ne compte pas sur ta case exacte : Audace de Dodge peut te déplacer."
+  ],
+  "lien_stuff": [],
+  "emplacements_nommes": 9,
+  "complet": false,
+  "manque": [
+   "Cape non nommée",
+   "Dofus et trophées montrés à l’écran, pas lus"
+  ],
+  "incertain": [
+   "« amour d’Elzéfine » = Amour d’Helséphine",
+   "« bottes de cuboté » = Bottes du Cul Botté",
+   "« bouclier stick » = Bouclistik",
+   "« lance éclaire » = Lance-Éclair de Menalt",
+   "Format déduit des combats montrés (un contre un) ; il ne dit pas « 1v1 ».",
+   "Son site guidactik.com est cité en description, hors des liens retenus : non noté.",
+   "Noms de sorts tirés des sous-titres, non vérifiés (dofusdude ne donne pas les sorts)."
+  ],
+  "verif": "ok"
+ },
+ {
+  "id": "eniripsa-timtoobias-air-2000-052",
+  "classe": "Eniripsa",
+  "mode": "Air, Mot Secret",
+  "createur": "Timtoobias",
+  "invite": null,
+  "video": "3gSIljDazSI",
+  "url": "https://www.youtube.com/watch?v=3gSIljDazSI",
+  "date": "2026-06-14",
+  "version": "version non dite, avant 3.8",
+  "niveau": "200",
+  "format": "Kolizéum 1v1",
+  "resume": "Un stuff air au contact, avec 2 000 d’agilité et de puissance réunies. Il charge Mot Secret pour frapper fort un tour sur deux.",
+  "objets": [
+   {
+    "emplacement": "coiffe",
+    "nom": "Masque du Granduk",
+    "verifie": true,
+    "precision": "déduit : 2 objets Granduk, l’épée étant exclue par la lance"
+   },
+   {
+    "emplacement": "amulette",
+    "nom": "Amulette du Granduk",
+    "verifie": true,
+    "precision": "déduit : même raison"
+   },
+   {
+    "emplacement": "cape",
+    "nom": "Noblesse de Jahash Jurgen",
+    "verifie": true
+   },
+   {
+    "emplacement": "anneau 1",
+    "nom": "Gant de Psikopompe",
+    "verifie": true,
+    "precision": "déduit : seule pièce possible de la panoplie nommée"
+   },
+   {
+    "emplacement": "ceinture",
+    "nom": "Courage de Dame Jhessica",
+    "verifie": true
+   },
+   {
+    "emplacement": "bottes",
+    "nom": "Clairvoyance de Mériana",
+    "verifie": true
+   },
+   {
+    "emplacement": "arme",
+    "nom": "Aiguille de Psikopompe",
+    "verifie": true
+   },
+   {
+    "emplacement": "bouclier",
+    "nom": "Bouton de Psikopompe",
+    "verifie": true,
+    "precision": "déduit : seule pièce possible de la panoplie nommée"
+   },
+   {
+    "emplacement": "monture",
+    "nom": "Dragodinde Ébène et Ivoire",
+    "verifie": true
+   }
+  ],
+  "panoplies": [
+   "Panoplie du Granduk (2 objets)",
+   "Panoplie de Psikopompe (3 objets)"
+  ],
+  "dofus": [],
+  "trophees": [],
+  "sorts": [
+   {
+    "nom": "Mot Secret",
+    "variante": null,
+    "usage": "à charger, puis à relancer après un tour"
+   },
+   {
+    "nom": "Mot Fleuri",
+    "variante": null,
+    "usage": "dégâts et soin"
+   },
+   {
+    "nom": "Scalpel",
+    "variante": null,
+    "usage": "dégâts et débuff"
+   },
+   {
+    "nom": "Murmure",
+    "variante": null,
+    "usage": "2 PA, casse l’Ivoire adverse"
+   },
+   {
+    "nom": "Mot de Reconstitution",
+    "variante": null,
+    "usage": "soin de secours"
+   }
+  ],
+  "stats_visees": "1 318 d’agilité, 682 de puissance, 12 PA, 6 PM, 0 PO, 10 % dommages aux sorts, 10 % résistance mêlée.",
+  "conseils_de_jeu": [
+   "Charge Mot Secret même sans cible.",
+   "Tape à fond tant que Mot de Reconstitution est disponible.",
+   "Casse l’Ivoire avec un petit sort avant Mot Secret."
+  ],
+  "lien_stuff": [],
+  "emplacements_nommes": 9,
+  "complet": false,
+  "manque": [
+   "Deuxième anneau non nommé",
+   "Dofus et trophées montrés à l’écran, pas lus ; il dit ne pas avoir d’Ivoire"
+  ],
+  "incertain": [
+   "« panoplie de grand » = Panoplie du Granduk (1 PM et 60 agilité pour 2 objets, confirmé)",
+   "« Jaz Jurgen » = Noblesse de Jahash Jurgen",
+   "« dragon d’Inde et ben Ivoir » = Dragodinde Ébène et Ivoire",
+   "« la petite servitude » = Étreinte de Servitude (ceinture qui rend indéplaçable et donne 7 à 10 % de résistance distance) : mise contre le Xélor, donc à la place de Courage de Dame Jhessica ; déduit de l’effet décrit.",
+   "Format déduit des combats montrés (un contre un) ; il ne dit pas « 1v1 ».",
+   "Son site guidactik.com est cité en description, hors des liens retenus : non noté.",
+   "Noms de sorts tirés des sous-titres, non vérifiés (dofusdude ne donne pas les sorts)."
+  ],
+  "verif": "corrige"
+ },
+ {
+  "id": "eniripsa-timtoobias-eau-cryo-052",
+  "classe": "Eniripsa",
+  "mode": "Eau, Cryothérapie",
+  "createur": "Timtoobias",
+  "invite": null,
+  "video": "NaZzA3vZXK0",
+  "url": "https://www.youtube.com/watch?v=NaZzA3vZXK0",
+  "date": "2026-05-15",
+  "version": "version non dite, avant 3.8",
+  "niveau": "200",
+  "format": "Kolizéum 1v1",
+  "resume": "Un stuff à très gros dommages eau. Il pose Cryothérapie, débuffe pour déclencher la deuxième ligne, puis fait exploser les fioles.",
+  "objets": [
+   {
+    "emplacement": "coiffe",
+    "nom": "Casquipik",
+    "verifie": true,
+    "precision": "déduit : 2 objets Pikoplie, les bottes étant prises"
+   },
+   {
+    "emplacement": "cape",
+    "nom": "Cape Solution",
+    "verifie": true
+   },
+   {
+    "emplacement": "amulette",
+    "nom": "Col du Ventrublion",
+    "verifie": true,
+    "precision": "déduit : panoplie des Armutins complète"
+   },
+   {
+    "emplacement": "anneau 1",
+    "nom": "Pikano",
+    "verifie": true,
+    "precision": "déduit : 2 objets Pikoplie, les bottes étant prises"
+   },
+   {
+    "emplacement": "ceinture",
+    "nom": "Ceinture du Nocturlabe",
+    "verifie": true,
+    "precision": "déduit : l’amulette est prise par les Armutins"
+   },
+   {
+    "emplacement": "bottes",
+    "nom": "Bottes du Nocturlabe",
+    "verifie": true,
+    "precision": "déduit : l’amulette est prise par les Armutins"
+   },
+   {
+    "emplacement": "arme",
+    "nom": "Arc du Karkanik",
+    "verifie": true,
+    "precision": "déduit : panoplie des Armutins complète"
+   },
+   {
+    "emplacement": "bouclier",
+    "nom": "Bouclier du Stalak",
+    "verifie": true,
+    "precision": "déduit : panoplie des Armutins complète"
+   },
+   {
+    "emplacement": "monture",
+    "nom": "Muldo Azur",
+    "verifie": true
+   }
+  ],
+  "panoplies": [
+   "Panoplie des Armutins (3 objets)",
+   "Pikoplie (2 objets)",
+   "Panoplie du Nocturlabe (2 objets)"
+  ],
+  "dofus": [
+   "Dofus Tacheté"
+  ],
+  "trophees": [],
+  "sorts": [
+   {
+    "nom": "Cryothérapie",
+    "variante": null,
+    "usage": "3 PA, dégâts en plus quand elle est retirée"
+   },
+   {
+    "nom": "Mot Interdit",
+    "variante": null,
+    "usage": "débuff à distance"
+   },
+   {
+    "nom": "Scalpel",
+    "variante": null,
+    "usage": "débuff au contact"
+   },
+   {
+    "nom": "Mot Alchimique",
+    "variante": null,
+    "usage": "pose les fioles, 2 PA"
+   },
+   {
+    "nom": "Sanglots",
+    "variante": null,
+    "usage": "tape sans ligne de vue et booste les fioles"
+   }
+  ],
+  "stats_visees": "13 PA, 5 PM, 4 PO, 842 de chance, 205 de puissance, 296 dommages eau (316 avec le Tacheté).",
+  "conseils_de_jeu": [
+   "Garde 14 PA pour deux fioles, Cryothérapie, débuff et Sanglots.",
+   "Utilise Sanglots à travers un mur.",
+   "Contre un Roublard, finis hors de ses murs de bombes."
+  ],
+  "lien_stuff": [],
+  "emplacements_nommes": 9,
+  "complet": false,
+  "manque": [
+   "Deuxième anneau non nommé",
+   "Autres Dofus et trophées montrés à l’écran, pas lus ; il active un Dofus Ébène en combat"
+  ],
+  "incertain": [
+   "« les Bennes » compris comme le Dofus Ébène, non listé",
+   "Format déduit des combats montrés (un contre un) ; il ne dit pas « 1v1 ».",
+   "Son site guidactik.com est cité en description, hors des liens retenus : non noté.",
+   "Noms de sorts tirés des sous-titres, non vérifiés (dofusdude ne donne pas les sorts)."
+  ],
+  "verif": "ok"
+ },
+ {
+  "id": "eniripsa-timtoobias-air-do-052",
+  "classe": "Eniripsa",
+  "mode": "Air, dommages fixes",
+  "createur": "Timtoobias",
+  "invite": null,
+  "video": "Q5jGbGEiUhM",
+  "url": "https://www.youtube.com/watch?v=Q5jGbGEiUhM",
+  "date": "2026-01-25",
+  "version": "version non dite, avant 3.8",
+  "niveau": "200",
+  "format": "Kolizéum 1v1",
+  "resume": "Un stuff air solide avec de la portée et plus de 230 dommages air. Il mêle fioles, Mot Fleuri et Mot Secret.",
+  "objets": [
+   {
+    "emplacement": "coiffe",
+    "nom": "Couronne d’Allister",
+    "verifie": true
+   },
+   {
+    "emplacement": "cape",
+    "nom": "Cape du Valet Veinard",
+    "verifie": true
+   },
+   {
+    "emplacement": "amulette",
+    "nom": "Collier du Valet Veinard",
+    "verifie": true
+   },
+   {
+    "emplacement": "anneau 1",
+    "nom": "Gant du Valet Veinard",
+    "verifie": true
+   },
+   {
+    "emplacement": "anneau 2",
+    "nom": "Gant de Psikopompe",
+    "verifie": true
+   },
+   {
+    "emplacement": "ceinture",
+    "nom": "Ceinture du Nocturlabe",
+    "verifie": true
+   },
+   {
+    "emplacement": "bottes",
+    "nom": "Bottes du Nocturlabe",
+    "verifie": true
+   },
+   {
+    "emplacement": "arme",
+    "nom": "Aiguille de Psikopompe",
+    "verifie": true
+   },
+   {
+    "emplacement": "bouclier",
+    "nom": "Bouton de Psikopompe",
+    "verifie": true
+   },
+   {
+    "emplacement": "monture",
+    "nom": "Blérodoudou",
+    "verifie": true,
+    "precision": "familier"
+   }
+  ],
+  "panoplies": [
+   "Panoplie de Psikopompe (3 objets)",
+   "Panoplie du Valet Veinard (3 objets)",
+   "Panoplie du Nocturlabe (2 objets)"
+  ],
+  "dofus": [
+   "Dofus Tacheté",
+   "Prytek (prysmaradite, version non précisée)"
+  ],
+  "trophees": [],
+  "sorts": [
+   {
+    "nom": "Mot Secret",
+    "variante": null,
+    "usage": "4 PA, à charger"
+   },
+   {
+    "nom": "Mot Fleuri",
+    "variante": null,
+    "usage": "dégâts et soin, fait exploser les fioles"
+   },
+   {
+    "nom": "Mot Alchimique",
+    "variante": null,
+    "usage": "pose les fioles"
+   },
+   {
+    "nom": "Mot Farceur",
+    "variante": null,
+    "usage": "3 PA, retrait de PM"
+   },
+   {
+    "nom": "Mot Espiègle",
+    "variante": null,
+    "usage": "retrait de PM"
+   },
+   {
+    "nom": "Murmure",
+    "variante": null,
+    "usage": "2 PA, casse l’Ivoire"
+   }
+  ],
+  "stats_visees": "12 PA, 5 PM, 5 PO, 1 200 d’agilité, 220 de puissance, 214 dommages air (232 avec le Tacheté), presque 5 000 points de vie, 24 % de résistance feu.",
+  "conseils_de_jeu": [
+   "Une fiole et deux Mots Fleuris valent souvent mieux que deux fioles.",
+   "Retire des PM à ceux qui veulent fuir.",
+   "Charge Mot Secret pendant les tours sans cible."
+  ],
+  "lien_stuff": [],
+  "emplacements_nommes": 10,
+  "complet": false,
+  "manque": [
+   "Les autres Dofus et trophées sont montrés à l’écran, pas lus"
+  ],
+  "incertain": [
+   "« bléodoudou » = Blérodoudou",
+   "PA lus dans « un petit mode 125 » : 12 PA à confirmer",
+   "Pièces de panoplie déduites des panoplies dites complètes",
+   "Format déduit des combats montrés (un contre un) ; il ne dit pas « 1v1 ».",
+   "Son site guidactik.com est cité en description, hors des liens retenus : non noté.",
+   "Noms de sorts tirés des sous-titres, non vérifiés (dofusdude ne donne pas les sorts)."
+  ],
+  "verif": "ok"
+ },
+ {
+  "id": "eniripsa-timtoobias-eau-vampirique-052",
+  "classe": "Eniripsa",
+  "mode": "Eau, Mot Vampirique",
+  "createur": "Timtoobias",
+  "invite": null,
+  "video": "uNfA4741MRw",
+  "url": "https://www.youtube.com/watch?v=uNfA4741MRw",
+  "date": "2026-03-27",
+  "version": "version non dite, avant 3.8",
+  "niveau": "200",
+  "format": "Kolizéum 1v1",
+  "resume": "Un stuff eau qui vit du vol de vie. Il garde de bonnes résistances et enchaîne Cryothérapie, Mot Interdit et deux Mots Vampiriques.",
+  "objets": [
+   {
+    "emplacement": "coiffe",
+    "nom": "Casquipik",
+    "verifie": true,
+    "precision": "déduit : 2 objets Pikoplie, les bottes étant prises"
+   },
+   {
+    "emplacement": "cape",
+    "nom": "Cape Solution",
+    "verifie": true
+   },
+   {
+    "emplacement": "amulette",
+    "nom": "Col du Ventrublion",
+    "verifie": true,
+    "precision": "déduit : panoplie des Armutins complète"
+   },
+   {
+    "emplacement": "anneau 1",
+    "nom": "Pikano",
+    "verifie": true,
+    "precision": "déduit : 2 objets Pikoplie, les bottes étant prises"
+   },
+   {
+    "emplacement": "ceinture",
+    "nom": "Ceinture du Nocturlabe",
+    "verifie": true,
+    "precision": "déduit : l’amulette est prise par les Armutins"
+   },
+   {
+    "emplacement": "bottes",
+    "nom": "Bottes du Nocturlabe",
+    "verifie": true,
+    "precision": "déduit : l’amulette est prise par les Armutins"
+   },
+   {
+    "emplacement": "arme",
+    "nom": "Arc du Karkanik",
+    "verifie": true,
+    "precision": "déduit : panoplie des Armutins complète"
+   },
+   {
+    "emplacement": "bouclier",
+    "nom": "Bouclier du Stalak",
+    "verifie": true,
+    "precision": "déduit : panoplie des Armutins complète"
+   },
+   {
+    "emplacement": "anneau 2",
+    "nom": "Anneau Volkorne",
+    "verifie": true
+   },
+   {
+    "emplacement": "monture",
+    "nom": "Kanigloups",
+    "verifie": true,
+    "precision": "familier"
+   }
+  ],
+  "panoplies": [
+   "Panoplie des Armutins (3 objets)",
+   "Pikoplie (2 objets)",
+   "Panoplie du Nocturlabe (2 objets)"
+  ],
+  "dofus": [
+   "Dofus Tacheté",
+   "Prymune (prysmaradite)"
+  ],
+  "trophees": [],
+  "sorts": [
+   {
+    "nom": "Mot Vampirique",
+    "variante": null,
+    "usage": "vol de vie eau, deux fois par tour"
+   },
+   {
+    "nom": "Cryothérapie",
+    "variante": null,
+    "usage": "dégâts, ou 200 de bouclier sur soi"
+   },
+   {
+    "nom": "Mot Interdit",
+    "variante": null,
+    "usage": "débuff à distance"
+   },
+   {
+    "nom": "Scalpel",
+    "variante": null,
+    "usage": "débuff au contact"
+   },
+   {
+    "nom": "Lamentation",
+    "variante": null,
+    "usage": "dégâts eau en zone"
+   },
+   {
+    "nom": "Mot d’Amitié",
+    "variante": null,
+    "usage": "Lapino, 3 PA"
+   }
+  ],
+  "stats_visees": "12 PA, 5 PM, 4 PO, 950 de chance, 200 de puissance, 250 dommages eau (270 avec le Tacheté), 46 % de résistance terre.",
+  "conseils_de_jeu": [
+   "Joue Cryothérapie, Mot Interdit, puis deux Mots Vampiriques.",
+   "Pose le Lapino tôt.",
+   "Ajoute des runes de transcendance pour monter les dommages eau."
+  ],
+  "lien_stuff": [],
+  "emplacements_nommes": 10,
+  "complet": false,
+  "manque": [
+   "Les autres Dofus et trophées sont montrés à l’écran, pas lus ; il active un Dofus Ébène en combat"
+  ],
+  "incertain": [
+   "« caniglops » = Kanigloups",
+   "« primune » = Prymune",
+   "Nombre de pièces des Armutins non dit ; 3 retenues car il parle de les crafter trois fois",
+   "Format déduit des combats montrés (un contre un) ; il ne dit pas « 1v1 ».",
+   "Son site guidactik.com est cité en description, hors des liens retenus : non noté.",
+   "Noms de sorts tirés des sous-titres, non vérifiés (dofusdude ne donne pas les sorts)."
+  ],
+  "verif": "ok"
+ },
+ {
+  "id": "eniripsa-huz-terre-052",
+  "classe": "Eniripsa",
+  "mode": "Terre et poussée, jeu rapide",
+  "createur": "HUZ REPLAY",
+  "invite": null,
+  "video": "FEU0aA_zm_Q",
+  "url": "https://www.youtube.com/watch?v=FEU0aA_zm_Q",
+  "date": "2026-05-04",
+  "version": "version non dite, avant 3.8",
+  "niveau": "200",
+  "format": "Kolizéum 1v1",
+  "resume": "Un stuff terre pour finir vite les 1v1. La poussée sert surtout à faire exploser les fioles avec Cri de Guerre.",
+  "objets": [
+   {
+    "emplacement": "coiffe",
+    "nom": "Lunettes du Docteur Eggob",
+    "verifie": true,
+    "precision": "déduit : panoplie nommée sans détail"
+   },
+   {
+    "emplacement": "amulette",
+    "nom": "Amulette d’Oshimo",
+    "verifie": true,
+    "precision": "déduit : 2 objets Oshimo, la coiffe étant prise"
+   },
+   {
+    "emplacement": "anneau 1",
+    "nom": "Anneau doré du Docteur Eggob",
+    "verifie": true,
+    "precision": "déduit : panoplie nommée sans détail"
+   },
+   {
+    "emplacement": "bottes",
+    "nom": "Bottes d’Oshimo",
+    "verifie": true,
+    "precision": "déduit : 2 objets Oshimo, la coiffe étant prise"
+   },
+   {
+    "emplacement": "arme",
+    "nom": "Fléau du Docteur Eggob",
+    "verifie": true,
+    "precision": "déduit : panoplie nommée sans détail"
+   },
+   {
+    "emplacement": "bouclier",
+    "nom": "Écorce de Brouce",
+    "verifie": false,
+    "precision": "à vérifier : « bouclier Broche » dans le sous-titre ; exo PO chez lui"
+   },
+   {
+    "emplacement": "monture",
+    "nom": "Black Tiwabbit",
+    "verifie": true,
+    "precision": "familier"
+   }
+  ],
+  "panoplies": [
+   "Panoplie du Docteur Eggob",
+   "Panoplie d’Oshimo (2 objets)"
+  ],
+  "dofus": [
+   "Dofus Sylvestre",
+   "Dofus du Cauchemar"
+  ],
+  "trophees": [],
+  "sorts": [
+   {
+    "nom": "Peinture de Guerre",
+    "variante": null,
+    "usage": "baisse la résistance poussée"
+   },
+   {
+    "nom": "Pinceau Tribal",
+    "variante": null,
+    "usage": "déclenche la peinture"
+   },
+   {
+    "nom": "Juron",
+    "variante": null,
+    "usage": "dégâts terre, 12 PO chez lui"
+   },
+   {
+    "nom": "Cri de Guerre",
+    "variante": null,
+    "usage": "fait exploser les fioles"
+   },
+   {
+    "nom": "Mot d’Envol",
+    "variante": null,
+    "usage": "déplacement de rush"
+   },
+   {
+    "nom": "Mot Furieux",
+    "variante": null,
+    "usage": "dégâts en zone"
+   }
+  ],
+  "stats_visees": "1 400 de stats, 12 PA, 6 PM, 6 PO, 4 600 d’initiative, 45 % de résistance feu.",
+  "conseils_de_jeu": [
+   "Rushe avec Mot Stimulant posé au loin, puis Mot d’Envol.",
+   "Joue à distance si la mêlée est dangereuse.",
+   "Pose Mot Stimulant à côté de toi pour garder les PA plus longtemps."
+  ],
+  "lien_stuff": [],
+  "emplacements_nommes": 7,
+  "complet": false,
+  "manque": [
+   "Cape, ceinture et un anneau non nommés",
+   "Quatre Dofus ou trophées non nommés"
+  ],
+  "incertain": [
+   "« Docteur Egob » = Panoplie du Docteur Eggob",
+   "« double Oshima » = 2 objets Oshimo",
+   "« bouclier Broche » = sans doute Écorce de Brouce (seul bouclier au nom proche sur dofusdude), à vérifier",
+   "« colis 189 » compris comme Kolizéum 1v1 ; niveau 200 déduit des objets",
+   "Son site huzounet.fr/equipments est cité en description, hors des liens retenus : non noté.",
+   "Noms de sorts tirés des sous-titres, non vérifiés (dofusdude ne donne pas les sorts)."
+  ],
+  "verif": "corrige"
+ },
+ {
+  "id": "eniripsa-nevalon-terre-3v3-052",
+  "classe": "Eniripsa",
+  "mode": "Terre, soutien",
+  "createur": "DofusNewbie - Nevalon",
+  "invite": null,
+  "video": "Y0sDj4Bb6gY",
+  "url": "https://www.youtube.com/watch?v=Y0sDj4Bb6gY",
+  "date": "2026-02-27",
+  "version": "version non dite, avant 3.8",
+  "niveau": "200",
+  "format": "Kolizéum 3v3",
+  "resume": "Un stuff terre de soutien pour le 3v3. Il vise les PM, l’initiative et la portée du soin plutôt que les dégâts.",
+  "objets": [
+   {
+    "emplacement": "coiffe",
+    "nom": "Masque de Funespadon",
+    "verifie": true
+   },
+   {
+    "emplacement": "cape",
+    "nom": "Cape au Logis",
+    "verifie": true,
+    "precision": "en anglais : Cloak of a Thousand Excuses"
+   },
+   {
+    "emplacement": "amulette",
+    "nom": "Collier de Tourthon",
+    "verifie": true
+   },
+   {
+    "emplacement": "anneau 1",
+    "nom": "Anneau Crustique",
+    "verifie": true
+   },
+   {
+    "emplacement": "anneau 2",
+    "nom": "Anneau de Brouce",
+    "verifie": true,
+    "precision": "pour 1 PO"
+   },
+   {
+    "emplacement": "ceinture",
+    "nom": "Culotte de Bethel",
+    "verifie": true
+   },
+   {
+    "emplacement": "bottes",
+    "nom": "Sabots Volcaniques",
+    "verifie": true
+   },
+   {
+    "emplacement": "arme",
+    "nom": "Marteau R’ture",
+    "verifie": true
+   },
+   {
+    "emplacement": "bouclier",
+    "nom": "Bouclier de Solar",
+    "verifie": true
+   },
+   {
+    "emplacement": "monture",
+    "nom": "Kougnard",
+    "verifie": true,
+    "precision": "2 000 d’initiative et 1 PA"
+   }
+  ],
+  "panoplies": [
+   "Panoplie de Bethel (2 objets)",
+   "Panoplie des Tréfonds (3 objets)",
+   "Panoplie Volcanique (2 objets)"
+  ],
+  "dofus": [
+   "Dofus Ivoire",
+   "Dofus Ocre"
+  ],
+  "trophees": [],
+  "sorts": [
+   {
+    "nom": "Uniting Word",
+    "variante": null,
+    "usage": "nom anglais ; prend de la vie aux fées et alliés ancrés pour soigner la cible"
+   },
+   {
+    "nom": "Ancestral Ointment",
+    "variante": null,
+    "usage": "nom anglais ; soin ou dégâts, change de 25 % les soins reçus, portée modifiable"
+   },
+   {
+    "nom": "Mot de Jouvence",
+    "variante": null,
+    "usage": "débuff, retire l’érosion"
+   },
+   {
+    "nom": "Mot Stimulant",
+    "variante": null,
+    "usage": "fée de PA"
+   },
+   {
+    "nom": "Scalpel",
+    "variante": null,
+    "usage": "débuff et dégâts neutres"
+   },
+   {
+    "nom": "Mot d’Amitié",
+    "variante": null,
+    "usage": "Lapino, boost ou débuff en zone"
+   }
+  ],
+  "stats_visees": "6 PM, 5 PO possible, environ 180 de résistance poussée, 2 invocations, forte initiative.",
+  "conseils_de_jeu": [
+   "Pose la fée de PA avant la fée de débuff : la dernière joue en premier.",
+   "Retire l’érosion de tes alliés.",
+   "Vérifie la vie de tes alliés avant Uniting Word.",
+   "Variante PA et PM : la Harpinoplie (bottes, cape, amulette)."
+  ],
+  "lien_stuff": [],
+  "emplacements_nommes": 10,
+  "complet": false,
+  "manque": [
+   "Deux Dofus seulement sont nommés comme portés ; Abyssal, Sylvestre et Prygen sont cités en option",
+   "Total de PA non dit"
+  ],
+  "incertain": [
+   "« battle set » = Panoplie de Bethel : coiffe et ceinture correspondent sur dofusdude (la troisième pièce est une paire de bottes)",
+   "« depth set » = Depths Set, soit Panoplie des Tréfonds : collier, anneau et marteau correspondent",
+   "« Brucey ring » = Broucey Ring, soit Anneau de Brouce",
+   "« Scrot » = Skrot, soit Kougnard",
+   "« silver » compris comme Dofus Sylvestre (Sylvan Dofus), car il parle de portée : le Sylvestre donne 2 PO sur dofusdude, le Dofus Argenté (Silver Dofus) n’en donne pas.",
+   "Noms de sorts français donnés seulement quand ils sont sûrs",
+   "Noms de sorts tirés des sous-titres, non vérifiés (dofusdude ne donne pas les sorts)."
+  ],
+  "verif": "corrige"
+ }
+]

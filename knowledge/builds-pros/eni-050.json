@@ -1,0 +1,404 @@
+[
+  {
+    "id": "eniripsa-infi-050-1",
+    "classe": "Eniripsa",
+    "mode": "Eau, dommages critiques et Nébuleux",
+    "createur": "INFI",
+    "invite": null,
+    "video": "867lqo9vSic",
+    "url": "https://www.youtube.com/watch?v=867lqo9vSic",
+    "date": "2026-05-17",
+    "version": "version non dite, avant 3.8",
+    "niveau": "200",
+    "format": "Kolizéum 1v1",
+    "resume": "Un Eniripsa eau qui frappe fort aux tours impairs et se soigne aux tours pairs. INFI gagne les trois combats montrés et en perd un quatrième, non montré, contre un Iop eau.",
+    "objets": [
+      {
+        "emplacement": "coiffe",
+        "nom": "Masque de l'Esprit Malsain",
+        "verifie": true,
+        "precision": "soins en forgemagie"
+      },
+      {
+        "emplacement": "cape",
+        "nom": "Cape de la Dame du Hasard",
+        "verifie": true,
+        "precision": "2 % de résistance feu"
+      },
+      {
+        "emplacement": "amulette",
+        "nom": "Collier de la Dame du Hasard",
+        "verifie": true,
+        "precision": "2 % de critique"
+      },
+      {
+        "emplacement": "anneau 1",
+        "nom": "Anneau de Culbutœuf",
+        "verifie": true,
+        "precision": "exo PA"
+      },
+      {
+        "emplacement": "anneau 2",
+        "nom": "Anneau Volkorne",
+        "verifie": true,
+        "precision": "transcendance dommages ; nom mal entendu"
+      },
+      {
+        "emplacement": "ceinture",
+        "nom": "Ceinture de l'Esprit Malsain",
+        "verifie": true
+      },
+      {
+        "emplacement": "bottes",
+        "nom": "Bottes de l'Esprit Malsain",
+        "verifie": true,
+        "precision": "soins au maximum"
+      },
+      {
+        "emplacement": "arme",
+        "nom": "Arc de Culbutœuf",
+        "verifie": true,
+        "precision": "sans transcendance"
+      },
+      {
+        "emplacement": "bouclier",
+        "nom": "Disque de Culbutœuf",
+        "verifie": true,
+        "precision": "2 % de critique"
+      },
+      {
+        "emplacement": "familier",
+        "nom": "Pioute",
+        "verifie": true,
+        "precision": "couleur non dite ; choisi pour les statistiques ; le Pioute bleu donne de la Chance (dofusdude)"
+      }
+    ],
+    "panoplies": [
+      "Panoplie de l'Esprit Malsain (3 objets)",
+      "Panoplie de la Dame du Hasard (2 objets)",
+      "Panoplie de Culbutœuf (3 objets)"
+    ],
+    "dofus": [
+      "Dofus Vulbis",
+      "Dofus Ocre",
+      "Dofus Ivoire",
+      "Dofus Turquoise",
+      "Dofus Sylvestre",
+      "Dofus Nébuleux"
+    ],
+    "trophees": [],
+    "sorts": [
+      {
+        "nom": "Mot Interdit",
+        "variante": null,
+        "usage": "gros sort de dégâts ; 86 % de critique avec ce stuff"
+      },
+      {
+        "nom": "Cryothérapie",
+        "variante": null,
+        "usage": "à lancer avant Mot Interdit"
+      },
+      {
+        "nom": "Sanglot",
+        "variante": null,
+        "usage": "vol de vie ; très gros soin sur une fiole"
+      },
+      {
+        "nom": "Lamentation",
+        "variante": null,
+        "usage": "dégâts et vol de vie"
+      },
+      {
+        "nom": "Mot Stimulant",
+        "variante": null,
+        "usage": "donne les PA"
+      },
+      {
+        "nom": "Mot Accablant",
+        "variante": null,
+        "usage": "retire des PM et déplace l’ennemi"
+      },
+      {
+        "nom": "Mot Espiègle",
+        "variante": null,
+        "usage": "retire des PM"
+      },
+      {
+        "nom": "Lapino",
+        "variante": null,
+        "usage": "met la pression et attire l’ennemi"
+      }
+    ],
+    "stats_visees": "Près de 1 400 de statistiques avec le Sylvestre actif, 260 dommages au cumul, 61 % de critique, 106 soins, 6 PO, 30 à 40 % de résistances.",
+    "conseils_de_jeu": [
+      "Frappe aux tours impairs avec le Nébuleux, soigne-toi aux tours pairs.",
+      "Pose une fiole puis Sanglot pour reprendre environ 1 000 points de vie.",
+      "Pour tuer : Lamentation, Cryothérapie, puis Mot Interdit.",
+      "Contre un Pandawa, mets une Prytek à la place du Nébuleux.",
+      "Contre un Xélor, ajoute un Dofus du Cauchemar et retire l’Ivoire."
+    ],
+    "lien_stuff": [
+      "https://duffus.fr/infi"
+    ],
+    "emplacements_nommes": 10,
+    "complet": true,
+    "manque": [
+      "Couleur du Pioute",
+      "Total de PA et de PM non dit"
+    ],
+    "incertain": [
+      "L’anneau 2 est mal entendu (« corne ») : lu comme Anneau Volkorne, seul anneau logique avec ces dommages.",
+      "La Dame du Hasard est entendue « Dama Zar » ; il cite bien l’amulette et la cape.",
+      "Lien : page générale des stuffs du créateur, non visitée.",
+      "Noms des sorts non vérifiés : dofusdude ne les donne pas ; variantes non précisées."
+    ],
+    "verif": "corrige"
+  },
+  {
+    "id": "eniripsa-infi-050-2",
+    "classe": "Eniripsa",
+    "mode": "Terre/eau, dommages de poussée et critiques",
+    "createur": "INFI",
+    "invite": null,
+    "video": "xD_DY5VjM_E",
+    "url": "https://www.youtube.com/watch?v=xD_DY5VjM_E",
+    "date": "2026-04-05",
+    "version": "version non dite, avant 3.8",
+    "niveau": "200",
+    "format": "Kolizéum 1v1",
+    "resume": "Un Eniripsa qui pose deux fioles puis lance Cri de Guerre pour environ 1 600 dégâts en combat. INFI gagne trois combats sur quatre avec.",
+    "objets": [
+      {
+        "emplacement": "coiffe",
+        "nom": "Masque Trithon",
+        "verifie": true
+      },
+      {
+        "emplacement": "cape",
+        "nom": "Cape Ovri",
+        "verifie": true,
+        "precision": "déduite de la Panoplie du Bonimenteur"
+      },
+      {
+        "emplacement": "amulette",
+        "nom": "Talisman Songe",
+        "verifie": true,
+        "precision": "déduite de la Panoplie du Bonimenteur"
+      },
+      {
+        "emplacement": "anneau 1",
+        "nom": "Bague Trithon",
+        "verifie": true
+      },
+      {
+        "emplacement": "anneau 2",
+        "nom": "Anneau de Culbutœuf",
+        "verifie": true
+      },
+      {
+        "emplacement": "ceinture",
+        "nom": "Sangle Ouare",
+        "verifie": true,
+        "precision": "déduite de la Panoplie du Bonimenteur"
+      },
+      {
+        "emplacement": "bottes",
+        "nom": "Bottes Trithon",
+        "verifie": true
+      },
+      {
+        "emplacement": "arme",
+        "nom": "Arc de Culbutœuf",
+        "verifie": true
+      },
+      {
+        "emplacement": "bouclier",
+        "nom": "Disque de Culbutœuf",
+        "verifie": true
+      },
+      {
+        "emplacement": "monture",
+        "nom": "Bouflux",
+        "verifie": true,
+        "precision": "dommages critiques et poussée"
+      }
+    ],
+    "panoplies": [
+      "Panoplie du Bonimenteur (3 objets)",
+      "Panoplie Trithon (3 objets)",
+      "Panoplie de Culbutœuf (3 objets)"
+    ],
+    "dofus": [
+      "Dofus Pourpre",
+      "Dofus Ivoire",
+      "Dofus Turquoise",
+      "Dofus Sylvestre",
+      "Dofus Abyssal"
+    ],
+    "trophees": [
+      "Bousculeur majeur"
+    ],
+    "sorts": [
+      {
+        "nom": "Cri de Guerre",
+        "variante": null,
+        "usage": "le gros coup de poussée, avec deux fioles"
+      },
+      {
+        "nom": "Peinture de Guerre",
+        "variante": null,
+        "usage": "baisse la résistance poussée et prépare le gros tour"
+      },
+      {
+        "nom": "Mot de Frayeur",
+        "variante": null,
+        "usage": "pousse la cible"
+      },
+      {
+        "nom": "Juron",
+        "variante": null,
+        "usage": "dégâts à longue portée"
+      },
+      {
+        "nom": "Mot Furieux",
+        "variante": null,
+        "usage": "dégâts à mi-distance"
+      },
+      {
+        "nom": "Sanglot",
+        "variante": null,
+        "usage": "soin sur fiole et 150 de chance"
+      },
+      {
+        "nom": "Mot Alchimique",
+        "variante": null,
+        "usage": "récupère la force après Peinture de Guerre sur une fiole"
+      },
+      {
+        "nom": "Mot de Jouvence",
+        "variante": null,
+        "usage": "prépare un soin"
+      }
+    ],
+    "stats_visees": "393 dommages de poussée, 177 dommages critiques, 59 % de critique, 70 dommages terre, 71 neutre, 70 eau. Résistances : 14 % neutre, 28 % terre, 36 % feu, 41 % eau, 34 % air.",
+    "conseils_de_jeu": [
+      "Remplace presque toujours le Pourpre par un Prygen ou un Forgelave.",
+      "Retire le Turquoise si tu as besoin d’une protection de plus.",
+      "Deux fioles puis Cri de Guerre : prévois 7 PA.",
+      "Si l’autre résiste à la poussée, passe par l’arc et les critiques.",
+      "Contre un Iop, reste loin et garde le burst pour le moment où il avance."
+    ],
+    "lien_stuff": [
+      "https://duffus.fr/infi"
+    ],
+    "emplacements_nommes": 10,
+    "complet": true,
+    "manque": [
+      "Total de PA, de PM et de soins non dit"
+    ],
+    "incertain": [
+      "Il cite les panoplies et les emplacements ; les noms exacts viennent du contenu des panoplies sur dofusdude.",
+      "L’ordre des résistances est déduit : seule la terre à 28 % est confirmée en combat.",
+      "Lien : page générale des stuffs du créateur, non visitée.",
+      "Noms des sorts non vérifiés : dofusdude ne les donne pas ; variantes non précisées."
+    ],
+    "verif": "corrige"
+  },
+  {
+    "id": "eniripsa-infi-050-3",
+    "classe": "Eniripsa",
+    "mode": "Terre, dommages de poussée",
+    "createur": "INFI",
+    "invite": null,
+    "video": "zAXrk0JSCaw",
+    "url": "https://www.youtube.com/watch?v=zAXrk0JSCaw",
+    "date": "2025-06-04",
+    "version": "version non dite (2025), avant 3.8",
+    "niveau": "200",
+    "format": "Kolizéum (taille non dite)",
+    "resume": "La base terre poussée de 2025 : deux fioles et Cri de Guerre pour 2 400 dégâts sur le poutch. Le stuff n’est cité qu’en partie.",
+    "objets": [
+      {
+        "emplacement": "cape",
+        "nom": "Cape du Cœur Vaillant",
+        "verifie": true,
+        "precision": "déduite de la panoplie complète"
+      },
+      {
+        "emplacement": "amulette",
+        "nom": "Amulette du Cœur Vaillant",
+        "verifie": true,
+        "precision": "déduite de la panoplie complète"
+      },
+      {
+        "emplacement": "bottes",
+        "nom": "Bottes du Cœur Vaillant",
+        "verifie": true,
+        "precision": "déduites de la panoplie complète"
+      },
+      {
+        "emplacement": "anneau 1",
+        "nom": "Anneau de Brouce",
+        "verifie": true
+      },
+      {
+        "emplacement": "familier",
+        "nom": "Black Tiwabbit",
+        "verifie": true
+      }
+    ],
+    "panoplies": [
+      "Panoplie du Cœur Vaillant (3 objets)",
+      "Panoplie Possédée (2 objets, pièces non dites)"
+    ],
+    "dofus": [
+      "Dofus Ocre"
+    ],
+    "trophees": [
+      "Bousculeur majeur"
+    ],
+    "sorts": [
+      {
+        "nom": "Cri de Guerre",
+        "variante": null,
+        "usage": "le gros coup, avec deux fioles et un mur"
+      },
+      {
+        "nom": "Peinture de Guerre",
+        "variante": null,
+        "usage": "augmente les dégâts sur la cible"
+      },
+      {
+        "nom": "Mot Furieux",
+        "variante": null,
+        "usage": "fait exploser une fiole à mi-distance"
+      },
+      {
+        "nom": "Juron",
+        "variante": null,
+        "usage": "dégâts à distance"
+      }
+    ],
+    "stats_visees": "394 dommages de poussée, 12 PA.",
+    "conseils_de_jeu": [
+      "Reste à 12 PA : INFI préfère ça à une version à 13 PA.",
+      "Colle la cible à un mur avant tes deux fioles.",
+      "Frappe sur une cible érodée pour finir le combat en un tour."
+    ],
+    "lien_stuff": [],
+    "emplacements_nommes": 5,
+    "complet": false,
+    "manque": [
+      "coiffe",
+      "arme",
+      "les deux pièces de la Panoplie Possédée",
+      "les quatre autres Dofus ou trophées"
+    ],
+    "incertain": [
+      "« Double Possédé » : deux pièces parmi la ceinture, l’anneau et le bouclier, sans précision.",
+      "« Bruce » lu comme Anneau de Brouce.",
+      "Noms des sorts non vérifiés : dofusdude ne les donne pas ; variantes non précisées."
+    ],
+    "verif": "ok"
+  }
+]

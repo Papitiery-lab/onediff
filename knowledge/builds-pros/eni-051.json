@@ -1,0 +1,481 @@
+[
+  {
+    "id": "eniripsa-himala-051-1",
+    "classe": "Eniripsa",
+    "mode": "Terre mêlée résistant, retrait PA",
+    "createur": "Himala",
+    "invite": null,
+    "video": "mWlAMmF2luE",
+    "url": "https://www.youtube.com/watch?v=mWlAMmF2luE",
+    "date": "2026-09-13",
+    "version": "version 3.6 (titre de la vidéo), avant 3.8",
+    "niveau": "200",
+    "format": "Kolizéum 2v2/3v3",
+    "resume": "Un Eniripsa terre très dur à tuer, pensé pour le 2v2 et le 3v3. Il frappe au Marteau R’ture, enlève l’érosion et retire des PA.",
+    "objets": [
+      {
+        "emplacement": "arme",
+        "nom": "Marteau R’ture",
+        "verifie": true,
+        "precision": "« mar torture » dans les sous-titres"
+      },
+      {
+        "emplacement": "cape (variante)",
+        "nom": "Bravoure de Rykke Errel",
+        "verifie": true,
+        "precision": "surtout contre Crâ, coûte un PM"
+      },
+      {
+        "emplacement": "monture (variante)",
+        "nom": "Volkorne Améthyste et Amande",
+        "verifie": true,
+        "precision": "pour monter vers 300 de résistance poussée"
+      }
+    ],
+    "panoplies": [],
+    "dofus": [
+      "Dofus Abyssal",
+      "Dofus Ébène",
+      "Dofus Argenté Scintillant (mis pour le 2v2)",
+      "Dofus Forgelave (variante contre la poussée)",
+      "Prytek Iridescente (prysmaradite, citée dans le combat 2v2)"
+    ],
+    "trophees": [],
+    "sorts": [
+      {
+        "nom": "Mot Décourageant",
+        "variante": null,
+        "usage": "retrait PA en zone"
+      },
+      {
+        "nom": "Mot de Jouvence",
+        "variante": null,
+        "usage": "enlève l’érosion"
+      },
+      {
+        "nom": "Mot Galvanisant",
+        "variante": null,
+        "usage": "bouclier, et puissance au tour suivant"
+      },
+      {
+        "nom": "Mot Stimulant",
+        "variante": null,
+        "usage": "donne des PA"
+      },
+      {
+        "nom": "Lapino",
+        "variante": null,
+        "usage": "frappe la cible érodée ; donne-lui des PA"
+      },
+      {
+        "nom": "Mot d’Envol",
+        "variante": null,
+        "usage": "mobilité ; son absence lui coûte le 1v1"
+      }
+    ],
+    "stats_visees": "12 PA, 6 PM (7 avec l’Abyssal), 45 % de résistances partout avec une petite faiblesse air, 128 de fuite, 70 de retrait PA, 130 de résistance poussée (environ 230 avec Forgelave, 300 avec le Volkorne).",
+    "conseils_de_jeu": [
+      "Joue avec un allié qui érode, comme l’Écaflip.",
+      "Enlève l’érosion de ton allié avant de chercher les dégâts.",
+      "Contre un Crâ, bloque-le dans un coin et frappe à chaque tour.",
+      "Désenvoûte la cible avant le coup de marteau : son bouclier tombe."
+    ],
+    "lien_stuff": [],
+    "emplacements_nommes": 1,
+    "complet": false,
+    "manque": [
+      "Coiffe, amulette, anneaux, ceinture, bottes, bouclier",
+      "Cape et monture de base",
+      "Autres Dofus et trophées",
+      "Stuff renvoyé par le créateur vers son Discord, non visité"
+    ],
+    "incertain": [
+      "« rquerelle » = Bravoure de Rykke Errel (confirmé par l’effet dans d’autres lots)",
+      "« saintillant » = Dofus Argenté Scintillant",
+      "Noms de sorts tirés des sous-titres, non vérifiés (dofusdude ne donne pas les sorts) ; variantes non précisées.",
+      "« les enidescente » = Prytek Iridescente sur l’Eniripsa, l’Écaflip ayant la Brillante",
+      "Contre le Crâ, le Forgelave prend la place de l’Ébène"
+    ],
+    "verif": "corrige"
+  },
+  {
+    "id": "eniripsa-himala-051-2",
+    "classe": "Eniripsa",
+    "mode": "Air Nébuleux, Mot Secret, retrait PM",
+    "createur": "Himala",
+    "invite": null,
+    "video": "nWOIpGPsHqA",
+    "url": "https://www.youtube.com/watch?v=nWOIpGPsHqA",
+    "date": "2026-05-15",
+    "version": "version non dite, avant 3.8",
+    "niveau": "200",
+    "format": "Kolizéum 1v1/2v2",
+    "resume": "Un Eniripsa air rare, bâti autour de Mot Secret lancé aux tours impairs avec le Nébuleux. Les autres tours, il soigne et retire des PM.",
+    "objets": [
+      {
+        "emplacement": "monture",
+        "nom": "Dragodinde Amande et Ébène",
+        "verifie": true,
+        "precision": "déduit : seule Dragodinde qui donne agilité et initiative"
+      }
+    ],
+    "panoplies": [
+      "Panoplie de Psikopompe (nombre de pièces non dit)"
+    ],
+    "dofus": [
+      "Dofus Abyssal",
+      "Dofus du Cauchemar",
+      "Dofus Nébuleux",
+      "Dofus Pourpre",
+      "Prytek (prysmaradite, version non précisée)"
+    ],
+    "trophees": [],
+    "sorts": [
+      {
+        "nom": "Mot Secret",
+        "variante": null,
+        "usage": "à charger deux tours avant, pour un tour impair"
+      },
+      {
+        "nom": "Murmure",
+        "variante": null,
+        "usage": "vole des PM, deux fois par tour"
+      },
+      {
+        "nom": "Mot Accablant",
+        "variante": null,
+        "usage": "retrait PM et baisse de l’esquive PM"
+      },
+      {
+        "nom": "Mot Espiègle",
+        "variante": null,
+        "usage": "retrait PM"
+      },
+      {
+        "nom": "Mot Alchimique",
+        "variante": null,
+        "usage": "150 d’agilité pour trois tours"
+      },
+      {
+        "nom": "Bosquet",
+        "variante": null,
+        "usage": "zone autour de soi et des fées ; nom complet à vérifier (« bosquer enchanté » entendu une fois)"
+      }
+    ],
+    "stats_visees": "Environ 1 420 d’agilité, 40 à 50 % de résistances avec une petite faiblesse air, environ 65 de retrait PM.",
+    "conseils_de_jeu": [
+      "Lance Mot Secret au tour 1, même dans le vide, pour l’avoir boosté au tour 3.",
+      "Aux tours pairs, soigne et retire des PM.",
+      "En 2v2, protège ton allié avant de chercher le gros coup.",
+      "Ajoute un Forgelave contre la poussée, ou un Dofus Tacheté pour les résistances critiques."
+    ],
+    "lien_stuff": [],
+    "emplacements_nommes": 1,
+    "complet": false,
+    "manque": [
+      "Toutes les pièces hors monture (seule la Panoplie de Psikopompe est citée)",
+      "Sixième emplacement de Dofus",
+      "Stuff renvoyé par le créateur vers son Discord, non visité"
+    ],
+    "incertain": [
+      "« la psychopompe », citée pour le retrait PM = Panoplie de Psikopompe (retrait PM, agilité et résistances critiques concordent) ; pièces non nommées, donc non comptées",
+      "Version de la Prytek",
+      "Noms de sorts tirés des sous-titres, non vérifiés (dofusdude ne donne pas les sorts) ; variantes non précisées."
+    ],
+    "verif": "corrige"
+  },
+  {
+    "id": "eniripsa-tarkan-051-1",
+    "classe": "Eniripsa",
+    "mode": "Feu dommages critiques, Massier et Pestilence",
+    "createur": "TarkanDofus",
+    "invite": null,
+    "video": "tMdwoZefIis",
+    "url": "https://www.youtube.com/watch?v=tMdwoZefIis",
+    "date": "2026-07-31",
+    "version": "version non dite, avant 3.8",
+    "niveau": "200",
+    "format": "Kolizéum 1v1",
+    "resume": "Un Eniripsa feu qui joue au contact, presque comme un Iop. Deux Fioles, Mot Turbulent et un coup de Massier font tout le tour de dégâts.",
+    "objets": [
+      {
+        "emplacement": "coiffe",
+        "nom": "Heaume de Guerre",
+        "verifie": true,
+        "precision": "déduit : trois pièces de Guerre, bottes déjà prises"
+      },
+      {
+        "emplacement": "cape",
+        "nom": "Pestilence de Corruption",
+        "verifie": true,
+        "precision": null
+      },
+      {
+        "emplacement": "amulette",
+        "nom": "Talisman Songe",
+        "verifie": true,
+        "precision": "déduit : deux pièces du Bonimenteur, cape déjà prise"
+      },
+      {
+        "emplacement": "anneau 1",
+        "nom": "Malédiction du Vénérable Endormi",
+        "verifie": true,
+        "precision": null
+      },
+      {
+        "emplacement": "anneau 2",
+        "nom": "Ceste de Guerre",
+        "verifie": true,
+        "precision": "déduit : trois pièces de Guerre"
+      },
+      {
+        "emplacement": "ceinture",
+        "nom": "Sangle Ouare",
+        "verifie": true,
+        "precision": "déduit : deux pièces du Bonimenteur"
+      },
+      {
+        "emplacement": "bottes",
+        "nom": "Clairvoyance de Mériana",
+        "verifie": true,
+        "precision": null
+      },
+      {
+        "emplacement": "arme",
+        "nom": "Massier",
+        "verifie": true,
+        "precision": null
+      },
+      {
+        "emplacement": "bouclier",
+        "nom": "Forteresse de Guerre",
+        "verifie": true,
+        "precision": "déduit : trois pièces de Guerre"
+      },
+      {
+        "emplacement": "familier",
+        "nom": "Familier avec Barbarie du Kanig (familier à vérifier)",
+        "verifie": false,
+        "precision": "5 % de dommages finaux par entité achevée à l’arme, deux tours, trois fois maximum"
+      }
+    ],
+    "panoplies": [
+      "Panoplie du Bonimenteur (2 objets)",
+      "Panoplie de Guerre (3 objets)"
+    ],
+    "dofus": [
+      "Dofus Ébène",
+      "Dofus Abyssal",
+      "Prytek (à la place de l’Abyssal, version non précisée)",
+      "Dofus Forgelave (à la place de l’Abyssal, contre la poussée)"
+    ],
+    "trophees": [],
+    "sorts": [
+      {
+        "nom": "Fiole",
+        "variante": null,
+        "usage": "deux Fioles à achever avec le Massier"
+      },
+      {
+        "nom": "Mot Turbulent",
+        "variante": null,
+        "usage": "booste les Fioles et frappe"
+      },
+      {
+        "nom": "Mot Stimulant",
+        "variante": null,
+        "usage": "PA pour le tour suivant"
+      },
+      {
+        "nom": "Mot de Jouvence",
+        "variante": null,
+        "usage": "enlève l’érosion"
+      },
+      {
+        "nom": "Mot Décourageant",
+        "variante": null,
+        "usage": "retrait PA"
+      },
+      {
+        "nom": "Scalpel",
+        "variante": null,
+        "usage": "dégâts et désenvoûtement"
+      },
+      {
+        "nom": "Mot Galvanisant",
+        "variante": null,
+        "usage": "bouclier de fin de tour"
+      }
+    ],
+    "stats_visees": "Aucune portée ni initiative en plus, dommages feu et dommages critiques élevés, bonnes résistances. Le créateur ne lit pas les chiffres exacts.",
+    "conseils_de_jeu": [
+      "Tour clé : Fiole, Fiole, Mot Turbulent, Massier.",
+      "Repasse au-dessus de 90 % de vie pour relancer la Pestilence.",
+      "Mets toujours un Forgelave contre un Iop.",
+      "Prévois de l’esquive PA contre un Huppermage.",
+      "Sans Mériana ni Vénérable Endormi : deux pièces du Roi Joueur, avec plus de portée (redit dans la vidéo cJau44Pny3c du 2026-08-31).",
+      "La Pestilence retire 10 % de critique : vérifie ton total."
+    ],
+    "lien_stuff": [
+      "https://d-bk.net/fr/dl/sxs"
+    ],
+    "emplacements_nommes": 9,
+    "complet": false,
+    "manque": [
+      "Au plus trois Dofus connus en même temps : Prytek et Forgelave remplacent l’Abyssal",
+      "Trois autres emplacements de Dofus ou trophées",
+      "Nom du familier",
+      "Exos et forgemagie"
+    ],
+    "incertain": [
+      "Cinq pièces déduites de « double Bonimenteur, triple Guerre » et des emplacements déjà pris",
+      "« bottes de Mariana » = Clairvoyance de Mériana",
+      "Lien noté mais non visité : liste générale des stuffs du créateur, pas ce stuff précis",
+      "Noms de sorts tirés des sous-titres, non vérifiés (dofusdude ne donne pas les sorts) ; variantes non précisées."
+    ],
+    "verif": "corrige"
+  },
+  {
+    "id": "eniripsa-dofus-ao-cubo-051-1",
+    "classe": "Eniripsa",
+    "mode": "Terre dommages de poussée",
+    "createur": "Dofus-ao-Cubo",
+    "invite": null,
+    "video": "WYQqB1gJEmw",
+    "url": "https://www.youtube.com/watch?v=WYQqB1gJEmw",
+    "date": "2026-08-12",
+    "version": "version non dite, avant 3.8",
+    "niveau": "200",
+    "format": "Kolizéum 1v1",
+    "resume": "Un Eniripsa terre qui gagne par la poussée, avec 464 dommages de poussée annoncés. Il peint la cible, aligne des Fioles et repousse.",
+    "objets": [
+      {
+        "emplacement": "coiffe",
+        "nom": "Bandana de Mama Ayuto",
+        "verifie": true,
+        "precision": "le créateur cite 2 % de résistance feu dessus"
+      },
+      {
+        "emplacement": "cape",
+        "nom": "Parure du Vautour",
+        "verifie": true,
+        "precision": null
+      },
+      {
+        "emplacement": "amulette",
+        "nom": "Torquistik",
+        "verifie": true,
+        "precision": null
+      },
+      {
+        "emplacement": "anneau 1",
+        "nom": "Baguistik",
+        "verifie": true,
+        "precision": "exo, type non précisé"
+      },
+      {
+        "emplacement": "anneau 2",
+        "nom": "Anneau de Culbutœuf",
+        "verifie": true,
+        "precision": "exo, type non précisé"
+      },
+      {
+        "emplacement": "ceinture",
+        "nom": "Audace de Dodge",
+        "verifie": true,
+        "precision": null
+      },
+      {
+        "emplacement": "bottes",
+        "nom": "Bottistik",
+        "verifie": true,
+        "precision": null
+      },
+      {
+        "emplacement": "arme",
+        "nom": "Arc de Culbutœuf",
+        "verifie": true,
+        "precision": "déduit : panoplie complète ; une pièce forgemagée en dommages critiques, laquelle n’est pas claire"
+      },
+      {
+        "emplacement": "bouclier",
+        "nom": "Disque de Culbutœuf",
+        "verifie": true,
+        "precision": "déduit : panoplie complète de trois pièces"
+      }
+    ],
+    "panoplies": [
+      "Panoplistik (3 objets)",
+      "Panoplie de Culbutœuf (3 objets)"
+    ],
+    "dofus": [
+      "Dofus Tacheté",
+      "Dofus Vulbis (à vérifier, mis à la place de l’Abyssal)"
+    ],
+    "trophees": [],
+    "sorts": [
+      {
+        "nom": "Peinture de Guerre",
+        "variante": null,
+        "usage": "retire 60 de résistance poussée à la cible"
+      },
+      {
+        "nom": "Pinceau Tribal",
+        "variante": null,
+        "usage": "dommages de poussée par allié peint"
+      },
+      {
+        "nom": "Fiole",
+        "variante": null,
+        "usage": "obstacle, ou 150 de force si elle est peinte"
+      },
+      {
+        "nom": "Cri de Guerre",
+        "variante": null,
+        "usage": "repousse de 4 cases en zone"
+      },
+      {
+        "nom": "Mot Furieux",
+        "variante": null,
+        "usage": "à lancer en diagonale"
+      },
+      {
+        "nom": "Juron",
+        "variante": null,
+        "usage": "pousse de 2 cases"
+      },
+      {
+        "nom": "Mot Vivifiant",
+        "variante": null,
+        "usage": "donne des PM"
+      }
+    ],
+    "stats_visees": "464 dommages de poussée, plus de 500 avec les bonus. 110 de résistance critique et 43 % de résistance eau cités en combat.",
+    "conseils_de_jeu": [
+      "Peins la cible avant de la pousser.",
+      "Aligne deux Fioles derrière elle, puis lance Cri de Guerre.",
+      "Lance Mot Furieux en diagonale.",
+      "Contre un Iop, garde tes distances avant son gros tour."
+    ],
+    "lien_stuff": [],
+    "emplacements_nommes": 9,
+    "complet": false,
+    "manque": [
+      "Familier ou monture",
+      "Au moins quatre emplacements de Dofus et trophées"
+    ],
+    "incertain": [
+      "Sous-titres traduits du portugais en anglais : objets retrouvés par recoupement avec les effets dofusdude",
+      "« Mummified set » = Panoplistik (noms anglais et bonus concordants)",
+      "« Strigid set » = Panoplie de Culbutœuf (force, chance, agilité, critique et poussée), pas la Panoplie du Strigide",
+      "« Moutch Bandana » = Bandana de Mama Ayuto",
+      "« Ace of Dofus belt » = Audace de Dodge (effet décrit)",
+      "« Black Packet Dofus » = Dofus Tacheté ; les 120 de force et 80 de poussée cités viennent sans doute de trophées majeurs non nommés",
+      "« Dofus Bis » = Dofus Vulbis",
+      "Format Kolizéum non dit clairement : combats en 1v1",
+      "Noms de sorts tirés des sous-titres, non vérifiés (dofusdude ne donne pas les sorts) ; variantes non précisées.",
+      "Arc et disque jamais nommés : déduits de la panoplie dite complète"
+    ],
+    "verif": "corrige"
+  }
+]

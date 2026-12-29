@@ -1,0 +1,253 @@
+[
+ {
+  "id": "eniripsa-melcgame-1",
+  "classe": "Eniripsa",
+  "mode": "Air, dégâts de zone et soins",
+  "createur": "Melcgame",
+  "invite": null,
+  "video": "6fpbEfiicS8",
+  "url": "https://www.youtube.com/watch?v=6fpbEfiicS8",
+  "date": "2026-02-13",
+  "version": "version non dite",
+  "niveau": "200",
+  "format": "PvM",
+  "resume": "Un stuff air à 12 PA, 6 PM et 6 PO, fait pour taper fort et en zone tout en soignant un peu. Le créateur le dit bon en PvM comme en PvP, mais ne montre aucun combat de Kolizéum.",
+  "objets": [
+   {
+    "emplacement": "coiffe",
+    "nom": "Couronne d’Allister",
+    "verifie": true,
+    "precision": "exo 1 % dommages aux sorts"
+   },
+   {
+    "emplacement": "cape",
+    "nom": "Cape Indescriptible",
+    "verifie": true,
+    "precision": "exo 1 % dommages aux sorts"
+   },
+   {
+    "emplacement": "amulette",
+    "nom": "Collier du Valet Veinard",
+    "verifie": true
+   },
+   {
+    "emplacement": "anneau 1",
+    "nom": "Anneau d’Allister",
+    "verifie": true,
+    "precision": "exo PM"
+   },
+   {
+    "emplacement": "anneau 2",
+    "nom": "Gant du Valet Veinard",
+    "verifie": true,
+    "precision": "exo PA"
+   },
+   {
+    "emplacement": "ceinture",
+    "nom": "Sangle Oriole",
+    "verifie": true,
+    "precision": "exo 1 % dommages aux sorts"
+   },
+   {
+    "emplacement": "bottes",
+    "nom": "Palmes Trithons",
+    "verifie": true
+   },
+   {
+    "emplacement": "arme",
+    "nom": "Manthache",
+    "verifie": true,
+    "precision": "arme de chasse chez lui, utile en PvM"
+   },
+   {
+    "emplacement": "bouclier",
+    "nom": "Égide d’Allister",
+    "verifie": true
+   },
+   {
+    "emplacement": "familier",
+    "nom": "Blérodoudou",
+    "verifie": true,
+    "precision": "niveau 80 chez lui"
+   }
+  ],
+  "panoplies": [
+   "Panoplie d’Allister (3 objets)",
+   "Panoplie des Abîmes (3 objets)",
+   "Panoplie du Valet Veinard (2 objets)"
+  ],
+  "dofus": [
+   "Dofus Pourpre",
+   "Dofus des Glaces",
+   "Dofus Ocre",
+   "Dofus Vulbis",
+   "Dofus Ivoire"
+  ],
+  "trophees": [
+   "Equilibriste majeur"
+  ],
+  "sorts": [
+   {
+    "nom": "Mot Espiègle",
+    "variante": null,
+    "usage": "500 à 600 dégâts"
+   },
+   {
+    "nom": "Bosquet",
+    "variante": null,
+    "usage": "800 à 900 dégâts, 500 à 600 soins ; part des alliés boostés et des fées"
+   },
+   {
+    "nom": "Murmure",
+    "variante": null,
+    "usage": "400 à 500 dégâts, environ 300 soins, bonus de PM"
+   },
+   {
+    "nom": "Mot Secret",
+    "variante": null,
+    "usage": "600 à 700 dégâts, près de 800 en critique ; 400 à 500 soins"
+   },
+   {
+    "nom": "Mot Farceur",
+    "variante": null,
+    "usage": "560 à 600 dégâts, environ 400 soins"
+   },
+   {
+    "nom": "Scalpel",
+    "variante": null,
+    "usage": "900 à 1 000 dégâts"
+   },
+   {
+    "nom": "Flamiche",
+    "variante": null,
+    "usage": "près de 400 dégâts, pour finir le tour"
+   }
+  ],
+  "stats_visees": "12 PA, 6 PM, 6 PO, 4 400 points de vie, 1 459 d’agilité, 184 dommages air. Résistances jugées correctes, sans chiffres.",
+  "conseils_de_jeu": [
+   "Commence par la Manthache, puis Scalpel, deux Murmure et Flamiche : environ 4 000 dégâts en un tour.",
+   "Booste tes alliés et pose tes fées avant Bosquet.",
+   "Compte 1 500 à 2 000 soins par tour ; l’Eniripsa feu soigne mieux.",
+   "Remplace Ivoire et Pourpre par Nébuleux et Sylvestre si tu les as."
+  ],
+  "lien_stuff": [],
+  "emplacements_nommes": 10,
+  "complet": true,
+  "manque": [
+   "Résistances et critique non chiffrés",
+   "Variantes de sorts non précisées",
+   "Aucun combat de Kolizéum montré"
+  ],
+  "incertain": [
+   "Sous-titres corrigés : « mantache » = Manthache, « palmes du triton » = Palmes Trithons, « sangle auriole » = Sangle Oriole, « blérou de tout tout » = Blérodoudou ; « panoplie des Abysses » = Panoplie des Abîmes (dofusdude)",
+   "Noms de sorts tirés des sous-titres, non vérifiés (dofusdude ne donne pas les sorts) ; Bosquet est aussi appelé « Bosquet enchanté » dans la vidéo",
+   "Stuff annoncé PvM et PvP ; classé PvM faute de combat PvP"
+  ],
+  "verif": "corrige"
+ },
+ {
+  "id": "eniripsa-lastbaroudeur-1",
+  "classe": "Eniripsa",
+  "mode": "Feu critique, soin et soutien d’équipe",
+  "createur": "LastbaroudeurVOD",
+  "invite": null,
+  "video": "Xsh-50z4ews",
+  "url": "https://www.youtube.com/watch?v=Xsh-50z4ews",
+  "date": "2026-12-19",
+  "version": "3.8",
+  "niveau": "200",
+  "format": "PvM",
+  "resume": "Un stuff feu soin pour une équipe de 8 en PvM. La Ferveur d’Amayiro donne jusqu’à 4 % de résistance à toute l’équipe. Le créateur garde un familier par goût, au prix de 15 % de critique.",
+  "objets": [
+   {
+    "emplacement": "coiffe",
+    "nom": "Coiffe Séculaire",
+    "verifie": true
+   },
+   {
+    "emplacement": "cape",
+    "nom": "Manteau du Vénérable Endormi",
+    "verifie": true
+   },
+   {
+    "emplacement": "amulette",
+    "nom": "Amulette Séculaire",
+    "verifie": true
+   },
+   {
+    "emplacement": "anneau 1",
+    "nom": "Anneau du Cycloïde",
+    "verifie": true,
+    "precision": "exo PM"
+   },
+   {
+    "emplacement": "anneau 2",
+    "nom": "Malédiction du Vénérable Endormi",
+    "verifie": true,
+    "precision": "exo PA"
+   },
+   {
+    "emplacement": "ceinture",
+    "nom": "Ceinture Séculaire",
+    "verifie": true
+   },
+   {
+    "emplacement": "bottes",
+    "nom": "Bottes du Cycloïde",
+    "verifie": true
+   },
+   {
+    "emplacement": "arme",
+    "nom": "Ferveur d’Amayiro",
+    "verifie": true,
+    "precision": "Épée d’Otomaï pour les combats classiques"
+   },
+   {
+    "emplacement": "bouclier",
+    "nom": "Bouclier du Cycloïde",
+    "verifie": true,
+    "precision": "restait à fabriquer en fin de vidéo"
+   },
+   {
+    "emplacement": "familier",
+    "nom": "Bisouglours",
+    "verifie": true,
+    "precision": "un Koliphant donnerait 15 % de critique à la place des 20 dommages feu ; plus fort selon lui"
+   }
+  ],
+  "panoplies": [
+   "Panoplie Séculaire (3 objets)",
+   "Panoplie du Cycloïde (3 objets)",
+   "Panoplie du Vénérable Endormi (2 objets)"
+  ],
+  "dofus": [
+   "Dofus Turquoise",
+   "Dofus Ocre",
+   "Dorigami"
+  ],
+  "trophees": [],
+  "sorts": [],
+  "stats_visees": "12 PA, 6 PM, 4 PO (minimum pour lui), environ 1 400 d’intelligence, 100 de puissance, 68 % de critique, 72 soins, 107 dommages, environ 4 500 points de vie. Résistances annoncées : 7, 26, 31 et 32 %, sans l’élément, plus 4 % avec la Ferveur.",
+  "conseils_de_jeu": [
+   "Garde au moins 4 PO : évite la panoplie de Guerre, qui en fait perdre.",
+   "Mets des runes de transcendance dommages aux sorts.",
+   "Reprends l’Épée d’Otomaï en combat classique : 1 PO et des dommages feu en plus.",
+   "Prends un Koliphant si tu veux plus de critique."
+  ],
+  "lien_stuff": [],
+  "emplacements_nommes": 10,
+  "complet": false,
+  "manque": [
+   "Trois Dofus ou trophées sur six non nommés",
+   "Sorts et variantes non cités",
+   "Aucun combat montré : ce n’est pas un stuff de Kolizéum"
+  ],
+  "incertain": [
+   "Pièces reconstituées au fil d’un direct de 3 h ; l’exo PA sur la Malédiction est déduit de ses achats",
+   "Sous-titres corrigés : « Mario » = Ferveur d’Amayiro (l’effet lu correspond), « automaille » = Épée d’Otomaï, « bisou glour » = Bisouglours, « tutu » = Dofus Turquoise",
+   "Chiffres donnés avant la forgemagie de l’arme et avec un bouclier provisoire",
+   "Les pièces retrouvées donnent bien 12 PA et 4 PO sur dofusdude, mais seulement 5 PM sur 6 : le dernier PM vient sans doute d’un Dofus ou trophée non nommé"
+  ],
+  "verif": "douteux"
+ }
+]
