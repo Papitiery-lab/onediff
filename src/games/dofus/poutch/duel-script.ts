@@ -2,6 +2,7 @@ import type { BuffStat } from "../spell-damage";
 import { total, type Active } from "./bonus";
 import { elementOf, hit, pushHit, type Element } from "./damage";
 import { BOMBS, chained, firesOf, POWDER } from "./duel-bombs";
+import { mayPass, MOST, wayFrom } from "./duel-portals";
 import { draw, drained, filled, healIn, oddsOf, suffer, type Roll, type Told } from "./duel-effects";
 import { alter, coverOf, crowd, heroId, holdOf, placed, sameUnits, seenFrom, sideOf, unitOf, unitsOf, worth, type Duel, type Ground, type Held, type Hero, type Hurt, type Mate, type Note, type Seat, type Side, type Unit } from "./duel-state";
 import { dist, inside as onField, key, same, sees, type Cell } from "./grid";
@@ -19,7 +20,7 @@ type Body = { id: number; side: Side; seat: Seat; hero: boolean; at: Cell; hp: n
 type States = Map<number, Set<number>>;
 /** What set a waiting line off: who did it, and the damage it was. */
 type Cause = { source: number | null; n: number };
-type Launch = { rank: Rank; /** The spell its caster chose, which set all the rest off. */ root: number; by: number; from: Cell; aim: Cell; crit: boolean; depth: number; cause: Cause | null; /** Damage dealt so far. */ sum: { n: number }; /** Share of it that counts: a chance among others, when nothing is drawn. */ odds: number };
+type Launch = { rank: Rank; /** The spell its caster chose, which set all the rest off. */ root: number; by: number; from: Cell; aim: Cell; crit: boolean; depth: number; cause: Cause | null; /** Damage dealt so far. */ sum: { n: number }; /** Through a portal: % more damage and heals. */ gate: number | null; /** Share of it that counts: a chance among others, when nothing is drawn. */ odds: number };
 export type Ran = Told & { hurt: Hurt[]; melee: Set<number>; el: Element | null; healed: number; gave: Held[]; born: number[]; laid: boolean; /** Lines nobody plays yet. */ unknown: Set<number> };
 
 const LETTER: Record<Element, string> = { neutral: "N", earth: "E", fire: "F", water: "W", air: "A" };
@@ -126,7 +127,7 @@ const bodiesOf = (d: Duel): Body[] => d.players.flatMap((t, seat): Body[] => {
   const own = { side: sideOf(seat), seat };
   return [...(t.hp > 0 ? [{ ...own, id: heroId(seat), hero: true, at: t.at, hp: t.hp, max: t.max, creature: null, breed: breedOf(t.hero.cls), on: t.on ?? null }] : []), ...t.mates.map((m) => ({ ...own, id: m.n, hero: false, at: m.at, hp: m.hp, max: m.max, creature: m.creature.id, breed: 0, on: m.on ?? null }))];
 });
-type Tokens = { source: number | null; swapped?: Set<number>; born?: Set<number>; shields: (id: number) => number };
+type Tokens = { /** Cast through a portal. */ through?: boolean; source: number | null; swapped?: Set<number>; born?: Set<number>; shields: (id: number) => number };
 /** Does a line go for this one, wherever it stands? `S`: the states that count. */
 function fits(m: Mask, x: Body, by: Body, S: States, t: Tokens, where: boolean): boolean {
   if (m.kinds) {
@@ -157,7 +158,7 @@ function fits(m: Mask, x: Body, by: Body, S: States, t: Tokens, where: boolean):
   if (m.just && !t.swapped?.has(x.id)) return false;
   if (m.born && !t.born?.has(x.id)) return false;
   if (m.carried && x.on !== by.id) return false;
-  if (m.portal === true || m.extra.length) return false;
+  if ((m.portal !== null && m.portal !== !!t.through) || m.extra.length) return false;
   if (m.with.some((s) => !has(S, x.id, s)) || m.without.some((s) => has(S, x.id, s))) return false;
   if (m.under !== null && (x.hp * 100) / x.max > m.under) return false;
   if (m.over !== null && (x.hp * 100) / x.max <= m.over) return false;
@@ -232,7 +233,7 @@ class Run {
   private note(x: { id: number; at: Cell }, kind: Note["kind"], n: number, spell: number, more: Partial<Note> = {}) { if (n) this.notes.push({ id: x.id, at: x.at, kind, n, spell, by: this.source, ...more }); }
 
   /** Casts a spell of the data. Nothing is paid, nothing is asked but its states. */
-  launch(spell: number, grade: number | undefined, by: number, aim: Cell, o: { crit?: boolean; depth?: number; cause?: Cause | null; odds?: number; from?: Cell; root?: number; /** Only this one feels it. */ only?: number } = {}) {
+  launch(spell: number, grade: number | undefined, by: number, aim: Cell, o: { crit?: boolean; depth?: number; cause?: Cause | null; odds?: number; from?: Cell; root?: number; gate?: number | null; /** Only this one feels it. */ only?: number } = {}) {
     const rank = rankOf(spell, grade);
     const depth = o.depth ?? 0;
     if (!rank || depth > DEEP || this.left-- <= 0 || this.d.over !== null) return;
@@ -247,10 +248,10 @@ class Run {
       if ((rank.perTurn !== null && now.length >= rank.perTurn) || (rank.perTarget !== null && now.filter((c) => c.on === on).length >= rank.perTarget)) return;
       this.d = { ...this.d, players: alter(this.d.players, by, (x) => ({ ...x, casts: [...x.casts, { spell, turn: this.d.turn, on }] })) };
     }
-    const L: Launch = { rank, root: o.root ?? spell, by, from: o.from ?? me.at, aim, crit: !!o.crit, depth, cause: o.cause ?? null, sum: { n: 0 }, odds: o.odds ?? 1 };
+    const L: Launch = { rank, root: o.root ?? spell, by, from: o.from ?? me.at, aim, crit: !!o.crit, depth, cause: o.cause ?? null, sum: { n: 0 }, odds: o.odds ?? 1, gate: o.gate ?? null };
     const S = statesOf(this.d);
     const shields = shieldsIn(this.d);
-    const tokens: Tokens = { source: L.cause?.source ?? null, swapped: this.swapped, born: new Set(this.fresh), shields };
+    const tokens: Tokens = { source: L.cause?.source ?? null, swapped: this.swapped, born: new Set(this.fresh), shields, through: L.gate !== null };
     const lines = L.crit && rank.crit ? rank.crit : rank.lines;
     for (const [i, l] of this.drawn(lines)) {
       if (!allows(l.who, me, S)) continue;
@@ -301,7 +302,7 @@ class Run {
     const x = all.find((b) => b.id === a.who);
     const rank = rankOf(spell, grade);
     if (!x || !rank) return;
-    const L: Launch = { rank, root, by, from: all.find((b) => b.id === by)?.at ?? x.at, aim: ON_CELL.has(line.a) || line.a === 2794 || line.a === 2795 ? aim : x.at, crit, depth: 1, cause, sum: { n: cause?.n ?? 0 }, odds: 1 };
+    const L: Launch = { rank, root, by, from: all.find((b) => b.id === by)?.at ?? x.at, aim: ON_CELL.has(line.a) || line.a === 2794 || line.a === 2795 ? aim : x.at, crit, depth: 1, cause, sum: { n: cause?.n ?? 0 }, odds: 1, gate: null };
     this.play(L, { ...line, on: null, wait: 0 }, [x], null);
   }
 
@@ -340,7 +341,7 @@ class Run {
     if (this.fallen.has(id)) return;
     this.fallen.add(id);
     if (x) this.fire(id, ["X"], { source: by, n: 0 });
-    if (x && by !== id) this.fire(by, ["K"], { source: id, n: 0 });
+    if (x && by !== id) this.fire(by, ["K", `K${x.hero ? "H" : "M"}${this.unit(by)?.side === x.side ? "A" : "E"}`], { source: id, n: 0 });
   }
   private heal(L: Launch, id: number, base: number) {
     const by = this.unit(L.by);
@@ -361,6 +362,21 @@ class Run {
     if (!names.includes("TP") && (was.x === end.me.x || was.y === end.me.y)) this.cross(u.id, was, end.me);
     this.fire(u.id, names, this.cause(L));
     for (const s of end.sprung) this.spring(s.trap.n, L.by);
+    this.pass(u.id);
+  }
+  /** Whoever stands on an open portal comes out of the last one. */
+  pass(id: number) {
+    const u = this.unit(id);
+    if (!u || u.hp <= 0 || !this.d.portals?.length || !mayPass(this.d, u, u.at) || this.stuck(u).port || u.on !== null) return;
+    const owner = this.d.portals.find((p) => same(p.at, u.at))!;
+    const way = wayFrom(this.d, u.at, id);
+    if (!way || !this.free(way.out)) return;
+    const was = this.d;
+    this.d = { ...was, players: alter(was.players, id, (x) => ({ ...x, before: x.at, at: way.out })) };
+    this.hold(was);
+    const cause = { source: id, n: 0 };
+    this.fire(id, ["TP", "PT"], cause);
+    this.fire(heroId(owner.seat), ["CPT"], cause);
   }
   /** On its way, someone goes through the walls between bombs. */
   cross(id: number, a: Cell, b: Cell) {
@@ -550,7 +566,7 @@ class Run {
         const x = live(b);
         if (!x) continue;
         const melee = dist(by.at, x.at) <= 1;
-        const kept = (1 + (this.combo.get(L.by) ?? 0) / 100) * (1 - (melee ? x.guard.melee : x.guard.ranged) / 100) * (l.fade ? 1 - (l.fade[0] * Math.min(l.fade[1], dist(L.aim, b.at))) / 100 : 1) * (l.a === 1016 ? Math.min(1, by.mp / Math.max(1, by.full.mp)) : 1);
+        const kept = (1 + (this.combo.get(L.by) ?? 0) / 100) * (1 + (L.gate ?? 0) / 100) * (1 - (melee ? x.guard.melee : x.guard.ranged) / 100) * (l.fade ? 1 - (l.fade[0] * Math.min(l.fade[1], dist(L.aim, b.at))) / 100 : 1) * (l.a === 1016 ? Math.min(1, by.mp / Math.max(1, by.full.mp)) : 1);
         const deal = (r: Line, crit: boolean) => {
           const [lo, hi] = [r.dice, Math.max(r.dice, r.side)].map((n) => Math.max(0, Math.floor(hit(n + base, el, by.atk, x.res, { melee, crit }) * kept) - (crit ? x.critRes : 0)));
           return this.roll || fate ? Math.min(hi, lo + Math.floor(luck * (hi - lo + 1))) : (lo + hi) / 2;
@@ -580,7 +596,7 @@ class Run {
       const el = elementOf(HEALS[l.a], by.atk.chars);
       const more = this.d.active.reduce((n, a) => n + (a.stat === "tune" && a.who === by.id && a.of === spell && a.wait === 0 && a.tune!.a === 2935 ? a.tune!.n : 0), 0);
       const n = Math.floor((value() + more) * (1 + by.atk.chars[el] / 100) + by.aid.heal);
-      for (const x of to) this.heal(L, x.id, n * L.odds);
+      for (const x of to) this.heal(L, x.id, n * L.odds * (1 + (L.gate ?? 0) / 100));
       return;
     }
     if (TAKEN[l.a]) {
@@ -624,7 +640,7 @@ class Run {
       return;
     }
     if (LAUNCHES.has(l.a)) {
-      const next = { crit: L.crit, root: L.root, depth: L.depth + 1, odds: L.odds, cause: L.cause, ...(this.source === "trap" ? { from: L.from } : {}) };
+      const next = { crit: L.crit, root: L.root, depth: L.depth + 1, odds: L.odds, cause: L.cause, gate: L.gate, ...(L.gate !== null ? { from: L.from } : {}), ...(this.source === "trap" ? { from: L.from } : {}) };
       const go = (caster: number, cell: Cell) => this.launch(l.dice, l.side || undefined, caster, cell, next);
       if (l.a === 2960) { go(L.by, L.aim); return; }
       const most = [2160, 2792, 2793].includes(l.a) && l.value ? l.value : Infinity;
@@ -667,7 +683,7 @@ class Run {
       case 5: case 1103: case 6: {
         const push = l.a !== 6;
         const order = [...to].sort((a, b) => (push ? -1 : 1) * (dist(a.at, L.aim) - dist(b.at, L.aim)));
-        for (const b of order) { const at = this.unit(b.id)?.at; if (!at) continue; const from = !same(at, L.aim) ? L.aim : this.source === "trap" ? L.from : (this.unit(L.by)?.at ?? L.from); if (!same(from, at)) this.shove(L, b.id, push ? "push" : "pull", l.dice, from, l.a === 5); }
+        for (const b of order) { const at = this.unit(b.id)?.at; if (!at) continue; const from = !same(at, L.aim) ? L.aim : this.source === "trap" ? L.from : (L.gate === null ? (this.unit(L.by)?.at ?? L.from) : L.from); if (!same(from, at)) this.shove(L, b.id, push ? "push" : "pull", l.dice, from, l.a === 5); }
         return;
       }
       case 1041: if (to.length) this.shove(L, L.by, "push", l.dice, L.aim, true); return;
@@ -691,6 +707,24 @@ class Run {
       case 1100: for (const b of to) { const x = live(b); if (x?.before) goal.push([b.id, x.before]); } travel(); return;
       case 1099: for (const b of to) { const c = this.d.began?.[b.id]; if (c) this.port(L, b.id, c); } return;
       case 1101: for (const b of to) { const x = live(b); if (x && by) this.exchange(L, by, x, true); } return;
+      case 1181: {
+        const seat = this.seatOf(L.by);
+        const old = this.d.portals ?? [];
+        if (old.some((p) => same(p.at, L.aim)) || !onField(L.aim, this.d.field)) return;
+        const mine = old.filter((p) => p.seat === seat);
+        this.laid = true;
+        this.d = { ...this.d, last: this.d.last + 1, portals: [...old.filter((p) => p.seat !== seat || mine.length < MOST || p !== mine[0]), { n: this.d.last + 1, at: L.aim, seat, flat: l.value, step: l.dice }] };
+        return;
+      }
+      case 1182: for (const b of to) this.pass(b.id); return;
+      case 1183: {
+        const side = sideOf(this.seatOf(L.by));
+        const shut = (p: { at: Cell; seat: Seat }) => (EVERYWHERE.has(l.shape) ? sideOf(p.seat) === side : inLine(l, L.from, L.aim, p.at));
+        if (!this.d.portals?.some(shut)) return;
+        this.laid = true;
+        this.d = { ...this.d, portals: this.d.portals.map((p) => (shut(p) ? { ...p, off: true as const } : p)) };
+        return;
+      }
       case 1009: this.explode(L, to.map((x) => x.id)); return;
       case 1027: this.d = { ...this.d, active: this.d.active.filter((a) => a.stat !== "combo" || !to.some((x) => x.id === a.who)) }; buff("combo", () => l.dice); return;
       case 1097: {
@@ -820,11 +854,12 @@ class Run {
 const mirror = (c: Cell, o: Cell): Cell => ({ x: 2 * o.x - c.x, y: 2 * o.y - c.y });
 
 /** A cast, once it is paid. `chance`: of a critical hit when nothing is drawn. */
-export function ranIn(d: Duel, who: number, spell: number, aim: Cell, crit: boolean, chance: number, roll: Roll): Ran {
+export function ranIn(d: Duel, who: number, spell: number, aim: Cell, crit: boolean, chance: number, roll: Roll, gate: { from: Cell; aim: Cell; bonus: number } | null = null): Ran {
   const r = new Run(d, roll, "spell", roll ? 0 : chance, true);
   if (crit) r.fire(who, ["CC"], { source: who, n: 0 });
   r.fire(who, ["CAP"], { source: who, n: 0 });
-  r.launch(spell, undefined, who, aim, { crit });
+  if (gate) r.fire(who, ["PST"], { source: who, n: 0 });
+  r.launch(spell, undefined, who, gate?.aim ?? aim, { crit, ...(gate ? { from: gate.from, gate: gate.bonus } : {}) });
   for (const x of bodiesOf(r.d)) r.falls(x.id, who);
   // States that only served for the time of the cast are not told.
   const S = statesOf(r.d);
@@ -834,7 +869,7 @@ const scripted = (d: Duel) => d.active.some((a) => a.stat === "hook") || d.groun
 /** What everybody casts on itself when the fight begins. */
 export function openedIn(d: Duel, roll: Roll): Duel {
   const r = new Run(d, roll, "turn");
-  d.players.forEach((t, seat) => { if (SCRIPTED.has(breedOf(t.hero.cls))) for (const id of firstsOf(t.hero.cls, t.hero.spells)) r.launch(id, undefined, heroId(seat), t.at, { depth: 1 }); });
+  d.players.forEach((t, seat) => { if (SCRIPTED.has(breedOf(t.hero.cls))) for (const [id, grade] of firstsOf(t.hero.cls, t.hero.spells)) r.launch(id, grade, heroId(seat), t.at, { depth: 1 }); });
   // The first turn starts too.
   r.fire(heroId(d.playing), ["TB"], { source: heroId(d.playing), n: 0 });
   return r.d;
@@ -871,6 +906,13 @@ export function searedIn(before: Duel, d: Duel, roll: Roll, path?: { who: number
     if (news.length) r.scorch(x.id, [x.at]);
   }
   for (const x of bodiesOf(r.d)) r.falls(x.id, x.id);
+  return r.told();
+}
+/** Those who came on a portal by a move of their own. */
+export function passedIn(before: Duel, d: Duel, roll: Roll): Told {
+  if (!d.portals?.length || d.over !== null) return { duel: d, notes: [] };
+  const r = new Run(d, roll, "turn");
+  for (const x of unitsOf(d)) { const was = unitOf(before, x.id); if (was && !same(was.at, x.at) && !(before.portals ?? []).every((p) => !same(p.at, x.at))) r.pass(x.id); }
   return r.told();
 }
 /** Traps of the data met on a walk. */

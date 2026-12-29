@@ -1,3 +1,4 @@
+import type { Portal } from "./duel-portals";
 import { STATE_KINDS, type BuffStat, type Glyph, type LanceRule, type State } from "../spell-damage";
 import { bonusOf, boosted, per, tally, total, type Active } from "./bonus";
 import type { Attacker, Element, PerElement, Target } from "./damage";
@@ -48,6 +49,8 @@ export type Duel = {
   later?: { seat: Seat; at: Cell; spell: number }[];
   /** Where everybody stood when the turn began. */
   began?: Record<number, Cell>;
+  /** The portals of the Eliotropes, the oldest first. */
+  portals?: Portal[];
   /** Who the walls between bombs already burnt this turn. */
   seared?: string[];
 };

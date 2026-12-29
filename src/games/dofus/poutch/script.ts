@@ -47,15 +47,15 @@ export type Mask = {
   /** The aura of a Bellaphone: size asked for the target, for the caster; counters. */
   extra: string[];
 };
-export type Rank = { spell: number; grade: number; perTurn: number | null; perTarget: number | null; cooldown: number; maxStack: number | null; needs: Need | null; lines: Line[]; crit: Line[] | null };
+export type Rank = { spell: number; grade: number; perTurn: number | null; perTarget: number | null; cooldown: number; maxStack: number | null; needs: Need | null; /** It cannot be cast through a portal; or on a cell that has one. */ direct?: true; bare?: true; lines: Line[]; crit: Line[] | null };
 /** States a caster must have or not: "one of these lists", each "all of these". */
 export type Need = { state: number; on: boolean }[][];
 
 type RawMore = { t?: number; w?: number; g?: string; e?: number; f?: 1; r?: number; h?: number; s?: 1; v?: 1; c?: 1; d?: [number, number] };
 type RawLine = (number | string | RawMore)[];
-type RawRank = [number, { t?: number; g?: number; c?: number; s?: number; h?: string }, RawLine[], RawLine[]?];
+type RawRank = [number, { t?: number; g?: number; c?: number; s?: number; h?: string; x?: 1; y?: 1 }, RawLine[], RawLine[]?];
 const DATA = rawScripts as unknown as Record<string, RawRank[]>;
-const { states: STATES, starts: STARTS, firsts: FIRSTS } = rawStates as unknown as { firsts: Record<string, [number, number][]>; states: Record<string, [string, string, string | 0, 0 | 1]>; starts: Record<string, Record<string, [number, number]>> };
+const { states: STATES, starts: STARTS, firsts: FIRSTS } = rawStates as unknown as { firsts: Record<string, [number, number, number?][]>; states: Record<string, [string, string, string | 0, 0 | 1]>; starts: Record<string, Record<string, [number, number]>> };
 
 const masks = new Map<string, Mask>();
 function maskOf(text: string): Mask {
@@ -125,7 +125,7 @@ export function rankOf(spell: number, grade?: number): Rank | null {
   if (r === undefined) {
     const l = DATA[spell];
     const raw = l && (l.find((x) => x[0] === grade) ?? l.reduce((a, b) => (b[0] > a[0] ? b : a)));
-    r = raw ? { spell, grade: raw[0], perTurn: raw[1].t ?? null, perTarget: raw[1].g ?? null, cooldown: raw[1].c ?? 0, maxStack: raw[1].s ?? null, needs: raw[1].h ? needOf(raw[1].h) : null, lines: raw[2].map((l, i) => lineOf(l, raw[0] * 1000 + i)), crit: raw[3]?.map((l, i) => lineOf(l, raw[0] * 1000 + i)) ?? null } : null;
+    r = raw ? { spell, grade: raw[0], perTurn: raw[1].t ?? null, perTarget: raw[1].g ?? null, cooldown: raw[1].c ?? 0, maxStack: raw[1].s ?? null, needs: raw[1].h ? needOf(raw[1].h) : null, ...(raw[1].x ? { direct: true as const } : {}), ...(raw[1].y ? { bare: true as const } : {}), lines: raw[2].map((l, i) => lineOf(l, raw[0] * 1000 + i)), crit: raw[3]?.map((l, i) => lineOf(l, raw[0] * 1000 + i)) ?? null } : null;
     ranks.set(id, r);
   }
   return r;
@@ -136,7 +136,7 @@ export const isScripted = (spell: number) => spell in DATA;
 export const startOf = (creature: number, rank: number): [number, number] | null => STARTS[creature]?.[rank] ?? null;
 
 /** What a fighter casts on itself when the fight begins: the passives of its class, and those of the spells it knows. */
-export const firstsOf = (cls: string, spells: { id: number }[]) => (FIRSTS[breedOf(cls)] ?? []).filter(([, of]) => !of || spells.some((s) => s.id === of)).map(([id]) => id);
+export const firstsOf = (cls: string, spells: { id: number }[]) => (FIRSTS[breedOf(cls)] ?? []).filter(([, of]) => !of || spells.some((s) => s.id === of)).map(([id, , grade]) => [id, grade] as const);
 
 export type Flag = "steady" | "grounded" | "fixed" | "loose" | "free" | "peaceful" | "unhealable" | "mute" | "disarmed" | "safe" | "safeNear" | "safeFar";
 const flags = new Map<number, Flag[]>();
@@ -191,7 +191,7 @@ export const TUNES = new Set([280, 281, 285, 287, 289, 290, 291, 293, 294, 295, 
 const BREEDS: Record<string, number> = { feca: 1, osamodas: 2, enutrof: 3, sram: 4, xelor: 5, ecaflip: 6, eniripsa: 7, iop: 8, cra: 9, sadida: 10, sacrieur: 11, pandawa: 12, roublard: 13, zobal: 14, steamer: 15, eliotrope: 16, huppermage: 17, ouginak: 18, forgelance: 20, bellaphone: 21 };
 export const breedOf = (cls: string) => BREEDS[cls] ?? (Number(cls) || 0);
 /** Classes played line by line. */
-export const SCRIPTED = new Set([3, 4, 5, 6, 7, 9, 10, 12, 13, 14, 15, 17, 18]);
+export const SCRIPTED = new Set([3, 4, 5, 6, 7, 9, 10, 12, 13, 14, 15, 16, 17, 18]);
 
 export const EL: Record<number, "w" | "e" | "a" | "f" | "n" | "b" | "z"> = { 96: "w", 97: "e", 98: "a", 99: "f", 100: "n", 2822: "b", 2832: "z", 91: "w", 92: "e", 93: "a", 94: "f", 95: "n", 2828: "b" };
 export const STEALS = new Set([91, 92, 93, 94, 95, 2828]);
@@ -212,11 +212,11 @@ export const TAKEN: Record<number, ["ap" | "mp", boolean, boolean]> = { 168: ["a
 /** Changes to the damage taken, which look at the blow: they never go off by themselves. */
 export const SOFT = new Set([1163, 265, 215, 216, 217, 218, 219]);
 /** They work on a cell, whoever stands there or not. */
-export const ON_CELL = new Set([4, 51, 181, 180, 1008, 1011, 400, 401, 402, 1091, 1165, 2022, 2960, 783, 1043, 1026, 2023, 1097]);
+export const ON_CELL = new Set([4, 51, 181, 180, 1008, 1011, 400, 401, 402, 1091, 1165, 2022, 2960, 783, 1043, 1026, 2023, 1097, 1181, 1183]);
 export const LAUNCHES = new Set([792, 793, 1160, 1017, 1018, 1019, 2017, 2160, 2792, 2793, 2794, 2795, 2960]);
 /** Everything the fight can play. The rest is told on the screen as left out. */
 const KNOWN = new Set([...[EL, HEALS, FLESH, STATS, THEFT, TAKEN].flatMap((t) => Object.keys(t).map(Number)), ...SOFT, ...ON_CELL, ...LAUNCHES, ...TUNES,
-  5, 6, 8, 50, 51, 141, 150, 202, 405, 406, 1406, 765, 786, 90, 950, 951, 952, 1016, 1020, 1031, 1033, 1036, 1040, 1041, 1042, 1045, 1048, 1061, 1075, 1078, 1099, 1100, 1103, 1104, 1105, 1106, 1109, 1159, 1223, 2796, 2973, 781, 782, 1026, 1101, 2023, 2027, 1009, 1027, 1097]);
+  5, 6, 8, 50, 51, 141, 150, 202, 405, 406, 1406, 765, 786, 90, 950, 951, 952, 1016, 1020, 1031, 1033, 1036, 1040, 1041, 1042, 1045, 1048, 1061, 1075, 1078, 1099, 1100, 1103, 1104, 1105, 1106, 1109, 1159, 1223, 2796, 2973, 781, 782, 1026, 1101, 2023, 2027, 1009, 1027, 1097, 1181, 1182, 1183]);
 
 const wholes = new Map<number, boolean>();
 /** Is every line of this spell played, and of those it launches? */
@@ -229,7 +229,7 @@ export function isWhole(spell: number, on = new Set<string>()): boolean {
     const k = `${id}.${r.grade}`;
     if (on.has(k)) return true;
     on.add(k);
-    return r.lines.every((l) => KNOWN.has(l.a) && !l.who.extra.length && l.who.portal === null && (!(LAUNCHES.has(l.a) || LAYS.has(l.a)) || all(l.dice, l.side)));
+    return r.lines.every((l) => KNOWN.has(l.a) && !l.who.extra.length && (!(LAUNCHES.has(l.a) || LAYS.has(l.a)) || all(l.dice, l.side)));
   };
   const ok = all(spell);
   wholes.set(spell, ok);
@@ -251,5 +251,5 @@ export function gaps(spell: number, grade?: number, on = new Set<string>()): str
   if (!r) return [`${spell}.${grade ?? ""}?`];
   if (on.has(`${spell}.${r.grade}`)) return [];
   on.add(`${spell}.${r.grade}`);
-  return [...new Set(r.lines.flatMap((l) => [...(KNOWN.has(l.a) ? [] : [String(l.a)]), ...l.who.extra, ...(l.who.portal !== null ? ["R"] : []), ...(LAUNCHES.has(l.a) || LAYS.has(l.a) ? gaps(l.dice, l.side, on) : [])]))];
+  return [...new Set(r.lines.flatMap((l) => [...(KNOWN.has(l.a) ? [] : [String(l.a)]), ...l.who.extra, ...(LAUNCHES.has(l.a) || LAYS.has(l.a) ? gaps(l.dice, l.side, on) : [])]))];
 }
