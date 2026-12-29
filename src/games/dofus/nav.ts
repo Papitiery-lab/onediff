@@ -34,17 +34,15 @@ export const DOFUS_NAV: GameNav = {
         { href: "/dofus/builds", since: "2026-12-26", label: "dofusMyBuilds", desc: "dofusMyBuildsDesc" },
         { href: "/dofus/galerie", since: "2026-12-27", label: "dofusGallery", desc: "dofusGalleryDesc" },
         { href: "/dofus/comparer", since: "2026-12-27", label: "dofusCompare", desc: "dofusCompareDesc" },
-        { href: "/dofus/atelier", since: "2026-12-27", label: "dofusCraft", desc: "dofusCraftDesc" },
       ],
     },
     {
-      // Where the other games have Tools (Martin, 28/12): Dofus has two things to try, not a list of tools.
+      // Where the other games have Tools (Martin, 28/12): Dofus has things to try, not a list of tools. The Poutch and the workshop come back here with their new data.
       label: "train",
       as: "tools",
-      href: "/dofus/poutch",
+      href: "/dofus/quelle-classe",
       icon: "train",
       links: [
-        { href: "/dofus/poutch", since: "2026-12-27", label: "dofusPoutch", desc: "dofusPoutchDesc" },
         { href: "/dofus/quelle-classe", since: "2026-12-28", label: "dofusClassMatch", desc: "dofusClassMatchDesc" },
       ],
     },
