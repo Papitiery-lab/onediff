@@ -509,7 +509,7 @@ export function ForgeUi() {
           <>
         <div className="hidden lg:block">{adder}</div>
         <div ref={stage} className="scroll-mt-32 space-y-3">
-          {at >= 0 && list.length > 1 && <Proposals list={list} at={at} onShow={show} />}
+          {at >= 0 && list.length > 1 && <Proposals list={list} at={at} asked={draft.objectives.map((o) => o.stat)} onShow={show} />}
           <CharacterStage build={build} cat={cat} open={piece} onOpen={onTile} sex={sex} symbol={cls?.img} kept={kept} runes={gems} />
         </div>
         {worn > 0 && <div className="xl:hidden"><SheetTotals stats={result.stats} gear={result.gear} /></div>}

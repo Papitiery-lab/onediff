@@ -10,7 +10,7 @@ import { PERCENT_KEYS } from "../model";
 import { threeOf, type SolvedBuild } from "../solver";
 import { StatIcon } from "./stat-icon";
 
-export function ForgeProposals({ list, at, onShow }: { list: SolvedBuild[]; /** The one worn. */ at: number; onShow: (i: number) => void }) {
+export function ForgeProposals({ list, at, asked, onShow }: { /** The stats of the goals. */ asked: string[]; list: SolvedBuild[]; /** The one worn. */ at: number; onShow: (i: number) => void }) {
   const t = useTranslations("Dofus");
   const [all, setAll] = useState(false);
   const first = threeOf(list);
@@ -26,7 +26,7 @@ export function ForgeProposals({ list, at, onShow }: { list: SolvedBuild[]; /** 
           <span className="min-w-0 flex-1 text-sm leading-tight">
             <b className="block">{n === 0 ? t("propBest") : t(n < 3 ? "propOther" : "propClose")}</b>
             <span className="mt-0.5 flex flex-wrap gap-x-3 gap-y-0.5 text-[13px] text-muted-foreground">
-              {strongPoints(b, others).map((x) => <span key={x.stat} className="inline-flex items-center gap-1"><StatIcon k={x.stat} className="size-3.5" />+{x.more}{PERCENT_KEYS.has(x.stat) ? " %" : ""} {t(`stat.${x.stat}` as "stat.ap")}</span>)}
+              {strongPoints(b, others, asked).map((x) => <span key={x.stat} className="inline-flex items-center gap-1"><StatIcon k={x.stat} className="size-3.5" />+{x.more}{PERCENT_KEYS.has(x.stat) ? " %" : ""} {t(`stat.${x.stat}` as "stat.ap")}</span>)}
             </span>
           </span>
         </button>
