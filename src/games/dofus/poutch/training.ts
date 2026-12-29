@@ -69,8 +69,15 @@ function trainingOf(d: Duel): After {
 }
 const struckBy = (notes: Note[]): Struck[] => notes.filter((n) => n.id === DUMMY && n.kind === "hurt" && n.n >= 1).map((n) => ({ spell: n.spell, n: Math.round(n.n), by: n.by }));
 
+/** Casts that now count as older, whose spell comes back sooner. */
+type Sooner = { n: number; turn: number }[];
+const soonerOf = (t: Training, d: Duel): Sooner => {
+  const own = t.casts.filter((c) => c.by === 0);
+  return d.players[0].casts.flatMap((c, i) => (own[i] && own[i].turn !== c.turn ? [{ n: own[i].n, turn: c.turn }] : []));
+};
+
 export type Outcome = {
-  after: After; event: Event; /** The damage of the spell itself on the dummy, critical apart. */ range: Range3 | null; crit: Range3 | null; push: number; crash: number; melee: boolean;
+  after: After; event: Event; sooner: Sooner; /** The damage of the spell itself on the dummy, critical apart. */ range: Range3 | null; crit: Range3 | null; push: number; crash: number; melee: boolean;
   /** Its lines that reach the dummy, and how far it stands from the centre: to play the same hit with another build. */ away: number;
   struck: Struck[]; /** The bonuses and states it put on anyone. */ gave: Active[]; /** Where everybody ends up, as the movements tell it. */ end: Moved; /** Where the caster ends up. */ self: Cell; put: Cell[];
 };
@@ -84,21 +91,24 @@ export function castOn(t: Training, who: number, s: SimSpell, aim: Cell): Outcom
   const after = trainingOf(duel);
   const landed = unitOf(duel, who)?.at ?? u.at;
   return {
-    gave: event.gave, after, event, range: h?.normal ?? null, crit: h?.hard ?? null, push: h?.push ?? 0, crash: end?.crashes.find((x) => x.who === "dummy")?.cells ?? 0, melee: h?.melee ?? dist(landed, t.dummy) <= 1, away: h?.away ?? 0,
+    gave: event.gave, after, event, sooner: soonerOf(t, duel), range: h?.normal ?? null, crit: h?.hard ?? null, push: h?.push ?? 0, crash: end?.crashes.find((x) => x.who === "dummy")?.cells ?? 0, melee: h?.melee ?? dist(landed, t.dummy) <= 1, away: h?.away ?? 0,
     struck: struckBy(event.notes), self: landed, put: event.born.map((n) => unitOf(duel, n)!.at),
     end: { ...after.trail, me: after.me, dummy: after.dummy, walls: t.walls, field: t.field, traps: after.traps, allies: after.allies.map((a) => ({ n: a.n, at: a.at, before: a.before })), sprung: [], crash: 0, went: 0, crashes: [] },
   };
 }
 
-/** The end of the turn: the dummy lets its own go by. `sooner`: the casts that now count as older, whose spell comes back sooner. */
-export function roundOn(t: Training): { after: After; struck: Struck[]; notes: Note[]; sooner: { n: number; turn: number }[] } {
+/** The end of the turn: the dummy lets its own go by. */
+export function roundOn(t: Training): { after: After; struck: Struck[]; notes: Note[]; sooner: Sooner } {
   const d = duelOf(t);
   const theirs = passTurn(d);
   const mine = passTurn(theirs.duel);
   const notes = [...theirs.notes, ...mine.notes];
-  const own = t.casts.filter((c) => c.by === 0);
-  const sooner = mine.duel.players[0].casts.flatMap((c, i) => (own[i] && own[i].turn !== c.turn ? [{ n: own[i].n, turn: c.turn }] : []));
-  return { after: trainingOf(mine.duel), struck: [...struckBy(theirs.notes), ...struckBy(mine.notes).map((x) => ({ ...x, next: true as const }))], notes, sooner };
+  return { after: trainingOf(mine.duel), struck: [...struckBy(theirs.notes), ...struckBy(mine.notes).map((x) => ({ ...x, next: true as const }))], notes, sooner: soonerOf(t, mine.duel) };
+}
+/** Steps to a cell with the rules of the fight, for what follows its master. */
+export function walkOn(t: Training, who: number, to: Cell): { after: After; struck: Struck[]; notes: Note[]; mp: number } | null {
+  const r = walkIn(duelOf(t), who, to);
+  return r && { after: trainingOf(r.duel), struck: struckBy(r.notes), notes: r.notes, mp: r.mp };
 }
 
 type Node = { d: Duel; damage: number; steps: Best["steps"]; seen: string };

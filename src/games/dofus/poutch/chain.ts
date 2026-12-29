@@ -48,7 +48,7 @@ type Node = { state: State; damage: number; steps: Step[] };
 type Outcome = { damage: number; places: Places; active: Active[] };
 
 export function solver(spells: SimSpell[], base: Base, target: Target, level: number) {
-  const pool = spells.filter((s) => isUsable(s) && s.level <= level && !s.trap && s.status !== "summon" && !s.needs && !s.clears && (s.hits.length || helps(s) || s.moves.some((m) => m.kind === "push")) && !s.moves.some((m) => m.kind === "carry" || m.kind === "throw" || (m.kind === "jump" && m.shape !== 108)));
+  const pool = spells.filter((s) => isUsable(s) && s.level <= level && !s.trap && s.status !== "summon" && !s.needs && (s.hits.length || helps(s) || s.moves.some((m) => m.kind === "push")) && !s.moves.some((m) => m.kind === "carry" || m.kind === "throw" || (m.kind === "jump" && m.shape !== 108)));
   const memo = new Map<string, Outcome | null>();
 
   /** What a cast does from here, limits aside; null when it cannot reach. */

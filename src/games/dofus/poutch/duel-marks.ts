@@ -5,6 +5,7 @@ import { blow, shoved } from "./duel-lance";
 import { heroId, sideOf, unitAt, unitOf, unitsOf, type Duel, type Held, type Note, type Seat, type Unit } from "./duel-state";
 import { inZone, type Cell } from "./grid";
 import { leftBehind, STORM, twice, JUDGEMENT } from "./iop";
+import { linesFrom, TAMED } from "./osa";
 import type { SimSpell } from "./spells";
 
 /** What the marks of a spell do once on someone: the spells of the Iop that wait for a blow, a step, the end of a turn or another cast. The rules themselves: iop.ts. */
@@ -14,6 +15,7 @@ const around = (d: Duel, x: Unit, side: number) => unitsOf(d).filter((u) => u.id
 
 /** The lines of a spell as they land on this target: Épée du Jugement protects twice as much on a condemned one, Tempête de Puissance grows with a second cast in a row. */
 export function linesOn(d: Duel, u: Unit, s: SimSpell, aim: Cell): SimSpell["extras"] {
+  if (TAMED.has(s.id)) return linesFrom(s, u.id, unitAt(d, aim)?.id === u.id);
   if (s.id !== JUDGEMENT && s.id !== STORM) return s.extras;
   const on = unitAt(d, aim);
   const had = (stat: Held["stat"]) => !!on && marked(d, on.id, stat).some((a) => a.seat === u.seat);

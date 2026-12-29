@@ -643,6 +643,22 @@ export function sacExtras(name, effects, base) {
   if (name === "Rituel de Jashin") return [["ritual", 1, 1, 2, 0, 0, 48, ...one]];
   return base;
 }
+/**
+ * The Osamodas and its creatures: what waits, what is shared, what follows. How each one is played is told in src/games/dofus/poutch/osa.ts.
+ */
+export function osaExtras(name, effects, base) {
+  const e = (a) => (effects ?? []).find((x) => id(x) === a);
+  const one = [ONE_CELL, 1, 0];
+  if (name === "Serres du Vautour") return [...base, ["vulture", e(786).value, e(786).value, 1, 0, 0, 48, ...zoneOf(e(786))]];
+  if (name === "Cortège Sauvage") return [["cortege", 1, 1, 2, 0, 0, 1, ...one]];
+  if (name === "Pacte Bestial") return [["bestial", 1, 1, 3, 0, 0, 1, ...one]];
+  if (name === "Communion Animale") return [["communion", 1, 1, 1, 0, 0, 9, ...one]];
+  if (name === "Laisse Spirituelle") return [["leash", 1, 1, 1, 0, 0, 60, ...one]];
+  if (name === "Gobgobage") return [["gobble", e(279).diceNum, e(279).diceNum, 0, 0, 0, 52, ...one]];
+  if (name === "Gobédience") return [["guarded", 1, 1, 1, 0, 0, 4, ...one], ["guarded", 1, 1, 2, 0, 0, 8, ...one]];
+  if (name === "Renaissance" && e(108)) return [["rebirth", e(108).diceNum, e(108).diceSide, 1, 0, 0, 1, ...one]];
+  return base;
+}
 /** The circle of the ritual lies under its caster, for the caster alone. */
 export const sacGlyphs = (name, base) => (name === "Rituel de Jashin" ? [["aura", 2, 67, 3, 0, [], [["free", 1, 1, 0, 0, 0, 2, 67, 3, 0]]]] : base);
 /** Renfort: "the first free cell between the friend and the caster", told in a spell of its own. */

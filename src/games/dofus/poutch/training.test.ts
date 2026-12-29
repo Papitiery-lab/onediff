@@ -2,10 +2,10 @@ import { describe, expect, it } from "vitest";
 import type { Attacker } from "./damage";
 import { heroId, refusalIn, unitOf } from "./duel";
 import { lanceIn } from "./duel-lance";
-import { at, key, TRAINING, type Cell } from "./grid";
+import { at, dist, key, TRAINING, type Cell } from "./grid";
 import { NO_AID, type Sheet } from "./sheet";
 import { spellsOf } from "./spells";
-import { bestIn, castOn, duelOf, lifeAt, roundOn, type Training } from "./training";
+import { bestIn, castOn, duelOf, lifeAt, roundOn, walkOn, type Training } from "./training";
 
 const five = (n: number) => ({ neutral: n, earth: n, fire: n, water: n, air: n });
 const atk: Attacker = { chars: five(0), power: 0, damage: 0, elementDamage: five(0), critDamage: 0, spellPct: 0, weaponPct: 0, meleePct: 0, rangedPct: 0, pushDamage: 0, level: 200 };
@@ -134,5 +134,18 @@ describe("the training of a Sacrieur", () => {
     const b = bestIn(sac({ spent: { ap: 4, mp: 0 } }), false, 400);
     expect(b.damage).toBeGreaterThan(90);
     expect(b.ap).toBeLessThanOrEqual(8);
+  });
+  it("follows the Osamodas: the leash, and the calls the end of the pact opens again", () => {
+    const osa = start(2, by(6), { cls: "osamodas", sheet: { ...sheet, ap: 30, summons: 4 } });
+    const beast = next(go(osa, "Bouftou", by(1)), osa);
+    const tied = next(go(beast, "Laisse Spirituelle", by(1)), beast);
+    const moved = walkOn(tied, 0, by(0, 3))!;
+    expect(moved.mp).toBe(3);
+    expect(dist(moved.after.allies[0].at, by(0, 3))).toBe(1);
+    const pact = next(go(osa, "Pacte Bestial", A), osa);
+    const given = go(pact, "Tofu", by(1));
+    expect(given.after.allies).toEqual([]);
+    const called = { ...next(given, pact), turn: 8, casts: [{ n: 1, spell: 31115, turn: 7, onTarget: false, by: 0 }] };
+    expect(go(called, "Pacte Bestial", A).sooner).toEqual([{ n: 1, turn: expect.any(Number) }]);
   });
 });

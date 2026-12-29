@@ -46,7 +46,7 @@ export function offered(d: Duel, u: Unit, s: SimSpell, from: Unit["at"]): Told {
 }
 
 /** Two fighters trade places, when nothing holds them. */
-function traded(d: Duel, a: number, b: number): Duel {
+export function traded(d: Duel, a: number, b: number): Duel {
   const [x, y] = [unitOf(d, a), unitOf(d, b)];
   if (!x || !y || a === b || [x, y].some((u) => holdOf(u.is).port || u.mate?.creature.still)) return d;
   return { ...d, players: alter(alter(d.players, a, (t) => ({ ...t, at: y.at, before: x.at })), b, (t) => ({ ...t, at: x.at, before: y.at })) };
@@ -54,7 +54,7 @@ function traded(d: Duel, a: number, b: number): Duel {
 
 /** Damage someone has just suffered. `by`: who struck, when it was a blow; `melee`: from beside. */
 export type Wound = { id: number; n: number; by?: number; melee?: boolean };
-const LOOKED = new Set<Held["stat"]>(["torment", "infusion", "bond", "thorns", "pillory", "penance", "ritual"]);
+const LOOKED = new Set<Held["stat"]>(["torment", "infusion", "bond", "thorns", "pillory", "penance", "ritual", "vulture"]);
 /** What these wounds set off. `before`: the marks when they came. */
 export function bled(before: Duel, d: Duel, wounds: Wound[]): Told {
   let next = d;
@@ -68,7 +68,7 @@ export function bled(before: Duel, d: Duel, wounds: Wound[]): Told {
     const [from, by] = [unitOf(before, w.id), w.by === undefined ? undefined : unitOf(next, w.by)];
     if (!from) continue;
     const foe = !by || by.side !== from.side;
-    for (const a of marks(before, "torment")) if (a.who === w.id && by && by.id !== w.id) heal(by.id, Math.floor((w.n * a.value) / 100), a.spell);
+    for (const a of [...marks(before, "torment"), ...marks(before, "vulture")]) if (a.who === w.id && by && by.id !== w.id) heal(by.id, Math.floor((w.n * a.value) / 100), a.spell);
     for (const a of marks(before, "infusion")) if (heroId(a.seat) === w.id) heal(a.who, Math.floor((w.n * a.value) / 100), a.spell);
     if (w.melee) {
       for (const a of marks(before, "thorns")) if (a.who === w.id) for (const x of unitsOf(next)) if (x.side !== from.side && inZone(81, 1, 0, from.at, from.at, x.at)) hurt(x, w.n, a.spell);

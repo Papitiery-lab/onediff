@@ -106,6 +106,9 @@ const painIn = (t: Team, mate: Mate | null) => (t.hero.cls === SACRIER && (!mate
 const painful = (who: number, level: number): Active[] => (level ? (["finalDmg", "taken"] as const).map((stat, n) => ({ who, stat, value: stat === "taken" ? -PAIN[level] : PAIN[level], turns: 0, wait: 0, spell: 0, n })) : []);
 /** Who takes the blows meant for this one, under an Égide or a Sacrifice. */
 export function coverOf(d: Duel, id: number): number {
+  // Gobédience: the one who took it on, as long as it stands.
+  const kept = d.active.find((a) => a.who === id && a.stat === "guarded" && a.wait === 0);
+  if (kept && kept.value !== id && unitOf(d, kept.value)) return kept.value;
   const taker = d.active.find((a) => a.who === id && a.stat === "shelter" && a.wait === 0);
   if (taker && d.players[taker.seat].hp > 0) return heroId(taker.seat);
   const x = d.grounds.some((g) => g.cover !== undefined) ? unitOf(d, id) : undefined;
