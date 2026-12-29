@@ -49,12 +49,18 @@ async function rowsOf(what, field, ids) {
   return out;
 }
 const idOf = (e) => e.actionId || e.effectId;
-const kept = (e) => !e.forClientOnly && (!IDLE.has(idOf(e)) || e.random > 0);
+const kept = (e) => !e.forClientOnly && !(idOf(e) === 1160 && e.diceNum === COUNTED) && (!IDLE.has(idOf(e)) || e.random > 0);
 
 /** "Sorts initiaux": what each class casts on itself when the fight begins, by its type in the data. */
-const FIRST = { 684: 6, 692: 3, 698: 10, 1333: 14, 1992: 9, 1993: 12, 1995: 4, 1998: 7, 1999: 5, 2000: 17, 2002: 15, 2003: 16, 2004: 13, 2598: 12, 4383: 21 };
+const FIRST = { 684: 6, 692: 3, 698: 10, 1333: 14, 1992: 9, 1993: 12, 1995: 4, 1998: 7, 1999: 5, 2000: 17, 2002: 15, 2003: 16, 2004: 13, 2598: 12, 4383: 21, 4385: 21, 4438: 21 };
 /** The passives of a class whose name in the data does not say so. */
-const PASSIVE = new Map([[14377, 1], [21982, 1], [20488, 1], [14631, 1], [32780, 1], [21978, 1]]);
+const PASSIVE = new Map([[14377, 1], [21982, 1], [20488, 1], [14631, 1], [32780, 1], [21978, 1], [33268, 1]]);
+/** The Bellaura a Bellaphone starts with comes with its great spell. */
+const BELLS = { 33262: 33233, 33263: 33227, 33264: 33220, 33265: 33208, 33266: 33214, 33267: 33202 };
+/** What the Bellauras do to who comes in or goes out (duel-bells.ts). */
+const RINGS = [[33270, 1], [33271, 1], [33272, 1], [33273, 1], [33274, 1], [33275, 1], [33254, 2], [33256, 2], [33258, 1]];
+/** The simulator counts by itself who stands in a Bellaura. */
+const COUNTED = 33283;
 const creatures = read("creatures.json");
 const roots = [...read("spells.json").filter((s) => !BY_HAND.has(s.c)), ...read("common-spells.json")].map((s) => s.i);
 /** Class -> [spell, name]: the name of the spell one must know, or null when the whole class has it. */
@@ -62,8 +68,9 @@ const firsts = {};
 {
   const names = new Map(read("spells.json").map((s) => [`${s.c} ${s.n.toLowerCase()}`, s.i]));
   const own = (await rowsOf("spells", "typeId", Object.keys(FIRST))).filter((s) => s.adminName?.startsWith("Sort initial") || PASSIVE.has(s.id)).sort((a, b) => a.id - b.id);
-  for (const s of own) (firsts[FIRST[s.typeId]] ??= []).push([s.id, names.get(`${FIRST[s.typeId]} ${s.name.fr.toLowerCase()}`) ?? 0, ...(PASSIVE.has(s.id) ? [PASSIVE.get(s.id)] : [])]);
-  roots.push(...own.filter((s) => !PASSIVE.has(s.id)).map((s) => s.id));
+  for (const s of own) (firsts[FIRST[s.typeId]] ??= []).push([s.id, BELLS[s.id] ?? names.get(`${FIRST[s.typeId]} ${s.name.fr.toLowerCase()}`) ?? 0, ...(PASSIVE.has(s.id) ? [PASSIVE.get(s.id)] : FIRST[s.typeId] === 21 ? [1] : [])]);
+  roots.push(...own.filter((s) => !PASSIVE.has(s.id) && FIRST[s.typeId] !== 21).map((s) => s.id));
+  RINGS.push(...own.filter((s) => FIRST[s.typeId] === 21).map((s) => [s.id, 1]));
 }
 // The bombs of a Roublard: explosion, thrown on somebody, wall (duel-bombs.ts), at every rank a bomb can have.
 const BOMBS = [13455, 13456, 13458, 13467, 13459, 13461, 13462, 13463, 13465, 13504, 13503, 13501];
@@ -86,7 +93,7 @@ function line(e) {
 const out = {};
 const done = new Set();
 /** `grade` null = the best one. */
-let queue = [...roots.map((i) => [i, null]), ...[...PASSIVE].map(([i, grade]) => [i, grade]), ...BOMBS.flatMap((i) => [[i, 1], [i, 2], [i, 3]])];
+let queue = [...roots.map((i) => [i, null]), ...[...PASSIVE].map(([i, grade]) => [i, grade]), ...RINGS, ...BOMBS.flatMap((i) => [[i, 1], [i, 2], [i, 3]])];
 /** Creature -> its ranks on the board; then what it casts on itself as it comes. */
 const spawned = new Map();
 const starts = {};
@@ -109,7 +116,7 @@ while (queue.length) {
     const lines = r.effects.filter(kept);
     const crit = (r.criticalEffect ?? []).filter(kept);
     const limits = {
-      ...(r.maxCastPerTurn > 0 ? { t: r.maxCastPerTurn } : {}), ...(r.maxCastPerTarget > 0 ? { g: r.maxCastPerTarget } : {}), ...(r.minCastInterval > 0 ? { c: r.minCastInterval } : {}), ...(r.maxStack > 0 ? { s: r.maxStack } : {}),
+      ...(r.maxCastPerTurn > 0 ? { t: r.maxCastPerTurn } : {}), ...(r.maxCastPerTarget > 0 ? { g: r.maxCastPerTarget } : {}), ...(r.minCastInterval > 0 ? { c: r.minCastInterval } : {}), ...(r.maxStack > 0 ? { s: r.maxStack } : i >= 33270 && i <= 33275 ? { s: 1 } : {}),
       ...(r.statesCriterion ? { h: r.statesCriterion } : {}), ...(r.portalProjectionForbidden ? { x: 1 } : {}), ...(r.needCellWithoutPortal ? { y: 1 } : {}),
     };
     (out[i] ??= []).push([r.grade, limits, lines.map(line), ...(crit.length ? [crit.map(line)] : [])]);

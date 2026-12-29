@@ -44,7 +44,11 @@ export type Mask = {
   just: boolean; born: boolean; source: boolean | null; carried: boolean; portal: boolean | null;
   /** With a shield, or without. */
   shielded: boolean | null;
-  /** The aura of a Bellaphone: size asked for the target, for the caster; counters. */
+  /** The auras of a Bellaphone: one stands in one of these, bears one of them, or not. `by`: asked of the caster. */
+  aura: { ids: number[]; in: boolean; on: boolean; by: boolean }[];
+  /** Counters of the caster. */
+  counts: { id: number; op: string; n: number }[];
+  /** What nobody reads yet. */
   extra: string[];
 };
 export type Rank = { spell: number; grade: number; perTurn: number | null; perTarget: number | null; cooldown: number; maxStack: number | null; needs: Need | null; /** It cannot be cast through a portal; or on a cell that has one. */ direct?: true; bare?: true; lines: Line[]; crit: Line[] | null };
@@ -61,13 +65,16 @@ const masks = new Map<string, Mask>();
 function maskOf(text: string): Mask {
   const known = masks.get(text);
   if (known) return known;
-  const m: Mask = { kinds: "", own: null, with: [], without: [], byWith: [], byWithout: [], only: [], but: [], byOnly: [], byBut: [], breed: [], notBreed: [], under: null, over: null, byUnder: null, byOver: null, just: false, born: false, source: null, carried: false, portal: null, shielded: null, extra: [] };
+  const m: Mask = { kinds: "", own: null, with: [], without: [], byWith: [], byWithout: [], only: [], but: [], byOnly: [], byBut: [], breed: [], notBreed: [], under: null, over: null, byUnder: null, byOver: null, just: false, born: false, source: null, carried: false, portal: null, shielded: null, aura: [], counts: [], extra: [] };
   // Braces hold commas of their own.
   for (const raw of text.match(/[^,{]+(\{[^}]*\})?/g) ?? []) {
     const by = raw.startsWith("*");
     const t = by ? raw.slice(1) : raw;
     const n = Number(t.slice(1));
-    if (/^(ICH|HCH|Ct)/i.test(t)) m.extra.push(raw);
+    const aura = /^([IiHh])(?:CH|ch)\{?([\d,]+)\}?$/.exec(t);
+    const count = by && /^Ct(\d+)([=<>!])(\d+)$/.exec(t);
+    if (aura) m.aura.push({ ids: aura[2].split(",").map(Number), in: aura[1].toUpperCase() === "I", on: aura[1] < "a", by });
+    else if (count) m.counts.push({ id: Number(count[1]), op: count[2], n: Number(count[3]) });
     else if (/^[a-zA-Z]$/.test(t)) {
       if (t === "P" || t === "p") m.own = t === "P";
       else if (t === "T") m.just = true;
@@ -136,7 +143,9 @@ export const isScripted = (spell: number) => spell in DATA;
 export const startOf = (creature: number, rank: number): [number, number] | null => STARTS[creature]?.[rank] ?? null;
 
 /** What a fighter casts on itself when the fight begins: the passives of its class, and those of the spells it knows. */
-export const firstsOf = (cls: string, spells: { id: number }[]) => (FIRSTS[breedOf(cls)] ?? []).filter(([, of]) => !of || spells.some((s) => s.id === of)).map(([id, , grade]) => [id, grade] as const);
+/** The Bellauras: one only, that of the lineage spell. */
+const LINEAGE = [33262, 33263, 33264, 33265, 33266, 33267];
+export const firstsOf = (cls: string, spells: { id: number }[]) => (FIRSTS[breedOf(cls)] ?? []).filter(([, of]) => !of || spells.some((s) => s.id === of)).filter(([id], i, l) => !LINEAGE.includes(id) || l.findIndex((x) => LINEAGE.includes(x[0])) === i).sort((a, b) => Number(a[1] !== 0) - Number(b[1] !== 0)).map(([id, , grade]) => [id, grade] as const);
 
 export type Flag = "steady" | "grounded" | "fixed" | "loose" | "free" | "peaceful" | "unhealable" | "mute" | "disarmed" | "safe" | "safeNear" | "safeFar";
 const flags = new Map<number, Flag[]>();
@@ -185,13 +194,18 @@ export const LAYS = new Set([400, 401, 402, 1091, 1165, 2022]);
 /** One rule asked by its caster, kept until something happens to who bears it. */
 export type Hook = { line: Line; spell: number; grade: number; by: number; crit: boolean; /** The spell its caster chose. */ root: number; /** The cell it was cast on. */ aim: Cell };
 /** What changes a spell for a while: an action of the game and its number. */
-export type Tune = { a: number; n: number };
+export type Tune = { a: number; n: number; /** The bounds of a counter. */ span?: [number, number] };
+/** An aura and its size, an aura put out, a counter, a threshold of life: held as tunes. */
+export const AURA = 403;
+export const HUSH = 404;
+export const COUNTER = 4070;
+export const FLOOR = 2872;
 export const TUNES = new Set([280, 281, 285, 287, 289, 290, 291, 293, 294, 295, 296, 297, 299, 314, 798, 2905, 2906, 2935]);
 /** The classes of the game, by the name of their page. */
 const BREEDS: Record<string, number> = { feca: 1, osamodas: 2, enutrof: 3, sram: 4, xelor: 5, ecaflip: 6, eniripsa: 7, iop: 8, cra: 9, sadida: 10, sacrieur: 11, pandawa: 12, roublard: 13, zobal: 14, steamer: 15, eliotrope: 16, huppermage: 17, ouginak: 18, forgelance: 20, bellaphone: 21 };
 export const breedOf = (cls: string) => BREEDS[cls] ?? (Number(cls) || 0);
 /** Classes played line by line. */
-export const SCRIPTED = new Set([3, 4, 5, 6, 7, 9, 10, 12, 13, 14, 15, 16, 17, 18]);
+export const SCRIPTED = new Set([3, 4, 5, 6, 7, 9, 10, 12, 13, 14, 15, 16, 17, 18, 21]);
 
 export const EL: Record<number, "w" | "e" | "a" | "f" | "n" | "b" | "z"> = { 96: "w", 97: "e", 98: "a", 99: "f", 100: "n", 2822: "b", 2832: "z", 91: "w", 92: "e", 93: "a", 94: "f", 95: "n", 2828: "b" };
 export const STEALS = new Set([91, 92, 93, 94, 95, 2828]);
@@ -216,7 +230,7 @@ export const ON_CELL = new Set([4, 51, 181, 180, 1008, 1011, 400, 401, 402, 1091
 export const LAUNCHES = new Set([792, 793, 1160, 1017, 1018, 1019, 2017, 2160, 2792, 2793, 2794, 2795, 2960]);
 /** Everything the fight can play. The rest is told on the screen as left out. */
 const KNOWN = new Set([...[EL, HEALS, FLESH, STATS, THEFT, TAKEN].flatMap((t) => Object.keys(t).map(Number)), ...SOFT, ...ON_CELL, ...LAUNCHES, ...TUNES,
-  5, 6, 8, 50, 51, 141, 150, 202, 405, 406, 1406, 765, 786, 90, 950, 951, 952, 1016, 1020, 1031, 1033, 1036, 1040, 1041, 1042, 1045, 1048, 1061, 1075, 1078, 1099, 1100, 1103, 1104, 1105, 1106, 1109, 1159, 1223, 2796, 2973, 781, 782, 1026, 1101, 2023, 2027, 1009, 1027, 1097, 1181, 1182, 1183]);
+  5, 6, 8, 50, 51, 141, 150, 202, 405, 406, 1406, 765, 786, 90, 950, 951, 952, 1016, 1020, 1031, 1033, 1036, 1040, 1041, 1042, 1045, 1048, 1061, 1075, 1078, 1099, 1100, 1103, 1104, 1105, 1106, 1109, 1159, 1223, 2796, 2973, 781, 782, 1026, 1101, 2023, 2027, 1009, 1027, 1097, 1181, 1182, 1183, AURA, HUSH, 434, COUNTER, 4071, 4072, 4073, 2184, FLOOR, 2853]);
 
 const wholes = new Map<number, boolean>();
 /** Is every line of this spell played, and of those it launches? */
