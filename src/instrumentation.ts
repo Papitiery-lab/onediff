@@ -1,5 +1,3 @@
-import { releaseAbortedVisits } from "./core/site/release-aborted";
-
 /**
  * Writes the server's memory use to the log every minute ("[mem] ..."), so a slow site can be explained afterwards:
  * `sudo docker compose logs --tail 200 app | grep "\[mem\]"`. Dec 2026: the site stalled with the container at 2 GB of 2.4 GB.
@@ -7,7 +5,6 @@ import { releaseAbortedVisits } from "./core/site/release-aborted";
  */
 export function register() {
   if (process.env.NEXT_RUNTIME !== "nodejs") return;
-  releaseAbortedVisits();
   watchHeap();
   const mb = (n: number) => Math.round(n / 1048576);
   const timer = setInterval(() => {

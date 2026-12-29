@@ -98,45 +98,30 @@ export function listBuildsWide(civ?: CivCode): Promise<BuildOrder[]> {
   // Kept in this process for 15 minutes, one load at a time per civilization, NOT in the "use cache" store: the catalogue is
   // several MB, every filter URL of /aoe4/builds asks for it, and a crawler opening 5 000 of them in 30 minutes (22/12) made the
   // small cache drop it and refetch it, three aoe4guides calls and a big JSON parse each time.
-  //
-  // Only the finished list is kept, never the promise or a timer: Node ties both to the visit that created them, so each one held
-  // that whole visit (page, answer, buffers) in memory. On 29/12 aoe4guides answered 429: every visit left a 15-minute timer behind.
-  // performance.now() and not Date.now(): Next refuses a clock read while it prerenders pages.
   const key = civ ?? "all";
   const hit = WIDE.get(key);
-  if (hit && performance.now() < hit.until) return Promise.resolve(hit.list);
-  const running = WIDE_LOADING.get(key);
-  if (running) return running;
-  const promise = loadWide(civ)
-    .then(({ list, refused }) => {
-      // Only the builds written on 1DIFF: aoe4guides did not answer. Show the last good list if there is one.
-      const answered = list.some((b) => !b.local);
-      const kept = answered ? list : (hit?.list ?? list);
-      // Refused (429, 500…): leave aoe4guides alone for two minutes instead of asking again at every visit. Any other failure
-      // (Next cutting a prerender short, network) says nothing about aoe4guides: ask again at the next visit.
-      if (answered || refused) WIDE.set(key, { list: kept, until: performance.now() + (answered ? WIDE_TTL_MS : WIDE_RETRY_MS) });
-      return kept;
-    })
-    .finally(() => WIDE_LOADING.delete(key));
-  WIDE_LOADING.set(key, promise);
+  if (hit) return hit.promise;
+  const promise = loadWide(civ);
+  WIDE.set(key, { promise });
+  // Expiry by timer, not by comparing Date.now(): Next refuses a clock read while it prerenders pages (the build failed on it).
+  setTimeout(() => WIDE.get(key)?.promise === promise && WIDE.delete(key), WIDE_TTL_MS).unref();
+  // A failed load is not kept; the stale list is not served either (the caller already catches the error).
+  promise.then(
+    // Only the builds written on 1DIFF: aoe4guides did not answer, so ask again at the next visit.
+    (list) => list.some((b) => !b.local) || WIDE.get(key)?.promise !== promise || WIDE.delete(key),
+    () => WIDE.get(key)?.promise === promise && WIDE.delete(key),
+  );
   return promise;
 }
 
 const WIDE_TTL_MS = 15 * 60 * 1000;
-const WIDE_RETRY_MS = 2 * 60 * 1000;
-const WIDE = new Map<string, { list: BuildOrder[]; until: number }>();
-const WIDE_LOADING = new Map<string, Promise<BuildOrder[]>>();
+const WIDE = new Map<string, { promise: Promise<BuildOrder[]> }>();
 
-async function loadWide(civ?: CivCode): Promise<{ list: BuildOrder[]; refused: boolean }> {
-  let refused = false;
-  const failed = (e: unknown): BuildOrder[] => {
-    refused ||= e instanceof Aoe4GuidesError;
-    return [];
-  };
-  const lists = await Promise.all(ORDER_BY.map((o) => fetchList(civ, o).catch(failed)));
+async function loadWide(civ?: CivCode): Promise<BuildOrder[]> {
+  const lists = await Promise.all(ORDER_BY.map((o) => fetchList(civ, o).catch(() => [] as BuildOrder[])));
   const byId = new Map<string, BuildOrder>();
   for (const b of lists.flat()) if (!byId.has(b.id)) byId.set(b.id, b);
   // The builds written on 1DIFF come first (byPriorityThenScore): Martin added them on purpose.
   for (const b of LOCAL_BUILDS) if (!civ || b.civ === civ) byId.set(b.id, b);
-  return { list: [...byId.values()].sort(byPriorityThenScore), refused };
+  return [...byId.values()].sort(byPriorityThenScore);
 }
