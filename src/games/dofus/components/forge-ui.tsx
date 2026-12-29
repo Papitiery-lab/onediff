@@ -1,10 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import dynamic from "next/dynamic";
 import { createPortal } from "react-dom";
 import { useLocale, useTranslations } from "next-intl";
-import { ArrowLeftRight, Check, ChevronDown, ChevronLeft, ChevronRight, Hammer, Mars, Pencil, RefreshCw, Save, Search, Shirt, Sparkles, SquareUser, Swords, Venus } from "lucide-react";
+import { ArrowLeftRight, Check, ChevronDown, ChevronLeft, ChevronRight, Hammer, Mars, Pencil, RefreshCw, Save, Search, Shirt, SquareUser, Venus } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { CopyButton } from "@/components/common/copy-button";
 import { toast } from "@/components/common/toaster";
@@ -24,18 +23,17 @@ import { DRACO_COLOR, ForgeOptions } from "./forge-options";
 import { GearList } from "./gear-list";
 import { ItemPicker } from "./item-picker";
 import { ModePicker } from "./mode-ui";
-import { newId, sendTrial, TRIAL, useBuilds } from "./my-data";
+import { newId, useBuilds } from "./my-data";
 import { PieceSheet } from "./piece-sheet";
 import { StatIcon } from "./stat-icon";
 import { ClassChip, ClassPicker, SegmentedButtons } from "./ui";
 import { useCatalog } from "./use-catalog";
 
 /** The spells and their damage weigh: they come when the player asks for them. */
-const SpellPicker = dynamic(() => import("./spell-picker").then((m) => m.SpellPicker), { ssr: false, loading: () => <div className="h-96 animate-pulse rounded-xl bg-muted" /> });
 
 type Lang = "fr" | "en";
 /** The three parts of a build, as in the game. */
-type Part = "gear" | "stats" | "spells";
+type Part = "gear" | "stats";
 /** On a phone, one step at a time: the character, the way to play, then the build. A computer shows them side by side. */
 type View = "who" | "how" | "result";
 const KEY = "1diff:dofus:forge";
@@ -104,10 +102,7 @@ export function ForgeUi() {
     const item = cat.itemById.get(Number(p.get("add")));
     const cls = p.get("classe") ?? "";
     const known = cat.classBySlug.has(cls);
-    const toSpells = p.get("voir") === "sorts";
     if (loaded.current && !opened && !item && !known) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      if (toSpells) { setPart("spells"); setView("result"); if (!waiting) window.history.replaceState(null, "", window.location.pathname); }
       return;
     }
     const first = start && !opened && !item && !known ? start : null;
@@ -119,7 +114,6 @@ export function ForgeUi() {
       if (item) d = place(d, item) ?? d;
       return withClass(d, d.build.cls);
     });
-    if (toSpells) { setPart("spells"); setView("result"); }
     loaded.current = true;
     setReady(true);
     if (opened) setResults([]);
@@ -238,8 +232,6 @@ export function ForgeUi() {
     toast(t("savedInBuildsToast"));
     return next;
   };
-  /** To the Poutch as it is, without saving it: only the Save button adds a build to the list. */
-  const tryIt = () => router.push(`/dofus/poutch?b=${sendTrial({ ...build, name: build.name.trim() || autoName }) ? TRIAL : save().id}`);
   const pickClass = (v: string) => {
     setClassOpen(false);
     go("who");
@@ -305,7 +297,6 @@ export function ForgeUi() {
   const more = (
     <>
       <button type="button" onClick={() => router.push(`/dofus/comparer?a=${save().id}`)} disabled={!worn} className={second}><ArrowLeftRight className="size-4" aria-hidden />{t("cmpDo")}</button>
-      <button type="button" onClick={() => router.push(`/dofus/atelier?b=${save().id}`)} disabled={!worn} className={second}><Hammer className="size-4" aria-hidden />{t("craftDo")}</button>
       <CopyButton text={shareUrl()} label={t("share")} done={t("shareDone")} className="col-span-2 h-11 justify-center px-3 text-sm" />
     </>
   );
@@ -335,7 +326,6 @@ export function ForgeUi() {
         {nameField}
         <div className="grid grid-cols-2 gap-2">
           <button type="button" onClick={save} disabled={!worn} className={second}><Save className="size-4 shrink-0" aria-hidden />{t("save")}</button>
-          <button type="button" onClick={tryIt} disabled={!worn} className={second}><Swords className="size-4 shrink-0" aria-hidden /><span className="truncate">{t("poutchTest")}</span></button>
           {more}
         </div>
         {worn === 0 && <p className="hidden rounded-xl border border-dashed border-border p-4 text-sm text-muted-foreground xl:block">{t("forgeEmpty")}</p>}
@@ -477,7 +467,7 @@ export function ForgeUi() {
       </div>
 
       <div className={cn("min-w-0 space-y-3 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:block xl:col-start-2", part !== "gear" && "xl:col-span-2", view !== "result" && "hidden")}>
-        <SegmentedButtons label={t("forgeParts")} value={part} onChange={setPart} items={[{ id: "gear", label: t("forgePart_gear"), icon: <Shirt className="size-4" aria-hidden /> }, { id: "stats", label: t("forgePart_stats"), icon: <SquareUser className="size-4" aria-hidden /> }, { id: "spells", label: t("forgePart_spells"), icon: <Sparkles className="size-4" aria-hidden /> }]} className="[--band-accent:var(--info)]" />
+        <SegmentedButtons label={t("forgeParts")} value={part} onChange={setPart} items={[{ id: "gear", label: t("forgePart_gear"), icon: <Shirt className="size-4" aria-hidden /> }, { id: "stats", label: t("forgePart_stats"), icon: <SquareUser className="size-4" aria-hidden /> }]} className="[--band-accent:var(--info)]" />
         {part === "gear" && (
           <>
         <div className="hidden lg:block">{adder}</div>
@@ -496,7 +486,6 @@ export function ForgeUi() {
         <div className={cn(bar, "lg:hidden")}>
           <div className="flex gap-2">
             {worn > 0 && <button type="button" onClick={save} className={mini}><Save className="size-4 shrink-0" aria-hidden />{t("save")}</button>}
-            {worn > 0 && <button type="button" onClick={tryIt} aria-label={t("poutchTest")} className={mini}><Swords className="size-4 shrink-0" aria-hidden />{t("forgeTry")}</button>}
             <div className={cn("min-w-0 flex-1", worn > 0 && "[&_button]:text-sm [&_svg]:hidden")}>{main}</div>
           </div>
         </div>
@@ -532,18 +521,6 @@ export function ForgeUi() {
           </>
         )}
         {part === "stats" && <div className="space-y-3">{sheet}{foot}</div>}
-        {part === "spells" && (cls ? (
-          <>
-            <SpellPicker build={build} name={build.name.trim() || autoName} cat={cat} onChange={(spells) => patchBuild({ spells })} />
-            <div className={cn(bar, "lg:bottom-0 lg:mx-0 lg:px-0")}>
-              <div className="grid grid-cols-2 gap-2">
-                <button type="button" onClick={save} disabled={!worn} className={second}><Save className="size-4 shrink-0" aria-hidden />{t("save")}</button>
-                <button type="button" onClick={tryIt} disabled={!worn} className={second}><Swords className="size-4 shrink-0" aria-hidden /><span className="truncate">{t("poutchTest")}</span></button>
-              </div>
-              {!worn && <p className="pt-1 text-center text-sm text-muted-foreground">{t("spellsNoGear")}</p>}
-            </div>
-          </>
-        ) : <p className="rounded-xl border border-dashed border-border p-4 text-sm text-muted-foreground">{t("forgeNeedClass")}</p>)}
       </div>
 
       {part === "gear" && <div className="hidden min-w-0 space-y-3 lg:col-start-2 lg:row-start-2 lg:block xl:col-start-3 xl:row-start-1">{sheet}{foot}</div>}

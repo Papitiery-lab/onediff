@@ -5,7 +5,7 @@ import { cleanMode, type PlayMode } from "./modes";
 
 /**
  * Dofus PvP: the build model. Pure functions only (no React, no fetch), so the page, the share link and the tests use the same code.
- * Data comes from src/games/dofus/data (a snapshot of dofusdude and DofusDB, see scripts/dofus-snapshot.mjs).
+ * Data comes from src/games/dofus/data (see scripts/dofus-snapshot.mjs and scripts/dofus-raw.mjs).
  */
 export type Slot = "amulet" | "ring" | "belt" | "boots" | "hat" | "cloak" | "shield" | "weapon" | "pet" | "mount" | "dofus" | "trophy" | "prysma";
 /** One effect line of an item: [effect id, min, max]. */
