@@ -392,6 +392,12 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
     const text = noteText(n);
     return n.state === "lanceBack" || n.state === "lanceLaid" || born.includes(n.id) ? text : `${n.id === DUMMY ? t("poutchOnDummy") : a ? nameOfAlly(a) : t("poutchYou")}${t("koliColon")}${text}`;
   }))];
+  /** One line of the journal for each spell or item that did something, newest first. */
+  const toldLines = (notes: Note[], left: Left, from: number, at: number): Line[] => {
+    const givers = [...new Set(notes.map((n) => n.spell))];
+    return givers.flatMap((id) => { const said = toldOf(notes.filter((n) => n.spell === id), left); return said.length ? [{ id, text: said.join(", ") }] : []; })
+      .map(({ id, text }, i): Line => ({ kind: "told", n: from + i + 1, turn: at, name: nameOf(id), img: giverOf(id)?.img ?? "", text })).reverse();
+  };
   /** Puts everybody where the rules of the fight leave them. The Lance that comes back is no loss: it is told apart. */
   const become = (left: Left, lines: Line[]) => {
     const lost = allies.flatMap((a) => {
@@ -465,10 +471,8 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
 
   /** Puts everybody where a walk leaves them, and tells what it set off. */
   const settled = (after: Left, struck: Struck[], notes: Note[], lines: Line[]) => {
-    const said = toldOf(notes, after);
-    const from = notes.find((x) => !(x.id === DUMMY && x.kind === "hurt"));
     const all: Line[] = [...effects(struck, lines.length, turn, false), ...lines];
-    become(after, said.length ? [{ kind: "told", n: all.length + 1, turn, name: from ? nameOf(from.spell) : "", img: from ? (giverOf(from.spell)?.img ?? "") : "", text: said.join(", ") }, ...all] : all);
+    become(after, [...toldLines(notes, after, all.length, turn), ...all]);
     const sum = add(struck.map((x) => ({ range: flat(x.n), push: 0 })));
     if (sum.max) show({ from: after.dummy, to: after.dummy, color: "#dc2626", hit: true, melee: true, el: null, kind: "hit", text: `≈ −${sum.avg}` });
   };
@@ -584,10 +588,8 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
       const { after, struck, notes, sooner } = roundOn(training);
       const before = effects(struck.filter((x) => !x.next), log.length, turn, false);
       const then = effects(struck.filter((x) => x.next), log.length + before.length, turn + 1, false);
-      const said = toldOf(notes, after);
       const lines = [...then, ...before, ...aged(log, sooner)];
-      const from = notes.find((x) => !(x.id === DUMMY && x.kind === "hurt"));
-      become(after, said.length ? [{ kind: "told", n: lines.length + 1, turn: turn + 1, name: from ? nameOf(from.spell) : "", img: from ? (giverOf(from.spell)?.img ?? "") : "", text: said.join(", ") }, ...lines] : lines);
+      become(after, [...toldLines(notes, after, lines.length, turn + 1), ...lines]);
       const all = add(struck.map((x) => ({ range: flat(x.n), push: 0 })));
       if (all.max) show({ from: dummy, to: dummy, color: "#dc2626", hit: true, melee: true, el: null, kind: "hit", text: `≈ −${all.avg}` });
       if (who) act(0);
