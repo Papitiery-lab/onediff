@@ -53,6 +53,11 @@ export type SimSpell = {
   /** Heals, shields, AP and MP taken, characteristics up or down, poisons: played in a duel. */
   extras: Extra[];
   glyphs: Glyph[];
+  /** Only on a free cell, or only on somebody. Beside the other rules, which often say so already. */
+  freeCell: boolean;
+  takenCell: boolean;
+  /** How it deals with the Lance of the Forgelance. */
+  lance: SpellDamage["lance"];
   perHead: SpellDamage["perHead"];
   onSummons: SpellDamage["onSummons"];
   /** One of the elemental glyphs: a single one of them a turn. */
@@ -72,7 +77,8 @@ const build = (s: Raw, common: boolean): SimSpell => {
   const d = damageOf(s.i);
   const top = d?.ranks.at(-1);
   const readable = d?.status === "ok" || d?.status === "partial" || d?.status === "random";
-  const hits = readable ? (top?.hits ?? []) : [];
+  // The damage of Parade waits for an attacker.
+  const hits = readable && !d?.lance?.riposte ? (top?.hits ?? []) : [];
   // A bonus for an ally in the aimed cell alone cannot reach the caster when the spell is not cast on oneself.
   const reachesMe = (b: Buff) => b.on !== "ally" || s.r[0] === 0 || b.zone?.shape !== 80;
   const buffs = (top?.buffs ?? []).filter(reachesMe);
@@ -94,7 +100,7 @@ const build = (s: Raw, common: boolean): SimSpell => {
     cooldown: s.cd,
     firstTurn: d?.firstTurn ?? 0,
     hits,
-    crit: readable ? (top?.crit ?? []) : [],
+    crit: hits.length ? (top?.crit ?? []) : [],
     buffs,
     maxStack: d?.maxStack ?? null,
     once: /prochaine attaque/i.test(s.d[0]),
@@ -111,6 +117,9 @@ const build = (s: Raw, common: boolean): SimSpell => {
     gifts,
     extras: d?.extras ?? [],
     glyphs: d?.glyphs ?? [],
+    freeCell: !!d?.freeCell,
+    takenCell: !!d?.takenCell,
+    lance: d?.lance ?? null,
     perHead: d?.perHead ?? null,
     onSummons: d?.onSummons ?? null,
     elemental: /d'autres glyphes élémentaires dans le même tour/.test(s.d[0]),
@@ -129,7 +138,7 @@ export const headsIn = (s: Pick<SimSpell, "perHead">, from: Cell, aim: Cell, foe
   const h = s.perHead;
   if (!h) return 0;
   const cells = h.all ? [...foes, ...own] : foes;
-  return h.n * cells.filter((c, i) => i === cells.findIndex((o) => same(o, c)) && inZone(h.zone.shape, h.zone.p1, h.zone.p2, from, aim, c)).length;
+  return h.n * Math.min(h.most ?? Infinity, cells.filter((c, i) => i === cells.findIndex((o) => same(o, c)) && inZone(h.zone.shape, h.zone.p1, h.zone.p2, from, aim, c)).length);
 };
 
 /** The spells a class can use in the Poutch: its own (variants included), then the spells every class can get. */
@@ -161,7 +170,7 @@ export function weaponOf(it: Item | undefined, forged?: Forged): SimSpell | null
     range: { min: r[0], max: r[1], line: !!l, sight: true, diagonal: !!d }, rangeBoost: false,
     critChance: c, perTurn: m > 0 ? m : null, perTarget: null, cooldown: 0, firstTurn: 0,
     hits, crit: c > 0 ? hits.map((h) => ({ ...h, min: h.min + cb, max: h.max + cb })) : [],
-    buffs: [], maxStack: null, once: false, unsureBuffs: false, moves: [], otherMoves: false, hiddenDamage: false, trap: null, summon: null, gifts: [], extras: [], glyphs: [], perHead: null, onSummons: null, elemental: false, dies: false, clears: false, needs: null, barred: [], firm: [], common: false,
+    buffs: [], maxStack: null, once: false, unsureBuffs: false, moves: [], otherMoves: false, hiddenDamage: false, trap: null, summon: null, gifts: [], extras: [], glyphs: [], freeCell: false, takenCell: false, lance: null, perHead: null, onSummons: null, elemental: false, dies: false, clears: false, needs: null, barred: [], firm: [], common: false,
     status: hits.length ? "simulated" : "no",
     weapon: { others: it.f.filter((e) => WEAPON_OTHER.has(e[0])) },
   };
@@ -187,7 +196,7 @@ export const familiesOf = (s: SimSpell): Family[] => [...(s.hits.length ? ["hit"
 export function duelFamiliesOf(s: SimSpell): Family[] {
   const kinds = s.extras.map((e) => e.kind.split(".")[0]);
   const own = new Set<Family>(familiesOf(s));
-  if (kinds.some((k) => /^(h|hp|hd|hg|sl|sm|regen)$/.test(k))) own.add("guard");
+  if (kinds.some((k) => /^(h|hp|hd|hg|sl|sm|regen|armor)$/.test(k))) own.add("guard");
   if (s.glyphs.length) own.add("trap");
   if (kinds.some((k) => k === "d" || /^(ap|mp)[!+]?$/.test(k))) own.add("hit");
   if (!own.size && kinds.length) own.add("bonus");
@@ -205,8 +214,10 @@ const PLAYED: [RegExp, RegExp][] = [
 ];
 const kindsOf = (s: Pick<SimSpell, "extras" | "glyphs" | "trap">) => [...s.extras, ...s.glyphs.flatMap((g) => g.extras)].map((e) => e.kind).concat(s.trap?.effects.flatMap((e) => (e.do === "state" ? [e.state] : [])) ?? []);
 /** Does the fight leave out a part of what this spell does? */
-export const partly = (s: SimSpell) => s.hiddenDamage || s.status === "partial" || s.unsureBuffs || s.otherMoves || !!s.weapon?.others.length || UNKNOWN.test(s.text[0])
-  || PLAYED.some(([told, kind]) => told.test(s.text[0]) && !kindsOf(s).some((k) => kind.test(k)));
+export const partly = (s: SimSpell) => !s.lance && !WHOLE.has(s.id) && (s.hiddenDamage || s.status === "partial" || s.unsureBuffs || s.otherMoves || !!s.weapon?.others.length || UNKNOWN.test(s.text[0])
+  || PLAYED.some(([told, kind]) => told.test(s.text[0]) && !kindsOf(s).some((k) => kind.test(k))));
+/** Read one by one: their text says "if", and all of it is played. Étreinte de Valkyr. */
+const WHOLE = new Set([23838]);
 
 /** What a player already did with a spell, to apply its cast limits. */
 export type Cast = { spell: number; turn: number; onTarget: boolean };

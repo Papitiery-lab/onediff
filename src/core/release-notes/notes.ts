@@ -20,6 +20,22 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 export const NOTES: ReleaseNote[] = [
   {
     date: "2026-12-29",
+    title: b("Dofus : le Forgelance au complet", "Dofus: the full Forgelance"),
+    summary: b("Les 44 sorts du Forgelance se jouent au Poutch et au Kolizéum, et tu vois toujours où est ta Lance.", "All 44 Forgelance spells can be played on the dummy and in the Kolossium, and you always see where your Lance is."),
+    groups: [
+      {
+        title: b("Dofus", "Dofus"),
+        items: [
+          b("La Lance se dresse sur la carte. Au-dessus des sorts, une barre dit si tu l'as en main ou si elle est au sol, et explique comment elle marche.", "The Lance stands on the board. Above the spells, a bar says whether you hold it or it is on the ground, and explains how it works."),
+          b("Un repère sur chaque sort dit s'il pose la Lance, s'il part d'elle ou s'il la rappelle.", "A mark on each spell says whether it lays the Lance, goes off from it or calls it back."),
+          b("Au Poutch, les boucliers, soins, poisons, glyphes et états de toutes les classes se jouent aussi.", "On the dummy, the shields, heals, poisons, glyphs and states of every class can be played too."),
+          b("« Mon meilleur tour » sait jouer avec la Lance.", "\"My best turn\" knows how to play with the Lance."),
+        ],
+      },
+    ],
+  },
+  {
+    date: "2026-12-29",
     title: b("Dofus : l'ordinateur joue toujours son tour", "Dofus: the computer always plays its turn"),
     summary: b("Un combat d'entraînement ne peut plus rester bloqué sur « Ton adversaire réfléchit ».", "A training fight can no longer stay stuck on \"Your opponent is thinking\"."),
     groups: [

@@ -30,7 +30,7 @@ export const READ = {
   "Accumulation": [293], "Pugilat": [293], "Fureur": [293], "Épée du Destin": [293], "Colère de Iop": [293], "Agitation": [128],
   "Flèche Glacée": [293], "Flèche d'Immobilisation": [293], "Flèche Punitive": [293], "Flèche d'Expiation": [293], "Flèche Assaillante": [138],
   "Tirs Puissants": [138, 414, 115], "Sentinelle": [2804, 117], "Tirs Éloignés": [281], "Pas Chassé": [128], "Acuité Absolue": [115],
-  "Karcham": [281], "Chamrak": [281], "Mutilation": [138], "Fluctuation": [128], "Berserk": [2812], "Longue-vue": [117], "Lance à Incendie": [293],
+  "Karcham": [281], "Chamrak": [281], "Mutilation": [138], "Fluctuation": [128], "Berserk": [2812], "Longue-vue": [117], "Lance à Incendie": [293], "Chevalerie": [128], "Prélude au Fer": [138],
   "Masque de l'Intrépide": [111], "Masque de l'Infatigable": [111], "Masque du Pleutre": [128], "Masque du Couard": [2804, 117], "Masque du Psychopathe": [2800], "Masque de l'Hystérique": [414],
   "Cortège Sauvage": [182], "Encouragement Stimulant": [111], "Encouragement Vivifiant": [128], "Encouragement Galvanisant": [138], "Coalition": [111], "Orgueil": [138], "Cabale": [138, 128], "Aboiement": [128], "Rogne": [138, 414],
   // Landing only with a summon, a mockery, or a random value: nothing we can state.
@@ -70,7 +70,7 @@ export const FRESH = new Set([
  */
 export const ONE_LINE = {
   "Attaque Mortelle": 0, "Flèche Perforante": 0, "Flèche d'Abolition": 0, "Flèche Détonante": 0, "Flèche Fulminante": 0, "Vacarme": 0, "Cryothérapie": 0, "Pendule": 0, "Offense": 0,
-  "Moulin Rouge": 0, "Noa": 0, "Khamsin": 0, "Funérailles": 0, "Poing du Dragon": 1,
+  "Khamsin": 0, "Funérailles": 0, "Poing du Dragon": 1,
 };
 
 const id = (e) => e.actionId ?? e.effectId;
@@ -266,10 +266,11 @@ function inAura(effects) {
  * @param effects raw effect lines of one rank
  * @param start take also the lines whose condition holds when the fight starts (creatures: "not evolved yet", "no element yet")
  * @param bellaura a spell of the Bellaphone
+ * @param split its lines have different zones that never overlap: each fighter takes one of them at most
  * @param hits (spellId) => does that sub-spell deal damage?
  * @returns {{ hits: any[][], random: any[][], other: boolean, buffs: any[][], drawn: boolean }} `other`: some damage exists that `hits` does not contain; `drawn`: a bonus comes with each random hit
  */
-export function decode(effects, subDamage = () => false, start = false, bellaura = false) {
+export function decode(effects, subDamage = () => false, start = false, bellaura = false, split = false) {
   const sure = [];
   // Some creatures strike players and summons differently (L, J): the Poutch counts as a player.
   const onFoe = (e) => onEnemy(e) || has(e, start ? /^L$/ : /^[HLM]$/);
@@ -299,7 +300,7 @@ export function decode(effects, subDamage = () => false, start = false, bellaura
   }
   // Lines with different zones may never add up on one target (full damage in the centre, less around): not summed.
   const zones = new Set(sure.map(zoneKey));
-  if (zones.size > 1) return { hits: [], random: [], other: true, buffs, drawn: false };
+  if (zones.size > 1 && !split) return { hits: [], random: [], other: true, buffs, drawn: false };
   // Random lines are alternatives: kept only when they are the whole spell and all chances add up to 100 %.
   // A bonus of the same group is drawn with its hit: its chance counts, its value cannot be told in advance.
   const paired = (effects ?? []).filter((e) => e.random > 0 && e.group && BUFF[id(e)] && random.some((r) => r.group === e.group));
@@ -359,12 +360,14 @@ export function sureBuffs(buffs, text, name = "") {
   return DEPENDS.test(text) || !buffs.every((b) => STAT_WORDS[b[0]].test(text)) ? null : buffs;
 }
 /**
- * Base damage a spell gains for each fighter standing in its zone, before it lands: [bonus, zone shape, p1, p2, 1 = everybody, 0 = enemies only] or null.
+ * Base damage a spell gains for each fighter standing in its zone, before it lands: [bonus, zone shape, p1, p2, 1 = everybody, 0 = enemies only] or null. A last number = at most this many of them.
  * Read one by one: the data writes it as a sub-spell cast by each of them.
  */
-const CROWD = { "Tumulte": 0, "Flèche Massacrante": 1 };
+const CROWD = { "Tumulte": 0, "Flèche Massacrante": 1, "Muspel": 0 };
 export function perHead(effects, name = "") {
   const e = CROWD[name] === undefined ? null : (effects ?? []).find((x) => BUFF[id(x)] === "base");
+  // Written on the caster: the zone that counts is the one it strikes, and it adds up four times at most.
+  if (e && name === "Muspel") return [e.value, ...zoneOf(effects.find((x) => DMG[id(x)])), 0, 4];
   return e ? [e.value, ...zoneOf(e), CROWD[name]] : null;
 }
 /** The spell also gives something under a condition: said, not counted. */
@@ -384,10 +387,10 @@ const SHIFT = {
   116: ["range", -1], 171: ["crit", -1], 186: ["power", -1], 145: ["dmg", -1], 152: ["cha", -1], 154: ["agi", -1], 155: ["int", -1], 157: ["str", -1],
   160: ["apDodge", 1], 161: ["mpDodge", 1], 162: ["apDodge", -1], 163: ["mpDodge", -1], 410: ["apLoss", 1], 412: ["mpLoss", 1], 411: ["apLoss", -1], 413: ["mpLoss", -1],
   416: ["pushRes", 1], 417: ["pushRes", -1], 420: ["critRes", 1], 421: ["critRes", -1], 419: ["critDmg", -1], 178: ["heal", 1], 776: ["erosion", 1],
-  752: ["flee", 1], 753: ["lock", 1], 754: ["flee", -1], 755: ["lock", -1], 1076: ["res", 1], 2803: ["meleeRes", 1], 2807: ["rangedRes", 1],
+  752: ["flee", 1], 753: ["lock", 1], 754: ["flee", -1], 755: ["lock", -1], 1076: ["res", 1], 2803: ["meleeRes", 1], 2807: ["rangedRes", 1], 1172: ["finalDmg", -1],
 };
 /** Bonuses an aura gives, which the spells give through BUFF. */
-const AURA_SHIFT = { ...SHIFT, 117: ["range", 1], 1171: ["finalDmg", 1], 1172: ["finalDmg", -1] };
+const AURA_SHIFT = { ...SHIFT, 117: ["range", 1], 1171: ["finalDmg", 1] };
 /** A characteristic stolen. */
 const STEAL = { 266: "cha", 268: "agi", 269: "int", 271: "str", 320: "range" };
 /** States that matter on the board, by their id: what the game itself says they prevent (DofusDB /spell-states). Two of them only forbid the weapon. */
@@ -398,6 +401,7 @@ const HIDE = 150;
 const REVEAL = 202;
 const SHORTEN = 1075;
 const HEALED = 1159;
+const FROM = { DM: "meleeRes", DR: "rangedRes" };
 const VIT = 1078;
 /** The states that forbid a spell to its caster ("HS!7" = not under Gravity), among those we play. */
 export const barredBy = (criterion) => [...new Set([...(criterion ?? "").matchAll(/HS!(\d+)/g)].map((m) => STATES[m[1]]).filter(Boolean))];
@@ -420,10 +424,10 @@ const whom = (e) => tokens(e).reduce((n, t) => (n < 0 ? n : WHOM[t] ? n | WHOM[t
 export const NO_EXTRA = {
   // A card in hand sets the value of these three.
   "Blakjak": ["healTaken"], "Jass": ["pushRes"], "Belote": ["critDmg"],
-  "Défiance": ["lock"], "Barrière": "all", "Pacte Bestial": "all", "Ruée vers l'Or": "all", "Avarice": ["power"], "Pelle de Fortune": "all", "Ralentissement": ["ap+"], "Baraka": ["crit"],
+  "Défiance": ["lock"], /* Only for the bombs. */ "Rémission": ["armor"], "Barrière": "all", "Pacte Bestial": "all", "Ruée vers l'Or": "all", "Avarice": ["power"], "Pelle de Fortune": "all", "Ralentissement": ["ap+"], "Baraka": ["crit"],
   "Château de Cartes": "all", "Cryothérapie": ["h.w"], "Mot Alchimique": "all", "Vacarme": "all", "Mot Fleuri": "all", "Mot de Solidarité": "all", "Vertu": ["power"],
   "Chardons Ardents": "all", "Balise de Survie": "all", "Altruisme Végétal": "all", "Don Naturel": "all", "Sacrifice Vaudou": "all", "Rituel de Jashin": "all", "Ivresse": "all", "Tribut": "all", "Entraide": "all", "Coalition": "all",
-  "Surcharge Runique": "all", "Poinçon": "all", "Holmgang": "all", "Cawotte Savouweuse": "all", "Cawotte Chawnue": "all", "Absorption Explosive": "all", "Renaissance": "all", "Gobgobage": "all",
+  "Surcharge Runique": "all", "Cawotte Savouweuse": "all", "Cawotte Chawnue": "all", "Absorption Explosive": "all", "Renaissance": "all", "Gobgobage": "all",
 };
 /** Among them, those whose states are sure all the same. */
 const STATES_ALONE = new Set(["Barrière"]);
@@ -434,7 +438,7 @@ const ALONE = { "Sentence": "d.f", "Feu de Brousse": "d.f" };
 /** Damage that comes by itself some turns later. Counted on the target alone. */
 const LATE = new Set(["Épée du Jugement", "Sablier de Xélor"]);
 /** "For each enemy in the zone". */
-const EACH = new Set(["Fendoir", "Mantiscroc", "Dard Moklès", "Bain de Sang", "Scaratonnerre"]);
+const EACH = new Set(["Terre du Milieu", "Ydra", "Fendoir", "Mantiscroc", "Dard Moklès", "Bain de Sang", "Scaratonnerre"]);
 /** Diffraction: its lines go by pairs, for 0 to 5, 6 to 11, then 12 cells and more from the caster. */
 const RINGS = [[5, 0], [11, 6], [63, 12]];
 function special(name, rows) {
@@ -442,8 +446,8 @@ function special(name, rows) {
   if (ALONE[name]) return rows.map((r) => (r[0] === ALONE[name] ? [...r.slice(0, 7), 80, 1, 0] : r));
   if (EACH.has(name)) return rows.map((r) => (r[6] === 1 ? [...r, 1] : r));
   if (name === "Diffraction") return rows.map((r, i) => [...r.slice(0, 7), 67, ...RINGS[Math.floor(i / 2)]]);
-  // Written on the enemies, who lose it to the caster.
-  if (name === "Vajra") return rows.map((r) => (r[1] > 0 ? [...r.slice(0, 6), 1, ...r.slice(7)] : r));
+  // Written on the enemies, who lose it to the caster, once for each of them.
+  if (name === "Vajra") return rows.map((r) => (r[1] > 0 ? [...r.slice(0, 6), 1, ...r.slice(7), 1] : r));
   return rows;
 }
 
@@ -470,6 +474,8 @@ export function extras(effects, name = "", aura = false) {
     const lasts = (n) => (n || e.duration) ?? 0;
     const add = (kind, min, top, turns, moment = 0, who = to) => { if (!not?.includes(kind) || not === "all") out.push([kind, min, top, turns, e.delay ?? 0, moment, who, ...zone, ...(only ? [0, only] : [])]); };
     // Weaker enemies are a bonus of the spell already (see bonus()).
+    // "Damage taken x25% from beside" (DM), or from afar (DR): the same as a resistance.
+    if (a === TAKEN && FROM[trigger] && e.diceNum < 100) { add(FROM[trigger], 100 - e.diceNum, 100 - e.diceNum, lasts(e.effectTriggerDuration)); continue; }
     if (a === TAKEN) { if ((e.diceNum < 100 || !(to & 48)) && /^D(BE)?$/.test(trigger)) add("taken", e.diceNum - 100, e.diceNum - 100, aura ? 0 : lasts(e.effectTriggerDuration)); continue; }
     // Written "x75%", and read each time the target is healed.
     if (a === HEALED) { if (trigger === "H") add("healTaken", e.diceNum - 100, e.diceNum - 100, aura ? 0 : lasts(e.effectTriggerDuration)); continue; }
@@ -516,3 +522,76 @@ export function glyphs(effects, ranks, name = "") {
     return hits.length || rest.length ? [[when, e.duration ?? 0, ...zoneOf(e), hits, rest]] : [];
   });
 }
+
+/**
+ * The Forgelance and its Lance (creature 7139): in hand (state 3360) or on the ground (3361), and as good as in hand when its owner stands right beside it (3589).
+ * How a spell deals with it: { use, back, ban, blind, first }.
+ * `use`: "hand" = only with the Lance in hand; "ground" = only with the Lance on the ground, aimed at it; "either" = as usual with the Lance in hand, else aimed at the Lance from anywhere;
+ * "fetch" (Épilogue) = lays it, or takes it back; "home" (Jormun) = on oneself, or on the Lance; "any" = no matter.
+ * `back`: the Lance comes back "always", or only when it is the one "aimed" at. `ban`: not while Éclipse is under way. `blind`: aimed at the Lance, no line of sight needed.
+ * `first`: the Lance is laid before anybody moves.
+ */
+export const LANCE = 7139;
+const CALL_BACK = 30712;
+const LAY_LANCE = 24627;
+export function lanceOf(name, effects, criterion) {
+  const c = criterion ?? "";
+  const list = effects ?? [];
+  const about = /HS=336[01]/.test(c) || list.some((e) => /\bF7139\b/.test(e.targetMask ?? "") || (SUMMON.has(id(e)) && e.diceNum === LANCE));
+  if (!about) return null;
+  const call = list.find((e) => id(e) !== 1160 && e.diceNum === CALL_BACK && LAUNCH.has(id(e)));
+  const lays = list.findIndex((e) => SUMMON.has(id(e)));
+  const moves = list.findIndex((e) => MOVE[id(e)]);
+  return {
+    use: name === "Jormun" ? "home" : name === "Épilogue" ? "fetch" : /HS=3361/.test(c) ? "ground" : /HS=3360/.test(c) ? "hand" : list.some((e) => LAUNCH.has(id(e)) && has(e, /^\*E3361$/) && has(e, /^\*e3589$/)) ? "either" : "any",
+    back: !call ? "" : call.zoneDescr?.shape === 97 ? "always" : "aimed",
+    ban: /HS!3735/.test(c), blind: name === "Noa" || name === "Épilogue", first: lays >= 0 && moves > lays,
+  };
+}
+/** The lines of such a spell, those of its tooltip: the same numbers are written again in the sub-spells, once for each place the Lance can be. */
+export function lanced(effects) {
+  const all = effects ?? [];
+  const told = all.some((e) => has(e, /^F50000$/) && DMG[id(e)]);
+  const lays = all.some((e) => e.diceNum === LAY_LANCE) && !all.some((e) => SUMMON.has(id(e)));
+  return [
+    ...all.filter((e) => !LAUNCH.has(id(e)) && !has(e, /^\*E3589$/) && !(told && DMG[id(e)] && !has(e, /^F50000$/)))
+      .map((e) => ({ ...e, targetMask: tokens(e).filter((t) => !/^(\*E3360|F50000)$/.test(t)).join(",") })),
+    // Fer Rouge: laid by a sub-spell alone.
+    ...(lays ? [{ effectId: 181, diceNum: LANCE, diceSide: 1, value: 1, targetMask: "a,A", triggers: "I", duration: 0, delay: 0, random: 0, zoneDescr: { shape: 80, param1: 1, param2: 0 } }] : []),
+  ];
+}
+/** What these spells do that the general rules do not know, read one by one; the numbers still come from the data. Movements: see `moves`, with "ram" and "beside" as moments. */
+const LANCE_MOVES = {
+  // Pushes the target it ends up beside, by as many cells as there were between them.
+  "Charge Héroïque": [["push", 5, 80, 1, 0, 1, "zone", 0, 0, "ram"]],
+  // Landed beside the target: goes to its other side, then steps back.
+  "Balestra": [["mirror", 0, 80, 1, 0, 1, "zone", 0, 1, "beside", 1], ["recoil", 2, 80, 1, 0, 1, "zone", 0, 1, "beside", 1]],
+  "Lance-cyclone": [["approach", 4, 80, 1, 0, 0, "always", 0, 1, ""], ["push", 3, 108, 1, 63, 1, "", 1, 0, "", 1]],
+};
+/** Kept as they are: the flat damage less, and the marks that wait for something to happen. */
+const LESS = 265;
+export function lanceExtras(name, effects, base) {
+  const e = (effects ?? []).find((x) => id(x) === LESS);
+  const zone = name === "Ydra" ? zoneOf(effects.find((x) => DMG[id(x)])) : e && zoneOf(e);
+  const rows = e ? [["armor", e.value, e.value, 1, 0, 0, name === "Ydra" ? 1 : 14, ...zone, ...(name === "Ydra" ? [1] : [])]] : [];
+  if (name === "Étreinte de Valkyr") return [...rows, ["embrace", 10, 10, 1, 0, 0, 14, 80, 1, 0]];
+  if (name === "Terre du Milieu") { const p = effects.find((x) => id(x) === 138); return [["power", p.diceNum, p.diceNum, p.duration, 0, 0, 1, ...zoneOf(p), 1]]; }
+  if (name === "Parade") return [...base, ["parade", 1, 1, 1, 0, 0, 1, 80, 1, 0]];
+  if (name === "Noa") return [...base, ["noa", 1, 1, 2, 0, 0, 48, ...zoneOf(effects.find((x) => DMG[id(x)]))]];
+  if (name === "Poinçon") return [["fixed", 1, 1, 1, 0, 0, 62, 88, 1, 0]];
+  return [...base, ...rows];
+}
+/** @param ranks (spellId) => its raw ranks */
+export function lanceMore(name, effects, ranks) {
+  const sub = (spell, grade) => (ranks(spell) ?? []).find((l) => l.grade === grade)?.effects ?? [];
+  const blow = (l, n = 0) => row(l.filter((e) => DMG[id(e)])[n], false);
+  const cells = (l, kind) => l.find((e) => MOVE[id(e)] === kind).diceNum;
+  if (name === "Parade") { const l = sub(23387, 4); return { ri: [blow(l), cells(l, "push")] }; }
+  if (name === "Noa") return { bu: blow(sub(24959, 6)) };
+  if (name === "Jormun") return { li: blow(effects), ar: blow(effects, 1) };
+  if (name === "Holmgang") { const l = sub(23847, 1); return { ci: [blow(l), cells(l, "pull"), ...zoneOf(effects.find((e) => id(e) === 1091))] }; }
+  if (name === "Javelot-foudre") return { bo: 2 };
+  if (name === "Éclipse") return { ec: 1 };
+  return {};
+}
+export const lanceMoves = (name, base) => { const l = LANCE_MOVES[name] ?? []; const early = l.filter((m) => m[8]); return name === "Lance-cyclone" ? l : [...base, ...early, ...l.filter((m) => !m[8])]; };
