@@ -30,13 +30,14 @@ export function ArenaPicker({ value, onChange }: { value: number | null; onChang
   const t = useTranslations("Dofus");
   return (
     <div className="space-y-2 rounded-xl border border-border bg-card p-2">
-      <div role="radiogroup" aria-label={t("poutchMap")} className="grid grid-cols-3 gap-1.5 sm:grid-cols-4 xl:grid-cols-6">
+      <div role="radiogroup" aria-label={t("poutchMap")} className="grid grid-cols-2 gap-1.5 sm:grid-cols-5">
         {[null, ...ARENAS].map((a) => {
           const on = value === (a?.id ?? null);
           return (
             <button key={a?.id ?? 0} type="button" role="radio" aria-checked={on} onClick={() => onChange(a?.id ?? null)} className={cn("flex flex-col items-center justify-between gap-1 rounded-lg border p-1.5 text-xs", on ? "border-info bg-info/15 font-semibold ring-1 ring-info" : "border-border bg-background hover:border-info/50")}>
               <ArenaPlan arena={a} className="h-16 w-full" />
-              {a ? t("poutchArena", { n: a.name }) : t("poutchTraining")}
+              <span className="leading-tight">{a ? t("poutchArena", { n: a.name }) : t("poutchTraining")}</span>
+              <span className="text-muted-foreground">{a ? t(a.team ? "poutchArenaTeam" : "poutchArenaDuel") : t("poutchArenaFree")}</span>
             </button>
           );
         })}
