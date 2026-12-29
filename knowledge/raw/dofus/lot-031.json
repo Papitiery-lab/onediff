@@ -1,0 +1,3222 @@
+[
+ {
+  "video": "nhTpGmP-UhE",
+  "channel": "Myjinn",
+  "date": "2026-12-20",
+  "url": "https://www.youtube.com/watch?v=nhTpGmP-UhE",
+  "kind": "build",
+  "title": "Forgelance feu niveau 160 : trois panoplies de trois pièces",
+  "context": "Dofus 3, PvM, Forgelance feu, niveau 160 ; partiel : la première panoplie n’est pas nommée ; pas de lien de stuff ; vidéo du 2026-12-20, patch 3.8",
+  "steps": [
+   "Prendre trois pièces d’une panoplie de niveau 130 à 140 : environ 150 d’intelligence, un PA et 30 dommages",
+   "Ajouter trois pièces de la Panoplie d’Hell Mina : intelligence, un PA et des dommages de poussée",
+   "Ajouter trois pièces de la Panoplie de Brume : environ 150 d’intelligence et un PA",
+   "Mettre Ocre, Pourpre et Dolmanax, puis trois trophées : dommages feu, intelligence et puissance",
+   "Monter une dragodinde ivoire et orchidée, et compter un exo PA"
+  ],
+  "fr": "Myjinn annonce environ 1 400 de statistiques, plus de 100 dommages et près de 4 000 points de vie, avec beaucoup de prospection. Le Dolmanax se remplace facilement. L’exo PA, lui, coûte cher.",
+  "en": "Myjinn shows about 1,400 stats, over 100 damage and close to 4,000 HP, with plenty of prospecting. The Dolmanax is easy to swap. The AP exo is the expensive part.",
+  "tags": [
+   "dofus",
+   "forgelance",
+   "pvm",
+   "feu",
+   "niveau-160",
+   "leveling",
+   "equipement",
+   "brume",
+   "hell-mina",
+   "prospection"
+  ],
+  "level": "mid",
+  "stuff_links": [],
+  "sorts": [
+   "Lance à Incendie",
+   "Moulin Rouge",
+   "Muspel",
+   "Vajra",
+   "Éclipse"
+  ],
+  "verif": "corrige"
+ },
+ {
+  "video": "nhTpGmP-UhE",
+  "channel": "Myjinn",
+  "date": "2026-12-20",
+  "url": "https://www.youtube.com/watch?v=nhTpGmP-UhE",
+  "kind": "plan",
+  "title": "Forgelance feu niveau 160 : nettoyer une salle en trois tours",
+  "context": "Dofus 3, PvM, Forgelance feu, niveau 160, Dojo du Vent (Pandala), première salle ; vidéo du 2026-12-20, patch 3.8",
+  "steps": [
+   "Regrouper les monstres avec tes sorts de placement",
+   "Poser Lance à Incendie au milieu du groupe",
+   "Lancer Muspel dessus, même sur deux cibles",
+   "Relancer Lance à Incendie : elle tape plus fort une fois chargée",
+   "Se soigner avec Vajra, disponible tous les trois tours"
+  ],
+  "fr": "Ses Muspel font de 600 à plus de 700 par cible, sans avoir besoin de quatre monstres. Les monstres viennent souvent se coller à toi : profites-en.",
+  "en": "His Muspel hits land between 600 and 700+ per target, and he does not wait for four monsters. They often walk up to you anyway, so use it.",
+  "tags": [
+   "dofus",
+   "forgelance",
+   "pvm",
+   "feu",
+   "niveau-160",
+   "donjon",
+   "dojo-du-vent",
+   "solo",
+   "zone"
+  ],
+  "level": "low",
+  "stuff_links": [],
+  "sorts": [
+   "Lance à Incendie",
+   "Muspel",
+   "Moulin Rouge",
+   "Vajra"
+  ],
+  "verif": "ok"
+ },
+ {
+  "video": "nhTpGmP-UhE",
+  "channel": "Myjinn",
+  "date": "2026-12-20",
+  "url": "https://www.youtube.com/watch?v=nhTpGmP-UhE",
+  "kind": "plan",
+  "title": "Dojo du Vent en solo : battre les deux boss au Forgelance feu",
+  "context": "Dofus 3, PvM solo, Forgelance feu, niveau 160, Dojo du Vent, salle finale ; boss Shihan et Hanshi, noms non dits dans la vidéo ; vidéo du 2026-12-20, patch 3.8",
+  "steps": [
+   "Tuer d’abord les autres monstres, en restant loin du boss mâle",
+   "Frapper le mâle de loin : au corps à corps, il ne prend que la moitié des dégâts",
+   "Frapper la femelle au contact : c’est l’inverse pour elle",
+   "Se rappeler qu’ils partagent les dommages : toucher l’un blesse l’autre",
+   "Alterner boucliers et Vajra, et finir ses tours hors d’atteinte du mâle"
+  ],
+  "fr": "Le mâle fait très mal au contact, la femelle beaucoup moins. En restant à distance, Myjinn se stabilise autour de 2 000 points de vie et tue les deux.",
+  "en": "The male hits very hard up close, the female far less. By staying at range, Myjinn settles around 2,000 HP and kills both.",
+  "tags": [
+   "dofus",
+   "forgelance",
+   "pvm",
+   "feu",
+   "niveau-160",
+   "donjon",
+   "dojo-du-vent",
+   "boss",
+   "solo",
+   "distance"
+  ],
+  "level": "mid",
+  "stuff_links": [],
+  "sorts": [
+   "Lance à Incendie",
+   "Muspel",
+   "Vajra",
+   "Éclipse",
+   "Poinçon"
+  ],
+  "verif": "corrige"
+ },
+ {
+  "video": "nhTpGmP-UhE",
+  "channel": "Myjinn",
+  "date": "2026-12-20",
+  "url": "https://www.youtube.com/watch?v=nhTpGmP-UhE",
+  "kind": "tip",
+  "title": "Forgelance : garde Éclipse pour la fin de ton tour",
+  "context": "Dofus 3, PvM, Forgelance feu, placement et bouclier ; vidéo du 2026-12-20, patch 3.8",
+  "steps": [],
+  "fr": "Myjinn la lance en dernier, car il ne peut plus faire grand-chose ensuite. Son bouclier absorbe une grosse partie du coup du boss.",
+  "en": "Myjinn casts it last, since he cannot do much afterwards. Its shield soaks up a big part of the boss’s hit.",
+  "tags": [
+   "dofus",
+   "forgelance",
+   "pvm",
+   "eclipse",
+   "bouclier",
+   "defense"
+  ],
+  "level": "low",
+  "stuff_links": [],
+  "sorts": [
+   "Éclipse"
+  ],
+  "verif": "ok"
+ },
+ {
+  "video": "nhTpGmP-UhE",
+  "channel": "Myjinn",
+  "date": "2026-12-20",
+  "url": "https://www.youtube.com/watch?v=nhTpGmP-UhE",
+  "kind": "tip",
+  "title": "Forgelance feu : en solo, essaie plutôt feu et eau",
+  "context": "Dofus 3, PvM solo, Forgelance, niveau 170, avis du créateur ; stuff évoqué, pas montré ; vidéo du 2026-12-20, patch 3.8",
+  "steps": [],
+  "fr": "Myjinn trouve que le feu seul n’est pas le meilleur choix en solo. Il vise au niveau 170 un mode feu et eau à environ 1 200 dans chaque élément.",
+  "en": "Myjinn does not think pure fire is the best solo pick. At level 170 he is aiming for a fire and water set with about 1,200 in each.",
+  "tags": [
+   "dofus",
+   "forgelance",
+   "pvm",
+   "feu",
+   "eau",
+   "solo",
+   "niveau-170",
+   "avis"
+  ],
+  "level": "low",
+  "stuff_links": [],
+  "sorts": [],
+  "verif": "ok"
+ },
+ {
+  "video": "nhTpGmP-UhE",
+  "channel": "Myjinn",
+  "date": "2026-12-20",
+  "url": "https://www.youtube.com/watch?v=nhTpGmP-UhE",
+  "kind": "tip",
+  "title": "Forgelance feu : quelques dommages de poussée dépannent en PvP",
+  "context": "Dofus 3, PvP Kolizéum, Forgelance feu niveau 160, contre un Sacrieur ; vidéo du 2026-12-20, patch 3.8",
+  "steps": [],
+  "fr": "Son adversaire Sacrieur réduisait trop ses sorts. Les dommages de poussée de sa panoplie ont suffi à le finir. Pour jouer sérieusement en PvP, il conseille d’ajouter des résistances.",
+  "en": "His Sacrier opponent was reducing his spells too much. The pushback damage from his set was enough to finish him. For real PvP, he suggests adding resistances.",
+  "tags": [
+   "dofus",
+   "forgelance",
+   "pvm",
+   "pvp",
+   "kolizeum",
+   "sacrieur",
+   "poussee",
+   "feu",
+   "niveau-160"
+  ],
+  "level": "low",
+  "stuff_links": [],
+  "sorts": [],
+  "verif": "ok"
+ },
+ {
+  "video": "nk4J_gvbYhA",
+  "channel": "CritZ",
+  "date": "2026-12-19",
+  "url": "https://www.youtube.com/watch?v=nk4J_gvbYhA",
+  "kind": "build",
+  "title": "Forgelance terre/feu de farm : la version sans initiative",
+  "context": "Dofus 3, PvM, farm et Songes, Forgelance terre et feu ; partiel : les objets ne sont pas dits, sauf le Crocanneau (voir le lien) ; vidéo du 2026-12-19, patch 3.8 (version non dite)",
+  "steps": [
+   "Partir du stuff « terre feu sans ini » en lien",
+   "Accepter 12 PA et 5 PM, à cause du Crocanneau",
+   "Viser 570 de force, 500 d’intelligence et 732 de puissance, soit presque 1 300 dans chaque élément",
+   "Le jouer en équipe, après les alliés qui regroupent et affaiblissent les monstres"
+  ],
+  "fr": "C’est la version qui tape le plus : environ 19 000 dégâts en un tour sur trois cibles. CritZ la prend quand son équipe prépare le terrain.",
+  "en": "This is the harder hitting version: about 19,000 damage in one turn on three targets. CritZ takes it when his team sets things up.",
+  "tags": [
+   "dofus",
+   "forgelance",
+   "pvm",
+   "terre",
+   "feu",
+   "farm",
+   "songes",
+   "equipement",
+   "crocuzko",
+   "compo"
+  ],
+  "level": "high",
+  "stuff_links": [
+   {
+    "label": "Terre feu sans ini",
+    "url": "https://d-bk.net/fr/d/1cVEQ"
+   },
+   {
+    "label": "Terre feu avec ini",
+    "url": "https://d-bk.net/fr/d/1cVDn"
+   },
+   {
+    "label": "Multi crit tout élément",
+    "url": "https://d-bk.net/fr/d/1cVD9"
+   },
+   {
+    "label": "Multi terre eau air",
+    "url": "https://d-bk.net/fr/d/1cVDP"
+   }
+  ],
+  "sorts": [
+   "Lance-pierre",
+   "Terre du Milieu",
+   "Fer Rouge",
+   "Ydra"
+  ],
+  "verif": "ok"
+ },
+ {
+  "video": "nk4J_gvbYhA",
+  "channel": "CritZ",
+  "date": "2026-12-19",
+  "url": "https://www.youtube.com/watch?v=nk4J_gvbYhA",
+  "kind": "build",
+  "title": "Forgelance terre/feu de farm : la version à 5 000 d’initiative",
+  "context": "Dofus 3, PvM, farm et Songes (Paradoxe), Forgelance terre et feu ; partiel : les objets ne sont pas dits (voir le lien) ; vidéo du 2026-12-19, patch 3.8 (version non dite)",
+  "steps": [
+   "Partir du stuff « terre feu avec ini » en lien",
+   "Jouer en premier, avant les monstres et souvent avant tes alliés",
+   "Choisir des salles ou des cartes où les monstres sont déjà groupés",
+   "Tout envoyer au tour 1"
+  ],
+  "fr": "Elle fait environ 17 700 dégâts sur trois cibles, contre 19 000 pour l’autre version. Tu perds à peu près 300 par monstre, mais tu joues avant tout le monde.",
+  "en": "It deals about 17,700 damage on three targets, against 19,000 for the other version. You lose roughly 300 per monster, but you act before everyone.",
+  "tags": [
+   "dofus",
+   "forgelance",
+   "pvm",
+   "terre",
+   "feu",
+   "farm",
+   "songes",
+   "paradoxe",
+   "initiative",
+   "equipement"
+  ],
+  "level": "high",
+  "stuff_links": [
+   {
+    "label": "Terre feu avec ini",
+    "url": "https://d-bk.net/fr/d/1cVDn"
+   },
+   {
+    "label": "Terre feu sans ini",
+    "url": "https://d-bk.net/fr/d/1cVEQ"
+   },
+   {
+    "label": "Multi crit tout élément",
+    "url": "https://d-bk.net/fr/d/1cVD9"
+   },
+   {
+    "label": "Multi terre eau air",
+    "url": "https://d-bk.net/fr/d/1cVDP"
+   }
+  ],
+  "sorts": [
+   "Lance-pierre",
+   "Terre du Milieu",
+   "Fer Rouge",
+   "Ydra"
+  ],
+  "verif": "ok"
+ },
+ {
+  "video": "nk4J_gvbYhA",
+  "channel": "CritZ",
+  "date": "2026-12-19",
+  "url": "https://www.youtube.com/watch?v=nk4J_gvbYhA",
+  "kind": "plan",
+  "title": "Forgelance terre/feu : le gros tour 1 en zone",
+  "context": "Dofus 3, PvM, farm et Songes, Forgelance terre et feu, enchaînement testé sur trois cibles d’entraînement ; vidéo du 2026-12-19, patch 3.8 (version non dite)",
+  "steps": [
+   "Lancer Lance-pierre sur le groupe",
+   "Lancer Terre du Milieu, rentable dès trois cibles dans la zone",
+   "Lancer Fer Rouge",
+   "Lancer Ydra",
+   "Finir avec une deuxième Lance-pierre"
+  ],
+  "fr": "C’est la rotation de CritZ pour nettoyer une salle dès le premier tour. Il s’en sert pour comparer ses deux stuffs de farm.",
+  "en": "This is CritZ’s rotation to clear a room on turn one. He uses it to compare his two farming sets.",
+  "tags": [
+   "dofus",
+   "forgelance",
+   "pvm",
+   "terre",
+   "feu",
+   "farm",
+   "songes",
+   "rotation",
+   "tour-1"
+  ],
+  "level": "mid",
+  "stuff_links": [],
+  "sorts": [
+   "Lance-pierre",
+   "Terre du Milieu",
+   "Fer Rouge",
+   "Ydra"
+  ],
+  "verif": "ok"
+ },
+ {
+  "video": "nk4J_gvbYhA",
+  "channel": "CritZ",
+  "date": "2026-12-19",
+  "url": "https://www.youtube.com/watch?v=nk4J_gvbYhA",
+  "kind": "build",
+  "title": "Forgelance terre/eau/air : le multi polyvalent préféré de CritZ",
+  "context": "Dofus 3, PvM, donjons, quêtes et succès, Forgelance terre, eau et air, mi-distance et distance ; vidéo du 2026-12-19, patch 3.8 (version non dite)",
+  "steps": [
+   "Prendre deux pièces d’Ogivol, trois de Culbutœuf et trois du Strigide",
+   "Ajouter le Bracelet du Piloztère (un anneau), facultatif, et un Kokulte",
+   "Jouer Ocre, Vulbis et Nébuleux ; mettre un Sylvestre si tu en as un",
+   "Viser 730 de force, 730 de chance, 575 d’agilité, 385 de puissance et 86 % de critique",
+   "Arriver à 12 PA, 6 PM et 6 PO"
+  ],
+  "fr": "Il ne cherche pas le gros tour 1 : il couvre presque toute la carte et tient les combats longs. CritZ le préfère à sa version quatre éléments, car il garde Ydra. L’anneau peut laisser sa place à un autre avec critique et force.",
+  "en": "It does not aim for a huge turn 1: it covers almost the whole map and suits long fights. CritZ prefers it to his four element version because it keeps Ydra. The ring can be swapped for one with crit and strength.",
+  "tags": [
+   "dofus",
+   "forgelance",
+   "pvm",
+   "terre",
+   "eau",
+   "air",
+   "multi",
+   "distance",
+   "culbutoeuf",
+   "strigide",
+   "ogivol",
+   "equipement"
+  ],
+  "level": "high",
+  "stuff_links": [
+   {
+    "label": "Multi terre eau air",
+    "url": "https://d-bk.net/fr/d/1cVDP"
+   },
+   {
+    "label": "Terre feu sans ini",
+    "url": "https://d-bk.net/fr/d/1cVEQ"
+   },
+   {
+    "label": "Terre feu avec ini",
+    "url": "https://d-bk.net/fr/d/1cVDn"
+   },
+   {
+    "label": "Multi crit tout élément",
+    "url": "https://d-bk.net/fr/d/1cVD9"
+   }
+  ],
+  "sorts": [
+   "Javelot-foudre",
+   "Lance du Lac",
+   "Terre du Milieu",
+   "Pluie d’Airain",
+   "Ydra",
+   "Prélude au Fer",
+   "Volée d’Airain"
+  ],
+  "verif": "corrige"
+ },
+ {
+  "video": "nk4J_gvbYhA",
+  "channel": "CritZ",
+  "date": "2026-12-19",
+  "url": "https://www.youtube.com/watch?v=nk4J_gvbYhA",
+  "kind": "build",
+  "title": "Forgelance quatre éléments : le multi critique avec Muspel",
+  "context": "Dofus 3, PvM, donjons et quêtes, Forgelance terre, feu, eau et air ; vidéo du 2026-12-19, patch 3.8 (version non dite)",
+  "steps": [
+   "Garder trois pièces du Strigide et trois de Culbutœuf",
+   "Remplacer Ogivol par la coiffe et l’anneau de Padgref",
+   "Ajouter la Cape de la Dame du Hasard",
+   "Viser 480 de force, 470 d’intelligence, 550 et 630 dans les deux autres éléments, 335 de puissance et 90 % de critique",
+   "Arriver à 12 PA, 6 PM et 6 PO"
+  ],
+  "fr": "Tu gagnes le feu, surtout pour Muspel et Moulin Rouge, avec la même portée. En échange, chaque sort tape un peu moins fort : Javelot-foudre le montre bien.",
+  "en": "You gain fire, mainly for Muspel and Moulin Rouge, with the same range. In exchange each spell hits a bit softer, which shows on Javelot-foudre.",
+  "tags": [
+   "dofus",
+   "forgelance",
+   "pvm",
+   "multi",
+   "feu",
+   "terre",
+   "eau",
+   "air",
+   "critique",
+   "padgref",
+   "culbutoeuf",
+   "strigide",
+   "equipement"
+  ],
+  "level": "high",
+  "stuff_links": [
+   {
+    "label": "Multi crit tout élément",
+    "url": "https://d-bk.net/fr/d/1cVD9"
+   },
+   {
+    "label": "Terre feu sans ini",
+    "url": "https://d-bk.net/fr/d/1cVEQ"
+   },
+   {
+    "label": "Terre feu avec ini",
+    "url": "https://d-bk.net/fr/d/1cVDn"
+   },
+   {
+    "label": "Multi terre eau air",
+    "url": "https://d-bk.net/fr/d/1cVDP"
+   }
+  ],
+  "sorts": [
+   "Muspel",
+   "Moulin Rouge",
+   "Fer Rouge",
+   "Javelot-foudre",
+   "Lance du Lac",
+   "Jormun",
+   "Terre du Milieu",
+   "Pluie d’Airain",
+   "Prélude au Fer"
+  ],
+  "verif": "ok"
+ },
+ {
+  "video": "nk4J_gvbYhA",
+  "channel": "CritZ",
+  "date": "2026-12-19",
+  "url": "https://www.youtube.com/watch?v=nk4J_gvbYhA",
+  "kind": "plan",
+  "title": "Forgelance terre/eau/air : prépare le tour fort du Nébuleux",
+  "context": "Dofus 3, PvM, Forgelance multi à distance, combat de plusieurs tours ; vidéo du 2026-12-19, patch 3.8 (version non dite)",
+  "steps": [
+   "Tour faible : poser Lance du Lac au milieu des monstres",
+   "Se booster avec Prélude au Fer et Terre du Milieu",
+   "Compléter avec Pluie d’Airain",
+   "Tour fort : lancer Ydra, environ 1 700 dans l’exemple",
+   "Enchaîner deux Javelot-foudre sur des cibles différentes, puis Lance du Lac"
+  ],
+  "fr": "Ydra revient un tour sur deux, comme le bonus du Nébuleux. Tu fais donc tomber ton plus gros sort sur ton meilleur tour.",
+  "en": "Ydra comes back every other turn, just like the Cloudy bonus. So your biggest spell lands on your best turn.",
+  "tags": [
+   "dofus",
+   "forgelance",
+   "pvm",
+   "multi",
+   "terre",
+   "eau",
+   "air",
+   "nebuleux",
+   "distance",
+   "rotation"
+  ],
+  "level": "mid",
+  "stuff_links": [],
+  "sorts": [
+   "Lance du Lac",
+   "Prélude au Fer",
+   "Terre du Milieu",
+   "Pluie d’Airain",
+   "Ydra",
+   "Javelot-foudre"
+  ],
+  "verif": "ok"
+ },
+ {
+  "video": "nk4J_gvbYhA",
+  "channel": "CritZ",
+  "date": "2026-12-19",
+  "url": "https://www.youtube.com/watch?v=nk4J_gvbYhA",
+  "kind": "tip",
+  "title": "Forgelance : Javelot-foudre se lance deux fois sur un groupe",
+  "context": "Dofus 3, PvM, Forgelance eau ou multi ; vidéo du 2026-12-19, patch 3.8 (version non dite)",
+  "steps": [],
+  "fr": "Le sort rebondit entre les monstres groupés, comme la Flèche Fulminante du Crâ. Il coûte 3 PA. Pour le relancer dans le même tour, change de cible.",
+  "en": "The spell bounces between grouped monsters, like the Cra’s Flèche Fulminante. It costs 3 AP. To cast it again in the same turn, pick another target.",
+  "tags": [
+   "dofus",
+   "forgelance",
+   "pvm",
+   "eau",
+   "multi",
+   "distance",
+   "zone"
+  ],
+  "level": "low",
+  "stuff_links": [],
+  "sorts": [
+   "Javelot-foudre"
+  ],
+  "verif": "ok"
+ },
+ {
+  "video": "nk4J_gvbYhA",
+  "channel": "CritZ",
+  "date": "2026-12-19",
+  "url": "https://www.youtube.com/watch?v=nk4J_gvbYhA",
+  "kind": "tip",
+  "title": "Forgelance multi : change tes Dofus selon le combat",
+  "context": "Dofus 3, PvM, Forgelance multi à distance, donjons et succès ; vidéo du 2026-12-19, patch 3.8 (version non dite)",
+  "steps": [],
+  "fr": "Tu vas être tapé à chaque tour ? Laisse le Vulbis et prends un Dorigami, qui donne du bouclier quand tu tues. Sur un compte à rebours, retire le Nébuleux si son tour fort ne tombe jamais au bon moment.",
+  "en": "Going to be hit every turn? Drop the Vulbis for a Dorigami, which gives shield on kills. On a countdown fight, remove the Cloudy if its strong turn never lines up.",
+  "tags": [
+   "dofus",
+   "forgelance",
+   "pvm",
+   "dofus-objets",
+   "vulbis",
+   "dorigami",
+   "nebuleux",
+   "multi"
+  ],
+  "level": "mid",
+  "stuff_links": [],
+  "sorts": [],
+  "verif": "ok"
+ },
+ {
+  "video": "_YXtVLQnCU8",
+  "channel": "INFI",
+  "date": "2026-11-01",
+  "url": "https://www.youtube.com/watch?v=_YXtVLQnCU8",
+  "kind": "build",
+  "title": "Forgelance dommages de poussée (1v1) : 580, et jusqu’à 700 en combat",
+  "context": "Dofus 3, PvP 1v1 Kolizéum, Forgelance full poussée ; vidéo du 2026-11-01, avant 3.8 (3.7 dans le titre)",
+  "steps": [
+   "Prendre le bouclier de Gargandyas, les deux anneaux Instables et l’Amour d’Helséphine ; le Collier de Gargandyas la remplace si tu veux plus de portée",
+   "Ajouter l’Audace de Dodge, les Bottes du Cul Botté et le Diadème de Ganymède",
+   "Ajouter la Parure du Vautour et la Lance-Éclair de Menalt",
+   "Jouer Ivoire, Ocre et Abyssal, avec Pousseur majeur, Bousculeur majeur et un Tatouf",
+   "Utiliser ses PM : la Lance-Éclair de Menalt ajoute 50 à 60 dommages de poussée par tour"
+  ],
+  "fr": "INFI part de 580 dommages de poussée et finit vers 700. Il garde environ 30 % de résistance partout, une bonne initiative et beaucoup d’esquive. Même sans vrai combo, il compte autour de 4 000 dégâts contre un mur.",
+  "en": "INFI starts at 580 pushback damage and ends near 700. He keeps about 30% resistance everywhere, good initiative and a lot of dodge. Even with no fancy combo, he expects around 4,000 damage against a wall.",
+  "tags": [
+   "dofus",
+   "forgelance",
+   "pvp",
+   "kolizeum",
+   "1v1",
+   "poussee",
+   "equipement",
+   "gargandyas",
+   "menalt",
+   "instable",
+   "ganymede",
+   "dodge"
+  ],
+  "level": "high",
+  "stuff_links": [
+   {
+    "label": "Tous mes stuffs",
+    "url": "https://duffus.fr/infi"
+   }
+  ],
+  "sorts": [
+   "Lance-cyclone",
+   "Dégagement",
+   "Charge Héroïque",
+   "Estoc Brûlant",
+   "Fente",
+   "Libération",
+   "Crépuscule"
+  ],
+  "verif": "corrige"
+ },
+ {
+  "video": "_YXtVLQnCU8",
+  "channel": "INFI",
+  "date": "2026-11-01",
+  "url": "https://www.youtube.com/watch?v=_YXtVLQnCU8",
+  "kind": "build",
+  "title": "Forgelance poussée (1v1) : la version corrigée après les combats",
+  "context": "Dofus 3, PvP 1v1 Kolizéum, Forgelance full poussée ; vidéo du 2026-11-01, avant 3.8 (3.7 dans le titre)",
+  "steps": [
+   "Remplacer le collier de Gargandyas par l’Amour d’Helséphine",
+   "Prendre le Casque Dragoeuf quand tu veux plus de résistances : près de 40 % dans plusieurs éléments",
+   "Mettre une Prycipithon Mate, la version sans malus au premier tour, ou le Forgelave selon l’adversaire",
+   "Garder les deux trophées de poussée",
+   "Laisser le Sylvestre ; la place libre va à l’Abyssal ou au Pousseur"
+  ],
+  "fr": "Avec l’Amour d’Helséphine, il a 7 PM : le Prycipithon en retire un et il reste à 6. Il préfère perdre de la portée et garder ses deux trophées de poussée.",
+  "en": "With Helsephine’s Love he has 7 MP, so the Prycipithon takes one and he stays at 6. He would rather lose range and keep both pushback trophies.",
+  "tags": [
+   "dofus",
+   "forgelance",
+   "pvp",
+   "kolizeum",
+   "1v1",
+   "poussee",
+   "equipement",
+   "helsephine",
+   "prycipithon",
+   "forgelave",
+   "resistances"
+  ],
+  "level": "high",
+  "stuff_links": [
+   {
+    "label": "Tous mes stuffs",
+    "url": "https://duffus.fr/infi"
+   }
+  ],
+  "sorts": [],
+  "verif": "corrige"
+ },
+ {
+  "video": "_YXtVLQnCU8",
+  "channel": "INFI",
+  "date": "2026-11-01",
+  "url": "https://www.youtube.com/watch?v=_YXtVLQnCU8",
+  "kind": "plan",
+  "title": "Forgelance poussée : le combo contre un mur",
+  "context": "Dofus 3, PvP 1v1 Kolizéum, Forgelance full poussée ; vidéo du 2026-11-01, avant 3.8 (3.7 dans le titre)",
+  "steps": [
+   "Placer l’adversaire près d’un mur avec Lance-cyclone",
+   "Poser l’érosion avec Crépuscule",
+   "Lancer Charge Héroïque, puis deux Estoc Brûlant",
+   "Ajouter Libération si elle est disponible",
+   "Finir avec Dégagement, qui récupère aussi la lance"
+  ],
+  "fr": "Contre un mur, chaque sort de poussée fait très mal. INFI annonce autour de 4 000 dégâts sans forcer. Pense à mettre Libération dans ta barre : il l’oublie à chaque combat.",
+  "en": "Against a wall, every push spell hurts a lot. INFI quotes around 4,000 damage without trying hard. Put Libération in your bar: he forgets it every fight.",
+  "tags": [
+   "dofus",
+   "forgelance",
+   "pvp",
+   "kolizeum",
+   "1v1",
+   "poussee",
+   "mur",
+   "combo",
+   "erosion"
+  ],
+  "level": "mid",
+  "stuff_links": [],
+  "sorts": [
+   "Lance-cyclone",
+   "Crépuscule",
+   "Charge Héroïque",
+   "Estoc Brûlant",
+   "Libération",
+   "Dégagement"
+  ],
+  "verif": "ok"
+ },
+ {
+  "video": "_YXtVLQnCU8",
+  "channel": "INFI",
+  "date": "2026-11-01",
+  "url": "https://www.youtube.com/watch?v=_YXtVLQnCU8",
+  "kind": "tip",
+  "title": "Lance-Éclair de Menalt : dépense tes PM avant de pousser",
+  "context": "Dofus 3, PvP 1v1, Forgelance full poussée, passif d’arme ; vidéo du 2026-11-01, avant 3.8 (3.7 dans le titre)",
+  "steps": [],
+  "fr": "Cette arme augmente tes dommages de poussée quand tu te déplaces. Marche d’abord, lance Dégagement ensuite. INFI se reproche de l’avoir fait dans l’autre sens.",
+  "en": "This weapon raises your pushback damage as you move. Walk first, cast Dégagement after. INFI blames himself for doing it the other way round.",
+  "tags": [
+   "dofus",
+   "forgelance",
+   "pvp",
+   "kolizeum",
+   "1v1",
+   "poussee",
+   "menalt",
+   "pm",
+   "optimisation"
+  ],
+  "level": "mid",
+  "stuff_links": [],
+  "sorts": [
+   "Dégagement"
+  ],
+  "verif": "ok"
+ },
+ {
+  "video": "_YXtVLQnCU8",
+  "channel": "INFI",
+  "date": "2026-11-01",
+  "url": "https://www.youtube.com/watch?v=_YXtVLQnCU8",
+  "kind": "tip",
+  "title": "Forgelance poussée : la portée compte peu",
+  "context": "Dofus 3, PvP 1v1 Kolizéum, Forgelance full poussée, choix d’équipement ; vidéo du 2026-11-01, avant 3.8 (3.7 dans le titre)",
+  "steps": [],
+  "fr": "Beaucoup de sorts ont une portée modifiable, mais INFI s’en sert rarement en combat. Il retire donc le Sylvestre et les objets à PO pour mettre des dommages. Il se retrouve parfois court à 4 de portée.",
+  "en": "Many spells have modifiable range, but INFI rarely uses it in real fights. So he drops the Sylvan and range items for damage. At 4 range, he does sometimes come up short.",
+  "tags": [
+   "dofus",
+   "forgelance",
+   "pvp",
+   "kolizeum",
+   "1v1",
+   "poussee",
+   "portee",
+   "sylvestre"
+  ],
+  "level": "mid",
+  "stuff_links": [],
+  "sorts": [],
+  "verif": "ok"
+ },
+ {
+  "video": "_YXtVLQnCU8",
+  "channel": "INFI",
+  "date": "2026-11-01",
+  "url": "https://www.youtube.com/watch?v=_YXtVLQnCU8",
+  "kind": "counter",
+  "title": "Battre un Huppermage en Forgelance poussée",
+  "context": "Dofus 3, PvP 1v1 Kolizéum, contre un Huppermage qui retire des PA et joue près de son gardien ; 160 de résistance poussée en face ; vidéo du 2026-11-01, avant 3.8 (3.7 dans le titre)",
+  "steps": [
+   "Mettre un Prytek et de l’esquive : il monte à 124",
+   "Commencer par Phalange et Étreinte de Valkyr",
+   "Frapper de loin et sortir de la portée du gardien",
+   "Le laisser venir, puis l’éroder et le pousser",
+   "Détruire le gardien quand il passe dans ta zone"
+  ],
+  "fr": "À distance, tu frappes plus souvent que lui ; s’il s’approche, il prend la poussée. Méfie-toi de son corps à corps, qui fait très mal.",
+  "en": "At range you hit more often than he does; if he comes close, he eats the pushback. Watch out for his weapon, which hits very hard.",
+  "tags": [
+   "dofus",
+   "forgelance",
+   "pvp",
+   "kolizeum",
+   "1v1",
+   "huppermage",
+   "poussee",
+   "retrait-pa",
+   "esquive",
+   "matchup"
+  ],
+  "level": "mid",
+  "stuff_links": [],
+  "sorts": [
+   "Phalange",
+   "Étreinte de Valkyr",
+   "Crépuscule",
+   "Dégagement",
+   "Fer Rouge",
+   "Kyrja",
+   "Lance-cyclone",
+   "Elding"
+  ],
+  "verif": "ok"
+ },
+ {
+  "video": "_YXtVLQnCU8",
+  "channel": "INFI",
+  "date": "2026-11-01",
+  "url": "https://www.youtube.com/watch?v=_YXtVLQnCU8",
+  "kind": "counter",
+  "title": "Battre un Ouginak en Forgelance poussée",
+  "context": "Dofus 3, PvP 1v1 Kolizéum, contre un Ouginak eau, 91 de résistance poussée ; vidéo du 2026-11-01, avant 3.8 (3.7 dans le titre)",
+  "steps": [
+   "Ouvrir avec Fente puis Éclipse pour avoir un gros bouclier",
+   "Entrer, éroder, frapper, puis repartir loin",
+   "Le mettre contre un mur : Lance-cyclone, Libération, Charge Héroïque",
+   "Quand Férocité est posée, ne pas la déclencher en début de tour, ou l’épuiser avec son dernier coup",
+   "Quand il compte se soigner, poser ta lance près de lui, l’éroder et le repousser",
+   "Finir avec Fente, Lance-cyclone, Libération et Dégagement"
+  ],
+  "fr": "Ses vertèbres te font environ 500 chacune : ne reste pas à côté. Maintiens l’érosion, elle rend ses soins bien moins utiles.",
+  "en": "His vertebra hits cost you about 500 each, so do not stay next to him. Keep the erosion up, it makes his heals far less useful.",
+  "tags": [
+   "dofus",
+   "forgelance",
+   "pvp",
+   "kolizeum",
+   "1v1",
+   "ouginak",
+   "poussee",
+   "erosion",
+   "ferocite",
+   "matchup"
+  ],
+  "level": "high",
+  "stuff_links": [],
+  "sorts": [
+   "Fente",
+   "Éclipse",
+   "Crépuscule",
+   "Lance-cyclone",
+   "Libération",
+   "Charge Héroïque",
+   "Dégagement",
+   "Estoc Brûlant",
+   "Renommée"
+  ],
+  "verif": "corrige"
+ },
+ {
+  "video": "_YXtVLQnCU8",
+  "channel": "INFI",
+  "date": "2026-11-01",
+  "url": "https://www.youtube.com/watch?v=_YXtVLQnCU8",
+  "kind": "counter",
+  "title": "Battre un Sacrieur Trompe-la-Mort en Forgelance poussée",
+  "context": "Dofus 3, PvP 1v1 Kolizéum, contre un Sacrieur à -62 de résistance poussée ; vidéo du 2026-11-01, avant 3.8 (3.7 dans le titre)",
+  "steps": [
+   "Passer en full poussée : Amour d’Helséphine, Casque Dragoeuf, deux trophées de poussée, Prycipithon",
+   "Ouvrir avec Fente et Dégagement",
+   "Se protéger avec Étreinte de Valkyr et Oriflamme",
+   "Au contact : deux Estoc Brûlant et Charge Héroïque",
+   "Finir avec Libération"
+  ],
+  "fr": "La résistance poussée négative le condamne : le combat est réglé en trois tours environ. INFI doute au passage que Trompe-la-Mort soit encore indispensable au Sacrieur.",
+  "en": "Negative pushback resistance dooms him: the fight is over in about three turns. Along the way, INFI doubts Trompe-la-Mort is still a must for Sacrier.",
+  "tags": [
+   "dofus",
+   "forgelance",
+   "pvp",
+   "kolizeum",
+   "1v1",
+   "sacrieur",
+   "poussee",
+   "trompe-la-mort",
+   "matchup"
+  ],
+  "level": "mid",
+  "stuff_links": [],
+  "sorts": [
+   "Fente",
+   "Dégagement",
+   "Étreinte de Valkyr",
+   "Oriflamme",
+   "Estoc Brûlant",
+   "Charge Héroïque",
+   "Libération"
+  ],
+  "verif": "corrige"
+ },
+ {
+  "video": "_YXtVLQnCU8",
+  "channel": "INFI",
+  "date": "2026-11-01",
+  "url": "https://www.youtube.com/watch?v=_YXtVLQnCU8",
+  "kind": "counter",
+  "title": "Battre un Éliotrope en Forgelance poussée, même sur grande carte",
+  "context": "Dofus 3, PvP 1v1 Kolizéum, contre un Éliotrope à 220 de résistance poussée ; vidéo du 2026-11-01, avant 3.8 (3.7 dans le titre)",
+  "steps": [
+   "Garder l’Abyssal et tes sorts de déplacement : Fente, Kyrja, Maelstrom",
+   "Finir ses tours au milieu de la carte",
+   "Éroder dès que tu peux le toucher",
+   "Bloquer ses portails, ou les emprunter pour revenir sur lui",
+   "Poser Éclipse ou Oriflamme et Étreinte de Valkyr quand il va frapper",
+   "Achever avec Fente, Lance-cyclone, Libération et Dégagement"
+  ],
+  "fr": "S’il dépense ses PA à t’éloigner, il ne te fait pas mal. INFI pensait la carte perdue ; sa mobilité et l’érosion ont suffi malgré les 220 de résistance.",
+  "en": "If he spends his AP sending you away, he is not hurting you. INFI thought the map was lost; mobility and erosion were enough despite 220 resistance.",
+  "tags": [
+   "dofus",
+   "forgelance",
+   "pvp",
+   "kolizeum",
+   "1v1",
+   "eliotrope",
+   "poussee",
+   "portails",
+   "mobilite",
+   "erosion",
+   "matchup"
+  ],
+  "level": "high",
+  "stuff_links": [],
+  "sorts": [
+   "Fente",
+   "Kyrja",
+   "Maelstrom",
+   "Crépuscule",
+   "Lance-cyclone",
+   "Libération",
+   "Dégagement",
+   "Éclipse",
+   "Oriflamme",
+   "Étreinte de Valkyr",
+   "Pluie d’Airain",
+   "Renommée"
+  ],
+  "verif": "ok"
+ },
+ {
+  "video": "_YXtVLQnCU8",
+  "channel": "INFI",
+  "date": "2026-11-01",
+  "url": "https://www.youtube.com/watch?v=_YXtVLQnCU8",
+  "kind": "reflex",
+  "title": "Face à un Éliotrope, ne laisse pas traîner ta lance",
+  "context": "Dofus 3, PvP 1v1 Kolizéum, Forgelance contre Éliotrope ; vidéo du 2026-11-01, avant 3.8 (3.7 dans le titre)",
+  "steps": [],
+  "fr": "Il peut se soigner en frappant ta lance. Récupère-la avant la fin de ton tour s’il est à portée.",
+  "en": "He can heal by hitting your lance. Pick it up before your turn ends if he can reach it.",
+  "tags": [
+   "dofus",
+   "forgelance",
+   "pvp",
+   "kolizeum",
+   "1v1",
+   "eliotrope",
+   "lance",
+   "soin"
+  ],
+  "level": "mid",
+  "stuff_links": [],
+  "sorts": [
+   "Dégagement",
+   "Fente"
+  ],
+  "verif": "ok"
+ },
+ {
+  "video": "_YXtVLQnCU8",
+  "channel": "INFI",
+  "date": "2026-11-01",
+  "url": "https://www.youtube.com/watch?v=_YXtVLQnCU8",
+  "kind": "tip",
+  "title": "Forgelance : reste au milieu de la carte",
+  "context": "Dofus 3, PvP 1v1 Kolizéum, Forgelance full poussée, placement ; vidéo du 2026-11-01, avant 3.8 (3.7 dans le titre)",
+  "steps": [],
+  "fr": "Plus tu es au centre, plus tu peux agir au tour suivant. Même renvoyé dans un coin par un Éliotrope, INFI cherche d’abord à y revenir.",
+  "en": "The closer you are to the centre, the more you can do next turn. Even when an Eliotrope sends him to a corner, INFI’s first goal is to get back there.",
+  "tags": [
+   "dofus",
+   "forgelance",
+   "pvp",
+   "kolizeum",
+   "1v1",
+   "placement",
+   "carte"
+  ],
+  "level": "low",
+  "stuff_links": [],
+  "sorts": [],
+  "verif": "ok"
+ },
+ {
+  "video": "_YXtVLQnCU8",
+  "channel": "INFI",
+  "date": "2026-11-01",
+  "url": "https://www.youtube.com/watch?v=_YXtVLQnCU8",
+  "kind": "tip",
+  "title": "Étreinte de Valkyr : protège-toi et fais éroder l’attaquant",
+  "context": "Dofus 3, PvP 1v1 Kolizéum, Forgelance ; vidéo du 2026-11-01, avant 3.8 (3.7 dans le titre)",
+  "steps": [],
+  "fr": "Ce sort réduit les dégâts reçus et pose de l’érosion sur celui qui te frappe. Mets-le avant de finir ton tour près de l’ennemi : il hésitera à venir.",
+  "en": "This spell cuts the damage you take and puts erosion on whoever hits you. Cast it before ending your turn near the enemy: he will think twice.",
+  "tags": [
+   "dofus",
+   "forgelance",
+   "pvp",
+   "kolizeum",
+   "1v1",
+   "defense",
+   "erosion",
+   "valkyr"
+  ],
+  "level": "low",
+  "stuff_links": [],
+  "sorts": [
+   "Étreinte de Valkyr"
+  ],
+  "verif": "ok"
+ },
+ {
+  "video": "_YXtVLQnCU8",
+  "channel": "INFI",
+  "date": "2026-11-01",
+  "url": "https://www.youtube.com/watch?v=_YXtVLQnCU8",
+  "kind": "tip",
+  "title": "Forgelance : frappe, puis repars avec Balestra et Fente",
+  "context": "Dofus 3, PvP 1v1 Kolizéum, Forgelance full poussée ; vidéo du 2026-11-01, avant 3.8 (3.7 dans le titre)",
+  "steps": [],
+  "fr": "Après ton Dégagement, Balestra puis Fente t’emmènent très loin. INFI s’en sert pour sortir de la portée du gardien de l’Huppermage. Kyrja joue le même rôle.",
+  "en": "After your Dégagement, Balestra then Fente take you very far. INFI uses it to leave the range of the Huppermage’s guardian. Kyrja does the same job.",
+  "tags": [
+   "dofus",
+   "forgelance",
+   "pvp",
+   "kolizeum",
+   "1v1",
+   "mobilite",
+   "huppermage",
+   "repli"
+  ],
+  "level": "mid",
+  "stuff_links": [],
+  "sorts": [
+   "Dégagement",
+   "Balestra",
+   "Fente",
+   "Kyrja"
+  ],
+  "verif": "ok"
+ },
+ {
+  "video": "_YXtVLQnCU8",
+  "channel": "INFI",
+  "date": "2026-11-01",
+  "url": "https://www.youtube.com/watch?v=_YXtVLQnCU8",
+  "kind": "tip",
+  "title": "Forgelance : Renommée pour se soigner avant de repartir",
+  "context": "Dofus 3, PvP 1v1 Kolizéum, Forgelance full poussée ; vidéo du 2026-11-01, avant 3.8 (3.7 dans le titre)",
+  "steps": [],
+  "fr": "INFI remplit presque tous ses tours avec Renommée, souvent juste avant de reculer. Tu te soignes un peu à chaque passage, ce qui aide dans les combats longs.",
+  "en": "INFI fills almost every turn with Renommée, often right before stepping back. You heal a little each time, which helps in long fights.",
+  "tags": [
+   "dofus",
+   "forgelance",
+   "pvp",
+   "kolizeum",
+   "1v1",
+   "soin",
+   "renommee"
+  ],
+  "level": "low",
+  "stuff_links": [],
+  "sorts": [
+   "Renommée"
+  ],
+  "verif": "ok"
+ },
+ {
+  "video": "_YXtVLQnCU8",
+  "channel": "INFI",
+  "date": "2026-11-01",
+  "url": "https://www.youtube.com/watch?v=_YXtVLQnCU8",
+  "kind": "tip",
+  "title": "Forgelance poussée : ses limites selon INFI",
+  "context": "Dofus 3, PvP 1v1 Kolizéum, avis daté du créateur ; vidéo du 2026-11-01, avant 3.8 (3.7 dans le titre)",
+  "steps": [],
+  "fr": "INFI le trouve sous-coté, mais moins fort en poussée qu’un Iop. Il compense en réunissant tous les bonus et en baissant la résistance poussée adverse.",
+  "en": "INFI finds it underrated, but weaker at pushback than an Iop. He makes up for it by stacking every bonus and lowering the enemy’s pushback resistance.",
+  "tags": [
+   "dofus",
+   "forgelance",
+   "pvp",
+   "kolizeum",
+   "1v1",
+   "poussee",
+   "iop",
+   "avis"
+  ],
+  "level": "mid",
+  "stuff_links": [],
+  "sorts": [
+   "Pluie d’Airain"
+  ],
+  "verif": "ok"
+ },
+ {
+  "video": "GAZGI2Kblxk",
+  "channel": "Nevalon",
+  "date": "2026-11-12",
+  "url": "https://www.youtube.com/watch?v=GAZGI2Kblxk",
+  "kind": "build",
+  "title": "Forgelance feu critique (3v3) : Guerre, Rhoarim et Helséphine",
+  "context": "Dofus 3, PvP 3v3 Kolizéum, Forgelance feu critique ; trophée reconnu à ses effets, intelligence et critique ; vidéo du 2026-11-12, avant 3.8",
+  "steps": [
+   "Prendre quatre pièces de Guerre : Heaume, Ceste, Forteresse et Solerets",
+   "Ajouter la Masse Osseuse et le Pagne Rhoarim",
+   "Ajouter le Manteau et la Malédiction du Vénérable Endormi",
+   "Prendre l’Amour d’Helséphine à la place du Collier Rhoarim",
+   "Jouer Prytek, Ivoire, Forgelave, Ocre, Turquoise et Savant majeur",
+   "Monter une dragodinde émeraude et orchidée"
+  ],
+  "fr": "Nevalon annonce 1 500 d’intelligence, plus de 5 400 points de vie, 77 % de critique et environ 30 % de résistance partout. Muspel passe à 100 % de critique. Le point faible est la fuite : une invocation peut te tacler, mais cela l’a peu gêné.",
+  "en": "Nevalon shows 1,500 intelligence, over 5,400 HP, 77% crit and about 30% resistance everywhere. Muspel reaches 100% crit. The weak spot is dodge: a summon can lock you, though it rarely bothered him.",
+  "tags": [
+   "dofus",
+   "forgelance",
+   "pvp",
+   "kolizeum",
+   "3v3",
+   "feu",
+   "critique",
+   "equipement",
+   "guerre",
+   "rhoarim",
+   "helsephine",
+   "venerable-endormi"
+  ],
+  "level": "high",
+  "stuff_links": [],
+  "sorts": [
+   "Muspel",
+   "Lance à Incendie",
+   "Fer Rouge",
+   "Épilogue",
+   "Étreinte de Valkyr",
+   "Holmgang",
+   "Crépuscule"
+  ],
+  "verif": "corrige"
+ },
+ {
+  "video": "GAZGI2Kblxk",
+  "channel": "Nevalon",
+  "date": "2026-11-12",
+  "url": "https://www.youtube.com/watch?v=GAZGI2Kblxk",
+  "kind": "tip",
+  "title": "Amour d’Helséphine : du soin sans y penser",
+  "context": "Dofus 3, PvP 3v3 Kolizéum, Forgelance feu, choix de l’amulette ; vidéo du 2026-11-12, avant 3.8",
+  "steps": [],
+  "fr": "Tu perds le critique du collier Rhoarim, mais tu gagnes 80 de puissance, 4 % de dommages en mêlée et un passif : quand tu donnes du bouclier ou frappes en mêlée, tu soignes tes alliés proches. Nevalon la conseille pour l’état actuel du 3v3.",
+  "en": "You lose the crit of the Rhoarim collar, but gain 80 power, 4% melee damage and a passive: when you give a shield or hit in melee, you heal nearby allies. Nevalon recommends it for the current 3v3.",
+  "tags": [
+   "dofus",
+   "forgelance",
+   "pvp",
+   "kolizeum",
+   "3v3",
+   "helsephine",
+   "amulette",
+   "soin",
+   "bouclier"
+  ],
+  "level": "mid",
+  "stuff_links": [],
+  "sorts": [],
+  "verif": "corrige"
+ },
+ {
+  "video": "GAZGI2Kblxk",
+  "channel": "Nevalon",
+  "date": "2026-11-12",
+  "url": "https://www.youtube.com/watch?v=GAZGI2Kblxk",
+  "kind": "tip",
+  "title": "Forgelance : pose et reprends ta lance pour gagner de la puissance",
+  "context": "Dofus 3, PvP 3v3 Kolizéum, Forgelance feu, passif de la lance ; vidéo du 2026-11-12, avant 3.8",
+  "steps": [],
+  "fr": "Chaque fois que tu ramasses ta lance, tu gagnes 30 de puissance. Il te reste 1 PA ? Lance Épilogue, puis récupère-la. Nevalon le fait dès le premier tour, en chargeant aussi Lance à Incendie.",
+  "en": "Every time you pick up your lance, you gain 30 power. Got 1 AP left? Cast Épilogue, then pick it up. Nevalon does it from turn one, while also stacking Lance à Incendie.",
+  "tags": [
+   "dofus",
+   "forgelance",
+   "pvp",
+   "kolizeum",
+   "3v3",
+   "feu",
+   "lance",
+   "puissance",
+   "passif"
+  ],
+  "level": "mid",
+  "stuff_links": [],
+  "sorts": [
+   "Épilogue",
+   "Lance à Incendie"
+  ],
+  "verif": "ok"
+ },
+ {
+  "video": "GAZGI2Kblxk",
+  "channel": "Nevalon",
+  "date": "2026-11-12",
+  "url": "https://www.youtube.com/watch?v=GAZGI2Kblxk",
+  "kind": "tip",
+  "title": "Forgelance : Étreinte de Valkyr sur l’allié qui va engager",
+  "context": "Dofus 3, PvP 3v3 Kolizéum, Forgelance feu avec un Iop poussée et un Sadida ; vidéo du 2026-11-12, avant 3.8",
+  "steps": [],
+  "fr": "Mets-la sur ton Iop avant qu’il parte au contact. Il prend moins de dégâts, et celui qui le frappe reçoit 10 % d’érosion. Ajoute Chevalerie pour lui donner des PM.",
+  "en": "Put it on your Iop before he goes in. He takes less damage, and whoever hits him gets 10% erosion. Add Chevalerie to give him MP.",
+  "tags": [
+   "dofus",
+   "forgelance",
+   "pvp",
+   "kolizeum",
+   "3v3",
+   "compo",
+   "iop",
+   "protection",
+   "erosion",
+   "valkyr"
+  ],
+  "level": "mid",
+  "stuff_links": [],
+  "sorts": [
+   "Étreinte de Valkyr",
+   "Chevalerie"
+  ],
+  "verif": "ok"
+ },
+ {
+  "video": "GAZGI2Kblxk",
+  "channel": "Nevalon",
+  "date": "2026-11-12",
+  "url": "https://www.youtube.com/watch?v=GAZGI2Kblxk",
+  "kind": "plan",
+  "title": "Forgelance feu : l’ordre pour éroder et lancer Muspel dans le même tour",
+  "context": "Dofus 3, PvP 3v3 Kolizéum, Forgelance feu, erreur analysée par le créateur ; le retour de la lance avec Crépuscule est dit par lui, mais absent de la fiche du sort ; vidéo du 2026-11-12, avant 3.8",
+  "steps": [
+   "Commencer par Crépuscule, qui retire la lance du sol",
+   "Poser Fer Rouge ensuite : la lance revient et la cible devient vulnérable",
+   "Lancer Muspel",
+   "Garder ses derniers PA pour un coup de plus"
+  ],
+  "fr": "Dans son combat, Nevalon lance Crépuscule trop tard. Il doit payer 1 PA pour reposer sa lance et perd des dégâts. Place l’érosion au début.",
+  "en": "In his match, Nevalon casts Crépuscule too late. He has to pay 1 AP to put the lance back and loses damage. Put the erosion first.",
+  "tags": [
+   "dofus",
+   "forgelance",
+   "pvp",
+   "kolizeum",
+   "3v3",
+   "feu",
+   "rotation",
+   "erosion",
+   "muspel"
+  ],
+  "level": "mid",
+  "stuff_links": [],
+  "sorts": [
+   "Crépuscule",
+   "Fer Rouge",
+   "Muspel",
+   "Épilogue"
+  ],
+  "verif": "douteux"
+ },
+ {
+  "video": "GAZGI2Kblxk",
+  "channel": "Nevalon",
+  "date": "2026-11-12",
+  "url": "https://www.youtube.com/watch?v=GAZGI2Kblxk",
+  "kind": "tip",
+  "title": "Muspel : garde-le pour au moins deux ou trois cibles",
+  "context": "Dofus 3, PvP 3v3 Kolizéum, Forgelance feu ; vidéo du 2026-11-12, avant 3.8",
+  "steps": [],
+  "fr": "Sur un seul adversaire, Lance à Incendie est plus rentable. À partir de deux cibles, Nevalon passe à Muspel. Cherche l’angle avant de dépenser tes PA.",
+  "en": "On a single opponent, Lance à Incendie is better value. From two targets, Nevalon switches to Muspel. Look for the angle before spending your AP.",
+  "tags": [
+   "dofus",
+   "forgelance",
+   "pvp",
+   "kolizeum",
+   "3v3",
+   "feu",
+   "zone",
+   "muspel"
+  ],
+  "level": "low",
+  "stuff_links": [],
+  "sorts": [
+   "Muspel",
+   "Lance à Incendie"
+  ],
+  "verif": "ok"
+ },
+ {
+  "video": "GAZGI2Kblxk",
+  "channel": "Nevalon",
+  "date": "2026-11-12",
+  "url": "https://www.youtube.com/watch?v=GAZGI2Kblxk",
+  "kind": "plan",
+  "title": "Forgelance feu : Holmgang pour bloquer un adversaire contre toi",
+  "context": "Dofus 3, PvP 3v3 Kolizéum, Forgelance feu, contre un Écaflip puis un Sadida ; vidéo du 2026-11-12, avant 3.8",
+  "steps": [
+   "Se coller à la cible",
+   "Poser sa lance si besoin, puis finir son tour avec Holmgang",
+   "Laisser l’adversaire bouger : il est ramené vers toi",
+   "Profiter de la forte réduction des dégâts à distance, 35 % dans son exemple"
+  ],
+  "fr": "L’Écaflip essaie de partir et revient aussitôt au contact. Le Sadida, lui, ne peut plus s’éloigner ni te repousser. C’est aussi une bonne protection contre un Éliotrope qui tape de loin.",
+  "en": "The Ecaflip tries to leave and is pulled straight back. The Sadida can no longer get away or push you. It also protects you against an Eliotrope hitting from afar.",
+  "tags": [
+   "dofus",
+   "forgelance",
+   "pvp",
+   "kolizeum",
+   "3v3",
+   "ecaflip",
+   "sadida",
+   "eliotrope",
+   "controle",
+   "holmgang"
+  ],
+  "level": "mid",
+  "stuff_links": [],
+  "sorts": [
+   "Holmgang"
+  ],
+  "verif": "ok"
+ },
+ {
+  "video": "GAZGI2Kblxk",
+  "channel": "Nevalon",
+  "date": "2026-11-12",
+  "url": "https://www.youtube.com/watch?v=GAZGI2Kblxk",
+  "kind": "counter",
+  "title": "Contre un Iop poussée : Poinçon, bouclier et lance dans le dos",
+  "context": "Dofus 3, PvP 3v3 Kolizéum, Forgelance feu contre Iop poussée, Éliotrope et Sadida ; vidéo du 2026-11-12, avant 3.8",
+  "steps": [
+   "Lancer Poinçon sur tes alliés groupés : personne ne peut plus être poussé",
+   "Ajouter Phalange pour la résistance poussée",
+   "Poser ta lance derrière toi pour bloquer la poussée",
+   "Prévoir un Forgelave dans le stuff"
+  ],
+  "fr": "Nevalon le conseille surtout sur les cartes pleines de murs. L’Iop adverse se retrouve réduit à éroder. Indéplaçable, tu peux quand même utiliser tes sorts de saut.",
+  "en": "Nevalon likes it most on maps full of walls. The enemy Iop is left with nothing but erosion. Even while unmovable, you can still use your own jump spells.",
+  "tags": [
+   "dofus",
+   "forgelance",
+   "pvp",
+   "kolizeum",
+   "3v3",
+   "iop",
+   "poussee",
+   "forgelave",
+   "poincon",
+   "defense",
+   "matchup"
+  ],
+  "level": "mid",
+  "stuff_links": [],
+  "sorts": [
+   "Poinçon",
+   "Phalange",
+   "Épilogue"
+  ],
+  "verif": "ok"
+ },
+ {
+  "video": "GAZGI2Kblxk",
+  "channel": "Nevalon",
+  "date": "2026-11-12",
+  "url": "https://www.youtube.com/watch?v=GAZGI2Kblxk",
+  "kind": "plan",
+  "title": "Trio Forgelance feu, Iop poussée et Sadida : qui fait quoi",
+  "context": "Dofus 3, PvP 3v3 Kolizéum, premier combat de la vidéo, contre Écaflip, Crâ et Iop ; vidéo du 2026-11-12, avant 3.8",
+  "steps": [
+   "Le Forgelance protège l’Iop et lui donne des PM",
+   "L’Iop engage et pose l’érosion",
+   "Le Sadida infecte tout le monde et frappe en zone les cibles érodées",
+   "Le Forgelance groupe et lance Muspel",
+   "Tout le monde finit la cible la plus érodée"
+  ],
+  "fr": "Un érodeur, deux classes de zone, des soins et de la protection : Nevalon juge ce trio redoutable. L’Écaflip et le Crâ tombent presque ensemble.",
+  "en": "One eroder, two area classes, heals and protection: Nevalon rates this trio as brutal. The Ecaflip and the Cra go down almost together.",
+  "tags": [
+   "dofus",
+   "forgelance",
+   "pvp",
+   "kolizeum",
+   "3v3",
+   "compo",
+   "trio",
+   "iop",
+   "sadida",
+   "ecaflip",
+   "cra",
+   "erosion"
+  ],
+  "level": "mid",
+  "stuff_links": [],
+  "sorts": [
+   "Étreinte de Valkyr",
+   "Chevalerie",
+   "Muspel",
+   "Fer Rouge",
+   "Holmgang"
+  ],
+  "verif": "ok"
+ },
+ {
+  "video": "GAZGI2Kblxk",
+  "channel": "Nevalon",
+  "date": "2026-11-12",
+  "url": "https://www.youtube.com/watch?v=GAZGI2Kblxk",
+  "kind": "counter",
+  "title": "Contre un Éliotrope en équipe : ferme-lui ses portails",
+  "context": "Dofus 3, PvP 3v3 Kolizéum, Forgelance feu contre Éliotrope, Iop et Sadida ; vidéo du 2026-11-12, avant 3.8",
+  "steps": [
+   "Se placer, soi ou un allié, sur les portails pour les bloquer",
+   "Garder Holmgang ou un bouclier pour ses tours à distance",
+   "Donner des PM à l’allié qui doit le rattraper",
+   "Le frapper au contact s’il est bas et que tu as des dommages en mêlée"
+  ],
+  "fr": "L’Éliotrope a renvoyé l’Iop de Nevalon loin du combat pendant plusieurs tours. Une fois deux portails bloqués, il n’a presque plus rien pu faire.",
+  "en": "The Eliotrope kept sending Nevalon’s Iop far from the fight for several turns. Once two portals were blocked, he could hardly do anything.",
+  "tags": [
+   "dofus",
+   "forgelance",
+   "pvp",
+   "kolizeum",
+   "3v3",
+   "eliotrope",
+   "portails",
+   "matchup"
+  ],
+  "level": "high",
+  "stuff_links": [],
+  "sorts": [
+   "Holmgang",
+   "Phalange",
+   "Chevalerie",
+   "Lance-cyclone"
+  ],
+  "verif": "ok"
+ },
+ {
+  "video": "GAZGI2Kblxk",
+  "channel": "Nevalon",
+  "date": "2026-11-12",
+  "url": "https://www.youtube.com/watch?v=GAZGI2Kblxk",
+  "kind": "tip",
+  "title": "Forgelance : laisse l’érosion à un allié quand tu peux",
+  "context": "Dofus 3, PvP 3v3 Kolizéum, Forgelance feu ; vidéo du 2026-11-12, avant 3.8",
+  "steps": [],
+  "fr": "Nevalon trouve l’érosion peu pratique sur cette classe et ne la lance que si l’équipe n’en a pas. Avec un Iop qui érode, garde tes PA pour frapper.",
+  "en": "Nevalon finds erosion awkward on this class and only casts it when the team has none. With an Iop doing the job, keep your AP for damage.",
+  "tags": [
+   "dofus",
+   "forgelance",
+   "pvp",
+   "kolizeum",
+   "3v3",
+   "erosion",
+   "compo",
+   "iop"
+  ],
+  "level": "low",
+  "stuff_links": [],
+  "sorts": [
+   "Crépuscule"
+  ],
+  "verif": "ok"
+ },
+ {
+  "video": "GAZGI2Kblxk",
+  "channel": "Nevalon",
+  "date": "2026-11-12",
+  "url": "https://www.youtube.com/watch?v=GAZGI2Kblxk",
+  "kind": "tip",
+  "title": "Cible presque morte : vérifie tes dommages en mêlée",
+  "context": "Dofus 3, PvP 3v3 Kolizéum, Forgelance feu, erreur analysée par le créateur ; vidéo du 2026-11-12, avant 3.8",
+  "steps": [],
+  "fr": "Nevalon s’éloigne de l’Éliotrope au lieu de le frapper au contact. Son bonus de mêlée aurait suffi à le tuer, et le combat dure deux ou trois tours de plus.",
+  "en": "Nevalon moves away from the Eliotrope instead of hitting him up close. His melee bonus would have been enough for the kill, and the fight drags on two or three more turns.",
+  "tags": [
+   "dofus",
+   "forgelance",
+   "pvp",
+   "kolizeum",
+   "3v3",
+   "melee",
+   "eliotrope",
+   "achever",
+   "erreur"
+  ],
+  "level": "low",
+  "stuff_links": [],
+  "sorts": [],
+  "verif": "ok"
+ },
+ {
+  "video": "GAZGI2Kblxk",
+  "channel": "Nevalon",
+  "date": "2026-11-12",
+  "url": "https://www.youtube.com/watch?v=GAZGI2Kblxk",
+  "kind": "tip",
+  "title": "Sadida contre un Forgelance : garde tes distances au tour 1",
+  "context": "Dofus 3, PvP 3v3 Kolizéum, côté Sadida, erreur de l’adversaire relevée par le créateur ; vidéo du 2026-11-12, avant 3.8",
+  "steps": [],
+  "fr": "Le Sadida adverse fonce dès le premier tour et reste coincé au contact. Selon Nevalon, c’est ce qui fait perdre son équipe. Joue de loin, tu n’as pas besoin d’avancer.",
+  "en": "The enemy Sadida rushes in on turn one and gets stuck in melee. For Nevalon, that is what costs his team the match. Play from afar, you do not need to move up.",
+  "tags": [
+   "dofus",
+   "forgelance",
+   "pvp",
+   "kolizeum",
+   "3v3",
+   "sadida",
+   "placement",
+   "erreur"
+  ],
+  "level": "low",
+  "stuff_links": [],
+  "sorts": [],
+  "verif": "ok"
+ },
+ {
+  "video": "gpjhQBtYkxw",
+  "channel": "Tenmalexis",
+  "date": "2026-11-15",
+  "url": "https://www.youtube.com/watch?v=gpjhQBtYkxw",
+  "kind": "build",
+  "title": "Forgelance feu/eau/air do crit : le mode de farm à tout faire",
+  "context": "Dofus 3, PvM, farm, donjons et combats à distance, Forgelance feu, eau et air ; vidéo du 2026-11-15, avant 3.8 (3.7)",
+  "steps": [
+   "Prendre deux pièces de Padgref, deux d’Atcham, deux de Crocuzko et trois du Strigide",
+   "Mettre un exo PA sur le Strigide, et un Kokulte en familier",
+   "Ajouter Arcaniste et Impétueux",
+   "Répartir les points : intelligence d’abord, puis chance, un peu d’agilité",
+   "Arriver à 12 PA, 5 PM et 6 PO"
+  ],
+  "fr": "C’est l’un des deux modes que Tenmalexis conseille d’avoir. Il groupe tout de suite avec Moulin Rouge et s’adapte aux résistances des monstres. L’Abyssal est facultatif.",
+  "en": "This is one of the two sets Tenmalexis says you should own. It groups at once with Moulin Rouge and adapts to monster resistances. The Abyssal is optional.",
+  "tags": [
+   "dofus",
+   "forgelance",
+   "pvm",
+   "feu",
+   "eau",
+   "air",
+   "do-crit",
+   "farm",
+   "multi",
+   "equipement",
+   "padgref",
+   "atcham",
+   "crocuzko",
+   "strigide"
+  ],
+  "level": "high",
+  "stuff_links": [
+   {
+    "label": "Forgelance feu / eau / air docrit",
+    "url": "https://d-bk.net/fr/d/1bTtQ"
+   },
+   {
+    "label": "Forgelance terre / eau / air docrit",
+    "url": "https://d-bk.net/fr/d/1bTua"
+   },
+   {
+    "label": "Forgelance terre / feu docrit – Songes Infinis",
+    "url": "https://d-bk.net/fr/d/1a931"
+   },
+   {
+    "label": "Forgelance feu docrit",
+    "url": "https://d-bk.net/fr/d/1bWJs"
+   }
+  ],
+  "sorts": [
+   "Moulin Rouge",
+   "Lance du Lac",
+   "Fer Rouge",
+   "Moulin à Vent",
+   "Pluie d’Airain",
+   "Javelot-foudre",
+   "Elding",
+   "Muspel",
+   "Dégagement",
+   "Vajra"
+  ],
+  "verif": "ok"
+ },
+ {
+  "video": "gpjhQBtYkxw",
+  "channel": "Tenmalexis",
+  "date": "2026-11-15",
+  "url": "https://www.youtube.com/watch?v=gpjhQBtYkxw",
+  "kind": "build",
+  "title": "Forgelance terre/eau/air do crit : sans le feu",
+  "context": "Dofus 3, PvM, Forgelance terre et eau avec une base d’agilité ; vidéo du 2026-11-15, avant 3.8 (3.7)",
+  "steps": [
+   "Prendre deux pièces d’Ogivol, trois de Culbutœuf et trois du Strigide",
+   "Ajouter une Bague de Corruption et un Kokulte",
+   "Choisir entre Pourpre et Arcaniste",
+   "Mettre surtout des points en chance, avec environ 620 d’agilité",
+   "Choisir ses variantes avant chaque combat"
+  ],
+  "fr": "Tenmalexis le trouve plus difficile à jouer : sans Moulin Rouge, grouper les monstres prend plus de temps. Il est bien dans certains combats, moins pour le farm.",
+  "en": "Tenmalexis finds it harder to play: without Moulin Rouge, grouping monsters takes longer. It is good in some fights, less so for farming.",
+  "tags": [
+   "dofus",
+   "forgelance",
+   "pvm",
+   "terre",
+   "eau",
+   "air",
+   "do-crit",
+   "equipement",
+   "ogivol",
+   "culbutoeuf",
+   "strigide",
+   "corruption"
+  ],
+  "level": "high",
+  "stuff_links": [
+   {
+    "label": "Forgelance terre / eau / air docrit",
+    "url": "https://d-bk.net/fr/d/1bTua"
+   },
+   {
+    "label": "Forgelance feu / eau / air docrit",
+    "url": "https://d-bk.net/fr/d/1bTtQ"
+   },
+   {
+    "label": "Forgelance terre / feu docrit – Songes Infinis",
+    "url": "https://d-bk.net/fr/d/1a931"
+   },
+   {
+    "label": "Forgelance feu docrit",
+    "url": "https://d-bk.net/fr/d/1bWJs"
+   }
+  ],
+  "sorts": [
+   "Lance du Lac",
+   "Terre du Milieu",
+   "Jormun",
+   "Pluie d’Airain",
+   "Ydra",
+   "Elding",
+   "Javelot-foudre",
+   "Effondrement"
+  ],
+  "verif": "ok"
+ },
+ {
+  "video": "gpjhQBtYkxw",
+  "channel": "Tenmalexis",
+  "date": "2026-11-15",
+  "url": "https://www.youtube.com/watch?v=gpjhQBtYkxw",
+  "kind": "build",
+  "title": "Forgelance terre/feu do crit (Songes) : le mode préféré de Tenmalexis",
+  "context": "Dofus 3, PvM, Songes Infinis, Forgelance terre et feu ; vidéo du 2026-11-15, avant 3.8 (3.7)",
+  "steps": [
+   "Prendre l’Ardeur d’Oto Mustam et le Jugement de Thanatena",
+   "Ajouter deux pièces de Crocuzko, trois du Bonimenteur et deux du Katcheur, pour l’initiative",
+   "Mettre la prysmaradite Prycipithon Iridescente ; la remplacer par un Ocre hors des Songes",
+   "Donner un peu plus de points à la force qu’à l’intelligence, pour Ydra",
+   "Choisir Vajra ou Kyrja selon le besoin de déplacement"
+  ],
+  "fr": "Tout est fait pour le tour 1 : regrouper, frapper et tuer avant que les monstres jouent. C’est, avec le mode feu/eau/air, celui qu’il conseille de garder.",
+  "en": "Everything is built for turn 1: group, hit and kill before the monsters act. Along with the fire/water/air set, it is the one he tells you to keep.",
+  "tags": [
+   "dofus",
+   "forgelance",
+   "pvm",
+   "terre",
+   "feu",
+   "do-crit",
+   "songes",
+   "initiative",
+   "equipement",
+   "bonimenteur",
+   "katcheur",
+   "crocuzko",
+   "oto-mustam",
+   "thanatena"
+  ],
+  "level": "high",
+  "stuff_links": [
+   {
+    "label": "Forgelance terre / feu docrit – Songes Infinis",
+    "url": "https://d-bk.net/fr/d/1a931"
+   },
+   {
+    "label": "Forgelance feu / eau / air docrit",
+    "url": "https://d-bk.net/fr/d/1bTtQ"
+   },
+   {
+    "label": "Forgelance terre / eau / air docrit",
+    "url": "https://d-bk.net/fr/d/1bTua"
+   },
+   {
+    "label": "Forgelance feu docrit",
+    "url": "https://d-bk.net/fr/d/1bWJs"
+   }
+  ],
+  "sorts": [
+   "Lance-pierre",
+   "Épilogue",
+   "Moulin Rouge",
+   "Terre du Milieu",
+   "Fer Rouge",
+   "Pluie d’Airain",
+   "Ydra",
+   "Vajra"
+  ],
+  "verif": "ok"
+ },
+ {
+  "video": "gpjhQBtYkxw",
+  "channel": "Tenmalexis",
+  "date": "2026-11-15",
+  "url": "https://www.youtube.com/watch?v=gpjhQBtYkxw",
+  "kind": "build",
+  "title": "Forgelance feu do crit : un PM de plus à chaque kill",
+  "context": "Dofus 3, PvM, Songes et farm, Forgelance feu ; vidéo du 2026-11-15, avant 3.8 (3.7)",
+  "steps": [
+   "Prendre trois pièces de Guerre et la Hachebarde de Guerre",
+   "Ajouter trois pièces du Bonimenteur et deux du Katcheur",
+   "Mettre Ocre, Pourpre et Turquoise, avec un Kokulte",
+   "Compléter avec Arcaniste et Savant majeur, ou Astucieux si le critique suffit",
+   "Viser au moins 86 % de critique"
+  ],
+  "fr": "Avec la Hachebarde, chaque kill te donne 1 PM jusqu’à la fin du combat, cinq fois au plus. Tenmalexis le conseille pourtant en dernier : quand Muspel n’est pas prêt, tu ne sais plus quoi faire de tes PA. Il n’a pas de portée, et n’en a presque pas besoin.",
+  "en": "With the Hachebarde, each kill gives you 1 MP until the fight ends, up to five times. Tenmalexis still ranks it last: when Muspel is not ready, you run out of things to spend AP on. It has no range and hardly needs any.",
+  "tags": [
+   "dofus",
+   "forgelance",
+   "pvm",
+   "feu",
+   "do-crit",
+   "equipement",
+   "guerre",
+   "bonimenteur",
+   "katcheur",
+   "critique"
+  ],
+  "level": "high",
+  "stuff_links": [
+   {
+    "label": "Forgelance feu docrit",
+    "url": "https://d-bk.net/fr/d/1bWJs"
+   },
+   {
+    "label": "Forgelance feu / eau / air docrit",
+    "url": "https://d-bk.net/fr/d/1bTtQ"
+   },
+   {
+    "label": "Forgelance terre / eau / air docrit",
+    "url": "https://d-bk.net/fr/d/1bTua"
+   },
+   {
+    "label": "Forgelance terre / feu docrit – Songes Infinis",
+    "url": "https://d-bk.net/fr/d/1a931"
+   }
+  ],
+  "sorts": [
+   "Prélude au Fer",
+   "Éclipse",
+   "Fer Rouge",
+   "Lance à Incendie",
+   "Moulin Rouge",
+   "Muspel"
+  ],
+  "verif": "corrige"
+ },
+ {
+  "video": "gpjhQBtYkxw",
+  "channel": "Tenmalexis",
+  "date": "2026-11-15",
+  "url": "https://www.youtube.com/watch?v=gpjhQBtYkxw",
+  "kind": "tier",
+  "title": "Quels stuffs Forgelance avoir en priorité, selon Tenmalexis",
+  "context": "Dofus 3, PvM, avis daté du créateur, pas un fait ; vidéo du 2026-11-15, avant 3.8 (3.7)",
+  "steps": [],
+  "fr": "Il garderait deux modes : feu/eau/air pour le farm et terre/feu pour les Songes. Le terre/eau/air et le feu seul sont pour lui des bonus, utiles dans certaines situations.",
+  "en": "He would keep two sets: fire/water/air for farming and earth/fire for the Songes. Earth/water/air and pure fire are extras to him, useful in some situations.",
+  "tags": [
+   "dofus",
+   "forgelance",
+   "pvm",
+   "avis",
+   "tier-list",
+   "farm",
+   "songes",
+   "do-crit"
+  ],
+  "level": "low",
+  "stuff_links": [],
+  "sorts": [],
+  "verif": "ok"
+ },
+ {
+  "video": "gpjhQBtYkxw",
+  "channel": "Tenmalexis",
+  "date": "2026-11-15",
+  "url": "https://www.youtube.com/watch?v=gpjhQBtYkxw",
+  "kind": "plan",
+  "title": "Forgelance feu/eau/air : nettoyer un groupe de monstres",
+  "context": "Dofus 3, PvM, farm, Forgelance feu, eau et air ; vidéo du 2026-11-15, avant 3.8 (3.7)",
+  "steps": [
+   "Tour 1 : grouper avec Moulin Rouge",
+   "Frapper avec Lance du Lac, et poser Fer Rouge pour la vulnérabilité",
+   "Finir avec Moulin à Vent pour les 3 PA restants",
+   "Tour 2 : grouper large avec Elding, puis Fer Rouge",
+   "Lancer Pluie d’Airain pour 2 PA, puis Muspel"
+  ],
+  "fr": "Elding et Muspel arrivent au tour 2 : c’est là que le mode devient vraiment fort. Fer Rouge augmente les dégâts pendant deux tours, donc place-le avant le gros sort.",
+  "en": "Elding and Muspel unlock on turn 2, and that is when the set really shines. Fer Rouge raises damage for two turns, so place it before the big spell.",
+  "tags": [
+   "dofus",
+   "forgelance",
+   "pvm",
+   "feu",
+   "eau",
+   "air",
+   "farm",
+   "rotation",
+   "zone"
+  ],
+  "level": "mid",
+  "stuff_links": [],
+  "sorts": [
+   "Moulin Rouge",
+   "Lance du Lac",
+   "Fer Rouge",
+   "Moulin à Vent",
+   "Elding",
+   "Pluie d’Airain",
+   "Muspel"
+  ],
+  "verif": "ok"
+ },
+ {
+  "video": "gpjhQBtYkxw",
+  "channel": "Tenmalexis",
+  "date": "2026-11-15",
+  "url": "https://www.youtube.com/watch?v=gpjhQBtYkxw",
+  "kind": "plan",
+  "title": "Forgelance feu/eau/air : tenir un boss à distance",
+  "context": "Dofus 3, PvM, boss seul avec beaucoup de points de vie, Forgelance feu, eau et air ; vidéo du 2026-11-15, avant 3.8 (3.7)",
+  "steps": [
+   "S’aligner avec le boss et lancer Javelot-foudre ou Lance-cyclone",
+   "Placer Pluie d’Airain avant de pousser",
+   "Le faire passer de l’autre côté de la lance avec Moulin à Vent",
+   "Ajouter Fer Rouge s’il reste des PA",
+   "L’envoyer au loin avec Dégagement",
+   "Recommencer à chaque retour"
+  ],
+  "fr": "Le boss passe son temps à revenir vers toi. Tenmalexis le garde ainsi à distance sans prendre de dégâts.",
+  "en": "The boss spends its turns walking back to you. This is how Tenmalexis keeps it away without taking damage.",
+  "tags": [
+   "dofus",
+   "forgelance",
+   "pvm",
+   "feu",
+   "eau",
+   "air",
+   "boss",
+   "distance",
+   "poussee",
+   "rotation"
+  ],
+  "level": "mid",
+  "stuff_links": [],
+  "sorts": [
+   "Javelot-foudre",
+   "Lance-cyclone",
+   "Pluie d’Airain",
+   "Moulin à Vent",
+   "Fer Rouge",
+   "Dégagement"
+  ],
+  "verif": "corrige"
+ },
+ {
+  "video": "gpjhQBtYkxw",
+  "channel": "Tenmalexis",
+  "date": "2026-11-15",
+  "url": "https://www.youtube.com/watch?v=gpjhQBtYkxw",
+  "kind": "plan",
+  "title": "Forgelance terre/eau/air : grouper avec Elding, finir avec Ydra",
+  "context": "Dofus 3, PvM, Forgelance terre, eau et air ; vidéo du 2026-11-15, avant 3.8 (3.7)",
+  "steps": [
+   "Tour 1 : Lance du Lac, puis Terre du Milieu si plusieurs cibles sont dans la zone",
+   "Compléter avec Effondrement et Jormun, ou Pluie d’Airain et Ydra",
+   "Tour 2 : grouper tout le monde avec Elding",
+   "Lancer Terre du Milieu et Pluie d’Airain",
+   "Finir avec Ydra, qui réduit aussi les dommages reçus"
+  ],
+  "fr": "Jormun sert aussi à récupérer ta lance. Prends Javelot-foudre quand les ennemis sont peu nombreux ou alignés, Lance-pierre quand ils sont bien groupés.",
+  "en": "Jormun also brings your lance back. Pick Javelot-foudre when enemies are few or lined up, Lance-pierre when they are tightly grouped.",
+  "tags": [
+   "dofus",
+   "forgelance",
+   "pvm",
+   "terre",
+   "eau",
+   "air",
+   "rotation",
+   "zone"
+  ],
+  "level": "mid",
+  "stuff_links": [],
+  "sorts": [
+   "Lance du Lac",
+   "Terre du Milieu",
+   "Effondrement",
+   "Jormun",
+   "Pluie d’Airain",
+   "Ydra",
+   "Elding",
+   "Javelot-foudre",
+   "Lance-pierre"
+  ],
+  "verif": "ok"
+ },
+ {
+  "video": "gpjhQBtYkxw",
+  "channel": "Tenmalexis",
+  "date": "2026-11-15",
+  "url": "https://www.youtube.com/watch?v=gpjhQBtYkxw",
+  "kind": "plan",
+  "title": "Forgelance terre/feu en Songes : le tour 1 qui vide la salle",
+  "context": "Dofus 3, PvM, Songes Infinis, Forgelance terre et feu ; vidéo du 2026-11-15, avant 3.8 (3.7)",
+  "steps": [
+   "Poser la lance avec Lance-pierre, ou Épilogue si tu es trop loin",
+   "Grouper avec Moulin Rouge",
+   "Lancer Terre du Milieu puis Fer Rouge",
+   "Ajouter Pluie d’Airain",
+   "Finir avec Ydra"
+  ],
+  "fr": "Ydra se lance dès le tour 1, alors que Muspel attend le tour 2. C’est ce qui rend ce mode si bon en Songes.",
+  "en": "Ydra can be cast on turn 1, while Muspel has to wait for turn 2. That is what makes this set so good in the Songes.",
+  "tags": [
+   "dofus",
+   "forgelance",
+   "pvm",
+   "terre",
+   "feu",
+   "songes",
+   "tour-1",
+   "rotation"
+  ],
+  "level": "mid",
+  "stuff_links": [],
+  "sorts": [
+   "Lance-pierre",
+   "Épilogue",
+   "Moulin Rouge",
+   "Terre du Milieu",
+   "Fer Rouge",
+   "Pluie d’Airain",
+   "Ydra"
+  ],
+  "verif": "ok"
+ },
+ {
+  "video": "gpjhQBtYkxw",
+  "channel": "Tenmalexis",
+  "date": "2026-11-15",
+  "url": "https://www.youtube.com/watch?v=gpjhQBtYkxw",
+  "kind": "tip",
+  "title": "Terre du Milieu ou Fer Rouge d’abord ? Compte les cibles",
+  "context": "Dofus 3, PvM, Songes Infinis, Forgelance terre et feu ; vidéo du 2026-11-15, avant 3.8 (3.7)",
+  "steps": [],
+  "fr": "Plusieurs ennemis dans la zone : commence par Terre du Milieu, qui te donne plus de puissance. Un ou deux seulement : Fer Rouge d’abord, pour la vulnérabilité.",
+  "en": "Several enemies in the area: start with Terre du Milieu, which gives you more power. Only one or two: Fer Rouge first, for the vulnerability.",
+  "tags": [
+   "dofus",
+   "forgelance",
+   "pvm",
+   "terre",
+   "feu",
+   "songes",
+   "ordre-des-sorts"
+  ],
+  "level": "low",
+  "stuff_links": [],
+  "sorts": [
+   "Terre du Milieu",
+   "Fer Rouge"
+  ],
+  "verif": "ok"
+ },
+ {
+  "video": "gpjhQBtYkxw",
+  "channel": "Tenmalexis",
+  "date": "2026-11-15",
+  "url": "https://www.youtube.com/watch?v=gpjhQBtYkxw",
+  "kind": "plan",
+  "title": "Songes : le duo Forgelance et Sacrieur",
+  "context": "Dofus 3, PvM, Songes Infinis, duo Forgelance terre/feu et Sacrieur de Guerre ; vidéo du 2026-11-15, avant 3.8 (3.7)",
+  "steps": [
+   "Le Forgelance joue en premier, groupe les monstres et prend ses kills",
+   "Le Sacrieur arrive juste après et nettoie le reste"
+  ],
+  "fr": "Tenmalexis le place juste derrière le duo de Sadida parmi les plus forts du jeu. C’est un avis daté de novembre 2026.",
+  "en": "Tenmalexis ranks it just behind the double Sadida duo among the strongest in the game. That opinion dates from November 2026.",
+  "tags": [
+   "dofus",
+   "forgelance",
+   "pvm",
+   "duo",
+   "compo",
+   "sacrieur",
+   "songes",
+   "terre",
+   "feu"
+  ],
+  "level": "low",
+  "stuff_links": [],
+  "sorts": [
+   "Moulin Rouge",
+   "Ydra"
+  ],
+  "verif": "ok"
+ },
+ {
+  "video": "gpjhQBtYkxw",
+  "channel": "Tenmalexis",
+  "date": "2026-11-15",
+  "url": "https://www.youtube.com/watch?v=gpjhQBtYkxw",
+  "kind": "plan",
+  "title": "Forgelance feu : préparer le tour avec Éclipse",
+  "context": "Dofus 3, PvM, Forgelance feu ; vidéo du 2026-11-15, avant 3.8 (3.7)",
+  "steps": [
+   "Se booster avec Prélude au Fer",
+   "Deviner où les monstres finiront leur tour et y viser Éclipse",
+   "Au tour suivant, lancer Fer Rouge ; reposer la lance avec Lance à Incendie si besoin",
+   "Grouper avec Moulin Rouge",
+   "Finir avec Muspel"
+  ],
+  "fr": "Le mode dépend beaucoup de ta lecture des déplacements. Attention, Moulin Rouge ne touche pas les monstres en diagonale.",
+  "en": "The set relies a lot on reading where monsters will walk. Careful, Moulin Rouge does not hit monsters on the diagonals.",
+  "tags": [
+   "dofus",
+   "forgelance",
+   "pvm",
+   "feu",
+   "eclipse",
+   "rotation",
+   "placement"
+  ],
+  "level": "mid",
+  "stuff_links": [],
+  "sorts": [
+   "Prélude au Fer",
+   "Éclipse",
+   "Fer Rouge",
+   "Lance à Incendie",
+   "Moulin Rouge",
+   "Muspel"
+  ],
+  "verif": "ok"
+ },
+ {
+  "video": "RMj3rytQqhI",
+  "channel": "Aky",
+  "date": "2026-11-15",
+  "url": "https://www.youtube.com/watch?v=RMj3rytQqhI",
+  "kind": "tip",
+  "title": "Forgelance : comprendre l’état armé et l’état désarmé",
+  "context": "Dofus 3, PvM, Forgelance, base de la classe ; vidéo du 2026-11-15, avant 3.8",
+  "steps": [],
+  "fr": "Tu es armé si tu portes ta lance ou si tu es dans son rayon. Plus loin, tu es désarmé et beaucoup de sorts partent de la lance, ou ne partent plus. Essaie d’être de nouveau armé au début de ton prochain tour.",
+  "en": "You are armed when you carry your lance or stand within its radius. Further away you are disarmed, and many spells start from the lance or cannot be cast. Try to be armed again by your next turn.",
+  "tags": [
+   "dofus",
+   "forgelance",
+   "pvm",
+   "debutant",
+   "lance",
+   "mecanique"
+  ],
+  "level": "low",
+  "stuff_links": [],
+  "sorts": [],
+  "verif": "ok"
+ },
+ {
+  "video": "RMj3rytQqhI",
+  "channel": "Aky",
+  "date": "2026-11-15",
+  "url": "https://www.youtube.com/watch?v=RMj3rytQqhI",
+  "kind": "tip",
+  "title": "Forgelance : deux façons de récupérer ta lance",
+  "context": "Dofus 3, PvM, Forgelance, base de la classe ; vidéo du 2026-11-15, avant 3.8",
+  "steps": [],
+  "fr": "Lance un sort qui la retire, comme Charge Héroïque ou Chevalerie, ou laisse un monstre ou un allié la détruire. Calcule bien : si elle survit avec 20 points de vie, le tour suivant te coûtera cher en PA.",
+  "en": "Cast a spell that removes it, like Charge Héroïque or Chevalerie, or let a monster or an ally destroy it. Count carefully: if the lance survives on 20 HP, your next turn will cost a lot of AP.",
+  "tags": [
+   "dofus",
+   "forgelance",
+   "pvm",
+   "debutant",
+   "lance",
+   "mecanique"
+  ],
+  "level": "low",
+  "stuff_links": [],
+  "sorts": [
+   "Charge Héroïque",
+   "Chevalerie",
+   "Talon d’Argile",
+   "Kyrja",
+   "Fente",
+   "Jormun",
+   "Ydra"
+  ],
+  "verif": "corrige"
+ },
+ {
+  "video": "RMj3rytQqhI",
+  "channel": "Aky",
+  "date": "2026-11-15",
+  "url": "https://www.youtube.com/watch?v=RMj3rytQqhI",
+  "kind": "tip",
+  "title": "Forgelance : place tes boosts en étant armé",
+  "context": "Dofus 3, PvM, Forgelance, base de la classe ; vidéo du 2026-11-15, avant 3.8",
+  "steps": [],
+  "fr": "Phalange et Prélude au Fer partent de ta lance quand tu es loin d’elle. Tu risques alors de ne pas te booster toi-même. Lance-les près d’elle ou en la portant.",
+  "en": "Phalange and Prélude au Fer start from your lance when you are far from it. You may then miss yourself. Cast them near it or while carrying it.",
+  "tags": [
+   "dofus",
+   "forgelance",
+   "pvm",
+   "debutant",
+   "lance",
+   "boost",
+   "bouclier"
+  ],
+  "level": "low",
+  "stuff_links": [],
+  "sorts": [
+   "Phalange",
+   "Prélude au Fer"
+  ],
+  "verif": "ok"
+ },
+ {
+  "video": "RMj3rytQqhI",
+  "channel": "Aky",
+  "date": "2026-11-15",
+  "url": "https://www.youtube.com/watch?v=RMj3rytQqhI",
+  "kind": "build",
+  "title": "Forgelance terre, du niveau 20 au niveau 83",
+  "context": "Dofus 3, PvM, leveling, Forgelance terre ; familier au choix ; vidéo du 2026-11-15, avant 3.8",
+  "steps": [
+   "Niveau 20 : Panoplie du Bouftou, Anneau du Piou Vert, Chacha ou Chienchien",
+   "Niveau 45 : quatre pièces du Kwak de Terre, trois de Rapiat, Scaranneau Vert et Bouclier Abraknyde, pour 8 PA et 4 PM",
+   "Niveau 63 : quatre pièces du Craqueleur, trois du guerrier albueran, Gelano, Caracoiffe et une dragodinde ivoire et pourpre, pour 10 PA et 4 PM",
+   "Niveau 83 : trois pièces du Wa Wobot, quatre Terrdala et Amublop Reinette Royale"
+  ],
+  "fr": "Avant le niveau 20, joue nu à Incarnam avec Estoc Brûlant et Effondrement. La dragodinde et le Gelano restent très longtemps : investis dedans.",
+  "en": "Before level 20, play without gear in Incarnam with Estoc Brûlant and Effondrement. The dragoturkey and the Gelano stay for a very long time, so invest in them.",
+  "tags": [
+   "dofus",
+   "forgelance",
+   "pvm",
+   "terre",
+   "leveling",
+   "equipement",
+   "bouftou",
+   "kwak",
+   "craqueleur",
+   "gelano"
+  ],
+  "level": "mid",
+  "stuff_links": [
+   {
+    "label": "Tous les stuffs dofusbook de la vidéo (bibliothèque Forgelance)",
+    "url": "https://www.dofusbook.net/desktop/fr/membre/978548-aky-gg/equipements?folder=1843767"
+   },
+   {
+    "label": "Dofusbook de Punsh (stuffs de leveling)",
+    "url": "https://www.dofusbook.net/desktop/fr/membre/84161-punshounet/equipements"
+   },
+   {
+    "label": "Stuffs sur Dofusbook (Aky)",
+    "url": "https://www.dofusbook.net/fr/membre/978548-aky-gg/equipements"
+   }
+  ],
+  "sorts": [
+   "Estoc Brûlant",
+   "Effondrement",
+   "Lance-pierre",
+   "Talon d’Argile",
+   "Kyrja",
+   "Prélude au Fer",
+   "Terre du Milieu",
+   "Chevalerie"
+  ],
+  "verif": "corrige"
+ },
+ {
+  "video": "RMj3rytQqhI",
+  "channel": "Aky",
+  "date": "2026-11-15",
+  "url": "https://www.youtube.com/watch?v=RMj3rytQqhI",
+  "kind": "build",
+  "title": "Forgelance terre, du niveau 110 au niveau 187",
+  "context": "Dofus 3, PvM, leveling, Forgelance terre ; partiel : le marteau du niveau 129 et un objet du niveau 158 sont mal entendus ; vidéo du 2026-11-15, avant 3.8",
+  "steps": [
+   "Niveau 110 : trois pièces du Dragon Cochon, trois du Rat Noir, Bouclier Terrdala, Gelano et Puissante Cape Fulgurante, avec Turbulent et Voyageur, pour 12 PA et 5 PM",
+   "Niveau 129 : trois pièces Ancestrales, trois du Wabbit Garou et un Gelano exo PM",
+   "Niveau 158 : trois pièces du Meulou, deux Zoth et deux de Brume, avec Voyageur",
+   "Niveau 187 : trois pièces de Boréale, trois Nécrotiques, un Cadran de Terre et L’Épée Nice"
+  ],
+  "fr": "Éclipse, au niveau 90, change tout. Vers 130, Aky trouve pourtant la terre seule de moins en moins compétitive, jusqu’à l’arrivée d’Ydra au niveau 165.",
+  "en": "Éclipse, at level 90, changes everything. Around 130, though, Aky finds pure earth less and less competitive, until Ydra arrives at level 165.",
+  "tags": [
+   "dofus",
+   "forgelance",
+   "pvm",
+   "terre",
+   "leveling",
+   "equipement",
+   "dragon-cochon",
+   "rat-noir",
+   "wabbit-garou",
+   "meulou",
+   "boreale"
+  ],
+  "level": "mid",
+  "stuff_links": [
+   {
+    "label": "Tous les stuffs dofusbook de la vidéo (bibliothèque Forgelance)",
+    "url": "https://www.dofusbook.net/desktop/fr/membre/978548-aky-gg/equipements?folder=1843767"
+   },
+   {
+    "label": "Dofusbook de Punsh (stuffs de leveling)",
+    "url": "https://www.dofusbook.net/desktop/fr/membre/84161-punshounet/equipements"
+   },
+   {
+    "label": "Stuffs sur Dofusbook (Aky)",
+    "url": "https://www.dofusbook.net/fr/membre/978548-aky-gg/equipements"
+   }
+  ],
+  "sorts": [
+   "Éclipse",
+   "Effondrement",
+   "Terre du Milieu",
+   "Ydra",
+   "Vajra",
+   "Phalange"
+  ],
+  "verif": "corrige"
+ },
+ {
+  "video": "RMj3rytQqhI",
+  "channel": "Aky",
+  "date": "2026-11-15",
+  "url": "https://www.youtube.com/watch?v=RMj3rytQqhI",
+  "kind": "plan",
+  "title": "Forgelance terre : les combos selon le niveau",
+  "context": "Dofus 3, PvM, leveling, Forgelance terre ; vidéo du 2026-11-15, avant 3.8",
+  "steps": [
+   "Dès le niveau 20 : Lance-pierre, puis Effondrement",
+   "Niveau 45, à 8 PA : ajouter Talon d’Argile pour reprendre la lance",
+   "Niveau 65 : Prélude au Fer et Terre du Milieu avant de frapper",
+   "Dès le niveau 165 : Éclipse un tour avant, puis Effondrement, Terre du Milieu et Ydra"
+  ],
+  "fr": "Lance-pierre se lance sans ligne de vue : cache-toi derrière le décor. C’est utile, car la terre est la voie la plus exposée.",
+  "en": "Lance-pierre needs no line of sight, so hide behind the scenery. That helps, since earth is the most exposed element.",
+  "tags": [
+   "dofus",
+   "forgelance",
+   "pvm",
+   "terre",
+   "leveling",
+   "combo",
+   "rotation"
+  ],
+  "level": "low",
+  "stuff_links": [],
+  "sorts": [
+   "Lance-pierre",
+   "Effondrement",
+   "Talon d’Argile",
+   "Prélude au Fer",
+   "Terre du Milieu",
+   "Éclipse",
+   "Ydra"
+  ],
+  "verif": "ok"
+ },
+ {
+  "video": "RMj3rytQqhI",
+  "channel": "Aky",
+  "date": "2026-11-15",
+  "url": "https://www.youtube.com/watch?v=RMj3rytQqhI",
+  "kind": "build",
+  "title": "Forgelance feu, du niveau 20 au niveau 86",
+  "context": "Dofus 3, PvM, leveling, Forgelance feu ; vidéo du 2026-11-15, avant 3.8",
+  "steps": [
+   "Niveau 20 : Panoplie du Bouftou, Anneau du Piou Rouge, Chacha ou Chienchien",
+   "Niveau 45 : quatre pièces du Kwak de Flammes, Abracaska, Bouclier hérissé du Prespic, Bottes du Directeur Grunob et Gantelet des Bouftons Rouges, pour 8 PA et 4 PM",
+   "Niveau 65 : dragodinde ivoire et orchidée, Gelano, Caracoiffe, Derma Tho, Amulette d’Hulkrap, Balgourde des Clairettes, Blopanneau Griotte et Cape du Wa Wabbit, pour 9 PA et 4 PM",
+   "Niveau 86 : quatre pièces du Craqueleur Légendaire et trois du Wa Wobot, pour 10 PA et 4 PM"
+  ],
+  "fr": "La voie la plus populaire de la classe. Tout s’accélère au niveau 55 avec Muspel et Kyrja : tu peux prendre plus de risques.",
+  "en": "The class’s most popular element. Everything speeds up at level 55 with Muspel and Kyrja: you can take more risks.",
+  "tags": [
+   "dofus",
+   "forgelance",
+   "pvm",
+   "feu",
+   "leveling",
+   "equipement",
+   "kwak",
+   "craqueleur",
+   "gelano"
+  ],
+  "level": "mid",
+  "stuff_links": [
+   {
+    "label": "Tous les stuffs dofusbook de la vidéo (bibliothèque Forgelance)",
+    "url": "https://www.dofusbook.net/desktop/fr/membre/978548-aky-gg/equipements?folder=1843767"
+   },
+   {
+    "label": "Dofusbook de Punsh (stuffs de leveling)",
+    "url": "https://www.dofusbook.net/desktop/fr/membre/84161-punshounet/equipements"
+   },
+   {
+    "label": "Stuffs sur Dofusbook (Aky)",
+    "url": "https://www.dofusbook.net/fr/membre/978548-aky-gg/equipements"
+   }
+  ],
+  "sorts": [
+   "Estoc Brûlant",
+   "Lance à Incendie",
+   "Muspel",
+   "Kyrja",
+   "Prélude au Fer",
+   "Terre du Milieu",
+   "Chevalerie",
+   "Poinçon"
+  ],
+  "verif": "corrige"
+ },
+ {
+  "video": "RMj3rytQqhI",
+  "channel": "Aky",
+  "date": "2026-11-15",
+  "url": "https://www.youtube.com/watch?v=RMj3rytQqhI",
+  "kind": "build",
+  "title": "Forgelance feu, du niveau 110 au niveau 160",
+  "context": "Dofus 3, PvM, leveling, Forgelance feu ; vidéo du 2026-11-15, avant 3.8",
+  "steps": [
+   "Niveau 110 : trois pièces du Rat Blanc, trois de Choudini, Marteau de la Terps et Puissante Cape Fulgurante, avec Turbulent et Voyageur, pour 12 PA et 5 PM",
+   "Niveau 130 : trois pièces du Royalmouth, trois du Corbac et un Gelano exo PM",
+   "Niveau 160 : trois pièces du Minotot, deux du Chêne Mou, deux Zoth et la Pupille de Madura",
+   "Au niveau 160, prendre les trophées 150, surtout Astucieux majeur"
+  ],
+  "fr": "Ce dernier stuff tient jusqu’au niveau 198. Aky conseille alors de passer en multi, sauf si tu adores le feu.",
+  "en": "That last set lasts until level 198. Aky then suggests going multi, unless you love fire.",
+  "tags": [
+   "dofus",
+   "forgelance",
+   "pvm",
+   "feu",
+   "leveling",
+   "equipement",
+   "rat-blanc",
+   "choudini",
+   "royalmouth",
+   "corbac",
+   "minotot"
+  ],
+  "level": "mid",
+  "stuff_links": [
+   {
+    "label": "Tous les stuffs dofusbook de la vidéo (bibliothèque Forgelance)",
+    "url": "https://www.dofusbook.net/desktop/fr/membre/978548-aky-gg/equipements?folder=1843767"
+   },
+   {
+    "label": "Dofusbook de Punsh (stuffs de leveling)",
+    "url": "https://www.dofusbook.net/desktop/fr/membre/84161-punshounet/equipements"
+   },
+   {
+    "label": "Stuffs sur Dofusbook (Aky)",
+    "url": "https://www.dofusbook.net/fr/membre/978548-aky-gg/equipements"
+   }
+  ],
+  "sorts": [
+   "Éclipse",
+   "Maelstrom",
+   "Moulin Rouge",
+   "Fente",
+   "Muspel",
+   "Fer Rouge"
+  ],
+  "verif": "ok"
+ },
+ {
+  "video": "RMj3rytQqhI",
+  "channel": "Aky",
+  "date": "2026-11-15",
+  "url": "https://www.youtube.com/watch?v=RMj3rytQqhI",
+  "kind": "plan",
+  "title": "Forgelance feu : les sorts qui changent ton leveling",
+  "context": "Dofus 3, PvM, leveling, Forgelance feu ; vidéo du 2026-11-15, avant 3.8",
+  "steps": [
+   "Niveau 30 : charger Lance à Incendie en la lançant plusieurs fois, son bonus dure trois tours",
+   "Niveau 55 : Terre du Milieu dès que possible, puis Muspel sur le groupe",
+   "Niveau 90 : préparer le tour suivant avec Éclipse",
+   "Niveau 145 : grouper avec Moulin Rouge avant Muspel",
+   "Niveau 155 : Fente pour 2 PA, qui déplace et reprend la lance",
+   "Niveau 185 : Fer Rouge pour la vulnérabilité"
+  ],
+  "fr": "Lance à Incendie se lance sur toi ou sur une cible sans poser ta lance. Tu gardes donc ta liberté de mouvement. Terre du Milieu n’arrive qu’au niveau 65.",
+  "en": "Lance à Incendie can target you or an enemy without planting your lance, so you stay free to move. Terre du Milieu only unlocks at level 65.",
+  "tags": [
+   "dofus",
+   "forgelance",
+   "pvm",
+   "feu",
+   "leveling",
+   "sorts",
+   "rotation"
+  ],
+  "level": "low",
+  "stuff_links": [],
+  "sorts": [
+   "Lance à Incendie",
+   "Terre du Milieu",
+   "Muspel",
+   "Éclipse",
+   "Moulin Rouge",
+   "Fente",
+   "Fer Rouge"
+  ],
+  "verif": "ok"
+ },
+ {
+  "video": "RMj3rytQqhI",
+  "channel": "Aky",
+  "date": "2026-11-15",
+  "url": "https://www.youtube.com/watch?v=RMj3rytQqhI",
+  "kind": "build",
+  "title": "Forgelance eau, du niveau 21 au niveau 83",
+  "context": "Dofus 3, PvM, leveling, Forgelance eau ; vidéo du 2026-11-15, avant 3.8",
+  "steps": [
+   "Niveau 21 : trois pièces Moskito, quatre du Piou Bleu, L’Ergot Mina et le Bouclier du Bouftou",
+   "Niveau 45 : Panoplie Akwadala, Abracaska et Gantelet du Real Boitar, pour 8 PA, 4 PM et 2 PO",
+   "Niveau 64 : dragodinde prune et indigo, Gelano, Caracoiffe, Cape du Wa Wabbit, Blopanneau Indigo, Bouclier du Bawbawe et quatre pièces du Craqueleur, pour 10 PA, 4 PM et 5 PO",
+   "Niveau 83 : quatre pièces du Chef Crocodaille et trois Ouroboulos, pour 10 PA, 4 PM et 6 PO"
+  ],
+  "fr": "L’eau se joue de loin : regarde la portée à chaque étape. Le début est lent en zone, jusqu’à Jormun au niveau 75. L’Examinateur du niveau 64 est un luxe.",
+  "en": "Water is played from afar, so check range at each step. Area damage is slow at first, until Jormun at level 75. The Examinateur trophy at level 64 is a luxury.",
+  "tags": [
+   "dofus",
+   "forgelance",
+   "pvm",
+   "eau",
+   "leveling",
+   "equipement",
+   "portee",
+   "akwadala",
+   "craqueleur",
+   "crocodaille"
+  ],
+  "level": "mid",
+  "stuff_links": [
+   {
+    "label": "Tous les stuffs dofusbook de la vidéo (bibliothèque Forgelance)",
+    "url": "https://www.dofusbook.net/desktop/fr/membre/978548-aky-gg/equipements?folder=1843767"
+   },
+   {
+    "label": "Dofusbook de Punsh (stuffs de leveling)",
+    "url": "https://www.dofusbook.net/desktop/fr/membre/84161-punshounet/equipements"
+   },
+   {
+    "label": "Stuffs sur Dofusbook (Aky)",
+    "url": "https://www.dofusbook.net/fr/membre/978548-aky-gg/equipements"
+   }
+  ],
+  "sorts": [
+   "Trident de la Mer",
+   "Lance du Lac",
+   "Balestra",
+   "Kyrja",
+   "Prélude au Fer",
+   "Jormun",
+   "Chevalerie"
+  ],
+  "verif": "corrige"
+ },
+ {
+  "video": "RMj3rytQqhI",
+  "channel": "Aky",
+  "date": "2026-11-15",
+  "url": "https://www.youtube.com/watch?v=RMj3rytQqhI",
+  "kind": "build",
+  "title": "Forgelance eau, du niveau 110 au niveau 198",
+  "context": "Dofus 3, PvM, leveling, Forgelance eau ; vidéo du 2026-11-15, avant 3.8",
+  "steps": [
+   "Niveau 110 : trois pièces du Rat Blanc, trois de Choudini, Pelle Vaidaire et Puissante Cape Fulgurante, avec Turbulent et Voyageur, pour 12 PA, 5 PM et 6 PO",
+   "Niveau 130 : trois pièces Ancestrales, trois du Wabbit Céphale et un Gelano exo PM",
+   "Niveau 158 : trois pièces du Minotot et trois du Royalmouth",
+   "Niveau 179 : trois pièces des Sous-bois, un Cadran d’Eau et la coiffe Katar Strophe",
+   "Niveau 198 : passer en critique avec une dragodinde émeraude et indigo, ou en multi"
+  ],
+  "fr": "Au niveau 158, Aky sacrifie un PO contre 20 dommages eau. Il juge ce mode l’un des plus équilibrés, bon en équipe comme en solo.",
+  "en": "At level 158, Aky trades one range for 20 water damage. He rates this set among the most balanced, good in a team and solo.",
+  "tags": [
+   "dofus",
+   "forgelance",
+   "pvm",
+   "eau",
+   "leveling",
+   "equipement",
+   "portee",
+   "rat-blanc",
+   "choudini",
+   "minotot",
+   "sous-bois"
+  ],
+  "level": "mid",
+  "stuff_links": [
+   {
+    "label": "Tous les stuffs dofusbook de la vidéo (bibliothèque Forgelance)",
+    "url": "https://www.dofusbook.net/desktop/fr/membre/978548-aky-gg/equipements?folder=1843767"
+   },
+   {
+    "label": "Dofusbook de Punsh (stuffs de leveling)",
+    "url": "https://www.dofusbook.net/desktop/fr/membre/84161-punshounet/equipements"
+   },
+   {
+    "label": "Stuffs sur Dofusbook (Aky)",
+    "url": "https://www.dofusbook.net/fr/membre/978548-aky-gg/equipements"
+   }
+  ],
+  "sorts": [
+   "Éclipse",
+   "Octave",
+   "Balestra",
+   "Javelot-foudre",
+   "Jormun",
+   "Lance du Lac",
+   "Elding"
+  ],
+  "verif": "corrige"
+ },
+ {
+  "video": "RMj3rytQqhI",
+  "channel": "Aky",
+  "date": "2026-11-15",
+  "url": "https://www.youtube.com/watch?v=RMj3rytQqhI",
+  "kind": "plan",
+  "title": "Forgelance eau : garder ses distances",
+  "context": "Dofus 3, PvM, leveling, Forgelance eau ; vidéo du 2026-11-15, avant 3.8",
+  "steps": [
+   "Traverser une cible avec Balestra, même sans ligne de vue",
+   "Ajouter Kyrja : environ dix cases parcourues pour 6 PA",
+   "Dès le niveau 105, utiliser Octave pour 2 PA, en premier ou juste après Balestra ou Kyrja",
+   "Frapper avec Lance du Lac ou Javelot-foudre, puis Jormun"
+  ],
+  "fr": "Balestra sert à bouger bien plus qu’à faire des dégâts. Jormun ne coûte que 3 PA : tu peux frapper et te replacer dans le même tour.",
+  "en": "Balestra is for moving far more than for damage. Jormun costs only 3 AP, so you can hit and reposition in the same turn.",
+  "tags": [
+   "dofus",
+   "forgelance",
+   "pvm",
+   "eau",
+   "leveling",
+   "distance",
+   "mobilite"
+  ],
+  "level": "mid",
+  "stuff_links": [],
+  "sorts": [
+   "Balestra",
+   "Kyrja",
+   "Octave",
+   "Lance du Lac",
+   "Javelot-foudre",
+   "Jormun"
+  ],
+  "verif": "ok"
+ },
+ {
+  "video": "RMj3rytQqhI",
+  "channel": "Aky",
+  "date": "2026-11-15",
+  "url": "https://www.youtube.com/watch?v=RMj3rytQqhI",
+  "kind": "plan",
+  "title": "Javelot-foudre : poser la lance, puis faire rebondir",
+  "context": "Dofus 3, PvM, Forgelance eau, dès le niveau 130 ; vidéo du 2026-11-15, avant 3.8",
+  "steps": [
+   "Poser la lance derrière un monstre avec Javelot-foudre, sans ligne de vue",
+   "Regrouper avec Effondrement",
+   "Lancer Jormun",
+   "Relancer Javelot-foudre sur un monstre pour le faire rebondir"
+  ],
+  "fr": "Le sort a deux usages : planter la lance en restant caché, ou rebondir entre les monstres. Avec deux lancers par tour, tu profites des deux.",
+  "en": "The spell has two uses: plant the lance while staying hidden, or bounce between monsters. With two casts per turn, you get both.",
+  "tags": [
+   "dofus",
+   "forgelance",
+   "pvm",
+   "eau",
+   "leveling",
+   "combo",
+   "zone"
+  ],
+  "level": "mid",
+  "stuff_links": [],
+  "sorts": [
+   "Javelot-foudre",
+   "Effondrement",
+   "Jormun"
+  ],
+  "verif": "ok"
+ },
+ {
+  "video": "RMj3rytQqhI",
+  "channel": "Aky",
+  "date": "2026-11-15",
+  "url": "https://www.youtube.com/watch?v=RMj3rytQqhI",
+  "kind": "tip",
+  "title": "Forgelance terre/eau : le leveling le plus sûr à deux éléments",
+  "context": "Dofus 3, PvM, leveling, Forgelance terre et eau, niveaux 104, 144, 183 et 198 ; stuffs montrés à l’écran, objets non dits ; vidéo du 2026-11-15, avant 3.8",
+  "steps": [],
+  "fr": "Tu combines les gros dégâts de la terre et la portée de l’eau, avec presque aucun choix difficile entre variantes. Aky le conseille aussi en solo. Commence au niveau 104 et passe en multi au niveau 200.",
+  "en": "You combine earth’s big damage with water’s range, with almost no hard choice between variants. Aky also recommends it solo. Start at level 104 and go multi at 200.",
+  "tags": [
+   "dofus",
+   "forgelance",
+   "pvm",
+   "terre",
+   "eau",
+   "leveling",
+   "solo"
+  ],
+  "level": "low",
+  "stuff_links": [],
+  "sorts": [
+   "Effondrement",
+   "Javelot-foudre",
+   "Lance du Lac",
+   "Terre du Milieu",
+   "Ydra",
+   "Jormun",
+   "Balestra",
+   "Octave"
+  ],
+  "verif": "ok"
+ },
+ {
+  "video": "RMj3rytQqhI",
+  "channel": "Aky",
+  "date": "2026-11-15",
+  "url": "https://www.youtube.com/watch?v=RMj3rytQqhI",
+  "kind": "plan",
+  "title": "Forgelance terre/feu : le leveling en force brute",
+  "context": "Dofus 3, PvM, leveling en équipe, Forgelance terre et feu, niveaux 20 à 200 ; stuffs montrés à l’écran, objets non dits ; vidéo du 2026-11-15, avant 3.8",
+  "steps": [
+   "Poser la lance avec Éclipse, Lance-pierre, Lance à Incendie, Fer Rouge ou Épilogue",
+   "Grouper avec Effondrement et Moulin Rouge",
+   "Ajouter Terre du Milieu si tu as assez de PA",
+   "Finir avec Muspel"
+  ],
+  "fr": "Peu de portée et assez exposé, mais les plus gros combos de la classe. Il reste très joué en Songes après le niveau 200 : ton stuff n’est donc pas perdu.",
+  "en": "Little range and fairly exposed, but the class’s biggest combos. It is still widely played in the Songes after level 200, so the gear is not wasted.",
+  "tags": [
+   "dofus",
+   "forgelance",
+   "pvm",
+   "terre",
+   "feu",
+   "leveling",
+   "songes",
+   "compo",
+   "combo"
+  ],
+  "level": "low",
+  "stuff_links": [],
+  "sorts": [
+   "Éclipse",
+   "Lance-pierre",
+   "Lance à Incendie",
+   "Fer Rouge",
+   "Épilogue",
+   "Effondrement",
+   "Moulin Rouge",
+   "Terre du Milieu",
+   "Muspel"
+  ],
+  "verif": "ok"
+ },
+ {
+  "video": "RMj3rytQqhI",
+  "channel": "Aky",
+  "date": "2026-11-15",
+  "url": "https://www.youtube.com/watch?v=RMj3rytQqhI",
+  "kind": "tip",
+  "title": "Forgelance air : attends d’être en multi",
+  "context": "Dofus 3, PvM, leveling, Forgelance air, avis du créateur ; vidéo du 2026-11-15, avant 3.8",
+  "steps": [],
+  "fr": "La voie air dépend beaucoup de la poussée et de sorts lancés en ligne. Aky ne la conseille pour aucun leveling. En multi, Moulin à Vent et Dégagement deviennent en revanche très utiles.",
+  "en": "Air relies heavily on pushback and on spells cast in a line. Aky does not recommend it for any leveling path. In multi, though, Moulin à Vent and Dégagement become very useful.",
+  "tags": [
+   "dofus",
+   "forgelance",
+   "pvm",
+   "air",
+   "leveling",
+   "multi",
+   "poussee",
+   "avis"
+  ],
+  "level": "low",
+  "stuff_links": [],
+  "sorts": [
+   "Moulin à Vent",
+   "Dégagement",
+   "Pluie d’Airain"
+  ],
+  "verif": "ok"
+ },
+ {
+  "video": "RMj3rytQqhI",
+  "channel": "Aky",
+  "date": "2026-11-15",
+  "url": "https://www.youtube.com/watch?v=RMj3rytQqhI",
+  "kind": "tip",
+  "title": "Forgelance : passe en multi au niveau 198, pas avant",
+  "context": "Dofus 3, PvM, leveling vers le niveau 200, Forgelance ; vidéo du 2026-11-15, avant 3.8",
+  "steps": [],
+  "fr": "Un multi vers le niveau 130 est possible, mais plus cher, moins pratique et pas plus fort. N’achète donc pas de gros stuff mono élément juste avant 198, sauf si tu veux garder cette voie.",
+  "en": "Going multi around level 130 is possible, but dearer, less handy and no stronger. So do not buy a big single element set right before 198, unless you plan to keep it.",
+  "tags": [
+   "dofus",
+   "forgelance",
+   "pvm",
+   "leveling",
+   "multi",
+   "budget",
+   "niveau-198"
+  ],
+  "level": "low",
+  "stuff_links": [],
+  "sorts": [],
+  "verif": "ok"
+ },
+ {
+  "video": "RMj3rytQqhI",
+  "channel": "Aky",
+  "date": "2026-11-15",
+  "url": "https://www.youtube.com/watch?v=RMj3rytQqhI",
+  "kind": "build",
+  "title": "Forgelance multi niveau 198 : le premier stuff do crit",
+  "context": "Dofus 3, PvM, Forgelance quatre éléments, transition vers le niveau 200 ; familier entendu « coiffe culte », sans doute un Kokulte ; vidéo du 2026-11-15, avant 3.8",
+  "steps": [
+   "Prendre trois pièces de Padgref",
+   "Ajouter la Cape Peupret et la Ceinture Bine (frigostien approximatif)",
+   "Ajouter Quatre-feuilles, l’Amulette du Glourséleste, la Pelle du Professeur Xa et l’Anneau Aimgéroks",
+   "Mettre un Kokulte en familier",
+   "Garder Turbulent pour le PA et chercher le critique, avec un Turquoise si possible"
+  ],
+  "fr": "Ce stuff te lance au niveau 200 pendant que tu avances tes quêtes de Dofus. Complète avec les trophées que tu possèdes déjà.",
+  "en": "This set gets you started at level 200 while you work on your Dofus quests. Fill the rest with the trophies you already own.",
+  "tags": [
+   "dofus",
+   "forgelance",
+   "pvm",
+   "multi",
+   "do-crit",
+   "critique",
+   "leveling",
+   "niveau-198",
+   "equipement",
+   "padgref"
+  ],
+  "level": "mid",
+  "stuff_links": [
+   {
+    "label": "Tous les stuffs dofusbook de la vidéo (bibliothèque Forgelance)",
+    "url": "https://www.dofusbook.net/desktop/fr/membre/978548-aky-gg/equipements?folder=1843767"
+   },
+   {
+    "label": "Dofusbook de Punsh (stuffs de leveling)",
+    "url": "https://www.dofusbook.net/desktop/fr/membre/84161-punshounet/equipements"
+   },
+   {
+    "label": "Stuffs sur Dofusbook (Aky)",
+    "url": "https://www.dofusbook.net/fr/membre/978548-aky-gg/equipements"
+   }
+  ],
+  "sorts": [],
+  "verif": "ok"
+ },
+ {
+  "video": "RMj3rytQqhI",
+  "channel": "Aky",
+  "date": "2026-11-15",
+  "url": "https://www.youtube.com/watch?v=RMj3rytQqhI",
+  "kind": "build",
+  "title": "Forgelance multi niveau 200 : les quatre éléments sans légendaire",
+  "context": "Dofus 3, PvM, Forgelance quatre éléments, donjons, quêtes et succès ; vidéo du 2026-11-15, avant 3.8",
+  "steps": [
+   "Prendre trois pièces du Strigide et trois de Culbutœuf",
+   "Ajouter deux pièces de Padgref",
+   "Ajouter la Cape de la Dame du Hasard",
+   "Arriver à 12 PA, 6 PM et 100 % de critique"
+  ],
+  "fr": "Pour Aky, c’est le stuff à garder dans 90 % des cas. Les Songes et les gros combats en solo demandent des versions à part.",
+  "en": "For Aky, this is the set to keep in 90% of cases. The Songes and hard solo fights call for their own versions.",
+  "tags": [
+   "dofus",
+   "forgelance",
+   "pvm",
+   "multi",
+   "critique",
+   "do-crit",
+   "equipement",
+   "strigide",
+   "culbutoeuf",
+   "padgref"
+  ],
+  "level": "high",
+  "stuff_links": [
+   {
+    "label": "Tous les stuffs dofusbook de la vidéo (bibliothèque Forgelance)",
+    "url": "https://www.dofusbook.net/desktop/fr/membre/978548-aky-gg/equipements?folder=1843767"
+   },
+   {
+    "label": "Dofusbook de Punsh (stuffs de leveling)",
+    "url": "https://www.dofusbook.net/desktop/fr/membre/84161-punshounet/equipements"
+   },
+   {
+    "label": "Stuffs sur Dofusbook (Aky)",
+    "url": "https://www.dofusbook.net/fr/membre/978548-aky-gg/equipements"
+   }
+  ],
+  "sorts": [
+   "Muspel",
+   "Ydra",
+   "Moulin Rouge",
+   "Effondrement",
+   "Terre du Milieu",
+   "Elding",
+   "Jormun",
+   "Fer Rouge"
+  ],
+  "verif": "ok"
+ },
+ {
+  "video": "RMj3rytQqhI",
+  "channel": "Aky",
+  "date": "2026-11-15",
+  "url": "https://www.youtube.com/watch?v=RMj3rytQqhI",
+  "kind": "build",
+  "title": "Forgelance feu/eau/air niveau 200 : si tu n’aimes pas la terre",
+  "context": "Dofus 3, PvM, Forgelance feu, eau et air ; vidéo du 2026-11-15, avant 3.8",
+  "steps": [
+   "Prendre trois pièces du Strigide, deux de Padgref, deux de Crocuzko et deux d’Atcham",
+   "Ajouter un Sylvestre pour atteindre 6 PO",
+   "Ajouter un Abyssal pour atteindre 6 PM",
+   "Prendre Dégagement plutôt que Terre du Milieu"
+  ],
+  "fr": "Muspel et Moulin Rouge restent au cœur du mode. Mais tu perds le gros tour 1 d’Ydra et deux places de Dofus. Aky juge le gain de dégâts trop faible pour ce prix.",
+  "en": "Muspel and Moulin Rouge stay at its core. But you lose Ydra’s big turn 1 and two Dofus slots. Aky finds the damage gain too small for the price.",
+  "tags": [
+   "dofus",
+   "forgelance",
+   "pvm",
+   "feu",
+   "eau",
+   "air",
+   "equipement",
+   "strigide",
+   "padgref",
+   "crocuzko",
+   "atcham",
+   "sylvestre",
+   "abyssal"
+  ],
+  "level": "high",
+  "stuff_links": [
+   {
+    "label": "Tous les stuffs dofusbook de la vidéo (bibliothèque Forgelance)",
+    "url": "https://www.dofusbook.net/desktop/fr/membre/978548-aky-gg/equipements?folder=1843767"
+   },
+   {
+    "label": "Dofusbook de Punsh (stuffs de leveling)",
+    "url": "https://www.dofusbook.net/desktop/fr/membre/84161-punshounet/equipements"
+   },
+   {
+    "label": "Stuffs sur Dofusbook (Aky)",
+    "url": "https://www.dofusbook.net/fr/membre/978548-aky-gg/equipements"
+   }
+  ],
+  "sorts": [
+   "Muspel",
+   "Moulin Rouge",
+   "Dégagement",
+   "Moulin à Vent",
+   "Elding",
+   "Fer Rouge"
+  ],
+  "verif": "ok"
+ },
+ {
+  "video": "RMj3rytQqhI",
+  "channel": "Aky",
+  "date": "2026-11-15",
+  "url": "https://www.youtube.com/watch?v=RMj3rytQqhI",
+  "kind": "build",
+  "title": "Forgelance terre/eau/air niveau 200 : la portée sans exo",
+  "context": "Dofus 3, PvM, Forgelance terre, eau et air ; vidéo du 2026-11-15, avant 3.8",
+  "steps": [
+   "Prendre trois pièces du Strigide, trois de Culbutœuf et deux d’Ogivol",
+   "Garder ses 6 PO sans exo ni Sylvestre",
+   "Prendre Jormun à la place de Fer Rouge",
+   "Miser sur Ydra pour les gros tours 1"
+  ],
+  "fr": "Les dégâts sont visiblement meilleurs qu’en quatre éléments. La vraie perte est Moulin Rouge pour grouper. Choisis-le si tu as aimé le leveling terre/eau.",
+  "en": "Damage is clearly better than with four elements. The real loss is Moulin Rouge for grouping. Pick it if you enjoyed the earth/water leveling.",
+  "tags": [
+   "dofus",
+   "forgelance",
+   "pvm",
+   "terre",
+   "eau",
+   "air",
+   "equipement",
+   "strigide",
+   "culbutoeuf",
+   "ogivol",
+   "portee"
+  ],
+  "level": "high",
+  "stuff_links": [
+   {
+    "label": "Tous les stuffs dofusbook de la vidéo (bibliothèque Forgelance)",
+    "url": "https://www.dofusbook.net/desktop/fr/membre/978548-aky-gg/equipements?folder=1843767"
+   },
+   {
+    "label": "Dofusbook de Punsh (stuffs de leveling)",
+    "url": "https://www.dofusbook.net/desktop/fr/membre/84161-punshounet/equipements"
+   },
+   {
+    "label": "Stuffs sur Dofusbook (Aky)",
+    "url": "https://www.dofusbook.net/fr/membre/978548-aky-gg/equipements"
+   }
+  ],
+  "sorts": [
+   "Jormun",
+   "Ydra",
+   "Elding",
+   "Effondrement",
+   "Terre du Milieu",
+   "Javelot-foudre"
+  ],
+  "verif": "ok"
+ },
+ {
+  "video": "RMj3rytQqhI",
+  "channel": "Aky",
+  "date": "2026-11-15",
+  "url": "https://www.youtube.com/watch?v=RMj3rytQqhI",
+  "kind": "tip",
+  "title": "Forgelance : dragodinde ou volkorne pour monter ?",
+  "context": "Dofus 3, PvM, leveling, Forgelance, choix de monture au niveau 60 et plus ; vidéo du 2026-11-15, avant 3.8",
+  "steps": [],
+  "fr": "La dragodinde donne environ 400 de vitalité et de la puissance en plus : c’est le meilleur choix, surtout en solo. Le volkorne coûte souvent moins cher et donne un PA au niveau 100. Aky l’a testé : jouable, mais plus risqué.",
+  "en": "The dragoturkey adds about 400 vitality and power: it is the best pick, especially solo. A volkorne is often cheaper and gives an AP at level 100. Aky tested it: playable, but riskier.",
+  "tags": [
+   "dofus",
+   "forgelance",
+   "pvm",
+   "leveling",
+   "monture",
+   "dragodinde",
+   "volkorne",
+   "budget"
+  ],
+  "level": "low",
+  "stuff_links": [],
+  "sorts": [],
+  "verif": "ok"
+ },
+ {
+  "video": "RMj3rytQqhI",
+  "channel": "Aky",
+  "date": "2026-11-15",
+  "url": "https://www.youtube.com/watch?v=RMj3rytQqhI",
+  "kind": "tip",
+  "title": "Forgelance niveau 100 : Turbulent et Voyageur d’abord",
+  "context": "Dofus 3, PvM, leveling, Forgelance, toutes les voies ; vidéo du 2026-11-15, avant 3.8",
+  "steps": [],
+  "fr": "Ces deux trophées, avec le Gelano et la Puissante Cape Fulgurante, te font passer à 12 PA et 5 PM vers le niveau 110. Vers 130, un Gelano exo PM libère la place du Voyageur pour un Dofus.",
+  "en": "These two trophies, with the Gelano and the Puissante Cape Fulgurante, take you to 12 AP and 5 MP around level 110. Near 130, an MP exo Gelano frees the Voyageur slot for a Dofus.",
+  "tags": [
+   "dofus",
+   "forgelance",
+   "pvm",
+   "leveling",
+   "trophee",
+   "turbulent",
+   "voyageur",
+   "gelano",
+   "budget"
+  ],
+  "level": "low",
+  "stuff_links": [],
+  "sorts": [],
+  "verif": "ok"
+ },
+ {
+  "video": "RMj3rytQqhI",
+  "channel": "Aky",
+  "date": "2026-11-15",
+  "url": "https://www.youtube.com/watch?v=RMj3rytQqhI",
+  "kind": "tip",
+  "title": "Éclipse : préviens tes alliés avant de la lancer",
+  "context": "Dofus 3, PvM en équipe, Forgelance, dès le niveau 90 ; vidéo du 2026-11-15, avant 3.8",
+  "steps": [],
+  "fr": "Elle pose la lance, donne du bouclier et frappe plus tard : parfait pour préparer un gros tour. Mais elle retire de la portée, à toi comme à tes alliés dans la zone.",
+  "en": "It plants the lance, gives shield and hits later: perfect to prepare a big turn. But it removes range, from you and from allies in the area.",
+  "tags": [
+   "dofus",
+   "forgelance",
+   "pvm",
+   "eclipse",
+   "compo",
+   "bouclier",
+   "portee"
+  ],
+  "level": "low",
+  "stuff_links": [],
+  "sorts": [
+   "Éclipse"
+  ],
+  "verif": "ok"
+ },
+ {
+  "video": "RMj3rytQqhI",
+  "channel": "Aky",
+  "date": "2026-11-15",
+  "url": "https://www.youtube.com/watch?v=RMj3rytQqhI",
+  "kind": "tip",
+  "title": "Vajra ou Kyrja : laquelle garder ?",
+  "context": "Dofus 3, PvM, Forgelance, choix de variante ; vidéo du 2026-11-15, avant 3.8",
+  "steps": [],
+  "fr": "Kyrja aide beaucoup pendant le leveling : dash, vol de vie et reprise de la lance pour 3 PA. Ensuite, Aky préfère Vajra. Elle coûte 1 PA de plus, mais soigne et frappe sur une bien meilleure zone.",
+  "en": "Kyrja helps a lot while leveling: dash, life steal and lance pick up for 3 AP. Later, Aky prefers Vajra. It costs 1 AP more, but heals and hits over a much better area.",
+  "tags": [
+   "dofus",
+   "forgelance",
+   "pvm",
+   "variante",
+   "leveling",
+   "soin",
+   "mobilite"
+  ],
+  "level": "low",
+  "stuff_links": [],
+  "sorts": [
+   "Vajra",
+   "Kyrja"
+  ],
+  "verif": "ok"
+ },
+ {
+  "video": "RMj3rytQqhI",
+  "channel": "Aky",
+  "date": "2026-11-15",
+  "url": "https://www.youtube.com/watch?v=RMj3rytQqhI",
+  "kind": "tier",
+  "title": "Les meilleurs sorts du Forgelance en PvM, selon Aky",
+  "context": "Dofus 3, PvM, Forgelance niveau 200, tier list de sorts, avis daté et non un fait ; vidéo du 2026-11-15, avant 3.8",
+  "steps": [],
+  "fr": "Tout en haut : Muspel, Jormun, Elding et Éclipse. Juste derrière : Effondrement, Estoc Brûlant, Lance du Lac, Moulin Rouge, Moulin à Vent, Fer Rouge, Terre du Milieu, Dégagement, Chevalerie, Javelot-foudre, Ydra, Phalange, Prélude au Fer, Épilogue et Vajra.",
+  "en": "At the top: Muspel, Jormun, Elding and Éclipse. Right behind: Effondrement, Estoc Brûlant, Lance du Lac, Moulin Rouge, Moulin à Vent, Fer Rouge, Terre du Milieu, Dégagement, Chevalerie, Javelot-foudre, Ydra, Phalange, Prélude au Fer, Épilogue and Vajra.",
+  "tags": [
+   "dofus",
+   "forgelance",
+   "pvm",
+   "tier-list",
+   "sorts",
+   "variante",
+   "avis",
+   "niveau-200"
+  ],
+  "level": "low",
+  "stuff_links": [],
+  "sorts": [
+   "Muspel",
+   "Jormun",
+   "Elding",
+   "Éclipse",
+   "Effondrement",
+   "Estoc Brûlant",
+   "Lance du Lac",
+   "Moulin à Vent",
+   "Moulin Rouge",
+   "Fer Rouge",
+   "Terre du Milieu",
+   "Dégagement",
+   "Chevalerie",
+   "Javelot-foudre",
+   "Ydra",
+   "Phalange",
+   "Prélude au Fer",
+   "Épilogue",
+   "Vajra"
+  ],
+  "verif": "corrige"
+ },
+ {
+  "video": "RMj3rytQqhI",
+  "channel": "Aky",
+  "date": "2026-11-15",
+  "url": "https://www.youtube.com/watch?v=RMj3rytQqhI",
+  "kind": "tier",
+  "title": "Les sorts du Forgelance qu’Aky laisse de côté",
+  "context": "Dofus 3, PvM, Forgelance niveau 200, tier list de sorts, avis daté et non un fait ; vidéo du 2026-11-15, avant 3.8",
+  "steps": [],
+  "fr": "Il n’utilise presque jamais Soulèvement, Épieu Sismique, Trident de la Mer, Lance-cyclone, Talon d’Argile ni Crépuscule. Il leur préfère à chaque fois l’autre variante. Lance-cyclone redevient utile si tu ne joues pas terre.",
+  "en": "He almost never uses Soulèvement, Épieu Sismique, Trident de la Mer, Lance-cyclone, Talon d’Argile or Crépuscule. Each time he prefers the other variant. Lance-cyclone is worth it again if you do not play earth.",
+  "tags": [
+   "dofus",
+   "forgelance",
+   "pvm",
+   "tier-list",
+   "sorts",
+   "variante",
+   "avis",
+   "niveau-200"
+  ],
+  "level": "low",
+  "stuff_links": [],
+  "sorts": [
+   "Soulèvement",
+   "Épieu Sismique",
+   "Trident de la Mer",
+   "Lance-cyclone",
+   "Talon d’Argile",
+   "Crépuscule"
+  ],
+  "verif": "ok"
+ },
+ {
+  "video": "RMj3rytQqhI",
+  "channel": "Aky",
+  "date": "2026-11-15",
+  "url": "https://www.youtube.com/watch?v=RMj3rytQqhI",
+  "kind": "plan",
+  "title": "Forgelance protecteur : les sorts pour encaisser",
+  "context": "Dofus 3, PvM, Forgelance en mêlée et en soutien, choix de variantes ; vidéo du 2026-11-15, avant 3.8",
+  "steps": [
+   "Prendre Parade : moins de dégâts reçus pour 2 PA",
+   "Ajouter Étreinte de Valkyr dans le même tour",
+   "Finir avec Holmgang plutôt qu’Éclipse",
+   "Choisir Phalange contre la poussée, Oriflamme contre les critiques"
+  ],
+  "fr": "Les effets agissent pendant le tour des monstres. Aky réserve ces sorts à un Forgelance qui reste au contact. Pour un mode de dégâts, il garde Épilogue, Poinçon et Éclipse.",
+  "en": "The effects work during the monsters’ turn. Aky keeps these spells for a Forgelance who stays in melee. For a damage set, he sticks to Épilogue, Poinçon and Éclipse.",
+  "tags": [
+   "dofus",
+   "forgelance",
+   "pvm",
+   "tank",
+   "defense",
+   "melee",
+   "variante",
+   "bouclier"
+  ],
+  "level": "mid",
+  "stuff_links": [],
+  "sorts": [
+   "Parade",
+   "Étreinte de Valkyr",
+   "Holmgang",
+   "Phalange",
+   "Oriflamme"
+  ],
+  "verif": "ok"
+ },
+ {
+  "video": "RMj3rytQqhI",
+  "channel": "Aky",
+  "date": "2026-11-15",
+  "url": "https://www.youtube.com/watch?v=RMj3rytQqhI",
+  "kind": "tip",
+  "title": "Muspel ou Ydra : regarde le nombre de cibles et le tour",
+  "context": "Dofus 3, PvM, Forgelance terre, feu ou multi ; vidéo du 2026-11-15, avant 3.8",
+  "steps": [],
+  "fr": "Avec quatre cibles autour de la lance, Muspel est imbattable selon Aky. Ydra fait un peu moins, mais se lance dès le tour 1 et réduit les dégâts reçus.",
+  "en": "With four targets around the lance, Aky finds Muspel unbeatable. Ydra does a bit less, but can be cast on turn 1 and lowers the damage you take.",
+  "tags": [
+   "dofus",
+   "forgelance",
+   "pvm",
+   "variante",
+   "zone",
+   "muspel",
+   "ydra"
+  ],
+  "level": "low",
+  "stuff_links": [],
+  "sorts": [
+   "Muspel",
+   "Ydra"
+  ],
+  "verif": "ok"
+ }
+]
