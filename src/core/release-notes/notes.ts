@@ -20,6 +20,19 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 export const NOTES: ReleaseNote[] = [
   {
     date: "2026-12-29",
+    title: b("Dofus : l'ordinateur joue toujours son tour", "Dofus: the computer always plays its turn"),
+    summary: b("Un combat d'entraînement ne peut plus rester bloqué sur « Ton adversaire réfléchit ».", "A training fight can no longer stay stuck on \"Your opponent is thinking\"."),
+    groups: [
+      {
+        title: b("Dofus", "Dofus"),
+        items: [
+          b("Au Kolizéum, l'ordinateur répond même quand le site vient d'être mis à jour ou que la connexion coupe.", "In the Kolossium, the computer answers even right after a site update or when the connection drops."),
+        ],
+      },
+    ],
+  },
+  {
+    date: "2026-12-29",
     title: b("Dofus : les états entrent au Kolizéum", "Dofus: states enter the Kolossium"),
     summary: b("Pesanteur, Stabilisation, invisibilité : les états comptent maintenant dans tes combats d'entraînement.", "Gravity, Stabilisation, invisibility: states now count in your training fights."),
     groups: [
