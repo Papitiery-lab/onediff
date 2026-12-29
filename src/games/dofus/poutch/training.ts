@@ -1,3 +1,4 @@
+import { SACRIER } from "./blood";
 import type { Active } from "./bonus";
 import type { Best } from "./chain";
 import type { PerElement, Range3 } from "./damage";
@@ -23,11 +24,19 @@ export type Training = {
   casts: (Cast & { n: number; by: number })[];
   res: { pct: PerElement; flat: PerElement; push: number };
   grounds: Ground[]; later: NonNullable<Duel["later"]>;
+  /** What the player has left, for a Sacrieur, who gives up life and is worth more without it. Whole unless said. */
+  life?: Life;
 };
+export type Life = { hp: number; max: number };
+/** A player brought down to this share of its life by blows: a tenth of what they took does not come back. */
+export function lifeAt(full: number, pct: number): Life {
+  const lost = (full * (1 - pct / 100)) / (1 - pct / 1000);
+  return { hp: Math.max(1, Math.round(full - lost)), max: Math.round(full - lost / 10) };
+}
 /** Damage taken by the dummy outside of a cast: a poison, a mark, the end of an Éclipse. */
 export type Struck = { spell: number; n: number; by: Note["by"]; /** It came at the start of the next turn. */ next?: true };
 /** What is left of the training once something was played. */
-export type After = Pick<Training, "me" | "dummy" | "trail" | "turn" | "spent" | "active" | "traps" | "allies" | "grounds" | "later">;
+export type After = Pick<Training, "me" | "dummy" | "trail" | "turn" | "spent" | "active" | "traps" | "allies" | "grounds" | "later" | "life">;
 
 /** A life the dummy never loses. The player is half hurt, so that the heals show. */
 const ENDLESS = 1e9;
@@ -46,14 +55,14 @@ export function duelOf(t: Training): Duel {
   });
   return {
     ...d, turn: t.turn, last: Math.max(0, ...t.allies.map((a) => a.n), ...t.traps.map((l) => l.n), ...t.grounds.map((g) => g.n)),
-    players: [{ ...me, before: t.trail.meBefore, hp: Math.ceil(me.max / 2), spent: t.spent, casts: castsOf(0), mates }, { ...dummy, before: t.trail.dummyBefore }],
+    players: [{ ...me, before: t.trail.meBefore, ...(t.cls === SACRIER ? (t.life ?? { hp: me.max }) : { hp: Math.ceil(me.max / 2) }), spent: t.spent, casts: castsOf(0), mates }, { ...dummy, before: t.trail.dummyBefore }],
     active: t.active.map((a): Held => ({ ...a, seat: 0, ...(onDummy(a) ? { who: DUMMY } : {}) })), traps: t.traps.map((l) => ({ ...l, seat: 0 })), grounds: t.grounds, later: t.later,
   };
 }
 function trainingOf(d: Duel): After {
   const [me, dummy] = d.players;
   return {
-    me: me.at, dummy: dummy.at, trail: { meBefore: me.before, dummyBefore: dummy.before, carried: false }, turn: d.turn, spent: me.spent, allies: me.mates, traps: d.traps, grounds: d.grounds, later: d.later ?? [],
+    me: me.at, dummy: dummy.at, trail: { meBefore: me.before, dummyBefore: dummy.before, carried: false }, turn: d.turn, spent: me.spent, allies: me.mates, traps: d.traps, grounds: d.grounds, later: d.later ?? [], ...(me.hero.cls === SACRIER ? { life: { hp: me.hp, max: me.max } } : {}),
     // The player never takes damage here: "more damage taken" of theirs would be read as the dummy's.
     active: d.active.filter((a) => !(a.who === 0 && a.stat === "taken" && a.value > 0)).map((a) => (a.who === DUMMY && a.stat === "taken" && a.value > 0 ? { ...a, who: 0 } : a)),
   };
@@ -97,12 +106,12 @@ const WIDTH = 16;
 /** Damage a cast deals to the dummy, on average. */
 const dealt = (e: Event) => e.hurt.reduce((n, h) => n + (h.id === DUMMY ? h.n : 0), 0) + e.notes.reduce((n, x) => n + (x.id === DUMMY && x.kind === "hurt" ? x.n : 0), 0);
 
-/** The most damage for the turn with a Lance, which spells lay, start from and call back: many orders are tried, for `ms` at most. A very good turn, not a proven best one. */
+/** The most damage for the turn with a Lance, which spells lay, start from and call back, or with the life of a Sacrieur, which they spend: many orders are tried, for `ms` at most. A very good turn, not a proven best one. */
 export function bestIn(t: Training, walks: boolean, ms: number): Best {
   const start = duelOf(t);
   const stop = performance.now() + ms;
   const level = t.sheet.atk.level ?? 200;
-  const pool = t.spells.filter((s) => usable(s) && s.level <= level && !s.trap && !s.moves.some((m) => m.kind === "carry" || m.kind === "throw") && (s.lance || s.hits.length || s.buffs.length));
+  const pool = t.spells.filter((s) => usable(s) && s.level <= level && !s.trap && !s.moves.some((m) => m.kind === "carry" || m.kind === "throw") && (s.lance || s.hits.length || s.buffs.length || s.extras.some((e) => e.kind === "lose" || e.kind === "life")));
   const aims = (d: Duel, s: SimSpell): Cell[] => {
     const me = d.players[0].at;
     const dummy = d.players[1].at;

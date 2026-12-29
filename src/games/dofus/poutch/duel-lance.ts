@@ -3,6 +3,8 @@ import { spellHit } from "./damage";
 import { hurtIn, type Roll, type Told } from "./duel-effects";
 import { across, alter, coverOf, heroId, onGround, seenFrom, sideOf, unitOf, unitsOf, type Duel, type Ground, type Mate, type Note, type Seat, type Unit } from "./duel-state";
 import { dist, inZone, same, type Cell } from "./grid";
+import { BLED, steeped } from "./blood";
+import { fleshOf } from "./duel-blood";
 import { asGripped, gripOf, LANCE, type Grip } from "./lance";
 import { play } from "./moves";
 import type { SimSpell } from "./spells";
@@ -12,7 +14,7 @@ export const lanceIn = (d: Duel, seat: Seat): Mate | undefined => d.players[seat
 /** Null for whoever has no Lance. */
 export const gripIn = (d: Duel, u: Unit): Grip | null => (u.hero && u.spells.some((s) => s.lance) ? gripOf(lanceIn(d, u.seat)?.at ?? null, u.at, !!d.later?.some((l) => l.seat === u.seat)) : null);
 /** The spell as its caster can use it now. */
-export const heldIn = (d: Duel, u: Unit, s: SimSpell) => (s.lance ? asGripped(s, gripIn(d, u)) : s);
+export const heldIn = (d: Duel, u: Unit, s: SimSpell) => (s.lance ? asGripped(s, gripIn(d, u)) : BLED.has(s.id) ? steeped(s, fleshOf(d, u)) : s);
 /** Back in the hand of its owner. */
 export const recalled = (d: Duel, seat: Seat): Duel => (lanceIn(d, seat) ? { ...d, players: d.players.map((t, i) => (i === seat ? { ...t, mates: t.mates.filter((m) => m.creature.id !== LANCE) } : t)) } : d);
 export const lanceNote = (d: Duel, seat: Seat, state: "lanceBack" | "lanceLaid", spell: number): Note => ({ id: heroId(seat), at: d.players[seat].at, kind: "state", state, n: 1, spell, by: "spell" });

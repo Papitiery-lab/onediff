@@ -58,7 +58,7 @@ export function shared(before: Duel, d: Duel, lost: { id: number; n: number }[])
   }
   return { duel: next, notes };
 }
-export const lostIn = (notes: Note[]) => notes.filter((n) => n.kind === "hurt" && n.n > 0).map(({ id, n }) => ({ id, n }));
+export const lostIn = (notes: Note[]) => notes.filter((n) => n.kind === "hurt" && !n.own && n.n > 0).map(({ id, n }) => ({ id, n }));
 
 /** Sentence: at the end of the turn of its bearer, the enemies around it are struck. */
 export function sentenced(d: Duel, seat: Seat, roll: Roll): Told {

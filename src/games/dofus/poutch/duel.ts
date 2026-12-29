@@ -6,6 +6,8 @@ import { answered, bounced, caught, crosses, gripIn, heldIn, homeHits, lanceIn, 
 import { isState } from "../spell-damage";
 import { AFTER, apply, blast, drain, filled, healIn, hurtIn, laidFor, roadsOf, tick, type Roll, type Told } from "./duel-effects";
 import { across, alter, coverOf, crowd, foesOf, friendsOf, heroId, otherSide, placed, seenFrom, sideOf, unitAt, unitOf, unitsOf, worth, type Duel, type Event, type Ground, type Held, type Hero, type Hurt, type Mate, type Note, type Seat, type Side, type Team, type Unit } from "./duel-state";
+import { BLED, CHASTISE, costOf } from "./blood";
+import { bled, calmed, given, maimed, offered, paid } from "./duel-blood";
 import { barred, besieged, exchanged, fencedOff, laidAt, shepherded, stirred, trespassed } from "./duel-feca";
 import { ANYWHERE, DEFIANCE, MUSTER, SINGULAR } from "./feca";
 import { linesOn, lostIn, rubbed, rushed, sentenced, shared, stormed } from "./duel-marks";
@@ -127,11 +129,18 @@ export function refusalIn(d: Duel, who: number, spell: SimSpell, c: Cell): Why |
 }
 
 /** The board once the Lance has been called back, or laid, before the spell goes off. */
-function readied(d: Duel, u: Unit, spell: SimSpell, aim: Cell): { d: Duel; s: SimSpell } {
-  if (!spell.lance) return { d, s: spell };
+function readied(d: Duel, u: Unit, spell: SimSpell, aim: Cell): { d: Duel; s: SimSpell; u: Unit; notes: Note[] } {
+  if (BLED.has(spell.id)) {
+    // The life given up makes the pain that this very spell is worth.
+    const s = heldIn(d, u, spell);
+    if (s.id === CHASTISE) return { d, s, u, notes: [] };
+    const r = paid(d, u, spell);
+    return { d: r.duel, s, u: unitOf(r.duel, u.id) ?? u, notes: r.notes };
+  }
+  if (!spell.lance) return { d, s: spell, u, notes: [] };
   const s = heldIn(d, u, spell);
   const held = calledFirst(s, gripIn(d, u)) ? recalled(d, u.seat) : d;
-  return { d: s.lance!.first ? (born(held, held, u, s, aim)?.duel ?? held) : held, s };
+  return { d: s.lance!.first ? (born(held, held, u, s, aim)?.duel ?? held) : held, s, u, notes: [] };
 }
 /** Puts on the board what a spell summons. `d`: the fight when it was cast. */
 function born(d: Duel, next: Duel, u: Unit, s: SimSpell, aim: Cell): { duel: Duel; list: Mate[] } | null {
@@ -143,8 +152,8 @@ function born(d: Duel, next: Duel, u: Unit, s: SimSpell, aim: Cell): { duel: Due
 }
 
 /** What a cast on `aim` would deal to each fighter of the other side, from the least to the most, and where everybody would end up. */
-export function strikeIn(all: Duel, u: Unit, spell: SimSpell, aim: Cell) {
-  const { d, s } = readied(all, u, spell, aim);
+export function strikeIn(all: Duel, caster: Unit, spell: SimSpell, aim: Cell) {
+  const { d, s, u } = readied(all, caster, spell, aim);
   const lance = s.lance ? (lanceIn(d, u.seat)?.at ?? null) : null;
   const seen = { ...seenFrom(d, u), ...(lance && !s.lance!.first ? { pullTo: lance } : {}) };
   // A caster who jumps in before the damage strikes from beside the target.
@@ -207,10 +216,10 @@ function tidied(d: Duel): Duel {
  * its average, which is how the computer thinks ahead.
  */
 export function castIn(all: Duel, who: number, spell: SimSpell, aim: Cell, roll: Roll): { duel: Duel; event: Event } {
-  const u = unitOf(all, who)!;
-  const { hits, end, crashes, crit: chance } = strikeIn(all, u, spell, aim);
-  const grip = spell.lance ? gripIn(all, u) : null;
-  const { d, s } = readied(all, u, spell, aim);
+  const caster = unitOf(all, who)!;
+  const { hits, end, crashes, crit: chance } = strikeIn(all, caster, spell, aim);
+  const grip = spell.lance ? gripIn(all, caster) : null;
+  const { d, s, u, notes: spent } = readied(all, caster, spell, aim);
   const crit = !!roll && chance > 0 && roll() < chance;
   const luck = roll?.() ?? 0.5;
   const cost = costIn(d, u, s);
@@ -240,7 +249,7 @@ export function castIn(all: Duel, who: number, spell: SimSpell, aim: Cell, roll:
   if (s.id === MUTATION) next = { ...next, players: next.players.map((t) => ({ ...t, mates: t.mates.map((m) => (m.n === who ? { ...m, changed: true as const } : m)) })) };
   const hit = new Set(hurt.map((h) => h.id));
   next = { ...next, active: stack(next.active.filter((a) => !(a.once && hit.has(a.who))), gave, s) };
-  const notes: Note[] = [...spill.notes];
+  const notes: Note[] = [...spent, ...spill.notes];
   const then = (r: Told) => { next = r.duel; notes.push(...r.notes); };
   // Its own way back stopped short: the caster takes its own push.
   const bumped = pushHit(end?.crashes.find((x) => x.who === "me")?.cells ?? 0, u.atk, u.res);
@@ -253,6 +262,9 @@ export function castIn(all: Duel, who: number, spell: SimSpell, aim: Cell, roll:
   next = stirred(all, next, hurt.map((h) => ({ id: h.id, melee: hits.find((x) => x.id === h.id)?.melee })));
   next = rubbed(next, who, hurt.filter((h) => h.n > h.push).map((h) => h.id));
   then(shared(all, next, [...hurt.filter((h) => h.id !== who), ...lostIn(notes)]));
+  if (s.id === CHASTISE) then(given(next, u, costOf(s), s.id));
+  then(offered(next, u, s, aim));
+  then(bled(all, next, [...hurt.map((h) => ({ id: h.id, n: h.n, by: who, melee: hits.find((x) => x.id === h.id)?.melee })), ...lostIn(notes)]));
   if (s.lance?.eclipse) next = { ...next, later: [...(next.later ?? []), { seat: u.seat, at: aim, spell: s.id }] };
   if (s.lance?.circle) {
     const { circle } = s.lance;
@@ -285,7 +297,7 @@ export function castIn(all: Duel, who: number, spell: SimSpell, aim: Cell, roll:
     else if (was && !now) notes.push(lanceNote(next, u.seat, "lanceBack", s.id));
   }
   if (s.dies) change(u.seat, (l) => whole(next.players[u.seat], leave(l, [who])));
-  next = noted(all, tidied(next));
+  next = calmed(noted(all, tidied(next)));
   // What the notes do not tell: erosion, range, resistances, poisons to come.
   const told = new Set(all.active);
   const lasting = next.active.filter((a) => a.spell === s.id && a.n >= AFTER && !told.has(a) && !isState(a.stat) && (a.wait > 0 || !["shield", "ap", "mp"].includes(a.stat)));
@@ -325,8 +337,9 @@ export function walkIn(d: Duel, who: number, to: Cell, roll: Roll = null): Told 
   const drawn = caught(d, fenced.duel, roll);
   const told = [...burst.notes, ...soaked.notes, ...fenced.notes, ...drawn.notes];
   const split = shared(d, stirred(d, { ...drawn.duel, active: rushed(drawn.duel.active, who, cells) }, lostIn(told).map(({ id }) => ({ id }))), lostIn(told));
-  const { duel, gone } = bury(split.duel);
-  return { duel: noted(d, duel), notes: [...told, ...split.notes], mp: n, ap, held: n - cells, to: c, sprung: end.sprung, dead: gone };
+  const wounds = bled(d, split.duel, lostIn([...told, ...split.notes]));
+  const { duel, gone } = bury(wounds.duel);
+  return { duel: calmed(noted(d, duel)), notes: [...told, ...split.notes, ...wounds.notes], mp: n, ap, held: n - cells, to: c, sprung: end.sprung, dead: gone };
 }
 
 /**
@@ -339,7 +352,9 @@ export function passTurn(d: Duel, roll: Roll = null): Told {
   const late = sentenced(last.duel, d.playing, roll);
   const split = shared(d, late.duel, lostIn([...last.notes, ...late.notes]));
   notes.push(...last.notes, ...late.notes, ...split.notes);
-  let next = bury(fencedOff(stirred(d, split.duel, lostIn(notes).map(({ id }) => ({ id }))), d.playing, "end")).duel;
+  const worn = bled(d, split.duel, lostIn(notes));
+  let next = bury(fencedOff(stirred(d, worn.duel, lostIn(notes).map(({ id }) => ({ id }))), d.playing, "end")).duel;
+  notes.push(...worn.notes);
   if (next.over !== null) return { duel: next, notes };
   // Under Parade, the Lance comes back at the end of the turn too.
   const parade = next.active.find((a) => a.who === heroId(d.playing) && a.stat === "parade");
@@ -349,8 +364,10 @@ export function passTurn(d: Duel, roll: Roll = null): Told {
   const round = [...d.order.slice(at + 1), ...d.order.slice(0, at + 1)];
   const playing = round.find((s) => !next.out.includes(s))!;
   const first = tick(next, playing, "start", roll);
-  notes.push(...first.notes);
-  next = bury(stirred(next, first.duel, lostIn(first.notes).map(({ id }) => ({ id })))).duel;
+  const more = bled(next, first.duel, lostIn(first.notes));
+  const maim = maimed(more.duel, playing);
+  next = bury(stirred(next, maim.duel, lostIn(first.notes).map(({ id }) => ({ id })))).duel;
+  notes.push(...first.notes, ...more.notes, ...maim.notes);
   const turn = d.turn + (d.order.indexOf(playing) <= at ? 1 : 0);
   if (next.over !== null) return { duel: { ...next, turn, playing }, notes };
   // A poison was the end of it: on to the one after.
@@ -389,7 +406,7 @@ export function passTurn(d: Duel, roll: Roll = null): Told {
   if (due) { const r = eclipsed(next, due, roll); next = r.duel; notes.push(...r.notes); }
   if (next.over !== null) return { duel: next, notes };
   for (const x of unitsOf(next).filter((u) => u.seat === playing)) { const r = drain(next, x.id, roll); next = r.duel; notes.push(...r.notes); }
-  return { duel: noted(d, next), notes };
+  return { duel: calmed(noted(d, next)), notes };
 }
 /** An Éclipse comes to its end: a disc strikes around its cell and leaves the Lance there, or a crescent protects its caster when it stands there. */
 function eclipsed(d: Duel, due: NonNullable<Duel["later"]>[number], roll: Roll): Told {

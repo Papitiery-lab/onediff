@@ -1,6 +1,7 @@
 import { STATE_KINDS, type BuffStat, type Glyph, type LanceRule, type State } from "../spell-damage";
 import { bonusOf, boosted, per, total, type Active } from "./bonus";
 import type { Attacker, Element, PerElement, Target } from "./damage";
+import { PAIN, painOf, SACRIER, SWORDS } from "./blood";
 import { ARMOUR, ELEMENT, FECA, RES_OF, STARRY, UNCOVERED } from "./feca";
 import { inZone, key, same, type Cell, type Field } from "./grid";
 import { BANNER_LESS, ETENDARD, GUARD, GUARD_LESS, LANCE } from "./lance";
@@ -47,10 +48,10 @@ export type Duel = {
   later?: { seat: Seat; at: Cell; spell: number }[];
 };
 /** Anyone on the board, as it is now, bonuses included. Heroes are 0, -1, -2 and so on by seat, summons count from 1. */
-export type Unit = { id: number; side: Side; /** Its own, or that of its summoner. */ seat: Seat; hero: boolean; at: Cell; before: Cell | null; hp: number; max: number; /** Life points its shields still take. */ shield: number; ap: number; mp: number; /** AP and MP of a full turn, before any loss. */ full: { ap: number; mp: number }; range: number; crit: number; atk: Attacker; res: Target; /** % less damage from beside, and from afar. */ guard: { melee: number; ranged: number }; aid: Aid; /** Its states. */ is: Readonly<Record<State, boolean>>; /** Where the other side believes it is. */ last: Cell; /** Heals it gets, in % more or less. */ healed: number; /** Flat resistance to critical hits. */ critRes: number; spells: SimSpell[]; casts: Done[]; mate: Mate | null };
+export type Unit = { /** Level of Souffrance, 0 for whoever is no Sacrieur nor one of its Swords. */ pain: number; /** Life that no heal gives back any more. */ eroded: number; id: number; side: Side; /** Its own, or that of its summoner. */ seat: Seat; hero: boolean; at: Cell; before: Cell | null; hp: number; max: number; /** Life points its shields still take. */ shield: number; ap: number; mp: number; /** AP and MP of a full turn, before any loss. */ full: { ap: number; mp: number }; range: number; crit: number; atk: Attacker; res: Target; /** % less damage from beside, and from afar. */ guard: { melee: number; ranged: number }; aid: Aid; /** Its states. */ is: Readonly<Record<State, boolean>>; /** Where the other side believes it is. */ last: Cell; /** Heals it gets, in % more or less. */ healed: number; /** Flat resistance to critical hits. */ critRes: number; spells: SimSpell[]; casts: Done[]; mate: Mate | null };
 export type Hurt = { id: number; at: Cell; n: number; /** The share of it due to a push against an obstacle. */ push: number; /** The share its shields took. */ soak: number };
 /** Something that happened to someone, beside the damage of the spell: life, shield, AP or MP given or taken. `by`: what did it. */
-export type Note = { id: number; at: Cell; kind: "hurt" | "heal" | "shield" | "ap" | "mp" | "state"; n: number; /** The state it got; "seen" = it no longer hides, "shorten" = its effects end sooner, "lanceBack" and "lanceLaid" = its Lance is in its hand again, or on the ground. */ state?: State | "seen" | "shorten" | "lanceBack" | "lanceLaid"; spell: number; by: "spell" | "trap" | "glyph" | "turn"; /** Before the dice roll, for AP and MP that can be dodged: how many at most, and the chance of taking at least one. */ odds?: Odds };
+export type Note = { id: number; at: Cell; /** Life given up by its owner: no blow. */ own?: true; kind: "hurt" | "heal" | "shield" | "ap" | "mp" | "state"; n: number; /** The state it got; "seen" = it no longer hides, "shorten" = its effects end sooner, "lanceBack" and "lanceLaid" = its Lance is in its hand again, or on the ground. */ state?: State | "seen" | "shorten" | "lanceBack" | "lanceLaid"; spell: number; by: "spell" | "trap" | "glyph" | "turn"; /** Before the dice roll, for AP and MP that can be dodged: how many at most, and the chance of taking at least one. */ odds?: Odds };
 export type Odds = { max: number; chance: number };
 /** What a cast did, to show it. */
 export type Event = { who: number; spell: SimSpell; from: Cell; aim: Cell; el: Element | null; ap: number; crit: boolean; melee: boolean; hurt: Hurt[]; healed: number; born: number[]; gave: Held[]; dead: number[]; moved: boolean; notes: Note[]; /** The traps set off, and what was laid. */ sprung: Sprung[]; laid: boolean };
@@ -90,8 +91,13 @@ const armoursOf = (d: Duel, x: { id: number; side: Side; at: Cell }, feca: boole
   if (!feca && !bonus.some((b) => b.stat === "star" && b.wait === 0) && !here.some((g) => STARRY.has(g.spell))) return [];
   return here.flatMap((g) => (ELEMENT[g.spell] ? [{ who: x.id, stat: RES_OF[ELEMENT[g.spell]], value: ARMOUR, turns: 0, wait: 0, spell: g.spell, n: 0 }] : [])).filter((a, i, all) => all.findIndex((o) => o.stat === a.stat) === i);
 };
-/** Who takes the blows meant for this one, under an Égide. */
+/** The pain of a Sacrieur, shared with its Swords. */
+const painIn = (t: Team, mate: Mate | null) => (t.hero.cls === SACRIER && (!mate || SWORDS.includes(mate.creature.id)) ? painOf(t.hp, t.max) : 0);
+const painful = (who: number, level: number): Active[] => (level ? (["finalDmg", "taken"] as const).map((stat, n) => ({ who, stat, value: stat === "taken" ? -PAIN[level] : PAIN[level], turns: 0, wait: 0, spell: 0, n })) : []);
+/** Who takes the blows meant for this one, under an Égide or a Sacrifice. */
 export function coverOf(d: Duel, id: number): number {
+  const taker = d.active.find((a) => a.who === id && a.stat === "shelter" && a.wait === 0);
+  if (taker && d.players[taker.seat].hp > 0) return heroId(taker.seat);
   const x = d.grounds.some((g) => g.cover !== undefined) ? unitOf(d, id) : undefined;
   if (!x || (x.mate && UNCOVERED.includes(x.mate.creature.id))) return id;
   return d.grounds.find((g) => g.cover !== undefined && g.cover !== id && onGround(g, x.at) && unitOf(d, g.cover)?.side === x.side)?.cover ?? id;
@@ -105,7 +111,8 @@ export function unitsOf(d: Duel): Unit[] {
   const list = d.players.flatMap((t, seat): Unit[] => {
     const side = sideOf(seat);
     const of = (id: number, own: Pick<Sheet, "atk" | "ap" | "mp" | "range" | "crit" | "aid">, x: Alive, mate: Mate | null): Unit => {
-      const worn = [...bonusOf(d.active, id), ...auraOf(d, { id, side, hero: !mate, at: x.at }), ...guardOf(d, { id, side, hero: !mate, at: x.at })];
+      const pain = painIn(t, mate);
+      const worn = [...bonusOf(d.active, id), ...painful(id, pain), ...auraOf(d, { id, side, hero: !mate, at: x.at }), ...guardOf(d, { id, side, hero: !mate, at: x.at })];
       const bonus = [...worn, ...(d.grounds.length ? armoursOf(d, { id, side, at: x.at }, !mate && t.hero.cls === FECA, worn) : [])];
       const sum = (k: BuffStat) => total(bonus, k);
       const r = t.hero.sheet.res;
@@ -117,7 +124,7 @@ export function unitsOf(d: Duel): Unit[] {
       const is = Object.fromEntries(STATE_KINDS.map((k) => [k, sum(k) > 0])) as Record<State, boolean>;
       const full = { ap: own.ap + gains(bonus, "ap"), mp: own.mp + gains(bonus, "mp") };
       return {
-        id, side, seat, hero: !mate, at: x.at, before: x.before, hp: x.hp, max: x.max, shield: sum("shield"), full, ap: Math.max(0, own.ap + sum("ap") - x.spent.ap), mp: Math.max(0, own.mp + sum("mp") - x.spent.mp),
+        pain, eroded: mate ? 0 : Math.max(0, t.hero.sheet.life + sum("vit") - x.max), id, side, seat, hero: !mate, at: x.at, before: x.before, hp: x.hp, max: x.max, shield: sum("shield"), full, ap: Math.max(0, own.ap + sum("ap") - x.spent.ap), mp: Math.max(0, own.mp + sum("mp") - x.spent.mp),
         range: own.range + sum("range"), crit: own.crit + sum("crit"), atk, casts: x.casts, mate,
         aid: { ...aid, heal: aid.heal + sum("heal"), lock: aid.lock + sum("lock"), flee: aid.flee + sum("flee"), apDodge: aid.apDodge + sum("apDodge"), mpDodge: aid.mpDodge + sum("mpDodge"), apLoss: aid.apLoss + sum("apLoss"), mpLoss: aid.mpLoss + sum("mpLoss") },
         is, last: is.hidden && x.last ? x.last : x.at, healed: sum("healTaken"), critRes: (mate ? 0 : r.crit) + sum("critRes"), guard: { melee: (mate ? 0 : r.melee) + sum("meleeRes"), ranged: (mate ? 0 : r.ranged) + sum("rangedRes") },
