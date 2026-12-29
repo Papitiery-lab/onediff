@@ -1,0 +1,412 @@
+[
+  {
+    "id": "ecaflip-infiniteaz-p1",
+    "classe": "Écaflip",
+    "mode": "Terre, retrait PA et gros dégâts",
+    "createur": "infiniteaz",
+    "invite": null,
+    "video": "J55c6nZwFPI",
+    "url": "https://www.youtube.com/watch?v=J55c6nZwFPI",
+    "date": "2026-11-17",
+    "version": "avant 3.8",
+    "niveau": "200",
+    "format": "Kolizéum 1v1",
+    "resume": "Un Écaflip terre qui retire des PA sans perdre ses dégâts : environ 1 600 de force et puissance avec le Sylvestre. Il use l’adversaire à distance et regagne des PA en se déplaçant.",
+    "objets": [
+      {
+        "emplacement": "coiffe",
+        "nom": "Masque de Funespadon",
+        "verifie": true
+      },
+      {
+        "emplacement": "cape",
+        "nom": "Cape au Logis",
+        "verifie": true,
+        "precision": "donne le 6e PM"
+      },
+      {
+        "emplacement": "amulette",
+        "nom": "Collier de Tourthon",
+        "verifie": true
+      },
+      {
+        "emplacement": "anneau 1",
+        "nom": "Anneau Crustique",
+        "verifie": true
+      },
+      {
+        "emplacement": "anneau 2",
+        "nom": "Ponctualité d'Henual",
+        "verifie": true,
+        "precision": "1 PA rendu quand tu te téléportes ou échanges de place, une fois par tour"
+      },
+      {
+        "emplacement": "ceinture",
+        "nom": "Culotte de Bethel",
+        "verifie": true
+      },
+      {
+        "emplacement": "bottes",
+        "nom": "Chaussons de Macrab",
+        "verifie": true
+      },
+      {
+        "emplacement": "arme",
+        "nom": "Marteau R'ture",
+        "verifie": true
+      },
+      {
+        "emplacement": "bouclier",
+        "nom": "Droiture de Fallanster",
+        "verifie": true
+      },
+      {
+        "emplacement": "monture",
+        "nom": "Dragodinde Ivoire et Pourpre",
+        "verifie": true,
+        "precision": "déduite des bonus dits : 400 vitalité, 90 force, 70 puissance ; Dragodinde en armure pour encaisser"
+      }
+    ],
+    "panoplies": [
+      "Panoplie de Bethel (3 objets)",
+      "Panoplie des Tréfonds (3 objets)"
+    ],
+    "dofus": [
+      "Dofus Ivoire",
+      "Dofus Abyssal",
+      "Dofus Sylvestre",
+      "Dofus Pourpre",
+      "Dofus Ocre",
+      "Dofus Ébène"
+    ],
+    "trophees": [],
+    "sorts": [
+      {
+        "nom": "Lapement",
+        "variante": null,
+        "usage": "retire des PA et frappe ; 3 PA retirés d’un coup en combat"
+      },
+      {
+        "nom": "Mésaventure",
+        "variante": null,
+        "usage": "déplace, et rend 1 PA avec la Ponctualité d’Henual"
+      },
+      {
+        "nom": "Pile ou Face",
+        "variante": null,
+        "usage": "te met en état face, celui qu’il cherche pour retirer des PA"
+      },
+      {
+        "nom": "Belote",
+        "variante": null,
+        "usage": "gros dégâts pour 3 PA quand tu as les cartes"
+      },
+      {
+        "nom": "Tarot",
+        "variante": null,
+        "usage": "effet au hasard ; peut enlever l’érosion posée sur toi"
+      }
+    ],
+    "stats_visees": "environ 1 530 de force et puissance, 1 600 avec le Sylvestre ; 117 dommages ; 113 de retrait PA ; résistances de 30 à 37 % ; 4 PO, 5 avec l’exo",
+    "conseils_de_jeu": [
+      "Vérifie que tu es en état face avant de lancer tes sorts de retrait.",
+      "Garde l’adversaire à distance : tu profites de l’Ocre et de la Ponctualité d’Henual.",
+      "Pose d’abord ton jeu (chaton, cartes), puis érode sans arrêt et finis avec Belote ou l’arme.",
+      "Pose le chaton dès que possible : il soigne et bloque le passage.",
+      "Contre un Iop, mets le Forgelave et la Dragodinde en armure."
+    ],
+    "lien_stuff": [
+      "https://duffus.fr/infi"
+    ],
+    "emplacements_nommes": 10,
+    "complet": true,
+    "manque": [],
+    "incertain": [
+      "Le lien duffus.fr est la page générale du créateur, pas ce stuff précis.",
+      "L’anneau est entendu « Enu Al » : lu comme Ponctualité d’Henual, car il décrit son effet (1 PA après un déplacement).",
+      "Il propose aussi le Dofus du Cauchemar à la place de l’Abyssal.",
+      "Noms des sorts non vérifiés : dofusdude ne les donne pas.",
+      "Format 1v1 déduit des combats montrés."
+    ],
+    "verif": "corrige"
+  },
+  {
+    "id": "ecaflip-sapeuh-p2",
+    "classe": "Écaflip",
+    "mode": "Eau, dommages critiques",
+    "createur": "SAPEUH1",
+    "invite": null,
+    "video": "ue3PAteCZxM",
+    "url": "https://www.youtube.com/watch?v=ue3PAteCZxM",
+    "date": "2026-09-02",
+    "version": "avant 3.8",
+    "niveau": "200",
+    "format": "Kolizéum 1v1",
+    "resume": "Un Écaflip eau qui monte très haut en dommages critiques et finit avec Rekop. SAPEUH1 le trouve bon en Kolizéum comme en PvM.",
+    "objets": [
+      {
+        "emplacement": "coiffe",
+        "nom": "Masque de l'Esprit Malsain",
+        "verifie": true,
+        "precision": "déduit : il porte 2 objets de la panoplie, sans les bottes"
+      },
+      {
+        "emplacement": "cape",
+        "nom": "Cape de la Dame du Hasard",
+        "verifie": true,
+        "precision": "déduite de la panoplie"
+      },
+      {
+        "emplacement": "amulette",
+        "nom": "Collier de la Dame du Hasard",
+        "verifie": true,
+        "precision": "déduit de la panoplie"
+      },
+      {
+        "emplacement": "anneau 1",
+        "nom": "Anneau de Culbutœuf",
+        "verifie": true,
+        "precision": "déduit : il cite « anneau, corps à corps et bouclier » de la panoplie"
+      },
+      {
+        "emplacement": "anneau 2",
+        "nom": "Anneau Volkorne",
+        "verifie": true,
+        "precision": "exo PA"
+      },
+      {
+        "emplacement": "ceinture",
+        "nom": "Ceinture de l'Esprit Malsain",
+        "verifie": true,
+        "precision": "déduite : il porte 2 objets de la panoplie, sans les bottes"
+      },
+      {
+        "emplacement": "bottes",
+        "nom": "Bottes de la Dame du Hasard",
+        "verifie": true,
+        "precision": "ou les Bottes de l’Esprit Malsain pour de meilleures résistances"
+      },
+      {
+        "emplacement": "arme",
+        "nom": "Arc de Culbutœuf",
+        "verifie": true,
+        "precision": "forgemagé en eau"
+      },
+      {
+        "emplacement": "bouclier",
+        "nom": "Disque de Culbutœuf",
+        "verifie": true,
+        "precision": "déduit : il cite « anneau, corps à corps et bouclier » de la panoplie"
+      },
+      {
+        "emplacement": "familier",
+        "nom": "Pioute bleu",
+        "verifie": true
+      }
+    ],
+    "panoplies": [
+      "Panoplie de l'Esprit Malsain (2 objets)",
+      "Panoplie de la Dame du Hasard (3 objets)",
+      "Panoplie de Culbutœuf (3 objets)"
+    ],
+    "dofus": [
+      "Prytek",
+      "Dofus Argenté Scintillant",
+      "Dofus Turquoise",
+      "Dofus Sylvestre",
+      "Dofus Ocre"
+    ],
+    "trophees": [],
+    "sorts": [
+      {
+        "nom": "Yams",
+        "variante": null,
+        "usage": "augmente tes chances de critique ; à lancer tôt"
+      },
+      {
+        "nom": "Griffe Joueuse",
+        "variante": null,
+        "usage": "retire des résistances critiques avant le gros coup"
+      },
+      {
+        "nom": "Rekop",
+        "variante": null,
+        "usage": "le gros coup, 2 400 sur le poutch"
+      },
+      {
+        "nom": "Infortune",
+        "variante": null,
+        "usage": "frappe, soigne et laisse un effet de dégâts"
+      },
+      {
+        "nom": "Château de Cartes",
+        "variante": null,
+        "usage": "donne un bouclier et de la chance si tu as une suite"
+      }
+    ],
+    "stats_visees": "12 PA, 5 PM ; 1 200 de chance et puissance ; 120 dommages eau ; 160 dommages critiques ; environ 81 à 85 % de critique en combat",
+    "conseils_de_jeu": [
+      "Lance Yams avant de frapper : sans critique, ce mode perd beaucoup.",
+      "Mets Griffe Joueuse, puis Rekop.",
+      "Avance au tour 2 : le bouclier de la Prytek te protège.",
+      "Au tour suivant, Château de Cartes te protège à son tour.",
+      "Garde l’Argenté Scintillant contre les classes sans érosion, comme l’Énutrof."
+    ],
+    "lien_stuff": [],
+    "emplacements_nommes": 10,
+    "complet": true,
+    "manque": [
+      "un sixième Dofus ou trophée n’est pas nommé"
+    ],
+    "incertain": [
+      "Il cite les panoplies, pas chaque pièce : coiffe, ceinture, cape et amulette sont déduites des places libres (la Dame du Hasard n’a que cape, amulette et bottes).",
+      "Il dit « Pioute bleue » et « Prytek » sans préciser la version de la Prytek (Iridescente, Brillante ou Mate).",
+      "L’Argenté Scintillant est mal entendu, mais il en décrit l’effet en combat.",
+      "Format 1v1 déduit des combats montrés.",
+      "Noms des sorts non vérifiés : dofusdude ne les donne pas."
+    ],
+    "verif": "corrige"
+  },
+  {
+    "id": "ecaflip-sapeuh-p3",
+    "classe": "Écaflip",
+    "mode": "Air, dommages de poussée, gros tour 2",
+    "createur": "SAPEUH1",
+    "invite": null,
+    "video": "xCWVfEQ_3cE",
+    "url": "https://www.youtube.com/watch?v=xCWVfEQ_3cE",
+    "date": "2026-08-08",
+    "version": "avant 3.8",
+    "niveau": "200",
+    "format": "Kolizéum 1v1",
+    "resume": "Un Écaflip air qui passe le tour 1 invisible à se booster, puis pousse l’adversaire contre un mur au tour 2. SAPEUH1 le conseille pour des combats rapides, pas pour le haut du classement.",
+    "objets": [
+      {
+        "emplacement": "coiffe",
+        "nom": "Diadème de Ganymède",
+        "verifie": true,
+        "precision": "ou le Chapibou, moins cher, avec moins de PA au tour 2"
+      },
+      {
+        "emplacement": "cape",
+        "nom": "Capibou",
+        "verifie": true,
+        "precision": "déduite : « panoplie Hibou, cape plus amulette »"
+      },
+      {
+        "emplacement": "amulette",
+        "nom": "Amibou",
+        "verifie": true,
+        "precision": "déduite : « panoplie Hibou, cape plus amulette »"
+      },
+      {
+        "emplacement": "anneau 1",
+        "nom": "Bague Trithon",
+        "verifie": true,
+        "precision": "déduite de la panoplie"
+      },
+      {
+        "emplacement": "anneau 2",
+        "nom": "Anneau de Culbutœuf",
+        "verifie": true,
+        "precision": "déduit de la panoplie ; probable, il ne dit pas combien de pièces il porte"
+      },
+      {
+        "emplacement": "ceinture",
+        "nom": "Audace de Dodge",
+        "verifie": true
+      },
+      {
+        "emplacement": "bottes",
+        "nom": "Bottes Trithon",
+        "verifie": true,
+        "precision": "déduites de la panoplie"
+      },
+      {
+        "emplacement": "arme",
+        "nom": "Arc de Culbutœuf",
+        "verifie": true
+      },
+      {
+        "emplacement": "bouclier",
+        "nom": "Disque de Culbutœuf",
+        "verifie": true,
+        "precision": "déduit de la panoplie ; probable, il ne dit pas combien de pièces il porte"
+      },
+      {
+        "emplacement": "familier",
+        "nom": "Tofoudre",
+        "verifie": true,
+        "precision": "déduit des bonus dits : 120 agilité, 80 dommages de poussée"
+      }
+    ],
+    "panoplies": [
+      "Panoplibou (2 objets)",
+      "Panoplie Trithon (2 objets)",
+      "Panoplie de Culbutœuf (3 objets, nombre déduit)"
+    ],
+    "dofus": [
+      "Prysmaru",
+      "Dofus Ocre",
+      "Dofus Vulbis",
+      "Dofus Turquoise",
+      "Dofus du Cauchemar"
+    ],
+    "trophees": [
+      "Bousculeur majeur"
+    ],
+    "sorts": [
+      {
+        "nom": "Yams",
+        "variante": null,
+        "usage": "jusqu’à 21 % de critique en plus, sans casser l’invisibilité"
+      },
+      {
+        "nom": "Craps",
+        "variante": null,
+        "usage": "fait avancer et booste ; frappe aussi fort contre un mur"
+      },
+      {
+        "nom": "Griffe de Ceangal",
+        "variante": null,
+        "usage": "le sort de poussée principal, à lancer deux fois au tour 2"
+      },
+      {
+        "nom": "Toupet",
+        "variante": null,
+        "usage": "gros coup, 1 700 sur le poutch"
+      },
+      {
+        "nom": "Odorat",
+        "variante": null,
+        "usage": "prépare un tour avec beaucoup de PA, jusqu’à 17"
+      },
+      {
+        "nom": "Jass",
+        "variante": null,
+        "usage": "retire des résistances de poussée pendant deux tours"
+      }
+    ],
+    "stats_visees": "900 d’agilité, 300 de puissance, 400 de dommages de poussée, 45 % de critique (environ 70 % une fois boosté)",
+    "conseils_de_jeu": [
+      "Tour 1, invisible : Yams, Réflexe, Bonne Pioche, Odorat, puis Craps pour avancer.",
+      "Tour 2 : deux Griffe de Ceangal, puis Toupet, avec la cible contre un mur.",
+      "Tour 3, plus faible : Château de Cartes et Odorat pour préparer le tour 4.",
+      "Choisis les petites cartes et les adversaires avec peu de résistance de poussée.",
+      "Pense à Entrechat : il dit qu’il aurait dû le prendre."
+    ],
+    "lien_stuff": [],
+    "emplacements_nommes": 10,
+    "complet": true,
+    "manque": [],
+    "incertain": [
+      "Trithon : 2 objets dits, donc bague et bottes, car la coiffe est déjà prise. Culbutœuf : seul l’arc est nommé ; l’anneau et le bouclier sont probables, et au moins un des deux est sûr.",
+      "Le familier est entendu « tofu d’or » : seul le Tofoudre a ces deux bonus.",
+      "Le Turquoise n’est pas entendu dans la liste, mais il en explique l’effet juste après.",
+      "Il joue sans Dofus Ivoire, volontairement.",
+      "Format 1v1 déduit des combats montrés.",
+      "Noms des sorts non vérifiés : dofusdude ne les donne pas."
+    ],
+    "verif": "corrige"
+  }
+]

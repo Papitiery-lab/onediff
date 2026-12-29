@@ -1,0 +1,299 @@
+[
+  {
+    "id": "roublard-infi-r1",
+    "classe": "Roublard",
+    "mode": "Air, retrait PM et bombes",
+    "createur": "INFI",
+    "invite": null,
+    "video": "HA6fI1yCMds",
+    "url": "https://www.youtube.com/watch?v=HA6fI1yCMds",
+    "date": "2026-08-23",
+    "version": "avant 3.8",
+    "niveau": "200",
+    "format": "Kolizéum 1v1",
+    "resume": "Un Roublard air qui frappe avec Dagues Boomerang, retire des PM avec Mitraille et prépare ses bombes à distance. INFI le teste sur Dofus 3.6 et précise lui-même que ce n’est sans doute pas l’équipement le plus optimisé.",
+    "objets": [
+      {
+        "emplacement": "coiffe",
+        "nom": "Heaume des Gardiens du Sanctuaire",
+        "verifie": true,
+        "precision": "déduite : il dit « Jardin Éternel, coiffe et amulette »"
+      },
+      {
+        "emplacement": "cape",
+        "nom": "Cape Indescriptible",
+        "verifie": true
+      },
+      {
+        "emplacement": "amulette",
+        "nom": "Étreinte Végétale",
+        "verifie": true,
+        "precision": "déduite : amulette de la même panoplie"
+      },
+      {
+        "emplacement": "anneau 1",
+        "nom": "Alliance Gloursonne",
+        "verifie": true,
+        "precision": "portée seule, sans sa panoplie"
+      },
+      {
+        "emplacement": "anneau 2",
+        "nom": "Gant de Psikopompe",
+        "verifie": true,
+        "precision": "déduit : il dit « Psychopompe, anneau et bouclier »"
+      },
+      {
+        "emplacement": "ceinture",
+        "nom": "Menoture",
+        "verifie": true,
+        "precision": "donne le PA"
+      },
+      {
+        "emplacement": "bottes",
+        "nom": "Palmes Trithons",
+        "verifie": true
+      },
+      {
+        "emplacement": "arme",
+        "nom": "Manthache",
+        "verifie": true
+      },
+      {
+        "emplacement": "bouclier",
+        "nom": "Bouton de Psikopompe",
+        "verifie": true,
+        "precision": "déduit : bouclier de la même panoplie"
+      },
+      {
+        "emplacement": "familier",
+        "nom": "Blérodoudou",
+        "verifie": true,
+        "precision": "120 agilité et 20 dommages air"
+      }
+    ],
+    "panoplies": [
+      "Panoplie des Abîmes (3 objets)",
+      "Panoplie du Sanctuaire des Jardins éternels (2 objets)",
+      "Panoplie de Psikopompe (2 objets)"
+    ],
+    "dofus": [
+      "Prytek",
+      "Dofus Abyssal",
+      "Dofus Ivoire",
+      "Dofus Ocre",
+      "Dofus Sylvestre",
+      "Dofus Argenté Scintillant"
+    ],
+    "trophees": [],
+    "sorts": [
+      {
+        "nom": "Dagues Boomerang",
+        "variante": null,
+        "usage": "sort principal, environ 850 sans coup critique sur le poutch"
+      },
+      {
+        "nom": "Mitraille",
+        "variante": null,
+        "usage": "près de 800 sur le poutch, et retire des PM"
+      },
+      {
+        "nom": "Cadence",
+        "variante": null,
+        "usage": "environ 600 sur le poutch"
+      },
+      {
+        "nom": "Espingole",
+        "variante": null,
+        "usage": "environ 600 sur le poutch"
+      },
+      {
+        "nom": "Poudre",
+        "variante": null,
+        "usage": "posée sur les bombes à garder ou à faire grossir"
+      },
+      {
+        "nom": "Stratagème",
+        "variante": null,
+        "usage": "fait avancer les bombes"
+      },
+      {
+        "nom": "Dernier Souffle",
+        "variante": null,
+        "usage": "lancé juste avant de faire exploser les bombes"
+      }
+    ],
+    "stats_visees": "1 177 d’agilité et 298 de puissance, soit environ 1 500 avec le Sylvestre ; 165 dommages air ; 66 de retrait PM ; presque 40 de tacle ; 45 de résistance critique",
+    "conseils_de_jeu": [
+      "Mets le Dofus Forgelave à la place de l’Abyssal contre un Crâ ou un Ouginak.",
+      "Contre un Xélor, remplace l’Abyssal par le Dofus du Cauchemar, utile surtout si tu joues en premier.",
+      "Contre un Eliotrope, prends Ruse et Croisement, et bloque ses portails avec tes bombes.",
+      "Contre un Ouginak, laisse-le venir : envoie tes bombes et reste loin.",
+      "Contre un Xélor, cumule les retraits PM avec Mitraille pour le bloquer près de tes bombes."
+    ],
+    "lien_stuff": [
+      "https://duffus.fr/infi"
+    ],
+    "emplacements_nommes": 10,
+    "complet": true,
+    "manque": [
+      "version de la Prytek"
+    ],
+    "incertain": [
+      "Le lien duffus.fr est la page générale du créateur, pas ce stuff précis.",
+      "Quatre objets sont déduits de la panoplie et de l’emplacement qu’il cite, pas nommés un par un.",
+      "« Panoplie des Abysses » dans la vidéo : la cape, les bottes et la hache citées appartiennent à la Panoplie des Abîmes.",
+      "« Alliance Sorsonne » dans les sous-titres : lue comme Alliance Gloursonne.",
+      "Noms des sorts non vérifiés : dofusdude ne les donne pas.",
+      "« Kolizéum 1v1 » : il ne dit pas le mot, mais tous les combats montrés sont des 1 contre 1."
+    ],
+    "verif": "corrige"
+  },
+  {
+    "id": "roublard-timtoobias-r2",
+    "classe": "Roublard",
+    "mode": "Terre, gros combo de bombes au tour 2",
+    "createur": "Timtoobias",
+    "invite": null,
+    "video": "k9NYsyYyX1c",
+    "url": "https://www.youtube.com/watch?v=k9NYsyYyX1c",
+    "date": "2026-02-28",
+    "version": "avant 3.8",
+    "niveau": "200",
+    "format": "Kolizéum 1v1",
+    "resume": "Un Roublard terre qui prépare une bombe au tour 1 et la fait exploser au tour 2, sur Dofus 3.5. Le combo est annoncé à 10 000 de dégâts, mais il fait moins dans les combats montrés.",
+    "objets": [
+      {
+        "emplacement": "coiffe",
+        "nom": "Casquipik",
+        "verifie": true,
+        "precision": "déduite : deux objets de la Pikoplie, les bottes étant déjà prises"
+      },
+      {
+        "emplacement": "amulette",
+        "nom": "Amulette du Nocturlabe",
+        "verifie": true,
+        "precision": "déduite : il annonce 50 dommages terre, le bonus de la panoplie à 3 objets"
+      },
+      {
+        "emplacement": "anneau 1",
+        "nom": "Pikano",
+        "verifie": true,
+        "precision": "déduit : deux objets de la Pikoplie, les bottes étant déjà prises"
+      },
+      {
+        "emplacement": "anneau 2",
+        "nom": "Anneau de Culbutœuf",
+        "verifie": true,
+        "precision": "déduit : panoplie jouée au complet"
+      },
+      {
+        "emplacement": "ceinture",
+        "nom": "Ceinture du Nocturlabe",
+        "verifie": true,
+        "precision": "rune de transcendance en dommages terre"
+      },
+      {
+        "emplacement": "bottes",
+        "nom": "Bottes du Nocturlabe",
+        "verifie": true,
+        "precision": "rune de transcendance en dommages terre"
+      },
+      {
+        "emplacement": "arme",
+        "nom": "Arc de Culbutœuf",
+        "verifie": true,
+        "precision": "déduit : panoplie jouée au complet"
+      },
+      {
+        "emplacement": "bouclier",
+        "nom": "Disque de Culbutœuf",
+        "verifie": true,
+        "precision": "déduit : panoplie au complet ; rune de transcendance"
+      },
+      {
+        "emplacement": "monture",
+        "nom": "Muldo Ambre",
+        "verifie": true,
+        "precision": "40 dommages terre et 1 PM"
+      }
+    ],
+    "panoplies": [
+      "Panoplie de Culbutœuf (3 objets)",
+      "Panoplie du Nocturlabe (3 objets)",
+      "Pikoplie (2 objets)"
+    ],
+    "dofus": [
+      "Pryssion Iridescente"
+    ],
+    "trophees": [],
+    "sorts": [
+      {
+        "nom": "Sismobombe",
+        "variante": null,
+        "usage": "bombe à charger au tour 1, puis à faire exploser au tour 2"
+      },
+      {
+        "nom": "Aimantation",
+        "variante": null,
+        "usage": "renforce la bombe"
+      },
+      {
+        "nom": "Casemate",
+        "variante": null,
+        "usage": "protège et renforce la bombe"
+      },
+      {
+        "nom": "Imposture",
+        "variante": null,
+        "usage": "donne des PA"
+      },
+      {
+        "nom": "Poudre",
+        "variante": null,
+        "usage": "rend la bombe indéplaçable et la fait exploser si elle meurt"
+      },
+      {
+        "nom": "Mousquet",
+        "variante": null,
+        "usage": "renforce la bombe"
+      },
+      {
+        "nom": "Dernier Souffle",
+        "variante": null,
+        "usage": "lancé au tour 2, juste avant l’explosion"
+      },
+      {
+        "nom": "Roublabot",
+        "variante": null,
+        "usage": "porte la bombe jusqu’à l’adversaire"
+      },
+      {
+        "nom": "Entourloupe",
+        "variante": null,
+        "usage": "échange de place avec la bombe"
+      }
+    ],
+    "stats_visees": "279 dommages terre, 299 « avec le TT » (il n’explique pas ce terme) ; 1 083 de force ; 12 PA et 6 PM, puis 15 PA au tour 1 avec la Pryssion",
+    "conseils_de_jeu": [
+      "Tour 1 : charge une Sismobombe et pose deux autres bombes pour récupérer des PA et des PM.",
+      "Tour 2 : pose une nouvelle Sismobombe, lance Dernier Souffle, puis amène la bombe chargée sur l’adversaire.",
+      "Cache la bombe explosive : l’adversaire cherchera à la tuer.",
+      "Garde le Roublabot pour les adversaires qui t’empêchent de te déplacer.",
+      "Prends Oblitération : il regrette de ne pas l’avoir mise."
+    ],
+    "lien_stuff": [],
+    "emplacements_nommes": 9,
+    "complet": false,
+    "manque": [
+      "cape",
+      "Dofus et trophées : montrés à l’écran, pas nommés"
+    ],
+    "incertain": [
+      "Plusieurs objets sont déduits des panoplies citées, pas nommés un par un.",
+      "Vidéo de février 2026, en version 3.5 : l’équipement a pu vieillir.",
+      "Noms des sorts non vérifiés : dofusdude ne les donne pas.",
+      "« 12 6 5 » dans la vidéo : le 5 est sans doute la portée, il ne le précise pas."
+    ],
+    "verif": "corrige"
+  }
+]

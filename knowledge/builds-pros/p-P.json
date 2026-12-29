@@ -1,0 +1,385 @@
+[
+  {
+    "id": "pandawa-infiniteaz-p1",
+    "classe": "Pandawa",
+    "mode": "Terre, tout en dégâts au Dofus Nébuleux",
+    "createur": "infiniteaz",
+    "invite": null,
+    "video": "WeDwxMpPQSs",
+    "url": "https://www.youtube.com/watch?v=WeDwxMpPQSs",
+    "date": "2026-11-15",
+    "version": "avant 3.8",
+    "niveau": "200",
+    "format": "Kolizéum 1v1",
+    "resume": "Un Pandawa terre qui prépare ses bonus pendant deux tours, puis arrive au contact avec beaucoup de PM pour frapper à l’arme. infiniteaz ne cherche pas à encaisser : tout est misé sur les dégâts.",
+    "objets": [
+      {
+        "emplacement": "coiffe",
+        "nom": "Couronne de Brâm Barbe-Monde",
+        "verifie": true
+      },
+      {
+        "emplacement": "cape",
+        "nom": "Bravoure de Rykke Errel",
+        "verifie": true
+      },
+      {
+        "emplacement": "amulette",
+        "nom": "Amour d'Helséphine",
+        "verifie": true
+      },
+      {
+        "emplacement": "anneau 1",
+        "nom": "Bague de Corruption",
+        "verifie": true,
+        "precision": "exo PA ou PM"
+      },
+      {
+        "emplacement": "anneau 2",
+        "nom": "Alliance de Corruption",
+        "verifie": true,
+        "precision": "exo PA ou PM"
+      },
+      {
+        "emplacement": "ceinture",
+        "nom": "Ceinturonce de Corruption",
+        "verifie": true
+      },
+      {
+        "emplacement": "bottes",
+        "nom": "Bottes de Mille Lieues",
+        "verifie": true
+      },
+      {
+        "emplacement": "arme",
+        "nom": "Musamune",
+        "verifie": true,
+        "precision": "entendu « Moussa Moune » ; ses effets correspondent (dommages neutre, bonus critique de 20, dommages d’armes)"
+      },
+      {
+        "emplacement": "bouclier",
+        "nom": "Paravoile de Mama Ayuto",
+        "verifie": true,
+        "precision": "entendu « Ayuto » ; c’est le bouclier de cette panoplie, il donne le PM cité"
+      },
+      {
+        "emplacement": "monture",
+        "nom": "Koliphant",
+        "verifie": false,
+        "precision": "avec l’effet légendaire Patience du Thomondor (nom déduit, entendu « Tomon d’Or »), qui donne 2 PM après un tour sans en utiliser ; lequel des Koliphants n’est pas dit"
+      }
+    ],
+    "panoplies": [
+      "Panoplie de Corruption (3 objets)"
+    ],
+    "dofus": [
+      "Dofus Sylvestre",
+      "Dofus Ivoire",
+      "Dofus Pourpre",
+      "Dofus Ocre",
+      "Dofus Turquoise",
+      "Dofus Nébuleux"
+    ],
+    "trophees": [],
+    "sorts": [
+      {
+        "nom": "Main de Pandawa",
+        "variante": null,
+        "usage": "gros dégâts ; baisse la puissance de l’adversaire s’il te frappe au contact"
+      },
+      {
+        "nom": "Bistouille",
+        "variante": null,
+        "usage": "frappe et te soigne, y compris sur une tourelle ou une épée invoquée"
+      },
+      {
+        "nom": "Stabilisation",
+        "variante": null,
+        "usage": "empêche l’adversaire de te déplacer et te donne de l’esquive PM"
+      },
+      {
+        "nom": "Brancard",
+        "variante": null,
+        "usage": "t’amène au contact"
+      },
+      {
+        "nom": "Prohibition",
+        "variante": null,
+        "usage": "gardée pour le tour fort de l’adversaire"
+      },
+      {
+        "nom": "Souillure",
+        "variante": null,
+        "usage": "prise à la place de Brassage contre un Iop, pour retirer ses protections"
+      }
+    ],
+    "stats_visees": "12 PA et 6 PM ; environ 1 450 à 1 500 de statistiques avec le Sylvestre ; 63 % de critique ; 20 % de dommages d’armes ; 15 % de résistance distance",
+    "conseils_de_jeu": [
+      "Tours 1 et 2 : pose le tonneau et le Wasta, lance tes bonus et garde tes distances.",
+      "Finis un tour sans utiliser de PM : l’effet du Thomondor t’en donne 2 de plus au tour suivant.",
+      "Frappe aux tours impairs : les bottes donnent 2 PM et le Nébuleux est actif, jusqu’à 10 PM.",
+      "Contre un Steamer, il remplace le Sylvestre par le Dofus Forgelave.",
+      "Pas d’effet légendaire ? Prends une Dragodinde Émeraude et Pourpre, moins chère pour les mêmes statistiques."
+    ],
+    "lien_stuff": [
+      "https://duffus.fr/infi"
+    ],
+    "emplacements_nommes": 10,
+    "complet": true,
+    "manque": [
+      "le Koliphant exact"
+    ],
+    "incertain": [
+      "Le lien duffus.fr est la page générale du créateur, pas ce stuff précis.",
+      "Koliphant : type de monture seulement, non vérifié comme objet précis.",
+      "Musamune et Paravoile de Mama Ayuto : noms déformés dans les sous-titres, retrouvés par leurs effets.",
+      "Noms des sorts non vérifiés : dofusdude ne les donne pas.",
+      "Nom de l’effet légendaire « Patience du Thomondor » : déduit, non vérifié, dofusdude ne le donne pas."
+    ],
+    "verif": "corrige"
+  },
+  {
+    "id": "pandawa-naiko-p2",
+    "classe": "Pandawa",
+    "mode": "Eau, dégâts aux sorts et Dofus du Cauchemar",
+    "createur": "Naiko",
+    "invite": null,
+    "video": "nzvTSeQH8YM",
+    "url": "https://www.youtube.com/watch?v=nzvTSeQH8YM",
+    "date": "2026-09-13",
+    "version": "avant 3.8",
+    "niveau": "200",
+    "format": "Kolizéum 1v1",
+    "resume": "La variante 1v1 du Pandawa eau de Naiko. Elle garde de très gros dégâts aux sorts, avec de meilleures résistances que sa version PvM, et atteint 12 PA sans Dofus Ocre.",
+    "objets": [
+      {
+        "emplacement": "coiffe",
+        "nom": "Kidibonnet",
+        "verifie": true,
+        "precision": "déduite : deux objets de la Baleine, les autres emplacements étant pris"
+      },
+      {
+        "emplacement": "cape",
+        "nom": "Noblesse de Jahash Jurgen",
+        "verifie": true,
+        "precision": "nom déformé dans les sous-titres ; il dit qu’elle augmente ses résistances, ce qui correspond"
+      },
+      {
+        "emplacement": "amulette",
+        "nom": "Collier Rhoarim",
+        "verifie": true
+      },
+      {
+        "emplacement": "anneau 1",
+        "nom": "Anneau de Culbutœuf",
+        "verifie": true
+      },
+      {
+        "emplacement": "anneau 2",
+        "nom": "Anneau Volkorne",
+        "verifie": true
+      },
+      {
+        "emplacement": "ceinture",
+        "nom": "Ceintacé",
+        "verifie": true,
+        "precision": "déduite : deux objets de la Baleine, les autres emplacements étant pris"
+      },
+      {
+        "emplacement": "bottes",
+        "nom": "Clairvoyance de Mériana",
+        "verifie": true,
+        "precision": "il dit seulement « Mériana » ; c’est le seul objet de ce nom"
+      },
+      {
+        "emplacement": "arme",
+        "nom": "Masse Osseuse",
+        "verifie": true,
+        "precision": "il dit « la masse » de cette panoplie"
+      },
+      {
+        "emplacement": "bouclier",
+        "nom": "Disque de Culbutœuf",
+        "verifie": true
+      }
+    ],
+    "panoplies": [
+      "Panoplie de Culbutœuf (2 objets)",
+      "Panoplie de la Baleine (2 objets)",
+      "Panoplie Rhoarim (2 objets)"
+    ],
+    "dofus": [
+      "Dofus du Cauchemar",
+      "Dofus Ébène"
+    ],
+    "trophees": [],
+    "sorts": [
+      {
+        "nom": "Cascade",
+        "variante": null,
+        "usage": "jette la cible et déclenche le Cauchemar"
+      },
+      {
+        "nom": "Vague à Lame",
+        "variante": null,
+        "usage": "environ 1 700 sur le poutch avec le Cauchemar"
+      },
+      {
+        "nom": "Main de Pandawa",
+        "variante": null,
+        "usage": "environ 1 600 sur le poutch"
+      },
+      {
+        "nom": "Distillation",
+        "variante": null,
+        "usage": "pose un poison"
+      },
+      {
+        "nom": "Eau-de-vie",
+        "variante": null,
+        "usage": "jette ce que tu portes"
+      }
+    ],
+    "stats_visees": "12 PA sans Dofus Ocre ; environ 100 de statistiques de moins que sa version PvM, annoncée à 1 600 ; 8 % de dommages aux sorts",
+    "conseils_de_jeu": [
+      "Joue le Cauchemar : il apporte un bouclier et des dégâts en plus quand tu pousses la cible.",
+      "Mise sur les sorts : dans cette version, l’arme ne sert pas à frapper.",
+      "Avance et mets un maximum de dégâts sur les deux premiers tours.",
+      "Méfie-toi des adversaires air : c’est là que tes résistances sont les plus faibles."
+    ],
+    "lien_stuff": [],
+    "emplacements_nommes": 9,
+    "complet": false,
+    "manque": [
+      "familier ou monture",
+      "les autres Dofus et trophées : seuls deux sont cités pour la version 1v1"
+    ],
+    "incertain": [
+      "Kidibonnet et Ceintacé sont déduits des emplacements libres, pas nommés.",
+      "Panoplie Rhoarim : entendue « Roaring », retrouvée par sa masse et son collier.",
+      "Vidéo de septembre 2026, en version 3.6 : l’équipement a pu vieillir.",
+      "Noms des sorts non vérifiés : dofusdude ne les donne pas."
+    ],
+    "verif": "corrige"
+  },
+  {
+    "id": "pandawa-timtoobias-p3",
+    "classe": "Pandawa",
+    "mode": "Eau, poison et 320 dommages eau",
+    "createur": "Timtoobias",
+    "invite": null,
+    "video": "BJmdZ8aqqTc",
+    "url": "https://www.youtube.com/watch?v=BJmdZ8aqqTc",
+    "date": "2026-09-29",
+    "version": "avant 3.8",
+    "niveau": "200",
+    "format": "Kolizéum 1v1",
+    "resume": "Un Pandawa eau qui empile les dommages fixes pour rendre très forts ses petits sorts et le poison de Distillation. Il frappe de loin et laisse le poison finir le travail.",
+    "objets": [
+      {
+        "emplacement": "coiffe",
+        "nom": "Casquipik",
+        "verifie": true,
+        "precision": "déduite : deux objets de la Pikoplie, les bottes étant prises"
+      },
+      {
+        "emplacement": "cape",
+        "nom": "Cape Solution",
+        "verifie": true
+      },
+      {
+        "emplacement": "amulette",
+        "nom": "Col du Ventrublion",
+        "verifie": true,
+        "precision": "déduite : panoplie jouée au complet"
+      },
+      {
+        "emplacement": "anneau 1",
+        "nom": "Pikano",
+        "verifie": true,
+        "precision": "déduit : deux objets de la Pikoplie, les bottes étant prises"
+      },
+      {
+        "emplacement": "ceinture",
+        "nom": "Ceinture du Nocturlabe",
+        "verifie": true,
+        "precision": "déduite : deux objets, l’amulette étant prise"
+      },
+      {
+        "emplacement": "bottes",
+        "nom": "Bottes du Nocturlabe",
+        "verifie": true,
+        "precision": "déduites : deux objets, l’amulette étant prise"
+      },
+      {
+        "emplacement": "arme",
+        "nom": "Arc du Karkanik",
+        "verifie": true,
+        "precision": "il ne frappe pas entièrement en eau : une seule de ses deux lignes de dégâts peut être changée"
+      },
+      {
+        "emplacement": "bouclier",
+        "nom": "Bouclier du Stalak",
+        "verifie": true,
+        "precision": "déduit : panoplie jouée au complet"
+      }
+    ],
+    "panoplies": [
+      "Panoplie des Armutins (3 objets)",
+      "Panoplie du Nocturlabe (2 objets)",
+      "Pikoplie (2 objets)"
+    ],
+    "dofus": [
+      "Dofus des Glaces",
+      "Dofus Tacheté",
+      "Dofus Ébène"
+    ],
+    "trophees": [
+      "Saccageur Eau majeur"
+    ],
+    "sorts": [
+      {
+        "nom": "Distillation",
+        "variante": null,
+        "usage": "poison sur trois tours, environ 1 200 de dégâts pour 4 PA"
+      },
+      {
+        "nom": "Alcochu",
+        "variante": null,
+        "usage": "petit sort à 2 PA, à répéter"
+      },
+      {
+        "nom": "Main de Pandawa",
+        "variante": null,
+        "usage": "gros dégâts"
+      },
+      {
+        "nom": "Flasque",
+        "variante": null,
+        "usage": "retire l’Ivoire adverse avant de placer le poison de l’Ébène"
+      }
+    ],
+    "stats_visees": "12 PA, 5 PM et 4 PO ; 840 de chance et 200 de puissance ; 300 dommages eau, 320 avec le Tacheté",
+    "conseils_de_jeu": [
+      "Pose Distillation dès que la cible est à portée, puis relance-la.",
+      "Enchaîne les petits sorts : les dommages fixes comptent à chaque coup.",
+      "Une fois le poison posé, protège-toi et reste loin.",
+      "Selon l’adversaire, remplace le Tacheté par une Prytek."
+    ],
+    "lien_stuff": [],
+    "emplacements_nommes": 8,
+    "complet": false,
+    "manque": [
+      "anneau 2",
+      "familier ou monture",
+      "au moins deux Dofus ou trophées"
+    ],
+    "incertain": [
+      "Plusieurs objets sont déduits des panoplies citées, pas nommés un par un.",
+      "Dofus Tacheté : nom déformé dans les sous-titres, retrouvé par son effet (20 dommages de plus, comme il le dit).",
+      "Combats joués sur le serveur bêta de la 3.7.",
+      "Noms des sorts non vérifiés : dofusdude ne les donne pas."
+    ],
+    "verif": "corrige"
+  }
+]
