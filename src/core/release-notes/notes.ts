@@ -32,8 +32,6 @@ export const NOTES: ReleaseNote[] = [
       {
         title: b("Dofus", "Dofus"),
         items: [
-          b("Le Poutch, l'entraînement au Kolizéum, les sorts et l'atelier font une courte pause, le temps de recevoir de nouvelles données de jeu. La Forge, tes builds et tes combats restent ouverts.", "The Poutch, Kolizeum practice, spells and the workshop take a short break while they receive new game data. The Forge, your builds and your fights stay open."),
-          b("Les 20 classes ont maintenant leur portrait dessiné par 1DIFF partout sur le site.", "All 20 classes now have their own portrait, drawn by 1DIFF, across the site."),
           b("Les 20 classes se jouent maintenant avec tous leurs sorts, au Poutch et au Kolizéum : bombes et murs du Roublard, portails de l'Eliotrope, Bellauras de la Bellaphone, masques du Zobal, Téléfrags du Xélor, tourelles, runes, poupées et cartes. Dis-nous si un sort te surprend !", "All 20 classes now play with every one of their spells, at the dummy and in the Kolizeum: Rogue bombs and walls, Eliotrope portals, Bellaphone auras, Masqueraider masks, Xelor Telefrags, turrets, runes, dolls and cards. Tell us if a spell surprises you!"),
           b("Tu vois sur le plateau les murs entre les bombes, les portails numérotés et la zone de chaque Bellaura.", "The board shows the walls between bombs, the numbered portals and the area of each Bellaura."),
           b("L'ordinateur a un plan de jeu pour chaque classe : le Crâ garde ses distances, le Sacrieur vient au contact, l'Osamodas reste derrière ses invocations.", "The computer has a game plan for each class: the Cra keeps its distance, the Sacrier comes to contact, the Osamodas stays behind its summons."),

@@ -42,6 +42,11 @@ export default async function DofusLayout({ children }: LayoutProps<"/[locale]/d
               {c}
             </a>
           ),
+          db: (c) => (
+            <a href="https://dofusdb.fr" className="underline" target="_blank" rel="noopener noreferrer">
+              {c}
+            </a>
+          ),
         })}</p>
     </>
   );

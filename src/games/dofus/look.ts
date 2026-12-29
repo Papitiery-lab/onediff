@@ -1,7 +1,7 @@
 import { DOFUS_ANKAMA_ART } from "@/core/site/features";
 
 /**
- * The colours a class wears by default in the game (breeds, "maleColors" / "femaleColors"): skin, hair, then four for the clothes.
+ * The colours a class wears by default in the game (DofusDB, "maleColors" / "femaleColors"): skin, hair, then four for the clothes.
  * They only tint the character we draw ourselves on the sheet.
  */
 export type Look = [skin: string, hair: string, main: string, trim: string, detail: string, legs: string];

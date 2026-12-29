@@ -258,6 +258,7 @@ function Winner({ s, L, name, num, oneElement }: { s: Scored; L: ClassMatchLabel
       <div className="space-y-2">
         <div className="flex flex-wrap gap-3">
           <Link href={forgeHref} className="inline-flex min-h-11 items-center rounded-xl bg-brand px-4 text-sm font-semibold text-white hover:opacity-90">{L.tryForge}</Link>
+          <Link href="/dofus/poutch" className="inline-flex min-h-11 items-center rounded-xl border border-border bg-card px-4 text-sm font-semibold hover:border-info">{L.tryPoutch}</Link>
         </div>
         <p className="text-xs text-muted-foreground">{L.tryNote}</p>
       </div>
