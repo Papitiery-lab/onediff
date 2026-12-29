@@ -1,0 +1,1096 @@
+[
+ {
+  "id": "zobal-samisampince-1",
+  "classe": "Zobal",
+  "mode": "Air, distance et mêlée, retrait PA",
+  "invite": "Samisampince",
+  "createur": "Tetrapleg-Hic",
+  "video": "tDXep87-ngA",
+  "url": "https://www.youtube.com/watch?v=tDXep87-ngA",
+  "date": "2026-10-25",
+  "version": "avant 3.8",
+  "niveau": "200 (déduit des objets cités)",
+  "format": "Kolizéum 1v1",
+  "resume": "C’est le mode par défaut de Samisampince et celui qu’il conseille pour débuter le Zobal. Il tape de près comme de loin et retire des PA à chaque tour.",
+  "objets": [
+   {
+    "emplacement": "bottes",
+    "nom": "Clairvoyance de Mériana",
+    "precision": "citée « les Mériana », payée environ 170 millions ; le mode se joue aussi sans"
+   },
+   {
+    "emplacement": "prysmaradite",
+    "nom": "Prytek",
+    "precision": "pour les 40 de résistance fixe et un peu de bouclier ; réglée sur le tour 3 contre un Crâ, tour 1 sur certaines cartes"
+   },
+   {
+    "emplacement": "monture",
+    "nom": "Dragodinde",
+    "precision": "monture habituelle sur ses modes, pour la vitalité ; couleur non dite"
+   },
+   {
+    "emplacement": "monture",
+    "nom": "Bouftor",
+    "precision": "variante contre les Steamers ; sur DofusDB : 100 de résistance critique et 100 de résistance poussée (chiffres non dits dans la vidéo)"
+   },
+   {
+    "emplacement": "familier",
+    "nom": "Raknaille",
+    "precision": "variante contre les Écaflips : 40 d’esquive PA et 100 de résistance critique"
+   }
+  ],
+  "dofus": [
+   "Dofus Pourpre",
+   "Dofus Ébène",
+   "Dofus Ivoire (en variante contre les Steamers, à la place du Pourpre ou de la Prytek)",
+   "Dofus Argenté Scintillant (parfois ; il change ses Dofus au feeling)"
+  ],
+  "trophees": [],
+  "sorts": [
+   {
+    "nom": "Agular",
+    "variante": "variante de Ponteira",
+    "usage": "dégâts air à distance, utilisé en boucle"
+   },
+   {
+    "nom": "Picada",
+    "variante": "variante de Brincadeira",
+    "usage": "dégâts air et retrait de PA"
+   },
+   {
+    "nom": "Rétention",
+    "variante": "variante d’Apathie",
+    "usage": "vol de vie air et retrait de PA"
+   },
+   {
+    "nom": "Cavalcade",
+    "variante": "variante d’Appeau",
+    "usage": "fonce sur la cible en tapant ; toujours pris"
+   },
+   {
+    "nom": "Purgatorio",
+    "variante": "variante de Cabriole",
+    "usage": "désenvoûte ; presque toujours pris"
+   },
+   {
+    "nom": "Cabriole",
+    "variante": "variante de Purgatorio",
+    "usage": "à prendre si le désenvoûtement ne sert pas ; 3 PA, bon dégât en mêlée"
+   },
+   {
+    "nom": "Ginga",
+    "variante": "variante de Plastron",
+    "usage": "2 PA, bouclier et indéplaçable au contact"
+   },
+   {
+    "nom": "Carnavalo",
+    "variante": "variante de Transfiguration",
+    "usage": "bouclier et dégâts ; à récupérer le plus souvent possible en changeant de masque"
+   },
+   {
+    "nom": "Grimace",
+    "variante": "variante de Diffraction",
+    "usage": "encaisse à sa place, sert de pivot et peut déclencher l’Ébène"
+   },
+   {
+    "nom": "Masque du Psychopathe",
+    "variante": "variante de Masque de l’Hystérique",
+    "usage": "plus de dégâts en mêlée, et étape du cycle des masques"
+   },
+   {
+    "nom": "Masque du Couard",
+    "variante": "variante de Masque du Pleutre",
+    "usage": "masque de fin de tour en air : portée et dégâts à distance"
+   },
+   {
+    "nom": "Masque de l’Infatigable",
+    "variante": "variante de Masque de l’Intrépide",
+    "usage": "à prendre pendant le tour, il rend un PA"
+   },
+   {
+    "nom": "Transe",
+    "variante": "variante de Névrose",
+    "usage": "bouclier contre une partie de la vie"
+   },
+   {
+    "nom": "Débandade",
+    "variante": "variante de Comédie",
+    "usage": "déplacement"
+   },
+   {
+    "nom": "Mascarade",
+    "variante": "variante de Fougue",
+    "usage": "parfois contre un Sram, pour échanger de place avec la Grimace"
+   }
+  ],
+  "stats_visees": "Pièces à 2 % de dommages aux sorts (non obligatoires), presque tous les points dans l’élément et aucun en vitalité. Environ 7 % de résistance neutre, son point faible. Environ 120 d’esquive PA dans la variante Écaflip.",
+  "conseils_de_jeu": [
+   "Joue agressif : les combats longs sont rarement à ton avantage.",
+   "Retire 2 à 3 PA par tour, l’écart devient énorme à la fin.",
+   "Change de masque dans le bon ordre pour récupérer Carnavalo.",
+   "Évite de finir ton tour en masque de classe.",
+   "Colle un Crâ et finis avec Ginga pour ne pas être repoussé.",
+   "Méfie-toi des coups d’arme neutres.",
+   "Avec le Scintillant, lance Transe quand tu es vers 66 % de vie : tu le déclenches toi-même."
+  ],
+  "manque": [
+   "coiffe, cape, amulette, anneaux, ceinture et bouclier",
+   "liste complète des Dofus",
+   "caractéristiques exactes, points de vie, PA et PM",
+   "variante exacte de la Prytek (Mate, Brillante ou Iridescente)"
+  ],
+  "incertain": [
+   "« l’aiguille » (payée environ 50 millions) : sans doute l’Aiguille de Psikopompe",
+   "« la jauge pour attraper les res » : non identifiée",
+   "« proqué l’ocre » et « la bissale », dits pendant le combat contre le Crâ : peut-être Dofus Ocre et Dofus Abyssal, porteur non clair",
+   "« ton Sylvestre » : peut-être Dofus Sylvestre, dit par Tetrapleg-Hic pendant le combat contre le Crâ"
+  ],
+  "lien_stuff": [],
+  "source_conseils": [
+   "Zobal (1v1) : commence par la voie air",
+   "Zobal (1v1) : la voie air tape de près comme de loin",
+   "Zobal (1v1) : le retrait de PA pèse sur tout le combat",
+   "Zobal (1v1) : l’équipement air de Samisampince",
+   "Zobal (1v1) : le mode air marche aussi sans les objets les plus chers",
+   "Zobal (1v1) : adapter le mode air contre un Steamer",
+   "Zobal (1v1) : adapter le mode air contre un Écaflip",
+   "Zobal (1v1) : mets tes points dans l’élément, la monture fait la vie",
+   "Zobal (1v1) : règle la Prytek sur le tour 3 contre un Crâ",
+   "Zobal (1v1) : la Prytek aide à rester en Transe",
+   "Zobal (1v1) : fais tourner tes masques pour Carnavalo",
+   "Zobal (1v1) : ne finis pas ton tour en masque de classe",
+   "Zobal (1v1) : finis plutôt en masque du Pleutre ou du Couard",
+   "Zobal (1v1) : préfère Ginga à Plastron",
+   "Zobal (1v1) : garde Purgatorio dans presque tous les combats",
+   "Zobal (1v1) : prends Cabriole si le désenvoûtement ne sert à rien",
+   "Zobal (1v1) : joue Cavalcade en air",
+   "Zobal (1v1) : joue le plus agressif possible",
+   "Zobal (1v1) : méfie-toi des coups d’arme neutres",
+   "Zobal (1v1) : contre un Crâ",
+   "Zobal (1v1) : contre un Huppermage"
+  ],
+  "verif": "corrige"
+ },
+ {
+  "id": "zobal-samisampince-2",
+  "classe": "Zobal",
+  "mode": "Dagues de Srambad (terre/eau), mêlée très agressive, contre Sacrieur",
+  "invite": "Samisampince",
+  "createur": "Tetrapleg-Hic",
+  "video": "tDXep87-ngA",
+  "url": "https://www.youtube.com/watch?v=tDXep87-ngA",
+  "date": "2026-10-25",
+  "version": "avant 3.8",
+  "niveau": "200 (déduit des objets cités)",
+  "format": "Kolizéum 1v1",
+  "resume": "C’est son mode le plus agressif, sorti surtout contre les Sacrieurs. Il court au début pour charger ses bonus, puis tue vite au corps à corps.",
+  "objets": [
+   {
+    "emplacement": "arme",
+    "nom": "Dagues de Srambad",
+    "precision": "pièce centrale du mode, elle frappe neutre et vole la vie en terre et en eau"
+   },
+   {
+    "emplacement": "monture",
+    "nom": "Dragodinde en armure",
+    "precision": "pour lisser des résistances faibles"
+   }
+  ],
+  "dofus": [
+   "Domakuro",
+   "Dofus Tacheté",
+   "Dofus Ébène",
+   "Dofus Argenté Scintillant ou Dokoko (à la place du Domakuro sur toute petite carte)"
+  ],
+  "trophees": [],
+  "sorts": [
+   {
+    "nom": "Furia",
+    "variante": "variante de Bocciara",
+    "usage": "frappe terre et augmente les dommages ; participe à la montée vers 300"
+   },
+   {
+    "nom": "Ginga",
+    "variante": "variante de Plastron",
+    "usage": "bouclier et indéplaçable"
+   },
+   {
+    "nom": "Carnavalo",
+    "variante": "variante de Transfiguration",
+    "usage": "bouclier et dégâts ; à récupérer le plus souvent possible en changeant de masque"
+   },
+   {
+    "nom": "Grimace",
+    "variante": "variante de Diffraction",
+    "usage": "encaisse à sa place, sert de pivot et peut déclencher l’Ébène"
+   },
+   {
+    "nom": "Masque du Psychopathe",
+    "variante": "variante de Masque de l’Hystérique",
+    "usage": "plus de dégâts en mêlée, et étape du cycle des masques"
+   },
+   {
+    "nom": "Pivot",
+    "variante": "variante d’Appui",
+    "usage": "déplacement de l’autre côté de la cible ; joué à la place d’Appui"
+   },
+   {
+    "nom": "Fougue",
+    "variante": "variante de Mascarade",
+    "usage": "rend le Sacrieur insoignable"
+   },
+   {
+    "nom": "Maîtrise d’Arme",
+    "variante": "sort commun, sans variante citée",
+    "usage": "citée en début de combat, à garder pour le moment où tu passes à l’attaque"
+   }
+  ],
+  "stats_visees": "Environ 300 de dommages une fois Domakuro, Tacheté et Furia actifs. Un peu de vitalité en plus en forgemagie. Pas d’Ivoire, pas d’esquive. Résistances faibles et résistance poussée négative.",
+  "conseils_de_jeu": [
+   "Prends de la distance au début et protège-toi.",
+   "Laisse le Sacrieur taper la Grimace pendant que tes bonus montent.",
+   "Passe à l’attaque d’un coup, sans faire durer.",
+   "Reste en Masque du Psychopathe pour achever au contact.",
+   "Ne sors pas ce mode contre un Steamer : tu peux mourir en un tour.",
+   "Évite-le contre un Écaflip, qui te tape en gardant ses distances."
+  ],
+  "manque": [
+   "coiffe, cape, amulette, anneaux, ceinture, bottes et bouclier",
+   "caractéristiques, points de vie et résistances exactes",
+   "taux de critique"
+  ],
+  "incertain": [
+   "l’élément : les invités parlent surtout d’eau ou de « Srambad », terre/eau est déduit des dagues et de Furia",
+   "« modifié par la pince radan » sur l’amulette : sans doute le nom du forgemage, pas un objet",
+   "« la goule » : pièce ou panoplie non identifiée, qui donne de l’esquive PA dans la version habituelle du mode ; il ne la met pas contre un Sacrieur"
+  ],
+  "lien_stuff": [],
+  "source_conseils": [
+   "Zobal (1v1) : réserve la voie eau au Sacrieur",
+   "Zobal (1v1) : équipement Dagues de Srambad contre Sacrieur",
+   "Zobal (1v1) : change Domakuro sur une toute petite carte",
+   "Zobal (1v1) : ne sors pas le mode Dagues de Srambad contre un Steamer",
+   "Zobal (1v1) : le mode Dagues de Srambad se fait promener par l’Écaflip",
+   "Zobal (1v1) : l’Ivoire perd de son intérêt avec la Grimace",
+   "Zobal (1v1) : reste en Psychopathe pour achever au contact",
+   "Zobal (1v1) : laisse l’adversaire taper la Grimace",
+   "Zobal (1v1) : contre un Sacrieur"
+  ],
+  "verif": "corrige"
+ },
+ {
+  "id": "zobal-samisampince-3",
+  "classe": "Zobal",
+  "mode": "Feu, mêlée agressive (marteau) ou version esquive",
+  "invite": "Samisampince",
+  "createur": "Tetrapleg-Hic",
+  "video": "tDXep87-ngA",
+  "url": "https://www.youtube.com/watch?v=tDXep87-ngA",
+  "date": "2026-10-25",
+  "version": "avant 3.8",
+  "niveau": "200 (déduit des objets cités)",
+  "format": "Kolizéum 1v1",
+  "resume": "Un mode feu très agressif, avec un marteau pour déclencher l’Ébène et se soigner un peu. Il existe aussi en version esquive, avec la Harpinoplie et deux pièces Rhoarim.",
+  "objets": [
+   {
+    "emplacement": "arme",
+    "nom": "Marteau (nom non dit)",
+    "precision": "version agressive : déclenche facilement l’Ébène et rend un peu de vie"
+   },
+   {
+    "emplacement": "panoplie",
+    "nom": "Harpinoplie",
+    "precision": "version esquive ; pièces exactes non dites (sur DofusDB, la panoplie compte Harpendentif, Capille et Bottarpille)"
+   },
+   {
+    "emplacement": "panoplie",
+    "nom": "Panoplie Rhoarim",
+    "precision": "version esquive, deux pièces ; pièces exactes non dites"
+   },
+   {
+    "emplacement": "monture",
+    "nom": "Dragodinde",
+    "precision": "pour la vitalité ; couleur non dite"
+   }
+  ],
+  "dofus": [
+   "Dofus Ébène",
+   "Dofus Sylvestre (version esquive, pas toujours)",
+   "Dofus Abyssal (en remplacement selon le combat)"
+  ],
+  "trophees": [],
+  "sorts": [
+   {
+    "nom": "Purgatorio",
+    "variante": "variante de Cabriole",
+    "usage": "désenvoûte et tape feu ; intérêt principal contre Féca et Osamodas (déduit)"
+   },
+   {
+    "nom": "Pivot",
+    "variante": "variante d’Appui",
+    "usage": "déplacement, préféré à Appui"
+   },
+   {
+    "nom": "Carnavalo",
+    "variante": "variante de Transfiguration",
+    "usage": "bouclier et dégâts ; à récupérer le plus souvent possible en changeant de masque"
+   },
+   {
+    "nom": "Grimace",
+    "variante": "variante de Diffraction",
+    "usage": "encaisse à sa place, sert de pivot et peut déclencher l’Ébène"
+   },
+   {
+    "nom": "Masque du Psychopathe",
+    "variante": "variante de Masque de l’Hystérique",
+    "usage": "plus de dégâts en mêlée, et étape du cycle des masques"
+   },
+   {
+    "nom": "Masque du Pleutre",
+    "variante": "variante de Masque du Couard",
+    "usage": "masque de fin de tour en feu, pour se rapprocher"
+   },
+   {
+    "nom": "Débandade",
+    "variante": "variante de Comédie",
+    "usage": "déplacement"
+   },
+   {
+    "nom": "Ginga",
+    "variante": "variante de Plastron",
+    "usage": "bouclier et indéplaçable"
+   },
+   {
+    "nom": "Fougue",
+    "variante": "variante de Mascarade",
+    "usage": "rend la cible insoignable ; sa portée est modifiable, donc gênée si ta PO est négative (lien avec le mode feu déduit)"
+   }
+  ],
+  "stats_visees": "Pièces à 2 % de dommages aux sorts, environ 19 % de critique. Version esquive : environ 90 d’esquive PA et PM, et 3 PO avec le Sylvestre. Version marteau : pas d’esquive et 0 PO.",
+  "conseils_de_jeu": [
+   "Va au contact : le feu a très peu de dégâts de loin.",
+   "Finis en Masque du Pleutre pour te rapprocher au tour suivant.",
+   "Contre un Osamodas, nettoie les invocations puis désenvoûte.",
+   "Contre un Féca, désenvoûte en continu et accepte un combat plus long.",
+   "N’investis pas trop dans les dommages critiques.",
+   "Évite ce mode contre un Huppermage qui se téléporte."
+  ],
+  "manque": [
+   "nom du marteau",
+   "pièces exactes de la Harpinoplie et des Rhoarim",
+   "coiffe, anneaux, bouclier et reste de l’équipement",
+   "caractéristiques, points de vie et résistances"
+  ],
+  "incertain": [
+   "« harpino crit » et « double roa rim » : lus Harpinoplie et Panoplie Rhoarim"
+  ],
+  "lien_stuff": [],
+  "source_conseils": [
+   "Zobal (1v1) : la voie feu manque de dégâts à distance",
+   "Zobal (1v1) : équipement feu au marteau",
+   "Zobal (1v1) : équipement feu avec esquive",
+   "Zobal (1v1) : n’investis pas trop dans les dommages critiques",
+   "Zobal (1v1) : mets tes points dans l’élément, la monture fait la vie",
+   "Zobal (1v1) : la portée sert surtout à Fougue",
+   "Zobal (1v1) : finis plutôt en masque du Pleutre ou du Couard",
+   "Zobal (1v1) : contre un Osamodas",
+   "Zobal (1v1) : contre un Féca"
+  ],
+  "verif": "corrige"
+ },
+ {
+  "id": "sram-kayzs-ixdey-1",
+  "classe": "Sram",
+  "mode": "Air, très résistant, poisons et érosion",
+  "invite": "Kayzs et Ixdey",
+  "createur": "Tetrapleg-Hic",
+  "video": "kjX0fqFH_fg",
+  "url": "https://www.youtube.com/watch?v=kjX0fqFH_fg",
+  "date": "2026-11-26",
+  "version": "avant 3.8",
+  "niveau": "200 (déduit des objets cités)",
+  "format": "Kolizéum 1v1",
+  "resume": "Le mode que les deux invités conseillent en premier pour gagner. Il encaisse, use la vie maximale adverse avec l’érosion et les poisons, et reste presque intouchable.",
+  "objets": [
+   {
+    "emplacement": "cape",
+    "nom": "Bravoure de Rykke Errel",
+    "precision": "pièce centrale, version très travaillée en forgemagie"
+   },
+   {
+    "emplacement": "arme",
+    "nom": "Aiguille de Psikopompe",
+    "precision": "ils en ont deux, avec des résistances différentes, à choisir selon l’adversaire"
+   },
+   {
+    "emplacement": "bottes",
+    "nom": "Bottes de la Reine des Voleurs",
+    "precision": "citées « bottes des voleurs », environ 500 de vitalité"
+   },
+   {
+    "emplacement": "monture",
+    "nom": "Dragodinde",
+    "precision": "variante citée pour monter à environ 6 400 points de vie et 1 200 d’agilité ; couleur non dite"
+   }
+  ],
+  "dofus": [
+   "Dofus Sylvestre",
+   "Dokoko",
+   "Dofus Tacheté",
+   "Dofus Argenté Scintillant (roue de secours)"
+  ],
+  "trophees": [],
+  "sorts": [
+   {
+    "nom": "Toxines",
+    "variante": "variante d’Arsenic",
+    "usage": "poison de fin de tour, entretenu par les pièges"
+   },
+   {
+    "nom": "Injection Toxique",
+    "variante": "variante de Fourberie",
+    "usage": "poison et retrait de PM"
+   },
+   {
+    "nom": "Marque Mortuaire",
+    "variante": "variante de Dérobade",
+    "usage": "érosion et dégâts en plus, renforcée par les pièges déclenchés"
+   },
+   {
+    "nom": "Fourvoiement",
+    "variante": "variante de Perfidie",
+    "usage": "érosion et dégâts air en zone"
+   },
+   {
+    "nom": "Méprise",
+    "variante": "variante de Peur",
+    "usage": "échange de place pour poser l’érosion tôt"
+   },
+   {
+    "nom": "Double",
+    "variante": "variante de Comploteur",
+    "usage": "gêne l’adversaire et ramène le Sram loin de lui"
+   },
+   {
+    "nom": "Arnaque",
+    "variante": "variante de Larcin",
+    "usage": "vole de l’agilité"
+   },
+   {
+    "nom": "Piège Funeste",
+    "variante": "variante d’Effraction",
+    "usage": "protège la position"
+   },
+   {
+    "nom": "Invisibilité",
+    "variante": "variante de Brume",
+    "usage": "gardée pour les tours de soin"
+   },
+   {
+    "nom": "Piège Répulsif",
+    "variante": "variante de Piège Effroyable",
+    "usage": "départ du réseau air le plus simple"
+   },
+   {
+    "nom": "Piège Insidieux",
+    "variante": "variante de Piège de Dérive",
+    "usage": "ajouté au cœur du réseau air ; un seul par tour"
+   },
+   {
+    "nom": "Piège Sournois",
+    "variante": "variante de Guet-apens",
+    "usage": "ajouté au réseau air pour l’agrandir"
+   }
+  ],
+  "stats_visees": "Environ 6 000 points de vie, 40 % de résistances partout et 172 de résistance critique. 1 000 à 1 100 d’agilité, 1 200 avec le Sylvestre, 1 400 avec Arnaque. 5 PO. La vitalité passe avant tout.",
+  "conseils_de_jeu": [
+   "Pose l’érosion et les poisons, puis pars à l’opposé de la carte.",
+   "Envoie toujours le double vers l’adversaire.",
+   "Mets des pièges là où il risque de passer.",
+   "Accepte les coups de loin, jamais ceux de près.",
+   "Garde l’invisibilité pour les tours du Dokoko et du Sylvestre.",
+   "N’attends pas de gros dégâts : ce mode gagne à la durée."
+  ],
+  "manque": [
+   "coiffe, amulette, anneaux, ceinture et bouclier (montrés à l’écran sans être nommés)",
+   "nom de la panoplie qui donne un PM avec deux objets",
+   "PA et PM",
+   "monture ou familier principal"
+  ],
+  "incertain": [
+   "« le boal », « le boose » contre un Roublard : peut-être Bouftor",
+   "« un chrome » : monture ou familier non identifié",
+   "« les rentes » et « les tourtons » : objets possédés en plusieurs versions, peut-être Amulette Rinne et Collier de Tourthon"
+  ],
+  "lien_stuff": [],
+  "source_conseils": [
+   "Sram (1v1) : prends la voie air pour grimper",
+   "Sram (1v1) : l’air gagne par l’érosion, pas par les dégâts",
+   "Sram (1v1) : apprends à être intouchable avec le mode air",
+   "Sram (1v1) : cherche le plus de vitalité possible",
+   "Sram (1v1) : une grosse vitalité donne de gros soins",
+   "Sram (1v1) : garde des objets en double pour ajuster tes résistances",
+   "Sram (1v1) : équipement air très résistant",
+   "Sram (1v1) : contre un Zobal",
+   "Sram (1v1) : renforce ta Marque Mortuaire quand tu n’as rien à faire",
+   "Sram (1v1) : envoie toujours le double vers l’adversaire",
+   "Sram (1v1) : piège la direction où l’adversaire va partir",
+   "Sram (1v1) : laisse-toi taper de loin, jamais de près",
+   "Sram (1v1) : va te mettre à l’opposé après chaque tour",
+   "Sram (1v1) : garde l’invisibilité pour tes tours de soin",
+   "Sram (1v1) : garde l’Argenté Scintillant comme roue de secours",
+   "Sram (1v1) : protège ta position avec un piège Funeste"
+  ],
+  "verif": "corrige"
+ },
+ {
+  "id": "sram-kayzs-ixdey-2",
+  "classe": "Sram",
+  "mode": "Terre, dégâts maximum",
+  "invite": "Kayzs et Ixdey",
+  "createur": "Tetrapleg-Hic",
+  "video": "kjX0fqFH_fg",
+  "url": "https://www.youtube.com/watch?v=kjX0fqFH_fg",
+  "date": "2026-11-26",
+  "version": "avant 3.8",
+  "niveau": "200 (déduit des objets cités)",
+  "format": "Kolizéum 1v1",
+  "resume": "Leur seul mode terre, fait pour tuer très vite un Crâ ou un Sacrieur. C’est aussi le seul où ils mettent les dégâts avant la vitalité.",
+  "objets": [
+   {
+    "emplacement": "coiffe",
+    "nom": "Diadème de Ganymède",
+    "precision": "forgemagée à 2 % de dommages aux sorts"
+   },
+   {
+    "emplacement": "arme",
+    "nom": "Marteau (nom non dit)",
+    "precision": "avec un PA ajouté en forgemagie ; son coup neutre déclenche l’Ébène (déduit)"
+   }
+  ],
+  "dofus": [
+   "Dofus Ébène",
+   "Dofus Pourpre (à la place de l’Ivoire contre Barry, Crâ)",
+   "Dofus Ivoire (hors combat contre Crâ)",
+   "Dofus Sylvestre (cité par Ixdey sur le poutch)"
+  ],
+  "trophees": [],
+  "sorts": [
+   {
+    "nom": "Perfidie",
+    "variante": "variante de Fourvoiement",
+    "usage": "grosse frappe terre"
+   },
+   {
+    "nom": "Attaque Mortelle",
+    "variante": "variante de Pillage",
+    "usage": "pour finir une cible sous la moitié de sa vie"
+   },
+   {
+    "nom": "Extorsion",
+    "variante": "variante de Perquisition",
+    "usage": "vole de la force"
+   },
+   {
+    "nom": "Piège Scélérat",
+    "variante": "variante de Piège à Fragmentation",
+    "usage": "attire la cible, et sert à faire sauter l’Ivoire adverse"
+   },
+   {
+    "nom": "Piège de Dérive",
+    "variante": "variante de Piège Insidieux",
+    "usage": "base du réseau terre"
+   },
+   {
+    "nom": "Piège Sournois",
+    "variante": "variante de Guet-apens",
+    "usage": "base du réseau terre"
+   },
+   {
+    "nom": "Piège Effroyable",
+    "variante": "variante de Piège Répulsif",
+    "usage": "pousse le double en cas de Méprise"
+   }
+  ],
+  "stats_visees": "2 % de dommages aux sorts sur presque chaque pièce, le plus de dégâts possible, peu de résistances.",
+  "conseils_de_jeu": [
+   "Attaque dès le début : à la durée, un bon Crâ gagne.",
+   "Fais sauter l’Ivoire adverse avant ton gros tour.",
+   "Enchaîne Perfidie, coup d’arme pour l’Ébène, puis Attaque Mortelle.",
+   "Monte un réseau : Dérive puis Sournois, et l’ordre inverse pour finir.",
+   "Reste hors de portée du Sacrieur, car tu meurs s’il t’attrape."
+  ],
+  "manque": [
+   "nom du marteau",
+   "cape, amulette, anneaux, ceinture, bottes et bouclier",
+   "caractéristiques, points de vie et résistances",
+   "monture ou familier"
+  ],
+  "incertain": [
+   "« la GMED » et « Ganimè » : lus Diadème de Ganymède",
+   "« le Auto », magnifique, forgemagé par Ixdey : objet non identifié",
+   "« une J 2 % » : objet non identifié",
+   "« Ouais 1800 », dit pendant le combat contre le Crâ : peut-être sa force, non confirmé"
+  ],
+  "lien_stuff": [],
+  "source_conseils": [
+   "Sram (1v1) : équipement terre pour tuer vite",
+   "Sram (1v1) : pour t’amuser, joue terre ou feu",
+   "Sram (1v1) : contre un Crâ très résistant",
+   "Sram (1v1) : contre un Sacrieur",
+   "Sram (1v1) : érode un peu le Sacrieur avant de le tuer",
+   "Sram (1v1) : monter un réseau terre rapide",
+   "Sram (1v1) : prévois un piège Effroyable pour ton double"
+  ],
+  "verif": "corrige"
+ },
+ {
+  "id": "sram-kayzs-ixdey-3",
+  "classe": "Sram",
+  "mode": "Eau, résistant, réseau de pièges, contre Huppermage",
+  "invite": "Kayzs et Ixdey",
+  "createur": "Tetrapleg-Hic",
+  "video": "kjX0fqFH_fg",
+  "url": "https://www.youtube.com/watch?v=kjX0fqFH_fg",
+  "date": "2026-11-26",
+  "version": "avant 3.8",
+  "niveau": "200 (déduit des objets cités)",
+  "format": "Kolizéum 1v1",
+  "resume": "Un mode eau pensé contre l’Huppermage : survivre assez longtemps pour construire un réseau de pièges, puis l’envoyer dedans. C’est l’ancienne version, car ils gardent la nouvelle secrète.",
+  "objets": [
+   {
+    "emplacement": "panoplie",
+    "nom": "Panoplie des Fonds marins",
+    "precision": "citée « le fond marin » ; nombre et pièces exactes non dits (sur DofusDB : Bracelet, Sandales et Masque des Fonds marins)"
+   },
+   {
+    "emplacement": "cape",
+    "nom": "Bravoure de Rykke Errel",
+    "precision": "citée « la Ric » (déduit)"
+   },
+   {
+    "emplacement": "prysmaradite",
+    "nom": "Prytek",
+    "precision": "résistances fixes, très utiles contre les nombreux petits sorts"
+   }
+  ],
+  "dofus": [
+   "Dofus du Cauchemar",
+   "Dofus Sylvestre (entendu pendant le combat, porteur déduit)"
+  ],
+  "trophees": [],
+  "sorts": [
+   {
+    "nom": "Fosse Commune",
+    "variante": "variante de Piège d’Immobilisation",
+    "usage": "posée au début du combat contre l’Huppermage"
+   },
+   {
+    "nom": "Piège Insidieux",
+    "variante": "variante de Piège de Dérive",
+    "usage": "attire dans le réseau, un seul par tour"
+   },
+   {
+    "nom": "Piège Répulsif",
+    "variante": "variante de Piège Effroyable",
+    "usage": "envoie dans le Piège Fangeux"
+   },
+   {
+    "nom": "Piège Fangeux",
+    "variante": "variante d’Épidémie",
+    "usage": "dégâts eau et retrait de PM ; un par tour contre l’Huppermage"
+   },
+   {
+    "nom": "Poisse",
+    "variante": "variante de Cruauté",
+    "usage": "enlève l’état élémentaire pour pouvoir devenir invisible"
+   },
+   {
+    "nom": "Concentration de Chakra",
+    "variante": "variante de Manigance",
+    "usage": "vole de la vie quand la cible subit les pièges"
+   },
+   {
+    "nom": "Piège Scélérat",
+    "variante": "variante de Piège à Fragmentation",
+    "usage": "attire la cible vers le réseau"
+   }
+  ],
+  "stats_visees": "De bonnes résistances partout, des résistances fixes, de l’esquive PA ou PM et assez de points de vie. Pas de résistance poussée, sauf si l’adversaire revient avec ce mode.",
+  "conseils_de_jeu": [
+   "Survis d’abord, le réseau fait le reste.",
+   "Commence le réseau tôt, sinon tu prends du retard.",
+   "Mets l’Huppermage dans un Piège Fangeux à chaque tour.",
+   "Enlève l’état élémentaire avant de passer invisible.",
+   "Évite les murs s’il joue la poussée.",
+   "Attends la fin de son bouclier élémentaire pour l’envoyer dans le réseau."
+  ],
+  "manque": [
+   "version actuelle du mode, gardée secrète",
+   "coiffe, amulette, arme, bouclier, ceinture et pièces exactes des Fonds marins",
+   "chiffres de points de vie, résistances et chance",
+   "reste des Dofus"
+  ],
+  "incertain": [
+   "« double fond marin » : lu Panoplie des Fonds marins, il hésite lui-même sur le nombre de pièces",
+   "« le chien chiant SCF », qui aide à encaisser : non identifié"
+  ],
+  "lien_stuff": [],
+  "source_conseils": [
+   "Sram (1v1) : équipement eau contre un Huppermage",
+   "Sram (1v1) : contre un Huppermage",
+   "Sram (1v1) : mets l’Huppermage dans un piège Fangeux à chaque tour",
+   "Sram (1v1) : enlève l’état élémentaire avant de devenir invisible",
+   "Sram (1v1) : ajoute un piège Répulsif sur ton Fangeux",
+   "Sram (1v1) : attaque quand son bouclier élémentaire tombe",
+   "Sram (1v1) : ne relâche pas la pression quand l’adversaire recule",
+   "Sram (1v1) : monter un réseau eau simple",
+   "Sram (1v1) : compte un seul piège Insidieux par tour",
+   "Sram (1v1) : choisis bien l’entrée du réseau",
+   "Sram (1v1) : pas de réseau prêt ? Concentration de Chakra dans deux pièges"
+  ],
+  "verif": "corrige"
+ },
+ {
+  "id": "cra-barry-1",
+  "classe": "Crâ",
+  "mode": "Terre/eau, gros dégâts à distance, mode principal",
+  "invite": "Barry",
+  "createur": "Tetrapleg-Hic",
+  "video": "Jz8firCH_7c",
+  "url": "https://www.youtube.com/watch?v=Jz8firCH_7c",
+  "date": "2026-10-13",
+  "version": "avant 3.8",
+  "niveau": "200 (déduit des objets cités)",
+  "format": "Kolizéum 1v1",
+  "resume": "Le mode que Barry conseille à tous les débutants, et le plus joué sur Crâ. Il tape très fort avec Flèche Punitive et Flèche d’Expiation, en gardant une vie et des résistances correctes.",
+  "objets": [
+   {
+    "emplacement": "panoplie",
+    "nom": "Panoplie du Sanctuaire des Jardins éternels",
+    "precision": "citée « le terre en sanctuaire » ; pièces exactes non dites (sur DofusDB : Heaume des Gardiens du Sanctuaire, Grèves Écarlates et Étreinte Végétale)"
+   },
+   {
+    "emplacement": "monture",
+    "nom": "Dragodinde",
+    "precision": "environ 400 de vitalité ; chance et puissance, ou en armure, au choix"
+   }
+  ],
+  "dofus": [
+   "Dofus Nébuleux"
+  ],
+  "trophees": [],
+  "sorts": [
+   {
+    "nom": "Flèche Punitive",
+    "variante": "variante de Flèche du Jugement",
+    "usage": "érode et tape terre, au maximum au troisième tour"
+   },
+   {
+    "nom": "Flèche d’Expiation",
+    "variante": "variante de Flèche de Rédemption",
+    "usage": "grosse flèche eau, réduit les soins ; au maximum au tour 5"
+   },
+   {
+    "nom": "Tir Perçant",
+    "variante": "variante de Tirs Éloignés",
+    "usage": "érosion et dégâts en plus sur la prochaine attaque, à poser en fin de tour"
+   },
+   {
+    "nom": "Tirs Puissants",
+    "variante": "variante de Flèches Amoureuses",
+    "usage": "renforce tout le tour"
+   },
+   {
+    "nom": "Sentinelle",
+    "variante": "variante d’Acuité Absolue",
+    "usage": "plus de dégâts à distance"
+   },
+   {
+    "nom": "Acuité Absolue",
+    "variante": "variante de Sentinelle",
+    "usage": "tire à travers les murs ; à préférer contre un Sram"
+   },
+   {
+    "nom": "Œil pour Œil",
+    "variante": "variante de Flèche Paralysante",
+    "usage": "soin principal, plus fort si on te tape"
+   },
+   {
+    "nom": "Balise Tactique",
+    "variante": "variante de Pas Chassé",
+    "usage": "déplacement, et de la puissance ; peut aussi être touchée par Œil pour Œil pour se soigner plus (nom de la balise déduit)"
+   }
+  ],
+  "stats_visees": "Environ 5 000 points de vie sans vitalité ajoutée, 500 de puissance, environ 1 000 d’agilité, 19 % de dommages aux sorts. Résistances de 30 à 45 %.",
+  "conseils_de_jeu": [
+   "Pose Tir Perçant à la fin d’un tour pour préparer le suivant.",
+   "Au gros tour : Sentinelle, Tirs Puissants, Punitive, Tir Perçant, puis Expiation.",
+   "Érode avant de placer l’Expiation.",
+   "Contre un Sram, prends Acuité Absolue plutôt que Sentinelle.",
+   "Garde une ligne pour Œil pour Œil, ton soin principal.",
+   "Commence avec 1 % de dommages aux sorts par pièce, puis améliore."
+  ],
+  "manque": [
+   "pièces exactes : coiffe, cape, anneaux, ceinture, arme, bouclier",
+   "reste des Dofus et trophées",
+   "PA, PM et portée"
+  ],
+  "incertain": [
+   "« argenté sur quasiment tous les modes » : Dofus Argenté ou Dofus Argenté Scintillant",
+   "« la GH » : non identifié",
+   "« Nébuba » : lu Dofus Nébuleux",
+   "Barry annonce une baisse d’Œil pour Œil et de la balise dans la mise à jour suivante : à revérifier depuis la 3.8"
+  ],
+  "lien_stuff": [],
+  "source_conseils": [
+   "Crâ (1v1) : commence par un seul équipement terre/eau",
+   "Crâ (1v1) : le mode terre/eau de base",
+   "Crâ (1v1) : les dommages aux sorts avant la vitalité",
+   "Crâ (1v1) : pas besoin d’objets parfaits pour jouer le mode",
+   "Crâ (1v1) : l’argenté sur presque tous les modes",
+   "Crâ (1v1) : Tir Perçant en fin de tour, pour le tour suivant",
+   "Crâ (1v1) : Tirs Puissants dure tout le tour",
+   "Crâ (1v1) : le gros tour terre/eau",
+   "Crâ (1v1) : Flèche d’Expiation : vise les tours 1, 3 et 5",
+   "Crâ (1v1) : érode avant de placer l’expiation",
+   "Crâ (1v1) : Œil pour œil : plus on te tape, plus il fait mal",
+   "Crâ (1v1) : contre un Sram"
+  ],
+  "verif": "corrige"
+ },
+ {
+  "id": "cra-barry-2",
+  "classe": "Crâ",
+  "mode": "Feu, poison et explosion",
+  "invite": "Barry",
+  "createur": "Tetrapleg-Hic",
+  "video": "Jz8firCH_7c",
+  "url": "https://www.youtube.com/watch?v=Jz8firCH_7c",
+  "date": "2026-10-13",
+  "version": "avant 3.8",
+  "niveau": "200 (déduit des objets cités)",
+  "format": "Kolizéum 1v1",
+  "resume": "Un des modes que Barry préfère jouer. Il pose un poison, charge ses flèches, puis fait tout éclater sur un gros tour.",
+  "objets": [
+   {
+    "emplacement": "amulette",
+    "nom": "Talisman Songe",
+    "precision": "version à 3 % de dommages aux sorts, payée environ 500 millions"
+   },
+   {
+    "emplacement": "arme",
+    "nom": "Balance-Fléau de Misère",
+    "precision": "ajoutée contre un Roublard, à 3 % de dommages aux sorts"
+   },
+   {
+    "emplacement": "bottes",
+    "nom": "Clairvoyance de Mériana",
+    "precision": "citée pour expliquer la très faible initiative"
+   },
+   {
+    "emplacement": "monture",
+    "nom": "Sakochère",
+    "precision": "peut être remplacée"
+   },
+   {
+    "emplacement": "monture",
+    "nom": "Dragodinde Orchidée",
+    "precision": "remplace la Sakochère au besoin"
+   },
+   {
+    "emplacement": "prysmaradite",
+    "nom": "Prytek",
+    "precision": "peut laisser sa place à un Dofus Ocre"
+   }
+  ],
+  "dofus": [
+   "Dofus Turquoise",
+   "Dofus Argenté Scintillant",
+   "Dofus Ocre (en remplacement du Turquoise, de la Prytek ou du Scintillant)"
+  ],
+  "trophees": [],
+  "sorts": [
+   {
+    "nom": "Flèche Tyrannique",
+    "variante": "variante de Flèche d’Immobilisation",
+    "usage": "poison feu, relancé si la cible est déplacée"
+   },
+   {
+    "nom": "Flèche Dévorante",
+    "variante": "variante de Flèche Fulminante",
+    "usage": "se cumule sur la cible, puis éclate"
+   },
+   {
+    "nom": "Flèches Enflammées",
+    "variante": "variante de Flèche de Dispersion",
+    "usage": "repousse, tape et relance la Tyrannique"
+   },
+   {
+    "nom": "Tir Perçant",
+    "variante": "variante de Tirs Éloignés",
+    "usage": "à poser la veille du gros tour"
+   },
+   {
+    "nom": "Tirs Puissants",
+    "variante": "variante de Flèches Amoureuses",
+    "usage": "renforce tout le tour"
+   },
+   {
+    "nom": "Flèche Détonante",
+    "variante": "variante de Flèche Ralentissante",
+    "usage": "explose en fin de tour ou avec des dommages de poussée"
+   },
+   {
+    "nom": "Balise de Survie",
+    "variante": "variante de Représailles",
+    "usage": "soigne si tu finis en ligne de vue"
+   }
+  ],
+  "stats_visees": "Environ 26 % de dommages aux sorts, de bonnes résistances et très peu d’initiative.",
+  "conseils_de_jeu": [
+   "Pose la Tyrannique et cumule deux Dévorantes.",
+   "Finis ce tour par Tir Perçant.",
+   "Au tour suivant : Tirs Puissants, fais éclater les charges, puis Flèches Enflammées.",
+   "Pousse ou déplace la cible pour relancer le poison.",
+   "Contre un Roublard, prends de la distance dès que ses bombes menacent."
+  ],
+  "manque": [
+   "coiffe, cape, anneaux, bouclier et arme habituelle",
+   "points de vie, résistances et intelligence",
+   "PA, PM et portée"
+  ],
+  "incertain": [
+   "« sang gloire » : sans doute la ceinture Sangle Ouare, de la même panoplie que le Talisman Songe (Bonimenteur)",
+   "« talismonge » : lu Talisman Songe",
+   "« le sacocher » : lu Sakochère",
+   "« achologie » : non identifié",
+   "« la GH et le home » : non identifiés",
+   "Barry annonce une baisse du soin de la balise (sans doute Balise de Survie) dans la mise à jour suivante : à revérifier depuis la 3.8"
+  ],
+  "lien_stuff": [],
+  "source_conseils": [
+   "Crâ (1v1) : le mode feu, plus solide qu’il n’en a l’air",
+   "Crâ (1v1) : le mode feu",
+   "Crâ (1v1) : feu : fais grandir ta Flèche Dévorante",
+   "Crâ (1v1) : feu : déplace la cible pour relancer la Tyrannique",
+   "Crâ (1v1) : le gros tour feu",
+   "Crâ (1v1) : feu : fais exploser la Détonante sans attendre",
+   "Crâ (1v1) : contre un Roublard",
+   "Crâ (1v1) : finis ton tour en vue de ta Balise de Survie"
+  ],
+  "verif": "corrige"
+ },
+ {
+  "id": "cra-barry-3",
+  "classe": "Crâ",
+  "mode": "Air, retrait PM et contrôle des invocations, contre Osamodas",
+  "invite": "Barry",
+  "createur": "Tetrapleg-Hic",
+  "video": "Jz8firCH_7c",
+  "url": "https://www.youtube.com/watch?v=Jz8firCH_7c",
+  "date": "2026-10-13",
+  "version": "avant 3.8",
+  "niveau": "200 (déduit des objets cités)",
+  "format": "Kolizéum 1v1",
+  "resume": "Un mode air pensé contre l’Osamodas : achever les invocations pour se soigner et taper plus fort. Pour jouer air contre tout le monde, Barry conseille une version plus équilibrée, avec des résistances partout.",
+  "objets": [
+   {
+    "emplacement": "arme",
+    "nom": "Jugement de Thanatena",
+    "precision": "achever une invocation soigne et augmente les dégâts"
+   },
+   {
+    "emplacement": "panoplie",
+    "nom": "Panoplie de Psikopompe",
+    "precision": "apporte du retrait PM ; pièces exactes non dites"
+   }
+  ],
+  "dofus": [],
+  "trophees": [],
+  "sorts": [
+   {
+    "nom": "Flèche Boomerang",
+    "variante": "variante de Flèche Perforante",
+    "usage": "frappe une seconde fois et soigne si tu finis aligné ; jusqu’à 4 PM retirés"
+   },
+   {
+    "nom": "Flèche Persécutrice",
+    "variante": "variante de Flèche d’Abolition",
+    "usage": "retape si la cible n’est pas en ligne de vue au début de ton tour"
+   },
+   {
+    "nom": "Flèche Harcelante",
+    "variante": "variante de Flèche Glacée",
+    "usage": "poison sans ligne de vue, réduit les soins de 30 %"
+   },
+   {
+    "nom": "Pluie de Flèches",
+    "variante": "variante d’Œil de Taupe",
+    "usage": "zone qui retape au tour suivant (déduit)"
+   },
+   {
+    "nom": "Acuité Absolue",
+    "variante": "variante de Sentinelle",
+    "usage": "pour un tour où tu peux tout envoyer"
+   },
+   {
+    "nom": "Tirs Puissants",
+    "variante": "variante de Flèches Amoureuses",
+    "usage": "renforce le tour mais retire de la portée"
+   },
+   {
+    "nom": "Tirs Éloignés",
+    "variante": "variante de Tir Perçant",
+    "usage": "rend la portée perdue"
+   },
+   {
+    "nom": "Balise Tactique",
+    "variante": "variante de Pas Chassé",
+    "usage": "déplace de deux cases quand on la tape"
+   },
+   {
+    "nom": "Balise de Survie",
+    "variante": "variante de Représailles",
+    "usage": "soin et déplacement"
+   }
+  ],
+  "stats_visees": "Environ 65 à 68 de retrait PM. Version équilibrée conseillée : des résistances partout, une bonne vitalité, une bonne esquive, un peu de retrait PM et, si possible, 3 PO.",
+  "conseils_de_jeu": [
+   "Pose la Harcelante sur les petites invocations pour qu’elles meurent au poison.",
+   "Tue les invocations dangereuses avant de viser l’Osamodas.",
+   "Lance Persécutrice puis Boomerang, et finis aligné mais caché.",
+   "Compte le retour de la Persécutrice avant de chercher à achever.",
+   "Garde Acuité Absolue pour un tour complet."
+  ],
+  "manque": [
+   "équipement de la version équilibrée : aucune pièce nommée",
+   "coiffe, cape, amulette, ceinture et bottes",
+   "Dofus et trophées",
+   "points de vie, résistances et agilité"
+  ],
+  "incertain": [
+   "« argenté sur quasiment tous les modes » : Dofus Argenté ou Dofus Argenté Scintillant",
+   "« petit prox Sylvestre » : peut-être Dofus Sylvestre, porteur non clair",
+   "la portée visée : « trois » déduit du son",
+   "Barry annonce une baisse du soin de la balise (sans doute Balise de Survie) et s’attend à des améliorations d’autres sorts : à revérifier depuis la 3.8"
+  ],
+  "lien_stuff": [],
+  "source_conseils": [
+   "Crâ (1v1) : le mode air à tout faire",
+   "Crâ (1v1) : l’argenté sur presque tous les modes",
+   "Crâ (1v1) : l’air manque de dégâts face aux grosses protections",
+   "Crâ (1v1) : garde Acuité Absolue pour un tour où tu peux tout envoyer",
+   "Crâ (1v1) : Tirs Éloignés quand Tirs Puissants te coûte ta portée",
+   "Crâ (1v1) : Flèche Harcelante : dégâts sans ligne de vue et anti-soin",
+   "Crâ (1v1) : la Flèche Boomerang frappe deux fois si tu finis en ligne",
+   "Crâ (1v1) : le retour de la Flèche Boomerang te soigne",
+   "Crâ (1v1) : la Flèche Boomerang peut retirer jusqu’à 4 PM",
+   "Crâ (1v1) : la Flèche Persécutrice punit ceux qui se cachent",
+   "Crâ (1v1) : compte le retour de la Persécutrice avant de choisir ton tour",
+   "Crâ (1v1) : la rotation air de Barry",
+   "Crâ (1v1) : contre un Osamodas"
+  ],
+  "verif": "corrige"
+ }
+]

@@ -1,0 +1,960 @@
+[
+  {
+    "id": "sacrieur-fufu-1",
+    "classe": "Sacrieur",
+    "mode": "Terre, dégâts au corps à corps",
+    "invite": "Fufu",
+    "createur": "Tetrapleg-Hic",
+    "video": "2rDmzHa96-A",
+    "url": "https://www.youtube.com/watch?v=2rDmzHa96-A",
+    "date": "2026-09-26",
+    "version": "avant 3.8",
+    "niveau": "200 (déduit des objets cités)",
+    "format": "Kolizéum 1v1",
+    "resume": "Tout miser sur la terre pour ouvrir très fort et dépasser les soins adverses, avec assez de PM pour rester au contact. C’est le mode joué en vidéo contre un Écaflip.",
+    "objets": [
+      {
+        "emplacement": "bouclier",
+        "nom": "Trompe-la-Mort",
+        "precision": "obligatoire selon lui, sauf contre les dommages de poussée"
+      },
+      {
+        "emplacement": "coiffe",
+        "nom": "Diadème de Ganymède",
+        "precision": "joué dans la version contre Écaflip, pour les gros tours pairs"
+      },
+      {
+        "emplacement": "panoplie",
+        "nom": "Harpinoplie",
+        "precision": "version contre Écaflip, pour l’esquive ; pièces non précisées ; entendu « harpinocli »"
+      },
+      {
+        "emplacement": "panoplie",
+        "nom": "Grithriloplie",
+        "precision": "version contre Écaflip, pour les résistances critiques ; pièces non précisées (sans doute pas le casque, la coiffe étant le Diadème de Ganymède) ; entendu « grésitril »"
+      },
+      {
+        "emplacement": "anneau",
+        "nom": "Anneau Toriété",
+        "precision": "version terre générale, pour le PM"
+      },
+      {
+        "emplacement": "ceinture",
+        "nom": "Audace de Dodge",
+        "precision": "version terre générale, pour la mobilité ; entendu « la dodge »"
+      }
+    ],
+    "dofus": [
+      "Dofus Sylvestre",
+      "Dofus Pourpre",
+      "Dofus Forgelave",
+      "Dofus Ivoire",
+      "Dofus Ébène",
+      "Dofus Abyssal"
+    ],
+    "trophees": [],
+    "sorts": [
+      {
+        "nom": "Couronne d’Épines",
+        "variante": "variante de Pilori",
+        "usage": "bouclier de défense ; il cite aussi Pilori, sans dire lequel il équipe en terre"
+      },
+      {
+        "nom": "Punition",
+        "variante": "variante de Folie Sanguinaire",
+        "usage": "gros coup, plus fort avec beaucoup de vitalité"
+      },
+      {
+        "nom": "Mutilation",
+        "variante": "variante de Pacte de Sang",
+        "usage": "profite de la vitalité ; non précisé pour ce seul mode"
+      },
+      {
+        "nom": "Rituel de Jashin",
+        "variante": "variante de Berserk",
+        "usage": "lancé contre l’Écaflip pour le forcer à se protéger"
+      },
+      {
+        "nom": "Libation",
+        "variante": "variante de Châtiment",
+        "usage": "retirer l’érosion quand l’adversaire joue la durée"
+      }
+    ],
+    "stats_visees": "Version contre Écaflip : environ 1 500 de caractéristique, zéro point investi en vitalité, de l’esquive. Version générale : 6 PM. La vitalité des objets passe avant les % de résistance et de dommages aux sorts.",
+    "conseils_de_jeu": [
+      "Mets la pression dès le début : ce mode n’est pas fait pour durer.",
+      "Place ton plus gros tour sur un tour pair avec le Diadème de Ganymède.",
+      "Garde 6 PM et l’Abyssal : en terre, tu n’as pas de sort à distance.",
+      "Contre un Écaflip, vise à taper plus fort qu’il ne se soigne.",
+      "Retire Trompe-la-Mort contre les dommages de poussée, par exemple un Steamer."
+    ],
+    "lien_stuff": [],
+    "manque": [
+      "Cape, amulette, second anneau, bottes et arme : non nommés",
+      "Pièces exactes des panoplies",
+      "Sorts terre utilisés : non nommés",
+      "Familier ou monture de ce mode",
+      "Trophées et prysmaradite : non nommés",
+      "Les objets cités viennent de deux versions du mode terre, pas forcément portées ensemble"
+    ],
+    "incertain": [
+      "« harpinocli » = Harpinoplie (cohérent avec l’esquive citée)",
+      "« grésitril » = Grithriloplie (cohérent avec les résistances critiques citées)",
+      "« la dodge » = Audace de Dodge",
+      "« pupu » = Punition, « muti » = Mutilation"
+    ],
+    "source_conseils": [
+      "Sacrieur (1v1) : équipement terre contre Écaflip",
+      "Sacrieur (1v1) : les six Dofus de Fufu",
+      "Sacrieur (1v1) : en terre, garde 6 PM et l’Abyssal",
+      "Sacrieur (1v1) : Trompe-la-Mort, l’objet à avoir",
+      "Sacrieur (1v1) : Diadème de Ganymède pour les gros tours",
+      "Sacrieur (1v1) : la vitalité avant tout",
+      "Sacrieur (1v1) : contre un Écaflip"
+    ],
+    "verif": "corrige"
+  },
+  {
+    "id": "sacrieur-fufu-2",
+    "classe": "Sacrieur",
+    "mode": "Feu, dégâts à distance avec un peu de critique",
+    "invite": "Fufu",
+    "createur": "Tetrapleg-Hic",
+    "video": "2rDmzHa96-A",
+    "url": "https://www.youtube.com/watch?v=2rDmzHa96-A",
+    "date": "2026-09-26",
+    "version": "avant 3.8",
+    "niveau": "200 (déduit des objets cités)",
+    "format": "Kolizéum 1v1",
+    "resume": "Une variante du mode feu critique classique, plus solide grâce à Trompe-la-Mort. Elle joue plus loin que la terre et a été montrée en combat contre un Crâ.",
+    "objets": [
+      {
+        "emplacement": "bouclier",
+        "nom": "Trompe-la-Mort",
+        "precision": "ajouté au mode feu critique classique"
+      },
+      {
+        "emplacement": "monture ou pièce d’équipement (non précisé)",
+        "nom": "Volkorne",
+        "precision": "pour équilibrer les résistances ; changé dans la version contre Crâ"
+      }
+    ],
+    "dofus": [
+      "Dofus Sylvestre (retiré contre un Crâ)",
+      "Dofus Pourpre",
+      "Dofus Forgelave",
+      "Dofus Ivoire",
+      "Dofus Ébène",
+      "Dofus Argenté Scintillant (version contre Crâ)"
+    ],
+    "trophees": [],
+    "sorts": [
+      {
+        "nom": "Hécatombe",
+        "variante": "variante d’Entaille",
+        "usage": "sort feu en zone, avec 25 % de critique de base selon lui"
+      },
+      {
+        "nom": "Immolation",
+        "variante": "variante de Bain de Sang",
+        "usage": "sort feu en zone, 57 % de critique dans la version contre Crâ"
+      },
+      {
+        "nom": "Douleur Cuisante",
+        "variante": "variante de Stase",
+        "usage": "citée pendant le combat contre un Crâ ; usage déduit : dommages feu et puissance"
+      }
+    ],
+    "stats_visees": "6 PM sans l’Abyssal. Environ 32 % de critique sur l’équipement contre un Crâ, soit 47 à 57 % sur les sorts. Pas besoin de viser 100 %.",
+    "conseils_de_jeu": [
+      "Garde un équilibre entre critique et résistance : le feu critique pur est trop fragile.",
+      "Profite de la distance : c’est le mode le plus facile pour débuter selon lui.",
+      "Le vol de vie ne te soigne pas sur un bouclier.",
+      "Contre un Crâ, soigne-toi avec tes sorts de zone.",
+      "Contre un Crâ, prends l’Argenté Scintillant et retire le Sylvestre."
+    ],
+    "lien_stuff": [],
+    "manque": [
+      "Coiffe, cape, amulette, anneaux, ceinture, bottes et arme : non nommés",
+      "Le sixième Dofus du mode de base, qui remplace l’Abyssal",
+      "Trophées et prysmaradite : non nommés",
+      "Total de caractéristiques et de vitalité",
+      "Un autre équipement feu, montré contre un Xélor (Prytek, Dofus du Cauchemar, Forgelave, Ébène, Pourpre, Ivoire), n’a pas de fiche : 3 par classe au maximum"
+    ],
+    "incertain": [
+      "« volcorn » = Volkorne, monture ou objet Volkorne",
+      "« l’horreur cuisante » = Douleur Cuisante",
+      "La liste de Dofus est déduite : « toujours les mêmes » que la terre, sans l’Abyssal",
+      "Pour la version contre Crâ, il dit remplacer l’Abyssal par le Scintillant, alors qu’il venait de dire que le mode feu n’a pas l’Abyssal"
+    ],
+    "source_conseils": [
+      "Sacrieur (1v1) : équipement feu à distance",
+      "Sacrieur (1v1) : la voie feu, plus facile à prendre en main",
+      "Sacrieur (1v1) : pas besoin de 100 % de critique en feu",
+      "Sacrieur (1v1) : soigne-toi avec les zones contre un Crâ",
+      "Sacrieur (1v1) : pas de vol de vie sur un bouclier",
+      "Sacrieur (1v1) : contre un Crâ"
+    ],
+    "verif": "corrige"
+  },
+  {
+    "id": "sacrieur-fufu-3",
+    "classe": "Sacrieur",
+    "mode": "Air, dégâts et réduction des soins",
+    "invite": "Fufu",
+    "createur": "Tetrapleg-Hic",
+    "video": "2rDmzHa96-A",
+    "url": "https://www.youtube.com/watch?v=2rDmzHa96-A",
+    "date": "2026-09-26",
+    "version": "avant 3.8",
+    "niveau": "200 (déduit des objets cités)",
+    "format": "Kolizéum 1v1",
+    "resume": "Un mode air avec beaucoup de caractéristiques, qui réduit aussi les soins adverses. Joué en vidéo contre un Steamer, avec un autre bouclier que d’habitude.",
+    "objets": [
+      {
+        "emplacement": "bouclier",
+        "nom": "Trompe-la-Mort",
+        "precision": "version de base"
+      },
+      {
+        "emplacement": "bouclier",
+        "nom": "Droiture de Fallanster",
+        "precision": "version contre Steamer, à la place de Trompe-la-Mort ; entendu « félintar »"
+      },
+      {
+        "emplacement": "coiffe",
+        "nom": "Diadème de Ganymède",
+        "precision": "si possible"
+      },
+      {
+        "emplacement": "cape",
+        "nom": "Noblesse de Jahash Jurgen",
+        "precision": "version de base et contre Steamer ; entendu « jash »"
+      },
+      {
+        "emplacement": "cape",
+        "nom": "Bravoure de Rykke Errel",
+        "precision": "à la place de la cape de Jahash si nécessaire ; entendu « rixe »"
+      },
+      {
+        "emplacement": "panoplie",
+        "nom": "Panoplie de la Baleine",
+        "precision": "version contre Steamer ; pièces non précisées"
+      },
+      {
+        "emplacement": "familier",
+        "nom": "Blérodoudou",
+        "precision": "version contre Steamer, en familier légendaire avec l’effet entendu « éolienne » (sans doute la Léolhyène) ; il joue de plus en plus une dragodinde à 400 de vitalité à la place"
+      }
+    ],
+    "dofus": [],
+    "trophees": [],
+    "sorts": [
+      {
+        "nom": "Punition",
+        "variante": "variante de Folie Sanguinaire",
+        "usage": "a servi à finir le Steamer ; il faut estimer les dégâts soi-même"
+      }
+    ],
+    "stats_visees": "200 de résistance poussée dans la version contre Steamer. Pour toutes ses voies : les caractéristiques et la vitalité avant les dommages fixes.",
+    "conseils_de_jeu": [
+      "Prends la voie air quand réduire les soins adverses est utile (environ 30 % selon lui).",
+      "Garde Trompe-la-Mort, sauf contre un adversaire à dommages de poussée.",
+      "Calcule ta Punition avant de la lancer : le jeu n’affiche pas ses dégâts.",
+      "Contre un Steamer, frappe ses tourelles si elles n’ont pas de bouclier et si tu peux te soigner dessus.",
+      "Change de légendaire selon la classe adverse."
+    ],
+    "lien_stuff": [],
+    "manque": [
+      "Amulette, anneaux, ceinture, bottes et arme : non nommés",
+      "Dofus de ce mode : non détaillés (il cite six Dofus préférés pour la classe, voir sacrieur-fufu-1)",
+      "Sorts air utilisés : non nommés",
+      "Trophées et prysmaradite : non nommés",
+      "Total de caractéristiques"
+    ],
+    "incertain": [
+      "« félintar » = Droiture de Fallanster",
+      "« jash », « injaz » = Noblesse de Jahash Jurgen",
+      "« rixe » = Bravoure de Rykke Errel",
+      "« blaireau doudou » = Blérodoudou",
+      "« monde or » = effet de familier Patience du Thomondor (2 PM au tour suivant si tu ne bouges pas), qu’il garde pour Pandawa et Sram",
+      "« éolienne » = sans doute l’effet de familier de la Léolhyène, qu’il cite contre Iop, Ouginak et Sacrieur ; déduit du son, non confirmé"
+    ],
+    "source_conseils": [
+      "Sacrieur (1v1) : la voie air pour réduire les soins",
+      "Sacrieur (1v1) : Trompe-la-Mort, l’objet à avoir",
+      "Sacrieur (1v1) : retire Trompe-la-Mort contre les dommages de poussée",
+      "Sacrieur (1v1) : change de légendaire selon la classe adverse",
+      "Sacrieur (1v1) : calcule ta Punition toi-même",
+      "Sacrieur (1v1) : contre un Steamer"
+    ],
+    "verif": "corrige"
+  },
+  {
+    "id": "iop-humanite-1",
+    "classe": "Iop",
+    "mode": "Eau, dommages critiques (son mode principal)",
+    "invite": "Humanite",
+    "createur": "Tetrapleg-Hic",
+    "video": "qR1br4pcafg",
+    "url": "https://www.youtube.com/watch?v=qR1br4pcafg",
+    "date": "2026-11-15",
+    "version": "avant 3.8",
+    "niveau": "200 (déduit des objets cités)",
+    "format": "Kolizéum 1v1",
+    "resume": "Prendre l’initiative, entrer vite et taper fort en eau critique, avec du bouclier grâce aux sorts. C’est le mode qu’il garderait s’il ne devait en avoir qu’un.",
+    "objets": [
+      {
+        "emplacement": "bottes",
+        "nom": "Bottes de Mille Lieues",
+        "precision": "2 PM de plus aux tours impairs"
+      },
+      {
+        "emplacement": "anneau",
+        "nom": "Ponctualité d’Henual",
+        "precision": "Bond revient à 3 PA ; retour à la position précédente au début du tour si tu n’as rien subi"
+      },
+      {
+        "emplacement": "bottes",
+        "nom": "Sandales des Fonds marins",
+        "precision": "variante : plus de dégâts, moins de mobilité"
+      }
+    ],
+    "dofus": [
+      "Dofus Nébuleux",
+      "Dofus Ébène",
+      "Dofus du Cauchemar (ce qu’il mettait avant à la place du Nébuleux, pour les dégâts)"
+    ],
+    "trophees": [],
+    "sorts": [
+      {
+        "nom": "Fendoir",
+        "variante": "variante d’Épée de Iop",
+        "usage": "finir, et gagner 150 de bouclier par cible"
+      },
+      {
+        "nom": "Épée du Jugement",
+        "variante": "variante d’Épée Divine",
+        "usage": "deux frappes pour 4 PA, dont une à retardement"
+      },
+      {
+        "nom": "Fustigation",
+        "variante": "variante d’Épée Destructrice",
+        "usage": "érosion en zone pour 3 PA"
+      },
+      {
+        "nom": "Fracture",
+        "variante": "variante de Pression",
+        "usage": "seconde érosion, à 4 PA"
+      },
+      {
+        "nom": "Ferveur",
+        "variante": "variante de Menace",
+        "usage": "dégâts, bouclier, et pose de l’Ébène"
+      },
+      {
+        "nom": "Déferlement",
+        "variante": "variante d’Anneau Destructeur",
+        "usage": "avancer et placer un Ébène"
+      },
+      {
+        "nom": "Rassemblement",
+        "variante": "variante de Souffle",
+        "usage": "attirer la cible ; Souffle est cité aussi, selon le combat"
+      },
+      {
+        "nom": "Friction",
+        "variante": "variante de Coup pour Coup",
+        "usage": "rapprocher la cible"
+      },
+      {
+        "nom": "Duel",
+        "variante": "variante d’Emprise",
+        "usage": "immobiliser, aussi en défense"
+      },
+      {
+        "nom": "Puissance",
+        "variante": "variante de Vindicte",
+        "usage": "augmenter les dégâts"
+      },
+      {
+        "nom": "Précipitation",
+        "variante": "variante de Détermination",
+        "usage": "le meilleur choix dans la plupart des cas"
+      },
+      {
+        "nom": "Vertu",
+        "variante": "variante de Massacre",
+        "usage": "bouclier"
+      },
+      {
+        "nom": "Vitalité",
+        "variante": "variante de Violence",
+        "usage": "à garder le plus tard possible"
+      },
+      {
+        "nom": "Bond",
+        "variante": "variante d’Agitation",
+        "usage": "entrer ; Agitation est aussi jouée selon le combat"
+      },
+      {
+        "nom": "Kannibulle",
+        "variante": "pas un sort de classe : s’apprend avec un parchemin",
+        "usage": "sort eau à distance selon lui ; il dit aussi qu’il réduit les dommages critiques ; joué en partie pour le style"
+      }
+    ],
+    "stats_visees": "Environ 70 % de critique, une vingtaine de dommages aux sorts de base, beaucoup d’initiative.",
+    "conseils_de_jeu": [
+      "Pose l’érosion et Épée du Jugement le même tour : la seconde frappe tombe avant la fin de l’érosion.",
+      "Lance Épée du Jugement au tour 2 pour que la seconde frappe profite du Dofus Nébuleux.",
+      "Attire ou rapproche la cible avec tes sorts avant de dépenser ton Bond.",
+      "Place l’Ébène dès que possible.",
+      "Frappe, puis mets-toi à l’abri : Henual te ramène seulement si tu n’as rien subi.",
+      "Même à petit budget, avec des objets à 1 % de dommages aux sorts, le mode tape déjà fort."
+    ],
+    "lien_stuff": [],
+    "manque": [
+      "Coiffe, cape, amulette, second anneau, ceinture, arme, bouclier et familier : non nommés clairement",
+      "Les trois autres Dofus",
+      "Trophées et prysmaradite : non nommés",
+      "Total de chance, vitalité et résistances"
+    ],
+    "incertain": [
+      "« on a une tête de baleine » : sans doute Kidibonnet, la coiffe de la Panoplie de la Baleine",
+      "« fugis » : peut-être le trophée Fugitif, non confirmé",
+      "« nuales », « enur » = Ponctualité d’Henual ; « les milieux » = Bottes de Mille Lieues",
+      "« cannibule » = Kannibulle",
+      "Une Prytek est portée dans les combats montrés, sans dire avec lequel des deux modes eau"
+    ],
+    "source_conseils": [
+      "Iop Eau critique : le mode principal d’Humanite",
+      "Fendoir : ton sort pour finir",
+      "Fendoir : du bouclier pour chaque cible touchée",
+      "Épée du Jugement : deux frappes pour 4 PA",
+      "Épée du Jugement avec le Dofus Nébuleux",
+      "Érosion et Épée du Jugement le même tour",
+      "Fustigation : la meilleure érosion du Iop",
+      "Choisir ses deux sorts d’érosion",
+      "Ponctualité d’Henual : frapper puis rentrer",
+      "Sandales des Fonds marins : plus de dégâts, moins de mobilité",
+      "Petit budget : le mode Eau critique marche aussi"
+    ],
+    "verif": "corrige"
+  },
+  {
+    "id": "iop-humanite-2",
+    "classe": "Iop",
+    "mode": "Eau sans critique, plus solide",
+    "invite": "Humanite",
+    "createur": "Tetrapleg-Hic",
+    "video": "qR1br4pcafg",
+    "url": "https://www.youtube.com/watch?v=qR1br4pcafg",
+    "date": "2026-11-15",
+    "version": "avant 3.8",
+    "niveau": "200 (déduit des objets cités)",
+    "format": "Kolizéum 1v1",
+    "resume": "La version eau plus résistante : plus d’esquive et de résistances, du retrait PM, et un jeu d’aller-retour. Elle permet de frapper, se cacher puis revenir.",
+    "objets": [
+      {
+        "emplacement": "panoplie",
+        "nom": "Panoplie du Chevalier de Glace",
+        "precision": "la meilleure panoplie eau du jeu selon lui ; pièces non précisées (son bouclier ne peut pas être porté avec le Bouton de Psikopompe)"
+      },
+      {
+        "emplacement": "bouclier",
+        "nom": "Bouton de Psikopompe",
+        "precision": "pour les résistances ; entendu « psychopombut »"
+      },
+      {
+        "emplacement": "cape",
+        "nom": "Noblesse de Jahash Jurgen",
+        "precision": "surtout contre un adversaire à un seul élément ; entendu « la J »"
+      },
+      {
+        "emplacement": "anneau",
+        "nom": "Ponctualité d’Henual",
+        "precision": "aller-retour : retour à la position précédente si tu n’as rien subi"
+      },
+      {
+        "emplacement": "bottes",
+        "nom": "Bottes de Mille Lieues",
+        "precision": "mobilité"
+      },
+      {
+        "emplacement": "bottes",
+        "nom": "Sandales des Fonds marins",
+        "precision": "variante : plus de dégâts, moins de mobilité"
+      },
+      {
+        "emplacement": "prysmaradite",
+        "nom": "Prytek",
+        "precision": "proposée pour le bouclier des premiers tours ; version non précisée"
+      }
+    ],
+    "dofus": [
+      "Dofus Nébuleux (option)",
+      "Dokoko (option, pour durer)",
+      "Dofus du Cauchemar (option, pour l’initiative)"
+    ],
+    "trophees": [],
+    "sorts": [
+      {
+        "nom": "Couperet",
+        "variante": "variante d’Accumulation",
+        "usage": "retrait PM, surtout contre un Sadida"
+      },
+      {
+        "nom": "Tannée",
+        "variante": "variante de Tempête de Puissance",
+        "usage": "retrait PM à distance"
+      },
+      {
+        "nom": "Duel",
+        "variante": "variante d’Emprise",
+        "usage": "s’ajoute au retrait PM pour bloquer la cible"
+      },
+      {
+        "nom": "Épée du Jugement",
+        "variante": "variante d’Épée Divine",
+        "usage": "déduit : même jeu que le mode eau critique"
+      },
+      {
+        "nom": "Fustigation",
+        "variante": "variante d’Épée Destructrice",
+        "usage": "déduit : même jeu que le mode eau critique"
+      },
+      {
+        "nom": "Fendoir",
+        "variante": "variante d’Épée de Iop",
+        "usage": "déduit : même jeu que le mode eau critique"
+      }
+    ],
+    "stats_visees": "83 de retrait PM de base, de l’esquive, de l’initiative, des résistances équilibrées et de la résistance poussée. Pas de résistance critique.",
+    "conseils_de_jeu": [
+      "Entre avec les Bottes de Mille Lieues, frappe, puis cache-toi : Henual te ramène si tu n’as rien subi.",
+      "Garde l’initiative : elle compte beaucoup pour un Iop.",
+      "Utilise le retrait PM avec Duel ou Emprise contre un adversaire qui doit bouger.",
+      "Avec la Prytek, tu peux te passer de l’Argenté Scintillant.",
+      "Prends le Dokoko si tu veux faire durer le combat."
+    ],
+    "lien_stuff": [],
+    "manque": [
+      "Coiffe, amulette, second anneau, ceinture, arme et familier : non nommés",
+      "Pièces exactes de la Panoplie du Chevalier de Glace",
+      "Dofus de base du mode : seules des options sont citées",
+      "Trophées : non nommés",
+      "Vitalité et total de chance"
+    ],
+    "incertain": [
+      "« panneau glace » = Panoplie du Chevalier de Glace (cohérent avec le retrait PM)",
+      "« psychopombut » = Bouton de Psikopompe",
+      "« la J », « GH » = Noblesse de Jahash Jurgen",
+      "« canlops » et « colifant » : options pour des résistances critiques, noms non trouvés",
+      "« boî » : peut-être l’effet de familier du Bwak, non confirmé ; il dit qu’on peut s’en passer pour être plus offensif"
+    ],
+    "source_conseils": [
+      "Iop Eau sans critique : la version plus solide",
+      "Bottes de Mille Lieues : à garder dans tous les éléments",
+      "Ponctualité d’Henual : frapper puis rentrer",
+      "L’initiative, une statistique sous-estimée",
+      "Prytek : l’écart gratuit du premier tour",
+      "Le retrait PM du Iop, un outil oublié",
+      "Dofus du Cauchemar : pour prendre l’initiative"
+    ],
+    "verif": "corrige"
+  },
+  {
+    "id": "iop-humanite-3",
+    "classe": "Iop",
+    "mode": "Dommages de poussée, mode surprise",
+    "invite": "Humanite",
+    "createur": "Tetrapleg-Hic",
+    "video": "qR1br4pcafg",
+    "url": "https://www.youtube.com/watch?v=qR1br4pcafg",
+    "date": "2026-11-15",
+    "version": "avant 3.8",
+    "niveau": "200 (déduit des objets cités)",
+    "format": "Kolizéum 1v1",
+    "resume": "Un mode poussée complet, avec esquive et résistances, à sortir par surprise. Il perd en intérêt si l’adversaire a beaucoup de résistance poussée.",
+    "objets": [
+      {
+        "emplacement": "coiffe",
+        "nom": "Diadème de Ganymède",
+        "precision": "permet de se passer de Précipitation"
+      },
+      {
+        "emplacement": "arme",
+        "nom": "Lance-Éclair de Menalt",
+        "precision": "arme de base ; retire 10 % de résistance neutre"
+      },
+      {
+        "emplacement": "arme",
+        "nom": "Masse de Glourdorak",
+        "precision": "variante solide : 15 % de résistance neutre, transcendée en initiative"
+      },
+      {
+        "emplacement": "bottes",
+        "nom": "Bottes de Mille Lieues",
+        "precision": "variante pour les grandes cartes"
+      },
+      {
+        "emplacement": "prysmaradite",
+        "nom": "Prycipithon",
+        "precision": "variante avec exo PM pour un premier tour à 14 PA ; version non précisée"
+      }
+    ],
+    "dofus": [
+      "Dofus Ocre (à garder dans la variante à 14 PA)",
+      "Dofus Abyssal (pour les PM)",
+      "Dokoko, Dofus Argenté Scintillant ou Dofus Sylvestre (au choix)"
+    ],
+    "trophees": [],
+    "sorts": [
+      {
+        "nom": "Puissance",
+        "variante": "variante de Vindicte",
+        "usage": "augmente aussi les dommages de poussée"
+      },
+      {
+        "nom": "Détermination",
+        "variante": "variante de Précipitation",
+        "usage": "possible grâce au Diadème de Ganymède"
+      },
+      {
+        "nom": "Souffle",
+        "variante": "variante de Rassemblement",
+        "usage": "déduit : sort de poussée"
+      }
+    ],
+    "stats_visees": "7 PM (il parle aussi d’un exo PM, sans dire clairement s’il est compté dedans). Esquive, résistances critique et poussée, un peu de retrait PM. Résistance poussée adverse : à l’aise jusqu’à 100 à 150, encore fort vers 250 à 300 selon ses tests.",
+    "conseils_de_jeu": [
+      "Sors ce mode par surprise, pas à chaque combat.",
+      "Lance Puissance avant de pousser.",
+      "Passe à la Masse de Glourdorak si l’adversaire fait beaucoup de dégâts neutres.",
+      "Prends les Bottes de Mille Lieues sur une grande carte.",
+      "Pour un premier tour à 14 PA, remplace le Diadème de Ganymède par un trophée et garde l’Ocre."
+    ],
+    "lien_stuff": [],
+    "manque": [
+      "Cape, amulette, anneaux, ceinture, bottes de base, bouclier et familier : non nommés",
+      "Trophées, dont celui de la variante à 14 PA",
+      "Liste complète des sorts de poussée",
+      "Vitalité et caractéristiques"
+    ],
+    "incertain": [
+      "« menade », « menal » = Lance-Éclair de Menalt",
+      "« prte PA moins 1 PM » = Prycipithon",
+      "« dragf », « regf » : peut-être l’effet de familier du Dragoeuf, pour une variante très résistante ; non confirmé",
+      "« le rouleau » : sans doute le Rouleau de Mama Ayuto (marteau avec dommages de poussée), nom complet non dit",
+      "« cubotés » : sans doute Bottes du Cul Botté, qu’il dit ne pas avoir dans ce mode"
+    ],
+    "source_conseils": [
+      "Iop dommages de poussée : le mode surprise",
+      "Mode poussée : jusqu’à combien de résistance ?",
+      "Mode poussée : variante résistance neutre",
+      "Mode poussée : un premier tour à 14 PA",
+      "Bottes de Mille Lieues : à garder dans tous les éléments",
+      "Précipitation ou Détermination ?"
+    ],
+    "verif": "corrige"
+  },
+  {
+    "id": "pandawa-aminoo-1",
+    "classe": "Pandawa",
+    "mode": "Eau, mobilité et résistances (contre Sram)",
+    "invite": "Aminoo",
+    "createur": "Tetrapleg-Hic",
+    "video": "hgJZg0BITIM",
+    "url": "https://www.youtube.com/watch?v=hgJZg0BITIM",
+    "date": "2026-11-06",
+    "version": "avant 3.8",
+    "niveau": "200 (déduit des objets cités)",
+    "format": "Kolizéum 1v1",
+    "resume": "Un mode eau très mobile, avec de grosses résistances eau et air, pour rattraper un Sram qui fuit. Il a servi à gagner le premier combat de la vidéo.",
+    "objets": [
+      {
+        "emplacement": "ceinture",
+        "nom": "Sangle Ouare",
+        "precision": "pour avoir 6 PM de base ; entendu « sangloire »"
+      },
+      {
+        "emplacement": "bottes",
+        "nom": "Bottes de Mille Lieues",
+        "precision": "2 PM de plus un tour sur deux"
+      },
+      {
+        "emplacement": "panoplie",
+        "nom": "Panoplie du Chevalier de Glace",
+        "precision": "pour les dégâts ; pièces non précisées"
+      },
+      {
+        "emplacement": "anneau",
+        "nom": "Alliance Gloursonne",
+        "precision": "préférée ici à la Ponctualité d’Henual, qui fait perdre trop d’esquive PM"
+      },
+      {
+        "emplacement": "panoplie",
+        "nom": "Panoplie de Servitude",
+        "precision": "une pièce non précisée ; caractéristiques, dommages, esquive PM et résistance poussée"
+      }
+    ],
+    "dofus": [
+      "Dofus Ébène (déduit : effet posé en combat)"
+    ],
+    "trophees": [],
+    "sorts": [
+      {
+        "nom": "Prohibition",
+        "variante": "variante de Lait de Bambou",
+        "usage": "rendre la cible insoignable sur ses tours de soin"
+      },
+      {
+        "nom": "Cascade",
+        "variante": "variante de Nausée",
+        "usage": "jeter le tonneau"
+      },
+      {
+        "nom": "Vague à Lame",
+        "variante": "variante de Pandjiu",
+        "usage": "dégâts eau"
+      },
+      {
+        "nom": "Distillation",
+        "variante": "variante de Paume Explosive",
+        "usage": "dégâts et poison eau"
+      },
+      {
+        "nom": "Ébriété",
+        "variante": "variante d’Ivresse",
+        "usage": "tonneau qui donne de la puissance"
+      },
+      {
+        "nom": "Bambouseraie",
+        "variante": "variante de Fermentation",
+        "usage": "testée récemment contre un Sram, pour bloquer les passages"
+      }
+    ],
+    "stats_visees": "50 % de résistance eau, bonnes résistances air, 36 % en terre. 6 PM de base, de l’esquive PM, environ 4 400 de vitalité avec les overs.",
+    "conseils_de_jeu": [
+      "Occupe-toi du double tout de suite, puis cherche le Sram dans les cases qu’il peut atteindre.",
+      "Garde Prohibition pour le tour du Dokoko adverse.",
+      "Laisse un tonneau entre toi et les pièges pour être moins poussé.",
+      "Compte ses PM pour deviner où il a posé ses pièges.",
+      "Isole-le avec le Wasta et ne relâche pas la pression."
+    ],
+    "lien_stuff": [],
+    "manque": [
+      "Coiffe, cape, amulette, second anneau, arme, bouclier et familier : non nommés clairement",
+      "Liste des Dofus",
+      "Trophées et prysmaradite : non nommés",
+      "Chance et dommages exacts"
+    ],
+    "incertain": [
+      "« sangloire » = Sangle Ouare (cohérent avec le PM et les résistances eau et air)",
+      "« la servitude » : sans doute une pièce de la Panoplie de Servitude (esquive PM et résistance poussée), car la ceinture est déjà prise par la Sangle Ouare",
+      "« alliance glourson » = Alliance Gloursonne",
+      "« boî » : peut-être l’effet de familier du Bwak, non confirmé"
+    ],
+    "source_conseils": [
+      "Pandawa (1v1) : équipement eau contre un Sram",
+      "Pandawa (1v1) : contre un Sram",
+      "Pandawa (1v1) : attention à l’esquive PM perdue avec la Ponctualité d’Henual",
+      "Pandawa (1v1) : garde Prohibition pour le tour de soin adverse",
+      "Pandawa (1v1) : Prohibition plutôt que Lait de Bambou",
+      "Pandawa (1v1) : Bambouseraie pour bloquer un Sram",
+      "Pandawa (1v1) : un tonneau entre toi et les pièges",
+      "Pandawa (1v1) : compte ses PM pour deviner ses pièges"
+    ],
+    "verif": "corrige"
+  },
+  {
+    "id": "pandawa-aminoo-2",
+    "classe": "Pandawa",
+    "mode": "Eau résistant (contre Écaflip terre et air)",
+    "invite": "Aminoo",
+    "createur": "Tetrapleg-Hic",
+    "video": "hgJZg0BITIM",
+    "url": "https://www.youtube.com/watch?v=hgJZg0BITIM",
+    "date": "2026-11-06",
+    "version": "avant 3.8",
+    "niveau": "200 (déduit des objets cités)",
+    "format": "Kolizéum 1v1",
+    "resume": "Un mode eau résistant, pensé pour les Écaflips terre et air, les plus croisés selon lui. Il accepte d’être faible contre les Écaflips feu et eau.",
+    "objets": [
+      {
+        "emplacement": "panoplie",
+        "nom": "Panoplie de la Goule",
+        "precision": "pour les résistances terre, air et critiques ; pièces non précisées"
+      }
+    ],
+    "dofus": [
+      "Dofus du Cauchemar",
+      "Dofus Ébène (déduit : effet posé en combat)"
+    ],
+    "trophees": [],
+    "sorts": [
+      {
+        "nom": "Cascade",
+        "variante": "variante de Nausée",
+        "usage": "jeter le tonneau, premier sort du tour"
+      },
+      {
+        "nom": "Eau-de-vie",
+        "variante": "variante de Bistouille",
+        "usage": "jet de tonneau quand l’Ivoire bloque la toute prochaine attaque ; il dit que Cascade en premier est maintenant presque toujours mieux, grâce au Cauchemar"
+      },
+      {
+        "nom": "Vague à Lame",
+        "variante": "variante de Pandjiu",
+        "usage": "plus fort au contact dans ce mode"
+      },
+      {
+        "nom": "Prohibition",
+        "variante": "variante de Lait de Bambou",
+        "usage": "empêcher un tour de soin"
+      },
+      {
+        "nom": "Souillure",
+        "variante": "variante de Brassage",
+        "usage": "retirer ses boucliers ; il avait gardé Brassage par erreur"
+      },
+      {
+        "nom": "Alcoshu",
+        "variante": "variante de Brancard",
+        "usage": "vol de vie eau, et passer en état Saoul"
+      },
+      {
+        "nom": "Picole",
+        "variante": "variante de Bombance",
+        "usage": "devenir Saoul et déclencher le Cauchemar ; montré à l’entraînement, pas dans ce combat"
+      }
+    ],
+    "stats_visees": "42 % de résistance neutre, priorité aux résistances terre et air, de la résistance critique et beaucoup de vitalité. 10 % de dommages mêlée contre 4 % à distance.",
+    "conseils_de_jeu": [
+      "Commence ton tour par tonneau et Cascade pour activer le Cauchemar, puis enchaîne les vagues.",
+      "Lance tes vagues au contact : le mode a plus de dommages mêlée.",
+      "Nettoie le chaton pour le moins de PA possible, sauf si l’Écaflip est presque mort.",
+      "Retire ses boucliers avec Souillure au lieu de taper dedans.",
+      "Ne compte pas sur le Wasta : l’Écaflip le tue sans ligne de vue."
+    ],
+    "lien_stuff": [],
+    "manque": [
+      "Les pièces hors panoplie de la Goule : non nommées",
+      "Les autres Dofus",
+      "Trophées et prysmaradite : non nommés",
+      "Vitalité, chance et résistances terre et air exactes"
+    ],
+    "incertain": [
+      "« les corn obligatoire » : peut-être Volkorne, non confirmé",
+      "« brassage au lieu du débuff » : Souillure, déduit des variantes"
+    ],
+    "source_conseils": [
+      "Pandawa (1v1) : équipement contre un Écaflip",
+      "Pandawa (1v1) : contre un Écaflip",
+      "Pandawa (1v1) : commence par tonneau et Cascade",
+      "Pandawa (1v1) : choisis ton jet selon l’Ivoire adverse",
+      "Pandawa (1v1) : désenvoûte ses boucliers, ne tape pas dedans",
+      "Pandawa (1v1) : le chaton d’abord, sauf si l’Écaflip est presque mort",
+      "Pandawa (1v1) : ton Wasta ne tiendra pas",
+      "Pandawa (1v1) : frappe de près si ton mode le permet"
+    ],
+    "verif": "corrige"
+  },
+  {
+    "id": "pandawa-aminoo-3",
+    "classe": "Pandawa",
+    "mode": "Eau, dommages critiques (contre Iop, Sacrieur et Ouginak)",
+    "invite": "Aminoo",
+    "createur": "Tetrapleg-Hic",
+    "video": "hgJZg0BITIM",
+    "url": "https://www.youtube.com/watch?v=hgJZg0BITIM",
+    "date": "2026-11-06",
+    "version": "avant 3.8",
+    "niveau": "200 (déduit des objets cités)",
+    "format": "Kolizéum 1v1",
+    "resume": "Un mode fragile et très puissant contre les classes de mêlée, qui doivent venir à toi. Il gagne par le placement, pas en encaissant.",
+    "objets": [
+      {
+        "emplacement": "cape",
+        "nom": "Noblesse de Jahash Jurgen",
+        "precision": "peut monter une résistance à 50 % ; entendu « jarage »"
+      },
+      {
+        "emplacement": "ceinture",
+        "nom": "Ceintacé",
+        "precision": "nom déduit de « la Santa » ; la sienne n’a pas d’esquive PM"
+      }
+    ],
+    "dofus": [
+      "Dofus du Cauchemar",
+      "Dofus Ébène (montré à l’entraînement avec ce mode)"
+    ],
+    "trophees": [],
+    "sorts": [
+      {
+        "nom": "Main de Pandawa",
+        "variante": "variante de Pandanlku",
+        "usage": "gros dégâts contre ses trois adversaires préférés"
+      },
+      {
+        "nom": "Cascade",
+        "variante": "variante de Nausée",
+        "usage": "jeter le tonneau, premier sort du tour"
+      },
+      {
+        "nom": "Vague à Lame",
+        "variante": "variante de Pandjiu",
+        "usage": "environ 1 400 à 1 700 sur cible d’entraînement"
+      },
+      {
+        "nom": "Eau-de-vie",
+        "variante": "variante de Bistouille",
+        "usage": "jeter puis reprendre le tonneau, ou soigner le Wasta"
+      },
+      {
+        "nom": "Alcoshu",
+        "variante": "variante de Brancard",
+        "usage": "vol de vie eau, et passer en état Saoul"
+      },
+      {
+        "nom": "Distillation",
+        "variante": "variante de Paume Explosive",
+        "usage": "dégâts et poison ; montrée à l’entraînement avec ce mode"
+      },
+      {
+        "nom": "Ébriété",
+        "variante": "variante d’Ivresse",
+        "usage": "tonneau de puissance, qu’il joue toujours"
+      }
+    ],
+    "stats_visees": "Beaucoup de dommages critiques et de dommages aux sorts, 4 000 à 4 200 de vitalité.",
+    "conseils_de_jeu": [
+      "Reste loin au début et affaiblis l’adversaire pendant son approche.",
+      "Quand il arrive, enchaîne tonneau, Cascade, vagues et Main de Pandawa.",
+      "Finis ton tour avec un tonneau porté : tu peux ensuite faire deux jets avec.",
+      "Active le Cauchemar dès le premier sort : poussée et retrait de PM dans le même tour.",
+      "N’en fais pas ton premier équipement : il ne marche pas contre toutes les classes."
+    ],
+    "lien_stuff": [],
+    "manque": [
+      "Presque toutes les pièces : montrées à l’écran, seules la cape et la ceinture sont citées",
+      "Les autres Dofus",
+      "Trophées et prysmaradite : non nommés",
+      "Taux de critique et total de dommages aux sorts"
+    ],
+    "incertain": [
+      "« jarage » = Noblesse de Jahash Jurgen (cohérent avec les 50 % cités)",
+      "« la Santa » = Ceintacé (déduit du son et de l’esquive PM, présente sur cette ceinture)"
+    ],
+    "source_conseils": [
+      "Pandawa (1v1) : équipement critique contre Iop, Sacrieur et Ouginak",
+      "Pandawa (1v1) : contre les classes de mêlée",
+      "Pandawa (1v1) : Main de Pandawa, pas contre tout le monde",
+      "Pandawa (1v1) : commence par tonneau et Cascade",
+      "Pandawa (1v1) : deux jets avec un seul tonneau",
+      "Pandawa (1v1) : active le Cauchemar tout seul",
+      "Pandawa (1v1) : pas de dommages critiques pour débuter"
+    ],
+    "verif": "corrige"
+  }
+]

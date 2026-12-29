@@ -1,0 +1,554 @@
+[
+  {
+    "id": "sadida-kathar-1",
+    "classe": "Sadida",
+    "mode": "Terre et eau, corps à corps aux Dagues de Srambad",
+    "invite": "Kathar",
+    "createur": "Tetrapleg-Hic",
+    "video": "LQW2GN9w3JI",
+    "url": "https://www.youtube.com/watch?v=LQW2GN9w3JI",
+    "date": "2026-10-02",
+    "version": "avant 3.8",
+    "niveau": "200 (déduit : objets de niveau 200)",
+    "format": "Kolizéum 1v1",
+    "resume": "Un mode à deux éléments qui tape fort aux dagues grâce à beaucoup de dommages fixes, tout en gardant le désenvoûtement. C’est celui que Kathar conseille si tu n’as qu’un seul équipement.",
+    "objets": [
+      {
+        "emplacement": "arme",
+        "nom": "Dagues de Srambad",
+        "precision": ""
+      },
+      {
+        "emplacement": "panoplie",
+        "nom": "Panoplie du Nocturlabe",
+        "precision": "pièces non nommées ; ceinture et bottes déduites, car la variante feu les remplace"
+      },
+      {
+        "emplacement": "monture",
+        "nom": "Volkorne",
+        "precision": "feu et eau dans la vidéo ; Kathar en change selon les résistances utiles (terre et eau, ou terre et feu)"
+      }
+    ],
+    "dofus": [
+      "Domakuro",
+      "Dofus Ébène",
+      "Dofoozbz",
+      "Dofus Tacheté",
+      "Dofus des Glaces"
+    ],
+    "trophees": [],
+    "sorts": [
+      {
+        "nom": "Malédiction Vaudou",
+        "variante": "variante d’Herbes Folles",
+        "usage": "Blesse la cible maudite chaque fois qu’une de tes invocations meurt."
+      },
+      {
+        "nom": "Vent Empoisonné",
+        "variante": "variante de Cigüe",
+        "usage": "Poison à poser quand tu ne risques rien."
+      },
+      {
+        "nom": "Miasmes",
+        "variante": "variante de Sève Paralysante",
+        "usage": "Infecte autour de toi, des arbres et des poupées."
+      },
+      {
+        "nom": "Harmonie",
+        "variante": "variante de Don Naturel",
+        "usage": "Protection pour encaisser un tour, avec des arbres sur la carte."
+      },
+      {
+        "nom": "Altruisme Végétal",
+        "variante": "variante d’Arbre de Vie",
+        "usage": "Retire un arbre ou une poupée pour te libérer, te soigne et renforce tes invocations."
+      },
+      {
+        "nom": "Tremblement",
+        "variante": "",
+        "usage": "Attire puis frappe : sert à valider la partie mêlée du Dofus Ébène."
+      },
+      {
+        "nom": "Puissance Sylvestre",
+        "variante": "",
+        "usage": "Change un arbre en Groute, qui pousse l’adversaire."
+      },
+      {
+        "nom": "Arbre",
+        "variante": "",
+        "usage": "Bloque le passage et alimente Harmonie."
+      },
+      {
+        "nom": "La Gonflable",
+        "variante": "",
+        "usage": "Te repousse et te soigne."
+      },
+      {
+        "nom": "La Bloqueuse",
+        "variante": "",
+        "usage": "Bloque le passage."
+      },
+      {
+        "nom": "La Sacrifiée",
+        "variante": "",
+        "usage": "Explose sur l’adversaire et ses invocations."
+      },
+      {
+        "nom": "La Surpuissante",
+        "variante": "",
+        "usage": "Invoque une Fourbe, dont la mort déclenche la malédiction."
+      },
+      {
+        "nom": "La Folle",
+        "variante": "",
+        "usage": "Sert à infecter l’adversaire."
+      },
+      {
+        "nom": "Flamiche",
+        "variante": "sort commun",
+        "usage": "Petit sort à distance pour préparer le Dofus Ébène."
+      }
+    ],
+    "stats_visees": "Beaucoup de dommages fixes, en terre et en eau. Vitalité en priorité sur les objets. Fuite, invocations et initiative. Au moins 3 de portée.",
+    "conseils_de_jeu": [
+      "Pendant la charge du Domakuro, repousse l’adversaire au lieu de chercher les dégâts.",
+      "Attaque à partir du tour 5, ou avant si une vraie occasion se présente.",
+      "Laisse l’adversaire taper tes poupées : elles posent un arbre en mourant.",
+      "Retire les effets de l’adversaire avant de poser tes poisons, sinon tu les effaces.",
+      "Pour ajouter un Dofus Ocre, Kathar enlève le Tacheté ou le Dofus des Glaces.",
+      "Variante à trois éléments avec Chardons Ardents : Anneau et Ceinture Volkorne à la place du Nocturlabe, et Bottes du Lévitrof."
+    ],
+    "lien_stuff": [],
+    "manque": [
+      "Coiffe, cape, amulette, anneaux et bouclier non nommés",
+      "Pièces exactes du Nocturlabe",
+      "Sixième emplacement de Dofus ou trophée non nommé",
+      "Valeurs des caractéristiques",
+      "Aucun lien d’équipement dans la description"
+    ],
+    "incertain": [
+      "« TCHT », « TT » : Dofus Tacheté, déduit du son",
+      "« DDG », « DG » : Dofus des Glaces, déduit du son",
+      "« doubs » : Dofoozbz, déduit du son et de l’effet décrit"
+    ],
+    "source_conseils": [
+      "Sadida (1v1) : commence par le mode aux Dagues de Srambad",
+      "Sadida (1v1) : le mode Srambad en deux éléments",
+      "Sadida (1v1) : la version à trois éléments existe aussi",
+      "Sadida (1v1) : quel Dofus retirer pour mettre l’Ocre",
+      "Sadida (1v1) : change de Volkorne selon l’élément adverse",
+      "Sadida (1v1) : cherche de la fuite et de l’initiative",
+      "Sadida (1v1) : trois de portée suffisent",
+      "Sadida (1v1) : la vitalité d’abord sur tes objets",
+      "Sadida (1v1) : garder la distance pendant la charge du Domakuro",
+      "Sadida (1v1) : une poupée tuée laisse un arbre",
+      "Sadida (1v1) : désenvoûte avant de poser tes poisons",
+      "Sadida (1v1) : contre un Ouginak"
+    ],
+    "verif": "ok"
+  },
+  {
+    "id": "sadida-kathar-2",
+    "classe": "Sadida",
+    "mode": "Retrait PM, surtout contre les Crâs sur grande carte",
+    "invite": "Kathar",
+    "createur": "Tetrapleg-Hic",
+    "video": "LQW2GN9w3JI",
+    "url": "https://www.youtube.com/watch?v=LQW2GN9w3JI",
+    "date": "2026-10-02",
+    "version": "avant 3.8",
+    "niveau": "200 (déduit : objets de niveau 200)",
+    "format": "Kolizéum 1v1",
+    "resume": "Un mode qui retire des PM pour empêcher l’adversaire de t’atteindre. Kathar le garde surtout pour les Crâs sur grande carte, et prévient que ce combat reste très défavorable.",
+    "objets": [
+      {
+        "emplacement": "bottes",
+        "nom": "Clairvoyance de Mériana",
+        "precision": "déduit : Kathar dit seulement « je suis en Mériana », nom déformé dans les sous-titres ; ces bottes donnent bien une invocation, comme il le dit"
+      },
+      {
+        "emplacement": "bottes (version moins chère)",
+        "nom": "Bottes du Captain Chafer",
+        "precision": "gardent un bonus de panoplie"
+      },
+      {
+        "emplacement": "panoplie",
+        "nom": "Panoplie Gloursonne",
+        "precision": "« double Glours » : deux pièces, sans doute les deux anneaux (déduit) ; donnent une invocation"
+      },
+      {
+        "emplacement": "monture",
+        "nom": "Volkorne",
+        "precision": ""
+      }
+    ],
+    "dofus": [
+      "Domakuro",
+      "Dofoozbz",
+      "Dofus Ébène (laissé par erreur dans la vidéo : à enlever contre un Crâ)"
+    ],
+    "trophees": [],
+    "sorts": [
+      {
+        "nom": "Arbre de Vie",
+        "variante": "variante d’Altruisme Végétal",
+        "usage": "Soin d’urgence : pose-le, puis frappe-le avec ton arme."
+      },
+      {
+        "nom": "Harmonie",
+        "variante": "variante de Don Naturel",
+        "usage": "Protection pour encaisser un gros tour."
+      },
+      {
+        "nom": "Malédiction Vaudou",
+        "variante": "variante d’Herbes Folles",
+        "usage": "Posée sur le Crâ pendant le combat."
+      },
+      {
+        "nom": "Puissance Sylvestre",
+        "variante": "",
+        "usage": "Crée un Groute qui pousse et gêne le passage."
+      },
+      {
+        "nom": "Arbre",
+        "variante": "",
+        "usage": "Bloque les lignes et les cases où une balise pourrait t’attirer."
+      },
+      {
+        "nom": "La Bloqueuse",
+        "variante": "",
+        "usage": "Coupe la ligne de vue."
+      },
+      {
+        "nom": "La Gonflable",
+        "variante": "",
+        "usage": "Te repousse, te soigne et coupe la ligne de vue."
+      },
+      {
+        "nom": "La Sacrifiée",
+        "variante": "",
+        "usage": "Occupe l’adversaire pendant la charge du Domakuro."
+      },
+      {
+        "nom": "La Surpuissante",
+        "variante": "",
+        "usage": "Te donne des PM et frappe l’adversaire."
+      },
+      {
+        "nom": "Maîtrise d’Arme",
+        "variante": "sort commun",
+        "usage": "À lancer avant de frapper l’Arbre de Vie, pour te soigner plus (déduit de « ma maîtrise »)."
+      }
+    ],
+    "stats_visees": "102 de retrait PM sur l’équipement de Kathar et 5 200 points de vie environ en combat. Vitalité en priorité. Résistances terre et air contre un Crâ ; la résistance neutre ne sert pas.",
+    "conseils_de_jeu": [
+      "Joue ce mode sur une grande carte : sur une petite, le Crâ te touche même avec peu de PM.",
+      "Place chaque poupée pour couper une ligne de vue, un passage ou une attirance.",
+      "Réduis aussi la portée du Crâ et reste loin.",
+      "Contre Steamer, Osamodas ou Roublard, ajoute des dommages aux sorts pour nettoyer les invocations.",
+      "N’en fais pas ton seul équipement : il manque de dégâts contre Ouginak et Sacrieur.",
+      "Enlève le Dofus Ébène contre un Crâ : Kathar dit l’avoir laissé par erreur, car tu n’as pas le temps de le préparer.",
+      "Contre un Crâ, Kathar garde le Dofoozbz même s’il a trop d’invocations, car le Crâ les détruit souvent."
+    ],
+    "lien_stuff": [],
+    "manque": [
+      "Arme, coiffe, cape, amulette, ceinture et bouclier non nommés",
+      "Éléments de dégâts joués",
+      "Autres Dofus et trophées",
+      "Type exact du Volkorne",
+      "Aucun lien d’équipement dans la description"
+    ],
+    "incertain": [
+      "« méana » : Clairvoyance de Mériana, déduit du son",
+      "« double glours » : Alliance Gloursonne et Bague Gloursonne probables",
+      "Arme : sans doute les Poignards du Captain Chafer (l’arme donne une invocation, et les bottes du même nom donnent un bonus de panoplie), nom jamais dit",
+      "Résistance « R » dans les sous-titres : air, déduit du son"
+    ],
+    "source_conseils": [
+      "Sadida (1v1) : le mode retrait PM",
+      "Sadida (1v1) : une version moins chère du mode retrait PM",
+      "Sadida (1v1) : la vitalité d’abord sur tes objets",
+      "Sadida (1v1) : des dommages aux sorts contre les classes à invocations",
+      "Sadida (1v1) : contre un Crâ",
+      "Sadida (1v1) : résistance neutre : inutile contre un Crâ",
+      "Sadida (1v1) : l’Ébène demande du temps",
+      "Sadida (1v1) : ne place jamais une poupée au hasard",
+      "Sadida (1v1) : la Bloqueuse coupe la ligne de vue",
+      "Sadida (1v1) : le soin d’urgence : Arbre de Vie et tes coups",
+      "Sadida (1v1) : commence par le mode aux Dagues de Srambad"
+    ],
+    "verif": "corrige"
+  },
+  {
+    "id": "xelor-escargot-1",
+    "classe": "Xélor",
+    "mode": "Terre résistant, aux Dagues de Srambad (joué contre un Xélor)",
+    "invite": "Escargot",
+    "createur": "Tetrapleg-Hic",
+    "video": "e-Btg9h9JCo",
+    "url": "https://www.youtube.com/watch?v=e-Btg9h9JCo",
+    "date": "2026-09-16",
+    "version": "avant 3.8",
+    "niveau": "200 (déduit : objets de niveau 200)",
+    "format": "Kolizéum 1v1",
+    "resume": "Un mode terre solide, avec des résistances un peu partout, des résistances critiques et de l’esquive. Escargot le choisit quand il veut gagner grâce à ses tours plutôt que grâce à l’équipement.",
+    "objets": [
+      {
+        "emplacement": "amulette",
+        "nom": "Amulette du Piloztère",
+        "precision": ""
+      },
+      {
+        "emplacement": "anneau 1",
+        "nom": "Bracelet du Piloztère",
+        "precision": ""
+      },
+      {
+        "emplacement": "bottes",
+        "nom": "Pantoufles du Piloztère",
+        "precision": ""
+      },
+      {
+        "emplacement": "anneau 2",
+        "nom": "Goulano",
+        "precision": ""
+      },
+      {
+        "emplacement": "bouclier",
+        "nom": "Goulclier",
+        "precision": ""
+      },
+      {
+        "emplacement": "ceinture",
+        "nom": "Ceinturonce de Corruption",
+        "precision": ""
+      },
+      {
+        "emplacement": "cape",
+        "nom": "Bravoure de Rykke Errel",
+        "precision": ""
+      },
+      {
+        "emplacement": "coiffe",
+        "nom": "Masque de Koutoulou",
+        "precision": "forgemagie avec un bonus de résistance, 4 % dans la vidéo"
+      },
+      {
+        "emplacement": "arme",
+        "nom": "Dagues de Srambad",
+        "precision": ""
+      },
+      {
+        "emplacement": "monture",
+        "nom": "Dragodinde en armure",
+        "precision": ""
+      }
+    ],
+    "dofus": [
+      "Dofus Ébène (déduit : il parle de « mettre les ben » pendant son tour)"
+    ],
+    "trophees": [],
+    "sorts": [
+      {
+        "nom": "Complice",
+        "variante": "variante de Cadran de Xélor",
+        "usage": "Point d’appui pour te téléporter et faire exploser la Synchro."
+      },
+      {
+        "nom": "Synchro",
+        "variante": "variante de Glas",
+        "usage": "Menace posée sur la carte, qui explose avec les téléfrags."
+      },
+      {
+        "nom": "Prémonition",
+        "variante": "variante de Fuite du Temps",
+        "usage": "Jouée dans le miroir, lancée sur le Complice dans la vidéo."
+      },
+      {
+        "nom": "Conservation",
+        "variante": "variante de Flou Temporel",
+        "usage": "Protection, un autre tour qu’Espace-temps."
+      },
+      {
+        "nom": "Espace-temps",
+        "variante": "variante de Désynchronisation",
+        "usage": "Protection, à lancer seule dans le tour."
+      },
+      {
+        "nom": "Rémanence",
+        "variante": "variante de Rembobinage",
+        "usage": "Se lance sur l’adversaire : il revient en arrière quand il se déplace. Troisième sort de la rotation."
+      },
+      {
+        "nom": "Momification",
+        "variante": "",
+        "usage": "Prise dans le miroir."
+      },
+      {
+        "nom": "Souvenir",
+        "variante": "",
+        "usage": "Renvoie à la position précédente, ce qui peut annuler un téléfrag : à éviter si tu n’en as fait qu’un contre Espace-temps."
+      },
+      {
+        "nom": "Raulebaque",
+        "variante": "",
+        "usage": "Renvoie à la position précédente."
+      },
+      {
+        "nom": "Flamiche",
+        "variante": "sort commun",
+        "usage": "Petit sort pour faire partir l’Ivoire adverse avant la grosse attaque."
+      }
+    ],
+    "stats_visees": "Résistances en % en plus sur les objets, plutôt que des dommages aux sorts ou de la vitalité. Résistances critiques et esquive grâce à la Goule.",
+    "conseils_de_jeu": [
+      "Contre un Xélor sous Espace-temps, fais un téléfrag, avance d’une case, puis frappe aux dagues.",
+      "Étale tes sorts défensifs, un par tour : Espace-temps, puis Conservation, puis Rémanence sur l’adversaire.",
+      "Contre un Domakuro, attaque dès les premiers tours.",
+      "Vérifie si l’Ivoire adverse est prêt avant ton gros tour.",
+      "Sur une petite carte, tape fort puis protège-toi, car tu ne pourras pas fuir."
+    ],
+    "lien_stuff": [],
+    "manque": [
+      "Autres Dofus et trophées : montrés à l’écran, jamais nommés (Escargot dit seulement ne pas jouer le Domakuro)",
+      "Valeurs des caractéristiques",
+      "Liste complète des sorts : Escargot renvoie à sa propre chaîne",
+      "Aucun lien d’équipement dans la description"
+    ],
+    "incertain": [
+      "« préo », « primo » : Prémonition, déduit du son",
+      "« petit grrenage » : sans doute Engrenage"
+    ],
+    "source_conseils": [
+      "Xélor (1v1) : le mode terre contre Xélor",
+      "Xélor (1v1) : en terre, mise sur les résistances",
+      "Xélor (1v1) : le mode terre laisse parler ton jeu",
+      "Xélor (1v1) : étale tes sorts défensifs",
+      "Xélor (1v1) : la rotation défensive",
+      "Xélor (1v1) : les sorts d’Escargot dans le miroir",
+      "Xélor (1v1) : l’autre Xélor lance Espace-temps : adapte ton combo",
+      "Xélor (1v1) : pas de Souvenir juste après un seul téléfrag",
+      "Xélor (1v1) : contre un Xélor avec Domakuro",
+      "Xélor (1v1) : petite carte : renonce à frapper puis fuir",
+      "Xélor (1v1) : vérifie l’Ivoire avant ton gros tour"
+    ],
+    "verif": "corrige"
+  },
+  {
+    "id": "xelor-escargot-2",
+    "classe": "Xélor",
+    "mode": "Multi-éléments sans critique, offensif (joué contre un Sacrieur)",
+    "invite": "Escargot",
+    "createur": "Tetrapleg-Hic",
+    "video": "e-Btg9h9JCo",
+    "url": "https://www.youtube.com/watch?v=e-Btg9h9JCo",
+    "date": "2026-09-16",
+    "version": "avant 3.8",
+    "niveau": "200 (déduit : objets de niveau 200)",
+    "format": "Kolizéum 1v1",
+    "resume": "Un mode à plusieurs éléments, sans critique, surnommé « Uranium ». Il cherche à tuer sur un gros tour avec Glas, avant que l’adversaire ne t’use.",
+    "objets": [
+      {
+        "emplacement": "arme",
+        "nom": "Jugement de Thanatena",
+        "precision": "apporte aussi du soin selon Escargot"
+      },
+      {
+        "emplacement": "bouclier",
+        "nom": "Droiture de Fallanster",
+        "precision": ""
+      },
+      {
+        "emplacement": "bottes",
+        "nom": "Clairvoyance de Mériana",
+        "precision": ""
+      },
+      {
+        "emplacement": "cape",
+        "nom": "Noblesse de Jahash Jurgen",
+        "precision": "son passif fait monter les résistances jusqu’à 50 %"
+      },
+      {
+        "emplacement": "coiffe",
+        "nom": "Diadème de Ganymède",
+        "precision": "2 PA de plus aux tours pairs, 1 PA de moins aux tours impairs, selon Escargot"
+      },
+      {
+        "emplacement": "monture",
+        "nom": "Dragodinde en armure",
+        "precision": "déduit : « multi Thana armure », « en DD »"
+      }
+    ],
+    "dofus": [],
+    "trophees": [],
+    "sorts": [
+      {
+        "nom": "Glas",
+        "variante": "variante de Synchro",
+        "usage": "Gros sort final, chargé par chaque téléfrag consommé."
+      },
+      {
+        "nom": "Cadran de Xélor",
+        "variante": "variante de Complice",
+        "usage": "À poser au premier tour et à protéger."
+      },
+      {
+        "nom": "Espace-temps",
+        "variante": "variante de Désynchronisation",
+        "usage": "Protège le cadran au premier tour."
+      },
+      {
+        "nom": "Rémanence",
+        "variante": "variante de Rembobinage",
+        "usage": "À lancer sur le Sacrieur chaque fois qu’il joue Couronne d’Épines : il a du mal à te suivre."
+      },
+      {
+        "nom": "Momification",
+        "variante": "",
+        "usage": "Te sort du tacle pour t’éloigner."
+      },
+      {
+        "nom": "Conservation",
+        "variante": "variante de Flou Temporel",
+        "usage": "Protection à placer au meilleur moment."
+      },
+      {
+        "nom": "Leçon de Grunob",
+        "variante": "sort commun",
+        "usage": "Réduit les soins : à garder pour la Libation du Sacrieur."
+      }
+    ],
+    "stats_visees": "Environ 30 % de résistance partout, jusqu’à 50 % avec le passif de la Noblesse de Jahash Jurgen. Environ 15 % de dommages aux sorts. Pas de critique.",
+    "conseils_de_jeu": [
+      "Au premier tour, prépare-toi : charge Glas et protège ton cadran.",
+      "Reste ensuite agressif, même au contact.",
+      "Quand le Sacrieur joue Libation, lance-lui Leçon de Grunob. Quand il joue Couronne d’Épines, lance-lui Rémanence.",
+      "Garde tout prêt pour le tour où le Sacrieur n’a plus de bouclier : la fenêtre est courte.",
+      "Tu te soignes très peu : ne cherche pas à gagner à l’usure."
+    ],
+    "lien_stuff": [],
+    "manque": [
+      "Amulette, anneaux et ceinture non nommés",
+      "Dofus et trophées non nommés",
+      "Liste complète des sorts",
+      "Aucun lien d’équipement dans la description"
+    ],
+    "incertain": [
+      "« sablés », « sabli » : Sablier de Xélor ou Sables du Temps, impossible à trancher",
+      "« Fedria » : deux objets de l’ancienne version du mode, nom illisible",
+      "« un stab » : sort qui empêche d’être taclé selon Escargot, peut-être Stabilisation",
+      "« petit fanur » avec 2 % de dommages aux sorts : objet non identifié"
+    ],
+    "source_conseils": [
+      "Xélor (1v1) : le mode multi-éléments sans critique",
+      "Xélor (1v1) : les téléfrags chargent ton gros sort",
+      "Xélor (1v1) : contre un Sacrieur",
+      "Xélor (1v1) : le Sacrieur lance Libation : Leçon de Grunob",
+      "Xélor (1v1) : réponds à Couronne d’Épines par Rémanence",
+      "Xélor (1v1) : taclé par le Sacrieur ? Momification",
+      "Xélor (1v1) : saisis la fenêtre de tir, ou elle se referme",
+      "Xélor (1v1) : ta phase Ganymède donne des indices à l’autre"
+    ],
+    "verif": "corrige"
+  }
+]

@@ -1,0 +1,805 @@
+[
+  {
+    "id": "steamer-ryos-1",
+    "classe": "Steamer",
+    "mode": "Dommages de poussée (do pou) critique, voie poussée",
+    "invite": "Ryos",
+    "createur": "Tetrapleg-Hic",
+    "video": "wY8SX1klpds",
+    "url": "https://www.youtube.com/watch?v=wY8SX1klpds",
+    "date": "2026-12-13",
+    "version": "depuis 3.8",
+    "niveau": "200 (déduit : équipement de niveau 200)",
+    "format": "Kolizéum 1v1",
+    "resume": "Le mode do pou principal de Ryos : beaucoup de coups critiques pour faire monter le bonus de son arc, et des tours solides sans dépendre d’un seul gros tour. Il pousse l’adversaire contre ses tourelles et les murs.",
+    "objets": [
+      {
+        "emplacement": "panoplie",
+        "nom": "Panoplie Trithon",
+        "precision": "Portée en entier : Masque Trithon, Bague Trithon et Bottes Trithon. C’est le seul gros bonus de panoplie, pour pouvoir garder les gros trophées."
+      },
+      {
+        "emplacement": "coiffe",
+        "nom": "Masque Trithon",
+        "precision": "Pièce de la panoplie Trithon"
+      },
+      {
+        "emplacement": "anneau",
+        "nom": "Bague Trithon",
+        "precision": "Pièce de la panoplie Trithon"
+      },
+      {
+        "emplacement": "bottes",
+        "nom": "Bottes Trithon",
+        "precision": "Pièce de la panoplie Trithon ; Ryos veut un meilleur jet"
+      },
+      {
+        "emplacement": "anneau",
+        "nom": "Ponctualité d’Henual",
+        "precision": "Nom déduit de « Énu ». Rend un PA quand il se téléporte avec la Tactirelle"
+      },
+      {
+        "emplacement": "amulette",
+        "nom": "Amour d’Helséphine",
+        "precision": "Fait gagner un PA, ce qui libère une place pour le Pousseur majeur"
+      },
+      {
+        "emplacement": "ceinture",
+        "nom": "Audace de Dodge",
+        "precision": "Entendu « la Dodge ». Son déplacement en début de tour peut aussi déclencher la Ponctualité d’Henual"
+      },
+      {
+        "emplacement": "arme",
+        "nom": "Plume de Buhorado",
+        "precision": "Arc : chaque coup critique donne 10 do pou"
+      },
+      {
+        "emplacement": "bouclier",
+        "nom": "Bélier de Gargandyas",
+        "precision": "Porté seul, sans bonus de panoplie ; transcendance dommages critiques"
+      },
+      {
+        "emplacement": "familier",
+        "nom": "Tatouf",
+        "precision": "Avec l’effet légendaire Patience du Thomondor (nom déduit) : 2 PM en plus au tour suivant s’il ne bouge pas (effet lu sur DofusDB, les sous-titres disent « 2 PA »). Pas obligatoire selon lui"
+      },
+      {
+        "emplacement": "cape (option)",
+        "nom": "Bravoure de Rykke Errel",
+        "precision": "Option citée, qui entre dans ses modes do pou sans rien changer d’autre"
+      }
+    ],
+    "dofus": [
+      "Dofus Sylvestre",
+      "Dofus Ivoire (cité comme place défensive, retiré parfois contre Sacrieur)",
+      "Dokoko (l’ancien choix, avant le Sylvestre et le familier légendaire)"
+    ],
+    "trophees": [
+      "Pousseur majeur (donne aussi du critique)",
+      "Culbuteur majeur (déduit de « cumulateur » ; 80 dommages de poussée)"
+    ],
+    "sorts": [
+      {
+        "nom": "Tactirelle",
+        "variante": "choisie plutôt que Bathyscaphe",
+        "usage": "Tourelle centrale : il échange de place avec elle et elle repousse la cible"
+      },
+      {
+        "nom": "Turbine",
+        "variante": "choisie plutôt que Flibuste",
+        "usage": "Fait évoluer la Tactirelle"
+      },
+      {
+        "nom": "Sabotage",
+        "variante": "choisi plutôt que Périscope",
+        "usage": "Rétrograde la Tactirelle pour gagner un tour de relance, puis il la refait évoluer"
+      },
+      {
+        "nom": "Surtension",
+        "variante": "choisie plutôt qu’Évolution",
+        "usage": "Récupère une tourelle ou la soigne en fin de tour"
+      },
+      {
+        "nom": "Récursivité",
+        "variante": "choisie plutôt que Brise l’Âme",
+        "usage": "Gros tour de poussée avec la Tactirelle et la Harponneuse"
+      },
+      {
+        "nom": "Harponneuse",
+        "variante": "choisie plutôt que Chalutier",
+        "usage": "Deuxième tourelle des tours de Récursivité"
+      },
+      {
+        "nom": "Gardienne",
+        "variante": "choisie plutôt que Foreuse",
+        "usage": "Soin et sécurité ; à garder hors des Récursivité"
+      },
+      {
+        "nom": "Corrosion",
+        "variante": "choisie plutôt que Longue-vue",
+        "usage": "Baisse la résistance poussée avant le gros tour, pour 2 PA"
+      },
+      {
+        "nom": "Torpille",
+        "variante": "choisie plutôt que Gouvernail",
+        "usage": "Dégâts directs, fort avec les dommages critiques"
+      },
+      {
+        "nom": "Courant",
+        "variante": "choisi plutôt que Harmattan",
+        "usage": "Pousse la cible, une fois par tour"
+      },
+      {
+        "nom": "Libération",
+        "variante": "",
+        "usage": "Finit l’enchaînement sans tourelle : Courant, Torpille, Torpille, Libération"
+      },
+      {
+        "nom": "Plongée",
+        "variante": "choisie plutôt que Submersion",
+        "usage": "Téléportation avec retrait de PM"
+      },
+      {
+        "nom": "Ancrage",
+        "variante": "choisi plutôt que Court-circuit",
+        "usage": "Avec Plongée, contre une cible sans esquive PM"
+      },
+      {
+        "nom": "Piston",
+        "variante": "choisi plutôt qu’Aspiration",
+        "usage": "Sur lui-même pour 1 PA : dégâts de poussée en plus"
+      },
+      {
+        "nom": "Amarrage",
+        "variante": "choisi plutôt que Soupape",
+        "usage": "Lancé sur la tourelle pour monter le bonus de l’arc ; réaligne aussi la cible"
+      },
+      {
+        "nom": "Ressac",
+        "variante": "choisi plutôt qu’Écume",
+        "usage": "Même usage qu’Amarrage"
+      },
+      {
+        "nom": "Marée",
+        "variante": "choisie plutôt que Vapor",
+        "usage": "Même usage, et change le sens de Courant"
+      },
+      {
+        "nom": "Blindage",
+        "variante": "choisi plutôt que Scaphandre",
+        "usage": "Protection, cité en combat"
+      }
+    ],
+    "stats_visees": [
+      "Le plus de coups critiques possible",
+      "Environ 100 dommages critiques",
+      "Résistances autour de 40 % partout",
+      "88 d’esquive PA en combat"
+    ],
+    "conseils_de_jeu": [
+      "Regarde d’abord la résistance poussée adverse : à partir de 200 ou 300, joue la durée.",
+      "Pose Corrosion avant le gros tour ; si la Récursivité ne tue pas, reste loin et attends.",
+      "Garde la Gardienne pour te protéger, sauf si le tour tue à coup sûr.",
+      "Loin de l’adversaire, lance Marée, Ressac et Amarrage sur ta tourelle pour monter le bonus de l’arc.",
+      "Garde des PA pour Surtension si ta tourelle prend des coups.",
+      "Évite ce mode contre Sadida, Forgelance et Sram ; il est meilleur contre Sacrieur, Féca et Eniripsa."
+    ],
+    "lien_stuff": [],
+    "manque": [
+      "Cape non nommée",
+      "Les autres trophées ne sont pas nommés",
+      "Total de do pou, vitalité et répartition des points non dits",
+      "Le reste des Dofus n’est pas énuméré"
+    ],
+    "incertain": [
+      "« cumulateur » : compris comme Culbuteur majeur, qui donne bien 80 dommages de poussée",
+      "« tomo d’or / Tatou féto mondo » : compris comme Patience du Thomondor sur un Tatouf",
+      "Version : déduite de la date de sortie (13 décembre, après la 3.8 du 8 décembre), non dite dans la vidéo"
+    ],
+    "source_conseils": [
+      "Steamer (1v1) : équipement do pou critique autour de la panoplie Trithon",
+      "Steamer (1v1) : le familier légendaire n’est pas obligatoire",
+      "Steamer (1v1) : monte ta plume avec des sorts remboursés",
+      "Steamer (1v1) : le Sabotage pour récupérer ta Tactirelle plus tôt",
+      "Steamer (1v1) : jouer contre beaucoup de résistance poussée",
+      "Steamer (1v1) : Corrosion avant le gros tour",
+      "Steamer (1v1) : ne sacrifie pas ta Gardienne dans une Récursivité",
+      "Steamer (1v1) : garde des PA pour Surtension après la Récursivité",
+      "Steamer (1v1) : taper fort sans aucune tourelle",
+      "Steamer (1v1) : un PA en trop : pense à Piston sur toi-même",
+      "Steamer (1v1) : pourquoi préférer Plongée à Submersion",
+      "Steamer (1v1) : adversaire sans esquive PM : Plongée et Ancrage",
+      "Steamer (1v1) : les classes à éviter en do pou",
+      "Steamer (1v1) : les classes favorables au do pou"
+    ],
+    "verif": "corrige"
+  },
+  {
+    "id": "steamer-ryos-2",
+    "classe": "Steamer",
+    "mode": "Feu, vol de vie, voie élémentaire",
+    "invite": "Ryos",
+    "createur": "Tetrapleg-Hic",
+    "video": "Eha3pUkTKbE",
+    "url": "https://www.youtube.com/watch?v=Eha3pUkTKbE",
+    "date": "2026-12-21",
+    "version": "depuis 3.8",
+    "niveau": "200 (déduit : équipement de niveau 200)",
+    "format": "Kolizéum 1v1",
+    "resume": "Un mode feu qui mise tout sur l’intelligence et se soigne avec l’arme, le familier et la Foreuse. Il convient contre les classes qui viennent au contact, comme le Zobal.",
+    "objets": [
+      {
+        "emplacement": "arme",
+        "nom": "Massier",
+        "precision": "Marteau : vole de la vie en feu"
+      },
+      {
+        "emplacement": "familier",
+        "nom": "Familier avec l’effet légendaire Soif du Moskito",
+        "precision": "L’effet est dit, pas l’espèce du familier"
+      },
+      {
+        "emplacement": "anneau",
+        "nom": "Malédiction du Vénérable Endormi",
+        "precision": "Nom complet déduit de « l’anneau vénérable » ; peut être changé pour gagner des résistances"
+      },
+      {
+        "emplacement": "coiffe (option)",
+        "nom": "Heaume de Guerre",
+        "precision": "Nom déduit de « coiffe de guerre » ; plus de résistances, mais plus aucune portée"
+      },
+      {
+        "emplacement": "bottes (option)",
+        "nom": "Clairvoyance de Mériana",
+        "precision": "Option évoquée"
+      }
+    ],
+    "dofus": [
+      "Dofus Forgelave (à la place de l’Ébène, au cas où l’adversaire joue poussée)",
+      "Dofus Ébène (sinon)",
+      "Dofus Sylvestre"
+    ],
+    "trophees": [],
+    "sorts": [
+      {
+        "nom": "Foreuse",
+        "variante": "choisie plutôt que Gardienne",
+        "usage": "Source de soin et bonus de puissance ; à protéger"
+      },
+      {
+        "nom": "Harponneuse",
+        "variante": "choisie plutôt que Chalutier",
+        "usage": "Bonus de critique et de dommages, cité par Ryos"
+      },
+      {
+        "nom": "Brise l’Âme",
+        "variante": "choisi plutôt que Récursivité",
+        "usage": "Joué contre le Zobal pour gêner son tour"
+      },
+      {
+        "nom": "Blindage",
+        "variante": "choisi plutôt que Scaphandre",
+        "usage": "Gardé pour le tour dangereux"
+      },
+      {
+        "nom": "Libération",
+        "variante": "",
+        "usage": "Citée en combat, usage non précisé"
+      },
+      {
+        "nom": "Vapor",
+        "variante": "choisi plutôt que Marée ; déduit de « vapeur »",
+        "usage": "Pousse la cible et prépare la suite du tour"
+      }
+    ],
+    "stats_visees": [
+      "Tout en intelligence (398 points)",
+      "Environ 1 650 d’intelligence, vers 1 800 avec les bonus des tourelles",
+      "Environ 100 d’intelligence en plus sur l’amulette, en forgemagie",
+      "2 PO seulement",
+      "Pas de critique recherché : le sort spécial des tourelles ne fait pas de coup critique"
+    ],
+    "conseils_de_jeu": [
+      "Ne laisse pas la Foreuse se faire détruire : elle te soigne.",
+      "Frappe au Massier quand l’adversaire vient au contact.",
+      "Garde tes distances juste avant son gros tour.",
+      "Aligne la cible sur tes tourelles avant de taper.",
+      "Attention aux résistances basses : ce mode ne va pas contre tout le monde.",
+      "Ryos joue aussi feu contre Osamodas, Forgelance et Féca (contre Féca, il prend la Gardienne), mais pas contre Enutrof."
+    ],
+    "lien_stuff": [],
+    "manque": [
+      "Coiffe, cape, ceinture, bottes, bouclier et deuxième anneau portés non nommés",
+      "Nom de l’amulette non dit",
+      "Trophées non dits",
+      "Vitalité et résistances exactes non dites"
+    ],
+    "incertain": [
+      "« la sanglante » : pièce qu’il veut passer en intelligence, peut-être une pièce de la Panoplie du Cœur Saignant, pas confirmé",
+      "« anneau Tarlade » : anneau de remplacement, nom non trouvé"
+    ],
+    "source_conseils": [
+      "Steamer (1v1) : équipement feu avec vol de vie",
+      "Steamer (1v1) : un gros bonus d’intelligence profite à tout",
+      "Steamer (1v1) : ne compte pas sur le critique de tes tourelles",
+      "Steamer (1v1) : affronter un Zobal en élémentaire",
+      "Steamer (1v1) : affronter un Féca",
+      "Steamer (1v1) : affronter un Osamodas",
+      "Steamer (1v1) : affronter un Enutrof",
+      "Steamer (1v1) : cherche toujours à aligner la cible sur tes tourelles"
+    ],
+    "verif": "corrige"
+  },
+  {
+    "id": "steamer-ryos-3",
+    "classe": "Steamer",
+    "mode": "Eau, initiative et vol de PM, voie élémentaire",
+    "invite": "Ryos",
+    "createur": "Tetrapleg-Hic",
+    "video": "Eha3pUkTKbE",
+    "url": "https://www.youtube.com/watch?v=Eha3pUkTKbE",
+    "date": "2026-12-21",
+    "version": "depuis 3.8",
+    "niveau": "200 (déduit : équipement de niveau 200)",
+    "format": "Kolizéum 1v1",
+    "resume": "Un mode eau fait d’objets assez accessibles, qui tape fort grâce aux dommages fixes et joue souvent en premier. Son point faible est la résistance air.",
+    "objets": [
+      {
+        "emplacement": "panoplie",
+        "nom": "Panoplie de la Reine des Voleurs",
+        "precision": "Citée pour ses dommages fixes. Elle comprend une coiffe, une ceinture et des bottes ; il ne dit pas combien de pièces il porte"
+      },
+      {
+        "emplacement": "familier",
+        "nom": "Familier avec l’effet légendaire Soif du Moskito",
+        "precision": "L’effet est dit, pas l’espèce du familier"
+      },
+      {
+        "emplacement": "bottes (option)",
+        "nom": "Clairvoyance de Mériana",
+        "precision": "Piste à tester pour plus de retrait PM, pas portée dans la vidéo"
+      }
+    ],
+    "dofus": [
+      "Dofus des Glaces (« DDG »)",
+      "Dofus Ébène",
+      "Dofus Ocre (déduit : il parle de pouvoir l’enlever)",
+      "Dofus du Cauchemar (option pour être sûr de jouer en premier)",
+      "Dofus Tacheté (option, mais ne marche pas avec les tourelles selon lui)"
+    ],
+    "trophees": [],
+    "sorts": [
+      {
+        "nom": "Périscope",
+        "variante": "choisi plutôt que Sabotage",
+        "usage": "Tente de voler des PM à chaque déplacement de la cible"
+      },
+      {
+        "nom": "Harponneuse",
+        "variante": "choisie plutôt que Chalutier",
+        "usage": "Posée tôt contre Iop pour enlever Puissance"
+      },
+      {
+        "nom": "Brise l’Âme",
+        "variante": "choisi plutôt que Récursivité",
+        "usage": "Avec Blindage, pour casser le gros tour du Iop"
+      },
+      {
+        "nom": "Blindage",
+        "variante": "choisi plutôt que Scaphandre",
+        "usage": "Protection le même tour que Brise l’Âme"
+      },
+      {
+        "nom": "Amarrage",
+        "variante": "choisi plutôt que Soupape",
+        "usage": "Replace la cible"
+      },
+      {
+        "nom": "Piston",
+        "variante": "choisi plutôt qu’Aspiration",
+        "usage": "S’éloigner en fin de tour"
+      },
+      {
+        "nom": "Bathyscaphe",
+        "variante": "choisi plutôt que Tactirelle ; déduit de « la bâtie »",
+        "usage": "Tourelle posée comme protection"
+      }
+    ],
+    "stats_visees": [
+      "1 452 de caractéristique",
+      "Environ 5 000 de vitalité",
+      "Beaucoup d’initiative",
+      "Dommages fixes élevés",
+      "73 de retrait PM en combat (moyen selon lui)"
+    ],
+    "conseils_de_jeu": [
+      "Vérifie que l’adversaire ne joue pas air avant de sortir ce mode.",
+      "Contre Iop, pose vite la Harponneuse et enlève Puissance.",
+      "Joue Brise l’Âme et Blindage dans le même tour quand tu t’exposes.",
+      "Déplace la cible pour tenter de voler des PM avec Périscope.",
+      "Place-la dans la ligne de deux tourelles avant de finir.",
+      "Ryos conseille aussi l’eau contre Crâ, Enutrof, Éliotrope et Steamer."
+    ],
+    "lien_stuff": [],
+    "manque": [
+      "Pièces exactes de la panoplie Reine des Voleurs non précisées",
+      "Amulette, anneaux, cape, bouclier et arme non nommés",
+      "Trophées non dits",
+      "Valeur exacte de l’initiative non dite"
+    ],
+    "incertain": [
+      "« coiffe and dévore » : coiffe citée comme piste, nom non trouvé",
+      "« Caouanne marée » : sans doute les sorts Courant et Marée, pas confirmé"
+    ],
+    "source_conseils": [
+      "Steamer (1v1) : équipement eau pour prendre l’initiative",
+      "Steamer (1v1) : Périscope pour voler des PM en eau",
+      "Steamer (1v1) : affronter un Iop",
+      "Steamer (1v1) : Brise l’Âme et Blindage ensemble contre Iop",
+      "Steamer (1v1) : affronter un Crâ",
+      "Steamer (1v1) : affronter un Enutrof",
+      "Steamer (1v1) : cherche toujours à aligner la cible sur tes tourelles"
+    ],
+    "verif": "corrige"
+  },
+  {
+    "id": "huppermage-azylen-1",
+    "classe": "Huppermage",
+    "mode": "Air, gros dégâts et pression",
+    "invite": "Azylen",
+    "createur": "Tetrapleg-Hic",
+    "video": "cIS7xEml1Ac",
+    "url": "https://www.youtube.com/watch?v=cIS7xEml1Ac",
+    "date": "2026-11-19",
+    "version": "avant 3.8",
+    "niveau": "200 (déduit : équipement de niveau 200)",
+    "format": "Kolizéum 1v1",
+    "resume": "Le mode qu’Azylen joue le plus en 1v1 : quatre objets légendaires, d’énormes dégâts et 50 % de résistance partout. C’est aussi celui qu’il conseille pour débuter la classe, même s’il est cher.",
+    "objets": [
+      {
+        "emplacement": "amulette",
+        "nom": "Amour d’Helséphine",
+        "precision": "Objet légendaire"
+      },
+      {
+        "emplacement": "bottes",
+        "nom": "Clairvoyance de Mériana",
+        "precision": "Un PA, des dommages et du retrait qui monte pendant le combat"
+      },
+      {
+        "emplacement": "anneau",
+        "nom": "Ponctualité d’Henual",
+        "precision": "Rend un PA à chaque déplacement par un sort, comme Manifestation"
+      },
+      {
+        "emplacement": "cape",
+        "nom": "Noblesse de Jahash Jurgen",
+        "precision": "Permet d’atteindre 50 % de résistance partout"
+      }
+    ],
+    "dofus": [
+      "Dofus Sylvestre (garde au moins 4 PO)",
+      "Dofus Ébène",
+      "Dofus Argenté Scintillant (déduit de « saint » ; le seul qu’il changerait)"
+    ],
+    "trophees": [],
+    "sorts": [
+      {
+        "nom": "Manifestation",
+        "variante": "choisie plutôt que Runification",
+        "usage": "Saut qui déclenche l’anneau d’Henual à chaque tour"
+      },
+      {
+        "nom": "Gardien Élémentaire",
+        "variante": "choisi plutôt que Bouclier Élémentaire",
+        "usage": "Pose des runes, change les états et peut finir une cible"
+      },
+      {
+        "nom": "Cycle Élémentaire",
+        "variante": "choisi plutôt que Courant Quadramental",
+        "usage": "Pose ou change un état pour 1 PA"
+      },
+      {
+        "nom": "Contribution",
+        "variante": "choisie plutôt qu’Empreinte ; déduit : son choix habituel",
+        "usage": "Transforme les états posés en PA, PM, puissance ou bouclier"
+      },
+      {
+        "nom": "Traversée",
+        "variante": "choisie plutôt que Répulsion Runique",
+        "usage": "Déplacement cité pour finir le combat"
+      }
+    ],
+    "stats_visees": [
+      "50 % de résistance partout",
+      "4 PO",
+      "105 de retrait en combat, sans le chercher",
+      "98 d’esquive (PM semble-t-il, son peu clair)",
+      "Peu de résistance poussée : 25 en combat",
+      "Des dommages aux sorts plutôt que trop de vitalité"
+    ],
+    "conseils_de_jeu": [
+      "Déclenche l’anneau d’Henual à chaque tour avec un déplacement.",
+      "Mets la pression : une cible hors de portée, c’est un tour presque vide.",
+      "Garde une rune feu pour t’échapper si on te fonce dessus.",
+      "Contre un mode poussée, soigne ton placement et retire des PM.",
+      "N’arrive pas toujours en air : beaucoup de joueurs s’y préparent.",
+      "Si tu crains la poussée, il a une autre version air avec le Dofus Forgelave, vers 175 de résistance poussée."
+    ],
+    "lien_stuff": [],
+    "manque": [
+      "Coiffe, ceinture, deuxième anneau, arme et bouclier non nommés",
+      "Familier non précisé pour ce mode",
+      "Trophées non dits",
+      "Agilité et vitalité non dites"
+    ],
+    "incertain": [
+      "« saint » : compris comme Dofus Argenté Scintillant",
+      "Le Dofus qu’il mettrait à la place du Scintillant est illisible"
+    ],
+    "source_conseils": [
+      "Huppermage (1v1) : l’équipement air le plus joué par Azylen",
+      "Huppermage (1v1) : un PA de plus à chaque déplacement",
+      "Huppermage (1v1) : garde le Sylvestre en mode air",
+      "Huppermage (1v1) : le mode air pour commencer",
+      "Huppermage (1v1) : n’arrive pas toujours en air",
+      "Huppermage (1v1) : des bottes qui donnent du retrait",
+      "Huppermage (1v1) : des dommages aux sorts plutôt que trop de vitalité",
+      "Huppermage (1v1) : ne relâche pas la pression",
+      "Huppermage (1v1) : garde une rune feu pour t’échapper",
+      "Huppermage (1v1) : variante air contre les dommages de poussée"
+    ],
+    "verif": "ok"
+  },
+  {
+    "id": "huppermage-azylen-2",
+    "classe": "Huppermage",
+    "mode": "Eau, retrait de PM et soin",
+    "invite": "Azylen",
+    "createur": "Tetrapleg-Hic",
+    "video": "cIS7xEml1Ac",
+    "url": "https://www.youtube.com/watch?v=cIS7xEml1Ac",
+    "date": "2026-11-19",
+    "version": "avant 3.8",
+    "niveau": "200 (déduit : équipement de niveau 200)",
+    "format": "Kolizéum 1v1",
+    "resume": "Un mode eau assez classique et sans objets parfaits, pour retirer des PM puis prendre ses distances. Contre les invocateurs, il change de cape et se soigne en frappant plusieurs cibles.",
+    "objets": [
+      {
+        "emplacement": "bottes",
+        "nom": "Clairvoyance de Mériana",
+        "precision": "Retrait qui monte pendant le combat"
+      },
+      {
+        "emplacement": "cape",
+        "nom": "Manteau de Servitude",
+        "precision": "Version générale ; nom déduit de « la servie »"
+      },
+      {
+        "emplacement": "cape (contre invocateurs)",
+        "nom": "Pestilence de Corruption",
+        "precision": "Poison en zone, à jouer avec les runes eau"
+      },
+      {
+        "emplacement": "cape (contre Sacrieur)",
+        "nom": "Noblesse de Jahash Jurgen",
+        "precision": "Changement conseillé en 1v1"
+      },
+      {
+        "emplacement": "arme",
+        "nom": "Crocobur",
+        "precision": "Nom déduit de « crocou »"
+      },
+      {
+        "emplacement": "arme (contre Sadida)",
+        "nom": "Lame givrée du Chevalier de Glace",
+        "precision": "Nom déduit de « l’épée de cheval de glace »"
+      },
+      {
+        "emplacement": "amulette (option)",
+        "nom": "Écharpe de Servitude",
+        "precision": "Nom déduit de « servitude », citée pour la version contre Sadida"
+      },
+      {
+        "emplacement": "familier",
+        "nom": "Familier avec l’effet légendaire Précision du Bwork",
+        "precision": "Utile car il alterne mêlée et distance. Il cite aussi Soif du Moskito comme option pour se soigner"
+      },
+      {
+        "emplacement": "monture (contre Sacrieur)",
+        "nom": "Muldo résistance feu et dommages eau",
+        "precision": "À la place du familier"
+      }
+    ],
+    "dofus": [
+      "Dofus Ébène"
+    ],
+    "trophees": [],
+    "sorts": [
+      {
+        "nom": "Courant Quadramental",
+        "variante": "choisi plutôt que Cycle Élémentaire",
+        "usage": "Contre Sacrieur, prépare l’état terre pour retirer des PM"
+      },
+      {
+        "nom": "Runification",
+        "variante": "choisie plutôt que Manifestation",
+        "usage": "Contre Sadida, se soigne avec les runes eau posées sous les invocations"
+      },
+      {
+        "nom": "Gardien Élémentaire",
+        "variante": "choisi plutôt que Bouclier Élémentaire",
+        "usage": "Choix par défaut"
+      },
+      {
+        "nom": "Bouclier Élémentaire",
+        "variante": "remplace le Gardien contre les invocateurs",
+        "usage": "Chaque attaquant reçoit un état gratuit"
+      },
+      {
+        "nom": "Contribution",
+        "variante": "choisie plutôt qu’Empreinte",
+        "usage": "Gros bonus quand beaucoup de cibles ont un état"
+      },
+      {
+        "nom": "Supernova",
+        "variante": "choisie plutôt que Torrent Arcanique",
+        "usage": "Enlève Harmonie du Sadida et érode"
+      },
+      {
+        "nom": "Prisme Runique",
+        "variante": "choisi plutôt que Propagation",
+        "usage": "Il regrette de ne pas l’avoir contre Sacrieur : érosion et soins réduits"
+      }
+    ],
+    "stats_visees": [
+      "Bonnes résistances, avec un trou en air",
+      "70 à 85 de retrait PM au départ, plus de 100 avec les bottes de Mériana"
+    ],
+    "conseils_de_jeu": [
+      "Retire des PM, puis pars : ne reste pas au corps à corps.",
+      "Joue-le plutôt sur les petites cartes et contre les classes qui viennent au contact.",
+      "Contre un invocateur, frappe plusieurs invocations à la fois pour te soigner.",
+      "Combine feu et eau pour enlever 60 de fuite et garder ta cible.",
+      "Ne le sors pas contre un adversaire qui tape air.",
+      "Prépare une cape et une monture adaptées contre un Sacrieur feu."
+    ],
+    "lien_stuff": [],
+    "manque": [
+      "Coiffe, ceinture, anneaux et bouclier non nommés",
+      "Amulette de base non nommée",
+      "Trophées non dits",
+      "Le reste des Dofus n’est pas dit",
+      "Chance et vitalité non dites"
+    ],
+    "incertain": [
+      "« la servie », « crocou » et « cheval de glace » : noms déduits du son",
+      "L’espèce du familier n’est pas dite"
+    ],
+    "source_conseils": [
+      "Huppermage (1v1) : le mode eau : retire des PM, puis pars",
+      "Huppermage (1v1) : attention au trou de résistance air en mode eau",
+      "Huppermage (1v1) : un mode eau qui marche sans objets parfaits",
+      "Huppermage (1v1) : la Précision du Bwork si tu alternes mêlée et distance",
+      "Huppermage (1v1) : équipement eau de soin contre les invocateurs",
+      "Huppermage (1v1) : ajuster le mode eau contre un Sacrieur",
+      "Huppermage (1v1) : Courant pour préparer le retrait PM",
+      "Huppermage (1v1) : si ta cible t’échappe : feu et eau",
+      "Huppermage (1v1) : le Bouclier Élémentaire contre les invocateurs",
+      "Huppermage (1v1) : quand le Sadida lance Harmonie, désenvoûte"
+    ],
+    "verif": "corrige"
+  },
+  {
+    "id": "huppermage-azylen-3",
+    "classe": "Huppermage",
+    "mode": "Multi-éléments, combinaisons et érosion à distance",
+    "invite": "Azylen",
+    "createur": "Tetrapleg-Hic",
+    "video": "cIS7xEml1Ac",
+    "url": "https://www.youtube.com/watch?v=cIS7xEml1Ac",
+    "date": "2026-11-19",
+    "version": "avant 3.8",
+    "niveau": "200 (déduit : équipement de niveau 200)",
+    "format": "Kolizéum 1v1",
+    "resume": "Le mode le mieux forgemagé d’Azylen : il cherche le point faible de l’adversaire et l’exploite avec tous les éléments. Il se joue avec Supernova pour éroder ou Torrent Arcanique pour taper plus fort.",
+    "objets": [
+      {
+        "emplacement": "bottes",
+        "nom": "Clairvoyance de Mériana",
+        "precision": "Nom déduit de « le marianot » ; donne du retrait PA et PM"
+      },
+      {
+        "emplacement": "arme (option)",
+        "nom": "Balance-Fléau de Misère",
+        "precision": "Montrée en démonstration avec Sublimation ; il ne tape presque jamais à l’arme en 1v1"
+      }
+    ],
+    "dofus": [
+      "Dofus Tacheté",
+      "Dofus des Glaces",
+      "Dofus Argenté Scintillant (à la place du Tacheté contre l’Ouginak)",
+      "Dokoko (à la place du Dofus des Glaces contre l’Ouginak ; déduit de « Cocu »)",
+      "Dofus Ébène"
+    ],
+    "trophees": [],
+    "sorts": [
+      {
+        "nom": "Supernova",
+        "variante": "au choix avec Torrent Arcanique",
+        "usage": "Érode à distance et désenvoûte ; il garde l’eau en pire élément"
+      },
+      {
+        "nom": "Torrent Arcanique",
+        "variante": "au choix avec Supernova",
+        "usage": "Plus de dégâts : quatre lignes, une par élément"
+      },
+      {
+        "nom": "Gardien Élémentaire",
+        "variante": "choisi plutôt que Bouclier Élémentaire",
+        "usage": "Gagne puissance et bouclier à chaque combinaison"
+      },
+      {
+        "nom": "Cycle Élémentaire",
+        "variante": "choisi plutôt que Courant Quadramental ; déduit",
+        "usage": "Change l’état de la cible pour 1 PA"
+      },
+      {
+        "nom": "Drain Élémentaire",
+        "variante": "choisi plutôt que Tribut",
+        "usage": "Réduit les dégâts adverses et peut changer l’élément de Supernova"
+      },
+      {
+        "nom": "Sublimation",
+        "variante": "choisie plutôt que Surcharge Runique, selon l’adversaire",
+        "usage": "Pesanteur, bonus de caractéristiques et état conservé avant Torrent"
+      },
+      {
+        "nom": "Prisme Runique",
+        "variante": "choisi plutôt que Propagation",
+        "usage": "Premier désenvoûtement avant Supernova"
+      },
+      {
+        "nom": "Empreinte",
+        "variante": "à la place de Contribution, selon l’adversaire",
+        "usage": "Pose une rune du dernier élément joué, pour le double désenvoûtement"
+      }
+    ],
+    "stats_visees": [
+      "Bonne vitalité (chiffre non dit)",
+      "Un peu de retrait PA et PM",
+      "Pire élément en eau, deuxième pire en terre, pour choisir l’effet de Supernova"
+    ],
+    "conseils_de_jeu": [
+      "Repère le manque adverse : une résistance, l’esquive PA ou l’esquive PM.",
+      "Varie tes combinaisons : chacune te donne de la puissance et renforce ton Gardien.",
+      "Prends Supernova pour éroder de loin, Torrent pour faire plus de dégâts.",
+      "Contre un bouclier, lance Prisme d’abord et Supernova ensuite.",
+      "Avec Torrent, lance Sublimation avant et mets la cible en état eau.",
+      "Quand tu es érodé, éloigne-toi et évite les coups."
+    ],
+    "lien_stuff": [],
+    "manque": [
+      "Coiffe, cape, amulette, anneaux, ceinture, bouclier et arme portés non nommés",
+      "Familier non précisé",
+      "Trophées non dits",
+      "Caractéristiques et vitalité non chiffrées"
+    ],
+    "incertain": [
+      "« ma ja » : peut-être la cape Noblesse de Jahash Jurgen, pas confirmé",
+      "« le marianot », « Saintill » et « Cocu » : noms déduits du son"
+    ],
+    "source_conseils": [
+      "Huppermage (1v1) : le mode multi pour viser le point faible adverse",
+      "Huppermage (1v1) : Supernova pour éroder, Torrent pour taper",
+      "Huppermage (1v1) : en multi, mise sur les combinaisons",
+      "Huppermage (1v1) : Prisme d’abord, Supernova ensuite",
+      "Huppermage (1v1) : le double désenvoûtement",
+      "Huppermage (1v1) : choisis ton pire élément exprès",
+      "Huppermage (1v1) : change l’élément de Supernova en combat",
+      "Huppermage (1v1) : Sublimation puis Torrent",
+      "Huppermage (1v1) : la Balance-Fléau de Misère après Sublimation"
+    ],
+    "verif": "ok"
+  }
+]
