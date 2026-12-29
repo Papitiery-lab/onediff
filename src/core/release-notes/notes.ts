@@ -173,7 +173,6 @@ export const NOTES: ReleaseNote[] = [
       {
         title: b("Age of Empires IV", "Age of Empires IV"),
         items: [
-          b("Sur ton profil, les 4 dernières parties réunissent maintenant tous tes comptes reliés. Toi seul les vois ainsi, une fois connecté.", "On your profile, the 4 latest games now bring all your linked accounts together. Only you see them this way, once signed in."),
           b("223 conseils de créateurs de plus, tirés des vidéos du 18 au 28 décembre, avec le lien vers chaque vidéo.", "223 more creator tips, taken from the videos of December 18 to 28, with a link to each video."),
         ],
       },
