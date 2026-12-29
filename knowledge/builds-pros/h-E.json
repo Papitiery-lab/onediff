@@ -1,0 +1,430 @@
+[
+  {
+    "id": "eniripsa-aky-1",
+    "classe": "Eniripsa",
+    "mode": "Feu critique, dégâts et soins de zone",
+    "createur": "Aky",
+    "invite": null,
+    "video": "fsF3F0s86uU",
+    "url": "https://www.youtube.com/watch?v=fsF3F0s86uU",
+    "date": "2026-09-08",
+    "version": "avant 3.8",
+    "niveau": "200",
+    "format": "PvM",
+    "resume": "Un stuff feu qui vise 80 à 90 % de critique pour taper et soigner en zone avec les mêmes sorts. Le créateur présente ce stuff pour le PvM, pas pour le Kolizéum.",
+    "objets": [
+      {
+        "emplacement": "coiffe",
+        "nom": "Coiffe Séculaire",
+        "verifie": true
+      },
+      {
+        "emplacement": "cape",
+        "nom": "Manteau du Vénérable Endormi",
+        "verifie": true,
+        "precision": "exo PO chez lui"
+      },
+      {
+        "emplacement": "amulette",
+        "nom": "Amulette Séculaire",
+        "verifie": true
+      },
+      {
+        "emplacement": "anneau 1",
+        "nom": "Anneau du Cycloïde",
+        "verifie": true
+      },
+      {
+        "emplacement": "anneau 2",
+        "nom": "Malédiction du Vénérable Endormi",
+        "verifie": true,
+        "precision": "conseillé pour poser un exo PA ou PM"
+      },
+      {
+        "emplacement": "ceinture",
+        "nom": "Ceinture Séculaire",
+        "verifie": true
+      },
+      {
+        "emplacement": "bottes",
+        "nom": "Bottes du Cycloïde",
+        "verifie": true
+      },
+      {
+        "emplacement": "arme",
+        "nom": "Arc corrompu",
+        "verifie": true,
+        "precision": "remplaçable par la Baguette Imologie"
+      },
+      {
+        "emplacement": "bouclier",
+        "nom": "Bouclier du Cycloïde",
+        "verifie": true,
+        "precision": "conseillé pour poser un exo PA ou PM"
+      },
+      {
+        "emplacement": "monture",
+        "nom": "Koliphant de Lexandre",
+        "verifie": true,
+        "precision": "intelligence et critique"
+      }
+    ],
+    "panoplies": [
+      "Panoplie Séculaire (3 objets)",
+      "Panoplie du Cycloïde (3 objets)",
+      "Panoplie du Vénérable Endormi (2 objets)"
+    ],
+    "dofus": [
+      "Dofus Pourpre",
+      "Dofus Turquoise",
+      "Dofus Nébuleux",
+      "Dofus Abyssal",
+      "Dofus Ocre",
+      "Dofus Vulbis"
+    ],
+    "trophees": [],
+    "sorts": [
+      {
+        "nom": "Mot Distrayant",
+        "variante": null,
+        "usage": "dégâts et soins de zone ; critique à 100 % dès 80 % sur le stuff"
+      },
+      {
+        "nom": "Mot Turbulent",
+        "variante": null,
+        "usage": "dégâts et soins de zone ; critique à 100 % dès 80 % sur le stuff"
+      },
+      {
+        "nom": "Mot Tapageur",
+        "variante": null,
+        "usage": "dégâts et soins de zone ; demande 90 % de critique pour être à 100 %"
+      },
+      {
+        "nom": "Cœur Strident",
+        "variante": null,
+        "usage": "sort feu ; critique à 100 % dès 80 % sur le stuff"
+      },
+      {
+        "nom": "Mot Alchimique",
+        "variante": null,
+        "usage": "pose une fiole pour toucher plus de cibles en zone"
+      },
+      {
+        "nom": "Chapardage",
+        "variante": null,
+        "usage": "remplace Mot Distrayant quand il faut plus de portée ; demande 90 % de critique pour être à 100 %"
+      }
+    ],
+    "stats_visees": "12 PA, 6 PM (7 avec l’Abyssal), 6 PO avec l’exo PO, plus de 1 500 d’intelligence, 80 à 90 % de critique (85 % chez lui), 100 à 125 dommages feu, environ 75 soins, 3 invocations, environ 2 400 d’initiative. Résistances : 34 % eau, 31 % air, 26 % feu, 20 % terre.",
+    "conseils_de_jeu": [
+      "Vise 80 % de critique au minimum, 90 % si tu veux tous tes sorts à 100 %.",
+      "Pose une fiole pour élargir ta zone de dégâts ou de soins.",
+      "Profite de la portée modifiable des sorts feu pour rester loin.",
+      "Passe à Chapardage quand il te manque de la portée.",
+      "Remplace l’Abyssal par un Dofus des Glaces, Tacheté ou Ivoire si le 7e PM ne sert pas."
+    ],
+    "lien_stuff": [
+      "https://d-bk.net/fr/d/1Vv0B"
+    ],
+    "emplacements_nommes": 10,
+    "complet": true,
+    "manque": [
+      "Variantes de sorts non précisées",
+      "Stuff pensé pour le PvM : aucun combat PvP montré"
+    ],
+    "incertain": [
+      "« coliflexandre » = Koliphant de Lexandre (intelligence et critique, comme il le dit)",
+      "« currident » = Cœur Strident",
+      "Noms de sorts tirés des sous-titres, non vérifiés (dofusdude ne donne pas les sorts) ; variantes non précisées.",
+      "Lien de stuff noté mais non visité"
+    ],
+    "verif": "corrige"
+  },
+  {
+    "id": "eniripsa-aky-2",
+    "classe": "Eniripsa",
+    "mode": "Terre soin, dommages de poussée",
+    "createur": "Aky",
+    "invite": null,
+    "video": "fsF3F0s86uU",
+    "url": "https://www.youtube.com/watch?v=fsF3F0s86uU",
+    "date": "2026-09-08",
+    "version": "avant 3.8",
+    "niveau": "200",
+    "format": "PvM",
+    "resume": "Un stuff terre peu joué, avec beaucoup de poussée et 225 soins. Le créateur présente ce stuff pour le PvM, pas pour le Kolizéum.",
+    "objets": [
+      {
+        "emplacement": "coiffe",
+        "nom": "Bandana de Mama Ayuto",
+        "verifie": true,
+        "precision": "dommages aux sorts ou à distance en forgemagie"
+      },
+      {
+        "emplacement": "cape",
+        "nom": "Cape au Logis",
+        "verifie": true,
+        "precision": "rune de transcendance soin"
+      },
+      {
+        "emplacement": "amulette",
+        "nom": "Amulette du Pandamonium",
+        "verifie": true,
+        "precision": "dommages aux sorts ou à distance en forgemagie"
+      },
+      {
+        "emplacement": "anneau 1",
+        "nom": "Alliance du Pandamonium",
+        "verifie": true,
+        "precision": "exo PA ou PM"
+      },
+      {
+        "emplacement": "anneau 2",
+        "nom": "Anneau de Brouce",
+        "verifie": true,
+        "precision": "exo PA ou PM"
+      },
+      {
+        "emplacement": "ceinture",
+        "nom": "Ceinture de Brouce",
+        "verifie": true,
+        "precision": "rune de transcendance soin"
+      },
+      {
+        "emplacement": "bottes",
+        "nom": "Bottes de Brouce",
+        "verifie": true,
+        "precision": "rune de transcendance soin"
+      },
+      {
+        "emplacement": "arme",
+        "nom": "Baguette du Pandamonium",
+        "verifie": true,
+        "precision": "dommages aux sorts ou à distance en forgemagie"
+      },
+      {
+        "emplacement": "bouclier",
+        "nom": "Paravoile de Mama Ayuto",
+        "verifie": true,
+        "precision": "dommages aux sorts ou à distance en forgemagie"
+      },
+      {
+        "emplacement": "monture",
+        "nom": "Dragodinde Pourpre et Rousse",
+        "verifie": true,
+        "precision": "force, soins et vitalité"
+      }
+    ],
+    "panoplies": [
+      "Panoplie du Pandamonium (3 objets)",
+      "Panoplie de Brouce Boulgoure (3 objets)",
+      "Panoplie de Mama Ayuto (2 objets)"
+    ],
+    "dofus": [
+      "Prycipithon Mate (prysmaradite)",
+      "Dofus Pourpre",
+      "Dofus Turquoise",
+      "Dofus des Glaces",
+      "Dofus Abyssal"
+    ],
+    "trophees": [],
+    "sorts": [
+      {
+        "nom": "Pinceau Tribal",
+        "variante": null,
+        "usage": "propage ou déclenche l’état Peinture et augmente tes dommages de poussée"
+      },
+      {
+        "nom": "Juron",
+        "variante": null,
+        "usage": "dégâts et poussée"
+      },
+      {
+        "nom": "Mot Furieux",
+        "variante": null,
+        "usage": "dégâts et poussée"
+      },
+      {
+        "nom": "Mot Rituel",
+        "variante": null,
+        "usage": "soigne les alliés dans la zone et pose l’état Peinture"
+      },
+      {
+        "nom": "Mot de Reconstitution",
+        "variante": null,
+        "usage": "soin qui ne dépend pas de l’élément"
+      },
+      {
+        "nom": "Mot de Solidarité",
+        "variante": null,
+        "usage": "soin qui ne dépend pas de l’élément"
+      },
+      {
+        "nom": "Mot de Jouvance",
+        "variante": null,
+        "usage": "soin qui ne dépend pas de l’élément"
+      }
+    ],
+    "stats_visees": "12 PA, 6 PM (7 avec l’Abyssal), 4 PO, 1 600 de force, presque 165 dommages terre et neutre, 35 % de critique, 225 soins, 835 dommages de poussée annoncés, environ 4 500 PV et 2 800 d’initiative. Résistances : 29 % air, 29 % terre, 20 % feu, 18 % eau.",
+    "conseils_de_jeu": [
+      "Pose Peinture sur la cible : elle baisse sa résistance à la poussée.",
+      "Propage Peinture avec Pinceau Tribal, puis lance-le sur toi pour tout déclencher.",
+      "Mets Peinture sur tes alliés : elle les soigne à chaque début de tour.",
+      "Attention à la portée : ce mode t’expose plus que le feu.",
+      "Joue-le avec des classes qui poussent, comme le Pandawa, le Forgelance ou le Zobal.",
+      "S’il te manque de la portée, ajoute un exo PO ou remplace le Pourpre ou l’Abyssal par un Dofus Sylvestre."
+    ],
+    "lien_stuff": [
+      "https://d-bk.net/fr/d/1Vv2U"
+    ],
+    "emplacements_nommes": 10,
+    "complet": true,
+    "manque": [
+      "6e emplacement de Dofus : il laisse le choix entre Nébuleux, Dolmanax et Tacheté",
+      "Variantes de sorts non précisées",
+      "Stuff pensé pour le PvM : aucun combat PvP montré"
+    ],
+    "incertain": [
+      "« capologie » = Cape au Logis (force, PM et dommages terre cohérents)",
+      "« dragodane pour prérouse » = Dragodinde Pourpre et Rousse (force et soins cohérents)",
+      "« panoplie bro » = Panoplie de Brouce Boulgoure",
+      "« précipiton mat » = Prycipithon Mate",
+      "835 dommages de poussée : chiffre des sous-titres, à contrôler sur le lien",
+      "Noms de sorts tirés des sous-titres, non vérifiés (dofusdude ne donne pas les sorts) ; variantes non précisées.",
+      "Lien de stuff noté mais non visité"
+    ],
+    "verif": "corrige"
+  },
+  {
+    "id": "eniripsa-melcgame-1",
+    "classe": "Eniripsa",
+    "mode": "Feu soin, dégâts de zone",
+    "createur": "Melcgame",
+    "invite": null,
+    "video": "hIBSpZxzfrI",
+    "url": "https://www.youtube.com/watch?v=hIBSpZxzfrI",
+    "date": "2026-08-28",
+    "version": "avant 3.8",
+    "niveau": "200",
+    "format": "PvM",
+    "resume": "Un stuff feu autour de la Panoplie de Nidas, avec de gros dégâts de zone et de bons soins. Le créateur présente ce stuff pour le PvM, pas pour le Kolizéum.",
+    "objets": [
+      {
+        "emplacement": "coiffe",
+        "nom": "Couronne de Nidas",
+        "verifie": true
+      },
+      {
+        "emplacement": "cape",
+        "nom": "Cape de Diondin",
+        "verifie": true
+      },
+      {
+        "emplacement": "amulette",
+        "nom": "Amulette Volkorne",
+        "verifie": true
+      },
+      {
+        "emplacement": "anneau 1",
+        "nom": "Anneau de Nidas",
+        "verifie": true,
+        "precision": "exo PA"
+      },
+      {
+        "emplacement": "anneau 2",
+        "nom": "Anneau Tamie",
+        "verifie": true,
+        "precision": "exo PM"
+      },
+      {
+        "emplacement": "ceinture",
+        "nom": "Croture",
+        "verifie": true
+      },
+      {
+        "emplacement": "bottes",
+        "nom": "Tongues de Nidas",
+        "verifie": true
+      },
+      {
+        "emplacement": "arme",
+        "nom": "Maillet Pitaf",
+        "verifie": true
+      },
+      {
+        "emplacement": "bouclier",
+        "nom": "Bouclier de Solar",
+        "verifie": true
+      },
+      {
+        "emplacement": "familier",
+        "nom": "Bisouglours",
+        "verifie": true,
+        "precision": "version légendaire : 10 % de soins finaux tant que personne n’est mort"
+      }
+    ],
+    "panoplies": [
+      "Panoplie de Nidas (3 objets)"
+    ],
+    "dofus": [
+      "Dolmanax",
+      "Dofus des Glaces",
+      "Dofus Ocre",
+      "Dofus Pourpre"
+    ],
+    "trophees": [
+      "Érudit majeur",
+      "Astucieux majeur"
+    ],
+    "sorts": [
+      {
+        "nom": "Cœur Strident",
+        "variante": null,
+        "usage": "gros sort feu, 800 à 1 200 de dégâts sans boost ; soigne aussi un allié"
+      },
+      {
+        "nom": "Mot Turbulent",
+        "variante": null,
+        "usage": "dégâts et soins de zone, 800 à 900 sans boost"
+      },
+      {
+        "nom": "Mot Distrayant",
+        "variante": null,
+        "usage": "regroupe les cibles, tape et soigne, 700 à 800 sans boost"
+      },
+      {
+        "nom": "Mot Tapageur",
+        "variante": null,
+        "usage": "dégâts et soins, 600 à 700 sans boost"
+      },
+      {
+        "nom": "Vacarme",
+        "variante": null,
+        "usage": "sort feu, 600 à 700 sans boost"
+      }
+    ],
+    "stats_visees": "12 PA, 5 PM, 6 PO, 4 600 PV, 1 460 d’intelligence, 60 soins, 180 dommages feu. Résistances : 39 % terre, 34 % feu, 22 % eau, 27 % air.",
+    "conseils_de_jeu": [
+      "Pose une fiole, puis regroupe les cibles avec Mot Distrayant.",
+      "Enchaîne avec Mot Turbulent sur le groupe.",
+      "Finis avec le Maillet Pitaf : il tape en zone pour 3 PA.",
+      "Sur un allié, enchaîne Cœur Strident, Mot Tapageur et Mot Turbulent.",
+      "Ses résistances ne sont pas pensées pour le PvP, il le dit lui-même."
+    ],
+    "lien_stuff": [],
+    "emplacements_nommes": 10,
+    "complet": true,
+    "manque": [
+      "Aucun lien de stuff",
+      "Variantes de sorts non précisées",
+      "Stuff pensé pour le PvM : aucun combat PvP montré"
+    ],
+    "incertain": [
+      "« bouclier Solaire » = Bouclier de Solar (seul bouclier proche, stats cohérentes)",
+      "« cape de Diodin » = Cape de Diondin",
+      "« anneau Tami » = Anneau Tamie",
+      "Noms de sorts tirés des sous-titres, non vérifiés (dofusdude ne donne pas les sorts) ; variantes non précisées."
+    ],
+    "verif": "ok"
+  }
+]

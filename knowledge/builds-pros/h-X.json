@@ -1,0 +1,798 @@
+[
+  {
+    "id": "cra-goatesque-h1",
+    "classe": "Crâ",
+    "mode": "Feu et terre, critique et dommages critiques",
+    "createur": "GOATESQUE",
+    "invite": null,
+    "video": "Ph0fbPRNO3w",
+    "url": "https://www.youtube.com/watch?v=Ph0fbPRNO3w",
+    "date": "2026-12-25",
+    "version": "depuis 3.8",
+    "niveau": "200 (déduit des objets)",
+    "format": "Non précisé : démo sur Poutch, il parle surtout de PvE (Titans, Songes) ; aucun combat Kolizéum montré",
+    "resume": "Un Crâ qui aligne ses deux meilleurs éléments, feu et terre, avec beaucoup de critique. L'Anneau Bhli fait passer la Flèche du Jugement et la Flèche Fulminante à 3 PA.",
+    "objets": [
+      {
+        "emplacement": "coiffe",
+        "nom": "Chapeau de Gein",
+        "verifie": true
+      },
+      {
+        "emplacement": "cape",
+        "nom": "Manteau du Vénérable Endormi",
+        "verifie": true
+      },
+      {
+        "emplacement": "amulette",
+        "nom": "Amulette de Gein",
+        "verifie": true,
+        "precision": "panoplie de Gein complète"
+      },
+      {
+        "emplacement": "anneau 1",
+        "nom": "Anneau du Cycloïde",
+        "verifie": true,
+        "precision": "avec exo PA"
+      },
+      {
+        "emplacement": "anneau 2",
+        "nom": "Anneau Bhli",
+        "verifie": true,
+        "precision": "reconnu à ses effets : Jugement et Fulminante à -1 PA, +30 % critique sur l'Explosive"
+      },
+      {
+        "emplacement": "ceinture",
+        "nom": "Ceinture de Gein",
+        "verifie": true,
+        "precision": "panoplie de Gein complète"
+      },
+      {
+        "emplacement": "bottes",
+        "nom": "Bottes du Cycloïde",
+        "verifie": true,
+        "precision": "panoplie du Cycloïde"
+      },
+      {
+        "emplacement": "arme",
+        "nom": "Arc du Vénérable Endormi",
+        "verifie": true
+      },
+      {
+        "emplacement": "bouclier",
+        "nom": "Bouclier du Cycloïde",
+        "verifie": true,
+        "precision": "panoplie du Cycloïde"
+      }
+    ],
+    "panoplies": [
+      "Panoplie de Gein (3 pièces)",
+      "Panoplie du Cycloïde (3 pièces)",
+      "Panoplie du Vénérable Endormi (2 pièces)"
+    ],
+    "dofus": [
+      "Dofus Nébuleux",
+      "Dofus Ocre",
+      "Dofus Turquoise"
+    ],
+    "trophees": [
+      "Impétueux (à la place du Nébuleux si tu ne veux pas le jouer)"
+    ],
+    "sorts": [
+      {
+        "nom": "Flèche du Jugement",
+        "variante": null,
+        "usage": "3 PA avec l’Anneau Bhli, le plus gros coup (jusqu’à 2 900 sur Poutch)"
+      },
+      {
+        "nom": "Flèche Fulminante",
+        "variante": null,
+        "usage": "3 PA avec l’Anneau Bhli, forte quand il y a plusieurs cibles"
+      },
+      {
+        "nom": "Flèche Explosive",
+        "variante": null,
+        "usage": "dégâts de zone, 100 % critique"
+      },
+      {
+        "nom": "Flèche Tyrannique",
+        "variante": null,
+        "usage": "dégâts, plus forts avec la poussée"
+      },
+      {
+        "nom": "Œil pour Œil",
+        "variante": null,
+        "usage": "frappe fort, encore plus si tu as pris des dégâts"
+      },
+      {
+        "nom": "Balise Tactique",
+        "variante": null,
+        "usage": "gagner de la puissance avant de taper"
+      },
+      {
+        "nom": "Vendetta",
+        "variante": null,
+        "usage": "rendre la cible vulnérable pendant 2 tours, avant le gros tour"
+      }
+    ],
+    "stats_visees": "Environ 940 en force et en intelligence, 78 % critique (75 suffisent), 154 dommages critiques, 12 PA et 5 PM.",
+    "conseils_de_jeu": [
+      "Prépare le tour avec la Balise Tactique avant de taper.",
+      "Garde tes gros tours pour les tours impairs du Nébuleux.",
+      "Lance la Fulminante quand les cibles sont groupées.",
+      "Pose Vendetta avant ton gros tour, puis enchaîne les Flèches du Jugement à 3 PA.",
+      "Ne cherche pas le 6e PM en priorité : la portée suffit."
+    ],
+    "lien_stuff": [
+      "https://d-bk.net/fr/d/1cjhZ",
+      "https://d-bk.net/fr/dl/3QMl"
+    ],
+    "emplacements_nommes": 9,
+    "complet": true,
+    "manque": [
+      "Familier ou monture non nommé",
+      "Autres Dofus et trophées non nommés",
+      "Prysmaradite citée sans son nom exact"
+    ],
+    "incertain": [
+      "« chapeau de Gain » et « la game » = panoplie de Gein : les bonus dits (40 force, 7 % critique, 1 PA, 30 dommages critiques) sont ceux des 3 pièces",
+      "« full panoplie cycloïde » : le bonus dit (12 % critique) commence à 3 pièces ; l’amulette étant prise par Gein, ce sont l’anneau, les bottes et le bouclier",
+      "« l’anobli » = Anneau Bhli",
+      "Turquoise : jamais présenté dans la liste du stuff, mais il dit « booster le turquoise » pendant la démo"
+    ],
+    "verif": "corrige"
+  },
+  {
+    "id": "huppermage-maoy-h1",
+    "classe": "Huppermage",
+    "mode": "Air, mobilité et retrait de PA",
+    "createur": "Maoy_YT",
+    "invite": null,
+    "video": "m9NPpGg91Bs",
+    "url": "https://www.youtube.com/watch?v=m9NPpGg91Bs",
+    "date": "2026-12-23",
+    "version": "depuis 3.8",
+    "niveau": "200 (déduit des objets)",
+    "format": "Kolizéum 1v1",
+    "resume": "Un Huppermage air très mobile, qui tape à distance ou au contact. La Ponctualité d'Henual rend 1 PA quand tu te téléportes ou changes de place.",
+    "objets": [
+      {
+        "emplacement": "coiffe",
+        "nom": "Chapeau de Tournoyé",
+        "verifie": true,
+        "precision": "déduit : coiffe de la panoplie Submergée"
+      },
+      {
+        "emplacement": "cape",
+        "nom": "Noblesse de Jahash Jurgen",
+        "verifie": true,
+        "precision": "« on joue en Jash », résistance qui monte quand on est tapé"
+      },
+      {
+        "emplacement": "amulette",
+        "nom": "Amour d'Helséphine",
+        "verifie": true
+      },
+      {
+        "emplacement": "anneau 1",
+        "nom": "Gant de Psikopompe",
+        "verifie": true,
+        "precision": "avec over PM"
+      },
+      {
+        "emplacement": "anneau 2",
+        "nom": "Ponctualité d'Henual",
+        "verifie": true
+      },
+      {
+        "emplacement": "ceinture",
+        "nom": "Sangle Oriole",
+        "verifie": true,
+        "precision": "déduit : ceinture de la panoplie Submergée"
+      },
+      {
+        "emplacement": "bottes",
+        "nom": "Clairvoyance de Mériana",
+        "verifie": true
+      },
+      {
+        "emplacement": "arme",
+        "nom": "Aiguille de Psikopompe",
+        "verifie": true
+      },
+      {
+        "emplacement": "bouclier",
+        "nom": "Bouton de Psikopompe",
+        "verifie": true
+      },
+      {
+        "emplacement": "familier",
+        "nom": "Blérodoudou",
+        "verifie": true
+      }
+    ],
+    "panoplies": [
+      "Panoplie Submergée (2 pièces)",
+      "Panoplie de Psikopompe (3 pièces)"
+    ],
+    "dofus": [
+      "Dofus Argenté Scintillant",
+      "Dofus Pourpre",
+      "Dofus Ivoire",
+      "Dofus Ébène",
+      "Dofus Sylvestre"
+    ],
+    "trophees": [],
+    "prysmaradite": "Prygen (il conseille plutôt une Prytek)",
+    "sorts": [
+      {
+        "nom": "Supernova",
+        "variante": null,
+        "usage": "3 PA, à lancer presque à chaque tour : deux lignes de dégâts, réduit la durée des effets et affaiblit les dégâts adverses"
+      },
+      {
+        "nom": "Ouragan",
+        "variante": null,
+        "usage": "dégâts air à distance et retrait de PA"
+      },
+      {
+        "nom": "Comète",
+        "variante": null,
+        "usage": "se rapprocher en tapant"
+      },
+      {
+        "nom": "Lame Astrale",
+        "variante": null,
+        "usage": "téléportation qui tape fort"
+      },
+      {
+        "nom": "Traversée",
+        "variante": null,
+        "usage": "se déplacer en faisant des dégâts"
+      },
+      {
+        "nom": "Tribut",
+        "variante": null,
+        "usage": "récupérer 1 PA en voie air"
+      }
+    ],
+    "stats_visees": "Environ 800 agilité et 543 puissance, plus de 5 000 points de vie, 12 PA et 5 PM, 4 de portée avec le Sylvestre, 25 % critique, 98 dommages air, 14 % de dommages aux sorts.",
+    "conseils_de_jeu": [
+      "Déplace-toi par téléportation à chaque tour pour gagner le PA de l’anneau.",
+      "Lance Supernova dès que possible.",
+      "Garde l’eau comme élément le plus faible pour que Supernova réduise les dégâts adverses.",
+      "Éloigne-toi quand l’adversaire prépare son gros tour.",
+      "Finis au contact avec l’Aiguille de Psikopompe.",
+      "Contre un adversaire de mêlée, mets le Vulbis ou l’Abyssal à la place du Sylvestre."
+    ],
+    "lien_stuff": [],
+    "emplacements_nommes": 10,
+    "complet": true,
+    "manque": [
+      "Aucun lien de stuff en description"
+    ],
+    "incertain": [
+      "« éventail zéphine » = Amour d’Helséphine (cohérent avec les 4 % de dommages mêlée annoncés)",
+      "« la Jash » = Noblesse de Jahash Jurgen (il décrit son effet)",
+      "Coiffe et ceinture : il dit « panoplie submergée, coiffe et ceinture », les noms viennent de la panoplie"
+    ],
+    "verif": "corrige"
+  },
+  {
+    "id": "huppermage-infi-h1",
+    "classe": "Huppermage",
+    "mode": "Eau, critique avec le bonus Turquoise de Tiama",
+    "createur": "INFI",
+    "invite": null,
+    "video": "vhY6o33Y3hE",
+    "url": "https://www.youtube.com/watch?v=vhY6o33Y3hE",
+    "date": "2026-12-12",
+    "version": "depuis 3.8",
+    "niveau": "200 (déduit des objets)",
+    "format": "Kolizéum 1v1",
+    "resume": "Deux pièces de Tiama donnent l'effet du Dofus Turquoise et libèrent une place de Dofus. INFI le présente comme un test, pas comme le meilleur stuff du moment.",
+    "objets": [
+      {
+        "emplacement": "coiffe",
+        "nom": "Kidibonnet",
+        "verifie": true,
+        "precision": "avec 3 % résistance terre"
+      },
+      {
+        "emplacement": "cape",
+        "nom": "Noblesse de Jahash Jurgen",
+        "verifie": true,
+        "precision": "avec 2 % résistance feu ; déduit de « la Jash »"
+      },
+      {
+        "emplacement": "amulette",
+        "nom": "Collier Rhoarim",
+        "verifie": true,
+        "precision": "déduit : panoplie Rhoarim"
+      },
+      {
+        "emplacement": "anneau 1",
+        "nom": "Anneau de Culbutœuf",
+        "verifie": true,
+        "precision": "déduit : panoplie de Culbutœuf"
+      },
+      {
+        "emplacement": "anneau 2",
+        "nom": "Ponctualité d'Henual",
+        "verifie": true
+      },
+      {
+        "emplacement": "ceinture",
+        "nom": "Sari de Tiama",
+        "verifie": true
+      },
+      {
+        "emplacement": "bottes",
+        "nom": "Sandales de Tiama",
+        "verifie": true,
+        "precision": "avec exo"
+      },
+      {
+        "emplacement": "arme",
+        "nom": "Masse Osseuse",
+        "verifie": true,
+        "precision": "déduit : panoplie Rhoarim, arme eau"
+      },
+      {
+        "emplacement": "bouclier",
+        "nom": "Disque de Culbutœuf",
+        "verifie": true,
+        "precision": "déduit : panoplie de Culbutœuf"
+      },
+      {
+        "emplacement": "monture",
+        "nom": "Dragodinde Émeraude et Indigo",
+        "verifie": true
+      }
+    ],
+    "panoplies": [
+      "Vestiges de Tiama (2 pièces)",
+      "Panoplie de Culbutœuf (2 pièces)",
+      "Panoplie Rhoarim (2 pièces)"
+    ],
+    "dofus": [
+      "Dofus Pourpre",
+      "Dofus Ocre",
+      "Dofus Ébène",
+      "Dofus Sylvestre",
+      "Dofus Ivoire",
+      "Dofus Abyssal"
+    ],
+    "trophees": [],
+    "sorts": [
+      {
+        "nom": "Cataracte",
+        "variante": null,
+        "usage": "gros dégâts eau pour 3 PA (plus de 1 000 sur Poutch)"
+      },
+      {
+        "nom": "Stalagmite",
+        "variante": null,
+        "usage": "dégâts eau pour 3 PA"
+      },
+      {
+        "nom": "Glacier",
+        "variante": null,
+        "usage": "taper en zone et se soigner beaucoup"
+      },
+      {
+        "nom": "Drain Élémentaire",
+        "variante": null,
+        "usage": "se booster et se soigner"
+      },
+      {
+        "nom": "Contribution",
+        "variante": null,
+        "usage": "se protéger ou se booster selon les états posés"
+      },
+      {
+        "nom": "Cycle Élémentaire",
+        "variante": null,
+        "usage": "changer l’état pour préparer la Contribution"
+      }
+    ],
+    "stats_visees": "Environ 1 420 de stats (1 500 avec le Sylvestre), 73 % critique, 78 dommages eau, 42 dommages critiques, 4 833 points de vie, 3 859 initiative.",
+    "conseils_de_jeu": [
+      "Profite de l’initiative pour taper dès le premier tour.",
+      "Enchaîne les coups critiques pour faire monter le bonus Turquoise.",
+      "Soigne-toi avec Glacier quand plusieurs cibles sont alignées.",
+      "Garde une Contribution pour le gros tour adverse.",
+      "Contre les dommages de poussée, remplace un Dofus par le Forgelave."
+    ],
+    "lien_stuff": [
+      "https://duffus.fr/infi"
+    ],
+    "emplacements_nommes": 10,
+    "complet": true,
+    "manque": [
+      "Lien général seulement : il dit ne pas encore y référencer ses stuffs 3.8"
+    ],
+    "incertain": [
+      "« kili boné » = Kidibonnet",
+      "« une coiffe 2 % feu » : sans doute la cape, car la coiffe est déjà prise ; il parle de « la Jash » en combat",
+      "« roissingue » (amulette et arme) = Rhoarim, déduit des stats ; Masse Osseuse car c’est l’arme eau de la panoplie",
+      "« pano pano » (anneau et bouclier) = Culbutœuf, déduit de la forme et des bonus critique et eau"
+    ],
+    "verif": "corrige"
+  },
+  {
+    "id": "ecaflip-timtoobias-h1",
+    "classe": "Écaflip",
+    "mode": "Eau, dommages critiques",
+    "createur": "Timtoobias",
+    "invite": null,
+    "video": "D1t_u9dcY9k",
+    "url": "https://www.youtube.com/watch?v=D1t_u9dcY9k",
+    "date": "2026-12-23",
+    "version": "depuis 3.8",
+    "niveau": "200 (déduit des objets)",
+    "format": "Kolizéum 1v1",
+    "resume": "Un Écaflip eau tout en dommages critiques, avec de bonnes résistances. Deux pièces de Tiama remplacent le Dofus Turquoise.",
+    "objets": [
+      {
+        "emplacement": "coiffe",
+        "nom": "Visage de Mureine",
+        "verifie": true
+      },
+      {
+        "emplacement": "cape",
+        "nom": "Dorsale de Willorque",
+        "verifie": true,
+        "precision": "déduit : panoplie du Gouffre, 2 pièces"
+      },
+      {
+        "emplacement": "amulette",
+        "nom": "Amulette Cryochrone",
+        "verifie": true,
+        "precision": "déduit : panoplie Cryochrone, 2 pièces"
+      },
+      {
+        "emplacement": "anneau 1",
+        "nom": "Anneau Cryochrone",
+        "verifie": true,
+        "precision": "déduit : panoplie Cryochrone, 2 pièces"
+      },
+      {
+        "emplacement": "anneau 2",
+        "nom": "Anneau de Culbutœuf",
+        "verifie": true,
+        "precision": "déduit : panoplie de Culbutœuf complète"
+      },
+      {
+        "emplacement": "ceinture",
+        "nom": "Sari de Tiama",
+        "verifie": true,
+        "precision": "déduit : panoplie de Tiama, 2 pièces"
+      },
+      {
+        "emplacement": "bottes",
+        "nom": "Sandales de Tiama",
+        "verifie": true
+      },
+      {
+        "emplacement": "arme",
+        "nom": "Arc de Culbutœuf",
+        "verifie": true,
+        "precision": "déduit : panoplie de Culbutœuf complète"
+      },
+      {
+        "emplacement": "bouclier",
+        "nom": "Disque de Culbutœuf",
+        "verifie": true,
+        "precision": "déduit : panoplie de Culbutœuf complète"
+      },
+      {
+        "emplacement": "familier",
+        "nom": "Sakochère",
+        "verifie": true
+      }
+    ],
+    "panoplies": [
+      "Vestiges de Tiama (2 pièces)",
+      "Panoplie du Gouffre (2 pièces)",
+      "Panoplie Cryochrone (2 pièces)",
+      "Panoplie de Culbutœuf (3 pièces)"
+    ],
+    "dofus": [],
+    "trophees": [],
+    "prysmaradite": "Prytek (version non précisée)",
+    "sorts": [
+      {
+        "nom": "Rekop",
+        "variante": null,
+        "usage": "le gros coup, jusqu’à 2 600 sur Poutch"
+      },
+      {
+        "nom": "Yams",
+        "variante": null,
+        "usage": "gagner du critique"
+      },
+      {
+        "nom": "Craps",
+        "variante": null,
+        "usage": "se booster"
+      },
+      {
+        "nom": "Griffe Joueuse",
+        "variante": null,
+        "usage": "retirer des résistances critiques"
+      },
+      {
+        "nom": "Bonne Pioche",
+        "variante": null,
+        "usage": "consommer sa main et se booster"
+      },
+      {
+        "nom": "Infortune",
+        "variante": null,
+        "usage": "gêner un ennemi au contact (1 de portée)"
+      }
+    ],
+    "stats_visees": "1 085 chance et 162 puissance, 119 dommages critiques, 153 dommages eau, 12 PA et 6 PM.",
+    "conseils_de_jeu": [
+      "Lance Yams tôt pour approcher 100 % critique.",
+      "Utilise Griffe Joueuse avant tes gros coups.",
+      "Garde tes cartes pour un gros Rekop.",
+      "Pose le chaton au contact pour gêner l’adversaire.",
+      "Tu peux aussi frapper à l’arme, qui fait très mal."
+    ],
+    "lien_stuff": [],
+    "emplacements_nommes": 10,
+    "complet": false,
+    "manque": [
+      "Dofus et trophées : « ceux que vous voyez ici », jamais nommés",
+      "Aucun lien d-bk, dofusbook ou duffus (seulement son site guidactik)"
+    ],
+    "incertain": [
+      "« pano fulto complète » = Culbutœuf (18 % critique et 50 agilité dits, comme le bonus 3 pièces)",
+      "« sac à chair » = Sakochère",
+      "Seules Visage de Mureine et Sandales de Tiama sont nommées, et « le culbuto » pour l’arme ; les autres pièces sont déduites des panoplies et des places libres"
+    ],
+    "verif": "corrige"
+  },
+  {
+    "id": "bellaphone-maoy-h1",
+    "classe": "Bellaphone",
+    "mode": "Air, corps à corps et bouclier",
+    "createur": "Maoy_YT",
+    "invite": null,
+    "video": "OvrZUGw2XT8",
+    "url": "https://www.youtube.com/watch?v=OvrZUGw2XT8",
+    "date": "2026-12-25",
+    "version": "depuis 3.8",
+    "niveau": "200 (déduit des objets)",
+    "format": "Kolizéum 1v1",
+    "resume": "Une Bellaphone air qui saute sur l'adversaire avec Orion et se couvre de bouclier. Les dommages en mêlée et aux sorts s'ajoutent.",
+    "objets": [
+      {
+        "emplacement": "coiffe",
+        "nom": "Chapeau de Tournoyé",
+        "verifie": true
+      },
+      {
+        "emplacement": "cape",
+        "nom": "Bravoure de Rykke Errel",
+        "verifie": true
+      },
+      {
+        "emplacement": "amulette",
+        "nom": "Amour d'Helséphine",
+        "verifie": true
+      },
+      {
+        "emplacement": "anneau 1",
+        "nom": "Gant de Psikopompe",
+        "verifie": true,
+        "precision": "avec over PM"
+      },
+      {
+        "emplacement": "anneau 2",
+        "nom": "Ponctualité d'Henual",
+        "verifie": true
+      },
+      {
+        "emplacement": "ceinture",
+        "nom": "Sangle Oriole",
+        "verifie": true,
+        "precision": "deuxième pièce de la panoplie Submergée"
+      },
+      {
+        "emplacement": "bottes",
+        "nom": "Clairvoyance de Mériana",
+        "verifie": true
+      },
+      {
+        "emplacement": "arme",
+        "nom": "Aiguille de Psikopompe",
+        "verifie": true
+      },
+      {
+        "emplacement": "bouclier",
+        "nom": "Bouton de Psikopompe",
+        "verifie": true
+      },
+      {
+        "emplacement": "familier",
+        "nom": "Blérodoudou",
+        "verifie": true
+      }
+    ],
+    "panoplies": [
+      "Panoplie Submergée (2 pièces)",
+      "Panoplie de Psikopompe (3 pièces)"
+    ],
+    "dofus": [
+      "Dofus Abyssal",
+      "Dofus Argenté Scintillant",
+      "Dofus Ivoire",
+      "Dofus Émeraude",
+      "Dofus Ébène",
+      "Dofus Pourpre"
+    ],
+    "trophees": [],
+    "sorts": [
+      {
+        "nom": "Orion",
+        "variante": null,
+        "usage": "sauter sur l’adversaire à chaque tour ; revient à 3 PA grâce à l’anneau"
+      },
+      {
+        "nom": "Khamsin",
+        "variante": null,
+        "usage": "bons dégâts et 150 de bouclier"
+      },
+      {
+        "nom": "Zéphyr",
+        "variante": null,
+        "usage": "2 PA, un peu de dégâts et 150 de bouclier"
+      },
+      {
+        "nom": "Piliers de la Terre",
+        "variante": null,
+        "usage": "enfermer l’adversaire et préparer un gros tour"
+      },
+      {
+        "nom": "Cœur Cristallin",
+        "variante": null,
+        "usage": "gros dégâts et soin"
+      },
+      {
+        "nom": "Épée Opaline",
+        "variante": null,
+        "usage": "dégâts neutres selon ta vie, à lancer tôt"
+      }
+    ],
+    "stats_visees": "818 agilité et 528 puissance, 98 dommages air, 12 PA et 5 PM, 395 points en vitalité, environ 10 % de dommages aux sorts et 10 % en mêlée.",
+    "conseils_de_jeu": [
+      "Lance Orion à chaque tour : l’anneau te rend 1 PA.",
+      "Reste au contact, la cape et l’amulette renforcent la mêlée.",
+      "Lance Épée Opaline tôt, quand ta vie est haute.",
+      "Cumule Zéphyr, Khamsin et l’Émeraude pour le bouclier.",
+      "Avec le Nébuleux, pose les Piliers au tour 2 et frappe au tour 3."
+    ],
+    "lien_stuff": [],
+    "emplacements_nommes": 10,
+    "complet": true,
+    "manque": [
+      "Aucun lien de stuff en description",
+      "Prysmaradite non précisée"
+    ],
+    "incertain": [
+      "Il dit « panoplie noyée », mais le Chapeau de Tournoyé est de la Submergée ; la ceinture est déduite",
+      "« l’épine », « zepine » = Amour d’Helséphine (2 PA, moins de portée et d’invocation, comme il le dit)",
+      "« rquerelle » = Bravoure de Rykke Errel (effet décrit)",
+      "« livir » = Dofus Ivoire"
+    ],
+    "verif": "ok"
+  },
+  {
+    "id": "bellaphone-himala-h1",
+    "classe": "Bellaphone",
+    "mode": "Terre, retrait de PA",
+    "createur": "Himala",
+    "invite": null,
+    "video": "Ja3yC0bwVPg",
+    "url": "https://www.youtube.com/watch?v=Ja3yC0bwVPg",
+    "date": "2026-12-14",
+    "version": "depuis 3.8",
+    "niveau": "200 (déduit des objets)",
+    "format": "Kolizéum 1v1, conseillé aussi en 2v2 et 3v3",
+    "resume": "Une Bellaphone terre très solide qui vide les PA adverses au contact. Les runes draconiques passent la Menoture et le Frisson de Brumaire en force.",
+    "objets": [
+      {
+        "emplacement": "coiffe",
+        "nom": "Masque de Koutoulou",
+        "verifie": true,
+        "precision": "présentée au début ; il joue le Diadème de Ganymède dans au moins deux combats, pour les gros tours pairs"
+      },
+      {
+        "emplacement": "anneau 1",
+        "nom": "Ponctualité d'Henual",
+        "verifie": true
+      },
+      {
+        "emplacement": "ceinture",
+        "nom": "Menoture",
+        "verifie": true,
+        "precision": "passée en terre avec une rune draconique"
+      },
+      {
+        "emplacement": "bottes",
+        "nom": "Bottes de la Cour Sombre",
+        "verifie": true
+      },
+      {
+        "emplacement": "arme",
+        "nom": "Frisson de Brumaire",
+        "verifie": true,
+        "precision": "60 force à la place de la chance, avec une rune draconique"
+      }
+    ],
+    "panoplies": [],
+    "dofus": [
+      "Dokoko",
+      "Dofus Émeraude",
+      "Dofus Sylvestre",
+      "Dofus Argenté Scintillant"
+    ],
+    "trophees": [],
+    "sorts": [
+      {
+        "nom": "Réminiscence",
+        "variante": null,
+        "usage": "gagner 1 PA pour le tour suivant"
+      },
+      {
+        "nom": "Ovation",
+        "variante": null,
+        "usage": "se booster en PA ou en bouclier"
+      },
+      {
+        "nom": "Feu Noir",
+        "variante": null,
+        "usage": "poison de fin de tour qui rend de la vie"
+      },
+      {
+        "nom": "Piliers de la Terre",
+        "variante": null,
+        "usage": "enfermer l’adversaire, puis exploser au tour suivant"
+      },
+      {
+        "nom": "Djebel",
+        "variante": null,
+        "usage": "retirer des PA"
+      },
+      {
+        "nom": "Épée Opaline",
+        "variante": null,
+        "usage": "gros dégâts neutres quand ta vie est haute"
+      }
+    ],
+    "stats_visees": "Environ 1 350 de stats (900 force, 400 puissance), 136 retrait PA, près de 6 000 points de vie, 25 à 33 % de résistances.",
+    "conseils_de_jeu": [
+      "Reste au contact pour que le Frisson retire 1 PA en fin de tour.",
+      "Retire des PA à chaque tour plutôt que de chercher le gros coup.",
+      "Prépare le tour suivant avec Réminiscence et Ovation.",
+      "Pose Feu Noir en boucle pour te soigner.",
+      "Garde ta vie haute avant Épée Opaline."
+    ],
+    "lien_stuff": [],
+    "emplacements_nommes": 5,
+    "complet": false,
+    "manque": [
+      "Cape, amulette, second anneau, bouclier, familier ou monture : non nommés",
+      "Stuffs seulement sur son Discord"
+    ],
+    "incertain": [
+      "« masque Koutou », « Coulousou » = Masque de Koutoulou",
+      "« là on est en cours sombre » = Bottes de la Cour Sombre, dit en comparant avec les bottes de Mériana",
+      "Dofus reconnus pendant les combats (« on proque un doco, l’émeraude, le Sylvestre, le scintillant »), sans liste présentée"
+    ],
+    "verif": "corrige"
+  }
+]

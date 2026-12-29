@@ -1,0 +1,439 @@
+[
+  {
+    "id": "sadida-infi-terre-1v1",
+    "classe": "Sadida",
+    "mode": "Terre, très résistant",
+    "createur": "INFI",
+    "invite": null,
+    "video": "TBNfavRAMO8",
+    "url": "https://www.youtube.com/watch?v=TBNfavRAMO8",
+    "date": "2026-03-29",
+    "version": "avant 3.8",
+    "niveau": "200 (déduit des objets)",
+    "format": "Kolizéum 1v1",
+    "resume": "Un Sadida Terre très solide qui pose cinq arbres puis frappe avec Force de la Nature. L'auteur le trouve agréable en 1v1, mais pas optimal, et trop lent pour le 3v3.",
+    "objets": [
+      {
+        "emplacement": "coiffe",
+        "nom": "Casque en Grithril",
+        "verifie": true
+      },
+      {
+        "emplacement": "cape",
+        "nom": "Pestilence de Corruption",
+        "verifie": true
+      },
+      {
+        "emplacement": "amulette",
+        "nom": "Collier de Tourthon",
+        "verifie": true
+      },
+      {
+        "emplacement": "anneau 1",
+        "nom": "Anneau en Grithril",
+        "verifie": true
+      },
+      {
+        "emplacement": "anneau 2",
+        "nom": "Anneau Crustique",
+        "verifie": true
+      },
+      {
+        "emplacement": "ceinture",
+        "nom": "Ceinture en Grithril",
+        "verifie": true
+      },
+      {
+        "emplacement": "bottes",
+        "nom": "Sabots Volcaniques",
+        "verifie": true
+      },
+      {
+        "emplacement": "arme",
+        "nom": "Dagues Érhy",
+        "verifie": true
+      },
+      {
+        "emplacement": "bouclier",
+        "nom": "Bouclier de Solar",
+        "verifie": true
+      },
+      {
+        "emplacement": "monture",
+        "nom": "Dragodinde en armure",
+        "verifie": true,
+        "precision": "contre un Forgelance Feu, il passe sur un Volkorne Rubis pour la résistance Feu"
+      }
+    ],
+    "panoplies": [
+      "Grithriloplie (3 pièces)",
+      "Panoplie Volcanique (2 pièces)",
+      "Panoplie des Tréfonds (2 pièces)"
+    ],
+    "dofus": [
+      "Pryssion Iridescente",
+      "Dofus Ivoire",
+      "Dofus Ocre",
+      "Dofus Sylvestre",
+      "Dofus Pourpre",
+      "Dofus Abyssal"
+    ],
+    "trophees": [],
+    "sorts": [
+      {
+        "nom": "Arbre",
+        "variante": null,
+        "usage": "deux par tour pour arriver vite à cinq arbres"
+      },
+      {
+        "nom": "Force de la Nature",
+        "variante": null,
+        "usage": "le gros sort de dégâts, à lancer quand les arbres sont en place"
+      },
+      {
+        "nom": "Ronce Agressive",
+        "variante": null,
+        "usage": "dégâts et retrait de PM en attendant les arbres"
+      },
+      {
+        "nom": "Ronce Insolente",
+        "variante": null,
+        "usage": "retire les bonus adverses"
+      },
+      {
+        "nom": "Herbe Folle",
+        "variante": null,
+        "usage": "retrait de PM contre une cible avec peu d'esquive PM"
+      },
+      {
+        "nom": "Mangrove",
+        "variante": null,
+        "usage": "retrait de PM, même hors de son élément"
+      }
+    ],
+    "stats_visees": [
+      "1169 Force",
+      "219 Puissance",
+      "94 résistances critiques",
+      "130 résistances poussée",
+      "5 invocations"
+    ],
+    "conseils_de_jeu": [
+      "Pose deux arbres par tour jusqu'à en avoir cinq.",
+      "Garde 5 PA pour Force de la Nature, le reste sert à l'utilitaire.",
+      "Utilise la Gonflable pour te replacer et la Surpuissante pour gagner des PM.",
+      "Bloque le passage avec les arbres et les poupées.",
+      "Remplace un Dofus, par exemple l'Abyssal, par le Forgelave si l'adversaire joue les dommages de poussée.",
+      "Évite ce stuff en 3v3 : il manque d'initiative."
+    ],
+    "lien_stuff": [
+      "https://duffus.fr/infi"
+    ],
+    "emplacements_nommes": 10,
+    "complet": true,
+    "manque": [],
+    "incertain": [
+      "Pièces déduites : l'auteur cite les panoplies et les emplacements, un seul objet correspond à chaque fois. « Grésil » lu Grithril (la Panoplie Grésil n'a ni coiffe ni ceinture).",
+      "Le lien duffus.fr mène à tous ses stuffs, pas à celui-ci précisément.",
+      "Noms des sorts repris de la vidéo, non vérifiés (dofusdude ne donne pas les sorts)."
+    ],
+    "verif": "corrige"
+  },
+  {
+    "id": "sadida-sapeuh-eau-air-1v1",
+    "classe": "Sadida",
+    "mode": "Eau / Air, dommages fixes et poisons",
+    "createur": "SAPEUH",
+    "invite": null,
+    "video": "bBDZNGCHpSs",
+    "url": "https://www.youtube.com/watch?v=bBDZNGCHpSs",
+    "date": "2026-08-01",
+    "version": "avant 3.8",
+    "niveau": "200 (déduit des objets)",
+    "format": "PvP 1v1",
+    "resume": "Un mode d'endurance : le Sadida se soigne sans cesse, pose ses poisons et ses invocations, et monte ses dommages avec le Domakuro. Selon l'auteur, il est joué par les meilleurs Sadida du classement 1v1.",
+    "objets": [
+      {
+        "emplacement": "coiffe",
+        "nom": "Casque d'Ilyzaelle",
+        "verifie": true
+      },
+      {
+        "emplacement": "cape",
+        "nom": "Pestilence de Corruption",
+        "verifie": true
+      },
+      {
+        "emplacement": "amulette",
+        "nom": "Amulette d'Ilyzaelle",
+        "verifie": true
+      },
+      {
+        "emplacement": "anneau 1",
+        "nom": "Alliance Gloursonne",
+        "verifie": true
+      },
+      {
+        "emplacement": "anneau 2",
+        "nom": "Ceste de Ravageur",
+        "verifie": true,
+        "precision": "déduit de « l'alliance Ravageur »"
+      },
+      {
+        "emplacement": "ceinture",
+        "nom": "Ceinture du Nocturlabe",
+        "verifie": true,
+        "precision": "déduit de la panoplie citée"
+      },
+      {
+        "emplacement": "bottes",
+        "nom": "Bottes du Nocturlabe",
+        "verifie": true,
+        "precision": "déduit de la panoplie citée"
+      },
+      {
+        "emplacement": "arme",
+        "nom": "Znzzktoglazvzbz",
+        "verifie": true
+      },
+      {
+        "emplacement": "bouclier",
+        "nom": "Bouclier d'Ilyzaelle",
+        "verifie": true
+      },
+      {
+        "emplacement": "monture",
+        "nom": "Kougnard",
+        "verifie": true,
+        "precision": "pour l'initiative ; il cite aussi un autre familier possible, sans doute le Fëanor"
+      }
+    ],
+    "panoplies": [
+      "Panoplie d'Ilyzaelle (3 pièces)",
+      "Panoplie du Nocturlabe (2 pièces)"
+    ],
+    "dofus": [
+      "Dofus Ocre",
+      "Dofus Ivoire",
+      "Dofoozbz",
+      "Domakuro",
+      "Dofus Ébène",
+      "Dofus Sylvestre"
+    ],
+    "trophees": [],
+    "sorts": [
+      {
+        "nom": "Vent Empoisonné",
+        "variante": null,
+        "usage": "poison à poser pendant que le Domakuro monte"
+      },
+      {
+        "nom": "Miasme",
+        "variante": null,
+        "usage": "second poison, sans frapper directement"
+      },
+      {
+        "nom": "Mangrove",
+        "variante": null,
+        "usage": "soigne, tape et fait grandir l'arbre"
+      },
+      {
+        "nom": "Malédiction Vaudou",
+        "variante": null,
+        "usage": "dégâts en plus quand une invocation meurt"
+      },
+      {
+        "nom": "Arbre de Vie",
+        "variante": null,
+        "usage": "soin, et cible pour le coup de bâton"
+      },
+      {
+        "nom": "Ronce Insolente",
+        "variante": null,
+        "usage": "retire les bonus adverses"
+      },
+      {
+        "nom": "Fléau",
+        "variante": null,
+        "usage": "dégâts pour finir"
+      }
+    ],
+    "stats_visees": [
+      "environ 880 Agilité",
+      "environ 880 Chance",
+      "presque 50 % de résistance partout",
+      "6 invocations",
+      "177 à 193 dommages une fois le Domakuro monté"
+    ],
+    "conseils_de_jeu": [
+      "Les premiers tours, évite de taper : pose poisons et invocations pour charger le Domakuro. Tu peux taper plus tôt si l'occasion est bonne.",
+      "Mets un arbre à côté de l'ennemi puis un coup de bâton pour te soigner fort.",
+      "Repasse au-dessus de 90 % de vie à 2 cases ou moins de l'ennemi pour déclencher le poison de la cape.",
+      "Place Malédiction Vaudou avant que l'ennemi nettoie tes invocations.",
+      "Méfie-toi des classes à forte érosion, comme l'Ouginak, et de l'état insoignable.",
+      "Le Sylvestre est le Dofus le moins important : le Forgelave peut le remplacer."
+    ],
+    "lien_stuff": [],
+    "emplacements_nommes": 10,
+    "complet": true,
+    "manque": [],
+    "incertain": [
+      "Noms très déformés dans les sous-titres : « Élyséenne » lu Ilyzaelle (bonus 15 dommages Eau et Air identiques), « bâton au nom imprononçable » lu Znzzktoglazvzbz.",
+      "« Alliance Ravageur » lu Ceste de Ravageur, seul anneau de cette panoplie.",
+      "Ceinture et bottes du Nocturlabe déduites : l'amulette est déjà prise par Ilyzaelle.",
+      "Pas de lien de stuff dans la description.",
+      "« Dofus Émeraude en l'a dit » lu Dofoozbz : deux invocations et explosion quand une invocation est tuée, comme il le décrit.",
+      "Le seuil de 90 % et les 2 cases viennent de la fiche de la cape sur dofusdude.",
+      "Noms des sorts repris de la vidéo, non vérifiés (dofusdude ne donne pas les sorts)."
+    ],
+    "verif": "corrige"
+  },
+  {
+    "id": "sadida-tenmalexis-retrait-pm-1",
+    "classe": "Sadida",
+    "mode": "Feu / Air, retrait PM",
+    "createur": "Tenmalexis",
+    "invite": null,
+    "video": "qsb_bBxdT88",
+    "url": "https://www.youtube.com/watch?v=qsb_bBxdT88",
+    "date": "2026-09-09",
+    "version": "avant 3.8",
+    "niveau": "200",
+    "format": "PvM (pas un stuff de Kolizéum)",
+    "resume": "Le stuff retrait PM que l'auteur recommande le plus pour les performances : il infecte tout le monde puis retire les PM du groupe entier. Il est présenté pour le PvM, coûte cher et se revend mal.",
+    "objets": [
+      {
+        "emplacement": "coiffe",
+        "nom": "Maskrobe",
+        "verifie": true,
+        "precision": "déduit de la panoplie citée"
+      },
+      {
+        "emplacement": "cape",
+        "nom": "Voilamibe",
+        "verifie": true,
+        "precision": "déduit de la panoplie citée"
+      },
+      {
+        "emplacement": "amulette",
+        "nom": "Collier Lunaire",
+        "verifie": true,
+        "precision": "déduit de la panoplie citée"
+      },
+      {
+        "emplacement": "anneau 1",
+        "nom": "Anneau Lunaire",
+        "verifie": true,
+        "precision": "déduit de la panoplie citée"
+      },
+      {
+        "emplacement": "ceinture",
+        "nom": "Ceinture des Chocomanciens",
+        "verifie": true,
+        "precision": "déduit de la panoplie citée"
+      },
+      {
+        "emplacement": "bottes",
+        "nom": "Bottes Lunaires",
+        "verifie": true,
+        "precision": "déduit de la panoplie citée"
+      },
+      {
+        "emplacement": "bouclier",
+        "nom": "Bouclier des Chocomanciens",
+        "verifie": true,
+        "precision": "déduit de la panoplie citée"
+      },
+      {
+        "emplacement": "familier",
+        "nom": "Gwo Tofu Ventripotent",
+        "verifie": true,
+        "precision": "remplaçable par un autre familier hors phase de drop"
+      }
+    ],
+    "panoplies": [
+      "Panoplie des Krobes (2 pièces)",
+      "Maléfices d'Ephedrya (2 pièces)",
+      "Panoplie des Chocomanciens (2 pièces)",
+      "Panoplie Lunaire (3 pièces)"
+    ],
+    "dofus": [
+      "Prycipithon Mate",
+      "Dofus des Glaces",
+      "Dofus Ocre",
+      "Dofus Pourpre",
+      "Dofus Sylvestre"
+    ],
+    "trophees": [
+      "Arcaniste"
+    ],
+    "sorts": [
+      {
+        "nom": "Miasme",
+        "variante": null,
+        "usage": "infecte autour d'un arbre ou d'une poupée, poison sur deux tours"
+      },
+      {
+        "nom": "Mandragore",
+        "variante": null,
+        "usage": "prolonge l'infection à chaque poison ou coup de poupée"
+      },
+      {
+        "nom": "Contagion",
+        "variante": null,
+        "usage": "retrait de PM sur tous les infectés"
+      },
+      {
+        "nom": "Buisson Ardent",
+        "variante": null,
+        "usage": "dégâts Feu et retrait de PM"
+      },
+      {
+        "nom": "Chardon Ardent",
+        "variante": null,
+        "usage": "poison selon les PM utilisés ; prolonge l'infection si Mandragore est active"
+      },
+      {
+        "nom": "Herbe Folle",
+        "variante": null,
+        "usage": "gros retrait de PM en zone"
+      },
+      {
+        "nom": "Fléau",
+        "variante": null,
+        "usage": "vol de vie pour se soigner"
+      }
+    ],
+    "stats_visees": [
+      "plus de 4700 Vitalité",
+      "12 PA, 6 PM, 6 PO",
+      "plus de 1300 Intelligence et Agilité",
+      "plus de 1000 Chance",
+      "187 retrait PM"
+    ],
+    "conseils_de_jeu": [
+      "Tour 1 : infecte tout le monde avec une poupée et Miasme, puis lance Mandragore.",
+      "Tour 2 : enchaîne le retrait de PM pendant que l'infection tient.",
+      "Tour 3 : relance Mandragore avec Chardon Ardent pour prolonger l'infection.",
+      "Ne mets pas les cibles à 0 PM si tu comptes sur Chardon Ardent.",
+      "Après trois sorts qui touchent tous les infectés dans le même tour, le quatrième ne touche que la cible.",
+      "Sans le Sylvestre, le stuff coûte environ 100 millions de kamas de moins."
+    ],
+    "lien_stuff": [
+      "https://d-bk.net/fr/d/1ZLnE"
+    ],
+    "emplacements_nommes": 8,
+    "complet": true,
+    "manque": [
+      "Deuxième anneau : une pièce de la panoplie d'Ephedrya, nom exact non dit (voir le lien).",
+      "Arme : hache ou lance d'Ephedrya, nom exact non dit (voir le lien)."
+    ],
+    "incertain": [
+      "Pièces déduites des panoplies citées et des emplacements libres ; le lien n'a pas été ouvert.",
+      "« Double croiffe et la câble » lu coiffe et cape des Krobes (il dit « de la Crobe » plus loin) ; « tofu tripod » lu Gwo Tofu Ventripotent.",
+      "La description recommande ce stuff pour les performances, mais dans la vidéo l'auteur dit préférer et jouer le troisième, moins cher.",
+      "Noms des sorts repris de la vidéo, non vérifiés (dofusdude ne donne pas les sorts)."
+    ],
+    "verif": "corrige"
+  }
+]

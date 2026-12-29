@@ -1,0 +1,415 @@
+[
+  {
+    "id": "eliotrope-infi-eau-gouffre",
+    "classe": "Éliotrope",
+    "mode": "Eau, dommages critiques",
+    "createur": "INFI",
+    "invite": null,
+    "video": "jeXoovur9tI",
+    "url": "https://www.youtube.com/watch?v=jeXoovur9tI",
+    "date": "2026-09-06",
+    "version": "avant 3.8",
+    "niveau": "200 (déduit des objets cités)",
+    "format": "Kolizéum 1v1",
+    "resume": "Un Éliotrope eau à distance qui mise sur les coups critiques, avec beaucoup de vitalité grâce à la Panoplie du Gouffre. Il se booste, écarte ses portails, puis frappe à travers avec Affliction et Aplomb.",
+    "objets": [
+      {
+        "emplacement": "coiffe",
+        "nom": "Visage de Mureine",
+        "verifie": true
+      },
+      {
+        "emplacement": "cape",
+        "nom": "Dorsale de Willorque",
+        "verifie": true
+      },
+      {
+        "emplacement": "amulette",
+        "nom": "Torque de Ravageur",
+        "verifie": true
+      },
+      {
+        "emplacement": "anneau 1",
+        "nom": "Ceste de Ravageur",
+        "verifie": true
+      },
+      {
+        "emplacement": "anneau 2",
+        "nom": "Anneau de Culbutœuf",
+        "verifie": true
+      },
+      {
+        "emplacement": "ceinture",
+        "nom": "Ceinture de l'Esprit Malsain",
+        "verifie": true
+      },
+      {
+        "emplacement": "bottes",
+        "nom": "Bottes de l'Esprit Malsain",
+        "verifie": true
+      },
+      {
+        "emplacement": "arme",
+        "nom": "Lancepince d'Exécrabe",
+        "precision": "à remplacer par le Hachoir de Ravageur ou l'Arc de Culbutœuf pour plus de résistance air",
+        "verifie": true
+      },
+      {
+        "emplacement": "bouclier",
+        "nom": "Disque de Culbutœuf",
+        "verifie": true
+      }
+    ],
+    "panoplies": [
+      "Panoplie du Gouffre (3 objets)",
+      "Panoplie des Ravageurs (2 objets)",
+      "Panoplie de Culbutœuf (2 objets)",
+      "Panoplie de l'Esprit Malsain (2 objets)"
+    ],
+    "dofus": [
+      "Dofus Nébuleux",
+      "Dofus Ocre",
+      "Dofus Vulbis",
+      "Dofus Turquoise",
+      "Dofus Sylvestre"
+    ],
+    "trophees": [],
+    "sorts": [
+      {
+        "nom": "Affliction",
+        "variante": null,
+        "usage": "gros coup à travers les portails ; pose un poison et vole de la vie ; peut aussi se lancer sur soi pour se soigner"
+      },
+      {
+        "nom": "Aplomb",
+        "variante": null,
+        "usage": "très gros coup à travers les portails, annoncé à 1900 sur le Poutch une fois boosté"
+      },
+      {
+        "nom": "Cabale",
+        "variante": null,
+        "usage": "boost de début de combat, donne aussi un PM"
+      },
+      {
+        "nom": "Coalition",
+        "variante": null,
+        "usage": "boost de début de combat"
+      },
+      {
+        "nom": "Conjuration",
+        "variante": null,
+        "usage": "retire les effets subis, comme le poison du Sram"
+      },
+      {
+        "nom": "Résonance",
+        "variante": null,
+        "usage": "défense : quand l'adversaire te frappe, tu es renvoyé vers un autre portail"
+      }
+    ],
+    "stats_visees": "Résistances annoncées en fin de vidéo : environ 43 % terre et au moins 40 % dans deux autres éléments, 30 % air avec le Hachoir de Ravageur ; environ 35 % air avec l'Arc de Culbutœuf, mais 34 % eau et 33 % feu.",
+    "conseils_de_jeu": [
+      "Commence par te booster et par poser tes portails, loin de l'adversaire.",
+      "Écarte tes portails : la distance entre eux augmente fortement tes dégâts.",
+      "Ferme les portails qui pourraient servir à l'adversaire avant de finir ton tour.",
+      "Quand tu es bas en vie, lance Affliction sur toi pour remonter.",
+      "Contre un Sram air, prends le Hachoir de Ravageur pour monter à 30 % de résistance air."
+    ],
+    "lien_stuff": [
+      "https://duffus.fr/infi"
+    ],
+    "emplacements_nommes": 9,
+    "complet": true,
+    "manque": [
+      "familier ou monture : non cité pour le stuff de base (il parle du Chaperlipopette contre un Écaflip, pour l'initiative)"
+    ],
+    "incertain": [
+      "Un 6e Dofus est cité, mais le sous-titre (« Iop ») est illisible. C'est peut-être le Dofus Ivoire, cité avec les mêmes Dofus dans son autre vidéo : non confirmé, donc non listé.",
+      "Le Dofus Nébuleux n'est pas obligatoire selon lui ; il pense aussi à le retirer selon l'adversaire.",
+      "Le lien duffus.fr mène à tous ses stuffs, pas à celui-ci précisément.",
+      "Noms des sorts repris de la vidéo, non vérifiables sur dofusdude.",
+      "Il cite aussi une pièce Cryochrone pour plus de résistance eau, sans dire laquelle et sans l'utiliser dans la vidéo."
+    ],
+    "verif": "corrige"
+  },
+  {
+    "id": "eliotrope-infi-eau-malsain",
+    "classe": "Éliotrope",
+    "mode": "Eau, coups critiques et initiative",
+    "createur": "INFI",
+    "invite": null,
+    "video": "32RnvOIR1aU",
+    "url": "https://www.youtube.com/watch?v=32RnvOIR1aU",
+    "date": "2026-05-09",
+    "version": "avant 3.8",
+    "niveau": "200 (déduit des objets cités)",
+    "format": "Kolizéum 1v1",
+    "resume": "Un Éliotrope eau qui cherche un maximum de coups critiques et d'initiative, avec de bons soins. Il garde le même stuff et les mêmes Dofus pendant presque toute la vidéo.",
+    "objets": [
+      {
+        "emplacement": "coiffe",
+        "nom": "Masque de l'Esprit Malsain",
+        "verifie": true
+      },
+      {
+        "emplacement": "cape",
+        "nom": "Noblesse de Jahash Jurgen",
+        "precision": "pour cumuler des résistances",
+        "verifie": true
+      },
+      {
+        "emplacement": "amulette",
+        "nom": "Amulette Volkorne",
+        "verifie": true
+      },
+      {
+        "emplacement": "anneau 1",
+        "nom": "Anneau Volkorne",
+        "verifie": true
+      },
+      {
+        "emplacement": "anneau 2",
+        "nom": "Anneau de Culbutœuf",
+        "verifie": true
+      },
+      {
+        "emplacement": "ceinture",
+        "nom": "Ceinture de l'Esprit Malsain",
+        "verifie": true
+      },
+      {
+        "emplacement": "bottes",
+        "nom": "Bottes de l'Esprit Malsain",
+        "verifie": true
+      },
+      {
+        "emplacement": "arme",
+        "nom": "Arc de Culbutœuf",
+        "verifie": true
+      },
+      {
+        "emplacement": "bouclier",
+        "nom": "Disque de Culbutœuf",
+        "verifie": true
+      },
+      {
+        "emplacement": "familier",
+        "nom": "Pioute",
+        "precision": "couleur non précisée dans la vidéo",
+        "verifie": true
+      }
+    ],
+    "panoplies": [
+      "Panoplie de l'Esprit Malsain (3 objets)",
+      "Panoplie Volkorne (2 objets)",
+      "Panoplie de Culbutœuf (3 objets)"
+    ],
+    "dofus": [
+      "Dofus Ivoire",
+      "Dofus Nébuleux",
+      "Dofus Turquoise",
+      "Dofus Vulbis",
+      "Dofus Ocre",
+      "Dofus Sylvestre"
+    ],
+    "trophees": [],
+    "sorts": [
+      {
+        "nom": "Affliction",
+        "variante": null,
+        "usage": "gros coup à travers les portails, laisse un poison et sert aussi à se soigner"
+      },
+      {
+        "nom": "Aplomb",
+        "variante": null,
+        "usage": "très gros coup à travers les portails"
+      },
+      {
+        "nom": "Flamiche",
+        "variante": null,
+        "usage": "complète le tour quand il reste des PA"
+      },
+      {
+        "nom": "Orgueil",
+        "variante": null,
+        "usage": "boost avant le gros tour"
+      },
+      {
+        "nom": "Coalition",
+        "variante": null,
+        "usage": "boost et mobilité ; remplacé par Entraide contre Sacrieur et Zobal"
+      },
+      {
+        "nom": "Entraide",
+        "variante": null,
+        "usage": "version plus soin, contre Sacrieur et Zobal"
+      },
+      {
+        "nom": "Exil",
+        "variante": null,
+        "usage": "éloigne l'adversaire avec les portails"
+      }
+    ],
+    "stats_visees": "1203 chance, 146 puissance, 111 dommages eau, 97 dommages critiques (chiffres lus en vidéo).",
+    "conseils_de_jeu": [
+      "Place-toi loin au départ pour te booster tranquillement.",
+      "Prépare tes portails pendant les premiers tours, puis vise le gros tour 3 avec le Dofus Nébuleux.",
+      "Écarte bien tes portails : une bonne redirection peut presque finir le combat.",
+      "Contre un Roublard, détruis les bombes dangereuses avant de chercher les dégâts.",
+      "Contre Sacrieur et Zobal, prends Entraide pour mieux te soigner."
+    ],
+    "lien_stuff": [
+      "https://duffus.fr/infi"
+    ],
+    "emplacements_nommes": 10,
+    "complet": true,
+    "manque": [
+      "couleur du Pioute"
+    ],
+    "incertain": [
+      "Le lien duffus.fr mène à tous ses stuffs, pas à celui-ci précisément.",
+      "Noms des sorts repris de la vidéo, non vérifiables sur dofusdude."
+    ],
+    "verif": "ok"
+  },
+  {
+    "id": "eliotrope-timtoobias-feu",
+    "classe": "Éliotrope",
+    "mode": "Feu, plus de 1700 en intelligence et puissance",
+    "createur": "Timtoobias",
+    "invite": null,
+    "video": "gTtdcN3M0SE",
+    "url": "https://www.youtube.com/watch?v=gTtdcN3M0SE",
+    "date": "2026-11-12",
+    "version": "avant 3.8",
+    "niveau": "200 (déduit des objets cités)",
+    "format": "Kolizéum 1v1",
+    "resume": "Un Éliotrope feu qui empile les bonus de quatre panoplies pour dépasser 1700 en ajoutant intelligence et puissance. Il frappe de loin à travers ses portails, surtout avec Extinction.",
+    "objets": [
+      {
+        "emplacement": "coiffe",
+        "nom": "Heaume Oplate",
+        "precision": "donne un PA",
+        "verifie": true
+      },
+      {
+        "emplacement": "cape",
+        "nom": "Manteau du Vénérable Endormi",
+        "precision": "déduit",
+        "verifie": true
+      },
+      {
+        "emplacement": "amulette",
+        "nom": "Amulette Séculaire",
+        "precision": "déduit",
+        "verifie": true
+      },
+      {
+        "emplacement": "anneau 1",
+        "nom": "Ceste de Guerre",
+        "precision": "déduit",
+        "verifie": true
+      },
+      {
+        "emplacement": "anneau 2",
+        "nom": "Malédiction du Vénérable Endormi",
+        "precision": "déduit",
+        "verifie": true
+      },
+      {
+        "emplacement": "ceinture",
+        "nom": "Ceinture Séculaire",
+        "precision": "déduit",
+        "verifie": true
+      },
+      {
+        "emplacement": "bottes",
+        "nom": "Solerets de Guerre",
+        "precision": "déduit",
+        "verifie": true
+      },
+      {
+        "emplacement": "arme",
+        "nom": "Massier",
+        "precision": "peut servir à se soigner au contact",
+        "verifie": true
+      },
+      {
+        "emplacement": "bouclier",
+        "nom": "Forteresse de Guerre",
+        "precision": "déduit",
+        "verifie": true
+      },
+      {
+        "emplacement": "familier",
+        "nom": "Bisouglours",
+        "verifie": true
+      }
+    ],
+    "panoplies": [
+      "Panoplie de la Fournaise (2 objets)",
+      "Panoplie Séculaire (2 objets)",
+      "Panoplie de Guerre (3 objets)",
+      "Panoplie du Vénérable Endormi (2 objets)"
+    ],
+    "dofus": [],
+    "trophees": [],
+    "sorts": [
+      {
+        "nom": "Extinction",
+        "variante": null,
+        "usage": "sort principal : frappe tout de suite, puis une seconde fois au tour adverse"
+      },
+      {
+        "nom": "Cataclysme",
+        "variante": null,
+        "usage": "très gros coup pour finir"
+      },
+      {
+        "nom": "Orgueil",
+        "variante": null,
+        "usage": "boost de dégâts"
+      },
+      {
+        "nom": "Cabale",
+        "variante": null,
+        "usage": "boost de début de combat"
+      },
+      {
+        "nom": "Coalition",
+        "variante": null,
+        "usage": "boost de début de combat"
+      },
+      {
+        "nom": "Résonance",
+        "variante": null,
+        "usage": "protège contre un adversaire qui vient au contact, comme le Iop"
+      },
+      {
+        "nom": "Conjuration",
+        "variante": null,
+        "usage": "retire les effets de l'adversaire, utile contre le Féca"
+      }
+    ],
+    "stats_visees": "12 PA, 5 PM, 1621 intelligence, 80 puissance, 155 dommages feu, 49 % de coups critiques.",
+    "conseils_de_jeu": [
+      "Garde tes distances et frappe à travers les portails.",
+      "Écarte tes portails autant que possible avant de lancer Extinction.",
+      "Ferme le portail proche de toi en fin de tour.",
+      "Contre un Iop poussée, lance Résonance avant qu'il arrive au contact.",
+      "Contre un Féca, retire ses protections avec Conjuration."
+    ],
+    "lien_stuff": [],
+    "emplacements_nommes": 10,
+    "complet": false,
+    "manque": [
+      "Dofus et trophées : montrés à l'écran, jamais nommés"
+    ],
+    "incertain": [
+      "Seuls le Heaume Oplate, le Massier et le Bisouglours sont désignés un par un. Les 7 autres pièces sont déduites : il donne le nombre d'objets par panoplie et une seule répartition est possible.",
+      "Une prysmaradite Prytek est équipée, version non précisée.",
+      "Noms des sorts repris de la vidéo, non vérifiables sur dofusdude.",
+      "Un Dofus Ivoire semble cité pendant le premier combat, sans dire clairement s'il est à lui : non listé."
+    ],
+    "verif": "corrige"
+  }
+]
