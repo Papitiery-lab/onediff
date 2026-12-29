@@ -4,6 +4,7 @@ import { useId, type ReactNode } from "react";
 import { lookOf } from "../../look";
 import type { SlotId } from "../../model";
 import tints from "../../data/cape-tints.json";
+import { HERO_CSS, STRIKE_OF, Streak, type HeroAnim } from "./anim";
 import { HEROES } from "./classes";
 import { Rig, type HeroDef } from "./rig";
 import * as S from "./shapes";
@@ -22,7 +23,7 @@ const AT: Partial<Record<SlotId, [x: number, y: number, size: number]>> = { hat:
  * A class drawn by 1DIFF, wearing the hat, the cape and the shield of the build, with its pet or its mount beside it. The cape takes the
  * colours of the worn one, the others are the pictures of the items. This is the only door to these drawings.
  */
-export function HeroFigure({ cls, sex, icons, label, className }: { cls: string; sex: "m" | "f"; icons: Partial<Record<SlotId, string>>; label: string; className?: string }) {
+export function HeroFigure({ cls, sex, icons, label, className, anim = "none" }: { cls: string; sex: "m" | "f"; icons: Partial<Record<SlotId, string>>; label: string; className?: string; /** `idle` breathes in a loop; `attack` and `hit` play once. To play one again, change the `key` of the figure. */ anim?: HeroAnim }) {
   const id = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const look = lookOf(cls, sex);
   const icon = icons.cloak?.match(/\/(\d+)-\d+\.png/)?.[1];
@@ -40,12 +41,17 @@ export function HeroFigure({ cls, sex, icons, label, className }: { cls: string;
     );
   };
   const bare = !icons.hat && !icons.shield && !icons.cloak;
+  const strike = STRIKE_OF[cls] ?? "slam";
   return (
     // The class sign needs room on the left; without it the character comes closer.
-    <svg viewBox={bare ? "-10 -14 410 480" : "42 -14 350 480"} role="img" aria-label={label} className={className} fill="none" strokeWidth={3.2} strokeLinejoin="round" strokeLinecap="round">
+    <svg viewBox={bare ? "-10 -14 410 480" : "42 -14 350 480"} role="img" aria-label={label} className={className ? `hf ${className}` : "hf"} data-anim={anim} data-strike={strike} fill="none" strokeWidth={3.2} strokeLinejoin="round" strokeLinecap="round">
       <Gloss />
+      {anim !== "none" && <style>{HERO_CSS}</style>}
       <ellipse cx={204} cy={448} rx={128} ry={14} fill="#000" opacity={0.3} />
-      <Rig def={HEROES[cls] ?? NOBODY} sex={sex} look={look} cape={cape} worn={worn} bare={bare} id={id} />
+      <g className="hf-all">
+        <Rig def={HEROES[cls] ?? NOBODY} sex={sex} look={look} cape={cape} worn={worn} bare={bare} id={id} />
+      </g>
+      {anim === "attack" && <Streak strike={strike} />}
       {worn("pet")}
       {worn("mount")}
     </svg>
