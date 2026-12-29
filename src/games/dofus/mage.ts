@@ -131,14 +131,37 @@ export function cleanForged(v: unknown): Forged | undefined {
   return x && typeof x === "object" && ELEMENTS.includes(x.to as El) && POTIONS.includes(x.rate as 100) ? { to: x.to as El, rate: x.rate as Forged["rate"] } : undefined;
 }
 
-export type Mage = { rune?: Partial<Record<SlotId, Rune>>; draco?: Partial<Record<SlotId, Draco>> };
+/** Lines typed by the player, as they read them on their own item: [effect id, value]. The other lines stay as La Forge counts them. */
+export type Hand = [id: number, n: number][];
+const known = (id: unknown): id is number => typeof id === "number" && (WEIGHT[id] ?? HEAVY[id]) != null;
+export const isHand = (v: unknown): v is Hand =>
+  Array.isArray(v) && v.length > 0 && v.length <= 30 && v.every((x) => Array.isArray(x) && x.length === 2 && known(x[0]) && Number.isInteger(x[1]) && Math.abs(x[1]) <= 3000) && new Set(v.map((x) => x[0])).size === v.length;
+/** Between which values a line can be typed; null when the item cannot have it. `f`: its lines once worked on. AP, MP, range and summons are added as exos, never here. */
+export function handRange(item: Pick<Item, "k" | "f">, f: Effect[], id: number): [lo: number, hi: number] | null {
+  const own = [...item.f, ...f].filter((e) => e[0] === id);
+  const [lo, hi] = [Math.min(0, ...own.map((e) => e[1])), Math.max(0, ...own.map((e) => e[2]))];
+  if (!MAGEABLE.has(item.k)) return own.length ? [Math.min(...own.map((e) => e[1])), Math.max(...own.map((e) => e[2]))] : null;
+  if (!WEIGHT[id]) return own.length ? [lo, hi] : null;
+  // A dracorune moves a whole line: it can be as high as the item's own lines of the same kind.
+  const alike = Math.max(0, ...item.f.filter((e) => WEIGHT[e[0]] === WEIGHT[id]).map((e) => e[2]));
+  return [lo, Math.max(hi, overLimit(id), alike) + (TRANSCEND[id] ?? 0)];
+}
+/** Puts the typed values on the lines. A value out of reach stops at the limit, a line the item cannot have is ignored. */
+export function applyHand(item: Pick<Item, "k" | "f">, f: Effect[], hand: Hand): Effect[] {
+  const typed = new Map(hand.flatMap(([id, n]) => { const r = handRange(item, f, id); return r ? [[id, Math.min(r[1], Math.max(r[0], n))] as const] : []; }));
+  if (!typed.size) return f;
+  const line = (id: number): Effect => [id, typed.get(id)!, typed.get(id)!];
+  return [...f.map((e) => (typed.has(e[0]) ? line(e[0]) : e)), ...[...typed.keys()].filter((id) => !f.some((e) => e[0] === id)).map(line)];
+}
 
-/** An item's lines once worked on: the rune first, the dracorune last. A choice the item cannot take (it was swapped since) is ignored. An exo leaves no room for a rune. */
-export function worked(item: Item, rune?: Rune, draco?: Draco, exo?: boolean): Effect[] {
+export type Mage = { rune?: Partial<Record<SlotId, Rune>>; draco?: Partial<Record<SlotId, Draco>>; hand?: Partial<Record<SlotId, Hand>> };
+
+/** An item's lines once worked on: the rune first, the dracorune last. A choice the item cannot take (it was swapped since) is ignored. An exo leaves no room for a rune. What the player typed comes on top of all. */
+export function worked(item: Item, rune?: Rune, draco?: Draco, exo?: boolean, hand?: Hand): Effect[] {
   let f = item.f;
   if (rune && !exo && canRune(item, f, rune)) f = applyRune(f, rune);
   if (draco && canDraco(item, f, draco)) f = applyDraco(f, draco);
-  return f;
+  return hand ? applyHand(item, f, hand) : f;
 }
 
 export const isDraco = (v: unknown): v is Draco => v === "ebony" || (typeof v === "string" && /^(ivory:)?[a-z]+>[a-z]+$/.test(v) && parse(v as Draco) !== null);

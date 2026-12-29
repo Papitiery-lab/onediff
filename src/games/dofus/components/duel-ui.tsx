@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 import { toast } from "@/components/common/toaster";
 import { className as classLabel, type Catalog } from "../catalog-lite";
 import { buildName } from "../gallery";
-import type { Build } from "../model";
+import { itemIcon, type Build } from "../model";
 import { ARENAS, startsOf } from "../poutch/arenas";
 import { firstAnswer } from "../poutch/ask";
 import { think as thinkHere, type Act } from "../poutch/brain";
@@ -181,7 +181,8 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved, edit }: Seat & { 
   const write = (lines: (Omit<Extract<Line, { kind: "cast" }>, "n" | "turn" | "side" | "seat"> | Omit<Extract<Line, { kind: "walk" }>, "n" | "turn" | "side" | "seat"> | Omit<Extract<Line, { kind: "gone" | "effect" }>, "n" | "turn" | "side" | "seat">)[], of = d) =>
     setLog((l) => lines.reduce<Line[]>((all, x) => [{ ...x, n: all.length + 1, turn: of.turn, side: sideOf(of.playing), seat: of.playing } as Line, ...all], l));
   const goneOf = (before: Duel, after: Duel) => unitsOf(before).filter((u) => (team || !u.hero) && u.mate?.creature.id !== LANCE && !unitOf(after, u.id)).map((u) => ({ kind: "gone" as const, name: nameOf(u), img: imgOf(u), by: null, note: "" }));
-  const spellAny = (id: number) => d.players.flatMap((p) => p.hero.spells).find((s) => s.id === id) ?? everyone.flatMap((u) => u.spells).find((s) => s.id === id);
+  const spellAny = (id: number) => { const it = id < 0 ? cat.itemById.get(-id) : undefined; return it ? { name: [it.n, it.e], img: itemIcon(it.ic) } : spellKnown(id); };
+  const spellKnown = (id: number) => d.players.flatMap((p) => p.hero.spells).find((s) => s.id === id) ?? everyone.flatMap((u) => u.spells).find((s) => s.id === id);
   /** What happened by itself, one line per spell and per fighter. */
   const effectLines = (notes: Note[], of: Duel) => [...new Map(notes.map((n) => [`${n.spell}.${n.id}.${n.by}`, n])).values()].flatMap((first) => {
     const u = unitOf(of, first.id);
