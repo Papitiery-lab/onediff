@@ -1,0 +1,870 @@
+[
+  {
+    "id": "eniripsa-huz-056-1",
+    "classe": "Eniripsa",
+    "mode": "Terre, burst avec un peu de poussée",
+    "createur": "HUZ REPLAY",
+    "invite": null,
+    "video": "TtoN2WUCV1E",
+    "url": "https://www.youtube.com/watch?v=TtoN2WUCV1E",
+    "date": "2025-05-01",
+    "version": "version non dite, avant 3.8",
+    "niveau": "199",
+    "format": "Kolizéum 1v1",
+    "resume": "Un mode 199 tout en burst : deux fioles puis Cri de Guerre au tour 3. HUZ le montre contre un Ouginak, puis perd contre un Énutrof resté à distance.",
+    "objets": [
+      {
+        "emplacement": "coiffe",
+        "nom": "Heaume Clochecuivre",
+        "verifie": true,
+        "precision": "déduit de « triple Clochecuivre », la panoplie n’a que trois pièces"
+      },
+      {
+        "emplacement": "anneau 1",
+        "nom": "Anneau Clochecuivre",
+        "verifie": true,
+        "precision": "même déduction"
+      },
+      {
+        "emplacement": "arme",
+        "nom": "Masse Clochecuivre",
+        "verifie": true,
+        "precision": "même déduction"
+      },
+      {
+        "emplacement": "anneau 2",
+        "nom": "Anneau de Brouce",
+        "verifie": true,
+        "precision": "déduit des panoplies citées"
+      },
+      {
+        "emplacement": "bouclier",
+        "nom": "Écorce de Brouce",
+        "verifie": true,
+        "precision": "déduit des panoplies citées"
+      },
+      {
+        "emplacement": "amulette",
+        "nom": "Amulette du K.O.",
+        "verifie": true,
+        "precision": "déduite des panoplies citées"
+      }
+    ],
+    "panoplies": [
+      "Panoplie de Brouce Boulgoure (3 objets)",
+      "Panoplie Clochecuivre (3 objets)",
+      "Panoplie du K.O. (2 objets)"
+    ],
+    "dofus": [
+      "Dofus Sylvestre"
+    ],
+    "trophees": [],
+    "sorts": [
+      {
+        "nom": "Cri de Guerre",
+        "variante": null,
+        "usage": "fait exploser les deux fioles"
+      },
+      {
+        "nom": "Juron",
+        "variante": null,
+        "usage": "dégâts à distance"
+      },
+      {
+        "nom": "Peinture de Guerre",
+        "variante": null,
+        "usage": "prépare le gros tour"
+      },
+      {
+        "nom": "Pinceau Tribal",
+        "variante": null,
+        "usage": "dégâts et bonus"
+      },
+      {
+        "nom": "Mot Stimulant",
+        "variante": null,
+        "usage": "donne les PA, à lancer à côté de soi au tour 1"
+      },
+      {
+        "nom": "Mot Déprimant",
+        "variante": null,
+        "usage": "baisse les dégâts ennemis"
+      }
+    ],
+    "stats_visees": "Environ 25 % de résistances partout, sans Dofus Ivoire. Autres chiffres non dits.",
+    "conseils_de_jeu": [
+      "Pose Mot Stimulant à côté de toi au tour 1 pour l’avoir aux tours 2 et 3 ; sur toi si tu frappes fort tout de suite.",
+      "Deux fioles puis Cri de Guerre au tour 3.",
+      "Contre un ennemi qui joue de loin, passe en air."
+    ],
+    "lien_stuff": [
+      "https://huzounet.fr/equipments"
+    ],
+    "emplacements_nommes": 6,
+    "complet": false,
+    "manque": [
+      "cape",
+      "familier ou monture",
+      "ceinture et bottes : une de Brouce et une du K.O., sans savoir laquelle",
+      "les autres Dofus et trophées",
+      "total de PA et de PM"
+    ],
+    "incertain": [
+      "« Brousse » lu comme Brouce, « cloche cuivre » comme Clochecuivre, « double KO » comme Panoplie du K.O.",
+      "Les pièces viennent de la seule répartition possible entre les trois panoplies.",
+      "Un mode air est aussi montré, sans son stuff.",
+      "Noms des sorts non vérifiés : dofusdude ne les donne pas ; variantes non précisées.",
+      "Lien : page générale des stuffs du créateur, non visitée."
+    ],
+    "verif": "corrige"
+  },
+  {
+    "id": "eniripsa-melcgame-056-2",
+    "classe": "Eniripsa",
+    "mode": "Terre, dommages de poussée",
+    "createur": "Melcgame",
+    "invite": null,
+    "video": "uYMrtD0gseM",
+    "url": "https://www.youtube.com/watch?v=uYMrtD0gseM",
+    "date": "2026-04-03",
+    "version": "version non dite, avant 3.8",
+    "niveau": "200",
+    "format": "PvP et PvM (format non précisé)",
+    "resume": "Un Eniripsa terre poussée à 11 PA, plus abordable que la version Cœur Vaillant complète. Dégâts montrés sur poutch, sans combat.",
+    "objets": [
+      {
+        "emplacement": "coiffe",
+        "nom": "Bandana de Mama Ayuto",
+        "verifie": true
+      },
+      {
+        "emplacement": "cape",
+        "nom": "Parure du Vautour",
+        "verifie": true,
+        "precision": "60 dommages de poussée et 1 PM"
+      },
+      {
+        "emplacement": "amulette",
+        "nom": "Amulette Possédée",
+        "verifie": true
+      },
+      {
+        "emplacement": "anneau 1",
+        "nom": "Anneau Possédé",
+        "verifie": true
+      },
+      {
+        "emplacement": "anneau 2",
+        "nom": "Anneau de Brouce",
+        "verifie": true,
+        "precision": "provisoire selon le créateur"
+      },
+      {
+        "emplacement": "ceinture",
+        "nom": "Ceinture Possédée",
+        "verifie": true
+      },
+      {
+        "emplacement": "bottes",
+        "nom": "Bottes du Cœur Vaillant",
+        "verifie": true
+      },
+      {
+        "emplacement": "arme",
+        "nom": "Rouleau de Mama Ayuto",
+        "verifie": true
+      },
+      {
+        "emplacement": "bouclier",
+        "nom": "Paravoile de Mama Ayuto",
+        "verifie": true,
+        "precision": "donne 1 PM"
+      },
+      {
+        "emplacement": "familier",
+        "nom": "Black Tiwabbit",
+        "verifie": true,
+        "precision": "niveau 90"
+      }
+    ],
+    "panoplies": [
+      "Panoplie de Mama Ayuto (3 objets)",
+      "Panoplie Possédée (3 objets)"
+    ],
+    "dofus": [
+      "Dofus Ivoire",
+      "Dofus des Glaces",
+      "Dofus Ocre",
+      "Dofus Pourpre"
+    ],
+    "trophees": [
+      "Bousculeur majeur",
+      "Forcené majeur"
+    ],
+    "sorts": [
+      {
+        "nom": "Cri de Guerre",
+        "variante": null,
+        "usage": "le gros coup, avec deux fioles"
+      },
+      {
+        "nom": "Peinture de Guerre",
+        "variante": null,
+        "usage": "60 de résistance poussée en moins"
+      },
+      {
+        "nom": "Pinceau Tribal",
+        "variante": null,
+        "usage": "sur soi, donne des dommages de poussée"
+      },
+      {
+        "nom": "Juron",
+        "variante": null,
+        "usage": "environ 900 dégâts"
+      },
+      {
+        "nom": "Mot Furieux",
+        "variante": null,
+        "usage": "environ 1 200 dégâts"
+      },
+      {
+        "nom": "Libération",
+        "variante": null,
+        "usage": "environ 600 dégâts"
+      },
+      {
+        "nom": "Flamiche",
+        "variante": null,
+        "usage": "petit complément"
+      }
+    ],
+    "stats_visees": "11 PA, 6 PM, 3 PO, 4 590 points de vie, 1 300 de force, 390 dommages de poussée. Résistances faibles en feu et en eau, meilleures en terre, air et neutre.",
+    "conseils_de_jeu": [
+      "Remplace le Pourpre et le Dofus des Glaces par un Abyssal et un Sylvestre selon ton jeu.",
+      "Va au contact : on attend souvent un soigneur.",
+      "Peinture de Guerre avant tes deux fioles."
+    ],
+    "lien_stuff": [],
+    "emplacements_nommes": 10,
+    "complet": true,
+    "manque": [
+      "Pourcentages exacts de résistances",
+      "Critique et soins non dits"
+    ],
+    "incertain": [
+      "« Prousse » lu comme Anneau de Brouce, « paravent » comme Paravoile de Mama Ayuto.",
+      "Aucun combat montré : dégâts sur poutch seulement.",
+      "Noms des sorts non vérifiés : dofusdude ne les donne pas ; variantes non précisées."
+    ],
+    "verif": "ok"
+  },
+  {
+    "id": "eniripsa-tarkan-056-3",
+    "classe": "Eniripsa",
+    "mode": "Terre, dommages de poussée, avec Audace de Dodge",
+    "createur": "Tarkan",
+    "invite": null,
+    "video": "BvNE4jADy7o",
+    "url": "https://www.youtube.com/watch?v=BvNE4jADy7o",
+    "date": "2025-03-24",
+    "version": "version non dite, avant 3.8",
+    "niveau": "200",
+    "format": "Kolizéum 1v1",
+    "resume": "Un Eniripsa terre poussée à 416 dommages de poussée. Tarkan bat un Crâ et un Sacrieur, et perd contre un Roublard air.",
+    "objets": [
+      {
+        "emplacement": "coiffe",
+        "nom": "Bandana de Mama Ayuto",
+        "verifie": true,
+        "precision": "déduite : trois pièces de la panoplie, rouleau et bouclier cités"
+      },
+      {
+        "emplacement": "cape",
+        "nom": "Cape du Cœur Vaillant",
+        "verifie": true
+      },
+      {
+        "emplacement": "amulette",
+        "nom": "Amulette du Cœur Vaillant",
+        "verifie": true
+      },
+      {
+        "emplacement": "anneau 1",
+        "nom": "Bague de Corruption",
+        "verifie": true
+      },
+      {
+        "emplacement": "anneau 2",
+        "nom": "Alliance de Corruption",
+        "verifie": true
+      },
+      {
+        "emplacement": "ceinture",
+        "nom": "Audace de Dodge",
+        "verifie": true,
+        "precision": "20 force en forgemagie, remplaçable"
+      },
+      {
+        "emplacement": "bottes",
+        "nom": "Bottes du Cœur Vaillant",
+        "verifie": true
+      },
+      {
+        "emplacement": "arme",
+        "nom": "Rouleau de Mama Ayuto",
+        "verifie": true
+      },
+      {
+        "emplacement": "bouclier",
+        "nom": "Paravoile de Mama Ayuto",
+        "verifie": true,
+        "precision": "donne 1 PM"
+      },
+      {
+        "emplacement": "familier",
+        "nom": "Black Tiwabbit",
+        "verifie": true,
+        "precision": "pas au niveau maximum : 120 force, 73 dommages de poussée"
+      }
+    ],
+    "panoplies": [
+      "Panoplie de Mama Ayuto (3 objets)",
+      "Panoplie du Cœur Vaillant (3 objets)",
+      "Panoplie de Corruption (2 objets)"
+    ],
+    "dofus": [
+      "Domakuro"
+    ],
+    "trophees": [
+      "Pousseur"
+    ],
+    "sorts": [
+      {
+        "nom": "Cri de Guerre",
+        "variante": null,
+        "usage": "le gros coup de poussée"
+      },
+      {
+        "nom": "Peinture de Guerre",
+        "variante": null,
+        "usage": "baisse la résistance poussée, deux tours"
+      },
+      {
+        "nom": "Mot Furieux",
+        "variante": null,
+        "usage": "complète le tour"
+      },
+      {
+        "nom": "Pinceau Tribal",
+        "variante": null,
+        "usage": "dégâts"
+      },
+      {
+        "nom": "Mot Vivifiant",
+        "variante": null,
+        "usage": "donne des PM"
+      },
+      {
+        "nom": "Mot Stimulant",
+        "variante": null,
+        "usage": "donne les PA"
+      },
+      {
+        "nom": "Mot Décourageant",
+        "variante": null,
+        "usage": "retire des PA"
+      },
+      {
+        "nom": "Mot Galvanisant",
+        "variante": null,
+        "usage": "bouclier"
+      },
+      {
+        "nom": "Mot Rituel",
+        "variante": null,
+        "usage": "à prendre contre un Roublard, présenté comme un choix à la place de Cri de Guerre"
+      },
+      {
+        "nom": "Lapino",
+        "variante": null,
+        "usage": "occupe l’ennemi"
+      }
+    ],
+    "stats_visees": "416 dommages de poussée, entre 1 300 et 1 400 de force, 38 % citée sur une résistance.",
+    "conseils_de_jeu": [
+      "Mets un Pousseur à la place du Domakuro, sauf sur grande carte.",
+      "Finis contre un mur pour garder le bonus de la Dodge.",
+      "Peinture de Guerre toujours avant de pousser.",
+      "Contre un Roublard, prends Mot Rituel."
+    ],
+    "lien_stuff": [
+      "https://d-bk.net/fr/dl/sxs"
+    ],
+    "emplacements_nommes": 10,
+    "complet": false,
+    "manque": [
+      "les autres Dofus et trophées, montrés mais non nommés",
+      "total de PA, de PM et de PO"
+    ],
+    "incertain": [
+      "Le Pousseur remplace le Domakuro : les deux ne se portent pas ensemble dans ce stuff. Taille du trophée non dite.",
+      "Lien : page générale des stuffs du créateur, non visitée.",
+      "Noms des sorts non vérifiés : dofusdude ne les donne pas ; variantes non précisées."
+    ],
+    "verif": "corrige"
+  },
+  {
+    "id": "eniripsa-timtoobias-056-4",
+    "classe": "Eniripsa",
+    "mode": "Feu, 2 000 d’intelligence",
+    "createur": "Timtoobias",
+    "invite": null,
+    "video": "XQnSn4s44lU",
+    "url": "https://www.youtube.com/watch?v=XQnSn4s44lU",
+    "date": "2025-05-17",
+    "version": "version non dite, avant 3.8",
+    "niveau": "200",
+    "format": "Kolizéum 1v1",
+    "resume": "Un Eniripsa feu qui frappe et se soigne en même temps, avec 16 PA sur les tours forts. Timtoobias gagne les quatre combats montrés : Crâ, Éliotrope, Sram et Iop.",
+    "objets": [
+      {
+        "emplacement": "coiffe",
+        "nom": "Diadème de Ganymède",
+        "verifie": true,
+        "precision": "2 PA de plus aux tours pairs"
+      },
+      {
+        "emplacement": "cape",
+        "nom": "Noblesse de Jahash Jurgen",
+        "verifie": true
+      },
+      {
+        "emplacement": "amulette",
+        "nom": "Pendentif affamé",
+        "verifie": true,
+        "precision": "déduite de la Panoplie des Profondeurs (3 objets)"
+      },
+      {
+        "emplacement": "anneau 1",
+        "nom": "Anneau Aimgéroks",
+        "verifie": true,
+        "precision": "donne 1 PA ; nom mal entendu (« MGX »)"
+      },
+      {
+        "emplacement": "ceinture",
+        "nom": "Sangle Icisme",
+        "verifie": true,
+        "precision": "déduite de la Panoplie du Wukin"
+      },
+      {
+        "emplacement": "bottes",
+        "nom": "Bottes Innommables",
+        "verifie": true,
+        "precision": "déduites de la Panoplie des Profondeurs (3 objets)"
+      },
+      {
+        "emplacement": "arme",
+        "nom": "Harpelle",
+        "verifie": true
+      },
+      {
+        "emplacement": "bouclier",
+        "nom": "Carapace Onance",
+        "verifie": true,
+        "precision": "déduit : seul bouclier de la Panoplie du Wukin"
+      },
+      {
+        "emplacement": "monture",
+        "nom": "Brûlih",
+        "verifie": true,
+        "precision": "nom mal entendu (« brully ») ; donne de l’intelligence"
+      }
+    ],
+    "panoplies": [
+      "Panoplie des Profondeurs (3 objets)",
+      "Panoplie du Wukin (2 objets)"
+    ],
+    "dofus": [
+      "Dofus Ivoire"
+    ],
+    "trophees": [],
+    "sorts": [
+      {
+        "nom": "Cœur Strident",
+        "variante": null,
+        "usage": "gros sort, chargé par les malus"
+      },
+      {
+        "nom": "Mot Distrayant",
+        "variante": null,
+        "usage": "dégâts, soin et attire la fiole"
+      },
+      {
+        "nom": "Mot Tapageur",
+        "variante": null,
+        "usage": "dégâts et soin, charge la fiole"
+      },
+      {
+        "nom": "Vacarme",
+        "variante": null,
+        "usage": "dégâts en complément"
+      },
+      {
+        "nom": "Mot Déprimant",
+        "variante": null,
+        "usage": "malus de dégâts"
+      },
+      {
+        "nom": "Mot Stimulant",
+        "variante": null,
+        "usage": "donne les PA"
+      },
+      {
+        "nom": "Mot Alchimique",
+        "variante": null,
+        "usage": "pose la fiole"
+      },
+      {
+        "nom": "Scalpel",
+        "variante": null,
+        "usage": "vol de vie"
+      },
+      {
+        "nom": "Flamiche",
+        "variante": null,
+        "usage": "cherche les invisibles"
+      }
+    ],
+    "stats_visees": "2 000 d’intelligence, 12 PA, jusqu’à 16 PA sur un tour fort. Résistances de départ : 20, 30, 24, 21 et 27 % (ordre non dit). La Noblesse les monte jusqu’à 50 %.",
+    "conseils_de_jeu": [
+      "Garde Mot Déprimant actif pour charger Cœur Strident.",
+      "Attaque à fond aux tours pairs.",
+      "Use l’Ivoire ennemi avec un petit sort avant la Harpelle.",
+      "Méfie-toi du Iop à la Colère."
+    ],
+    "lien_stuff": [
+      "https://d-bk.net/fr/d/1JzUJ"
+    ],
+    "emplacements_nommes": 9,
+    "complet": false,
+    "manque": [
+      "second anneau",
+      "les autres Dofus et trophées, montrés mais non nommés"
+    ],
+    "incertain": [
+      "L’Ivoire est cité pendant un combat, pas dans la présentation.",
+      "Lien de stuff de la description, non visité.",
+      "Noms des sorts non vérifiés : dofusdude ne les donne pas ; variantes non précisées.",
+      "Amulette, bottes, ceinture et bouclier déduits : seules pièces possibles avec la Harpelle et le nombre de pièces citées."
+    ],
+    "verif": "corrige"
+  },
+  {
+    "id": "eniripsa-timtoobias-056-5",
+    "classe": "Eniripsa",
+    "mode": "Terre, dommages de poussée, avec Prygen",
+    "createur": "Timtoobias",
+    "invite": null,
+    "video": "_qphMXEo9lU",
+    "url": "https://www.youtube.com/watch?v=_qphMXEo9lU",
+    "date": "2025-11-01",
+    "version": "version non dite, avant 3.8",
+    "niveau": "200",
+    "format": "Kolizéum 1v1",
+    "resume": "Le combo Peinture de Guerre, deux fioles, Cri de Guerre, sur un stuff très solide en vie. Timtoobias bat un Crâ, un Iop et un Énutrof.",
+    "objets": [
+      {
+        "emplacement": "coiffe",
+        "nom": "Bandana de Mama Ayuto",
+        "verifie": true,
+        "precision": "déduite du bonus de la panoplie complète"
+      },
+      {
+        "emplacement": "cape",
+        "nom": "Parure du Vautour",
+        "verifie": true,
+        "precision": "60 dommages de poussée, 1 PM"
+      },
+      {
+        "emplacement": "amulette",
+        "nom": "Amulette du Cœur Vaillant",
+        "verifie": true,
+        "precision": "déduite : deux pièces citées, la cape est déjà prise"
+      },
+      {
+        "emplacement": "anneau 1",
+        "nom": "Bague de Corruption",
+        "verifie": true,
+        "precision": "déduite de la panoplie complète"
+      },
+      {
+        "emplacement": "anneau 2",
+        "nom": "Alliance de Corruption",
+        "verifie": true,
+        "precision": "déduite de la panoplie complète"
+      },
+      {
+        "emplacement": "ceinture",
+        "nom": "Ceinturonce de Corruption",
+        "verifie": true,
+        "precision": "déduite de la panoplie complète"
+      },
+      {
+        "emplacement": "bottes",
+        "nom": "Bottes du Cœur Vaillant",
+        "verifie": true,
+        "precision": "déduites : deux pièces citées, la cape est déjà prise"
+      },
+      {
+        "emplacement": "arme",
+        "nom": "Rouleau de Mama Ayuto",
+        "verifie": true,
+        "precision": "déduite du bonus de la panoplie complète"
+      },
+      {
+        "emplacement": "bouclier",
+        "nom": "Paravoile de Mama Ayuto",
+        "verifie": true,
+        "precision": "donne 1 PM"
+      },
+      {
+        "emplacement": "familier",
+        "nom": "Tatouf",
+        "verifie": true
+      }
+    ],
+    "panoplies": [
+      "Panoplie de Mama Ayuto (3 objets)",
+      "Panoplie de Corruption (3 objets)",
+      "Panoplie du Cœur Vaillant (2 objets)"
+    ],
+    "dofus": [
+      "Prygen"
+    ],
+    "trophees": [],
+    "sorts": [
+      {
+        "nom": "Cri de Guerre",
+        "variante": null,
+        "usage": "le gros coup, avec deux fioles"
+      },
+      {
+        "nom": "Peinture de Guerre",
+        "variante": null,
+        "usage": "60 de résistance poussée en moins"
+      },
+      {
+        "nom": "Juron",
+        "variante": null,
+        "usage": "dégâts à distance"
+      },
+      {
+        "nom": "Mot Furieux",
+        "variante": null,
+        "usage": "dégâts et poussée à mi-distance"
+      },
+      {
+        "nom": "Mot d’Envol",
+        "variante": null,
+        "usage": "se rapprocher"
+      },
+      {
+        "nom": "Mot de Frayeur",
+        "variante": null,
+        "usage": "pousse la cible"
+      },
+      {
+        "nom": "Pinceau Tribal",
+        "variante": null,
+        "usage": "dégâts"
+      },
+      {
+        "nom": "Mot de Reconstitution",
+        "variante": null,
+        "usage": "remonte en cas de danger"
+      }
+    ],
+    "stats_visees": "Environ 5 400 points de vie, 1 288 de force avec les fioles. Résistances citées : 47 % (élément non dit) et 41 % neutre ; le feu est plus faible.",
+    "conseils_de_jeu": [
+      "Peinture de Guerre, deux fioles, Cri de Guerre : pas besoin de bonus de PA.",
+      "Deux Jurons quand la cible est trop loin.",
+      "Garde Mot de Reconstitution pour les moments dangereux.",
+      "Attention au tacle."
+    ],
+    "lien_stuff": [
+      "https://guidactik.com/dofus/les-meilleurs-stuff-pvp-sur-dofus-3-unity/"
+    ],
+    "emplacements_nommes": 10,
+    "complet": false,
+    "manque": [
+      "les Dofus et trophées, montrés mais non nommés",
+      "total de PA, de PM et de dommages de poussée"
+    ],
+    "incertain": [
+      "La Prygen est une prysmaradite, rangée ici avec les Dofus.",
+      "Pièces de Mama Ayuto (sauf le bouclier), du Cœur Vaillant et de Corruption déduites du contenu des panoplies.",
+      "Noms des sorts non vérifiés : dofusdude ne les donne pas ; variantes non précisées.",
+      "Lien : page générale des stuffs du créateur, non visitée."
+    ],
+    "verif": "corrige"
+  },
+  {
+    "id": "eniripsa-timtoobias-056-6",
+    "classe": "Eniripsa",
+    "mode": "Feu et soins, avec Supprys",
+    "createur": "Timtoobias",
+    "invite": null,
+    "video": "z0T8vksdhQA",
+    "url": "https://www.youtube.com/watch?v=z0T8vksdhQA",
+    "date": "2025-09-17",
+    "version": "version 3.3 (description de la vidéo), avant 3.8",
+    "niveau": "200",
+    "format": "Kolizéum 1v1",
+    "resume": "Un Eniripsa feu à 354 soins qui revient plein de vie presque à chaque tour. Timtoobias bat un Écaflip, un Énutrof et un Féca. Il le pense bon en PvM, sans l’avoir testé.",
+    "objets": [
+      {
+        "emplacement": "coiffe",
+        "nom": "Masque de l'Esprit Malsain",
+        "verifie": true,
+        "precision": "déduit : les bottes viennent des Profondeurs"
+      },
+      {
+        "emplacement": "cape",
+        "nom": "Manteau du Vénérable Endormi",
+        "verifie": true,
+        "precision": "déduit de la panoplie"
+      },
+      {
+        "emplacement": "amulette",
+        "nom": "Pendentif affamé",
+        "verifie": true,
+        "precision": "déduite de la Panoplie des Profondeurs (3 objets)"
+      },
+      {
+        "emplacement": "anneau 1",
+        "nom": "Malédiction du Vénérable Endormi",
+        "verifie": true,
+        "precision": "déduite de la panoplie"
+      },
+      {
+        "emplacement": "anneau 2",
+        "nom": "Baguistik",
+        "verifie": true,
+        "precision": "déduit de la Panoplistik"
+      },
+      {
+        "emplacement": "ceinture",
+        "nom": "Ceinture de l'Esprit Malsain",
+        "verifie": true,
+        "precision": "déduite : les bottes viennent des Profondeurs"
+      },
+      {
+        "emplacement": "bottes",
+        "nom": "Bottes Innommables",
+        "verifie": true,
+        "precision": "déduites de la Panoplie des Profondeurs (3 objets)"
+      },
+      {
+        "emplacement": "arme",
+        "nom": "Harpelle",
+        "verifie": true
+      },
+      {
+        "emplacement": "bouclier",
+        "nom": "Bouclistik",
+        "verifie": true,
+        "precision": "déduit de la Panoplistik"
+      },
+      {
+        "emplacement": "monture",
+        "nom": "Dragodinde Orchidée et Rousse",
+        "verifie": true
+      }
+    ],
+    "panoplies": [
+      "Panoplie de l'Esprit Malsain (2 objets)",
+      "Panoplie du Vénérable Endormi (2 objets)",
+      "Panoplie des Profondeurs (3 objets)",
+      "Panoplistik (2 objets)"
+    ],
+    "dofus": [
+      "Dofus Pourpre",
+      "Supprys"
+    ],
+    "trophees": [
+      "Docteur majeur"
+    ],
+    "sorts": [
+      {
+        "nom": "Mot Turbulent",
+        "variante": null,
+        "usage": "dégâts et gros soin"
+      },
+      {
+        "nom": "Mot Tapageur",
+        "variante": null,
+        "usage": "dégâts et soin"
+      },
+      {
+        "nom": "Scalpel",
+        "variante": null,
+        "usage": "vol de vie"
+      },
+      {
+        "nom": "Cœur Strident",
+        "variante": null,
+        "usage": "gros sort, chargé par les malus"
+      },
+      {
+        "nom": "Peinture de Guerre",
+        "variante": null,
+        "usage": "sur soi, soin sur plusieurs tours"
+      },
+      {
+        "nom": "Mot Déprimant",
+        "variante": null,
+        "usage": "malus de dégâts"
+      },
+      {
+        "nom": "Mot Alchimique",
+        "variante": null,
+        "usage": "pose les fioles"
+      },
+      {
+        "nom": "Mot Stimulant",
+        "variante": null,
+        "usage": "donne les PA"
+      },
+      {
+        "nom": "Onguent Ancestral",
+        "variante": null,
+        "usage": "soins reçus en plus ; nom à vérifier"
+      }
+    ],
+    "stats_visees": "354 soins, 1 260 d’intelligence, 160 de puissance, environ 5 200 points de vie, 6 PM, 91 d’esquive. Résistances citées : 33, 39 et 30 % (éléments non dits).",
+    "conseils_de_jeu": [
+      "Rune de transcendance soin sur les pièces qui n’en ont pas.",
+      "Dolmanax à la place du Pourpre pour plus de soin.",
+      "Dotruche possible à la place du Docteur majeur.",
+      "Frappe sans arrêt : le soin seul ne gagne pas.",
+      "Méfie-toi de l’érosion et du retrait PM."
+    ],
+    "lien_stuff": [
+      "https://guidactik.com/dofus/les-meilleurs-stuff-pvp-sur-dofus-3-unity/"
+    ],
+    "emplacements_nommes": 10,
+    "complet": false,
+    "manque": [
+      "les autres Dofus et trophées, montrés mais non nommés",
+      "total de PA"
+    ],
+    "incertain": [
+      "Supprys est entendue « surprise ». La vidéo cite 42 soins et 30 dommages critiques en moins ; dofusdude donne aujourd’hui 40 soins et 1 000 d’initiative en moins.",
+      "Il cite aussi une Prygen pendant un combat : sans doute un lapsus pour Supprys.",
+      "Les pièces exactes sont déduites des panoplies et des emplacements libres.",
+      "Noms des sorts non vérifiés : dofusdude ne les donne pas ; variantes non précisées.",
+      "Lien : page générale des stuffs du créateur, non visitée."
+    ],
+    "verif": "corrige"
+  }
+]

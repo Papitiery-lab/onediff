@@ -1,0 +1,954 @@
+[
+  {
+    "id": "eniripsa-agnykai-eau-054",
+    "classe": "Eniripsa",
+    "mode": "Eau, 1 500 chance",
+    "createur": "Agnykai",
+    "invite": null,
+    "video": "hWWPgS7dUcs",
+    "url": "https://www.youtube.com/watch?v=hWWPgS7dUcs",
+    "date": "2025-06-19",
+    "version": "version non dite, avant 3.8",
+    "niveau": "200",
+    "format": "Kolizéum 1v1 (d’après les combats montrés)",
+    "resume": "Un Eniripsa eau très résistant à 12 PA et 6 PO, qui frappe avec Cryothérapie et Mot Interdit. Il bat un Crâ puis un Iop, et perd contre un Écaflip très résistant à l’eau.",
+    "objets": [
+      {
+        "emplacement": "coiffe",
+        "nom": "Casque d'Ilyzaelle",
+        "verifie": true,
+        "precision": "déduit : la panoplie n’a que trois pièces"
+      },
+      {
+        "emplacement": "cape",
+        "nom": "Cape Solution",
+        "verifie": true,
+        "precision": "entendue sous son nom portugais"
+      },
+      {
+        "emplacement": "amulette",
+        "nom": "Amulette d'Ilyzaelle",
+        "verifie": true,
+        "precision": "déduite : la panoplie n’a que trois pièces"
+      },
+      {
+        "emplacement": "anneau 1",
+        "nom": "Anneau Volkorne",
+        "verifie": true,
+        "precision": "exo PM ; entendu sous son nom portugais"
+      },
+      {
+        "emplacement": "anneau 2",
+        "nom": "Alliance Gloursonne",
+        "verifie": true,
+        "precision": "exo PA"
+      },
+      {
+        "emplacement": "ceinture",
+        "nom": "Ceintrigue",
+        "verifie": true,
+        "precision": "ceinture de la Panoplie Pnose"
+      },
+      {
+        "emplacement": "bottes",
+        "nom": "Bottes Owesli",
+        "verifie": true,
+        "precision": "bottes de la Panoplie Pnose"
+      },
+      {
+        "emplacement": "arme",
+        "nom": "Baguette Héroclite",
+        "verifie": true,
+        "precision": "entendue sous son nom portugais"
+      },
+      {
+        "emplacement": "bouclier",
+        "nom": "Bouclier d'Ilyzaelle",
+        "verifie": true,
+        "precision": "déduit : la panoplie n’a que trois pièces"
+      },
+      {
+        "emplacement": "familier",
+        "nom": "Kanigloups",
+        "verifie": true
+      }
+    ],
+    "panoplies": [
+      "Panoplie d'Ilyzaelle (3 objets)",
+      "Panoplie Ensevelie (2 objets)",
+      "Panoplie Pnose (2 objets)"
+    ],
+    "dofus": [
+      "Dofus Abyssal",
+      "Dofus Ébène",
+      "Dofus Ocre",
+      "Dofus Ivoire",
+      "Dofus Sylvestre",
+      "Dofus Pourpre"
+    ],
+    "trophees": [],
+    "sorts": [
+      {
+        "nom": "Cryothérapie",
+        "variante": null,
+        "usage": "à lancer avant Mot Interdit, ou sur soi pour un bouclier"
+      },
+      {
+        "nom": "Mot Interdit",
+        "variante": null,
+        "usage": "gros dégâts et désenvoûtement"
+      },
+      {
+        "nom": "Mot Vampirique",
+        "variante": null,
+        "usage": "dégâts et vol de vie"
+      }
+    ],
+    "stats_visees": "1 500 de chance (titre), 12 PA, 5 PM (6 avec l’Abyssal), 6 PO. 340 points en chance. Résistances non données.",
+    "conseils_de_jeu": [
+      "Cryothérapie puis Mot Interdit pour le gros tour.",
+      "Contre un adversaire eau, change un anneau pour de la résistance eau.",
+      "Si tu ne peux pas tuer ce tour, soigne-toi au maximum."
+    ],
+    "lien_stuff": [],
+    "emplacements_nommes": 10,
+    "complet": true,
+    "manque": [
+      "Résistances, soins, critique et dommages non dits"
+    ],
+    "incertain": [
+      "Vidéo en portugais : noms retrouvés avec la version portugaise de dofusdude.",
+      "« Anel vulcânico » lu comme Anneau Volkorne : son nom portugais sur dofusdude est « Anel de Vulkórnio ».",
+      "Le 1v1 n’est pas dit : il est déduit des combats.",
+      "Noms des sorts non vérifiés : dofusdude ne les donne pas ; variantes non précisées.",
+      "L’Iop du deuxième combat est déduit de ses sorts (Colère, Sentence)."
+    ],
+    "verif": "corrige"
+  },
+  {
+    "id": "eniripsa-astrikia-air-118-054",
+    "classe": "Eniripsa",
+    "mode": "Air soin, niveau 118",
+    "createur": "Astrikia",
+    "invite": null,
+    "video": "B9qAHs3GpF0",
+    "url": "https://www.youtube.com/watch?v=B9qAHs3GpF0",
+    "date": "2026-09-02",
+    "version": "version 3.6 (titre de la vidéo), avant 3.8",
+    "niveau": "118",
+    "format": "Kolizéum 1v1 (d’après les combats montrés)",
+    "resume": "Un Eniripsa air qui se remonte presque à fond à chaque tour avec ses fées et Mot Fleuri. Astrikia gagne ses trois combats.",
+    "objets": [
+      {
+        "emplacement": "coiffe",
+        "nom": "Corbacoiffe",
+        "verifie": true
+      },
+      {
+        "emplacement": "cape",
+        "nom": "Cape des Ecaflipuces",
+        "verifie": true
+      },
+      {
+        "emplacement": "amulette",
+        "nom": "Collier des Ecaflipuces",
+        "verifie": true
+      },
+      {
+        "emplacement": "anneau 1",
+        "nom": "Bague des Ecaflipuces",
+        "verifie": true
+      },
+      {
+        "emplacement": "anneau 2",
+        "nom": "Gelano",
+        "verifie": true,
+        "precision": "pour les 12 PA ; il propose aussi un Gelano PO à la place de l’amulette"
+      },
+      {
+        "emplacement": "ceinture",
+        "nom": "à vérifier",
+        "verifie": false,
+        "precision": "ceinture très peu jouée, liée aux soins ; nom non dit"
+      },
+      {
+        "emplacement": "bottes",
+        "nom": "Corbottes",
+        "verifie": true
+      },
+      {
+        "emplacement": "arme",
+        "nom": "Corbalame",
+        "verifie": true,
+        "precision": "repousse d’une case"
+      },
+      {
+        "emplacement": "bouclier",
+        "nom": "Pupitre de Virgil",
+        "verifie": true
+      }
+    ],
+    "panoplies": [
+      "Panoplie du Corbac (3 objets)",
+      "Panoplie des Ecaflipuces (3 objets)"
+    ],
+    "dofus": [
+      "Dolmanax",
+      "Dofus Pourpre",
+      "Dofus Émeraude",
+      "Dotruche"
+    ],
+    "trophees": [
+      "Examinateur",
+      "Voyageur"
+    ],
+    "sorts": [
+      {
+        "nom": "Mot Fleuri",
+        "variante": null,
+        "usage": "soin de zone, la base du mode"
+      },
+      {
+        "nom": "Mot Stimulant",
+        "variante": null,
+        "usage": "PA et première fée"
+      },
+      {
+        "nom": "Mot Accablant",
+        "variante": null,
+        "usage": "deuxième fée"
+      },
+      {
+        "nom": "Mot Malicieux",
+        "variante": null,
+        "usage": "baisse la puissance selon les PM utilisés"
+      },
+      {
+        "nom": "Lapino",
+        "variante": null,
+        "usage": "tacle, frappe et protège"
+      },
+      {
+        "nom": "Mot Vivifiant",
+        "variante": null,
+        "usage": "PM"
+      },
+      {
+        "nom": "Mot de Jouvence",
+        "variante": null,
+        "usage": "soin et désenvoûtement"
+      },
+      {
+        "nom": "Cryothérapie",
+        "variante": null,
+        "usage": "bouclier"
+      }
+    ],
+    "stats_visees": "12 PA. Soins de 380 à 420 par entité fleurie, 1 400 à 1 500 dégâts sur un tour.",
+    "conseils_de_jeu": [
+      "Repousse à la Corbalame avant de te soigner.",
+      "Lance Mot Fleuri sur le plus d’entités possible.",
+      "Pose Lapino au contact et donne-lui les PA.",
+      "Garde un désenvoûtement contre Expiation du Crâ."
+    ],
+    "lien_stuff": [
+      "https://d-bk.net/fr/d/1Z042"
+    ],
+    "emplacements_nommes": 8,
+    "complet": false,
+    "manque": [
+      "Nom de la ceinture",
+      "Familier",
+      "PM, PO, résistances et critique non dits"
+    ],
+    "incertain": [
+      "Pièces des Ecaflipuces déduites des emplacements cités (amulette, anneau, cape).",
+      "Le 1v1 n’est pas dit : il est déduit des combats.",
+      "Lien : page du stuff donnée par le créateur, non visitée.",
+      "Noms des sorts non vérifiés : dofusdude ne les donne pas ; variantes non précisées."
+    ],
+    "verif": "corrige"
+  },
+  {
+    "id": "eniripsa-tera-feu-retrait-pa-3v3-054",
+    "classe": "Eniripsa",
+    "mode": "Feu, retrait PA et soin",
+    "createur": "Capitaine Tera",
+    "invite": null,
+    "video": "zZ9sOsNs5V8",
+    "url": "https://www.youtube.com/watch?v=zZ9sOsNs5V8",
+    "date": "2025-05-20",
+    "version": "version 3.1, avant 3.8",
+    "niveau": "200",
+    "format": "Kolizéum 3v3",
+    "resume": "Le mode 3v3 préféré de Capitaine Tera en 3.1 : il soigne, retire des PA et pose l’Ébène avec la Harpelle.",
+    "objets": [
+      {
+        "emplacement": "cape",
+        "nom": "Cape de Diondin",
+        "verifie": true
+      },
+      {
+        "emplacement": "anneau 1",
+        "nom": "Anneau du Cycloïde",
+        "verifie": true,
+        "precision": "joué faute de mieux : il conseille l’Anneau Tique"
+      },
+      {
+        "emplacement": "arme",
+        "nom": "Harpelle",
+        "verifie": true
+      }
+    ],
+    "panoplies": [
+      "Panoplie de Nidas",
+      "Panoplie du Wukin",
+      "Panoplie des Profondeurs"
+    ],
+    "dofus": [
+      "Dofus Ébène"
+    ],
+    "trophees": [],
+    "sorts": [
+      {
+        "nom": "Cri Assourdissant",
+        "variante": null,
+        "usage": "retire jusqu’à 2 PA à une cible"
+      },
+      {
+        "nom": "Mot Décourageant",
+        "variante": null,
+        "usage": "retire jusqu’à 2 PA et 20 d’esquive PA ; en zone sur une fiole"
+      },
+      {
+        "nom": "Mot Distrayant",
+        "variante": null,
+        "usage": "rassemble, frappe et remplit la fiole"
+      }
+    ],
+    "stats_visees": "1 300 de statistiques, 104 dommages, 5 PO, 130 soins, 123 de retrait PA, 103 de fuite.",
+    "conseils_de_jeu": [
+      "Mot Décourageant, Cri Assourdissant, puis Harpelle : jusqu’à 5 PA retirés.",
+      "Lance Mot Décourageant sur une fiole pour toucher plusieurs ennemis.",
+      "Garde ton retrait pour le retour de la Colère du Iop."
+    ],
+    "lien_stuff": [
+      "https://d-bk.net/fr/dl/2BNe"
+    ],
+    "emplacements_nommes": 3,
+    "complet": false,
+    "manque": [
+      "Coiffe, amulette, deuxième anneau, ceinture, bottes, bouclier, familier",
+      "Cinq Dofus ou trophées",
+      "PA et PM non dits"
+    ],
+    "incertain": [
+      "« Anotique » lu comme Anneau Tique, un anneau feu qui existe sur dofusdude.",
+      "« Booking » lu comme Panoplie du Wukin, qui donne bien du retrait PA.",
+      "Répartition des pièces entre les panoplies non dite.",
+      "Lien : bibliothèque de stuffs du créateur, non visitée.",
+      "Noms des sorts non vérifiés : dofusdude ne les donne pas ; variantes non précisées."
+    ],
+    "verif": "corrige"
+  },
+  {
+    "id": "eniripsa-tera-feu-tournoi-054",
+    "classe": "Eniripsa",
+    "mode": "Feu, retrait PA résistant, sans critique",
+    "createur": "Capitaine Tera",
+    "invite": null,
+    "video": "zZ9sOsNs5V8",
+    "url": "https://www.youtube.com/watch?v=zZ9sOsNs5V8",
+    "date": "2025-05-20",
+    "version": "version 3.1, avant 3.8",
+    "niveau": "200",
+    "format": "Tournoi en équipe",
+    "resume": "Le mode Eniripsa de tournoi du moment en 3.1 selon Capitaine Tera : très résistant et régulier.",
+    "objets": [],
+    "panoplies": [
+      "Maléfices d'Ephedrya",
+      "Panoplie Ardente"
+    ],
+    "dofus": [],
+    "trophees": [],
+    "sorts": [
+      {
+        "nom": "Cri Assourdissant",
+        "variante": null,
+        "usage": "retrait PA"
+      },
+      {
+        "nom": "Mot Décourageant",
+        "variante": null,
+        "usage": "retrait PA et esquive PA"
+      }
+    ],
+    "stats_visees": "Chiffres non dits ; aucun coup critique, très bonnes résistances, beaucoup de retrait PA.",
+    "conseils_de_jeu": [
+      "Sans critique, tes tours sont réguliers."
+    ],
+    "lien_stuff": [
+      "https://d-bk.net/fr/dl/2BNe"
+    ],
+    "emplacements_nommes": 0,
+    "complet": false,
+    "manque": [
+      "Toutes les pièces",
+      "Une troisième panoplie (inaudible)",
+      "Dofus et trophées"
+    ],
+    "incertain": [
+      "Une panoplie intelligence et retrait PA n’est pas audible : à vérifier.",
+      "Lien : bibliothèque de stuffs du créateur, non visitée.",
+      "Noms des sorts non vérifiés : dofusdude ne les donne pas ; variantes non précisées."
+    ],
+    "verif": "ok"
+  },
+  {
+    "id": "eniripsa-tera-feu-critique-054",
+    "classe": "Eniripsa",
+    "mode": "Feu critique à petit prix",
+    "createur": "Capitaine Tera",
+    "invite": null,
+    "video": "zZ9sOsNs5V8",
+    "url": "https://www.youtube.com/watch?v=zZ9sOsNs5V8",
+    "date": "2025-05-20",
+    "version": "version 3.1, avant 3.8",
+    "niveau": "200",
+    "format": "PvM et PvP",
+    "resume": "Un mode feu critique polyvalent, avec une variante à environ 120 de retrait PA.",
+    "objets": [
+      {
+        "emplacement": "coiffe",
+        "nom": "Coiffe Séculaire",
+        "verifie": true,
+        "precision": "déduit : seule pièce possible à cet emplacement parmi les panoplies citées"
+      },
+      {
+        "emplacement": "cape",
+        "nom": "Cape d'Atcham",
+        "verifie": true,
+        "precision": "déduit : seule pièce possible à cet emplacement parmi les panoplies citées"
+      },
+      {
+        "emplacement": "anneau 1",
+        "nom": "Anneau du Cycloïde",
+        "verifie": true,
+        "precision": "déduit : seule pièce possible à cet emplacement parmi les panoplies citées"
+      },
+      {
+        "emplacement": "anneau 2",
+        "nom": "Anneau de Nidas",
+        "verifie": true,
+        "precision": "exo PM"
+      },
+      {
+        "emplacement": "ceinture",
+        "nom": "Ceinture Séculaire",
+        "verifie": true,
+        "precision": "déduit : seule pièce possible à cet emplacement parmi les panoplies citées"
+      },
+      {
+        "emplacement": "bottes",
+        "nom": "Bottes du Cycloïde",
+        "verifie": true,
+        "precision": "déduites : les deux pièces d’Atcham sont la cape et les Sabres"
+      },
+      {
+        "emplacement": "arme",
+        "nom": "Sabres d'Atcham",
+        "verifie": true,
+        "precision": "demandent un peu de chance"
+      },
+      {
+        "emplacement": "bouclier",
+        "nom": "Bouclier du Cycloïde",
+        "verifie": true,
+        "precision": "déduit : seule pièce possible à cet emplacement parmi les panoplies citées"
+      },
+      {
+        "emplacement": "monture",
+        "nom": "Volkorne",
+        "verifie": true,
+        "precision": "couleur non dite ; à changer pour le retrait PA"
+      }
+    ],
+    "panoplies": [
+      "Panoplie du Cycloïde",
+      "Panoplie Séculaire",
+      "Panoplie d'Atcham (2 objets)"
+    ],
+    "dofus": [
+      "Dofus Turquoise"
+    ],
+    "trophees": [],
+    "sorts": [
+      {
+        "nom": "Mot Tapageur",
+        "variante": null,
+        "usage": "dégâts et soin en zone"
+      },
+      {
+        "nom": "Murmure",
+        "variante": null,
+        "usage": "1 PM et un petit soin"
+      }
+    ],
+    "stats_visees": "12 PA, 5 PM (6 facile à atteindre), 57 % de critique, bonnes résistances sauf en neutre.",
+    "conseils_de_jeu": [
+      "Mets un peu de chance pour équiper les Sabres.",
+      "Change le Volkorne et un trophée pour passer en retrait PA."
+    ],
+    "lien_stuff": [
+      "https://d-bk.net/fr/dl/2BNe"
+    ],
+    "emplacements_nommes": 9,
+    "complet": false,
+    "manque": [
+      "Amulette : du Cycloïde ou Séculaire, non dit",
+      "Cinq Dofus ou trophées"
+    ],
+    "incertain": [
+      "Six pièces sont déduites des panoplies citées, non lues une par une.",
+      "« À cham » lu comme Atcham : les Sabres et le retrait PA correspondent.",
+      "Lien : bibliothèque de stuffs du créateur, non visitée.",
+      "Noms des sorts non vérifiés : dofusdude ne les donne pas ; variantes non précisées."
+    ],
+    "verif": "ok"
+  },
+  {
+    "id": "eniripsa-tera-feu-volcanique-054",
+    "classe": "Eniripsa",
+    "mode": "Feu soin, Volcanique",
+    "createur": "Capitaine Tera",
+    "invite": null,
+    "video": "zZ9sOsNs5V8",
+    "url": "https://www.youtube.com/watch?v=zZ9sOsNs5V8",
+    "date": "2025-05-20",
+    "version": "version 3.1, avant 3.8",
+    "niveau": "200",
+    "format": "Format non dit",
+    "resume": "Un mode feu soin très joué en 3.1, que Capitaine Tera présente mais joue peu.",
+    "objets": [],
+    "panoplies": [
+      "Panoplie Volcanique",
+      "Panoplie Séculaire",
+      "Panoplie des Profondeurs"
+    ],
+    "dofus": [],
+    "trophees": [],
+    "sorts": [],
+    "stats_visees": "Chiffres non dits : résistances, résistance poussée, soins et fuite.",
+    "conseils_de_jeu": [
+      "La fuite compte beaucoup : l’Eniripsa se déplace mal."
+    ],
+    "lien_stuff": [
+      "https://d-bk.net/fr/dl/2BNe"
+    ],
+    "emplacements_nommes": 0,
+    "complet": false,
+    "manque": [
+      "Toutes les pièces",
+      "Dofus et trophées",
+      "Statistiques"
+    ],
+    "incertain": [
+      "Lien : bibliothèque de stuffs du créateur, non visitée.",
+      "Noms des sorts non vérifiés : dofusdude ne les donne pas ; variantes non précisées."
+    ],
+    "verif": "ok"
+  },
+  {
+    "id": "eniripsa-tera-feu-pvm-054",
+    "classe": "Eniripsa",
+    "mode": "Feu soin et zone",
+    "createur": "Capitaine Tera",
+    "invite": null,
+    "video": "zZ9sOsNs5V8",
+    "url": "https://www.youtube.com/watch?v=zZ9sOsNs5V8",
+    "date": "2025-05-20",
+    "version": "version 3.1, avant 3.8",
+    "niveau": "200",
+    "format": "PvM",
+    "resume": "Le mode PvM de Capitaine Tera : intelligence, portée, soins et beaucoup de fuite.",
+    "objets": [
+      {
+        "emplacement": "arme",
+        "nom": "Harpelle",
+        "verifie": true
+      }
+    ],
+    "panoplies": [
+      "Panoplie de Nidas"
+    ],
+    "dofus": [
+      "Dofus Ébène",
+      "Dofus Nébuleux"
+    ],
+    "trophees": [],
+    "sorts": [
+      {
+        "nom": "Mot Distrayant",
+        "variante": null,
+        "usage": "rassemble et remplit la fiole"
+      },
+      {
+        "nom": "Mot Tapageur",
+        "variante": null,
+        "usage": "fait exploser la fiole, frappe et soigne"
+      }
+    ],
+    "stats_visees": "Chiffres non dits.",
+    "conseils_de_jeu": [
+      "Frappe au premier tour avec le Nébuleux, soigne au deuxième.",
+      "Un Ocre est possible avec un familier PA."
+    ],
+    "lien_stuff": [
+      "https://d-bk.net/fr/dl/2BNe"
+    ],
+    "emplacements_nommes": 1,
+    "complet": false,
+    "manque": [
+      "Neuf emplacements",
+      "Quatre Dofus ou trophées"
+    ],
+    "incertain": [
+      "Lien : bibliothèque de stuffs du créateur, non visitée.",
+      "Noms des sorts non vérifiés : dofusdude ne les donne pas ; variantes non précisées."
+    ],
+    "verif": "ok"
+  },
+  {
+    "id": "eniripsa-tera-air-054",
+    "classe": "Eniripsa",
+    "mode": "Air soin, dommages fixes, sans critique",
+    "createur": "Capitaine Tera",
+    "invite": null,
+    "video": "uOCCvrV52a8",
+    "url": "https://www.youtube.com/watch?v=uOCCvrV52a8",
+    "date": "2025-09-28",
+    "version": "version 3.3 (citée dans la vidéo), avant 3.8",
+    "niveau": "200",
+    "format": "PvM et PvP",
+    "resume": "Un mode air connu, avec 80 soins donnés par deux pièces d’Ilyzaelle, des résistances et de la PO.",
+    "objets": [
+      {
+        "emplacement": "monture",
+        "nom": "Volkorne",
+        "verifie": true,
+        "precision": "couleur non dite ; choix provisoire"
+      }
+    ],
+    "panoplies": [
+      "Panoplie d'Ilyzaelle (2 objets)",
+      "Panoplie du Valet Veinard (2 objets)",
+      "Panoplie du Captain Chafer"
+    ],
+    "dofus": [
+      "Dofus Ébène",
+      "Dofus Nébuleux",
+      "Dofus Ocre"
+    ],
+    "trophees": [],
+    "sorts": [
+      {
+        "nom": "Mot Secret",
+        "variante": null,
+        "usage": "à lancer après deux tours d’attente"
+      },
+      {
+        "nom": "Mot Fleuri",
+        "variante": null,
+        "usage": "soin de zone"
+      },
+      {
+        "nom": "Bosquet Enchanté",
+        "variante": null,
+        "usage": "zone répétée sur les alliés boostés et les fées"
+      },
+      {
+        "nom": "Murmure",
+        "variante": null,
+        "usage": "1 PM et un soin"
+      }
+    ],
+    "stats_visees": "80 soins venant de la panoplie ; autres chiffres non dits.",
+    "conseils_de_jeu": [
+      "Ne cherche pas de critique : il n’aide pas les fioles.",
+      "Joue en premier pour donner les PA à ton équipe.",
+      "L’Ocre peut être remplacé si tu prends un familier PA."
+    ],
+    "lien_stuff": [
+      "https://d-bk.net/fr/dl/2BNe"
+    ],
+    "emplacements_nommes": 1,
+    "complet": false,
+    "manque": [
+      "Pièces exactes des panoplies",
+      "Trois objets montrés mais non nommés",
+      "Trois Dofus ou trophées"
+    ],
+    "incertain": [
+      "La panoplie aux 80 soins est mal entendue : lue comme Ilyzaelle, seul bonus qui correspond.",
+      "« Valenard » lu comme Valet Veinard.",
+      "Stuff refait vite pour la vidéo, non optimisé selon lui.",
+      "Lien : bibliothèque de stuffs du créateur, non visitée.",
+      "Noms des sorts non vérifiés : dofusdude ne les donne pas ; variantes non précisées."
+    ],
+    "verif": "corrige"
+  },
+  {
+    "id": "eniripsa-tera-eau-reine-des-voleurs-054",
+    "classe": "Eniripsa",
+    "mode": "Eau sans critique",
+    "createur": "Capitaine Tera",
+    "invite": null,
+    "video": "wcBOPv5N3Xg",
+    "url": "https://www.youtube.com/watch?v=wcBOPv5N3Xg",
+    "date": "2025-11-07",
+    "version": "version non dite, avant 3.8",
+    "niveau": "200",
+    "format": "PvM et PvP",
+    "resume": "Un mode eau très joué, avec 110 soins et de bonnes résistances.",
+    "objets": [
+      {
+        "emplacement": "coiffe",
+        "nom": "à vérifier",
+        "verifie": false,
+        "precision": "Coiffe de la Reine des Voleurs ou Casque d’Ilyzaelle : non dit"
+      },
+      {
+        "emplacement": "cape",
+        "nom": "Cape Solution",
+        "verifie": true,
+        "precision": "déduite : la panoplie n’a que deux pièces"
+      },
+      {
+        "emplacement": "amulette",
+        "nom": "Amulette d'Ilyzaelle",
+        "verifie": true,
+        "precision": "déduite"
+      },
+      {
+        "emplacement": "ceinture",
+        "nom": "Ceinture de la Reine des Voleurs",
+        "verifie": true,
+        "precision": "déduite"
+      },
+      {
+        "emplacement": "bottes",
+        "nom": "Bottes de la Reine des Voleurs",
+        "verifie": true,
+        "precision": "déduites"
+      },
+      {
+        "emplacement": "arme",
+        "nom": "Baguette Héroclite",
+        "verifie": true,
+        "precision": "déduite : la panoplie n’a que deux pièces"
+      },
+      {
+        "emplacement": "bouclier",
+        "nom": "Bouclier d'Ilyzaelle",
+        "verifie": true,
+        "precision": "déduit"
+      }
+    ],
+    "panoplies": [
+      "Panoplie de la Reine des Voleurs",
+      "Panoplie d'Ilyzaelle",
+      "Panoplie Ensevelie (2 objets)"
+    ],
+    "dofus": [
+      "Dofus Sylvestre"
+    ],
+    "trophees": [],
+    "sorts": [
+      {
+        "nom": "Sanglot",
+        "variante": null,
+        "usage": "soin égal aux dégâts, en zone"
+      },
+      {
+        "nom": "Lamentation",
+        "variante": null,
+        "usage": "vol de vie en zone"
+      },
+      {
+        "nom": "Cryothérapie",
+        "variante": null,
+        "usage": "à déclencher avec Mot Interdit"
+      },
+      {
+        "nom": "Mot Interdit",
+        "variante": null,
+        "usage": "dégâts et désenvoûtement"
+      }
+    ],
+    "stats_visees": "12 PA, 5 PM, 4 PO (6 avec un exo et le Sylvestre), presque 1 400 de statistiques, plus de 200 dommages, 110 soins.",
+    "conseils_de_jeu": [
+      "Initiative basse : à corriger pour jouer en équipe."
+    ],
+    "lien_stuff": [
+      "https://d-bk.net/fr/dl/2BNe"
+    ],
+    "emplacements_nommes": 6,
+    "complet": false,
+    "manque": [
+      "Coiffe, deux anneaux et familier",
+      "Cinq Dofus ou trophées"
+    ],
+    "incertain": [
+      "Il cite les panoplies, pas les pièces : les six objets viennent de leur contenu sur dofusdude.",
+      "Lien : bibliothèque de stuffs du créateur, non visitée.",
+      "Noms des sorts non vérifiés : dofusdude ne les donne pas ; variantes non précisées.",
+      "Dofus Sylvestre proposé en option, avec un exo, pour passer à 6 PO."
+    ],
+    "verif": "corrige"
+  },
+  {
+    "id": "eniripsa-tera-eau-esquive-pa-054",
+    "classe": "Eniripsa",
+    "mode": "Eau, esquive PA et initiative",
+    "createur": "Capitaine Tera",
+    "invite": null,
+    "video": "wcBOPv5N3Xg",
+    "url": "https://www.youtube.com/watch?v=wcBOPv5N3Xg",
+    "date": "2025-11-07",
+    "version": "version non dite, avant 3.8",
+    "niveau": "200",
+    "format": "PvP et PvM",
+    "resume": "Le mode eau que joue Capitaine Tera : il joue tôt et résiste au retrait PA.",
+    "objets": [],
+    "panoplies": [
+      "Panoplie de l'Œil Attentif",
+      "Panoplie de la Goule",
+      "Panoplie du Captain Chafer"
+    ],
+    "dofus": [],
+    "trophees": [],
+    "sorts": [],
+    "stats_visees": "12 PA, 5 PM, 4 PO, presque 5 000 d’initiative, 125 d’esquive PA, presque 1 300 de statistiques, plus de 200 dommages.",
+    "conseils_de_jeu": [
+      "Pour les Songes, prends les Dagues de Srambad."
+    ],
+    "lien_stuff": [
+      "https://d-bk.net/fr/dl/2BNe"
+    ],
+    "emplacements_nommes": 0,
+    "complet": false,
+    "manque": [
+      "Toutes les pièces",
+      "Dofus et trophées"
+    ],
+    "incertain": [
+      "« Gou » lu comme Goule : l’esquive PA et les résistances critiques correspondent.",
+      "Dagues de Srambad mal entendues.",
+      "Lien : bibliothèque de stuffs du créateur, non visitée.",
+      "Noms des sorts non vérifiés : dofusdude ne les donne pas ; variantes non précisées."
+    ],
+    "verif": "ok"
+  },
+  {
+    "id": "eniripsa-tera-eau-danathor-054",
+    "classe": "Eniripsa",
+    "mode": "Eau, dégâts",
+    "createur": "Capitaine Tera",
+    "invite": null,
+    "video": "wcBOPv5N3Xg",
+    "url": "https://www.youtube.com/watch?v=wcBOPv5N3Xg",
+    "date": "2025-11-07",
+    "version": "version non dite, avant 3.8",
+    "niveau": "200",
+    "format": "PvM",
+    "resume": "Un mode eau PvM simple et pas trop cher, avec presque 1 700 de statistiques.",
+    "objets": [],
+    "panoplies": [
+      "Panoplie de Danathor",
+      "Panoplie des Fonds marins",
+      "Panoplie de la Fosse"
+    ],
+    "dofus": [],
+    "trophees": [],
+    "sorts": [],
+    "stats_visees": "12 PA, 6 PM, presque 1 700 de statistiques, 200 dommages.",
+    "conseils_de_jeu": [
+      "Bon choix pour tout le contenu eau en PvM."
+    ],
+    "lien_stuff": [
+      "https://d-bk.net/fr/dl/2BNe"
+    ],
+    "emplacements_nommes": 0,
+    "complet": false,
+    "manque": [
+      "Toutes les pièces",
+      "Dofus et trophées"
+    ],
+    "incertain": [
+      "« D’anator » lu comme Danathor.",
+      "Lien : bibliothèque de stuffs du créateur, non visitée.",
+      "Noms des sorts non vérifiés : dofusdude ne les donne pas ; variantes non précisées."
+    ],
+    "verif": "ok"
+  },
+  {
+    "id": "eniripsa-tera-eau-kanigloups-054",
+    "classe": "Eniripsa",
+    "mode": "Eau, arme de zone et fioles",
+    "createur": "Capitaine Tera",
+    "invite": null,
+    "video": "wcBOPv5N3Xg",
+    "url": "https://www.youtube.com/watch?v=wcBOPv5N3Xg",
+    "date": "2025-11-07",
+    "version": "version non dite, avant 3.8",
+    "niveau": "200",
+    "format": "PvM (Songes)",
+    "resume": "Un mode Songes qui détruit ses propres fioles pour renforcer ses dégâts de 10 % à chaque fois.",
+    "objets": [
+      {
+        "emplacement": "arme",
+        "nom": "à vérifier",
+        "verifie": false,
+        "precision": "masse au nom mal entendu (Masse Osseuse ?) ; autre version avec le Sceptre du Roi Joueur"
+      },
+      {
+        "emplacement": "familier",
+        "nom": "Kanigloups",
+        "verifie": true,
+        "precision": "avec son effet légendaire"
+      }
+    ],
+    "panoplies": [
+      "Panoplie d'Ogivol"
+    ],
+    "dofus": [],
+    "trophees": [],
+    "sorts": [
+      {
+        "nom": "Sanglot",
+        "variante": null,
+        "usage": "remplit les fioles"
+      }
+    ],
+    "stats_visees": "100 % de critique sur l’arme avec la version à la masse.",
+    "conseils_de_jeu": [
+      "Pose deux fioles, remplis-les avec Sanglot, puis frappe avec l’arme."
+    ],
+    "lien_stuff": [
+      "https://d-bk.net/fr/dl/2BNe"
+    ],
+    "emplacements_nommes": 1,
+    "complet": false,
+    "manque": [
+      "Neuf emplacements, arme comprise",
+      "Dofus et trophées"
+    ],
+    "incertain": [
+      "Il rattache la masse à la Panoplie de la Déchireuse ; dofusdude place la Masse Osseuse dans la Panoplie Rhoarim : à vérifier.",
+      "« Au giv » lu comme Ogivol.",
+      "Lien : bibliothèque de stuffs du créateur, non visitée.",
+      "Noms des sorts non vérifiés : dofusdude ne les donne pas ; variantes non précisées."
+    ],
+    "verif": "douteux"
+  }
+]

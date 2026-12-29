@@ -1,0 +1,211 @@
+[
+  {
+    "id": "eniripsa-sapeuh-055-1",
+    "classe": "Eniripsa",
+    "mode": "Terre, dommages de poussée",
+    "createur": "SAPEUH",
+    "invite": null,
+    "video": "LE7FS-hfyyQ",
+    "url": "https://www.youtube.com/watch?v=LE7FS-hfyyQ",
+    "date": "2025-06-16",
+    "version": "version non dite (2025), avant 3.8",
+    "niveau": "200",
+    "format": "Kolizéum 1v1",
+    "resume": "Un mode de mêlée qui place 1 700 à 1 900 dégâts d’un coup avec deux fioles et Cri de Guerre. SAPEUH gagne les trois combats montrés : Ouginak, Xélor et Iop.",
+    "objets": [
+      {
+        "emplacement": "bouclier",
+        "nom": "Paravoile de Mama Ayuto",
+        "verifie": true,
+        "precision": "dit « le bouclier » de la panoplie ; donne un PM"
+      }
+    ],
+    "panoplies": [
+      "Panoplie de Mama Ayuto (2 objets, dont le bouclier)",
+      "Panoplie de Corruption (nombre de pièces non dit)",
+      "Troisième panoplie : à vérifier"
+    ],
+    "dofus": [
+      "Dofus Sylvestre"
+    ],
+    "trophees": [],
+    "sorts": [
+      {
+        "nom": "Cri de Guerre",
+        "variante": null,
+        "usage": "le gros coup, avec une ou deux fioles"
+      },
+      {
+        "nom": "Peinture de Guerre",
+        "variante": null,
+        "usage": "retire 60 de résistance de poussée"
+      },
+      {
+        "nom": "Mot Stimulant",
+        "variante": null,
+        "usage": "donne les PA, ne coûte rien"
+      },
+      {
+        "nom": "Juron",
+        "variante": null,
+        "usage": "dégâts à distance"
+      },
+      {
+        "nom": "Mot Furieux",
+        "variante": null,
+        "usage": "dégâts derrière un mur, pas en diagonale"
+      },
+      {
+        "nom": "Mot de Frayeur",
+        "variante": null,
+        "usage": "complète le tour"
+      },
+      {
+        "nom": "Mot Vivifiant",
+        "variante": null,
+        "usage": "donne des PM"
+      },
+      {
+        "nom": "Mot d’Envol",
+        "variante": null,
+        "usage": "replacement"
+      },
+      {
+        "nom": "Fontaine de Jouvence",
+        "variante": null,
+        "usage": "conseillée avec ce mode, oubliée dans le troisième combat"
+      },
+      {
+        "nom": "Mot Interdit",
+        "variante": null,
+        "usage": "désenvoûte l’ennemi"
+      }
+    ],
+    "stats_visees": "Environ 1 300 de force, 110 de puissance, 45 % de critique, 400 dommages de poussée, 43 % de résistance eau.",
+    "conseils_de_jeu": [
+      "Joue ce mode sur petite carte, contre les classes de mêlée.",
+      "Boost au tour 1, gros dégâts à partir du tour 2.",
+      "Garde deux cases entre toi et la cible pour poser les fioles.",
+      "Un exo PA suffit, l’exo PM n’est pas utile."
+    ],
+    "lien_stuff": [],
+    "emplacements_nommes": 1,
+    "complet": false,
+    "manque": [
+      "La deuxième pièce Mama Ayuto",
+      "Les pièces de Corruption",
+      "Les autres emplacements",
+      "Les cinq autres Dofus ou trophées",
+      "Total de PA et de PM non dit"
+    ],
+    "incertain": [
+      "Troisième panoplie entendue « piqueurant » : introuvable sur dofusdude, à vérifier.",
+      "Niveau 200 déduit des panoplies, non dit.",
+      "Noms des sorts non vérifiés : dofusdude ne les donne pas ; variantes non précisées.",
+      "Dofus Pourpre possible (« le pour qui peut donner des dommages ») : trop mal entendu pour être compté.",
+      "Le mot Kolizéum n’est pas dit : 1v1 en PvP montré, format déduit."
+    ],
+    "verif": "corrige"
+  },
+  {
+    "id": "eniripsa-sapeuh-055-2",
+    "classe": "Eniripsa",
+    "mode": "Feu critique, Massier",
+    "createur": "SAPEUH",
+    "invite": null,
+    "video": "c8fZ0oGAWEc",
+    "url": "https://www.youtube.com/watch?v=c8fZ0oGAWEc",
+    "date": "2025-08-28",
+    "version": "version non dite (2025), avant 3.8",
+    "niveau": "200",
+    "format": "Kolizéum 1v1",
+    "resume": "Un mode feu à gros critique qui frappe en zone et se soigne avec les fioles. SAPEUH gagne les deux combats montrés, contre un Sram terre et un Iop résistant.",
+    "objets": [
+      {
+        "emplacement": "arme",
+        "nom": "Massier",
+        "verifie": true
+      },
+      {
+        "emplacement": "monture",
+        "nom": "Koliphant de Lexandre",
+        "verifie": true,
+        "precision": "dit « le petit colifant » qui donne intelligence et critique : seul Koliphant avec ces deux bonus sur dofusdude"
+      }
+    ],
+    "panoplies": [
+      "Panoplie du Bonimenteur (pièces non dites)",
+      "Panoplie de Guerre (pièces non dites)"
+    ],
+    "dofus": [
+      "Dofus Sylvestre",
+      "Dofus Ébène"
+    ],
+    "trophees": [],
+    "sorts": [
+      {
+        "nom": "Mot Turbulent",
+        "variante": null,
+        "usage": "dégâts et soin"
+      },
+      {
+        "nom": "Mot Tapageur",
+        "variante": null,
+        "usage": "attire l’ennemi vers la fiole"
+      },
+      {
+        "nom": "Mot Strident",
+        "variante": null,
+        "usage": "bons dégâts pour 5 PA"
+      },
+      {
+        "nom": "Mot Interdit",
+        "variante": null,
+        "usage": "désenvoûte l’ennemi"
+      },
+      {
+        "nom": "Mot Distrayant",
+        "variante": null,
+        "usage": "dégâts"
+      },
+      {
+        "nom": "Flamiche",
+        "variante": null,
+        "usage": "complète le tour"
+      },
+      {
+        "nom": "Mot d’Envol",
+        "variante": null,
+        "usage": "replacement"
+      },
+      {
+        "nom": "Mot Vivifiant",
+        "variante": null,
+        "usage": "donne des PM"
+      }
+    ],
+    "stats_visees": "Environ 1 300 à 1 370 d’intelligence, 12 PA, 38 % de résistance feu, 100 % de critique sur la plupart des sorts.",
+    "conseils_de_jeu": [
+      "Une seule fiole puis des sorts feu : mieux que deux fioles et le Massier.",
+      "Applique l’Ébène au contact.",
+      "Désenvoûte-toi avant de te soigner si tu es érodé.",
+      "Évite les classes à distance : tu n’as ni portée ni mobilité."
+    ],
+    "lien_stuff": [],
+    "emplacements_nommes": 2,
+    "complet": false,
+    "manque": [
+      "Toutes les pièces sauf l’arme et la monture",
+      "Les quatre autres Dofus ou trophées",
+      "Total de PM mal entendu"
+    ],
+    "incertain": [
+      "Un objet mal entendu (« laanus ») : introuvable sur dofusdude, à vérifier.",
+      "Dofus Ébène : dit « les ben » dans les sous-titres ; nom vérifié sur dofusdude.",
+      "Niveau 200 déduit des panoplies, non dit.",
+      "Noms des sorts non vérifiés : dofusdude ne les donne pas ; variantes non précisées.",
+      "Le mot Kolizéum n’est pas dit : 1v1 en PvP montré, format déduit."
+    ],
+    "verif": "corrige"
+  }
+]
