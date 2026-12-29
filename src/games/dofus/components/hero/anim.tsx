@@ -3,10 +3,14 @@ import type { ReactNode } from "react";
 /** The moves a drawing can play. `idle` loops, the others play once and come back to rest. */
 export type HeroAnim = "none" | "idle" | "attack" | "hit";
 /** How a class strikes: a slam from above, a thrust forward, or a frenzy of quick blows. */
-export type Strike = "slam" | "thrust" | "frenzy";
-export const STRIKE_OF: Record<string, Strike> = { forgelance: "thrust", sacrieur: "frenzy" };
+export type Strike = "slam" | "thrust" | "frenzy" | "cast" | "shoot";
+export const STRIKE_OF: Record<string, Strike> = {
+  forgelance: "thrust", sacrieur: "frenzy", sram: "frenzy", zobal: "frenzy", ouginak: "frenzy",
+  feca: "cast", osamodas: "cast", xelor: "cast", eniripsa: "cast", sadida: "cast", steamer: "cast", eliotrope: "cast", huppermage: "cast", bellaphone: "cast",
+  cra: "shoot", roublard: "shoot",
+};
 /** How long each one-shot move lasts, so that a screen can chain them. */
-export const ANIM_MS = { slam: 900, thrust: 800, frenzy: 1000, hit: 700 } as const;
+export const ANIM_MS = { slam: 900, thrust: 800, frenzy: 1000, cast: 900, shoot: 800, hit: 700 } as const;
 
 /**
  * A group that turns or moves around a joint. The joint is where the animated group sits, so the CSS keyframes only need to say
@@ -28,6 +32,8 @@ export function Streak({ strike }: { strike: Strike }) {
     slam: { d: "M107 57A150 150 0 0 1 273 294", c: "#ffb35a", w: 16 },
     thrust: { d: "M246 256L398 246M258 288L384 292M252 226L380 208", c: "#9fd8ff", w: 8 },
     frenzy: { d: "M226 112L336 330M338 120L232 336", c: "#ff5d6c", w: 11 },
+    cast: { d: "M330 118A62 62 0 1 1 329.9 118M296 150L352 118M308 190L376 190M296 232L352 262", c: "#b39bff", w: 7 },
+    shoot: { d: "M262 248L398 248M262 258L398 258M262 268L398 268", c: "#ffe28a", w: 4 },
   }[strike];
   return (
     <g className="hf-fx" pointerEvents="none">
@@ -84,15 +90,26 @@ svg.hf .hf-fx { opacity: 0; stroke-dasharray: .62 1; stroke-dashoffset: .62; fil
   @keyframes hf-slam-bal { 0% { transform: none; } 32% { transform: rotate(-20deg); } 54% { transform: rotate(14deg); } 100% { transform: none; } }
 
   /* Thrust (Forgelance): pulled back low, then driven forward in one line. */
-  svg.hf[data-anim="attack"][data-strike="thrust"] .hf-upper { animation: hf-thrust-body .8s var(--e) both; }
-  svg.hf[data-anim="attack"][data-strike="thrust"] .hf-head { animation: hf-thrust-head .8s var(--e) both; }
-  svg.hf[data-anim="attack"][data-strike="thrust"] .hf-armL { animation: hf-thrust-arm .8s cubic-bezier(.6,0,.2,1) both; }
-  svg.hf[data-anim="attack"][data-strike="thrust"] .hf-armR { animation: hf-thrust-bal .8s var(--e) both; }
-  svg.hf[data-anim="attack"][data-strike="thrust"] .hf-fx { animation: hf-streak .4s .36s ease-out both; }
+  svg.hf[data-anim="attack"]:is([data-strike="thrust"],[data-strike="shoot"]) .hf-upper { animation: hf-thrust-body .8s var(--e) both; }
+  svg.hf[data-anim="attack"]:is([data-strike="thrust"],[data-strike="shoot"]) .hf-head { animation: hf-thrust-head .8s var(--e) both; }
+  svg.hf[data-anim="attack"]:is([data-strike="thrust"],[data-strike="shoot"]) .hf-armL { animation: hf-thrust-arm .8s cubic-bezier(.6,0,.2,1) both; }
+  svg.hf[data-anim="attack"]:is([data-strike="thrust"],[data-strike="shoot"]) .hf-armR { animation: hf-thrust-bal .8s var(--e) both; }
+  svg.hf[data-anim="attack"]:is([data-strike="thrust"],[data-strike="shoot"]) .hf-fx { animation: hf-streak .4s .36s ease-out both; }
   @keyframes hf-thrust-body { 0% { transform: none; } 34% { transform: translate(-12px,7px) rotate(-7deg) scale(1,.96); } 50% { transform: translate(30px,5px) rotate(11deg) scale(1,.97); } 75% { transform: translate(20px,3px) rotate(6deg); } 100% { transform: none; } }
   @keyframes hf-thrust-head { 0% { transform: none; } 34% { transform: rotate(6deg); } 50% { transform: translate(5px,2px) rotate(-7deg); } 100% { transform: none; } }
   @keyframes hf-thrust-arm { 0% { transform: none; } 34% { transform: rotate(46deg); } 50% { transform: rotate(-104deg); } 78% { transform: rotate(-100deg); } 100% { transform: none; } }
   @keyframes hf-thrust-bal { 0% { transform: none; } 34% { transform: rotate(14deg); } 50% { transform: rotate(-22deg); } 100% { transform: none; } }
+
+  /* Cast (casters): both hands rise, the free one reaches forward and a burst leaves the fingers. */
+  svg.hf[data-anim="attack"][data-strike="cast"] .hf-upper { animation: hf-cast-body .9s var(--e) both; }
+  svg.hf[data-anim="attack"][data-strike="cast"] .hf-head { animation: hf-cast-head .9s var(--e) both; }
+  svg.hf[data-anim="attack"][data-strike="cast"] .hf-armL { animation: hf-cast-arm .9s cubic-bezier(.5,0,.3,1) both; }
+  svg.hf[data-anim="attack"][data-strike="cast"] .hf-armR { animation: hf-cast-armr .9s var(--e) both; }
+  svg.hf[data-anim="attack"][data-strike="cast"] .hf-fx { animation: hf-streak .55s .42s ease-out both; }
+  @keyframes hf-cast-body { 0% { transform: none; } 32% { transform: translate(-6px,2px) rotate(-6deg); } 52% { transform: translate(8px,2px) rotate(6deg); } 80% { transform: translate(4px,0) rotate(3deg); } 100% { transform: none; } }
+  @keyframes hf-cast-head { 0% { transform: none; } 32% { transform: rotate(-6deg); } 52% { transform: rotate(-3deg); } 100% { transform: none; } }
+  @keyframes hf-cast-arm { 0% { transform: none; } 30% { transform: rotate(64deg); } 52% { transform: rotate(206deg); } 80% { transform: rotate(206deg); } 100% { transform: rotate(360deg); } }
+  @keyframes hf-cast-armr { 0% { transform: none; } 30% { transform: rotate(-46deg); } 52% { transform: rotate(-82deg); } 80% { transform: rotate(-82deg); } 100% { transform: none; } }
 
   /* Frenzy (Sacrieur): both arms in quick turns, the whole body shaking with rage and pain. */
   svg.hf[data-anim="attack"][data-strike="frenzy"] .hf-all { animation: hf-rage 1s linear both; }

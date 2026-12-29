@@ -221,7 +221,7 @@ function Winner({ s, L, name, num, oneElement }: { s: Scored; L: ClassMatchLabel
     <section aria-labelledby="cm-result" aria-live="polite" className="space-y-4 rounded-2xl border-2 border-brand bg-card p-4 sm:p-6">
       <p className="text-sm font-semibold text-brand-text">{L.yourClass}</p>
       <div className="flex flex-col items-center gap-4 text-center sm:flex-row sm:text-left">
-        <ClassFigure cls={s.cls} sex="m" icons={{}} label={name(s.cls)} className="h-40 w-32 shrink-0 sm:h-56 sm:w-48" />
+        <ClassFigure cls={s.cls} sex="m" icons={{}} label={name(s.cls)} className="h-40 w-32 shrink-0 sm:h-56 sm:w-48" alive />
         <div className="space-y-2">
           <h2 id="cm-result" className="text-3xl font-bold tracking-tight sm:text-4xl">{name(s.cls)}</h2>
           <p className="text-lg font-semibold text-brand-text">{L[`mode_${s.mode}`]}</p>

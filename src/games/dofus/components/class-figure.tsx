@@ -5,18 +5,18 @@ import { ART_HOLDS, officialArt } from "../look";
 import type { SlotId } from "../model";
 import { HeroFigure } from "./hero/hero-figure";
 
-type FigureProps = { cls: string; sex: "m" | "f"; icons: Partial<Record<SlotId, string>>; label: string; className?: string };
+type FigureProps = { cls: string; sex: "m" | "f"; icons: Partial<Record<SlotId, string>>; label: string; className?: string; /** Breathes and answers a click with a blow then a hit (our drawing only). */ alive?: boolean };
 
 /** What shows on the character, the rest stays in its place around it (Martin's choice): hat, cape, shield, and the pet or mount beside it. */
 const SHOWN: SlotId[] = ["hat", "cloak", "shield", "pet", "mount"];
 
 /** The character of a class: Ankama's picture when we may show one, else (switch off, class without one, picture that fails) our own drawing. */
-export function ClassFigure({ icons: all, ...props }: FigureProps) {
+export function ClassFigure({ icons: all, alive, ...props }: FigureProps) {
   const icons = Object.fromEntries(SHOWN.flatMap((s) => (all[s] ? [[s, all[s]]] : []))) as FigureProps["icons"];
   const art = officialArt(props.cls, props.sex);
   const [failed, setFailed] = useState("");
   const hold = ART_HOLDS[props.cls]?.[props.sex];
-  if (!art || !hold || failed === art.src) return <HeroFigure {...props} icons={icons} />;
+  if (!art || !hold || failed === art.src) return <HeroFigure {...props} icons={icons} interactive={alive} />;
   const [headX, headY, handX, handY] = hold;
   const item = (slot: SlotId, x: number, y: number, size: number) =>
     icons[slot] && <image key={slot + icons[slot]} href={icons[slot]} x={x - size / 2} y={y - size / 2} width={size} height={size} />;
