@@ -1,0 +1,1693 @@
+[
+  {
+    "id": "iop-infiniteaz-1",
+    "classe": "Iop",
+    "mode": "Eau mêlée, Reine des Voleurs et Chevalier de Glace",
+    "createur": "infiniteaz",
+    "invite": null,
+    "video": "QsrlJj3OAjw",
+    "url": "https://www.youtube.com/watch?v=QsrlJj3OAjw",
+    "date": "2026-12-28",
+    "version": "depuis 3.8",
+    "niveau": "200",
+    "format": "Kolizéum 1v1",
+    "resume": "Un mode eau de mêlée à environ 1 600 de statistiques, bâti sur deux panoplies de trois pièces et trois objets légendaires. Il entre vite, érode, puis finit avec Fendoir et l’Épée du Jugement.",
+    "objets": [
+      {
+        "emplacement": "coiffe",
+        "nom": "Coiffe de la Reine des Voleurs",
+        "verifie": true,
+        "precision": "passée en eau avec une dracorune"
+      },
+      {
+        "emplacement": "cape",
+        "nom": "Bravoure de Rykke Errel",
+        "verifie": true,
+        "precision": "sans elle : Cape de Mantaze"
+      },
+      {
+        "emplacement": "amulette",
+        "nom": "Amour d’Helséphine",
+        "verifie": true,
+        "precision": "sans elle : Amulette de Shokkoth"
+      },
+      {
+        "emplacement": "anneau 1",
+        "nom": "Ponctualité d’Henual",
+        "verifie": true,
+        "precision": "rend 1 PA sur Bond"
+      },
+      {
+        "emplacement": "anneau 2",
+        "nom": "Ceste gelé du Chevalier de Glace",
+        "verifie": true,
+        "precision": "exo PM et vitalité"
+      },
+      {
+        "emplacement": "ceinture",
+        "nom": "Ceinture de la Reine des Voleurs",
+        "verifie": true
+      },
+      {
+        "emplacement": "bottes",
+        "nom": "Bottes de la Reine des Voleurs",
+        "verifie": true,
+        "precision": "ou Clairvoyance de Mériana pour 5 % de dommages aux sorts"
+      },
+      {
+        "emplacement": "arme",
+        "nom": "Lame givrée du Chevalier de Glace",
+        "verifie": true
+      },
+      {
+        "emplacement": "bouclier",
+        "nom": "Pavois frigorifié du Chevalier de Glace",
+        "verifie": true,
+        "precision": "en vitalité"
+      },
+      {
+        "emplacement": "monture",
+        "nom": "Dragodinde Ivoire",
+        "verifie": true,
+        "precision": "seconde couleur non comprise ; ou Muldo Azur et Ébène pour 1 PM et des dommages eau ; ou Dragodinde en armure pour encaisser"
+      }
+    ],
+    "panoplies": [
+      "Panoplie de la Reine des Voleurs (3 objets)",
+      "Panoplie du Chevalier de Glace (3 objets)"
+    ],
+    "dofus": [
+      "Dofus Argenté Scintillant",
+      "Dofus Ivoire",
+      "Dofus Pourpre",
+      "Dofus Sylvestre",
+      "Dofus Ébène",
+      "Dokoko"
+    ],
+    "trophees": [],
+    "sorts": [
+      {
+        "nom": "Fendoir",
+        "variante": null,
+        "usage": "gros dégâts de zone, donne aussi du bouclier"
+      },
+      {
+        "nom": "Épée du Jugement",
+        "variante": null,
+        "usage": "coup retardé, à poser sur une cible érodée"
+      },
+      {
+        "nom": "Puissance",
+        "variante": null,
+        "usage": "boost avant le gros tour"
+      },
+      {
+        "nom": "Précipitation",
+        "variante": null,
+        "usage": "plus de PA pour le gros tour"
+      },
+      {
+        "nom": "Bond",
+        "variante": null,
+        "usage": "entrée au contact, coûte 3 PA avec Henual"
+      },
+      {
+        "nom": "Fustigation",
+        "variante": null,
+        "usage": "érosion"
+      },
+      {
+        "nom": "Ferveur",
+        "variante": null,
+        "usage": "frappe après l’Épée du Jugement"
+      },
+      {
+        "nom": "Vertu",
+        "variante": null,
+        "usage": "bouclier avant le gros tour adverse"
+      }
+    ],
+    "stats_visees": "5 467 points de vie, 12 PA, 5 PM, 4 PO, environ 1 600 de statistiques avec le Sylvestre, 103 dommages eau, 87 d’esquive PA. Résistances annoncées : 11 / 46 / 39 / 41 / 21 %.",
+    "conseils_de_jeu": [
+      "Érode d’abord, puis laisse tomber l’Épée du Jugement.",
+      "Cherche un Fendoir sur plusieurs cibles : il tape et te donne du bouclier.",
+      "Garde Vertu pour le tour où l’adversaire va frapper fort.",
+      "Retire les lignes de dommages neutre et terre pour mettre de la vitalité.",
+      "Mets l’Abyssal quand tu as besoin de mobilité."
+    ],
+    "lien_stuff": [
+      "https://duffus.fr/infi"
+    ],
+    "emplacements_nommes": 10,
+    "complet": true,
+    "manque": [
+      "Seconde couleur de la dragodinde",
+      "Variantes de sorts non précisées"
+    ],
+    "incertain": [
+      "« dragodinde et ivoire » : la seconde couleur n’est pas audible.",
+      "L’anneau et l’arme du Chevalier de Glace sont reconnus par la panoplie et l’emplacement.",
+      "Noms de sorts tirés des sous-titres, non vérifiés (dofusdude ne donne pas les sorts) ; variantes non précisées.",
+      "Lien général vers tous les stuffs du créateur, pas propre à cette vidéo ; noté, non visité."
+    ],
+    "verif": "corrige"
+  },
+  {
+    "id": "iop-infiniteaz-2",
+    "classe": "Iop",
+    "mode": "Terre mêlée, Colère de Iop avec les Stigmates d’Eresh",
+    "createur": "infiniteaz",
+    "invite": null,
+    "video": "i85UwaQFoII",
+    "url": "https://www.youtube.com/watch?v=i85UwaQFoII",
+    "date": "2026-12-16",
+    "version": "depuis 3.8",
+    "niveau": "200",
+    "format": "Kolizéum 1v1",
+    "resume": "Tout est fait pour une énorme Colère de Iop au contact. Deux pièces d’Eresh donnent l’effet du Dofus Ébène sans prendre de place de Dofus.",
+    "objets": [
+      {
+        "emplacement": "coiffe",
+        "nom": "Diadème d’Eresh",
+        "verifie": true
+      },
+      {
+        "emplacement": "cape",
+        "nom": "Bravoure de Rykke Errel",
+        "verifie": true
+      },
+      {
+        "emplacement": "amulette",
+        "nom": "Amour d’Helséphine",
+        "verifie": true
+      },
+      {
+        "emplacement": "anneau 1",
+        "nom": "Ponctualité d’Henual",
+        "verifie": true,
+        "precision": "sans elle : Goulano, avec le Goulclier en bouclier"
+      },
+      {
+        "emplacement": "anneau 2",
+        "nom": "Anneau en Grithril",
+        "verifie": true
+      },
+      {
+        "emplacement": "ceinture",
+        "nom": "Ceinture en Grithril",
+        "verifie": true
+      },
+      {
+        "emplacement": "bottes",
+        "nom": "Clairvoyance de Mériana",
+        "verifie": true,
+        "precision": "avec des dommages aux sorts"
+      },
+      {
+        "emplacement": "arme",
+        "nom": "Faux d’Eresh",
+        "verifie": true,
+        "precision": "dégâts neutres avec vol de vie"
+      },
+      {
+        "emplacement": "bouclier",
+        "nom": "Paravoile de Mama Ayuto",
+        "verifie": true,
+        "precision": "place assez libre, prise pour le PM"
+      },
+      {
+        "emplacement": "monture",
+        "nom": "Dragodinde Ivoire et Pourpre",
+        "verifie": true
+      }
+    ],
+    "panoplies": [
+      "Stigmates d’Eresh (2 objets)",
+      "Grithriloplie (2 objets)"
+    ],
+    "dofus": [
+      "Dofus Argenté Scintillant",
+      "Dofus Ocre",
+      "Dofus Sylvestre",
+      "Dofus Pourpre",
+      "Dofus Ivoire"
+    ],
+    "trophees": [
+      "Forcené majeur"
+    ],
+    "sorts": [
+      {
+        "nom": "Colère de Iop",
+        "variante": null,
+        "usage": "le coup principal ; le premier lancer prépare le second"
+      },
+      {
+        "nom": "Puissance",
+        "variante": null,
+        "usage": "boost avant la Colère"
+      },
+      {
+        "nom": "Massacre",
+        "variante": null,
+        "usage": "boost pour tuer sur une seule fenêtre"
+      },
+      {
+        "nom": "Vertu",
+        "variante": null,
+        "usage": "bouclier, conseillé dans la plupart des combats"
+      },
+      {
+        "nom": "Duel",
+        "variante": null,
+        "usage": "bloque la cible le tour avant la Colère"
+      },
+      {
+        "nom": "Bond",
+        "variante": null,
+        "usage": "entrée au contact"
+      },
+      {
+        "nom": "Pugilat",
+        "variante": null,
+        "usage": "charge le bonus à distance de l’Ébène"
+      }
+    ],
+    "stats_visees": "12 PA, 6 PM, environ 1 300 de statistiques avant le Sylvestre, 27 % de dommages au contact avec les sorts, 141 de fuite. Résistances annoncées : 28 / 31 / 33 / 25 / 35 %.",
+    "conseils_de_jeu": [
+      "Lance une première Colère de Iop tôt : elle prépare la seconde, bien plus forte.",
+      "Charge l’Ébène avec des coups à distance avant ton gros tour au contact.",
+      "Mets Duel un tour avant le retour de la Colère pour que la cible ne parte pas.",
+      "Prends Vertu dans la plupart des combats, Massacre si tu n’auras qu’une occasion.",
+      "Ne lance pas Vertu juste avant un désenvoûtement."
+    ],
+    "lien_stuff": [
+      "https://duffus.fr/infi"
+    ],
+    "emplacements_nommes": 10,
+    "complet": true,
+    "manque": [
+      "Variantes de sorts non précisées"
+    ],
+    "incertain": [
+      "« force des majeurs » = Forcené majeur (trophée de force).",
+      "Les noms des légendaires sont très déformés dans les sous-titres ; recoupés avec dofusdude.",
+      "Noms de sorts tirés des sous-titres, non vérifiés (dofusdude ne donne pas les sorts) ; variantes non précisées.",
+      "Lien général vers tous les stuffs du créateur, pas propre à cette vidéo ; noté, non visité.",
+      "« Bouboule plus anneau Goule » = Goulclier et Goulano, de la Panoplie de la Goule."
+    ],
+    "verif": "corrige"
+  },
+  {
+    "id": "iop-sapeuh-1",
+    "classe": "Iop",
+    "mode": "Feu critique, double Tumulte avec le Marteau de Guira",
+    "createur": "SAPEUH1",
+    "invite": null,
+    "video": "dKDwxB8SqCI",
+    "url": "https://www.youtube.com/watch?v=dKDwxB8SqCI",
+    "date": "2026-12-17",
+    "version": "depuis 3.8",
+    "niveau": "200",
+    "format": "Kolizéum 3v3",
+    "resume": "Un mode feu de zone qui vise un énorme tour 3 : Conquête, Tumulte, puis le Marteau de Guira qui frappe à une case d’écart. Le créateur le trouve solide et amusant, pas surpuissant.",
+    "objets": [
+      {
+        "emplacement": "coiffe",
+        "nom": "Heaume de Guerre",
+        "verifie": true
+      },
+      {
+        "emplacement": "cape",
+        "nom": "Cape Ovri",
+        "verifie": true,
+        "precision": "dracorune : force changée en intelligence"
+      },
+      {
+        "emplacement": "anneau 1",
+        "nom": "Ceste de Guerre",
+        "verifie": true
+      },
+      {
+        "emplacement": "anneau 2",
+        "nom": "Sceau de Guira",
+        "verifie": true
+      },
+      {
+        "emplacement": "ceinture",
+        "nom": "Sangle Ouare",
+        "verifie": true,
+        "precision": "chance à changer en intelligence avec une dracorune"
+      },
+      {
+        "emplacement": "bottes",
+        "nom": "Solerets de Guerre",
+        "verifie": true
+      },
+      {
+        "emplacement": "arme",
+        "nom": "Marteau de Guira",
+        "verifie": true,
+        "precision": "5 PA, frappe à une case d’écart"
+      },
+      {
+        "emplacement": "bouclier",
+        "nom": "Forteresse de Guerre",
+        "verifie": true
+      },
+      {
+        "emplacement": "monture",
+        "nom": "Dragodinde Émeraude et Orchidée",
+        "verifie": true,
+        "precision": "il dit « dragodinde critique et intelligence »"
+      }
+    ],
+    "panoplies": [
+      "Cendres de Guira (2 objets, effet du Dofus Pourpre)",
+      "Panoplie de Guerre (4 objets)",
+      "Panoplie du Bonimenteur"
+    ],
+    "dofus": [
+      "Prytek",
+      "Dofus Nébuleux",
+      "Dofus Turquoise",
+      "Dofus Ivoire",
+      "Dofus Ocre"
+    ],
+    "trophees": [
+      "Savant"
+    ],
+    "sorts": [
+      {
+        "nom": "Conquête",
+        "variante": null,
+        "usage": "cible posée pour renvoyer les dégâts"
+      },
+      {
+        "nom": "Tumulte",
+        "variante": null,
+        "usage": "gros coup de zone, avant le marteau"
+      },
+      {
+        "nom": "Rassemblement",
+        "variante": null,
+        "usage": "regroupe avant la zone"
+      },
+      {
+        "nom": "Épée Destructrice",
+        "variante": null,
+        "usage": "érosion au tour 1"
+      },
+      {
+        "nom": "Puissance",
+        "variante": null,
+        "usage": "à lancer juste avant le gros tour"
+      },
+      {
+        "nom": "Sentence",
+        "variante": null,
+        "usage": "dégâts à distance"
+      },
+      {
+        "nom": "Vertu",
+        "variante": null,
+        "usage": "protection après le gros tour"
+      }
+    ],
+    "stats_visees": "Environ 1 200 d’intelligence, 250 de puissance, 100 dommages feu, 112 dommages critiques, presque 100 % de critique.",
+    "conseils_de_jeu": [
+      "Garde 9 PA pour enchaîner Tumulte et le marteau.",
+      "Surveille la vie de ta Conquête : si elle meurt, tu perds son renvoi de dégâts.",
+      "Contre un Huppermage, attends le dernier moment pour lancer Puissance.",
+      "Sans Nébuleux, mets un Forgelave et frappe dès le tour 2.",
+      "Après ton gros tour, lance Vertu pour garder l’avance."
+    ],
+    "lien_stuff": [],
+    "emplacements_nommes": 9,
+    "complet": true,
+    "manque": [
+      "Amulette non nommée (peut-être le Talisman Songe, dernière pièce du Bonimenteur)",
+      "Variantes de sorts non précisées"
+    ],
+    "incertain": [
+      "La couleur de la dragodinde est déduite : il dit « critique et intelligence », et Émeraude et Orchidée est la seule dragodinde qui donne les deux.",
+      "Il dit jouer la Panoplie de Guerre « en entière » : elle compte quatre pièces, celles de la fiche.",
+      "« savon » = trophée Savant ; niveau du trophée non dit.",
+      "Noms de sorts tirés des sous-titres, non vérifiés (dofusdude ne donne pas les sorts) ; variantes non précisées.",
+      "Version de la Prytek (Brillante, Mate ou Iridescente) non dite.",
+      "Vidéo absente de la liste des dates ; date reprise de l’analyse déjà vérifiée (lot 020), et il parle bien de la mise à jour 3.8."
+    ],
+    "verif": "corrige"
+  },
+  {
+    "id": "forgelance-infiniteaz-1",
+    "classe": "Forgelance",
+    "mode": "Feu, 1 800 de statistiques avec dracorunes",
+    "createur": "infiniteaz",
+    "invite": null,
+    "video": "4oMTUzJ4qec",
+    "url": "https://www.youtube.com/watch?v=4oMTUzJ4qec",
+    "date": "2026-12-24",
+    "version": "depuis 3.8",
+    "niveau": "200",
+    "format": "Kolizéum 1v1",
+    "resume": "Un mode feu très offensif, avec trois objets passés en intelligence par dracorune. Les PA et PM sont déjà là : les six places de Dofus sont libres.",
+    "objets": [
+      {
+        "emplacement": "coiffe",
+        "nom": "Heaume de Guerre",
+        "verifie": true,
+        "precision": "dommages distance"
+      },
+      {
+        "emplacement": "cape",
+        "nom": "Cape Ovri",
+        "verifie": true,
+        "precision": "dracorune intelligence ; version plus offensive : Noblesse de Jahash Jurgen avec un Dofus Ocre"
+      },
+      {
+        "emplacement": "amulette",
+        "nom": "Talisman Songe",
+        "verifie": true
+      },
+      {
+        "emplacement": "anneau 1",
+        "nom": "Malédiction du Vénérable Endormi",
+        "verifie": true,
+        "precision": "exo PA"
+      },
+      {
+        "emplacement": "anneau 2",
+        "nom": "Ceste de Guerre",
+        "verifie": true,
+        "precision": "exo PM, vitalité"
+      },
+      {
+        "emplacement": "ceinture",
+        "nom": "Sangle Ouare",
+        "verifie": true,
+        "precision": "dracorune intelligence, 2 % de dommages aux sorts"
+      },
+      {
+        "emplacement": "bottes",
+        "nom": "Clairvoyance de Mériana",
+        "verifie": true,
+        "precision": "sans elle : Solerets de Guerre et la coiffe du Vénérable Endormi"
+      },
+      {
+        "emplacement": "arme",
+        "nom": "Arc du Vénérable Endormi",
+        "verifie": true,
+        "precision": "dracorune intelligence"
+      },
+      {
+        "emplacement": "bouclier",
+        "nom": "Forteresse de Guerre",
+        "verifie": true,
+        "precision": "vitalité"
+      },
+      {
+        "emplacement": "monture",
+        "nom": "Dragodinde Ivoire et Orchidée",
+        "verifie": true
+      }
+    ],
+    "panoplies": [
+      "Panoplie du Bonimenteur (3 objets)",
+      "Panoplie de Guerre (3 objets)",
+      "Panoplie du Vénérable Endormi (2 objets)"
+    ],
+    "dofus": [
+      "Dofus Argenté Scintillant",
+      "Dofus Ébène",
+      "Dofus Ivoire",
+      "Dofus Pourpre",
+      "Dofus Sylvestre",
+      "Dofus Turquoise"
+    ],
+    "trophees": [],
+    "sorts": [
+      {
+        "nom": "Lance à Incendie",
+        "variante": null,
+        "usage": "à charger au début ; de plus en plus forte"
+      },
+      {
+        "nom": "Muspel",
+        "variante": null,
+        "usage": "gros coup de zone"
+      },
+      {
+        "nom": "Fer Rouge",
+        "variante": null,
+        "usage": "affaiblit la cible avant les lances"
+      },
+      {
+        "nom": "Estoc Brûlant",
+        "variante": null,
+        "usage": "coup au contact"
+      },
+      {
+        "nom": "Vajra",
+        "variante": null,
+        "usage": "dégâts et soin"
+      },
+      {
+        "nom": "Étreinte de Valkyr",
+        "variante": null,
+        "usage": "réduit les dégâts reçus et érode l’attaquant"
+      },
+      {
+        "nom": "Fente",
+        "variante": null,
+        "usage": "déplacement"
+      }
+    ],
+    "stats_visees": "6 PM, 66 % de critique, 54 dommages critiques, 1 721 de statistiques avant le Sylvestre, 9 % de dommages aux sorts et 1 % à distance. Résistances annoncées : 19 / 32 / 40 / 42 / 40 %.",
+    "conseils_de_jeu": [
+      "Charge Lance à Incendie les premiers tours, même sans toucher l’ennemi.",
+      "Trois lances bien chargées au même tour suffisent souvent à tuer.",
+      "Regarde si ton Ébène est chargé en mêlée ou à distance avant de te placer.",
+      "S’il fonce sur toi, lance Étreinte de Valkyr.",
+      "Pour jouer haut en 1v1, il dit de chercher une version avec le Massier."
+    ],
+    "lien_stuff": [
+      "https://duffus.fr/infi"
+    ],
+    "emplacements_nommes": 10,
+    "complet": true,
+    "manque": [
+      "Variantes de sorts non précisées"
+    ],
+    "incertain": [
+      "« massaï » = Massier, l’arme qui manque selon lui pour le 1v1 de haut niveau.",
+      "Noms de sorts tirés des sous-titres, non vérifiés (dofusdude ne donne pas les sorts) ; variantes non précisées.",
+      "Lien général vers tous les stuffs du créateur, pas propre à cette vidéo ; noté, non visité."
+    ],
+    "verif": "corrige"
+  },
+  {
+    "id": "forgelance-infi-1",
+    "classe": "Forgelance",
+    "mode": "Dommages de poussée",
+    "createur": "INFI",
+    "invite": null,
+    "video": "_YXtVLQnCU8",
+    "url": "https://www.youtube.com/watch?v=_YXtVLQnCU8",
+    "date": "2026-11-01",
+    "version": "avant 3.8",
+    "niveau": "200",
+    "format": "Kolizéum 1v1",
+    "resume": "Un mode tout en dommages de poussée : 580 au départ, près de 700 en combat. Contre un mur, il annonce environ 4 000 dégâts sans forcer.",
+    "objets": [
+      {
+        "emplacement": "coiffe",
+        "nom": "Diadème de Ganymède",
+        "verifie": true,
+        "precision": "ou Casque Dragoeuf pour plus de résistances"
+      },
+      {
+        "emplacement": "cape",
+        "nom": "Parure du Vautour",
+        "verifie": true
+      },
+      {
+        "emplacement": "amulette",
+        "nom": "Amour d’Helséphine",
+        "verifie": true,
+        "precision": "ou Collier de Gargandyas pour plus de portée"
+      },
+      {
+        "emplacement": "anneau 1",
+        "nom": "Bague Instable",
+        "verifie": true
+      },
+      {
+        "emplacement": "anneau 2",
+        "nom": "Anneau Instable",
+        "verifie": true
+      },
+      {
+        "emplacement": "ceinture",
+        "nom": "Audace de Dodge",
+        "verifie": true
+      },
+      {
+        "emplacement": "bottes",
+        "nom": "Bottes du Cul Botté",
+        "verifie": true
+      },
+      {
+        "emplacement": "arme",
+        "nom": "Lance-Éclair de Menalt",
+        "verifie": true,
+        "precision": "bouger ajoute des dommages de poussée"
+      },
+      {
+        "emplacement": "bouclier",
+        "nom": "Bélier de Gargandyas",
+        "verifie": true
+      },
+      {
+        "emplacement": "familier",
+        "nom": "Tatouf",
+        "verifie": true
+      }
+    ],
+    "panoplies": [
+      "Panoplie Instable (2 objets)"
+    ],
+    "dofus": [
+      "Dofus Ivoire",
+      "Dofus Ocre",
+      "Dofus Abyssal"
+    ],
+    "trophees": [
+      "Pousseur majeur"
+    ],
+    "sorts": [
+      {
+        "nom": "Dégagement",
+        "variante": null,
+        "usage": "pousse la cible, à finir contre un mur"
+      },
+      {
+        "nom": "Charge Héroïque",
+        "variante": null,
+        "usage": "gros coup contre un mur"
+      },
+      {
+        "nom": "Libération",
+        "variante": null,
+        "usage": "poussée de plus ; il oublie souvent de la mettre dans sa barre"
+      },
+      {
+        "nom": "Lance Cyclone",
+        "variante": null,
+        "usage": "mobilité et mise en place"
+      },
+      {
+        "nom": "Crépuscule",
+        "variante": null,
+        "usage": "érosion"
+      },
+      {
+        "nom": "Étreinte de Valkyr",
+        "variante": null,
+        "usage": "protection et érosion"
+      },
+      {
+        "nom": "Renommée",
+        "variante": null,
+        "usage": "petit soin en fin de tour"
+      }
+    ],
+    "stats_visees": "580 dommages de poussée, puis environ 700 en combat ; environ 30 % de résistance partout, bonne initiative et bonnes esquives.",
+    "conseils_de_jeu": [
+      "Dépense tes PM avant de pousser : la lance augmente alors tes dommages.",
+      "Amène la cible devant un mur, puis enchaîne tes poussées.",
+      "Reste au milieu de la carte pour agir au tour suivant.",
+      "Contre un Huppermage, frappe de loin et laisse-le venir.",
+      "Avec le Casque Dragoeuf, échange un trophée ou l’Abyssal contre un Forgelave ou une Prycipithon Iridescente."
+    ],
+    "lien_stuff": [
+      "https://duffus.fr/infi"
+    ],
+    "emplacements_nommes": 10,
+    "complet": true,
+    "manque": [
+      "Les deux autres trophées de poussée ne sont pas nommés",
+      "Variantes de sorts non précisées"
+    ],
+    "incertain": [
+      "Il parle de deux, puis de trois trophées de poussée ; seul « pousseur » est nommé, et son niveau (majeur) est déduit.",
+      "Il commence avec le Collier de Gargandyas et finit par préférer l’Amour d’Helséphine : la fiche suit sa version finale.",
+      "Noms de sorts tirés des sous-titres, non vérifiés (dofusdude ne donne pas les sorts) ; variantes non précisées.",
+      "Lien général vers tous les stuffs du créateur, pas propre à cette vidéo ; noté, non visité.",
+      "« précipiton » = Prycipithon ; « casque drag » = Casque Dragoeuf."
+    ],
+    "verif": "corrige"
+  },
+  {
+    "id": "forgelance-nevalon-1",
+    "classe": "Forgelance",
+    "mode": "Feu critique, Guerre et Rhoarim",
+    "createur": "Nevalon",
+    "invite": null,
+    "video": "GAZGI2Kblxk",
+    "url": "https://www.youtube.com/watch?v=GAZGI2Kblxk",
+    "date": "2026-11-12",
+    "version": "avant 3.8",
+    "niveau": "200",
+    "format": "Kolizéum 3v3",
+    "resume": "Un mode feu critique solide pour le 3v3, avec Muspel à 100 % de critique. L’Amour d’Helséphine soigne les alliés proches sans y penser.",
+    "objets": [
+      {
+        "emplacement": "coiffe",
+        "nom": "Heaume de Guerre",
+        "verifie": true
+      },
+      {
+        "emplacement": "cape",
+        "nom": "Manteau du Vénérable Endormi",
+        "verifie": true
+      },
+      {
+        "emplacement": "amulette",
+        "nom": "Amour d’Helséphine",
+        "verifie": true,
+        "precision": "à la place du Collier Rhoarim"
+      },
+      {
+        "emplacement": "anneau 1",
+        "nom": "Ceste de Guerre",
+        "verifie": true
+      },
+      {
+        "emplacement": "anneau 2",
+        "nom": "Malédiction du Vénérable Endormi",
+        "verifie": true
+      },
+      {
+        "emplacement": "ceinture",
+        "nom": "Pagne Rhoarim",
+        "verifie": true
+      },
+      {
+        "emplacement": "bottes",
+        "nom": "Solerets de Guerre",
+        "verifie": true
+      },
+      {
+        "emplacement": "arme",
+        "nom": "Masse Osseuse",
+        "verifie": true
+      },
+      {
+        "emplacement": "bouclier",
+        "nom": "Forteresse de Guerre",
+        "verifie": true
+      },
+      {
+        "emplacement": "monture",
+        "nom": "Dragodinde Émeraude et Orchidée",
+        "verifie": true
+      }
+    ],
+    "panoplies": [
+      "Panoplie de Guerre (4 objets)",
+      "Panoplie Rhoarim (2 objets)",
+      "Panoplie du Vénérable Endormi (2 objets)"
+    ],
+    "dofus": [
+      "Prytek",
+      "Dofus Ivoire",
+      "Dofus Forgelave",
+      "Dofus Ocre",
+      "Dofus Turquoise"
+    ],
+    "trophees": [
+      "Savant"
+    ],
+    "sorts": [
+      {
+        "nom": "Muspel",
+        "variante": null,
+        "usage": "à garder pour deux ou trois cibles"
+      },
+      {
+        "nom": "Lance à Incendie",
+        "variante": null,
+        "usage": "à charger ; meilleure sur une seule cible"
+      },
+      {
+        "nom": "Épilogue",
+        "variante": null,
+        "usage": "pose la lance pour 1 PA, puis récupère-la"
+      },
+      {
+        "nom": "Étreinte de Valkyr",
+        "variante": null,
+        "usage": "protège l’allié qui engage et érode"
+      },
+      {
+        "nom": "Chevalerie",
+        "variante": null,
+        "usage": "PM pour un allié"
+      },
+      {
+        "nom": "Holmgang",
+        "variante": null,
+        "usage": "bloque un adversaire contre toi"
+      },
+      {
+        "nom": "Crépuscule",
+        "variante": null,
+        "usage": "érosion, à placer en début de tour"
+      }
+    ],
+    "stats_visees": "Environ 1 500 d’intelligence, plus de 5 400 points de vie, 77 % de critique, environ 30 % de résistance partout, 100 de résistance poussée avec le Forgelave. Point faible : la fuite.",
+    "conseils_de_jeu": [
+      "Ramasse ta lance dès que tu peux : tu gagnes 30 de puissance.",
+      "Garde Muspel pour au moins deux cibles.",
+      "Mets Étreinte de Valkyr sur l’allié qui va au contact.",
+      "Laisse l’érosion à un allié si l’équipe en a un.",
+      "Place l’érosion au début du tour, avant Muspel."
+    ],
+    "lien_stuff": [],
+    "emplacements_nommes": 10,
+    "complet": true,
+    "manque": [
+      "Variantes de sorts non précisées"
+    ],
+    "incertain": [
+      "Vidéo en anglais : noms français retrouvés avec dofusdude.",
+      "« int trophy » avec du critique = Savant ; niveau non dit, sans doute majeur.",
+      "Noms de sorts tirés des sous-titres, non vérifiés (dofusdude ne donne pas les sorts) ; variantes non précisées.",
+      "Version de la Prytek non dite."
+    ],
+    "verif": "corrige"
+  },
+  {
+    "id": "sacrieur-infi-1",
+    "classe": "Sacrieur",
+    "mode": "Terre, Marteau R’ture, Grithril et Volcanique",
+    "createur": "INFI",
+    "invite": null,
+    "video": "wENrg2moThw",
+    "url": "https://www.youtube.com/watch?v=wENrg2moThw",
+    "date": "2026-10-29",
+    "version": "avant 3.8",
+    "niveau": "200",
+    "format": "Kolizéum 1v1",
+    "resume": "Trois panoplies de deux pièces et trois légendaires autour du Marteau R’ture. Le mode tape fort au contact et garde de bonnes résistances ; INFI gagne 7 combats sur 8.",
+    "objets": [
+      {
+        "emplacement": "coiffe",
+        "nom": "Diadème de Ganymède",
+        "verifie": true,
+        "precision": "ou Casque en Grithril, plus solide"
+      },
+      {
+        "emplacement": "cape",
+        "nom": "Bravoure de Rykke Errel",
+        "verifie": true
+      },
+      {
+        "emplacement": "amulette",
+        "nom": "Amour d’Helséphine",
+        "verifie": true
+      },
+      {
+        "emplacement": "anneau 1",
+        "nom": "Anneau Crustique",
+        "verifie": true
+      },
+      {
+        "emplacement": "anneau 2",
+        "nom": "Anneau en Grithril",
+        "verifie": true
+      },
+      {
+        "emplacement": "ceinture",
+        "nom": "Ceinture en Grithril",
+        "verifie": true
+      },
+      {
+        "emplacement": "bottes",
+        "nom": "Sabots Volcaniques",
+        "verifie": true
+      },
+      {
+        "emplacement": "arme",
+        "nom": "Marteau R’ture",
+        "verifie": true
+      },
+      {
+        "emplacement": "bouclier",
+        "nom": "Bouclier de Solar",
+        "verifie": true
+      },
+      {
+        "emplacement": "monture",
+        "nom": "Dragodinde Ivoire et Pourpre",
+        "verifie": true
+      }
+    ],
+    "panoplies": [
+      "Panoplie des Tréfonds (2 objets)",
+      "Grithriloplie (2 objets)",
+      "Panoplie Volcanique (2 objets)"
+    ],
+    "dofus": [
+      "Dofus Ivoire",
+      "Dofus Sylvestre",
+      "Dofus Abyssal",
+      "Dofus Pourpre",
+      "Dofus Ocre",
+      "Dofoozbz"
+    ],
+    "trophees": [],
+    "sorts": [
+      {
+        "nom": "Mutilation",
+        "variante": null,
+        "usage": "boost et mise en place"
+      },
+      {
+        "nom": "Furie",
+        "variante": null,
+        "usage": "augmente les dommages, même lancée dans le vide"
+      },
+      {
+        "nom": "Décimation",
+        "variante": null,
+        "usage": "coup à distance qui prépare le contact"
+      },
+      {
+        "nom": "Afflux",
+        "variante": null,
+        "usage": "regroupe avant le coup d’arme"
+      },
+      {
+        "nom": "Entaille",
+        "variante": null,
+        "usage": "gros coup au contact"
+      },
+      {
+        "nom": "Supplice",
+        "variante": null,
+        "usage": "vol de vie pour tenir"
+      },
+      {
+        "nom": "Épée Dansante",
+        "variante": null,
+        "usage": "échange de place pour finir loin"
+      }
+    ],
+    "stats_visees": "5 053 points de vie, 12 PA, 5 PM, 1 562 à 1 578 de force et puissance, plus de 1 600 avec le Sylvestre, 10 % de dommages mêlée, 55 de résistance critique, 155 de résistance poussée. Résistances annoncées : 20 / 35 / 37 / 21 / 45 %.",
+    "conseils_de_jeu": [
+      "Charge Furie et Douleur Cuisante quand la cible est trop loin.",
+      "Fais tourner tes protections : une par tour dangereux.",
+      "Fais partir l’Ivoire adverse avec un petit sort avant le coup d’arme.",
+      "Finis loin de l’ennemi pour profiter de la cape.",
+      "Change une place de Dofus pour une Carapace selon l’élément adverse."
+    ],
+    "lien_stuff": [
+      "https://duffus.fr/infi"
+    ],
+    "emplacements_nommes": 10,
+    "complet": true,
+    "manque": [
+      "Variantes de sorts non précisées"
+    ],
+    "incertain": [
+      "Les deux pièces Volcaniques sont déduites : il ne reste que les bottes et le bouclier, donc Sabots Volcaniques et Bouclier de Solar (seules pièces possibles de la panoplie).",
+      "Sixième Dofus déduit : Dofoozbz. Le nom est mal transcrit, mais il se déclenche quand l’adversaire tue une invocation et inflige alors des dégâts, comme dans la vidéo.",
+      "Noms de sorts tirés des sous-titres, non vérifiés (dofusdude ne donne pas les sorts) ; variantes non précisées.",
+      "Lien général vers tous les stuffs du créateur, pas propre à cette vidéo ; noté, non visité."
+    ],
+    "verif": "corrige"
+  },
+  {
+    "id": "sacrieur-himaladofus-1",
+    "classe": "Sacrieur",
+    "mode": "Terre, Marteau R’ture draconisé",
+    "createur": "himaladofus",
+    "invite": null,
+    "video": "C8lX7GjxNT4",
+    "url": "https://www.youtube.com/watch?v=C8lX7GjxNT4",
+    "date": "2026-12-26",
+    "version": "depuis 3.8",
+    "niveau": "200",
+    "format": "Kolizéum 1v1",
+    "resume": "La version 3.8 du stuff terre au Marteau R’ture, avec cinq objets légendaires à effet. Avec la dragodinde en armure, il annonce 35 % de résistance partout.",
+    "objets": [
+      {
+        "emplacement": "coiffe",
+        "nom": "Couronne de Brâm Barbe-Monde",
+        "verifie": true,
+        "precision": "dommages finaux quand on te retire des PA ou PM"
+      },
+      {
+        "emplacement": "cape",
+        "nom": "Bravoure de Rykke Errel",
+        "verifie": true,
+        "precision": "dracorune : résistance terre changée en air"
+      },
+      {
+        "emplacement": "amulette",
+        "nom": "Amour d’Helséphine",
+        "verifie": true
+      },
+      {
+        "emplacement": "anneau 1",
+        "nom": "Ponctualité d’Henual",
+        "verifie": true,
+        "precision": "autre version : deux pièces de Brouce Boulgoure"
+      },
+      {
+        "emplacement": "bottes",
+        "nom": "Baleinabottes",
+        "verifie": true,
+        "precision": "dracorune : résistance eau changée en feu"
+      },
+      {
+        "emplacement": "arme",
+        "nom": "Marteau R’ture",
+        "verifie": true
+      },
+      {
+        "emplacement": "bouclier",
+        "nom": "Droiture de Fallanster",
+        "verifie": true,
+        "precision": "ou Trompe-la-Mort, plus offensif"
+      },
+      {
+        "emplacement": "monture",
+        "nom": "Dragodinde Ivoire et Pourpre",
+        "verifie": true,
+        "precision": "Dragodinde en armure si l’adversaire ne joue pas la poussée"
+      }
+    ],
+    "panoplies": [
+      "Autre version : Panoplie de Brouce Boulgoure (2 objets)"
+    ],
+    "dofus": [
+      "Dofus Pourpre",
+      "Dofus Ébène",
+      "Dofus Émeraude",
+      "Dofus Argenté Scintillant",
+      "Dofus Abyssal",
+      "Prytek"
+    ],
+    "trophees": [],
+    "sorts": [
+      {
+        "nom": "Mutilation",
+        "variante": null,
+        "usage": "protection et boost, à relancer tôt"
+      },
+      {
+        "nom": "Couronne d’Épines",
+        "variante": null,
+        "usage": "renvoie les dégâts pendant un tour"
+      },
+      {
+        "nom": "Décimation",
+        "variante": null,
+        "usage": "coup à distance avant le contact"
+      },
+      {
+        "nom": "Entaille",
+        "variante": null,
+        "usage": "gros coup au contact"
+      },
+      {
+        "nom": "Libation",
+        "variante": null,
+        "usage": "soin et bouclier"
+      },
+      {
+        "nom": "Pénitence",
+        "variante": null,
+        "usage": "dégâts et mobilité"
+      },
+      {
+        "nom": "Flamiche",
+        "variante": null,
+        "usage": "charge l’Ébène à distance"
+      }
+    ],
+    "stats_visees": "Environ 1 600 de statistiques, 25 % de résistance partout et 20 % de résistance distance ; 35 % partout avec la dragodinde en armure. Version Brouce : 1 550 de force, 10 % de dommages d’arme, 11 % en mêlée.",
+    "conseils_de_jeu": [
+      "Vise ta cible au centre du Marteau R’ture : il perd 10 % par case d’écart.",
+      "Prends la dragodinde en armure, sauf contre un mode poussée.",
+      "Relance Mutilation tôt, pas quand ta vie est déjà basse.",
+      "Au début, le Prytek te protège : profite-en pour frapper.",
+      "Fais partir l’Ivoire adverse avec un petit sort à distance."
+    ],
+    "lien_stuff": [],
+    "emplacements_nommes": 8,
+    "complet": false,
+    "manque": [
+      "Second anneau non nommé",
+      "Ceinture non nommée",
+      "Variantes de sorts non précisées"
+    ],
+    "incertain": [
+      "Les Dofus sont cités pendant les combats, pas dans une liste ; la Prytek prend la place de l’Abyssal, version non dite.",
+      "« phalange » = Droiture de Fallanster, d’après le nom de l’effet et la résistance distance.",
+      "Noms de sorts tirés des sous-titres, non vérifiés (dofusdude ne donne pas les sorts) ; variantes non précisées.",
+      "« senti », « scinti » = Dofus Argenté Scintillant."
+    ],
+    "verif": "corrige"
+  },
+  {
+    "id": "sacrieur-spitfire-1",
+    "classe": "Sacrieur",
+    "mode": "Feu de zone, Guerre et Dark Vlad",
+    "createur": "Spitfire",
+    "invite": null,
+    "video": "A7HY76e8PW0",
+    "url": "https://www.youtube.com/watch?v=A7HY76e8PW0",
+    "date": "2026-12-26",
+    "version": "depuis 3.8",
+    "niveau": "200",
+    "format": "Kolizéum 1v1, contre un Osamodas",
+    "resume": "Le mode feu que Spitfire, 27e au classement, sort contre un Osamodas. Il touche en zone et garde environ 30 % de résistance partout.",
+    "objets": [
+      {
+        "emplacement": "coiffe",
+        "nom": "Heaume de Guerre",
+        "verifie": true,
+        "precision": "exo PA"
+      },
+      {
+        "emplacement": "cape",
+        "nom": "Noblesse de Jahash Jurgen",
+        "verifie": true
+      },
+      {
+        "emplacement": "amulette",
+        "nom": "Talisman Songe",
+        "verifie": true
+      },
+      {
+        "emplacement": "anneau 1",
+        "nom": "Ceste de Guerre",
+        "verifie": true
+      },
+      {
+        "emplacement": "anneau 2",
+        "nom": "Alliance du Dark Vlad",
+        "verifie": true
+      },
+      {
+        "emplacement": "ceinture",
+        "nom": "Sangle Ouare",
+        "verifie": true,
+        "precision": "chance à changer en feu avec une dracorune"
+      },
+      {
+        "emplacement": "bottes",
+        "nom": "Solerets de Guerre",
+        "verifie": true
+      },
+      {
+        "emplacement": "arme",
+        "nom": "Flamberge du Dark Vlad",
+        "verifie": true
+      },
+      {
+        "emplacement": "monture",
+        "nom": "Volkorne Doré et Orchidée",
+        "verifie": true,
+        "precision": "sa monture la plus fréquente ; contre un Osamodas, il sort souvent un volkorne eau et résistance poussée"
+      }
+    ],
+    "panoplies": [
+      "Panoplie de Guerre (3 objets)",
+      "Panoplie du Dark Vlad (2 objets)",
+      "Panoplie du Bonimenteur (2 objets)"
+    ],
+    "dofus": [
+      "Dofus Argenté Scintillant",
+      "Dofus Forgelave",
+      "Dofus Ébène",
+      "Dofus Pourpre"
+    ],
+    "trophees": [],
+    "sorts": [
+      {
+        "nom": "Pénitence",
+        "variante": null,
+        "usage": "touche en zone les invocations"
+      },
+      {
+        "nom": "Hécatombe",
+        "variante": null,
+        "usage": "se soigner après la zone"
+      }
+    ],
+    "stats_visees": "Environ 30 % de résistance partout, 177 de résistance fixe feu. Son mode feu classique monte à 5 500 points de vie.",
+    "conseils_de_jeu": [
+      "Contre un Osamodas, cherche les zones avec Pénitence.",
+      "Mets un Forgelave si l’adversaire peut pousser.",
+      "Change de volkorne selon l’élément adverse.",
+      "Contre un Sram, prends la Bravoure de Rykke Errel et un Prytek.",
+      "Il compte remplacer Dark Vlad par la panoplie Cendres de Guira."
+    ],
+    "lien_stuff": [],
+    "emplacements_nommes": 9,
+    "complet": false,
+    "manque": [
+      "Bouclier non nommé",
+      "Dofus cités selon les adversaires, sans liste fixe pour ce mode",
+      "Variantes de sorts non précisées"
+    ],
+    "incertain": [
+      "« sangloire » = Sangle Ouare, car il parle de sa ligne de chance.",
+      "« Redgard » = Solerets de Guerre, probable.",
+      "Les quatre Dofus viennent de l’ensemble de ses modes feu.",
+      "Noms de sorts tirés des sous-titres, non vérifiés (dofusdude ne donne pas les sorts) ; variantes non précisées.",
+      "La monture exacte de ce mode n’est pas dite : il alterne."
+    ],
+    "verif": "douteux"
+  },
+  {
+    "id": "zobal-infi-1",
+    "classe": "Zobal",
+    "mode": "Air, Reliques d’Elil",
+    "createur": "INFI",
+    "invite": null,
+    "video": "RoAOue5uQ7Q",
+    "url": "https://www.youtube.com/watch?v=RoAOue5uQ7Q",
+    "date": "2026-12-13",
+    "version": "depuis 3.8",
+    "niveau": "200",
+    "format": "Kolizéum 1v1",
+    "resume": "Les trois Reliques d’Elil donnent l’effet du Dofus Émeraude et 1 PA. Le mode est très résistant, se joue au contact et ne demande aucune dracorune.",
+    "objets": [
+      {
+        "emplacement": "coiffe",
+        "nom": "Chapeau de Tournoyé",
+        "verifie": true,
+        "precision": "2 % de résistance air"
+      },
+      {
+        "emplacement": "cape",
+        "nom": "Ailes d’Elil",
+        "verifie": true,
+        "precision": "exo PM"
+      },
+      {
+        "emplacement": "amulette",
+        "nom": "Collier du Valet Veinard",
+        "verifie": true,
+        "precision": "vitalité"
+      },
+      {
+        "emplacement": "anneau 1",
+        "nom": "Gant du Valet Veinard",
+        "verifie": true,
+        "precision": "vitalité"
+      },
+      {
+        "emplacement": "anneau 2",
+        "nom": "Ponctualité d’Henual",
+        "verifie": true,
+        "precision": "exo PA ; sans elle : Alliance Gloursonne"
+      },
+      {
+        "emplacement": "ceinture",
+        "nom": "Sangle Oriole",
+        "verifie": true
+      },
+      {
+        "emplacement": "bottes",
+        "nom": "Clairvoyance de Mériana",
+        "verifie": true
+      },
+      {
+        "emplacement": "arme",
+        "nom": "Chakrams d’Elil",
+        "verifie": true,
+        "precision": "3 PA, vol de vie"
+      },
+      {
+        "emplacement": "bouclier",
+        "nom": "Pelta d’Elil",
+        "verifie": true,
+        "precision": "résistance terre"
+      },
+      {
+        "emplacement": "monture",
+        "nom": "Dragodinde Ébène et Ivoire",
+        "verifie": true,
+        "precision": "Dragodinde en armure pour encaisser"
+      }
+    ],
+    "panoplies": [
+      "Reliques d’Elil (3 objets)",
+      "Panoplie Submergée (2 objets)",
+      "Panoplie du Valet Veinard (2 objets)"
+    ],
+    "dofus": [
+      "Dofus Argenté Scintillant",
+      "Dofus Ivoire",
+      "Dofus Ébène",
+      "Dofus Sylvestre",
+      "Dofus Pourpre",
+      "Dofus Ocre"
+    ],
+    "trophees": [],
+    "sorts": [
+      {
+        "nom": "Cabriole",
+        "variante": null,
+        "usage": "déplacement ; Henual rend 1 PA"
+      },
+      {
+        "nom": "Plastron",
+        "variante": null,
+        "usage": "bouclier"
+      },
+      {
+        "nom": "Grimace",
+        "variante": null,
+        "usage": "partage les dégâts, à cacher loin"
+      },
+      {
+        "nom": "Fougue",
+        "variante": null,
+        "usage": "rend l’ennemi insoignable"
+      },
+      {
+        "nom": "Carnavalo",
+        "variante": null,
+        "usage": "dégâts et bouclier"
+      },
+      {
+        "nom": "Masque de l’Infatigable",
+        "variante": null,
+        "usage": "200 de bouclier"
+      },
+      {
+        "nom": "Picada",
+        "variante": null,
+        "usage": "dégâts et retrait de PA"
+      }
+    ],
+    "stats_visees": "12 PA, 6 PM, environ 1 460 de statistiques, 1 550 avec le Sylvestre, 128 dommages, 4 % de dommages aux sorts. Résistances annoncées : 4 / 39 / 44 / 42 / 38 %.",
+    "conseils_de_jeu": [
+      "Commence ton tour par Cabriole pour récupérer 1 PA.",
+      "Charge l’Ébène avec les dagues : elles ne coûtent que 3 PA.",
+      "Finis au contact pour profiter du bouclier de l’Émeraude.",
+      "Garde Fougue pour le moment où l’ennemi veut se soigner.",
+      "Cache Grimace derrière un obstacle."
+    ],
+    "lien_stuff": [
+      "https://duffus.fr/infi"
+    ],
+    "emplacements_nommes": 10,
+    "complet": true,
+    "manque": [
+      "Variantes de sorts non précisées"
+    ],
+    "incertain": [
+      "« vénar » = Valet Veinard ; « chapeau Tônier » = Chapeau de Tournoyé.",
+      "Ceinture : il dit seulement « panoplie submergée » pour la ceinture, donc Sangle Oriole.",
+      "Noms de sorts tirés des sous-titres, non vérifiés (dofusdude ne donne pas les sorts) ; variantes non précisées.",
+      "Lien général vers tous les stuffs du créateur, pas propre à cette vidéo ; noté, non visité."
+    ],
+    "verif": "ok"
+  },
+  {
+    "id": "zobal-infi-2",
+    "classe": "Zobal",
+    "mode": "Dommages de poussée",
+    "createur": "INFI",
+    "invite": null,
+    "video": "fNug_6QuuXQ",
+    "url": "https://www.youtube.com/watch?v=fNug_6QuuXQ",
+    "date": "2026-11-13",
+    "version": "avant 3.8",
+    "niveau": "200",
+    "format": "Kolizéum 1v1",
+    "resume": "Le stuff avec lequel INFI est arrivé en tête du classement Zobal en six combats. Il part de 550 dommages de poussée et monte vers 800. Il demande beaucoup d’objets légendaires.",
+    "objets": [
+      {
+        "emplacement": "coiffe",
+        "nom": "Diadème de Ganymède",
+        "verifie": true
+      },
+      {
+        "emplacement": "cape",
+        "nom": "Parure du Vautour",
+        "verifie": true
+      },
+      {
+        "emplacement": "amulette",
+        "nom": "Amour d’Helséphine",
+        "verifie": true
+      },
+      {
+        "emplacement": "anneau 1",
+        "nom": "Bague Instable",
+        "verifie": true
+      },
+      {
+        "emplacement": "anneau 2",
+        "nom": "Anneau Instable",
+        "verifie": true
+      },
+      {
+        "emplacement": "ceinture",
+        "nom": "Audace de Dodge",
+        "verifie": true
+      },
+      {
+        "emplacement": "bottes",
+        "nom": "Bottes du Cul Botté",
+        "verifie": true
+      },
+      {
+        "emplacement": "arme",
+        "nom": "Lance-Éclair de Menalt",
+        "verifie": true,
+        "precision": "bouger ajoute des dommages de poussée"
+      },
+      {
+        "emplacement": "bouclier",
+        "nom": "Pavois frigorifié du Chevalier de Glace",
+        "verifie": true,
+        "precision": "il conseille plutôt le Bouclier de Glourdorak"
+      },
+      {
+        "emplacement": "familier",
+        "nom": "Tatouf",
+        "verifie": true
+      }
+    ],
+    "panoplies": [
+      "Panoplie Instable (2 objets)"
+    ],
+    "dofus": [
+      "Dofus Abyssal",
+      "Dofus Ivoire",
+      "Dofus Ocre"
+    ],
+    "trophees": [
+      "Bousculeur majeur",
+      "Culbuteur majeur",
+      "Pousseur majeur"
+    ],
+    "sorts": [
+      {
+        "nom": "Boliche",
+        "variante": null,
+        "usage": "avance et pousse la cible"
+      },
+      {
+        "nom": "Bocciara",
+        "variante": null,
+        "usage": "80 dommages de poussée en plus"
+      },
+      {
+        "nom": "Masque de l’Hystérique",
+        "variante": null,
+        "usage": "80 dommages de poussée en plus"
+      },
+      {
+        "nom": "Transe",
+        "variante": null,
+        "usage": "bouclier à enchaîner avec Plastron"
+      },
+      {
+        "nom": "Plastron",
+        "variante": null,
+        "usage": "bouclier"
+      },
+      {
+        "nom": "Grimace",
+        "variante": null,
+        "usage": "partage les dégâts ; demande une invocation"
+      },
+      {
+        "nom": "Comédie",
+        "variante": null,
+        "usage": "passe de l’autre côté de la cible"
+      }
+    ],
+    "stats_visees": "550 dommages de poussée, 580 avec le Bouclier de Glourdorak, environ 800 avec les boosts, environ 600 de statistiques.",
+    "conseils_de_jeu": [
+      "Utilise tes PM avant de pousser.",
+      "Lance Masque de l’Hystérique puis Bocciara avant Boliche.",
+      "Renouvelle Bocciara quand tu ne peux pas toucher.",
+      "Attaque les tours où Ganymède est active, protège-toi les autres.",
+      "Garde une invocation dans le stuff pour poser la Grimace."
+    ],
+    "lien_stuff": [
+      "https://duffus.fr/infi"
+    ],
+    "emplacements_nommes": 10,
+    "complet": true,
+    "manque": [
+      "Variantes de sorts non précisées"
+    ],
+    "incertain": [
+      "Les noms des sorts et trophées sont déformés dans les sous-titres ; trophées recoupés avec dofusdude.",
+      "Noms de sorts tirés des sous-titres, non vérifiés (dofusdude ne donne pas les sorts) ; variantes non précisées.",
+      "Lien général vers tous les stuffs du créateur, pas propre à cette vidéo ; noté, non visité."
+    ],
+    "verif": "corrige"
+  },
+  {
+    "id": "zobal-eylips-1",
+    "classe": "Zobal",
+    "mode": "Eau et dommages de poussée, niveau 113",
+    "createur": "Eylips",
+    "invite": null,
+    "video": "trtHvmsLJ9A",
+    "url": "https://www.youtube.com/watch?v=trtHvmsLJ9A",
+    "date": "2026-11-08",
+    "version": "avant 3.8",
+    "niveau": "113",
+    "format": "Kolizéum 1v1",
+    "resume": "Un mode eau et poussée pour jouer autour du niveau 110, facile à prendre en main. Il tient grâce à ses boucliers et tape fort de près.",
+    "objets": [
+      {
+        "emplacement": "coiffe",
+        "nom": "Coiffe du Draguaindrop",
+        "verifie": true,
+        "precision": "dommages de poussée"
+      },
+      {
+        "emplacement": "cape",
+        "nom": "Abracapa Ancestrale",
+        "verifie": true
+      },
+      {
+        "emplacement": "amulette",
+        "nom": "Torque Ancestral",
+        "verifie": true
+      },
+      {
+        "emplacement": "anneau 1",
+        "nom": "Anneau Ancestral",
+        "verifie": true,
+        "precision": "exo PM"
+      },
+      {
+        "emplacement": "anneau 2",
+        "nom": "Gelano",
+        "verifie": true,
+        "precision": "vitalité"
+      },
+      {
+        "emplacement": "ceinture",
+        "nom": "Ceinture du Minotoror",
+        "verifie": true
+      },
+      {
+        "emplacement": "bottes",
+        "nom": "Bottes du Minotoror",
+        "verifie": true
+      },
+      {
+        "emplacement": "arme",
+        "nom": "Hache du Minotoror",
+        "verifie": true
+      },
+      {
+        "emplacement": "bouclier",
+        "nom": "Coupe de Dragokart",
+        "verifie": true,
+        "precision": "exo PA"
+      },
+      {
+        "emplacement": "familier",
+        "nom": "Écumouth",
+        "verifie": true,
+        "precision": "chance et dommages de poussée ; nom déduit"
+      }
+    ],
+    "panoplies": [
+      "Panoplie Ancestrale (3 objets)",
+      "Panoplie du Minotoror (3 objets)"
+    ],
+    "dofus": [
+      "Dofus Pourpre",
+      "Dolmanax",
+      "Dofus Émeraude",
+      "Dokoko"
+    ],
+    "trophees": [
+      "Bousculeur",
+      "Voyageur"
+    ],
+    "sorts": [
+      {
+        "nom": "Transe",
+        "variante": null,
+        "usage": "à lancer au tour 1"
+      },
+      {
+        "nom": "Plastron",
+        "variante": null,
+        "usage": "bouclier au tour 2"
+      },
+      {
+        "nom": "Appui",
+        "variante": null,
+        "usage": "gros coup à 3 PA qui pousse"
+      },
+      {
+        "nom": "Boliche",
+        "variante": null,
+        "usage": "avance et pousse"
+      },
+      {
+        "nom": "Parafuso",
+        "variante": null,
+        "usage": "tape à travers les murs et soigne"
+      },
+      {
+        "nom": "Carnavalo",
+        "variante": null,
+        "usage": "dégâts, plus de 500 en critique"
+      },
+      {
+        "nom": "Reuche",
+        "variante": null,
+        "usage": "déplacement à 2 PA"
+      }
+    ],
+    "stats_visees": "Près de 3 000 points de vie, 12 PA, 6 PM, plus de 930 de statistiques, 200 dommages de poussée, 30 dommages critiques avec le Minotoror.",
+    "conseils_de_jeu": [
+      "Commence par Transe, puis lance Plastron au tour 2.",
+      "Garde Appui pour tes gros coups : il dépasse 600 en critique.",
+      "Utilise Parafuso quand la cible est derrière un mur.",
+      "Contre un Osamodas qui te repousse, garde Reuche.",
+      "Joue-le surtout en 1v1 ou sur de petites cartes."
+    ],
+    "lien_stuff": [
+      "https://d-bk.net/fr/dl/1P19"
+    ],
+    "emplacements_nommes": 10,
+    "complet": true,
+    "manque": [
+      "Variantes de sorts non précisées"
+    ],
+    "incertain": [
+      "Sous-titres : « coiffe du Dragoeuf ». Le Casque Dragoeuf est de niveau 129 et sans poussée, donc Coiffe du Draguaindrop.",
+      "« pano Minotot » = Minotoror (niveau 113 ; le Minotot est de niveau 160).",
+      "« Dofus Almanax » = Dolmanax.",
+      "« un écu », pris pour la chance et la poussée = Écumouth (120 chance, 80 dommages de poussée sur dofusdude).",
+      "Lien vers la bibliothèque du créateur, pas vers ce stuff seul ; noté, non visité.",
+      "Noms de sorts tirés des sous-titres, non vérifiés (dofusdude ne donne pas les sorts) ; variantes non précisées.",
+      "« coupe du Dofus » = Coupe de Dragokart (bouclier à dommages de poussée) ; « un rush à deux PA » = Reuche."
+    ],
+    "verif": "corrige"
+  }
+]
