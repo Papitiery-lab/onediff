@@ -1675,7 +1675,7 @@
   "url": "https://www.youtube.com/watch?v=xWFWW_rPxqI",
   "kind": "build",
   "title": "Deux Crâs dans la même équipe : un pour la zone, un pour la cible",
-  "context": "Dofus 3, PvM en équipe, équipe de 8 à distance ; partiel : objets non dits ; équipe imaginée, pas encore jouée ; vidéo du 2026-12-22",
+  "context": "Dofus 3, PvM en équipe, équipe de 8 à distance ; partiel : objets non dits ; équipe imaginée, pas encore jouée ; vidéo du 2026-12-22 ; depuis 3.8",
   "steps": [
    "Monter le premier Crâ feu et agilité pour les dégâts de zone, avec Flèche Fulminante, Pluie de Flèches et Flèche Explosive",
    "Monter le deuxième eau et terre pour une seule cible",
@@ -1695,10 +1695,12 @@
    "zone",
    "monocible",
    "nebuleux",
-   "butin-8"
+   "butin-8",
+   "depuis-3.8"
   ],
   "level": "mid",
-  "verif": "corrige"
+  "verif": "corrige",
+  "vague": true
  },
  {
   "video": "xWFWW_rPxqI",
@@ -1707,7 +1709,7 @@
   "url": "https://www.youtube.com/watch?v=xWFWW_rPxqI",
   "kind": "build",
   "title": "Sacrieur (équipe) : trois équipements pour trois usages",
-  "context": "Dofus 3, PvM en équipe, Sacrieur eau, feu ou terre ; partiel : objets non dits ; équipe imaginée, pas encore jouée ; vidéo du 2026-12-22",
+  "context": "Dofus 3, PvM en équipe, Sacrieur eau, feu ou terre ; partiel : objets non dits ; équipe imaginée, pas encore jouée ; vidéo du 2026-12-22 ; depuis 3.8",
   "steps": [
    "Eau : jouer au contact et se soigner",
    "Feu : frapper en zone, notamment en songes",
@@ -1724,10 +1726,12 @@
    "eau",
    "feu",
    "terre",
-   "equipement"
+   "equipement",
+   "depuis-3.8"
   ],
   "level": "mid",
-  "verif": "ok"
+  "verif": "ok",
+  "vague": true
  },
  {
   "video": "xWFWW_rPxqI",

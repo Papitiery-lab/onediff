@@ -1,0 +1,788 @@
+[
+ {
+  "lot": "lot-029",
+  "video": "_UvkN3XYFFs",
+  "titre": "Zobal terre : le kit qui retire des PM",
+  "modifications": [
+   "tags : ajout « avant-3.8 »",
+   "champ vague : true"
+  ]
+ },
+ {
+  "lot": "lot-029",
+  "video": "_UvkN3XYFFs",
+  "titre": "Zobal eau : le kit de sorts do pou",
+  "modifications": [
+   "tags : ajout « avant-3.8 »",
+   "champ vague : true"
+  ]
+ },
+ {
+  "lot": "lot-029",
+  "video": "fNug_6QuuXQ",
+  "titre": "Zobal (1v1) : l’équipement do pou d’INFI",
+  "modifications": [
+   "tags : ajout « avant-3.8 »",
+   "doublon_de : « i-1.json:fNug_6QuuXQ:Zobal, Dommages de poussée (zobal-infi-2) »"
+  ]
+ },
+ {
+  "lot": "lot-029",
+  "video": "trtHvmsLJ9A",
+  "titre": "Zobal niveau 113 (1v1) : l’équipement eau do pou",
+  "modifications": [
+   "steps : « Almanax » -> « Dolmanax »",
+   "steps : « un Bousculeur et un Voyageur » -> « un Bousculeur et un Voyageur, avec l’Écumouth en familier (120 chance, 80 dommages de poussée) »",
+   "context : « partiel : une pièce (« écu ») n’est pas reconnue » -> « familier « écu » lu Écumouth, nom déduit »",
+   "context : ajout « corrigé le 2026-12-29 (Almanax -> Dolmanax, Écumouth ajouté, dofusdude) »",
+   "tags : ajout « avant-3.8 »",
+   "doublon_de : « i-1.json:trtHvmsLJ9A:Zobal, Eau et dommages de poussée, niveau 113 (zobal-eylips-1) »"
+  ]
+ },
+ {
+  "lot": "lot-029",
+  "video": "D8VyFI9Lp0M",
+  "titre": "Zobal (1v1) : double panoplie avec la Faux d’Eresh",
+  "modifications": [
+   "tags : ajout « depuis-3.8 »"
+  ]
+ },
+ {
+  "lot": "lot-029",
+  "video": "7qcBiFNgkiI",
+  "titre": "Zobal (1v1) : les nouveaux chakrams neutres de la 3.8",
+  "modifications": [
+   "tags : ajout « depuis-3.8 »"
+  ]
+ },
+ {
+  "lot": "lot-029",
+  "video": "g69cWgQzPkc",
+  "titre": "Zobal (Songes) : mode Baguette Range en multi-élément",
+  "modifications": [
+   "tags : ajout « avant-3.8 »"
+  ]
+ },
+ {
+  "lot": "lot-029",
+  "video": "g69cWgQzPkc",
+  "titre": "Zobal (PvM) : l’équipement terre tank",
+  "modifications": [
+   "tags : ajout « avant-3.8 »",
+   "champ vague : true"
+  ]
+ },
+ {
+  "lot": "lot-029",
+  "video": "g69cWgQzPkc",
+  "titre": "Zobal (PvM) : améliorer l’équipement full air",
+  "modifications": [
+   "tags : ajout « avant-3.8 »"
+  ]
+ },
+ {
+  "lot": "lot-029",
+  "video": "g69cWgQzPkc",
+  "titre": "Zobal (Songes) : la Faux Chaotique version dégâts",
+  "modifications": [
+   "tags : ajout « avant-3.8 »"
+  ]
+ },
+ {
+  "lot": "lot-029",
+  "video": "g69cWgQzPkc",
+  "titre": "Zobal (PvM) : la Faux Chaotique version Katcheur",
+  "modifications": [
+   "steps : « Mettre l’Ébène : 8 % de dommages mêlée après un Appui » -> « Mettre l’Ébène : chaque attaque à distance ajoute 2 % de dommages en mêlée, jusqu’à 10 % ; Ptitpois annonce 8 % après un Appui »",
+   "context : ajout « corrigé le 2026-12-29 (effet du Dofus Ébène, dofusdude) »",
+   "tags : ajout « avant-3.8 »"
+  ]
+ },
+ {
+  "lot": "lot-029",
+  "video": "g69cWgQzPkc",
+  "titre": "Zobal (PvM) : l’équipement terre critique",
+  "modifications": [
+   "tags : ajout « avant-3.8 »",
+   "champ vague : true"
+  ]
+ },
+ {
+  "lot": "lot-029",
+  "video": "g69cWgQzPkc",
+  "titre": "Zobal (PvM) : le mono-feu et ses trois armes",
+  "modifications": [
+   "tags : ajout « avant-3.8 »"
+  ]
+ },
+ {
+  "lot": "lot-029",
+  "video": "g69cWgQzPkc",
+  "titre": "Zobal (PvM) : le terre-feu et ses armes",
+  "modifications": [
+   "tags : ajout « avant-3.8 »"
+  ]
+ },
+ {
+  "lot": "lot-029",
+  "video": "g69cWgQzPkc",
+  "titre": "Zobal (PvM) : le air-eau et ses armes",
+  "modifications": [
+   "tags : ajout « avant-3.8 »"
+  ]
+ },
+ {
+  "lot": "lot-029",
+  "video": "1mtGxBXZ9-A",
+  "titre": "Duo Crâ/Zobal : les équipements pour Servitude",
+  "modifications": [
+   "tags : ajout « depuis-3.8 »",
+   "champ vague : true"
+  ]
+ },
+ {
+  "lot": "lot-030",
+  "video": "tpyjfadBLac",
+  "titre": "Osamodas air : le mode très résistant avec trois objets Submergée",
+  "modifications": [
+   "tags : ajout « avant-3.8 »"
+  ]
+ },
+ {
+  "lot": "lot-030",
+  "video": "Sds4ToOfSpM",
+  "titre": "Osamodas air : Psikopompe, Valet Veinard et Reine des Voleurs",
+  "modifications": [
+   "tags : ajout « avant-3.8 »",
+   "doublon_de : « i-2.json:Sds4ToOfSpM:Osamodas, Air, très résistant (osamodas-namek69-air) »"
+  ]
+ },
+ {
+  "lot": "lot-030",
+  "video": "0Kn5qMnU-SI",
+  "titre": "Osamodas eau : crapauds, Crocobur et Bouclier Miroir",
+  "modifications": [
+   "tags : ajout « avant-3.8 »",
+   "doublon_de : « i-2.json:0Kn5qMnU-SI:Osamodas, Eau, crapauds et poisons (osamodas-timtoobias-eau) »"
+  ]
+ },
+ {
+  "lot": "lot-030",
+  "video": "ckvbWocFgqc",
+  "titre": "Iop terre 3.8 : environ 1 600 de statistiques avec les Souvenirs de Ninma",
+  "modifications": [
+   "tags : ajout « depuis-3.8 »"
+  ]
+ },
+ {
+  "lot": "lot-031",
+  "video": "nhTpGmP-UhE",
+  "titre": "Forgelance feu niveau 160 : trois panoplies de trois pièces",
+  "modifications": [
+   "tags : ajout « depuis-3.8 »"
+  ]
+ },
+ {
+  "lot": "lot-031",
+  "video": "nk4J_gvbYhA",
+  "titre": "Forgelance terre/feu de farm : la version sans initiative",
+  "modifications": [
+   "tags : ajout « depuis-3.8 »",
+   "champ vague : true"
+  ]
+ },
+ {
+  "lot": "lot-031",
+  "video": "nk4J_gvbYhA",
+  "titre": "Forgelance terre/feu de farm : la version à 5 000 d’initiative",
+  "modifications": [
+   "tags : ajout « depuis-3.8 »",
+   "champ vague : true"
+  ]
+ },
+ {
+  "lot": "lot-031",
+  "video": "nk4J_gvbYhA",
+  "titre": "Forgelance terre/eau/air : le multi polyvalent préféré de CritZ",
+  "modifications": [
+   "tags : ajout « depuis-3.8 »"
+  ]
+ },
+ {
+  "lot": "lot-031",
+  "video": "nk4J_gvbYhA",
+  "titre": "Forgelance quatre éléments : le multi critique avec Muspel",
+  "modifications": [
+   "tags : ajout « depuis-3.8 »"
+  ]
+ },
+ {
+  "lot": "lot-031",
+  "video": "_YXtVLQnCU8",
+  "titre": "Forgelance dommages de poussée (1v1) : 580, et jusqu’à 700 en combat",
+  "modifications": [
+   "steps : « Prendre le bouclier de Gargandyas » -> « Prendre le Bélier de Gargandyas en bouclier »",
+   "context : ajout « corrigé le 2026-12-29 (nom du bouclier, dofusdude : 3 950 points de vie demandés) »",
+   "tags : ajout « avant-3.8 »",
+   "doublon_de : « i-1.json:_YXtVLQnCU8:Forgelance, Dommages de poussée (forgelance-infi-1) »"
+  ]
+ },
+ {
+  "lot": "lot-031",
+  "video": "_YXtVLQnCU8",
+  "titre": "Forgelance poussée (1v1) : la version corrigée après les combats",
+  "modifications": [
+   "tags : ajout « avant-3.8 »",
+   "doublon_de : « i-1.json:_YXtVLQnCU8:Forgelance, Dommages de poussée (forgelance-infi-1) »"
+  ]
+ },
+ {
+  "lot": "lot-031",
+  "video": "GAZGI2Kblxk",
+  "titre": "Forgelance feu critique (3v3) : Guerre, Rhoarim et Helséphine",
+  "modifications": [
+   "tags : ajout « avant-3.8 »",
+   "doublon_de : « i-1.json:GAZGI2Kblxk:Forgelance, Feu critique, Guerre et Rhoarim (forgelance-nevalon-1) »"
+  ]
+ },
+ {
+  "lot": "lot-031",
+  "video": "gpjhQBtYkxw",
+  "titre": "Forgelance feu/eau/air do crit : le mode de farm à tout faire",
+  "modifications": [
+   "tags : ajout « avant-3.8 »"
+  ]
+ },
+ {
+  "lot": "lot-031",
+  "video": "gpjhQBtYkxw",
+  "titre": "Forgelance terre/eau/air do crit : sans le feu",
+  "modifications": [
+   "tags : ajout « avant-3.8 »"
+  ]
+ },
+ {
+  "lot": "lot-031",
+  "video": "gpjhQBtYkxw",
+  "titre": "Forgelance terre/feu do crit (Songes) : le mode préféré de Tenmalexis",
+  "modifications": [
+   "tags : ajout « avant-3.8 »",
+   "doublon_de : « lot-028:OykyF5YN3tQ:Forgelance terre/feu (Songes) : le stuff de salle de Tenmalexis »"
+  ]
+ },
+ {
+  "lot": "lot-031",
+  "video": "gpjhQBtYkxw",
+  "titre": "Forgelance feu do crit : un PM de plus à chaque kill",
+  "modifications": [
+   "tags : ajout « avant-3.8 »"
+  ]
+ },
+ {
+  "lot": "lot-031",
+  "video": "RMj3rytQqhI",
+  "titre": "Forgelance terre, du niveau 20 au niveau 83",
+  "modifications": [
+   "tags : ajout « avant-3.8 »"
+  ]
+ },
+ {
+  "lot": "lot-031",
+  "video": "RMj3rytQqhI",
+  "titre": "Forgelance terre, du niveau 110 au niveau 187",
+  "modifications": [
+   "tags : ajout « avant-3.8 »"
+  ]
+ },
+ {
+  "lot": "lot-031",
+  "video": "RMj3rytQqhI",
+  "titre": "Forgelance feu, du niveau 20 au niveau 86",
+  "modifications": [
+   "tags : ajout « avant-3.8 »"
+  ]
+ },
+ {
+  "lot": "lot-031",
+  "video": "RMj3rytQqhI",
+  "titre": "Forgelance feu, du niveau 110 au niveau 160",
+  "modifications": [
+   "tags : ajout « avant-3.8 »"
+  ]
+ },
+ {
+  "lot": "lot-031",
+  "video": "RMj3rytQqhI",
+  "titre": "Forgelance eau, du niveau 21 au niveau 83",
+  "modifications": [
+   "tags : ajout « avant-3.8 »"
+  ]
+ },
+ {
+  "lot": "lot-031",
+  "video": "RMj3rytQqhI",
+  "titre": "Forgelance eau, du niveau 110 au niveau 198",
+  "modifications": [
+   "tags : ajout « avant-3.8 »"
+  ]
+ },
+ {
+  "lot": "lot-031",
+  "video": "RMj3rytQqhI",
+  "titre": "Forgelance multi niveau 198 : le premier stuff do crit",
+  "modifications": [
+   "tags : ajout « avant-3.8 »"
+  ]
+ },
+ {
+  "lot": "lot-031",
+  "video": "RMj3rytQqhI",
+  "titre": "Forgelance multi niveau 200 : les quatre éléments sans légendaire",
+  "modifications": [
+   "tags : ajout « avant-3.8 »"
+  ]
+ },
+ {
+  "lot": "lot-031",
+  "video": "RMj3rytQqhI",
+  "titre": "Forgelance feu/eau/air niveau 200 : si tu n’aimes pas la terre",
+  "modifications": [
+   "tags : ajout « avant-3.8 »"
+  ]
+ },
+ {
+  "lot": "lot-031",
+  "video": "RMj3rytQqhI",
+  "titre": "Forgelance terre/eau/air niveau 200 : la portée sans exo",
+  "modifications": [
+   "tags : ajout « avant-3.8 »"
+  ]
+ },
+ {
+  "lot": "lot-032",
+  "video": "wENrg2moThw",
+  "titre": "Sacrieur terre (1v1) : double R’ture, double Grithril, double Volcanique",
+  "modifications": [
+   "tags : ajout « avant-3.8 »",
+   "doublon_de : « i-1.json:wENrg2moThw:Sacrieur, Terre, Marteau R’ture, Grithril et Volcanique (sacrieur-infi-1) »"
+  ]
+ },
+ {
+  "lot": "lot-032",
+  "video": "wENrg2moThw",
+  "titre": "Sacrieur terre (1v1) : le Casque en Grithril si tu n’as pas Ganymède",
+  "modifications": [
+   "tags : ajout « avant-3.8 »",
+   "doublon_de : « i-1.json:wENrg2moThw:Sacrieur, Terre, Marteau R’ture, Grithril et Volcanique (sacrieur-infi-1) »"
+  ]
+ },
+ {
+  "lot": "lot-032",
+  "video": "wENrg2moThw",
+  "titre": "Sacrieur terre (1v1) : ajuster son équipement contre un Ouginak",
+  "modifications": [
+   "tags : ajout « avant-3.8 »"
+  ]
+ },
+ {
+  "lot": "lot-032",
+  "video": "A7HY76e8PW0",
+  "titre": "Sacrieur terre (1v1) : le stuff passe-partout de Spitfire",
+  "modifications": [
+   "tags : ajout « depuis-3.8 »"
+  ]
+ },
+ {
+  "lot": "lot-032",
+  "video": "A7HY76e8PW0",
+  "titre": "Sacrieur terre (1v1) : le mode esquive PM contre un Ouginak",
+  "modifications": [
+   "steps : « avec la Soif du Moskito, pour se soigner malgré ses boucliers » -> « nourri avec une Croquette infusée du Moskito (effet Soif du Moskito : soin de 15 % des dommages infligés, contre 5 % de dommages finaux) ; Spitfire dit se soigner malgré les boucliers »",
+   "context : ajout « corrigé le 2026-12-29 (Soif du Moskito : effet de croquette, dofusdude) ; soin à travers les boucliers à vérifier »",
+   "tags : ajout « depuis-3.8 »"
+  ]
+ },
+ {
+  "lot": "lot-032",
+  "video": "A7HY76e8PW0",
+  "titre": "Sacrieur feu (1v1) : le mode de zone contre un Osamodas",
+  "modifications": [
+   "steps : « Sangle Oriole » -> « Sangle Ouare »",
+   "context : « Sangle Oriole » -> « Sangle Ouare »",
+   "context : ajout « corrigé le 2026-12-29 (Sangle Oriole -> Sangle Ouare : la seule des deux à donner de la chance, dofusdude) »",
+   "tags : ajout « depuis-3.8 »",
+   "doublon_de : « i-1.json:A7HY76e8PW0:Sacrieur, Feu de zone, Guerre et Dark Vlad (sacrieur-spitfire-1) »"
+  ]
+ },
+ {
+  "lot": "lot-032",
+  "video": "A7HY76e8PW0",
+  "titre": "Sacrieur feu (1v1) : dommages de poussée contre un autre Sacrieur",
+  "modifications": [
+   "tags : ajout « depuis-3.8 »"
+  ]
+ },
+ {
+  "lot": "lot-032",
+  "video": "A7HY76e8PW0",
+  "titre": "Sacrieur feu (1v1) : le mode classique de Spitfire",
+  "modifications": [
+   "tags : ajout « depuis-3.8 »",
+   "doublon_de : « i-1.json:A7HY76e8PW0:Sacrieur, Feu de zone, Guerre et Dark Vlad (sacrieur-spitfire-1) »"
+  ]
+ },
+ {
+  "lot": "lot-032",
+  "video": "A7HY76e8PW0",
+  "titre": "Sacrieur feu (1v1) : trois changements contre un Sram",
+  "modifications": [
+   "tags : ajout « depuis-3.8 »"
+  ]
+ },
+ {
+  "lot": "lot-032",
+  "video": "A7HY76e8PW0",
+  "titre": "Sacrieur terre (1v1) : le mode résistance contre un Iop",
+  "modifications": [
+   "tags : ajout « depuis-3.8 »"
+  ]
+ },
+ {
+  "lot": "lot-032",
+  "video": "A7HY76e8PW0",
+  "titre": "Sacrieur feu (1v1) : le mode esquive PA contre un Xélor",
+  "modifications": [
+   "tags : ajout « depuis-3.8 »"
+  ]
+ },
+ {
+  "lot": "lot-032",
+  "video": "A7HY76e8PW0",
+  "titre": "Sacrieur terre : le mode esquive PA",
+  "modifications": [
+   "tags : ajout « depuis-3.8 »"
+  ]
+ },
+ {
+  "lot": "lot-032",
+  "video": "A7HY76e8PW0",
+  "titre": "Sacrieur terre (1v1) : contre un Pandawa ou un Zobal",
+  "modifications": [
+   "steps : « avec la Soif du Moskito » -> « nourri avec une Croquette infusée du Moskito (effet Soif du Moskito) »",
+   "fr : « La Soif du Moskito te soigne même à travers les boucliers, ce qui l’aide beaucoup contre un Zobal. » -> « La Soif du Moskito te soigne de 15 % des dommages infligés. Spitfire dit se soigner même à travers les boucliers, ce qui l’aide beaucoup contre un Zobal. »",
+   "en : « Soif du Moskito heals you even through shields, which helps him a lot against a Masqueraider. » -> « Soif du Moskito heals you for 15% of the damage you deal. Spitfire says it works even through shields, which helps him a lot against a Masqueraider. »",
+   "context : ajout « corrigé le 2026-12-29 (Soif du Moskito : effet de croquette, dofusdude) ; soin à travers les boucliers à vérifier »",
+   "tags : ajout « depuis-3.8 »"
+  ]
+ },
+ {
+  "lot": "lot-032",
+  "video": "A7HY76e8PW0",
+  "titre": "Sacrieur air (1v1) : le mode peu joué de Spitfire",
+  "modifications": [
+   "tags : ajout « depuis-3.8 »"
+  ]
+ },
+ {
+  "lot": "lot-032",
+  "video": "23BErLOuhUw",
+  "titre": "Sacrieur terre : tout pour le coup de Marteau R’ture",
+  "modifications": [
+   "tags : ajout « avant-3.8 »"
+  ]
+ },
+ {
+  "lot": "lot-032",
+  "video": "23BErLOuhUw",
+  "titre": "Sacrieur terre : le Bouftor pour les résistances critique et poussée",
+  "modifications": [
+   "tags : ajout « avant-3.8 »",
+   "doublon_de : « lot-032:23BErLOuhUw:Sacrieur terre : tout pour le coup de Marteau R’ture »"
+  ]
+ },
+ {
+  "lot": "lot-032",
+  "video": "23BErLOuhUw",
+  "titre": "Sacrieur terre : le Rauleur contre le retrait PA",
+  "modifications": [
+   "steps : « avec la Carapace du Scarafeuille » -> « nourri avec une Croquette infusée du Scarafeuille (effet Carapace du Scarafeuille) »",
+   "fr : « À chaque tentative de retrait, tu gagnes environ 350 de bouclier. » -> « Au niveau 200, la Carapace donne 150 de bouclier quand on tente de te retirer des PA, et le Cauchemar 200 quand tu es entravé, une fois par tour : environ 350 au total. »",
+   "en : « Each reduction attempt gives you about 350 shield. » -> « At level 200, the Carapace gives 150 shield when someone tries to remove your AP, and the Cauchemar gives 200 when you are hindered, once per turn: about 350 in total. »",
+   "context : ajout « corrigé le 2026-12-29 (Carapace du Scarafeuille : effet de croquette ; détail des 350 de bouclier, dofusdude) »",
+   "tags : ajout « avant-3.8 »",
+   "doublon_de : « lot-032:23BErLOuhUw:Sacrieur terre : tout pour le coup de Marteau R’ture »"
+  ]
+ },
+ {
+  "lot": "lot-033",
+  "video": "uWvmNvPltp4",
+  "titre": "Féca (3v3) : le mode Mekamouth terre, feu et eau",
+  "modifications": [
+   "tags : ajout « avant-3.8 »"
+  ]
+ },
+ {
+  "lot": "lot-033",
+  "video": "DBHe58iuF1k",
+  "titre": "Duo Féca/Forgelance (2v2) : Mekamouth et Forgelance terre",
+  "modifications": [
+   "tags : ajout « avant-3.8 »"
+  ]
+ },
+ {
+  "lot": "lot-033",
+  "video": "DBHe58iuF1k",
+  "titre": "Forgelance feu (2v2) : booste l’équipe, puis tape",
+  "modifications": [
+   "tags : ajout « avant-3.8 »",
+   "champ vague : true"
+  ]
+ },
+ {
+  "lot": "lot-033",
+  "video": "yKBEkgqrED8",
+  "titre": "Duo Sram/Xélor (2v2) : Sram Ganymède et Xélor multi-éléments",
+  "modifications": [
+   "tags : ajout « avant-3.8 »",
+   "champ vague : true"
+  ]
+ },
+ {
+  "lot": "lot-033",
+  "video": "Z92kVtQC0Xw",
+  "titre": "Féca (PvM) : le mode eau et air critique",
+  "modifications": [
+   "tags : ajout « depuis-3.8 »"
+  ]
+ },
+ {
+  "lot": "lot-033",
+  "video": "Z92kVtQC0Xw",
+  "titre": "Féca (PvM) eau et air : la version avec Ocre et Vulbis",
+  "modifications": [
+   "tags : ajout « depuis-3.8 »",
+   "doublon_de : « lot-033:Z92kVtQC0Xw:Féca (PvM) : le mode eau et air critique »"
+  ]
+ },
+ {
+  "lot": "lot-033",
+  "video": "RSQC6Pai_vs",
+  "titre": "Mode feu (3.8) : deux dracorunes sur le Bonimenteur",
+  "modifications": [
+   "tags : ajout « avant-3.8 »"
+  ]
+ },
+ {
+  "lot": "lot-033",
+  "video": "RSQC6Pai_vs",
+  "titre": "Mode eau mêlée (3.8) : trois objets de Guerre draconisés",
+  "modifications": [
+   "tags : ajout « avant-3.8 »"
+  ]
+ },
+ {
+  "lot": "lot-033",
+  "video": "RSQC6Pai_vs",
+  "titre": "Mode terre mêlée (3.8) : trois objets de Guerre et l’Ocre",
+  "modifications": [
+   "tags : ajout « avant-3.8 »"
+  ]
+ },
+ {
+  "lot": "lot-033",
+  "video": "RSQC6Pai_vs",
+  "titre": "Forgelance (Songes, 3.8) : Cape Ovri en feu, Sangle Ouare en terre",
+  "modifications": [
+   "tags : ajout « avant-3.8 »"
+  ]
+ },
+ {
+  "lot": "lot-033",
+  "video": "RSQC6Pai_vs",
+  "titre": "Crâ multi-éléments (3.8) : dracorunes de puissance",
+  "modifications": [
+   "tags : ajout « avant-3.8 »"
+  ]
+ },
+ {
+  "lot": "lot-033",
+  "video": "RSQC6Pai_vs",
+  "titre": "Multi-éléments critique (3.8) : la version sans bonus de critique",
+  "modifications": [
+   "tags : ajout « avant-3.8 »",
+   "champ vague : true"
+  ]
+ },
+ {
+  "lot": "lot-033",
+  "video": "OpuKqMW8zms",
+  "titre": "Mode terre (3.8) : Kimbo, Vénérable Endormi et Brouce à 1 800 de force",
+  "modifications": [
+   "tags : ajout « avant-3.8 »"
+  ]
+ },
+ {
+  "lot": "lot-033",
+  "video": "OpuKqMW8zms",
+  "titre": "Mode feu (3.8) : Vénérable Endormi, Bonimenteur et Guerre",
+  "modifications": [
+   "tags : ajout « avant-3.8 »"
+  ]
+ },
+ {
+  "lot": "lot-033",
+  "video": "OpuKqMW8zms",
+  "titre": "Mode eau (3.8) : Superstitieuse, Maudits et double Kimbo",
+  "modifications": [
+   "tags : ajout « avant-3.8 »"
+  ]
+ },
+ {
+  "lot": "lot-033",
+  "video": "OpuKqMW8zms",
+  "titre": "Mode air (3.8) : Armutins, Baleine, Misère et Valet Veinard",
+  "modifications": [
+   "tags : ajout « avant-3.8 »"
+  ]
+ },
+ {
+  "lot": "lot-034",
+  "video": "SDymXd45lb8",
+  "titre": "Roublard air/feu (1v1) : le mode avant dracorunes",
+  "modifications": [
+   "tags : ajout « depuis-3.8 »",
+   "doublon_de : « i-3.json:zmsLofamDDk:Roublard, Air/feu draconisé (roublard-himala-i1) »"
+  ]
+ },
+ {
+  "lot": "lot-034",
+  "video": "SDymXd45lb8",
+  "titre": "Roublard air/feu (1v1) : où poser les dracorunes",
+  "modifications": [
+   "tags : ajout « depuis-3.8 »",
+   "doublon_de : « i-3.json:zmsLofamDDk:Roublard, Air/feu draconisé (roublard-himala-i1) »"
+  ]
+ },
+ {
+  "lot": "lot-034",
+  "video": "IiJr0jHCBcU",
+  "titre": "Bellaphone air niveau 20 (Kolizéum)",
+  "modifications": [
+   "steps : « Mettre un PA en exo sur l’Anneau de Bouze le Clerc et sur le Bouclier en Mousse si tu peux » -> « Mettre un PA en exo sur l’Anneau de Bouze le Clerc si tu peux ; le Bouclier en Mousse, aussi en exo PA, se porte à partir du niveau 25 »",
+   "context : ajout « corrigé le 2026-12-29 (niveau du Bouclier en Mousse, dofusdude) »",
+   "tags : ajout « depuis-3.8 »"
+  ]
+ },
+ {
+  "lot": "lot-034",
+  "video": "IiJr0jHCBcU",
+  "titre": "Bellaphone eau niveau 50 (Kolizéum)",
+  "modifications": [
+   "tags : ajout « depuis-3.8 »",
+   "champ vague : true"
+  ]
+ },
+ {
+  "lot": "lot-035",
+  "video": "GwSukuEOPDY",
+  "titre": "Bellaphone do pou (1v1) : beaucoup de vie et 526 de poussée",
+  "modifications": [
+   "tags : ajout « depuis-3.8 »"
+  ]
+ },
+ {
+  "lot": "lot-035",
+  "video": "nASJ3jvmb2E",
+  "titre": "Bellaphone terre/eau critique : la Bêche de Corruption",
+  "modifications": [
+   "tags : ajout « depuis-3.8 »"
+  ]
+ },
+ {
+  "lot": "lot-035",
+  "video": "Qv25mY2Emrw",
+  "titre": "Bellaphone eau critique : 218 dommages critiques en Bellaura Turquoise",
+  "modifications": [
+   "tags : ajout « depuis-3.8 »"
+  ]
+ },
+ {
+  "lot": "lot-035",
+  "video": "bvH5Agk7WGA",
+  "titre": "Bellaphone air (1v1) : boucliers et 40 % de résistance",
+  "modifications": [
+   "tags : ajout « depuis-3.8 »"
+  ]
+ },
+ {
+  "lot": "lot-035",
+  "video": "RoAOue5uQ7Q",
+  "titre": "Zobal air (1v1) : les Reliques d’Elil, panoplie du Dofus Émeraude",
+  "modifications": [
+   "context : « (DofusDB) » -> « (dofusdude) »",
+   "contrôle dofusdude : trois Reliques d’Elil (cape, dagues, bouclier), Submergée, Valet Veinard, Henual, Mériana, Dofus et montures confirmés ; bonus de 3 objets = 1 PA et effet de l’Émeraude",
+   "tags : ajout « depuis-3.8 »",
+   "doublon_de : « i-1.json:RoAOue5uQ7Q:Zobal, Air, Reliques d’Elil (zobal-infi-1) »"
+  ]
+ },
+ {
+  "lot": "lot-035",
+  "video": "C5Hmlmz5qlg",
+  "titre": "Xélor (1v1) : Dagues de Srambad et Domakuro en 3.8",
+  "modifications": [
+   "tags : ajout « depuis-3.8 »",
+   "doublon_de : « i-3.json:dsrpIXonYcQ:Xélor, Dagues de Srambad et Domakuro (xelor-infiniteaz-i1) »"
+  ]
+ },
+ {
+  "lot": "lot-036",
+  "video": "wUhlHFoGrcE",
+  "titre": "Bellaphone air (1v1) : le mode poison et renvoi",
+  "modifications": [
+   "tags : ajout « depuis-3.8 »"
+  ]
+ },
+ {
+  "lot": "lot-036",
+  "video": "Uu4U0-Qj2kA",
+  "titre": "Zobal (PvM) : le mode polyvalent Culbutœuf et Sylvestre",
+  "modifications": [
+   "context : ajout « depuis 3.8 (d’après la date, version non dite) »",
+   "tags : ajout « depuis-3.8 »"
+  ]
+ },
+ {
+  "lot": "lot-036",
+  "video": "xir6yL5bCIs",
+  "titre": "Huppermage multi do crit : le mode Bonimenteur pour les Songes",
+  "modifications": [
+   "tags : ajout « depuis-3.8 »"
+  ]
+ },
+ {
+  "lot": "lot-036",
+  "video": "xir6yL5bCIs",
+  "titre": "Huppermage multi do crit : la variante terre et feu au Yaularc",
+  "modifications": [
+   "tags : ajout « depuis-3.8 »",
+   "doublon_de : « lot-036:xir6yL5bCIs:Huppermage multi do crit : le mode Bonimenteur pour les Songes »"
+  ]
+ },
+ {
+  "lot": "lot-036",
+  "video": "xir6yL5bCIs",
+  "titre": "Huppermage multi do crit : le mode pas cher",
+  "modifications": [
+   "context : ajout « à vérifier : le nombre de pièces d’Atcham, car le Remueur demande moins de 2 bonus de panoplie (dofusdude) »",
+   "tags : ajout « depuis-3.8 »"
+  ]
+ },
+ {
+  "lot": "lot-036",
+  "video": "xir6yL5bCIs",
+  "titre": "Huppermage terre et air : le mode Torkélonia à longue portée",
+  "modifications": [
+   "tags : ajout « depuis-3.8 »"
+  ]
+ }
+]

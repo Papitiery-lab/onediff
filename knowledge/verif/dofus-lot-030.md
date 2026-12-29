@@ -1,3 +1,5 @@
+Note du 2026-12-29 : DofusDB n’est plus utilisé (licence). Les entrées de type build de ce lot ont été re-contrôlées sur dofusdude (voir nettoyage-builds-c.md) ; les autres entrées restent à re-contrôler.
+
 # Vérification dofus lot-030
 ok : 36, corrigé : 22, douteux : 1, supprimé : 0 (59 entrées restantes sur 59)
 

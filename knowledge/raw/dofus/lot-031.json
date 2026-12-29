@@ -26,7 +26,8 @@
    "equipement",
    "brume",
    "hell-mina",
-   "prospection"
+   "prospection",
+   "depuis-3.8"
   ],
   "level": "mid",
   "stuff_links": [],
@@ -222,7 +223,8 @@
    "songes",
    "equipement",
    "crocuzko",
-   "compo"
+   "compo",
+   "depuis-3.8"
   ],
   "level": "high",
   "stuff_links": [
@@ -249,7 +251,8 @@
    "Fer Rouge",
    "Ydra"
   ],
-  "verif": "ok"
+  "verif": "ok",
+  "vague": true
  },
  {
   "video": "nk4J_gvbYhA",
@@ -277,7 +280,8 @@
    "songes",
    "paradoxe",
    "initiative",
-   "equipement"
+   "equipement",
+   "depuis-3.8"
   ],
   "level": "high",
   "stuff_links": [
@@ -304,7 +308,8 @@
    "Fer Rouge",
    "Ydra"
   ],
-  "verif": "ok"
+  "verif": "ok",
+  "vague": true
  },
  {
   "video": "nk4J_gvbYhA",
@@ -373,7 +378,8 @@
    "culbutoeuf",
    "strigide",
    "ogivol",
-   "equipement"
+   "equipement",
+   "depuis-3.8"
   ],
   "level": "high",
   "stuff_links": [
@@ -435,7 +441,8 @@
    "padgref",
    "culbutoeuf",
    "strigide",
-   "equipement"
+   "equipement",
+   "depuis-3.8"
   ],
   "level": "high",
   "stuff_links": [
@@ -570,9 +577,9 @@
   "url": "https://www.youtube.com/watch?v=_YXtVLQnCU8",
   "kind": "build",
   "title": "Forgelance dommages de poussée (1v1) : 580, et jusqu’à 700 en combat",
-  "context": "Dofus 3, PvP 1v1 Kolizéum, Forgelance full poussée ; vidéo du 2026-11-01, avant 3.8 (3.7 dans le titre)",
+  "context": "Dofus 3, PvP 1v1 Kolizéum, Forgelance full poussée ; vidéo du 2026-11-01, avant 3.8 (3.7 dans le titre) ; corrigé le 2026-12-29 (nom du bouclier, dofusdude : 3 950 points de vie demandés)",
   "steps": [
-   "Prendre le bouclier de Gargandyas, les deux anneaux Instables et l’Amour d’Helséphine ; le Collier de Gargandyas la remplace si tu veux plus de portée",
+   "Prendre le Bélier de Gargandyas en bouclier, les deux anneaux Instables et l’Amour d’Helséphine ; le Collier de Gargandyas la remplace si tu veux plus de portée",
    "Ajouter l’Audace de Dodge, les Bottes du Cul Botté et le Diadème de Ganymède",
    "Ajouter la Parure du Vautour et la Lance-Éclair de Menalt",
    "Jouer Ivoire, Ocre et Abyssal, avec Pousseur majeur, Bousculeur majeur et un Tatouf",
@@ -592,7 +599,8 @@
    "menalt",
    "instable",
    "ganymede",
-   "dodge"
+   "dodge",
+   "avant-3.8"
   ],
   "level": "high",
   "stuff_links": [
@@ -610,7 +618,8 @@
    "Libération",
    "Crépuscule"
   ],
-  "verif": "corrige"
+  "verif": "corrige",
+  "doublon_de": "i-1.json:_YXtVLQnCU8:Forgelance, Dommages de poussée (forgelance-infi-1)"
  },
  {
   "video": "_YXtVLQnCU8",
@@ -640,7 +649,8 @@
    "helsephine",
    "prycipithon",
    "forgelave",
-   "resistances"
+   "resistances",
+   "avant-3.8"
   ],
   "level": "high",
   "stuff_links": [
@@ -650,7 +660,8 @@
    }
   ],
   "sorts": [],
-  "verif": "corrige"
+  "verif": "corrige",
+  "doublon_de": "i-1.json:_YXtVLQnCU8:Forgelance, Dommages de poussée (forgelance-infi-1)"
  },
  {
   "video": "_YXtVLQnCU8",
@@ -1123,7 +1134,8 @@
    "guerre",
    "rhoarim",
    "helsephine",
-   "venerable-endormi"
+   "venerable-endormi",
+   "avant-3.8"
   ],
   "level": "high",
   "stuff_links": [],
@@ -1136,7 +1148,8 @@
    "Holmgang",
    "Crépuscule"
   ],
-  "verif": "corrige"
+  "verif": "corrige",
+  "doublon_de": "i-1.json:GAZGI2Kblxk:Forgelance, Feu critique, Guerre et Rhoarim (forgelance-nevalon-1)"
  },
  {
   "video": "GAZGI2Kblxk",
@@ -1555,7 +1568,8 @@
    "padgref",
    "atcham",
    "crocuzko",
-   "strigide"
+   "strigide",
+   "avant-3.8"
   ],
   "level": "high",
   "stuff_links": [
@@ -1619,7 +1633,8 @@
    "ogivol",
    "culbutoeuf",
    "strigide",
-   "corruption"
+   "corruption",
+   "avant-3.8"
   ],
   "level": "high",
   "stuff_links": [
@@ -1683,7 +1698,8 @@
    "katcheur",
    "crocuzko",
    "oto-mustam",
-   "thanatena"
+   "thanatena",
+   "avant-3.8"
   ],
   "level": "high",
   "stuff_links": [
@@ -1714,7 +1730,8 @@
    "Ydra",
    "Vajra"
   ],
-  "verif": "ok"
+  "verif": "ok",
+  "doublon_de": "lot-028:OykyF5YN3tQ:Forgelance terre/feu (Songes) : le stuff de salle de Tenmalexis"
  },
  {
   "video": "gpjhQBtYkxw",
@@ -1743,7 +1760,8 @@
    "guerre",
    "bonimenteur",
    "katcheur",
-   "critique"
+   "critique",
+   "avant-3.8"
   ],
   "level": "high",
   "stuff_links": [
@@ -2174,7 +2192,8 @@
    "bouftou",
    "kwak",
    "craqueleur",
-   "gelano"
+   "gelano",
+   "avant-3.8"
   ],
   "level": "mid",
   "stuff_links": [
@@ -2230,7 +2249,8 @@
    "rat-noir",
    "wabbit-garou",
    "meulou",
-   "boreale"
+   "boreale",
+   "avant-3.8"
   ],
   "level": "mid",
   "stuff_links": [
@@ -2320,7 +2340,8 @@
    "equipement",
    "kwak",
    "craqueleur",
-   "gelano"
+   "gelano",
+   "avant-3.8"
   ],
   "level": "mid",
   "stuff_links": [
@@ -2376,7 +2397,8 @@
    "choudini",
    "royalmouth",
    "corbac",
-   "minotot"
+   "minotot",
+   "avant-3.8"
   ],
   "level": "mid",
   "stuff_links": [
@@ -2469,7 +2491,8 @@
    "portee",
    "akwadala",
    "craqueleur",
-   "crocodaille"
+   "crocodaille",
+   "avant-3.8"
   ],
   "level": "mid",
   "stuff_links": [
@@ -2525,7 +2548,8 @@
    "rat-blanc",
    "choudini",
    "minotot",
-   "sous-bois"
+   "sous-bois",
+   "avant-3.8"
   ],
   "level": "mid",
   "stuff_links": [
@@ -2782,7 +2806,8 @@
    "leveling",
    "niveau-198",
    "equipement",
-   "padgref"
+   "padgref",
+   "avant-3.8"
   ],
   "level": "mid",
   "stuff_links": [
@@ -2828,7 +2853,8 @@
    "equipement",
    "strigide",
    "culbutoeuf",
-   "padgref"
+   "padgref",
+   "avant-3.8"
   ],
   "level": "high",
   "stuff_links": [
@@ -2886,7 +2912,8 @@
    "crocuzko",
    "atcham",
    "sylvestre",
-   "abyssal"
+   "abyssal",
+   "avant-3.8"
   ],
   "level": "high",
   "stuff_links": [
@@ -2940,7 +2967,8 @@
    "strigide",
    "culbutoeuf",
    "ogivol",
-   "portee"
+   "portee",
+   "avant-3.8"
   ],
   "level": "high",
   "stuff_links": [

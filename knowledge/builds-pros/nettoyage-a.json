@@ -1,0 +1,607 @@
+[
+ {
+  "lot": "lot-001",
+  "video": "2rDmzHa96-A",
+  "titre": "Sacrieur (1v1) : les six Dofus de Fufu",
+  "modifications": [
+   "version ajoutée : avant 3.8 (2026-09-26)",
+   "tag avant-3.8",
+   "doublon_de : top1-A.json:2rDmzHa96-A:Sacrieur Terre, dégâts au corps à corps (sacrieur-fufu-1)"
+  ]
+ },
+ {
+  "lot": "lot-001",
+  "video": "2rDmzHa96-A",
+  "titre": "Sacrieur (1v1) : équipement terre contre Écaflip",
+  "modifications": [
+   "version ajoutée : avant 3.8 (2026-09-26)",
+   "tag avant-3.8",
+   "doublon_de : top1-A.json:2rDmzHa96-A:Sacrieur Terre, dégâts au corps à corps (sacrieur-fufu-1)"
+  ]
+ },
+ {
+  "lot": "lot-001",
+  "video": "2rDmzHa96-A",
+  "titre": "Sacrieur (1v1) : équipement feu à distance",
+  "modifications": [
+   "version ajoutée : avant 3.8 (2026-09-26)",
+   "tag avant-3.8",
+   "doublon_de : top1-A.json:2rDmzHa96-A:Sacrieur Feu, dégâts à distance avec un peu de critique (sacrieur-fufu-2)"
+  ]
+ },
+ {
+  "lot": "lot-001",
+  "video": "2rDmzHa96-A",
+  "titre": "Sacrieur (1v1) : équipement contre Xélor",
+  "modifications": [
+   "version ajoutée : avant 3.8 (2026-09-26)",
+   "tag avant-3.8"
+  ]
+ },
+ {
+  "lot": "lot-002",
+  "video": "qR1br4pcafg",
+  "titre": "Iop Eau critique : le mode principal d’Humanite",
+  "modifications": [
+   "version ajoutée : avant 3.8 (2026-11-15)",
+   "tag avant-3.8",
+   "doublon_de : top1-A.json:qR1br4pcafg:Iop Eau, dommages critiques (son mode principal) (iop-humanite-1)"
+  ]
+ },
+ {
+  "lot": "lot-002",
+  "video": "qR1br4pcafg",
+  "titre": "Iop Eau sans critique : la version plus solide",
+  "modifications": [
+   "DofusDB remplacé par dofusdude après contrôle : Panoplie du Chevalier de Glace, Bouton de Psikopompe",
+   "à vérifier ajouté : Bouton de Psikopompe et bouclier de la panoplie incompatibles",
+   "version ajoutée : avant 3.8 (2026-11-15)",
+   "tag avant-3.8",
+   "doublon_de : top1-A.json:qR1br4pcafg:Iop Eau sans critique, plus solide (iop-humanite-2)"
+  ]
+ },
+ {
+  "lot": "lot-002",
+  "video": "qR1br4pcafg",
+  "titre": "Iop dommages de poussée : le mode surprise",
+  "modifications": [
+   "version ajoutée : avant 3.8 (2026-11-15)",
+   "tag avant-3.8",
+   "doublon_de : top1-A.json:qR1br4pcafg:Iop Dommages de poussée, mode surprise (iop-humanite-3)"
+  ]
+ },
+ {
+  "lot": "lot-002",
+  "video": "qR1br4pcafg",
+  "titre": "Mode poussée : variante résistance neutre",
+  "modifications": [
+   "DofusDB remplacé par dofusdude après contrôle : Lance-Éclair de Menalt, Masse de Glourdorak",
+   "résistance neutre de la Masse précisée : 11 à 15 % selon le jet",
+   "version ajoutée : avant 3.8 (2026-11-15)",
+   "tag avant-3.8",
+   "doublon_de : top1-A.json:qR1br4pcafg:Iop Dommages de poussée, mode surprise (iop-humanite-3)"
+  ]
+ },
+ {
+  "lot": "lot-002",
+  "video": "qR1br4pcafg",
+  "titre": "Mode poussée : un premier tour à 14 PA",
+  "modifications": [
+   "version ajoutée : avant 3.8 (2026-11-15)",
+   "tag avant-3.8",
+   "doublon_de : top1-A.json:qR1br4pcafg:Iop Dommages de poussée, mode surprise (iop-humanite-3)"
+  ]
+ },
+ {
+  "lot": "lot-002",
+  "video": "qR1br4pcafg",
+  "titre": "Choisir ses deux sorts d’érosion",
+  "modifications": [
+   "version ajoutée : avant 3.8 (2026-11-15)",
+   "tag avant-3.8",
+   "vague : true"
+  ]
+ },
+ {
+  "lot": "lot-003",
+  "video": "wY8SX1klpds",
+  "titre": "Steamer (1v1) : équipement do pou critique autour de la panoplie Trithon",
+  "modifications": [
+   "version ajoutée : depuis 3.8 (2026-12-13)",
+   "tag depuis-3.8",
+   "doublon_de : top1-B.json:wY8SX1klpds:Steamer Dommages de poussée (do pou) critique, voie poussée (steamer-ryos-1)"
+  ]
+ },
+ {
+  "lot": "lot-003",
+  "video": "Eha3pUkTKbE",
+  "titre": "Steamer (1v1) : équipement feu avec vol de vie",
+  "modifications": [
+   "objet corrigé : « Marteau Massier » -> « Massier (marteau) »",
+   "version ajoutée : depuis 3.8 (2026-12-21)",
+   "tag depuis-3.8",
+   "doublon_de : top1-B.json:Eha3pUkTKbE:Steamer Feu, vol de vie, voie élémentaire (steamer-ryos-2)"
+  ]
+ },
+ {
+  "lot": "lot-003",
+  "video": "Eha3pUkTKbE",
+  "titre": "Steamer (1v1) : équipement air solide pour durer",
+  "modifications": [
+   "objet corrigé : « pas de source de soin » -> soin donné par les Dofus Dokoko, Sylvestre et Scintillant",
+   "version ajoutée : depuis 3.8 (2026-12-21)",
+   "tag depuis-3.8"
+  ]
+ },
+ {
+  "lot": "lot-003",
+  "video": "Eha3pUkTKbE",
+  "titre": "Steamer (1v1) : équipement eau pour prendre l’initiative",
+  "modifications": [
+   "version ajoutée : depuis 3.8 (2026-12-21)",
+   "tag depuis-3.8",
+   "doublon_de : top1-B.json:Eha3pUkTKbE:Steamer Eau, initiative et vol de PM, voie élémentaire (steamer-ryos-3)"
+  ]
+ },
+ {
+  "lot": "lot-003",
+  "video": "Eha3pUkTKbE",
+  "titre": "Steamer (1v1) : équipement terre polyvalent",
+  "modifications": [
+   "version ajoutée : depuis 3.8 (2026-12-21)",
+   "tag depuis-3.8"
+  ]
+ },
+ {
+  "lot": "lot-003",
+  "video": "Eha3pUkTKbE",
+  "titre": "Steamer (1v1) : équipement multi-éléments critique",
+  "modifications": [
+   "version ajoutée : depuis 3.8 (2026-12-21)",
+   "tag depuis-3.8",
+   "vague : true"
+  ]
+ },
+ {
+  "lot": "lot-004",
+  "video": "cIS7xEml1Ac",
+  "titre": "Huppermage (1v1) : l’équipement air le plus joué par Azylen",
+  "modifications": [
+   "objet corrigé : effet de la Noblesse de Jahash Jurgen : 20 % au plus, partagés entre les éléments reçus, au lieu de 50 % partout",
+   "version ajoutée : avant 3.8 (2026-11-19)",
+   "tag avant-3.8",
+   "doublon_de : top1-B.json:cIS7xEml1Ac:Huppermage Air, gros dégâts et pression (huppermage-azylen-1)"
+  ]
+ },
+ {
+  "lot": "lot-004",
+  "video": "cIS7xEml1Ac",
+  "titre": "Huppermage (1v1) : variante air contre les dommages de poussée",
+  "modifications": [
+   "version ajoutée : avant 3.8 (2026-11-19)",
+   "tag avant-3.8"
+  ]
+ },
+ {
+  "lot": "lot-004",
+  "video": "cIS7xEml1Ac",
+  "titre": "Huppermage (1v1) : équipement eau de soin contre les invocateurs",
+  "modifications": [
+   "version ajoutée : avant 3.8 (2026-11-19)",
+   "tag avant-3.8",
+   "doublon_de : top1-B.json:cIS7xEml1Ac:Huppermage Eau, retrait de PM et soin (huppermage-azylen-2)"
+  ]
+ },
+ {
+  "lot": "lot-004",
+  "video": "cIS7xEml1Ac",
+  "titre": "Huppermage (1v1) : ajuster le mode eau contre un Sacrieur",
+  "modifications": [
+   "version ajoutée : avant 3.8 (2026-11-19)",
+   "tag avant-3.8",
+   "doublon_de : top1-B.json:cIS7xEml1Ac:Huppermage Eau, retrait de PM et soin (huppermage-azylen-2)"
+  ]
+ },
+ {
+  "lot": "lot-005",
+  "video": "hgJZg0BITIM",
+  "titre": "Pandawa (1v1) : équipement critique contre Iop, Sacrieur et Ouginak",
+  "modifications": [
+   "version ajoutée : avant 3.8 (2026-11-06)",
+   "tag avant-3.8",
+   "doublon_de : top1-A.json:hgJZg0BITIM:Pandawa Eau, dommages critiques (contre Iop, Sacrieur et Ouginak) (pandawa-aminoo-3)",
+   "vague : true"
+  ]
+ },
+ {
+  "lot": "lot-005",
+  "video": "hgJZg0BITIM",
+  "titre": "Pandawa (1v1) : équipement eau contre un Sram",
+  "modifications": [
+   "version ajoutée : avant 3.8 (2026-11-06)",
+   "tag avant-3.8",
+   "doublon_de : top1-A.json:hgJZg0BITIM:Pandawa Eau, mobilité et résistances (contre Sram) (pandawa-aminoo-1)"
+  ]
+ },
+ {
+  "lot": "lot-005",
+  "video": "hgJZg0BITIM",
+  "titre": "Pandawa (1v1) : équipement contre un Écaflip",
+  "modifications": [
+   "version ajoutée : avant 3.8 (2026-11-06)",
+   "tag avant-3.8",
+   "doublon_de : top1-A.json:hgJZg0BITIM:Pandawa Eau résistant (contre Écaflip terre et air) (pandawa-aminoo-2)"
+  ]
+ },
+ {
+  "lot": "lot-005",
+  "video": "hgJZg0BITIM",
+  "titre": "Pandawa (1v1) : équipement contre un Roublard",
+  "modifications": [
+   "version ajoutée : avant 3.8 (2026-11-06)",
+   "tag avant-3.8",
+   "vague : true"
+  ]
+ },
+ {
+  "lot": "lot-006",
+  "video": "tDXep87-ngA",
+  "titre": "Zobal (1v1) : équipement Dagues de Srambad contre Sacrieur",
+  "modifications": [
+   "version ajoutée : avant 3.8 (2026-10-25)",
+   "tag avant-3.8",
+   "doublon_de : top1-C.json:tDXep87-ngA:Zobal Dagues de Srambad (terre/eau), mêlée très agressive, contre Sacrieur (zobal-samisampince-2)"
+  ]
+ },
+ {
+  "lot": "lot-006",
+  "video": "tDXep87-ngA",
+  "titre": "Zobal (1v1) : l’équipement air de Samisampince",
+  "modifications": [
+   "version ajoutée : avant 3.8 (2026-10-25)",
+   "tag avant-3.8",
+   "doublon_de : top1-C.json:tDXep87-ngA:Zobal Air, distance et mêlée, retrait PA (zobal-samisampince-1)"
+  ]
+ },
+ {
+  "lot": "lot-006",
+  "video": "tDXep87-ngA",
+  "titre": "Zobal (1v1) : adapter le mode air contre un Steamer",
+  "modifications": [
+   "version ajoutée : avant 3.8 (2026-10-25)",
+   "tag avant-3.8",
+   "doublon_de : top1-C.json:tDXep87-ngA:Zobal Air, distance et mêlée, retrait PA (zobal-samisampince-1)"
+  ]
+ },
+ {
+  "lot": "lot-006",
+  "video": "tDXep87-ngA",
+  "titre": "Zobal (1v1) : adapter le mode air contre un Écaflip",
+  "modifications": [
+   "version ajoutée : avant 3.8 (2026-10-25)",
+   "tag avant-3.8",
+   "doublon_de : top1-C.json:tDXep87-ngA:Zobal Air, distance et mêlée, retrait PA (zobal-samisampince-1)"
+  ]
+ },
+ {
+  "lot": "lot-006",
+  "video": "tDXep87-ngA",
+  "titre": "Zobal (1v1) : équipement feu au marteau",
+  "modifications": [
+   "version ajoutée : avant 3.8 (2026-10-25)",
+   "tag avant-3.8",
+   "doublon_de : top1-C.json:tDXep87-ngA:Zobal Feu, mêlée agressive (marteau) ou version esquive (zobal-samisampince-3)",
+   "vague : true"
+  ]
+ },
+ {
+  "lot": "lot-006",
+  "video": "tDXep87-ngA",
+  "titre": "Zobal (1v1) : équipement feu avec esquive",
+  "modifications": [
+   "version ajoutée : avant 3.8 (2026-10-25)",
+   "tag avant-3.8",
+   "doublon_de : top1-C.json:tDXep87-ngA:Zobal Feu, mêlée agressive (marteau) ou version esquive (zobal-samisampince-3)"
+  ]
+ },
+ {
+  "lot": "lot-007",
+  "video": "kjX0fqFH_fg",
+  "titre": "Sram (1v1) : équipement terre pour tuer vite",
+  "modifications": [
+   "version ajoutée : avant 3.8 (2026-11-26)",
+   "tag avant-3.8",
+   "doublon_de : top1-C.json:kjX0fqFH_fg:Sram Terre, dégâts maximum (sram-kayzs-ixdey-2)"
+  ]
+ },
+ {
+  "lot": "lot-007",
+  "video": "kjX0fqFH_fg",
+  "titre": "Sram (1v1) : équipement air très résistant",
+  "modifications": [
+   "version ajoutée : avant 3.8 (2026-11-26)",
+   "tag avant-3.8",
+   "doublon_de : top1-C.json:kjX0fqFH_fg:Sram Air, très résistant, poisons et érosion (sram-kayzs-ixdey-1)"
+  ]
+ },
+ {
+  "lot": "lot-007",
+  "video": "kjX0fqFH_fg",
+  "titre": "Sram (1v1) : équipement eau contre un Huppermage",
+  "modifications": [
+   "version ajoutée : avant 3.8 (2026-11-26)",
+   "tag avant-3.8",
+   "doublon_de : top1-C.json:kjX0fqFH_fg:Sram Eau, résistant, réseau de pièges, contre Huppermage (sram-kayzs-ixdey-3)"
+  ]
+ },
+ {
+  "lot": "lot-007",
+  "video": "kjX0fqFH_fg",
+  "titre": "Sram (1v1) : équipement feu tout en dégâts",
+  "modifications": [
+   "version ajoutée : avant 3.8 (2026-11-26)",
+   "tag avant-3.8",
+   "vague : true"
+  ]
+ },
+ {
+  "lot": "lot-007",
+  "video": "kjX0fqFH_fg",
+  "titre": "Sram (1v1) : équipement feu dommages de poussée",
+  "modifications": [
+   "version ajoutée : avant 3.8 (2026-11-26)",
+   "tag avant-3.8",
+   "vague : true"
+  ]
+ },
+ {
+  "lot": "lot-008",
+  "video": "Jz8firCH_7c",
+  "titre": "Crâ (1v1) : le mode terre/eau de base",
+  "modifications": [
+   "version ajoutée : avant 3.8 (2026-10-13)",
+   "tag avant-3.8",
+   "doublon_de : top1-C.json:Jz8firCH_7c:Crâ Terre/eau, gros dégâts à distance, mode principal (cra-barry-1)",
+   "vague : true"
+  ]
+ },
+ {
+  "lot": "lot-008",
+  "video": "Jz8firCH_7c",
+  "titre": "Crâ (1v1) : le mode eau critique",
+  "modifications": [
+   "version ajoutée : avant 3.8 (2026-10-13)",
+   "tag avant-3.8",
+   "vague : true"
+  ]
+ },
+ {
+  "lot": "lot-008",
+  "video": "Jz8firCH_7c",
+  "titre": "Crâ (1v1) : le mode feu",
+  "modifications": [
+   "version ajoutée : avant 3.8 (2026-10-13)",
+   "tag avant-3.8",
+   "doublon_de : top1-C.json:Jz8firCH_7c:Crâ Feu, poison et explosion (cra-barry-2)"
+  ]
+ },
+ {
+  "lot": "lot-008",
+  "video": "Jz8firCH_7c",
+  "titre": "Crâ (1v1) : le mode air à tout faire",
+  "modifications": [
+   "version ajoutée : avant 3.8 (2026-10-13)",
+   "tag avant-3.8",
+   "vague : true"
+  ]
+ },
+ {
+  "lot": "lot-009",
+  "video": "LQW2GN9w3JI",
+  "titre": "Sadida (1v1) : le mode Srambad en deux éléments",
+  "modifications": [
+   "version ajoutée : avant 3.8 (2026-10-02)",
+   "tag avant-3.8",
+   "doublon_de : top1-D.json:LQW2GN9w3JI:Sadida Terre et eau, corps à corps aux Dagues de Srambad (sadida-kathar-1)"
+  ]
+ },
+ {
+  "lot": "lot-009",
+  "video": "LQW2GN9w3JI",
+  "titre": "Sadida (1v1) : le mode retrait PM",
+  "modifications": [
+   "version ajoutée : avant 3.8 (2026-10-02)",
+   "tag avant-3.8",
+   "doublon_de : top1-D.json:LQW2GN9w3JI:Sadida Retrait PM, surtout contre les Crâs sur grande carte (sadida-kathar-2)"
+  ]
+ },
+ {
+  "lot": "lot-010",
+  "video": "e-Btg9h9JCo",
+  "titre": "Xélor (1v1) : le mode terre contre Xélor",
+  "modifications": [
+   "version ajoutée : avant 3.8 (2026-09-16)",
+   "tag avant-3.8",
+   "doublon_de : top1-D.json:e-Btg9h9JCo:Xélor Terre résistant, aux Dagues de Srambad (joué contre un Xélor) (xelor-escargot-1)"
+  ]
+ },
+ {
+  "lot": "lot-010",
+  "video": "e-Btg9h9JCo",
+  "titre": "Xélor (1v1) : le mode multi-éléments sans critique",
+  "modifications": [
+   "objet corrigé : passif de la Noblesse : 50 % dans un seul élément, pas partout",
+   "version ajoutée : avant 3.8 (2026-09-16)",
+   "tag avant-3.8",
+   "doublon_de : top1-D.json:e-Btg9h9JCo:Xélor Multi-éléments sans critique, offensif (joué contre un Sacrieur) (xelor-escargot-2)"
+  ]
+ },
+ {
+  "lot": "lot-011",
+  "video": "0CqIVoclSAk",
+  "titre": "Féca (2v2/3v3) : le mode Mekamouth à 30 % de résistance distance",
+  "modifications": [
+   "tag avant-3.8",
+   "doublon_de : i-2.json:0CqIVoclSAk:Féca Mekamouth terre, feu et eau (feca-tetra-mekamouth-multi)"
+  ]
+ },
+ {
+  "lot": "lot-011",
+  "video": "0CqIVoclSAk",
+  "titre": "Féca (3v3) : le mode retrait PA à 168",
+  "modifications": [
+   "tag avant-3.8"
+  ]
+ },
+ {
+  "lot": "lot-011",
+  "video": "0CqIVoclSAk",
+  "titre": "Féca (2v2/3v3) : le mode feu soin et retrait PM",
+  "modifications": [
+   "tag avant-3.8",
+   "vague : true"
+  ]
+ },
+ {
+  "lot": "lot-011",
+  "video": "0CqIVoclSAk",
+  "titre": "Féca (2v2) : le mode air, moins cher et surprenant",
+  "modifications": [
+   "tag avant-3.8",
+   "vague : true"
+  ]
+ },
+ {
+  "lot": "lot-011",
+  "video": "0CqIVoclSAk",
+  "titre": "Féca (3v3) : une version moins chère du retrait PA",
+  "modifications": [
+   "tag avant-3.8"
+  ]
+ },
+ {
+  "lot": "lot-011",
+  "video": "-Qx52yMSAxA",
+  "titre": "Féca (1v1) : le mode do pou à la Plume de Buhorado",
+  "modifications": [
+   "tag avant-3.8"
+  ]
+ },
+ {
+  "lot": "lot-011",
+  "video": "esECWJOuCJc",
+  "titre": "Féca (2v2/3v3) : le mode Mekamouth avec la cape de Jahash",
+  "modifications": [
+   "tag avant-3.8",
+   "doublon_de : lot-011:0CqIVoclSAk:Féca (2v2/3v3) : le mode Mekamouth à 30 % de résistance distance"
+  ]
+ },
+ {
+  "lot": "lot-011",
+  "video": "QY_Czul8FZA",
+  "titre": "Féca (1v1) : le mode air critique",
+  "modifications": [
+   "tag avant-3.8",
+   "doublon_de : i-2.json:QY_Czul8FZA:Féca Air critique (feca-tetra-air-crit-1v1)"
+  ]
+ },
+ {
+  "lot": "lot-011",
+  "video": "YJqckMKUT5w",
+  "titre": "Féca (1v1) : le mode Culbutœuf à distance",
+  "modifications": [
+   "tag avant-3.8"
+  ]
+ },
+ {
+  "lot": "lot-012",
+  "video": "R4HKmAWsKj4",
+  "titre": "Féca (1v1) : équipement pensé contre le Xélor",
+  "modifications": [
+   "tag avant-3.8"
+  ]
+ },
+ {
+  "lot": "lot-013",
+  "video": "5l997jkMUMk",
+  "titre": "Féca (PvM) : le mode feu retrait PM",
+  "modifications": [
+   "version précisée : stuff étiqueté 3.1 par le créateur",
+   "tag avant-3.8",
+   "vague : true"
+  ]
+ },
+ {
+  "lot": "lot-013",
+  "video": "5l997jkMUMk",
+  "titre": "Féca (PvM) : le mode air au corps à corps",
+  "modifications": [
+   "tag avant-3.8",
+   "vague : true"
+  ]
+ },
+ {
+  "lot": "lot-013",
+  "video": "5l997jkMUMk",
+  "titre": "Féca (PvM) : le mode eau critique",
+  "modifications": [
+   "DofusDB remplacé par dofusdude après contrôle : Panoplie du Gouffre, Visage de Mureine, Lancepince d’Exécrabe",
+   "tag avant-3.8"
+  ]
+ },
+ {
+  "lot": "lot-013",
+  "video": "5l997jkMUMk",
+  "titre": "Féca (PvM) : le mode multi-élément à l’arc",
+  "modifications": [
+   "DofusDB remplacé par dofusdude après contrôle : Arc de Culbutœuf (portée 3 à 7)",
+   "tag avant-3.8"
+  ]
+ },
+ {
+  "lot": "lot-013",
+  "video": "ejCBiaqWYHw",
+  "titre": "Féca (1v1) : terre/neutre retrait PA avec Pestilence",
+  "modifications": [
+   "DofusDB remplacé par dofusdude après contrôle : Crocobur, Pestilence de Corruption, Diadème de Ganymède, Droiture de Fallanster, Ponctualité d’Henual et les cinq Dofus",
+   "tag avant-3.8"
+  ]
+ },
+ {
+  "lot": "lot-013",
+  "video": "ejCBiaqWYHw",
+  "titre": "Féca (1v1) : la variante retrait PA plus résistante",
+  "modifications": [
+   "DofusDB remplacé par dofusdude après contrôle : Lav’Hache, Domakuro",
+   "objet corrigé : les 10 PA retirés viennent surtout des glyphes et des sorts, pas de la Lav’Hache seule",
+   "tag avant-3.8"
+  ]
+ },
+ {
+  "lot": "lot-013",
+  "video": "mgD0CSL8LSk",
+  "titre": "Féca (3v3) : terre retrait PA au Frisson de Brumaire",
+  "modifications": [
+   "DofusDB remplacé par dofusdude après contrôle : Frisson de Brumaire, Bravoure de Rykke Errel, Cape au Logis, Diadème de Ganymède, Casque en Grithril, Ébène, Forgelave",
+   "tag avant-3.8"
+  ]
+ },
+ {
+  "lot": "lot-014",
+  "video": "m0q-lHdTCAI",
+  "titre": "Écaflip : équipement do crit et do pou",
+  "modifications": [
+   "tag avant-3.8",
+   "doublon_de : i-3.json:m0q-lHdTCAI:Écaflip Dommages critiques et poussée, Plume de Buhorado (ecaflip-sapeuh-i2)"
+  ]
+ },
+ {
+  "lot": "lot-014",
+  "video": "9Wlh0PLxsiA",
+  "titre": "Écaflip : équipement feu critique résistant",
+  "modifications": [
+   "tag depuis-3.8",
+   "doublon_de : i-3.json:9Wlh0PLxsiA:Écaflip Feu critique résistant, Cendres de Guira (ecaflip-himala-i1)"
+  ]
+ }
+]

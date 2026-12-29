@@ -59,7 +59,8 @@
    "terre",
    "feu",
    "dracorune",
-   "paradoxe"
+   "paradoxe",
+   "depuis-3.8"
   ],
   "level": "high",
   "verif": "corrige"
@@ -89,7 +90,8 @@
    "vagues",
    "ocre",
    "muspel",
-   "ydra"
+   "ydra",
+   "depuis-3.8"
   ],
   "level": "high",
   "verif": "corrige"
@@ -122,7 +124,8 @@
    "feu",
    "do-crit",
    "hachebarde",
-   "pm"
+   "pm",
+   "depuis-3.8"
   ],
   "level": "high",
   "verif": "corrige"
@@ -182,7 +185,8 @@
    "equipement",
    "do-crit",
    "baguette-range",
-   "portee"
+   "portee",
+   "depuis-3.8"
   ],
   "level": "high",
   "verif": "corrige"
@@ -241,7 +245,8 @@
    "equipement",
    "faux-chaotique",
    "ebene",
-   "horion"
+   "horion",
+   "depuis-3.8"
   ],
   "level": "high",
   "verif": "corrige"
@@ -395,7 +400,8 @@
    "nidas",
    "equipement",
    "retrait-pm",
-   "budget"
+   "budget",
+   "avant-3.8"
   ],
   "level": "mid",
   "verif": "corrige"
@@ -426,7 +432,8 @@
    "nidas",
    "equipement",
    "multi",
-   "budget"
+   "budget",
+   "avant-3.8"
   ],
   "level": "high",
   "verif": "corrige"
@@ -582,7 +589,8 @@
    "terre",
    "feu",
    "dracorune",
-   "initiative"
+   "initiative",
+   "depuis-3.8"
   ],
   "level": "high",
   "verif": "corrige"
@@ -614,7 +622,8 @@
    "feu",
    "do-crit",
    "padgref",
-   "bonimenteur"
+   "bonimenteur",
+   "depuis-3.8"
   ],
   "level": "mid",
   "verif": "ok"
@@ -626,7 +635,7 @@
   "url": "https://www.youtube.com/watch?v=4hKNTdyqIHE",
   "kind": "build",
   "title": "Baguette Range : un mode jouable par toutes les classes en Songes",
-  "context": "Dofus, PvM, équipement niveau 200, essais du créateur sur DofusBook ; Songes Infinis ; partiel ; la baguette demande 300 d’intelligence et 300 de chance (DofusDB) ; vidéo du 2026-12-18, patch 3.8",
+  "context": "Dofus, PvM, équipement niveau 200, essais du créateur sur DofusBook ; Songes Infinis ; partiel ; la baguette demande 300 d’intelligence et 300 d’agilité (dofusdude) ; vidéo du 2026-12-18, patch 3.8 ; corrigé le 2026-12-29 : agilité, pas chance",
   "steps": [
    "Version tour 1 : anneau Aimgéroks et prysmaradite Prynyang, 232 do crit, 12 PA, 5 PM, 3 PO",
    "Version longue : panoplies Padgref et Bonimenteur en dracorunes, deux pièces du Cycloïde",
@@ -643,7 +652,8 @@
    "equipement",
    "baguette-range",
    "do-crit",
-   "huppermage"
+   "huppermage",
+   "depuis-3.8"
   ],
   "level": "high",
   "verif": "corrige"
@@ -671,10 +681,12 @@
    "budget",
    "do-crit",
    "titan",
-   "kamas"
+   "kamas",
+   "depuis-3.8"
   ],
   "level": "low",
-  "verif": "ok"
+  "verif": "ok",
+  "vague": true
  },
  {
   "video": "4hKNTdyqIHE",
@@ -700,7 +712,8 @@
    "do-crit",
    "tiama",
    "ninma",
-   "thanatena"
+   "thanatena",
+   "depuis-3.8"
   ],
   "level": "high",
   "verif": "corrige"
@@ -736,15 +749,15 @@
   "url": "https://www.youtube.com/watch?v=4hKNTdyqIHE",
   "kind": "build",
   "title": "Air do crit : rien à changer en 3.8",
-  "context": "Dofus, PvM, équipement niveau 200, essais du créateur sur DofusBook ; vidéo du 2026-12-18, patch 3.8",
+  "context": "Dofus, PvM, équipement niveau 200, essais du créateur sur DofusBook ; vidéo du 2026-12-18, patch 3.8 ; corrigé le 2026-12-29 : dommages critiques, pas critique",
   "steps": [
    "Prendre trois pièces du Padgref",
    "Ajouter le Strigide",
    "Compléter avec trois pièces du Culbutœuf",
    "Ne pas chercher de dracorune ici : il n’a rien trouvé de mieux"
   ],
-  "fr": "Le Strigide ne passe pas en dracorune, mais son bonus reste très fort : 20 de critique et 50 de puissance.",
-  "en": "The Strigide cannot take a dracorune, but its bonus stays very strong: 20 crit and 50 power.",
+  "fr": "Le Strigide ne passe pas en dracorune, mais son bonus reste très fort : 20 dommages critiques et 50 de puissance.",
+  "en": "The Strigide cannot take a dracorune, but its bonus stays very strong: 20 critical damage and 50 power.",
   "tags": [
    "dofus",
    "pvm",
@@ -753,7 +766,8 @@
    "do-crit",
    "strigide",
    "culbutoeuf",
-   "padgref"
+   "padgref",
+   "depuis-3.8"
   ],
   "level": "mid",
   "verif": "ok"
@@ -843,7 +857,8 @@
    "feu",
    "hachebarde",
    "pm",
-   "placement"
+   "placement",
+   "depuis-3.8"
   ],
   "level": "mid",
   "verif": "corrige"
@@ -855,7 +870,7 @@
   "url": "https://www.youtube.com/watch?v=_I6YwQHRnAE",
   "kind": "build",
   "title": "Forgelance terre/feu (Songes) : deux Roi Joueur et le Cycloïde",
-  "context": "Dofus, PvM, Songes Infinis, Paradoxe 1, équipe Huppermage, Bellaphone, Forgelance, Pandawa ; partiel, arme à changer selon lui, pour un Yaularc ou un Jugement de Thanatena ; vidéo du 2026-12-15, patch 3.8",
+  "context": "Dofus, PvM, Songes Infinis, Paradoxe 1, équipe Huppermage, Bellaphone, Forgelance, Pandawa ; partiel, arme à changer selon lui, pour un Yaularc ou un Jugement de Thanatena ; vidéo du 2026-12-15, patch 3.8 ; corrigé le 2026-12-29 : les 10 % de critique viennent dès deux pièces Roi Joueur",
   "steps": [
    "Prendre la couronne et la chevalière du Roi Joueur",
    "Compléter avec le Cycloïde plutôt qu’une troisième pièce Roi Joueur",
@@ -863,8 +878,8 @@
    "Mettre Ocre, Turquoise, Pourpre, Arcaniste et Savant majeur",
    "Viser 97 de critique, environ 900 de force et 950 d’intelligence"
   ],
-  "fr": "Le Cycloïde coûte moins cher et rapporte plus de dommages que la troisième pièce Roi Joueur, qui ne donne que 10 % de critique.",
-  "en": "Cycloïde costs less and gives more damage than the third Roi Joueur piece, which only adds 10% crit.",
+  "fr": "Le Cycloïde coûte moins cher et rapporte plus de dommages que la troisième pièce Roi Joueur, qui n’ajoute qu’un PA au bonus de panoplie.",
+  "en": "Cycloïde costs less and gives more damage than the third Roi Joueur piece, which only adds 1 AP to the set bonus.",
   "tags": [
    "dofus",
    "songes",
@@ -876,7 +891,8 @@
    "feu",
    "cycloide",
    "roi-joueur",
-   "budget"
+   "budget",
+   "depuis-3.8"
   ],
   "level": "mid",
   "verif": "corrige"
@@ -937,7 +953,8 @@
    "grithril",
    "cycloide",
    "dorigami",
-   "tachete"
+   "tachete",
+   "depuis-3.8"
   ],
   "level": "mid",
   "verif": "corrige"
@@ -2412,13 +2429,13 @@
   "url": "https://www.youtube.com/watch?v=gIYixJN4eNA",
   "kind": "build",
   "title": "Bellaphone terre : le stuff du combo avec les Souvenirs de Ninma",
-  "context": "Dofus, PvP 1v1 Kolizéum, Bellaphone terre ; équipement très cher, peu de vie et de résistances ; cape Dofusteuse déduite de son effet ; vidéo du 2026-12-17, patch 3.8",
+  "context": "Dofus, PvP 1v1 Kolizéum, Bellaphone terre ; équipement très cher, peu de vie et de résistances ; cape Dofusteuse déduite de son effet ; vidéo du 2026-12-17, patch 3.8 ; corrigé le 2026-12-29 : 400 de force au tour 2 selon dofusdude, 300 selon le créateur",
   "steps": [
    "Prendre les Souvenirs de Ninma : 1 PA au tour suivant si tu ne prends pas de dégâts",
    "Ajouter le Diadème de Ganymède pour les PA du tour 2",
    "Prendre le Jugement de Thanatena, la Clairvoyance de Mériana et Trompe-la-Mort",
    "Mettre la prysmaradite Prysmaru, invisible au tour 1, pour garder le bonus de PA",
-   "Compléter avec deux pièces de Corruption et la cape Dofusteuse : 300 de force au tour 2 selon lui, 400 sur DofusDB"
+   "Compléter avec deux pièces de Corruption et la cape Dofusteuse : 400 de force au tour 2"
   ],
   "fr": "Il affiche 1 052 de force, 467 de puissance et 10 % de dommages aux sorts. L’objectif est de rester caché au tour 1 et de gagner au tour 2.",
   "en": "He shows 1,052 strength, 467 power and 10% spell damage. The aim is to stay hidden on turn 1 and win on turn 2.",
@@ -2432,7 +2449,8 @@
    "ninma",
    "ganymede",
    "thanatena",
-   "invisibilite"
+   "invisibilite",
+   "depuis-3.8"
   ],
   "level": "high",
   "verif": "corrige"

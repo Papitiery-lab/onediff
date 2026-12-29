@@ -1,3 +1,5 @@
+Note du 2026-12-29 : DofusDB n'est plus utilisé (licence). Les entrées de type build de ce lot ont été re-contrôlées sur dofusdude (voir nettoyage-builds-b.md) ; les autres entrées restent à re-contrôler.
+
 # Vérification dofus lot-021 (Enutrof, Ouginak, Féca, Songes, Tetrapleg-Hic)
 ok : 64, corrigé : 43, douteux : 3, supprimé : 2 (110 entrées restantes sur 112)
 

@@ -1,3 +1,5 @@
+Note du 2026-12-29 : DofusDB n'est plus utilisé (licence). Les entrées de type build de ce lot ont été re-contrôlées sur dofusdude (voir nettoyage-builds-b.md) ; les autres entrées restent à re-contrôler.
+
 # Vérification dofus lot-028 (Tenmalexis, Maoy-YT, SAPEUH2, Timtoobias)
 ok : 57, corrigé : 34, douteux : 0, supprimé : 0 (91 entrées restantes sur 91)
 

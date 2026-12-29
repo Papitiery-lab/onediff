@@ -1,3 +1,5 @@
+Note du 2026-12-29 : DofusDB n'est plus utilisé (licence). Les entrées de type build de ce lot ont été re-contrôlées sur dofusdude (voir nettoyage-builds-a.md) ; les autres entrées restent à re-contrôler.
+
 # Vérification dofus lot-001 (Sacrieur, invité Fufu)
 ok : 23, corrigé : 29, douteux : 2, supprimé : 0
 

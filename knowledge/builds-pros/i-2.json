@@ -1393,7 +1393,7 @@
    },
    {
     "emplacement": "monture",
-    "nom": "Dragodinde Orchidée",
+    "nom": "Dragodinde Ivoire et Orchidée",
     "verifie": true,
     "precision": "remplaçable par un Bisouglours ou un Koliphant de Lexandre"
    }
@@ -1464,7 +1464,7 @@
   "manque": [],
   "incertain": [
    "« bon sang gloire » = Sangle Ouare ; « talis mensonge » = Talisman Songe (Panoplie du Bonimenteur)",
-   "« DD orchidé » = Dragodinde Orchidée",
+   "« DD orchidé » = Dragodinde Ivoire et Orchidée",
    "Noms de sorts tirés des sous-titres : dofusdude ne donne pas les sorts, donc non vérifiés ; variantes non précisées."
   ],
   "verif": "corrige"

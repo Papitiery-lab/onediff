@@ -6,7 +6,7 @@
   "url": "https://www.youtube.com/watch?v=5l997jkMUMk",
   "kind": "build",
   "title": "Féca (PvM) : le mode feu retrait PM",
-  "context": "Dofus 3, PvM, Féca, feu, retrait PM, niveau 199-200, partiel : la liste des objets n’est pas dite ; vidéo du 2026-09-07, avant 3.8",
+  "context": "Dofus 3, PvM, Féca, feu, retrait PM, niveau 199-200, partiel : la liste des objets n’est pas dite ; vidéo du 2026-09-07, avant 3.8 ; stuff étiqueté 3.1 par le créateur dans la description",
   "steps": [
    "Viser environ 200 de retrait PM et 1 500 de statistiques, puissance comprise",
    "Lancer Atonie : jusqu’à 3 PM retirés en zone",
@@ -21,10 +21,12 @@
    "pvm",
    "feu",
    "retrait-pm",
-   "equipement"
+   "equipement",
+   "avant-3.8"
   ],
   "level": "mid",
-  "verif": "ok"
+  "verif": "ok",
+  "vague": true
  },
  {
   "video": "5l997jkMUMk",
@@ -95,10 +97,12 @@
    "corps-a-corps",
    "critique",
    "equipement",
-   "debutant"
+   "debutant",
+   "avant-3.8"
   ],
   "level": "low",
-  "verif": "ok"
+  "verif": "ok",
+  "vague": true
  },
  {
   "video": "5l997jkMUMk",
@@ -174,7 +178,7 @@
   "url": "https://www.youtube.com/watch?v=5l997jkMUMk",
   "kind": "build",
   "title": "Féca (PvM) : le mode eau critique",
-  "context": "Dofus 3, PvM, Féca, eau, gros budget, partiel ; panoplie et lance retrouvées sur DofusDB ; vidéo du 2026-09-07, avant 3.8",
+  "context": "Dofus 3, PvM, Féca, eau, gros budget, partiel ; panoplie et lance retrouvées sur dofusdude ; vidéo du 2026-09-07, avant 3.8",
   "steps": [
    "Partir de la Panoplie du Gouffre : Visage de Mureine et Lancepince d’Exécrabe",
    "Viser environ 1 500 de statistiques et 85 % de critique pour être à 100 % sur les sorts",
@@ -191,7 +195,8 @@
    "eau",
    "critique",
    "prospection",
-   "equipement"
+   "equipement",
+   "avant-3.8"
   ],
   "level": "high",
   "verif": "corrige"
@@ -276,7 +281,7 @@
   "url": "https://www.youtube.com/watch?v=5l997jkMUMk",
   "kind": "build",
   "title": "Féca (PvM) : le mode multi-élément à l’arc",
-  "context": "Dofus 3, PvM, Féca, multi-élément, partiel : objets non listés ; arc confirmé sur DofusDB (portée 3 à 7) ; vidéo du 2026-09-07, avant 3.8",
+  "context": "Dofus 3, PvM, Féca, multi-élément, partiel : objets non listés ; arc confirmé sur dofusdude (portée 3 à 7) ; vidéo du 2026-09-07, avant 3.8",
   "steps": [
    "Prendre l’Arc de Culbutœuf, qui frappe jusqu’à 7 cases",
    "Viser environ 1 338 de statistiques et 82 % de critique",
@@ -294,7 +299,8 @@
    "arc",
    "critique",
    "glyphe",
-   "equipement"
+   "equipement",
+   "avant-3.8"
   ],
   "level": "high",
   "verif": "douteux"
@@ -1148,7 +1154,7 @@
   "url": "https://www.youtube.com/watch?v=ejCBiaqWYHw",
   "kind": "build",
   "title": "Féca (1v1) : terre/neutre retrait PA avec Pestilence",
-  "context": "Dofus 3, PvP 1v1 Kolizéum, Féca, terre/neutre, équipement partiel ; noms vérifiés sur DofusDB, quelques pièces illisibles omises ; vidéo du 2026-06-17, avant 3.8",
+  "context": "Dofus 3, PvP 1v1 Kolizéum, Féca, terre/neutre, équipement partiel ; noms vérifiés sur dofusdude, quelques pièces illisibles omises ; vidéo du 2026-06-17, avant 3.8",
   "steps": [
    "Viser environ 1 350 de statistiques, 5 300 de vie et 130 de retrait PA",
    "Prendre l’épée Crocobur, la cape Pestilence de Corruption et le Diadème de Ganymède",
@@ -1171,7 +1177,8 @@
    "equipement",
    "crocobur",
    "pestilence",
-   "ebene"
+   "ebene",
+   "avant-3.8"
   ],
   "level": "high",
   "verif": "corrige"
@@ -1317,7 +1324,7 @@
   "url": "https://www.youtube.com/watch?v=ejCBiaqWYHw",
   "kind": "build",
   "title": "Féca (1v1) : la variante retrait PA plus résistante",
-  "context": "Dofus 3, PvP 1v1 Kolizéum, Féca, terre, partiel ; arme entendue « La Vache », confirmée sur DofusDB ; vidéo du 2026-06-17, avant 3.8",
+  "context": "Dofus 3, PvP 1v1 Kolizéum, Féca, terre, partiel ; arme entendue « La Vache », confirmée sur dofusdude ; vidéo du 2026-06-17, avant 3.8 ; corrigé le 2026-12-29 (dofusdude) : les 10 PA retirés viennent surtout des glyphes et des sorts, pas de la Lav’Hache seule",
   "steps": [
    "Viser environ 1 350 de statistiques et 5 000 de vie",
    "Accepter un peu moins de retrait : 103",
@@ -1325,8 +1332,8 @@
    "Ajouter le Dofus Domakuro",
    "La sortir si l’adversaire risque de jouer feu"
   ],
-  "fr": "Tu perds un peu de retrait, mais tes résistances sont bien meilleures. La Lav’Hache soigne et retire un PA : potentiellement 10 PA en un tour si rien n’est esquivé.",
-  "en": "You lose some AP reduction but gain much better resistances. The Lav’Hache heals and strips an AP: potentially 10 AP in one turn if nothing is dodged.",
+  "fr": "Tu perds un peu de retrait, mais tes résistances sont bien meilleures. La Lav’Hache soigne et retire 1 PA par coup. Avec les glyphes et les sorts, le total peut atteindre 10 PA en un tour si rien n’est esquivé.",
+  "en": "You lose some AP reduction but gain much better resistances. The Lav’Hache heals and strips 1 AP per hit. With glyphs and spells, the total can reach 10 AP in one turn if nothing is dodged.",
   "tags": [
    "dofus",
    "feca",
@@ -1338,7 +1345,8 @@
    "equipement",
    "domakuro",
    "vol-de-vie",
-   "resistances"
+   "resistances",
+   "avant-3.8"
   ],
   "level": "high",
   "verif": "corrige"
@@ -1819,7 +1827,7 @@
   "url": "https://www.youtube.com/watch?v=mgD0CSL8LSk",
   "kind": "build",
   "title": "Féca (3v3) : terre retrait PA au Frisson de Brumaire",
-  "context": "Dofus 3, PvP 3v3 Kolizéum, Féca, terre, équipement partiel ; noms vérifiés sur DofusDB ; vidéo du 2026-11-12, avant 3.8",
+  "context": "Dofus 3, PvP 3v3 Kolizéum, Féca, terre, équipement partiel ; noms vérifiés sur dofusdude ; vidéo du 2026-11-12, avant 3.8",
   "steps": [
    "Prendre la baguette Frisson de Brumaire, qui retire des PA",
    "Ajouter la cape Bravoure de Rykke Errel, ou la Cape au Logis pour payer moins",
@@ -1841,7 +1849,8 @@
    "equipement",
    "legendaire",
    "brumaire",
-   "tank"
+   "tank",
+   "avant-3.8"
   ],
   "level": "high",
   "verif": "corrige"

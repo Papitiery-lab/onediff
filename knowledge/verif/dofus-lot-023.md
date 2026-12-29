@@ -1,3 +1,5 @@
+Note du 2026-12-29 : DofusDB n'est plus utilisé (licence). Les entrées de type build de ce lot ont été re-contrôlées sur dofusdude (voir nettoyage-builds-b.md) ; les autres entrées restent à re-contrôler.
+
 # Vérification dofus lot-023 (himaladofus)
 ok : 46, corrigé : 51, douteux : 1, supprimé : 0 (98 entrées restantes sur 98)
 

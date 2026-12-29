@@ -1637,12 +1637,14 @@
    "kolizeum",
    "air",
    "feu",
-   "domakuro"
+   "domakuro",
+   "depuis-3.8"
   ],
   "level": "high",
   "stuff_links": [],
   "sorts": [],
-  "verif": "ok"
+  "verif": "ok",
+  "doublon_de": "i-3.json:zmsLofamDDk:Roublard, Air/feu draconisé (roublard-himala-i1)"
  },
  {
   "video": "SDymXd45lb8",
@@ -1669,12 +1671,14 @@
    "air",
    "feu",
    "dracorune",
-   "gloursonne"
+   "gloursonne",
+   "depuis-3.8"
   ],
   "level": "high",
   "stuff_links": [],
   "sorts": [],
-  "verif": "ok"
+  "verif": "ok",
+  "doublon_de": "i-3.json:zmsLofamDDk:Roublard, Air/feu draconisé (roublard-himala-i1)"
  },
  {
   "video": "SDymXd45lb8",
@@ -1987,11 +1991,11 @@
   "url": "https://www.youtube.com/watch?v=IiJr0jHCBcU",
   "kind": "build",
   "title": "Bellaphone air niveau 20 (Kolizéum)",
-  "context": "Dofus 3, Kolizéum 1v1, Bellaphone air ; build partiel ; patch 3.8 ; vidéo du 2026-12-14",
+  "context": "Dofus 3, Kolizéum 1v1, Bellaphone air ; build partiel ; patch 3.8 ; vidéo du 2026-12-14 ; corrigé le 2026-12-29 (niveau du Bouclier en Mousse, dofusdude)",
   "steps": [
    "Porter la Panoplie en Mousse, avec de la vitalité en over",
    "Ajouter le familier Blérodoudou, qui donne 20 dommages air",
-   "Mettre un PA en exo sur l’Anneau de Bouze le Clerc et sur le Bouclier en Mousse si tu peux",
+   "Mettre un PA en exo sur l’Anneau de Bouze le Clerc si tu peux ; le Bouclier en Mousse, aussi en exo PA, se porte à partir du niveau 25",
    "Jouer Feu Noir, Zéphyr et Sirocco"
   ],
   "fr": "Un départ simple pour les premiers combats : beaucoup de dommages air et de la vitalité en over.",
@@ -2003,7 +2007,8 @@
    "1v1",
    "kolizeum",
    "air",
-   "bas-niveau"
+   "bas-niveau",
+   "depuis-3.8"
   ],
   "level": "low",
   "stuff_links": [
@@ -2040,7 +2045,8 @@
    "1v1",
    "kolizeum",
    "eau",
-   "bas-niveau"
+   "bas-niveau",
+   "depuis-3.8"
   ],
   "level": "low",
   "stuff_links": [
@@ -2049,7 +2055,8 @@
   "sorts": [
    "Lance Azur"
   ],
-  "verif": "ok"
+  "verif": "ok",
+  "vague": true
  },
  {
   "video": "IiJr0jHCBcU",
