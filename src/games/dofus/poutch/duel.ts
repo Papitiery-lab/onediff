@@ -13,7 +13,7 @@ import { ANYWHERE, DEFIANCE, MUSTER, SINGULAR } from "./feca";
 import { bestial, herded, led, loosened, mourned, pledged, reborn, relayOf, unbound } from "./duel-osa";
 import { COPY, GOBS, isBeast, isCall, MARTINET, movedBy, ON_ITS_OWN, RELAY, WHIPPED } from "./osa";
 import { linesOn, lostIn, rubbed, rushed, sentenced, shared, stormed } from "./duel-marks";
-import { aurasIn, crowdedOut, dueIn, firedIn, missing, ranIn, softly, struckIn, turnedIn } from "./duel-script";
+import { aurasIn, crowdedOut, dueIn, fateOf, firedIn, missing, ranIn, softly, struckIn, turnedIn } from "./duel-script";
 import { rankOf } from "./script";
 import { dist, inZone, key, reach, same, TRAINING, type Cell, type Field, type Reach } from "./grid";
 import { calledAfter, calledFirst, CRESCENT, DISC, lanceStops, onLanceOnly, type LanceWhy } from "./lance";
@@ -254,6 +254,7 @@ export function castIn(all: Duel, who: number, spell: SimSpell, aim: Cell, roll:
   const grip = spell.lance ? gripIn(all, caster) : null;
   const { d, s, u, notes: spent } = readied(all, caster, spell, aim);
   const crit = !!roll && chance > 0 && roll() < chance;
+  const fate = fateOf(d, who);
   const luck = roll?.() ?? 0.5;
   const cost = costIn(d, u, s);
   const on = unitAt(all, aim)?.id ?? null;
@@ -267,7 +268,7 @@ export function castIn(all: Duel, who: number, spell: SimSpell, aim: Cell, roll:
   let dealt = 0;
   let hurt = hits.flatMap((h): Hurt[] => {
     const r = crit ? h.hard : h.normal;
-    const n = !r ? 0 : roll ? Math.min(r.max, r.min + Math.floor(luck * (r.max - r.min + 1))) : r.avg + (h.hard ? (h.hard.avg - r.avg) * chance : 0);
+    const n = !r ? 0 : fate ? (fate > 0 ? r.max : r.min) : roll ? Math.min(r.max, r.min + Math.floor(luck * (r.max - r.min + 1))) : r.avg + (h.hard ? (h.hard.avg - r.avg) * chance : 0);
     healed += (n * h.steals) / 2;
     dealt += n;
     const to = coverOf(next, h.id);
@@ -397,6 +398,21 @@ export function walkIn(d: Duel, who: number, to: Cell, roll: Roll = null): Told 
   let stop = roads.get(key(to));
   if (!stop) return null;
   for (let s: typeof stop | undefined = stop; s && s.from !== null; s = roads.get(s.from)) if (d.traps.some((t) => covers(t, s!.c)) || (d.grounds.some((g) => g.edge || g.fence) && roads.has(s.from) && (crosses(d, u, roads.get(s.from)!.c, s.c) || barred(d, u, roads.get(s.from)!.c, s.c)))) stop = s;
+  // Whoever has something waiting for the MP it uses goes one cell at a time.
+  const heavy = d.active.some((a) => a.who === who && a.stat === "hook" && a.wait === 0 && a.hook!.line.on!.some((x) => x === "CCMPARR" || x === "CMPARR"));
+  if (heavy && stop.cells > 1) {
+    const path: Cell[] = [];
+    for (let s: typeof stop | undefined = stop; s && s.from !== null; s = roads.get(s.from)) path.unshift(s.c);
+    let all: ReturnType<typeof walkIn> = null;
+    for (const c of path) {
+      const r = walkIn(all?.duel ?? d, who, c, roll);
+      if (!r) break;
+      all = all ? { ...r, notes: [...all.notes, ...r.notes], mp: all.mp + r.mp, ap: all.ap + r.ap, held: all.held + r.held, sprung: [...all.sprung, ...r.sprung], dead: [...all.dead, ...r.dead] } : r;
+      const x = unitOf(r.duel, who);
+      if (!x || !same(x.at, c) || r.duel.over !== null) break;
+    }
+    return all;
+  }
   const { c, n, ap, cells } = stop;
   const end = stepTo("me", c, seenFrom(d, u));
   const walked: Duel = { ...d, players: alter(placed(d, u, end), who, (x) => ({ ...x, spent: { ap: x.spent.ap + ap, mp: x.spent.mp + n } })) };
@@ -406,6 +422,7 @@ export function walkIn(d: Duel, who: number, to: Cell, roll: Roll = null): Told 
   const drawn = caught(d, fenced.duel, roll);
   // Whoever holds back the one who leaves may be waiting for that.
   if (n > cells || ap) { const holders = unitsOf(d).filter((x) => x.side !== u.side && dist(x.at, u.at) === 1).map((x) => ({ id: x.id, names: ["CT"], source: who })); const r = firedIn(drawn.duel, holders, roll, "spell"); drawn.duel = r.duel; drawn.notes.push(...r.notes); }
+  if (heavy) for (let i = 0; i < n; i++) { const r = firedIn(drawn.duel, [{ id: who, names: ["CCMPARR", "CMPARR"], source: who }], roll, "turn"); drawn.duel = r.duel; drawn.notes.push(...r.notes); }
   const airs = aurasIn(d, drawn.duel, roll);
   drawn.duel = airs.duel;
   drawn.notes.push(...airs.notes);

@@ -23,6 +23,8 @@ export type Line = {
   odds: number; group: number;
   /** The zone ends at the first one met. */
   stop: boolean;
+  /** Only those its centre sees. */
+  seen: boolean;
   /** % lost per cell from the centre, at most this many times. */
   fade: [number, number] | null;
 };
@@ -87,14 +89,14 @@ function maskOf(text: string): Mask {
   masks.set(text, m);
   return m;
 }
-const POINT = 80;
+export const POINT = 80;
 function lineOf(r: RawLine, n: number): Line {
   const last = r.at(-1);
   const more: RawMore = typeof last === "object" ? last : {};
   const [a, dice, side, value, who, shape = 0, p1 = 0, p2 = 0] = (typeof last === "object" ? r.slice(0, -1) : r) as [number, number, number, number, string, number?, number?, number?];
   return {
     n, a, dice, side, value, who: maskOf(who), shape: shape || POINT, p1, p2, turns: more.t ?? 0, wait: more.w ?? 0, held: more.e ?? 0, on: more.g ? more.g.split("|") : null,
-    firm: !!more.f, odds: more.r ?? 0, group: more.h ?? 0, stop: !!more.s, fade: more.d && shape && shape !== POINT ? more.d : null,
+    firm: !!more.f, odds: more.r ?? 0, group: more.h ?? 0, stop: !!more.s, seen: !!more.v, fade: more.d && shape && shape !== POINT ? more.d : null,
   };
 }
 /** "HS=98|(HS=99&HS!7)" */
@@ -143,15 +145,40 @@ export const stateName = (state: number): [string, string] | null => (STATES[sta
 /** States the game keeps to itself. */
 export const isSilent = (state: number) => !STATES[state] || STATES[state][3] === 1;
 
+/** States that no spell gives: they only say that a fighter knows a spell, at which rank ("Mot de Jouvence rang 3", "Téléportation (sélection)", "Karcham"). By the name of the spell, lower case. */
+let known: Map<string, number[]> | null = null;
+/** The states of who knows this spell at its best. */
+export function knows(name: string): number[] {
+  if (!known) {
+    known = new Map();
+    const given = new Set<number>();
+    const asked = new Set<number>();
+    for (const list of Object.values(DATA)) for (const r of list) {
+      for (const l of [...r[2], ...(r[3] ?? [])]) { if (l[0] === 950) given.add(Number(l[3])); for (const m of String(l[4]).matchAll(/(?:^|,)\*?E(\d+)/g)) asked.add(Number(m[1])); }
+      for (const m of (r[1].h ?? "").matchAll(/HS=(\d+)/g)) asked.add(Number(m[1]));
+    }
+    const best = new Map<string, { rank: number; state: number }>();
+    for (const s of asked) {
+      const text = given.has(s) ? null : STATES[s]?.[0];
+      const m = text && /^(.+?)(?: rang (\d+)| \(sélection\))?$/i.exec(text);
+      if (!m) continue;
+      const k = m[1].toLowerCase();
+      if (!m[2]) known.set(k, [...(known.get(k) ?? []), s]);
+      else if (Number(m[2]) > (best.get(k)?.rank ?? 0)) best.set(k, { rank: Number(m[2]), state: s });
+    }
+    for (const [k, b] of best) known.set(k, [...(known.get(k) ?? []), b.state]);
+  }
+  return known.get(name.toLowerCase()) ?? [];
+}
 /** Everybody, wherever they stand. */
 export const EVERYWHERE = new Set([97, 65]);
 export const inLine = (l: Pick<Line, "shape" | "p1" | "p2">, from: Cell, aim: Cell, c: Cell) => EVERYWHERE.has(l.shape) || inZone(l.shape, l.p1, l.p2, from, aim, c);
 
 /** Lines that lay a trap, a glyph or a rune that casts a spell. */
-const LAYS = new Set([400, 401, 402, 1091, 1165, 2022]);
+export const LAYS = new Set([400, 401, 402, 1091, 1165, 2022]);
 
 /** One rule asked by its caster, kept until something happens to who bears it. */
-export type Hook = { line: Line; spell: number; grade: number; by: number; crit: boolean; /** The spell its caster chose. */ root: number };
+export type Hook = { line: Line; spell: number; grade: number; by: number; crit: boolean; /** The spell its caster chose. */ root: number; /** The cell it was cast on. */ aim: Cell };
 /** What changes a spell for a while: an action of the game and its number. */
 export type Tune = { a: number; n: number };
 export const TUNES = new Set([280, 281, 285, 287, 289, 290, 291, 293, 295, 296, 297, 299, 314, 798, 2905, 2906, 2935]);
@@ -180,11 +207,11 @@ export const TAKEN: Record<number, ["ap" | "mp", boolean, boolean]> = { 168: ["a
 /** Changes to the damage taken, which look at the blow: they never go off by themselves. */
 export const SOFT = new Set([1163, 265, 215, 216, 217, 218, 219]);
 /** They work on a cell, whoever stands there or not. */
-export const ON_CELL = new Set([4, 181, 180, 1008, 1011, 400, 401, 402, 1091, 1165, 2022, 2960, 783, 1043]);
+export const ON_CELL = new Set([4, 181, 180, 1008, 1011, 400, 401, 402, 1091, 1165, 2022, 2960, 783, 1043, 1026, 2023]);
 export const LAUNCHES = new Set([792, 793, 1160, 1017, 1018, 1019, 2017, 2160, 2792, 2793, 2794, 2795, 2960]);
 /** Everything the fight can play. The rest is told on the screen as left out. */
 const KNOWN = new Set([...[EL, HEALS, FLESH, STATS, THEFT, TAKEN].flatMap((t) => Object.keys(t).map(Number)), ...SOFT, ...ON_CELL, ...LAUNCHES, ...TUNES,
-  5, 6, 8, 141, 150, 202, 405, 406, 1406, 765, 786, 90, 950, 951, 952, 1016, 1020, 1031, 1033, 1036, 1040, 1041, 1042, 1045, 1048, 1061, 1075, 1078, 1099, 1100, 1103, 1104, 1105, 1106, 1109, 1159, 1223, 2796, 2973]);
+  5, 6, 8, 141, 150, 202, 405, 406, 1406, 765, 786, 90, 950, 951, 952, 1016, 1020, 1031, 1033, 1036, 1040, 1041, 1042, 1045, 1048, 1061, 1075, 1078, 1099, 1100, 1103, 1104, 1105, 1106, 1109, 1159, 1223, 2796, 2973, 781, 782, 1026, 1101, 2023, 2027]);
 
 const wholes = new Map<number, boolean>();
 /** Is every line of this spell played, and of those it launches? */
@@ -211,4 +238,13 @@ export function bredBy(spell: number, on = new Set<string>(), grade?: number): n
   if (!r || on.has(`${spell}.${r.grade}`)) return [];
   on.add(`${spell}.${r.grade}`);
   return r.lines.flatMap((l) => ([181, 1008, 1011, 405, 2796].includes(l.a) ? [l.dice] : LAUNCHES.has(l.a) || LAYS.has(l.a) ? bredBy(l.dice, on, l.side || undefined) : []));
+}
+
+/** What stops a spell from being whole: the effects nobody plays, and the parts of masks nobody reads. For the tests. */
+export function gaps(spell: number, grade?: number, on = new Set<string>()): string[] {
+  const r = rankOf(spell, grade);
+  if (!r) return [`${spell}.${grade ?? ""}?`];
+  if (on.has(`${spell}.${r.grade}`)) return [];
+  on.add(`${spell}.${r.grade}`);
+  return [...new Set(r.lines.flatMap((l) => [...(KNOWN.has(l.a) ? [] : [String(l.a)]), ...l.who.extra, ...(l.who.carried ? ["K"] : []), ...(l.who.portal !== null ? ["R"] : []), ...(LAUNCHES.has(l.a) || LAYS.has(l.a) ? gaps(l.dice, l.side, on) : [])]))];
 }

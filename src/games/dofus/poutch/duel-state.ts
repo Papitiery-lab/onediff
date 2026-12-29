@@ -33,7 +33,7 @@ export type Held = Active & { seat: Seat };
 /** A trap, or a glyph on the ground. `n`: in the order they were laid, both kinds together. */
 export type LaidBy = Laid & { seat: Seat };
 /** `edge`: whoever crosses its edge is pulled back and struck, once (Holmgang); `done`: those it has caught. Of the Féca: `lit`: the turn it was last set off by hand; `cover`: who takes the blows for the friends inside; `swap`: a friend who comes there swaps places with the caster; `fence`: a Barrière, around a foe or a friend; `of`: it goes away with this one. */
-export type Ground = Glyph & { n: number; seat: Seat; spell: number; at: Cell; edge?: NonNullable<LanceRule["circle"]> & { done: number[] }; lit?: number; cover?: number; swap?: true; fence?: { of: number; foe: boolean }; of?: number; /** The spell it casts, played line by line, and for an aura who stands in it. */ script?: [number, number]; within?: number[] };
+export type Ground = Glyph & { n: number; seat: Seat; spell: number; at: Cell; edge?: NonNullable<LanceRule["circle"]> & { done: number[] }; lit?: number; cover?: number; swap?: true; fence?: { of: number; foe: boolean }; of?: number; /** The spell it casts, played line by line, and for an aura who stands in it. */ script?: [number, number]; within?: number[]; /** Goes off when its caster says so. */ rune?: true };
 export type Duel = {
   field: Field; walls: ReadonlySet<string>; /** By seat. Who fell keeps its place, with no life left. */ players: Team[]; active: Held[]; traps: LaidBy[]; grounds: Ground[];
   /** The round, who plays in it, and the order of the seats. The round ends when everybody has played. */
