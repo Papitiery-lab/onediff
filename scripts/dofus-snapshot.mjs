@@ -4,7 +4,7 @@
 // Both are unofficial extractions of Ankama's game data: see the project note "dofus-pvp-etude" before opening the pages to the public.
 import { writeFileSync, mkdirSync } from "node:fs";
 import { weaponRules } from "./dofus-weapon-rules.mjs";
-import { lanced, lanceExtras, lanceMore, lanceMoves, lanceOf, barredBy, firmOf, extras, glyphs, atOnce, clears, decode, dependsOn, dies, gifts, moves, perHead, READ, FRESH, ONE_LINE, oneLine, settle, stays, summons, sureBuffs, trap, verdict, DMG, SCALING, LAUNCH } from "./dofus-spell-decode.mjs";
+import { barredBy, firmOf, extras, glyphs, atOnce, clears, decode, dependsOn, dies, gifts, moves, perHead, READ, FRESH, ONE_LINE, oneLine, settle, stays, summons, sureBuffs, trap, verdict, DMG, SCALING, LAUNCH } from "./dofus-spell-decode.mjs";
 
 const OUT = new URL("../src/games/dofus/data/", import.meta.url);
 const API = "https://api.dofusdu.de/dofus3/v1";
@@ -215,8 +215,6 @@ while (fresh.length) {
   fresh = [...cap.keys()].filter((id) => !ranksOf.has(id));
   await loadSpells(fresh, true, cap);
 }
-// What Éclipse casts by itself at the next turn: Disque de Sigel, Croissant de Mani.
-await loadSpells([23836, 23837], true);
 // A creature: life in % of its summoner's, AP, MP, its own characteristics (b), what it takes from its summoner's, in % (p), and its % resistances (r: neutral, earth, fire, water, air).
 // nt, np, ns: it does not tackle, cannot be pushed, cannot swap places.
 // A spell can ask for a rank the creature does not have: it comes at its last one.
@@ -238,41 +236,30 @@ const subDamage = (id, seen = new Set()) => {
   seen.add(id);
   return (ranksOf.get(id) ?? []).some((l) => l.effects.some((e) => { const a = e.actionId ?? e.effectId; return DMG[a] || SCALING.has(a) || (LAUNCH.has(a) && subDamage(e.diceNum, seen)); }));
 };
-/** Their bonus counts the enemies around: read apart (perHead, extras). */
-const PER_ENEMY = new Set(["Muspel", "Terre du Milieu"]);
 /** The state a creature must be in to cast: 135 = a turret at its last stage, 4168 = a Lapino as it comes, 4169 = once changed. */
 const needs = (l) => { const m = (l.statesCriterion ?? "").match(/HS=(135|4168|4169)\b/); return m ? Number(m[1]) : 0; };
 for (const x of [...spells, ...creatureSpells]) {
   const creature = x.c === -1;
-  const raw = ranksOf.get(x.i);
-  const lance = lanceOf(x.n, raw.at(-1).effects, raw.at(-1).statesCriterion);
-  const ranks = lance ? raw.map((l) => ({ ...l, effects: lanced(l.effects), criticalEffect: lanced(l.criticalEffect) })) : raw;
+  const ranks = ranksOf.get(x.i);
   const top = ranks.at(-1);
   const text = (x.d[0] ?? "").replace(/\{\{[^}]*::([^}]*)\}\}/g, "$1");
   const lines = (l) => {
-    const d = decode(l, subDamage, creature || FRESH.has(x.n), x.c === BELLAPHONE, !!lance);
+    const d = decode(l, subDamage, creature || FRESH.has(x.n), x.c === BELLAPHONE);
     return creature ? d : ONE_LINE[x.n] !== undefined ? { ...d, hits: oneLine(l, ONE_LINE[x.n]), random: [], other: true } : FRESH.has(x.n) ? { ...d, other: true } : d;
   };
-  // The text of a spell of the Lance says "if" about the Lance alone.
-  const settled = (l, t) => (lance ? l : settle(l, t));
-  const crit = settled(ranks.map((l) => lines(l.criticalEffect)), text);
-  const read = settled(ranks.map((l, i) => ({ g: l.grade, ap: l.apCost, ...lines(l.effects), c: crit[i] })), text);
+  const crit = settle(ranks.map((l) => lines(l.criticalEffect)), text);
+  const read = settle(ranks.map((l, i) => ({ g: l.grade, ap: l.apCost, ...lines(l.effects), c: crit[i] })), text);
   const s = verdict(read, text);
-  const counted = (b) => (lance ? (PER_ENEMY.has(x.n) ? [] : b) : sureBuffs(b, text, x.n));
-  const unsure = read.some((r) => r.drawn || counted(r.buffs) === null);
-  const known = read.map((r) => (unsure ? [] : counted(r.buffs)));
-  const mv = lance ? { moves: lanceMoves(x.n, moves(top.effects, x.n).moves), other: false } : moves(top.effects, x.n);
+  const unsure = read.some((r) => r.drawn || sureBuffs(r.buffs, text, x.n) === null);
+  const known = read.map((r) => (unsure ? [] : sureBuffs(r.buffs, text, x.n)));
+  const mv = moves(top.effects, x.n);
   const su = summons(top.effects);
-  // The stronger Lance is a plain one again a turn later.
-  if (su && x.n === "Poinçon") su.then = [su.rows[0][0], 1, 1];
   const gv = gifts(top.effects);
   const pe = perHead(top.effects, x.n);
   // What it deals to summons, when it is not what it deals to players: [hits, critical hits].
   const mates = read.at(-1).mates && !read.at(-1).other ? [read.at(-1).mates, read.at(-1).c.mates ?? []] : null;
   const tr = trap(top.effects, (i) => ranksOf.get(i));
-  const xt = lanceExtras(x.n, top.effects, extras(top.effects, x.n));
-  const more = lanceMore(x.n, raw.at(-1).effects, (i) => ranksOf.get(i));
-  const ln = lance && [lance.use, lance.back, lance.ban ? 1 : 0, lance.blind ? 1 : 0, lance.first ? 1 : 0];
+  const xt = extras(top.effects, x.n);
   const no = barredBy(top.statesCriterion);
   const firm = firmOf(top.effects);
   const gl = glyphs(top.effects, (i) => ranksOf.get(i), x.n);
@@ -281,8 +268,8 @@ for (const x of [...spells, ...creatureSpells]) {
   const shown = s !== "x" && s !== "u";
   damage[x.i] = {
     s,
-    ...((unsure && !pe) || (!lance && READ[x.n] && known.at(-1).length && dependsOn(text)) ? { bu: 1 } : {}), // has bonuses that depend on something: not stated
-    ...(top.rangeCanBeBoosted ? { rb: 1 } : {}), ...(top.needFreeCell ? { fc: 1 } : {}), ...(top.needTakenCell ? { tc: 1 } : {}), ...(ln ? { ln } : {}), ...(Object.keys(more).length ? { ld: more } : {}),
+    ...((unsure && !pe) || (READ[x.n] && known.at(-1).length && dependsOn(text)) ? { bu: 1 } : {}), // has bonuses that depend on something: not stated
+    ...(top.rangeCanBeBoosted ? { rb: 1 } : {}), ...(top.needFreeCell ? { fc: 1 } : {}),
     ...(top.maxCastPerTarget > 0 ? { pg: top.maxCastPerTarget } : {}), ...(top.maxStack > 0 ? { ms: top.maxStack } : {}), ...(top.initialCooldown > 0 ? { ic: top.initialCooldown } : {}),
     // [rank, AP, hits (or the random alternatives when s = "r"), the same on a critical hit, bonuses on the caster]
     ...(mv.moves.length ? { mv: mv.moves } : {}), ...(mv.other ? { mx: 1 } : {}), ...(tr ? { tr } : {}), ...(xt.length ? { xt } : {}), ...(gl.length ? { gl } : {}), ...(no.length ? { no } : {}), ...(firm.length ? { fm: firm } : {}),

@@ -36,8 +36,6 @@ export type Places = {
   field?: Field;
   /** The player, who laid the traps and carries the dummy: the caster, unless a summon casts. */
   owner?: "me" | 0;
-  /** Whoever a spell pulls from the aimed cell goes there, not to the caster (the Lance). */
-  pullTo?: Cell;
   /** Those a state holds in place (a duel). */
   holds?: ReadonlyMap<Who, Hold>;
 };
@@ -192,7 +190,7 @@ export function play(moves: Move[], start: Places, aim: Cell): Moved {
   const crashes: Moved["crashes"] = [];
   const near = dist(start.me, start.dummy) <= 1;
   for (const m of moves) {
-    if ((m.when === "near" || m.when === "far") && (m.when === "near") !== near) continue;
+    if (m.when && (m.when === "near") !== near) continue;
     const zone = (c: Cell) => inZone(m.shape, m.p1, m.p2, start.me, aim, c);
     const onDummy = m.enemy && !start.carried && zone(start.dummy);
     const onMe = m.caster === "always" || (m.caster === "zone" && zone(start.me));
@@ -202,18 +200,15 @@ export function play(moves: Move[], start: Places, aim: Cell): Moved {
     const others = (start.allies ?? []).filter((a) => (a.foe ? m.enemy : m.ally) && zone(a.at)).sort((x, y) => order * (dist(x.at, centre) - dist(y.at, centre))).map((a): Who => a.n);
     const reached: Who[] = [...(onDummy ? ["dummy" as const] : []), ...others];
     const first = reached[0];
-    if ((m.when === "ram" || m.when === "beside") && (first === undefined || dist(s.me.at, b.body(first).at) !== 1)) continue;
     switch (m.kind) {
       case "push":
       case "slide":
       case "pull": {
         // From the centre of the zone, or from the caster for whoever stands on it.
-        const from = (who: Cell) => (m.when === "ram" ? s.me.at : m.kind === "pull" && start.pullTo && same(who, aim) ? start.pullTo : m.fromCaster || same(who, aim) ? start.me : aim);
-        // As many cells as there were between them.
-        const cells = m.when === "ram" ? Math.min(m.cells, dist(start.me, aim)) : m.cells;
+        const from = (who: Cell) => (m.fromCaster || same(who, aim) ? start.me : aim);
         const far = (w: Who) => dist(b.body(w).at, centre);
         for (const w of reached.sort((x, y) => order * (far(x) - far(y)))) {
-          const r = b.shove(w, { kind: m.kind, cells }, from(b.body(w).at));
+          const r = b.shove(w, m, from(b.body(w).at));
           if (w === "dummy") { went += r.went; crash += r.crash; }
           if (r.crash) crashes.push({ who: w, cells: r.crash });
         }
@@ -240,12 +235,6 @@ export function play(moves: Move[], start: Places, aim: Cell): Moved {
           // Stopped on its way back, the caster takes the push too (read in the game's fight log, 28/12/2026).
           if (m.kind === "recoil" && r.left) crashes.push({ who: "me", cells: r.left });
         }
-        break;
-      }
-      case "approach": {
-        // Towards the aimed cell, whoever or whatever stands there.
-        const dir = start.holds?.get("me")?.push ? null : heading(s.me.at, aim);
-        if (dir) b.go("me", slide(s.me.at, dir, m.cells, (c) => wall(c) || b.taken(c, "me"), b.trapped, aim).at);
         break;
       }
       case "jump": {

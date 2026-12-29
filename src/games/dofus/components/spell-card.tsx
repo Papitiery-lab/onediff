@@ -10,7 +10,6 @@ import { forSelf, partly, type SimSpell } from "../poutch/spells";
 import { creatureOf } from "../poutch/summons";
 import { BONUS_ICON, tidy, useBonusText } from "./spell-bar";
 import { DamageNotes, EffectDetail, TrapDetail } from "./spell-effects";
-import { LanceNotes } from "./lance-ui";
 import { EL_STAT, StatIcon, StatText } from "./stat-icon";
 
 const BARE: Target = { resistPct: { neutral: 0, earth: 0, fire: 0, water: 0, air: 0 }, resistFlat: { neutral: 0, earth: 0, fire: 0, water: 0, air: 0 } };
@@ -41,7 +40,7 @@ export function SpellCard({ spell, now, cells = 0, short }: { spell: SimSpell; n
   const deal = (hits: SimSpell["hits"], crit: boolean) => spellHit(hits, false, atk, BARE, { melee, crit, weapon: !!spell.weapon, base: now.base ?? 0 });
   const say = (r: Range3 | null) => (r ? (r.min === r.max ? r.min.toLocaleString(lang) : t("poutchFromTo", { min: r.min.toLocaleString(lang), max: r.max.toLocaleString(lang) })) : "");
   const rules: [string, string][] = [
-    [t("koliCardRange"), only && !now.max ? t("poutchSelf") : now.max >= 63 ? t("koliCardAnywhere") : `${spell.range.min === now.max ? now.max : `${spell.range.min}-${now.max}`}${spell.rangeBoost ? ` (${t("koliCardBoost")})` : ""}`],
+    [t("koliCardRange"), only && !now.max ? t("poutchSelf") : `${spell.range.min === now.max ? now.max : `${spell.range.min}-${now.max}`}${spell.rangeBoost ? ` (${t("koliCardBoost")})` : ""}`],
     ...(only ? [] : [[t("koliCardSight"), [t(spell.range.sight === false ? "koliCardNo" : "koliCardYes"), spell.range.line && t(spell.range.diagonal ? "poutchInLineDiag" : "poutchInLine")].filter(Boolean).join(", ")] as [string, string]]),
     [t("koliCardZone"), zone ? t(`koliZone_${zone.kind}`, { n: zone.n }) : t("koliZone_one")],
     [t("koliCardCasts"), [spell.perTurn && t("poutchPerTurn", { n: spell.perTurn }), spell.perTarget && t("poutchPerTarget", { n: spell.perTarget })].filter(Boolean).join(", ") || t("koliCardFree")],
@@ -81,13 +80,12 @@ export function SpellCard({ spell, now, cells = 0, short }: { spell: SimSpell; n
       )}
       {now.can && (
         <>
-          {spell.lance && <LanceNotes spell={spell} atk={atk} />}
           <DamageNotes spell={spell} atk={atk} />
           {bonus.length > 0 && <p className="flex flex-wrap gap-x-3 gap-y-1 text-sm">{tidy(bonus.map((b) => ({ stat: b.stat, value: b.min, turns: b.duration, wait: b.delay, spell: spell.id }))).map((b, i) => <StatText key={i} k={BONUS_ICON[b.stat] ?? b.stat}>{buffText(b)} ({whenText(b)})</StatText>)}</p>}
           {spell.trap && <TrapDetail trap={spell.trap} atk={atk} cells={cells} />}
           <EffectDetail spell={spell} atk={atk} />
           {spell.barred.length > 0 && <p className="flex flex-wrap items-center gap-x-1.5 text-xs text-muted-foreground">{t("koliBarred")}{spell.barred.map((k) => <StatText key={k} k={BONUS_ICON[k] ?? k}>{t(`poutchBuff_${k}`)}</StatText>)}</p>}
-          {spell.moves.length > 0 && <ul className="space-y-0.5 text-sm">{spell.moves.filter((m, i, l) => i === l.findIndex((o) => o.kind === m.kind && o.cells === m.cells)).map((m, i) => <li key={i} className="flex items-start gap-1.5"><Move className="mt-0.5 size-4 shrink-0 text-info-text" aria-hidden />{t(`poutchMove_${m.kind}`, { n: m.cells })}{m.when === "ram" || m.when === "beside" ? ` (${t(`poutchMoveWhen_${m.when}`)})` : ""}</li>)}</ul>}
+          {spell.moves.length > 0 && <ul className="space-y-0.5 text-sm">{spell.moves.filter((m, i, l) => i === l.findIndex((o) => o.kind === m.kind && o.cells === m.cells)).map((m, i) => <li key={i} className="flex items-start gap-1.5"><Move className="mt-0.5 size-4 shrink-0 text-info-text" aria-hidden />{t(`poutchMove_${m.kind}`, { n: m.cells })}</li>)}</ul>}
           {spell.summon && <ul className="space-y-0.5 text-sm">{[...new Set(spell.summon.rows.map((r) => creatureOf(r.id, r.rank)?.name[en]).filter(Boolean))].map((n) => <li key={n} className="flex items-start gap-1.5"><PawPrint className="mt-0.5 size-4 shrink-0 text-[#a86fd0]" aria-hidden />{t("koliCardSummons", { name: n! })}</li>)}</ul>}
         </>
       )}
