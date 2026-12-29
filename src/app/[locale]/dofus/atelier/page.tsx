@@ -1,6 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { PageBand } from "@/components/common/page-band";
-import { CraftWorkshop } from "@/games/dofus/components/craft-ui";
+import { NewData } from "@/games/dofus/components/new-data";
 import { DofusSources } from "@/games/dofus/components/sources";
 import { dofusSeo } from "@/games/dofus/seo";
 
@@ -14,7 +14,7 @@ export default async function CraftPage() {
   return (
     <div className="space-y-6">
       <PageBand tone="dofus" title={t("craftTitle")} className="py-3 sm:py-4" />
-      <CraftWorkshop />
+      <NewData what="craft" />
       <DofusSources />
     </div>
   );
