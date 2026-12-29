@@ -291,7 +291,7 @@ export function roadsOf(d: Duel, id: number): Map<string, Step> {
   const u = unitOf(d, id);
   if (!u) return out;
   const busy = crowd(d, id);
-  const holders = u.is.free || u.is.rooted ? [] : unitsOf(d).filter((x) => x.side !== u.side && !x.is.rooted && !d.active.some((a) => a.who === x.id && a.stat === "loose" && a.wait === 0) && (!x.mate?.creature.loose || d.active.some((a) => a.who === x.id && a.stat === "lock" && a.value > 0 && a.wait === 0)));
+  const holders = u.is.free || u.is.rooted ? [] : unitsOf(d).filter((x) => x.side !== u.side && x.on === null && x.id !== u.on && !x.is.rooted && !d.active.some((a) => a.who === x.id && a.stat === "loose" && a.wait === 0) && (!x.mate?.creature.loose || d.active.some((a) => a.who === x.id && a.stat === "lock" && a.value > 0 && a.wait === 0)));
   const traps = laidFor(d, u.side);
   type Spot = Step & { done?: true };
   const start: Spot = { c: u.at, n: 0, ap: 0, cells: 0, from: null };

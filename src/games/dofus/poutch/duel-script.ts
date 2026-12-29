@@ -5,7 +5,7 @@ import { draw, drained, filled, healIn, oddsOf, suffer, type Roll, type Told } f
 import { alter, coverOf, crowd, heroId, holdOf, placed, sameUnits, seenFrom, sideOf, unitOf, unitsOf, worth, type Duel, type Ground, type Held, type Hero, type Hurt, type Mate, type Note, type Seat, type Side, type Unit } from "./duel-state";
 import { dist, inside as onField, key, same, sees, type Cell } from "./grid";
 import { covers, shoveMe, stepTo } from "./moves";
-import { breedOf, EL, EVERYWHERE, flagsOf, FLESH, HEALS, inLine, isSilent, knows, LAUNCHES, LAYS, ON_CELL, POINT, rankOf, SCRIPTED, SOFT, startOf, STATS, STEALS, TAKEN, THEFT, TUNES, type Hook, type Line, type Mask, type Need, type Rank } from "./script";
+import { breedOf, EL, EVERYWHERE, firstsOf, flagsOf, FLESH, HEALS, inLine, isSilent, knows, LAUNCHES, LAYS, ON_CELL, POINT, rankOf, SCRIPTED, SOFT, startOf, STATS, STEALS, TAKEN, THEFT, TUNES, type Hook, type Line, type Mask, type Need, type Rank } from "./script";
 import type { SimSpell } from "./spells";
 import { creatureOf, slotsUsed } from "./summons";
 
@@ -14,7 +14,7 @@ import { creatureOf, slotsUsed } from "./summons";
  * states as they were at that moment; a spell launched by another one sees the board as it is by then.
  * PROVISIONAL, as the rest of the fight. A line that waits for something keeps the caster it had, and looks at its conditions when that thing happens.
  */
-type Body = { id: number; side: Side; seat: Seat; hero: boolean; at: Cell; hp: number; max: number; creature: number | null; breed: number };
+type Body = { id: number; side: Side; seat: Seat; hero: boolean; at: Cell; hp: number; max: number; creature: number | null; breed: number; /** Who carries it. */ on: number | null };
 type States = Map<number, Set<number>>;
 /** What set a waiting line off: who did it, and the damage it was. */
 type Cause = { source: number | null; n: number };
@@ -26,6 +26,9 @@ const DEEP = 14;
 const NEVER = 63;
 /** Comes at the start of a later turn of its caster. */
 const LATER = "@";
+/** "Porteur" and "Porté". */
+const CARRIER = 3;
+const CARRIED = 8;
 
 const stateMaps = new WeakMap<Held[], { m: States; heroes: Hero[] }>();
 const born = new WeakMap<Hero, number[]>();
@@ -47,6 +50,8 @@ const has = (s: States, id: number, state: number) => !!s.get(id)?.has(state);
 export const meets = (d: Duel, id: number, need: Need | null) => { if (!need) return true; const s = statesOf(d); return need.some((all) => all.every((x) => has(s, id, x.state) === x.on)); };
 /** Why the states of its caster stop a spell. */
 export const missing = (d: Duel, u: Unit, s: SimSpell) => !!s.script && !meets(d, u.id, rankOf(s.id)?.needs ?? null);
+/** Whoever carries casts nothing but the spells made for it. */
+export const bearing = (a: Held, s: SimSpell) => a.mark === CARRIER && !!rankOf(s.id)?.needs?.some((all) => all.some((x) => x.state === CARRIER && x.on));
 const CREATES = new Set([181, 180, 1008, 1011, 400]);
 /** Why a spell that puts something on a cell cannot do it there, or null. */
 export function crowdedOut(d: Duel, u: Unit, s: SimSpell, aim: Cell, room: number): "occupied" | "summons" | null {
@@ -76,6 +81,7 @@ export function tuned(d: Duel, u: Unit, s: SimSpell): SimSpell {
     else if (a === 281) out.range.max += n;
     else if (a === 2905) { out.range.max = n; out.rangeBoost = false; }
     else if (a === 2906) out.range.min = n;
+    else if (a === 294) out.range.max = Math.max(0, out.range.max - n);
     else if (a === 285) out.ap = Math.max(0, out.ap - n);
     else if (a === 296) out.ap += n;
     else if (a === 287) out.critChance += n;
@@ -114,7 +120,7 @@ const namesOf = (d: Duel, x: Unit, b: { by: number; melee: boolean; el: Element 
 
 const bodiesOf = (d: Duel): Body[] => d.players.flatMap((t, seat): Body[] => {
   const own = { side: sideOf(seat), seat };
-  return [...(t.hp > 0 ? [{ ...own, id: heroId(seat), hero: true, at: t.at, hp: t.hp, max: t.max, creature: null, breed: breedOf(t.hero.cls) }] : []), ...t.mates.map((m) => ({ ...own, id: m.n, hero: false, at: m.at, hp: m.hp, max: m.max, creature: m.creature.id, breed: 0 }))];
+  return [...(t.hp > 0 ? [{ ...own, id: heroId(seat), hero: true, at: t.at, hp: t.hp, max: t.max, creature: null, breed: breedOf(t.hero.cls), on: t.on ?? null }] : []), ...t.mates.map((m) => ({ ...own, id: m.n, hero: false, at: m.at, hp: m.hp, max: m.max, creature: m.creature.id, breed: 0, on: m.on ?? null }))];
 });
 type Tokens = { source: number | null; swapped?: Set<number>; born?: Set<number>; shields: (id: number) => number };
 /** Does a line go for this one, wherever it stands? `S`: the states that count. */
@@ -146,7 +152,8 @@ function fits(m: Mask, x: Body, by: Body, S: States, t: Tokens, where: boolean):
   if (m.source !== null && (x.id === t.source) !== m.source) return false;
   if (m.just && !t.swapped?.has(x.id)) return false;
   if (m.born && !t.born?.has(x.id)) return false;
-  if (m.carried || m.portal === true || m.extra.length) return false;
+  if (m.carried && x.on !== by.id) return false;
+  if (m.portal === true || m.extra.length) return false;
   if (m.with.some((s) => !has(S, x.id, s)) || m.without.some((s) => has(S, x.id, s))) return false;
   if (m.under !== null && (x.hp * 100) / x.max > m.under) return false;
   if (m.over !== null && (x.hp * 100) / x.max <= m.over) return false;
@@ -162,7 +169,7 @@ function allows(m: Mask, by: Body, S: States): boolean {
   return m.byOver === null || (by.hp * 100) / by.max > m.byOver;
 }
 const shieldsIn = (d: Duel) => (id: number) => total(d.active.filter((a) => a.who === id), "shield");
-const ghost = (d: Duel, id: number): Body => ({ id, side: 0, seat: id <= 0 ? -id : 0, hero: id <= 0, at: d.players[0].at, hp: 0, max: 1, creature: null, breed: 0 });
+const ghost = (d: Duel, id: number): Body => ({ id, side: 0, seat: id <= 0 ? -id : 0, hero: id <= 0, at: d.players[0].at, hp: 0, max: 1, creature: null, breed: 0, on: null });
 function fitsNow(d: Duel, m: Mask, who: number, by: number, source: number | null): boolean {
   const all = bodiesOf(d);
   const x = all.find((b) => b.id === who);
@@ -236,14 +243,13 @@ class Run {
     const L: Launch = { rank, root: o.root ?? spell, by, from: o.from ?? me.at, aim, crit: !!o.crit, depth, cause: o.cause ?? null, sum: { n: 0 }, odds: o.odds ?? 1 };
     const S = statesOf(this.d);
     const shields = shieldsIn(this.d);
-    const tokens: Tokens = { source: L.cause?.source ?? null, swapped: new Set(this.swapped), born: new Set(this.fresh), shields };
-    if (depth === 0) this.swapped.clear();
+    const tokens: Tokens = { source: L.cause?.source ?? null, swapped: this.swapped, born: new Set(this.fresh), shields };
     const lines = L.crit && rank.crit ? rank.crit : rank.lines;
     for (const [i, l] of this.drawn(lines)) {
       if (!allows(l.who, me, S)) continue;
       const waits = l.on !== null;
       const mask = waits ? lasting(l.who) : l.who;
-      let to = all.filter((x) => (x.hp > 0 || x.id === L.by) && fits(mask, x, me, S, tokens, inLine(l, L.from, aim, x.at)) && (o.only === undefined || x.id === o.only || x.id === by));
+      let to = all.filter((x) => (x.hp > 0 || x.id === L.by) && fits(mask, x, me, S, tokens, mask.carried ? x.on === by : (x.on === null || l.high) && inLine(l, L.from, aim, x.at)) && (o.only === undefined || x.id === o.only || x.id === by));
       if (l.seen) to = to.filter((x) => same(x.at, aim) || sees(aim, x.at, crowd(this.d, x.id)));
       if (l.stop && to.length > 1) to = to.sort((a, b) => dist(a.at, L.from) - dist(b.at, L.from)).slice(0, 1);
       if (!to.length && (waits || !ON_CELL.has(l.a))) continue;
@@ -343,6 +349,7 @@ class Run {
     const was = u.at;
     const { d } = this;
     this.d = { ...d, players: placed(d, u, end) };
+    this.hold(d);
     if (same(was, end.me)) return;
     this.fire(u.id, names, this.cause(L));
     for (const s of end.sprung) this.spring(s.trap.n, L.by);
@@ -363,7 +370,7 @@ class Run {
   private stuck(u: Unit) { return holdOf(u.is); }
   private shove(L: Launch, id: number, kind: "push" | "pull", cells: number, from: Cell, harm: boolean) {
     const u = this.unit(id);
-    if (!u || cells <= 0 || u.mate?.creature.rooted || this.stuck(u).push || u.hp <= 0) return;
+    if (!u || u.on !== null || cells <= 0 || u.mate?.creature.rooted || this.stuck(u).push || u.hp <= 0) return;
     const { end, crash } = shoveMe(kind, cells, from, seenFrom(this.d, u));
     this.moved(u, end, L, [kind === "push" ? "P" : "MA", "M"]);
     const by = this.unit(L.by);
@@ -374,7 +381,7 @@ class Run {
   /** Teleports someone; a Xélor swaps places with whoever stands there. */
   private port(L: Launch, id: number, to: Cell): boolean {
     const u = this.unit(id);
-    if (!u || same(u.at, to) || this.stuck(u).port) return false;
+    if (!u || same(u.at, to) || this.stuck(u).port || (u.on !== null && L.by !== id)) return false;
     if (!this.free(to)) {
       const there = unitsOf(this.d).find((x) => same(x.at, to));
       const by = L.by <= 0 ? this.d.players[-L.by] : this.d.players[this.seatOf(L.by)];
@@ -384,12 +391,34 @@ class Run {
     return true;
   }
   private exchange(L: Launch, a: Unit, b: Unit, port = false): boolean {
-    if (a.id === b.id || this.stuck(a).port || this.stuck(b).port || a.mate?.creature.still || b.mate?.creature.still) return false;
+    if (a.id === b.id || a.on !== null || b.on !== null || this.stuck(a).port || this.stuck(b).port || a.mate?.creature.still || b.mate?.creature.still) return false;
     const spots = new Map([[a.id, b.at], [b.id, a.at]]);
-    this.d = { ...this.d, players: [a, b].reduce((l, u) => alter(l, u.id, (x) => ({ ...x, before: x.at, at: spots.get(u.id)! })), this.d.players) };
+    const was = this.d;
+    this.d = { ...was, players: [a, b].reduce((l, u) => alter(l, u.id, (x) => ({ ...x, before: x.at, at: spots.get(u.id)! })), was.players) };
+    this.hold(was);
     if (port) { this.swapped.add(a.id); this.swapped.add(b.id); }
     for (const u of [a, b]) this.fire(u.id, port ? ["TP", "MS"] : ["MS", "M"], this.cause(L));
     return true;
+  }
+  /** Whoever is carried goes along with the one below; it is on its own again once it moved by itself, or once there is nobody below. */
+  hold(was: Duel) {
+    for (const x of unitsOf(this.d)) {
+      if (x.on === null) continue;
+      const below = unitOf(this.d, x.on);
+      const old = unitOf(was, x.id);
+      if (below && below.hp > 0 && (!old || same(old.at, x.at) || same(below.at, x.at))) { if (!same(below.at, x.at)) this.d = { ...this.d, players: alter(this.d.players, x.id, (t) => ({ ...t, at: below.at })) }; }
+      else this.letGo(x.id);
+    }
+    for (const a of this.d.active.filter((a) => a.stat === "mark" && a.mark === CARRIER)) if (!unitsOf(this.d).some((x) => x.on === a.who)) this.drop({ by: a.who } as Launch, [a.who], (o) => o.mark === CARRIER);
+  }
+  /** Puts one down where it stands. */
+  private letGo(id: number) {
+    const on = this.unit(id)?.on;
+    if (on === null || on === undefined) return;
+    this.d = { ...this.d, players: alter(this.d.players, id, (t) => { const { on: _, ...rest } = t; void _; return rest as typeof t; }) };
+    const L = { by: on } as Launch;
+    this.drop(L, [on], (a) => a.mark === CARRIER);
+    this.drop(L, [id], (a) => a.mark === CARRIED);
   }
   private kill(L: Launch, id: number) {
     const x = this.unit(id);
@@ -572,7 +601,29 @@ class Run {
       return;
     }
 
+    const goal: [number, Cell][] = [];
+    const travel = () => goal.forEach(([id, c]) => this.port(L, id, c));
     switch (l.a) {
+      case 50: {
+        const b = to.find((x) => x.id !== L.by);
+        const x = b && live(b);
+        if (!x || !by || x.on !== null || by.on !== null || x.is.rooted || x.is.fixed || x.mate?.creature.still || unitsOf(this.d).some((o) => o.on === by.id || o.on === x.id)) return;
+        this.d = { ...this.d, players: alter(this.d.players, x.id, (t) => ({ ...t, before: t.at, at: by.at, on: by.id })) };
+        const mark = (id: number, state: number) => { const list: Held[] = []; const y = bodiesOf(this.d).find((o) => o.id === id)!; this.state(L, { ...l, turns: -1, firm: true }, y, state, list); lay(list); };
+        mark(by.id, CARRIER);
+        mark(x.id, CARRIED);
+        this.fire(by.id, [`EON${CARRIER}`, `EACT${CARRIER}`], this.cause(L));
+        this.fire(x.id, [`EON${CARRIED}`, `EACT${CARRIED}`], this.cause(L));
+        return;
+      }
+      case 51: {
+        const x = unitsOf(this.d).find((o) => o.on === L.by);
+        if (!x || !this.free(L.aim)) return;
+        this.letGo(x.id);
+        const y = this.unit(x.id);
+        if (y) this.moved(y, stepTo("me", L.aim, seenFrom(this.d, y)), L, ["TP"]);
+        return;
+      }
       case 5: case 1103: case 6: {
         const push = l.a !== 6;
         const order = [...to].sort((a, b) => (push ? -1 : 1) * (dist(a.at, L.aim) - dist(b.at, L.aim)));
@@ -594,9 +645,10 @@ class Run {
         return;
       }
       case 1104: { const c = this.unit(L.by)?.at; if (c) this.port(L, L.by, mirror(c, L.aim)); return; }
-      case 1105: { const c = this.unit(L.by)?.at; for (const b of to) { const x = live(b); if (x && c) this.port(L, b.id, mirror(x.at, c)); } return; }
-      case 1106: for (const b of to) { const x = live(b); if (x) this.port(L, b.id, mirror(x.at, L.aim)); } return;
-      case 1100: for (const b of to) { const x = live(b); if (x?.before) this.port(L, b.id, x.before); } return;
+      case 1105: { const c = this.unit(L.by)?.at; for (const b of to) { const x = live(b); if (x && c) goal.push([b.id, mirror(x.at, c)]); } travel(); return; }
+      // Everybody leaves from where they stood: two who swap do not swap back.
+      case 1106: for (const b of to) { const x = live(b); if (x) goal.push([b.id, mirror(x.at, L.aim)]); } travel(); return;
+      case 1100: for (const b of to) { const x = live(b); if (x?.before) goal.push([b.id, x.before]); } travel(); return;
       case 1099: for (const b of to) { const c = this.d.began?.[b.id]; if (c) this.port(L, b.id, c); } return;
       case 1101: for (const b of to) { const x = live(b); if (x && by) this.exchange(L, by, x, true); } return;
       case 781: case 782: lay(to.map((x) => this.held(L, l, x.id, "tune", 1, { tune: { a: l.a, n: 1 } })), true); return;
@@ -648,7 +700,7 @@ class Run {
         if (l.a === 950) for (const x of to) this.state(L, l, x, l.value, list);
         else for (const x of to) { list.push(this.held(L, l, x.id, "unmark", 1, { mark: l.value })); for (const f of flagsOf(l.value)) list.push(this.held(L, l, x.id, f as BuffStat, -9)); }
         lay(list, !flagsOf(l.value).length);
-        if (l.a === 950 && !l.wait) for (const x of news) this.fire(x.id, [`EON${l.value}`], this.cause(L));
+        if (l.a === 950 && !l.wait) for (const x of news) this.fire(x.id, [`EON${l.value}`, `EACT${l.value}`], this.cause(L));
         return;
       }
       case 951: this.drop(L, to.map((x) => x.id), (a) => a.mark === l.value && a.stat !== "unmark"); return;
@@ -724,6 +776,19 @@ export function ranIn(d: Duel, who: number, spell: number, aim: Cell, crit: bool
   return { duel: r.d, notes: r.notes.filter((n) => n.state !== "mark" || has(S, n.id, n.mark!)), hurt: [...r.hurt.values()], melee: r.melee, el: r.el, healed: r.healed, gave: r.gave, born: r.born, laid: r.laid, unknown: r.unknown };
 }
 const scripted = (d: Duel) => d.active.some((a) => a.stat === "hook") || d.grounds.some((g) => g.script);
+/** What everybody casts on itself when the fight begins. */
+export function openedIn(d: Duel, roll: Roll): Duel {
+  const r = new Run(d, roll, "turn");
+  d.players.forEach((t, seat) => { if (SCRIPTED.has(breedOf(t.hero.cls))) for (const id of firstsOf(t.hero.cls, t.hero.spells)) r.launch(id, undefined, heroId(seat), t.at, { depth: 1 }); });
+  return r.d;
+}
+/** Those who carry and those who are carried, after a move that was not theirs to follow. */
+export function heldUp(was: Duel, d: Duel, roll: Roll): Told {
+  if (!unitsOf(d).some((x) => x.on !== null) && !d.active.some((a) => a.mark === CARRIER)) return { duel: d, notes: [] };
+  const r = new Run(d, roll, "turn");
+  r.hold(was);
+  return r.told();
+}
 /** Something happened to some fighters outside of a script: what waits for it goes off. */
 export function firedIn(d: Duel, list: { id: number; names: string[]; source: number | null; n?: number }[], roll: Roll, source: Note["by"] = "turn"): Told {
   if (!list.length || d.over !== null || !d.active.some((a) => a.stat === "hook")) return { duel: d, notes: [] };

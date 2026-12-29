@@ -37,17 +37,32 @@ async function ranks(ids) {
 async function rowsOf(what, field, ids) {
   const out = [];
   for (let k = 0; k < ids.length; k += 40) {
-    const r = await fetch(`https://api.beta.dofusdb.fr/${what}?${ids.slice(k, k + 40).map((id) => `${field}%5B%24in%5D%5B%5D=${id}`).join("&")}&%24limit=50`, { headers: UA });
-    if (!r.ok) throw new Error(`${r.status} ${what}`);
-    out.push(...(await r.json()).data);
+    for (let n = 0; ; ) {
+      const r = await fetch(`https://api.beta.dofusdb.fr/${what}?${ids.slice(k, k + 40).map((id) => `${field}%5B%24in%5D%5B%5D=${id}`).join("&")}&%24limit=50&%24skip=${n}`, { headers: UA });
+      if (!r.ok) throw new Error(`${r.status} ${what}`);
+      const page = await r.json();
+      out.push(...page.data);
+      n += page.data.length;
+      if (!page.data.length || n >= page.total) break;
+    }
   }
   return out;
 }
 const idOf = (e) => e.actionId || e.effectId;
 const kept = (e) => !e.forClientOnly && (!IDLE.has(idOf(e)) || e.random > 0);
 
+/** "Sorts initiaux": what each class casts on itself when the fight begins, by its type in the data. */
+const FIRST = { 684: 6, 692: 3, 698: 10, 1333: 14, 1992: 9, 1993: 12, 1995: 4, 1998: 7, 1999: 5, 2000: 17, 2002: 15, 2003: 16, 2004: 13, 2598: 12, 4383: 21 };
 const creatures = read("creatures.json");
 const roots = [...read("spells.json").filter((s) => !BY_HAND.has(s.c)), ...read("common-spells.json")].map((s) => s.i);
+/** Class -> [spell, name]: the name of the spell one must know, or null when the whole class has it. */
+const firsts = {};
+{
+  const names = new Map(read("spells.json").map((s) => [`${s.c} ${s.n.toLowerCase()}`, s.i]));
+  const own = (await rowsOf("spells", "typeId", Object.keys(FIRST))).filter((s) => s.adminName?.startsWith("Sort initial")).sort((a, b) => a.id - b.id);
+  for (const s of own) (firsts[FIRST[s.typeId]] ??= []).push([s.id, names.get(`${FIRST[s.typeId]} ${s.name.fr.toLowerCase()}`) ?? 0]);
+  roots.push(...own.map((s) => s.id));
+}
 const states = new Map();
 const missing = new Set();
 /** One line: [action, dice, side, value, who, shape, p1, p2, more]. */
@@ -55,7 +70,7 @@ function line(e) {
   const z = e.zoneDescr ?? {};
   const more = {
     ...(e.duration ? { t: e.duration } : {}), ...(e.delay ? { w: e.delay } : {}), ...((e.triggers || "I") !== "I" ? { g: e.triggers } : {}), ...(e.effectTriggerDuration ? { e: e.effectTriggerDuration } : {}),
-    ...(e.dispellable !== 1 ? { f: 1 } : {}), ...(e.random ? { r: Math.round(e.random * 100) / 100, ...(e.group ? { h: e.group } : {}) } : {}), ...(z.isStopAtTarget ? { s: 1 } : {}), ...(z.onlyAffectIfInSightLine ? { v: 1 } : {}),
+    ...(e.dispellable !== 1 ? { f: 1 } : {}), ...(e.random ? { r: Math.round(e.random * 100) / 100, ...(e.group ? { h: e.group } : {}) } : {}), ...(z.isStopAtTarget ? { s: 1 } : {}), ...(z.includeCarried ? { c: 1 } : {}), ...(z.onlyAffectIfInSightLine ? { v: 1 } : {}),
     ...(z.damageDecreaseStepPercent ? { d: [z.damageDecreaseStepPercent, z.maxDamageDecreaseApplyCount] } : {}),
   };
   const shape = z.shape || 80;
@@ -120,5 +135,5 @@ const rows = await rowsOf("spell-states", "id", ids);
 const clean = (s) => (s ?? "").replace(/<[^>]*>/g, "").replace(/\{\{[^,}]*(?:,[^,}]*)*::?([^}]*)\}\}/g, "$1").trim();
 for (const s of rows) if (states.has(s.id)) table[s.id] = [clean(s.name?.fr), clean(s.name?.en), Object.keys(FLAGS).filter((f) => s[f]).map((f) => FLAGS[f]).join() || 0, s.isSilent ? 1 : 0];
 writeFileSync(new URL("spell-scripts.json", DATA), JSON.stringify(out).replace(/\],"(\d)/g, '],\n"$1') + "\n");
-writeFileSync(new URL("spell-states.json", DATA), JSON.stringify({ states: table, starts }).replace(/\],"/g, '],\n"') + "\n");
+writeFileSync(new URL("spell-states.json", DATA), JSON.stringify({ states: table, starts, firsts }).replace(/\],"/g, '],\n"') + "\n");
 console.log(Object.keys(out).length, "sorts,", done.size, "rangs,", Object.values(out).flat().reduce((n, r) => n + r[2].length, 0), "lignes,", Object.keys(table).length, "états,", Object.keys(starts).length, "créatures avec un sort de départ ; sans données :", [...missing].join());
