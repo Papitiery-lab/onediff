@@ -2,22 +2,27 @@ import type { Buff, Hit } from "../spell-damage";
 import { bonusOf, nextTurn, total } from "./bonus";
 import { stack } from "./chain";
 import { elementOf, pushHit, spellHit } from "./damage";
-import { apply, blast, drain, filled, healIn, hurtIn, laidFor, roadsOf, tick, type Roll, type Told } from "./duel-effects";
+import { answered, bounced, caught, crosses, gripIn, heldIn, homeHits, lanceIn, lanceNote, recalled } from "./duel-lance";
+import { isState } from "../spell-damage";
+import { AFTER, apply, blast, drain, filled, healIn, hurtIn, laidFor, roadsOf, tick, type Roll, type Told } from "./duel-effects";
 import { across, alter, crowd, foesOf, friendsOf, heroId, otherSide, placed, seenFrom, sideOf, unitAt, unitOf, unitsOf, worth, type Duel, type Event, type Ground, type Held, type Hero, type Hurt, type Mate, type Note, type Seat, type Side, type Team, type Unit } from "./duel-state";
 import { dist, inZone, key, reach, same, TRAINING, type Cell, type Field, type Reach } from "./grid";
+import { calledAfter, calledFirst, CRESCENT, DISC, lanceStops, onLanceOnly, type LanceWhy } from "./lance";
 import { covers, play, stepTo, type Sprung } from "./moves";
-import { forSelf, gets, headsIn, isUsable, limitOf, type Limit, type SimSpell } from "./spells";
+import { creatureSpellsOf, forSelf, gets, headsIn, isUsable, limitOf, type Limit, type SimSpell } from "./spells";
 import { arrive, leave, nextRound, plan, slotsUsed, standing, type Ally, type Refused } from "./summons";
 
 export * from "./duel-state";
 export { laidFor, roadsOf } from "./duel-effects";
+export { gripIn, heldIn, lanceIn } from "./duel-lance";
 
 /** What a player can do in a duel: cast, walk, end its turn. Who is on the board: duel-state.ts. */
-export type Why = Exclude<Reach, "ok"> | Limit | Refused | "nosim" | "state" | "noally" | "variant" | "trapped" | "glyph" | "grounded" | "fixed" | "rooted" | "disarmed";
+export type Why = Exclude<Reach, "ok"> | Limit | Refused | "nosim" | "state" | "noally" | "variant" | "trapped" | "glyph" | "grounded" | "fixed" | "rooted" | "disarmed" | LanceWhy | "taken";
 
+/** `taken`: the spell needs somebody on its cell. */
 const CARRY = new Set(["carry", "throw"]);
 /** Spells that work in a duel. */
-export const usable = (s: SimSpell) => (isUsable(s) || ((s.extras.length > 0 || s.glyphs.length > 0) && s.needs !== "evolved")) && !s.moves.some((m) => CARRY.has(m.kind));
+export const usable = (s: SimSpell) => (isUsable(s) || !!s.lance || ((s.extras.length > 0 || s.glyphs.length > 0) && s.needs !== "evolved")) && !s.moves.some((m) => CARRY.has(m.kind));
 /** The fight as one side knows it: without the traps of the other one, and with its hidden fighters where they were last seen, or beside when somebody stands there. */
 export function veiled(d: Duel, side: Side): Duel {
   const known = d.traps.every((t) => sideOf(t.seat) === side) ? d : { ...d, traps: laidFor(d, side) };
@@ -52,8 +57,11 @@ export function newDuel({ heroes, cells, walls, field = TRAINING, first }: { /**
 
 export const roomOf = (d: Duel, seat: Seat) => d.players[seat].hero.sheet.summons + total(bonusOf(d.active, heroId(seat)), "summons") - slotsUsed(d.players[seat].mates);
 export const costIn = (d: Duel, u: Unit, s: SimSpell) => s.ap + (s.summon?.dearer ? d.players[u.seat].mates.filter((a) => a.creature.id === s.summon!.rows[0].id).length : 0);
-export const maxRange = (d: Duel, u: Unit, s: SimSpell) => Math.max(s.range.min, s.range.max + (s.rangeBoost ? u.range : 0) + total(bonusOf(d.active, u.id), "reach", s.id));
-export function reachIn(d: Duel, u: Unit, s: SimSpell, c: Cell): Reach {
+export const maxRange = (d: Duel, u: Unit, spell: SimSpell) => { const s = heldIn(d, u, spell); return Math.max(s.range.min, s.range.max + (s.rangeBoost ? u.range : 0) + total(bonusOf(d.active, u.id), "reach", s.id)); };
+export function reachIn(d: Duel, u: Unit, spell: SimSpell, c: Cell): Reach {
+  const s = heldIn(d, u, spell);
+  // Only the Lance is within reach, wherever it lies; or oneself, for Jormun.
+  if (onLanceOnly(s, gripIn(d, u)) || (s.lance?.use === "home" && !same(c, u.at) && lanceIn(d, u.seat))) { const l = lanceIn(d, u.seat); if (!l || !same(l.at, c)) return "range"; }
   if (same(c, u.at) && s.range.min === 0) return "ok";
   if (d.walls.has(key(c))) return "sight";
   return reach({ ...s.range, max: maxRange(d, u, s) }, u.at, c, crowd(d, u.id));
@@ -63,12 +71,15 @@ const struck = (hits: Hit[], from: Cell, aim: Cell, c: Cell) => hits.filter((h) 
 const within = (z: Buff["zone"], from: Cell, aim: Cell, c: Cell) => !z || inZone(z.shape, z.p1, z.p2, from, aim, c);
 /** What a summoning spell puts on this cell, once everybody stands where `d` says. */
 export const birthsIn = (d: Duel, u: Unit, s: SimSpell, aim: Cell) =>
-  s.summon && plan(s.summon.rows, u.at, aim, standing(d.players[u.seat].mates, d.turn), (c) => d.walls.has(key(c)) || !!unitAt(d, c), roomOf(d, u.seat), d.field);
+  // Aimed at the Lance where it lies: it stays there, or comes back.
+  s.summon && !(s.lance && lanceIn(d, u.seat) && same(lanceIn(d, u.seat)!.at, aim)) && plan(s.summon.rows, u.at, aim, standing(d.players[u.seat].mates, d.turn), (c) => d.walls.has(key(c)) || !!unitAt(d, c), roomOf(d, u.seat), d.field);
 
 /** Why this limit stops the spell, whatever the cell: AP, casts of the turn, cooldown, or its variant already played. */
 export function limitIn(d: Duel, u: Unit, s: SimSpell, on: number | null = null): Why | null {
   if (!usable(s)) return "nosim";
   if (s.weapon && u.is.disarmed) return "disarmed";
+  const stops = lanceStops(s, gripIn(d, u));
+  if (stops) return stops;
   const no = s.barred.find((k) => u.is[k]);
   if (no) return no as "grounded";
   if (s.needs && (s.needs === "changed") !== !!u.mate?.changed) return "state";
@@ -78,15 +89,25 @@ export function limitIn(d: Duel, u: Unit, s: SimSpell, on: number | null = null)
   return limitOf({ ...s, ap: costIn(d, u, s) }, { ap: u.ap, turn: d.turn, casts: u.casts.map((c) => ({ ...c, onTarget: on !== null && c.on === on })), onTarget: on !== null });
 }
 /** Why a cast on this cell is refused, or null. */
-export function refusalIn(d: Duel, who: number, s: SimSpell, c: Cell): Why | null {
+export function refusalIn(d: Duel, who: number, spell: SimSpell, c: Cell): Why | null {
   const u = unitOf(d, who);
   if (!u) return "nosim";
+  const s = heldIn(d, u, spell);
+  const lance = s.lance ? lanceIn(d, u.seat) : undefined;
   const there = unitAt(d, c);
   const lim = limitIn(d, u, s, there?.id ?? null);
   if (lim) return lim;
-  const r = reachIn(d, u, s, c);
+  if (onLanceOnly(s, gripIn(d, u)) && !(lance && same(lance.at, c))) return "lanceAim";
+  if (s.lance?.use === "home" && !same(c, u.at) && lance && !same(lance.at, c)) return "lanceAim";
+  const r = reachIn(d, u, spell, c);
   if (r !== "ok") return r;
-  if (s.status === "summon") {
+  if (s.lance) {
+    // The Lance itself leaves its cell when it is called back first.
+    const back = there && there.id === lance?.n && calledFirst(s, gripIn(d, u));
+    if (s.freeCell && there && !back) return "occupied";
+    if (s.takenCell && (!there || back)) return "taken";
+    if (s.lance.use === "fetch" && gripIn(d, u) !== "ground" && there && !back) return "occupied";
+  } else if (s.status === "summon") {
     const b = birthsIn(d, u, s, c);
     if (b === null) return "occupied";
     if (typeof b === "string") return b;
@@ -99,9 +120,27 @@ export function refusalIn(d: Duel, who: number, s: SimSpell, c: Cell): Why | nul
   return null;
 }
 
+/** The board once the Lance has been called back, or laid, before the spell goes off. */
+function readied(d: Duel, u: Unit, spell: SimSpell, aim: Cell): { d: Duel; s: SimSpell } {
+  if (!spell.lance) return { d, s: spell };
+  const s = heldIn(d, u, spell);
+  const held = calledFirst(s, gripIn(d, u)) ? recalled(d, u.seat) : d;
+  return { d: s.lance!.first ? (born(held, held, u, s, aim)?.duel ?? held) : held, s };
+}
+/** Puts on the board what a spell summons. `d`: the fight when it was cast. */
+function born(d: Duel, next: Duel, u: Unit, s: SimSpell, aim: Cell): { duel: Duel; list: Mate[] } | null {
+  const b = s.summon ? birthsIn(next, u, s, aim) : null;
+  if (!b || typeof b === "string") return null;
+  const t = next.players[u.seat];
+  const list = whole(t, arrive(t.mates, b, { spell: s.id, turn: d.turn, bonus: bonusOf(d.active, heroId(u.seat)), summoning: s.summon!, last: next.last }));
+  return { duel: { ...next, last: Math.max(next.last, ...list.map((m) => m.n)), players: next.players.map((x, i) => (i === u.seat ? { ...x, mates: list } : x)) }, list };
+}
+
 /** What a cast on `aim` would deal to each fighter of the other side, from the least to the most, and where everybody would end up. */
-export function strikeIn(d: Duel, u: Unit, s: SimSpell, aim: Cell) {
-  const seen = seenFrom(d, u);
+export function strikeIn(all: Duel, u: Unit, spell: SimSpell, aim: Cell) {
+  const { d, s } = readied(all, u, spell, aim);
+  const lance = s.lance ? (lanceIn(d, u.seat)?.at ?? null) : null;
+  const seen = { ...seenFrom(d, u), ...(lance && !s.lance!.first ? { pullTo: lance } : {}) };
   // A caster who jumps in before the damage strikes from beside the target.
   const early = s.moves.filter((m) => m.before);
   const first = early.length ? play(early, seen, aim) : null;
@@ -110,13 +149,15 @@ export function strikeIn(d: Duel, u: Unit, s: SimSpell, aim: Cell) {
   const from = first?.me ?? u.at;
   const base = total(bonusOf(d.active, u.id), "base", s.id) + headsIn(s, u.at, aim, foesOf(d, u.side).map((x) => x.at), friendsOf(d, u.side).map((x) => x.at));
   const mp = u.full.mp > 0 ? Math.min(1, u.mp / u.full.mp) : 0;
+  const next = s.lance?.bounce ? bounced(foesOf(d, u.side), aim, s.lance.bounce) : undefined;
   const hits = foesOf(d, u.side).flatMap((f) => {
-    const lines = struck((!f.hero && s.onSummons?.hits) || s.hits, u.at, aim, f.at);
+    const reached = (hits: Hit[]) => (s.lance?.line ? homeHits(s, hits, u.at, aim, lance, f.at) : f.id === next?.id ? hits : struck(hits, u.at, aim, f.at));
+    const lines = reached((!f.hero && s.onSummons?.hits) || s.hits);
     const cells = end?.crashes.find((x) => (x.who === "dummy" ? facing : x.who) === f.id)?.cells ?? 0;
     if (!lines.length && !cells) return [];
     const now = first ? (f.id === facing ? first.dummy : (first.allies.find((a) => a.n === f.id)?.at ?? f.at)) : f.at;
-    const by = { melee: dist(from, now) <= 1, weapon: !!s.weapon, away: dist(aim, f.at), base, mp };
-    const hard = struck((!f.hero && s.onSummons?.crit) || s.crit, u.at, aim, f.at);
+    const by = { melee: dist(from, now) <= 1, weapon: !!s.weapon, away: f.id === next?.id ? 0 : s.lance?.line && lance && same(aim, u.at) ? Math.min(dist(aim, f.at), dist(lance, f.at)) : dist(aim, f.at), base, mp };
+    const hard = reached((!f.hero && s.onSummons?.crit) || s.crit);
     const kept = 1 - (by.melee ? f.guard.melee : f.guard.ranged) / 100;
     const deal = (l: Hit[], crit: boolean) => {
       const r = spellHit(l, s.status === "random", u.atk, f.res, { ...by, crit });
@@ -124,9 +165,9 @@ export function strikeIn(d: Duel, u: Unit, s: SimSpell, aim: Cell) {
       return r && { min: less(r.min), avg: less(r.avg), max: less(r.max) };
     };
     const steals = lines.filter((h) => h.kind === "steal").length / Math.max(1, lines.length);
-    return [{ id: f.id, at: f.at, melee: by.melee, normal: deal(lines, false), hard: hard.length ? deal(hard, true) : null, steals, push: u.is.peaceful || (f.guard.melee >= 100 && f.guard.ranged >= 100) ? 0 : pushHit(cells, u.atk, f.res), el: lines[0] ? elementOf(lines[0].el, u.atk.chars) : null }];
+    return [{ id: f.id, at: f.at, away: by.away, melee: by.melee, normal: deal(lines, false), hard: hard.length ? deal(hard, true) : null, steals, push: u.is.peaceful || (f.guard.melee >= 100 && f.guard.ranged >= 100) ? 0 : pushHit(cells, u.atk, f.res), el: lines[0] ? elementOf(lines[0].el, u.atk.chars) : null }];
   });
-  return { hits, end, crit: s.crit.length ? Math.max(0, Math.min(100, s.critChance + u.crit)) / 100 : 0 };
+  return { hits, end, crashes: end?.crashes ?? [], crit: s.crit.length ? Math.max(0, Math.min(100, s.critChance + u.crit)) / 100 : 0 };
 }
 
 /** Those with no life left go, a tree comes back where its doll stood, and a side loses when its last player falls. Who falls takes along its summons, its traps, its glyphs and the bonuses it gave. */
@@ -158,14 +199,15 @@ function tidied(d: Duel): Duel {
  * Casts a spell that `refusalIn` allows. `roll` draws a number from 0 to 1 (critical hit, then damage); without it everything is worth
  * its average, which is how the computer thinks ahead.
  */
-export function castIn(d: Duel, who: number, s: SimSpell, aim: Cell, roll: Roll): { duel: Duel; event: Event } {
-  const u = unitOf(d, who)!;
-  const { hits, end, crit: chance } = strikeIn(d, u, s, aim);
+export function castIn(all: Duel, who: number, spell: SimSpell, aim: Cell, roll: Roll): { duel: Duel; event: Event } {
+  const u = unitOf(all, who)!;
+  const { hits, end, crashes, crit: chance } = strikeIn(all, u, spell, aim);
+  const grip = spell.lance ? gripIn(all, u) : null;
+  const { d, s } = readied(all, u, spell, aim);
   const crit = !!roll && chance > 0 && roll() < chance;
   const luck = roll?.() ?? 0.5;
   const cost = costIn(d, u, s);
-  const on = unitAt(d, aim)?.id ?? null;
-  const own = heroId(u.seat);
+  const on = unitAt(all, aim)?.id ?? null;
   const inside = (b: Buff, c: Cell) => within(b.zone, u.at, aim, c);
   const gave = [...s.buffs, ...s.gifts].flatMap((b, n) => (b.on === "target" ? foesOf(d, u.side).filter((f) => inside(b, f.at)).map((f) => f.id)
     : gets(s, b, who, friendsOf(d, u.side).filter((x) => inside(b, x.at)).map((x) => x.id)))
@@ -193,32 +235,49 @@ export function castIn(d: Duel, who: number, s: SimSpell, aim: Cell, roll: Roll)
   const bumped = pushHit(end?.crashes.find((x) => x.who === "me")?.cells ?? 0, u.atk, u.res);
   if (bumped) then({ duel: hurtIn(next, who, bumped).duel, notes: [{ id: who, at: end!.me, kind: "hurt", n: bumped, spell: s.id, by: "spell" }] });
   if (end?.sprung.length) then(blast(next, u, across(d, u.side), end.sprung, roll));
-  if (s.extras.length) then(apply(next, u, s, s.extras, { from: u.at, aim, where: unitsOf(d), dealt }, roll));
+  if (s.extras.length) then(apply(next, u, s, s.extras, { from: u.at, aim: s.lance?.eclipse ? u.at : aim, where: unitsOf(d), dealt }, roll));
+  // The marks of a Forgelance: whoever strikes its bearer, or pushes it against an obstacle.
+  const facing = heroId(across(d, u.side));
+  if (hits.length) then(answered(next, who, hurt.filter((h) => h.n > h.push).map((h) => ({ id: h.id, melee: !!hits.find((x) => x.id === h.id)?.melee })), crashes.map((x) => (x.who === "me" ? who : x.who === "dummy" ? facing : x.who)), roll));
+  if (s.lance?.eclipse) next = { ...next, later: [...(next.later ?? []), { seat: u.seat, at: aim, spell: s.id }] };
+  if (s.lance?.circle) {
+    const { circle } = s.lance;
+    next = { ...next, last: next.last + 1, grounds: [...next.grounds.filter((g) => g.seat !== u.seat || g.spell !== s.id), { when: "aura", turns: 1, zone: circle.zone, hits: [], extras: [], n: next.last + 1, seat: u.seat, spell: s.id, at: u.at, edge: { ...circle, done: [] } }] };
+    // It ends the turn: nothing is left to spend.
+    const spent = unitOf(next, who)!;
+    next = { ...next, players: alter(next.players, who, (x) => ({ ...x, spent: { ap: x.spent.ap + Math.max(0, spent.ap), mp: x.spent.mp + Math.max(0, spent.mp) } })) };
+  }
+  if (next.grounds.length) then(caught(all, next, roll));
   if (s.trap) next = { ...next, last: next.last + 1, traps: [...next.traps, { n: next.last + 1, spell: s.id, at: aim, kind: s.trap, seat: u.seat }] };
   // Cast again, a glyph takes the place of the one before.
   if (s.glyphs.length) next = { ...next, last: next.last + s.glyphs.length, grounds: [...next.grounds.filter((g) => g.seat !== u.seat || g.spell !== s.id), ...s.glyphs.map((g, i): Ground => ({ ...g, n: next.last + 1 + i, seat: u.seat, spell: s.id, at: aim }))] };
 
   const change = (seat: Seat, f: (l: Mate[]) => Mate[]) => { next = { ...next, players: next.players.map((t, i) => (i === seat ? { ...t, mates: f(t.mates) } : t)) }; };
-  const before = new Set(unitsOf(d).map((x) => x.id));
+  const before = new Set(unitsOf(all).map((x) => x.id));
   const { duel, gone } = bury(next);
   next = duel;
   if (s.clears) change(u.seat, (l) => whole(next.players[u.seat], leave(l, l.map((a) => a.n))));
-  const b = s.summon ? birthsIn(next, { ...u, at: end?.me ?? u.at }, s, aim) : null;
-  let born: number[] = [];
-  if (b && typeof b !== "string") {
-    const t = next.players[u.seat];
-    const list = whole(t, arrive(t.mates, b, { spell: s.id, turn: d.turn, bonus: bonusOf(d.active, own), summoning: s.summon!, last: next.last }));
-    born = list.filter((m) => !before.has(m.n)).map((m) => m.n);
-    change(u.seat, () => list);
-    next = { ...next, last: Math.max(next.last, ...born) };
+  if (calledAfter(s, grip, lanceIn(all, u.seat)?.at ?? null, aim)) next = recalled(next, u.seat);
+  // Aimed at where it lies, it is not thrown again.
+  const there = grip === "ground" && lanceIn(all, u.seat);
+  const came = s.lance?.first || (there && same(there.at, aim)) ? null : born(d, next, { ...u, at: end?.me ?? u.at }, s, aim);
+  if (came) next = came.duel;
+  const fresh = next.players[u.seat].mates.filter((m) => !before.has(m.n)).map((m) => m.n);
+  if (s.lance && next.over === null) {
+    const [was, now] = [lanceIn(all, u.seat), lanceIn(next, u.seat)];
+    if (now && now.n !== was?.n) notes.push(lanceNote(next, u.seat, "lanceLaid", s.id));
+    else if (was && !now) notes.push(lanceNote(next, u.seat, "lanceBack", s.id));
   }
   if (s.dies) change(u.seat, (l) => whole(next.players[u.seat], leave(l, [who])));
-  next = noted(d, tidied(next));
+  next = noted(all, tidied(next));
+  // What the notes do not tell: erosion, range, resistances, poisons to come.
+  const told = new Set(all.active);
+  const lasting = next.active.filter((a) => a.spell === s.id && a.n >= AFTER && !told.has(a) && !isState(a.stat) && (a.wait > 0 || !["shield", "ap", "mp"].includes(a.stat)));
   return {
     duel: next,
     event: {
-      who, spell: s, from: u.at, aim, el: hits.find((h) => h.el)?.el ?? null, ap: cost, crit, melee: hits.some((h) => h.melee), hurt, healed: Math.floor(healed), born, gave, dead: gone, notes, sprung: end?.sprung ?? [], laid: !!s.trap || s.glyphs.length > 0,
-      moved: !!end && (!same(end.me, u.at) || unitsOf(d).some((x) => { const y = unitOf(next, x.id); return !!y && !same(x.at, y.at); })),
+      who, spell: s, from: u.at, aim, el: hits.find((h) => h.el)?.el ?? null, ap: cost, crit, melee: hits.some((h) => h.melee), hurt, healed: Math.floor(healed), born: fresh, gave: [...gave, ...lasting], dead: gone, notes, sprung: end?.sprung ?? [], laid: !!s.trap || s.glyphs.length > 0,
+      moved: !!end && (!same(end.me, u.at) || unitsOf(all).some((x) => { const y = unitOf(next, x.id); return !!y && !same(x.at, y.at); })),
     },
   };
 }
@@ -240,14 +299,15 @@ export function walkIn(d: Duel, who: number, to: Cell, roll: Roll = null): Told 
   const roads = roadsOf(d, who);
   let stop = roads.get(key(to));
   if (!stop) return null;
-  for (let s: typeof stop | undefined = stop; s && s.from !== null; s = roads.get(s.from)) if (d.traps.some((t) => covers(t, s!.c))) stop = s;
+  for (let s: typeof stop | undefined = stop; s && s.from !== null; s = roads.get(s.from)) if (d.traps.some((t) => covers(t, s!.c)) || (d.grounds.some((g) => g.edge) && roads.has(s.from) && crosses(d, u, roads.get(s.from)!.c, s.c))) stop = s;
   const { c, n, ap, cells } = stop;
   const end = stepTo("me", c, seenFrom(d, u));
   const walked: Duel = { ...d, players: alter(placed(d, u, end), who, (x) => ({ ...x, spent: { ap: x.spent.ap + ap, mp: x.spent.mp + n } })) };
   const burst = end.sprung.length ? blast(walked, u, across(d, u.side), end.sprung, roll) : { duel: walked, notes: [] };
   const soaked = d.grounds.length ? drain(burst.duel, who, roll, u.at) : { duel: burst.duel, notes: [] };
-  const { duel, gone } = bury(soaked.duel);
-  return { duel: noted(d, duel), notes: [...burst.notes, ...soaked.notes], mp: n, ap, held: n - cells, to: c, sprung: end.sprung, dead: gone };
+  const drawn = caught(d, soaked.duel, roll);
+  const { duel, gone } = bury(drawn.duel);
+  return { duel: noted(d, duel), notes: [...burst.notes, ...soaked.notes, ...drawn.notes], mp: n, ap, held: n - cells, to: c, sprung: end.sprung, dead: gone };
 }
 
 /**
@@ -260,6 +320,9 @@ export function passTurn(d: Duel, roll: Roll = null): Told {
   notes.push(...last.notes);
   let next = bury(last.duel).duel;
   if (next.over !== null) return { duel: next, notes };
+  // Under Parade, the Lance comes back at the end of the turn too.
+  const parade = next.active.find((a) => a.who === heroId(d.playing) && a.stat === "parade");
+  if (parade && lanceIn(next, d.playing)) { next = recalled(next, d.playing); notes.push(lanceNote(next, d.playing, "lanceBack", parade.spell)); }
   next = { ...next, players: next.players.map((t, i) => (i === d.playing ? { ...t, spent: { ap: 0, mp: 0 }, mates: t.mates.map((m) => ({ ...m, spent: { ap: 0, mp: 0 } })) } : t)) };
   const at = d.order.indexOf(d.playing);
   const round = [...d.order.slice(at + 1), ...d.order.slice(0, at + 1)];
@@ -299,13 +362,32 @@ export function passTurn(d: Duel, roll: Roll = null): Told {
   });
   const players = next.players.map((x, i) => (i === playing ? { ...x, spent: { ap: 0, mp: 0 }, mates } : x));
   next = tidied({ ...next, players, turn, playing, active, grounds });
+  // An edge catches everybody once a turn.
+  if (next.grounds.some((g) => g.edge)) next = { ...next, grounds: next.grounds.map((g) => (g.edge ? { ...g, edge: { ...g.edge, done: [] } } : g)) };
+  const due = next.later?.find((l) => l.seat === playing);
+  if (due) { const r = eclipsed(next, due, roll); next = r.duel; notes.push(...r.notes); }
+  if (next.over !== null) return { duel: next, notes };
   for (const x of unitsOf(next).filter((u) => u.seat === playing)) { const r = drain(next, x.id, roll); next = r.duel; notes.push(...r.notes); }
   return { duel: noted(d, next), notes };
+}
+/** An Éclipse comes to its end: a disc strikes around its cell and leaves the Lance there, or a crescent protects its caster when it stands there. */
+function eclipsed(d: Duel, due: NonNullable<Duel["later"]>[number], roll: Roll): Told {
+  const next: Duel = { ...d, later: d.later!.filter((l) => l !== due) };
+  const u = unitOf(next, heroId(due.seat));
+  if (!u) return { duel: next, notes: [] };
+  const own = same(u.at, due.at);
+  const [s] = creatureSpellsOf([own ? CRESCENT : DISC]);
+  // Nobody pays for it: the AP and the casts stay as they are.
+  const { duel, event } = castIn(next, u.id, { ...s, ap: 0, lance: null }, due.at, roll);
+  const back = alter(duel.players, u.id, (x) => ({ ...x, casts: next.players[due.seat].casts.map((c) => (own && c.spell === due.spell ? { ...c, turn: c.turn - 2 } : c)) }));
+  const notes: Note[] = [...event.hurt.map((h): Note => ({ id: h.id, at: h.at, kind: "hurt", n: h.n, spell: due.spell, by: "turn" })), ...event.notes.map((n) => ({ ...n, by: "turn" as const }))];
+  const after = { ...duel, players: back };
+  return { duel: after, notes: lanceIn(after, due.seat) && after.over === null ? [...notes, lanceNote(after, due.seat, "lanceLaid", due.spell)] : notes };
 }
 export const endTurn = (d: Duel) => passTurn(d).duel;
 /** The cell a spell goes off on: always the caster's for one cast on oneself, unless a friend it can reach is chosen. */
 export const aimIn = (d: Duel, u: Unit, s: SimSpell, c: Cell): Cell => {
-  if (!homeOnly(s)) return c;
+  if (!homeOnly(heldIn(d, u, s))) return c;
   const there = unitAt(d, c);
   return s.range.max > 0 && there && there.id !== u.id && there.side === u.side && reachIn(d, u, s, c) === "ok" ? c : u.at;
 };

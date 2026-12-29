@@ -1,7 +1,7 @@
 import { bonusOf, boosted, total } from "./bonus";
 import { elementOf, hit, spellHit, type Attacker, type Target } from "./damage";
-import { birthsIn, castIn, costIn, foesOf, friendsOf, heroId, homeOnly, limitIn, maxRange, onGround, refusalIn, roadsOf, sideOf, unitOf, unitsOf, usable, veiled, walkIn, type Duel, type Ground, type LaidBy, type Seat, type Unit } from "./duel";
-import { dist, flood, key, sees, type Cell } from "./grid";
+import { birthsIn, castIn, costIn, foesOf, friendsOf, heroId, homeOnly, lanceIn, limitIn, maxRange, onGround, refusalIn, roadsOf, sideOf, unitOf, unitsOf, usable, veiled, walkIn, type Duel, type Ground, type LaidBy, type Seat, type Unit } from "./duel";
+import { dist, flood, inZone, key, sees, type Cell } from "./grid";
 import { STATE_KINDS, type State } from "../spell-damage";
 import { type SimSpell } from "./spells";
 import { worthOf, type Creature } from "./summons";
@@ -203,6 +203,13 @@ function aimsOf(d: Duel, u: Unit, s: SimSpell, j: Judge): Cell[] {
   const max = maxRange(d, u, s);
   const near = (n: number, ok: (c: Cell) => boolean, by: (c: Cell) => number) =>
     d.field.cells.filter((c) => { const x = dist(c, u.at); return x >= s.range.min && x <= max && ok(c); }).map((c) => ({ c, n: by(c) })).sort((a, b) => a.n - b.n).slice(0, n).map((x) => x.c);
+  if (s.lance) {
+    const lance = lanceIn(d, u.seat)?.at;
+    // On somebody, on the Lance, or on the free cells from which the most enemies are reached.
+    const hit = (c: Cell) => foes.filter((f) => s.hits.some((h) => inZone(h.shape, h.p1, h.p2, u.at, c, f.at))).length;
+    const free = near(4, (c) => refusalIn(d, u.id, s, c) === null && (!s.hits.length || hit(c) > 0), (c) => dist(c, across) - 6 * hit(c));
+    return [...new Map([...foes.map((f) => f.at), u.at, ...(lance ? [lance] : []), ...free].map((c) => [key(c), c])).values()];
+  }
   if (s.summon) {
     if (s.summon.rows[0].over.length) return d.players[u.seat].mates.map((m) => m.at);
     // Beside the enemy, or as close to it as the spell goes.

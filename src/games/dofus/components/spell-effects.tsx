@@ -6,7 +6,8 @@ import { Move } from "lucide-react";
 import { elementOf, type Attacker } from "../poutch/damage";
 import type { Note } from "../poutch/duel";
 import type { SimSpell } from "../poutch/spells";
-import { isState, range as span, type BuffStat, type Extra, type Glyph, type TrapKind } from "../spell-damage";
+import { isMark, isState, range as span, type BuffStat, type Extra, type Glyph, type TrapKind } from "../spell-damage";
+import { armorOf } from "../poutch/lance";
 import { BONUS_ICON, useBonusText } from "./spell-bar";
 import { EL_COLOR, EL_STAT, StatIcon } from "./stat-icon";
 
@@ -22,7 +23,7 @@ export function useNoteText() {
   const t = useTranslations("Dofus");
   const lang = useLocale();
   return ({ kind, n, odds, state }: Pick<Note, "kind" | "n" | "odds" | "state">) => {
-    if (kind === "state") return state === "seen" ? t("koliSeen") : state === "shorten" ? t("koliShortened", { n: Math.abs(n) }) : t(`poutchBuff_${state ?? "free"}`);
+    if (kind === "state") return state === "lanceBack" ? t("koliLanceBack") : state === "lanceLaid" ? t("koliLanceLaid") : state === "seen" ? t("koliSeen") : state === "shorten" ? t("koliShortened", { n: Math.abs(n) }) : t(`poutchBuff_${state ?? "free"}`);
     if (odds) return t("koliOdds", { sign: n < 0 ? "−" : "+", max: odds.max, what: t(`stat.${kind as "ap" | "mp"}`), chance: Math.round(odds.chance * 100) });
     const v = Math.abs(n).toLocaleString(lang, { maximumFractionDigits: kind === "ap" || kind === "mp" ? 1 : 0 });
     if (kind === "hurt") return `−${v}`;
@@ -81,8 +82,10 @@ function useExtraText(atk: Attacker) {
     if (e.kind === "shorten") return { icon: "shorten", text: t("koliShortens", { n: e.min }) };
     if (e.kind === "vit") return { icon: "vit", text: `+${n} % ${t("poutchBuff_vit")}${e.to === 2 ? ` ${t("koliOnCaster")}` : ""}${lasts}` };
     if (isState(e.kind)) return { icon: BONUS_ICON[e.kind] ?? e.kind, text: `${t(`poutchBuff_${e.kind}`)}${t("koliColon")}${t(`koliState_${e.kind}`)}${lasts}` };
+    if (e.kind === "armor") return { icon: "surv", text: `${t(e.each ? "koliArmorEach" : "koliArmor", { n: armorOf(e.min, atk.level ?? 200) })}${lasts}` };
+    if (isMark(e.kind) && e.kind !== "embrace") return { icon: BONUS_ICON[e.kind]!, text: `${t(`poutchBuff_${e.kind}`)}${t("koliColon")}${t(`koliMark_${e.kind}`)}${lasts}` };
     const stat = e.kind as BuffStat;
-    return { icon: BONUS_ICON[stat] ?? stat, text: `${buffText({ stat, value: e.min })}${lasts}` };
+    return { icon: BONUS_ICON[stat] ?? stat, text: `${buffText({ stat, value: e.min })}${e.each ? ` ${t("koliPowerEach")}` : ""}${lasts}` };
   };
 }
 const Lines = ({ list }: { list: { icon: string; text: string }[] }) => (

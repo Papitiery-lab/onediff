@@ -64,11 +64,11 @@ describe("the damage of the Iop, from the game's data", () => {
 });
 
 describe("spells that deal damage", () => {
-  /** What they need is not played: a card in hand, a rune, an elemental state, the Lance on the ground, a carried target, the life of the caster or the life already eroded, a heal. */
+  /** What they need is not played: a card in hand, a rune, an elemental state, an attacker (Parade) or who crosses its edge (Holmgang), a carried target, the life of the caster or the life already eroded, a heal. */
   const NOT_PLAYED = [
     "Décadence", "Concentration de Chakra", "Dérobade", "Glas", "Topkaj", "Tromperie", "Bluff", "Rekop", "Représailles", "Sacrifice Vaudou", "Perfusion", "Transfusion", "Châtiment",
     "Brancard", "Pandikulation", "Propulsion", "Eau-de-vie", "Cascade", "Mascarade", "Transfiguration", "Distribution", "Runification", "Manifestation", "Drain Élémentaire", "Traversée",
-    "Surcharge Runique", "Proie", "Parade", "Jormun", "Holmgang", "Épée Opaline", "Faux Ténébreuse", "Tour d'Ivoire",
+    "Surcharge Runique", "Proie", "Parade", "Holmgang", "Épée Opaline", "Faux Ténébreuse", "Tour d'Ivoire",
   ];
   it("all deal some, but for those we know of", () => {
     const silent = Array.from({ length: 21 }, (_, i) => spellsOf(i + 1).filter((s) => !s.common)).flat().filter((s) => {

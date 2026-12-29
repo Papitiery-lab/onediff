@@ -4,6 +4,7 @@ import { stack } from "./chain";
 import { bestElement, elementOf, hit, trapHits } from "./damage";
 import { alter, crowd, heroId, onGround, reaches, sideOf, TAKES, unitOf, unitsOf, type Duel, type Held, type LaidBy, type Note, type Odds, type Seat, type Side, type Unit } from "./duel-state";
 import { dist, inZone, key, type Cell } from "./grid";
+import { armorOf } from "./lance";
 import { covers, type Sprung } from "./moves";
 import type { SimSpell } from "./spells";
 
@@ -65,7 +66,7 @@ export function drained(by: Unit, x: Unit, stat: "ap" | "mp", n: number, roll: R
   return lost;
 }
 
-const bad = (e: Extra) => TAKES.test(e.kind) || e.kind.startsWith("d.") || (e.kind === "taken" ? e.min > 0 : e.kind === "erosion" || e.min < 0);
+const bad = (e: Extra) => TAKES.test(e.kind) || e.kind.startsWith("d.") || (e.kind === "taken" ? e.min > 0 : e.kind === "erosion" || e.kind === "noa" || e.min < 0);
 /** What reaches whoever the data says, friend or foe: the states, and what shortens effects or shows the hidden. */
 const blunt = (e: Extra) => isState(e.kind) || e.kind === "shorten" || e.kind === "reveal";
 const ALLIES = 2 | 4 | 8;
@@ -80,7 +81,7 @@ function meant(e: Extra, by: Unit, x: Unit, inside: boolean): boolean {
   return x.side === by.side || !(e.to & ALLIES) || e.zone.shape === ONE_CELL;
 }
 /** Rank of the lines among the bonuses of a spell, after the plain ones. */
-const AFTER = 50;
+export const AFTER = 50;
 
 /**
  * Plays the extra lines of a spell, a glyph or the like. `where`: who stood where when it was cast. `dealt`: the damage it did; `foes`: the enemies in its zone.
@@ -162,7 +163,7 @@ export function apply(d: Duel, by: Unit, s: Pick<SimSpell, "id" | "maxStack"> & 
     } else if (k === "d" && el) { if (!by.is.peaceful) for (const x of to) give(x, "poison", hit(luck, elementOf(el, by.atk.chars), by.atk, { ...x.res, taken: 0 })); }
     else {
       const times = e.each ? at.where.filter((x) => x.side !== by.side && inside(x.at)).length : 1;
-      for (const x of to) give(x, e.kind as BuffStat, times * Math.round(luck));
+      for (const x of to) give(x, e.kind as BuffStat, times * (e.kind === "armor" ? armorOf(Math.round(luck), by.atk.level ?? 200) : Math.round(luck)));
     }
   });
   return { duel: filled(d, gave.length ? { ...next, active: stack(next.active, gave, s) } : next), notes };

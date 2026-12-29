@@ -10,6 +10,7 @@ import { cellAt, dist, key, type Cell, type Field } from "../poutch/grid";
 import { ArenaDecor, Block, diamond, parse, px, sizeOf, TOP, W } from "./arena-decor";
 import { ClassFigure } from "./class-figure";
 import { StatIcon } from "./stat-icon";
+import { LanceFigure } from "./lance-ui";
 import { SpellFx, type FxKind } from "./spell-fx";
 
 /** What the last cast shows on the board. `id` restarts the animation. */
@@ -71,7 +72,7 @@ export function Dummy({ x, y, hurt }: { x: number; y: number; hurt: number | nul
 }
 
 /** A summon on the board. */
-export type AllyMark = { n: number; at: Cell; img: string; label: string; /** It does nothing by itself: drawn smaller, without a number. */ object: boolean; /** From the other side. */ foe?: boolean; /** The share of its life left, when it has one. */ life?: number; /** Its shield, as a share of its life. */ shield?: number; /** Another player, not a summon: drawn as a character. `n` is then under -1. */ hero?: { cls: string; sex: "m" | "f"; icons: Partial<Record<SlotId, string>> } };
+export type AllyMark = { n: number; at: Cell; img: string; label: string; /** It does nothing by itself: drawn smaller, without a number. */ object: boolean; /** From the other side. */ foe?: boolean; /** The share of its life left, when it has one. */ life?: number; /** Its shield, as a share of its life. */ shield?: number; /** The Lance of a Forgelance, planted in the ground. */ lance?: boolean; /** Another player, not a summon: drawn as a character. `n` is then under -1. */ hero?: { cls: string; sex: "m" | "f"; icons: Partial<Record<SlotId, string>> } };
 
 /** A summon, drawn by 1DIFF: a standing token with the icon of the spell that brought it, and its number. */
 function Token({ ally, x, y, on, clip, hurt, ghost, states }: { ally: AllyMark; x: number; y: number; on: boolean; clip: string; hurt: number | null; ghost?: boolean; states?: string[] }) {
@@ -79,7 +80,7 @@ function Token({ ally, x, y, on, clip, hurt, ghost, states }: { ally: AllyMark; 
   return (
     <g style={{ transform: `translate(${x}px, ${y}px)` }} className={cn("motion-safe:transition-transform motion-safe:duration-300", ghost && "opacity-50")} role="img" aria-label={ally.object ? ally.label : `${ally.n}. ${ally.label}`}>
       <g key={hurt ?? 0} className={cn(hurt !== null && "poutch-shake")}>
-      <g transform={ally.object ? "scale(.62)" : "scale(.7)"}>
+      {ally.lance ? <LanceFigure foe={!!ally.foe} /> : <g transform={ally.object ? "scale(.62)" : "scale(.7)"}>
       <ellipse cy={1} rx={13} ry={5.5} fill="#000" opacity={0.3} />
       <path d="M-9 -1L-5 -8H5L9 -1C5 3 -5 3 -9 -1Z" fill={base} stroke="#2a1a12" strokeWidth={1.4} strokeLinejoin="round" />
       <circle cy={-24} r={17} fill="#2a1a12" />
@@ -91,9 +92,9 @@ function Token({ ally, x, y, on, clip, hurt, ghost, states }: { ally: AllyMark; 
           <text y={3.6} textAnchor="middle" fontSize={10} fontWeight={800} fill="#fff">{ally.n}</text>
         </g>
       )}
+      </g>}
       </g>
-      </g>
-      {ally.life !== undefined && (!ally.object || ally.life < 1) && <g transform={`translate(0 ${ally.object ? -30 : -34}) scale(.75)`}><LifeBar y={0} share={ally.life} shield={ally.shield} foe={!!ally.foe} /></g>}
+      {ally.life !== undefined && (!ally.object || ally.life < 1) && <g transform={`translate(0 ${ally.lance ? -52 : ally.object ? -30 : -34}) scale(.75)`}><LifeBar y={0} share={ally.life} shield={ally.shield} foe={!!ally.foe} /></g>}
       {!!states?.length && <g transform="scale(.8)"><StateMarks list={states} y={-57} /></g>}
     </g>
   );

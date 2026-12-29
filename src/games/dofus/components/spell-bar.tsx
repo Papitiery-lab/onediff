@@ -5,7 +5,9 @@ import { useLocale, useTranslations } from "next-intl";
 import { BookOpen, Check, ChevronsUp, Construction, Hourglass, LayoutGrid, Lock, Move, PawPrint, Shield, Swords, Target as TargetIcon, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { familiesOf, forSelf, isUsable, type Family, type SimSpell } from "../poutch/spells";
-import { isState, type BuffStat } from "../spell-damage";
+import { isMark, isState, type BuffStat } from "../spell-damage";
+import { deedsOf } from "../poutch/lance";
+import { LanceMarks } from "./lance-ui";
 import { StatIcon } from "./stat-icon";
 import type { Bind } from "./tip";
 
@@ -89,11 +91,12 @@ export function SpellList({ spells, sel, onPick, holdOf, bind, costOf, can = isU
         const on = sel === s.id;
         return (
           <li key={s.id} className="snap-start">
-            <button type="button" onClick={(e) => onPick(s, e.currentTarget)} aria-pressed={on} aria-label={[s.name[en], `${costOf(s)} ${t("stat.ap")}`, holdText(hold)].filter(Boolean).join(", ")} {...bind(s.id)} className={cn("group block h-full w-full rounded-lg pt-0.5 text-center", on ? "bg-info/20" : "hover:bg-muted")}>
+            <button type="button" onClick={(e) => onPick(s, e.currentTarget)} aria-pressed={on} aria-label={[s.name[en], `${costOf(s)} ${t("stat.ap")}`, ...deedsOf(s).map((k) => t(`lanceDeed_${k}`)), holdText(hold)].filter(Boolean).join(", ")} {...bind(s.id)} className={cn("group block h-full w-full rounded-lg pt-0.5 text-center", on ? "bg-info/20" : "hover:bg-muted")}>
               <span className={cn("relative mx-auto block size-11 overflow-hidden rounded-lg border-2 bg-muted", on ? "border-info ring-2 ring-info/50" : "border-transparent group-hover:border-info/60")}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={s.img} alt="" width={48} height={48} loading="lazy" className={cn("size-full object-cover select-none [-webkit-touch-callout:none]", faded(hold))} />
                 {hold.why && <HoldMark hold={hold} />}
+                {s.lance && !hold.left && hold.why !== "ap" && <LanceMarks deeds={deedsOf(s)} />}
                 {!hold.left && <span className={cn("absolute right-0 rounded-tl-md bg-background/90 px-1 text-[11px] leading-4 font-bold tabular-nums", hold.why === "ap" ? "top-0 rounded-tl-none rounded-bl-md" : "bottom-0")}>{costOf(s)}</span>}
                 <span className="absolute top-0 left-0 flex overflow-hidden rounded-br-md text-background" aria-hidden>
                   {families(s).filter((f) => f !== "hit").map((f) => { const { icon: Icon, bg } = MARK[f]; return <span key={f} className={cn("grid size-4 place-items-center", bg)}><Icon className="size-3" /></span>; })}
@@ -123,10 +126,10 @@ export function WhoButton({ img, name, ap, mp, on, life, onPick }: { img?: strin
   );
 }
 
-const PERCENT = new Set<BuffStat>(["crit", "finalDmg", "meleeDmg", "rangedDmg", "spellDmg", "taken", "res", "meleeRes", "rangedRes", "erosion", "healTaken"]);
-const BURDENS = new Set<BuffStat>(["grounded", "peaceful", "unhealable", "disarmed"]);
+const PERCENT = new Set<BuffStat>(["crit", "finalDmg", "meleeDmg", "rangedDmg", "spellDmg", "taken", "res", "meleeRes", "rangedRes", "erosion", "healTaken", "embrace"]);
+const BURDENS = new Set<BuffStat>(["noa", "grounded", "peaceful", "unhealable", "disarmed"]);
 /** Bonuses that have no line in the character sheet borrow the closest icon. */
-export const BONUS_ICON: Partial<Record<BuffStat, string>> = { base: "dmg", reach: "range", taken: "dmg", regen: "heal", free: "flee", res: "surv" };
+export const BONUS_ICON: Partial<Record<BuffStat, string>> = { base: "dmg", reach: "range", taken: "dmg", regen: "heal", free: "flee", res: "surv", armor: "surv", embrace: "erosion", parade: "meleeRes", noa: "pushDmg" };
 /** Does it hold back the one who has it? */
 export const isBad = (b: { stat: BuffStat; value: number }) => (BURDENS.has(b.stat) || (b.stat === "taken" || b.stat === "poison" || b.stat === "erosion" ? b.value > 0 : b.value < 0));
 /** One spell can lengthen the range of thirty: said once. */
@@ -136,7 +139,7 @@ export function useBonusText() {
   const t = useTranslations("Dofus");
   const lang = useLocale();
   return {
-    buffText: (b: { stat: BuffStat; value: number }) => (isState(b.stat) ? t(`poutchBuff_${b.stat}`) : `${b.value < 0 || b.stat === "poison" ? "−" : "+"}${Math.abs(b.value).toLocaleString(lang)}${PERCENT.has(b.stat) ? " %" : ""} ${t(`poutchBuff_${b.stat}`)}`),
+    buffText: (b: { stat: BuffStat; value: number }) => (isState(b.stat) || (isMark(b.stat) && b.stat !== "embrace") ? t(`poutchBuff_${b.stat}`) : `${b.value < 0 || b.stat === "poison" ? "−" : "+"}${Math.abs(b.value).toLocaleString(lang)}${PERCENT.has(b.stat) ? " %" : ""} ${t(`poutchBuff_${b.stat}`)}`),
     whenText: ({ turns, wait }: { turns: number; wait: number }) => (wait > 0 ? t("poutchIn", { n: wait }) : turns < 0 ? t("poutchWholeFight") : turns === 0 ? t("poutchThisTurn") : t("poutchTurns", { n: turns })),
   };
 }
@@ -149,7 +152,7 @@ export function SpellRules({ spell, cost, max, self }: { spell: SimSpell; cost: 
     <p className="text-xs text-muted-foreground">
       {[
         `${cost} ${t("stat.ap")}`,
-        self ? t("poutchSelf") : t("poutchSpellRange", { range: spell.range.min === max ? max : `${spell.range.min}-${max}` }),
+        self ? t("poutchSelf") : max >= 63 ? t("poutchSpellRange", { range: t("koliCardAnywhere") }) : t("poutchSpellRange", { range: spell.range.min === max ? max : `${spell.range.min}-${max}` }),
         spell.range.line && !only && t(spell.range.diagonal ? "poutchInLineDiag" : "poutchInLine"),
         spell.range.sight === false && !only && t("poutchNoSight"),
         spell.perTurn && t("poutchPerTurn", { n: spell.perTurn }),
