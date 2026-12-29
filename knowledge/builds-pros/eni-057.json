@@ -1,0 +1,519 @@
+[
+  {
+    "id": "eniripsa-mhuzy-057-1",
+    "classe": "Eniripsa",
+    "mode": "Feu, soins de zone",
+    "createur": "Mhuzy",
+    "invite": null,
+    "video": "QqDXlUjaq0c",
+    "url": "https://www.youtube.com/watch?v=QqDXlUjaq0c",
+    "date": "2026-09-27",
+    "version": "version 3.7, avant 3.8",
+    "niveau": "200",
+    "format": "PvM",
+    "resume": "Un mode feu à distance que Mhuzy garde pour les gros soins en zone. Il le joue peu et le trouve moins complet que son mode Culbutœuf.",
+    "objets": [
+      {
+        "emplacement": "cape",
+        "nom": "Cape de Diondin",
+        "verifie": true,
+        "precision": "entendue « cape du wander » ; ses soins, son intelligence et sa condition (moins de 12 PA ou moins de 6 PM) correspondent"
+      },
+      {
+        "emplacement": "arme",
+        "nom": "Baguette Imologie",
+        "verifie": true,
+        "precision": "remplaçable par une autre arme en mêlée"
+      }
+    ],
+    "panoplies": [
+      "Panoplie du Cycloïde (pièces non dites)",
+      "Panoplie Séculaire (pièces non dites)",
+      "Panoplie de Padgref (pièces non dites)"
+    ],
+    "dofus": [],
+    "trophees": [],
+    "sorts": [
+      {
+        "nom": "Mot Distrayant",
+        "variante": null,
+        "usage": "rapproche les monstres"
+      },
+      {
+        "nom": "Mot Alchimique",
+        "variante": null,
+        "usage": "bonus pour les alliés"
+      },
+      {
+        "nom": "Mot Stimulant",
+        "variante": null,
+        "usage": "donne des PA"
+      },
+      {
+        "nom": "Mot Galvanisant",
+        "variante": null,
+        "usage": "bonus"
+      }
+    ],
+    "stats_visees": "12 PA, 5 PM, 6 PO, 1 400 d’intelligence, 128 dommages feu, 132 dommages critiques, critique proche de 100 %, environ 3 400 à 3 500 points de vie.",
+    "conseils_de_jeu": [
+      "Cherche les dégâts de zone en équipe de 8.",
+      "Un coup de baguette fait moins de 1 400 : l’arme n’est pas le point fort.",
+      "En mêlée, change d’arme."
+    ],
+    "lien_stuff": [
+      "https://www.dofusbook.net/fr/membre/126271-mhuzy/profil"
+    ],
+    "emplacements_nommes": 2,
+    "complet": false,
+    "manque": [
+      "Pièces exactes des trois panoplies",
+      "Bouclier",
+      "Familier ou monture",
+      "Dofus et trophées, dits « classiques »"
+    ],
+    "incertain": [
+      "La Cape de Diondin est déduite du son et de sa condition : moins de 12 PA ou moins de 6 PM.",
+      "Un mot entendu « colifant », choisi pour les soins, n’a pas été trouvé : à vérifier.",
+      "Lien : page générale du créateur, non visitée.",
+      "Noms des sorts non vérifiés : dofusdude ne les donne pas ; variantes non précisées."
+    ],
+    "verif": "corrige"
+  },
+  {
+    "id": "eniripsa-mhuzy-057-2",
+    "classe": "Eniripsa",
+    "mode": "Terre/eau/air, Culbutœuf",
+    "createur": "Mhuzy",
+    "invite": null,
+    "video": "QqDXlUjaq0c",
+    "url": "https://www.youtube.com/watch?v=QqDXlUjaq0c",
+    "date": "2026-09-27",
+    "version": "version 3.7, avant 3.8",
+    "niveau": "200",
+    "format": "PvM",
+    "resume": "Le stuff que Mhuzy joue environ 85 % du temps en équipe de 8. L’arc fait l’essentiel des dégâts et rend de la vie.",
+    "objets": [
+      {
+        "emplacement": "arme",
+        "nom": "Arc de Culbutœuf",
+        "verifie": true,
+        "precision": "meilleure attaque du mode, avec vol de vie"
+      }
+    ],
+    "panoplies": [
+      "Panoplie de Culbutœuf (autres pièces non dites)"
+    ],
+    "dofus": [],
+    "trophees": [],
+    "sorts": [
+      {
+        "nom": "Mot Rituel",
+        "variante": null,
+        "usage": "pose des marques de peinture au premier tour"
+      },
+      {
+        "nom": "Bosquet Enchanté",
+        "variante": null,
+        "usage": "se répète autour des alliés sous Mot Alchimique"
+      },
+      {
+        "nom": "Mot Alchimique",
+        "variante": null,
+        "usage": "bonus pour les alliés"
+      },
+      {
+        "nom": "Mot Interdit",
+        "variante": null,
+        "usage": "désenvoûte ; peu joué, car l’arc rapporte plus"
+      }
+    ],
+    "stats_visees": "Non dites. Plus de points de vie que son mode feu, et de bonnes résistances.",
+    "conseils_de_jeu": [
+      "Tour 1 : Mot Rituel, puis propage la peinture et consomme-la.",
+      "Pour jouer eau et air seulement, ne mets rien en force.",
+      "En solo, l’arc te garde en vie à distance."
+    ],
+    "lien_stuff": [
+      "https://www.dofusbook.net/fr/membre/126271-mhuzy/profil"
+    ],
+    "emplacements_nommes": 1,
+    "complet": false,
+    "manque": [
+      "Tous les emplacements sauf l’arme",
+      "Dofus et trophées",
+      "PA, PM et PO"
+    ],
+    "incertain": [
+      "Il cite Tal Kasha et Voldelor comme variantes eau/air, sans les jouer.",
+      "Lien : page générale du créateur, non visitée.",
+      "Noms des sorts non vérifiés : dofusdude ne les donne pas ; variantes non précisées."
+    ],
+    "verif": "corrige"
+  },
+  {
+    "id": "eniripsa-phiroshima-057-1",
+    "classe": "Eniripsa",
+    "mode": "Eau/air, vol de vie au corps à corps",
+    "createur": "Phiroshima",
+    "invite": null,
+    "video": "eviL06GWcg4",
+    "url": "https://www.youtube.com/watch?v=eviL06GWcg4",
+    "date": "2026-08-25",
+    "version": "version non dite, avant 3.8",
+    "niveau": "200",
+    "format": "PvM",
+    "resume": "Un mode de mêlée qui se remet à fond en un coup d’arme. Phiroshima le conseille pour les combats en solo et les quêtes où il faut encaisser.",
+    "objets": [
+      {
+        "emplacement": "coiffe",
+        "nom": "Némès de Tal Kasha",
+        "verifie": true,
+        "precision": "déduite : « double Tal Kasha »"
+      },
+      {
+        "emplacement": "cape",
+        "nom": "Chevelure de Tal Kasha",
+        "verifie": true,
+        "precision": "déduite : « double Tal Kasha »"
+      },
+      {
+        "emplacement": "amulette",
+        "nom": "Amulette Voldelor",
+        "verifie": true,
+        "precision": "déduite : « double Voldelor »"
+      },
+      {
+        "emplacement": "ceinture",
+        "nom": "Ceinture Voldelor",
+        "verifie": true,
+        "precision": "déduite : la variante Strigide la remplace et fait perdre 2 PO"
+      },
+      {
+        "emplacement": "bottes",
+        "nom": "Solerets de Misère",
+        "verifie": true,
+        "precision": "déduites : « double Misère »"
+      },
+      {
+        "emplacement": "anneau 1",
+        "nom": "Convoitise de Misère",
+        "verifie": true,
+        "precision": "déduit : « double Misère »"
+      },
+      {
+        "emplacement": "anneau 2",
+        "nom": "Crocanneau",
+        "verifie": true,
+        "precision": "déduit : « double Crocuzko »"
+      },
+      {
+        "emplacement": "bouclier",
+        "nom": "Croclier",
+        "verifie": true,
+        "precision": "déduit : « double Crocuzko »"
+      },
+      {
+        "emplacement": "monture",
+        "nom": "Sakochère",
+        "verifie": true,
+        "precision": "1 PA et 50 dommages critiques"
+      }
+    ],
+    "panoplies": [
+      "Panoplie de Tal Kasha (2 objets)",
+      "Panoplie de Misère (2 objets)",
+      "Panoplie de Voldelor (2 objets)",
+      "Panoplie de Crocuzko (2 objets)"
+    ],
+    "dofus": [
+      "Dofus Vulbis",
+      "Surpryz"
+    ],
+    "trophees": [],
+    "sorts": [
+      {
+        "nom": "Mot Exsangue",
+        "variante": null,
+        "usage": "tes attaques te soignent"
+      },
+      {
+        "nom": "Mot Fleuri",
+        "variante": null,
+        "usage": "le monstre collé à toi te soigne à la fin de son tour"
+      },
+      {
+        "nom": "Fiole",
+        "variante": null,
+        "usage": "deuxième cible face à un monstre seul"
+      }
+    ],
+    "stats_visees": "12 PA, 5 PM, 4 200 points de vie, 91 % de critique. Points : 250 en chance, 250 en agilité, environ 195 en vitalité.",
+    "conseils_de_jeu": [
+      "Mot Exsangue, Mot Fleuri, puis coup d’arme.",
+      "Variante mêlée : Ceinture (exo PM) et Amulette du Strigide, sans Vulbis, avec un Tacheté ; tu perds 2 PO.",
+      "Pour survivre : Dofus Ivoire ou Émeraude.",
+      "Autre variante : Anneau et Disque de Culbutœuf à la place de Crocuzko, avec Prycipithon au lieu de Surpryz."
+    ],
+    "lien_stuff": [
+      "https://d-bk.net/fr/d/1YrN4"
+    ],
+    "emplacements_nommes": 9,
+    "complet": false,
+    "manque": [
+      "Arme : il dit seulement « glaive »",
+      "Les autres Dofus et trophées, montrés à l’écran"
+    ],
+    "incertain": [
+      "Arme : le seul « Glaive » de niveau 180 ou plus sur dofusdude est le Glaive d’Utu ; il ne le nomme pas : à vérifier.",
+      "Il cite les panoplies, pas les pièces : les noms viennent de leur contenu sur dofusdude et des emplacements libres.",
+      "Lien non visité.",
+      "Noms des sorts non vérifiés : dofusdude ne les donne pas ; variantes non précisées."
+    ],
+    "verif": "corrige"
+  },
+  {
+    "id": "eniripsa-phiroshima-057-2",
+    "classe": "Eniripsa",
+    "mode": "Feu/air, dommages critiques à l’arme",
+    "createur": "Phiroshima",
+    "invite": null,
+    "video": "eviL06GWcg4",
+    "url": "https://www.youtube.com/watch?v=eviL06GWcg4",
+    "date": "2026-08-25",
+    "version": "version non dite, avant 3.8",
+    "niveau": "200",
+    "format": "PvM",
+    "resume": "Le mode de farm et de Songes : beaucoup de dégâts à l’arme, peu de vie. Il demande un allié qui tacle, comme un Pandawa.",
+    "objets": [
+      {
+        "emplacement": "coiffe",
+        "nom": "Coiffe de Padgref",
+        "verifie": true,
+        "precision": "critique poussé en forgemagie"
+      },
+      {
+        "emplacement": "cape",
+        "nom": "Cape de Glourdorak",
+        "verifie": true,
+        "precision": "déduite : cape citée juste après le bouclier Glourdorak, sans forgemagie particulière"
+      },
+      {
+        "emplacement": "amulette",
+        "nom": "Amulette de Gein",
+        "verifie": true,
+        "precision": "critique en forgemagie"
+      },
+      {
+        "emplacement": "anneau 1",
+        "nom": "Anneau de Padgref",
+        "verifie": true
+      },
+      {
+        "emplacement": "anneau 2",
+        "nom": "Anneau Aimgéroks",
+        "verifie": true,
+        "precision": "pour le PA"
+      },
+      {
+        "emplacement": "ceinture",
+        "nom": "Ceinture de Gein",
+        "verifie": true,
+        "precision": "critique en forgemagie"
+      },
+      {
+        "emplacement": "bottes",
+        "nom": "Geta de Padgref",
+        "verifie": true,
+        "precision": "critique poussé en forgemagie"
+      },
+      {
+        "emplacement": "arme",
+        "nom": "Baguette Range",
+        "verifie": true
+      },
+      {
+        "emplacement": "bouclier",
+        "nom": "Bouclier de Glourdorak",
+        "verifie": true,
+        "precision": "8 dommages critiques en forgemagie"
+      },
+      {
+        "emplacement": "familier",
+        "nom": "Kokulte",
+        "verifie": true
+      }
+    ],
+    "panoplies": [
+      "Panoplie de Padgref (3 objets)",
+      "Panoplie de Gein (2 objets)",
+      "Panoplie de Glourdorak (2 objets)"
+    ],
+    "dofus": [
+      "Surpryz",
+      "Dofus Vulbis",
+      "Dofus des Glaces",
+      "Dofus Tacheté",
+      "Dofus Turquoise"
+    ],
+    "trophees": [],
+    "sorts": [
+      {
+        "nom": "Mot Secret",
+        "variante": null,
+        "usage": "environ 900 pour 4 PA une fois chargé"
+      }
+    ],
+    "stats_visees": "12 PA, 5 PM, environ 250 dommages critiques, 93 % de critique, 3 500 points de vie.",
+    "conseils_de_jeu": [
+      "Joue derrière un Pandawa qui tacle.",
+      "Enchaîne les coups de baguette : 1 300 à 1 600 sur poutch.",
+      "Reste hors de portée pour garder le bonus du Vulbis.",
+      "Prynyang peut remplacer Surpryz pour 25 dommages critiques.",
+      "Trop fragile : investis 200 points par élément et mets le reste en vitalité."
+    ],
+    "lien_stuff": [
+      "https://d-bk.net/fr/d/1Yr8Y"
+    ],
+    "emplacements_nommes": 10,
+    "complet": true,
+    "manque": [
+      "Le sixième Dofus ou trophée",
+      "Portée et résistances"
+    ],
+    "incertain": [
+      "Les pièces de Gein et la cape sont déduites des panoplies et des emplacements libres.",
+      "Le sort qui donne des PA au premier tour n’est pas nommé.",
+      "Lien non visité.",
+      "Noms des sorts non vérifiés : dofusdude ne les donne pas ; variantes non précisées."
+    ],
+    "verif": "corrige"
+  },
+  {
+    "id": "eniripsa-phiroshima-057-3",
+    "classe": "Eniripsa",
+    "mode": "Eau, dommages critiques, Bottes Ulisme",
+    "createur": "Phiroshima",
+    "invite": null,
+    "video": "eviL06GWcg4",
+    "url": "https://www.youtube.com/watch?v=eviL06GWcg4",
+    "date": "2026-08-25",
+    "version": "version non dite, avant 3.8",
+    "niveau": "200",
+    "format": "PvM",
+    "resume": "Un mode eau qui frappe de très loin grâce aux bottes de classe. Cryothérapie passe à 2 PA et Mot Interdit gagne une portée modifiable.",
+    "objets": [
+      {
+        "emplacement": "coiffe",
+        "nom": "Visage de Mureine",
+        "verifie": true,
+        "precision": "sans forgemagie particulière"
+      },
+      {
+        "emplacement": "cape",
+        "nom": "Dorsale de Willorque",
+        "verifie": true,
+        "precision": "sans forgemagie particulière"
+      },
+      {
+        "emplacement": "amulette",
+        "nom": "Amulette Voldelor",
+        "verifie": true,
+        "precision": "critique poussé en forgemagie ; déduite de « double Voldelor »"
+      },
+      {
+        "emplacement": "anneau 1",
+        "nom": "Anneau de Culbutœuf",
+        "verifie": true
+      },
+      {
+        "emplacement": "anneau 2",
+        "nom": "Anneau Rtograf",
+        "verifie": true
+      },
+      {
+        "emplacement": "ceinture",
+        "nom": "Ceinture Voldelor",
+        "verifie": true,
+        "precision": "critique poussé en forgemagie ; déduite de « double Voldelor »"
+      },
+      {
+        "emplacement": "bottes",
+        "nom": "Bottes Ulisme",
+        "verifie": true,
+        "precision": "bottes de classe"
+      },
+      {
+        "emplacement": "arme",
+        "nom": "Arc de Culbutœuf",
+        "verifie": true
+      },
+      {
+        "emplacement": "bouclier",
+        "nom": "Disque de Culbutœuf",
+        "verifie": true
+      },
+      {
+        "emplacement": "familier",
+        "nom": "Kokulte",
+        "verifie": true,
+        "precision": "ou Sakochère avec Surpryz"
+      }
+    ],
+    "panoplies": [
+      "Panoplie de Culbutœuf (3 objets)",
+      "Panoplie de Voldelor (2 objets)",
+      "Panoplie du Gouffre (2 objets)"
+    ],
+    "dofus": [
+      "Dofus Vulbis",
+      "Prycipithon Mate"
+    ],
+    "trophees": [],
+    "sorts": [
+      {
+        "nom": "Cryothérapie",
+        "variante": null,
+        "usage": "environ 600 pour 2 PA avec les bottes"
+      },
+      {
+        "nom": "Mot Interdit",
+        "variante": null,
+        "usage": "1 600 à 1 900 avec l’éclatement de Cryothérapie"
+      },
+      {
+        "nom": "Scalpel",
+        "variante": null,
+        "usage": "environ 1 000"
+      },
+      {
+        "nom": "Mot Stimulant",
+        "variante": null,
+        "usage": "donne des PA"
+      }
+    ],
+    "stats_visees": "12 PA, 5 PM, 5 PO avec Kokulte et Prycipithon ; 12 PA, 6 PM, 5 PO avec Sakochère et Surpryz, 1 200 de statistiques, plus de 4 000 points de vie, environ 650 d’initiative. Résistances hors neutre : 22, 35, 43 et 20 %.",
+    "conseils_de_jeu": [
+      "Cryothérapie, Mot Interdit, puis Arc de Culbutœuf.",
+      "Combat de trois tours au plus : Surpryz et Sakochère.",
+      "Prycipithon Mate donne 14 PA au premier tour.",
+      "Fais jouer l’Eniripsa en dernier : son initiative est basse.",
+      "Sans Ouginak dans l’équipe, l’état Proie de Mot Exsangue peut manquer."
+    ],
+    "lien_stuff": [
+      "https://d-bk.net/fr/d/1Yr78"
+    ],
+    "emplacements_nommes": 10,
+    "complet": false,
+    "manque": [
+      "Quatre Dofus ou trophées"
+    ],
+    "incertain": [
+      "L’ordre des éléments pour les résistances n’est pas dit.",
+      "Prycipithon Mate est déduite : il annonce 14 PA au premier tour pour 12 PA de base, et seule la Mate donne 2 PA.",
+      "Lien non visité.",
+      "Noms des sorts non vérifiés : dofusdude ne les donne pas ; variantes non précisées."
+    ],
+    "verif": "corrige"
+  }
+]

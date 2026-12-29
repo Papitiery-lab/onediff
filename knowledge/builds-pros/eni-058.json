@@ -1,0 +1,221 @@
+[
+  {
+    "id": "eniripsa-melcgame-058-1",
+    "classe": "Eniripsa",
+    "mode": "Eau, dégâts et soins",
+    "createur": "Melcgame",
+    "invite": null,
+    "video": "tVS3c2-1X6Q",
+    "url": "https://www.youtube.com/watch?v=tVS3c2-1X6Q",
+    "date": "2026-05-08",
+    "version": "version non dite, avant 3.8",
+    "niveau": "200",
+    "format": "PvM",
+    "resume": "Un Eniripsa eau à 161 soins qui frappe en zone et soigne son équipe. Melcgame le présente pour le PvM et le PvP, avec des pièces achetées au moins cher.",
+    "objets": [
+      {
+        "emplacement": "coiffe",
+        "nom": "Casque d'Ilyzaelle",
+        "verifie": true,
+        "precision": "1 % de dommages aux sorts en forgemagie"
+      },
+      {
+        "emplacement": "cape",
+        "nom": "Cape Solution",
+        "verifie": true,
+        "precision": "exo 3 % de résistance air"
+      },
+      {
+        "emplacement": "amulette",
+        "nom": "Talisman Igans",
+        "verifie": true
+      },
+      {
+        "emplacement": "anneau 1",
+        "nom": "Anneau Volkorne",
+        "verifie": true,
+        "precision": "exo PA"
+      },
+      {
+        "emplacement": "anneau 2",
+        "nom": "Alliance Gloursonne",
+        "verifie": true,
+        "precision": "exo PM"
+      },
+      {
+        "emplacement": "ceinture",
+        "nom": "Ceintrigue",
+        "verifie": true
+      },
+      {
+        "emplacement": "bottes",
+        "nom": "Bottes Owesli",
+        "verifie": true,
+        "precision": "100 de vitalité en plus en forgemagie"
+      },
+      {
+        "emplacement": "arme",
+        "nom": "Baguette Héroclite",
+        "verifie": true
+      },
+      {
+        "emplacement": "bouclier",
+        "nom": "Bouclier d'Ilyzaelle",
+        "verifie": true,
+        "precision": "6 dommages en plus en forgemagie"
+      },
+      {
+        "emplacement": "familier",
+        "nom": "Kanigloups",
+        "verifie": true,
+        "precision": "niveau 82 : 100 de chance et 16 dommages eau"
+      }
+    ],
+    "panoplies": [
+      "Panoplie d'Ilyzaelle (2 objets)",
+      "Panoplie Ensevelie (2 objets)",
+      "Panoplie Pnose (3 objets)"
+    ],
+    "dofus": [
+      "Dofus Émeraude",
+      "Dofus Ivoire",
+      "Dofus Ocre",
+      "Dofus des Glaces",
+      "Dofus Pourpre"
+    ],
+    "trophees": [
+      "Taquin majeur"
+    ],
+    "sorts": [
+      {
+        "nom": "Lamentation",
+        "variante": null,
+        "usage": "600 à 700 dégâts en zone, environ 300 soins par cible"
+      },
+      {
+        "nom": "Mot Défendu",
+        "variante": null,
+        "usage": "600 à 700 dégâts, prépare aussi le tour suivant"
+      },
+      {
+        "nom": "Mot Exsangue",
+        "variante": null,
+        "usage": "700 à 800 dégâts et 700 à 800 soins"
+      },
+      {
+        "nom": "Cryothérapie",
+        "variante": null,
+        "usage": "400 à 500 dégâts, bouclier puis soin au tour suivant"
+      }
+    ],
+    "stats_visees": "12 PA, 5 PM, 4 PO, 4 500 points de vie, 1 313 de chance, 161 soins. Résistances : 30 % au minimum, 40 % terre, 38 % neutre, 37 % air.",
+    "conseils_de_jeu": [
+      "Pose deux fioles, prépare avec Cryothérapie ou Mot Défendu, puis frappe au tour suivant.",
+      "Lance Lamentation quand plusieurs monstres sont groupés : tu soignes plus.",
+      "Tu peux remplacer le Taquin majeur par un Dofus Abyssal."
+    ],
+    "lien_stuff": [],
+    "emplacements_nommes": 10,
+    "complet": true,
+    "manque": [
+      "Total de dommages eau et de critique non dit",
+      "Résistances feu et eau exactes non dites"
+    ],
+    "incertain": [
+      "Noms déformés à l’oral (« D’Ilizael », « Éroclite », « Igan », « s’intrigue », « Ouesly », « Canigoups ») : retrouvés sur dofusdude, avec des bonus de panoplie qui collent (un seul écart : 42 soins dits pour la Panoplie Pnose, 40 sur dofusdude).",
+      "Noms des sorts non vérifiés : dofusdude ne les donne pas ; variantes non précisées."
+    ],
+    "verif": "corrige"
+  },
+  {
+    "id": "eniripsa-boomberine-058-2",
+    "classe": "Eniripsa",
+    "mode": "Eau, solotage de Missiz Frizz",
+    "createur": "Boomberine",
+    "invite": null,
+    "video": "FmZthfEsI4E",
+    "url": "https://www.youtube.com/watch?v=FmZthfEsI4E",
+    "date": "2026-05-12",
+    "version": "serveur bêta, version non dite, avant 3.8",
+    "niveau": "200",
+    "format": "PvM",
+    "resume": "Le stuff eau avec lequel Boomberine bat Missiz Frizz seul, sur serveur bêta, sans objet légendaire. Il n’est cité qu’en partie.",
+    "objets": [
+      {
+        "emplacement": "anneau 1",
+        "nom": "Alliance Gloursonne",
+        "verifie": true,
+        "precision": "exo PA"
+      },
+      {
+        "emplacement": "anneau 2",
+        "nom": "Anneau Volkorne",
+        "verifie": true,
+        "precision": "exo PM"
+      },
+      {
+        "emplacement": "familier",
+        "nom": "Kanigloups",
+        "verifie": true
+      }
+    ],
+    "panoplies": [
+      "Panoplie de Servitude (3 objets)",
+      "Panoplie de Wulan (3 objets), à vérifier"
+    ],
+    "dofus": [],
+    "trophees": [],
+    "sorts": [
+      {
+        "nom": "Cryothérapie",
+        "variante": null,
+        "usage": "posée presque à chaque tour"
+      },
+      {
+        "nom": "Lapino",
+        "variante": null,
+        "usage": "fait perdre du temps au boss"
+      },
+      {
+        "nom": "Mot Vivifiant",
+        "variante": null,
+        "usage": "lancé deux fois pendant qu’il se replace, effet non expliqué"
+      },
+      {
+        "nom": "Juron",
+        "variante": null,
+        "usage": "termine la dernière cible"
+      }
+    ],
+    "stats_visees": "Environ 4 000 d’initiative, 184 dommages eau. Résistances citées : 26, 42, 38 et 26 % neutre, avec un trou en feu. Résistance critique : moins 25.",
+    "conseils_de_jeu": [
+      "Missiz joue avant toi malgré l’initiative : prévois-le.",
+      "Tue l’escorte d’abord, puis use le boss en reculant.",
+      "Surveille l’érosion, c’est le vrai problème du donjon."
+    ],
+    "lien_stuff": [
+      "https://www.dofusbook.net/fr/equipement/private/22316597-eni-eau-solotage-/objets"
+    ],
+    "emplacements_nommes": 3,
+    "complet": false,
+    "manque": [
+      "coiffe",
+      "cape",
+      "amulette",
+      "ceinture",
+      "bottes",
+      "arme",
+      "bouclier",
+      "les Dofus et trophées, montrés mais non nommés",
+      "Total de PA et de PM non dit"
+    ],
+    "incertain": [
+      "« Triple Woolan » : le nom et le bonus cité (1 PA et 40 de chance) collent à la Panoplie de Wulan, mais plus de vingt panoplies donnent aussi ce bonus à trois pièces.",
+      "Sur dofusdude, Servitude et Wulan à trois pièces demandent toutes deux la coiffe et l’amulette : l’une des deux est mal comprise, ou différente sur la bêta. Les pièces ne sont donc pas listées.",
+      "Les éléments des trois premières résistances ne sont pas dits.",
+      "Lien donné dans la description, non visité.",
+      "Noms des sorts non vérifiés : dofusdude ne les donne pas."
+    ],
+    "verif": "corrige"
+  }
+]
