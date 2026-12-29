@@ -604,7 +604,36 @@ export function* solve(input: SolverInput): Generator<Progress, SolvedBuild[], v
       if (!uniq.has(sig)) uniq.set(sig, b);
     }
   }
-  return [...uniq.values()].sort((a, b) => b.score - a.score).slice(0, 10);
+  const best10 = [...uniq.values()].sort((a, b) => b.score - a.score).slice(0, 10);
+  // The best ones look alike. Two of the ten are other ideas: the best builds met that change at least a quarter of the items, and meet as many goals.
+  const missing = (b: SolvedBuild) => b.unmet.length + b.blocked.length;
+  const met = [...archive.values()].sort((a, b) => b.score - a.score).slice(0, 400);
+  for (let i = 0; i < 2 && best10.length > 2 && gap(threeOf(best10)) < APART; i++) {
+    const chosen = threeOf(best10).filter((b, k, all) => k === 0 || all.slice(0, k).every((o) => apart(o, b) >= APART));
+    const other = met.find((x) => { const slots = Object.fromEntries(SLOT_IDS.map((s, k) => [s, x.g[k]])); return chosen.every((c) => apart(c, { slots }) >= APART); });
+    const b = other && solved(other.g);
+    if (!b || missing(b) > missing(best10[0])) break;
+    best10.splice(best10.length - 1, 1);
+    best10.push(b);
+    best10.sort((x, y) => y.score - x.score);
+  }
+  return best10;
+}
+
+/** From this many items on, two builds are not the same idea any more. */
+const APART = 4;
+type Worn = { slots: Partial<Record<SlotId, number | null>> };
+/** How many items of the first one the other does not wear, whatever their place. */
+const apart = (a: Worn, b: Worn) => { const have = new Set(Object.values(b.slots)); return Object.values(a.slots).filter((i) => i != null && !have.has(i)).length; };
+const gap = (l: Worn[]) => Math.min(99, ...l.flatMap((a, i) => l.slice(i + 1).map((b) => apart(a, b))));
+/** The proposals to show first: the best one, then the best of those that differ from it, three at most. */
+export function threeOf(list: SolvedBuild[]): SolvedBuild[] {
+  const out = list.slice(0, 1);
+  while (out.length < Math.min(3, list.length)) {
+    const left = list.filter((b) => !out.includes(b)).map((b) => ({ b, far: Math.min(APART, ...out.map((o) => apart(o, b))) }));
+    out.push(left.reduce((a, x) => (x.far > a.far ? x : a)).b);
+  }
+  return out;
 }
 
 /** Runs the whole search at once (tests, scripts). */

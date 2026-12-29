@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } fro
 import dynamic from "next/dynamic";
 import { createPortal } from "react-dom";
 import { useLocale, useTranslations } from "next-intl";
-import { ArrowLeftRight, Check, ChevronDown, ChevronLeft, ChevronRight, Hammer, Mars, Pencil, RefreshCw, Save, Search, Shirt, Sparkles, SquareUser, Swords, Venus } from "lucide-react";
+import { ArrowLeftRight, Check, ChevronDown, ChevronLeft, Hammer, Mars, Pencil, RefreshCw, Save, Search, Shirt, Sparkles, SquareUser, Swords, Venus } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { CopyButton } from "@/components/common/copy-button";
 import { toast } from "@/components/common/toaster";
@@ -23,6 +23,7 @@ import { CharacterStage, SheetPassives, SheetStats, SheetTotals } from "./charac
 import { EL_NAME, ForgeFine, ForgeGoals, ForgeStyle, Stepper } from "./forge-goals";
 import { DRACO_COLOR, ForgeOptions } from "./forge-options";
 import { ForgeHistory } from "./forge-history";
+import { ForgeProposals as Proposals } from "./forge-proposals";
 import { GearList } from "./gear-list";
 import { ItemPicker } from "./item-picker";
 import { ModePicker } from "./mode-ui";
@@ -508,13 +509,7 @@ export function ForgeUi() {
           <>
         <div className="hidden lg:block">{adder}</div>
         <div ref={stage} className="scroll-mt-32 space-y-3">
-          {at >= 0 && (
-            <div className="flex h-12 items-center rounded-xl border border-info/60 bg-card">
-              <button type="button" aria-label={t("propPrev")} disabled={list.length < 2} onClick={() => show(at - 1)} className="grid h-full w-12 place-items-center rounded-lg hover:bg-muted disabled:opacity-40"><ChevronLeft className="size-5" aria-hidden /></button>
-              <p className="flex-1 text-center font-bold" aria-live="polite">{t("propAt", { n: at + 1, of: list.length })}</p>
-              <button type="button" aria-label={t("propNext")} disabled={list.length < 2} onClick={() => show(at + 1)} className="grid h-full w-12 place-items-center rounded-lg hover:bg-muted disabled:opacity-40"><ChevronRight className="size-5" aria-hidden /></button>
-            </div>
-          )}
+          {at >= 0 && list.length > 1 && <Proposals list={list} at={at} onShow={show} />}
           <CharacterStage build={build} cat={cat} open={piece} onOpen={onTile} sex={sex} symbol={cls?.img} kept={kept} runes={gems} />
         </div>
         {worn > 0 && <div className="xl:hidden"><SheetTotals stats={result.stats} gear={result.gear} /></div>}

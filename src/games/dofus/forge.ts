@@ -134,6 +134,11 @@ export const toggleKeep = (d: Draft, s: SlotId): Draft => ({ ...d, kept: d.kept.
 
 export const wear = (b: Build, r: SolvedBuild): Build => ({ ...b, slots: r.slots, exo: r.exo, rune: r.rune, draco: r.draco, hand: r.hand, forged: r.slots.weapon === b.slots.weapon ? b.forged : undefined });
 const same = (a: Build["slots"], b: Build["slots"]) => SLOT_IDS.every((s) => (a[s] ?? null) === (b[s] ?? null));
+/** What this build gives more of than that one: the two gains worth the most. */
+export function strongPoints(r: Pick<SolvedBuild, "stats">, than: Pick<SolvedBuild, "stats">[]): { stat: string; more: number }[] {
+  const mean = (k: string) => than.reduce((n, x) => n + (x.stats[k] ?? 0), 0) / Math.max(1, than.length);
+  return STAT_CHOICES.filter((k) => k !== "init" && k !== "surv").map((stat) => ({ stat, more: Math.round((r.stats[stat] ?? 0) - mean(stat)) })).filter((x) => x.more > 0).sort((a, b) => b.more * scale(b.stat) - a.more * scale(a.stat)).slice(0, 2);
+}
 /** The proposals that still hold every kept piece, and which of them is worn (-1: none, the player changed something). */
 export function browse(results: SolvedBuild[], d: Pick<Draft, "build" | "kept">): { list: SolvedBuild[]; at: number } {
   const list = results.filter((r) => d.kept.every((s) => r.slots[s] === d.build.slots[s]));
