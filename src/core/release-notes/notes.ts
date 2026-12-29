@@ -20,6 +20,20 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 export const NOTES: ReleaseNote[] = [
   {
     date: "2026-12-29",
+    title: b("Dofus : toutes les invocations et tous les pièges dessinés", "Dofus: every summon and trap drawn"),
+    summary: b("Au Poutch, chaque invocation et chaque piège a son dessin à lui, pour toutes les classes.", "On the dummy, every summon and every trap now has its own drawing, for all classes."),
+    groups: [
+      {
+        title: b("Dofus", "Dofus"),
+        items: [
+          b("84 invocations dessinées : bêtes de l'Osamodas, poupées de chiffon et arbres du Sadida, bombes du Roublard, balises du Crâ, machines du Steamer, objets animés de l'Enutrof, fées et feux de l'Eniripsa, tonneaux du Pandawa, et les autres.", "84 summons drawn: Osamodas beasts, Sadida rag dolls and trees, Roublard bombs, Cra beacons, Steamer machines, Enutrof living objects, Eniripsa fairies and fires, Pandawa barrels, and the rest."),
+          b("16 pièges dessinés, chacun avec son signe : le Sram, le Roublard, le Xélor et le Crâ reconnaissent leurs pièges d'un coup d'œil.", "16 traps drawn, each with its own sign: Sram, Roublard, Xelor and Cra traps can be told apart at a glance."),
+        ],
+      },
+    ],
+  },
+  {
+    date: "2026-12-29",
     title: b("Dofus : le Forgelance au complet", "Dofus: the full Forgelance"),
     summary: b("Les 44 sorts du Forgelance se jouent au Poutch et au Kolizéum, et tu vois toujours où est ta Lance.", "All 44 Forgelance spells can be played on the dummy and in the Kolossium, and you always see where your Lance is."),
     groups: [

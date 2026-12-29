@@ -35,6 +35,7 @@ import { DamageNotes, EffectDetail, glyphColor, NOTE_COLOR, TrapDetail, trapColo
 import { EffectList, EL_COLOR, EL_STAT, StatIcon, StatText } from "./stat-icon";
 import { ArenaPicker } from "./arena-picker";
 import { FullPage, FullScreenButton, GLASS, ICON_BUTTON, Panel, useHeight } from "./full-screen";
+import { trapArtOf } from "./creature-art";
 import { FILL, PoutchBoard, type Fx, type Tint } from "./poutch-board";
 import type { AnyBuild, Fighter, Setup } from "../poutch/setup";
 import { FightLobby, newSetup } from "./fight-lobby";
@@ -781,12 +782,12 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
   return (
     <FullPage label={t("poutchTitle")}>
       <PoutchBoard field={field} insets={{ top: topH, bottom: dockH }} me={me} dummy={dummy} walls={walls} tint={tint} onCell={tap} aim={pointed} carried={trail.carried} who={who} onAlly={() => tool === "play" && !spell}
-            allies={allies.map((a) => ({ n: a.n, at: a.at, img: imgOf(a), label: nameOfAlly(a), object: isObject(a), lance: a.creature.id === LANCE }))}
+            allies={allies.map((a) => ({ n: a.n, at: a.at, img: imgOf(a), label: nameOfAlly(a), object: isObject(a), lance: a.creature.id === LANCE, art: a.creature.id, leaf: a.creature.rank >= 2 || a.born < turn }))}
             states={new Map([0, DUMMY, ...allies.map((a) => a.n)].map((n) => { const u = unitOf(duel, n); return [n, u ? STATE_KINDS.filter((k) => u.is[k]).map((k) => ICON[k] ?? k) : []]; }))}
             land={expected ? { others: [...expected.end.allies.filter((b) => !allies.some((a) => a.n === b.n && same(a.at, b.at))).map((b) => b.at), ...(expected.born?.put ?? [])], me: same(expected.end.me, me) ? null : expected.end.me, dummy: same(expected.end.dummy, dummy) || expected.end.carried ? null : expected.end.dummy } : null}
             onDummy={tool === "play" && !!spell && !selfOnly(spell) && refusal(spell, dummy) === null}
             onAim={(c) => setAimed((old) => (c && old && same(c, old) ? old : c))}
-            traps={[...grounds.map((g) => ({ n: g.n, at: g.at, cells: field.cells.filter((c) => onGround(g, c)), color: glyphColor(g, myAtk), label: nameOf(g.spell), glyph: "me" as const })), ...later.map((l, i) => ({ n: 9000 + i, at: l.at, cells: field.cells.filter((c) => dist(c, l.at) <= 2), color: ALLY_COLOR, label: nameOf(l.spell), glyph: "me" as const })), ...[...traps, ...(spell?.trap && aim ? [{ n: 0, at: aim, spell: spell.id, kind: spell.trap }] : [])].map((l) => ({ n: l.n, at: l.at, cells: field.cells.filter((c) => covers(l, c)), color: trapColor(l.kind, myAtk), label: nameOf(l.spell) }))]}
+            traps={[...grounds.map((g) => ({ n: g.n, at: g.at, cells: field.cells.filter((c) => onGround(g, c)), color: glyphColor(g, myAtk), label: nameOf(g.spell), glyph: "me" as const })), ...later.map((l, i) => ({ n: 9000 + i, at: l.at, cells: field.cells.filter((c) => dist(c, l.at) <= 2), color: ALLY_COLOR, label: nameOf(l.spell), glyph: "me" as const })), ...[...traps, ...(spell?.trap && aim ? [{ n: 0, at: aim, spell: spell.id, kind: spell.trap }] : [])].map((l) => ({ n: l.n, at: l.at, cells: field.cells.filter((c) => covers(l, c)), color: trapColor(l.kind, myAtk), label: nameOf(l.spell), art: trapArtOf(l.spell) }))]}
             forecasts={damage ? [{ at: dummy, text: damage }] : []}
             cls={cls} sex={(build as Build | null)?.sex ?? "m"} icons={icons} fx={fx} labels={{ board: t("poutchGrid"), me: t("sheetFigure"), whole: t("poutchWholeMap"), close: t("poutchZoom") }} />
       {queue.length > 0 && <After key={queue.length} ms={750} onDone={playNext} />}
