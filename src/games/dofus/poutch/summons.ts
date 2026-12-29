@@ -3,7 +3,6 @@ import type { Birth, Summoning } from "../spell-damage";
 import type { Active } from "./bonus";
 import type { Attacker, PerElement } from "./damage";
 import { inZone, key, TRAINING, type Cell } from "./grid";
-import { LANTERN } from "./feca";
 import { LANCE } from "./lance";
 import type { Body } from "./moves";
 import { NO_AID, type Aid } from "./sheet";
@@ -32,7 +31,7 @@ export function creatureOf(id: number, rank: number): Creature | null {
   const g = c?.g[rank];
   // Planted by Poinçon, the Lance has twice the life for a turn, and holds back whoever is beside it. Else it holds nobody.
   if (id === LANCE && g) return { id, rank, name: c.n, slot: 0, bomb: false, max: 1, spells: [], double: false, rooted: true, ...(rank === 1 ? { loose: true as const } : {}), ...g, ...(rank === 2 ? { hp: g.hp * 2, b: { lock: 100 } } : {}) };
-  return g ? { id, rank, name: c.n, slot: c.slot ?? 0, bomb: !!c.bomb, max: c.max ?? null, spells: c.s, double: false, ...(c.nt || id === LANTERN ? { loose: true as const } : {}), ...(c.np ? { rooted: true as const } : {}), ...(c.ns ? { still: true as const } : {}), ...g } : null;
+  return g ? { id, rank, name: c.n, slot: c.slot ?? 0, bomb: !!c.bomb, max: c.max ?? null, spells: c.s, double: false, ...(c.nt ? { loose: true as const } : {}), ...(c.np ? { rooted: true as const } : {}), ...(c.ns ? { still: true as const } : {}), ...g } : null;
 }
 
 /** A creature's life, AP, MP and characteristics: its own, plus its share of the summoner's. A double has the summoner's, but does not attack. */

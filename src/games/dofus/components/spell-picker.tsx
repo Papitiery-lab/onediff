@@ -21,7 +21,7 @@ const CAP = { e: "str", f: "int", w: "cha", a: "agi" } as const;
 /** The elements a spell hits in. */
 const hitsIn = (s: SimSpell) => [...new Set(s.hits.flatMap((h) => (h.el in CAP ? [CAP[h.el as keyof typeof CAP]] : [])))];
 
-export function SpellPicker({ build, name, cat, narrow = false, onChange }: { /** In a panel: one column, the title being that of the panel. */ narrow?: boolean; build: Build; name: string; cat: Catalog; onChange: (spells: Build["spells"]) => void }) {
+export function SpellPicker({ build, name, cat, onChange }: { build: Build; name: string; cat: Catalog; onChange: (spells: Build["spells"]) => void }) {
   const t = useTranslations("Dofus");
   const lang = useLocale() as "fr" | "en";
   const en = lang === "en" ? 1 : 0;
@@ -41,9 +41,9 @@ export function SpellPicker({ build, name, cat, narrow = false, onChange }: { /*
   return (
     <section aria-label={t("spellsTitle")} className="space-y-3">
       <div className="flex flex-wrap items-end justify-between gap-3">
-        <div className={narrow ? "hidden" : "min-w-0 flex-1 basis-72"}>
-          {!narrow && <h2 className="text-xl leading-tight font-bold">{t("spellsTitle")}<span className="font-medium text-muted-foreground">{lang === "en" ? ": " : " : "}{name}</span></h2>}
-          {!narrow && <p className="mt-1 text-sm text-muted-foreground">{t("spellsHelp")}</p>}
+        <div className="min-w-0 flex-1 basis-72">
+          <h2 className="text-xl leading-tight font-bold">{t("spellsTitle")}<span className="font-medium text-muted-foreground">{lang === "en" ? ": " : " : "}{name}</span></h2>
+          <p className="mt-1 text-sm text-muted-foreground">{t("spellsHelp")}</p>
         </div>
         <div className="flex flex-wrap gap-2 max-sm:w-full max-sm:flex-col">
           <button type="button" aria-pressed={!build.spells} onClick={() => onChange(undefined)} className={cn(action, build.spells ? "border-border hover:border-info/60" : "border-info bg-info/15")}>{build.spells ? <Sparkles className="size-4" aria-hidden /> : <Check className="size-4" aria-hidden />}{elements ? t("spellsAuto", { el: elements }) : t("spellsAutoNone")}</button>
@@ -58,9 +58,9 @@ export function SpellPicker({ build, name, cat, narrow = false, onChange }: { /*
       </div>
       {shown.some((c) => c.some((s) => !usable(s))) && <p className="flex items-center gap-1.5 text-sm text-muted-foreground"><Construction className="size-4 shrink-0 text-mustard-text" aria-hidden />{t("spellsNotYet")}</p>}
       {!shown.length && <p className="rounded-xl border border-dashed border-border p-4 text-sm text-muted-foreground">{t(filter === "changed" ? "spellsNoneChanged" : "spellsNoneMine")}</p>}
-      <ul className={cn("grid gap-2.5", !narrow && "md:grid-cols-2")}>
+      <ul className="grid gap-2.5 md:grid-cols-2">
         {shown.map((c) => (
-          <li key={c[0].id} role="radiogroup" aria-label={c[0].lineage ? t("spellsLineage") : c.map((s) => s.name[en]).join(t("spellsOr"))} className={cn("grid grid-cols-2 gap-1 rounded-xl border border-border bg-card p-1.5", !narrow && c.length > 2 && "md:col-span-full md:grid-cols-3")}>
+          <li key={c[0].id} role="radiogroup" aria-label={c[0].lineage ? t("spellsLineage") : c.map((s) => s.name[en]).join(t("spellsOr"))} className={cn("grid grid-cols-2 gap-1 rounded-xl border border-border bg-card p-1.5", c.length > 2 && "md:col-span-full md:grid-cols-3")}>
             {c[0].lineage && <p className="col-span-full px-1 text-sm text-muted-foreground">{t("spellsLineage")}</p>}
             {c.map((s) => {
               const on = taken.has(s.id);

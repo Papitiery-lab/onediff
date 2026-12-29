@@ -41,7 +41,7 @@ export default async function DofusHome() {
           </Link>
         </div>
       </GameHero>
-      <HomeLive classes={classes}>
+      <HomeLive classes={classes} />
       <SectionTitle>{t("explore")}</SectionTitle>
       <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 max-sm:[&>li:last-child:nth-child(odd)]:col-span-2">
         {TILES.map(([href, title, Icon]) => (
@@ -53,7 +53,6 @@ export default async function DofusHome() {
           </li>
         ))}
       </ul>
-      </HomeLive>
       <p className="max-w-3xl rounded-xl border border-border bg-card p-4 text-sm text-muted-foreground">{t("unofficial")}</p>
       <DofusSources />
     </div>

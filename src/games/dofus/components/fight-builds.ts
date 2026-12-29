@@ -53,9 +53,10 @@ export function firstBuild(slug: string, cat: Catalog): string {
   return (OFFICIAL.find((b) => b.cls === slug) ?? (needs ? open.find((b) => sheetOf(b, cat).summons >= 3) : undefined) ?? open[0])?.id ?? "";
 }
 
-/** A build in La Forge, a copy of it when it is not one the player saved. */
-export function forgeHref(build: AnyBuild, cls: string, saved: readonly AnyBuild[], lang: "fr" | "en"): string {
-  if (build.cls === cls && saved.some((b) => b.id === build.id)) return `/dofus/la-forge?b=${encodeURIComponent(build.id)}`;
+/** Where the spells of a fighter are chosen: its build in La Forge, a copy of it when it is not one the player saved. */
+export function spellsHref(build: AnyBuild | null, cls: string, saved: readonly AnyBuild[], lang: "fr" | "en"): string {
+  if (!build) return `/dofus/la-forge?classe=${cls}&voir=sorts`;
+  if (build.cls === cls && saved.some((b) => b.id === build.id)) return `/dofus/la-forge?b=${encodeURIComponent(build.id)}&voir=sorts`;
   const copy = { ...newBuild(build.id), ...build, source: undefined, cls, name: buildName(build, lang), spells: build.cls === cls ? build.spells : undefined };
-  return `/dofus/la-forge?partage=${encodeBuild(copy)}`;
+  return `/dofus/la-forge?partage=${encodeBuild(copy)}&voir=sorts`;
 }

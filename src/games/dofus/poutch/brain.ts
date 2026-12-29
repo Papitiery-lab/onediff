@@ -169,11 +169,6 @@ function judge(seat: Seat, start: Duel) {
       if (u.seat !== seat) v += Math.min(u.shield, 1500) * 0.3;
     }
     for (const a of d.active) if (a.stat === "taken" && a.turns !== 1 && across.some((u) => u.id === a.who)) v += (plain * a.value * 0.4) / 100;
-    // A Sentence and a Massacre are worth the enemies who stand around.
-    for (const a of d.active) if (a.stat === "sentence" || a.stat === "massacre") {
-      const x = unitOf(d, a.who);
-      if (x) v += plain * (a.stat === "sentence" ? 0.12 : 0.1) * foesOf(d, side).filter((u) => u.id !== x.id && dist(u.at, x.at) <= 2).length;
-    }
     for (const them of across) {
       v += (Math.max(0, them.full.ap - them.ap) * 0.3 + Math.max(0, them.full.mp - them.mp) * 0.12) * theirAp(them);
       // Where it stands a glyph is sure to work; a trap has to be walked into.

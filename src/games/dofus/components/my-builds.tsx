@@ -2,9 +2,8 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { Check, Ellipsis, Trash2 } from "lucide-react";
+import { Check, Trash2 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
-import { cn } from "@/lib/utils";
 import { toast } from "@/components/common/toaster";
 import { CopyButton } from "@/components/common/copy-button";
 import { className as classLabel } from "../catalog-lite";
@@ -25,8 +24,6 @@ export function MyBuilds() {
   const cat = useCatalog();
   const [list, update, ready] = useBuilds();
   const [link, setLink] = useState("");
-  /** The build whose other actions are open, on a phone. */
-  const [more, setMore] = useState<string | null>(null);
   /** The player's own builds in the gallery. */
   const [online, setOnline] = useState<{ id: string; name: string; cls: string }[]>([]);
   useEffect(() => {
@@ -128,26 +125,22 @@ export function MyBuilds() {
                   <ModeBadges mode={b.mode} stats={c.stats} />
                   <BuildStats stats={c.stats} names={(k) => t(`stat.${k}` as "stat.ap")} />
                   <div className="flex flex-wrap items-center gap-2">
-                    <Link href={`/dofus/la-forge?b=${b.id}`} className="btn-press inline-flex h-9 max-sm:h-11 items-center bg-brand px-3 text-sm font-bold text-on-brand">
+                    <Link href={`/dofus/la-forge?b=${b.id}`} className="btn-press inline-flex h-9 items-center bg-brand px-3 text-sm font-bold text-on-brand">
                       {t("open")}
                     </Link>
-                    <Link href={`/dofus/poutch?b=${b.id}`} className="inline-flex h-9 max-sm:h-11 items-center rounded-lg border border-border px-3 text-sm hover:bg-muted">{t("poutchTest")}</Link>
-                    <button type="button" onClick={() => setMore(more === b.id ? null : b.id)} aria-expanded={more === b.id} aria-label={t("moreActions")} title={t("moreActions")} className="ml-auto grid size-11 place-items-center rounded-lg border border-border hover:bg-muted aria-expanded:border-info sm:hidden"><Ellipsis className="size-5" aria-hidden /></button>
-                    {/* On a phone, what is not needed every day waits behind the three dots. */}
-                    <div className={cn("contents", more !== b.id && "max-sm:hidden")}>
-                    <Link href={`/dofus/comparer?a=${b.id}`} className="inline-flex h-9 max-sm:h-11 items-center rounded-lg border border-border px-3 text-sm hover:bg-muted">{t("cmpDo")}</Link>
-                    <Link href={`/dofus/atelier?b=${b.id}`} className="inline-flex h-9 max-sm:h-11 items-center rounded-lg border border-border px-3 text-sm hover:bg-muted">{t("craftDo")}</Link>
-                    <CopyButton text={`${typeof window === "undefined" ? "" : origin()}/dofus/la-forge?partage=${encodeBuild(b)}`} label={t("share")} done={t("shareDone")} className="h-9 px-3 text-sm max-sm:h-11" />
-                    <button type="button" onClick={() => copy(b)} className="h-9 max-sm:h-11 rounded-lg border border-border px-3 text-sm hover:bg-muted">
+                    <Link href={`/dofus/poutch?b=${b.id}`} className="inline-flex h-9 items-center rounded-lg border border-border px-3 text-sm hover:bg-muted">{t("poutchTest")}</Link>
+                    <Link href={`/dofus/comparer?a=${b.id}`} className="inline-flex h-9 items-center rounded-lg border border-border px-3 text-sm hover:bg-muted">{t("cmpDo")}</Link>
+                    <Link href={`/dofus/atelier?b=${b.id}`} className="inline-flex h-9 items-center rounded-lg border border-border px-3 text-sm hover:bg-muted">{t("craftDo")}</Link>
+                    <CopyButton text={`${typeof window === "undefined" ? "" : origin()}/dofus/la-forge?partage=${encodeBuild(b)}`} label={t("share")} done={t("shareDone")} className="h-9 px-3 text-sm" />
+                    <button type="button" onClick={() => copy(b)} className="h-9 rounded-lg border border-border px-3 text-sm hover:bg-muted">
                       {t("duplicate")}
                     </button>
-                    <button type="button" onClick={() => void (pub ? withdraw(pub.id) : publish(b))} title={t(pub ? "galleryWithdraw" : "publishTitle")} className="h-9 max-sm:h-11 rounded-lg border border-border px-3 text-sm hover:bg-muted">
+                    <button type="button" onClick={() => void (pub ? withdraw(pub.id) : publish(b))} title={t(pub ? "galleryWithdraw" : "publishTitle")} className="h-9 rounded-lg border border-border px-3 text-sm hover:bg-muted">
                       {t(pub ? "galleryWithdraw" : "publish")}
                     </button>
-                    <button type="button" aria-label={t("delete")} onClick={() => drop(b, list.findIndex((x) => x.id === b.id))} className="ml-auto grid size-9 max-sm:size-11 place-items-center rounded-lg text-muted-foreground hover:bg-danger/10 hover:text-danger">
+                    <button type="button" aria-label={t("delete")} onClick={() => drop(b, list.findIndex((x) => x.id === b.id))} className="ml-auto grid size-9 place-items-center rounded-lg text-muted-foreground hover:bg-danger/10 hover:text-danger">
                       <Trash2 className="size-4" aria-hidden />
                     </button>
-                    </div>
                   </div>
                 </li>
               );

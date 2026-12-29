@@ -6,7 +6,6 @@ import { FilterLinks } from "@/components/common/filter-links";
 import { CATALOG } from "@/games/dofus/catalog";
 import { DofusSources } from "@/games/dofus/components/sources";
 import { EncTabs, ItemRow } from "@/games/dofus/components/enc";
-import { PhoneList } from "@/games/dofus/components/phone-list";
 import { fold, type Slot } from "@/games/dofus/model";
 import { dofusSeo } from "@/games/dofus/seo";
 
@@ -80,7 +79,11 @@ async function Content({ searchParams }: { searchParams: Sp }) {
       </div>
       <p className="text-sm text-muted-foreground">{t("encCount", { n: list.length })}</p>
       {shown.length ? (
-        <PhoneList key={href({ p: String(page) })} className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3" items={shown.map((i) => ({ id: i.i, node: <ItemRow item={i} /> }))} />
+        <ul className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
+          {shown.map((i) => (
+            <ItemRow key={i.i} item={i} />
+          ))}
+        </ul>
       ) : (
         <p className="rounded-xl border border-dashed border-border p-6 text-sm text-muted-foreground">{t("noItem")}</p>
       )}

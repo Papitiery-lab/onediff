@@ -8,11 +8,10 @@ const EVENT = "1diff:toast";
 
 /** `action`: a button beside the text, such as "Annuler" after a deletion. The message then stays longer. */
 export type ToastAction = { label: string; run: () => void };
-type Detail = { text: string; action?: ToastAction; group?: string };
+type Detail = { text: string; action?: ToastAction };
 
-/** `group`: a message replaces the one before it of the same group, so that only the last change offers its way back. */
-export function toast(text: string, action?: ToastAction, group?: string) {
-  window.dispatchEvent(new CustomEvent<Detail>(EVENT, { detail: { text, action, group } }));
+export function toast(text: string, action?: ToastAction) {
+  window.dispatchEvent(new CustomEvent<Detail>(EVENT, { detail: { text, action } }));
 }
 
 export function Toaster() {
@@ -22,12 +21,11 @@ export function Toaster() {
     const timers = new Set<ReturnType<typeof setTimeout>>();
     const on = (e: Event) => {
       const id = ++n;
-      const detail = (e as CustomEvent<Detail>).detail;
-      setItems((l) => [...l.filter((i) => !detail.group || i.group !== detail.group).slice(-2), { id, ...detail }]);
+      setItems((l) => [...l.slice(-2), { id, ...(e as CustomEvent<Detail>).detail }]);
       const t = setTimeout(() => {
         setItems((l) => l.filter((i) => i.id !== id));
         timers.delete(t);
-      }, detail.action ? 8000 : 2800);
+      }, (e as CustomEvent<Detail>).detail.action ? 8000 : 2800);
       timers.add(t);
     };
     window.addEventListener(EVENT, on);
