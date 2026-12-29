@@ -19,6 +19,26 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 
 export const NOTES: ReleaseNote[] = [
   {
+    date: "2026-12-30",
+    title: b("Dofus : le Poutch et le Kolizéum rouvrent", "Dofus: the Poutch and the Kolizeum are back"),
+    summary: b("Tout est à jour de la version 3.8, avec les vraies images du jeu et quatre nouvelles arènes.", "Everything is up to date with version 3.8, with the real pictures of the game and four new arenas."),
+    groups: [
+      {
+        title: b("Dofus", "Dofus"),
+        items: [
+          b("Le Poutch, l'entraînement au Kolizéum, les sorts et l'atelier sont de retour, à jour de la version 3.8 du jeu.", "The Poutch, Kolizeum practice, spells and the workshop are back, up to date with version 3.8 of the game."),
+          b("Les sorts, les invocations, le Poutch et les têtes de classes ont leurs vraies images. Elles sont la propriété d'Ankama Games.", "Spells, summons, the Poutch and class heads show their real pictures. They are the property of Ankama Games."),
+          b("Quatre arènes du jeu à jouer : Koalaks et Kolizéum en duel, Craqueleurs et Dopeuls en équipes.", "Four arenas of the game to play: Koalaks and Kolizeum in duels, Cracklers and Dopples in teams."),
+          b("L'atelier compte juste pour 18 recettes dont une quantité a changé.", "The workshop now counts right for 18 recipes with an updated quantity."),
+          b("La Forge te montre trois propositions vraiment différentes, avec le point fort de chacune ; les autres sont sous « Voir plus ».", "The Forge shows three truly different proposals, each with its strong point; the others are under “See more”."),
+          b("Ton équipement est prêt ? La Forge cherche sa meilleure forgemagie sans changer un seul objet, et tu peux recopier les vraies valeurs de tes objets ligne par ligne.", "Your gear is ready? The Forge finds its best magecraft without changing a single item, and you can copy the real values of your items line by line."),
+          b("Retrouve tes dernières recherches dans La Forge, et compare les dégâts de deux builds sort par sort.", "Find your latest searches again in The Forge, and compare the damage of two builds spell by spell."),
+          b("Au Poutch et au Kolizéum, une grande partie des effets des Dofus, des prysmaradites et des objets légendaires se joue pendant le combat. Touche ton équipement pour voir lesquels.", "At the dummy and in the Kolizeum, many effects of Dofus, prysmaradites and legendary items now play during the fight. Touch your gear to see which ones."),
+        ],
+      },
+    ],
+  },
+  {
     date: "2026-12-29",
     title: b("Dofus : tes sorts et tes objets sans quitter le Poutch", "Dofus: your spells and items without leaving the dummy"),
     summary: b("Change un sort ou un objet par-dessus le combat et vois tout de suite la différence.", "Change a spell or an item over the fight and see the difference at once."),

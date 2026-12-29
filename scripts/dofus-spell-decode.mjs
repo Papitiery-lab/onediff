@@ -1,15 +1,15 @@
-// Turns DofusDB's raw effect lines into base damage we can stand behind. Pure functions, tested in src/games/dofus/spell-decode.test.ts.
+// Turns the raw effect lines of the game into base damage we can stand behind. Pure functions, tested in src/games/dofus/spell-decode.test.ts.
 // Rule: a number is kept only when it always lands, at once, on an enemy in the targeted cell. Everything else is flagged, never summed.
 // A line on the players of the other side counts too: what the same spell deals to summons is read apart (`mates`).
 
-/** Effect id -> [element, kind]; labels checked on DofusDB /effects. b = best element, z = worst element. */
+/** Effect id -> [element, kind]; labels checked on the effects of the game. b = best element, z = worst element. */
 export const DMG = {
   96: ["w", "d"], 97: ["e", "d"], 98: ["a", "d"], 99: ["f", "d"], 100: ["n", "d"], 2822: ["b", "d"], 2832: ["z", "d"],
   91: ["w", "s"], 92: ["e", "s"], 93: ["a", "s"], 94: ["f", "s"], 95: ["n", "s"], 2828: ["b", "s"],
 };
 /** Damage that depends on life, eroded life, MP left, damage taken: never a fixed number. */
 export const SCALING = new Set([85, 86, 87, 88, 89, 90, 275, 276, 277, 278, 279, 671, 672, 1048, 1092, 1118, 1223]);
-/** Damage worth its whole value with all the MP left, and less as they are used ("% PM restants" on DofusDB /effects). */
+/** Damage worth its whole value with all the MP left, and less as they are used ("% PM restants" in the effects of the game). */
 export const BY_MP = { 1012: "n", 1013: "a", 1014: "w", 1015: "f", 1016: "e" };
 /** Effects that cast another spell (diceNum = its id): sub-spells, traps, glyphs, auras, runes. */
 export const LAUNCH = new Set([792, 1160, 2160, 2794, 2795, 2960, 1017, 1019, 3792, 3793, 400, 401, 402, 403, 1091, 1165, 2022]);
@@ -393,7 +393,7 @@ const SHIFT = {
 const AURA_SHIFT = { ...SHIFT, 117: ["range", 1], 1171: ["finalDmg", 1] };
 /** A characteristic stolen. */
 const STEAL = { 266: "cha", 268: "agi", 269: "int", 271: "str", 320: "range" };
-/** States that matter on the board, by their id: what the game itself says they prevent (DofusDB /spell-states). Two of them only forbid the weapon. */
+/** States that matter on the board, by their id: what the game itself says they prevent (spell_states). Two of them only forbid the weapon. */
 const STATE = 950;
 export const STATES = { 96: "free", 7: "grounded", 6: "rooted", 97: "fixed", 157: "steady", 218: "peaceful", 76: "unhealable", 42: "disarmed", 151: "disarmed" };
 /** Nobody across sees them any more; seen again; effects made shorter; heals received, in %; more life, in %. */

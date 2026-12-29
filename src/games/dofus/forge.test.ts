@@ -3,10 +3,10 @@ import itemsJson from "./data/items.json";
 import classesJson from "./data/classes.json";
 import passivesJson from "./data/passives.json";
 import setsJson from "./data/sets.json";
-import { browse, changeClass, DEFAULT_OPTIONS, freshDraft, goal, inFight, mostOf, place, planOf, preset, PRESETS, raise, readDraft, remove, tally, toggleKeep, weighed, wear, withClass, withElement, type Draft } from "./forge";
+import { browse, changeClass, strongPoints, DEFAULT_OPTIONS, freshDraft, goal, inFight, mostOf, place, planOf, preset, PRESETS, raise, readDraft, remove, tally, toggleKeep, weighed, wear, withClass, withElement, type Draft } from "./forge";
 import { computeBuild, newBuild, STAT_KEYS, type ClassInfo, type Item, type ItemSet } from "./model";
 import { PASSIVE_RULES, passivesFor } from "./passives";
-import { distributePoints, solveAll, type SolvedBuild } from "./solver";
+import { distributePoints, solveAll, threeOf, type SolvedBuild } from "./solver";
 
 const items = itemsJson as unknown as Item[];
 const byId = new Map(items.map((i) => [i.i, i]));
@@ -170,5 +170,15 @@ describe("what the screen says", () => {
   it("the first class chosen keeps the draft as it is", () => {
     const d = place(freshDraft("a"), of("hat"))!;
     expect(changeClass({ ...d, build: { ...d.build, name: "Duel" } }, "iop", "new").build).toMatchObject({ id: "a", name: "Duel", cls: "iop" });
+  });
+});
+
+describe("what is shown of a search", () => {
+  it("starts with three builds that differ, and says what each does best", () => {
+    const like = (n: number[], stats = {}): SolvedBuild => ({ ...solved(Object.fromEntries(n.map((x, i) => [["hat", "cape", "belt", "boots", "amulet"][i], x]))), stats });
+    const l = [like([1, 2, 3, 4, 5]), like([1, 2, 3, 4, 6]), like([1, 2, 3, 7, 6]), like([11, 12, 13, 14, 5]), like([21, 22, 23, 24, 25])];
+    expect(threeOf(l)).toEqual([l[0], l[3], l[4]]);
+    expect(threeOf(l.slice(0, 2))).toEqual(l.slice(0, 2));
+    expect(strongPoints(like([1], { vit: 3000, ap: 12, crit: 40 }), [like([2], { vit: 2500, ap: 11, crit: 50 })]).map((x) => [x.stat, x.more])).toEqual([["ap", 1], ["vit", 500]]);
   });
 });
