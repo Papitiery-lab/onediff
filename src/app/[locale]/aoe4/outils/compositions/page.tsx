@@ -110,6 +110,8 @@ function BestList({ t, model, mode, ours, theirs, map, rank, lang }: { t: T; mod
           <li key={team.civs.join("+")}>
             <Link
               href={withParams(PATH, {}, teamParams(mode, team.civs, theirs, map, rank))}
+              prefetch={false}
+              rel="nofollow"
               className={cn("group flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3 transition-colors hover:bg-info/8", i === 0 && "bg-brand/6")}
             >
               <span className="w-6 font-mono text-sm text-muted-foreground tabular-nums">{i + 1}</span>
