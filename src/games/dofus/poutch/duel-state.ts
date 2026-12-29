@@ -1,5 +1,5 @@
 import { STATE_KINDS, type BuffStat, type Glyph, type LanceRule, type State } from "../spell-damage";
-import { bonusOf, boosted, per, total, type Active } from "./bonus";
+import { bonusOf, boosted, per, tally, total, type Active } from "./bonus";
 import type { Attacker, Element, PerElement, Target } from "./damage";
 import { ARMOUR, ELEMENT, FECA, RES_OF, STARRY, UNCOVERED } from "./feca";
 import { inZone, key, same, type Cell, type Field } from "./grid";
@@ -7,7 +7,7 @@ import { BANNER_LESS, ETENDARD, GUARD, GUARD_LESS, LANCE } from "./lance";
 import type { Hold, Laid, Moved, Places, Sprung, Who } from "./moves";
 import { aidOf, type Aid, type Sheet } from "./sheet";
 import { creatureSpellsOf, type SimSpell } from "./spells";
-import { worthOf, type Ally, type Summoner } from "./summons";
+import { worthOf, type Ally, type Summoner, type Worth } from "./summons";
 
 /**
  * A fight between two sides of one to three players, each with its summons. Pure: every function gives a new fight and leaves the old one alone, so that the
@@ -57,7 +57,17 @@ export type Event = { who: number; spell: SimSpell; from: Cell; aim: Cell; el: E
 export const heroId = (s: Seat) => (s ? -s : 0);
 export const otherSide = (s: Side): Side => (s ? 0 : 1);
 const summonerOf = (s: Sheet, bonus: Active[]): Summoner => ({ atk: boosted(s.atk, bonus), life: s.life, mp: s.mp + total(bonus, "mp"), crit: s.crit + total(bonus, "crit"), range: s.range + total(bonus, "range"), aid: s.aid });
-export const worth = (t: Team, a: Ally) => worthOf(a.creature, summonerOf(t.hero.sheet, a.bonus));
+/** Set once and for all when it is summoned: kept with the bonuses it came with. */
+const worths = new WeakMap<Active[], WeakMap<Sheet, Map<Ally["creature"], Worth>>>();
+export function worth(t: Team, a: Ally): Worth {
+  let sheets = worths.get(a.bonus);
+  if (!sheets) worths.set(a.bonus, (sheets = new WeakMap()));
+  let known = sheets.get(t.hero.sheet);
+  if (!known) sheets.set(t.hero.sheet, (known = new Map()));
+  let w = known.get(a.creature);
+  if (!w) known.set(a.creature, (w = worthOf(a.creature, summonerOf(t.hero.sheet, a.bonus))));
+  return w;
+}
 
 const NONE: PerElement = { neutral: 0, earth: 0, fire: 0, water: 0, air: 0 };
 const gains = (l: Active[], stat: BuffStat) => l.filter((b) => b.stat === stat && b.wait === 0 && b.value > 0).reduce((n, b) => n + b.value, 0);
@@ -107,7 +117,7 @@ export function unitsOf(d: Duel): Unit[] {
     const of = (id: number, own: Pick<Sheet, "atk" | "ap" | "mp" | "range" | "crit" | "aid">, x: Alive, mate: Mate | null): Unit => {
       const worn = [...bonusOf(d.active, id), ...auraOf(d, { id, side, hero: !mate, at: x.at }), ...guardOf(d, { id, side, hero: !mate, at: x.at })];
       const bonus = [...worn, ...(d.grounds.length ? armoursOf(d, { id, side, at: x.at }, !mate && t.hero.cls === FECA, worn) : [])];
-      const sum = (k: BuffStat) => total(bonus, k);
+      const sum = tally(bonus);
       const r = t.hero.sheet.res;
       const atk = boosted(own.atk, bonus);
       const aid = aidOf(own.aid, atk.chars.air);
