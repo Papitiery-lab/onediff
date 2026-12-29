@@ -292,7 +292,7 @@ export function castIn(all: Duel, who: number, spell: SimSpell, aim: Cell, roll:
   return {
     duel: next,
     event: {
-      who, spell: s, from: u.at, aim, el: hits.find((h) => h.el)?.el ?? null, ap: cost, crit, melee: hits.some((h) => h.melee), hurt, healed: Math.floor(healed), born: fresh, gave: [...gave, ...lasting], dead: gone, notes, sprung: end?.sprung ?? [], laid: !!s.trap || s.glyphs.length > 0,
+      who, spell: s, from: u.at, aim, el: hits.find((h) => h.el)?.el ?? null, ap: cost, crit, melee: hits.some((h) => h.melee), hurt, healed: Math.floor(healed), born: fresh, gave: [...gave, ...lasting], dead: gone, notes, sprung: end?.sprung ?? [], laid: !!s.trap || next.grounds.some((g) => g.spell === s.id && !all.grounds.some((o) => o.n === g.n)),
       moved: !!end && (!same(end.me, u.at) || unitsOf(all).some((x) => { const y = unitOf(next, x.id); return !!y && !same(x.at, y.at); })),
     },
   };
