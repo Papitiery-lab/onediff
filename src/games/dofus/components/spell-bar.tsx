@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { useLocale, useTranslations } from "next-intl";
+import { isSilent, rankOf, stateName } from "../poutch/script";
 import { Ban, BookOpen, ChevronsUp, Construction, Hourglass, LayoutGrid, Lock, Move, PawPrint, Shield, Sparkles, Swords, Target as TargetIcon, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { familiesOf, forSelf, isUsable, type Family, type SimSpell } from "../poutch/spells";
@@ -144,17 +145,17 @@ export function WhoButton({ img, name, ap, mp, on, life, onPick }: { img?: strin
 const PERCENT = new Set<BuffStat>(["crit", "finalDmg", "finalHeal", "meleeDmg", "rangedDmg", "spellDmg", "taken", "res", "resEarth", "resFire", "resWater", "resAir", "meleeRes", "rangedRes", "erosion", "healTaken", "embrace"]);
 const BURDENS = new Set<BuffStat>(["noa", "condemned", "storm", "massacre", "sentence", "grounded", "peaceful", "unhealable", "disarmed", "torment", "bond", "pillory", "vulture"]);
 /** Bonuses that have no line in the character sheet borrow the closest icon. */
-export const BONUS_ICON: Partial<Record<BuffStat, string>> = { base: "dmg", reach: "range", taken: "dmg", regen: "heal", free: "flee", res: "surv", armor: "surv", embrace: "erosion", parade: "meleeRes", noa: "pushDmg", condemned: "shield", storm: "resFire", friction: "range", massacre: "dmg", sentence: "resFire", stride: "mp", star: "surv", ataraxia: "surv", barricade: "mp", bastion: "power", barrier: "rangedRes", torment: "heal", infusion: "heal", maim: "vit", bond: "mp", thorns: "meleeRes", pillory: "fixed", shelter: "surv", penance: "free", libation: "heal", berserk: "power", ritual: "critRes", finalHeal: "heal", vulture: "heal", cortege: "ap", bestial: "summons", communion: "surv", leash: "mp", relay: "flee", guarded: "surv", rebirth: "resFire" };
+export const BONUS_ICON: Partial<Record<BuffStat, string>> = { base: "dmg", reach: "range", taken: "dmg", regen: "heal", free: "flee", res: "surv", armor: "surv", embrace: "erosion", parade: "meleeRes", noa: "pushDmg", condemned: "shield", storm: "resFire", friction: "range", massacre: "dmg", sentence: "resFire", stride: "mp", star: "surv", ataraxia: "surv", barricade: "mp", bastion: "power", barrier: "rangedRes", torment: "heal", infusion: "heal", maim: "vit", bond: "mp", thorns: "meleeRes", pillory: "fixed", shelter: "surv", penance: "free", libation: "heal", berserk: "power", ritual: "critRes", finalHeal: "heal", vulture: "heal", cortege: "ap", bestial: "summons", communion: "surv", leash: "mp", relay: "flee", guarded: "surv", rebirth: "resFire", mark: "initiative", loose: "lock", mute: "ap", weaponDmg: "dmg" };
 /** Does it hold back the one who has it? */
 export const isBad = (b: { stat: BuffStat; value: number }) => (BURDENS.has(b.stat) || (b.stat === "taken" || b.stat === "poison" || b.stat === "erosion" ? b.value > 0 : b.value < 0));
-/** One spell can lengthen the range of thirty: said once. */
-export const tidy = <T extends { stat: BuffStat; spell?: number }>(l: T[]) => l.filter((b, i) => b.stat !== "reach" || l.findIndex((o) => o.stat === "reach" && o.spell === b.spell) === i);
+/** What the game keeps to itself is not shown, and a state is said once, by its name. One spell can lengthen the range of thirty: said once. */
+export const tidy = <T extends { stat: BuffStat; spell?: number; mark?: number }>(l: T[]) => l.filter((b) => !(b.stat === "hook" || b.stat === "tune" || b.stat === "unmark" || (b.mark !== undefined && (b.stat !== "mark" || isSilent(b.mark))))).filter((b, i, l) => b.stat !== "reach" || l.findIndex((o) => o.stat === "reach" && o.spell === b.spell) === i);
 /** How a bonus is written: what it gives, and for how long. */
 export function useBonusText() {
   const t = useTranslations("Dofus");
   const lang = useLocale();
   return {
-    buffText: (b: { stat: BuffStat; value: number }) => (isState(b.stat) || (isMark(b.stat) && b.stat !== "embrace") ? t(`poutchBuff_${b.stat}`) : `${b.value < 0 || b.stat === "poison" ? "−" : "+"}${Math.abs(b.value).toLocaleString(lang)}${PERCENT.has(b.stat) ? " %" : ""} ${t(`poutchBuff_${b.stat}`)}`),
+    buffText: (b: { stat: BuffStat; value: number; mark?: number }) => (b.stat === "mark" && b.mark !== undefined ? (stateName(b.mark)?.[lang === "en" ? 1 : 0] ?? "") : isState(b.stat) || (isMark(b.stat) && b.stat !== "embrace") ? t(`poutchBuff_${b.stat}`) : `${b.value < 0 || b.stat === "poison" ? "−" : "+"}${Math.abs(b.value).toLocaleString(lang)}${PERCENT.has(b.stat) ? " %" : ""} ${t(`poutchBuff_${b.stat}`)}`),
     whenText: ({ turns, wait }: { turns: number; wait: number }) => (wait > 0 ? t("poutchIn", { n: wait }) : turns < 0 || turns > 60 ? t("poutchWholeFight") : turns === 0 ? t("poutchThisTurn") : t("poutchTurns", { n: turns })),
   };
 }
@@ -163,6 +164,8 @@ export function useBonusText() {
 export function SpellRules({ spell, cost, max, self }: { spell: SimSpell; cost: number; max: number; self: boolean }) {
   const t = useTranslations("Dofus");
   const only = forSelf(spell);
+  const en = useLocale() === "en" ? 1 : 0;
+  const needs = spell.script ? rankOf(spell.id)?.needs?.map((all) => all.filter((x) => !isSilent(x.state))).filter((all) => all.length) : null;
   return (
     <p className="text-xs text-muted-foreground">
       {[
@@ -173,6 +176,7 @@ export function SpellRules({ spell, cost, max, self }: { spell: SimSpell; cost: 
         spell.perTurn && t("poutchPerTurn", { n: spell.perTurn }),
         spell.perTarget && t("poutchPerTarget", { n: spell.perTarget }),
         spell.cooldown > 0 && t("poutchCooldown", { n: spell.cooldown }),
+        !!needs?.length && t("poutchNeeds", { list: needs.map((all) => all.map((x) => (x.on ? `${stateName(x.state)?.[en]}` : t("poutchNot", { name: stateName(x.state)?.[en] ?? "" }))).join(t("poutchAnd"))).join(t("poutchOr")) }),
       ].filter(Boolean).join(", ")}
     </p>
   );

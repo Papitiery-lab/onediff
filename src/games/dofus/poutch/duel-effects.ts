@@ -5,6 +5,7 @@ import { stack } from "./chain";
 import { bestElement, elementOf, hit, trapHits } from "./damage";
 import { alter, crowd, heroId, onGround, reaches, sideOf, TAKES, unitOf, unitsOf, type Duel, type Held, type LaidBy, type Note, type Odds, type Seat, type Side, type Unit } from "./duel-state";
 import { dist, inZone, key, type Cell } from "./grid";
+import { sprungIn } from "./duel-script";
 import { armorOf } from "./lance";
 import { covers, type Sprung } from "./moves";
 import type { SimSpell } from "./spells";
@@ -18,7 +19,7 @@ import type { SimSpell } from "./spells";
 export type Roll = (() => number) | null;
 /** The fight, and what happened on the way. */
 export type Told = { duel: Duel; notes: Note[] };
-const draw = (min: number, max: number, roll: Roll) => (roll ? Math.min(max, min + Math.floor(roll() * (max - min + 1))) : (min + max) / 2);
+export const draw = (min: number, max: number, roll: Roll) => (roll ? Math.min(max, min + Math.floor(roll() * (max - min + 1))) : (min + max) / 2);
 
 /** Some of the damage never heals: the most life someone can have goes down by this share of what it loses, more with some spells, never above half. From memory of the game, TO CHECK. */
 const EROSION = 10;
@@ -51,7 +52,7 @@ export function healIn(d: Duel, id: number, n: number): { duel: Duel; n: number 
 const lossChance = (by: Unit, x: Unit, stat: "ap" | "mp", left: number) =>
   Math.min(0.9, Math.max(0.1, (Math.max(1, by.aid[stat === "ap" ? "apLoss" : "mpLoss"]) / Math.max(1, x.aid[stat === "ap" ? "apDodge" : "mpDodge"]) / 2) * (left / Math.max(1, x.full[stat]))));
 /** What `drained` can take, told before the dice roll. */
-const oddsOf = (by: Unit, x: Unit, stat: "ap" | "mp", n: number, roll: Roll): Odds | undefined => (roll || x[stat] <= 0 ? undefined : { max: Math.min(n, Math.ceil(x[stat])), chance: lossChance(by, x, stat, x[stat]) });
+export const oddsOf = (by: Unit, x: Unit, stat: "ap" | "mp", n: number, roll: Roll): Odds | undefined => (roll || x[stat] <= 0 ? undefined : { max: Math.min(n, Math.ceil(x[stat])), chance: lossChance(by, x, stat, x[stat]) });
 /** The notes, with those that leave the same thing to luck for the same fighter made into one. */
 export function joined(notes: Note[]): Note[] {
   const out: Note[] = [];
@@ -204,6 +205,7 @@ export function blast(d: Duel, mover: Unit, facing: Seat, sprung: Sprung[], roll
   for (const s of sprung) {
     const laid = d.traps.find((t) => t.n === s.trap.n);
     if (!laid) continue;
+    if (laid.script) { const r = sprungIn(next, [laid.n], mover.id, roll); next = r.duel; notes.push(...r.notes); continue; }
     next = { ...next, traps: next.traps.filter((t) => t.n !== laid.n) };
     const owner = unitOf(next, heroId(laid.seat));
     if (!owner) continue;
@@ -289,7 +291,7 @@ export function roadsOf(d: Duel, id: number): Map<string, Step> {
   const u = unitOf(d, id);
   if (!u) return out;
   const busy = crowd(d, id);
-  const holders = u.is.free || u.is.rooted ? [] : unitsOf(d).filter((x) => x.side !== u.side && !x.is.rooted && (!x.mate?.creature.loose || d.active.some((a) => a.who === x.id && a.stat === "lock" && a.value > 0 && a.wait === 0)));
+  const holders = u.is.free || u.is.rooted ? [] : unitsOf(d).filter((x) => x.side !== u.side && !x.is.rooted && !d.active.some((a) => a.who === x.id && a.stat === "loose" && a.wait === 0) && (!x.mate?.creature.loose || d.active.some((a) => a.who === x.id && a.stat === "lock" && a.value > 0 && a.wait === 0)));
   const traps = laidFor(d, u.side);
   type Spot = Step & { done?: true };
   const start: Spot = { c: u.at, n: 0, ap: 0, cells: 0, from: null };

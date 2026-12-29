@@ -1,9 +1,10 @@
 import type { BuffStat } from "../spell-damage";
 import type { Attacker, Element, PerElement } from "./damage";
 import { climbs } from "./iop";
+import type { Hook, Tune } from "./script";
 
 /** A bonus in play. `who`: who has it, 0 for the player, else the number of a summon. `wait`: turns before it starts. `of`: the only spell it is for. `n`: its rank among the spell's bonuses. */
-export type Active = { who: number; stat: BuffStat; value: number; turns: number; wait: number; spell: number; of?: number; n: number; once?: boolean; /** The cell it is about. */ at?: { x: number; y: number }; /** A poison or a heal of the end of the turn, not of its start. */ end?: true; /** Damage that comes once, when the wait is over. */ late?: true; /** Nothing makes it shorter. */ firm?: true };
+export type Active = { who: number; stat: BuffStat; value: number; turns: number; wait: number; spell: number; of?: number; n: number; once?: boolean; /** The cell it is about. */ at?: { x: number; y: number }; /** A poison or a heal of the end of the turn, not of its start. */ end?: true; /** Damage that comes once, when the wait is over. */ late?: true; /** Nothing makes it shorter. */ firm?: true; /** The state of the game it is, or belongs to. */ mark?: number; /** The spell chosen by its caster, when another one it set off gave this. */ root?: number; hook?: Hook; tune?: Tune };
 
 const CHAR_STAT: Partial<Record<BuffStat, Element[]>> = { str: ["neutral", "earth"], int: ["fire"], cha: ["water"], agi: ["air"] };
 export const per = (f: (e: Element) => number): PerElement => ({ neutral: f("neutral"), earth: f("earth"), fire: f("fire"), water: f("water"), air: f("air") });
@@ -25,6 +26,6 @@ export const nextTurn = (bonus: Active[]) => bonus.map((a, i) => (a.turns === 1 
 export function boosted(a: Attacker, bonus: Active[]): Attacker {
   if (!bonus.length) return a;
   const sum = tally(bonus);
-  return { ...a, power: a.power + sum("power"), weaponPower: (a.weaponPower ?? 0) + sum("weaponPower"), damage: a.damage + sum("dmg"), critDamage: a.critDamage + sum("critDmg"), spellPct: a.spellPct + sum("spellDmg"), meleePct: a.meleePct + sum("meleeDmg"), rangedPct: a.rangedPct + sum("rangedDmg"),
+  return { ...a, power: a.power + sum("power"), weaponPower: (a.weaponPower ?? 0) + sum("weaponPower"), damage: a.damage + sum("dmg"), critDamage: a.critDamage + sum("critDmg"), spellPct: a.spellPct + sum("spellDmg"), weaponPct: a.weaponPct + sum("weaponDmg"), meleePct: a.meleePct + sum("meleeDmg"), rangedPct: a.rangedPct + sum("rangedDmg"),
     finalPct: (a.finalPct ?? 0) + sum("finalDmg"), pushDamage: (a.pushDamage ?? 0) + sum("pushDmg"), chars: per((e) => a.chars[e] + (Object.keys(CHAR_STAT) as BuffStat[]).reduce((n, k) => n + (CHAR_STAT[k]?.includes(e) ? sum(k) : 0), 0)) };
 }

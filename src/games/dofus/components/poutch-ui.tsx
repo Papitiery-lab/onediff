@@ -238,7 +238,7 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
   // The creatures of an Osamodas follow, share and give themselves up: only the rules of the fight know it.
   const osa = cls === OSAMODAS;
   const busy = blood || osa || active.some((a) => a.who === DUMMY) || grounds.length > 0 || later.length > 0;
-  const deep = (s: SimSpell) => !s.trap && !trail.carried && usable(s) && (busy || !!s.lance || SINGULAR.has(s.id) || s.extras.length > 0 || s.glyphs.length > 0 || !isUsable(s));
+  const deep = (s: SimSpell) => !!s.script || (!s.trap && !trail.carried && usable(s) && (busy || !!s.lance || SINGULAR.has(s.id) || s.extras.length > 0 || s.glyphs.length > 0 || !isUsable(s)));
   const can = (s: SimSpell) => isUsable(s) || deep(s);
   const selfOnly = (s: SimSpell) => (deep(s) ? homeOnly(heldIn(duel, unit, s)) : forSelf(s));
   const maxOf = (s: SimSpell) => (deep(s) ? maxRange(duel, unit, s) : Math.max(s.range.min, s.range.max + (s.rangeBoost ? po : 0) + total(bonus, "reach", s.id)));
@@ -525,7 +525,7 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
     // Leaves the time to draw "working on it" first.
     setTimeout(() => {
       // The Lance and the life of a Sacrieur make the order of the spells matter: the rules of the fight look for it.
-      if ((blood || (osa && allies.length > 0) || spells.some((x) => x.lance)) && !trail.carried) return setBest({ key: fightKey, turn: bestIn(training, canWalk, 1500) });
+      if ((blood || (osa && allies.length > 0) || spells.some((x) => x.lance || x.script)) && !trail.carried) return setBest({ key: fightKey, turn: bestIn(training, canWalk, 1500) });
       const own = [...spells, ...(weapon ? [weapon] : [])];
       const state = { places, active, spent: spent.ap, turn, casts: casts.filter((c) => c.by === 0), share: stateOf(null).share };
       const s = solver(own, { atk: sheet.atk, ap: sheet.ap, range: sheet.range, crit: sheet.crit }, { ...tgt, taken: 0 }, sheet.atk.level ?? 200);
@@ -1102,7 +1102,7 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
               {active.length > 0 && (
             <ul className="flex flex-wrap gap-1.5" aria-label={t("poutchActive")}>
               {tidy(active).map((a, i) => (
-                <li key={i} className="inline-flex items-center gap-1 rounded-full border border-success/50 bg-success/10 px-2.5 py-0.5 text-xs"><StatIcon k={ICON[a.stat] ?? a.stat} className="size-3.5" /><span><b>{buffText(a)}</b>, {a.who === DUMMY ? `${t("poutchOnDummy")}, ` : a.who && a.stat !== "taken" && allies.some((x) => x.n === a.who) ? `${nameOfAlly(allies.find((x) => x.n === a.who)!)}, ` : ""}{nameOf(a.spell)}, {whenText(a)}</span></li>
+                <li key={i} className="inline-flex items-center gap-1 rounded-full border border-success/50 bg-success/10 px-2.5 py-0.5 text-xs"><StatIcon k={ICON[a.stat] ?? a.stat} className="size-3.5" /><span><b>{buffText(a)}</b>, {a.who === DUMMY ? `${t("poutchOnDummy")}, ` : a.who && a.stat !== "taken" && allies.some((x) => x.n === a.who) ? `${nameOfAlly(allies.find((x) => x.n === a.who)!)}, ` : ""}{nameOf(a.root ?? a.spell)}, {whenText(a)}</span></li>
               ))}
             </ul>
           )}

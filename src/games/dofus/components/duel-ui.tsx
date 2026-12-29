@@ -299,7 +299,7 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved, edit }: Seat & { 
   const shownAim = allowed(pinned) ?? byDefault;
   const expected = spell && me && aim ? strikeIn(seen, me, spell, aim) : null;
   /** What it brings beside its own damage, on average: heals, shields, AP and MP, and the traps it sets off. */
-  const plan = spell && me && aim && (spell.lance || spell.extras.length || expected?.end?.sprung.length) ? joined(castIn(seen, me.id, spell, aim, null).event.notes) : [];
+  const plan = spell && me && aim && (spell.script || spell.lance || spell.extras.length || expected?.end?.sprung.length) ? joined(castIn(seen, me.id, spell, aim, null).event.notes) : [];
   const newborn = spell?.summon && me && aim ? birthsIn(seen, me, spell, aim) : null;
   const avg = (h: NonNullable<typeof expected>["hits"][number]) => Math.round((h.normal?.avg ?? 0) + h.push);
   const trapped = (id: number) => Math.round(plan.reduce((n, x) => n + (x.id === id && x.kind === "hurt" ? x.n : 0), 0));

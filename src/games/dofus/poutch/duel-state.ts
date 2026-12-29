@@ -33,7 +33,7 @@ export type Held = Active & { seat: Seat };
 /** A trap, or a glyph on the ground. `n`: in the order they were laid, both kinds together. */
 export type LaidBy = Laid & { seat: Seat };
 /** `edge`: whoever crosses its edge is pulled back and struck, once (Holmgang); `done`: those it has caught. Of the Féca: `lit`: the turn it was last set off by hand; `cover`: who takes the blows for the friends inside; `swap`: a friend who comes there swaps places with the caster; `fence`: a Barrière, around a foe or a friend; `of`: it goes away with this one. */
-export type Ground = Glyph & { n: number; seat: Seat; spell: number; at: Cell; edge?: NonNullable<LanceRule["circle"]> & { done: number[] }; lit?: number; cover?: number; swap?: true; fence?: { of: number; foe: boolean }; of?: number };
+export type Ground = Glyph & { n: number; seat: Seat; spell: number; at: Cell; edge?: NonNullable<LanceRule["circle"]> & { done: number[] }; lit?: number; cover?: number; swap?: true; fence?: { of: number; foe: boolean }; of?: number; /** The spell it casts, played line by line, and for an aura who stands in it. */ script?: [number, number]; within?: number[] };
 export type Duel = {
   field: Field; walls: ReadonlySet<string>; /** By seat. Who fell keeps its place, with no life left. */ players: Team[]; active: Held[]; traps: LaidBy[]; grounds: Ground[];
   /** The round, who plays in it, and the order of the seats. The round ends when everybody has played. */
@@ -46,12 +46,14 @@ export type Duel = {
   over: Side | null;
   /** The cells on which an Éclipse will work at the next turn of its caster, whose Lance is away until then. */
   later?: { seat: Seat; at: Cell; spell: number }[];
+  /** Where everybody stood when the turn began. */
+  began?: Record<number, Cell>;
 };
 /** Anyone on the board, as it is now, bonuses included. Heroes are 0, -1, -2 and so on by seat, summons count from 1. */
 export type Unit = { /** Level of Souffrance, 0 for whoever is no Sacrieur nor one of its Swords. */ pain: number; /** Life that no heal gives back any more. */ eroded: number; id: number; side: Side; /** Its own, or that of its summoner. */ seat: Seat; hero: boolean; at: Cell; before: Cell | null; hp: number; max: number; /** Life points its shields still take. */ shield: number; ap: number; mp: number; /** AP and MP of a full turn, before any loss. */ full: { ap: number; mp: number }; range: number; crit: number; atk: Attacker; res: Target; /** % less damage from beside, and from afar. */ guard: { melee: number; ranged: number }; aid: Aid; /** Its states. */ is: Readonly<Record<State, boolean>>; /** Where the other side believes it is. */ last: Cell; /** Heals it gets, in % more or less. */ healed: number; /** Flat resistance to critical hits. */ critRes: number; spells: SimSpell[]; casts: Done[]; mate: Mate | null };
 export type Hurt = { id: number; at: Cell; n: number; /** The share of it due to a push against an obstacle. */ push: number; /** The share its shields took. */ soak: number };
 /** Something that happened to someone, beside the damage of the spell: life, shield, AP or MP given or taken. `by`: what did it. */
-export type Note = { id: number; at: Cell; /** Life given up by its owner: no blow. */ own?: true; kind: "hurt" | "heal" | "shield" | "ap" | "mp" | "state"; n: number; /** The state it got; "seen" = it no longer hides, "shorten" = its effects end sooner, "lanceBack" and "lanceLaid" = its Lance is in its hand again, or on the ground. */ state?: State | "seen" | "shorten" | "lanceBack" | "lanceLaid"; spell: number; by: "spell" | "trap" | "glyph" | "turn"; /** Before the dice roll, for AP and MP that can be dodged: how many at most, and the chance of taking at least one. */ odds?: Odds };
+export type Note = { id: number; at: Cell; /** Life given up by its owner: no blow. */ own?: true; kind: "hurt" | "heal" | "shield" | "ap" | "mp" | "state"; n: number; /** The state it got; "seen" = it no longer hides, "shorten" = its effects end sooner, "lanceBack" and "lanceLaid" = its Lance is in its hand again, or on the ground. */ /** The state of the game it is about. */ mark?: number; state?: State | "mark" | "seen" | "shorten" | "lanceBack" | "lanceLaid"; spell: number; by: "spell" | "trap" | "glyph" | "turn"; /** Before the dice roll, for AP and MP that can be dodged: how many at most, and the chance of taking at least one. */ odds?: Odds };
 export type Odds = { max: number; chance: number };
 /** What a cast did, to show it. */
 export type Event = { who: number; spell: SimSpell; from: Cell; aim: Cell; el: Element | null; ap: number; crit: boolean; melee: boolean; hurt: Hurt[]; healed: number; born: number[]; gave: Held[]; dead: number[]; moved: boolean; notes: Note[]; /** The traps set off, and what was laid. */ sprung: Sprung[]; laid: boolean };
@@ -150,6 +152,8 @@ export function unitsOf(d: Duel): Unit[] {
   seenUnits.set(d, list);
   return list;
 }
+/** Nothing changed that a unit shows: what was worked out for one fight holds for the other. */
+export const sameUnits = (a: Duel, b: Duel) => { const known = seenUnits.get(a); if (known) seenUnits.set(b, known); return b; };
 export const unitOf = (d: Duel, id: number) => unitsOf(d).find((u) => u.id === id);
 export const foesOf = (d: Duel, side: Side) => unitsOf(d).filter((u) => u.side !== side);
 export const friendsOf = (d: Duel, side: Side) => unitsOf(d).filter((u) => u.side === side);

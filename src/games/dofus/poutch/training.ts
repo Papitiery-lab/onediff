@@ -121,7 +121,7 @@ export function bestIn(t: Training, walks: boolean, ms: number): Best {
   const start = duelOf(t);
   const stop = performance.now() + ms;
   const level = t.sheet.atk.level ?? 200;
-  const pool = t.spells.filter((s) => usable(s) && s.level <= level && !s.trap && !s.moves.some((m) => m.kind === "carry" || m.kind === "throw") && (s.lance || s.hits.length || s.buffs.length || s.extras.some((e) => e.kind === "lose" || e.kind === "life")));
+  const pool = t.spells.filter((s) => usable(s) && s.level <= level && (s.script || !s.trap) && !s.moves.some((m) => m.kind === "carry" || m.kind === "throw") && (s.script || s.lance || s.hits.length || s.buffs.length || s.extras.some((e) => e.kind === "lose" || e.kind === "life")));
   const aims = (d: Duel, s: SimSpell): Cell[] => {
     const me = d.players[0].at;
     const dummy = d.players[1].at;
