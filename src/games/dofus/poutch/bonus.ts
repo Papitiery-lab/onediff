@@ -10,21 +10,13 @@ export const per = (f: (e: Element) => number): PerElement => ({ neutral: f("neu
 
 /** Sum of the bonuses already started for a stat; `of` = for that spell only. */
 export const total = (bonus: Active[], stat: BuffStat, of?: number) => bonus.filter((b) => b.stat === stat && b.wait === 0 && b.of === of).reduce((n, b) => n + b.value, 0);
-/** The same sums for every stat at once: the computer asks for them thousands of times a turn. */
-export function tally(bonus: Active[]): (stat: BuffStat) => number {
-  if (!bonus.length) return () => 0;
-  const sums = new Map<BuffStat, number>();
-  for (const b of bonus) if (b.wait === 0 && b.of === undefined) sums.set(b.stat, (sums.get(b.stat) ?? 0) + b.value);
-  return (stat) => sums.get(stat) ?? 0;
-}
 export const bonusOf = <T extends Active>(bonus: T[], who: number) => bonus.filter((b) => b.who === who);
 /** One turn later: a bonus that climbs loses one step at a time, what waits comes closer, what runs wears off. */
 export const nextTurn = (bonus: Active[]) => bonus.map((a, i) => (a.turns === 1 && a.wait === 0 && climbs(a.spell) && bonus.some((b, j) => j > i && b.spell === a.spell && b.who === a.who && b.n === a.n) ? a : a.wait > 0 ? { ...a, wait: a.wait - 1 } : a.turns > 0 ? { ...a, turns: a.turns - 1 } : a)).filter((a) => a.turns !== 0 || a.wait > 0);
 
 /** The attacker with the bonuses cast during the fight. */
 export function boosted(a: Attacker, bonus: Active[]): Attacker {
-  if (!bonus.length) return a;
-  const sum = tally(bonus);
+  const sum = (stat: BuffStat) => total(bonus, stat);
   return { ...a, power: a.power + sum("power"), weaponPower: (a.weaponPower ?? 0) + sum("weaponPower"), damage: a.damage + sum("dmg"), critDamage: a.critDamage + sum("critDmg"), spellPct: a.spellPct + sum("spellDmg"), meleePct: a.meleePct + sum("meleeDmg"), rangedPct: a.rangedPct + sum("rangedDmg"),
     finalPct: (a.finalPct ?? 0) + sum("finalDmg"), pushDamage: (a.pushDamage ?? 0) + sum("pushDmg"), chars: per((e) => a.chars[e] + (Object.keys(CHAR_STAT) as BuffStat[]).reduce((n, k) => n + (CHAR_STAT[k]?.includes(e) ? sum(k) : 0), 0)) };
 }
