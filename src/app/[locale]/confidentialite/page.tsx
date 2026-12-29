@@ -11,7 +11,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("title"), description: t("intro") };
 }
 
-const SECTIONS = ["account", "noAccount", "where", "gameData", "cookies", "rights"] as const;
+const SECTIONS = ["account", "noAccount", "where", "gameData", "cookies", "rights", "publisher"] as const;
 
 const mail = (chunks: ReactNode) => (
   <a className="font-medium underline underline-offset-2" href={`mailto:${CONTACT_EMAIL}`}>

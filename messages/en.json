@@ -2985,6 +2985,10 @@
       "title": "Cookies",
       "body": "<p>One cookie keeps you signed in, another remembers your language. There are no ad cookies. To know how many people visit, we use Cloudflare Web Analytics: aggregated, cookie-free measurement with no individual profile.</p>"
     },
+    "publisher": {
+      "title": "Publisher",
+      "body": "<p>1DIFF is published on a non-professional basis by <strong>Papy Thierry</strong> (username). Contact: <mail>{email}</mail>. Host: OVHcloud (France).</p>"
+    },
     "rights": {
       "title": "Your rights",
       "body": "<p>You can ask to see, correct or delete your data at any time: write to <mail>{email}</mail>. We answer within a month at most, and deletion erases your account and everything tied to it.</p>"
