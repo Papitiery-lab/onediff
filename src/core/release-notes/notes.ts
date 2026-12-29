@@ -24,6 +24,12 @@ export const NOTES: ReleaseNote[] = [
     summary: b("Change un sort ou un objet par-dessus le combat et vois tout de suite la différence.", "Change a spell or an item over the fight and see the difference at once."),
     groups: [
       {
+        title: b("Tout le site", "The whole site"),
+        items: [
+          b("Le site tient mieux la charge quand vous êtes nombreux en même temps.", "The site copes better when many of you visit at the same time."),
+        ],
+      },
+      {
         title: b("Dofus", "Dofus"),
         items: [
           b("L'Osamodas se joue en entier, au Poutch et au Kolizéum : Pacte Bestial, Cortège Sauvage, Communion Animale, Martinet, Laisse et Relais Spirituel, Serres du Vautour, les deux Gobgobs et tous les sorts de tes invocations.", "The Osamodas is played in full, at the dummy and in the Kolizeum: Bestial Pact, Wild Procession, Animal Communion, Spiritual Leash, Vulture Talons, both Gobgobs and every spell of your summons."),
