@@ -20,6 +20,7 @@ export type GalleryBuild = {
   forged?: Build["forged"];
   mode?: Build["mode"];
   spells?: Build["spells"];
+  deck?: Build["deck"];
   author: string;
   official: boolean;
   at: string;
@@ -73,8 +74,9 @@ export function cleanBuild(v: unknown): Omit<GalleryBuild, "id" | "author" | "of
   const forged = cleanForged(o.forged);
   const mode = cleanMode(o.mode);
   const spells = cleanSpells(o.spells);
+  const deck = cleanSpells(o.deck);
   const roll = o.roll === "avg" || o.roll === "min" ? o.roll : "max";
-  return { name, cls: cleanText(o.cls, 40), level, roll, scrolls: o.scrolls !== false, slots, points, ...(exo ? { exo } : {}), ...(rune ? { rune } : {}), ...(draco ? { draco } : {}), ...(hand ? { hand } : {}), ...(forged ? { forged } : {}), ...(mode ? { mode } : {}), ...(spells ? { spells } : {}) };
+  return { name, cls: cleanText(o.cls, 40), level, roll, scrolls: o.scrolls !== false, slots, points, ...(exo ? { exo } : {}), ...(rune ? { rune } : {}), ...(draco ? { draco } : {}), ...(hand ? { hand } : {}), ...(forged ? { forged } : {}), ...(mode ? { mode } : {}), ...(spells ? { spells } : {}), ...(deck?.length ? { deck } : {}) };
 }
 
 /** Is the build wearable in game as far as our data knows? Returns the reason it is not, or null. */

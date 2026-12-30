@@ -27,7 +27,7 @@ import { dist, inZone, key, same, TRAINING, type Cell } from "../poutch/grid";
 import { covers } from "../poutch/moves";
 import { heroOf, redrawn, type AnyBuild, type Setup } from "../poutch/setup";
 import { isMuted, playSound, setMuted, soundOf } from "../poutch/sounds";
-import { takenBy } from "../poutch/variants";
+import { inBar, takenBy } from "../poutch/variants";
 import { duelFamiliesOf, spellsOf, waitOf, type SimSpell } from "../poutch/spells";
 import { iconsOf, OFFICIAL, useAllBuilds } from "./fight-builds";
 import { FightJournal, type Line } from "./fight-journal";
@@ -389,7 +389,9 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved, edit }: Seat & { 
   const tips = useTip();
   const told = tips.tip && [...own, ...unplayed].find((s) => s.id === tips.tip!.id);
   const weapon = own.find((s) => s.weapon) ?? null;
-  const shown = own.filter((s) => !s.weapon && (me?.hero === false || family === "all" ? !s.common || !me?.hero : family === "common" ? s.common : !s.common && duelFamiliesOf(s).includes(family))).sort((a, b) => a.level - b.level).concat(me?.hero && family === "all" ? unplayed : []);
+  const myGear = builds.get(setup.seats[0].buildId);
+  const myDeck = myGear?.cls === d.players[0].hero.cls ? myGear.deck : undefined;
+  const shown = own.filter((s) => !s.weapon && (me?.hero === false || family === "all" ? !s.common || !me?.hero : family === "common" ? s.common : !s.common && duelFamiliesOf(s).includes(family))).sort(inBar(me?.hero && me.seat === 0 ? myDeck : undefined)).concat(me?.hero && family === "all" ? unplayed : []);
   // Only the kinds of spells this fighter has.
   const has = new Set(own.flatMap(duelFamiliesOf));
   const tabs: Tab[] = ["all", ...(["hit", "bonus", "guard", "move", "trap", "summon"] as const).filter((f) => has.has(f)), ...(me?.hero ? ["common" as const] : [])];
