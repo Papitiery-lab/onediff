@@ -128,7 +128,16 @@ export const playedHow = (item: number): "all" | "part" | "no" => (!WORN[item] ?
 export const wornOf = (slots: Partial<Record<string, number | null>> | undefined) => [...new Set(Object.values(slots ?? {}).map((i) => (i == null ? i : BOUND_TO[i] ?? i)).filter((i): i is number => i != null && !!WORN[i]))];
 export const hasWorn = (items: number[] | undefined) => !!items?.some((i) => WORN[i]);
 
-const wearing = (d: Duel, seat: Seat) => d.players[seat].hero.worn?.filter((i) => WORN[i]) ?? [];
+const NOTHING: number[] = [];
+const kept = new WeakMap<number[], number[]>();
+/** The items of this player that do something in a fight: always the same for a whole fight. */
+const wearing = (d: Duel, seat: Seat): number[] => {
+  const { worn } = d.players[seat].hero;
+  if (!worn) return NOTHING;
+  let l = kept.get(worn);
+  if (!l) kept.set(worn, (l = worn.filter((i) => WORN[i])));
+  return l;
+};
 const nobody = (d: Duel) => !d.players.some((t) => hasWorn(t.hero.worn));
 /** The older stacks go first when there are too many. */
 function piled(active: Held[], a: Held, cap: number): Held[] {
@@ -144,9 +153,10 @@ function piled(active: Held[], a: Held, cap: number): Held[] {
 }
 
 /** Lets each item one wears do its part. */
-function each(all: Duel, seat: Seat, roll: Roll, notes: Note[], f: (r: Rule, k: Kit) => void): Duel {
+function each(all: Duel, seat: Seat, roll: Roll, notes: Note[], f: (r: Rule, k: Kit) => void, /** Those that have something to do now: the others are not even asked. */ has: (r: Rule) => unknown): Duel {
   let d = all;
   for (const item of wearing(all, seat)) {
+    if (!has(WORN[item])) continue;
     const u = unitOf(d, heroId(seat));
     if (!u || d.over !== null) break;
     const others = unitsOf(d).filter((x) => x.id !== u.id);
@@ -203,7 +213,7 @@ function each(all: Duel, seat: Seat, roll: Roll, notes: Note[], f: (r: Rule, k: 
 const did = (d: Duel, seat: Seat, f: (x: Deeds) => Partial<Deeds>): Duel => { const x = d.deeds?.[seat] ?? FRESH; return { ...d, deeds: { ...d.deeds, [seat]: { ...x, ...f(x) } } }; };
 /** Looks at the life of everybody who wears something about it. In the training, a player whose life is no matter is as good as whole. */
 function living(d: Duel, roll: Roll, notes: Note[]): Duel {
-  return d.players.reduce((n, t, seat) => (!t.hero.safe && wearing(n, seat).some((i) => WORN[i].life) ? each(n, seat, roll, notes, (r, k) => r.life?.(k)) : t.hero.safe && t.hero.worn?.includes(20358) && !n.active.some((a) => a.spell === -20358) ? each(n, seat, roll, notes, (r, k) => { if (r === WORN[20358]) k.give("finalDmg", 7, -1); }) : n), d);
+  return d.players.reduce((n, t, seat) => (!t.hero.safe && wearing(n, seat).some((i) => WORN[i].life) ? each(n, seat, roll, notes, (r, k) => r.life?.(k), (r) => r.life) : t.hero.safe && t.hero.worn?.includes(20358) && !n.active.some((a) => a.spell === -20358) ? each(n, seat, roll, notes, (r, k) => { if (r === WORN[20358]) k.give("finalDmg", 7, -1); }, (r) => r === WORN[20358]) : n), d);
 }
 
 /** The turn of a player begins, or ends. */
@@ -211,13 +221,13 @@ export function dawnIn(d: Duel, seat: Seat, roll: Roll): Told {
   if (nobody(d)) return { duel: d, notes: [] };
   const notes: Note[] = [];
   const safe = d.players[seat].hero.safe;
-  const next = did(each(d, seat, roll, notes, (r, k) => { if (!(safe && r.life)) r.start?.(k); }), seat, () => ({ hurt: false, blows: 0, mp: 0, now: [] }));
+  const next = did(each(d, seat, roll, notes, (r, k) => { if (!(safe && r.life)) r.start?.(k); }, (r) => r.start), seat, () => ({ hurt: false, blows: 0, mp: 0, now: [] }));
   return { duel: living(next, roll, notes), notes };
 }
 export function duskIn(d: Duel, seat: Seat, roll: Roll): Told {
   if (nobody(d)) return { duel: d, notes: [] };
   const notes: Note[] = [];
-  return { duel: living(each(d, seat, roll, notes, (r, k) => r.end?.(k)), roll, notes), notes };
+  return { duel: living(each(d, seat, roll, notes, (r, k) => r.end?.(k), (r) => r.end), roll, notes), notes };
 }
 /** A cast went off. */
 export function workedIn(d: Duel, b: Blow, roll: Roll): Told {
@@ -233,7 +243,7 @@ export function workedIn(d: Duel, b: Blow, roll: Roll): Told {
     const own = caster && caster.side !== sideOf(seat) ? b.hurt.find((h) => h.id === id) : undefined;
     if (on.length) next = did(next, seat, (x) => ({ blows: x.blows + 1 }));
     if (own) next = did(next, seat, (x) => ({ hurt: true, took: (x.took ?? 0) + 1 }));
-    next = each(next, seat, roll, notes, (r, k) => { if (on.length) r.strike?.(k, b, on); if (own) r.struck?.(k, b, own); r.cast?.(k, b); });
+    next = each(next, seat, roll, notes, (r, k) => { if (on.length) r.strike?.(k, b, on); if (own) r.struck?.(k, b, own); r.cast?.(k, b); }, (r) => (on.length && r.strike) || (own && r.struck) || r.cast);
   });
   return { duel: living(next, roll, notes), notes };
 }
@@ -242,6 +252,6 @@ export function walkedIn(d: Duel, who: number, cells: number, roll: Roll): Told 
   const u = unitOf(d, who);
   if (!u?.hero || !cells || !wearing(d, u.seat).length) return { duel: d, notes: [] };
   const notes: Note[] = [];
-  const next = did(each(d, u.seat, roll, notes, (r, k) => r.walk?.(k, cells)), u.seat, (x) => ({ mp: x.mp + cells }));
+  const next = did(each(d, u.seat, roll, notes, (r, k) => r.walk?.(k, cells), (r) => r.walk), u.seat, (x) => ({ mp: x.mp + cells }));
   return { duel: living(next, roll, notes), notes };
 }

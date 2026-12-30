@@ -6,7 +6,7 @@ import { elementOf, pushHit, spellHit, type Element, type Range3 } from "./damag
 import { answered, bounced, caught, crosses, gripIn, heldIn, homeHits, lanceIn, lanceNote, recalled } from "./duel-lance";
 import { isState } from "../spell-damage";
 import { AFTER, apply, blast, drain, filled, healIn, hurtIn, suffer, laidFor, roadsOf, tick, type Roll, type Told } from "./duel-effects";
-import { across, alter, coverOf, crowd, foesOf, friendsOf, heroId, otherSide, placed, seenFrom, sideOf, unitAt, unitOf, unitsOf, worth, type Duel, type Event, type Ground, type Held, type Hero, type Hurt, type Mate, type Note, type Seat, type Side, type Team, type Unit } from "./duel-state";
+import { across, alter, coverOf, crowd, foesOf, friendsOf, heroId, only, otherSide, placed, seenFrom, sideOf, unitAt, unitOf, unitsOf, worth, type Duel, type Event, type Ground, type Held, type Hero, type Hurt, type Mate, type Note, type Seat, type Side, type Team, type Unit } from "./duel-state";
 import { BLED, CHASTISE, costOf } from "./blood";
 import { bled, calmed, given, maimed, offered, paid } from "./duel-blood";
 import { barred, besieged, exchanged, fencedOff, laidAt, shepherded, stirred, trespassed } from "./duel-feca";
@@ -103,7 +103,7 @@ export function limitIn(d: Duel, u: Unit, s: SimSpell, on: number | null = null)
   if (s.elemental && u.casts.some((c) => c.turn === d.turn && c.spell !== s.id && u.spells.find((x) => x.id === c.spell)?.elemental)) return "glyph";
   // A fighter has a spell or its variant, never both.
   if (u.casts.some((c) => { const o = c.spell !== s.id && u.spells.find((x) => x.id === c.spell); return o && (o.variantOf === s.id || s.variantOf === o.id || (o.lineage && s.lineage)); })) return "variant";
-  return limitOf({ ...s, ap: costIn(d, u, s) }, { ap: u.ap, turn: d.turn, casts: u.casts.map((c) => ({ ...c, onTarget: on !== null && c.on === on })), onTarget: on !== null });
+  return limitOf(s, { ap: u.ap, turn: d.turn, casts: u.casts.some((c) => c.spell === s.id) ? u.casts.map((c) => ({ ...c, onTarget: on !== null && c.on === on })) : [], onTarget: on !== null }, costIn(d, u, s));
 }
 /** Why a cast on this cell is refused, or null. */
 export function refusalIn(d: Duel, who: number, spell: SimSpell, c: Cell): Why | null {
@@ -300,7 +300,7 @@ export function castIn(all: Duel, who: number, spell: SimSpell, aim: Cell, roll:
   else if (healed) { const r = healIn(next, who, healed); next = r.duel; healed = r.n; }
   if (s.id === MUTATION) next = { ...next, players: next.players.map((t) => ({ ...t, mates: t.mates.map((m) => (m.n === who ? { ...m, changed: true as const } : m)) })) };
   const hit = new Set(hurt.map((h) => h.id));
-  next = { ...next, active: ran ? next.active.filter((a) => !(a.once && hit.has(a.who))) : stack(next.active.filter((a) => !(a.once && hit.has(a.who))), gave, s) };
+  next = { ...next, active: ran ? only(next.active, (a) => !(a.once && hit.has(a.who))) : stack(only(next.active, (a) => !(a.once && hit.has(a.who))), gave, s) };
   const notes: Note[] = [...spent, ...(ran?.notes ?? []), ...spill.notes];
   const then = (r: Told) => { next = r.duel; notes.push(...r.notes); };
   // Its own way back stopped short: the caster takes its own push.

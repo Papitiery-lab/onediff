@@ -2,7 +2,7 @@ import { BOMBS } from "./duel-bombs";
 import { bonusOf, boosted, total } from "./bonus";
 import { elementOf, hit, pushHit, spellHit, type Attacker, type Element, type Target } from "./damage";
 import { birthsIn, castIn, costIn, foesOf, friendsOf, heroId, homeOnly, lanceIn, limitIn, maxRange, onGround, refusalIn, roadsOf, sideOf, unitOf, unitsOf, usable, veiled, walkIn, type Duel, type Ground, type LaidBy, type Seat, type Unit } from "./duel";
-import { dist, flood, inside, inZone, key, sees, type Cell } from "./grid";
+import { dist, flood, inside, inZone, key, sees, type Cell, type Field } from "./grid";
 import { STATE_KINDS, type BuffStat, type State } from "../spell-damage";
 import { EL, LAUNCHES } from "./script";
 import { outside, planOf } from "./plans";
@@ -366,6 +366,17 @@ function judge(seat: Seat, start: Duel, planned = true) {
 }
 type Judge = ReturnType<typeof judge>;
 
+const rings = new WeakMap<Field, Map<number, Cell[]>>();
+/** The cells of the board this far from one of them. */
+function ring(field: Field, from: Cell, min: number, max: number): Cell[] {
+  let m = rings.get(field);
+  if (!m) rings.set(field, (m = new Map()));
+  const id = (((from.x + 64) * 128 + from.y + 64) * 64 + Math.min(63, min)) * 128 + Math.min(127, max);
+  let l = m.get(id);
+  if (!l) m.set(id, (l = field.cells.filter((c) => { const n = dist(c, from); return n >= min && n <= max; })));
+  return l;
+}
+
 /** The cells worth aiming a spell at. */
 function aimsOf(d: Duel, u: Unit, s: SimSpell, j: Judge): Cell[] {
   const foes = foesOf(d, u.side);
@@ -377,7 +388,7 @@ function aimsOf(d: Duel, u: Unit, s: SimSpell, j: Judge): Cell[] {
   // Ranked first, checked after, and only until enough cells pass: whether a cell is allowed costs far more to know than where it ranks.
   const near = (n: number, ok: (c: Cell) => boolean, by: (c: Cell) => number) => {
     const out: Cell[] = [];
-    for (const { c } of d.field.cells.filter((c) => { const x = dist(c, u.at); return x >= s.range.min && x <= max; }).map((c) => ({ c, n: by(c) })).sort((a, b) => a.n - b.n)) {
+    for (const { c } of ring(d.field, u.at, s.range.min, max).map((c) => ({ c, n: by(c) })).sort((a, b) => a.n - b.n)) {
       if (!ok(c)) continue;
       out.push(c);
       if (out.length >= n) break;
