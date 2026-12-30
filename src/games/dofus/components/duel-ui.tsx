@@ -39,8 +39,6 @@ import { PoutchBoard, type Fx, type Tint, type TrapMark } from "./poutch-board";
 import { STATE_KINDS } from "../spell-damage";
 import { After, BONUS_ICON, FamilyTabs, MySpells, SpellList, tidy, useBonusText, WeaponButton, WhoButton, type Tab } from "./spell-bar";
 import { SpellCard } from "./spell-card";
-import { glowOf, heldIcon } from "../poutch/vials";
-import { floatsOf } from "./floats";
 import { groundMarks } from "./ground-marks";
 import { glyphColor, NOTE_COLOR, trapColor, useNoteText } from "./spell-effects";
 import { EL_COLOR, StatIcon, StatText } from "./stat-icon";
@@ -96,7 +94,7 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved, edit }: Seat & { 
   const num = (n: number) => Math.round(n).toLocaleString(lang);
   const arena = ARENAS.find((a) => a.id === setup.arena) ?? null;
   const [d, setD] = useState<Duel>(() => {
-    return newDuel({ heroes: setup.seats.map((f, i) => heroOf(f, builds, cat, i === 0)), cells: startsOf(arena, setup.seats.length / 2), walls: arena?.walls ?? new Set(), field: arena?.field ?? TRAINING, roll: Math.random });
+    return newDuel({ heroes: setup.seats.map((f) => heroOf(f, builds, cat)), cells: startsOf(arena, setup.seats.length / 2), walls: arena?.walls ?? new Set(), field: arena?.field ?? TRAINING, roll: Math.random });
   });
   const team = setup.seats.length > 2;
   const [who, setWho] = useState(0);
@@ -225,7 +223,7 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved, edit }: Seat & { 
     show({
       from: u.at, to: main?.at ?? (hidden || (event.moved && !born.length) ? landed : event.notes.length && !born.length && !event.laid ? event.notes[0].at : aim), color, hit: !!main, melee: event.melee, el: main ? event.el : null, kind: main ? "hit" : born.length ? "summon" : s.trap ? "trap" : gave || event.notes.length || event.laid ? "bonus" : "hit",
       text: main ? `−${main.n}` : born.length ? nameOf(born[0]) : s.trap ? t("koliTrap") : event.moved || event.notes.length ? null : gave ? buffText(gave) : event.laid ? null : t("koliNoEffect"),
-      ...(event.crit && main ? { sub: t("koliCrit") } : {}), hurt: [...hurt.map((h) => h.id), ...event.notes.filter((n) => n.kind === "hurt").map((n) => n.id)], more: [...hurt.filter((h) => h !== main).map((h) => ({ at: h.at, text: `−${h.n}` })), ...floatsOf(event.healed > 0 ? [...event.notes, { id, at: landed, kind: "heal", n: event.healed, spell: s.id, by: "spell" }] : event.notes, main || event.notes.length ? event.gave : [], { note: noteText, buff: buffText, where: (x) => unitOf(duel, x)?.at }, main?.at ?? null)],
+      ...(event.crit && main ? { sub: t("koliCrit") } : {}), hurt: [...hurt.map((h) => h.id), ...event.notes.filter((n) => n.kind === "hurt").map((n) => n.id)], more: [...hurt.filter((h) => h !== main).map((h) => ({ at: h.at, text: `−${h.n}` })), ...floating(event.healed > 0 ? [...event.notes, { id, at: landed, kind: "heal", n: event.healed, spell: s.id, by: "spell" }] : event.notes, main?.at ?? null)],
     });
     const push = hurt.reduce((n, h) => n + h.push, 0);
     const soak = Math.round(hurt.reduce((n, h) => n + h.soak, 0));
@@ -305,7 +303,7 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved, edit }: Seat & { 
   const shownAim = allowed(pinned) ?? byDefault;
   const expected = spell && me && aim ? strikeIn(seen, me, spell, aim) : null;
   /** What it brings beside its own damage, on average: heals, shields, AP and MP, and the traps it sets off. */
-  const plan = spell && me && aim && (spell.script || spell.lance || spell.extras.length || expected?.end?.sprung.length || expected?.hits.some((h) => unitOf(seen, h.id)?.side === me.side)) ? joined(castIn(seen, me.id, spell, aim, null).event.notes) : [];
+  const plan = spell && me && aim && (spell.script || spell.lance || spell.extras.length || expected?.end?.sprung.length) ? joined(castIn(seen, me.id, spell, aim, null).event.notes) : [];
   const newborn = spell?.summon && me && aim ? birthsIn(seen, me, spell, aim) : null;
   const avg = (h: NonNullable<typeof expected>["hits"][number]) => Math.round((h.normal?.avg ?? 0) + h.push);
   const trapped = (id: number) => Math.round(plan.reduce((n, x) => n + (x.id === id && x.kind === "hurt" ? x.n : 0), 0));
@@ -315,7 +313,7 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved, edit }: Seat & { 
     const more = plan.filter((x) => x.id === u.id && x.kind !== "hurt").map((x) => (x.odds || Number.isInteger(x.n) ? noteText(x) : `≈ ${noteText(x)}`));
     return n > 0 || more.length ? [{ at: h?.at ?? u.at, text: [n > 0 && (more.length ? t("koliAbout", { n }) : `≈ ${n}`), ...more].filter(Boolean).join("\n") }] : [];
   });
-  const sum = (expected?.hits.filter((h) => unitOf(seen, h.id)?.side !== me?.side).reduce((n, h) => n + avg(h), 0) ?? 0) + foesOf(seen, 0).reduce((n, u) => n + trapped(u.id), 0);
+  const sum = (expected?.hits.reduce((n, h) => n + avg(h), 0) ?? 0) + foesOf(seen, 0).reduce((n, u) => n + trapped(u.id), 0);
   /** Where the fighter can walk, and the walk being shown: leaving the side of an enemy costs more. */
   const roads = mine && !spell && me ? roadsOf(seen, me.id) : null;
   const costText = (ap: number, mp: number) => [ap > 0 && noteText({ kind: "ap", n: -ap }), mp > 0 && noteText({ kind: "mp", n: -mp })].filter(Boolean).join(", ");
@@ -433,7 +431,7 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved, edit }: Seat & { 
     );
   };
   /** The states of each, for the board, and those who hide. */
-  const states = new Map(everyone.map((u) => [u.id, [...heldIcon(d, u), ...STATE_KINDS.filter((k) => u.is[k]).map((k) => BONUS_ICON[k] ?? k)]] as const));
+  const states = new Map(everyone.map((u) => [u.id, STATE_KINDS.filter((k) => u.is[k]).map((k) => BONUS_ICON[k] ?? k)] as const));
   const ghosts = new Set(everyone.filter((u) => u.is.hidden).map((u) => u.id));
   const dealt = (side: 0 | 1) => log.reduce((n, l) => n + (l.kind === "cast" ? (l.side === side ? l.hurt : 0) : l.kind === "effect" && l.to.side !== side ? l.hurt : 0), 0);
   const journal = <FightJournal log={log} nameOf={playerName} />;
@@ -473,7 +471,7 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved, edit }: Seat & { 
       <PoutchBoard field={d.field} insets={{ top: topH, bottom: dockH }} me={d.players[0].at} dummy={seen.players[1].at} walls={d.walls} tint={tint} onCell={tap} aim={spell ? allowed(aimed) ?? allowed(pinned) : mine ? (road?.c ?? null) : null} carried={false} lifted={new Set(everyone.filter((u) => u.on !== null).map((u) => u.id))}
         who={mine ? who : d.over !== null ? 0 : npc.queue ? npc.who : heroId(d.playing)} onAlly={(n) => { const u = unitOf(seen, n); return !!u && (!spell ? u.seat === 0 : zones.get(key(u.at)) === "range"); }}
         onDummy={!!spell && zones.get(key(seen.players[1].at)) === "range"}
-        allies={everyone.filter((u) => u.id > 0 || u.seat > 1).map((u) => ({ ...(u.hero ? { hero: looks[u.seat] } : {}), n: u.id, at: u.at, img: imgOf(u), art: u.mate && creatureArt(u.mate.creature.id), label: nameOf(u), object: isObject(u), lance: u.mate?.creature.id === LANCE, glow: glowOf(seen, u), foe: u.side === 1, life: u.hp / u.max, shield: u.shield / u.max }))}
+        allies={everyone.filter((u) => u.id > 0 || u.seat > 1).map((u) => ({ ...(u.hero ? { hero: looks[u.seat] } : {}), n: u.id, at: u.at, img: imgOf(u), art: u.mate && creatureArt(u.mate.creature.id), label: nameOf(u), object: isObject(u), lance: u.mate?.creature.id === LANCE, foe: u.side === 1, life: u.hp / u.max, shield: u.shield / u.max }))}
         land={expected?.end || newborn ? { others: [...(expected?.end?.allies.filter((b) => !same(unitOf(seen, b.n)?.at ?? b.at, b.at)).map((b) => b.at) ?? []), ...(newborn && typeof newborn !== "string" ? newborn.put : []), ...(expected?.end && me && !me.hero && !same(expected.end.me, me.at) ? [expected.end.me] : [])], me: expected?.end && me?.hero && !same(expected.end.me, me.at) ? expected.end.me : null, dummy: expected?.end && !same(expected.end.dummy, facing) ? expected.end.dummy : null } : null}
         states={states} ghosts={ghosts} traps={ground} forecasts={forecasts} onSee={(n, right) => setSees((old) => (n === null ? null : old?.n === n && old.right === right ? old : { n, right }))} onAim={(c) => setAimed((old) => (c && old && same(c, old) ? old : c))}
         {...looks[0]} sex={(builds.get(setup.seats[0].buildId) as Build | undefined)?.sex ?? setup.seats[0].sex ?? "m"} rival={{ ...looks[1], label: classOf(1) }}
@@ -505,7 +503,7 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved, edit }: Seat & { 
             <>
               <button type="button" onClick={() => toggle("spell")} aria-expanded={open === "spell"} aria-label={`${t("poutchSpellDetail")} : ${spell.name[en]}`} className="flex min-h-11 min-w-0 flex-1 items-center gap-2 text-left leading-tight">
                 <Info className="size-5 shrink-0 text-info-text" aria-hidden />
-                <span className="min-w-0 flex-1"><b className="block truncate text-sm leading-4">{spell.name[en]}</b><span className={cn("line-clamp-2 text-xs leading-[14px]", why ? "text-mustard-text" : "text-muted-foreground")} aria-live="polite">{why ? t(`poutchWhy_${why}`) : help}</span></span>
+                <span className="min-w-0 flex-1"><b className="block truncate text-sm">{spell.name[en]}</b><span className={cn("line-clamp-2 text-xs", why ? "text-mustard-text" : "text-muted-foreground")} aria-live="polite">{why ? t(`poutchWhy_${why}`) : help}</span></span>
               </button>
               {sum > 0 && <b className="shrink-0 text-lg whitespace-nowrap text-[#ffb14a] tabular-nums">≈ {num(sum)}</b>}
             </>

@@ -68,7 +68,6 @@ export type SimSpell = {
   lance: SpellDamage["lance"];
   perHead: SpellDamage["perHead"];
   onSummons: SpellDamage["onSummons"];
-  reach: SpellDamage["reach"];
   /** One of the elemental glyphs: a single one of them a turn. */
   elemental: boolean;
   dies: boolean;
@@ -136,7 +135,6 @@ const build = (s: Raw, common: boolean): SimSpell => {
     lance: d?.lance ?? null,
     perHead: d?.perHead ?? null,
     onSummons: d?.onSummons ?? null,
-    reach: d?.reach ?? "foes",
     elemental: /d'autres glyphes élémentaires dans le même tour/.test(s.d[0]),
     dies: !!d?.dies,
     needs: d?.needs ?? null,
@@ -184,7 +182,7 @@ export function weaponOf(it: Item | undefined, forged?: Forged): SimSpell | null
     range: { min: r[0], max: r[1], line: !!l, sight: true, diagonal: !!d }, rangeBoost: false,
     critChance: c, perTurn: m > 0 ? m : null, perTarget: null, cooldown: 0, firstTurn: 0,
     hits, crit: c > 0 ? hits.map((h) => ({ ...h, min: h.min + cb, max: h.max + cb })) : [],
-    buffs: [], maxStack: null, once: false, unsureBuffs: false, moves: [], otherMoves: false, hiddenDamage: false, trap: null, summon: null, gifts: [], extras: [], glyphs: [], freeCell: false, takenCell: false, lance: null, perHead: null, onSummons: null, reach: "allies", elemental: false, dies: false, needs: null, barred: [], firm: [], common: false,
+    buffs: [], maxStack: null, once: false, unsureBuffs: false, moves: [], otherMoves: false, hiddenDamage: false, trap: null, summon: null, gifts: [], extras: [], glyphs: [], freeCell: false, takenCell: false, lance: null, perHead: null, onSummons: null, elemental: false, dies: false, needs: null, barred: [], firm: [], common: false,
     status: hits.length ? "simulated" : "no",
     weapon: { others: it.f.filter((e) => WEAPON_OTHER.has(e[0])) },
   };

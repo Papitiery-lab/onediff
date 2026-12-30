@@ -22,7 +22,7 @@ import { isMuted, playSound, setMuted, soundOf, type Sound } from "../poutch/sou
 import { bonusesOf, solver, stack, type Best } from "../poutch/chain";
 import { covers, play, seenBy, seenByPlayer, stepTo, type Laid, type Moved, type Places, type Sprung } from "../poutch/moves";
 import { arrive, creatureOf, leave, nextRound, plan, slotsUsed, standing, worthOf, type Ally, type Creature, type Summoner } from "../poutch/summons";
-import { choicesOf, pick as pickOf, takenBy } from "../poutch/variants";
+import { takenBy } from "../poutch/variants";
 import { costIn, heldIn, homeOnly, limitIn, maxRange, onGround, reachIn, refusalIn, roadsOf, aimIn, gripIn, lanceIn, unitOf, usable, type Ground, type Note } from "../poutch/duel";
 import { homeHits } from "../poutch/duel-lance";
 import { deedsOf, LANCE, onLanceOnly } from "../poutch/lance";
@@ -39,8 +39,6 @@ import { newId, readTrial, TRIAL } from "./my-data";
 import { PASTED, pastedBuild } from "../pasted";
 import { GearChoice } from "./gear-choice";
 import { GearPicker, type Pasted } from "./gear-picker";
-import { glowOf, heldIcon } from "../poutch/vials";
-import { floatsOf } from "./floats";
 import { groundMarks } from "./ground-marks";
 import { DamageNotes, EffectDetail, glyphColor, NOTE_COLOR, TrapDetail, trapColor, trapEl, useNoteText } from "./spell-effects";
 import { EffectList, EL_COLOR, EL_STAT, StatIcon, StatText } from "./stat-icon";
@@ -52,7 +50,7 @@ import type { AnyBuild, Fighter, Setup } from "../poutch/setup";
 import { FightLobby, newSetup } from "./fight-lobby";
 import { firstBuild, forgeHref, iconsOf, OFFICIAL, suits, useAllBuilds } from "./fight-builds";
 import { LeaveFight, SpellPicker, useBuildEditor, WornItems } from "./fight-gear";
-import { After, BONUS_ICON as ICON, FamilyTabs, MySpells, VariantButton, SpellList, SpellRules, tidy, useBonusText, WeaponButton, WhoButton } from "./spell-bar";
+import { After, BONUS_ICON as ICON, FamilyTabs, MySpells, SpellList, SpellRules, tidy, useBonusText, WeaponButton, WhoButton } from "./spell-bar";
 import { ClassPicker, SegmentedButtons } from "./ui";
 import { figureUrl, officialArt } from "../look";
 import { SpellCard } from "./spell-card";
@@ -244,9 +242,6 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
   const isObject = (a: Ally) => !a.creature.spells.length && stateOf(a).own.mp === 0;
   const bodyAt = (c: Cell) => everyone.find((b) => same(b.at, c));
   const spell = sel == null ? undefined : byId.get(sel);
-  /** The other spell of its pair, learned already: one touch takes it instead. */
-  const choices = choicesOf(info ? spellsOf(info.i) : []);
-  const twin = spell && !spellById.has(spell.id) ? undefined : choices.find((c) => c.length === 2 && c.some((s) => s.id === spell?.id))?.find((s) => s.id !== spell!.id && s.level <= (sheet.atk.level ?? 200));
   // The rules of the fight, for all that is more than damage and movements: the Lance, shields, heals, poisons, glyphs, states.
   const training: Training = { cls, sheet, worn: wearsNow, spells: weapon ? [...spells, weapon] : spells, field, walls, me, dummy, trail, turn, spent, active, traps, allies, rest, casts: log.flatMap((l) => (l.kind === "cast" ? [{ spell: l.spell, turn: l.since ?? l.turn, onTarget: l.onTarget, n: l.n, by: l.by }] : [])), res, grounds, later, ...(cls === SACRIER && life ? { life: { hp: Math.max(1, Math.round((life.hp * sheet.life) / life.full)), max: Math.round((life.max * sheet.life) / life.full) } } : {}) };
   const duel = duelOf(training);
@@ -432,13 +427,10 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
     become(after, [...effects(struck, n, turn, true), line, ...aged(log, sooner)]);
     const all = add([{ range, push }, ...struck.map((x) => ({ range: flat(x.n), push: 0 }))]);
     const hurt = all.max > 0;
-    const others = event.notes.filter((x) => x.kind !== "hurt" && !event.born.includes(x.id) && (x.state !== "mark" || after.active.some((a) => a.who === x.id && a.mark === x.mark)));
-    const main = others[0];
-    const landed = (id: number) => (id === DUMMY ? after.dummy : id === 0 ? after.me : after.allies.find((a) => a.n === id)?.at);
+    const main = event.notes.find((x) => x.kind !== "hurt");
     show({
       from: self, to: hurt ? dummy : newcomer ? newcomer.at : moved.me ? o.self : aim, color: line.color ?? (hurt ? "#a7a196" : main ? NOTE_COLOR[main.kind] : newcomer ? ALLY_COLOR : gave.length ? "#16a34a" : "#6b7280"), hit: hurt, melee, el: event.el, kind: hurt ? "hit" : newcomer ? "summon" : gave.length || main ? "bonus" : "hit",
-      text: hurt ? `≈ −${all.avg}` : newcomer ? nameOfAlly(newcomer) : main ? null : gave.length ? buffText(gave[0]) : event.moved || event.laid || later.length < after.later.length ? null : t("poutchNoTarget"), ...(hurt && all.min !== all.max ? { sub: fmt(all) } : {}),
-      more: floatsOf(others, main || hurt ? event.gave : [], { note: noteText, buff: buffText, where: landed }, hurt ? dummy : newcomer?.at ?? null),
+      text: hurt ? `≈ −${all.avg}` : newcomer ? nameOfAlly(newcomer) : main ? noteText(main) : gave.length ? buffText(gave[0]) : event.moved || event.laid || later.length < after.later.length ? null : t("poutchNoTarget"), ...(hurt && all.min !== all.max ? { sub: fmt(all) } : {}),
     });
   };
 
@@ -849,8 +841,8 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
   return (
     <FullPage label={t("poutchTitle")}>
       <PoutchBoard field={field} insets={{ top: topH, bottom: dockH }} me={me} dummy={dummy} walls={walls} tint={tint} onCell={tap} aim={pointed} carried={trail.carried} lifted={new Set([0, DUMMY, ...allies.map((a) => a.n)].filter((n) => unitOf(duel, n)?.on != null))} who={who} onAlly={() => tool === "play" && !spell}
-            allies={allies.map((a) => ({ n: a.n, at: a.at, img: imgOf(a), art: creatureArt(a.creature.id), label: nameOfAlly(a), object: isObject(a), lance: a.creature.id === LANCE, glow: glowOf(duel, unitOf(duel, a.n)) }))}
-            states={new Map([0, DUMMY, ...allies.map((a) => a.n)].map((n) => { const u = unitOf(duel, n); return [n, u ? [...heldIcon(duel, u), ...STATE_KINDS.filter((k) => u.is[k]).map((k) => ICON[k] ?? k)] : []]; }))}
+            allies={allies.map((a) => ({ n: a.n, at: a.at, img: imgOf(a), art: creatureArt(a.creature.id), label: nameOfAlly(a), object: isObject(a), lance: a.creature.id === LANCE }))}
+            states={new Map([0, DUMMY, ...allies.map((a) => a.n)].map((n) => { const u = unitOf(duel, n); return [n, u ? STATE_KINDS.filter((k) => u.is[k]).map((k) => ICON[k] ?? k) : []]; }))}
             land={expected ? { others: [...expected.end.allies.filter((b) => !allies.some((a) => a.n === b.n && same(a.at, b.at))).map((b) => b.at), ...(expected.born?.put ?? [])], me: same(expected.end.me, me) ? null : expected.end.me, dummy: same(expected.end.dummy, dummy) || expected.end.carried ? null : expected.end.dummy } : null}
             onDummy={tool === "play" && !!spell && !selfOnly(spell) && refusal(spell, dummy) === null}
             onAim={(c) => setAimed((old) => (c && old && same(c, old) ? old : c))}
@@ -905,9 +897,8 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
             <>
               <button type="button" onClick={() => toggle("spell")} aria-expanded={open === "spell"} aria-label={`${t("poutchSpellDetail")} : ${spell.name[en]}`} className="flex min-h-11 min-w-0 flex-1 items-center gap-2 text-left leading-tight">
                 <Info className="size-5 shrink-0 text-info-text" aria-hidden />
-                <span className="min-w-0 flex-1"><b className="block truncate text-sm leading-4">{spell.name[en]}</b><span className={cn("line-clamp-2 text-xs leading-[14px]", why ? "text-mustard-text" : "text-muted-foreground")} aria-live="polite">{why && can(spell) ? t(`poutchWhy_${why}`) : help}</span></span>
+                <span className="min-w-0 flex-1"><b className="block truncate text-sm">{spell.name[en]}</b><span className={cn("line-clamp-2 text-xs", why ? "text-mustard-text" : "text-muted-foreground")} aria-live="polite">{why && can(spell) ? t(`poutchWhy_${why}`) : help}</span></span>
               </button>
-              {twin && <VariantButton to={twin} onClick={() => { edit(build, cls, { spells: pickOf(choices, new Set(spells.map((s) => s.id)), twin.id) }, "spells", setBuildId); setSel(twin.id); }} />}
               {damage && <b className="shrink-0 text-lg whitespace-nowrap text-[#ffb14a] tabular-nums">{damage}</b>}
             </>
           ) : (

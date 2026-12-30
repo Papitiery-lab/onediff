@@ -266,9 +266,7 @@ class Run {
       if (!allows(before, l.who, me, S)) continue;
       const waits = l.on !== null;
       const mask = waits ? lasting(l.who) : l.who;
-      // What answers the one who set it off finds it wherever it stands.
-      let to = all.filter((x) => (x.hp > 0 || x.id === L.by) && fits(mask, x, me, S, tokens, mask.carried ? x.on === by : (x.on === null || l.high) && (inLine(l, L.from, aim, x.at) || (mask.source === true && l.shape === POINT))) && (o.only === undefined || x.id === o.only || (x.id === by && l.who.kinds.includes("C"))));
-      if (l.unless) to = to.filter((x) => !l.unless!.some((s) => has(S, x.id, s)));
+      let to = all.filter((x) => (x.hp > 0 || x.id === L.by) && fits(mask, x, me, S, tokens, mask.carried ? x.on === by : (x.on === null || l.high) && inLine(l, L.from, aim, x.at)) && (o.only === undefined || x.id === o.only || x.id === by));
       if (l.seen) to = to.filter((x) => same(x.at, aim) || sees(aim, x.at, crowd(this.d, x.id)));
       if (l.stop && to.length > 1) to = to.sort((a, b) => dist(a.at, L.from) - dist(b.at, L.from)).slice(0, 1);
       if (!to.length && (waits || !ON_CELL.has(l.a))) continue;

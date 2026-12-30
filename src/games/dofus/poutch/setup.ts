@@ -13,12 +13,12 @@ export type Fighter = { cls: string; buildId: string; sex?: "m" | "f" };
 /** What a Kolizeum training is made of. `seats`: the visitor first, then the first player across, then a teammate, and so on in turn. `arena`: null for the plain field. `skill`: how well the computer plays, see `think`. */
 export type Setup = { seats: Fighter[]; arena: number | null; skill: number };
 
-/** What a fighter brings into the fight. `played`: by the visitor, not by the computer. */
-export function heroOf({ cls, buildId }: Fighter, builds: ReadonlyMap<string, AnyBuild>, cat: Catalog, played = true): Hero {
+/** What a fighter brings into the fight. */
+export function heroOf({ cls, buildId }: Fighter, builds: ReadonlyMap<string, AnyBuild>, cat: Catalog): Hero {
   const build = builds.get(buildId) ?? null;
   const weapon = build?.slots.weapon != null ? weaponOf(cat.itemById.get(build.slots.weapon), build.forged) : null;
   const sheet = sheetOf(build && { ...build, cls }, cat);
-  const known = takenBy(spellsOf(cat.classBySlug.get(cls)?.i ?? 0), build, cls, sheet, played).filter(usable);
+  const known = takenBy(spellsOf(cat.classBySlug.get(cls)?.i ?? 0), build, cls, sheet).filter(usable);
   return { cls, sheet, spells: [...known, ...(weapon && usable(weapon) ? [weapon] : [])], worn: wornOf(build?.slots) };
 }
 

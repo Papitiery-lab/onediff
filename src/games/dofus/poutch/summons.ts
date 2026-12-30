@@ -38,12 +38,10 @@ export function creatureOf(id: number, rank: number): Creature | null {
 /** Left behind by a Gobgob: the first blow ends it. */
 export const ILLUSION: Creature = { id: -1, rank: 1, name: ["Illusion", "Illusion"], slot: 0, bomb: false, max: null, spells: [], double: false, loose: true, illusion: true, hp: 0, ap: 0, mp: 0, b: {}, p: {} };
 
-/** The life a character has from its level alone. The data keep "life" and "Vitality" apart, and a creature takes its share of the first: gear and Vitality change nothing to it. */
-export const bareLife = (level: number) => 50 + 5 * level;
 /** A creature's life, AP, MP and characteristics: its own, plus its share of the summoner's. A double has the summoner's, but does not attack. */
 export function worthOf(c: Creature, by: Summoner): Worth {
   const a = by.atk;
-  const life = Math.floor(((c.double ? by.life : bareLife(a.level ?? 200)) * c.hp) / 100);
+  const life = Math.floor((by.life * c.hp) / 100);
   const aid = by.aid ?? NO_AID;
   const [neutral, earth, fire, water, air] = c.r ?? [0, 0, 0, 0, 0];
   if (c.double) return { atk: a, life, ap: 0, mp: by.mp, crit: by.crit, range: by.range, aid, res: by.res ?? { neutral, earth, fire, water, air } };

@@ -5,7 +5,7 @@
 import { writeFileSync, mkdirSync } from "node:fs";
 import { rowsOf, table } from "./dofus-raw.mjs";
 import { weaponRules } from "./dofus-weapon-rules.mjs";
-import { osaExtras, fecaExtras, fecaMoves, iopExtras, sacExtras, sacGlyphs, lanced, lanceExtras, lanceMore, lanceMoves, lanceOf, barredBy, firmOf, extras, glyphs, atOnce, decode, reaches, dependsOn, dies, gifts, moves, perHead, READ, FRESH, ONE_LINE, oneLine, settle, stays, summons, sureBuffs, trap, verdict, DMG, SCALING, LAUNCH } from "./dofus-spell-decode.mjs";
+import { osaExtras, fecaExtras, fecaMoves, iopExtras, sacExtras, sacGlyphs, lanced, lanceExtras, lanceMore, lanceMoves, lanceOf, barredBy, firmOf, extras, glyphs, atOnce, decode, dependsOn, dies, gifts, moves, perHead, READ, FRESH, ONE_LINE, oneLine, settle, stays, summons, sureBuffs, trap, verdict, DMG, SCALING, LAUNCH } from "./dofus-spell-decode.mjs";
 
 const OUT = new URL("../src/games/dofus/data/", import.meta.url);
 const API = "https://api.dofusdu.de/dofus3/v1";
@@ -284,8 +284,6 @@ for (const x of [...spells, ...creatureSpells]) {
     s,
     ...((unsure && !pe) || (!lance && READ[x.n] && known.at(-1).length && dependsOn(text)) ? { bu: 1 } : {}), // has bonuses that depend on something: not stated
     ...(top.rangeCanBeBoosted ? { rb: 1 } : {}), ...(top.needFreeCell ? { fc: 1 } : {}), ...(top.needTakenCell ? { tc: 1 } : {}), ...(ln ? { ln } : {}), ...(Object.keys(more).length ? { ld: more } : {}),
-    // al: its blows also reach the allies (1), and the caster (2)
-    ...(reaches(raw.at(-1).effects) ? { al: reaches(raw.at(-1).effects) } : {}),
     ...(top.maxCastPerTarget > 0 ? { pg: top.maxCastPerTarget } : {}), ...(top.maxStack > 0 ? { ms: top.maxStack } : {}), ...(top.initialCooldown > 0 ? { ic: top.initialCooldown } : {}),
     // [rank, AP, hits (or the random alternatives when s = "r"), the same on a critical hit, bonuses on the caster]
     ...(mv.moves.length ? { mv: mv.moves } : {}), ...(mv.other ? { mx: 1 } : {}), ...(tr ? { tr } : {}), ...(xt.length ? { xt } : {}), ...(gl.length ? { gl } : {}), ...(no.length ? { no } : {}), ...(firm.length ? { fm: firm } : {}),

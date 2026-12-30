@@ -17,8 +17,6 @@ export type Line = {
   turns: number; wait: number; held: number;
   /** The events it waits for; null = at once. */
   on: string[] | null;
-  /** States that keep it from being laid, when that is only read as the spell is cast. */
-  unless?: number[];
   /** Nothing makes it shorter. */
   firm: boolean;
   /** One line at random among those of a group, by weight. */
@@ -126,15 +124,6 @@ function needOf(text: string): Need {
   return parse(text);
 }
 
-/** A line that waits for a blow, "while this state is not there", beside the one that brings the state: it is read when the spell is cast, or it would never go off (what a full vial holds). */
-function settled(lines: Line[]): Line[] {
-  const brought = new Set(lines.flatMap((l) => (l.a === 950 && !l.on ? [l.value] : [])));
-  return lines.map((l) => {
-    const own = l.on?.includes("D") ? l.who.without.filter((s) => brought.has(s)) : [];
-    return own.length ? { ...l, unless: own, who: { ...l.who, without: l.who.without.filter((s) => !own.includes(s)) } } : l;
-  });
-}
-
 const ranks = new Map<string, Rank | null>();
 /** A rank of a spell; without a rank, or when it has no such one, its best. */
 export function rankOf(spell: number, grade?: number): Rank | null {
@@ -143,7 +132,7 @@ export function rankOf(spell: number, grade?: number): Rank | null {
   if (r === undefined) {
     const l = DATA[spell];
     const raw = l && (l.find((x) => x[0] === grade) ?? l.reduce((a, b) => (b[0] > a[0] ? b : a)));
-    r = raw ? { spell, grade: raw[0], perTurn: raw[1].t ?? null, perTarget: raw[1].g ?? null, cooldown: raw[1].c ?? 0, maxStack: raw[1].s ?? null, needs: raw[1].h ? needOf(raw[1].h) : null, ...(raw[1].x ? { direct: true as const } : {}), ...(raw[1].y ? { bare: true as const } : {}), lines: settled(raw[2].map((l, i) => lineOf(l, raw[0] * 1000 + i))), crit: raw[3] ? settled(raw[3].map((l, i) => lineOf(l, raw[0] * 1000 + i))) : null } : null;
+    r = raw ? { spell, grade: raw[0], perTurn: raw[1].t ?? null, perTarget: raw[1].g ?? null, cooldown: raw[1].c ?? 0, maxStack: raw[1].s ?? null, needs: raw[1].h ? needOf(raw[1].h) : null, ...(raw[1].x ? { direct: true as const } : {}), ...(raw[1].y ? { bare: true as const } : {}), lines: raw[2].map((l, i) => lineOf(l, raw[0] * 1000 + i)), crit: raw[3]?.map((l, i) => lineOf(l, raw[0] * 1000 + i)) ?? null } : null;
     ranks.set(id, r);
   }
   return r;
@@ -186,16 +175,14 @@ export function knows(name: string): number[] {
     }
     const best = new Map<string, { rank: number; state: number }>();
     for (const s of asked) {
-      const text = STATES[s]?.[0];
+      const text = given.has(s) ? null : STATES[s]?.[0];
       const m = text && /^(.+?)(?: rang (\d+)| \(sélection\))?$/i.exec(text);
       if (!m) continue;
       const k = m[1].toLowerCase();
-      if (!m[2] && given.has(s)) continue;
       if (!m[2]) known.set(k, [...(known.get(k) ?? []), s]);
       else if (Number(m[2]) > (best.get(k)?.rank ?? 0)) best.set(k, { rank: Number(m[2]), state: s });
     }
-    // Its best rank is given at the start of the fight: a lower one beside it would play the spell twice.
-    for (const [k, b] of best) if (!given.has(b.state)) known.set(k, [...(known.get(k) ?? []), b.state]);
+    for (const [k, b] of best) known.set(k, [...(known.get(k) ?? []), b.state]);
   }
   return known.get(name.toLowerCase()) ?? [];
 }

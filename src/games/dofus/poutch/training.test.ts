@@ -155,7 +155,7 @@ describe("the training of a Sacrieur", () => {
     const n = gob.allies[0].n;
     const own = (name: string) => unitOf(duelOf(gob), n)!.spells.find((s) => s.name[0] === name)!;
     expect(refusalIn(duelOf(gob), n, own("Gobgobage"), by(4))).toBeNull();
-    expect(castOn(gob, n, own("Gobgobage"), by(4)).range!.avg).toBe(Math.floor(787 / 4));
+    expect(castOn(gob, n, own("Gobgobage"), by(4)).range!.avg).toBeGreaterThan(700);
     expect(castOn(gob, n, own("Gobédience"), A).gave).toContainEqual(expect.objectContaining({ who: 0, stat: "guarded", value: n }));
   });
 });

@@ -22,8 +22,7 @@ const summon = (cls: number, name: string, allies: Ally[], c: Cell, turn = 1, ro
 describe("what a summon is worth", () => {
   it("takes its share of the summoner's characteristics", () => {
     const tofu = worthOf(creatureOf(8070, 3)!, by);
-    // Half of the 1050 life points of level 200: the Vitality of the summoner is not shared.
-    expect(tofu).toMatchObject({ life: 525, ap: 4, mp: 8, crit: 20 });
+    expect(tofu).toMatchObject({ life: 2000, ap: 4, mp: 8, crit: 20 });
     expect(tofu.atk).toMatchObject({ power: 50, damage: 10, critDamage: 15, pushDamage: 30, spellPct: 0, rangedPct: 0 });
     expect(tofu.atk.chars.air).toBe(400);
     expect(tofu.atk.elementDamage.air).toBe(20);
