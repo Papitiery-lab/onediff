@@ -131,8 +131,6 @@ export type Build = {
   mode?: PlayMode;
   /** The spell variants chosen for its class, by spell id. Every other choice is the first spell of its pair. Absent: they follow the elements of the build. */
   spells?: number[];
-  /** Its best spells, shown first in the bar of a fight. No effect on the numbers. */
-  deck?: number[];
   scrolls: boolean;
   note: string;
   /** The craft workshop of this build: resources and items already owned. No effect on the numbers. */
@@ -301,12 +299,12 @@ export function parseItemList(text: string, items: Item[]): { slots: Partial<Rec
   return { slots, unknown };
 }
 
-type Packed = { n: string; c: string; l: number; r: Roll; s: number[]; p: number[]; sc: 0 | 1; o: string; x?: Build["exo"]; m?: PlayMode; u?: Build["rune"]; d?: Build["draco"]; h?: Build["hand"]; w?: Forged; v?: number[]; k?: number[] };
+type Packed = { n: string; c: string; l: number; r: Roll; s: number[]; p: number[]; sc: 0 | 1; o: string; x?: Build["exo"]; m?: PlayMode; u?: Build["rune"]; d?: Build["draco"]; h?: Build["hand"]; w?: Forged; v?: number[] };
 const POINT_ORDER: CapKey[] = ["vit", "wis", "str", "int", "cha", "agi"];
 
 /** A build as a short text for a share link (URL-safe). Nothing about the player is in it. */
 export function encodeBuild(b: Build): string {
-  const packed: Packed = { n: b.name, c: b.cls, l: b.level, r: b.roll, s: SLOT_IDS.map((s) => b.slots[s] ?? 0), p: POINT_ORDER.map((k) => b.points[k]), sc: b.scrolls ? 1 : 0, o: b.note, ...(b.exo && Object.keys(b.exo).length ? { x: b.exo } : {}), ...(b.mode ? { m: b.mode } : {}), ...(b.rune && Object.keys(b.rune).length ? { u: b.rune } : {}), ...(b.draco && Object.keys(b.draco).length ? { d: b.draco } : {}), ...(b.hand && Object.keys(b.hand).length ? { h: b.hand } : {}), ...(b.forged ? { w: b.forged } : {}), ...(b.spells ? { v: b.spells } : {}), ...(b.deck?.length ? { k: b.deck } : {}) };
+  const packed: Packed = { n: b.name, c: b.cls, l: b.level, r: b.roll, s: SLOT_IDS.map((s) => b.slots[s] ?? 0), p: POINT_ORDER.map((k) => b.points[k]), sc: b.scrolls ? 1 : 0, o: b.note, ...(b.exo && Object.keys(b.exo).length ? { x: b.exo } : {}), ...(b.mode ? { m: b.mode } : {}), ...(b.rune && Object.keys(b.rune).length ? { u: b.rune } : {}), ...(b.draco && Object.keys(b.draco).length ? { d: b.draco } : {}), ...(b.hand && Object.keys(b.hand).length ? { h: b.hand } : {}), ...(b.forged ? { w: b.forged } : {}), ...(b.spells ? { v: b.spells } : {}) };
   const bytes = new TextEncoder().encode(JSON.stringify(packed));
   let bin = "";
   for (const x of bytes) bin += String.fromCharCode(x);
@@ -325,9 +323,7 @@ export function decodeBuild(code: string, id: string, now = new Date().toISOStri
     const hand = cleanPlaces(p.h, SLOT_IDS, isHand);
     const forged = cleanForged(p.w);
     const spells = cleanSpells(p.v);
-    const deck = cleanSpells(p.k);
     return {
-      ...(deck?.length ? { deck } : {}),
       ...(spells ? { spells } : {}),
       ...(rune ? { rune } : {}),
       ...(draco ? { draco } : {}),

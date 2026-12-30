@@ -555,7 +555,7 @@ export function ForgeUi() {
         {part === "stats" && <div className="space-y-3">{sheet}{foot}</div>}
         {part === "spells" && (cls ? (
           <>
-            <SpellPicker build={build} name={build.name.trim() || autoName} cat={cat} onChange={patchBuild} />
+            <SpellPicker build={build} name={build.name.trim() || autoName} cat={cat} onChange={(spells) => patchBuild({ spells })} />
             <div className={cn(bar, "lg:bottom-0 lg:mx-0 lg:px-0")}>
               <div className="grid grid-cols-2 gap-2">
                 <button type="button" onClick={save} disabled={!worn} className={second}><Save className="size-4 shrink-0" aria-hidden />{t("save")}</button>

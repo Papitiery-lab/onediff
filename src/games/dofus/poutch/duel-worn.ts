@@ -114,8 +114,7 @@ function piled(active: Held[], a: Held, cap: number): Held[] {
   for (const o of [...mine].sort((x, y) => (x.turns < 0 ? 99 : x.turns) - (y.turns < 0 ? 99 : y.turns))) { if (over <= 1e-9) break; const cut = Math.min(over, Math.abs(o.value)); left.set(o, o.value - Math.sign(o.value) * cut); over -= cut; }
   // Those that end together are one.
   const twin = mine.find((o) => o.turns === a.turns);
-  // The others stay as they are: many of them wait with no value of their own.
-  const kept = active.flatMap((o) => { if (o !== twin && !left.has(o)) return [o]; const v = (left.get(o) ?? o.value) + (o === twin ? a.value : 0); return Math.abs(v) < 1e-9 ? [] : v === o.value ? [o] : [{ ...o, value: v }]; });
+  const kept = active.flatMap((o) => { const v = (left.get(o) ?? o.value) + (o === twin ? a.value : 0); return Math.abs(v) < 1e-9 ? [] : v === o.value ? [o] : [{ ...o, value: v }]; });
   return twin ? kept : [...kept, a];
 }
 

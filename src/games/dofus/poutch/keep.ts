@@ -12,7 +12,7 @@ export function changed(build: AnyBuild | null, cls: string, patch: Partial<Buil
   saved: readonly AnyBuild[]; /** The id, date and name of a copy. */ id: string; now: string; name: string;
 }): Changed {
   const same = !!build && (!build.cls || build.cls === cls);
-  const next: Build = { ...newBuild(id), ...(build as Build | null), ...(build && !same ? { spells: undefined, deck: undefined } : {}), ...patch, cls, at: now };
+  const next: Build = { ...newBuild(id), ...(build as Build | null), ...(build && !same ? { spells: undefined } : {}), ...patch, cls, at: now };
   if (build?.id === PASTED) return { build: next, how: "trial" };
   if (same && saved.some((b) => b.id === build.id)) return { build: next, how: "saved" };
   const copy: Build = { ...next, id, name, source: undefined, craft: undefined };

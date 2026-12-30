@@ -54,16 +54,3 @@ export function takenBy(spells: SimSpell[], build: Pick<Build, "cls" | "spells" 
 /** The picks once the player takes this spell in its choice. */
 export const pick = (choices: SimSpell[][], taken: ReadonlySet<number>, id: number): number[] =>
   choices.flatMap((c) => { const s = c.some((x) => x.id === id) ? c.find((x) => x.id === id) : c.find((x) => taken.has(x.id)); return s && s !== c[0] ? [s.id] : []; });
-
-/** In the bar: the best spells of the build first, in their order, then the others as they are learned. */
-export const inBar = (deck: readonly number[] | undefined) => (a: SimSpell, b: SimSpell): number => {
-  const rank = (s: SimSpell) => { const i = deck?.indexOf(s.id) ?? -1; return i < 0 ? 999 : i; };
-  return rank(a) - rank(b) || a.level - b.level;
-};
-/** The picks and the order that put these spells in the bar: the other pairs keep what they had. */
-export function withDeck(choices: SimSpell[][], taken: ReadonlySet<number>, deck: readonly number[]): { spells: number[]; deck: number[] } {
-  const now = new Set(choices.map((c) => (c.find((s) => deck.includes(s.id)) ?? c.find((s) => taken.has(s.id)) ?? c[0]).id));
-  return { spells: choices.flatMap((c) => { const s = c.find((x) => now.has(x.id))!; return s === c[0] ? [] : [s.id]; }), deck: [...deck] };
-}
-/** The same order once one spell of a pair takes the place of the other. */
-export const swapped = (choices: SimSpell[][], deck: readonly number[] | undefined, id: number): number[] | undefined => deck?.map((d) => (choices.some((c) => c.some((s) => s.id === d) && c.some((s) => s.id === id)) ? id : d));

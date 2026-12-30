@@ -4,16 +4,14 @@
 import { useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { useLocale, useTranslations } from "next-intl";
-import { Check, ChevronRight, Construction, RotateCcw, Sparkles, Trophy } from "lucide-react";
+import { Check, Construction, RotateCcw, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { Catalog } from "../catalog-lite";
 import type { Build } from "../model";
-import { DECK_CLASSES } from "../poutch/deck";
 import { usable } from "../poutch/duel";
 import { sheetOf } from "../poutch/sheet";
 import { spellsOf, type SimSpell } from "../poutch/spells";
-import { choicesOf, elementsIn, pick, swapped, takenIn, withDeck } from "../poutch/variants";
-import { BestDeck } from "./best-deck";
+import { choicesOf, elementsIn, pick, takenIn } from "../poutch/variants";
 import { EL_NAME } from "./forge-goals";
 import { SpellCard } from "./spell-card";
 import { StatIcon } from "./stat-icon";
@@ -23,13 +21,12 @@ const CAP = { e: "str", f: "int", w: "cha", a: "agi" } as const;
 /** The elements a spell hits in. */
 const hitsIn = (s: SimSpell) => [...new Set(s.hits.flatMap((h) => (h.el in CAP ? [CAP[h.el as keyof typeof CAP]] : [])))];
 
-export function SpellPicker({ build, name, cat, narrow = false, onChange }: { /** In a panel: one column, the title being that of the panel. */ narrow?: boolean; build: Build; name: string; cat: Catalog; onChange: (picks: Pick<Build, "spells" | "deck">) => void }) {
+export function SpellPicker({ build, name, cat, narrow = false, onChange }: { /** In a panel: one column, the title being that of the panel. */ narrow?: boolean; build: Build; name: string; cat: Catalog; onChange: (spells: Build["spells"]) => void }) {
   const t = useTranslations("Dofus");
   const lang = useLocale() as "fr" | "en";
   const en = lang === "en" ? 1 : 0;
   const tips = useTip();
   const [filter, setFilter] = useState<"all" | "mine" | "changed">("all");
-  const [best, setBest] = useState(false);
   const classId = cat.classBySlug.get(build.cls)?.i ?? 0;
   const choices = useMemo(() => choicesOf(spellsOf(classId)), [classId]);
   const sheet = useMemo(() => sheetOf(build, cat), [build, cat]);
@@ -41,9 +38,6 @@ export function SpellPicker({ build, name, cat, narrow = false, onChange }: { /*
   const told = tips.tip && choices.flat().find((s) => s.id === tips.tip!.id);
   const action = "flex min-h-11 items-center justify-center gap-1.5 rounded-lg border px-3 text-sm font-semibold";
 
-  const decks = DECK_CLASSES.some((c) => c === build.cls);
-
-  if (best && decks) return <BestDeck key={build.cls} build={build} name={name} cat={cat} narrow={narrow} onBack={() => setBest(false)} onTake={(deck) => onChange(withDeck(choices, taken, deck))} />;
   return (
     <section aria-label={t("spellsTitle")} className="space-y-3">
       <div className="flex flex-wrap items-end justify-between gap-3">
@@ -52,17 +46,10 @@ export function SpellPicker({ build, name, cat, narrow = false, onChange }: { /*
           {!narrow && <p className="mt-1 text-sm text-muted-foreground">{t("spellsHelp")}</p>}
         </div>
         <div className="flex flex-wrap gap-2 max-sm:w-full max-sm:flex-col">
-          <button type="button" aria-pressed={!build.spells} onClick={() => onChange({ spells: undefined, deck: undefined })} className={cn(action, build.spells ? "border-border hover:border-info/60" : "border-info bg-info/15")}>{build.spells ? <Sparkles className="size-4" aria-hidden /> : <Check className="size-4" aria-hidden />}{elements ? t("spellsAuto", { el: elements }) : t("spellsAutoNone")}</button>
-          <button type="button" onClick={() => onChange({ spells: [], deck: undefined })} className={cn(action, "border-border hover:border-info/60")}><RotateCcw className="size-4" aria-hidden />{t("spellsReset")}</button>
+          <button type="button" aria-pressed={!build.spells} onClick={() => onChange(undefined)} className={cn(action, build.spells ? "border-border hover:border-info/60" : "border-info bg-info/15")}>{build.spells ? <Sparkles className="size-4" aria-hidden /> : <Check className="size-4" aria-hidden />}{elements ? t("spellsAuto", { el: elements }) : t("spellsAutoNone")}</button>
+          <button type="button" onClick={() => onChange([])} className={cn(action, "border-border hover:border-info/60")}><RotateCcw className="size-4" aria-hidden />{t("spellsReset")}</button>
         </div>
       </div>
-      {decks && (
-        <button type="button" onClick={() => setBest(true)} className="flex min-h-14 w-full items-center gap-3 rounded-xl border border-info/60 bg-info/10 p-3 text-left hover:bg-info/15">
-          <Trophy className="size-6 shrink-0 text-info-text" aria-hidden />
-          <span className="min-w-0 flex-1"><b className="block leading-tight">{t("deckTitle")}</b><span className="block text-sm text-muted-foreground">{t("deckTeaser")}</span></span>
-          <ChevronRight className="size-5 shrink-0" aria-hidden />
-        </button>
-      )}
       <div className="flex flex-wrap items-center gap-2">
         <div role="group" aria-label={t("spellsFilter")} className="flex flex-wrap gap-2">
           {(["all", "mine", "changed"] as const).map((f) => <button key={f} type="button" aria-pressed={filter === f} onClick={() => setFilter(f)} className={cn("min-h-10 rounded-full border px-3.5 text-sm font-semibold", filter === f ? "border-info bg-info/15" : "border-border text-muted-foreground hover:text-foreground")}>{t(`spellsFilter_${f}`)}</button>)}
@@ -80,7 +67,7 @@ export function SpellPicker({ build, name, cat, narrow = false, onChange }: { /*
               const late = s.level > build.level;
               const can = usable(s);
               return (
-                <button key={s.id} type="button" role="radio" aria-checked={on} aria-disabled={late || undefined} onClick={() => !late && !on && onChange({ spells: pick(choices, taken, s.id), deck: swapped(choices, build.deck, s.id) })} {...tips.bind(s.id)} className={cn("flex min-h-16 min-w-0 items-center gap-2 rounded-lg border-2 p-1.5 text-left min-[420px]:gap-2.5 select-none [-webkit-touch-callout:none]", on ? "border-info bg-info/15" : "border-transparent hover:border-info/40", late && "opacity-60")}>
+                <button key={s.id} type="button" role="radio" aria-checked={on} aria-disabled={late || undefined} onClick={() => !late && !on && onChange(pick(choices, taken, s.id))} {...tips.bind(s.id)} className={cn("flex min-h-16 min-w-0 items-center gap-2 rounded-lg border-2 p-1.5 text-left min-[420px]:gap-2.5 select-none [-webkit-touch-callout:none]", on ? "border-info bg-info/15" : "border-transparent hover:border-info/40", late && "opacity-60")}>
                   <span className="relative shrink-0">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={s.img} alt="" width={44} height={44} loading="lazy" draggable={false} className={cn("size-11 rounded-lg object-cover", !on && "opacity-85 saturate-75")} />

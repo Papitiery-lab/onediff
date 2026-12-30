@@ -22,7 +22,7 @@ import { isMuted, playSound, setMuted, soundOf, type Sound } from "../poutch/sou
 import { bonusesOf, solver, stack, type Best } from "../poutch/chain";
 import { covers, play, seenBy, seenByPlayer, stepTo, type Laid, type Moved, type Places, type Sprung } from "../poutch/moves";
 import { arrive, creatureOf, leave, nextRound, plan, slotsUsed, standing, worthOf, type Ally, type Creature, type Summoner } from "../poutch/summons";
-import { choicesOf, inBar, pick as pickOf, swapped, takenBy } from "../poutch/variants";
+import { choicesOf, pick as pickOf, takenBy } from "../poutch/variants";
 import { costIn, heldIn, homeOnly, limitIn, maxRange, onGround, reachIn, refusalIn, roadsOf, aimIn, gripIn, lanceIn, unitOf, usable, type Ground, type Note } from "../poutch/duel";
 import { homeHits } from "../poutch/duel-lance";
 import { deedsOf, LANCE, onLanceOnly } from "../poutch/lance";
@@ -720,7 +720,7 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
   const theirAp = thisTurn.reduce((n, l) => n + (l.spell < 0 ? (theirWeapon(l)?.ap ?? 0) : l.ap), 0);
   const struck = round.some((l) => l.kind === "cast" && l.spell < 0);
   const nameOf = (id: number) => giverOf(id)?.name[en] ?? "";
-  const shown = ally ? creatureSpellsOf(ally.creature.spells).filter((s) => family === "all" || duelFamiliesOf(s).includes(family)) : spells.filter((s) => s.common === (tab === "common") && (family === "all" ? showAll || can(s) : duelFamiliesOf(s).includes(family))).sort(inBar(build?.cls === cls ? build.deck : undefined));
+  const shown = ally ? creatureSpellsOf(ally.creature.spells).filter((s) => family === "all" || duelFamiliesOf(s).includes(family)) : spells.filter((s) => s.common === (tab === "common") && (family === "all" ? showAll || can(s) : duelFamiliesOf(s).includes(family))).sort((a, b) => a.level - b.level);
   const hidden = spells.filter((s) => s.common === (tab === "common") && !can(s)).length;
   const lays = !ally && spells.some((s) => s.trap || s.glyphs.length);
   const guards = (ally ? shown : spells).some((s) => duelFamiliesOf(s).includes("guard"));
@@ -908,7 +908,7 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
                 <Info className="size-5 shrink-0 text-info-text" aria-hidden />
                 <span className="min-w-0 flex-1"><b className="block truncate text-sm leading-4">{spell.name[en]}</b><span className={cn("line-clamp-2 text-xs leading-[14px]", why ? "text-mustard-text" : "text-muted-foreground")} aria-live="polite">{why && can(spell) ? t(`poutchWhy_${why}`) : help}</span></span>
               </button>
-              {twin && <VariantButton to={twin} onClick={() => { edit(build, cls, { spells: pickOf(choices, new Set(spells.map((s) => s.id)), twin.id), deck: swapped(choices, build?.cls === cls ? build.deck : undefined, twin.id) }, "spells", setBuildId); setSel(twin.id); }} />}
+              {twin && <VariantButton to={twin} onClick={() => { edit(build, cls, { spells: pickOf(choices, new Set(spells.map((s) => s.id)), twin.id) }, "spells", setBuildId); setSel(twin.id); }} />}
               {damage && <b className="shrink-0 text-lg whitespace-nowrap text-[#ffb14a] tabular-nums">{damage}</b>}
             </>
           ) : (
@@ -972,7 +972,7 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
           {open === "gear" && (
             <>
               <SegmentedButtons label={t("poutchGear")} value={gearTab} onChange={setGearTab} items={[{ id: "stuff", label: t("gearTabStuff") }, { id: "items", label: t("gearTabItems") }, { id: "spells", label: t("gearTabSpells") }]} />
-              {gearTab === "spells" && cat && <SpellPicker narrow build={{ ...newBuild(""), ...(build as Build | null), cls, spells: !build?.cls || build.cls === cls ? build?.spells : undefined, deck: build?.cls === cls ? build.deck : undefined }} name={build ? buildName(build, lang) : ""} cat={cat} onChange={(l) => edit(build, cls, l, "spells", setBuildId)} />}
+              {gearTab === "spells" && cat && <SpellPicker narrow build={{ ...newBuild(""), ...(build as Build | null), cls, spells: !build?.cls || build.cls === cls ? build?.spells : undefined }} name="" cat={cat} onChange={(l) => edit(build, cls, { spells: l }, "spells", setBuildId)} />}
               {gearTab === "items" && cat && <WornItems build={build as Build | null} cat={cat} onPicking={setPicking} onChange={(b) => { edit(build, cls, { slots: b.slots, exo: b.exo, rune: b.rune, draco: b.draco, hand: b.hand, forged: b.forged }, "items", setBuildId); setSpent({ ap: 0, mp: 0 }); }} />}
               {gearTab === "stuff" && <>
               <ClassPicker names label={t("class")} classes={classOpts} value={cls} onChange={(v) => { setCls(v); setTab("class"); setQueue([]); act(0); setKept(null); setTraps([]); setAllies([]); setGrounds([]); setLater([]); setLife(null); if (buildId && !suits(build, v)) setBuildId(firstBuild(v, cat)); }} />

@@ -71,11 +71,11 @@ export function VariantButton({ to, onClick }: { to: SimSpell; onClick: () => vo
   const t = useTranslations("Dofus");
   const name = to.name[useLocale() === "en" ? 1 : 0];
   return (
-    <button type="button" onClick={onClick} aria-label={t("variantTake", { name })} title={t("variantTake", { name })} className="relative flex h-11 shrink-0 items-center gap-1.5 rounded-lg border border-white/25 px-1.5 text-left text-xs leading-tight hover:border-info/60 max-sm:flex-col max-sm:justify-center max-sm:gap-0.5 max-sm:text-[11px]">
+    <button type="button" onClick={onClick} aria-label={t("variantTake", { name })} title={t("variantTake", { name })} className="relative flex h-11 shrink-0 items-center gap-1.5 rounded-lg border border-white/25 px-1.5 text-left text-xs leading-tight hover:border-info/60">
       <ArrowLeftRight className="size-4 shrink-0 text-info-text max-sm:absolute max-sm:-top-1 max-sm:-left-1 max-sm:size-5 max-sm:rounded-full max-sm:bg-background max-sm:p-0.5" aria-hidden />
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={to.img} alt="" width={32} height={32} className="size-8 rounded-md object-cover max-sm:size-6" />
-      <span className="max-w-28"><span className="block text-muted-foreground max-sm:leading-none max-sm:text-foreground">{t("variantWord")}</span><b className="block truncate max-sm:hidden">{name}</b></span>
+      <img src={to.img} alt="" width={32} height={32} className="size-8 rounded-md object-cover" />
+      <span className="max-w-28 max-sm:hidden"><span className="block text-muted-foreground">{t("variantWord")}</span><b className="block truncate">{name}</b></span>
     </button>
   );
 }
