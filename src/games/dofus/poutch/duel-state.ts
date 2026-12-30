@@ -4,7 +4,7 @@ import { bonusOf, boosted, per, tally, total, type Active } from "./bonus";
 import type { Attacker, Element, PerElement, Target } from "./damage";
 import { PAIN, painOf, SACRIER, SWORDS } from "./blood";
 import { ARMOUR, ELEMENT, FECA, RES_OF, STARRY, UNCOVERED } from "./feca";
-import type { Deeds } from "./duel-worn";
+import type { Deeds } from "./duel-relics";
 import { inZone, key, same, type Cell, type Field } from "./grid";
 import { BANNER_LESS, ETENDARD, GUARD, GUARD_LESS, LANCE } from "./lance";
 import type { Hold, Laid, Moved, Places, Sprung, Who } from "./moves";
@@ -56,7 +56,7 @@ export type Duel = {
   seared?: string[];
   /** Who stands in each aura worn by a fighter, by player and aura (duel-bells.ts). */
   bells?: Record<string, number[]>;
-  /** What the items of each player remember, by seat (duel-worn.ts). */
+  /** What the items of each player remember, by seat (duel-relics.ts). */
   deeds?: Record<number, Deeds>;
 };
 /** Anyone on the board, as it is now, bonuses included. Heroes are 0, -1, -2 and so on by seat, summons count from 1. */

@@ -3,6 +3,7 @@ import { bonusOf, total } from "./bonus";
 import { PAIN } from "./blood";
 import { stack } from "./chain";
 import { bestElement, elementOf, hit, trapHits } from "./damage";
+import { shaken } from "./duel-relics";
 import { alter, crowd, heroId, onGround, reaches, sideOf, TAKES, unitOf, unitsOf, type Duel, type Held, type LaidBy, type Note, type Odds, type Seat, type Side, type Unit } from "./duel-state";
 import { dist, inZone, key, type Cell } from "./grid";
 import { sprungIn } from "./duel-script";
@@ -209,6 +210,7 @@ export function blast(d: Duel, mover: Unit, facing: Seat, sprung: Sprung[], roll
     next = { ...next, traps: next.traps.filter((t) => t.n !== laid.n) };
     const owner = unitOf(next, heroId(laid.seat));
     if (!owner) continue;
+    for (const [id, cells] of [[mover.id, s.meWent], [heroId(facing), s.went]]) if (cells > 0) { const w = shaken(next, id, owner.side, "shift"); next = w.duel; notes.push(...w.notes); }
     for (const r of s.reached) {
       const x = unitOf(next, r.who === "me" ? mover.id : r.who === "dummy" ? heroId(facing) : r.who);
       if (!x) continue;
@@ -217,6 +219,7 @@ export function blast(d: Duel, mover: Unit, facing: Seat, sprung: Sprung[], roll
       const n = owner.is.peaceful ? 0 : (h.range ? draw(h.range.min, h.range.max, roll) : 0) + h.push;
       if (n > 0) { const w = suffer(next, x.id, n); next = w.duel; for (const p of w.parts) notes.push({ id: p.id, at: p.id === x.id ? r.at : p.at, kind: "hurt", n: p.n, spell: laid.spell, by: "trap" }); }
       const odds = r.mp ? oddsOf(owner, x, "mp", r.mp, roll) : undefined;
+      if (h.push > 0 && n > 0) { const w = shaken(next, x.id, owner.side, "crash"); next = w.duel; notes.push(...w.notes); }
       const lost = r.mp ? drained(owner, x, "mp", r.mp, roll) : 0;
       const gave: Omit<Held, "seat">[] = [
         ...(lost ? [{ who: x.id, stat: "mp" as const, value: -lost, turns: 1, wait: 0, spell: laid.spell, n: AFTER }] : []),

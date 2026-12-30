@@ -1,3 +1,4 @@
+import { shaken } from "./duel-relics";
 import { BERSERK, costOf, DEEP, ends, PILLORY, RITUAL, SACRIFICE, SWORDS, type Flesh } from "./blood";
 import { total } from "./bonus";
 import { healIn, hurtIn, type Told } from "./duel-effects";
@@ -49,7 +50,8 @@ export function offered(d: Duel, u: Unit, s: SimSpell, from: Unit["at"]): Told {
 export function traded(d: Duel, a: number, b: number): Duel {
   const [x, y] = [unitOf(d, a), unitOf(d, b)];
   if (!x || !y || a === b || [x, y].some((u) => holdOf(u.is).port || u.mate?.creature.still)) return d;
-  return { ...d, players: alter(alter(d.players, a, (t) => ({ ...t, at: y.at, before: x.at })), b, (t) => ({ ...t, at: x.at, before: y.at })) };
+  const swapped = { ...d, players: alter(alter(d.players, a, (t) => ({ ...t, at: y.at, before: x.at })), b, (t) => ({ ...t, at: x.at, before: y.at })) };
+  return shaken(shaken(swapped, a, y.side, "port").duel, b, x.side, "port").duel;
 }
 
 /** Damage someone has just suffered. `by`: who struck, when it was a blow; `melee`: from beside. */

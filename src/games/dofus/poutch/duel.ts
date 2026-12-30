@@ -16,6 +16,7 @@ import { COPY, GOBS, isBeast, isCall, MARTINET, movedBy, ON_ITS_OWN, RELAY, WHIP
 import { linesOn, lostIn, rubbed, rushed, sentenced, shared, stormed } from "./duel-marks";
 import { gateOf, mayPass, wayFrom } from "./duel-portals";
 import { aurasIn, crowdedOut, bearing, dueIn, fateOf, firedIn, heldUp, missing, openedIn, passedIn, ranIn, searedIn, softly, struckIn, turnedIn } from "./duel-script";
+import { ivory, shaken } from "./duel-relics";
 import { dawnIn, duskIn, walkedIn, workedIn } from "./duel-worn";
 import { rankOf } from "./script";
 import { dist, inZone, key, reach, same, TRAINING, type Cell, type Field, type Reach } from "./grid";
@@ -215,11 +216,11 @@ export function strikeIn(all: Duel, caster: Unit, spell: SimSpell, aim: Cell): S
     const deal = (l: Hit[], crit: boolean) => {
       const r = spellHit(l, s.status === "random", u.atk, f.res, { ...by, crit });
       const less = (n: number) => (u.is.peaceful ? 0 : Math.max(0, Math.floor(n * kept) - (crit ? f.critRes : 0)));
-      const soft = (n: number) => softly(d, f, less(n), { by: u.id, melee: by.melee, el: lines[0] ? elementOf(lines[0].el, u.atk.chars) : null, weapon: !!s.weapon });
+      const soft = (n: number) => ivory(d, f.id, u.side, softly(d, f, less(n), { by: u.id, melee: by.melee, el: lines[0] ? elementOf(lines[0].el, u.atk.chars) : null, weapon: !!s.weapon }));
       return r && { min: soft(r.min), avg: soft(r.avg), max: soft(r.max) };
     };
     const steals = lines.filter((h) => h.kind === "steal").length / Math.max(1, lines.length);
-    return [{ id: f.id, at: f.at, away: by.away, melee: by.melee, normal: deal(lines, false), hard: hard.length ? deal(hard, true) : null, steals, push: u.is.peaceful || (f.guard.melee >= 100 && f.guard.ranged >= 100) ? 0 : pushHit(cells, u.atk, f.res), el: lines[0] ? elementOf(lines[0].el, u.atk.chars) : null }];
+    return [{ id: f.id, at: f.at, away: by.away, melee: by.melee, normal: deal(lines, false), hard: hard.length ? deal(hard, true) : null, steals, push: u.is.peaceful || (f.guard.melee >= 100 && f.guard.ranged >= 100) ? 0 : ivory(d, f.id, u.side, pushHit(cells, u.atk, f.res)), el: lines[0] ? elementOf(lines[0].el, u.atk.chars) : null }];
   });
   return { hits, end, crashes: end?.crashes ?? [], crit: s.crit.length ? Math.max(0, Math.min(100, s.critChance + u.crit)) / 100 : 0 };
 }
@@ -356,7 +357,12 @@ export function castIn(all: Duel, who: number, spell: SimSpell, aim: Cell, roll:
   then(heldUp(all, next, roll));
   then(aurasIn(all, next, roll));
   then(searedIn(all, next, roll));
-  if (next.over === null) then(workedIn(next, { who, crit: roll ? Number(crit) : chance, dead: unitsOf(all).filter((x) => gone.includes(x.id)), notes: [...notes],
+  if (!ran) {
+    for (const h of hurt) if (h.push > 0) then(shaken(next, h.id, u.side, "crash"));
+    const kinds = s.moves.map((m) => m.kind);
+    if (end) for (const x of foesOf(all, u.side)) { const to = x.id === facing ? end.dummy : end.allies.find((a) => a.n === x.id)?.at; if (to && !same(to, x.at)) then(shaken(next, x.id, u.side, kinds.some((k) => k === "push" || k === "pull" || k === "pushTo") ? "shift" : kinds.includes("carry") ? "carry" : "port")); }
+  }
+  if (next.over === null) then(workedIn(next, { who, was: all, crit: roll ? Number(crit) : chance, dead: unitsOf(all).filter((x) => gone.includes(x.id)), notes: [...notes],
     hurt: hurt.map((h) => { const x = hits.find((o) => o.id === h.id); return { id: h.id, n: h.n, push: h.push, melee: h.n > h.push && !!x?.melee, ranged: h.n > h.push && !x?.melee, el: x?.el ?? null }; }) }, roll));
   next = mourned(all, loosened(all, calmed(noted(all, tidied(next)))));
   // What the notes do not tell: erosion, range, resistances, poisons to come.
