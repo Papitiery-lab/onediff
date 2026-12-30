@@ -1,6 +1,5 @@
 import { useMemo } from "react";
 import type { Catalog } from "../catalog-lite";
-import { sampleFor } from "../examples";
 import starters from "../data/starters.json";
 import { buildName, type GalleryBuild } from "../gallery";
 import { encodeBuild, itemIcon, newBuild, SLOT_IDS, type SlotId } from "../model";
@@ -8,6 +7,7 @@ import type { AnyBuild } from "../poutch/setup";
 import { sheetOf } from "../poutch/sheet";
 import { spellsOf } from "../poutch/spells";
 import { creatureOf } from "../poutch/summons";
+import { sampleFor } from "./gear-picker";
 import { useBuilds } from "./my-data";
 
 export const OFFICIAL = starters as unknown as GalleryBuild[];
@@ -25,19 +25,18 @@ export const iconsOf = (build: AnyBuild | null, cat: Catalog): Partial<Record<Sl
 
 const LETTER = { e: "str", f: "int", w: "cha", a: "agi" } as const;
 /**
- * The elements of a class, the one it hits hardest with first, all its spells together: base damage for an AP, what a spell gains cast after cast included.
+ * The element a class hits hardest with, all its spells together: base damage for an AP, what a spell gains cast after cast included.
  * Close calls are common (the classes are balanced), so it only says what to wear first.
  */
-function elementsOf(classId: number): ("str" | "int" | "cha" | "agi")[] {
+export function mainElement(classId: number): "str" | "int" | "cha" | "agi" {
   const sum = { str: 0, int: 0, cha: 0, agi: 0 };
   for (const s of spellsOf(classId)) {
     if (s.common || s.status === "random") continue;
     const gain = s.buffs.reduce((n, b) => n + (b.stat === "base" ? b.min : 0), 0);
     for (const h of s.hits) if (h.el in LETTER) sum[LETTER[h.el as keyof typeof LETTER]] += ((h.min + h.max) / 2 + gain) / Math.max(1, s.ap);
   }
-  return (Object.keys(sum) as (keyof typeof sum)[]).sort((a, b) => sum[b] - sum[a]);
+  return (Object.keys(sum) as (keyof typeof sum)[]).reduce((a, b) => (sum[b] > sum[a] ? b : a));
 }
-export const mainElement = (classId: number) => elementsOf(classId)[0];
 
 /** Changing class keeps a gear of the player, and trades one of ours for what suits the new class. */
 export const suits = (build: AnyBuild | null, cls: string) => !!build && !OFFICIAL.some((b) => b.id === build.id) && (!build.cls || build.cls === cls);
@@ -52,13 +51,6 @@ export function firstBuild(slug: string, cat: Catalog): string {
   const open = [...(best && !best.cls ? [best] : []), ...all.filter((b) => b !== best && b.mode?.el?.[0] === el), ...all.filter((b) => b.mode?.el?.[0] !== el)];
   const needs = spellsOf(id).some((s) => !s.common && s.summon?.rows.some((x) => creatureOf(x.id, x.rank)?.slot));
   return (OFFICIAL.find((b) => b.cls === slug) ?? (needs ? open.find((b) => sheetOf(b, cat).summons >= 3) : undefined) ?? open[0])?.id ?? "";
-}
-
-/** Three examples for a class: the one it starts with, then its strongest other elements. */
-export function examplesFor(slug: string, cat: Catalog): GalleryBuild[] {
-  const first = OFFICIAL.find((b) => b.id === firstBuild(slug, cat));
-  const others = elementsOf(cat.classBySlug.get(slug)?.i ?? 0).filter((el) => el !== first?.mode?.el?.[0]).map((el) => sampleFor(OFFICIAL, slug, el));
-  return [first, ...others].filter((b) => b !== undefined).slice(0, 3);
 }
 
 /** A build in La Forge, a copy of it when it is not one the player saved. */
