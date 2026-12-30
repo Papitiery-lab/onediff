@@ -8,6 +8,7 @@ import { className as classLabel, type Catalog } from "../catalog-lite";
 import { exampleOf, KINDS, LEVELS, type Kind } from "../examples";
 import { buildName } from "../gallery";
 import type { AnyBuild } from "../poutch/setup";
+import { rivalsOf } from "../rivals";
 import { examplesFor, OFFICIAL, videoGears } from "./fight-builds";
 import { StatIcon } from "./stat-icon";
 
@@ -18,14 +19,18 @@ const CHIP = "min-h-11 rounded-lg border px-2 text-sm";
 const tone = (on: boolean) => (on ? "border-info bg-info/15 font-semibold" : "border-border bg-background hover:border-info/50");
 
 /** A gear to wear: the builds of the player first, then those seen in videos for the class, then examples of 1DIFF up to three in all, and the others by kind, element and level. */
-export function GearChoice({ value, cls, cat, saved, pasted, onChoose }: {
+export function GearChoice({ value, cls, cat, saved, computer, pasted, onChoose }: {
   value: string; cls: string; cat: Catalog; /** Those of the player, on this device or account. */ saved: readonly AnyBuild[];
+  /** For who the computer plays: its own gears take the place of those of the videos. */ computer?: boolean;
   /** A gear that is not saved, being worn or not. */ pasted?: AnyBuild | null; onChoose: (id: string) => void;
 }) {
   const t = useTranslations("Dofus");
   const lang = useLocale() as "fr" | "en";
   const examples = examplesFor(cls, cat);
-  const seen = videoGears(cls);
+  // One of the computer stays in sight once somebody else wears it.
+  const rivals = rivalsOf(cls);
+  const lent = !!computer || rivals.some((b) => b.id === value);
+  const seen = lent ? rivals : videoGears(cls);
   const [all, setAll] = useState(false);
   const [more, setMore] = useState(false);
   const [kind, setKind] = useState<Kind>("damage");
@@ -53,7 +58,7 @@ export function GearChoice({ value, cls, cat, saved, pasted, onChoose }: {
       )}
       {seen.length > 0 && (
         <div className="space-y-1.5">
-          <p className="text-sm font-semibold">{t("gearVideos")}</p>
+          <p className="text-sm font-semibold">{t("gearVideos")}{lent && <span className="font-normal text-muted-foreground"> {t("gearRivals")}</span>}</p>
           <ul className="space-y-1.5">{seen.map((b) => row(b.id, buildName(b, lang)))}</ul>
         </div>
       )}

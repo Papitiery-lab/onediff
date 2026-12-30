@@ -1,23 +1,28 @@
 import { BOUND_TO } from "../model";
 import type { BuffStat } from "../spell-damage";
-import type { Element } from "./damage";
-import { healIn, type Roll, type Told } from "./duel-effects";
+import { bestElement, hit, pushHit, type Element } from "./damage";
+import { blast, healIn, suffer, type Roll, type Told } from "./duel-effects";
 import { FRESH, IVORY, LAVASMITH, type Deeds } from "./duel-relics";
-import { heroId, sideOf, unitOf, unitsOf, type Duel, type Held, type Note, type Seat, type Unit } from "./duel-state";
+import { across, alter, crowd, heroId, placed, seenFrom, sideOf, unitAt, unitOf, unitsOf, type Duel, type Held, type Note, type Seat, type Unit } from "./duel-state";
 import { RES_OF } from "./feca";
-import { dist } from "./grid";
+import { dist, inside, key, sees } from "./grid";
+import { shoveMe, stepTo } from "./moves";
 
 /**
  * What Dofus, legendary items and prysmaradites do during a fight, as their own texts tell it (data/passives.json): at the start and at the end of a turn, after a cast, a blow,
  * a step, a kill. Each gives bonuses like those of a spell, whose `spell` is the item, below zero. Without dice, what luck decides counts for its chance.
  */
-type Blow = { /** Its caster. */ who: number; /** The fight before it. */ was: Duel; /** Chance that it was a critical hit: 0 or 1 once the dice rolled. */ crit: number; hurt: { id: number; n: number; push: number; melee: boolean; ranged: boolean; el: Element | null }[]; dead: Unit[]; notes: Note[] };
+type Blow = { /** Its caster. */ who: number; /** The fight before it. */ was: Duel; /** Chance that it was a critical hit: 0 or 1 once the dice rolled. */ crit: number; hurt: { id: number; n: number; push: number; melee: boolean; ranged: boolean; el: Element | null }[]; dead: Unit[]; notes: Note[]; /** Those it teleported, or made swap places. */ ported?: number[] };
 type Kit = {
   d: Duel; u: Unit; seat: Seat; level: number; deeds: Deeds; roll: Roll; first: boolean;
   foes: Unit[]; near: Unit[]; mates: Unit[];
   /** A bonus of the item. `cap`: the most its stacks give together. */
   give: (stat: BuffStat, value: number, turns: number, o?: { cap?: number; to?: number }) => void;
-  shield: (pct: number, turns?: number, cap?: number) => void; heal: (pct: number, to?: number) => void; lose: (pct: number) => void; use: (when: "now" | "once") => void; drop: (stat: BuffStat) => void;
+  shield: (pct: number, turns?: number, cap?: number) => void; heal: (pct: number, to?: number) => void; lose: (pct: number) => void; use: (when: "now" | "once", which?: number) => void; drop: (stat: BuffStat) => void;
+  /** A poison of this base damage, `cap` of them at most. No element: the best one. */ poison: (base: number, el: Element | null, turns: number, to: number, cap: number) => void;
+  /** Pushed away from who wears it, an obstacle hurting as usual. */ shove: (x: Unit, cells: number) => void;
+  /** Teleported beside itself at random, or swapped with who is there. False when it cannot move. */ hop: () => boolean;
+  /** Works again from this turn on (0: right away). */ rest: (turn: number) => void; ready: boolean;
 };
 type Rule = Partial<{
   start: (k: Kit) => void; end: (k: Kit) => void; walk: (k: Kit, cells: number) => void;
@@ -42,6 +47,8 @@ const half = (u: Unit) => u.hp / u.max;
 /** The fighters it reaches in % of life, or the ones who just fell. */
 const fell = (k: Kit, b: Blow, only: "hero" | "all" = "hero") => b.dead.filter((x) => x.side !== k.u.side && (only === "all" || x.hero));
 
+const around = (k: Kit) => k.mates.filter((x) => dist(x.at, k.u.at) <= 3).forEach((x) => k.heal(6, x.id));
+
 export const WORN: Record<number, Rule> = {
   // Dofus
   694: { struck: (k) => k.give("finalDmg", 1, 2, { cap: 10 }) },
@@ -51,7 +58,12 @@ export const WORN: Record<number, Rule> = {
   972: { cast: (k, b) => { for (const s of ["ap", "mp"] as const) if (b.who !== k.u.id && b.notes.some((n) => n.id === k.u.id && n.kind === s && (n.n < 0 || n.odds))) k.give(s === "ap" ? "apDodge" : "mpDodge", 25, 1, { cap: 25 }); } },
   6980: { start: (k) => (k.deeds.hurt ? k.give("lock", 20, 1) : k.give("finalDmg", 10, 1)) },
   7112: { strike: (k) => k.give("dmg", 20, 1, { cap: 20 }), end: (k) => { if (!k.deeds.blows) k.shield(100); } },
-  7114: { strike: (k, _, on) => { if (on.some((h) => h.melee)) k.give("rangedDmg", 2, 3, { cap: 10 }); if (on.some((h) => h.ranged)) k.give("meleeDmg", 2, 3, { cap: 10 }); } },
+  7114: { strike: (k, b, on) => {
+    // Both at once this turn: the next attack poisons, every other turn, or sooner when it brings down who it poisoned.
+    const did = (s: BuffStat) => k.d.active.some((a) => a.who === k.u.id && a.spell === -7114 && a.stat === s && a.turns === 3);
+    if (k.ready && did("rangedDmg") && did("meleeDmg")) { on.forEach((h) => k.poison(16, h.el, 2, h.id, 2)); k.rest(k.d.turn + 2); }
+    if (b.dead.some((x) => b.was.active.some((a) => a.who === x.id && a.spell === -7114 && a.stat === "poison"))) k.rest(0);
+    if (on.some((h) => h.melee)) k.give("rangedDmg", 2, 3, { cap: 10 }); if (on.some((h) => h.ranged)) k.give("meleeDmg", 2, 3, { cap: 10 }); } },
   // Played while the blow lands: duel-relics.ts.
   [IVORY]: {}, [LAVASMITH]: {},
   7754: { start: (k) => (k.deeds.hurt ? k.give("flee", 20, 1) : k.give("ap", 1, 1)) },
@@ -78,12 +90,21 @@ export const WORN: Record<number, Rule> = {
   20361: { struck: (k, b, h) => { const far = h.ranged ? Math.min(11, dist(k.u.at, unitOf(k.d, b.who)?.at ?? k.u.at)) : 0; k.shield(10 * far); k.give("rangedDmg", -far, 1); } },
   20362: { struck: (k, _, h) => { if (!h.el || h.el === "neutral") return; const worn = k.d.active.filter((a) => a.who === k.u.id && a.spell === -20362).reduce((n, a) => n + a.value, 0); if (worn < 20) k.give(RES_OF[h.el], 4, 2, { cap: 20 }); } },
   20363: { start: (k) => { if (k.d.turn % 2) k.give("mp", 2, 1); } },
+  20364: { start: (k) => [...k.near, ...k.mates.filter((x) => dist(x.at, k.u.at) === 1)].forEach((x) => k.shove(x, 2)), end: (k) => [...k.near, ...k.mates.filter((x) => dist(x.at, k.u.at) === 1)].forEach((x) => k.shove(x, 2)) },
+  20365: { start: (k) => { if (k.hop()) { k.give("mp", 1, 1); k.give("crit", 10, 1); } else { k.give("flee", 40, 1); k.give("pushDmg", 40, 1); } } },
+  // Its glyph is played as what it gives to those who stand in it when the turn ends.
+  20357: { end: (k) => { if (k.foes.some((x) => !x.is.hidden && sees(k.u.at, x.at, new Set([...crowd(k.d, k.u.id)].filter((c) => c !== key(x.at)))))) [k.u, ...k.mates].filter((x) => Math.abs(x.at.x - k.u.at.x) <= 1 && Math.abs(x.at.y - k.u.at.y) <= 1).forEach((x) => k.give("taken", -10, 1, { cap: 10, to: x.id })); } },
   20366: { end: (k) => k.near.slice(0, 4).forEach((x) => { k.give("flee", -60, 2, { cap: 60, to: x.id }); k.give("spellDmg", 1, 2, { cap: 4 }); }) },
+  // Back over 90% of its life after having been under.
+  22412: { life: (k) => { if (half(k.u) < 0.9) { if (k.ready) k.rest(999); } else if (!k.ready) { k.rest(0); k.foes.filter((x) => dist(x.at, k.u.at) <= 2).forEach((x) => k.poison(18, null, 2, x.id, 1)); } } },
   22368: { end: (k) => k.near.forEach((x) => k.give("mp", -2, 1, { to: x.id })), cast: (k, b) => k.give("mp", fell(k, b).length, -1, { cap: 5 }) },
   23408: { start: (k) => { if (k.d.turn <= 5) k.shield(100); }, cast: (k, b) => { if (k.d.turn <= 5 && b.who === k.u.id) for (const x of fell(k, b, "all")) k.shield(x.hero ? 300 : 100, 2); } },
   32114: { start: (k) => [k.u, ...k.mates].forEach((x) => k.give("finalDmg", Math.min(4, fighters(k.foes).length), 1, { to: x.id })) },
   32116: { walk: (k, n) => k.give("pushDmg", 6 * n, 2), end: (k) => k.mates.forEach((x) => k.give("mp", 1, 1, { to: x.id })) },
   32117: { start: (k) => [k.u, ...k.mates, ...k.foes].forEach((x) => { k.give("erosion", 4, 1, { to: x.id }); k.give("taken", 4, 1, { to: x.id }); }), cast: (k, b) => { if (b.who === k.u.id) for (const x of fell(k, b, "all")) { k.heal(x.hero ? 20 : 5); k.give("finalDmg", 10, 1, { cap: 10 }); } } },
+  // Once a turn for its shields, once for its blows at close range.
+  32118: { cast: (k, b) => { if (b.who === k.u.id && !k.deeds.now.includes(2) && b.notes.some((n) => n.kind === "shield" && unitOf(k.d, n.id)?.side === k.u.side)) { k.use("now", 2); around(k); } }, strike: (k, _, on) => { if (!k.deeds.now.includes(1) && on.some((h) => h.melee)) { k.use("now", 1); around(k); } } },
+  32119: { cast: (k, b) => { if (!k.deeds.now.includes(1) && b.ported?.includes(k.u.id)) { k.use("now", 1); k.give("ap", 1, 1); } } },
   32121: { strike: (k, _, on) => new Set(on.map((h) => h.el)).forEach((el) => { if (el && el !== "neutral") k.give(el === "earth" || el === "water" ? "mpLoss" : "apLoss", 5, 2, { cap: 40 }); }) },
   32163: { start: (k) => [k.u, ...k.mates].forEach((x) => k.give(RES, Math.min(4, fighters(k.foes).length), 1, { to: x.id })) },
   // Prysmaradites, all about the first turns
@@ -101,7 +122,7 @@ export const WORN: Record<number, Rule> = {
   22024: { start: (k) => { if (k.first) k.give("taken", -80, 1); } },
 };
 /** Items of which only a part is played, or whose rest has no use here. The others of data/passives.json are not played at all. */
-const PARTLY = new Set([7112, 7114, 20354, 20355, 26066, 31794]);
+const PARTLY = new Set([7112, 20354, 20355, 20357, 26066, 31794, 32119]);
 export const playedHow = (item: number): "all" | "part" | "no" => (!WORN[item] ? "no" : PARTLY.has(item) ? "part" : "all");
 /** What a build brings of them. */
 export const wornOf = (slots: Partial<Record<string, number | null>> | undefined) => [...new Set(Object.values(slots ?? {}).map((i) => (i == null ? i : BOUND_TO[i] ?? i)).filter((i): i is number => i != null && !!WORN[i]))];
@@ -144,8 +165,36 @@ function each(all: Duel, seat: Seat, roll: Roll, notes: Note[], f: (r: Rule, k: 
       shield: (pct, turns = 1, cap) => { const n = Math.floor((pct * k.level) / 100); k.give("shield", n, turns, { cap: cap && (cap * k.level) / 100 }); note(u.id, "shield", n); },
       heal: (pct, to = u.id) => { const x = unitOf(d, to); if (!x || pct <= 0) return; const r = healIn(d, to, Math.floor((x.max * pct) / 100)); d = r.duel; note(to, "heal", r.n); },
       lose: (pct) => { const n = Math.floor((u.max * pct) / 100); d = { ...d, players: d.players.map((t, i) => (i === seat ? { ...t, hp: Math.max(1, t.hp - n) } : t)) }; notes.push({ id: u.id, at: u.at, kind: "hurt", n, spell: -item, by: "turn", own: true }); },
-      use: (when) => { const now = d.deeds?.[seat] ?? FRESH; const n = mine(now[when]).length + 1; d = { ...d, deeds: { ...d.deeds, [seat]: { ...now, [when]: [...now[when], item * 10 + n] } } }; },
+      use: (when, which) => { const now = d.deeds?.[seat] ?? FRESH; const n = which ?? mine(now[when]).length + 1; d = { ...d, deeds: { ...d.deeds, [seat]: { ...now, [when]: [...now[when], item * 10 + n] } } }; },
       drop: (stat) => { d = { ...d, active: d.active.filter((a) => !(a.who === u.id && a.spell === -item && a.stat === stat)) }; },
+      poison: (base, el, turns, to, cap) => { const x = unitOf(d, to); const n = x && hit(base, el ?? bestElement(u.atk.chars), u.atk, { ...x.res, taken: 0 }); if (n) k.give("poison", n, turns, { cap: n * cap, to }); },
+      shove: ({ id }, cells) => {
+        const x = unitOf(d, id);
+        if (!x || x.on !== null || x.mate?.creature.rooted || d.over !== null) return;
+        const { end, crash } = shoveMe("push", cells, u.at, seenFrom(d, x));
+        d = { ...d, players: placed(d, x, end) };
+        if (end.sprung.length) { const r = blast(d, x, across(d, x.side), end.sprung, roll); d = r.duel; notes.push(...r.notes); }
+        const n = x.side === u.side ? 0 : pushHit(crash, u.atk, x.res);
+        if (n) { const r = suffer(d, id, n); d = r.duel; for (const p of r.parts) notes.push({ id: p.id, at: p.at, kind: "hurt", n: p.n, spell: -item, by: "turn" }); }
+      },
+      hop: () => {
+        if (!roll || u.on !== null || u.is.rooted || u.is.fixed || u.is.grounded) return false;
+        const [dx, dy] = [[1, 0], [-1, 0], [0, 1], [0, -1]][Math.min(3, Math.floor(roll() * 4))];
+        const to = { x: u.at.x + dx, y: u.at.y + dy };
+        if (!inside(to, d.field) || d.walls.has(key(to))) return false;
+        const there = unitAt(d, to);
+        if (there) {
+          if (there.is.rooted || there.is.fixed || there.is.grounded || there.mate?.creature.still) return false;
+          d = { ...d, players: alter(alter(d.players, u.id, (x) => ({ ...x, before: x.at, at: to })), there.id, (x) => ({ ...x, before: x.at, at: u.at })) };
+          return true;
+        }
+        const end = stepTo("me", to, seenFrom(d, u));
+        d = { ...d, players: placed(d, u, end) };
+        if (end.sprung.length) { const r = blast(d, u, across(d, u.side), end.sprung, roll); d = r.duel; notes.push(...r.notes); }
+        return true;
+      },
+      rest: (turn) => { const now = d.deeds?.[seat] ?? FRESH; d = { ...d, deeds: { ...d.deeds, [seat]: { ...now, rest: { ...now.rest, [item]: turn } } } }; },
+      ready: (deeds.rest?.[item] ?? 0) <= d.turn,
     };
     f(WORN[item], k);
   }

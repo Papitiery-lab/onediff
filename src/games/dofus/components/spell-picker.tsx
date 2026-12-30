@@ -34,7 +34,7 @@ export function SpellPicker({ build, name, cat, narrow = false, onChange }: { /*
   const choices = useMemo(() => choicesOf(spellsOf(classId)), [classId]);
   const sheet = useMemo(() => sheetOf(build, cat), [build, cat]);
   const el = elementsIn(sheet, build.mode);
-  const chosen = choices.map((c) => takenIn(c, build.spells, el, build.level));
+  const chosen = choices.map((c) => takenIn(c, build.spells, el, build.level, true, sheet.atk.pushDamage));
   const taken = new Set(chosen.map((s) => s.id));
   const elements = el.map((k) => t(EL_NAME[k])).join(", ");
   const shown = choices.filter((c, i) => (filter === "mine" ? c.some((s) => hitsIn(s).some((k) => el.includes(k))) : filter === "changed" ? chosen[i] !== c[0] : true));

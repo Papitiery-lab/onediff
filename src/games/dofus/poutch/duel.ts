@@ -362,7 +362,9 @@ export function castIn(all: Duel, who: number, spell: SimSpell, aim: Cell, roll:
     const kinds = s.moves.map((m) => m.kind);
     if (end) for (const x of foesOf(all, u.side)) { const to = x.id === facing ? end.dummy : end.allies.find((a) => a.n === x.id)?.at; if (to && !same(to, x.at)) then(shaken(next, x.id, u.side, kinds.some((k) => k === "push" || k === "pull" || k === "pushTo") ? "shift" : kinds.includes("carry") ? "carry" : "port")); }
   }
-  if (next.over === null) then(workedIn(next, { who, was: all, crit: roll ? Number(crit) : chance, dead: unitsOf(all).filter((x) => gone.includes(x.id)), notes: [...notes],
+  const jumped = !ran && s.moves.some((m) => ["jump", "swap", "mirror", "mirrorTarget", "mirrorCenter", "back"].includes(m.kind));
+  const ported = ran ? [...ran.ported] : jumped ? unitsOf(next).filter((x) => { const was = unitOf(all, x.id)?.at; return was && !same(was, x.at); }).map((x) => x.id) : [];
+  if (next.over === null) then(workedIn(next, { ported, who, was: all, crit: roll ? Number(crit) : chance, dead: unitsOf(all).filter((x) => gone.includes(x.id)), notes: [...notes],
     hurt: hurt.map((h) => { const x = hits.find((o) => o.id === h.id); return { id: h.id, n: h.n, push: h.push, melee: h.n > h.push && !!x?.melee, ranged: h.n > h.push && !x?.melee, el: x?.el ?? null }; }) }, roll));
   next = mourned(all, loosened(all, calmed(noted(all, tidied(next)))));
   // What the notes do not tell: erosion, range, resistances, poisons to come.
@@ -540,7 +542,7 @@ export function passTurn(d: Duel, roll: Roll = null): Told {
   if (next.portals?.some((p) => p.off && p.seat === playing)) next = { ...next, portals: next.portals.map((p) => { const { off, ...open } = p; return off && p.seat === playing ? open : p; }) };
   // An edge catches everybody once a turn.
   if (next.grounds.some((g) => g.edge)) next = { ...next, grounds: next.grounds.map((g) => (g.edge ? { ...g, edge: { ...g.edge, done: [] } } : g)) };
-  { const r = dawnIn(next, playing, roll); next = r.duel; notes.push(...r.notes); }
+  { const r = dawnIn(next, playing, roll); next = r.duel.players.some((t) => t.hp <= 0 || t.mates.some((m) => m.hp <= 0)) ? bury(r.duel).duel : r.duel; notes.push(...r.notes); }
   const due = next.later?.find((l) => l.seat === playing);
   if (due) { const r = eclipsed(next, due, roll); next = r.duel; notes.push(...r.notes); }
   if (next.over !== null) return { duel: next, notes };

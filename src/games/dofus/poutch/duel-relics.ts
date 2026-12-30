@@ -5,7 +5,7 @@ import { coverOf, heroId, sideOf, unitOf, type Duel, type Held, type Note, type 
  * TO CHECK in the game: which attack out of five the Ivoire softens (here the fifth), and how long the shield of the Forgelave lasts (here until the next turn of who wears it).
  */
 /** What the items of a player remember. */
-export type Deeds = { /** Attacked since its last turn began. */ hurt: boolean; /** Attacks of this turn that dealt damage. */ blows: number; /** MP used this turn. */ mp: number; /** What works once a turn, and was used. */ now: number[]; /** What works once a fight, and was used. */ once: number[]; /** Attacks taken since the fight began. */ took?: number };
+export type Deeds = { /** Attacked since its last turn began. */ hurt: boolean; /** Attacks of this turn that dealt damage. */ blows: number; /** MP used this turn. */ mp: number; /** What works once a turn, and was used. */ now: number[]; /** What works once a fight, and was used. */ once: number[]; /** Attacks taken since the fight began. */ took?: number; /** What only works again later: the turn it does, by item. */ rest?: Record<number, number> };
 export const FRESH: Deeds = { hurt: false, blows: 0, mp: 0, now: [], once: [] };
 export const IVORY = 7115;
 export const LAVASMITH = 19398;
