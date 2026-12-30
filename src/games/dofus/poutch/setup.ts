@@ -33,10 +33,10 @@ export function randomFoe(builds: AnyBuild[], classes: string[], level: number, 
   return { cls, buildId: one(seen.length ? seen : near)?.id ?? "", sex: roll() < 0.5 ? "m" : "f" };
 }
 
-/** The same fight with `size` players a side: who is there stays, the others are drawn at random, each of another class. */
-export function resized(s: Setup, size: number, builds: AnyBuild[], classes: string[], level: number, roll: () => number): Setup {
+/** The same fight with `size` players a side: who is there stays, the teammates of last time come back, the others are drawn at random, each of another class. */
+export function resized(s: Setup, size: number, builds: AnyBuild[], classes: string[], level: number, roll: () => number, mates: Fighter[] = []): Setup {
   const seats = s.seats.slice(0, size * 2);
-  while (seats.length < size * 2) seats.push(randomFoe(builds, classes, level, seats.map((x) => x.cls), roll));
+  while (seats.length < size * 2) seats.push((seats.length % 2 === 0 && mates[seats.length / 2 - 1]) || randomFoe(builds, classes, level, seats.map((x) => x.cls), roll));
   return { ...s, seats };
 }
 /** Draws again who plays across. */

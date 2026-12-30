@@ -216,11 +216,11 @@ export function strikeIn(all: Duel, caster: Unit, spell: SimSpell, aim: Cell): S
     const deal = (l: Hit[], crit: boolean) => {
       const r = spellHit(l, s.status === "random", u.atk, f.res, { ...by, crit });
       const less = (n: number) => (u.is.peaceful ? 0 : Math.max(0, Math.floor(n * kept) - (crit ? f.critRes : 0)));
-      const soft = (n: number) => ivory(d, f.id, u.side, softly(d, f, less(n), { by: u.id, melee: by.melee, el: lines[0] ? elementOf(lines[0].el, u.atk.chars) : null, weapon: !!s.weapon }));
+      const soft = (n: number) => ivory(d, f.id, u.side, softly(d, f, less(n), { by: u.id, melee: by.melee, el: lines[0] ? elementOf(lines[0].el, u.atk.chars) : null, weapon: !!s.weapon }), u.id);
       return r && { min: soft(r.min), avg: soft(r.avg), max: soft(r.max) };
     };
     const steals = lines.filter((h) => h.kind === "steal").length / Math.max(1, lines.length);
-    return [{ id: f.id, at: f.at, away: by.away, melee: by.melee, normal: deal(lines, false), hard: hard.length ? deal(hard, true) : null, steals, push: u.is.peaceful || (f.guard.melee >= 100 && f.guard.ranged >= 100) ? 0 : ivory(d, f.id, u.side, pushHit(cells, u.atk, f.res)), el: lines[0] ? elementOf(lines[0].el, u.atk.chars) : null }];
+    return [{ id: f.id, at: f.at, away: by.away, melee: by.melee, normal: deal(lines, false), hard: hard.length ? deal(hard, true) : null, steals, push: u.is.peaceful || (f.guard.melee >= 100 && f.guard.ranged >= 100) ? 0 : ivory(d, f.id, u.side, pushHit(cells, u.atk, f.res), u.id), el: lines[0] ? elementOf(lines[0].el, u.atk.chars) : null }];
   });
   return { hits, end, crashes: end?.crashes ?? [], crit: s.crit.length ? Math.max(0, Math.min(100, s.critChance + u.crit)) / 100 : 0 };
 }
@@ -366,6 +366,8 @@ export function castIn(all: Duel, who: number, spell: SimSpell, aim: Cell, roll:
   const ported = ran ? [...ran.ported] : jumped ? unitsOf(next).filter((x) => { const was = unitOf(all, x.id)?.at; return was && !same(was, x.at); }).map((x) => x.id) : [];
   if (next.over === null) then(workedIn(next, { ported, who, was: all, crit: roll ? Number(crit) : chance, dead: unitsOf(all).filter((x) => gone.includes(x.id)), notes: [...notes],
     hurt: hurt.map((h) => { const x = hits.find((o) => o.id === h.id); return { id: h.id, n: h.n, push: h.push, melee: h.n > h.push && !!x?.melee, ranged: h.n > h.push && !x?.melee, el: x?.el ?? null }; }) }, roll));
+  // What an item sends back, or a creature that bursts, may bring somebody down.
+  if (next.over === null && next.players.some((t, i) => (t.hp <= 0 && !next.out.includes(i)) || t.mates.some((m) => m.hp <= 0))) { const more = bury(next); next = more.duel; gone.push(...more.gone); }
   next = mourned(all, loosened(all, calmed(noted(all, tidied(next)))));
   // What the notes do not tell: erosion, range, resistances, poisons to come.
   const told = new Set(all.active);

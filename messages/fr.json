@@ -2969,11 +2969,11 @@
     "link": "Confidentialité",
     "account": {
       "title": "Si tu crées un compte",
-      "body": "<p>On garde <strong>ton identifiant de connexion</strong> : ton numéro et ton pseudo Steam ou Discord (jamais ton mot de passe de ces services, et pas ton e-mail Discord), ou ton <strong>adresse e-mail</strong> et un <strong>pseudo</strong> si tu te connectes par lien e-mail ou avec un mot de passe. Un mot de passe n'est jamais gardé en clair : on ne conserve qu'une empreinte chiffrée.</p><p>On garde aussi ce que tu ajoutes toi-même : tes comptes de jeu liés (Steam, Battle.net, Riot…), tes comptes favoris, tes badges, tes pronostics et ton solde de 1Coins (une monnaie fictive), tes builds et tes drafts. Ton pseudo peut apparaître dans les classements.</p>"
+      "body": "<p>On garde <strong>ton identifiant de connexion</strong> : ton numéro et ton pseudo Steam ou Discord (jamais ton mot de passe de ces services, et pas ton e-mail Discord), ou ton <strong>adresse e-mail</strong> et un <strong>pseudo</strong> si tu te connectes par lien e-mail ou avec un mot de passe. Un mot de passe n'est jamais gardé en clair : on ne conserve qu'une empreinte chiffrée.</p><p>On garde aussi ce que tu ajoutes toi-même : tes comptes de jeu liés (Steam, Battle.net, Riot…), tes comptes favoris, tes badges, tes pronostics et ton solde de 1Coins (une monnaie fictive), tes builds et tes drafts, tes équipements et tes combats Dofus. Ton pseudo peut apparaître dans les classements.</p>"
     },
     "noAccount": {
       "title": "Sans compte",
-      "body": "<p>Rien n'est enregistré à ton sujet dans notre base. Ton navigateur garde seulement tes réglages (langue, mode jour ou nuit) et quelques préférences d'outils, comme tes erreurs au quiz. Pour freiner les abus, l'adresse IP des demandes sensibles (connexion, vote) est comptée un jour au plus, puis effacée.</p>"
+      "body": "<p>Rien n'est enregistré à ton sujet dans notre base. Ton navigateur garde seulement tes réglages (langue, mode jour ou nuit) et quelques préférences d'outils, comme tes erreurs au quiz. Tes équipements, tes combats et tes derniers réglages Dofus restent eux aussi dans ton navigateur : ils ne nous parviennent que si tu te connectes à un compte. Pour freiner les abus, l'adresse IP des demandes sensibles (connexion, vote) est comptée un jour au plus, puis effacée.</p>"
     },
     "where": {
       "title": "Où sont tes données",
@@ -2981,7 +2981,7 @@
     },
     "gameData": {
       "title": "Données de jeu",
-      "body": "<p>Les parties, classements et résultats e-sport affichés viennent de sources publiques (aoe4world, Riot Games, Blizzard, Liquipedia, aoe4guides, Raider.io, Warcraft Logs, Limitless…). Ce sont des données que les joueurs ont déjà rendues publiques dans ces jeux.</p>"
+      "body": "<p>Les parties, classements et résultats e-sport affichés viennent de sources publiques (aoe4world, Riot Games, Blizzard, Liquipedia, aoe4guides, Raider.io, Warcraft Logs, Limitless, KTArena…). Ce sont des données que les joueurs ont déjà rendues publiques dans ces jeux.</p><p>Pour Dofus, les objets, les sorts et les cartes décrivent le jeu, pas les joueurs. Les équipements vus en vidéo citent leur créateur avec un lien vers sa vidéo : s'il souhaite en être retiré, il lui suffit d'écrire à <mail>{email}</mail>.</p>"
     },
     "cookies": {
       "title": "Cookies",
@@ -8416,7 +8416,8 @@
     "koliSkill_1": "Solide",
     "koliSkill_2": "Redoutable",
     "koliStart": "Lancer le combat",
-    "koliNotPlayed": "Pas encore dans ce mode : les sorts qui portent ou lancent, l'invisibilité, et les dégâts de tes sorts sur tes propres alliés. Dégâts, soins et tacle provisoires.",
+    "koliNotPlayed": "Dégâts, soins et tacle provisoires : nos formules restent à comparer avec le jeu.",
+    "koliOtherBuilds": "Autres classes ({n})",
     "koliNoEffect": "Rien à toucher ici",
     "koliCrit": "Coup critique",
     "koliHealed": "+{n} PV",
