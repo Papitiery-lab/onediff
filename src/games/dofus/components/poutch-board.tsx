@@ -23,7 +23,7 @@ export type Tint = "range" | "blocked" | "zone" | "walk" | "held";
 export const FILL: Record<Tint, string> = { range: "rgba(59,130,246,.62)", blocked: "rgba(59,130,246,.2)", zone: "rgba(239,68,68,.72)", walk: "rgba(34,160,84,.55)", held: "rgba(196,140,0,.82)" };
 
 /** A trap on the board. `n`: its rank, 0 for the one being aimed. `glyph`: whose it is, for a glyph; it has no jaws and no rank. */
-export type TrapMark = { /** Its drawing, when it has one of its own. */ art?: TrapArt | null; n: number; at: Cell; cells: Cell[]; color: string; label: string; glyph?: "me" | "foe"; /** A wall between bombs, a portal, or an aura around a fighter: `foe` when it is the other side's, `off` when nothing goes through, `id` its own key. */ kind?: "fire" | "portal" | "aura"; foe?: boolean; off?: boolean; id?: string; /** Where one comes out of this portal. */ out?: Cell };
+export type TrapMark = { /** The official icon of the spell that laid it, shown on the plate instead of the jaws. */ icon?: string; /** Its drawing, when it has one of its own. */ art?: TrapArt | null; n: number; at: Cell; cells: Cell[]; color: string; label: string; glyph?: "me" | "foe"; /** A wall between bombs, a portal, or an aura around a fighter: `foe` when it is the other side's, `off` when nothing goes through, `id` its own key. */ kind?: "fire" | "portal" | "aura"; foe?: boolean; off?: boolean; id?: string; /** Where one comes out of this portal. */ out?: Cell };
 
 /** A laid trap, drawn by 1DIFF: open jaws lying on the ground, with the order they were laid in. */
 function TrapMarks({ trap }: { trap: TrapMark }) {
@@ -84,7 +84,12 @@ function TrapMarks({ trap }: { trap: TrapMark }) {
     <g role={trap.n ? "img" : undefined} aria-label={trap.n ? `${trap.n}. ${trap.label}` : undefined} opacity={trap.n ? 1 : 0.75}>
       {trap.cells.map((c) => <polygon key={key(c)} points={diamond(c, 0.9)} fill={trap.color} fillOpacity={0.3} stroke={trap.color} strokeWidth={1.8} strokeDasharray={trap.n ? undefined : "4 3"} />)}
       <g transform={`translate(${x} ${y})`} strokeLinejoin="round">
-        {trap.art ? <TrapFigure art={trap.art} color={trap.color} /> : <>
+        {trap.art ? <TrapFigure art={trap.art} color={trap.color} /> : trap.icon ? (
+          <>
+            <ellipse rx={15} ry={7.5} fill="#1d1420" stroke={trap.color} strokeWidth={2.2} />
+            <g transform="scale(1 .62)"><image href={trap.icon} x={-10} y={-10} width={20} height={20} /></g>
+          </>
+        ) : <>
         <ellipse rx={14} ry={7} fill="#1d1420" stroke={trap.color} strokeWidth={2} />
         <path d="M-12 -3L-9 1.5L-6.5 -5L-3 0L0 -6.5L3 0L6.5 -5L9 1.5L12 -3M-12 3L-9 -0.5L-6.5 5L-3 1L0 6.5L3 1L6.5 5L9 -0.5L12 3" fill="none" stroke="#f1ece0" strokeWidth={1.5} /></>}
         {trap.n > 0 && (
