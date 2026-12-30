@@ -17,7 +17,6 @@ import { worthOf, type Ally, type Summoner, type Worth } from "./summons";
  * computer can try things out. Same formulas as the Poutch, and just as provisional.
  *
  * This file: who is on the board and what they are worth. duel-effects.ts: heals, shields, AP and MP taken, poisons, traps. duel.ts: what a player can do.
- * Not played, and said on the screen: carrying and throwing, damage taken for or shared with another, the states that only one class uses (Téléfrag, Rage...), and what a spell does to one's own side.
  */
 export type Side = 0 | 1;
 /** Where a player sits: 0 and 1 face each other, then 2 (with 0), 3 (with 1), and so on. */
