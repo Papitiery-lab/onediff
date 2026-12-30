@@ -2,7 +2,7 @@ import { BOMBS } from "./duel-bombs";
 import { bonusOf, boosted, total } from "./bonus";
 import { elementOf, hit, pushHit, spellHit, type Attacker, type Element, type Target } from "./damage";
 import { birthsIn, castIn, costIn, foesOf, friendsOf, heroId, homeOnly, lanceIn, limitIn, maxRange, onGround, refusalIn, roadsOf, sideOf, unitOf, unitsOf, usable, veiled, walkIn, type Duel, type Ground, type LaidBy, type Seat, type Unit } from "./duel";
-import { dist, flood, inZone, key, sees, type Cell } from "./grid";
+import { dist, flood, inside, inZone, key, sees, type Cell } from "./grid";
 import { STATE_KINDS, type BuffStat, type State } from "../spell-damage";
 import { EL, LAUNCHES } from "./script";
 import { outside, planOf } from "./plans";
@@ -197,6 +197,42 @@ function judge(seat: Seat, start: Duel, planned = true) {
   };
   /** The way to the closest player across. */
   const nearest = (d: Duel, at: Cell) => Math.min(FAR, ...heroes(d).map((u) => road(u.at, at)));
+  /** How far the best attacks of the player strike, when they need to see. Null when some do not: hiding is no cover then. */
+  const eye = (() => {
+    const { sheet, spells } = self.hero;
+    const l = spells.filter((s) => usable(s) && s.hits.length).map((s) => ({ s, w: (spellHit(s.hits, s.status === "random", sheet.atk, NONE)?.avg ?? 0) / Math.max(1, s.ap) }));
+    const good = l.filter((x) => x.w >= Math.max(0, ...l.map((y) => y.w)) * 0.6).map((x) => x.s);
+    return !good.length || good.some((s) => s.range.sight === false && s.range.max > 3) ? null : { far: Math.max(...good.map((s) => s.range.max + (s.rangeBoost ? sheet.range : 0))), mp: sheet.mp };
+  })();
+  /** Nobody has aimed at a player across for two turns: waiting behind a wall is good while the others come, not when nobody does. */
+  const stale = start.turn > 2 && !start.players.some((p, i) => p.casts.some((c) => c.turn >= start.turn - 1 && c.on !== null && foesOf(start, sideOf(i as Seat)).some((u) => u.hero && u.id === c.on)));
+  const views = new Map<string, Map<string, number>>();
+  /** The steps from each cell to one where this target can be struck. Its own creatures that never move stand in the way like walls. */
+  const toSee = (to: Cell, still: string[]) => {
+    const id = `${key(to)}|${still.join()}`;
+    let m = views.get(id);
+    if (m) return m;
+    const walls = still.length ? new Set([...start.walls, ...still]) : start.walls;
+    let ring = start.field.cells.filter((c) => { const n = dist(c, to); return n > 0 && n <= eye!.far && !walls.has(key(c)) && sees(c, to, walls); });
+    views.set(id, (m = new Map(ring.map((c) => [key(c), 0]))));
+    for (let n = 1; ring.length; n++) {
+      const next: Cell[] = [];
+      for (const c of ring) for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const x = { x: c.x + dx, y: c.y + dy };
+        if (m.has(key(x)) || walls.has(key(x)) || !inside(x, start.field)) continue;
+        m.set(key(x), n);
+        next.push(x);
+      }
+      ring = next;
+    }
+    return m;
+  };
+  /** The MP missing to strike somebody next turn, walls in the way. */
+  const blind = (d: Duel, at: Cell) => {
+    if (!eye || !stale) return 0;
+    const still = unitsOf(d).filter((u) => u.mate && u.side === side && u.full.mp <= 0).map((u) => key(u.at)).sort();
+    return Math.max(0, Math.min(FAR, ...heroes(d).map((u) => toSee(u.at, still).get(key(at)) ?? FAR)) - eye.mp);
+  };
   const place = (d: Duel, me: Unit, at: Cell) => {
     const power = powerWith(d, me.hero ? me.seat : seat);
     let best = 0;
@@ -210,9 +246,12 @@ function judge(seat: Seat, start: Duel, planned = true) {
     const worst = Math.max(0, ...blows);
     const danger = (worst + (blows.reduce((n, x) => n + x, 0) - worst) * 0.25) * BOLD * (me.is.hidden ? HARD : 1);
     const long = nearest(d, at);
+    // Out of sight of everybody, and too far to come out next turn: its attacks are worth little there, however close as the crow flies.
+    const lost = me.hero && me.seat === seat ? Math.min(8, blind(d, at)) : 0;
+    if (lost) best *= 0.5;
     // Close enough to act next turn, no closer than needed; otherwise, get nearer.
     const far = wanted && me.hero && me.seat === seat ? Math.min(6, outside(wanted, Math.min(...heroes(d).map((u) => dist(at, u.at))))) * plan!.hold * plain * 0.02 : 0;
-    return best * 0.4 - far - danger * (danger > me.hp + me.shield ? 0.45 : 0.22) - (best ? 0.5 : 6) * long + Math.min(me.shield, danger * 1.5) * 0.4
+    return best * 0.4 - far - danger * (danger > me.hp + me.shield ? 0.45 : 0.22) - (best ? 0.5 : 6) * long - lost * plain * 0.03 + Math.min(me.shield, danger * 1.5) * 0.4
       - d.grounds.reduce((n, g) => n + (sideOf(g.seat) !== side && g.when !== "end" && onGround(g, at) ? burn(d, g, me) * 0.7 : 0), 0);
   };
   /** The same, kept for a fight: many spells ask it of the same cells. */
