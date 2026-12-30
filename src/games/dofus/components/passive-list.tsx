@@ -9,7 +9,7 @@ import { itemIcon, SLOT_IDS, type Build } from "../model";
 import { playedHow } from "../poutch/duel-worn";
 
 type Passive = [fr: string, en: string, frLines: string[], enLines: string[]];
-const PASSIVES = passives as unknown as Record<string, Passive>;
+export const PASSIVES = passives as unknown as Record<string, Passive>;
 
 export function PassiveList({ build, cat, narrow = false }: { build: Pick<Build, "slots">; cat: Catalog; /** In a side panel: one column. */ narrow?: boolean }) {
   const t = useTranslations("Dofus");
