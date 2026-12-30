@@ -372,8 +372,8 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved, edit }: Seat & { 
     ...groundMarks(d, (id) => spellAny(id)?.name[en] ?? "", (n, out) => (out ? t("poutchGate", { n, out }) : t("poutchGateShut", { n }))),
     ...d.grounds.map((g) => ({ n: g.n, at: g.at, cells: cellsOf((c) => onGround(g, c)), color: glyphColor(g, d.players[g.seat].hero.sheet.atk), label: spellAny(g.spell)?.name[en] ?? "", glyph: sideOf(g.seat) ? "foe" as const : "me" as const })),
     ...(spell && aim ? spell.glyphs.slice(0, 1).map((g) => ({ n: 0, at: aim, cells: cellsOf((c) => onGround({ at: aim, zone: g.zone }, c)), color: glyphColor(g, me!.atk), label: spell.name[en], glyph: "me" as const })) : []),
-    ...seen.traps.map((l, i) => ({ n: i + 1, at: l.at, cells: cellsOf((c) => covers(l, c)), color: trapColor(l.kind, d.players[l.seat].hero.sheet.atk), label: spellAny(l.spell)?.name[en] ?? "", art: trapArtOf(l.spell) })),
-    ...(spell?.trap && aim ? [{ n: 0, at: aim, cells: cellsOf((c) => covers({ at: aim, kind: spell.trap! }, c)), color: trapColor(spell.trap, me!.atk), label: spell.name[en], art: trapArtOf(spell.id) }] : []),
+    ...seen.traps.map((l, i) => ({ n: i + 1, at: l.at, cells: cellsOf((c) => covers(l, c)), color: trapColor(l.kind, d.players[l.seat].hero.sheet.atk), label: spellAny(l.spell)?.name[en] ?? "", art: trapArtOf(l.spell), icon: spellAny(l.spell)?.img })),
+    ...(spell?.trap && aim ? [{ n: 0, at: aim, cells: cellsOf((c) => covers({ at: aim, kind: spell.trap! }, c)), color: trapColor(spell.trap, me!.atk), label: spell.name[en], art: trapArtOf(spell.id), icon: spell.img }] : []),
   ];
 
   /** The spells of its class that the fight cannot play yet: shown last, and told so. */
