@@ -5,10 +5,11 @@ import { createPortal } from "react-dom";
 import { useTranslations } from "next-intl";
 import { ChevronDown, Search, SlidersHorizontal, X } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { itemName, typeLabel, type Catalog } from "../catalog-lite";
+import { itemName, tells, typeLabel, type Catalog } from "../catalog-lite";
 import { LEVEL_BANDS, PRIMARY, SECONDARY, noFilters, searchItems, type ItemFilters } from "../item-search";
 import { EXO_KEYS, STAT_BY_ID, canExo, fitsSlot, itemIcon, type Exo, type Item, type SlotId } from "../model";
 import { HOLDABLE, useItemTip } from "./item-tip";
+import { PASSIVES } from "./passive-list";
 import { EffectList, StatIcon } from "./stat-icon";
 
 type Lang = "fr" | "en";
@@ -17,8 +18,12 @@ const FIRST = ["ap", "mp", "range", "summons", "resNeutral", "resEarth", "resFir
 export function KeyLines({ it, cat, lang, wanted = [] }: { it: Item; cat: Catalog; lang: Lang; wanted?: string[] }) {
   const order = [...wanted, ...FIRST.filter((k) => !wanted.includes(k))];
   const rank = (id: number) => { const n = order.indexOf(STAT_BY_ID[id] ?? ""); return n < 0 ? 99 : n; };
-  const first = it.f.filter((e) => e[0] !== 98 && (e[1] !== 0 || e[2] !== 0)).sort((a, b) => rank(a[0]) - rank(b[0])).slice(0, Math.max(4, wanted.length + 2));
-  return <EffectList inline meta={cat.meta} effects={first} lang={lang} />;
+  const first = it.f.filter(tells).sort((a, b) => rank(a[0]) - rank(b[0])).slice(0, Math.max(4, wanted.length + 2));
+  const passive = PASSIVES[it.i];
+  return (<>
+    <EffectList inline meta={cat.meta} effects={first} lang={lang} />
+    {passive && <span className="mt-0.5 line-clamp-3">{passive[lang === "en" ? 3 : 2].join(" ")}</span>}
+  </>);
 }
 
 /** The exotic bonus of a worn item: one of AP, MP or range, or none. Nothing for an item magecraft does not touch. */

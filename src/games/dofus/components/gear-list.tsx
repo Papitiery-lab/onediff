@@ -4,14 +4,14 @@ import type { ReactNode } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Lock, PenLine, Plus } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { itemName, type Catalog } from "../catalog-lite";
-import passives from "../data/passives.json";
+import { itemName, tells, type Catalog } from "../catalog-lite";
 import { canForge, dracoKind, type Draco, type DracoKind, type Hand, type Rune } from "../mage";
-import { itemIcon, type Build, type Exo, type SlotId } from "../model";
+import { itemIcon, slotKind, type Build, type Exo, type SlotId } from "../model";
 import { DRACO_COLOR, DracoGem } from "./forge-options";
 import { useItemTip } from "./item-tip";
 import { useMageNames } from "./mage-names";
-import { StatIcon } from "./stat-icon";
+import { PASSIVES } from "./passive-list";
+import { EffectList, StatIcon } from "./stat-icon";
 
 /** What magecraft really does to a worn piece. */
 export type Crafted = { s: SlotId; exo?: Exo; rune?: Rune; draco?: Draco; hand?: Hand };
@@ -31,7 +31,7 @@ export function GearList({ build, cat, kept, crafted, excluded, onOpen }: { buil
   const legend: [boolean, string, ReactNode, string][] = [
     [any((c) => c.exo), "exo", <b key="e" className="text-xs">+1</b>, t("legendExo")],
     [kept.size > 0, "kept", <Lock key="k" className="size-3.5" aria-hidden />, t("legendKept")],
-    [slots.some((s) => build.slots[s] != null && String(build.slots[s]) in passives), "passive", <span key="p" className="size-2.5 rounded-full bg-mustard" />, t("legendPassive")],
+    [slots.some((s) => build.slots[s] != null && !!PASSIVES[build.slots[s] as number]), "passive", <span key="p" className="size-2.5 rounded-full bg-mustard" />, t("legendPassive")],
   ];
   return (
     <section data-motion="1" aria-label={t("gearTitle")} className="rounded-xl border border-border bg-card p-3 sm:p-4">
@@ -52,6 +52,8 @@ export function GearList({ build, cat, kept, crafted, excluded, onOpen }: { buil
                 <span className="min-w-0 flex-1 text-[13px] leading-snug text-muted-foreground">
                   <span className={cn("block text-[15px] leading-tight", it && "font-semibold text-foreground")}>{it ? itemName(it, lang) : name}</span>
                   {it ? <span className="block">{name}, <span className={cn(it.l > build.level && "text-danger")}>{t("lvl", { n: it.l })}</span>{c?.exo && <>, exo +1 {t(`stat.${c.exo}` as "stat.ap")}</>}{c?.rune && <>, {t("gearRune", { name: runeName(it, c.rune) })}</>}</span> : <span className={cn("block", wasExcluded(s) && "text-foreground")}>{t(wasExcluded(s) ? "gearExcluded" : "gearEmpty")}</span>}
+                  {it && slotKind(s) === "relic" && it.f.some(tells) && <EffectList inline meta={cat.meta} effects={it.f} lang={lang} className="mt-0.5 text-foreground" />}
+                  {it && slotKind(s) === "relic" && PASSIVES[it.i] && <span className="mt-0.5 line-clamp-6">{PASSIVES[it.i][lang === "en" ? 3 : 2].join(" ")}</span>}
                   {c?.draco && <span className="flex items-start gap-1.5"><DracoGem kind={dracoKind(c.draco)} className="mt-1 ml-0.5 size-2.5 rounded-[2px]" />{t("gearDraco", { name: dracoName(c.draco) })}</span>}
                   {c?.hand && <span className="flex items-center gap-1.5"><PenLine className="size-3.5" aria-hidden />{t("gearHand", { n: c.hand.length })}</span>}
                   {it && s === "weapon" && build.forged && canForge(it.f) && <span className="flex items-center gap-1.5"><StatIcon k={build.forged.to} className="size-3.5" />{forgedName(build.forged)}</span>}

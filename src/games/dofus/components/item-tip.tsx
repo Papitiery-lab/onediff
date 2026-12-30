@@ -4,16 +4,16 @@ import { createContext, useContext, useEffect, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { useLocale, useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
-import { itemName, typeLabel, type Catalog } from "../catalog-lite";
-import passives from "../data/passives.json";
+import { itemName, tells, typeLabel, type Catalog } from "../catalog-lite";
 import { pieceLines } from "../forge-picks";
 import { conditionText } from "../locks";
 import { canExo, itemIcon, SLOT_IDS, type Build, type Effect, type Item, type SlotId } from "../model";
+import { playedHow } from "../poutch/duel-worn";
+import { PASSIVES } from "./passive-list";
 import { EffectList, StatIcon } from "./stat-icon";
 import { useTip } from "./tip";
 
 type Lang = "fr" | "en";
-const PASSIVES = passives as unknown as Record<string, [string, string, string[], string[]]>;
 
 /** What goes on a button that stands for an item: its card opens at a hover, a keyboard focus or a long press. With a place, the card shows the piece as it is worn. */
 type ItemTip = { bind: (id: number, worn?: SlotId) => object; open: (el: Element, id: number) => void };
@@ -32,8 +32,8 @@ export function ItemFacts({ item, effects, build, cat }: { item: Item; effects: 
   const passive = PASSIVES[item.i];
   return (
     <div className="space-y-2.5 text-sm">
-      {effects.length > 0 && <EffectList meta={cat.meta} effects={effects} lang={lang} className="gap-1" />}
-      {passive && <div className="border-t border-border pt-2"><p className="flex items-center gap-1.5 font-semibold"><span className="size-2.5 rounded-full bg-mustard" aria-hidden />{passive[lang === "en" ? 1 : 0]}</p>{passive[lang === "en" ? 3 : 2].map((x) => <p key={x} className="text-muted-foreground">{x}</p>)}</div>}
+      {effects.some(tells) && <EffectList meta={cat.meta} effects={effects} lang={lang} className="gap-1" />}
+      {passive && <div className={cn(effects.some(tells) && "border-t border-border pt-2")}><p className="flex items-center gap-1.5 font-semibold"><span className="size-2.5 rounded-full bg-mustard" aria-hidden />{passive[lang === "en" ? 1 : 0]}</p>{passive[lang === "en" ? 3 : 2].map((x) => <p key={x} className="text-muted-foreground">{x}</p>)}<p className={cn("mt-1 text-[13px] font-medium", playedHow(item.i) === "no" ? "text-muted-foreground" : "text-success")}>{t(`passivePlayed_${playedHow(item.i)}`)}</p></div>}
       {set && tiers.length > 0 && (
         <div className="border-t border-border pt-2">
           <p className="font-semibold">{itemName(set, lang)}{worn > 0 && <span className="font-normal text-muted-foreground">, {t("tipWorn", { n: worn })}</span>}</p>
