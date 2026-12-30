@@ -80,3 +80,9 @@ export const DOFUS_ANKAMA_CHARACTERS: boolean = false;
  * Ankama asks for them to go, set this to false and delete the files.
  */
 export const DOFUS_REAL_FIGURES: boolean = true;
+
+/**
+ * The gallery of Dofus builds, put away on 30/12 (Martin): none of its builds was good enough. Its page sends to La Forge, and nobody can publish there.
+ * The builds of the players stay in the database, and each player can still withdraw theirs from "Mes builds". `true` brings it all back.
+ */
+export const DOFUS_GALLERY: boolean = false;

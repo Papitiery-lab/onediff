@@ -26,6 +26,7 @@ export const NOTES: ReleaseNote[] = [
       {
         title: b("Dofus", "Dofus"),
         items: [
+          b("La galerie de builds est en pause, le temps de la refaire autour des stuffs vus en vidéo. « Mes builds » ne change pas.", "The build gallery is on a break while we rebuild it around the gear seen in videos. “My builds” stays the same."),
           b("Le Poutch, l'entraînement au Kolizéum, les sorts et l'atelier sont de retour, à jour de la version 3.8 du jeu.", "The Poutch, Kolizeum practice, spells and the workshop are back, up to date with version 3.8 of the game."),
           b("Les sorts, les invocations, le Poutch et les têtes de classes ont leurs vraies images. Elles sont la propriété d'Ankama Games.", "Spells, summons, the Poutch and class heads show their real pictures. They are the property of Ankama Games."),
           b("Quatre arènes du jeu à jouer : Koalaks et Kolizéum en duel, Craqueleurs et Dopeuls en équipes.", "Four arenas of the game to play: Koalaks and Kolizeum in duels, Cracklers and Dopples in teams."),
