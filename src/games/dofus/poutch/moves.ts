@@ -60,7 +60,7 @@ export function heading(from: Cell, to: Cell): [number, number] | null {
 }
 
 /** Slides from a cell in a direction, until something stops it. With `toward`, stops as soon as it gets no closer. */
-function slide(from: Cell, dir: [number, number], cells: number, busy: (c: Cell) => boolean, trapped: (c: Cell) => boolean, toward?: Cell): { at: Cell; left: number } {
+export function slide(from: Cell, dir: [number, number], cells: number, busy: (c: Cell) => boolean, trapped: (c: Cell) => boolean, toward?: Cell): { at: Cell; left: number } {
   const slant = dir[0] !== 0 && dir[1] !== 0;
   let left = slant ? Math.ceil(cells / 2) : cells;
   let at = from;

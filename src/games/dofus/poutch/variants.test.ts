@@ -30,6 +30,11 @@ describe("spell variants", () => {
     // Nothing to tell them apart by the element: the first of the pair.
     expect(earth).toContain("Vitalité");
   });
+  it("takes the spell of a pair that pushes for a gear made to push", () => {
+    const push = (pushDamage: number) => ({ atk: { chars: five({ earth: 300 }), elementDamage: five({}), level: 200, pushDamage } as never });
+    expect(names(takenBy(IOP, null, "iop", push(520)))).toContain("Violence");
+    expect(names(takenBy(IOP, null, "iop", push(0)))).not.toContain("Violence");
+  });
   it("takes what the player chose, for their class only", () => {
     const b = { cls: "iop", spells: [id("Fracture"), id("Duel")] };
     const l = names(takenBy(IOP, b, "iop", sheet({ earth: 900 })));
