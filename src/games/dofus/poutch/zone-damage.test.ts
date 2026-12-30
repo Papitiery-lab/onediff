@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { CATALOG } from "../catalog";
 import type { Catalog } from "../catalog-lite";
-import { firstBuild, mainElement, OFFICIAL } from "../components/fight-builds";
+import { firstBuild, mainElement, GIVEN } from "../components/fight-builds";
 import { damageOf } from "../spell-damage";
 import type { Attacker } from "./damage";
 import { castIn, endTurn, heroId, newDuel, strikeIn, unitOf, walkIn, type Hero } from "./duel";
@@ -85,7 +85,7 @@ describe("the gear a class starts with", () => {
   it("is one of its strongest element", () => {
     expect(mainElement(IOP)).toBe("str");
     for (const c of cat.classes) {
-      const b = OFFICIAL.find((o) => o.id === firstBuild(c.s, cat))!;
+      const b = GIVEN.find((o) => o.id === firstBuild(c.s, cat))!;
       expect([c.s, b.mode?.el?.[0]]).toEqual([c.s, b.cls ? b.mode?.el?.[0] : mainElement(c.i)]);
       expect(b.level).toBeGreaterThanOrEqual(199);
     }

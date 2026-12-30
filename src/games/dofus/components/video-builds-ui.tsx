@@ -6,7 +6,7 @@ import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { Link, useRouter } from "@/i18n/navigation";
 import { ScrollRow } from "@/components/common/scroll-row";
 import { cn } from "@/lib/utils";
-import type { Catalog } from "../catalog-lite";
+import { className, type Catalog } from "../catalog-lite";
 import { encodeBuild, itemIcon, PERCENT_KEYS, type SlotId } from "../model";
 import { toBuild, type VideoBuild } from "../video-builds";
 import { HOLDABLE, ItemTips, useItemTip } from "./item-tip";
@@ -46,9 +46,9 @@ function Card({ card, alone, cat }: { card: VideoCard; alone: boolean; cat: Cata
   const format = useFormatter();
   const router = useRouter();
   const v = card.build;
-  const build = useMemo(() => (cat ? toBuild(v, cat, v.id, lang) : null), [cat, v, lang]);
+  const build = useMemo(() => (cat ? toBuild(v, className(cat.classBySlug.get(v.cls)!, lang), v.id, lang) : null), [cat, v, lang]);
   const note = (s: SlotId) => {
-    const draco = v.draco?.[s]?.slice(1);
+    const draco = v.draco?.[s]?.split(">")[1];
     return [v.guess?.includes(s) && t("videoGuess"), v.exo?.[s] && t("videoExo", { stat: t(`stat.${v.exo[s]}` as "stat.ap") }), draco && t("videoDraco", { stat: t(`stat.${draco}` as "stat.ap") })].filter(Boolean).join(", ");
   };
   const list = <ul className={cn("grid grid-cols-1 gap-x-3 sm:gap-x-4 min-[360px]:grid-cols-2", alone && "lg:grid-cols-4")}>{card.pieces.map((p) => <PieceLine key={p.slot} p={p} note={p.id ? note(p.slot) : ""} />)}</ul>;

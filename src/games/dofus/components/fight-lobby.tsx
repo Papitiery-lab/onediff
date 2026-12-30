@@ -12,7 +12,7 @@ import { arenaFor, ARENAS } from "../poutch/arenas";
 import { randomFoe, redrawn, resized, type AnyBuild, type Fighter, type Setup } from "../poutch/setup";
 import { ArenaPicker, ArenaPlan } from "./arena-picker";
 import { ClassFigure } from "./class-figure";
-import { firstBuild, iconsOf, OFFICIAL, suits } from "./fight-builds";
+import { firstBuild, iconsOf, GIVEN, suits } from "./fight-builds";
 import { SpellPicker, type BuildEditor } from "./fight-gear";
 import { GLASS, ICON_BUTTON } from "./full-screen";
 import { GearChoice } from "./gear-choice";
@@ -29,7 +29,7 @@ const reveal = (el: HTMLDivElement | null) => el?.scrollIntoView({ block: "start
 const SIZES = [1, 2, 3] as const;
 /** A first fight: the character of the Poutch against someone drawn at random. */
 export const newSetup = (me: Fighter, builds: ReadonlyMap<string, AnyBuild>, cat: Catalog, arena: number | null): Setup =>
-  ({ seats: [me, randomFoe(OFFICIAL, cat.classes.map((c) => c.s), builds.get(me.buildId)?.level ?? 200, me.cls, Math.random)], arena: arena ?? ARENAS[0].id, skill: SKILLS[1] });
+  ({ seats: [me, randomFoe(GIVEN, cat.classes.map((c) => c.s), builds.get(me.buildId)?.level ?? 200, me.cls, Math.random)], arena: arena ?? ARENAS[0].id, skill: SKILLS[1] });
 
 /** Where the training is chosen: the Poutch, or a Kolizeum fight with its players, its arena and the level of the computer. */
 export function FightLobby({ mode, first, cat, builds, saved, onEdit, onPoutch, onStart, onClose }: {
@@ -62,9 +62,9 @@ export function FightLobby({ mode, first, cat, builds, saved, onEdit, onPoutch, 
   const slugs = cat.classes.map((c) => c.s);
   const level = builds.get(setup.seats[0].buildId)?.level ?? 200;
   const change = (seat: number, f: Partial<Fighter>) => setSetup({ ...setup, seats: setup.seats.map((x, i) => (i === seat ? { ...x, ...f } : x)) });
-  const chooseSize = (n: number) => { setKoli(true); if (n === size) return; setSetup({ ...resized(setup, n, OFFICIAL, slugs, level, Math.random), arena: arenaFor(setup.arena, n) }); setOpen(null); };
+  const chooseSize = (n: number) => { setKoli(true); if (n === size) return; setSetup({ ...resized(setup, n, GIVEN, slugs, level, Math.random), arena: arenaFor(setup.arena, n) }); setOpen(null); };
   const chooseClass = (who: number, cls: string) => { const b = builds.get(setup.seats[who].buildId); change(who, { cls, ...(setup.seats[who].buildId && !suits(b ?? null, cls) ? { buildId: firstBuild(cls, cat) } : {}) }); };
-  const draw = () => setSetup(redrawn(setup, OFFICIAL, slugs, level, Math.random));
+  const draw = () => setSetup(redrawn(setup, GIVEN, slugs, level, Math.random));
   const card = (on: boolean, pick: () => void, sign: ReactNode, name: string, text: string) => (
     <button type="button" aria-pressed={on} onClick={pick} className={cn("rounded-xl border-2 p-3 text-left sm:p-4", on ? "border-info bg-[#17305c]" : "border-white/15 bg-[#160d12]/90 hover:border-white/50")}>
       <span className="mb-1.5 flex h-9 items-center gap-1">{sign}</span>
@@ -141,7 +141,7 @@ export function FightLobby({ mode, first, cat, builds, saved, onEdit, onPoutch, 
           </div>
         )}
         {saved.length === 0 && <p className="text-xs text-muted-foreground">{t("koliNoBuilds")}</p>}
-        <GearChoice key={f.cls} value={f.buildId} cls={f.cls} cat={cat} saved={[]} pasted={mine && !OFFICIAL.some((o) => o.id === mine.id) && !saved.some((o) => o.id === mine.id) ? mine : null} onChoose={(id) => change(who, { buildId: id })} />
+        <GearChoice key={f.cls} value={f.buildId} cls={f.cls} cat={cat} saved={[]} pasted={mine && !GIVEN.some((o) => o.id === mine.id) && !saved.some((o) => o.id === mine.id) ? mine : null} onChoose={(id) => change(who, { buildId: id })} />
         {who === 0 && (
           <>
             <button type="button" onClick={() => setSpells(!spells)} aria-expanded={spells} className="flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-white/25 px-3 text-sm font-semibold hover:border-white/50 aria-expanded:border-info"><Sparkles className="size-4" aria-hidden />{t("spellsChange")}<ChevronDown className={cn("size-4 transition-transform", spells && "rotate-180")} aria-hidden /></button>

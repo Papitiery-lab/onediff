@@ -1,7 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { CATALOG } from "./catalog";
 import { canExo, computeBuild, decodeBuild, encodeBuild, fitsSlot, type SlotId } from "./model";
-import { MOST_PER_CLASS, SHOWN, toBuild, upToDate, VIDEO_BUILDS } from "./video-builds";
+import { examplesFor, firstBuild, GIVEN, videoGears } from "./components/fight-builds";
+import { buildName } from "./gallery";
+import { randomFoe } from "./poutch/setup";
+import { MOST_PER_CLASS, SHOWN, toBuild, upToDate, VIDEO_BUILDS, VIDEO_GEARS } from "./video-builds";
 import { hasStatIcon } from "./components/stat-icon";
 
 const each = VIDEO_BUILDS.map((v) => [v.id, v] as const);
@@ -32,8 +35,7 @@ describe("Builds seen in videos", () => {
   });
 
   it.each(each)("%s is worn in game and opens in La Forge as it is", (_, v) => {
-    const b = toBuild(v, CATALOG, "x", "fr", "2026-12-30T00:00:00.000Z");
-    expect(Object.keys(b.draco ?? {})).toEqual(Object.keys(v.draco ?? {}));
+    const b = toBuild(v, "Iop", "x", "fr", "2026-12-30T00:00:00.000Z");
     const back = decodeBuild(encodeBuild(b), "x")!;
     expect(back.slots).toEqual(b.slots);
     expect(back.exo).toEqual(b.exo);
@@ -54,5 +56,22 @@ describe("Builds seen in videos", () => {
     expect(upToDate(now, "3.8.4.9")).toBe(true);
     expect(upToDate(now, "3.9.0.1")).toBe(false);
     expect(upToDate(VIDEO_BUILDS.find((v) => !v.cur)!, "3.8.4.9")).toBe(false);
+  });
+
+  it("dresses the fights first, then our examples up to three in all", () => {
+    for (const c of CATALOG.classes) {
+      const seen = videoGears(c.s);
+      expect(firstBuild(c.s, CATALOG)).toBe(seen[0]?.id ?? examplesFor(c.s, CATALOG)[0].id);
+      expect(seen.length + examplesFor(c.s, CATALOG).length).toBe(3);
+    }
+    expect(new Set(GIVEN.map((b) => b.id)).size).toBe(GIVEN.length);
+    expect(buildName(VIDEO_GEARS[0], "en")).toContain("Water, close range");
+  });
+
+  it("gives a random opponent a gear seen in a video when its class has one", () => {
+    expect(randomFoe(GIVEN, ["iop"], 200, "", () => 0.99).buildId).toMatch(/^v-iop/);
+    // No video for the Cra, nor at level 100: ours.
+    expect(randomFoe(GIVEN, ["cra"], 200, "", () => 0).buildId).toMatch(/^o-/);
+    expect(randomFoe(GIVEN, ["iop"], 100, "", () => 0).buildId).not.toMatch(/^v-/);
   });
 });

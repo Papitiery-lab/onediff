@@ -8,21 +8,21 @@ import { Link } from "@/i18n/navigation";
 import { SectionTitle } from "@/components/common/section-title";
 import { className as classLabel, itemName } from "../catalog-lite";
 import { exoOn, gearRows, statRows, type Worn } from "../compare";
-import starters from "../data/starters.json";
-import type { GalleryBuild } from "../gallery";
+import { buildName } from "../gallery";
 import { dracoKind } from "../mage";
 import { EXO_KEYS, PERCENT_KEYS, computeBuild, itemIcon, type Build, type Item, type Roll } from "../model";
 import { survivability } from "../solver";
+import { VIDEO_GEARS } from "../video-builds";
 import { CompareSpells } from "./compare-spells-ui";
 import { DracoGem } from "./forge-options";
 import { useMageNames } from "./mage-names";
+import { GIVEN, OFFICIAL } from "./fight-builds";
 import { useBuilds } from "./my-data";
 import { StatIcon } from "./stat-icon";
 import { SegmentedButtons } from "./ui";
 import { useCatalog } from "./use-catalog";
 
 type Lang = "fr" | "en";
-const OFFICIAL = starters as unknown as GalleryBuild[];
 
 /** Two builds face to face: the choice on top, then every stat, the exotic magecraft and the items. Both are counted with the same rolls. */
 export function CompareBuilds() {
@@ -41,13 +41,13 @@ export function CompareBuilds() {
   useEffect(() => {
     if (started.current === window.location.search || !ready) return;
     const p = new URLSearchParams(window.location.search);
-    const all: { id: string; cls: string }[] = [...saved, ...OFFICIAL];
+    const all: { id: string; cls: string }[] = [...saved, ...GIVEN];
     const known = (id: string | null) => all.find((x) => x.id === id);
     // A build saved on another device arrives a moment later, with the account's list: this runs again then.
     started.current = ["a", "b"].every((k) => !p.get(k) || known(p.get(k))) ? window.location.search : null;
     const a = known(p.get("a")) ?? all[0];
     const other = saved.filter((x) => x.id !== a.id);
-    const b = known(p.get("b")) ?? other.find((x) => x.cls === a.cls) ?? other[0] ?? OFFICIAL.find((x) => x.cls === a.cls && x.id !== a.id) ?? OFFICIAL.find((x) => x.id !== a.id) ?? a;
+    const b = known(p.get("b")) ?? other.find((x) => x.cls === a.cls) ?? other[0] ?? GIVEN.find((x) => x.cls === a.cls && x.id !== a.id) ?? GIVEN.find((x) => x.id !== a.id) ?? a;
     setIds([a.id, b.id]);
   }, [ready, saved]);
 
@@ -59,7 +59,7 @@ export function CompareBuilds() {
   const data = useMemo(() => {
     if (!cat || !ids[0]) return null;
     const get = (id: string): Build | undefined => {
-      const x = saved.find((s) => s.id === id) ?? OFFICIAL.find((s) => s.id === id);
+      const x = saved.find((s) => s.id === id) ?? GIVEN.find((s) => s.id === id);
       return x && ({ note: "", ...x, roll, passives: undefined } as Build);
     };
     const pair = [get(ids[0]), get(ids[1])];
@@ -87,7 +87,8 @@ export function CompareBuilds() {
         </div>
         <select value={x.id} aria-label={t(side ? "cmpSecond" : "cmpFirst")} onChange={(e) => choose(side ? [ids[0], e.target.value] : [e.target.value, ids[1]])} className="h-11 w-full rounded-lg border border-border bg-background px-2 text-sm font-semibold">
           {saved.length > 0 && <optgroup label={t("myBuilds")}>{saved.map((s) => <option key={s.id} value={s.id}>{s.name || t("untitled")}</option>)}</optgroup>}
-          <optgroup label={t("cmpOurs")}>{OFFICIAL.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</optgroup>
+          <optgroup label={t("gearVideos")}>{VIDEO_GEARS.map((s) => <option key={s.id} value={s.id}>{classLabel(cat.classBySlug.get(s.cls)!, lang)}, {buildName(s, lang)}</option>)}</optgroup>
+          <optgroup label={t("cmpOurs")}>{OFFICIAL.map((s) => <option key={s.id} value={s.id}>{buildName(s, lang)}</option>)}</optgroup>
         </select>
         {mine && <Link href={`/dofus/la-forge?b=${x.id}`} className="inline-flex min-h-8 items-center text-sm underline underline-offset-2">{t("poutchBackToBuild")}</Link>}
       </div>
