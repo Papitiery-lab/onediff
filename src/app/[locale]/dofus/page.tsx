@@ -1,3 +1,4 @@
+import { DOFUS_GALLERY } from "@/core/site/features";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Bookmark, BookOpen, HelpCircle, Images, Play, Swords, Target, Trophy, Wand2 } from "lucide-react";
 import { GameHero } from "@/components/common/game-hero";
@@ -44,7 +45,7 @@ export default async function DofusHome() {
       <HomeLive classes={classes}>
       <SectionTitle>{t("explore")}</SectionTitle>
       <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 max-sm:[&>li:last-child:nth-child(odd)]:col-span-2">
-        {TILES.map(([href, title, Icon]) => (
+        {TILES.filter(([href]) => DOFUS_GALLERY || href !== "/dofus/galerie").map(([href, title, Icon]) => (
           <li key={href}>
             <Link href={href} className="flex h-full min-h-20 items-center gap-3 rounded-xl border border-border bg-gradient-to-b from-muted/60 to-card p-4 hover:border-brand/60">
               <Icon className="size-6 shrink-0 text-brand-text" aria-hidden />

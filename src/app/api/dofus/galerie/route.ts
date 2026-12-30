@@ -1,5 +1,6 @@
 import { neutralName } from "@/core/account/public-name";
 import { currentUser } from "@/core/account/current";
+import { DOFUS_GALLERY } from "@/core/site/features";
 import items from "@/games/dofus/data/items.json";
 import sets from "@/games/dofus/data/sets.json";
 import classes from "@/games/dofus/data/classes.json";
@@ -32,6 +33,7 @@ export async function GET() {
 export async function POST(req: Request) {
   const c = await currentUser();
   if (!c) return Response.json({ error: "connexion" }, { status: 401, headers: noStore });
+  if (!DOFUS_GALLERY) return Response.json({ error: "closed" }, { status: 403, headers: noStore });
   const body = (await req.json().catch(() => null)) as Record<string, unknown> | null;
   const b = cleanBuild(body?.build);
   if (!b) return Response.json({ error: "build" }, { status: 400, headers: noStore });
