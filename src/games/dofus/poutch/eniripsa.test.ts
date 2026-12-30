@@ -3,7 +3,11 @@ import type { Attacker } from "./damage";
 import { castIn, heroId, newDuel, strikeIn, unitOf, unitsOf, type Duel, type Hero, type Unit } from "./duel";
 import { at, type Cell } from "./grid";
 import { NO_AID, type Sheet } from "./sheet";
+import items from "../data/items.json";
+import { hasWorn } from "./duel-worn";
 import { spellsOf } from "./spells";
+
+const ITEMS = (items as unknown as { i: number }[]).map((x) => x.i);
 
 const five = (n: number) => ({ neutral: n, earth: n, fire: n, water: n, air: n });
 const atk: Attacker = { chars: five(0), power: 0, damage: 0, elementDamage: five(0), critDamage: 0, spellPct: 0, weaponPct: 0, meleePct: 0, rangedPct: 0, level: 200 };
@@ -37,6 +41,17 @@ describe("the vials of the Eniripsa", () => {
     expect(intel(d, 0)).toBe(0);
     expect(holds(d, FULL_OF_FIRE)).toBe(false);
     expect(vial(d)!.hp).toBeLessThan(525);
+  });
+  it("keep their gift when the gear of the Eniripsa plays its part in between", () => {
+    // Dofus Pourpre and the like: each blow piles up a bonus, which must leave what the vial waits for alone.
+    const worn = ITEMS.filter((i) => hasWorn([i]));
+    expect(worn.length).toBeGreaterThan(20);
+    for (const i of worn) {
+      const start = full();
+      const d = cast({ ...start, players: start.players.map((p, n) => (n ? p : { ...p, hero: { ...p.hero, worn: [i] } })) }, "Mot Tapageur", by(3));
+      const waiting = (x: Duel) => x.active.filter((a) => a.who === vial(x)?.id && a.stat === "hook").length;
+      expect([i, waiting(d)]).toEqual([i, waiting(start)]);
+    }
   });
   it("give nothing to the enemy that strikes them", () => {
     const d = cast(full(), "Tempête de Puissance", VIAL, 1);
