@@ -81,12 +81,12 @@ export function CharacterStage({ build, cat, open, onOpen, sex, symbol, kept, ru
     >
       {symbol && (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={symbol} alt="" aria-hidden className="pointer-events-none absolute top-1/2 left-1/2 w-[78%] max-w-md -translate-x-1/2 -translate-y-[62%] opacity-[.13]" />
+        <img src={symbol} alt="" aria-hidden className="pointer-events-none absolute top-1/2 left-1/2 w-[78%] max-w-md -translate-x-1/2 -translate-y-[62%] opacity-[.13] [mask-image:radial-gradient(closest-side,#000_45%,transparent)]" />
       )}
       {children && <div className="relative mb-2">{children}</div>}
       <div className="relative mx-auto grid max-w-2xl grid-cols-[54px_minmax(0,1fr)_54px] items-center gap-1 sm:grid-cols-[72px_minmax(0,1fr)_72px]">
         <div className="grid gap-1.5">{LEFT.map((s) => tile(s))}</div>
-        <ClassFigure cls={build.cls} sex={sex} icons={icons} label={t("sheetFigure")} className="mx-auto h-auto w-full max-w-[400px]" alive />
+        <ClassFigure cls={build.cls} sex={sex} icons={icons} label={t("sheetFigure")} className="mx-auto h-[340px] w-full max-w-[400px] sm:h-[420px]" still />
         <div className="grid gap-1.5">{right.map((s) => tile(s))}</div>
       </div>
       <div role="group" aria-label={t("relics")} className="relative mx-auto mt-2 grid max-w-md grid-cols-6 gap-1.5 sm:gap-2">
