@@ -145,7 +145,7 @@ export function FightLobby({ mode, first, cat, builds, saved, onEdit, onPoutch, 
         {who === 0 && (
           <>
             <button type="button" onClick={() => setSpells(!spells)} aria-expanded={spells} className="flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-white/25 px-3 text-sm font-semibold hover:border-white/50 aria-expanded:border-info"><Sparkles className="size-4" aria-hidden />{t("spellsChange")}<ChevronDown className={cn("size-4 transition-transform", spells && "rotate-180")} aria-hidden /></button>
-            {spells && <SpellPicker build={{ ...newBuild(""), ...(mine as Build | null), cls: f.cls, spells: !mine?.cls || mine.cls === f.cls ? mine?.spells : undefined }} name={mine ? buildName(mine, lang) : t("poutchNoGear")} cat={cat} onChange={(l) => onEdit(mine, f.cls, { spells: l }, "spells", (id) => setSetup((s) => ({ ...s, seats: s.seats.map((x, i) => (i === 0 ? { ...x, buildId: id } : x)) })))} />}
+            {spells && <SpellPicker build={{ ...newBuild(""), ...(mine as Build | null), cls: f.cls, spells: !mine?.cls || mine.cls === f.cls ? mine?.spells : undefined, deck: mine?.cls === f.cls ? mine.deck : undefined }} name={mine ? buildName(mine, lang) : t("poutchNoGear")} cat={cat} onChange={(l) => onEdit(mine, f.cls, l, "spells", (id) => setSetup((s) => ({ ...s, seats: s.seats.map((x, i) => (i === 0 ? { ...x, buildId: id } : x)) })))} />}
           </>
         )}
       </div>
