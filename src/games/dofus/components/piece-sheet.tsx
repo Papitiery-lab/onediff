@@ -13,6 +13,7 @@ import { DracoGem, Switch } from "./forge-options";
 import { ExoPicker } from "./item-picker";
 import { useMageNames } from "./mage-names";
 import { HandLines } from "./hand-lines";
+import { ItemFacts } from "./item-tip";
 import { EffectList, StatIcon } from "./stat-icon";
 
 const SELECT = "h-11 w-full rounded-lg border border-border bg-card px-3 text-sm";
@@ -121,9 +122,9 @@ export function PieceSheet({ item, slot, build, kept, cat, onKeep, onExo, onRune
           </>
         )}
         <HandLines key={`${item.i}${rune ?? ""}${draco ?? ""}`} item={item} made={made} after={after} hand={hand} roll={build.roll} onHand={onHand} />
-        <details className="rounded-xl border border-border bg-background p-3" open={!mageable}>
+        <details className="rounded-xl border border-border bg-background p-3" open>
           <summary className="cursor-pointer text-sm font-medium">{t("pieceLines")}</summary>
-          <div className="mt-2 text-sm"><EffectList meta={cat.meta} effects={applyForge(after, forged)} lang={lang} /></div>
+          <div className="mt-2"><ItemFacts item={item} effects={applyForge(after, forged)} build={build} cat={cat} /></div>
         </details>
       </div>
     </div>,

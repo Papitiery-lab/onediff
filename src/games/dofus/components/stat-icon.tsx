@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
-import { effectLine, type Meta } from "../catalog-lite";
+import { effectLine, tells, type Meta } from "../catalog-lite";
 import { STAT_BY_ID, type Effect as EffectRow } from "../model";
 import type { Element } from "../poutch/damage";
 
@@ -164,7 +164,7 @@ export const StatText = ({ k, children, className }: { k: string; children: Reac
 export function EffectList({ meta, effects, lang, inline, className }: { meta: Meta; effects: EffectRow[]; lang: "fr" | "en"; inline?: boolean; className?: string }) {
   return (
     <span className={cn(inline ? "flex flex-wrap gap-x-2.5 gap-y-0.5" : "grid gap-1.5", className)}>
-      {effects.map((e, i) => {
+      {effects.filter(tells).map((e, i) => {
         const k = statOfEffect(e[0]);
         return (
           <span key={i} className={cn("inline-flex min-w-0 items-center", inline ? "gap-1" : "gap-2")}>
