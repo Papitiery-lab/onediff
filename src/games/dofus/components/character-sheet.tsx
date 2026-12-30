@@ -13,7 +13,6 @@ import { PassiveList } from "./passive-list";
 import { PERCENT_KEYS, RES_CAP, SLOT_IDS, STAT_GROUPS, canExo, itemIcon, type Build, type Computed, type SlotId } from "../model";
 import { survivability } from "../solver";
 import { ClassFigure } from "./class-figure";
-import { HOLDABLE, useItemTip } from "./item-tip";
 import { StatIcon } from "./stat-icon";
 
 type Lang = "fr" | "en";
@@ -29,7 +28,6 @@ export function CharacterStage({ build, cat, open, onOpen, sex, symbol, kept, ru
   const t = useTranslations("Dofus");
   const lang = useLocale() as Lang;
   const itemOf = (s: SlotId) => (build.slots[s] == null ? undefined : cat.itemById.get(build.slots[s] as number));
-  const tip = useItemTip();
   // A pet and a mount share one place in the game: one tile for both.
   const beast: SlotId = build.slots.mount != null ? "mount" : "pet";
   const right: SlotId[] = ["weapon", "shield", "ring1", "ring2", beast];
@@ -45,13 +43,11 @@ export function CharacterStage({ build, cat, open, onOpen, sex, symbol, kept, ru
       <button
         key={s}
         type="button"
-        {...(it && tip?.bind(it.i, s))}
         onClick={() => onOpen(s)}
         aria-expanded={active}
         aria-label={`${name} : ${it ? itemName(it, lang) : t("empty")}${exo ? `, +1 ${t(`stat.${exo}` as "stat.ap")}` : ""}`}
-        title={it ? (tip ? undefined : itemName(it, lang)) : name}
+        title={it ? itemName(it, lang) : name}
         className={cn(
-          it && tip && HOLDABLE,
           "group relative grid aspect-square w-full place-items-center border bg-background/75 transition-colors hover:border-info",
           relic ? "rounded-full" : "rounded-xl",
           active ? "border-info ring-2 ring-info/50" : kept?.has(s) ? "border-info" : "border-border",
@@ -70,7 +66,7 @@ export function CharacterStage({ build, cat, open, onOpen, sex, symbol, kept, ru
         {exo && <span className="absolute bottom-0 left-0 flex items-center gap-0.5 rounded-tr-lg rounded-bl-[11px] border-t border-r border-info bg-background px-1 text-xs leading-4 font-bold">+1<StatIcon k={exo} className="size-3" /></span>}
         {it && kept?.has(s) && <span className="absolute -top-1.5 -left-1.5 grid size-5 place-items-center rounded-full border-2 border-background bg-info-text text-background"><Lock className="size-2.5" strokeWidth={3} aria-hidden /></span>}
         {it && runes?.[s] && <span className="absolute -right-1 -bottom-1 size-4 rotate-45 rounded-[4px] border-2 border-background" style={{ background: runes[s] }} />}
-        {it && PASSIVES[it.i] && <span className="absolute -top-1 -right-1 size-3 rounded-full border-2 border-background bg-mustard" title={tip ? undefined : PASSIVES[it.i][lang === "en" ? 1 : 0]} />}
+        {it && PASSIVES[it.i] && <span className="absolute -top-1 -right-1 size-3 rounded-full border-2 border-background bg-mustard" title={PASSIVES[it.i][lang === "en" ? 1 : 0]} />}
       </button>
     );
   };

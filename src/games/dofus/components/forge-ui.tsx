@@ -4,14 +4,13 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } fro
 import dynamic from "next/dynamic";
 import { createPortal } from "react-dom";
 import { useLocale, useTranslations } from "next-intl";
-import { ArrowLeftRight, Ban, Check, ChevronDown, ChevronLeft, Hammer, Lock, Mars, Pencil, RefreshCw, Save, Search, Shirt, Sparkles, SquareUser, Swords, Venus } from "lucide-react";
+import { ArrowLeftRight, Check, ChevronDown, ChevronLeft, Hammer, Mars, Pencil, RefreshCw, Save, Search, Shirt, Sparkles, SquareUser, Swords, Venus } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { CopyButton } from "@/components/common/copy-button";
 import { toast } from "@/components/common/toaster";
 import { Link, useRouter } from "@/i18n/navigation";
 import { className as classLabel, itemName } from "../catalog-lite";
-import { browse, changeClass, EFFORT, elementOf, elementsOf, freshDraft, inFight, nextDraft, place, presetOf, openedAs, PLACES, pointsOf, readDraft, remove, tally, toggleKeep, toMage, typed, wear, weighed, withClass, type Draft } from "../forge";
-import { ban, bannedOf } from "../forge-picks";
+import { browse, changeClass, EFFORT, elementOf, freshDraft, inFight, place, openedAs, PLACES, pointsOf, readDraft, remove, tally, toggleKeep, toMage, typed, wear, weighed, withClass, type Draft } from "../forge";
 import { HISTORY_KEY, readSearches, reopened, searchOf, storeSearches, withSearches, type Search as Past } from "../history";
 import { noFilters, type ItemFilters } from "../item-search";
 import { conditionText, lockIssues } from "../locks";
@@ -21,14 +20,12 @@ import { PASSIVE_RULES, passiveKind, passivesFor, stacksOf } from "../passives";
 import { scoreStats, solve, survivability, type SolvedBuild } from "../solver";
 import { ClassFigure } from "./class-figure";
 import { CharacterStage, SheetPassives, SheetStats, SheetTotals } from "./character-sheet";
-import { Block, EL_NAME, ForgeElements, ForgeFine, ForgeGoals, ForgePoints, ForgeStart, Stepper } from "./forge-goals";
-import { AvoidBox, KeepBox } from "./forge-keep";
+import { EL_NAME, ForgeFine, ForgeGoals, ForgeStyle, Stepper } from "./forge-goals";
 import { DRACO_COLOR, ForgeOptions } from "./forge-options";
 import { ForgeHistory } from "./forge-history";
 import { ForgeProposals as Proposals } from "./forge-proposals";
 import { GearList } from "./gear-list";
 import { ItemPicker } from "./item-picker";
-import { ItemTips } from "./item-tip";
 import { ModePicker } from "./mode-ui";
 import { newId, sendTrial, TRIAL, useBuilds } from "./my-data";
 import { PieceSheet } from "./piece-sheet";
@@ -42,7 +39,7 @@ const SpellPicker = dynamic(() => import("./spell-picker").then((m) => m.SpellPi
 type Lang = "fr" | "en";
 /** The three parts of a build, as in the game. */
 type Part = "gear" | "stats" | "spells";
-/** One step at a time: the character, the way to play, then the build. A computer shows the first two together, then the build with the choices beside it. */
+/** On a phone, one step at a time: the character, the way to play, then the build. A computer shows them side by side. */
 type View = "who" | "how" | "result";
 const KEY = "1diff:dofus:forge";
 
@@ -121,7 +118,7 @@ export function ForgeUi() {
     setDraft((cur) => {
       let d = start ?? cur;
       if (opened) d = openedAs(d, opened, cat.classBySlug.get(opened.cls));
-      if (known) d = Object.keys(d.build.slots).length && d.build.cls !== cls ? withClass(nextDraft(d, newId()), cls) : { ...d, build: { ...d.build, cls } };
+      if (known) d = Object.keys(d.build.slots).length && d.build.cls !== cls ? { ...freshDraft(newId()), options: d.options, build: { ...freshDraft(newId()).build, cls } } : { ...d, build: { ...d.build, cls } };
       if (item) d = place(d, item) ?? d;
       return withClass(d, d.build.cls);
     });
@@ -156,8 +153,6 @@ export function ForgeUi() {
   const worn = Object.keys(build.slots).length;
   const full = draft.kept.length >= PLACES;
   const running = progress !== null;
-  /** Before a build: the choices take the whole width. */
-  const setup = view !== "result";
   const { list, at } = browse(results, draft);
   const unmet = scoreStats(result.stats, draft.objectives).unmet;
   const have = (k: string) => (k === "surv" ? survivability(result.stats) : (result.stats[k] ?? 0));
@@ -190,7 +185,7 @@ export function ForgeUi() {
     const from = full ? toMage(build) : build;
     const it = solve({
       level: build.level, roll: build.roll, scrolls: build.scrolls, cls, points: build.points, locked, exo: from.exo, rune: from.rune, draco: from.draco, hand: from.hand, mage: draft.options.mage, passives: stacks,
-      banned: bannedOf(draft, cat.items), objectives: weighed(draft.objectives), items: cat.items, byId: cat.itemById, setsById: cat.setById, generations: gens, population: pop, seed: Date.now() % 100000,
+      banned: new Set(draft.banned), objectives: weighed(draft.objectives), items: cat.items, byId: cat.itemById, setsById: cat.setById, generations: gens, population: pop, seed: Date.now() % 100000,
     });
     setProgress(0);
     const tick = () => {
@@ -211,8 +206,8 @@ export function ForgeUi() {
             const own = at < 0 && (full || worn > draft.kept.length) ? [searchOf(build, draft.objectives, tally(draft.objectives, result.stats), now, true)] : [];
             setPast((l) => storeSearches(withSearches(l, [searchOf(wear(build, found), draft.objectives, tally(draft.objectives, found.stats), now), ...own]), (x) => localStorage.setItem(HISTORY_KEY, x)));
           }
-          go("result");
-          requestAnimationFrame(() => { if (window.matchMedia("(min-width: 1024px)").matches) stage.current?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest" }); });
+          if (!window.matchMedia("(min-width: 1024px)").matches) return go("result");
+          stage.current?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest" });
           return;
         }
         setProgress(r.value.gen / r.value.of);
@@ -279,7 +274,7 @@ export function ForgeUi() {
     setDraft((d) => changeClass(d, v, newId()));
   };
   const fresh = () => {
-    setDraft((d) => { const n = nextDraft(d, newId()); return { ...n, plan: d.plan ?? n.plan, extra: d.extra, objectives: d.objectives, build: { ...n.build, cls: d.build.cls, level: d.build.level, sex: d.build.sex } }; });
+    setDraft((d) => { const n = freshDraft(newId()); return { ...n, options: d.options, effort: d.effort, plan: d.plan ?? n.plan, objectives: d.objectives, build: { ...n.build, cls: d.build.cls, level: d.build.level, sex: d.build.sex } }; });
     setResults([]);
     go("who");
   };
@@ -305,7 +300,6 @@ export function ForgeUi() {
   const uses = [["usesExo", crafted.filter((c) => c.exo).length], ["usesDraco", crafted.filter((c) => c.draco).length], ["usesTranscend", crafted.filter((c) => c.rune?.[0] === "t").length], ["usesOver", crafted.filter((c) => c.rune?.[0] === "o").length], ["usesHand", crafted.filter((c) => c.hand).length]] as const;
   const sex = build.sex ?? "m";
 
-  const start = presetOf(draft);
   const again = at >= 0 || worn > draft.kept.length;
   const main = (
     <button type="button" onClick={run} disabled={running || blocked} className="btn-press relative flex h-13 w-full items-center justify-center gap-2 overflow-hidden bg-brand px-3 text-base font-bold text-on-brand disabled:opacity-60">
@@ -394,7 +388,6 @@ export function ForgeUi() {
   );
 
   return (
-    <ItemTips cat={cat} build={build}>
     <div ref={root} className="grid scroll-mt-20 items-start gap-3 [--band-accent:var(--info)] lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-5 xl:grid-cols-[340px_minmax(0,1fr)_330px] min-[1400px]:-mx-10 min-[1400px]:grid-cols-[370px_minmax(0,1fr)_370px]">
       <div className="space-y-3 lg:hidden">
         <div className="grid grid-cols-3 gap-1.5" aria-hidden>{[1, 2, 3].map((n) => <span key={n} data-motion="1" className={cn("h-1.5 rounded-full", n <= stepOn ? "bg-info" : "bg-muted")} />)}</div>
@@ -409,17 +402,14 @@ export function ForgeUi() {
         )}
       </div>
 
-      <div className={cn("min-w-0 space-y-5", setup ? "lg:col-span-full" : "hidden lg:col-start-2 lg:row-start-1 lg:block xl:col-start-1")}>
-        <section aria-label={t("forgeWho")} className={cn("space-y-2", view !== "who" && "hidden lg:block")}>
+      <div className={cn("min-w-0 space-y-5 lg:col-start-2 lg:row-start-1 lg:block xl:col-start-1", view === "result" && "hidden")}>
+        <section aria-label={t("forgeWho")} className={cn("space-y-2 lg:block", view !== "who" && "hidden")}>
           <h2 className="text-xl font-bold lg:text-lg">{t("forgeWho")}</h2>
-          <div className={cn("space-y-2", setup && "lg:grid lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start lg:gap-3 lg:space-y-0")}>
-          <div data-motion="1" className="space-y-2">
           {cls && <div className="hidden lg:block"><ClassChip cls={{ slug: cls.s, name: classLabel(cls, lang), img: cls.img }} empty={t("pickClass")} action={t("changeClass")} expanded={classOpen} onClick={() => setClassOpen((v) => !v)} /></div>}
           <div className={cn(cls && !classOpen && "lg:hidden")}>
             <ClassPicker names label={t("class")} classes={cat.classes.map((c) => ({ slug: c.s, name: classLabel(c, lang), img: c.img }))} value={build.cls} onChange={pickClass} />
           </div>
-          </div>
-          <div data-motion="1" className="flex items-center gap-3 rounded-xl border border-border bg-card p-3">
+          <div className="flex items-center gap-3 rounded-xl border border-border bg-card p-3">
             <ClassFigure cls={build.cls} sex={sex} icons={{}} label={t("sheetFigure")} className="h-28 w-24 shrink-0 lg:hidden" />
             <div className="min-w-0 flex-1 space-y-2">
               <div className="flex items-center justify-between gap-2 text-[15px] font-medium">{t("level")}<Stepper value={build.level} label={t("level")} min={1} max={200} onChange={(level) => patchBuild({ level })} /></div>
@@ -435,72 +425,85 @@ export function ForgeUi() {
               </div>
             </div>
           </div>
-          </div>
           <div className={cn(bar, "lg:hidden")}>
             <button type="button" disabled={!cls} onClick={() => go("how")} className="btn-press h-13 w-full bg-brand text-base font-bold text-on-brand disabled:opacity-60">{t("forgeNext")}</button>
             {!cls && <p className="pt-1 text-center text-sm text-muted-foreground">{t("forgeNeedClass")}</p>}
           </div>
         </section>
 
-        <div className={cn("space-y-3", view !== "how" && "hidden lg:block")}>
+        <div className={cn("space-y-2.5 lg:block lg:space-y-3", view !== "how" && "hidden")}>
           <h2 className="text-xl font-bold lg:text-lg">{t("forgeHow")}</h2>
-          <div className={cn("grid items-start gap-3", setup && "lg:grid-cols-2 xl:grid-cols-3")}>
-            <div data-motion="1" className="min-w-0 space-y-3">
-              <Block open={setup} title={`1. ${t("startTitle")}`} hint={start ? t(`preset.${start}`) : t("startOwn")} text={t("startHint")}><ForgeStart draft={draft} onChange={setDraft} /></Block>
-              <Block open={setup} title={`2. ${t("forgeElements")}`} hint={elementsOf(draft).map((k) => t(EL_NAME[k])).join(", ")} text={t("elementsHint")}><ForgeElements draft={draft} onChange={setDraft} /></Block>
-            </div>
-            <div data-motion="1" className="min-w-0">
-              <Block open title={`3. ${t("goalsTitle")}`} hint={goalsText || undefined}><ForgeGoals draft={draft} stats={result.stats} show={tried ? figure : undefined} unmet={tried ? unmet : []} onChange={patch} /></Block>
-            </div>
-            <div data-motion="1" className={cn("min-w-0 space-y-3", setup && "lg:max-xl:col-span-2 lg:max-xl:grid lg:max-xl:grid-cols-2 lg:max-xl:items-start lg:max-xl:gap-3 lg:max-xl:space-y-0")}>
-              <Block open={setup} icon={<Lock className="size-5 shrink-0 text-info-text" aria-hidden />} title={`4. ${t("keepTitle")}`} hint={t("keepCount", { n: draft.kept.length })} text={t("keepHint")}>
-                <KeepBox draft={draft} cat={cat} lang={lang} saved={saved} proposed={again} onChange={setDraft} onOpen={setPiece} onBrowse={() => openPicker("any")} />
-                {(draft.kept.length > 0 || !setup) && <div className="mt-2">{keepLine}</div>}
-              </Block>
-              <Block open={setup} icon={<Ban className="size-5 shrink-0 text-danger" aria-hidden />} title={`5. ${t("avoidTitle")}`} hint={t("avoidCount", { n: draft.banned.length + draft.avoid.length + (draft.missing.length ? 1 : 0) })} text={t("avoidHint")}><AvoidBox draft={draft} cat={cat} lang={lang} onChange={setDraft} /></Block>
-            </div>
-          </div>
-          <div className={cn("grid items-start gap-2.5", setup && "lg:grid-cols-2 lg:gap-3")}>
-            <Fold title={t("characteristics")} hint={t(draft.plan ? "pointsAuto" : "pointsHand")}><ForgePoints draft={draft} cls={cls} points={build.points} capital={result.capital} onChange={patch} /></Fold>
-            <Fold title={t("forgeAdvanced")} hint={t("forgeAdvancedHint")}>
-              <ForgeOptions options={draft.options} cat={cat} onChange={(options) => patch({ options })} />
-              <ForgeFine draft={draft} onChange={patch} />
-            </Fold>
-            <Fold title={t("importTitle")}>
-              <p className="text-sm text-muted-foreground">{t("importHelp")}</p>
-              <textarea value={listText} onChange={(e) => setListText(e.target.value)} rows={5} className="w-full rounded-lg border border-border bg-background p-3 text-base" placeholder={t("importPlaceholder")} aria-label={t("importTitle")} />
-              <button type="button" onClick={importList} disabled={!listText.trim()} className={cn(second, "w-full")}>{t("importDo")}</button>
-              {unknown.length > 0 && <p className="text-sm text-danger">{t("importUnknown")} {unknown.join(", ")}</p>}
-            </Fold>
-            <Fold title={t("historyTitle")} hint={past.length ? String(past.length) : undefined}>
-              <ForgeHistory
-                list={past} cat={cat} onRemove={(s) => keepPast(past.filter((x) => x !== s))} onClear={() => keepPast([])}
-                onOpen={(s) => { const d = reopened(draft, s, newId(), (slug) => cat.classBySlug.get(slug)); if (!d) return; stop(); setResults([]); setExcluded([]); setPart("gear"); setDraft(d); go("result"); }}
-              />
-            </Fold>
-          </div>
-          <div className={cn(bar, "lg:bottom-0 lg:mx-0 lg:rounded-t-xl lg:bg-transparent lg:px-0")}>
-            {issues.length > 0 && (
-              <ul className="space-y-2 rounded-lg border border-danger/50 bg-[color-mix(in_oklab,var(--danger)_12%,var(--card))] p-3 text-sm" aria-live="polite">
-                {issues.flatMap((x) =>
-                  x.kind === "level" ? [
-                    <li key="level" className="flex flex-wrap items-center gap-2">
-                      {t("lockLevel", { items: x.items.map((i) => itemName(i, lang)).join(", "), level: x.level })}
-                      <button type="button" onClick={() => patchBuild({ level: x.level })} className="h-9 rounded-lg border border-border bg-background px-3 font-semibold">{t("lockLevelFix", { level: x.level })}</button>
-                    </li>,
-                  ] : x.kind === "prysma" ? [<li key="prysma">{t("lockPrysma")}</li>]
-                    : x.items.map((it) => <li key={`${x.kind}${it.i}`}>{t(x.kind === "points" ? "lockPoints" : "lockGoals", { item: itemName(it, lang), need: it.q ? conditionText(it.q, statName, lang) : "" })}</li>),
-                )}
+          <ForgeStyle draft={draft} onChange={setDraft} />
+          <Fold title={t("forgeRefine")} hint={goalsText || undefined}>
+            <ForgeGoals draft={draft} cls={cls} stats={result.stats} show={figure} unmet={tried ? unmet : []} points={build.points} capital={result.capital} onChange={patch} />
+          </Fold>
+          <Fold title={t("forgeHave")} hint={draft.kept.length ? String(draft.kept.length) : t("forgeOptional")}>
+            <p className="px-1 text-sm text-muted-foreground">{t("forgeHaveHint")}</p>
+            {adder}
+            {draft.kept.length > 0 && (
+              <ul className="grid gap-1.5">
+                {draft.kept.map((s) => {
+                  const it = cat.itemById.get(build.slots[s] as number);
+                  return it && (
+                    <li key={s}><button type="button" onClick={() => setPiece(s)} className="flex min-h-12 w-full items-center gap-2.5 rounded-lg border border-info/60 bg-card px-2 text-left text-sm">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={itemIcon(it.ic)} alt="" width={36} height={36} className="size-9 object-contain" /><b className="min-w-0 flex-1">{itemName(it, lang)}</b><span className="text-xs text-muted-foreground">{slotName(s)}</span>
+                    </button></li>
+                  );
+                })}
               </ul>
             )}
+            {keepLine}
+            <details className="group/list rounded-xl border border-border bg-card px-3">
+              <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between text-sm font-semibold">{t("importTitle")}<ChevronDown className="size-4 text-muted-foreground transition-transform group-open/list:rotate-180" aria-hidden /></summary>
+              <div className="space-y-3 pb-3">
+                <p className="text-sm text-muted-foreground">{t("importHelp")}</p>
+                <textarea value={listText} onChange={(e) => setListText(e.target.value)} rows={5} className="w-full rounded-lg border border-border bg-background p-3 text-base" placeholder={t("importPlaceholder")} aria-label={t("importTitle")} />
+                <button type="button" onClick={importList} disabled={!listText.trim()} className={cn(second, "w-full")}>{t("importDo")}</button>
+                {unknown.length > 0 && <p className="text-sm text-danger">{t("importUnknown")} {unknown.join(", ")}</p>}
+              </div>
+            </details>
+          </Fold>
+          <Fold title={t("forgeAdvanced")} hint={t("forgeAdvancedHint")}>
+            <ForgeOptions options={draft.options} cat={cat} onChange={(options) => patch({ options })} />
+            <ForgeFine draft={draft} onChange={patch} />
+          </Fold>
+          <Fold title={t("historyTitle")} hint={past.length ? String(past.length) : undefined}>
+            <ForgeHistory
+              list={past} cat={cat} onRemove={(s) => keepPast(past.filter((x) => x !== s))} onClear={() => keepPast([])}
+              onOpen={(s) => { const d = reopened(draft, s, newId(), (slug) => cat.classBySlug.get(slug)); if (!d) return; stop(); setResults([]); setExcluded([]); setPart("gear"); setDraft(d); go("result"); }}
+            />
+          </Fold>
+          {draft.banned.length > 0 && (
+            <section aria-label={t("banned")} className="space-y-2">
+              <p className="text-sm text-muted-foreground">{t("banned")}</p>
+              <ul className="flex flex-wrap gap-1.5">
+                {draft.banned.flatMap((id) => cat.itemById.get(id) ?? []).map((it) => <li key={it.i}><button type="button" aria-label={t("unban", { item: itemName(it, lang) })} onClick={() => patch({ banned: draft.banned.filter((x) => x !== it.i) })} className="min-h-9 rounded-full border border-danger/50 px-3 text-sm text-muted-foreground line-through">{itemName(it, lang)}</button></li>)}
+              </ul>
+            </section>
+          )}
+          {issues.length > 0 && (
+            <ul className="space-y-2 rounded-lg border border-danger/50 bg-danger/10 p-3 text-sm" aria-live="polite">
+              {issues.flatMap((x) =>
+                x.kind === "level" ? [
+                  <li key="level" className="flex flex-wrap items-center gap-2">
+                    {t("lockLevel", { items: x.items.map((i) => itemName(i, lang)).join(", "), level: x.level })}
+                    <button type="button" onClick={() => patchBuild({ level: x.level })} className="h-9 rounded-lg border border-border bg-background px-3 font-semibold">{t("lockLevelFix", { level: x.level })}</button>
+                  </li>,
+                ] : x.kind === "prysma" ? [<li key="prysma">{t("lockPrysma")}</li>]
+                  : x.items.map((it) => <li key={`${x.kind}${it.i}`}>{t(x.kind === "points" ? "lockPoints" : "lockGoals", { item: itemName(it, lang), need: it.q ? conditionText(it.q, statName, lang) : "" })}</li>),
+              )}
+            </ul>
+          )}
+          <div className={cn(bar, "lg:bottom-0 lg:mx-0 lg:rounded-t-xl lg:bg-transparent lg:px-0")}>
             {main}
             {why && <p className="pt-1 text-center text-sm text-muted-foreground">{why}</p>}
           </div>
-          <button type="button" onClick={() => go("result")} className={cn(second, "w-full", !setup && "lg:hidden")}>{worn > 0 ? t("forgeSee") : t("forgeByHand")}</button>
+          <button type="button" onClick={() => go("result")} className={cn(second, "w-full lg:hidden")}>{worn > 0 ? t("forgeSee") : t("forgeByHand")}</button>
         </div>
       </div>
 
-      <div className={cn("min-w-0 space-y-3 lg:col-start-1 lg:row-span-2 lg:row-start-1 xl:col-start-2", part !== "gear" && "xl:col-span-2", setup && "hidden")}>
+      <div className={cn("min-w-0 space-y-3 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:block xl:col-start-2", part !== "gear" && "xl:col-span-2", view !== "result" && "hidden")}>
         <SegmentedButtons label={t("forgeParts")} value={part} onChange={setPart} items={[{ id: "gear", label: t("forgePart_gear"), icon: <Shirt className="size-4" aria-hidden /> }, { id: "stats", label: t("forgePart_stats"), icon: <SquareUser className="size-4" aria-hidden /> }, { id: "spells", label: t("forgePart_spells"), icon: <Sparkles className="size-4" aria-hidden /> }]} className="[--band-accent:var(--info)]" />
         {part === "gear" && (
           <>
@@ -564,7 +567,7 @@ export function ForgeUi() {
         ) : <p className="rounded-xl border border-dashed border-border p-4 text-sm text-muted-foreground">{t("forgeNeedClass")}</p>)}
       </div>
 
-      {part === "gear" && !setup && <div className="hidden min-w-0 space-y-3 lg:col-start-2 lg:row-start-2 lg:block xl:col-start-3 xl:row-start-1">{sheet}{foot}</div>}
+      {part === "gear" && <div className="hidden min-w-0 space-y-3 lg:col-start-2 lg:row-start-2 lg:block xl:col-start-3 xl:row-start-1">{sheet}{foot}</div>}
 
       {picking && createPortal(
         <div className="lg:fixed lg:inset-0 lg:z-[100] lg:grid lg:place-items-center lg:bg-black/60 lg:p-6" onClick={(e) => e.target === e.currentTarget && closePicker()}>
@@ -583,10 +586,9 @@ export function ForgeUi() {
           onHand={(id, n) => craft(piece, (b) => ({ hand: id === null ? put(b.hand, piece, null) : typed(b.hand, piece, id, n) }))}
           onForged={(x) => craft(piece, () => ({ forged: x ?? undefined }))}
           onSwap={() => openPicker(piece)} onRemove={() => { setDraft((d) => remove(d, piece)); setExcluded((x) => x.filter((s) => s !== piece)); closePiece(); }}
-          onBan={() => { setDraft((d) => ban(d, open.i)); setExcluded((x) => [...x.filter((s) => s !== piece), piece]); closePiece(); toast(t("banToast")); }}
+          onBan={() => { setDraft((d) => ({ ...remove(d, piece), banned: [...new Set([...d.banned, open.i])] })); setExcluded((x) => [...x.filter((s) => s !== piece), piece]); closePiece(); toast(t("banToast")); }}
         />
       )}
     </div>
-    </ItemTips>
   );
 }

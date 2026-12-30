@@ -48,8 +48,6 @@ export const CAP_KEYS: CapKey[] = ["vit", "wis", "str", "int", "cha", "agi"];
 /** The 17 places of a build. A Dofus, a trophy or a prysmaradite fits any of the six last ones. */
 export const SLOT_IDS = ["amulet", "ring1", "ring2", "belt", "boots", "hat", "cloak", "shield", "weapon", "pet", "mount", "d1", "d2", "d3", "d4", "d5", "d6"] as const;
 export type SlotId = (typeof SLOT_IDS)[number];
-/** Dofus also exist in a version bound to the character, that the game data leaves without their stats or their effect: the real one stands for them. */
-export const BOUND_TO: Record<number, number> = { 29134: 29136, 21186: 6980, 20833: 20987 };
 export const slotKind = (id: SlotId): "amulet" | "ring" | "belt" | "boots" | "hat" | "cloak" | "shield" | "weapon" | "pet" | "mount" | "relic" => (id.startsWith("ring") ? "ring" : id.startsWith("d") ? "relic" : (id as "amulet"));
 export const slotsFor = (k: Slot): SlotId[] => (k === "ring" ? ["ring1", "ring2"] : k === "dofus" || k === "trophy" || k === "prysma" ? ["d1", "d2", "d3", "d4", "d5", "d6"] : [k as SlotId]);
 export const fitsSlot = (item: Pick<Item, "k">, slot: SlotId): boolean => slotsFor(item.k).includes(slot);

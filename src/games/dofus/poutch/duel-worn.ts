@@ -1,4 +1,3 @@
-import { BOUND_TO } from "../model";
 import type { BuffStat } from "../spell-damage";
 import type { Element } from "./damage";
 import { healIn, type Roll, type Told } from "./duel-effects";
@@ -102,7 +101,7 @@ export const WORN: Record<number, Rule> = {
 const PARTLY = new Set([7112, 7114, 20354, 20355, 26066, 31794]);
 export const playedHow = (item: number): "all" | "part" | "no" => (!WORN[item] ? "no" : PARTLY.has(item) ? "part" : "all");
 /** What a build brings of them. */
-export const wornOf = (slots: Partial<Record<string, number | null>> | undefined) => [...new Set(Object.values(slots ?? {}).map((i) => (i == null ? i : BOUND_TO[i] ?? i)).filter((i): i is number => i != null && !!WORN[i]))];
+export const wornOf = (slots: Partial<Record<string, number | null>> | undefined) => [...new Set(Object.values(slots ?? {}).filter((i): i is number => i != null && !!WORN[i]))];
 export const hasWorn = (items: number[] | undefined) => !!items?.some((i) => WORN[i]);
 
 const wearing = (d: Duel, seat: Seat) => d.players[seat].hero.worn?.filter((i) => WORN[i]) ?? [];
