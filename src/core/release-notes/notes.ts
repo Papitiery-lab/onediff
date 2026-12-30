@@ -26,6 +26,7 @@ export const NOTES: ReleaseNote[] = [
       {
         title: b("Dofus", "Dofus"),
         items: [
+          b("Nouveau dans « Mes sorts » pour le Iop et l'Eniripsa : tes 12 meilleurs sorts selon ton stuff et ton envie (frapper fort, équilibré, aider l'autre), avec le meilleur tour à jouer. Un bouton les met en premier dans ta barre.", "New in “My spells” for the Iop and the Eniripsa: your 12 best spells for your gear and what you want (hit hard, balanced, help the other), with the best turn to play. One button puts them first in your bar."),
           b("Le Poutch, l'entraînement au Kolizéum, les sorts et l'atelier sont de retour, à jour de la version 3.8 du jeu.", "The Poutch, Kolizeum practice, spells and the workshop are back, up to date with version 3.8 of the game."),
           b("Les sorts, les invocations, le Poutch et les têtes de classes ont leurs vraies images. Elles sont la propriété d'Ankama Games.", "Spells, summons, the Poutch and class heads show their real pictures. They are the property of Ankama Games."),
           b("Quatre arènes du jeu à jouer : Koalaks et Kolizéum en duel, Craqueleurs et Dopeuls en équipes.", "Four arenas of the game to play: Koalaks and Kolizeum in duels, Cracklers and Dopples in teams."),
@@ -37,6 +38,7 @@ export const NOTES: ReleaseNote[] = [
           b("Au Poutch et au Kolizéum, une grande partie des effets des Dofus, des prysmaradites et des objets légendaires se joue pendant le combat. Touche ton équipement pour voir lesquels.", "At the dummy and in the Kolizeum, many effects of Dofus, prysmaradites and legendary items now play during the fight. Touch your gear to see which ones."),
           b("Eniripsa : les Fioles sont dans ta barre de sorts, prennent la couleur de ce qu'elles contiennent, et chaque effet s'écrit au-dessus de celui qui le reçoit.", "Eniripsa: Vials are in your spell bar, take the colour of what they hold, and each effect is written over whoever gets it."),
           b("Joue à deux : un allié qui frappe une Fiole pleine est soigné et renforcé. Beaucoup de sorts touchent aussi tes alliés, comme en jeu : place-toi bien !", "Play as a pair: an ally who strikes a full Vial is healed and strengthened. Many spells also hit your allies, as in the game: mind your position!"),
+          b("Les effets de ton équipement et ceux de tes sorts durent ensemble : une Fiole pleine garde son bonus pour ton allié, même si tu attaques entre-temps.", "The effects of your gear and those of your spells last side by side: a full Vial keeps its bonus for your ally, even if you attack in between."),
           b("Au Poutch, passe d'un sort à sa variante d'un seul geste.", "At the dummy, switch a spell for its variant in one touch."),
           b("Les invocations ont maintenant des points de vie calculés sur le niveau de leur maître.", "Summons now have life points worked out from the level of their master."),
         ],

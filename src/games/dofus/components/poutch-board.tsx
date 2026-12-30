@@ -141,8 +141,7 @@ function Token({ ally, x, y, on, clip, hurt, ghost }: { ally: AllyMark; x: numbe
     <g style={{ transform: `translate(${x}px, ${y}px)` }} className={cn("motion-safe:transition-transform motion-safe:duration-300", ghost && "opacity-50")} role="img" aria-label={ally.object ? ally.label : `${ally.n}. ${ally.label}`}>
       <g key={hurt ?? 0} className={cn(hurt !== null && "poutch-shake")}>
       {ally.lance ? <LanceFigure foe={!!ally.foe} /> : ally.art ? <g>
-        {ally.glow && <ellipse cy={1} rx={20} ry={10} fill={ally.glow} fillOpacity={0.55} />}
-        <ellipse cy={1} rx={13} ry={6.5} fill={ally.glow ?? "#000"} fillOpacity={ally.glow ? 0.95 : 0.3} stroke={on ? "#22c55e" : ring} strokeWidth={2} />
+        <ellipse cy={1} rx={13} ry={6.5} fill="#000" fillOpacity={0.3} stroke={on ? "#22c55e" : ring} strokeWidth={2} />
         <image href={ally.art} x={ally.object ? -20 : -25} y={ally.object ? -36 : -45} width={ally.object ? 40 : 50} height={ally.object ? 40 : 50} style={ally.glow ? { filter: `drop-shadow(0 0 1.5px ${ally.glow}) drop-shadow(0 0 4px ${ally.glow})` } : undefined} />
         {!ally.object && (
           <g transform="translate(14 -2)">
