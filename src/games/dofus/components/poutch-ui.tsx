@@ -948,8 +948,8 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
         </section>
 
         <div className="fight-points flex gap-1.5">
-          <span className="flex h-11 flex-1 items-center justify-center gap-1 rounded-lg bg-[#17305c] px-2 text-lg font-extrabold text-white tabular-nums"><StatIcon k="ap" />{ap}<small className="text-xs">{t("stat.ap")}</small></span>
-          <span className="flex h-11 flex-1 items-center justify-center gap-1 rounded-lg bg-[#174b30] px-2 text-lg font-extrabold text-white tabular-nums"><StatIcon k="mp" />{mp}<small className="text-xs">{t("stat.mp")}</small></span>
+          <span className="flex h-11 min-w-0 flex-1 items-center justify-center gap-1 overflow-hidden rounded-lg bg-[#17305c] px-2 text-lg font-extrabold text-white tabular-nums"><StatIcon k="ap" />{Math.floor(ap)}<small className="text-xs">{t("stat.ap")}</small></span>
+          <span className="flex h-11 min-w-0 flex-1 items-center justify-center gap-1 overflow-hidden rounded-lg bg-[#174b30] px-2 text-lg font-extrabold text-white tabular-nums"><StatIcon k="mp" />{Math.floor(mp)}<small className="text-xs">{t("stat.mp")}</small></span>
         </div>
 
         <div className="fight-turn flex min-w-0 flex-wrap items-center gap-1.5">

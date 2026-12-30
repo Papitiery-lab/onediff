@@ -4,7 +4,7 @@ import { elementOf, hit, pushHit, type Element } from "./damage";
 import { BOMBS, chained, firesOf, POWDER } from "./duel-bombs";
 import { AURAS, bellsOf, countOf, counted, CROWD, crowdIn, firstFree, followed, holds, insideOf } from "./duel-bells";
 import { mayPass, MOST, wayFrom } from "./duel-portals";
-import { draw, drained, filled, healIn, oddsOf, suffer, type Roll, type Told } from "./duel-effects";
+import { draw, drainedIn, filled, healIn, oddsOf, suffer, type Roll, type Told } from "./duel-effects";
 import { ivory, shaken, shakeOf, type Shake } from "./duel-relics";
 import { alter, coverOf, crowd, heroId, holdOf, placed, sameUnits, seenFrom, sideOf, unitOf, unitsOf, worth, type Duel, type Ground, type Held, type Hero, type Hurt, type Mate, type Note, type Seat, type Side, type Unit } from "./duel-state";
 import { dist, inside as onField, key, same, sees, type Cell } from "./grid";
@@ -635,7 +635,9 @@ class Run {
         const want = Math.round(value());
         const sure = !dodge || x.side === by.side;
         const odds = sure ? undefined : oddsOf(by, x, stat, want, this.roll);
-        const n = sure ? Math.min(x[stat], want) : drained(by, x, stat, want, this.roll);
+        const went = sure ? { duel: this.d, n: Math.min(x[stat], want) } : drainedIn(this.d, by, x, stat, want, this.roll);
+        const { n } = went;
+        this.d = went.duel;
         if (n > 0) {
           lay([this.held(L, l, x.id, stat, -n)]);
           this.note(x, stat, -n, L.root, odds ? { odds } : {});

@@ -888,10 +888,11 @@ main h1.text-center:not(.no-bar)::after {
 @media (max-width: 399px) {
   .fight-mode > svg:last-child { display: none; }
 }
-.fight-dock { display: grid; gap: 0.375rem 0.5rem; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "info info" "bar bar" "points turn"; padding: 0.25rem max(0.5rem, env(safe-area-inset-right)) max(0.5rem, env(safe-area-inset-bottom)) max(0.5rem, env(safe-area-inset-left)); background: rgb(22 13 18 / 0.94); border-top: 1px solid rgb(255 255 255 / 0.15); border-radius: 1rem 1rem 0 0; }
+/* The AP and MP never take more than half of the row: the button that ends the turn keeps its place whatever they say. */
+.fight-dock { display: grid; gap: 0.375rem 0.5rem; grid-template-columns: fit-content(50%) minmax(0, 1fr); grid-template-areas: "info info" "bar bar" "points turn"; padding: 0.25rem max(0.5rem, env(safe-area-inset-right)) max(0.5rem, env(safe-area-inset-bottom)) max(0.5rem, env(safe-area-inset-left)); background: rgb(22 13 18 / 0.94); border-top: 1px solid rgb(255 255 255 / 0.15); border-radius: 1rem 1rem 0 0; }
 .fight-info { grid-area: info; }
 .fight-bar { grid-area: bar; }
-.fight-points { grid-area: points; }
+.fight-points { grid-area: points; min-width: 0; }
 .fight-turn { grid-area: turn; }
 .fight-word { display: none; }
 .fight-reset { display: none; }
