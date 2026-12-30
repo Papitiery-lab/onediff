@@ -20,6 +20,23 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 export const NOTES: ReleaseNote[] = [
   {
     date: "2026-12-30",
+    title: b("WoW : finitions après l'audit", "WoW: polish after the audit"),
+    summary: b("Les fiches de classe parlent français, les classements de raid Forever s'ouvrent sur de vraies données et les pages de conseils sont plus légères.", "Class pages speak French, Forever raid rankings open on real data and the tips pages are lighter."),
+    groups: [
+      {
+        title: b("WoW et WoW Forever", "WoW and WoW Forever"),
+        items: [
+          b("Les fiches de classe affichent le nom de la classe et des spécialisations en français.", "Class pages show the class and spec names in French on the French site."),
+          b("Classements de raid Forever : la page s'ouvre sur une spécialisation qui a des parses, plus sur une page vide.", "Forever raid rankings: the page opens on a spec that has parses instead of an empty page."),
+          b("Pages « compte requis » : plus d'erreur d'affichage au chargement.", "\"Account required\" pages: no more display error on load."),
+          b("Descriptions de page remises à jour (PvP, WoW Forever) et saison de la tier list M+ en français.", "Page descriptions refreshed (PvP, WoW Forever) and the Mythic+ tier list season shown in the page language."),
+          b("Pages de conseils plus légères : les conseils au-delà des premiers s'ouvrent par classe.", "Lighter tips pages: tips beyond the first ones open by class."),
+        ],
+      },
+    ],
+  },
+  {
+    date: "2026-12-30",
     title: b("Dofus : le Poutch et le Kolizéum rouvrent", "Dofus: the Poutch and the Kolizeum are back"),
     summary: b("Tout est à jour de la version 3.8, avec les vraies images du jeu et quatre nouvelles arènes.", "Everything is up to date with version 3.8, with the real pictures of the game and four new arenas."),
     groups: [

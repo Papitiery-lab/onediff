@@ -5762,6 +5762,7 @@
     "everySpec": "All",
     "nothingYet": "No tip for this specialization yet.",
     "showMore": "Show {n} more tips",
+    "moreByClass": "Pick a class above to see the other {n} tips.",
     "frOnlyHint": "Tips are written in French for now; titles and summaries are translated when available.",
     "kindBuild": "Builds and talents",
     "kindPlan": "Game plans",
