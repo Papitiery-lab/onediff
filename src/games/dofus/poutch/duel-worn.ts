@@ -1,9 +1,9 @@
 import { BOUND_TO } from "../model";
 import type { BuffStat } from "../spell-damage";
 import { bestElement, hit, pushHit, type Element } from "./damage";
-import { blast, healIn, suffer, type Roll, type Told } from "./duel-effects";
-import { FRESH, IVORY, LAVASMITH, type Deeds } from "./duel-relics";
-import { across, alter, crowd, heroId, placed, seenFrom, sideOf, unitAt, unitOf, unitsOf, type Duel, type Held, type Note, type Seat, type Unit } from "./duel-state";
+import { blast, filled, healIn, suffer, type Roll, type Told } from "./duel-effects";
+import { FRESH, IVORY, LAVASMITH, MIRROR, MIRRORED, type Deeds } from "./duel-relics";
+import { across, alter, crowd, heroId, holdOf, placed, seenFrom, sideOf, unitAt, unitOf, unitsOf, type Duel, type Held, type Note, type Seat, type Unit } from "./duel-state";
 import { RES_OF } from "./feca";
 import { dist, inside, key, sees } from "./grid";
 import { shoveMe, stepTo } from "./moves";
@@ -18,10 +18,15 @@ type Kit = {
   foes: Unit[]; near: Unit[]; mates: Unit[];
   /** A bonus of the item. `cap`: the most its stacks give together. */
   give: (stat: BuffStat, value: number, turns: number, o?: { cap?: number; to?: number }) => void;
-  shield: (pct: number, turns?: number, cap?: number) => void; heal: (pct: number, to?: number) => void; lose: (pct: number) => void; use: (when: "now" | "once", which?: number) => void; drop: (stat: BuffStat) => void;
+  shield: (pct: number, turns?: number, cap?: number) => void; heal: (pct: number, to?: number) => void; /** Life points. */ gain: (n: number, to?: number) => void; /** How much it used this turn. */ used: () => number; lose: (pct: number) => void; use: (when: "now" | "once", which?: number) => void; drop: (stat: BuffStat) => void;
   /** A poison of this base damage, `cap` of them at most. No element: the best one. */ poison: (base: number, el: Element | null, turns: number, to: number, cap: number) => void;
   /** Pushed away from who wears it, an obstacle hurting as usual. */ shove: (x: Unit, cells: number) => void;
   /** Teleported beside itself at random, or swapped with who is there. False when it cannot move. */ hop: () => boolean;
+  /** Damage of its own, once worked out; and what this base damage does to someone, in its best element or this one. */ harm: (to: number, n: number, own?: true) => void; blow: (base: number, x: Unit) => number;
+  /** Pulled beside it, as far as the way is free. */ pull: (x: Unit) => void;
+  /** Takes away what the item gave someone; ends its effects sooner; shows the hidden. */ clear: (stat: BuffStat, to: number) => void; shorten: (turns: number) => void; reveal: (to: number) => void;
+  /** Who it marked, until which turn. */ mark: (id: number, until: number) => void; marked: (id: number) => boolean;
+  /** Does this teammate wear that? */ wears: (x: Unit, item: number) => boolean;
   /** Works again from this turn on (0: right away). */ rest: (turn: number) => void; ready: boolean;
 };
 type Rule = Partial<{
@@ -47,6 +52,16 @@ const half = (u: Unit) => u.hp / u.max;
 /** The fighters it reaches in % of life, or the ones who just fell. */
 const fell = (k: Kit, b: Blow, only: "hero" | "all" = "hero") => b.dead.filter((x) => x.side !== k.u.side && (only === "all" || x.hero));
 
+/** Everybody beside it, whatever their side. */
+const beside = (k: Kit) => [...k.near, ...k.mates.filter((x) => dist(x.at, k.u.at) === 1)];
+/** Those it could see, hidden or not. */
+const inSight = (k: Kit) => k.foes.filter((x) => sees(k.u.at, x.at, new Set([...crowd(k.d, k.u.id)].filter((c) => c !== key(x.at)))));
+/** What it does to its own summons, those that come during its turn too. */
+const mine = (k: Kit) => k.mates.filter((x) => !x.hero && x.seat === k.seat);
+const caprys = (k: Kit) => mine(k).filter((x) => !k.d.active.some((a) => a.who === x.id && a.spell === -22018)).forEach((x) => k.give(RES, by(k, [15, 10, 5]), 1, { to: x.id }));
+/** Shorn of AP or MP by an enemy, or of the time its effects had left. */
+const shorn = (k: Kit, b: Blow, also = false) => unitOf(b.was, b.who)?.side !== k.u.side && b.notes.some((n) => n.id === k.u.id && (((n.kind === "ap" || n.kind === "mp") && n.n < 0) || (also && n.state === "shorten")));
+
 const around = (k: Kit) => k.mates.filter((x) => dist(x.at, k.u.at) <= 3).forEach((x) => k.heal(6, x.id));
 
 export const WORN: Record<number, Rule> = {
@@ -57,7 +72,10 @@ export const WORN: Record<number, Rule> = {
   958: { start: (k) => k.give((["cha", "str", "agi", "int"] as const)[(k.d.turn - 1) % 4], 400, 1) },
   972: { cast: (k, b) => { for (const s of ["ap", "mp"] as const) if (b.who !== k.u.id && b.notes.some((n) => n.id === k.u.id && n.kind === s && (n.n < 0 || n.odds))) k.give(s === "ap" ? "apDodge" : "mpDodge", 25, 1, { cap: 25 }); } },
   6980: { start: (k) => (k.deeds.hurt ? k.give("lock", 20, 1) : k.give("finalDmg", 10, 1)) },
-  7112: { strike: (k) => k.give("dmg", 20, 1, { cap: 20 }), end: (k) => { if (!k.deeds.blows) k.shield(100); } },
+  7112: {
+    strike: (k) => [k.u, ...k.mates.filter((x) => k.wears(x, 23408))].forEach((x) => k.give("dmg", 20, 1, { cap: 20, to: x.id })),
+    end: (k) => { if (!k.deeds.blows) { k.shield(100); k.mates.filter((x) => k.wears(x, 23237)).forEach((x) => k.give("shield", k.level, 1, { to: x.id })); } },
+  },
   7114: { strike: (k, b, on) => {
     // Both at once this turn: the next attack poisons, every other turn, or sooner when it brings down who it poisoned.
     const did = (s: BuffStat) => k.d.active.some((a) => a.who === k.u.id && a.spell === -7114 && a.stat === s && a.turns === 3);
@@ -76,11 +94,26 @@ export const WORN: Record<number, Rule> = {
   // Struck from afar with an enemy beside it: a shield when its turn comes.
   20987: { struck: (k, b, h) => { const at = unitOf(b.was, k.u.id)?.at; if (h.ranged && at && !k.deeds.now.includes(1) && unitsOf(b.was).some((x) => x.side !== k.u.side && dist(x.at, at) === 1)) k.use("now"); }, start: (k) => { if (k.deeds.now.includes(1)) k.shield(35); } },
   23237: { end: (k) => { const n = k.d.turn > 4 ? 0 : [16, 8][k.deeds.blows] ?? 0; for (const x of [k.u, ...k.mates.filter((m) => !m.hero && m.seat === k.seat)]) k.give("dmg", n, -1, { to: x.id }); } },
-  26066: { cast: (k, b) => { if (!k.deeds.now.includes(1) && b.hurt.some((h) => h.push > 0 && (h.id === k.u.id || (b.who === k.u.id && unitOf(k.d, h.id)?.side !== k.u.side)))) { k.use("now"); k.give("power", 100, 1, { cap: 100 }); } } },
+  26066: { cast: (k, b) => {
+    const had = k.deeds.now.length;
+    if (!k.deeds.now.includes(1) && b.hurt.some((h) => h.push > 0 && (h.id === k.u.id || (b.who === k.u.id && unitOf(k.d, h.id)?.side !== k.u.side)))) { k.use("now", 1); k.give("power", 100, 1, { cap: 100 }); }
+    if (!k.deeds.now.includes(2) && shorn(k, b, true)) { k.use("now", 2); k.shield(100); }
+    // Both in the same turn: it deals and takes 10% more.
+    if (had < 2 && k.used() === 2) { k.give("finalDmg", 10, 1, { cap: 10 }); k.give("taken", 10, 1, { cap: 10 }); }
+  } },
   29136: { walk: (k, n) => k.give("power", 8 * n, 2), end: (k) => { if (!k.deeds.mp) k.heal(8); } },
-  31794: { cast: (k, b) => { const n = b.who === k.u.id || unitOf(k.d, b.who)?.side === k.u.side ? 0 : b.hurt.filter((h) => { const x = unitOf(k.d, h.id); return x && !x.hero && x.seat === k.seat; }).length; k.give("finalDmg", n, 2, { cap: 10 }); } },
+  31794: { cast: (k, b) => {
+    if (b.who === k.u.id || unitOf(b.was, b.who)?.side === k.u.side) return;
+    k.give("finalDmg", b.hurt.filter((h) => { const x = unitOf(b.was, h.id); return x && !x.hero && x.seat === k.seat; }).length, 2, { cap: 10 });
+    for (const x of b.dead) if (!x.hero && x.seat === k.seat) for (const f of k.foes) if (dist(f.at, x.at) <= 2) k.harm(f.id, k.blow(10, f));
+  } },
   34577: { life: (k) => { if (half(k.u) < 0.5 && !k.deeds.once.includes(1)) { k.use("once"); k.give(RES, 30, 2); } } },
   // Legendary items
+  20353: {
+    start: (k) => k.harm(k.u.id, k.blow(15, k.u), true),
+    end: (k) => beside(k).forEach((x) => { const n = k.blow(15, x); k.harm(x.id, n); k.gain(n / 2); if (x.side !== k.u.side) k.mark(x.id, k.d.turn + 2); }),
+    cast: (k, b) => { if (unitOf(b.was, b.who)?.side === k.u.side) k.gain(b.hurt.reduce((n, h) => n + (k.marked(h.id) ? h.n * 0.07 : 0), 0), b.who); },
+  },
   20354: { end: (k) => k.foes.filter((x) => Math.abs(x.at.x - k.u.at.x) <= 1 && Math.abs(x.at.y - k.u.at.y) <= 1).forEach((x) => { k.give("taken", 6, 2, { cap: 6, to: x.id }); k.give("lock", 10, 1); }) },
   20355: { end: (k) => k.near.forEach((x) => k.give("ap", -1, 1, { to: x.id })), cast: (k, b) => k.give("ap", fell(k, b).length, 1, { cap: 2 }) },
   20356: { strike: (k, b) => k.give("pushDmg", 10 * b.crit, 3, { cap: 10 }) },
@@ -96,10 +129,26 @@ export const WORN: Record<number, Rule> = {
   20357: { end: (k) => { if (k.foes.some((x) => !x.is.hidden && sees(k.u.at, x.at, new Set([...crowd(k.d, k.u.id)].filter((c) => c !== key(x.at)))))) [k.u, ...k.mates].filter((x) => Math.abs(x.at.x - k.u.at.x) <= 1 && Math.abs(x.at.y - k.u.at.y) <= 1).forEach((x) => k.give("taken", -10, 1, { cap: 10, to: x.id })); } },
   20366: { end: (k) => k.near.slice(0, 4).forEach((x) => { k.give("flee", -60, 2, { cap: 60, to: x.id }); k.give("spellDmg", 1, 2, { cap: 4 }); }) },
   // Back over 90% of its life after having been under.
+  22429: { struck: (k) => k.drop("fixed"), end: (k) => {
+    for (const x of [...k.foes, ...k.mates]) { const n = dist(x.at, k.u.at); if (n > 1 && n <= 3 && (x.at.x === k.u.at.x || x.at.y === k.u.at.y)) k.pull(x); }
+    if (!unitsOf(k.d).some((x) => dist(x.at, k.u.at) === 1)) k.give("fixed", 1, 1);
+  } },
+  22444: { cast: (k, b) => { if (shorn(k, b)) { k.give(RES, 2, 2, { cap: 8 }); k.give(RES, -2, 2, { cap: 8, to: b.who }); } } },
   22412: { life: (k) => { if (half(k.u) < 0.9) { if (k.ready) k.rest(999); } else if (!k.ready) { k.rest(0); k.foes.filter((x) => dist(x.at, k.u.at) <= 2).forEach((x) => k.poison(18, null, 2, x.id, 1)); } } },
   22368: { end: (k) => k.near.forEach((x) => k.give("mp", -2, 1, { to: x.id })), cast: (k, b) => k.give("mp", fell(k, b).length, -1, { cap: 5 }) },
   23408: { start: (k) => { if (k.d.turn <= 5) k.shield(100); }, cast: (k, b) => { if (k.d.turn <= 5 && b.who === k.u.id) for (const x of fell(k, b, "all")) k.shield(x.hero ? 300 : 100, 2); } },
   32114: { start: (k) => [k.u, ...k.mates].forEach((x) => k.give("finalDmg", Math.min(4, fighters(k.foes).length), 1, { to: x.id })) },
+  // Its first half is played while the blow lands: `mirror` in duel-relics.ts.
+  [MIRROR]: {
+    cast: (k, b) => {
+      const own = b.hurt.find((h) => h.id === k.u.id);
+      if (!own || b.who === k.u.id || unitOf(b.was, b.who)?.side !== k.u.side || k.deeds.now.includes(1)) return;
+      k.use("now", 1);
+      const to = inSight(k).filter((x) => !x.is.hidden).sort((x, y) => dist(x.at, k.u.at) - dist(y.at, k.u.at))[0];
+      if (to) k.harm(to.id, Math.floor((own.n * MIRRORED) / (100 - MIRRORED)));
+    },
+    end: (k) => inSight(k).forEach((x) => { k.reveal(x.id); k.give("range", -4, 1, { cap: 4, to: x.id }); }),
+  },
   32116: { walk: (k, n) => k.give("pushDmg", 6 * n, 2), end: (k) => k.mates.forEach((x) => k.give("mp", 1, 1, { to: x.id })) },
   32117: { start: (k) => [k.u, ...k.mates, ...k.foes].forEach((x) => { k.give("erosion", 4, 1, { to: x.id }); k.give("taken", 4, 1, { to: x.id }); }), cast: (k, b) => { if (b.who === k.u.id) for (const x of fell(k, b, "all")) { k.heal(x.hero ? 20 : 5); k.give("finalDmg", 10, 1, { cap: 10 }); } } },
   // Once a turn for its shields, once for its blows at close range.
@@ -117,12 +166,17 @@ export const WORN: Record<number, Rule> = {
   22010: { struck: (k, _, h) => { const u = k.u; k.heal((h.n * by(k, [60, 30, 10])) / u.max); } },
   22011: opening(1, ["ap", 2]), 22012: opening(1, ["mp", -2], ["ap", 3]), 22013: opening(1, ["mp", -4], ["ap", 4]),
   22014: spread(["apLoss", "mpLoss"], 100, 50, 25), 22015: spread(["apDodge", "mpDodge"], 200, 100, 50),
+  22018: { start: caprys, cast: (k, b) => { if (b.who === k.u.id) caprys(k); } },
+  22019: { start: (k) => { if (k.first) k.give("hidden", 1, 1); }, struck: (k) => k.drop("hidden") },
+  22020: { start: (k) => { if (k.first) k.shorten(4); } },
+  // Only while its own turn lasts.
+  22021: { start: (k) => k.mates.forEach((x) => k.give("healTaken", by(k, [10, 35, 50]), 1, { to: x.id })), end: (k) => k.mates.forEach((x) => k.clear("healTaken", x.id)) },
   22022: { start: (k) => { if (k.first) k.shield(200 * k.d.order.slice(0, k.d.order.indexOf(k.seat)).filter((s) => sideOf(s) !== k.u.side).length, -1); } },
   22023: (() => { const close = (k: Kit) => { if (k.first) k.give("meleeDmg", 2 * fighters(k.foes).filter((x) => dist(x.at, k.u.at) <= 3).length, 3); }; return { start: close, end: close }; })(),
   22024: { start: (k) => { if (k.first) k.give("taken", -80, 1); } },
 };
 /** Items of which only a part is played, or whose rest has no use here. The others of data/passives.json are not played at all. */
-const PARTLY = new Set([7112, 20354, 20355, 20357, 26066, 31794, 32119]);
+const PARTLY = new Set([20354, 20355, 20357, 32119]);
 export const playedHow = (item: number): "all" | "part" | "no" => (!WORN[item] ? "no" : PARTLY.has(item) ? "part" : "all");
 /** What a build brings of them. */
 export const wornOf = (slots: Partial<Record<string, number | null>> | undefined) => [...new Set(Object.values(slots ?? {}).map((i) => (i == null ? i : BOUND_TO[i] ?? i)).filter((i): i is number => i != null && !!WORN[i]))];
@@ -164,6 +218,26 @@ function each(all: Duel, seat: Seat, roll: Roll, notes: Note[], f: (r: Rule, k: 
       },
       shield: (pct, turns = 1, cap) => { const n = Math.floor((pct * k.level) / 100); k.give("shield", n, turns, { cap: cap && (cap * k.level) / 100 }); note(u.id, "shield", n); },
       heal: (pct, to = u.id) => { const x = unitOf(d, to); if (!x || pct <= 0) return; const r = healIn(d, to, Math.floor((x.max * pct) / 100)); d = r.duel; note(to, "heal", r.n); },
+      gain: (n, to = u.id) => { if (n < 1) return; const r = healIn(d, to, Math.floor(n)); d = r.duel; note(to, "heal", r.n); },
+      used: () => mine((d.deeds?.[seat] ?? FRESH).now).length,
+      blow: (base, x) => hit(base, bestElement(u.atk.chars), u.atk, x.res),
+      harm: (to, n, own) => { if (n < 1 || !unitOf(d, to)) return; const r = suffer(d, to, Math.floor(n)); d = r.duel; for (const p of r.parts) notes.push({ id: p.id, at: p.at, kind: "hurt", n: p.n, spell: -item, by: "turn", ...(own && { own }) }); },
+      pull: ({ id }) => {
+        const x = unitOf(d, id);
+        if (!x || x.on !== null || x.mate?.creature.rooted || holdOf(x.is).push) return;
+        const { end } = shoveMe("pull", dist(x.at, u.at) - 1, u.at, seenFrom(d, x));
+        d = { ...d, players: placed(d, x, end) };
+        if (end.sprung.length) { const r = blast(d, x, across(d, x.side), end.sprung, roll); d = r.duel; notes.push(...r.notes); }
+      },
+      clear: (stat, to) => { d = { ...d, active: d.active.filter((a) => !(a.who === to && a.spell === -item && a.stat === stat)) }; },
+      shorten: (n) => {
+        const cut = d.active.filter((a) => a.who === u.id && !a.firm && !a.late && a.turns > 0);
+        if (cut.length) { d = filled(d, { ...d, active: d.active.flatMap((a) => (!cut.includes(a) ? [a] : a.turns > n ? [{ ...a, turns: a.turns - n }] : [])) }); notes.push({ id: u.id, at: u.at, kind: "state", state: "shorten", n, spell: -item, by: "turn" }); }
+      },
+      reveal: (to) => { const x = unitOf(d, to); if (x?.is.hidden) { d = { ...d, active: d.active.filter((a) => a.who !== to || a.stat !== "hidden") }; notes.push({ id: to, at: x.at, kind: "state", state: "seen", n: 1, spell: -item, by: "turn" }); } },
+      mark: (id, until) => { const now = d.deeds?.[seat] ?? FRESH; d = { ...d, deeds: { ...d.deeds, [seat]: { ...now, prey: { ...now.prey, [id]: until } } } }; },
+      marked: (id) => (deeds.prey?.[id] ?? 0) >= d.turn,
+      wears: (x, o) => x.hero && !!d.players[x.seat].hero.worn?.includes(o),
       lose: (pct) => { const n = Math.floor((u.max * pct) / 100); d = { ...d, players: d.players.map((t, i) => (i === seat ? { ...t, hp: Math.max(1, t.hp - n) } : t)) }; notes.push({ id: u.id, at: u.at, kind: "hurt", n, spell: -item, by: "turn", own: true }); },
       use: (when, which) => { const now = d.deeds?.[seat] ?? FRESH; const n = which ?? mine(now[when]).length + 1; d = { ...d, deeds: { ...d.deeds, [seat]: { ...now, [when]: [...now[when], item * 10 + n] } } }; },
       drop: (stat) => { d = { ...d, active: d.active.filter((a) => !(a.who === u.id && a.spell === -item && a.stat === stat)) }; },

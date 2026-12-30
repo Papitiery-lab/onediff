@@ -337,7 +337,7 @@ class Run {
     if (x.guard.melee >= 100 && x.guard.ranged >= 100 && !how.own) return 0;
     const to = how.own ? id : coverOf(this.d, id);
     const soft = softly(this.d, this.unit(to) ?? x, n, { ...how, by: L.by });
-    const left = this.main && !how.poison && !how.own && to === id ? ivory(this.d, id, sideOf(this.seatOf(L.by)), soft) : soft;
+    const left = this.main && !how.poison && !how.own && to === id ? ivory(this.d, id, sideOf(this.seatOf(L.by)), soft, L.by) : soft;
     if (left <= 0) return 0;
     const r = suffer(this.d, to, left);
     this.d = r.duel;
