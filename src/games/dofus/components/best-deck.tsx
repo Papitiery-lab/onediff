@@ -16,7 +16,7 @@ import type { DeckAnswer, DeckQuestion } from "../poutch/deck.worker";
 import type { AnyBuild } from "../poutch/setup";
 import { sheetOf, type Sheet } from "../poutch/sheet";
 import type { SimSpell } from "../poutch/spells";
-import { OFFICIAL, videoGears } from "./fight-builds";
+import { OFFICIAL } from "./fight-builds";
 import { EL_NAME } from "./forge-goals";
 import { useBuilds } from "./my-data";
 import { useBonusText } from "./spell-bar";
@@ -62,8 +62,7 @@ export function BestDeck({ build, name, cat, narrow = false, onBack, onTake }: {
   const [goal, setGoal] = useState<Goal>(build.cls === "eniripsa" ? "help" : "strike");
   const gears = useMemo(() => {
     const own: { id: string; label: string; build: AnyBuild; el?: CapKey }[] = saved.filter((b) => b.cls === other.s && Object.values(b.slots).some((x) => x != null)).slice(0, 3).map((b) => ({ id: b.id, label: buildName(b, lang), build: b }));
-    const seen = videoGears(other.s);
-    return [...own, ...seen.map((b) => ({ id: b.id, label: buildName(b, lang), build: b as AnyBuild, el: b.mode?.el?.[0] })), ...ELEMENTS.filter((el) => !seen.some((b) => b.mode?.el?.[0] === el)).flatMap((el) => { const b = sampleFor(OFFICIAL, other.s, el); return b ? [{ id: el, label: t(EL_NAME[el]), build: b as AnyBuild, el }] : []; })];
+    return [...own, ...ELEMENTS.flatMap((el) => { const b = sampleFor(OFFICIAL, other.s, el); return b ? [{ id: el, label: t(EL_NAME[el]), build: b as AnyBuild, el }] : []; })];
   }, [saved, other.s, lang, t]);
   const [chosen, setChosen] = useState("");
   const gear = gears.find((g) => g.id === chosen) ?? gears[0];

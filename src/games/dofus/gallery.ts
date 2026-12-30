@@ -7,8 +7,6 @@ import { cleanMode } from "./modes";
 export type GalleryBuild = {
   id: string;
   name: string;
-  /** Its name in English, when it has one. */
-  en?: string;
   cls: string;
   level: number;
   roll: Build["roll"];
@@ -50,7 +48,7 @@ export const cleanSource = (v: unknown): GalleryBuild["source"] => {
 /** The words our own builds are named with, in English. */
 const WORDS: Record<string, string> = { Feu: "Fire", Eau: "Water", Terre: "Earth", "Dégâts": "Damage", Critique: "Critical", Retrait: "Removal", Distance: "Ranged", Sacrieur: "Sacrier", PA: "AP", "niv.": "lvl." };
 /** The name of a build. Ours are translated; a name a player chose stays as it is. */
-export const buildName = (b: { name: string; en?: string; official?: boolean }, lang: "fr" | "en"): string => (lang === "en" && b.en ? b.en : b.official && lang === "en" ? b.name.split(" ").map((w) => WORDS[w] ?? w).join(" ") : b.name);
+export const buildName = (b: { name: string; official?: boolean }, lang: "fr" | "en"): string => (b.official && lang === "en" ? b.name.split(" ").map((w) => WORDS[w] ?? w).join(" ") : b.name);
 
 /** A build received from a player: only known fields, numbers within range. Returns null when it is not a build. */
 export function cleanBuild(v: unknown): Omit<GalleryBuild, "id" | "author" | "official" | "at" | "source"> | null {
