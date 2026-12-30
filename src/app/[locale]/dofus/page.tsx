@@ -1,6 +1,6 @@
 import { DOFUS_GALLERY } from "@/core/site/features";
 import { getLocale, getTranslations } from "next-intl/server";
-import { Bookmark, BookOpen, HelpCircle, Images, Play, Swords, Target, Trophy, Wand2 } from "lucide-react";
+import { Bookmark, BookOpen, Clapperboard, HelpCircle, Images, Play, Swords, Target, Trophy, Wand2 } from "lucide-react";
 import { GameHero } from "@/components/common/game-hero";
 import { SectionTitle } from "@/components/common/section-title";
 import { Link } from "@/i18n/navigation";
@@ -18,6 +18,7 @@ export async function generateMetadata() {
 const TILES = [
   ["/dofus/la-forge", "tileSolver", Wand2],
   ["/dofus/poutch", "tilePoutch", Target],
+  ["/dofus/builds-videos", "videoBuildsTitle", Clapperboard],
   ["/dofus/galerie", "tileGallery", Images],
   ["/dofus/builds", "myBuilds", Bookmark],
   ["/dofus/quelle-classe", "tileMatch", HelpCircle],
