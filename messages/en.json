@@ -8836,6 +8836,8 @@
     "spellsLineage": "Only one of these lineage spells",
     "spellsNotYet": "Not played in our fights yet.",
     "spellsNoGear": "Add an item to save this build.",
+    "variantWord": "Variant",
+    "variantTake": "Take the variant: {name}",
     "spellsChange": "My spells",
     "forgeNeedClass": "Choose your class first.",
     "forgeByHand": "Put my build together by hand",

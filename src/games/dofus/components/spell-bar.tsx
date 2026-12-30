@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { isSilent, rankOf, stateName } from "../poutch/script";
-import { Ban, BookOpen, ChevronsUp, Construction, Hourglass, LayoutGrid, Lock, Move, PawPrint, Shield, Sparkles, Swords, Target as TargetIcon, type LucideIcon } from "lucide-react";
+import { ArrowLeftRight, Ban, BookOpen, ChevronsUp, Construction, Hourglass, LayoutGrid, Lock, Move, PawPrint, Shield, Sparkles, Swords, Target as TargetIcon, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { familiesOf, forSelf, isUsable, type Family, type SimSpell } from "../poutch/spells";
 import { isMark, isState, type BuffStat } from "../spell-damage";
@@ -64,6 +64,20 @@ function useHoldText() {
 export function MySpells({ onClick }: { onClick: () => void }) {
   const t = useTranslations("Dofus");
   return <button type="button" onClick={onClick} className="flex w-14 shrink-0 flex-col items-center justify-center gap-0.5 rounded-lg border-2 border-dashed border-white/40 py-1 text-center text-xs leading-[13px] font-semibold hover:border-white/70 max-lg:hidden"><Sparkles className="size-5" aria-hidden />{t("spellsChange")}</button>;
+}
+
+/** The other spell of the pair of the one chosen: takes its place at a touch. */
+export function VariantButton({ to, onClick }: { to: SimSpell; onClick: () => void }) {
+  const t = useTranslations("Dofus");
+  const name = to.name[useLocale() === "en" ? 1 : 0];
+  return (
+    <button type="button" onClick={onClick} aria-label={t("variantTake", { name })} title={t("variantTake", { name })} className="relative flex h-11 shrink-0 items-center gap-1.5 rounded-lg border border-white/25 px-1.5 text-left text-xs leading-tight hover:border-info/60">
+      <ArrowLeftRight className="size-4 shrink-0 text-info-text max-sm:absolute max-sm:-top-1 max-sm:-left-1 max-sm:size-5 max-sm:rounded-full max-sm:bg-background max-sm:p-0.5" aria-hidden />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={to.img} alt="" width={32} height={32} className="size-8 rounded-md object-cover" />
+      <span className="max-w-28 max-sm:hidden"><span className="block text-muted-foreground">{t("variantWord")}</span><b className="block truncate">{name}</b></span>
+    </button>
+  );
 }
 
 /** The weapon worn, struck with like a spell. */
