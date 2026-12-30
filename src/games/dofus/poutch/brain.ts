@@ -6,6 +6,7 @@ import { dist, flood, inZone, key, sees, type Cell } from "./grid";
 import { STATE_KINDS, type BuffStat, type State } from "../spell-damage";
 import { EL, LAUNCHES } from "./script";
 import { outside, planOf } from "./plans";
+import { isVial, vialIn } from "./vials";
 import { harmOf, harms, sightOf } from "./script-sight";
 import { type SimSpell } from "./spells";
 import { worthOf, type Creature } from "./summons";
@@ -57,6 +58,8 @@ const BURDEN: Partial<Record<State, number>> = { grounded: 70, unhealable: 90, d
 const BOON: Partial<Record<State, number>> = { free: 30, hidden: 160, steady: 25, fixed: 25 };
 /** Marks whose effect only shows later, for the side that put them. */
 const MARK: Partial<Record<BuffStat, number>> = { vulture: 45, communion: 60, guarded: 90, rebirth: 60, infusion: 40, libation: 70, bond: 25, penance: 25 };
+/** A vial of the Eniripsa: full beside a friend, full but far from everybody, empty. */
+const VIALS = { full: 60, far: 40, empty: 25 };
 /** Who hides is harder to strike. */
 const HARD = 0.35;
 
@@ -232,6 +235,12 @@ function judge(seat: Seat, start: Duel, planned = true) {
         if (by) v += sign * Math.max(0, ...unitsOf(d).filter((x) => x.hero && x.side !== u.side).map((x) => { const n = dist(u.at, x.at); return blastOf(bomb.blast, u.mate!.creature.rank, by, x) * (1.4 + combo / 100) * (n <= 2 ? 0.33 : n <= 4 ? 0.24 : n <= 7 ? 0.15 : 0.03); }));
         continue;
       }
+      // A vial is worth what it will give to those who come and strike it.
+      if (isVial(u.mate!.creature.id)) {
+        const full = vialIn(d, u) !== "empty";
+        v += sign * (full ? (unitsOf(d).some((x) => x.hero && x.side === u.side && dist(u.at, x.at) <= 6) ? VIALS.full : VIALS.far) : VIALS.empty);
+        continue;
+      }
       const w = creature(u);
       const near = unitsOf(d).some((x) => x.hero && x.side !== u.side && dist(u.at, x.at) <= w.reach + 2);
       v += sign * (w.hit * (near ? 1.2 : 0.7) + (w.hit ? Math.min(u.hp, 800) * 0.12 : 0) + u.hp * 0.04) * (w.once ? 0.25 : 1) * (d.active.some((a) => a.stat === "cortege" && a.seat === u.seat) ? 0.5 : 1);
@@ -312,7 +321,7 @@ function aimsOf(d: Duel, u: Unit, s: SimSpell, j: Judge): Cell[] {
   }
   // A trap on the way of the enemy, or where a push would throw it.
   if (s.trap) return near(4, (c) => refusalIn(d, u.id, s, c) === null, (c) => Math.abs(j.road(across, c) - 1.5) + j.road(u.at, c) * 0.2);
-  const out: Cell[] = foes.map((f) => f.at);
+  const out: Cell[] = [...foes, ...friendsOf(d, u.side).filter((f) => f.mate && isVial(f.mate.creature.id))].map((f) => f.at);
   if (sight) {
     const taken = new Set(unitsOf(d).map((x) => key(x.at)));
     const free = (c: Cell) => (s.takenCell !== true || taken.has(key(c))) && refusalIn(d, u.id, s, c) === null;

@@ -28,7 +28,7 @@ const PLANS: Record<number, Plan> = {
   // Ecaflip: wants the fight to start at turn 3, then up close.
   6: { near: [2, 6], hold: 0.5, open: ["Griffe Invocatrice", "Caresse Invocatrice", "Bonne Étoile", "Odorat"], guard: ["Seconde Chance", "Neuf Vies", "Château de Cartes"], keep: ["Griffe Invocatrice", "Caresse Invocatrice", "Tout ou Rien"] },
   // Eniripsa: its words on itself first, close enough to strike.
-  7: { near: [3, 7], hold: 0.6, hurt: [6, 11], open: ["Mot Stimulant", "Mot Galvanisant", "Mot Vivifiant", "Mot d'Amitié"], guard: ["Mot de Jouvence", "Fontaine de Jouvence", "Mot de Reconstitution"], keep: ["Mot d'Amitié", "Mot Stimulant"] },
+  7: { near: [3, 7], hold: 0.6, hurt: [6, 11], open: ["Mot Stimulant", "Mot Galvanisant", "Mot Vivifiant", "Mot d'Amitié", "Mot Alchimique"], guard: ["Mot de Jouvence", "Fontaine de Jouvence", "Mot de Reconstitution"], keep: ["Mot d'Amitié", "Mot Stimulant"] },
   // Iop: at contact as soon as it can, its big blow every other turn.
   8: { near: [1, 2], hold: 1, open: ["Puissance", "Précipitation", "Friction"], guard: ["Vertu", "Vitalité", "Détermination"], keep: ["Épée du Jugement", "Colère de Iop", "Épée du Destin", "Friction", "Puissance"] },
   // Crâ: always from afar.

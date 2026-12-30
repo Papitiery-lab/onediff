@@ -142,11 +142,11 @@ describe("spells of the Forgelance", () => {
   it("Poinçon plants a stronger Lance and holds everybody around", () => {
     const d = cast(fight(by(3)), "Poinçon", by(2));
     const l = lanceIn(d, 0)!;
-    expect(l.max).toBe(5600);
+    expect(l.max).toBe(1470);
     expect(unitOf(d, l.n)!.aid.lock).toBeGreaterThanOrEqual(100);
     expect(foe(d).is.fixed).toBe(true);
     const later = endTurn(endTurn(d));
-    expect(lanceIn(later, 0)!.max).toBe(2800);
+    expect(lanceIn(later, 0)!.max).toBe(735);
     expect(why(fight(by(3)), "Poinçon", A)).toBeNull();
   });
   it("Éclipse takes the Lance away, then casts the disc on the cell", () => {

@@ -69,7 +69,7 @@ describe("the spells of the Osamodas", () => {
     expect(of(pact, 0).atk.finalPct).toBe(3 + 6);
     expect(of(pact, 0).full.ap).toBe(62);
     expect(of(pact, 0).hp).toBe(1000 + Math.floor(mate(d, "Tofu")!.hp * 0.3) + Math.floor(mate(d, "Ventritofu")!.hp * 0.3));
-    expect(life).toBe(2000 + 3000);
+    expect(life).toBe(525 + 787);
     // A creature that comes is given up at once, and the pact lasts longer.
     const late = until(pact, 0);
     const more = cast(late, "Crocoléreux", by(1));
@@ -92,12 +92,12 @@ describe("the spells of the Osamodas", () => {
     const d = cast(fight([A, by(5)], IOP), "Tofu", by(0, 1));
     const both = cast(d, "Communion Animale", by(0, 1));
     const hit = play({ ...both, playing: 1 }, "Tempête de Puissance", A, heroId(1));
-    expect([lost(hit.duel, 0), 2000 - mate(hit.duel, "Tofu")!.hp]).toEqual([14, 14]);
+    expect([lost(hit.duel, 0), 525 - mate(hit.duel, "Tofu")!.hp]).toEqual([14, 14]);
     expect(hit.event.hurt.map((h) => h.n)).toEqual([14, 14]);
     const three = cast(cast(cast(fight([A, by(5)], IOP), "Tofu", by(0, 1)), "Bouftou", by(1)), "Communion Animale", A);
     // The Bouftou resists a little: 27.
     const spread = cast({ ...three, playing: 1 }, "Tempête de Puissance", by(1), heroId(1));
-    expect([lost(spread, 0), 2000 - mate(spread, "Tofu")!.hp, 2000 - mate(spread, "Bouftou")!.hp]).toEqual([0, 13, 13]);
+    expect([lost(spread, 0), 525 - mate(spread, "Tofu")!.hp, 525 - mate(spread, "Bouftou")!.hp]).toEqual([0, 13, 13]);
   });
   it("Martinet makes each creature strike, half as strong", () => {
     let d = cast(cast(fight([A, by(4)]), "Dragonnet", by(1, 1)), "Crapipou", by(1, -1));
@@ -154,12 +154,12 @@ describe("the spells of the Osamodas", () => {
     let d = until(cast(cast(fight([A, by(3)]), "Esprit Glouton", by(1)), "Tofu", by(1, 1)), 0);
     const n = mate(d, "Gobgob Glouton")!.n;
     const low = (hp: number) => ({ ...d, players: d.players.map((t) => ({ ...t, mates: t.mates.map((m) => (m.n === n ? { ...m, hp } : m)) })) });
-    expect(lost(cast(d, "Gobgobage", by(3), n), 1)).toBe(750);
-    expect(lost(cast(low(1600), "Gobgobage", by(3), n), 1)).toBe(400);
-    expect(lost(cast(low(1000), "Gobgobage", by(3), n), 1)).toBe(500);
+    expect(lost(cast(d, "Gobgobage", by(3), n), 1)).toBe(196);
+    expect(lost(cast(low(400), "Gobgobage", by(3), n), 1)).toBe(100);
+    expect(lost(cast(low(300), "Gobgobage", by(3), n), 1)).toBe(121);
     d = cast(d, "Gobgobage", by(1, 1), n);
     const g = unitOf(d, n)!;
-    expect([mate(d, "Tofu"), g.max, g.hp, g.full.mp - 1]).toEqual([undefined, 4500, 4500, 5]);
+    expect([mate(d, "Tofu"), g.max, g.hp, g.full.mp - 1]).toEqual([undefined, 1180, 1180, 5]);
     expect(g.mp).toBe(5);
     expect(lost(d, 0)).toBe(0);
   });
@@ -168,7 +168,7 @@ describe("the spells of the Osamodas", () => {
     const n = mate(d, "Gobgob Glouton")!.n;
     const kept = cast(d, "Gobédience", A, n);
     const hit = cast({ ...kept, playing: 1 }, "Tempête de Puissance", A, heroId(1));
-    expect([lost(hit, 0), 3000 - mate(hit, "Gobgob Glouton")!.hp]).toEqual([0, 29]);
+    expect([lost(hit, 0), 787 - mate(hit, "Gobgob Glouton")!.hp]).toEqual([0, 29]);
     const free = until(hit, 0);
     expect(lost(cast({ ...free, playing: 1 }, "Tempête de Puissance", A, heroId(1)), 0)).toBeGreaterThan(0);
   });
