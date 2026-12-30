@@ -35,7 +35,6 @@ import { LeaveFight, useBuildEditor, type BuildEditor } from "./fight-gear";
 import { FightLobby } from "./fight-lobby";
 import { FighterSheet } from "./fighter-sheet";
 import { FullPage, FullScreenButton, GLASS, ICON_BUTTON, Panel, useHeight } from "./full-screen";
-import { trapArtOf } from "./creature-art";
 import { PoutchBoard, type Fx, type Tint, type TrapMark } from "./poutch-board";
 import { STATE_KINDS } from "../spell-damage";
 import { After, BONUS_ICON, FamilyTabs, MySpells, SpellList, tidy, useBonusText, WeaponButton, WhoButton, type Tab } from "./spell-bar";
@@ -374,8 +373,8 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved, edit }: Seat & { 
     ...groundMarks(d, (id) => spellAny(id)?.name[en] ?? "", (n, out) => (out ? t("poutchGate", { n, out }) : t("poutchGateShut", { n }))),
     ...d.grounds.map((g) => ({ n: g.n, at: g.at, cells: cellsOf((c) => onGround(g, c)), color: glyphColor(g, d.players[g.seat].hero.sheet.atk), label: spellAny(g.spell)?.name[en] ?? "", glyph: sideOf(g.seat) ? "foe" as const : "me" as const })),
     ...(spell && aim ? spell.glyphs.slice(0, 1).map((g) => ({ n: 0, at: aim, cells: cellsOf((c) => onGround({ at: aim, zone: g.zone }, c)), color: glyphColor(g, me!.atk), label: spell.name[en], glyph: "me" as const })) : []),
-    ...seen.traps.map((l, i) => ({ n: i + 1, at: l.at, cells: cellsOf((c) => covers(l, c)), color: trapColor(l.kind, d.players[l.seat].hero.sheet.atk), label: spellAny(l.spell)?.name[en] ?? "", art: trapArtOf(l.spell), icon: spellAny(l.spell)?.img })),
-    ...(spell?.trap && aim ? [{ n: 0, at: aim, cells: cellsOf((c) => covers({ at: aim, kind: spell.trap! }, c)), color: trapColor(spell.trap, me!.atk), label: spell.name[en], art: trapArtOf(spell.id), icon: spell.img }] : []),
+    ...seen.traps.map((l, i) => ({ n: i + 1, at: l.at, cells: cellsOf((c) => covers(l, c)), color: trapColor(l.kind, d.players[l.seat].hero.sheet.atk), label: spellAny(l.spell)?.name[en] ?? "" })),
+    ...(spell?.trap && aim ? [{ n: 0, at: aim, cells: cellsOf((c) => covers({ at: aim, kind: spell.trap! }, c)), color: trapColor(spell.trap, me!.atk), label: spell.name[en] }] : []),
   ];
 
   /** The spells of its class that the fight cannot play yet: shown last, and told so. */
@@ -474,7 +473,7 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved, edit }: Seat & { 
       <PoutchBoard field={d.field} insets={{ top: topH, bottom: dockH }} me={d.players[0].at} dummy={seen.players[1].at} walls={d.walls} tint={tint} onCell={tap} aim={spell ? allowed(aimed) ?? allowed(pinned) : mine ? (road?.c ?? null) : null} carried={false} lifted={new Set(everyone.filter((u) => u.on !== null).map((u) => u.id))}
         who={mine ? who : d.over !== null ? 0 : npc.queue ? npc.who : heroId(d.playing)} onAlly={(n) => { const u = unitOf(seen, n); return !!u && (!spell ? u.seat === 0 : zones.get(key(u.at)) === "range"); }}
         onDummy={!!spell && zones.get(key(seen.players[1].at)) === "range"}
-        allies={everyone.filter((u) => u.id > 0 || u.seat > 1).map((u) => ({ ...(u.hero ? { hero: looks[u.seat] } : {}), n: u.id, at: u.at, img: imgOf(u), art: u.mate && creatureArt(u.mate.creature.id), label: nameOf(u), object: isObject(u), lance: u.mate?.creature.id === LANCE, glow: glowOf(seen, u), ...(u.mate && !u.hero ? { draw: u.mate.creature.id, leaf: u.mate.creature.rank >= 2 || u.mate.born < d.turn } : {}), foe: u.side === 1, life: u.hp / u.max, shield: u.shield / u.max }))}
+        allies={everyone.filter((u) => u.id > 0 || u.seat > 1).map((u) => ({ ...(u.hero ? { hero: looks[u.seat] } : {}), n: u.id, at: u.at, img: imgOf(u), art: u.mate && creatureArt(u.mate.creature.id), label: nameOf(u), object: isObject(u), lance: u.mate?.creature.id === LANCE, glow: glowOf(seen, u), foe: u.side === 1, life: u.hp / u.max, shield: u.shield / u.max }))}
         land={expected?.end || newborn ? { others: [...(expected?.end?.allies.filter((b) => !same(unitOf(seen, b.n)?.at ?? b.at, b.at)).map((b) => b.at) ?? []), ...(newborn && typeof newborn !== "string" ? newborn.put : []), ...(expected?.end && me && !me.hero && !same(expected.end.me, me.at) ? [expected.end.me] : [])], me: expected?.end && me?.hero && !same(expected.end.me, me.at) ? expected.end.me : null, dummy: expected?.end && !same(expected.end.dummy, facing) ? expected.end.dummy : null } : null}
         states={states} ghosts={ghosts} traps={ground} forecasts={forecasts} onSee={(n, right) => setSees((old) => (n === null ? null : old?.n === n && old.right === right ? old : { n, right }))} onAim={(c) => setAimed((old) => (c && old && same(c, old) ? old : c))}
         {...looks[0]} sex={(builds.get(setup.seats[0].buildId) as Build | undefined)?.sex ?? setup.seats[0].sex ?? "m"} rival={{ ...looks[1], label: classOf(1) }}

@@ -45,20 +45,6 @@ export const NOTES: ReleaseNote[] = [
   },
   {
     date: "2026-12-29",
-    title: b("Dofus : toutes les invocations et tous les pièges dessinés", "Dofus: every summon and trap drawn"),
-    summary: b("Au Poutch, chaque invocation et chaque piège a son dessin à lui, pour toutes les classes.", "On the dummy, every summon and every trap now has its own drawing, for all classes."),
-    groups: [
-      {
-        title: b("Dofus", "Dofus"),
-        items: [
-          b("84 invocations dessinées : bêtes de l'Osamodas, poupées de chiffon et arbres du Sadida, bombes du Roublard, balises du Crâ, machines du Steamer, objets animés de l'Enutrof, fées et feux de l'Eniripsa, tonneaux du Pandawa, et les autres.", "84 summons drawn: Osamodas beasts, Sadida rag dolls and trees, Roublard bombs, Cra beacons, Steamer machines, Enutrof living objects, Eniripsa fairies and fires, Pandawa barrels, and the rest."),
-          b("16 pièges dessinés, chacun avec son signe : le Sram, le Roublard, le Xélor et le Crâ reconnaissent leurs pièges d'un coup d'œil.", "16 traps drawn, each with its own sign: Sram, Roublard, Xelor and Cra traps can be told apart at a glance."),
-        ],
-      },
-    ],
-  },
-  {
-    date: "2026-12-29",
     title: b("Dofus : tes sorts et tes objets sans quitter le Poutch", "Dofus: your spells and items without leaving the dummy"),
     summary: b("Change un sort ou un objet par-dessus le combat et vois tout de suite la différence.", "Change a spell or an item over the fight and see the difference at once."),
     groups: [
