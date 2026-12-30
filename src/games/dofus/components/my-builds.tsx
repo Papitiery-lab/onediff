@@ -95,7 +95,7 @@ export function MyBuilds() {
       <section className="space-y-3">
         <div className="flex items-center justify-between gap-3">
           <h2 className="text-lg font-bold">{t("myBuilds")}</h2>
-          <Link href="/dofus/la-forge?nouveau=1" className="btn-press inline-flex h-10 items-center bg-brand px-4 font-bold text-on-brand">
+          <Link href="/dofus/la-forge" className="btn-press inline-flex h-10 items-center bg-brand px-4 font-bold text-on-brand">
             {t("newBuild")}
           </Link>
         </div>

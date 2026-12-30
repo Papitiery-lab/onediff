@@ -8,17 +8,15 @@ export type BandStat = { value: ReactNode; label: string };
  * one short sentence, and up to three key figures on the right (under the title on a phone). Long introductions go
  * in a folded block under the tabs, not here (`FoldedIntro`).
  */
-export function PageBand({ tone, icon, title, text, stats, actions, children, className }: { tone: "aoe4" | "lol" | "pkm" | "wow" | "forever" | "dofus"; icon?: ReactNode; title: ReactNode; text?: ReactNode; stats?: BandStat[]; actions?: ReactNode; children?: ReactNode; className?: string }) {
+export function PageBand({ tone, icon, title, text, stats, children, className }: { tone: "aoe4" | "lol" | "pkm" | "wow" | "forever" | "dofus"; icon?: ReactNode; title: ReactNode; text?: ReactNode; stats?: BandStat[]; children?: ReactNode; className?: string }) {
   return (
     <header data-band={tone} className={cn("page-band relative -mx-4 flex flex-wrap items-center gap-x-5 gap-y-3 border-b border-border px-4 py-5 sm:gap-x-6", className)}>
       {icon && <div className="band-tile grid size-[54px] shrink-0 place-items-center overflow-hidden rounded-xl bg-card">{icon}</div>}
-      <div className={cn("min-w-0 flex-1 space-y-1", actions ? "basis-0" : "basis-60")}>
+      <div className="min-w-0 flex-1 basis-60 space-y-1">
         <h1 className="no-bar text-[26px] leading-tight font-bold tracking-tight sm:text-[34px]">{title}</h1>
         {text && <p className="max-w-prose text-sm text-muted-foreground sm:text-base">{text}</p>}
         {children && <div className="flex flex-wrap gap-2 pt-1">{children}</div>}
       </div>
-      {/* Beside the title, on a phone too: what the player comes here to do first. */}
-      {actions && <div className="flex shrink-0 items-center gap-2">{actions}</div>}
       {stats && stats.length > 0 && (
         <dl className="grid w-full shrink-0 grid-cols-3 gap-2 sm:w-auto sm:flex">
           {stats.slice(0, 3).map((s) => (

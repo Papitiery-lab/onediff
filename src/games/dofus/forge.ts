@@ -97,10 +97,6 @@ export function toggleElement(d: Draft, el: El): Draft {
 }
 /** An empty build that keeps what the player said about themselves: their settings, what they leave out and the Dofus they miss. */
 export const nextDraft = (d: Draft, id: string): Draft => ({ ...freshDraft(id), options: d.options, effort: d.effort, banned: d.banned, avoid: d.avoid, missing: d.missing });
-/** "Nouveau build": nothing worn, no class and no goal, under a new id that leaves a saved build alone. The level and the settings stay. */
-export const blankDraft = (d: Draft, id: string): Draft => { const n = nextDraft(d, id); return { ...n, build: { ...n.build, level: d.build.level, sex: d.build.sex } }; };
-/** Something was started here: a class, an item or a goal. */
-export const started = (d: Draft): boolean => !!d.build.cls || Object.keys(d.build.slots).length > 0 || d.objectives.length > 0;
 
 /** One point of a stat against another: without it, "+1 AP" would weigh as much as "+1 Vitality". */
 const ID_OF = Object.fromEntries(Object.entries(STAT_BY_ID).map(([id, k]) => [k, Number(id)]));
