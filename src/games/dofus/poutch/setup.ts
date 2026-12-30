@@ -22,14 +22,14 @@ export function heroOf({ cls, buildId }: Fighter, builds: ReadonlyMap<string, An
   return { cls, sheet, spells: [...known, ...(weapon && usable(weapon) ? [weapon] : [])], worn: wornOf(build?.slots) };
 }
 
-/** An opponent at random: another class than last time, with a gear of the closest level, one seen in a video when its class has some. */
+/** An opponent at random: another class than last time, with a gear of the closest level, one made for the computer or seen in a video when its class has some. */
 export function randomFoe(builds: AnyBuild[], classes: string[], level: number, not: string | string[], roll: () => number): Fighter {
   const one = <T,>(l: T[]) => l[Math.min(l.length - 1, Math.floor(roll() * l.length))];
   const cls = one(classes.filter((c) => !not.includes(c)));
   const fit = builds.filter((b) => !b.cls || b.cls === cls);
   const gap = Math.min(...fit.map((b) => Math.abs(b.level - level)));
   const near = fit.filter((b) => Math.abs(b.level - level) === gap);
-  const seen = near.filter((b) => b.cls === cls && typeof b.source === "object");
+  const seen = near.filter((b) => b.cls === cls && (typeof b.source === "object" || b.id.startsWith("r-")));
   return { cls, buildId: one(seen.length ? seen : near)?.id ?? "", sex: roll() < 0.5 ? "m" : "f" };
 }
 
