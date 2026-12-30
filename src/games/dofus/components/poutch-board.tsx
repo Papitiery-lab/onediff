@@ -413,7 +413,7 @@ export function PoutchBoard({ field, insets, me, dummy, walls, tint, onCell, onA
                   <g key={`h${hero.n}`} style={{ transform: `translate(${x - FIGURE.w / 2}px, ${y - FIGURE.foot}px)` }} className={cn("motion-safe:transition-[transform,opacity] motion-safe:duration-300", hero.left !== undefined && hero.left <= 0 ? "opacity-25" : hides && "opacity-40")}>
                     <ellipse cx={FIGURE.w / 2} cy={FIGURE.foot + 1} rx={11} ry={4.5} fill="#000" opacity={0.35} />
                     <g key={fx?.id ?? 0} className={cn(strikes && "poutch-lunge", hurt !== null && !strikes && "poutch-shake")} style={{ "--lx": `${toward}px` } as CSSProperties}>
-                      <svg width={FIGURE.w} height={FIGURE.h} opacity={ghosts?.has(hero.n) ? 0.5 : undefined}><ClassFigure cls={hero.cls} sex={hero.sex} icons={hero.icons} label={hero.label} className="size-full" /></svg>
+                      <svg width={FIGURE.w} height={FIGURE.h} opacity={ghosts?.has(hero.n) ? 0.5 : undefined}><ClassFigure cls={hero.cls} sex={hero.sex} icons={hero.icons} label={hero.label} className="size-full" inSvg move={strikes ? "attaque" : hurt !== null ? "coup" : "repos"} /></svg>
                     </g>
                   </g>
                 );
