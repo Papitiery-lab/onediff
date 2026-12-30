@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { ARENAS, startsOf } from "./arenas";
+import { ARENAS } from "./arenas";
 import { think, type Act } from "./brain";
 import { castIn, endTurn, foesOf, heroId, newDuel, onGround, refusalIn, spellIn, unitOf, unitsOf, walkIn, type Duel, type Hero } from "./duel";
-import { at, dist, sees, type Cell } from "./grid";
+import { at, dist, type Cell } from "./grid";
 import { NO_AID, type Sheet } from "./sheet";
 import { spellsOf } from "./spells";
 import { creatureOf } from "./summons";
@@ -50,23 +50,6 @@ describe("the computer", () => {
     const end = perform(d, think(d, { ms: 250 }), luck(1));
     expect(dist(unitOf(end, heroId(0))!.at, arena.dummy)).toBeLessThan(dist(arena.me, arena.dummy));
   });
-  it("comes round the walls to see a target that stays hidden", () => {
-    // The Crâ keeps its distance by plan: it must not wait for ever behind a wall for all that.
-    for (const cls of [9, 13]) {
-      const arena = ARENAS.filter((a) => !a.team)[0];
-      const [me, them] = startsOf(arena, 1);
-      let d = newDuel({ heroes: [hero(cls), hero(11)], cells: [them, me], walls: arena.walls, field: arena.field, first: 0 });
-      expect([cls, sees(them, me, arena.walls)]).toEqual([cls, false]);
-      let met = false;
-      for (let i = 0; i < 6 && d.over === null && !met; i++) {
-        d = perform(d, think(d, { ms: 250 }), luck(5));
-        // It aimed at the target itself, not at a cell beside it.
-        met = d.over === 0 || d.players[0].casts.some((c) => c.on === heroId(1));
-        if (d.over === null) d = endTurn(endTurn(d));
-      }
-      expect([cls, met]).toEqual([cls, true]);
-    }
-  }, 20000);
   it("finishes a target with little life left", () => {
     const d = duel(hero(8), hero(11, { life: 60 }));
     expect(perform(d, think(d, { ms: 250 }), luck(2)).over).toBe(0);

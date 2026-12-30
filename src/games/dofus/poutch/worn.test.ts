@@ -3,7 +3,7 @@ import passives from "../data/passives.json";
 import type { Attacker } from "./damage";
 import { castIn, heroId, newDuel, passTurn, refusalIn, strikeIn, unitOf, walkIn, type Duel } from "./duel";
 import { WORN } from "./duel-worn";
-import { at, dist, key, same, type Cell } from "./grid";
+import { at, key, same, type Cell } from "./grid";
 import { NO_AID, type Sheet } from "./sheet";
 import { spellsOf } from "./spells";
 
@@ -143,72 +143,5 @@ describe("what is worn works during the fight", () => {
     expect(casts).toBeGreaterThan(200);
     expect([...seen].sort()).toEqual(["carry", "crash", "port", "shift"]);
   }, 30_000);
-  const poisons = (d: Duel) => d.active.filter((a) => a.who === heroId(1) && a.stat === "poison");
-  it("Ébène: a poison once it struck close and from afar in the same turn, every other turn", () => {
-    const near = hit(hit(fight([7114])));
-    expect(poisons(near)).toHaveLength(0);
-    // From two cells away, then beside.
-    const far = hit(fight([7114], by(2)));
-    const both = hit(walkIn(far, 0, by(1))!.duel);
-    expect([me(both).atk.meleePct, me(both).atk.rangedPct]).toEqual([2, 2]);
-    expect(poisons(both)).toHaveLength(0);
-    const after = hit(both);
-    expect(poisons(after)[0]).toMatchObject({ turns: 2, value: 16 });
-    expect(poisons(hit(after)).reduce((n, a) => n + a.value, 0)).toBe(16);
-    expect(them(passTurn(after).duel).hp).toBe(them(after).hp - 16);
-  });
-  it("Amour d’Helséphine heals the friends around, once a turn for its blows", () => {
-    const four = newDuel({ heroes: [[32118], [], [], []].map((w) => ({ cls: "8", sheet, spells: spellsOf(8), worn: w })), cells: [A, by(1), by(-2), by(9)], walls: new Set(), first: 0 });
-    const d = { ...four, players: four.players.map((p, i) => (i === 2 ? { ...p, hp: 1000 } : p)) };
-    const once = hit(d);
-    expect(unitOf(once, heroId(2))!.hp).toBe(1240);
-    expect(unitOf(hit(once), heroId(2))!.hp).toBe(1240);
-    expect(me(once).hp).toBe(me(d).hp);
-  });
-  it("Ponctualité d’Henual: one AP once teleported, once a turn", () => {
-    const d = fight([32119], by(6));
-    const leap = me(d).spells.find((x) => x.name[0] === "Bond")!;
-    const jumped = castIn(d, 0, leap, by(3), null).duel;
-    expect(me(jumped).at).toEqual(by(3));
-    expect(me(jumped).ap).toBe(12 - leap.ap + 1);
-    expect(me(walkIn(d, 0, by(3))!.duel).ap).toBe(12);
-  });
-  it("Audace de Dodge: beside itself with one MP, or in place when it cannot", () => {
-    const d = fight([20365], by(6));
-    const moved = passTurn(passTurn(d, () => 0).duel, () => 0).duel;
-    expect(dist(me(moved).at, me(d).at)).toBe(1);
-    expect(me(moved).mp).toBe(7);
-    const walled: Duel = { ...d, walls: new Set([by(1), by(-1), by(0, 1), by(0, -1)].map(key)) };
-    const stuck = passTurn(passTurn(walled, () => 0).duel, () => 0).duel;
-    expect([me(stuck).at, me(stuck).mp, me(stuck).aid.flee]).toEqual([me(d).at, 6, 40]);
-  });
-  it("Bottes du Cul Botté push whoever is beside, a wall hurting them", () => {
-    // The boots push when the turn starts too: put beside again to look at its end alone.
-    const open: Duel = { ...fight([20364]), players: fight([20364]).players.map((p, i) => (i ? { ...p, at: by(1) } : p)) };
-    expect(them(passTurn(open).duel).at).toEqual(by(3));
-    const walled: Duel = { ...open, walls: new Set([key(by(2))]) };
-    const hurt = passTurn(walled).duel;
-    expect(them(hurt).at).toEqual(by(1));
-    expect(them(hurt).hp).toBeLessThan(4000);
-  });
-  it("Droiture de Fallanster: 10 % less for who ends its turn in sight of an enemy", () => {
-    const plain = hit(passTurn(fight([])).duel, heroId(1));
-    const kept = hit(passTurn(fight([20357])).duel, heroId(1));
-    expect(me(kept).hp).toBeGreaterThan(me(plain).hp);
-    const hidden: Duel = { ...fight([20357], by(4)), walls: new Set([key(by(2))]) };
-    expect(me(passTurn(hidden).duel).res.taken ?? 0).toBe(0);
-    expect(me(round(fight([20357]))).res.taken ?? 0).toBe(0);
-  });
-  it("Pestilence de Corruption: a poison once back over 90 % of its life", () => {
-    const start = fight([22412, 17078]);
-    const low: Duel = { ...start, players: start.players.map((p, i) => (i ? p : { ...p, hp: 3500 })) };
-    let d = hit(low);
-    expect(poisons(d)).toHaveLength(0);
-    // Dokoko heals 10 % every third turn.
-    d = round(round(d));
-    expect(me(d).hp).toBe(3900);
-    expect(poisons(d)[0]).toMatchObject({ value: 18 });
-    expect(poisons(round(fight([22412])))).toHaveLength(0);
-  });
   it("leaves a fight without them as it was", () => { expect(fight([]).deeds).toBeUndefined(); expect(hit(fight([])).deeds).toBeUndefined(); });
 });

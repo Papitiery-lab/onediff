@@ -23,7 +23,7 @@ type States = Map<number, Set<number>>;
 /** What set a waiting line off: who did it, and the damage it was. */
 type Cause = { source: number | null; n: number };
 type Launch = { rank: Rank; /** The spell its caster chose, which set all the rest off. */ root: number; by: number; from: Cell; aim: Cell; crit: boolean; depth: number; cause: Cause | null; /** Damage dealt so far. */ sum: { n: number }; /** Through a portal: % more damage and heals. */ gate: number | null; /** Share of it that counts: a chance among others, when nothing is drawn. */ odds: number };
-export type Ran = Told & { ported: Set<number>; hurt: Hurt[]; melee: Set<number>; el: Element | null; healed: number; gave: Held[]; born: number[]; laid: boolean; /** Lines nobody plays yet. */ unknown: Set<number> };
+export type Ran = Told & { hurt: Hurt[]; melee: Set<number>; el: Element | null; healed: number; gave: Held[]; born: number[]; laid: boolean; /** Lines nobody plays yet. */ unknown: Set<number> };
 
 const LETTER: Record<Element, string> = { neutral: "N", earth: "E", fire: "F", water: "W", air: "A" };
 const DEEP = 14;
@@ -211,8 +211,6 @@ class Run {
   private left = 260;
   private fallen = new Set<number>();
   private swapped = new Set<number>();
-  /** Those teleported, or who swapped places. */
-  ported = new Set<number>();
   private fresh = new Set<number>();
   private running = new Set<Hook>();
   private blown = new Set<number>();
@@ -300,7 +298,6 @@ class Run {
 
   /** Something happened to this one: its waiting lines go off. */
   fire(who: number, names: string[], cause: Cause) {
-    if (names.includes("TP") || names.includes("MS")) this.ported.add(who);
     this.shake(who, cause.source, shakeOf(names));
     const ready = this.d.active.filter((a) => a.stat === "hook" && a.who === who && a.wait === 0 && !SOFT.has(a.hook!.line.a) && a.hook!.line.on!.some((n) => names.includes(n)));
     for (const a of ready) {
@@ -932,7 +929,7 @@ export function ranIn(d: Duel, who: number, spell: number, aim: Cell, crit: bool
   for (const x of bodiesOf(r.d)) r.falls(x.id, who);
   // States that only served for the time of the cast are not told.
   const S = statesOf(r.d);
-  return { duel: r.d, notes: r.notes.filter((n) => n.state !== "mark" || has(S, n.id, n.mark!)), hurt: [...r.hurt.values()], melee: r.melee, ported: r.ported, el: r.el, healed: r.healed, gave: r.gave, born: r.born, laid: r.laid, unknown: r.unknown };
+  return { duel: r.d, notes: r.notes.filter((n) => n.state !== "mark" || has(S, n.id, n.mark!)), hurt: [...r.hurt.values()], melee: r.melee, el: r.el, healed: r.healed, gave: r.gave, born: r.born, laid: r.laid, unknown: r.unknown };
 }
 const scripted = (d: Duel) => d.active.some((a) => a.stat === "hook") || d.grounds.some((g) => g.script);
 /** What everybody casts on itself when the fight begins. */

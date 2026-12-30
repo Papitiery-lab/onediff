@@ -8783,7 +8783,6 @@
     "gearMine": "{n, plural, one {See # more build} other {See # more builds}}",
     "gearLess": "See less",
     "gearMore": "See more examples",
-    "gearRivals": "(“+ 1DIFF”: completed by us)",
     "gearVideos": "Seen in videos",
     "gearExamples": "1DIFF examples",
     "gearExamplesNote": "(the same for everyone)",

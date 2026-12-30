@@ -2,7 +2,6 @@
 import { elementsOf, type ElementKey } from "../modes";
 import type { Build } from "../model";
 import { usable } from "./duel";
-import { thrustOf } from "./pushes";
 import type { Sheet } from "./sheet";
 import type { SimSpell } from "./spells";
 
@@ -19,14 +18,9 @@ export function choicesOf(spells: SimSpell[]): SimSpell[][] {
 /** The spells a class is known for, taken over the other one of their pair: Mot Alchimique, which brings the vials of the Eniripsa. */
 const KNOWN_FOR = new Set([25802]);
 
-/** From this much pushback damage on, a gear is made to push: it takes the spells that do. */
-const PUSHER = 300;
-
 /** Without a choice from the player: the spell itself, or its variant when that one hits in an element of the build and the spell hits in another. A spell our fights cannot play gives way too. */
-function auto(choice: SimSpell[], el: readonly ElementKey[], played: boolean, push = 0): SimSpell {
+function auto(choice: SimSpell[], el: readonly ElementKey[], played: boolean): SimSpell {
   const [base, ...rest] = choice;
-  const shover = push >= PUSHER && choice.filter((s) => usable(s) && thrustOf(s)).sort((a, b) => thrustOf(b) / Math.max(1, b.ap) - thrustOf(a) / Math.max(1, a.ap))[0];
-  if (shover) return shover;
   const known = played && choice.find((s) => KNOWN_FOR.has(s.id) && usable(s));
   if (known) return known;
   const letters = new Set(["b", ...el.map((k) => LETTER[k])]);
@@ -36,10 +30,10 @@ function auto(choice: SimSpell[], el: readonly ElementKey[], played: boolean, pu
 }
 
 /** The spell taken in a choice. `picks`: the variants the player chose, undefined to follow the elements. One not learned yet at this level cannot be taken. */
-export function takenIn(choice: SimSpell[], picks: readonly number[] | undefined, el: readonly ElementKey[], level: number, played = true, push = 0): SimSpell {
+export function takenIn(choice: SimSpell[], picks: readonly number[] | undefined, el: readonly ElementKey[], level: number, played = true): SimSpell {
   const known = choice.filter((s) => s.level <= level);
   if (!known.length) return choice[0];
-  return picks ? (known.find((s) => picks.includes(s.id)) ?? known[0]) : auto(known, el, played, push);
+  return picks ? (known.find((s) => picks.includes(s.id)) ?? known[0]) : auto(known, el, played);
 }
 
 /** The elements a build is made for: those its player said, else those of its stats. */
@@ -53,7 +47,7 @@ export function takenBy(spells: SimSpell[], build: Pick<Build, "cls" | "spells" 
   const picks = build?.cls === cls ? build.spells : undefined;
   const level = sheet.atk.level ?? 200;
   const el = elementsIn(sheet, build?.mode);
-  const taken = new Set(choicesOf(spells).map((c) => takenIn(c, picks, el, level, played, sheet.atk.pushDamage).id));
+  const taken = new Set(choicesOf(spells).map((c) => takenIn(c, picks, el, level, played).id));
   return spells.filter((s) => s.level <= level && (s.common || s.weapon || taken.has(s.id)));
 }
 

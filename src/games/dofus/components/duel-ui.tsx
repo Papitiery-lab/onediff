@@ -29,7 +29,7 @@ import { heroOf, redrawn, type AnyBuild, type Setup } from "../poutch/setup";
 import { isMuted, playSound, setMuted, soundOf } from "../poutch/sounds";
 import { inBar, takenBy } from "../poutch/variants";
 import { duelFamiliesOf, spellsOf, waitOf, type SimSpell } from "../poutch/spells";
-import { FOES, iconsOf, useAllBuilds } from "./fight-builds";
+import { iconsOf, GIVEN, useAllBuilds } from "./fight-builds";
 import { FightJournal, type Line } from "./fight-journal";
 import { LeaveFight, useBuildEditor, type BuildEditor } from "./fight-gear";
 import { FightLobby } from "./fight-lobby";
@@ -575,7 +575,7 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved, edit }: Seat & { 
             <div className="grid gap-2">
               <button type="button" onClick={again} autoFocus className="btn-press flex h-12 items-center justify-center gap-2 bg-brand font-bold text-on-brand"><RotateCcw className="size-5" aria-hidden />{t("koliAgain")}</button>
               <div className="grid grid-cols-2 gap-2 text-sm font-semibold">
-                <button type="button" onClick={() => onFight(redrawn(setup, FOES, cat.classes.map((c) => c.s), builds.get(setup.seats[0].buildId)?.level ?? 200, Math.random))} className="flex min-h-11 items-center justify-center gap-2 rounded-lg border border-white/25 px-2 hover:border-white/50"><Dices className="size-5 shrink-0" aria-hidden />{t(team ? "koliOthers" : "koliOther")}</button>
+                <button type="button" onClick={() => onFight(redrawn(setup, GIVEN, cat.classes.map((c) => c.s), builds.get(setup.seats[0].buildId)?.level ?? 200, Math.random))} className="flex min-h-11 items-center justify-center gap-2 rounded-lg border border-white/25 px-2 hover:border-white/50"><Dices className="size-5 shrink-0" aria-hidden />{t(team ? "koliOthers" : "koliOther")}</button>
                 <button type="button" onClick={() => setLobby(true)} className="min-h-11 rounded-lg border border-white/25 px-2 hover:border-white/50">{t("koliSettings")}</button>
               </div>
               <button type="button" onClick={() => setSeenEnd(true)} className="min-h-11 text-sm underline underline-offset-2">{t("koliSeeBoard")}</button>

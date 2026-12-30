@@ -6,7 +6,6 @@ import { buildName, type GalleryBuild } from "../gallery";
 import { encodeBuild, itemIcon, newBuild, SLOT_IDS, type SlotId } from "../model";
 import type { AnyBuild } from "../poutch/setup";
 import { sheetOf } from "../poutch/sheet";
-import { RIVALS, rivalsOf } from "../rivals";
 import { VIDEO_GEARS } from "../video-builds";
 import { spellsOf } from "../poutch/spells";
 import { creatureOf } from "../poutch/summons";
@@ -16,17 +15,13 @@ export const OFFICIAL = starters as unknown as GalleryBuild[];
 
 /** The gears we hand out: those seen in videos, then our own. */
 export const GIVEN: GalleryBuild[] = [...VIDEO_GEARS, ...OFFICIAL];
-/** What those drawn at random may wear: the gears of the computer, all as well equipped as one another, and ours for the lower levels. */
-export const FOES: GalleryBuild[] = [...RIVALS, ...VIDEO_GEARS.filter((b) => b.level < 199), ...OFFICIAL];
-/** Any gear that is not the player's. */
-export const LENT: GalleryBuild[] = [...GIVEN, ...RIVALS];
 /** The gears seen in videos for a class, the latest first. */
 export const videoGears = (cls: string) => VIDEO_GEARS.filter((b) => b.cls === cls);
 
 /** Every gear that can be worn in a fight: those of the videos, ours, the saved ones, and the one made from a pasted list. */
 export function useAllBuilds(extra: AnyBuild | null) {
   const [saved, updateSaved, ready] = useBuilds();
-  const builds = useMemo(() => new Map<string, AnyBuild>([...LENT, ...saved, ...(extra ? [extra] : [])].map((b) => [b.id, b])), [saved, extra]);
+  const builds = useMemo(() => new Map<string, AnyBuild>([...GIVEN, ...saved, ...(extra ? [extra] : [])].map((b) => [b.id, b])), [saved, extra]);
   return { builds, saved, updateSaved, ready };
 }
 
@@ -51,7 +46,7 @@ function elementsOf(classId: number): ("str" | "int" | "cha" | "agi")[] {
 export const mainElement = (classId: number) => elementsOf(classId)[0];
 
 /** Changing class keeps a gear of the player, and trades one of ours for what suits the new class. */
-export const suits = (build: AnyBuild | null, cls: string) => !!build && !LENT.some((b) => b.id === build.id) && (!build.cls || build.cls === cls);
+export const suits = (build: AnyBuild | null, cls: string) => !!build && !GIVEN.some((b) => b.id === build.id) && (!build.cls || build.cls === cls);
 
 /** The build a class starts with: the latest seen in a video, else made for it, else for its strongest element, and one that lets it summon when that is what it does. */
 export function firstBuild(slug: string, cat: Catalog): string {
@@ -66,9 +61,6 @@ export function firstBuild(slug: string, cat: Catalog): string {
   const needs = spellsOf(id).some((s) => !s.common && s.summon?.rows.some((x) => creatureOf(x.id, x.rank)?.slot));
   return (OFFICIAL.find((b) => b.cls === slug) ?? (needs ? open.find((b) => sheetOf(b, cat).summons >= 3) : undefined) ?? open[0])?.id ?? "";
 }
-
-/** What the computer starts with when it plays this class. */
-export const rivalBuild = (slug: string, cat: Catalog): string => rivalsOf(slug)[0]?.id ?? firstBuild(slug, cat);
 
 /** Examples of 1DIFF for a class, three at most with those seen in videos: its strongest elements first, those the videos leave out. */
 export function examplesFor(slug: string, cat: Catalog): GalleryBuild[] {
