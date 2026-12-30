@@ -1,6 +1,6 @@
 /** Two builds side by side: which places differ and which stats change. Pure, so the tests use the same code. */
 import { applyRune, canDraco, canForge, canRune, type Draco, type Forged, type Hand, type Rune } from "./mage";
-import { EXO_KEYS, SLOT_IDS, STAT_GROUPS, canExo, type Build, type Exo, type Item, type SlotId } from "./model";
+import { EXO_KEYS, PVP_STATS, SLOT_IDS, STAT_GROUPS, canExo, type Build, type Exo, type Item, type SlotId } from "./model";
 
 /** Places that hold the same kind of item: the order inside them means nothing in the game. */
 const POOLS: SlotId[][] = [["ring1", "ring2"], ["d1", "d2", "d3", "d4", "d5", "d6"]];
@@ -53,6 +53,6 @@ export const exoOn = (x: Build, byId: Map<number, Item>): Record<Exo, Item | nul
   })) as Record<Exo, Item | null>;
 
 export type StatRow = { key: string; a: number; b: number };
-/** Every stat at least one build has, in the groups of the sheet. */
+/** Every stat at least one build has, and those that decide a fight against players, in the groups of the sheet. */
 export const statRows = (a: Record<string, number>, b: Record<string, number>) =>
-  STAT_GROUPS.map((g) => ({ id: g.id, rows: g.keys.map((key): StatRow => ({ key, a: a[key] ?? 0, b: b[key] ?? 0 })).filter((r) => r.a !== 0 || r.b !== 0) })).filter((g) => g.rows.length > 0);
+  STAT_GROUPS.map((g) => ({ id: g.id, rows: g.keys.map((key): StatRow => ({ key, a: a[key] ?? 0, b: b[key] ?? 0 })).filter((r) => r.a !== 0 || r.b !== 0 || PVP_STATS.includes(r.key)) })).filter((g) => g.rows.length > 0);
