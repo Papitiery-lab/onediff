@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import type { Look } from "../../look";
-import { Pivot } from "./anim";
 import { Cape, F, INK, L, Lit, P, shift, type Tint } from "./parts";
 
 /** What a class drawing gets: its colours, and whether it is the woman. */
@@ -203,11 +202,9 @@ export function Rig({ def, sex, look, cape, worn, bare, id }: { def: HeroDef; se
   const fist = glove ?? skin;
   return (
     <>
-      <Pivot x={200} y={306} k="upper">
-        {def.back?.(c)}
-        {cape && <Cape tint={cape} id={id} />}
-        {back && <P d={HAIR_BACK[back]} c={shift(hair, -0.16)} />}
-      </Pivot>
+      {def.back?.(c)}
+      {cape && <Cape tint={cape} id={id} />}
+      {back && <P d={HAIR_BACK[back]} c={shift(hair, -0.16)} />}
 
       <P d={LEGS[sex]} c={legs} />
       <F d="M204 330C216 364 228 400 236 432L268 426C266 408 264 394 260 378C256 352 248 326 238 304L214 306Z" c="#160a1c" o={0.24} />
@@ -217,10 +214,9 @@ export function Rig({ def, sex, look, cape, worn, bare, id }: { def: HeroDef; se
       <F d="M104 452C98 444 104 436 114 431C120 441 146 445 173 441L172 446C160 456 124 458 104 452ZM304 452C310 444 304 436 294 431C288 441 262 445 235 441L236 446C248 456 284 458 304 452Z" c="#160a1c" o={0.35} />
       <P d="M126 384L180 390L177 403L126 397ZM222 390L274 384L275 397L225 403Z" c={cuff} />
 
-      <Pivot x={200} y={306} k="upper">
       <g transform="rotate(-4 200 306)">
-        <Pivot x={158} y={198} k="armL">{arm(armL, "l")}</Pivot>
-        <Pivot x={242} y={198} k="armR">{arm(armR, "r")}</Pivot>
+        {arm(armL, "l")}
+        {arm(armR, "r")}
         <P d={f ? "M186 166H214L216 194C206 202 194 202 184 194Z" : "M180 164H218L224 194C210 204 190 204 176 194Z"} c={lo} />
         <clipPath id={`${id}-body`}><path d={body} /></clipPath>
         <F d={body} c={skin} />
@@ -236,7 +232,6 @@ export function Rig({ def, sex, look, cape, worn, bare, id }: { def: HeroDef; se
       {def.belt ? def.belt(c) : <P d="M160 292C184 302 216 302 240 292L242 308C216 319 184 319 158 308Z" c={detail} />}
       <g transform="rotate(-4 200 306)">
         {def.over?.(c)}
-        <Pivot x={200} y={196} k="head">
         <g transform="rotate(6 200 176) translate(200 182) scale(1.14) translate(-200 -182)">
           <Face def={def} c={c} />
           {front && (
@@ -249,18 +244,12 @@ export function Rig({ def, sex, look, cape, worn, bare, id }: { def: HeroDef; se
           {def.headKeep?.(c)}
           {hat ? <>{hat}{front && front !== "crest" && <P d={LOCKS} c={hair} />}</> : def.headgear?.(c)}
         </g>
-        </Pivot>
-        <Pivot x={242} y={198} k="armR">
-          <P d="M280 292C290 284 308 286 318 294C322 304 318 316 308 320C296 324 284 320 280 312Z" c={fist} />
-          {worn("shield")}
-        </Pivot>
-        <Pivot x={158} y={198} k="armL">
-          {bare && <Pivot x={84} y={306} k="wrist">{def.sign?.(c)}</Pivot>}
-          <P d="M66 290C74 282 92 284 102 294C106 304 102 318 92 322C80 326 68 320 64 310C62 302 62 296 66 290Z" c={fist} />
-          <L d="M66 298C74 296 82 298 88 302M65 306C72 304 80 306 86 310M69 315C74 313 80 314 84 317" c={shift(fist, -0.3)} w={2.6} />
-        </Pivot>
+        <P d="M280 292C290 284 308 286 318 294C322 304 318 316 308 320C296 324 284 320 280 312Z" c={fist} />
+        {worn("shield")}
+        {bare && def.sign?.(c)}
+        <P d="M66 290C74 282 92 284 102 294C106 304 102 318 92 322C80 326 68 320 64 310C62 302 62 296 66 290Z" c={fist} />
+        <L d="M66 298C74 296 82 298 88 302M65 306C72 304 80 306 86 310M69 315C74 313 80 314 84 317" c={shift(fist, -0.3)} w={2.6} />
       </g>
-      </Pivot>
     </>
   );
 }

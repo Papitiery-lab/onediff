@@ -65,12 +65,3 @@ export const DOFUS_ANKAMA_ART: boolean = true;
  * Turn it on once Ankama has agreed; false removes every one of them and leaves the character 1DIFF drew.
  */
 export const DOFUS_ANKAMA_CHARACTERS: boolean = false;
-
-/**
- * The real Dofus characters, standing and animated (rest, blow, hit), rendered from the game's own files and shown with the credit
- * "property of Ankama Games" (Martin, 30/12: put them online, and go back to our own drawings if Ankama says no). The pictures are NOT in the
- * public repository: they are served from `NEXT_PUBLIC_DOFUS_FIGURES_URL` (default: https://media.onediff.app/dofus-personnages, a Cloudflare R2 bucket).
- * One file missing, or this set to false, and the character 1DIFF drew takes its place. Extracting them is against Ankama's terms (13.2): the day
- * Ankama asks for them to go, set this to false and delete the files.
- */
-export const DOFUS_REAL_FIGURES: boolean = true;

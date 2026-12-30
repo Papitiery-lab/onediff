@@ -39,12 +39,3 @@ describe("passive effects", () => {
     }
   });
 });
-
-import { figureUrl } from "./look";
-describe("real character pictures", () => {
-  it("has one address per class, sex and move, and none for an unknown class", () => {
-    expect(figureUrl("iop", "m")).toMatch(/\/iop-m-repos\.webp$/);
-    expect(figureUrl("sacrieur", "f", "coup")).toMatch(/\/sacrieur-f-coup\.webp$/);
-    expect(figureUrl("nope", "m")).toBeNull();
-  });
-});

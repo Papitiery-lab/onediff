@@ -5,7 +5,6 @@ import { ArrowLeft, Copy } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { toast } from "@/components/common/toaster";
 import { cn } from "@/lib/utils";
-import { figureUrl } from "../look";
 import { ClassFigure } from "./class-figure";
 import {
   DIMS, ELEMENTS_SOURCE, ESTIMATES, OPINION_SOURCES, QUESTIONS, SOLO_ELEMENTS, effectiveWeights, matchClasses, profileOf, shares,
@@ -222,13 +221,12 @@ function Winner({ s, L, name, num, oneElement }: { s: Scored; L: ClassMatchLabel
     <section aria-labelledby="cm-result" aria-live="polite" className="space-y-4 rounded-2xl border-2 border-brand bg-card p-4 sm:p-6">
       <p className="text-sm font-semibold text-brand-text">{L.yourClass}</p>
       <div className="flex flex-col items-center gap-4 text-center sm:flex-row sm:text-left">
-        <ClassFigure cls={s.cls} sex="m" icons={{}} label={name(s.cls)} className="h-40 w-32 shrink-0 sm:h-56 sm:w-48" alive />
+        <ClassFigure cls={s.cls} sex="m" icons={{}} label={name(s.cls)} className="h-40 w-32 shrink-0 sm:h-56 sm:w-48" />
         <div className="space-y-2">
           <h2 id="cm-result" className="text-3xl font-bold tracking-tight sm:text-4xl">{name(s.cls)}</h2>
           <p className="text-lg font-semibold text-brand-text">{L[`mode_${s.mode}`]}</p>
           <p className="text-sm text-muted-foreground">{L[`modeDesc_${s.mode}`]} {L.modeNote}</p>
           <p>{L[`blurb_${s.cls}`]}</p>
-          {figureUrl(s.cls, "m") && L.figureCredit && <p className="text-xs text-muted-foreground">{L.figureCredit}</p>}
           <p className="text-sm text-muted-foreground">{fill(L.score, { n: num(s.score) })} · {fill(L.opinionsCount, { n: s.opinions.n, of: s.opinions.of })}</p>
         </div>
       </div>
