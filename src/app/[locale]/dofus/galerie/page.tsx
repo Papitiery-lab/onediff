@@ -1,6 +1,4 @@
-import { getLocale, getTranslations } from "next-intl/server";
-import { DOFUS_GALLERY } from "@/core/site/features";
-import { redirect } from "@/i18n/navigation";
+import { getTranslations } from "next-intl/server";
 import { FoldedIntro, PageBand } from "@/components/common/page-band";
 import { GalleryUi } from "@/games/dofus/components/gallery-ui";
 import { DofusSources } from "@/games/dofus/components/sources";
@@ -12,7 +10,6 @@ export async function generateMetadata() {
 }
 
 export default async function GalleryPage() {
-  if (!DOFUS_GALLERY) redirect({ href: "/dofus/la-forge", locale: await getLocale() });
   const t = await getTranslations("Dofus");
   return (
     <div className="space-y-6">

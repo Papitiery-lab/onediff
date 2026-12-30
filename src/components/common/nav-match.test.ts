@@ -1,4 +1,3 @@
-import { DOFUS_GALLERY } from "@/core/site/features";
 import { describe, expect, it } from "vitest";
 import { AOE4_NAV } from "@/games/aoe4/nav";
 import { WOW_FOREVER_NAV, WOW_NAV } from "@/games/wow/nav";
@@ -126,8 +125,6 @@ describe("Dofus navigation (28/12)", () => {
     expect(nav.tabs.map((t) => t.label)).toEqual(["home", "myProfile", "learn", "builds", "train", "competition"]);
     expect(nav.tabs.find((t) => t.label === "train")?.links?.map((l) => l.label)).toEqual(["dofusPoutch", "dofusClassMatch"]);
     for (const p of ["/dofus/poutch", "/dofus/quelle-classe"]) expect(activeTab(nav, p, none)?.label).toBe("train");
-    expect(activeTab(nav, "/dofus/builds", none)?.label).toBe("builds");
-    // Put away on 30/12 (Martin): it comes back with DOFUS_GALLERY.
-    expect(nav.tabs.flatMap((t) => t.links ?? []).some((l) => l.href === "/dofus/galerie")).toBe(DOFUS_GALLERY);
+    expect(activeTab(nav, "/dofus/galerie", none)?.label).toBe("builds");
   });
 });

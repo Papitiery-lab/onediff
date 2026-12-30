@@ -5,7 +5,6 @@ import { useLocale, useTranslations } from "next-intl";
 import { Check, Ellipsis, Trash2 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
-import { DOFUS_GALLERY } from "@/core/site/features";
 import { toast } from "@/components/common/toaster";
 import { CopyButton } from "@/components/common/copy-button";
 import { className as classLabel } from "../catalog-lite";
@@ -142,9 +141,9 @@ export function MyBuilds() {
                     <button type="button" onClick={() => copy(b)} className="h-9 max-sm:h-11 rounded-lg border border-border px-3 text-sm hover:bg-muted">
                       {t("duplicate")}
                     </button>
-                    {(pub || DOFUS_GALLERY) && <button type="button" onClick={() => void (pub ? withdraw(pub.id) : publish(b))} title={t(pub ? "galleryWithdraw" : "publishTitle")} className="h-9 max-sm:h-11 rounded-lg border border-border px-3 text-sm hover:bg-muted">
+                    <button type="button" onClick={() => void (pub ? withdraw(pub.id) : publish(b))} title={t(pub ? "galleryWithdraw" : "publishTitle")} className="h-9 max-sm:h-11 rounded-lg border border-border px-3 text-sm hover:bg-muted">
                       {t(pub ? "galleryWithdraw" : "publish")}
-                    </button>}
+                    </button>
                     <button type="button" aria-label={t("delete")} onClick={() => drop(b, list.findIndex((x) => x.id === b.id))} className="ml-auto grid size-9 max-sm:size-11 place-items-center rounded-lg text-muted-foreground hover:bg-danger/10 hover:text-danger">
                       <Trash2 className="size-4" aria-hidden />
                     </button>
