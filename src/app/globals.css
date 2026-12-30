@@ -879,6 +879,15 @@ main h1.text-center:not(.no-bar)::after {
 .fight-top { padding: max(0.5rem, env(safe-area-inset-top)) max(0.5rem, env(safe-area-inset-right)) 0 max(0.5rem, env(safe-area-inset-left)); }
 .fight-life { flex: 1 1 calc(100% - 7rem); }
 .fight-gear { flex: 1 1 0; }
+/* No room for its name: the portrait and the arrow, both inside the button. */
+@media (max-width: 479px) {
+  .fight-top { gap: 0.375rem; }
+  .fight-gear { flex: 1 0 3.375rem; justify-content: center; gap: 0.125rem; padding-inline: 0.25rem; }
+  .fight-gear > :nth-child(2) { display: none; }
+}
+@media (max-width: 399px) {
+  .fight-mode > svg:last-child { display: none; }
+}
 .fight-dock { display: grid; gap: 0.375rem 0.5rem; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "info info" "bar bar" "points turn"; padding: 0.25rem max(0.5rem, env(safe-area-inset-right)) max(0.5rem, env(safe-area-inset-bottom)) max(0.5rem, env(safe-area-inset-left)); background: rgb(22 13 18 / 0.94); border-top: 1px solid rgb(255 255 255 / 0.15); border-radius: 1rem 1rem 0 0; }
 .fight-info { grid-area: info; }
 .fight-bar { grid-area: bar; }

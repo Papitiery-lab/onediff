@@ -10,6 +10,7 @@ import { className as classLabel, type Catalog } from "../catalog-lite";
 import { creatureArt } from "../ankama-art";
 import { buildName } from "../gallery";
 import { itemIcon, type Build } from "../model";
+import { AnkamaCredit } from "./ankama-credit";
 import { ARENAS, startsOf } from "../poutch/arenas";
 import { firstAnswer } from "../poutch/ask";
 import { think as thinkHere, type Act } from "../poutch/brain";
@@ -548,7 +549,7 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved, edit }: Seat & { 
 
       {open && (
         <Panel key={open} title={TITLES[open]} close={t("close")} onClose={() => setOpen(null)}>
-          {open === "journal" && <div className="flex max-h-[calc(86dvh-7.5rem)] flex-col">{journal}</div>}
+          {open === "journal" && <><div className="flex max-h-[calc(86dvh-9rem)] flex-col">{journal}</div><AnkamaCredit /></>}
           {open === "fighters" && <>{d.players.map((_, i) => i).sort((a, b) => Number(b === first) - Number(a === first) || sideOf(a) - sideOf(b) || a - b).map(fighterCard)}<p className="rounded-lg bg-mustard/15 px-3 py-2 text-xs">{t("koliNotPlayed")}</p><p className="text-xs text-muted-foreground">{t("poutchProvisionalNote")}</p></>}
           {open === "spell" && spell && me && (
             <>

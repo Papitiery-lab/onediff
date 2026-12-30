@@ -5,7 +5,7 @@ import meta from "./data/meta.json";
 import sets from "./data/sets.json";
 import starters from "./data/starters.json";
 import { makeCatalog } from "./catalog-lite";
-import { sampleFor } from "./components/gear-picker";
+import { sampleFor } from "./examples";
 import type { GalleryBuild } from "./gallery";
 import { capitalAt, capitalCost, costOf } from "./model";
 import { pastedBuild } from "./pasted";
