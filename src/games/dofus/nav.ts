@@ -1,4 +1,5 @@
 import type { GameNav } from "@/components/common/game-tabs";
+import { DOFUS_GALLERY } from "@/core/site/features";
 import patchVersions from "./data/patch-versions.json";
 
 /** Dofus PvP tabs. Labels and descriptions are keys of the "Nav" messages. */
@@ -32,7 +33,7 @@ export const DOFUS_NAV: GameNav = {
       links: [
         { href: "/dofus/la-forge", since: "2026-12-27", label: "dofusSolver", desc: "dofusSolverDesc" },
         { href: "/dofus/builds", since: "2026-12-26", label: "dofusMyBuilds", desc: "dofusMyBuildsDesc" },
-        { href: "/dofus/galerie", since: "2026-12-27", label: "dofusGallery", desc: "dofusGalleryDesc" },
+        ...(DOFUS_GALLERY ? [{ href: "/dofus/galerie", since: "2026-12-27", label: "dofusGallery", desc: "dofusGalleryDesc" }] : []),
         { href: "/dofus/comparer", since: "2026-12-27", label: "dofusCompare", desc: "dofusCompareDesc" },
         { href: "/dofus/atelier", since: "2026-12-27", label: "dofusCraft", desc: "dofusCraftDesc" },
       ],
