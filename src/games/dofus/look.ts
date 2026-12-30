@@ -76,7 +76,7 @@ export const ART_HOLDS: Record<string, { f: Hold; m: Hold }> = {
 };
 
 /** The moves of a real character picture: rest of the class, a blow, a hit, and a still picture. */
-export type FigureMove = "repos" | "attaque" | "coup" | "fixe" | "fixe-hd";
+export type FigureMove = "repos" | "attaque" | "coup" | "fixe";
 const FIGURES_BASE = (process.env.NEXT_PUBLIC_DOFUS_FIGURES_URL ?? "https://media.onediff.app/dofus-personnages").replace(/\/+$/, "");
 /** Where the real picture of a class stands (one file per class, sex and move), or null when they are off or the class is unknown. */
 export function figureUrl(slug: string, sex: "m" | "f", move: FigureMove = "repos"): string | null {
