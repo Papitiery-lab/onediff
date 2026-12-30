@@ -58,6 +58,8 @@ export type Duel = {
   bells?: Record<string, number[]>;
   /** What the items of each player remember, by seat (duel-relics.ts). */
   deeds?: Record<number, Deeds>;
+  /** Only where nothing is left to luck, in the training: AP and MP still go one whole point at a time, and what the average leaves over counts for the next try. By fighter and stat. */
+  owed?: Record<string, number>;
 };
 /** Anyone on the board, as it is now, bonuses included. Heroes are 0, -1, -2 and so on by seat, summons count from 1. */
 export type Unit = { /** Who carries it. */ on: number | null; /** Level of Souffrance, 0 for whoever is no Sacrieur nor one of its Swords. */ pain: number; /** Life that no heal gives back any more. */ eroded: number; id: number; side: Side; /** Its own, or that of its summoner. */ seat: Seat; hero: boolean; at: Cell; before: Cell | null; hp: number; max: number; /** Life points its shields still take. */ shield: number; ap: number; mp: number; /** AP and MP of a full turn, before any loss. */ full: { ap: number; mp: number }; range: number; crit: number; atk: Attacker; res: Target; /** % less damage from beside, and from afar. */ guard: { melee: number; ranged: number }; aid: Aid; /** Its states. */ is: Readonly<Record<State, boolean>>; /** Where the other side believes it is. */ last: Cell; /** Heals it gets, in % more or less. */ healed: number; /** Flat resistance to critical hits. */ critRes: number; spells: SimSpell[]; casts: Done[]; mate: Mate | null };
