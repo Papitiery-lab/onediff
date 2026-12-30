@@ -5,7 +5,6 @@ import { BOMBS, chained, firesOf, POWDER } from "./duel-bombs";
 import { AURAS, bellsOf, countOf, counted, CROWD, crowdIn, firstFree, followed, holds, insideOf } from "./duel-bells";
 import { mayPass, MOST, wayFrom } from "./duel-portals";
 import { draw, drained, filled, healIn, oddsOf, suffer, type Roll, type Told } from "./duel-effects";
-import { ivory, shaken, shakeOf, type Shake } from "./duel-relics";
 import { alter, coverOf, crowd, heroId, holdOf, placed, sameUnits, seenFrom, sideOf, unitOf, unitsOf, worth, type Duel, type Ground, type Held, type Hero, type Hurt, type Mate, type Note, type Seat, type Side, type Unit } from "./duel-state";
 import { dist, inside as onField, key, same, sees, type Cell } from "./grid";
 import { covers, shoveMe, stepTo } from "./moves";
@@ -298,7 +297,6 @@ class Run {
 
   /** Something happened to this one: its waiting lines go off. */
   fire(who: number, names: string[], cause: Cause) {
-    this.shake(who, cause.source, shakeOf(names));
     const ready = this.d.active.filter((a) => a.stat === "hook" && a.who === who && a.wait === 0 && !SOFT.has(a.hook!.line.a) && a.hook!.line.on!.some((n) => names.includes(n)));
     for (const a of ready) {
       const h = a.hook!;
@@ -307,13 +305,6 @@ class Run {
       this.wake(a, cause);
       this.running.delete(h);
     }
-  }
-  /** What the Forgelave of someone makes of it. */
-  private shake(who: number, by: number | null, kind: Shake | null) {
-    if (!kind || by === null) return;
-    const r = shaken(this.d, who, sideOf(this.seatOf(by)), kind);
-    this.d = r.duel;
-    this.notes.push(...r.notes);
   }
   /** Plays a line that waited. */
   wake(a: Held, cause: Cause | null) {
@@ -333,8 +324,7 @@ class Run {
     if (!x || n <= 0 || x.hp <= 0) return 0;
     if (x.guard.melee >= 100 && x.guard.ranged >= 100 && !how.own) return 0;
     const to = how.own ? id : coverOf(this.d, id);
-    const soft = softly(this.d, this.unit(to) ?? x, n, { ...how, by: L.by });
-    const left = this.main && !how.poison && !how.own && to === id ? ivory(this.d, id, sideOf(this.seatOf(L.by)), soft) : soft;
+    const left = softly(this.d, this.unit(to) ?? x, n, { ...how, by: L.by });
     if (left <= 0) return 0;
     const r = suffer(this.d, to, left);
     this.d = r.duel;
@@ -690,7 +680,6 @@ class Run {
         const x = b && live(b);
         if (!x || !by || x.on !== null || by.on !== null || x.is.rooted || x.is.fixed || x.mate?.creature.still || unitsOf(this.d).some((o) => o.on === by.id || o.on === x.id)) return;
         this.d = { ...this.d, players: alter(this.d.players, x.id, (t) => ({ ...t, before: t.at, at: by.at, on: by.id })) };
-        this.shake(x.id, L.by, "carry");
         const mark = (id: number, state: number) => { const list: Held[] = []; const y = bodiesOf(this.d).find((o) => o.id === id)!; this.state(L, { ...l, turns: -1, firm: true }, y, state, list); lay(list); };
         mark(by.id, CARRIER);
         mark(x.id, CARRIED);

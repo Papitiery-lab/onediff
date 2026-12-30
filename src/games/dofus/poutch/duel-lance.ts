@@ -1,7 +1,6 @@
 import type { Hit } from "../spell-damage";
 import { spellHit } from "./damage";
 import { suffer, type Roll, type Told } from "./duel-effects";
-import { shaken } from "./duel-relics";
 import { across, alter, coverOf, heroId, onGround, seenFrom, sideOf, unitOf, unitsOf, type Duel, type Ground, type Mate, type Note, type Seat, type Unit } from "./duel-state";
 import { dist, inZone, same, type Cell } from "./grid";
 import { BLED, steeped } from "./blood";
@@ -43,7 +42,7 @@ export function shoved(d: Duel, by: Unit, x: Unit, kind: "push" | "pull", cells:
   // Everybody else is left out of the zone: it is the cell of this one alone. The caster of the move stands where it goes from.
   const end = play([{ kind, cells, shape: 80, p1: 1, p2: 0, enemy: true, ally: true, caster: "", fromCaster: true, before: false, when: "" }], { ...seen, me: from }, x.at);
   const at = facing ? end.dummy : end.allies.find((a) => a.n === x.id)?.at;
-  return at && !same(at, x.at) ? shaken({ ...d, players: alter(d.players, x.id, (t) => ({ ...t, at, before: x.at })) }, x.id, by.side, "shift").duel : d;
+  return at && !same(at, x.at) ? { ...d, players: alter(d.players, x.id, (t) => ({ ...t, at, before: x.at })) } : d;
 }
 
 /** What the marks of those just struck set off. `struck`: who took a blow from this cast; `rammed`: who took a push against an obstacle. */

@@ -1,4 +1,3 @@
-import { shaken } from "./duel-relics";
 import type { BuffStat } from "../spell-damage";
 import { bonusOf, total } from "./bonus";
 import { AFTER, healIn, type Roll, type Told } from "./duel-effects";
@@ -52,7 +51,7 @@ export function led(d: Duel, seat: Seat): Duel {
   return all.reduce((next, x) => {
     const spots = [...flood(x.at, crowd(next, x.id), 99, next.field).values()].sort((a, b) => dist(a.c, master.at) - dist(b.c, master.at) || a.n - b.n);
     const to = spots[0]?.c;
-    return to && !same(to, x.at) ? shaken({ ...next, players: alter(next.players, x.id, (t) => ({ ...t, at: to, before: x.at })) }, x.id, master.side, "shift").duel : next;
+    return to && !same(to, x.at) ? { ...next, players: alter(next.players, x.id, (t) => ({ ...t, at: to, before: x.at })) } : next;
   }, d);
 }
 /** The leash breaks when a spell moves its master, or who bears it. */
