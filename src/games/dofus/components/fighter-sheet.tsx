@@ -26,11 +26,11 @@ export function FighterSheet({ unit: u, sheet, active, points, room, name, gear,
     [t("koliSheetChar"), (e) => u.atk.chars[e], ""],
     [t("koliSheetDmg"), (e) => u.atk.damage + u.atk.elementDamage[e], ""],
   ];
-  const always: [string, number][] = [["lock", u.aid.lock], ["flee", u.aid.flee], ["apDodge", u.aid.apDodge], ["mpDodge", u.aid.mpDodge]];
+  const always: [string, number][] = [["lock", u.aid.lock], ["flee", u.aid.flee], ["apDodge", u.aid.apDodge], ["mpDodge", u.aid.mpDodge], ["critRes", u.critRes], ["pushRes", u.res.resistPush ?? 0]];
   const some: [string, number, boolean?][] = [
     ["apLoss", u.aid.apLoss], ["mpLoss", u.aid.mpLoss], ["power", u.atk.power], ["heal", u.aid.heal], ["critDmg", u.atk.critDamage], ["pushDmg", u.atk.pushDamage ?? 0],
     ["spellDmg", u.atk.spellPct, true], ["weaponDmg", u.atk.weaponPct, true], ["meleeDmg", u.atk.meleePct, true], ["rangedDmg", u.atk.rangedPct, true], ["finalDmg", u.atk.finalPct ?? 0, true],
-    ["meleeRes", u.guard.melee, true], ["rangedRes", u.guard.ranged, true], ["critRes", u.critRes], ["pushRes", u.res.resistPush ?? 0],
+    ["meleeRes", u.guard.melee, true], ["rangedRes", u.guard.ranged, true],
   ];
   const own = tidy(active);
   return (
