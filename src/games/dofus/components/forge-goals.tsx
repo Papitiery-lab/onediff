@@ -1,10 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
-import { ChevronDown, Minus, Plus, Trash2 } from "lucide-react";
+import { ChevronDown, Minus, Plus, X } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { EFFORT, elementOf, goal, mostOf, preset, PRESETS, raise, STAT_CHOICES, withElement, type Draft, type Effort } from "../forge";
+import { EFFORT, elementOf, elementsOf, goal, mostOf, preset, presetOf, PRESETS, raise, STAT_CHOICES, toggleElement, type Draft, type Effort } from "../forge";
 import { CAP_KEYS, capitalCost, costOf, pointsFor, type ClassInfo, type Points } from "../model";
 import type { Objective } from "../solver";
 import { StatIcon } from "./stat-icon";
@@ -32,69 +32,110 @@ export function Stepper({ value, label, step = 1, min = -999, max = 99999, onCha
   );
 }
 
-function Goal({ o, now, missed, onChange, onRemove }: { o: Objective; now: string; missed: boolean; onChange: (p: Partial<Objective>) => void; onRemove: () => void }) {
+/** One numbered part of the screen. Open before a search; once a build stands there, its title says what is inside. */
+export function Block({ title, hint, text, icon, open, children }: { title: string; hint?: string; text?: string; icon?: ReactNode; open: boolean; children: ReactNode }) {
+  return (
+    <details open={open} className="group/block rounded-xl border border-border bg-card">
+      <summary className="flex min-h-12 cursor-pointer list-none items-center gap-2 px-3 py-2 sm:px-4 [&::-webkit-details-marker]:hidden">
+        {icon}
+        <span className="min-w-0 flex-1 leading-snug"><span className="block font-bold">{title}</span>{hint && <span className="block truncate text-sm text-muted-foreground group-open/block:hidden">{hint}</span>}</span>
+        <ChevronDown className="size-4 shrink-0 text-muted-foreground transition-transform group-open/block:rotate-180" aria-hidden />
+      </summary>
+      <div className="px-3 pb-3 sm:px-4 sm:pb-4">
+        {text && <p className="-mt-1.5 mb-2.5 text-sm text-muted-foreground">{text}</p>}
+        {children}
+      </div>
+    </details>
+  );
+}
+
+const X_BUTTON = "grid size-10 shrink-0 place-items-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground";
+function Goal({ o, now, missed, onChange, onRemove }: { o: Objective; now?: string; missed: boolean; onChange: (p: Partial<Objective>) => void; onRemove: () => void }) {
   const t = useTranslations("Dofus");
   const [open, setOpen] = useState(false);
   const name = t(`stat.${o.stat}` as "stat.ap");
+  const least = o.mode === "atLeast";
   return (
-    <li className="py-2">
-      <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="flex min-h-10 w-full items-center gap-2 text-left leading-tight">
-        <StatIcon k={o.stat} className="size-5" />
-        <span className="min-w-0 flex-1 text-[15px] font-semibold">{name}</span>
-        <span className={cn("shrink-0 text-[13px] tabular-nums", missed ? "text-danger" : "text-muted-foreground")}>{t("goalNow", { n: now })}</span>
-        <ChevronDown className={cn("size-4 shrink-0 text-muted-foreground transition-transform", open && "rotate-180")} aria-hidden />
-      </button>
-      <div className="flex items-start gap-2">
-        <span role="group" aria-label={`${t("goalMode")} : ${name}`} className="flex min-w-0 flex-1 rounded-lg border border-border p-0.5 text-[13px] leading-tight">
-          {(["atLeast", "maximize"] as const).map((m) => (
-            <button key={m} type="button" aria-pressed={o.mode === m} onClick={() => onChange({ mode: m, strict: m === "atLeast" })} className={cn("min-h-9 flex-auto rounded-md px-1 min-[375px]:px-1.5", o.mode === m ? "bg-muted font-bold" : "text-muted-foreground")}>{t(m === "atLeast" ? "goalAtLeast" : "goalMax")}</button>
-          ))}
-        </span>
-        {o.mode === "atLeast" ? <Stepper value={o.value} label={name} step={STEP[o.stat] ?? 1} max={mostOf(o.stat)} onChange={(value) => onChange({ value })} /> : (
-          <span className="shrink-0 text-center">
-            <span role="radiogroup" aria-label={`${t("goalWeight")} : ${name}`} className="flex h-10 items-center rounded-lg border border-border bg-background">
+    <li className="py-1">
+      <div className="flex items-center gap-1">
+        <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="flex min-h-11 min-w-0 flex-1 items-center gap-2 text-left leading-tight">
+          <StatIcon k={o.stat} className="size-5" />
+          <span className="min-w-0"><span className="block text-[15px] font-semibold">{name}</span>{now && <span className={cn("block text-[13px] tabular-nums", missed ? "text-danger" : "text-muted-foreground")}>{t("goalNow", { n: now })}</span>}</span>
+        </button>
+        {least ? <Stepper value={o.value} label={name} step={STEP[o.stat] ?? 1} max={mostOf(o.stat)} onChange={(value) => onChange({ value })} /> : (
+          <>
+            {!now && <span className="shrink-0 text-[13px] text-muted-foreground" aria-hidden>{t(`weight${o.weight}` as "weight1")}</span>}
+            <span role="radiogroup" aria-label={`${t("goalWeight")} : ${name}`} className="flex shrink-0">
               {[1, 2, 3].map((n) => (
-                <button key={n} type="button" role="radio" aria-checked={o.weight === n} aria-label={t(`weight${n}` as "weight1")} title={t(`weight${n}` as "weight1")} onClick={() => onChange({ weight: n })} className="grid h-full w-9 place-items-center"><span className={cn("h-3 w-6 rounded-sm transition-colors", n <= o.weight ? "bg-info" : "bg-muted")} /></button>
+                <button key={n} type="button" role="radio" aria-checked={o.weight === n} aria-label={t(`weight${n}` as "weight1")} title={t(`weight${n}` as "weight1")} onClick={() => onChange({ weight: n })} className="grid h-11 w-8 place-items-center"><span className={cn("h-3.5 w-6 rounded-sm transition-colors", n <= o.weight ? "bg-info" : "bg-muted")} /></button>
               ))}
             </span>
-            <span className="block pt-0.5 text-[13px] leading-tight text-muted-foreground" aria-hidden>{t(`weight${o.weight}` as "weight1")}</span>
-          </span>
+          </>
         )}
+        <button type="button" aria-label={`${t("remove")} : ${name}`} title={t("remove")} onClick={onRemove} className={X_BUTTON}><X className="size-4" aria-hidden /></button>
       </div>
       {open && (
-        <div className="mt-1 flex items-center justify-between gap-3 text-sm">
-          {o.mode === "atLeast" ? <label className="flex min-h-10 items-center gap-2"><input type="checkbox" checked={o.strict} onChange={(e) => onChange({ strict: e.target.checked })} className="size-4 accent-[var(--info)]" /> {t("goalStrict")}</label> : <span />}
-          <button type="button" onClick={onRemove} className="flex h-10 items-center gap-1.5 rounded-lg border border-border px-3 hover:bg-muted"><Trash2 className="size-4" aria-hidden /> {t("remove")}</button>
+        <div className="flex flex-wrap items-center justify-between gap-x-3 pb-1 text-sm">
+          {least && <label className="flex min-h-10 items-center gap-2"><input type="checkbox" checked={o.strict} onChange={(e) => onChange({ strict: e.target.checked })} className="size-4 accent-[var(--info)]" /> {t("goalStrict")}</label>}
+          <button type="button" onClick={() => { setOpen(false); onChange(least ? { mode: "maximize", strict: false, weight: 2 } : { mode: "atLeast", strict: true, value: o.value || (mostOf(o.stat) ?? STEP[o.stat] ?? 1) }); }} className="min-h-10 rounded-lg border border-border px-3 font-semibold hover:border-info/60">{t(least ? "goalToMax" : "goalToLeast")}</button>
         </div>
       )}
     </li>
   );
 }
 
-const PILL = "inline-flex h-10 items-center gap-1.5 rounded-full border px-2.5 text-sm font-medium";
-const pill = (on: boolean) => cn(PILL, on ? "border-info bg-info/15 font-semibold text-info-text" : "border-border bg-background hover:border-info/60");
+const pill = (on: boolean) => cn("inline-flex min-h-11 items-center gap-1.5 rounded-full border px-3.5 text-[15px] font-semibold", on ? "border-info bg-info/15 text-info-text" : "border-border bg-background hover:border-info/60");
 
-/** How the player wants to play: a style and an element, which fill the goals and spend the points. */
-export function ForgeStyle({ draft, onChange }: { draft: Draft; onChange: (d: Draft) => void }) {
+/** A starting point: it only fills the goals. */
+export function ForgeStart({ draft, onChange }: { draft: Draft; onChange: (d: Draft) => void }) {
   const t = useTranslations("Dofus");
-  const chosen = draft.build.cls !== "";
-  const el = elementOf(draft);
-  const is = (id: (typeof PRESETS)[number]) => JSON.stringify(preset(id, el)) === JSON.stringify(draft.objectives);
+  const now = presetOf(draft);
   return (
-    <div className="space-y-3 rounded-xl border border-border bg-card p-3 sm:px-4">
-      <div role="group" aria-label={t("forgeStyle")}>
-        <p className="mb-1.5 text-sm text-muted-foreground">{t("forgeStyle")}</p>
-        <div className="flex flex-wrap gap-1.5">
-          {PRESETS.map((p) => <button key={p} type="button" aria-pressed={is(p)} onClick={() => onChange({ ...draft, objectives: preset(p, el) })} className={pill(is(p))}>{t(`preset.${p}` as "preset.mobile")}</button>)}
-        </div>
-      </div>
-      <div role="group" aria-label={t("pointsElement")}>
-        <p className="mb-1.5 text-sm text-muted-foreground">{t("pointsElement")}</p>
-        <div className="grid grid-cols-4 gap-1.5">
-          {(["str", "int", "cha", "agi"] as const).map((k) => <button key={k} data-motion="1" type="button" aria-pressed={chosen && el === k} onClick={() => onChange(withElement(draft, k))} className={cn(pill(chosen && el === k), "justify-center gap-1 px-1")}><StatIcon k={k} />{t(EL_NAME[k])}</button>)}
-        </div>
-      </div>
+    <div role="group" aria-label={t("startTitle")} className="flex flex-wrap gap-2">
+      {PRESETS.map((p) => <button key={p} type="button" aria-pressed={now === p} onClick={() => onChange({ ...draft, objectives: preset(p, elementsOf(draft)) })} className={pill(now === p)}>{t(`preset.${p}` as "preset.mobile")}</button>)}
     </div>
+  );
+}
+
+/** One element or several, in the order touched. */
+export function ForgeElements({ draft, onChange }: { draft: Draft; onChange: (d: Draft) => void }) {
+  const t = useTranslations("Dofus");
+  const els = elementsOf(draft);
+  return (
+    <div role="group" aria-label={t("forgeElements")} className="grid grid-cols-2 gap-2">
+      {(["int", "cha", "str", "agi"] as const).map((k) => {
+        const n = els.indexOf(k) + 1;
+        return <button key={k} data-motion="1" type="button" aria-pressed={n > 0} disabled={n > 0 && els.length === 1} onClick={() => onChange(toggleElement(draft, k))} className={cn(pill(n > 0), "justify-center")}><StatIcon k={k} />{t(EL_NAME[k])}{n > 0 && <b className="grid size-5 place-items-center rounded-full bg-info-text text-xs text-background tabular-nums">{n}</b>}</button>;
+      })}
+    </div>
+  );
+}
+
+/** What the build must reach. Each goal says where the build worn stands once a build was looked for. */
+export function ForgeGoals({ draft, stats, show, unmet, onChange }: { draft: Draft; stats: Record<string, number>; show?: (stat: string) => string; unmet: string[]; onChange: (p: Partial<Draft>) => void }) {
+  const t = useTranslations("Dofus");
+  const { objectives } = draft;
+  const put = (stat: string, p: Partial<Objective>) => onChange({ objectives: objectives.map((o) => (o.stat === stat ? { ...o, ...p } : o)) });
+  return (
+    <>
+      {(["atLeast", "maximize"] as const).map((m) => {
+        const list = objectives.filter((o) => o.mode === m);
+        return list.length > 0 && (
+          <div key={m} className="mb-2">
+            <h4 className="text-sm font-semibold text-muted-foreground">{t(m === "atLeast" ? "goalAtLeast" : "goalMax")}</h4>
+            <ul className="divide-y divide-border">{list.map((o) => <Goal key={o.stat} o={o} now={show?.(o.stat)} missed={m === "atLeast" && unmet.includes(o.stat)} onChange={(p) => put(o.stat, p)} onRemove={() => onChange({ objectives: objectives.filter((x) => x.stat !== o.stat) })} />)}</ul>
+          </div>
+        );
+      })}
+      {objectives.length === 0 && <p className="mb-2 text-sm text-muted-foreground">{t("goalNone")}</p>}
+      <label className="relative flex h-11 items-center justify-center gap-2 rounded-lg border border-dashed border-border text-sm font-semibold focus-within:border-info hover:border-info/60">
+        <Plus className="size-4" aria-hidden /> {t("goalAdd")}
+        <select value="" aria-label={t("goalAdd")} onChange={(e) => { const k = e.target.value; if (k) onChange({ objectives: [...objectives, ["ap", "mp", "range", "summons"].includes(k) || k.startsWith("res") ? goal(k, Math.min(mostOf(k) ?? Infinity, Math.max(1, stats[k] ?? 0))) : raise(k, 2)] }); }} className="absolute inset-0 w-full cursor-pointer opacity-0">
+          <option value="" />
+          {STAT_CHOICES.filter((k) => !objectives.some((o) => o.stat === k)).map((k) => <option key={k} value={k}>{t(`stat.${k}` as "stat.ap")}</option>)}
+        </select>
+      </label>
+    </>
   );
 }
 
@@ -112,30 +153,13 @@ export function ForgeFine({ draft, onChange }: { draft: Draft; onChange: (p: Par
   );
 }
 
-/** What the build must reach, then how its points are spent. Each goal says where the build worn stands, in red only once a build was looked for. */
-export function ForgeGoals({ draft, cls, stats, show, unmet, points, capital, onChange }: { draft: Draft; cls?: ClassInfo; stats: Record<string, number>; show: (stat: string) => string; unmet: string[]; points: Points; capital: { used: number; total: number }; onChange: (p: Partial<Draft>) => void }) {
+/** How the points of the character are spent. */
+export function ForgePoints({ draft, cls, points, capital, onChange }: { draft: Draft; cls?: ClassInfo; points: Points; capital: { used: number; total: number }; onChange: (p: Partial<Draft>) => void }) {
   const t = useTranslations("Dofus");
-  const { objectives, plan } = draft;
+  const { plan } = draft;
   const rest = capital.total - capital.used;
-  const put = (i: number, p: Partial<Objective>) => onChange({ objectives: objectives.map((o, k) => (k === i ? { ...o, ...p } : o)) });
   return (
-    <div className="space-y-3">
-      <section aria-label={t("solverGoals")} className="rounded-xl border border-border bg-card px-3 py-3 sm:px-4">
-        <ul className="divide-y divide-border">
-          {objectives.map((o, i) => <Goal key={o.stat} o={o} now={show(o.stat)} missed={o.mode === "atLeast" && unmet.includes(o.stat)} onChange={(p) => put(i, p)} onRemove={() => onChange({ objectives: objectives.filter((_, k) => k !== i) })} />)}
-        </ul>
-        <label className="relative mt-2 flex h-11 items-center justify-center gap-2 rounded-lg border border-dashed border-border text-sm font-semibold hover:border-info/60">
-          <Plus className="size-4" aria-hidden /> {t("goalAdd")}
-          <select value="" aria-label={t("goalAdd")} onChange={(e) => { const k = e.target.value; if (k) onChange({ objectives: [...objectives, ["ap", "mp", "range", "summons"].includes(k) || k.startsWith("res") ? goal(k, Math.min(mostOf(k) ?? Infinity, Math.max(1, stats[k] ?? 0))) : raise(k, 2)] }); }} className="absolute inset-0 cursor-pointer opacity-0">
-            <option value="" />
-            {STAT_CHOICES.filter((k) => !objectives.some((o) => o.stat === k)).map((k) => <option key={k} value={k}>{t(`stat.${k}` as "stat.ap")}</option>)}
-          </select>
-        </label>
-        {objectives.length === 0 && <p className="mt-2 text-sm text-danger">{t("goalNone")}</p>}
-      </section>
-
       <section aria-label={t("characteristics")} className="space-y-3 rounded-xl border border-border bg-card px-3 py-3 sm:px-4">
-        <h3 className="text-base font-bold">{t("characteristics")}</h3>
         <div className="space-y-1.5" aria-live="polite">
           <p className={cn("text-sm font-semibold tabular-nums", rest < 0 && "text-danger")}>{rest < 0 ? t("capOver", { n: -rest, total: capital.total }) : rest === 0 ? t("capFull", { total: capital.total }) : t("capLeft", { n: rest, total: capital.total })}</p>
           <div className="h-2 overflow-hidden rounded-full bg-muted" aria-hidden><div className={cn("h-full rounded-full transition-[width]", rest < 0 ? "bg-danger" : "bg-info")} style={{ width: `${Math.min(100, (100 * capital.used) / Math.max(1, capital.total))}%` }} /></div>
@@ -172,6 +196,5 @@ export function ForgeGoals({ draft, cls, stats, show, unmet, points, capital, on
         )}
         <label className="flex min-h-10 items-center gap-2 text-sm"><input type="checkbox" checked={draft.build.scrolls} onChange={(e) => onChange({ build: { ...draft.build, scrolls: e.target.checked } })} className="size-4 accent-[var(--info)]" /> {t("scrolls")}</label>
       </section>
-    </div>
   );
 }

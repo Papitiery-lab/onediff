@@ -9,6 +9,7 @@ import passives from "../data/passives.json";
 import { canForge, dracoKind, type Draco, type DracoKind, type Hand, type Rune } from "../mage";
 import { itemIcon, type Build, type Exo, type SlotId } from "../model";
 import { DRACO_COLOR, DracoGem } from "./forge-options";
+import { useItemTip } from "./item-tip";
 import { useMageNames } from "./mage-names";
 import { StatIcon } from "./stat-icon";
 
@@ -20,6 +21,7 @@ export function GearList({ build, cat, kept, crafted, excluded, onOpen }: { buil
   const t = useTranslations("Dofus");
   const lang = useLocale() as "fr" | "en";
   const { dracoName, forgedName, runeName } = useMageNames();
+  const tip = useItemTip();
   // A pet and a mount share one place in the game.
   const beast: SlotId = build.slots.mount != null ? "mount" : "pet";
   const slots: SlotId[] = ["hat", "amulet", "cloak", "belt", "boots", "weapon", "shield", "ring1", "ring2", beast, "d1", "d2", "d3", "d4", "d5", "d6"];
@@ -42,7 +44,7 @@ export function GearList({ build, cat, kept, crafted, excluded, onOpen }: { buil
           const name = s === beast ? t("petOrMount") : t(`slots.${s}` as "slots.amulet");
           return (
             <li key={s} data-motion="1" className="border-t border-border">
-              <button type="button" onClick={() => onOpen(s)} className="flex min-h-14 w-full items-center gap-3 rounded-lg py-1.5 text-left hover:bg-muted/50">
+              <button type="button" {...(it && tip?.bind(it.i, s))} onClick={() => onOpen(s)} className="flex min-h-14 select-none w-full items-center gap-3 rounded-lg py-1.5 text-left hover:bg-muted/50">
                 {it ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={itemIcon(it.ic)} alt="" width={44} height={44} loading="lazy" className="size-11 shrink-0 rounded-lg bg-muted/60 object-contain" />

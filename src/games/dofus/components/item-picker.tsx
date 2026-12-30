@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 import { itemName, typeLabel, type Catalog } from "../catalog-lite";
 import { LEVEL_BANDS, PRIMARY, SECONDARY, noFilters, searchItems, type ItemFilters } from "../item-search";
 import { EXO_KEYS, STAT_BY_ID, canExo, fitsSlot, itemIcon, type Exo, type Item, type SlotId } from "../model";
+import { HOLDABLE, useItemTip } from "./item-tip";
 import { EffectList, StatIcon } from "./stat-icon";
 
 type Lang = "fr" | "en";
@@ -97,6 +98,7 @@ export function ItemPicker({ cat, slot, title, level, maxLevel = level, lang, fi
     // A stat just asked for is also what the list is sorted by.
     set({ stats, sort: on ? (filters.sort === k ? (stats.at(-1) ?? "level") : filters.sort) : k });
   };
+  const tip = useItemTip();
   const secondary = filters.stats.filter((k) => !PRIMARY.includes(k));
   const touched = filters.q !== "" || filters.min !== 1 || filters.max !== maxLevel || filters.stats.length > 0 || type !== null;
   const phone = useSyncExternalStore(watchPhone, () => window.matchMedia(PHONE).matches, () => false);
@@ -211,7 +213,7 @@ export function ItemPicker({ cat, slot, title, level, maxLevel = level, lang, fi
         <ul className="grid gap-1.5 sm:grid-cols-2">
           {list.slice(0, shown).map((it) => (
             <li key={it.i}>
-              <button type="button" onClick={() => onPick(it.i)} className="flex h-full w-full items-center gap-2.5 rounded-lg border border-border p-2 text-left hover:border-info/60 hover:bg-muted/50">
+              <button type="button" {...tip?.bind(it.i)} onClick={() => onPick(it.i)} className={cn(tip && HOLDABLE, "flex h-full w-full items-center gap-2.5 rounded-lg border border-border p-2 text-left hover:border-info/60 hover:bg-muted/50")}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={itemIcon(it.ic)} alt="" width={44} height={44} loading="lazy" className="size-11 shrink-0 rounded bg-muted object-contain" />
                 <span className="min-w-0">

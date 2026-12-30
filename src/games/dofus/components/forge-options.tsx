@@ -17,10 +17,10 @@ export const DRACO_COLOR: Record<DracoKind, string> = { str: "#b3793f", int: "#e
 export const DracoGem = ({ kind, className }: { kind: DracoKind; className?: string }) => <span aria-hidden className={cn("inline-block size-3.5 shrink-0 rotate-45 rounded-[4px]", className)} style={{ background: DRACO_COLOR[kind] }} />;
 const GOES: [DracoKind, string][] = [["str", "elEarth"], ["int", "elFire"], ["cha", "elWater"], ["agi", "elAir"], ["ebony", "stat.power"]];
 
-export function Switch({ on, label, onChange }: { on: boolean; label: string; onChange: (v: boolean) => void }) {
+export function Switch({ on, label, tone = "info", onChange }: { on: boolean; label: string; tone?: "info" | "danger"; onChange: (v: boolean) => void }) {
   return (
     <button type="button" role="switch" aria-checked={on} aria-label={label} onClick={() => onChange(!on)} className="grid h-10 w-12 shrink-0 place-items-center">
-      <span className={cn("relative h-6 w-11 rounded-full transition-colors", on ? "bg-info" : "bg-muted ring-1 ring-border")}><span className={cn("absolute top-0.5 left-0.5 size-5 rounded-full transition-transform motion-reduce:transition-none", on ? "translate-x-5 bg-background" : "bg-muted-foreground")} /></span>
+      <span className={cn("relative h-6 w-11 rounded-full transition-colors", on ? (tone === "danger" ? "bg-danger" : "bg-info") : "bg-muted ring-1 ring-border")}><span className={cn("absolute top-0.5 left-0.5 size-5 rounded-full transition-transform motion-reduce:transition-none", on ? "translate-x-5 bg-background" : "bg-muted-foreground")} /></span>
     </button>
   );
 }

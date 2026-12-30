@@ -3,7 +3,7 @@ import itemsJson from "./data/items.json";
 import classesJson from "./data/classes.json";
 import passivesJson from "./data/passives.json";
 import setsJson from "./data/sets.json";
-import { browse, changeClass, strongPoints, DEFAULT_OPTIONS, freshDraft, goal, inFight, mostOf, place, planOf, preset, PRESETS, raise, readDraft, remove, tally, toggleKeep, weighed, wear, withClass, withElement, type Draft } from "./forge";
+import { browse, changeClass, strongPoints, DEFAULT_OPTIONS, freshDraft, goal, inFight, mostOf, place, planOf, preset, PRESETS, raise, readDraft, remove, tally, toggleKeep, weighed, wear, withClass, elementsOf, nextDraft, presetOf, toggleElement, type Draft } from "./forge";
 import { computeBuild, newBuild, STAT_KEYS, type ClassInfo, type Item, type ItemSet } from "./model";
 import { PASSIVE_RULES, passivesFor } from "./passives";
 import { distributePoints, solveAll, threeOf, type SolvedBuild } from "./solver";
@@ -67,7 +67,7 @@ describe("goals and points", () => {
     expect(weighed([goal("range", 4), raise("crit", 1)])).toHaveLength(2);
   });
   it("gives every style some life, and counts Power with the element", () => {
-    for (const p of PRESETS) expect(preset(p, "agi").map((o) => o.stat)).toContain("surv");
+    for (const p of PRESETS.filter((x) => x !== "empty")) expect(preset(p, "agi").map((o) => o.stat)).toContain("surv");
     for (const p of ["mobile", "damage"] as const) expect(preset(p, "agi").map((o) => o.stat)).toEqual(expect.arrayContaining(["agi", "power", "dmg", "dmgAir"]));
   });
   it("takes AP and MP seriously when they are to be raised, not only when a number is asked", () => {
@@ -127,12 +127,33 @@ describe("the steps", () => {
     const own = { ...d, objectives: preset("tank", "int") };
     expect(withClass(own, "iop").objectives).toBe(own.objectives);
   });
-  it("another element takes the points and the goals with it", () => {
-    const d = withElement({ ...freshDraft("a"), objectives: preset("damage", "int") }, "agi");
-    expect(d.plan).toEqual({ element: "agi", vit: 100 });
-    expect(d.objectives).toEqual(preset("damage", "agi"));
-    const both = withElement({ ...freshDraft("a"), objectives: [raise("int", 2), raise("agi", 1)] }, "agi");
-    expect(both.objectives.map((o) => o.stat)).toEqual(["agi"]);
+  it("plays several elements in the order chosen, and the points go to the first", () => {
+    const one = { ...freshDraft("a"), objectives: preset("support", "int") };
+    const two = toggleElement(one, "cha");
+    expect(elementsOf(two)).toEqual(["int", "cha"]);
+    expect(two.plan).toEqual({ element: "int", vit: 100 });
+    expect(two.objectives).toEqual(preset("support", ["int", "cha"]));
+    expect([two.objectives.find((o) => o.stat === "int")!.weight, two.objectives.find((o) => o.stat === "cha")!.weight]).toEqual([2, 1]);
+    const swapped = toggleElement(two, "int");
+    expect([elementsOf(swapped), swapped.plan, presetOf(swapped)]).toEqual([["cha"], { element: "cha", vit: 100 }, "support"]);
+    expect(toggleElement(swapped, "cha")).toBe(swapped);
+  });
+  it("leaves goals changed by hand alone when an element comes or goes", () => {
+    const mine = { ...freshDraft("a"), objectives: [goal("ap", 12), raise("int", 3), raise("dmgFire", 1)] };
+    expect(presetOf(mine)).toBeNull();
+    const two = toggleElement(mine, "agi");
+    expect(two.objectives).toEqual([...mine.objectives, raise("agi", 2)]);
+    expect(toggleElement(two, "int").objectives).toEqual([goal("ap", 12), raise("agi", 2)]);
+    expect(toggleElement(two, "agi").objectives).toEqual(mine.objectives);
+  });
+  it("starts another build with the same exclusions and missing Dofus", () => {
+    const d = { ...freshDraft("a"), banned: [1], avoid: ["trophy" as const], missing: [694], objectives: preset("tank", "int") };
+    expect(nextDraft(d, "b")).toMatchObject({ banned: [1], avoid: ["trophy"], missing: [694], objectives: [], build: { id: "b" } });
+  });
+  it("reads a draft written before elements and exclusions existed", () => {
+    const old = JSON.parse(JSON.stringify(place(freshDraft("a"), of("hat"))));
+    for (const k of ["extra", "avoid", "missing"]) delete old[k];
+    expect(readDraft(JSON.stringify(old), "b")).toMatchObject({ extra: [], avoid: [], missing: [] });
   });
   it("forgets the goals an older version filled in without a class", () => {
     const old = { ...freshDraft("a"), objectives: [goal("ap", 11), goal("mp", 6), raise("surv", 2), raise("int", 1)] };

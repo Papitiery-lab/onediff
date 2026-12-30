@@ -7,6 +7,8 @@ import { distributePoints, scoreStats, type Objective, type PointsPlan, type Sol
 
 export const EFFORT = { fast: [80, 60], normal: [150, 120], deep: [300, 200] } as const;
 export type Effort = keyof typeof EFFORT;
+export const FAMILIES = ["legendary", "prysma", "trophy"] as const;
+export type Family = (typeof FAMILIES)[number];
 export type Options = { mage: MageOptions; passives: PassiveOptions };
 export type Draft = {
   build: Build;
@@ -14,10 +16,15 @@ export type Draft = {
   kept: SlotId[];
   /** How points are spent by themselves; null when the player typed them. */
   plan: PointsPlan | null;
+  /** The elements played besides the main one, in the order chosen. The points all go to the main one. */
+  extra: PointsPlan["element"][];
   /** For a stat to raise, `weight` is its importance, from 1 to 3. */
   objectives: Objective[];
   options: Options;
   banned: number[];
+  /** Whole families the search leaves out, and the Dofus the player does not own. Both follow the player from one build to the next. */
+  avoid: Family[];
+  missing: number[];
   effort: Effort;
 };
 
@@ -37,21 +44,30 @@ export function inFight(stats: Record<string, number>, gear: Computed["gear"], s
   return from != null && stats[stat] > from ? [from, stats[stat] - from] : null;
 }
 const EL_DMG = { str: "dmgEarth", int: "dmgFire", cha: "dmgWater", agi: "dmgAir" } as const;
-export const PRESETS = ["mobile", "tank", "damage"] as const;
-/** Starting points for the usual PvP goals: a player edits them. */
-export function preset(id: (typeof PRESETS)[number], el: PointsPlan["element"]): Objective[] {
+export const PRESETS = ["damage", "mobile", "tank", "support", "empty"] as const;
+export type Preset = (typeof PRESETS)[number];
+type El = PointsPlan["element"];
+/** Starting points for the usual PvP goals: a player edits them. The first element leads, the others weigh a little less. */
+export function preset(id: Preset, first: El | El[]): Objective[] {
+  const els = [first].flat();
+  const each = (w: number, flat = true) => els.flatMap((el, i) => { const n = Math.max(1, i ? w - 1 : w); return flat ? [raise(el, n), raise(EL_DMG[el], n)] : [raise(el, n)]; });
   // What makes a hit: the element, Power that counts like it, and the flat damage.
-  const hit = (w: number) => [raise(el, w), raise(EL_DMG[el], w), raise("power", w), raise("dmg", w)];
+  const hit = (w: number) => [...each(w), raise("power", w), raise("dmg", w)];
+  if (id === "empty") return [];
   if (id === "mobile") return [goal("ap", 11), goal("mp", 6), raise("surv", 2), ...hit(1), goal("range", 3, false)];
-  if (id === "tank") return [goal("ap", 10), goal("mp", 5), raise("surv", 3)];
+  if (id === "tank") return [goal("ap", 10), goal("mp", 5), raise("surv", 3), ...(els.length > 1 ? each(1, false) : [])];
+  // A heal grows with its element and with the flat heals.
+  if (id === "support") return [goal("ap", 11), goal("mp", 6), goal("range", 3, false), raise("heal", 3), raise("surv", 2), ...each(2, false)];
   return [goal("ap", 11), goal("mp", 5), ...hit(2), raise("crit", 2), raise("surv", 1), goal("range", 3, false)];
 }
+/** The starting point the goals still match, or null once the player changed one. */
+export const presetOf = (d: Pick<Draft, "build" | "plan" | "extra" | "objectives">): Preset | null => PRESETS.find((p) => JSON.stringify(preset(p, elementsOf(d))) === JSON.stringify(d.objectives)) ?? null;
 export const DEFAULT_OPTIONS: Options = { mage: FULL_MAGE, passives: { dofus: true, legendary: false, stacks: {} } };
-export const freshDraft = (id: string): Draft => ({ build: { ...newBuild(id), name: "" }, kept: [], plan: { element: "int", vit: 100 }, objectives: [], options: DEFAULT_OPTIONS, banned: [], effort: "normal" });
+export const freshDraft = (id: string): Draft => ({ build: { ...newBuild(id), name: "" }, kept: [], plan: { element: "int", vit: 100 }, extra: [], objectives: [], options: DEFAULT_OPTIONS, banned: [], avoid: [], missing: [], effort: "normal" });
 
 /** The class is chosen: a first style is filled in when the player has not set any goal yet. Nothing is before. */
 export function withClass(d: Draft, cls: string): Draft {
-  return { ...d, build: { ...d.build, cls }, objectives: cls && !d.objectives.length ? preset("mobile", elementOf(d)) : d.objectives };
+  return { ...d, build: { ...d.build, cls }, objectives: cls && !d.objectives.length ? preset("mobile", elementsOf(d)) : d.objectives };
 }
 /** Another class on a build already started: the proposals were made for the old one, so only the kept pieces stay, under a new id that leaves a saved build alone. */
 export function changeClass(d: Draft, cls: string, id: string): Draft {
@@ -62,18 +78,30 @@ export function changeClass(d: Draft, cls: string, id: string): Draft {
 }
 /** The element the points go to: the one chosen, or the highest typed by hand. */
 export const elementOf = (d: Pick<Draft, "build" | "plan">): PointsPlan["element"] => d.plan?.element ?? topElement(d.build.points);
-/** Another element: the points and the goals that named the old one follow. */
-export function withElement(d: Draft, element: PointsPlan["element"]): Draft {
-  const from = elementOf(d);
-  const turn: Record<string, string> = { [from]: element, [EL_DMG[from]]: EL_DMG[element] };
-  const objectives = d.objectives.map((o) => ({ ...o, stat: turn[o.stat] ?? o.stat })).filter((o, i, all) => all.findIndex((x) => x.stat === o.stat) === i);
-  return { ...d, plan: { element, vit: d.plan?.vit ?? (d.build.points.vit || 0) }, objectives };
+/** Every element played, the main one first. */
+export const elementsOf = (d: Pick<Draft, "build" | "plan" | "extra">): El[] => { const main = elementOf(d); return [main, ...d.extra.filter((x) => x !== main)]; };
+/** Adds an element at the end, or takes it out; the last one stays. Goals left as a starting point are written again, goals changed by hand only gain or lose that element. */
+export function toggleElement(d: Draft, el: El): Draft {
+  const els = elementsOf(d);
+  const next = els.includes(el) ? els.filter((x) => x !== el) : [...els, el];
+  if (!next.length) return d;
+  const from = presetOf(d);
+  const base = next[0] === els[0] ? d : { ...d, plan: { element: next[0], vit: d.plan?.vit ?? (d.build.points.vit || 0) } };
+  const out = { ...base, extra: next.slice(1) };
+  if (from) return { ...out, objectives: preset(from, next) };
+  if (!els.includes(el)) {
+    const lead = d.objectives.find((o) => o.stat === els[0]);
+    return lead && !d.objectives.some((o) => o.stat === el) ? { ...out, objectives: [...d.objectives, raise(el, lead.mode === "maximize" ? Math.max(1, lead.weight - 1) : 1)] } : out;
+  }
+  return { ...out, objectives: d.objectives.filter((o) => o.stat !== el && o.stat !== EL_DMG[el]) };
 }
+/** An empty build that keeps what the player said about themselves: their settings, what they leave out and the Dofus they miss. */
+export const nextDraft = (d: Draft, id: string): Draft => ({ ...freshDraft(id), options: d.options, effort: d.effort, banned: d.banned, avoid: d.avoid, missing: d.missing });
 
 /** One point of a stat against another: without it, "+1 AP" would weigh as much as "+1 Vitality". */
 const ID_OF = Object.fromEntries(Object.entries(STAT_BY_ID).map(([id, k]) => [k, Number(id)]));
-/** Damage stats follow the damage formula, not the magecraft scale: on a spell of about 35 base damage, one flat damage hits like three points of the element. */
-const HIT: Record<string, number> = { surv: 0.2, finalDmg: 15, power: 1, dmg: 3, dmgNeutral: 3, dmgEarth: 3, dmgFire: 3, dmgWater: 3, dmgAir: 3, crit: 3, critDmg: 1 };
+/** Damage stats follow the damage formula, not the magecraft scale: on a spell of about 35 base damage, one flat damage hits like three points of the element. A heal follows the same formula. */
+const HIT: Record<string, number> = { surv: 0.2, finalDmg: 15, power: 1, dmg: 3, dmgNeutral: 3, dmgEarth: 3, dmgFire: 3, dmgWater: 3, dmgAir: 3, crit: 3, critDmg: 1, heal: 3 };
 const scale = (stat: string) => HIT[stat] ?? pointWeight(ID_OF[stat] ?? 0);
 /** Nobody trades range or critical chance below a bare character: counted even when the player does not ask. */
 const FLOORS: Objective[] = ["range", "crit"].map((k) => ({ ...goal(k, 0, false), weight: 50 }));
@@ -113,7 +141,7 @@ const without = <T,>(m: Partial<Record<SlotId, T>> | undefined, s: SlotId) => (m
 const strip = (b: Build, s: SlotId): Build => ({ ...b, slots: without(b.slots, s) ?? {}, exo: withExo(b.exo, s, null), rune: without(b.rune, s), draco: without(b.draco, s), hand: without(b.hand, s), ...(s === "weapon" ? { forged: undefined } : {}) });
 
 /** Puts an item on its place, kept. With no place named it goes to a free one, or over a piece that was only proposed. Null when every place it fits is kept. */
-export function place<D extends Pick<Draft, "build" | "kept" | "banned">>(d: D, item: Item, at?: SlotId): D | null {
+export function place<D extends Pick<Draft, "build" | "kept" | "banned"> & { missing?: number[] }>(d: D, item: Item, at?: SlotId): D | null {
   const worn = Object.fromEntries(Object.entries(d.build.slots).filter(([, id]) => id != null)) as Draft["build"]["slots"];
   const mine = Object.fromEntries(d.kept.filter((s) => worn[s] != null).map((s) => [s, worn[s]])) as Draft["build"]["slots"];
   const already = SLOT_IDS.find((s) => worn[s] === item.i);
@@ -126,7 +154,7 @@ export function place<D extends Pick<Draft, "build" | "kept" | "banned">>(d: D, 
   if (slot === "pet") build = strip(build, "mount");
   if (slot === "mount") build = strip(build, "pet");
   build = { ...build, slots: { ...build.slots, [slot]: item.i } };
-  return { ...d, build, kept: [...new Set([...d.kept, slot])].filter((s) => build.slots[s] != null), banned: d.banned.filter((x) => x !== item.i) };
+  return { ...d, build, kept: [...new Set([...d.kept, slot])].filter((s) => build.slots[s] != null), banned: d.banned.filter((x) => x !== item.i), ...(d.missing ? { missing: d.missing.filter((x) => x !== item.i) } : {}) };
 }
 export const remove = <D extends Pick<Draft, "build" | "kept">>(d: D, s: SlotId): D => ({ ...d, build: strip(d.build, s), kept: d.kept.filter((x) => x !== s) });
 /** Keeps a piece, or lets the search change it. */
@@ -160,6 +188,8 @@ export function readDraft(raw: string | null, id: string): Draft | null {
     if (!p.build.cls && JSON.stringify(p.objectives) === OLD_MOBILE) p.objectives = [];
     return {
       ...d, ...p, build: { ...d.build, ...p.build, exo: cleanExo(p.build.exo) },
+      extra: (p.extra ?? []).filter((x) => x in EL_DMG),
+      avoid: (p.avoid ?? []).filter((x) => FAMILIES.includes(x)),
       kept: (p.kept ?? []).filter((s) => p.build!.slots[s] != null),
       objectives: Array.isArray(p.objectives) ? p.objectives.filter((x) => STAT_CHOICES.includes(x.stat)).map((x) => ({ ...x, value: Math.min(x.value, mostOf(x.stat) ?? x.value) })) : d.objectives,
       options: { mage: { ...d.options.mage, ...o?.mage, exo: { ...d.options.mage.exo, ...o?.mage?.exo } }, passives: { ...d.options.passives, ...o?.passives } },
