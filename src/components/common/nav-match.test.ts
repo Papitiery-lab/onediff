@@ -123,8 +123,8 @@ describe("Dofus navigation (28/12)", () => {
   const nav = completeNav(DOFUS_NAV);
   it("puts the training tab where the other games have Tools, and keeps it whole", () => {
     expect(nav.tabs.map((t) => t.label)).toEqual(["home", "myProfile", "learn", "builds", "train", "competition"]);
-    expect(nav.tabs.find((t) => t.label === "train")?.links?.map((l) => l.label)).toEqual(["dofusClassMatch"]);
-    for (const p of ["/dofus/quelle-classe"]) expect(activeTab(nav, p, none)?.label).toBe("train");
+    expect(nav.tabs.find((t) => t.label === "train")?.links?.map((l) => l.label)).toEqual(["dofusPoutch", "dofusClassMatch"]);
+    for (const p of ["/dofus/poutch", "/dofus/quelle-classe"]) expect(activeTab(nav, p, none)?.label).toBe("train");
     expect(activeTab(nav, "/dofus/galerie", none)?.label).toBe("builds");
   });
 });

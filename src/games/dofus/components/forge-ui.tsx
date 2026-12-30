@@ -1,15 +1,17 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import dynamic from "next/dynamic";
 import { createPortal } from "react-dom";
 import { useLocale, useTranslations } from "next-intl";
-import { ArrowLeftRight, Check, ChevronDown, ChevronLeft, ChevronRight, Hammer, Mars, Pencil, RefreshCw, Save, Search, Shirt, SquareUser, Venus } from "lucide-react";
+import { ArrowLeftRight, Check, ChevronDown, ChevronLeft, Hammer, Mars, Pencil, RefreshCw, Save, Search, Shirt, Sparkles, SquareUser, Swords, Venus } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { CopyButton } from "@/components/common/copy-button";
 import { toast } from "@/components/common/toaster";
 import { Link, useRouter } from "@/i18n/navigation";
 import { className as classLabel, itemName } from "../catalog-lite";
-import { browse, changeClass, EFFORT, elementOf, freshDraft, inFight, place, planOf, pointsOf, readDraft, remove, tally, toggleKeep, wear, weighed, withClass, type Draft } from "../forge";
+import { browse, changeClass, EFFORT, elementOf, freshDraft, inFight, place, openedAs, PLACES, pointsOf, readDraft, remove, tally, toggleKeep, toMage, typed, wear, weighed, withClass, type Draft } from "../forge";
+import { HISTORY_KEY, readSearches, reopened, searchOf, storeSearches, withSearches, type Search as Past } from "../history";
 import { noFilters, type ItemFilters } from "../item-search";
 import { conditionText, lockIssues } from "../locks";
 import { dracoKind, dracosFor, applyRune, canRune } from "../mage";
@@ -20,24 +22,26 @@ import { ClassFigure } from "./class-figure";
 import { CharacterStage, SheetPassives, SheetStats, SheetTotals } from "./character-sheet";
 import { EL_NAME, ForgeFine, ForgeGoals, ForgeStyle, Stepper } from "./forge-goals";
 import { DRACO_COLOR, ForgeOptions } from "./forge-options";
+import { ForgeHistory } from "./forge-history";
+import { ForgeProposals as Proposals } from "./forge-proposals";
 import { GearList } from "./gear-list";
 import { ItemPicker } from "./item-picker";
 import { ModePicker } from "./mode-ui";
-import { newId, useBuilds } from "./my-data";
+import { newId, sendTrial, TRIAL, useBuilds } from "./my-data";
 import { PieceSheet } from "./piece-sheet";
 import { StatIcon } from "./stat-icon";
 import { ClassChip, ClassPicker, SegmentedButtons } from "./ui";
 import { useCatalog } from "./use-catalog";
 
 /** The spells and their damage weigh: they come when the player asks for them. */
+const SpellPicker = dynamic(() => import("./spell-picker").then((m) => m.SpellPicker), { ssr: false, loading: () => <div className="h-96 animate-pulse rounded-xl bg-muted" /> });
 
 type Lang = "fr" | "en";
 /** The three parts of a build, as in the game. */
-type Part = "gear" | "stats";
+type Part = "gear" | "stats" | "spells";
 /** On a phone, one step at a time: the character, the way to play, then the build. A computer shows them side by side. */
 type View = "who" | "how" | "result";
 const KEY = "1diff:dofus:forge";
-const PLACES = 16;
 
 /** A part most players leave closed: its title says what is inside. */
 function Fold({ title, hint, children }: { title: string; hint?: string; children: ReactNode }) {
@@ -73,6 +77,7 @@ export function ForgeUi() {
   const [progress, setProgress] = useState<number | null>(null);
   /** Places emptied by an exclusion: the list says so until something fills them. */
   const [excluded, setExcluded] = useState<SlotId[]>([]);
+  const [past, setPast] = useState<Past[]>([]);
   const [listText, setListText] = useState("");
   const [unknown, setUnknown] = useState<string[]>([]);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -102,18 +107,23 @@ export function ForgeUi() {
     const item = cat.itemById.get(Number(p.get("add")));
     const cls = p.get("classe") ?? "";
     const known = cat.classBySlug.has(cls);
+    const toSpells = p.get("voir") === "sorts";
     if (loaded.current && !opened && !item && !known) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      if (toSpells) { setPart("spells"); setView("result"); if (!waiting) window.history.replaceState(null, "", window.location.pathname); }
       return;
     }
     const first = start && !opened && !item && !known ? start : null;
     setView(opened || (first && Object.keys(first.build.slots).length > first.kept.length) ? "result" : known || first?.build.cls ? "how" : "who");
     setDraft((cur) => {
       let d = start ?? cur;
-      if (opened) d = { ...d, build: opened, kept: SLOT_IDS.filter((s) => opened.slots[s] != null), plan: planOf(opened, cat.classBySlug.get(opened.cls)) };
+      if (opened) d = openedAs(d, opened, cat.classBySlug.get(opened.cls));
       if (known) d = Object.keys(d.build.slots).length && d.build.cls !== cls ? { ...freshDraft(newId()), options: d.options, build: { ...freshDraft(newId()).build, cls } } : { ...d, build: { ...d.build, cls } };
       if (item) d = place(d, item) ?? d;
       return withClass(d, d.build.cls);
     });
+    if (toSpells) { setPart("spells"); setView("result"); }
+    if (!loaded.current) setPast(readSearches(localStorage.getItem(HISTORY_KEY)));
     loaded.current = true;
     setReady(true);
     if (opened) setResults([]);
@@ -156,7 +166,10 @@ export function ForgeUi() {
     return extra ? t("inFight", { gear: extra[0], n: extra[1] }) : `${have(k).toLocaleString(lang)}${unit(k)}`;
   };
   const goalsText = draft.objectives.map((o) => (o.mode === "atLeast" ? `${o.value}${unit(o.stat)} ${statName(o.stat)}` : statName(o.stat))).join(", ");
-  const blocked = !cls || full || draft.objectives.length === 0 || issues.length > 0;
+  const { mage } = draft.options;
+  /** Everything is kept: what is left to search is the magecraft, unless the settings forbid it all. */
+  const canMage = mage.transcend || mage.over || mage.dracoAttack || mage.dracoIvory || mage.exo.ap || mage.exo.mp || mage.exo.range;
+  const blocked = !cls || (full && !canMage) || draft.objectives.length === 0 || issues.length > 0;
   /** Moves to another step on a phone, from its top. */
   const go = (v: View) => {
     setView(v);
@@ -169,8 +182,9 @@ export function ForgeUi() {
     const [gens, pop] = EFFORT[draft.effort];
     const { passives } = draft.options;
     const stacks = Object.fromEntries(Object.keys(PASSIVE_RULES).flatMap((id) => { const it = cat.itemById.get(Number(id)); const n = it && passives[passiveKind(it)] ? stacksOf(it.i, passives.stacks) : 0; return n ? [[id, n]] : []; }));
+    const from = full ? toMage(build) : build;
     const it = solve({
-      level: build.level, roll: build.roll, scrolls: build.scrolls, cls, points: build.points, locked, exo: build.exo, rune: build.rune, draco: build.draco, mage: draft.options.mage, passives: stacks,
+      level: build.level, roll: build.roll, scrolls: build.scrolls, cls, points: build.points, locked, exo: from.exo, rune: from.rune, draco: from.draco, hand: from.hand, mage: draft.options.mage, passives: stacks,
       banned: new Set(draft.banned), objectives: weighed(draft.objectives), items: cat.items, byId: cat.itemById, setsById: cat.setById, generations: gens, population: pop, seed: Date.now() % 100000,
     });
     setProgress(0);
@@ -184,7 +198,14 @@ export function ForgeUi() {
           setResults(r.value);
           setExcluded([]);
           setPart("gear");
-          if (r.value[0]) setDraft((d) => ({ ...d, build: wear(d.build, r.value[0]) }));
+          const found = r.value[0];
+          if (found) {
+            setDraft((d) => ({ ...d, build: wear(d.build, found) }));
+            const now = new Date().toISOString();
+            // What the player had made is about to be replaced: it stays in the history too.
+            const own = at < 0 && (full || worn > draft.kept.length) ? [searchOf(build, draft.objectives, tally(draft.objectives, result.stats), now, true)] : [];
+            setPast((l) => storeSearches(withSearches(l, [searchOf(wear(build, found), draft.objectives, tally(draft.objectives, found.stats), now), ...own]), (x) => localStorage.setItem(HISTORY_KEY, x)));
+          }
           if (!window.matchMedia("(min-width: 1024px)").matches) return go("result");
           stage.current?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest" });
           return;
@@ -232,14 +253,21 @@ export function ForgeUi() {
     toast(t("savedInBuildsToast"));
     return next;
   };
+  /** To the Poutch as it is, without saving it: only the Save button adds a build to the list. */
+  const tryIt = () => router.push(`/dofus/poutch?b=${sendTrial({ ...build, name: build.name.trim() || autoName }) ? TRIAL : save().id}`);
+  const keepPast = (l: Past[]) => setPast(storeSearches(l, (x) => localStorage.setItem(HISTORY_KEY, x)));
+  /** Drops a search under way. */
+  const stop = () => {
+    if (timer.current) clearTimeout(timer.current);
+    timer.current = null;
+    setProgress(null);
+  };
   const pickClass = (v: string) => {
     setClassOpen(false);
     go("who");
     if (v === build.cls) return;
     // A search under way was for the old class.
-    if (timer.current) clearTimeout(timer.current);
-    timer.current = null;
-    setProgress(null);
+    stop();
     if (cls && worn > draft.kept.length) toast(t(draft.kept.length ? "classChangedKept" : "classChanged"));
     setResults([]);
     setExcluded([]);
@@ -266,12 +294,13 @@ export function ForgeUi() {
     const exo = build.exo?.[s] && canExo(it, build.exo[s]!) ? build.exo[s] : undefined;
     const rune = !exo && build.rune?.[s] && canRune(it, it.f, build.rune[s]!) ? build.rune[s] : undefined;
     const draco = build.draco?.[s] && dracosFor(it, rune ? applyRune(it.f, rune) : it.f).includes(build.draco[s]!) ? build.draco[s] : undefined;
-    return [{ s, exo, rune, draco }];
+    return [{ s, exo, rune, draco, hand: build.hand?.[s] }];
   });
   const gems = Object.fromEntries(crafted.flatMap(({ s, draco }) => (draco ? [[s, DRACO_COLOR[dracoKind(draco)]]] : []))) as Partial<Record<SlotId, string>>;
-  const uses = [["usesExo", crafted.filter((c) => c.exo).length], ["usesDraco", crafted.filter((c) => c.draco).length], ["usesTranscend", crafted.filter((c) => c.rune?.[0] === "t").length], ["usesOver", crafted.filter((c) => c.rune?.[0] === "o").length]] as const;
+  const uses = [["usesExo", crafted.filter((c) => c.exo).length], ["usesDraco", crafted.filter((c) => c.draco).length], ["usesTranscend", crafted.filter((c) => c.rune?.[0] === "t").length], ["usesOver", crafted.filter((c) => c.rune?.[0] === "o").length], ["usesHand", crafted.filter((c) => c.hand).length]] as const;
   const sex = build.sex ?? "m";
 
+  const again = at >= 0 || worn > draft.kept.length;
   const main = (
     <button type="button" onClick={run} disabled={running || blocked} className="btn-press relative flex h-13 w-full items-center justify-center gap-2 overflow-hidden bg-brand px-3 text-base font-bold text-on-brand disabled:opacity-60">
       {running ? (
@@ -279,7 +308,7 @@ export function ForgeUi() {
           <span aria-hidden className="absolute inset-y-0 left-0 bg-white/25 transition-[width] duration-150" style={{ width: `${Math.round(progress * 100)}%` }} />
           <span className="relative whitespace-nowrap" aria-live="polite">{progress >= 1 ? t("finishing") : `${t("running")} ${Math.round(progress * 100)} %`}</span>
         </>
-      ) : at >= 0 || (results.length > 0 && worn > 0) ? <><RefreshCw className="size-5 shrink-0" aria-hidden />{draft.kept.length ? t("forgeAgain") : t("rerun")}</> : <><Hammer className="size-5 shrink-0" aria-hidden />{t("forgeFind")}</>}
+      ) : full ? <><Hammer className="size-5 shrink-0" aria-hidden />{t("forgeMage")}</> : again ? <><RefreshCw className="size-5 shrink-0" aria-hidden />{draft.kept.length ? t("forgeAgain") : t("rerun")}</> : <><Hammer className="size-5 shrink-0" aria-hidden />{t("forgeFind")}</>}
     </button>
   );
   const nameField = (
@@ -289,7 +318,7 @@ export function ForgeUi() {
     </label>
   );
   /** Why the button waits, when it does. */
-  const why = !cls ? t("forgeNeedClass") : draft.objectives.length === 0 ? t("goalNone") : full ? t("lockAll") : null;
+  const why = !cls ? t("forgeNeedClass") : draft.objectives.length === 0 ? t("goalNone") : full && !canMage ? t("forgeMageOff") : null;
   const second = "flex h-12 min-w-0 items-center justify-center gap-1.5 rounded-lg border border-border bg-card px-2 text-sm font-semibold hover:border-info/60 disabled:opacity-50";
   /** Phones: the actions stay within reach of the thumb, above the site's bar, until the page reaches their place. */
   const bar = "sticky bottom-[calc(4rem+env(safe-area-inset-bottom))] z-20 -mx-4 space-y-1 bg-background px-4 py-2 lg:backdrop-blur-md";
@@ -297,13 +326,14 @@ export function ForgeUi() {
   const more = (
     <>
       <button type="button" onClick={() => router.push(`/dofus/comparer?a=${save().id}`)} disabled={!worn} className={second}><ArrowLeftRight className="size-4" aria-hidden />{t("cmpDo")}</button>
+      <button type="button" onClick={() => router.push(`/dofus/atelier?b=${save().id}`)} disabled={!worn} className={second}><Hammer className="size-4" aria-hidden />{t("craftDo")}</button>
       <CopyButton text={shareUrl()} label={t("share")} done={t("shareDone")} className="col-span-2 h-11 justify-center px-3 text-sm" />
     </>
   );
   const stepOn = { who: 1, how: draft.kept.length ? 3 : 2, result: 3 }[view];
   const keepLine = (
     <div className="flex flex-wrap items-center gap-x-3 text-sm text-muted-foreground">
-      <p className="mr-auto">{full ? t("lockAll") : t(at >= 0 ? "forgeState" : "forgeStateFirst", { kept: draft.kept.length, left: PLACES - draft.kept.length })}</p>
+      <p className="mr-auto">{full ? t("forgeMageState") : t(again ? "forgeState" : "forgeStateFirst", { kept: draft.kept.length, left: PLACES - draft.kept.length })}</p>
       {draft.kept.length > 0 && <button type="button" onClick={() => patch({ kept: [] })} className="min-h-9 underline underline-offset-2">{t("keepNone")}</button>}
       {worn > draft.kept.length && <button type="button" onClick={() => patch({ kept: SLOT_IDS.filter((s) => build.slots[s] != null) })} className="min-h-9 underline underline-offset-2">{t("keepAll")}</button>}
     </div>
@@ -326,6 +356,7 @@ export function ForgeUi() {
         {nameField}
         <div className="grid grid-cols-2 gap-2">
           <button type="button" onClick={save} disabled={!worn} className={second}><Save className="size-4 shrink-0" aria-hidden />{t("save")}</button>
+          <button type="button" onClick={tryIt} disabled={!worn} className={second}><Swords className="size-4 shrink-0" aria-hidden /><span className="truncate">{t("poutchTest")}</span></button>
           {more}
         </div>
         {worn === 0 && <p className="hidden rounded-xl border border-dashed border-border p-4 text-sm text-muted-foreground xl:block">{t("forgeEmpty")}</p>}
@@ -437,6 +468,12 @@ export function ForgeUi() {
             <ForgeOptions options={draft.options} cat={cat} onChange={(options) => patch({ options })} />
             <ForgeFine draft={draft} onChange={patch} />
           </Fold>
+          <Fold title={t("historyTitle")} hint={past.length ? String(past.length) : undefined}>
+            <ForgeHistory
+              list={past} cat={cat} onRemove={(s) => keepPast(past.filter((x) => x !== s))} onClear={() => keepPast([])}
+              onOpen={(s) => { const d = reopened(draft, s, newId(), (slug) => cat.classBySlug.get(slug)); if (!d) return; stop(); setResults([]); setExcluded([]); setPart("gear"); setDraft(d); go("result"); }}
+            />
+          </Fold>
           {draft.banned.length > 0 && (
             <section aria-label={t("banned")} className="space-y-2">
               <p className="text-sm text-muted-foreground">{t("banned")}</p>
@@ -467,18 +504,12 @@ export function ForgeUi() {
       </div>
 
       <div className={cn("min-w-0 space-y-3 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:block xl:col-start-2", part !== "gear" && "xl:col-span-2", view !== "result" && "hidden")}>
-        <SegmentedButtons label={t("forgeParts")} value={part} onChange={setPart} items={[{ id: "gear", label: t("forgePart_gear"), icon: <Shirt className="size-4" aria-hidden /> }, { id: "stats", label: t("forgePart_stats"), icon: <SquareUser className="size-4" aria-hidden /> }]} className="[--band-accent:var(--info)]" />
+        <SegmentedButtons label={t("forgeParts")} value={part} onChange={setPart} items={[{ id: "gear", label: t("forgePart_gear"), icon: <Shirt className="size-4" aria-hidden /> }, { id: "stats", label: t("forgePart_stats"), icon: <SquareUser className="size-4" aria-hidden /> }, { id: "spells", label: t("forgePart_spells"), icon: <Sparkles className="size-4" aria-hidden /> }]} className="[--band-accent:var(--info)]" />
         {part === "gear" && (
           <>
         <div className="hidden lg:block">{adder}</div>
         <div ref={stage} className="scroll-mt-32 space-y-3">
-          {at >= 0 && (
-            <div className="flex h-12 items-center rounded-xl border border-info/60 bg-card">
-              <button type="button" aria-label={t("propPrev")} disabled={list.length < 2} onClick={() => show(at - 1)} className="grid h-full w-12 place-items-center rounded-lg hover:bg-muted disabled:opacity-40"><ChevronLeft className="size-5" aria-hidden /></button>
-              <p className="flex-1 text-center font-bold" aria-live="polite">{t("propAt", { n: at + 1, of: list.length })}</p>
-              <button type="button" aria-label={t("propNext")} disabled={list.length < 2} onClick={() => show(at + 1)} className="grid h-full w-12 place-items-center rounded-lg hover:bg-muted disabled:opacity-40"><ChevronRight className="size-5" aria-hidden /></button>
-            </div>
-          )}
+          {at >= 0 && list.length > 1 && <Proposals list={list} at={at} asked={draft.objectives.map((o) => o.stat)} onShow={show} />}
           <CharacterStage build={build} cat={cat} open={piece} onOpen={onTile} sex={sex} symbol={cls?.img} kept={kept} runes={gems} />
         </div>
         {worn > 0 && <div className="xl:hidden"><SheetTotals stats={result.stats} gear={result.gear} /></div>}
@@ -486,6 +517,7 @@ export function ForgeUi() {
         <div className={cn(bar, "lg:hidden")}>
           <div className="flex gap-2">
             {worn > 0 && <button type="button" onClick={save} className={mini}><Save className="size-4 shrink-0" aria-hidden />{t("save")}</button>}
+            {worn > 0 && <button type="button" onClick={tryIt} aria-label={t("poutchTest")} className={mini}><Swords className="size-4 shrink-0" aria-hidden />{t("forgeTry")}</button>}
             <div className={cn("min-w-0 flex-1", worn > 0 && "[&_button]:text-sm [&_svg]:hidden")}>{main}</div>
           </div>
         </div>
@@ -521,6 +553,18 @@ export function ForgeUi() {
           </>
         )}
         {part === "stats" && <div className="space-y-3">{sheet}{foot}</div>}
+        {part === "spells" && (cls ? (
+          <>
+            <SpellPicker build={build} name={build.name.trim() || autoName} cat={cat} onChange={(spells) => patchBuild({ spells })} />
+            <div className={cn(bar, "lg:bottom-0 lg:mx-0 lg:px-0")}>
+              <div className="grid grid-cols-2 gap-2">
+                <button type="button" onClick={save} disabled={!worn} className={second}><Save className="size-4 shrink-0" aria-hidden />{t("save")}</button>
+                <button type="button" onClick={tryIt} disabled={!worn} className={second}><Swords className="size-4 shrink-0" aria-hidden /><span className="truncate">{t("poutchTest")}</span></button>
+              </div>
+              {!worn && <p className="pt-1 text-center text-sm text-muted-foreground">{t("spellsNoGear")}</p>}
+            </div>
+          </>
+        ) : <p className="rounded-xl border border-dashed border-border p-4 text-sm text-muted-foreground">{t("forgeNeedClass")}</p>)}
       </div>
 
       {part === "gear" && <div className="hidden min-w-0 space-y-3 lg:col-start-2 lg:row-start-2 lg:block xl:col-start-3 xl:row-start-1">{sheet}{foot}</div>}
@@ -538,7 +582,8 @@ export function ForgeUi() {
       {piece && open && (
         <PieceSheet
           item={open} slot={piece} build={build} kept={kept.has(piece)} cat={cat} onClose={closePiece}
-          onKeep={() => setDraft((d) => toggleKeep(d, piece))} onExo={(e) => craft(piece, (b) => ({ exo: withExo(b.exo, piece, e) }))} onRune={(r) => craft(piece, (b) => ({ rune: put(b.rune, piece, r) }))} onDraco={(v) => craft(piece, (b) => ({ draco: put(b.draco, piece, v) }))}
+          onKeep={() => setDraft((d) => toggleKeep(d, piece))} onExo={(e) => craft(piece, (b) => ({ exo: withExo(b.exo, piece, e) }))} onRune={(r) => craft(piece, (b) => ({ rune: put(b.rune, piece, r), hand: put(b.hand, piece, null) }))} onDraco={(v) => craft(piece, (b) => ({ draco: put(b.draco, piece, v), hand: put(b.hand, piece, null) }))}
+          onHand={(id, n) => craft(piece, (b) => ({ hand: id === null ? put(b.hand, piece, null) : typed(b.hand, piece, id, n) }))}
           onForged={(x) => craft(piece, () => ({ forged: x ?? undefined }))}
           onSwap={() => openPicker(piece)} onRemove={() => { setDraft((d) => remove(d, piece)); setExcluded((x) => x.filter((s) => s !== piece)); closePiece(); }}
           onBan={() => { setDraft((d) => ({ ...remove(d, piece), banned: [...new Set([...d.banned, open.i])] })); setExcluded((x) => [...x.filter((s) => s !== piece), piece]); closePiece(); toast(t("banToast")); }}

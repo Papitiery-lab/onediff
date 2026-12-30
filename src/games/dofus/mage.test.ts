@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import itemsJson from "./data/items.json";
 import setsJson from "./data/sets.json";
-import { applyDraco, applyRune, canDraco, canRune, isDraco, isRune, NO_MAGE, variants, worked, type MageOptions } from "./mage";
-import { computeBuild, decodeBuild, encodeBuild, newBuild, type Effect, type Item, type ItemSet } from "./model";
+import { applyDraco, applyRune, canDraco, canRune, isDraco, isHand, handRange, isRune, NO_MAGE, variants, worked, type MageOptions } from "./mage";
+import { computeBuild, decodeBuild, encodeBuild, newBuild, type Build, type Effect, type Item, type ItemSet } from "./model";
 import { solveAll, type Objective } from "./solver";
 
 const items = itemsJson as unknown as Item[];
@@ -90,5 +90,49 @@ describe("La Forge with magecraft", () => {
       expect(b.exo?.ring1 ?? b.exo?.ring2).toBeUndefined();
       for (const s of Object.keys(b.exo ?? {})) expect(b.rune).not.toHaveProperty(s);
     }
+  });
+});
+
+describe("lines typed by the player", () => {
+  const belt = { ...hat([[9, 151, 200], [45, 41, 60], [29, -5, -3]]), k: "belt" } as Item;
+  it("replaces a line, adds one, and leaves the rest as it was", () => {
+    expect(worked(belt, undefined, undefined, false, [[9, 187], [62, 10]])).toEqual([[9, 187, 187], [45, 41, 60], [29, -5, -3], [62, 10, 10]]);
+  });
+  it("comes last, over the rune and the dracorune", () => {
+    expect(worked(belt, "t9", "str>agi", false, [[36, 55]])).toEqual([[9, 251, 300], [36, 55, 55], [29, -5, -3]]);
+  });
+  it("stops at what magecraft can reach, and never adds AP", () => {
+    expect(handRange(belt, belt.f, 9)).toEqual([0, 605]);
+    expect(handRange(belt, belt.f, 29)).toEqual([-5, 12]);
+    expect(handRange(belt, belt.f, 12)).toBeNull();
+    expect(worked(belt, undefined, undefined, false, [[45, 900], [12, 1]])[1]).toEqual([45, 121, 121]);
+  });
+  it("a Dofus only has its own lines, within its own roll", () => {
+    const d = { ...hat([[29, 11, 20]]), k: "dofus" } as Item;
+    expect([handRange(d, d.f, 29), handRange(d, d.f, 9)]).toEqual([[11, 20], null]);
+  });
+  it("travels in the share link, and nothing strange comes back", () => {
+    const b = { ...newBuild("a"), slots: { belt: 5 }, hand: { belt: [[9, 187]] as [number, number][] } };
+    expect(decodeBuild(encodeBuild(b), "b")?.hand).toEqual(b.hand);
+    expect([isHand([[9, 1], [9, 2]]), isHand([[9999, 1]]), isHand([[9, 1.5]]), isHand([]), isHand("x")]).toEqual([false, false, false, false, false]);
+  });
+  it("counts in the build, and the search leaves the piece alone", () => {
+    const it = items.find((i) => i.k === "belt" && i.l <= 200 && i.f.some((e) => e[0] === 9 && e[2] > 100) && !i.q)!;
+    const b = { ...newBuild("a"), slots: { belt: it.i } };
+    const vit = (x: Build) => computeBuild(x, byId, setsById).stats.vit;
+    const top = it.f.find((e) => e[0] === 9)![2];
+    expect(vit({ ...b, hand: { belt: [[9, 7]] } })).toBe(vit(b) - top + 7);
+    const objectives: Objective[] = [{ stat: "vit", mode: "maximize", value: 0, weight: 1, strict: false }];
+    const [r] = solveAll({ level: 200, roll: "max", scrolls: true, locked: { belt: it.i }, hand: { belt: [[9, 7]] }, mage: ALL, banned: new Set(), objectives, items, byId, setsById, population: 20, generations: 10 });
+    expect([r.hand, r.rune?.belt, r.draco?.belt, r.exo?.belt]).toEqual([{ belt: [[9, 7]] }, undefined, undefined, undefined]);
+    expect(r.stats).toEqual(computeBuild({ ...newBuild("z"), slots: r.slots, exo: r.exo, rune: r.rune, draco: r.draco, hand: r.hand }, byId, setsById).stats);
+  });
+  it("with every place kept, only the magecraft is searched", () => {
+    const it = items.find((i) => i.k === "belt" && i.l <= 200 && !i.q)!;
+    const objectives: Objective[] = [{ stat: "vit", mode: "maximize", value: 0, weight: 1, strict: false }];
+    const all = Object.fromEntries((["amulet", "ring1", "boots", "hat", "cloak", "shield"] as const).map((s) => [s, items.find((i) => i.k === s.replace("1", "") && i.l <= 200 && !i.q)!.i]));
+    const r = solveAll({ level: 200, roll: "max", scrolls: true, locked: { ...all, belt: it.i }, mage: ALL, banned: new Set(items.map((x) => x.i)), objectives, items, byId, setsById, population: 20, generations: 10 });
+    expect(Object.values(r[0].rune ?? {}).every((x) => x === "t9")).toBe(true);
+    expect(Object.keys(r[0].rune ?? {})).toHaveLength(7);
   });
 });

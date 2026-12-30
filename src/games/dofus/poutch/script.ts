@@ -10,7 +10,7 @@ import { inZone, type Cell } from "./grid";
 export type Line = {
   /** Its rank in the spell, for the bonuses that stack. */
   n: number;
-  /** What it does: an effect id of the game (DofusDB /effects). */
+  /** What it does: an effect id of the game (effects). */
   a: number; dice: number; side: number; value: number;
   who: Mask; shape: number; p1: number; p2: number;
   /** Turns it lasts, turns before it starts, and those of an effect that waits for something. */

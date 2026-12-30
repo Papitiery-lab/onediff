@@ -4,6 +4,7 @@ import { bonusOf, boosted, per, tally, total, type Active } from "./bonus";
 import type { Attacker, Element, PerElement, Target } from "./damage";
 import { PAIN, painOf, SACRIER, SWORDS } from "./blood";
 import { ARMOUR, ELEMENT, FECA, RES_OF, STARRY, UNCOVERED } from "./feca";
+import type { Deeds } from "./duel-worn";
 import { inZone, key, same, type Cell, type Field } from "./grid";
 import { BANNER_LESS, ETENDARD, GUARD, GUARD_LESS, LANCE } from "./lance";
 import type { Hold, Laid, Moved, Places, Sprung, Who } from "./moves";
@@ -23,7 +24,7 @@ export type Side = 0 | 1;
 export type Seat = number;
 export const sideOf = (seat: Seat): Side => (seat % 2 ? 1 : 0);
 /** Who a player is: its class, what its gear is worth, and its spells (weapon included). */
-export type Hero = { cls: string; sheet: Sheet; spells: SimSpell[] };
+export type Hero = { cls: string; sheet: Sheet; spells: SimSpell[]; /** The items it wears that do something during a fight (duel-worn.ts), by id. */ worn?: number[]; /** Its life is no matter: the training dummy never strikes. */ safe?: true };
 type Done = { spell: number; turn: number; /** Who stood on the aimed cell. */ on: number | null };
 type Alive = { at: Cell; before: Cell | null; hp: number; max: number; spent: { ap: number; mp: number }; casts: Done[]; /** Where the other side saw it last, while hidden. */ last?: Cell; /** Who carries it, on the same cell. */ on?: number };
 /** A summon in a duel: it has life, and its own casts. */
@@ -55,6 +56,8 @@ export type Duel = {
   seared?: string[];
   /** Who stands in each aura worn by a fighter, by player and aura (duel-bells.ts). */
   bells?: Record<string, number[]>;
+  /** What the items of each player remember, by seat (duel-worn.ts). */
+  deeds?: Record<number, Deeds>;
 };
 /** Anyone on the board, as it is now, bonuses included. Heroes are 0, -1, -2 and so on by seat, summons count from 1. */
 export type Unit = { /** Who carries it. */ on: number | null; /** Level of Souffrance, 0 for whoever is no Sacrieur nor one of its Swords. */ pain: number; /** Life that no heal gives back any more. */ eroded: number; id: number; side: Side; /** Its own, or that of its summoner. */ seat: Seat; hero: boolean; at: Cell; before: Cell | null; hp: number; max: number; /** Life points its shields still take. */ shield: number; ap: number; mp: number; /** AP and MP of a full turn, before any loss. */ full: { ap: number; mp: number }; range: number; crit: number; atk: Attacker; res: Target; /** % less damage from beside, and from afar. */ guard: { melee: number; ranged: number }; aid: Aid; /** Its states. */ is: Readonly<Record<State, boolean>>; /** Where the other side believes it is. */ last: Cell; /** Heals it gets, in % more or less. */ healed: number; /** Flat resistance to critical hits. */ critRes: number; spells: SimSpell[]; casts: Done[]; mate: Mate | null };

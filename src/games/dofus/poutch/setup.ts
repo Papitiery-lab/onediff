@@ -2,6 +2,7 @@ import type { Catalog } from "../catalog-lite";
 import type { GalleryBuild } from "../gallery";
 import type { Build } from "../model";
 import { usable, type Hero } from "./duel";
+import { wornOf } from "./duel-worn";
 import { sheetOf } from "./sheet";
 import { spellsOf, weaponOf } from "./spells";
 import { takenBy } from "./variants";
@@ -18,7 +19,7 @@ export function heroOf({ cls, buildId }: Fighter, builds: ReadonlyMap<string, An
   const weapon = build?.slots.weapon != null ? weaponOf(cat.itemById.get(build.slots.weapon), build.forged) : null;
   const sheet = sheetOf(build && { ...build, cls }, cat);
   const known = takenBy(spellsOf(cat.classBySlug.get(cls)?.i ?? 0), build, cls, sheet).filter(usable);
-  return { cls, sheet, spells: [...known, ...(weapon && usable(weapon) ? [weapon] : [])] };
+  return { cls, sheet, spells: [...known, ...(weapon && usable(weapon) ? [weapon] : [])], worn: wornOf(build?.slots) };
 }
 
 /** An opponent at random: another class than last time, with a gear of the closest level. */

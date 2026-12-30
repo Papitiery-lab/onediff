@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ARENAS, startsOf } from "./arenas";
+import { ARENAS, arenaFor, startsOf } from "./arenas";
 import { dist, iso, key, reach, sees, walk, type Cell } from "./grid";
 import { play } from "./moves";
 
@@ -8,7 +8,7 @@ const SIDES = [[1, 0], [-1, 0], [0, 1], [0, -1]];
 
 describe("Kolizeum arenas", () => {
   it("fits each arena in its frame, on whole cells", () => {
-    expect(ARENAS.length).toBeGreaterThanOrEqual(10);
+    expect(ARENAS.map((a) => a.team)).toEqual([false, false, true, true]);
     for (const a of ARENAS) {
       for (const c of [...a.field.cells, ...[...a.walls].map(parse)]) {
         expect(Number.isInteger(c.x) && Number.isInteger(c.y)).toBe(true);
@@ -18,6 +18,20 @@ describe("Kolizeum arenas", () => {
         expect(p.x + 2).toBeLessThanOrEqual(a.field.wide + 1);
       }
     }
+  });
+  it("is the same seen from either side", () => {
+    for (const a of ARENAS) {
+      const all = [...a.field.cells, ...[...a.walls].map(parse)];
+      const mid = (f: (c: Cell) => number) => Math.min(...all.map(f)) + Math.max(...all.map(f));
+      const [sx, sy] = [mid((c) => c.x), mid((c) => c.y)];
+      const other = (c: Cell) => key({ x: sx - c.x, y: sy - c.y });
+      for (const c of a.field.cells) expect(a.field.on.has(other(c))).toBe(true);
+      for (const w of a.walls) expect(a.walls.has(other(parse(w)))).toBe(true);
+      expect(other(a.me)).toBe(key(a.dummy));
+    }
+  });
+  it("keeps an arena of the right kind when the teams change size", () => {
+    expect([arenaFor(1, 1), arenaFor(2, 1), arenaFor(1, 3), arenaFor(4, 2), arenaFor(3, 1), arenaFor(null, 2)]).toEqual([1, 2, 3, 4, 1, null]);
   });
   it("starts both sides on the field, and lets them meet around the obstacles", () => {
     for (const a of ARENAS) {

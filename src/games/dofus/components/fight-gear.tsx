@@ -5,17 +5,19 @@ import dynamic from "next/dynamic";
 import { useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useLocale, useTranslations } from "next-intl";
-import { Plus, Trash2, X } from "lucide-react";
+import { ChevronDown, Plus, Trash2, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Link } from "@/i18n/navigation";
 import { toast } from "@/components/common/toaster";
 import { itemName, className as classLabel, type Catalog } from "../catalog-lite";
+import passives from "../data/passives.json";
 import { place, remove } from "../forge";
 import { buildName } from "../gallery";
 import { noFilters } from "../item-search";
 import { itemIcon, newBuild, SLOT_IDS, type Build, type SlotId } from "../model";
 import { backTo, changed, MAX_BUILDS } from "../poutch/keep";
 import type { AnyBuild } from "../poutch/setup";
+import { PassiveList } from "./passive-list";
 import { ICON_BUTTON } from "./full-screen";
 import { ItemPicker } from "./item-picker";
 import { newId } from "./my-data";
@@ -94,6 +96,12 @@ export function WornItems({ build, cat, onChange, onPicking }: { build: Build | 
           );
         })}
       </ul>
+      {SLOT_IDS.some((s) => String(b.slots[s]) in passives) && (
+        <details className="group border-t border-white/15 pt-1">
+          <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 text-sm font-semibold [&::-webkit-details-marker]:hidden">{t("wornInFight")}<ChevronDown className="size-4 transition-transform group-open:rotate-180" aria-hidden /></summary>
+          <PassiveList build={b} cat={cat} narrow />
+        </details>
+      )}
       {picking && createPortal(
         <div className="dark text-foreground lg:fixed lg:inset-0 lg:z-[100] lg:grid lg:place-items-center lg:bg-black/60 lg:p-6" onClick={(e) => e.target === e.currentTarget && open(null)}>
           <div className="lg:w-full lg:max-w-3xl">

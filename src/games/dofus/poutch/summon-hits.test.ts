@@ -5,7 +5,7 @@ import { NO_AID, type Sheet } from "./sheet";
 import { creatureSpellsOf, spellsOf } from "./spells";
 import { creatureOf, type Ally } from "./summons";
 
-/** What a creature does with its spells, worked out by hand from the game data (DofusDB, `bonusCharacteristics` and the ranks of its spells). */
+/** What a creature does with its spells, worked out by hand from the game data (`bonusCharacteristics` and the ranks of its spells). */
 const five = (n: number) => ({ neutral: n, earth: n, fire: n, water: n, air: n });
 const sheet: Sheet = { ap: 12, mp: 6, range: 2, crit: 30, summons: 4, life: 4000, init: 0, atk: { chars: five(600), power: 200, damage: 20, elementDamage: five(40), critDamage: 60, spellPct: 25, weaponPct: 0, meleePct: 20, rangedPct: 20, level: 200 }, res: { pct: five(0), flat: five(0), push: 0, crit: 0, melee: 0, ranged: 0 }, aid: NO_AID };
 const hero = (cls: string, id: number): Hero => ({ cls, sheet, spells: spellsOf(id) });

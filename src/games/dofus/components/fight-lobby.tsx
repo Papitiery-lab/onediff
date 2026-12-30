@@ -7,21 +7,20 @@ import { cn } from "@/lib/utils";
 import { className as classLabel, type Catalog } from "../catalog-lite";
 import { buildName } from "../gallery";
 import { newBuild, type Build } from "../model";
-import { ARENAS } from "../poutch/arenas";
+import { AnkamaCredit } from "./ankama-credit";
+import { arenaFor, ARENAS } from "../poutch/arenas";
 import { randomFoe, redrawn, resized, type AnyBuild, type Fighter, type Setup } from "../poutch/setup";
 import { ArenaPicker, ArenaPlan } from "./arena-picker";
 import { ClassFigure } from "./class-figure";
 import { firstBuild, iconsOf, OFFICIAL, suits } from "./fight-builds";
 import { SpellPicker, type BuildEditor } from "./fight-gear";
 import { GLASS, ICON_BUTTON } from "./full-screen";
-import { sampleFor } from "./gear-picker";
+import { GearChoice } from "./gear-choice";
 import { Dummy } from "./poutch-board";
-import { StatIcon } from "./stat-icon";
 import { ClassPicker } from "./ui";
 
 /** How well the computer plays, from the kindest. */
 const SKILLS = [0.5, 0.75, 1] as const;
-const ELEMENTS = [["str", "earth"], ["int", "fire"], ["cha", "water"], ["agi", "air"]] as const;
 
 /** What opens below its button may be out of sight. */
 const reveal = (el: HTMLDivElement | null) => el?.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
@@ -63,7 +62,7 @@ export function FightLobby({ mode, first, cat, builds, saved, onEdit, onPoutch, 
   const slugs = cat.classes.map((c) => c.s);
   const level = builds.get(setup.seats[0].buildId)?.level ?? 200;
   const change = (seat: number, f: Partial<Fighter>) => setSetup({ ...setup, seats: setup.seats.map((x, i) => (i === seat ? { ...x, ...f } : x)) });
-  const chooseSize = (n: number) => { setKoli(true); if (n === size) return; setSetup(resized(setup, n, OFFICIAL, slugs, level, Math.random)); setOpen(null); };
+  const chooseSize = (n: number) => { setKoli(true); if (n === size) return; setSetup({ ...resized(setup, n, OFFICIAL, slugs, level, Math.random), arena: arenaFor(setup.arena, n) }); setOpen(null); };
   const chooseClass = (who: number, cls: string) => { const b = builds.get(setup.seats[who].buildId); change(who, { cls, ...(setup.seats[who].buildId && !suits(b ?? null, cls) ? { buildId: firstBuild(cls, cat) } : {}) }); };
   const draw = () => setSetup(redrawn(setup, OFFICIAL, slugs, level, Math.random));
   const card = (on: boolean, pick: () => void, sign: ReactNode, name: string, text: string) => (
@@ -124,12 +123,6 @@ export function FightLobby({ mode, first, cat, builds, saved, onEdit, onPoutch, 
     return (
       <div className={cn("space-y-3 rounded-xl border bg-[#160d12] p-3", who % 2 ? "border-danger/70" : "border-info/70")}>
         <ClassPicker names label={`${t("class")} : ${nameOf(who)}`} classes={classes} value={f.cls} onChange={(v) => chooseClass(who, v)} />
-        <div className="grid grid-cols-4 gap-1.5">
-          {ELEMENTS.map(([cap, el]) => {
-            const b = sampleFor(OFFICIAL, f.cls, cap);
-            return b && <button key={el} type="button" aria-pressed={f.buildId === b.id} title={buildName(b, lang)} onClick={() => change(who, { buildId: b.id })} className={cn("flex min-h-11 items-center justify-center gap-1.5 rounded-lg border px-1 text-xs", f.buildId === b.id ? "border-info bg-info/15 font-semibold" : "border-border hover:border-info/50")}><StatIcon k={cap} className="size-5" />{t(`poutchEl_${el}`)}</button>;
-          })}
-        </div>
         {saved.length > 0 && (
           <div className="space-y-1">
             <p className="text-sm font-semibold">{t("myBuilds")}</p>
@@ -148,15 +141,7 @@ export function FightLobby({ mode, first, cat, builds, saved, onEdit, onPoutch, 
           </div>
         )}
         {saved.length === 0 && <p className="text-xs text-muted-foreground">{t("koliNoBuilds")}</p>}
-                <label className="block space-y-1 text-sm font-semibold">
-          <span>{t("poutchAllGear")}</span>
-          <select value={f.buildId} onChange={(e) => { const b = builds.get(e.target.value); change(who, { buildId: e.target.value, ...(b?.cls ? { cls: b.cls } : {}) }); }} className="h-11 w-full rounded-lg border border-border bg-background px-2 text-sm font-medium">
-            <option value="">{t("poutchNoGear")}</option>
-            {[...builds.values()].filter((b) => !OFFICIAL.some((o) => o.id === b.id) && !saved.some((o) => o.id === b.id)).map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}
-            {saved.length > 0 && <optgroup label={t("myBuilds")}>{saved.map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}</optgroup>}
-            <optgroup label={t("poutchOurBuilds")}>{OFFICIAL.filter((b) => !b.cls || b.cls === f.cls).map((b) => <option key={b.id} value={b.id}>{buildName(b, lang)}</option>)}</optgroup>
-          </select>
-        </label>
+        <GearChoice key={f.cls} value={f.buildId} cls={f.cls} cat={cat} saved={[]} pasted={mine && !OFFICIAL.some((o) => o.id === mine.id) && !saved.some((o) => o.id === mine.id) ? mine : null} onChoose={(id) => change(who, { buildId: id })} />
         {who === 0 && (
           <>
             <button type="button" onClick={() => setSpells(!spells)} aria-expanded={spells} className="flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-white/25 px-3 text-sm font-semibold hover:border-white/50 aria-expanded:border-info"><Sparkles className="size-4" aria-hidden />{t("spellsChange")}<ChevronDown className={cn("size-4 transition-transform", spells && "rotate-180")} aria-hidden /></button>
@@ -191,8 +176,9 @@ export function FightLobby({ mode, first, cat, builds, saved, onEdit, onPoutch, 
                   <ArenaPlan arena={arena} className="h-11 w-14" /><b className="flex-1 text-left text-sm">{arena ? t("poutchArena", { n: arena.name }) : t("poutchTraining")}</b><ChevronDown className={cn("size-4 transition-transform", open === "arena" && "rotate-180")} aria-hidden />
                 </button>
               </div>
-              {open === "arena" && <div ref={reveal} className="scroll-mt-2"><ArenaPicker value={setup.arena} onChange={(id) => { setSetup({ ...setup, arena: id }); setOpen(null); }} /></div>}
+              {open === "arena" && <div ref={reveal} className="scroll-mt-2"><ArenaPicker size={size} value={setup.arena} onChange={(id) => { setSetup({ ...setup, arena: id }); setOpen(null); }} /></div>}
               <p className="rounded-lg bg-mustard/15 px-3 py-2 text-xs">{t("koliNotPlayed")}</p>
+              <AnkamaCredit />
             </>
           )}
         </div>
