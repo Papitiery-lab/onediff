@@ -8,6 +8,7 @@ import { DraftSeriesSection } from "@/games/aoe4/components/draft-series";
 import { ProfileLivePlan } from "@/games/aoe4/live/profile-live-plan";
 import { ChevronRight, ExternalLink } from "lucide-react";
 import { Aoe4WorldError, getPlayer, getPlayerGames, getSeasonPeaks } from "@/games/aoe4/aoe4world/client";
+import { mergeGames } from "@/games/aoe4/aoe4world/accounts";
 import { LastGameCards } from "@/games/aoe4/components/last-game-cards";
 import { ScoutSection } from "@/games/aoe4/components/scout-section";
 import { MmrSteps } from "@/games/aoe4/components/mmr-steps";
@@ -100,7 +101,13 @@ async function Profile({ params, searchParams }: { params: Promise<{ id: string 
     .sort((a, b) => b.games - a.games)[0];
 
   const recent = games.games.map((g) => ({ g, me: g.teams.flat().find((t) => t.player.profile_id === id)?.player }));
-  const last = recent.filter((r) => r.me?.result === "win" || r.me?.result === "loss").slice(0, 4).map((r) => ({ game: r.g, account: id, me: r.me }));
+  // On their own profile, a player with several accounts sees the latest games of all of them, as on the AoE IV home
+  // (Martin, 29/12). Read per request for the signed-in owner only: any other visitor gets this account's games alone.
+  const siblings = mine.includes(id) ? mine.filter((x) => x !== id).slice(0, 4) : [];
+  const siblingGames = await Promise.all(siblings.map(async (account) => ({ account, games: (await getPlayerGames(account, { limit: 6 }).catch(() => ({ games: [] }))).games })));
+  const last = mergeGames([{ account: id, games: games.games }, ...siblingGames])
+    .filter((g) => g.me?.result === "win" || g.me?.result === "loss")
+    .slice(0, 4);
   const wins = recent.filter((r) => r.me?.result === "win").length;
 
   return (
@@ -136,8 +143,11 @@ async function Profile({ params, searchParams }: { params: Promise<{ id: string 
       {/* First thing on the profile (Martin, 25/12): the 4 latest finished games, as on the AoE IV home. */}
       <section id="dernieres-parties" className="scroll-mt-24">
         <div className="mb-3 flex items-baseline justify-between gap-4">
-          <h2 className="text-lg font-semibold">{t("recentGames")}</h2>
-          <Link className="inline-flex min-h-10 items-center gap-1 text-sm font-medium text-brand-text hover:underline" href={`/aoe4/joueurs/${id}/parties`}>
+          <h2 className="text-lg font-semibold">
+            {t("recentGames")}
+            {siblings.length > 0 && <span className="block text-sm font-normal text-muted-foreground">{t("recentAllAccounts")}</span>}
+          </h2>
+          <Link className="inline-flex min-h-10 shrink-0 items-center gap-1 whitespace-nowrap text-sm font-medium text-brand-text hover:underline" href={siblings.length > 0 ? "/aoe4/moi/parties" : `/aoe4/joueurs/${id}/parties`}>
             {t("allGames")}
           </Link>
         </div>

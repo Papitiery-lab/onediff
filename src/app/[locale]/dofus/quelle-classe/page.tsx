@@ -16,7 +16,7 @@ export default async function ClassMatchPage() {
   const t = await getTranslations("DofusClassMatch");
   const lang = (await getLocale()) === "en" ? "en" : "fr";
   const keys = [
-    "intro1", "start", "progress", "previous", "reset", "yourClass", "backup", "backupText", "whyTitle", "riskTitle", "modeNote", "elementsTitle", "elementsKnown", "elementsKoli", "elementsUnknown", "oneElement",
+    "intro1", "start", "progress", "previous", "reset", "yourClass", "figureCredit", "backup", "backupText", "whyTitle", "riskTitle", "modeNote", "elementsTitle", "elementsKnown", "elementsKoli", "elementsUnknown", "oneElement",
     "tryForge", "tryPoutch", "tryNote", "podium", "others", "unratedTitle", "unratedText", "score", "scoreRow", "opinionsCount", "tagOpinion", "tagEstimate", "compareTitle", "compareText", "pickClasses",
     "weightsTitle", "weightsNote", "weightsReset", "criterion", "retake", "copy", "copied", "shareText", "howTitle", "howText", "limits", "versionLabel", "estimatesLine",
     "kind_koli", "kind_solo", "kind_multi", "cx_1", "cx_2", "cx_3", "element_earth", "element_fire", "element_water", "element_air",

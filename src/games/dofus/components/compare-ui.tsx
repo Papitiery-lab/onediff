@@ -13,6 +13,7 @@ import type { GalleryBuild } from "../gallery";
 import { dracoKind } from "../mage";
 import { EXO_KEYS, PERCENT_KEYS, computeBuild, itemIcon, type Build, type Item, type Roll } from "../model";
 import { survivability } from "../solver";
+import { CompareSpells } from "./compare-spells-ui";
 import { DracoGem } from "./forge-options";
 import { useMageNames } from "./mage-names";
 import { useBuilds } from "./my-data";
@@ -124,6 +125,7 @@ export function CompareBuilds() {
             {w.exo && <span className="mt-0.5 flex items-center justify-center gap-1 font-semibold sm:justify-start">+1 <StatIcon k={w.exo} />{label(w.exo)}</span>}
             {w.rune && <span className="mt-0.5 block font-semibold">{runeName(w.item, w.rune)}</span>}
             {w.draco && <span className="mt-0.5 flex items-center justify-center gap-1 font-semibold sm:justify-start"><DracoGem kind={dracoKind(w.draco)} />{dracoName(w.draco)}</span>}
+            {w.hand && <span className="mt-0.5 block font-semibold">{t("gearHand", { n: w.hand.length })}</span>}
             {w.forged && <span className="mt-0.5 flex items-center justify-center gap-1 font-semibold sm:justify-start"><StatIcon k={w.forged.to} />{forgedName(w.forged)}</span>}
           </span>
         </>
@@ -148,7 +150,6 @@ export function CompareBuilds() {
       <div className="space-y-2">
         <SegmentedButtons label={t("roll")} value={roll} onChange={setRoll} items={(["max", "avg", "min"] as Roll[]).map((r) => ({ id: r, label: t(`rolls.${r}` as "rolls.max") }))} />
         <label className="flex min-h-10 items-center gap-2 text-sm"><input type="checkbox" checked={only} onChange={(e) => setOnly(e.target.checked)} className="size-4" /> {t("cmpOnly")}</label>
-        <p className="text-sm text-muted-foreground">{t("cmpNoPassive")}</p>
       </div>
       {(ca.warnings.length > 0 || cb.warnings.length > 0) && (
         <ul className="space-y-1 rounded-lg border border-danger/50 bg-danger/10 p-3 text-sm">
@@ -156,8 +157,11 @@ export function CompareBuilds() {
         </ul>
       )}
 
+      <CompareSpells a={a} b={b} names={[a.name || t("untitled"), b.name || t("untitled")]} cat={cat} />
+
       <section className="space-y-3">
         <SectionTitle>{t("cmpStats")}</SectionTitle>
+        <p className="text-sm text-muted-foreground">{t("cmpNoPassive")}</p>
         {groups.length === 0 && surv[0] === surv[1] ? <p className="text-sm text-muted-foreground">{t("cmpSameStats")}</p> : (
           <div className="space-y-4 rounded-xl border border-border bg-card px-3 py-2">
             {groups.map((g) => (

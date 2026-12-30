@@ -4,14 +4,14 @@ import type { ReactNode } from "react";
 import { CONTACT_EMAIL } from "@/core/contact";
 
 /** Last change to this policy: shown on the page and required by the app stores. */
-const UPDATED = "2026-12-06";
+const UPDATED = "2026-12-29";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Privacy");
   return { title: t("title"), description: t("intro") };
 }
 
-const SECTIONS = ["account", "noAccount", "where", "gameData", "cookies", "rights"] as const;
+const SECTIONS = ["account", "noAccount", "where", "gameData", "cookies", "rights", "publisher"] as const;
 
 const mail = (chunks: ReactNode) => (
   <a className="font-medium underline underline-offset-2" href={`mailto:${CONTACT_EMAIL}`}>

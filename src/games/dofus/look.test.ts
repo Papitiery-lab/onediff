@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import classes from "./data/classes.json";
 import items from "./data/items.json";
 import passives from "./data/passives.json";
-import { DOFUS_ANKAMA_ART } from "@/core/site/features";
+import { DOFUS_ANKAMA_CHARACTERS } from "@/core/site/features";
 import { LOOKS, NO_LOOK, lookOf, ART_HOLDS, officialArt } from "./look";
 
 describe("the character of the sheet", () => {
@@ -18,7 +18,7 @@ describe("Ankama's pictures", () => {
     for (const c of classes) {
       expect(ART_HOLDS[c.s]).toBeDefined();
       const [m, f] = [officialArt(c.s, "m"), officialArt(c.s, "f")];
-      if (!DOFUS_ANKAMA_ART) expect([m, f]).toEqual([null, null]);
+      if (!DOFUS_ANKAMA_CHARACTERS) expect([m, f]).toEqual([null, null]);
       else {
         expect(m?.src).toBe(`https://static.ankama.com/dofus/ng/modules/mmorpg/encyclopedia/unity/breeds/assets/breeds/sprite${c.i}.png`);
         expect(m?.viewBox).not.toBe(f?.viewBox);
@@ -37,5 +37,14 @@ describe("passive effects", () => {
       expect((p[3] as string[]).length).toBeGreaterThan(0);
       expect(JSON.stringify(p)).not.toMatch(/[{}<>]{2}|<\w/);
     }
+  });
+});
+
+import { figureUrl } from "./look";
+describe("real character pictures", () => {
+  it("has one address per class, sex and move, and none for an unknown class", () => {
+    expect(figureUrl("iop", "m")).toMatch(/\/iop-m-repos\.webp$/);
+    expect(figureUrl("sacrieur", "f", "coup")).toMatch(/\/sacrieur-f-coup\.webp$/);
+    expect(figureUrl("nope", "m")).toBeNull();
   });
 });

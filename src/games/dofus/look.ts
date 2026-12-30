@@ -1,7 +1,7 @@
-import { DOFUS_ANKAMA_ART } from "@/core/site/features";
+import { DOFUS_ANKAMA_CHARACTERS, DOFUS_REAL_FIGURES } from "@/core/site/features";
 
 /**
- * The colours a class wears by default in the game (DofusDB, "maleColors" / "femaleColors"): skin, hair, then four for the clothes.
+ * The colours a class wears by default in the game (breeds, "maleColors" / "femaleColors"): skin, hair, then four for the clothes.
  * They only tint the character we draw ourselves on the sheet.
  */
 export type Look = [skin: string, hair: string, main: string, trim: string, detail: string, legs: string];
@@ -39,7 +39,7 @@ const ART_ID: Record<string, number> = { feca: 1, osamodas: 2, enutrof: 3, sram:
 const [ART_W, ART_H] = [345, 385];
 export function officialArt(slug: string, sex: "m" | "f") {
   const id = ART_ID[slug];
-  if (!DOFUS_ANKAMA_ART || !id) return null;
+  if (!DOFUS_ANKAMA_CHARACTERS || !id) return null;
   return {
     src: `https://static.ankama.com/dofus/ng/modules/mmorpg/encyclopedia/unity/breeds/assets/breeds/sprite${id}.png`,
     width: ART_W, height: ART_H,
@@ -74,3 +74,12 @@ export const ART_HOLDS: Record<string, { f: Hold; m: Hold }> = {
   forgelance: { f: [78, 80, 110, 240], m: [102, 70, 137, 210] },
   bellaphone: { f: [78, 65, 108, 220], m: [99, 60, 137, 205] },
 };
+
+/** The moves of a real character picture: rest of the class, a blow, a hit, and a still picture. */
+export type FigureMove = "repos" | "attaque" | "coup" | "fixe";
+const FIGURES_BASE = (process.env.NEXT_PUBLIC_DOFUS_FIGURES_URL ?? "https://media.onediff.app/dofus-personnages").replace(/\/+$/, "");
+/** Where the real picture of a class stands (one file per class, sex and move), or null when they are off or the class is unknown. */
+export function figureUrl(slug: string, sex: "m" | "f", move: FigureMove = "repos"): string | null {
+  if (!DOFUS_REAL_FIGURES || !ART_ID[slug]) return null;
+  return `${FIGURES_BASE}/${slug}-${sex}-${move}.webp`;
+}
