@@ -11,6 +11,7 @@ import { cellAt, dist, key, type Cell, type Field } from "../poutch/grid";
 import { ArenaDecor, Block, diamond, parse, px, sizeOf, TOP, W } from "./arena-decor";
 import { dummyArt } from "../ankama-art";
 import { ClassFigure } from "./class-figure";
+import { CreatureFigure, hasCreatureArt, TrapFigure, type TrapArt } from "./creature-art";
 import { StatIcon } from "./stat-icon";
 import { LanceFigure } from "./lance-ui";
 import { SpellFx, type FxKind } from "./spell-fx";
@@ -22,7 +23,7 @@ export type Tint = "range" | "blocked" | "zone" | "walk" | "held";
 export const FILL: Record<Tint, string> = { range: "rgba(59,130,246,.62)", blocked: "rgba(59,130,246,.2)", zone: "rgba(239,68,68,.72)", walk: "rgba(34,160,84,.55)", held: "rgba(196,140,0,.82)" };
 
 /** A trap on the board. `n`: its rank, 0 for the one being aimed. `glyph`: whose it is, for a glyph; it has no jaws and no rank. */
-export type TrapMark = { n: number; at: Cell; cells: Cell[]; color: string; label: string; glyph?: "me" | "foe"; /** A wall between bombs, a portal, or an aura around a fighter: `foe` when it is the other side's, `off` when nothing goes through, `id` its own key. */ kind?: "fire" | "portal" | "aura"; foe?: boolean; off?: boolean; id?: string; /** Where one comes out of this portal. */ out?: Cell };
+export type TrapMark = { /** The official icon of the spell that laid it, shown on the plate instead of the jaws. */ icon?: string; /** Its drawing, when it has one of its own. */ art?: TrapArt | null; n: number; at: Cell; cells: Cell[]; color: string; label: string; glyph?: "me" | "foe"; /** A wall between bombs, a portal, or an aura around a fighter: `foe` when it is the other side's, `off` when nothing goes through, `id` its own key. */ kind?: "fire" | "portal" | "aura"; foe?: boolean; off?: boolean; id?: string; /** Where one comes out of this portal. */ out?: Cell };
 
 /** A laid trap, drawn by 1DIFF: open jaws lying on the ground, with the order they were laid in. */
 function TrapMarks({ trap }: { trap: TrapMark }) {
@@ -83,8 +84,14 @@ function TrapMarks({ trap }: { trap: TrapMark }) {
     <g role={trap.n ? "img" : undefined} aria-label={trap.n ? `${trap.n}. ${trap.label}` : undefined} opacity={trap.n ? 1 : 0.75}>
       {trap.cells.map((c) => <polygon key={key(c)} points={diamond(c, 0.9)} fill={trap.color} fillOpacity={0.3} stroke={trap.color} strokeWidth={1.8} strokeDasharray={trap.n ? undefined : "4 3"} />)}
       <g transform={`translate(${x} ${y})`} strokeLinejoin="round">
+        {trap.art ? <TrapFigure art={trap.art} color={trap.color} /> : trap.icon ? (
+          <>
+            <ellipse rx={15} ry={7.5} fill="#1d1420" stroke={trap.color} strokeWidth={2.2} />
+            <g transform="scale(1 .62)"><image href={trap.icon} x={-10} y={-10} width={20} height={20} /></g>
+          </>
+        ) : <>
         <ellipse rx={14} ry={7} fill="#1d1420" stroke={trap.color} strokeWidth={2} />
-        <path d="M-12 -3L-9 1.5L-6.5 -5L-3 0L0 -6.5L3 0L6.5 -5L9 1.5L12 -3M-12 3L-9 -0.5L-6.5 5L-3 1L0 6.5L3 1L6.5 5L9 -0.5L12 3" fill="none" stroke="#f1ece0" strokeWidth={1.5} />
+        <path d="M-12 -3L-9 1.5L-6.5 -5L-3 0L0 -6.5L3 0L6.5 -5L9 1.5L12 -3M-12 3L-9 -0.5L-6.5 5L-3 1L0 6.5L3 1L6.5 5L9 -0.5L12 3" fill="none" stroke="#f1ece0" strokeWidth={1.5} /></>}
         {trap.n > 0 && (
           <g transform="translate(13 -5)">
             <circle r={7} fill={trap.color} stroke="#fff" strokeWidth={1.4} />
@@ -125,7 +132,7 @@ export function Dummy({ x, y, hurt }: { x: number; y: number; hurt: number | nul
 }
 
 /** A summon on the board. */
-export type AllyMark = { n: number; at: Cell; img: string; /** As it stands in the game, when we may show it. */ art?: string | null; label: string; /** It does nothing by itself: drawn smaller, without a number. */ object: boolean; /** From the other side. */ foe?: boolean; /** The share of its life left, when it has one. */ life?: number; /** Its shield, as a share of its life. */ shield?: number; /** The colour of what it holds: a full vial. */ glow?: string; /** The Lance of a Forgelance, planted in the ground. */ lance?: boolean; /** Another player, not a summon: drawn as a character. `n` is then under -1. */ hero?: { cls: string; sex: "m" | "f"; icons: Partial<Record<SlotId, string>> } };
+export type AllyMark = { /** Our own drawing of the creature (its id in the game data), when the game's image is not shown; `leaf`: a tree in leaf. */ draw?: number; leaf?: boolean; n: number; at: Cell; img: string; /** As it stands in the game, when we may show it. */ art?: string | null; label: string; /** It does nothing by itself: drawn smaller, without a number. */ object: boolean; /** From the other side. */ foe?: boolean; /** The share of its life left, when it has one. */ life?: number; /** Its shield, as a share of its life. */ shield?: number; /** The colour of what it holds: a full vial. */ glow?: string; /** The Lance of a Forgelance, planted in the ground. */ lance?: boolean; /** Another player, not a summon: drawn as a character. `n` is then under -1. */ hero?: { cls: string; sex: "m" | "f"; icons: Partial<Record<SlotId, string>> } };
 
 /** A summon and its number: as it stands in the game when we may show it, else a standing token with the icon of the spell that brought it. */
 function Token({ ally, x, y, on, clip, hurt, ghost }: { ally: AllyMark; x: number; y: number; on: boolean; clip: string; hurt: number | null; ghost?: boolean }) {
@@ -143,7 +150,18 @@ function Token({ ally, x, y, on, clip, hurt, ghost }: { ally: AllyMark; x: numbe
             <text y={3} textAnchor="middle" fontSize={8} fontWeight={800} fill="#fff">{ally.n}</text>
           </g>
         )}
-      </g> : <g transform={ally.object ? "scale(.62)" : "scale(.7)"}>
+      </g> : ally.draw !== undefined && hasCreatureArt(ally.draw) ? (
+        <g transform={ally.object ? "scale(.8)" : "scale(.95)"}>
+          <ellipse cy={1} rx={13} ry={5.5} fill="none" stroke={on ? "#22c55e" : ring} strokeWidth={2.4} />
+          <CreatureFigure id={ally.draw} leaf={ally.leaf} />
+          {!ally.object && (
+            <g transform="translate(14 -26)">
+              <circle r={7} fill={base} stroke="#fff" strokeWidth={1.4} />
+              <text y={3.6} textAnchor="middle" fontSize={10} fontWeight={800} fill="#fff">{ally.n}</text>
+            </g>
+          )}
+        </g>
+      ) : <g transform={ally.object ? "scale(.62)" : "scale(.7)"}>
       <ellipse cy={1} rx={13} ry={5.5} fill="#000" opacity={0.3} />
       <path d="M-9 -1L-5 -8H5L9 -1C5 3 -5 3 -9 -1Z" fill={base} stroke="#2a1a12" strokeWidth={1.4} strokeLinejoin="round" />
       <circle cy={-24} r={17} fill="#2a1a12" />

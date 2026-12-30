@@ -60,6 +60,12 @@ export const DOFUS_LISTED = false;
 export const DOFUS_ANKAMA_ART: boolean = true;
 
 /**
+ * The summons and traps drawn by 1DIFF (src/games/dofus/components/creature-art.tsx), on the Poutch and the Kolizeum. OFF for now (Martin, 30/12/2026):
+ * Ankama's pictures take their place. Turn it on if Ankama refuses its pictures: the board then shows our drawings, and nothing else changes.
+ */
+export const DOFUS_OWN_DRAWINGS: boolean = false;
+
+/**
  * Ankama's full pictures of the characters, from Ankama's own image server, credited under the character. Off: on 27/12/2026 that
  * server refused to show them on another site (403 as soon as the request comes from one), and we do not work around it.
  * Turn it on once Ankama has agreed; false removes every one of them and leaves the character 1DIFF drew.
