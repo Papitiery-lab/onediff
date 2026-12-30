@@ -16,7 +16,7 @@ export function PassiveList({ build, cat, narrow = false }: { build: Pick<Build,
   const lang = useLocale() as "fr" | "en";
   const worn = SLOT_IDS.flatMap((s) => { const it = build.slots[s] == null ? undefined : cat.itemById.get(build.slots[s] as number); return it && PASSIVES[it.i] ? [it] : []; });
   return (
-    <ul className={cn("grid gap-x-6 gap-y-4", !narrow && "sm:grid-cols-2")}>
+    <ul className={cn("grid gap-x-6 gap-y-4", !narrow && "sm:max-lg:grid-cols-2")}>
       {worn.map((it) => {
         const how = playedHow(it.i);
         return (

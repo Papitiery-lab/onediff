@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
 import passives from "../data/passives.json";
 import type { Attacker } from "./damage";
-import { castIn, heroId, newDuel, passTurn, unitOf, walkIn, type Duel } from "./duel";
+import { castIn, heroId, newDuel, passTurn, refusalIn, strikeIn, unitOf, walkIn, type Duel } from "./duel";
 import { WORN } from "./duel-worn";
-import { at, type Cell } from "./grid";
+import { at, key, same, type Cell } from "./grid";
 import { NO_AID, type Sheet } from "./sheet";
 import { spellsOf } from "./spells";
 
@@ -97,5 +97,51 @@ describe("what is worn works during the fight", () => {
     expect(me(hit(d)).is.free).toBe(true);
     expect(me(round(hit(d))).is.free).toBe(false);
   });
+  it("Ivoire: one attack out of five does half, told beforehand", () => {
+    const lost = (worn: number[]) => {
+      let d = fight(worn);
+      return Array.from({ length: 11 }, () => { d = passTurn(d).duel; const was = me(d).hp; const s = them(d).spells.find((x) => x.name[0] === "Pression")!; const told = strikeIn(d, them(d), s, me(d).at).hits[0].normal!.avg; d = hit(d, heroId(1)); const n = was - me(d).hp; d = passTurn(d).duel; expect(Math.abs(told - n)).toBeLessThanOrEqual(told * 0.1 + 1); return n; });
+    };
+    const [plain, soft] = [lost([]), lost([7115])];
+    expect(plain[0]).toBeGreaterThan(10);
+    expect(soft.map((n, i) => Math.round((n / plain[i]) * 10) / 10)).toEqual([1, 1, 1, 1, 0.5, 1, 1, 1, 1, 0.5, 1]);
+  });
+  it("Cacao: struck from afar with an enemy beside, a shield when its turn comes", () => {
+    const cra = { cls: "9", sheet: { ...sheet, range: 6 }, spells: spellsOf(9) };
+    const shot = cra.spells.find((s) => s.hits.length && !s.moves.length && s.range.min <= 3 && s.range.max >= 3 && s.ap <= 4)!;
+    const go = (beside: Cell) => {
+      // Two against two: one stands beside, the other shoots from three cells away.
+      const d = newDuel({ heroes: [{ cls: "8", sheet, spells: spellsOf(8), worn: [20987] }, { cls: "8", sheet, spells: spellsOf(8) }, { cls: "8", sheet, spells: spellsOf(8) }, cra], cells: [A, beside, by(0, 5), by(3)], walls: new Set(), first: 3 });
+      const r = castIn(d, heroId(3), shot, A, null).duel;
+      expect(me(r).hp).toBeLessThan(4000);
+      expect(me(r).shield).toBe(0);
+      let n = r;
+      while (n.playing !== 0) n = passTurn(n).duel;
+      return me(n).shield;
+    };
+    expect(go(by(0, 1))).toBe(70);
+    expect(go(by(0, 4))).toBe(0);
+  });
+  it("Forgelave: a shield for each kind of move or push an enemy inflicts, once a turn", () => {
+    const seen = new Set<string>();
+    let casts = 0;
+    for (let c = 1; c <= 21; c++) for (const s of spellsOf(c)) for (const [away, wall] of [[1, true], [3, false]] as const) {
+      const d = newDuel({ heroes: [{ cls: String(c), sheet: { ...sheet, ap: 40, range: 3 }, spells: spellsOf(c) }, { cls: "8", sheet, spells: spellsOf(8), worn: [19398] }], cells: [A, by(away)], walls: new Set(wall ? [key(by(away + 1))] : []), first: 0 });
+      if (refusalIn(d, 0, s, by(away))) continue;
+      const r = castIn(d, 0, s, by(away), null);
+      const x = them(r.duel);
+      if (!x) continue;
+      const got = (r.duel.deeds?.[1]?.now ?? []).length;
+      const crash = r.event.hurt.some((h) => h.id === x.id && h.push > 0);
+      const went = !same(x.at, by(away)) || x.on !== null;
+      casts++;
+      if (went) expect([s.name[0], got > 0]).toEqual([s.name[0], true]);
+      if (crash) expect([s.name[0], got > 0]).toEqual([s.name[0], true]);
+      if (got) for (const w of r.duel.deeds![1].now) seen.add(["crash", "shift", "port", "carry"][w - 193981]);
+      if (got) { expect([s.name[0], new Set(r.duel.deeds![1].now).size]).toEqual([s.name[0], got]); expect(passTurn(r.duel).duel.deeds![1].now).toEqual([]); }
+    }
+    expect(casts).toBeGreaterThan(200);
+    expect([...seen].sort()).toEqual(["carry", "crash", "port", "shift"]);
+  }, 30_000);
   it("leaves a fight without them as it was", () => { expect(fight([]).deeds).toBeUndefined(); expect(hit(fight([])).deeds).toBeUndefined(); });
 });
