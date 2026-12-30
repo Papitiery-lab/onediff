@@ -19,6 +19,10 @@ export function choicesOf(spells: SimSpell[]): SimSpell[][] {
 /** The spells a class is known for, taken over the other one of their pair: Mot Alchimique, which brings the vials of the Eniripsa. */
 const KNOWN_FOR = new Set([25802]);
 
+/** What the computer takes over the other one of their pair, for a class whose players nearly all do in the videos we went through, once it won us more fights:
+ * Prémonition, Cadran de Xélor, Conservation, Espace-temps; Main de Pandawa. */
+const COMPUTER_TAKES = new Set([13293, 13258, 13291, 13297, 24039]);
+
 /** From this much pushback damage on, a gear is made to push: it takes the spells that do. */
 const PUSHER = 300;
 
@@ -29,6 +33,8 @@ function auto(choice: SimSpell[], el: readonly ElementKey[], played: boolean, pu
   if (shover) return shover;
   const known = played && choice.find((s) => KNOWN_FOR.has(s.id) && usable(s));
   if (known) return known;
+  const seen = !played && choice.find((s) => COMPUTER_TAKES.has(s.id) && usable(s));
+  if (seen) return seen;
   const letters = new Set(["b", ...el.map((k) => LETTER[k])]);
   const mine = (s: SimSpell) => s.hits.some((h) => letters.has(h.el));
   if (!usable(base)) return rest.find((s) => usable(s) && mine(s)) ?? rest.find(usable) ?? base;

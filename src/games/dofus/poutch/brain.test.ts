@@ -52,6 +52,7 @@ describe("the computer", () => {
   });
   it("comes round the walls to see a target that stays hidden", () => {
     // The Crâ keeps its distance by plan: it must not wait for ever behind a wall for all that.
+    // The time it has on the site against one opponent: with less, it sometimes settles for blows round the corner.
     for (const cls of [9, 13]) {
       const arena = ARENAS.filter((a) => !a.team)[0];
       const [me, them] = startsOf(arena, 1);
@@ -59,14 +60,14 @@ describe("the computer", () => {
       expect([cls, sees(them, me, arena.walls)]).toEqual([cls, false]);
       let met = false;
       for (let i = 0; i < 6 && d.over === null && !met; i++) {
-        d = perform(d, think(d, { ms: 250 }), luck(5));
+        d = perform(d, think(d, { ms: 900 }), luck(5));
         // It aimed at the target itself, not at a cell beside it.
         met = d.over === 0 || d.players[0].casts.some((c) => c.on === heroId(1));
         if (d.over === null) d = endTurn(endTurn(d));
       }
       expect([cls, met]).toEqual([cls, true]);
     }
-  }, 20000);
+  }, 40000);
   it("finishes a target with little life left", () => {
     const d = duel(hero(8), hero(11, { life: 60 }));
     expect(perform(d, think(d, { ms: 250 }), luck(2)).over).toBe(0);

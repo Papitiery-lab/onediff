@@ -19,6 +19,22 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 
 export const NOTES: ReleaseNote[] = [
   {
+    date: "2026-12-31",
+    title: b("Dofus : des adversaires plus forts à l'entraînement", "Dofus: stronger opponents in training"),
+    summary: b("Au Kolizéum d'entraînement, l'ordinateur progresse avec le Pandawa, le Xélor, le Crâ et l'Ouginak.", "In training Kolizeum, the computer gets better with the Pandawa, the Xelor, the Cra and the Ouginak."),
+    groups: [
+      {
+        title: b("Dofus", "Dofus"),
+        items: [
+          b("Le Xélor de l'ordinateur prépare son deuxième tour dès le premier : Synchro, Prémonition et Cadran, puis Conservation pour se protéger, comme les joueurs que nous avons suivis en vidéo.", "The computer's Xelor sets up its second turn from the first one: Synchro, Premonition and Xelor's Dial, then Conservation for protection, like the players we followed in videos."),
+          b("Son Pandawa joue Main de Pandawa, et porte deux nouveaux stuffs composés par 1DIFF, un en Eau et un en Air.", "Its Pandawa plays Pandawa's Hand, and wears two new gears made by 1DIFF, one in Water and one in Air."),
+          b("Son Crâ reçoit un stuff Air composé par 1DIFF qui lui va bien mieux, et son Ouginak joue d'abord en Air.", "Its Cra gets an Air gear made by 1DIFF that suits it much better, and its Ouginak plays Air first."),
+          b("L'ordinateur essaie plus de coups dans le même temps, avec toutes les classes.", "The computer tries more moves in the same time, with every class."),
+        ],
+      },
+    ],
+  },
+  {
     date: "2026-12-30",
     title: b("Dofus : le Poutch et le Kolizéum rouvrent", "Dofus: the Poutch and the Kolizeum are back"),
     summary: b("Tout est à jour de la version 3.8, avec les vraies images du jeu et quatre nouvelles arènes.", "Everything is up to date with version 3.8, with the real pictures of the game and four new arenas."),

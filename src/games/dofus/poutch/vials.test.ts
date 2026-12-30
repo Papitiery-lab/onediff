@@ -10,6 +10,12 @@ it("gives the vials to an Eniripsa that was not told which spells to take, and i
   expect(names()).not.toContain("Mot d'Amitié");
   expect(names(false)).toContain("Mot d'Amitié");
 });
+it("takes for the computer what the players of a class take, and leaves the player their own", () => {
+  const of = (breed: number, cls: string, played: boolean) => takenBy(spellsOf(breed), null, cls, sheet, played).map((s) => s.name[0]);
+  expect(of(5, "xelor", false)).toEqual(expect.arrayContaining(["Prémonition", "Cadran de Xélor", "Conservation", "Espace-temps"]));
+  expect(of(12, "pandawa", false)).toContain("Main de Pandawa");
+  expect(of(5, "xelor", true)).not.toContain("Prémonition");
+});
 it("tells what a vial holds", () => {
   const mark = (state: number) => [{ who: 4, stat: "mark", mark: state }] as never;
   expect(vialOf(mark(4172), { id: 4, creature: 7371 })).toBe("fire");

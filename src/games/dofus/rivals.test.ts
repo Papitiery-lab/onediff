@@ -7,14 +7,14 @@ import { heroOf, randomFoe } from "./poutch/setup";
 import { RIVALS, rivalsOf } from "./rivals";
 
 describe("the gears of the computer", () => {
-  it("gives every class one to three of them, seen in a video but for two of ours", () => {
+  it("gives every class one to three of them, seen in a video but for three of ours", () => {
     for (const c of CATALOG.classes) {
       const l = rivalsOf(c.s);
       expect([c.s, l.length > 0 && l.length <= 3]).toEqual([c.s, true]);
       expect(rivalBuild(c.s, CATALOG)).toBe(l[0].id);
     }
     expect(new Set(RIVALS.map((b) => b.id)).size).toBe(RIVALS.length);
-    expect(RIVALS.filter((b) => !b.source).map((b) => b.id)).toEqual(["r-1diff-cra-air", "r-1diff-pandawa-air"]);
+    expect(RIVALS.filter((b) => !b.source).map((b) => b.id)).toEqual(["r-1diff-cra-air", "r-1diff-pandawa-eau", "r-1diff-pandawa-air"]);
     for (const b of RIVALS.filter((b) => b.source)) expect((b.source as { url: string }).url).toMatch(/v=[\w-]{11}$/);
   });
   it("can all be worn, every place filled", () => {
