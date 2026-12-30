@@ -85,6 +85,12 @@ export const conditional = (e) => tokens(e).some((t) => !WHO.test(t));
 const immediate = (e) => (e.triggers ?? "I") === "I" && !e.delay;
 const onEnemy = (e) => tokens(e).includes("A") || tokens(e).length === 0;
 const onAllyOnly = (e) => !conditional(e) && tokens(e).length > 0 && tokens(e).every((t) => /^[agCc]$/.test(t));
+/** Whose friends its blows also reach: 0 = nobody's, 1 = the allies of the caster ("g"), 2 = the caster too ("a"). All its immediate lines have to say so. */
+export const reaches = (effects) => {
+  const l = (effects ?? []).filter((e) => DMG[id(e)] && !e.forClientOnly && immediate(e) && Math.max(e.diceNum, e.diceSide) > 0 && !tokens(e).some((t) => /^[*]?E/i.test(t)));
+  if (!l.length || !l.every((e) => (onEnemy(e) || has(e, /^[HLMJ]$/)) && has(e, /^[aglj]$/))) return 0;
+  return l.every((e) => has(e, /^a$/)) ? 2 : 1;
+};
 const zoneKey = (e) => `${e.zoneDescr?.shape ?? 0}/${e.zoneDescr?.param1 ?? 0}/${e.zoneDescr?.param2 ?? 0}`;
 const ONE_CELL = 80;
 /** Shapes that hold the whole map: the distance to the aimed cell does not count. */
