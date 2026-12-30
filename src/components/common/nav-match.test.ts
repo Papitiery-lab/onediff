@@ -127,7 +127,6 @@ describe("Dofus navigation (28/12)", () => {
     expect(nav.tabs.find((t) => t.label === "train")?.links?.map((l) => l.label)).toEqual(["dofusPoutch", "dofusClassMatch"]);
     for (const p of ["/dofus/poutch", "/dofus/quelle-classe"]) expect(activeTab(nav, p, none)?.label).toBe("train");
     expect(activeTab(nav, "/dofus/builds", none)?.label).toBe("builds");
-    expect(activeTab(nav, "/dofus/builds-videos", none)?.label).toBe("builds");
     // Put away on 30/12 (Martin): it comes back with DOFUS_GALLERY.
     expect(nav.tabs.flatMap((t) => t.links ?? []).some((l) => l.href === "/dofus/galerie")).toBe(DOFUS_GALLERY);
   });

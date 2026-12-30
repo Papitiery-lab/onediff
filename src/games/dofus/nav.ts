@@ -33,7 +33,6 @@ export const DOFUS_NAV: GameNav = {
       links: [
         { href: "/dofus/la-forge", since: "2026-12-27", label: "dofusSolver", desc: "dofusSolverDesc" },
         { href: "/dofus/builds", since: "2026-12-26", label: "dofusMyBuilds", desc: "dofusMyBuildsDesc" },
-        { href: "/dofus/builds-videos", since: "2026-12-30", label: "dofusVideoBuilds", desc: "dofusVideoBuildsDesc" },
         ...(DOFUS_GALLERY ? [{ href: "/dofus/galerie", since: "2026-12-27", label: "dofusGallery", desc: "dofusGalleryDesc" }] : []),
         { href: "/dofus/comparer", since: "2026-12-27", label: "dofusCompare", desc: "dofusCompareDesc" },
         { href: "/dofus/atelier", since: "2026-12-27", label: "dofusCraft", desc: "dofusCraftDesc" },
