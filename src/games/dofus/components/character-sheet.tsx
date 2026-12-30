@@ -8,7 +8,7 @@ import { SectionTitle } from "@/components/common/section-title";
 import { itemName, type Catalog } from "../catalog-lite";
 import passives from "../data/passives.json";
 import { inFight } from "../forge";
-import { lookOf, officialArt } from "../look";
+import { figureUrl, lookOf, officialArt } from "../look";
 import { PERCENT_KEYS, RES_CAP, SLOT_IDS, STAT_GROUPS, canExo, itemIcon, type Build, type Computed, type SlotId } from "../model";
 import { survivability } from "../solver";
 import { ClassFigure } from "./class-figure";
@@ -87,7 +87,7 @@ export function CharacterStage({ build, cat, open, onOpen, sex, symbol, kept, ru
       <div role="group" aria-label={t("relics")} className="relative mx-auto mt-2 grid max-w-md grid-cols-6 gap-1.5 sm:gap-2">
         {RELICS.map((s) => tile(s, true))}
       </div>
-      {officialArt(build.cls, sex) && <p className="relative mt-2 text-center text-xs text-muted-foreground">{t("artCredit")}</p>}
+      {(officialArt(build.cls, sex) || figureUrl(build.cls, sex)) && <p className="relative mt-2 text-center text-xs text-muted-foreground">{t("artCredit")}</p>}
     </div>
   );
 }

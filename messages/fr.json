@@ -7490,6 +7490,7 @@
     "previous": "Question précédente",
     "reset": "Recommencer",
     "yourClass": "Ta classe est…",
+    "figureCredit": "Images et animations des personnages tirées de Dofus, propriété d'Ankama Games. Site non officiel, sans lien avec Ankama.",
     "backup": "Plan B : {cls}",
     "backupText": "Si {top} ne te convient pas, {cls} est ce qui s'en rapproche le plus.",
     "whyTitle": "Pourquoi toi",
@@ -9058,6 +9059,6 @@
       "level": "Niveau",
       "condition": "Condition d'équipement modifiée"
     },
-    "artCredit": "Personnage © Ankama. Site non officiel, sans lien avec Ankama."
+    "artCredit": "Images et animations des personnages tirées de Dofus, propriété d'Ankama Games. Site non officiel, sans lien avec Ankama."
   }
 }

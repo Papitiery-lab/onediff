@@ -5,6 +5,7 @@ import { ArrowLeft, Copy } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { toast } from "@/components/common/toaster";
 import { cn } from "@/lib/utils";
+import { figureUrl } from "../look";
 import { ClassFigure } from "./class-figure";
 import {
   DIMS, ELEMENTS_SOURCE, ESTIMATES, OPINION_SOURCES, QUESTIONS, SOLO_ELEMENTS, effectiveWeights, matchClasses, profileOf, shares,
@@ -227,6 +228,7 @@ function Winner({ s, L, name, num, oneElement }: { s: Scored; L: ClassMatchLabel
           <p className="text-lg font-semibold text-brand-text">{L[`mode_${s.mode}`]}</p>
           <p className="text-sm text-muted-foreground">{L[`modeDesc_${s.mode}`]} {L.modeNote}</p>
           <p>{L[`blurb_${s.cls}`]}</p>
+          {figureUrl(s.cls, "m") && L.figureCredit && <p className="text-xs text-muted-foreground">{L.figureCredit}</p>}
           <p className="text-sm text-muted-foreground">{fill(L.score, { n: num(s.score) })} · {fill(L.opinionsCount, { n: s.opinions.n, of: s.opinions.of })}</p>
         </div>
       </div>
