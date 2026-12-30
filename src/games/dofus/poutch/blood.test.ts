@@ -162,7 +162,9 @@ describe("the spells of the Sacrieur", () => {
     const struck = cast(until(d, 1), "Pugilat", A, 1);
     const n = 300 - of(struck, 0).shield;
     expect(n).toBeGreaterThan(0);
-    expect([3000 - of(struck, 1).hp, 3000 - of(struck, 3).hp]).toEqual([n, n]);
+    expect(3000 - of(struck, 1).hp).toBe(n);
+    // The friend of the striker stands in the zone of Pugilat: it takes that blow as well.
+    expect(3000 - of(struck, 3).hp).toBeGreaterThan(n);
   });
   it("Pilori heals it once when its target is struck from beside, each time in pain", () => {
     const d = cast(at100(fight(A, by(1)), 0, 60), "Pilori", by(1));

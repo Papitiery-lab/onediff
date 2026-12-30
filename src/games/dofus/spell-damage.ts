@@ -109,6 +109,8 @@ export type SpellDamage = {
   glyphs: Glyph[];
   /** Base damage gained for each enemy (or `all` = each fighter) in the zone, counted before it lands. */
   perHead: { n: number; zone: Zone; all: boolean; /** At most this many of them. */ most?: number } | null;
+  /** Its blows also reach the allies of the caster, or the caster as well. */
+  reach: "foes" | "allies" | "all";
   /** What it deals to summons, when that is not what it deals to players. */
   onSummons: { hits: Hit[]; crit: Hit[] } | null;
   /** Bonuses for the summons in the zone, never for the caster. */
@@ -128,7 +130,7 @@ type BuffRow = [BuffStat, number, number, number, number?, number?, (0 | 1 | 2)?
 type MoveRow = [MoveKind, number, number, number, number, 0 | 1, Move["caster"], 0 | 1, 0 | 1, Move["when"], 1?];
 type TrapRow = ["h", "d" | "s", HitElement, number, number, number, number, number, number, number, 0 | 1 | 2] | ["m", ...MoveRow] | ["p" | "t", number, number, number, number, number] | ["s", State, number, number, number, number];
 type ExtraRow = [string, number, number, number, number, 0 | 1 | 2 | 3, number, number, number, number, (0 | 1)?, number[]?];
-type Entry = { no?: State[]; fm?: string[]; tc?: 1; ln?: [LanceRule["use"], LanceRule["back"], 0 | 1, 0 | 1, 0 | 1]; ld?: { ri?: [Row, number]; bu?: Row; li?: Row; ar?: Row; ci?: [Row, number, number, number, number]; bo?: number; ec?: 1 }; pe?: [number, number, number, number, 0 | 1, number?]; j?: [Row[], Row[]]; s: "ok" | "p" | "r" | "x" | "u"; bu?: 1; rb?: 1; fc?: 1; pg?: number; ms?: number; ic?: number; mv?: MoveRow[]; mx?: 1; su?: [[number, number, number, number, number, number, number[], -1 | 0 | 1][], [number, number, number] | null, number, number, 0 | 1]; gv?: [BuffStat, number, number, number, number, number, number, number][]; die?: 1; st?: 135 | 4168 | 4169; tr?: [number, number, number, TrapRow[], 0 | 1]; xt?: ExtraRow[]; gl?: [Glyph["when"], number, number, number, number, Row[], ExtraRow[]][]; r: [number, number, Row[], Row[], BuffRow[]][] };
+type Entry = { no?: State[]; fm?: string[]; tc?: 1; ln?: [LanceRule["use"], LanceRule["back"], 0 | 1, 0 | 1, 0 | 1]; ld?: { ri?: [Row, number]; bu?: Row; li?: Row; ar?: Row; ci?: [Row, number, number, number, number]; bo?: number; ec?: 1 }; pe?: [number, number, number, number, 0 | 1, number?]; j?: [Row[], Row[]]; s: "ok" | "p" | "r" | "x" | "u"; al?: 1 | 2; bu?: 1; rb?: 1; fc?: 1; pg?: number; ms?: number; ic?: number; mv?: MoveRow[]; mx?: 1; su?: [[number, number, number, number, number, number, number[], -1 | 0 | 1][], [number, number, number] | null, number, number, 0 | 1]; gv?: [BuffStat, number, number, number, number, number, number, number][]; die?: 1; st?: 135 | 4168 | 4169; tr?: [number, number, number, TrapRow[], 0 | 1]; xt?: ExtraRow[]; gl?: [Glyph["when"], number, number, number, number, Row[], ExtraRow[]][]; r: [number, number, Row[], Row[], BuffRow[]][] };
 const STATUS = { ok: "ok", p: "partial", r: "random", x: "undecoded", u: "none" } as const;
 const DATA = raw as unknown as Record<string, Entry>;
 const hit = (r: Row): Hit => ({ kind: r[0] === "s" ? "steal" : "damage", el: r[1], min: r[2], max: r[3], shape: r[4], p1: r[5], p2: r[6], ...(r[7] ? { steps: r[7] } : {}), ...(r[8] ? { byMp: true as const } : {}) });
@@ -181,6 +183,7 @@ export function damageOf(spellId: number): SpellDamage | null {
     glyphs: (d.gl ?? []).map(([when, turns, shape, p1, p2, h, x]) => ({ when, turns, zone: { shape, p1, p2 }, hits: h.map(hit), extras: x.map(extra) })),
     perHead: d.pe ? { n: d.pe[0], zone: { shape: d.pe[1], p1: d.pe[2], p2: d.pe[3] }, all: !!d.pe[4], ...(d.pe[5] ? { most: d.pe[5] } : {}) } : null,
     onSummons: d.j ? { hits: d.j[0].map(hit), crit: d.j[1].map(hit) } : null,
+    reach: (["foes", "allies", "all"] as const)[d.al ?? 0],
     dies: !!d.die,
     needs: d.st ? ({ 135: "evolved", 4168: "calm", 4169: "changed" } as const)[d.st] : null,
     barred: d.no ?? [],

@@ -1,6 +1,7 @@
 import type { Buff, Hit } from "../spell-damage";
 import { bonusOf, nextTurn, total } from "./bonus";
 import { stack } from "./chain";
+import { isGift } from "./vials";
 import { elementOf, pushHit, spellHit, type Element, type Range3 } from "./damage";
 import { answered, bounced, caught, crosses, gripIn, heldIn, homeHits, lanceIn, lanceNote, recalled } from "./duel-lance";
 import { isState } from "../spell-damage";
@@ -176,7 +177,7 @@ const critOf = (u: Unit, s: SimSpell) => (rankOf(s.id)?.crit || s.crit.length ? 
 /** The same for a spell played line by line: tried out at its least and at its most, critical apart. */
 function previewed(d: Duel, u: Unit, s: SimSpell, aim: Cell): Strike {
   const crit = critOf(u, s);
-  const tries = [[0, false], [0.9999, false], ...(crit ? [[0, true], [0.9999, true]] : [])].map(([n, hard]) => ranIn(d, u.id, s.id, aim, hard as boolean, 0, () => n as number).hurt.filter((h) => unitOf(d, h.id)?.side !== u.side));
+  const tries = [[0, false], [0.9999, false], ...(crit ? [[0, true], [0.9999, true]] : [])].map(([n, hard]) => ranIn(d, u.id, s.id, aim, hard as boolean, 0, () => n as number).hurt.filter((h) => unitOf(d, h.id)));
   const of = (i: number, id: number) => { const h = tries[i]?.find((x) => x.id === id); return h ? h.n - h.push : 0; };
   const hits = [...new Set(tries.flat().map((h) => h.id))].map((id): Struck => {
     const x = unitOf(d, id)!;
@@ -186,7 +187,7 @@ function previewed(d: Duel, u: Unit, s: SimSpell, aim: Cell): Strike {
   return { hits, end: null, crashes: [], crit };
 }
 
-/** What a cast on `aim` would deal to each fighter of the other side, from the least to the most, and where everybody would end up. */
+/** What a cast on `aim` would deal to each fighter it reaches, from the least to the most, and where everybody would end up. */
 export function strikeIn(all: Duel, caster: Unit, spell: SimSpell, aim: Cell): Strike {
   if (spell.script) return previewed(all, caster, heldIn(all, caster, spell), aim);
   const { d, s, u } = readied(all, caster, spell, aim);
@@ -201,12 +202,13 @@ export function strikeIn(all: Duel, caster: Unit, spell: SimSpell, aim: Cell): S
   const base = total(bonusOf(d.active, u.id), "base", s.id) + headsIn(s, u.at, aim, foesOf(d, u.side).map((x) => x.at), friendsOf(d, u.side).map((x) => x.at));
   const mp = u.full.mp > 0 ? Math.min(1, u.mp / u.full.mp) : 0;
   const next = s.lance?.bounce ? bounced(foesOf(d, u.side), aim, s.lance.bounce) : undefined;
-  const hits = foesOf(d, u.side).flatMap((f) => {
+  // Most blows of the game do not choose: an ally in the zone takes them too.
+  const hits = [...foesOf(d, u.side), ...(s.reach === "foes" ? [] : friendsOf(d, u.side).filter((f) => s.reach === "all" || f.id !== u.id))].flatMap((f) => {
     const reached = (hits: Hit[]) => (s.lance?.line ? homeHits(s, hits, u.at, aim, lance, f.at) : f.id === next?.id ? hits : struck(hits, u.at, aim, f.at));
     const lines = reached((!f.hero && s.onSummons?.hits) || s.hits);
     const cells = end?.crashes.find((x) => (x.who === "dummy" ? facing : x.who) === f.id)?.cells ?? 0;
     if (!lines.length && !cells) return [];
-    const now = first ? (f.id === facing ? first.dummy : (first.allies.find((a) => a.n === f.id)?.at ?? f.at)) : f.at;
+    const now = f.id === u.id ? from : first ? (f.id === facing ? first.dummy : (first.allies.find((a) => a.n === f.id)?.at ?? f.at)) : f.at;
     const by = { melee: dist(from, now) <= 1, weapon: !!s.weapon, away: f.id === next?.id ? 0 : s.lance?.line && lance && same(aim, u.at) ? Math.min(dist(aim, f.at), dist(lance, f.at)) : dist(aim, f.at), base, mp };
     const hard = reached((!f.hero && s.onSummons?.crit) || s.crit);
     const kept = 1 - (by.melee ? f.guard.melee : f.guard.ranged) / 100;
@@ -359,7 +361,7 @@ export function castIn(all: Duel, who: number, spell: SimSpell, aim: Cell, roll:
   next = mourned(all, loosened(all, calmed(noted(all, tidied(next)))));
   // What the notes do not tell: erosion, range, resistances, poisons to come.
   const told = new Set(all.active);
-  const lasting = ran ? [] : next.active.filter((a) => a.spell === s.id && a.n >= AFTER && !told.has(a) && !isState(a.stat) && (a.wait > 0 || !["shield", "ap", "mp"].includes(a.stat)));
+  const lasting = ran ? [] : next.active.filter((a) => (a.spell === s.id || isGift(a.spell)) && a.n >= AFTER && !told.has(a) && !isState(a.stat) && (a.wait > 0 || !["shield", "ap", "mp"].includes(a.stat)));
   return {
     duel: next,
     event: {

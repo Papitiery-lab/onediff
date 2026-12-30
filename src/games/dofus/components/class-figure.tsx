@@ -35,8 +35,9 @@ export function ClassFigure({ icons: all, alive, ...props }: FigureProps) {
   const icons = Object.fromEntries(SHOWN.flatMap((s) => (all[s] ? [[s, all[s]]] : []))) as FigureProps["icons"];
   const [failed, setFailed] = useState("");
   const [noReal, setNoReal] = useState(false);
-  // Nothing worn to show: the real character. With items on, our drawing carries them (the real picture cannot).
-  if (!noReal && !Object.keys(icons).length && figureUrl(props.cls, props.sex)) return <RealFigure {...props} onFail={() => setNoReal(true)} />;
+  // The real character, always (Martin, 30/12): worn items do not show on it (the real picture cannot wear them), they stay in their slots around it.
+  // Our own drawing only takes over when the picture is missing or DOFUS_REAL_FIGURES is off.
+  if (!noReal && figureUrl(props.cls, props.sex)) return <RealFigure {...props} onFail={() => setNoReal(true)} />;
   const art = officialArt(props.cls, props.sex);
   const hold = ART_HOLDS[props.cls]?.[props.sex];
   if (!art || !hold || failed === art.src) return <HeroFigure {...props} icons={icons} interactive={alive} />;

@@ -125,7 +125,7 @@ export function Dummy({ x, y, hurt }: { x: number; y: number; hurt: number | nul
 }
 
 /** A summon on the board. */
-export type AllyMark = { n: number; at: Cell; img: string; /** As it stands in the game, when we may show it. */ art?: string | null; label: string; /** It does nothing by itself: drawn smaller, without a number. */ object: boolean; /** From the other side. */ foe?: boolean; /** The share of its life left, when it has one. */ life?: number; /** Its shield, as a share of its life. */ shield?: number; /** The Lance of a Forgelance, planted in the ground. */ lance?: boolean; /** Another player, not a summon: drawn as a character. `n` is then under -1. */ hero?: { cls: string; sex: "m" | "f"; icons: Partial<Record<SlotId, string>> } };
+export type AllyMark = { n: number; at: Cell; img: string; /** As it stands in the game, when we may show it. */ art?: string | null; label: string; /** It does nothing by itself: drawn smaller, without a number. */ object: boolean; /** From the other side. */ foe?: boolean; /** The share of its life left, when it has one. */ life?: number; /** Its shield, as a share of its life. */ shield?: number; /** The colour of what it holds: a full vial. */ glow?: string; /** The Lance of a Forgelance, planted in the ground. */ lance?: boolean; /** Another player, not a summon: drawn as a character. `n` is then under -1. */ hero?: { cls: string; sex: "m" | "f"; icons: Partial<Record<SlotId, string>> } };
 
 /** A summon and its number: as it stands in the game when we may show it, else a standing token with the icon of the spell that brought it. */
 function Token({ ally, x, y, on, clip, hurt, ghost }: { ally: AllyMark; x: number; y: number; on: boolean; clip: string; hurt: number | null; ghost?: boolean }) {
@@ -134,8 +134,9 @@ function Token({ ally, x, y, on, clip, hurt, ghost }: { ally: AllyMark; x: numbe
     <g style={{ transform: `translate(${x}px, ${y}px)` }} className={cn("motion-safe:transition-transform motion-safe:duration-300", ghost && "opacity-50")} role="img" aria-label={ally.object ? ally.label : `${ally.n}. ${ally.label}`}>
       <g key={hurt ?? 0} className={cn(hurt !== null && "poutch-shake")}>
       {ally.lance ? <LanceFigure foe={!!ally.foe} /> : ally.art ? <g>
-        <ellipse cy={1} rx={13} ry={6.5} fill="#000" fillOpacity={0.3} stroke={on ? "#22c55e" : ring} strokeWidth={2} />
-        <image href={ally.art} x={ally.object ? -20 : -25} y={ally.object ? -36 : -45} width={ally.object ? 40 : 50} height={ally.object ? 40 : 50} />
+        {ally.glow && <ellipse cy={1} rx={20} ry={10} fill={ally.glow} fillOpacity={0.55} />}
+        <ellipse cy={1} rx={13} ry={6.5} fill={ally.glow ?? "#000"} fillOpacity={ally.glow ? 0.95 : 0.3} stroke={on ? "#22c55e" : ring} strokeWidth={2} />
+        <image href={ally.art} x={ally.object ? -20 : -25} y={ally.object ? -36 : -45} width={ally.object ? 40 : 50} height={ally.object ? 40 : 50} style={ally.glow ? { filter: `drop-shadow(0 0 1.5px ${ally.glow}) drop-shadow(0 0 4px ${ally.glow})` } : undefined} />
         {!ally.object && (
           <g transform="translate(14 -2)">
             <circle r={5.5} fill={base} stroke="#fff" strokeWidth={1.2} />
@@ -210,7 +211,7 @@ export function PoutchBoard({ field, insets, me, dummy, walls, tint, onCell, onA
   /** Touching this summon, not only the cell under it, chooses it. */
   onAlly: (n: number) => boolean;
   /** The states of the fighters, as icons over their heads. */
-  states?: ReadonlyMap<number, string[]>;
+  states?: ReadonlyMap<number, readonly string[]>;
   /** Those who hide: drawn see-through, where they are for their own side, where they were last seen for the other. */
   ghosts?: ReadonlySet<number>;
   cls: string; sex: "m" | "f"; icons: Partial<Record<SlotId, string>>;
