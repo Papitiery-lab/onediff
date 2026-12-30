@@ -1,22 +1,45 @@
 "use client";
 
-import { useState } from "react";
-import { ART_HOLDS, officialArt } from "../look";
+import { useEffect, useState } from "react";
+import { ART_HOLDS, figureUrl, officialArt, type FigureMove } from "../look";
 import type { SlotId } from "../model";
 import { HeroFigure } from "./hero/hero-figure";
 
-type FigureProps = { cls: string; sex: "m" | "f"; icons: Partial<Record<SlotId, string>>; label: string; className?: string };
+type FigureProps = { cls: string; sex: "m" | "f"; icons: Partial<Record<SlotId, string>>; label: string; className?: string; /** Breathes and answers a click with a blow then a hit (our drawing only). */ alive?: boolean };
 
 /** What shows on the character, the rest stays in its place around it (Martin's choice): hat, cape, shield, and the pet or mount beside it. */
 const SHOWN: SlotId[] = ["hat", "cloak", "shield", "pet", "mount"];
 
+/** How long a blow or a hit lasts before the character goes back to rest (the pictures are animated, they loop by themselves). */
+const MOVE_MS: Record<"attaque" | "coup", number> = { attaque: 1300, coup: 1000 };
+
+/** The real character of a class, rendered from the game: it rests, a click gives a blow, then a hit. Property of Ankama Games, credited where it shows. */
+function RealFigure({ cls, sex, label, className, onFail }: { cls: string; sex: "m" | "f"; label: string; className?: string; onFail: () => void }) {
+  const [move, setMove] = useState<{ n: number; m: FigureMove }>({ n: 0, m: "repos" });
+  useEffect(() => {
+    if (move.m === "repos") return;
+    const t = setTimeout(() => setMove((p) => ({ n: p.n, m: "repos" })), MOVE_MS[move.m as "attaque" | "coup"]);
+    return () => clearTimeout(t);
+  }, [move]);
+  const src = figureUrl(cls, sex, move.m);
+  if (!src) return null;
+  const act = () => setMove((p) => ({ n: p.n + 1, m: p.n % 2 === 0 ? "attaque" : "coup" }));
+  return (
+    // eslint-disable-next-line @next/next/no-img-element -- animated WebP, served as is
+    <img key={move.n + move.m} src={src} alt={label} role="button" tabIndex={0} onClick={act} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); act(); } }} onError={onFail} draggable={false} className={`${className ?? ""} cursor-pointer select-none object-contain`} />
+  );
+}
+
 /** The character of a class: Ankama's picture when we may show one, else (switch off, class without one, picture that fails) our own drawing. */
-export function ClassFigure({ icons: all, ...props }: FigureProps) {
+export function ClassFigure({ icons: all, alive, ...props }: FigureProps) {
   const icons = Object.fromEntries(SHOWN.flatMap((s) => (all[s] ? [[s, all[s]]] : []))) as FigureProps["icons"];
-  const art = officialArt(props.cls, props.sex);
   const [failed, setFailed] = useState("");
+  const [noReal, setNoReal] = useState(false);
+  // Nothing worn to show: the real character. With items on, our drawing carries them (the real picture cannot).
+  if (!noReal && !Object.keys(icons).length && figureUrl(props.cls, props.sex)) return <RealFigure {...props} onFail={() => setNoReal(true)} />;
+  const art = officialArt(props.cls, props.sex);
   const hold = ART_HOLDS[props.cls]?.[props.sex];
-  if (!art || !hold || failed === art.src) return <HeroFigure {...props} icons={icons} />;
+  if (!art || !hold || failed === art.src) return <HeroFigure {...props} icons={icons} interactive={alive} />;
   const [headX, headY, handX, handY] = hold;
   const item = (slot: SlotId, x: number, y: number, size: number) =>
     icons[slot] && <image key={slot + icons[slot]} href={icons[slot]} x={x - size / 2} y={y - size / 2} width={size} height={size} />;

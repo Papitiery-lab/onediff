@@ -52,7 +52,7 @@ import { firstBuild, forgeHref, iconsOf, OFFICIAL, suits, useAllBuilds } from ".
 import { LeaveFight, SpellPicker, useBuildEditor, WornItems } from "./fight-gear";
 import { After, BONUS_ICON as ICON, FamilyTabs, MySpells, SpellList, SpellRules, tidy, useBonusText, WeaponButton, WhoButton } from "./spell-bar";
 import { ClassPicker, SegmentedButtons } from "./ui";
-import { officialArt } from "../look";
+import { figureUrl, officialArt } from "../look";
 import { SpellCard } from "./spell-card";
 import { TipCard, useTip } from "./tip";
 import { useCatalog } from "./use-catalog";
@@ -969,7 +969,7 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
               <GearPicker onPaste={wearList} pasted={buildId === PASTED && pasted ? pasted.read : null} onSave={keepList}>{cat && <GearChoice key={cls} value={buildId} cls={cls} cat={cat} saved={saved} pasted={pasted?.build} onChoose={(id) => { chooseBuild(id); setOpen(null); }} />}</GearPicker>
               {build && (saved.some((b) => b.id === buildId) || (buildId === PASTED && pasted && (!pasted.read || pasted.changed))) && <Link href={buildId === PASTED && !pasted?.changed ? "/dofus/la-forge" : forgeHref(build, cls, saved, lang)} className="inline-flex min-h-11 items-center text-sm font-medium underline underline-offset-2">{t("poutchBackToBuild")}</Link>}
               {buildId === PASTED && pasted?.changed && !pasted.read && <button type="button" onClick={keepList} className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg border border-border px-4 text-sm font-medium hover:bg-muted"><Save className="size-4" aria-hidden />{t("poutchKeep")}</button>}
-              {officialArt(cls, (build as Build | null)?.sex ?? "m") && <p className="text-xs text-muted-foreground">{t("artCredit")}</p>}
+              {(officialArt(cls, (build as Build | null)?.sex ?? "m") || figureUrl(cls, (build as Build | null)?.sex ?? "m")) && <p className="text-xs text-muted-foreground">{t("artCredit")}</p>}
               </>}
               <AnkamaCredit />
             </>
