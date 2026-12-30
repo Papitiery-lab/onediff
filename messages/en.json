@@ -7834,7 +7834,6 @@
       "characteristics": "Characteristics"
     },
     "capHint": "Past {n}%, resistance no longer counts.",
-    "fromNote": "Lock and flee count your Agility, dodge and removal count your Wisdom: 1 point every 10, as in the game.",
     "capNote": "* A % resistance stops counting past {n}% (the usual cap: check it in game after a patch).",
     "setBonuses": "Set bonuses",
     "stat": {

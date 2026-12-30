@@ -29,8 +29,8 @@ describe("two builds side by side", () => {
     expect(exoOn(a, BY).ap?.i).toBe(hat.i);
     expect(exoOn(b, BY).ap).toBeNull();
   });
-  it("keeps the stats that one of the two has, and always those of a fight against players", () => {
+  it("keeps the stats that one of the two has", () => {
     const g = statRows({ ap: 12, crit: 0, vit: 10 }, { ap: 11, crit: 0, lock: 5 });
-    expect(g.flatMap((x) => x.rows.map((r) => r.key))).toEqual(["ap", "vit", "flee", "lock", "apDodge", "mpDodge", "critRes", "pushRes"]);
+    expect(g.flatMap((x) => x.rows.map((r) => r.key))).toEqual(["ap", "vit", "lock"]);
   });
 });

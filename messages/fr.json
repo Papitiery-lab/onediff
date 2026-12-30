@@ -7834,7 +7834,6 @@
       "characteristics": "Caractéristiques"
     },
     "capHint": "Au-delà de {n} %, la résistance ne compte plus.",
-    "fromNote": "Tacle et fuite comptent ton Agilité, esquive et retrait comptent ta Sagesse : 1 point tous les 10, comme dans le jeu.",
     "capNote": "* Une résistance en % ne compte plus au-delà de {n} % (plafond habituel : vérifie-le en jeu après un patch).",
     "setBonuses": "Bonus de panoplie",
     "stat": {

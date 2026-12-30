@@ -127,14 +127,6 @@ describe("lines typed by the player", () => {
     expect([r.hand, r.rune?.belt, r.draco?.belt, r.exo?.belt]).toEqual([{ belt: [[9, 7]] }, undefined, undefined, undefined]);
     expect(r.stats).toEqual(computeBuild({ ...newBuild("z"), slots: r.slots, exo: r.exo, rune: r.rune, draco: r.draco, hand: r.hand }, byId, setsById).stats);
   });
-  it("reaches a goal of dodge with wisdom, and counts it like the build", () => {
-    const base = { level: 200, roll: "max" as const, scrolls: true, locked: {}, mage: ALL, banned: new Set<number>(), items, byId, setsById, population: 30, generations: 20 };
-    const objectives: Objective[] = [{ stat: "mpDodge", mode: "atLeast", value: 90, weight: 1, strict: true }, { stat: "pushRes", mode: "atLeast", value: 60, weight: 1, strict: true }, { stat: "vit", mode: "maximize", value: 0, weight: 1, strict: false }];
-    const [r] = solveAll({ ...base, objectives });
-    expect(r.unmet).toEqual([]);
-    expect(r.stats.mpDodge).toBeGreaterThanOrEqual(90);
-    expect(r.stats.pushRes).toBeGreaterThanOrEqual(60);
-  });
   it("with every place kept, only the magecraft is searched", () => {
     const it = items.find((i) => i.k === "belt" && i.l <= 200 && !i.q)!;
     const objectives: Objective[] = [{ stat: "vit", mode: "maximize", value: 0, weight: 1, strict: false }];

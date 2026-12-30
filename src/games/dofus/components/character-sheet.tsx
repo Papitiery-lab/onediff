@@ -10,7 +10,7 @@ import passives from "../data/passives.json";
 import { inFight } from "../forge";
 import { figureUrl, lookOf, officialArt } from "../look";
 import { PassiveList } from "./passive-list";
-import { PERCENT_KEYS, RES_CAP, SLOT_IDS, PVP_STATS, STAT_GROUPS, canExo, itemIcon, type Build, type Computed, type SlotId } from "../model";
+import { PERCENT_KEYS, RES_CAP, SLOT_IDS, STAT_GROUPS, canExo, itemIcon, type Build, type Computed, type SlotId } from "../model";
 import { survivability } from "../solver";
 import { ClassFigure } from "./class-figure";
 import { HOLDABLE, useItemTip } from "./item-tip";
@@ -132,7 +132,7 @@ export function SheetTotals({ stats, gear }: { stats: Record<string, number>; ge
 /** Attack and defence side by side for each element, then every other stat the build changes. */
 export function SheetStats({ stats }: { stats: Record<string, number> }) {
   const t = useTranslations("Dofus");
-  const rest = REST.filter((k) => stats[k] || PVP_STATS.includes(k));
+  const rest = REST.filter((k) => stats[k]);
   const best = Math.max(...ELEMENTS.map((e) => stats[e.stat] + stats[e.dmg]));
   return (
     <div className="space-y-4">
@@ -180,11 +180,10 @@ export function SheetStats({ stats }: { stats: Record<string, number> }) {
           {rest.map((k) => (
             <div key={k} className="flex items-center justify-between gap-2 py-1">
               <dt className="flex min-w-0 items-center gap-1.5 leading-tight text-muted-foreground"><StatIcon k={k} /><span className="min-w-0">{t(`stat.${k}` as "stat.ap")}</span></dt>
-              <dd className={cn("shrink-0 font-semibold tabular-nums", stats[k] < 0 && "text-danger", !stats[k] && "font-normal text-muted-foreground")}>{stats[k]}{PERCENT_KEYS.has(k) ? " %" : ""}</dd>
+              <dd className={cn("shrink-0 font-semibold tabular-nums", stats[k] < 0 && "text-danger")}>{stats[k]}{PERCENT_KEYS.has(k) ? " %" : ""}</dd>
             </div>
           ))}
         </dl>
-      <p className="text-xs text-muted-foreground">{t("fromNote")}</p>
       <p className="text-xs text-muted-foreground">{t("capNote", { n: RES_CAP })}</p>
     </div>
   );

@@ -1,6 +1,4 @@
 import { describe, expect, it } from "vitest";
-import type { Catalog } from "./catalog-lite";
-import { aidOf, sheetOf } from "./poutch/sheet";
 import { capitalAt, capitalCost, costOf, pointsFor, computeBuild, decodeBuild, encodeBuild, newBuild, parseItemList, slotsFor, withExo, type Item, type ItemSet } from "./model";
 
 const item = (i: number, n: string, k: Item["k"], f: Item["f"], extra: Partial<Item> = {}): Item => ({ i, n, e: n, k, t: 1, l: 200, ic: 1, f, ...extra });
@@ -19,17 +17,6 @@ describe("computeBuild", () => {
     expect(c.stats.ap).toBe(7);
     expect(c.stats.mp).toBe(3);
     expect(c.stats.vit).toBe(100); // scrolls
-  });
-  it("adds what agility gives to lock and flee, and wisdom to dodge and removal", () => {
-    const worn = item(50, "Cape", "cloak", [[26, 5, 5], [75, 30, 30], [70, 40, 40]]);
-    const b = { ...newBuild("a"), scrolls: false, points: { vit: 0, wis: 109, str: 0, int: 0, cha: 0, agi: 95 }, slots: { cloak: 50 } };
-    const { stats } = computeBuild(b, new Map([[50, worn]]), new Map());
-    expect([stats.lock, stats.flee, stats.apDodge, stats.mpDodge, stats.apLoss, stats.mpLoss, stats.pushRes]).toEqual([14, 9, 40, 10, 10, 10, 40]);
-    // The fight adds them by itself: the sheet it starts from keeps the lines of the gear only.
-    const cat = { itemById: new Map([[50, worn]]), setById: new Map(), classBySlug: new Map() } as unknown as Catalog;
-    const { aid } = sheetOf(b, cat);
-    expect([aid.lock, aid.flee, aid.apDodge, aid.mpLoss]).toEqual([5, 0, 30, 0]);
-    expect(aidOf(aid, 95)).toMatchObject({ lock: 14, flee: 9, apDodge: 40, mpLoss: 10 });
   });
   it("adds items at the chosen roll and set bonuses by pieces worn", () => {
     const b = { ...newBuild("a"), scrolls: false, slots: { ring1: 1, ring2: 2 } };

@@ -77,8 +77,6 @@ export const STAT_GROUPS: { id: "main" | "mobility" | "defense" | "offense" | "c
   { id: "offense", keys: ["dmg", "dmgNeutral", "dmgEarth", "dmgFire", "dmgWater", "dmgAir", "power", "crit", "critDmg", "pushDmg", "heal", "meleeDmg", "rangedDmg", "weaponDmg", "spellDmg", "finalDmg"] },
   { id: "characteristics", keys: ["str", "int", "cha", "agi", "wis", "pp"] },
 ];
-/** What a fight against players is decided on: always listed, even at 0. */
-export const PVP_STATS = ["critRes", "pushRes", "apDodge", "mpDodge", "lock", "flee"];
 /** Percent resistances stop counting past this value (usual cap; shown as a hint, the raw total stays visible). */
 export const RES_CAP = 50;
 export const PERCENT_KEYS = new Set(["resNeutral", "resEarth", "resFire", "resWater", "resAir", "crit", "meleeRes", "rangedRes", "meleeDmg", "rangedDmg", "weaponDmg", "spellDmg", "finalDmg"]);
@@ -208,10 +206,6 @@ export function holds(c: Cond, v: Record<number, number>, own: Record<number, nu
   return op === "<" ? have < val : op === ">" ? have > val : have === val;
 }
 
-/** What agility and wisdom add on their own: one point every 10 (raceko.wifeo.com/formules-en-combat-de-dofus.php). */
-export const STAT_FROM: Readonly<Record<string, "agi" | "wis">> = { lock: "agi", flee: "agi", apDodge: "wis", mpDodge: "wis", apLoss: "wis", mpLoss: "wis" };
-export const pointsFrom = (n: number) => Math.floor(n / 10);
-
 /** Adds up a build: base values, invested points, scrolls, items (at the chosen roll) and set bonuses. */
 export function computeBuild(build: Build, byId: Map<number, Item>, setsById: Map<number, ItemSet>, cls?: ClassInfo): Computed {
   const stats: Record<string, number> = Object.fromEntries(STAT_KEYS.map((k) => [k, 0]));
@@ -272,7 +266,6 @@ export function computeBuild(build: Build, byId: Map<number, Item>, setsById: Ma
   if (blocked.length) warnings.add("condition");
   const gear = { ap: stats.ap, mp: stats.mp, range: stats.range };
   if (build.passives) for (const id of seen) for (const [k, n] of passiveStats(id, build.passives[id])) stats[k] += n;
-  for (const [k, from] of Object.entries(STAT_FROM)) stats[k] += pointsFrom(stats[from]);
   const total = capitalAt(build.level);
   if (used > total) warnings.add("capital");
   return { stats, sets: sets.sort((a, b) => b.count - a.count), capital: { used, total }, warnings: [...warnings], gear, blocked };

@@ -5,7 +5,7 @@
  * any other solver.
  */
 import { NO_MAGE, pointWeight, variants, worked, type MageOptions, type Variant } from "./mage";
-import { bonusesOf, canExo, CAP_KEYS, CAPS, COND_CAPS, EXO_KEYS, capitalAt, capitalCost, computeBuild, costOf, fitsSlot, holds, PERCENT_KEYS, pointsFrom, RES_CAP, SET_BONUSES, SLOT_IDS, STAT_BY_ID, STAT_FROM, type Build, type CapKey, type ClassInfo, type Effect, type Exo, type Item, type ItemSet, type SlotId } from "./model";
+import { bonusesOf, canExo, CAP_KEYS, CAPS, COND_CAPS, EXO_KEYS, capitalAt, capitalCost, computeBuild, costOf, fitsSlot, holds, PERCENT_KEYS, RES_CAP, SET_BONUSES, SLOT_IDS, STAT_BY_ID, type Build, type CapKey, type ClassInfo, type Effect, type Exo, type Item, type ItemSet, type SlotId } from "./model";
 import { passiveStats } from "./passives";
 
 export type Objective = {
@@ -130,7 +130,6 @@ function worth(f: Effect[], objectives: Objective[]): number {
     for (const e of f) {
       const k = STAT_OF[e[0]];
       if (o.stat === "surv") h += e[2] * o.weight * (k === "vit" ? 1 : k?.startsWith("res") ? 20 : k?.startsWith("flatRes") ? 2 : 0);
-      else if (k && k === STAT_FROM[o.stat]) h += (e[2] / 10) * (o.mode === "maximize" ? o.weight : o.strict ? 3 : 1);
       else if (k === o.stat) h += e[2] * (o.mode === "maximize" ? o.weight : pointWeight(e[0]) * (o.strict ? 3 : 1));
     }
   }
@@ -152,7 +151,7 @@ function worksOf(it: Item, o: MageOptions, objectives: Objective[], wanted: Read
   const all = variants(it, o, wanted).slice(1).map((v): Work => {
     const d: Record<string, number> = {};
     for (const [f, sign] of [[v.f, 1], [it.f, -1]] as const) for (const e of f) { const k = STAT_OF[e[0]]; if (k) d[k] = (d[k] ?? 0) + sign * rollOf(e, roll); }
-    const gain = objectives.reduce((a, x) => a + (x.mode !== "maximize" ? 0 : x.weight * (x.stat === "surv" ? (d.vit ?? 0) + SURV_KEYS.slice(1).reduce((b, k) => b + (d[k] ?? 0) * (k.startsWith("res") ? 15 : 2), 0) : (d[x.stat] ?? 0) + (d[STAT_FROM[x.stat]] ?? 0) / 10)), 0);
+    const gain = objectives.reduce((a, x) => a + (x.mode !== "maximize" ? 0 : x.weight * (x.stat === "surv" ? (d.vit ?? 0) + SURV_KEYS.slice(1).reduce((b, k) => b + (d[k] ?? 0) * (k.startsWith("res") ? 15 : 2), 0) : (d[x.stat] ?? 0))), 0);
     return { rune: v.rune, draco: v.draco, d: Object.entries(d).filter((x) => x[1] !== 0), gain };
   }).sort((a, b) => b.gain - a.gain);
   const out = new Set<Work>();
@@ -190,8 +189,7 @@ export function* solve(input: SolverInput): Generator<Progress, SolvedBuild[], v
   const gens = Math.max(1, Math.round((input.generations ?? 150) * 0.3));
   const total = gens + WALKS * BREATHS;
   const points = input.plan ? distributePoints(input.level, input.cls, input.plan) : (input.points ?? { vit: 0, wis: 0, str: 0, int: 0, cha: 0, agi: 0 });
-  // A goal on lock or on dodge also looks at the agility or the wisdom that adds to it.
-  const stats = new Set(input.objectives.flatMap((o) => (STAT_FROM[o.stat] ? [o.stat, STAT_FROM[o.stat]] : [o.stat])));
+  const stats = new Set(input.objectives.map((o) => o.stat));
   const needsAll = stats.has("surv");
   const mage = input.mage ?? NO_MAGE;
   const works = mage.transcend || mage.over || (mage.dracoMax > 0 && (mage.dracoAttack || mage.dracoIvory));
@@ -283,7 +281,7 @@ export function* solve(input: SolverInput): Generator<Progress, SolvedBuild[], v
   const flatten = (list: [string, number][]) => list.flatMap(([k, n]) => (at.has(k) && n !== 0 ? [at.get(k)!, n] : []));
   const lines = (f: Effect[], roll: Build["roll"]) => flatten(f.map((e) => [STAT_OF[e[0]] ?? "", rollOf(e, roll)]));
   const add = (d: number[], sign: 1 | -1 = 1) => { for (let i = 0; i < d.length; i += 2) v[d[i]] += sign * d[i + 1]; };
-  const goals = input.objectives.map((o) => ({ i: at.get(o.stat) ?? -1, from: at.get(STAT_FROM[o.stat]) ?? -1, surv: o.stat === "surv", capped: PERCENT_KEYS.has(o.stat) && o.stat.startsWith("res"), max: o.mode === "maximize", value: o.value, weight: o.weight, miss: (o.strict ? 1_000_000 : 20) * Math.max(1, o.weight) }));
+  const goals = input.objectives.map((o) => ({ i: at.get(o.stat) ?? -1, surv: o.stat === "surv", capped: PERCENT_KEYS.has(o.stat) && o.stat.startsWith("res"), max: o.mode === "maximize", value: o.value, weight: o.weight, miss: (o.strict ? 1_000_000 : 20) * Math.max(1, o.weight) }));
   const surv = () => {
     let p = 0;
     let f = 0;
@@ -293,7 +291,7 @@ export function* solve(input: SolverInput): Generator<Progress, SolvedBuild[], v
   const scoreNow = () => {
     let score = 0;
     for (const o of goals) {
-      const n = o.surv ? surv() : o.i < 0 ? 0 : o.capped ? Math.min(RES_CAP, v[o.i]) : o.from >= 0 ? v[o.i] + pointsFrom(v[o.from]) : v[o.i];
+      const n = o.surv ? surv() : o.i < 0 ? 0 : o.capped ? Math.min(RES_CAP, v[o.i]) : v[o.i];
       if (o.max) score += n * o.weight;
       else if (n < o.value) score -= (o.value - n) * o.miss;
     }
@@ -304,7 +302,7 @@ export function* solve(input: SolverInput): Generator<Progress, SolvedBuild[], v
   const easyNow = (scale: number, blocked: number) => {
     let score = 0;
     for (const o of goals) {
-      const n = o.surv ? surv() : o.i < 0 ? 0 : o.capped ? Math.min(RES_CAP, v[o.i]) : o.from >= 0 ? v[o.i] + pointsFrom(v[o.from]) : v[o.i];
+      const n = o.surv ? surv() : o.i < 0 ? 0 : o.capped ? Math.min(RES_CAP, v[o.i]) : v[o.i];
       if (o.max) score += n * o.weight;
       else if (n < o.value) score -= Math.min((o.value - n) * o.miss, (scale * EASE * (o.value - n)) / Math.max(1, Math.abs(o.value)));
     }
