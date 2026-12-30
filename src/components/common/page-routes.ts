@@ -71,6 +71,7 @@ export const PAGE_ROUTES: string[] = [
   "/dofus",
   "/dofus/atelier",
   "/dofus/builds",
+  "/dofus/builds-videos",
   "/dofus/comparer",
   "/dofus/encyclopedie",
   "/dofus/encyclopedie/classes",

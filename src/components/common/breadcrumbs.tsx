@@ -62,6 +62,7 @@ const DOFUS_WORDS: Record<string, [string, string]> = {
   poutch: ["Poutch et Kolizéum", "Poutch and Kolizeum"],
   esport: ["Compétition", "Competition"],
   "quelle-classe": ["Quelle classe jouer ?", "Which class should I play?"],
+  "builds-videos": ["Builds vus en vidéo", "Builds seen in videos"],
   galerie: ["Galerie de builds", "Build gallery"],
   atelier: ["Atelier de craft", "Craft workshop"],
   comparer: ["Comparer deux builds", "Compare two builds"],
