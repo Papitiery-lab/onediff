@@ -8164,6 +8164,8 @@
     "forgeMage": "Find the best magecraft",
     "forgeMageState": "All your items are kept: The Forge looks for their best magecraft. Free them to look for other items.",
     "forgeMageOff": "All your items are kept. Free one, or allow magecraft in the advanced settings.",
+    "newBuildKept": "New build: the last one is waiting in “My searches”.",
+    "newBuildDone": "New build: pick your class.",
     "historyTitle": "My searches",
     "historyHint": "Every search is kept in this browser, with its build and its goals. Touch a line to get it back.",
     "historyNone": "Your searches will show up here, with the build found and your goals.",

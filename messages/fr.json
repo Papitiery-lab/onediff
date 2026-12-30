@@ -8164,6 +8164,8 @@
     "forgeMage": "Trouver la meilleure forgemagie",
     "forgeMageState": "Tous tes objets sont gardés : La Forge cherche leur meilleure forgemagie. Libère-les pour chercher d'autres objets.",
     "forgeMageOff": "Tous tes objets sont gardés. Libère-en un, ou autorise la forgemagie dans les réglages avancés.",
+    "newBuildKept": "Nouveau build : l'ancien t'attend dans « Mes recherches ».",
+    "newBuildDone": "Nouveau build : choisis ta classe.",
     "historyTitle": "Mes recherches",
     "historyHint": "Chaque recherche est gardée dans ce navigateur, avec son build et ses objectifs. Touche une ligne pour la retrouver.",
     "historyNone": "Tes recherches apparaîtront ici, avec le build trouvé et tes objectifs.",
