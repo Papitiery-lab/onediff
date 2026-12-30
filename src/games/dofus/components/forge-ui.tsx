@@ -4,13 +4,14 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } fro
 import dynamic from "next/dynamic";
 import { createPortal } from "react-dom";
 import { useLocale, useTranslations } from "next-intl";
-import { ArrowLeftRight, Ban, Check, ChevronDown, ChevronLeft, Hammer, Lock, Mars, Pencil, RefreshCw, Save, Search, Shirt, Sparkles, SquareUser, Swords, Venus } from "lucide-react";
+import { ArrowLeftRight, Ban, Check, ChevronDown, ChevronLeft, Hammer, Lock, Mars, Pencil, Plus, RefreshCw, Save, Search, Shirt, Sparkles, SquareUser, Swords, Venus } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { PageBand } from "@/components/common/page-band";
 import { CopyButton } from "@/components/common/copy-button";
 import { toast } from "@/components/common/toaster";
 import { Link, useRouter } from "@/i18n/navigation";
-import { className as classLabel, itemName } from "../catalog-lite";
-import { browse, changeClass, EFFORT, elementOf, elementsOf, freshDraft, inFight, nextDraft, place, presetOf, openedAs, PLACES, pointsOf, readDraft, remove, tally, toggleKeep, toMage, typed, wear, weighed, withClass, type Draft } from "../forge";
+import { className as classLabel, itemName, type Catalog } from "../catalog-lite";
+import { blankDraft, browse, changeClass, EFFORT, elementOf, elementsOf, freshDraft, inFight, nextDraft, place, presetOf, openedAs, PLACES, pointsOf, readDraft, remove, started, tally, toggleKeep, toMage, typed, wear, weighed, withClass, type Draft } from "../forge";
 import { ban, bannedOf } from "../forge-picks";
 import { HISTORY_KEY, readSearches, reopened, searchOf, storeSearches, withSearches, type Search as Past } from "../history";
 import { noFilters, type ItemFilters } from "../item-search";
@@ -59,6 +60,22 @@ function Fold({ title, hint, children }: { title: string; hint?: string; childre
     </details>
   );
 }
+
+/** The build of a draft, with its points and the effects of what it wears. */
+function builtOf(draft: Draft, cat: Catalog | null): Build {
+  const cls = cat?.classBySlug.get(draft.build.cls);
+  const items = cat ? Object.values(draft.build.slots).flatMap((id) => cat.itemById.get(id as number) ?? []) : [];
+  return { ...draft.build, points: !cls && !items.length ? { vit: 0, wis: 0, str: 0, int: 0, cha: 0, agi: 0 } : pointsOf(draft, cls), passives: passivesFor(items, draft.options.passives) };
+}
+/** A build about to leave the screen without having been saved as it is: it goes to "Mes recherches". Null when nothing would be lost. */
+function unsaved(draft: Draft, saved: Build[], cat: Catalog): Past | null {
+  if (!Object.keys(draft.build.slots).length) return null;
+  const b = builtOf(draft, cat);
+  const code = (x: Build) => encodeBuild({ ...x, name: "", note: "" });
+  if (saved.some((s) => s.id === b.id && code(s) === code(b))) return null;
+  return searchOf(b, draft.objectives, tally(draft.objectives, computeBuild(b, cat.itemById, cat.setById, cat.classBySlug.get(b.cls)).stats), new Date().toISOString(), true);
+}
+const addSearch = (s: Past) => (l: Past[]) => storeSearches(withSearches(l, [s]), (x) => localStorage.setItem(HISTORY_KEY, x));
 
 /** La Forge: one screen to make a build. The player places what they want, says what the build must reach, and the search fills the rest. */
 export function ForgeUi() {
@@ -111,6 +128,24 @@ export function ForgeUi() {
     const cls = p.get("classe") ?? "";
     const known = cat.classBySlug.has(cls);
     const toSpells = p.get("voir") === "sorts";
+    // "Nouveau build" from another page: the one in progress is put away first.
+    if (p.has("nouveau")) {
+      const held = readDraft(localStorage.getItem(KEY), newId()) ?? freshDraft(newId());
+      const lost = unsaved(held, saved, cat);
+      const list = readSearches(localStorage.getItem(HISTORY_KEY));
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setPast(lost ? addSearch(lost)(list) : list);
+      if (lost) toast(t("newBuildKept"));
+      setDraft(blankDraft(held, newId()));
+      setResults([]);
+      setExcluded([]);
+      setPart("gear");
+      setView("who");
+      loaded.current = true;
+      setReady(true);
+      window.history.replaceState(null, "", window.location.pathname);
+      return;
+    }
     if (loaded.current && !opened && !item && !known) {
       // eslint-disable-next-line react-hooks/set-state-in-effect
       if (toSpells) { setPart("spells"); setView("result"); if (!waiting) window.history.replaceState(null, "", window.location.pathname); }
@@ -131,16 +166,13 @@ export function ForgeUi() {
     setReady(true);
     if (opened) setResults([]);
     if (!waiting && p.size) window.history.replaceState(null, "", window.location.pathname);
-  }, [cat, savedReady, saved]);
+  }, [cat, savedReady, saved, t]);
   useEffect(() => {
     if (ready) localStorage.setItem(KEY, JSON.stringify(draft));
   }, [draft, ready]);
 
   const cls = cat?.classBySlug.get(draft.build.cls);
-  const build = useMemo((): Build => {
-    const items = cat ? Object.values(draft.build.slots).flatMap((id) => cat.itemById.get(id as number) ?? []) : [];
-    return { ...draft.build, points: !cls && !items.length ? { vit: 0, wis: 0, str: 0, int: 0, cha: 0, agi: 0 } : pointsOf(draft, cls), passives: passivesFor(items, draft.options.passives) };
-  }, [cat, cls, draft]);
+  const build = useMemo(() => builtOf(draft, cat), [cat, draft]);
   const result = useMemo(() => (cat ? computeBuild(build, cat.itemById, cat.setById, cls) : null), [cat, build, cls]);
   const kept = useMemo(() => new Set(draft.kept), [draft.kept]);
   const locked = useMemo(() => Object.fromEntries(draft.kept.map((s) => [s, draft.build.slots[s]])) as Build["slots"], [draft.kept, draft.build.slots]);
@@ -148,7 +180,8 @@ export function ForgeUi() {
   const closePiece = useCallback(() => setPiece(null), []);
   const closePicker = useCallback(() => setPicking(null), []);
 
-  if (!cat || !result || !ready) return <p className="animate-pulse text-muted-foreground">{t("loading")}</p>;
+  const band = (actions?: ReactNode) => <PageBand tone="dofus" title={t("solverTitle")} className="py-3 sm:py-4" actions={actions} />;
+  if (!cat || !result || !ready) return <>{band()}<p className="animate-pulse text-muted-foreground">{t("loading")}</p></>;
 
   const patch = (p: Partial<Draft>) => setDraft((d) => ({ ...d, ...p }));
   const patchBuild = (p: Partial<Build>) => setDraft((d) => ({ ...d, build: { ...d.build, ...p } }));
@@ -279,9 +312,19 @@ export function ForgeUi() {
     setDraft((d) => changeClass(d, v, newId()));
   };
   const fresh = () => {
-    setDraft((d) => { const n = nextDraft(d, newId()); return { ...n, plan: d.plan ?? n.plan, extra: d.extra, objectives: d.objectives, build: { ...n.build, cls: d.build.cls, level: d.build.level, sex: d.build.sex } }; });
+    const before = { draft, results, view, part };
+    const lost = unsaved(draft, saved, cat);
+    stop();
+    if (lost) setPast(addSearch(lost));
+    setDraft((d) => blankDraft(d, newId()));
     setResults([]);
-    go("who");
+    setExcluded([]);
+    setPart("gear");
+    setClassOpen(false);
+    setView("who");
+    requestAnimationFrame(() => window.scrollTo({ top: 0 }));
+    // One touch brings back what was on the screen, saved or not.
+    toast(t(lost ? "newBuildKept" : "newBuildDone"), { label: t("undo"), run: () => { stop(); setDraft(before.draft); setResults(before.results); setPart(before.part); setView(before.view); } }, "forge-new");
   };
   const importList = () => {
     const r = parseItemList(listText, cat.items);
@@ -350,11 +393,12 @@ export function ForgeUi() {
     </button>
   );
 
-  const foot = (
-        <div className="flex items-center justify-between gap-3 text-sm text-muted-foreground">
-          <Link href="/dofus/builds" className="underline underline-offset-2">{t("myBuilds")}</Link>
-          <button type="button" onClick={fresh} className="min-h-10 underline underline-offset-2">{t("newBuild")}</button>
-        </div>
+  /** In the page's title, always in sight on arrival. Nothing to start again on an empty screen. */
+  const top = started(draft) && (
+    <>
+      {!setup && worn > 0 && <button type="button" onClick={save} className="hidden h-11 items-center gap-1.5 rounded-lg border border-border bg-card px-3.5 text-sm font-semibold hover:border-info/60 lg:max-xl:flex"><Save className="size-4 shrink-0" aria-hidden />{t("save")}</button>}
+      <button type="button" onClick={fresh} className="flex h-11 items-center gap-1.5 rounded-lg border border-brand bg-card px-3.5 text-[15px] font-bold whitespace-nowrap hover:bg-brand/15 sm:px-4"><Plus className="size-5 shrink-0 text-brand" aria-hidden />{t("newBuild")}</button>
+    </>
   );
   /** What the build is worth: beside the gear on a computer, and a part of its own. */
   const sheet = (
@@ -395,6 +439,7 @@ export function ForgeUi() {
 
   return (
     <ItemTips cat={cat} build={build}>
+    {band(top)}
     <div ref={root} className="grid scroll-mt-20 items-start gap-3 [--band-accent:var(--info)] lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-5 xl:grid-cols-[340px_minmax(0,1fr)_330px] min-[1400px]:-mx-10 min-[1400px]:grid-cols-[370px_minmax(0,1fr)_370px]">
       <div className="space-y-3 lg:hidden">
         <div className="grid grid-cols-3 gap-1.5" aria-hidden>{[1, 2, 3].map((n) => <span key={n} data-motion="1" className={cn("h-1.5 rounded-full", n <= stepOn ? "bg-info" : "bg-muted")} />)}</div>
@@ -546,10 +591,9 @@ export function ForgeUi() {
         {worn > 0 ? <GearList build={build} cat={cat} kept={kept} crafted={crafted} excluded={excluded} onOpen={onTile} /> : <p className="rounded-xl border border-dashed border-border p-4 text-sm text-muted-foreground xl:hidden">{t("forgeEmpty")}</p>}
         {uses.some(([, n]) => n > 0) && <p className="text-sm text-muted-foreground">{t("usesTitle")} {uses.filter(([, n]) => n > 0).map(([k, n]) => t(k, { n })).join(", ")}.</p>}
         {keepLine}
-            <div className="lg:hidden">{foot}</div>
           </>
         )}
-        {part === "stats" && <div className="space-y-3">{sheet}{foot}</div>}
+        {part === "stats" && <div className="space-y-3">{sheet}</div>}
         {part === "spells" && (cls ? (
           <>
             <SpellPicker build={build} name={build.name.trim() || autoName} cat={cat} onChange={patchBuild} />
@@ -564,7 +608,7 @@ export function ForgeUi() {
         ) : <p className="rounded-xl border border-dashed border-border p-4 text-sm text-muted-foreground">{t("forgeNeedClass")}</p>)}
       </div>
 
-      {part === "gear" && !setup && <div className="hidden min-w-0 space-y-3 lg:col-start-2 lg:row-start-2 lg:block xl:col-start-3 xl:row-start-1">{sheet}{foot}</div>}
+      {part === "gear" && !setup && <div className="hidden min-w-0 space-y-3 lg:col-start-2 lg:row-start-2 lg:block xl:col-start-3 xl:row-start-1">{sheet}</div>}
 
       {picking && createPortal(
         <div className="lg:fixed lg:inset-0 lg:z-[100] lg:grid lg:place-items-center lg:bg-black/60 lg:p-6" onClick={(e) => e.target === e.currentTarget && closePicker()}>

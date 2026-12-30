@@ -3,7 +3,7 @@ import itemsJson from "./data/items.json";
 import classesJson from "./data/classes.json";
 import passivesJson from "./data/passives.json";
 import setsJson from "./data/sets.json";
-import { browse, changeClass, strongPoints, DEFAULT_OPTIONS, freshDraft, goal, inFight, mostOf, place, planOf, preset, PRESETS, raise, readDraft, remove, tally, toggleKeep, weighed, wear, withClass, elementsOf, nextDraft, presetOf, toggleElement, type Draft } from "./forge";
+import { blankDraft, started, browse, changeClass, strongPoints, DEFAULT_OPTIONS, freshDraft, goal, inFight, mostOf, place, planOf, preset, PRESETS, raise, readDraft, remove, tally, toggleKeep, weighed, wear, withClass, elementsOf, nextDraft, presetOf, toggleElement, type Draft } from "./forge";
 import { computeBuild, newBuild, STAT_KEYS, type ClassInfo, type Item, type ItemSet } from "./model";
 import { PASSIVE_RULES, passivesFor } from "./passives";
 import { distributePoints, solveAll, threeOf, type SolvedBuild } from "./solver";
@@ -149,6 +149,12 @@ describe("the steps", () => {
   it("starts another build with the same exclusions and missing Dofus", () => {
     const d = { ...freshDraft("a"), banned: [1], avoid: ["trophy" as const], missing: [694], objectives: preset("tank", "int") };
     expect(nextDraft(d, "b")).toMatchObject({ banned: [1], avoid: ["trophy"], missing: [694], objectives: [], build: { id: "b" } });
+  });
+  it("starts a new build from nothing, away from the saved one, with the same level and settings", () => {
+    const d = { ...withClass(place(freshDraft("a"), of("hat"))!, "iop"), banned: [1] };
+    const n = blankDraft({ ...d, build: { ...d.build, level: 150, sex: "f" } }, "b");
+    expect(n).toMatchObject({ banned: [1], objectives: [], kept: [], build: { id: "b", cls: "", level: 150, sex: "f", slots: {} } });
+    expect([started(d), started(n)]).toEqual([true, false]);
   });
   it("reads a draft written before elements and exclusions existed", () => {
     const old = JSON.parse(JSON.stringify(place(freshDraft("a"), of("hat"))));
