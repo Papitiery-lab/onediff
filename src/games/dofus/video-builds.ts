@@ -2,9 +2,8 @@
  * Full gears creators play in Kolizeum, read from what they say in their videos (data/video-builds.json, written by hand from the transcripts).
  * An item the video does not name is never filled in silently: `guess` lists the places worked out from the rest, `loose` those whose exact version stays unknown.
  */
-import { itemName, type Catalog } from "./catalog-lite";
-import { dracosFor } from "./mage";
-import { CAP_KEYS, capitalAt, capitalCost, computeBuild, costOf, emptyPoints, newBuild, pointsFor, type Build, type CapKey, type Exo, type SlotId } from "./model";
+import type { GalleryBuild } from "./gallery";
+import { newBuild, type Build, type Exo, type Points, type SlotId } from "./model";
 import raw from "./data/video-builds.json";
 
 export type Two = [fr: string, en: string];
@@ -27,8 +26,9 @@ export type VideoBuild = {
   /** The figures the creator announces, never recomputed. */
   said: Record<string, number>;
   exo?: Partial<Record<SlotId, Exo>>;
-  /** Where each dracorune goes (">cha"): the element it leaves is the one of the item. */
-  draco?: Partial<Record<SlotId, string>>;
+  draco?: Build["draco"];
+  /** Not given by the videos: all in the main element, less the few an item asks elsewhere (300 Strength, 3 950 Vitality) so that everything can be worn. */
+  points: Points;
   guess?: SlotId[];
   loose?: Partial<Record<SlotId, Two>>;
   swap?: [SlotId, number][];
@@ -43,44 +43,16 @@ export const SHOWN: SlotId[] = ["hat", "cloak", "amulet", "ring1", "ring2", "bel
 /** Still the version of the game it was played in. */
 export const upToDate = (v: VideoBuild, version: string) => !!v.cur && version.startsWith(`${PLAYED_IN}.`);
 
-/** `n` points in one characteristic first, everything left in the main element. */
-function spread(cat: Catalog, v: VideoBuild, first: CapKey, n: number): Build["points"] {
-  const cls = cat.classBySlug.get(v.cls);
-  const total = capitalAt(v.level);
-  const points = { ...emptyPoints(), [first]: n };
-  points[v.el] += pointsFor(costOf(cls, v.el), total - capitalCost(costOf(cls, first), n));
-  return points;
-}
+/** The gears as the fights and La Forge wear them. */
+export const VIDEO_GEARS: GalleryBuild[] = VIDEO_BUILDS.map((v) => ({
+  id: `v-${v.id}`, name: `${v.t[0]} (${v.by})`, en: `${v.t[1]} (${v.by})`, cls: v.cls, level: v.level, roll: "max", scrolls: true,
+  slots: v.slots, points: v.points, exo: v.exo, draco: v.draco, mode: { el: [v.el] },
+  author: v.by, official: false, at: v.at, source: { creator: v.by, url: `https://www.youtube.com/watch?v=${v.yt}` },
+}));
+export const gearOfVideo = (v: VideoBuild) => VIDEO_GEARS.find((g) => g.id === `v-${v.id}`)!;
 
-/**
- * The build as La Forge and the Poutch open it. The videos do not give the characteristic points: they go in the main element,
- * less the few an item asks elsewhere (300 Strength, 3 950 Vitality) so that everything can be worn.
- */
-export function toBuild(v: VideoBuild, cat: Catalog, id: string, lang: "fr" | "en", now?: string): Build {
-  const cls = cat.classBySlug.get(v.cls);
-  const draco: NonNullable<Build["draco"]> = {};
-  for (const [slot, to] of Object.entries(v.draco ?? {}) as [SlotId, string][]) {
-    const item = cat.itemById.get(v.slots[slot] as number);
-    const d = item && dracosFor(item, item.f).find((x) => !x.startsWith("ivory:") && x.endsWith(to));
-    if (d) draco[slot] = d;
-  }
-  const build: Build = {
-    ...newBuild(id, now),
-    name: `${cls ? itemName(cls, lang) : ""} ${v.t[lang === "en" ? 1 : 0]} (${v.by})`.trim().slice(0, 60),
-    cls: v.cls,
-    level: v.level,
-    slots: { ...v.slots },
-    points: spread(cat, v, v.el, 0),
-    ...(v.exo && { exo: { ...v.exo } }),
-    ...(Object.keys(draco).length > 0 && { draco }),
-  };
-  const worn = (points: Build["points"]) => computeBuild({ ...build, points }, cat.itemById, cat.setById, cls).warnings.length === 0;
-  if (worn(build.points)) return build;
-  for (let n = 50; n <= 300; n += 50)
-    for (const k of CAP_KEYS) {
-      if (k === v.el) continue;
-      const points = spread(cat, v, k, k === "vit" ? n * 3 : n);
-      if (worn(points)) return { ...build, points };
-    }
-  return build;
+/** The build opened in La Forge or tried on the Poutch: a copy the player changes as they like. */
+export function toBuild(v: VideoBuild, className: string, id: string, lang: "fr" | "en", now?: string): Build {
+  const { name, en, cls, level, slots, points, exo, draco } = gearOfVideo(v);
+  return { ...newBuild(id, now), name: `${className} ${lang === "en" ? en : name}`.trim().slice(0, 60), cls, level, slots: { ...slots }, points, ...(exo && { exo }), ...(draco && { draco }) };
 }

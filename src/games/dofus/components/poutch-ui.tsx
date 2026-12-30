@@ -51,7 +51,7 @@ import { trapArtOf } from "./creature-art";
 import { FILL, PoutchBoard, type Fx, type Tint } from "./poutch-board";
 import type { AnyBuild, Fighter, Setup } from "../poutch/setup";
 import { FightLobby, newSetup } from "./fight-lobby";
-import { firstBuild, forgeHref, iconsOf, OFFICIAL, suits, useAllBuilds } from "./fight-builds";
+import { firstBuild, forgeHref, iconsOf, GIVEN, suits, useAllBuilds } from "./fight-builds";
 import { LeaveFight, SpellPicker, useBuildEditor, WornItems } from "./fight-gear";
 import { After, BONUS_ICON as ICON, FamilyTabs, MySpells, VariantButton, SpellList, SpellRules, tidy, useBonusText, WeaponButton, WhoButton } from "./spell-bar";
 import { ClassPicker, SegmentedButtons } from "./ui";
@@ -184,7 +184,7 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
       return setBuildId(start.buildId);
     }
     if (tried) setPasted({ build: { ...tried, id: PASTED }, read: null });
-    const first = (tried && { ...tried, id: PASTED }) || (asked && builds.get(asked)) || saved[0] || OFFICIAL[0];
+    const first = (tried && { ...tried, id: PASTED }) || (asked && builds.get(asked)) || saved[0] || GIVEN[0];
     setBuildId(first.id);
     if (first.cls) setCls(first.cls);
     // Sent here from a build: ready to hit, with its weapon if it reaches the dummy, else with the first spell that does.

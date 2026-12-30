@@ -8,7 +8,7 @@ import { className as classLabel, type Catalog } from "../catalog-lite";
 import { exampleOf, KINDS, LEVELS, type Kind } from "../examples";
 import { buildName } from "../gallery";
 import type { AnyBuild } from "../poutch/setup";
-import { examplesFor, OFFICIAL } from "./fight-builds";
+import { examplesFor, OFFICIAL, videoGears } from "./fight-builds";
 import { StatIcon } from "./stat-icon";
 
 const ELEMENTS = [["str", "earth"], ["int", "fire"], ["cha", "water"], ["agi", "air"]] as const;
@@ -17,7 +17,7 @@ const FEW = 3;
 const CHIP = "min-h-11 rounded-lg border px-2 text-sm";
 const tone = (on: boolean) => (on ? "border-info bg-info/15 font-semibold" : "border-border bg-background hover:border-info/50");
 
-/** A gear to wear: the builds of the player first, then three examples of 1DIFF for the class, and the others by kind, element and level. */
+/** A gear to wear: the builds of the player first, then those seen in videos for the class, then examples of 1DIFF up to three in all, and the others by kind, element and level. */
 export function GearChoice({ value, cls, cat, saved, pasted, onChoose }: {
   value: string; cls: string; cat: Catalog; /** Those of the player, on this device or account. */ saved: readonly AnyBuild[];
   /** A gear that is not saved, being worn or not. */ pasted?: AnyBuild | null; onChoose: (id: string) => void;
@@ -25,6 +25,7 @@ export function GearChoice({ value, cls, cat, saved, pasted, onChoose }: {
   const t = useTranslations("Dofus");
   const lang = useLocale() as "fr" | "en";
   const examples = examplesFor(cls, cat);
+  const seen = videoGears(cls);
   const [all, setAll] = useState(false);
   const [more, setMore] = useState(false);
   const [kind, setKind] = useState<Kind>("damage");
@@ -48,6 +49,12 @@ export function GearChoice({ value, cls, cat, saved, pasted, onChoose }: {
           <p className="text-sm font-semibold">{t("myBuilds")}</p>
           <ul className="space-y-1.5">{(all ? mine : mine.slice(0, FEW)).map((b) => row(b.id, b.name, b.cls))}</ul>
           {mine.length > FEW && <button type="button" onClick={() => setAll(!all)} aria-expanded={all} className="min-h-11 text-sm font-medium text-info">{all ? t("gearLess") : t("gearMine", { n: mine.length - FEW })}</button>}
+        </div>
+      )}
+      {seen.length > 0 && (
+        <div className="space-y-1.5">
+          <p className="text-sm font-semibold">{t("gearVideos")}</p>
+          <ul className="space-y-1.5">{seen.map((b) => row(b.id, buildName(b, lang)))}</ul>
         </div>
       )}
       <div className="space-y-1.5">
