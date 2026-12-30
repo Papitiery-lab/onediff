@@ -12,7 +12,7 @@ export async function generateMetadata() {
 }
 
 export default async function GalleryPage() {
-  if (!DOFUS_GALLERY) redirect({ href: "/dofus/la-forge", locale: await getLocale() });
+  if (!DOFUS_GALLERY) redirect({ href: "/dofus/builds-videos", locale: await getLocale() });
   const t = await getTranslations("Dofus");
   return (
     <div className="space-y-6">
