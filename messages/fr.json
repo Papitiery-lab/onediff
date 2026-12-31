@@ -5762,6 +5762,7 @@
     "everySpec": "Toutes",
     "nothingYet": "Pas encore de conseil pour cette spécialisation.",
     "showMore": "Voir {n} conseils de plus",
+    "moreByClass": "Choisis une classe plus haut pour voir les {n} autres conseils.",
     "frOnlyHint": "Certains conseils ne sont écrits qu'en français pour l'instant.",
     "kindBuild": "Builds et talents",
     "kindPlan": "Plans de jeu",

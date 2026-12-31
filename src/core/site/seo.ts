@@ -105,13 +105,18 @@ export async function seoPage(key: SeoKey, path: string): Promise<Metadata> {
   return seoMetadata({ path, locale, title: t(`${key}.title`), description: t(`${key}.description`), absoluteTitle: false });
 }
 
+const FOREVER_BLURB = {
+  fr: "classements de raid, guides de boss, hôtel des ventes et conseils de WoW Forever",
+  en: "raid rankings, boss guides, auction house and tips for WoW Forever",
+};
+
 const GAME_BLURB: Record<string, { fr: string; en: string }> = {
   aoe4: { fr: "stats, analyses et outils pour progresser sur Age of Empires IV", en: "stats, analysis and tools to improve at Age of Empires IV" },
   dow4: { fr: "unités, tier lists et guides de Dawn of War IV", en: "Dawn of War IV units, tier lists and guides" },
   sc2: { fr: "ladder, joueurs, unités et e-sport de StarCraft II", en: "StarCraft II ladder, players, units and esports" },
   hots: { fr: "héros, talents, cartes et e-sport de Heroes of the Storm", en: "Heroes of the Storm heroes, talents, maps and esports" },
   "pokemon-champions": { fr: "méta, équipes et outils de Pokémon Champions", en: "Pokémon Champions meta, teams and tools" },
-  wow: { fr: "Mythique+, JcJ, guides et e-sport de World of Warcraft", en: "World of Warcraft Mythic+, PvP, guides and esports" },
+  wow: { fr: "Mythique+, PvP, guides et e-sport de World of Warcraft", en: "World of Warcraft Mythic+, PvP, guides and esports" },
   lol: { fr: "champions, objets, tier lists et e-sport de League of Legends", en: "League of Legends champions, items, tier lists and esports" },
   tft: { fr: "champions, traits et objets de Teamfight Tactics", en: "Teamfight Tactics champions, traits and items" },
 };
@@ -123,7 +128,7 @@ const GAME_BLURB: Record<string, { fr: string; en: string }> = {
 export async function autoSeo(path: string, title: string): Promise<Metadata> {
   const locale = await getLocale();
   const lang = locale === "en" ? "en" : "fr";
-  const blurb = GAME_BLURB[path.split("/")[1]]?.[lang];
+  const blurb = (path.startsWith("/wow/forever") ? FOREVER_BLURB : GAME_BLURB[path.split("/")[1]])?.[lang];
   const tail = lang === "en" ? "Free, no ads, on 1DIFF." : "Gratuit, sans pub, sur 1DIFF.";
   const base = blurb ? `${title.slice(0, 60)} : ${blurb}. ${tail}` : `${title.slice(0, 80)}. ${tail}`;
   return seoMetadata({ path, locale, title, description: base.length > 155 ? `${base.slice(0, 152).trimEnd()}…` : base });
