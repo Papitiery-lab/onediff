@@ -6,6 +6,7 @@ import { dist, flood, inside, inZone, key, sees, type Cell, type Field } from ".
 import { STATE_KINDS, type BuffStat, type State } from "../spell-damage";
 import { EL, LAUNCHES } from "./script";
 import { outside, planOf } from "./plans";
+import { ALCHEMY, brewsOf } from "./brews";
 import { chainsOf } from "./chains";
 import { crashFrom, hopedPush, reachOf, thrustOf } from "./pushes";
 import { elementsIn } from "./variants";
@@ -30,6 +31,8 @@ const WIDTH = 14;
 const STARTS = 14;
 /** How many of the best turns so far look for a better place between two casts. */
 const STEPPING = 4;
+/** Share of the time an Eniripsa gives to its vials. */
+const BREWING = 0.3;
 
 /** What a cast deals on average, a push counted for its chance to be stopped. */
 const strengthOf = (s: SimSpell, atk: Attacker) => (s.hits.length ? (spellHit(s.hits, s.status === "random", atk, NONE)?.avg ?? 0) : 0) + (thrustOf(s) ? hopedPush(s, atk, NONE) : 0);
@@ -417,6 +420,12 @@ function aimsOf(d: Duel, u: Unit, s: SimSpell, j: Judge): Cell[] {
   // A trap on the way of the enemy, or where a push would throw it.
   if (s.trap) return near(4, (c) => refusalIn(d, u.id, s, c) === null, (c) => Math.abs(j.road(across, c) - 1.5) + j.road(u.at, c) * 0.2);
   const out: Cell[] = [...foes, ...friendsOf(d, u.side).filter((f) => f.mate && isVial(f.mate.creature.id))].map((f) => f.at);
+  // One blow for an enemy and for a full vial of the team: what it holds costs nothing more.
+  const vials = s.hits.some((h) => h.p1 > 0) ? friendsOf(d, u.side).filter((f) => f.mate && isVial(f.mate.creature.id) && vialIn(d, f) !== "empty") : [];
+  if (vials.length) {
+    const hits = (c: Cell, l: Unit[]) => l.some((f) => s.hits.some((h) => inZone(h.shape, h.p1, h.p2, u.at, c, f.at)));
+    out.push(...near(2, (c) => hits(c, vials) && hits(c, foes) && refusalIn(d, u.id, s, c) === null, (c) => dist(c, across)));
+  }
   if (sight) {
     const taken = new Set(unitsOf(d).map((x) => key(x.at)));
     const free = (c: Cell) => (s.takenCell !== true || taken.has(key(c))) && refusalIn(d, u.id, s, c) === null;
@@ -549,6 +558,32 @@ function search(start: Duel, id: number, j: Judge, stop: number, skill = 1): Nod
     chained.push(...found);
     beam.unshift(...found.sort((a, b) => b.score - a.score).slice(0, 8));
   }
+  /** Taken further from the second depth on, first: in the first one they would take the time of the heals. */
+  const brewed: Node[] = [];
+  // An Eniripsa with its vials: laid beside an enemy, filled and burst by the blows that hit it.
+  if (first.hero && first.spells.some((s) => s.id === ALCHEMY)) {
+    // From where it stands, then from the best places to start, for a share of the time only.
+    const until = begun + (stop - begun) * BREWING;
+    const found = [top, ...beam.filter((n) => n !== top && n.acts.length === 1).slice(0, 3)].flatMap((from) => performance.now() > until ? [] : brewsOf(from.d, unitOf(from.d, id)!, from === top ? 5 : 3).flatMap((b) => {
+      const s = first.spells.find((x) => x.id === b.spell)!;
+      const steps: Node[] = [];
+      let n = from;
+      const go = (x: SimSpell, aim: Cell) => {
+        const u = unitOf(n.d, id);
+        if (!u || n.d.over !== null || n.spent + costIn(n.d, u, x) > allowed || refusalIn(n.d, id, x, aim) !== null) return false;
+        const { duel, event } = castIn(n.d, id, x, aim, null);
+        steps.push((n = { d: duel, acts: [...n.acts, { who: id, spell: x.id, aim }], score: j.value(duel), spent: n.spent + event.ap }));
+        return true;
+      };
+      const alchemy = first.spells.find((x) => x.id === ALCHEMY)!;
+      if (!b.lay.every((c) => go(alchemy, c)) || !go(s, b.aim)) return [];
+      // The blow that bursts them: the same again, or another one of its element.
+      if (!go(s, b.aim)) pool.filter((x) => x !== s && x.hits.some((h) => h.p1 > 0 && h.el === s.hits[0].el)).some((x) => go(x, b.aim));
+      return steps.slice(b.lay.length);
+    }));
+    chained.push(...found);
+    brewed.push(...found.sort((a, b) => b.score - a.score).slice(0, 6));
+  }
   /** Between two casts, a walk to a place that promises clearly more: behind the one just pushed away, out from a wall. */
   const steps = (n: Node): Node[] => {
     const u = unitOf(n.d, id);
@@ -575,7 +610,7 @@ function search(start: Duel, id: number, j: Judge, stop: number, skill = 1): Nod
     }
     // Cut before a single cast was tried: the same places again, with the share of the next depth.
     if (!next.length && late()) continue;
-    beam = next.sort((a, b) => b.hope - a.hope).slice(0, WIDTH);
+    beam = [...(depth ? [] : brewed), ...next.sort((a, b) => b.hope - a.hope)].slice(0, WIDTH);
     done.push(...next.sort((a, b) => b.score - a.score).slice(0, 6));
   }
   done.sort((a, b) => b.score - a.score);
