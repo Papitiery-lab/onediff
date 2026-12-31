@@ -33,17 +33,7 @@ const played = (d: Duel): { names: string[]; end: Duel; aims: Map<string, Cell> 
 };
 const duel = (me: Hero, to: Cell) => newDuel({ heroes: [me, wall], cells: [A, to], walls: new Set(), first: 0 });
 
-describe("the Iop of the computer sets up its big turn", () => {
-  it("borrows AP from the next turn with Précipitation when that brings somebody down", () => {
-    const blows = ["Pression", "Concentration", "Accumulation"];
-    const team = (hp: number, ap: number, names: string[]) => { const d = { ...newDuel({ heroes: [only(8, names, { ap }), wall, wall, wall], cells: [A, by(2), by(-3), by(9)], walls: new Set<string>(), first: 0 }), turn: 3 }; return { ...d, players: d.players.map((p, i) => (i === 1 ? { ...p, hp } : p)) }; };
-    const dealt = (ap: number) => 9000 - unitOf(played(team(9000, ap, blows)).end, heroId(1))!.hp;
-    const [plain, more] = [dealt(12), dealt(15)];
-    expect(more).toBeGreaterThan(plain);
-    const { names, end } = played(team(Math.round((plain + more) / 2), 12, [...blows, "Précipitation"]));
-    expect(names).toContain("Précipitation");
-    expect(unitOf(end, heroId(1))).toBeUndefined();
-  });
+describe("the Iop of the computer gets ready while nobody is in reach", () => {
   it("casts Colère de Iop on nobody when the enemy is too far, to have it ready", () => {
     const { names, aims } = played(duel(only(8, ["Colère de Iop"]), by(14)));
     expect(names).toEqual(["Colère de Iop"]);

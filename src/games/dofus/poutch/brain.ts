@@ -675,20 +675,6 @@ function search(start: Duel, id: number, j: Judge, stop: number, skill = 1): Nod
   return top;
 }
 
-/** Its bonuses are not in that count: they add about a third. */
-const WISHED = 1.3;
-/** The fight once its AP are borrowed from the next turn, when that may be enough to bring somebody down. */
-function loanOf(d: Duel, u: Unit): { d: Duel; acts: Act[] } | null {
-  const s = u.spells.find((x) => usable(x) && !x.weapon && x.buffs.some((b) => b.stat === "ap" && b.on !== "target" && !b.delay && b.min > costIn(d, u, x)) && costIn(d, u, x) <= u.ap && refusalIn(d, u.id, x, u.at) === null);
-  if (!s) return null;
-  const { duel } = castIn(d, u.id, s, u.at, null);
-  const now = unitOf(duel, u.id);
-  if (!now || duel.over !== null) return null;
-  const blows = weaponsOf(now.spells.filter((x) => !x.weapon || !now.is.disarmed), now.atk, (x) => maxRange(duel, now, x));
-  const falls = foesOf(duel, u.side).some((f) => f.hero && f.hp + f.shield <= WISHED * burst(blows, Math.round(now.ap), Math.round(now.mp), dist(now.at, f.at)));
-  return falls ? { d: duel, acts: [{ who: u.id, spell: s.id, aim: u.at }] } : null;
-}
-
 /** The turn of the player whose turn it is, then of its summons one after the other. `ms`: time it may take. `skill`: 1 plays the best turn found, 0.5 uses half of its AP. */
 export function think(all: Duel, { ms, skill = 1, planned = true }: { ms: number; skill?: number; /** Plays by the plan of its class (plans.ts). */ planned?: boolean }): Act[] {
   const seat = all.playing;
@@ -697,13 +683,7 @@ export function think(all: Duel, { ms, skill = 1, planned = true }: { ms: number
   const hero = heroId(seat);
   if (d.over !== null || !unitOf(d, hero)) return [];
   const j = judge(seat, d, planned);
-  // More AP now, some of them owed next turn (Précipitation): such a turn strikes nobody at first, so the search leaves it early. Searched for itself when somebody across could fall.
-  const loan = skill < 1 ? null : loanOf(d, unitOf(d, hero)!);
-  let best = search(d, hero, j, from + ms * (loan ? 0.4 : 0.7), skill);
-  if (loan && best.d.over === null) {
-    const other = search(loan.d, hero, j, from + ms * 0.7);
-    if (other.score > best.score) best = { ...other, acts: [...loan.acts, ...other.acts] };
-  }
+  let best = search(d, hero, j, from + ms * 0.7, skill);
   const acts = [...best.acts];
   const mates = unitsOf(best.d).filter((u) => u.seat === seat && !u.hero && (u.mp > 0 || u.spells.some(usable)));
   mates.forEach((m, i) => {
