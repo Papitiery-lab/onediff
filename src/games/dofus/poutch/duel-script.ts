@@ -245,9 +245,9 @@ class Run {
   private held(L: Launch, l: Line, who: number, stat: BuffStat, value: number, more: Partial<Held> = {}): Held {
     const seat = this.seatOf(L.by);
     const h: Held = { who, seat, stat, value, turns: l.turns < 0 ? -1 : Math.max(1, l.turns), wait: l.wait, spell: L.rank.spell, n: l.n, ...(L.root !== L.rank.spell ? { root: L.root } : {}), ...(l.firm ? { firm: true as const } : {}), ...(L.by > 0 && l.turns < 0 ? { from: L.by } : {}), ...more };
-    // AP and MP won while somebody else plays, or from a summons whose turn ends (it plays after its master), are for the next turn: they would be gone before any use. TO CHECK in the game.
+    // AP, MP and the damage of a spell (Œil pour Œil: "for each blow taken the turn before") won while somebody else plays, or from a summons whose turn ends (it plays after its master), are for the next turn: they would be gone before any use. TO CHECK in the game.
     const later = this.d.playing !== seat ? !this.due : this.dusk && L.by > 0 && who !== L.by;
-    return (stat === "ap" || stat === "mp") && value > 0 && h.turns === 1 && h.wait === 0 && later ? { ...h, turns: 2 } : h;
+    return (stat === "ap" || stat === "mp" || stat === "base") && value > 0 && h.turns === 1 && h.wait === 0 && later ? { ...h, turns: 2 } : h;
   }
   private note(x: { id: number; at: Cell }, kind: Note["kind"], n: number, spell: number, more: Partial<Note> = {}) { if (n) this.notes.push({ id: x.id, at: x.at, kind, n, spell, by: this.source, ...more }); }
 

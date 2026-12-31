@@ -80,4 +80,11 @@ describe("AP and MP won during the fight", () => {
     const twice = cast(once, me, "Flèche Glacée", go(5)).duel;
     expect([hit(once) > hit(d), hit(twice) > hit(once)]).toEqual([true, true]);
   });
+  it("raises Œil pour Œil by the blows taken the turn before, for one turn", () => {
+    const hit = (d: Duel) => cast(d, me, "Œil pour Œil", go(1)).event.hurt[0].n;
+    const d = fight(9, 8, 1);
+    const struck = pass(cast(pass(d), foe, "Pression", ME).duel);
+    expect(hit(struck)).toBeGreaterThan(hit(d));
+    expect(hit(pass(pass(struck)))).toBe(hit(d));
+  });
 });
