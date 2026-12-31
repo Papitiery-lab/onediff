@@ -26,6 +26,7 @@ export const NOTES: ReleaseNote[] = [
       {
         title: b("Dofus", "Dofus"),
         items: [
+          b("Avec un stuff dommages de poussée, l'ordinateur enchaîne maintenant ses poussées : il se place, envoie sa cible contre un mur, un bord ou un combattant, puis continue de pousser. De quoi t'entraîner contre la poussée.", "With a pushback damage gear, the computer now chains its pushes: it takes position, throws its target against a wall, an edge or a fighter, then keeps pushing. Just what you need to train against pushback."),
           b("Le Xélor de l'ordinateur prépare son deuxième tour dès le premier : Synchro, Prémonition et Cadran, puis Conservation pour se protéger, comme les joueurs que nous avons suivis en vidéo.", "The computer's Xelor sets up its second turn from the first one: Synchro, Premonition and Xelor's Dial, then Conservation for protection, like the players we followed in videos."),
           b("Son Pandawa joue Main de Pandawa, et porte deux nouveaux stuffs composés par 1DIFF, un en Eau et un en Air.", "Its Pandawa plays Pandawa's Hand, and wears two new gears made by 1DIFF, one in Water and one in Air."),
           b("Son Crâ reçoit un stuff Air composé par 1DIFF qui lui va bien mieux, et son Ouginak joue d'abord en Air.", "Its Cra gets an Air gear made by 1DIFF that suits it much better, and its Ouginak plays Air first."),

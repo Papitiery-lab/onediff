@@ -6,6 +6,7 @@ import { dist, flood, inside, inZone, key, sees, type Cell, type Field } from ".
 import { STATE_KINDS, type BuffStat, type State } from "../spell-damage";
 import { EL, LAUNCHES } from "./script";
 import { outside, planOf } from "./plans";
+import { chainsOf } from "./chains";
 import { crashFrom, hopedPush, reachOf, thrustOf } from "./pushes";
 import { elementsIn } from "./variants";
 import { isVial, vialIn } from "./vials";
@@ -49,6 +50,12 @@ function burst(l: Weapon[], ap: number, mp: number, away: number) {
   }
   return n;
 }
+
+/** The bonuses to have before a push. */
+const PRIMES = new Set<BuffStat>(["ap", "power", "pushDmg"]);
+
+/** A push against a wall must be worth this many times its best blow, AP for AP, before a fighter builds its turns on pushes. */
+const SHOVER = 1.25;
 
 /** An enemy or a teammate still standing is worth more than its life: whoever falls plays no more. Only counts between teams. */
 const STANDING = 900;
@@ -480,12 +487,13 @@ function search(start: Duel, id: number, j: Judge, stop: number, skill = 1): Nod
 
   let top: Node = { d: start, acts: [], score: j.value(start), spent: 0 };
   let beam: Node[] = [top];
+  const chained: Node[] = [];
   // Places to start from: those where the most can be done, then those that are good to stand on.
   const reachable = cellsFrom(start);
   const targets = foesOf(start, first.side);
-  const attacks = pool.filter((s) => attack(s) && costIn(start, first, s) <= first.ap).map((s) => ({ s, far: maxRange(start, first, s), thrust: thrustOf(s) > 0, w: (s.hits.length ? (spellHit(s.hits, s.status === "random", first.atk, NONE)?.avg ?? 0) : 0) / Math.max(1, s.ap) })).sort((a, b) => b.w - a.w);
+  const attacks = pool.filter((s) => attack(s) && costIn(start, first, s) <= first.ap).map((s) => ({ s, far: maxRange(start, first, s), thrust: thrustOf(s), w: (s.hits.length ? (spellHit(s.hits, s.status === "random", first.atk, NONE)?.avg ?? 0) : 0) / Math.max(1, s.ap) })).sort((a, b) => b.w - a.w);
   const blows = attacks.filter((a) => a.w > 0).slice(0, 10);
-  const pushes = attacks.filter((a) => a.thrust);
+  const pushes = attacks.filter((a) => a.thrust > 0);
   const promises = (d: Duel) => {
     const across = foesOf(d, first.side);
     const screens = new Set([...d.walls, ...across.filter((t) => !t.hero).map((t) => key(t.at))]);
@@ -508,6 +516,39 @@ function search(start: Duel, id: number, j: Judge, stop: number, skill = 1): Nod
     if (w) beam.push({ d: w.duel, acts: [{ who: id, walk: c }], spent: 0, score: j.value(w.duel) + (mover ? spot(start, first, c) - spot(start, first, first.at) : 0) });
   }
   const promising = beam.slice(0, 2);
+  /** Plays a turn of pushes worked out beforehand: every step of it is a turn of its own, that the search may take further. */
+  const thrown = (from: Node, room: number) => chainsOf(from.d, unitOf(from.d, id)!).slice(0, room).flatMap((chain) => {
+    const steps: Node[] = [];
+    let n = from;
+    for (const l of chain.links) {
+      const u = unitOf(n.d, id);
+      if (!u || n.d.over !== null) break;
+      if ("walk" in l) {
+        const w = walkIn(n.d, id, l.walk);
+        if (!w) break;
+        n = { d: w.duel, acts: [...n.acts, { who: id, walk: l.walk }], spent: n.spent, score: j.value(w.duel) };
+        continue;
+      }
+      const s = u.spells.find((x) => x.id === l.spell)!;
+      if (n.spent + costIn(n.d, u, s) > allowed || refusalIn(n.d, id, s, l.aim) !== null) break;
+      const { duel, event } = castIn(n.d, id, s, l.aim, null);
+      steps.push((n = { d: duel, acts: [...n.acts, { who: id, spell: s.id, aim: l.aim }], score: j.value(duel), spent: n.spent + event.ap }));
+    }
+    return steps;
+  });
+  // Only for who pushes for a living: for the others, the time is better spent on their blows.
+  const shoved = Math.max(0, ...pushes.map((p) => (strengthOf({ ...p.s, moves: [] }, first.atk) + pushHit(p.thrust, first.atk, NONE)) / Math.max(1, costIn(start, first, p.s))));
+  if (first.hero && shoved > SHOVER * (blows.find((b) => !b.thrust)?.w ?? 0)) {
+    const found = thrown(top, 4);
+    // Stronger, or with more AP, before pushing.
+    for (const s of pool) {
+      if (!s.buffs.some((b) => PRIMES.has(b.stat) && b.on !== "target" && !b.delay && b.max > 0) || costIn(start, first, s) > allowed || refusalIn(start, id, s, first.at) !== null) continue;
+      const { duel, event } = castIn(start, id, s, first.at, null);
+      if (unitOf(duel, id)) found.push(...thrown({ d: duel, acts: [{ who: id, spell: s.id, aim: first.at }], score: j.value(duel), spent: event.ap }, 2));
+    }
+    chained.push(...found);
+    beam.unshift(...found.sort((a, b) => b.score - a.score).slice(0, 8));
+  }
   /** Between two casts, a walk to a place that promises clearly more: behind the one just pushed away, out from a wall. */
   const steps = (n: Node): Node[] => {
     const u = unitOf(n.d, id);
@@ -520,7 +561,7 @@ function search(start: Duel, id: number, j: Judge, stop: number, skill = 1): Nod
     });
   };
   const seen = new Set<string>();
-  const done: Node[] = [...beam];
+  const done: Node[] = [...new Set([...beam, ...chained])];
   for (let depth = 0; depth < 12 && beam.length && performance.now() < stop; depth++) {
     pause = begun + (stop - begun) * (1 - 0.6 ** (depth + 1));
     const next: (Node & { hope: number })[] = [];
