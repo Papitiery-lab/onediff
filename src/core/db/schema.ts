@@ -365,15 +365,6 @@ export const SCHEMA = [
     at timestamptz NOT NULL DEFAULT now(),
     PRIMARY KEY (build_id, user_id)
   )`,
-  // Short share links of Dofus builds (/d/<code>): the build as its long link carries it. The same build shared twice by a player keeps its link; links go with the account.
-  `CREATE TABLE IF NOT EXISTS dofus_links (
-    code text PRIMARY KEY,
-    user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-    hash text NOT NULL,
-    data text NOT NULL,
-    created_at timestamptz NOT NULL DEFAULT now(),
-    UNIQUE (user_id, hash)
-  )`,
   `CREATE TABLE IF NOT EXISTS dofus_fights (
     user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
     id text NOT NULL,

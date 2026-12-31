@@ -26,7 +26,6 @@ export const NOTES: ReleaseNote[] = [
       {
         title: b("Dofus", "Dofus"),
         items: [
-          b("Partager un build Dofus donne maintenant un lien court, facile à coller sur Discord ou en jeu. Tes anciens liens marchent toujours.", "Sharing a Dofus build now gives a short link, easy to paste on Discord or in game. Your older links still work."),
           b("Les armes qui poussent ou attirent le font maintenant au Poutch et au Kolizéum : la Lance-Éclair de Menalt envoie sa cible 3 cases plus loin, dégâts de poussée compris.", "Weapons that push or pull now do so in the training and in Kolizeum: Menalt's Lightning Spear sends its target 3 cells away, pushback damage included."),
           b("L'Iop de l'ordinateur lance Maîtrise d'Arme avant de frapper avec son arme. En Feu, il joue Tumulte et Conquête. Son Eniripsa met Peinture de Guerre sur l'adversaire que l'Iop va pousser.", "The computer's Iop casts Weapon Skill before striking with its weapon. In Fire, it plays Tumult and Conquest. Its Eniripsa puts Warpaint on the opponent the Iop is about to push."),
           b("Au Poutch, donne aussi à ta cible des résistances critique, mêlée et distance : tous les dégâts, et « Mon meilleur tour », en tiennent compte.", "In the training, you can now give your target critical, melee and ranged resistances too: all damage, and \"My best turn\", take them into account."),

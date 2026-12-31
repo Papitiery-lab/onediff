@@ -2969,7 +2969,7 @@
     "link": "Confidentialité",
     "account": {
       "title": "Si tu crées un compte",
-      "body": "<p>On garde <strong>ton identifiant de connexion</strong> : ton numéro et ton pseudo Steam ou Discord (jamais ton mot de passe de ces services, et pas ton e-mail Discord), ou ton <strong>adresse e-mail</strong> et un <strong>pseudo</strong> si tu te connectes par lien e-mail ou avec un mot de passe. Un mot de passe n'est jamais gardé en clair : on ne conserve qu'une empreinte chiffrée.</p><p>On garde aussi ce que tu ajoutes toi-même : tes comptes de jeu liés (Steam, Battle.net, Riot…), tes comptes favoris, tes badges, tes pronostics et ton solde de 1Coins (une monnaie fictive), tes builds et tes drafts, tes équipements et tes combats Dofus, et les builds dont tu as copié le lien de partage (toute personne qui a ce lien peut voir le build, son nom et sa note). Ton pseudo peut apparaître dans les classements.</p>"
+      "body": "<p>On garde <strong>ton identifiant de connexion</strong> : ton numéro et ton pseudo Steam ou Discord (jamais ton mot de passe de ces services, et pas ton e-mail Discord), ou ton <strong>adresse e-mail</strong> et un <strong>pseudo</strong> si tu te connectes par lien e-mail ou avec un mot de passe. Un mot de passe n'est jamais gardé en clair : on ne conserve qu'une empreinte chiffrée.</p><p>On garde aussi ce que tu ajoutes toi-même : tes comptes de jeu liés (Steam, Battle.net, Riot…), tes comptes favoris, tes badges, tes pronostics et ton solde de 1Coins (une monnaie fictive), tes builds et tes drafts, tes équipements et tes combats Dofus. Ton pseudo peut apparaître dans les classements.</p>"
     },
     "noAccount": {
       "title": "Sans compte",
@@ -7896,8 +7896,6 @@
     "importLinkTitle": "Reprendre un build partagé",
     "importLinkHelp": "Colle un lien de partage 1DIFF : le build s'ajoute à ta liste, tu peux ensuite le modifier.",
     "importLinkPlaceholder": "Lien de partage 1DIFF",
-    "linkUnknown": "Ce lien ne mène à aucun build : vérifie qu'il est complet.",
-    "linkError": "Le build n'a pas pu être lu : réessaie dans un instant.",
     "linkInvalid": "Ce lien n'est pas un build 1DIFF valide.",
     "linkDone": "Build ajouté à ta liste",
     "importListPrefix": "Tu as une liste d'objets (noms, un par ligne) ? Colle-la dans",

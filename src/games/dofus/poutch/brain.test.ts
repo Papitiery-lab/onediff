@@ -174,12 +174,11 @@ describe("the computer", () => {
     const heals = (hp: number) => {
       const d = duel(hero(7), hero(11, { life: 9000 }), by(9));
       const start = { ...d, players: [{ ...d.players[0], hp }, d.players[1]] } as Duel;
-      return perform(start, think(start, { ms: 2000 }), luck(5)).players[0].hp - hp;
+      return perform(start, think(start, { ms: 400 }), luck(5)).players[0].hp - hp;
     };
-    // Plenty of time to think: the whole suite runs at once on a busy machine.
     expect(heals(1200)).toBeGreaterThan(0);
     expect(heals(3500)).toBe(0);
-  }, 20_000);
+  });
   it("does not see the traps of the other side, and walks into them", () => {
     const sram = hero(4);
     const trap = sram.spells.find((s) => s.trap && s.name[0] === "Piège Sournois")!;

@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { CONTACT_EMAIL } from "@/core/contact";
 
 /** Last change to this policy: shown on the page and required by the app stores. */
-const UPDATED = "2026-12-31";
+const UPDATED = "2026-12-30";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Privacy");
