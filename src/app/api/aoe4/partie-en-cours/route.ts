@@ -12,7 +12,7 @@ const SCOUT_GAMES = 4;
 async function scoutOf(profileId: number, recent: Game[] | null, lang: "fr" | "en") {
   const done = (recent ?? []).filter((g) => (g.duration ?? 0) >= 6 * 60).slice(0, SCOUT_GAMES);
   if (!done.length) return null;
-  const digests = await Promise.all(done.map((g) => digestOrNull(profileId, g, 2500)));
+  const digests = await Promise.all(done.map((g) => digestOrNull(profileId, g.game_id, 2500)));
   return scoutReport(digests.map((d) => d?.opening?.key), lang);
 }
 

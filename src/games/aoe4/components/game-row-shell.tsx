@@ -64,14 +64,12 @@ export function GameRowShell({
           aria-controls={panelId}
           onClick={toggle}
           className={cn(
-            "group relative flex min-w-0 flex-1 items-center gap-x-3 py-2.5 pr-2 pl-3 text-left transition-colors",
+            "group relative flex min-w-0 flex-1 flex-wrap items-center gap-x-3 gap-y-2 py-2.5 pr-2 pl-3 text-left transition-colors",
             tone === "win" ? "hover:bg-success/5" : tone === "loss" ? "hover:bg-danger/5" : "hover:bg-muted/40",
           )}
         >
-          {/* The row's content wraps in its own box: the chevron stays at the right edge, and the content's last block
-              (rating, Elo, date) is alone to take the free space, so it sits at the same place on every row. */}
-          <span className="flex min-w-0 flex-1 flex-wrap items-center gap-x-3 gap-y-2">{children}</span>
-          <ChevronDown aria-hidden className={cn("size-4 shrink-0 self-center text-muted-foreground transition-transform duration-200", open && "rotate-180")} />
+          {children}
+          <ChevronDown aria-hidden className={cn("ml-auto size-4 shrink-0 self-center text-muted-foreground transition-transform duration-200", open && "rotate-180")} />
           <span className="sr-only">{open ? t("fold") : t("unfold")}</span>
         </button>
         <Link

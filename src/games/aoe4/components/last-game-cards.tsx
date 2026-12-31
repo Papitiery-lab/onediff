@@ -22,7 +22,7 @@ const CARD = "rounded-xl border border-border bg-gradient-to-b from-muted/60 to-
 export async function LastGameCards({ last }: { last: AccountGame[] }) {
   const lang = (await getLocale()) as Lang;
   const t = await getTranslations("Aoe4Home");
-  const [icons, digests] = await Promise.all([unitIconMap(), Promise.all(last.map((g) => digestOrNull(g.account, g.game)))]);
+  const [icons, digests] = await Promise.all([unitIconMap(), Promise.all(last.map((g) => digestOrNull(g.account, g.game.game_id)))]);
   return (
     <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
       {last.map(({ game, account, me }, i) => {

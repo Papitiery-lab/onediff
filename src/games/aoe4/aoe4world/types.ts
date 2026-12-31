@@ -58,10 +58,7 @@ export type GamePlayer = {
 export type Game = {
   game_id: number;
   started_at: string;
-  /** Null while the game is being played. */
   duration: number;
-  /** True in a games list for a game still being played: no result, no duration and no summary yet. */
-  ongoing?: boolean;
   map: string;
   kind: string;
   leaderboard: string;
