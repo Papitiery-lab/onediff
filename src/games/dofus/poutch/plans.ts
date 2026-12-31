@@ -25,8 +25,8 @@ const PLANS: Record<number, Plan> = {
   3: { near: [5, 9], hold: 1, open: ["Sac Animé", "Musette Animée", "Coffre Animé", "Malle Animée", "Ruée vers l'Or"], guard: ["Corruption", "Retraite Anticipée", "Boîte de Pandore", "Tunnel de Fortune"], keep: ["Coffre Animé", "Malle Animée", "Pelle Animée", "Bêche Animée", "Avarice", "Âge d'Or"] },
   // Sram: hidden, in and out; runs once hurt.
   4: { near: [2, 6], hold: 0.5, hurt: [7, 14], open: ["Invisibilité", "Double", "Comploteur", "Concentration de Chakra", "Marque Mortuaire"], guard: ["Brume", "Dérobade", "Invisibilité"], keep: ["Double", "Comploteur", "Concentration de Chakra", "Injection Toxique"] },
-  // Xélor: turn 1 sets up turn 2 (Synchro, Prémonition, Cadran), and ends on Conservation.
-  5: { near: [3, 7], hold: 0.7, hurt: [6, 11], open: ["Synchro", "Prémonition", "Cadran de Xélor", "Conservation", "Complice", "Flou Temporel"], guard: ["Conservation", "Espace-temps", "Momification"], keep: ["Cadran de Xélor", "Synchro", "Prémonition", "Flou Temporel"] },
+  // Xélor: its Complice and its Cadran first, one protection a turn.
+  5: { near: [3, 7], hold: 0.7, hurt: [6, 11], open: ["Complice", "Cadran de Xélor", "Flou Temporel"], guard: ["Conservation", "Espace-temps", "Momification"], keep: ["Cadran de Xélor", "Synchro", "Flou Temporel"] },
   // Ecaflip: wants the fight to start at turn 3, then up close.
   6: { near: [2, 6], hold: 0.5, open: ["Griffe Invocatrice", "Caresse Invocatrice", "Bonne Étoile", "Odorat"], guard: ["Seconde Chance", "Neuf Vies", "Château de Cartes"], keep: ["Griffe Invocatrice", "Caresse Invocatrice", "Tout ou Rien"] },
   // Eniripsa: its words on itself first, close enough to strike.

@@ -33,7 +33,7 @@ export type Training = {
   worn?: number[];
 };
 /** `last`: the last number given. `on`: who carries the player, and the dummy. */
-export type Rest = Pick<Duel, "portals" | "bells" | "seared" | "began" | "last" | "deeds" | "owed"> & { on: (number | undefined)[] };
+export type Rest = Pick<Duel, "portals" | "bells" | "seared" | "began" | "last" | "deeds"> & { on: (number | undefined)[] };
 export type Life = { hp: number; max: number };
 /** A player brought down to this share of its life by blows: a tenth of what they took does not come back. */
 export function lifeAt(full: number, pct: number): Life {
@@ -63,7 +63,7 @@ export function duelOf(t: Training): Duel {
   const { on = [], last = 0, ...rest } = t.rest ?? { last: 0 };
   const carried = (n: number) => (on[n] === undefined ? {} : { on: on[n] });
   return {
-    ...d, ...(t.rest ? { bells: undefined, deeds: undefined } : {}), ...rest, owed: t.rest?.owed ?? {}, turn: t.turn, last: Math.max(last, ...t.allies.map((a) => a.n), ...t.traps.map((l) => l.n), ...t.grounds.map((g) => g.n)),
+    ...d, ...(t.rest ? { bells: undefined, deeds: undefined } : {}), ...rest, turn: t.turn, last: Math.max(last, ...t.allies.map((a) => a.n), ...t.traps.map((l) => l.n), ...t.grounds.map((g) => g.n)),
     players: [{ ...me, before: t.trail.meBefore, ...(t.cls === SACRIER ? (t.life ?? { hp: me.max }) : { hp: Math.ceil(me.max / 2) }), spent: t.spent, casts: castsOf(0), mates, ...carried(0) }, { ...dummy, before: t.trail.dummyBefore, ...carried(1) }],
     active: [...(t.rest ? [] : d.active), ...t.active.map((a): Held => ({ ...a, seat: (a as Partial<Held>).seat ?? 0, ...(onDummy(a) ? { who: DUMMY } : {}) }))], traps: t.traps.map((l) => ({ ...l, seat: 0 })), grounds: t.grounds, later: t.later,
   };
@@ -72,7 +72,7 @@ function trainingOf(d: Duel): After {
   const [me, dummy] = d.players;
   return {
     me: me.at, dummy: dummy.at, trail: { meBefore: me.before, dummyBefore: dummy.before, carried: false }, turn: d.turn, spent: me.spent, allies: me.mates, traps: d.traps, grounds: d.grounds, later: d.later ?? [], ...(me.hero.cls === SACRIER ? { life: { hp: me.hp, max: me.max } } : {}),
-    rest: { last: d.last, on: [me.on, dummy.on], ...(d.portals ? { portals: d.portals } : {}), ...(d.bells ? { bells: d.bells } : {}), ...(d.seared ? { seared: d.seared } : {}), ...(d.began ? { began: d.began } : {}), ...(d.deeds ? { deeds: d.deeds } : {}), ...(d.owed ? { owed: d.owed } : {}) },
+    rest: { last: d.last, on: [me.on, dummy.on], ...(d.portals ? { portals: d.portals } : {}), ...(d.bells ? { bells: d.bells } : {}), ...(d.seared ? { seared: d.seared } : {}), ...(d.began ? { began: d.began } : {}), ...(d.deeds ? { deeds: d.deeds } : {}) },
     // The player never takes damage here: "more damage taken" of theirs would be read as the dummy's.
     active: d.active.filter((a) => !(a.who === 0 && a.stat === "taken" && a.value > 0)).map((a) => (a.who === DUMMY && a.stat === "taken" && a.value > 0 ? { ...a, who: 0 } : a)),
   };

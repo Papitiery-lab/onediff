@@ -537,8 +537,8 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved, edit }: Seat & { 
           </div>
         </section>
         <div className="fight-points flex gap-1.5">
-          <span className="flex h-11 min-w-0 flex-1 items-center justify-center gap-1 overflow-hidden rounded-lg bg-[#17305c] px-2 text-lg font-extrabold text-white tabular-nums"><StatIcon k="ap" />{Math.floor(me?.ap ?? 0)}<small className="text-xs">{t("stat.ap")}</small></span>
-          <span className="flex h-11 min-w-0 flex-1 items-center justify-center gap-1 overflow-hidden rounded-lg bg-[#174b30] px-2 text-lg font-extrabold text-white tabular-nums"><StatIcon k="mp" />{Math.floor(me?.mp ?? 0)}<small className="text-xs">{t("stat.mp")}</small></span>
+          <span className="flex h-11 flex-1 items-center justify-center gap-1 rounded-lg bg-[#17305c] px-2 text-lg font-extrabold text-white tabular-nums"><StatIcon k="ap" />{me?.ap ?? 0}<small className="text-xs">{t("stat.ap")}</small></span>
+          <span className="flex h-11 flex-1 items-center justify-center gap-1 rounded-lg bg-[#174b30] px-2 text-lg font-extrabold text-white tabular-nums"><StatIcon k="mp" />{me?.mp ?? 0}<small className="text-xs">{t("stat.mp")}</small></span>
         </div>
         <div className="fight-turn flex min-w-0 flex-wrap items-center gap-1.5">
           {d.over === null && !mine ? <button type="button" onClick={hurry} aria-pressed={fast} className="fight-end flex h-11 min-w-0 flex-1 items-center justify-center gap-2 rounded-lg border border-info/60 bg-info/15 px-2 text-sm leading-tight font-bold text-info-text aria-pressed:bg-info/40 aria-pressed:text-white lg:h-14 lg:basis-full lg:text-base"><FastForward className="size-5 shrink-0" aria-hidden />{t("koliFast")}</button>

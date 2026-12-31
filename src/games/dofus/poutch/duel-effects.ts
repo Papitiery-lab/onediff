@@ -78,16 +78,6 @@ export function drained(by: Unit, x: Unit, stat: "ap" | "mp", n: number, roll: R
   return lost;
 }
 
-/** The same on the board. Without dice the computer weighs averages, parts of a point included; in the training they become whole points, as in the game. */
-export function drainedIn(d: Duel, by: Unit, x: Unit, stat: "ap" | "mp", n: number, roll: Roll): { duel: Duel; n: number } {
-  const lost = drained(by, x, stat, n, roll);
-  if (roll || !d.owed) return { duel: d, n: lost };
-  const id = `${x.id}.${stat}`;
-  const due = (d.owed[id] ?? 0) + lost;
-  const gone = Math.max(0, Math.min(n, Math.floor(x[stat]), Math.floor(due + 0.5)));
-  return { duel: { ...d, owed: { ...d.owed, [id]: due - gone } }, n: gone };
-}
-
 const HARMS = new Set(["noa", "condemned", "storm", "massacre"]);
 const bad = (e: Extra) => TAKES.test(e.kind) || e.kind.startsWith("d.") || (e.kind === "taken" ? e.min > 0 : e.kind === "erosion" || HARMS.has(e.kind) || e.min < 0);
 /** What reaches whoever the data says, friend or foe: the states, and what shortens effects or shows the hidden. */
@@ -163,9 +153,7 @@ export function apply(d: Duel, by: Unit, s: Pick<SimSpell, "id" | "maxStack"> & 
         // What cannot be dodged takes what there is; later, whatever there will be.
         const sure = k.endsWith("!") || x.side === by.side;
         const odds = sure ? undefined : oddsOf(by, now, stat, e.min, roll);
-        const went = sure ? { duel: next, n: e.wait ? e.min : Math.min(now[stat], e.min) } : drainedIn(next, by, now, stat, e.min, roll);
-        const { n } = went;
-        next = went.duel;
+        const n = sure ? (e.wait ? e.min : Math.min(now[stat], e.min)) : drained(by, now, stat, e.min, roll);
         if (!n) continue;
         // At once, so that a second line of the same spell starts from what is left.
         next = { ...next, active: stack(next.active, [{ who: x.id, seat: by.seat, stat, value: -n, turns: Math.max(1, e.turns), wait: e.wait, spell: s.id, n: AFTER + i }], s) };
@@ -232,9 +220,7 @@ export function blast(d: Duel, mover: Unit, facing: Seat, sprung: Sprung[], roll
       if (n > 0) { const w = suffer(next, x.id, n); next = w.duel; for (const p of w.parts) notes.push({ id: p.id, at: p.id === x.id ? r.at : p.at, kind: "hurt", n: p.n, spell: laid.spell, by: "trap" }); }
       const odds = r.mp ? oddsOf(owner, x, "mp", r.mp, roll) : undefined;
       if (h.push > 0 && n > 0) { const w = shaken(next, x.id, owner.side, "crash"); next = w.duel; notes.push(...w.notes); }
-      const went = r.mp ? drainedIn(next, owner, x, "mp", r.mp, roll) : { duel: next, n: 0 };
-      const lost = went.n;
-      next = went.duel;
+      const lost = r.mp ? drained(owner, x, "mp", r.mp, roll) : 0;
       const gave: Omit<Held, "seat">[] = [
         ...(lost ? [{ who: x.id, stat: "mp" as const, value: -lost, turns: 1, wait: 0, spell: laid.spell, n: AFTER }] : []),
         ...(r.taken ? [{ who: x.id, stat: "taken" as const, value: r.taken.n, turns: Math.max(1, r.taken.turns), wait: 0, spell: laid.spell, n: AFTER + 1 }] : []),

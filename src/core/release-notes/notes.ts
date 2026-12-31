@@ -19,22 +19,6 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 
 export const NOTES: ReleaseNote[] = [
   {
-    date: "2026-12-31",
-    title: b("Dofus : des adversaires plus forts à l'entraînement", "Dofus: stronger opponents in training"),
-    summary: b("Au Kolizéum d'entraînement, l'ordinateur progresse avec le Pandawa, le Xélor, le Crâ et l'Ouginak.", "In training Kolizeum, the computer gets better with the Pandawa, the Xelor, the Cra and the Ouginak."),
-    groups: [
-      {
-        title: b("Dofus", "Dofus"),
-        items: [
-          b("Le Xélor de l'ordinateur prépare son deuxième tour dès le premier : Synchro, Prémonition et Cadran, puis Conservation pour se protéger, comme les joueurs que nous avons suivis en vidéo.", "The computer's Xelor sets up its second turn from the first one: Synchro, Premonition and Xelor's Dial, then Conservation for protection, like the players we followed in videos."),
-          b("Son Pandawa joue Main de Pandawa, et porte deux nouveaux stuffs composés par 1DIFF, un en Eau et un en Air.", "Its Pandawa plays Pandawa's Hand, and wears two new gears made by 1DIFF, one in Water and one in Air."),
-          b("Son Crâ reçoit un stuff Air composé par 1DIFF qui lui va bien mieux, et son Ouginak joue d'abord en Air.", "Its Cra gets an Air gear made by 1DIFF that suits it much better, and its Ouginak plays Air first."),
-          b("L'ordinateur essaie plus de coups dans le même temps, avec toutes les classes.", "The computer tries more moves in the same time, with every class."),
-        ],
-      },
-    ],
-  },
-  {
     date: "2026-12-30",
     title: b("Dofus : le Poutch et le Kolizéum rouvrent", "Dofus: the Poutch and the Kolizeum are back"),
     summary: b("Tout est à jour de la version 3.8, avec les vraies images du jeu et quatre nouvelles arènes.", "Everything is up to date with version 3.8, with the real pictures of the game and four new arenas."),
@@ -42,10 +26,6 @@ export const NOTES: ReleaseNote[] = [
       {
         title: b("Dofus", "Dofus"),
         items: [
-          b("Choisir un combat va plus vite sur téléphone : les deux équipes tiennent à l'écran, tes builds de la bonne classe arrivent en premier avec leur nom entier, et tes coéquipiers de la dernière fois reviennent tout seuls.", "Choosing a fight is faster on a phone: both teams fit on the screen, your builds of the right class come first with their full name, and your teammates of last time come back by themselves."),
-          b("Douze objets de plus jouent tout leur effet en combat : Dofus Tacheté, Dofus du Cauchemar, Dofoozbz, Crocobur, Étreinte de Servitude, Balance-Fléau de Misère, Bouclier Miroir, Dorigami, Caraprys, Prysmaru, Prysmenvout et Supprys.", "Twelve more items play their full effect during a fight: Black-Spotted Dofus, Nightmare Dofus, Dofzzbz, Crocobur, Servitude's Embrace, Misery's Flail-Scale, Mirror Shield, Dorigami, Caraprys, Disaprys, Prywitchment and Aspryst."),
-          b("Téléphone couché : le combat et La Forge laissent toute la place au jeu et aux réglages. Très grand écran : la barre montre plus de sorts d'un coup.", "Phone held sideways: the fight and the Forge leave all the room to the game and its settings. Very large screen: the bar shows more spells at once."),
-          b("Au Poutch, les PA et les PM volés ou retirés comptent maintenant par points entiers, comme en jeu : Murmure te donne bien 1 PM. Et « Finir le tour » garde toujours sa place sur téléphone.", "On the Poutch, stolen or removed AP and MP now count by whole points, as in the game: Murmur does give you 1 MP. And “End turn” always keeps its place on a phone."),
           b("Nouvelle page « Builds vus en vidéo » : 29 stuffs complets joués en Kolizéum par des créateurs, pour 19 classes. Objets, conseils, vidéo d'origine, et un bouton pour les ouvrir dans La Forge ou les tester au Poutch. Au Kolizéum d'entraînement, toi et tes adversaires les portez aussi.", "New page “Builds seen in videos”: 29 full gears played in Kolizeum by creators, for 19 classes. Items, tips, the original video, and a button to open them in the Forge or try them on the Poutch. In training Kolizeum, you and your opponents wear them too."),
           b("Au Kolizéum d'entraînement, l'ordinateur joue mieux la poussée : il cherche les murs et les obstacles, se replace entre deux sorts et enchaîne. En Eniripsa, il garde la bonne distance selon son élément et prépare Mot Secret.", "In training Kolizeum, the computer plays push damage better: it looks for walls and obstacles, moves between two spells and chains them. As an Eniripsa, it keeps the right distance for its element and prepares Secret Word."),
           b("Tes adversaires portent des stuffs de créateurs vus en vidéo, tous à 12 PA et au moins 5 PM, pour les 20 classes, Crâ compris. « + 1DIFF » dans le nom veut dire que nous avons complété ce que la vidéo ne dit pas.", "Your opponents wear creators' gear seen in videos, all with 12 AP and at least 5 MP, for the 20 classes, Cra included. “+ 1DIFF” in the name means we completed what the video does not say."),

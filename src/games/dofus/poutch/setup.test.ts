@@ -38,14 +38,6 @@ describe("who fights", () => {
     expect(again.seats.filter((_, i) => i % 2 === 0)).toEqual(three.seats.filter((_, i) => i % 2 === 0));
     for (const i of [1, 3, 5]) expect(three.seats.map((s) => s.cls)).not.toContain(again.seats[i].cls);
   });
-  it("brings the teammates of last time back, on the side of the player", () => {
-    const one = { seats: [{ cls: "iop", buildId: "" }, { cls: "cra", buildId: "" }], arena: null, skill: 1 };
-    const mate = { cls: "eniripsa", buildId: "x" };
-    const three = resized(one, 3, [...builds.values()], classes, 200, () => 0.4, [mate]);
-    expect(three.seats[2]).toEqual(mate);
-    expect(three.seats).toHaveLength(6);
-    expect(three.seats.filter((x) => x.cls === "eniripsa")).toHaveLength(1);
-  });
   it("does not draw the same class twice in a row", () => {
     for (let i = 0; i < 40; i++) expect(randomFoe([...builds.values()], classes, 200, "iop", () => i / 40).cls).not.toBe("iop");
   });

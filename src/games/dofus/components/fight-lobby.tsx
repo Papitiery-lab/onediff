@@ -31,24 +31,6 @@ const SIZES = [1, 2, 3] as const;
 export const newSetup = (me: Fighter, builds: ReadonlyMap<string, AnyBuild>, cat: Catalog, arena: number | null): Setup =>
   ({ seats: [me, randomFoe(FOES, cat.classes.map((c) => c.s), builds.get(me.buildId)?.level ?? 200, me.cls, Math.random)], arena: arena ?? ARENAS[0].id, skill: SKILLS[1] });
 
-/** The teammates of the last fight, kept in the browser: a duo that plays together finds itself again. */
-const MATES_KEY = "1diff:dofus:coequipiers";
-function lastMates(builds: ReadonlyMap<string, AnyBuild>, cat: Catalog): Fighter[] {
-  try {
-    const l: unknown = JSON.parse(localStorage.getItem(MATES_KEY) ?? "[]");
-    return (Array.isArray(l) ? (l as Partial<Fighter>[]) : []).slice(0, 2).flatMap((f) => {
-      if (typeof f?.cls !== "string" || !cat.classBySlug.has(f.cls)) return [];
-      // A build deleted since: the first one of the class instead.
-      const kept = typeof f.buildId === "string" && (f.buildId === "" || suits(builds.get(f.buildId) ?? null, f.cls));
-      return [{ cls: f.cls, buildId: kept ? f.buildId! : firstBuild(f.cls, cat), sex: f.sex === "f" ? ("f" as const) : ("m" as const) }];
-    });
-  } catch { return []; }
-}
-function keepMates(s: Setup) {
-  if (s.seats.length < 3) return;
-  try { localStorage.setItem(MATES_KEY, JSON.stringify(s.seats.filter((_, i) => i > 0 && i % 2 === 0))); } catch {}
-}
-
 /** Where the training is chosen: the Poutch, or a Kolizeum fight with its players, its arena and the level of the computer. */
 export function FightLobby({ mode, first, cat, builds, saved, onEdit, onPoutch, onStart, onClose }: {
   mode: "poutch" | "koli"; first: Setup; cat: Catalog; builds: ReadonlyMap<string, AnyBuild>; saved: AnyBuild[];
@@ -61,8 +43,6 @@ export function FightLobby({ mode, first, cat, builds, saved, onEdit, onPoutch, 
   const [open, setOpen] = useState<number | "arena" | null>(null);
   /** The spells of the player, under its settings. */
   const [spells, setSpells] = useState(false);
-  /** The builds of other classes, shown when asked for. */
-  const [others, setOthers] = useState(false);
   const box = useRef<HTMLDivElement>(null);
   const leave = useRef(onClose);
   useEffect(() => { leave.current = onClose; });
@@ -82,16 +62,14 @@ export function FightLobby({ mode, first, cat, builds, saved, onEdit, onPoutch, 
   const slugs = cat.classes.map((c) => c.s);
   const level = builds.get(setup.seats[0].buildId)?.level ?? 200;
   const change = (seat: number, f: Partial<Fighter>) => setSetup({ ...setup, seats: setup.seats.map((x, i) => (i === seat ? { ...x, ...f } : x)) });
-  const chooseSize = (n: number) => { setKoli(true); if (n === size) return; setSetup({ ...resized(setup, n, FOES, slugs, level, Math.random, lastMates(builds, cat)), arena: arenaFor(setup.arena, n) }); setOpen(null); };
+  const chooseSize = (n: number) => { setKoli(true); if (n === size) return; setSetup({ ...resized(setup, n, FOES, slugs, level, Math.random), arena: arenaFor(setup.arena, n) }); setOpen(null); };
   const chooseClass = (who: number, cls: string) => { const b = builds.get(setup.seats[who].buildId); change(who, { cls, ...(setup.seats[who].buildId && !suits(b ?? null, cls) ? { buildId: who ? rivalBuild(cls, cat) : firstBuild(cls, cat) } : {}) }); };
   const draw = () => setSetup(redrawn(setup, FOES, slugs, level, Math.random));
-  /** On a phone, the short name alone: both teams have to fit below. */
-  const card = (on: boolean, pick: () => void, sign: ReactNode, short: string, name: string, text: string) => (
-    <button type="button" aria-pressed={on} aria-label={`${name} : ${text}`} onClick={pick} className={cn("flex min-h-12 items-center justify-center rounded-xl border-2 px-1 md:tall:block md:tall:p-4 md:tall:text-left", on ? "border-info bg-[#17305c]" : "border-white/15 bg-[#160d12]/90 hover:border-white/50")}>
-      <span className="mb-1.5 hidden h-9 items-center gap-1 md:tall:flex">{sign}</span>
-      <b className="md:tall:hidden">{short}</b>
-      <b className="hidden text-lg md:tall:block">{name}</b>
-      <span className="hidden text-sm leading-snug text-foreground/80 md:tall:block">{text}</span>
+  const card = (on: boolean, pick: () => void, sign: ReactNode, name: string, text: string) => (
+    <button type="button" aria-pressed={on} onClick={pick} className={cn("rounded-xl border-2 p-3 text-left sm:p-4", on ? "border-info bg-[#17305c]" : "border-white/15 bg-[#160d12]/90 hover:border-white/50")}>
+      <span className="mb-1.5 flex h-9 items-center gap-1">{sign}</span>
+      <b className="block sm:text-lg">{name}</b>
+      <span className="block text-xs leading-snug text-foreground/80 sm:text-sm">{text}</span>
     </button>
   );
   const nameOf = (who: number) => t(who === 0 ? "poutchYou" : who % 2 ? "foe" : "koliMate");
@@ -142,26 +120,20 @@ export function FightLobby({ mode, first, cat, builds, saved, onEdit, onPoutch, 
   const editor = (who: number) => {
     const f = setup.seats[who];
     const mine = builds.get(f.buildId) ?? null;
-    const own = saved.filter((b) => !b.cls || b.cls === f.cls);
-    const rest = saved.filter((b) => b.cls && b.cls !== f.cls);
-    const listed = others ? [...own, ...rest] : own;
     return (
       <div className={cn("space-y-3 rounded-xl border bg-[#160d12] p-3", who % 2 ? "border-danger/70" : "border-info/70")}>
         <ClassPicker names label={`${t("class")} : ${nameOf(who)}`} classes={classes} value={f.cls} onChange={(v) => chooseClass(who, v)} />
         {saved.length > 0 && (
           <div className="space-y-1">
-            <div className="flex min-h-11 items-center justify-between gap-2">
-              <p className="text-sm font-semibold">{t("myBuilds")}</p>
-              {rest.length > 0 && <button type="button" aria-pressed={others} onClick={() => setOthers(!others)} className="min-h-11 rounded-lg border border-white/20 px-3 text-xs font-semibold hover:border-white/50 aria-pressed:border-info aria-pressed:bg-info/15">{t("koliOtherBuilds", { n: rest.length })}</button>}
-            </div>
-            <div className="-mx-3 flex gap-2 overflow-x-auto empty:hidden px-3 pb-1 [scrollbar-width:none]">
-              {listed.map((b) => {
+            <p className="text-sm font-semibold">{t("myBuilds")}</p>
+            <div className="-mx-3 flex gap-2 overflow-x-auto px-3 pb-1 [scrollbar-width:none]">
+              {[...saved].sort((a, b) => Number(b.cls === f.cls) - Number(a.cls === f.cls)).map((b) => {
                 const of = b.cls ? cat.classBySlug.get(b.cls) : null;
                 const on = f.buildId === b.id;
                 return (
-                  <button key={b.id} type="button" aria-pressed={on} onClick={() => change(who, { buildId: b.id, ...(b.cls ? { cls: b.cls } : {}) })} className={cn("flex min-h-16 w-56 shrink-0 items-center gap-2 rounded-lg border px-2 text-left", on ? "border-info bg-info/15" : "border-border hover:border-info/50")}>
+                  <button key={b.id} type="button" aria-pressed={on} onClick={() => change(who, { buildId: b.id, ...(b.cls ? { cls: b.cls } : {}) })} className={cn("flex min-h-14 w-48 shrink-0 items-center gap-2 rounded-lg border px-2 text-left", on ? "border-info bg-info/15" : "border-border hover:border-info/50")}>
                     <ClassFigure cls={b.cls || f.cls} sex={f.sex ?? "m"} icons={iconsOf(b, cat)} label="" className="h-12 w-9 shrink-0" />
-                    <span className="min-w-0 leading-tight"><b className="line-clamp-2 text-sm break-words">{b.name}</b><span className="block truncate text-xs text-muted-foreground">{[of && classLabel(of, lang), t("lvl", { n: b.level })].filter(Boolean).join(", ")}</span></span>
+                    <span className="min-w-0 leading-tight"><b className="block truncate text-sm">{b.name}</b><span className="block truncate text-xs text-muted-foreground">{[of && classLabel(of, lang), t("lvl", { n: b.level })].filter(Boolean).join(", ")}</span></span>
                   </button>
                 );
               })}
@@ -182,14 +154,14 @@ export function FightLobby({ mode, first, cat, builds, saved, onEdit, onPoutch, 
   return (
     <div ref={box} tabIndex={-1} role="dialog" aria-label={t("koliChoose")} className="absolute inset-0 z-40 flex flex-col bg-[#0d0609]/95 outline-none">
       <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 pt-[max(0.5rem,env(safe-area-inset-top))] pb-4">
-        <div className="mx-auto max-w-4xl space-y-3 [@media(max-height:500px)]:space-y-2">
+        <div className="mx-auto max-w-4xl space-y-3">
           <div className="flex items-center gap-3">
             <button type="button" onClick={onClose} aria-label={t("close")} title={t("close")} className={ICON_BUTTON}><X className="size-5" aria-hidden /></button>
             <h2 className="text-lg leading-tight font-bold sm:text-2xl">{t("koliChoose")}</h2>
           </div>
-          <div className="grid grid-cols-4 gap-2 sm:gap-3" role="group" aria-label={t("koliMode")}>
-            {card(!koli, onPoutch, <svg viewBox="-22 -64 44 68" className="h-9" aria-hidden><Dummy x={0} y={0} hurt={null} /></svg>, "Poutch", "Poutch", t("koliPoutchText"))}
-            {SIZES.map((n) => <Fragment key={n}>{card(koli && size === n, () => chooseSize(n), <>{Array.from({ length: n }, (_, i) => <i key={i} className={cn("size-3.5 rounded-full", i ? "bg-[#22b8cf]" : "bg-info")} />)}<Swords className="mx-0.5 size-5 text-[#ffd98a]" aria-hidden />{Array.from({ length: n }, (_, i) => <i key={i} className="size-3.5 rounded-full bg-danger" />)}</>, `${n}v${n}`, t(`koliMode_${n}`), t(`koliModeText_${n}`))}</Fragment>)}
+          <div className="grid grid-cols-2 gap-2 sm:gap-3 md:grid-cols-4" role="group" aria-label={t("koliMode")}>
+            {card(!koli, onPoutch, <svg viewBox="-22 -64 44 68" className="h-9" aria-hidden><Dummy x={0} y={0} hurt={null} /></svg>, "Poutch", t("koliPoutchText"))}
+            {SIZES.map((n) => <Fragment key={n}>{card(koli && size === n, () => chooseSize(n), <>{Array.from({ length: n }, (_, i) => <i key={i} className={cn("size-3.5 rounded-full", i ? "bg-[#22b8cf]" : "bg-info")} />)}<Swords className="mx-0.5 size-5 text-[#ffd98a]" aria-hidden />{Array.from({ length: n }, (_, i) => <i key={i} className="size-3.5 rounded-full bg-danger" />)}</>, t(`koliMode_${n}`), t(`koliModeText_${n}`))}</Fragment>)}
           </div>
           {koli && (
             <>
@@ -213,7 +185,7 @@ export function FightLobby({ mode, first, cat, builds, saved, onEdit, onPoutch, 
       </div>
       {koli && (
         <div className="border-t border-white/15 bg-[#160d12] px-3 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
-          <button type="button" onClick={() => { keepMates(setup); onStart(setup); }} className="btn-press mx-auto flex h-13 [@media(max-height:500px)]:h-11 w-full max-w-4xl items-center justify-center gap-2 bg-brand text-lg font-bold text-on-brand"><Swords className="size-5" aria-hidden />{t("koliStart")}</button>
+          <button type="button" onClick={() => onStart(setup)} className="btn-press mx-auto flex h-13 w-full max-w-4xl items-center justify-center gap-2 bg-brand text-lg font-bold text-on-brand"><Swords className="size-5" aria-hidden />{t("koliStart")}</button>
         </div>
       )}
     </div>

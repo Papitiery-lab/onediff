@@ -3,8 +3,6 @@
 @import "shadcn/tailwind.css";
 
 @custom-variant dark (&:is(.dark *));
-/* Not a phone held sideways. */
-@custom-variant tall (@media (min-height: 501px));
 
 
 @theme inline {
@@ -890,11 +888,10 @@ main h1.text-center:not(.no-bar)::after {
 @media (max-width: 399px) {
   .fight-mode > svg:last-child { display: none; }
 }
-/* The AP and MP never take more than half of the row: the button that ends the turn keeps its place whatever they say. */
-.fight-dock { display: grid; gap: 0.375rem 0.5rem; grid-template-columns: fit-content(50%) minmax(0, 1fr); grid-template-areas: "info info" "bar bar" "points turn"; padding: 0.25rem max(0.5rem, env(safe-area-inset-right)) max(0.5rem, env(safe-area-inset-bottom)) max(0.5rem, env(safe-area-inset-left)); background: rgb(22 13 18 / 0.94); border-top: 1px solid rgb(255 255 255 / 0.15); border-radius: 1rem 1rem 0 0; }
+.fight-dock { display: grid; gap: 0.375rem 0.5rem; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "info info" "bar bar" "points turn"; padding: 0.25rem max(0.5rem, env(safe-area-inset-right)) max(0.5rem, env(safe-area-inset-bottom)) max(0.5rem, env(safe-area-inset-left)); background: rgb(22 13 18 / 0.94); border-top: 1px solid rgb(255 255 255 / 0.15); border-radius: 1rem 1rem 0 0; }
 .fight-info { grid-area: info; }
 .fight-bar { grid-area: bar; }
-.fight-points { grid-area: points; min-width: 0; }
+.fight-points { grid-area: points; }
 .fight-turn { grid-area: turn; }
 .fight-word { display: none; }
 .fight-reset { display: none; }
@@ -911,8 +908,6 @@ main h1.text-center:not(.no-bar)::after {
 @media (max-height: 500px) and (max-width: 1023px) {
   .fight-top { flex-wrap: nowrap; }
   .fight-life { flex: 1 1 14rem; max-width: 24rem; order: 1; margin-inline: auto; }
-  /* No room for both: its life matters more than its name. */
-  .fight-name { display: none; }
   .fight-gear { flex: 0 1 11rem; }
   .fight-top > :is(button, a):not(.fight-gear):not(:first-child) { order: 2; }
   .fight-dock { align-items: end; grid-template-columns: 5rem minmax(0, 1fr) 8.75rem; grid-template-areas: ". info ." "points bar turn"; background: none; border: 0; }
@@ -943,9 +938,4 @@ main h1.text-center:not(.no-bar)::after {
 }
 @media (min-width: 1280px) {
   .fight-dock { justify-content: space-between; grid-template-columns: 19rem minmax(0, 46rem) 17rem; grid-template-areas: ". info ." ". bar turn"; }
-}
-/* A very large screen: the bar shows more spells at once. */
-@media (min-width: 1800px) {
-  .fight-dock { grid-template-columns: minmax(17rem, 1fr) minmax(0, 72rem) minmax(17rem, 1fr); }
-  .fight-turn, .fight-points { justify-self: end; width: 17rem; }
 }

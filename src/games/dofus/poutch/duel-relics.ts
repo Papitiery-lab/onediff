@@ -1,17 +1,14 @@
 import { coverOf, heroId, sideOf, unitOf, type Duel, type Held, type Note, type Seat, type Side } from "./duel-state";
 
 /**
- * Three items that work in the middle of a cast, before the others (duel-worn.ts) look at what it did, as their texts tell it (data/passives.json).
+ * Two Dofus that work in the middle of a cast, before the others (duel-worn.ts) look at what it did, as their texts tell it (data/passives.json).
  * TO CHECK in the game: which attack out of five the Ivoire softens (here the fifth), and how long the shield of the Forgelave lasts (here until the next turn of who wears it).
  */
 /** What the items of a player remember. */
-export type Deeds = { /** Attacked since its last turn began. */ hurt: boolean; /** Attacks of this turn that dealt damage. */ blows: number; /** MP used this turn. */ mp: number; /** What works once a turn, and was used. */ now: number[]; /** What works once a fight, and was used. */ once: number[]; /** Attacks taken since the fight began. */ took?: number; /** What only works again later: the turn it does, by item. */ rest?: Record<number, number>; /** Who the Crocobur touched, until which turn. */ prey?: Record<number, number> };
+export type Deeds = { /** Attacked since its last turn began. */ hurt: boolean; /** Attacks of this turn that dealt damage. */ blows: number; /** MP used this turn. */ mp: number; /** What works once a turn, and was used. */ now: number[]; /** What works once a fight, and was used. */ once: number[]; /** Attacks taken since the fight began. */ took?: number; /** What only works again later: the turn it does, by item. */ rest?: Record<number, number> };
 export const FRESH: Deeds = { hurt: false, blows: 0, mp: 0, now: [], once: [] };
 export const IVORY = 7115;
 export const LAVASMITH = 19398;
-export const MIRROR = 32115;
-/** The share of a teammate's blow that the Bouclier Miroir takes off and sends on. */
-export const MIRRORED = 75;
 const EVERY = 5;
 
 /** Who wears this item, when it is a player still standing. */
@@ -21,10 +18,8 @@ function wearer(d: Duel, id: number, item: number): Seat | null {
   return t && t.hp > 0 && t.hero.worn?.includes(item) ? -id : null;
 }
 
-/** What is left of an attack once the Ivoire looked at it: half of one out of five, none of it for a blow taken for somebody else, or shared. The Bouclier Miroir, for the first blow of a teammate each turn. */
-export function ivory(d: Duel, id: number, side: Side, n: number, by: number): number {
-  const glass = by === id ? null : wearer(d, id, MIRROR);
-  if (glass !== null && side === sideOf(glass)) return d.deeds?.[glass]?.now.includes(MIRROR * 10 + 1) ? n : Math.floor((n * (100 - MIRRORED)) / 100);
+/** What is left of an attack once the Ivoire looked at it: half of one out of five. Nothing for a blow taken for somebody else, or shared. */
+export function ivory(d: Duel, id: number, side: Side, n: number): number {
   const seat = wearer(d, id, IVORY);
   if (seat === null || side === sideOf(seat) || ((d.deeds?.[seat]?.took ?? 0) + 1) % EVERY) return n;
   return coverOf(d, id) !== id || d.active.some((a) => a.who === id && a.stat === "communion" && a.wait === 0) ? n : Math.floor(n / 2);
