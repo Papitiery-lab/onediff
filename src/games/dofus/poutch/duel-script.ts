@@ -214,6 +214,10 @@ class Run {
   /** Those teleported, or who swapped places. */
   ported = new Set<number>();
   private fresh = new Set<number>();
+  /** Lines told to come now play: their turns count from here. */
+  due = false;
+  /** The turn of a player ends. */
+  dusk = false;
   private running = new Set<Hook>();
   private blown = new Set<number>();
   /** Combo of the bombs that go off, in %, by bomb. */
@@ -239,7 +243,11 @@ class Run {
   }
   private seatOf(id: number): Seat { return id <= 0 ? -id : Math.max(0, this.d.players.findIndex((t) => t.mates.some((m) => m.n === id))); }
   private held(L: Launch, l: Line, who: number, stat: BuffStat, value: number, more: Partial<Held> = {}): Held {
-    return { who, seat: this.seatOf(L.by), stat, value, turns: l.turns < 0 ? -1 : Math.max(1, l.turns), wait: l.wait, spell: L.rank.spell, n: l.n, ...(L.root !== L.rank.spell ? { root: L.root } : {}), ...(l.firm ? { firm: true as const } : {}), ...(L.by > 0 && l.turns < 0 ? { from: L.by } : {}), ...more };
+    const seat = this.seatOf(L.by);
+    const h: Held = { who, seat, stat, value, turns: l.turns < 0 ? -1 : Math.max(1, l.turns), wait: l.wait, spell: L.rank.spell, n: l.n, ...(L.root !== L.rank.spell ? { root: L.root } : {}), ...(l.firm ? { firm: true as const } : {}), ...(L.by > 0 && l.turns < 0 ? { from: L.by } : {}), ...more };
+    // AP and MP won while somebody else plays, or from a summons whose turn ends (it plays after its master), are for the next turn: they would be gone before any use. TO CHECK in the game.
+    const later = this.d.playing !== seat ? !this.due : this.dusk && L.by > 0 && who !== L.by;
+    return (stat === "ap" || stat === "mp") && value > 0 && h.turns === 1 && h.wait === 0 && later ? { ...h, turns: 2 } : h;
   }
   private note(x: { id: number; at: Cell }, kind: Note["kind"], n: number, spell: number, more: Partial<Note> = {}) { if (n) this.notes.push({ id: x.id, at: x.at, kind, n, spell, by: this.source, ...more }); }
 
@@ -249,26 +257,31 @@ class Run {
     const depth = o.depth ?? 0;
     if (!rank || depth > DEEP || this.left-- <= 0 || this.d.over !== null) return;
     if (depth && !meets(this.d, by, rank.needs)) return;
-    const all = bodiesOf(this.d);
-    const me = all.find((b) => b.id === by) ?? { ...ghost(this.d, by), at: aim, side: sideOf(this.seatOf(by)) };
+    const there = bodiesOf(this.d);
+    const me = there.find((b) => b.id === by) ?? { ...ghost(this.d, by), at: aim, side: sideOf(this.seatOf(by)) };
     if (depth && (rank.perTurn !== null || rank.perTarget !== null)) {
       // A spell set off by another one has its own limits.
       const casts = this.unit(by)?.casts ?? [];
-      const on = all.find((b) => same(b.at, aim))?.id ?? null;
-      const now = casts.filter((c) => c.spell === spell && c.turn === this.d.turn);
+      const on = there.find((b) => same(b.at, aim))?.id ?? null;
+      // The ranks of a spell of the data are its steps: each one counts for itself.
+      const now = casts.filter((c) => c.spell === spell && c.turn === this.d.turn && (c.grade === undefined || c.grade === rank.grade));
       if ((rank.perTurn !== null && now.length >= rank.perTurn) || (rank.perTarget !== null && now.filter((c) => c.on === on).length >= rank.perTarget)) return;
-      this.d = { ...this.d, players: alter(this.d.players, by, (x) => ({ ...x, casts: [...x.casts, { spell, turn: this.d.turn, on }] })) };
+      this.d = { ...this.d, players: alter(this.d.players, by, (x) => ({ ...x, casts: [...x.casts, { spell, turn: this.d.turn, on, grade: rank.grade }] })) };
     }
     const L: Launch = { rank, root: o.root ?? spell, by, from: o.from ?? me.at, aim, crit: !!o.crit, depth, cause: o.cause ?? null, sum: { n: 0 }, odds: o.odds ?? 1, gate: o.gate ?? null };
     const S = statesOf(this.d);
     const shields = shieldsIn(this.d);
     const before = this.d;
+    const newborn = new Set(this.fresh);
     const tokens: Tokens = { d: before, source: L.cause?.source ?? null, swapped: this.swapped, born: new Set(this.fresh), shields, through: L.gate !== null };
     const lines = L.crit && rank.crit ? rank.crit : rank.lines;
     for (const [i, l] of this.drawn(lines)) {
       if (!allows(before, l.who, me, S)) continue;
       const waits = l.on !== null;
       const mask = waits ? lasting(l.who) : l.who;
+      // What this very spell has just put on the board counts for the lines that are for it.
+      const all = l.who.born === true && this.fresh.size > newborn.size ? bodiesOf(this.d) : there;
+      if (all !== there) tokens.born = new Set(this.fresh);
       // What answers the one who set it off finds it wherever it stands.
       let to = all.filter((x) => (x.hp > 0 || x.id === L.by) && fits(mask, x, me, S, tokens, mask.carried ? x.on === by : (x.on === null || l.high) && (inLine(l, L.from, aim, x.at) || (mask.source === true && l.shape === POINT))) && (o.only === undefined || x.id === o.only || (x.id === by && l.who.kinds.includes("C"))));
       if (l.unless) to = to.filter((x) => !l.unless!.some((s) => has(S, x.id, s)));
@@ -642,7 +655,7 @@ class Run {
           lay([this.held(L, l, x.id, stat, -n)]);
           this.note(x, stat, -n, L.root, odds ? { odds } : {});
           if (mine) { lay([this.held(L, l, by.id, stat, n, { turns: 1, n: l.n + 500 })]); this.note(by, stat, n, L.root, odds ? { odds } : {}); }
-          if (mine && n >= 0.5) this.fire(by.id, [stat === "ap" ? "CAPAS" : "CMPAS"], { source: x.id, n });
+          if ((mine || dodge) && n >= 0.5) this.fire(by.id, [stat === "ap" ? "CAPAS" : "CMPAS"], { source: x.id, n });
         }
         // Trying is enough for whoever waits for it.
         this.fire(x.id, [stat === "ap" ? "APA" : "MPA"], this.cause(L, n));
@@ -998,6 +1011,7 @@ export function turnedIn(d: Duel, seat: Seat, when: "start" | "end", roll: Roll)
   const fires = when === "start" && firesOf(d).length > 0;
   if (!scripted(d) && !fires) return { duel: d, notes: [] };
   const r = new Run(d, roll, "turn");
+  r.dusk = when === "end";
   for (const x of unitsOf(d).filter((u) => u.seat === seat)) {
     r.fire(x.id, when === "start" ? ["TB", "ATB"] : ["TE"], { source: x.id, n: 0 });
     if (fires) r.scorch(x.id, [unitOf(r.d, x.id)?.at ?? x.at]);
@@ -1011,6 +1025,7 @@ export function dueIn(d: Duel, seat: Seat, roll: Roll): Told {
   const list = d.active.filter((a) => a.stat === "hook" && a.seat === seat && a.wait === 0 && a.hook!.line.on?.[0] === LATER);
   if (!list.length) return { duel: d, notes: [] };
   const r = new Run({ ...d, active: d.active.filter((a) => !list.includes(a)) }, roll, "turn");
+  r.due = true;
   for (const a of list) if (fitsNow(r.d, a.hook!.line.who, a.who, a.hook!.by, null)) r.wake(a, null);
   return r.told();
 }
