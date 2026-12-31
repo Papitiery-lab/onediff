@@ -26,8 +26,6 @@ export const NOTES: ReleaseNote[] = [
       {
         title: b("Dofus", "Dofus"),
         items: [
-          b("Kolizéum d'entraînement en 2v2 et 3v3 : tu peux maintenant jouer toi-même tous les personnages de ton équipe, chacun à son tour. Choisis « Moi » sous ton équipe avant de lancer le combat.", "Training Kolizeum in 2v2 and 3v3: you can now play every character of your team yourself, each in turn. Choose \"Me\" under your team before starting the fight."),
-          b("Au doigt, viser est plus simple : touche une cible pour voir ce que ferait ton sort, puis « Lancer » pour valider. Plus rien ne s'affiche ni ne part avant.", "Aiming with a finger is easier: tap a target to see what your spell would do, then \"Cast\" to confirm. Nothing shows or goes off before that."),
           b("Partager un build Dofus donne maintenant un lien court, facile à coller sur Discord ou en jeu. Tes anciens liens marchent toujours.", "Sharing a Dofus build now gives a short link, easy to paste on Discord or in game. Your older links still work."),
           b("Les armes qui poussent ou attirent le font maintenant au Poutch et au Kolizéum : la Lance-Éclair de Menalt envoie sa cible 3 cases plus loin, dégâts de poussée compris.", "Weapons that push or pull now do so in the training and in Kolizeum: Menalt's Lightning Spear sends its target 3 cells away, pushback damage included."),
           b("L'Iop de l'ordinateur lance Maîtrise d'Arme avant de frapper avec son arme. En Feu, il joue Tumulte et Conquête. Son Eniripsa met Peinture de Guerre sur l'adversaire que l'Iop va pousser.", "The computer's Iop casts Weapon Skill before striking with its weapon. In Fire, it plays Tumult and Conquest. Its Eniripsa puts Warpaint on the opponent the Iop is about to push."),

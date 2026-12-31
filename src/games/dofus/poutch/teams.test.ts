@@ -132,7 +132,6 @@ describe("the computer in a team", () => {
   it("heals a teammate in danger", () => {
     const e = hero(ENI);
     const d = down(four([e, hero(IOP), hero(IOP), hero(IOP)], [A, by(9), by(2), by(9, 1)]), 2, 700);
-    // Plenty of time to think: the whole suite runs at once on a busy machine.
-    expect(unitOf(play(d, 2000), heroId(2))!.hp).toBeGreaterThan(700);
-  }, 20_000);
+    expect(unitOf(play(d, 500), heroId(2))!.hp).toBeGreaterThan(700);
+  });
 });

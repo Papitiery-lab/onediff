@@ -9,7 +9,7 @@ import { buildName } from "../gallery";
 import { newBuild, type Build } from "../model";
 import { AnkamaCredit } from "./ankama-credit";
 import { arenaFor, ARENAS } from "../poutch/arenas";
-import { plays, randomFoe, redrawn, resized, type AnyBuild, type Fighter, type Setup } from "../poutch/setup";
+import { randomFoe, redrawn, resized, type AnyBuild, type Fighter, type Setup } from "../poutch/setup";
 import { ArenaPicker, ArenaPlan } from "./arena-picker";
 import { ClassFigure } from "./class-figure";
 import { firstBuild, FOES, iconsOf, LENT, rivalBuild, suits } from "./fight-builds";
@@ -27,13 +27,9 @@ const reveal = (el: HTMLDivElement | null) => el?.scrollIntoView({ block: "start
 
 /** How many a side a Kolizeum fight can have. */
 const SIZES = [1, 2, 3] as const;
-/** Whether the visitor played their whole team last time, kept in the browser. */
-const WHOLE_KEY = "1diff:dofus:equipe-entiere";
-const lastWhole = () => { try { return localStorage.getItem(WHOLE_KEY) === "1"; } catch { return false; } };
-const keepWhole = (on: boolean) => { try { localStorage.setItem(WHOLE_KEY, on ? "1" : "0"); } catch {} };
 /** A first fight: the character of the Poutch against someone drawn at random. */
 export const newSetup = (me: Fighter, builds: ReadonlyMap<string, AnyBuild>, cat: Catalog, arena: number | null): Setup =>
-  ({ seats: [me, randomFoe(FOES, cat.classes.map((c) => c.s), builds.get(me.buildId)?.level ?? 200, me.cls, Math.random)], arena: arena ?? ARENAS[0].id, skill: SKILLS[1], whole: lastWhole() });
+  ({ seats: [me, randomFoe(FOES, cat.classes.map((c) => c.s), builds.get(me.buildId)?.level ?? 200, me.cls, Math.random)], arena: arena ?? ARENAS[0].id, skill: SKILLS[1] });
 
 /** The teammates of the last fight, kept in the browser: a duo that plays together finds itself again. */
 const MATES_KEY = "1diff:dofus:coequipiers";
@@ -120,14 +116,6 @@ export function FightLobby({ mode, first, cat, builds, saved, onEdit, onPoutch, 
         {foe > 0 && <button type="button" onClick={draw} aria-label={t("koliDraw")} title={t("koliDraw")} className="flex h-11 min-w-11 items-center justify-center gap-2 rounded-lg border border-white/20 px-2 text-sm font-semibold hover:border-white/50"><Dices className="size-5" aria-hidden /><span className="max-sm:hidden">{t("koliDraw")}</span></button>}
       </div>
       {setup.seats.map((_, i) => i % 2 === foe && member(i))}
-      {!foe && (
-        <div role="radiogroup" aria-label={t("koliMatePlayed")} className="space-y-1">
-          <p className="text-xs font-semibold">{t("koliMatePlayed")}</p>
-          <div className="flex gap-1.5">
-            {([true, false] as const).map((on) => <button key={String(on)} type="button" role="radio" aria-checked={!!setup.whole === on} onClick={() => { keepWhole(on); setSetup({ ...setup, whole: on }); }} className={cn("min-h-11 min-w-0 flex-1 rounded-lg px-1 text-xs font-semibold sm:text-sm", !!setup.whole === on ? "bg-info text-white" : "bg-white/10 hover:bg-white/20")}>{t(on ? "koliByMe" : "koliByComputer")}</button>)}
-          </div>
-        </div>
-      )}
     </section>
   );
   const fighter = (who: 0 | 1) => {
@@ -181,11 +169,11 @@ export function FightLobby({ mode, first, cat, builds, saved, onEdit, onPoutch, 
           </div>
         )}
         {saved.length === 0 && <p className="text-xs text-muted-foreground">{t("koliNoBuilds")}</p>}
-        <GearChoice key={f.cls} computer={!plays(setup, who)} value={f.buildId} cls={f.cls} cat={cat} saved={[]} pasted={mine && !LENT.some((o) => o.id === mine.id) && !saved.some((o) => o.id === mine.id) ? mine : null} onChoose={(id) => change(who, { buildId: id })} />
-        {plays(setup, who) && (
+        <GearChoice key={f.cls} computer={who > 0} value={f.buildId} cls={f.cls} cat={cat} saved={[]} pasted={mine && !LENT.some((o) => o.id === mine.id) && !saved.some((o) => o.id === mine.id) ? mine : null} onChoose={(id) => change(who, { buildId: id })} />
+        {who === 0 && (
           <>
             <button type="button" onClick={() => setSpells(!spells)} aria-expanded={spells} className="flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-white/25 px-3 text-sm font-semibold hover:border-white/50 aria-expanded:border-info"><Sparkles className="size-4" aria-hidden />{t("spellsChange")}<ChevronDown className={cn("size-4 transition-transform", spells && "rotate-180")} aria-hidden /></button>
-            {spells && <SpellPicker build={{ ...newBuild(""), ...(mine as Build | null), cls: f.cls, spells: !mine?.cls || mine.cls === f.cls ? mine?.spells : undefined, deck: mine?.cls === f.cls ? mine.deck : undefined }} name={mine ? buildName(mine, lang) : t("poutchNoGear")} cat={cat} onChange={(l) => onEdit(mine, f.cls, l, "spells", (id) => setSetup((s) => ({ ...s, seats: s.seats.map((x, i) => (i === who ? { ...x, buildId: id } : x)) })))} />}
+            {spells && <SpellPicker build={{ ...newBuild(""), ...(mine as Build | null), cls: f.cls, spells: !mine?.cls || mine.cls === f.cls ? mine?.spells : undefined, deck: mine?.cls === f.cls ? mine.deck : undefined }} name={mine ? buildName(mine, lang) : t("poutchNoGear")} cat={cat} onChange={(l) => onEdit(mine, f.cls, l, "spells", (id) => setSetup((s) => ({ ...s, seats: s.seats.map((x, i) => (i === 0 ? { ...x, buildId: id } : x)) })))} />}
           </>
         )}
       </div>
