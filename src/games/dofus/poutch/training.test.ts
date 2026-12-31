@@ -36,13 +36,6 @@ describe("the training with the rules of the fight", () => {
     expect(r.range).toMatchObject({ min: 28, max: 32 });
     expect(key(r.after.dummy!)).toBe(key(by(4)));
   });
-  it("takes off what the dummy keeps out of a blow beside it, and nothing of the others", () => {
-    const res = { pct: five(0), flat: five(0), push: 0 };
-    const near = go(start(20), "Estoc Brûlant", by(1)).range!;
-    const kept = go(start(20, by(1), { res: { ...res, melee: 50 } }), "Estoc Brûlant", by(1)).range!;
-    expect([kept.min, kept.max]).toEqual([Math.floor(near.min / 2), Math.floor(near.max / 2)]);
-    expect(go(start(20, by(1), { res: { ...res, ranged: 50 } }), "Estoc Brûlant", by(1)).range).toEqual(near);
-  });
   it("keeps what the dummy has, and what is under its feet", () => {
     const t = start(20);
     const r = next(go(t, "Crépuscule", by(1)), t);

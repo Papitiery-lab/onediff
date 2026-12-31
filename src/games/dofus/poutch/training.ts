@@ -23,7 +23,7 @@ export type Training = {
   turn: number; spent: { ap: number; mp: number }; active: Active[]; traps: Laid[]; allies: Ally[];
   /** `n`: its line in the log. `by`: who cast it. */
   casts: (Cast & { n: number; by: number })[];
-  res: { pct: PerElement; flat: PerElement; push: number; crit?: number; melee?: number; ranged?: number };
+  res: { pct: PerElement; flat: PerElement; push: number };
   grounds: Ground[]; later: NonNullable<Duel["later"]>;
   /** What the player has left, for a Sacrieur, who gives up life and is worth more without it. Whole unless said. */
   life?: Life;
@@ -51,7 +51,7 @@ const onDummy = (a: Active) => a.stat === "taken" && a.value > 0 && a.who >= 0;
 
 export function duelOf(t: Training): Duel {
   const { res } = t;
-  const still: Sheet = { ap: 12, mp: 6, range: 0, crit: 0, summons: 0, life: ENDLESS, init: 0, atk: { ...t.sheet.atk, chars: { neutral: 0, earth: 0, fire: 0, water: 0, air: 0 } }, aid: NO_AID, res: { pct: res.pct, flat: res.flat, push: res.push, crit: res.crit ?? 0, melee: res.melee ?? 0, ranged: res.ranged ?? 0 } };
+  const still: Sheet = { ap: 12, mp: 6, range: 0, crit: 0, summons: 0, life: ENDLESS, init: 0, atk: { ...t.sheet.atk, chars: { neutral: 0, earth: 0, fire: 0, water: 0, air: 0 } }, aid: NO_AID, res: { pct: res.pct, flat: res.flat, push: res.push, crit: 0, melee: 0, ranged: 0 } };
   const d = newDuel({ heroes: [{ cls: t.cls, sheet: t.sheet, spells: t.spells, ...(t.worn ? { worn: t.worn } : {}), ...(t.cls === SACRIER ? {} : { safe: true as const }) }, { cls: "", sheet: still, spells: [] }], cells: [t.me, t.dummy], walls: t.walls, field: t.field, first: 0 });
   const castsOf = (n: number) => t.casts.filter((c) => c.by === n).map((c) => ({ spell: c.spell, turn: c.turn, on: c.onTarget ? DUMMY : null }));
   const [me, dummy] = d.players;

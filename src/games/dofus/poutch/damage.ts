@@ -32,7 +32,7 @@ export type Attacker = {
   trapPower?: number;
   trapDamage?: number;
 };
-export type Target = { resistPct: PerElement; resistFlat: PerElement; /** Pushback resistance. */ resistPush?: number; /** What the training dummy keeps out: flat on a critical hit, % beside it and from afar. In a fight, `strikeIn` counts them itself. */ held?: { crit: number; melee: number; ranged: number }; /** % more damage taken, from the bonuses cast on it. */ taken?: number };
+export type Target = { resistPct: PerElement; resistFlat: PerElement; /** Pushback resistance. */ resistPush?: number; /** % more damage taken, from the bonuses cast on it. */ taken?: number };
 /** How the hit is given: beside the target, critical, with the weapon instead of a spell. */
 export type HitWith = { melee?: boolean; crit?: boolean; weapon?: boolean; /** Cells between the aimed cell and the target. */ away?: number; /** Base damage added to each line. */ base?: number; /** Share of its MP the attacker has left (all of them unless said). */ mp?: number };
 const whole = (n: number, a: Attacker, t: Target) => n * (1 + (a.finalPct ?? 0) / 100) * (1 + (t.taken ?? 0) / 100);
@@ -66,9 +66,6 @@ export const pushHit = (cells: number, a: Attacker, t: Target) =>
 /** Shapes whose second number is a hole in the middle: "C", "X" and "Q". */
 const RINGS = new Set([67, 88, 81]);
 
-/** What is left of a blow once the critical, melee and ranged resistances have kept their part. */
-const past = (n: number, t: Target, o: HitWith) => (t.held ? Math.max(0, Math.floor(n * (1 - Math.min(100, o.melee ? t.held.melee : t.held.ranged) / 100)) - (o.crit ? t.held.crit : 0)) : n);
-
 /** What a spell deals: its lines added up, or for a random spell from the weakest line to the strongest. */
 export function spellHit(hits: Hit[], random: boolean, a: Attacker, t: Target, o: HitWith = {}): Range3 | null {
   if (!hits.length) return null;
@@ -83,8 +80,7 @@ export function spellHit(hits: Hit[], random: boolean, a: Attacker, t: Target, o
   });
   const min = random ? Math.min(...lines.map((l) => l[0])) : lines.reduce((n, l) => n + l[0], 0);
   const max = random ? Math.max(...lines.map((l) => l[1])) : lines.reduce((n, l) => n + l[1], 0);
-  const [low, high] = [past(min, t, o), past(max, t, o)];
-  return { min: low, max: high, avg: Math.round((low + high) / 2) };
+  return { min, max, avg: Math.round((min + max) / 2) };
 }
 
 /** What one trap deals, and the push it ends with. `before`: the target's weakness and life when it went off, to play the same hit again. */
@@ -106,7 +102,7 @@ export function trapHits(chain: Pick<Sprung, "hits" | "melee" | "away" | "crash"
       const el = elementOf(h.hit.el, by.chars);
       return [h.hit.min, h.hit.max].map((n) => Math.floor(hit(n, el, by, on, { melee: s.melee }) * kept));
     });
-    const [min, max] = [0, 1].map((k) => past(lines.reduce((n, l) => n + l[k], 0), t, { melee: s.melee }));
+    const [min, max] = [0, 1].map((k) => lines.reduce((n, l) => n + l[k], 0));
     const range = lines.length ? { min, max, avg: Math.round((min + max) / 2) } : null;
     if (s.taken) taken += s.taken.n;
     const push = pushHit(s.crash, a, { ...t, taken });

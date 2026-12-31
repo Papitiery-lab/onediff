@@ -17,7 +17,7 @@ import { at, dist, FIELD, inZone, key, reach, same, TRAINING, walk, zoneKnown, t
 import { ARENAS } from "../poutch/arenas";
 import { bonusOf, boosted, nextTurn, per, total, type Active } from "../poutch/bonus";
 import { sheetOf, type Sheet } from "../poutch/sheet";
-import { roundTotals, spellTotals } from "../poutch/rounds";
+import { roundTotals } from "../poutch/rounds";
 import { isMuted, playSound, setMuted, soundOf, type Sound } from "../poutch/sounds";
 import { bonusesOf, solver, stack, type Best } from "../poutch/chain";
 import { covers, play, seenBy, seenByPlayer, stepTo, type Laid, type Moved, type Places, type Sprung } from "../poutch/moves";
@@ -157,7 +157,7 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
   const [kept, setKept] = useState<Kept>(null);
   const [log, setLog] = useState<Line[]>([]);
   const [hpMax, setHpMax] = useState(5000);
-  const [res, setRes] = useState({ pct: per(() => 0), flat: per(() => 0), push: 0, crit: 0, melee: 0, ranged: 0 });
+  const [res, setRes] = useState({ pct: per(() => 0), flat: per(() => 0), push: 0 });
   const [fx, setFx] = useState<Fx | null>(null);
   const [aimed, setAimed] = useState<Cell | null>(null);
   // The best turn found, and the state of the fight it was found for.
@@ -217,7 +217,7 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
   const { active, rest } = kept ?? opening ?? { active: [], rest: { last: 0, on: [] } };
   const setActive = (list: Active[]) => setKept({ active: list, rest });
   const icons = useMemo(() => (cat ? iconsOf(build, cat) : {}), [cat, build]);
-  const tgt: Target = { resistPct: res.pct, resistFlat: res.flat, resistPush: res.push, held: { crit: res.crit, melee: res.melee, ranged: res.ranged }, taken: total(active.filter((a) => a.who === DUMMY || a.value > 0), "taken") };
+  const tgt: Target = { resistPct: res.pct, resistFlat: res.flat, resistPush: res.push, taken: total(active.filter((a) => a.who === DUMMY || a.value > 0), "taken") };
 
   // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => setMute(isMuted()), []);
@@ -764,23 +764,6 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
       ))}
     </ol>
   );
-  const perSpell = spellTotals(strikes);
-  const all = perSpell.reduce((n, s) => n + s.avg, 0);
-  /** What each spell dealt since the start, and its share. */
-  const spellBars = (most: number) => (
-    <ol className="space-y-1.5 text-[13px]">
-      {perSpell.slice(0, most).map((s) => (
-        <li key={s.name} className="flex items-center gap-2">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          {s.img ? <img src={s.img} alt="" width={24} height={24} className="size-6 shrink-0 rounded" /> : <span className="w-6 shrink-0" />}
-          <span className="min-w-0 flex-1">
-            <span className="flex justify-between gap-2"><span className="truncate" title={s.name}>{s.name}{s.count > 1 && <span className="text-muted-foreground"> ×{s.count}</span>}</span><b className="shrink-0 tabular-nums">≈ {s.avg}</b></span>
-            <span className="mt-0.5 block h-1.5 overflow-hidden rounded-full bg-white/10" aria-hidden><span className="block h-full rounded-full bg-info transition-[width] duration-500" style={{ width: `${(s.avg / all) * 100}%` }} /></span>
-          </span>
-        </li>
-      ))}
-    </ol>
-  );
   const journal = (
     <>
       {log.length === 0 ? (
@@ -907,8 +890,6 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
         <section aria-label={t("poutchByRound")} style={{ top: topH + 8 }} className={cn(GLASS, "absolute right-3 z-10 w-[210px] space-y-2 p-3 max-lg:hidden")}>
           <h2 className="text-sm font-bold">{t("poutchByRound")}</h2>
           {roundBars}
-          <h2 className="pt-1 text-sm font-bold">{t("poutchBySpell")}</h2>
-          {spellBars(5)}
           <button type="button" onClick={() => toggle("compare")} className="h-10 w-full rounded-lg border border-white/20 text-[13px] font-semibold hover:border-white/50">{t("poutchCompare")}</button>
         </section>
       )}
@@ -1006,7 +987,7 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
           {open === "map" && <><ArenaPicker value={arenaId} onChange={chooseArena} /><AnkamaCredit /></>}
           {open === "journal" && (
             <>
-              {hits.length > 0 && <section aria-label={t("poutchByRound")} className="space-y-2"><h3 className="text-sm font-bold">{t("poutchByRound")}</h3>{roundBars}<h3 className="pt-1 text-sm font-bold">{t("poutchBySpell")}</h3>{spellBars(20)}</section>}
+              {hits.length > 0 && <section aria-label={t("poutchByRound")} className="space-y-2"><h3 className="text-sm font-bold">{t("poutchByRound")}</h3>{roundBars}</section>}
               <button type="button" onClick={() => setOpen("compare")} className="h-11 w-full rounded-lg border border-white/20 text-sm font-semibold">{t("poutchCompare")}</button>
               {journal}
               <AnkamaCredit />
@@ -1185,11 +1166,9 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
           <label className="grid grid-cols-[1fr_110px] items-center gap-2 text-sm">{t("poutchHpTotal")}
             <input inputMode="numeric" value={hpMax} onChange={(e) => setHpMax(Math.max(1, num(e.target.value, 99999)))} className={cn(FIELD_CLS, "text-right")} />
           </label>
-          {([["push", "pushRes", 999], ["crit", "critRes", 999], ["melee", "meleeRes", 100], ["ranged", "rangedRes", 100]] as const).map(([k, stat, most]) => (
-            <label key={k} className="grid grid-cols-[1fr_110px] items-center gap-2 text-sm"><StatText k={stat}>{t(`stat.${stat}`)}{most === 100 && " (%)"}</StatText>
-              <input inputMode="numeric" value={res[k]} onChange={(e) => setRes({ ...res, [k]: num(e.target.value, most) })} className={cn(FIELD_CLS, "text-right")} />
-            </label>
-          ))}
+          <label className="grid grid-cols-[1fr_110px] items-center gap-2 text-sm"><StatText k="pushRes">{t("stat.pushRes")}</StatText>
+            <input inputMode="numeric" value={res.push} onChange={(e) => setRes({ ...res, push: num(e.target.value, 999) })} className={cn(FIELD_CLS, "text-right")} />
+          </label>
           <table className="w-full text-sm">
             <thead><tr className="text-xs text-muted-foreground [&>th]:pb-1 [&>th]:font-normal"><th scope="col" className="text-left">{t("elementsTitle")}</th><th scope="col" className="w-24 text-left">{t("poutchResPct")}</th><th scope="col" className="w-24 pl-2 text-left">{t("poutchResFlat")}</th></tr></thead>
             <tbody>
