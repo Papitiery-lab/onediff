@@ -35,11 +35,12 @@ const duel = (me: Hero, to: Cell) => newDuel({ heroes: [me, wall], cells: [A, to
 
 describe("the Iop of the computer sets up its big turn", () => {
   it("borrows AP from the next turn with Précipitation when that brings somebody down", () => {
-    const all: Hero = { cls: "8", sheet: sheet(), spells: takenBy(spellsOf(8), null, "iop", sheet(), false) };
-    const team = (hp: number) => { const d = { ...newDuel({ heroes: [all, wall, wall, wall], cells: [A, by(3), by(-3), by(9)], walls: new Set<string>(), first: 0 }), turn: 3 }; return { ...d, players: d.players.map((p, i) => (i === 1 ? { ...p, hp } : p)) }; };
-    // More than its 12 AP deal, less than 15 AP do.
-    const most = 9000 - unitOf(played(team(9000)).end, heroId(1))!.hp;
-    const { names, end } = played(team(Math.round(most * 1.04)));
+    const blows = ["Pression", "Concentration", "Accumulation"];
+    const team = (hp: number, ap: number, names: string[]) => { const d = { ...newDuel({ heroes: [only(8, names, { ap }), wall, wall, wall], cells: [A, by(2), by(-3), by(9)], walls: new Set<string>(), first: 0 }), turn: 3 }; return { ...d, players: d.players.map((p, i) => (i === 1 ? { ...p, hp } : p)) }; };
+    const dealt = (ap: number) => 9000 - unitOf(played(team(9000, ap, blows)).end, heroId(1))!.hp;
+    const [plain, more] = [dealt(12), dealt(15)];
+    expect(more).toBeGreaterThan(plain);
+    const { names, end } = played(team(Math.round((plain + more) / 2), 12, [...blows, "Précipitation"]));
     expect(names).toContain("Précipitation");
     expect(unitOf(end, heroId(1))).toBeUndefined();
   });
