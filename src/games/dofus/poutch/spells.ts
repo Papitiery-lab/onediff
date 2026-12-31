@@ -244,13 +244,13 @@ export function waitOf(s: Pick<SimSpell, "id" | "cooldown" | "firstTurn">, turn:
 }
 
 /** The cast limit that stops a spell now, or null. */
-export function limitOf(s: SimSpell, now: { ap: number; turn: number; casts: Cast[]; onTarget: boolean }): Limit | null {
+export function limitOf(s: SimSpell, now: { ap: number; turn: number; casts: Cast[]; onTarget: boolean }, /** Its cost, when something changed it. */ ap = s.ap): Limit | null {
   const mine = now.casts.filter((c) => c.spell === s.id);
   const here = mine.filter((c) => c.turn === now.turn);
   if (now.turn <= s.firstTurn) return "early";
   if (s.perTurn !== null && here.length >= s.perTurn) return "turn";
   if (s.perTarget !== null && now.onTarget && here.filter((c) => c.onTarget).length >= s.perTarget) return "target";
   if (s.cooldown > 0 && mine.some((c) => now.turn - c.turn < s.cooldown)) return "cooldown";
-  if (s.ap > now.ap) return "ap";
+  if (ap > now.ap) return "ap";
   return null;
 }

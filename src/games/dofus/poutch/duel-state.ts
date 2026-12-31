@@ -17,7 +17,6 @@ import { worthOf, type Ally, type Summoner, type Worth } from "./summons";
  * computer can try things out. Same formulas as the Poutch, and just as provisional.
  *
  * This file: who is on the board and what they are worth. duel-effects.ts: heals, shields, AP and MP taken, poisons, traps. duel.ts: what a player can do.
- * Not played, and said on the screen: carrying and throwing, damage taken for or shared with another, the states that only one class uses (Téléfrag, Rage...), and what a spell does to one's own side.
  */
 export type Side = 0 | 1;
 /** Where a player sits: 0 and 1 face each other, then 2 (with 0), 3 (with 1), and so on. */
@@ -58,6 +57,8 @@ export type Duel = {
   bells?: Record<string, number[]>;
   /** What the items of each player remember, by seat (duel-relics.ts). */
   deeds?: Record<number, Deeds>;
+  /** Only where nothing is left to luck, in the training: AP and MP still go one whole point at a time, and what the average leaves over counts for the next try. By fighter and stat. */
+  owed?: Record<string, number>;
 };
 /** Anyone on the board, as it is now, bonuses included. Heroes are 0, -1, -2 and so on by seat, summons count from 1. */
 export type Unit = { /** Who carries it. */ on: number | null; /** Level of Souffrance, 0 for whoever is no Sacrieur nor one of its Swords. */ pain: number; /** Life that no heal gives back any more. */ eroded: number; id: number; side: Side; /** Its own, or that of its summoner. */ seat: Seat; hero: boolean; at: Cell; before: Cell | null; hp: number; max: number; /** Life points its shields still take. */ shield: number; ap: number; mp: number; /** AP and MP of a full turn, before any loss. */ full: { ap: number; mp: number }; range: number; crit: number; atk: Attacker; res: Target; /** % less damage from beside, and from afar. */ guard: { melee: number; ranged: number }; aid: Aid; /** Its states. */ is: Readonly<Record<State, boolean>>; /** Where the other side believes it is. */ last: Cell; /** Heals it gets, in % more or less. */ healed: number; /** Flat resistance to critical hits. */ critRes: number; spells: SimSpell[]; casts: Done[]; mate: Mate | null };
@@ -128,32 +129,60 @@ export function coverOf(d: Duel, id: number): number {
   return d.grounds.find((g) => g.cover !== undefined && g.cover !== id && onGround(g, x.at) && unitOf(d, g.cover)?.side === x.side)?.cover ?? id;
 }
 
+type Own = Pick<Sheet, "atk" | "ap" | "mp" | "range" | "crit" | "aid"> & { res: unknown };
+/** What a sheet becomes under these bonuses. */
+function figure(own: Own, bonus: Active[], r: Sheet["res"] | null) {
+  const sum = tally(bonus);
+  const atk = boosted(own.atk, bonus);
+  const aid = aidOf(own.aid, atk.chars.air);
+  const all = sum("res");
+  const armor = sum("armor");
+  const pct = r ? r.pct : (own as Worth).res;
+  return {
+    atk, ap: own.ap + sum("ap"), mp: own.mp + sum("mp"), full: { ap: own.ap + gains(bonus, "ap"), mp: own.mp + gains(bonus, "mp") }, range: own.range + sum("range"), crit: own.crit + sum("crit"), vit: sum("vit"), shield: sum("shield"),
+    aid: { ...aid, heal: aid.heal + sum("heal"), lock: aid.lock + sum("lock"), flee: aid.flee + sum("flee"), apDodge: aid.apDodge + sum("apDodge"), mpDodge: aid.mpDodge + sum("mpDodge"), apLoss: aid.apLoss + sum("apLoss"), mpLoss: aid.mpLoss + sum("mpLoss") },
+    is: Object.fromEntries(STATE_KINDS.map((k) => [k, sum(k) > 0])) as Record<State, boolean>, healed: sum("healTaken"), critRes: (r?.crit ?? 0) + sum("critRes"), guard: { melee: (r?.melee ?? 0) + sum("meleeRes"), ranged: (r?.ranged ?? 0) + sum("rangedRes") },
+    res: { resistPct: bonus.length ? per((e) => pct[e] + all + (e === "neutral" ? 0 : sum(RES_OF[e]))) : pct, resistFlat: armor ? per((e) => (r?.flat[e] ?? 0) + armor) : r ? r.flat : NONE, resistPush: (r?.push ?? 0) + sum("pushRes"), taken: sum("taken") },
+  };
+}
+/** The last figures of each sheet: most casts change the bonuses of nobody, and the computer tries thousands of them a turn. */
+const drawn = new WeakMap<object, { bonus: Active[]; f: ReturnType<typeof figure> }[]>();
+function figures(own: Own, bonus: Active[], r: Sheet["res"] | null) {
+  let l = drawn.get(own);
+  if (!l) drawn.set(own, (l = []));
+  const known = l.find((o) => o.bonus.length === bonus.length && o.bonus.every((b, i) => b === bonus[i]));
+  if (known) return known.f;
+  const f = figure(own, bonus, r);
+  l.unshift({ bonus, f });
+  if (l.length > 16) l.pop();
+  return f;
+}
 const seenUnits = new WeakMap<Duel, Unit[]>();
+/** The same fighter under the same bonuses, from one fight to the next. */
+const shown = new WeakMap<Alive, { active: Duel["active"]; grounds: Duel["grounds"]; hp: number; id: number; unit: Unit }>();
 /** Everybody still standing. */
 export function unitsOf(d: Duel): Unit[] {
   const known = seenUnits.get(d);
   if (known) return known;
+  // A Lance on the ground protects those around it: there, who stands where counts for everybody.
+  const armed = d.players.some((t) => t.hero.cls === "forgelance");
   const list = d.players.flatMap((t, seat): Unit[] => {
     const side = sideOf(seat);
-    const of = (id: number, own: Pick<Sheet, "atk" | "ap" | "mp" | "range" | "crit" | "aid">, x: Alive, mate: Mate | null): Unit => {
+    const of = (id: number, own: Own, x: Alive, mate: Mate | null): Unit => {
+      const last = shown.get(x);
+      if (last && last.active === d.active && last.grounds === d.grounds && last.hp === t.hp && last.id === id && !armed) return last.unit;
+      const unit = draw(id, own, x, mate);
+      shown.set(x, { active: d.active, grounds: d.grounds, hp: t.hp, id, unit });
+      return unit;
+    };
+    const draw = (id: number, own: Own, x: Alive, mate: Mate | null): Unit => {
       const pain = painIn(t, mate);
       const worn = [...bonusOf(d.active, id), ...painful(id, pain), ...auraOf(d, { id, side, hero: !mate, at: x.at }), ...guardOf(d, { id, side, hero: !mate, at: x.at })];
       const bonus = [...worn, ...(d.grounds.length ? armoursOf(d, { id, side, at: x.at }, !mate && t.hero.cls === FECA, worn) : [])];
-      const sum = tally(bonus);
-      const r = t.hero.sheet.res;
-      const atk = boosted(own.atk, bonus);
-      const aid = aidOf(own.aid, atk.chars.air);
-      const all = sum("res");
-      const armor = sum("armor");
-      const pct = mate ? worth(t, mate).res : r.pct;
-      const is = Object.fromEntries(STATE_KINDS.map((k) => [k, sum(k) > 0])) as Record<State, boolean>;
-      const full = { ap: own.ap + gains(bonus, "ap"), mp: own.mp + gains(bonus, "mp") };
+      const f = figures(own, bonus, mate ? null : t.hero.sheet.res);
       return {
-        on: x.on ?? null, pain, eroded: mate ? 0 : Math.max(0, t.hero.sheet.life + sum("vit") - x.max), id, side, seat, hero: !mate, at: x.at, before: x.before, hp: x.hp, max: x.max, shield: sum("shield"), full, ap: Math.max(0, own.ap + sum("ap") - x.spent.ap), mp: Math.max(0, own.mp + sum("mp") - x.spent.mp),
-        range: own.range + sum("range"), crit: own.crit + sum("crit"), atk, casts: x.casts, mate,
-        aid: { ...aid, heal: aid.heal + sum("heal"), lock: aid.lock + sum("lock"), flee: aid.flee + sum("flee"), apDodge: aid.apDodge + sum("apDodge"), mpDodge: aid.mpDodge + sum("mpDodge"), apLoss: aid.apLoss + sum("apLoss"), mpLoss: aid.mpLoss + sum("mpLoss") },
-        is, last: is.hidden && x.last ? x.last : x.at, healed: sum("healTaken"), critRes: (mate ? 0 : r.crit) + sum("critRes"), guard: { melee: (mate ? 0 : r.melee) + sum("meleeRes"), ranged: (mate ? 0 : r.ranged) + sum("rangedRes") },
-        res: { resistPct: d.grounds.length || all ? per((e) => pct[e] + all + (e === "neutral" ? 0 : sum(RES_OF[e]))) : pct, resistFlat: armor ? per((e) => (mate ? 0 : r.flat[e]) + armor) : mate ? NONE : r.flat, resistPush: (mate ? 0 : r.push) + sum("pushRes"), taken: sum("taken") },
+        on: x.on ?? null, pain, eroded: mate ? 0 : Math.max(0, t.hero.sheet.life + f.vit - x.max), id, side, seat, hero: !mate, at: x.at, before: x.before, hp: x.hp, max: x.max, shield: f.shield, full: f.full, ap: Math.max(0, f.ap - x.spent.ap), mp: Math.max(0, f.mp - x.spent.mp),
+        range: f.range, crit: f.crit, atk: f.atk, casts: x.casts, mate, aid: f.aid, is: f.is, last: f.is.hidden && x.last ? x.last : x.at, healed: f.healed, critRes: f.critRes, guard: f.guard, res: f.res,
         spells: mate ? creatureSpellsOf(mate.creature.spells) : t.hero.spells,
       };
     };
@@ -187,14 +216,19 @@ export function seenFrom(d: Duel, u: Unit): Places {
     allies: unitsOf(d).filter((x) => x.id !== u.id && x.on === null && x.id !== heroId(seat)).map((x) => ({ n: x.id, at: x.at, before: x.before, ...(x.side !== u.side ? { foe: true as const } : {}), ...(x.mate?.creature.rooted ? { rooted: true as const } : {}), ...(x.mate?.creature.still ? { still: true as const } : {}) })),
   };
 }
+/** The same list when nothing in it changed. */
+const map = <T>(l: T[], f: (x: T) => T): T[] => { const next = l.map(f); return next.every((x, i) => x === l[i]) ? l : next; };
+export const only = <T>(l: T[], f: (x: T) => boolean): T[] => (l.every(f) ? l : l.filter(f));
 /** Puts everybody where the movements left them. */
 export function placed(d: Duel, u: Unit, m: Moved): Duel["players"] {
   const spots = new Map<number, { at: Cell; before: Cell | null }>([[u.id, { at: m.me, before: m.meBefore }], [heroId(across(d, u.side)), { at: m.dummy, before: m.dummyBefore }], ...m.allies.map((a) => [a.n, { at: a.at, before: a.before }] as const)]);
-  return d.players.map((t, i) => ({ ...t, ...spots.get(heroId(i)), mates: t.mates.map((x) => ({ ...x, ...spots.get(x.n) })) }));
+  // Whoever has not moved stays the same object: what is known of it holds.
+  const put = <T extends Alive>(x: T, id: number): T => { const s = spots.get(id); return !s || (same(s.at, x.at) && (s.before === x.before || (!!s.before && !!x.before && same(s.before, x.before)))) ? x : { ...x, ...s }; };
+  return d.players.map((t, i) => { const mates = map(t.mates, (m) => put(m, m.n)); const x = put(t, heroId(i)); return mates === t.mates ? x : { ...x, mates }; });
 }
 /** Applies a change to one of the fighters. */
 export const alter = (players: Duel["players"], id: number, f: <T extends Alive>(x: T) => T): Duel["players"] =>
-  players.map((t, i) => (id === heroId(i) ? f(t) : { ...t, mates: t.mates.map((m) => (m.n === id ? f(m) : m)) }));
+  players.map((t, i) => { if (id === heroId(i)) return f(t); const mates = map(t.mates, (m) => (m.n === id ? f(m) : m)); return mates === t.mates ? t : { ...t, mates }; });
 
 const crowds = new WeakMap<Duel, Map<number, ReadonlySet<string>>>();
 /** Cells nobody walks through: blocks and fighters, all but this one. */

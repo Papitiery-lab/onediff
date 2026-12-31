@@ -864,7 +864,7 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
         <LeaveFight />
         <div className={cn(GLASS, "fight-life flex h-11 min-w-0 items-center gap-3 px-3")}>
           <div className="min-w-0 flex-1 space-y-1">
-            <p className="flex items-baseline justify-between gap-x-2 text-xs"><span className="truncate font-semibold">{t("poutchDummy")}</span><span className="whitespace-nowrap tabular-nums">{left[0] === left[1] ? left[0] : fmt({ min: left[0], max: left[1] })} / {hpMax} {t("poutchHp")}</span></p>
+            <p className="flex items-baseline justify-between gap-x-2 text-xs"><span className="fight-name truncate font-semibold">{t("poutchDummy")}</span><span className="whitespace-nowrap tabular-nums">{left[0] === left[1] ? left[0] : fmt({ min: left[0], max: left[1] })} / {hpMax} {t("poutchHp")}</span></p>
             <div className="relative h-2.5 overflow-hidden rounded-full bg-white/15" aria-hidden>
               <span className="absolute inset-y-0 left-0 rounded-full bg-danger/40 transition-[width] delay-200 duration-500" style={{ width: `${(left[1] / hpMax) * 100}%` }} />
               <span className="absolute inset-y-0 left-0 rounded-full bg-danger transition-[width] delay-200 duration-500" style={{ width: `${(left[0] / hpMax) * 100}%` }} />
@@ -948,8 +948,8 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
         </section>
 
         <div className="fight-points flex gap-1.5">
-          <span className="flex h-11 flex-1 items-center justify-center gap-1 rounded-lg bg-[#17305c] px-2 text-lg font-extrabold text-white tabular-nums"><StatIcon k="ap" />{ap}<small className="text-xs">{t("stat.ap")}</small></span>
-          <span className="flex h-11 flex-1 items-center justify-center gap-1 rounded-lg bg-[#174b30] px-2 text-lg font-extrabold text-white tabular-nums"><StatIcon k="mp" />{mp}<small className="text-xs">{t("stat.mp")}</small></span>
+          <span className="flex h-11 min-w-0 flex-1 items-center justify-center gap-1 overflow-hidden rounded-lg bg-[#17305c] px-2 text-lg font-extrabold text-white tabular-nums"><StatIcon k="ap" />{Math.floor(ap)}<small className="text-xs">{t("stat.ap")}</small></span>
+          <span className="flex h-11 min-w-0 flex-1 items-center justify-center gap-1 overflow-hidden rounded-lg bg-[#174b30] px-2 text-lg font-extrabold text-white tabular-nums"><StatIcon k="mp" />{Math.floor(mp)}<small className="text-xs">{t("stat.mp")}</small></span>
         </div>
 
         <div className="fight-turn flex min-w-0 flex-wrap items-center gap-1.5">

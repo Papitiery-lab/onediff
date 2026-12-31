@@ -149,7 +149,7 @@ export function WhoButton({ img, name, ap, mp, on, life, onPick }: { img?: strin
       {img && <img src={img} alt="" width={28} height={28} className="size-7 rounded-full object-cover" />}
       <span>
         <b className="block max-w-32 truncate">{name}</b>
-        <span className="flex items-center gap-1.5 tabular-nums text-muted-foreground"><StatIcon k="ap" className="size-3" />{ap}<StatIcon k="mp" className="size-3" />{mp}</span>
+        <span className="flex items-center gap-1.5 tabular-nums text-muted-foreground"><StatIcon k="ap" className="size-3" />{Math.floor(ap)}<StatIcon k="mp" className="size-3" />{Math.floor(mp)}</span>
         {life !== undefined && <span className="mt-0.5 block h-1 overflow-hidden rounded-full bg-white/15" aria-hidden><span className="block h-full rounded-full bg-info" style={{ width: `${life * 100}%` }} /></span>}
       </span>
     </button>

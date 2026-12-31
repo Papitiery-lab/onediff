@@ -2969,11 +2969,11 @@
     "link": "Privacy",
     "account": {
       "title": "If you create an account",
-      "body": "<p>We keep <strong>your sign-in ID</strong>: your Steam or Discord number and name (never your password for those services, and not your Discord e-mail), or your <strong>e-mail address</strong> and a <strong>username</strong> if you sign in with an e-mail link or a password. A password is never stored as is: we only keep an encrypted fingerprint.</p><p>We also keep what you add yourself: your linked game accounts (Steam, Battle.net, Riot…), your favorite accounts, your badges, your predictions and your 1Coins balance (a fictional currency), your builds and your drafts. Your username may appear in rankings.</p>"
+      "body": "<p>We keep <strong>your sign-in ID</strong>: your Steam or Discord number and name (never your password for those services, and not your Discord e-mail), or your <strong>e-mail address</strong> and a <strong>username</strong> if you sign in with an e-mail link or a password. A password is never stored as is: we only keep an encrypted fingerprint.</p><p>We also keep what you add yourself: your linked game accounts (Steam, Battle.net, Riot…), your favorite accounts, your badges, your predictions and your 1Coins balance (a fictional currency), your builds and your drafts, your Dofus gear and fights. Your username may appear in rankings.</p>"
     },
     "noAccount": {
       "title": "Without an account",
-      "body": "<p>Nothing about you is stored in our database. Your browser only keeps your settings (language, day or night mode) and a few tool preferences, such as your quiz mistakes. To slow down abuse, the IP address of sensitive requests (sign-in, votes) is counted for one day at most, then erased.</p>"
+      "body": "<p>Nothing about you is stored in our database. Your browser only keeps your settings (language, day or night mode) and a few tool preferences, such as your quiz mistakes. Your Dofus gear, fights and last settings also stay in your browser: they only reach us if you sign in to an account. To slow down abuse, the IP address of sensitive requests (sign-in, votes) is counted for one day at most, then erased.</p>"
     },
     "where": {
       "title": "Where your data lives",
@@ -2981,7 +2981,7 @@
     },
     "gameData": {
       "title": "Game data",
-      "body": "<p>The games, rankings and esports results shown come from public sources (aoe4world, Riot Games, Blizzard, Liquipedia, aoe4guides, Raider.io, Warcraft Logs, Limitless…). Players have already made this data public in those games.</p>"
+      "body": "<p>The games, rankings and esports results shown come from public sources (aoe4world, Riot Games, Blizzard, Liquipedia, aoe4guides, Raider.io, Warcraft Logs, Limitless, KTArena…). Players have already made this data public in those games.</p><p>For Dofus, items, spells and maps describe the game, not its players. Gear seen in a video credits its creator with a link to the video: creators who would rather not appear only need to write to <mail>{email}</mail>.</p>"
     },
     "cookies": {
       "title": "Cookies",
@@ -8416,7 +8416,8 @@
     "koliSkill_1": "Solid",
     "koliSkill_2": "Fierce",
     "koliStart": "Start the fight",
-    "koliNotPlayed": "Not in this mode yet: spells that carry or throw, invisibility, and the damage your spells do to your own allies. Damage, heals and tackling are provisional.",
+    "koliNotPlayed": "Damage, heals and tackling are provisional: our formulas still have to be compared with the game.",
+    "koliOtherBuilds": "Other classes ({n})",
     "koliNoEffect": "Nothing to hit here",
     "koliCrit": "Critical hit",
     "koliHealed": "+{n} HP",
@@ -8783,7 +8784,7 @@
     "gearMine": "{n, plural, one {See # more build} other {See # more builds}}",
     "gearLess": "See less",
     "gearMore": "See more examples",
-    "gearRivals": "(“+ 1DIFF”: completed by us)",
+    "gearRivals": "(“+ 1DIFF”: completed by us, “1DIFF”: made by us)",
     "gearVideos": "Seen in videos",
     "gearExamples": "1DIFF examples",
     "gearExamplesNote": "(the same for everyone)",

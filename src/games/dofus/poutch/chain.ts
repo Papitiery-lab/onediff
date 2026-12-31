@@ -26,6 +26,7 @@ export function bonusesOf(s: SimSpell, who: number, side: { n: number; at: Cell 
 }
 /** The same bonus again is added up to the stack the game allows, otherwise renewed. */
 export function stack<A extends Active>(active: A[], gave: A[], s: Pick<SimSpell, "id" | "maxStack">): A[] {
+  if (!gave.length) return active;
   const next = [...active];
   for (const b of gave) {
     const twins = next.filter((a) => a.spell === s.id && a.n === b.n && a.who === b.who);

@@ -36,6 +36,14 @@ const NAMED = [
   { id: "eniripsa-timtoobias", cls: "eniripsa", el: ["str"], by: "Timtoobias", yt: "Ldl6H2P6xX8", at: "2026-11-13", t: ["Terre et poussée", "Earth and push"], want: { pushDmg: 2 }, slots: { hat: 20360, amulet: 32118, ring1: 14067, ring2: 14068, belt: 20365, boots: 20364, weapon: 32116, shield: 18692, pet: 15133, d1: 34613 } },
 ];
 // Those of the "Builds seen in videos" page: every place is named there, only the exotic AP and MP may be missing.
+/** Ours from end to end, for the classes that lost most of their fights with those of the videos: the best of twelve found by our search, over 60 fights against the 20 classes. They come first. */
+const OWN = [
+  {"id": "1diff-cra-air", "cls": "cra", "el": ["agi"], "at": "2026-12-30", "t": ["Air, repousse et garde ses distances", "Air, pushes away and keeps its distance"], "slots": {"amulet": 19609, "ring1": 32243, "ring2": 19608, "belt": 19599, "boots": 18007, "hat": 19600, "cloak": 19601, "shield": 32245, "weapon": 32244, "mount": 33023, "d1": 7115, "d2": 7754, "d3": 20286, "d4": 694, "d5": 13828, "d6": 7043}, "points": {"vit": 100, "wis": 0, "str": 0, "int": 0, "cha": 0, "agi": 373}, "exo": {"ring1": "ap"}},
+  {"id": "1diff-pandawa-eau", "cls": "pandawa", "el": ["cha"], "at": "2026-12-30", "t": ["Eau, poison et coups au contact", "Water, poison and blows up close"], "slots": {"amulet": 14097, "ring1": 32234, "ring2": 19985, "belt": 14098, "boots": 14099, "hat": 34330, "cloak": 34332, "shield": 32236, "weapon": 34331, "mount": 33037, "d1": 7754, "d2": 694, "d3": 13830, "d4": 7043, "d5": 12716, "d6": 20286}, "points": {"vit": 100, "wis": 0, "str": 0, "int": 0, "cha": 373, "agi": 0}, "exo": {"amulet": "mp", "ring1": "ap"}},
+  {"id": "1diff-pandawa-air", "cls": "pandawa", "el": ["agi"], "at": "2026-12-30", "t": ["Air, dégâts et mobilité", "Air, damage and mobility"], "slots": {"amulet": 19609, "ring1": 32243, "ring2": 19608, "belt": 19599, "boots": 18007, "hat": 19600, "cloak": 19601, "shield": 32245, "weapon": 32244, "mount": 33023, "d1": 7115, "d2": 7754, "d3": 20286, "d4": 694, "d5": 13828, "d6": 7043}, "points": {"vit": 100, "wis": 0, "str": 0, "int": 0, "cha": 0, "agi": 373}, "exo": {"ring1": "ap"}},
+];
+/** Of two gears of a class, the one that wins more in the hands of the computer comes first, however old. */
+const BEST = ["ouginak-tetrapleg-i2"];
 const SEEN = read("video-builds.json").filter((v) => v.level >= 199).map((v) => ({ id: v.id, cls: v.cls, el: [v.el], by: v.by, yt: v.yt, at: v.at, t: v.t, slots: v.slots, points: v.points, exo: v.exo, draco: v.draco }));
 
 /** Those that win enough against the others: 420 fights between all of them on 30/12/2026, computer against computer. Left out: the weak ones of a class that has better. */
@@ -64,5 +72,5 @@ for (const b of [...NAMED, ...SEEN].filter((x) => all || KEPT.has(x.id)).sort((x
   console.log(b.id.padEnd(28), `PA ${best.stats.ap} PM ${best.stats.mp} vit ${best.stats.vit}`, best.unmet.join(), best.blocked.map((i) => `BLOQUÉ ${byId.get(i).n}`).join(), JSON.stringify(best.exo ?? {}), filled.map((s) => byId.get(best.slots[s]).n).join(", "));
   out.push({ id: b.id, cls: b.cls, el: b.el, by: b.by, yt: b.yt, at: b.at, t: b.t, slots: best.slots, points, exo: best.exo, draco: best.draco, ...(filled.length && { filled }), ...((filled.length > 0 || Object.keys(best.exo ?? {}).some((k) => best.exo[k] !== b.exo?.[k])) && { ours: 1 }) });
 }
-writeFileSync(process.env.OUT ?? new URL("rivals.json", DATA), JSON.stringify(out));
+writeFileSync(process.env.OUT ?? new URL("rivals.json", DATA), JSON.stringify([...OWN, ...out.filter((b) => BEST.includes(b.id)), ...out.filter((b) => !BEST.includes(b.id))]));
 await vite.close();

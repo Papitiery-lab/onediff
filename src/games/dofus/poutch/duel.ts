@@ -6,7 +6,7 @@ import { elementOf, pushHit, spellHit, type Element, type Range3 } from "./damag
 import { answered, bounced, caught, crosses, gripIn, heldIn, homeHits, lanceIn, lanceNote, recalled } from "./duel-lance";
 import { isState } from "../spell-damage";
 import { AFTER, apply, blast, drain, filled, healIn, hurtIn, suffer, laidFor, roadsOf, tick, type Roll, type Told } from "./duel-effects";
-import { across, alter, coverOf, crowd, foesOf, friendsOf, heroId, otherSide, placed, seenFrom, sideOf, unitAt, unitOf, unitsOf, worth, type Duel, type Event, type Ground, type Held, type Hero, type Hurt, type Mate, type Note, type Seat, type Side, type Team, type Unit } from "./duel-state";
+import { across, alter, coverOf, crowd, foesOf, friendsOf, heroId, only, otherSide, placed, seenFrom, sideOf, unitAt, unitOf, unitsOf, worth, type Duel, type Event, type Ground, type Held, type Hero, type Hurt, type Mate, type Note, type Seat, type Side, type Team, type Unit } from "./duel-state";
 import { BLED, CHASTISE, costOf } from "./blood";
 import { bled, calmed, given, maimed, offered, paid } from "./duel-blood";
 import { barred, besieged, exchanged, fencedOff, laidAt, shepherded, stirred, trespassed } from "./duel-feca";
@@ -103,7 +103,7 @@ export function limitIn(d: Duel, u: Unit, s: SimSpell, on: number | null = null)
   if (s.elemental && u.casts.some((c) => c.turn === d.turn && c.spell !== s.id && u.spells.find((x) => x.id === c.spell)?.elemental)) return "glyph";
   // A fighter has a spell or its variant, never both.
   if (u.casts.some((c) => { const o = c.spell !== s.id && u.spells.find((x) => x.id === c.spell); return o && (o.variantOf === s.id || s.variantOf === o.id || (o.lineage && s.lineage)); })) return "variant";
-  return limitOf({ ...s, ap: costIn(d, u, s) }, { ap: u.ap, turn: d.turn, casts: u.casts.map((c) => ({ ...c, onTarget: on !== null && c.on === on })), onTarget: on !== null });
+  return limitOf(s, { ap: u.ap, turn: d.turn, casts: u.casts.some((c) => c.spell === s.id) ? u.casts.map((c) => ({ ...c, onTarget: on !== null && c.on === on })) : [], onTarget: on !== null }, costIn(d, u, s));
 }
 /** Why a cast on this cell is refused, or null. */
 export function refusalIn(d: Duel, who: number, spell: SimSpell, c: Cell): Why | null {
@@ -216,11 +216,11 @@ export function strikeIn(all: Duel, caster: Unit, spell: SimSpell, aim: Cell): S
     const deal = (l: Hit[], crit: boolean) => {
       const r = spellHit(l, s.status === "random", u.atk, f.res, { ...by, crit });
       const less = (n: number) => (u.is.peaceful ? 0 : Math.max(0, Math.floor(n * kept) - (crit ? f.critRes : 0)));
-      const soft = (n: number) => ivory(d, f.id, u.side, softly(d, f, less(n), { by: u.id, melee: by.melee, el: lines[0] ? elementOf(lines[0].el, u.atk.chars) : null, weapon: !!s.weapon }));
+      const soft = (n: number) => ivory(d, f.id, u.side, softly(d, f, less(n), { by: u.id, melee: by.melee, el: lines[0] ? elementOf(lines[0].el, u.atk.chars) : null, weapon: !!s.weapon }), u.id);
       return r && { min: soft(r.min), avg: soft(r.avg), max: soft(r.max) };
     };
     const steals = lines.filter((h) => h.kind === "steal").length / Math.max(1, lines.length);
-    return [{ id: f.id, at: f.at, away: by.away, melee: by.melee, normal: deal(lines, false), hard: hard.length ? deal(hard, true) : null, steals, push: u.is.peaceful || (f.guard.melee >= 100 && f.guard.ranged >= 100) ? 0 : ivory(d, f.id, u.side, pushHit(cells, u.atk, f.res)), el: lines[0] ? elementOf(lines[0].el, u.atk.chars) : null }];
+    return [{ id: f.id, at: f.at, away: by.away, melee: by.melee, normal: deal(lines, false), hard: hard.length ? deal(hard, true) : null, steals, push: u.is.peaceful || (f.guard.melee >= 100 && f.guard.ranged >= 100) ? 0 : ivory(d, f.id, u.side, pushHit(cells, u.atk, f.res), u.id), el: lines[0] ? elementOf(lines[0].el, u.atk.chars) : null }];
   });
   return { hits, end, crashes: end?.crashes ?? [], crit: s.crit.length ? Math.max(0, Math.min(100, s.critChance + u.crit)) / 100 : 0 };
 }
@@ -300,7 +300,7 @@ export function castIn(all: Duel, who: number, spell: SimSpell, aim: Cell, roll:
   else if (healed) { const r = healIn(next, who, healed); next = r.duel; healed = r.n; }
   if (s.id === MUTATION) next = { ...next, players: next.players.map((t) => ({ ...t, mates: t.mates.map((m) => (m.n === who ? { ...m, changed: true as const } : m)) })) };
   const hit = new Set(hurt.map((h) => h.id));
-  next = { ...next, active: ran ? next.active.filter((a) => !(a.once && hit.has(a.who))) : stack(next.active.filter((a) => !(a.once && hit.has(a.who))), gave, s) };
+  next = { ...next, active: ran ? only(next.active, (a) => !(a.once && hit.has(a.who))) : stack(only(next.active, (a) => !(a.once && hit.has(a.who))), gave, s) };
   const notes: Note[] = [...spent, ...(ran?.notes ?? []), ...spill.notes];
   const then = (r: Told) => { next = r.duel; notes.push(...r.notes); };
   // Its own way back stopped short: the caster takes its own push.
@@ -366,6 +366,8 @@ export function castIn(all: Duel, who: number, spell: SimSpell, aim: Cell, roll:
   const ported = ran ? [...ran.ported] : jumped ? unitsOf(next).filter((x) => { const was = unitOf(all, x.id)?.at; return was && !same(was, x.at); }).map((x) => x.id) : [];
   if (next.over === null) then(workedIn(next, { ported, who, was: all, crit: roll ? Number(crit) : chance, dead: unitsOf(all).filter((x) => gone.includes(x.id)), notes: [...notes],
     hurt: hurt.map((h) => { const x = hits.find((o) => o.id === h.id); return { id: h.id, n: h.n, push: h.push, melee: h.n > h.push && !!x?.melee, ranged: h.n > h.push && !x?.melee, el: x?.el ?? null }; }) }, roll));
+  // What an item sends back, or a creature that bursts, may bring somebody down.
+  if (next.over === null && next.players.some((t, i) => (t.hp <= 0 && !next.out.includes(i)) || t.mates.some((m) => m.hp <= 0))) { const more = bury(next); next = more.duel; gone.push(...more.gone); }
   next = mourned(all, loosened(all, calmed(noted(all, tidied(next)))));
   // What the notes do not tell: erosion, range, resistances, poisons to come.
   const told = new Set(all.active);
