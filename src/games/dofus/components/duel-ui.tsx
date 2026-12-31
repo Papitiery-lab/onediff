@@ -416,17 +416,31 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved, edit }: Seat & { 
   /** The spells of a fight are those it began with, as in the game. */
   const toChange = () => toast(t("koliSpellsBefore"), { label: t("koliChooseShort"), run: () => setLobby(true) });
 
-  /** The players of a side, small: their class and what is left of their life. Who plays has a gold ring. */
+  /** The players of a side, large enough for a finger: with a spell chosen, a portrait stands for the cell of its fighter; else it opens its sheet. */
   const lives = (side: 0 | 1) => (
-    <span className={cn("flex min-w-0 flex-1 items-start gap-1 sm:gap-2", side && "flex-row-reverse")}>
-      {d.players.map((x, seat) => sideOf(seat) === side && (
-        <span key={seat} title={`${seat ? classOf(seat) : t("poutchYou")}, ${num(Math.max(0, x.hp))} / ${num(x.max)} ${t("poutchHp")}, ${t("koliOrder", { n: d.order.indexOf(seat as (typeof d.order)[number]) + 1 })}`} className="relative w-7 shrink min-w-0 sm:w-14">
-          <span aria-hidden className="absolute -top-1.5 left-0 z-[1] grid size-4 place-items-center rounded-full bg-[#160d12] text-[11px] leading-none font-bold text-white tabular-nums ring-1 ring-white/40 sm:left-2.5">{d.order.indexOf(seat as (typeof d.order)[number]) + 1}</span>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={cat.classBySlug.get(x.hero.cls)?.img} alt="" width={26} height={26} className={cn("mx-auto size-6 rounded-md object-contain", seat ? "border" : "border-[3px]", side ? "border-danger" : seat ? "border-[#22b8cf]" : "border-info", d.playing === seat && d.over === null && "border-[#ffd98a] ring-2 ring-[#ffd98a]", x.hp <= 0 && "opacity-40 grayscale")} />
-          <span className={cn("mt-1 block h-1.5 overflow-hidden rounded-full bg-white/15", !seat && "ring-1 ring-white")}><span className={cn("block h-full rounded-full transition-[width] delay-200 duration-500", side ? "bg-danger" : seat ? "bg-[#22b8cf]" : "bg-info")} style={{ width: `${Math.max(0, x.hp / x.max) * 100}%` }} /></span>
-        </span>
-      ))}
+    <span className={cn("flex min-w-0 flex-1 gap-1 sm:gap-1.5", side ? "flex-row-reverse" : "lg:justify-end", side && "lg:justify-end")}>
+      {d.players.map((x, seat) => {
+        if (sideOf(seat) !== side) return null;
+        const u = unitOf(seen, heroId(seat));
+        const told = spell && u && forecasts.find((f) => same(f.at, u.at));
+        const reach = !!spell && !!u && allowed(u.at) !== null;
+        const on = !!spell && !!u && !!aim && same(aim, u.at);
+        const color = side ? "danger" : seat === hand ? "info" : "mate";
+        return (
+          <button key={seat} type="button" disabled={!u} aria-pressed={spell ? on : undefined}
+            aria-label={`${playerName(seat)}, ${num(Math.max(0, x.hp))} / ${num(x.max)} ${t("poutchHp")}, ${t("koliOrder", { n: d.order.indexOf(seat as (typeof d.order)[number]) + 1 })}`}
+            onPointerEnter={(e) => { if (e.pointerType === "mouse" && u) { if (spell) setAimed(u.at); } }} onPointerLeave={() => setAimed(null)}
+            onClick={(e) => { if (!u) return; if (spell) return tap(u.at, (e.nativeEvent as unknown as { pointerType?: string }).pointerType !== "mouse"); setFirst(seat); setOpen("fighters"); }}
+            className={cn("relative flex h-16 min-w-0 max-w-24 flex-1 flex-col items-center justify-end overflow-hidden rounded-xl border-2 bg-[#160d12]/90 pb-1 lg:h-[5.25rem]", { danger: "border-danger", info: "border-info", mate: "border-[#22b8cf]" }[color], d.playing === seat && d.over === null && "border-[#ffd98a] ring-1 ring-[#ffd98a]", reach && "border-[#7db4ff] ring-2 ring-info", on && "border-[#ff9d2e] ring-2 ring-[#ff9d2e]", spell && !reach && !on && "brightness-50", x.hp <= 0 && "opacity-40 grayscale")}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={cat.classBySlug.get(x.hero.cls)?.img} alt="" width={64} height={64} className="absolute top-0.5 size-9 object-contain lg:size-14" />
+            <span aria-hidden className="absolute top-0.5 left-0.5 grid size-4 place-items-center rounded-full bg-black/80 text-[11px] leading-none font-bold text-white ring-1 ring-white/40">{d.order.indexOf(seat as (typeof d.order)[number]) + 1}</span>
+            {told && <span className="absolute inset-x-0.5 top-4 rounded-md bg-[#160d12]/95 text-center text-[13px] leading-5 font-extrabold text-[#ffb14a] lg:top-7 lg:text-base">{told.text.split("\n")[0]}</span>}
+            <span className="relative text-xs leading-4 font-bold tabular-nums [text-shadow:0_1px_2px_#000]">{num(Math.max(0, x.hp))}</span>
+            <span className="block h-1.5 w-[calc(100%-0.5rem)] overflow-hidden rounded-full bg-white/20"><span className={cn("block h-full rounded-full transition-[width] delay-200 duration-500", side ? "bg-danger" : seat === hand ? "bg-info" : "bg-[#22b8cf]")} style={{ width: `${Math.max(0, x.hp / x.max) * 100}%` }} /></span>
+          </button>
+        );
+      })}
     </span>
   );
   const life = (side: 0 | 1) => {
@@ -457,7 +471,8 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved, edit }: Seat & { 
     const { sheet } = d.players[u.seat].hero;
     const points = u.hero && d.playing !== u.seat ? { ap: Math.max(0, sheet.ap + total(active, "ap")), mp: Math.max(0, sheet.mp + total(active, "mp")) } : { ap: u.ap, mp: u.mp };
     const name = !u.hero ? nameOf(u) : u.seat ? `${classOf(u.seat)}${team && !u.side ? ` (${t("koliMate")})` : ""}` : `${t("poutchYou")} (${classOf(0)})`;
-    return <FighterSheet unit={u} sheet={u.hero ? sheet : null} active={active} points={points} room={u.hero ? Math.max(0, roomOf(d, u.seat)) : null} name={name} gear={u.hero ? gearOf(u.seat) : t("koliSummonOf", { name: playerName(u.seat) })} img={imgOf(u)} />;
+    const dofus = u.hero ? (["d1", "d2", "d3", "d4", "d5", "d6"] as const).flatMap((k) => { const id = builds.get(setup.seats[u.seat].buildId)?.slots[k]; const it = id == null ? undefined : cat.itemById.get(id as number); return it ? [{ name: [it.n, it.e][en], img: itemIcon(it.ic) }] : []; }) : [];
+    return <FighterSheet dofus={dofus} unit={u} sheet={u.hero ? sheet : null} active={active} points={points} room={u.hero ? Math.max(0, roomOf(d, u.seat)) : null} name={name} gear={u.hero ? gearOf(u.seat) : t("koliSummonOf", { name: playerName(u.seat) })} img={imgOf(u)} />;
   };
   const fighterCard = (seat: number) => {
     const side = sideOf(seat);
@@ -496,11 +511,19 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved, edit }: Seat & { 
 
       <header ref={topRef} className="fight-top pointer-events-none absolute inset-x-0 top-0 z-10 flex flex-wrap items-start gap-2 [&>*]:pointer-events-auto">
         <LeaveFight />
+        {team ? (
+          <div className="fight-life fight-duel flex min-w-0 flex-1 items-center gap-1.5 lg:gap-3">
+            {lives(0)}
+            <span className={cn(GLASS, "shrink-0 px-1.5 py-1 text-center leading-none lg:px-3 lg:py-2")}><span className="block text-xs text-muted-foreground">{t("poutchTurnWord")}</span><b className="text-lg leading-none tabular-nums">{d.turn}</b></span>
+            {lives(1)}
+          </div>
+        ) : (
         <button type="button" onClick={() => { setFirst(null); toggle("fighters"); }} aria-expanded={open === "fighters"} aria-label={`${t("koliFighters")} : ${d.players.map((p, i) => `${playerName(i)} ${num(Math.max(0, p.hp))} ${t("poutchHp")}`).join(", ")}, ${t("poutchRound", { n: d.turn })}`} className={cn(GLASS, "fight-life fight-duel flex h-11 min-w-0 items-center gap-2 px-2 hover:border-white/50 aria-expanded:border-info sm:gap-3 sm:px-3")}>
           {life(0)}
           <span className="shrink-0 text-center leading-none"><span className="block text-xs text-muted-foreground">{t("poutchTurnWord")}</span><b className="text-lg leading-none tabular-nums">{d.turn}</b></span>
           {life(1)}
         </button>
+        )}
         <button type="button" onClick={() => setLobby(true)} aria-label={`${t("koliChoose")} : ${t(`koliMode_${setup.seats.length / 2 as 1 | 2 | 3}`)}`} title={t("koliChoose")} className={cn(ICON_BUTTON, "fight-mode flex w-auto items-center gap-1 px-2 lg:gap-2 lg:px-3")}><Swords className="size-5 max-sm:hidden" aria-hidden /><span className="text-sm font-bold">{setup.seats.length / 2}v{setup.seats.length / 2}</span><ChevronDown className="size-4 shrink-0" aria-hidden /></button>
         <p role="status" className={cn(GLASS, "fight-gear flex h-11 min-w-0 items-center justify-center px-2 text-center text-sm leading-tight font-bold", mine ? "text-info-text" : d.over === null && (theirs ? "text-[#ff9d8d]" : "text-[#7fdcea]"))}>{turnOf}</p>
         <button type="button" onClick={() => toggle("journal")} aria-expanded={open === "journal"} aria-label={TITLES.journal} title={TITLES.journal} className={cn(ICON_BUTTON, "xl:hidden")}><ScrollText className="size-5" aria-hidden /></button>
@@ -567,7 +590,7 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved, edit }: Seat & { 
       {open && (
         <Panel key={open} title={TITLES[open]} close={t("close")} onClose={() => setOpen(null)}>
           {open === "journal" && <><div className="flex max-h-[calc(86dvh-9rem)] flex-col">{journal}</div><AnkamaCredit /></>}
-          {open === "fighters" && <>{d.players.map((_, i) => i).sort((a, b) => Number(b === first) - Number(a === first) || sideOf(a) - sideOf(b) || a - b).map(fighterCard)}<p className="rounded-lg bg-mustard/15 px-3 py-2 text-xs">{t("koliNotPlayed")}</p><p className="text-xs text-muted-foreground">{t("poutchProvisionalNote")}</p></>}
+          {open === "fighters" && <>{d.players.map((_, i) => i).filter((i) => first === null || i === first).sort((a, b) => Number(b === first) - Number(a === first) || sideOf(a) - sideOf(b) || a - b).map(fighterCard)}<p className="rounded-lg bg-mustard/15 px-3 py-2 text-xs">{t("koliNotPlayed")}</p><p className="text-xs text-muted-foreground">{t("poutchProvisionalNote")}</p></>}
           {open === "spell" && spell && me && (
             <>
               <SpellCard spell={heldNow(spell)} now={nowOf(spell)} cells={trapCells(spell)} />
