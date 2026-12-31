@@ -10,8 +10,16 @@ import { takenBy } from "./variants";
 export type AnyBuild = Build | GalleryBuild;
 /** A player of the training: a class and the gear it wears, by its id ("" for none). */
 export type Fighter = { cls: string; buildId: string; sex?: "m" | "f" };
-/** What a Kolizeum training is made of. `seats`: the visitor first, then the first player across, then a teammate, and so on in turn. `arena`: null for the plain field. `skill`: how well the computer plays, see `think`. */
-export type Setup = { seats: Fighter[]; arena: number | null; skill: number };
+/** What a Kolizeum training is made of. `seats`: the visitor first, then the first player across, then a teammate, and so on in turn. `arena`: null for the plain field. `skill`: how well the computer plays, see `think`. `whole`: the visitor plays every fighter of their side, not only the first. */
+export type Setup = { seats: Fighter[]; arena: number | null; skill: number; whole?: boolean };
+
+/** Whether the visitor plays this seat, rather than the computer. */
+export const plays = (s: Pick<Setup, "whole">, seat: number) => seat === 0 || (!!s.whole && seat % 2 === 0);
+/** Whose spells are at hand: who plays now when it is one of the visitor's, else the next of theirs to play, still standing. */
+export function atHand(s: Pick<Setup, "whole">, { order, playing, out }: { order: readonly number[]; playing: number; out: readonly number[] }): number {
+  const from = Math.max(0, order.indexOf(playing));
+  return order.map((_, i) => order[(from + i) % order.length]).find((seat) => plays(s, seat) && !out.includes(seat)) ?? 0;
+}
 
 /** What a fighter brings into the fight. `played`: by the visitor, not by the computer. */
 export function heroOf({ cls, buildId }: Fighter, builds: ReadonlyMap<string, AnyBuild>, cat: Catalog, played = true): Hero {
