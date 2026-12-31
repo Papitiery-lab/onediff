@@ -13,8 +13,7 @@ import { EL_STAT, StatIcon, StatText } from "./stat-icon";
 
 const ELS: Element[] = ["neutral", "earth", "fire", "water", "air"];
 
-export function FighterSheet({ unit: u, sheet, active, points, room, name, gear, img, dofus = [] }: {
-  /** What it wears in its six Dofus places. */ dofus?: { name: string; img: string }[];
+export function FighterSheet({ unit: u, sheet, active, points, room, name, gear, img }: {
   unit: Unit; /** Only for a player. */ sheet: Sheet | null; active: Held[]; /** AP and MP to show. */ points: { ap: number; mp: number }; /** Summons it can still call. */ room: number | null; name: string; gear?: string; img: string;
 }) {
   const t = useTranslations("Dofus");
@@ -50,13 +49,6 @@ export function FighterSheet({ unit: u, sheet, active, points, room, name, gear,
         <StatText k="ap"><b>{points.ap}</b> {t("stat.ap")}</StatText><StatText k="mp"><b>{points.mp}</b> {t("stat.mp")}</StatText><StatText k="range"><b>{u.range}</b> {t("stat.range")}</StatText><StatText k="crit"><b>{Math.max(0, Math.min(100, u.crit))}</b> {t("stat.crit")}</StatText>
         {room !== null && <StatText k="summons"><b>{room}</b> {t("koliSheetRoom", { n: room })}</StatText>}{sheet && <StatText k="init"><b>{num(sheet.init)}</b> {t("stat.init")}</StatText>}
       </p>
-      {dofus.length > 0 && (
-        <ul className="grid grid-cols-6 gap-1" aria-label={t("koliSheetDofus")}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          {dofus.map((x, i) => <li key={i} className="min-w-0 rounded-lg border border-white/15 bg-white/5 p-1 text-center"><img src={x.img} alt="" width={36} height={36} className="mx-auto size-9 object-contain" /><span className="line-clamp-2 text-[11px] leading-tight text-muted-foreground">{x.name}</span></li>)}
-        </ul>
-      )}
-      {own.length > 0 && <ul className="flex flex-wrap gap-1" aria-label={t("poutchActive")}>{own.map((a, i) => <li key={i} className={cn("inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs", isBad(a) ? "border-danger/50 bg-danger/10" : "border-success/50 bg-success/10")}><StatIcon k={BONUS_ICON[a.stat] ?? a.stat} className="size-3.5" />{buffText({ ...a, value: Math.round(a.value) })}, {whenText(a)}</li>)}</ul>}
       <table className="w-full text-center text-xs tabular-nums">
         <thead><tr><td />{ELS.map((e) => <th key={e} scope="col" className="pb-0.5"><StatIcon k={EL_STAT[e]} className="mx-auto" /><span className="sr-only">{t(`poutchEl_${e}`)}</span></th>)}</tr></thead>
         <tbody>{rows.map(([label, of, unit]) => <tr key={label} className="border-t border-white/10"><th scope="row" className="py-1 pr-1 text-left font-normal text-muted-foreground">{label}</th>{ELS.map((e) => <td key={e} className={cn("whitespace-nowrap", of(e) ? "font-semibold" : "text-muted-foreground", of(e) < 0 && "text-[#ff9d8d]")}>{num(of(e))}{unit}</td>)}</tr>)}</tbody>
@@ -64,6 +56,7 @@ export function FighterSheet({ unit: u, sheet, active, points, room, name, gear,
       <ul className="grid grid-cols-2 gap-x-3 gap-y-1 text-xs tabular-nums">
         {[...always, ...some.filter(([, n]) => Math.round(n) !== 0)].map(([k, n, pct]) => <li key={k} className="flex min-w-0 items-center gap-1.5"><StatIcon k={k} className="size-3.5" /><span className="min-w-0 flex-1 leading-tight text-muted-foreground">{t(`stat.${k}` as "stat.ap")}</span><b>{num(n)}{pct ? " %" : ""}</b></li>)}
       </ul>
+      {own.length > 0 && <ul className="flex flex-wrap gap-1" aria-label={t("poutchActive")}>{own.map((a, i) => <li key={i} className={cn("inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs", isBad(a) ? "border-danger/50 bg-danger/10" : "border-success/50 bg-success/10")}><StatIcon k={BONUS_ICON[a.stat] ?? a.stat} className="size-3.5" />{buffText({ ...a, value: Math.round(a.value) })}, {whenText(a)}</li>)}</ul>}
     </div>
   );
 }

@@ -887,10 +887,6 @@ main h1.text-center:not(.no-bar)::after {
   .fight-gear { flex: 1 0 3.375rem; justify-content: center; gap: 0.125rem; padding-inline: 0.25rem; }
   .fight-gear > :nth-child(2) { display: none; }
 }
-/* Six portraits: on a phone held upright they take a row of their own, wide enough for a finger. */
-@media (max-width: 639px) and (min-height: 501px) {
-  .fight-trio { flex-basis: 100%; order: 3; }
-}
 @media (max-width: 399px) {
   .fight-mode > svg:last-child { display: none; }
 }
@@ -915,12 +911,6 @@ main h1.text-center:not(.no-bar)::after {
 @media (max-height: 500px) and (max-width: 1023px) {
   .fight-top { flex-wrap: nowrap; }
   .fight-life { flex: 1 1 14rem; max-width: 24rem; order: 1; margin-inline: auto; }
-  .fight-face { height: 2.75rem; }
-  .fight-look { left: 0.75rem; top: 0; width: 1.75rem; height: 1.75rem; }
-  .fight-trio { max-width: 28rem; }
-  /* Six portraits need the width: the rest of the row gets shorter. */
-  .fight-trio ~ .fight-gear { flex-basis: 6.5rem; line-height: 1.15; }
-  .fight-trio ~ .fight-mode > svg { display: none; }
   /* No room for both: its life matters more than its name. */
   .fight-name { display: none; }
   .fight-gear { flex: 0 1 11rem; }
@@ -933,10 +923,6 @@ main h1.text-center:not(.no-bar)::after {
   .fight-spells li span:last-child:not([aria-hidden]) { -webkit-line-clamp: 1; }
   .fight-end { flex-basis: 100%; }
   .fight-panel { inset: 0.5rem auto 0.5rem max(0.5rem, env(safe-area-inset-left)); width: min(26rem, 70vw); max-height: none; border-radius: 1rem; padding-bottom: 0; }
-}
-/* The smallest phones on their side: the page already fills the screen there, six portraits come before the full screen button. */
-@media (max-height: 500px) and (max-width: 720px) {
-  .fight-trio ~ button:last-child { display: none; }
 }
 @media (min-width: 1024px) {
   .fight-top { gap: 0.5rem; padding: 0.75rem 0.75rem 0; }
