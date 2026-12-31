@@ -33,6 +33,7 @@ import { ItemTips } from "./item-tip";
 import { ModePicker } from "./mode-ui";
 import { newId, sendTrial, TRIAL, useBuilds } from "./my-data";
 import { PieceSheet } from "./piece-sheet";
+import { shareLink } from "./share-link";
 import { StatIcon } from "./stat-icon";
 import { ClassChip, ClassPicker, SegmentedButtons } from "./ui";
 import { useCatalog } from "./use-catalog";
@@ -117,6 +118,8 @@ export function ForgeUi() {
     if (!cat || !savedReady) return;
     const p = new URLSearchParams(window.location.search);
     const share = p.get("partage");
+    // A short link we do not know (mistyped, or its account is gone).
+    if (p.has("lien")) toast(t("linkUnknown"));
     const mine = p.get("b");
     const found = mine ? saved.find((s) => s.id === mine) : undefined;
     // Saved on another device: the account's list comes a moment after the browser's, this runs again when it does.
@@ -147,6 +150,7 @@ export function ForgeUi() {
       return;
     }
     if (loaded.current && !opened && !item && !known) {
+      if (p.has("lien")) window.history.replaceState(null, "", window.location.pathname);
       // eslint-disable-next-line react-hooks/set-state-in-effect
       if (toSpells) { setPart("spells"); setView("result"); if (!waiting) window.history.replaceState(null, "", window.location.pathname); }
       return;
@@ -332,7 +336,6 @@ export function ForgeUi() {
     setUnknown(r.unknown);
     toast(t("listDone", { n: Object.keys(r.slots).length }));
   };
-  const shareUrl = () => `${window.location.origin}${lang === "en" ? "/en" : ""}/dofus/la-forge?partage=${encodeBuild(build)}`;
 
   const open = piece && build.slots[piece] != null ? cat.itemById.get(build.slots[piece] as number) : undefined;
   // Only the choices the item can really take: the sheet and the totals ignore the others.
@@ -376,7 +379,7 @@ export function ForgeUi() {
     <>
       <button type="button" onClick={() => router.push(`/dofus/comparer?a=${save().id}`)} disabled={!worn} className={second}><ArrowLeftRight className="size-4" aria-hidden />{t("cmpDo")}</button>
       <button type="button" onClick={() => router.push(`/dofus/atelier?b=${save().id}`)} disabled={!worn} className={second}><Hammer className="size-4" aria-hidden />{t("craftDo")}</button>
-      <CopyButton text={shareUrl()} label={t("share")} done={t("shareDone")} className="col-span-2 h-11 justify-center px-3 text-sm" />
+      <CopyButton text={() => shareLink(build, lang)} label={t("share")} done={t("shareDone")} className="col-span-2 h-11 justify-center px-3 text-sm" />
     </>
   );
   const stepOn = { who: 1, how: draft.kept.length ? 3 : 2, result: 3 }[view];

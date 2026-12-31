@@ -9,9 +9,11 @@ import { DOFUS_GALLERY } from "@/core/site/features";
 import { toast } from "@/components/common/toaster";
 import { CopyButton } from "@/components/common/copy-button";
 import { className as classLabel } from "../catalog-lite";
-import { computeBuild, decodeBuild, encodeBuild, type Build } from "../model";
+import { computeBuild, decodeBuild, type Build } from "../model";
 import { cleanText, type GalleryBuild } from "../gallery";
+import { readShared } from "../link-code";
 import { newId, useBuilds } from "./my-data";
+import { shareLink } from "./share-link";
 import { useCatalog } from "./use-catalog";
 import { hasTags, modeOf, type ModeTag } from "../modes";
 import { ModeBadges, ModeFilter } from "./mode-ui";
@@ -39,12 +41,16 @@ export function MyBuilds() {
   // The figures of the gear alone, as in the gallery: what a passive adds in a fight shows in La Forge.
   const cards = useMemo(() => (cat ? list.map((b) => ({ b, c: computeBuild({ ...b, passives: undefined }, cat.itemById, cat.setById, cat.classBySlug.get(b.cls)) })) : []), [cat, list]);
   const shown = cards.filter(({ b, c }) => hasTags(modeOf(b.mode, c.stats), tags));
-  const origin = () => `${window.location.origin}${lang === "en" ? "/en" : ""}`;
 
-  const importLink = () => {
-    const raw = link.trim();
-    const code = raw.includes("partage=") ? (new URLSearchParams(raw.slice(raw.indexOf("?") + 1)).get("partage") ?? "") : raw;
-    const b = decodeBuild(code, newId());
+  const importLink = async () => {
+    const shared = readShared(link);
+    let data = "data" in shared ? shared.data : "";
+    if ("code" in shared) {
+      const r = await fetch(`/api/dofus/liens?code=${shared.code}`, { cache: "no-store" }).catch(() => null);
+      if (r?.ok) data = ((await r.json().catch(() => null)) as { build?: string } | null)?.build ?? "";
+      else return toast(t(r?.status === 404 ? "linkUnknown" : "linkError"));
+    }
+    const b = decodeBuild(data, newId());
     if (!b) {
       toast(t("linkInvalid"));
       return;
@@ -83,7 +89,7 @@ export function MyBuilds() {
         <p className="text-sm text-muted-foreground">{t("importLinkHelp")}</p>
         <div className="flex flex-col gap-2 sm:flex-row">
           <input value={link} onChange={(e) => setLink(e.target.value)} placeholder={t("importLinkPlaceholder")} aria-label={t("importLinkTitle")} className="h-10 min-w-0 shrink-0 sm:flex-1 rounded-lg border border-border bg-background px-3 text-sm" />
-          <button type="button" onClick={importLink} disabled={!link.trim()} className="btn-press h-10 bg-brand px-4 font-bold text-on-brand disabled:opacity-50">
+          <button type="button" onClick={() => void importLink()} disabled={!link.trim()} className="btn-press h-10 bg-brand px-4 font-bold text-on-brand disabled:opacity-50">
             {t("importDo")}
           </button>
         </div>
@@ -138,7 +144,7 @@ export function MyBuilds() {
                     <div className={cn("contents", more !== b.id && "max-sm:hidden")}>
                     <Link href={`/dofus/comparer?a=${b.id}`} className="inline-flex h-9 max-sm:h-11 items-center rounded-lg border border-border px-3 text-sm hover:bg-muted">{t("cmpDo")}</Link>
                     <Link href={`/dofus/atelier?b=${b.id}`} className="inline-flex h-9 max-sm:h-11 items-center rounded-lg border border-border px-3 text-sm hover:bg-muted">{t("craftDo")}</Link>
-                    <CopyButton text={`${typeof window === "undefined" ? "" : origin()}/dofus/la-forge?partage=${encodeBuild(b)}`} label={t("share")} done={t("shareDone")} className="h-9 px-3 text-sm max-sm:h-11" />
+                    <CopyButton text={() => shareLink(b, lang)} label={t("share")} done={t("shareDone")} className="h-9 px-3 text-sm max-sm:h-11" />
                     <button type="button" onClick={() => copy(b)} className="h-9 max-sm:h-11 rounded-lg border border-border px-3 text-sm hover:bg-muted">
                       {t("duplicate")}
                     </button>
