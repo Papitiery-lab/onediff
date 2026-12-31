@@ -13,6 +13,14 @@ const target = { resistPct: per(() => 0), resistFlat: per(() => 0) };
 const start = (dummy = go(4)): State => ({ places: { me: ME, dummy, walls: new Set(), meBefore: null, dummyBefore: null, carried: false }, active: [], spent: 0, turn: 1, casts: [] });
 
 describe("the best turn", () => {
+  it("counts less on a target that keeps out blows from afar, or critical hits", () => {
+    const best = (held?: { crit: number; melee: number; ranged: number }) => solver(spellsOf(9), base, { ...target, ...(held ? { held } : {}) }, 200).here(start(go(6))).damage;
+    const bare = best();
+    expect(best({ crit: 0, melee: 0, ranged: 0 })).toBe(bare);
+    expect(best({ crit: 0, melee: 0, ranged: 30 })).toBeLessThan(bare * 0.75);
+    expect(best({ crit: 100, melee: 0, ranged: 0 })).toBeLessThan(bare);
+    expect(best({ crit: 0, melee: 30, ranged: 0 })).toBe(bare);
+  }, 20000);
   for (const cls of [11, 9, 8, 4, 2, 20]) it(`holds the rules for class ${cls}`, () => {
     const spells = spellsOf(cls);
     const s = solver(spells, base, target, 200);
