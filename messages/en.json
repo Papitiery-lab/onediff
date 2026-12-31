@@ -3450,6 +3450,7 @@
     "unavailable": "Predictions are not available right now."
   },
   "Pokemon": {
+    "sourcesNote": "Pokémon Champions data: <limitless>Limitless</limitless> (tournaments), <smogon>Smogon</smogon> (usage stats), <showdown>Pokémon Showdown</showdown> (battle engine, replays, sprites) and <vr>Victory Road</vr> (rental teams). Pokémon and Pokémon Champions © Nintendo, Creatures Inc., GAME FREAK inc. 1DIFF is neither endorsed by nor affiliated with these companies.",
     "homeTitle": "Pokémon Champions",
     "homeDescription": "Pokédex, moves, items, proven teams, VGC tournaments and a team builder to build your Pokémon Champions team.",
     "homeTagline": "Find your next Pokémon, copy a winning team and climb the ladder.",
@@ -5762,6 +5763,7 @@
     "everySpec": "All",
     "nothingYet": "No tip for this specialization yet.",
     "showMore": "Show {n} more tips",
+    "moreByClass": "Pick a class above to see the other {n} tips.",
     "frOnlyHint": "Tips are written in French for now; titles and summaries are translated when available.",
     "kindBuild": "Builds and talents",
     "kindPlan": "Game plans",
