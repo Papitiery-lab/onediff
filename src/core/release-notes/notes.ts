@@ -30,6 +30,8 @@ export const NOTES: ReleaseNote[] = [
           b("Son Pandawa joue Main de Pandawa, et porte deux nouveaux stuffs composés par 1DIFF, un en Eau et un en Air.", "Its Pandawa plays Pandawa's Hand, and wears two new gears made by 1DIFF, one in Water and one in Air."),
           b("Son Crâ reçoit un stuff Air composé par 1DIFF qui lui va bien mieux, et son Ouginak joue d'abord en Air.", "Its Cra gets an Air gear made by 1DIFF that suits it much better, and its Ouginak plays Air first."),
           b("L'ordinateur essaie plus de coups dans le même temps, avec toutes les classes.", "The computer tries more moves in the same time, with every class."),
+          b("PA et PM : tous les sorts des 20 classes qui en donnent, en retirent ou en volent ont été relancés un par un. Conservation et Dérobade gardent leurs points pour ton tour suivant, Ronces Agressives et Périscope te donnent les PM volés, le Double du Sram rend ses 2 PM, et porter son Tonneau rend 1 PA au Pandawa.", "AP and MP: every spell of the 20 classes that gives, removes or steals them was cast again one by one. Conservation and Evasion keep their points for your next turn, Aggressive Bramble and Periscope give you the MP they steal, the Sram's Double gives its 2 MP, and lifting its Barrel gives the Pandawa 1 AP back."),
+          b("Les cris de l'Osamodas, Épée Divine et Battue renforcent aussi les alliés, les Marées du Steamer changent vraiment, et Flèche de Rédemption monte à chaque retrait réussi.", "The Osamodas' cries, Divine Sword and Beaten also strengthen allies, the Foggernaut's tides really change, and Redemption Arrow grows with each successful removal."),
         ],
       },
     ],
