@@ -34,15 +34,14 @@ const played = (d: Duel): { names: string[]; end: Duel; aims: Map<string, Cell> 
 const duel = (me: Hero, to: Cell) => newDuel({ heroes: [me, wall], cells: [A, to], walls: new Set(), first: 0 });
 
 describe("the Iop of the computer sets up its big turn", () => {
-  it("borrows AP from the next turn with Précipitation when it can strike more", () => {
-    const { names, end } = played({ ...duel(only(8, ["Précipitation", "Pression", "Concentration", "Fureur"]), by(2)), turn: 3 });
-    expect(names).toContain("Précipitation");
-    const without = played({ ...duel(only(8, ["Pression", "Concentration", "Fureur"]), by(2)), turn: 3 }).end;
-    expect(unitOf(end, heroId(1))!.hp).toBeLessThan(unitOf(without, heroId(1))!.hp);
-    // In a team too, with all its spells at hand.
+  it("borrows AP from the next turn with Précipitation when that brings somebody down", () => {
     const all: Hero = { cls: "8", sheet: sheet(), spells: takenBy(spellsOf(8), null, "iop", sheet(), false) };
-    const team = { ...newDuel({ heroes: [all, wall, wall, wall], cells: [A, by(3), by(-3), by(9)], walls: new Set(), first: 0 }), turn: 3 };
-    expect(played(team).names).toContain("Précipitation");
+    const team = (hp: number) => { const d = { ...newDuel({ heroes: [all, wall, wall, wall], cells: [A, by(3), by(-3), by(9)], walls: new Set<string>(), first: 0 }), turn: 3 }; return { ...d, players: d.players.map((p, i) => (i === 1 ? { ...p, hp } : p)) }; };
+    // More than its 12 AP deal, less than 15 AP do.
+    const most = 9000 - unitOf(played(team(9000)).end, heroId(1))!.hp;
+    const { names, end } = played(team(Math.round(most * 1.04)));
+    expect(names).toContain("Précipitation");
+    expect(unitOf(end, heroId(1))).toBeUndefined();
   });
   it("casts Colère de Iop on nobody when the enemy is too far, to have it ready", () => {
     const { names, aims } = played(duel(only(8, ["Colère de Iop"]), by(14)));

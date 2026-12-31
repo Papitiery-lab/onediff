@@ -3,7 +3,8 @@ import items from "../data/items.json";
 import type { Item } from "../model";
 import { boosted } from "./bonus";
 import { spellHit, type Attacker, type PerElement } from "./damage";
-import { inZone, reach } from "./grid";
+import { at, inZone, key, reach } from "./grid";
+import { play } from "./moves";
 import { isUsable, limitOf, spellsOf, weaponOf } from "./spells";
 
 const ALL = items as unknown as Item[];
@@ -25,6 +26,17 @@ describe("the weapon of a build in the Poutch", () => {
     expect(bow).toMatchObject({ ap: 5, range: { min: 4, max: 8, line: false }, rangeBoost: false, perTurn: 1 });
     expect(reach(bow.range, O, { x: 3, y: 0 }, new Set())).toBe("range");
     expect(reach(bow.range, O, { x: 5, y: 2 }, new Set())).toBe("ok");
+  });
+  it("plays the movement written on it: Lance-Éclair de Menalt pushes by 3 cells, after its blow", () => {
+    const lance = named("Lance-Éclair de Menalt");
+    expect(lance.moves).toMatchObject([{ kind: "push", cells: 3, enemy: true, before: false }]);
+    expect(lance.weapon!.others.some((e) => e[0] === 225)).toBe(false);
+    expect(named("Zarbappeau").moves).toMatchObject([{ kind: "pull", cells: 2 }]);
+    const place = (dummy: { x: number; y: number }, walls: string[] = []) => play(lance.moves, { me: at(2, 10), dummy, walls: new Set(walls), meBefore: null, dummyBefore: null, carried: false }, dummy);
+    const [near, next] = [{ x: at(2, 10).x + 1, y: at(2, 10).y }, { x: at(2, 10).x + 2, y: at(2, 10).y }];
+    expect(place(near)).toMatchObject({ went: 3, crash: 0 });
+    // Against a wall, the three cells are damage.
+    expect(place(near, [key(next)])).toMatchObject({ went: 0, crash: 3 });
   });
   it("lets an axe strike in diagonal, a staff only in a line with a zone across", () => {
     const axe = named("Hache du Yondanwa");

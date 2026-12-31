@@ -113,15 +113,13 @@ function judge(seat: Seat, start: Duel, planned = true) {
   /** The players of this side whose gear is made to push. */
   const pushers = friendsOf(start, side).filter((u) => u.hero && (u.atk.pushDamage ?? 0) >= PUSHER).map((u) => u.id);
   const powers = new Map<string, number[]>();
-  /** AP borrowed from the next turn of this side (Précipitation): `place` counts them where it stands, once is enough. */
-  const owed = (a: Duel["active"][number]) => a.stat === "ap" && a.value < 0 && sideOf(a.seat) === side;
   const held = new WeakMap<Duel, Partial<Record<Seat, number[]>>>();
   /** What a player of this side can do from each distance next turn, with the bonuses that will still be there. */
-  const powerWith = (d: Duel, of: Seat, owing = true) => {
-    const kept = owing && held.get(d)?.[of];
+  const powerWith = (d: Duel, of: Seat) => {
+    const kept = held.get(d)?.[of];
     if (kept) return kept;
     const { sheet, spells } = start.players[of].hero;
-    const later = bonusOf(d.active, heroId(of)).filter((a) => (a.turns !== 1 || a.wait > 0) && (owing || !owed(a))).map((a) => ({ ...a, wait: 0 }));
+    const later = bonusOf(d.active, heroId(of)).filter((a) => a.turns !== 1 || a.wait > 0).map((a) => ({ ...a, wait: 0 }));
     const id = `${of}:${later.map((a) => `${a.seat}.${a.spell}.${a.n}`).sort().join()}`;
     let l = powers.get(id);
     if (!l) {
@@ -129,7 +127,7 @@ function judge(seat: Seat, start: Duel, planned = true) {
       const [ap, mp] = [sheet.ap + total(later, "ap"), sheet.mp + total(later, "mp")];
       powers.set(id, (l = Array.from({ length: FAR }, (_, n) => burst(list, ap, mp, n))));
     }
-    if (owing) held.set(d, { ...held.get(d), [of]: l });
+    held.set(d, { ...held.get(d), [of]: l });
     return l;
   };
   const plains = new Map(friendsOf(start, side).filter((u) => u.hero).map((u) => { const h = start.players[u.seat].hero; return [u.seat, burst(weaponsOf(h.spells, h.sheet.atk, () => FAR), h.sheet.ap, 0, 0)] as const; }));
@@ -339,7 +337,7 @@ function judge(seat: Seat, start: Duel, planned = true) {
     for (const u of friendsOf(d, side)) {
       if (!u.hero) continue;
       const lasting = Math.max(0, ...bonusOf(d.active, u.id).map((a) => (a.turns < 0 ? 3 : Math.min(3, a.turns - 1 + a.wait))));
-      if (lasting) v += (powerWith(d, u.seat, !d.active.some((a) => a.who === u.id && owed(a)))[0] - (plains.get(u.seat) ?? 0)) * lasting * 0.4;
+      if (lasting) v += (powerWith(d, u.seat)[0] - (plains.get(u.seat) ?? 0)) * lasting * 0.4;
       // Its shield protects a teammate as well; that of the player is counted with the danger where it stands.
       if (u.seat !== seat) v += Math.min(u.shield, 1500) * 0.3;
     }
@@ -677,6 +675,20 @@ function search(start: Duel, id: number, j: Judge, stop: number, skill = 1): Nod
   return top;
 }
 
+/** Its bonuses are not in that count: they add about a third. */
+const WISHED = 1.3;
+/** The fight once its AP are borrowed from the next turn, when that may be enough to bring somebody down. */
+function loanOf(d: Duel, u: Unit): { d: Duel; acts: Act[] } | null {
+  const s = u.spells.find((x) => usable(x) && !x.weapon && x.buffs.some((b) => b.stat === "ap" && b.on !== "target" && !b.delay && b.min > costIn(d, u, x)) && costIn(d, u, x) <= u.ap && refusalIn(d, u.id, x, u.at) === null);
+  if (!s) return null;
+  const { duel } = castIn(d, u.id, s, u.at, null);
+  const now = unitOf(duel, u.id);
+  if (!now || duel.over !== null) return null;
+  const blows = weaponsOf(now.spells.filter((x) => !x.weapon || !now.is.disarmed), now.atk, (x) => maxRange(duel, now, x));
+  const falls = foesOf(duel, u.side).some((f) => f.hero && f.hp + f.shield <= WISHED * burst(blows, Math.round(now.ap), Math.round(now.mp), dist(now.at, f.at)));
+  return falls ? { d: duel, acts: [{ who: u.id, spell: s.id, aim: u.at }] } : null;
+}
+
 /** The turn of the player whose turn it is, then of its summons one after the other. `ms`: time it may take. `skill`: 1 plays the best turn found, 0.5 uses half of its AP. */
 export function think(all: Duel, { ms, skill = 1, planned = true }: { ms: number; skill?: number; /** Plays by the plan of its class (plans.ts). */ planned?: boolean }): Act[] {
   const seat = all.playing;
@@ -685,14 +697,12 @@ export function think(all: Duel, { ms, skill = 1, planned = true }: { ms: number
   const hero = heroId(seat);
   if (d.over !== null || !unitOf(d, hero)) return [];
   const j = judge(seat, d, planned);
-  // More AP now, some of them owed next turn: such a turn strikes nobody at first, so it is searched for itself, then compared.
-  const u = unitOf(d, hero)!;
-  const lent = skill < 1 ? undefined : u.spells.find((s) => usable(s) && !s.weapon && s.buffs.some((b) => b.stat === "ap" && b.on !== "target" && !b.delay && b.min > costIn(d, u, s)) && costIn(d, u, s) <= u.ap && refusalIn(d, hero, s, u.at) === null);
-  let best = search(d, hero, j, from + ms * (lent ? 0.4 : 0.7), skill);
-  if (lent && best.d.over === null) {
-    const { duel } = castIn(d, hero, lent, u.at, null);
-    const other = unitOf(duel, hero) && duel.over === null ? search(duel, hero, j, from + ms * 0.7) : null;
-    if (other && other.score > best.score) best = { ...other, acts: [{ who: hero, spell: lent.id, aim: u.at }, ...other.acts] };
+  // More AP now, some of them owed next turn (Précipitation): such a turn strikes nobody at first, so the search leaves it early. Searched for itself when somebody across could fall.
+  const loan = skill < 1 ? null : loanOf(d, unitOf(d, hero)!);
+  let best = search(d, hero, j, from + ms * (loan ? 0.4 : 0.7), skill);
+  if (loan && best.d.over === null) {
+    const other = search(loan.d, hero, j, from + ms * 0.7);
+    if (other.score > best.score) best = { ...other, acts: [...loan.acts, ...other.acts] };
   }
   const acts = [...best.acts];
   const mates = unitsOf(best.d).filter((u) => u.seat === seat && !u.hero && (u.mp > 0 || u.spells.some(usable)));

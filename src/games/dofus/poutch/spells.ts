@@ -170,8 +170,10 @@ const WEAPON_HIT: Record<number, [Hit["kind"], Hit["el"]]> = {
   195: ["damage", "n"], 194: ["damage", "e"], 198: ["damage", "f"], 214: ["damage", "w"], 189: ["damage", "a"], 248: ["damage", "b"],
   223: ["steal", "n"], 221: ["steal", "e"], 193: ["steal", "f"], 203: ["steal", "w"], 224: ["steal", "a"], 257: ["steal", "b"],
 };
-/** What a weapon also does when it hits: heals, AP or MP taken, moves, a spell. Shown, not counted. */
-const WEAPON_OTHER = new Set([261, 278, 179, 238, 233, 225, 255, 258, 163, 145]);
+/** What a weapon also does when it hits: heals, AP or MP taken, a spell. Shown, not counted. */
+const WEAPON_OTHER = new Set([261, 278, 179, 238, 233, 163, 145]);
+/** The movements written on weapons ("Repousse de 3 cases"), played after the blow, on everybody it reaches. The last one moves who strikes. */
+const WEAPON_MOVE: Record<number, Move["kind"]> = { 225: "push", 255: "pull", 258: "advance" };
 
 /** The weapon of a build as an attack of the Poutch: its own damage, cost, range, critical and zone, in the element a potion gave it. A critical hit adds the weapon's bonus to each line. */
 export function weaponOf(it: Item | undefined, forged?: Forged): SimSpell | null {
@@ -179,12 +181,13 @@ export function weaponOf(it: Item | undefined, forged?: Forged): SimSpell | null
   const { ap, r, c, cb, m, l, d, z, s } = it.w;
   const zone = { shape: (z ?? "P").charCodeAt(0), p1: Number(z?.slice(1) || 0), p2: 0, ...(s ? { steps: s } : {}) };
   const hits: Hit[] = applyForge(it.f, forged).flatMap(([id, min, max]) => (WEAPON_HIT[id] ? [{ kind: WEAPON_HIT[id][0], el: WEAPON_HIT[id][1], min, max: Math.max(min, max), ...zone }] : []));
+  const moves = it.f.flatMap(([id, min]): Move[] => (WEAPON_MOVE[id] ? [{ kind: WEAPON_MOVE[id], cells: min, shape: zone.shape, p1: zone.p1, p2: 0, enemy: true, ally: true, caster: "", fromCaster: false, before: false, when: "" }] : []));
   return {
     id: -it.i, name: [it.n, it.e], text: ["", ""], img: itemIcon(it.ic), level: it.l, ap,
     range: { min: r[0], max: r[1], line: !!l, sight: true, diagonal: !!d }, rangeBoost: false,
     critChance: c, perTurn: m > 0 ? m : null, perTarget: null, cooldown: 0, firstTurn: 0,
     hits, crit: c > 0 ? hits.map((h) => ({ ...h, min: h.min + cb, max: h.max + cb })) : [],
-    buffs: [], maxStack: null, once: false, unsureBuffs: false, moves: [], otherMoves: false, hiddenDamage: false, trap: null, summon: null, gifts: [], extras: [], glyphs: [], freeCell: false, takenCell: false, lance: null, perHead: null, onSummons: null, reach: "allies", elemental: false, dies: false, needs: null, barred: [], firm: [], common: false,
+    buffs: [], maxStack: null, once: false, unsureBuffs: false, moves, otherMoves: false, hiddenDamage: false, trap: null, summon: null, gifts: [], extras: [], glyphs: [], freeCell: false, takenCell: false, lance: null, perHead: null, onSummons: null, reach: "allies", elemental: false, dies: false, needs: null, barred: [], firm: [], common: false,
     status: hits.length ? "simulated" : "no",
     weapon: { others: it.f.filter((e) => WEAPON_OTHER.has(e[0])) },
   };
