@@ -5,7 +5,6 @@ import { think } from "./brain";
 import { at, type Cell } from "./grid";
 import { NO_AID, type Sheet } from "./sheet";
 import { spellsOf } from "./spells";
-import { isVial } from "./vials";
 
 const five = (n: number) => ({ neutral: n, earth: n, fire: n, water: n, air: n });
 const atk = (p: Partial<Attacker> = {}): Attacker => ({ chars: five(300), power: 100, damage: 0, elementDamage: five(0), critDamage: 0, spellPct: 0, weaponPct: 0, meleePct: 0, rangedPct: 0, pushDamage: 0, level: 200, ...p });
@@ -112,8 +111,7 @@ describe("the computer in a team", () => {
       d = think(d, { ms: 1000 }).reduce((x, a) => {
         if ("walk" in a) return walkIn(x, a.who, a.walk)?.duel ?? x;
         const r = castIn(x, a.who, unitOf(x, a.who)!.spells.find((s) => s.id === a.spell)!, a.aim, half);
-        // Its own vials may be shaken by a push, that is no blow to its team.
-        for (const h of r.event.hurt) if (isVial(unitOf(x, h.id)!.mate?.creature.id ?? 0)) continue; else if (sideOf(unitOf(x, h.id)!.seat) === side) own += h.n; else struck[side] += h.n;
+        for (const h of r.event.hurt) if (sideOf(unitOf(x, h.id)!.seat) === side) own += h.n; else struck[side] += h.n;
         return r.duel;
       }, d);
       expect(own).toBe(0);

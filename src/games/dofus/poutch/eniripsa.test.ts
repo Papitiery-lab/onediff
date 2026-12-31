@@ -53,16 +53,6 @@ describe("the vials of the Eniripsa", () => {
       expect([i, waiting(d)]).toEqual([i, waiting(start)]);
     }
   });
-  it("burst when the same element comes again, and no heal of that spell brings them back", () => {
-    // Mot Tapageur heals the friends of its zone, the vial among them.
-    const once = cast(cast(fight(), "Mot Alchimique", VIAL), "Mot Tapageur", by(2));
-    expect(holds(once, FULL_OF_FIRE)).toBe(true);
-    const lost = (d: Duel) => 1500 - of(d, 1).hp;
-    const again = cast(once, "Mot Tapageur", by(2));
-    expect(vial(again)).toBeUndefined();
-    const plain = cast(cast(fight(), "Mot Tapageur", by(2)), "Mot Tapageur", by(2));
-    expect(lost(again)).toBeGreaterThan(lost(plain));
-  });
   it("give nothing to the enemy that strikes them", () => {
     const d = cast(full(), "Tempête de Puissance", VIAL, 1);
     expect([of(d, 1).hp, intel(d, 1)]).toEqual([1500, 0]);

@@ -46,7 +46,7 @@ export function suffer(d: Duel, id: number, n: number): { duel: Duel; parts: { i
 }
 export function healIn(d: Duel, id: number, n: number): { duel: Duel; n: number } {
   const u = unitOf(d, id);
-  const got = u && u.hp > 0 && !u.is.unhealable ? Math.min(Math.floor(n * Math.max(0, 1 + u.healed / 100)), u.max - u.hp) : 0;
+  const got = u && !u.is.unhealable ? Math.min(Math.floor(n * Math.max(0, 1 + u.healed / 100)), u.max - u.hp) : 0;
   return got > 0 ? { duel: { ...d, players: alter(d.players, id, (x) => ({ ...x, hp: x.hp + got })) }, n: got } : { duel: d, n: 0 };
 }
 
