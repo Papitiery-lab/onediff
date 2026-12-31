@@ -18,7 +18,7 @@ import type { Lang } from "@/i18n/format";
 export async function ScoutSection({ id, recent, lang }: { id: number; recent: { g: Game; me?: { civilization: string } }[]; lang: Lang }) {
   const done = recent.filter(({ g }) => (g.duration ?? 0) >= 6 * 60).slice(0, 5);
   if (!done.length) return null;
-  const [t, labels, digests] = await Promise.all([getTranslations("Aoe4Player"), tipLabels(lang), Promise.all(done.map(({ g }) => digestOrNull(id, g.game_id)))]);
+  const [t, labels, digests] = await Promise.all([getTranslations("Aoe4Player"), tipLabels(lang), Promise.all(done.map(({ g }) => digestOrNull(id, g)))]);
   const report = scoutReport(digests.map((d) => d?.opening?.key), lang);
   const counts = new Map<string, number>();
   for (const { me } of recent) if (me?.civilization) counts.set(me.civilization, (counts.get(me.civilization) ?? 0) + 1);

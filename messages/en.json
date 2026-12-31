@@ -3010,7 +3010,8 @@
     "quick": "Quick",
     "account": "Account",
     "vs": "vs",
-    "teamsAria": "With {allies} against {enemies}"
+    "teamsAria": "With {allies} against {enemies}",
+    "ongoing": "In progress"
   },
   "RatingWhy": {
     "title": "Why this score?",
@@ -8214,7 +8215,9 @@
     "preset": {
       "mobile": "Mobile",
       "tank": "Tank",
-      "damage": "Damage", "support": "Healing and support", "empty": "Empty"
+      "damage": "Damage",
+      "support": "Healing and support",
+      "empty": "Empty"
     },
     "goalAtLeast": "At least",
     "goalMax": "Highest possible",

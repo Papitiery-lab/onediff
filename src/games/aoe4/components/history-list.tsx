@@ -57,7 +57,7 @@ export async function HistoryRows({ rows, digests = true, names, initial = 10, c
     getTranslations("Aoe4Player"),
     getTranslations("Aoe4Game"),
     digests ? unitIconMap() : new Map<string, string>(),
-    Promise.all(rows.map((r, i) => (digests && r.kind === "game" && i < DIGESTED ? digestOrNull(r.account, r.game.game_id, DIGEST_WAIT_MS) : null))),
+    Promise.all(rows.map((r, i) => (digests && r.kind === "game" && i < DIGESTED ? digestOrNull(r.account, r.game, DIGEST_WAIT_MS) : null))),
   ]);
   if (rows.length === 0)
     return (

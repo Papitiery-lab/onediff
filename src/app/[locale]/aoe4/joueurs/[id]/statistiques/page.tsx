@@ -73,7 +73,7 @@ async function gamesOf(account: number, filter: string) {
 async function digests(games: AccountGame[]) {
   const out = await Promise.all(
     games.map(async (g) => {
-      const d = await digestOrNull(g.account, g.game.game_id, DIGEST_WAIT_MS);
+      const d = await digestOrNull(g.account, g.game, DIGEST_WAIT_MS);
       return d && { ...d, gameId: g.game.game_id, result: g.me?.result ?? null };
     }),
   );

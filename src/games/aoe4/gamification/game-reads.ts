@@ -1,3 +1,4 @@
+import { noteGameStart } from "@/games/aoe4/aoe4world/fresh-games";
 import { getDb } from "@/core/db";
 import { timed } from "@/core/site/perf";
 import type { AccountGame } from "@/games/aoe4/aoe4world/accounts";
@@ -37,6 +38,7 @@ function compute(g: AccountGame, data: ReturnType<typeof unitData>): Promise<Gam
   const known = running.get(key);
   if (known) return known;
   const work = (async () => {
+    noteGameStart(g.game);
     const [result, d] = await Promise.all([summaryState(g.account, g.game.game_id), data]);
     const now = Date.now();
     const settled = isSettled(g, now);

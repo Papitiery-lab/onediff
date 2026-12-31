@@ -5,7 +5,7 @@ import type { Axis } from "@/games/aoe4/analysis/rating";
 import { RatingWhy } from "./rating-why";
 
 /** Date on one line, Paris time under it, then the length: « sam. 5 déc. », « 21:14 », « ⏱ 26:48 ». */
-export function GameWhen({ iso, duration, className }: { iso: string; duration: number; className?: string }) {
+export function GameWhen({ iso, duration, ongoing = false, className }: { iso: string; duration: number; /** Still being played: says so instead of a length of 0:00. */ ongoing?: boolean; className?: string }) {
   const lang = useLocale() as Lang;
   const t = useTranslations("Aoe4GameMeta");
   return (
@@ -14,11 +14,15 @@ export function GameWhen({ iso, duration, className }: { iso: string; duration: 
         {gameDay(iso, lang)}
         <span className="block text-xs text-muted-foreground tabular-nums">{gameHour(iso, lang)}</span>
       </time>
-      <span className="mt-0.5 font-mono text-xs whitespace-nowrap text-muted-foreground tabular-nums" title={t("duration")}>
-        <span aria-hidden>⏱ </span>
-        <span className="sr-only">{t("duration")} </span>
-        {clock(duration)}
-      </span>
+      {ongoing ? (
+        <span className="mt-0.5 text-xs font-semibold whitespace-nowrap text-info-text">{t("ongoing")}</span>
+      ) : (
+        <span className="mt-0.5 font-mono text-xs whitespace-nowrap text-muted-foreground tabular-nums" title={t("duration")}>
+          <span aria-hidden>⏱ </span>
+          <span className="sr-only">{t("duration")} </span>
+          {clock(duration)}
+        </span>
+      )}
     </span>
   );
 }
