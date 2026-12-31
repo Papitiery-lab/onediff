@@ -199,7 +199,7 @@ export const forSelf = (s: SimSpell) => s.range.max === 0 || (s.range.min === 0 
 export function gets(s: Pick<SimSpell, "buffs" | "gifts">, b: Buff, caster: number, inside: number[]): number[] {
   if (b.on !== "ally") return [caster];
   const gift = s.gifts.includes(b);
-  const twice = (gift ? s.buffs.filter((o) => o.on === "ally") : b.on === "ally" ? s.gifts : []).some((o) => o.stat === b.stat);
+  const twice = (gift ? s.buffs : s.gifts).some((o) => o.stat === b.stat);
   return inside.filter((n) => (n === caster ? !gift : !!b.zone && !b.spell) && (!twice || n > 0 === gift));
 }
 /** Families of the spell list: an attack that also moves is in both. */

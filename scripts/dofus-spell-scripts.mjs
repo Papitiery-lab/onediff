@@ -32,27 +32,13 @@ const RINGS = [[33270, 1], [33271, 1], [33272, 1], [33273, 1], [33274, 1], [3327
 const COUNTED = 33283;
 const creatures = read("creatures.json");
 const roots = [...read("spells.json").filter((s) => !BY_HAND.has(s.c)), ...read("common-spells.json")].map((s) => s.i);
-/**
- * The rank a passive starts the fight with. The ranks of some are not levels but steps, one setting off the next (Marée: low tide, then the change of tide, ...): the best
- * rank that no other one sets off, and the first one when they go round in circles (Périscope). Marée is told by hand: two of its steps are set off by the spell itself.
- */
-const HEAD = { 29129: 1 };
-function headOf(i) {
-  ranks([i]);
-  const l = known.get(i);
-  if (HEAD[i] || l.length < 2) return HEAD[i] ?? null;
-  const set = new Set(l.flatMap((r) => r.effects.filter((e) => [...LAUNCH, 1406].includes(idOf(e)) && e.diceNum === i && e.diceSide !== r.grade).map((e) => e.diceSide)));
-  // A spell nobody steps through keeps its best rank.
-  return set.size ? (l.findLast((r) => !set.has(r.grade)) ?? l[0]).grade : null;
-}
 /** Class -> [spell, name]: the name of the spell one must know, or null when the whole class has it. */
 const firsts = {};
-const openers = [];
 {
   const names = new Map(read("spells.json").map((s) => [`${s.c} ${s.n.toLowerCase()}`, s.i]));
   const own = (rowsOf("spells", "typeId", Object.keys(FIRST))).filter((s) => s.adminName?.startsWith("Sort initial") || PASSIVE.has(s.id)).sort((a, b) => a.id - b.id);
-  for (const s of own) (firsts[FIRST[s.typeId]] ??= []).push([s.id, BELLS[s.id] ?? names.get(`${FIRST[s.typeId]} ${s.name.fr.toLowerCase()}`) ?? 0, ...(PASSIVE.has(s.id) ? [PASSIVE.get(s.id)] : FIRST[s.typeId] === 21 ? [1] : headOf(s.id) ? [headOf(s.id)] : [])]);
-  openers.push(...own.filter((s) => !PASSIVE.has(s.id) && FIRST[s.typeId] !== 21).map((s) => [s.id, headOf(s.id)]));
+  for (const s of own) (firsts[FIRST[s.typeId]] ??= []).push([s.id, BELLS[s.id] ?? names.get(`${FIRST[s.typeId]} ${s.name.fr.toLowerCase()}`) ?? 0, ...(PASSIVE.has(s.id) ? [PASSIVE.get(s.id)] : FIRST[s.typeId] === 21 ? [1] : [])]);
+  roots.push(...own.filter((s) => !PASSIVE.has(s.id) && FIRST[s.typeId] !== 21).map((s) => s.id));
   RINGS.push(...own.filter((s) => FIRST[s.typeId] === 21).map((s) => [s.id, 1]));
 }
 // The bombs of a Roublard: explosion, thrown on somebody, wall (duel-bombs.ts), at every rank a bomb can have.
@@ -76,7 +62,7 @@ function line(e) {
 const out = {};
 const done = new Set();
 /** `grade` null = the best one. */
-let queue = [...roots.map((i) => [i, null]), ...openers, ...[...PASSIVE].map(([i, grade]) => [i, grade]), ...RINGS, ...BOMBS.flatMap((i) => [[i, 1], [i, 2], [i, 3]])];
+let queue = [...roots.map((i) => [i, null]), ...[...PASSIVE].map(([i, grade]) => [i, grade]), ...RINGS, ...BOMBS.flatMap((i) => [[i, 1], [i, 2], [i, 3]])];
 /** Creature -> its ranks on the board; then what it casts on itself as it comes. */
 const spawned = new Map();
 const starts = {};

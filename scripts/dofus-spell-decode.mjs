@@ -201,10 +201,8 @@ export function summons(effects) {
 export const dies = (effects) => (effects ?? []).some((e) => id(e) === 141 && immediate(e) && tokens(e).join() === "C");
 /** The spell sends away all the summons of the caster. */
 export const clears = (effects) => (effects ?? []).some((e) => id(e) === 141 && immediate(e) && has(e, /^j$/) && e.zoneDescr?.shape === 97);
-/** For allies: written for them alone, or for the caster wherever it stands and for its allies in the zone ("g,C", "C,a"), which bonus() keeps for the caster only. */
-const shared = (e) => (has(e, ALLY) && !has(e, /^[ac]$/)) || (has(e, /^C$/) && has(e, /^a$/));
 /** Bonuses for the summons and the allies, not for the caster: [stat, min, max, turns, turns to wait, zone shape, p1, p2]. */
-export const gifts = (effects) => (effects ?? []).filter((e) => BUFF[id(e)] && !["base", "reach", "summons"].includes(BUFF[id(e)]) && (e.triggers ?? "I") === "I" && !e.random && shared(e) && freshOnAlly(e))
+export const gifts = (effects) => (effects ?? []).filter((e) => BUFF[id(e)] && !["base", "reach", "summons"].includes(BUFF[id(e)]) && (e.triggers ?? "I") === "I" && !e.random && has(e, ALLY) && !has(e, /^[aCc]$/) && freshOnAlly(e))
   .map((e) => [BUFF[id(e)], e.diceNum, Math.max(e.diceNum, e.diceSide), e.duration ?? 0, e.delay ?? 0, ...zoneOf(e)]);
 
 const NUMBER = { deuxième: 2, troisième: 3 };

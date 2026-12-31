@@ -24,7 +24,7 @@ export type Seat = number;
 export const sideOf = (seat: Seat): Side => (seat % 2 ? 1 : 0);
 /** Who a player is: its class, what its gear is worth, and its spells (weapon included). */
 export type Hero = { cls: string; sheet: Sheet; spells: SimSpell[]; /** The items it wears that do something during a fight (duel-worn.ts), by id. */ worn?: number[]; /** Its life is no matter: the training dummy never strikes. */ safe?: true };
-type Done = { spell: number; /** The rank of a spell set off by another one. */ grade?: number; turn: number; /** Who stood on the aimed cell. */ on: number | null };
+type Done = { spell: number; turn: number; /** Who stood on the aimed cell. */ on: number | null };
 type Alive = { at: Cell; before: Cell | null; hp: number; max: number; spent: { ap: number; mp: number }; casts: Done[]; /** Where the other side saw it last, while hidden. */ last?: Cell; /** Who carries it, on the same cell. */ on?: number };
 /** A summon in a duel: it has life, and its own casts. */
 export type Mate = Ally & Alive;
