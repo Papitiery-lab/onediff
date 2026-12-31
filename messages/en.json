@@ -2969,7 +2969,7 @@
     "link": "Privacy",
     "account": {
       "title": "If you create an account",
-      "body": "<p>We keep <strong>your sign-in ID</strong>: your Steam or Discord number and name (never your password for those services, and not your Discord e-mail), or your <strong>e-mail address</strong> and a <strong>username</strong> if you sign in with an e-mail link or a password. A password is never stored as is: we only keep an encrypted fingerprint.</p><p>We also keep what you add yourself: your linked game accounts (Steam, Battle.net, Riot…), your favorite accounts, your badges, your predictions and your 1Coins balance (a fictional currency), your builds and your drafts, your Dofus gear and fights. Your username may appear in rankings.</p>"
+      "body": "<p>We keep <strong>your sign-in ID</strong>: your Steam or Discord number and name (never your password for those services, and not your Discord e-mail), or your <strong>e-mail address</strong> and a <strong>username</strong> if you sign in with an e-mail link or a password. A password is never stored as is: we only keep an encrypted fingerprint.</p><p>We also keep what you add yourself: your linked game accounts (Steam, Battle.net, Riot…), your favorite accounts, your badges, your predictions and your 1Coins balance (a fictional currency), your builds and your drafts, your Dofus gear and fights, and the builds whose share link you copied (anyone with that link can see the build, its name and its note). Your username may appear in rankings.</p>"
     },
     "noAccount": {
       "title": "Without an account",
@@ -7896,6 +7896,8 @@
     "importLinkTitle": "Import a shared build",
     "importLinkHelp": "Paste a 1DIFF share link: the build is added to your list and you can edit it.",
     "importLinkPlaceholder": "1DIFF share link",
+    "linkUnknown": "This link leads to no build: check that it is complete.",
+    "linkError": "The build could not be read: try again in a moment.",
     "linkInvalid": "This link is not a valid 1DIFF build.",
     "linkDone": "Build added to your list",
     "importListPrefix": "Got a list of items (names, one per line)? Paste it into",
