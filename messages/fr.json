@@ -3010,7 +3010,8 @@
     "quick": "Rapide",
     "account": "Compte",
     "vs": "vs",
-    "teamsAria": "Avec {allies} contre {enemies}"
+    "teamsAria": "Avec {allies} contre {enemies}",
+    "ongoing": "En cours"
   },
   "RatingWhy": {
     "title": "Pourquoi cette note ?",
@@ -8214,7 +8215,9 @@
     "preset": {
       "mobile": "Mobile",
       "tank": "Tank",
-      "damage": "Dégâts", "support": "Soin et soutien", "empty": "Vide"
+      "damage": "Dégâts",
+      "support": "Soin et soutien",
+      "empty": "Vide"
     },
     "goalAtLeast": "Au moins",
     "goalMax": "Le plus possible",

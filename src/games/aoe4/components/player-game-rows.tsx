@@ -22,7 +22,7 @@ export function GameRows({ id, recent, digests, icons = new Map(), initial }: { 
 
 /** Each row's units, title and opening: small digests cached for days once read. */
 export async function DigestedRows({ id, recent, initial }: { id: number; recent: Recent; initial?: number }) {
-  const [icons, digests] = await Promise.all([unitIconMap(), Promise.all(recent.map(({ g }) => digestOrNull(id, g.game_id)))]);
+  const [icons, digests] = await Promise.all([unitIconMap(), Promise.all(recent.map(({ g }) => digestOrNull(id, g)))]);
   return <GameRows id={id} recent={recent} digests={digests} icons={icons} initial={initial} />;
 }
 

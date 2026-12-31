@@ -1,4 +1,5 @@
 import { cacheLife } from "next/cache";
+import { FRESH_MISSING_LIFE, startedRecently } from "./fresh-games";
 import { gamesLeaderboard } from "./labels";
 import { AOE4WORLD_HEADERS } from "./user-agent";
 import { parseSeasonPeaks, type SeasonPeaks } from "./season-peaks";
@@ -326,7 +327,8 @@ async function summaryResult(profileId: number, gameId: number): Promise<GameSum
     }
     const status = (e as Partial<Aoe4WorldError>).status;
     if (status === 404) {
-      cacheLife("hours");
+      if (startedRecently(gameId, Date.now())) cacheLife(FRESH_MISSING_LIFE);
+      else cacheLife("hours");
       return "missing";
     }
     if (status === 429 || (status !== undefined && status >= 500)) {
@@ -337,7 +339,8 @@ async function summaryResult(profileId: number, gameId: number): Promise<GameSum
     throw e;
   }
   if (!summary || !Array.isArray((summary as GameSummary).players)) {
-    cacheLife("hours");
+    if (startedRecently(gameId, Date.now())) cacheLife(FRESH_MISSING_LIFE);
+    else cacheLife("hours");
     return "missing";
   }
   cacheLife("days");

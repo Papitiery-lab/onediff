@@ -50,6 +50,8 @@ export function GameRow({
   const lang = useLocale() as Lang;
   const win = me?.result === "win";
   const loss = me?.result === "loss";
+  // aoe4world lists a game while it is played, with no result and no duration yet.
+  const ongoing = game.ongoing === true || (!win && !loss && !game.duration);
   const diff = me?.rating_diff ?? me?.mmr_diff ?? null;
   const title = digest?.titles.find((x) => x.id === "mvp") ?? digest?.titles[0];
   const mode = modeParts(game);
@@ -62,7 +64,7 @@ export function GameRow({
   return (
     <GameRowShell href={href} profileId={account} gameId={game.game_id} tone={win ? "win" : loss ? "loss" : "none"} map={game.map}>
       <span
-        aria-label={win ? t("win") : loss ? t("loss") : t("unknown")}
+        aria-label={win ? t("win") : loss ? t("loss") : ongoing ? tm("ongoing") : t("unknown")}
         className={cn(
           "flex size-10 shrink-0 items-center justify-center font-pixel text-base text-background",
           win ? "bg-success" : loss ? "bg-danger" : "border border-border text-muted-foreground",
@@ -122,9 +124,10 @@ export function GameRow({
         {digest?.opening && <span className="text-xs text-muted-foreground">{digestLabel(digest.opening.label, lang)}</span>}
       </span>
       <span className="ml-auto flex items-center gap-3 sm:gap-4">
-        {digest?.rating != null && <ScoreBox score={digest.rating} axes={digest.ratingAxes} />}
-        {diff !== null && <EloPill diff={diff} className="w-[5.5rem] justify-center" />}
-        <GameWhen iso={game.started_at} duration={game.duration} className="w-[5.5rem]" />
+        {/* From the tablet up each value keeps its place, shown or not, so the columns line up down the list. */}
+        {digest?.rating != null ? <ScoreBox score={digest.rating} axes={digest.ratingAxes} /> : <span aria-hidden className="hidden w-10 sm:block" />}
+        {diff !== null ? <EloPill diff={diff} className="w-[5.5rem] justify-center" /> : <span aria-hidden className="hidden w-[5.5rem] sm:block" />}
+        <GameWhen iso={game.started_at} duration={game.duration} ongoing={ongoing} className="w-[5.5rem]" />
       </span>
     </GameRowShell>
   );
