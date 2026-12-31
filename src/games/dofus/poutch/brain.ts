@@ -9,7 +9,7 @@ import { outside, planOf } from "./plans";
 import { ALCHEMY, brewsOf } from "./brews";
 import { chainsOf } from "./chains";
 import { crashFrom, hopedPush, reachOf, thrustOf } from "./pushes";
-import { elementsIn } from "./variants";
+import { elementsIn, PUSHER } from "./variants";
 import { isVial, vialIn } from "./vials";
 import { harmOf, harms, sightOf } from "./script-sight";
 import { type SimSpell } from "./spells";
@@ -35,7 +35,7 @@ const STEPPING = 4;
 const BREWING = 0.3;
 
 /** What a cast deals on average, a push counted for its chance to be stopped. */
-const strengthOf = (s: SimSpell, atk: Attacker) => (s.hits.length ? (spellHit(s.hits, s.status === "random", atk, NONE)?.avg ?? 0) : 0) + (thrustOf(s) ? hopedPush(s, atk, NONE) : 0);
+const strengthOf = (s: SimSpell, atk: Attacker) => (s.hits.length ? (spellHit(s.hits, s.status === "random", atk, NONE, { weapon: !!s.weapon })?.avg ?? 0) : 0) + (thrustOf(s) ? hopedPush(s, atk, NONE) : 0);
 /** The attacks of someone, the best use of an AP first. */
 function weaponsOf(spells: SimSpell[], atk: Attacker, far: (s: SimSpell) => number): Weapon[] {
   return spells.filter((s) => usable(s) && (s.hits.length || thrustOf(s))).map((s) => ({ once: s.dies,
@@ -80,6 +80,8 @@ const VIALS = { empty: 25, full: 40, share: 0.6 };
 const VIAL_GIFT = { heal: 20, stat: 150 };
 /** The share of a blow to come that counts already: the enemy may be gone by then. */
 const CHARGED = 0.4;
+/** Damage a point of pushback resistance taken away brings: some fourteen cells of pushes against something in the turns it lasts, a quarter of a point each. */
+const SOFTENED = 3.5;
 /** Who hides is harder to strike. */
 const HARD = 0.35;
 
@@ -108,6 +110,8 @@ function judge(seat: Seat, start: Duel, planned = true) {
   /** What an AP of a player across is worth: taking one away counts even when no whole spell goes with it. */
   const apWorth = new Map(heroes(start).map((u) => { const ap = start.players[u.seat].hero.sheet.ap; return [u.seat, burst(weaponsOf(u.spells, u.atk, () => FAR), ap, 0, 0) / Math.max(1, ap)] as const; }));
   const theirAp = (x: Unit) => apWorth.get(x.seat) ?? 0;
+  /** The players of this side whose gear is made to push. */
+  const pushers = friendsOf(start, side).filter((u) => u.hero && (u.atk.pushDamage ?? 0) >= PUSHER).map((u) => u.id);
   const powers = new Map<string, number[]>();
   const held = new WeakMap<Duel, Partial<Record<Seat, number[]>>>();
   /** What a player of this side can do from each distance next turn, with the bonuses that will still be there. */
@@ -210,7 +214,7 @@ function judge(seat: Seat, start: Duel, planned = true) {
   /** How far the best attacks of the player strike, when they need to see. Null when some do not: hiding is no cover then. */
   const eye = (() => {
     const { sheet, spells } = self.hero;
-    const l = spells.filter((s) => usable(s) && s.hits.length).map((s) => ({ s, w: (spellHit(s.hits, s.status === "random", sheet.atk, NONE)?.avg ?? 0) / Math.max(1, s.ap) }));
+    const l = spells.filter((s) => usable(s) && s.hits.length).map((s) => ({ s, w: (spellHit(s.hits, s.status === "random", sheet.atk, NONE, { weapon: !!s.weapon })?.avg ?? 0) / Math.max(1, s.ap) }));
     const good = l.filter((x) => x.w >= Math.max(0, ...l.map((y) => y.w)) * 0.6).map((x) => x.s);
     return !good.length || good.some((s) => s.range.sight === false && s.range.max > 3) ? null : { far: Math.max(...good.map((s) => s.range.max + (s.rangeBoost ? sheet.range : 0))), mp: sheet.mp };
   })();
@@ -340,6 +344,11 @@ function judge(seat: Seat, start: Duel, planned = true) {
     // A spell that hits harder in a turn or two (Mot Secret, Colère de Iop): it is worth waiting for.
     for (const a of d.active) if (a.stat === "base" && a.who === heroId(seat) && (a.wait > 0 || a.turns !== 1)) v += charged(a.spell, a.value) * CHARGED;
     for (const a of d.active) if (a.stat === "taken" && a.turns !== 1 && across.some((u) => u.id === a.who)) v += (plain * a.value * 0.4) / 100;
+    // Less pushback resistance (Peinture de Guerre) is worth what those who push for a living will do with it: on the one they can go and push, above all.
+    if (pushers.length) for (const u of across) {
+      const cut = d.active.reduce((n, a) => n + (a.stat === "pushRes" && a.value < 0 && a.who === u.id && a.turns !== 1 && sideOf(a.seat) === side ? -a.value : 0), 0);
+      if (cut) v += cut * SOFTENED * Math.max(0, ...pushers.map((p) => unitOf(d, p)).map((p) => (p ? (dist(p.at, u.at) <= p.full.mp + 5 ? 1 : 0.25) : 0)));
+    }
     // A Massacre is worth the enemies who stand around; a Sentence what it will do to them, less what they avoid by walking away first.
     for (const a of d.active) if (a.stat === "sentence" || a.stat === "massacre") {
       const x = unitOf(d, a.who);
@@ -420,6 +429,11 @@ function aimsOf(d: Duel, u: Unit, s: SimSpell, j: Judge): Cell[] {
   // A trap on the way of the enemy, or where a push would throw it.
   if (s.trap) return near(4, (c) => refusalIn(d, u.id, s, c) === null, (c) => Math.abs(j.road(across, c) - 1.5) + j.road(u.at, c) * 0.2);
   const out: Cell[] = [...foes, ...friendsOf(d, u.side).filter((f) => f.mate && isVial(f.mate.creature.id))].map((f) => f.at);
+  // A blow that grows for its next cast (Colère de Iop) is worth casting on nobody, when nobody is close enough: it will be ready with the enemy.
+  if (s.hits.length && s.takenCell !== true && s.buffs.some((b) => b.stat === "base" && b.delay > 0) && !foes.some((f) => dist(f.at, u.at) <= max)) {
+    const busy = new Set(unitsOf(d).map((x) => key(x.at)));
+    out.push(...near(1, (c) => !busy.has(key(c)) && refusalIn(d, u.id, s, c) === null, (c) => dist(c, across)));
+  }
   // One blow for an enemy and for a full vial of the team: what it holds costs nothing more.
   const vials = s.hits.some((h) => h.p1 > 0) ? friendsOf(d, u.side).filter((f) => f.mate && isVial(f.mate.creature.id) && vialIn(d, f) !== "empty") : [];
   if (vials.length) {
@@ -500,7 +514,7 @@ function search(start: Duel, id: number, j: Judge, stop: number, skill = 1): Nod
   // Places to start from: those where the most can be done, then those that are good to stand on.
   const reachable = cellsFrom(start);
   const targets = foesOf(start, first.side);
-  const attacks = pool.filter((s) => attack(s) && costIn(start, first, s) <= first.ap).map((s) => ({ s, far: maxRange(start, first, s), thrust: thrustOf(s), w: (s.hits.length ? (spellHit(s.hits, s.status === "random", first.atk, NONE)?.avg ?? 0) : 0) / Math.max(1, s.ap) })).sort((a, b) => b.w - a.w);
+  const attacks = pool.filter((s) => attack(s) && costIn(start, first, s) <= first.ap).map((s) => ({ s, far: maxRange(start, first, s), thrust: thrustOf(s), w: (s.hits.length ? (spellHit(s.hits, s.status === "random", first.atk, NONE, { weapon: !!s.weapon })?.avg ?? 0) : 0) / Math.max(1, s.ap) })).sort((a, b) => b.w - a.w);
   const blows = attacks.filter((a) => a.w > 0).slice(0, 10);
   const pushes = attacks.filter((a) => a.thrust > 0);
   const promises = (d: Duel) => {
@@ -618,7 +632,8 @@ function search(start: Duel, id: number, j: Judge, stop: number, skill = 1): Nod
   if (cut || performance.now() > stop) {
     const best = [...new Set([...[...gains].sort((a, b) => b[1] - a[1]).map(([s]) => s), ...ranked])].slice(0, 12);
     // Beside them, the place that promised the most and the one it started from: the best turn so far may leave everybody out of reach.
-    for (const n of new Set([...done.slice(0, 2), ...promising])) {
+    // And the turn that kept the most AP to play: one opened by a bonus has struck nobody yet, its score alone would leave it out.
+    for (const n of new Set([...done.slice(0, 2), ...promising, ...beam.slice(0, 2)])) {
       let now = n;
       for (let more = true, casts = 0; more && casts < 6 && now.d.over === null; casts++) {
         more = false;

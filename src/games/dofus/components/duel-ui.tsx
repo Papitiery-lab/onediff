@@ -410,7 +410,8 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved, edit }: Seat & { 
   const lives = (side: 0 | 1) => (
     <span className={cn("flex min-w-0 flex-1 items-start gap-1 sm:gap-2", side && "flex-row-reverse")}>
       {d.players.map((x, seat) => sideOf(seat) === side && (
-        <span key={seat} title={`${seat ? classOf(seat) : t("poutchYou")}, ${num(Math.max(0, x.hp))} / ${num(x.max)} ${t("poutchHp")}`} className="w-7 shrink min-w-0 sm:w-14">
+        <span key={seat} title={`${seat ? classOf(seat) : t("poutchYou")}, ${num(Math.max(0, x.hp))} / ${num(x.max)} ${t("poutchHp")}, ${t("koliOrder", { n: d.order.indexOf(seat as (typeof d.order)[number]) + 1 })}`} className="relative w-7 shrink min-w-0 sm:w-14">
+          <span aria-hidden className="absolute -top-1.5 left-0 z-[1] grid size-4 place-items-center rounded-full bg-[#160d12] text-[11px] leading-none font-bold text-white tabular-nums ring-1 ring-white/40 sm:left-2.5">{d.order.indexOf(seat as (typeof d.order)[number]) + 1}</span>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={cat.classBySlug.get(x.hero.cls)?.img} alt="" width={26} height={26} className={cn("mx-auto size-6 rounded-md object-contain", seat ? "border" : "border-[3px]", side ? "border-danger" : seat ? "border-[#22b8cf]" : "border-info", d.playing === seat && d.over === null && "border-[#ffd98a] ring-2 ring-[#ffd98a]", x.hp <= 0 && "opacity-40 grayscale")} />
           <span className={cn("mt-1 block h-1.5 overflow-hidden rounded-full bg-white/15", !seat && "ring-1 ring-white")}><span className={cn("block h-full rounded-full transition-[width] delay-200 duration-500", side ? "bg-danger" : seat ? "bg-[#22b8cf]" : "bg-info")} style={{ width: `${Math.max(0, x.hp / x.max) * 100}%` }} /></span>

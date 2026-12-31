@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { roundTotals } from "./rounds";
+import { roundTotals, spellTotals } from "./rounds";
 
 const r = (min: number, avg: number, max: number) => ({ min, avg, max });
 
@@ -15,4 +15,12 @@ describe("the damage of each turn", () => {
     const l = roundTotals([], 9, 4);
     expect(l.map((x) => x.turn)).toEqual([6, 7, 8, 9]);
   });
+});
+
+describe("the damage of each spell", () => {
+  it("adds up the casts of a spell, pushback included, the strongest first", () => {
+    const l = [{ name: "Pression", img: "p", range: r(80, 100, 120), push: 0 }, { name: "Intimidation", img: "i", range: r(10, 20, 30), push: 300 }, { name: "Pression", img: "p", range: r(80, 100, 120), push: 0 }];
+    expect(spellTotals(l)).toEqual([{ name: "Intimidation", img: "i", count: 1, avg: 320 }, { name: "Pression", img: "p", count: 2, avg: 200 }]);
+  });
+  it("leaves out what dealt nothing", () => expect(spellTotals([{ name: "Vitalité", img: "", range: null, push: 0 }])).toEqual([]));
 });
