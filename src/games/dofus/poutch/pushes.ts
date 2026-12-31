@@ -6,6 +6,8 @@ import type { SimSpell } from "./spells";
 
 /** The most cells this spell pushes an enemy. */
 export const thrustOf = (s: SimSpell) => s.moves.reduce((n, m) => (m.kind === "push" && m.enemy ? Math.max(n, m.cells) : n), 0);
+/** The pushes of a spell that reach an enemy. */
+export const shovesOf = (s: SimSpell) => s.moves.filter((m) => m.kind === "push" && m.enemy);
 /** How far around its caster a spell cast on oneself pushes. */
 const around = (s: SimSpell) => s.moves.reduce((n, m) => (m.kind === "push" && m.enemy ? Math.max(n, m.p1) : n), 0);
 /** The range of a push: that of the spell, or its zone when it is cast on oneself. */
@@ -21,7 +23,8 @@ export function crashFrom(g: Ground, from: Cell, to: Cell, s: SimSpell): number 
   const self = s.range.max === 0;
   let n = 0;
   for (const m of s.moves) {
-    if (m.kind !== "push" || !m.enemy || (self && !inZone(m.shape, m.p1, m.p2, from, from, to))) continue;
+    // Aimed at somebody, some spells only push those around (Souffle).
+    if (m.kind !== "push" || !m.enemy || !inZone(m.shape, m.p1, m.p2, from, self ? from : to, to)) continue;
     const dir = heading(from, to);
     if (dir) n += slide(to, dir, m.cells, (c) => !inside(c, g.field) || g.walls.has(key(c)) || g.busy.has(key(c)), () => false).left;
   }
