@@ -23,8 +23,8 @@ const KNOWN_FOR = new Set([25802]);
  * Prémonition, Cadran de Xélor, Conservation, Espace-temps; Main de Pandawa. */
 const COMPUTER_TAKES = new Set([13293, 13258, 13291, 13297, 24039]);
 
-/** The same, for a build whose main element is this one. Iop: Colère de Iop in Earth; Tumulte, Conquête and Rassemblement in Fire. */
-const COMPUTER_TAKES_IN: Partial<Record<ElementKey, Set<number>>> = { str: new Set([13124]), int: new Set([13144, 13148, 13136]) };
+/** The same, for a build whose main element is this one. Iop in Fire: Tumulte, Conquête and Rassemblement. Not Colère de Iop in Earth: in its hands it won less (74 % against 67 %, 210 fights, 31/12/2026). */
+const COMPUTER_TAKES_IN: Partial<Record<ElementKey, Set<number>>> = { int: new Set([13144, 13148, 13136]) };
 
 /** From this much pushback damage on, a gear is made to push: it takes the spells that do. */
 export const PUSHER = 300;

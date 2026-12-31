@@ -73,7 +73,7 @@ describe("the spells the computer takes for its element", () => {
   it("are those of the players seen in video or in game", () => {
     const names = (el: "earth" | "fire", mine: boolean) => takenBy(spellsOf(8), null, "iop", sheet({ atk: { ...sheet().atk, chars: { ...five(0), [el]: 900 }, elementDamage: five(0) } }), mine).map((s) => s.name[0]);
     expect(names("fire", false)).toEqual(expect.arrayContaining(["Tumulte", "Conquête", "Rassemblement"]));
-    expect(names("earth", false)).toContain("Colère de Iop");
+    expect(names("earth", false)).not.toContain("Tumulte");
     expect(names("fire", true)).not.toContain("Tumulte");
   });
 });

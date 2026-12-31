@@ -26,6 +26,8 @@ export const NOTES: ReleaseNote[] = [
       {
         title: b("Dofus", "Dofus"),
         items: [
+          b("Les armes qui poussent ou attirent le font maintenant au Poutch et au Kolizéum : la Lance-Éclair de Menalt envoie sa cible 3 cases plus loin, dégâts de poussée compris.", "Weapons that push or pull now do so in the training and in Kolizeum: Menalt's Lightning Spear sends its target 3 cells away, pushback damage included."),
+          b("L'Iop de l'ordinateur prépare ses gros tours : Maîtrise d'Arme avant de frapper avec son arme, Précipitation pour achever. En Feu, il joue Tumulte et Conquête. Son Eniripsa met Peinture de Guerre sur l'adversaire que l'Iop va pousser.", "The computer's Iop sets up its big turns: Weapon Skill before striking with its weapon, Precipitation to finish someone off. In Fire, it plays Tumult and Conquest. Its Eniripsa puts Warpaint on the opponent the Iop is about to push."),
           b("Au Poutch, donne aussi à ta cible des résistances critique, mêlée et distance : tous les dégâts, et « Mon meilleur tour », en tiennent compte.", "In the training, you can now give your target critical, melee and ranged resistances too: all damage, and \"My best turn\", take them into account."),
           b("Toujours au Poutch, « Dégâts par sort » montre ce que chaque sort a fait depuis le début, le plus fort en premier.", "Also in the training, \"Damage per spell\" shows what each spell has dealt since the start, strongest first."),
           b("En Kolizéum 2v2, un petit numéro sur chaque combattant donne l'ordre de jeu. La Forge affiche la version du jeu dont viennent ses données.", "In 2v2 Kolizeum, a small number on each fighter shows the turn order. The Forge shows which game version its data comes from."),
