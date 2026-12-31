@@ -874,7 +874,7 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
             onAim={(c) => setAimed((old) => (c && old && same(c, old) ? old : c))}
             traps={[...groundMarks(duel, nameOf, (n, out) => (out ? t("poutchGate", { n, out }) : t("poutchGateShut", { n }))), ...grounds.map((g) => ({ n: g.n, at: g.at, cells: field.cells.filter((c) => onGround(g, c)), color: glyphColor(g, myAtk), label: nameOf(g.spell), glyph: "me" as const })), ...later.map((l, i) => ({ n: 9000 + i, at: l.at, cells: field.cells.filter((c) => dist(c, l.at) <= 2), color: ALLY_COLOR, label: nameOf(l.spell), glyph: "me" as const })), ...[...traps, ...(spell?.trap && aim ? [{ n: 0, at: aim, spell: spell.id, kind: spell.trap }] : [])].map((l) => ({ n: l.n, at: l.at, cells: field.cells.filter((c) => covers(l, c)), color: trapColor(l.kind, myAtk), label: nameOf(l.spell), art: trapArtOf(l.spell), icon: giverOf(l.spell)?.img }))]}
             forecasts={damage ? [{ at: dummy, text: damage }] : []}
-            cls={cls} sex={(build as Build | null)?.sex ?? "m"} icons={icons} fx={fx} labels={{ board: t("poutchGrid"), me: t("sheetFigure"), whole: t("poutchWholeMap"), close: t("poutchZoom") }} />
+            cls={cls} sex={(build as Build | null)?.sex ?? "m"} icons={icons} fx={fx} labels={{ board: t("poutchGrid"), me: t("sheetFigure"), whole: t("poutchWholeMap"), close: t("poutchZoom"), tokens: t("poutchTokens"), figures: t("poutchFigures") }} faces={{ me: cat?.classBySlug.get(cls)?.img }} />
       {queue.length > 0 && <After key={queue.length} ms={750} onDone={playNext} />}
 
       <header ref={topRef} className="fight-top pointer-events-none absolute inset-x-0 top-0 z-10 flex flex-wrap items-start gap-2 [&>*]:pointer-events-auto">
