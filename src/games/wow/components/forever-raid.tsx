@@ -36,24 +36,11 @@ export async function ForeverRaid({ searchParams }: { searchParams: Promise<Sear
   const zone = zones.find((z) => String(z.id) === one(sp.zone)) ?? zones[0];
   const boss = zone.encounters.find((e) => String(e.id) === one(sp.boss)) ?? zone.encounters[0];
   const cls = FOREVER_CLASSES.includes(one(sp.classe)) ? one(sp.classe) : "Warrior";
-  const metricOf = (c: string, s: string) => (HEALERS.has(`${s}|${c}`) ? "hps" : "dps");
-  let spec = foreverSpecs(cls).includes(one(sp.spec)) ? one(sp.spec) : foreverSpecs(cls)[0];
-  let rows = await getForeverTop(boss.id, cls, spec, metricOf(cls, spec));
-  // First visit (no spec chosen): open on a spec that has parses on this boss, never on an empty page (audit 30/12).
-  if (!one(sp.spec) && (!rows || rows.length === 0)) {
-    for (const s of foreverSpecs(cls).slice(1, 4)) {
-      const r = await getForeverTop(boss.id, cls, s, metricOf(cls, s));
-      if (r && r.length > 0) {
-        spec = s;
-        rows = r;
-        break;
-      }
-    }
-  }
-  const metric = metricOf(cls, spec);
+  const spec = foreverSpecs(cls).includes(one(sp.spec)) ? one(sp.spec) : foreverSpecs(cls)[0];
+  const metric = HEALERS.has(`${spec}|${cls}`) ? "hps" : "dps";
   const href = (patch: Record<string, string | number>) => `/wow/forever/meta/raid?${new URLSearchParams({ zone: String(zone.id), boss: String(boss.id), classe: cls, spec, ...Object.fromEntries(Object.entries(patch).map(([k, v]) => [k, String(v)])) })}`;
   const pill = (active: boolean) => `inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border px-3.5 text-sm font-medium ${active ? "border-brand bg-brand/15 text-brand-text" : "border-border bg-card text-muted-foreground hover:border-brand"}`;
-  const art = await getClassicBossImage(zone.name, boss.name);
+  const [rows, art] = await Promise.all([getForeverTop(boss.id, cls, spec, metric), getClassicBossImage(zone.name, boss.name)]);
   return (
     <div className="space-y-4">
       <nav aria-label={t("zones")} className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">

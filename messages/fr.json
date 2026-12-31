@@ -3450,7 +3450,6 @@
     "unavailable": "Les pronostics ne sont pas disponibles pour le moment."
   },
   "Pokemon": {
-    "sourcesNote": "Données Pokémon Champions : <limitless>Limitless</limitless> (tournois), <smogon>Smogon</smogon> (statistiques d'usage), <showdown>Pokémon Showdown</showdown> (moteur de combat, replays, sprites) et <vr>Victory Road</vr> (équipes de location). Pokémon et Pokémon Champions © Nintendo, Creatures Inc., GAME FREAK inc. 1DIFF n'est ni approuvé ni affilié à ces sociétés.",
     "homeTitle": "Pokémon Champions",
     "homeDescription": "Pokédex, attaques, objets, équipes de référence, tournois VGC et constructeur d'équipe pour monter ton équipe Pokémon Champions.",
     "homeTagline": "Trouve ton prochain Pokémon, copie une équipe qui gagne et monte ton classement.",
@@ -5763,7 +5762,6 @@
     "everySpec": "Toutes",
     "nothingYet": "Pas encore de conseil pour cette spécialisation.",
     "showMore": "Voir {n} conseils de plus",
-    "moreByClass": "Choisis une classe plus haut pour voir les {n} autres conseils.",
     "frOnlyHint": "Certains conseils ne sont écrits qu'en français pour l'instant.",
     "kindBuild": "Builds et talents",
     "kindPlan": "Plans de jeu",

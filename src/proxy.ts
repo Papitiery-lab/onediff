@@ -25,14 +25,14 @@ export default async function proxy(request: NextRequest) {
   if (comboLimited(pathname, request.nextUrl.search, Date.now())) return busyResponse();
   const closed = await inviteGate(request);
   if (closed) {
-    // WoW character, guild and auction pages without an account: sent to a page inside the game's menu. A redirect, not a
-    // rewrite: the page shown under another address made React fail to hydrate (error 418, audit 30/12).
+    // WoW character, guild and auction pages without an account: a page inside the game's menu (the address stays the same).
     if (closed.headers.get(WOW_GATE_HEADER)) {
       const url = request.nextUrl.clone();
       const en = pathname === "/en" || pathname.startsWith("/en/");
       url.pathname = `${en ? "/en" : ""}/wow/connexion-requise`;
       url.search = "";
-      const res = NextResponse.redirect(url, 307);
+      // English already carries its prefix: a plain rewrite. French goes through the language middleware, which adds its own.
+      const res = en ? NextResponse.rewrite(url) : intl(new NextRequest(url, request));
       res.headers.set("cache-control", "private, no-store");
       res.headers.set("x-robots-tag", "noindex, nofollow");
       return res;

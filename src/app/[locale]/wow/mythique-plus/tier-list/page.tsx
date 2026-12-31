@@ -9,7 +9,6 @@ import { GameDayTip, CreatorOpinions } from "@/core/tips/creator-tips";
 import { getLocale, getTranslations } from "next-intl/server";
 import { EmptyState } from "@/components/common/empty-state";
 import { Link } from "@/i18n/navigation";
-import { seasonLabel } from "@/games/wow/season-label";
 import { getSeason, getSpecUsage, type Comp, type SpecUse } from "@/games/wow/raiderio";
 import { ClassIcon } from "@/games/wow/components/class-icon";
 import { WowSources } from "@/games/wow/components/wow-parts";
@@ -60,7 +59,7 @@ async function Tiers({ searchParams }: { searchParams: SP }) {
   if (!data) return <EmptyState>{t("tierDown")}</EmptyState>;
   return (
     <div className="space-y-8">
-      <PageBand tone="wow" title={t("tierTitle")} text={t("tierIntro")} stats={[{ value: season ? seasonLabel(season.name, lang) : "–", label: t("tierSeason") }, { value: String(data.runs), label: dungeon ? dungeon.name : t("tierRuns") }]} />
+      <PageBand tone="wow" title={t("tierTitle")} text={t("tierIntro")} stats={[{ value: season?.name ?? "–", label: t("tierSeason") }, { value: String(data.runs), label: dungeon ? dungeon.name : t("tierRuns") }]} />
       {season && (
         <div className="flex flex-wrap gap-2">
           <Link href="/wow/mythique-plus/tier-list" className={chip(!dungeon)}>{t("allDungeons")}</Link>

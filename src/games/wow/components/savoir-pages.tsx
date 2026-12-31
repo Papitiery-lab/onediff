@@ -19,8 +19,6 @@ const KIND_KEY: Record<SavoirKind, "kindBuild" | "kindPlan" | "kindCounter" | "k
 const FIRST = 6;
 /** Tips shown per section before the "see more" fold (the rest stays in the page, folded). */
 const VISIBLE = 6;
-/** Without a class chosen, the folded part of a section keeps this many more tips; the rest is one class chip away (page weight, audit 30/12). */
-const UNFILTERED_MORE = 18;
 
 /** Home of the creators' advice: the 13 classes (icons, number of tips), then what holds for every class. */
 export async function SavoirIndex({ version }: { version: SavoirVersion }) {
@@ -245,11 +243,10 @@ export async function SavoirTopicList({ version, topic, title, intro, searchPara
             <details data-more>
               <summary className="inline-flex min-h-10 cursor-pointer items-center text-sm font-medium text-brand-text hover:underline">{t("showMore", { n: list.length - VISIBLE })}</summary>
               <ul className="mt-2.5 grid items-start gap-2.5 md:grid-cols-2">
-                {list.slice(VISIBLE, cls ? undefined : VISIBLE + UNFILTERED_MORE).map((r, i) => (
+                {list.slice(VISIBLE).map((r, i) => (
                   <CreatorEntry key={`${r.v}-m${i}`} e={{ kind: r.k, title: r.cls ? `${r.sp ? `${specLabel(version === "forever" ? foreverSpecName(r.sp) : r.sp, lang)} ` : ""}${classLabel(r.cls, lang)} · ${lang === "en" ? (r.te ?? r.t) : r.t}` : lang === "en" ? (r.te ?? r.t) : r.t, steps: lang === "en" ? (r.se ?? r.s) : r.s, text: lang === "en" ? r.e : r.f, video: r.v, uncertain: Boolean(r.u), test: Boolean(r.ptr), notes: version === "forever" ? tipNotes(r, lang, t, topic === "economy") : undefined }} />
                 ))}
               </ul>
-              {!cls && list.length > VISIBLE + UNFILTERED_MORE && <p className="mt-2 text-sm text-muted-foreground">{t("moreByClass", { n: list.length - VISIBLE - UNFILTERED_MORE })}</p>}
             </details>
           )}
         </section>
