@@ -1,11 +1,16 @@
 /**
  * Dofus Kolizéum log kept by the player (nothing is read from the game: Ankama exposes no fight history, so every
- * fight is entered by hand, like KoliTracker and Dofzel do). Pure statistics, no React.
+ * fight is entered by hand, or from a capture of the end screen the player chooses). Pure statistics, no React.
  */
 export const MODES = ["1v1", "2v2", "3v3"] as const;
 export type Mode = (typeof MODES)[number];
 /** Number of opponents a mode has. */
 export const OPPONENTS: Record<Mode, number> = { "1v1": 1, "2v2": 2, "3v3": 3 };
+
+/** Numbers of the end screen, read from a capture of the player. Each line: the player, the teammates, then the opponents; null = not read. */
+export const LINE_KEYS = ["dealt", "taken", "healed", "cured", "shield", "shielded"] as const;
+export type LineKey = (typeof LINE_KEYS)[number];
+export type FightFacts = { /** Length in seconds. */ secs?: number; turns?: number } & Partial<Record<LineKey, (number | null)[]>>;
 
 export type Fight = {
   id: string;
@@ -24,6 +29,8 @@ export type Fight = {
   /** Id of the saved build used, when the player links one. */
   buildId?: string;
   note: string;
+  /** Only when the fight was added from a capture. */
+  facts?: FightFacts;
 };
 
 export type Tally = { n: number; w: number };
@@ -103,6 +110,40 @@ export function fightStats(fights: Fight[]): FightStats {
   };
 }
 
+export type Pace = { n: number; /** Mean length in seconds. */ secs: number; turns: number; /** Damage the player deals in a turn of the fight. */ perTurn: number; /** Share of the damage of their team, in %; null in 1v1. */ share: number | null; taken: number };
+/** What the captures say about a set of fights, or null without any. */
+export function paceOf(fights: Fight[]): Pace | null {
+  const mean = (l: number[]) => (l.length ? l.reduce((a, b) => a + b, 0) / l.length : 0);
+  const l = fights.filter((f) => f.facts?.turns && f.facts.secs);
+  if (!l.length) return null;
+  const hits = l.filter((f) => f.facts!.dealt?.[0] != null);
+  const shares = hits.flatMap((f) => {
+    const team = f.facts!.dealt!.slice(0, OPPONENTS[f.mode]);
+    const all = team.reduce<number>((a, b) => a + (b ?? 0), 0);
+    return team.length > 1 && team.every((n) => n !== null) && all ? [(team[0]! / all) * 100] : [];
+  });
+  return {
+    n: l.length,
+    secs: Math.round(mean(l.map((f) => f.facts!.secs!))),
+    turns: Math.round(mean(l.map((f) => f.facts!.turns!)) * 10) / 10,
+    perTurn: Math.round(hits.reduce((a, f) => a + f.facts!.dealt![0]!, 0) / Math.max(1, hits.reduce((a, f) => a + f.facts!.turns!, 0))),
+    share: shares.length ? Math.round(mean(shares)) : null,
+    taken: Math.round(mean(l.flatMap((f) => f.facts!.taken?.[0] ?? []))),
+  };
+}
+
+function cleanFacts(x: unknown, size: number): FightFacts | null {
+  if (!x || typeof x !== "object") return null;
+  const f = x as Record<string, unknown>;
+  const whole = (v: unknown, max: number) => (typeof v === "number" && Number.isFinite(v) && v >= 0 && v <= max ? Math.round(v) : null);
+  const out: FightFacts = {};
+  const secs = whole(f.secs, 86_400), turns = whole(f.turns, 200);
+  if (secs) out.secs = secs;
+  if (turns) out.turns = turns;
+  for (const k of LINE_KEYS) if (Array.isArray(f[k])) out[k] = Array.from({ length: size * 2 }, (_, i) => whole((f[k] as unknown[])[i], 9_999_999));
+  return Object.keys(out).length ? out : null;
+}
+
 /** A fight read from the API or the browser, or null when it is not one. */
 export function cleanFight(x: unknown): Fight | null {
   if (!x || typeof x !== "object") return null;
@@ -112,6 +153,7 @@ export function cleanFight(x: unknown): Fight | null {
   const slug = (s: unknown) => (typeof s === "string" && /^[a-z0-9-]{1,24}$/.test(s) ? s : "");
   const opp = Array.isArray(f.opp) ? f.opp.map(slug).slice(0, 3) : [];
   const ally = Array.isArray(f.ally) ? f.ally.map(slug).slice(0, OPPONENTS[f.mode as Mode] - 1) : [];
+  const facts = cleanFacts(f.facts, OPPONENTS[f.mode as Mode]);
   const rating = typeof f.rating === "number" && Number.isFinite(f.rating) ? Math.max(0, Math.min(99_999, Math.round(f.rating))) : undefined;
   return {
     id: f.id, at: f.at, mode: f.mode as Mode, win: f.win, mine: slug(f.mine), opp,
@@ -120,5 +162,6 @@ export function cleanFight(x: unknown): Fight | null {
     ...(rating != null ? { rating } : {}),
     ...(typeof f.buildId === "string" && f.buildId.length <= 64 ? { buildId: f.buildId } : {}),
     note: typeof f.note === "string" ? f.note.slice(0, 300) : "",
+    ...(facts ? { facts } : {}),
   };
 }
