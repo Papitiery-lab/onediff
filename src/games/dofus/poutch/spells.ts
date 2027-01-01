@@ -209,12 +209,6 @@ export function gets(s: Pick<SimSpell, "buffs" | "gifts">, b: Buff, caster: numb
 export type Family = "hit" | "bonus" | "guard" | "move" | "trap" | "summon";
 export const familiesOf = (s: SimSpell): Family[] => [...(s.hits.length ? ["hit" as const] : []), ...(s.buffs.length || s.gifts.length ? ["bonus" as const] : []), ...(s.moves.length ? ["move" as const] : []), ...(s.trap ? ["trap" as const] : []), ...(s.summon ? ["summon" as const] : [])];
 
-/** What the text of a spell says it is for: whatever it names first. */
-const TOLD: [Family, RegExp][] = [
-  ["trap", /pose(?:r)? (?:un glyphe|un portail|une rune)/i], ["move", /téléporte|échange|repousse|attire|rapproche|déplace/i], ["hit", /occasionne|vole (?:de|les)|l'explosion|son explosion/i],
-  ["guard", /bouclier|soign|réduit les dommages|partage|insoignable|invulnérable/i], ["bonus", /augmente|rend \d/i], ["summon", /^invoque/i],
-];
-const toldOf = (s: SimSpell): Family => TOLD.map(([f, re]) => [f, s.text[0].search(re)] as const).filter(([, n]) => n >= 0).sort((a, b) => a[1] - b[1])[0]?.[0] ?? "bonus";
 /** The families in a duel, where heals, shields, glyphs and AP or MP taken away are played too. */
 export function duelFamiliesOf(s: SimSpell): Family[] {
   const kinds = s.extras.map((e) => e.kind.split(".")[0]);
@@ -222,8 +216,7 @@ export function duelFamiliesOf(s: SimSpell): Family[] {
   if (kinds.some((k) => /^(h|hp|hd|hg|sl|sm|regen|armor)$/.test(k))) own.add("guard");
   if (s.glyphs.length) own.add("trap");
   if (kinds.some((k) => k === "d" || k === "gobble" || /^(ap|mp)[!+]?$/.test(k))) own.add("hit");
-  // Played line by line, or not played yet: what the text says it is for. Every spell has a kind, so that none is found in the full list only.
-  if (!own.size) own.add(kinds.length ? "bonus" : toldOf(s));
+  if (!own.size && kinds.length) own.add("bonus");
   return (["hit", "bonus", "guard", "move", "trap", "summon"] as const).filter((f) => own.has(f));
 }
 

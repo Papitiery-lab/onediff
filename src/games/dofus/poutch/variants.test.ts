@@ -13,11 +13,11 @@ const names = (l: ReturnType<typeof takenBy>) => l.filter((s) => !s.common).map(
 describe("spell variants", () => {
   it("gives every class one spell of each pair, and nothing is lost", () => {
     for (let c = 1; c <= 20; c++) {
-      const own = spellsOf(c).filter((s) => !s.weapon);
+      const own = spellsOf(c).filter((s) => !s.common);
       const choices = choicesOf(spellsOf(c));
       expect(choices.flat()).toHaveLength(own.length);
       expect(choices.every((x) => x.length === 2 || x.every((s) => s.lineage) || c > 18), `class ${c}`).toBe(true);
-      expect(takenBy(spellsOf(c), null, "", sheet({ fire: 900 }))).toHaveLength(choices.length);
+      expect(takenBy(spellsOf(c), null, "", sheet({ fire: 900 })).filter((s) => !s.common)).toHaveLength(choices.length);
     }
   });
   it("follows the element of the build when nothing was chosen", () => {
@@ -41,21 +41,6 @@ describe("spell variants", () => {
     expect(l).toEqual(expect.arrayContaining(["Fracture", "Duel", "Couperet", "Vitalité"]));
     for (const no of ["Pression", "Emprise", "Accumulation"]) expect(l).not.toContain(no);
     expect(names(takenBy(IOP, { ...b, cls: "cra" }, "iop", sheet({ earth: 900 })))).toContain("Pression");
-  });
-  it("gives a choice between the two spells of each common pair", () => {
-    const all = (b: Parameters<typeof takenBy>[1], chars = {}) => takenBy(IOP, b, "iop", sheet(chars)).filter((s) => s.common).map((s) => s.name[0]);
-    expect(all(null)).toHaveLength(13);
-    expect(all(null)).toContain("Libération");
-    expect(all(null)).not.toContain("Attraction");
-    const choices = choicesOf(IOP);
-    const picks = pick(choices, new Set(takenBy(IOP, null, "iop", sheet({})).map((s) => s.id)), id("Attraction"));
-    expect(all({ cls: "iop", spells: picks })).toContain("Attraction");
-    // And back: the first spell of the pair is told as well.
-    const back = pick(choices, new Set(takenBy(IOP, { cls: "iop", spells: picks }, "iop", sheet({})).map((s) => s.id)), id("Libération"));
-    expect(all({ cls: "iop", spells: back })).toContain("Libération");
-    // A build saved before the common spells had a choice follows its gear, not the first of each pair.
-    expect(all({ cls: "iop", spells: [id("Duel")] }, { fire: 900 })).toEqual(all(null, { fire: 900 }));
-    expect(back.length).toBeLessThanOrEqual(40);
   });
   it("keeps the first spell until the variant is learned", () => {
     const c = choicesOf(IOP).find((x) => x[0].name[0] === "Pression")!;

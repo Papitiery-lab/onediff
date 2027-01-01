@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { stateArt } from "../ankama-art";
 import { isSilent, lineState, rankOf, stateIcon, stateName } from "../poutch/script";
-import { ArrowLeftRight, Ban, ChevronsUp, Construction, Hourglass, LayoutGrid, Lock, Move, PawPrint, Shield, Sparkles, Swords, Target as TargetIcon, type LucideIcon } from "lucide-react";
+import { ArrowLeftRight, Ban, BookOpen, ChevronsUp, Construction, Hourglass, LayoutGrid, Lock, Move, PawPrint, Shield, Sparkles, Swords, Target as TargetIcon, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { familiesOf, forSelf, isUsable, type Family, type SimSpell } from "../poutch/spells";
 import { isMark, isState, type BuffStat } from "../spell-damage";
@@ -22,7 +22,7 @@ export const MARK: Record<Family, { icon: LucideIcon; text: string; bg: string }
   trap: { icon: TargetIcon, text: "text-mustard", bg: "bg-mustard" },
   summon: { icon: PawPrint, text: "text-[#a86fd0]", bg: "bg-[#a86fd0]" },
 };
-export type Tab = Family | "all";
+export type Tab = Family | "all" | "common";
 
 /** The kinds of spells to show. `ground`: the traps come with the glyphs. */
 export function FamilyTabs({ tabs, value, onChange, ground, className }: { tabs: readonly Tab[]; value: Tab; onChange: (f: Tab) => void; ground?: boolean; className?: string }) {
@@ -30,7 +30,7 @@ export function FamilyTabs({ tabs, value, onChange, ground, className }: { tabs:
   return (
     <div className={cn("flex gap-1 overflow-x-auto [scrollbar-width:none]", className)} role="group" aria-label={t("poutchFamily")}>
       {tabs.map((f) => {
-        const mark = f === "all" ? { icon: LayoutGrid, text: "" }  : MARK[f];
+        const mark = f === "all" ? { icon: LayoutGrid, text: "" } : f === "common" ? { icon: BookOpen, text: "" } : MARK[f];
         return (
           <button key={f} type="button" aria-pressed={value === f} onClick={() => onChange(f)} className={cn("flex min-h-11 flex-auto flex-col items-center justify-center gap-0.5 rounded-lg border px-0 text-[10px] leading-none min-[390px]:text-[11px] sm:min-h-9 lg:flex-none sm:flex-row sm:gap-1.5 sm:px-1.5 sm:text-sm lg:gap-1 lg:px-1.5 lg:text-[13px]", value === f ? "border-info bg-info/20 font-semibold" : "border-border hover:border-info/60")}>
             <mark.icon className={cn("size-4 shrink-0", mark.text)} aria-hidden />{ground && f === "trap" ? t("koliFamilyGround") : t(`poutchFamily_${f}`)}
