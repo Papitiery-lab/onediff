@@ -2,7 +2,7 @@ import { SACRIER } from "./blood";
 import { nextTurn, type Active } from "./bonus";
 import type { Best } from "./chain";
 import type { PerElement, Range3 } from "./damage";
-import { castIn, crashOn, heroId, homeOnly, limitIn, newDuel, passTurn, putIn, refusalIn, roadsOf, strikeIn, unitOf, unitsOf, usable, walkIn, worth, type Duel, type Event, type Ground, type Held, type Mate, type Note } from "./duel";
+import { castIn, heroId, homeOnly, limitIn, newDuel, passTurn, putIn, refusalIn, roadsOf, strikeIn, unitOf, unitsOf, usable, walkIn, worth, type Duel, type Event, type Ground, type Held, type Mate, type Note } from "./duel";
 import { lanceIn } from "./duel-lance";
 import { dawnIn, duskIn, walkedIn } from "./duel-worn";
 import { dist, inZone, key, same, type Cell, type Field } from "./grid";
@@ -103,7 +103,7 @@ export function castOn(t: Training, who: number, s: SimSpell, aim: Cell): Outcom
   const after = trainingOf(duel);
   const landed = unitOf(duel, who)?.at ?? u.at;
   return {
-    gave: event.gave, after, event, sooner: soonerOf(t, duel), range: h?.normal ?? null, crit: h?.hard ?? null, push: h?.push ?? 0, crash: crashOn(end, DUMMY, DUMMY), melee: h?.melee ?? dist(landed, t.dummy) <= 1, away: h?.away ?? 0,
+    gave: event.gave, after, event, sooner: soonerOf(t, duel), range: h?.normal ?? null, crit: h?.hard ?? null, push: h?.push ?? 0, crash: end?.crashes.find((x) => x.who === "dummy")?.cells ?? 0, melee: h?.melee ?? dist(landed, t.dummy) <= 1, away: h?.away ?? 0,
     struck: struckBy(event.notes), self: landed, put: event.born.map((n) => unitOf(duel, n)!.at),
     end: { ...after.trail, me: after.me, dummy: after.dummy, walls: t.walls, field: t.field, traps: after.traps, allies: after.allies.map((a) => ({ n: a.n, at: a.at, before: a.before })), sprung: [], crash: 0, went: 0, crashes: [] },
   };

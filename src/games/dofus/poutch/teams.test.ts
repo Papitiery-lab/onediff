@@ -112,8 +112,8 @@ describe("the computer in a team", () => {
       d = think(d, { ms: 1000 }).reduce((x, a) => {
         if ("walk" in a) return walkIn(x, a.who, a.walk)?.duel ?? x;
         const r = castIn(x, a.who, unitOf(x, a.who)!.spells.find((s) => s.id === a.spell)!, a.aim, half);
-        // Its own vials may be shaken by a push, that is no blow to its team. Neither is a mate the enemy is thrown against.
-        for (const h of r.event.hurt) if (isVial(unitOf(x, h.id)!.mate?.creature.id ?? 0)) continue; else if (sideOf(unitOf(x, h.id)!.seat) === side) own += h.n - h.push; else struck[side] += h.n;
+        // Its own vials may be shaken by a push, that is no blow to its team.
+        for (const h of r.event.hurt) if (isVial(unitOf(x, h.id)!.mate?.creature.id ?? 0)) continue; else if (sideOf(unitOf(x, h.id)!.seat) === side) own += h.n; else struck[side] += h.n;
         return r.duel;
       }, d);
       expect(own).toBe(0);

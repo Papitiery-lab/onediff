@@ -188,12 +188,6 @@ function previewed(d: Duel, u: Unit, s: SimSpell, aim: Cell): Strike {
   return { hits, end: null, crashes: [], crit };
 }
 
-/** The cells of push somebody takes: its own push cut short, and its share of those it stopped. The caster is counted apart. */
-export const crashOn = (end: Moved | null, id: number | "me", facing: number) => {
-  const own = (end?.crashes ?? []).filter((x) => (x.who === "dummy" ? facing : x.who) === id);
-  return (own.find((x) => !x.lined)?.cells ?? 0) + own.reduce((n, x) => n + (x.lined ? x.cells : 0), 0);
-};
-
 /** What a cast on `aim` would deal to each fighter it reaches, from the least to the most, and where everybody would end up. */
 export function strikeIn(all: Duel, caster: Unit, spell: SimSpell, aim: Cell): Strike {
   if (spell.script) return previewed(all, caster, heldIn(all, caster, spell), aim);
@@ -210,11 +204,10 @@ export function strikeIn(all: Duel, caster: Unit, spell: SimSpell, aim: Cell): S
   const mp = u.full.mp > 0 ? Math.min(1, u.mp / u.full.mp) : 0;
   const next = s.lance?.bounce ? bounced(foesOf(d, u.side), aim, s.lance.bounce) : undefined;
   // Most blows of the game do not choose: an ally in the zone takes them too.
-  // A push hurts whoever it throws or crushes, friends included.
-  const hits = [...foesOf(d, u.side), ...friendsOf(d, u.side).filter((f) => s.reach === "all" || f.id !== u.id)].flatMap((f) => {
+  const hits = [...foesOf(d, u.side), ...(s.reach === "foes" ? [] : friendsOf(d, u.side).filter((f) => s.reach === "all" || f.id !== u.id))].flatMap((f) => {
     const reached = (hits: Hit[]) => (s.lance?.line ? homeHits(s, hits, u.at, aim, lance, f.at) : f.id === next?.id ? hits : struck(hits, u.at, aim, f.at));
-    const lines = f.side === u.side && s.reach === "foes" ? [] : reached((!f.hero && s.onSummons?.hits) || s.hits);
-    const cells = crashOn(end, f.id, facing);
+    const lines = reached((!f.hero && s.onSummons?.hits) || s.hits);
+    const cells = end?.crashes.find((x) => (x.who === "dummy" ? facing : x.who) === f.id)?.cells ?? 0;
     if (!lines.length && !cells) return [];
     const now = f.id === u.id ? from : first ? (f.id === facing ? first.dummy : (first.allies.find((a) => a.n === f.id)?.at ?? f.at)) : f.at;
     const by = { melee: dist(from, now) <= 1, weapon: !!s.weapon, away: f.id === next?.id ? 0 : s.lance?.line && lance && same(aim, u.at) ? Math.min(dist(aim, f.at), dist(lance, f.at)) : dist(aim, f.at), base, mp };
@@ -310,8 +303,8 @@ export function castIn(all: Duel, who: number, spell: SimSpell, aim: Cell, roll:
   next = { ...next, active: ran ? only(next.active, (a) => !(a.once && hit.has(a.who))) : stack(only(next.active, (a) => !(a.once && hit.has(a.who))), gave, s) };
   const notes: Note[] = [...spent, ...(ran?.notes ?? []), ...spill.notes];
   const then = (r: Told) => { next = r.duel; notes.push(...r.notes); };
-  // Its own way back stopped short, or somebody thrown against it: the caster takes its own push.
-  const bumped = pushHit(crashOn(end, "me", heroId(across(d, u.side))), u.atk, u.res);
+  // Its own way back stopped short: the caster takes its own push.
+  const bumped = pushHit(end?.crashes.find((x) => x.who === "me")?.cells ?? 0, u.atk, u.res);
   if (bumped) then({ duel: hurtIn(next, who, bumped).duel, notes: [{ id: who, at: end!.me, kind: "hurt", n: bumped, spell: s.id, by: "spell" }] });
   if (end?.sprung.length) then(blast(next, u, across(d, u.side), end.sprung, roll));
   if (s.extras.length && !ran) then(apply(next, u, s, s.id === DEFIANCE ? besieged(d, u, s, aim) : linesOn(d, u, s, aim), { from: u.at, aim: s.lance?.eclipse ? u.at : aim, where: unitsOf(d), dealt }, roll));

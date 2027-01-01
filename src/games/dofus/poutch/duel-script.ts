@@ -6,7 +6,7 @@ import { AURAS, bellsOf, countOf, counted, CROWD, crowdIn, firstFree, followed, 
 import { mayPass, MOST, wayFrom } from "./duel-portals";
 import { draw, drainedIn, filled, healIn, oddsOf, suffer, type Roll, type Told } from "./duel-effects";
 import { ivory, shaken, shakeOf, type Shake } from "./duel-relics";
-import { across, alter, coverOf, crowd, heroId, holdOf, placed, sameUnits, seenFrom, sideOf, unitOf, unitsOf, worth, type Duel, type Ground, type Held, type Hero, type Hurt, type Mate, type Note, type Seat, type Side, type Unit } from "./duel-state";
+import { alter, coverOf, crowd, heroId, holdOf, placed, sameUnits, seenFrom, sideOf, unitOf, unitsOf, worth, type Duel, type Ground, type Held, type Hero, type Hurt, type Mate, type Note, type Seat, type Side, type Unit } from "./duel-state";
 import { dist, inside as onField, key, same, sees, type Cell } from "./grid";
 import { covers, shoveMe, stepTo } from "./moves";
 import { AURA, breedOf, COUNTER, EL, EVERYWHERE, firstsOf, flagsOf, FLESH, FLOOR, HEALS, HUSH, inLine, isSilent, knows, LAUNCHES, LAYS, ON_CELL, POINT, rankOf, SCRIPTED, SOFT, startOf, STATS, STEALS, TAKEN, THEFT, TUNES, type Hook, type Line, type Mask, type Need, type Rank } from "./script";
@@ -465,16 +465,11 @@ class Run {
   private shove(L: Launch, id: number, kind: "push" | "pull", cells: number, from: Cell, harm: boolean) {
     const u = this.unit(id);
     if (!u || u.on !== null || cells <= 0 || u.mate?.creature.rooted || this.stuck(u).push || u.hp <= 0) return;
-    const { end, crash, behind } = shoveMe(kind, cells, from, seenFrom(this.d, u));
+    const { end, crash } = shoveMe(kind, cells, from, seenFrom(this.d, u));
     this.moved(u, end, L, [kind === "push" ? "P" : "MA", "M"]);
     const by = this.unit(L.by);
     const x = this.unit(id);
-    if (kind === "push" && harm && crash > 0 && by && x && !by.is.peaceful) {
-      this.wound(L, id, pushHit(crash, by.atk, x.res), { melee: false, el: null, push: true });
-      if (by.id !== id) this.fire(by.id, ["PO", "CPD"], { source: id, n: 0 });
-      // Those it was thrown against take a share.
-      for (const o of behind) { const y = this.unit(o.who === "dummy" ? heroId(across(this.d, u.side)) : o.who === "me" ? id : o.who); if (y && y.hp > 0) this.wound(L, y.id, pushHit(o.cells, by.atk, y.res), { melee: false, el: null, push: true }); }
-    }
+    if (kind === "push" && harm && crash > 0 && by && x && !by.is.peaceful) { this.wound(L, id, pushHit(crash, by.atk, x.res), { melee: false, el: null, push: true }); if (by.id !== id) this.fire(by.id, ["PO", "CPD"], { source: id, n: 0 }); }
   }
   private free(c: Cell) { return onField(c, this.d.field) && !this.d.walls.has(key(c)) && !bodiesOf(this.d).some((b) => b.hp > 0 && same(b.at, c)); }
   /** Teleports someone; a Xélor swaps places with whoever stands there. */

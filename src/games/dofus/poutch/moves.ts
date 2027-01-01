@@ -42,7 +42,7 @@ export type Places = {
   holds?: ReadonlyMap<Who, Hold>;
 };
 /** `crash`: cells the dummy could not cover because something stopped its push. `went`: cells it covered. `sprung`: the traps set off, in the order they went off. */
-export type Moved = Places & { traps: Laid[]; allies: Body[]; crash: number; went: number; sprung: Sprung[]; /** Everybody whose push was stopped, with the cells left. `lined`: somebody in the way, who takes a share of it (half, then a quarter...), as cells. */ crashes: { who: Who; cells: number; lined?: true }[] };
+export type Moved = Places & { traps: Laid[]; allies: Body[]; crash: number; went: number; sprung: Sprung[]; /** Everybody whose push was stopped, with the cells left. */ crashes: { who: Who; cells: number }[] };
 /** Is this cell one of those that set the trap off? */
 export const covers = (t: Pick<Laid, "at" | "kind">, c: Cell) => inZone(t.kind.zone.shape, t.kind.zone.p1, t.kind.zone.p2, t.at, t.at, c);
 
@@ -116,28 +116,17 @@ function board(start: Places) {
     // The dummy stays on the shoulders of who carries it.
     if (s.carried) s.dummy.at = body(owner).at;
   };
-  /** Those standing one behind the other from a cell on: they stop a push, and take a part of it. */
-  const lined = (who: Who, from: Cell, dir: [number, number], left: number): Moved["crashes"] => {
-    const out: Moved["crashes"] = [];
-    for (let c = step(from, dir), share = left / 2; ; c = step(c, dir), share /= 2) {
-      const w = everyone().find((x) => x !== who && !(x === "dummy" && s.carried) && same(body(x).at, c));
-      if (w === undefined || wall(c)) return out;
-      out.push({ who: w, cells: share, lined: true });
-    }
-  };
-  /** Pushes or pulls someone, away from a cell or to it. Returns the cells covered, those lost against an obstacle, and who was in the way. */
-  const shove = (who: Who, m: Pick<Move, "kind" | "cells">, from: Cell): { went: number; crash: number; behind: Moved["crashes"] } => {
+  /** Pushes or pulls someone, away from a cell or to it. Returns the cells covered, and those lost against an obstacle. */
+  const shove = (who: Who, m: Pick<Move, "kind" | "cells">, from: Cell) => {
     const pull = m.kind === "pull";
     const b = body(who);
-    if (("rooted" in b && b.rooted) || holds?.get(who)?.push) return { went: 0, crash: 0, behind: [] };
+    if (("rooted" in b && b.rooted) || holds?.get(who)?.push) return { went: 0, crash: 0 };
     const was = b.at;
     const dir = pull ? heading(was, from) : heading(from, was);
-    if (!dir) return { went: 0, crash: 0, behind: [] };
+    if (!dir) return { went: 0, crash: 0 };
     const r = slide(was, dir, m.cells, (c) => wall(c) || taken(c, who), trapped, pull ? from : undefined);
-    const crash = m.kind === "push" ? r.left : 0;
-    const behind = crash ? lined(who, r.at, dir, crash) : [];
     go(who, r.at);
-    return { went: dist(was, r.at), crash, behind };
+    return { went: dist(was, r.at), crash: m.kind === "push" ? r.left : 0 };
   };
   /** Who a trap reaches is settled when it goes off. The dummy on the player's shoulders is out of reach. */
   function spring(t: Laid, by: Who) {
@@ -175,7 +164,6 @@ function board(start: Places) {
         if (!zone(m, then.get(who)!) || (who === "dummy" && held) || !(against(who) || m.caster)) continue;
         const r = m.kind === "mirrorCenter" ? turn(who, t.at) : shove(who, m, t.at);
         if (r.crash && against(who)) mark(who).crash += r.crash;
-        for (const x of r.behind) if (against(x.who)) { mark(x.who).crash += x.cells; if (x.who === "dummy") out.crash += x.cells; }
         if (who === owner) out.meWent += r.went;
         else if (who === "dummy") { out.went += r.went; out.crash += r.crash; }
       }
@@ -185,9 +173,9 @@ function board(start: Places) {
   const turn = (who: Who, center: Cell) => {
     const was = body(who).at;
     const to = mirror(was, center);
-    if (!free(to) || holds?.get(who)?.port) return { went: 0, crash: 0, behind: [] };
+    if (!free(to) || holds?.get(who)?.port) return { went: 0, crash: 0 };
     go(who, to);
-    return { went: dist(was, to), crash: 0, behind: [] };
+    return { went: dist(was, to), crash: 0 };
   };
   const end = (crash = 0, went = 0, crashes: Moved["crashes"] = []): Moved => ({
     me: s.me.at, meBefore: s.me.before, dummy: s.dummy.at, dummyBefore: s.dummy.before, allies: s.allies, carried: s.carried, traps: s.traps, sprung: s.sprung, walls, field, owner, holds, crash, went, crashes,
@@ -227,9 +215,9 @@ export function play(moves: Move[], start: Places, aim: Cell): Moved {
         for (const w of reached.sort((x, y) => order * (far(x) - far(y)))) {
           const r = b.shove(w, { kind: m.kind, cells }, from(b.body(w).at));
           if (w === "dummy") { went += r.went; crash += r.crash; }
-          if (r.crash) crashes.push({ who: w, cells: r.crash }, ...r.behind);
+          if (r.crash) crashes.push({ who: w, cells: r.crash });
         }
-        if (onMe && !same(start.me, aim)) crashes.push(...b.shove("me", m, from(s.me.at)).behind);
+        if (onMe && !same(start.me, aim)) b.shove("me", m, from(s.me.at));
         break;
       }
       case "pushTo": {
@@ -311,11 +299,11 @@ export function stepTo(who: Who, to: Cell, start: Places): Moved {
   return b.end();
 }
 
-/** The caster of the board by itself: pushed away from a cell, or pulled to it. `crash`: cells lost against an obstacle, `behind`: who was in the way. */
-export function shoveMe(kind: "push" | "pull", cells: number, from: Cell, start: Places): { end: Moved; crash: number; behind: Moved["crashes"] } {
+/** The caster of the board by itself: pushed away from a cell, or pulled to it. `crash`: cells lost against an obstacle. */
+export function shoveMe(kind: "push" | "pull", cells: number, from: Cell, start: Places): { end: Moved; crash: number } {
   const b = board(start);
-  const { crash, behind } = b.shove("me", { kind, cells }, from);
-  return { end: b.end(crash), crash, behind };
+  const { crash } = b.shove("me", { kind, cells }, from);
+  return { end: b.end(crash), crash };
 }
 
 /** The board as summon `n` sees it: it is the caster, and the player one of the others. */

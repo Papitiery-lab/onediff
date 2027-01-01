@@ -19,21 +19,6 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 
 export const NOTES: ReleaseNote[] = [
   {
-    date: "2027-01-01",
-    title: b("Dofus : le mode créature arrive à l'entraînement", "Dofus: creature mode comes to training"),
-    summary: b("Toutes les cases deviennent faciles à toucher, et les poussées comptent aussi pour celui qui sert d'obstacle.", "Every cell becomes easy to tap, and pushes now also count for whoever is in the way."),
-    groups: [
-      {
-        title: b("Dofus", "Dofus"),
-        items: [
-          b("Poutch et Kolizéum d'entraînement : le bouton en forme de pion, à droite de l'arène, active le mode créature. Les personnages deviennent de petits pions et ne cachent plus les cases derrière eux.", "Poutch and training Kolizeum: the pawn button, on the right of the arena, turns on creature mode. Characters become small tokens and no longer hide the cells behind them."),
-          b("La fiche d'un combattant s'ouvre seulement en touchant son portrait, sans sort choisi. Plus rien ne s'affiche en passant sur l'arène.", "A fighter's sheet opens only from its portrait, with no spell chosen. Nothing pops up any more when you move over the arena."),
-          b("Dommages de poussée : quand un personnage est poussé contre un autre, celui qui l'arrête prend la moitié des dommages, puis chacun derrière la moitié du précédent. La prévision dit aussi la part de la poussée.", "Pushback damage: when a character is pushed into another, the one in the way takes half of the damage, then each one behind takes half of the previous. The forecast also tells the pushback share."),
-        ],
-      },
-    ],
-  },
-  {
     date: "2026-12-31",
     title: b("Dofus : des adversaires plus forts à l'entraînement", "Dofus: stronger opponents in training"),
     summary: b("Au Kolizéum d'entraînement, l'ordinateur progresse avec le Pandawa, le Xélor, le Crâ et l'Ouginak.", "In training Kolizeum, the computer gets better with the Pandawa, the Xelor, the Cra and the Ouginak."),

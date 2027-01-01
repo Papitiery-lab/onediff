@@ -114,6 +114,7 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved, edit }: Seat & { 
   const [first, setFirst] = useState<number | null>(null);
   const [lobby, setLobby] = useState(false);
   /** The fighter under the mouse, and the side of the screen it is on. */
+  const [sees, setSees] = useState<{ n: number; right: boolean } | null>(null);
   /** The end panel, put aside to look at the board. */
   const [seenEnd, setSeenEnd] = useState(false);
   const [muted, setMute] = useState(false);
@@ -180,6 +181,7 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved, edit }: Seat & { 
   const lead0 = unitOf(seen, heroId(hand));
   const blood = lead0 && d.players[hand].hero.cls === SACRIER ? lead0 : null;
   const grip = lead0 ? gripIn(seen, lead0) : null;
+  const looked = sees && unitOf(seen, sees.n);
   const who = unitOf(seen, chosen)?.seat === hand ? chosen : heroId(hand);
   const me = unitOf(seen, who);
   const spell = mine && me && sel !== null ? me.spells.find((s) => s.id === sel) : undefined;
@@ -316,9 +318,8 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved, edit }: Seat & { 
   const forecasts = everyone.flatMap((u) => {
     const h = expected?.hits.find((x) => x.id === u.id);
     const n = (h ? avg(h) : 0) + trapped(u.id);
-    const shoved = Math.round(h?.push ?? 0);
     const more = plan.filter((x) => x.id === u.id && x.kind !== "hurt").map((x) => (x.odds || Number.isInteger(x.n) ? noteText(x) : `≈ ${noteText(x)}`));
-    return n > 0 || more.length ? [{ at: h?.at ?? u.at, text: [n > 0 && (shoved === n ? `≈ ${t("poutchCrash", { n })}` : more.length ? t("koliAbout", { n }) : `≈ ${n}`), shoved > 0 && shoved < n && t("koliOfPush", { n: shoved }), ...more].filter(Boolean).join("\n") }] : [];
+    return n > 0 || more.length ? [{ at: h?.at ?? u.at, text: [n > 0 && (more.length ? t("koliAbout", { n }) : `≈ ${n}`), ...more].filter(Boolean).join("\n") }] : [];
   });
   const sum = (expected?.hits.filter((h) => unitOf(seen, h.id)?.side !== me?.side).reduce((n, h) => n + avg(h), 0) ?? 0) + foesOf(seen, 0).reduce((n, u) => n + trapped(u.id), 0);
   /** Where the fighter can walk, and the walk being shown: leaving the side of an enemy costs more. */
@@ -371,8 +372,7 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved, edit }: Seat & { 
       return fire(to);
     }
     const there = unitAt(seen, c);
-    // The sheet of a fighter opens from its portrait alone.
-    if (there) { if (there.seat === hand && there.id !== who) lead(there.id); return; }
+    if (there) { if (there.seat === hand && there.id !== who) lead(there.id); else { setFirst(there.seat); setOpen("fighters"); } return; }
     // With a finger, a walk that costs more than its cells is shown first, and done at the second tap.
     const r = roadTo(c);
     if (touch && r && (r.ap || r.n > r.cells) && !(pinned && same(pinned, c))) return setPinned(c);
@@ -486,13 +486,13 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved, edit }: Seat & { 
   return (
     <FullPage label={t(`koliMode_${setup.seats.length / 2 as 1 | 2 | 3}`)}>
       <PoutchBoard field={d.field} insets={{ top: topH, bottom: dockH }} me={d.players[0].at} dummy={seen.players[1].at} walls={d.walls} tint={tint} onCell={tap} aim={spell ? allowed(aimed) ?? allowed(pinned) : mine ? (road?.c ?? null) : null} carried={false} lifted={new Set(everyone.filter((u) => u.on !== null).map((u) => u.id))}
-        who={mine ? who : d.over !== null ? 0 : npc.queue ? npc.who : heroId(d.playing)} onAlly={(n) => { const u = unitOf(seen, n); return !!u && (!spell ? u.seat === hand && u.id !== who : zones.get(key(u.at)) === "range"); }}
+        who={mine ? who : d.over !== null ? 0 : npc.queue ? npc.who : heroId(d.playing)} onAlly={(n) => { const u = unitOf(seen, n); return !!u && (!spell ? u.seat === hand : zones.get(key(u.at)) === "range"); }}
         onDummy={!!spell && zones.get(key(seen.players[1].at)) === "range"}
         allies={everyone.filter((u) => u.id > 0 || u.seat > 1).map((u) => ({ ...(u.hero ? { hero: looks[u.seat] } : {}), n: u.id, at: u.at, img: imgOf(u), art: u.mate && creatureArt(u.mate.creature.id), label: nameOf(u), object: isObject(u), lance: u.mate?.creature.id === LANCE, glow: glowOf(seen, u), ...(u.mate && !u.hero ? { draw: u.mate.creature.id, leaf: u.mate.creature.rank >= 2 || u.mate.born < d.turn } : {}), foe: u.side === 1, life: u.hp / u.max, shield: u.shield / u.max }))}
         land={expected?.end || newborn ? { others: [...(expected?.end?.allies.filter((b) => !same(unitOf(seen, b.n)?.at ?? b.at, b.at)).map((b) => b.at) ?? []), ...(newborn && typeof newborn !== "string" ? newborn.put : []), ...(expected?.end && me && me.id !== 0 && !same(expected.end.me, me.at) ? [expected.end.me] : [])], me: expected?.end && me?.id === 0 && !same(expected.end.me, me.at) ? expected.end.me : null, dummy: expected?.end && !same(expected.end.dummy, facing) ? expected.end.dummy : null } : null}
-        states={states} ghosts={ghosts} traps={ground} forecasts={forecasts} bodies faces={{ me: cat.classBySlug.get(d.players[0].hero.cls)?.img, dummy: cat.classBySlug.get(d.players[1].hero.cls)?.img }} onAim={(c) => setAimed((old) => (c && old && same(c, old) ? old : c))}
+        states={states} ghosts={ghosts} traps={ground} forecasts={forecasts} onSee={(n, right) => setSees((old) => (n === null ? null : old?.n === n && old.right === right ? old : { n, right }))} onAim={(c) => setAimed((old) => (c && old && same(c, old) ? old : c))}
         {...looks[0]} sex={(builds.get(setup.seats[0].buildId) as Build | undefined)?.sex ?? setup.seats[0].sex ?? "m"} rival={{ ...looks[1], label: classOf(1) }}
-        wide={team && !mine} life={{ me: share(0), dummy: share(1) }} shields={{ me: shieldOf(0), dummy: shieldOf(1) }} fx={fx} labels={{ board: t("poutchGrid"), me: t("poutchYou"), whole: t("poutchWholeMap"), close: t("poutchZoom"), tokens: t("poutchTokens"), figures: t("poutchFigures") }} />
+        wide={team && !mine} life={{ me: share(0), dummy: share(1) }} shields={{ me: shieldOf(0), dummy: shieldOf(1) }} fx={fx} labels={{ board: t("poutchGrid"), me: t("poutchYou"), whole: t("poutchWholeMap"), close: t("poutchZoom") }} />
       {!mine && d.over === null && !lobby && (npc.queue ? <After key={`${d.turn}.${d.playing}.${npc.plans}.${npc.queue.length}`} ms={fast ? FAST_STEP : team ? TEAM_STEP : STEP} onDone={playNext} /> : <Thinking key={`${d.turn}.${d.playing}.${npc.plans}`} ask={ask} least={fast ? 100 : 500} onActs={(queue) => setNpc({ ...npc, queue })} />)}
 
       <header ref={topRef} className="fight-top pointer-events-none absolute inset-x-0 top-0 z-10 flex flex-wrap items-start gap-2 [&>*]:pointer-events-auto">
@@ -561,6 +561,10 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved, edit }: Seat & { 
       </div>
 
       {tips.tip && told && <TipCard key={tips.tip.id} tip={tips.tip} label={told.name[en]} onClose={tips.close}><SpellCard spell={heldNow(told)} now={nowOf(told)} cells={trapCells(told)} short={!tips.tip.touch} /></TipCard>}
+      {looked && !open && !lobby && (d.over === null || seenEnd) && (
+        <aside aria-hidden className={cn("pointer-events-none absolute top-[4.25rem] z-20 max-h-[calc(100dvh-5rem)] w-[21rem] overflow-hidden rounded-xl border border-white/25 bg-[#160d12]/97 p-3 shadow-2xl max-sm:hidden", sees!.right ? "left-3" : "right-3")}>{sheetOf(looked)}</aside>
+      )}
+
       {open && (
         <Panel key={open} title={TITLES[open]} close={t("close")} onClose={() => setOpen(null)}>
           {open === "journal" && <><div className="flex max-h-[calc(86dvh-9rem)] flex-col">{journal}</div><AnkamaCredit /></>}
