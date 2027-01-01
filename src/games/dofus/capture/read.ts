@@ -260,6 +260,8 @@ export function iconsOf(p: Picture, tiles: Tile[], s = unitOf(tiles)): { y: numb
 }
 
 export type Report = {
+  /** Blue stands for the winners: only for a report made from the lists of winners and losers. On the statistics, the colours are only those of the two teams: the player was red in a fight they won and in two they lost. */
+  told?: boolean;
   secs: number | null;
   turns: number | null;
   /** From left to right; `cls` is empty when the head cannot be told. */

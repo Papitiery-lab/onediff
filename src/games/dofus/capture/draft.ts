@@ -2,7 +2,7 @@ import { LINE_KEYS, MODES, type Fight, type FightFacts, type Mode } from "../fig
 import type { Report, Summary } from "./read";
 
 /** What a picture fills in the form. Classes that cannot be told are empty: the player taps them. */
-export type Draft = { mode: Mode; mine: string; ally: string[]; opp: string[]; facts: FightFacts; /** What the colour of the tiles suggests. The player confirms. */ win: boolean; /** Players the game left out of the picture. */ missing: number; /** The game itself wrote who won. */ told?: boolean };
+export type Draft = { mode: Mode; mine: string; ally: string[]; opp: string[]; facts: FightFacts; /** Who won, when the game wrote it; null from the statistics, where nothing says it. */ win: boolean | null; /** Players the game left out of the picture. */ missing: number; };
 
 /** The fight of a picture, seen from the player; null when none of the columns is theirs (a fight they watched). */
 export function draftOf(r: Report, me = r.players.findIndex((x) => x.me)): Draft | null {
@@ -19,11 +19,11 @@ export function draftOf(r: Report, me = r.players.findIndex((x) => x.me)): Draft
   if (r.secs) facts.secs = r.secs;
   if (r.turns) facts.turns = r.turns;
   for (const k of LINE_KEYS) { const l = r.lines[k]; if (l?.some((n) => n !== null)) facts[k] = places.map((i) => (i < 0 ? null : l[i])); }
-  return { mode, mine: cls(me), ally: places.slice(1, size).map(cls), opp: places.slice(size).map(cls), facts, win: side === "blue", missing: places.filter((i) => i < 0).length };
+  return { mode, mine: cls(me), ally: places.slice(1, size).map(cls), opp: places.slice(size).map(cls), facts, win: r.told ? side === "blue" : null, missing: places.filter((i) => i < 0).length };
 }
 
 /** The « Summary » tab as the other one: winners first, no numbers, and nobody marked as the player. */
-export const reportOf = (s: Summary): Report => ({ secs: s.secs, turns: s.turns, lines: {}, players: [...s.winners.map((cls) => ({ cls, side: "blue" as const, me: false })), ...s.losers.map((cls) => ({ cls, side: "red" as const, me: false }))] });
+export const reportOf = (s: Summary): Report => ({ secs: s.secs, turns: s.turns, told: true, lines: {}, players: [...s.winners.map((cls) => ({ cls, side: "blue" as const, me: false })), ...s.losers.map((cls) => ({ cls, side: "red" as const, me: false }))] });
 /** Which one is the player, from the class and the teammates of their last fight; -1 when it may be several of them, or none. */
 export function likelyMe(r: Report, mine: string, ally: string[]): number {
   const mates = ally.filter(Boolean);

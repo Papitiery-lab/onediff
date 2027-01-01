@@ -192,7 +192,7 @@ export function FightTracker({ classes }: { classes: ClassOption[] }) {
           <button type="button" disabled={waiting} onClick={() => log(true)} className={cn("disabled:opacity-50 btn-press h-12 bg-brand font-bold text-on-brand", shot?.draft?.win && "ring-2 ring-info ring-offset-2 ring-offset-card")}>
             {t("won")}
           </button>
-          <button type="button" disabled={waiting} onClick={() => log(false)} className={cn("h-12 disabled:opacity-50 rounded-lg border border-border font-bold hover:bg-muted", shot?.draft && !shot.draft.win && "ring-2 ring-info ring-offset-2 ring-offset-card")}>
+          <button type="button" disabled={waiting} onClick={() => log(false)} className={cn("h-12 disabled:opacity-50 rounded-lg border border-border font-bold hover:bg-muted", shot?.draft?.win === false && "ring-2 ring-info ring-offset-2 ring-offset-card")}>
             {t("lost")}
           </button>
         </div>

@@ -45,14 +45,15 @@ describe("data of the reading", () => {
 describe("draftOf", () => {
   it("puts the player first, then the teammates, then the opponents", () => {
     const d = draftOf(duo)!;
-    expect(d).toMatchObject({ mode: "2v2", mine: "iop", ally: ["eniripsa"], opp: ["ouginak", "iop"], win: false, missing: 0 });
+    expect(d).toMatchObject({ mode: "2v2", mine: "iop", ally: ["eniripsa"], opp: ["ouginak", "iop"], win: null, missing: 0 });
     expect(d.facts).toEqual({ secs: 503, turns: 5, dealt: [3534, 2834, 6648, 6480], taken: [7324, 5913, 2220, 4039] });
   });
   it("moves the numbers with the players, wherever the player's column is", () => {
     const d = draftOf(report([player("cra", "blue"), player("sram", "red"), player("feca", "blue", true), player("xelor", "red")], { dealt: [1, 2, 3, 4] }))!;
     expect([d.mine, d.ally, d.opp]).toEqual(["feca", ["cra"], ["sram", "xelor"]]);
     expect(d.facts.dealt).toEqual([3, 1, 2, 4]);
-    expect(d.win).toBe(true);
+    // The colours of the statistics are those of the teams, not of the winners.
+    expect(d.win).toBeNull();
   });
   it("leaves an empty place for a player the game does not show", () => {
     const d = draftOf(report([player("iop", "blue", true), player("cra", "blue"), player("sram", "blue"), player("feca", "red"), player("xelor", "red")], { dealt: [1, 2, 3, 4, 5] }))!;

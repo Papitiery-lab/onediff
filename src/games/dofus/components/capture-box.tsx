@@ -74,7 +74,7 @@ export function CaptureBox({ fights, shot, mine, ally, classes, onFill }: { figh
         if (s === "small") return "capSmall";
         const report = reportOf(s), me = likelyMe(report, mine, ally), draft = draftOf(report, me);
         if (alreadyIn(fights, { ...(s.secs ? { secs: s.secs } : {}), ...(s.turns ? { turns: s.turns } : {}) })) return "capTwice";
-        return { draft: draft && { ...draft, told: true }, at, report, me };
+        return { draft, at, report, me };
       }
       const draft = draftOf(r);
       if (!draft) return "capWatched";
@@ -95,7 +95,7 @@ export function CaptureBox({ fights, shot, mine, ally, classes, onFill }: { figh
   const report = shot?.report;
   const choose = (me: number) => {
     const draft = report && draftOf(report, me);
-    if (shot && draft) onFill({ ...shot, me, draft: { ...draft, told: true } });
+    if (shot && draft) onFill({ ...shot, me, draft });
   };
   return (
     <div onDragOver={(e) => { e.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)} onDrop={(e) => { e.preventDefault(); setOver(false); add(e.dataTransfer.files); }}
@@ -128,7 +128,7 @@ export function CaptureBox({ fights, shot, mine, ally, classes, onFill }: { figh
               <p className="font-medium tabular-nums">
                 {[d.facts.turns && t("factTurns", { n: d.facts.turns }), d.facts.secs && clockText(d.facts.secs), d.facts.dealt?.[0] != null && t("factDealt", { n: d.facts.dealt[0] })].filter(Boolean).join(" · ")}
               </p>
-              <p>{t(d.told ? (d.win ? "capToldWin" : "capToldLoss") : d.win ? "capWin" : "capLoss")}</p>
+              <p>{t(d.win === null ? "capAsk" : d.win ? "capToldWin" : "capToldLoss")}</p>
               {d.missing > 0 && <p>{t("capMissing", { n: d.missing })}</p>}
               {unsure && <p>{t("capUnsure")}</p>}
             </>
