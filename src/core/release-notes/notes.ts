@@ -27,7 +27,7 @@ export const NOTES: ReleaseNote[] = [
         title: b("Dofus", "Dofus"),
         items: [
           b("Poutch et Kolizéum d'entraînement : quand tu finis ton tour, tes invocations jouent l'une après l'autre, avec leurs PA, leurs PM et leurs sorts. Celles de l'ordinateur font pareil.", "Poutch and training Kolizeum: when you end your turn, your summons play one after the other, with their own AP, MP and spells. The computer's summons do the same."),
-          b("Leurs vignettes suivent l'ordre de jeu. Touche-les pour voir leurs statistiques et leurs sorts, ou pour les viser quand un sort est choisi.", "Their portraits follow the turn order. Tap one to see its stats and spells, or to aim at it when a spell is chosen."),
+          b("La dernière invocation posée joue en premier, comme dans le jeu, et les vignettes suivent cet ordre. Touche-les pour voir leurs statistiques et leurs sorts, ou pour les viser quand un sort est choisi.", "The last summon called plays first, as in the game, and the portraits follow that order. Tap one to see its stats and spells, or to aim at it when a spell is chosen."),
           b("Les poisons, les soins et les glyphes agissent au début ou à la fin du tour de l'invocation elle-même. Les bombes, les arbres et les bambous n'ont pas de tour, comme dans les données du jeu.", "Poisons, heals and glyphs work at the start or the end of the summon's own turn. Bombs, trees and bamboos have no turn, as in the game's data."),
         ],
       },

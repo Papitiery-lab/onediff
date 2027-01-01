@@ -19,10 +19,10 @@ const osa = hero(OSA);
 const two = (): Duel => ["Tofu", "Bouftou"].reduce((d, name, i) => castIn(d, 0, named(osa, name), by(0, i ? -1 : 1), () => 0.5).duel, newDuel({ heroes: [osa, hero(IOP)], cells: [A, by(5)], walls: new Set(), first: 0 }));
 
 describe("the turns of the summons", () => {
-  it("come right after the one of their summoner, in the order they were called", () => {
+  it("come right after the one of their summoner, the last one called first", () => {
     const d = two();
     const ids = turnsOf(d, 0).map((u) => u.id);
-    expect(ids).toHaveLength(2);
+    expect(turnsOf(d, 0).map((u) => u.mate!.creature.name[0])).toEqual(["Bouftou", "Tofu"]);
     const seen: [number, number | undefined][] = [];
     let n = d;
     for (let i = 0; i < 4; i++) { n = stepTurn(n).duel; seen.push([n.playing, n.acting]); }
