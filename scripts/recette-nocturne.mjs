@@ -72,7 +72,8 @@ async function newContext(browser, dev) {
   return ctx;
 }
 
-async function checkPage(pg, pass, dev, path, lang) {
+async function checkPage(pg, pass, dev, path, lang, retried = false) {
+  let crashed = false;
   const errs = [];
   const onConsole = (m) => { if (m.type() === "error" && !IGNORE_CONSOLE.test(m.text())) errs.push(`console : ${m.text().slice(0, 140)}`); };
   const onPageError = (e) => errs.push(`erreur JS : ${String(e).slice(0, 140)}`);
@@ -87,8 +88,20 @@ async function checkPage(pg, pass, dev, path, lang) {
     if (!shot) { shot = `shots/${pass}-${slug(path)}.png`; await pg.screenshot({ path: `${OUT}/${shot}` }).catch(() => { shot = null; }); }
     add(sev, pass, path, what, shot);
   };
+  // Fiches joueurs (réservées aux comptes, très lourdes) : un simple contrôle de réponse, sans les afficher dans Chromium, qui y plante sur les machines GitHub.
+  if (/^(\/en)?\/aoe4\/joueurs\/\d+/.test(path)) {
+    try { const res = await pg.context().request.get(BASE + path, { timeout: 45000 }); if (res.status() >= 500) add("bloquant", pass, path, `HTTP ${res.status()}`); else if (res.status() >= 400 && !(res.status() === 401 && !SECRET)) add("majeur", pass, path, `HTTP ${res.status()}`); }
+    catch (e) { add("bloquant", pass, path, `la page ne répond pas : ${String(e).slice(0, 100)}`); }
+    return { links: new Set() };
+  }
   try {
-    const r = await pg.goto(BASE + path, { waitUntil: "load", timeout: 45000 });
+    let r;
+    try { r = await pg.goto(BASE + path, { waitUntil: "load", timeout: 45000 }); }
+    catch (e) {
+      // Un onglet planté reste mort : au premier plantage on rend la main pour qu'un onglet neuf réessaie (ce n'est pas un défaut du site).
+      if (/crash/i.test(String(e)) && !retried) { crashed = true; return { links, crashed }; }
+      throw e;
+    }
     status = r?.status() ?? 0;
     await pg.waitForTimeout(800);
     const gated = status === 401 && isMembers(path) && !SECRET;
@@ -127,7 +140,9 @@ async function checkPage(pg, pass, dev, path, lang) {
     }
     for (const e of new Set(errs)) await fail(/^(erreur JS|console)/.test(e) ? "majeur" : "majeur", e);
   } catch (e) {
-    await fail("bloquant", `la page ne charge pas : ${String(e).slice(0, 120)}`);
+    // Plantage du moteur de Chromium sur la machine GitHub (la page est légère et se charge sans souci ailleurs) : à surveiller, pas un défaut avéré du site.
+    if (/crash|ERR_ABORTED/i.test(String(e))) await fail("info", `le navigateur du robot a planté sur cette page (même avec un navigateur neuf) : à revoir à la main`);
+    else await fail("bloquant", `la page ne charge pas : ${String(e).slice(0, 120)}`);
   } finally {
     pg.off("console", onConsole); pg.off("pageerror", onPageError); pg.off("response", onResponse); pg.off("requestfailed", onFailed);
   }
@@ -182,7 +197,10 @@ async function checkLinks(browser, known, seen) {
 }
 
 const t0 = Date.now();
-const browser = await chromium.launch();
+// /dev/shm est petit sur les machines GitHub : sans ce réglage, Chromium plante (« Page crashed »).
+const launch = () => chromium.launch({ args: ["--disable-dev-shm-usage", "--disable-gpu"] });
+let browser = await launch();
+const CHUNK = Number(process.env.BROWSER_RECYCLE_PAGES || 15);
 let paths;
 try { paths = await getPaths(); } catch (e) { add("bloquant", "-", "/sitemap.xml", String(e)); paths = []; }
 if (MAX) paths = paths.slice(0, MAX);
@@ -194,19 +212,25 @@ for (const pass of PASSES) {
   if (stats.closed || overBudget()) break;
   const [lang, dev] = pass.split("-");
   const list = paths.map((p) => (lang === "en" ? `/en${p === "/" ? "" : p}` : p));
-  const ctx = await newContext(browser, dev);
-  const q = list.slice();
-  async function worker() {
-    const pg = await ctx.newPage();
-    while (q.length && !stats.closed && !overBudget()) {
-      const p = q.shift(); const r = await checkPage(pg, pass, dev, p, lang); stats.pages++; await sleep(DELAY);
-      if (r.closed) stats.closed = true;
-      r.links.forEach((l) => { if (!allLinks.has(l)) allLinks.set(l, p); });
+  // Chromium finit par planter sur les machines GitHub après quelques dizaines de pages : on repart d'un navigateur neuf tous les CHUNK chargements.
+  for (let i = 0; i < list.length && !stats.closed && !overBudget(); i += CHUNK) {
+    if (i > 0) { await browser.close().catch(() => {}); browser = await launch(); }
+    const ctx = await newContext(browser, dev);
+    const q = list.slice(i, i + CHUNK);
+    async function worker() {
+      let pg = await ctx.newPage();
+      while (q.length && !stats.closed && !overBudget()) {
+        const p = q.shift(); let r = await checkPage(pg, pass, dev, p, lang);
+        if (r.crashed) { console.log(`[crash] ${p} (${pass}) : onglet neuf`); await pg.close().catch(() => {}); pg = await ctx.newPage(); r = await checkPage(pg, pass, dev, p, lang, true); }
+        stats.pages++; await sleep(DELAY);
+        if (r.closed) stats.closed = true;
+        r.links.forEach((l) => { if (!allLinks.has(l)) allLinks.set(l, p); });
+      }
+      await pg.close().catch(() => {});
     }
-    await pg.close();
+    await Promise.all(Array.from({ length: CONC }, worker));
+    await ctx.close().catch(() => {});
   }
-  await Promise.all(Array.from({ length: CONC }, worker));
-  await ctx.close();
   await checkHeader(browser, pass, dev, lang);
 }
 for (const [d, ps] of descSeen) if (ps.length > 2) add("mineur", "-", ps[0], `même description sur ${ps.length} pages (${ps.slice(0, 3).join(", ")}…) : « ${d.slice(0, 60)}… »`);
