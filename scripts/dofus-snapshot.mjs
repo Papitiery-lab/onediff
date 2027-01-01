@@ -211,7 +211,7 @@ while (fresh.length) {
     const top = Math.max(...usedRanks.get(m.id));
     const known = (m.spells ?? []).map((sp, i) => [sp, Number((m.spellGrades?.[i] ?? "").split(";")[top - 1]?.split(",")[0]) || 1]);
     for (const [sp, g] of known) cap.set(sp, Math.max(cap.get(sp) ?? 0, g));
-    creatures[m.id] = { n: [m.name.fr, m.name.en], ...(m.useSummonSlot ? { slot: Math.max(1, m.summonCost) } : {}), ...(m.useBombSlot ? { bomb: 1 } : {}), ...(m.canTackle ? {} : { nt: 1 }), ...(m.canBePushed ? {} : { np: 1 }), ...(m.canSwitchPos ? {} : { ns: 1 }), s: known.map(([sp]) => sp), grades: m.grades };
+    creatures[m.id] = { n: [m.name.fr, m.name.en], ...(m.useSummonSlot ? { slot: Math.max(1, m.summonCost) } : {}), ...(m.useBombSlot ? { bomb: 1 } : {}), ...(m.canTackle ? {} : { nt: 1 }), ...(m.canBePushed ? {} : { np: 1 }), ...(m.canSwitchPos ? {} : { ns: 1 }), ...(m.canPlay ? {} : { no: 1 }), s: known.map(([sp]) => sp), grades: m.grades };
   }
   fresh = [...cap.keys()].filter((id) => !ranksOf.has(id));
   loadSpells(fresh, true, cap);
@@ -219,7 +219,7 @@ while (fresh.length) {
 // What Éclipse casts by itself at the next turn: Disque de Sigel, Croissant de Mani.
 loadSpells([23836, 23837], true);
 // A creature: life in % of its summoner's, AP, MP, its own characteristics (b), what it takes from its summoner's, in % (p), and its % resistances (r: neutral, earth, fire, water, air).
-// nt, np, ns: it does not tackle, cannot be pushed, cannot swap places.
+// nt, np, ns: it does not tackle, cannot be pushed, cannot swap places. no: it has no turn of its own.
 // A spell can ask for a rank the creature does not have: it comes at its last one.
 for (const [id, c] of Object.entries(creatures)) {
   const { grades, ...rest } = c;

@@ -2,7 +2,7 @@ import { SACRIER } from "./blood";
 import { nextTurn, type Active } from "./bonus";
 import type { Best } from "./chain";
 import type { PerElement, Range3 } from "./damage";
-import { castIn, crashOn, heroId, homeOnly, limitIn, newDuel, passTurn, putIn, refusalIn, roadsOf, strikeIn, unitOf, unitsOf, usable, walkIn, worth, type Duel, type Event, type Ground, type Held, type Mate, type Note } from "./duel";
+import { castIn, crashOn, heroId, homeOnly, limitIn, newDuel, passTurn, putIn, stepTurn, refusalIn, roadsOf, strikeIn, unitOf, unitsOf, usable, walkIn, worth, type Duel, type Event, type Ground, type Held, type Mate, type Note } from "./duel";
 import { lanceIn } from "./duel-lance";
 import { dawnIn, duskIn, walkedIn } from "./duel-worn";
 import { dist, inZone, key, same, type Cell, type Field } from "./grid";
@@ -31,6 +31,8 @@ export type Training = {
   rest?: Rest;
   /** The items worn that do something during a fight. */
   worn?: number[];
+  /** The summon whose turn it is, none while the player itself plays. */
+  acting?: number;
 };
 /** `last`: the last number given. `on`: who carries the player, and the dummy. */
 export type Rest = Pick<Duel, "portals" | "bells" | "seared" | "began" | "last" | "deeds" | "owed"> & { on: (number | undefined)[] };
@@ -63,7 +65,7 @@ export function duelOf(t: Training): Duel {
   const { on = [], last = 0, ...rest } = t.rest ?? { last: 0 };
   const carried = (n: number) => (on[n] === undefined ? {} : { on: on[n] });
   return {
-    ...d, ...(t.rest ? { bells: undefined, deeds: undefined } : {}), ...rest, owed: t.rest?.owed ?? {}, turn: t.turn, last: Math.max(last, ...t.allies.map((a) => a.n), ...t.traps.map((l) => l.n), ...t.grounds.map((g) => g.n)),
+    ...d, ...(t.rest ? { bells: undefined, deeds: undefined } : {}), ...rest, owed: t.rest?.owed ?? {}, ...(t.acting ? { acting: t.acting } : {}), turn: t.turn, last: Math.max(last, ...t.allies.map((a) => a.n), ...t.traps.map((l) => l.n), ...t.grounds.map((g) => g.n)),
     players: [{ ...me, before: t.trail.meBefore, ...(t.cls === SACRIER ? (t.life ?? { hp: me.max }) : { hp: Math.ceil(me.max / 2) }), spent: t.spent, casts: castsOf(0), mates, ...carried(0) }, { ...dummy, before: t.trail.dummyBefore, ...carried(1) }],
     active: [...(t.rest ? [] : d.active), ...t.active.map((a): Held => ({ ...a, seat: (a as Partial<Held>).seat ?? 0, ...(onDummy(a) ? { who: DUMMY } : {}) }))], traps: t.traps.map((l) => ({ ...l, seat: 0 })), grounds: t.grounds, later: t.later,
   };
@@ -109,10 +111,11 @@ export function castOn(t: Training, who: number, s: SimSpell, aim: Cell): Outcom
   };
 }
 
-/** The end of the turn: the dummy lets its own go by. */
-export function roundOn(t: Training): { after: After; struck: Struck[]; notes: Note[]; sooner: Sooner } {
+/** The end of a turn: the next summon plays, or the dummy lets its own go by and the player is back. `acting`: the summon whose turn comes. */
+export function roundOn(t: Training): { after: After; struck: Struck[]; notes: Note[]; sooner: Sooner; acting?: number } {
   const d = duelOf(t);
-  const theirs = passTurn(d);
+  const theirs = stepTurn(d);
+  if (theirs.duel.acting !== undefined) return { after: trainingOf(theirs.duel), struck: struckBy(theirs.notes), notes: theirs.notes, sooner: soonerOf(t, theirs.duel), acting: theirs.duel.acting };
   const mine = passTurn(theirs.duel);
   const notes = [...theirs.notes, ...mine.notes];
   return { after: trainingOf(mine.duel), struck: [...struckBy(theirs.notes), ...struckBy(mine.notes).map((x) => ({ ...x, next: true as const }))], notes, sooner: soonerOf(t, mine.duel) };

@@ -675,16 +675,19 @@ function search(start: Duel, id: number, j: Judge, stop: number, skill = 1): Nod
   return top;
 }
 
-/** The turn of the player whose turn it is, then of its summons one after the other. `ms`: time it may take. `skill`: 1 plays the best turn found, 0.5 uses half of its AP. */
-export function think(all: Duel, { ms, skill = 1, planned = true }: { ms: number; skill?: number; /** Plays by the plan of its class (plans.ts). */ planned?: boolean }): Act[] {
+/** The turn of the player whose turn it is, then of its summons one after the other; of one summon when it is its turn. `alone`: nobody else, the summons will think when their turn comes. `ms`: time it may take. `skill`: 1 plays the best turn found, 0.5 uses half of its AP. */
+export function think(all: Duel, { ms, skill = 1, planned = true, alone = false }: { ms: number; skill?: number; alone?: boolean; /** Plays by the plan of its class (plans.ts). */ planned?: boolean }): Act[] {
   const seat = all.playing;
   const d = veiled(all, sideOf(seat));
   const from = performance.now();
   const hero = heroId(seat);
   if (d.over !== null || !unitOf(d, hero)) return [];
   const j = judge(seat, d, planned);
+  // Few spells and a short walk: a share of the time is enough.
+  if (d.acting !== undefined) return unitOf(d, d.acting) ? search(d, d.acting, j, from + ms * 0.3).acts : [];
   let best = search(d, hero, j, from + ms * 0.7, skill);
   const acts = [...best.acts];
+  if (alone) return acts;
   const mates = unitsOf(best.d).filter((u) => u.seat === seat && !u.hero && (u.mp > 0 || u.spells.some(usable)));
   mates.forEach((m, i) => {
     if (best.d.over !== null || !unitOf(best.d, m.id)) return;

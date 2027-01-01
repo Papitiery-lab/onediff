@@ -63,10 +63,10 @@ export function shared(before: Duel, d: Duel, lost: { id: number; n: number }[])
 export const lostIn = (notes: Note[]) => notes.filter((n) => n.kind === "hurt" && !n.own && n.n > 0).map(({ id, n }) => ({ id, n }));
 
 /** Sentence: at the end of the turn of its bearer, the enemies around it are struck. */
-export function sentenced(d: Duel, seat: Seat, roll: Roll): Told {
+export function sentenced(d: Duel, seat: Seat, roll: Roll, only: (u: Unit) => boolean = () => true): Told {
   let next = d;
   const notes: Note[] = [];
-  for (const x of unitsOf(d).filter((u) => u.seat === seat)) for (const a of marked(d, x.id, "sentence")) {
+  for (const x of unitsOf(d).filter((u) => u.seat === seat && only(u))) for (const a of marked(d, x.id, "sentence")) {
     const by = unitOf(next, heroId(a.seat));
     next = { ...next, active: next.active.filter((o) => o !== a) };
     const line = by?.spells.find((s) => s.id === a.spell)?.extras.find((e) => e.kind === "sentence");
