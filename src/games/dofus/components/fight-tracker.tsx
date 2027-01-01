@@ -12,6 +12,7 @@ import { fightStats, MODES, OPPONENTS, paceOf, rate, type Fight, type Mode, type
 import { DOFUS_ANKAMA_ART } from "@/core/site/features";
 import type { Draft } from "../capture/draft";
 import { CaptureBox, clockText } from "./capture-box";
+import { FightRhythm } from "./fight-rhythm";
 import { LAST_KEY, newId, useBuilds, useFights } from "./my-data";
 import { read } from "@/games/pokemon/components/my-data";
 
@@ -35,6 +36,7 @@ export function FightTracker({ classes }: { classes: ClassOption[] }) {
   // The place tapped by the player; null = the first one still empty.
   const [slot, setSlot] = useState<number | null>(null);
   const [filter, setFilter] = useState<"all" | Mode>("all");
+  const [hero, setHero] = useState("");
   // What a capture filled in, until the fight is saved.
   const [shot, setShot] = useState<{ draft: Draft; at: string } | null>(null);
   const byClass = useMemo(() => new Map(classes.map((c) => [c.slug, c])), [classes]);
@@ -87,7 +89,10 @@ export function FightTracker({ classes }: { classes: ClassOption[] }) {
     toast(t("fightDeleted"), { label: t("undo"), run: () => update((cur) => [...cur.filter((x) => x.id !== f.id), f].sort((a, b) => b.at.localeCompare(a.at))) });
   };
 
-  const shown = filter === "all" ? fights : fights.filter((f) => f.mode === filter);
+  // The player's own classes, most played first: each one is a character to look at alone.
+  const own = useMemo(() => fightStats(fights).byMine.map(([c]) => c), [fights]);
+  const who = own.includes(hero) ? hero : "";
+  const shown = useMemo(() => fights.filter((f) => (filter === "all" || f.mode === filter) && (!who || f.mine === who)), [fights, filter, who]);
   const s = useMemo(() => fightStats(shown), [shown]);
   const pace = useMemo(() => ({ all: paceOf(shown), win: paceOf(shown.filter((f) => f.win)), loss: paceOf(shown.filter((f) => !f.win)) }), [shown]);
   const Class = ({ slug }: { slug: string }) => {
@@ -194,6 +199,15 @@ export function FightTracker({ classes }: { classes: ClassOption[] }) {
 
       <div className="min-w-0 space-y-6">
         <SegmentedButtons label={t("mode")} value={filter} onChange={setFilter} className="sm:w-auto" items={[{ id: "all" as const, label: t("allModes") }, ...MODES.map((m) => ({ id: m as "all" | Mode, label: m }))]} />
+        {own.length > 1 && (
+          <div role="group" aria-label={t("heroFilter")} className="flex flex-wrap gap-2">
+            {["", ...own].map((c) => (
+              <button key={c || "all"} type="button" aria-pressed={who === c} onClick={() => setHero(c)} className={cn("flex min-h-10 items-center gap-1.5 rounded-lg border px-3 text-sm", who === c ? "border-info bg-info/15 font-semibold" : "border-border hover:bg-muted")}>
+                {c ? <><Dot slug={c} />{byClass.get(c)?.name ?? c}</> : t("heroAll")}
+              </button>
+            ))}
+          </div>
+        )}
         {!ready ? (
           <p className="animate-pulse text-muted-foreground">{t("loading")}</p>
         ) : shown.length === 0 ? (
@@ -217,10 +231,11 @@ export function FightTracker({ classes }: { classes: ClassOption[] }) {
               <span className="mr-2 text-xs text-muted-foreground">{t("form")}</span>
               {s.form.map((w, i) => (
                 <span key={i} className={cn("grid size-6 place-items-center rounded text-xs font-bold", w ? "bg-brand text-on-brand" : "bg-muted text-muted-foreground")}>
-                  {w ? "V" : "D"}
+                  {w ? t("winsShort") : t("lossesShort")}
                 </span>
               ))}
             </section>
+            <FightRhythm fights={shown} all={fights} />
             {s.ratings.length >= 2 && (
               <section className="rounded-xl border border-border bg-card p-4">
                 <h3 className="mb-2 text-sm font-semibold">{t("ratingCurve")}</h3>
@@ -285,7 +300,7 @@ export function FightTracker({ classes }: { classes: ClassOption[] }) {
               <ul className="divide-y divide-border rounded-xl border border-border bg-card">
                 {shown.slice(0, 50).map((f) => (
                   <li key={f.id} className="flex items-center gap-3 p-3 text-sm">
-                    <span className={cn("grid size-7 shrink-0 place-items-center rounded text-xs font-bold", f.win ? "bg-brand text-on-brand" : "bg-muted text-muted-foreground")}>{f.win ? "V" : "D"}</span>
+                    <span className={cn("grid size-7 shrink-0 place-items-center rounded text-xs font-bold", f.win ? "bg-brand text-on-brand" : "bg-muted text-muted-foreground")}>{f.win ? t("winsShort") : t("lossesShort")}</span>
                     <div className="min-w-0 flex-1">
                       <p className="flex min-w-0 flex-wrap items-center gap-1.5">
                         <span className="font-medium">{f.mode}</span>

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cleanFight, fightStats, rate, type Fight } from "./fights";
+import { calendarOf, cleanFight, fightStats, momentsOf, rate, weekOf, type Fight } from "./fights";
 
 const f = (i: number, win: boolean, opp: string[], extra: Partial<Fight> = {}): Fight => ({
   id: `f${i}`, at: `2026-12-${String(i).padStart(2, "0")}T10:00:00Z`, mode: "1v1", win, mine: "cra", opp, oppName: "", note: "", ...extra,
@@ -58,5 +58,25 @@ describe("cleanFight", () => {
     expect(cleanFight({ id: "a", at: "nope", mode: "1v1", win: true })).toBeNull();
     expect(cleanFight({ id: "a", at: "2026-12-26T10:00:00Z", mode: "5v5", win: true })).toBeNull();
     expect(cleanFight(null)).toBeNull();
+  });
+});
+
+describe("when the player plays", () => {
+  // Local times, as the player sees them. 1 January 2027 is a Friday.
+  const now = new Date(2027, 0, 1, 17, 0).getTime();
+  const on = (i: number, win: boolean, ...d: [number, number, number, number]) => f(i, win, ["iop"], { at: new Date(...d).toISOString() });
+  const list = [on(1, true, 2027, 0, 1, 9), on(2, false, 2026, 11, 31, 23), on(3, true, 2026, 11, 31, 1), on(4, true, 2026, 11, 28, 0), on(5, false, 2026, 11, 27, 14), on(6, true, 2020, 1, 1, 20)];
+  it("gives one column per week, Monday first, without the days to come", () => {
+    const c = calendarOf(list, now, 4);
+    expect(c.map((w) => w.length)).toEqual([7, 7, 7, 5]);
+    expect(c[3].map((d) => [d.n, d.w])).toEqual([[1, 1], [0, 0], [0, 0], [2, 1], [1, 1]]);
+    expect(c[2][6]).toMatchObject({ n: 1, w: 0 });
+    expect(c.every((w) => new Date(w[0].at).getDay() === 1)).toBe(true);
+  });
+  it("counts the week from Monday midnight", () => {
+    expect(weekOf(list, now)).toEqual({ n: 4, w: 3 });
+  });
+  it("sorts the results by moment of the day", () => {
+    expect(momentsOf(list)).toEqual({ morning: { n: 1, w: 1 }, afternoon: { n: 1, w: 0 }, evening: { n: 2, w: 1 }, night: { n: 2, w: 2 } });
   });
 });
