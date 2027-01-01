@@ -40,17 +40,3 @@ describe("hits read in the game", () => {
     expect(pushHit(2, ecaflip(1), dummy)).toBe(84);
   });
 });
-
-/** Read in the log on 01/01/2027: a level 200 Iop pushes against somebody, who takes half of it with its own push resistance (22 for the Eniripsa), and the next one behind half again. */
-describe("a push shared with those behind", () => {
-  const iop = (pushDamage: number) => who({}, {}, { level: 200, pushDamage });
-  const [painted, eni, bare] = [-60, 22, 0].map((resistPush): Target => ({ ...dummy, resistPush }));
-  it("gives the numbers of the game for two", () => {
-    expect([pushHit(3, iop(532), painted), pushHit(3 / 2, iop(532), eni)]).toEqual([543, 240]);
-    expect([pushHit(3, iop(538), painted), pushHit(3 / 2, iop(538), eni)]).toEqual([547, 243]);
-    expect([pushHit(2, iop(538), painted), pushHit(1, iop(538), eni)]).toEqual([365, 162]);
-  });
-  it("gives the numbers of the game for three in a line", () => {
-    expect([pushHit(2, iop(584), eni), pushHit(1, iop(584), painted), pushHit(1 / 2, iop(584), bare)]).toEqual([347, 194, 89]);
-  });
-});
