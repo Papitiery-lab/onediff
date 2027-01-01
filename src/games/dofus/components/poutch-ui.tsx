@@ -22,6 +22,7 @@ import { isMuted, playSound, setMuted, soundOf, type Sound } from "../poutch/sou
 import { bonusesOf, solver, stack, type Best } from "../poutch/chain";
 import { covers, play, seenBy, seenByPlayer, stepTo, type Laid, type Moved, type Places, type Sprung } from "../poutch/moves";
 import { arrive, creatureOf, leave, nextRound, plan, slotsUsed, standing, worthOf, type Ally, type Creature, type Summoner } from "../poutch/summons";
+import { worthIn } from "../poutch/order";
 import { choicesOf, inBar, pick as pickOf, swapped, takenBy } from "../poutch/variants";
 import { costIn, heldIn, homeOnly, limitIn, maxRange, onGround, reachIn, refusalIn, roadsOf, aimIn, canAct, gripIn, lanceIn, turnsOf, unitOf, usable, type Ground, type Note } from "../poutch/duel";
 import { homeHits } from "../poutch/duel-lance";
@@ -119,7 +120,6 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
   const [cls, setCls] = useState("sacrieur");
   const [buildId, setBuildId] = useState("");
   const [rival, setRival] = useState("");
-  const [tab, setTab] = useState<"class" | "common">("class");
   const [showAll, setShowAll] = useState(false);
   const [family, setFamily] = useState<Family | "all">("all");
   const [tool, setTool] = useState<Tool>("play");
@@ -211,6 +211,7 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
   const other = builds.get(rival) ?? null;
   const otherSheet = useMemo(() => (cat && other ? sheetOf(other, cat) : null), [other, cat]);
   const info = cat?.classBySlug.get(cls);
+  const useful = useMemo(() => (info && sheet ? worthIn(info.i, sheet, takenBy(spellsOf(info.i), build, cls, sheet), "poutch") : undefined), [info, build, cls, sheet]);
   const spells = useMemo(() => (info && sheet ? takenBy(spellsOf(info.i), build, cls, sheet) : []), [info, build, cls, sheet]);
   const weaponIn = (b: AnyBuild | null) => (cat && b?.slots.weapon != null ? weaponOf(cat.itemById.get(b.slots.weapon), b.forged) : null);
   const weapon = weaponIn(build);
@@ -733,11 +734,11 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
   const theirAp = thisTurn.reduce((n, l) => n + (l.spell < 0 ? (theirWeapon(l)?.ap ?? 0) : l.ap), 0);
   const struck = round.some((l) => l.kind === "cast" && l.spell < 0);
   const nameOf = (id: number) => giverOf(id)?.name[en] ?? "";
-  const shown = ally ? creatureSpellsOf(ally.creature.spells).filter((s) => family === "all" || duelFamiliesOf(s).includes(family)) : spells.filter((s) => s.common === (tab === "common") && (family === "all" ? showAll || can(s) : duelFamiliesOf(s).includes(family))).sort(inBar(build?.cls === cls ? build.deck : undefined));
-  const hidden = spells.filter((s) => s.common === (tab === "common") && !can(s)).length;
+  const shown = ally ? creatureSpellsOf(ally.creature.spells).filter((s) => family === "all" || duelFamiliesOf(s).includes(family)) : spells.filter((s) => !s.weapon && (family === "all" ? showAll || can(s) : duelFamiliesOf(s).includes(family))).sort(inBar(build?.cls === cls ? build.deck : undefined, useful));
+  const hidden = spells.filter((s) => !s.weapon && !can(s)).length;
   const lays = !ally && spells.some((s) => s.trap || s.glyphs.length);
   const guards = (ally ? shown : spells).some((s) => duelFamiliesOf(s).includes("guard"));
-  const families = (["all", "hit", "bonus", ...(guards ? ["guard" as const] : []), "move", ...(lays ? ["trap" as const] : []), ...(ally ? [] : ["summon" as const, "common" as const])] as const);
+  const families = (["all", "hit", "bonus", ...(guards ? ["guard" as const] : []), "move", ...(lays ? ["trap" as const] : []), ...(ally ? [] : ["summon" as const])] as const);
   const classOpts = cat.classes.map((c) => ({ slug: c.s, name: classLabel(c, lang), img: c.img }));
   const num = (v: string, max = 9999) => Math.max(-max, Math.min(max, Math.round(Number(v)) || 0));
   // A jump aims at a free cell: the button that casts on the dummy has no use then.
@@ -969,12 +970,12 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
           {grip && <LanceState grip={grip} />}
           {blood && !ally && <PainState level={unit.pain} hp={unit.hp} max={unit.max} onLife={(pct) => { remember(); setQueue([]); setLife({ ...lifeAt(sheet.life, pct), full: sheet.life }); }} />}
           <div className={cn("items-center gap-1 max-lg:flex-wrap lg:flex", filters ? "flex" : "hidden")}>
-          <FamilyTabs ground={spells.some((s) => s.glyphs.length)} className="min-w-0 max-lg:w-full" tabs={families} value={tab === "common" ? "common" : family} onChange={(f) => { setTab(f === "common" ? "common" : "class"); setFamily(f === "common" ? "all" : f); }} />
+          <FamilyTabs ground={spells.some((s) => s.glyphs.length)} className="min-w-0 max-lg:w-full" tabs={families} value={family} onChange={setFamily} />
           </div>
           <div className="flex gap-1.5">
             <div className="flex min-w-12 shrink-0 flex-col gap-1.5">
               {!ally && <WeaponButton weapon={weapon} on={!!weapon && sel === weapon.id} hold={weapon ? holdOf(weapon) : { why: null, left: 0 }} bind={tips.bind} onPick={() => { if (!weapon) return; pick(sel === weapon.id ? null : weapon.id); setTool("play"); }} />}
-              <button type="button" onClick={() => setFilters(!filters)} aria-expanded={filters} aria-label={t("poutchFamily")} title={t("poutchFamily")} className="grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-white/20 aria-expanded:border-info lg:hidden"><ListFilter className={cn("size-5", (family !== "all" || tab === "common") && "text-info-text")} aria-hidden /></button>
+              <button type="button" onClick={() => setFilters(!filters)} aria-expanded={filters} aria-label={t("poutchFamily")} title={t("poutchFamily")} className="grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-white/20 aria-expanded:border-info lg:hidden"><ListFilter className={cn("size-5", family !== "all" && "text-info-text")} aria-hidden /></button>
               {!ally && <MySpells onClick={() => gearOn("spells")} />}
             </div>
             {ally && !shown.length && <p className="self-center py-3 text-sm text-muted-foreground">{t(ally.creature.spells.length ? "poutchNoneHere" : "poutchPassive")}</p>}
@@ -1007,10 +1008,10 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
           {open === "gear" && (
             <>
               <SegmentedButtons label={t("poutchGear")} value={gearTab} onChange={setGearTab} items={[{ id: "stuff", label: t("gearTabStuff") }, { id: "items", label: t("gearTabItems") }, { id: "spells", label: t("gearTabSpells") }]} />
-              {gearTab === "spells" && cat && <SpellPicker narrow build={{ ...newBuild(""), ...(build as Build | null), cls, spells: !build?.cls || build.cls === cls ? build?.spells : undefined, deck: build?.cls === cls ? build.deck : undefined }} name={build ? buildName(build, lang) : ""} cat={cat} onChange={(l) => edit(build, cls, l, "spells", setBuildId)} />}
+              {gearTab === "spells" && cat && <SpellPicker narrow fight="poutch" build={{ ...newBuild(""), ...(build as Build | null), cls, spells: !build?.cls || build.cls === cls ? build?.spells : undefined, deck: build?.cls === cls ? build.deck : undefined }} name={build ? buildName(build, lang) : ""} cat={cat} onChange={(l) => edit(build, cls, l, "spells", setBuildId)} />}
               {gearTab === "items" && cat && <WornItems build={build as Build | null} cat={cat} onPicking={setPicking} onChange={(b) => { edit(build, cls, { slots: b.slots, exo: b.exo, rune: b.rune, draco: b.draco, hand: b.hand, forged: b.forged }, "items", setBuildId); setSpent({ ap: 0, mp: 0 }); }} />}
               {gearTab === "stuff" && <>
-              <ClassPicker names label={t("class")} classes={classOpts} value={cls} onChange={(v) => { setCls(v); setTab("class"); setQueue([]); act(0); setKept(null); setTraps([]); setAllies([]); setGrounds([]); setLater([]); setLife(null); if (buildId && !suits(build, v)) setBuildId(firstBuild(v, cat)); }} />
+              <ClassPicker names label={t("class")} classes={classOpts} value={cls} onChange={(v) => { setCls(v); setQueue([]); act(0); setKept(null); setTraps([]); setAllies([]); setGrounds([]); setLater([]); setLife(null); if (buildId && !suits(build, v)) setBuildId(firstBuild(v, cat)); }} />
               <GearPicker onPaste={wearList} pasted={buildId === PASTED && pasted ? pasted.read : null} onSave={keepList}>{cat && <GearChoice key={cls} value={buildId} cls={cls} cat={cat} saved={saved} pasted={pasted?.build} onChoose={(id) => { chooseBuild(id); setOpen(null); }} />}</GearPicker>
               {build && (saved.some((b) => b.id === buildId) || (buildId === PASTED && pasted && (!pasted.read || pasted.changed))) && <Link href={buildId === PASTED && !pasted?.changed ? "/dofus/la-forge" : forgeHref(build, cls, saved, lang)} className="inline-flex min-h-11 items-center text-sm font-medium underline underline-offset-2">{t("poutchBackToBuild")}</Link>}
               {buildId === PASTED && pasted?.changed && !pasted.read && <button type="button" onClick={keepList} className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg border border-border px-4 text-sm font-medium hover:bg-muted"><Save className="size-4" aria-hidden />{t("poutchKeep")}</button>}

@@ -46,17 +46,17 @@ const LETTER: Record<Element, string> = { neutral: "b", earth: "e", fire: "f", w
 export const ELEMENT_OF: Record<ElementKey, Element> = { str: "earth", int: "fire", cha: "water", agi: "air" };
 /** Worth of a point of each, for the one who gets it. */
 const WORTH: Record<string, number> = { ap: 100, mp: 45, power: 1, str: 1, int: 1, cha: 1, agi: 1, dmg: 5, finalDmg: 18, crit: 5, critDmg: 2, range: 20, taken: 18, shield: 0.25, base: 4 };
-const MOVES: Record<string, number> = { jump: 5, swap: 5, throw: 4, carry: 4, slide: 3, advance: 3, back: 3, push: 2, pull: 2 };
+export const MOVES: Record<string, number> = { jump: 5, swap: 5, throw: 4, carry: 4, slide: 3, advance: 3, back: 3, push: 2, pull: 2 };
 /** AP that the next turn pays for. */
 const PRECIPITATION = 13114;
 const ALCHEMY = 25802;
 const HALF = 0.5;
 
-type Facts = { spell: SimSpell; hit: number; heal: number; full: boolean; shield: number; ally: Gain[]; foe: Gain[]; self: Gain[]; move: string | null };
+export type Facts = { spell: SimSpell; hit: number; heal: number; full: boolean; shield: number; ally: Gain[]; foe: Gain[]; self: Gain[]; move: string | null };
 const pairOf = (s: SimSpell) => s.variantOf ?? s.id;
 const A = at(4, 10);
 const by = (x: number, y = 0): Cell => ({ x: A.x + x, y: A.y + y });
-const quiet = (sheet: Sheet): Sheet => ({ ...sheet, res: { pct: per(() => 0), flat: per(() => 0), push: 0, crit: 0, melee: 0, ranged: 0 }, aid: { ...sheet.aid, apDodge: 0, mpDodge: 0 } });
+export const quiet = (sheet: Sheet): Sheet => ({ ...sheet, res: { pct: per(() => 0), flat: per(() => 0), push: 0, crit: 0, melee: 0, ranged: 0 }, aid: { ...sheet.aid, apDodge: 0, mpDodge: 0 } });
 const DUMMY: Sheet = { atk: { chars: per(() => 0), power: 0, damage: 0, elementDamage: per(() => 0), critDamage: 0, spellPct: 0, weaponPct: 0, meleePct: 0, rangedPct: 0, level: 200 }, ap: 6, mp: 3, range: 0, crit: 0, life: 50000, summons: 1, init: 0, res: { pct: per(() => 0), flat: per(() => 0), push: 0, crit: 0, melee: 0, ranged: 0 }, aid: NO_AID };
 
 /** The caster, a friend and two opponents who do nothing, everybody at half life, late enough for every spell. */
@@ -79,7 +79,7 @@ function gained(was: Duel, d: Duel, who: number): Gain[] {
 }
 
 /** What a spell does, tried on an opponent, on a friend and on oneself, as close as it can be cast. */
-function tried(cls: number, sheet: Sheet, spells: SimSpell[]): Facts[] {
+export function tried(cls: number, sheet: Sheet, spells: SimSpell[]): Facts[] {
   const rich = { ...sheet, ap: 40 };
   const rows = AIMS.map((n) => field(cls, rich, spells, null, by(0, n), by(n)));
   return spells.map((spell): Facts => {
@@ -104,9 +104,9 @@ function tried(cls: number, sheet: Sheet, spells: SimSpell[]): Facts[] {
   });
 }
 
-const value = (l: Gain[], sign = 1) => l.reduce((n, g) => n + Math.max(0, sign * g.value) * (WORTH[g.stat] ?? 0), 0);
+export const value = (l: Gain[], sign = 1) => l.reduce((n, g) => n + Math.max(0, sign * g.value) * (WORTH[g.stat] ?? 0), 0);
 const main = (l: Gain[], sign = 1): Gain | undefined => l.filter((g) => WORTH[g.stat] && sign * g.value > 0).sort((a, b) => Math.abs(b.value) * WORTH[b.stat] - Math.abs(a.value) * WORTH[a.stat])[0];
-const cheap = (s: SimSpell) => Math.max(1, s.ap);
+export const cheap = (s: SimSpell) => Math.max(1, s.ap);
 
 /** How good a spell is in a role, and what it shows there; null when it has no part in it. */
 function part(f: Facts, role: Role, goal: Goal): { score: number; gain: Gain } | null {
