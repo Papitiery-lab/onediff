@@ -6,6 +6,9 @@ import type { State } from "../spell-damage";
 import { at, key, type Cell } from "./grid";
 import { NO_AID, type Aid, type Sheet } from "./sheet";
 import { spellsOf, type SimSpell } from "./spells";
+import { steadyClock } from "./steady-clock";
+
+steadyClock();
 
 const five = (n: number) => ({ neutral: n, earth: n, fire: n, water: n, air: n });
 const atk = (p: Partial<Attacker> = {}): Attacker => ({ chars: five(300), power: 100, damage: 0, elementDamage: five(0), critDamage: 0, spellPct: 0, weaponPct: 0, meleePct: 0, rangedPct: 0, pushDamage: 0, level: 200, ...p });

@@ -5,7 +5,7 @@ import { blast, filled, healIn, suffer, type Roll, type Told } from "./duel-effe
 import { FRESH, IVORY, LAVASMITH, MIRROR, MIRRORED, type Deeds } from "./duel-relics";
 import { across, alter, crowd, heroId, holdOf, placed, seenFrom, sideOf, unitAt, unitOf, unitsOf, type Duel, type Held, type Note, type Seat, type Unit } from "./duel-state";
 import { RES_OF } from "./feca";
-import { dist, inside, key, sees } from "./grid";
+import { dist, inside, key, same, sees, type Cell } from "./grid";
 import { shoveMe, stepTo } from "./moves";
 
 /**
@@ -22,6 +22,7 @@ type Kit = {
   /** A poison of this base damage, `cap` of them at most. No element: the best one. */ poison: (base: number, el: Element | null, turns: number, to: number, cap: number) => void;
   /** Pushed away from who wears it, an obstacle hurting as usual. */ shove: (x: Unit, cells: number) => void;
   /** Teleported beside itself at random, or swapped with who is there. False when it cannot move. */ hop: () => boolean;
+  /** Teleported to the cell it stood on before its last move, or swapped with who is there. */ back: () => void;
   /** Damage of its own, once worked out; and what this base damage does to someone, in its best element or this one. */ harm: (to: number, n: number, own?: true) => void; blow: (base: number, x: Unit) => number;
   /** Pulled beside it, as far as the way is free. */ pull: (x: Unit) => void;
   /** Takes away what the item gave someone; ends its effects sooner; shows the hidden. */ clear: (stat: BuffStat, to: number) => void; shorten: (turns: number) => void; reveal: (to: number) => void;
@@ -153,7 +154,8 @@ export const WORN: Record<number, Rule> = {
   32117: { start: (k) => [k.u, ...k.mates, ...k.foes].forEach((x) => { k.give("erosion", 4, 1, { to: x.id }); k.give("taken", 4, 1, { to: x.id }); }), cast: (k, b) => { if (b.who === k.u.id) for (const x of fell(k, b, "all")) { k.heal(x.hero ? 20 : 5); k.give("finalDmg", 10, 1, { cap: 10 }); } } },
   // Once a turn for its shields, once for its blows at close range.
   32118: { cast: (k, b) => { if (b.who === k.u.id && !k.deeds.now.includes(2) && b.notes.some((n) => n.kind === "shield" && unitOf(k.d, n.id)?.side === k.u.side)) { k.use("now", 2); around(k); } }, strike: (k, _, on) => { if (!k.deeds.now.includes(1) && on.some((h) => h.melee)) { k.use("now", 1); around(k); } } },
-  32119: { cast: (k, b) => { if (!k.deeds.now.includes(1) && b.ported?.includes(k.u.id)) { k.use("now", 1); k.give("ap", 1, 1); } } },
+  // No swap nor teleport since its last turn began: back where it was, and that move gives no AP.
+  32119: { start: (k) => { if (!k.deeds.now.includes(1)) k.back(); }, cast: (k, b) => { if (!k.deeds.now.includes(1) && b.ported?.includes(k.u.id)) { k.use("now", 1); k.give("ap", 1, 1); } } },
   32121: { strike: (k, _, on) => new Set(on.map((h) => h.el)).forEach((el) => { if (el && el !== "neutral") k.give(el === "earth" || el === "water" ? "mpLoss" : "apLoss", 5, 2, { cap: 40 }); }) },
   32163: { start: (k) => [k.u, ...k.mates].forEach((x) => k.give(RES, Math.min(4, fighters(k.foes).length), 1, { to: x.id })) },
   // Prysmaradites, all about the first turns
@@ -176,7 +178,7 @@ export const WORN: Record<number, Rule> = {
   22024: { start: (k) => { if (k.first) k.give("taken", -80, 1); } },
 };
 /** Items of which only a part is played, or whose rest has no use here. The others of data/passives.json are not played at all. */
-const PARTLY = new Set([20354, 20355, 20357, 32119]);
+const PARTLY = new Set([20354, 20355, 20357]);
 export const playedHow = (item: number): "all" | "part" | "no" => (!WORN[item] ? "no" : PARTLY.has(item) ? "part" : "all");
 /** What a build brings of them. */
 export const wornOf = (slots: Partial<Record<string, number | null>> | undefined) => [...new Set(Object.values(slots ?? {}).map((i) => (i == null ? i : BOUND_TO[i] ?? i)).filter((i): i is number => i != null && !!WORN[i]))];
@@ -219,6 +221,20 @@ function each(all: Duel, seat: Seat, roll: Roll, notes: Note[], f: (r: Rule, k: 
     // What was used is told apart by item: its rank among them, then how many times.
     const mine = (l: number[]) => l.filter((x) => Math.floor(x / 10) === item).map((x) => x % 10);
     const note = (id: number, kind: Note["kind"], n: number) => { const x = unitOf(d, id); if (x && Math.round(n)) notes.push({ id, at: x.at, kind, n: Math.round(n), spell: -item, by: "turn" }); };
+    const leap = (to: Cell): boolean => {
+      if (u.on !== null || u.is.rooted || u.is.fixed || u.is.grounded) return false;
+      if (!inside(to, d.field) || d.walls.has(key(to))) return false;
+      const there = unitAt(d, to);
+      if (there) {
+        if (there.is.rooted || there.is.fixed || there.is.grounded || there.mate?.creature.still) return false;
+        d = { ...d, players: alter(alter(d.players, u.id, (x) => ({ ...x, before: x.at, at: to })), there.id, (x) => ({ ...x, before: x.at, at: u.at })) };
+        return true;
+      }
+      const end = stepTo("me", to, seenFrom(d, u));
+      d = { ...d, players: placed(d, u, end) };
+      if (end.sprung.length) { const r = blast(d, u, across(d, u.side), end.sprung, roll); d = r.duel; notes.push(...r.notes); }
+      return true;
+    };
     const k: Kit = {
       get d() { return d; }, u, seat, level: u.atk.level ?? 200, deeds: { ...deeds, now: mine(deeds.now), once: mine(deeds.once) }, roll, first: d.turn === 1, foes, near: foes.filter((x) => dist(x.at, u.at) === 1), mates: others.filter((x) => x.side === u.side),
       give: (stat, value, turns, { cap = Infinity, to = u.id } = {}) => {
@@ -267,21 +283,11 @@ function each(all: Duel, seat: Seat, roll: Roll, notes: Note[], f: (r: Rule, k: 
         }
       },
       hop: () => {
-        if (!roll || u.on !== null || u.is.rooted || u.is.fixed || u.is.grounded) return false;
+        if (!roll) return false;
         const [dx, dy] = [[1, 0], [-1, 0], [0, 1], [0, -1]][Math.min(3, Math.floor(roll() * 4))];
-        const to = { x: u.at.x + dx, y: u.at.y + dy };
-        if (!inside(to, d.field) || d.walls.has(key(to))) return false;
-        const there = unitAt(d, to);
-        if (there) {
-          if (there.is.rooted || there.is.fixed || there.is.grounded || there.mate?.creature.still) return false;
-          d = { ...d, players: alter(alter(d.players, u.id, (x) => ({ ...x, before: x.at, at: to })), there.id, (x) => ({ ...x, before: x.at, at: u.at })) };
-          return true;
-        }
-        const end = stepTo("me", to, seenFrom(d, u));
-        d = { ...d, players: placed(d, u, end) };
-        if (end.sprung.length) { const r = blast(d, u, across(d, u.side), end.sprung, roll); d = r.duel; notes.push(...r.notes); }
-        return true;
+        return leap({ x: u.at.x + dx, y: u.at.y + dy });
       },
+      back: () => { if (u.before && !same(u.before, u.at)) leap(u.before); },
       rest: (turn) => { const now = d.deeds?.[seat] ?? FRESH; d = { ...d, deeds: { ...d.deeds, [seat]: { ...now, rest: { ...now.rest, [item]: turn } } } }; },
       ready: (deeds.rest?.[item] ?? 0) <= d.turn,
     };

@@ -20,9 +20,9 @@ export function TurnStrip({ faces, label, onPick, onAim }: { faces: TurnFace[]; 
           className={cn("relative flex h-12 w-12 shrink-0 flex-col items-center justify-end overflow-hidden rounded-lg border-2 bg-[#160d12] pb-0.5 hover:border-white/60", f.side ? "border-danger" : "border-[#c79be8]", f.playing && "border-[#ffd98a] ring-1 ring-[#ffd98a]", f.reach && "border-[#7db4ff] ring-2 ring-info", f.aimed && "border-[#ff9d2e] ring-2 ring-[#ff9d2e]", f.dim && "brightness-50")}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           {f.img && <img src={f.img} alt="" width={28} height={28} className="absolute top-0.5 size-7 rounded-full object-cover" />}
-          <span aria-hidden className="absolute top-0 left-0 grid size-4 place-items-center rounded-full bg-black/80 text-[11px] leading-none font-bold text-white ring-1 ring-white/40">{f.rank}</span>
+          <span aria-hidden className="absolute top-0 left-0 grid size-4 place-items-center rounded-full bg-black/80 text-xs leading-none font-bold text-white ring-1 ring-white/40">{f.rank}</span>
           {f.told && <span className={cn("absolute inset-x-0 top-2 bg-[#160d12]/95 text-center text-xs leading-4 font-extrabold whitespace-nowrap", f.told.startsWith("+") ? "text-[#7be3a0]" : "text-[#ffb14a]")}>{f.told}</span>}
-          <span className="relative text-[11px] leading-3 font-bold text-white tabular-nums [text-shadow:0_1px_2px_#000,0_0_3px_#000]">{Math.max(0, Math.round(f.hp))}</span>
+          <span className="relative text-xs leading-3 font-bold text-white tabular-nums [text-shadow:0_1px_2px_#000,0_0_3px_#000]">{Math.max(0, Math.round(f.hp))}</span>
           <span className="block h-1 w-[calc(100%-0.5rem)] overflow-hidden rounded-full bg-white/20"><span className={cn("block h-full rounded-full transition-[width] delay-200 duration-500", f.side ? "bg-danger" : "bg-[#c79be8]")} style={{ width: `${Math.max(0, Math.min(1, f.hp / f.max)) * 100}%` }} /></span>
         </button>
       ))}
