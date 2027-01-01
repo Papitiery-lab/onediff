@@ -190,7 +190,9 @@ async function checkLinks(browser, known, seen) {
 
 const t0 = Date.now();
 // /dev/shm est petit sur les machines GitHub : sans ce réglage, Chromium plante (« Page crashed »).
-const browser = await chromium.launch({ args: ["--disable-dev-shm-usage", "--disable-gpu"] });
+const launch = () => chromium.launch({ args: ["--disable-dev-shm-usage", "--disable-gpu"] });
+let browser = await launch();
+const CHUNK = Number(process.env.BROWSER_RECYCLE_PAGES || 40);
 let paths;
 try { paths = await getPaths(); } catch (e) { add("bloquant", "-", "/sitemap.xml", String(e)); paths = []; }
 if (MAX) paths = paths.slice(0, MAX);
@@ -202,21 +204,25 @@ for (const pass of PASSES) {
   if (stats.closed || overBudget()) break;
   const [lang, dev] = pass.split("-");
   const list = paths.map((p) => (lang === "en" ? `/en${p === "/" ? "" : p}` : p));
-  const ctx = await newContext(browser, dev);
-  const q = list.slice();
-  async function worker() {
-    let pg = await ctx.newPage();
-    while (q.length && !stats.closed && !overBudget()) {
-      const p = q.shift(); let r = await checkPage(pg, pass, dev, p, lang);
-      if (r.crashed) { console.log(`[crash] ${p} (${pass}) : onglet neuf`); await pg.close().catch(() => {}); pg = await ctx.newPage(); r = await checkPage(pg, pass, dev, p, lang, true); }
-      stats.pages++; await sleep(DELAY);
-      if (r.closed) stats.closed = true;
-      r.links.forEach((l) => { if (!allLinks.has(l)) allLinks.set(l, p); });
+  // Chromium finit par planter sur les machines GitHub après quelques dizaines de pages : on repart d'un navigateur neuf tous les CHUNK chargements.
+  for (let i = 0; i < list.length && !stats.closed && !overBudget(); i += CHUNK) {
+    if (i > 0) { await browser.close().catch(() => {}); browser = await launch(); }
+    const ctx = await newContext(browser, dev);
+    const q = list.slice(i, i + CHUNK);
+    async function worker() {
+      let pg = await ctx.newPage();
+      while (q.length && !stats.closed && !overBudget()) {
+        const p = q.shift(); let r = await checkPage(pg, pass, dev, p, lang);
+        if (r.crashed) { console.log(`[crash] ${p} (${pass}) : onglet neuf`); await pg.close().catch(() => {}); pg = await ctx.newPage(); r = await checkPage(pg, pass, dev, p, lang, true); }
+        stats.pages++; await sleep(DELAY);
+        if (r.closed) stats.closed = true;
+        r.links.forEach((l) => { if (!allLinks.has(l)) allLinks.set(l, p); });
+      }
+      await pg.close().catch(() => {});
     }
-    await pg.close();
+    await Promise.all(Array.from({ length: CONC }, worker));
+    await ctx.close().catch(() => {});
   }
-  await Promise.all(Array.from({ length: CONC }, worker));
-  await ctx.close();
   await checkHeader(browser, pass, dev, lang);
 }
 for (const [d, ps] of descSeen) if (ps.length > 2) add("mineur", "-", ps[0], `même description sur ${ps.length} pages (${ps.slice(0, 3).join(", ")}…) : « ${d.slice(0, 60)}… »`);
