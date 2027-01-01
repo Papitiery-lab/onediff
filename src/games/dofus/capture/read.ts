@@ -77,11 +77,8 @@ function at(p: Picture, x: number, y: number, c: number): number {
 export type Head = { cls: string; px: Uint8Array };
 /** The class of a tile. `sure`: how much closer it is than the next class, 0 to 1. */
 export function classOf(p: Picture, tile: Tile, heads: Head[]): { cls: string; off: number; sure: number } {
-  return classOn(p, tile, TILES[tile.side], heads);
-}
-/** The same, on any plain colour. */
-export function classOn(p: Picture, tile: Box, back: readonly number[], heads: Head[]): { cls: string; off: number; sure: number } {
   const seen = shrink(p, tile, GRID);
+  const back = TILES[tile.side];
   const best = new Map<string, number>();
   for (const { cls, px } of heads) {
     let s = 0;
@@ -197,11 +194,9 @@ function numberIn(signs: Glyph[], marks: Mark[], s: number): number | null {
 
 /** Length of the fight in seconds, and number of turns: « 14:07 • 7 », on the line above the heads, to the right. */
 export function clockOf(p: Picture, tiles: Tile[], marks: Mark[], s = unitOf(tiles)): { secs: number | null; turns: number | null } {
-  const from = tiles[tiles.length - 1].x + s * 1.5;
-  return clockIn(p, { x: from, y: tiles[0].y - s * 1.62, w: p.width - from, h: s * 0.74 }, marks, s);
-}
-function clockIn(p: Picture, b: Box, marks: Mark[], s: number): { secs: number | null; turns: number | null } {
-  const { signs } = glyphsOf(p, b, s * 0.6);
+  const last = tiles[tiles.length - 1];
+  const from = last.x + s * 1.5;
+  const { signs } = glyphsOf(p, { x: from, y: tiles[0].y - s * 1.62, w: p.width - from, h: s * 0.74 }, s * 0.6);
   for (let i = 0; i + 4 < signs.length; i++) {
     const near = signs.slice(i, i + 5);
     if (near.some((g, k) => k > 0 && g.x - near[k - 1].x - near[k - 1].w > s * 0.14)) continue;
@@ -260,8 +255,6 @@ export function iconsOf(p: Picture, tiles: Tile[], s = unitOf(tiles)): { y: numb
 }
 
 export type Report = {
-  /** Blue stands for the winners: only for a report made from the lists of winners and losers. On the statistics, the colours are only those of the two teams: the player was red in a fight they won and in two they lost. */
-  told?: boolean;
   secs: number | null;
   turns: number | null;
   /** From left to right; `cls` is empty when the head cannot be told. */
@@ -300,61 +293,4 @@ export function readReport(p: Picture, heads: Head[], marks: Mark[]): Report | "
     players: tiles.map((t, k) => ({ cls: good[k] ? seen[k].cls : "", side: t.side, me: gold[k] > 0 && k === mine })),
     lines,
   };
-}
-
-const BAR = [60, 54, 48] as const;
-/** The bars of the « Summary » tab, one per player, from top to bottom: wide, all alike, one above the other. */
-export function barsOf(p: Picture): Box[] {
-  const { data, width: w, height: h } = p;
-  const is = (x: number, y: number) => { const j = (y * w + x) * 4; return Math.abs(data[j] - BAR[0]) < 8 && Math.abs(data[j + 1] - BAR[1]) < 7 && Math.abs(data[j + 2] - BAR[2]) < 7 && data[j] - data[j + 2] > 6; };
-  let best: Box[] = [];
-  for (let x = 1; x < w / 3; x++) {
-    const runs: Box[] = [];
-    for (let y = 0, from = -1; y <= h; y++) {
-      const on = y < h && is(x, y);
-      if (on && from < 0) from = y;
-      if (on || from < 0) continue;
-      const tall = y - from, top = from;
-      from = -1;
-      if (tall < 30 || tall > 200) continue;
-      // Near its foot the bar is plain, from one end to the other.
-      const line = y - 1 - Math.round(tall * 0.06);
-      let end = x, miss = 0;
-      for (let k = x; k < w && miss < tall * 0.3; k++) if (is(k, line)) { end = k; miss = 0; } else miss++;
-      if (end - x > tall * 17 && end - x < tall * 24) runs.push({ x, y: top, w: end - x + 1, h: tall });
-    }
-    const alike = runs.filter((r) => Math.abs(r.h - runs[0].h) <= Math.max(2, r.h * 0.06));
-    // A corner or a soft edge hides some of them: the column that shows the most, and the first of those.
-    if (alike.length >= 2 && alike.length === runs.length && runs.length > best.length) best = runs;
-  }
-  return best;
-}
-
-/** What the « Summary » tab says: who won, who lost, and how long it took. It does not say which one is the player. */
-export type Summary = { secs: number | null; turns: number | null; winners: string[]; losers: string[] };
-/** The « Summary » tab, for the fights the game leaves without statistics. Null when it is not that screen, « small » when it was shrunk too much. */
-export function readSummary(p: Picture, heads: Head[], marks: Mark[]): Summary | "small" | null {
-  const bars = barsOf(p);
-  if (bars.length < 2 || bars.length > 6) return null;
-  // Everything is measured on the width of a bar: 1057 pixels in the game.
-  const u = bars[0].w / 1057;
-  const middle = (b: Box) => b.y + b.h / 2;
-  // Two bars of one side are 61 pixels apart. The widest gap parts the winners, on top, from the losers.
-  const gaps = bars.slice(1).map((b, k) => middle(b) - middle(bars[k]));
-  const cut = gaps.findIndex((g) => g > 100 * u) + 1;
-  if (!cut || gaps.some((g, k) => k !== cut - 1 && Math.abs(g - 61 * u) > 6 * u) || cut > 3 || bars.length - cut > 3) return null;
-  const size = 40 * u;
-  const seen = bars.map((b) => {
-    let best = { cls: "", off: Infinity, sure: 0 };
-    for (const dx of [-1, 0, 1]) for (const dy of [-1, 0, 1]) {
-      const c = classOn(p, { x: b.x + 16 * u + dx, y: middle(b) - size / 2 + dy, w: size, h: size }, BAR, heads);
-      if (c.off < best.off) best = c;
-    }
-    return best.off < 16 && best.sure > 0.3 ? best.cls : "";
-  });
-  if (seen.filter(Boolean).length < 2) return null;
-  if (36 * u < SMALL) return "small";
-  const right = bars[0].x + bars[0].w * 0.8;
-  const clock = clockIn(p, { x: right, y: middle(bars[0]) - 160 * u, w: p.width - right, h: 27 * u }, marks, 36 * u);
-  return { ...clock, winners: seen.slice(0, cut), losers: seen.slice(cut) };
 }

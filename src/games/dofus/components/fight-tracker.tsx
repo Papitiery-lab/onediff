@@ -10,7 +10,8 @@ import { SectionTitle } from "@/components/common/section-title";
 import { ClassPicker, SegmentedButtons } from "./ui";
 import { fightStats, MODES, OPPONENTS, paceOf, rate, type Fight, type Mode, type Pace, type Tally } from "../fights";
 import { DOFUS_ANKAMA_ART } from "@/core/site/features";
-import { CaptureBox, clockText, type Shot } from "./capture-box";
+import type { Draft } from "../capture/draft";
+import { CaptureBox, clockText } from "./capture-box";
 import { FightRhythm } from "./fight-rhythm";
 import { LAST_KEY, newId, useBuilds, useFights } from "./my-data";
 import { read } from "@/games/pokemon/components/my-data";
@@ -37,7 +38,7 @@ export function FightTracker({ classes }: { classes: ClassOption[] }) {
   const [filter, setFilter] = useState<"all" | Mode>("all");
   const [hero, setHero] = useState("");
   // What a capture filled in, until the fight is saved.
-  const [shot, setShot] = useState<Shot | null>(null);
+  const [shot, setShot] = useState<{ draft: Draft; at: string } | null>(null);
   const byClass = useMemo(() => new Map(classes.map((c) => [c.slug, c])), [classes]);
 
   useEffect(() => {
@@ -49,14 +50,11 @@ export function FightTracker({ classes }: { classes: ClassOption[] }) {
     if (Array.isArray(last.ally)) setAlly([last.ally[0] ?? "", last.ally[1] ?? ""]);
   }, []);
 
-  const waiting = shot !== null && !shot.draft;
-  const fill = (next: Shot | null) => {
+  const fill = (next: { draft: Draft; at: string } | null) => {
     setShot(next);
     setSlot(null);
     if (!next) { setOpp(["", "", ""]); return; }
     const { draft: d } = next;
-    // Not known yet which one the player is: they tap it in the box first.
-    if (!d) return;
     setMode(d.mode);
     setMine((cur) => d.mine || cur);
     setAlly([d.ally[0] ?? "", d.ally[1] ?? ""]);
@@ -71,7 +69,7 @@ export function FightTracker({ classes }: { classes: ClassOption[] }) {
       ...(rating.trim() && Number.isFinite(r) && r > 0 ? { rating: Math.round(r) } : {}),
       ...(buildId ? { buildId } : {}),
       note: note.trim().slice(0, 300),
-      ...(shot?.draft && shot.draft.mode === mode ? { facts: shot.draft.facts } : {}),
+      ...(shot && shot.draft.mode === mode ? { facts: shot.draft.facts } : {}),
     };
     update((cur) => [fight, ...cur].sort((a, b) => b.at.localeCompare(a.at)).slice(0, 500));
     try {
@@ -154,7 +152,7 @@ export function FightTracker({ classes }: { classes: ClassOption[] }) {
     <div className="grid gap-6 lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)]">
       <section className="space-y-3 self-start rounded-xl border border-border bg-card p-4" aria-label={t("addFight")}>
         <SectionTitle>{t("addFight")}</SectionTitle>
-        {DOFUS_ANKAMA_ART && ready && <CaptureBox fights={fights} shot={shot} mine={mine} ally={ally} classes={classes} onFill={fill} />}
+        {DOFUS_ANKAMA_ART && ready && <CaptureBox fights={fights} shot={shot?.draft ?? null} onFill={fill} />}
         <SegmentedButtons label={t("mode")} value={mode} onChange={setMode} items={MODES.map((m) => ({ id: m, label: m }))} />
         <div className={cn("grid gap-3", size === 1 && "grid-cols-2")}>
           {[0, 1].map((side) => (
@@ -189,10 +187,10 @@ export function FightTracker({ classes }: { classes: ClassOption[] }) {
           </div>
         </details>
         <div className={cn("grid grid-cols-2 gap-2", active === null && "sticky bottom-[4.75rem] z-10 -mx-4 border-t border-border bg-card/95 px-4 py-3 backdrop-blur-md [@media(max-height:500px)]:static lg:static lg:mx-0 lg:border-0 lg:bg-transparent lg:p-0")}>
-          <button type="button" disabled={waiting} onClick={() => log(true)} className={cn("disabled:opacity-50 btn-press h-12 bg-brand font-bold text-on-brand", shot?.draft?.win && "ring-2 ring-info ring-offset-2 ring-offset-card")}>
+          <button type="button" onClick={() => log(true)} className={cn("btn-press h-12 bg-brand font-bold text-on-brand", shot?.draft.win && "ring-2 ring-info ring-offset-2 ring-offset-card")}>
             {t("won")}
           </button>
-          <button type="button" disabled={waiting} onClick={() => log(false)} className={cn("h-12 disabled:opacity-50 rounded-lg border border-border font-bold hover:bg-muted", shot?.draft?.win === false && "ring-2 ring-info ring-offset-2 ring-offset-card")}>
+          <button type="button" onClick={() => log(false)} className={cn("h-12 rounded-lg border border-border font-bold hover:bg-muted", shot && !shot.draft.win && "ring-2 ring-info ring-offset-2 ring-offset-card")}>
             {t("lost")}
           </button>
         </div>

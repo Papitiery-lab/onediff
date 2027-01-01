@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { cleanFight, paceOf, type Fight } from "../fights";
 import { HEADS, MARKS } from "./data";
-import { alreadyIn, draftOf, likelyMe, reportOf, whenOf } from "./draft";
-import { readReport, readSummary, type Picture, type Report } from "./read";
+import { alreadyIn, draftOf, whenOf } from "./draft";
+import { readReport, type Picture, type Report } from "./read";
 
 const player = (cls: string, side: "blue" | "red", me = false) => ({ cls, side, me });
 const report = (players: Report["players"], lines: Report["lines"] = {}): Report => ({ secs: 503, turns: 5, players, lines });
@@ -45,15 +45,14 @@ describe("data of the reading", () => {
 describe("draftOf", () => {
   it("puts the player first, then the teammates, then the opponents", () => {
     const d = draftOf(duo)!;
-    expect(d).toMatchObject({ mode: "2v2", mine: "iop", ally: ["eniripsa"], opp: ["ouginak", "iop"], win: null, missing: 0 });
+    expect(d).toMatchObject({ mode: "2v2", mine: "iop", ally: ["eniripsa"], opp: ["ouginak", "iop"], win: false, missing: 0 });
     expect(d.facts).toEqual({ secs: 503, turns: 5, dealt: [3534, 2834, 6648, 6480], taken: [7324, 5913, 2220, 4039] });
   });
   it("moves the numbers with the players, wherever the player's column is", () => {
     const d = draftOf(report([player("cra", "blue"), player("sram", "red"), player("feca", "blue", true), player("xelor", "red")], { dealt: [1, 2, 3, 4] }))!;
     expect([d.mine, d.ally, d.opp]).toEqual(["feca", ["cra"], ["sram", "xelor"]]);
     expect(d.facts.dealt).toEqual([3, 1, 2, 4]);
-    // The colours of the statistics are those of the teams, not of the winners.
-    expect(d.win).toBeNull();
+    expect(d.win).toBe(true);
   });
   it("leaves an empty place for a player the game does not show", () => {
     const d = draftOf(report([player("iop", "blue", true), player("cra", "blue"), player("sram", "blue"), player("feca", "red"), player("xelor", "red")], { dealt: [1, 2, 3, 4, 5] }))!;
@@ -92,43 +91,5 @@ describe("log of a capture", () => {
     const p = paceOf([fight("aaaaaa", false, { secs: 500, turns: 5, dealt: [3000, 1000, 1, 1], taken: [7000, 1, 1, 1] }), fight("bbbbbb", true, { secs: 700, turns: 6, dealt: [2500, null, 1, 1] }), fight("cccccc", true)])!;
     expect(p).toEqual({ n: 2, secs: 600, turns: 5.5, perTurn: 500, share: 75, taken: 7000 });
     expect(paceOf([fight("cccccc", true)])).toBeNull();
-  });
-});
-
-/** A drawn « Summary » tab: one bar per player with the head on it, winners then losers. */
-function summary(winners: string[], losers: string[], u: number): Picture {
-  const p = blank(Math.round(1200 * u), Math.round(900 * u));
-  const put = (x: number, y: number, c: number[]) => { const j = (y * p.width + x) * 4; for (let k = 0; k < 3; k++) p.data[j + k] = c[k]; };
-  const tops = [...winners.map((_, i) => 225 + i * 61), ...losers.map((_, i) => 225 + winners.length * 61 + 112 + i * 61)];
-  [...winners, ...losers].forEach((cls, i) => {
-    const px = HEADS.find((h) => h.cls === cls)!.px;
-    const x0 = Math.round(46 * u), y0 = Math.round(tops[i] * u), w = Math.round(1057 * u), h = Math.round(54 * u), size = Math.round(40 * u), hx = Math.round(16 * u), hy = Math.round((h - size) / 2);
-    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
-      const gx = Math.floor(((x - hx) * 16) / size), gy = Math.floor(((y - hy) * 16) / size), on = gx >= 0 && gx < 16 && gy >= 0 && gy < 16, j = (gy * 16 + gx) * 4, a = on ? px[j + 3] / 255 : 0;
-      put(x0 + x, y0 + y, [60, 54, 48].map((b, c) => (on ? px[j + c] * a : 0) + b * (1 - a)));
-    }
-  });
-  return p;
-}
-
-describe("the Summary tab, when the statistics are empty", () => {
-  it("reads who won and who lost, at several sizes, and refuses a picture shrunk too much", () => {
-    for (const u of [1, 1.3]) expect(readSummary(summary(["sadida", "zobal"], ["eniripsa", "iop"], u), HEADS, MARKS)).toMatchObject({ winners: ["sadida", "zobal"], losers: ["eniripsa", "iop"] });
-    expect(readSummary(summary(["sadida"], ["iop"], 1), HEADS, MARKS)).toMatchObject({ winners: ["sadida"], losers: ["iop"] });
-    expect(readSummary(summary(["sadida", "zobal"], ["eniripsa", "iop"], 0.6), HEADS, MARKS)).toBe("small");
-    expect(readSummary(blank(1200, 900), HEADS, MARKS)).toBeNull();
-  });
-  const r = reportOf({ secs: 1090, turns: 7, winners: ["sadida", "iop"], losers: ["eniripsa", "iop"] });
-  it("guesses the player from their last class and teammate, and asks when it cannot tell", () => {
-    expect(likelyMe(r, "sadida", [])).toBe(0);
-    expect(likelyMe(r, "iop", ["eniripsa", ""])).toBe(3);
-    expect(likelyMe(r, "iop", [])).toBe(-1);
-    expect(likelyMe(r, "cra", [])).toBe(-1);
-    expect(likelyMe(reportOf({ secs: 1, turns: 1, winners: [""], losers: ["iop"] }), "", [])).toBe(-1);
-  });
-  it("fills the form for the player that was tapped", () => {
-    expect(draftOf(r, 3)).toMatchObject({ mode: "2v2", mine: "iop", ally: ["eniripsa"], opp: ["sadida", "iop"], win: false, facts: { secs: 1090, turns: 7 } });
-    expect(draftOf(r, 1)).toMatchObject({ ally: ["sadida"], win: true });
-    expect(draftOf(r, -1)).toBeNull();
   });
 });
