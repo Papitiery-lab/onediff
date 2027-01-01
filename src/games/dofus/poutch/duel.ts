@@ -478,8 +478,8 @@ export function putIn(d: Duel, who: number, to: Cell): Told {
   return { duel: calmed(noted(d, bury(airs.duel).duel)), notes: [...burst.notes, ...airs.notes] };
 }
 
-/** The summons of a player that have a turn, in the order they play. Bombs, trees and walls have none. PROVISIONAL, to check in the game: the order among them is the one they came in. */
-export const turnsOf = (d: Duel, seat: Seat): Unit[] => unitsOf(d).filter((u) => u.seat === seat && !!u.mate && !u.mate.creature.idle).sort((a, b) => a.id - b.id);
+/** The summons of a player that have a turn, in the order they play. Bombs, trees and walls have none. The last one called plays first, as seen in the game on 2027-01-01. */
+export const turnsOf = (d: Duel, seat: Seat): Unit[] => unitsOf(d).filter((u) => u.seat === seat && !!u.mate && !u.mate.creature.idle).sort((a, b) => b.id - a.id);
 /** Whether a summon has anything to do in its turn. The turn of the others goes by on its own. */
 export const canAct = (u: Unit) => u.mp > 0 || u.spells.some(isUsable);
 /** Who shares the turn of the player itself: those that have none. */
@@ -533,7 +533,7 @@ export function stepTurn(d: Duel, roll: Roll = null): Told {
       notes.push(...r.notes, ...worn.notes);
       if (next.over !== null) return { duel: { ...next, acting: undefined }, notes };
     }
-    const u = turnsOf(next, d.playing).find((x) => x.id > (last ?? 0));
+    const u = turnsOf(next, d.playing).find((x) => x.id < (last ?? Infinity));
     if (!u) break;
     last = u.id;
     next = told(opening({ ...next, acting: u.id }, u.id, roll));
