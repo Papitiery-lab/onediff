@@ -37,7 +37,7 @@ import { FighterSheet } from "./fighter-sheet";
 import { FullPage, FullScreenButton, GLASS, ICON_BUTTON, Panel, useHeight } from "./full-screen";
 import { trapArtOf } from "./creature-art";
 import { PoutchBoard, type Fx, type Tint, type TrapMark } from "./poutch-board";
-import { STATE_KINDS } from "../spell-damage";
+import { badgesOf } from "./state-badges";
 import { After, BONUS_ICON, FamilyTabs, MySpells, SpellList, tidy, useBonusText, WeaponButton, type Tab } from "./spell-bar";
 import { SpellCard } from "./spell-card";
 import { glowOf, heldIcon } from "../poutch/vials";
@@ -460,7 +460,7 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved, edit }: Seat & { 
     </span>
   );
   /** The states of each, for the board, and those who hide. */
-  const states = new Map(everyone.map((u) => [u.id, [...heldIcon(d, u), ...STATE_KINDS.filter((k) => u.is[k]).map((k) => BONUS_ICON[k] ?? k)]] as const));
+  const states = new Map(everyone.map((u) => [u.id, badgesOf(d, u)] as const));
   const ghosts = new Set(everyone.filter((u) => u.is.hidden).map((u) => u.id));
   const dealt = (side: 0 | 1) => log.reduce((n, l) => n + (l.kind === "cast" ? (l.side === side ? l.hurt : 0) : l.kind === "effect" && l.to.side !== side ? l.hurt : 0), 0);
   const journal = <FightJournal log={log} nameOf={playerName} />;

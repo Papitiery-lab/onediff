@@ -2,7 +2,7 @@ import { DOFUS_ANKAMA_ART } from "@/core/site/features";
 import ids from "./data/creature-art.json";
 
 /**
- * Pictures of the game that belong to Ankama Games: icons of the spells, summons, the training dummies and the heads of the classes. They come from the
+ * Pictures of the game that belong to Ankama Games: icons of the spells and of the states, summons, the training dummies and the heads of the classes. They come from the
  * files dofusdude publishes, are served from public/games/dofus/ankama, and are credited at the bottom of every Dofus page.
  * DOFUS_ANKAMA_ART = false takes all of them off at once: the drawings of 1DIFF take their place.
  */
@@ -23,5 +23,7 @@ export function creatureArt(id: number): string | null {
 }
 /** The Poutch of the game (monster 494), or null: then the dummy of 1DIFF. */
 export const dummyArt = (): string | null => creatureArt(494);
+/** The icon of a state, as the game shows it over the heads, or null: then ours. */
+export const stateArt = (icon: string): string | null => (DOFUS_ANKAMA_ART ? `${ROOT}/states/${icon}.webp` : null);
 /** The head of a class, or the portrait 1DIFF drew. */
 export const classIcon = (slug: string, own: string): string => (DOFUS_ANKAMA_ART ? `${ROOT}/classes/${slug}.webp` : own);
