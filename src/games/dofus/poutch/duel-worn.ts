@@ -255,11 +255,16 @@ function each(all: Duel, seat: Seat, roll: Roll, notes: Note[], f: (r: Rule, k: 
       shove: ({ id }, cells) => {
         const x = unitOf(d, id);
         if (!x || x.on !== null || x.mate?.creature.rooted || d.over !== null) return;
-        const { end, crash } = shoveMe("push", cells, u.at, seenFrom(d, x));
+        const { end, crash, behind } = shoveMe("push", cells, u.at, seenFrom(d, x));
         d = { ...d, players: placed(d, x, end) };
         if (end.sprung.length) { const r = blast(d, x, across(d, x.side), end.sprung, roll); d = r.duel; notes.push(...r.notes); }
-        const n = x.side === u.side ? 0 : pushHit(crash, u.atk, x.res);
-        if (n) { const r = suffer(d, id, n); d = r.duel; for (const p of r.parts) notes.push({ id: p.id, at: p.at, kind: "hurt", n: p.n, spell: -item, by: "turn" }); }
+        // Those it was thrown against take a share.
+        const facing = heroId(across(d, x.side));
+        for (const [to, lost] of [[id, crash], ...behind.map((o) => [o.who === "dummy" ? facing : o.who === "me" ? id : o.who, o.cells])]) {
+          const y = unitOf(d, to);
+          const n = !y || y.side === u.side ? 0 : pushHit(lost, u.atk, y.res);
+          if (n) { const r = suffer(d, to, n); d = r.duel; for (const p of r.parts) notes.push({ id: p.id, at: p.at, kind: "hurt", n: p.n, spell: -item, by: "turn" }); }
+        }
       },
       hop: () => {
         if (!roll || u.on !== null || u.is.rooted || u.is.fixed || u.is.grounded) return false;

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type CSSProperties, type PointerEvent } from "react";
-import { Maximize2, ZoomIn } from "lucide-react";
+import { ChessPawn as PawnIcon, Maximize2, ZoomIn } from "lucide-react";
 import { barLifts } from "./bar-lifts";
 import { cn } from "@/lib/utils";
 import type { SlotId } from "../model";
@@ -178,6 +178,21 @@ function Token({ ally, x, y, on, clip, hurt, ghost }: { ally: AllyMark; x: numbe
   );
 }
 
+/** Anyone in creature mode: a coin with its head, low enough to leave the cell behind in sight. */
+function Pawn({ x, y, img, label, ring, on, mark, minor, clip, hurt, faded }: { x: number; y: number; img?: string; label: string; /** Its side. */ ring: string; /** It plays now. */ on: boolean; mark: number | null; /** A summon: smaller. */ minor: boolean; clip: string; hurt: number | null; faded?: boolean }) {
+  return (
+    <g style={{ transform: `translate(${x}px, ${y}px) scale(${minor ? 0.78 : 1})` }} className={cn("motion-safe:transition-transform motion-safe:duration-300", faded && "opacity-50")} role="img" aria-label={mark ? `${mark}. ${label}` : label}>
+      <ellipse cy={2.5} rx={9} ry={3.5} fill="#000" opacity={0.35} />
+      <g key={hurt ?? 0} className={cn(hurt !== null && "poutch-shake")}>
+        <circle cy={-8} r={11} fill="#2a1a12" />
+        {img && <image href={img} x={-10} y={-18} width={20} height={20} clipPath={`url(#${clip})`} preserveAspectRatio="xMidYMin slice" />}
+        <circle cy={-8} r={10.6} fill="none" stroke={on ? "#ffd98a" : ring} strokeWidth={2.2} />
+        {mark !== null && <g transform="translate(9 -1)"><circle r={5.5} fill={ring} stroke="#160d12" strokeWidth={1} /><text y={3} textAnchor="middle" fontSize={8.5} fontWeight={800} fill="#160d12">{mark}</text></g>}
+      </g>
+    </g>
+  );
+}
+
 /** The life left, over the head of a fighter, and its shield above it. */
 const LifeBar = ({ y, share, shield = 0, foe }: { y: number; share: number; shield?: number; foe: boolean }) => (
   <g transform={`translate(0 ${y})`}>
@@ -196,11 +211,12 @@ const StateMarks = ({ list, y }: { list: string[]; y: number }) => (
 
 /** The figure of a character on the board: small enough to leave the cells and the blocks around it in sight. */
 const FIGURE = { w: 55, h: 64, foot: 58 };
+const TOKENS_KEY = "1diff:dofus:creatures";
 /** Travelled by a finger before it moves the view instead of touching a cell. */
 const SLOP = 8;
 
 /** The arena, over the whole screen: decor, colours of the cells, blocks, the character in its gear, the dummy, and the last hit. */
-export function PoutchBoard({ field, insets, me, dummy, walls, tint, onCell, onAim, onSee, aim, onDummy, carried, lifted, land, forecasts, traps, allies, who, onAlly, states, ghosts, cls, sex, icons, rival, life, shields, wide = false, fx, labels }: {
+export function PoutchBoard({ field, insets, me, dummy, walls, tint, onCell, onAim, bodies = false, faces, aim, onDummy, carried, lifted, land, forecasts, traps, allies, who, onAlly, states, ghosts, cls, sex, icons, rival, life, shields, wide = false, fx, labels }: {
   field: Field;
   /** Height taken by the bars at the top and at the bottom of the screen: the fight stays between them. */
   insets: { top: number; bottom: number };
@@ -209,8 +225,10 @@ export function PoutchBoard({ field, insets, me, dummy, walls, tint, onCell, onA
   onCell: (c: Cell, touch: boolean) => void;
   /** The cell under the finger or the mouse, null when it leaves. */
   onAim: (c: Cell | null) => void; aim: Cell | null;
-  /** The fighter under the mouse, 0 for the player and -1 for the one across, and on which half of the screen it stands. */
-  onSee?: (n: number | null, right: boolean) => void;
+  /** A finger on a character with nothing to choose under it means that character. */
+  bodies?: boolean;
+  /** The heads of the player and of the one across, for the small tokens of the creature mode. */
+  faces: { me?: string; dummy?: string };
   /** Touching the dummy itself, not only the cell under it, aims at it. */
   onDummy: boolean;
   /** The dummy is on the shoulders of the character. */
@@ -240,12 +258,17 @@ export function PoutchBoard({ field, insets, me, dummy, walls, tint, onCell, onA
   shields?: { me: number; dummy: number };
   /** Everyone stays in sight: others play, anywhere on the arena. */
   wide?: boolean;
-  fx: Fx | null; labels: { board: string; me: string; whole: string; close: string };
+  fx: Fx | null; labels: { board: string; me: string; whole: string; close: string; tokens: string; figures: string };
 }) {
   const id = useId();
   const frame = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState({ w: 0, h: 0 });
   const [whole, setWhole] = useState(false);
+  /** Creature mode, as in the game: small tokens in place of the characters, so that no cell hides behind one. */
+  const [small, setSmall] = useState(false);
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- one read of localStorage after hydration
+  useEffect(() => { try { setSmall(localStorage.getItem(TOKENS_KEY) === "1"); } catch {} }, []);
+  const shrink = () => { setSmall(!small); try { localStorage.setItem(TOKENS_KEY, small ? "0" : "1"); } catch {} };
   /** The view the player moved by hand. It holds until someone moves on the board. */
   const [held, setHeld] = useState<{ view: View; of: string } | null>(null);
   const [moving, setMoving] = useState(false);
@@ -294,25 +317,28 @@ export function PoutchBoard({ field, insets, me, dummy, walls, tint, onCell, onA
   const cellOf = (e: PointerEvent): Cell | null => {
     const p = worldAt(view, point(e));
     const d = px(dummy);
+    const ground = () => cellAt(p.x - W / 2, p.y - TOP, W, (c) => !!tint(c) && tint(c) !== "blocked", field);
+    // Small tokens hide nothing: the cell under the finger is the one meant.
+    if (small) return ground();
     if (onDummy && !dummyOut && Math.abs(p.x - d.x) < 18 && p.y < d.y + 6 && p.y > d.y - 56) return dummy;
     // The closest to the front first.
     const hit = [...allies].filter((i) => onAlly(i.n)).sort((i, j) => px(j.at).y - px(i.at).y).find((i) => { const q = px(i.at); return Math.abs(p.x - q.x) < 16 && p.y < q.y + 4 && p.y > q.y - (i.hero ? 56 : 36); });
     if (hit) return hit.at;
-    return cellAt(p.x - W / 2, p.y - TOP, W, (c) => !!tint(c) && tint(c) !== "blocked", field);
+    return ground();
   };
   /** The character drawn under the pointer, the closest to the front first. */
   const bodyAt = (e: PointerEvent) => {
     const p = worldAt(view, point(e));
     const on = (c: Cell, tall: number) => { const q = px(c); return Math.abs(p.x - q.x) < 16 && p.y < q.y + 6 && p.y > q.y - tall; };
-    return [...(meOut ? [] : [{ n: 0, at: me, tall: 56 }]), ...(dummyOut ? [] : [{ n: -1, at: dummy, tall: 56 }]), ...allies.map((i) => ({ n: i.n, at: i.at, tall: i.hero ? 56 : 36 }))].sort((i, j) => px(j.at).y - px(i.at).y).find((i) => on(i.at, i.tall));
+    return [...(meOut ? [] : [{ at: me, tall: 56 }]), ...(dummyOut ? [] : [{ at: dummy, tall: 56 }]), ...allies.map((i) => ({ at: i.at, tall: i.hero ? 56 : 36 }))].sort((i, j) => px(j.at).y - px(i.at).y).find((i) => on(i.at, small ? 14 : i.tall));
   };
   const onGate = (e: PointerEvent) => { const p = worldAt(view, point(e)); const c = cellAt(p.x - W / 2, p.y - TOP, W, () => true, field); const k = c && key(c); setOver(k && traps.some((l) => l.kind === "portal" && key(l.at) === k) ? k : null); };
-  const see = (e: PointerEvent) => onSee?.(bodyAt(e)?.n ?? null, point(e).x > 0);
   const drop = (e: PointerEvent) => { fingers.current.delete(e.pointerId); if (!fingers.current.size) { grip.current = null; setMoving(false); } };
 
   const pieces: { c: Cell; kind: "wall" | "me" | "dummy" | "ally"; ally?: AllyMark }[] = [...[...walls].map((k) => ({ c: parse(k), kind: "wall" as const })), ...(meOut ? [] : [{ c: me, kind: "me" as const }]), ...(dummyOut ? [] : [{ c: dummy, kind: "dummy" as const }]), ...allies.map((a) => ({ c: a.at, kind: "ally" as const, ally: a }))];
   const up = (p: { kind: string; ally?: AllyMark }) => (p.kind === "dummy" ? carried || !!lifted?.has(-1) : p.kind === "me" ? !!lifted?.has(0) : !!p.ally && !!lifted?.has(p.ally.n));
-  pieces.sort((a, b) => a.c.x + a.c.y - (b.c.x + b.c.y) || Number(up(a)) - Number(up(b)) || Number(a.kind === "dummy") - Number(b.kind === "dummy"));
+  // In creature mode the blocks come first: a coin behind one of them stays whole.
+  pieces.sort((a, b) => (small ? Number(b.kind === "wall") - Number(a.kind === "wall") : 0) || a.c.x + a.c.y - (b.c.x + b.c.y) || Number(up(a)) - Number(up(b)) || Number(a.kind === "dummy") - Number(b.kind === "dummy"));
   // The life bars and states over the heads: raised where the fighters stand close together.
   const heads = pieces.flatMap((p) => {
     if (p.kind === "wall" || (p.kind === "dummy" && !rival)) return [];
@@ -326,9 +352,9 @@ export function PoutchBoard({ field, insets, me, dummy, walls, tint, onCell, onA
     const bar = share !== undefined && (!p.ally?.object || share < 1) ? share : null;
     const marks = (states?.get(n) ?? []).slice(0, 4);
     if (bar === null && !marks.length) return [];
-    const scale = token ? 0.75 : 1;
+    const scale = token || small ? 0.75 : 1;
     const top = marks.length ? (shield ? 23 : 19) : shield ? 7.5 : 3;
-    const foot = at - (!token ? 62 : p.ally!.lance ? 52 : p.ally!.object ? 30 : 34);
+    const foot = at - (small ? 23 : !token ? 62 : p.ally!.lance ? 52 : p.ally!.object ? 30 : 34);
     return [{ n, x, foot, scale, share: bar, shield, foe: p.ally ? !!p.ally.foe : n < 0, states: marks, y: foot - top * scale, w: Math.max(34, marks.length * 15) * scale, h: (top + 3) * scale }];
   });
   const lifts = barLifts(heads);
@@ -338,6 +364,17 @@ export function PoutchBoard({ field, insets, me, dummy, walls, tint, onCell, onA
   const b = fx && px(fx.to);
   // Numbers and labels keep the size of the screen's text when the arena is drawn small.
   const text = Math.min(1.5, Math.max(1, 1 / view.k));
+  // What a blow would do, under each target: a label that would cover another one goes below it.
+  type Tag = { at: Cell; lines: string[]; wide: number; x: number; y: number };
+  const tags = [...forecasts].sort((i, j) => px(i.at).y - px(j.at).y).reduce<Tag[]>((placed, f) => {
+    const lines = f.text.split("\n");
+    const wide = Math.max(...lines.map((l) => l.length)) * 8 + 18;
+    const tall = (n: number) => (24 + 18 * (n - 1)) * text;
+    const p = px(f.at);
+    const q = inSight({ x: p.x, y: p.y + 24 }, wide, 11, 11 + 18 * (lines.length - 1));
+    const y = [...placed].sort((i, j) => i.y - j.y).reduce((top, o) => (Math.abs(o.x - q.x) < ((o.wide + wide) / 2) * text && top < o.y + tall(o.lines.length) && o.y < top + tall(lines.length) ? o.y + tall(o.lines.length) : top), q.y);
+    return [...placed, { at: f.at, lines, wide, x: q.x, y }];
+  }, []);
   return (
     <div ref={frame} className="absolute inset-0 overflow-hidden">
       {size.w > 0 && (
@@ -352,7 +389,7 @@ export function PoutchBoard({ field, insets, me, dummy, walls, tint, onCell, onA
           onPointerMove={(e) => {
             const g = grip.current;
             const old = fingers.current.get(e.pointerId);
-            if (!g || !old) { see(e); onGate(e); return onAim(cellOf(e)); }
+            if (!g || !old) { onGate(e); return onAim(cellOf(e)); }
             const p = point(e);
             const other = [...fingers.current].find(([n]) => n !== e.pointerId)?.[1];
             fingers.current.set(e.pointerId, p);
@@ -368,12 +405,12 @@ export function PoutchBoard({ field, insets, me, dummy, walls, tint, onCell, onA
             if (!g.dragged) { g.dragged = true; setMoving(true); onAim(null); }
             setHeld({ of, view: clampView({ ...view, x: view.x - (p.x - old.x) / view.k, y: view.y - (p.y - old.y) / view.k }, free, box) });
           }}
-          onPointerLeave={(e) => { if (e.pointerType === "mouse") { drop(e); onAim(null); onSee?.(null, false); setOver(null); } }}
+          onPointerLeave={(e) => { if (e.pointerType === "mouse") { drop(e); onAim(null); setOver(null); } }}
           onPointerCancel={(e) => { drop(e); onAim(null); }}
           onPointerUp={(e) => {
             const still = grip.current && !grip.current.dragged && e.button === 0;
             // A finger on a character with nothing to choose under it: that character is the one meant.
-            const c = still ? cellOf(e) ?? (onSee && e.pointerType !== "mouse" ? bodyAt(e)?.at : null) : null;
+            const c = still ? cellOf(e) ?? (bodies && e.pointerType !== "mouse" ? bodyAt(e)?.at : null) : null;
             drop(e);
             if (e.pointerType !== "mouse") onAim(null);
             if (c) onCell(c, e.pointerType !== "mouse");
@@ -381,7 +418,7 @@ export function PoutchBoard({ field, insets, me, dummy, walls, tint, onCell, onA
           onWheel={(e) => setHeld({ of, view: zoomAt(view, free, box, Math.exp(-e.deltaY / 500), point(e)) })}
         >
           <g className={cn(!moving && "motion-safe:transition-transform motion-safe:duration-300")} style={{ transform: `translate(${centre.x - view.x * view.k}px, ${centre.y - view.y * view.k}px) scale(${view.k})` }}>
-            <defs><pattern id={`${id}h`} width={6} height={6} patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width={2} height={6} fill="#5c3d00" opacity={0.55} /></pattern><clipPath id={`${id}t`}><circle cy={-24} r={15} /></clipPath></defs>
+            <defs><pattern id={`${id}h`} width={6} height={6} patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width={2} height={6} fill="#5c3d00" opacity={0.55} /></pattern><clipPath id={`${id}t`}><circle cy={-24} r={15} /></clipPath><clipPath id={`${id}p`}><circle cy={-8} r={10} /></clipPath></defs>
             <ArenaDecor field={field} walls={walls} id={id} />
             {field.cells.map((c) => { const on = tint(c); return on && <polygon key={key(c)} points={diamond(c, 0.94)} fill={FILL[on]} stroke={FILL[on]} strokeWidth={1.4} pointerEvents="none" />; })}
             {/* A cell that costs more is told by its outline and its lines too, not by its colour alone. */}
@@ -400,6 +437,12 @@ export function PoutchBoard({ field, insets, me, dummy, walls, tint, onCell, onA
                 const { x, y: ground } = px(c);
                 const y = up({ kind, ally }) ? ground - 46 : ground;
                 if (kind === "wall") return <Block key={`w${key(c)}`} c={c} />;
+                if (small && !ally?.lance) {
+                  const n = ally?.n ?? (kind === "me" ? 0 : -1);
+                  const foe = ally ? !!ally.foe : kind === "dummy";
+                  const left = ally ? ally.life : kind === "me" ? life?.me : life?.dummy;
+                  return <Pawn key={`p${n}`} x={x} y={y} img={ally ? ally.img : kind === "me" ? faces.me : (faces.dummy ?? dummyArt() ?? undefined)} label={ally ? ally.label : kind === "me" ? labels.me : (rival?.label ?? "Poutch")} ring={foe ? "#ff5e4a" : ally && !ally.hero ? "#c79be8" : n ? "#22b8cf" : "#4b93ff"} on={n === who} mark={ally && !ally.hero && !ally.object ? ally.n : null} minor={!!ally && !ally.hero} clip={`${id}p`} hurt={hurtOf(n)} faded={ghosts?.has(n) || (left !== undefined && left <= 0 && !ally?.object)} />;
+                }
                 if (ally && !ally.hero) return <Token key={`a${ally.n}`} ally={ally} x={x} y={y} on={ally.n === who} clip={`${id}t`} hurt={hurtOf(ally.n)} ghost={ghosts?.has(ally.n)} />;
                 if (kind === "dummy" && !rival) return <Dummy key="dummy" x={x} y={y} hurt={hurtOf(-1)} />;
                 const hero = ally?.hero ? { n: ally.n, ...ally.hero, label: ally.label, left: ally.life } : kind === "me" ? { n: 0, cls, sex, icons, label: labels.me, left: life?.me } : { n: -1, ...rival!, left: life?.dummy };
@@ -432,20 +475,12 @@ export function PoutchBoard({ field, insets, me, dummy, walls, tint, onCell, onA
                 const q = inSight({ x: p.x, y: p.y + 26 }, wide, 11, 11);
                 return <g transform={`translate(${q.x} ${q.y}) scale(${text})`}><rect x={-wide / 2} y={-11} width={wide} height={22} rx={11} fill="#160d12" stroke={gate.color} strokeWidth={1.4} /><text y={5} textAnchor="middle" fontSize={14} fontWeight={700} fill="#fff">{gate.label}</text></g>;
               })()}
-              {forecasts.map(({ at: spot, text: label }, i) => {
-                const p = px(spot);
-                const lines = label.split("\n");
-                const wide = Math.max(...lines.map((l) => l.length)) * 8 + 18;
-                // Side by side, two labels would cover each other: the next one goes below.
-                const under = forecasts.slice(0, i).filter((o) => { const q = px(o.at); return Math.abs(q.x - p.x) < 70 && Math.abs(q.y - p.y) < 24; }).reduce((n, o) => n + 16 + 18 * o.text.split("\n").length, 0);
-                const q = inSight({ x: p.x, y: p.y + 24 + under }, wide, 11, 11 + 18 * (lines.length - 1));
-                return (
-                  <g key={key(spot)} transform={`translate(${q.x} ${q.y}) scale(${text})`}>
-                    <rect x={-wide / 2} y={-11} width={wide} height={22 + 18 * (lines.length - 1)} rx={11} fill="#160d12" stroke="#ff9d2e" strokeWidth={1.4} />
-                    {lines.map((l, j) => <text key={j} y={5 + 18 * j} textAnchor="middle" fontSize={14} fontWeight={800} fill="#fff">{l}</text>)}
-                  </g>
-                );
-              })}
+              {tags.map(({ at: spot, lines, wide, x, y }) => (
+                <g key={key(spot)} transform={`translate(${x} ${y}) scale(${text})`}>
+                  <rect x={-wide / 2} y={-11} width={wide} height={22 + 18 * (lines.length - 1)} rx={11} fill="#160d12" stroke="#ff9d2e" strokeWidth={1.4} />
+                  {lines.map((l, j) => <text key={j} y={5 + 18 * j} textAnchor="middle" fontSize={14} fontWeight={800} fill="#fff">{l}</text>)}
+                </g>
+              ))}
               {fx && a && b && (
                 <g key={fx.id}>
                   {!fx.refused && <SpellFx from={a} to={b} el={fx.el ?? "neutral"} color={fx.color} kind={fx.kind} hit={fx.hit} melee={fx.melee} />}
@@ -467,11 +502,14 @@ export function PoutchBoard({ field, insets, me, dummy, walls, tint, onCell, onA
           </g>
         </svg>
       )}
-      {near.k > all.k && (
-        <button type="button" onClick={() => { setHeld(null); setWhole(!whole); }} aria-label={whole ? labels.close : labels.whole} title={whole ? labels.close : labels.whole} style={{ bottom: insets.bottom + 8 }} className="absolute right-2 z-10 grid size-11 place-items-center rounded-xl border border-white/20 bg-[#160d12]/85 text-white">
-          {whole ? <ZoomIn className="size-5" aria-hidden /> : <Maximize2 className="size-5" aria-hidden />}
-        </button>
-      )}
+      <div style={{ bottom: insets.bottom + 8 }} className="absolute right-2 z-10 grid gap-1.5">
+        <button type="button" onClick={shrink} aria-pressed={small} aria-label={labels.tokens} title={small ? labels.figures : labels.tokens} className="grid size-11 place-items-center rounded-xl border border-white/20 bg-[#160d12]/85 text-white aria-pressed:border-info aria-pressed:bg-info/25"><PawnIcon className="size-5" aria-hidden /></button>
+        {near.k > all.k && (
+          <button type="button" onClick={() => { setHeld(null); setWhole(!whole); }} aria-label={whole ? labels.close : labels.whole} title={whole ? labels.close : labels.whole} className="grid size-11 place-items-center rounded-xl border border-white/20 bg-[#160d12]/85 text-white">
+            {whole ? <ZoomIn className="size-5" aria-hidden /> : <Maximize2 className="size-5" aria-hidden />}
+          </button>
+        )}
+      </div>
     </div>
   );
 }
