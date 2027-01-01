@@ -8,10 +8,7 @@ import { toast } from "@/components/common/toaster";
 import { Sparkline } from "@/components/common/sparkline";
 import { SectionTitle } from "@/components/common/section-title";
 import { ClassPicker, SegmentedButtons } from "./ui";
-import { fightStats, MODES, OPPONENTS, paceOf, rate, type Fight, type Mode, type Pace, type Tally } from "../fights";
-import { DOFUS_ANKAMA_ART } from "@/core/site/features";
-import type { Draft } from "../capture/draft";
-import { CaptureBox, clockText } from "./capture-box";
+import { fightStats, MODES, OPPONENTS, rate, type Fight, type Mode, type Tally } from "../fights";
 import { LAST_KEY, newId, useBuilds, useFights } from "./my-data";
 import { read } from "@/games/pokemon/components/my-data";
 
@@ -35,8 +32,6 @@ export function FightTracker({ classes }: { classes: ClassOption[] }) {
   // The place tapped by the player; null = the first one still empty.
   const [slot, setSlot] = useState<number | null>(null);
   const [filter, setFilter] = useState<"all" | Mode>("all");
-  // What a capture filled in, until the fight is saved.
-  const [shot, setShot] = useState<{ draft: Draft; at: string } | null>(null);
   const byClass = useMemo(() => new Map(classes.map((c) => [c.slug, c])), [classes]);
 
   useEffect(() => {
@@ -48,33 +43,20 @@ export function FightTracker({ classes }: { classes: ClassOption[] }) {
     if (Array.isArray(last.ally)) setAlly([last.ally[0] ?? "", last.ally[1] ?? ""]);
   }, []);
 
-  const fill = (next: { draft: Draft; at: string } | null) => {
-    setShot(next);
-    setSlot(null);
-    if (!next) { setOpp(["", "", ""]); return; }
-    const { draft: d } = next;
-    setMode(d.mode);
-    setMine((cur) => d.mine || cur);
-    setAlly([d.ally[0] ?? "", d.ally[1] ?? ""]);
-    setOpp([d.opp[0] ?? "", d.opp[1] ?? "", d.opp[2] ?? ""]);
-  };
-
   const log = (win: boolean) => {
     const n = OPPONENTS[mode];
     const r = Number(rating);
     const fight: Fight = {
-      id: newId(), at: shot?.at ?? new Date().toISOString(), mode, win, mine, opp: opp.slice(0, n), ...(ally.slice(0, n - 1).some(Boolean) ? { ally: ally.slice(0, n - 1) } : {}), oppName: oppName.trim().slice(0, 40),
+      id: newId(), at: new Date().toISOString(), mode, win, mine, opp: opp.slice(0, n), ...(ally.slice(0, n - 1).some(Boolean) ? { ally: ally.slice(0, n - 1) } : {}), oppName: oppName.trim().slice(0, 40),
       ...(rating.trim() && Number.isFinite(r) && r > 0 ? { rating: Math.round(r) } : {}),
       ...(buildId ? { buildId } : {}),
       note: note.trim().slice(0, 300),
-      ...(shot && shot.draft.mode === mode ? { facts: shot.draft.facts } : {}),
     };
-    update((cur) => [fight, ...cur].sort((a, b) => b.at.localeCompare(a.at)).slice(0, 500));
+    update((cur) => [fight, ...cur].slice(0, 500));
     try {
       localStorage.setItem(LAST_KEY, JSON.stringify({ mode, mine, ally }));
     } catch {}
     setOpp(["", "", ""]);
-    setShot(null);
     setSlot(null);
     setOppName("");
     setNote("");
@@ -89,7 +71,6 @@ export function FightTracker({ classes }: { classes: ClassOption[] }) {
 
   const shown = filter === "all" ? fights : fights.filter((f) => f.mode === filter);
   const s = useMemo(() => fightStats(shown), [shown]);
-  const pace = useMemo(() => ({ all: paceOf(shown), win: paceOf(shown.filter((f) => f.win)), loss: paceOf(shown.filter((f) => !f.win)) }), [shown]);
   const Class = ({ slug }: { slug: string }) => {
     const c = byClass.get(slug);
     return c ? (
@@ -147,7 +128,6 @@ export function FightTracker({ classes }: { classes: ClassOption[] }) {
     <div className="grid gap-6 lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)]">
       <section className="space-y-3 self-start rounded-xl border border-border bg-card p-4" aria-label={t("addFight")}>
         <SectionTitle>{t("addFight")}</SectionTitle>
-        {DOFUS_ANKAMA_ART && ready && <CaptureBox fights={fights} shot={shot?.draft ?? null} onFill={fill} />}
         <SegmentedButtons label={t("mode")} value={mode} onChange={setMode} items={MODES.map((m) => ({ id: m, label: m }))} />
         <div className={cn("grid gap-3", size === 1 && "grid-cols-2")}>
           {[0, 1].map((side) => (
@@ -181,11 +161,11 @@ export function FightTracker({ classes }: { classes: ClassOption[] }) {
             <input value={note} onChange={(e) => setNote(e.target.value)} placeholder={t("fightNote")} aria-label={t("fightNote")} maxLength={300} className={FIELD} />
           </div>
         </details>
-        <div className={cn("grid grid-cols-2 gap-2", active === null && "sticky bottom-[4.75rem] z-10 -mx-4 border-t border-border bg-card/95 px-4 py-3 backdrop-blur-md [@media(max-height:500px)]:static lg:static lg:mx-0 lg:border-0 lg:bg-transparent lg:p-0")}>
-          <button type="button" onClick={() => log(true)} className={cn("btn-press h-12 bg-brand font-bold text-on-brand", shot?.draft.win && "ring-2 ring-info ring-offset-2 ring-offset-card")}>
+        <div className={cn("grid grid-cols-2 gap-2", active === null && "sticky bottom-[4.75rem] z-10 -mx-4 border-t border-border bg-card/95 px-4 py-3 backdrop-blur-md lg:static lg:mx-0 lg:border-0 lg:bg-transparent lg:p-0")}>
+          <button type="button" onClick={() => log(true)} className="btn-press h-12 bg-brand font-bold text-on-brand">
             {t("won")}
           </button>
-          <button type="button" onClick={() => log(false)} className={cn("h-12 rounded-lg border border-border font-bold hover:bg-muted", shot && !shot.draft.win && "ring-2 ring-info ring-offset-2 ring-offset-card")}>
+          <button type="button" onClick={() => log(false)} className="h-12 rounded-lg border border-border font-bold hover:bg-muted">
             {t("lost")}
           </button>
         </div>
@@ -225,19 +205,6 @@ export function FightTracker({ classes }: { classes: ClassOption[] }) {
               <section className="rounded-xl border border-border bg-card p-4">
                 <h3 className="mb-2 text-sm font-semibold">{t("ratingCurve")}</h3>
                 <Sparkline points={s.ratings.map((r) => ({ value: r.rating, average: r.rating }))} lowerIsBetter={false} label={t("ratingCurve")} />
-              </section>
-            )}
-            {pace.all && (
-              <section className="space-y-2 rounded-xl border border-border bg-card p-4">
-                <h3 className="text-sm font-semibold">{t("paceTitle", { n: pace.all.n })}</h3>
-                <table className="w-full text-sm tabular-nums">
-                  <thead><tr className="text-right text-xs text-muted-foreground"><td /><th scope="col" className="py-1 pl-2 font-medium">{t("paceAll")}</th><th scope="col" className="py-1 pl-2 font-medium">{t("paceWins")}</th><th scope="col" className="py-1 pl-2 font-medium">{t("paceLosses")}</th></tr></thead>
-                  <tbody>
-                    {([["paceSecs", (p) => clockText(p.secs)], ["paceTurns", (p) => p.turns.toLocaleString(lang)], ["pacePerTurn", (p) => p.perTurn.toLocaleString(lang)], ["paceShare", (p) => (p.share === null ? "…" : `${p.share} %`)], ["paceTaken", (p) => p.taken.toLocaleString(lang)]] as ["paceSecs" | "paceTurns" | "pacePerTurn" | "paceShare" | "paceTaken", (p: Pace) => string][]).map(([k, f]) => (
-                      <tr key={k} className="border-t border-border text-right"><th scope="row" className="py-1.5 pr-2 text-left font-normal">{t(k)}</th>{[pace.all, pace.win, pace.loss].map((p, i) => <td key={i} className={cn("py-1.5 pl-2", i === 0 && "font-semibold")}>{p ? f(p) : "…"}</td>)}</tr>
-                    ))}
-                  </tbody>
-                </table>
               </section>
             )}
             <div className="grid gap-4 md:grid-cols-2">
@@ -295,11 +262,8 @@ export function FightTracker({ classes }: { classes: ClassOption[] }) {
                         {f.opp.filter(Boolean).length ? f.opp.filter(Boolean).map((o, k) => <Dot key={k} slug={o} />) : <span>?</span>}
                         {f.oppName ? <span className="truncate text-muted-foreground">({f.oppName})</span> : null}
                       </p>
-                      <p className="text-xs text-muted-foreground">
+                      <p className="truncate text-xs text-muted-foreground">
                         {new Date(f.at).toLocaleString(lang === "en" ? "en-GB" : "fr-FR", { dateStyle: "short", timeStyle: "short" })}
-                        {f.facts?.turns ? ` · ${t("factTurns", { n: f.facts.turns })}` : ""}
-                        {f.facts?.secs ? ` · ${clockText(f.facts.secs)}` : ""}
-                        {f.facts?.dealt?.[0] != null ? ` · ${t("factDealt", { n: f.facts.dealt[0] })}` : ""}
                         {f.rating ? ` · ${f.rating}` : ""}
                         {f.note ? ` · ${f.note}` : ""}
                       </p>
