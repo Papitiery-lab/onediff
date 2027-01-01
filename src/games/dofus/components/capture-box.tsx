@@ -4,11 +4,15 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { ImageUp, X } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { alreadyIn, draftOf, whenOf, type Draft } from "../capture/draft";
+import { alreadyIn, draftOf, likelyMe, reportOf, whenOf, type Draft } from "../capture/draft";
+import type { Report } from "../capture/read";
+import type { ClassOpt } from "./ui";
 import type { Fight } from "../fights";
 
 /** « 8:23 ». */
 export const clockText = (secs: number) => `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}`;
+/** A capture in the form. From the « Summary » tab, `report` lets the player say which one they are; no draft until they did. */
+export type Shot = { draft: Draft | null; at: string; report?: Report; me?: number };
 type Trouble = "capNone" | "capSmall" | "capWatched" | "capTwice" | "capBad";
 const MAX_BYTES = 30_000_000;
 
@@ -26,7 +30,7 @@ async function pixels(file: Blob) {
 }
 
 /** Fills the form from captures of the end screen: picked, pasted or dropped, one after the other. Nothing leaves the device. */
-export function CaptureBox({ fights, shot, onFill }: { fights: Fight[]; /** The capture in the form, waiting to be confirmed. */ shot: Draft | null; onFill: (next: { draft: Draft; at: string } | null) => void }) {
+export function CaptureBox({ fights, shot, mine, ally, classes, onFill }: { fights: Fight[]; /** The capture in the form, waiting to be confirmed. */ shot: Shot | null; /** Class and teammates in the form, kept from the last fight. */ mine: string; ally: string[]; classes: ClassOpt[]; onFill: (next: Shot | null) => void }) {
   const t = useTranslations("Dofus");
   const [queue, setQueue] = useState<File[]>([]);
   const [busy, setBusy] = useState(false);
@@ -55,17 +59,26 @@ export function CaptureBox({ fights, shot, onFill }: { fights: Fight[]; /** The 
     if (shot || reading.current || !queue.length) return;
     const file = queue[0];
     reading.current = true;
-    const read = async (): Promise<Trouble | { draft: Draft; at: string }> => {
+    const read = async (): Promise<Trouble | Shot> => {
       if (file.size > MAX_BYTES) return "capBad";
       let image: ImageData;
       try { image = await pixels(file); } catch { return "capBad"; }
-      const [{ readReport }, { HEADS, MARKS }] = await Promise.all([import("../capture/read"), import("../capture/data")]);
+      const [{ readReport, readSummary }, { HEADS, MARKS }] = await Promise.all([import("../capture/read"), import("../capture/data")]);
       const r = readReport(image, HEADS, MARKS);
-      if (!r) return "capNone";
       if (r === "small") return "capSmall";
+      const at = whenOf(file.lastModified, Date.now());
+      if (!r) {
+        // The game sometimes leaves the statistics empty: the other tab still says who won and with which classes.
+        const s = readSummary(image, HEADS, MARKS);
+        if (!s) return "capNone";
+        if (s === "small") return "capSmall";
+        const report = reportOf(s), me = likelyMe(report, mine, ally), draft = draftOf(report, me);
+        if (alreadyIn(fights, { ...(s.secs ? { secs: s.secs } : {}), ...(s.turns ? { turns: s.turns } : {}) })) return "capTwice";
+        return { draft: draft && { ...draft, told: true }, at, report, me };
+      }
       const draft = draftOf(r);
       if (!draft) return "capWatched";
-      return alreadyIn(fights, draft.facts) ? "capTwice" : { draft, at: whenOf(file.lastModified, Date.now()) };
+      return alreadyIn(fights, draft.facts) ? "capTwice" : { draft, at };
     };
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setBusy(true);
@@ -75,9 +88,15 @@ export function CaptureBox({ fights, shot, onFill }: { fights: Fight[]; /** The 
       if (typeof r === "string") setTrouble(r); else { setTrouble(null); onFill(r); }
       setQueue((q) => q.slice(1));
     });
-  }, [queue, shot, fights, onFill]);
+  }, [queue, shot, fights, mine, ally, onFill]);
 
-  const unsure = shot && !shot.missing && [shot.mine, ...shot.ally, ...shot.opp].includes("");
+  const d = shot?.draft;
+  const unsure = d && !d.missing && [d.mine, ...d.ally, ...d.opp].includes("");
+  const report = shot?.report;
+  const choose = (me: number) => {
+    const draft = report && draftOf(report, me);
+    if (shot && draft) onFill({ ...shot, me, draft: { ...draft, told: true } });
+  };
   return (
     <div onDragOver={(e) => { e.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)} onDrop={(e) => { e.preventDefault(); setOver(false); add(e.dataTransfer.files); }}
       className={cn("space-y-2 rounded-lg border p-3", shot ? "border-info bg-info/10" : "border-dashed border-border", over && "border-info bg-info/15")}>
@@ -87,12 +106,33 @@ export function CaptureBox({ fights, shot, onFill }: { fights: Fight[]; /** The 
             <p className="font-semibold">{t("capRead")}</p>
             <button type="button" onClick={() => onFill(null)} aria-label={t("capSkip")} title={t("capSkip")} className="-mt-2 -mr-2 grid size-10 shrink-0 place-items-center rounded-lg hover:bg-muted"><X className="size-4" aria-hidden /></button>
           </div>
-          <p className="font-medium tabular-nums">
-            {[shot.facts.turns && t("factTurns", { n: shot.facts.turns }), shot.facts.secs && clockText(shot.facts.secs), shot.facts.dealt?.[0] != null && t("factDealt", { n: shot.facts.dealt[0] })].filter(Boolean).join(" · ")}
-          </p>
-          <p>{t(shot.win ? "capWin" : "capLoss")}</p>
-          {shot.missing > 0 && <p>{t("capMissing", { n: shot.missing })}</p>}
-          {unsure && <p>{t("capUnsure")}</p>}
+          {report && (
+            <div role="group" aria-label={t("capWho")} className="space-y-1.5 pb-1">
+              <p>{t("capWho")}</p>
+              <div className="flex flex-wrap gap-2">
+                {report.players.map((x, i) => {
+                  const c = classes.find((k) => k.slug === x.cls), name = c?.name ?? "?";
+                  return (
+                    <button key={i} type="button" aria-pressed={shot.me === i} onClick={() => choose(i)} className={cn("flex min-h-11 items-center gap-1.5 rounded-lg border bg-background px-2.5", shot.me === i ? "border-info font-semibold ring-1 ring-info" : "border-border hover:border-info/60")}>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      {c && <img src={c.img} alt="" width={24} height={24} className="size-6 object-contain" />}
+                      <span>{name}<span className="block text-xs font-normal text-muted-foreground">{t(x.side === "blue" ? "won" : "lost")}</span></span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+          {d && (
+            <>
+              <p className="font-medium tabular-nums">
+                {[d.facts.turns && t("factTurns", { n: d.facts.turns }), d.facts.secs && clockText(d.facts.secs), d.facts.dealt?.[0] != null && t("factDealt", { n: d.facts.dealt[0] })].filter(Boolean).join(" · ")}
+              </p>
+              <p>{t(d.told ? (d.win ? "capToldWin" : "capToldLoss") : d.win ? "capWin" : "capLoss")}</p>
+              {d.missing > 0 && <p>{t("capMissing", { n: d.missing })}</p>}
+              {unsure && <p>{t("capUnsure")}</p>}
+            </>
+          )}
           {queue.length > 0 && <p className="text-muted-foreground">{t("capQueue", { n: queue.length })}</p>}
         </div>
       ) : (
