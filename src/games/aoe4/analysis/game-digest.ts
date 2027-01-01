@@ -7,6 +7,7 @@ import { detectOpening, playerTitles, type Opening, type Title } from "./insight
 import { oneDiffRating, type Axis } from "./rating";
 import { compositionsByPhase } from "./compositions";
 import type { DataUnit } from "@/games/aoe4/data/counters";
+import type { CostOf } from "./economy";
 
 /**
  * What the games list and the statistics tab show of one game for one player,
@@ -34,7 +35,11 @@ export type GameDigest = {
 export const MIN_CONFIDENCE = 50;
 const ECO = /^(mounted_|gilded_)?villager$|^scout$|fishing_boat|trade_ship|^trader$|transport|^monk|^prelate|^imam|^shaman|^scholar/;
 
-export function digestGame(summary: GameSummary, profileId: number, units?: DataUnit[] | null): GameDigest | null {
+/**
+ * `costOf` is the same cost table the game page gives its scoreboard: the MVP weighs kills by their cost, so without it
+ * a close game names another MVP than the analysis does (Martin, 01/01).
+ */
+export function digestGame(summary: GameSummary, profileId: number, units?: DataUnit[] | null, costOf?: CostOf): GameDigest | null {
   setAnalysisLang("fr"); // stored and keyed texts stay French; the pages translate them
   const p = summary.players.find((x) => Number(x.profileId) === profileId);
   if (!p) return null;
@@ -44,7 +49,7 @@ export function digestGame(summary: GameSummary, profileId: number, units?: Data
   const place = [...team].sort((a, b) => b.scores.total - a.scores.total).findIndex((x) => x === p) + 1;
   return {
     opening: opening.confidence >= MIN_CONFIDENCE ? opening : null,
-    titles: playerTitles(summary).get(profileId) ?? [],
+    titles: playerTitles(summary, costOf).get(profileId) ?? [],
     topUnits: unitLines(p)
       .filter((u) => !ECO.test(u.key) && u.produced > 0)
       .sort((a, b) => b.produced - a.produced)
