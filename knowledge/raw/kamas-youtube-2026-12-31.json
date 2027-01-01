@@ -1,0 +1,1090 @@
+[
+  {
+    "rang": 1,
+    "nom": "Monter des familiers et montiliers au niveau 100 puis les revendre",
+    "gain_annonce": "Plus de 320 millions de kamas de ventes pour 70 objets vendus (chiffre d’affaires, pas bénéfice). Bénéfice dit : « au minimum 1 million » par familier acheté 1M, monté pour 3M, revendu 5M. Il annonce aussi « au moins 300 millions » gagnés en tout sur la période",
+    "temps_necessaire": "moins d’une semaine pour l’ensemble ; temps par familier non dit",
+    "mise_de_depart": "environ 4M par familier (1M d’achat + 3M de boucles)",
+    "conditions": "Aucun métier, classe ou niveau cité. 533 boucles intemporelles par familier (337,5 XP chacune). Prix à ne pas dépasser : 5638 kamas la boucle pour rester à 3M. Il conseille aussi d’acheter les familiers en /b (commerce)",
+    "mesure_ou_affirme": "mesuré",
+    "explication_preuve": "Il montre son historique de ventes. Les 300 millions gagnés sont seulement annoncés ; le total des ventes contient aussi des croquettes enrichies",
+    "risque_limite": "Les boucles viennent des cadeaux de Noël et leur prix a monté (il pense qu’il va redescendre). Certains familiers ont beaucoup baissé (Impatience de Wabit vers 50M) ou ne partent pas (un familier acheté 2,5M pour les songes)",
+    "compatible_sans_metier": "oui",
+    "compatible_iop_eniripsa": "oui (aucun combat)",
+    "passages": [
+      {
+        "video_id": "gmH5KeFXikk",
+        "chaine": "Tenmalexis",
+        "date": "2026-12-20",
+        "minute": "09:59",
+        "quoi": "historique de ventes",
+        "lien": "https://www.youtube.com/watch?v=gmH5KeFXikk&t=599s"
+      },
+      {
+        "video_id": "gmH5KeFXikk",
+        "chaine": "Tenmalexis",
+        "date": "2026-12-20",
+        "minute": "11:17",
+        "quoi": "prix des boucles",
+        "lien": "https://www.youtube.com/watch?v=gmH5KeFXikk&t=677s"
+      },
+      {
+        "video_id": "gmH5KeFXikk",
+        "chaine": "Tenmalexis",
+        "date": "2026-12-20",
+        "minute": "11:43",
+        "quoi": "calcul du coût et du bénéfice",
+        "lien": "https://www.youtube.com/watch?v=gmH5KeFXikk&t=703s"
+      },
+      {
+        "video_id": "gmH5KeFXikk",
+        "chaine": "Tenmalexis",
+        "date": "2026-12-20",
+        "minute": "14:50",
+        "quoi": "gain total annoncé",
+        "lien": "https://www.youtube.com/watch?v=gmH5KeFXikk&t=890s"
+      }
+    ]
+  },
+  {
+    "rang": 2,
+    "nom": "Farm des Koalaks farouches (ressource « fumeurs de koalak farouche »)",
+    "gain_annonce": "environ 4 millions en une heure (3,1M de ressources + environ 880 000 kamas d’archimonstres)",
+    "temps_necessaire": "« une heure, une heure 10 » (pas chronométré exactement) ; un combat dure moins d’une minute",
+    "mise_de_depart": "non dit",
+    "conditions": "« Une petite team genre niveau 120 ». Lui joue Iop, Panda et Cra. Zone : montagnes des Koalaks, vallée de la Morkitu, depuis le zap du village des éleveurs. Taux d’obtention affiché 13 %. Prospection et challenges conseillés",
+    "mesure_ou_affirme": "mesuré",
+    "explication_preuve": "Il compte à l’écran avant/après, mais ce sont des objets MIS en vente, pas encore vendus. Il montre 616 ventes en 24 h de la ressource à environ 27 000 kamas",
+    "risque_limite": "Le prix dépend de la mode des Bellaphones à monter (trophées sagesse). Il dit que les prix baissent vraiment vite. La taxe de mise en vente n’est pas détaillée",
+    "compatible_sans_metier": "oui",
+    "compatible_iop_eniripsa": "Iop oui (il en joue un) ; Éniripsa ? (non cité)",
+    "passages": [
+      {
+        "video_id": "q6Rjmz0jXZQ",
+        "chaine": "Kamas pour les noob",
+        "date": "2026-12-17",
+        "minute": "00:52",
+        "quoi": "la ressource et son prix",
+        "lien": "https://www.youtube.com/watch?v=q6Rjmz0jXZQ&t=52s"
+      },
+      {
+        "video_id": "q6Rjmz0jXZQ",
+        "chaine": "Kamas pour les noob",
+        "date": "2026-12-17",
+        "minute": "03:25",
+        "quoi": "la zone",
+        "lien": "https://www.youtube.com/watch?v=q6Rjmz0jXZQ&t=205s"
+      },
+      {
+        "video_id": "q6Rjmz0jXZQ",
+        "chaine": "Kamas pour les noob",
+        "date": "2026-12-17",
+        "minute": "06:49",
+        "quoi": "gain d’un combat",
+        "lien": "https://www.youtube.com/watch?v=q6Rjmz0jXZQ&t=409s"
+      },
+      {
+        "video_id": "q6Rjmz0jXZQ",
+        "chaine": "Kamas pour les noob",
+        "date": "2026-12-17",
+        "minute": "07:39",
+        "quoi": "fin de l’heure de farm",
+        "lien": "https://www.youtube.com/watch?v=q6Rjmz0jXZQ&t=459s"
+      },
+      {
+        "video_id": "q6Rjmz0jXZQ",
+        "chaine": "Kamas pour les noob",
+        "date": "2026-12-17",
+        "minute": "15:25",
+        "quoi": "total",
+        "lien": "https://www.youtube.com/watch?v=q6Rjmz0jXZQ&t=925s"
+      }
+    ]
+  },
+  {
+    "rang": 3,
+    "nom": "Songes en Paradoxe 1 : revendre reflets oniriques, runes astrales et fragments de prismarite",
+    "gain_annonce": "4 817 000 kamas par run à quatre personnages (il retient « au moins 4 millions 5 ») : 3 217 440 de fragments de prismarite + environ 1,6M de ressources",
+    "temps_necessaire": "1 h 45 pour la run comptée ; il dit 1 h à 1 h 30 si on va plus vite",
+    "mise_de_depart": "non dit (4 équipements complets, certains éléments chers)",
+    "conditions": "Quatre personnages : Huppermage, Bellaphone, Forgelance, Panda. 750 bribes de rêve par run et par compte ; 50 bribes = 1 fragment de prismarite à environ 53 600 kamas. Serveur Elmina. Aucun métier cité",
+    "mesure_ou_affirme": "mesuré",
+    "explication_preuve": "Il montre les gains de sa run et les compte au prix HDV ; ce n’est pas une vente réalisée. La run elle-même n’est pas filmée en entier",
+    "risque_limite": "Le calcul vaut pour quatre personnages, pas deux. Les prix des reflets et des fragments sont hauts en ce moment. Les anciennes techniques ont été corrigées en 3.8",
+    "compatible_sans_metier": "oui",
+    "compatible_iop_eniripsa": "? (ni Iop ni Éniripsa dans son équipe, duo non testé)",
+    "passages": [
+      {
+        "video_id": "_I6YwQHRnAE",
+        "chaine": "Maoy_YT",
+        "date": "2026-12-15",
+        "minute": "01:18",
+        "quoi": "son équipe",
+        "lien": "https://www.youtube.com/watch?v=_I6YwQHRnAE&t=78s"
+      },
+      {
+        "video_id": "_I6YwQHRnAE",
+        "chaine": "Maoy_YT",
+        "date": "2026-12-15",
+        "minute": "19:12",
+        "quoi": "début du calcul",
+        "lien": "https://www.youtube.com/watch?v=_I6YwQHRnAE&t=1152s"
+      },
+      {
+        "video_id": "_I6YwQHRnAE",
+        "chaine": "Maoy_YT",
+        "date": "2026-12-15",
+        "minute": "22:12",
+        "quoi": "échange des bribes",
+        "lien": "https://www.youtube.com/watch?v=_I6YwQHRnAE&t=1332s"
+      },
+      {
+        "video_id": "_I6YwQHRnAE",
+        "chaine": "Maoy_YT",
+        "date": "2026-12-15",
+        "minute": "24:47",
+        "quoi": "total par run",
+        "lien": "https://www.youtube.com/watch?v=_I6YwQHRnAE&t=1487s"
+      }
+    ]
+  },
+  {
+    "rang": 4,
+    "nom": "Achat-revente à l’HDV d’équipements à la mode sous-évalués",
+    "gain_annonce": "Patrimoine passé de 1 million à environ 8 millions sur plusieurs épisodes (toutes ses techniques HDV réunies). Exemple : objet acheté 3,3M, affiché 5,2M puis 4,6M",
+    "temps_necessaire": "durée totale non dite ; cet épisode couvre 3 jours de jeu espacés",
+    "mise_de_depart": "1 million de kamas",
+    "conditions": "Sans métier et sans farm. Regarder l’HDV régulièrement, viser les objets très utilisés, comparer les jets, acheter les objets déjà forgemagés moins chers que leur valeur",
+    "mesure_ou_affirme": "mesuré",
+    "explication_preuve": "Il montre ses kamas et ses objets en vente. Attention : une grande partie du patrimoine est du stock affiché, pas encore vendu ; l’objet de l’exemple n’est pas vendu à la fin",
+    "risque_limite": "Kamas bloqués dans un seul objet, guerre des prix, taxe à chaque changement de prix",
+    "compatible_sans_metier": "oui",
+    "compatible_iop_eniripsa": "oui (aucun combat)",
+    "passages": [
+      {
+        "video_id": "g9CaZlsCcu8",
+        "chaine": "Usey",
+        "date": "2026-12-17",
+        "minute": "00:05",
+        "quoi": "départ et résultat",
+        "lien": "https://www.youtube.com/watch?v=g9CaZlsCcu8&t=5s"
+      },
+      {
+        "video_id": "g9CaZlsCcu8",
+        "chaine": "Usey",
+        "date": "2026-12-17",
+        "minute": "01:22",
+        "quoi": "sans métier ni farm",
+        "lien": "https://www.youtube.com/watch?v=g9CaZlsCcu8&t=82s"
+      },
+      {
+        "video_id": "g9CaZlsCcu8",
+        "chaine": "Usey",
+        "date": "2026-12-17",
+        "minute": "04:23",
+        "quoi": "exemple d’achat",
+        "lien": "https://www.youtube.com/watch?v=g9CaZlsCcu8&t=263s"
+      },
+      {
+        "video_id": "g9CaZlsCcu8",
+        "chaine": "Usey",
+        "date": "2026-12-17",
+        "minute": "06:30",
+        "quoi": "choisir des objets à la mode",
+        "lien": "https://www.youtube.com/watch?v=g9CaZlsCcu8&t=390s"
+      },
+      {
+        "video_id": "g9CaZlsCcu8",
+        "chaine": "Usey",
+        "date": "2026-12-17",
+        "minute": "11:12",
+        "quoi": "objet toujours en vente",
+        "lien": "https://www.youtube.com/watch?v=g9CaZlsCcu8&t=672s"
+      }
+    ]
+  },
+  {
+    "rang": 5,
+    "nom": "Farm de la zone guerre (Trancharnier : canine tranchante, lame tranchante)",
+    "gain_annonce": "environ 1 million de kamas par combat pour toute l’équipe (environ 100 000 kamas de canine tranchante par personnage) ; 130 000 kamas de lame tranchante sur un autre combat",
+    "temps_necessaire": "environ 1 min 30 par combat, annoncé et non chronométré ; gain par heure non dit",
+    "mise_de_depart": "non dit",
+    "conditions": "Équipe de huit personnages construite autour d’une Bellaphone, avec un second Bellaphone, Féca, Zobal, Forgelance, Iop, Énutrof, Éliotrope. Zone à 62 % de bonus ce jour-là",
+    "mesure_ou_affirme": "mesuré",
+    "explication_preuve": "Le butin est montré après le combat et estimé au prix du marché. Il précise n’avoir rien vendu depuis une semaine",
+    "risque_limite": "Un combat contre quatre Trancharniers est abandonné (retrait de PA). Il s’attend à ce que l’équipe soit affaiblie un jour. Vendre les ressources est pénible",
+    "compatible_sans_metier": "oui",
+    "compatible_iop_eniripsa": "Iop présent mais en soutien dans une équipe de huit ; faisable à deux : ? ; Éniripsa ?",
+    "passages": [
+      {
+        "video_id": "Aucu9vNtKD8",
+        "chaine": "HUZ REPLAY",
+        "date": "2026-12-27",
+        "minute": "01:43",
+        "quoi": "les Trancharniers",
+        "lien": "https://www.youtube.com/watch?v=Aucu9vNtKD8&t=103s"
+      },
+      {
+        "video_id": "Aucu9vNtKD8",
+        "chaine": "HUZ REPLAY",
+        "date": "2026-12-27",
+        "minute": "04:15",
+        "quoi": "gain d’un combat",
+        "lien": "https://www.youtube.com/watch?v=Aucu9vNtKD8&t=255s"
+      },
+      {
+        "video_id": "Aucu9vNtKD8",
+        "chaine": "HUZ REPLAY",
+        "date": "2026-12-27",
+        "minute": "05:30",
+        "quoi": "deuxième butin et abandon",
+        "lien": "https://www.youtube.com/watch?v=Aucu9vNtKD8&t=330s"
+      },
+      {
+        "video_id": "Aucu9vNtKD8",
+        "chaine": "HUZ REPLAY",
+        "date": "2026-12-27",
+        "minute": "13:12",
+        "quoi": "rien vendu depuis une semaine",
+        "lien": "https://www.youtube.com/watch?v=Aucu9vNtKD8&t=792s"
+      }
+    ]
+  },
+  {
+    "rang": 6,
+    "nom": "Ouvrir ou revendre les coffres narco frais des songes",
+    "gain_annonce": "18 à 19 millions par coffre à la revente (« entre 18 et 19 »). À l’ouverture : quatre coffres, dont une Tanatena affichée à 89 millions ; il estime que les quatre vendus fermés auraient fait 72 à 74 millions",
+    "temps_necessaire": "non dit",
+    "mise_de_depart": "20 000 bribes de rêve données (il ne dit pas clairement si c’est par coffre ou pour les quatre)",
+    "conditions": "Avoir beaucoup joué les songes. Serveur Elmina",
+    "mesure_ou_affirme": "mesuré",
+    "explication_preuve": "Ouverture filmée, mais la Tanatena n’est pas vendue à l’écran",
+    "risque_limite": "Pur hasard : les trois premiers coffres étaient mauvais. Vendre fermé est le choix sûr",
+    "compatible_sans_metier": "oui",
+    "compatible_iop_eniripsa": "? (dépend de la réussite en songes)",
+    "passages": [
+      {
+        "video_id": "_I6YwQHRnAE",
+        "chaine": "Maoy_YT",
+        "date": "2026-12-15",
+        "minute": "23:56",
+        "quoi": "prix d’un coffre",
+        "lien": "https://www.youtube.com/watch?v=_I6YwQHRnAE&t=1436s"
+      },
+      {
+        "video_id": "_I6YwQHRnAE",
+        "chaine": "Maoy_YT",
+        "date": "2026-12-15",
+        "minute": "26:30",
+        "quoi": "bribes dépensées",
+        "lien": "https://www.youtube.com/watch?v=_I6YwQHRnAE&t=1590s"
+      },
+      {
+        "video_id": "_I6YwQHRnAE",
+        "chaine": "Maoy_YT",
+        "date": "2026-12-15",
+        "minute": "27:21",
+        "quoi": "prix de revente",
+        "lien": "https://www.youtube.com/watch?v=_I6YwQHRnAE&t=1641s"
+      },
+      {
+        "video_id": "_I6YwQHRnAE",
+        "chaine": "Maoy_YT",
+        "date": "2026-12-15",
+        "minute": "29:54",
+        "quoi": "bilan de l’ouverture",
+        "lien": "https://www.youtube.com/watch?v=_I6YwQHRnAE&t=1794s"
+      }
+    ]
+  },
+  {
+    "rang": 7,
+    "nom": "Île de Noël : zones, donjons, revente des cadeaux et des clés",
+    "gain_annonce": "156 parchemins vendus 14 millions. Superbe cadeau : environ 4000 kamas. Plus de 7000 cadeaux obtenus en montant deux Bellaphones. Clé de la maison du Papa Noël : vendue 50 000 kamas pièce après la mise à jour, puis environ 35 000",
+    "temps_necessaire": "2 Bellaphones au niveau 200 en moins de 3 h ; gain par heure non dit",
+    "mise_de_depart": "équipement coûteux, montant total non dit ; distributeur de cadeaux à utiliser",
+    "conditions": "Équipe montrée : un Cra et deux Sacrieurs, salles en moins d’une minute. Distributeur de superbes cadeaux de Noël actif même dans la maison du Papa Noël, selon lui",
+    "mesure_ou_affirme": "mesuré",
+    "explication_preuve": "La vente des parchemins est montrée ; le prix des clés vendues est seulement dit ; les 7000 cadeaux ne sont pas convertis en total de kamas",
+    "risque_limite": "Île ouverte jusqu’au 5 janvier. Depuis la correction, les clés ne tombent plus : la boucle gratuite de la vidéo du 9 décembre ne marche plus telle quelle",
+    "compatible_sans_metier": "oui",
+    "compatible_iop_eniripsa": "? (équipe Cra + Sacrieurs montrée)",
+    "passages": [
+      {
+        "video_id": "oLNzZSGqbwA",
+        "chaine": "Tenmalexis",
+        "date": "2026-12-09",
+        "minute": "00:30",
+        "quoi": "équipe",
+        "lien": "https://www.youtube.com/watch?v=oLNzZSGqbwA&t=30s"
+      },
+      {
+        "video_id": "oLNzZSGqbwA",
+        "chaine": "Tenmalexis",
+        "date": "2026-12-09",
+        "minute": "04:31",
+        "quoi": "nombre de cadeaux",
+        "lien": "https://www.youtube.com/watch?v=oLNzZSGqbwA&t=271s"
+      },
+      {
+        "video_id": "oLNzZSGqbwA",
+        "chaine": "Tenmalexis",
+        "date": "2026-12-09",
+        "minute": "08:11",
+        "quoi": "prix du cadeau",
+        "lien": "https://www.youtube.com/watch?v=oLNzZSGqbwA&t=491s"
+      },
+      {
+        "video_id": "gmH5KeFXikk",
+        "chaine": "Tenmalexis",
+        "date": "2026-12-20",
+        "minute": "01:17",
+        "quoi": "fin des clés gratuites",
+        "lien": "https://www.youtube.com/watch?v=gmH5KeFXikk&t=77s"
+      },
+      {
+        "video_id": "gmH5KeFXikk",
+        "chaine": "Tenmalexis",
+        "date": "2026-12-20",
+        "minute": "01:45",
+        "quoi": "prix des clés",
+        "lien": "https://www.youtube.com/watch?v=gmH5KeFXikk&t=105s"
+      },
+      {
+        "video_id": "gmH5KeFXikk",
+        "chaine": "Tenmalexis",
+        "date": "2026-12-20",
+        "minute": "03:38",
+        "quoi": "vente des parchemins",
+        "lien": "https://www.youtube.com/watch?v=gmH5KeFXikk&t=218s"
+      }
+    ]
+  },
+  {
+    "rang": 8,
+    "nom": "Acheter des runes par 10 et les revendre par 100",
+    "gain_annonce": "non dit",
+    "temps_necessaire": "non dit",
+    "mise_de_depart": "non dit (il utilise les kamas qui lui restent)",
+    "conditions": "Comparer les prix par quantité à l’HDV. Aucun métier",
+    "mesure_ou_affirme": "affirmé",
+    "explication_preuve": "Technique citée comme une habitude, sans chiffre isolé",
+    "risque_limite": "non dit pour les runes ; la taxe de mise en vente existe",
+    "compatible_sans_metier": "oui",
+    "compatible_iop_eniripsa": "oui (aucun combat)",
+    "passages": [
+      {
+        "video_id": "g9CaZlsCcu8",
+        "chaine": "Usey",
+        "date": "2026-12-17",
+        "minute": "02:15",
+        "quoi": "explication",
+        "lien": "https://www.youtube.com/watch?v=g9CaZlsCcu8&t=135s"
+      }
+    ]
+  },
+  {
+    "rang": 9,
+    "nom": "Quêtes répétables et succès de Noël (et autres quêtes répétables)",
+    "gain_annonce": "50 000 à 70 000 kamas par personnage pour l’étoile des donjons ; 36 000 kamas pour un succès perfetard ; 88 000 kamas par personnage pour le succès du cadeau écarlate. Autres quêtes répétables : non dit",
+    "temps_necessaire": "chaque jour (certaines par semaine) ; durée non dite",
+    "mise_de_depart": "un emballage à acheter pour le cadeau écarlate ; prix non dit",
+    "conditions": "Un ou plusieurs personnages. Autres zones citées : Astrub, Amakna, Bonta, Sufokia, île de Wabbit, montagne des Koalaks, base abyssale de Sufokia, Frigost (en kamas de glace)",
+    "mesure_ou_affirme": "affirmé",
+    "explication_preuve": "Montants lus ou annoncés, sans compte avant/après. Le calcul « 22 000 fois 50 » donnant 88 000 n’est pas clair dans la transcription",
+    "risque_limite": "L’île de Noël ferme le 5 janvier",
+    "compatible_sans_metier": "oui",
+    "compatible_iop_eniripsa": "oui probable (pas de classe exigée) ; non testé dans la vidéo",
+    "passages": [
+      {
+        "video_id": "gmH5KeFXikk",
+        "chaine": "Tenmalexis",
+        "date": "2026-12-20",
+        "minute": "00:25",
+        "quoi": "quêtes de Noël",
+        "lien": "https://www.youtube.com/watch?v=gmH5KeFXikk&t=25s"
+      },
+      {
+        "video_id": "gmH5KeFXikk",
+        "chaine": "Tenmalexis",
+        "date": "2026-12-20",
+        "minute": "00:51",
+        "quoi": "gain et autres quêtes",
+        "lien": "https://www.youtube.com/watch?v=gmH5KeFXikk&t=51s"
+      },
+      {
+        "video_id": "gmH5KeFXikk",
+        "chaine": "Tenmalexis",
+        "date": "2026-12-20",
+        "minute": "04:05",
+        "quoi": "succès",
+        "lien": "https://www.youtube.com/watch?v=gmH5KeFXikk&t=245s"
+      }
+    ]
+  },
+  {
+    "rang": 10,
+    "nom": "Recyclage de ressources en pépites",
+    "gain_annonce": "non dit ; repère donné : pépite à 120 kamas sur Elmina, à obtenir à 96 kamas au plus pour 20 % de marge",
+    "temps_necessaire": "vérification des prix chaque jour ; durée non dite",
+    "mise_de_depart": "non dit",
+    "conditions": "Recyclage directement dans l’inventaire depuis la 3.8, avec un bonus de plus de 30 %. Tenir un tableau des objets rentables. Exemple : encres à acheter moins de 1500 kamas. Consommables d’énergie aussi cités",
+    "mesure_ou_affirme": "affirmé",
+    "explication_preuve": "Il montre l’outil, et ses exemples ne sont pas rentables au moment de la vidéo (« presque rentable »)",
+    "risque_limite": "Tout dépend du prix de la pépite et du prix d’achat",
+    "compatible_sans_metier": "oui",
+    "compatible_iop_eniripsa": "oui (aucun combat)",
+    "passages": [
+      {
+        "video_id": "gmH5KeFXikk",
+        "chaine": "Tenmalexis",
+        "date": "2026-12-20",
+        "minute": "04:31",
+        "quoi": "nouveau recyclage",
+        "lien": "https://www.youtube.com/watch?v=gmH5KeFXikk&t=271s"
+      },
+      {
+        "video_id": "gmH5KeFXikk",
+        "chaine": "Tenmalexis",
+        "date": "2026-12-20",
+        "minute": "05:22",
+        "quoi": "calcul du prix",
+        "lien": "https://www.youtube.com/watch?v=gmH5KeFXikk&t=322s"
+      },
+      {
+        "video_id": "uqZF0_nK1xA",
+        "chaine": "Tenmalexis",
+        "date": "2026-12-27",
+        "minute": "00:53",
+        "quoi": "consommables d’énergie",
+        "lien": "https://www.youtube.com/watch?v=uqZF0_nK1xA&t=53s"
+      },
+      {
+        "video_id": "uqZF0_nK1xA",
+        "chaine": "Tenmalexis",
+        "date": "2026-12-27",
+        "minute": "08:27",
+        "quoi": "même idée le 21 janvier",
+        "lien": "https://www.youtube.com/watch?v=uqZF0_nK1xA&t=507s"
+      }
+    ]
+  },
+  {
+    "rang": 11,
+    "nom": "Almanax : stocker avant, revendre le jour du bonus, acheter aux vendeurs pressés",
+    "gain_annonce": "non dit ; « des millions de kamas » sans détail",
+    "temps_necessaire": "suivi du calendrier ; durée non dite",
+    "mise_de_depart": "non dit (kamas bloqués en stock)",
+    "conditions": "Dates citées : 2 janvier (paysans, 15 % d’économie), 9 janvier (qualité de Bonta), 12 janvier (argent +125 %), 18 janvier (poissons +100 %), 21 janvier (alchimistes, 25 % de second objet), 23 janvier (sculptomages, 15 % de chance de ne pas consommer de rune), 27 janvier (paysans, 25 %), 6 février (forgerons, 15 %), 1er mars (bijoutiers, 15 %). La revente se fait sans métier ; profiter du bonus lui-même demande le métier",
+    "mesure_ou_affirme": "affirmé",
+    "explication_preuve": "Conseils de méthode, aucune vente montrée",
+    "risque_limite": "Arriver trop tard ; prix qui bougent dans le mauvais sens",
+    "compatible_sans_metier": "oui",
+    "compatible_iop_eniripsa": "oui (aucun combat)",
+    "passages": [
+      {
+        "video_id": "gmH5KeFXikk",
+        "chaine": "Tenmalexis",
+        "date": "2026-12-20",
+        "minute": "13:03",
+        "quoi": "principe",
+        "lien": "https://www.youtube.com/watch?v=gmH5KeFXikk&t=783s"
+      },
+      {
+        "video_id": "gmH5KeFXikk",
+        "chaine": "Tenmalexis",
+        "date": "2026-12-20",
+        "minute": "13:55",
+        "quoi": "acheter aux pressés, 6 février",
+        "lien": "https://www.youtube.com/watch?v=gmH5KeFXikk&t=835s"
+      },
+      {
+        "video_id": "gmH5KeFXikk",
+        "chaine": "Tenmalexis",
+        "date": "2026-12-20",
+        "minute": "14:23",
+        "quoi": "1er mars et runes",
+        "lien": "https://www.youtube.com/watch?v=gmH5KeFXikk&t=863s"
+      },
+      {
+        "video_id": "uqZF0_nK1xA",
+        "chaine": "Tenmalexis",
+        "date": "2026-12-27",
+        "minute": "00:00",
+        "quoi": "2 janvier",
+        "lien": "https://www.youtube.com/watch?v=uqZF0_nK1xA&t=0s"
+      },
+      {
+        "video_id": "uqZF0_nK1xA",
+        "chaine": "Tenmalexis",
+        "date": "2026-12-27",
+        "minute": "04:28",
+        "quoi": "9 janvier",
+        "lien": "https://www.youtube.com/watch?v=uqZF0_nK1xA&t=268s"
+      },
+      {
+        "video_id": "uqZF0_nK1xA",
+        "chaine": "Tenmalexis",
+        "date": "2026-12-27",
+        "minute": "05:20",
+        "quoi": "12 janvier",
+        "lien": "https://www.youtube.com/watch?v=uqZF0_nK1xA&t=320s"
+      },
+      {
+        "video_id": "uqZF0_nK1xA",
+        "chaine": "Tenmalexis",
+        "date": "2026-12-27",
+        "minute": "07:34",
+        "quoi": "18 janvier",
+        "lien": "https://www.youtube.com/watch?v=uqZF0_nK1xA&t=454s"
+      },
+      {
+        "video_id": "uqZF0_nK1xA",
+        "chaine": "Tenmalexis",
+        "date": "2026-12-27",
+        "minute": "08:54",
+        "quoi": "23 janvier",
+        "lien": "https://www.youtube.com/watch?v=uqZF0_nK1xA&t=534s"
+      }
+    ]
+  },
+  {
+    "rang": 12,
+    "nom": "Remparts du château, du Harbourg et de la tour de la clepsydre : cartes et ressources",
+    "gain_annonce": "non dit ; « ça se vend très très bien »",
+    "temps_necessaire": "non dit",
+    "mise_de_depart": "non dit",
+    "conditions": "Le 13 janvier, bonus des challenges +150 % dans ces zones (pas dans les donjons). Objets cités : psychopompe, culbuto. Métier de chasseur conseillé en plus, pour récupérer la viande",
+    "mesure_ou_affirme": "affirmé",
+    "explication_preuve": "Tenmalexis montre des objets déjà vendus, sans donner les prix. HUZ cite aussi les cartes culbuto dans cette zone et des cartes « vol de l’or » dans la zone « marto-gel » (nom incertain)",
+    "risque_limite": "L’almanax n’augmente pas le taux d’obtention des fragments de carte",
+    "compatible_sans_metier": "oui",
+    "compatible_iop_eniripsa": "?",
+    "passages": [
+      {
+        "video_id": "uqZF0_nK1xA",
+        "chaine": "Tenmalexis",
+        "date": "2026-12-27",
+        "minute": "05:47",
+        "quoi": "13 janvier",
+        "lien": "https://www.youtube.com/watch?v=uqZF0_nK1xA&t=347s"
+      },
+      {
+        "video_id": "uqZF0_nK1xA",
+        "chaine": "Tenmalexis",
+        "date": "2026-12-27",
+        "minute": "06:13",
+        "quoi": "cartes et ventes",
+        "lien": "https://www.youtube.com/watch?v=uqZF0_nK1xA&t=373s"
+      },
+      {
+        "video_id": "Aucu9vNtKD8",
+        "chaine": "HUZ REPLAY",
+        "date": "2026-12-27",
+        "minute": "12:47",
+        "quoi": "cartes",
+        "lien": "https://www.youtube.com/watch?v=Aucu9vNtKD8&t=767s"
+      }
+    ]
+  },
+  {
+    "rang": 13,
+    "nom": "Farm de Crocusco (bandeaux)",
+    "gain_annonce": "bandeaux à 23 000 kamas pièce ; total non dit, « pas hyper rentable »",
+    "temps_necessaire": "non dit",
+    "mise_de_depart": "non dit",
+    "conditions": "Montré avec la même équipe de huit personnages",
+    "mesure_ou_affirme": "affirmé",
+    "explication_preuve": "Prix dit, aucun total compté",
+    "risque_limite": "Zone pénible : les survivants gagnent des résistances. Ressources sans doute déjà trop vendues",
+    "compatible_sans_metier": "oui",
+    "compatible_iop_eniripsa": "?",
+    "passages": [
+      {
+        "video_id": "Aucu9vNtKD8",
+        "chaine": "HUZ REPLAY",
+        "date": "2026-12-27",
+        "minute": "05:55",
+        "quoi": "la zone",
+        "lien": "https://www.youtube.com/watch?v=Aucu9vNtKD8&t=355s"
+      },
+      {
+        "video_id": "Aucu9vNtKD8",
+        "chaine": "HUZ REPLAY",
+        "date": "2026-12-27",
+        "minute": "08:01",
+        "quoi": "prix des bandeaux",
+        "lien": "https://www.youtube.com/watch?v=Aucu9vNtKD8&t=481s"
+      },
+      {
+        "video_id": "Aucu9vNtKD8",
+        "chaine": "HUZ REPLAY",
+        "date": "2026-12-27",
+        "minute": "09:19",
+        "quoi": "conclusion",
+        "lien": "https://www.youtube.com/watch?v=Aucu9vNtKD8&t=559s"
+      }
+    ]
+  },
+  {
+    "rang": 14,
+    "nom": "La source (3.8) : vendre ressources et Dracorunes",
+    "gain_annonce": "non dit par heure ; prix cités : Dracorune ivoire 16 millions (40 le week-end précédent), turquoise moins de 9 millions",
+    "temps_necessaire": "non dit",
+    "mise_de_depart": "non dit",
+    "conditions": "Farmer les zones et donjons de l’extension, plus tard le titan. Vente directe possible sans métier ; fabriquer les équipements en demande",
+    "mesure_ou_affirme": "affirmé",
+    "explication_preuve": "Prix lus à l’HDV, aucune session de farm montrée",
+    "risque_limite": "Il annonce lui-même une forte baisse : trop de vendeurs",
+    "compatible_sans_metier": "oui",
+    "compatible_iop_eniripsa": "?",
+    "passages": [
+      {
+        "video_id": "gmH5KeFXikk",
+        "chaine": "Tenmalexis",
+        "date": "2026-12-20",
+        "minute": "05:50",
+        "quoi": "principe",
+        "lien": "https://www.youtube.com/watch?v=gmH5KeFXikk&t=350s"
+      },
+      {
+        "video_id": "gmH5KeFXikk",
+        "chaine": "Tenmalexis",
+        "date": "2026-12-20",
+        "minute": "06:44",
+        "quoi": "prix et baisse",
+        "lien": "https://www.youtube.com/watch?v=gmH5KeFXikk&t=404s"
+      }
+    ]
+  },
+  {
+    "rang": 15,
+    "nom": "PL Nidas : faire monter d’autres joueurs contre des kamas",
+    "gain_annonce": "non dit (« théoriquement ça peut rapporter beaucoup à l’heure »)",
+    "temps_necessaire": "non dit",
+    "mise_de_depart": "non dit (« pas un énorme investissement, enfin quand même »)",
+    "conditions": "Équipe capable de tenir le donjon ; un second compte conseillé pour compléter. Stratégie renvoyée à une autre vidéo",
+    "mesure_ou_affirme": "affirmé",
+    "explication_preuve": "Aucun compte montré",
+    "risque_limite": "Il faut trouver des clients sans arrêt ; carte pleine sur Elmina ; il dit que beaucoup de joueurs sont contre",
+    "compatible_sans_metier": "oui",
+    "compatible_iop_eniripsa": "?",
+    "passages": [
+      {
+        "video_id": "gmH5KeFXikk",
+        "chaine": "Tenmalexis",
+        "date": "2026-12-20",
+        "minute": "09:08",
+        "quoi": "présentation",
+        "lien": "https://www.youtube.com/watch?v=gmH5KeFXikk&t=548s"
+      },
+      {
+        "video_id": "gmH5KeFXikk",
+        "chaine": "Tenmalexis",
+        "date": "2026-12-20",
+        "minute": "09:33",
+        "quoi": "contraintes",
+        "lien": "https://www.youtube.com/watch?v=gmH5KeFXikk&t=573s"
+      }
+    ]
+  },
+  {
+    "rang": 16,
+    "nom": "Acheter à l’HDV des objets niveau 200 déjà exo 1 % dommages aux sorts, puis les briser",
+    "gain_annonce": "non dit",
+    "temps_necessaire": "non dit",
+    "mise_de_depart": "non dit (viser moins cher que le prix de fabrication)",
+    "conditions": "Trouver l’objet à bon prix et un bon coefficient de brisage. Rune « do perso » à environ 57 000 kamas sur Elmina",
+    "mesure_ou_affirme": "affirmé",
+    "explication_preuve": "Conseil donné en passant, non testé dans la vidéo",
+    "risque_limite": "Coefficient inconnu avant de briser et souvent bas au niveau 200 ; il déconseille le brisage aux petits budgets",
+    "compatible_sans_metier": "oui",
+    "compatible_iop_eniripsa": "oui (aucun combat)",
+    "passages": [
+      {
+        "video_id": "aLHbO1Mg6bQ",
+        "chaine": "Akaheif",
+        "date": "2026-12-22",
+        "minute": "00:00",
+        "quoi": "prix de la rune",
+        "lien": "https://www.youtube.com/watch?v=aLHbO1Mg6bQ&t=0s"
+      },
+      {
+        "video_id": "aLHbO1Mg6bQ",
+        "chaine": "Akaheif",
+        "date": "2026-12-22",
+        "minute": "02:57",
+        "quoi": "le conseil",
+        "lien": "https://www.youtube.com/watch?v=aLHbO1Mg6bQ&t=177s"
+      },
+      {
+        "video_id": "aLHbO1Mg6bQ",
+        "chaine": "Akaheif",
+        "date": "2026-12-22",
+        "minute": "08:32",
+        "quoi": "mise en garde",
+        "lien": "https://www.youtube.com/watch?v=aLHbO1Mg6bQ&t=512s"
+      }
+    ]
+  },
+  {
+    "rang": 17,
+    "nom": "Choisir une classe de farm de zone",
+    "gain_annonce": "non dit (aucun kamas chiffré)",
+    "temps_necessaire": "combats de démonstration : cinq tours au Sadida ; trois tours et un peu plus d’une minute au Sacrieur",
+    "mise_de_depart": "non dit",
+    "conditions": "Classement de Tenmalexis : Forgelance terre/feu, puis Sadida, puis Cra et Sacrieur. Ce n’est pas une méthode de kamas à elle seule",
+    "mesure_ou_affirme": "affirmé",
+    "explication_preuve": "Combats montrés, mais aucun butin compté",
+    "risque_limite": "Dépend des zones ; duo de Sadidas affaibli en 3.8",
+    "compatible_sans_metier": "oui",
+    "compatible_iop_eniripsa": "non (ni Iop ni Éniripsa dans la comparaison)",
+    "passages": [
+      {
+        "video_id": "G54-XkIPM9g",
+        "chaine": "Tenmalexis",
+        "date": "2026-12-25",
+        "minute": "00:00",
+        "quoi": "classes et affaiblissement",
+        "lien": "https://www.youtube.com/watch?v=G54-XkIPM9g&t=0s"
+      },
+      {
+        "video_id": "G54-XkIPM9g",
+        "chaine": "Tenmalexis",
+        "date": "2026-12-25",
+        "minute": "10:30",
+        "quoi": "classement",
+        "lien": "https://www.youtube.com/watch?v=G54-XkIPM9g&t=630s"
+      }
+    ]
+  },
+  {
+    "rang": 18,
+    "nom": "Faire fabriquer des équipements à la mode et les revendre sans forgemagie",
+    "gain_annonce": "500 000 kamas espérés par Geta pas de greffe (coût 1,7M, vente 2,2M)",
+    "temps_necessaire": "vente en quelques jours ; fabrication non dite",
+    "mise_de_depart": "1,7 million par objet",
+    "conditions": "Il dit n’avoir aucun métier sur ce personnage ; comment la fabrication se fait sans métier n’est pas expliqué (il parle d’« artisan » pour les potions)",
+    "mesure_ou_affirme": "mesuré",
+    "explication_preuve": "Un anneau pas de greffe et un anneau colossal sont vendus à l’écran ; la Geta de l’exemple n’était pas vendue et son prix a chuté",
+    "risque_limite": "Prix effondrés en quelques jours, peut-être à cause de sa propre vidéo",
+    "compatible_sans_metier": "partiel",
+    "compatible_iop_eniripsa": "oui (aucun combat)",
+    "passages": [
+      {
+        "video_id": "g9CaZlsCcu8",
+        "chaine": "Usey",
+        "date": "2026-12-17",
+        "minute": "01:48",
+        "quoi": "l’idée",
+        "lien": "https://www.youtube.com/watch?v=g9CaZlsCcu8&t=108s"
+      },
+      {
+        "video_id": "g9CaZlsCcu8",
+        "chaine": "Usey",
+        "date": "2026-12-17",
+        "minute": "02:15",
+        "quoi": "coût et prix",
+        "lien": "https://www.youtube.com/watch?v=g9CaZlsCcu8&t=135s"
+      },
+      {
+        "video_id": "g9CaZlsCcu8",
+        "chaine": "Usey",
+        "date": "2026-12-17",
+        "minute": "03:06",
+        "quoi": "ventes",
+        "lien": "https://www.youtube.com/watch?v=g9CaZlsCcu8&t=186s"
+      },
+      {
+        "video_id": "g9CaZlsCcu8",
+        "chaine": "Usey",
+        "date": "2026-12-17",
+        "minute": "03:32",
+        "quoi": "baisse des prix",
+        "lien": "https://www.youtube.com/watch?v=g9CaZlsCcu8&t=212s"
+      }
+    ]
+  },
+  {
+    "rang": 19,
+    "nom": "Fabriquer des potions/essences d’artisanat et les revendre à l’unité (échec)",
+    "gain_annonce": "environ 600 000 kamas espérés pour 10 potions ; résultat réel : aucune vendue le lendemain, « pas rentable du tout »",
+    "temps_necessaire": "lendemain",
+    "mise_de_depart": "coût moyen 144 000 kamas par potion, 20 fabriquées",
+    "conditions": "Fabrication « à l’artisan ». Prix affiché 211 000 à l’unité. Nom exact de la potion : ?",
+    "mesure_ou_affirme": "mesuré",
+    "explication_preuve": "L’échec est montré et il déconseille lui-même de le refaire",
+    "risque_limite": "Invendus, guerre des prix",
+    "compatible_sans_metier": "partiel",
+    "compatible_iop_eniripsa": "oui (aucun combat)",
+    "passages": [
+      {
+        "video_id": "g9CaZlsCcu8",
+        "chaine": "Usey",
+        "date": "2026-12-17",
+        "minute": "06:55",
+        "quoi": "l’idée",
+        "lien": "https://www.youtube.com/watch?v=g9CaZlsCcu8&t=415s"
+      },
+      {
+        "video_id": "g9CaZlsCcu8",
+        "chaine": "Usey",
+        "date": "2026-12-17",
+        "minute": "08:14",
+        "quoi": "bénéfice espéré",
+        "lien": "https://www.youtube.com/watch?v=g9CaZlsCcu8&t=494s"
+      },
+      {
+        "video_id": "g9CaZlsCcu8",
+        "chaine": "Usey",
+        "date": "2026-12-17",
+        "minute": "10:22",
+        "quoi": "aucune vente",
+        "lien": "https://www.youtube.com/watch?v=g9CaZlsCcu8&t=622s"
+      },
+      {
+        "video_id": "g9CaZlsCcu8",
+        "chaine": "Usey",
+        "date": "2026-12-17",
+        "minute": "12:04",
+        "quoi": "conclusion",
+        "lien": "https://www.youtube.com/watch?v=g9CaZlsCcu8&t=724s"
+      }
+    ]
+  },
+  {
+    "rang": 20,
+    "nom": "Packs métiers et vente de matières premières (paysan, mineur, alchimiste)",
+    "gain_annonce": "pack paysan : 15 à 16 millions sur Elmina (prix de vente au tarif HDV, pas le bénéfice)",
+    "temps_necessaire": "non dit",
+    "mise_de_depart": "non dit ; un pack mineur demande 6380 argent, soit presque 10 millions de kamas",
+    "conditions": "Le métier au niveau 200 sert à garder les produits et l’économie d’ingrédients. Sans métier, on peut seulement réunir et revendre les ressources",
+    "mesure_ou_affirme": "affirmé",
+    "explication_preuve": "Il montre son outil de calcul, pas une vente",
+    "risque_limite": "Peu de packs vendus par jour ; concurrence sur la récolte",
+    "compatible_sans_metier": "partiel",
+    "compatible_iop_eniripsa": "oui (aucun combat)",
+    "passages": [
+      {
+        "video_id": "uqZF0_nK1xA",
+        "chaine": "Tenmalexis",
+        "date": "2026-12-27",
+        "minute": "00:28",
+        "quoi": "principe",
+        "lien": "https://www.youtube.com/watch?v=uqZF0_nK1xA&t=28s"
+      },
+      {
+        "video_id": "uqZF0_nK1xA",
+        "chaine": "Tenmalexis",
+        "date": "2026-12-27",
+        "minute": "01:18",
+        "quoi": "prix du pack",
+        "lien": "https://www.youtube.com/watch?v=uqZF0_nK1xA&t=78s"
+      },
+      {
+        "video_id": "uqZF0_nK1xA",
+        "chaine": "Tenmalexis",
+        "date": "2026-12-27",
+        "minute": "05:47",
+        "quoi": "pack mineur",
+        "lien": "https://www.youtube.com/watch?v=uqZF0_nK1xA&t=347s"
+      },
+      {
+        "video_id": "gmH5KeFXikk",
+        "chaine": "Tenmalexis",
+        "date": "2026-12-20",
+        "minute": "13:28",
+        "quoi": "packs mineurs",
+        "lien": "https://www.youtube.com/watch?v=gmH5KeFXikk&t=808s"
+      }
+    ]
+  },
+  {
+    "rang": 21,
+    "nom": "Fabriquer, forgemager et revendre des équipements à la mode",
+    "gain_annonce": "7 millions de bénéfice estimé sur une session (deux boucliers du cycloïde, une amulette songe, cinq ceintures du strigide). Ventes passées montrées : 44 millions en 4 jours (chiffre d’affaires). Autre vidéo : hache de guerre presque 30 % de marge, Jugement de Tanatena 1,7 %",
+    "temps_necessaire": "« même pas 30 minutes de jeu »",
+    "mise_de_depart": "environ 32 millions dépensés sur 60 pour la session",
+    "conditions": "Fabrication et forgemagie faites par lui-même ; niveaux de métier non dits. Refaire tous les prix à l’HDV, car le prix moyen affiché est souvent faux",
+    "mesure_ou_affirme": "mesuré",
+    "explication_preuve": "Les ventes passées sont montrées. Les 7 millions sont calculés au prix AFFICHÉ, avant la vente ; il pense vendre en 24 h",
+    "risque_limite": "Prix qui baissent, objets lents à partir (amulettes, strigide), runes perdues. Tenmalexis : au bout de 5 jours de mode, c’est trop tard",
+    "compatible_sans_metier": "non",
+    "compatible_iop_eniripsa": "oui (aucun combat)",
+    "passages": [
+      {
+        "video_id": "uTO58KRExBE",
+        "chaine": "Kamas pour les noob",
+        "date": "2026-12-24",
+        "minute": "00:25",
+        "quoi": "ventes passées",
+        "lien": "https://www.youtube.com/watch?v=uTO58KRExBE&t=25s"
+      },
+      {
+        "video_id": "uTO58KRExBE",
+        "chaine": "Kamas pour les noob",
+        "date": "2026-12-24",
+        "minute": "05:08",
+        "quoi": "calcul de coût",
+        "lien": "https://www.youtube.com/watch?v=uTO58KRExBE&t=308s"
+      },
+      {
+        "video_id": "uTO58KRExBE",
+        "chaine": "Kamas pour les noob",
+        "date": "2026-12-24",
+        "minute": "15:27",
+        "quoi": "objets fabriqués",
+        "lien": "https://www.youtube.com/watch?v=uTO58KRExBE&t=927s"
+      },
+      {
+        "video_id": "uTO58KRExBE",
+        "chaine": "Kamas pour les noob",
+        "date": "2026-12-24",
+        "minute": "27:57",
+        "quoi": "total",
+        "lien": "https://www.youtube.com/watch?v=uTO58KRExBE&t=1677s"
+      },
+      {
+        "video_id": "gmH5KeFXikk",
+        "chaine": "Tenmalexis",
+        "date": "2026-12-20",
+        "minute": "07:14",
+        "quoi": "même méthode, historique",
+        "lien": "https://www.youtube.com/watch?v=gmH5KeFXikk&t=434s"
+      },
+      {
+        "video_id": "gmH5KeFXikk",
+        "chaine": "Tenmalexis",
+        "date": "2026-12-20",
+        "minute": "08:39",
+        "quoi": "marges",
+        "lien": "https://www.youtube.com/watch?v=gmH5KeFXikk&t=519s"
+      }
+    ]
+  },
+  {
+    "rang": 22,
+    "nom": "Brisage d’objets avec 1 % dommages aux sorts (runes « do perso »)",
+    "gain_annonce": "7 millions dépensés pour 14 millions de runes en valeur estimée, soit environ 7 millions de gain avec le marteau qui pique (niveau 104)",
+    "temps_necessaire": "« seulement 2 minutes » pour les trois premiers brisages ; total non dit",
+    "mise_de_depart": "7 millions au total ; environ 850 000 kamas par marteau au départ",
+    "conditions": "Fabrication et forgemagie faites par lui-même ; niveaux de métier non dits. Objet au-dessus du niveau 100 avec gros coefficient (1314 % ici). Tester le coefficient AVANT de mettre la rune. Serveur Elmina",
+    "mesure_ou_affirme": "mesuré",
+    "explication_preuve": "Brisages montrés, mais valeur estimée des runes, pas vente réalisée",
+    "risque_limite": "Le gain baisse à force de briser le même objet (presque à l’équilibre à la fin). Pertes sur d’autres objets. Déconseillé avec peu de kamas",
+    "compatible_sans_metier": "non",
+    "compatible_iop_eniripsa": "oui (aucun combat)",
+    "passages": [
+      {
+        "video_id": "aLHbO1Mg6bQ",
+        "chaine": "Akaheif",
+        "date": "2026-12-22",
+        "minute": "03:48",
+        "quoi": "premier test",
+        "lien": "https://www.youtube.com/watch?v=aLHbO1Mg6bQ&t=228s"
+      },
+      {
+        "video_id": "aLHbO1Mg6bQ",
+        "chaine": "Akaheif",
+        "date": "2026-12-22",
+        "minute": "05:31",
+        "quoi": "marteau qui pique",
+        "lien": "https://www.youtube.com/watch?v=aLHbO1Mg6bQ&t=331s"
+      },
+      {
+        "video_id": "aLHbO1Mg6bQ",
+        "chaine": "Akaheif",
+        "date": "2026-12-22",
+        "minute": "06:23",
+        "quoi": "total",
+        "lien": "https://www.youtube.com/watch?v=aLHbO1Mg6bQ&t=383s"
+      },
+      {
+        "video_id": "aLHbO1Mg6bQ",
+        "chaine": "Akaheif",
+        "date": "2026-12-22",
+        "minute": "08:32",
+        "quoi": "mise en garde",
+        "lien": "https://www.youtube.com/watch?v=aLHbO1Mg6bQ&t=512s"
+      }
+    ]
+  },
+  {
+    "rang": 23,
+    "nom": "Récolte de ressources rares (frostiz soufflé, poisskaille givré, étoile des neiges, sève de tremble)",
+    "gain_annonce": "frostiz soufflé : 8 500 000 kamas pièce ; sève de tremble : plus chère, prix non dit",
+    "temps_necessaire": "non dit ; chance de base 1 %",
+    "mise_de_depart": "non dit",
+    "conditions": "Métier de récolte (paysan, pêcheur, alchimiste, bûcheron), prospection au maximum. Jours conseillés : 5 janvier (frostiz +200 %), 14 janvier (bois de tremble +125 %). Sans métier : seulement acheter bas (vers 7 millions) pour un familier légendaire",
+    "mesure_ou_affirme": "affirmé",
+    "explication_preuve": "Prix HDV montré, aucune récolte comptée",
+    "risque_limite": "Très aléatoire ; prix en baisse probable le jour du bonus ; concurrence",
+    "compatible_sans_metier": "non",
+    "compatible_iop_eniripsa": "oui (toutes classes), métier à monter",
+    "passages": [
+      {
+        "video_id": "gmH5KeFXikk",
+        "chaine": "Tenmalexis",
+        "date": "2026-12-20",
+        "minute": "12:09",
+        "quoi": "principe",
+        "lien": "https://www.youtube.com/watch?v=gmH5KeFXikk&t=729s"
+      },
+      {
+        "video_id": "gmH5KeFXikk",
+        "chaine": "Tenmalexis",
+        "date": "2026-12-20",
+        "minute": "12:35",
+        "quoi": "prix et chance",
+        "lien": "https://www.youtube.com/watch?v=gmH5KeFXikk&t=755s"
+      },
+      {
+        "video_id": "uqZF0_nK1xA",
+        "chaine": "Tenmalexis",
+        "date": "2026-12-27",
+        "minute": "03:05",
+        "quoi": "5 janvier",
+        "lien": "https://www.youtube.com/watch?v=uqZF0_nK1xA&t=185s"
+      },
+      {
+        "video_id": "uqZF0_nK1xA",
+        "chaine": "Tenmalexis",
+        "date": "2026-12-27",
+        "minute": "07:07",
+        "quoi": "14 janvier",
+        "lien": "https://www.youtube.com/watch?v=uqZF0_nK1xA&t=427s"
+      }
+    ]
+  },
+  {
+    "rang": 24,
+    "nom": "Louer un pack sculptomage et forgemager le 23 janvier",
+    "gain_annonce": "non dit",
+    "temps_necessaire": "non dit",
+    "mise_de_depart": "environ 3 millions de location, plus une caution de plusieurs millions",
+    "conditions": "Le métier de sculptomage est à monter : le pack loué sert à cela. Stock de runes préparé avant",
+    "mesure_ou_affirme": "affirmé",
+    "explication_preuve": "Conseil seulement",
+    "risque_limite": "Le prix des runes monte ce jour-là ; caution à avancer",
+    "compatible_sans_metier": "non",
+    "compatible_iop_eniripsa": "oui (aucun combat)",
+    "passages": [
+      {
+        "video_id": "uqZF0_nK1xA",
+        "chaine": "Tenmalexis",
+        "date": "2026-12-27",
+        "minute": "08:54",
+        "quoi": "bonus du 23 janvier",
+        "lien": "https://www.youtube.com/watch?v=uqZF0_nK1xA&t=534s"
+      },
+      {
+        "video_id": "uqZF0_nK1xA",
+        "chaine": "Tenmalexis",
+        "date": "2026-12-27",
+        "minute": "09:22",
+        "quoi": "prix de location",
+        "lien": "https://www.youtube.com/watch?v=uqZF0_nK1xA&t=562s"
+      }
+    ]
+  }
+]
