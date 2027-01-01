@@ -70,8 +70,8 @@ describe("Builds seen in videos", () => {
 
   it("gives a random opponent a gear seen in a video when its class has one", () => {
     expect(randomFoe(GIVEN, ["iop"], 200, "", () => 0.99).buildId).toMatch(/^v-iop/);
-    for (const c of CATALOG.classes) expect(videoGears(c.s).length, c.s).toBeGreaterThan(0);
-    // No video at level 100: ours.
+    // No video for the Cra, nor at level 100: ours.
+    expect(randomFoe(GIVEN, ["cra"], 200, "", () => 0).buildId).toMatch(/^o-/);
     expect(randomFoe(GIVEN, ["iop"], 100, "", () => 0).buildId).not.toMatch(/^v-/);
   });
 });

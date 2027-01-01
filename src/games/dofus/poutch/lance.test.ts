@@ -6,9 +6,6 @@ import { gripIn, lanceIn } from "./duel-lance";
 import { at, dist, key, type Cell } from "./grid";
 import { NO_AID, type Sheet } from "./sheet";
 import { partly, spellsOf } from "./spells";
-import { steadyClock } from "./steady-clock";
-
-steadyClock();
 
 const five = (n: number) => ({ neutral: n, earth: n, fire: n, water: n, air: n });
 const atk = (p: Partial<Attacker> = {}): Attacker => ({ chars: five(0), power: 0, damage: 0, elementDamage: five(0), critDamage: 0, spellPct: 0, weaponPct: 0, meleePct: 0, rangedPct: 0, pushDamage: 0, level: 200, ...p });

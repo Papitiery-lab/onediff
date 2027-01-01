@@ -7,9 +7,6 @@ import { NO_AID, type Sheet } from "./sheet";
 import { spellsOf } from "./spells";
 import { creatureOf } from "./summons";
 import { castOn, roundOn, type Training } from "./training";
-import { steadyClock } from "./steady-clock";
-
-steadyClock();
 
 const five = (n: number) => ({ neutral: n, earth: n, fire: n, water: n, air: n });
 const sheet: Sheet = { ap: 20, mp: 5, range: 2, crit: 0, summons: 6, life: 3000, init: 100, atk: { chars: five(300), power: 100, damage: 0, elementDamage: five(0), critDamage: 0, spellPct: 0, weaponPct: 0, meleePct: 0, rangedPct: 0, pushDamage: 0, level: 200 }, res: { pct: five(0), flat: five(0), push: 0, crit: 0, melee: 0, ranged: 0 }, aid: NO_AID };

@@ -7,9 +7,6 @@ import type { Item } from "../model";
 import { NO_AID, type Sheet } from "./sheet";
 import { spellsOf, weaponOf } from "./spells";
 import { takenBy } from "./variants";
-import { steadyClock } from "./steady-clock";
-
-steadyClock();
 
 const five = (n: number) => ({ neutral: n, earth: n, fire: n, water: n, air: n });
 const sheet = (p: Partial<Sheet> = {}): Sheet => ({

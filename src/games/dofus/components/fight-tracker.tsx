@@ -196,7 +196,7 @@ export function FightTracker({ classes }: { classes: ClassOption[] }) {
             <section className="flex items-center gap-1" aria-label={t("form")}>
               <span className="mr-2 text-xs text-muted-foreground">{t("form")}</span>
               {s.form.map((w, i) => (
-                <span key={i} className={cn("grid size-6 place-items-center rounded text-xs font-bold", w ? "bg-brand text-on-brand" : "bg-muted text-muted-foreground")}>
+                <span key={i} className={cn("grid size-6 place-items-center rounded text-[11px] font-bold", w ? "bg-brand text-on-brand" : "bg-muted text-muted-foreground")}>
                   {w ? "V" : "D"}
                 </span>
               ))}

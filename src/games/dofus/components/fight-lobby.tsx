@@ -4,7 +4,6 @@ import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { ChevronDown, Dices, Sparkles, Swords, X } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { toast } from "@/components/common/toaster";
 import { className as classLabel, type Catalog } from "../catalog-lite";
 import { buildName } from "../gallery";
 import { newBuild, type Build } from "../model";
@@ -17,7 +16,6 @@ import { firstBuild, FOES, iconsOf, LENT, rivalBuild, suits } from "./fight-buil
 import { SpellPicker, type BuildEditor } from "./fight-gear";
 import { GLASS, ICON_BUTTON } from "./full-screen";
 import { GearChoice } from "./gear-choice";
-import { OddsPanel } from "./odds-panel";
 import { Dummy } from "./poutch-board";
 import { ClassPicker } from "./ui";
 
@@ -123,7 +121,7 @@ export function FightLobby({ mode, first, cat, builds, saved, onEdit, onPoutch, 
         <div role="radiogroup" aria-label={t("koliMatePlayed")} className="space-y-1">
           <p className="text-xs font-semibold">{t("koliMatePlayed")}</p>
           <div className="flex gap-1.5">
-            {([true, false] as const).map((on) => <button key={String(on)} type="button" role="radio" aria-checked={!!setup.whole === on} onClick={() => { keepWhole(on); setSetup({ ...setup, whole: on }); }} className={cn("min-h-11 min-w-0 flex-auto sm:flex-1 rounded-lg px-1 text-xs font-semibold sm:text-sm", !!setup.whole === on ? "bg-info text-white" : "bg-white/10 hover:bg-white/20")}>{t(on ? "koliByMe" : "koliByComputer")}</button>)}
+            {([true, false] as const).map((on) => <button key={String(on)} type="button" role="radio" aria-checked={!!setup.whole === on} onClick={() => { keepWhole(on); setSetup({ ...setup, whole: on }); }} className={cn("min-h-11 min-w-0 flex-1 rounded-lg px-1 text-xs font-semibold sm:text-sm", !!setup.whole === on ? "bg-info text-white" : "bg-white/10 hover:bg-white/20")}>{t(on ? "koliByMe" : "koliByComputer")}</button>)}
           </div>
         </div>
       )}
@@ -213,9 +211,6 @@ export function FightLobby({ mode, first, cat, builds, saved, onEdit, onPoutch, 
                 </button>
               </div>
               {open === "arena" && <div ref={reveal} className="scroll-mt-2"><ArenaPicker size={size} value={setup.arena} onChange={(id) => { setSetup({ ...setup, arena: id }); setOpen(null); }} /></div>}
-              {/* Another team, or another gear on one of them: the numbers start over. */}
-              <OddsPanel key={JSON.stringify(setup.seats.filter((_, i) => i % 2 === 0).map((f) => [f.cls, builds.get(f.buildId)]))} setup={setup} cat={cat} builds={builds}
-                onMeet={(foes) => { setSetup({ ...setup, seats: setup.seats.map((x, i) => (i % 2 ? { ...x, ...foes[(i - 1) / 2] } : x)) }); setOpen(null); box.current?.querySelector(".overflow-y-auto")?.scrollTo({ top: 0, behavior: "smooth" }); toast(t("oddsReady")); }} />
               <p className="rounded-lg bg-mustard/15 px-3 py-2 text-xs">{t("koliNotPlayed")}</p>
               <AnkamaCredit />
             </>

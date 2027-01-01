@@ -351,7 +351,7 @@ export function GameTabs({ nav: full }: { nav: GameNav }) {
   const nav = openOnly(full);
   return (
     // Large screens: the tabs stay under the header while the page scrolls (UI/UX review, 13/12).
-    <div data-game-tabs className="-mt-10 mb-8 mx-[calc(50%-50vw)] max-md:-mt-6 max-md:mb-6 md:sticky md:[@media(max-height:500px)]:static md:top-[var(--header-h)] md:z-[var(--z-bar)] md:bg-background md:shadow-[0_-1px_0_var(--background)]">
+    <div data-game-tabs className="-mt-10 mb-8 mx-[calc(50%-50vw)] max-md:-mt-6 max-md:mb-6 md:sticky md:top-[var(--header-h)] md:z-[var(--z-bar)] md:bg-background md:shadow-[0_-1px_0_var(--background)]">
       <Suspense fallback={<Tabs nav={nav} path="" />}>
         <CurrentTabs nav={nav} />
       </Suspense>

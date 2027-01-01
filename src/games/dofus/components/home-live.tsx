@@ -44,14 +44,14 @@ export function HomeLive({ classes, children }: { classes: ClassOpt[]; /** The p
               <p className="text-sm text-muted-foreground">{t("winsOf", { w: s.total.w, n: s.total.n })}</p>
               <div className="ml-auto flex gap-1" aria-label={t("form")}>
                 {s.form.slice(0, 8).map((w, i) => (
-                  <span key={i} className={cn("grid size-6 place-items-center rounded text-xs font-bold", w ? "bg-brand text-on-brand" : "bg-muted text-muted-foreground")}>{w ? "V" : "D"}</span>
+                  <span key={i} className={cn("grid size-6 place-items-center rounded text-[11px] font-bold", w ? "bg-brand text-on-brand" : "bg-muted text-muted-foreground")}>{w ? "V" : "D"}</span>
                 ))}
               </div>
             </div>
             <ul className="divide-y divide-border">
               {fights.slice(0, 4).map((f) => (
                 <li key={f.id} className="flex items-center gap-2 py-2 text-sm">
-                  <span className={cn("grid size-6 shrink-0 place-items-center rounded text-xs font-bold", f.win ? "bg-brand text-on-brand" : "bg-muted text-muted-foreground")}>{f.win ? "V" : "D"}</span>
+                  <span className={cn("grid size-6 shrink-0 place-items-center rounded text-[11px] font-bold", f.win ? "bg-brand text-on-brand" : "bg-muted text-muted-foreground")}>{f.win ? "V" : "D"}</span>
                   <span className="font-medium">{f.mode}</span>
                   <Dot slug={f.mine} />
                   <span className="text-muted-foreground">{t("versus")}</span>

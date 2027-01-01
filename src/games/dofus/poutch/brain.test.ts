@@ -6,7 +6,6 @@ import { at, dist, sees, type Cell } from "./grid";
 import { NO_AID, type Sheet } from "./sheet";
 import { spellsOf } from "./spells";
 import { creatureOf } from "./summons";
-import { steadyClock } from "./steady-clock";
 
 const five = (n: number) => ({ neutral: n, earth: n, fire: n, water: n, air: n });
 const sheet = (p: Partial<Sheet> = {}): Sheet => ({ ap: 11, mp: 6, range: 2, crit: 20, summons: 4, life: 3500, init: 100, atk: { chars: five(400), power: 100, damage: 10, elementDamage: five(20), critDamage: 10, spellPct: 0, weaponPct: 0, meleePct: 0, rangedPct: 0, pushDamage: 50, level: 200 }, res: { pct: five(20), flat: five(0), push: 0, crit: 0, melee: 0, ranged: 0 }, aid: NO_AID, ...p });
@@ -30,7 +29,6 @@ function perform(d: Duel, acts: Act[], roll: () => number): Duel {
 }
 
 describe("the computer", () => {
-  steadyClock();
   it("hits, summons or lays something when it can, with legal moves only", () => {
     const idle: number[] = [];
     for (const c of CLASSES) {
@@ -123,6 +121,12 @@ describe("the computer", () => {
     const d = { ...start, last: 1, players: [{ ...start.players[0], mates: [mate] }, start.players[1]] } as unknown as Duel;
     expect(think(d, { ms: 400 }).some((a) => a.who === 1 && "spell" in a)).toBe(true);
   });
+  it("answers in time", () => {
+    const d = duel(hero(9), hero(11));
+    const t = performance.now();
+    think(d, { ms: 200 });
+    expect(performance.now() - t).toBeLessThan(1500);
+  });
   it("brings a whole duel to its end", () => {
     let d = duel(hero(8), hero(9), by(5));
     const roll = luck(7);
@@ -190,15 +194,5 @@ describe("the computer", () => {
     expect(d.grounds.length).toBeGreaterThan(0);
     const end = perform(d, think(d, { ms: 400 }), luck(4));
     expect(end.over !== null || !onGround(end.grounds[0], unitOf(end, heroId(0))!.at)).toBe(true);
-  });
-});
-
-// With the real clock: this one measures it.
-describe("the time it takes", () => {
-  it("answers in time", () => {
-    const d = duel(hero(9), hero(11));
-    const t = performance.now();
-    think(d, { ms: 200 });
-    expect(performance.now() - t).toBeLessThan(1500);
   });
 });

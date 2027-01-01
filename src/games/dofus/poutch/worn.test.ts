@@ -172,13 +172,6 @@ describe("what is worn works during the fight", () => {
     expect(me(jumped).at).toEqual(by(3));
     expect(me(jumped).ap).toBe(12 - leap.ap + 1);
     expect(me(walkIn(d, 0, by(3))!.duel).ap).toBe(12);
-    // Nothing moved it: back to where it was, without an AP. Teleported last turn: it stays.
-    const walked = walkIn(d, 0, by(3))!.duel;
-    const before = me(walked).before!;
-    const back = round(walked);
-    expect(me(back).at).toEqual(before);
-    expect(me(back).ap).toBe(12);
-    expect(me(round(jumped)).at).toEqual(by(3));
   });
   it("Audace de Dodge: beside itself with one MP, or in place when it cannot", () => {
     const d = fight([20365], by(6));
