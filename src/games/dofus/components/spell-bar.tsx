@@ -141,6 +141,21 @@ export function SpellList({ spells, sel, onPick, holdOf, bind, costOf, can = isU
   );
 }
 
+/** One of those the player leads: itself, or one of its summons. */
+export function WhoButton({ img, name, ap, mp, on, life, onPick }: { img?: string; name: string; ap: number; mp: number; on: boolean; /** Share of its life left. */ life?: number; onPick: () => void }) {
+  return (
+    <button type="button" aria-pressed={on} onClick={onPick} className={cn("flex min-h-11 shrink-0 items-center gap-2 rounded-lg border-2 px-2 text-left text-xs leading-tight", on ? "border-info bg-info/20" : "border-border hover:border-info/60")}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      {img && <img src={img} alt="" width={28} height={28} className="size-7 rounded-full object-cover" />}
+      <span>
+        <b className="block max-w-32 truncate">{name}</b>
+        <span className="flex items-center gap-1.5 tabular-nums text-muted-foreground"><StatIcon k="ap" className="size-3" />{Math.floor(ap)}<StatIcon k="mp" className="size-3" />{Math.floor(mp)}</span>
+        {life !== undefined && <span className="mt-0.5 block h-1 overflow-hidden rounded-full bg-white/15" aria-hidden><span className="block h-full rounded-full bg-info" style={{ width: `${life * 100}%` }} /></span>}
+      </span>
+    </button>
+  );
+}
+
 const PERCENT = new Set<BuffStat>(["crit", "combo", "finalDmg", "finalHeal", "meleeDmg", "rangedDmg", "spellDmg", "taken", "res", "resEarth", "resFire", "resWater", "resAir", "meleeRes", "rangedRes", "erosion", "healTaken", "embrace"]);
 const BURDENS = new Set<BuffStat>(["noa", "condemned", "storm", "massacre", "sentence", "grounded", "peaceful", "unhealable", "disarmed", "torment", "bond", "pillory", "vulture"]);
 /** Bonuses that have no line in the character sheet borrow the closest icon. */

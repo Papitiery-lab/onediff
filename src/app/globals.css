@@ -904,21 +904,16 @@ main h1.text-center:not(.no-bar)::after {
 .fight-reset { display: none; }
 /* The edge fades out: more spells that way. The room at the end lets the last one out of the fade. */
 .fight-spells { grid-template-rows: auto auto; padding-right: 1.75rem; mask-image: linear-gradient(to left, transparent, #000 2rem); }
-/* The few spells of a summon hold in one row, in the same height: the arena doesn't move between two turns. */
-.fight-spells:not(:has(> :nth-child(6))) { grid-template-rows: auto; align-content: center; min-height: 9.125rem; }
 .fight-panel { inset: auto 0 0; max-height: 86dvh; border-radius: 1rem 1rem 0 0; padding-bottom: env(safe-area-inset-bottom); }
 /* A short phone, or its browser's bars on: one row of spells leaves room for the arena. */
 @media (max-height: 740px) and (max-width: 1023px) {
   .fight-spells { grid-template-rows: auto; }
-  .fight-spells:not(:has(> :nth-child(6))) { min-height: 0; }
 }
 @media (max-height: 740px) and (max-width: 1023px) and (orientation: portrait) {
   .fight-bar > :last-child > :first-child { width: auto; flex-direction: row; }
 }
 @media (max-height: 500px) and (max-width: 1023px) {
   .fight-top { flex-wrap: nowrap; }
-  /* A phone lying down: the vignettes of the summons go down the side, off the arena. */
-  .fight-mates { position: absolute; top: 3.75rem; left: max(0.5rem, env(safe-area-inset-left)); max-height: calc(100dvh - 9.5rem); flex-direction: column; overflow: hidden auto; padding: 0; }
   .fight-life { flex: 1 1 14rem; max-width: 24rem; order: 1; margin-inline: auto; }
   .fight-face { height: 2.75rem; }
   .fight-look { left: 0.75rem; top: 0; width: 1.75rem; height: 1.75rem; }

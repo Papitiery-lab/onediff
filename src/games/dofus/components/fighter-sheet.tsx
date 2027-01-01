@@ -56,12 +56,6 @@ export function FighterSheet({ unit: u, sheet, active, points, room, name, gear,
           {dofus.map((x, i) => <li key={i} className="min-w-0 rounded-lg border border-white/15 bg-white/5 p-1 text-center"><img src={x.img} alt="" width={36} height={36} className="mx-auto size-9 object-contain" /><span className="line-clamp-2 text-[11px] leading-tight text-muted-foreground">{x.name}</span></li>)}
         </ul>
       )}
-      {u.mate && u.spells.length > 0 && (
-        <ul className="flex flex-wrap gap-1.5" aria-label={t("poutchSpells")}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          {u.spells.map((s) => <li key={s.id} className="flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 py-1 pr-2 pl-1 text-xs"><img src={s.img} alt="" width={24} height={24} className="size-6 rounded" />{s.name[lang === "en" ? 1 : 0]}<span className="flex items-center gap-0.5 text-muted-foreground tabular-nums"><StatIcon k="ap" className="size-3" />{s.ap}</span></li>)}
-        </ul>
-      )}
       {own.length > 0 && <ul className="flex flex-wrap gap-1" aria-label={t("poutchActive")}>{own.map((a, i) => <li key={i} className={cn("inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs", isBad(a) ? "border-danger/50 bg-danger/10" : "border-success/50 bg-success/10")}><StatIcon k={BONUS_ICON[a.stat] ?? a.stat} className="size-3.5" />{buffText({ ...a, value: Math.round(a.value) })}, {whenText(a)}</li>)}</ul>}
       <table className="w-full text-center text-xs tabular-nums">
         <thead><tr><td />{ELS.map((e) => <th key={e} scope="col" className="pb-0.5"><StatIcon k={EL_STAT[e]} className="mx-auto" /><span className="sr-only">{t(`poutchEl_${e}`)}</span></th>)}</tr></thead>
