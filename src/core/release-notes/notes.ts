@@ -330,6 +330,7 @@ export const NOTES: ReleaseNote[] = [
       {
         title: b("Age of Empires IV", "Age of Empires IV"),
         items: [
+          b("Le MVP affiché sur les cartes et les lignes de partie est maintenant toujours celui de l'analyse de la partie.", "The MVP shown on game cards and rows is now always the one named in the game's analysis."),
           b("Mes parties : la note, l'Elo et la date sont alignés d'une ligne à l'autre, une partie en cours est marquée « En cours », et la note d'une partie tout juste finie arrive en quelques minutes au lieu d'une heure.", "My games: rating, Elo and date line up from one row to the next, a game being played is marked \"In progress\", and the rating of a game just finished shows within minutes instead of an hour."),
           b("Sur ton profil, les 4 dernières parties réunissent maintenant tous tes comptes reliés. Toi seul les vois ainsi, une fois connecté.", "On your profile, the 4 latest games now bring all your linked accounts together. Only you see them this way, once signed in."),
           b("223 conseils de créateurs de plus, tirés des vidéos du 18 au 28 décembre, avec le lien vers chaque vidéo.", "223 more creator tips, taken from the videos of December 18 to 28, with a link to each video."),
