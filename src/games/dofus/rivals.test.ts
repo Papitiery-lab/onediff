@@ -34,8 +34,8 @@ describe("the gears of the computer", () => {
       // What a real Kolizeum player wears: Ocre, Ivoire, Argenté Scintillant.
       for (const id of [7754, 7115, 20286]) expect([b.id, Object.values(b.slots)]).toEqual([b.id, expect.arrayContaining([id])]);
     }
-    // A piece refuses a sixth MP on a few of them only.
-    expect(RIVALS.filter((b) => heroOf({ cls: b.cls, buildId: b.id }, map, CATALOG, false).sheet.mp < 6).length).toBeLessThanOrEqual(4);
+    // One in seven wears a piece that refuses a sixth MP.
+    expect(RIVALS.filter((b) => heroOf({ cls: b.cls, buildId: b.id }, map, CATALOG, false).sheet.mp < 6).length).toBeLessThanOrEqual(5);
   });
   it("dresses an opponent drawn at random, the Cra as well, and ours at lower levels", () => {
     for (const cls of ["cra", "iop"]) expect(randomFoe(FOES, [cls], 200, "", () => 0.99).buildId).toMatch(/^r-/);

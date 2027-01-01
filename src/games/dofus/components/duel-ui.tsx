@@ -51,12 +51,12 @@ import { TurnStrip, type TurnFace } from "./turn-strip";
 import { useCatalog } from "./use-catalog";
 
 /** Time given to the computer for a turn, and between two of its actions. */
-const THINK = 900;
+const THINK = 1200;
 const STEP = 950;
-/** Shorter with four or six players, where most turns are the computer's. */
-const [TEAM_THINK, TEAM_STEP] = [600, 700];
-/** The same, once the player asked for quicker turns. The choice stays for the next fights. */
-const FAST_STEP = 130;
+/** Quicker between two actions with four or six players, where most turns are the computer's. */
+const TEAM_STEP = 700;
+/** Both, once the player asked for quicker turns. Half the time to think costs it about one fight in fourteen. The choice stays for the next fights. */
+const [FAST_THINK, FAST_STEP] = [600, 130];
 const FAST_KEY = "1diff:dofus:rapide";
 /** Times it may think again in a turn, when a draw of the dice spoils its plan. */
 const PLANS = 3;
@@ -118,7 +118,7 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved, edit }: Seat & { 
   const [seenEnd, setSeenEnd] = useState(false);
   const [muted, setMute] = useState(false);
   const [fast, setFast] = useState(false);
-  const think = team ? TEAM_THINK : THINK;
+  const think = fast ? FAST_THINK : THINK;
   /** The turn of the computer: how many times it thought, and what is left to play (null while it thinks). */
   const [npc, setNpc] = useState<{ plans: number; queue: Act[] | null }>({ plans: 1, queue: null });
   const [topRef, topH] = useHeight();
