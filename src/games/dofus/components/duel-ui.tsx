@@ -27,6 +27,7 @@ import { dist, inZone, key, same, TRAINING, type Cell } from "../poutch/grid";
 import { covers } from "../poutch/moves";
 import { atHand, heroOf, plays, redrawn, type AnyBuild, type Setup } from "../poutch/setup";
 import { isMuted, playSound, setMuted, soundOf } from "../poutch/sounds";
+import { worthIn } from "../poutch/order";
 import { inBar, takenBy } from "../poutch/variants";
 import { duelFamiliesOf, spellsOf, waitOf, type SimSpell } from "../poutch/spells";
 import { FOES, iconsOf, useAllBuilds } from "./fight-builds";
@@ -391,8 +392,9 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved, edit }: Seat & { 
   ];
 
   /** The spells of its class that the fight cannot play yet: shown last, and told so. */
-  const unplayed = useMemo(() => { const hero = d.players[hand].hero; return takenBy(spellsOf(cat.classBySlug.get(hero.cls)?.i ?? 0), builds.get(setup.seats[hand].buildId) ?? null, hero.cls, hero.sheet).filter((s) => !usable(s) && !s.common); }, [cat, d.players, builds, setup, hand]);
+  const unplayed = useMemo(() => { const hero = d.players[hand].hero; return takenBy(spellsOf(cat.classBySlug.get(hero.cls)?.i ?? 0), builds.get(setup.seats[hand].buildId) ?? null, hero.cls, hero.sheet).filter((s) => !usable(s)); }, [cat, d.players, builds, setup, hand]);
   const own = me?.spells ?? [];
+  const setupHero = d.players[hand].hero;
   const holdOf = (s: SimSpell) => ({ why: me ? limitIn(seen, me, s) : null, left: me && usable(s) ? waitOf(s, d.turn, me.casts) : 0, short: me ? Math.max(0, costIn(seen, me, s) - me.ap) : 0 });
   const nowOf = (s: SimSpell) => ({ cost: me ? costIn(seen, me, s) : s.ap, max: me ? maxRange(seen, me, s) : s.range.max, self: homeOnly(s) && !s.range.max, atk: me?.atk ?? d.players[hand].hero.sheet.atk, crit: me?.crit ?? 0, base: total(d.active.filter((a) => a.who === me?.id), "base", s.id), can: usable(s), ...holdOf(s) });
   /** A spell of the Sacrieur as its pain makes it. */
@@ -403,10 +405,12 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved, edit }: Seat & { 
   const weapon = own.find((s) => s.weapon) ?? null;
   const myGear = builds.get(setup.seats[hand].buildId);
   const myDeck = myGear?.cls === d.players[hand].hero.cls ? myGear.deck : undefined;
-  const shown = own.filter((s) => !s.weapon && (me?.hero === false || family === "all" ? !s.common || !me?.hero : family === "common" ? s.common : !s.common && duelFamiliesOf(s).includes(family))).sort(inBar(me?.hero ? myDeck : undefined)).concat(me?.hero && family === "all" ? unplayed : []);
+  /** The most useful spells first, for the gear it came with: the order does not change during a fight. */
+  const useful = useMemo(() => { const { cls, sheet, spells } = setupHero; return worthIn(cat.classBySlug.get(cls)?.i ?? 0, sheet, spells, team ? "team" : "solo"); }, [cat, setupHero, team]);
+  const shown = own.filter((s) => !s.weapon && (family === "all" || duelFamiliesOf(s).includes(family))).sort(inBar(me?.hero ? myDeck : undefined, me?.hero ? useful : undefined)).concat(me?.hero && family === "all" ? unplayed : []);
   // Only the kinds of spells this fighter has.
   const has = new Set(own.flatMap(duelFamiliesOf));
-  const tabs: Tab[] = ["all", ...(["hit", "bonus", "guard", "move", "trap", "summon"] as const).filter((f) => has.has(f)), ...(me?.hero ? ["common" as const] : [])];
+  const tabs: Tab[] = ["all", ...(["hit", "bonus", "guard", "move", "trap", "summon"] as const).filter((f) => has.has(f))];
   const facing = seen.players[across(seen, 0)].at;
   const why = spell && me && !aim && !inReach ? (limitIn(seen, me, spell) ?? (foesOf(seen, 0).length && !spell.summon && !spell.trap && !spell.glyphs.length && !spell.extras.some((e) => e.to & 14) && !spell.moves.length && !spell.gifts.length ? refusalIn(seen, me.id, spell, facing) : null)) : null;
   const help = !spell && pinned && road ? t("koliHelpTackleConfirm", { cost: costText(road.ap, road.n).replaceAll("−", "") }) : !spell && stuck ? t("koliHelpStuck") : !spell && heldBack ? t("koliHelpTackle") : !spell ? t(me?.hero ? "poutchHelpWalk" : "poutchHelpAlly") : pinned && !homeOnly(spell) ? t("koliHelpConfirm") : me && spell.lance && onLanceOnly(spell, gripIn(seen, me)) ? t("poutchHelpLance") : spell.lance && !spell.hits.length && deedsOf(spell).includes("lays") ? t("poutchHelpLay") : spell.trap ? t("poutchHelpTrap") : spell.glyphs.length ? t("koliHelpGlyph") : spell.status === "summon" ? t(spell.summon!.rows[0].over.length ? "poutchHelpTree" : "poutchHelpSummon") : spell.status === "gift" ? t("poutchHelpGift") : homeOnly(spell) ? t(friendsOf(d, 0).length > 1 && spell.range.max > 0 ? "poutchHelpSelfOrAlly" : "poutchHelpSelf") : t("koliHelpCast");

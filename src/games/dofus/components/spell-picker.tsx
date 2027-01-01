@@ -11,24 +11,28 @@ import type { Build } from "../model";
 import { DECK_CLASSES } from "../poutch/deck";
 import { usable } from "../poutch/duel";
 import { sheetOf } from "../poutch/sheet";
-import { spellsOf, type SimSpell } from "../poutch/spells";
+import { worthIn, type Fight } from "../poutch/order";
+import { duelFamiliesOf, spellsOf, type SimSpell } from "../poutch/spells";
 import { choicesOf, elementsIn, pick, swapped, takenIn, withDeck } from "../poutch/variants";
 import { BestDeck } from "./best-deck";
 import { EL_NAME } from "./forge-goals";
+import { FamilyTabs, type Tab } from "./spell-bar";
 import { SpellCard } from "./spell-card";
 import { StatIcon } from "./stat-icon";
 import { TipCard, useTip } from "./tip";
 
+const TABS = ["all", "hit", "bonus", "guard", "move", "trap", "summon"] as const;
 const CAP = { e: "str", f: "int", w: "cha", a: "agi" } as const;
 /** The elements a spell hits in. */
 const hitsIn = (s: SimSpell) => [...new Set(s.hits.flatMap((h) => (h.el in CAP ? [CAP[h.el as keyof typeof CAP]] : [])))];
 
-export function SpellPicker({ build, name, cat, narrow = false, onChange }: { /** In a panel: one column, the title being that of the panel. */ narrow?: boolean; build: Build; name: string; cat: Catalog; onChange: (picks: Pick<Build, "spells" | "deck">) => void }) {
+export function SpellPicker({ build, name, cat, narrow = false, fight = "team", onChange }: { /** Where the spells will be used: the most useful ones there come first. */ fight?: Fight; /** In a panel: one column, the title being that of the panel. */ narrow?: boolean; build: Build; name: string; cat: Catalog; onChange: (picks: Pick<Build, "spells" | "deck">) => void }) {
   const t = useTranslations("Dofus");
   const lang = useLocale() as "fr" | "en";
   const en = lang === "en" ? 1 : 0;
   const tips = useTip();
   const [filter, setFilter] = useState<"all" | "mine" | "changed">("all");
+  const [family, setFamily] = useState<Tab>("all");
   const [best, setBest] = useState(false);
   const classId = cat.classBySlug.get(build.cls)?.i ?? 0;
   const choices = useMemo(() => choicesOf(spellsOf(classId)), [classId]);
@@ -37,7 +41,9 @@ export function SpellPicker({ build, name, cat, narrow = false, onChange }: { /*
   const chosen = choices.map((c) => takenIn(c, build.spells, el, build.level, true, sheet.atk.pushDamage));
   const taken = new Set(chosen.map((s) => s.id));
   const elements = el.map((k) => t(EL_NAME[k])).join(", ");
-  const shown = choices.filter((c, i) => (filter === "mine" ? c.some((s) => hitsIn(s).some((k) => el.includes(k))) : filter === "changed" ? chosen[i] !== c[0] : true));
+  const worth = useMemo(() => worthIn(classId, sheet, spellsOf(classId), fight), [classId, sheet, fight]);
+  const worthOf = (c: SimSpell[]) => Math.max(...c.map((s) => worth.get(s.id) ?? 0));
+  const shown = choices.filter((c, i) => (family === "all" || c.some((s) => duelFamiliesOf(s).includes(family))) && (filter === "mine" ? c.some((s) => hitsIn(s).some((k) => el.includes(k))) : filter === "changed" ? chosen[i] !== c[0] : true)).sort((a, b) => worthOf(b) - worthOf(a));
   const told = tips.tip && choices.flat().find((s) => s.id === tips.tip!.id);
   const action = "flex min-h-11 items-center justify-center gap-1.5 rounded-lg border px-3 text-sm font-semibold";
 
@@ -63,6 +69,7 @@ export function SpellPicker({ build, name, cat, narrow = false, onChange }: { /*
           <ChevronRight className="size-5 shrink-0" aria-hidden />
         </button>
       )}
+      <FamilyTabs tabs={TABS} value={family} onChange={setFamily} ground />
       <div className="flex flex-wrap items-center gap-2">
         <div role="group" aria-label={t("spellsFilter")} className="flex flex-wrap gap-2">
           {(["all", "mine", "changed"] as const).map((f) => <button key={f} type="button" aria-pressed={filter === f} onClick={() => setFilter(f)} className={cn("min-h-10 rounded-full border px-3.5 text-sm font-semibold", filter === f ? "border-info bg-info/15" : "border-border text-muted-foreground hover:text-foreground")}>{t(`spellsFilter_${f}`)}</button>)}
@@ -70,7 +77,7 @@ export function SpellPicker({ build, name, cat, narrow = false, onChange }: { /*
         <p className="text-sm text-muted-foreground"><span className="pointer-coarse:hidden">{t("spellsHover")}</span><span className="hidden pointer-coarse:inline">{t("spellsHold")}</span></p>
       </div>
       {shown.some((c) => c.some((s) => !usable(s))) && <p className="flex items-center gap-1.5 text-sm text-muted-foreground"><Construction className="size-4 shrink-0 text-mustard-text" aria-hidden />{t("spellsNotYet")}</p>}
-      {!shown.length && <p className="rounded-xl border border-dashed border-border p-4 text-sm text-muted-foreground">{t(filter === "changed" ? "spellsNoneChanged" : "spellsNoneMine")}</p>}
+      {!shown.length && <p className="rounded-xl border border-dashed border-border p-4 text-sm text-muted-foreground">{t(family !== "all" ? "spellsNoneKind" : filter === "changed" ? "spellsNoneChanged" : "spellsNoneMine")}</p>}
       <ul className={cn("grid gap-2.5", !narrow && "md:grid-cols-2")}>
         {shown.map((c) => (
           <li key={c[0].id} role="radiogroup" aria-label={c[0].lineage ? t("spellsLineage") : c.map((s) => s.name[en]).join(t("spellsOr"))} className={cn("grid grid-cols-2 gap-1 rounded-xl border border-border bg-card p-1.5", !narrow && c.length > 2 && "md:col-span-full md:grid-cols-3")}>
@@ -90,6 +97,7 @@ export function SpellPicker({ build, name, cat, narrow = false, onChange }: { /*
                     <span lang={lang} className={cn("block text-[13px] break-words hyphens-auto min-[420px]:text-sm", on ? "font-bold" : "font-medium")}>{s.name[en]}</span>
                     <span className="mt-0.5 flex flex-wrap items-center gap-x-1 text-xs text-muted-foreground">
                       {hitsIn(s).map((k) => <StatIcon key={k} k={k} className="size-3.5" />)}{hitsIn(s).length === 1 && `${t(EL_NAME[hitsIn(s)[0]])}, `}{s.ap} {t("stat.ap")}
+                      {s.common && <span className="rounded border border-border px-1">{t("spellsCommon")}</span>}
                       {late && <span>({t("lvl", { n: s.level })})</span>}
                       {!can && <Construction className="size-3.5 text-mustard-text" role="img" aria-label={t("koliNotYet")} />}
                     </span>
