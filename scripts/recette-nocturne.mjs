@@ -72,7 +72,8 @@ async function newContext(browser, dev) {
   return ctx;
 }
 
-async function checkPage(pg, pass, dev, path, lang) {
+async function checkPage(pg, pass, dev, path, lang, retried = false) {
+  let crashed = false;
   const errs = [];
   const onConsole = (m) => { if (m.type() === "error" && !IGNORE_CONSOLE.test(m.text())) errs.push(`console : ${m.text().slice(0, 140)}`); };
   const onPageError = (e) => errs.push(`erreur JS : ${String(e).slice(0, 140)}`);
@@ -91,11 +92,9 @@ async function checkPage(pg, pass, dev, path, lang) {
     let r;
     try { r = await pg.goto(BASE + path, { waitUntil: "load", timeout: 45000 }); }
     catch (e) {
-      // Un plantage du moteur du navigateur (machine GitHub à court de mémoire) n'est pas un défaut du site : on réessaie une fois.
-      if (!/crash/i.test(String(e))) throw e;
-      console.log(`[crash] ${path} (${pass}) : nouvel essai`);
-      await pg.waitForTimeout(3000);
-      r = await pg.goto(BASE + path, { waitUntil: "load", timeout: 45000 });
+      // Un onglet planté reste mort : au premier plantage on rend la main pour qu'un onglet neuf réessaie (ce n'est pas un défaut du site).
+      if (/crash/i.test(String(e)) && !retried) { crashed = true; return { links, crashed }; }
+      throw e;
     }
     status = r?.status() ?? 0;
     await pg.waitForTimeout(800);
@@ -206,9 +205,11 @@ for (const pass of PASSES) {
   const ctx = await newContext(browser, dev);
   const q = list.slice();
   async function worker() {
-    const pg = await ctx.newPage();
+    let pg = await ctx.newPage();
     while (q.length && !stats.closed && !overBudget()) {
-      const p = q.shift(); const r = await checkPage(pg, pass, dev, p, lang); stats.pages++; await sleep(DELAY);
+      const p = q.shift(); let r = await checkPage(pg, pass, dev, p, lang);
+      if (r.crashed) { console.log(`[crash] ${p} (${pass}) : onglet neuf`); await pg.close().catch(() => {}); pg = await ctx.newPage(); r = await checkPage(pg, pass, dev, p, lang, true); }
+      stats.pages++; await sleep(DELAY);
       if (r.closed) stats.closed = true;
       r.links.forEach((l) => { if (!allLinks.has(l)) allLinks.set(l, p); });
     }
