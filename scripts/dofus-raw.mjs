@@ -15,7 +15,7 @@ const FLAGS = {
   spell_levels: { castInLine: 0, castInDiagonal: 1, castTestLos: 2, needFreeCell: 3, needTakenCell: 4, rangeCanBeBoosted: 6, needCellWithoutPortal: 11, portalProjectionForbidden: 12 },
   effect: { forClientOnly: 4 },
   items: { isSaleable: 10 },
-  monsters: { useSummonSlot: 0, useBombSlot: 1, canTackle: 7, canBePushed: 8, canSwitchPos: 9 },
+  monsters: { useSummonSlot: 0, useBombSlot: 1, canPlay: 6, canTackle: 7, canBePushed: 8, canSwitchPos: 9 },
 };
 const flags = (o, map) => { if (map) for (const [k, bit] of Object.entries(map)) o[k] = !!((o.m_flags >> bit) & 1); return o; };
 

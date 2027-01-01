@@ -1011,13 +1011,13 @@ export function sprungIn(d: Duel, list: number[], by: number, roll: Roll): Told 
   for (const n of list) r.spring(n, by);
   return r.told();
 }
-/** The start or the end of the turn of a player: waiting lines, then the glyphs under the feet of its side. */
-export function turnedIn(d: Duel, seat: Seat, when: "start" | "end", roll: Roll): Told {
+/** The start or the end of a turn: waiting lines, then the glyphs under the feet of who plays. `only`: who plays, among those of the seat. */
+export function turnedIn(d: Duel, seat: Seat, when: "start" | "end", roll: Roll, only: (u: Unit) => boolean = () => true): Told {
   const fires = when === "start" && firesOf(d).length > 0;
   if (!scripted(d) && !fires) return { duel: d, notes: [] };
   const r = new Run(d, roll, "turn");
   r.dusk = when === "end";
-  for (const x of unitsOf(d).filter((u) => u.seat === seat)) {
+  for (const x of unitsOf(d).filter((u) => u.seat === seat && only(u))) {
     r.fire(x.id, when === "start" ? ["TB", "ATB"] : ["TE"], { source: x.id, n: 0 });
     if (fires) r.scorch(x.id, [unitOf(r.d, x.id)?.at ?? x.at]);
     for (const g of r.d.grounds) if (g.script && g.when === when) { const u = unitOf(r.d, x.id); if (u && u.hp > 0 && covers({ at: g.at, kind: { zone: g.zone, effects: [], other: false } }, u.at)) r.launch(g.script[0], g.script[1], heroId(g.seat), u.at, { depth: 1, cause: { source: x.id, n: 0 }, root: g.spell, only: u.id }); }

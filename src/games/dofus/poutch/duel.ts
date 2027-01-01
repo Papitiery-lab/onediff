@@ -478,34 +478,89 @@ export function putIn(d: Duel, who: number, to: Cell): Told {
   return { duel: calmed(noted(d, bury(airs.duel).duel)), notes: [...burst.notes, ...airs.notes] };
 }
 
+/** The summons of a player that have a turn, in the order they play. Bombs, trees and walls have none. PROVISIONAL, to check in the game: the order among them is the one they came in. */
+export const turnsOf = (d: Duel, seat: Seat): Unit[] => unitsOf(d).filter((u) => u.seat === seat && !!u.mate && !u.mate.creature.idle).sort((a, b) => a.id - b.id);
+/** Whether a summon has anything to do in its turn. The turn of the others goes by on its own. */
+export const canAct = (u: Unit) => u.mp > 0 || u.spells.some(isUsable);
+/** Who shares the turn of the player itself: those that have none. */
+const withHero = (u: Unit) => !u.mate || !!u.mate.creature.idle;
+
+/** What works at the end of a turn: waiting lines, poisons and glyphs, marks. */
+function closing(before: Duel, d: Duel, roll: Roll, only: (u: Unit) => boolean): Told {
+  const seat = d.playing;
+  const done = turnedIn(d, seat, "end", roll, only);
+  const last = tick(done.duel, seat, "end", roll, only);
+  const late = sentenced(last.duel, seat, roll, only);
+  const split = shared(before, late.duel, lostIn([...last.notes, ...late.notes]));
+  return { duel: split.duel, notes: [...done.notes, ...last.notes, ...late.notes, ...split.notes] };
+}
+/** The turn of a summon begins: its poisons and heals, then the glyphs it stands in. */
+function opening(d: Duel, id: number, roll: Roll): Told {
+  const only = (u: Unit) => u.id === id;
+  const dawn = turnedIn(d, d.playing, "start", roll, only);
+  const first = tick(dawn.duel, d.playing, "start", roll, only);
+  const more = bled(d, first.duel, lostIn(first.notes));
+  const next = bury(stirred(d, more.duel, lostIn(first.notes).map((x) => ({ id: x.id })))).duel;
+  const r = next.over === null ? drain(next, id, roll) : { duel: next, notes: [] };
+  return { duel: r.duel, notes: [...dawn.notes, ...first.notes, ...more.notes, ...r.notes] };
+}
+
 /**
- * The turn of the next player still standing. In order: what works at the end of a turn, then the AP and MP come back; what works at the start of the next one; then what the player
- * who starts had cast wears off by a turn, and its summons follow the clock.
+ * The turn of whoever comes next: the summons of the player, one after the other, then the next player still standing. At the change of player, in order: what works at the end of a turn,
+ * then the AP and MP come back; what works at the start of the next one; then what the player who starts had cast wears off by a turn, and its summons follow the clock.
  */
-export function passTurn(d: Duel, roll: Roll = null): Told {
+export function stepTurn(d: Duel, roll: Roll = null): Told {
   const notes: Note[] = [];
-  const dusk = duskIn(d, d.playing, roll);
-  const done = turnedIn(dusk.duel, d.playing, "end", roll);
-  notes.push(...dusk.notes, ...done.notes);
-  const last = tick(done.duel, d.playing, "end", roll);
-  const late = sentenced(last.duel, d.playing, roll);
-  const split = shared(d, late.duel, lostIn([...last.notes, ...late.notes]));
-  notes.push(...last.notes, ...late.notes, ...split.notes);
-  const worn = bled(d, split.duel, lostIn(notes));
-  let next = bury(fencedOff(stirred(d, worn.duel, lostIn(notes).map(({ id }) => ({ id }))), d.playing, "end")).duel;
-  notes.push(...worn.notes);
-  if (next.over !== null) return { duel: next, notes };
-  // Under Parade, the Lance comes back at the end of the turn too.
-  const parade = next.active.find((a) => a.who === heroId(d.playing) && a.stat === "parade");
-  if (parade && lanceIn(next, d.playing)) { next = recalled(next, d.playing); notes.push(lanceNote(next, d.playing, "lanceBack", parade.spell)); }
+  const told = (r: Told) => { notes.push(...r.notes); return r.duel; };
+  let next = d;
+  if (d.acting === undefined) {
+    next = told(duskIn(d, d.playing, roll));
+    next = told(closing(d, next, roll, withHero));
+    const worn = told(bled(d, next, lostIn(notes)));
+    next = bury(fencedOff(stirred(d, worn, lostIn(notes).map(({ id }) => ({ id }))), d.playing, "end")).duel;
+    if (next.over !== null) return { duel: next, notes };
+    // Under Parade, the Lance comes back at the end of the turn too.
+    const parade = next.active.find((a) => a.who === heroId(d.playing) && a.stat === "parade");
+    if (parade && lanceIn(next, d.playing)) { next = recalled(next, d.playing); notes.push(lanceNote(next, d.playing, "lanceBack", parade.spell)); }
+  }
+  for (let last = d.acting; ;) {
+    if (last !== undefined) {
+      const id = last;
+      const from = next;
+      const r = closing(from, from, roll, (u) => u.id === id);
+      const worn = bled(from, r.duel, lostIn(r.notes));
+      next = bury(stirred(from, worn.duel, lostIn(r.notes).map((x) => ({ id: x.id })))).duel;
+      notes.push(...r.notes, ...worn.notes);
+      if (next.over !== null) return { duel: { ...next, acting: undefined }, notes };
+    }
+    const u = turnsOf(next, d.playing).find((x) => x.id > (last ?? 0));
+    if (!u) break;
+    last = u.id;
+    next = told(opening({ ...next, acting: u.id }, u.id, roll));
+    if (next.over !== null) return { duel: { ...next, acting: undefined }, notes };
+    const now = unitOf(next, u.id);
+    if (now && canAct(now)) return { duel: calmed(mourned(d, noted(d, next))), notes: notes.filter((n) => n.state !== "mark" || next.active.some((a) => a.who === n.id && a.mark === n.mark)) };
+  }
+  const r = nextPlayer(d, { ...next, acting: undefined }, roll);
+  return { duel: r.duel, notes: [...notes, ...r.notes] };
+}
+/** The turn of the next player still standing: the summons left to play let theirs go by. */
+export function passTurn(d: Duel, roll: Roll = null): Told {
+  let r = stepTurn(d, roll);
+  while (r.duel.acting !== undefined) { const then = stepTurn(r.duel, roll); r = { duel: then.duel, notes: [...r.notes, ...then.notes] }; }
+  return r;
+}
+/** `d`: when the turn that ends was handed over. `next`: now. */
+function nextPlayer(d: Duel, next: Duel, roll: Roll): Told {
+  const notes: Note[] = [];
   next = { ...next, players: next.players.map((t, i) => (i === d.playing ? { ...t, spent: { ap: 0, mp: 0 }, mates: t.mates.map((m) => ({ ...m, spent: { ap: 0, mp: 0 } })) } : t)) };
   const at = d.order.indexOf(d.playing);
   const round = [...d.order.slice(at + 1), ...d.order.slice(0, at + 1)];
   const playing = round.find((s) => !next.out.includes(s))!;
   next = { ...next, seared: [], began: Object.fromEntries(unitsOf(next).map((x) => [x.id, x.at])) };
-  const dawn = turnedIn(next, playing, "start", roll);
+  const dawn = turnedIn(next, playing, "start", roll, withHero);
   notes.push(...dawn.notes);
-  const first = tick(dawn.duel, playing, "start", roll);
+  const first = tick(dawn.duel, playing, "start", roll, withHero);
   const more = bled(next, first.duel, lostIn(first.notes));
   const maim = maimed(more.duel, playing);
   next = bury(stirred(next, maim.duel, lostIn(first.notes).map(({ id }) => ({ id })))).duel;
@@ -513,7 +568,7 @@ export function passTurn(d: Duel, roll: Roll = null): Told {
   const turn = d.turn + (d.order.indexOf(playing) <= at ? 1 : 0);
   if (next.over !== null) return { duel: { ...next, turn, playing }, notes };
   // A poison was the end of it: on to the one after.
-  if (next.out.includes(playing)) { const then = passTurn({ ...next, turn, playing }, roll); return { duel: then.duel, notes: [...notes, ...then.notes] }; }
+  if (next.out.includes(playing)) { const then = stepTurn({ ...next, turn, playing }, roll); return { duel: then.duel, notes: [...notes, ...then.notes] }; }
   const back = reborn(next, playing, roll);
   next = back.duel;
   notes.push(...back.notes);
@@ -556,7 +611,7 @@ export function passTurn(d: Duel, roll: Roll = null): Told {
   if (due) { const r = eclipsed(next, due, roll); next = r.duel; notes.push(...r.notes); }
   if (next.over !== null) return { duel: next, notes };
   { const r = aurasIn(d, next, roll); next = r.duel; notes.push(...r.notes); }
-  for (const x of unitsOf(next).filter((u) => u.seat === playing)) { const r = drain(next, x.id, roll); next = r.duel; notes.push(...r.notes); }
+  for (const x of unitsOf(next).filter((u) => u.seat === playing && withHero(u))) { const r = drain(next, x.id, roll); next = r.duel; notes.push(...r.notes); }
   // A state that went as fast as it came is not worth a word.
   return { duel: calmed(mourned(d, noted(d, next))), notes: notes.filter((n) => n.state !== "mark" || next.active.some((a) => a.who === n.id && a.mark === n.mark)) };
 }

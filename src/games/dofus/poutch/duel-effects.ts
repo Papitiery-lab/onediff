@@ -265,12 +265,14 @@ export function drain(d: Duel, id: number, roll: Roll, not?: Cell): Told {
   return { duel: next, notes };
 }
 
-/** What works at the start or the end of the turn of a player: its poisons, heals, and the glyphs it stands in; the same for its summons. */
-export function tick(d: Duel, seat: Seat, when: "start" | "end", roll: Roll): Told {
+/** Some of the fighters of a seat. */
+export type Only = (u: Unit) => boolean;
+/** What works at the start or the end of a turn: the poisons and heals of who plays, and the glyphs it stands in. `only`: who plays, among those of the seat. */
+export function tick(d: Duel, seat: Seat, when: "start" | "end", roll: Roll, only: Only = () => true): Told {
   let next = d;
   const notes: Note[] = [];
   const hurts = (x: Unit, n: number, spell: number, by: Note["by"]) => { if (n <= 0) return; const r = suffer(next, x.id, n); next = r.duel; for (const p of r.parts) notes.push({ id: p.id, at: p.at, kind: "hurt", n: p.n, spell, by }); };
-  for (const x of unitsOf(d).filter((u) => u.seat === seat)) {
+  for (const x of unitsOf(d).filter((u) => u.seat === seat && only(u))) {
     for (const a of d.active) {
       if (a.who !== x.id || a.wait > 0 || a.late || !!a.end !== (when === "end")) continue;
       if (a.stat === "poison") hurts(x, Math.floor(a.value * (1 + (x.res.taken ?? 0) / 100)), a.spell, "turn");

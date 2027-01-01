@@ -14,11 +14,11 @@ import { NO_AID, type Aid } from "./sheet";
  */
 type Share = Partial<Record<"str" | "int" | "cha" | "agi" | "power" | "dmg" | "dmgNeutral" | "dmgEarth" | "dmgFire" | "dmgWater" | "dmgAir" | "critDmg" | "crit" | "pushDmg" | "range" | keyof Aid, number>>;
 type Rank = { hp: number; ap: number; mp: number; b: Share; p: Share; /** Its % resistances: neutral, earth, fire, water, air. */ r?: [number, number, number, number, number] };
-type Raw = { n: [string, string]; slot?: number; bomb?: 1; nt?: 1; np?: 1; ns?: 1; max?: number; s: number[]; g: Record<string, Rank> };
+type Raw = { n: [string, string]; slot?: number; bomb?: 1; nt?: 1; np?: 1; ns?: 1; /** No turn of its own: bombs, trees, walls. */ no?: 1; max?: number; s: number[]; g: Record<string, Rank> };
 const DATA = creaturesData as unknown as Record<string, Raw>;
 
 /** `slot`: how many of the player's summons it counts for. `max`: how many can stand at once. `double`: a copy of the caster. */
-export type Creature = { id: number; rank: number; name: [string, string]; slot: number; bomb: boolean; max: number | null; spells: number[]; double: boolean; /** It holds nobody back, cannot be pushed, cannot swap places. */ loose?: true; rooted?: true; still?: true; /** Only an image: it falls at the first blow. */ illusion?: true } & Rank;
+export type Creature = { id: number; rank: number; name: [string, string]; slot: number; bomb: boolean; max: number | null; spells: number[]; double: boolean; /** It holds nobody back, cannot be pushed, cannot swap places. */ loose?: true; rooted?: true; still?: true; /** It never has a turn. */ idle?: true; /** Only an image: it falls at the first blow. */ illusion?: true } & Rank;
 /** What the summoner brings: its sheet at the moment of the summoning. */
 export type Summoner = { atk: Attacker; life: number; mp: number; crit: number; range: number; aid?: Aid; res?: PerElement };
 export type Worth = { atk: Attacker; life: number; ap: number; mp: number; crit: number; range: number; aid: Aid; res: PerElement };
@@ -31,12 +31,12 @@ export function creatureOf(id: number, rank: number): Creature | null {
   const c = DATA[id];
   const g = c?.g[rank];
   // Planted by Poinçon, the Lance has twice the life for a turn, and holds back whoever is beside it. Else it holds nobody.
-  if (id === LANCE && g) return { id, rank, name: c.n, slot: 0, bomb: false, max: 1, spells: [], double: false, rooted: true, ...(rank === 1 ? { loose: true as const } : {}), ...g, ...(rank === 2 ? { hp: g.hp * 2, b: { lock: 100 } } : {}) };
-  return g ? { id, rank, name: c.n, slot: c.slot ?? 0, bomb: !!c.bomb, max: c.max ?? null, spells: c.s, double: false, ...(c.nt || id === LANTERN ? { loose: true as const } : {}), ...(c.np ? { rooted: true as const } : {}), ...(c.ns ? { still: true as const } : {}), ...g } : null;
+  if (id === LANCE && g) return { id, rank, name: c.n, slot: 0, bomb: false, max: 1, spells: [], double: false, rooted: true, idle: true, ...(rank === 1 ? { loose: true as const } : {}), ...g, ...(rank === 2 ? { hp: g.hp * 2, b: { lock: 100 } } : {}) };
+  return g ? { id, rank, name: c.n, slot: c.slot ?? 0, bomb: !!c.bomb, max: c.max ?? null, spells: c.s, double: false, ...(c.nt || id === LANTERN ? { loose: true as const } : {}), ...(c.np ? { rooted: true as const } : {}), ...(c.ns ? { still: true as const } : {}), ...(c.no ? { idle: true as const } : {}), ...g } : null;
 }
 
 /** Left behind by a Gobgob: the first blow ends it. */
-export const ILLUSION: Creature = { id: -1, rank: 1, name: ["Illusion", "Illusion"], slot: 0, bomb: false, max: null, spells: [], double: false, loose: true, illusion: true, hp: 0, ap: 0, mp: 0, b: {}, p: {} };
+export const ILLUSION: Creature = { id: -1, rank: 1, name: ["Illusion", "Illusion"], slot: 0, bomb: false, max: null, spells: [], double: false, loose: true, idle: true, illusion: true, hp: 0, ap: 0, mp: 0, b: {}, p: {} };
 
 /** The life a character has from its level alone. The data keep "life" and "Vitality" apart, and a creature takes its share of the first: gear and Vitality change nothing to it. */
 export const bareLife = (level: number) => 50 + 5 * level;
