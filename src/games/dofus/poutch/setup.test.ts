@@ -4,7 +4,7 @@ import starters from "../data/starters.json";
 import type { GalleryBuild } from "../gallery";
 import type { Catalog } from "../catalog-lite";
 import { usable } from "./duel";
-import { heroOf, randomFoe, redrawn, resized } from "./setup";
+import { goodWith, heroOf, randomFoe, redrawn, resized } from "./setup";
 
 const cat = CATALOG as unknown as Catalog;
 const builds = new Map((starters as unknown as GalleryBuild[]).map((b) => [b.id, b]));
@@ -48,5 +48,15 @@ describe("who fights", () => {
   });
   it("does not draw the same class twice in a row", () => {
     for (let i = 0; i < 40; i++) expect(randomFoe([...builds.values()], classes, 200, "iop", () => i / 40).cls).not.toBe("iop");
+  });
+  it("teams up classes that win together in tournaments", () => {
+    expect(goodWith(["iop"], classes)).toContain("osamodas");
+    expect(goodWith(["iop"], classes)).not.toContain("enutrof");
+    for (const c of goodWith(["iop", "osamodas"], classes)) { expect(goodWith(["iop"], classes)).toContain(c); expect(goodWith(["osamodas"], classes)).toContain(c); }
+    // Too new for the tournaments, or nobody left that suits: anybody.
+    expect(goodWith(["bellaphone"], classes)).toEqual(classes);
+    expect(goodWith(["iop"], ["enutrof"])).toEqual(["enutrof"]);
+    const one = { seats: [{ cls: "cra", buildId: "" }, { cls: "iop", buildId: "" }], arena: null, skill: 1 };
+    for (let i = 0; i < 20; i++) expect(goodWith(["iop"], classes)).toContain(resized(one, 2, [...builds.values()], classes, 200, () => i / 20).seats[3].cls);
   });
 });

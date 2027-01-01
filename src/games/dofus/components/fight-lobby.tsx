@@ -33,7 +33,7 @@ const lastWhole = () => { try { return localStorage.getItem(WHOLE_KEY) === "1"; 
 const keepWhole = (on: boolean) => { try { localStorage.setItem(WHOLE_KEY, on ? "1" : "0"); } catch {} };
 /** A first fight: the character of the Poutch against someone drawn at random. */
 export const newSetup = (me: Fighter, builds: ReadonlyMap<string, AnyBuild>, cat: Catalog, arena: number | null): Setup =>
-  ({ seats: [me, randomFoe(FOES, cat.classes.map((c) => c.s), builds.get(me.buildId)?.level ?? 200, me.cls, Math.random)], arena: arena ?? ARENAS[0].id, skill: SKILLS[1], whole: lastWhole() });
+  ({ seats: [me, randomFoe(FOES, cat.classes.map((c) => c.s), builds.get(me.buildId)?.level ?? 200, me.cls, Math.random)], arena: arena ?? ARENAS[0].id, skill: SKILLS[2], whole: lastWhole() });
 
 /** The teammates of the last fight, kept in the browser: a duo that plays together finds itself again. */
 const MATES_KEY = "1diff:dofus:coequipiers";

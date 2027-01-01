@@ -578,7 +578,7 @@ function search(start: Duel, id: number, j: Judge, stop: number, skill = 1): Nod
   if (first.hero && first.spells.some((s) => s.id === ALCHEMY)) {
     // From where it stands, then from the best places to start, for a share of the time only.
     const until = begun + (stop - begun) * BREWING;
-    const found = [top, ...beam.filter((n) => n !== top && n.acts.length === 1).slice(0, 3)].flatMap((from) => performance.now() > until ? [] : brewsOf(from.d, unitOf(from.d, id)!, from === top ? 5 : 3).flatMap((b) => {
+    const found = [top, ...beam.filter((n) => n !== top && n.acts.length === 1).slice(0, 3)].filter((n) => unitOf(n.d, id)) /* A walk can be its last. */.flatMap((from) => performance.now() > until ? [] : brewsOf(from.d, unitOf(from.d, id)!, from === top ? 5 : 3).flatMap((b) => {
       const s = first.spells.find((x) => x.id === b.spell)!;
       const steps: Node[] = [];
       let n = from;
