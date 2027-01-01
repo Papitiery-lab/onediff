@@ -8439,6 +8439,7 @@
     "oddsReady": "Adversaires prêts : lance le combat.",
     "oddsFailed": "Le calcul s'est arrêté. Recharge la page, puis relance-le.",
     "oddsNote": "C'est une estimation : l'ordinateur ne joue pas comme toi, et nos formules restent à comparer avec le jeu. Sers-t'en pour comparer deux stuffs ou deux duos. Touche une classe pour t'entraîner contre elle.",
+    "koliBestReady": "Un tour de préparation : {ap} PA pour te placer et te renforcer avant de frapper.",
     "koliBestHint": "Ce que l'ordinateur jouerait à ta place, avec ce que tu vois du combat.",
     "koliBestWalk": "Déplace-toi",
     "koliBestNone": "Rien de mieux que de finir ton tour ici.",

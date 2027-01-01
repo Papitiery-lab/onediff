@@ -8439,6 +8439,7 @@
     "oddsReady": "Opponents ready: start the fight.",
     "oddsFailed": "The calculation stopped. Reload the page, then start it again.",
     "oddsNote": "This is an estimate: the computer does not play like you, and our formulas are still to be checked against the game. Use it to compare two gears or two duos. Tap a class to train against it.",
+    "koliBestReady": "A turn to get ready: {ap} AP to take position and grow stronger before striking.",
     "koliBestHint": "What the computer would play in your place, with what you see of the fight.",
     "koliBestWalk": "Move",
     "koliBestNone": "Nothing better than ending your turn here.",

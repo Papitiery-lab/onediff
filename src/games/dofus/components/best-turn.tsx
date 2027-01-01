@@ -67,7 +67,7 @@ export function BestTurn({ found, busy, mine, nameOf, onPlay, onSee }: { found: 
                 </li>
               ))}
             </ol>
-            <p className="border-t border-border pt-2 leading-tight"><b className="block text-lg tabular-nums">≈ {found.damage}</b><span className="text-xs text-muted-foreground">{t("poutchBestTotal", { ap: found.ap })}</span></p>
+            <p className="border-t border-border pt-2 leading-tight">{found.damage > 0 ? <><b className="block text-lg tabular-nums">≈ {found.damage}</b><span className="text-xs text-muted-foreground">{t("poutchBestTotal", { ap: found.ap })}</span></> : <span className="text-sm">{t("koliBestReady", { ap: found.ap })}</span>}</p>
             {mine && (
               <div className="grid grid-cols-2 gap-2">
                 <button type="button" onClick={onSee} className="min-h-11 rounded-lg border border-white/25 px-2 text-sm font-semibold hover:border-white/50">{t("koliBestSee")}</button>
