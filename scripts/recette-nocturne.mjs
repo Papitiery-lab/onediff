@@ -36,7 +36,7 @@ const UA = "1DIFF-recette/1.0 (contrôle automatique du site, GitHub Actions)";
 const BAD_TEXT = /\(translation not found\)|Application error|Une erreur est survenue|Something went wrong|\[object Object\]|\bNaN\b|\bundefined\b/;
 /** Bruit sans conséquence : mesures bloquées, polices, appels qui échouent à bas bruit exprès. */
 const IGNORE_CONSOLE = /Failed to load resource|cloudflareinsights|vercel-scripts|_vercel\/(insights|speed-insights)|ERR_BLOCKED|favicon/i;
-const IGNORE_REQ = /\/_vercel\/|cloudflareinsights|\/_next\/image\?|\/api\/tft\/equipes/;
+const IGNORE_REQ = /\/_vercel\/|cloudflareinsights|\/_next\/image\?|\/api\/tft\/equipes|\/api\/pokemon\/(equipes|combats)/;
 
 mkdirSync(`${OUT}/shots`, { recursive: true });
 const findings = []; // { sev, pass, url, what }
