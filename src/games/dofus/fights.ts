@@ -110,44 +110,6 @@ export function fightStats(fights: Fight[]): FightStats {
   };
 }
 
-export type Day = { /** Midnight of the day, where the player lives. */ at: number; n: number; w: number };
-const midnight = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
-/** Monday of the week of a day. */
-const monday = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate() - ((d.getDay() + 6) % 7));
-/** One column per week, the current one last, Monday first. Days still to come are left out. */
-export function calendarOf(fights: Fight[], now: number, weeks: number): Day[][] {
-  const count = new Map<number, Tally>();
-  for (const f of fights) {
-    const k = midnight(new Date(f.at)).getTime(), d = count.get(k) ?? { n: 0, w: 0 };
-    d.n++; if (f.win) d.w++;
-    count.set(k, d);
-  }
-  const first = monday(new Date(now));
-  return Array.from({ length: weeks }, (_, w) => Array.from({ length: 7 }, (_, i) => {
-    // By the calendar and not by 24 hours: two days a year are longer or shorter.
-    const at = new Date(first.getFullYear(), first.getMonth(), first.getDate() - (weeks - 1 - w) * 7 + i).getTime();
-    return { at, ...(count.get(at) ?? { n: 0, w: 0 }) };
-  }).filter((d) => d.at <= now));
-}
-/** Fights of the current week, from Monday. */
-export function weekOf(fights: Fight[], now: number): Tally {
-  const from = monday(new Date(now)).getTime();
-  const l = fights.filter((f) => Date.parse(f.at) >= from);
-  return { n: l.length, w: l.filter((f) => f.win).length };
-}
-export const MOMENTS = ["morning", "afternoon", "evening", "night"] as const;
-export type Moment = (typeof MOMENTS)[number];
-/** Results by moment of the day: from 6, from 12, from 18, from midnight. */
-export function momentsOf(fights: Fight[]): Record<Moment, Tally> {
-  const out = Object.fromEntries(MOMENTS.map((m) => [m, { n: 0, w: 0 }])) as Record<Moment, Tally>;
-  for (const f of fights) {
-    const h = new Date(f.at).getHours();
-    const t = out[h < 6 ? "night" : h < 12 ? "morning" : h < 18 ? "afternoon" : "evening"];
-    t.n++; if (f.win) t.w++;
-  }
-  return out;
-}
-
 export type Pace = { n: number; /** Mean length in seconds. */ secs: number; turns: number; /** Damage the player deals in a turn of the fight. */ perTurn: number; /** Share of the damage of their team, in %; null in 1v1. */ share: number | null; taken: number };
 /** What the captures say about a set of fights, or null without any. */
 export function paceOf(fights: Fight[]): Pace | null {
