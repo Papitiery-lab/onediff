@@ -39,7 +39,7 @@ export type Duel = {
   field: Field; walls: ReadonlySet<string>; /** By seat. Who fell keeps its place, with no life left. */ players: Team[]; active: Held[]; traps: LaidBy[]; grounds: Ground[];
   /** The round, who plays in it, and the order of the seats. The round ends when everybody has played. */
   turn: number; playing: Seat; order: Seat[];
-  /** The summon whose turn it is: each plays after its summoner, in the order they came. None while the player itself plays. */
+  /** The summon whose turn it is: each plays after its summoner, the last one called first. None while the player itself plays. */
   acting?: number;
   /** The last number given to a summon. */
   last: number;
