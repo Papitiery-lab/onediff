@@ -12,6 +12,7 @@ import { ArenaDecor, Block, diamond, parse, px, sizeOf, TOP, W } from "./arena-d
 import { dummyArt } from "../ankama-art";
 import { ClassFigure } from "./class-figure";
 import { CreatureFigure, hasCreatureArt, TrapFigure, type TrapArt } from "./creature-art";
+import type { Badge } from "./state-badges";
 import { StatIcon } from "./stat-icon";
 import { LanceFigure } from "./lance-ui";
 import { SpellFx, type FxKind } from "./spell-fx";
@@ -202,12 +203,25 @@ const LifeBar = ({ y, share, shield = 0, foe }: { y: number; share: number; shie
   </g>
 );
 
-/** The states someone is in, small, over its life bar. */
-const StateMarks = ({ list, y }: { list: string[]; y: number }) => (
-  <g transform={`translate(0 ${y})`}>
-    {list.slice(0, 4).map((k, i, l) => <g key={k} transform={`translate(${(i - (l.length - 1) / 2) * 15} 0)`}><circle r={7} fill="#1a0f0d" stroke="#fff" strokeOpacity={0.7} strokeWidth={0.8} /><svg x={-5} y={-5} width={10} height={10}><StatIcon k={k} className="size-full" /></svg></g>)}
-  </g>
-);
+/** States in sight over a head; beyond, the last place says how many more there are. */
+const MARKS = 4;
+/** The states someone is in, small, over its life bar, with the turns left. */
+const StateMarks = ({ list, y }: { list: readonly Badge[]; y: number }) => {
+  const seen = list.length > MARKS ? list.slice(0, MARKS - 1) : list;
+  const all = list.length > MARKS ? [...seen, null] : seen;
+  return (
+    <g transform={`translate(0 ${y})`}>
+      {all.map((b, i) => (
+        <g key={b ? (b.img ?? b.k) : "more"} transform={`translate(${(i - (all.length - 1) / 2) * 16} 0)`}>
+          {b?.img ? <image href={b.img} x={-7.5} y={-7.5} width={15} height={15} /> : <circle r={7} fill="#1a0f0d" stroke="#fff" strokeOpacity={0.7} strokeWidth={0.8} />}
+          {b && !b.img && <svg x={-5} y={-5} width={10} height={10}><StatIcon k={b.k} className="size-full" /></svg>}
+          {!b && <text y={3} textAnchor="middle" fontSize={8} fontWeight={800} fill="#fff">+{list.length - seen.length}</text>}
+          {b?.turns != null && <text x={5.5} y={8.5} textAnchor="middle" fontSize={9} fontWeight={800} fill="#fff" stroke="#160d12" strokeWidth={2.4} paintOrder="stroke">{b.turns}</text>}
+        </g>
+      ))}
+    </g>
+  );
+};
 
 /** The figure of a character on the board: small enough to leave the cells and the blocks around it in sight. */
 const FIGURE = { w: 55, h: 64, foot: 58 };
@@ -246,7 +260,7 @@ export function PoutchBoard({ field, insets, me, dummy, walls, tint, onCell, onA
   /** Touching this summon, not only the cell under it, chooses it. */
   onAlly: (n: number) => boolean;
   /** The states of the fighters, as icons over their heads. */
-  states?: ReadonlyMap<number, readonly string[]>;
+  states?: ReadonlyMap<number, readonly Badge[]>;
   /** Those who hide: drawn see-through, where they are for their own side, where they were last seen for the other. */
   ghosts?: ReadonlySet<number>;
   cls: string; sex: "m" | "f"; icons: Partial<Record<SlotId, string>>;
@@ -341,21 +355,21 @@ export function PoutchBoard({ field, insets, me, dummy, walls, tint, onCell, onA
   pieces.sort((a, b) => (small ? Number(b.kind === "wall") - Number(a.kind === "wall") : 0) || a.c.x + a.c.y - (b.c.x + b.c.y) || Number(up(a)) - Number(up(b)) || Number(a.kind === "dummy") - Number(b.kind === "dummy"));
   // The life bars and states over the heads: raised where the fighters stand close together.
   const heads = pieces.flatMap((p) => {
-    if (p.kind === "wall" || (p.kind === "dummy" && !rival)) return [];
+    if (p.kind === "wall") return [];
     const { x, y } = px(p.c);
     const at = up(p) ? y - 46 : y;
     const n = p.ally?.n ?? (p.kind === "me" ? 0 : -1);
     const token = !!p.ally && !p.ally.hero;
     const share = p.ally ? p.ally.life : p.kind === "me" ? life?.me : life?.dummy;
     const shield = (p.ally ? p.ally.shield : p.kind === "me" ? shields?.me : shields?.dummy) ?? 0;
-    if (!token && (share === undefined || share <= 0)) return [];
+    if (share !== undefined && !token && share <= 0) return [];
     const bar = share !== undefined && (!p.ally?.object || share < 1) ? share : null;
-    const marks = (states?.get(n) ?? []).slice(0, 4);
+    const marks = states?.get(n) ?? [];
     if (bar === null && !marks.length) return [];
     const scale = token || small ? 0.75 : 1;
     const top = marks.length ? (shield ? 23 : 19) : shield ? 7.5 : 3;
     const foot = at - (small ? 23 : !token ? 62 : p.ally!.lance ? 52 : p.ally!.object ? 30 : 34);
-    return [{ n, x, foot, scale, share: bar, shield, foe: p.ally ? !!p.ally.foe : n < 0, states: marks, y: foot - top * scale, w: Math.max(34, marks.length * 15) * scale, h: (top + 3) * scale }];
+    return [{ n, x, foot, scale, share: bar, shield, foe: p.ally ? !!p.ally.foe : n < 0, states: marks, y: foot - top * scale, w: Math.max(34, Math.min(MARKS, marks.length) * 16) * scale, h: (top + 3) * scale }];
   });
   const lifts = barLifts(heads);
   /** The portal under the pointer. */
@@ -465,7 +479,7 @@ export function PoutchBoard({ field, insets, me, dummy, walls, tint, onCell, onA
               {heads.map((o) => (
                 <g key={`b${o.n}`} style={{ transform: `translate(${o.x}px, ${o.foot - (lifts.get(o.n) ?? 0)}px) scale(${o.scale})` }} className="motion-safe:transition-transform motion-safe:duration-300" opacity={ghosts?.has(o.n) ? 0.5 : undefined}>
                   {o.share !== null && <LifeBar y={0} share={o.share} shield={o.shield} foe={o.foe} />}
-                  {o.states.length > 0 && <StateMarks list={o.states} y={o.shield ? -16 : -12} />}
+                  {o.states.length > 0 && <StateMarks list={o.states} y={o.share === null ? -5 : o.shield ? -16 : -12} />}
                 </g>
               ))}
               {gate?.out && <path d={`M${px(gate.at).x} ${px(gate.at).y}L${px(gate.out).x} ${px(gate.out).y}`} stroke="#fff" strokeWidth={2.4} strokeDasharray="6 5" strokeLinecap="round" />}
