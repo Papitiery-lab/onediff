@@ -88,7 +88,15 @@ async function checkPage(pg, pass, dev, path, lang) {
     add(sev, pass, path, what, shot);
   };
   try {
-    const r = await pg.goto(BASE + path, { waitUntil: "load", timeout: 45000 });
+    let r;
+    try { r = await pg.goto(BASE + path, { waitUntil: "load", timeout: 45000 }); }
+    catch (e) {
+      // Un plantage du moteur du navigateur (machine GitHub à court de mémoire) n'est pas un défaut du site : on réessaie une fois.
+      if (!/crash/i.test(String(e))) throw e;
+      console.log(`[crash] ${path} (${pass}) : nouvel essai`);
+      await pg.waitForTimeout(3000);
+      r = await pg.goto(BASE + path, { waitUntil: "load", timeout: 45000 });
+    }
     status = r?.status() ?? 0;
     await pg.waitForTimeout(800);
     const gated = status === 401 && isMembers(path) && !SECRET;
@@ -183,7 +191,7 @@ async function checkLinks(browser, known, seen) {
 
 const t0 = Date.now();
 // /dev/shm est petit sur les machines GitHub : sans ce réglage, Chromium plante (« Page crashed »).
-const browser = await chromium.launch({ args: ["--disable-dev-shm-usage"] });
+const browser = await chromium.launch({ args: ["--disable-dev-shm-usage", "--disable-gpu"] });
 let paths;
 try { paths = await getPaths(); } catch (e) { add("bloquant", "-", "/sitemap.xml", String(e)); paths = []; }
 if (MAX) paths = paths.slice(0, MAX);
