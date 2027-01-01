@@ -88,6 +88,12 @@ async function checkPage(pg, pass, dev, path, lang, retried = false) {
     if (!shot) { shot = `shots/${pass}-${slug(path)}.png`; await pg.screenshot({ path: `${OUT}/${shot}` }).catch(() => { shot = null; }); }
     add(sev, pass, path, what, shot);
   };
+  // Fiches joueurs (réservées aux comptes, très lourdes) : un simple contrôle de réponse, sans les afficher dans Chromium, qui y plante sur les machines GitHub.
+  if (/^(\/en)?\/aoe4\/joueurs\/\d+/.test(path)) {
+    try { const res = await pg.context().request.get(BASE + path, { timeout: 45000 }); if (res.status() >= 500) add("bloquant", pass, path, `HTTP ${res.status()}`); else if (res.status() >= 400 && !(res.status() === 401 && !SECRET)) add("majeur", pass, path, `HTTP ${res.status()}`); }
+    catch (e) { add("bloquant", pass, path, `la page ne répond pas : ${String(e).slice(0, 100)}`); }
+    return { links: new Set() };
+  }
   try {
     let r;
     try { r = await pg.goto(BASE + path, { waitUntil: "load", timeout: 45000 }); }
@@ -192,7 +198,7 @@ const t0 = Date.now();
 // /dev/shm est petit sur les machines GitHub : sans ce réglage, Chromium plante (« Page crashed »).
 const launch = () => chromium.launch({ args: ["--disable-dev-shm-usage", "--disable-gpu"] });
 let browser = await launch();
-const CHUNK = Number(process.env.BROWSER_RECYCLE_PAGES || 40);
+const CHUNK = Number(process.env.BROWSER_RECYCLE_PAGES || 15);
 let paths;
 try { paths = await getPaths(); } catch (e) { add("bloquant", "-", "/sitemap.xml", String(e)); paths = []; }
 if (MAX) paths = paths.slice(0, MAX);
