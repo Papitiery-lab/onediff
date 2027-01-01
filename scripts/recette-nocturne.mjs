@@ -182,7 +182,8 @@ async function checkLinks(browser, known, seen) {
 }
 
 const t0 = Date.now();
-const browser = await chromium.launch();
+// /dev/shm est petit sur les machines GitHub : sans ce réglage, Chromium plante (« Page crashed »).
+const browser = await chromium.launch({ args: ["--disable-dev-shm-usage"] });
 let paths;
 try { paths = await getPaths(); } catch (e) { add("bloquant", "-", "/sitemap.xml", String(e)); paths = []; }
 if (MAX) paths = paths.slice(0, MAX);
