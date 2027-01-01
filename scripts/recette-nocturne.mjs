@@ -47,7 +47,10 @@ const descSeen = new Map();
 const isMembers = (p) => /^(\/en)?\/(lol|tft)(\/|$)/.test(p);
 
 async function getPaths() {
-  const xml = await (await fetch(`${BASE}/sitemap.xml`, { headers: { "user-agent": UA } })).text();
+  const res = await fetch(`${BASE}/sitemap.xml`, { headers: { "user-agent": UA } });
+  const xml = await res.text();
+  // Diagnostic: what the site (or Cloudflare in front of it) answers to this runner.
+  console.log(`[sitemap] HTTP ${res.status}, cf-mitigated=${res.headers.get("cf-mitigated") ?? "-"}, server=${res.headers.get("server") ?? "-"}, ${xml.length} octets, début : ${xml.slice(0, 120).replace(/\s+/g, " ")}`);
   const paths = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
   if (!paths.length) throw new Error("sitemap.xml vide ou illisible");
   return paths;
