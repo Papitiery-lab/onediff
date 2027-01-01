@@ -53,8 +53,7 @@ import type { AnyBuild, Fighter, Setup } from "../poutch/setup";
 import { FightLobby, newSetup } from "./fight-lobby";
 import { firstBuild, forgeHref, iconsOf, GIVEN, suits, useAllBuilds } from "./fight-builds";
 import { LeaveFight, SpellPicker, useBuildEditor, WornItems } from "./fight-gear";
-import { After, BONUS_ICON as ICON, FamilyTabs, MySpells, VariantButton, SpellList, SpellRules, tidy, useBonusText, WeaponButton, BonusIcon } from "./spell-bar";
-import { badgesOf } from "./state-badges";
+import { After, BONUS_ICON as ICON, FamilyTabs, MySpells, VariantButton, SpellList, SpellRules, tidy, useBonusText, WeaponButton } from "./spell-bar";
 import { TurnStrip, type TurnFace } from "./turn-strip";
 import { FighterSheet } from "./fighter-sheet";
 import { ClassPicker, SegmentedButtons } from "./ui";
@@ -890,7 +889,7 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
     <FullPage label={t("poutchTitle")}>
       <PoutchBoard field={field} insets={{ top: topH, bottom: dockH }} me={me} dummy={dummy} walls={walls} tint={tint} onCell={tap} aim={pointed} carried={trail.carried} lifted={new Set([0, DUMMY, ...allies.map((a) => a.n)].filter((n) => unitOf(duel, n)?.on != null))} who={who} onAlly={() => tool === "play" && !spell}
             allies={allies.map((a) => ({ n: a.n, rank: strip.find((f) => f.id === a.n)?.rank, at: a.at, img: imgOf(a), art: creatureArt(a.creature.id), label: nameOfAlly(a), object: isObject(a), lance: a.creature.id === LANCE, glow: glowOf(duel, unitOf(duel, a.n)), draw: a.creature.id, leaf: a.creature.rank >= 2 || a.born < turn }))}
-            states={new Map([0, DUMMY, ...allies.map((a) => a.n)].map((n) => { const u = unitOf(duel, n); return [n, u ? badgesOf(duel, u) : []]; }))}
+            states={new Map([0, DUMMY, ...allies.map((a) => a.n)].map((n) => { const u = unitOf(duel, n); return [n, u ? [...heldIcon(duel, u), ...STATE_KINDS.filter((k) => u.is[k]).map((k) => ICON[k] ?? k)] : []]; }))}
             land={expected ? { others: [...expected.end.allies.filter((b) => !allies.some((a) => a.n === b.n && same(a.at, b.at))).map((b) => b.at), ...(expected.born?.put ?? [])], me: same(expected.end.me, me) ? null : expected.end.me, dummy: same(expected.end.dummy, dummy) || expected.end.carried ? null : expected.end.dummy } : null}
             onDummy={tool === "play" && !!spell && !selfOnly(spell) && refusal(spell, dummy) === null}
             onAim={(c) => setAimed((old) => (c && old && same(c, old) ? old : c))}
@@ -1194,7 +1193,7 @@ export function PoutchUi({ start, onFight }: { /** Who comes back from a fight. 
               {active.length > 0 && (
             <ul className="flex flex-wrap gap-1.5" aria-label={t("poutchActive")}>
               {tidy(active).map((a, i) => (
-                <li key={i} className="inline-flex items-center gap-1 rounded-full border border-success/50 bg-success/10 px-2.5 py-0.5 text-xs"><BonusIcon of={a} /><span><b>{buffText(a)}</b>, {a.who === DUMMY ? `${t("poutchOnDummy")}, ` : a.who && a.stat !== "taken" && allies.some((x) => x.n === a.who) ? `${nameOfAlly(allies.find((x) => x.n === a.who)!)}, ` : ""}{nameOf(a.root ?? a.spell)}, {whenText(a)}</span></li>
+                <li key={i} className="inline-flex items-center gap-1 rounded-full border border-success/50 bg-success/10 px-2.5 py-0.5 text-xs"><StatIcon k={ICON[a.stat] ?? a.stat} className="size-3.5" /><span><b>{buffText(a)}</b>, {a.who === DUMMY ? `${t("poutchOnDummy")}, ` : a.who && a.stat !== "taken" && allies.some((x) => x.n === a.who) ? `${nameOfAlly(allies.find((x) => x.n === a.who)!)}, ` : ""}{nameOf(a.root ?? a.spell)}, {whenText(a)}</span></li>
               ))}
             </ul>
           )}

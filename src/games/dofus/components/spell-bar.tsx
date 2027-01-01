@@ -2,8 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { stateArt } from "../ankama-art";
-import { isSilent, rankOf, stateIcon, stateName } from "../poutch/script";
+import { isSilent, rankOf, stateName } from "../poutch/script";
 import { ArrowLeftRight, Ban, BookOpen, ChevronsUp, Construction, Hourglass, LayoutGrid, Lock, Move, PawPrint, Shield, Sparkles, Swords, Target as TargetIcon, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { familiesOf, forSelf, isUsable, type Family, type SimSpell } from "../poutch/spells";
@@ -146,13 +145,6 @@ const PERCENT = new Set<BuffStat>(["crit", "combo", "finalDmg", "finalHeal", "me
 const BURDENS = new Set<BuffStat>(["noa", "condemned", "storm", "massacre", "sentence", "grounded", "peaceful", "unhealable", "disarmed", "torment", "bond", "pillory", "vulture"]);
 /** Bonuses that have no line in the character sheet borrow the closest icon. */
 export const BONUS_ICON: Partial<Record<BuffStat, string>> = { base: "dmg", reach: "range", taken: "dmg", regen: "heal", free: "flee", res: "surv", armor: "surv", embrace: "erosion", parade: "meleeRes", noa: "pushDmg", condemned: "shield", storm: "resFire", friction: "range", massacre: "dmg", sentence: "resFire", stride: "mp", star: "surv", ataraxia: "surv", barricade: "mp", bastion: "power", barrier: "rangedRes", torment: "heal", infusion: "heal", maim: "vit", bond: "mp", thorns: "meleeRes", pillory: "fixed", shelter: "surv", penance: "free", libation: "heal", berserk: "power", ritual: "critRes", finalHeal: "heal", vulture: "heal", cortege: "ap", bestial: "summons", communion: "surv", leash: "mp", relay: "flee", guarded: "surv", rebirth: "resFire", mark: "initiative", loose: "lock", mute: "ap", weaponDmg: "dmg" };
-/** The icon of a bonus; that of the game for a state that has one. */
-export function BonusIcon({ of: a, className = "size-3.5" }: { of: { stat: BuffStat; mark?: number }; className?: string }) {
-  const s = a.stat === "mark" && a.mark !== undefined ? stateIcon(a.mark) : null;
-  const src = s && stateArt(s.icon);
-  // eslint-disable-next-line @next/next/no-img-element
-  return src ? <img src={src} alt="" width={16} height={16} className={cn(className, "shrink-0")} /> : <StatIcon k={BONUS_ICON[a.stat] ?? a.stat} className={className} />;
-}
 /** Does it hold back the one who has it? */
 export const isBad = (b: { stat: BuffStat; value: number }) => (BURDENS.has(b.stat) || (b.stat === "taken" || b.stat === "poison" || b.stat === "erosion" ? b.value > 0 : b.value < 0));
 /** What the game keeps to itself is not shown, and a state is said once, by its name. One spell can lengthen the range of thirty: said once. */

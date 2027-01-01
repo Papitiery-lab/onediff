@@ -7,7 +7,7 @@ import { PAIN } from "../poutch/blood";
 import type { Element } from "../poutch/damage";
 import type { Held, Unit } from "../poutch/duel";
 import type { Sheet } from "../poutch/sheet";
-import { BonusIcon, isBad, tidy, useBonusText } from "./spell-bar";
+import { BONUS_ICON, isBad, tidy, useBonusText } from "./spell-bar";
 import { PainSteps } from "./blood-ui";
 import { EL_STAT, StatIcon, StatText } from "./stat-icon";
 
@@ -62,7 +62,7 @@ export function FighterSheet({ unit: u, sheet, active, points, room, name, gear,
           {u.spells.map((s) => <li key={s.id} className="flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 py-1 pr-2 pl-1 text-xs"><img src={s.img} alt="" width={24} height={24} className="size-6 rounded" />{s.name[lang === "en" ? 1 : 0]}<span className="flex items-center gap-0.5 text-muted-foreground tabular-nums"><StatIcon k="ap" className="size-3" />{s.ap}</span></li>)}
         </ul>
       )}
-      {own.length > 0 && <ul className="flex flex-wrap gap-1" aria-label={t("poutchActive")}>{own.map((a, i) => <li key={i} className={cn("inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs", isBad(a) ? "border-danger/50 bg-danger/10" : "border-success/50 bg-success/10")}><BonusIcon of={a} />{buffText({ ...a, value: Math.round(a.value) })}, {whenText(a)}</li>)}</ul>}
+      {own.length > 0 && <ul className="flex flex-wrap gap-1" aria-label={t("poutchActive")}>{own.map((a, i) => <li key={i} className={cn("inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs", isBad(a) ? "border-danger/50 bg-danger/10" : "border-success/50 bg-success/10")}><StatIcon k={BONUS_ICON[a.stat] ?? a.stat} className="size-3.5" />{buffText({ ...a, value: Math.round(a.value) })}, {whenText(a)}</li>)}</ul>}
       <table className="w-full text-center text-xs tabular-nums">
         <thead><tr><td />{ELS.map((e) => <th key={e} scope="col" className="pb-0.5"><StatIcon k={EL_STAT[e]} className="mx-auto" /><span className="sr-only">{t(`poutchEl_${e}`)}</span></th>)}</tr></thead>
         <tbody>{rows.map(([label, of, unit]) => <tr key={label} className="border-t border-white/10"><th scope="row" className="py-1 pr-1 text-left font-normal text-muted-foreground">{label}</th>{ELS.map((e) => <td key={e} className={cn("whitespace-nowrap", of(e) ? "font-semibold" : "text-muted-foreground", of(e) < 0 && "text-[#ff9d8d]")}>{num(of(e))}{unit}</td>)}</tr>)}</tbody>

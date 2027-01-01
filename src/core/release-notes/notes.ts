@@ -20,20 +20,6 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 export const NOTES: ReleaseNote[] = [
   {
     date: "2027-01-01",
-    title: b("Dofus : les états au-dessus des têtes", "Dofus: states over the heads"),
-    summary: b("Au Poutch et au Kolizéum d'entraînement, tu vois d'un coup d'œil les états de chacun, comme dans le jeu.", "At the Poutch and in the training Kolizeum, you see everyone's states at a glance, as in the game."),
-    groups: [
-      {
-        title: b("Dofus", "Dofus"),
-        items: [
-          b("Peinture de Guerre, Inébranlable, Pesanteur, Téléfrag, Intaclable... : 94 icônes d'états s'affichent au-dessus des personnages, des invocations et du Poutch, avec les tours restants.", "Paint, Unshakable, Gravity, Telefrag, Unlockable and more: 94 state icons show over characters, summons and the Poutch, with the turns left."),
-          b("Tu retrouves les mêmes icônes, avec leur nom, dans la fiche de chaque combattant.", "The same icons, with their names, are in the sheet of each fighter."),
-        ],
-      },
-    ],
-  },
-  {
-    date: "2027-01-01",
     title: b("Dofus : les invocations ont leur tour", "Dofus: summons get their own turn"),
     summary: b("Chaque invocation joue juste après son lanceur, avec sa vignette et ses statistiques.", "Each summon plays right after its summoner, with its own portrait and stats."),
     groups: [
