@@ -1,8 +1,7 @@
 import { cacheLife } from "next/cache";
 import { summaryOrMissing } from "./client";
 import { FRESH_MISSING_LIFE, noteGameStart, startedRecently } from "./fresh-games";
-import { getUnitCosts, getUnits } from "@/games/aoe4/data/counters";
-import { unitCosts } from "@/games/aoe4/analysis/economy";
+import { getUnits } from "@/games/aoe4/data/counters";
 import { digestGame, type GameDigest } from "@/games/aoe4/analysis/game-digest";
 
 /**
@@ -16,8 +15,7 @@ import { digestGame, type GameDigest } from "@/games/aoe4/analysis/game-digest";
 export async function getGameDigest(profileId: number, gameId: number): Promise<GameDigest | null> {
   "use cache";
   cacheLife("days");
-  // The full cost table too: the MVP of a list must be the one the game's analysis names.
-  const [summary, units, costs] = await Promise.all([summaryOrMissing(profileId, gameId), getUnits(), getUnitCosts()]);
+  const [summary, units] = await Promise.all([summaryOrMissing(profileId, gameId), getUnits()]);
   // No summary on aoe4world: an empty row, kept for hours like the missing summary itself.
   if (!summary) {
     // A game just played gets its summary a little later: that empty answer is kept two minutes, not hours.
@@ -25,7 +23,7 @@ export async function getGameDigest(profileId: number, gameId: number): Promise<
     else cacheLife("hours");
     return null;
   }
-  return digestGame(summary, profileId, units, unitCosts(costs));
+  return digestGame(summary, profileId, units);
 }
 
 /**

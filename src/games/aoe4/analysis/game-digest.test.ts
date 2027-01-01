@@ -3,7 +3,6 @@ import type { GameSummary } from "@/games/aoe4/aoe4world/types";
 import { averagePlace, openingTally, titleTally } from "@/games/aoe4/aoe4world/player-stats";
 import summary from "./__fixtures__/game-263557723-summary.json";
 import { digestGame } from "./game-digest";
-import { mvp } from "./mvp";
 
 const s = summary as unknown as GameSummary;
 
@@ -20,15 +19,6 @@ describe("digestGame on a real 2v2", () => {
       expect(d.topUnits.length).toBeLessThanOrEqual(3);
       expect(d.topUnits.some((u) => /villager/.test(u.key))).toBe(false);
     }
-  });
-
-  it("names the MVP with the cost table it is given, like the game's analysis", () => {
-    const asked: string[] = [];
-    const costOf = (key: string) => (asked.push(key), 100);
-    const withCosts = s.players.map((p) => digestGame(s, Number(p.profileId), null, costOf)!);
-    expect(asked.length).toBeGreaterThan(0);
-    const star = mvp(s, costOf)!.profileId;
-    expect(s.players.map((p, i) => withCosts[i].titles.some((t) => t.id === "mvp"))).toEqual(s.players.map((p) => Number(p.profileId) === star));
   });
 
   it("gives one MVP in the game", () => {
