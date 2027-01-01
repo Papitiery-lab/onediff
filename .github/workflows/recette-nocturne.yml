@@ -35,6 +35,20 @@ jobs:
         run: |
           npm install --no-save --no-package-lock --ignore-scripts playwright
           npx playwright install --with-deps chromium
+      # Cloudflare (Bot Fight Mode) répond « Just a moment… » (403, cf-mitigated=challenge) aux machines de GitHub, comme à tout
+      # robot venu d'un centre de données : depuis le 28/12 la recette ne voyait plus le site. Avec le secret RECETTE_ORIGIN_IP
+      # (adresse du serveur, à ne jamais écrire dans le dépôt public : elle est cachée derrière Cloudflare), onediff.app pointe
+      # vers le serveur pour ce lancement seulement, sans rien changer aux règles anti-robots.
+      - name: Viser directement le serveur (sans passer par Cloudflare)
+        env:
+          ORIGIN_IP: ${{ secrets.RECETTE_ORIGIN_IP }}
+        run: |
+          if [ -n "$ORIGIN_IP" ]; then
+            echo "$ORIGIN_IP onediff.app" | sudo tee -a /etc/hosts > /dev/null
+            echo "onediff.app pointe vers le serveur pour cette recette."
+          else
+            echo "Pas de secret RECETTE_ORIGIN_IP : la recette passe par Cloudflare (et peut être bloquée)."
+          fi
       - name: Recette
         id: run
         continue-on-error: true
