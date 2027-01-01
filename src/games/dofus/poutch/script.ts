@@ -61,7 +61,7 @@ type RawMore = { t?: number; w?: number; g?: string; e?: number; f?: 1; r?: numb
 type RawLine = (number | string | RawMore)[];
 type RawRank = [number, { t?: number; g?: number; c?: number; s?: number; h?: string; x?: 1; y?: 1 }, RawLine[], RawLine[]?];
 const DATA = rawScripts as unknown as Record<string, RawRank[]>;
-const { states: STATES, starts: STARTS, firsts: FIRSTS } = rawStates as unknown as { firsts: Record<string, [number, number, number?][]>; states: Record<string, [string, string, string | 0, 0 | 1, string?, (0 | 1)?, 1?]>; starts: Record<string, Record<string, [number, number]>> };
+const { states: STATES, starts: STARTS, firsts: FIRSTS } = rawStates as unknown as { firsts: Record<string, [number, number, number?][]>; states: Record<string, [string, string, string | 0, 0 | 1, string?, (0 | 1)?]>; starts: Record<string, Record<string, [number, number]>> };
 
 const masks = new Map<string, Mask>();
 function maskOf(text: string): Mask {
@@ -168,12 +168,7 @@ export function flagsOf(state: number): Flag[] {
 }
 export const stateName = (state: number): [string, string] | null => (STATES[state] ? [STATES[state][0], STATES[state][1] && !STATES[state][1].startsWith("[!]") ? STATES[state][1] : STATES[state][0]] : null);
 /** The icon the game shows over whoever is in that state, when there is one, and whether it counts the turns. */
-export const stateIcon = (state: number): { icon: string; timed: boolean; /** Only its bearer sees it. */ own: boolean } | null => (STATES[state]?.[4] ? { icon: STATES[state][4], timed: STATES[state][5] === 1, own: STATES[state][6] === 1 } : null);
-/** The same for the classes played by rules of their own (Féca, Osamodas, Iop, Sacrieur, Forgelance): the state of the game behind a line of the simulator. */
-const OF_LINE: Partial<Record<BuffStat, number>> = { condemned: 5184, sentence: 7215, ataraxia: 2742, relay: 6291, ritual: 1241, parade: 3378, embrace: 3680, noa: 6990 };
-export const lineState = (a: { stat: BuffStat; value?: number; mark?: number }): number | null => (a.stat === "mark" ? (a.mark ?? null) : a.stat === "storm" ? (a.value! > 1 ? 591 : 590) : (OF_LINE[a.stat] ?? null));
-/** Souffrance 1 to 10, one after the other. */
-export const painState = (level: number) => 615 + Math.min(10, level);
+export const stateIcon = (state: number): { icon: string; timed: boolean } | null => (STATES[state]?.[4] && !isSilent(state) ? { icon: STATES[state][4], timed: STATES[state][5] === 1 } : null);
 /** "Tour Roublard" comes back every turn, and only times its bombs. */
 const CLOCKS = new Set([2483]);
 /** States the game keeps to itself. */

@@ -125,12 +125,10 @@ while (queue.length) {
 const FLAGS = { cantBePushed: "steady", cantSwitchPosition: "grounded", cantBeMoved: "fixed", cantTackle: "loose", cantBeTackled: "free", cantDealDamage: "peaceful", incurable: "unhealable", preventsSpellCast: "mute", preventsFight: "disarmed", invulnerable: "safe", invulnerableMelee: "safeNear", invulnerableRange: "safeFar" };
 /** Then its icon over the heads, and whether the game writes the turns left on it. The pictures: public/games/dofus/ankama/states. */
 const table = {};
-/** States given by the classes read by hand: only their name and icon are used (lineState in poutch/script.ts). */
-for (const i of [269, 375, 376, 590, 591, 616, 617, 618, 619, 620, 621, 622, 623, 624, 625, 1241, 2742, 3378, 3680, 5184, 6291, 6990, 7215]) states.set(i, null);
 const ids = [...states.keys()].filter((i) => i > 0).sort((a, b) => a - b);
 const rows = rowsOf("spell_states", "id", ids);
 const clean = (s) => (s ?? "").replace(/<[^>]*>/g, "").replace(/\{\{[^,}]*(?:,[^,}]*)*::?([^}]*)\}\}/g, "$1").trim();
-for (const s of rows) if (states.has(s.id)) table[s.id] = [clean(s.name?.fr), clean(s.name?.en), Object.keys(FLAGS).filter((f) => s[f]).map((f) => FLAGS[f]).join() || 0, s.isSilent ? 1 : 0, ...(s.icon ? [s.icon.replace(/^state/, ""), s.displayTurnRemaining ? 1 : 0, ...(s.isSilent && s.iconVisibilityMask === 1 ? [1] : [])] : [])];
+for (const s of rows) if (states.has(s.id)) table[s.id] = [clean(s.name?.fr), clean(s.name?.en), Object.keys(FLAGS).filter((f) => s[f]).map((f) => FLAGS[f]).join() || 0, s.isSilent ? 1 : 0, ...(s.icon && !s.isSilent ? [s.icon.replace(/^state/, ""), s.displayTurnRemaining ? 1 : 0] : [])];
 writeFileSync(new URL("spell-scripts.json", DATA), JSON.stringify(out).replace(/\],"(\d)/g, '],\n"$1') + "\n");
 writeFileSync(new URL("spell-states.json", DATA), JSON.stringify({ states: table, starts, firsts }).replace(/\],"/g, '],\n"') + "\n");
 console.log(Object.keys(out).length, "sorts,", done.size, "rangs,", Object.values(out).flat().reduce((n, r) => n + r[2].length, 0), "lignes,", Object.keys(table).length, "états,", Object.keys(starts).length, "créatures avec un sort de départ ; sans données :", [...missing].join());
