@@ -27,6 +27,7 @@ export const NOTES: ReleaseNote[] = [
         title: b("Dofus", "Dofus"),
         items: [
           b("Peinture de Guerre, Inébranlable, Pesanteur, Téléfrag, Intaclable... : 94 icônes d'états s'affichent au-dessus des personnages, des invocations et du Poutch, avec les tours restants.", "Paint, Unshakable, Gravity, Telefrag, Unlockable and more: 94 state icons show over characters, summons and the Poutch, with the turns left."),
+          b("63 autres icônes les rejoignent : Stimulé, Vivifié, Galvanisé, Découragé, Sentence, Condamné, Tempête de Puissance, Ataraxie, Souffrance, Parade, Noa, invulnérable en mêlée ou à distance...", "63 more icons join them: Stimulated, Revitalised, Galvanised, Discouraged, Condemned, Strengthstorm, Ataraxia, Suffering, Parry, Noa, invulnerable in melee or at range and more."),
           b("Tu retrouves les mêmes icônes, avec leur nom, dans la fiche de chaque combattant.", "The same icons, with their names, are in the sheet of each fighter."),
         ],
       },
