@@ -29,7 +29,7 @@ describe("who fights", () => {
   });
   it("fills the teams with other classes, keeps who is there, and draws the players across again", () => {
     const all = [...builds.values()];
-    const one = { seats: [{ cls: "iop", buildId: "" }, { cls: "cra", buildId: "" }], arena: null, skill: 1 };
+    const one = { seats: [{ cls: "iop", buildId: "" }, { cls: "cra", buildId: "" }], arena: null };
     const three = resized(one, 3, all, classes, 200, () => 0.4);
     expect(three.seats.slice(0, 2)).toEqual(one.seats);
     expect(new Set(three.seats.map((s) => s.cls)).size).toBe(6);
@@ -39,7 +39,7 @@ describe("who fights", () => {
     for (const i of [1, 3, 5]) expect(three.seats.map((s) => s.cls)).not.toContain(again.seats[i].cls);
   });
   it("brings the teammates of last time back, on the side of the player", () => {
-    const one = { seats: [{ cls: "iop", buildId: "" }, { cls: "cra", buildId: "" }], arena: null, skill: 1 };
+    const one = { seats: [{ cls: "iop", buildId: "" }, { cls: "cra", buildId: "" }], arena: null };
     const mate = { cls: "eniripsa", buildId: "x" };
     const three = resized(one, 3, [...builds.values()], classes, 200, () => 0.4, [mate]);
     expect(three.seats[2]).toEqual(mate);
@@ -56,7 +56,7 @@ describe("who fights", () => {
     // Too new for the tournaments, or nobody left that suits: anybody.
     expect(goodWith(["bellaphone"], classes)).toEqual(classes);
     expect(goodWith(["iop"], ["enutrof"])).toEqual(["enutrof"]);
-    const one = { seats: [{ cls: "cra", buildId: "" }, { cls: "iop", buildId: "" }], arena: null, skill: 1 };
+    const one = { seats: [{ cls: "cra", buildId: "" }, { cls: "iop", buildId: "" }], arena: null };
     for (let i = 0; i < 20; i++) expect(goodWith(["iop"], classes)).toContain(resized(one, 2, [...builds.values()], classes, 200, () => i / 20).seats[3].cls);
   });
 });

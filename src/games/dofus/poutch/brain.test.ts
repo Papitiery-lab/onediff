@@ -135,17 +135,13 @@ describe("the computer", () => {
     expect(d.over).not.toBeNull();
     expect(foesOf(d, d.over!).find((u) => u.hero)).toBeUndefined();
   }, 20000);
-  it("plays less well when asked to go easy, but still plays", () => {
-    const left = (skill: number) => CLASSES.reduce((n, c) => {
+  it("uses most of its AP with every class", () => {
+    for (const c of CLASSES) {
       const d = duel(hero(c), hero(11, { life: 9000 }));
-      const acts = think(d, { ms: 400, skill });
-      expect([c, acts.length > 0]).toEqual([c, true]);
       let now = d;
-      expect([c, acts.reduce((n, a) => n + ("spell" in a && a.who === heroId(0) ? spellIn(d, a.who, a.spell)!.ap : 0), 0) <= (skill < 1 ? 6 : 99)]).toEqual([c, true]);
-      for (const a of acts) now = "walk" in a ? walkIn(now, a.who, a.walk)!.duel : castIn(now, a.who, spellIn(now, a.who, a.spell)!, a.aim, null).duel;
-      return n + 9000 - unitOf(now, heroId(1))!.hp;
-    }, 0);
-    expect(left(0.5)).toBeLessThan(left(1) * 0.8);
+      for (const a of think(d, { ms: 400 })) now = "walk" in a ? walkIn(now, a.who, a.walk)!.duel : castIn(now, a.who, spellIn(now, a.who, a.spell)!, a.aim, null).duel;
+      expect([c, unitOf(now, heroId(0))!.ap <= unitOf(d, heroId(0))!.ap / 3]).toEqual([c, true]);
+    }
   }, 60000);
   it("lays its traps and its glyphs, shields itself and takes AP or MP away", () => {
     let traps = 0, glyphs = 0, shields = 0, taken = 0;

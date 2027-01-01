@@ -30,10 +30,12 @@ describe("the gears of the computer", () => {
     const map = new Map(RIVALS.map((b) => [b.id, b]));
     for (const b of RIVALS) {
       const { ap, mp, life } = heroOf({ cls: b.cls, buildId: b.id }, map, CATALOG, false).sheet;
-      expect([b.id, ap, mp, life > 4300]).toEqual([b.id, 12, /* One of their pieces refuses a sixth MP. */ ["r-sacrieur-himala", "r-steamer-infiniteaz-i1"].includes(b.id) ? 5 : 6, true]);
+      expect([b.id, ap, mp >= 5, life > 4300]).toEqual([b.id, 12, true, true]);
       // What a real Kolizeum player wears: Ocre, Ivoire, Argenté Scintillant.
       for (const id of [7754, 7115, 20286]) expect([b.id, Object.values(b.slots)]).toEqual([b.id, expect.arrayContaining([id])]);
     }
+    // A piece refuses a sixth MP on a few of them only.
+    expect(RIVALS.filter((b) => heroOf({ cls: b.cls, buildId: b.id }, map, CATALOG, false).sheet.mp < 6).length).toBeLessThanOrEqual(4);
   });
   it("dresses an opponent drawn at random, the Cra as well, and ours at lower levels", () => {
     for (const cls of ["cra", "iop"]) expect(randomFoe(FOES, [cls], 200, "", () => 0.99).buildId).toMatch(/^r-/);

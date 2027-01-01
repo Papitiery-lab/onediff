@@ -55,7 +55,7 @@ const STEP = 950;
 /** Shorter with four or six players, where most turns are the computer's. */
 const [TEAM_THINK, TEAM_STEP] = [600, 700];
 /** The same, once the player asked for quicker turns. The choice stays for the next fights. */
-const [FAST_THINK, FAST_STEP] = [250, 130];
+const FAST_STEP = 130;
 const FAST_KEY = "1diff:dofus:rapide";
 /** Times it may think again in a turn, when a draw of the dice spoils its plan. */
 const PLANS = 3;
@@ -117,7 +117,7 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved, edit }: Seat & { 
   const [seenEnd, setSeenEnd] = useState(false);
   const [muted, setMute] = useState(false);
   const [fast, setFast] = useState(false);
-  const think = fast ? FAST_THINK : team ? TEAM_THINK : THINK;
+  const think = team ? TEAM_THINK : THINK;
   /** The turn of the computer: how many times it thought, and what is left to play (null while it thinks). */
   const [npc, setNpc] = useState<{ plans: number; queue: Act[] | null }>({ plans: 1, queue: null });
   const [topRef, topH] = useHeight();
@@ -149,9 +149,9 @@ function Fight({ setup, onFight, onPoutch, cat, builds, saved, edit }: Seat & { 
       const hear = ({ data }: MessageEvent<Answer>) => { if (data.id !== id) return; w.removeEventListener("message", hear); ok(data.acts); };
       w.addEventListener("message", hear);
       w.addEventListener("error", no, { once: true });
-      w.postMessage({ id, duel: d, ms: think, skill: setup.skill, alone: true } satisfies Question);
+      w.postMessage({ id, duel: d, ms: think, alone: true } satisfies Question);
     });
-    const here = async () => thinkHere(d, { ms: think / 3, skill: setup.skill, alone: true });
+    const here = async () => thinkHere(d, { ms: think / 3, alone: true });
     const { acts, way } = await firstAnswer([...(silent.current ? [] : [{ ask: inWorker, wait: think + PATIENCE }]), { ask: here, wait: think + PATIENCE }]);
     if (!silent.current && way !== 0) { silent.current = true; engine.current?.terminate(); engine.current = null; }
     return acts;

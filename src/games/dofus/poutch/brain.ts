@@ -462,7 +462,7 @@ function aimsOf(d: Duel, u: Unit, s: SimSpell, j: Judge): Cell[] {
 }
 
 /** The best turn found for one fighter before `stop`. */
-function search(start: Duel, id: number, j: Judge, stop: number, skill = 1): Node {
+function search(start: Duel, id: number, j: Judge, stop: number): Node {
   const first = unitOf(start, id)!;
   const pool = first.spells.filter((s) => usable(s) && s.level <= (first.atk.level ?? 200) && (s.hits.length || s.buffs.length || s.gifts.length || s.moves.length || s.summon || s.extras.length || s.glyphs.length || s.trap || s.script));
   /** Each depth has its share of the time: a crowded board must not use it all on the first cast. */
@@ -480,14 +480,13 @@ function search(start: Duel, id: number, j: Judge, stop: number, skill = 1): Nod
   /** What each spell brought at best for one AP: to complete a turn when time is over. */
   const gains = new Map<SimSpell, number>();
   // Going easy: part of the AP stays unused.
-  const allowed = skill < 1 ? Math.max(4, Math.round(first.ap * skill)) : Infinity;
   const casts = (n: Node): Node[] => {
     const u = unitOf(n.d, id);
     if (!u || n.d.over !== null) return [];
     const out: Node[] = [];
     for (const s of ranked) {
       if (late()) { cut = true; break; }
-      if (n.spent + costIn(n.d, u, s) > allowed || limitIn(n.d, u, s)) continue;
+      if (limitIn(n.d, u, s)) continue;
       for (const aim of aimsOf(n.d, u, s, j)) {
         if (refusalIn(n.d, id, s, aim) !== null) continue;
         const { duel, event } = castIn(n.d, id, s, aim, null);
@@ -553,7 +552,7 @@ function search(start: Duel, id: number, j: Judge, stop: number, skill = 1): Nod
         continue;
       }
       const s = u.spells.find((x) => x.id === l.spell)!;
-      if (n.spent + costIn(n.d, u, s) > allowed || refusalIn(n.d, id, s, l.aim) !== null) break;
+      if (refusalIn(n.d, id, s, l.aim) !== null) break;
       const { duel, event } = castIn(n.d, id, s, l.aim, null);
       steps.push((n = { d: duel, acts: [...n.acts, { who: id, spell: s.id, aim: l.aim }], score: j.value(duel), spent: n.spent + event.ap }));
     }
@@ -565,7 +564,7 @@ function search(start: Duel, id: number, j: Judge, stop: number, skill = 1): Nod
     const found = thrown(top, 4);
     // Stronger, or with more AP, before pushing.
     for (const s of pool) {
-      if (!s.buffs.some((b) => PRIMES.has(b.stat) && b.on !== "target" && !b.delay && b.max > 0) || costIn(start, first, s) > allowed || refusalIn(start, id, s, first.at) !== null) continue;
+      if (!s.buffs.some((b) => PRIMES.has(b.stat) && b.on !== "target" && !b.delay && b.max > 0) || refusalIn(start, id, s, first.at) !== null) continue;
       const { duel, event } = castIn(start, id, s, first.at, null);
       if (unitOf(duel, id)) found.push(...thrown({ d: duel, acts: [{ who: id, spell: s.id, aim: first.at }], score: j.value(duel), spent: event.ap }, 2));
     }
@@ -584,7 +583,7 @@ function search(start: Duel, id: number, j: Judge, stop: number, skill = 1): Nod
       let n = from;
       const go = (x: SimSpell, aim: Cell) => {
         const u = unitOf(n.d, id);
-        if (!u || n.d.over !== null || n.spent + costIn(n.d, u, x) > allowed || refusalIn(n.d, id, x, aim) !== null) return false;
+        if (!u || n.d.over !== null || refusalIn(n.d, id, x, aim) !== null) return false;
         const { duel, event } = castIn(n.d, id, x, aim, null);
         steps.push((n = { d: duel, acts: [...n.acts, { who: id, spell: x.id, aim }], score: j.value(duel), spent: n.spent + event.ap }));
         return true;
@@ -639,7 +638,7 @@ function search(start: Duel, id: number, j: Judge, stop: number, skill = 1): Nod
         more = false;
         for (const s of best) {
           const u = unitOf(now.d, id);
-          if (!u || now.spent + costIn(now.d, u, s) > allowed || limitIn(now.d, u, s)) continue;
+          if (!u || limitIn(now.d, u, s)) continue;
           // Several places to aim at: the first one allowed may bring nothing while the next one strikes.
           const from: Node = now;
           const tried = aimsOf(from.d, u, s, j).filter((c) => refusalIn(from.d, id, s, c) === null).slice(0, 4).map((aim) => {
@@ -675,8 +674,8 @@ function search(start: Duel, id: number, j: Judge, stop: number, skill = 1): Nod
   return top;
 }
 
-/** The turn of the player whose turn it is, then of its summons one after the other; of one summon when it is its turn. `alone`: nobody else, the summons will think when their turn comes. `ms`: time it may take. `skill`: 1 plays the best turn found, 0.5 uses half of its AP. */
-export function think(all: Duel, { ms, skill = 1, planned = true, alone = false }: { ms: number; skill?: number; alone?: boolean; /** Plays by the plan of its class (plans.ts). */ planned?: boolean }): Act[] {
+/** The turn of the player whose turn it is, then of its summons one after the other; of one summon when it is its turn. `alone`: nobody else, the summons will think when their turn comes. `ms`: time it may take. */
+export function think(all: Duel, { ms, planned = true, alone = false }: { ms: number; alone?: boolean; /** Plays by the plan of its class (plans.ts). */ planned?: boolean }): Act[] {
   const seat = all.playing;
   const d = veiled(all, sideOf(seat));
   const from = performance.now();
@@ -685,7 +684,7 @@ export function think(all: Duel, { ms, skill = 1, planned = true, alone = false 
   const j = judge(seat, d, planned);
   // Few spells and a short walk: a share of the time is enough.
   if (d.acting !== undefined) return unitOf(d, d.acting) ? search(d, d.acting, j, from + ms * 0.3).acts : [];
-  let best = search(d, hero, j, from + ms * 0.7, skill);
+  let best = search(d, hero, j, from + ms * 0.7);
   const acts = [...best.acts];
   if (alone) return acts;
   const mates = unitsOf(best.d).filter((u) => u.seat === seat && !u.hero && (u.mp > 0 || u.spells.some(usable)));
