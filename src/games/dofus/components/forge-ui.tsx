@@ -374,7 +374,7 @@ export function ForgeUi() {
   const second = "flex h-12 min-w-0 items-center justify-center gap-1.5 rounded-lg border border-border bg-card px-2 text-sm font-semibold hover:border-info/60 disabled:opacity-50";
   /** Phones: the actions stay within reach of the thumb, above the site's bar, until the page reaches their place. */
   const bar = "tall:sticky bottom-[calc(4rem+env(safe-area-inset-bottom))] z-20 -mx-4 space-y-1 bg-background px-4 py-2 lg:backdrop-blur-md";
-  const mini = "flex h-13 w-18 shrink-0 flex-col items-center justify-center gap-0.5 rounded-lg border border-border bg-card text-xs font-semibold hover:border-info/60";
+  const mini = "flex h-13 w-20 shrink-0 flex-col items-center justify-center gap-0.5 rounded-lg border border-border bg-card text-xs font-semibold hover:border-info/60";
   const more = (
     <>
       <button type="button" onClick={() => router.push(`/dofus/comparer?a=${save().id}`)} disabled={!worn} className={second}><ArrowLeftRight className="size-4" aria-hidden />{t("cmpDo")}</button>

@@ -88,13 +88,13 @@ export function WeaponButton({ weapon, on, hold, onPick, bind }: { weapon: SimSp
   const en = useLocale() === "en" ? 1 : 0;
   return (
     <button type="button" disabled={!weapon} aria-pressed={on} aria-label={weapon ? [`${t("poutchWeapon")} : ${weapon.name[en]}`, `${weapon.ap} ${t("stat.ap")}`, holdText(hold)].filter(Boolean).join(", ") : t("poutchNoWeapon")} onClick={onPick} {...(weapon ? bind(weapon.id) : {})}
-      className={cn("relative mb-1.5 flex w-14 shrink-0 flex-col items-center justify-center gap-1 rounded-lg border-2 bg-muted px-0.5 text-center text-[11px] leading-tight", on ? "border-info font-semibold ring-2 ring-info/50" : weapon ? "border-border hover:border-info/60" : "border-dashed border-border text-muted-foreground")}>
+      className={cn("relative mb-1.5 flex w-14 shrink-0 flex-col items-center justify-center gap-1 rounded-lg border-2 bg-muted px-0.5 text-center text-xs leading-tight", on ? "border-info font-semibold ring-2 ring-info/50" : weapon ? "border-border hover:border-info/60" : "border-dashed border-border text-muted-foreground")}>
       {weapon ? (
         <>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <span className="relative block size-11 overflow-hidden rounded-md"><img src={weapon.img} alt="" width={44} height={44} className={cn("size-11 object-contain select-none [-webkit-touch-callout:none]", faded(hold))} />{hold.why && <HoldMark hold={hold} />}</span>
           {t("poutchWeapon")}
-          <span className="absolute top-0 right-0 rounded-bl-md bg-background/90 px-1 text-[11px] leading-4 font-bold tabular-nums">{weapon.ap}</span>
+          <span className="absolute top-0 right-0 rounded-bl-md bg-background/90 px-1 text-xs leading-4 font-bold tabular-nums">{weapon.ap}</span>
         </>
       ) : t("poutchNoWeapon")}
     </button>
@@ -120,7 +120,7 @@ export function SpellList({ spells, sel, onPick, holdOf, bind, costOf, can = isU
                 <img src={s.img} alt="" width={48} height={48} loading="lazy" className={cn("size-full object-cover select-none [-webkit-touch-callout:none]", faded(hold))} />
                 {hold.why && <HoldMark hold={hold} />}
                 {s.lance && !hold.left && hold.why !== "ap" && <LanceMarks deeds={deedsOf(s)} />}
-                {!hold.left && <span className={cn("absolute right-0 rounded-tl-md bg-background/90 px-1 text-[11px] leading-4 font-bold tabular-nums", hold.why === "ap" ? "top-0 rounded-tl-none rounded-bl-md" : "bottom-0")}>{costOf(s)}</span>}
+                {!hold.left && <span className={cn("absolute right-0 rounded-tl-md bg-background/90 px-1 text-xs leading-4 font-bold tabular-nums", hold.why === "ap" ? "top-0 rounded-tl-none rounded-bl-md" : "bottom-0")}>{costOf(s)}</span>}
                 <span className="absolute top-0 left-0 flex overflow-hidden rounded-br-md text-background" aria-hidden>
                   {families(s).filter((f) => f !== "hit").map((f) => { const { icon: Icon, bg } = MARK[f]; return <span key={f} className={cn("grid size-4 place-items-center", bg)}><Icon className="size-3" /></span>; })}
                 </span>
