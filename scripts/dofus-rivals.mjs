@@ -1,6 +1,6 @@
 // Composes the gears the computer wears in a Kolizeum fight (src/games/dofus/data/rivals.json).
 // Each starts from what a creator names in a video; what the video leaves out is filled by our own gear search, and `filled` says which places.
-// All get the same means (exotic AP and MP), so that no class starts a fight poorer than another. Run it again after a new items.json: node scripts/dofus-rivals.mjs
+// All get the same means (exotic AP and MP, the Dofus and the prysmaradite of a real Kolizeum), so that no class starts a fight poorer than another. Run it again after a new items.json: node scripts/dofus-rivals.mjs
 import { readFileSync, writeFileSync } from "node:fs";
 import { createServer } from "vite";
 
@@ -10,6 +10,9 @@ const vite = await createServer({ configFile: false, server: { middlewareMode: t
 const { solve, distributePoints } = await vite.ssrLoadModule("/src/games/dofus/solver.ts");
 const { FULL_MAGE } = await vite.ssrLoadModule("/src/games/dofus/mage.ts");
 const { weighed, goal, raise } = await vite.ssrLoadModule("/src/games/dofus/forge.ts");
+
+const { wearable } = await vite.ssrLoadModule("/src/games/dofus/gallery.ts");
+const { computeBuild } = await vite.ssrLoadModule("/src/games/dofus/model.ts");
 
 const items = read("items.json");
 const classes = read("classes.json");
@@ -49,6 +52,31 @@ const SEEN = read("video-builds.json").filter((v) => v.level >= 199).map((v) => 
 /** Those that win enough against the others: 420 fights between all of them on 30/12/2026, computer against computer. Left out: the weak ones of a class that has better. */
 const KEPT = new Set(["bellaphone-maoy-h1", "cra-goatesque", "ecaflip-himala", "ecaflip-timtoobias", "eliotrope-timtoobias", "eniripsa-infi-050-1", "eniripsa-infi-050-2", "enutrof-infi-air-1v1", "enutrof-tetra-feu-1v1", "feca-tetra", "feca-tetra-srambad-1v1", "forgelance-infiniteaz-1", "forgelance-nevalon-1", "huppermage-maoy", "iop-infiniteaz-1", "iop-infiniteaz-2", "osamodas-infi-air-1v1", "ouginak-infiniteaz", "ouginak-tetrapleg-i2", "pandawa-infiniteaz-p1", "roublard-infi-r1", "sacrieur-himala", "sacrieur-spitfire", "sacrieur-infi-1", "sadida-infi-terre-1v1", "sram-infiniteaz-i1", "steamer-infiniteaz-i1", "steamer-infiniteaz-i3", "xelor-infiniteaz-i1", "xelor-infiniteaz-i3", "zobal-infi-1"]);
 
+/**
+ * What a level 200 player brings to a real Kolizeum, whatever their class: Ocre, Ivoire, Argenté Scintillant, and a prysmaradite, which most videos leave out.
+ * Without them the computer starts about 600 life short. Trophies go first, then the Dofus that matter least to it; those of KEEP go last, the first of the list the very last.
+ */
+const MUST = [32164, 20286, 7115, 7754];
+/** Dofus Vulbis, kept by who has it, and worn by who would start with 5 MP. */
+const VULBIS = 6980;
+const KEEP = [VULBIS, 694, 739, 7114, 29136, 18043];
+const PLACES = ["d1", "d2", "d3", "d4", "d5", "d6"];
+function arm(slots, must = MUST) {
+  const s = { ...slots };
+  const added = [];
+  for (const id of must) {
+    if (PLACES.some((d) => s[d] === id)) continue;
+    const kind = (d) => byId.get(s[d])?.k;
+    const cost = (d) => (s[d] == null ? 0 : kind(d) === "trophy" ? 1 : KEEP.includes(s[d]) ? 9 - KEEP.indexOf(s[d]) : 2);
+    // One prysmaradite, never two.
+    if (byId.get(id).k === "prysma" && PLACES.some((d) => kind(d) === "prysma")) continue;
+    const at = PLACES.filter((d) => !MUST.includes(s[d]) && (kind(d) !== "prysma")).sort((a, b) => cost(a) - cost(b))[0];
+    s[at] = id;
+    added.push(at);
+  }
+  return { slots: s, added };
+}
+
 const MAGE = { ...FULL_MAGE, transcend: false, exo: { ...FULL_MAGE.exo, range: false, max: 2 }, dracoAttack: false, dracoIvory: false, dracoMax: 0 };
 const out = [];
 // "all": to choose again among all of them.
@@ -72,5 +100,17 @@ for (const b of [...NAMED, ...SEEN].filter((x) => all || KEPT.has(x.id)).sort((x
   console.log(b.id.padEnd(28), `PA ${best.stats.ap} PM ${best.stats.mp} vit ${best.stats.vit}`, best.unmet.join(), best.blocked.map((i) => `BLOQUÉ ${byId.get(i).n}`).join(), JSON.stringify(best.exo ?? {}), filled.map((s) => byId.get(best.slots[s]).n).join(", "));
   out.push({ id: b.id, cls: b.cls, el: b.el, by: b.by, yt: b.yt, at: b.at, t: b.t, slots: best.slots, points, exo: best.exo, draco: best.draco, ...(filled.length && { filled }), ...((filled.length > 0 || Object.keys(best.exo ?? {}).some((k) => best.exo[k] !== b.exo?.[k])) && { ours: 1 }) });
 }
-writeFileSync(process.env.OUT ?? new URL("rivals.json", DATA), JSON.stringify([...OWN, ...out.filter((b) => BEST.includes(b.id)), ...out.filter((b) => !BEST.includes(b.id))]));
+const armed = [...OWN, ...out.filter((b) => BEST.includes(b.id)), ...out.filter((b) => !BEST.includes(b.id))].map((b) => {
+  let { slots, added } = arm(b.slots);
+  const cls = classes.find((c) => c.s === b.cls);
+  const worn = (slots) => ({ id: "g", at: "", note: "", name: b.t[0], level: 200, roll: "max", scrolls: true, cls: b.cls, points: b.points, exo: b.exo, draco: b.draco, slots });
+  if (computeBuild(worn(slots), byId, setsById, cls).stats.mp < 6) {
+    const quick = arm(b.slots, [...MUST, VULBIS]);
+    // Some pieces refuse a sixth MP.
+    if (wearable(worn(quick.slots), byId, setsById, cls) === null) ({ slots, added } = quick);
+  }
+  const filled = [...new Set([...(b.filled ?? []), ...added])];
+  return { ...b, slots, ...(b.by && filled.length && { filled, ours: 1 }) };
+});
+writeFileSync(process.env.OUT ?? new URL("rivals.json", DATA), JSON.stringify(armed));
 await vite.close();

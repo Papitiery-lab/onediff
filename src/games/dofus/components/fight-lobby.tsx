@@ -19,9 +19,6 @@ import { GearChoice } from "./gear-choice";
 import { Dummy } from "./poutch-board";
 import { ClassPicker } from "./ui";
 
-/** How well the computer plays, from the kindest. */
-const SKILLS = [0.5, 0.75, 1] as const;
-
 /** What opens below its button may be out of sight. */
 const reveal = (el: HTMLDivElement | null) => el?.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 
@@ -33,7 +30,7 @@ const lastWhole = () => { try { return localStorage.getItem(WHOLE_KEY) === "1"; 
 const keepWhole = (on: boolean) => { try { localStorage.setItem(WHOLE_KEY, on ? "1" : "0"); } catch {} };
 /** A first fight: the character of the Poutch against someone drawn at random. */
 export const newSetup = (me: Fighter, builds: ReadonlyMap<string, AnyBuild>, cat: Catalog, arena: number | null): Setup =>
-  ({ seats: [me, randomFoe(FOES, cat.classes.map((c) => c.s), builds.get(me.buildId)?.level ?? 200, me.cls, Math.random)], arena: arena ?? ARENAS[0].id, skill: SKILLS[1], whole: lastWhole() });
+  ({ seats: [me, randomFoe(FOES, cat.classes.map((c) => c.s), builds.get(me.buildId)?.level ?? 200, me.cls, Math.random)], arena: arena ?? ARENAS[0].id, whole: lastWhole() });
 
 /** The teammates of the last fight, kept in the browser: a duo that plays together finds itself again. */
 const MATES_KEY = "1diff:dofus:coequipiers";
@@ -185,7 +182,7 @@ export function FightLobby({ mode, first, cat, builds, saved, onEdit, onPoutch, 
         {plays(setup, who) && (
           <>
             <button type="button" onClick={() => setSpells(!spells)} aria-expanded={spells} className="flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-white/25 px-3 text-sm font-semibold hover:border-white/50 aria-expanded:border-info"><Sparkles className="size-4" aria-hidden />{t("spellsChange")}<ChevronDown className={cn("size-4 transition-transform", spells && "rotate-180")} aria-hidden /></button>
-            {spells && <SpellPicker build={{ ...newBuild(""), ...(mine as Build | null), cls: f.cls, spells: !mine?.cls || mine.cls === f.cls ? mine?.spells : undefined, deck: mine?.cls === f.cls ? mine.deck : undefined }} name={mine ? buildName(mine, lang) : t("poutchNoGear")} cat={cat} onChange={(l) => onEdit(mine, f.cls, l, "spells", (id) => setSetup((s) => ({ ...s, seats: s.seats.map((x, i) => (i === who ? { ...x, buildId: id } : x)) })))} />}
+            {spells && <SpellPicker fight={setup.seats.length > 2 ? "team" : "solo"} build={{ ...newBuild(""), ...(mine as Build | null), cls: f.cls, spells: !mine?.cls || mine.cls === f.cls ? mine?.spells : undefined, deck: mine?.cls === f.cls ? mine.deck : undefined }} name={mine ? buildName(mine, lang) : t("poutchNoGear")} cat={cat} onChange={(l) => onEdit(mine, f.cls, l, "spells", (id) => setSetup((s) => ({ ...s, seats: s.seats.map((x, i) => (i === who ? { ...x, buildId: id } : x)) })))} />}
           </>
         )}
       </div>
@@ -208,10 +205,7 @@ export function FightLobby({ mode, first, cat, builds, saved, onEdit, onPoutch, 
               <div className="grid grid-cols-2 items-start gap-2 sm:gap-3">{size > 1 ? <>{side(0)}{side(1)}</> : <>{fighter(0)}{fighter(1)}</>}</div>
               {typeof open === "number" && <div key={open} ref={reveal} className="scroll-mt-2">{editor(open)}</div>}
               <div className="grid gap-2 sm:grid-cols-[1fr_auto] sm:gap-3">
-                <div className={cn(GLASS, "flex flex-wrap items-center gap-1.5 p-1.5")} role="radiogroup" aria-label={t("koliSkill")}>
-                  <span className="px-1.5 text-sm max-sm:w-full max-sm:pt-0.5 max-sm:font-semibold">{t("koliSkill")}</span>
-                  {SKILLS.map((k, i) => <button key={k} type="button" role="radio" aria-checked={setup.skill === k} onClick={() => setSetup({ ...setup, skill: k })} className={cn("h-11 flex-1 rounded-lg px-2 text-sm font-semibold", setup.skill === k ? "bg-info text-white" : "bg-white/10 hover:bg-white/20")}>{t(`koliSkill_${i as 0 | 1 | 2}`)}</button>)}
-                </div>
+                <p className={cn(GLASS, "flex min-h-14 items-center gap-3 px-3 py-2 text-sm leading-snug")}><Swords className="size-5 shrink-0 text-info" aria-hidden /><span>{t("koliLevel")}</span></p>
                 <button type="button" onClick={() => setOpen(open === "arena" ? null : "arena")} aria-expanded={open === "arena"} className={cn(GLASS, "flex min-h-14 items-center gap-3 px-3 hover:border-white/50 aria-expanded:border-info")}>
                   <ArenaPlan arena={arena} className="h-11 w-14" /><b className="flex-1 text-left text-sm">{arena ? t("poutchArena", { n: arena.name }) : t("poutchTraining")}</b><ChevronDown className={cn("size-4 transition-transform", open === "arena" && "rotate-180")} aria-hidden />
                 </button>

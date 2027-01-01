@@ -8,12 +8,14 @@ import type { SimSpell } from "./spells";
 
 const LETTER: Record<ElementKey, string> = { str: "e", int: "f", cha: "w", agi: "a" };
 
-/** The choices a class has: a spell with its variant, in the order they are learned. The six lineage spells are one choice. */
+/** The choices a class has: a spell with its variant, in the order they are learned, then the common spells, which come in pairs too. The six lineage spells are one choice. */
 export function choicesOf(spells: SimSpell[]): SimSpell[][] {
+  const common = spells.filter((s) => s.common);
   const own = spells.filter((s) => !s.common && !s.weapon);
   const first = own.filter((s) => s.variantOf === undefined && !s.lineage).map((s) => [s, ...own.filter((v) => v.variantOf === s.id)]);
   const lineage = own.filter((s) => s.lineage);
-  return [...first, ...(lineage.length ? [lineage] : [])].sort((a, b) => a[0].level - b[0].level);
+  return [...first, ...(lineage.length ? [lineage] : [])].sort((a, b) => a[0].level - b[0].level)
+    .concat(common.filter((s) => s.variantOf === undefined).map((s) => [s, ...common.filter((v) => v.variantOf === s.id)]));
 }
 
 /** The spells a class is known for, taken over the other one of their pair: Mot Alchimique, which brings the vials of the Eniripsa. */
@@ -48,7 +50,9 @@ function auto(choice: SimSpell[], el: readonly ElementKey[], played: boolean, pu
 export function takenIn(choice: SimSpell[], picks: readonly number[] | undefined, el: readonly ElementKey[], level: number, played = true, push = 0): SimSpell {
   const known = choice.filter((s) => s.level <= level);
   if (!known.length) return choice[0];
-  return picks ? (known.find((s) => picks.includes(s.id)) ?? known[0]) : auto(known, el, played, push);
+  const said = picks && known.find((s) => picks.includes(s.id));
+  // A build that chose its spells before the common ones had a choice says nothing of them.
+  return said ?? (picks && !choice[0].common ? known[0] : auto(known, el, played, push));
 }
 
 /** The elements a build is made for: those its player said, else those of its stats. */
@@ -57,28 +61,28 @@ export const elementsIn = (sheet: Pick<Sheet, "atk">, mode?: Build["mode"]): Ele
   return mode?.el?.length ? mode.el : elementsOf({ str: c.earth, int: c.fire, cha: c.water, agi: c.air, dmgEarth: d.earth, dmgFire: d.fire, dmgWater: d.water, dmgAir: d.air });
 };
 
-/** Everything a fighter has at hand: one spell of each choice, and the common ones. The choices of a build only count for its own class. `played`: false for the computer, which makes more of the other spell. */
+/** Everything a fighter has at hand: one spell of each choice, the common ones included. The choices of a build only count for its own class. `played`: false for the computer, which makes more of the other spell. */
 export function takenBy(spells: SimSpell[], build: Pick<Build, "cls" | "spells" | "mode"> | null, cls: string, sheet: Pick<Sheet, "atk">, played = true): SimSpell[] {
   const picks = build?.cls === cls ? build.spells : undefined;
   const level = sheet.atk.level ?? 200;
   const el = elementsIn(sheet, build?.mode);
   const taken = new Set(choicesOf(spells).map((c) => takenIn(c, picks, el, level, played, sheet.atk.pushDamage).id));
-  return spells.filter((s) => s.level <= level && (s.common || s.weapon || taken.has(s.id)));
+  return spells.filter((s) => s.level <= level && (s.weapon || taken.has(s.id)));
 }
 
-/** The picks once the player takes this spell in its choice. */
+/** The picks once the player takes this spell in its choice: the variants, and both spells of the common pairs (see `takenIn`). */
 export const pick = (choices: SimSpell[][], taken: ReadonlySet<number>, id: number): number[] =>
-  choices.flatMap((c) => { const s = c.some((x) => x.id === id) ? c.find((x) => x.id === id) : c.find((x) => taken.has(x.id)); return s && s !== c[0] ? [s.id] : []; });
+  choices.flatMap((c) => { const s = c.some((x) => x.id === id) ? c.find((x) => x.id === id) : c.find((x) => taken.has(x.id)); return s && (s !== c[0] || s.common) ? [s.id] : []; });
 
-/** In the bar: the best spells of the build first, in their order, then the others as they are learned. */
-export const inBar = (deck: readonly number[] | undefined) => (a: SimSpell, b: SimSpell): number => {
+/** In the bar: the best spells of the build first, in their order, then the most useful (`worth`, see order.ts), then as they are learned. */
+export const inBar = (deck: readonly number[] | undefined, worth?: ReadonlyMap<number, number>) => (a: SimSpell, b: SimSpell): number => {
   const rank = (s: SimSpell) => { const i = deck?.indexOf(s.id) ?? -1; return i < 0 ? 999 : i; };
-  return rank(a) - rank(b) || a.level - b.level;
+  return rank(a) - rank(b) || (worth?.get(b.id) ?? 0) - (worth?.get(a.id) ?? 0) || a.level - b.level;
 };
 /** The picks and the order that put these spells in the bar: the other pairs keep what they had. */
 export function withDeck(choices: SimSpell[][], taken: ReadonlySet<number>, deck: readonly number[]): { spells: number[]; deck: number[] } {
   const now = new Set(choices.map((c) => (c.find((s) => deck.includes(s.id)) ?? c.find((s) => taken.has(s.id)) ?? c[0]).id));
-  return { spells: choices.flatMap((c) => { const s = c.find((x) => now.has(x.id))!; return s === c[0] ? [] : [s.id]; }), deck: [...deck] };
+  return { spells: choices.flatMap((c) => { const s = c.find((x) => now.has(x.id))!; return s === c[0] && !s.common ? [] : [s.id]; }), deck: [...deck] };
 }
 /** The same order once one spell of a pair takes the place of the other. */
 export const swapped = (choices: SimSpell[][], deck: readonly number[] | undefined, id: number): number[] | undefined => deck?.map((d) => (choices.some((c) => c.some((s) => s.id === d) && c.some((s) => s.id === id)) ? id : d));
