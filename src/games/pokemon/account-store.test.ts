@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cleanEntries, cleanGone } from "./account-store";
+import { cleanEntries, cleanGone, savedAt } from "./account-store";
 
 const ok = () => true;
 describe("account store", () => {
@@ -19,6 +19,16 @@ describe("account store", () => {
   it("drops entries the check refuses and the ones that are too big", () => {
     expect(cleanEntries([{ id: "abcd", at: "", sets: [1, 2, 3, 4, 5, 6, 7] }], 5, (e) => Array.isArray(e.sets) && e.sets.length <= 6)).toEqual([]);
     expect(cleanEntries([{ id: "abcd", at: "", pad: "x".repeat(70_000) }], 5, ok)).toEqual([]);
+  });
+});
+
+describe("the date an entry is saved under", () => {
+  const now = Date.parse("2027-01-02T12:00:00Z");
+  it("is its last change, never later than now", () => {
+    expect(savedAt({ id: "abcd", at: "2026-12-25T10:00:00Z" }, now)).toBe("2026-12-25T10:00:00.000Z");
+    expect(savedAt({ id: "abcd", at: "2026-12-25T10:00:00Z", edited: "2027-01-01T10:00:00Z" }, now)).toBe("2027-01-01T10:00:00.000Z");
+    expect(savedAt({ id: "abcd", at: "2026-12-25T10:00:00Z", edited: "2030-01-01T10:00:00Z" }, now)).toBe("2027-01-02T12:00:00.000Z");
+    expect(savedAt({ id: "abcd", at: "x", edited: 3 }, now)).toBe("2027-01-02T12:00:00.000Z");
   });
 });
 

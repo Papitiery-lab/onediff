@@ -15,6 +15,20 @@ describe("mergeById", () => {
   });
 });
 
+describe("an entry whose date is not that of its last change", () => {
+  const f = { id: "a", at: "2026-12-25T10:00:00Z", win: true };
+  it("keeps the corrected copy, from either side", () => {
+    const fixed = { ...f, win: false, edited: "2026-12-26T10:00:00Z" };
+    expect(mergeById([f], [fixed])[0].win).toBe(false);
+    expect(mergeById([fixed], [f])[0].win).toBe(false);
+  });
+  it("comes back when its deletion is undone", () => {
+    const gone = [{ id: "a", at: "2026-12-26T10:00:00Z" }];
+    expect(mergeLists([f], [], gone)).toEqual([]);
+    expect(mergeLists([{ ...f, edited: "2026-12-26T10:00:05Z" }], [], gone)).toHaveLength(1);
+  });
+});
+
 describe("deletions", () => {
   const e = (id: string, at: string) => ({ id, at });
   it("keeps a deleted entry deleted when another device still has it", () => {

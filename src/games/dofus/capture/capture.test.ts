@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cleanFight, paceOf, sourcesOf, type Fight } from "../fights";
+import { cleanFight, corrected, paceOf, sourcesOf, type Fight } from "../fights";
 import { HEADS, MARKS } from "./data";
 import { alreadyIn, draftOf, likelyMe, reportOf, sameFight, whenOf } from "./draft";
 import { readReport, readSummary, type Picture, type Report } from "./read";
@@ -152,5 +152,19 @@ describe("where the damage comes from", () => {
     expect(clean(split)).toEqual({ secs: 201, split });
     expect(clean({ ...split, push: -1 })).toEqual({ secs: 201 });
     expect(clean({ push: 4 })).toEqual({ secs: 201 });
+  });
+});
+
+describe("correcting a fight", () => {
+  const now = Date.parse("2027-01-02T09:00:00Z");
+  const old = fight("aaaaaa", true, { secs: 503, turns: 5, dealt: [1, 2, 3, 4] });
+  it("changes what is given, says when, and keeps the rest", () => {
+    const f = corrected(old, { win: false, note: "x", buildId: undefined }, now);
+    expect(f).toEqual({ ...old, win: false, note: "x", edited: "2027-01-02T09:00:00.000Z" });
+    expect(cleanFight(f)).toEqual(f);
+  });
+  it("lets the numbers of the players go when the mode changes, not the length", () => {
+    expect(corrected(old, { mode: "1v1" }, now).facts).toEqual({ secs: 503, turns: 5 });
+    expect(corrected(old, { mode: "1v1", facts: { dealt: [5, 6] } }, now).facts).toEqual({ dealt: [5, 6] });
   });
 });
