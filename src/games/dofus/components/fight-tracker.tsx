@@ -2,22 +2,23 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { Plus, Trash2 } from "lucide-react";
+import { Pencil, Trash2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { toast } from "@/components/common/toaster";
 import { Sparkline } from "@/components/common/sparkline";
 import { SectionTitle } from "@/components/common/section-title";
-import { ClassPicker, SegmentedButtons } from "./ui";
-import { fightStats, MODES, OPPONENTS, paceOf, rate, type Fight, type Mode, type Pace, type Split, type Tally } from "../fights";
+import { SegmentedButtons } from "./ui";
+import { corrected, fightStats, MODES, OPPONENTS, paceOf, rate, type Fight, type Mode, type Pace, type Split, type Tally } from "../fights";
 import { DOFUS_ANKAMA_ART } from "@/core/site/features";
 import { CaptureBox, clockText, type Shot } from "./capture-box";
+import { FIELD, FightEdit } from "./fight-edit";
 import { FightRhythm } from "./fight-rhythm";
 import { FightSources } from "./fight-sources";
+import { activeOf, FightTeams } from "./fight-teams";
 import { LAST_KEY, newId, useBuilds, useFights } from "./my-data";
 import { read } from "@/games/pokemon/components/my-data";
 
 export type ClassOption = { slug: string; name: string; img: string };
-const FIELD = "h-10 w-full rounded-lg border border-border bg-background px-3 text-sm text-foreground";
 
 /** Kolizéum log: a two-tap form, the list of fights and the figures that come out of it. Everything is typed by the player. */
 export function FightTracker({ classes }: { classes: ClassOption[] }) {
@@ -39,6 +40,8 @@ export function FightTracker({ classes }: { classes: ClassOption[] }) {
   const [hero, setHero] = useState("");
   // What a capture filled in, until the fight is saved.
   const [shot, setShot] = useState<Shot | null>(null);
+  // The fight being corrected.
+  const [editing, setEditing] = useState("");
   const byClass = useMemo(() => new Map(classes.map((c) => [c.slug, c])), [classes]);
 
   useEffect(() => {
@@ -64,7 +67,7 @@ export function FightTracker({ classes }: { classes: ClassOption[] }) {
     setOpp([d.opp[0] ?? "", d.opp[1] ?? "", d.opp[2] ?? ""]);
   };
 
-  const addSplit = (id: string, split: Split) => update((cur) => cur.map((f) => (f.id === id ? { ...f, facts: { ...f.facts, split } } : f)));
+  const addSplit = (id: string, split: Split) => update((cur) => cur.map((f) => (f.id === id ? corrected(f, { facts: { ...f.facts, split } }, Date.now()) : f)));
   const log = (win: boolean) => {
     const n = OPPONENTS[mode];
     const r = Number(rating);
@@ -84,13 +87,14 @@ export function FightTracker({ classes }: { classes: ClassOption[] }) {
     setSlot(null);
     setOppName("");
     setNote("");
-    toast(win ? t("fightWin") : t("fightLoss"));
+    // A slip of the finger is put right at once.
+    toast(win ? t("fightWin") : t("fightLoss"), { label: t("fightEdit"), run: () => { setFilter("all"); setHero(""); setEditing(fight.id); } });
   };
 
   /** Deleted at once, with a way back: the fight returns to its place in the list. */
   const drop = (f: Fight) => {
     update((cur) => cur.filter((x) => x.id !== f.id));
-    toast(t("fightDeleted"), { label: t("undo"), run: () => update((cur) => [...cur.filter((x) => x.id !== f.id), f].sort((a, b) => b.at.localeCompare(a.at))) });
+    toast(t("fightDeleted"), { label: t("undo"), run: () => update((cur) => [...cur.filter((x) => x.id !== f.id), corrected(f, {}, Date.now())].sort((a, b) => b.at.localeCompare(a.at))) });
   };
 
   // The player's own classes, most played first: each one is a character to look at alone.
@@ -126,52 +130,13 @@ export function FightTracker({ classes }: { classes: ClassOption[] }) {
       </span>
     </li>
   );
-  // One grid of classes for everybody: the player, then the teammates, then the opponents.
-  const size = OPPONENTS[mode];
-  const places = [mine, ...ally.slice(0, size - 1), ...opp.slice(0, size)];
-  const empty = places.indexOf("");
-  const active = slot ?? (empty < 0 ? null : empty);
-  const pick = (v: string) => {
-    if (active === null) return;
-    // The class already there, tapped again, is taken off.
-    const next = places[active] === v ? "" : v;
-    if (active === 0) setMine(next);
-    else if (active < size) setAlly((a) => a.map((x, k) => (k === active - 1 ? next : x)));
-    else setOpp((o) => o.map((x, k) => (k === active - size ? next : x)));
-    setSlot(null);
-  };
-  const placeName = (i: number) => (i === 0 ? t("myClass") : i < size ? t("allySlot", { n: i }) : t("oppSlot", { n: i - size + 1 }));
-  const place = (i: number) => {
-    const c = byClass.get(places[i]);
-    const on = active === i;
-    return (
-      <button key={i} type="button" onClick={() => setSlot(on && slot !== null ? null : i)} aria-pressed={on} aria-label={`${placeName(i)} : ${c ? c.name : t("tapClass")}`} className={cn("flex h-16 min-w-0 flex-col items-center justify-center gap-0.5 rounded-lg border bg-background px-1 text-xs", on ? "border-brand ring-1 ring-brand" : "border-border hover:border-brand/50")}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        {c ? <img src={c.img} alt="" width={32} height={32} className="size-8 object-contain" /> : <Plus className="size-5 text-muted-foreground" aria-hidden />}
-        <span className={cn("max-w-full truncate", c ? "font-medium" : "text-muted-foreground")}>{c ? c.name : i === 0 ? t("me") : i < size ? t("ally") : t("foe")}</span>
-      </button>
-    );
-  };
+  const active = activeOf({ mode, mine, ally, opp }, slot);
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)]">
       <section className="space-y-3 self-start rounded-xl border border-border bg-card p-4" aria-label={t("addFight")}>
         <SectionTitle>{t("addFight")}</SectionTitle>
-        {DOFUS_ANKAMA_ART && ready && <CaptureBox fights={fights} shot={shot} mine={mine} ally={ally} classes={classes} onFill={fill} onMore={addSplit} />}
-        <SegmentedButtons label={t("mode")} value={mode} onChange={setMode} items={MODES.map((m) => ({ id: m, label: m }))} />
-        <div className={cn("grid gap-3", size === 1 && "grid-cols-2")}>
-          {[0, 1].map((side) => (
-            <div key={side} role="group" aria-label={t(size === 1 ? (side ? "oppClass" : "myClass") : side ? "foeTeam" : "myTeam")} className="space-y-1.5">
-              <p className="text-xs font-medium text-muted-foreground">{t(size === 1 ? (side ? "oppClass" : "myClass") : side ? "foeTeam" : "myTeam")}</p>
-              <div className="grid gap-2" style={{ gridTemplateColumns: `repeat(${size}, minmax(0, 1fr))` }}>{Array.from({ length: size }, (_, k) => place(side * size + k))}</div>
-            </div>
-          ))}
-        </div>
-        {active !== null && (
-          <div className="space-y-1.5">
-            <p className="text-sm font-semibold" aria-live="polite">{t("pickFor", { who: placeName(active) })}</p>
-            <ClassPicker names label={placeName(active)} classes={classes} value={places[active]} onChange={pick} />
-          </div>
-        )}
+        {DOFUS_ANKAMA_ART && ready && <CaptureBox fights={fights} shot={shot} mine={mine} ally={ally} classes={classes} onFill={fill} onMore={addSplit} quiet={Boolean(editing)} />}
+        <FightTeams value={{ mode, mine, ally, opp }} slot={slot} setSlot={setSlot} classes={classes} onChange={(v) => { setMode(v.mode); setMine(v.mine); setAlly(v.ally); setOpp(v.opp); }} />
         <details className="rounded-lg border border-border p-3">
           <summary className="cursor-pointer text-sm font-medium">{t("moreDetails")}</summary>
           <div className="mt-3 space-y-2">
@@ -191,10 +156,10 @@ export function FightTracker({ classes }: { classes: ClassOption[] }) {
           </div>
         </details>
         <div className={cn("grid grid-cols-2 gap-2", active === null && "sticky bottom-[4.75rem] z-10 -mx-4 border-t border-border bg-card/95 px-4 py-3 backdrop-blur-md [@media(max-height:500px)]:static lg:static lg:mx-0 lg:border-0 lg:bg-transparent lg:p-0")}>
-          <button type="button" disabled={waiting} onClick={() => log(true)} className={cn("disabled:opacity-50 btn-press h-12 bg-brand font-bold text-on-brand", shot?.draft?.win && "ring-2 ring-info ring-offset-2 ring-offset-card")}>
+          <button type="button" disabled={waiting} onClick={() => log(true)} className={cn("disabled:opacity-50 h-12 rounded-lg border-2 border-brand font-bold hover:bg-brand/15", shot?.draft?.win && "ring-2 ring-info ring-offset-2 ring-offset-card")}>
             {t("won")}
           </button>
-          <button type="button" disabled={waiting} onClick={() => log(false)} className={cn("h-12 disabled:opacity-50 rounded-lg border border-border font-bold hover:bg-muted", shot?.draft?.win === false && "ring-2 ring-info ring-offset-2 ring-offset-card")}>
+          <button type="button" disabled={waiting} onClick={() => log(false)} className={cn("h-12 disabled:opacity-50 rounded-lg border-2 border-brand font-bold hover:bg-brand/15", shot?.draft?.win === false && "ring-2 ring-info ring-offset-2 ring-offset-card")}>
             {t("lost")}
           </button>
         </div>
@@ -303,7 +268,15 @@ export function FightTracker({ classes }: { classes: ClassOption[] }) {
             <section className="space-y-2">
               <SectionTitle>{t("history")}</SectionTitle>
               <ul className="divide-y divide-border rounded-xl border border-border bg-card">
-                {shown.slice(0, 50).map((f) => (
+                {shown.slice(0, 50).map((f) => (f.id === editing ? (
+                  <li key={f.id}>
+                    <FightEdit fight={f} others={fights.filter((x) => x.id !== f.id)} classes={classes} builds={builds} onCancel={() => setEditing("")} onSave={(next) => {
+                      update((cur) => cur.map((x) => (x.id === f.id ? corrected(x, next, Date.now()) : x)).sort((a, b) => b.at.localeCompare(a.at)));
+                      setEditing("");
+                      toast(t("fightSaved"), { label: t("undo"), run: () => update((cur) => cur.map((x) => (x.id === f.id ? { ...f, edited: new Date().toISOString() } : x)).sort((a, b) => b.at.localeCompare(a.at))) });
+                    }} />
+                  </li>
+                ) : (
                   <li key={f.id} className="flex items-center gap-3 p-3 text-sm">
                     <span className={cn("grid size-7 shrink-0 place-items-center rounded text-xs font-bold", f.win ? "bg-brand text-on-brand" : "bg-muted text-muted-foreground")}>{f.win ? t("winsShort") : t("lossesShort")}</span>
                     <div className="min-w-0 flex-1">
@@ -324,11 +297,14 @@ export function FightTracker({ classes }: { classes: ClassOption[] }) {
                         {f.note ? ` · ${f.note}` : ""}
                       </p>
                     </div>
-                    <button type="button" aria-label={t("delete")} onClick={() => drop(f)} className="grid size-8 place-items-center rounded-lg text-muted-foreground hover:bg-danger/10 hover:text-danger">
+                    <button type="button" aria-label={t("fightEdit")} title={t("fightEdit")} onClick={() => setEditing(f.id)} className="-mr-2 grid size-10 place-items-center rounded-lg text-muted-foreground hover:bg-info/10 hover:text-info">
+                      <Pencil className="size-4" aria-hidden />
+                    </button>
+                    <button type="button" aria-label={t("delete")} title={t("delete")} onClick={() => drop(f)} className="grid size-10 place-items-center rounded-lg text-muted-foreground hover:bg-danger/10 hover:text-danger">
                       <Trash2 className="size-4" aria-hidden />
                     </button>
                   </li>
-                ))}
+                )))}
               </ul>
             </section>
           </>

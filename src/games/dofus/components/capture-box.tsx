@@ -33,7 +33,7 @@ async function pixels(file: Blob) {
 }
 
 /** Fills the form from captures of the end screen: picked, pasted or dropped, one after the other. Nothing leaves the device. */
-export function CaptureBox({ fights, shot, mine, ally, classes, onFill, onMore }: { fights: Fight[]; /** The capture in the form, waiting to be confirmed. */ shot: Shot | null; /** Class and teammates in the form, kept from the last fight. */ mine: string; ally: string[]; classes: ClassOpt[]; onFill: (next: Shot | null) => void; onMore: (id: string, split: Split) => void }) {
+export function CaptureBox({ fights, shot, mine, ally, classes, onFill, onMore, quiet, asked = true }: { fights: Fight[]; /** The capture in the form, waiting to be confirmed. */ shot: Shot | null; /** Class and teammates in the form, kept from the last fight. */ mine: string; ally: string[]; classes: ClassOpt[]; onFill: (next: Shot | null) => void; onMore?: (id: string, split: Split) => void; /** The result is still to be tapped: off when a fight is corrected, its result is already there. */ asked?: boolean; /** Another box is open: what is pasted goes there. */ quiet?: boolean }) {
   const t = useTranslations("Dofus");
   const [queue, setQueue] = useState<File[]>([]);
   const [busy, setBusy] = useState(false);
@@ -48,6 +48,7 @@ export function CaptureBox({ fights, shot, mine, ally, classes, onFill, onMore }
     if (l.length) { setTrouble(null); setMore(false); setQueue((q) => [...q, ...l].slice(0, 30)); }
   };
   useEffect(() => {
+    if (quiet) return;
     const paste = (e: ClipboardEvent) => {
       const files = [...(e.clipboardData?.files ?? [])];
       if (!files.length) return;
@@ -56,7 +57,7 @@ export function CaptureBox({ fights, shot, mine, ally, classes, onFill, onMore }
     };
     window.addEventListener("paste", paste);
     return () => window.removeEventListener("paste", paste);
-  }, []);
+  }, [quiet]);
 
   // The next capture waits until the one in the form is saved or taken off.
   useEffect(() => {
@@ -84,7 +85,7 @@ export function CaptureBox({ fights, shot, mine, ally, classes, onFill, onMore }
       if (!draft) return "capWatched";
       const old = sameFight(fights, draft.facts), { split } = draft.facts;
       if (!old) return { draft, at };
-      return split && !old.facts?.split && old.mine === draft.mine ? { id: old.id, split } : "capTwice";
+      return onMore && split && !old.facts?.split && old.mine === draft.mine ? { id: old.id, split } : "capTwice";
     };
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setBusy(true);
@@ -92,7 +93,7 @@ export function CaptureBox({ fights, shot, mine, ally, classes, onFill, onMore }
       reading.current = false;
       setBusy(false);
       if (typeof r === "string") setTrouble(r);
-      else if ("id" in r) { setTrouble(null); setMore(true); onMore(r.id, r.split); }
+      else if ("id" in r) { setTrouble(null); setMore(true); onMore?.(r.id, r.split); }
       else { setTrouble(null); onFill(r); }
       setQueue((q) => q.slice(1));
     });
@@ -111,7 +112,7 @@ export function CaptureBox({ fights, shot, mine, ally, classes, onFill, onMore }
       {shot ? (
         <div className="space-y-1.5 text-sm" role="status">
           <div className="flex items-start justify-between gap-2">
-            <p className="font-semibold">{t("capRead")}</p>
+            <p className="font-semibold">{t(asked ? "capRead" : "capReadEdit")}</p>
             <button type="button" onClick={() => onFill(null)} aria-label={t("capSkip")} title={t("capSkip")} className="-mt-2 -mr-2 grid size-10 shrink-0 place-items-center rounded-lg hover:bg-muted"><X className="size-4" aria-hidden /></button>
           </div>
           {report && (
@@ -137,7 +138,7 @@ export function CaptureBox({ fights, shot, mine, ally, classes, onFill, onMore }
                 {[d.facts.turns && t("factTurns", { n: d.facts.turns }), d.facts.secs && clockText(d.facts.secs), d.facts.dealt?.[0] != null && t("factDealt", { n: d.facts.dealt[0] })].filter(Boolean).join(" · ")}
               </p>
               {d.facts.split && <SourceLine split={d.facts.split} />}
-              <p>{t(d.win === null ? "capAsk" : d.win ? "capToldWin" : "capToldLoss")}</p>
+              {asked && <p>{t(d.win === null ? "capAsk" : d.win ? "capToldWin" : "capToldLoss")}</p>}
               {d.missing > 0 && <p>{t("capMissing", { n: d.missing })}</p>}
               {unsure && <p>{t("capUnsure")}</p>}
             </>
@@ -147,7 +148,7 @@ export function CaptureBox({ fights, shot, mine, ally, classes, onFill, onMore }
       ) : (
         <>
           <input ref={input} type="file" accept="image/*" multiple className="sr-only" tabIndex={-1} aria-hidden onChange={(e) => { add(e.target.files ?? []); e.target.value = ""; }} />
-          <button type="button" disabled={busy} onClick={() => input.current?.click()} className="flex h-11 w-full items-center justify-center gap-2 rounded-lg border-2 border-brand text-sm font-bold hover:bg-brand/15 disabled:opacity-60"><ImageUp className="size-5" aria-hidden />{t(busy ? "capReading" : over ? "capDrop" : "capTitle")}</button>
+          <button type="button" disabled={busy} onClick={() => input.current?.click()} className="flex h-11 w-full items-center justify-center gap-2 rounded-lg border-2 border-brand text-sm font-bold hover:bg-brand/15 disabled:opacity-60"><ImageUp className="size-5" aria-hidden />{t(busy ? "capReading" : over ? "capDrop" : asked ? "capTitle" : "capTitleEdit")}</button>
           <p className="text-xs leading-snug text-muted-foreground">{t("capHint")} {t("capOpen")} {t("capPrivate")}</p>
         </>
       )}

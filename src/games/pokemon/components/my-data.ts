@@ -67,12 +67,15 @@ export function read<T>(key: string, fallback: T): T {
 
 export type Gone = { id: string; at: string };
 
-/** Union of two lists by id, the most recent copy (by its `at` date) winning, newest first. */
+/** When a copy was last changed. `at` may be the date of what it tells (a fight), which a correction leaves alone: `edited` then says when it was corrected. */
+export const changedAt = (x: { at: string; edited?: unknown }): string => (typeof x.edited === "string" && x.edited > x.at ? x.edited : x.at);
+
+/** Union of two lists by id, the most recently changed copy winning, newest first. */
 export function mergeById<T extends { id: string; at: string }>(a: T[], b: T[], max = 200): T[] {
   const by = new Map<string, T>();
   for (const x of [...a, ...b]) {
     const old = by.get(x.id);
-    if (!old || x.at > old.at) by.set(x.id, x);
+    if (!old || changedAt(x) > changedAt(old)) by.set(x.id, x);
   }
   return [...by.values()].sort((x, y) => (x.at < y.at ? 1 : -1)).slice(0, max);
 }
@@ -90,7 +93,7 @@ export function mergeGone(a: Gone[], b: Gone[], now = Date.now(), days = 90): Go
 /** The merged list without what was deleted after its last change: a deleted entry does not come back from another device. */
 export function mergeLists<T extends { id: string; at: string }>(local: T[], remote: T[], gone: Gone[], max = 200): T[] {
   const when = new Map(gone.map((g) => [g.id, g.at]));
-  return mergeById(local, remote, max + gone.length).filter((x) => !(when.has(x.id) && (when.get(x.id) as string) >= x.at)).slice(0, max);
+  return mergeById(local, remote, max + gone.length).filter((x) => !(when.has(x.id) && (when.get(x.id) as string) >= changedAt(x))).slice(0, max);
 }
 
 /**
@@ -134,7 +137,7 @@ export function useStored<T extends { id: string; at: string }>(key: string, loa
           localStorage.setItem(key, JSON.stringify(merged));
           localStorage.setItem(goneKey, JSON.stringify(gone.current));
         } catch {}
-        if (merged.some((m) => !remote.some((r) => r.id === m.id && r.at === m.at)) || remote.some((r) => !merged.some((m) => m.id === r.id))) push(merged);
+        if (merged.some((m) => !remote.some((r) => r.id === m.id && changedAt(r) === changedAt(m))) || remote.some((r) => !merged.some((m) => m.id === r.id))) push(merged);
       })
       .catch(() => {});
     return () => {

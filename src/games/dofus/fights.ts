@@ -33,6 +33,8 @@ export type Fight = {
   /** Id of the saved build used, when the player links one. */
   buildId?: string;
   note: string;
+  /** When the player last corrected it: the account keeps the latest copy. */
+  edited?: string;
   /** Only when the fight was added from a capture. */
   facts?: FightFacts;
 };
@@ -216,6 +218,14 @@ export function cleanFight(x: unknown): Fight | null {
     ...(rating != null ? { rating } : {}),
     ...(typeof f.buildId === "string" && f.buildId.length <= 64 ? { buildId: f.buildId } : {}),
     note: typeof f.note === "string" ? f.note.slice(0, 300) : "",
+    ...(typeof f.edited === "string" && !Number.isNaN(Date.parse(f.edited)) ? { edited: f.edited } : {}),
     ...(facts ? { facts } : {}),
   };
+}
+
+/** A fight with corrections. The numbers of a capture stay when the places of the players do. */
+export function corrected(f: Fight, next: Partial<Omit<Fight, "id" | "edited">>, now: number): Fight {
+  const out: Fight = { ...f, ...next, edited: new Date(now).toISOString() };
+  if (!next.facts && out.facts && out.mode !== f.mode) out.facts = Object.fromEntries(Object.entries(out.facts).filter(([k]) => !(LINE_KEYS as readonly string[]).includes(k)));
+  return Object.fromEntries(Object.entries(out).filter(([, v]) => v !== undefined)) as Fight;
 }
