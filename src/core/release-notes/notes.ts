@@ -19,20 +19,6 @@ const b = (fr: string, en: string): Bilingual => ({ fr, en });
 
 export const NOTES: ReleaseNote[] = [
   {
-    date: "2027-01-02",
-    title: b("Dofus : d'où viennent tes dégâts", "Dofus: where your damage comes from"),
-    summary: b("Le suivi Kolizéum montre la part de la poussée, des coups, des poisons, des glyphes et pièges et des invocations.", "The Kolizeum tracker shows the share of pushes, hits, poisons, glyphs and traps, and summons."),
-    groups: [
-      {
-        title: b("Dofus", "Dofus"),
-        items: [
-          b("En fin de combat, ouvre la ligne « Dégâts totaux infligés » de l'onglet Statistiques, puis fais ta capture : le suivi lit le détail et te montre tes parts, combat après combat, en victoire et en défaite.", "At the end of a fight, open the \"Total damage dealt\" line of the Statistics tab, then take your screenshot: the tracker reads the details and shows your shares, fight after fight, in wins and losses."),
-          b("Un combat déjà ajouté se complète : donne sa capture avec la ligne ouverte, le détail le rejoint sans créer de doublon.", "A fight already added can be completed: give its screenshot with the line open, and the details join it without a duplicate."),
-        ],
-      },
-    ],
-  },
-  {
     date: "2027-01-01",
     title: b("Dofus : les états au-dessus des têtes", "Dofus: states over the heads"),
     summary: b("Au Poutch et au Kolizéum d'entraînement, tu vois d'un coup d'œil les états de chacun, comme dans le jeu.", "At the Poutch and in the training Kolizeum, you see everyone's states at a glance, as in the game."),

@@ -8,11 +8,10 @@ import { toast } from "@/components/common/toaster";
 import { Sparkline } from "@/components/common/sparkline";
 import { SectionTitle } from "@/components/common/section-title";
 import { ClassPicker, SegmentedButtons } from "./ui";
-import { fightStats, MODES, OPPONENTS, paceOf, rate, type Fight, type Mode, type Pace, type Split, type Tally } from "../fights";
+import { fightStats, MODES, OPPONENTS, paceOf, rate, type Fight, type Mode, type Pace, type Tally } from "../fights";
 import { DOFUS_ANKAMA_ART } from "@/core/site/features";
 import { CaptureBox, clockText, type Shot } from "./capture-box";
 import { FightRhythm } from "./fight-rhythm";
-import { FightSources } from "./fight-sources";
 import { LAST_KEY, newId, useBuilds, useFights } from "./my-data";
 import { read } from "@/games/pokemon/components/my-data";
 
@@ -64,7 +63,6 @@ export function FightTracker({ classes }: { classes: ClassOption[] }) {
     setOpp([d.opp[0] ?? "", d.opp[1] ?? "", d.opp[2] ?? ""]);
   };
 
-  const addSplit = (id: string, split: Split) => update((cur) => cur.map((f) => (f.id === id ? { ...f, facts: { ...f.facts, split } } : f)));
   const log = (win: boolean) => {
     const n = OPPONENTS[mode];
     const r = Number(rating);
@@ -156,7 +154,7 @@ export function FightTracker({ classes }: { classes: ClassOption[] }) {
     <div className="grid gap-6 lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)]">
       <section className="space-y-3 self-start rounded-xl border border-border bg-card p-4" aria-label={t("addFight")}>
         <SectionTitle>{t("addFight")}</SectionTitle>
-        {DOFUS_ANKAMA_ART && ready && <CaptureBox fights={fights} shot={shot} mine={mine} ally={ally} classes={classes} onFill={fill} onMore={addSplit} />}
+        {DOFUS_ANKAMA_ART && ready && <CaptureBox fights={fights} shot={shot} mine={mine} ally={ally} classes={classes} onFill={fill} />}
         <SegmentedButtons label={t("mode")} value={mode} onChange={setMode} items={MODES.map((m) => ({ id: m, label: m }))} />
         <div className={cn("grid gap-3", size === 1 && "grid-cols-2")}>
           {[0, 1].map((side) => (
@@ -259,7 +257,6 @@ export function FightTracker({ classes }: { classes: ClassOption[] }) {
                 </table>
               </section>
             )}
-            <FightSources fights={shown} classes={classes} />
             <div className="grid gap-4 md:grid-cols-2">
               <section className="space-y-2 rounded-xl border border-border bg-card p-4">
                 <h3 className="text-sm font-semibold">{t("byMode")}</h3>

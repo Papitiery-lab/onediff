@@ -10,11 +10,7 @@ export const OPPONENTS: Record<Mode, number> = { "1v1": 1, "2v2": 2, "3v3": 3 };
 /** Numbers of the end screen, read from a capture of the player. Each line: the player, the teammates, then the opponents; null = not read. */
 export const LINE_KEYS = ["dealt", "taken", "healed", "cured", "shield", "shielded"] as const;
 export type LineKey = (typeof LINE_KEYS)[number];
-/** Where the damage of the player comes from, as the game sorts it under « Total damage dealt » once that line is open: hits, poisons, pushes, glyphs and traps, summons. */
-export const SOURCES = ["direct", "poison", "push", "ground", "summon"] as const;
-export type Source = (typeof SOURCES)[number];
-export type Split = Record<Source, number>;
-export type FightFacts = { /** Length in seconds. */ secs?: number; turns?: number; /** The player's own, when the line was open on the capture. */ split?: Split } & Partial<Record<LineKey, (number | null)[]>>;
+export type FightFacts = { /** Length in seconds. */ secs?: number; turns?: number } & Partial<Record<LineKey, (number | null)[]>>;
 
 export type Fight = {
   id: string;
@@ -174,14 +170,6 @@ export function paceOf(fights: Fight[]): Pace | null {
   };
 }
 
-/** Share of each source in the damage of the player over these fights, in %, and how many of them tell it; null without any. */
-export function sourcesOf(fights: Fight[]): { n: number; share: Split } | null {
-  const l = fights.flatMap((f) => (f.facts?.split ? [f.facts.split] : []));
-  const sum = (k: Source) => l.reduce((a, x) => a + x[k], 0);
-  const all = SOURCES.reduce((a, k) => a + sum(k), 0);
-  return all ? { n: l.length, share: Object.fromEntries(SOURCES.map((k) => [k, Math.round((sum(k) / all) * 100)])) as Split } : null;
-}
-
 function cleanFacts(x: unknown, size: number): FightFacts | null {
   if (!x || typeof x !== "object") return null;
   const f = x as Record<string, unknown>;
@@ -191,10 +179,6 @@ function cleanFacts(x: unknown, size: number): FightFacts | null {
   if (secs) out.secs = secs;
   if (turns) out.turns = turns;
   for (const k of LINE_KEYS) if (Array.isArray(f[k])) out[k] = Array.from({ length: size * 2 }, (_, i) => whole((f[k] as unknown[])[i], 9_999_999));
-  if (f.split && typeof f.split === "object") {
-    const split = SOURCES.map((k) => [k, whole((f.split as Record<string, unknown>)[k], 9_999_999)] as const);
-    if (split.every(([, n]) => n !== null)) out.split = Object.fromEntries(split) as Split;
-  }
   return Object.keys(out).length ? out : null;
 }
 
