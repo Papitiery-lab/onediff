@@ -19,6 +19,8 @@ export function draftOf(r: Report, me = r.players.findIndex((x) => x.me)): Draft
   if (r.secs) facts.secs = r.secs;
   if (r.turns) facts.turns = r.turns;
   for (const k of LINE_KEYS) { const l = r.lines[k]; if (l?.some((n) => n !== null)) facts[k] = places.map((i) => (i < 0 ? null : l[i])); }
+  const split = r.splits?.[me];
+  if (split) facts.split = split;
   return { mode, mine: cls(me), ally: places.slice(1, size).map(cls), opp: places.slice(size).map(cls), facts, win: r.told ? side === "blue" : null, missing: places.filter((i) => i < 0).length };
 }
 
@@ -34,9 +36,11 @@ export function likelyMe(r: Report, mine: string, ally: string[]): number {
 }
 
 /** Whether this fight is already in the log: same length, same number of turns, same numbers. */
-export function alreadyIn(fights: Fight[], facts: FightFacts): boolean {
-  if (!facts.secs || !facts.turns) return false;
-  return fights.some(({ facts: f }) => f?.secs === facts.secs && f?.turns === facts.turns && LINE_KEYS.every((k) => {
+export const alreadyIn = (fights: Fight[], facts: FightFacts): boolean => Boolean(sameFight(fights, facts));
+/** The same fight in the log, if any. */
+export function sameFight(fights: Fight[], facts: FightFacts): Fight | undefined {
+  if (!facts.secs || !facts.turns) return undefined;
+  return fights.find(({ facts: f }) => f?.secs === facts.secs && f?.turns === facts.turns && LINE_KEYS.every((k) => {
     const old = f?.[k], now = facts[k];
     return !old || !now || old.every((n, i) => n === null || now[i] == null || n === now[i]);
   }));

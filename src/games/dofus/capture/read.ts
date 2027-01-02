@@ -3,7 +3,7 @@
  * names of the players are not on that tab. The heads of the classes stand on blue or red tiles, one column each; the numbers of the player are in gold.
  * Pure functions on raw pixels, so that they can be tried without a browser.
  */
-import { LINE_KEYS, type LineKey } from "../fights";
+import { LINE_KEYS, SOURCES, type LineKey, type Split } from "../fights";
 
 export type Picture = { data: Uint8ClampedArray | Uint8Array; width: number; height: number };
 export type Box = { x: number; y: number; w: number; h: number };
@@ -268,7 +268,21 @@ export type Report = {
   players: { cls: string; side: "blue" | "red"; me: boolean }[];
   /** What each player did, in the same order; null where a number cannot be read. Only the lines on the picture. */
   lines: Partial<Record<LineKey, (number | null)[]>>;
+  /** Where the damage of each player comes from, when that line was open; null where it cannot be told for sure. */
+  splits?: (Split | null)[];
 };
+/** The details under « Total damage dealt », 27 pixels apart for tiles of 36. They must add up to the total: a figure read wrong never goes through. */
+function splitsOf(p: Picture, tiles: Tile[], s: number, y: number, totals: (number | null)[], marks: Mark[]): (Split | null)[] {
+  return tiles.map((t, k) => {
+    const n = SOURCES.map((_, i) => {
+      const { signs } = glyphsOf(p, { x: t.x + s / 2 - s * 1.25, y: y + ((45 + 27 * i) / 36 - 0.34) * s, w: s * 2.5, h: s * 0.68 }, s * 0.45);
+      // « --- » is so dim that it may not show at all.
+      return signs.length ? numberIn(signs, marks, s) : 0;
+    });
+    if (!totals[k] || n.some((x) => x === null) || n.reduce<number>((a, x) => a + x!, 0) !== totals[k]) return null;
+    return Object.fromEntries(SOURCES.map((c, i) => [c, n[i]])) as Split;
+  });
+}
 /** Tiles smaller than this, in pixels: the figures are too small to be told for sure. The game shows them at 36. */
 const SMALL = 26;
 /** Everything the picture says; null when it is not that screen, « small » when it was shrunk too much to be read without mistakes. */
@@ -295,7 +309,12 @@ export function readReport(p: Picture, heads: Head[], marks: Mark[]): Report | "
   const places = [...ORDER].map((_, i) => i).filter((i) => kinds.length && ORDER.startsWith(kinds, i));
   // A picture scrolled down may start anywhere: the lines are named only when one reading is possible.
   if (places.length === 1) rows.forEach((r, i) => { const line = LINE_KEYS[places[0] + i - 1]; if (line) lines[line] = r; });
+  // The line is open when the next one is far below, or off the picture.
+  const at = icons.findIndex((_, i) => places.length === 1 && LINE_KEYS[places[0] + i - 1] === "dealt");
+  const open = at >= 0 && (!icons[at + 1] || icons[at + 1].y - icons[at].y > s * 5);
+  const splits = open ? splitsOf(p, tiles, s, icons[at].y, rows[at], marks) : [];
   return {
+    ...(splits.some(Boolean) ? { splits } : {}),
     ...clockOf(p, tiles, marks, s),
     players: tiles.map((t, k) => ({ cls: good[k] ? seen[k].cls : "", side: t.side, me: gold[k] > 0 && k === mine })),
     lines,

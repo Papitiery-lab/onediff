@@ -4,16 +4,19 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { ImageUp, X } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { alreadyIn, draftOf, likelyMe, reportOf, whenOf, type Draft } from "../capture/draft";
+import { alreadyIn, draftOf, sameFight, likelyMe, reportOf, whenOf, type Draft } from "../capture/draft";
 import type { Report } from "../capture/read";
 import type { ClassOpt } from "./ui";
-import type { Fight } from "../fights";
+import type { Fight, Split } from "../fights";
+import { SourceLine } from "./fight-sources";
 
 /** « 8:23 ». */
 export const clockText = (secs: number) => `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}`;
 /** A capture in the form. From the « Summary » tab, `report` lets the player say which one they are; no draft until they did. */
 export type Shot = { draft: Draft | null; at: string; report?: Report; me?: number };
 type Trouble = "capNone" | "capSmall" | "capWatched" | "capTwice" | "capBad";
+/** A fight already in the log, whose capture tells more: where the damage comes from. */
+type More = { id: string; split: Split };
 const MAX_BYTES = 30_000_000;
 
 /** The pixels of a picture, on this device. */
@@ -30,18 +33,19 @@ async function pixels(file: Blob) {
 }
 
 /** Fills the form from captures of the end screen: picked, pasted or dropped, one after the other. Nothing leaves the device. */
-export function CaptureBox({ fights, shot, mine, ally, classes, onFill }: { fights: Fight[]; /** The capture in the form, waiting to be confirmed. */ shot: Shot | null; /** Class and teammates in the form, kept from the last fight. */ mine: string; ally: string[]; classes: ClassOpt[]; onFill: (next: Shot | null) => void }) {
+export function CaptureBox({ fights, shot, mine, ally, classes, onFill, onMore }: { fights: Fight[]; /** The capture in the form, waiting to be confirmed. */ shot: Shot | null; /** Class and teammates in the form, kept from the last fight. */ mine: string; ally: string[]; classes: ClassOpt[]; onFill: (next: Shot | null) => void; onMore: (id: string, split: Split) => void }) {
   const t = useTranslations("Dofus");
   const [queue, setQueue] = useState<File[]>([]);
   const [busy, setBusy] = useState(false);
   const [trouble, setTrouble] = useState<Trouble | null>(null);
+  const [more, setMore] = useState(false);
   const [over, setOver] = useState(false);
   const input = useRef<HTMLInputElement>(null);
   const reading = useRef(false);
 
   const add = (files: Iterable<File>) => {
     const l = [...files].filter((f) => f.type.startsWith("image/") || !f.type);
-    if (l.length) { setTrouble(null); setQueue((q) => [...q, ...l].slice(0, 30)); }
+    if (l.length) { setTrouble(null); setMore(false); setQueue((q) => [...q, ...l].slice(0, 30)); }
   };
   useEffect(() => {
     const paste = (e: ClipboardEvent) => {
@@ -59,7 +63,7 @@ export function CaptureBox({ fights, shot, mine, ally, classes, onFill }: { figh
     if (shot || reading.current || !queue.length) return;
     const file = queue[0];
     reading.current = true;
-    const read = async (): Promise<Trouble | Shot> => {
+    const read = async (): Promise<Trouble | Shot | More> => {
       if (file.size > MAX_BYTES) return "capBad";
       let image: ImageData;
       try { image = await pixels(file); } catch { return "capBad"; }
@@ -78,17 +82,21 @@ export function CaptureBox({ fights, shot, mine, ally, classes, onFill }: { figh
       }
       const draft = draftOf(r);
       if (!draft) return "capWatched";
-      return alreadyIn(fights, draft.facts) ? "capTwice" : { draft, at };
+      const old = sameFight(fights, draft.facts), { split } = draft.facts;
+      if (!old) return { draft, at };
+      return split && !old.facts?.split && old.mine === draft.mine ? { id: old.id, split } : "capTwice";
     };
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setBusy(true);
     read().catch((): Trouble => "capBad").then((r) => {
       reading.current = false;
       setBusy(false);
-      if (typeof r === "string") setTrouble(r); else { setTrouble(null); onFill(r); }
+      if (typeof r === "string") setTrouble(r);
+      else if ("id" in r) { setTrouble(null); setMore(true); onMore(r.id, r.split); }
+      else { setTrouble(null); onFill(r); }
       setQueue((q) => q.slice(1));
     });
-  }, [queue, shot, fights, mine, ally, onFill]);
+  }, [queue, shot, fights, mine, ally, onFill, onMore]);
 
   const d = shot?.draft;
   const unsure = d && !d.missing && [d.mine, ...d.ally, ...d.opp].includes("");
@@ -128,6 +136,7 @@ export function CaptureBox({ fights, shot, mine, ally, classes, onFill }: { figh
               <p className="font-medium tabular-nums">
                 {[d.facts.turns && t("factTurns", { n: d.facts.turns }), d.facts.secs && clockText(d.facts.secs), d.facts.dealt?.[0] != null && t("factDealt", { n: d.facts.dealt[0] })].filter(Boolean).join(" · ")}
               </p>
+              {d.facts.split && <SourceLine split={d.facts.split} />}
               <p>{t(d.win === null ? "capAsk" : d.win ? "capToldWin" : "capToldLoss")}</p>
               {d.missing > 0 && <p>{t("capMissing", { n: d.missing })}</p>}
               {unsure && <p>{t("capUnsure")}</p>}
@@ -139,9 +148,10 @@ export function CaptureBox({ fights, shot, mine, ally, classes, onFill }: { figh
         <>
           <input ref={input} type="file" accept="image/*" multiple className="sr-only" tabIndex={-1} aria-hidden onChange={(e) => { add(e.target.files ?? []); e.target.value = ""; }} />
           <button type="button" disabled={busy} onClick={() => input.current?.click()} className="flex h-11 w-full items-center justify-center gap-2 rounded-lg border-2 border-brand text-sm font-bold hover:bg-brand/15 disabled:opacity-60"><ImageUp className="size-5" aria-hidden />{t(busy ? "capReading" : over ? "capDrop" : "capTitle")}</button>
-          <p className="text-xs leading-snug text-muted-foreground">{t("capHint")} {t("capPrivate")}</p>
+          <p className="text-xs leading-snug text-muted-foreground">{t("capHint")} {t("capOpen")} {t("capPrivate")}</p>
         </>
       )}
+      {more && <p role="status" className="rounded-lg bg-info/15 px-3 py-2 text-sm">{t("capMore")}</p>}
       {trouble && <p role="alert" className="rounded-lg bg-mustard/15 px-3 py-2 text-sm">{t(trouble)}</p>}
     </div>
   );
