@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { cleanFight, paceOf, type Fight } from "../fights";
+import { cleanFight, paceOf, sourcesOf, type Fight } from "../fights";
 import { HEADS, MARKS } from "./data";
-import { alreadyIn, draftOf, likelyMe, reportOf, whenOf } from "./draft";
+import { alreadyIn, draftOf, likelyMe, reportOf, sameFight, whenOf } from "./draft";
 import { readReport, readSummary, type Picture, type Report } from "./read";
 
 const player = (cls: string, side: "blue" | "red", me = false) => ({ cls, side, me });
@@ -130,5 +130,27 @@ describe("the Summary tab, when the statistics are empty", () => {
     expect(draftOf(r, 3)).toMatchObject({ mode: "2v2", mine: "iop", ally: ["eniripsa"], opp: ["sadida", "iop"], win: false, facts: { secs: 1090, turns: 7 } });
     expect(draftOf(r, 1)).toMatchObject({ ally: ["sadida"], win: true });
     expect(draftOf(r, -1)).toBeNull();
+  });
+});
+
+describe("where the damage comes from", () => {
+  const split = { direct: 81, poison: 0, push: 4378, ground: 0, summon: 0 };
+  const r: Report = { ...report([player("iop", "blue", true), player("feca", "red")], { dealt: [4459, 4339] }), splits: [split, null] };
+  it("keeps the details of the player only", () => {
+    expect(draftOf(r)!.facts.split).toEqual(split);
+    expect(draftOf(r, 1)!.facts).not.toHaveProperty("split");
+  });
+  it("finds the fight to complete in the log", () => {
+    const bare = { ...draftOf(r)!.facts, split: undefined };
+    expect(sameFight([fight("bbbbbb", true), fight("aaaaaa", true, bare)], draftOf(r)!.facts)?.id).toBe("aaaaaa");
+  });
+  it("adds the fights up, and keeps whole details only", () => {
+    const two = { direct: 541, poison: 0, push: 0, ground: 1000, summon: 0 };
+    expect(sourcesOf([fight("aaaaaa", true, { split }), fight("bbbbbb", false, { split: two }), fight("cccccc", true)])).toEqual({ n: 2, share: { direct: 10, poison: 0, push: 73, ground: 17, summon: 0 } });
+    expect(sourcesOf([fight("cccccc", true)])).toBeNull();
+    const clean = (x: unknown) => cleanFight({ ...fight("aaaaaa", true), facts: { secs: 201, split: x } })?.facts;
+    expect(clean(split)).toEqual({ secs: 201, split });
+    expect(clean({ ...split, push: -1 })).toEqual({ secs: 201 });
+    expect(clean({ push: 4 })).toEqual({ secs: 201 });
   });
 });
