@@ -133,7 +133,7 @@ export function FightTracker({ classes }: { classes: ClassOption[] }) {
   const active = activeOf({ mode, mine, ally, opp }, slot);
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)]">
-      <section className="space-y-3 self-start rounded-xl border border-border bg-card p-4" aria-label={t("addFight")}>
+      <section data-still className="space-y-3 self-start rounded-xl border border-border bg-card p-4" aria-label={t("addFight")}>
         <SectionTitle>{t("addFight")}</SectionTitle>
         {DOFUS_ANKAMA_ART && ready && <CaptureBox fights={fights} shot={shot} mine={mine} ally={ally} classes={classes} onFill={fill} onMore={addSplit} quiet={Boolean(editing)} />}
         <FightTeams value={{ mode, mine, ally, opp }} slot={slot} setSlot={setSlot} classes={classes} onChange={(v) => { setMode(v.mode); setMine(v.mine); setAlly(v.ally); setOpp(v.opp); }} />
@@ -267,7 +267,7 @@ export function FightTracker({ classes }: { classes: ClassOption[] }) {
             </div>
             <section className="space-y-2">
               <SectionTitle>{t("history")}</SectionTitle>
-              <ul className="divide-y divide-border rounded-xl border border-border bg-card">
+              <ul className="divide-y divide-border overflow-hidden rounded-xl border border-border bg-card">
                 {shown.slice(0, 50).map((f) => (f.id === editing ? (
                   <li key={f.id}>
                     <FightEdit fight={f} others={fights.filter((x) => x.id !== f.id)} classes={classes} builds={builds} onCancel={() => setEditing("")} onSave={(next) => {

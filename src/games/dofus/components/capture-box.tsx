@@ -149,7 +149,7 @@ export function CaptureBox({ fights, shot, mine, ally, classes, onFill, onMore, 
         <>
           <input ref={input} type="file" accept="image/*" multiple className="sr-only" tabIndex={-1} aria-hidden onChange={(e) => { add(e.target.files ?? []); e.target.value = ""; }} />
           <button type="button" disabled={busy} onClick={() => input.current?.click()} className="flex h-11 w-full items-center justify-center gap-2 rounded-lg border-2 border-brand text-sm font-bold hover:bg-brand/15 disabled:opacity-60"><ImageUp className="size-5" aria-hidden />{t(busy ? "capReading" : over ? "capDrop" : asked ? "capTitle" : "capTitleEdit")}</button>
-          <p className="text-xs leading-snug text-muted-foreground">{t("capHint")} {t("capOpen")} {t("capPrivate")}</p>
+          <p className="text-xs leading-snug text-muted-foreground">{asked && t("capHint")} {t("capOpen")} {t("capPrivate")}</p>
         </>
       )}
       {more && <p role="status" className="rounded-lg bg-info/15 px-3 py-2 text-sm">{t("capMore")}</p>}

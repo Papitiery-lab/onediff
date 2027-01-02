@@ -51,12 +51,12 @@ export function FightEdit({ fight, others, classes, builds, onSave, onCancel }: 
   };
   const field = "block space-y-1 text-xs font-medium text-muted-foreground";
   return (
-    <form ref={box} tabIndex={-1} aria-label={t("fightEdit")} onSubmit={(e) => { e.preventDefault(); save(); }} onKeyDown={(e) => { if (e.key === "Escape") onCancel(); }} className="scroll-mt-32 space-y-3 bg-info/5 p-4 outline-none">
+    <form ref={box} data-still tabIndex={-1} aria-label={t("fightEdit")} onSubmit={(e) => { e.preventDefault(); save(); }} onKeyDown={(e) => { if (e.key === "Escape") onCancel(); }} className="scroll-mt-32 space-y-3 rounded-[inherit] bg-info/5 p-4 outline-none">
       <p className="text-sm font-semibold">{t("fightEdit")}</p>
       <SegmentedButtons label={t("fightResult")} value={win ? "win" : "loss"} onChange={(v) => setWin(v === "win")} items={[{ id: "win", label: t("won") }, { id: "loss", label: t("lost") }]} />
       <FightTeams value={teams} slot={slot} setSlot={setSlot} classes={classes} onChange={setTeams} auto={false} />
       <div className="grid gap-3 sm:grid-cols-2">
-        <label className={field}><span>{t("fightAt")}</span><input type="datetime-local" required value={at} max={local(new Date().toISOString())} onChange={(e) => setAt(e.target.value)} className={FIELD} /></label>
+        <label className={field}><span>{t("fightAt")}</span><input type="datetime-local" required value={at} max={local(new Date().toISOString())} onChange={(e) => setAt(e.target.value)} className={`${FIELD} dark:[color-scheme:dark]`} /></label>
         <label className={field}><span>{t("oppName")}</span><input value={oppName} maxLength={40} onChange={(e) => setOppName(e.target.value)} className={FIELD} /></label>
         <label className={field}><span>{t("ratingAfter")}</span><input type="number" min={0} max={99999} value={rating} onChange={(e) => setRating(e.target.value)} className={FIELD} /></label>
         {builds.length > 0 && (
