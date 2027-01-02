@@ -21,7 +21,6 @@ const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matc
 
 const PRESSABLE = 'a[href], button:not(:disabled), [role="button"], [role="tab"], summary, label:has(> input)';
 // Tiles and cards that rise in. Nothing inside <details> or a table: they can be hidden or very long.
-// Nor inside [data-still]: a form being filled shows at once.
 const REVEAL = 'main :is(ul, ol, div).grid > *, main [data-slot="card"], main .logo-stack, main .shadow-stack';
 const COUNT = "main .score, main [data-count]";
 const BADGE = "main .rank-badge";
@@ -89,7 +88,7 @@ function countUp(el: HTMLElement) {
 
 /** Elements of `selector` not seen yet, without those nested in another one (a grid inside a card). */
 function fresh(root: ParentNode, selector: string) {
-  const all = [...root.querySelectorAll<HTMLElement>(selector)].filter((el) => !el.dataset.motion && !el.closest("details, table, [hidden], [data-still]"));
+  const all = [...root.querySelectorAll<HTMLElement>(selector)].filter((el) => !el.dataset.motion && !el.closest("details, table, [hidden]"));
   const set = new Set(all);
   return all.filter((el) => {
     for (let p = el.parentElement; p; p = p.parentElement) if (set.has(p)) return false;

@@ -27,7 +27,6 @@ export const NOTES: ReleaseNote[] = [
         title: b("Dofus", "Dofus"),
         items: [
           b("En fin de combat, ouvre la ligne « Dégâts totaux infligés » de l'onglet Statistiques, puis fais ta capture : le suivi lit le détail et te montre tes parts, combat après combat, en victoire et en défaite.", "At the end of a fight, open the \"Total damage dealt\" line of the Statistics tab, then take your screenshot: the tracker reads the details and shows your shares, fight after fight, in wins and losses."),
-          b("Chaque combat du suivi se modifie : touche le crayon pour changer le résultat, les classes, la date, le pseudo, la cote, le build ou la note, ou pour le compléter avec une capture.", "Every fight of the tracker can be edited: tap the pencil to change the result, classes, date, name, rating, build or note, or to complete it with a screenshot."),
           b("Un combat déjà ajouté se complète : donne sa capture avec la ligne ouverte, le détail le rejoint sans créer de doublon.", "A fight already added can be completed: give its screenshot with the line open, and the details join it without a duplicate."),
         ],
       },

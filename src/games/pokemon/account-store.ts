@@ -22,12 +22,6 @@ export function cleanEntries(list: unknown, max: number, check: (e: Entry) => bo
     .slice(0, max);
 }
 
-/** When an entry was last changed: `edited` once it was corrected, else its own date. Never in the future, so that a wrong clock cannot lock it. */
-export function savedAt(e: Entry, now = Date.now()): string {
-  const last = Math.max(...[e.at, e.edited].map((d) => (typeof d === "string" ? Date.parse(d) : NaN)).filter((n) => !Number.isNaN(n)));
-  return new Date(Number.isFinite(last) ? Math.min(last, now) : now).toISOString();
-}
-
 type Gone = { id: string; at: string };
 
 /** The deletions of a request body: a valid id and a date, at most `max`. */
@@ -61,11 +55,12 @@ export function handlers(table: Table, key: "teams" | "battles" | "builds" | "fi
       const list = cleanEntries(body?.[key], max, check);
       const gone = cleanGone(body?.deleted, max * 2);
       for (const e of list) {
+        const at = Number.isNaN(Date.parse(e.at)) ? new Date().toISOString() : e.at;
         await c.db.query(
           `INSERT INTO ${table} (user_id, id, data, saved_at) VALUES ($1, $2, $3::jsonb, $4)
            ON CONFLICT (user_id, id) DO UPDATE SET data = EXCLUDED.data, saved_at = EXCLUDED.saved_at, deleted_at = NULL
            WHERE ${table}.saved_at < EXCLUDED.saved_at AND (${table}.deleted_at IS NULL OR ${table}.deleted_at < EXCLUDED.saved_at)`,
-          [c.user.id, e.id, JSON.stringify(e), savedAt(e)],
+          [c.user.id, e.id, JSON.stringify(e), at],
         );
       }
       for (const g of gone) {
